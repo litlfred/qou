@@ -59,7 +59,7 @@ theorem card_quotient_eq_card {β : Type*} (r : Setoid α)
 theorem cycleCount_conj (f g : Perm α) : cycleCount (g * f * g⁻¹) = cycleCount f := by
   unfold cycleCount
   refine card_quotient_eq_of _ _ (fun x => g⁻¹ x) (fun x y => sameCycle_conj) fun b =>
-    ⟨g b, by simp only [Perm.inv_apply_self]; exact SameCycle.refl _ _⟩
+    ⟨g b, by simp only [Perm.inv_def, Equiv.symm_apply_apply]; exact SameCycle.refl _ _⟩
 
 omit [DecidableEq α] [Fintype α] in
 theorem optionCongr_pow_apply (σ : Perm α) (n : ℕ) (o : Option α) :

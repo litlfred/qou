@@ -220,8 +220,8 @@ theorem exists_unit_mod {k : ℕ} (hS : ∀ m ≤ k, JWSpec δ m) (htop : T.τ k
 /-- The vacuum on two strands is not negligible. -/
 theorem vac_not_negl [Nontrivial K] (hε : δ * ε = 1) :
     ¬ Negl T 1 (Ring.inverse δ • e K δ adjFin (Fin.last 0)) := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
-  have hε0 : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
+  have hε0 : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   intro h
   have h1 := h 1
   have h2 := T.tr_markov 0 1

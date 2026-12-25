@@ -129,7 +129,7 @@ theorem cornerM_congr {n : ℕ} {x y : TLFin K δ n} (hx : x * x = x) (hy : y * 
   subst h; rfl
 
 omit hA hδ hι in
-theorem cornerM_vacTL : cornerM T hε 1 (vacTL δ) (vacTL_idem (isUnit_of_mul_eq_one δ ε hε)) =
+theorem cornerM_vacTL : cornerM T hε 1 (vacTL δ) (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)) =
     𝟙_ (TLMonObj T hε) := rfl
 
 /-- **The twist on the cap complement** `s_n`: for `n = m + 1` it is that of `p_m` (with the
@@ -152,7 +152,7 @@ theorem twist_capI_zero (hg : ∀ k ≤ 0 + 1, IsUnit (qint δ (k + 1))) :
         (cornerM T hε (0 + 1) (capI 0) (KJ.capI_idem 0 hg)) = (1 : K) • 𝟙 _ := by
   letI := braidedCategory (T := T) (hε := hε) hA hδ hι
   letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-  rw [cornerM_congr _ (vacTL_idem (isUnit_of_mul_eq_one δ ε hε)) (capI_zero hg), cornerM_vacTL,
+  rw [cornerM_congr _ (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)) (capI_zero hg), cornerM_vacTL,
     MathlibExt.BalancedCategory.twist_unit, one_smul]
 
 /-- The complement `r_n` of `p_{n+1}` in `p_n ⊗ [0]` has the twist of `s_n`. -/

@@ -1,4 +1,4 @@
-import Mathlib.Computability.TMToPartrec
+import Mathlib.Computability.TuringMachine.ToPartrec
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

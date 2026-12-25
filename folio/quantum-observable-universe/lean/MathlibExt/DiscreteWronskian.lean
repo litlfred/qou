@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 

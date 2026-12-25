@@ -270,7 +270,7 @@ theorem rho_ne_one_of_swap {μ : YoungDiagram} {T : SeminormalGeneral.SYT μ (m 
     (hT : IsStd μ (m + 1) (T.1 ∘ Equiv.swap i.castSucc i.succ)) :
     rho T.1 i.castSucc i.succ ≠ 1 := by
   intro h
-  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ i
+  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := i)
   have h1 := hT.2 i.castSucc i.succ
   have h2 := T.2.2 i.succ i.castSucc
   simp only [Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right] at h1

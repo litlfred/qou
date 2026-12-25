@@ -170,7 +170,7 @@ theorem exists_shape (hk : 1 ≤ k) (hke : k < e) (w : Path e k n) : ∃ μ : Yo
         simp only at h3
         omega
     exact fun r s hrs => hcons (s - r - 1) r s (by have := Fin.lt_def.1 hrs; omega)
-  have hs : (List.ofFn c).Sorted (· ≥ ·) := List.pairwise_ofFn.2 fun r s h => hanti r s h
+  have hs : (List.ofFn c).Pairwise (· ≥ ·) := List.pairwise_ofFn.2 fun r s h => hanti r s h
   let μ := YoungDiagram.ofRowLens (List.ofFn c) hs
   have hrow : ∀ r : Fin k, μ.rowLen r = c r := fun r => by
     have h := YoungDiagram.rowLen_ofRowLens (w := List.ofFn c) (hw := hs)

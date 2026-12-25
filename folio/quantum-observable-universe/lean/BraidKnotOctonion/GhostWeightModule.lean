@@ -277,7 +277,7 @@ theorem gBraid_eq (hsi : s * si = 1) {N : ℕ} (hN : 1 ≤ N) (j : Fin m) {ι ι
       refine congrArg (fun z => 1 + _ • z) (congrArg₂ (· * ·) ?_ ?_)
       · exact (siteEnd_mv ι _ _).trans (by rw [hι])
       · exact (siteEnd_mv ι' _ _).trans (by rw [hι'])
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ _).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := _)).ne
   have hθ : ∀ (ψ : Tensor R 3 (m + 1)) c, Θ ψ c = zpowOf s si hsi (lw (c j.castSucc) * lw (c j.succ)) * ψ c := by
     intro ψ c
     have hm : ∀ u, lw u ∈ ({-1, 1, 0} : Finset ℤ) := by decide

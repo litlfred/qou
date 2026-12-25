@@ -105,7 +105,7 @@ theorem acts_aff (w : Word n) (X : Fin (n + 1) → (Module.End R A)ˣ) (z : Fin 
     obtain ⟨i, _ | _⟩ := g <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;>
       by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [acts, act, twistedBurau, LinearMap.comp_apply, stepLin, LinearMap.coe_mk, AddHom.coe_mk,
           stepBurau, put_castSucc]
          try (refine Equiv.ext fun a => ?_

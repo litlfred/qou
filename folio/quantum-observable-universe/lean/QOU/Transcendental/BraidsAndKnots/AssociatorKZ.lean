@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.GEqG
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic.KzHasDerivAt
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # The KZ associator `Φ_KZ` as a renormalised connection matrix
@@ -84,6 +85,7 @@ theorem phiKZ_swap_mul (A B : R) (H₀ H₁ : ℕ → R) (h₀ : H₀ 0 = 1)
   rw [← G₁_eq_G₀, e3, e1, mul_assoc] at e2
   have hΦΦ' : Φ * Φ' = 1 := (hU.mul_left_cancel ((mul_one _).trans e2)).symm
   refine ⟨?_, hΦΦ'⟩
+  · rfl
   obtain ⟨u, hu⟩ := hu
   rw [← hu] at hΦΦ' ⊢
   calc Φ' * ↑u = (↑u⁻¹ * (↑u * Φ')) * ↑u := by rw [← mul_assoc, Units.inv_mul, one_mul]

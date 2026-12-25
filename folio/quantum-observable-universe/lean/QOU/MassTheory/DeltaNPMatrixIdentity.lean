@@ -1,4 +1,5 @@
 import QOU.MassTheory.HolonomyConnectionSplit
+import Mathlib.Tactic.LinearCombination
 import QOU.Core.CyclicFunctional
 
 /-!

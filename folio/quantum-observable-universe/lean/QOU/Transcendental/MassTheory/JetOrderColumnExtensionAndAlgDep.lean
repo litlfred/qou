@@ -70,7 +70,9 @@ theorem rank_eq_three_of_leading_minor_isUnit
     rw [← Finset.sum_subset hsub]
     · rw [Finset.sum_map]
       refine Finset.sum_congr rfl fun k _ => ?_
-      simp [emb, padThreeToFin]
+      simp only [padThreeToFin]
+      rw [dif_pos (show ((emb k : Fin N) : ℕ) < 3 from k.isLt)]
+      rfl
     · intro j _ hj_not
       have hj_ge : ¬ j.val < 3 := by
         intro hj_lt

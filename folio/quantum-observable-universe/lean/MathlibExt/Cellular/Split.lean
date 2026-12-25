@@ -119,7 +119,7 @@ theorem IsSplit.of_equiv {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {ι :
   refine ⟨Fintype.card ι, fun i => Fintype.card (T (f.symm i)), ⟨e.trans
     ((AlgEquiv.piCongrLeft' K (fun i => Module.End K (T i → K)) f).trans
       (AlgEquiv.piCongrRight fun i =>
-        (LinearEquiv.funCongrLeft K K (Fintype.equivFin (T (f.symm i))).symm).algConj K))⟩⟩
+        (LinearEquiv.funCongrLeft K K (Fintype.equivFin (T (f.symm i))).symm).conjAlgEquiv K))⟩⟩
 
 namespace CellDatum
 

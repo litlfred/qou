@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
@@ -74,3 +75,4 @@ theorem flip_eq {x y : ℂ} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hy1 : y ≠ 1) :
 
 
 end QOU.Archimedean.BlochRigidity
+    ContinuousLinearMap.toSpanSingleton_apply,

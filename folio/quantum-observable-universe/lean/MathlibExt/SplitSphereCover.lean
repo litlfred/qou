@@ -2,7 +2,7 @@ import MathlibExt.SingularSphere
 import MathlibExt.SplitSphereEssential
 import QOU.Transcendental.MathlibExt.SphereCoveringLift
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # The complement of a split set in a sphere has no contractible covering

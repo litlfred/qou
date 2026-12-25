@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.RingTheory.Localization.Integer
 import Mathlib.RingTheory.Localization.Module
 import MathlibExt.IntegerGroup

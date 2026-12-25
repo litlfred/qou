@@ -200,7 +200,7 @@ theorem phi_pairs (d : Delta) : ∀ a b, a ≠ b →
     refine ⟨by rw [map_mul, map_mul]; exact (congrArg _ h3).trans h5, ?_⟩
     simp only [map_mul, SemidirectProduct.mul_left, Pi.mul_apply, mulAutArrow_apply,
       Equiv.Perm.mul_apply]
-    rw [← h5, Equiv.Perm.inv_apply_self, h5, mul_assoc, h4, h6]
+    rw [← h5, Equiv.Perm.inv_def, Equiv.symm_apply_apply, h5, mul_assoc, h4, h6]
 
 include hg in
 theorem phi_ker {d : Delta} (hd : d ∈ K) :

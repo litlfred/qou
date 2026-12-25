@@ -64,7 +64,7 @@ theorem exists_antisymm_eq_mul {m : ℕ} (i : Fin m) :
     simpa [adjT, Perm.mul_apply] using hw'.le
   · intro w hw
     have hw' : w i.succ ≤ w i.castSucc := by simpa using hw
-    have := lt_of_le_of_ne hw' (w.injective.ne (Fin.castSucc_lt_succ i).ne')
+    have := lt_of_le_of_ne hw' (w.injective.ne (Fin.castSucc_lt_succ (i := i)).ne')
     simpa [asc, adjT, Perm.mul_apply] using this
   · intro w _
     simp only [mul_assoc, hs, mul_one]
@@ -211,7 +211,7 @@ theorem action_antisymm_of_not_injective (h : q * qi = 1) {m : ℕ} (a : Fin (m 
   | succ k =>
     let u : Perm (Fin (k + 2)) := swap 0 x
     have hu : u 0 = x := swap_apply_left _ _
-    have hz : u⁻¹ y ≠ 0 := fun hz => hne (by rw [← hu, ← hz, Perm.apply_inv_self])
+    have hz : u⁻¹ y ≠ 0 := fun hz => hne (by rw [← hu, ← hz, Perm.inv_def, Equiv.apply_symm_apply])
     let w : Perm (Fin (k + 2)) := u * swap 1 (u⁻¹ y)
     have h0 : w 0 = x := by
       simp only [w, Perm.mul_apply]

@@ -28,6 +28,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.Knot
 
 /-! Archimedean step: T3 `sinc_eventuallyEq`. The remaining 3 statement(s) of this file are one per module in the `SincDeriv/` chain; import `QOU.Transcendental.BraidKnotOctonion.SincDeriv.DifferentiableSinc` for all of them. -/
@@ -42,3 +45,6 @@ theorem sinc_eventuallyEq {x : ℝ} (hx : x ≠ 0) :
 
 
 end QOU.Knot
+  have h54 : |y| ^ 5 / 100 ≤ |y| ^ 4 * (5 / 96) := by
+    have h45 : |y| ^ 5 ≤ |y| ^ 4 := pow_le_pow_of_le_one (abs_nonneg y) hy1' (by norm_num)
+    nlinarith [pow_nonneg (abs_nonneg y) 4]

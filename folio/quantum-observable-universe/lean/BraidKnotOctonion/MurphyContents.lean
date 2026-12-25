@@ -78,7 +78,7 @@ theorem orbit_mul_of_eigen [Invertible q] (c : Composition (n + 1))
     obtain ⟨i, hi⟩ : ∃ i : Fin n, ¬ v i.castSucc < v i.succ := by
       by_contra hcon; push_neg at hcon; exact hv1 (eq_one_of_no_descent v hcon)
     have hdesc : v i.succ < v i.castSucc :=
-      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ i |>.ne (v.injective h.symm))
+      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ (i := i) |>.ne (v.injective h.symm))
     have hblock := descent_same_block c hv hdesc
     have hlen : (permCoxeterSystem n).length (v * sw i) = L := by
       have h1 : v * sw i * sw i = v := by rw [mul_assoc, Equiv.swap_mul_self, mul_one]

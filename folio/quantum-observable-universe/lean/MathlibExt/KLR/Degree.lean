@@ -35,7 +35,7 @@ theorem invSet_sw_mul {N r : ℕ} (hr : r + 1 < N) {σ : Perm (Fin N)}
         insert (σ⁻¹ ⟨r, Nat.lt_of_succ_lt hr⟩, σ⁻¹ ⟨r + 1, hr⟩) (invSet σ) := by
   constructor
   · rw [mem_invSet]
-    simp only [Perm.apply_inv_self, Fin.lt_def]
+    simp only [Perm.inv_def, Equiv.apply_symm_apply, Fin.lt_def]
     omega
   · ext ⟨i, j⟩
     rw [Finset.mem_insert, mem_invSet, mem_invSet, Prod.mk.injEq, Perm.eq_inv_iff_eq,
@@ -50,13 +50,13 @@ theorem invSet_sw_mul {N r : ℕ} (hr : r + 1 < N) {σ : Perm (Fin N)}
         simp only [swap_apply_def, Fin.ext_iff, Fin.lt_def, ne_eq] at *
         split_ifs at h2 <;> simp_all <;> omega
     · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
-      · rw [← h1, ← h2, Perm.inv_apply_self, Perm.inv_apply_self] at h
+      · rw [← h1, ← h2, Perm.inv_def, Equiv.symm_apply_apply, Perm.inv_def, Equiv.symm_apply_apply] at h
         refine ⟨h, ?_⟩
         rw [h1, h2, swap_apply_left, swap_apply_right, Fin.lt_def]
         exact Nat.lt_succ_self r
       · refine ⟨h1, ?_⟩
         have h3 : ¬ (σ i = ⟨r + 1, hr⟩ ∧ σ j = ⟨r, Nat.lt_of_succ_lt hr⟩) := fun h3 => by
-          rw [← h3.1, ← h3.2, Perm.inv_apply_self, Perm.inv_apply_self] at h
+          rw [← h3.1, ← h3.2, Perm.inv_def, Equiv.symm_apply_apply, Perm.inv_def, Equiv.symm_apply_apply] at h
           exact absurd h1 (not_lt.2 h.le)
         simp only [swap_apply_def, Fin.ext_iff, Fin.lt_def] at *
         split_ifs <;> simp_all <;> omega

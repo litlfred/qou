@@ -913,7 +913,7 @@ noncomputable def yLambdaTwoRowNum (m k : ℕ) : Polynomial ℤ :=
   Polynomial.X ^ (2 * k) * ∑ i ∈ Finset.range (m - k + 1), Polynomial.X ^ (2 * i)
 
 /-- A partition into positive parts with at most two parts, as a pair `k ≤ m`. -/
-private theorem two_rows (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hl : lam.length ≤ 2) :
+private theorem two_rows (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hl : lam.length ≤ 2) :
     ∃ (m k : ℕ) (h : k ≤ m),
       YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
         (∀ a, lam = [a] → m = a ∧ k = 0) ∧ (∀ a b, lam = [a, b] → m = a ∧ k = b) := by
@@ -933,11 +933,11 @@ private theorem two_rows (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hl : la
       · rintro (⟨rfl, h⟩ | ⟨_, h⟩)
         · exact ⟨by simp, by simpa using h⟩
         · omega, by simp, by simp, by simp⟩
-  | [m, k], hs, _ => exact ⟨m, k, by simpa [List.Sorted] using hs, rfl, by simp, by simp, by simp⟩
+  | [m, k], hs, _ => exact ⟨m, k, by simpa [List.Pairwise] using hs, rfl, by simp, by simp, by simp⟩
   | _ :: _ :: _ :: _, _, hl => exact absurd hl (by simp)
 
 /-- `[m,k]`: numerator over hook denominator, as an identity in `ℤ[X]`. -/
-private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
     {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h)
     (hsum : lam.sum = m + k) :
     yLambdaNum lam Polynomial.X

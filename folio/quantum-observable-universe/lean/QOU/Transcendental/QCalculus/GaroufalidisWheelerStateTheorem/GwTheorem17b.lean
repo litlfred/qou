@@ -60,14 +60,14 @@ theorem gwTheorem17b : GWTheorem17b := by
     have hbi : 0 < (sqrtBranch τ)⁻¹.re := by
       rw [inv_re]; have := normSq_pos.2 hb0; positivity
     have aE : AnalyticAt ℂ (fun p : ℂ × ℂ => extension (sqrtBranch p.2) (sqrtBranch p.2)) (z, τ) :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => extension p.2 p.1)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => extension p.2 p.1)
         (f := fun p : ℂ × ℂ => (sqrtBranch p.2, sqrtBranch p.2))
         (analyticAt_extension hr (not_pole hr (by linarith) (by linarith) hr.ne')) (as.prod as)
     have ak : AnalyticAt ℂ (fun p : ℂ × ℂ => (kap (sqrtBranch p.2))⁻¹) (z, τ) := by
       refine AnalyticAt.inv ((analyticAt_const.mul (aE.pow 2)).div as hb0) ?_
       exact div_ne_zero (mul_ne_zero I_ne_zero (pow_ne_zero 2 (extension_self_ne_zero hr))) hb0
     have aG : AnalyticAt ℂ (fun p : ℂ × ℂ => G (p.1 / sqrtBranch p.2) (sqrtBranch p.2)) (z, τ) :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => G p.1 p.2)
         (f := fun p : ℂ × ℂ => (p.1 / sqrtBranch p.2, sqrtBranch p.2)) (ha _ _ hr)
         ((az.div as hb0).prod as)
     exact (((ae az).mul (ae (az.div aτ h0))).mul ak).mul aG

@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.FinCases

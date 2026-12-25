@@ -112,7 +112,7 @@ variable (k : Fin n)
 theorem swapAt_apply (c : ColorConfig n d) (m : Fin (n + 1)) :
     swapAt k c m = c (Equiv.swap k.castSucc k.succ m) := rfl
 
-theorem castSucc_ne_succ : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ k).ne
+theorem castSucc_ne_succ : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ (i := k)).ne
 
 theorem swapAt_eq_updatePair (c : ColorConfig n d) :
     swapAt k c = updatePair k c (c k.succ, c k.castSucc) := by

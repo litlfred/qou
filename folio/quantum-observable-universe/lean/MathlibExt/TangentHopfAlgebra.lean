@@ -151,7 +151,6 @@ variable {R A}
 lemma diff₂_mul (x y : A ⊗[R] A) :
     diff₂ R A (x * y) = incl₂ R A x * diff₂ R A y + incl₂ R A y * diff₂ R A x := by
   induction x with
-  | zero => simp
   | add x₁ x₂ h₁ h₂ => simp only [add_mul, map_add, h₁, h₂, mul_add]; abel
   | tmul a b =>
     induction y with

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.RingTheory.PowerSeries.Exp
 
 /-!
 # Exponential series for the Gross–Koblitz formula

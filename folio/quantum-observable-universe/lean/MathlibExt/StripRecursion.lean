@@ -80,7 +80,7 @@ theorem good_widen (hB : IsOpen B) (hβ : ∀ b ∈ B, AnalyticAt ℂ β b)
     have hp := pos b hb
     have hw := h.wide b hb
     have aβ : AnalyticAt ℂ (fun p : ℂ × ℂ => β p.2) (ζ, b) :=
-      AnalyticAt.comp' (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
+      AnalyticAt.comp (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
     have cW : ContinuousAt (fun p : ℂ × ℂ => W p.2) (ζ, b) :=
       ContinuousAt.comp (g := W) (f := fun p : ℂ × ℂ => p.2) (h.cont b hb) continuousAt_snd
     have cR : ContinuousAt (fun p : ℂ × ℂ => (β p.2).re) (ζ, b) :=
@@ -89,11 +89,11 @@ theorem good_widen (hB : IsOpen B) (hβ : ∀ b ∈ B, AnalyticAt ℂ β b)
       continuous_re.continuousAt.comp continuousAt_fst
     have shift : ∀ s : ℂ, |(ζ + s * β b).re| < W b →
         AnalyticAt ℂ (fun p : ℂ × ℂ => F (p.1 + s * β p.2) p.2) (ζ, b) := fun s hs =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => F p.1 p.2)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => F p.1 p.2)
         (f := fun p : ℂ × ℂ => (p.1 + s * β p.2, p.2)) (h.an _ b hb hs)
         ((analyticAt_fst.add (analyticAt_const.mul aβ)).prod analyticAt_snd)
     have shiftc : ∀ s : ℂ, AnalyticAt ℂ (fun p : ℂ × ℂ => c (p.1 + s * β p.2) p.2) (ζ, b) := fun s =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => c p.1 p.2)
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => c p.1 p.2)
         (f := fun p : ℂ × ℂ => (p.1 + s * β p.2, p.2)) (hc _ b hb)
         ((analyticAt_fst.add (analyticAt_const.mul aβ)).prod analyticAt_snd)
     change |ζ.re| < W b + (β b).re at h1

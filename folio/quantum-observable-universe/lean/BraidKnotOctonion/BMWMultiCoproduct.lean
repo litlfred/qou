@@ -50,7 +50,7 @@ theorem commute_multiCop {k k' x : Module.End K V}
     (hk : Commute c (TensorProduct.map k k)) (hk' : Commute c (TensorProduct.map k' k')) {n : ℕ}
     (j : Fin (n + 1)) : Commute (strand c n j) (multiCop (n + 2) k k' x) := by
   let A (i l : Fin (n + 2)) := if l < i then k else if l = i then x else k'
-  have hj : j.castSucc < j.succ := Fin.castSucc_lt_succ _
+  have hj : j.castSucc < j.succ := Fin.castSucc_lt_succ (i := _)
   rw [multiCop, ← Finset.add_sum_erase _ _ (Finset.mem_univ j.castSucc),
     ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hj.ne', Finset.mem_univ j.succ⟩), ← add_assoc]
   refine Commute.add_right ?_ (Commute.sum_right _ _ _ fun i hi => ?_)

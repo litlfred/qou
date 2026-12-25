@@ -46,7 +46,7 @@ theorem cont_eq (p : Nat.Partition (n + 1))
     rw [Equiv.symm_apply_apply, Equiv.apply_symm_apply, sytToTableau, Equiv.symm_symm]
     show (toBraidKnotSYT s).entry c.1 c.2 = l
     exact if_pos hc
-  have h2 : (dS p s)⁻¹ ⟨l, hl⟩ = X := by rw [← h1, Perm.inv_apply_self]
+  have h2 : (dS p s)⁻¹ ⟨l, hl⟩ = X := by rw [← h1, Perm.inv_def, Equiv.symm_apply_apply]
   have h3 : (X : ℕ) = rowPrefix (QOU.Mathlib.partitionShape p) c.1 + c.2 := refTab_symm_apply hc
   have h4 := YoungDiagram.mem_iff_lt_rowLen.1 (show (c.1, c.2) ∈ _ from hc)
   have h6 := rowPrefix_succ (QOU.Mathlib.partitionShape p) c.1

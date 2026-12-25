@@ -60,7 +60,7 @@ theorem jimboOf_eq_tlRep (hqi : q * qi = 1) (n : ℕ) (x : Hecke R q qi n) :
   exact AlgHom.congr_fun h x
 
 theorem isUnit_two (hqi : q * qi = 1) (hz : z * (q + qi) = q ^ 2) : IsUnit (q + qi) :=
-  isUnit_of_mul_eq_one _ (z * qi ^ 2) (by
+  IsUnit.of_mul_eq_one (a := _) (z * qi ^ 2) (by
     linear_combination qi ^ 2 * hz + (q * qi + 1) * hqi)
 
 /-- `z = q³/(q² + 1)`. -/
@@ -68,7 +68,7 @@ theorem param_eq (hqi : q * qi = 1) (hz : z * (q + qi) = q ^ 2) :
     IsUnit (q ^ 2 + 1) ∧ q ^ 3 * Ring.inverse (q ^ 2 + 1) = z := by
   have hu : IsUnit (q ^ 2 + 1) := by
     have e : q ^ 2 + 1 = q * (q + qi) := by linear_combination -hqi
-    rw [e]; exact (isUnit_of_mul_eq_one q qi hqi).mul (isUnit_two hqi hz)
+    rw [e]; exact (IsUnit.of_mul_eq_one (a := q) qi hqi).mul (isUnit_two hqi hz)
   refine ⟨hu, hu.mul_left_cancel ?_⟩
   have h1 := Ring.mul_inverse_cancel _ hu
   linear_combination q ^ 3 * h1 - q * hz + z * hqi

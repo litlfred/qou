@@ -481,7 +481,7 @@ theorem isSemisimpleRing_monoidAlgebra_aux {R G : Type u} [CommRing R] [IsSemisi
     [Fintype G] (hG : IsUnit (Fintype.card G : R)) : IsSemisimpleRing (MonoidAlgebra R G) := by
   refine { exists_isCompl := fun I => ?_ }
   obtain ⟨J, hJ⟩ := exists_isCompl (I.restrictScalars R)
-  set pr := Submodule.linearProjOfIsCompl (I.restrictScalars R) J hJ
+  set pr := Submodule.projectionOnto (I.restrictScalars R) J hJ
   have hpr : ∀ v : I, pr (I.subtype v) = v := fun v =>
     Submodule.linearProjOfIsCompl_apply_left hJ v
   have := LinearMap.equivariantProjection_condition (G := G) pr I.subtype hG hpr

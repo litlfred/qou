@@ -212,7 +212,7 @@ theorem exists_inner_projection
       ∀ w : L →ₗ[K] L, IsInnerDerivation w → p₀ w = w := by
   obtain ⟨Q, hQ⟩ := hc
   refine ⟨(innerDerivations (K := K) (L := L)).subtype ∘ₗ
-      Submodule.linearProjOfIsCompl _ Q hQ, fun w => ?_, fun w hw => ?_⟩
+      Submodule.projectionOnto _ Q hQ, fun w => ?_, fun w hw => ?_⟩
   · exact (mem_innerDerivations_iff _).1 (Submodule.coe_mem _)
   · have hw' := (mem_innerDerivations_iff w).2 hw
     exact congrArg Subtype.val (Submodule.linearProjOfIsCompl_apply_left hQ ⟨w, hw'⟩)

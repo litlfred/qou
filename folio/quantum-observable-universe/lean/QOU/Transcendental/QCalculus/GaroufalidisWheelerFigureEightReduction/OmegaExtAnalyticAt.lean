@@ -29,7 +29,7 @@ theorem omegaExt_analyticAt {J : ℂ → ℂ → ℂ}
       (fun p : ℂ × ℂ × ℂ => (p.1 - (i : ℕ) + (1 - (k : ℕ)) * p.2.2, p.2.2)) x :=
     ((f1.sub analyticAt_const).add (analyticAt_const.mul f2)).prod f2
   exact (((he _).comp' f2).mul (((he _).comp' f1).pow 2)).neg.mul (analyticAt_const.mul
-    (AnalyticAt.comp' (f := fun p : ℂ × ℂ × ℂ => (p.1 - (i : ℕ) + (1 - (k : ℕ)) * p.2.2, p.2.2))
+    (AnalyticAt.comp (f := fun p : ℂ × ℂ × ℂ => (p.1 - (i : ℕ) + (1 - (k : ℕ)) * p.2.2, p.2.2))
       (hJa _ _ hτ) hs))
 
 end QOU.QCalculus.GaroufalidisWheelerFigureEight

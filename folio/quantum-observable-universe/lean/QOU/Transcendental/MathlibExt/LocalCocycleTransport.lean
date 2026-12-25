@@ -1,5 +1,5 @@
 import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -116,3 +116,4 @@ def pt (y : X) (g : G) : C.core.TotalSpace := ⟨y, (Disc.of g : Disc G)⟩
 
 end LocalCocycle
 end MathlibExt
+  erw [core_coordChange, Disc.val_of]

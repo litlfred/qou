@@ -45,7 +45,7 @@ theorem character_pow (m : M) (n : ℕ) : character k m ^ n = character k (n •
 
 omit [DecidableEq M] in
 theorem isUnit_character (m : M) : IsUnit (character k m) :=
-  isUnit_of_mul_eq_one _ (character k (-m)) (by rw [character_mul, add_neg_cancel, character_zero])
+  IsUnit.of_mul_eq_one (a := _) (character k (-m)) (by rw [character_mul, add_neg_cancel, character_zero])
 
 /-- The exponents of a product are sums of exponents. -/
 theorem exists_add_of_mem_support_mul {f g : AddMonoidAlgebra k M} {m : M}

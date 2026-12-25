@@ -107,7 +107,7 @@ theorem cableH_word (a : ℕ) (e : Fin (d + 1)) (g : ℕ → Fin (d + 1)) : ∀ 
     · rfl
     · have h1 := hψ _ hc
       set π := braidPerm L (cableH L a l)
-      have hc' : ∀ y, c y = (c ∘ π) (π⁻¹ y) := fun y => by rw [Function.comp_apply, Equiv.Perm.apply_inv_self]
+      have hc' : ∀ y, c y = (c ∘ π) (π⁻¹ y) := fun y => by rw [Function.comp_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
       constructor
       · rw [hc']
         refine h1.1 _ ?_
@@ -138,7 +138,7 @@ theorem cable_word (a l : ℕ) (g : ℕ → Fin (d + 1)) (f : ℕ → Fin (d + 1
     · rfl
     · have h1 := hψ _ hc
       set π := braidPerm L (cableH L (a + k + 1) l)
-      have hc' : ∀ y, c y = (c ∘ π) (π⁻¹ y) := fun y => by rw [Function.comp_apply, Equiv.Perm.apply_inv_self]
+      have hc' : ∀ y, c y = (c ∘ π) (π⁻¹ y) := fun y => by rw [Function.comp_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
       refine ⟨fun i hi x hx => ?_, fun i hi x hx => ?_⟩
       · rw [hc']
         refine h1.1 i (by omega) _ ?_

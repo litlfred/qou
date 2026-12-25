@@ -12,7 +12,7 @@ lemma genPath_re_mem (j : Fin m) (t : ℝ) (k : Fin (m + 1))
     ((j : ℕ) : ℝ) ≤ (genPath j t k).re ∧ (genPath j t k).re ≤ (j : ℕ) + 1 := by
   have h1 := Real.neg_one_le_cos (Real.pi * t)
   have h2 := Real.cos_le_one (Real.pi * t)
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   rcases hk with rfl | rfl
   · simp only [genPath]; simp [eArc_re]; constructor <;> linarith
   · simp only [genPath, if_neg hne.symm]; simp [eArc_re]; constructor <;> linarith

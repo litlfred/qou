@@ -44,7 +44,7 @@ theorem tensor_joint {h : ℂ} (hh : ∀ r : ℕ, 0 < r → Complex.exp (2 * Rea
         ρ.lusztigT N j (U v) := by
   have hq : GenericParameter.NotRootOfUnity (qC h) := fun r hr e => hh r hr (by rw [← e, qC]; congr 2; ring)
   let E := endOf ℂ (k + 1) (n + 1)
-  let a : Hecke ℂ (qC h) (qC h)⁻¹ n →ₐ[ℂ] Module.End ℂ (Tensor ℂ (k + 1) (n + 1)) := ((Θ.symm.algConj ℂ).toAlgHom).comp b
+  let a : Hecke ℂ (qC h) (qC h)⁻¹ n →ₐ[ℂ] Module.End ℂ (Tensor ℂ (k + 1) (n + 1)) := ((Θ.symm.conjAlgEquiv ℂ).toAlgHom).comp b
   have hab : ∀ t v, Θ (a t v) = b t (Θ v) := fun t v => Θ.apply_symm_apply _
   have hσ : ∀ j v, a (Hecke.σ ℂ (qC h) (qC h)⁻¹ n j) v = E (kzBraidRep permRepN h 0 (σ j) : (MatN (k + 1) n)ˣ) v := fun j v => Θ.injective (by rw [hab, hΘ])
   have hKZ : ∀ (j : Fin n) (i i' : Fin (k + 1)), Commute (E (kzBraidRep permRepN h 0 (σ j) : (MatN (k + 1) n)ˣ)) (vecX ℂ k (n + 1) i i') := fun j i i' =>

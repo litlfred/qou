@@ -198,7 +198,7 @@ variable {q qi : K}
 
 theorem seminormalParam_bar_neg (hqi : q * qi = 1) (d : ℤ) :
     seminormalParam qi d = -seminormalParam q (-d) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have h1 : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
   have h2 : Ring.inverse qi = q := inverse_eq_of_mul_eq_one (by rw [mul_comm, hqi])
   have h3 : rzpow qi (-2 * d) = rzpow q (-2 * -d) := by
@@ -208,7 +208,7 @@ theorem seminormalParam_bar_neg (hqi : q * qi = 1) (d : ℤ) :
 
 theorem seminormalParam_bar (hqi : q * qi = 1) (hq2 : GenericUnits q) {d : ℤ} (hd : d ≠ 0) :
     seminormalParam qi d = seminormalParam q d - (q - qi) := by
-  have h := seminormalParam_add_neg_of_isUnit q d (isUnit_of_mul_eq_one q qi hqi)
+  have h := seminormalParam_add_neg_of_isUnit q d (IsUnit.of_mul_eq_one (a := q) qi hqi)
     (hq2 (-2 * d) (by omega))
   rw [inverse_eq_of_mul_eq_one hqi] at h
   rw [seminormalParam_bar_neg hqi, ← h]

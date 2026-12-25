@@ -2,7 +2,7 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Fin.VecNotation
 
 /-!

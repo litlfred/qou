@@ -173,10 +173,10 @@ theorem isUnit_pairScale (x : ℤ) :
 theorem seminormalRepEndOf_eq_conj_seminormalRep (m : ℕ) (hN : μ.cells.card = m + 1) :
     seminormalRepEndOf D.q D.qi D.q_mul_qi hq2 m hN
       = (((scaleEquiv _ (isUnit_pairScale D hq2)).trans (LinearEquiv.funCongrLeft R R
-          (SeminormalBridge.sytEquivFilling hN))).algConj R).toAlgHom.comp (seminormalRep D μ m) := by
+          (SeminormalBridge.sytEquivFilling hN))).conjAlgEquiv R).toAlgHom.comp (seminormalRep D μ m) := by
   set D' := SeminormalBridge.seminormalRepData D.q D.qi D.q_mul_qi hq2 with hD'
   have key : seminormalRep D' μ m
-      = ((scaleEquiv _ (isUnit_pairScale D hq2)).algConj R).toAlgHom.comp
+      = ((scaleEquiv _ (isUnit_pairScale D hq2)).conjAlgEquiv R).toAlgHom.comp
           (seminormalRep D μ m) := by
     refine Hecke.hom_ext R D.q D.qi m fun i => ?_
     have h1 := seminormalRep_σ D' μ m i
@@ -211,7 +211,7 @@ theorem seminormalRep_surjective (μ : YoungDiagram) (m : ℕ) :
   by_cases hN : μ.cells.card = m + 1
   · intro f
     set E := ((scaleEquiv _ (isUnit_pairScale D hq2)).trans (LinearEquiv.funCongrLeft R R
-      (SeminormalBridge.sytEquivFilling hN))).algConj R
+      (SeminormalBridge.sytEquivFilling hN))).conjAlgEquiv R
     obtain ⟨x, hx⟩ := seminormalRepEndOf_surjective D.q D.qi D.q_mul_qi hq2 m hN (E f)
     rw [seminormalRepEndOf_eq_conj_seminormalRep D hq2 m hN] at hx
     exact ⟨x, E.injective hx⟩

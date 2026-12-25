@@ -150,8 +150,8 @@ theorem corner_scalar_injective (n : ℕ) (x : TLFin K δ n) (hx : x * x = x) (h
 
 /-- The trace of the vacuum idempotent `δ⁻¹ e_0` is the unit `ε²`. -/
 theorem isUnit_tau_vacTL (hε : δ * ε = 1) : IsUnit (T.τ 1 (vacTL δ)) := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
-  have hε' : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
+  have hε' : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   have h := T.tr_markov 0 1
   rw [map_one, one_mul, T.tr_one, mul_one] at h
   have hg : gen δ 1 0 = e K δ adjFin (Fin.last 0) := gen_of_lt (by norm_num)
@@ -160,7 +160,7 @@ theorem isUnit_tau_vacTL (hε : δ * ε = 1) : IsUnit (T.τ 1 (vacTL δ)) := by
 
 theorem unit_scalar_injective :
     Function.Injective fun r : K => r • 𝟙 (𝟙_ (TLMonObj T hε)) :=
-  corner_scalar_injective 1 (vacTL δ) (vacTL_idem (isUnit_of_mul_eq_one δ ε hε))
+  corner_scalar_injective 1 (vacTL δ) (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε))
     (isUnit_tau_vacTL hε)
 
 /-! ## A one-strand circle around `p_n` -/
@@ -186,7 +186,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
   have hs := sR_eq_smul_dimR hc
   rw [dimR_jw hA hδ hι n hg', smul_smul] at hs
   have hAB : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel A hA
-  have hιu : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hιu : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have huw : A ^ 2 * Ring.inverse A ^ 2 = 1 := by rw [← mul_pow, hAB, one_pow]
   set B := Ring.inverse A with hB
   have hbal := qint_balance huw (n + 1)
@@ -264,7 +264,7 @@ theorem isSplit_jw_zero (hg : ∀ k ≤ 1, IsUnit (qint δ (k + 1)))
     (hg' : ∀ k ≤ 0, IsUnit (qint δ (k + 1))) :
     IsSplit (jwM T hε 0 hg' ⊗ strand T hε) (jwM T hε 1 hg) (𝟙_ (TLMonObj T hε)) :=
   (isSplit_capI 0 hg hg').congr (Iso.refl _) (Iso.refl _)
-    (eqToIso ((cornerM_congr _ (vacTL_idem (isUnit_of_mul_eq_one δ ε hε)) (capI_zero hg)).trans
+    (eqToIso ((cornerM_congr _ (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)) (capI_zero hg)).trans
       cornerM_vacTL))
 
 /-- **`p_{m+1} ⊗ V ≅ p_{m+2} ⊕ p_m`.** -/

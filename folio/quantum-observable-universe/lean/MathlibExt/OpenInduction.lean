@@ -101,7 +101,7 @@ theorem of_homeomorph (e : X ≃ₜ Y) (h : OpenInduction X) : OpenInduction Y :
       obtain ⟨U, hU, hxU, h⟩ := hloc (e x)
       refine ⟨e ⁻¹' U, hU.preimage e.continuous, hxU, fun W hW hWo hWc => ?_⟩
       refine h _ (fun y hy => by simpa using hW hy) (hWo.preimage e.symm.continuous) ?_
-      rw [← e.image_eq_preimage]
+      rw [← e.image_eq_preimage_symm]
       exact (e.image W).symm.contractibleSpace)
   simpa using key
 

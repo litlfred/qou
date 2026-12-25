@@ -76,7 +76,7 @@ theorem IsBring.weierstrass_transitive {k : Type*} [Field k] [IsAlgClosed k] {F 
     exact Hyperelliptic.IsBring.transcendental h h2 h5 hj (by
       rw [h0, zero_div]; exact isAlgebraic_zero)
   have h3 := hτ.comp hz σ hσ
-  simp only [Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self] at h3
+  simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at h3
   exact ⟨σ, (hU τ').unique ⟨hν', hτ'⟩ ⟨curvePoints_comp hν σ, h3⟩⟩
 
 end RiemannRoch

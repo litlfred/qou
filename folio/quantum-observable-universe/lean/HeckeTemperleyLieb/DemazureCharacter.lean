@@ -40,7 +40,7 @@ theorem demWord_append (u v : List (Fin n)) (f : MvPolynomial (Fin (n + 1)) ℤ)
   | nil => rfl
   | cons i t ih => rw [List.cons_append, demWord, ih, demWord]
 
-theorem castSucc_ne_succ' (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+theorem castSucc_ne_succ' (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
 
 /-- The two sides of a braid move give the same operator. -/
 theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :

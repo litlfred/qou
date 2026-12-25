@@ -111,7 +111,7 @@ theorem qint_of_cyclotomic {A : R} (hA : IsUnit A)
   · have h := hsub (k + 2)
     rw [hη, sub_self, neg_zero] at h
     exact (hd.mul_right_eq_zero).1
-      ((((isUnit_of_mul_eq_one u w huw).pow _).mul_left_eq_zero).1 h)
+      ((((IsUnit.of_mul_eq_one (a := u) w huw).pow _).mul_left_eq_zero).1 h)
 
 /-- **Modularity at a root of the cyclotomic polynomial, over every commutative ring** in which
 `2 (k + 2)` is a unit: if `-A²` is a root of the cyclotomic polynomial of order `2 (k + 2)`, then

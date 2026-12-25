@@ -13,10 +13,14 @@ This is the two-strand case of the Jones-derivative identity `V′(1) = −3·lk
 general link case is not proved here.
 -/
 import QOU.Observations.RingMassLinkingNumber
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-! Archimedean step: T3 `hasDerivAt_inv_pow_one`. The remaining 7 statement(s) of this file are one per module in the `RingMassLinkingNumber/` chain; import `QOU.Transcendental.MassTheory.RingMassLinkingNumber.NotConstThree` for all of them. -/
 

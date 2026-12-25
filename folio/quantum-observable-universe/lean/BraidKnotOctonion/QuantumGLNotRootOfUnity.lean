@@ -155,7 +155,7 @@ theorem braidEnd_apply_word {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) (a :
       if w a.castSucc = w a.succ then q * v w
       else (if w a.castSucc < w a.succ then (q - qi) * v w else 0)
         + v (w ∘ Equiv.swap a.castSucc a.succ) := by
-  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   have hw : Function.update (Function.update w a.castSucc (w a.castSucc)) a.succ (w a.succ) = w := by
     simp
   have hs : Function.update (Function.update w a.castSucc (w a.succ)) a.succ (w a.castSucc)
@@ -211,7 +211,7 @@ theorem eq_zero_of_sorted {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) {ι : 
     push_neg at hanti
     obtain ⟨a, ha⟩ := hanti
     set u := w ∘ Equiv.swap a.castSucc a.succ with hu
-    have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+    have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
     have hlt : ∑ k : Fin (m + 1), (k : ℕ) * (u k : ℕ) < n := by
       rw [← hw]
       zify

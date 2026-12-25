@@ -108,7 +108,7 @@ theorem exists_equivariant (K : Subgroup D) [K.Normal] (Φ : D →* Wr (B ⧸ Z)
       funext j
       rw [mulAutArrow_apply]
       by_cases h : j = (Φ d).right i
-      · subst h; rw [Equiv.Perm.inv_apply_self]; simp
+      · subst h; rw [Equiv.Perm.inv_def, Equiv.symm_apply_apply]; simp
       · rw [Pi.mulSingle_eq_of_ne h, Pi.mulSingle_eq_of_ne]
         rintro rfl; exact h (by simp)
     show c * _ * c⁻¹ = MonoidHom.noncommPiCoprod ι hι (mulAutArrow (Φ d).right (Pi.mulSingle i x))

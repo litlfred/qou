@@ -50,7 +50,7 @@ theorem choose_mod_four {f M : ℕ} (hf : 1 ≤ f) (hM : M % 2 = 1) (h1 : 2 ^ f 
   obtain ⟨s, hs⟩ : ∃ s, 2 * M - 1 = 2 ^ f + s := ⟨2 * M - 1 - 2 ^ f, by omega⟩
   have hs' : s < 2 ^ f := by rw [pow_succ] at h2; omega
   have hD := choose_two_pow_add_odd hs'
-  have key := Nat.succ_mul_choose_eq (2 * M - 1) (2 ^ f)
+  have key := Nat.add_one_mul_choose_eq (2 * M - 1) (2 ^ f)
   rw [show (2 * M - 1).succ = 2 * M by omega, hs] at key
   rw [← hs] at key
   change 2 * M * Nat.choose (2 * M - 1) (2 ^ f) = X * (2 ^ f + 1) at key

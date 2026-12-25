@@ -188,7 +188,7 @@ theorem atSite_mul_atSite (A B : Fin 2 → Fin 2 → R) (k : Fin n) (v : Vec R n
     (atSite A k.castSucc * atSite B k.succ) v c
       = ∑ x, ∑ y, A (c k.castSucc) x * (B (c k.succ) y * v (put c k x y)) := by
   simp only [Module.End.mul_apply, atSite_apply, Finset.mul_sum,
-    Function.update_of_ne (Fin.castSucc_lt_succ k).ne', put]
+    Function.update_of_ne (Fin.castSucc_lt_succ (i := k)).ne', put]
 
 theorem atSite_pZ (m : Fin (n + 1)) (v : Vec R n 2) (c : ColorConfig n 2) :
     atSite pZ m v c = (if c m = 1 then 1 else -1) * v c := by

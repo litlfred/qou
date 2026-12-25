@@ -32,7 +32,7 @@ theorem regularAt_act {entry : ι → ι → A → ℂ} {good mer : ℂ × P × 
     have hd : AnalyticAt ℂ (fun w : ℂ => w / jfac γ x.2.2) x.1 :=
       analyticAt_id.div analyticAt_const hj
     refine ⟨n, ((analyticAt_const (v := jfac γ x.2.2 ^ n)).smul
-      (AnalyticAt.comp' (f := fun w : ℂ => w / jfac γ x.2.2) hn hd)).congr
+      (AnalyticAt.comp (f := fun w : ℂ => w / jfac γ x.2.2) hn hd)).congr
         (Filter.Eventually.of_forall fun w => ?_)⟩
     simp only [smul_eq_mul, Pi.mul_apply]
     rw [← mul_assoc, ← mul_pow, actPt, ← sub_div, mul_div_cancel₀ _ hj]
@@ -45,6 +45,6 @@ theorem regularAt_act {entry : ι → ι → A → ℂ} {good mer : ℂ × P × 
     (analyticAt_const.mul aτ).add analyticAt_const
   have h' : AnalyticAt ℂ (actPt (P := P) γ) x :=
     (analyticAt_fst.div aj hj).prod (((aj.inv hj).smul au).prod (an.div aj hj))
-  exact AnalyticAt.comp' (f := actPt γ) (hF.1 (hgood γ _ hj h) i k) h'
+  exact AnalyticAt.comp (f := actPt γ) (hF.1 (hgood γ _ hj h) i k) h'
 
 end QOU.QCalculus.GaroufalidisWheelerSlash

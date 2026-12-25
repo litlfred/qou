@@ -287,7 +287,7 @@ theorem genPerm_apply (i : Fin m) (j : Fin (m + 1)) :
 theorem cliff_weylGen_σ (i : Fin m) (j : Fin (m + 1)) : ∃ x : ZMod 2,
     (cliff hs m (σ i) : Op R (Vec m)) * weylGen R j = sgn R x • (weylGen R (genPerm i j) * cliff hs m (σ i)) := by
   have c2 : ∀ l : Vec m →+ ZMod 2, l + l = 0 := fun l => by ext S; exact CharTwo.add_self_eq_zero _
-  have hl : i.castSucc < i.succ := Fin.castSucc_lt_succ i
+  have hl : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := i)
   rw [cliff_σ, genPerm_apply]
   by_cases h1 : j = i.castSucc
   · subst h1
@@ -339,7 +339,7 @@ theorem cliff_gen (b : Braid m) : ∀ j : Fin (m + 1), ∃ x : ZMod 2,
     intro j
     obtain ⟨a, ha⟩ := hx ((permHom m x)⁻¹ j)
     refine ⟨a, ?_⟩
-    rw [Perm.apply_inv_self] at ha
+    rw [Perm.inv_def, Equiv.apply_symm_apply] at ha
     have h1 : (cliff hs m x : Op R (Vec m)) * cliff hs m x⁻¹ = 1 := by
       rw [← cliff_mul, mul_inv_cancel, _root_.map_one, Units.val_one]
     have h2 : (cliff hs m x⁻¹ : Op R (Vec m)) * cliff hs m x = 1 := by

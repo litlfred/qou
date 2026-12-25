@@ -128,7 +128,7 @@ theorem le_longest (w : Perm (Fin (n + 1))) : Le w (longest n) := by
       have h2 : (longest n)⁻¹ = longest n := 
         inv_eq_of_mul_eq_one_left (Equiv.ext fun x => Fin.rev_rev x)
       rw [Asc, h2] at h
-      exact absurd (Fin.rev_lt_rev.1 h) (Fin.castSucc_lt_succ i).asymm
+      exact absurd (Fin.rev_lt_rev.1 h) (Fin.castSucc_lt_succ (i := i)).asymm
     exact h1 ▸ (if_pos hu : star i u = _) ▸ ih.star i
 
 /-- The rank order is the Bruhat order of the Coxeter system. -/

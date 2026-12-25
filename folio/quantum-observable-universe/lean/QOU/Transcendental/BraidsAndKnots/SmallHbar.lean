@@ -24,3 +24,8 @@ holds the declarations other ratchets count and the ones on their dependency pat
 Names and namespaces are unchanged.
 
 -/
+/-- `NormedSpace.exp` lemmas need a `ℚ`-algebra structure; restrict scalars from `ℂ`
+(Lean v4.35 port: Mathlib now states them over `ℚ`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfCR : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+

@@ -51,7 +51,7 @@
   its height.
 -/
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Nat.Choose.Bounds
@@ -63,11 +63,17 @@ namespace Polynomial
 
 /-! Archimedean step: T3 `mahlerMeasure_X_sub_C`. The remaining 11 statement(s) of this file are one per module in the `MahlerJensen/` chain; import `QOU.Transcendental.MathlibExt.MahlerJensen.MahlerMeasureLeSumInt` for all of them. -/
 
+/- Port note (Lean v4.35 / Mathlib 56a0058): Mathlib now ships declarations named
+`mahlerMeasure_X_sub_C`, `mahlerMeasure_eq_leadingCoeff_mul_prod_roots`,
+`norm_coeff_le_choose_mul_mahlerMeasure`, `mahlerMeasure_le_sum_norm_coeff` and
+`Multiset.norm_prod`. The local versions below keep their statements and proofs and carry a
+prime to avoid the name clash. -/
+
 /-- **The Mahler measure of a linear factor:** `M(X − a) = max(1, ‖a‖)`.
 
 This is Jensen's formula for a single root.  Mathlib supplies the analytic content
 (`circleAverage_log_norm_sub_const_eq_posLog`) but does not connect it to `mahlerMeasure`. -/
-theorem mahlerMeasure_X_sub_C (a : ℂ) :
+theorem mahlerMeasure_X_sub_C' (a : ℂ) :
     (X - C a : ℂ[X]).mahlerMeasure = max 1 ‖a‖ := by
   have hne : (X - C a : ℂ[X]) ≠ 0 := X_sub_C_ne_zero a
   have hpos : (0 : ℝ) < max 1 ‖a‖ := lt_of_lt_of_le one_pos (le_max_left _ _)

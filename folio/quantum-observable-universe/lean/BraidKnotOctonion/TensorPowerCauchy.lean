@@ -203,7 +203,7 @@ theorem coords_perm (σ : G m) (t : PowMod R (Fin d → R) (m + 1)) (w : Fin (m 
 /-- In the coordinates by words, the group algebra acts as `H_n(1)` does through Jimbo's formula. -/
 theorem coords_groupEquiv_smul (x : H (1 : Rˣ) m) (t : PowMod R (Fin d → R) (m + 1)) :
     coords R d m (groupEquiv R m x • t) = act d m 1 x (coords R d m t) := by
-  have key : (LinearEquiv.algConj R (coords R d m)).toAlgHom.comp
+  have key : (LinearEquiv.conjAlgEquiv R (coords R d m)).toAlgHom.comp
       ((Algebra.lsmul R R (PowMod R (Fin d → R) (m + 1))).comp (groupEquiv R m).toAlgHom)
       = act d m 1 := by
     refine Hecke.hom_ext R _ _ m fun i => LinearMap.ext fun v => funext fun w => ?_

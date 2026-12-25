@@ -108,7 +108,7 @@ theorem trace_eq_sum_single {κ : Type*} [Fintype κ] [DecidableEq κ] (f : Modu
       (Pi.single i 1) := by
     refine LinearMap.ext fun v => ?_
     conv_lhs => rw [← Finset.univ_sum_single (f v)]
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
       LinearMap.comp_apply, LinearMap.coe_proj, Function.eval]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Pi.single_smul, smul_eq_mul, mul_one]

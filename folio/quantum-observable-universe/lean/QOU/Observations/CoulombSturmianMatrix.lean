@@ -54,7 +54,7 @@ theorem lagA_recurrence (a c : R) (n : ℕ) :
           = ((n + 1).choose k : R) + ((n + 1).choose (k + 1) : R) := by
         rw [Nat.choose_succ_succ]; push_cast; ring
       have c4 : (((n + 1).choose k : ℕ) : R) * ((n : R) + 1 - k) = ((n : R) + 1) * n.choose k := by
-        have h := congrArg (Nat.cast : ℕ → R) (Nat.succ_mul_choose_eq n k)
+        have h := congrArg (Nat.cast : ℕ → R) (Nat.add_one_mul_choose_eq n k)
         have h2 := congrArg (Nat.cast : ℕ → R) (Nat.choose_succ_right_eq (n + 1) k)
         simp only [Nat.succ_eq_add_one] at h
         rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega)] at h2

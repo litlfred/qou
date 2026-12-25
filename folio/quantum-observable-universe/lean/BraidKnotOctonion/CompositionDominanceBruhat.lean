@@ -67,14 +67,14 @@ theorem isRowStandard_iff_isDistinguishedL (c : Composition N) (e : Perm (Fin N)
     · exact hlt
     · exact absurd (e⁻¹.injective heq) (ne_of_lt hab)
     · have := hd (e⁻¹ b) (e⁻¹ a) (by simpa using hidx.symm) hgt
-      simp only [Equiv.Perm.apply_inv_self] at this
+      simp only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
       exact absurd hab (not_lt.mpr this.le)
   · intro hd X Y hidx hXY
     rcases lt_trichotomy (e X) (e Y) with hlt | heq | hgt
     · exact hlt
     · exact absurd (e.injective heq) (ne_of_lt hXY)
     · have := hd (e Y) (e X) (by simpa using hidx.symm) hgt
-      simp only [Equiv.Perm.inv_apply_self] at this
+      simp only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] at this
       exact absurd hXY (not_lt.mpr this.le)
 
 /-- The number of labels below `m` lying in rows `0, …, i` of the `c`-tableau with

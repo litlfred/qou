@@ -219,7 +219,7 @@ lemma ord_dvd (f : Fin n → ℕ) : ord f ∣ n.factorial := by
       mul_mem' := fun {a b} ha hb i => (ha (b i)).trans (hb i)
       one_mem' := fun _ => rfl
       inv_mem' := fun {a} ha i => by
-        have := ha (a⁻¹ i); rw [Perm.apply_inv_self] at this; exact this.symm }
+        have := ha (a⁻¹ i); rw [Perm.inv_def, Equiv.apply_symm_apply] at this; exact this.symm }
   have h := Subgroup.card_subgroup_dvd_card G
   rw [Nat.card_eq_fintype_card (α := Perm (Fin n)), Fintype.card_perm, Fintype.card_fin] at h
   rwa [show ord f = Nat.card G from by

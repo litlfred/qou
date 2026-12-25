@@ -64,3 +64,4 @@ theorem im_neg_div {z : ℂ} : (-z / (1 - z)).im = -z.im / Complex.normSq (1 - z
   rw [Complex.div_im]; simp; ring
 
 end QOU.KZ.KZHalfMonodromy
+    all_goals try simp

@@ -90,7 +90,7 @@ theorem rowsCoord_apply (ν : Fin (n + 1) → ℕ) (f : rows A m ν) (M : rowSet
 
 /-- Endomorphisms of `rows ν` in coordinates. -/
 noncomputable def coordE (A : Type*) [CommRing A] (m : ℕ) (ν : Fin (n + 1) → ℕ) : Module.End A (rows A m ν) ≃ₐ[A] Module.End A (rowSet m ν → A) :=
-  (rowsCoord A m ν).algConj A
+  (rowsCoord A m ν).conjAlgEquiv A
 
 theorem coordE_apply (ν : Fin (n + 1) → ℕ) (T : Module.End A (rows A m ν)) (v : rows A m ν) :
     coordE A m ν T (rowsCoord A m ν v) = rowsCoord A m ν (T v) := by

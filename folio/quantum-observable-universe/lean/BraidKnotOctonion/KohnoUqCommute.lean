@@ -254,7 +254,7 @@ theorem embedPair_commute_multiDiag {N : ℕ} (j : Fin N)
     Commute (embedPair j.castSucc j.succ M) (multiDiag (n := N + 1) K Kinv X) := by
   have hp : ((j.castSucc : Fin (N + 1)) : ℕ) = j := Fin.coe_castSucc j
   have hp' : ((j.succ : Fin (N + 1)) : ℕ) = j + 1 := Fin.val_succ j
-  have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ j
+  have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ (i := j)
   have hne : j.castSucc ≠ j.succ := hlt.ne
   set F : Fin (N + 1) → Fin (N + 1) → Matrix (Fin d) (Fin d) R :=
     fun k l => if l < k then K else if l = k then X else Kinv with hF
@@ -311,7 +311,7 @@ theorem kohno_uq_typeA {s si : R} (hs : s * si = 1) {N : ℕ} {i i1 : Fin d}
       Commute (embedPair (n := N + 1) j.castSucc j.succ (kohnoTR (s ^ 2)))
         (siteProd fun _ => cartanDiag s si i) := by
   have hq : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hs, one_pow]
-  have hne : (j.castSucc : Fin (N + 1)) ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : (j.castSucc : Fin (N + 1)) ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   refine ⟨?_, ?_, embedPair_commute_siteProd hne _ (commute_kron_diag hq _)⟩
   · exact embedPair_commute_multiDiag j (commute_kron_diag hq _) (commute_kron_diag hq _)
       (commute_coproduct hs hi1 (Or.inl ⟨rfl, rfl⟩))

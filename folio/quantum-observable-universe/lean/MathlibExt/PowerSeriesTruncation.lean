@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.Antidiag.Prod
 
 /-!
 # Truncated power series as operators

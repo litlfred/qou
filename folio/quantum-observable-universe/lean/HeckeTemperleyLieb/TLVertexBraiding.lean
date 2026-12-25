@@ -137,7 +137,7 @@ theorem braiding_cap :
 
 theorem vacIdem_cross : vacIdem (T := T) (hε := hε) ≫ βG hε A ι (GObj.mk 0) (GObj.mk 0) =
     (-(ι * Ring.inverse A ^ 3)) • vacIdem := by
-  have hu : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hu : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   have h : vacIdem (T := T) (hε := hε) = Ring.inverse δ • evG := by
     rw [evG_eq_smul_vacIdem, smul_smul, Ring.inverse_mul_cancel _ hu, one_smul]
   rw [h, Linear.smul_comp, evG_cross hA hδ, smul_comm]
@@ -365,7 +365,7 @@ theorem monodromy (i : ℕ) (hi : i + 1 ≤ k)
     MonoidalLinear.whiskerLeft_smul, id_whiskerRight, MonoidalCategory.whiskerLeft_id]
     at h1
   simp only [Linear.smul_comp, Linear.comp_smul, Category.comp_id, Category.assoc, smul_smul] at h1
-  have hι' : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hι' : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have hu : IsUnit (ι ^ (i * i) * A ^ (i * (i + 2)) * (ι * A ^ 3)) :=
     ((hι'.pow _).mul (hA.pow _)).mul (hι'.mul (hA.pow _))
   have h2 : ι ^ ((i + 1) * (i + 1)) * A ^ ((i + 1) * (i + 1 + 2)) =
@@ -423,7 +423,7 @@ theorem isChannel_top (n : ℕ) (hn : n + n + 1 + 1 ≤ k) :
 omit hδ h0 hz hℓ in
 /-- `ι A` and the curl of the strand. -/
 theorem curl_mul : IsUnit (ι * A) ∧ -(ι * Ring.inverse A ^ 3) * (ι * A) ^ 3 = -1 := by
-  have hι' : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hι' : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have hAu : Ring.inverse A * A = 1 := Ring.inverse_mul_cancel A hA
   refine ⟨hι'.mul hA, ?_⟩
   linear_combination (-(ι ^ 2 - 1) * (Ring.inverse A * A) ^ 3) * hι -
@@ -433,7 +433,7 @@ theorem curl_mul : IsUnit (ι * A) ∧ -(ι * Ring.inverse A ^ 3) * (ι * A) ^ 3
 theorem isChannel_unit (hk : 2 ≤ k) :
     IsChannel (T := T) (hε := hε) hU hA hδ hι 0 0 0 (by omega) (by omega) := by
   letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-  have hδu : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδu : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   obtain ⟨e⟩ := nonempty_hom_obj_tensor (T := T) (hε := hε) hU hA hδ hι h0 hz hℓ 1 (by omega)
     1 (by omega) 0 (by omega)
   have hf : fusionN k 1 1 0 = 1 := by unfold fusionN; rw [if_pos (by omega)]

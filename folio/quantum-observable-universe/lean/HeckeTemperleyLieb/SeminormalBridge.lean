@@ -457,7 +457,7 @@ variable (qi : K) (hqi : q * qi = 1) (hq2 : GenericUnits q)
 forms in the repository are one construction, differing only in the choice of coupling. -/
 theorem seminormalRepEndOf_eq_conj (n : ℕ) (hN : μ.cells.card = n + 1) :
     seminormalRepEndOf q qi hqi hq2 n hN
-      = ((LinearEquiv.funCongrLeft K K (sytEquivFilling hN)).algConj K).toAlgHom.comp
+      = ((LinearEquiv.funCongrLeft K K (sytEquivFilling hN)).conjAlgEquiv K).toAlgHom.comp
           (SeminormalGeneral.seminormalRep (seminormalRepData q qi hqi hq2) μ n) := by
   refine Hecke.hom_ext K q qi n (fun i => ?_)
   have hσ := SeminormalGeneral.seminormalRep_σ (seminormalRepData q qi hqi hq2) μ n i

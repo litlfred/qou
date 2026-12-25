@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Small simplices centred at a point

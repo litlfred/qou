@@ -25,7 +25,7 @@ noncomputable def euclid (N n : ℕ) :
 /-- Operators on `(ℂ^N)^{⊗n}` as operators on the Euclidean space. -/
 noncomputable def opE (N n : ℕ) : Module.End ℂ (TPow ℂ (Fin N → ℂ) n) ≃ₐ[ℂ]
     (EuclideanSpace ℂ (Idx N n) →L[ℂ] EuclideanSpace ℂ (Idx N n)) :=
-  ((euclid N n).algConj ℂ).trans (Module.End.toContinuousLinearMap _)
+  ((euclid N n).conjAlgEquiv ℂ).trans (Module.End.toContinuousLinearMap _)
 
 /-- **`ρ` is analytic.** -/
 theorem analyticAt_vecRep {N : ℕ} {q q' : ℂ → ℂ} {d : ℂ → Fin N → ℂˣ} {κ₀ : ℂ}

@@ -78,13 +78,13 @@ theorem GWTheorem17b_of_extension {J : ℂ → ℂ → ℂ}
     (fun x h => ⟨fun _ => omegaExtInv_analyticAt hJa h, False.elim⟩) γ
   have an : ∀ τ ∈ cutPlane γ, ∀ z i k,
       AnalyticAt ℂ (fun p : ℂ × ℂ => H (p.1, u, p.2) i k) (z, τ) := fun τ hτ z i k =>
-    AnalyticAt.comp' (g := fun x => H x i k) (f := fun p : ℂ × ℂ => (p.1, u, p.2))
+    AnalyticAt.comp (g := fun x => H x i k) (f := fun p : ℂ × ℂ => (p.1, u, p.2))
       ((h2 (z, u, τ) hτ).1 trivial i k)
       (analyticAt_fst.prod (analyticAt_const.prod analyticAt_snd))
   refine ⟨{0}, fun z τ => H (z, u, τ), fun z τ hv hz => h1 _ ⟨hv.1.1, fun m n h => hz ?_⟩,
     fun τ hτ z _ => an τ hτ z, fun τ hτ i k z _ => ?_⟩
   · exact ⟨0, Finset.mem_singleton_self 0, m, n, by rw [zero_add]; exact h⟩
-  · exact (AnalyticAt.comp' (g := fun p : ℂ × ℂ => H (p.1, u, p.2) i k) (f := fun w : ℂ => (w, τ)) (an τ hτ z i k)
+  · exact (AnalyticAt.comp (g := fun p : ℂ × ℂ => H (p.1, u, p.2) i k) (f := fun w : ℂ => (w, τ)) (an τ hτ z i k)
       (analyticAt_id.prod analyticAt_const)).meromorphicAt
 
 end QOU.QCalculus.GaroufalidisWheelerFigureEight

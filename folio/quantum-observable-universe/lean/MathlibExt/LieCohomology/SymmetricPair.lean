@@ -44,7 +44,7 @@ variable (h : IsSymmetricPair K P S)
 include h
 
 /-- The projection of `L` onto `P` along `K`. -/
-noncomputable def proj : L →ₗ[R] P := Submodule.linearProjOfIsCompl P K.toSubmodule h.isCompl.symm
+noncomputable def proj : L →ₗ[R] P := Submodule.projectionOnto P K.toSubmodule h.isCompl.symm
 
 omit [LieModule R L M] in
 theorem proj_coe (y : P) : h.proj y = y := Submodule.linearProjOfIsCompl_apply_left _ y

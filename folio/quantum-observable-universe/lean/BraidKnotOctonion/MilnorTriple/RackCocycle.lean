@@ -194,7 +194,7 @@ theorem act_eq (b : Braid m) : ∀ t : Fin (m + 1) → X, ∀ a : A,
       intro a
       rw [map_inv, Equiv.Perm.inv_eq_iff_eq, hx]
       have h2 : w.act m x (w.act m x⁻¹ (t, 0)) = (t, 0) := by
-        rw [map_inv]; exact Equiv.Perm.apply_inv_self _ _
+        rw [map_inv]; exact Equiv.apply_symm_apply _ _
       have h3 : w.act m x⁻¹ (t, 0) = (w.col x⁻¹ t, w.total x⁻¹ t) := rfl
       rw [h3, hx] at h2
       have h4 := congrArg Prod.fst h2
@@ -291,7 +291,7 @@ theorem intertwine {T S : Type*} (F : Braid m →* Equiv.Perm T) (G : Braid m �
   | hinv x hx =>
     intro t
     have := hx (F x⁻¹ t)
-    rw [map_inv, Equiv.Perm.apply_inv_self] at this
+    rw [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     rw [map_inv, map_inv, Equiv.Perm.eq_inv_iff_eq, ← this]
 
 theorem Cocycle.col_eq (w : Q.Cocycle A) (b : Braid m) (t : Fin (m + 1) → X) :
@@ -426,7 +426,7 @@ theorem label_col {X C : Type*} {Q : Rack X} {m : ℕ} (f : X → C) (hf : ∀ x
   | hinv x hx =>
     intro t p
     have := hx (Q.braidCol x⁻¹ t) (perm m x⁻¹ p)
-    rw [Rack.braidCol_col_inv, map_inv, Equiv.Perm.apply_inv_self] at this
+    rw [Rack.braidCol_col_inv, map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     rw [map_inv]; exact this.symm
 
 end BraidKnotOctonion.MilnorTriple

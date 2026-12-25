@@ -232,8 +232,8 @@ theorem eul_mod_four {tri : T → Fin 3 → V} (hinj : ∀ t, Function.Injective
   -- the vertices
   have e4 : sign (s * r⁻¹) = (-1) ^ (Fintype.card X + (verts tri univ).card) := by
     have hσ : ∀ y z : X, N y.1 z.1 → ((s * r⁻¹) z).1 = (y.1.2, y.1.1) := fun y z h => by
-      rw [Perm.mul_apply, ← hr' y z h, Perm.inv_apply_self]; exact hs y
-    have hσ' : ∀ z : X, ∃ y : X, N y.1 z.1 := fun z => ⟨r⁻¹ z, by have := hr (r⁻¹ z); rwa [Perm.apply_inv_self] at this⟩
+      rw [Perm.mul_apply, ← hr' y z h, Perm.inv_def, Equiv.symm_apply_apply]; exact hs y
+    have hσ' : ∀ z : X, ∃ y : X, N y.1 z.1 := fun z => ⟨r⁻¹ z, by have := hr (r⁻¹ z); rwa [Perm.inv_def, Equiv.apply_symm_apply] at this⟩
     refine sign_eq_of_fibers _ (s * r⁻¹) (fun x => x.1.1) (fun x => ?_) (fun x y h => ?_) ?_
     · obtain ⟨y, hy⟩ := hσ' x
       change ((s * r⁻¹) x).1.1 = x.1.1

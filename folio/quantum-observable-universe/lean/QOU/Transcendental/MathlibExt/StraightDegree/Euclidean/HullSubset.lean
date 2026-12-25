@@ -27,7 +27,7 @@ theorem hull_subset {ι : Type*} [Fintype ι] (v : ι → E) :
   have h0 : r = ∑ i, c i := by simpa [geom] using congrArg (LinearMap.fst ℝ ℝ E) h
   have h2 : r • x = ∑ i, c i • v i := by simpa [geom] using congrArg (LinearMap.snd ℝ ℝ E) h
   have h1 : x = ∑ i, (r⁻¹ * c i) • v i := by
-    simp only [MulAction.mul_smul, ← Finset.smul_sum]
+    simp only [mul_smul, ← Finset.smul_sum]
     rw [← h2, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
   rw [h1]
   refine (convex_convexHull ℝ _).sum_mem (fun i _ => mul_nonneg (inv_nonneg.2 hr.le) (hc i)) ?_

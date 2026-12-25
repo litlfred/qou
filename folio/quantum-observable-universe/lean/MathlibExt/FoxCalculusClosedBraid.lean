@@ -44,7 +44,7 @@ def put {X : Type*} (i : Fin n) (a b : X) (Y : Fin (n + 1) → X) : Fin (n + 1) 
   Function.update (Function.update Y i.castSucc a) i.succ b
 
 theorem put_castSucc {X : Type*} (i : Fin n) (a b : X) (Y : Fin (n + 1) → X) : put i a b Y i.castSucc = a := by
-  rw [put, Function.update_of_ne (Fin.castSucc_lt_succ _).ne, Function.update_self]
+  rw [put, Function.update_of_ne (Fin.castSucc_lt_succ (i := _)).ne, Function.update_self]
 
 theorem put_succ {X : Type*} (i : Fin n) (a b : X) (Y : Fin (n + 1) → X) : put i a b Y i.succ = b :=
   Function.update_self _ _ _

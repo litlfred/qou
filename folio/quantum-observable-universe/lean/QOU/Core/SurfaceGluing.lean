@@ -55,7 +55,7 @@ theorem IsSurf.relab {E : Glue S (Fin 3)} (h : IsSurf E) (ρ : S → Equiv.Perm 
     obtain ⟨rfl, h2⟩ := Prod.mk.inj heq
     refine h.ne e (Prod.ext rfl ?_)
     change ρ s' (σ ((ρ s')⁻¹ (ρ s' k))) = ρ s' k
-    rw [Equiv.Perm.inv_apply_self, h2]
+    rw [Equiv.Perm.inv_def, Equiv.symm_apply_apply, h2]
 
 /-- The old edge on which an outer edge of a new triangle lies. -/
 def down [DecidableEq S] (f g s : S) (k : Fin 3) : S × Equiv.Perm (Fin 3) :=
@@ -235,13 +235,13 @@ theorem IsSurf.flip (h : IsSurf E) (hfg : f ≠ g) (hd : E f 2 g 1) : IsSurf (E.
         · rw [hn, h2] at e'
           obtain ⟨a, b⟩ := h.unique e' hd
           refine this ⟨.inr a, ?_⟩
-          have h3 := Equiv.Perm.inv_apply_self σ₁ ((down f g s k).2 k)
+          have h3 := Equiv.symm_apply_apply σ₁ ((down f g s k).2 k)
           rw [b, h2] at h3
           exact h3.symm
         · rw [hn, h2] at e'
           obtain ⟨a, b⟩ := h.unique e' hd'
           refine this ⟨.inl a, ?_⟩
-          have h3 := Equiv.Perm.inv_apply_self σ₁ ((down f g s k).2 k)
+          have h3 := Equiv.symm_apply_apply σ₁ ((down f g s k).2 k)
           rw [b, h2] at h3
           exact h3.symm
       obtain ⟨s', k', h1, h2, h3⟩ := (exists_down hfg).1 _ _ hn
@@ -261,7 +261,7 @@ theorem IsSurf.flip (h : IsSurf E) (hfg : f ≠ g) (hd : E f 2 g 1) : IsSurf (E.
       · exact hfg (b.symm.trans (h1.trans a))
     · refine h.ne e (Prod.ext (by rw [h1, h2]) ?_)
       change (down f g s' (σ k)).2 (σ ((down f g s k).2⁻¹ ((down f g s k).2 k))) = _
-      rw [Equiv.Perm.inv_apply_self, h1, h2]
+      rw [Equiv.Perm.inv_def, Equiv.symm_apply_apply, h1, h2]
 
 end Glue
 

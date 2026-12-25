@@ -192,7 +192,7 @@ theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [CommRing K] [IsReduce
   have hu : IsUnit ((Equiv.Perm.sign (Equiv.prodComm ι ι) : ℤ) : K) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.prodComm ι ι)) with h | h <;> simp [h]
   rw [hu.mul_right_eq_zero]
-  exact IsReduced.pow_eq_zero_iff (by positivity)
+  exact pow_eq_zero_iff (by positivity)
 
 /-! ### Nondegeneracy, read off the entries -/
 

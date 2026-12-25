@@ -275,7 +275,7 @@ theorem graph_injective (hf : Leads f) (hg : Leads g) (h : graph f = graph g) : 
 
 theorem exists_graph_eq (r : V) {T : SimpleGraph V} (hT : T.IsTree) :
     ∃ f : {x // x ≠ r} → V, Leads f ∧ graph f = T := by
-  have hc := hT.isConnected
+  have hc := hT.connected
   have hnext : ∀ x : {x // x ≠ r}, ∃ y, T.Adj x y ∧ T.dist y r < T.dist x r := by
     intro x
     obtain ⟨x, hx⟩ := x

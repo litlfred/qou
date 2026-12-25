@@ -180,7 +180,7 @@ theorem nest_pairing_seg (T : MarkovTower δ ε) (H : GraphAction T A w) (n : �
   obtain ⟨c, hc⟩ := exists_nest (T := T) H hε hμ n (n + n + 1) rfl
   refine ⟨c, fun u v g h0 hn => ?_⟩
   obtain ⟨W, P, ⟨h1, h2⟩, h3⟩ := hc g g rfl
-  have hε' : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hε' : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   refine ⟨hε'.unit * W, fun l hl => ?_⟩
   have hcl := closed_prod hl (closed_revInd (K := K) h0 hn)
   rw [show n + 1 + (n + 1) = n + n + 1 + 1 by omega] at hcl

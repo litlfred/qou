@@ -417,7 +417,7 @@ theorem isBlock_of_standard (w : List (Fin m)) (hw : Standard w) : IsBlock w := 
 /-! ## Products of blocks are Jones normal forms -/
 
 theorem elems_toFinset {l : List (Fin m)} (h : l.Pairwise (· < ·)) : elems l.toFinset = l := by
-  refine List.Sorted.eq_of_mem_iff (r := (· < ·)) ((List.pairwise_lt_finRange m).sublist List.filter_sublist) h fun k => ?_
+  refine List.Pairwise.eq_of_mem_iff (r := (· < ·)) ((List.pairwise_lt_finRange m).sublist List.filter_sublist) h fun k => ?_
   simp [elems]
 
 theorem zipWith_fst_snd (l : List (Fin m × Fin m)) :

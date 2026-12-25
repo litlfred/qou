@@ -51,11 +51,9 @@ variable [Ring C] [Algebra k C]
 theorem two_mul {f g : E →ₐ[k] C} (H : Comm f g) (s t : E ⊗[k] E) :
     two f g (s * t) = two f g s * two f g t := by
   induction s with
-  | zero => simp
   | add s s' hs hs' => simp only [add_mul, map_add, hs, hs']
   | tmul x y =>
     induction t with
-    | zero => simp
     | add t t' ht ht' => simp only [mul_add, map_add, ht, ht']
     | tmul x' y' =>
       simp only [Algebra.TensorProduct.tmul_mul_tmul, two_tmul, map_mul]
@@ -67,7 +65,6 @@ theorem two_mul {f g : E →ₐ[k] C} (H : Comm f g) (s t : E ⊗[k] E) :
 theorem map_two {D : Type*} [Ring D] [Algebra k D] (φ : C →ₐ[k] D) (f g : E →ₐ[k] C)
     (s : E ⊗[k] E) : φ (two f g s) = two (φ.comp f) (φ.comp g) s := by
   induction s with
-  | zero => simp
   | add s s' hs hs' => simp only [map_add, hs, hs']
   | tmul x y => simp
 
@@ -75,7 +72,6 @@ theorem map_two {D : Type*} [Ring D] [Algebra k D] (φ : C →ₐ[k] D) (f g : E
 theorem commute_two {f g : E →ₐ[k] C} {c : C} (hf : ∀ x, Commute c (f x))
     (hg : ∀ x, Commute c (g x)) (s : E ⊗[k] E) : Commute c (two f g s) := by
   induction s with
-  | zero => simp
   | add s s' hs hs' => rw [map_add]; exact hs.add_right hs'
   | tmul x y => exact (hf x).mul_right (hg y)
 
@@ -120,7 +116,6 @@ theorem IsFlip.mul_right (hP : IsFlip P) (H : Comm f g) (x : E) :
 theorem IsFlip.move₁ (hP : IsFlip P) (H : Comm f g) (hf : Comm f e) (hg : Comm g e)
     (s : E ⊗[k] E) : two f g P * two f e s = two g e s * two f g P := by
   induction s with
-  | zero => simp
   | add s s' hs hs' => simp only [map_add, mul_add, add_mul, hs, hs']
   | tmul x y =>
     have hc : Commute (e y) (two f g P) :=

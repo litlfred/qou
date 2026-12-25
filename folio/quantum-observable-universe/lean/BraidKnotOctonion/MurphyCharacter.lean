@@ -61,7 +61,7 @@ theorem exists_word (z : M) (u : Perm (Fin (n + 1))) :
     obtain ⟨i, hi⟩ : ∃ i : Fin n, ¬ u i.castSucc < u i.succ := by
       by_contra hcon; push_neg at hcon; exact hu1 (eq_one_of_no_descent u hcon)
     have hdesc : u i.succ < u i.castSucc :=
-      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ i |>.ne (u.injective h.symm))
+      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ (i := i) |>.ne (u.injective h.symm))
     have h1 : u * sw i * sw i = u := by rw [mul_assoc, Equiv.swap_mul_self, mul_one]
     have hasc : (u * sw i) i.castSucc < (u * sw i) i.succ := by
       simp only [Perm.mul_apply, sw, Equiv.swap_apply_left, Equiv.swap_apply_right]

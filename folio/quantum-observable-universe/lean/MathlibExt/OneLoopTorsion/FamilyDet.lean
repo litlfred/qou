@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Determinants of families of vectors

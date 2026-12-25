@@ -1,7 +1,11 @@
 import QOU.Nuclear.NucleonSplitGibbsEnergy
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.Core.NucleonSplitGibbsEnergyAnalytic
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The Gibbs map of the nucleon split: the analytic part: the archimedean step
@@ -38,3 +42,4 @@ noncomputable def fSplit (b q : ℝ) : ℝ := -(-2 * Real.log q) / b
 noncomputable def tsSplit (b b' q : ℝ) : ℝ := uSplit b' q - fSplit b q
 
 end QOU.QBeta.NucleonSplitGibbsEnergy
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))

@@ -15,7 +15,7 @@ cannot: say what the system *is*, and show it is underdetermined.
 below `c` vanishes", and `coeff_translate_eq_sum` shows each of those is linear in `P`'s
 coefficients with matrix `translateMatrix`.
 
-⚠ `translateMatrix` is defined as `coeff i (translate α (monomial n 1))` rather than by the
+⚠ `translateMatrix` is defined as `(translate α (monomial n 1)).coeff i` rather than by the
 closed form `∏_h binom(n_h, i_h)·α_h^{n_h−i_h}`.  The closed form is a multivariate binomial
 theorem and is **not needed for the system** — only for the `house` bound, which is the piece
 still missing.  `RothIndex` records that `coeff_translate` does not exist at this Mathlib pin.
@@ -91,7 +91,7 @@ translate-coefficient of weight below `c` vanishes — a finite set of linear co
 theorem le_index_iff_coeff_eq_zero [DecidableEq σ] (d : σ → ℕ) (α : σ → R)
     (P : MvPolynomial σ R) (c : ℚ) :
     ((c : ℚ) : WithTop ℚ) ≤ index d α P ↔
-      ∀ i, idxWeight d i < c → coeff i (translate α P) = 0 := by
+      ∀ i, idxWeight d i < c → (translate α P).coeff i = 0 := by
   rw [le_index_iff]
   constructor
   · intro h i hi
@@ -502,19 +502,19 @@ theorem seminorm_translateMatrix_le [DecidableEq σ] {f : R → ℝ} (hf : Submu
       have htr : translate α (monomial n 1)
           = (X j + C (α j)) * translate α (monomial n' 1) := by
         rw [hmono, translate, map_mul, aeval_X, ← translate]
-      have hT : ∀ k : σ →₀ ℕ, f (coeff k (translate α (monomial n' 1))) ≤ (2 * B) ^ N :=
+      have hT : ∀ k : σ →₀ ℕ, f ((translate α (monomial n' 1)).coeff k) ≤ (2 * B) ^ N :=
         fun k => ih n' hsum' k
-      have h1 : f (coeff i (X j * translate α (monomial n' 1))) ≤ (2 * B) ^ N := by
+      have h1 : f ((X j * translate α (monomial n' 1)).coeff i) ≤ (2 * B) ^ N := by
         rw [coeff_X_mul']
         split_ifs
         · exact hT _
         · rw [hf.map_zero]; positivity
-      have h2 : f ((α j) * coeff i (translate α (monomial n' 1))) ≤ B * (2 * B) ^ N :=
+      have h2 : f ((α j) * (translate α (monomial n' 1)).coeff i) ≤ B * (2 * B) ^ N :=
         le_trans (hf.mul_le _ _) (mul_le_mul (hα j) (hT i) (hf.nonneg _) hB0)
       have hcoeff : translateMatrix α i n
-          = coeff i (X j * translate α (monomial n' 1))
-            + (α j) * coeff i (translate α (monomial n' 1)) := by
-        rw [translateMatrix, htr, add_mul, coeff_add, coeff_C_mul]
+          = (X j * translate α (monomial n' 1)).coeff i
+            + (α j) * (translate α (monomial n' 1)).coeff i := by
+        rw [translateMatrix, htr, add_mul, MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul]
       rw [hcoeff]
       refine le_trans (hf.add_le _ _) (le_trans (add_le_add h1 h2) ?_)
       rw [pow_succ]

@@ -26,7 +26,7 @@ variable {G : Type*} [Group G]
 /-- If 4 divides the order of the normaliser of a Sylow 7-subgroup of order 7, then an element of
 order 2 centralises it. -/
 theorem exists_involution [Finite G] [Fact (Nat.Prime 7)] (P : Sylow 7 G) (hP : Nat.card P = 7)
-    (hN : 4 ∣ Nat.card (P : Subgroup G).normalizer) :
+    (hN : 4 ∣ Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G))) :
     ∃ t : G, orderOf t = 2 ∧ ∀ x ∈ P, t * x = x * t := by
   have key := card_dvd_of_injective _
     (QuotientGroup.kerLift_injective (P : Subgroup G).normalizerMonoidHom)
@@ -69,7 +69,7 @@ theorem exists_commuting_involution (hG : Nat.card G = 420) :
   rw [h3] at h2
   have h4 := (P : Subgroup G).normalizer.card_mul_index
   rw [← P.card_eq_index_normalizer, hG] at h4
-  have h5 : 4 ∣ Nat.card (P : Subgroup G).normalizer := by
+  have h5 : 4 ∣ Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G)) := by
     have h6 := Nat.le_of_dvd (by norm_num) h2
     generalize Nat.card (Sylow 7 G) = n at *
     interval_cases n <;> first | omega | (exfalso; revert h1; decide)
@@ -168,7 +168,7 @@ theorem nonempty_mulEquiv_perm_four (hG : Nat.card G = 24)
     DFunLike.congr_fun (MonoidHom.mem_ker.1 hx) Q
   have hnorm : ∀ x ∈ φ.ker, ∀ Q : Sylow 3 G, x ∈ (Q : Subgroup G).normalizer := fun x hx Q =>
     Sylow.smul_eq_iff_mem_normalizer.1 (hker x hx Q)
-  have hN : Nat.card (P : Subgroup G).normalizer = 6 := by
+  have hN : Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G)) = 6 := by
     have h4 := (P : Subgroup G).normalizer.card_mul_index
     rw [← P.card_eq_index_normalizer, hG, hn] at h4
     omega

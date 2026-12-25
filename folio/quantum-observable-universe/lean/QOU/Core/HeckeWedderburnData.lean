@@ -237,7 +237,7 @@ theorem s_apply_succ (i : Fin n) : s i i.succ = i.castSucc := by simp [s]
 theorem mem_invs_adj (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) (hd : desc i v) :
     (i.castSucc, i.succ) ∈ invs n v := by
   simp only [invs, Finset.mem_filter, Finset.mem_univ, true_and]
-  exact ⟨Fin.castSucc_lt_succ i, hd⟩
+  exact ⟨Fin.castSucc_lt_succ (i := i), hd⟩
 
 theorem card_invs_lt (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) (hd : desc i v) :
     (invs n (v * s i)).card < (invs n v).card := by
@@ -255,7 +255,7 @@ theorem card_invs_lt (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) (hd : desc i v) 
       have ha : a = i.succ := (s i).injective (he.1.trans (s_apply_succ i).symm)
       have hb : b = i.castSucc := (s i).injective (he.2.trans (s_apply_castSucc i).symm)
       subst ha hb
-      exact absurd (lt_trans hab (Fin.castSucc_lt_succ i)) (lt_irrefl _)
+      exact absurd (lt_trans hab (Fin.castSucc_lt_succ (i := i))) (lt_irrefl _)
   · rintro p hp
     simp only [Finset.mem_map, invs, Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
     obtain ⟨⟨a, b⟩, ⟨hab, hv⟩, rfl⟩ := hp

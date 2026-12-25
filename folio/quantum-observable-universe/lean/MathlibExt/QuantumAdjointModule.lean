@@ -41,7 +41,7 @@ namespace QWt
 
 variable {n : ℕ}
 
-lemma clt (i : Fin n) : i.castSucc < i.succ := Fin.castSucc_lt_succ i
+lemma clt (i : Fin n) : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := i)
 
 /-! ### A graph on the off-diagonal pairs -/
 

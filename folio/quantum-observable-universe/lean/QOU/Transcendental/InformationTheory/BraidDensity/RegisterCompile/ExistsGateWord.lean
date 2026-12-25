@@ -42,7 +42,7 @@ theorem exists_gate_word {C d : ℕ} (H : Compiles B h₁ h₂ hne C d) (m : ℕ
           z • encode (codeS_injective h₁ h₂ hne m) (act i.castSucc i.succ U ψ)‖ ≤
             (1 / 2) ^ k * ‖ψ‖ := by
   obtain ⟨Y, _, e, Φ, J, hΦ, hcode, hbits, hctx, hres⟩ := exists_slot h₁ h₂ hne m i
-  have hij : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hij : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hact : ∀ (ψ : Reg (m + 2)) y, restr (fun b => e.symm (y, b)) (act i.castSucc i.succ U ψ) =
       U.1 (restr (fun b => e.symm (y, b)) ψ) := by
     intro ψ y

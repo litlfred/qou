@@ -108,7 +108,7 @@ theorem dnC_upD (hε : δ * ε = 1) (b : ℕ) :
     rw [cap_cup' H, smul_smul, mul_comm ε δ, hε, one_smul, dnC_upD hε b k z]
 
 theorem ring_inverse_eq (hε : δ * ε = 1) : Ring.inverse δ = ε := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   calc Ring.inverse δ = Ring.inverse δ * (δ * ε) := by rw [hε, mul_one]
     _ = ε := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hδ, one_mul]
 

@@ -64,7 +64,7 @@ theorem perm_two (π : Equiv.Perm ι) (x y : ι) : P π * (p x * p y) = p (π x)
 
 omit [DecidableEq ι] in
 theorem two_perm (π : Equiv.Perm ι) (x y : ι) : p x * p y * P π = P π * (p (π⁻¹ x) * p (π⁻¹ y)) := by
-  rw [h.perm_two, Equiv.Perm.apply_inv_self, Equiv.Perm.apply_inv_self]
+  rw [h.perm_two, Equiv.Perm.inv_def, Equiv.apply_symm_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 theorem gRes_eq (x y : ι) : gRes P p x y = p x * p y * P (Equiv.swap x y) := by
   rw [gRes, h.perm_two, Equiv.swap_apply_left, Equiv.swap_apply_right, (h.comm y x).eq]

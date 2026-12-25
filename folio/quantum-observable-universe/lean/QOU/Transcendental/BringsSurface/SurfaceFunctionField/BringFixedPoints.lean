@@ -63,7 +63,7 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
     rw [e] at h3
     exact (hv p).unique (hn p) (hc p) h3 (hF0 p) fun e => hF0 q (funext fun i => by
       have := congrFun e (π⁻¹ i)
-      rwa [Perm.apply_inv_self] at this)
+      rwa [Perm.inv_def, Equiv.apply_symm_apply] at this)
   · rw [ncard_fixedBy_congr pt Ψ h, MulEquiv.trans_apply, Ψ.apply_symm_apply]
     exact h2 π r hr hπ
 

@@ -49,7 +49,7 @@ theorem hasDerivAt_kzBraidRepOf_zero (hΩ : General.FourT Ω) (hP : General.Equi
     rw [← map_mul, adjSwap, Equiv.swap_mul_self, map_one]
   have conj (a b) : P (adjSwap j) * Ω a b * P (adjSwap j) = Ω (adjSwap j a) (adjSwap j b) := by
     rw [hP.1, mul_assoc, hss, mul_one]
-  have hjj : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hjj : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   -- both sides solve the same differential equation
   have hV' : ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt
       (fun t => V t + P (adjSwap j) * V t * P (adjSwap j))

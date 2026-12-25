@@ -445,7 +445,7 @@ theorem trace_repOf_dag (hq : 1 < q) (x : Hecke K q qi n) :
   unfold Matrix.trace
   refine Finset.sum_congr rfl fun T _ => ?_
   have h := pairW_mul_repOf_dag_apply q qi hqi hq2 n hN x T T
-  have hp := (pairW_pos_of_isUnit q hq (isUnit_of_mul_eq_one q qi hqi) hq2 T).ne'
+  have hp := (pairW_pos_of_isUnit q hq (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 T).ne'
   simp only [Matrix.diag_apply]
   rw [mul_comm (seminormalRepOf q qi hqi hq2 n hN x T T)] at h
   exact mul_left_cancel₀ hp h
@@ -456,7 +456,7 @@ theorem repOf_mul_dag_term_nonneg (hq : 1 < q) (x : Hecke K q qi n)
     (T T' : StandardYoungTableau μ) :
     0 ≤ seminormalRepOf q qi hqi hq2 n hN x T T'
       * seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x) T' T := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   have h := pairW_mul_repOf_dag_apply q qi hqi hq2 n hN x T' T
   have hp' := pairW_pos_of_isUnit q hq hu hq2 T'
   have hp := pairW_pos_of_isUnit q hq hu hq2 T
@@ -482,7 +482,7 @@ theorem trace_repOf_mul_dag_eq_zero_iff (hq : 1 < q) (x : Hecke K q qi n) :
     (seminormalRepOf q qi hqi hq2 n hN x
         * seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x)).trace = 0
       ↔ seminormalRepOf q qi hqi hq2 n hN x = 0 := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   set A := seminormalRepOf q qi hqi hq2 n hN x
   set B := seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x)
   have hnn : ∀ T T' : StandardYoungTableau μ, 0 ≤ A T T' * B T' T :=

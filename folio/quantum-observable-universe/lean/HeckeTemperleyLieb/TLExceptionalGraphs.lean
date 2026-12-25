@@ -286,7 +286,7 @@ theorem isUnit_tau {k : ℕ} (hg : ∀ j ≤ k, IsUnit (qint δ (j + 1))) (m : �
     IsUnit (T.τ m (jw δ m)) := by
   rw [tau_jw_of_isUnit T hε m (fun j hj => hg j (by omega))
     (fun i hi => jw_spec_of_isUnit δ i fun j hj => hg j (by omega))]
-  exact (hg (m + 1) hm).mul ((isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])).pow _)
+  exact (hg (m + 1) hm).mul ((IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])).pow _)
 
 /-- **Every negligible element acts by zero on the paths of `E₆`.** -/
 theorem negl_six (hg : ∀ j ≤ 10, IsUnit (qint δ (j + 1))) (h0 : qint δ 12 = 0) (N : ℕ)

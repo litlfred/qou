@@ -151,7 +151,6 @@ theorem ext_dual [Module.Finite R M] [Module.Projective R M] {x y : M} (h : ∀ 
 theorem sum_tmul_evl {n : ℕ} {e : Fin n → M} {e' : Fin n → M →ₗ[R] R} (he : ∀ x, ∑ i, e' i x • e i = x)
     (z : M ⊗[R] N) : ∑ i, e i ⊗ₜ[R] evl (e' i) z = z := by
   induction z with
-  | zero => simp
   | tmul x y =>
     have : ∀ i, e i ⊗ₜ[R] evl (e' i) (x ⊗ₜ[R] y) = (e' i x • e i) ⊗ₜ[R] y := fun i => by
       rw [evl_tmul, tmul_smul, smul_tmul']

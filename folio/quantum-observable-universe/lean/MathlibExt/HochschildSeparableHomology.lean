@@ -91,7 +91,7 @@ noncomputable def sepHom (a b : ι → A) (n : ℕ) :
 theorem sepHom_tprod (a b : ι → A) {n : ℕ} (f : Fin (n + 1) → A) :
     sepHom (R := R) a b n (PiTensorProduct.tprod R f)
       = ∑ i, PiTensorProduct.tprod R (sepTuple (a i) (b i) f) := by
-  simp only [sepHom, LinearMap.coeFn_sum, Finset.sum_apply, PiTensorProduct.lift.tprod]
+  simp only [sepHom, FunLike.coe_sum, Finset.sum_apply, PiTensorProduct.lift.tprod]
   rfl
 
 /-! ## The faces of `sepTuple` -/
@@ -188,7 +188,7 @@ theorem alt_sum_cancel {M : Type*} [AddCommGroup M] [Module R M] (n : ℕ)
 theorem hochschildDiff_tprod {n : ℕ} (g : Fin (n + 2) → A) :
     hochschildDiff R A n (PiTensorProduct.tprod R g)
       = ∑ i : Fin (n + 2), ((-1 : R) ^ (i : ℕ)) • PiTensorProduct.tprod R (faceTuple n i g) := by
-  simp only [hochschildDiff, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+  simp only [hochschildDiff, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
     hochschildFace_tprod]
 
 variable {a b : ι → A}

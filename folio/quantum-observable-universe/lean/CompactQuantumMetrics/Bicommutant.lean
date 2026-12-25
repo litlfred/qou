@@ -104,7 +104,7 @@ theorem centralizer_centralizer_eq [Module.Finite K V] (A : Subalgebra K (Module
   let W : Submodule A (Fin m → V) := Submodule.span A {v}
   obtain ⟨C, hC⟩ := exists_isCompl W
   let π : (Fin m → V) →ₗ[A] (Fin m → V) :=
-    W.subtype ∘ₗ Submodule.linearProjOfIsCompl W C hC
+    W.subtype ∘ₗ Submodule.projectionOnto W C hC
   have hπv : π v = v := by
     have hv : v ∈ W := Submodule.subset_span rfl
     simp only [π, LinearMap.comp_apply]

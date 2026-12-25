@@ -294,7 +294,7 @@ theorem slEnh_br (d : ℕ) (x x' y y' : Fin (d + 1)) : (slEnh d).br.1 (single (x
 /-- An operator on `V ⊗ V` in the basis of the `v_i ⊗ v_j`. -/
 noncomputable def toOp (d : ℕ) :
     Module.End Qs (TensorProduct Qs (Fin (d + 1) → Qs) (Fin (d + 1) → Qs)) ≃ₐ[Qs] Op Qs (Fin (d + 1) × Fin (d + 1)) :=
-  (tbasis d d).repr.algConj Qs
+  (tbasis d d).repr.conjAlgEquiv Qs
 
 theorem toOp_ent (d : ℕ) (f : Module.End Qs (TensorProduct Qs (Fin (d + 1) → Qs) (Fin (d + 1) → Qs)))
     (i j : Fin (d + 1) × Fin (d + 1)) : toOp d f (single j 1) i = ent f i j := by

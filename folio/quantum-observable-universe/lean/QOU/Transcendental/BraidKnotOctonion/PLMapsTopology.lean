@@ -129,7 +129,7 @@ theorem simplicialNbhd_mem_nhdsWithin {K L : SimplicialComplex ℝ E} (hK : K.fa
   set Z := ⋃ s ∈ {s | s ∈ K.faces ∧ convexHull ℝ (s : Set E) ∩ L.space = ∅},
     convexHull ℝ (s : Set E) with hZ
   have hZc : IsClosed Z := (hK.subset fun s hs => hs.1).isClosed_biUnion fun s _ =>
-    s.finite_toSet.isCompact_convexHull.isClosed
+    (s.finite_toSet.isCompact_convexHull ℝ).isClosed
   have hxZ : x ∉ Z := by
     rw [hZ, mem_iUnion₂]
     rintro ⟨s, hs, hxs⟩

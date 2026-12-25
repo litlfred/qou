@@ -231,7 +231,7 @@ def lists : ℕ → ℕ → ℕ → List (List ℕ)
   | f + 1, n, m => (if n = 0 then [[]] else []) ++ (List.range m).flatMap fun a =>
       if a + 1 ≤ n then (lists f (n - (a + 1)) (a + 1)).map (List.cons (a + 1)) else []
 
-theorem mem_lists : ∀ (f n m : ℕ) (w : List ℕ), w.Sorted (· ≥ ·) → (∀ a ∈ w, 0 < a ∧ a ≤ m) →
+theorem mem_lists : ∀ (f n m : ℕ) (w : List ℕ), w.Pairwise (· ≥ ·) → (∀ a ∈ w, 0 < a ∧ a ≤ m) →
     w.sum = n → w.length ≤ f → w ∈ lists f n m
   | 0, n, m, w, _, _, h3, h4 => by
     obtain rfl := List.length_eq_zero_iff.mp (Nat.le_zero.mp h4)
@@ -241,7 +241,7 @@ theorem mem_lists : ∀ (f n m : ℕ) (w : List ℕ), w.Sorted (· ≥ ·) → (
     simp only [List.sum_nil] at h3
     simp [lists, ← h3]
   | f + 1, n, m, a :: t, h1, h2, h3, h4 => by
-    obtain ⟨h11, h12⟩ := List.sorted_cons.mp h1
+    obtain ⟨h11, h12⟩ := List.pairwise_cons.mp h1
     have ha := h2 a List.mem_cons_self
     rw [List.sum_cons] at h3
     rw [List.length_cons] at h4
@@ -253,7 +253,7 @@ theorem mem_lists : ∀ (f n m : ℕ) (w : List ℕ), w.Sorted (· ≥ ·) → (
 
 /-- A sum over the partitions of `n` is a sum over the list `lists n n n`. -/
 theorem sum_partition {n : ℕ} (F : List ℕ → ℕ)
-    (hs : ∀ w ∈ (lists n n n).toFinset, w.Sorted (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = n) :
+    (hs : ∀ w ∈ (lists n n n).toFinset, w.Pairwise (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = n) :
     ∑ p : Nat.Partition n, F (p.parts.sort (· ≥ ·)) = ∑ w ∈ (lists n n n).toFinset, F w := by
   refine Finset.sum_bij (fun p _ => p.parts.sort (· ≥ ·)) (fun p _ => ?_) (fun p _ p' _ h => ?_)
     (fun w hw => ?_) (fun _ _ => rfl)
@@ -278,7 +278,7 @@ theorem sum_partition {n : ℕ} (F : List ℕ → ℕ)
 /-- The number of tableaux with a given pattern, over all shapes with `n = 2m` cells. -/
 theorem sum_card (l : List ℤ) {n : ℕ} (hn : n = 2 * l.length)
     (hcard : ∀ p : Nat.Partition n, (partitionShape p).cells.card = n)
-    (hs : ∀ w ∈ (lists n n n).toFinset, w.Sorted (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = n) :
+    (hs : ∀ w ∈ (lists n n n).toFinset, w.Pairwise (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = n) :
     ∑ p : Nat.Partition n, card l (partitionShape p) =
       ∑ w ∈ (lists n n n).toFinset, count n l (rows w) := by
   rw [← sum_partition (fun w => count n l (rows w)) hs]
@@ -287,7 +287,7 @@ theorem sum_card (l : List ℤ) {n : ℕ} (hn : n = 2 * l.length)
   exact card_pattern_eq_count _ l _ ((hcard p).trans hn) (hcard p).le
 
 theorem lists_six : ∀ w ∈ (lists 6 6 6).toFinset,
-    w.Sorted (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = 6 := by
+    w.Pairwise (· ≥ ·) ∧ (∀ a ∈ w, 0 < a) ∧ w.sum = 6 := by
   decide +kernel
 
 /-- The number of times the pattern `(d₁, d₃, d₅)` occurs among the tableaux with six cells. -/

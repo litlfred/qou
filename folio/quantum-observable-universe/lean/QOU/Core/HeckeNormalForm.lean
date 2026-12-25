@@ -77,7 +77,7 @@ theorem s_mul_self {n : ℕ} (i : Fin n) : s i * s i = 1 := by
   simp [s]
 
 theorem castSucc_ne_succ {n : ℕ} (i : Fin n) : i.castSucc ≠ i.succ :=
-  Fin.castSucc_lt_succ i |>.ne
+  Fin.castSucc_lt_succ (i := i) |>.ne
 
 theorem mul_s_apply_castSucc {n : ℕ} (i : Fin n) (u : Equiv.Perm (Fin (n + 1))) :
     (u * s i) i.castSucc = u i.succ := by

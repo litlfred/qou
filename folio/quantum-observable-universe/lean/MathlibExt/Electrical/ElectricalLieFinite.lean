@@ -110,7 +110,7 @@ theorem coef_mem {n : ℕ} {z : R[X] ⊗[R] L} (hz : z ∈ rees R e 1) :
 theorem map_br {L' : Type*} [LieRing L'] [LieAlgebra R L'] (f : L →ₗ⁅R⁆ L') (w : List ι) :
     f (br e w) = br (fun i => f (e i)) w := by
   induction w with
-  | nil => exact LieHom.map_zero f
+  | nil => exact map_zero f
   | cons i w ih =>
     by_cases h : w = []
     · subst h; rfl
@@ -185,7 +185,7 @@ theorem mem_filt_of_serre (he : IsFilteredSerre R a e) {w v : List ι} (hl : w.l
     exact tmul_mem 1 _ (he i j hij)
   have h2 : ∀ w, br (gen R[X] a) w = PresentedLie.mk R[X] _ (br (FreeLieAlgebra.of R[X]) w) :=
     fun w => (map_br _ w).symm
-  rw [h2, h2, ← LieHom.map_smul, ← sub_eq_zero, ← LieHom.map_sub] at h
+  rw [h2, h2, ← LieHom.map_smul, ← sub_eq_zero, ← map_sub] at h
   have h3 := hI ((Submodule.Quotient.mk_eq_zero _).mp h)
   change toRees (R := R) e _ ∈ rees R e 1 at h3
   have h4 : ∀ w, toRees e (br (FreeLieAlgebra.of R[X]) w) = ((X : R[X]) ^ w.length) ⊗ₜ br e w := by
@@ -194,7 +194,7 @@ theorem mem_filt_of_serre (he : IsFilteredSerre R a e) {w v : List ι} (hl : w.l
     congr 1
     funext i
     exact FreeLieAlgebra.lift_of_apply _ _
-  rw [LieHom.map_sub, LieHom.map_smul, h4, h4, hl] at h3
+  rw [map_sub, LieHom.map_smul, h4, h4, hl] at h3
   have h5 := coef_mem (n := v.length) h3
   rwa [map_sub, TensorProduct.smul_tmul', smul_eq_mul, coef_tmul, coef_tmul, coeff_X_pow_self,
     one_smul, show (r * (X : R[X]) ^ v.length).coeff v.length = r.coeff 0 by

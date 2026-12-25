@@ -111,7 +111,7 @@ noncomputable def node (d : ℤ) : R := rzpow q (2 * d)
 
 include hqi hq in
 theorem isUnit_node_sub {a b : ℤ} (h : a ≠ b) : IsUnit (node q a - node q b) := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   have e : node q a - node q b = node q a * (1 - rzpow q (2 * (b - a))) := by
     rw [mul_sub, mul_one, node, node, ← rzpow_add hu]
     congr 2; ring

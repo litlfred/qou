@@ -1,4 +1,5 @@
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 
 /-!

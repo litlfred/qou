@@ -53,7 +53,7 @@ theorem inversion_ray (hb : 0 < b.re) {s : ℝ} (h0 : 0 < s) (h1 : s < 1) :
     have hc0 : c ≠ 0 := by rintro rfl; simp [U] at hc
     have i1 : AnalyticAt ℂ (fun c : ℂ => c + c⁻¹) c := analyticAt_id.add (analyticAt_id.inv hc0)
     have hx : ∀ r : ℝ, 0 < r → AnalyticAt ℂ (fun c => extension c (r * (c + c⁻¹))) c :=
-      fun r hr => AnalyticAt.comp' (g := fun p : ℂ × ℂ => extension p.2 p.1)
+      fun r hr => AnalyticAt.comp (g := fun p : ℂ × ℂ => extension p.2 p.1)
         (f := fun c : ℂ => (r * (c + c⁻¹), c)) (analyticAt_extension hc (hne c hc r hr))
         ((analyticAt_const.mul i1).prod analyticAt_id)
     have hg : AnalyticAt ℂ (fun c => gauss c (s * (c + c⁻¹))) c := by

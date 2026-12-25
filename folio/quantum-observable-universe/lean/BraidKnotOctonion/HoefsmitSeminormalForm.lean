@@ -179,7 +179,7 @@ theorem seminormalRepEndOf_hoefsmitVec (q qi : R) (hqi : q * qi = 1) (hq2 : Gene
             (qi + seminormalParam q (axialDist T (i + 1))) •
               hoefsmitVec q (swapTableau T (i + 1) (by omega) (by have := i.isLt; omega) h)
           else 0 := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
   have hkn : (i : ℕ) + 1 + 1 ≤ μ.cells.card := by have := i.isLt; omega
   rw [seminormalRepEndOf_σ, hoefsmitVec, map_smul]
@@ -230,7 +230,7 @@ theorem symBlock_hecke {q qi a b a' : R} (h : a + a' = q - qi) (hb : b ^ 2 = a *
 
 theorem param_add_neg {q qi : R} (hqi : q * qi = 1) (hq2 : GenericUnits q) {d : ℤ} (hd : d ≠ 0) :
     seminormalParam q d + seminormalParam q (-d) = q - qi := by
-  have h := seminormalParam_add_neg_of_isUnit q d (isUnit_of_mul_eq_one q qi hqi)
+  have h := seminormalParam_add_neg_of_isUnit q d (IsUnit.of_mul_eq_one (a := q) qi hqi)
     (hq2.isUnit (by omega))
   rwa [inverse_eq_of_mul_eq_one hqi] at h
 
@@ -306,7 +306,7 @@ theorem hoefsmit_seminormal_form [Nontrivial R] (q qi : R) (hqi : q * qi = 1)
             = symBlock (seminormalParam q (-2)) b (seminormalParam q 2) * symBlock q 0 (-qi)
                 * symBlock (seminormalParam q (-2)) b (seminormalParam q 2))
       ∧ q ^ 2 = (q - qi) * q + 1 ∧ (-qi) ^ 2 = (q - qi) * (-qi) + 1) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   refine ⟨⟨fun μ hN T => ⟨isUnit_rescale hq hq2 T,
       fun i => seminormalRepEndOf_hoefsmitVec q qi hqi hq2 n hN i T⟩,
     seminormal_irreducibles q qi hqi hq2 n hsep⟩,

@@ -63,7 +63,7 @@ theorem isUnit_pow_sub (hqi : q * qi = 1) (hq : GenericUnits q) (i j : ℕ) (h :
   rw [rzpow_natCast] at h1
   have e : q ^ i - q ^ (i + d + 1) = q ^ i * (1 - q ^ (d + 1)) := by ring
   rw [e]
-  exact ((isUnit_of_mul_eq_one q qi hqi).pow i).mul h1
+  exact ((IsUnit.of_mul_eq_one (a := q) qi hqi).pow i).mul h1
 
 /-- Coefficients that vanish against all powers of `q` are `0`. -/
 theorem coeff_eq_zero_of_pow (hqi : q * qi = 1) (hq : GenericUnits q) (N : ℕ) (c : ℕ → R)

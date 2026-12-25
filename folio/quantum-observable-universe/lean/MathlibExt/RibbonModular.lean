@@ -168,7 +168,7 @@ theorem isUnit_dim {i : I} {d : R} (hd : dimR (V i) = d • 𝟙 (𝟙_ C)) : Is
     rw [← hS, sR_eq_smul_dimR (hs j).symm, hd, smul_smul, mul_comm]
   have := hW i i
   rw [if_pos rfl] at this
-  refine isUnit_of_mul_eq_one _ (∑ j, s j * W j i) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (∑ j, s j * W j i) ?_
   rw [Finset.mul_sum, ← this]
   exact Finset.sum_congr rfl fun j _ => by rw [hSd, mul_assoc]
 

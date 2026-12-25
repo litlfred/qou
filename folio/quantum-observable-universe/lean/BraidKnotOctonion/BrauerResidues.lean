@@ -79,8 +79,8 @@ include h
 
 lemma conj_eq {π τ : Perm (Fin (n + 2))} (h0 : π 0 = τ 0) (h1 : π 1 = τ 1) :
     P π * E * P π⁻¹ = P τ * E * P τ⁻¹ := by
-  have hs := h.stab (τ⁻¹ * π) (by rw [Perm.mul_apply, h0, Perm.inv_apply_self])
-    (by rw [Perm.mul_apply, h1, Perm.inv_apply_self])
+  have hs := h.stab (τ⁻¹ * π) (by rw [Perm.mul_apply, h0, Perm.inv_def, Equiv.symm_apply_apply])
+    (by rw [Perm.mul_apply, h1, Perm.inv_def, Equiv.symm_apply_apply])
   have e : P π = P τ * P (τ⁻¹ * π) := by rw [← map_mul, mul_inv_cancel_left]
   have e' : P π⁻¹ = P (τ⁻¹ * π)⁻¹ * P τ⁻¹ := by rw [← map_mul, mul_inv_rev, inv_inv,
     mul_assoc, mul_inv_cancel, mul_one]

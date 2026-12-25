@@ -83,7 +83,7 @@ theorem chiral_odd_rank_two {K : Type*} [CommRing K] [Nontrivial K] (d u v : K)
   have hF : IsUnit (F d).det := by
     have := congrArg Matrix.det (F_sq d h1 h2)
     rw [det_mul, det_one] at this
-    exact isUnit_of_mul_eq_one _ _ this
+    exact IsUnit.of_mul_eq_one (a := _) _ this
   rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF]
   -- The image of the diagonal map is the image of the injective map `(a, b) ↦ (0, ua, vb)`.
   let g : (Fin 2 → K) →ₗ[K] (Fin 3 → K) :=

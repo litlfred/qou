@@ -6,6 +6,7 @@ Authors: Quantum Observable Universe Formalization Team
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Summation by parts, twice, for a periodic sequence

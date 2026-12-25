@@ -39,7 +39,7 @@ theorem bijective_of_mod_maximal {ι κ : Type*} [Fintype ι] [DecidableEq ι]
   constructor
   · exact (injective_iff_map_eq_zero φ).2 fun x hx => funext fun i =>
       Ideal.mem_bot.1 (h ⊥ x (fun k => by rw [hx]; exact Submodule.zero_mem _) i)
-  rw [← LinearMap.range_eq_top, ← Submodule.subsingleton_quotient_iff_eq_top]
+  rw [← LinearMap.range_eq_top, ← Submodule.Quotient.subsingleton_iff]
   refine subsingleton_of_maximal (R := R) fun I hI => ?_
   letI := Ideal.Quotient.field I
   let ψ : (ι → R ⧸ I) →ₗ[R ⧸ I] (κ → R ⧸ I) :=

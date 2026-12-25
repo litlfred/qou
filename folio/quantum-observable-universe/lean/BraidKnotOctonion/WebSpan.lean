@@ -61,7 +61,7 @@ def word (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) : Fin (m + 1) → Fin 
 
 @[simp] theorem word_right (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) :
     word a r i j a.succ = j := by
-  rw [word, dif_neg (Fin.castSucc_lt_succ a).ne', dif_pos rfl]
+  rw [word, dif_neg (Fin.castSucc_lt_succ (i := a)).ne', dif_pos rfl]
 
 @[simp] theorem word_rest (a : Fin m) (r : Rest a → Fin d) (i j : Fin d) :
     (fun k : Rest a => word a r i j k) = r := funext fun k => by

@@ -236,7 +236,7 @@ theorem sum_regroup {M : Type*} [AddCommGroup M] (g : List ℕ → M) (P : FSym)
   | cons t P ih =>
     rw [List.map_cons, List.sum_cons, ih fun s hs => hW s (by simp [hs])]
     have ht : t.2 ∈ W := hW t (by simp)
-    rw [Finset.sum_eq_add_sum_diff_singleton ht, Finset.sum_eq_add_sum_diff_singleton ht]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem ht, Finset.sum_eq_add_sum_sdiff_singleton_of_mem ht]
     simp only [List.filter_cons, decide_true, if_true]
     rw [List.map_cons, List.sum_cons, add_smul, add_assoc]
     congr 2
@@ -410,8 +410,8 @@ theorem evalS_split {R : Type*} [CommRing R] (b : ℕ → Letters R) (m : ℕ) (
     obtain _ | ⟨a', w⟩ := u
     · simp at ha
     obtain rfl : a' = a := by simpa using ha
-    rw [Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham),
-      Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham), ← add_assoc]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_range.2 ham),
+      Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_range.2 ham), ← add_assoc]
     congr 1
     · rw [show tailsAt a' ((c, a' :: w) :: P) = (c, w) :: tailsAt a' P by simp [tailsAt],
         evalS_cons, mul_add]

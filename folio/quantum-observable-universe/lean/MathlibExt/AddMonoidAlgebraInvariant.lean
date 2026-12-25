@@ -41,7 +41,7 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
     (hroot : aeval (ev (single α 1)) Q = 0) :
     ∃ E : AddMonoidAlgebra ℤ A, (∀ (σ : G) (β : A), E (σ • β) = E β) ∧ E 0 ≠ 0 ∧ ev E = 0 := by
   let act : G → AddMonoidAlgebra ℤ A →+* AddMonoidAlgebra ℤ A := fun σ =>
-    mapDomainRingHom ℤ (DistribMulAction.toAddMonoidHom A σ)
+    mapDomainRingHom ℤ (DistribSMul.toAddMonoidHom A σ)
   have act_apply : ∀ (σ : G) (E : AddMonoidAlgebra ℤ A) (β : A), act σ E (σ • β) = E β := fun σ E β =>
     Finsupp.mapDomain_apply (MulAction.injective σ) E β
   have act_mul : ∀ (σ τ : G) (E : AddMonoidAlgebra ℤ A), act σ (act τ E) = act (σ * τ) E := by

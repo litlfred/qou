@@ -49,11 +49,11 @@ theorem adjT_lt {i : Fin n} {a b : Fin (n + 1)} (h : adjT i a < adjT i b) :
   · subst ha
     left
     by_cases hb : b = i.succ
-    · subst hb; exact (Fin.castSucc_lt_succ i)
+    · subst hb; exact (Fin.castSucc_lt_succ (i := i))
     · by_cases hb' : b = i.castSucc
       · subst hb'; exact absurd h (lt_irrefl _)
       · simp only [adjT, swap_apply_left, swap_apply_of_ne_of_ne hb' hb] at h
-        exact lt_trans (Fin.castSucc_lt_succ i) h
+        exact lt_trans (Fin.castSucc_lt_succ (i := i)) h
   · by_cases ha' : a = i.succ
     · subst ha'
       by_cases hb' : b = i.castSucc
@@ -75,7 +75,7 @@ theorem adjT_lt {i : Fin n} {a b : Fin (n + 1)} (h : adjT i a < adjT i b) :
       · by_cases hb : b = i.succ
         · subst hb
           rw [swap_apply_right] at h
-          exact lt_trans h (Fin.castSucc_lt_succ i)
+          exact lt_trans h (Fin.castSucc_lt_succ (i := i))
         · rwa [swap_apply_of_ne_of_ne hb' hb] at h
 
 /-- One transposition raises `rightInv` only at the value it moves to the right. -/
@@ -172,7 +172,7 @@ theorem rightInv_mul_of_gt (w : Perm (Fin (n + 1))) (i : Fin n)
     obtain ⟨-, h2⟩ := (Finset.mem_filter.mp hmem).2
     subst hv
     simp only [symm_apply_apply, adjT, swap_apply_left, swap_apply_right] at h2
-    exact absurd h2 (not_lt.mpr (Fin.castSucc_lt_succ i).le)
+    exact absurd h2 (not_lt.mpr (Fin.castSucc_lt_succ (i := i)).le)
   · rw [add_zero]; exact Finset.card_le_card hsub
 
 theorem blockLen_lt_of {w w' : Perm (Fin (n + 1))} (x : Fin (n + 1))

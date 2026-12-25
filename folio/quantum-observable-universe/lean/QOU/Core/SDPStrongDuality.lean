@@ -631,14 +631,14 @@ theorem strong_duality_of_primal_slater' [SlaterSeparation] (A : Fin m → Matri
   -- (the projection onto `V` along `U` has range in `V`, so no surjectivity is needed)
   obtain ⟨r, hr, M, hM⟩ := exists_psd_preimage_near_of_linearMap A C hA
     (V.projection U hVU) (fun v => by
-      obtain ⟨X, hX⟩ := (V.linearProjOfIsCompl U hVU v).2
+      obtain ⟨X, hX⟩ := (V.projectionOnto U hVU v).2
       exact ⟨X, fun i => congrFun hX i⟩) hXbar
   have hball : ∀ u : Fin m → ℝ, ‖u‖ < r → ∀ t : ℝ, M - p < t → (u, t) ∈ G := by
     intro u hu t ht
     obtain ⟨X, hX, hXc, hXo⟩ := hM u hu
     have hsplit := Submodule.IsCompl.projection_add_projection_eq_self hVU u
     refine ⟨X, hX, U.projection V hVU.symm u,
-      (U.linearProjOfIsCompl V hVU.symm u).2, fun i => ?_, by simp only; linarith⟩
+      (U.projectionOnto V hVU.symm u).2, fun i => ?_, by simp only; linarith⟩
     have := congrFun hsplit i
     simp only [Pi.add_apply] at this
     simp only [hXc, hXbarf]; linarith

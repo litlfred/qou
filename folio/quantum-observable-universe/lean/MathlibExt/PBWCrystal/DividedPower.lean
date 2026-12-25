@@ -79,7 +79,7 @@ theorem AtZero.sq : AtZero S (q ^ 2) where
 
 theorem isUnit_qInt (n : ℕ) : IsUnit (qInt q (n + 1)) := by
   obtain ⟨b, -, hb⟩ := hS.inv (𝐪 * qn q n) (S.mul_mem hS.mem (qn_mem hS n))
-  refine isUnit_of_mul_eq_one _ (𝐪 ^ n * b) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (𝐪 ^ n * b) ?_
   have := pow_mul_qInt q n
   rw [qn_succ] at this
   linear_combination b * this + hb

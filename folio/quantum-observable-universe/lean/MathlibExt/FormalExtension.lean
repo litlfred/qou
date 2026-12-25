@@ -46,7 +46,7 @@ theorem coordT_coeff (n : ℕ) (z : k⟦X⟧ ⊗[k] V) (i : ι) : coeff n (coord
   | add y z hy hz => rw [map_add, map_add, map_add, Pi.add_apply, map_add, hy, hz, Finsupp.add_apply]
 
 /-- An operator on `V` in coordinates. -/
-noncomputable def coordV : Module.End k V ≃ₐ[k] Module.End k (ι → k) := b.equivFun.algConj k
+noncomputable def coordV : Module.End k V ≃ₐ[k] Module.End k (ι → k) := b.equivFun.conjAlgEquiv k
 
 theorem ent_coordV (T : Module.End k V) (i j : ι) : ent (coordV b T) i j = b.repr (T (b j)) i := by
   change b.equivFun (T (b.equivFun.symm (Pi.single j 1))) i = _
@@ -55,7 +55,7 @@ theorem ent_coordV (T : Module.End k V) (i j : ι) : ent (coordV b T) i j = b.re
 
 /-- The action in a basis. -/
 noncomputable def actB : (Module.End k V)⟦X⟧ →+* Module.End k⟦X⟧ (k⟦X⟧ ⊗[k] V) :=
-  (((coordT b).symm.algConj k⟦X⟧ : Module.End k⟦X⟧ (ι → k⟦X⟧) ≃ₐ[k⟦X⟧] _) : Module.End k⟦X⟧ (ι → k⟦X⟧) →+* Module.End k⟦X⟧ (k⟦X⟧ ⊗[k] V)).comp
+  (((coordT b).symm.conjAlgEquiv k⟦X⟧ : Module.End k⟦X⟧ (ι → k⟦X⟧) ≃ₐ[k⟦X⟧] _) : Module.End k⟦X⟧ (ι → k⟦X⟧) →+* Module.End k⟦X⟧ (k⟦X⟧ ⊗[k] V)).comp
   { toFun := fun f => expand fun n => coordV b (coeff n f)
     map_one' := ext_ent fun i j => PowerSeries.ext fun n => by
       rw [ent_expand, coeff_mk, coeff_one, ent_one]

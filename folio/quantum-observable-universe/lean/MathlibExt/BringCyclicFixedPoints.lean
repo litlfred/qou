@@ -153,14 +153,14 @@ theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x �
     · linear_combination c * x p * hc2
   · rintro ⟨i, a, τ, hi, ha, h⟩
     have hx' : x = fun k => a * vertex i (τ⁻¹ k) := by
-      funext k; rw [← h, Perm.apply_inv_self]
+      funext k; rw [← h, Perm.inv_def, Equiv.apply_symm_apply]
     refine ⟨?_, τ * fourCycle * τ⁻¹, ?_, i, fun k => ?_⟩
     · rw [hx']; exact ((onBring_vertex hi).smul a).comp τ⁻¹
     · rw [← orderOf_fourCycle]
       exact (MulAut.conj τ).orderOf_eq fourCycle
     · obtain ⟨j, rfl⟩ := τ.surjective k
       obtain ⟨e0, e1, e2, e3, e4⟩ := fourCycle_apply
-      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_apply_self, h, h]
+      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, h, h]
       fin_cases j <;> simp [vertex, e0, e1, e2, e3, e4]
       · ring
       · linear_combination -a * hi
@@ -199,14 +199,14 @@ theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
   · rintro ⟨z, a, τ, hz, ha, h⟩
     have h5' : z ^ 5 = 1 := by linear_combination (z - 1) * hz
     have hx' : x = fun k => a * faceCentre z (τ⁻¹ k) := by
-      funext k; rw [← h, Perm.apply_inv_self]
+      funext k; rw [← h, Perm.inv_def, Equiv.apply_symm_apply]
     refine ⟨?_, τ * finRotate 5 * τ⁻¹, ?_, z, fun k => ?_⟩
     · rw [hx']; exact ((onBring_faceCentre hz).smul a).comp τ⁻¹
     · haveI : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
       exact ((MulAut.conj τ).orderOf_eq (finRotate 5)).trans
         (orderOf_eq_prime (by decide) (by decide))
     · obtain ⟨j, rfl⟩ := τ.surjective k
-      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_apply_self, h, h]
+      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, h, h]
       fin_cases j <;> simp [faceCentre, finRotate_succ_apply]
       · ring
       · ring

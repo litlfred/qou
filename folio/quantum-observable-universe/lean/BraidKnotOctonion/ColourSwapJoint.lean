@@ -2,7 +2,7 @@ import BraidKnotOctonion.ColourSwapLusztigModule
 import BraidKnotOctonion.TensorBaseChange
 import BraidKnotOctonion.RowsComparison
 import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-!
 # From the braidings and Lusztig's operators to the explicit formulas

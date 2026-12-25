@@ -37,7 +37,7 @@ theorem wronskCocycle_unit (γ : SL(2, ℤ)) {z τ : ℂ} {p : Param n} (h : 0 <
   have hi := actT_im γ h
   have r1 := hr.act γ hj
   have r2 := hE.act γ hj
-  refine ((wronskCont_det hi r1.rp (r2.en hi r1.rp)).mul (isUnit_of_mul_eq_one (N := scale fun i => jfac γ τ ^ kappaU i) ?_)).mul (wronskCont_det h hr.rp (hE.en h hr.rp)).ringInverse
+  refine ((wronskCont_det hi r1.rp (r2.en hi r1.rp)).mul (IsUnit.of_mul_eq_one (a := (N := scale fun i => jfac γ τ ^ kappaU i)) ?_)).mul (wronskCont_det h hr.rp (hE.en h hr.rp)).ringInverse
   rw [scale_mul, ← scale_one]
   congr 1; funext i
   rw [← zpow_add₀ hj, neg_add_cancel, zpow_zero]

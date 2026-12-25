@@ -126,7 +126,7 @@ theorem oneComponent_iff_sameCycle {n : ℕ} (β : BraidGroup n) :
       | succ k ih => intro x; rw [zpow_add_one, Equiv.Perm.mul_apply, ih, hf]
       | pred k ih =>
         intro x
-        rw [zpow_sub_one, Equiv.Perm.mul_apply, ih, ← hf, Equiv.Perm.apply_inv_self]
+        rw [zpow_sub_one, Equiv.Perm.mul_apply, ih, ← hf, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
     exact (hz k x).symm
 
 theorem oneComponent_conj {n : ℕ} (β γ : BraidGroup n) :
@@ -156,7 +156,7 @@ theorem braidPerm_incl {n : ℕ} (β : BraidGroup n) :
         · simp only [map_mul, Equiv.Perm.mul_apply, hb.2, ha.2]
       inv_mem' := fun {a} ha => by
         refine ⟨fun x => ?_, ?_⟩
-        · rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.1, Equiv.Perm.apply_inv_self]
+        · rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.1, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
         · rw [map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.2] }
   have hgen : ∀ i : Fin n, σ i ∈ S := by
     intro i

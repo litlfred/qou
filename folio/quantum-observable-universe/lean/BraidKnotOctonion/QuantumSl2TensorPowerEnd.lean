@@ -177,7 +177,7 @@ noncomputable abbrev powRepR (m : ℕ) :
 /-- Conjugation by the re-association. -/
 noncomputable abbrev conjP (m : ℕ) :
     Module.End R (TPV R (m + 2)) ≃ₐ[R] Module.End R (TPV R m ⊗[R] (V R 1 ⊗[R] V R 1)) :=
-  LinearEquiv.algConj R (assocP m)
+  LinearEquiv.conjAlgEquiv R (assocP m)
 
 /-- Pull back along the re-association. -/
 noncomputable def cj (m : ℕ) (f : Module.End R (TPV R m ⊗[R] (V R 1 ⊗[R] V R 1))) :

@@ -58,7 +58,7 @@ theorem braidEnd_swapLetters (q qi : R) (hqi : q * qi = 1) (i : Fin m)
     (f : (Fin (m + 1) → Fin 2) → R) :
     braidEnd q qi i (swapLetters R (m + 1) f) = swapLetters R (m + 1) (σop q qi i f) := by
   funext a
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   change (∑ b, embedPair i.castSucc i.succ (rCheckN q qi) a b * swapLetters R _ f b)
     = ∑ x, ∑ y, Rc q qi (a i.castSucc).rev (a i.succ).rev x y * f (set2 _ _ _ x y)
   rw [sum_collapse hne a _ fun c hc => by rw [embedPair_apply, if_neg hc, zero_mul]]
@@ -168,7 +168,7 @@ def wordGens (q qi : R) (n : ℕ) : Set (Module.End R ((Fin n → Fin 2) → R))
 /-- Conjugation by `swapLetters`. -/
 noncomputable def conjSwap (R : Type*) [CommRing R] (n : ℕ) :
     Module.End R ((Fin n → Fin 2) → R) ≃ₐ[R] Module.End R (Tensor R 2 n) :=
-  LinearEquiv.algConj R (swapLetters R n)
+  LinearEquiv.conjAlgEquiv R (swapLetters R n)
 
 theorem conjSwap_apply (T : Module.End R ((Fin n → Fin 2) → R)) (f : (Fin n → Fin 2) → R) :
     conjSwap R n T (swapLetters R n f) = swapLetters R n (T f) := by

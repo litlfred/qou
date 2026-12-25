@@ -133,7 +133,7 @@ theorem central_cube (hgen : closure {a, b} = (⊤ : Subgroup G)) (ha : a ^ 2 = 
 /-- If a Sylow subgroup for an odd prime centralises its normaliser, its elements have cube 1. -/
 theorem cube_eq_one [Finite G] (hgen : closure {a, b} = (⊤ : Subgroup G)) (ha : a ^ 2 = 1)
     (hb : b ^ 3 = 1) {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) (P : Sylow p G)
-    (hP : (P : Subgroup G).normalizer ≤ centralizer (P : Set G)) {x : G} (hx : x ∈ P) :
+    (hP : Subgroup.normalizer ((P : Subgroup G) : Set G) ≤ centralizer (P : Set G)) {x : G} (hx : x ∈ P) :
     x ^ 3 = 1 := by
   haveI : IsMulCommutative (P : Subgroup G) :=
     ⟨⟨fun y z => Subtype.ext ((hP (le_normalizer z.2)) y y.2)⟩⟩

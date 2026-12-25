@@ -565,7 +565,7 @@ theorem pr_fst (l : F (n + 1)) : ∀ p, (pr n l p).1 = kill n l * p.1 := by
       mul_mem' := fun {a b} ha hb p => by
         rw [_root_.map_mul, _root_.map_mul, Equiv.Perm.mul_apply, ha, hb, mul_assoc]
       inv_mem' := fun {a} ha p => by
-        rw [_root_.map_inv, _root_.map_inv, eq_inv_mul_iff_mul_eq, ← ha, Equiv.Perm.apply_inv_self] }
+        rw [_root_.map_inv, _root_.map_inv, eq_inv_mul_iff_mul_eq, ← ha, Equiv.Perm.inv_def, Equiv.apply_symm_apply] }
   suffices S = ⊤ from (this ▸ Subgroup.mem_top l : l ∈ S)
   rw [eq_top_iff, ← FreeGroup.closure_range_of, Subgroup.closure_le]
   rintro _ ⟨j, rfl⟩ p
@@ -588,7 +588,7 @@ theorem kill_eq_one_of_conj_last {l : F (n + 1)}
   have h2 : ((pr n l)⁻¹ (1, false)).1 ≠ 1 := by
     rw [← _root_.map_inv, pr_fst, _root_.map_inv, mul_one]; simpa using hne
   rw [Equiv.swap_apply_of_ne_of_ne (by intro e; exact h2 (by rw [e])) (by intro e; exact h2 (by rw [e])),
-    Equiv.Perm.apply_inv_self] at h1
+    Equiv.Perm.inv_def, Equiv.apply_symm_apply] at h1
   simp at h1
 
 /-- The exponent sum of the last letter. -/

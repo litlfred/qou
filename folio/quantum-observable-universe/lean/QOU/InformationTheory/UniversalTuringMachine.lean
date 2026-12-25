@@ -1,4 +1,4 @@
-import Mathlib.Computability.TMToPartrec
+import Mathlib.Computability.TuringMachine.ToPartrec
 import Mathlib.Computability.Halting
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Option

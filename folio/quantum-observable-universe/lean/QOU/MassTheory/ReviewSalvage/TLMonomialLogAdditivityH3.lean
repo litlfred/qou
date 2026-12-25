@@ -56,7 +56,7 @@ theorem inverse_qtwo (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) :
   linear_combination Ring.mul_inverse_cancel _ h2 + Ring.inverse (q ^ 2 + 1) * hq
 
 theorem isUnit_qtwo (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) : IsUnit (qtwo q qi) := by
-  refine isUnit_of_mul_eq_one _ (q * Ring.inverse (q ^ 2 + 1)) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (q * Ring.inverse (q ^ 2 + 1)) ?_
   unfold qtwo
   linear_combination Ring.mul_inverse_cancel _ h2 + Ring.inverse (q ^ 2 + 1) * hq
 

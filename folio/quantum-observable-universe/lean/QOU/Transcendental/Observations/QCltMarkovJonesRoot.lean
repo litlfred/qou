@@ -60,7 +60,8 @@ theorem toMatrix'_single (f : Module.End ℝ (Path A n → ℝ)) (p p' : Path A 
     LinearMap.toMatrix' f p p' = f (Pi.single p' 1) p := by
   have : (fun j => if j = p' then (1 : ℝ) else 0) = Pi.single p' 1 := by
     funext j; rw [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, this]
+  rw [LinearMap.toMatrix'_apply]
+  try rw [this]
 
 include hA in
 theorem toMatrix'_Eop_apply (i : Fin n) (p p' : Path A n) :

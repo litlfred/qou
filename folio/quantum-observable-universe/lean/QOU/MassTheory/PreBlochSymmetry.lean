@@ -33,7 +33,7 @@ variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 omit [Nontrivial F] [DecidableEq F] in
 theorem inverse_eq {a b : F} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
 
@@ -100,7 +100,7 @@ theorem invSum_mul {a b : F} (ha : IsUnit a) (hb : IsUnit b) (ha1 : IsUnit (1 - 
   obtain ⟨d, hd⟩ := hab.exists_right_inv
   obtain ⟨a', ha'⟩ := ha.exists_right_inv
   obtain ⟨b', hb'⟩ := hb.exists_right_inv
-  have hdu : IsUnit d := isUnit_of_mul_eq_one _ (1 - a * b) ((mul_comm _ _).trans hd)
+  have hdu : IsUnit d := IsUnit.of_mul_eq_one (a := _) (1 - a * b) ((mul_comm _ _).trans hd)
   have e1 : 1 - (1 - b) * d = b * (1 - a) * d := by linear_combination -hd
   have e2 : 1 - a * ((1 - b) * d) = (1 - a) * d := by linear_combination -hd
   have h : Admissible ((1 - b) * d) (a * ((1 - b) * d)) := by
@@ -122,7 +122,7 @@ theorem invSum_mul {a b : F} (ha : IsUnit a) (hb : IsUnit b) (ha1 : IsUnit (1 - 
 theorem two_smul_invSum_of_aux {a b : F} (ha : IsUnit a) (hb : IsUnit b) (ha1 : IsUnit (1 - a))
     (hb1 : IsUnit (1 - b)) (hab : IsUnit (1 - a * b)) : (2 : ℕ) • invSum b = 0 := by
   obtain ⟨c, hc⟩ := hb.exists_right_inv
-  have hc' : IsUnit c := isUnit_of_mul_eq_one _ b ((mul_comm _ _).trans hc)
+  have hc' : IsUnit c := IsUnit.of_mul_eq_one (a := _) b ((mul_comm _ _).trans hc)
   have e : a * b * c = a := by linear_combination a * hc
   have r1 := invSum_mul ha hb ha1 hb1 hab
   have r2 := invSum_mul (ha.mul hb) hc' hab
@@ -143,7 +143,7 @@ theorem isUnit_one_sub_of_sq : IsUnit (1 - b) :=
 /-- **`⟨b²⟩ = 0`**: `⟨b²⟩ + ⟨b⁻¹⟩ = ⟨b⟩`. -/
 theorem invSum_sq : invSum (b ^ 2) = 0 := by
   obtain ⟨c, hc⟩ := hb.exists_right_inv
-  have hc' : IsUnit c := isUnit_of_mul_eq_one _ b ((mul_comm _ _).trans hc)
+  have hc' : IsUnit c := IsUnit.of_mul_eq_one (a := _) b ((mul_comm _ _).trans hc)
   have h1 := isUnit_one_sub_of_sq hb2
   have e : b ^ 2 * c = b := by linear_combination b * hc
   have h := invSum_mul (hb.pow 2) hc' hb2
@@ -164,8 +164,8 @@ end Square
 /-- `σ(x) = σ(x⁻¹)`. -/
 theorem reflSum_inv {x x' : F} (h : x * x' = 1) (hx : IsUnit (1 - x ^ 2)) :
     reflSum x' = reflSum x := by
-  have hu : IsUnit x := isUnit_of_mul_eq_one _ x' h
-  have hu' : IsUnit x' := isUnit_of_mul_eq_one _ x ((mul_comm _ _).trans h)
+  have hu : IsUnit x := IsUnit.of_mul_eq_one (a := _) x' h
+  have hu' : IsUnit x' := IsUnit.of_mul_eq_one (a := _) x ((mul_comm _ _).trans h)
   have h1 := isUnit_one_sub_of_sq hx
   refine reflSum_eq ⟨hu', ?_, hu, h1, ?_⟩
   · rw [show 1 - x' = -(1 - x) * x' by linear_combination -h]; exact h1.neg.mul hu'
@@ -218,18 +218,18 @@ theorem two_smul_reflSum_of_phi6 {a : F} (ha : IsUnit a) (ha1 : IsUnit (1 - a))
     (hab : IsUnit (1 - a * ζ)) : (2 : ℕ) • reflSum ζ = 0 := by
   have hz : ζ * (1 - ζ) = 1 := by linear_combination -h
   rw [reflSum_phi6 h]
-  exact two_smul_invSum_of_aux ha (isUnit_of_mul_eq_one _ _ hz) ha1
-    (isUnit_of_mul_eq_one _ ζ ((mul_comm _ _).trans hz)) hab
+  exact two_smul_invSum_of_aux ha (IsUnit.of_mul_eq_one (a := _) _ hz) ha1
+    (IsUnit.of_mul_eq_one (a := _) ζ ((mul_comm _ _).trans hz)) hab
 
 /-- **`σ(ζ) = 0`** when `ζ² − ζ + 1 = 0` and `−1` is a square: `ζ = (iζ²)²`. -/
 theorem reflSum_of_phi6 {i : F} (hi : i ^ 2 = -1) : reflSum ζ = 0 := by
   have hz : ζ * (1 - ζ) = 1 := by linear_combination -h
-  have hu : IsUnit ζ := isUnit_of_mul_eq_one _ _ hz
+  have hu : IsUnit ζ := IsUnit.of_mul_eq_one (a := _) _ hz
   have e : ζ = (i * ζ ^ 2) ^ 2 := by linear_combination (-ζ ^ 4) * hi + (ζ ^ 2 + ζ) * h
   rw [reflSum_phi6 h, e]
-  refine invSum_sq ((isUnit_of_mul_eq_one _ (-i) (by linear_combination -hi)).mul (hu.pow 2)) ?_
+  refine invSum_sq ((IsUnit.of_mul_eq_one (a := _) (-i) (by linear_combination -hi)).mul (hu.pow 2)) ?_
   rw [← e]
-  exact isUnit_of_mul_eq_one _ ζ ((mul_comm _ _).trans hz)
+  exact IsUnit.of_mul_eq_one (a := _) ζ ((mul_comm _ _).trans hz)
 
 end SixthRoot
 
@@ -237,7 +237,7 @@ end SixthRoot
 theorem cls_one_sub_inv_of_sq {b x' : F} (h : b ^ 2 * x' = 1) (h2 : IsUnit (1 - (b ^ 2) ^ 2))
     (hσ : reflSum (b ^ 2) = 0) :
     cls (1 - x') = cls (b ^ 2) ∧ cls x' = -cls (b ^ 2) ∧ cls (1 - b ^ 2) = -cls (b ^ 2) := by
-  have hu : IsUnit (b ^ 2) := isUnit_of_mul_eq_one _ _ h
+  have hu : IsUnit (b ^ 2) := IsUnit.of_mul_eq_one (a := _) _ h
   have r1 := reflSum_inv h h2
   have r2 := invSum_sq (isUnit_pow_iff two_ne_zero |>.1 hu) (isUnit_one_sub_of_sq h2)
   rw [invSum_eq h] at r2

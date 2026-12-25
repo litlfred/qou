@@ -167,7 +167,7 @@ theorem weight_face (ℓ : W → ℤ) {k : ℕ} (i : Fin k) (x : Fin (k + 1) →
     weight ℓ (faceWith (fun _ _ => u) i x) v
       = weight ℓ x v + (ℓ u - ℓ (x i.castSucc) - ℓ (x i.succ)) := by
   set g := Function.update x i.castSucc u with hg
-  have hne : i.succ ≠ i.castSucc := (Fin.castSucc_lt_succ i).ne'
+  have hne : i.succ ≠ i.castSucc := (Fin.castSucc_lt_succ (i := i)).ne'
   have h1 : (∑ j, ℓ (g j)) = ℓ (g i.succ) + ∑ j : Fin k, ℓ (g (i.succ.succAbove j)) :=
     Fin.sum_univ_succAbove (fun j => ℓ (g j)) i.succ
   have h2 : g i.succ = x i.succ := by rw [hg, Function.update_of_ne hne]
@@ -180,7 +180,7 @@ theorem weight_face (ℓ : W → ℤ) {k : ℕ} (i : Fin k) (x : Fin (k + 1) →
     rw [show (∑ j, ℓ (g j)) = ∑ j, (fun j => ℓ (g j)) j from rfl, hgl]
     exact Finset.sum_update_of_mem (Finset.mem_univ _) _ _
   have h4 : (∑ j, ℓ (x j)) = ℓ (x i.castSucc) + ∑ j ∈ Finset.univ \ {i.castSucc}, ℓ (x j) :=
-    Finset.sum_eq_add_sum_diff_singleton (Finset.mem_univ _) _
+    Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_univ _) _
   have h5 : weight ℓ (faceWith (fun _ _ => u) i x) v
       = (∑ j : Fin k, ℓ (g (i.succ.succAbove j))) - ℓ v := rfl
   rw [h5]

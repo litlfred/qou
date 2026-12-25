@@ -590,7 +590,7 @@ theorem DD.of_isDelta {a : ℕ} {C : Type u} [AddCommGroup C] [Module (U q) C]
     have h2 : r = 0 := (injective_iff_map_eq_zero _).1 hb.1 r h1
     funext k
     rw [← hr, h2]; exact map_zero _
-  · refine Submodule.subsingleton_quotient_iff_eq_top.2 (Submodule.eq_top_iff'.2 fun x => ?_)
+  · refine Submodule.Quotient.subsingleton_iff.2 (Submodule.eq_top_iff'.2 fun x => ?_)
     obtain ⟨c, rfl⟩ := hb.2 x
     rw [comb_apply]
     exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.smul_mem _ _

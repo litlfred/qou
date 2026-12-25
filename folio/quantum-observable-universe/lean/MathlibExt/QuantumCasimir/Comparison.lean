@@ -34,9 +34,9 @@ variable {V : Type u} [AddCommGroup V] [Module K V] {ρ : QWt q a d (Module.End 
 
 omit [CharZero K] in
 theorem proj_intertwines (hW : ρ.Stable W) (hC : ρ.Stable C) (h : IsCompl W C) :
-    Intertwines ρ (ρ.restrict hW) (Submodule.linearProjOfIsCompl W C h) := by
+    Intertwines ρ (ρ.restrict hW) (Submodule.projectionOnto W C h) := by
   have key : ∀ (T : Module.End K V) (h1 : ∀ x ∈ W, T x ∈ W) (_ : ∀ x ∈ C, T x ∈ C) (x : V),
-      Submodule.linearProjOfIsCompl W C h (T x) = T.restrict h1 (Submodule.linearProjOfIsCompl W C h x) := fun T h1 h2 x => by
+      Submodule.projectionOnto W C h (T x) = T.restrict h1 (Submodule.projectionOnto W C h x) := fun T h1 h2 x => by
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp (h.sup_eq_top ▸ Submodule.mem_top (x := x))
     rw [map_add, map_add, map_add, Submodule.linearProjOfIsCompl_apply_left h ⟨y, hy⟩, Submodule.linearProjOfIsCompl_apply_right' h z hz,
       Submodule.linearProjOfIsCompl_apply_right' h _ (h2 z hz), add_zero, add_zero]
@@ -45,7 +45,7 @@ theorem proj_intertwines (hW : ρ.Stable W) (hC : ρ.Stable C) (h : IsCompl W C)
 
 /-- The operators of a direct summand. -/
 noncomputable def cut (t : J → Module.End K V) (h : IsCompl W C) (j : J) : Module.End K W :=
-  Submodule.linearProjOfIsCompl W C h ∘ₗ t j ∘ₗ W.subtype
+  Submodule.projectionOnto W C h ∘ₗ t j ∘ₗ W.subtype
 
 variable (𝒮 : OpSystem J q a d)
 

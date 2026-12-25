@@ -37,11 +37,11 @@ theorem isEfficient_one : IsEfficient (1 : Perm (Fin (2 * n + 1))) :=
 
 theorem adj_mul_inv_castSucc {m : ℕ} (w : Perm (Fin (m + 1))) (i : Fin m) :
     (adj i * w) (w⁻¹ i.castSucc) = i.succ := by
-  rw [Perm.mul_apply, Perm.apply_inv_self, adj_castSucc]
+  rw [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, adj_castSucc]
 
 theorem adj_mul_inv_succ {m : ℕ} (w : Perm (Fin (m + 1))) (i : Fin m) :
     (adj i * w) (w⁻¹ i.succ) = i.castSucc := by
-  rw [Perm.mul_apply, Perm.apply_inv_self, adj_succ]
+  rw [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, adj_succ]
 
 /-- If `w` has an ascent at `i` and `sᵢ w` is efficient, then `i` stands at an odd and `i + 1` at an
 even place of `w`. -/
@@ -53,7 +53,7 @@ theorem IsEfficient.parity {w : Perm (Fin (2 * n + 1))} {i : Fin (2 * n)}
   have hlt : w⁻¹ i.castSucc < w⁻¹ i.succ := hi
   generalize w⁻¹ i.castSucc = p at hp hlt ⊢
   generalize w⁻¹ i.succ = q at hq hlt ⊢
-  have hcs := Fin.castSucc_lt_succ i
+  have hcs := Fin.castSucc_lt_succ (i := i)
   have h0 : (p : ℕ) % 2 ≠ (q : ℕ) % 2 := fun h1 => by
     have := h.row p q h1 hlt
     rw [hp, hq] at this
@@ -120,9 +120,9 @@ theorem IsEfficient.eq_of_even {w v : Perm (Fin (2 * n + 1))} (hw : IsEfficient 
       ext x
       constructor
       · rintro ⟨a, rfl⟩
-        simp only [Set.mem_setOf_eq, Perm.inv_apply_self]
+        simp only [Set.mem_setOf_eq, Perm.inv_def, Equiv.symm_apply_apply]
         exact a.2
-      · exact fun hx => ⟨⟨u⁻¹ x, hx⟩, Perm.apply_inv_self _ _⟩
+      · exact fun hx => ⟨⟨u⁻¹ x, hx⟩, Equiv.apply_symm_apply _ _⟩
     have := (StrictMono.range_inj hmw hmv).mp (by
       rw [hrange, hrange]; ext x; exact hr x)
     exact fun a ha => congrFun this ⟨a, ha⟩

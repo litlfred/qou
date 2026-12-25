@@ -25,6 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma IsPL.clamp01 : IsPL ℝ (fun t : ℝ => ((clamp01 t : unitInterval) : ℝ)) := by
   have h := (IsPL.const ℝ (E := ℝ) (0 : ℝ)).max ((IsPL.const ℝ 1).min (IsPL.id ℝ))
   convert h using 1
+  all_goals try (funext _; rfl)
 
 variable {ι : Type} [Fintype ι] {φ : ι → E →ₗ[ℝ] ℝ} {r : ι → ℝ}
 

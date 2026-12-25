@@ -1,5 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.RingTheory.Localization.Away.Basic

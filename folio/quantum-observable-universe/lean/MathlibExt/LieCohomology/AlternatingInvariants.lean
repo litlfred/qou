@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 import Mathlib.LinearAlgebra.Alternating.Basic
 import MathlibExt.LieCohomology.EndInvariants

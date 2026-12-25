@@ -12,6 +12,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
   `s` or `s²`, to the third-turn `s² t`, or to the half-turn `u`.
 -/
 import MathlibExt.KleinIcosahedral.Words
+import Mathlib.GroupTheory.Subgroup.Simple
 
 namespace KleinIcosahedral
 

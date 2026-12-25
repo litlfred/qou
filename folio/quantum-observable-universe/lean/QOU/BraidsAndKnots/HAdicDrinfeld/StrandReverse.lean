@@ -103,7 +103,7 @@ variable (X) in
 /-- The endomorphisms of `X^{⊗n}` as operators on the left-nested tensor power. -/
 noncomputable def revEnd (n : ℕ) :
     End (strandPow X n) →ₐ[k] Module.End k (TPow k X.V n) :=
-  ((revEquiv X n).algConj k).toAlgHom.comp
+  ((revEquiv X n).conjAlgEquiv k).toAlgHom.comp
     { toFun := fun φ => (Hom.f φ : strandV X n →ₗ[k] strandV X n)
       map_one' := rfl
       map_mul' := fun _ _ => rfl

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Group.Submonoid.Units
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.StdBasis
 
 /-!

@@ -151,9 +151,9 @@ theorem conj_innerSymNorm_eq_pBlocks {R : Type*} [CommRing R] {q qi w : R} (hqi 
     obtain ⟨g, hg, -, hjr⟩ := hcup a ha i h1 h2
     rw [hg, cupTL_succ, cup, mul_sub, hjr, mul_smul_comm, mul_one, sub_self]
   -- independent vectors in the range: the symmetrised sorted colourings, moved by `U`
-  have hw0 : IsUnit w := isUnit_of_mul_eq_one _ _ hw
+  have hw0 : IsUnit w := IsUnit.of_mul_eq_one (a := _) _ hw
   have hf : IsUnit (((k + 1).factorial : ℕ) : R) := by
-    refine isUnit_of_dvd_unit ?_ (isUnit_of_mul_eq_one _ w (by rw [mul_comm]; exact hw))
+    refine isUnit_of_dvd_unit ?_ (IsUnit.of_mul_eq_one (a := _) w (by rw [mul_comm]; exact hw))
     rw [Nat.cast_pow]; exact dvd_pow_self _ (Nat.succ_ne_zero m)
   set A : Module.End R (Tensor R 2 ((m + 1) * k + m + 1)) := U * T (algebraMap R _ w)
   have hEeq : E = A * T (innerSym ρ) * ↑U⁻¹ := by

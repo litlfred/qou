@@ -66,11 +66,11 @@ theorem sumElim_eq_mapDomain_add (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
   ext x
   cases x with
   | inl a =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
       Finsupp.mapDomain_notin_range (f := Sum.inr) j (Sum.inl a) (by simp),
       Finsupp.sumElim_inl, add_zero]
   | inr b =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective,
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
       Finsupp.mapDomain_notin_range (f := Sum.inl) i (Sum.inr b) (by simp),
       Finsupp.sumElim_inr, zero_add]
 
@@ -145,8 +145,8 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
 
 Immediate from the identity: every coefficient of the product is a single product `uᵢvⱼ`. -/
 theorem abs_coeff_mul_separated_le {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ} {Bu Bv : ℤ}
-    (hu : ∀ i, |coeff i u| ≤ Bu) (hv : ∀ j, |coeff j v| ≤ Bv) (n : (σ ⊕ τ) →₀ ℕ) :
-    |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ Bu * Bv := by
+    (hu : ∀ i, |u.coeff i| ≤ Bu) (hv : ∀ j, |v.coeff j| ≤ Bv) (n : (σ ⊕ τ) →₀ ℕ) :
+    |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ Bu * Bv := by
   have hBu : (0 : ℤ) ≤ Bu := le_trans (abs_nonneg _) (hu 0)
   rw [eq_sumElim n, coeff_sumElim_rename_mul, abs_mul]
   exact mul_le_mul (hu _) (hv _) (abs_nonneg _) hBu
@@ -208,17 +208,17 @@ true statement about a different coefficient.  These two examples pin it down ag
 computed by hand: `(3x²)·(5y)` has coefficient `15` at `x²y` and `0` at `x¹y`. -/
 
 example :
-    coeff (Finsupp.sumElim (Finsupp.single () 2) (Finsupp.single () 1))
-      ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
-        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)) = 15 := by
+    ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
+        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)).coeff
+      (Finsupp.sumElim (Finsupp.single () 2) (Finsupp.single () 1)) = 15 := by
   rw [coeff_sumElim_rename_mul, coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one,
     coeff_C_mul, coeff_X', if_pos rfl, mul_one]
   norm_num
 
 example :
-    coeff (Finsupp.sumElim (Finsupp.single () 1) (Finsupp.single () 1))
-      ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
-        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)) = 0 := by
+    ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
+        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)).coeff
+      (Finsupp.sumElim (Finsupp.single () 1) (Finsupp.single () 1)) = 0 := by
   rw [coeff_sumElim_rename_mul, coeff_C_mul, coeff_X_pow, if_neg (by simp), mul_zero, zero_mul]
 
 /-! ### Next

@@ -252,7 +252,7 @@ theorem colourFlavour_monodromy_conj (ρc : Equiv.Perm (Fin (m + 1)) →* Matrix
   obtain ⟨Wc, hWc⟩ := hcol
   obtain ⟨Wf, hWf⟩ := kz_conj_jimbo_complex_σ (m := m) (-αf / βf) (βf / 2) hκ
   refine ⟨kronUnit Wc Wf, fun j => ?_⟩
-  rw [colourFlavour_generator_monodromy ρc permRep hβc hβf j (hU j), MulAction.mul_smul,
+  rw [colourFlavour_generator_monodromy ρc permRep hβc hβf j (hU j), mul_smul,
     ← Matrix.kronecker_smul, ← Matrix.smul_kronecker]
   exact kron_conj (hWc j) (hWf j)
 

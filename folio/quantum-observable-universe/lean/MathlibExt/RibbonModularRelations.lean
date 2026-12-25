@@ -223,7 +223,7 @@ omit [MonoidalPreadditive C] [MonoidalLinear R C] in
 theorem isUnit_twist (i : I) : IsUnit (θ i) := by
   obtain ⟨c, hc⟩ := (h.family.simple i).2 (inv (BalancedCategory.twist (V i)))
   have hc : c • 𝟙 (V i) = inv (BalancedCategory.twist (V i)) := hc
-  refine isUnit_of_mul_eq_one _ c ((h.family.simple i).1 ?_)
+  refine IsUnit.of_mul_eq_one (a := _) c ((h.family.simple i).1 ?_)
   show (θ i * c) • 𝟙 (V i) = (1 : R) • 𝟙 (V i)
   calc _ = (θ i • 𝟙 (V i)) ≫ (c • 𝟙 (V i)) := by
         rw [Linear.smul_comp, Category.id_comp, smul_smul]
@@ -370,7 +370,7 @@ theorem isUnit_dimSq [Nontrivial R] : IsUnit (∑ l, d l ^ 2) := by
     rw [← hS', ← h.hopf]
   subst hSS
   have h1 : S' o o = 1 := by rw [h.S_unit ho, h.dim_unit ho]
-  refine isUnit_of_mul_eq_one _ (∑ j, if σ j = o then W j o else 0) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (∑ j, if σ j = o then W j o else 0) ?_
   calc _ = ∑ j, (∑ l, S' o l * S' l j) * W j o := by
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun j _ => by rw [h.sum_S_mul_S]; split_ifs <;> simp

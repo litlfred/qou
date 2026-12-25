@@ -26,7 +26,7 @@ namespace MathlibExt.LinearSimplices
 open SimplexCategory NNReal Simplicial Set
 
 /-- The standard topological `p`-simplex. -/
-abbrev Δ (p : ℕ) := ⦋p⦌.toTopObj
+abbrev Δ (p : ℕ) := SimplexCategory.toTop.obj ⦋p⦌
 
 theorem sum_coord {p : ℕ} (x : Δ p) : ∑ j : Fin (p + 1), x.1 j = 1 := x.2
 

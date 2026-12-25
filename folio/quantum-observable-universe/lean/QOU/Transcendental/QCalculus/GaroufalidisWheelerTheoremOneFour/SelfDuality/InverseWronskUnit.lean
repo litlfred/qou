@@ -33,6 +33,6 @@ variable {n : ℕ}
 
 theorem inverseWronsk_unit {z τ : ℂ} (h : τ.im < 0) {p : Param n} (hr : RegularStrip z p τ) (hE : PrefactorRegular z p τ) : IsUnit (inverseWronsk z p τ) := by
   have hi : 0 < (-τ).im := by rw [neg_im]; linarith
-  exact isUnit_of_mul_eq_one (wronskCont_inv hi hr.pd (hE.pd.en hi hr.pd))
+  exact IsUnit.of_mul_eq_one (a := (wronskCont_inv hi hr.pd (hE.pd.en hi hr.pd)))
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

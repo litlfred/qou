@@ -34,7 +34,6 @@ theorem productMap_include (t : H ⊗[R] H) :
     Algebra.TensorProduct.productMap (R := R) (S := H ⊗[R] H)
       Algebra.TensorProduct.includeLeft Algebra.TensorProduct.includeRight t = t := by
   induction t with
-  | zero => rw [map_zero]
   | add a b ha hb => rw [map_add, ha, hb]
   | tmul a b =>
     rw [Algebra.TensorProduct.productMap_apply_tmul, Algebra.TensorProduct.includeLeft_apply,

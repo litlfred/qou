@@ -1015,7 +1015,7 @@ theorem stabilizer_iff [CharZero K] {ι : K} (hne : (halfPlane ι).Nonempty) (M 
         rw [← smul_mul_assoc, ← hw, Units.mul_inv]
       have h2 := congrArg (fun X : Module.End K _ => ent4 X 0 0) h1
       have h3 : ent4 (1 : Module.End K (Fin 4 → K)) 0 0 = 1 := by simp [ent4]
-      exact isUnit_of_mul_eq_one _
+      exact IsUnit.of_mul_eq_one (a := _)
         (ent4 (bcE (tp (rho σ⁻¹)) * (↑w⁻¹ : Module.End K _)) 0 0)
         (by simpa only [ent4, LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul] using h2.trans h3)
     refine (mem_halfPlane_iff ι _).2 ⟨_, act_line σ a b c d τ hu', ?_⟩

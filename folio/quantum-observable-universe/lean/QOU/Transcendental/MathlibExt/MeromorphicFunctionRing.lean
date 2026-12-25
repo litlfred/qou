@@ -31,7 +31,7 @@ variable {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAd
 /-- **Inverses extend**: a meromorphic function on `U'` that is invertible on a dense subset is invertible. -/
 theorem isUnit_of_meroRes {U U' : Set E} (h : U ⊆ U') (hd : U' ⊆ closure U) {a : Mero U'} (ha : IsUnit (meroRes h a)) : IsUnit a := by
   obtain ⟨f, hf, rfl⟩ := exists_rep a
-  refine isUnit_of_mul_eq_one _ (meroMk (fun x => (f x)⁻¹) fun p hp => (hf p hp).inv) (meroRes_injective h hd ?_)
+  refine IsUnit.of_mul_eq_one (a := _) (meroMk (fun x => (f x)⁻¹) fun p hp => (hf p hp).inv) (meroRes_injective h hd ?_)
   obtain ⟨b, hb⟩ := ha.exists_right_inv
   obtain ⟨g, hg, rfl⟩ := exists_rep b
   have h1 := meroMk_eq_meroMk.1 (hb.trans (rfl : (1 : Mero U) = meroMk 1 (meroFun U).one_mem))

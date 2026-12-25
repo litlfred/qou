@@ -173,7 +173,7 @@ theorem exists_weights {R : Type*} [CommRing R] {q : Rˣ} {m : ℕ} (h : QIntUni
       ∀ x, τ x = ∑ lam, y lam * LinearMap.trace R _ (rep h (partitionShape lam) x) := by
   let e := fun lam : Nat.Partition (m + 1) =>
     LinearEquiv.funCongrLeft R R (Fintype.equivFin (SeminormalGeneral.SYT (partitionShape lam) (m + 1))).symm
-  let E := (splitting h).trans (AlgEquiv.piCongrRight fun lam => (e lam).algConj R)
+  let E := (splitting h).trans (AlgEquiv.piCongrRight fun lam => (e lam).conjAlgEquiv R)
   refine ⟨SplitTraceWeights.blockWeight E τ, fun x => ?_⟩
   rw [SplitTraceWeights.trace_eq_sum_blockWeight E τ hτ x]
   refine Finset.sum_congr rfl fun lam _ => congrArg _ ?_

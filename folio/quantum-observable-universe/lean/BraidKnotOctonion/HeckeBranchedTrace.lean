@@ -49,7 +49,7 @@ theorem trace_comp_eq_sum_blocks (inc : ∀ i, E i →ₗ[R] V) (proj : ∀ i, V
       have := congrArg (fun f : V →ₗ[R] V => f v) hsum
       simpa using this.symm
     conv_lhs => rw [hv]
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum]
+    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← LinearMap.comp_apply D (inc i), hD i, LinearMap.comp_apply]
   rw [h, map_sum]
@@ -119,7 +119,7 @@ theorem sum_incB_projB :
     ∑ pp, incB q hq hq2 m m' nu pp ∘ₗ projB q hq hq2 m m' nu pp = LinearMap.id := by
   refine LinearMap.ext fun v => ?_
   obtain ⟨w, rfl⟩ := (phi q hq hq2 m m' nu).surjective v
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, incB, projB,
+  simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, incB, projB,
     LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, LinearMap.id_apply,
     LinearMap.coe_single, LinearMap.coe_proj, Function.eval]
   rw [← LinearEquiv.coe_toLinearMap,

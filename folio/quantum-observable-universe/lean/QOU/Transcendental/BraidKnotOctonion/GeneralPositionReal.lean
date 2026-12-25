@@ -9,6 +9,9 @@ import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -33,9 +36,9 @@ theorem continuous_mvPolynomial_eval (P : MvPolynomial σ ℝ) :
     Continuous (fun y : σ → ℝ => eval y P) := by
   induction P using MvPolynomial.induction_on with
   | C a => simpa only [eval_C] using continuous_const
-  | add p q hp hq => simpa only [map_add] using hp.add hq
+  | add p q hp hq => simp only [map_add]; exact hp.add hq
   | mul_X p i hp =>
-    simpa only [map_mul, eval_X] using hp.mul (continuous_apply i)
+    simp only [map_mul, eval_X]; exact hp.mul (continuous_apply i)
 
 /-- **The complement of the zero set of a nonzero real polynomial is dense** (proved from
 `exists_eval_ne_zero_near_field`, without `AnalyticAt`). -/
@@ -81,9 +84,10 @@ theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
   have hd := dense_forall_eval_ne_zero Q (fun t => det4PolyR (R := ℝ) t.1 t.2.1 t.2.2.1 t.2.2.2)
     fun t ht => det4PolyR_ne_zero (hQ t ht)
   have := hd.preimage (coordsHomeomorph (ι := ι)).isOpenMap
+  have hc : ∀ x : ι → Fin 3 → ℝ, coordsHomeomorph x = coordsR x := fun _ => rfl
   convert this using 1
   ext x
-  simp [coordsHomeomorph, eval_det4PolyR, det4R, det4]
+  simp [hc, eval_det4PolyR, det4R, det4]
 
 /-- **Configurations in general position are dense.** -/
 theorem dense_generalPosition : Dense {x : ι → Fin 3 → ℝ | GeneralPosition x} := by

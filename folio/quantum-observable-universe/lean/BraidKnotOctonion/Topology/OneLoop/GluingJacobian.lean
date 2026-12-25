@@ -152,7 +152,7 @@ theorem exists_det_signs : ∃ ε : ℤˣ, ∀ (R : Type*) [CommRing R],
       LinearMap.proj_apply, smul_eq_mul, LinearMap.id_apply]
     cases w.letter i.1 <;> simp [eps]
   have hu : IsUnit (LinearMap.det (signs ℤ w one p)) := by
-    refine isUnit_of_mul_eq_one _ (LinearMap.det (signs ℤ w one p)) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (LinearMap.det (signs ℤ w one p)) ?_
     rw [← LinearMap.det_comp, h2, LinearMap.det_id]
   refine ⟨hu.unit, fun R _ => ?_⟩
   rw [IsUnit.unit_spec]

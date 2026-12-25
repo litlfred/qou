@@ -32,7 +32,7 @@ theorem exists_primitive_dlog (j : Fin m) (a b : Fin (m + 1)) :
       ∀ t, HasDerivAt g (dlogPair (genPath j t) (genPath' j t) a b +
         dlogPair (genPath j t) (genPath' j t) (Equiv.swap j.castSucc j.succ a)
           (Equiv.swap j.castSucc j.succ b)) t := by
-  have hjj : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hjj : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   have z1 (t) : genPath j t j.castSucc = ((j : ℕ) : ℂ) + 1 / 2 - eArc t / 2 := if_pos rfl
   have z2 (t) : genPath j t j.succ = ((j : ℕ) : ℂ) + 1 / 2 + eArc t / 2 := by
     rw [genPath, if_neg hjj.symm, if_pos rfl]

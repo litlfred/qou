@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.Specht
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure

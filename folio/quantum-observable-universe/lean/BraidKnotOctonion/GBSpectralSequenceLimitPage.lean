@@ -143,7 +143,7 @@ theorem slot_valDiff {k : ℕ} (g : (Fin (k + 1) → W) → A) (x : Fin (k + 1) 
     refine e.ext fun w => ?_
     rw [slot_basis, hF]
     simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply,
-      LinearMap.mulRight_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+      LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
       slot_basis, slot_mul]
     unfold valDiff
     rw [Fin.sum_univ_succ]
@@ -165,7 +165,7 @@ theorem slot_valDiff {k : ℕ} (g : (Fin (k + 1) → W) → A) (x : Fin (k + 1) 
     abel
   rw [key, hF]
   simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply,
-    LinearMap.mulRight_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply]
+    LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply]
 
 variable {ι : Type*} [Fintype ι] (a b : ι → A)
 
@@ -276,7 +276,7 @@ theorem gen_mul_stdBasis_up (q qi : R) (n : ℕ) (i : Fin n) (w : Perm (Fin (n +
   have hlt : w⁻¹ i.castSucc < w⁻¹ i.succ := by
     rcases lt_trichotomy (w⁻¹ i.castSucc) (w⁻¹ i.succ) with h | h | h
     · exact h
-    · exact absurd (w⁻¹.injective h) (Fin.castSucc_lt_succ i).ne
+    · exact absurd (w⁻¹.injective h) (Fin.castSucc_lt_succ (i := i)).ne
     · have := invCount_adj_mul_of_gt i w h
       omega
   have hi : stdBasisAny q qi n (adj i) = Hecke.σ R q qi n i := by
@@ -294,7 +294,7 @@ theorem gen_mul_stdBasis_down (q qi : R) (hqi : q * qi = 1) (n : ℕ) (i : Fin n
     rcases lt_trichotomy (w⁻¹ i.castSucc) (w⁻¹ i.succ) with h | h | h
     · have := invCount_adj_mul_of_lt i w h
       omega
-    · exact absurd (w⁻¹.injective h) (Fin.castSucc_lt_succ i).ne
+    · exact absurd (w⁻¹.injective h) (Fin.castSucc_lt_succ (i := i)).ne
     · exact h
   have hi : stdBasisAny q qi n (adj i) = Hecke.σ R q qi n i := by
     have := σ_mul_stdElt_of_lt (K := R) (q := q) (qi := qi) n 1 i

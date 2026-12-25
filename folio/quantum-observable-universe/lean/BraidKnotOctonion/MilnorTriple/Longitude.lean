@@ -481,7 +481,7 @@ theorem exists_colouring_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function
       simp only at h3
       have h4 : (t₀ (perm m b p)).1 = strandTag b T p := strandTag_perm b T p
       have h5 : (t₀ p).1 = strandTag b T p := rfl
-      simp only [Function.comp_apply, shift, mer, Equiv.Perm.inv_apply_self, h3, h4, h5]
+      simp only [Function.comp_apply, shift, mer, Equiv.Perm.inv_def, Equiv.symm_apply_apply, h3, h4, h5]
       rcases tag_cases (strandTag b T p) with h | h | h | h
       · simp [h]
       · have := hv p ((tag_eq_some hT _ _).1 h)
@@ -526,7 +526,7 @@ theorem longitude_triple {b : Braid m} {T : Fin 3 → Comp b} (hT : Function.Inj
         have h1 := braidCol_shift b t₁ (fun p d => (labOf b T t p).2 d - (t₁ p).2 d)
         rw [← e1, ht₁.closed] at h1
         have h2 := congrFun (congrArg Prod.snd (congrFun h1 (perm m b q))) e
-        simp only [shift, Equiv.Perm.inv_apply_self] at h2
+        simp only [shift, Equiv.Perm.inv_def, Equiv.symm_apply_apply] at h2
         rw [h _ ((strandTag_perm b T q).trans hq)] at h2
         rw [h2]; ring
       · rfl

@@ -278,7 +278,7 @@ theorem eq_sum_weightEnd {m : ℕ} (v : Tensor L d (m + 1)) :
     v = ∑ μ ∈ QuantumGL.occWeights d m, weightEnd μ v := by
   have h := congrArg (fun f : Module.End L (Tensor L d (m + 1)) => f v)
     (sum_weightEnd_eq_one (R := L) (d := d) (n := m + 1))
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.one_apply] at h
+  simp only [FunLike.coe_sum, Finset.sum_apply, Module.End.one_apply] at h
   exact h.symm
 
 /-- **F2, with the weight located.** A nonzero invariant subspace contains a nonzero

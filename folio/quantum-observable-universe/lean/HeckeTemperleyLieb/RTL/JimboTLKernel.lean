@@ -40,7 +40,7 @@ theorem posSum_le (c : ColorConfig n 2) : posSum c ≤ (n + 1) * (n + 1) := by
 /-- Swapping a descent moves a `1` one site to the right. -/
 theorem posSum_swapAt {k : Fin n} {c : ColorConfig n 2} (h1 : c k.castSucc = 1)
     (h0 : c k.succ = 0) : posSum (swapAt k c) = posSum c + 1 := by
-  have hne : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ k).ne
+  have hne : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ (i := k)).ne
   have h01 : (0 : Fin 2) ≠ 1 := by decide
   unfold posSum
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k.castSucc),

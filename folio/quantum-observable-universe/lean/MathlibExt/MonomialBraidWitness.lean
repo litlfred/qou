@@ -102,7 +102,7 @@ include hΦ
 theorem pow_seven : ζ ^ 7 = 1 := by linear_combination (ζ - 1) * hΦ
 
 theorem isUnit_zeta : IsUnit ζ :=
-  isUnit_of_mul_eq_one ζ (ζ ^ 6) (by linear_combination (ζ - 1) * hΦ)
+  IsUnit.of_mul_eq_one (a := ζ) (ζ ^ 6) (by linear_combination (ζ - 1) * hΦ)
 
 include h7
 

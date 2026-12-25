@@ -31,7 +31,7 @@ theorem exists_descent {w : Perm (Fin (n + 1))} (hw : w ≠ 1) :
   by_contra hc
   push_neg at hc
   have h1 : StrictMono w := Fin.strictMono_iff_lt_succ.mpr fun i =>
-    lt_of_le_of_ne (hc i) fun h => (Fin.castSucc_lt_succ i).ne (w.injective h)
+    lt_of_le_of_ne (hc i) fun h => (Fin.castSucc_lt_succ (i := i)).ne (w.injective h)
   refine hw (Equiv.ext fun x => Fin.ext ?_)
   have h2 := strictMono_eq_id (m := n + 1)
     (φ := fun a => if ha : a < n + 1 then ((w ⟨a, ha⟩ : Fin (n + 1)) : ℕ) else 0)
@@ -63,7 +63,7 @@ theorem len_mul_of_block {f : Fin (n + 1) → ℕ} (hf : Monotone f) {w : Perm (
   obtain ⟨i, hi⟩ := exists_descent h1
   obtain ⟨h2, h3⟩ := descent_step hi
   have hfi : f i.castSucc = f i.succ := by
-    refine le_antisymm (hf (Fin.castSucc_lt_succ i).le) ?_
+    refine le_antisymm (hf (Fin.castSucc_lt_succ (i := i)).le) ?_
     rw [← mem_blockPerms.mp hv i.succ, ← mem_blockPerms.mp hv i.castSucc]
     exact hf hi.le
   have hv' : v * sw i ∈ blockPerms f := mem_blockPerms.mpr fun l => by
@@ -107,7 +107,7 @@ theorem exists_inverse_Tw (w : Perm (Fin (n + 1))) : ∃ u : QOU.Hecke.IwahoriHe
       by_cases h4 : b i.castSucc < b i.succ
       · rw [len_mul_sw h4]; omega
       · have h5 := (descent_step (lt_of_le_of_ne (not_lt.mp h4)
-          fun h => (Fin.castSucc_lt_succ i).ne' (b.injective h))).2
+          fun h => (Fin.castSucc_lt_succ (i := i)).ne' (b.injective h))).2
         omega
     have h6 : tau K q n (u * (σ K q n i * Tw K q n b)) = 0 := by
       by_cases h4 : b i.castSucc < b i.succ
@@ -153,7 +153,7 @@ theorem tau_eLam (h : Specht.nOf lam = n + 1) : tau K q n (eLam K q h) = 1 := by
         have h5 := rowF_mono h h2.le
         rw [hv', hv'] at h4
         have h6 := hs _ _ (le_antisymm h5 h4) (by
-          rw [Perm.apply_inv_self, Perm.apply_inv_self]; exact hi)
+          rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply]; exact hi)
         exact h2.ne h6
       · exact h2.ne (v⁻¹.injective h3)
   have hterm : ∀ v ∈ blockPerms (rowF h), ∀ c ∈ blockPerms (rowF (nOf_transpose h)),

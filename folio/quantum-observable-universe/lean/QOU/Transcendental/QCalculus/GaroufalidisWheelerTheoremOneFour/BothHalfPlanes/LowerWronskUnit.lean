@@ -43,6 +43,6 @@ noncomputable def lowerCocycle (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) (τ : �
   lowerWronsk (z / jfac γ τ) ((jfac γ τ)⁻¹ • p) (actT γ τ) * scale (fun i => jfac γ τ ^ kappaU i) * Ring.inverse (lowerWronsk z p τ)
 
 theorem lowerWronsk_unit {z τ : ℂ} (h : τ.im < 0) {p : Param n} (hr : RegularStrip z p τ) (hE : PrefactorRegular z p τ) : IsUnit (lowerWronsk z p τ) :=
-  isUnit_of_mul_eq_one (lowerWronsk_inv h hr hE)
+  IsUnit.of_mul_eq_one (a := (lowerWronsk_inv h hr hE))
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

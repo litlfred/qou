@@ -159,7 +159,7 @@ theorem top_inv (m : ℕ) : (top m)⁻¹ = top m := by
 theorem top_descent (m : ℕ) (i : Fin m) : (top m)⁻¹ i.succ < (top m)⁻¹ i.castSucc := by
   by_contra h
   have hne : (top m)⁻¹ i.castSucc ≠ (top m)⁻¹ i.succ :=
-    (top m)⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+    (top m)⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   have := ninv_adjT_mul_of_lt (top m) i (lt_of_le_of_ne (not_lt.mp h) hne)
   have := ninv_le_top m (adjT i * top m)
   omega
@@ -209,7 +209,7 @@ theorem TopPos.σ_mul (hqi : q * qi = 1) (hz : 0 < q - qi) {m : ℕ} (i : Fin m)
       have h1 : adjT i = 1 := mul_right_cancel (h.trans (one_mul _).symm)
       have h2 := congrArg (fun p : Perm (Fin (m + 1)) => p i.castSucc) h1
       simp only [adjT, swap_apply_left, Perm.coe_one, id_eq] at h2
-      exact (Fin.castSucc_lt_succ i).ne h2.symm
+      exact (Fin.castSucc_lt_succ (i := i)).ne h2.symm
     rw [σ_mul_stdElt_of_gt m _ i (top_descent m i), map_add, map_smul, map_smul,
       Finsupp.add_apply, Finsupp.smul_apply, Finsupp.smul_apply, repr_stdElt, repr_stdElt,
       if_pos rfl, if_neg hne, smul_zero, add_zero, smul_eq_mul, mul_one]

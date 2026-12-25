@@ -89,8 +89,8 @@ theorem SplitChains.of_algebra (k₀ k : Type u) [CommRing k₀] [CommRing k] [A
       (chainsBasis K n).constr k fun x => chainCoef φ K (n + 1) (s (single x))
     have hφ (c : k₀) {m : ℕ} (z : ((chains k₀).obj K).X m) :
         chainCoef φ K m (c • z) = algebraMap k₀ k c • chainCoef φ K m z := by
-      refine DFunLike.congr_fun (f := (chainCoef φ K m).comp (DistribMulAction.toAddMonoidHom _ c))
-        (g := (DistribMulAction.toAddMonoidHom _ (algebraMap k₀ k c)).comp (chainCoef φ K m))
+      refine DFunLike.congr_fun (f := (chainCoef φ K m).comp (DistribSMul.toAddMonoidHom _ c))
+        (g := (DistribSMul.toAddMonoidHom _ (algebraMap k₀ k c)).comp (chainCoef φ K m))
         (chains_addHom_ext fun a x => ?_) z
       change chainCoef φ K m (c • a • single x) = algebraMap k₀ k c • chainCoef φ K m (a • single x)
       rw [smul_smul, chainCoef_smul_single, chainCoef_smul_single, smul_smul]

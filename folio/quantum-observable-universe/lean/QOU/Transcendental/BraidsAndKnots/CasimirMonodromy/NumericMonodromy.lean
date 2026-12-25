@@ -42,7 +42,7 @@ theorem casimir_monodromy (hx : GLRelations x) {h : ℂ} (hh : ∀ n : ℕ, 0 < 
   · have hq : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (QOU.Mass.KohnoAssembly.qC h) := fun n hn e => hh n hn (by
       rw [← e, QOU.Mass.KohnoAssembly.qC]; congr 2; ring)
     obtain ⟨U, hUP, hU⟩ := casimir_weyl (κ := h) hq hx ρ hE hF σ' (fun μ => by rw [hP, hwt]) hN
-    let f : Module.End ℂ V →* Module.End ℂ W := (U.algConj ℂ : Module.End ℂ V →ₐ[ℂ] Module.End ℂ W)
+    let f : Module.End ℂ V →* Module.End ℂ W := (U.conjAlgEquiv ℂ : Module.End ℂ V →ₐ[ℂ] Module.End ℂ W)
     have hf : ∀ p v, f p (U v) = U (p v) := fun p v => by
       change U (p (U.symm (U v))) = _
       rw [LinearEquiv.symm_apply_apply]

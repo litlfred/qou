@@ -148,7 +148,7 @@ lemma cycMap_bijective (τ : Equiv.Perm (Fin n)) : Function.Bijective (cycMap σ
     unfold cycMap at hab
     rw [hab] at h1
     have h3 := (sameCycle_conj_iff τ _ _).1 (h1.symm.trans h2)
-    simp only [Equiv.Perm.apply_inv_self] at h3
+    simp only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at h3
     exact repOf_inj_of_sameCycle σ h3
   · intro b
     refine ⟨cyc σ (τ (repOf _ b)), ?_⟩

@@ -93,7 +93,7 @@ theorem invCount_adj_mul_of_lt (k : Fin n) (σ : Equiv.Perm (Fin (n + 1)))
     rw [mem_invSet]
     rintro ⟨-, h⟩
     rw [hi, hj] at h
-    exact absurd h (not_lt.mpr (Fin.castSucc_lt_succ k).le)
+    exact absurd h (not_lt.mpr (Fin.castSucc_lt_succ (i := k)).le)
   have hset : invSet (adj k * σ) = insert (σ.symm k.castSucc, σ.symm k.succ) (invSet σ) := by
     ext ⟨a, b⟩
     simp only [Finset.mem_insert, mem_invSet, Equiv.Perm.mul_apply, Prod.mk.injEq]
@@ -101,7 +101,7 @@ theorem invCount_adj_mul_of_lt (k : Fin n) (σ : Equiv.Perm (Fin (n + 1)))
     · obtain ⟨rfl, rfl⟩ := hab
       rw [hi, hj]
       simp only [adj, Equiv.swap_apply_left, Equiv.swap_apply_right]
-      exact ⟨fun _ => Or.inl (by simp), fun _ => ⟨hlt, Fin.castSucc_lt_succ k⟩⟩
+      exact ⟨fun _ => Or.inl (by simp), fun _ => ⟨hlt, Fin.castSucc_lt_succ (i := k)⟩⟩
     · have key : a < b → (adj k (σ b) < adj k (σ a) ↔ σ b < σ a) := fun hab' =>
         adj_lt_adj_iff k
           (fun ⟨e1, e2⟩ => by
@@ -132,7 +132,7 @@ theorem invCount_adj_mul_of_gt (k : Fin n) (σ : Equiv.Perm (Fin (n + 1)))
   rw [adj_mul_adj_mul] at h
   omega
 
-theorem castSucc_ne_succ (k : Fin n) : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ k).ne
+theorem castSucc_ne_succ (k : Fin n) : k.castSucc ≠ k.succ := (Fin.castSucc_lt_succ (i := k)).ne
 
 /-- **`ℓ(s_k σ) = ℓ σ ± 1`.** -/
 theorem invCount_adj_mul (k : Fin n) (σ : Equiv.Perm (Fin (n + 1))) :
@@ -254,10 +254,10 @@ theorem invCount_inv (σ : Equiv.Perm (Fin (n + 1))) : invCount σ⁻¹ = invCou
   unfold invCount
   apply Finset.card_nbij' (fun p => (σ p.2, σ p.1)) (fun p => (σ⁻¹ p.2, σ⁻¹ p.1))
   · intro p hp
-    simp only [Finset.mem_coe, mem_invSet, Equiv.Perm.inv_apply_self] at hp ⊢
+    simp only [Finset.mem_coe, mem_invSet, Equiv.Perm.inv_def, Equiv.symm_apply_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p hp
-    simp only [Finset.mem_coe, mem_invSet, Equiv.Perm.apply_inv_self] at hp ⊢
+    simp only [Finset.mem_coe, mem_invSet, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p _
     simp
@@ -316,7 +316,7 @@ theorem exchange (k m : Fin n) (w : Equiv.Perm (Fin (n + 1)))
     by_cases ha : w.symm k.succ = m.castSucc ∧ w.symm k.castSucc = m.succ
     · exfalso
       rw [ha.1, ha.2] at hl
-      exact lt_asymm (Fin.castSucc_lt_succ m) hl
+      exact lt_asymm (Fin.castSucc_lt_succ (i := m)) hl
     · by_cases hb : w.symm k.succ = m.succ ∧ w.symm k.castSucc = m.castSucc
       · exact ⟨hb.2, hb.1⟩
       · exact absurd ((adj_lt_adj_iff m ha hb).mp hg) (lt_asymm hl)

@@ -57,7 +57,7 @@ theorem incl_ι (i : Fin 3) (x : L) :
 theorem incl_commute {i j : Fin 3} (h : i ≠ j) (a b : U) : Commute (incl i a) (incl j b) := by
   refine commute_of_ι _ _ (fun x y => ?_) a b
   rw [incl_ι, incl_ι, commute_iff_lie_eq, ← LieHom.map_lie]
-  refine (congrArg _ ?_).trans (LieHom.map_zero _)
+  refine (congrArg _ ?_).trans (map_zero _)
   exact DirectSum.lie_of_of_ne (fun _ => L) h x y
 
 /-- `U(L)^{⊗3} → U(L ⊕ L ⊕ L)`. -/

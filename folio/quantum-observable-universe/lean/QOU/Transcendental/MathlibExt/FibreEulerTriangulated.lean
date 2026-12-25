@@ -83,7 +83,7 @@ theorem euler_mul_gtri [IsArtinianRing k] (S₀ : PL.GTri Ω) (p : C(E, Ω)) {N 
       Nonempty (ContinuousMap.HomotopyEquiv (p ⁻¹' W) F)) := by
     rintro W ⟨T, hT, rfl⟩
     rcases MathlibExt.SimplicialPieceContractible.piece_hequiv S.T.F hT with ⟨-, ⟨c⟩⟩ | ⟨-, h0⟩
-    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage _).symm
+    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage_symm _).symm
       let cW : ContinuousMap.HomotopyEquiv (P T) PUnit.{1} :=
         ((Homeomorph.setCongr hPT).trans (H.image (piece S.T.F T ∅)).symm).toHomotopyEquiv.trans c
       obtain ⟨v, hv⟩ := hT

@@ -96,7 +96,7 @@ theorem rowSum_mul_σ (hqi : q * qi = 1) (m : ℕ) (i : Fin m) :
   simp only [smul_mul_assoc, stdElt_mul_σ]
   refine sum_mul_rule hqi (stdElt m) (· * adjT i) (fun w => mul_adjT_mul_adjT w i)
     (fun w => w i.castSucc < w i.succ) (fun w => ?_) fun w hw => ninv_mul_adjT_of_lt w i hw
-  have h : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ i).ne
+  have h : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   simp only [Perm.mul_apply, adjT, swap_apply_left, swap_apply_right, not_lt]
   exact ⟨le_of_lt, fun h' => lt_of_le_of_ne h' h.symm⟩
 
@@ -106,7 +106,7 @@ theorem σ_mul_rowSum (hqi : q * qi = 1) (m : ℕ) (i : Fin m) :
   simp only [mul_smul_comm, σ_mul_stdElt]
   refine sum_mul_rule hqi (stdElt m) (adjT i * ·) (fun w => adjT_mul_mul w i)
     (fun w => w⁻¹ i.castSucc < w⁻¹ i.succ) (fun w => ?_) fun w hw => ninv_adjT_mul_of_lt w i hw
-  have h : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+  have h : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   have hs : (adjT i)⁻¹ = adjT i := swap_inv _ _
   have h1 : adjT i i.castSucc = i.succ := swap_apply_left _ _
   have h2 : adjT i i.succ = i.castSucc := swap_apply_right _ _

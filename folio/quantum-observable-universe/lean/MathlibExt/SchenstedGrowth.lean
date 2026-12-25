@@ -174,22 +174,22 @@ theorem length_rowAt_insert : ∀ (S : List (List ℕ)) (x k : ℕ),
 
 /-! ## Cutting a sorted row at `j` and at `j + 1` -/
 
-theorem rowsSorted_rowAt : ∀ (T : List (List ℕ)), RowsSorted T → ∀ k, (rowAt T k).Sorted (· ≤ ·)
+theorem rowsSorted_rowAt : ∀ (T : List (List ℕ)), RowsSorted T → ∀ k, (rowAt T k).Pairwise (· ≤ ·)
   | [], _, _ => by simp
   | r :: T, h, 0 => h r (List.mem_cons_self ..)
   | _ :: T, h, k + 1 => rowsSorted_rowAt T (fun r hr => h r (List.mem_cons_of_mem _ hr)) k
 
 /-- A weakly increasing row's entries `< j + 1` are its entries `< j` followed by its `j`s. -/
-theorem filter_lt_succ_eq (j : ℕ) : ∀ (r : List ℕ), r.Sorted (· ≤ ·) →
+theorem filter_lt_succ_eq (j : ℕ) : ∀ (r : List ℕ), r.Pairwise (· ≤ ·) →
     r.filter (· < j + 1) = r.filter (· < j) ++ r.filter (· = j)
   | [], _ => rfl
   | a :: r, hs => by
-      have ih := filter_lt_succ_eq j r (List.sorted_cons.mp hs).2
+      have ih := filter_lt_succ_eq j r (List.pairwise_cons.mp hs).2
       rcases lt_trichotomy a j with h | h | h
       · simp [h, Nat.lt_succ_of_lt h, ne_of_lt h, ih]
       · subst h
         have hnil := filter_lt_eq_nil_of_sorted hs le_rfl
-        have hge : ∀ b ∈ r, a ≤ b := (List.sorted_cons.mp hs).1
+        have hge : ∀ b ∈ r, a ≤ b := (List.pairwise_cons.mp hs).1
         have hcongr : r.filter (· < a + 1) = r.filter (· = a) := by
           apply List.filter_congr
           intro b hb
@@ -197,7 +197,7 @@ theorem filter_lt_succ_eq (j : ℕ) : ∀ (r : List ℕ), r.Sorted (· ≤ ·) �
           simp only [decide_eq_decide]
           omega
         simp [hnil, hcongr]
-      · have hge : ∀ b ∈ r, a ≤ b := (List.sorted_cons.mp hs).1
+      · have hge : ∀ b ∈ r, a ≤ b := (List.pairwise_cons.mp hs).1
         have h1 : r.filter (· < j + 1) = [] := by
           rw [List.filter_eq_nil_iff]; intro b hb; have := hge b hb; simp; omega
         have h2 : r.filter (· < j) = [] := by
@@ -325,7 +325,7 @@ theorem cutShape_insert_succ (T : List (List ℕ)) (hT : RowsSorted T) (hnd : (c
       localRule (cutShape T j) (cutShape (insert T x) j) (cutShape T (j + 1)) (decide (x = j)) k := by
   set S := T.map (List.filter (· < j)) with hS
   set S' := T.map (List.filter (· < j + 1)) with hS'
-  have hrowSorted : ∀ k, (rowAt T k).Sorted (· ≤ ·) := rowsSorted_rowAt T hT
+  have hrowSorted : ∀ k, (rowAt T k).Pairwise (· ≤ ·) := rowsSorted_rowAt T hT
   have hsplit : ∀ k, rowAt S' k = rowAt S k ++ (rowAt T k).filter (· = j) := fun k => by
     rw [hS', hS, rowAt_map _ (by simp), rowAt_map _ (by simp)]
     exact filter_lt_succ_eq j _ (hrowSorted k)

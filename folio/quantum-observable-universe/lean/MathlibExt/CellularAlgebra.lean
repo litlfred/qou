@@ -856,7 +856,7 @@ theorem proposition_2_9_field (hR : IsField R) (l : Λ)
     exact Ideal.bot_isMaximal
   have hne' : D.radMod l ⊥ ≠ ⊤ := by
     intro htop
-    haveI := Submodule.subsingleton_quotient_iff_eq_top.2 htop
+    haveI := Submodule.Quotient.subsingleton_iff.2 htop
     exact not_subsingleton _ this
   refine ⟨⟨isSimpleModule_iff_isCoatom.2 (D.isCoatom_radMod hmax hne'),
     fun L _ _ hL => D.irreducibleOver_head hmax hne' L hL fun r hr => ?_⟩, ?_⟩

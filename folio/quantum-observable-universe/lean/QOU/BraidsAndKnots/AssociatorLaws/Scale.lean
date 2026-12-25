@@ -73,7 +73,7 @@ def AdmFamily.ofScale {Ψ : CatAssociator C} {I : InfBraiding C} (F : TensorFami
     (adm : ∀ {X : C} {A : End X}, A ∈ F.S X → Ψ.Adm (X := X) (c • A))
     (joint : ∀ {X Y : C} {A : End X} {B : End Y}, A ∈ F.S X → B ∈ F.S Y →
       Ψ.Joint (c • A) (c • B)) : AdmFamily Ψ (I.scale c) where
-  S X := (F.S X).map (DistribMulAction.toAddMonoidHom (End X) c)
+  S X := (F.S X).map (DistribSMul.toAddMonoidHom (End X) c)
   adm h := by
     obtain ⟨A, hA, rfl⟩ := h
     exact adm hA

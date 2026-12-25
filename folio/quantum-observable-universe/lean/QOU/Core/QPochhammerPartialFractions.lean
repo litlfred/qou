@@ -96,7 +96,7 @@ theorem isUnit_sub (hv : ∀ i, v i * v' i = 1)
     ∀ i ∈ s, ∀ j ∈ s, i ≠ j → IsUnit (v' i - v' j) := fun i hi j hj hij => by
   have h : v' i - v' j = -(v' j * (1 - v j * v' i)) := by linear_combination (-v' i) * hv j
   rw [h]
-  exact ((isUnit_of_mul_eq_one _ (v j) (by rw [mul_comm, hv])).mul (hu i hi j hj hij)).neg
+  exact ((IsUnit.of_mul_eq_one (a := _) (v j) (by rw [mul_comm, hv])).mul (hu i hi j hj hij)).neg
 
 /-- Interpolation of a polynomial of small degree at the inverse nodes. -/
 theorem sum_basis_eq (hv : ∀ i, v i * v' i = 1)
@@ -276,7 +276,7 @@ theorem isUnit_ratio {d d' : R} (hp : p * p' = 1) (hd : d * d' = 1)
     have e : 1 - d * (p ^ b * p' ^ (b + m)) = -(d * p' ^ m) * (1 - d' * p ^ m) := by
       rw [hb]; linear_combination (-(d * d')) * hm - hd
     rw [e]
-    refine (IsUnit.neg (isUnit_of_mul_eq_one _ (d' * p ^ m) ?_)).mul (h2 m)
+    refine (IsUnit.neg (IsUnit.of_mul_eq_one (a := _) (d' * p ^ m) ?_)).mul (h2 m)
     linear_combination (d * d') * hm + hd
 
 theorem isUnit_node (h : Generic p p' c c') (i j : ℕ ⊕ ℕ) (hij : i ≠ j) :
@@ -293,7 +293,7 @@ theorem isUnit_node (h : Generic p p' c c') (i j : ℕ ⊕ ℕ) (hij : i ≠ j) 
       have e : 1 - p ^ b * p' ^ (b + m + 1) = -p' ^ (m + 1) * (1 - p * p ^ m) := by
         rw [hb, ← pow_succ']; linear_combination -hm
       rw [e]
-      exact (IsUnit.neg (isUnit_of_mul_eq_one _ (p ^ (m + 1)) (by rw [mul_comm, hm]))).mul
+      exact (IsUnit.neg (IsUnit.of_mul_eq_one (a := _) (p ^ (m + 1)) (by rw [mul_comm, hm]))).mul
         (h.pow m)
   rcases i with a | a <;> rcases j with b | b
   · have e : 1 - c * p ^ b * (c' * p' ^ a) = 1 - p ^ b * p' ^ a := by

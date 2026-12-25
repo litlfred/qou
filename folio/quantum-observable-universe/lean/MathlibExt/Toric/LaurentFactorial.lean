@@ -97,7 +97,7 @@ theorem uniqueFactorizationMonoid_addMonoidAlgebra {k M : Type*} [CommRing k] [I
   have hu : ∀ m : ι →₀ ℕ, MvPolynomial.monomial m 1 ∈ S := fun m => by
     change IsUnit (φ _)
     rw [hmon]
-    refine isUnit_of_mul_eq_one _ (AddMonoidAlgebra.single (-c m) 1) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (AddMonoidAlgebra.single (-c m) 1) ?_
     rw [AddMonoidAlgebra.single_mul_single, add_neg_cancel, one_mul]; rfl
   have : IsLocalization S (AddMonoidAlgebra k (ι →₀ ℤ)) := by
     refine ⟨fun s => s.2, fun y => ?_, fun {a b} h => ⟨1, by rw [hφ h]⟩⟩

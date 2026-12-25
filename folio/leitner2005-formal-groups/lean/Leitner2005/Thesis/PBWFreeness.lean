@@ -78,7 +78,7 @@ def relIdeal (y : Fin 3 → R) : LieIdeal R (Nil R) where
       rw [add_def, map_add, ← ha, ← hb]⟩
   smul_mem' := by
     rintro r x ⟨⟨c, hc⟩, a, ha⟩
-    exact ⟨⟨r * c, by rw [smul_def, MulAction.mul_smul, ← hc]⟩, r • a, by rw [smul_def, map_smul, ← ha]⟩
+    exact ⟨⟨r * c, by rw [smul_def, mul_smul, ← hc]⟩, r • a, by rw [smul_def, map_smul, ← ha]⟩
   lie_mem := by
     rintro x z ⟨⟨c, hc⟩, -⟩
     refine ⟨⟨0, by rw [zero_smul]; rfl⟩, -(c • x.1), ?_⟩
@@ -120,7 +120,7 @@ theorem iota_witness_eq_zero (h2 : (2 : R) = 0) (y : Fin 3 → R) (hy : ∀ i, y
       (LieHom.map_lie (UniversalEnvelopingAlgebra.ι R) _ _)
   have h0 : f (y 0 • gen 0 + y 1 • gen 1 + y 2 • gen 2) = 0 :=
     (congrArg (UniversalEnvelopingAlgebra.ι R)
-      ((LieSubmodule.Quotient.mk_eq_zero (N := relIdeal y)).2 (gen_sum_mem y))).trans (LieHom.map_zero _)
+      ((LieSubmodule.Quotient.mk_eq_zero (N := relIdeal y)).2 (gen_sum_mem y))).trans (map_zero _)
   change f (witness y) = 0
   simp only [witness, map_add, map_smul, hlie] at h0 ⊢
   generalize f (gen 0) = A at h0 ⊢
@@ -216,7 +216,7 @@ theorem witness_ne_zero : (LieSubmodule.Quotient.mk (N := relIdeal y) (witness y
 /-- PBW fails for `L`: the map to the universal enveloping algebra is not injective. -/
 theorem iota_not_injective : ¬ Function.Injective (UniversalEnvelopingAlgebra.ι K : L → _) :=
   fun h => witness_ne_zero (h ((iota_witness_eq_zero two_eq_zero y y_mul_self).trans
-    (LieHom.map_zero _).symm))
+    (map_zero _).symm))
 
 /-- Over a general commutative ring a Lie algebra need not embed in its enveloping algebra. -/
 theorem exists_lieAlgebra_iota_not_injective :

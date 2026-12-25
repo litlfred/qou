@@ -97,7 +97,7 @@ include hx
 lemma xl_mem (j : Fin K) {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) :
     x j.castSucc ≤ xl x j u ∧ xl x j u < x j.succ := by
   obtain ⟨hu0, hu1⟩ := hu
-  have h := hx (Fin.castSucc_lt_succ j)
+  have h := hx (Fin.castSucc_lt_succ (i := j))
   unfold xl
   constructor <;> nlinarith
 
@@ -115,7 +115,7 @@ lemma xl_injective {j j' : Fin K} {u u' : ℝ} (hu : u ∈ Ico (0 : ℝ) 1)
     · exact absurd h (key hu' hu hgt).ne'
   subst hj
   refine ⟨rfl, ?_⟩
-  have hd := hx (Fin.castSucc_lt_succ j)
+  have hd := hx (Fin.castSucc_lt_succ (i := j))
   unfold xl at h
   have : (u - u') * (x j.succ - x j.castSucc) = 0 := by linarith
   rcases mul_eq_zero.1 this with h0 | h0

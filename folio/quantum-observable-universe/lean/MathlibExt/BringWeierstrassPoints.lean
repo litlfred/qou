@@ -630,7 +630,7 @@ theorem isHyperflex_iff [IsDomain K] (h30 : (30 : K) ≠ 0) {p : Fin 5 → K} (h
   · rintro ⟨i, j, hij, h⟩
     obtain ⟨τ, c, α, β, γ, hc, hR, hk⟩ := exists_doublePoint h6 hp hB hij h
     have := (isHyperflex_doublePoint h10 hR hc).comp τ⁻¹
-    simp only [← hk, Perm.apply_inv_self] at this
+    simp only [← hk, Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this
 
 theorem IsRoots.ne [IsDomain K] (h10 : (10 : K) ≠ 0) {c α β γ : K} (h : IsRoots c α β γ)
@@ -757,7 +757,7 @@ theorem hyperflexes [IsDomain K] (h30 : (30 : K) ≠ 0) {α β γ : K} (h : IsRo
   · rw [doublePoint_eq] at hc
     have a := hc (τ'⁻¹ 0)
     have b := hc (τ'⁻¹ 1)
-    simp only [Perm.apply_inv_self] at a b
+    simp only [Perm.inv_def, Equiv.apply_symm_apply] at a b
     have c0 : c ≠ 0 := by
       rintro rfl; rw [zero_mul] at a; exact one_ne_zero (a : (1 : K) = 0)
     have s := slot_pair _ _ (τ.injective.ne (τ'⁻¹.injective.ne (by decide : (0 : Fin 5) ≠ 1)))

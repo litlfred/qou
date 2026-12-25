@@ -309,7 +309,7 @@ theorem sum_balanced {u v : R} (huv : u * v = 1) (μ : YoungDiagram)
     ∑ s : {s : ℕ × ℕ // IsAddableCell μ s},
       u ^ s.1.1 * v ^ s.1.2 * (PlancherelWeightBar.hookProd u v μ *
         Ring.inverse (PlancherelWeightBar.hookProd u v (addCell μ s.1 s.2))) = 1 := by
-  have hv : IsUnit v := isUnit_of_mul_eq_one v u (by rw [mul_comm, huv])
+  have hv : IsUnit v := IsUnit.of_mul_eq_one (a := v) u (by rw [mul_comm, huv])
   have hQ' : ∀ h : ℕ, 1 ≤ h → h ≤ μ.cells.card + 1 → IsUnit (levelBracket h (u ^ 2)) := by
     intro h h1 h2
     have := hQ h h1 h2

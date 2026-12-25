@@ -97,8 +97,8 @@ theorem lk_of_names {n : ℕ} {b : Braid m} {c : Braid n} (e : Comp b ≃ Comp c
 def conjComp (g b : Braid m) : Comp b ≃ Comp (g * b * g⁻¹) :=
   Quotient.congr (perm m g) fun p q => by
     change (perm m b).SameCycle p q ↔ (perm m (g * b * g⁻¹)).SameCycle (perm m g p) (perm m g q)
-    rw [map_mul, map_mul, map_inv, Equiv.Perm.sameCycle_conj, Equiv.Perm.inv_apply_self,
-      Equiv.Perm.inv_apply_self]
+    rw [map_mul, map_mul, map_inv, Equiv.Perm.sameCycle_conj, Equiv.Perm.inv_def, Equiv.symm_apply_apply,
+      Equiv.Perm.inv_def, Equiv.symm_apply_apply]
 
 theorem conjComp_comp (g b : Braid m) (p : Fin (m + 1)) :
     conjComp g b (comp b p) = comp (g * b * g⁻¹) (perm m g p) := rfl

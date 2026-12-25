@@ -36,7 +36,7 @@ theorem seminormal21_no_linear_relation (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 
     a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
   have hu := Ring.mul_inverse_cancel _ h2
   have hs : IsUnit (q + qi) := by
-    refine isUnit_of_mul_eq_one _ (q * Ring.inverse (q ^ 2 + 1)) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (q * Ring.inverse (q ^ 2 + 1)) ?_
     linear_combination hu + Ring.inverse (q ^ 2 + 1) * hq
   have e01 := congrFun (congrFun h 0) 1
   have e10 := congrFun (congrFun h 1) 0

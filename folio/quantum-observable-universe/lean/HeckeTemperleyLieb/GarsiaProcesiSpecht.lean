@@ -332,7 +332,7 @@ lemma toDualPoly_rename (σ : Perm (Fin (nOf μ))) (p : MvPolynomial (Fin (nOf �
     congr 2
     funext i
     have := Finsupp.mapDomain_apply σ.injective e (σ⁻¹ i)
-    rw [Equiv.Perm.apply_inv_self] at this
+    rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, map_add]
 

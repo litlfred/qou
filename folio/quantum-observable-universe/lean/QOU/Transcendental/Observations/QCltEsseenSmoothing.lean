@@ -3,6 +3,9 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Moments.Variance
 import QOU.Core.QCltEsseenSmoothingAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A Gaussian smoothing inequality for finitely supported laws
 

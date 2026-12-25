@@ -244,8 +244,8 @@ theorem five [Nontrivial k] {x y t u : F} (h : Admissible x y) (ht : t * x = y)
     obtain ⟨d', fd, hd'⟩ := (fx.sub fy).inv hd (sub_ne_zero.2 hab)
     have fu := ((o1.sub fx).mul fq).congr eu.symm rfl
     rw [hV.fin (ft.mul fu), hV.fin fx, hV.fin fy, hV.fin ft, hV.fin fu]
-    exact G.five (isUnit_of_mul_eq_one _ _ ha') (isUnit_of_mul_eq_one _ _ hc')
-      (isUnit_of_mul_eq_one _ _ hb') (isUnit_of_mul_eq_one _ _ hc) (isUnit_of_mul_eq_one _ _ hd')
+    exact G.five (IsUnit.of_mul_eq_one (a := _) _ ha') (IsUnit.of_mul_eq_one (a := _) _ hc')
+      (IsUnit.of_mul_eq_one (a := _) _ hb') (IsUnit.of_mul_eq_one (a := _) _ hc) (IsUnit.of_mul_eq_one (a := _) _ hd')
       (by linear_combination b * ha') (by linear_combination (1 - a) * hc)
   · obtain ⟨a, fx⟩ : ∃ a, P.Fin x a := ⟨_, Place.Fin.of mx⟩
     have fY := Place.inv_of_not_mem hY my

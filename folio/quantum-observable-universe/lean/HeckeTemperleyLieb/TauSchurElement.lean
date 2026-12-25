@@ -90,7 +90,7 @@ theorem isUnit_traceWeight_tau (hq : IsUnit q)
     simp [f]
   rw [hl, eq_weightedTrace_of_algEquiv E (tau K q n) (tau_mul_comm K q n) a, weightedTrace,
     Finset.sum_eq_single i] at h
-  · exact isUnit_of_mul_eq_one _ _ h.symm
+  · exact IsUnit.of_mul_eq_one (a := _) _ h.symm
   · intro j _ hj
     rw [map_mul, AlgEquiv.apply_symm_apply, Pi.mul_apply, blockUnit_of_ne _ _ _ hj, zero_mul,
       Matrix.trace_zero, mul_zero]

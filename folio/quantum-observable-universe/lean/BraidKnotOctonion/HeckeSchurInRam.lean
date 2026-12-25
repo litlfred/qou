@@ -177,7 +177,7 @@ theorem isUnit_pow_sub_pow (hqi : q * qi = 1) (hq : GenericUnits q) (r : ℕ) :
   have h1 : IsUnit (1 - q ^ (2 * (r + 1))) := by
     have := hq ((2 * (r + 1) : ℕ) : ℤ) (by omega)
     rwa [rzpow_natCast] at this
-  have h2 : IsUnit qi := isUnit_of_mul_eq_one qi q (by rw [mul_comm, hqi])
+  have h2 : IsUnit qi := IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm, hqi])
   have h3 : qi ^ (r + 1) - q ^ (r + 1) = qi ^ (r + 1) * (1 - q ^ (2 * (r + 1))) := by
     have : q ^ (r + 1) * qi ^ (r + 1) = 1 := by rw [← mul_pow, hqi, one_pow]
     rw [two_mul, pow_add]

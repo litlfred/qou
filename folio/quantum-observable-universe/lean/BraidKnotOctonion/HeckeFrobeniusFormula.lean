@@ -51,7 +51,7 @@ theorem seminormalParam_eq (t : ℤ) : seminormalParam q t = (q - Ring.inverse q
 
 include hqi hq in
 theorem stepWeight : StepWeight (stepU q) := by
-  have hu : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hi : ∀ t : ℤ, t ≠ 0 → stepU q t * (1 - rzpow q (-2 * t)) = 1 := fun t ht =>
     Ring.inverse_mul_cancel _ (hq _ (by omega))
   have hm : ∀ t : ℤ, rzpow q (-2 * t) * rzpow q (-2 * -t) = 1 := fun t => by
@@ -356,7 +356,7 @@ theorem boxStep_false (k : ℕ) (ν : YoungDiagram) (r : ℕ × ℕ) :
   have h1 : (algebraMap K R q - algebraMap K R qi) * algebraMap K R (stepU q 1) =
       algebraMap K R q := by
     rw [← map_sub, ← map_mul, ← inverse_eq_of_mul_eq_one hqi, ← seminormalParam_eq,
-      seminormalParam_one_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) (hq _ (by norm_num))]
+      seminormalParam_one_of_isUnit q (IsUnit.of_mul_eq_one (a := q) qi hqi) (hq _ (by norm_num))]
   rw [← hookSum_eq_ramPoly (fun t => algebraMap K R (stepU q t)) _ _ h1, walkF, pow_zero, one_mul,
     walkAt_zero, mul_assoc, mul_comm (hookSum _ _ _), ← walkAt_start x hw' k ν, mul_sum]
   refine sum_congr rfl fun s _ => ?_

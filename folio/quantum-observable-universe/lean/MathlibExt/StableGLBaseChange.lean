@@ -2,7 +2,7 @@ import MathlibExt.AlgebraicKOneLocal
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Pi
 
 /-!

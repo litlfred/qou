@@ -72,7 +72,7 @@ theorem barOdd_bar (x : Rˣ) : barOdd (↑x⁻¹ : R) = -barOdd (x : R) := by
 /-- A right inverse computes `Ring.inverse` in a commutative ring. -/
 theorem _root_.Ring.inverse_eq_of_mul_eq_one {A : Type*} [CommMonoidWithZero A] {a b : A}
     (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one _ b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := _) b h
   rw [← mul_one (Ring.inverse a), ← h, ← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
 
 /-- The inverse of a primitive fourth root of unity is its negative: `ζ⁻¹ = -ζ`. -/

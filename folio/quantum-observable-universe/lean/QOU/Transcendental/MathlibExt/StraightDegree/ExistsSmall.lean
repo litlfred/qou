@@ -85,7 +85,7 @@ theorem Geom.Full.exists_small {m : ℕ} {V : Type*} [NormedAddCommGroup V] [Nor
     rw [← Function.comp_assoc, hvX] at h
     have h2 : ∑ i, (r - ((m + 2 : ℕ) : ℝ) * (Fin.insertNth j 0 c : Fin (m + 2) → ℝ) i) • X i
         = 0 := by
-      simp only [sub_smul, Finset.sum_sub_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      simp only [sub_smul, Finset.sum_sub_distrib, mul_smul, ← Finset.smul_sum]
       rw [hXs, Fin.sum_univ_succAbove _ j]
       simp only [Fin.insertNth_apply_same, zero_smul, Fin.insertNth_apply_succAbove, zero_add]
       rw [smul_comm, h]

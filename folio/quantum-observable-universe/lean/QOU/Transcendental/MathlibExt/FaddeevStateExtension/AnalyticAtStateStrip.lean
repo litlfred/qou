@@ -24,13 +24,13 @@ theorem analyticAt_stateStrip {h : ℝ} {b ζ : ℂ} (hb : 0 < b.re) (ha : Admis
   have hR : AnalyticAt ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2) (b, 0) :=
     regExtension_analyticAt hb (by simpa using hb) (by simpa using hbi)
   have r1 : AnalyticAt ℂ (fun p : ℂ × ℂ => regExtension p.2 0) (ζ, b) :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2)
+    AnalyticAt.comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2)
       (f := fun p : ℂ × ℂ => (p.2, (0 : ℂ))) hR (analyticAt_snd.prod analyticAt_const)
   have r2 : AnalyticAt ℂ (fun p : ℂ × ℂ =>
       fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2) (p.2, 0) (0, 1)) (ζ, b) := by
     have : AnalyticAt ℂ (fun p : ℂ × ℂ =>
         fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2) (p.2, 0)) (ζ, b) :=
-      AnalyticAt.comp' (g := fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2))
+      AnalyticAt.comp (g := fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2))
         (f := fun p : ℂ × ℂ => (p.2, (0 : ℂ))) hR.fderiv (analyticAt_snd.prod analyticAt_const)
     exact ((ContinuousLinearMap.apply ℂ ℂ ((0, 1) : ℂ × ℂ)).analyticAt _).comp' this
   have r3 : AnalyticAt ℂ (fun p : ℂ × ℂ => p.2⁻¹) (ζ, b) := analyticAt_snd.inv hb0

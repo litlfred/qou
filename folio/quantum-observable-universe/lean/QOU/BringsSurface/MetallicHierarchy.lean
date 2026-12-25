@@ -53,7 +53,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Bar-involution pairing.** `δ⁻¹ = δ − n`. -/
 theorem metallicRoot_inv {n δ : K} (hδ : δ ^ 2 = n * δ + 1) : Ring.inverse δ = δ - n := by
   have h : δ * (δ - n) = 1 := by linear_combination hδ
-  have e := Ring.mul_inverse_cancel δ (isUnit_of_mul_eq_one _ _ h)
+  have e := Ring.mul_inverse_cancel δ (IsUnit.of_mul_eq_one (a := _) _ h)
   linear_combination (δ - n) * e - Ring.inverse δ * h
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in

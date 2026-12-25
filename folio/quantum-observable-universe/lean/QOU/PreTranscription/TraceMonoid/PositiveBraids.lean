@@ -84,13 +84,13 @@ def permOf (n : ℕ) : PosBraid n →* Equiv.Perm (Fin (n + 1)) :=
       · simp only [Finset.disjoint_left, Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff,
           Fin.coe_castSucc, Fin.val_succ]
         omega
-      · exact (Fin.castSucc_lt_succ _).ne
-      · exact (Fin.castSucc_lt_succ _).ne
+      · exact (Fin.castSucc_lt_succ (i := _)).ne
+      · exact (Fin.castSucc_lt_succ (i := _)).ne
     | braid i j h =>
       simp only [map_mul, FreeMonoid.lift_eval_of]
       have e : j.castSucc = i.succ := Fin.ext (by simp [← h])
       rw [e]
-      have h1 : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ _).ne
+      have h1 : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := _)).ne
       have h2 : i.succ ≠ j.succ := by rw [Ne, Fin.ext_iff]; simp; omega
       have h3 : i.castSucc ≠ j.succ := by rw [Ne, Fin.ext_iff]; simp; omega
       have l := Equiv.swap_mul_swap_mul_swap (x := j.succ) (y := i.succ) (z := i.castSucc)
@@ -106,7 +106,7 @@ theorem sig_injective {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) : sig i �
   have h1 := congrArg (fun p : Equiv.Perm (Fin (n + 1)) => p i.castSucc) (congrArg (permOf n) e)
   simp only [permOf_sig, Equiv.swap_apply_left] at h1
   rw [Equiv.swap_apply_of_ne_of_ne] at h1
-  · exact (Fin.castSucc_lt_succ _).ne h1.symm
+  · exact (Fin.castSucc_lt_succ (i := _)).ne h1.symm
   · rw [Ne, Fin.ext_iff]; simp; omega
   · rw [Ne, Fin.ext_iff]; simp; omega
 

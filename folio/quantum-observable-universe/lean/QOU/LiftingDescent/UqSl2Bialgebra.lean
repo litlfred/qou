@@ -554,7 +554,7 @@ theorem rep_surjective (hc : c * (qz q 1 - qz q (-1)) = 1)
   intro f
   have hf : f = ∑ a : Fin (n + 1), ∑ b : Fin (n + 1), f (vec n b) a • unitEnd n a b := by
     refine end_ext n fun p hp => ?_
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, unitEnd_vec n _ _ p hp,
+    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply, unitEnd_vec n _ _ p hp,
       smul_ite, smul_zero]
     have hin : ∀ a : Fin (n + 1), (∑ b : Fin (n + 1),
         if p = (b : ℕ) then f (vec n (b : ℕ)) a • vec (R := R) n (a : ℕ) else 0)

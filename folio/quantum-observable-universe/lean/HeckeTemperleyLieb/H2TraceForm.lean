@@ -4,6 +4,9 @@ import MathlibExt.RegTraceGram
 import HeckeTemperleyLieb.HeckeGramFactorial
 import Mathlib.RingTheory.Trace.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Hecke.H2TraceForm — the first fully axiom-free `WenzlCriterion` discharge
 
@@ -112,7 +115,7 @@ theorem h2_trace_gen_sq [Nontrivial K] (q : K) :
     equals `h2GramMatrix` (sorry-free).**  Each entry `tr(σⁱ·σʲ)` reduces to
     the asserted literal via the three computed traces. -/
 theorem h2_regTraceGram_eq [Nontrivial K] (q : K) :
-    BilinForm.toMatrix (h2Basis q)
+    LinearMap.BilinForm.toMatrix (h2Basis q)
         (regTraceBilin K (AdjoinRoot (h2Poly q)))
       = h2GramMatrix q := by
   ext i j
@@ -129,7 +132,7 @@ theorem h2_regTraceGram_eq [Nontrivial K] (q : K) :
 /-- **`det(Gram) = [2]_q²` for the actual `H_2(q)` regular trace form
     (sorry-free).** -/
 theorem h2_regTraceGram_det [Nontrivial K] (q : K) :
-    (BilinForm.toMatrix (h2Basis q)
+    (LinearMap.BilinForm.toMatrix (h2Basis q)
         (regTraceBilin K (AdjoinRoot (h2Poly q)))).det = qIntGeo q 2 ^ 2 := by
   rw [h2_regTraceGram_eq, h2GramMatrix_det]
 

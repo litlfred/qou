@@ -38,7 +38,7 @@ theorem vol_image_linH_of_measurable (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0
   have himg : H3.coords '' (linH A hs '' S) = L '' B := by
     rw [image_image, image_image]; rfl
   have hLm : MeasurableSet (L '' B) := by
-    rw [LinearEquiv.image_eq_preimage]
+    rw [LinearEquiv.image_eq_preimage_symm]
     exact (LinearMap.continuous_of_finiteDimensional
       (L.symm : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ))).measurable hBm
   set f' : ℂ × ℝ →L[ℝ] ℂ × ℝ := LinearMap.toContinuousLinearMap (L : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ))

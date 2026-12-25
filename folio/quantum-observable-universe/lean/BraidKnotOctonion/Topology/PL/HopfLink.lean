@@ -78,6 +78,7 @@ theorem hopf_lkCone : lkCone (hopfO 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
     Matrix.cons_val_one, Matrix.cons_val_two]
   norm_num [sI]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **General position for the two cone points.** For every edge `pq` of `Q` and every edge `ab`
 of `P`, no four of `p, q, o, o', a, b` are coplanar (`GenPos6`): the 15 orientations are
 explicit nonzero rationals. In particular `o` alone is generic for the cone over `P`. -/
@@ -87,10 +88,13 @@ theorem hopf_genPos6 : ∀ (i j : Fin 3),
   have r0 : finRotate 3 0 = 1 := by decide
   have r1 : finRotate 3 1 = 2 := by decide
   have r2 : finRotate 3 2 = 0 := by decide
+  have r0' : finRotate (2 + 1) 0 = 1 := by decide
+  have r1' : finRotate (2 + 1) 1 = 2 := by decide
+  have r2' : finRotate (2 + 1) 2 = 0 := by decide
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [GenPos6, Polygon.next, hopfP, hopfQ, hopfO, hopfO', det4, Fin.zero_eta, Fin.mk_one,
-      Fin.reduceFinMk, r0, r1, r2, Matrix.cons_val_zero, Matrix.cons_val_one, vec3_two, vec3_two'] <;>
+      Fin.reduceFinMk, r0, r1, r2, r0', r1', r2', finRotate_apply, Matrix.cons_val_zero, Matrix.cons_val_one, vec3_two, vec3_two'] <;>
     norm_num
 
 /-- The count from the second cone point, by cone-point independence. -/
@@ -99,6 +103,7 @@ theorem hopf_lkCone' : lkCone (hopfO' 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
     hopf_lkCone]
 
 /-! ## The Hopf link as a polygonal link -/
+set_option backward.isDefEq.respectTransparency false in
 
 variable {𝕜} in
 /-- The coordinates of a point of a segment. -/
@@ -123,7 +128,7 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfP] <;>
+      simp [Polygon.next, Polygon.edge, hopfP, finRotate_apply] <;>
       (constructor
        · rintro ⟨h1, h2⟩
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
@@ -137,6 +142,7 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
          | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
          | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
@@ -151,7 +157,7 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfQ] <;>
+      simp [Polygon.next, Polygon.edge, hopfQ, finRotate_apply] <;>
       (constructor
        · rintro ⟨h1, h2⟩
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
@@ -165,6 +171,7 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
          | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
          | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   rw [Set.disjoint_left]
   intro x hP hQ
@@ -176,7 +183,7 @@ theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
   have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
   fin_cases i <;> fin_cases j <;>
-    simp [hopfP, hopfQ, Polygon.next] at a0 a1 a2 b0 b1 b2 <;> linarith
+    simp [hopfP, hopfQ, Polygon.next, finRotate_apply] at a0 a1 a2 b0 b1 b2 <;> linarith
 
 /-- **The polygonal Hopf link**: components `hopfP` and `hopfQ`. -/
 def hopfLink : PolygonalLink 𝕜 (Fin 3 → 𝕜) where

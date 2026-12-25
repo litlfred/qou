@@ -8,6 +8,9 @@ import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral.VolFigureEightSeriesEqDoubleIntegral
 import QOU.Core.ZagierCaseCCertificate
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Zagier's case-C family: the creative-telescoping certificate
 
@@ -58,3 +61,4 @@ lemma measurableSet_SQ : MeasurableSet SQ := measurableSet_Icc.prod measurableSe
 end
 
 end QOU.Transcendental.Volumes.ZagierC
+      (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))

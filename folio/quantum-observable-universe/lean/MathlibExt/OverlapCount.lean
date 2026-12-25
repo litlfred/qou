@@ -47,7 +47,7 @@ theorem card_prescribed (a b : Fin j ↪ D) :
     · simp only [mem_filter, mem_univ, true_and] at hσ ⊢
       ext i
       change τ⁻¹ (σ (a i)) = c i
-      rw [hσ i, ← hτ i, Perm.inv_apply_self]
+      rw [hσ i, ← hτ i, Perm.inv_def, Equiv.symm_apply_apply]
   have h := card_eq_sum_card_fiberwise (f := fun σ : Perm D => a.trans σ.toEmbedding)
     (s := univ) (t := univ) fun _ _ => mem_univ _
   rw [sum_congr rfl fun c _ => hsame c, sum_const, card_univ, card_univ, Fintype.card_perm,
@@ -91,7 +91,7 @@ theorem card_overlap (A : Finset D) (j : ℕ) :
     have hB : ∀ i, σ⁻¹ (e i : D) ∈ A := fun i => by
       obtain ⟨y, hy, hyi⟩ := mem_map.1 (mem_inter.1 (hS (e i).2)).2
       have : σ y = e i := hyi
-      rwa [← this, Perm.inv_apply_self]
+      rwa [← this, Perm.inv_def, Equiv.symm_apply_apply]
     refine mem_biUnion.2 ⟨(⟨fun i => ⟨σ⁻¹ (e i), hB i⟩, fun i i' h => ?_⟩,
       ⟨fun i => ⟨e i, hA i⟩, fun i i' h => ?_⟩), mem_univ _, ?_⟩
     · exact e.injective (Subtype.ext (σ⁻¹.injective (congrArg Subtype.val h)))

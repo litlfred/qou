@@ -290,7 +290,7 @@ theorem unit_of_antiMul_of_invariant (S : A →ₗ[R] A) (φ : A →ₗ[R] R)
   have hL : ∀ z, L (S z) = z := by
     intro z
     conv_rhs => rw [hcop z]
-    simp only [L, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.coe_comp,
+    simp only [L, FunLike.coe_sum, Finset.sum_apply, LinearMap.coe_comp,
       Function.comp_apply, LinearMap.mulLeft_apply, LinearMap.toSpanSingleton_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← hS, hφ]

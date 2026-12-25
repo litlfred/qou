@@ -69,7 +69,7 @@ theorem IsEnd₂.traceRight_of (h : IsEnd₂ T Φ) (g : Fin 2 → R) (hTS : ∀ 
     rw [smul_mul_assoc, mul_assoc, mul_smul_comm, smul_comm]
   symm
   calc ∑ m, (∑ l, g l * Φ (i, l) (m, l)) • T m j = ∑ l, g l • ∑ m, Φ (i, l) (m, l) • T m j := by
-        simp only [Finset.sum_smul, Finset.smul_sum, MulAction.mul_smul]; exact Finset.sum_comm
+        simp only [Finset.sum_smul, Finset.smul_sum, mul_smul]; exact Finset.sum_comm
     _ = ∑ m, ∑ n, ∑ k, ∑ l, g l • (Φ (m, n) (j, k) • (T i m * T l n) * S k l) := by
         simp only [key, Fin.sum_univ_two, add_mul, smul_add]; abel
     _ = _ := by
@@ -103,7 +103,7 @@ theorem IsEnd₂.traceLeft_of (h : IsEnd₂ T Φ) (g : Fin 2 → R) (hST : ∀ n
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [mul_smul_comm, ← mul_assoc, smul_mul_assoc, smul_comm]
   calc ∑ m, (∑ l, g l * Φ (l, m) (l, j)) • T i m = ∑ l, g l • ∑ n, Φ (l, n) (l, j) • T i n := by
-        simp only [Finset.sum_smul, Finset.smul_sum, MulAction.mul_smul]; exact Finset.sum_comm
+        simp only [Finset.sum_smul, Finset.smul_sum, mul_smul]; exact Finset.sum_comm
     _ = ∑ n, ∑ k, ∑ m, ∑ l, g l • (S l k * (Φ (k, i) (m, n) • (T m l * T n j))) := by
         simp only [key, Fin.sum_univ_two, mul_add, smul_add]; abel
     _ = _ := by

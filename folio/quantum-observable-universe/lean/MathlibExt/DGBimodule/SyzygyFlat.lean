@@ -124,7 +124,6 @@ theorem good_of_injective [IsNoetherianRing R] {m : ℕ}
     obtain ⟨y, rfl⟩ := rTensor_surjective E hq z
     clear hz
     induction y with
-    | zero => exact ⟨0, by simp⟩
     | add x y hx hy =>
       obtain ⟨a, ha⟩ := hx
       obtain ⟨b, hb⟩ := hy

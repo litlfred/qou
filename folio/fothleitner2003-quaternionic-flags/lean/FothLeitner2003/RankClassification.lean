@@ -253,7 +253,7 @@ lemma carried_of_isCompl {k m : ℕ} {U C : Submodule K V} (hUC : IsCompl U C)
     (bC : Module.Basis (Fin m) K C) {x : Λ}
     (hx : x ∈ ⋀[K]^k V) (h : ∀ δ ∈ U.dualAnnihilator, (δ ⌋ x) = 0) : x ∈ Carried k U := by
   let f : Fin m → Module.Dual K V :=
-    fun j => (bC.coord j).comp (C.linearProjOfIsCompl U hUC.symm)
+    fun j => (bC.coord j).comp (C.projectionOnto U hUC.symm)
   let b : Fin m → V := fun j => (bC j : V)
   have hfb : ∀ i j, f i (b j) = if i = j then 1 else 0 := by
     intro i j
@@ -266,20 +266,20 @@ lemma carried_of_isCompl {k m : ℕ} {U C : Submodule K V} (hUC : IsCompl U C)
     intro j
     rw [Submodule.mem_dualAnnihilator]
     intro u hu
-    simp [f, Submodule.linearProjOfIsCompl_apply_right' hUC.symm u hu]
+    simp [f, Submodule.projectionOnto_apply_of_mem_right hUC.symm hu]
   have hp : ∀ v : V, plist f b (List.finRange _) v ∈ U := by
     intro v
     have hsum : ((List.finRange _).map fun j => f j v • b j).sum =
-        ((C.linearProjOfIsCompl U hUC.symm v : C) : V) := by
+        ((C.projectionOnto U hUC.symm v : C) : V) := by
       rw [← Fin.sum_univ_def]
-      have := congrArg Subtype.val (bC.sum_repr (C.linearProjOfIsCompl U hUC.symm v))
+      have := congrArg Subtype.val (bC.sum_repr (C.projectionOnto U hUC.symm v))
       rw [← this, Submodule.coe_sum]
       simp only [f, b, LinearMap.comp_apply, Module.Basis.coord_apply, Submodule.coe_smul]
-    have hker := Submodule.linearProjOfIsCompl_ker (p := C) (q := U) hUC.symm
+    have hker := Submodule.ker_projectionOnto (p := C) (q := U) hUC.symm
     rw [plist, hsum]
-    have hm : v - ((C.linearProjOfIsCompl U hUC.symm v : C) : V) ∈
-        LinearMap.ker (C.linearProjOfIsCompl U hUC.symm) := by
-      rw [LinearMap.mem_ker, map_sub, Submodule.linearProjOfIsCompl_apply_left, sub_self]
+    have hm : v - ((C.projectionOnto U hUC.symm v : C) : V) ∈
+        LinearMap.ker (C.projectionOnto U hUC.symm) := by
+      rw [LinearMap.mem_ker, map_sub, Submodule.projectionOnto_apply_left, sub_self]
     rwa [hker] at hm
   have hfix : x = Qlist f b (List.finRange _) x :=
     (Qlist_fix hfb _ fun j _ => h _ (hfU j)).symm
@@ -530,8 +530,8 @@ lemma exists_dual {n : ℕ} {u : Fin n → V} (hu : LinearIndependent K u) :
   choose g hg using fun i => LinearMap.exists_extend (B.coord i)
   refine ⟨g, fun i j => ?_⟩
   have h := LinearMap.congr_fun (hg i) (B j)
-  rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.span_apply,
-    Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply] at h
+  rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
+    Module.Basis.repr_self, Finsupp.single_apply, Module.Basis.span_apply] at h
   rw [h]
   by_cases hij : i = j
   · subst hij; simp

@@ -39,7 +39,7 @@ theorem state_eq_near {G : ℂ → ℂ → ℂ}
     intro β hβ z
     have hβr : β.re = b.re := by rcases hβ with rfl | rfl; exacts [rfl, hire]
     have an : ∀ s : ℂ, AnalyticOnNhd ℂ (fun z => G (z + s) b) Set.univ := fun s z _ =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z => (z + s, b))
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z => (z + s, b))
         (ha (z + s) b h1) ((analyticAt_id.add analyticAt_const).prod analyticAt_const)
     have L : AnalyticOnNhd ℂ (fun z => G (z + β) b + G (z - β) b) Set.univ := fun z hz =>
       ((an β z hz).add (an (-β) z hz)).congr (Eventually.of_forall fun z => by

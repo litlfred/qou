@@ -84,8 +84,8 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
     LinearMap.trace K V X
       = LinearMap.trace K (LinearMap.ker φ) (X.restrict hK) + LinearMap.trace K V' X' := by
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.ker φ)
-  set pK := (LinearMap.ker φ).linearProjOfIsCompl C hC
-  set pC := C.linearProjOfIsCompl (LinearMap.ker φ) hC.symm
+  set pK := (LinearMap.ker φ).projectionOnto C hC
+  set pC := C.projectionOnto (LinearMap.ker φ) hC.symm
   have hsum : ∀ v : V, ((pK v : V) + (pC v : V)) = v :=
     Submodule.IsCompl.projection_add_projection_eq_self hC
   have hid : (LinearMap.id : V →ₗ[K] V)

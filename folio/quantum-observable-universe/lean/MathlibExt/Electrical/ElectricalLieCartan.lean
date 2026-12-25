@@ -51,11 +51,11 @@ theorem isElectricalCartan_iff (a : ι → ι → ℤ) (f : FreeLieAlgebra R ι 
   constructor
   · rintro h z ⟨i, j, hij, ⟨ha, rfl⟩ | ⟨ha, rfl⟩⟩
     · rw [lieHom_iterate]; exact (h i j hij).1 ha
-    · rw [LieHom.map_sub, lieHom_map_zsmul, LieHom.map_lie, LieHom.map_lie, sub_eq_zero]
+    · rw [map_sub, lieHom_map_zsmul, LieHom.map_lie, LieHom.map_lie, sub_eq_zero]
       exact (h i j hij).2 ha
   · refine fun h i j hij => ⟨fun ha => ?_, fun ha => ?_⟩
     · rw [← lieHom_iterate]; exact h _ ⟨i, j, hij, .inl ⟨ha, rfl⟩⟩
-    · rw [← sub_eq_zero, ← LieHom.map_lie, ← LieHom.map_lie, ← lieHom_map_zsmul, ← LieHom.map_sub]
+    · rw [← sub_eq_zero, ← LieHom.map_lie, ← LieHom.map_lie, ← lieHom_map_zsmul, ← map_sub]
       exact h _ ⟨i, j, hij, .inr ⟨ha, rfl⟩⟩
 
 namespace ElectricalLieCartan

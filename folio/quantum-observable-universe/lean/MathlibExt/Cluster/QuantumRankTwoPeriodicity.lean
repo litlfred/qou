@@ -392,7 +392,7 @@ theorem periodic (hc : c ≤ 3) (h : IsYSystem q c X) (m : ℤ) :
       rw [Algebra.smul_def, Algebra.smul_def, map_pow, map_pow, ← hu]
       rfl
     refine periodic_of_isUnit hc ?_ (h.of_smul_eq hsm) m
-    exact isUnit_of_mul_eq_one _ (⟨_, hinv⟩ : Subring.center A) (Subtype.ext u.mul_inv)
+    exact IsUnit.of_mul_eq_one (a := _) (⟨_, hinv⟩ : Subring.center A) (Subtype.ext u.mul_inv)
 
 /-! ## The hypotheses can be met, and the `c = 0` correction -/
 

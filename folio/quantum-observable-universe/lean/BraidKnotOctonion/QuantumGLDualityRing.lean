@@ -174,7 +174,7 @@ theorem heckeMap_qJM (q qi : R) (k : ℕ) :
 theorem heckeMap_tabIdem {q qi : R} (hqi : q * qi = 1) (hq : GenericUnits q)
     {lam : Nat.Partition (m + 1)} (T : Tab lam) :
     heckeMap φ q qi m (tabIdem q qi m T) = tabIdem (φ q) (φ qi) m T := by
-  have hu := isUnit_of_mul_eq_one q qi hqi
+  have hu := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hn : ∀ e : ℤ, φ (node q e) = node (φ q) e := fun e => WenzlRingTransfer.map_rzpow φ hu _
   rw [tabIdem, tabIdem, lagrange, lagrange, map_list_prod, List.map_map]
   congr 1
@@ -287,7 +287,7 @@ theorem red_corner_iff (I : Ideal R) [hI : I.IsMaximal] (lam : Nat.Partition (m 
     red (Ideal.Quotient.mk I) (corner hqi hq d lam) = 0 ↔ d < (partitionShape lam).colLen 0 := by
   have hK := (Ideal.Quotient.maximal_ideal_iff_isField_quotient I).1 hI
   rw [corner_eq, red_rhoGL, heckeMap_tabIdem _ hqi hq]
-  exact tabIdem_field_iff hK _ (genericUnits_map _ (isUnit_of_mul_eq_one q qi hqi) hq) lam
+  exact tabIdem_field_iff hK _ (genericUnits_map _ (IsUnit.of_mul_eq_one (a := q) qi hqi) hq) lam
 
 /-- The idempotents of the shapes with more than `d` rows act by `0`. -/
 theorem corner_eq_zero {lam : Nat.Partition (m + 1)} (h : d < (partitionShape lam).colLen 0) :
@@ -371,7 +371,7 @@ theorem uImage_eq_centralizer :
     have h1 : red (Ideal.Quotient.mk I) s
         ∈ uImage d (Ideal.Quotient.mk I q) (Ideal.Quotient.mk I qi) m := by
       rw [uImage_eq_centralizer_field hK (map_mul_eq_one _ hqi)
-        (genericUnits_map _ (isUnit_of_mul_eq_one q qi hqi) hq), Subalgebra.mem_centralizer_iff]
+        (genericUnits_map _ (IsUnit.of_mul_eq_one (a := q) qi hqi) hq), Subalgebra.mem_centralizer_iff]
       rintro _ ⟨x, rfl⟩
       refine rhoGL_commute_of _ _ _ m _ (fun a => ?_) x
       rw [← red_braidEnd, ← map_mul, ← map_mul, ← rhoGL_σ q qi hqi m a]

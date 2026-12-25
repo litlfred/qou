@@ -36,10 +36,10 @@ theorem dif_tot (lam : Fin (m + 1) → ℕ) (i : Fin m) : dif (tot lam) i = lam 
     simp only [Pi.smul_apply, smul_eq_mul, ini]
     by_cases h1 : p = i.castSucc
     · subst h1
-      rw [if_pos le_rfl, if_neg (not_le.2 (Fin.castSucc_lt_succ i)), if_pos rfl]; simp
+      rw [if_pos le_rfl, if_neg (not_le.2 (Fin.castSucc_lt_succ (i := i))), if_pos rfl]; simp
     · rw [if_neg h1]
       by_cases h2 : i.succ ≤ p
-      · rw [if_pos h2, if_pos ((Fin.castSucc_lt_succ i).le.trans h2)]; simp
+      · rw [if_pos h2, if_pos ((Fin.castSucc_lt_succ (i := i)).le.trans h2)]; simp
       · rw [if_neg h2, if_neg fun h3 => h2 (Fin.castSucc_lt_iff_succ_le.1 (lt_of_le_of_ne h3 (Ne.symm h1)))]; simp
   rw [dif, tot, Finset.sum_apply, Finset.sum_apply]
   push_cast
@@ -103,7 +103,7 @@ omit [CharZero K] in
 /-- The vector `∏ Δ_p^{λ_p}`. -/
 theorem exists_top (lam : Fin (m + 1) → ℕ) : ∃ f ∈ (rowsClassical K m (tot lam)).prim (dif (tot lam)), f ≠ 0 := by
   obtain ⟨f, h0, h1, h2, h3⟩ := exists_highest (R := K) lam
-  refine ⟨⟨f, h1⟩, (mem_prim _).2 ⟨Subtype.ext ?_, fun i => Subtype.ext (h3 _ _ (Fin.castSucc_lt_succ i))⟩, fun h => h0 (congrArg Subtype.val h)⟩
+  refine ⟨⟨f, h1⟩, (mem_prim _).2 ⟨Subtype.ext ?_, fun i => Subtype.ext (h3 _ _ (Fin.castSucc_lt_succ (i := i)))⟩, fun h => h0 (congrArg Subtype.val h)⟩
   change wtP K m m _ f = f
   conv_lhs => rw [← Finsupp.sum_single f, Finsupp.sum, map_sum]
   conv_rhs => rw [← Finsupp.sum_single f, Finsupp.sum]
@@ -169,13 +169,13 @@ theorem exists_map {V : Type u} [AddCommGroup V] [Module K V] [FiniteDimensional
   obtain ⟨e, he⟩ := iso_all hT hreg (restrict_isHighest hv' hE') (restrict_isHighest hw.1 hw.2) h0 h0'
   have hp := proj_intertwines hL hC hcompl
   have hi := e.intertwines
-  let f : V →ₗ[K] rows K m (tot lam) := Submodule.subtype _ ∘ₗ e.toEquiv.toLinearMap ∘ₗ Submodule.linearProjOfIsCompl _ C hcompl
+  let f : V →ₗ[K] rows K m (tot lam) := Submodule.subtype _ ∘ₗ e.toEquiv.toLinearMap ∘ₗ Submodule.projectionOnto _ C hcompl
   have hf : Intertwines ρ (rowsClassical K m (tot lam)) f :=
     ⟨fun i y => congrArg Subtype.val ((congrArg _ (hp.E i y)).trans (hi.E i _)), fun i y => congrArg Subtype.val ((congrArg _ (hp.F i y)).trans (hi.F i _)),
       fun i y => congrArg Subtype.val ((congrArg _ (hp.P i y)).trans (hi.P i _))⟩
   have h1 := (hmem _).1 v.2 _ f hf
   have h2 : f v = w := by
-    change ((e.toEquiv (Submodule.linearProjOfIsCompl _ C hcompl (v : V)) : _) : rows K m (tot lam)) = w
+    change ((e.toEquiv (Submodule.projectionOnto _ C hcompl (v : V)) : _) : rows K m (tot lam)) = w
     rw [Submodule.linearProjOfIsCompl_apply_left hcompl ⟨(v : V), Submodule.subset_span ⟨[], rfl⟩⟩, he]
   exact hw0 (h2.symm.trans h1)
 

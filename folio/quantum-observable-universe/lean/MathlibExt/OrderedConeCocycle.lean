@@ -64,7 +64,7 @@ theorem plucker (hV : TopDegree K V n) (ω : V [⋀^Fin (n + 1)]→ₗ[K] K) (X 
   rw [← h]
   refine Finset.sum_congr rfl fun j _ => ?_
   show _ = (-1 : ℤ) ^ (j : ℕ) • ω (X ∘ j.succAbove) • X j
-  rw [MulAction.mul_smul]
+  rw [mul_smul]
   rcases neg_one_pow_eq_or K (j : ℕ) with h | h <;> rcases Nat.even_or_odd (j : ℕ) with h' | h' <;>
     simp [h'.neg_one_pow]
 
@@ -241,7 +241,7 @@ theorem mem_cone_iff (hV : TopDegree K V n) {ω : V [⋀^Fin (n + 1)]→ₗ[K] K
   constructor
   · rintro ⟨r, hr, c, hc, h⟩ i
     have h0 : ∑ i, (r * coord ω X y i - ω X * c i) • X i = 0 := by
-      simp only [sub_smul, Finset.sum_sub_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      simp only [sub_smul, Finset.sum_sub_distrib, mul_smul, ← Finset.smul_sum]
       rw [← smul_eq_sum_coord hV, ← h, smul_comm, sub_self]
     have h1 := (mul_eq_zero.1 (apply_mul_eq_zero ω h0 i)).resolve_left hX
     refine nonneg_of_mul_nonneg_right (a := r) ?_ hr
@@ -250,7 +250,7 @@ theorem mem_cone_iff (hV : TopDegree K V n) {ω : V [⋀^Fin (n + 1)]→ₗ[K] K
     exact mul_nonneg (mul_self_nonneg _) (hc i)
   · intro h
     refine ⟨_, mul_self_pos.2 hX, _, h, ?_⟩
-    simp only [MulAction.mul_smul, ← Finset.smul_sum]
+    simp only [mul_smul, ← Finset.smul_sum]
     rw [← smul_eq_sum_coord hV]
 
 /-- If a Cramer coordinate of a point of the cone vanishes, the point is in the cone of a face. -/
@@ -259,7 +259,7 @@ theorem mem_cone_face (hV : TopDegree K V n) {ω : V [⋀^Fin (n + 1)]→ₗ[K] 
     y ∈ cone (K := K) (X ∘ i.succAbove) := by
   have h := (mem_cone_iff hV hX).1 hy
   refine ⟨_, mul_self_pos.2 hX, _, fun a => h (i.succAbove a), ?_⟩
-  simp only [MulAction.mul_smul, ← Finset.smul_sum]
+  simp only [mul_smul, ← Finset.smul_sum]
   congr 1
   rw [smul_eq_sum_coord hV, Fin.sum_univ_succAbove _ i, hi, zero_smul, zero_add]
   rfl
@@ -371,11 +371,11 @@ theorem sum_deg_faces (hV : TopDegree K V n) (ω : V [⋀^Fin (n + 1)]→ₗ[K] 
       fun a => ω (X ∘ j₀.succAbove) * c a, ?_⟩
     rw [Fin.sum_univ_succAbove _ j₀]
     simp only [Fin.insertNth_apply_same, zero_smul, zero_add, Fin.insertNth_apply_succAbove,
-      MulAction.mul_smul, ← Finset.smul_sum]
+      mul_smul, ← Finset.smul_sum]
     exact congrArg _ hc
   -- the member of the pencil that vanishes at `j`
   have hpen : ∀ j, (l j * M) • y = ∑ k, (m k * l j - m j * l k) • X k := fun j => by
-    simp only [sub_smul, Finset.sum_sub_distrib, MulAction.mul_smul, ← Finset.smul_sum, hrel,
+    simp only [sub_smul, Finset.sum_sub_distrib, mul_smul, ← Finset.smul_sum, hrel,
       smul_zero,
       sub_zero]
     rw [hm, Finset.smul_sum]
@@ -406,11 +406,11 @@ theorem sum_deg_faces (hV : TopDegree K V n) (ω : V [⋀^Fin (n + 1)]→ₗ[K] 
       have hρj : ρ j = 0 := by simp only [ρ, hνj]; ring
       have hρ : ∑ k, ρ k • X k = 0 := by
         have h1 : ∑ k, (M * l j * ν k) • X k = (M * l j * r) • y := by
-          rw [MulAction.mul_smul, hν, Finset.smul_sum]
-          exact Finset.sum_congr rfl fun k _ => MulAction.mul_smul _ _ _
+          rw [mul_smul, hν, Finset.smul_sum]
+          exact Finset.sum_congr rfl fun k _ => mul_smul _ _ _
         have h2 : ∑ k, (r * (m k * l j - m j * l k)) • X k = (r * (l j * M)) • y := by
-          rw [MulAction.mul_smul, hpen j, Finset.smul_sum]
-          exact Finset.sum_congr rfl fun k _ => MulAction.mul_smul _ _ _
+          rw [mul_smul, hpen j, Finset.smul_sum]
+          exact Finset.sum_congr rfl fun k _ => mul_smul _ _ _
         simp only [ρ, sub_smul, Finset.sum_sub_distrib]
         rw [h1, h2, ← sub_smul, show M * l j * r - r * (l j * M) = 0 by ring, zero_smul]
       have hρ0 : ∀ k, ρ k = 0 := fun k => by
@@ -430,7 +430,7 @@ theorem sum_deg_faces (hV : TopDegree K V n) (ω : V [⋀^Fin (n + 1)]→ₗ[K] 
         fun a => l j * (m (j.succAbove a) * l j - m j * l (j.succAbove a)),
         fun a => F _, ?_⟩
       · rw [← mul_assoc]; exact mul_pos (mul_self_pos.2 hj) hM
-      · rw [MulAction.mul_smul, hpen j, Fin.sum_univ_succAbove _ j,
+      · rw [mul_smul, hpen j, Fin.sum_univ_succAbove _ j,
           show m j * l j - m j * l j = 0 by ring, zero_smul, zero_add, Finset.smul_sum]
         simp only [smul_smul, Function.comp_apply]
   by_cases Fj : OnFacet m l j

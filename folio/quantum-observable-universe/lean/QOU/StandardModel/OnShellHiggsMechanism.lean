@@ -464,7 +464,7 @@ theorem goldstone_octic_coefficient {K : Type*} [CommRing K] (v mh d3 d4 y a1 a2
   have h7 : 128 * v^6 * (v * a1^7) = 1 := by
     linear_combination (1 + 2 * v * a1 + (2 * v * a1)^2 + (2 * v * a1)^3 + (2 * v * a1)^4
       + (2 * v * a1)^5 + (2 * v * a1)^6) * h1
-  have hu : IsUnit (128 * v^6) := isUnit_of_mul_eq_one _ _ h7
+  have hu : IsUnit (128 * v^6) := IsUnit.of_mul_eq_one (a := _) _ h7
   refine ⟨⟨(2 * a1 * a3 + a2^2) + (2 * a2 * a3) * y + a3^2 * y^2, ?_⟩, ?_, ?_⟩
   · linear_combination y * h1 + y^2 * f2 + y^3 * f3
   · refine hu.mul_left_cancel ?_

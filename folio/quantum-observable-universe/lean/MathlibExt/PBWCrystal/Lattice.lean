@@ -142,7 +142,7 @@ theorem Lh_eq_of_lead (hS : AtZero S q) (hfin : ∀ μ, {c | wt c = μ}.Finite) 
     rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_jacobson_bot]
     intro y
     obtain ⟨b, hb, h1⟩ := hS.inv y y.2
-    refine isUnit_of_mul_eq_one _ ⟨b, hb⟩ (Subtype.ext ?_)
+    refine IsUnit.of_mul_eq_one (a := _) ⟨b, hb⟩ (Subtype.ext ?_)
     simp only [Q, Subring.coe_mul, Subring.coe_add, Subring.coe_one]
     linear_combination h1
   refine le_of_le_smul_of_le_jacobson_bot (fg_span ((hfin μ).image B)) hJ ?_

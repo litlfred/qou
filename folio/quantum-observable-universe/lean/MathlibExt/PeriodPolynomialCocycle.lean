@@ -50,7 +50,7 @@ lemma coeff_sum_rev {w : ℕ} (c : ℕ → K) {n : ℕ} (hn : n ≤ w) :
 
 lemma eval_slashS_slashTinv {w : ℕ} {P : K[X]} (hP : P.natDegree ≤ w) {x u : K} (h : x * u = 1) :
     (slashS w (slashTinv P)).eval x = x ^ w * P.eval (-u - 1) := by
-  rw [eval_slashS (natDegree_slashTinv_le hP) (isUnit_of_mul_eq_one x u h),
+  rw [eval_slashS (natDegree_slashTinv_le hP) (IsUnit.of_mul_eq_one (a := x) u h),
     show Ring.inverse x = u from Ring.inverse_unit ⟨x, u, h, (mul_comm u x).trans h⟩]
   simp [slashTinv, eval_comp]
 

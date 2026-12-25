@@ -146,7 +146,7 @@ theorem schurWeight_eq_ocneanuWeight (q z : R) (μ : YoungDiagram) :
   have h3 : (∏ _c ∈ μ.cells, (-1 : R)) * ∏ _c ∈ μ.cells, (-1 : R) = 1 := by
     rw [← prod_mul_distrib]
     exact prod_eq_one fun _ _ => by ring
-  have h4 : IsUnit (∏ _c ∈ μ.cells, (-1 : R)) := isUnit_of_mul_eq_one _ _ h3
+  have h4 : IsUnit (∏ _c ∈ μ.cells, (-1 : R)) := IsUnit.of_mul_eq_one (a := _) _ h3
   have h5 : Ring.inverse (∏ _c ∈ μ.cells, (-1 : R)) = ∏ _c ∈ μ.cells, (-1 : R) := by
     have h6 := Ring.inverse_mul_cancel _ h4
     calc Ring.inverse (∏ _c ∈ μ.cells, (-1 : R))
@@ -202,7 +202,7 @@ theorem lemma_3_4_line (z : R) (S : Tab n) :
     ∑ T : Tab (n + 1) with Restricts T S, (1 + q ^ 2) * coeff q qi (dist T n)
         * ocneanuWeight q z (partitionShape T.1)
       = (q ^ 2 - q * z) * ocneanuWeight q z (partitionShape S.1) := by
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hN := regular_of_genericUnits hg (n + 2)
   have hN' := partitionShape_card_succ S.1
   have hc : IsCornerCell (partitionShape S.1) (top S) := by
@@ -273,7 +273,7 @@ theorem lemma_3_4 (a b : R) (S : Tab n) :
     ∑ T : Tab (n + 1) with Restricts T S, (1 + q ^ 2) * coeff q qi (dist T n)
         * schurWeight q a b (partitionShape T.1)
       = (q ^ 2 * a - b) * Ring.inverse (1 - q ^ 2) * schurWeight q a b (partitionShape S.1) := by
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one (a := q) qi hqi
   let P : R[X] := ∑ T : Tab (n + 1) with Restricts T S, (1 + C q ^ 2) * coeff (C q) (C qi) (dist T n)
         * schurWeight (C q) (C b + X * (1 - C q ^ 2)) (C b) (partitionShape T.1)
       - (C q ^ 2 * X - C b) * schurWeight (C q) (C b + X * (1 - C q ^ 2)) (C b) (partitionShape S.1)
@@ -336,7 +336,7 @@ theorem sum_restricts_schurWeight (η : R) (S : Tab n) :
   simp only [key]
   rw [sum_restricts S fun ν _ => ocneanuWeight q (qi * (q ^ 2 - η * (1 + q ^ 2))) ν]
   exact (sum_congr rfl fun s _ => by rw [addCellOrSelf_of s.2]).trans
-    (sum_addable_ocneanuWeight_ring q (isUnit_of_mul_eq_one q qi hqi) hg _ _)
+    (sum_addable_ocneanuWeight_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hg _ _)
 
 end
 

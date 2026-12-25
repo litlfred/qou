@@ -36,21 +36,18 @@ noncomputable def convRight : A ⊗[R] A →ₗ[R] H := TensorProduct.lift
 theorem convLeft_mul_tmul (u : A ⊗[R] A) (a b : A) :
     convLeft f g (u * a ⊗ₜ b) = unop (g a) * convLeft f g u * f b := by
   induction u with
-  | zero => simp
   | add u v hu hv => rw [add_mul, map_add, map_add, hu, hv, mul_add, add_mul]
   | tmul c d => simp [mul_assoc]
 
 theorem convRight_tmul_mul (u : A ⊗[R] A) (a b : A) :
     convRight f g (a ⊗ₜ b * u) = f a * convRight f g u * unop (g b) := by
   induction u with
-  | zero => simp
   | add u v hu hv => rw [mul_add, map_add, map_add, hu, hv, mul_add, add_mul]
   | tmul c d => simp [mul_assoc]
 
 theorem convLeft_mul {u : A ⊗[R] A} {r : R} (hu : convLeft f g u = algebraMap R H r)
     (v : A ⊗[R] A) : convLeft f g (u * v) = r • convLeft f g v := by
   induction v with
-  | zero => simp
   | add v w hv hw => rw [mul_add, map_add, map_add, hv, hw, smul_add]
   | tmul a b =>
     rw [convLeft_mul_tmul, hu, ← Algebra.commutes, mul_assoc, convLeft_tmul, Algebra.smul_def]
@@ -58,7 +55,6 @@ theorem convLeft_mul {u : A ⊗[R] A} {r : R} (hu : convLeft f g u = algebraMap 
 theorem convRight_mul {v : A ⊗[R] A} {r : R} (hv : convRight f g v = algebraMap R H r)
     (u : A ⊗[R] A) : convRight f g (u * v) = r • convRight f g u := by
   induction u with
-  | zero => simp
   | add u w hu hw => rw [add_mul, map_add, map_add, hu, hw, smul_add]
   | tmul a b =>
     rw [convRight_tmul_mul, hv, ← Algebra.commutes, mul_assoc, convRight_tmul, Algebra.smul_def]
@@ -114,7 +110,6 @@ noncomputable def HopfAlgebra.ofAdjoin {R A : Type*} [CommRing R] [Ring A] [Bial
     rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
       Algebra.linearMap_apply, ← convLeft_eq (AlgHom.id R A) S hs hl a]
     induction Coalgebra.comul (R := R) a with
-    | zero => simp
     | add u v hu hv => rw [map_add, map_add, map_add, hu, hv]
     | tmul u v => rfl
   mul_antipode_lTensor_comul := by

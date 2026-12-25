@@ -121,7 +121,7 @@ theorem HasPosition.unique [Nontrivial K] {T : Module.End K (Fin m → K)} {w w'
       · rw [h0, zero_mul]
       · have := hmax i' h0
         rw [(hf i').2.2.1 _ (this.trans_lt (not_le.mp hlt)), mul_zero]
-    rw [show w' j = w i from le_antisymm h2 h1, Perm.inv_apply_self]
+    rw [show w' j = w i from le_antisymm h2 h1, Perm.inv_def, Equiv.symm_apply_apply]
     by_contra hlt
     exact hci (hc i (Fin.lt_def.mp (not_le.mp hlt)))
   have h1 : ∀ n (j : Fin m), (j : ℕ) = n → w⁻¹ (w' j) = j := by
@@ -135,7 +135,7 @@ theorem HasPosition.unique [Nontrivial K] {T : Module.End K (Fin m → K)} {w w'
       exact hne (w'.injective ((w⁻¹).injective this))
   exact Equiv.ext fun j => by
     have := congrArg w (h1 j j rfl)
-    rwa [Perm.apply_inv_self, eq_comm] at this
+    rwa [Perm.inv_def, Equiv.apply_symm_apply, eq_comm] at this
 
 /-- If `T v` vanishes above the coordinate `q`, the `f i` with `w i > q` do not occur in `v`. -/
 theorem coeff_eq_zero {T : Module.End K (Fin m → K)} {w : Perm (Fin m)} {f : Fin m → Fin m → K}
@@ -174,7 +174,7 @@ theorem HasPosition.apply_eq_zero {T : Module.End K (Fin m → K)} {w : Perm (Fi
   rw [map_smul, Pi.smul_apply, smul_eq_mul]
   rcases lt_trichotomy q (w i) with h | h | h
   · rw [h1 i h, zero_mul]
-  · rw [h, Perm.inv_apply_self] at hq
+  · rw [h, Perm.inv_def, Equiv.symm_apply_apply] at hq
     rw [hc i (Fin.lt_def.mp hq), zero_mul]
   · rw [(hf i).2.2.1 q h, mul_zero]
 
@@ -252,8 +252,8 @@ theorem HasPosition.stdExp_mul {T : Module.End K (Fin (m + 1) → K)} {w : Perm 
   obtain ⟨f, hf⟩ := h
   set j₀ := w⁻¹ i.castSucc with hj₀
   set j₁ := w⁻¹ i.succ with hj₁
-  have e₀ : w j₀ = i.castSucc := Perm.apply_inv_self _ _
-  have e₁ : w j₁ = i.succ := Perm.apply_inv_self _ _
+  have e₀ : w j₀ = i.castSucc := Equiv.apply_symm_apply _ _
+  have e₁ : w j₁ = i.succ := Equiv.apply_symm_apply _ _
   have hlt : j₀ < j₁ := hi
   have hs : IsUnit (a * (-1) ^ (i : ℕ) : K) := ha.mul ((isUnit_one.neg).pow _)
   have hpad : ∀ v : Fin (m + 1) → K, (∀ k, i.succ < k → v k = 0) → pad v (i + 2) = 0 := by
@@ -262,7 +262,7 @@ theorem HasPosition.stdExp_mul {T : Module.End K (Fin (m + 1) → K)} {w : Perm 
     · simp only [pad, LinearMap.coe_mk, AddHom.coe_mk, dif_pos hm]
       exact hv _ (Fin.lt_def.mpr (by simp))
     · exact pad_of_le v (not_lt.mp hm)
-  have hcs := Fin.castSucc_lt_succ i
+  have hcs := Fin.castSucc_lt_succ (i := i)
   -- `T (f j₀)` has last coordinate `i`, `T (f j₁)` has last coordinate `i + 1`
   obtain ⟨p1, p2, p3, p4⟩ := hf j₀
   obtain ⟨q1, q2, q3, q4⟩ := hf j₁
@@ -309,8 +309,8 @@ theorem HasPosition.stdExp_mul {T : Module.End K (Fin (m + 1) → K)} {w : Perm 
         rw [stdExp_apply_of_ne _ _ _ hk.ne', p3 k (hcs.trans hk)]
       · rw [stdExp_apply_succ, p3 _ hcs, hpad _ fun k hk => p3 k (hcs.trans hk), zero_add, zero_sub]
         exact hs.mul p4.neg
-    · have n0 : w j ≠ i.castSucc := fun h => hj' (by rw [hj₀, ← h, Perm.inv_apply_self])
-      have n1 : w j ≠ i.succ := fun h => hj (by rw [hj₁, ← h, Perm.inv_apply_self])
+    · have n0 : w j ≠ i.castSucc := fun h => hj' (by rw [hj₀, ← h, Perm.inv_def, Equiv.symm_apply_apply])
+      have n1 : w j ≠ i.succ := fun h => hj (by rw [hj₁, ← h, Perm.inv_def, Equiv.symm_apply_apply])
       rw [adj_of_ne _ _ (fun h => n0 (Fin.ext h)) fun h => n1 (Fin.ext h)]
       refine ⟨fun k hk => ?_, by rwa [stdExp_apply_of_ne _ _ _ n1]⟩
       by_cases hk' : k = i.succ
@@ -330,8 +330,8 @@ theorem HasPosition.param_eq {G : Module.End K (Fin (m + 1) → K)} {w : Perm (F
     (h0 : ∀ k, i.succ < k → stdExp K m i a (G v) k = 0) :
     IsUnit (stdExp K m i a (G v) i.castSucc) ∧ stdExp K m i a (G v) i.succ
       = -(a * (-1) ^ (i : ℕ) * stdExp K m i a (G v) i.castSucc) := by
-  have hcs := Fin.castSucc_lt_succ i
-  have e₀ : w (w⁻¹ i.castSucc) = i.castSucc := Perm.apply_inv_self _ _
+  have hcs := Fin.castSucc_lt_succ (i := i)
+  have e₀ : w (w⁻¹ i.castSucc) = i.castSucc := Equiv.apply_symm_apply _ _
   have h1 : ∀ k, i.succ < k → G v k = 0 := fun k hk => by
     rw [← h0 k hk, stdExp_apply_of_ne _ _ _ hk.ne']
   have h2 : G v i.succ = 0 := hG.apply_eq_zero hv hi h1
@@ -355,11 +355,11 @@ theorem HasPosition.eq_zero {G : Module.End K (Fin (m + 1) → K)} {w : Perm (Fi
     (hG : HasPosition G w) {i : Fin m} (hi : Ascent w i) {d : K}
     (h : HasPosition (stdExp K m i d * G) w) : d = 0 := by
   obtain ⟨f, hf⟩ := hG
-  have e₀ : w (w⁻¹ i.castSucc) = i.castSucc := Perm.apply_inv_self _ _
+  have e₀ : w (w⁻¹ i.castSucc) = i.castSucc := Equiv.apply_symm_apply _ _
   obtain ⟨p1, p2, p3, -⟩ := hf (w⁻¹ i.castSucc)
   rw [e₀] at p3
   have h0 : ∀ k, i.succ < k → stdExp K m i d (G (f (w⁻¹ i.castSucc))) k = 0 := fun k hk => by
-    rw [stdExp_apply_of_ne _ _ _ hk.ne', p3 k ((Fin.castSucc_lt_succ i).trans hk)]
+    rw [stdExp_apply_of_ne _ _ _ hk.ne', p3 k ((Fin.castSucc_lt_succ (i := i)).trans hk)]
   obtain ⟨h1, h2⟩ := HasPosition.param_eq ⟨f, hf⟩ hi d p1 p2 h0
   rw [show stdExp K m i d (G (f (w⁻¹ i.castSucc))) i.succ = 0 from h.apply_eq_zero p1 hi h0,
     eq_comm, neg_eq_zero, h1.mul_left_eq_zero, ((isUnit_one.neg).pow _).mul_left_eq_zero] at h2

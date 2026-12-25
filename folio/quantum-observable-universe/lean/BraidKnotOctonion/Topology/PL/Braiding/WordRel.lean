@@ -4,6 +4,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Logic.Relation
+import Mathlib.Data.Nat.Notation
 
 set_option autoImplicit false
 

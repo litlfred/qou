@@ -698,7 +698,7 @@ theorem exists_smul_mem_contrSpan_alephU {t : Fin n × Fin n → K} (ht : ∀ b 
         _ = _ := by rw [hd.m'm, one_mul, mul_one]
     have e2 := perm_conj_apply (K := K) w⁻¹ (V * rt b.1 b.2 h * V') (w p) (w q)
     rw [inv_inv] at e2
-    rw [e1, e2, Equiv.Perm.inv_apply_self, Equiv.Perm.inv_apply_self, mul_rt_mul, ← mul_assoc,
+    rw [e1, e2, Equiv.Perm.inv_def, Equiv.symm_apply_apply, Equiv.Perm.inv_def, Equiv.symm_apply_apply, mul_rt_mul, ← mul_assoc,
       re_mul_comm]
     simp only [x, y, mul_assoc]
   have hcore := core (fun p => (w p : ℕ)) x y c (prs n) t ht hcne ?_

@@ -431,7 +431,7 @@ theorem haar_diag {n : ℕ} (a k : Fin (n + 1)) :
     rw [← h, qSqNum, Finset.sum_mul, ← Fin.sum_univ_eq_sum_range
       (fun k => (q : K) ^ (2 * k) * c 0)]
     exact Finset.sum_congr rfl fun k _ => (hck k k.2).symm
-  have hu : IsUnit (qSqNum q n) := isUnit_of_mul_eq_one _ _ hsum
+  have hu : IsUnit (qSqNum q n) := IsUnit.of_mul_eq_one (a := _) _ hsum
   have hT := coMap_eq q hq (haar_isCoMap q hq k k) a a
   simp only [if_true] at hT
   rw [hT]

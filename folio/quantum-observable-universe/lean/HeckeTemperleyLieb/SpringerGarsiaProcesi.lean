@@ -120,8 +120,8 @@ lemma act_kap_dual {V : Type} [AddCommGroup V] [Module R V]
   rw [act_kap, act_kap, map_sum, LinearMap.sum_apply]
   refine Finset.sum_equiv (Equiv.inv _) (fun π => ?_) fun π _ => ?_
   · simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.inv_apply]
-    exact ⟨fun h i => by rw [← h (π⁻¹ i), Equiv.Perm.apply_inv_self],
-      fun h i => by rw [← h (π i), Equiv.Perm.inv_apply_self]⟩
+    exact ⟨fun h i => by rw [← h (π⁻¹ i), Equiv.Perm.inv_def, Equiv.apply_symm_apply],
+      fun h i => by rw [← h (π i), Equiv.Perm.inv_def, Equiv.symm_apply_apply]⟩
   · rw [LinearMap.smul_apply, map_zsmul, Equiv.inv_apply, Equiv.Perm.sign_inv]
     rfl
 

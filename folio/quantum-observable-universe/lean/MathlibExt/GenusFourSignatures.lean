@@ -75,7 +75,7 @@ theorem large_triangle {n a b c : ℕ} (hn : 120 ≤ n) (ha : 2 ≤ a) (hab : a 
       exact_mod_cast hfin 120 (by norm_num at h ⊢; linarith)
 
 /-- **Genus 4, at least 120 automorphisms**: the three possible signatures. -/
-theorem large_signature {n h : ℕ} (hn : 120 ≤ n) {l : List ℕ} (hs : l.Sorted (· ≤ ·))
+theorem large_signature {n h : ℕ} (hn : 120 ≤ n) {l : List ℕ} (hs : l.Pairwise (· ≤ ·))
     (hl : ∀ a ∈ l, 2 ≤ a)
     (hRH : 2 * (h : ℚ) - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum = 6 * (n : ℚ)⁻¹) :
     (n = 120 ∧ l = [2, 4, 5]) ∨ (n = 144 ∧ l = [2, 3, 8]) ∨ (n = 252 ∧ l = [2, 3, 7]) := by
@@ -110,7 +110,7 @@ theorem large_signature {n h : ℕ} (hn : 120 ≤ n) {l : List ℕ} (hs : l.Sort
     linarith
   match l, l3, l5, hs, hl, hRH with
   | [a, b, c], _, _, hs, hl, hRH =>
-    simp only [List.sorted_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+    simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hs hl
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at hRH
     rcases large_triangle hn hl.1 hs.1.1 hs.2.1 (by linarith) with ⟨h1, rfl, rfl, rfl⟩ |
@@ -120,7 +120,7 @@ theorem large_signature {n h : ℕ} (hn : 120 ≤ n) {l : List ℕ} (hs : l.Sort
     · exact .inr (.inr ⟨h1, rfl⟩)
   | [a, b, c, d], _, _, hs, hl, hRH =>
     exfalso
-    simp only [List.sorted_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+    simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hs hl
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at hRH
     have a2 := inv_le (by norm_num) hl.1

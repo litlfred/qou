@@ -2,6 +2,7 @@ import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Data.Finset.NatAntidiagonal
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # The tensor product of two chain complexes of modules

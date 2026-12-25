@@ -35,7 +35,7 @@ variable {R : Type u} [CommRing R] {s si : R} {hsi : s * si = 1} {M N P : Type u
 
 /-- A weight module structure carried along a linear equivalence. -/
 noncomputable def WtRep.conj (e : M ≃ₗ[R] N) (ρ : WtRep hsi (Module.End R M)) : WtRep hsi (Module.End R N) :=
-  ρ.map (LinearEquiv.algConj R e).toAlgHom
+  ρ.map (LinearEquiv.conjAlgEquiv R e).toAlgHom
 
 theorem isWtHom_conj (e : M ≃ₗ[R] N) (ρ : WtRep hsi (Module.End R M)) : IsWtHom ρ (ρ.conj e) e.toLinearMap :=
   ⟨LinearMap.ext fun x => congrArg (fun y => e (ρ.E y)) (e.symm_apply_apply x).symm,
@@ -58,9 +58,9 @@ theorem isTriv_irrWt_zero : IsTriv (irrepWt (R := R) hsi 0) := by
   exact (opOn_vb 0 _ j).trans (if_pos hj)
 
 theorem IsTriv.conj {ρ : WtRep hsi (Module.End R M)} (h : IsTriv ρ) (e : M ≃ₗ[R] N) : IsTriv (ρ.conj e) :=
-  ⟨(congrArg (LinearEquiv.algConj R e).toAlgHom h.E).trans (map_zero (LinearEquiv.algConj R e)),
-   (congrArg (LinearEquiv.algConj R e).toAlgHom h.F).trans (map_zero (LinearEquiv.algConj R e)),
-   (congrArg (LinearEquiv.algConj R e).toAlgHom h.P).trans (map_one (LinearEquiv.algConj R e))⟩
+  ⟨(congrArg (LinearEquiv.conjAlgEquiv R e).toAlgHom h.E).trans (map_zero (LinearEquiv.conjAlgEquiv R e)),
+   (congrArg (LinearEquiv.conjAlgEquiv R e).toAlgHom h.F).trans (map_zero (LinearEquiv.conjAlgEquiv R e)),
+   (congrArg (LinearEquiv.conjAlgEquiv R e).toAlgHom h.P).trans (map_one (LinearEquiv.conjAlgEquiv R e))⟩
 
 theorem rSum_zero {A B : Type*} [Ring A] [Algebra R A] [Ring B] [Algebra R B] (E : A) (F : B) : rSum s si E F 0 = 1 := by
   simp [rSum, rcoefOf, qfactOf, Algebra.TensorProduct.one_def]

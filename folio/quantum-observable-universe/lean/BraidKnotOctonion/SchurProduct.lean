@@ -135,7 +135,7 @@ theorem bsum_eq_sum (x : Fin N → R) (mu : YoungDiagram) (h : mu.rowLen N = 0) 
   refine Fintype.prod_equiv (w.trans Fin.revPerm) _ _ fun b => ?_
   have h1 := (w b).2
   simp only [Equiv.trans_apply, Fin.revPerm_apply, Equiv.Perm.mul_apply, Fin.rev_rev,
-    Equiv.Perm.inv_apply_self, expo_apply, shiftWt, rowVec, Fin.val_rev]
+    Equiv.Perm.inv_def, Equiv.symm_apply_apply, expo_apply, shiftWt, rowVec, Fin.val_rev]
   rw [show N - 1 - (N - (((w b : Fin N) : ℕ) + 1)) = (w b : ℕ) by omega,
     show N - ((b : ℕ) + 1) = N - 1 - (b : ℕ) by omega,
     show N - (((w b : Fin N) : ℕ) + 1) = N - 1 - (w b : ℕ) by omega]

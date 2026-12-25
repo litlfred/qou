@@ -759,7 +759,7 @@ lemma full_rows (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
     (hc : c ∈ K⁰) (hs : s ∈ K⁰) (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ∈ K⁰)
     (r : {r : Fin n // r ≠ i ∧ r ≠ j}) :
     Full (contrSpan (sg K i r • yW (sg K i r * sg K j r) c s)) := by
-  have hsi : sg K i r ∈ K⁰ := (isUnit_of_mul_eq_one _ _ (sg_sq r.2.1.symm)).mem_nonZeroDivisors
+  have hsi : sg K i r ∈ K⁰ := (IsUnit.of_mul_eq_one (a := _) _ (sg_sq r.2.1.symm)).mem_nonZeroDivisors
   refine Full.smul ?_ hsi
   have hcase : sg K i r * sg K j r = 1 ∨
       (sg K i r * sg K j r = -1 ∧ 1 + 3 * s ^ 2 ∈ K⁰) := by

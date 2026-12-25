@@ -179,12 +179,12 @@ end Conditions
 noncomputable def markovTraceOf : HeckeCoset.MarkovTraceFamily R q qi z where
   tr := SeminormalRep.wtraceWOf q qi hqi hg (ocneanuWeight q z)
   tr_one := SeminormalRep.wtraceWOf_one q qi hqi hg _
-    (ocneanuWeight_norm z (isUnit_of_mul_eq_one q qi hqi) hg)
+    (ocneanuWeight_norm z (IsUnit.of_mul_eq_one (a := q) qi hqi) hg)
   tr_cyclic := SeminormalRep.wtraceWOf_cyclic q qi hqi hg _
   tr_incl := SeminormalRep.wtraceWOf_incl q qi hqi hg _
-    (ocneanuWeight_branch z (isUnit_of_mul_eq_one q qi hqi) hg)
+    (ocneanuWeight_branch z (IsUnit.of_mul_eq_one (a := q) qi hqi) hg)
   tr_markov := SeminormalRep.wtraceWOf_markov q qi hqi hg _ _ fun ν _ hc =>
-    ocneanuWeight_corner z (isUnit_of_mul_eq_one q qi hqi) hg ν hc
+    ocneanuWeight_corner z (IsUnit.of_mul_eq_one (a := q) qi hqi) hg ν hc
 
 /-- **Every Markov trace is the weighted sum of the irreducible characters.** -/
 theorem eq_wtraceWOf_of_markov (T : HeckeCoset.MarkovTraceFamily R q qi z) (n : ℕ)
@@ -260,7 +260,7 @@ theorem ocneanuWeight_eq_quotient (hg : GenericUnits q) {X : R}
   have hS := sum_dim_ocneanuWeight q z n (isUnit_factor hg hX) fun h h1 _ => hh h h1
   simp only [hw, mul_left_comm _ ((1 - q ^ 2 + q * z) ^ n), ← Finset.mul_sum] at hS
   rw [hw ν, Ring.eq_mul_inverse_iff_mul_eq _ _ _ 
-    (isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hS))]
+    (IsUnit.of_mul_eq_one (a := _) _ ((mul_comm _ _).trans hS))]
   linear_combination hookContent X (q ^ 2) ν.1 * hS
 
 /-- **The Markov trace in closed form.** Let `X (1 - Q + q z) = q z` with `Q = q²`. Every Markov
@@ -327,7 +327,7 @@ theorem isUnit_ocneanuWeight (hqi : q * qi = 1) (hg : GenericUnits q) {r : ℕ}
     rw [← pow_mul]; exact isUnit_one_sub_pow hg (by omega)
   rw [HookContentTelescope.ocneanuWeight_eq_hookContent hX ν fun x hx => h1 _ (one_le_hook hx)]
   exact ((isUnit_factor hg hX).pow _).mul
-    (isUnit_hookContent_pow ((isUnit_of_mul_eq_one q qi hqi).pow 2) h1 h)
+    (isUnit_hookContent_pow ((IsUnit.of_mul_eq_one (a := q) qi hqi).pow 2) h1 h)
 
 /-- The parameter `z = q³/(q² + 1)` has level `2`. -/
 theorem level_two (h : z * (q ^ 2 + 1) = q ^ 3) :

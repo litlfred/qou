@@ -113,7 +113,7 @@ theorem isUnit_pow_sub_one (h : u * w = 1) (hU : ∀ j ≤ k, IsUnit (qint (u + 
       rw [sub_mul_qint h, Units.val_pow_eq_pow_val, hzv, pow_mul, neg_sq, mul_sub, ← mul_pow,
         ← mul_pow, h, one_pow, sq]
     rw [e]
-    exact ((isUnit_of_mul_eq_one u w h).pow _).mul (hd.mul (hU r (by omega)))
+    exact ((IsUnit.of_mul_eq_one (a := u) w h).pow _).mul (hd.mul (hU r (by omega)))
   have hdvd : ∀ r, IsUnit (((z ^ (2 * r) : Kˣ) : K) - 1) → IsUnit (((z ^ r : Kˣ) : K) - 1) := by
     intro r h
     refine isUnit_of_dvd_unit ⟨((z ^ r : Kˣ) : K) + 1, ?_⟩ h
@@ -298,7 +298,7 @@ theorem id_obj_last (h0 : qint δ (k + 2) = 0) : 𝟙 (obj T hε hU (k + 1) le_r
 
 /-- Every endomorphism of the unit is a scalar. -/
 theorem end_unit (f : 𝟙_ (TLMonObj T hε) ⟶ 𝟙_ (TLMonObj T hε)) : ∃ c : K, f = c • 𝟙 _ := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   have hv := vacTL_idem hδ
   have hall : ∀ x : TLFin K δ 1, ∃ a b : K, x = a • 1 + b • vacTL δ := by
     intro x
@@ -342,7 +342,7 @@ theorem end_obj (i : ℕ) (hi : i ≤ k) :
   · have hg : ∀ j ≤ m, IsUnit (qint δ (j + 1)) := fun j hj => hU j (by omega)
     refine ⟨corner_scalar_injective m _ (KaroubiTLJW.jw_idem m hg) ?_, fun f => ?_⟩
     · rw [tau_jw_of_isUnit T hε m hg fun l hl => jw_spec_of_isUnit δ l fun j hj => hU j (by omega)]
-      exact (hU (m + 1) hi).mul ((isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])).pow _)
+      exact (hU (m + 1) hi).mul ((IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])).pow _)
     · obtain ⟨c, hc⟩ := end_jw m hg f
       exact ⟨c, hc.symm⟩
 
@@ -533,7 +533,7 @@ theorem braiding_sq_ne [Nontrivial K] (hk : 1 ≤ k) (h0 : qint δ (k + 2) = 0)
   rw [h2, dimR_tensor, dimR_strand hA hδ hι, Linear.smul_comp, Category.id_comp, smul_smul,
     smul_smul] at h1
   have h3 : circ A 1 = δ :=
-    ((isUnit_of_mul_eq_one δ ε hε).mul_right_cancel (unit_scalar_injective h1)).symm
+    ((IsUnit.of_mul_eq_one (a := δ) ε hε).mul_right_cancel (unit_scalar_injective h1)).symm
   let z : Kˣ := ⟨-A ^ 2, -Ring.inverse A ^ 2, by linear_combination huw, by linear_combination huw⟩
   have hzℓ : z ^ (k + 2) = -1 := Units.ext (by simpa using hz)
   have hr := isUnit_pow_sub_one huw (hδ ▸ hU) (hδ ▸ h0) hℓ z rfl hzℓ

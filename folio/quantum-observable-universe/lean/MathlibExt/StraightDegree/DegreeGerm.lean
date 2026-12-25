@@ -85,7 +85,7 @@ theorem Geom.degGerm_sbd (hl : g.Generic l) (y : SC (singular Y) k (d + 1)) :
       refine Finset.sum_congr rfl fun i _ => ?_
       have hv : vts ((singular Y).act (fv d i) τ) = vts τ ∘ i.succAbove :=
         funext fun a => vts_act τ (fv d i) a
-      rw [Pi.smul_apply, hv, MulAction.mul_smul]
+      rw [Pi.smul_apply, hv, mul_smul]
       rcases neg_one_pow_eq_or k (i : ℕ) with h | h <;>
         rcases Nat.even_or_odd (i : ℕ) with h' | h' <;>
         simp [h'.neg_one_pow]

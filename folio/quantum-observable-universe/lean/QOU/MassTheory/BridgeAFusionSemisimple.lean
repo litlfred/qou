@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.TLRectBridge
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAHeckeNStrand
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Bridge A's P1: the fusion rule with semisimplicity, derived for the aether's two strands
 
@@ -121,7 +124,7 @@ theorem isUnit_of_tl2_algEquiv (ψ : TL2 (R := K) δ ≃ₐ[K] K × K) : IsUnit 
   generalize (ψ (tl2e δ)).2 = y at *
   have hb : b * (x - y) = 1 := by linear_combination h1 - h2
   have hs : x + y = δ := by linear_combination b * (hx - hy) + (δ - x - y) * hb
-  refine isUnit_of_mul_eq_one δ (b * b * δ) ?_
+  refine IsUnit.of_mul_eq_one (a := δ) (b * b * δ) ?_
   have hd : δ * δ = (x - y) * (x - y) := by
     subst hs; linear_combination (-2 : K) * hx - 2 * hy
   linear_combination b * b * hd + (b * (x - y) + 1) * hb
@@ -144,7 +147,7 @@ open QOU.HeckeTemperleyLieb.TLRect
 variable {K : Type*} [CommRing K] (δ : K)
 
 /-- The cup-cap on two strands of `TLCat K δ`: cap then cup. -/
-noncomputable abbrev Ucc : End (obj δ 2) := Uh (δ := δ) 2 0 (by omega)
+noncomputable abbrev Ucc : End (obj δ 2) := End.of (Uh (δ := δ) 2 0 (by omega))
 
 /-- **The fusion rule with semisimplicity in the aether's TL category.** For `δ` a unit,
 `End(2) ≃ₐ[K] K × K`. `End(2) = TL₂(δ)` is the theorem `toEndEquiv` (M4c), not a hypothesis. -/
@@ -201,12 +204,13 @@ variable {C : Type*} [Category C] [Preadditive C] [Linear K C] [MonoidalCategory
 variable {X : C} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X) {δ : K}
 
 /-- The cup-cap `ev ≫ coev` as an element of the two-strand algebra. -/
-abbrev cupCap : End (X ⊗ X) := ev ≫ coev
+abbrev cupCap : End (X ⊗ X) := End.of (ev ≫ coev)
 
 /-- `e ≫ e = δ e` from the loop value `coev ≫ ev = δ • 𝟙`. -/
 theorem cupCap_sq (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C)) :
     cupCap ev coev * cupCap ev coev = algebraMap K (End (X ⊗ X)) δ * cupCap ev coev := by
   rw [Algebra.algebraMap_eq_smul_one]
+  apply End.ext
   show (ev ≫ coev) ≫ (ev ≫ coev) = (ev ≫ coev) ≫ (δ • 𝟙 (X ⊗ X))
   rw [Linear.comp_smul, Category.comp_id, Category.assoc, ← Category.assoc coev ev coev, hloop,
     Linear.smul_comp, Category.id_comp, Linear.comp_smul]
@@ -297,7 +301,7 @@ theorem isUnit_coeff_iff (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
     IsUnit b ↔ IsUnit ((fusionSplit ev coev hloop hbij c hc (braidEnd X)).1 -
       (fusionSplit ev coev hloop hbij c hc (braidEnd X)).2) := by
   rw [hab, fusionSplit_span, show a + b * δ - a = b * δ by ring]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ c (by rw [mul_comm]; exact hc)
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) c (by rw [mul_comm]; exact hc)
   exact ⟨fun hb => hb.mul hδ, fun h => isUnit_of_mul_isUnit_left h⟩
 
 /-- **Bridge A's P1, Hecke type for every `n`, from the cup and the cap.** If `End(X ⊗ X)` is

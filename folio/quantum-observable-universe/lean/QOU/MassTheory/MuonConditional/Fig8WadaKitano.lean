@@ -215,7 +215,7 @@ theorem det_symZ_mem_two (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
     rw [symZ_sub_one_eq_map ω hω, Kern.det_map, symZ_two, det_SZ2_sub_one]
     simp [Eis.toRing]
   rw [h]
-  exact (isUnit_of_mul_eq_one ω (-ω - 1) (by linear_combination -hω)).mem_nonZeroDivisors
+  exact (IsUnit.of_mul_eq_one (a := ω) (-ω - 1) (by linear_combination -hω)).mem_nonZeroDivisors
 
 /-- The torsion `τ` of the presentation complex of `⟨x, z | r₂⟩` for the representation `ρ`
 and the section `(S₁, S₂)` of `d₂`. -/

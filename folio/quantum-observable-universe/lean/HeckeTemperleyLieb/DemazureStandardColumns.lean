@@ -42,7 +42,7 @@ def star (i : Fin n) (u : Perm (Fin (n + 1))) : Perm (Fin (n + 1)) := if Asc i u
 def down (i : Fin n) (u : Perm (Fin (n + 1))) : Perm (Fin (n + 1)) := if Asc i u then u else sw i * u
 
 theorem asc_sw_mul (i : Fin n) (u : Perm (Fin (n + 1))) : Asc i (sw i * u) ↔ ¬ Asc i u := by
-  have hne : u⁻¹ i.castSucc ≠ u⁻¹ i.succ := u⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+  have hne : u⁻¹ i.castSucc ≠ u⁻¹ i.succ := u⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
   simp only [Asc, sw, mul_inv_rev, swap_inv, Perm.mul_apply, swap_apply_left, swap_apply_right,
     not_lt]
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hne.symm⟩

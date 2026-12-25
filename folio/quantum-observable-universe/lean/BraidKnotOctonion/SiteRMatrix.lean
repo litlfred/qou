@@ -242,9 +242,9 @@ theorem blockR_mul_permE (π : Equiv.Perm (Fin n)) {ι ι₂ : Fin (k + 1) ↪ F
   rw [permE_mul_blockR]
   refine congrArg (· * _) (blockR_congr ρ N _ _ (fun x => ?_) fun x => ?_)
   · change _ = ((π (ι₂ x) : Fin n) : ℕ)
-    rw [← Fin.ext (e x), Equiv.Perm.apply_inv_self]
+    rw [← Fin.ext (e x), Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   · change _ = ((π (ι₂' x) : Fin n) : ℕ)
-    rw [← Fin.ext (e' x), Equiv.Perm.apply_inv_self]
+    rw [← Fin.ext (e' x), Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 variable {L : ℕ}
 

@@ -132,7 +132,7 @@ theorem IsParameter.isDiscreteValuationRing [IsDomain A] [hP : P.IsPrime] (h : I
       (algebraMap A (Localization.AtPrime P) t) := by
     rw [pow_add]; nth_rw 3 [e]; exact hn.mul_mul hm
   obtain ⟨c, hc⟩ := h1.dvd
-  refine hnu (isUnit_of_mul_eq_one _ (algebraMap A _ t ^ (n + m) * c) ?_)
+  refine hnu (IsUnit.of_mul_eq_one (a := _) (algebraMap A _ t ^ (n + m) * c) ?_)
   refine mul_left_cancel₀ h0 (Eq.trans ?_ (hc.symm.trans (mul_one _).symm))
   ring
 

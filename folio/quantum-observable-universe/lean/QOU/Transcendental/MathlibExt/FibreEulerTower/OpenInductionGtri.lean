@@ -48,7 +48,7 @@ theorem openInduction_gtri {m : ℕ} {Ω : Set (Fin m → ℝ)} (S₀ : GTri Ω)
     rw [← preimage_inter, piece_inter, union_empty]
   · rintro W ⟨T, hT, rfl⟩
     rcases MathlibExt.SimplicialPieceContractible.piece_hequiv S.T.F hT with ⟨-, ⟨c⟩⟩ | ⟨-, h0⟩
-    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage _).symm
+    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage_symm _).symm
       obtain ⟨v, hv⟩ := hT
       let y : Ω := H (c.invFun PUnit.unit : PSpace S.T.F)
       have hy : y ∈ (S.T.fam v : Set Ω) := by

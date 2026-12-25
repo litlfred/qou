@@ -348,7 +348,7 @@ theorem mem_spectrum_iff (B : Module.Basis (Fin 2) R A) (h0 : B 0 = 1) (a l : R)
     abel
   have h3 : l * u - v - 1 = 0 := by simpa using congrArg (fun x => B.repr x 0) h2
   have h4 : l * v - u - v * a = 0 := by simpa using congrArg (fun x => B.repr x 1) h2
-  refine isUnit_of_mul_eq_one _ v ?_
+  refine IsUnit.of_mul_eq_one (a := _) v ?_
   linear_combination h3 + l * h4
 
 end RingLayer

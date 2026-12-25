@@ -172,7 +172,7 @@ theorem partEquiv_symm {g : G} (hg : σ g z = z) (a : P →ₗ[R] P) (a' : h.ker
   · change (lineEquiv hτ).symm (τ (a y)) = (lineEquiv hτ).symm (τ y)
     rw [h₃]
   · change (a y : L) - τ (a y) • z = ((a' (h.partEquiv hz hτ y).2 : h.ker) : L)
-    rw [h₃, h₂, h₁, coe_partEquiv_snd, LieHom.map_sub, LieHom.map_smul, hg]
+    rw [h₃, h₂, h₁, coe_partEquiv_snd, map_sub, LieHom.map_smul, hg]
 
 variable {S : Type*} [CommRing S] [Algebra R S] (M : Type u) [AddCommGroup M] [Module R M]
 variable [Module S M] [IsScalarTower R S M]

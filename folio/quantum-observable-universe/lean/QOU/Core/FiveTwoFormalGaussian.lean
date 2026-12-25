@@ -86,7 +86,7 @@ def IsOhtsukiCubic (y : F) : Prop := y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0
 /-- A root of the cubic is a unit: `y (y² − 3y + 2) = 1`. -/
 theorem cubic_isUnit {y : F} (h : IsOhtsukiCubic y) : IsUnit y := by
   unfold IsOhtsukiCubic at h
-  exact isUnit_of_mul_eq_one y (y ^ 2 - 3 * y + 2) (by linear_combination h)
+  exact IsUnit.of_mul_eq_one (a := y) (y ^ 2 - 3 * y + 2) (by linear_combination h)
 
 theorem cubic_inverse_one_sub {y : F} (h : IsOhtsukiCubic y) :
     Ring.inverse (1 - y) = 2 * y - y ^ 2 := by
@@ -96,7 +96,7 @@ theorem cubic_inverse_one_sub {y : F} (h : IsOhtsukiCubic y) :
 /-- `1 − y` is a unit too: `(1 − y)(2y − y²) = 1`. -/
 theorem cubic_isUnit_one_sub {y : F} (h : IsOhtsukiCubic y) : IsUnit (1 - y) := by
   unfold IsOhtsukiCubic at h
-  exact isUnit_of_mul_eq_one (1 - y) (2 * y - y ^ 2) (by linear_combination h)
+  exact IsUnit.of_mul_eq_one (a := (1 - y)) (2 * y - y ^ 2) (by linear_combination h)
 
 /-- `(2y + 1)(4y² − 14y + 15) = 23` on the cubic. -/
 theorem cubic_two_mul_add_one_mul {y : F} (h : IsOhtsukiCubic y) :

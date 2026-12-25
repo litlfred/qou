@@ -268,7 +268,6 @@ theorem new_old (l i : Fin n) (j : Fin m) (w : QExt q n m ⊗[R] QExt q n 1) :
     new l (old i j w) = (if i = l then -((q⁻¹ : Rˣ) : R) else -1) • old i j (new l w)
       + if l < i then ((q : R) - ((q⁻¹ : Rˣ) : R)) • old l j (new i w) else 0 := by
   induction w with
-  | zero => simp
   | add x y hx hy =>
     simp only [map_add, hx, hy, smul_add]
     split_ifs <;> abel

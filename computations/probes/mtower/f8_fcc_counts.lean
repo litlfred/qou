@@ -84,8 +84,8 @@ theorem tet_deficit (R : ℤ) :
 
 /-- `12 · C(R+3,3) = 2(R+1)(R+2)(R+3)` (so the simplex deficit above is `12A − 2E`). -/
 theorem twelve_choose (R : ℕ) : 12 * Nat.choose (R + 3) 3 = 2 * ((R + 1) * (R + 2) * (R + 3)) := by
-  have h1 := Nat.succ_mul_choose_eq (R + 2) 2
-  have h2 := Nat.succ_mul_choose_eq (R + 1) 1
+  have h1 := Nat.add_one_mul_choose_eq (R + 2) 2
+  have h2 := Nat.add_one_mul_choose_eq (R + 1) 1
   rw [Nat.choose_one_right] at h2
   simp only [Nat.succ_eq_add_one, show (2 : ℕ) + 1 = 3 from rfl, show (1 : ℕ) + 1 = 2 from rfl,
     show R + 1 + 1 = R + 2 from rfl, show R + 2 + 1 = R + 3 from rfl] at h1 h2

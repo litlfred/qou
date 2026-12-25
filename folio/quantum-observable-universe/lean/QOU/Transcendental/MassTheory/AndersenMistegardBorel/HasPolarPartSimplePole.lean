@@ -55,7 +55,7 @@ theorem hasPolarPart_simple_pole (p : Fin n → ℕ) {P k : ℕ} (hk : 0 < k) {m
     have h3 : (k : ℤ) ∣ m := ⟨t, by exact_mod_cast h2⟩
     exact hm (by exact_mod_cast h3)
   have aP : AnalyticAt ℂ (fun u => Phi p (w + u)) 0 := by
-    refine AnalyticAt.comp' (g := Phi p) (f := fun u : ℂ => w + u) ?_ (by fun_prop)
+    refine AnalyticAt.comp (g := Phi p) (f := fun u : ℂ => w + u) ?_ (by fun_prop)
     simp only [add_zero]
     rw [analyticAt_iff_eventually_differentiableAt]
     filter_upwards [(continuous_sinh.continuousAt (x := w)).eventually_ne hs] with v hv using Phi_differentiableAt p hv

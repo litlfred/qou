@@ -31,10 +31,10 @@ theorem regExtension_analyticAt {b w : ℂ} (hb : 0 < b.re) (h0 : -b.re < w.re)
     have hwb : (w + b).re = w.re + b.re := add_re _ _
     exact not_pole hb (by rw [hwb]; linarith) (by rw [hwb]; linarith [(abs_lt.1 hw).1])
       (by rw [hwb]; linarith)
-  refine AnalyticAt.mul (AnalyticAt.comp' (g := fun q : ℂ × ℂ => extension q.2 q.1)
+  refine AnalyticAt.mul (AnalyticAt.comp (g := fun q : ℂ × ℂ => extension q.2 q.1)
     (f := fun p : ℂ × ℂ => (p.2 + p.1, p.1)) (analyticAt_extension hb hpole)
     ((analyticAt_snd.add analyticAt_fst).prod analyticAt_fst)) (AnalyticAt.inv ?_ ?_)
-  · exact ((analyticAt_const.mul analyticAt_fst).neg).mul (AnalyticAt.comp' (g := dslope exp 0)
+  · exact ((analyticAt_const.mul analyticAt_fst).neg).mul (AnalyticAt.comp (g := dslope exp 0)
       (f := fun p : ℂ × ℂ => 2 * Real.pi * I * p.1 * p.2) ds hu)
   · exact mul_ne_zero (neg_ne_zero.2 (mul_ne_zero two_pi_I_ne_zero hb0)) (dslope_ne_zero hb hw)
 

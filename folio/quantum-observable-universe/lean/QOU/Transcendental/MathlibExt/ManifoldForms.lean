@@ -2,7 +2,11 @@ import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import QOU.Core.AlternationSymmetricVanish
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Differential forms on manifolds: pullback, naturality of `d`, chart compatibility
@@ -147,3 +151,4 @@ noncomputable def pullback {n : ℕ} (φ : E → E') (ω : E' → E' [⋀^Fin n]
 
 
 end ManifoldForms
+    rfl

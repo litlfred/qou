@@ -444,7 +444,7 @@ theorem isPretransitive : MulAction.IsPretransitive (SU V) (Proj V) := by
   refine ⟨fun ρ₁ ρ₂ => ?_⟩
   obtain ⟨u, rfl⟩ := h ρ₁
   obtain ⟨w, rfl⟩ := h ρ₂
-  exact ⟨w * u⁻¹, by rw [MulAction.mul_smul, inv_smul_smul]⟩
+  exact ⟨w * u⁻¹, by rw [mul_smul, inv_smul_smul]⟩
 
 /-- The stabiliser of `diag(1, 0)` is the diagonal torus: the elements whose two
 off-diagonal coefficients in the basis `e` vanish. -/

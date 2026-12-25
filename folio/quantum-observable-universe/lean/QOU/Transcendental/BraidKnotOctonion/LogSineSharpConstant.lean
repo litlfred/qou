@@ -66,3 +66,4 @@ holds the declarations other ratchets count and the ones on their dependency pat
 Names and namespaces are unchanged.
 
 -/
+  all_goals try (funext t; simp only [Pi.sub_apply, Pi.div_apply]; first | rfl | ring1)

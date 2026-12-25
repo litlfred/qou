@@ -45,7 +45,7 @@ theorem size_eq {v v' : Fin (n + 1) → Y} {g₀ : G} (h : g₀ • v 0 = v' 0) 
   rw [← M.right g₀ (R.cell (v 0) 1)]
   congr 1
   ext g
-  simp only [Set.mem_setOf_eq, Set.mem_preimage, MulAction.mul_smul, h]
+  simp only [Set.mem_setOf_eq, Set.mem_preimage, mul_smul, h]
 
 /-- **The norm of the smeared chain is at most `2V`.** -/
 theorem l1_smear_le {A : AffineSimplicial.{0}} (F : Family Γ A) {v v' : Fin (n + 1) → Y} {g₀ : G}

@@ -95,7 +95,7 @@ noncomputable def wronskian (E : K → K) {n : ℕ} (f : Fin n → K) : K :=
 
 theorem wronskianMap_single (E : K → K) {n : ℕ} (f : Fin n → K) (j : Fin n) :
     wronskianMap E f (Pi.basisFun K (Fin n) j) = column E f j := by
-  simp only [wronskianMap, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+  simp only [wronskianMap, FunLike.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
     LinearMap.proj_apply, Pi.basisFun_apply, Pi.single_apply]
   simp
 
@@ -116,7 +116,7 @@ noncomputable def lowerMap {n : ℕ} (T : ℕ → ℕ → K) : (Fin n → K) →
 
 theorem lowerMap_apply {n : ℕ} (T : ℕ → ℕ → K) (u : Fin n → K) (i : Fin n) :
     lowerMap T u i = ∑ l : Fin n, (if (l : ℕ) ≤ i then T i l else 0) * u l := by
-  simp only [lowerMap, LinearMap.pi_apply, LinearMap.coeFn_sum, Finset.sum_apply,
+  simp only [lowerMap, LinearMap.pi_apply, FunLike.coe_sum, Finset.sum_apply,
     LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
 
 theorem det_lowerMap {n : ℕ} (T : ℕ → ℕ → K) :
@@ -271,7 +271,7 @@ theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : F
   have hM : column D (fun j => ∑ l, v j l • f l) =
       wronskianMap D f ∘ fun j l => algebraMap k K (v j l) := by
     funext j i
-    simp only [column, Function.comp_apply, wronskianMap, LinearMap.coeFn_sum, Finset.sum_apply,
+    simp only [column, Function.comp_apply, wronskianMap, FunLike.coe_sum, Finset.sum_apply,
       LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul]
     rw [hlin, map_sum]
     refine sum_congr rfl fun l _ => ?_

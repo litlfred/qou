@@ -53,7 +53,7 @@ def IsCuspShape (ω : R) : Prop := ω ^ 2 - ω + 1 = 0
 /-- The cusp shape is nonzero (`Φ₆(0) = 1 ≠ 0`). -/
 theorem cuspShape_isUnit {ω : R} (hω : IsCuspShape ω) : IsUnit ω := by
   have hp : ω ^ 2 - ω + 1 = 0 := hω
-  exact isUnit_of_mul_eq_one _ (1 - ω) (by linear_combination -hp)
+  exact IsUnit.of_mul_eq_one (a := _) (1 - ω) (by linear_combination -hp)
 
 theorem cuspShape_ne_zero [Nontrivial R] {ω : R} (hω : IsCuspShape ω) : ω ≠ 0 :=
   (cuspShape_isUnit hω).ne_zero

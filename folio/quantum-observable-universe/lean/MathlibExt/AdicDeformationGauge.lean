@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MathlibExt.AdicDeformation
 import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Algebra.Module.Torsion
+import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Finiteness.Subalgebra
 import Mathlib.Tactic.NoncommRing

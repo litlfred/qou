@@ -96,7 +96,7 @@ def quotSub (hz : IsPrimitiveRoot z 5) : Subgroup (Equiv.Perm (Line K)) where
   mul_mem' := fun {f g} hf hg p => (hf (g p)).trans (hg p)
   inv_mem' := fun {f} hf p => by
     have := hf (f⁻¹ p)
-    rw [Equiv.Perm.apply_inv_self] at this
+    rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this.symm
 
 theorem unit_ne (hz : IsPrimitiveRoot z 5) : 5 * (z + z ^ 4) - 3 ≠ 0 := by

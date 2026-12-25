@@ -208,7 +208,7 @@ theorem coord_cross : ∀ (n : ℕ) (i : Fin n) (x : strandV X (n + 1)),
 /-- The action of the endomorphisms of `X^{⊗n}` in coordinates. -/
 noncomputable def coordEnd (n : ℕ) :
     End (strandPow (C := Plain D U) X n) →ₐ[k] Module.End k (TensorSpace k d n) :=
-  ((coordEquiv b n).algConj k).toAlgHom.comp
+  ((coordEquiv b n).conjAlgEquiv k).toAlgHom.comp
     { toFun := fun φ => (Hom.f φ : strandV X n →ₗ[k] strandV X n)
       map_one' := rfl
       map_mul' := fun _ _ => rfl

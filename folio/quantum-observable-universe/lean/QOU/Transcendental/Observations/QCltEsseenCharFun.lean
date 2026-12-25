@@ -3,6 +3,9 @@ import Mathlib.Probability.Moments.ComplexMGF
 import Mathlib.Analysis.Analytic.OfScalars
 import QOU.Transcendental.Observations.QCltBerryEsseenCited
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The characteristic function of a law with uniform cumulant bounds
 

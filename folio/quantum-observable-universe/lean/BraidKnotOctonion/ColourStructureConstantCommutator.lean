@@ -175,11 +175,11 @@ theorem fierz (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K)) (hr : 3 * r ^ 2 
       = Ring.inverse (2 : K) * ((if a = d ∧ c = b then 1 else 0) - Ring.inverse (3 : K) * (if a = b ∧ c = d then 1 else 0)) := by
   have e2 := Ring.mul_inverse_cancel (2 : K) h2
   have e3 : Ring.inverse (3 : K) = r ^ 2 := by
-    rw [← Ring.mul_inverse_cancel_left _ (r ^ 2) (isUnit_of_mul_eq_one _ _ hr)]
+    rw [← Ring.mul_inverse_cancel_left _ (r ^ 2) (IsUnit.of_mul_eq_one (a := _) _ hr)]
     linear_combination -Ring.inverse (3 : K) * hr
   simp only [Fin.sum_univ_eight, gellMann, e3]
   generalize Ring.inverse (2 : K) = h at e2
-  have hu : IsUnit (12 : K) := isUnit_of_mul_eq_one _ (h ^ 2 * r ^ 2) (by
+  have hu : IsUnit (12 : K) := IsUnit.of_mul_eq_one (a := _) (h ^ 2 * r ^ 2) (by
     linear_combination 3 * r ^ 2 * (2 * h + 1) * e2 + hr)
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp <;>
     refine hu.mul_left_cancel ?_ <;> grind

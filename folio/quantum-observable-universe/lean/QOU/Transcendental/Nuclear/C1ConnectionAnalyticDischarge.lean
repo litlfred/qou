@@ -563,7 +563,7 @@ theorem c1EntryBracket_step {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5)
       p * (p ^ 2 - 1) * TT * z * infSideSeries p TT (p * z)⁻¹ +
         p * (p ^ 2 - 1) * z ^ 2 * infSideSeries p TT z⁻¹ := by
     have hc := congrArg (fun x => p * z ^ 2 * x) hbH
-    dsimp only at hc
+    (try dsimp only at hc)
     have hL : p * z ^ 2 * (TT ^ 2 / p * (p ^ 4 - (z⁻¹) ^ 2) * infSideSeries p TT (p ^ 2 * z)⁻¹) =
         TT ^ 2 * (p ^ 4 * z ^ 2 - 1) * infSideSeries p TT (p ^ 2 * z)⁻¹ := by field_simp
     have hR : p * z ^ 2 * ((p ^ 2 - 1) * TT * z⁻¹ * infSideSeries p TT (p * z)⁻¹ +

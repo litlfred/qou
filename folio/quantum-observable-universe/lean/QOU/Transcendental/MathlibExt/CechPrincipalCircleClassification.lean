@@ -9,6 +9,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Cover-Colimit $\check{H}^1$, Sheaf-Torsor Classification, and Unconditional Paracompact Čech $c_1$
 

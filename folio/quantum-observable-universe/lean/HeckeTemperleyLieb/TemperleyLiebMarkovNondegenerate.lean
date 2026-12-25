@@ -552,7 +552,7 @@ zero divisor. -/
 theorem nondegenerate_succ_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
     (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) (htop : qint δ (n + 3) ∈ nonZeroDivisors K) :
     Nondegenerate T (n + 1) := by
-  have hεu : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hεu : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   set g := e K δ adjFin (Fin.last n)
   -- R1: the top generator kills the radical
   have R1 : ∀ x : TLFin K δ (n + 1), (∀ y, T.τ (n + 1) (x * y) = 0) → g * x = 0 := by

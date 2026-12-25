@@ -334,10 +334,10 @@ theorem Lifts.inv {σ : Perm (Fin 5)} {T : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)
     (h : Lifts z σ T) : Lifts z σ⁻¹ T⁻¹ := by
   refine ⟨fun x y v => ?_, fun k v => ?_⟩
   · have := h.1 (σ⁻¹ x) (σ⁻¹ y) (T⁻¹ v)
-    rw [Perm.apply_inv_self, Perm.apply_inv_self] at this
+    rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this.symm.trans (congrArg _ (LinearEquiv.apply_symm_apply T v))
   · have := h.2 (σ⁻¹ k) (T⁻¹ v)
-    rw [Perm.apply_inv_self] at this
+    rw [Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this.symm.trans (congrArg (fun u => toBring z u k) (LinearEquiv.apply_symm_apply T v))
 
 theorem lifts_rot : Lifts z (finRotate 5) (rotEquiv hz) := ⟨ell_rot hz, toBring_rot hz⟩
@@ -408,7 +408,7 @@ theorem Lifts.unique (h : IsUnit (10 : K)) {σ : Perm (Fin 5)}
   refine eq_of_ell_eq hz h fun x y => ?_
   have h1 := hT.1 (σ⁻¹ x) (σ⁻¹ y) v
   have h2 := hT'.1 (σ⁻¹ x) (σ⁻¹ y) v
-  simp only [Perm.apply_inv_self] at h1 h2
+  simp only [Perm.inv_def, Equiv.apply_symm_apply] at h1 h2
   rw [h1, h2]
 
 omit hz in

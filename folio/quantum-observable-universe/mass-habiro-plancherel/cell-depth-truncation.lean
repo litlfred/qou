@@ -224,7 +224,7 @@ theorem kTop_eq_of_isUnit [Nontrivial R] {x : Hecke R (q : R) ((q⁻¹ : Rˣ) : 
     fun z => Fintype.sum_eq_single T fun S hS => absurd (Subsingleton.elim S T) hS
   have hχ : IsUnit (chi h (oneRow m) x) := by
     obtain ⟨y, hxy, -⟩ := isUnit_iff_exists.mp hx
-    refine isUnit_of_mul_eq_one _ (chi h (oneRow m) y) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (chi h (oneRow m) y) ?_
     have hy : rep h (partitionShape (oneRow m)) y (Pi.single T 1)
         = chi h (oneRow m) y • Pi.single T 1 := by
       funext S

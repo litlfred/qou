@@ -209,7 +209,7 @@ theorem cartan_eq_sum_weightProj (c : Fin d → K) (m : ℕ) :
     rw [map_sum, map_one]
     simp only [QuantumGLRing.endOf_weightProj]
     refine LinearMap.ext fun v => ?_
-    rw [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.one_apply]
+    rw [FunLike.coe_sum, Finset.sum_apply, Module.End.one_apply]
     exact (QuantumGLRing.eq_sum_weightEnd v).symm
   conv_lhs => rw [← mul_one (cartan c), ← hsum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun μ _ => cartan_mul_weightProj c μ

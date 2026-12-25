@@ -1,6 +1,6 @@
 import QOU.BraidsAndKnots.CasimirConnectionFlatness
 import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.MvPolynomial.Derivation

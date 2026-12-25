@@ -182,7 +182,7 @@ theorem One.inv {u : K} (h : One S q u) : IsUnit u ∧ One S q (Ring.inverse u) 
   obtain ⟨s, hs, h1⟩ := h
   obtain ⟨w, hw, h2⟩ := hS.inv s hs
   have h3 : u * w = 1 := by rw [← h2]; linear_combination w * h1
-  have h4 : IsUnit u := isUnit_of_mul_eq_one _ w h3
+  have h4 : IsUnit u := IsUnit.of_mul_eq_one (a := _) w h3
   refine ⟨h4, ?_⟩
   have h5 : Ring.inverse u = w := h4.mul_left_cancel (by rw [Ring.mul_inverse_cancel _ h4, h3])
   rw [h5]

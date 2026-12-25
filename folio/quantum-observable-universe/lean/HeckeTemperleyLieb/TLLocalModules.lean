@@ -80,7 +80,7 @@ theorem isUnit_sub {ι : K} (hι : ι ^ 2 = -1) {i j m : ℕ} (hij : i % 2 = j %
     (hm : i * (i + 2) = j * (j + 2) + 4 * m) (hm1 : 1 ≤ m) (hmk : m ≤ k + 1) :
     IsUnit (θval ι q i - θval ι q j) := by
   have h4 : ι ^ 4 = 1 := by linear_combination (ι ^ 2 - 1) * hι
-  have hιu : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hιu : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have hsq : ∀ n, ι ^ (n * n) = ι ^ (n % 2) := fun n => by
     obtain ⟨a, ha⟩ : ∃ a, n = 2 * a + n % 2 := ⟨n / 2, by omega⟩
     have : n * n = 4 * (a * a + a * (n % 2)) + (n % 2) * (n % 2) := by

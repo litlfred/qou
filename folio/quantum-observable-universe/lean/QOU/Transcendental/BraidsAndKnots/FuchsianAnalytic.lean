@@ -56,3 +56,4 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 /-- The sum `H(t) = ∑ t^k H_k`. -/
 noncomputable def series (H : ℕ → R) (t : ℝ) : R := ∑' k, t ^ k • H k
 end QOU.KZ.FuchsianAnalytic
+  · simp [kzM0]

@@ -38,6 +38,6 @@ noncomputable def wronskCocycle (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) (τ : 
   wronskCont (z / jfac γ τ) ((jfac γ τ)⁻¹ • p) (actT γ τ) * scale (fun i => jfac γ τ ^ (-kappaU i)) * Ring.inverse (wronskCont z p τ)
 
 theorem wronskCont_det {z τ : ℂ} {p : Param n} (h : 0 < τ.im) (hr : RegularStrip z p τ) (hE : PrefactorNonzero z p τ) : IsUnit (wronskCont z p τ) :=
-  isUnit_of_mul_eq_one (wronskCont_inv h hr hE)
+  IsUnit.of_mul_eq_one (a := (wronskCont_inv h hr hE))
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

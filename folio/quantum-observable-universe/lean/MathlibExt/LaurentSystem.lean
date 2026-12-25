@@ -28,20 +28,20 @@ noncomputable def pair : (ι → ℤ → K) →ₗ[K] Dual K (ι → K[T;T⁻¹]
   toFun y := ∑ i, (Finsupp.linearCombination K fun k : ℤ => y i (-k)) ∘ₗ (LinearMap.proj (R := K) (φ := fun _ : ι => K[T;T⁻¹]) i)
   map_add' y z := by
     ext v
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.add_apply, ← Finset.sum_add_distrib]
+    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.add_apply, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [Finsupp.linearCombination_apply, Pi.add_apply, smul_add]
     exact Finsupp.sum_add
   map_smul' c y := by
     ext v
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.smul_apply, RingHom.id_apply, Finset.smul_sum]
+    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.smul_apply, RingHom.id_apply, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [Finsupp.linearCombination_apply, Pi.smul_apply, Finsupp.smul_sum, smul_comm c]
 
 lemma pair_apply (y : ι → ℤ → K) (v : ι → K[T;T⁻¹]) :
     pair y v = ∑ i, Finsupp.linearCombination K (fun k : ℤ => y i (-k)) (v i) := by
   change (∑ i, _ : Dual K _) v = _
-  rw [LinearMap.coeFn_sum, Finset.sum_apply]; rfl
+  rw [FunLike.coe_sum, Finset.sum_apply]; rfl
 
 variable [DecidableEq ι]
 

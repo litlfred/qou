@@ -121,7 +121,7 @@ theorem coef_compl (B : LinearMap.BilinForm k (Fin n → k)) (f g : Module.End k
     coef (B.compl₁₂ f g) a b = ∑ p : Fin n × Fin n, f (e a) p.1 * g (e b) p.2 * coef B p.1 p.2 := by
   simp only [coef, LinearMap.compl₁₂_apply]
   conv_lhs => rw [vec_eq_sum (f (e a)), vec_eq_sum (g (e b))]
-  simp only [map_sum, map_smul, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+  simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
     smul_eq_mul, Fintype.sum_prod_type, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_

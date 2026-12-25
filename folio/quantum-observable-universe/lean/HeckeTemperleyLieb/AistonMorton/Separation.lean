@@ -305,11 +305,11 @@ theorem eq_transPerm (hlk : kap.transpose = lam) {w : Perm (Fin (n + 1))}
   refine Equiv.ext fun x => ext_cell hk ?_ ?_
   · rw [rowF_transPerm, rowF_apply_of_reduced h hk hlk hs hr]
   · have hs' : Separates (rowF hk) (rowF h) w⁻¹ := fun i j h1 h2 => by
-      have := hs (w⁻¹ i) (w⁻¹ j) h2 (by rw [Perm.apply_inv_self, Perm.apply_inv_self, h1])
+      have := hs (w⁻¹ i) (w⁻¹ j) h2 (by rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply, h1])
       exact w⁻¹.injective this
     have hr' : Reduced (rowF hk) (rowF h) w⁻¹ := ⟨hr.2, by rw [inv_inv]; exact hr.1⟩
     have h1 := rowF_apply_of_reduced hk h (by rw [← hlk, YoungDiagram.transpose_transpose]) hs' hr' (w x)
-    rw [Perm.inv_apply_self] at h1
+    rw [Perm.inv_def, Equiv.symm_apply_apply] at h1
     rw [colF_transPerm, h1]
 
 end QOU.BraidKnot.AistonMorton

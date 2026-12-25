@@ -136,13 +136,13 @@ theorem exists_isRegular_pivot (w : Perm (Fin m)) (N : ℕ) : ∀ j : Fin m, (j 
               · exact .inl hk'
               · exact .inr (Fin.ext (by omega))
           have hne : w⁻¹ q ≠ j := fun he => by
-            rw [← he, Perm.apply_inv_self] at hq; exact lt_irrefl _ hq
+            rw [← he, Perm.inv_def, Equiv.apply_symm_apply] at hq; exact lt_irrefl _ hq
           rcases lt_or_gt_of_ne hne with hlt | hgt
           · -- the pivot for `q` is available: subtract a multiple of it
             obtain ⟨u, hu, hpu⟩ := ih (w⁻¹ q) (hj ▸ Fin.lt_def.mp hlt) (w⁻¹ q) rfl
             have hunit : ∀ T, HasPosition T w → IsUnit (T (u T) q) := fun T hT => by
               have := (hpu T hT).isUnit hT
-              rwa [Perm.apply_inv_self] at this
+              rwa [Perm.inv_def, Equiv.apply_symm_apply] at this
             refine ⟨fun T => v T - (T (v T) q * Ring.inverse (T (u T) q)) • u T, fun k => ?_,
               fun T hT => ⟨fun k hk => ?_, ?_, fun k hk hk' => ?_⟩⟩
             · simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_eq_add_neg]
@@ -155,7 +155,7 @@ theorem exists_isRegular_pivot (w : Perm (Fin m)) (N : ℕ) : ∀ j : Fin m, (j 
             · rw [map_sub, map_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
               rcases hcase k hk' with h1 | rfl
               · rw [(h T hT).2.2 k hk h1, (hpu T hT).image k, mul_zero, sub_zero]
-                rw [Perm.apply_inv_self]
+                rw [Perm.inv_def, Equiv.apply_symm_apply]
                 exact Fin.lt_def.mpr (by omega)
               · rw [mul_assoc, Ring.inverse_mul_cancel _ (hunit T hT), mul_one, sub_self]
           · -- the coordinate vanishes already
@@ -189,7 +189,7 @@ theorem exists_isRegular_first {l : List (Fin m)} {w : Perm (Fin (m + 1))} (hl :
     intro a ha T
     have hp := hp T (hpos a ha)
     have h0 := hp.image
-    rw [Perm.mul_apply, Perm.apply_inv_self, adj_castSucc] at h0
+    rw [Perm.mul_apply, Perm.inv_def, Equiv.apply_symm_apply, adj_castSucc] at h0
     obtain ⟨h1, h2⟩ := (hl.hasPosition _ fun k => ha k.succ).param_eq hi (a ⟨0, Nat.succ_pos _⟩)
       hp.above (hp.last ▸ isUnit_one) h0
     refine ⟨h1, ?_⟩

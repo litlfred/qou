@@ -2,6 +2,7 @@ import BraidKnotOctonion.Wedderburn
 import BraidKnotOctonion.SYTHookFormulaRows
 import HeckeTemperleyLieb.FullRank
 
+
 /-!
 # `WedderburnDecomp` does not characterise `H_n(q)` — an instance would prove nothing
 
@@ -178,7 +179,7 @@ def lam0 (n : ℕ) : Partition n where
     rw [List.eq_of_mem_replicate hp]
     norm_num
   decreasing := by
-    simp [List.Sorted, List.pairwise_replicate]
+    simp [List.Pairwise, List.pairwise_replicate]
 
 open Classical in
 /-- **The rank-one Wedderburn decomposition, at `n ≤ 1`.**
@@ -226,6 +227,7 @@ noncomputable def rankOneWedderburn (n : ℕ) (hn : n ≤ 1) :
         simp [blockDim, h, lam0, QOU.Mathlib.SYTHookRows.dimHLF_column]
       simp only [h, if_pos, rankOneMarkov, Algebra.ofId_apply, htr, hb]
       simp
+      rfl
     · simp only [h, rankOneMarkov, Algebra.ofId_apply, htr]
       simp
   full_rank := ⟨inferInstance, by
@@ -278,7 +280,8 @@ unconditional-in-`λ` form was available only while `chi_lambda` was a free
 field that could itself vanish. -/
 theorem rankOne_yLambda_support_one (n : ℕ) (hn : n ≤ 1) :
     (rankOneWedderburn n hn).y_lambda (lam0 n) = 1 := by
-  simp [rankOneWedderburn]
+  show (if (lam0 n).parts = (lam0 n).parts then (1 : ℚ) else 0) = 1
+  rw [if_pos rfl]
 
 /-! ## The consequence, restated for the current class -/
 

@@ -45,7 +45,7 @@ theorem centralBinom_rec (n : ℕ) : ((n : ℤ) + 1) * (n + 1).centralBinom = 2 
   exact_mod_cast Nat.succ_mul_centralBinom_succ n
 
 theorem choose_left (i j : ℕ) : ((i : ℤ) + 1) * ((i + 1 + j).choose (i + 1) : ℤ) = (i + j + 1) * (i + j).choose i := by
-  have h := Nat.succ_mul_choose_eq (i + j) i
+  have h := Nat.add_one_mul_choose_eq (i + j) i
   rw [show (i + j).succ = i + 1 + j by omega] at h
   have h' : ((i : ℤ) + 1 + j) * (i + j).choose i = (i + 1 + j).choose (i + 1) * (i + 1) := by exact_mod_cast h
   linear_combination -h'

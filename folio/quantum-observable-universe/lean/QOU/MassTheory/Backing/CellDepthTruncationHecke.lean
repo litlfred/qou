@@ -157,7 +157,7 @@ theorem kStar_eq_of_isUnit [DecidableEq R] [Nontrivial R] {x : Hecke R q qi m} (
     hsum fun S => heckeProductOf q qi hqi hq2 m z (oneRow m) S S
   have hχ : IsUnit (blockChar q qi hqi hq2 m (oneRow m) x) := by
     obtain ⟨y, hxy, -⟩ := isUnit_iff_exists.mp hx
-    refine isUnit_of_mul_eq_one _ (blockChar q qi hqi hq2 m (oneRow m) y) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (blockChar q qi hqi hq2 m (oneRow m) y) ?_
     have hmul : heckeProductOf q qi hqi hq2 m (x * y) (oneRow m) T T
         = heckeProductOf q qi hqi hq2 m x (oneRow m) T T
           * heckeProductOf q qi hqi hq2 m y (oneRow m) T T := by

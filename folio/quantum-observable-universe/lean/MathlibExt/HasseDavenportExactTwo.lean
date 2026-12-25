@@ -71,7 +71,7 @@ theorem eq_one_of_pow_two_pow [CharZero O] (h2u : ¬ IsUnit (2 : O)) {i : ℕ} :
       obtain ⟨t, ht⟩ := h4
       have h2 : (2 : O) * (1 + 2 * t) = 0 := by linear_combination -ht + h
       have h3 : (1 : O) + 2 * t = 0 := (mul_eq_zero.1 h2).resolve_left two_ne_zero
-      exact h2u (isUnit_of_mul_eq_one _ (-t) (by linear_combination -h3))
+      exact h2u (IsUnit.of_mul_eq_one (a := _) (-t) (by linear_combination -h3))
 
 omit [IsDomain F] [Fintype F] in
 /-- A root of unity `≡ 1 (mod 4)` is `1` when the residue characteristic is `2`. -/

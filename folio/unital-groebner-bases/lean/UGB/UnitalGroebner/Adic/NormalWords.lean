@@ -245,7 +245,7 @@ theorem span_eq_top_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b
     Ideal.span {h} = ⊤ := by
   obtain ⟨s, hs⟩ := (D.ker_ρ 1).mp (Subsingleton.elim _ _)
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_span_singleton_self h)
-    (isUnit_of_mul_eq_one h s hs)
+    (IsUnit.of_mul_eq_one (a := h) s hs)
 
 /-- Reduction modulo the unit ideal: every module becomes zero. -/
 theorem subsingleton_mod_top {N : Type*} [AddCommGroup N] [Module R N] {J : Ideal R}

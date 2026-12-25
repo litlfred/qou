@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Logarithmic derivatives of units, and triangular changes of variables

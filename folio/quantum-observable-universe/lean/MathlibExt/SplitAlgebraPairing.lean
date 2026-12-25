@@ -201,7 +201,6 @@ omit [DecidableEq L] in
 theorem pair_mem (l : L) (t : (S l →ₗ[A] X) ⊗[R] (S l →ₗ[A] Y)) :
     pair X Y b b' l t ∈ balanced s X Y := by
   induction t with
-  | zero => rw [map_zero]; exact Submodule.zero_mem _
   | add t u ht hu => rw [map_add]; exact Submodule.add_mem _ ht hu
   | tmul f g =>
     intro a

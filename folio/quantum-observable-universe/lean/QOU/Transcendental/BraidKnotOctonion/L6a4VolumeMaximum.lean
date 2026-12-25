@@ -5,6 +5,9 @@ import ToricConicOpt.ConcaveOnSum
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Core.L6a4SegmentLine
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Knot.L6a4VolumeMaximum — the regular octahedron point maximises the L6a4 volume
 

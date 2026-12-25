@@ -32,13 +32,13 @@ namespace QOU.BraidKnot.ConfinementFiltrationAllN
 open Finset Polynomial
 
 /-- The one-row diagram `(n)`. -/
-def row (n : ℕ) : YoungDiagram := YoungDiagram.ofRowLens [n] (List.sorted_singleton n)
+def row (n : ℕ) : YoungDiagram := YoungDiagram.ofRowLens [n] (List.pairwise_singleton n)
 
 /-- The two-row hook `(n−1, 1)`, for `n ≥ 2`. -/
 def hookTwo (n : ℕ) (hn : 2 ≤ n) : YoungDiagram :=
   YoungDiagram.ofRowLens [n - 1, 1] (by simp; omega)
 
-lemma colLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (hpos : ∀ x ∈ w, 0 < x) :
+lemma colLen_zero_ofRowLens {w : List ℕ} {hw : w.Pairwise (· ≥ ·)} (hpos : ∀ x ∈ w, 0 < x) :
     (YoungDiagram.ofRowLens w hw).colLen 0 = w.length := by
   apply le_antisymm
   · by_contra h
@@ -53,7 +53,7 @@ lemma colLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (hpos : �
       YoungDiagram.mem_ofRowLens.mpr ⟨hl, hpos _ (List.getElem_mem hl)⟩
     exact lt_irrefl _ (YoungDiagram.mem_iff_lt_colLen.mp hmem)
 
-lemma rowLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (h0 : 0 < w.length) :
+lemma rowLen_zero_ofRowLens {w : List ℕ} {hw : w.Pairwise (· ≥ ·)} (h0 : 0 < w.length) :
     (YoungDiagram.ofRowLens w hw).rowLen 0 = w[0] :=
   YoungDiagram.rowLen_ofRowLens ⟨0, h0⟩
 
@@ -61,7 +61,7 @@ lemma rowLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (h0 : 0 <
 theorem gbDepth_row (n : ℕ) (hn : 1 ≤ n) : gbDepth (row n) = n := by
   have hne : (row n).cells.Nonempty :=
     ⟨(0, 0), by
-      exact (YoungDiagram.mem_ofRowLens (w := [n]) (hw := List.sorted_singleton n) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
+      exact (YoungDiagram.mem_ofRowLens (w := [n]) (hw := List.pairwise_singleton n) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
   rw [gbDepth_eq_corner _ hne, row, rowLen_zero_ofRowLens (by simp),
     colLen_zero_ofRowLens (by simp; omega)]
   simp

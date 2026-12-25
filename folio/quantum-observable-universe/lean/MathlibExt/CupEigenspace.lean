@@ -224,7 +224,7 @@ theorem finrank_ker_eq [Nontrivial R] (η : M) (ε : M →ₗ[R] R) {δ : R} (h�
   haveI : Module.Finite R (R ∙ η) := Module.Finite.equiv eη
   haveI : Module.Finite R M := Module.Finite.equiv e.symm
   haveI : Module.Finite R (LinearMap.ker ε) :=
-    Module.Finite.of_surjective (Submodule.linearProjOfIsCompl _ _ hc.symm)
+    Module.Finite.of_surjective (Submodule.projectionOnto _ _ hc.symm)
       (Submodule.linearProjOfIsCompl_surjective _)
   have h1 : Module.finrank R (R ∙ η) = 1 := by
     rw [← eη.finrank_eq, Module.finrank_self]

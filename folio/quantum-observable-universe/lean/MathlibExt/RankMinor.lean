@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Independent rows ⇒ some `r × r` minor is nonzero

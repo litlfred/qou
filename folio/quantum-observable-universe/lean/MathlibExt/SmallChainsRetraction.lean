@@ -72,7 +72,7 @@ theorem sbd_sS_pow (n i : ℕ) (y : SC A k (n + 1)) :
 /-- `∂ D_m + D_m ∂ = 1 - S^m` in positive degree. -/
 theorem sbd_Dm_add (m n : ℕ) (y : SC A k (n + 1)) :
     sbd (n + 1) (Dm m (n + 1) y) + Dm m n (sbd n y) = y - ((sS (n + 1)) ^ m) y := by
-  simp only [Dm, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum,
+  simp only [Dm, FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum,
     ← Finset.sum_add_distrib, ← sbd_sS_pow, sbd_sT_add_sT_sbd]
   have h : ∀ x : ℕ, sS (n + 1) (((sS (n + 1)) ^ x) y) = ((sS (k := k) (A := A) (n + 1)) ^ (x + 1)) y :=
     fun x => by rw [pow_succ', Module.End.mul_apply]
@@ -82,7 +82,7 @@ theorem sbd_Dm_add (m n : ℕ) (y : SC A k (n + 1)) :
 
 /-- `∂ D_m = 1 - S^m` in degree `0`. -/
 theorem sbd_Dm_zero (m : ℕ) (y : SC A k 0) : sbd 0 (Dm m 0 y) = y - ((sS 0) ^ m) y := by
-  simp only [Dm, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum,
+  simp only [Dm, FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum,
     sbd_sT_zero]
   have h : ∀ x : ℕ, sS 0 (((sS 0) ^ x) y) = ((sS (k := k) (A := A) 0) ^ (x + 1)) y :=
     fun x => by rw [pow_succ', Module.End.mul_apply]
@@ -92,7 +92,7 @@ theorem sbd_Dm_zero (m : ℕ) (y : SC A k 0) : sbd 0 (Dm m 0 y) = y - ((sS 0) ^ 
 
 theorem D_single_eq_Dm (n : ℕ) (σ : A.S n) :
     D V n (single σ (1 : k)) = Dm (mσ V σ) n (single σ 1) := by
-  simp [D_single, Dm, LinearMap.coeFn_sum, Finset.sum_apply]
+  simp [D_single, Dm, FunLike.coe_sum, Finset.sum_apply]
 
 variable (V) in
 /-- The retraction onto small chains: `ρ = 1 - ∂D - D∂`. -/
@@ -141,7 +141,7 @@ include hV in
 theorem Dm_sub_D_mem {n : ℕ} {m : ℕ} (σ : A.S n) (hm : mσ V σ ≤ m) :
     Dm m n (single σ (1 : k)) - D V n (single σ 1) ∈ Csm V k (n + 1) := by
   rw [D_single_eq_Dm]
-  simp only [Dm, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply]
+  simp only [Dm, FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply]
   rw [← Finset.sum_range_add_sum_Ico _ hm, add_sub_cancel_left]
   refine Submodule.sum_mem _ fun i hi => sT_mem_Csm ?_
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (Finset.mem_Ico.1 hi).1

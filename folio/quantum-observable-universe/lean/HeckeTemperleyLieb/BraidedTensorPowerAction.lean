@@ -34,7 +34,6 @@ namespace QOU.HeckeTemperleyLieb.BraidedTensorPowerAction
 open CategoryTheory MonoidalCategory QOU.MathlibExt.Braid
 open QOU.HeckeTemperleyLieb.BraidedStrandAction
 open QOU.Hecke.SymmetricCoxeter (permCoxeterSystem)
-open CoxeterMatrix (Aₙ)
 
 /-! ## 1. Factoring a braid group homomorphism through the permutations -/
 
@@ -65,7 +64,7 @@ theorem factors_iff_sq {n : ℕ} (ρ : BraidGroup n →* G) :
   · rintro ⟨φ, rfl⟩ i
     rw [← map_mul, MonoidHom.comp_apply, map_mul, braidPerm_σ, Equiv.swap_mul_self, map_one]
   · intro hsq
-    have hlift : (Aₙ n).IsLiftable fun i => ρ (σ i) := by
+    have hlift : (CoxeterMatrix.A n).IsLiftable fun i => ρ (σ i) := by
       intro i j
       have hcomm : ∀ i j : Fin n, (i : ℕ) + 2 ≤ j → (ρ (σ i) * ρ (σ j)) ^ 2 = 1 := by
         intro i j hij

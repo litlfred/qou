@@ -222,7 +222,7 @@ theorem sublist_ofFn_iff {l : ℕ} {f : Fin l → Fin (m + n)} (σ : Perm (Fin (
     have h1 : ∀ i : Fin l, (σ (f i) : ℕ) = φ (Fin.cast (List.length_ofFn).symm i) := fun i => by
       have h2 := hφ (Fin.cast (List.length_ofFn).symm i)
       simp only [List.get_ofFn, Fin.cast_cast, Fin.cast_eq_self] at h2
-      rw [h2, Perm.apply_inv_self]; rfl
+      rw [h2, Perm.inv_def, Equiv.apply_symm_apply]; rfl
     rw [Fin.lt_def, h1, h1]
     exact φ.strictMono (by simpa using hij)
   · intro h
@@ -230,7 +230,7 @@ theorem sublist_ofFn_iff {l : ℕ} {f : Fin l → Fin (m + n)} (σ : Perm (Fin (
       (σ (f (Fin.cast List.length_ofFn i)))) (fun i j hij => ?_), fun i => ?_⟩
     · exact h _ _ (by simpa using hij)
     · simp only [List.get_ofFn, OrderEmbedding.coe_ofStrictMono, Fin.cast_cast, Fin.cast_eq_self,
-        Perm.inv_apply_self]
+        Perm.inv_def, Equiv.symm_apply_apply]
 
 /-- The places `0, …, m + n - 1` are the first `m` and the last `n`. -/
 theorem ofFn_append_ofFn : (List.ofFn (Fin.castAdd n : Fin m → Fin (m + n))) ++

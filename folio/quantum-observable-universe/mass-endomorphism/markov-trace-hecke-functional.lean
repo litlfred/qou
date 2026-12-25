@@ -2566,7 +2566,7 @@ variable (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K
 
 theorem isUnit_traceWeight_tauC (hqi : q * qi = 1) (i : ι) :
     IsUnit (_root_.MathlibExt.traceWeight E (tauC hqi n) a i) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := _) _ hqi
   have h := QOU.Hecke.TwBasis.isUnit_traceWeight_tau (hq.mul hq) ((toIwahoriQ hqi n).symm.trans E) a i
   simpa [_root_.MathlibExt.traceWeight, tauC_apply] using h
 
@@ -2649,7 +2649,7 @@ theorem existsUnique_central_tauC (hqi : q * qi = 1) (t : QOU.SchurWeyl.Hecke K 
     ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
       (∀ x, t x = tauC hqi n (x * κ)) ∧ ∀ κ', (∀ x, t x = tauC hqi n (x * κ')) → κ' = κ := by
   let e := toIwahoriQ hqi n
-  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := _) _ hqi
   obtain ⟨κ, h1, h2, h3⟩ := existsUnique_central_tau (hq.mul hq)
     (t.comp e.symm.toLinearEquiv.toLinearMap) (fun x y => by simp [ht (e.symm x)])
   refine ⟨e.symm κ, fun y => e.injective ?_, fun x => ?_, fun κ' h' => e.injective ?_⟩

@@ -133,21 +133,21 @@ theorem isElectrical_iff (f : FreeLieAlgebra R (Fin m) →ₗ⁅R⁆ L) :
   constructor
   · rintro h z (⟨i, j, hij, rfl⟩ | ⟨i, j, hij, rfl⟩)
     · rw [LieHom.map_lie]; exact h.far i j hij
-    · rw [LieHom.map_sub, lieHom_map_zsmul, LieHom.map_lie, LieHom.map_lie, sub_eq_zero]; exact h.near i j hij
+    · rw [map_sub, lieHom_map_zsmul, LieHom.map_lie, LieHom.map_lie, sub_eq_zero]; exact h.near i j hij
   · refine fun h => ⟨fun i j hij => ?_, fun i j hij => ?_⟩
     · rw [← LieHom.map_lie]; exact h _ (.inl ⟨i, j, hij, rfl⟩)
-    · rw [← sub_eq_zero, ← LieHom.map_lie, ← LieHom.map_lie, ← lieHom_map_zsmul, ← LieHom.map_sub]
+    · rw [← sub_eq_zero, ← LieHom.map_lie, ← LieHom.map_lie, ← lieHom_map_zsmul, ← map_sub]
       exact h _ (.inr ⟨i, j, hij, rfl⟩)
 
 theorem isMiddle_iff (f : FreeLieAlgebra R (Fin m) →ₗ⁅R⁆ L) :
     IsMiddle (fun i => f (of R i)) ↔ ∀ z ∈ middleRelators R m, f z = 0 := by
   constructor
   · rintro h z ⟨i, j, l, hij, hjl, rfl⟩
-    simp only [LieHom.map_sub, LieHom.map_lie, sub_eq_zero]
+    simp only [map_sub, LieHom.map_lie, sub_eq_zero]
     exact h i j l hij hjl
   · intro h i j l hij hjl
     have := h _ ⟨i, j, l, hij, hjl, rfl⟩
-    simpa only [LieHom.map_sub, LieHom.map_lie, sub_eq_zero] using this
+    simpa only [map_sub, LieHom.map_lie, sub_eq_zero] using this
 
 theorem lift_of_eq (e : Fin m → L) : (fun i => FreeLieAlgebra.lift R e (of R i)) = e :=
   FreeLieAlgebra.of_comp_lift e

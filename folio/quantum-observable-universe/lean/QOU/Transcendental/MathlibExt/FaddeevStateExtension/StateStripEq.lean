@@ -32,7 +32,7 @@ theorem stateStrip_eq {h h' : ℝ} {b ζ : ℂ} (hb : 0 < b.re) (ha : Admissible
   have m0 : max h h' < 0 := max_lt ha.1 ha'.1
   have adm : ∀ k, Admissible k b ζ → k ≤ max h h' →
       AnalyticOnNhd ℂ (stateStrip k b) S := fun k hk hk' z hz =>
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => stateStrip k p.2 p.1) (f := fun z => (z, b))
+    AnalyticAt.comp (g := fun p : ℂ × ℂ => stateStrip k p.2 p.1) (f := fun z => (z, b))
       (analyticAt_stateStrip hb ⟨hk.1, hk.2.1, hk.2.2.1, by
         have : |z.re| < _ := hz
         linarith⟩) (analyticAt_id.prod analyticAt_const)

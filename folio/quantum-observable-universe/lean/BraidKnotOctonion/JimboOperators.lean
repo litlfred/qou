@@ -37,7 +37,7 @@ variable {R : Type*} [CommRing R] (q qi : R) {d m : ℕ}
 /-- **The two operator forms of Jimbo's generator agree.** -/
 theorem braidEnd_eq_jEnd (a : Fin m) :
     braidEnd (d := d) q qi a = jEnd R q qi d a := by
-  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   refine LinearMap.ext fun f => funext fun c => ?_
   rw [braidEnd, endOf_apply, jEnd_apply, strandBraid, braidAt,
     sum_collapse hij c (fun b => embedPair a.castSucc a.succ (rCheckN q qi) c b * f b)
@@ -88,7 +88,7 @@ theorem endOf_sum_permRepN {G : Type*} [Group G] [Fintype G] (ρ : G →* Equiv.
       MathlibExt.PermSymm.symm (R := R) (G := G) (X := Fin k → Fin d) := by
   letI := siteAction (d := d) ρ
   refine LinearMap.ext fun f => funext fun c => ?_
-  rw [map_sum, MathlibExt.PermSymm.symm, LinearMap.coeFn_sum, LinearMap.coeFn_sum, Finset.sum_apply,
+  rw [map_sum, MathlibExt.PermSymm.symm, FunLike.coe_sum, FunLike.coe_sum, Finset.sum_apply,
     Finset.sum_apply, Finset.sum_apply, Finset.sum_apply]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [endOf_perm]

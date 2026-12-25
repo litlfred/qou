@@ -38,7 +38,7 @@ def sortFactor (c : ℕ × σ → ℕ × σ → R) : List (ℕ × σ) → R
 /-- The preorder "first index at most". -/
 abbrev idxLe (a b : ℕ × σ) : Prop := a.1 ≤ b.1
 
-instance : IsTotal (ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
+instance : Std.Total (ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
 instance : IsTrans (ℕ × σ) idxLe := ⟨fun _ _ _ h h' => le_trans h h'⟩
 
 variable {x : ℕ × σ → A} {c : ℕ × σ → ℕ × σ → R}
@@ -50,7 +50,7 @@ theorem mul_prod_orderedInsert (hx : ∀ a p, p.1 < a.1 → x a * x p = c p a �
   induction l with
   | nil => simp
   | cons b l ih =>
-    have hs := List.sorted_cons.1 hl
+    have hs := List.pairwise_cons.1 hl
     by_cases h : a.1 ≤ b.1
     · have h1 : ((b :: l).map fun p => if p.1 < a.1 then c p a else 1).prod = 1 := by
         refine List.prod_eq_one fun y hy => ?_
@@ -109,7 +109,7 @@ theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
   induction l with
   | nil => rfl
   | cons a l ih =>
-    have hs := List.sorted_cons.1 hl
+    have hs := List.pairwise_cons.1 hl
     have hr := ih hs.2 fun p hp => hM p (List.mem_cons_of_mem _ hp)
     by_cases h : a.1 < M
     · have h' : a.1 ≠ M := by omega
@@ -149,7 +149,7 @@ theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
 /-- `φ` is multiplicative on naturally ordered products: products of nonempty blocks of letters
 with strictly increasing first indices. -/
 def Factors (φ : A →ₗ[R] R) (x : ℕ × σ → A) : Prop :=
-  ∀ blocks : List (ℕ × List σ), blocks.Sorted (fun b b' => b.1 < b'.1) →
+  ∀ blocks : List (ℕ × List σ), blocks.Pairwise (fun b b' => b.1 < b'.1) →
     (∀ b ∈ blocks, b.2 ≠ []) →
     φ (blocks.map fun b => (b.2.map fun s => x (b.1, s)).prod).prod
       = (blocks.map fun b => φ (b.2.map fun s => x (b.1, s)).prod).prod
@@ -195,7 +195,7 @@ theorem map_prod_sorted {φ : A →ₗ[R] R} (h1 : φ 1 = 1) (hφ : Factors φ x
     conv_lhs => rw [sorted_eq_flatMap M l hl hM]
     rw [List.map_flatMap, List.flatMap_def, List.prod_flatten, List.map_map]
     rfl
-  · have : ((List.range M).filter P).Sorted (· < ·) := (List.sorted_lt_range M).filter _
+  · have : ((List.range M).filter P).Pairwise (· < ·) := (List.sorted_lt_range M).filter _
     exact List.pairwise_map.2 this
   · intro b hb
     obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hb
@@ -255,7 +255,7 @@ theorem map_ofFn_singleton {φ : A →ₗ[R] R}
   refine List.mem_map.2 ⟨(f k).1, List.mem_range.2 (hM _ ((List.mem_ofFn' _ _).2 ⟨k, rfl⟩)), ?_⟩
   have hs : (List.finRange m).filter (fun l => (f l).1 = (f k).1) = [k] := by
     refine List.Perm.eq_of_sorted (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
-      ((List.pairwise_lt_finRange m).filter _) (List.sorted_singleton _) ?_
+      ((List.pairwise_lt_finRange m).filter _) (List.pairwise_singleton _) ?_
     refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
       (List.nodup_singleton _)).2 fun l => ?_
     simp only [List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq, List.mem_singleton]

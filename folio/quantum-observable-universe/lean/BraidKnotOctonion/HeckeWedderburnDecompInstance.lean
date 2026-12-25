@@ -72,7 +72,7 @@ standard tableaux of shape `λ` numbered from `0` to `f^λ - 1`. -/
 noncomputable def blockRep (l : Partition (m + 1)) :
     Hecke K q q⁻¹ m →ₐ[K] Module.End K (Fin (blockDim l) → K) :=
   ((LinearMap.toMatrixAlgEquiv' (R := K) (n := StandardYoungTableau (shape l))).symm.trans
-      (LinearEquiv.algConj K (LinearEquiv.funCongrLeft K K
+      (LinearEquiv.conjAlgEquiv K (LinearEquiv.funCongrLeft K K
         (Finite.equivFinOfCardEq (card_tableaux l)).symm))).toAlgHom.comp
     (seminormalRep q hq0 hq2 m (shape_card l))
 

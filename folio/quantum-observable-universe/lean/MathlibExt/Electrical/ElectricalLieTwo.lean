@@ -146,7 +146,7 @@ theorem isMiddle_iff_isUnit_two {m : ℕ} (hm : 3 ≤ m) :
   let f := lift (R := k) (TwoLie.isElectrical_gen (k ⧸ Ideal.span {(2 : k)}) m)
   refine TwoLie.not_isMiddle_gen (k ⧸ Ideal.span {(2 : k)}) hm fun i j l hij hjl => ?_
   have h1 := congrArg f (h i j l hij hjl)
-  simpa only [LieHom.map_lie, LieHom.map_sub, f, lift_gen] using h1
+  simpa only [LieHom.map_lie, map_sub, f, lift_gen] using h1
 
 /-- **Lam–Pylyavskyy, Theorem 3.1, with the exact condition on the base ring.** The electrical Lie
 algebra on `2n` generators is isomorphic to `sp_{2n}` exactly when `n ≤ 1` or `2` is invertible. The

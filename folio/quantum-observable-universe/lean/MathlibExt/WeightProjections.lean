@@ -56,7 +56,7 @@ theorem smul_eq [Algebra ℚ K] {M : Type*} [AddCommGroup M] [Module K M] [Modul
     obtain ⟨i, hi⟩ := Function.ne_iff.1 hκ
     have h2 : (κ i : K) • P κ • v = (μ i : K) • P κ • v := by
       rw [← smul_assoc, ← hP, mul_smul, hv, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul]
-      exact map_zsmul (DistribMulAction.toAddMonoidHom M (P κ)) _ v
+      exact map_zsmul (DistribSMul.toAddMonoidHom M (P κ)) _ v
     rw [← sub_eq_zero, ← sub_smul, ← Int.cast_sub] at h2
     exact (isUnit_intCast (sub_ne_zero.2 hi)).smul_eq_zero.1 h2
   split_ifs with h

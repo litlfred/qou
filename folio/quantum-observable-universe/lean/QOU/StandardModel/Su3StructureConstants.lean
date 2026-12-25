@@ -96,7 +96,7 @@ theorem trace_gellMann_mul (a b : Fin 8) :
   have e2 := Ring.mul_inverse_cancel (2 : K) h2
   unfold gellMann
   generalize Ring.inverse (2 : K) = h at e2 ⊢
-  have hu : IsUnit (12 : K) := isUnit_of_mul_eq_one _ (h ^ 2 * r ^ 2) (by
+  have hu : IsUnit (12 : K) := IsUnit.of_mul_eq_one (a := _) (h ^ 2 * r ^ 2) (by
     linear_combination 3 * r ^ 2 * (2 * h + 1) * e2 + hr)
   fin_cases a <;> fin_cases b <;>
     simp [trace, Fin.sum_univ_three] <;> refine hu.mul_left_cancel ?_ <;> grind
@@ -159,6 +159,6 @@ theorem jacobi_f (a b c d' : Fin 8) :
   simp only [add_mul, trace_add, mul_add, zero_mul, trace_zero, mul_zero] at hjac
   rw [step a b c, step b c a, step c a b, ← mul_add, ← mul_add, ← Finset.sum_add_distrib,
     ← Finset.sum_add_distrib] at hjac
-  exact (isUnit_of_mul_eq_one i (-i) (by linear_combination -hi)).mul_right_eq_zero.mp hjac
+  exact (IsUnit.of_mul_eq_one (a := i) (-i) (by linear_combination -hi)).mul_right_eq_zero.mp hjac
 
 end QOU.QFTMath.Su3

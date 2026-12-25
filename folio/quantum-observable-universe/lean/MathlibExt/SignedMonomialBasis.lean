@@ -135,13 +135,13 @@ theorem mono_cons {i : σ} {b : Multiset σ} (h : ∀ j ∈ b, i ≤ j) :
 /-- Induction on a multiset by adding smaller elements. -/
 theorem induction_min {C : Multiset σ → Prop} (h0 : C 0)
     (h1 : ∀ i b, (∀ j ∈ b, i ≤ j) → C b → C (i ::ₘ b)) (b : Multiset σ) : C b := by
-  have : ∀ l : List σ, l.Sorted (· ≤ ·) → C l := by
+  have : ∀ l : List σ, l.Pairwise (· ≤ ·) → C l := by
     intro l
     induction l with
     | nil => exact fun _ => h0
     | cons i l ih =>
       intro h
-      rw [List.sorted_cons] at h
+      rw [List.pairwise_cons] at h
       exact h1 i l (fun j hj => h.1 j hj) (ih h.2)
   have h := this (b.sort (· ≤ ·)) (b.sort_sorted _)
   rwa [Multiset.sort_eq] at h

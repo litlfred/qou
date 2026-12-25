@@ -2,6 +2,7 @@
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.Prod
 import MathlibExt.Hyperbolic.IdealShape
+import Mathlib.Tactic.Ring
 
 /-!
 # Brackets, cross-ratios and the fourth vertex, over a commutative ring
@@ -133,7 +134,7 @@ theorem det2_mul (f g : Module.End R (R × R)) : det2 (f * g) = det2 f * det2 g 
 
 /-- The determinant of a unit of `Module.End R (R × R)` is a unit. -/
 theorem isUnit_det2 (f : (Module.End R (R × R))ˣ) : IsUnit (det2 (f : Module.End R (R × R))) :=
-  isUnit_of_mul_eq_one _ (det2 ((f⁻¹ : (Module.End R (R × R))ˣ) : Module.End R (R × R))) (by
+  IsUnit.of_mul_eq_one (a := _) (det2 ((f⁻¹ : (Module.End R (R × R))ˣ) : Module.End R (R × R))) (by
     rw [← det2_mul, Units.mul_inv, det2_one])
 
 /-- The bracket with a fixed vector on the right, as a linear form. -/

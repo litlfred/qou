@@ -69,7 +69,7 @@ def fullCpxIso :
     refine ModuleCat.hom_ext (Finsupp.lhom_ext' fun σ => LinearMap.ext_ring ?_)
     simp only [AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_ofHom,
       LinearMap.comp_apply, Finsupp.lsingle_apply, ModuleCat.hom_sum,
-      LinearMap.coeFn_sum, Finset.sum_apply, ModuleCat.hom_smul, LinearMap.smul_apply]
+      FunLike.coe_sum, Finset.sum_apply, ModuleCat.hom_smul, LinearMap.smul_apply]
     erw [sbd_single]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [← Int.cast_smul_eq_zsmul k, Int.cast_pow, Int.cast_neg, Int.cast_one]

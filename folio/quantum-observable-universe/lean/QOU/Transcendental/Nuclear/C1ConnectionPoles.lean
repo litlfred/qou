@@ -252,7 +252,7 @@ theorem summable_qThetaTerm (P w : ℝ) (hP : 1 < P) (hw : w ≠ 0) :
     rw [hexp, hCdef, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have habs : ((n.natAbs : ℝ)) = |(n : ℝ)| := by
-      rw [Int.cast_natAbs]; simp
+      rw [Nat.cast_natAbs]; simp
     rw [habs]
     have h1 : M * (n : ℝ) - L * (n : ℝ) ≤ |M - L| * |(n : ℝ)| := by
       calc M * (n : ℝ) - L * (n : ℝ) = (M - L) * (n : ℝ) := by ring
@@ -645,7 +645,9 @@ theorem deriv_qThetaC_functional_equation (P : ℝ) (hP : 1 < P) (w : ℂ) (hw :
     rwa [mul_comm (deriv (qThetaC P) (c * w)) c] at h
   have h2 : HasDerivAt (fun z : ℂ => z * qThetaC P z)
       (qThetaC P w + w * deriv (qThetaC P) w) w := by
-    simpa using (hasDerivAt_id w).mul ((hdiff w hw).hasDerivAt)
+    have h := (hasDerivAt_id' w).mul ((hdiff w hw).hasDerivAt)
+    simp only [one_mul] at h
+    exact h
   have hEq : (fun z : ℂ => z * qThetaC P z) =ᶠ[nhds w] (fun z : ℂ => qThetaC P (c * z)) := by
     filter_upwards [isOpen_compl_singleton.mem_nhds (show w ∈ ({(0:ℂ)}ᶜ) by simpa using hw)]
       with z hz

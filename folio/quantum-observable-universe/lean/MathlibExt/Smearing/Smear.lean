@@ -113,7 +113,7 @@ theorem weight_smul (v : Fin (n + 1) → Y) (h : Γ) (γ : Fin (n + 1) → Γ) :
   rw [weight, weight, ← M.left g₀ (R.P_cells v γ)]
   congr 1
   ext g
-  simp only [cells, Set.mem_setOf_eq, Set.mem_preimage, MulAction.mul_smul, hg₀, R.equi,
+  simp only [cells, Set.mem_setOf_eq, Set.mem_preimage, mul_smul, hg₀, R.equi,
     Pi.smul_apply, smul_eq_mul, inv_mul_eq_iff_eq_mul]
 
 theorem weight_congr {v v' : Fin (n + 1) → Y} {g₀ : G} (h : ∀ i, g₀ • v i = v' i) :
@@ -122,7 +122,7 @@ theorem weight_congr {v v' : Fin (n + 1) → Y} {g₀ : G} (h : ∀ i, g₀ • 
   rw [weight, weight, ← M.right g₀ (R.P_cells v γ)]
   congr 1
   ext g
-  simp only [cells, Set.mem_setOf_eq, Set.mem_preimage, MulAction.mul_smul, h]
+  simp only [cells, Set.mem_setOf_eq, Set.mem_preimage, mul_smul, h]
 
 theorem exists_of_weight_ne_zero {v : Fin (n + 1) → Y} {γ : Fin (n + 1) → Γ}
     (h : R.weight v γ ≠ 0) : ∃ g : G, ∀ i, R.κ (g • v i) = γ i := by

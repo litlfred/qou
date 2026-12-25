@@ -110,12 +110,13 @@ lemma length_sampleVerts (S : Finset ℝ) : (Q.sampleVerts S).length = S.card :=
 
 lemma sort_vertexTimes : Q.vertexTimes.sort (· ≤ ·) = List.ofFn Q.vtime := by
   have hinj := Q.vtime_strictMono.injective
-  apply List.eq_of_perm_of_sorted (r := (· ≤ ·))
+  apply (fun hp h1 h2 => List.Perm.eq_of_sortedLE (List.sortedLE_iff_pairwise.mpr h1)
+    (List.sortedLE_iff_pairwise.mpr h2) hp)
   · rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) (List.nodup_ofFn.mpr hinj)]
     intro a
     rw [Finset.mem_sort, List.mem_ofFn]
     simp [vertexTimes]
-  · exact Finset.sort_sorted _ _
+  · exact Finset.pairwise_sort _ _
   · exact List.pairwise_ofFn.mpr fun i j h => (Q.vtime_strictMono h).le
 
 lemma sampleVerts_vertexTimes : Q.sampleVerts Q.vertexTimes = List.ofFn Q.v := by
@@ -154,13 +155,13 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : Q.vertexTimes ⊆ S) {σ : ℝ} (hσ : σ ∉ S) (hσ0 : 0 ≤ σ) (hσ1 : σ < 1) :
     Refines ℝ (Q.sampleVerts S) (Q.sampleVerts (insert σ S)) := by
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Sorted (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Pairwise (· < ·) := Finset.sort_sorted_lt S
   set l₁ := l.filter (fun x => decide (x < σ))
   set l₂ := l.filter (fun x => decide (σ < x))
   have hmem1 : ∀ x, x ∈ l₁ ↔ x ∈ S ∧ x < σ := fun x => by simp [l₁, l]
   have hmem2 : ∀ x, x ∈ l₂ ↔ x ∈ S ∧ σ < x := fun x => by simp [l₂, l]
-  have hs1 : l₁.Sorted (· < ·) := hlt.filter _
-  have hs2 : l₂.Sorted (· < ·) := hlt.filter _
+  have hs1 : l₁.Pairwise (· < ·) := hlt.filter _
+  have hs2 : l₂.Pairwise (· < ·) := hlt.filter _
   have hcross : ∀ a ∈ l₁, ∀ b ∈ l₂, a < b := fun a ha b hb =>
     ((hmem1 a).mp ha).2.trans ((hmem2 b).mp hb).2
   have hne_σ : ∀ x ∈ S, x ≠ σ := fun x hx h => hσ (h ▸ hx)
@@ -181,7 +182,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
       · rintro (h | h) <;> exact h.1
   -- the sorted insert
   have hsplit' : (insert σ S).sort (· ≤ ·) = l₁ ++ σ :: l₂ := by
-    have hsorted : (l₁ ++ σ :: l₂).Sorted (· < ·) := by
+    have hsorted : (l₁ ++ σ :: l₂).Pairwise (· < ·) := by
       refine List.pairwise_append.mpr ⟨hs1, List.pairwise_cons.mpr
         ⟨fun b hb => ((hmem2 b).mp hb).2, hs2⟩, fun a ha b hb => ?_⟩
       rcases List.mem_cons.mp hb with rfl | hb
@@ -366,7 +367,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
   have hz1 : φ 0 < z + 1 := Int.lt_floor_add_one _
   set p : ℝ → Bool := fun s => decide (φ s < z + 1)
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Sorted (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Pairwise (· < ·) := Finset.sort_sorted_lt S
   have hlS : ∀ s ∈ l, s ∈ S := fun s hs => (Finset.mem_sort _).mp hs
   have hfa : ∀ s ∈ S, p s = true → f s = φ s - z := by
     intro s hs hp
@@ -395,19 +396,19 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
     · exact (List.filter_append_perm p l).symm
   -- the sorted sample at `S'`
   have hsort : S'.sort (· ≤ ·) = lb.map f ++ la.map f := by
-    have hsa : (la.map f).Sorted (· < ·) := by
+    have hsa : (la.map f).Pairwise (· < ·) := by
       refine List.pairwise_map.mpr ((hlt.filter p).imp_of_mem fun {a b} ha hb hab => ?_)
       have ha' := List.mem_filter.mp ha
       have hb' := List.mem_filter.mp hb
       rw [hfa a (hlS a ha'.1) ha'.2, hfa b (hlS b hb'.1) hb'.2]
       linarith [hmono hab]
-    have hsb : (lb.map f).Sorted (· < ·) := by
+    have hsb : (lb.map f).Pairwise (· < ·) := by
       refine List.pairwise_map.mpr ((hlt.filter _).imp_of_mem fun {a b} ha hb hab => ?_)
       have ha' := List.mem_filter.mp ha
       have hb' := List.mem_filter.mp hb
       rw [hfb a (hlS a ha'.1) (by simpa using ha'.2), hfb b (hlS b hb'.1) (by simpa using hb'.2)]
       linarith [hmono hab]
-    have hsorted : (lb.map f ++ la.map f).Sorted (· < ·) := by
+    have hsorted : (lb.map f ++ la.map f).Pairwise (· < ·) := by
       refine List.pairwise_append.mpr ⟨hsb, hsa, fun x hx y hy => ?_⟩
       obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hx
       obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hy

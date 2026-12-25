@@ -105,7 +105,7 @@ theorem exists_frames {c κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJi
     by_cases hr : (∃ s, ι s = j.castSucc) ∧ ∃ t, ι t = j.succ
     · obtain ⟨⟨s, hs⟩, t, ht⟩ := hr
       have hst : (t : ℕ) = s + 1 := by
-        have h1 : s < t := hι.lt_iff_lt.1 (by rw [hs, ht]; exact Fin.castSucc_lt_succ _)
+        have h1 : s < t := hι.lt_iff_lt.1 (by rw [hs, ht]; exact Fin.castSucc_lt_succ (i := _))
         by_contra hne
         have h1' : (s : ℕ) < t := h1
         have hu : (s : ℕ) + 1 < k + 1 := by have := t.2; omega

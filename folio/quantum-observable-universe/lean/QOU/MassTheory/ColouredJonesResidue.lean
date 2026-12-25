@@ -432,7 +432,7 @@ omit [Algebra ℚ K] [Fintype ι] in
 theorem levelMat_idModel (b : ι) (x : Fin m × Bool) :
     levelMat (idModel K b) x = permMat (K := K) (Equiv.swap x.1.castSucc x.1.succ) := by
   obtain ⟨i, t⟩ := x
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   ext a c
   have key : (c = a ∘ Equiv.swap i.castSucc i.succ) ↔
       ((∀ p, p ≠ i.castSucc → p ≠ i.succ → a p = c p) ∧
@@ -485,7 +485,7 @@ theorem apply_zpow_of_comp_eq {π : Equiv.Perm (Fin (m + 1))} {a : Fin (m + 1) �
   rcases n with k | k
   · exact hN k p
   · rw [zpow_negSucc]
-    conv_rhs => rw [← Equiv.Perm.apply_inv_self (π ^ (k + 1)) p]
+    conv_rhs => rw [← Equiv.apply_symm_apply (π ^ (k + 1)) p]
     exact (hN (k + 1) _).symm
 
 omit [Algebra ℚ K] in

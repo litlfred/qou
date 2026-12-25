@@ -219,7 +219,6 @@ lemma counit_invField (v : lie R A R) (a : A) : counit (R := R) (invField v a) =
   have key : ∀ t : A ⊗[R] A, counit (R := R) (TensorProduct.rid R A (v.1.lTensor A t)) =
       v.1 (TensorProduct.lid R A (counit.rTensor A t)) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => simp [mul_comm]
   refine (key _).trans ?_

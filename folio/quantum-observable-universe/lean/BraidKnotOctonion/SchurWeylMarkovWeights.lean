@@ -90,7 +90,7 @@ theorem isUnit_sq_add_one {q : R} (hq2 : GenericUnits q) : IsUnit (q ^ 2 + 1) :=
 theorem schurPrincipal_two_eq (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q)
     (μ : YoungDiagram) :
     schurPrincipal 2 (q ^ 2) μ = q ^ μ.cells.card * schurTwo q qi μ := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hq21 := isUnit_sq_add_one hq2
   rcases Nat.eq_zero_or_pos (μ.rowLen 2) with h | h
   · have hanti := μ.rowLen_anti 0 1 (by omega)
@@ -136,13 +136,13 @@ theorem schurTwo_eq_hook_content (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUni
     (μ : YoungDiagram) :
     schurTwo q qi μ = (∏ c ∈ μ.cells, qIntBalZ q (2 + content c))
       * Ring.inverse (∏ c ∈ μ.cells, qIntBalZ q (hook μ c)) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
   have hstep : IsUnit (q - qi) := by
     have h := isUnit_one_sub_pow hq2 (m := 2) (by omega)
     have e : q - qi = -qi * (1 - q ^ 2) := by linear_combination (-q) * hqi
     rw [e]
-    exact (isUnit_of_mul_eq_one qi q (by rw [mul_comm]; exact hqi)).neg.mul h
+    exact (IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm]; exact hqi)).neg.mul h
   have hstep1 := Ring.mul_inverse_cancel _ hstep
   -- one cell
   have hcell : ∀ c ∈ μ.cells,
@@ -203,7 +203,7 @@ theorem schurTwo_eq_hook_content (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUni
 theorem wenzlWeightR_two_eq (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q)
     (μ : YoungDiagram) :
     wenzlWeightR 2 (q ^ 2) μ = schurTwo q qi μ * Ring.inverse ((q + qi) ^ μ.cells.card) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have e : levelBracket 2 (q ^ 2) = q * (q + qi) := by
     rw [levelBracket_two]; linear_combination (-1 : R) * hqi
   have hb : Ring.inverse q * q = 1 := Ring.inverse_mul_cancel q hq
@@ -229,7 +229,7 @@ theorem markov_trace_eq_sum_schur (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUn
     T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
       schurTwo q qi ν.1 * Ring.inverse ((q + qi) ^ (n + 1))
         * (SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   revert T
   rw [← wenzlZR_two q hq]
   intro T
@@ -241,7 +241,7 @@ theorem markov_trace_eq_sum_schur (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUn
 /-- Such a Markov trace exists, so the formula is not vacuous. -/
 theorem exists_markovTraceFamily (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q) :
     Nonempty (HeckeCoset.MarkovTraceFamily R q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1))) := by
-  rw [← wenzlZR_two q (isUnit_of_mul_eq_one q qi hqi)]
+  rw [← wenzlZR_two q (IsUnit.of_mul_eq_one (a := q) qi hqi)]
   exact ⟨SeminormalRep.wenzlMarkovTraceOf q qi hqi hq2 two_ne_zero⟩
 
 /-- **The whole statement of `prop:schur-weyl-mass-decomposition`**: a Markov trace with parameter

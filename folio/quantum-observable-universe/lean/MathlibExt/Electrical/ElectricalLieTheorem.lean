@@ -181,7 +181,7 @@ theorem toInt_injective_iff {m : ℕ} :
   constructor
   · intro h i j l hij hjl
     apply h
-    simp only [LieHom.map_lie, LieHom.map_sub, toInt, lift_gen]
+    simp only [LieHom.map_lie, map_sub, toInt, lift_gen]
     exact ElectricalLieInt.isMiddle k m i j l hij hjl
   · intro h
     refine Function.LeftInverse.injective

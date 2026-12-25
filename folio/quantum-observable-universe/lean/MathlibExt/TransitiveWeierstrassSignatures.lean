@@ -220,7 +220,7 @@ theorem sum_filter_two_le (l : List ℕ) (h : ∀ a ∈ l, 1 ≤ a) : ((l.filter
 /-- **The solutions of the Riemann–Hurwitz equation for a transitive action on `g³ - g` Weierstrass
 points**, with the branch indices in increasing order. -/
 theorem signature_table {g e h : ℕ} (hg : 3 ≤ g) (he : 1 ≤ e) {l : List ℕ}
-    (hs : l.Sorted (· ≤ ·)) (hl : ∀ a ∈ l, 2 ≤ a) (hmem : e = 1 ∨ e ∈ l)
+    (hs : l.Pairwise (· ≤ ·)) (hl : ∀ a ∈ l, 2 ≤ a) (hmem : e = 1 ∨ e ∈ l)
     (hRH : 2 * (h : ℚ) - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum =
       2 * ((e * (g * (g + 1)) : ℕ) : ℚ)⁻¹) :
     h = 0 ∧ ((g = 3 ∧ e = 1 ∧ l = [2, 2, 2, 3]) ∨
@@ -259,12 +259,12 @@ theorem signature_table {g e h : ℕ} (hg : 3 ≤ g) (he : 1 ≤ e) {l : List �
     linarith
   match l, l3, l5, hs, hl, hmem, hRH with
   | [a, b, c], _, _, hs, hl, hmem, hRH =>
-    simp only [List.sorted_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+    simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hs hl hmem
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at hRH
     exact .inr ⟨a, b, c, rfl, triangle_table hg he hl.1 hs.1.1 hs.2.1 hmem (by linarith)⟩
   | [a, b, c, d], _, _, hs, hl, hmem, hRH =>
-    simp only [List.sorted_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+    simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
       forall_eq] at hs hl hmem
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at hRH
     obtain ⟨m, rfl, rfl, rfl, rfl⟩ := four_eq hM hl.1 hs.1.1 hs.2.1.1 hs.2.2.1 (by linarith)

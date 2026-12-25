@@ -48,7 +48,7 @@ namespace MvPolynomial
 variable {σ : Type*}
 
 /-- `H(1) ≤ 1`: the base case of the product induction. -/
-theorem abs_coeff_one_le (n : σ →₀ ℕ) : |coeff n (1 : MvPolynomial σ ℤ)| ≤ 1 := by
+theorem abs_coeff_one_le (n : σ →₀ ℕ) : |(1 : MvPolynomial σ ℤ).coeff n| ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · have hnot : n ∉ (1 : MvPolynomial σ ℤ).support := by
@@ -118,9 +118,9 @@ first slot, never a partial product, so the last factor contributes no support c
 carrying `S^{k-1}` through the induction costs more than it buys. -/
 theorem abs_coeff_multiset_prod_le {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
     (t : Multiset (MvPolynomial σ ℤ))
-    (hS : ∀ f ∈ t, (f.support.card : ℤ) ≤ S) (hB : ∀ f ∈ t, ∀ n, |coeff n f| ≤ B)
+    (hS : ∀ f ∈ t, (f.support.card : ℤ) ≤ S) (hB : ∀ f ∈ t, ∀ n, |f.coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |coeff n t.prod| ≤ (S * B) ^ Multiset.card t := by
+    |(t.prod).coeff n| ≤ (S * B) ^ Multiset.card t := by
   have hSB0 : (0 : ℤ) ≤ S * B := mul_nonneg (le_trans zero_le_one hS1) hB0
   revert hS hB n
   induction t using Multiset.induction_on with
@@ -130,10 +130,10 @@ theorem abs_coeff_multiset_prod_le {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
   | cons f t ih =>
       intro hS hB n
       have hSf : (f.support.card : ℤ) ≤ S := hS f (Multiset.mem_cons_self f t)
-      have hBf : ∀ m, |coeff m f| ≤ B := hB f (Multiset.mem_cons_self f t)
+      have hBf : ∀ m, |f.coeff m| ≤ B := hB f (Multiset.mem_cons_self f t)
       have hSt : ∀ g ∈ t, (g.support.card : ℤ) ≤ S :=
         fun g hg => hS g (Multiset.mem_cons_of_mem hg)
-      have hBt : ∀ g ∈ t, ∀ m, |coeff m g| ≤ B :=
+      have hBt : ∀ g ∈ t, ∀ m, |g.coeff m| ≤ B :=
         fun g hg => hB g (Multiset.mem_cons_of_mem hg)
       rw [Multiset.prod_cons, Multiset.card_cons]
       have hstep := abs_coeff_mul_le (f := f) (g := t.prod) (Bf := B)
@@ -148,9 +148,9 @@ theorem abs_coeff_multiset_prod_le {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
 /-- **`H(∏_{i ∈ s} Fᵢ) ≤ (S·B)^{#s}`** — the `Finset` form of the previous theorem. -/
 theorem abs_coeff_prod_le {ι : Type*} {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
     (s : Finset ι) (F : ι → MvPolynomial σ ℤ)
-    (hS : ∀ i ∈ s, ((F i).support.card : ℤ) ≤ S) (hB : ∀ i ∈ s, ∀ n, |coeff n (F i)| ≤ B)
+    (hS : ∀ i ∈ s, ((F i).support.card : ℤ) ≤ S) (hB : ∀ i ∈ s, ∀ n, |(F i).coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |coeff n (∏ i ∈ s, F i)| ≤ (S * B) ^ s.card := by
+    |(∏ i ∈ s, F i).coeff n| ≤ (S * B) ^ s.card := by
   rw [Finset.prod_eq_multiset_prod]
   have hcard : Multiset.card (s.val.map F) = s.card := by
     rw [Multiset.card_map]; rfl

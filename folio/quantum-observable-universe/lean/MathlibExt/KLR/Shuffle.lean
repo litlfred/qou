@@ -175,7 +175,7 @@ theorem eq_of_strictMono_comp {M : ℕ} {f g : Fin m → Fin M} (hf : ∀ i j, i
   have h1 : StrictMono (w * v⁻¹) := fun i j hij => by
     have h2 := hg i j hij
     have h3 : ∀ i, g i = f ((w * v⁻¹) i) := fun i => by
-      rw [Perm.mul_apply, h, Perm.apply_inv_self]
+      rw [Perm.mul_apply, h, Perm.inv_def, Equiv.apply_symm_apply]
     rw [h3, h3] at h2
     exact hf'.lt_iff_lt.1 h2
   exact mul_inv_eq_one.1 (eq_one_of_strictMono h1)

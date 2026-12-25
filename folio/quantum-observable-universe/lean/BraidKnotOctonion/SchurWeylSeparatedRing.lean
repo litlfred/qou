@@ -199,7 +199,7 @@ def colSum {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) : ℕ := �
 theorem colSum_lt {μ : YoungDiagram} (T S : SeminormalGeneral.SYT μ (m + 1)) (a : Fin m)
     (hS : S.1 = T.1 ∘ Equiv.swap a.castSucc a.succ)
     (hc : (T.1 a.succ).1.2 < (T.1 a.castSucc).1.2) : colSum T < colSum S := by
-  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   unfold colSum
   zify
   rw [← sub_pos, ← Finset.sum_sub_distrib,

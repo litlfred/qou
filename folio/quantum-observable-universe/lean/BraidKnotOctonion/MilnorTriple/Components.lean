@@ -169,7 +169,7 @@ theorem braidCol_shift (b : Braid m) : ∀ (t : Fin (m + 1) → Lab R) (v : Fin 
     have := hx ((labRack R).braidCol x⁻¹ t) (fun p => v (perm m x p))
     rw [Rack.braidCol_col_inv] at this
     have e : (fun p => v (perm m x ((perm m x)⁻¹ p))) = v := by
-      funext p; rw [Equiv.Perm.apply_inv_self]
+      funext p; rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply]
     rw [e] at this
     rw [← this, Rack.braidCol_inv_col, map_inv, inv_inv]
 
@@ -179,9 +179,9 @@ theorem isCycleOn_comp (b : Braid m) (I : Comp b) :
   · refine ⟨fun p hp => ?_, (perm m b).injective.injOn, fun p hp => ⟨(perm m b)⁻¹ p, ?_, ?_⟩⟩
     · simpa [comp_perm] using hp
     · have := comp_perm b ((perm m b)⁻¹ p)
-      rw [Equiv.Perm.apply_inv_self] at this
+      rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
       simpa [← this] using hp
-    · exact Equiv.Perm.apply_inv_self _ _
+    · exact Equiv.apply_symm_apply _ _
   · intro p hp q hq
     simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq] at hp hq
     exact (comp_eq_iff b p q).1 (hp.trans hq.symm)
@@ -214,7 +214,7 @@ theorem braidCol_snd_eq (b : Braid m) (e : Fin 3) : ∀ (t : Fin (m + 1) → Lab
     intro t p h
     have h1 := label_col (Q := labRack R) (fun x : Lab R => x.1) (fun _ _ => rfl) x⁻¹ t p
     have := hx ((labRack R).braidCol x⁻¹ t) (perm m x⁻¹ p) (by rwa [h1])
-    rw [Rack.braidCol_col_inv, map_inv, Equiv.Perm.apply_inv_self] at this
+    rw [Rack.braidCol_col_inv, map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     rw [map_inv]; exact this.symm
 
 theorem ind_strandTag (b : Braid m) {T : Fin 3 → Comp b} (hT : Function.Injective T) (d : Fin 3)
@@ -281,7 +281,7 @@ theorem exists_labelling_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function
   refine Prod.ext ?_ (funext fun e => ?_)
   · simp only [shift]
     rw [h3]; exact (strandTag_perm b T p).symm
-  · simp only [shift, Equiv.Perm.inv_apply_self]
+  · simp only [shift, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
     rw [show (t₀ (perm m b p)).2 e = 0 from rfl, zero_add, strandTag_perm]
     have h4 := braidCol_snd_eq b e t₀ p
     rw [show (t₀ p).1 = strandTag b T p from rfl, show (t₀ p).2 e = 0 from rfl] at h4
@@ -352,7 +352,7 @@ theorem IsTriple.unique {b : Braid m} {T : Fin 3 → Comp b} (hT : Function.Inje
     rw [← e, ht'.closed, ht.closed] at h1
     funext d
     have h2 := congrFun (congrArg Prod.snd (congrFun h1 (perm m b p))) d
-    simp only [shift, Equiv.Perm.inv_apply_self] at h2
+    simp only [shift, Equiv.Perm.inv_def, Equiv.symm_apply_apply] at h2
     rw [h2]; ring
   have hrep : ∀ d : Fin 3, ∃ a, comp b a = T d := fun d => Quotient.exists_rep (T d)
   choose a ha using hrep

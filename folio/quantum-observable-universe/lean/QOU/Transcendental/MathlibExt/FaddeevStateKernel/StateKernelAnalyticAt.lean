@@ -25,7 +25,7 @@ theorem stateKernel_analyticAt {b ζ w : ℂ} (hb : 0 < b.re)
   have aw : AnalyticAt ℂ (fun p : ℂ × ℂ × ℂ => p.2.2) (ζ, b, w) :=
     analyticAt_snd.comp' analyticAt_snd
   have aE : AnalyticAt ℂ (fun p : ℂ × ℂ × ℂ => extension p.2.1 p.2.2) (ζ, b, w) :=
-    AnalyticAt.comp' (g := fun q : ℂ × ℂ => extension q.2 q.1)
+    AnalyticAt.comp (g := fun q : ℂ × ℂ => extension q.2 q.1)
       (f := fun p : ℂ × ℂ × ℂ => (p.2.2, p.2.1)) (analyticAt_extension hb hw) (aw.prod ab)
   exact ((aE.pow 2).mul (analyticAt_const.mul
     ((aw.pow 2).sub ((ab.add (ab.inv hb0)).mul aw))).neg.cexp).mul

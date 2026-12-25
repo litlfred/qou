@@ -87,7 +87,7 @@ theorem exists_bounds [HornFilling X] (f : ℕ → Sphere x n) (k : ℕ) (hk : k
       rw [hl] at h hz ⊢
       rw [δ_δ (Fin.castSucc_lt_succ_iff.mp h), hz _ h.ne, (f _).2]
     · have h' : (⟨k, hk⟩ : Fin (n + 3)) < i.succ :=
-        (not_lt.mp h).trans_lt (Fin.castSucc_lt_succ _)
+        (not_lt.mp h).trans_lt (Fin.castSucc_lt_succ (i := _))
       obtain ⟨l, hl'⟩ := Fin.eq_castSucc_of_ne_last (Fin.ne_last_of_lt h')
       have hl := hl'.symm
       rw [hl] at h' hz ⊢
@@ -124,7 +124,7 @@ theorem Bounds.of_labels [HornFilling X] (c : ℕ → ℕ → Sphere x n) (k : �
     have hil : i ≤ l := Fin.castSucc_lt_succ_iff.mp (hl ▸ h)
     rw [hl, δ_δ hil, hz _ h.ne, hw _ h.ne, hk']
     exact congrArg _ (hsym i l hil).symm
-  · have h' : (⟨k, hk⟩ : Fin (n + 4)) < i.succ := (not_lt.mp h).trans_lt (Fin.castSucc_lt_succ _)
+  · have h' : (⟨k, hk⟩ : Fin (n + 4)) < i.succ := (not_lt.mp h).trans_lt (Fin.castSucc_lt_succ (i := _))
     obtain ⟨l, hl'⟩ := Fin.eq_castSucc_of_ne_last (Fin.ne_last_of_lt h')
     have hl := hl'.symm
     have hk' : k = l := congrArg Fin.val hl

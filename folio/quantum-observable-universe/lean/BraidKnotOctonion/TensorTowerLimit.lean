@@ -120,7 +120,7 @@ theorem eq_zero_of_cartan_fixed {q qi : R} (hqi : q * qi = 1) (h1 : IsUnit (q - 
     · exact h1
     · have e : qi - 1 = -qi * (q - 1) := by linear_combination hqi
       rw [e]
-      exact (isUnit_of_mul_eq_one qi q (by rw [mul_comm, hqi])).neg.mul h1
+      exact (IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm, hqi])).neg.mul h1
   funext y
   have h2 : (kSl2 q qi y - 1) * w y = 0 := by rw [sub_mul, hw y, one_mul, sub_self]
   exact ((hk y).mul_right_eq_zero).1 h2

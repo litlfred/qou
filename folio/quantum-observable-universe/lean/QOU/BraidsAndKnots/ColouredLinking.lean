@@ -126,7 +126,7 @@ theorem colAct_apply {m : ℕ} (b : Braid m) (f : Fin (m + 1) → Γ) (z : A) :
       rw [map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, hb, ha]
     | inv a _ ha =>
       intro f z y
-      rw [map_inv, Equiv.Perm.inv_eq_iff_eq, ha, Prod.mk.eta, Equiv.Perm.apply_inv_self]
+      rw [map_inv, Equiv.Perm.inv_eq_iff_eq, ha, Prod.mk.eta, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   have h := key f 0 z
   rw [zero_add] at h
   rw [h, add_comm z]; rfl
@@ -193,7 +193,7 @@ theorem colAct_stab {m : ℕ} (b : Braid m) : ∀ (f : Fin (m + 1) → Γ) (c : 
     rw [map_mul, map_mul, map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, hb, ha]
   | inv a _ ha =>
     intro f c z
-    rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha, Prod.mk.eta, Equiv.Perm.apply_inv_self]
+    rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha, Prod.mk.eta, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 theorem colAct_σlast {m : ℕ} (f : Fin (m + 1) → Γ) (c : Γ) (z : A) : colAct hw (m + 1) (σlast m) (Fin.snoc f c, z)
     = (Fin.snoc (Function.update f (Fin.last m) c) (f (Fin.last m)), z + w (f (Fin.last m)) c) := by

@@ -301,7 +301,7 @@ theorem dimR_capI_zero (hg : ∀ k ≤ 0 + 1, IsUnit (qint δ (k + 1))) :
       𝟙 (𝟙_ (TLMonObj T hε)) := by
   letI := braidedCategory (T := T) (hε := hε) hA hδ hι
   letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-  rw [dimR_cornerM_congr hA hδ hι _ (vacTL_idem (isUnit_of_mul_eq_one δ ε hε)) (capI_zero hg),
+  rw [dimR_cornerM_congr hA hδ hι _ (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)) (capI_zero hg),
     ← dimR_unit hA hδ hι, dimR_cornerM hA hδ hι, dimR_corner hA hδ hι (𝟙_ _)]
   rfl
 

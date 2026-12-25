@@ -39,7 +39,7 @@ theorem geom_sum_one_add (A : Type*) [CommRing A] (x : A) (n : ℕ) :
 theorem prime_dvd_choose {p k : ℕ} (hp : p.Prime) (hk : 0 < k) (hkp : k < p) : p ∣ p.choose k := by
   obtain ⟨n, rfl⟩ : ∃ n, p = n + 1 := ⟨p - 1, by have := hp.pos; omega⟩
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-  have h := Nat.succ_mul_choose_eq n j
+  have h := Nat.add_one_mul_choose_eq n j
   have hd : n + 1 ∣ (n + 1).choose (j + 1) * (j + 1) := ⟨n.choose j, h.symm⟩
   rcases (Nat.Prime.dvd_mul hp).1 hd with h1 | h1
   · exact h1
