@@ -26,7 +26,7 @@ asks for, is not given; only its consequence for the tower is.
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open TensorProduct KZTowerTarget Friedrichs
+open KZTowerTarget Friedrichs
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
@@ -34,8 +34,8 @@ variable (K : Type*) [CommRing K] [Algebra ℚ K]
 
 /-- **The tower for `exp(t/2)` over every commutative `ℚ`-algebra.** -/
 theorem groupLikeKAssociatorTower_expHalfTrunc : GroupLikeKAssociatorTower K expHalfTrunc :=
-  ⟨fun _ hN => (exists_rational_associator hN).elim fun Φ h =>
-    ⟨(1 : K) ⊗ₜ Φ, assocK_of_assocU4 h.1, GLK_of_GL h.2⟩⟩
+  ⟨fun _ hN => (exists_rational_associator hN).elim fun _ h =>
+    ⟨_, assocK_of_assocU4 (K := K) h.1, GLK_of_GL h.2⟩⟩
 
 /-- **The KZ hypothesis holds over every commutative `ℚ`-algebra.** -/
 instance kzAssociatorExists_of_algebra : KZAssociatorExists K :=
