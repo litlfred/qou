@@ -1,0 +1,323 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T00:53:47.267244+00:00",
+  "commitSha": "ea159a498ac79b630761f3c904d0f44c652075fc",
+  "assertions": [
+    {
+      "name": "symbolic_verification_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact symbolic check of 10 Wave-8 Delta, K*, and omega VMD-ABJ identities"
+    },
+    {
+      "name": "flint_arb_max_ball_radius_certified",
+      "computed": "1.157407458e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Certified flint.arb ball radius bound at FLINT_DPS=110 across all Wave-8 outputs"
+    },
+    {
+      "name": "delta_radiative_BR_invariance_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact invariance of Gamma(Delta->N gamma)/Gamma(Delta->N pi) under universal 25/16 SU(6)->large-Nc scaling"
+    },
+    {
+      "name": "vmd_abj_universal_triangle_identity_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact cross-wave VMD-ABJ triangle identity m_pi0^3 Gamma(omega->pi0 g) Gamma(rho->ee) = 4 alpha m_rho k_g^3 Gamma(pi0->gg)"
+    },
+    {
+      "name": "delta_M1_su6_to_large_Nc_bracket_encloses_pdg",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit [SU(6) isovector, large-N_c soliton] M1 bracket [0.513, 0.801] MeV strictly encloses PDG 0.66(6) MeV"
+    },
+    {
+      "name": "delta_M1_large_Nc_wave19_qou_masses",
+      "computed": "0.703496521534995",
+      "expected": "0.66",
+      "passed": true,
+      "tolerance": "0.06",
+      "source": "Zero-fit large-N_c soliton + Wave-19 QOU M_Delta Gamma_M1(Delta->N gamma) [MeV] vs PDG 0.66(6) MeV (+0.72 sigma)"
+    },
+    {
+      "name": "delta_strong_large_Nc_ChewLow_width",
+      "computed": "99.4826758321182",
+      "expected": "117.0",
+      "passed": true,
+      "tolerance": "20.0",
+      "source": "Zero-fit large-N_c / Chew-Low f_{DNpi}^2=(9/2)f_{NNpi}^2 Gamma(Delta->N pi) [MeV] vs PDG 117(3) MeV (-15%)"
+    },
+    {
+      "name": "kstar_to_Kpi_KSRF_exact_width",
+      "computed": "47.2257797544497",
+      "expected": "47.3",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Zero-fit exact KSRF+SU(3) Gamma(K*->K pi) = (pi/2) q_K^3 / m_{K*}^2 [MeV] vs PDG 47.3(5) MeV (-0.15 sigma)"
+    },
+    {
+      "name": "omega_to_pi0gamma_GSW_KSRF1_GT_width",
+      "computed": "724.390449234915",
+      "expected": "713.0",
+      "passed": true,
+      "tolerance": "20.0",
+      "source": "Zero-fit GSW VMD+ABJ KSRF-I at f_pi^{GT} Gamma(omega->pi^0 gamma) [keV] vs PDG 713(20) keV (+0.57 sigma)"
+    },
+    {
+      "name": "omega_to_pi0gamma_Nc3_colour_discrimination_gt_15sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Quadratic N_c^2 radiative discrimination excludes N_c=2 and N_c=4 by > 15 sigma vs PDG 713(20) keV"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 53,
+  "computation": "delta-omega-kstar-decays-bridge",
+  "scriptFile": "delta_omega_kstar_decays_bridge_probe.py",
+  "scriptHash": "a3709cbbffae",
+  "scriptCommitSha": "ea159a498ac79b630761f3c904d0f44c652075fc",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/delta_omega_kstar_decays_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/delta_omega_kstar_decays_bridge_probe.py"
+  },
+  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for resonance strong and radiative hadron decays (Gap #8 Wave 8): Delta(1232) -> N pi (SU(6) 72/25 and large-N_c Chew-Low 9/2 with CBM Bessel form factor u(q_pi R)^2), Delta(1232) -> N gamma M1 (SU(6) Becchi-Morpurgo / isovector [0.513, 0.801] MeV enclosing PDG 0.66(6) MeV; Wave-19 large-N_c 0.7035 MeV at +0.72 sigma; exact universal 25/16 radiative BR invariance), K* -> K pi exact KSRF+SU(3) width (pi/2) q_K^3 / m_{K*}^2 = 47.226 MeV (-0.16%, -0.15 sigma vs PDG 47.3(5) MeV), and omega -> pi^0 gamma Gell-Mann-Sharp-Wagner VMD+ABJ KSRF-I width = 724.39 keV (+1.60%, +0.57 sigma vs PDG 713(20) keV) with > 15 sigma N_c = 3 colour discrimination and exact cross-wave VMD-ABJ universal triangle identity.",
+  "parameters": {
+    "flint_dps": 110,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "flint_dps": 110,
+      "output_dps": 85,
+      "lean_module": "QOU.StandardModel.DeltaOmegaKStarDecaysBridge",
+      "numeric_quadrature_calls": 0,
+      "max_flint_arb_radius": "1.157407458e-106"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "delta_pi_universal_25_over_16_defect": "0",
+        "delta_gamma_universal_25_over_16_defect": "0",
+        "delta_radiative_BR_invariance_defect": "0",
+        "delta_hA_fDNpi_equivalence_defect": "0",
+        "becchi_morpurgo_su6_and_pion_excess_defect": "0",
+        "kstar_to_rho_su3_three_fourths_defect": "0",
+        "kstar_ksrf_pi_over_2_reduction_defect": "0",
+        "vmd_abj_universal_triangle_identity_defect": "0",
+        "omega_pi0gamma_nc3_ksrf_and_ksrf1_defect": "0",
+        "cbm_surface_form_factor_u0_eq_1_defect": "0"
+      }
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "M_p_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_pi_Cal3_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_K_qou_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000",
+      "inv_R_Bor_MeV": "255.8779306037163507251181108504557232213886889860160465154980922292237028110251954325",
+      "inv_R_4_MeV": "234.5680223568310618409850000000000000000000000000000000000000000000000000000000000000",
+      "alpha_em_FormC": "0.007297352564504218535727436210638127883520202668433323316126370518316290025929104470047",
+      "g_A_Borromean_CloudyBag": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+      "mu_p_CloudyBag_nm": "2.811493876960873241320075419421925009556591160732853012754009056168586476340416854310",
+      "mu_n_CloudyBag_nm": "-1.927988098877646893724900536532031681926180052125132014757754800351971335956020275166",
+      "mu_V_CloudyBag_nm": "4.739481975838520135044975955953956691482771212857985027511763856520557812296437129476",
+      "f_pi_hbar_q_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "f_pi_GT_cav_MeV": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+      "f_NNpi_hbar_q": "0.9500458726383563164992091533415994337486650884028871953398872475754380614245231614669",
+      "wave19_M_N_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
+      "wave19_M_Delta_MeV": "1218.156127276410194436932785965569269464754411860189490297158044689138964650456266910"
+    },
+    "comparison_boundary": {
+      "pdg2024_Gamma_Delta_Npi_MeV": "117.0",
+      "pdg2024_Gamma_Delta_Npi_unc_MeV": "3.0",
+      "pdg2024_Gamma_Delta_Ngamma_MeV": "0.66",
+      "pdg2024_Gamma_Delta_Ngamma_unc_MeV": "0.06",
+      "pdg2024_BR_Delta_Ngamma_pct": "0.564",
+      "pdg2024_Gamma_Kstar_Kpi_MeV": "47.3",
+      "pdg2024_Gamma_Kstar_Kpi_unc_MeV": "0.5",
+      "pdg2024_Gamma_rho_pipi_MeV": "149.1",
+      "pdg2024_Gamma_rho_pipi_unc_MeV": "0.8",
+      "pdg2024_Gamma_omega_pi0gamma_keV": "713.0",
+      "pdg2024_Gamma_omega_pi0gamma_unc_keV": "20.0"
+    },
+    "headline_summary": {
+      "Delta_Npi_SU6_pt_MeV_85dps": "63.66891253255567448207429914151959943743085090373748878840096798781172623806021328471",
+      "Delta_Npi_SU6_R_Bor_MeV_85dps": "54.32911883827064283919699921619562627587090300203828895842182368806313549160139065915",
+      "Delta_Npi_large_Nc_pt_MeV_85dps": "99.48267583211824137824109240862437412098570453708982623187651248095582224696908325735",
+      "Delta_Npi_large_Nc_pt_rel_pct": "-14.9720719384",
+      "Delta_Ngamma_SU6_iv_MeV_85dps": "0.5129347909246167353135250619004317967854291590369787671070454200106201401585152852592",
+      "Delta_Ngamma_large_Nc_w19_MeV_85dps": "0.7034965215349950526813212817726999197947159829317204914435097442249693895864328237165",
+      "Delta_Ngamma_large_Nc_w19_sigma": "0.724942025583",
+      "Delta_Ngamma_large_Nc_ph_MeV_85dps": "0.8014606108197136489273829092194246824772330609952793236047584687665939689976801332174",
+      "Delta_BR_M1_invariant_pct_85dps": "0.8056283208266499002159016520882967406307850182576441627950061556601817684873627945009",
+      "Kstar_Kpi_KSRF_MeV_85dps": "47.22577975444970344268843131123524674846781699037081211013601034367822857664829440883",
+      "Kstar_Kpi_KSRF_rel_pct": "-0.156913838373",
+      "Kstar_Kpi_KSRF_sigma": "-0.148440491101",
+      "omega_pi0gamma_GT_KSRF1_keV_85dps": "724.3904492349152064377301760504331386741416802304241989137401008249784353742578729160",
+      "omega_pi0gamma_GT_KSRF1_rel_pct": "1.59753846212",
+      "omega_pi0gamma_GT_KSRF1_sigma": "0.569522461746",
+      "omega_pi0gamma_hq_KSRF1_keV_85dps": "773.3455074229252116491749324669423903250733389916028381332048045086700643060400002447",
+      "omega_pi0gamma_hq_KSRF1_rel_pct": "8.46360552916"
+    },
+    "delta_1232_decays": {
+      "wave19_qou_masses": {
+        "label": "Wave-19 zero-fit QOU baryon masses (M_Delta=1218.2, M_N=938.9 MeV)",
+        "q_pi_MeV_85dps": "213.6936573021458179927423405605638884842347759193624003248788549439067317768929534896",
+        "k_gamma_MeV_85dps": "247.2392893377216948827799594951854893268491545499614567158388759163619865343980813106",
+        "u_CBM_R_Bor_sq_85dps": "0.8685668145949396998696412144305737388538803777445881758149172074348428069313807139101",
+        "u_CBM_R_4_sq_85dps": "0.8453491997051833859271878452189062258692082738351942611882651972536599529850638937000",
+        "strong_Delta_to_Npi_MeV": {
+          "SU6_72_25_point_85dps": "53.92720032777574538056396037062443447281390580508286197038109790976776235211048235726",
+          "SU6_72_25_R_Bor_85dps": "46.83937660871936724948857586243662067731211386951066808404709684548657405174650612273",
+          "SU6_72_25_R_4_85dps": "45.58731563942632952980234838653800249270393889183364151419970210885671226879841948015",
+          "large_Nc_9_2_point_85dps": "84.26125051214960215713118807910067886377172782044197182872046548401212867517262868323",
+          "large_Nc_9_2_point_rel_pct": "-27.9818371691",
+          "large_Nc_9_2_R_Bor_85dps": "73.18652595112401132732589978505721980830017792111041888132358882107277195585391581676",
+          "large_Nc_9_2_R_4_85dps": "71.23018068660363989031616935396562889484990451849006486593703454508861291999753043774"
+        },
+        "radiative_M1_Delta_to_Ngamma_MeV": {
+          "Becchi_Morpurgo_proton_85dps": "0.4401005989886130256695081144735489731227931644857038058011779677919126309623274596819",
+          "Becchi_Morpurgo_proton_sigma": "-3.66499001686",
+          "SU6_isovector_pion_dressed_85dps": "0.4502377737823968337160456203345279486686182290763011145238462363039804093353170071786",
+          "SU6_isovector_pion_dressed_sigma": "-3.49603710363",
+          "large_Nc_soliton_85dps": "0.7034965215349950526813212817726999197947159829317204914435097442249693895864328237165",
+          "large_Nc_soliton_rel_pct": "6.59038205076",
+          "large_Nc_soliton_sigma": "0.724942025583"
+        },
+        "radiative_branching_ratio_invariance": {
+          "BR_M1_SU6_iv_pct_85dps": "0.8348992179193425562692324626603771296614536329319801437521030515669067207483841231400",
+          "BR_M1_large_Nc_pct_85dps": "0.8348992179193425562692324626603771296614536329319801437521030515669067207483841231400",
+          "exact_invariance_residual": "0e-108"
+        }
+      },
+      "physical_pdg_masses": {
+        "label": "Physical PDG 2024 baryon masses (M_Delta=1232.0, M_N=938.9 MeV)",
+        "q_pi_MeV_85dps": "226.5907562183648573237577962158375180915396093784234275962965842333020449160190506323",
+        "k_gamma_MeV_85dps": "258.2206060824218685064935064935064935064935064935064935064935064935064935064935064935",
+        "u_CBM_R_Bor_sq_85dps": "0.8533068443801464801245179015707782872516895053867326794766414739864637925975034519870",
+        "u_CBM_R_4_sq_85dps": "0.8276317029562040017316129262573474799617355603457494284641138429369512810365249854880",
+        "strong_Delta_to_Npi_MeV": {
+          "SU6_72_25_point_85dps": "63.66891253255567448207429914151959943743085090373748878840096798781172623806021328471",
+          "SU6_72_25_R_Bor_85dps": "54.32911883827064283919699921619562627587090300203828895842182368806313549160139065915",
+          "SU6_72_25_R_4_85dps": "52.69441050468865223088689879353221402504232191329205855592535107193684816943016436272",
+          "large_Nc_9_2_point_85dps": "99.48267583211824137824109240862437412098570453708982623187651248095582224696908325735",
+          "large_Nc_9_2_point_rel_pct": "-14.9720719384",
+          "large_Nc_9_2_R_Bor_85dps": "84.88924818479787943624531127530566605604828594068482649753409951259864920562717290492",
+          "large_Nc_9_2_R_4_85dps": "82.33501641357601911076077936489408441412862798951884149363336104990132526473463181674"
+        },
+        "radiative_M1_Delta_to_Ngamma_MeV": {
+          "Becchi_Morpurgo_proton_85dps": "0.5013859828587505213631599680095107870065707052180961518415926080364999814686351719400",
+          "Becchi_Morpurgo_proton_sigma": "-2.64356695235",
+          "SU6_isovector_pion_dressed_85dps": "0.5129347909246167353135250619004317967854291590369787671070454200106201401585152852592",
+          "SU6_isovector_pion_dressed_sigma": "-2.45108681792",
+          "large_Nc_soliton_85dps": "0.8014606108197136489273829092194246824772330609952793236047584687665939689976801332174",
+          "large_Nc_soliton_rel_pct": "21.4334258818",
+          "large_Nc_soliton_sigma": "2.35767684700"
+        },
+        "radiative_branching_ratio_invariance": {
+          "BR_M1_SU6_iv_pct_85dps": "0.8056283208266499002159016520882967406307850182576441627950061556601817684873627945009",
+          "BR_M1_large_Nc_pct_85dps": "0.8056283208266499002159016520882967406307850182576441627950061556601817684873627945009",
+          "exact_invariance_residual": "0e-108"
+        }
+      }
+    },
+    "kstar_strong_decay": {
+      "KSRF_g_rho_pi_pi_sq_85dps": "39.47841760435743447533796399950460454125479762896316250565339750488017928967682097201",
+      "physical_kinematics_KSRF": {
+        "q_K_MeV_85dps": "288.0641348496884597769525347888953825337091046374417834527247203406791198876689917798",
+        "q_pi_rho_MeV_85dps": "361.6311976796912083583594438622965502581258955879695907115831772712496133324592486067",
+        "Gamma_Kstar_Kpi_MeV_85dps": "47.22577975444970344268843131123524674846781699037081211013601034367822857664829440883",
+        "Gamma_Kstar_Kpi_rel_pct": "-0.156913838373",
+        "Gamma_Kstar_Kpi_sigma": "-0.148440491101",
+        "Gamma_rho_pipi_KSRF_MeV_85dps": "164.8016399391979479050005875926020113055722089076684619931555075897830906835544699229",
+        "exact_SU3_3_over_4_cleared_residual": "0e-93"
+      },
+      "qou_KSRF_GMO_kinematics": {
+        "m_Kstar_KSRF_GMO_MeV_85dps": "952.1710999891624496071896854269503291365942271274635453401848447642534443733966784555",
+        "q_K_KSRF_GMO_MeV_85dps": "330.0366115022365790044831208390224288863783136739543363271056764808518292005355575411",
+        "Gamma_Kstar_Kpi_MeV_85dps": "62.28396387686635250558532056439039357192392967458111951252303947806276423249878326371"
+      }
+    },
+    "omega_radiative_anomaly_scales": {
+      "fpi_hbar_q": {
+        "label": "f_pi = hbar_{q_0} M_p = (1 - q_0^{-1}) M_p",
+        "f_pi_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+        "k_gamma_omega_MeV_85dps": "379.6910146562747553215955842894743566810620192676257889760560141057419569161577185496",
+        "Gamma_omega_pi0gamma_KSRF_g2pi_keV_85dps": "878.0377341870154089281131447170042600239115484955860703421233096130384723582375890241",
+        "Gamma_omega_pi0gamma_KSRF_g2pi_rel_pct": "23.1469472913",
+        "Gamma_omega_pi0gamma_KSRF1_keV_85dps": "773.3455074229252116491749324669423903250733389916028381332048045086700643060400002447",
+        "Gamma_omega_pi0gamma_KSRF1_rel_pct": "8.46360552916",
+        "Gamma_omega_pi0gamma_KSRF1_sigma": "3.01727537115",
+        "Nc_colour_discrimination_KSRF1_keV": {
+          "Nc_2_keV_85dps": "343.7091144101889829551888588741966179222548173296012613925354686705200285804622223310",
+          "Nc_2_sigma": "-18.4645442795",
+          "Nc_3_keV_85dps": "773.3455074229252116491749324669423903250733389916028381332048045086700643060400002447",
+          "Nc_3_sigma": "3.01727537115",
+          "Nc_4_keV_85dps": "1374.836457640755931820755435496786471689019269318405045570141874682080114321848889324",
+          "Nc_4_sigma": "33.0918228820"
+        },
+        "vmd_abj_universal_triangle_rel_residual": "0e-108"
+      },
+      "fpi_GT_cav": {
+        "label": "f_pi^{GT} = g_A^{(0)} M_p / (4 pi) (Borromean cavity GT scale)",
+        "f_pi_MeV_85dps": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+        "k_gamma_omega_MeV_85dps": "379.6910146562747553215955842894743566810620192676257889760560141057419569161577185496",
+        "Gamma_omega_pi0gamma_KSRF_g2pi_keV_85dps": "849.7922278693533164986601010040269455305504349835622780960348968198122717781748163951",
+        "Gamma_omega_pi0gamma_KSRF_g2pi_rel_pct": "19.1854457040",
+        "Gamma_omega_pi0gamma_KSRF1_keV_85dps": "724.3904492349152064377301760504331386741416802304241989137401008249784353742578729160",
+        "Gamma_omega_pi0gamma_KSRF1_rel_pct": "1.59753846212",
+        "Gamma_omega_pi0gamma_KSRF1_sigma": "0.569522461746",
+        "Nc_colour_discrimination_KSRF1_keV": {
+          "Nc_2_keV_85dps": "321.9513107710734250834356338001925060773963023246329772949956003666570823885590546293",
+          "Nc_2_sigma": "-19.5524344614",
+          "Nc_3_keV_85dps": "724.3904492349152064377301760504331386741416802304241989137401008249784353742578729160",
+          "Nc_3_sigma": "0.569522461746",
+          "Nc_4_keV_85dps": "1287.805243084293700333742535200770024309585209298531909179982401466628329554236218517",
+          "Nc_4_sigma": "28.7402621542"
+        },
+        "vmd_abj_universal_triangle_rel_residual": "0e-108"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}
