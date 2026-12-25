@@ -198,7 +198,8 @@ def main() -> None:
     Sigma_mnu_NO_eV = m_conv_qou * Omega_nu_NO_qou
     Sigma_mnu_IO_eV = m_conv_qou * Omega_nu_IO_qou
 
-    f_pi_qou_MeV = arb(w_scp["witten_veneziano_and_eta_etap_nonet"]["f_pi_qou_hbar_q_Mp_MeV_85dps"])
+    u1a_sec = w_scp.get("u1a_topological_anomaly_and_eta_etap_nonet") or w_scp["witten_veneziano_and_eta_etap_nonet"]
+    f_pi_qou_MeV = arb(u1a_sec["f_pi_qou_hbar_q_Mp_MeV_85dps"])
     theta_tree_qou = arb(w_scp["strong_cp_deck_protection_and_nedm"]["nn_tree_theta_bar_abs"])
     theta_EG_3loop_qou = arb(w_scp["strong_cp_deck_protection_and_nedm"]["ellis_gaillard_3loop_4pi_theta_bar"])
     M_R_1110_GeV = arb(10) ** arb(
