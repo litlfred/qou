@@ -1,0 +1,317 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:15:18.426112+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "assertions": [
+    {
+      "name": "sympy_f6_lr_hypercharge_embedding",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_lr_hypercharge_embedding"
+    },
+    {
+      "name": "sympy_f6_det_gap_ng_cancel",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_det_gap_ng_cancel"
+    },
+    {
+      "name": "sympy_f6_triangle_shift_law",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_triangle_shift_law"
+    },
+    {
+      "name": "sympy_f6_custodial_nh1_decouples_tIR",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_custodial_nh1_decouples_tIR"
+    },
+    {
+      "name": "sympy_f7_bar_splitting_n1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_bar_splitting_n1"
+    },
+    {
+      "name": "sympy_f7_bar_splitting_n2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_bar_splitting_n2"
+    },
+    {
+      "name": "sympy_f7_bar_splitting_n3",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_bar_splitting_n3"
+    },
+    {
+      "name": "f6_single_stage_tF_below_nh1_threshold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_custodial_nh1_lower_bound"
+    },
+    {
+      "name": "f6_kashaev_and_Tew_above_nh1_threshold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f6_custodial_nh1_lower_bound"
+    },
+    {
+      "name": "f6_nh1_tIR_decoupling_identity_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f6_custodial_nh1_decouples_tIR"
+    },
+    {
+      "name": "f6_sin2_cleared_exact_formula_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f6_sin2_cleared_exact_formula"
+    },
+    {
+      "name": "f7_bloch_b3_doubling_window_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_termwise_doubling_window"
+    },
+    {
+      "name": "f7_fermi_slot_half_to_three_quarters_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_fermi_slot_half_to_three_quarters"
+    },
+    {
+      "name": "f7_effective_action_sextic_v_negative_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_effective_action_sextic_sign"
+    },
+    {
+      "name": "f7_formB_root_window_certified_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_formC_vs_formB_shift_cleared"
+    },
+    {
+      "name": "f7_formC_root_window_certified_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF6F7RunningBridge.f7_formC_vs_formB_shift_cleared"
+    },
+    {
+      "name": "f7_formB_cubic_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f7_formC_vs_formB_shift_cleared"
+    },
+    {
+      "name": "f7_formC_cubic_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f7_formC_vs_formB_shift_cleared"
+    },
+    {
+      "name": "f7_formC_vs_formB_shift_identity_85dps",
+      "computed": "1.09732167706672479000525872570e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f7_formC_vs_formB_shift_cleared"
+    },
+    {
+      "name": "f7_effective_action_sextic_identity_85dps",
+      "computed": "8.92958899439277329856080897114e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF6F7RunningBridge.f7_effective_action_sextic_identity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 139,
+  "computation": "electroweak-f6-f7-running-bridge",
+  "scriptFile": "electroweak_f6_f7_running_bridge_probe.py",
+  "scriptHash": "4e2e287bed71",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/electroweak_f6_f7_running_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/electroweak_f6_f7_running_bridge_probe.py"
+  },
+  "description": "85-dps certified flint.arb + SymPy witness narrowing open electroweak free factors F6 (custodial N_H = N_Phi = 1 two-stage LR running: t_IR decoupling, unique scale elimination, physical M_Z < M_R < M_U window u_U > 41.4954) and F7 (Form C Bloch B_3 defect: pure integer b=1,f=0 uniqueness, 100% bar-odd positivity, sextic v<0 iff Delta < 8*pi*h^2, and 15.15x Form B -> Form C collapse to -0.0241 ppb / -0.157 sigma) with zero fitted parameters.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ElectroweakF6F7RunningBridge",
+    "f6_two_stage_custodial_lr_85dps": {
+      "T_SM1_PDG": "-1217.02512132135593220338983051",
+      "u_U_min_nh1_for_tUV_pos": "41.4953931191500126486213002783",
+      "u_U_min_nh2_for_tUV_pos": "41.0097928713858424725822532403",
+      "u_U_single_stage_tF": "36.7805197309140946037802370447",
+      "cells": {
+        "custodial_minimal_bidoublet_1100": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 0,
+          "detGap": "630.0000000",
+          "exact_unification_alpha_U_inv": "46.3502830196721109399075500770",
+          "exact_unification_log10_MR_GeV": "10.686602376171954225",
+          "exact_unification_log10_MU_GeV": "16.724712549125976828",
+          "kashaev_uU_sin2_theta_W": "0.211363549666151242802776873127",
+          "kashaev_uU_t_IR_GQW": "4.4729880087628271648",
+          "kashaev_uU_t_UV_GQW": "0.35578680963910988124"
+        },
+        "custodial_minimal_doublet_1110": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 1,
+          "N_Delta": 0,
+          "detGap": "570.0000000",
+          "exact_unification_alpha_U_inv": "45.7263663040767015939921042477",
+          "exact_unification_log10_MR_GeV": "10.665453128630959399",
+          "exact_unification_log10_MU_GeV": "16.481496202404536338",
+          "kashaev_uU_sin2_theta_W": "0.211924557781079252337439370191",
+          "kashaev_uU_t_IR_GQW": "4.4355367656429208615",
+          "kashaev_uU_t_UV_GQW": "0.39323805275901618453"
+        },
+        "custodial_minimal_triplet_1101": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 1,
+          "detGap": "330.0000000",
+          "exact_unification_alpha_U_inv": "43.8740847208797417271993543180",
+          "exact_unification_log10_MR_GeV": "10.111544264462047310",
+          "exact_unification_log10_MU_GeV": "15.759436433041490221",
+          "kashaev_uU_sin2_theta_W": "0.215323867821334740940750073748",
+          "kashaev_uU_t_IR_GQW": "4.1495454545454545455",
+          "kashaev_uU_t_UV_GQW": "0.67922936385648250055"
+        },
+        "typeB_2H_triplet_2101": {
+          "N_H": 2,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 1,
+          "detGap": "360.0000000",
+          "exact_unification_alpha_U_inv": "43.2766243166440677966101694915",
+          "exact_unification_log10_MR_GeV": "10.519124688410018021",
+          "exact_unification_log10_MU_GeV": "15.526533333642649815",
+          "kashaev_uU_sin2_theta_W": "0.222530698655960590845886580787",
+          "kashaev_uU_t_IR_GQW": "3.8037500000000000000",
+          "kashaev_uU_t_UV_GQW": "1.0250248184019370460"
+        }
+      }
+    },
+    "f7_formC_bloch_b3_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "Delta_B3_q0": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+      "Delta_B3_q0_sq": "0.4738331365430504463411108032731234789321201533954861016460375177110366650040782906534",
+      "Delta_ratio_q0sq_over_q0": "1.71842491953351460173889629654",
+      "Delta_Fermi_over_Delta_B3": "0.570393770116621349565275925866",
+      "Delta_over_8pi_h0sq": "0.251022051046942019912428865680",
+      "c2_FormC": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "v_sextic_N8": "-0.0000218263370182706362517070505959",
+      "Form_B_alpha_inv": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "Form_B_err_codata2022_ppb": "-0.36522583759310081907",
+      "Form_B_err_codata2022_sigma": "-2.3832898847536809287",
+      "Form_C_alpha_inv": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "Form_C_err_codata2022_ppb": "-0.024112199239422568467",
+      "Form_C_err_codata2022_sigma": "-0.15734472929186529135",
+      "Form_C_vs_Form_B_collapse_factor": "15.1469318068660"
+    },
+    "comparison_boundary": {
+      "pdg2024_alpha_em_inv_MZ": "127.951",
+      "pdg2024_alpha_s_MZ": "0.1180",
+      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+      "pdg2024_sin2_theta_W_unc": "0.00004",
+      "pdg2024_M_Z_gev": "91.1876",
+      "codata2022_alpha_em_inv_0": "137.035999177",
+      "codata2022_alpha_em_inv_0_unc": "0.000000021",
+      "kashaev_alpha_U_inv_ref": "42.276",
+      "T_ew_alpha_U_inv_ref": "41.765"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative CODATA 2022 & PDG 2024 experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+      "authoritative_sources": [
+        "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): 1/alpha(0) = 137.035999177(21)",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1876 +- 0.0021 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009"
+      ],
+      "benchmarks": {
+        "pdg2024_alpha_em_inv_MZ": "127.951",
+        "pdg2024_alpha_s_MZ": "0.1180",
+        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+        "pdg2024_sin2_theta_W_unc": "0.00004",
+        "pdg2024_M_Z_gev": "91.1876",
+        "codata2022_alpha_em_inv_0": "137.035999177",
+        "codata2022_alpha_em_inv_0_unc": "0.000000021",
+        "kashaev_alpha_U_inv_ref": "42.276",
+        "T_ew_alpha_U_inv_ref": "41.765"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

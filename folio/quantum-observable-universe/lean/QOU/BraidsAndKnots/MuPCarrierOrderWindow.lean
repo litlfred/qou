@@ -66,7 +66,9 @@ open QOU.BraidKnot.MuPCarrier
 /-- The generic `ℏ` of `MuPCarrierBarParity` agrees with the production `hbarQ`
 on `ℝ`, so the parity results there apply verbatim to the definitions below. -/
 theorem hbarGen_eq_hbarQ (q : ℝ) (_hq : q ≠ 0) :
-    MuPCarrier.hbarQ q = QOU.BraidKnot.hbarQ q := rfl
+    MuPCarrier.hbarQ q = QOU.BraidKnot.hbarQ q := by
+  simp only [MuPCarrier.hbarQ, Ring.inverse_eq_inv']
+  rfl
 
 /-! ## 2. The corpus's own m_μ rungs are bar-mixed
 

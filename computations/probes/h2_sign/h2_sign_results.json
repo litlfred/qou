@@ -1,0 +1,8 @@
+{
+ "q": "2",
+ "e21_idempotent_central": true,
+ "u_squared_is_one": true,
+ "commutator_uu_T3_terms": 42,
+ "commutator_uu_swapword_terms": 42,
+ "block_sign_conserved_by_crossing": false
+}

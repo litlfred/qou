@@ -164,7 +164,10 @@ def main() -> int:
                      computed=1.0 if ok_absorb else 0.0, expected=1.0, tolerance=0.5,
                      source="μ=m^{−1/b₁} reproduces ANY target measure m incl 1/(8π) => flat-torus determinant "
                             "cannot discriminate 1/(π b₁); μ-tune is the forbidden fitting trap")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "flat-torus mu-invariance and zeta_{Delta_1}(0)=-b_1 geometry; no q0 dependence",
+    })
     print("\n  RESULT: μ-invariant b₁ (area-free) DONE (#3834); the 1/(π b₁) reciprocal+π is")
     print("          μ-sector (fitting trap) ⇒ flat-torus route PRUNED; wall = the RT μ-fixing.")
     return 0

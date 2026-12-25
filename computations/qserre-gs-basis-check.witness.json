@@ -1,9 +1,13 @@
 {
   "arithmetic": "exact (sympy rational functions of q); no float64",
   "bean": "qou-18s7",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "compute": "qserre_gs_basis_check",
+  "computedAt": "2026-12-22T22:10:02.076642+00:00",
   "conclusion": "qSerre_is_gs_basis is FALSE of the five-rule system",
-  "description": "Overlap-ambiguity (critical pair) check of the q-Serre rewriting system. Tests whether UGB.GrobnerShirshov.qSerre_is_gs_basis holds of the five explicit rules built in NormalForms.lean \u00a73.1, and of the seven-rule completion.",
+  "description": "Overlap-ambiguity (critical pair) check of the q-Serre rewriting system. Tests whether QOU.GrobnerShirshov.qSerre_is_gs_basis holds of the five explicit rules built in NormalForms.lean \u00a73.1, and of the seven-rule completion.",
+  "durationMs": 0,
+  "engine": "python",
   "five_rule_system": {
     "ambiguities": [
       {
@@ -60,6 +64,11 @@
     "is_gs_basis": false
   },
   "method": "A terminating system is confluent iff every overlap ambiguity resolves. Each ambiguous word is reduced both ways to a fixed point and the reducts compared; a FAIL is only reported as decisive when both reducts are genuinely irreducible.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness",
+  "scriptCommitSha": "705609d9ac234a326bc39c0c08ae321c23ff7f49",
+  "scriptFile": "qserre_gs_basis_check.py",
+  "scriptHash": "1344ef1f5766",
   "seven_rule_system": {
     "ambiguities": [
       {

@@ -98,21 +98,21 @@ theorem mulSimple_quadratic (h : R) (i : B) (v : W → R) :
 
 section Channels
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **The e₊ channel at every rank**: for `h = q − q⁻¹`, the vector
 `Mv + q⁻¹·v` is a `q`-eigenvector direction of the generator action — the
 symmetric channel. Derived from the quadratic by pure algebra. -/
-theorem channel_plus (q : F) (hq : q ≠ 0) (i : B) (v : W → F) :
-    mulSimple cs (q - q⁻¹) i
-        (mulSimple cs (q - q⁻¹) i v + q⁻¹ • v)
-      = q • (mulSimple cs (q - q⁻¹) i v + q⁻¹ • v) := by
+theorem channel_plus (q : Fˣ) (i : B) (v : W → F) :
+    mulSimple cs ((q : F) - (↑q⁻¹ : F)) i
+        (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v + (↑q⁻¹ : F) • v)
+      = (q : F) • (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v + (↑q⁻¹ : F) • v) := by
   rw [mulSimple_add, mulSimple_smul, mulSimple_quadratic]
   funext u
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hinv : (q : F) * (↑q⁻¹ : F) = 1 := q.mul_inv
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  have hexp : q * (mulSimple cs (q - q⁻¹) i v u + q⁻¹ * v u)
-      = q * mulSimple cs (q - q⁻¹) i v u + q * q⁻¹ * v u := by ring
+  have hexp : (q : F) * (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v u + (↑q⁻¹ : F) * v u)
+      = (q : F) * mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v u + (q : F) * (↑q⁻¹ : F) * v u := by ring
   rw [hexp, hinv, one_mul]
   ring
 
@@ -121,21 +121,21 @@ theorem channel_plus (q : F) (hq : q ≠ 0) (i : B) (v : W → F) :
 the antisymmetric channel. Together with `channel_plus` this constructs, at
 EVERY rank, exactly the channel pair the archimedean τ-functor must send to
 `(H^{1,0}, H^{0,1})` (forced shadow #3960; B1 dictionary #3955). -/
-theorem channel_minus (q : F) (hq : q ≠ 0) (i : B) (v : W → F) :
-    mulSimple cs (q - q⁻¹) i
-        (mulSimple cs (q - q⁻¹) i v - q • v)
-      = (-q⁻¹) • (mulSimple cs (q - q⁻¹) i v - q • v) := by
-  have hsub : mulSimple cs (q - q⁻¹) i v - q • v
-      = mulSimple cs (q - q⁻¹) i v + (-q) • v := by
+theorem channel_minus (q : Fˣ) (i : B) (v : W → F) :
+    mulSimple cs ((q : F) - (↑q⁻¹ : F)) i
+        (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v - (q : F) • v)
+      = (-(↑q⁻¹ : F)) • (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v - (q : F) • v) := by
+  have hsub : mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v - (q : F) • v
+      = mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v + (-(q : F)) • v := by
     funext u
     simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
   rw [hsub, mulSimple_add, mulSimple_smul, mulSimple_quadratic]
   funext u
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  have hexp : -q⁻¹ * (mulSimple cs (q - q⁻¹) i v u + -q * v u)
-      = -q⁻¹ * mulSimple cs (q - q⁻¹) i v u + q * q⁻¹ * v u := by ring
+  have hinv : (q : F) * (↑q⁻¹ : F) = 1 := q.mul_inv
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  have hexp : -(↑q⁻¹ : F) * (mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v u + -(q : F) * v u)
+      = -(↑q⁻¹ : F) * mulSimple cs ((q : F) - (↑q⁻¹ : F)) i v u + (q : F) * (↑q⁻¹ : F) * v u := by ring
   rw [hexp, hinv, one_mul]
   ring
 

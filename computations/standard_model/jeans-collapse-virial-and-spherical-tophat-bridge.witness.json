@@ -1,0 +1,259 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:03:31.890016+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge & SphericalCollapseVirialCubicAndCosmologyODE (exact SymPy ring check)"
+    },
+    {
+      "name": "spherical_tophat_exact_constants_and_virial_cubic_residuals",
+      "computed": "8.3163278e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-103",
+      "source": "Delta_vir = 32 Delta_ta = 18 pi^2, 1000 delta_c^3 = 27 Delta_vir, exact cubic 2 eta^3 - (1+2 zeta) eta + zeta = 0, and Jeans cubic law"
+    },
+    {
+      "name": "exact_lcdm_spherical_collapse_virial_hierarchy_and_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact flat-LCDM spherical collapse ODE + virial cubic: (sqrt(3)-1)/2 < eta < 1/2, 0 < 8 Delta_ta_c < Delta_c < 18 pi^2 < Delta_m, strict Omega_m monotonicity, 8-panel 40-vs-48 GL convergence < 1e-105"
+    },
+    {
+      "name": "jeans_mass_collapse_exceeds_10_to_11_across_recombination",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Pre-/post-recombination Jeans-mass drop (c_s^pre / c_s^post)^3 = 1.3032997e+13 > 10^11 at recombination z_*"
+    },
+    {
+      "name": "upstream_q0_proton_anchor_exact_85dps",
+      "computed": "1.2455842e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Exact 85-dps match with heavy-quark-unification-rg q0_proton_85dps"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_observables",
+      "computed": "2.2883895e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent flint.arb (115 dps, with IVT ball enclosures on turnaround integral & virial cubic) vs mpmath (110 dps) across 49 observables (max_rad=6.29243e-106)"
+    },
+    {
+      "name": "f29_wave18_substrate_tophat_virial_bridge_cross_certified",
+      "computed": "2.47180802961e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of Delta_ta, Delta_vir, delta_c, delta_ta_lin against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 144,
+  "computation": "jeans-collapse-virial-and-spherical-tophat-bridge",
+  "scriptFile": "jeans_collapse_virial_and_spherical_tophat_probe.py",
+  "scriptHash": "422220a8cd76",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py"
+  },
+  "description": "Wave-37 + F27 Drain 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE & QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge: exact virial half-radius contraction, EdS spherical top-hat constants (Delta_ta = 9 pi^2/16, Delta_vir = 18 pi^2, delta_c = (3/5)(3 pi/2)^(2/3)), exact flat-LCDM spherical-collapse ODE + virial cubic 2 eta^3 - (1 + 2 zeta) eta + zeta = 0 (zero empirical polynomial fits), >10^13x Jeans-mass collapse across recombination, and explicitly flagged F27 external cosmic epoch boundary inputs.",
+  "auditOnly": "docs/audits/2026-12-25-wave37-jeans-collapse-virial-and-spherical-tophat.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE",
+    "companion_lean_module": "QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+    "f29_wave18_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+      "max_rel_diff_vs_wave18_substrate": "2.47180802961e-85"
+    },
+    "f27_strangler_status": {
+      "empirical_fits_eliminated": [
+        "Quadratic virial-overdensity polynomial fit replaced by exact flat-LCDM spherical-collapse ODE turnaround integral + exact turnaround-to-virial cubic 2 eta^3 - (1 + 2 zeta) eta + zeta = 0"
+      ],
+      "cosmic_epoch_boundary_inputs_status": "EXPLICIT_EXTERNAL_F27_INPUT (not derived from QOU)"
+    },
+    "cosmic_epoch_boundary_inputs_F27_external": {
+      "note": "BRUTALLY HONEST F27 EXTERNAL BOUNDARY INPUTS: present-epoch cosmic background parameters are NOT derived from QOU and are explicitly flagged here rather than fake-derived.",
+      "T_CMB_K": "2.725480000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "H_0_Planck_km_s_Mpc": "67.36000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Omega_b_h2_Planck2018": "0.02237000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Omega_m_h2_Planck2018": "0.1423700000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 49,
+      "max_flint_vs_mpmath_rel_diff": "2.2883895e-108",
+      "max_flint_rel_radius": "6.292432e-106",
+      "gl_8panel_40_vs_48_virial_rel_diff": "6.1571979e-111",
+      "max_virial_cubic_residual": "8.3163278e-112"
+    },
+    "sympy_stage_t2_defects": {
+      "virial_equilibrium_2K_plus_U": 0,
+      "virial_half_radius_contraction": 0,
+      "virial_density_octet_boost": 0,
+      "spherical_tophat_18pi2": 0,
+      "tophat_pi_free_1000dc3_eq_27Dvir": 0,
+      "jeans_length_proportionality": 0,
+      "jeans_cubic_mass_collapse": 0,
+      "virial_cubic_energy_virial_derivation": 0,
+      "virial_cubic_dual_xi_link": 0,
+      "virial_cubic_half_evaluation": 0,
+      "virial_cubic_critical_floor": 0,
+      "virial_cubic_eds_xi0_18pi2_limit": 0
+    },
+    "qou_zero_fit_anchors_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "z_star_from_19085": "1090.704928789187534770652500392153057991612112136071293136103152058825876242225971801",
+      "Yp_from_19085": "0.2466410000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "R_b_at_zstar_from_19085": "0.6214625180294246131073494097887089647007875587436711618463213521035336333180894332533",
+      "T0_CMB_from_19056_K": "2.725480000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "T_star_K": "2975.419949316354842266717976768805316494978979384619588016586418873288749180662041624",
+      "mu_neutral_H_He_gas": "1.226964884571744777807395346797023505886517404343517039628205100677069897428803062014"
+    },
+    "pillar1_spherical_tophat_exact_85dps": {
+      "Delta_ta_9pi2_over_16": "5.551652475612764223094401187430335013613955916572944727357509024123775212610802949188",
+      "Delta_vir_18pi2": "177.6528792196084551390208379977707204356465893303342312754402887719608068035456943740",
+      "delta_c_linear_collapse": "1.686470199841145450157679146655379605036548423191285671119557690538565880983865087169",
+      "delta_ta_linear_turnaround": "1.062409652400136266970838139201518838356809431812769586331613094161896343372066206069",
+      "pi_free_1000dc3_27Dvir_rel_res": "0.0"
+    },
+    "pillar2_exact_lcdm_spherical_collapse_virial_85dps": {
+      "Canonical_Om_0p300_z0": {
+        "Omega_m": "0.3000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "xi_rhoLambda_over_rhoTa": "0.06038813314696549689545064685417527531733805359815024791471788436554995463399226155938",
+        "zeta_rhoTa_over_2rhoLambda": "8.279772431168871050741267774783423100273609302549843802979447312185006935739911010497",
+        "eta_Rvir_over_Rta": "0.4844774782625611599028306999134830198163237738719113491918072695001887740175210785221",
+        "Delta_ta_vs_rho_crit_coll": "11.59168140363641947103777488469679234038305302356978132417122623705900971003587541470",
+        "Delta_c_vs_rho_crit": "101.9355468736787456945537665322564448142858430748125221723344074619682266924766332720",
+        "Delta_m_vs_rho_mean": "339.7851562455958189818458884408548160476194769160417405744480248732274223082554442399"
+      },
+      "Planck2018_Om_0p3138_z0": {
+        "Omega_m": "0.3137721026737605858689580853188596318007684452242991181498637448445901343368633668282",
+        "xi_rhoLambda_over_rhoTa": "0.05794398337279834697392231158886723887944496281170654434238376418812962175360468773832",
+        "zeta_rhoTa_over_2rhoLambda": "8.629023599967476621915349697673986662305401304274985368476732509858039118991375533737",
+        "eta_Rvir_over_Rta": "0.4851210326633575071229650480783304475421622652926683860251176401286743050414268738293",
+        "Delta_ta_vs_rho_crit_coll": "11.84295344196835670885991660323050737644374130638216996132331839278716757850814210135",
+        "Delta_c_vs_rho_crit": "103.7312734907382157713010279893264745718107507655413163210750463495790835396733337227",
+        "Delta_m_vs_rho_mean": "330.5943154499975147846750276375072488567163851069353769889932953748480062153362213697"
+      },
+      "Canonical_Om_0p315_z0": {
+        "Omega_m": "0.3150000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "xi_rhoLambda_over_rhoTa": "0.05773188461336586547849389257277317147046431846920841540971864307471309109254858059809",
+        "zeta_rhoTa_over_2rhoLambda": "8.660725409338913374613828750182809209388397943701084365223890722244847037633148536595",
+        "eta_Rvir_over_Rta": "0.4851768235038307358969605843167139872554564452337680436006826342368308760267521649826",
+        "Delta_ta_vs_rho_crit_coll": "11.86519381079431132322094538775044861686210518287048558035673028947544044155741349513",
+        "Delta_c_vs_rho_crit": "103.8902272256290646541274977595361205777027637205431575967549868312151719041737546467",
+        "Delta_m_vs_rho_mean": "329.8102451607271893781825325699559383419135356207719288785872597816354663624563639579"
+      },
+      "Planck2018_z_1": {
+        "Omega_m": "0.7853125753106044446694971456643128250198148423028694164245557429339933114116557551961",
+        "xi_rhoLambda_over_rhoTa": "0.01115421810467645213683100190152958715425708279942539570200507885070187736608161504168",
+        "zeta_rhoTa_over_2rhoLambda": "44.82609137707043124734285348055349663373071091047322767943632710723204859483660165803",
+        "eta_Rvir_over_Rta": "0.4971960702441547630210926103242961832652044430609961484023161971601230911130243659401",
+        "Delta_ta_vs_rho_crit_coll": "19.24719623326954341850495886246968940605636251129590952916429780074478790016637952450",
+        "Delta_c_vs_rho_crit": "156.5973512583997862462829666193548469975515779271388136740228875790001204618379628785",
+        "Delta_m_vs_rho_mean": "199.4076705017271339214909972929957087230667516491100101266524245916213076394704368144"
+      },
+      "Planck2018_z_2": {
+        "Omega_m": "0.9250685409226551742500600959201348612899913176171512350650135241329543924428576648683",
+        "xi_rhoLambda_over_rhoTa": "0.003535879733880243192766064742416495598635676051566552525360061013577925952198909683534",
+        "zeta_rhoTa_over_2rhoLambda": "141.4075244723621908260482315891290379693502193410181408710726050552034232206075415952",
+        "eta_Rvir_over_Rta": "0.4991144728208853636583052105704662019276918545064636034056558286766416029736167048682",
+        "Delta_ta_vs_rho_crit_coll": "21.19174426645888895015485104475023373214182348923690148048201807207404009391962301095",
+        "Delta_c_vs_rho_crit": "170.4379157149337273529000828052986729148689401324704079343677296161467568988551463754",
+        "Delta_m_vs_rho_mean": "184.2435540451310330918175477224379265751378483990031794058033887860929801224992126729"
+      },
+      "Planck2018_z_10": {
+        "Omega_m": "0.9983595501329834340411740728587127850780927849079989642063534567077309549142539710018",
+        "xi_rhoLambda_over_rhoTa": "0.00007394551471136721306709702438982806730627513775391483224789748404113625859764058726872",
+        "zeta_rhoTa_over_2rhoLambda": "6761.735339211019295209108480945417812078681469615510336188506924700477331152767584139",
+        "eta_Rvir_over_Rta": "0.4999815129378803126925177571796812408959688915863158759246393875033677786790244429867",
+        "Delta_ta_vs_rho_crit_coll": "22.18457567601986223396280396478480005198666604802303464659049532828378132244295695404",
+        "Delta_c_vs_rho_crit": "177.4962929901769926784668187049676637070943053661230162560033006745970259857135913523",
+        "Delta_m_vs_rho_mean": "177.7879452012395145561355257168453027661485367866766683523291846409260445856031429808"
+      },
+      "EdS_Om_1_exact_limit": {
+        "Omega_m": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "xi_rhoLambda_over_rhoTa": "0.0",
+        "eta_Rvir_over_Rta": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Delta_ta_vs_rho_crit_coll": "22.20660990245105689237760474972134005445582366629177890943003609649510085044321179675",
+        "Delta_c_vs_rho_crit": "177.6528792196084551390208379977707204356465893303342312754402887719608068035456943740",
+        "Delta_m_vs_rho_mean": "177.6528792196084551390208379977707204356465893303342312754402887719608068035456943740"
+      }
+    },
+    "pillar3_jeans_collapse_at_recombination_85dps": {
+      "rho_m_at_zstar_kg_m3": "0.000000000000000003479436212514436406287895285550142905109193393348269039861157488466474101518260153886",
+      "rho_b_at_zstar_kg_m3": "0.0000000000000000005467091948721496270889949956996326247614852581948498870667562900680973916623128442961",
+      "cs_pre_recomb_m_s": "135927277.5476035703959902154187276080241482494416247179854259393624658907355874612202",
+      "cs_pre_over_c": "0.4534045934791447301719318616705414517937881193849937278456349270883455338145546717531",
+      "cs_post_recomb_m_s": "5775.973498024949887164770530318715173350869132143727786403147898353947723823787980123",
+      "cs_post_over_c": "0.00001926657373757197683460325919979853253463390707495292555492889650464104645295575774666",
+      "cs_pre_over_cs_post": "23533.22389621123900716977692335681549959588653930914258715377240490677369969386385348",
+      "jeans_mass_collapse_factor_cubic": "13032996546544.61478318849896080159921938116667723604987671989404161486229343797798132",
+      "lam_J_pre_comoving_Mpc": "559.3439942970982981800450798377452314700446761487981935198072797760093628752583785146",
+      "lam_J_post_physical_pc": "21.77169700415188695635935415028164177353056402387992999644799592730874653290712430532",
+      "M_J_tot_pre_diam_Msun": "3620548351858902701.399113806269175914365104536492640635487200279817187390728675477662",
+      "M_J_tot_post_diam_Msun": "277798.6120788778938813746075184818040385665627698478438287851743160538204055745824383",
+      "M_J_baryon_in_DM_pre_diam_Msun": "568881552511650301.5403397896062475606121190453139030063626372849582811121064864117110",
+      "M_J_baryon_in_DM_post_diam_Msun": "43649.32887690172428268841729429260347223947467276460115508832162288490526426005063669",
+      "M_J_baryon_only_post_diam_Msun": "700819.7334960599377173096152140866104472749683194869598578819590796517905472992709674",
+      "M_J_baryon_only_post_sphere_Msun": "5606557.867968479501738476921712692883578199746555895678863055672637214324378394167739"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published Press-Schechter (1974), Peebles (1980), Lahav et al. (1991) / Eke et al. (1996) exact LCDM spherical collapse, and Pop-III/globular-cluster benchmarks recorded strictly for zero-fit comparison; NEVER asserted.",
+      "EdS_tophat_benchmarks": "Delta_ta = 5.552, Delta_vir = 177.65 (~178), delta_c = 1.68647",
+      "Exact_LCDM_spherical_collapse_z0": "Delta_m ~ 330-340 (for Omega_m = 0.30-0.315), Delta_c ~ 102-104, eta ~ 0.484-0.485 (1998 polynomial fit deviates by ~0.7-1.0%)",
+      "PopIII_and_globular_cluster_mass_scale_Msun": "~10^4 - 10^6 M_sun (post-recombination Jeans mass floor)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

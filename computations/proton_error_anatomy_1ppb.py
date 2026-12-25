@@ -114,15 +114,15 @@ def main():
     h_series_residual = F_f - F_partial
 
     # PSLQ test (at 20 dps for convergence)
-    mp.dps = 20
-    q20 = q_muon_at(20)
-    h20 = q20 - 1 / q20
-    eps20 = mpf(str(float(dP_over_P)))
-    Li2_20 = polylog(2, q20 ** (-2))
-    Vol20 = 2 * im(polylog(2, mp.expj(pi / 3)))
-    pslq_basis = [eps20, h20 ** 4, h20 ** 6, Vol20 * h20 ** 4, Li2_20 * h20 ** 2]
-    pslq_result = pslq(pslq_basis)
-    mp.dps = 50
+    with mp.workdps(20):
+        q20 = q_muon_at(20)
+        h20 = q20 - 1 / q20
+        eps20 = mpf(str(float(dP_over_P)))
+        Li2_20 = polylog(2, q20 ** (-2))
+        Vol20 = 2 * im(polylog(2, mp.expj(pi / 3)))
+        pslq_basis = [eps20, h20 ** 4, h20 ** 6, Vol20 * h20 ** 4, Li2_20 * h20 ** 2]
+        # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
+        pslq_result = pslq(pslq_basis)
 
     wb = WitnessBuilder("proton-error-anatomy-1ppb", engine="mpmath")
     wb.set_description(
@@ -197,8 +197,8 @@ def main():
 
     wb.add_assertion(
         "gap_is_sub_ppm",
-        computed=abs(float(gap_ppm)),
-        expected=0.24,
+        computed=mp.nstr(mp.fabs(gap_ppm), 50),
+        expected="0.24",
         tolerance=0.05,
         unit="ppm",
         source="m_p substrate identity gap",

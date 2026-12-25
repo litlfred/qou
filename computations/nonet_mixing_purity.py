@@ -227,7 +227,10 @@ def main() -> None:
                 "statement can distinguish them, so the mixing is genuinely "
                 "extra data -- the content-bearing target."))
 
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact algebraic singlet-octet mixing purity of pseudoscalar/vector nonets; no q0 dependence",
+    })
 
     print("pseudoscalar nonet (eta/eta'):")
     print(f"  eta' ss-bar probability      = {ps['heavy_ssbar_probability']}")

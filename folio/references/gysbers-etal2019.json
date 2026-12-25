@@ -1,0 +1,65 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gysbers-etal2019",
+  "type": "article-journal",
+  "title": "Discrepancy between experimental and theoretical β-decay rates resolved from first principles",
+  "author": [
+    {
+      "family": "Gysbers",
+      "given": "P."
+    },
+    {
+      "family": "Hagen",
+      "given": "G."
+    },
+    {
+      "family": "Holt",
+      "given": "J. D."
+    },
+    {
+      "family": "Jansen",
+      "given": "G. R."
+    },
+    {
+      "family": "Morris",
+      "given": "T. D."
+    },
+    {
+      "family": "Navratil",
+      "given": "P."
+    },
+    {
+      "family": "Papenbrock",
+      "given": "T."
+    },
+    {
+      "family": "Quaglioni",
+      "given": "S."
+    },
+    {
+      "family": "Schwenk",
+      "given": "A."
+    },
+    {
+      "family": "Stroberg",
+      "given": "S. R."
+    },
+    {
+      "family": "Wendt",
+      "given": "K. A."
+    }
+  ],
+  "container-title": "Nature Physics",
+  "volume": "15",
+  "page": "428-431",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1038/s41567-019-0450-7",
+  "URL": "https://doi.org/10.1038/s41567-019-0450-7",
+  "note": "arXiv:1903.00047 [nucl-th]. Read in the arXiv v1 text (2026-12-22). Light ingest: citation only, no full text in the public repository."
+}

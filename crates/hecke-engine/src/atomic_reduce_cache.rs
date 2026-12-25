@@ -6,7 +6,7 @@
 //! sweep (12% slower at ⁶Li) because shipping the cached state
 //! Python → Rust through decimal-string FFI exceeded the saving
 //! from skipping the prefix's reduce work.  See
-//! [`docs/audits/2026-05-22-prefix-cache-negative-bench.md`].
+//! `docs/audits/2026-05-22-prefix-cache-negative-bench.md`.
 //!
 //! This in-process cache fixes that: when a Python caller invokes
 //! [`crate::tr_m_atomic_mpfr::tr_m_atomic_mpfr_cached`], the
@@ -83,7 +83,7 @@ pub fn find_longest_cached_prefix(
 }
 
 /// Insert or update the cache entry for `signed_word` with the
-/// reduced `state`.  Cache entries are bounded by [`MAX_ENTRIES`];
+/// reduced `state`.  Cache entries are bounded by `MAX_ENTRIES`;
 /// when the cap is hit, the cache is fully cleared (simple, fast,
 /// adequate for the mass-table-sweep workload).
 pub fn save_prefix_state(signed_word: &[(i8, i32)], state: &LaurentHeckeElement) {

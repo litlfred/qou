@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:38:19.369296+00:00",
-  "commitSha": "2f7d6356623cb46bdcc499c5a348e95f9d16dea5",
+  "computedAt": "2026-12-20T16:19:24.252751+00:00",
+  "commitSha": "aa7ad268386443e1cb78664e034a98b10c8fa65d",
   "assertions": [
     {
       "name": "validate_object_at_q0",
@@ -25,8 +25,8 @@
   "durationMs": 11,
   "computation": "qbeta-ck-sseries-operator-match",
   "scriptFile": "qbeta_ck_sseries_operator_match_probe.py",
-  "scriptHash": "278923a5616c",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "796ee1f41c0e",
+  "scriptCommitSha": "edc888efbf7063ed899704629730107227a2af4c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,7 +35,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -60,5 +60,8 @@
     "extracted_quadratic_is_a_named_c2_variant": false,
     "why_c2_gate_is_red": "NOT a defect and NOT a number to be fixed. The scalar u-reversion is singular (u is quadratic in q-1), so R(q) is not analytic in u and the c_k are not scalar-q Taylor coefficients. See docs/audits/2026-06-16-hoefsmit-stage-b-attempt-verdict.md blocker 2. Making this gate green would delete a recorded refutation.",
     "extracted_quadratic_input_sensitivity": "The 2026-06-16 witness carried -8.006410058709255, matching the registry's c_2^even = -1049/144 - 5*sqrt(3)/12 to 15 digits. The coincidence did NOT survive: a byte-identical producer now yields -7.45876032789888, because free-neutron-decay.witness.json was regenerated in 52c68267f2 (Delta(net) -0.18829060147138277 -> -0.1882906200111204). A 9.8e-8 relative input change moved the output 6.8% -- ~7e5 amplification, which is the audit's blocker-3 sigma(c_k) = sigma_R/u^k measured rather than argued. Do not identify the extracted quadratic with c_2, c_2-tilde or c_2^even."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

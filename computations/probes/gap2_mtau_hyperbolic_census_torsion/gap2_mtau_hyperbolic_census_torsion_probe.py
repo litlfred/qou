@@ -393,22 +393,15 @@ def reduce_2bridge_braid_riley(n_strands: int, word: list[int]) -> tuple[list[in
 # ---------------------------------------------------------------------------
 
 def polish_poly_roots(coeffs: list[int]) -> list[mp.mpc]:
-    """Solve P(x) = 0 from integer coefficients and polish every root to 80 dps via Newton."""
+    """Every root of the integer polynomial P, from exact isolating regions
+    (milestone qou-sdx0: exact_algebraic.all_roots_mp, with multiplicity),
+    with the 80-dps residual still checked."""
+    from exact_algebraic import all_roots_mp
     mp_coeffs = [mp.mpf(c) for c in coeffs]
-    deg = len(coeffs) - 1
-    deriv_coeffs = [mp.mpf(coeffs[i] * (deg - i)) for i in range(deg)]
-    raw_roots = mp.polyroots(mp_coeffs, maxsteps=300, extraprec=40)
-    polished: list[mp.mpc] = []
-    for rt in raw_roots:
-        z = mp.mpc(rt)
-        for _ in range(12):
-            fz = mp.polyval(mp_coeffs, z)
-            dfz = mp.polyval(deriv_coeffs, z)
-            if abs(dfz) > mp.mpf("1e-70"):
-                z = z - fz / dfz
+    polished = [mp.mpc(z) for z in all_roots_mp(coeffs, multiplicity=True)]
+    for z in polished:
         res = abs(mp.polyval(mp_coeffs, z))
-        assert res < mp.mpf("1e-72"), f"Newton residual too large: {res}"
-        polished.append(z)
+        assert res < mp.mpf("1e-72"), f"residual too large: {res}"
     return polished
 
 

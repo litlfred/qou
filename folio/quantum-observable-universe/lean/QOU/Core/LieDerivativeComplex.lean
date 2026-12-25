@@ -97,7 +97,6 @@ lemma update_comp_swap {α : Type*} {n : ℕ} (v : Fin n → α) {a b : Fin n} (
 /-- `θ_x ω` vanishes on a tuple with two equal entries. -/
 lemma theta_eq_zero_of_eq {n : ℕ} (x : L) (ω : L [⋀^Fin n]→ₗ[R] M) {v : Fin n → L}
     {a b : Fin n} (hv : v a = v b) (hab : a ≠ b) : theta x ω v = 0 := by
-  classical
   unfold theta
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
     ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]
@@ -156,6 +155,18 @@ lemma bracketPart_smul {n : ℕ} (c : R) (ω : L [⋀^Fin n]→ₗ[R] M) (v : Fi
 lemma bracketPart_zero {n : ℕ} (v : Fin (n + 1) → L) :
     bracketPart (0 : L [⋀^Fin n]→ₗ[R] M) v = 0 := by
   cases n <;> simp [bracketPart, bracketSum]
+
+/-- The bracket part vanishes on pairwise commuting arguments. -/
+lemma bracketPart_eq_zero {n : ℕ} (η : L [⋀^Fin n]→ₗ[R] M) (v : Fin (n + 1) → L)
+    (h : ∀ i j, ⁅v i, v j⁆ = 0) : bracketPart η v = 0 := by
+  cases n with
+  | zero => rfl
+  | succ m =>
+    show bracketSum η v = 0
+    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
+    split_ifs
+    · rw [h, η.map_coord_zero 0 (by simp), smul_zero]
+    · rfl
 
 
 lemma theta_update_smul {n : ℕ} (x : L) (ω : L [⋀^Fin n]→ₗ[R] M) (v : Fin n → L) (k : Fin n)

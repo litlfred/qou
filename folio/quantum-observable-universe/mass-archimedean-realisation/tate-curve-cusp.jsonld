@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tate-curve-cusp",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tate-curve-cusp",
+  "kind": "proposition",
+  "title": "The Tate curve over $\\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weierstrass-gauss-manin-connection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tate-curve-cusp"
+  ],
+  "leanRef": "qou:QOU.GaussManin.TateCurveCusp.cusp_invariant_differential",
+  "text": "tate-curve-cusp.md",
+  "provenance": "authored"
+}

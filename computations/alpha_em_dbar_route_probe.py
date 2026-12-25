@@ -133,7 +133,10 @@ def main() -> int:
                   "it is the archimedean dilog regulator (Part B, open). The α_EM 1/(8π) "
                   "magnitude reduces to that single named conjecture.")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Dolbeault/heat-kernel 1/pi loop-weight analysis on genus-4 surface; no q0 dependence",
+    })
     print(f"\nwitness → {out.name}")
     return 0 if ok else 1
 

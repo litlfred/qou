@@ -58,7 +58,7 @@ Both statements have the same single hypothesis. See
 
 Generic `CommRing R` acting on a generic `Ring A`, through the `MarkovTrace` structure of
 `QOU.MathlibExt.OcneanuTrace` (T1–T3). The Hecke quadratic is a hypothesis where a run
-`g m ^ e` is collapsed. The one convention-D evaluation is over a generic `Field`.
+`g m ^ e` is collapsed. The one convention-D evaluation is over a commutative ring, for a unit `q`.
 
 -- Ref: [leitner2026] computations/mass_at_3A_proper.py (atom_braid_word_3A)
 -- Ref: [leitner2026] docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md
@@ -239,11 +239,12 @@ theorem content_reorder_defect (h : R) (hq : ∀ m, T.g m * T.g m = h • T.g m 
 /-! ## The production pn letter at convention D -/
 
 /-- The deuteron bond letter of `atom_braid_word_3A` is `σ − (h/2)·1` (`c = 1`, `d = −h/2`). Its
-letter trace `z − h/2` at convention D is `(q⁴ + 1) / (2 q (q² + 1))`. -/
-theorem pnLetterTrace_convD {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h2' : (2 : K) ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) / 2 = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  field_simp
-  ring
+letter trace `z − h/2` at convention D is `(q⁴ + 1) / (2 q (q² + 1))`; here `q` is a unit,
+`(q² + 1)·z = q³` and `c = 1/2`. -/
+theorem pnLetterTrace_convD {R : Type*} [CommRing R] (q : Rˣ) (z c : R)
+    (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) (hc : 2 * c = 1) :
+    2 * q * ((q : R) ^ 2 + 1) * (z - ((q : R) - ↑q⁻¹) * c) = q ^ 4 + 1 := by
+  linear_combination 2 * (q : R) * hz - (q : R) * ((q : R) ^ 2 + 1) * (q - ↑q⁻¹) * hc
+    + ((q : R) ^ 2 + 1) * q.mul_inv
 
 end QOU.MathlibExt.MonotoneWordFactorizes

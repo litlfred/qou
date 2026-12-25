@@ -1,0 +1,434 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:55:48.019843+00:00",
+  "commitSha": "618d36fe1386499d7793dd48ded1453de7a2807b",
+  "assertions": [
+    {
+      "name": "sympy_all_three_pillars_zero_symbolic_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy polynomial & group-action certification across Pillars 1-3"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_agreement_lt_1e_100",
+      "computed": "1.03434327168e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 400-bit FLINT arb/acb vs 115-dps mpmath cross-check"
+    },
+    {
+      "name": "p1_koide_s3_equipartition_ratio_eq_1_qou",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "N5 S3 singlet-doublet equipartition theorem at QOU m_mu/m_e"
+    },
+    {
+      "name": "p1_koide_Q_eq_two_thirds_qou",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "N5 cleared Koide quadratic root law"
+    },
+    {
+      "name": "p1_koide_brannen_phase_reconstruction_lt_1e_105",
+      "computed": "0e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Brannen-Koide (a, theta_K) exact reconstruction of (s_e, s_mu, s_tau)"
+    },
+    {
+      "name": "p1_two_rule_obstruction_m_tau_over_m_mu_gt_13p69",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem koide_two_rule_sharp_obstruction (1369 m_mu < 100 m_tau)"
+    },
+    {
+      "name": "p1_m_tau_qou_koide_within_1sigma_pdg2024",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Post-hoc comparison against PDG 2024 inside comparison_boundary_experimental"
+    },
+    {
+      "name": "p1_m_tau_qou_koide_within_1sigma_belle2_2023",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Post-hoc comparison against Belle II 2023 inside comparison_boundary_experimental"
+    },
+    {
+      "name": "p2_borromean_core_pos_across_entire_patch_5_6_to_6_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem borromean_delta_np_pos_on_patch & mirror_patch"
+    },
+    {
+      "name": "p2_borromean_delta_np_and_traced_vol_sign_match_on_patch",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N26 + N25 + N18/N24 passivity mass-direction lock"
+    },
+    {
+      "name": "p2_galois_root_swap_exact_antisymmetry_lt_1e_105",
+      "computed": "0e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact Galois root-swap q <-> q^-1 bar-even/bar-odd certification"
+    },
+    {
+      "name": "p2_passive_vol_splitting_exceeds_electron_mass_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N18/N24 passivity + transcendental-free Leibniz lower bound"
+    },
+    {
+      "name": "p2_mirror_branch_forbids_neutron_beta_decay",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Mirror branch q_0^-1 reverses strong splitting and forbids n -> p e nu_bar"
+    },
+    {
+      "name": "p3_v4_orbit_dichotomy_charged_4_vs_neutral_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem charged_vs_neutral_v4_orbit_dichotomy"
+    },
+    {
+      "name": "p3_helicity_single_sign_bit_reduction",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem neutrino_helicity_single_sign_bit_reduction"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 126,
+  "computation": "n5-n26-koide-equipartition-and-mass-direction",
+  "scriptFile": "n5_n26_koide_equipartition_and_mass_direction_probe.py",
+  "scriptHash": "809c3f0f7d1f",
+  "scriptCommitSha": "618d36fe1386499d7793dd48ded1453de7a2807b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n5_n26_koide_equipartition_and_mass_direction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n5_n26_koide_equipartition_and_mass_direction_probe.py"
+  },
+  "description": "Zero-fit dual 115-dps FLINT+mpmath+SymPy companion witness for QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge (N5 Koide S3 equipartition, N26+N18 passivity mass-direction lock, and N5+N32+N37 Klein four-group neutrino helicity reduction)",
+  "data": {
+    "protocol": {
+      "attack": "Active N-Table N5 & N26 Deep Attack",
+      "lean_companion": "QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge",
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "q0Anchor": "proton"
+    },
+    "qou_substrate_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "vol_4_1": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "catalan_G": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694794",
+      "m_mu_over_m_e_qou_vol_rule": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544"
+    },
+    "sympy_symbolic_certification": {
+      "total_defects": 0,
+      "per_pillar_defects": {
+        "p1_singlet_doublet_equipartition": 0,
+        "p1_c3_fourier_equipartition": 0,
+        "p1_real_doublet_and_so2_invariance": 0,
+        "p1_quadratic_tau_root_identity": 0,
+        "p2_borromean_core_and_galois_odd": 0,
+        "p2_traced_vol_sos_and_n25_inversion": 0,
+        "p3_v4_klein_group_and_helicity_degeneracy": 0
+      }
+    },
+    "pillar1_n5_koide_s3_equipartition_85dps": {
+      "qou_vol_rule_arm": {
+        "m_mu_over_m_e": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "m_tau_over_m_e_koide": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+        "m_tau_koide_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+        "m_tau_over_m_mu": "16.81806090639751544561001455821066213097698009298861396715789595494506088042462672088",
+        "s3_singlet_norm_sq": "1842.605316393273456419750472662217864310386982446470900887791404307960084828580875295",
+        "s3_doublet_norm_sq": "1842.605316393273456419750472662217864310386982446470900887791404307960084828580875295",
+        "s3_equipartition_ratio": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Q_koide": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "Q_defect": "0e-118",
+        "koide_phase_theta_K_rad": "0.2222220508349699757317588780092625567849409585217112057799994655532418124450166762402",
+        "brannen_recon_err": "0e-115",
+        "pull_vs_PDG2024_sigma": "0.43744070582855",
+        "pull_vs_PDG2022_sigma": "0.91141386270474",
+        "pull_vs_BelleII2023_sigma": "-0.86164526053879"
+      },
+      "cal2_codata_muon_arm": {
+        "m_mu_over_m_e": "206.768282700",
+        "m_tau_over_m_e_koide": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+        "m_tau_koide_MeV": "1776.969027226763279405531141701781938220801729054110567710378026065301709282354865938",
+        "m_tau_over_m_mu": "16.81806121748985550300204069105595922237588070246474031065966732572904705999738001757",
+        "koide_phase_theta_K_rad": "0.2222220470730878487589157190104616189058891740020217077142773551239830984463151507657",
+        "pull_vs_PDG2024_sigma": "0.43363585292533"
+      },
+      "two_rule_obstruction": {
+        "lean_sharp_lower_bound_m_tau_over_m_mu": "13.69",
+        "single_volume_rule_ceiling_m_tau_over_m_mu": "2",
+        "observed_qou_ratio": "16.818060906398",
+        "separation_factor_above_ceiling": "8.4090304531988"
+      },
+      "koide_phase_angle_open_audit": {
+        "so2_phase_blindness_proved_in_lean": true,
+        "theta_K_qou_vs_2_over_9_ppm": "-0.77124263510921",
+        "theta_K_cal2_vs_2_over_9_ppm": "-0.78817110468058",
+        "theta_K_qou_vs_h0_pct": "5.9227929856093",
+        "status": "OPEN: S3 singlet-doublet equipartition locks Q=2/3 (r=sqrt(2)) identically under SO(2) phase rotations and does NOT derive theta_K; proximity to 2/9 is noted without claiming derivation."
+      }
+    },
+    "pillar2_n26_n18_passivity_mass_direction_85dps": {
+      "ambient_q0": {
+        "borromean_core_t": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+        "borromean_delta_np": "0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+        "X_uud_proton_fidelity": "0.5407025405754089838625831734635020332703052383635479761107480995148011125621702324266",
+        "X_udd_neutron_fidelity": "0.4080379978762937915505439158940500906946828589850091011890445378682439159118882243885",
+        "X_uud_minus_X_udd": "0.1326645426991151923120392575694519425756223793785388749217035616465571966502820080381",
+        "N25_R_p_complexity": "1.849445720998115372218284622055153383827064494550097952864457660989381339366080763526",
+        "N25_R_n_complexity": "2.450752148585861006383319455783596992105233566180259038897146740416764593139150351393",
+        "N25_R_n_minus_R_p": "0.6013064275877456341650348337284436082781690716301610860326890794273832537730695878664",
+        "dm_vol_passive_MeV": "1.054099067966887595437993196226298417673389421851792305010122189248018643081700364130",
+        "dm_leibniz_algebraic_lb_MeV": "0.8776361477534694430330058173794913770611385052379785595264481004457170768651272601056",
+        "dm_vol_vs_CODATA2022_pct": "-18.497442860468"
+      },
+      "mirror_q0_inv": {
+        "borromean_core_t": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+        "borromean_delta_np": "-0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+        "X_uud_minus_X_udd": "-0.1326645426991151923120392575694519425756223793785388749217035616465571966502820080381",
+        "N25_R_n_minus_R_p": "-0.4400665887271985109289932418413690576329248018027619856540941693454661686271500891062",
+        "dm_vol_passive_MeV": "-0.9025576502346699812454382752854022895587099329733407870284647532074762110288381991015"
+      },
+      "galois_root_swap_errors": {
+        "core_bar_even_err": "0e-119",
+        "delta_np_bar_odd_err": "0e-119",
+        "x_uud_minus_x_udd_bar_odd_err": "0e-118"
+      },
+      "patch_grid_5_6_to_6_5": {
+        "q_5_over_6_mirror_edge": {
+          "q": "0.833333333333333333333333",
+          "t_core": "2.94334394924554183813443",
+          "delta_np": "-1.07922611472336534064929",
+          "X_uud": "0.491999674022315785282730",
+          "X_udd": "0.732000000000000000000000",
+          "R_p_inv_X_uud": "2.03252167186322705325249",
+          "R_n_inv_X_udd": "1.36612021857923497267760",
+          "dm_vol_MeV": "-1.48768303436101774772309",
+          "dm_leibniz_lb_MeV": "-1.74487799180949000370096"
+        },
+        "q_0p90_mirror": {
+          "q": "0.900000000000000000000000",
+          "t_core": "2.99395258141355296260544",
+          "delta_np": "-0.632056656076194514327816",
+          "X_uud": "0.486707451102089544139543",
+          "X_udd": "0.620713305898491083676269",
+          "R_p_inv_X_uud": "2.05462233572882890253209",
+          "R_n_inv_X_udd": "1.61104972375690607734807",
+          "dm_vol_MeV": "-0.910675370425933192741757",
+          "dm_leibniz_lb_MeV": "-0.984858475508319430333859"
+        },
+        "q0_inv_mirror": {
+          "q": "0.900918283955741492160823",
+          "t_core": "2.99418581297996408672820",
+          "delta_np": "-0.625965380711255510512826",
+          "X_uud": "0.486718062226576306577559",
+          "X_udd": "0.619382604925691498889598",
+          "R_p_inv_X_uud": "2.05457754213050225558893",
+          "R_n_inv_X_udd": "1.61451095340330374465993",
+          "dm_vol_MeV": "-0.902557650234669981245438",
+          "dm_leibniz_lb_MeV": "-0.974979421598306555768128"
+        },
+        "q_1_classical": {
+          "q": "1.00000000000000000000000",
+          "t_core": "3.00000000000000000000000",
+          "delta_np": "0",
+          "X_uud": "0.500000000000000000000000",
+          "X_udd": "0.500000000000000000000000",
+          "R_p_inv_X_uud": "2.00000000000000000000000",
+          "R_n_inv_X_udd": "2.00000000000000000000000",
+          "dm_vol_MeV": "0",
+          "dm_leibniz_lb_MeV": "0"
+        },
+        "q_1p05_ambient": {
+          "q": "1.05000000000000000000000",
+          "t_core": "2.99972670173986864084712",
+          "delta_np": "0.292830463741272891130315",
+          "X_uud": "0.515270105653518460804391",
+          "X_udd": "0.454054637728107115862218",
+          "R_p_inv_X_uud": "1.94072970472777051664767",
+          "R_n_inv_X_udd": "2.20237812128418549346017",
+          "dm_vol_MeV": "0.473575675002570552796685",
+          "dm_leibniz_lb_MeV": "0.424956302973294074835320"
+        },
+        "q0_proton_pin": {
+          "q": "1.10997858275138080759167",
+          "t_core": "2.99418581297996408672820",
+          "delta_np": "0.625965380711255510512826",
+          "X_uud": "0.540702540575408983862583",
+          "X_udd": "0.408037997876293791550544",
+          "R_p_inv_X_uud": "1.84944572099811537221828",
+          "R_n_inv_X_udd": "2.45075214858586100638332",
+          "dm_vol_MeV": "1.05409906796688759543799",
+          "dm_leibniz_lb_MeV": "0.877636147753469443033006"
+        },
+        "q_6_over_5_ambient_edge": {
+          "q": "1.20000000000000000000000",
+          "t_core": "2.94334394924554183813443",
+          "delta_np": "1.07922611472336534064929",
+          "X_uud": "0.593009585236943473976530",
+          "X_udd": "0.353009259259259259259259",
+          "R_p_inv_X_uud": "1.68631338328273235035800",
+          "R_n_inv_X_udd": "2.83278688524590163934426",
+          "dm_vol_MeV": "1.94231217064760084590547",
+          "dm_leibniz_lb_MeV": "1.44766530685329011600343"
+        }
+      },
+      "honest_obstructions": {
+        "anti_monotone_countermodel_proved_in_lean": true,
+        "cottingham_em_margin_necessity_proved_in_lean": true,
+        "residual_open_atoms": [
+          "P_dir: deriving the multi-nucleon trace-to-complexity monotonicity map c*(R_n - R_p) = Delta_np (c > 0) from multi-strand Borromean dynamics rather than assuming it.",
+          "P_trace_only: proving no non-trace strong term overrides dm_vol + Delta E_EM > m_e."
+        ]
+      }
+    },
+    "pillar3_n5_n32_n37_v4_and_neutrino_helicity": {
+      "v4_generators": {
+        "N32_writhe_mirror": "(Q, w) -> (Q, -w)",
+        "N37_charge_complement": "(Q, w) -> (-Q, w)",
+        "CP_product": "(Q, w) -> (-Q, -w)"
+      },
+      "orbit_sizes": {
+        "charged_lepton_e_minus": 4,
+        "neutral_lepton_nu": 2,
+        "N37_fixes_nu": true,
+        "CP_equals_N32_on_nu": true
+      },
+      "helicity_sign_bit_reduction": {
+        "dictionary_formula": "helicity = epsilon_hel * writhe, epsilon_hel^2 = 1",
+        "degeneracy_with_N32_proved_in_lean": true,
+        "goldhaber_matching_bit": "-1",
+        "nu_L_helicity_from_writhe_plus1": "-1",
+        "nu_bar_R_helicity_from_writhe_minus1": "1",
+        "status": "OPEN SIGN BIT: once N32 is locked to q > 1, identifying unknot sigma_0 (writhe +1) as left-handed nu_L reduces to one single sign bit epsilon_hel = -1."
+      }
+    },
+    "dual_engine_flint_vs_mpmath_115dps": {
+      "max_abs_diff": "1.03434327168e-110",
+      "per_observable_abs_diff": {
+        "vol_4_1": "2.53794183732e-115",
+        "r_mu_qou": "6.65955938112e-112",
+        "r_tau_qou": "1.03434327168e-110",
+        "theta_K_qou": "6.02761186362e-116",
+        "r_tau_cal2": "5.19770488282e-113",
+        "borromean_t_core_q0": "1.52276510239e-115",
+        "borromean_delta_np_q0": "1.10400469923e-114",
+        "dm_vol_q0_MeV": "2.13187114335e-114"
+      },
+      "all_lt_1e_100": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: All published experimental values are strictly isolated here for post-hoc comparison; none enter any Lean proof or algebraic derivation.",
+      "authoritative_sources": [
+        {
+          "id": "CODATA-2022",
+          "citation": "P. J. Mohr, D. B. Newell, B. N. Taylor, E. Tiesinga, CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)",
+          "values": {
+            "m_e_MeV": "0.51099895069(16)",
+            "m_mu_over_m_e": "206.7682827(46)",
+            "m_n_minus_m_p_MeV": "1.29333251(51)",
+            "Q_beta_neutron_MeV": "0.78233356(51)"
+          }
+        },
+        {
+          "id": "PDG-2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "values": {
+            "m_tau_MeV": "1776.93 +/- 0.09",
+            "m_tau_PDG2022_MeV": "1776.86 +/- 0.12"
+          }
+        },
+        {
+          "id": "Belle-II-2023",
+          "citation": "I. Adachi et al. (Belle II Collaboration), Measurement of the tau-lepton mass with the Belle II experiment, Phys. Rev. D 108, 032006 (2023)",
+          "values": {
+            "m_tau_MeV": "1777.09 +/- 0.08(stat) +/- 0.11(syst) [combined +/- 0.14]"
+          }
+        },
+        {
+          "id": "Borsanyi-2015",
+          "citation": "Sz. Borsanyi et al., Ab initio calculation of the neutron-proton mass difference, Science 347, 1452-1455 (2015)",
+          "values": {
+            "Delta_m_QCD_MeV": "+2.52(17)(24)",
+            "Delta_m_QED_MeV": "-1.00(07)(14)"
+          }
+        },
+        {
+          "id": "Goldhaber-1958",
+          "citation": "M. Goldhaber, L. Grodzins, A. W. Sunyar, Helicity of Neutrinos, Phys. Rev. 109, 1015-1017 (1958)",
+          "values": {
+            "helicity_nu_e": "-1.0 +/- 0.3 (negative / left-handed)"
+          }
+        }
+      ]
+    },
+    "honest_derivation_status": {
+      "N5_retired": false,
+      "N26_retired": false,
+      "N5_narrowed_results": "Proved pure [CommRing R] S3/C3 singlet-doublet equipartition Q=2/3 <-> ||doublet||^2=||singlet||^2, SO(2) rotational phase-blindness explaining why theta_K stays open, sharp 13.69x two-rule obstruction (m_tau/m_mu = 16.818), QOU m_tau^Koide = 1776.969 MeV (+0.44 sigma PDG 2024, -0.86 sigma Belle II 2023), and V4 = Z_2^{N32} x Z_2^{N37} reduction of neutrino helicity to one sign bit epsilon_hel = -1.",
+      "N26_narrowed_results": "Proved pure [IsStrictOrderedRing R] Borromean t(q,q^-1)>0 & Delta_np>0 on 1<q<=6/5, exact N25+N18/N24 passivity mass-direction lock conditional on monotone complexity map c*(R_n-R_p)=Delta_np, PLUS explicit anti-monotone countermodel & Cottingham EM margin obstructions."
+    },
+    "elapsed_ms": 588
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

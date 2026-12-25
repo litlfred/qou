@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3e547e14741a",
+          "ts": "4f77cc9ff33a",
+          "lean": "d4d79a3c27ed",
+          "lean_statement": "ed19e087891f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:36.965Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "'endothermic' corrected to 'exothermic' (2c_alpha < c_8Be with c = -B). Binomials, inequalities and reductions stated and formalised are unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:39:36.965Z"
+}

@@ -31,6 +31,7 @@ for _p in ("tools/qou-substrate/python", "schemas/witness-schema/python", "compu
 import mpmath as mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (qou-rlqb)
 
 DPS = 50
 ATLAS = _ROOT / "computations" / "master-atlas-80dps.witness.json"
@@ -53,7 +54,7 @@ def main() -> int:
     lam_pdg = mp.mpf("1.2754")
     vud_pdg = mp.mpf("0.97373")
     delta_inner = mp.mpf("0.02467")
-    mu_ratio_exp = mp.mpf("2.79284734463") / mp.mpf("-1.91304276")
+    mu_ratio_exp = mp.mpf(_codata_value("proton mag. mom. to nuclear magneton ratio")) / mp.mpf(_codata_value("neutron mag. mom. to nuclear magneton ratio"))
 
     one, three = mp.mpf(1), mp.mpf(3)
     g_a, vud = pred["g_a_zero"], pred["v_ud_cayley"]

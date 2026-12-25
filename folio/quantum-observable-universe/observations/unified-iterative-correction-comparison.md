@@ -11,11 +11,7 @@ where $L_\lambda$ is the value of $\ln\lvert\mathrm{tr}\,\mathbf{M}_\lambda\rver
 the previous step. The total is the sum over $\lambda$ of the accumulated
 increments. The procedure is the same for every $A \ge 1$, with no special cases.
 
-**Comparison with measurement** (binding energy at $k = 5$, MeV):
-
-See [Table](#tbl:unified-iterative-correction-table-data).
-
-Only the $\mathrm{BW}(k{=}5)$ column of that comparison agrees with
+**Comparison with measurement.** Only the $\mathrm{BW}(k{=}5)$ column of the comparison agrees with
 experiment ($^3\mathrm{H} \to {}^3\mathrm{He}$: $0.018228$ against
 $0.01861$ measured). The NF-trace $Q$-values are not confirmed: their
 recorded tolerances were set just above each discrepancy, and a bound

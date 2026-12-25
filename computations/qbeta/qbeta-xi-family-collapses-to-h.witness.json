@@ -32,8 +32,16 @@
   "verdict": "RETRACTION (scope-(a)). Xi_k = (q^k + q^-k)/[2]_q^k = 2*T_k([2]/2)/[2]^k is a rational function of [2]_q alone, and [2]^2 = h^2 + 4, so the whole family is a function of h^2 -- which the ladder already carries. The family is NOT a new source of bar-even structure and cannot supply the convention-D residual `ce`. The cyclotomic numerators are the factorisation of 1 + q^{2k}, a property of the writing. qou-ximf's central proposal is withdrawn; the k-cycle prune's conclusion stands with a better explanation (Xi_3 = (h^2+1)/[2]^2 is a redundant coordinate, so a free coefficient was forced). `ce` is not hiding in the weights.",
   "witness": {
     "scriptPath": "computations/qbeta/qbeta_xi_family_collapses_to_h_probe.py",
-    "scriptHash": "3beebe9f1caf",
-    "commitSha": "a340f7c8749e1a3cf9ad972838c4aa48b62427f7",
-    "generatedAt": "2026-08-26T04:13:01.461362+00:00"
-  }
+    "scriptHash": "1b582552eb0f",
+    "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "generatedAt": "2026-12-22T19:01:25.390852+00:00"
+  },
+  "scriptFile": "qbeta_xi_family_collapses_to_h_probe.py",
+  "scriptHash": "1b582552eb0f",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "computedAt": "2026-12-22T19:01:25.604086+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

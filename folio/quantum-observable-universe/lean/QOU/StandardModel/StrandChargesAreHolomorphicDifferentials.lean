@@ -11,7 +11,8 @@ minus one (`std_is_fixed_points_minus_one`, on `main` from PR #9855).
 
 On `main`, the Hopf trace on the cells of Bring's map gives `H¹(B) = 2·[2,1,1,1]`
 (`hopf_trace_h1`), and `h0K_character_forced` gives `H⁰(B, K) = [2,1,1,1]`, the space of
-holomorphic differentials.
+holomorphic differentials. The isomorphism of modules behind these characters, over a commutative ring,
+is `MathlibExt.BringHodgeSplitting.hodge_splitting`.
 
 ## Results
 

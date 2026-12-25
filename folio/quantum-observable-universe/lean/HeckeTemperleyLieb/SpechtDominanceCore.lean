@@ -113,7 +113,7 @@ open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtStandardBasis
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 variable {μ : YoungDiagram}
 
 /-! ## Layer 1 — support ⊆ column-orbit image (sorry-free)
@@ -122,7 +122,7 @@ variable {μ : YoungDiagram}
 support of the sum is contained in the union of the term supports, and each term
 `sgn(π) • single ({π•t}) 1` has support `⊆ {{π•t}}`. Pure `Finsupp` plumbing. -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Layer 1 (sorry-free).** Every tabloid in `supp(e_T)` is `{π•t}` for some
 column permutation `π ∈ C_t`. -/
 theorem support_subset_colStab_image (T : StandardYoungTableau μ) :
@@ -570,7 +570,7 @@ within one column the "row `≤ i`" set `D₂` and the "label `< m`" set `E` are
 lands (via column preservation) inside `E`, so it is bounded by both `#D₂` and
 `#E`, hence by `#(D₂ ∩ E)`. Summed over columns this is the whole inequality. -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Reindexing a filtered cardinality by a permutation.** For a permutation `σ`
 of a fintype and a decidable predicate `p`, `#{l | p (σ l)} = #{l | p l}`
 (substitute `l ↦ σ l`). -/
@@ -616,7 +616,7 @@ theorem col_downsets_nested {n : ℕ} (f c : Fin n → ℕ) (i m v : ℕ)
   have : f b < f a := hmono b a hcb hca hba
   omega
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **The abstract per-everything column-count inequality (sorry-free).** Given a
 column function `c`, a row function `f` strictly monotone in the label within each
 column (`hmono`), and a permutation `σ` preserving columns (`hcol`), the
@@ -809,7 +809,7 @@ theorem exists_order_colStab_decreasing :
   rw [leadTab]
   exact hle _ _ hdom
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Verbatim brick-4 target** (a restatement of
 `SpechtTriangularCore.standardPolytabloid_dominance_order`), now **fully
 `sorry`-free** (`dominance_relation_exists` is proved). Layer 1 reduces the

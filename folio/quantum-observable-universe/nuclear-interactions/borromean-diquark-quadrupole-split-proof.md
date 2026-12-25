@@ -6,7 +6,7 @@ and its cube
 $$
 V^3 = (1 - h^4)\cdot 1 - (h^5 + h^3)\sigma_0 + h^3\sigma_1 - h^2\sigma_1\sigma_0 + (h^4 + h^2)\sigma_0\sigma_1,
 $$
-subtracting $1$ from which yields the six-word normal-form identity for $V^3 - 1$. Next, $J_2 = \sigma_0^2 = 1 + h\sigma_0$ has coordinates $(1, h, 0, 0, 0, 0)$ and $J_3 = \sigma_1(1 + h\sigma_0)\sigma_1 = \sigma_1^2 + h\sigma_1\sigma_0\sigma_1 = 1 + h\sigma_1 + h\sigma_0\sigma_1\sigma_0$ has coordinates $(1, 0, h, 0, 0, h)$. Direct multiplication in $H_3^{\mathrm{NF}}(R, h)$ expands both $J_2 J_3$ and $J_3 J_2$ to $(1, h, h, 0, 0, h + h^3)$, establishing $J_2 J_3 = J_3 J_2$. Summing gives $C_{\mathrm{JM}} = J_2 + J_3$ with coordinates $(2, h, h, 0, 0, h)$, from which $E_{(2,1)}(h) = C_{\mathrm{JM}}^2 - (h^4 + 5h^2 + 4)C_{\mathrm{JM}} + (h^2 + 4)\cdot 1$ evaluates to
+subtracting $1$ from which yields the six-word normal-form identity for $V^3 - 1$. Next, $J_2 = \sigma_0^2 = 1 + h\sigma_0$ has coordinates $(1, h, 0, 0, 0, 0)$ and $J_3 = \sigma_1(1 + h\sigma_0)\sigma_1 = \sigma_1^2 + h\sigma_1\sigma_0\sigma_1 = 1 + h\sigma_1 + h\sigma_0\sigma_1\sigma_0$ has coordinates $(1, 0, h, 0, 0, h)$. Direct multiplication in $H_3^{\mathrm{NF}}(R, h)$ expands both $J_2 J_3$ and $J_3 J_2$ to $(1, h, h, h^2, h^2, h + h^3)$, establishing $J_2 J_3 = J_3 J_2$. Summing gives $C_{\mathrm{JM}} = J_2 + J_3$ with coordinates $(2, h, h, 0, 0, h)$, from which $E_{(2,1)}(h) = C_{\mathrm{JM}}^2 - (h^4 + 5h^2 + 4)C_{\mathrm{JM}} + (h^2 + 4)\cdot 1$ evaluates to
 $$
 E_{(2,1)}(h) = -(2h^4 + 6h^2)\cdot 1 - (h^5 + 3h^3)(\sigma_0 + \sigma_1) + (h^4 + 3h^2)(\sigma_1\sigma_0 + \sigma_0\sigma_1).
 $$

@@ -99,14 +99,14 @@ theorem pipeline_truncation_well_defined
   rw [h_split]; ring
 
 /-- **Conditional Hoefsmit pipeline.**  The pipeline truncation
-    identity is well-defined under the §3b-cond conditional
-    dependencies on [conj:hyperbolic-volume-transcendence] and
-    [conj:baryon-period-ratio], which are encoded as the
-    `[SingleVolumeIrrational]` and `[PLCorrectnessHypotheses]`
-    instance hypotheses.  The conditional discharges to the
-    unconditional `pipeline_truncation_well_defined` proven above. -/
+    identity under the §3b-cond dependency on
+    [conj:hyperbolic-volume-transcendence], encoded as the
+    `[SingleVolumeIrrational]` instance hypothesis.  It discharges to the
+    unconditional `pipeline_truncation_well_defined` proven above. The
+    `[PLCorrectnessHypotheses]` binder (field `0 ≤ 0`) was dropped with that
+    class (owner card 2026-12-24). -/
 theorem hoefsmit_pipeline_conditional
-    [SingleVolumeIrrational] [PLCorrectnessHypotheses]
+    [SingleVolumeIrrational]
     {R : Type u} [Field R] (q : R) (k : ℕ) (hk : k ≥ 3)
     (full truncated tail : R)
     (h_split : full = truncated + tail) :

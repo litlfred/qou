@@ -78,4 +78,10 @@ export default conjecture({
   ],
   tags: ["n-v", "electroweak", "derivation", "conditional"],
   lean: { ref: "qou:QOU.Observations.n_v_leading_order" },
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/nv_categorical_derivation_probe.py",
+    witness: "computations/probes/nv-categorical-derivation-probe.witness.json",
+    status: "experimental",
+  },
 });

@@ -11,6 +11,7 @@ export default chapter({
         "intro-setting",
         "intro-one-geometric",
         "main-equivalence",
+        "main-equivalence-proof",
         "intro-coordinates",
       ],
     }),

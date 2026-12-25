@@ -53,7 +53,7 @@ for _p in (str(COMP), str(COMP / "substrate")):
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-LEAN_REL = "folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH3GramNondegeneracy.lean"
+LEAN_REL = "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean"
 
 z, h, q = sp.symbols("z h q")
 
@@ -122,17 +122,17 @@ def main() -> int:
         })
 
     by = {r["point"]: r for r in rows}
-    quad = [r for r in rows if r["det_factor"] == "quadratic"]
+    quad_rows = [r for r in rows if r["det_factor"] == "quadratic"]
     quint = [r for r in rows if r["det_factor"] == "quintic"]
 
     checks = [
         ("transcription_matches_lean_closed_form", transcription_ok, True,
          "GRAM reproduces QOU.Machinery.H3.gramMatrix_det exactly"),
         ("quadratic_zeros_have_corank_one",
-         all(r["corank"] == 1 for r in quad), True,
+         all(r["corank"] == 1 for r in quad_rows), True,
          "both quadratic zeros drop exactly one dimension"),
         ("quadratic_blocks_are_one_dimensional",
-         all(r["block_dim"] == 1 for r in quad), True,
+         all(r["block_dim"] == 1 for r in quad_rows), True,
          "sign (1^3) at z_D, trivial (3) at the other -- NOT (2,1), which is dim 2"),
         ("zD_radical_is_the_antisymmetriser",
          by["z_D"]["block"] == "sign (1^3)", True,
@@ -141,7 +141,7 @@ def main() -> int:
          all(r["corank"] == 5 for r in quint), True,
          "the quintic factor's zeros are a far larger degeneracy than the prose suggests"),
         ("docstring_2_1_attribution_holds",
-         any(r["block"] == "(2,1)" for r in quad), False,
+         any(r["block"] == "(2,1)" for r in quad_rows), False,
          "EXPECTED FALSE -- this is the defect being recorded"),
     ]
 

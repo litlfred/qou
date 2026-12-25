@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boalch2001",
+  "library": {
+    "docId": "arxiv-math-0011062v2",
+    "dir": "library/arxiv-math-0011062v2",
+    "pdf": "library/arxiv-math-0011062v2/math-0011062v2.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 3,
+    "arxiv": "math/0011062v2"
+  },
+  "type": "article-journal",
+  "title": "Stokes Matrices and Poisson Lie Groups",
+  "author": [
+    {
+      "family": "Boalch",
+      "given": "Philip"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "146",
+  "page": "479-506",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "number": "arXiv:math/0011062",
+  "DOI": "10.1007/s002220100170",
+  "URL": "https://arxiv.org/abs/math/0011062",
+  "note": "PDF library/arxiv-math-0011062v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

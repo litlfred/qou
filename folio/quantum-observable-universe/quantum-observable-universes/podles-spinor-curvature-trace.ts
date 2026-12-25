@@ -5,7 +5,7 @@ export default proposition({
   title:
     "On the Podleś sphere the spinor curvature keeps its classical trace but is not scalar for $q \\neq 1$",
   lean: {
-    ref: "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature_trace",
+    ref: "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature",
     validation: "not_checked",
   },
   uses: [],

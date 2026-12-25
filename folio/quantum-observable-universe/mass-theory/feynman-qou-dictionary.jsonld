@@ -32,7 +32,7 @@
     "dictionary",
     "categorical-trace"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.FeynmanQOUDictionary",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.FeynmanQOUDictionary",
   "text": "feynman-qou-dictionary.md",
   "provenance": "authored"
 }

@@ -1,5 +1,6 @@
 import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal
 import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal.ExistsCsVanishing
 
 /-!
 # T5 partial assembly: S_K = A_ω · κ · (ln²q₀ − ϑ_K²)
