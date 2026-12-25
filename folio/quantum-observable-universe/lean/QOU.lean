@@ -12638,3 +12638,4 @@ import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
 import QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
 import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
+import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
