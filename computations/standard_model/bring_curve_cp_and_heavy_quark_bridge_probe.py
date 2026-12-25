@@ -734,6 +734,52 @@ def main() -> int:
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
 
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+        )
+        _ckm_u = {"gamma_deg": "deg", "alpha_deg_fit": "deg"}
+        _q_u = {
+            "mt_pole_gev": "GeV",
+            "mt_msbar_gev": "GeV",
+            "mb_msbar_gev": "GeV",
+            "mc_msbar_gev": "GeV",
+            "ms_2gev_mev": "MeV",
+            "md_2gev_mev": "MeV",
+        }
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 CKM CP and quark-mass benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    **{
+                        f"ckm_{k}": {
+                            "value": fmt6(v_val),
+                            "uncertainty": fmt6(v_unc),
+                            "units": _ckm_u.get(k, "dimensionless"),
+                            "dataset": "PDG 2024 / HFLAV 2024",
+                            "citation": _pdg24_cit,
+                            "role": "experimental_comparison_target_only",
+                        }
+                        for k, (v_val, v_unc) in PDG24_CKM.items()
+                    },
+                    **{
+                        f"quark_{k}": {
+                            "value": fmt6(v_val),
+                            "uncertainty": fmt6(v_unc),
+                            "units": _q_u.get(k, "GeV"),
+                            "dataset": "PDG 2024",
+                            "citation": _pdg24_cit,
+                            "role": "experimental_comparison_target_only",
+                        }
+                        for k, (v_val, v_unc) in PDG24_QUARKS.items()
+                    },
+                },
+            },
+        )
+
         out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")
 

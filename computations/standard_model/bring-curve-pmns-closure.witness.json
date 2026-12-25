@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T22:42:02.304683+00:00",
-  "commitSha": "5630856c17b646fdfef447351bfe5a137a082ab1",
+  "computedAt": "2026-12-25T10:14:00.713587+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "F3 geometric-mean identity r_inv * r_mul = r_0^2 and O(h^4) shift residuals",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 175,
+  "durationMs": 18,
   "computation": "bring-curve-pmns-closure",
   "scriptFile": "bring_curve_pmns_closure_probe.py",
-  "scriptHash": "487f66231e3c",
-  "scriptCommitSha": "5630856c17b646fdfef447351bfe5a137a082ab1",
+  "scriptHash": "0e433e999154",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -824,6 +824,85 @@
         "arm_C_J_CP": "-0.03281327767174811886050684423116374713239533174849559936472953367300229966699989498310"
       },
       "max_abs_diff_vs_mpmath": "4.641172096967291667934855118815671218589702631914842649016734887498133241907303100302e-86"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: NuFIT 6.0 and PDG 2024 oscillation parameters are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "dm21_sq_over_dm31_sq_nufit60_ic24_NO": {
+          "value": "0.029805",
+          "uncertainty": "0.0008",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "dm21_sq_over_dm31_sq_nufit60_ic19_NO": {
+          "value": "0.029558",
+          "uncertainty": "0.0008",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta13_nufit60_ic19_NO": {
+          "value": "0.02215",
+          "uncertainty": "0.00058",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta13_nufit60_ic24_NO": {
+          "value": "0.02195",
+          "uncertainty": "0.00058",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "theta13_deg_pdg2024": {
+          "value": "8.53",
+          "uncertainty": "0.13",
+          "units": "deg",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 14 (Neutrino Masses, Mixing, and Oscillations), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta12_nufit60_NO": {
+          "value": "0.308",
+          "uncertainty": "0.012",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta23_nufit60_ic19_lower_NO": {
+          "value": "0.47",
+          "uncertainty": "0.017",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta23_nufit60_ic24_upper_NO": {
+          "value": "0.561",
+          "uncertainty": "0.015",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "sin2_theta23_pdg2024": {
+          "value": "0.547",
+          "uncertainty": "0.021",
+          "units": "dimensionless",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 14 (Neutrino Masses, Mixing, and Oscillations), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
