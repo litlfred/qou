@@ -1,15 +1,14 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 96,
-  "total_tag_hits": 117,
+  "total_files": 89,
+  "total_tag_hits": 108,
   "counts_by_f_id": {
     "F23": 13,
     "F24": 3,
-    "F25": 7,
-    "F26": 13,
+    "F26": 12,
     "F27": 2,
-    "F29": 64,
+    "F29": 63,
     "F30": 15
   },
   "files": {
@@ -68,17 +67,11 @@
     "computations/nuclear/nuclear_wave12_alpha_decay_wkb_gamow_probe.py": [
       "F30"
     ],
-    "computations/nuclear/nuclear_wave19_superallowed_fermi_beta_probe.py": [
-      "F25"
-    ],
     "computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py": [
       "F30"
     ],
     "computations/nuclear/she_alpha_chains_and_separation_probe.py": [
       "F30"
-    ],
-    "computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py": [
-      "F25"
     ],
     "computations/nuclear/two_sided_blocked_qbeta_probe.py": [
       "F30"
@@ -148,9 +141,6 @@
     "computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py": [
       "F29"
     ],
-    "computations/standard_model/electroweak_unitarity_triangle_probe.py": [
-      "F25"
-    ],
     "computations/standard_model/euler_heisenberg_schwinger_and_klein_nishina_probe.py": [
       "F29"
     ],
@@ -215,17 +205,8 @@
     "computations/standard_model/n47_two_yukawa_fcc_equilibrium_attack_probe.py": [
       "F29"
     ],
-    "computations/standard_model/neutron_lifetime_pathway_a_closure_probe.py": [
-      "F25"
-    ],
     "computations/standard_model/nucleon_cloudy_bag_radii_probe.py": [
       "F29"
-    ],
-    "computations/standard_model/nucleon_relativistic_dirac_quenching_probe.py": [
-      "F25"
-    ],
-    "computations/standard_model/nucleon_two_body_pion_cloud_moments_probe.py": [
-      "F25"
     ],
     "computations/standard_model/pion_anomaly_decays_scattering_probe.py": [
       "F29"
@@ -259,7 +240,6 @@
       "F29"
     ],
     "computations/standard_model/quantum_hall_josephson_and_impedance_probe.py": [
-      "F26",
       "F29"
     ],
     "computations/standard_model/quantum_metrology_and_alpha_recoil_bridge_probe.py": [
@@ -294,10 +274,6 @@
       "F29"
     ],
     "computations/standard_model/sunyaev_zeldovich_and_cmb_distortions_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/superallowed_ft_and_solar_pp_bridge_probe.py": [
-      "F25",
       "F29"
     ],
     "computations/standard_model/top_width_goldstone_equivalence_and_no_toponium_probe.py": [
