@@ -19,6 +19,12 @@ differential `δ : Ω¹ ⟶ Ω²` of constant one-forms.
   with `d² = 0`), the wedge is antisymmetric for the braiding, and `∇` is a module connection
   on a left `A`-module `E` relative to `d`, then the curvature of `∇` is `A`-linear:
   `F(a·s) = a·F(s)`.
+
+Forms are the free `A`-valued forms `A ⊗ Ω¹` of `CategoricalConnection`, with the right action
+fixed by the braiding; `Ω²`, `w` and `δ` are free parameters. Tying them to a first-order
+calculus (`QOU.CategoricalConnection.UniversalCalculus.FirstOrderCalculus`) and its exterior
+algebra is not done here. In a non-symmetric braided category the antisymmetry `β ≫ w = −w`
+forces `β² ≫ w = w`, a real restriction.
 -/
 
 set_option autoImplicit false

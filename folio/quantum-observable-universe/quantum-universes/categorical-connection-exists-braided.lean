@@ -26,9 +26,9 @@ on morphisms and the existence of `ker μ`. Every abelian monoidal category with
 satisfies these hypotheses.
 
 A **first-order calculus** (`FirstOrderCalculus`) is a bimodule object `M` with a derivation
-`δ : A ⟶ M` whose forms `a·δb` span `M`; this is the `Ω¹(A)` that `def:higher-forms` and
-`def:categorical-connection` leave unspecified. Every one is a quotient of `Ω¹_u(A)`: exactly
-one bimodule morphism carries `d` to `δ`, and it is an epimorphism
+`δ : A ⟶ M` whose forms `a·δb` span `M`, a categorical form of the `Ω¹(A)` that
+`def:higher-forms` leaves unspecified. Every one is an epimorphic image of `Ω¹_u(A)` (a quotient
+when `C` is abelian): exactly one bimodule morphism carries `d` to `δ`, and it is an epimorphism
 (`FirstOrderCalculus.quotient_of_universal`). `(Ω¹_u(A), d)` is itself one
 (`universalFirstOrder`).
 
@@ -298,11 +298,13 @@ theorem universal_calculus :
 
 A **first-order differential calculus** on `A` (Woronowicz; Beggs–Majid §1.1) is a bimodule
 object `M` with a derivation `δ : A ⟶ M` whose forms `a·δb` span `M`: the span map
-`a ⊗ b ↦ a·δb`, `(A ◁ δ) ≫ act_L : A ⊗ A ⟶ M`, is an epimorphism. This is the `Ω¹(A)` of
-`def:higher-forms` and `def:categorical-connection`, which fix no particular calculus.
-`FirstOrderCalculus.lift_epi` shows every such calculus is a quotient of `Ω¹_u(A)` by a
-bimodule epimorphism that carries `d` to `δ`, and `universalFirstOrder` shows `(Ω¹_u(A), d)`
-is one. -/
+`a ⊗ b ↦ a·δb`, `(A ◁ δ) ≫ act_L : A ⊗ A ⟶ M`, is an epimorphism. This is a categorical
+form of the bimodule `Ω¹(A)` of `def:higher-forms`, which fixes no particular calculus. (The
+curvature of `def:categorical-connection` is formalised separately, in
+`QOU.LeibnizConnection.curvature`, for free `A`-valued forms `A ⊗ Ω¹`; the two are not yet
+connected.) `FirstOrderCalculus.quotient_of_universal` shows that exactly one bimodule morphism
+`Ω¹_u(A) ⟶ M` carries `d` to `δ`, and that it is an epimorphism (a quotient map when `C` is
+abelian). `universalFirstOrder` shows `(Ω¹_u(A), d)` is one. -/
 
 /-- The span map `a ⊗ b ↦ a·δb` of a morphism `δ : A ⟶ M` into a bimodule object. -/
 def spanMap (M : Bimod A A) (δ : A.X ⟶ M.X) : A.X ⊗ A.X ⟶ M.X := (A.X ◁ δ) ≫ M.actLeft
@@ -340,20 +342,21 @@ lemma spanMap_lift (M : Bimod A A) (δ : A.X ⟶ M.X) (hδ : IsDerivation A M δ
   simp only [spanMap, omegaBimod_actLeft, omegaBimod_X, Category.assoc, hl]
   rw [← whiskerLeft_comp_assoc, d_lift]
 
-/-- **Every first-order calculus is a quotient of the universal one**: the bimodule morphism
-`Ω¹_u(A) ⟶ Ω¹(A)` carrying `d` to `δ` is an epimorphism. -/
+/-- The comparison morphism `Ω¹_u(A) ⟶ Ω¹(A)` of a first-order calculus is an
+epimorphism. -/
 theorem FirstOrderCalculus.lift_epi (Θ : FirstOrderCalculus A) :
     Epi (lift A Θ.M Θ.δ Θ.isDerivation).hom := by
   have := Θ.span_epi
   rw [← spanMap_lift A Θ.M Θ.δ Θ.isDerivation] at this
   exact epi_of_epi (spanMap A (omegaBimod A) (d A)) _
 
-/-- Exactly one bimodule morphism `Ω¹_u(A) ⟶ Ω¹(A)` carries `d` to `δ`, and it is an
-epimorphism. -/
+/-- **Every first-order calculus is an epimorphic image of the universal one**: exactly one
+bimodule morphism `Ω¹_u(A) ⟶ Ω¹(A)` carries `d` to `δ`, and it is an epimorphism. -/
 theorem FirstOrderCalculus.quotient_of_universal (Θ : FirstOrderCalculus A) :
-    ∃! φ : omegaBimod A ⟶ Θ.M, d A ≫ φ.hom = Θ.δ ∧ Epi φ.hom :=
-  ⟨lift A Θ.M Θ.δ Θ.isDerivation, ⟨d_lift A _ _ _, Θ.lift_epi⟩,
-    fun _ hψ => (exists_universal A Θ.M Θ.δ Θ.isDerivation).unique hψ.1 (d_lift A _ _ _)⟩
+    (∃! φ : omegaBimod A ⟶ Θ.M, d A ≫ φ.hom = Θ.δ) ∧
+      ∀ φ : omegaBimod A ⟶ Θ.M, d A ≫ φ.hom = Θ.δ → Epi φ.hom :=
+  ⟨exists_universal A Θ.M Θ.δ Θ.isDerivation, fun _ hφ =>
+    (exists_universal A Θ.M Θ.δ Θ.isDerivation).unique (d_lift A _ _ _) hφ ▸ Θ.lift_epi⟩
 
 /-- **The universal calculus is a first-order calculus**: its span map is split by `ι`. -/
 noncomputable def universalFirstOrder : FirstOrderCalculus A where

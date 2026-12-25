@@ -23,7 +23,12 @@ one-forms, and `d ≫ D₁ = 0` says `d² = 0`.
 * `curvature_linear`: if `∇` is a module connection relative to `d`, the wedge is
   antisymmetric for the braiding (`β ≫ w = −w`) and `d² = 0`, then `F` is `A`-linear:
   `F(a·s) = a·F(s)`. The two cross terms `d(a)·∇(s)` cancel by antisymmetry, and the
-  term `d²(a)·s` vanishes.
+  term `d²(a)·s` vanishes. In a braided category that is not symmetric, `β ≫ w = −w` forces
+  `β² ≫ w = w`, so `w` must vanish on the image of `β² − 1`: the hypothesis suits symmetric
+  (or super-symmetric) one-forms, and is a real restriction for anyonic ones.
+* Forms here are free: `A ⊗ Ω`, with the right action of `A` on forms fixed by the braiding
+  (the move `d(a)·s` uses `β_{Ω,E}`). `Ω₂`, `w` and `δ` are free parameters, not tied to
+  `∧²_A Ω¹(A)` or to a de Rham differential.
 * `curvature_regular_self`: the curvature of `d` itself on the regular module is `d²`, so it
   vanishes when `d² = 0`.
 
