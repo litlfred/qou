@@ -12768,3 +12768,4 @@ import QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge
 import QOU.StandardModel.N70BringSzegoKernelAndN18LogDetBridge
 import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
 import QOU.StandardModel.F18SMCompletenessAndNeutralKnotKernelBridge
+import QOU.StandardModel.F11PremiseAYukawaAndElectronScaleBridge
