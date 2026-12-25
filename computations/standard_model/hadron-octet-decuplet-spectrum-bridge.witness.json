@@ -1,0 +1,375 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T23:40:07.415681+00:00",
+  "commitSha": "1f1b82b97d0c3ab5682bc36d442499ff67cd0548",
+  "assertions": [
+    {
+      "name": "Stage-T2 Sakharov-Zeldovich, GMO, and Lipkin-Federman-Rubinstein exact residuals across all arms",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.HadronOctetDecupletSpectrumBridge.sakharov_zeldovich_dgg_sum_rule"
+    },
+    {
+      "name": "Independent 384-bit python-flint vs 100-dps mpmath cross-certification max diff",
+      "computed": "4.99999999999494359666351999274445956228971000099810789481331e-87",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "python-flint 384-bit arb vs mpmath 100-dps cross-check"
+    },
+    {
+      "name": "All Wave 19 baryon bracket, obstruction, HQET, and quarkonium checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.HadronOctetDecupletSpectrumBridge.wave19_hadron_octet_decuplet_spectrum_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "hadron-octet-decuplet-spectrum-bridge",
+  "scriptFile": "hadron_octet_decuplet_spectrum_bridge_probe.py",
+  "scriptHash": "66b9120d4a21",
+  "scriptCommitSha": "1f1b82b97d0c3ab5682bc36d442499ff67cd0548",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/hadron_octet_decuplet_spectrum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/hadron_octet_decuplet_spectrum_bridge_probe.py"
+  },
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 19 Zero-Fit Light & Heavy Hadron Octet/Decuplet Mass Spectrum & Hyperfine Bridge (free_parameters = 0, selected = 'none'): evaluates QOU Borromean Dirac cavity colour-magnetic hyperfine splittings across natural hadronic scales mu in {m_c(m_c), 4/R_Bor, M_N} (bracketing M_Delta - M_N = 293.1 MeV and predicting all 7 remaining octet/decuplet baryons to 0.84%-2.13% mean accuracy); certifies exact Sakharov-Zeldovich / DGG, Lipkin-Federman-Rubinstein, Lipkin baryon-meson (-0.53%), GMO/decuplet positive-curvature sign obstruction, and equal-wavefunction obstruction; and verifies heavy-light HQET chromomagnetic scaling (-5.28%), m_b/m_c linear scaling (+3.55%), quarkonium Coulomb-vs-linear ordering, and bottomonium 2 m_b^pole (-0.94%).",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "free_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Wave 19 — Zero-Fit Light & Heavy Hadron Octet/Decuplet Spectrum & Hyperfine Bridge",
+      "free_parameters": 0,
+      "selected": "none",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/HadronOctetDecupletSpectrumBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-wave19-hadron-octet-decuplet-spectrum.md"
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "M_p_MeV_85dps": "938.27208942732424736394",
+      "M_N_MeV_85dps": "938.9101341452438722593367",
+      "m_pi_Cal3_MeV": "139.57039",
+      "m_K_qou_MeV_85dps": "493.67702540923219",
+      "delta_s_half_mK_minus_mpi_MeV_85dps": "177.053317704616095",
+      "inv_R_Bor_MeV_85dps": "255.8779306037163507251181108504557232213886889860160465154980922292237028110251954325",
+      "dirac_1s_root_x0_85dps": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "cavity_colour_magnetic_M_mag_85dps": "0.1846753270926876262104700174056122885516609685225786575264025453546843973176185866012",
+      "alpha_s_MZ_85dps": "0.1177021193209977889959059757215829328768831737964453386984532302410902755452298271673",
+      "alpha_s_mb_85dps": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "alpha_s_mc_85dps": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
+      "alpha_s_MN_85dps": "0.4616486121987130069610079758127431897203328359553059043356500855675155045691546357747"
+    },
+    "baryon_octet_decuplet_zero_fit_arms": {
+      "selected": "none",
+      "bag_hyperfine_brackets_pdg_Delta_minus_N": true,
+      "arms": [
+        {
+          "arm_id": "arm1_qou_bag_at_mu_mc",
+          "hyperfine_scale_source": "16 alpha_s(m_c) M_mag(x_0) / R_Bor [mu = m_c(m_c) = 1275.7 MeV]",
+          "constituent_parameters_MeV": {
+            "m_u_const_85dps": "359.5110435702756777827115809942615449107924019766982483828596741148564941084093778184",
+            "m_s_const_85dps": "536.5643612748917727827115809942615449107924019766982483828596741148564941084093778184",
+            "x_eq_mu_over_ms_85dps": "0.6700240819499593453028059624495485237345902703470335239823208325743397760147177877709",
+            "A_B_hyperfine_85dps": "46.54099885519438702959934766092821157745906864336491504952634078152316077507604448507",
+            "Delta_minus_N_MeV": "279.245993131"
+          },
+          "masses": {
+            "N": {
+              "pred_MeV_85dps": "938.9101341452438722593367",
+              "pdg24_MeV": "938.918754",
+              "rel_err_pct": "-0.000918062"
+            },
+            "Lambda": {
+              "pred_MeV_85dps": "1115.9634518498599672593367",
+              "pdg24_MeV": "1115.683",
+              "rel_err_pct": "0.0251372"
+            },
+            "Sigma": {
+              "pred_MeV_85dps": "1177.393087146694603185395192976760490807647217827956816110977791531027162360245586705",
+              "pdg24_MeV": "1193.15",
+              "rel_err_pct": "-1.32061"
+            },
+            "Xi": {
+              "pred_MeV_85dps": "1328.799162278531427885356045516166951611198047531763457378844172009178983227371152974",
+              "pdg24_MeV": "1318.28",
+              "rel_err_pct": "0.797946"
+            },
+            "Delta": {
+              "pred_MeV_85dps": "1218.15612727641019443693278596556926946475441186018949029715804468913896465045626691",
+              "pdg24_MeV": "1232.0",
+              "rel_err_pct": "-1.12369"
+            },
+            "Sigma_star": {
+              "pred_MeV_85dps": "1364.494627332608971473903539477189024060930802946211082241669148923625383470333473558",
+              "pdg24_MeV": "1384.57",
+              "rel_err_pct": "-1.44994"
+            },
+            "Xi_star": {
+              "pred_MeV_85dps": "1515.900702464445796173864392016595484864481632650017723509535529401777204337459039827",
+              "pdg24_MeV": "1533.4",
+              "rel_err_pct": "-1.14121"
+            },
+            "Omega": {
+              "pred_MeV_85dps": "1672.374352671920668536815343583788651875406900971609414100757186123594427251832965717",
+              "pdg24_MeV": "1672.45",
+              "rel_err_pct": "-0.00452314"
+            }
+          },
+          "mean_abs_rel_err_7_predicted_baryons_pct": "0.837579",
+          "stage_t2_certificates": {
+            "sakharov_zeldovich_sum_rule_residual": "0.0",
+            "gmo_hyperfine_positive_val_MeV": "10.1351501513",
+            "gmo_identity_residual": "0.0",
+            "lipkin_federman_rubinstein_residual": "0.0",
+            "flint_vs_mpmath_max_diff": "4.31156666261e-87"
+          }
+        },
+        {
+          "arm_id": "arm2_qou_bag_at_mu_4_over_RBor",
+          "hyperfine_scale_source": "16 alpha_s(4/R_Bor) M_mag(x_0) / R_Bor [mu = M_p/G_q = 1023.5 MeV]",
+          "constituent_parameters_MeV": {
+            "m_u_const_85dps": "367.2640815639171419570502599099183570563379367565198159578028856254179000280022278105",
+            "m_s_const_85dps": "544.3173992685332369570502599099183570563379367565198159578028856254179000280022278105",
+            "x_eq_mu_over_ms_85dps": "0.6747241261393727528298749224679930819818833259979049903680797867874998417788357663733",
+            "A_B_hyperfine_85dps": "54.29403684883585120393802657658502372300460342318648262446955229208456669466889447719",
+            "Delta_minus_N_MeV": "325.764221093"
+          },
+          "masses": {
+            "N": {
+              "pred_MeV_85dps": "938.9101341452438722593367",
+              "pdg24_MeV": "938.918754",
+              "rel_err_pct": "-0.000918062"
+            },
+            "Lambda": {
+              "pred_MeV_85dps": "1115.9634518498599672593367",
+              "pdg24_MeV": "1115.683",
+              "rel_err_pct": "0.0251372"
+            },
+            "Sigma": {
+              "pred_MeV_85dps": "1186.605612975564679279440594550306216314347824467944957823039569560656327918349815622",
+              "pdg24_MeV": "1193.15",
+              "rel_err_pct": "-0.548497"
+            },
+            "Xi": {
+              "pred_MeV_85dps": "1334.082397790220126170967786832623023053197174487784185197418956022393016126318486664",
+              "pdg24_MeV": "1318.28",
+              "rel_err_pct": "1.19871"
+            },
+            "Delta": {
+              "pred_MeV_85dps": "1264.674355238258979482964859459510142338027620539118895746817313752507400168013366863",
+              "pdg24_MeV": "1232.0",
+              "rel_err_pct": "2.65214"
+            },
+            "Sigma_star": {
+              "pred_MeV_85dps": "1406.406592380022718472912912184357034180853708305146416835297528972179236208838459052",
+              "pdg24_MeV": "1384.57",
+              "rel_err_pct": "1.57714"
+            },
+            "Xi_star": {
+              "pred_MeV_85dps": "1553.883377194678165364440104466673840919703058324985644209676915433915924416807130093",
+              "pdg24_MeV": "1533.4",
+              "rel_err_pct": "1.33581"
+            },
+            "Omega": {
+              "pred_MeV_85dps": "1707.104709682225320157546436306460562554575670598636577869955473137717464791919379987",
+              "pdg24_MeV": "1672.45",
+              "rel_err_pct": "2.07209"
+            }
+          },
+          "mean_abs_rel_err_7_predicted_baryons_pct": "1.34422",
+          "stage_t2_certificates": {
+            "sakharov_zeldovich_sum_rule_residual": "0.0",
+            "gmo_hyperfine_positive_val_MeV": "11.4890953458",
+            "gmo_identity_residual": "0.0",
+            "lipkin_federman_rubinstein_residual": "0.0",
+            "flint_vs_mpmath_max_diff": "4.99999999999e-87"
+          }
+        },
+        {
+          "arm_id": "arm3_qou_bag_at_mu_MN",
+          "hyperfine_scale_source": "16 alpha_s(M_N) M_mag(x_0) / R_Bor [mu = M_N = 938.9 MeV]",
+          "constituent_parameters_MeV": {
+            "m_u_const_85dps": "371.143113317905243163322591399017114370554437373730596074665564446714338998139886014",
+            "m_s_const_85dps": "548.196431022521338163322591399017114370554437373730596074665564446714338998139886014",
+            "x_eq_mu_over_ms_85dps": "0.677025774548790735832834843470226641359912837810917635967139039601507078442198588985",
+            "A_B_hyperfine_85dps": "58.17306860282395241021035806568378103722110404039726274133223111338100566480655268069",
+            "Delta_minus_N_MeV": "349.038411617"
+          },
+          "masses": {
+            "N": {
+              "pred_MeV_85dps": "938.9101341452438722593367",
+              "pdg24_MeV": "938.918754",
+              "rel_err_pct": "-0.000918062"
+            },
+            "Lambda": {
+              "pred_MeV_85dps": "1115.9634518498599672593367",
+              "pdg24_MeV": "1115.683",
+              "rel_err_pct": "0.0251372"
+            },
+            "Sigma": {
+              "pred_MeV_85dps": "1191.117058946328472538339845962508280019469852710003912745108710914225859612560987408",
+              "pdg24_MeV": "1193.15",
+              "rel_err_pct": "-0.170384"
+            },
+            "Xi": {
+              "pred_MeV_85dps": "1336.661742613171919770563334381249229639300973032059971159797629595590570189134695664",
+              "pdg24_MeV": "1318.28",
+              "rel_err_pct": "1.39437"
+            },
+            "Delta": {
+              "pred_MeV_85dps": "1287.948545762187586720598848394102686223326624242383576447993386680286033988839316084",
+              "pdg24_MeV": "1232.0",
+              "rel_err_pct": "4.54128"
+            },
+            "Sigma_star": {
+              "pred_MeV_85dps": "1427.42505991856942908109727541284854621359169788738162007543903122317310418255882238",
+              "pdg24_MeV": "1384.57",
+              "rel_err_pct": "3.09519"
+            },
+            "Xi_star": {
+              "pred_MeV_85dps": "1572.969743585412876313320763831589495833422818209437678490127949904537814759132530636",
+              "pdg24_MeV": "1533.4",
+              "rel_err_pct": "2.58052"
+            },
+            "Omega": {
+              "pred_MeV_85dps": "1724.582596762717928417269313650325535082819985208551751692060142724380165718560440851",
+              "pdg24_MeV": "1672.45",
+              "rel_err_pct": "3.11714"
+            }
+          },
+          "mean_abs_rel_err_7_predicted_baryons_pct": "2.132",
+          "stage_t2_certificates": {
+            "sakharov_zeldovich_sum_rule_residual": "0.0",
+            "gmo_hyperfine_positive_val_MeV": "12.1363390209",
+            "gmo_identity_residual": "0.0",
+            "lipkin_federman_rubinstein_residual": "0.0",
+            "flint_vs_mpmath_max_diff": "4.95926388129e-87"
+          }
+        }
+      ]
+    },
+    "pdg24_sum_rules_and_obstructions": {
+      "sakharov_zeldovich_lhs_MeV": "615.241",
+      "sakharov_zeldovich_rhs_MeV": "586.162492",
+      "sakharov_zeldovich_rel_diff_pct": "4.96083",
+      "lipkin_baryon_Lambda_minus_N_MeV": "176.764246",
+      "lipkin_meson_KstarK_minus_rhopi_avg_MeV": "175.8341525",
+      "lipkin_rel_diff_pct": "-0.526177",
+      "gmo_pdg24_2N_2Xi_minus_3Lambda_Sigma_MeV": "-25.801492",
+      "decuplet_spacings_d1_d2_d3_MeV": [
+        "152.57",
+        "148.83",
+        "139.05"
+      ],
+      "decuplet_2nd_diffs_MeV": [
+        "-3.74",
+        "-9.78"
+      ],
+      "wavefunction_density_ratio_psiM_over_psiB": "1.62674"
+    },
+    "meson_hyperfine_and_hqet_bridge": {
+      "pdg24_six_meson_pairs": [
+        {
+          "pair": "rho_minus_pi",
+          "M_V_MeV": "775.26",
+          "M_P_MeV": "139.57039",
+          "delta_M_MeV": "635.68961",
+          "M_V_sq_minus_M_P_sq_GeV2": "0.581548173835",
+          "spin_avg_M_MeV": "616.3375975"
+        },
+        {
+          "pair": "Kstar_minus_K",
+          "M_V_MeV": "891.67",
+          "M_P_MeV": "493.677",
+          "delta_M_MeV": "397.993",
+          "M_V_sq_minus_M_P_sq_GeV2": "0.551358408571",
+          "spin_avg_M_MeV": "792.17175"
+        },
+        {
+          "pair": "Dstar_minus_D",
+          "M_V_MeV": "2010.26",
+          "M_P_MeV": "1869.66",
+          "delta_M_MeV": "140.6",
+          "M_V_sq_minus_M_P_sq_GeV2": "0.545516752",
+          "spin_avg_M_MeV": "1975.11"
+        },
+        {
+          "pair": "Bstar_minus_B",
+          "M_V_MeV": "5324.75",
+          "M_P_MeV": "5279.41",
+          "delta_M_MeV": "45.34",
+          "M_V_sq_minus_M_P_sq_GeV2": "0.4807926144",
+          "spin_avg_M_MeV": "5313.415"
+        },
+        {
+          "pair": "Jpsi_minus_etac",
+          "M_V_MeV": "3096.9",
+          "M_P_MeV": "2984.1",
+          "delta_M_MeV": "112.8",
+          "M_V_sq_minus_M_P_sq_GeV2": "0.6859368",
+          "spin_avg_M_MeV": "3068.7"
+        },
+        {
+          "pair": "Upsilon_minus_etab",
+          "M_V_MeV": "9460.4",
+          "M_P_MeV": "9398.7",
+          "delta_M_MeV": "61.7",
+          "M_V_sq_minus_M_P_sq_GeV2": "1.16360647",
+          "spin_avg_M_MeV": "9444.975"
+        }
+      ],
+      "hqet_chromomagnetic_ratio_qou_85dps": "0.8348612694086741886225011950511452360580582820932046046600562164546747922086898801787",
+      "hqet_chromomagnetic_ratio_pdg24": "0.881352612248",
+      "hqet_chromomagnetic_rel_diff_pct": "-5.275",
+      "heavy_light_mb_over_mc_qou_85dps": "3.211202683786667105229180117538181312653906586688249462637136421004886604247291837667",
+      "heavy_light_DstarD_over_BstarB_pdg24": "3.10101455668",
+      "heavy_light_linear_rel_diff_pct": "3.55329",
+      "quarkonium_pdg24_ratio_Jpsi_over_Ups": "1.8282",
+      "quarkonium_coulomb_alpha_s4_m_ratio": "2.31358",
+      "quarkonium_linear_alpha_s_over_m_ratio": "5.30159",
+      "bottomonium_2_mb_pole_2loop_MeV": "9356.48244672",
+      "bottomonium_pdg24_spin_avg_MeV": "9444.975",
+      "bottomonium_rel_diff_pct": "-0.936927"
+    },
+    "flint_384bit_vs_mpmath_crosscheck": {
+      "flint_prec_bits": 384,
+      "max_abs_diff_core": "1.15403483122e-90",
+      "max_abs_diff_baryons": "4.99999999999e-87",
+      "max_abs_diff_hqet": "4.88003175152e-91",
+      "max_abs_diff_overall": "4.99999999999e-87"
+    },
+    "elapsed_ms": 26
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
