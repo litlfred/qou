@@ -4832,6 +4832,7 @@ import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
+import QOU.StandardModel.GMORCondensateGMOOctetAndBanksCasherBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HeavyMesonLeptonicAndHQETBridge
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
@@ -12688,6 +12689,7 @@ import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
 
 import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
+import QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge
 import QOU.StandardModel.PseudoscalarLeptonicHelicitySuppressionBridge
 import QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge
 
