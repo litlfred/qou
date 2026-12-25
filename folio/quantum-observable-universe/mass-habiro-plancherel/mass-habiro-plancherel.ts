@@ -72,6 +72,7 @@ export default chapter({
         "y-lambda-closed-form-wenzl-bridge-table1-data",
         "y-lambda-closed-form-wenzl-bridge-table3-data",
         "two-row-stratum",
+        "two-row-stratum-scope",
         "two-row-projection",
         "macdonald-hook-telescope",
         "macdonald-hook-telescope-proof",

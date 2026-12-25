@@ -429,6 +429,7 @@ export default chapter({
         "fivefold-affine-charts-generations",
         "bring-kepler-small-stellated",
         "bring-systole-torus-skein",
+        "h2-wire-field-remark",
         "poincare-sphere-ohtsuki-slope-prior-art",
         "hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
         "bring-s5-isotropy-and-lattice-greens-pole",
