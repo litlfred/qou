@@ -520,6 +520,21 @@ def main() -> None:
             tolerance="1e-95",
             source="Independent 120-dps FLINT arb vs 105-dps mpmath cross-check",
         )
+        f29w12_d = json.loads(
+            (HERE / "qou-substrate-boundstate-qed-and-crossing-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]
+        f29w12_afb0_local = (flint.arb(3) / flint.arb(4)) * ((flint.arb(2) * v_l * a_l) / (v_l**2 + a_l**2)) ** 2
+        f29w12_max_rel = max(
+            abs(f29w12_afb0_local - flint.arb(f29w12_d["pillar4_gamma_z_afb_asymmetry_85dps"]["A_FB_0_l_Zpole_QOU"])),
+            abs((flint.arb(1) / alpha_0) - flint.arb(f29w12_d["pillar1_positronium_annihilation_85dps"]["alpha_inv_FormC"])) * alpha_0,
+        )
+        wb.add_assertion(
+            "f29_wave12_discrete_substrate_gamma_z_afb_cross_cert",
+            computed=_arb_str(f29w12_max_rel, 16),
+            expected="0",
+            tolerance="1e-80",
+            source="QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge (qou-substrate-boundstate-qed-and-crossing-bridge.witness.json)",
+        )
 
         elapsed_ms = int((time.monotonic() - t0) * 1000)
 
@@ -528,6 +543,13 @@ def main() -> None:
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge",
+            "f29_wave12_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+                "cross_cert_max_rel_diff": _arb_str(f29w12_max_rel, 16),
+                "tolerance": "1e-80",
+                "status": "certified_exact_gamma_z_afb_substrate_continuum_law",
+            },
             "precision": {
                 "flint_dps": FLINT_DPS,
                 "mpmath_crosscheck_dps": WORK_DPS,
