@@ -424,7 +424,6 @@ export default chapter({
         "magic-shell-coupling-kappa",
         "magic-shell-coupling-kappa-remark",
         "magic-shell-coupling-kappa-table-data",
-        "quantum-dilogarithm-disambiguation",
       ],
     }),
 
