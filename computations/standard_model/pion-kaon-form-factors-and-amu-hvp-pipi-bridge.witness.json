@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:30:07.303238+00:00",
-  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "computedAt": "2026-12-25T12:12:26.354608+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "All 8 SymPy exact VMD, Gounaris-Sakurai, and HVP Jacobian identities have zero defect",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 89,
   "computation": "pion-kaon-form-factors-and-amu-hvp-pipi-bridge",
   "scriptFile": "pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py",
-  "scriptHash": "654e81fbbd7b",
-  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "scriptHash": "46a14cb8fd69",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -305,7 +305,38 @@
       "out_dps": 85,
       "max_arb_ball_radius": "3.53750e-91"
     },
-    "elapsed_ms": 7719
+    "elapsed_ms": 9364,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "r_pi_fm": {
+          "value": "0.659",
+          "uncertainty": "0.004",
+          "unit": "fm",
+          "citation": "PDG 2024"
+        },
+        "r_Kp_fm": {
+          "value": "0.560",
+          "uncertainty": "0.031",
+          "unit": "fm",
+          "citation": "PDG 2024"
+        },
+        "r2_K0_fm2": {
+          "value": "-0.077",
+          "uncertainty": "0.010",
+          "unit": "fm^2",
+          "citation": "PDG 2024"
+        },
+        "a_mu_HVP_pipi_e10": {
+          "value": "506.0",
+          "uncertainty": "3.4",
+          "unit": "10^-10",
+          "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020) & PDG 2024"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

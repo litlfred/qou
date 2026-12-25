@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:19:57.048704+00:00",
-  "commitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "computedAt": "2026-12-25T12:13:17.591613+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 71,
   "computation": "gamow-teller-ikeda-and-solar-capture",
   "scriptFile": "gamow_teller_ikeda_and_solar_capture_probe.py",
-  "scriptHash": "4e61207f3fed",
-  "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "scriptHash": "e1c5b55ba1e4",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -372,7 +372,41 @@
       "mpmath_vs_flint_P_ee_8B_diff": "1.3976509033e-86",
       "mpmath_vs_flint_208Pb_NGK_diff_MeV": "5.24617243062e-89",
       "mpmath_vs_flint_Q_GT_90Zr_surf_diff": "8.05228469216e-87",
-      "elapsed_ms": 138
+      "elapsed_ms": 225
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "Q_EC_37Ar_to_37Cl_keV": {
+          "value": "813.87",
+          "unit": "keV",
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "Q_EC_71Ge_to_71Ga_keV": {
+          "value": "232.47",
+          "unit": "keV",
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "Cl37_Homestake_rate_SNU": {
+          "value": "2.56",
+          "uncertainty": "0.23",
+          "unit": "SNU",
+          "citation": "Homestake (Cleveland et al., ApJ 496, 1998) & PDG 2024"
+        },
+        "Ga71_GALLEX_GNO_SAGE_rate_SNU": {
+          "value": "67.6",
+          "uncertainty": "3.7",
+          "unit": "SNU",
+          "citation": "GALLEX/GNO & SAGE & PDG 2024"
+        },
+        "Q_GT_90Zr_RCNP": {
+          "value": "0.88",
+          "uncertainty": "0.06",
+          "citation": "RCNP (Wakasa et al., PRC 55, 1997) & ENSDF"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
