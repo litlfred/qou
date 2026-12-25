@@ -266,8 +266,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # Zero-fit electromagnetic and 1-loop RG scales at local patch benchmark q_0 (selected = "none")
     h_hab = d0 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_0 = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     inv_alpha_em_0 = one / alpha_em_0
 
@@ -903,6 +904,20 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024 & LEP/SLD Z-pole neutral-current benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "sin2_theta_eff_lept": {"value": "0.23153", "uncertainty": "0.00016", "unit": "dimensionless", "citation": "LEP/SLD Electroweak Working Group & PDG 2024"},
+                    "A_l_SLD_LEP": {"value": "0.1499", "uncertainty": "0.0018", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "A_b_LEP_SLD": {"value": "0.923", "uncertainty": "0.020", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "A_c_LEP_SLD": {"value": "0.670", "uncertainty": "0.027", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "N_nu_invisible_Z": {"value": "2.9840", "uncertainty": "0.0082", "unit": "generations", "citation": "LEP-1 & PDG 2024"},
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")
     return 0

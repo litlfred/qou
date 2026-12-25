@@ -82,7 +82,7 @@ def main():
     q = Q_MP
     qbra = lambda n: (q**n - q**(-n)) / (q - q**(-1))  # noqa: E731
 
-    CODATA_alpha_inv = _ALPHA_EM_INV  # CODATA 2018
+    CODATA_alpha_inv = _ALPHA_EM_INV  # CODATA 2022
     CODATA_sigma_ppb = 0.15                  # σ/α ≈ 1.5e-10 = 0.15 ppb
 
     # ─── A. Bare tree term ──────────────────────────────────────────────
@@ -176,7 +176,7 @@ def main():
     )
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
-        "CODATA_alpha_inv": "137.035999084",
+        "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
         "CODATA_sigma_ppb": 0.15,
         "g_Bring": 4,
     })

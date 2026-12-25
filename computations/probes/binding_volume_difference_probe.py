@@ -608,7 +608,10 @@ def main():
             "value that refutes the claim and hid C never having run."
         ),
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates hyperbolic-volume difference binding test at canonical proton anchor q_parameter.Q_MP",
+    })
 
 
 if __name__ == "__main__":

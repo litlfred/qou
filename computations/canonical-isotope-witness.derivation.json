@@ -33,7 +33,7 @@
       "jet_order": 0,
       "gb_filtration_level": 0,
       "citation": "manuscript",
-      "notes": "script: computations/alpha/alpha_cluster_recursion.py — supplies B(nα) for the α-conjugate rows. Coverage is exactly Z = N with A = 4n; every other row falls back to L1 or has no layer coverage, which the shard marks per row."
+      "notes": "script: computations/_deprecated/alpha_cluster_recursion.py — supplies B(nα) for the α-conjugate rows. Coverage is exactly Z = N with A = 4n; every other row falls back to L1 or has no layer coverage, which the shard marks per row."
     },
     {
       "name": "Nucleon mass ratios (m_e-scaled)",

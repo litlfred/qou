@@ -81,7 +81,7 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 
 def constants():
@@ -135,6 +135,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, h, alpha, z, delta, d, e, L, L_nowr = constants()
     raw = ame()
 
@@ -269,7 +274,9 @@ def main() -> int:
     print("A CONFLATION HAZARD — flagged so nobody 'notices' it later")
     print("-" * 78)
     qbeta_model = mp.mpf("0.7836")      # np-discrepancy-resolution.md
-    qbeta_codata = mp.mpf("0.7823334093099085")
+    # Registry Q_beta (CODATA 2022, cal-3-q-beta witness); was a typed
+    # CODATA-2018-era 0.7823334093099085 (bean qou-q5pf).
+    from codata_constants import Q_BETA_MEV as qbeta_codata
     print(f"  Q_beta (model, np-discrepancy-resolution)  = {fmt(qbeta_model, 6)} MeV")
     print(f"  Q_beta (CODATA)                            = "
           f"{fmt(qbeta_codata, 8)} MeV")

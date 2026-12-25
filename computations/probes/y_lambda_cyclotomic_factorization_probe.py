@@ -132,7 +132,7 @@ def main() -> int:
         "y-lambda-cyclotomic-factorization-probe",
         engine="sympy+mpmath",
     )
-    set_compute_dps()   # canonical dps; was a sub-canonical mp.dps = 50
+    set_compute_dps()   # canonical dps; was sub-canonical 50 dps
 
     r = sp.symbols("r", positive=True)
     q_sym = sp.symbols("q", positive=True)

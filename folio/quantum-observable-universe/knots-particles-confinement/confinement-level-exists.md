@@ -1,3 +1,5 @@
-*Let $K$ be a closed braid with normal form $T_w \in H_{n(K)}(q)$ at $q$ in the generic locus, so that the central primitive idempotents $e_\lambda$, $\lambda \vdash n(K)$, of $H_{n(K)}(q)$ sum to $1$. Then $T_w$ lies in the top level $J^{m}(q)$ of the [confinement filtration](#def:confinement-level), and the :refterm[confinement level]{#confinement-level} $\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}$ exists, is at most $m$, and is unique.*
+*Let $K$ be a closed braid with normal form $T_w \in H_{n(K)}(q)$, and let the Markov trace be $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$ with energy indices $\mathrm{lev}(\lambda) \le m$. Then the :refterm[confinement level]{#confinement-level} $\ell(K, q)$ exists and is at most $m$; it is the least $\ell$ such that $y_\lambda \chi^\lambda(T_w) = 0$ for every $\lambda$ with $\mathrm{lev}(\lambda) > \ell$; and the trace of $T_w$ is carried by the blocks at or below it,*
 
-The membership $T_w \in J^{m}(q)$ comes from the definition: the filtration sums the Wedderburn blocks of $H_{n(K)}(q)$ by energy, and every block energy is at most the top value $E_m(q)$, so the top level is the whole algebra.
+$$
+  \mathrm{tr}_M(T_w) \;=\; \sum_{\mathrm{lev}(\lambda) \le \ell(K, q)} y_\lambda\, \chi^\lambda(T_w).
+$$

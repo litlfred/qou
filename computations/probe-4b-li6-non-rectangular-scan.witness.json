@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.3",
-  "computedAt": "2026-06-02T20:20:25.206352+00:00",
-  "commitSha": "41f1b2a404de0759b15e4ddd8dbfa55deca21f23",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T13:44:17.413321+00:00",
+  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
   "assertions": [
     {
       "name": "no_non_rectangular_beats_rectangular_at_a6",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 12,
   "computation": "probe-4b-li6-non-rectangular-scan",
   "scriptFile": "probe_4b_li6_non_rectangular_scan.py",
-  "scriptHash": "1197e5231e0a",
-  "scriptCommitSha": "5a44813463430491fdc8cd8cd5a97a404b5e7e9d",
+  "scriptHash": "042f6254f68f",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,11 +26,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.3",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probe_4b_li6_non_rectangular_scan.py"
+    ],
+    "reproduce": "python3 -u computations/probe_4b_li6_non_rectangular_scan.py"
   },
   "description": "Scans a curated set of non-rectangular ⁶Li partitions and tests whether any has min_eig more negative than the rectangular pair's −96.52. Strengthens or falsifies the rectangular-form conjecture at A=6 with a finite cheap scan.",
   "contentBlock": "conj:atom-braid-exterior-algebra",
@@ -43,10 +51,10 @@
           9
         ],
         "dim": 4862,
-        "min_eig": -60.48762805369589,
-        "max_eig": 78.45257354131634,
-        "build_s": 0.4004237651824951,
-        "eig_s": 0.17086434364318848,
+        "min_eig": -4.554731844525587,
+        "max_eig": 4.123464365189457,
+        "build_s": 0.289731502532959,
+        "eig_s": 0.3641960620880127,
         "beats_rectangular": false
       },
       {
@@ -62,10 +70,10 @@
           2
         ],
         "dim": 4862,
-        "min_eig": -78.70300634880222,
-        "max_eig": 74.82919463427965,
-        "build_s": 0.4004549980163574,
-        "eig_s": 0.1974043846130371,
+        "min_eig": -2.574196194151429,
+        "max_eig": 2.2686101058608164,
+        "build_s": 0.37491750717163086,
+        "eig_s": 0.1933760643005371,
         "beats_rectangular": false
       },
       {
@@ -74,10 +82,10 @@
           8
         ],
         "dim": 11934,
-        "min_eig": -64.65133677370808,
-        "max_eig": 75.02770422052666,
-        "build_s": 0.9204111099243164,
-        "eig_s": 0.48077940940856934,
+        "min_eig": -4.868128164986128,
+        "max_eig": 4.449508461791463,
+        "build_s": 0.769385576248169,
+        "eig_s": 0.7345483303070068,
         "beats_rectangular": false
       },
       {
@@ -86,10 +94,10 @@
           7
         ],
         "dim": 13260,
-        "min_eig": -59.37266529703405,
-        "max_eig": 68.08367639056985,
-        "build_s": 1.0521483421325684,
-        "eig_s": 0.45076489448547363,
+        "min_eig": -5.245756478089085,
+        "max_eig": 4.677378504098613,
+        "build_s": 0.7395730018615723,
+        "eig_s": 0.6697063446044922,
         "beats_rectangular": false
       },
       {
@@ -98,10 +106,10 @@
           6
         ],
         "dim": 9996,
-        "min_eig": -53.27572884895665,
-        "max_eig": 59.03402029828035,
-        "build_s": 0.7683918476104736,
-        "eig_s": 0.2959403991699219,
+        "min_eig": -5.518396826435165,
+        "max_eig": 4.928808283035839,
+        "build_s": 0.5813417434692383,
+        "eig_s": 0.5123183727264404,
         "beats_rectangular": false
       },
       {
@@ -111,10 +119,10 @@
           1
         ],
         "dim": 22848,
-        "min_eig": -50.45080577714219,
-        "max_eig": 52.24078896322868,
-        "build_s": 1.7710175514221191,
-        "eig_s": 1.0805017948150635,
+        "min_eig": -6.465162641797715,
+        "max_eig": 5.468350673966673,
+        "build_s": 1.3527534008026123,
+        "eig_s": 1.2618300914764404,
         "beats_rectangular": false
       },
       {
@@ -124,10 +132,10 @@
           2
         ],
         "dim": 29172,
-        "min_eig": -52.30922140519555,
-        "max_eig": 53.05472823739235,
-        "build_s": 2.2553257942199707,
-        "eig_s": 1.6057560443878174,
+        "min_eig": -7.582392407110921,
+        "max_eig": 6.411922390797509,
+        "build_s": 1.879471778869629,
+        "eig_s": 1.1197004318237305,
         "beats_rectangular": false
       },
       {
@@ -138,10 +146,10 @@
           1
         ],
         "dim": 29835,
-        "min_eig": -53.374605239889334,
-        "max_eig": 53.93905064213072,
-        "build_s": 2.3858602046966553,
-        "eig_s": 1.7902271747589111,
+        "min_eig": -7.371262147033169,
+        "max_eig": 6.338422598833817,
+        "build_s": 1.9197392463684082,
+        "eig_s": 1.4923477172851562,
         "beats_rectangular": false
       },
       {
@@ -150,10 +158,10 @@
           2
         ],
         "dim": 135,
-        "min_eig": -13.890474726410153,
-        "max_eig": 17.56994129434454,
-        "build_s": 0.020681142807006836,
-        "eig_s": 0.05904889106750488,
+        "min_eig": -4.172536308874235,
+        "max_eig": 5.057967512198268,
+        "build_s": 0.01177525520324707,
+        "eig_s": 0.04737043380737305,
         "beats_rectangular": false
       },
       {
@@ -162,10 +170,10 @@
           3
         ],
         "dim": 663,
-        "min_eig": -24.929912308670545,
-        "max_eig": 28.44626337622911,
-        "build_s": 0.059906721115112305,
-        "eig_s": 0.06179094314575195,
+        "min_eig": -5.958378269135308,
+        "max_eig": 5.199902026444674,
+        "build_s": 0.046854496002197266,
+        "eig_s": 0.07634711265563965,
         "beats_rectangular": false
       },
       {
@@ -174,10 +182,10 @@
           4
         ],
         "dim": 2244,
-        "min_eig": -35.65104267324319,
-        "max_eig": 38.62495425356223,
-        "build_s": 0.1710340976715088,
-        "eig_s": 0.09407806396484375,
+        "min_eig": -6.1895093896716995,
+        "max_eig": 5.217018578391829,
+        "build_s": 0.15175390243530273,
+        "eig_s": 0.15460491180419922,
         "beats_rectangular": false
       },
       {
@@ -187,10 +195,10 @@
           1
         ],
         "dim": 136,
-        "min_eig": -14.823739945670187,
-        "max_eig": 18.379402457773416,
-        "build_s": 0.01375889778137207,
-        "eig_s": 0.033478736877441406,
+        "min_eig": -4.196281614697,
+        "max_eig": 5.287545177230186,
+        "build_s": 0.01186060905456543,
+        "eig_s": 0.04862403869628906,
         "beats_rectangular": false
       },
       {
@@ -200,10 +208,10 @@
           2
         ],
         "dim": 136136,
-        "min_eig": -88.95455660033761,
-        "max_eig": 92.55850730123838,
-        "build_s": 11.147210359573364,
-        "eig_s": 5.691107988357544,
+        "min_eig": -5.200641174160245,
+        "max_eig": 4.921796022334503,
+        "build_s": 10.070923089981079,
+        "eig_s": 13.518843650817871,
         "beats_rectangular": false
       },
       {
@@ -213,10 +221,10 @@
           3
         ],
         "dim": 56100,
-        "min_eig": -62.438493457162096,
-        "max_eig": 63.58116059313649,
-        "build_s": 4.409866809844971,
-        "eig_s": 2.9181225299835205,
+        "min_eig": -7.587517448058369,
+        "max_eig": 5.989332239864162,
+        "build_s": 3.9761452674865723,
+        "eig_s": 2.4784274101257324,
         "beats_rectangular": false
       },
       {
@@ -227,10 +235,10 @@
           2
         ],
         "dim": 58344,
-        "min_eig": -64.77104880244674,
-        "max_eig": 64.75890036815723,
-        "build_s": 4.654920816421509,
-        "eig_s": 2.8130321502685547,
+        "min_eig": -7.350702184423906,
+        "max_eig": 6.285500560999582,
+        "build_s": 4.204808712005615,
+        "eig_s": 2.9097228050231934,
         "beats_rectangular": false
       },
       {
@@ -240,14 +248,20 @@
           1
         ],
         "dim": 53040,
-        "min_eig": -59.859903967688865,
-        "max_eig": 62.27917335057157,
-        "build_s": 4.079206705093384,
-        "eig_s": 2.5466411113739014,
+        "min_eig": -6.427188874387023,
+        "max_eig": 5.448726490225282,
+        "build_s": 3.661022663116455,
+        "eig_s": 3.360689163208008,
         "beats_rectangular": false
       }
     ],
-    "benchmark_rectangular_min_eig": -96.52
+    "benchmark_rectangular_min_eig": -96.52,
+    "lean_uniqueness_ref": {
+      "nucleus": "⁶Li",
+      "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
+    }
   },
   "caveats": [
     "Scan covers 16 of p(18)=385 partitions. Skipped shapes with d_λ > 30,000 (too slow for Lanczos at >60s each). Cannot strictly confirm rectangular is THE dominant; only that no scanned non-rectangular beats it."

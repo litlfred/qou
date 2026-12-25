@@ -169,20 +169,47 @@ def channel_value(e: int, q, nterms: int = 6000) -> mpf:
 # ────────────────────────────────────────────────────────────────────────────
 # (D) Bessel-row gate machinery
 # ────────────────────────────────────────────────────────────────────────────
+_HAHN_EXTON_CACHE: dict[tuple, tuple] = {}
+
+
+def _hahn_exton_coeffs(nu: int, q, kmax: int) -> tuple:
+    key = (nu, mp.nstr(q, mp.dps + 5), mp.dps, kmax)
+    cached = _HAHN_EXTON_CACHE.get(key)
+    if cached is not None:
+        return cached
+    pref_q = qp(q ** (nu + 1), q) / qp(q, q)
+    coeffs = [mpf(1)]
+    c = mpf(1)
+    qk = mpf(1)
+    qnu = q ** nu
+    for k in range(1, kmax):
+        qk_next = qk * q
+        qnu *= q
+        c *= -qk / ((1 - qk_next) * (1 - qnu))
+        coeffs.append(c)
+        qk = qk_next
+    res = (pref_q, coeffs)
+    _HAHN_EXTON_CACHE[key] = res
+    return res
+
+
 def hahn_exton_J(nu: int, x, q, kmax: int = 400):
     """Hahn–Exton (third Jackson) q-Bessel J_ν(x;q) = x^ν (q^{ν+1};q)_∞/(q;q)_∞ ·
     Σ_k (−1)^k q^{k(k−1)/2}/[(q;q)_k(q^{ν+1};q)_k] (q x²)^k  (corpus convention, validated in
     qbeta_qbessel_contiguity_cfinite.py)."""
-    pref = x ** nu * qp(q ** (nu + 1), q) / qp(q, q)
+    pref_q, coeffs = _hahn_exton_coeffs(nu, q, kmax)
+    pref = x ** nu * pref_q
     z = q * x * x
-    term = mpf(1)
+    z_pow = mpf(1)
     s = mpf(1)
+    tol = mpf("1e-45")
     for k in range(1, kmax):
-        term *= -q ** (k - 1) * z / ((1 - q ** k) * (1 - q ** (nu + k)))
+        z_pow *= z
+        term = coeffs[k] * z_pow
         s += term
         # the alternating series peaks ~1e20 internally before q^{k(k-1)/2} wins; only stop
         # once well past the peak (k>50) and the term is absolutely negligible
-        if k > 50 and abs(term) < mpf("1e-45"):
+        if k > 50 and abs(term) < tol:
             break
     return pref * s
 
@@ -378,10 +405,9 @@ def run():
         ("hahn_exton_Je_dq", he_row, D_Q_TARGETS, 10, mpf("0.01"), 60),
         ("hahn_exton_Je_pair_dq", he_row_pair, D_Q_TARGETS, 10, mpf("0.01"), 60),
     ):
-        mp.dps = dps
-        passed, nroots, best = gate_row(fn, tg, x_max=xmax, grid=grid)
+        with mp.workdps(max(dps, mp.dps)):
+            passed, nroots, best = gate_row(fn, tg, x_max=xmax, grid=grid)
         gates[name] = {"passed": passed, "n_roots": nroots, "best": best}
-    set_compute_dps()
     out["bessel_row_gates"] = gates
     out["any_bessel_row_passed"] = any(g["passed"] for g in gates.values())
     return out
@@ -389,8 +415,8 @@ def run():
 
 def report(res):
     print("# s013 — q-Bessel value-map gate: derived residue character, channels, row gates\n")
-    print(f"q₀ = {res['q0']:.10f}   1/q₀ = {res['inv_q0']:.10f}   "
-          f"q̂ = 1/q₀² = {res['qhat']:.10f}\n")
+    print(f"q₀ = {mp.nstr(res['q0'], 11)}   1/q₀ = {mp.nstr(res['inv_q0'], 11)}   "
+          f"q̂ = 1/q₀² = {mp.nstr(res['qhat'], 11)}\n")
 
     print("## (A) Colored LR residue character — DERIVED exactly (sympy) + verified (50 dps)\n")
     print("| α | support (1..30) | signs on support | fold consistent (odd, 60-per.) "
@@ -400,7 +426,7 @@ def report(res):
         sgns = ", ".join(f"{r}:{v:+d}" for r, v in c["signs_on_support"].items())
         print(f"| {a} | {{{', '.join(map(str, c['support_1_30']))}}} | {sgns} | "
               f"{c['fold_consistent_odd_periodic']} | {c['all_weights_pm1']} | "
-              f"{c['identity_residual']:.1e} |")
+              f"{mp.nstr(c['identity_residual'], 2)} |")
     print(f"\n- α=1 support = bare validated {{1,11,19,29}}: "
           f"**{res['alpha1_reproduces_bare_support']}**")
     print(f"- α=1 ∪ α=2 = E₈ exponents: **{res['colored_union_is_E8']}**")
@@ -415,8 +441,8 @@ def report(res):
     print("| e | Ψ̃^{(e)}(1/q₀) |")
     print("|--:|--:|")
     for e in E8_EXPONENTS:
-        print(f"| {e} | {res['channels_at_inv_q0'][str(e)]:.8f} |")
-    print(f"\n- bare-channel sum Σ_{{e∈{{1,11,19,29}}}} = {res['bare_channel_sum']:.6f} vs "
+        print(f"| {e} | {mp.nstr(res['channels_at_inv_q0'][str(e)], 9)} |")
+    print(f"\n- bare-channel sum Σ_{{e∈{{1,11,19,29}}}} = {mp.nstr(res['bare_channel_sum'], 7)} vs "
           f"bare Ψ(1/q₀) ≈ 2.3296: **match = {res['bare_sum_matches_bare_invariant']}** — "
           f"decomposition validated.\n")
 
@@ -424,9 +450,9 @@ def report(res):
     print("| e | class | target | channel ratio | pair-sum ratio | pair-diff ratio |")
     print("|--:|---|--:|--:|--:|--:|")
     for s in res["channel_value_screen"]:
-        print(f"| {s['e']} | {s['class']} | {s['target_dq_ratio']:.4f} | "
-              f"{s['channel_ratio']:.4f} | {s['pair_sum_ratio']:.4f} | "
-              f"{s['pair_diff_ratio']:.4f} |")
+        print(f"| {s['e']} | {s['class']} | {mp.nstr(s['target_dq_ratio'], 5)} | "
+              f"{mp.nstr(s['channel_ratio'], 5)} | {mp.nstr(s['pair_sum_ratio'], 5)} | "
+              f"{mp.nstr(s['pair_diff_ratio'], 5)} |")
     print(f"\n- channel REFUTED: {res['channel_refuted']}; pair-sum REFUTED: "
           f"{res['pair_sum_refuted']}; pair-diff REFUTED: {res['pair_diff_refuted']}")
     print("\n### Analytic q→1 gate (anchor-independent)\n")
@@ -434,11 +460,11 @@ def report(res):
     print("|--:|---|")
     for row in res["q1_gate"]["numeric"]:
         r = row["ratios"]
-        print(f"| {row['eps']:.0e} | {r['1']:.4f}, {r['7']:.4f}, {r['11']:.4f}, "
-              f"{r['13']:.4f} |")
+        print(f"| {mp.nstr(row['eps'], 2)} | {mp.nstr(r['1'], 5)}, {mp.nstr(r['7'], 5)}, {mp.nstr(r['11'], 5)}, "
+              f"{mp.nstr(r['13'], 5)} |")
     pred = res["q1_gate"]["L_value_prediction"]
-    print(f"| L(0,χ_e)/L(0,χ_1) = (30−e)/29 | {pred['1']:.4f}, {pred['7']:.4f}, "
-          f"{pred['11']:.4f}, {pred['13']:.4f} |")
+    print(f"| L(0,χ_e)/L(0,χ_1) = (30−e)/29 | {mp.nstr(pred['1'], 5)}, {mp.nstr(pred['7'], 5)}, "
+          f"{mp.nstr(pred['11'], 5)}, {mp.nstr(pred['13'], 5)} |")
     print(f"\n- numeric q→1 ratios match the L-value prediction: "
           f"**{res['q1_matches_L_values']}**")
     print(f"- channel ratios DECREASE in e while targets INCREASE (1→4→5→6): "
@@ -453,9 +479,9 @@ def report(res):
         b = g["best"]
         tgt = "1,4,5,6" if "classical" in name else "d_q"
         if b:
-            print(f"| {name} | {tgt} | {g['n_roots']} | {g['passed']} | {b['x']:.4f} | "
-                  f"{b['ratio_11']:.4f}, {b['ratio_13']:.4f} | "
-                  f"{b['target_11']:.4f}, {b['target_13']:.4f} | {b['max_rel_err']:.2e} |")
+            print(f"| {name} | {tgt} | {g['n_roots']} | {g['passed']} | {mp.nstr(b['x'], 6)} | "
+                  f"{mp.nstr(b['ratio_11'], 5)}, {mp.nstr(b['ratio_13'], 5)} | "
+                  f"{mp.nstr(b['target_11'], 5)}, {mp.nstr(b['target_13'], 5)} | {mp.nstr(b['max_rel_err'], 3)} |")
         else:
             print(f"| {name} | {tgt} | {g['n_roots']} | {g['passed']} | — | — | — | — |")
     print(f"\n- **any single-argument (q-)Bessel row passed: "

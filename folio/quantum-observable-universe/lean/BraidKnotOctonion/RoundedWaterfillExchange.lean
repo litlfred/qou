@@ -77,26 +77,24 @@ theorem rounded_pythagoras (s : Finset ι) (t q : ι → R) (a : R)
   rw [hzero, zero_sub] at habs
   linarith
 
-/-- **Per-coordinate trade-off on the integer grid.** For `x ∈ ℕ`, a gain `ω x` against the
-discrete energy `(L/2)(x² − x)` is at most `ω + ω²/(2L)`. -/
+/-- **Per-coordinate trade-off on the integer grid**, cleared of denominators: for `x ∈ ℕ`,
+`2Lωx − L²(x² − x) ≤ 2Lω + ω²` over any ordered commutative ring. -/
+theorem int_tradeoff_mul (ω L : R) (x : ℕ) (hω : 0 ≤ ω) (hL : 0 ≤ L) :
+    2 * L * (ω * x) - L ^ 2 * ((x : R) ^ 2 - x) ≤ 2 * L * ω + ω ^ 2 := by
+  rcases x with _ | e
+  · simp only [Nat.cast_zero]
+    nlinarith [mul_nonneg hL hω, sq_nonneg ω]
+  · push_cast
+    nlinarith [sq_nonneg (L * e - ω), mul_nonneg (sq_nonneg L) (Nat.cast_nonneg (α := R) e)]
+
+/-- The same trade-off divided by `2L`: a gain `ω x` against the discrete energy
+`(L/2)(x² − x)` is at most `ω + ω²/(2L)`. -/
 theorem int_tradeoff {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (ω L : F) (x : ℕ) (hω : 0 ≤ ω) (hL : 0 < L) :
     ω * x - L / 2 * ((x : F) ^ 2 - x) ≤ ω + ω ^ 2 / (2 * L) := by
   have hL2 : 0 < 2 * L := by linarith
-  have hq : 0 ≤ ω ^ 2 / (2 * L) := div_nonneg (sq_nonneg ω) hL2.le
-  rcases Nat.eq_zero_or_pos x with h | h
-  · subst h; simp; linarith
-  · -- e = x − 1 ≥ 0
-    obtain ⟨e, rfl⟩ : ∃ e, x = e + 1 := ⟨x - 1, by omega⟩
-    push_cast
-    have he : (0 : F) ≤ e := Nat.cast_nonneg e
-    have key : ω * e - L / 2 * (e : F) ^ 2 ≤ ω ^ 2 / (2 * L) := by
-      rw [le_div_iff₀ hL2]
-      nlinarith [sq_nonneg (L * e - ω)]
-    have : L / 2 * (e : F) * 1 ≥ 0 := by
-      have : (0 : F) ≤ L / 2 := by linarith
-      nlinarith
-    nlinarith
+  rw [← sub_le_iff_le_add', le_div_iff₀ hL2]
+  linarith [int_tradeoff_mul ω L x hω hL.le]
 
 /-- **Diagonal exchange.** Let `a d` (cells of a shape on anti-diagonal `d`) and `o d` (the greedy
 fill: full diagonals up to `k`, partial at `k+1`, empty beyond) have the same total, with
@@ -136,14 +134,19 @@ theorem diagonal_exchange (N k : ℕ) (a o : ℕ → R)
       push_cast
       simp
 
+/-- **Extra rows**, cleared of denominators: `8LjA − 4L²j(j − 1) ≤ (2A + L)²` over any ordered
+commutative ring. The difference is the square `(2A + L − 2Lj)²`. -/
+theorem extra_rows_tradeoff_mul (A L j : R) :
+    8 * L * (j * A) - 4 * L ^ 2 * (j * (j - 1)) ≤ (2 * A + L) ^ 2 := by
+  linarith [sq_nonneg (2 * A + L - 2 * L * j)]
+
 /-- **Extra rows.** `j` rows beyond `k` gain `j A` and cost at least `(L/2) j (j − 1)` of hook
 energy; the net is at most `(A + L/2)²/(2L)`. -/
 theorem extra_rows_tradeoff {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (A L j : F) (hL : 0 < L) :
     j * A - L / 2 * (j * (j - 1)) ≤ (A + L / 2) ^ 2 / (2 * L) := by
-  have hL2 : 0 < 2 * L := by linarith
-  rw [le_div_iff₀ hL2]
-  nlinarith [sq_nonneg (L * j - (A + L / 2))]
+  rw [le_div_iff₀ (by linarith)]
+  linarith [extra_rows_tradeoff_mul A L j]
 
 /-- Subtracting the net extra-row gain from the quadratic ceiling yields a non-negative difference. -/
 theorem extra_rows_tradeoff_sub_nonneg {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]

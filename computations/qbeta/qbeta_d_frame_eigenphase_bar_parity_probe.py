@@ -89,10 +89,10 @@ import _path_bridge  # noqa: E402, F401
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
 
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
+with mp.workdps(max(60, mp.mp.dps)):
+    ME = mp.mpf(str(C.M_E_MEV))
+    QCOD = mp.mpf(str(C.Q_BETA_MEV))
 
 
 def _repo_head_sha() -> str:
@@ -168,6 +168,11 @@ def frames(q: mp.mpf) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
 
     sym = bar_parity_defects()

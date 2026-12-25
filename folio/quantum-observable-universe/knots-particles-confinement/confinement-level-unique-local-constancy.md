@@ -1,1 +1,1 @@
-There is local uniqueness in $q$. By the continuity of shadow prices on the generic locus, $\ell(K, q')$ is locally constant on a neighborhood of $q$, except at the boundary variety where some $E(\lambda, q) = 0$.
+There is local uniqueness in $q$. By the continuity of shadow prices and of the trace terms on the generic locus, $\ell(K, q')$ is locally constant on a neighborhood of $q$, except at the boundary variety, where the order of the energies can change, and at the zeros of the trace terms of $T_w$ ([local constancy](#prop:confinement-local-constancy)).

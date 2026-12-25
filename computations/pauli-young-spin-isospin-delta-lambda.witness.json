@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T11:58:25.533260+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 5,
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:52:31.209433+00:00",
+  "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d",
+  "durationMs": 17,
   "computation": "pauli-young-spin-isospin-delta-lambda",
   "scriptFile": "pauli_young_spin_isospin_delta_lambda_probe.py",
-  "scriptHash": "871b20214719",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "0790e7293287",
+  "scriptCommitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,15 +15,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

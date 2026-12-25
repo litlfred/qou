@@ -1,0 +1,273 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T09:16:04.177385+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_95",
+      "computed": "1.774488663e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for r_BCS, jump, Sommerfeld, beta_A"
+    },
+    {
+      "name": "flux_quantum_Phi0_matches_upstream_18978_to_1e_minus_80",
+      "computed": "1.9348963155785484704e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness consistency of Phi_0 = h/(2e) with #18978"
+    },
+    {
+      "name": "bcs_gap_ratio_rBCS_inside_3p527_to_3p528",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact weak-coupling BCS gap ratio r_BCS = 2 pi exp(-gamma_E)"
+    },
+    {
+      "name": "bcs_specific_heat_jump_strictly_exceeds_unity_and_matches_1p426",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.bcs_specific_heat_jump_exceeds_normal"
+    },
+    {
+      "name": "bcs_sommerfeld_condensation_pi_cancellation_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.bcs_sommerfeld_condensation_material_independence"
+    },
+    {
+      "name": "bcs_rutgers_critical_field_slope_identity_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.bcs_rutgers_formula_exact"
+    },
+    {
+      "name": "gl_bogomolnyi_self_dual_point_2_kappa_sq_equals_1_to_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.gl_bogomolnyi_self_dual_criticality"
+    },
+    {
+      "name": "gl_type_i_vs_self_dual_vs_type_ii_strict_trichotomy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.gl_bogomolnyi_type_i_strict_criterion & type_ii"
+    },
+    {
+      "name": "abrikosov_square_theta_vs_chowla_selberg_gamma_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity beta_A(sq) = theta_3(0, e^-pi)^2 = Gamma(1/4)^2 / (2 pi^(3/2))"
+    },
+    {
+      "name": "abrikosov_square_theta_vs_2d_lattice_sum_exact_to_1e_minus_95",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Direct 2D square lattice sum cross-check for beta_A(sq)"
+    },
+    {
+      "name": "abrikosov_triangular_theta_vs_2d_hexagonal_sum_exact_to_1e_minus_95",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Direct 2D hexagonal lattice sum cross-check for beta_A(tri)"
+    },
+    {
+      "name": "abrikosov_triangular_strictly_below_square_and_above_unity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Kleiner-Roth-Autler (1964) triangular Abrikosov minimum 1 < 1.1596 < 1.1803"
+    },
+    {
+      "name": "abrikosov_triangular_free_energy_gain_strictly_exceeds_square",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.abrikosov_triangular_free_energy_strict_preference"
+    },
+    {
+      "name": "abrikosov_spacing_4_to_3_quartic_identity_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.abrikosov_triangular_vs_square_spacing_4_to_3"
+    },
+    {
+      "name": "abrikosov_triangular_spacing_strictly_exceeds_square_at_1T",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Abrikosov fluxoid nearest-neighbor spacing a_tri(1 T) = 48.88 nm > a_sq(1 T) = 45.49 nm"
+    },
+    {
+      "name": "abrikosov_coherence_length_inverse_Bc2_ordering_Nb_vs_Nb3Sn",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.abrikosov_upper_critical_field_coherence_lock"
+    },
+    {
+      "name": "little_parks_integer_flux_exact_zero_and_half_integer_quarter_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndAbrikosovBridge.little_parks_half_integer_maximal_suppression"
+    },
+    {
+      "name": "bcs_energy_density_sommerfeld_ratio_inside_2p11_to_2p12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Universal BCS ratio gamma T_c^2 / E_cond = 2 exp(2 gamma_E) / 3 = 2.11498"
+    },
+    {
+      "name": "abrikosov_spacing_ratio_matches_four_thirds_fourth_root_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact geometric ratio a_tri / a_sq = (4/3)^(1/4) = 1.0745699..."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 131,
+  "computation": "bcs-superconductivity-and-abrikosov-bridge",
+  "scriptFile": "bcs_superconductivity_and_abrikosov_probe.py",
+  "scriptHash": "adc3a476c7fc",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bcs_superconductivity_and_abrikosov_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bcs_superconductivity_and_abrikosov_probe.py"
+  },
+  "description": "Wave-29 zero-fit BCS Superconductivity Universal Ratios, Bogomol'nyi-GL `2 kappa^2 = 1` Criticality & 110-dps Abrikosov Fluxoid Lattice Bridge (flint.arb + mpmath cross-check)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.BCSSuperconductivityAndAbrikosovBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "ChargeFromStrandLabels (2e Cooper-pair charge quantization)",
+        "N28 4D Yang-Mills U(1) gauge holonomy",
+        "Cal_e / Cal_q / Form-C alpha_EM"
+      ],
+      "Phi_0_BCS_rel_diff_vs_substrate": "1.9348963155785484704e-85",
+      "r_BCS_rel_diff_vs_substrate": "4.5248978990338978884e-86"
+    },
+    "sympy_stage_t2_defects": {
+      "bcs_sommerfeld_condensation_defect": 0,
+      "gl_bogomolnyi_factorization_defect": 0,
+      "abrikosov_spacing_4_to_3_defect": 0,
+      "abrikosov_free_energy_diff_defect": 0,
+      "little_parks_identities_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "1.774488663e-100",
+    "upstream_qou_inputs_85dps": {
+      "Phi_0_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "mu_0_formC_N_per_A2_from_18978": "1.256637061298532817174481825631341697690976098216041670150435119557348406142711982082e-6",
+      "alpha_inv_formC_from_18978": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "k_B_SI_J_per_K": "1.380649000000000000000000e-23",
+      "zeta_3_85dps": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+      "euler_gamma_85dps": "0.5772156649015328606065120900824024310421593359399235988057672348848677267776646709369"
+    },
+    "pillar1_bcs_universal_ratios_85dps": {
+      "r_BCS_2Delta0_over_kBTc": "3.527753977724091381385324269086679070172054457933501404626870642242115825180155434648",
+      "Delta0_over_kBTc": "1.763876988862045690692662134543339535086027228966750702313435321121057912590077717324",
+      "DeltaC_over_Cen_Tc": "1.426126924424069946313930763694052687572096681829248135908006284910499221438310837979",
+      "mu0_gamma_Tc2_over_Bc0_sq": "1.057406319375150175909304469689824992374319245924100152838259429473084048038796487888",
+      "gamma_Tc2_over_Econd": "2.114812638750300351818608939379649984748638491848200305676518858946168096077592975776",
+      "bcs_near_Tc_gap_prefactor": "3.063256281563551217796897445834313420535606744284194268769126087878393724860722639100",
+      "bcs_normalized_Bc_slope_at_Tc": "1.228004732123235249667523032718123165125871409489596482968280252540357605939842676552",
+      "sommerfeld_pi_cancellation_rel_err": "0e-109",
+      "rutgers_slope_identity_rel_err": "0e-109"
+    },
+    "pillar2_gl_bogomolnyi_criticality_85dps": {
+      "kappa_Bogomolnyi_1_over_sqrt2": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "bogomolnyi_2kappa2_minus_1_err": "0e-110",
+      "Al_TypeI_Hc2_over_Hc_at_kap_0p01": "0.01414213562373095048801689",
+      "Nb_TypeII_Hc2_over_Hc_at_kap_0p78": "1.103086578651014138065317",
+      "Nb3Sn_TypeII_Hc2_over_Hc_at_kap_34": "48.08326112068523165925742"
+    },
+    "pillar3_abrikosov_lattice_and_fluxoid_85dps": {
+      "beta_A_triangular_85dps": "1.159595266963928365769992051570020881945165263439782855263105059747973757205286258658",
+      "beta_A_square_85dps": "1.180340599016096226045337940558488587233716634881447299515864399404304180720715794978",
+      "beta_A_square_gamma_rel_err": "0e-109",
+      "beta_A_square_2d_sum_rel_err": "0e-107",
+      "beta_A_triangular_2d_sum_rel_err": "0e-107",
+      "abrikosov_high_kappa_gain_advantage_pct": "1.789014895385321298032656",
+      "abrikosov_Nb_gain_ratio_tri_over_sq": "1.003594044331518297256962",
+      "abrikosov_Nb3Sn_gain_ratio_tri_over_sq": "1.017883475578601279923849",
+      "a_tri_at_1T_nm": "48.864392537898487730389994328210734",
+      "a_sq_at_1T_nm": "45.473441132840709211278528365513809",
+      "a_tri_over_a_sq_exact": "1.074569931823541919553338156705930577137082953850601987555587850871998779129026287519",
+      "xi_Nb_at_0p40T_nm": "28.68387955260991560593095",
+      "xi_Nb3Sn_at_30T_nm": "3.312129116220427403280706"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental Type-I/Type-II superconductor measurements strictly isolated from assertions.",
+      "Al_weak_coupling_TypeI": "2*Delta_0/(k_B T_c) = 3.53, Delta C / C_en = 1.43, kappa ~ 0.01 (Tinkham 2004)",
+      "Cd_weak_coupling_TypeI": "2*Delta_0/(k_B T_c) = 3.44, Delta C / C_en = 1.40",
+      "Zn_weak_coupling_TypeI": "2*Delta_0/(k_B T_c) = 3.44, Delta C / C_en = 1.30",
+      "Sn_intermediate_TypeI": "2*Delta_0/(k_B T_c) = 3.50, Delta C / C_en = 1.60",
+      "In_intermediate_TypeI": "2*Delta_0/(k_B T_c) = 3.63, Delta C / C_en = 1.73",
+      "Nb_TypeII_Abrikosov": "T_c = 9.25 K, kappa ~ 0.78 > 1/sqrt(2), hexagonal vortex lattice imaged by Essmann & Trauble (1967)",
+      "Nb3Sn_extreme_TypeII": "T_c = 18.3 K, B_c2(0) ~ 30 T -> xi ~ 3.3 nm, a_tri(1 T) = 48.88 nm"
+    }
+  }
+}

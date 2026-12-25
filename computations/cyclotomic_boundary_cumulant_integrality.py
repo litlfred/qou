@@ -112,13 +112,14 @@ def main() -> int:
         print(f"n={n}: (q-1)^{k1}, " + ("passes" if not bad else "FAILS " + ",".join(bad))
               + f"  12k2={vals['12k2']}")
     path = Path(__file__).with_name("cyclotomic-boundary-cumulant-integrality.witness.json")
-    path.write_text(json.dumps({
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    path.write_text(json.dumps(_WB_prov.stamp_staleness_metadata({
         "scriptFile": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
         "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
         "q0Anchor": "independent",
         "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
-        "results": out}, indent=1) + "\n")
+        "results": out}, script_path=__file__, engine=None), indent=1) + "\n")
     return 0
 
 

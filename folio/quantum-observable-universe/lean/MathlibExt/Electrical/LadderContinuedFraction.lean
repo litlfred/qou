@@ -1,4 +1,5 @@
 import MathlibExt.Electrical.StarMesh
+import QOU.Core.RingInverse
 
 /-!
 # Three-term recurrences, continued fractions and ladder networks
@@ -20,6 +21,9 @@ and `q` is a fixed point of its step (`q_fixed_point`).
 Probe: `computations/probes/mtower/f6b_colour_tower_probe.py` (epic qou-mtwr, front F6b). For the
 nucleon colour towers the order of the recurrence is not determined here; the ladder reading is
 proved for order-two recurrences only.
+
+Everything is over a commutative ring: `x / y` is `x * Ring.inverse y` for a unit `y`. The sign
+statement `unknot_series_nonneg` needs an order.
 -/
 
 set_option autoImplicit false
@@ -27,64 +31,81 @@ set_option linter.unusedVariables false
 
 namespace MathlibExt.Electrical.Ladder
 
-variable {K : Type*} [Field K]
+open QOU.Core.RingInverse
+
+variable {K : Type*} [CommRing K]
 
 /-- **Continued-fraction step.** A three-term recurrence makes the ratio a continued fraction. -/
 theorem ratio_step (J A B : ℕ → K) (k : ℕ)
     (hrec : J (k + 2) = A k * J (k + 1) - B k * J k)
-    (h0 : J k ≠ 0) (h1 : J (k + 1) ≠ 0) :
-    J (k + 2) / J (k + 1) = A k - B k / (J (k + 1) / J k) := by
-  rw [hrec]
-  field_simp
+    (h0 : IsUnit (J k)) (h1 : IsUnit (J (k + 1))) :
+    J (k + 2) * Ring.inverse (J (k + 1))
+      = A k - B k * Ring.inverse (J (k + 1) * Ring.inverse (J k)) := by
+  have e0 := Ring.mul_inverse_cancel _ h0
+  have e1 := Ring.mul_inverse_cancel _ h1
+  rw [inverse_eq_of_mul_eq_one (b := J k * Ring.inverse (J (k + 1)))
+    (a := J (k + 1) * Ring.inverse (J k)) (by grind), hrec]
+  linear_combination A k * e1
 
 /-- **Ladder rung, resistance form.** Series `s`, shunt `p`, load `R`. -/
-def ladderStep (s p R : K) : K := s + p * R / (p + R)
+noncomputable def ladderStep (s p R : K) : K := s + p * R * Ring.inverse (p + R)
 
 /-- **The rung is one star–mesh (Kron) elimination.** The internal vertex `u` of the rung joins
 the input `a` (conductance `cs = 1/s`) and ground `b` (conductance `gt = 1/p + 1/R`, the shunt in
 parallel with the load). Eliminating `u` leaves the conductance `cs·gt/(cs + gt)` between `a` and
 `b`, whose resistance is `ladderStep s p R`. -/
 theorem ladder_step_starMesh {V : Type*} (c : V → V → K) (u a b : V) (s p R : K)
-    (hs : s ≠ 0) (hp : p ≠ 0) (hR : R ≠ 0) (hpR : p + R ≠ 0)
-    (hab : c a b = 0) (hau : c a u = s⁻¹) (hub : c u b = p⁻¹ + R⁻¹)
-    (hden : s⁻¹ + (p⁻¹ + R⁻¹) ≠ 0) :
-    (starMesh c u (s⁻¹ + (p⁻¹ + R⁻¹))⁻¹ a b)⁻¹ = ladderStep s p R := by
+    (hs : IsUnit s) (hp : IsUnit p) (hR : IsUnit R) (hpR : IsUnit (p + R))
+    (hab : c a b = 0) (hau : c a u = Ring.inverse s)
+    (hub : c u b = Ring.inverse p + Ring.inverse R)
+    (hden : IsUnit (Ring.inverse s + (Ring.inverse p + Ring.inverse R))) :
+    Ring.inverse (starMesh c u
+      (Ring.inverse (Ring.inverse s + (Ring.inverse p + Ring.inverse R))) a b)
+        = ladderStep s p R := by
   unfold starMesh ladderStep
-  rw [hab, hau, hub, zero_add, mul_inv, mul_inv, inv_inv, inv_inv]
-  have hp' : p * p⁻¹ = 1 := mul_inv_cancel₀ hp
-  have hR' : R * R⁻¹ = 1 := mul_inv_cancel₀ hR
-  have hs' : s * s⁻¹ = 1 := mul_inv_cancel₀ hs
-  have e : p + R = p * R * (p⁻¹ + R⁻¹) := by linear_combination (-R) * hp' + (-p) * hR'
-  have hT : p⁻¹ + R⁻¹ ≠ 0 := by
-    intro h; apply hpR; rw [e, h, mul_zero]
-  have hT' : (p⁻¹ + R⁻¹) * (p⁻¹ + R⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hT
-  have e2 : (p⁻¹ + R⁻¹)⁻¹ = p * R / (p + R) := by
-    rw [eq_div_iff hpR, e]
-    linear_combination p * R * hT'
-  linear_combination (p⁻¹ + R⁻¹)⁻¹ * hs' + s * hT' + e2
+  rw [hab, hau, hub, zero_add]
+  have es := Ring.mul_inverse_cancel _ hs
+  have ep := Ring.mul_inverse_cancel _ hp
+  have eR := Ring.mul_inverse_cancel _ hR
+  have epR := Ring.mul_inverse_cancel _ hpR
+  have ed := Ring.mul_inverse_cancel _ hden
+  generalize Ring.inverse (Ring.inverse s + (Ring.inverse p + Ring.inverse R)) = m at ed ⊢
+  generalize Ring.inverse (p + R) = n at epR ⊢
+  generalize Ring.inverse s = i at es ed ⊢
+  generalize Ring.inverse p = j at ep ed ⊢
+  generalize Ring.inverse R = l at eR ed ⊢
+  refine inverse_eq_of_mul_eq_one ?_
+  have e2 : (j + l) * (p * R * n) = 1 := by
+    linear_combination R * n * ep + p * n * eR + epR
+  linear_combination m * (j + l) * es + m * i * e2 + ed
 
 /-- **Möbius form.** With `r = p + R`, one rung is `r ↦ (s + 2p) − p²/r`. -/
-theorem ladder_mobius (s p R : K) (hpR : p + R ≠ 0) :
-    p + ladderStep s p R = (s + 2 * p) - p ^ 2 / (p + R) := by
+theorem ladder_mobius (s p R : K) (hpR : IsUnit (p + R)) :
+    p + ladderStep s p R = (s + 2 * p) - p ^ 2 * Ring.inverse (p + R) := by
   unfold ladderStep
-  field_simp
-  ring
+  linear_combination p * Ring.mul_inverse_cancel _ hpR
 
-/-- Balanced `q`-integer over a field, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-noncomputable def qIntBal (q : K) (n : ℕ) : K := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+/-- Balanced `q`-integer, `[n] = (qⁿ − q⁻ⁿ)(q − q⁻¹)⁻¹`. -/
+noncomputable def qIntBal (q : K) (n : ℕ) : K :=
+  (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q)
+
+/-- Over a field, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
+theorem qIntBal_eq_div {F : Type*} [Field F] (q : F) (n : ℕ) :
+    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := by
+  simp only [qIntBal, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **The Jones–Wenzl / unknot recurrence** `[k+2] = [2]·[k+1] − [k]`. -/
-theorem qIntBal_three_term (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : ℕ) :
-    qIntBal q (k + 2) = (q + q⁻¹) * qIntBal q (k + 1) - 1 * qIntBal q k := by
+theorem qIntBal_three_term (q : K) (hq : IsUnit q) (k : ℕ) :
+    qIntBal q (k + 2) = (q + Ring.inverse q) * qIntBal q (k + 1) - 1 * qIntBal q k := by
   unfold qIntBal
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  linear_combination (q⁻¹ ^ k - q ^ k) * (q - q⁻¹)⁻¹ * h
+  linear_combination (Ring.inverse q ^ k - q ^ k) * Ring.inverse (q - Ring.inverse q)
+    * Ring.mul_inverse_cancel q hq
 
 /-- `[2] = q + q⁻¹`. -/
-theorem qIntBal_two (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) : qIntBal q 2 = q + q⁻¹ := by
+theorem qIntBal_two (q : K) (hq1 : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 2 = q + Ring.inverse q := by
   unfold qIntBal
-  rw [div_eq_iff hq1]
-  ring
+  linear_combination (q + Ring.inverse q) * Ring.mul_inverse_cancel _ hq1
 
 /-- **The unknot ladder is passive:** `p = 1`, `s = [2] − 2 = (q − 1)²/q ≥ 0` for `q > 0`
 over any strict ordered field `K` (zero `ℝ` dependency). -/
@@ -96,13 +117,14 @@ theorem unknot_series_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrde
   rw [h]
   positivity
 
-/-- The unknot ladder parameters reproduce the recurrence coefficients: `A = s + 2p = [2]`, `B = p² = 1`. -/
-theorem unknot_ladder_params (q : K) : (q + q⁻¹ - 2) + 2 * 1 = q + q⁻¹ ∧ (1 : K) ^ 2 = 1 := by
+/-- The unknot ladder parameters reproduce the recurrence coefficients: `A = s + 2p = [2]`,
+`B = p² = 1`. -/
+theorem unknot_ladder_params (q : K) :
+    (q + Ring.inverse q - 2) + 2 * 1 = q + Ring.inverse q ∧ (1 : K) ^ 2 = 1 := by
   constructor <;> ring
 
 /-- **Fixed point.** `q` solves `x = [2] − 1/x`, the limit of `[k+1]/[k]` for `q > 1`. -/
-theorem q_fixed_point (q : K) (hq : q ≠ 0) : q = (q + q⁻¹) - 1 / q := by
-  field_simp
+theorem q_fixed_point (q : K) : q = (q + Ring.inverse q) - Ring.inverse q := by
   ring
 
 end MathlibExt.Electrical.Ladder

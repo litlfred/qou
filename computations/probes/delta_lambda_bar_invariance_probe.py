@@ -6,6 +6,13 @@
 #   ansatz — imposes Δ_λ = Δ_{λ^T} derivable from canonical
 #   framework primitives.
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 Probe-1: Bar-invariance LP for Δ_λ closure on deuteron.
 
 Per `docs/audits/2026-05-24-delta-lambda-closure-synthesis-next-step.md`

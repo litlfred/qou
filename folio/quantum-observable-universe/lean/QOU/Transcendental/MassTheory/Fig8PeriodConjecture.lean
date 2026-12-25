@@ -24,9 +24,8 @@ instance:
   conjecture is exactly this.
 * `fig8PeriodConjecture_iff`: it splits as `π` transcendental **and** `Vol(4₁)`
   transcendental over `ℚ[π]`.
-* `PiTranscendental`: Lindemann (1882), cited as a named class because this Mathlib does
-  not contain it. Under it, `fig8PeriodConjecture_iff_open_half`: the 4₁ instance is
-  exactly the open statement `Fig8OpenHalf`, that `Vol(4₁)` is transcendental over `ℚ[π]`.
+* `fig8PeriodConjecture_iff_open_half`: since `π` is transcendental (Lindemann, proved as
+  `Real.transcendental_pi`), the 4₁ instance is exactly the open statement `Fig8OpenHalf`, that `Vol(4₁)` is transcendental over `ℚ[π]`.
 * `FigureEightVolumeTranscendental` follows from `Fig8PeriodConjecture`.
 
 So of the predicted transcendence degree two, one unit (`π`) is a classical theorem and

@@ -33,7 +33,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 
 def _find_repo_root():
@@ -86,6 +86,11 @@ def ohtsuki_ladder_4_1(order, Ns):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     assertions = []
 
     def check(name, passed):

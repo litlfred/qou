@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -25,11 +24,11 @@ reference `p i = max τ (w i)`:
 * `shiftDiff_nonpos_of_monotone` — `p` is monotone, so `Δ_k(p) ≤ 0`: the reference itself never
   widens a mean neighbour distance, hence carries no pair-term loss.
 * `linear_sub_excess_le` — the scalar trade-off: a loss linear in `y = ‖t − p‖` against an energy
-  `(L/2)·max(0, y² − y₀²)` is at most `c·y₀ + c²/(2L)`. With `y₀² = l/4` (the integrality defect
+  `(L/2)·max(0, y² − y₀²)` is at most `c·y₀ + c²/(2L)` (stated without division). With `y₀² = l/4` (the integrality defect
   of rounding `p` to the half-integer grid) this is `O(√l) = O(n^{1/4})`, which is where the
   error term of the bound comes from and why it is not `O(1)`.
 
-All three are stated over an ordered commutative ring / field with no reference to `ε`, `q₀` or
+All three are stated over an ordered commutative ring with no reference to `ε`, `q₀` or
 partitions (§7c); the archimedean content enters only at the probe. Nothing here proves the
 composition into the bound on `M_n` — that assembly is checked numerically, per shape, by S6 of the
 probe, and is written out in the probe's docstring.
@@ -90,29 +89,17 @@ theorem shiftDiff_le_of_reference (t p : ℕ → R) (hp : Monotone p) (m k : ℕ
   linarith
 
 /-- **The scalar trade-off.** A loss `c·y` linear in the distance to the reference, against an
-energy `(L/2)·max(0, y² − y₀²)`, is bounded by `c·y₀ + c²/(2L)` uniformly in `y ≥ 0`. -/
-theorem linear_sub_excess_le {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (c L y y0 : F) (hc : 0 ≤ c) (hL : 0 < L) (hy : 0 ≤ y) (hy0 : 0 ≤ y0) :
-    c * y - L / 2 * max 0 (y ^ 2 - y0 ^ 2) ≤ c * y0 + c ^ 2 / (2 * L) := by
-  have hL2 : 0 < 2 * L := by linarith
-  have hq : 0 ≤ c ^ 2 / (2 * L) := div_nonneg (sq_nonneg c) hL2.le
-  have hLh : 0 ≤ L / 2 := by linarith
+energy `a·max(0, y² − y₀²)`, is bounded by `c·y₀ + c²/(4a)` uniformly in `y ≥ 0`; stated
+without division, multiplied by `4a`. With `a = L/2` the bound is `c·y₀ + c²/(2L)`. -/
+theorem linear_sub_excess_le (c a y y0 : R) (hc : 0 ≤ c) (ha : 0 < a) (hy0 : 0 ≤ y0) :
+    4 * a * (c * y - a * max 0 (y ^ 2 - y0 ^ 2)) ≤ 4 * a * (c * y0) + c ^ 2 := by
   rcases le_total y y0 with h | h
-  · have hmax : 0 ≤ L / 2 * max 0 (y ^ 2 - y0 ^ 2) :=
-      mul_nonneg hLh (le_max_left _ _)
-    nlinarith [mul_le_mul_of_nonneg_left h hc]
-  · have hmax : max 0 (y ^ 2 - y0 ^ 2) = y ^ 2 - y0 ^ 2 := by
-      apply max_eq_right; nlinarith
-    rw [hmax]
-    -- c(y−y₀) − (L/2)(y−y₀)(y+y₀) ≤ c(y−y₀) − (L/2)(y−y₀)² ≤ c²/(2L)
-    have hd : 0 ≤ y - y0 := by linarith
-    have h1 : L / 2 * (y ^ 2 - y0 ^ 2) ≥ L / 2 * (y - y0) ^ 2 := by
-      have : (y ^ 2 - y0 ^ 2) - (y - y0) ^ 2 = 2 * y0 * (y - y0) := by ring
-      have h2 : 0 ≤ 2 * y0 * (y - y0) := mul_nonneg (by linarith) hd
-      nlinarith [mul_nonneg hLh h2]
-    have h4 : c * (y - y0) - L / 2 * (y - y0) ^ 2 ≤ c ^ 2 / (2 * L) := by
-      rw [le_div_iff₀ hL2]
-      nlinarith [sq_nonneg (L * (y - y0) - c)]
-    nlinarith
+  · have h1 := mul_nonneg (mul_nonneg ha.le ha.le) (le_max_left 0 (y ^ 2 - y0 ^ 2))
+    have h2 := mul_nonneg (mul_nonneg ha.le hc) (sub_nonneg.2 h)
+    nlinarith [sq_nonneg c]
+  · have h1 := mul_nonneg (mul_nonneg ha.le ha.le)
+      (sub_nonneg.2 (le_max_right 0 (y ^ 2 - y0 ^ 2)))
+    have h2 := mul_nonneg (mul_nonneg ha.le ha.le) (mul_nonneg hy0 (sub_nonneg.2 h))
+    nlinarith [sq_nonneg (2 * a * (y - y0) - c)]
 
 end QOU.BraidKnot.HardWallProjection

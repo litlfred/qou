@@ -1067,21 +1067,21 @@ noncomputable def ψK := ((pairK ι).toBasis (mul_one_sub_eq (ι_cE_sq ι))).lif
 
 theorem ψK_00 (q : ℍ[K,0,1,ι cE]) : ψK ι q 0 0 = q.re + q.imI := by
   have hw := ι_ωE_sq ι
-  simp [ψK, QuaternionAlgebra.Basis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
+  simp [ψK, SplitQuatBasis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
     mul_apply, Fin.sum_univ_two, algebraMap_matrix_apply]
   linear_combination (-q.imI) * hw
 
 theorem ψK_01 (q : ℍ[K,0,1,ι cE]) : ψK ι q 0 1 = q.imJ + q.imK := by
-  simp [ψK, QuaternionAlgebra.Basis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
+  simp [ψK, SplitQuatBasis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
     mul_apply, Fin.sum_univ_two, algebraMap_matrix_apply]
 
 theorem ψK_10 (q : ℍ[K,0,1,ι cE]) : ψK ι q 1 0 = ι cE * q.imJ := by
-  simp [ψK, QuaternionAlgebra.Basis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
+  simp [ψK, SplitQuatBasis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
     mul_apply, Fin.sum_univ_two, algebraMap_matrix_apply]
   ring
 
 theorem ψK_11 (q : ℍ[K,0,1,ι cE]) : ψK ι q 1 1 = q.re := by
-  simp [ψK, QuaternionAlgebra.Basis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
+  simp [ψK, SplitQuatBasis.lift, RileyPair.toBasis, pairK, rX, rileyX, rY, rileyY,
     mul_apply, Fin.sum_univ_two, algebraMap_matrix_apply]
 
 theorem det_ψK (q : ℍ[K,0,1,ι cE]) : (ψK ι q).det = nrd q := by

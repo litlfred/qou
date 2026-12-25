@@ -12,7 +12,7 @@
   ],
   "label": "def:cemetery-group",
   "kind": "definition",
-  "title": "Cemetery group (subcategory annihilated by $\\tau$)",
+  "title": "Cemetery group (modules annihilated by $\\tau$ on every residue sequence)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observation",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
@@ -31,7 +31,7 @@
   "defines": [
     "cemetery-group"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CemeteryGroup",
+  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery",
   "text": "cemetery-group.md",
   "leanSource": "cemetery-group.lean",
   "provenance": "authored"

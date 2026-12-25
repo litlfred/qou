@@ -1,4 +1,4 @@
-import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Algebra.Quaternion
 import QOU.Core.RileyKnotGroups
 
 /-!
@@ -16,8 +16,7 @@ We call such `(n, p)` a **Riley pair** with parameter `c`. For the transvections
 * The universal Riley pair lives in Mathlib's split quaternion algebra `ℍ[R, 0, 1, c]`
   (`i² = i`, `j² = c`, `ij = k`, `ji = j − k`): `n = k`, `p = j − k` (`model`).
 * When `c` is a unit, every Riley pair in an `R`-algebra `A` is the image of the universal one
-  under a unique algebra map `ℍ[R, 0, 1, c] → A` (`toBasis`, `lift_k`, `lift_jk`); this is
-  Mathlib's `QuaternionAlgebra.Basis.liftHom`.
+  under a unique algebra map `ℍ[R, 0, 1, c] → A` (`toBasis`, `lift_n`, `lift_p`).
 * `1 + n` and `1 + p` are units, and at a root of `c² − c + 1` they satisfy Riley's `4₁`
   relation in every such `A` (`figureEight_relation`), so they define a holonomy of the
   figure-eight knot group into `Aˣ` (`holonomy₄₁`).
@@ -34,6 +33,85 @@ open Quaternion QOU.Core.RileyKnotGroups
 namespace QOU.Core.RileyPairAlgebra
 
 variable {R : Type*} [CommRing R]
+
+/-- A quaternion basis of `ℍ[R, c₁, c₂, c₃]` inside an `R`-algebra `A`, giving the universal
+`AlgHom` out of `ℍ[R, c₁, c₂, c₃]` using only `Mathlib.Algebra.Quaternion`. -/
+structure SplitQuatBasis (A : Type*) [Ring A] [Algebra R A] (c₁ c₂ c₃ : R) where
+  i : A
+  j : A
+  k : A
+  i_mul_i : i * i = c₁ • (1 : A) + c₂ • i
+  j_mul_j : j * j = c₃ • (1 : A)
+  i_mul_j : i * j = k
+  j_mul_i : j * i = c₂ • j - k
+
+namespace SplitQuatBasis
+
+variable {A : Type*} [Ring A] [Algebra R A] {c₁ c₂ c₃ : R} (q : SplitQuatBasis A c₁ c₂ c₃)
+
+theorem i_mul_k : q.i * q.k = c₁ • q.j + c₂ • q.k := by
+  rw [← q.i_mul_j, ← mul_assoc, q.i_mul_i, add_mul, smul_mul_assoc, one_mul, smul_mul_assoc]
+
+theorem k_mul_i : q.k * q.i = -c₁ • q.j := by
+  rw [← q.i_mul_j, mul_assoc, q.j_mul_i, mul_sub, q.i_mul_k, neg_smul, mul_smul_comm, q.i_mul_j]
+  linear_combination (norm := module)
+
+theorem k_mul_j : q.k * q.j = c₃ • q.i := by
+  rw [← q.i_mul_j, mul_assoc, q.j_mul_j, mul_smul_comm, mul_one]
+
+theorem j_mul_k : q.j * q.k = (c₂ * c₃) • 1 - c₃ • q.i := by
+  rw [← q.i_mul_j, ← mul_assoc, q.j_mul_i, sub_mul, smul_mul_assoc, q.j_mul_j, ← smul_assoc,
+    q.k_mul_j]
+  rfl
+
+theorem k_mul_k : q.k * q.k = -((c₁ * c₃) • (1 : A)) := by
+  rw [← q.i_mul_j, mul_assoc, ← mul_assoc q.j _ _, q.j_mul_i, ← q.i_mul_j, ← mul_assoc, mul_sub,
+    ← mul_assoc, q.i_mul_i, add_mul, smul_mul_assoc, one_mul, sub_mul, smul_mul_assoc,
+    mul_smul_comm, smul_mul_assoc, mul_assoc, q.j_mul_j, add_mul, smul_mul_assoc, q.j_mul_j,
+    smul_smul, smul_mul_assoc, mul_assoc, q.j_mul_j]
+  linear_combination (norm := module)
+
+/-- Underlying map `ℍ[R, c₁, c₂, c₃] → A` of a quaternion basis. -/
+def lift (x : ℍ[R,c₁,c₂,c₃]) : A :=
+  algebraMap R _ x.re + x.imI • q.i + x.imJ • q.j + x.imK • q.k
+
+theorem lift_zero : q.lift (0 : ℍ[R,c₁,c₂,c₃]) = 0 := by simp [lift]
+
+theorem lift_one : q.lift (1 : ℍ[R,c₁,c₂,c₃]) = 1 := by simp [lift]
+
+theorem lift_add (x y : ℍ[R,c₁,c₂,c₃]) : q.lift (x + y) = q.lift x + q.lift y := by
+  simp only [lift, QuaternionAlgebra.re_add, map_add, QuaternionAlgebra.imI_add, add_smul,
+    QuaternionAlgebra.imJ_add, QuaternionAlgebra.imK_add]
+  abel
+
+theorem lift_mul (x y : ℍ[R,c₁,c₂,c₃]) : q.lift (x * y) = q.lift x * q.lift y := by
+  simp only [lift, Algebra.algebraMap_eq_smul_one]
+  simp_rw [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
+  simp only [q.i_mul_i, q.j_mul_j, q.i_mul_j, q.j_mul_i, q.i_mul_k, q.k_mul_i, q.k_mul_j,
+    q.j_mul_k, q.k_mul_k]
+  simp only [smul_smul, smul_neg, sub_eq_add_neg, ← add_assoc, neg_smul]
+  simp only [mul_right_comm _ _ (c₁ * c₃), mul_comm _ (c₁ * c₃)]
+  simp only [mul_comm _ c₁]
+  simp only [mul_right_comm _ _ c₃]
+  simp only [← mul_assoc]
+  simp only [QuaternionAlgebra.re_mul, sub_eq_add_neg, add_smul, neg_smul,
+    QuaternionAlgebra.imI_mul, ← add_assoc, QuaternionAlgebra.imJ_mul, QuaternionAlgebra.imK_mul]
+  linear_combination (norm := module)
+
+theorem lift_smul (r : R) (x : ℍ[R,c₁,c₂,c₃]) : q.lift (r • x) = r • q.lift x := by
+  simp [lift, mul_smul, ← Algebra.smul_def]
+
+/-- The `R`-algebra homomorphism `ℍ[R, c₁, c₂, c₃] →ₐ[R] A` induced by a quaternion basis. -/
+@[simps!]
+def liftHom : ℍ[R,c₁,c₂,c₃] →ₐ[R] A :=
+  AlgHom.mk'
+    { toFun := q.lift
+      map_zero' := q.lift_zero
+      map_one' := q.lift_one
+      map_add' := q.lift_add
+      map_mul' := q.lift_mul } q.lift_smul
+
+end SplitQuatBasis
 
 /-- A **Riley pair** with parameter `c` in an `R`-algebra `A`: square-zero `n`, `p` with
 `n p + p n = c`. -/
@@ -81,7 +159,7 @@ def yU : Aˣ where
 
 /-- **A Riley pair with unit parameter is a quaternion basis** `i = c⁻¹ n p`, `j = n + p`,
 `k = n` of `ℍ[R, 0, 1, c]`. -/
-def toBasis {ci : R} (hci : c * ci = 1) : QuaternionAlgebra.Basis A 0 1 c where
+def toBasis {ci : R} (hci : c * ci = 1) : SplitQuatBasis A 0 1 c where
   i := ci • (P.n * P.p)
   j := P.n + P.p
   k := P.n
@@ -126,11 +204,11 @@ variable {A : Type*} [Ring A] [Algebra R A] (P : RileyPair A c) {ci : R} (hci : 
 
 /-- The universal property: the algebra map sends `n ↦ n`. -/
 theorem lift_n : (P.toBasis hci).liftHom (model c).n = P.n := by
-  simp [model, QuaternionAlgebra.Basis.lift, RileyPair.toBasis]
+  simp [model, SplitQuatBasis.lift, RileyPair.toBasis]
 
 /-- The universal property: the algebra map sends `p ↦ p`. -/
 theorem lift_p : (P.toBasis hci).liftHom (model c).p = P.p := by
-  simp [model, QuaternionAlgebra.Basis.lift, RileyPair.toBasis]
+  simp [model, SplitQuatBasis.lift, RileyPair.toBasis]
 
 /-- **Riley's `4₁` relation** `W X = Y W`, `W = X⁻¹ Y X Y⁻¹`, for the universal pair at a
 root of `c² − c + 1`. -/

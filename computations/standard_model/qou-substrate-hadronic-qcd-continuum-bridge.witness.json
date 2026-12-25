@@ -1,0 +1,183 @@
+{
+  "engine": "flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T08:59:49.802313+00:00",
+  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "p1_quark_trace_pion_cancellation_exact",
+      "computed": "0e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "QOUSubstrateHadronicQCDContinuumBridge.u3_quark_mass_trace_cleared"
+    },
+    {
+      "name": "p1_chi_top_pure_ym_strictly_positive_both_fpi_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateHadronicQCDContinuumBridge.witten_veneziano_trace_topological_law"
+    },
+    {
+      "name": "p2_dirac_nlo_longitudinal_moment_and_color_duality_exact",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "QOUSubstrateHadronicQCDContinuumBridge.altarelli_martinelli_nc3_positive_vs_nc1_zero & drell_yan_ee_color_duality"
+    },
+    {
+      "name": "p3_heavy_quarkonium_4_to_1_and_light_nonet_sum_2_over_3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateHadronicQCDContinuumBridge.van_royen_weisskopf_4_to_1_exact & bgkk_nlo_leptonic_width_strict_suppression"
+    },
+    {
+      "name": "p4_cloudy_bag_pion_cloud_strictly_enhances_m1_over_su6_and_25_16_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateHadronicQCDContinuumBridge.cloudy_bag_pion_cloud_strict_m1_enhancement & delta_radiative_br_universal_25_16_invariance"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_11_observables",
+      "computed": "4.146559205e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 11 observables (max_rad=4.10901527e-105)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 68,
+  "computation": "qou-substrate-hadronic-qcd-continuum-bridge",
+  "scriptFile": "qou_substrate_hadronic_qcd_continuum_bridge_probe.py",
+  "scriptHash": "80f8bccb0e5e",
+  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_hadronic_qcd_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_hadronic_qcd_continuum_bridge_probe.py"
+  },
+  "description": "Strangler F29 Wave-4 115/110/85-dps certified derivation of four hadronic and QCD continuum laws from QOU's discrete substrate: U(1)_A axial-anomaly topological mass law, spin-1/2 Dirac longitudinal structure law & 1/N_c color duality, colour-singlet quarkonium 4:1 & light-nonet 9:1:2 leptonic annihilation laws, and Borromean SU(6) + Cloudy Bag pion-cloud M1 radiative sum rule (zero fitted parameters, zero quadrature).",
+  "parameters": {
+    "flint_dps": 115,
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29_Wave4",
+      "q0Anchor": "proton",
+      "flint_dps": 115,
+      "work_dps": 110,
+      "out_dps": 85,
+      "quadrature_calls": 0,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+      "elapsed_ms": 644
+    },
+    "symbolic_verification": {
+      "p1_quark_trace_cancels_pion": 0,
+      "p1_u3_determinant_factorization": 0,
+      "p1_leutwyler_smilga_amgm_defect": 0,
+      "p2_dirac_longitudinal_vanishing": 0,
+      "p2_nlo_longitudinal_nc3_vs_nc1": 0,
+      "p2_drell_yan_ee_color_duality": 0,
+      "p3_heavy_quarkonium_4_to_1_ratio": 0,
+      "p3_light_nonet_9_1_2_and_sum": 0,
+      "p4_borromean_su6_minus_3_over_2": 0,
+      "p4_m1_su6_locus_equivalence": 0,
+      "p4_cloudy_bag_pion_cloud_m1_excess": 0,
+      "p4_delta_25_16_br_invariance_and_kstar_4_1": 0
+    },
+    "precision_certification": {
+      "n_cross_certified_observables": 11,
+      "max_flint_vs_mpmath_rel_diff": "4.146559205e-110",
+      "max_flint_rel_radius": "4.10901527e-105"
+    },
+    "pillar1_u1a_topological_mass_law_85dps": {
+      "f_pi_hbar_q_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "f_pi_GT_MeV": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+      "M0_sq_qouK_MeV2": "730061.2886101846292913190293356078000000000000000000000000000000000000000000000000000",
+      "M0_qouK_MeV": "854.4362402252052354664881906542794870102566908470829732875987928911114085548278856017",
+      "chi_top_hbar_q_quarter_MeV": "180.0790439328052294918731333296329921536486651666092041125174864125611993074516227417",
+      "chi_top_GT_quarter_MeV": "181.5571190209260290627890902332405958103763810818037893265293228865585037598070712071"
+    },
+    "pillar2_dirac_longitudinal_and_color_duality_85dps": {
+      "N_c": 3,
+      "C_F_nc3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "alpha_s_Q2_10GeV2_nf3": "0.2388884111322872294326803740273251861458615886143210053234992579695398413389733752127",
+      "R_L_n2_Q2_10GeV2_QOU": "0.05069369530542996028304380281059880426145155200929593877706028526090335296312265751097",
+      "R_ee_tree_nf5": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "D_DY_tree_nf5": "0.4074074074074074074074074074074074074074074074074074074074074074074074074074074074074",
+      "color_duality_ratio_Nc_sq": "9"
+    },
+    "pillar3_quarkonium_4to1_and_nonet_912_85dps": {
+      "e_c_sq_over_e_b_sq": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "light_nonet_charge_sq_sum": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "alpha_s_m_b_QOU": "0.2161742264409477067230514043510824001083605388272813413402872788212249943825976894368",
+      "alpha_s_m_c_QOU": "0.3456775940300431324497759755701253232596851761677453774731482250285512139701049079255",
+      "nlo_qcd_factor_bottom": "0.6330112351238023653028526608808425974933855394385625418218183495698070049181861672908",
+      "nlo_qcd_factor_charm": "0.4131594900693886548932666785394134462269881030943256733153791449471170441396414988504"
+    },
+    "pillar4_borromean_su6_and_pion_cloud_m1_85dps": {
+      "mu_p_cbm_nm": "2.811493876960873241320075419421925009556591160732853012754009056168586476340416854310",
+      "mu_n_cbm_nm": "-1.927988098877646893724900536532031681926180052125132014757754800351971335956020275166",
+      "delta_mu_pi_nm": "0.1829748387737622638672000449993574622209804870313235500750600436326219649019474810952",
+      "mu_V_cbm_nm": "4.739481975838520135044975955953956691482771212857985027511763856520557812296437129476",
+      "mu_DN_bare_su6_sq": "7.026220284611983861413868249787284570089246384509877766579182297308460383343359491160",
+      "mu_DN_isovector_sq": "7.188060607775424882285943914233660176878404750990451882543852752313591447497454607264",
+      "mu_DN_large_Nc_sq": "11.23134469964910137857178736599009402637250742342258106647476992548998663671477282385",
+      "m1_pion_cloud_enhancement_ratio": "1.023033767318380979898930864652178988699749600631316750684069099647258353062349701881",
+      "large_Nc_over_su6_ratio": "1.562500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published lattice QCD and PDG 2024 targets recorded strictly for post-hoc comparison; NEVER fed into QOU substrate proofs or assertions.",
+      "lattice_YM_Ce2015_chi14_MeV": "180.0 +- 3.0",
+      "lattice_YM_Bonati2016_chi14_MeV": "181.0 +- 2.0",
+      "PDG2024_Gamma_Jpsi_ee_keV": "5.53 +- 0.10",
+      "PDG2024_Gamma_Ups1S_ee_keV": "1.340 +- 0.018",
+      "PDG2024_Gamma_Delta_Ngamma_MeV": "0.66 +- 0.06"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "flint_dps": 115,
+  "work_dps": 110,
+  "out_dps": 85
+}

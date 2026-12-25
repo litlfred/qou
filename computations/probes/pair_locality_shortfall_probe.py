@@ -90,11 +90,15 @@ set_compute_dps()
 # AME2020 total nuclear binding, MeV -- the same literals as
 # probes/he4_body_order_shortfall_location_probe.py and
 # probes/mayer_threebody_sign_threshold_probe.py.
+# Unary + rounds each value to the working precision. The tables are parsed at
+# a higher fixed precision (PARSE_DPS), so without it 1*b2 rounds but b2 does
+# not, and the deuteron's pair-local shortfall comes out -2e-72 instead of the
+# exact 0 the Ursell inversion gives (qou-agvb trace, 2026-12-22).
 AME = {
-    "D": AME_B_DEUTERON_MEV_VALIDATION,
-    "3H": AME_B_TRITIUM_MEV_VALIDATION,
-    "3He": AME_B_HE3_MEV_VALIDATION,
-    "4He": AME_B_HE4_MEV_VALIDATION,
+    "D": +AME_B_DEUTERON_MEV_VALIDATION,
+    "3H": +AME_B_TRITIUM_MEV_VALIDATION,
+    "3He": +AME_B_HE3_MEV_VALIDATION,
+    "4He": +AME_B_HE4_MEV_VALIDATION,
 }
 
 # Corpus cross-check values (2026-06-23 audit, via the residual-simplex witness).

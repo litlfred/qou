@@ -8,6 +8,7 @@ import Mathlib.Analysis.NormedSpace.Connected
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # `Abstract`, step 23 of 23: `eq_mul_of_fiveTermS`

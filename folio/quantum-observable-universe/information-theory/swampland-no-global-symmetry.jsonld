@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Swampland correspondence: observability and the absence of global symmetries",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [

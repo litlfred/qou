@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa6529f7e86e",
+          "ts": "0b7e8a2bc281",
+          "lean": "3bd18dac831f",
+          "lean_statement": "95bdd0e7ed43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:spectral-unit-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:22:19.044Z",
+        "reviewed_sha": "beacb05ac42a03dcc280765a5ff6ffb986177bc2",
+        "notes": "Independent reading 2026-12-23 by the thread that fixed the unit behind the linear spectral measure: proof and Lean are right and match; its wording fixes are applied (recorded by backlog lane 2)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T00:22:19.044Z"
+}

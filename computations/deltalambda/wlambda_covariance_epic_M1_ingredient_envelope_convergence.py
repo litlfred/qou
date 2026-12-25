@@ -45,7 +45,8 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(30, mp.mp.dps))
 
 from _m1_io_constants import M_INF, RHO_INF, SIG_RATIO_INF  # merged #5901 IO leading constants -- single source, see that module
 C_TARGET = M_INF * mp.sqrt(79)

@@ -1,0 +1,270 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:37:07.263089+00:00",
+  "commitSha": "9f14dabfd568157f32fc6a15012894e0f2873faa",
+  "assertions": [
+    {
+      "name": "reeb_fibre_einstein_exact_factorizations_and_scell_link",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.reeb_fibre_einstein_exact_factorizations"
+    },
+    {
+      "name": "palatini_permanent_unit_band_1_lt_Gth_lt_2_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.palatini_reeb_einstein_permanent_unit_band"
+    },
+    {
+      "name": "proton_patch_and_tower_integer_certificates_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.nonvacuity_witnesses_int"
+    },
+    {
+      "name": "proton_patch_aether_H_Q_Scell_brackets_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.proton_patch_aether_H_Q_Scell_brackets"
+    },
+    {
+      "name": "reeb_fibre_einstein_band_and_ordering_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.palatini_reeb_einstein_permanent_unit_band"
+    },
+    {
+      "name": "all_6_local_geometric_fibre_stress_candidates_trapped_within_10pm12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.f26_polynomial_in_H_hierarchy_nogo"
+    },
+    {
+      "name": "exponential_and_tower_exponent_lower_bounds_vs_n70_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.f26_exponential_tower_lower_bounds"
+    },
+    {
+      "name": "n70_bring_ceiling_separates_n15_from_k27",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_high_scale_hierarchy_and_k27_beyond_n70"
+    },
+    {
+      "name": "nonperturbative_instanton_exponentials_strictly_ordered",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge.f26_n28_palatini_fefferman_hierarchy_capstone"
+    },
+    {
+      "name": "dual_engine_115dps_flint_vs_mpmath_agreement",
+      "computed": "1.3221120416146359e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Dual python-flint (115-dps) vs mpmath (115-dps) cross-verification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 136,
+  "computation": "f26-n28-palatini-fefferman-hierarchy",
+  "scriptFile": "f26_n28_palatini_fefferman_hierarchy_probe.py",
+  "scriptHash": "bbf74ab7c032",
+  "scriptCommitSha": "9f14dabfd568157f32fc6a15012894e0f2873faa",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f26_n28_palatini_fefferman_hierarchy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f26_n28_palatini_fefferman_hierarchy_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge",
+  "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F26N28PalatiniFeffermanHierarchyBridge.lean",
+  "honest_scientific_verdict": {
+    "F26_retired": false,
+    "N28_retired": false,
+    "fake_retirements": 0,
+    "status": "OPEN_SHARPENED_BY_PERMANENT_REEB_EINSTEIN_BAND_AND_POLYNOMIAL_HIERARCHY_NOGO",
+    "summary": "On Gamma_+(SU_q(2)), the noncommutative Palatini Reeb-fibre Einstein eigenvalue G_th(Pal) = (H+1)(H+2)(H+3)(H+4)/(H^2+3H+4)^2 obeys 1 < G_th(Pal) < 2 PERMANENTLY for all H >= 0 (never vanishing, unlike HS at H = 2 and BM at H = 0.8019), proving quantum deformation CANNOT turn off the Fefferman null-fibre obstruction. Furthermore, the Polynomial-In-H Hierarchy No-Go proves that EVERY local degree-d <= 4 geometric fibre stress T_fib in (q, q^-1, |Q|, H, S_cell, G_q) traps kappa_eff = G_th(Pal)/T_fib inside (10^-12, 10^12) — at least 26 orders of magnitude away from alpha_G = 5.91e-39. Bridging the 38-decade hierarchy requires a genuinely non-perturbative instanton (S_inst ~ 88.02 ~ 0.96/|Q|) or >760-step q_0^N / 27-step Sweedler tower (12 rungs past N70's Bring ceiling n_max = 15). F26 remains honestly OPEN under F26N28PalatiniFeffermanClosurePremise (zero global instances)."
+  },
+  "precision": {
+    "work_dps": 115,
+    "output_dps": 85,
+    "flint_dps": 115,
+    "elapsed_ms": 1968,
+    "max_rel_diff_flint_vs_mpmath": "1.3221120416146359e-113",
+    "per_observable_rel_diff": {
+      "G_th_Pal": "1.651351344e-115",
+      "G_th_HS": "2.450291998e-115",
+      "G_th_BM": "2.130541494e-115",
+      "S_cell": "5.380349611e-115",
+      "G_q": "2.468737339e-116",
+      "exp_neg_inv_Q": "1.138318263e-113",
+      "exp_neg_inv_Scell": "1.322112042e-113",
+      "q0_pow760": "5.945215062e-115",
+      "s_inv15": "3.320733427e-116"
+    },
+    "q0_flint_radius": "2.94936600825834711e-117"
+  },
+  "exact_sympy_stage_t2": {
+    "reeb_fibre_einstein_factorizations_exact": true,
+    "palatini_permanent_band_1_to_2_exact": "True",
+    "proton_patch_and_tower_integer_certificates_exact": true,
+    "G_th_Pal_formula": "(H + 1)(H + 2)(H + 3)(H + 4) / (H^2 + 3H + 4)^2",
+    "G_th_HS_formula": "-(H - 2)(H + 1)(H + 3) / 4",
+    "G_th_BM_formula": "-(H + 3)(H^3 + 2H^2 - H - 1) / (H + 2)",
+    "classical_fefferman_limit_H0": "3/2 = 3 * G_KK (2 G_KK = 1)"
+  },
+  "partI_reeb_fibre_einstein_at_q0_85dps": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+    "Q0_bulk_gap": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+    "S_cell_F14": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+    "G_q_aether_unit": "8421.640973956808727855428087525933589884126586149608598384121542860427805166759280986",
+    "G_th_Pal": "1.536887862491180425325337844024735066114838723659018862233905686068561151935649959056",
+    "G_th_HS": "1.553656772076715582922158155253154537830396971183741377119015192734120579925738333039",
+    "G_th_BM": "1.548584901034515106060876258944063331583108357806797936391880440436282463696793422086",
+    "G_th_classical_limit": "1.5",
+    "G_th_Pal_minus_classical": "0.03688786249118042532533784402473506611484",
+    "G_th_HS_minus_Pal": "0.01676890958553515759682031122841947171556",
+    "G_th_HS_minus_BM": "0.005071871042200476861281896309091206247289"
+  },
+  "partII_local_fibre_stress_candidates_nogo": {
+    "a1_aether_bulk_gap_Q": {
+      "description": "Aether Reeb-momentum stress T_fib = |Q| (N64)",
+      "T_fib_value_40dps": "0.01089686670712229975249197809186281588924",
+      "kappa_eff_Pal_40dps": "141.0394293881428624159051256405260958857",
+      "kappa_eff_HS_40dps": "142.5783038220730152548788602435614177992",
+      "log10_kappa_eff_Pal": "2.14934054224",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    },
+    "a2_skein_square_H": {
+      "description": "q-dilaton kinetic stress T_fib = H = |Q|(|Q|+4)",
+      "T_fib_value_40dps": "0.04370620853252198940201933567738830976821",
+      "kappa_eff_Pal_40dps": "35.16406282067626952677357174616843179567",
+      "kappa_eff_HS_40dps": "35.54773621968678619925875316231086275257",
+      "log10_kappa_eff_Pal": "1.54609904725",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    },
+    "b1_quillen_bismut_YM_H2": {
+      "description": "Quillen-Bismut Yang-Mills fibre stress T_fib = H^2",
+      "T_fib_value_40dps": "0.001910232664288297950336574606959902391378",
+      "kappa_eff_Pal_40dps": "804.5553252350985733786419877192762037682",
+      "kappa_eff_HS_40dps": "813.3337897117191785224288911594197688064",
+      "log10_kappa_eff_Pal": "2.90555591372",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    },
+    "b2_quillen_bismut_YM_q2H": {
+      "description": "Quillen-Bismut braided YM fibre stress T_fib = q^2 H",
+      "T_fib_value_40dps": "0.05384834148481807500750115570500126992142",
+      "kappa_eff_Pal_40dps": "28.54104360715526231345133791618033491156",
+      "kappa_eff_HS_40dps": "28.85245356191241969353259693187887414252",
+      "log10_kappa_eff_Pal": "1.45546984911",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    },
+    "c_horizon_cell_entropy_density": {
+      "description": "Horizon-cell entropy density T_fib = 4 / S_cell (F14)",
+      "T_fib_value_40dps": "452.2593465739953571161026666638747728366",
+      "kappa_eff_Pal_40dps": "0.003398244556212230996580547150094234674216",
+      "kappa_eff_HS_40dps": "0.003435322639202808951622880373601737171670",
+      "log10_kappa_eff_Pal": "-2.46874537014",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    },
+    "d_aether_unit_Gq": {
+      "description": "Aether-unit gravity scale T_fib = G_q = q^2 / (q - 1)^4",
+      "T_fib_value_40dps": "8421.640973956808727855428087525933589884",
+      "kappa_eff_Pal_40dps": "0.0001824926836995156042247351335556962447882",
+      "kappa_eff_HS_40dps": "0.0001844838525984738417092746904750739015787",
+      "log10_kappa_eff_Pal": "-3.73875454213",
+      "inside_degree4_Scell_envelope": "True",
+      "trapped_within_10pm12": "True"
+    }
+  },
+  "partIII_nonperturbative_and_tower_diagnostics_85dps": {
+    "q0_pow_15_at_N70_ceiling": "4.783204908561748648990671538899870457627",
+    "q0_pow_760_certified_below_1e38": "27484971765187920025536182912875044.44231",
+    "H0_inv_pow_26_certified_below_1e38": "221757607825505553047312203356125003.7892",
+    "Q0_inv_pow_18_certified_below_1e38": "213093648966565035069104690003266751.5724",
+    "sweedler_step_inv_pow_15_at_N70_ceiling": "3282520994.071963402980424273453008699389",
+    "Bring_D15_positive": "2.175261531219702737975709525863530379503e-5",
+    "Bring_D16_negative": "-0.1099544378142654391502529881450647213769",
+    "Bring_D27_negative": "-2.497564576424496249038275691690607448781",
+    "exp_neg_inv_Q0": "1.396409879657273613834519083991174396048e-40",
+    "exp_neg_inv_Scell": "7.880710038376795455921033352685989655155e-50",
+    "exp_neg_2pi_inv_H0": "3.681428569888029649266263281995190458875e-63"
+  },
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "benchmarks": {
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "Published CODATA 2022 gravitation/Planck constants, PDG 2024 proton/Z masses, and Fefferman (1976) CR/ambient geometry reference strictly isolated for post-hoc hierarchy comparison; ZERO external values enter QOU derivations or assertions.",
+      "authoritative_sources": [
+        "CODATA 2022 (E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. 97, 025002 (2025))",
+        "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001 (2024))",
+        "C. Fefferman (1976), Monge-Ampere equations, the Bergman kernel, and geometry of pseudoconvex domains, Ann. of Math. 103, 395-416"
+      ],
+      "codata2022_newton_G_m3_kg_s2": "6.67430e-11",
+      "codata2022_newton_G_unc_m3_kg_s2": "0.00015e-11",
+      "si2019_h_J_s": "6.62607015e-34",
+      "si2019_c_m_s": "299792458",
+      "si2019_e_C": "1.602176634e-19",
+      "pdg2024_m_p_GeV": "0.93827208943",
+      "pdg2024_M_Z_GeV": "91.1876"
+    },
+    "post_hoc_38_decade_hierarchy_comparison": {
+      "M_Pl_GeV_CODATA2022": "1.22089012858389547e+19",
+      "alpha_G_mp_over_MPl_sq": "5.90614942978748048e-39",
+      "alpha_G_inv": "1.69315052368389324e+38",
+      "N_q0_needed_ln_alphaGinv_over_ln_q0": "843.628683728",
+      "N_H0_needed_ln_alphaGinv_over_ln_H0inv": "28.1205652877",
+      "N_Q0_needed_ln_alphaGinv_over_ln_Q0inv": "19.4776213809",
+      "k_Sweedler_needed_MPl_over_MZ": "26.9961653965",
+      "S_instanton_needed_ln_alphaGinv": "88.0248245424",
+      "S_instanton_over_2pi": "14.0095859407",
+      "ratio_alphaG_over_exp_neg_invQ": "42.2952423628",
+      "minimum_decade_gap_local_nogo_vs_alphaG": "26.22869557"
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

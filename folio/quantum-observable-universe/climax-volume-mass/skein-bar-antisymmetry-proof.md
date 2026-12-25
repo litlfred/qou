@@ -1,6 +1,10 @@
 The :refterm[bar involution]{#bar-involution} swaps $L_+ \leftrightarrow L_-$ and $q
-\leftrightarrow q^{-1}$ while fixing $L_0$.  Direct substitution
-gives both equalities above.
+\leftrightarrow q^{-1}$ while fixing $L_0$. On the left side of (S) it
+gives $\overline{L_+ - L_-} = \overline{L_+} - \overline{L_-} = L_- - L_+$,
+which is $-(L_+ - L_-)$. On the right side it sends the coefficient
+$q - q^{-1}$ to $q^{-1} - q = -(q - q^{-1})$ and fixes $L_0$, so
+$\overline{(q - q^{-1})L_0} = -(q - q^{-1})L_0$. Both sides change sign,
+so the barred relation is $-1$ times (S) and holds exactly when (S) does.
 
 **Corollary (case-split collapse).**
 
