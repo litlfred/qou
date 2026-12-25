@@ -22,3 +22,6 @@ Owner tap 18:04Z: "Write all 21, plus fix the 2 copies". Draft PR #19454 (branch
 
 ## 2026-12-25 20:30Z
 All 21 blocks are in PR #19454, in 6 batches, each independently reviewed against the Lean with every finding applied. prop:frobenius-positivity-filter now points at QOU.ParticleInteractions.frobenius_positivity_filter; TwistedFrobeniusHopf/frobenius_gram_matrix.lean is retired to fsh-guts (retired-lean/TwistedFrobeniusHopf/, commit 6a33fa6e4c). Five blocks first named a def or instance, which the proved-result axiom audit flags; five one-line theorems were added (jetMap_bijective, antipode_laws, frobLinearMap_bijective, twistedAmbidextrous_bijective, twistedCenterTrace_bijective), compiled with lean-direct, axioms propext/Classical.choice/Quot.sound only. KG check PASS. Coverage now leaves 5 modules: HopfCubicOddCarrier (c3, other thread), and TangentHopf, TangentHopfNoIntegral, SplayBialgebra, NakayamaGradingObstruction, which back results already in the paper; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4Bx9xj8TAz9kgk1Xh4ja4E. Done when #19454 merges and the card is answered.
+
+## 2026-12-25 19:45Z
+#19454 merged 19:43Z. Only the owner card on the last 4 modules (cmsg_01CLiYvjTLE97k3bqmy2GDQM4Bx9xj8TAz9kgk1Xh4ja4E) remains.
