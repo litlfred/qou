@@ -1,0 +1,194 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T04:53:23.036967+00:00",
+  "commitSha": "a8f2aee992b68df080c1c6a54f136e6154d7e9cf",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "spherical_tophat_exact_constants_and_pi_free_lock",
+      "computed": "1.4097152e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Delta_vir = 32 Delta_ta = 18 pi^2, 500 delta_c^3 = 243 pi^2, 1000 delta_c^3 = 27 Delta_vir, and Jeans cubic law"
+    },
+    {
+      "name": "jeans_mass_collapse_exceeds_10_to_11_across_recombination",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Pre-/post-recombination Jeans-mass drop (c_s^pre / c_s^post)^3 = 1.3028203e+13 > 10^11 at #19085 z_* = 1091.13"
+    },
+    {
+      "name": "bryan_norman_lcdm_suppressed_below_EdS_and_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < Delta_c(LCDM) < 18 pi^2 < Delta_m(LCDM) for Planck 2018 Omega_m = 0.3138"
+    },
+    {
+      "name": "upstream_q0_proton_anchor_exact_85dps",
+      "computed": "1.2455842e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Exact 85-dps match with heavy-quark-unification-rg q0_proton_85dps"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_observables",
+      "computed": "2.7344088e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 25 observables (max_rad=1.59385e-114)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 48,
+  "computation": "jeans-collapse-virial-and-spherical-tophat-bridge",
+  "scriptFile": "jeans_collapse_virial_and_spherical_tophat_probe.py",
+  "scriptHash": "5f57b5ec0907",
+  "scriptCommitSha": "a8f2aee992b68df080c1c6a54f136e6154d7e9cf",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py"
+  },
+  "description": "Wave-37 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge: exact virial half-radius contraction, EdS spherical top-hat constants (Delta_ta = 9 pi^2/16, Delta_vir = 18 pi^2, delta_c = (3/5)(3 pi/2)^(2/3)), Bryan-Norman flat LCDM virial overdensity, and >10^13x Jeans-mass collapse across #19085 recombination z_* = 1091.13.",
+  "auditOnly": "docs/audits/2026-12-25-wave37-jeans-collapse-virial-and-spherical-tophat.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge",
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 25,
+      "max_flint_vs_mpmath_rel_diff": "2.7344088e-110",
+      "max_flint_rel_radius": "1.5938502e-114"
+    },
+    "sympy_stage_t2_defects": {
+      "virial_equilibrium_2K_plus_U": 0,
+      "virial_half_radius_contraction": 0,
+      "virial_density_octet_boost": 0,
+      "spherical_tophat_18pi2": 0,
+      "tophat_pi_free_1000dc3_eq_27Dvir": 0,
+      "jeans_length_proportionality": 0,
+      "jeans_cubic_mass_collapse": 0,
+      "bryan_norman_EdS_limit": 0
+    },
+    "qou_zero_fit_anchors_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "z_star_from_19085": "1091.139146041792698759423488829669703296200500895072165536268128754480329378952319277",
+      "Yp_from_19085": "0.2466410000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "R_b_at_zstar_from_19085": "0.6212154343605040068556040728142702559792661255277731037533288242521701854219352678727",
+      "T0_CMB_from_19056_K": "2.725480000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "T_star_K": "2976.603399753985164614833530335488182939728541179501285725788059557761048115746967143",
+      "mu_neutral_H_He_gas": "1.226964884571744777807395346797023505886517404343517039628205100677069897428803062014"
+    },
+    "pillar1_spherical_tophat_exact_85dps": {
+      "Delta_ta_9pi2_over_16": "5.551652475612764223094401187430335013613955916572944727357509024123775212610802949188",
+      "Delta_vir_18pi2": "177.6528792196084551390208379977707204356465893303342312754402887719608068035456943740",
+      "delta_c_linear_collapse": "1.686470199841145450157679146655379605036548423191285671119557690538565880983865087169",
+      "delta_ta_linear_turnaround": "1.062409652400136266970838139201518838356809431812769586331613094161896343372066206069",
+      "pi_free_1000dc3_27Dvir_rel_res": "0.0"
+    },
+    "pillar2_bryan_norman_lcdm_85dps": {
+      "Planck2018_Om_0p3138_z0": {
+        "Omega_m": "0.3137721026737605858689580853188596318007684452242991181498637448445901343368633668282",
+        "Delta_c_vs_rho_crit": "103.0167512831739436330673028445687512035180434470172646510135549374778332331404307960",
+        "Delta_m_vs_rho_mean": "328.3171142537293273532297075795039522517427712214478803839738100451231447537550770702"
+      },
+      "Canonical_Om_0p315_z0": {
+        "Omega_m": "0.3150000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Delta_c_vs_rho_crit": "103.1831042196084551390208379977707204356465893303342312754402887719608068035456943740",
+        "Delta_m_vs_rho_mean": "327.5654102209792226635582158659387950337986962867753373823501230855898628683990297588"
+      },
+      "Canonical_Om_0p300_z0": {
+        "Omega_m": "0.3000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Delta_c_vs_rho_crit": "101.1428792196084551390208379977707204356465893303342312754402887719608068035456943740",
+        "Delta_m_vs_rho_mean": "337.1429307320281837967361266592357347854886311011141042514676292398693560118189812468"
+      },
+      "Planck2018_z_1": {
+        "Omega_m": "0.7853125753106044446694971456643128250198148423028694164245557429339933114116557551961",
+        "Delta_c_vs_rho_crit": "158.2509734726071889598897210446616065623182163965636490401727540983228432255595566009",
+        "Delta_m_vs_rho_mean": "201.5133571622945736797977286805086149419145793873799883744298907127977368071595016717"
+      },
+      "Planck2018_z_2": {
+        "Omega_m": "0.9250685409226551742500600959201348612899913176171512350650135241329543924428576648683",
+        "Delta_c_vs_rho_crit": "171.2895253564472471384080454408286258598404147206614743368823815522061942310435243145",
+        "Delta_m_vs_rho_mean": "185.1641449028248120493091696238917111214971557675194558751780282686311911719537659628"
+      },
+      "Planck2018_z_10": {
+        "Omega_m": "0.9983595501329834340411740728587127850780927849079989642063534567077309549142539710018",
+        "Delta_c_vs_rho_crit": "177.5182573785582151383084946493492641794296365037447974115385048025639708952031018758",
+        "Delta_m_vs_rho_mean": "177.8099456803036921468493829165432574730903216965743087222688211709694433283731456688"
+      }
+    },
+    "pillar3_jeans_collapse_at_recombination_85dps": {
+      "rho_m_at_zstar_kg_m3": "0.000000000000000003483589621171338639638938553544595978665712728943330583151874717385889249624927396299",
+      "rho_b_at_zstar_kg_m3": "0.0000000000000000005473618025258330081388147463847201801134508235334853209602264341358596791045137729523",
+      "cs_pre_recomb_m_s": "135937635.2490448392027294127423312603622948608691429164380029333392035011128960620019",
+      "cs_pre_over_c": "0.4534391430522406244213435574230865419646242764023867352860589085907007744434186599914",
+      "cs_post_recomb_m_s": "5777.122058382116729794106549986153427713748111437281339872091548495615600931357082708",
+      "cs_post_over_c": "0.00001927040492253516507674821676129742205760809403496495345413956860947988091458710773407",
+      "cs_pre_over_cs_post": "23530.33809486694133457568879788514217177428968411563288224025329499282667781505052840",
+      "jeans_mass_collapse_factor_cubic": "13028202554793.99854132643170353461408274678668468692514331217629930754235694365915124",
+      "lam_J_pre_comoving_Mpc": "559.2754037946755821406155679637419919650693688874522284937543280211875362073979970401",
+      "lam_J_post_physical_pc": "21.76304092173605424807795966696034954382842246436846584432660832580305611488205702242",
+      "M_J_tot_pre_diam_Msun": "3619216587604263919.292601933542456038435532704984516293922423761713485062039466021945",
+      "M_J_tot_post_diam_Msun": "277798.6120788778938813746075184818040385665627698478438287851743160538204055745824383",
+      "M_J_baryon_in_DM_pre_diam_Msun": "568672297989094499.3648627186439891942108791642235276357030597706646811887182893510635",
+      "M_J_baryon_in_DM_post_diam_Msun": "43649.32887690172428268841729429260347223947467276460115508832162288490526426005063669",
+      "M_J_baryon_only_post_diam_Msun": "700819.7334960599377173096152140866104472749683194869598578819590796517905472992709674",
+      "M_J_baryon_only_post_sphere_Msun": "5606557.867968479501738476921712692883578199746555895678863055672637214324378394167739"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published Press-Schechter (1974), Peebles (1980), Bryan-Norman (1998), and Pop-III/globular-cluster benchmarks recorded strictly for zero-fit comparison; NEVER asserted.",
+      "EdS_tophat_benchmarks": "Delta_ta = 5.552, Delta_vir = 177.65 (~178), delta_c = 1.68647",
+      "Bryan_Norman_LCDM_z0": "Delta_m ~ 328-337 (for Omega_m = 0.30-0.315), Delta_c ~ 101-103",
+      "PopIII_and_globular_cluster_mass_scale_Msun": "~10^4 - 10^6 M_sun (post-recombination Jeans mass floor)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}
