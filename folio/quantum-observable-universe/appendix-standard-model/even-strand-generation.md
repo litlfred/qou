@@ -12,10 +12,7 @@ Let $y$ be a diagonal charge with $\sum_i y_i = 0$ and $y_S = \sum_{i \in S} y_i
 
 With $y = Q(\alpha) = T_3 + \alpha Y_0$, the even part is
 $1 \oplus \Lambda^2 5 \oplus \bar 5$: one generation and a singlet, the $\mathrm{Spin}(10)$
-spinor of \cite{baez-huerta2010}. The odd part carries the opposite charges (item 2), but the
-complement $S \mapsto S^c$ is not the antiparticle map: the antiparticle dualises the weights
-$(T_3, B, Y)$ and keeps the strand label. The singlet $\Lambda^0$, the right-handed neutrino
-$\nu^c$, has all weights zero, so dualising fixes it: $\nu^c$ is its own antiparticle (Majorana).
+spinor of \cite{baez-huerta2010}. The odd part carries the opposite charges (item 2).
 
 **Proof.** Items 1 and 2 (the bijection) are finite checks over the $32$ subsets. For the
 charge, $y_S + y_{S^c} = \sum_i y_i = 0$. Item 3 follows from item 2 and the odd-part
@@ -29,3 +26,9 @@ wedge, which is the Fermi channel of
 [the Hecke sign-channel proposition](hecke-sign-channel-is-fermi.md). The $\mathbb{Z}/2$
 grading by strand count is free. Two things are still inputs: that strands are odd, and the
 sign that takes the even part (rather than the odd part) as matter.
+
+The antiparticle is a third input, not proved here. Under the adopted reading (owner ruling
+2026-12-25), the antiparticle dualises the weights $(T_3, B, Y)$ and keeps the strand label, so the
+complement $S \mapsto S^c$, which also negates the charges, is not the antiparticle map. On that
+reading the singlet $\Lambda^0$, the right-handed neutrino $\nu^c$, has all weights zero and is its
+own antiparticle (Majorana).

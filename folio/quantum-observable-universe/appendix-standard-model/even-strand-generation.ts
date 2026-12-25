@@ -28,7 +28,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-25",
-      body: "Owner card 2026-12-25 21:45Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM2L4nAZWKi7n9aV9s3QK1m4), verbatim option \"Majorana: dualise the weights\": the antiparticle dualises (T3, B, Y) and keeps the strand label, so the complement S -> S^c is not the antiparticle map and the weight-zero singlet nu^c is Majorana. The sentence 'The odd part is its charge conjugate' is reworded accordingly. Ruling row carried by the lepton-number thread.",
+      body: "Owner card 2026-12-25 21:45Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM2L4nAZWKi7n9aV9s3QK1m4), verbatim option \"Majorana: dualise the weights\": the antiparticle dualises (T3, B, Y) and keeps the strand label, so the complement S -> S^c is not the antiparticle map and the weight-zero singlet nu^c is Majorana. The sentence 'The odd part is its charge conjugate' now reads 'carries the opposite charges', and the antiparticle reading sits in the Scope paragraph as a labelled input (independent review 2026-12-25). Ruling row carried by the lepton-number thread.",
     },
     {
       kind: "status",
