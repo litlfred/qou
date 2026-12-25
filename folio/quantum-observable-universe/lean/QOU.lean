@@ -4731,6 +4731,7 @@ import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
 import QOU.Spacetime.OpenInterfaceClosures
+import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
