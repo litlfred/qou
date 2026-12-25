@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Associator
 tensor power of the rank-2 fibre `V`, so no trivalent colour junction on `V`-strands) is the
 ring-level module `QOU.StandardModel.RankTwoColourJunction` (stage `T2`).
 
-`RankTwoColourIsDeligneFactor` (no instance) states that a braided crossing on the quark
+`RankTwoColourIsDeligneFactor` states that a braided crossing on the quark
 strand `U = V ⊗ W`, compatible with the rank-2 fibre gauge on the `V` side and the colour
 gauge on the `W` side, is a scalar multiple of a product crossing `λ · (X ⊗ Y)`. It is stated
 on tensor products of modules, so this module is post-transcription (stage `T3`).
@@ -57,8 +57,9 @@ flavour factor and `Y` a crossing on the colour factor. This is the reading
 `𝒯_V ⊠ Sp(A₂)_p → C` of the A12 note §0 item 3: colour is a separate Deligne factor, not a
 junction on `V`-strands (which `no_trivalent_vertex_rank_two` excludes).
 
-The class is the conjecture: no instance is provided. It is claimed only for the intended
-gauge families; for degenerate families (for example empty ones) the field fails, since
+No global instance is provided. For the intended gauge families over a field it is proved as
+`deligneFactor_intended` (`RankTwoColourJunction.DeligneFactorInstance`). It is claimed only for
+the intended gauge families; for degenerate families (for example empty ones) the field fails, since
 any invertible braid solution would then qualify.
 
 Evidence, not proof: A12 obstruction O1 and A2 Theorem A (the nine product lines of the

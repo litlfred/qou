@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:39:58.883803+00:00",
-  "commitSha": "e1afad306b3258401bbce938d0b4987a135f73bd",
+  "computedAt": "2026-12-25T14:16:56.198530+00:00",
+  "commitSha": "1a4b5f4b447b2b18955bdc380084a662eb76350f",
   "assertions": [
     {
       "name": "A=2 certified LP dual g* matches collision-two-particle-probe",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Kennelly R3 6-strand 28-pair max R_eff discrepancy is identically zero",
-      "computed": 0,
+      "computed": "0",
       "expected": 0,
       "passed": true,
       "tolerance": 0,
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20464,
+  "durationMs": 17239,
   "computation": "electrical-collision-network-probe",
   "scriptFile": "electrical_collision_network_probe.py",
-  "scriptHash": "6d90e28a4c22",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "scriptHash": "a8614b1f7e5e",
+  "scriptCommitSha": "1a4b5f4b447b2b18955bdc380084a662eb76350f",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -79,8 +79,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

@@ -13,7 +13,9 @@ import Mathlib.Tactic.Ring
 This Stage-`T2` ring-first module provides the rigorous algebraic audit of the last two
 named `Selected` / `Fit` constants in the QOU accuracy scorecard:
 1. **`N40` (`m_K / m_pi = sqrt([3]_q [4]_q)`)**, compared directly against QOU's own
-   zero-fit Stage-3F quark-mass ratio (`m_s / m_hat = 27.1965`) + GMOR / 1-loop ChPT, and
+   Stage-3F quark-mass ratio (`m_s / m_hat = 27.1965`, the chiral premise P7 retired by the owner
+   on 2026-12-18; not a zero-fit value, see `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`)
+   + GMOR / 1-loop ChPT, and
 2. **The proton integer `12` (Table 3.6a / CAL-3: `m_p / m_e = F_p(q) - 12`)**, audited
    for structural coincidences, integer-sweep isolation, and two-pin duality.
 
@@ -32,7 +34,7 @@ named `Selected` / `Fit` constants in the QOU accuracy scorecard:
    `1250/100 < P_{3,4}(q0) < 1252/100` and `353/100 < m_K^{N40} / m_pi < 354/100`.
 3. **Pillar 3 (`n40_vs_qou_gmor_chpt_separation_dichotomy`):**
    Proves the exact LO GMOR equivalence `2 * R_GMOR = rho_sm + 1` and proves unconditionally
-   that for `P_{3,4}(q0) < 1252/100` and QOU Stage-3F `rho_QOU > 27`, `N40`'s implied LO
+   that for `P_{3,4}(q0) < 1252/100` and the retired-P7 Stage-3F `rho_QOU > 27`, `N40`'s implied LO
    quark-mass ratio `rho_N40 = 2 * P_{3,4} - 1 < 2404/100` sits more than `296/100`
    (`> 10.9%`) below `rho_QOU`, and matching `P_{3,4}` from `rho_QOU > 27` via NLO ChPT
    `R_NLO = R_GMOR * (1 + Delta_M)` forces `Delta_M < -1/10` (exceeding pure-QCD NLO ChPT
@@ -397,8 +399,8 @@ theorem n40_p34_q0_rational_bracket
 
 /-- **Pillar 3 (`N40` vs Pure-QOU GMOR / NLO ChPT Separation Dichotomy):**
 Given `N40` squared ratio `R_N40` with `100 * R_N40 < 1252` (`P_{3,4}(q0) < 12.52`), its
-LO GMOR implied quark mass ratio `rho_N40 = 2 * R_N40 - 1`, and QOU's own zero-fit
-Stage-3F quark-mass ratio `rho_QOU > 27` with LO GMOR `2 * R_GMOR = rho_QOU + 1`:
+LO GMOR implied quark mass ratio `rho_N40 = 2 * R_N40 - 1`, and the retired-P7
+Stage-3F quark-mass ratio `rho_QOU > 27` (a hypothesis here, not a QOU derivation) with LO GMOR `2 * R_GMOR = rho_QOU + 1`:
 1. `100 * rho_N40 < 2404` (`rho_N40 < 24.04`), whereas `rho_QOU > 27`, so the LO GMOR
    quark-mass gap exceeds `296/100` (`100 * (rho_QOU - rho_N40) > 296`, i.e. `> 10.9%`),
 2. `R_N40 < 14 < R_GMOR`, proving `N40` sits strictly below pure-QCD LO GMOR,
@@ -896,7 +898,7 @@ theorem proton_twelve_zero_volume_tet_and_dframe_bridge
 /-- Explicit `§3b-cond` boundary premise for `N40` (`Selected` kaon-pion pair `(3,4)`).
 **Zero global instances** are declared in this module. Certifies honestly that `N40`
 is a `Selected` coincidence (matching EM-shifted charged `m_{K±}/m_{π±}`) superseded for
-pure-QCD physical derivation by QOU's own zero-fit Stage-3F GMOR / ChPT chain. -/
+pure-QCD physical derivation by the retired-P7 Stage-3F GMOR / ChPT chain (not zero-fit). -/
 structure N40SelectedKaonPairPremise (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
   /-- Proton-pinned deformation parameter `q0`. -/
@@ -907,7 +909,7 @@ structure N40SelectedKaonPairPremise (R : Type*) [CommRing R] [LinearOrder R]
   hinv : q0 * qi0 = 1
   /-- Strict positivity above classical limit `1 < q0`. -/
   hq0_gt1 : 1 < q0
-  /-- QOU Stage-3F zero-fit quark-mass ratio `m_s / m_hat > 27`. -/
+  /-- Retired-P7 Stage-3F quark-mass ratio `m_s / m_hat > 27` (owner retired P7 on 2026-12-18). -/
   rho_QOU : R
   /-- Strict Stage-3F bound `27 < rho_QOU`. -/
   hrho_gt27 : 27 < rho_QOU
@@ -940,7 +942,7 @@ Unites all five pillars with both honest `§3b-cond` premises (`N40SelectedKaonP
 and `ProtonTwelveCalibrationPremise`), certifying:
 1. `N40` Clebsch-Gordan fusion `P_{3,4}(q0) = [6]_{q0} + [4]_{q0} + [2]_{q0} > 12`,
 2. Exact rational bracket `12.50 < P_{3,4}(q0) < 12.52` and `3.53 < r_N40 < 3.54`,
-3. Strict separation `> 10.9%` between `N40`'s LO GMOR ratio (`< 24.04`) and QOU Stage-3F (`> 27`),
+3. Strict separation `> 10.9%` between `N40`'s LO GMOR ratio (`< 24.04`) and retired-P7 Stage-3F (`> 27`),
 4. Sixfold algebraic census of `12` (`p34 1 1 = 8 + 3 + 1 = 3 * 4 = 2 * 6 = 12`),
 5. Unique integer isolation of `n = 12` across all of `Int`. -/
 theorem n40_and_proton_twelve_master_audit_certificate

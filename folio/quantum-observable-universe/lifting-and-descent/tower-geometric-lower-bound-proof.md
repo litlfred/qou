@@ -1,4 +1,4 @@
-The idea is to bound $w_{\mathrm{std}}(k)$ from below by Cauchy–Schwarz, using two facts about the skew counts $g_\lambda = f^{\lambda/(2,1)}$. Their correlation with $f^\lambda$ is known exactly, and their total is at most the number of involutions $I(k)$. Since $I(k)$ grows only like $\sqrt{2^k k!}$ while $k!$ grows like $k!$, the ratio forces $w_{\mathrm{std}}(k)^2 \ge k!/(81\cdot 2^k)$, which is super-exponential. The geometric bound is the last step, trading the factorial for a power of $4$.
+The idea is to bound $w_{\mathrm{std}}(k)$ from below by Cauchy–Schwarz, using two facts about the skew counts $g_\lambda = f^{\lambda/(2,1)}$. Their correlation with $f^\lambda$ is known exactly, and their total is at most the number of involutions $I(k)$. Since $I(k)$ grows only like $\sqrt{2^k k!}$ while $\sum_\lambda (f^\lambda)^2 = k!$, the ratio forces $w_{\mathrm{std}}(k)^2 \ge k!/(81\cdot 2^k)$, which is super-exponential. The geometric bound is the last step, trading the factorial for a power of $4$.
 
 Throughout, $k$ is fixed, sums run over $\lambda \vdash k$, $f^\lambda$ is the number of standard Young tableaux of shape $\lambda$, and
 $$
