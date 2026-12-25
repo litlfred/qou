@@ -5029,6 +5029,7 @@ import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
+import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
