@@ -12715,3 +12715,5 @@ import QOU.StandardModel.QOUHadronicDispersionAndAnalyticalSirlinMW
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
 import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
 import QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge
+
+import QOU.StandardModel.QOUProtonGluonMomentumAndStrangeSigmaBridge
