@@ -5066,6 +5066,7 @@ import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergSumRulesAndDGMLYPionSplittingBridge
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.WeinbergTomozawaPiNAndPiPiScatteringBridge
+import QOU.StandardModel.WittenVenezianoU1AAndTopologicalSusceptibilityBridge
 import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
@@ -12701,3 +12702,4 @@ import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
 import QOU.StandardModel.QCDCasimirScalingAndBanksZaksWindowBridge
 
 import QOU.StandardModel.QCDTraceAnomalyJiProtonMassAndSVZHiggsBridge
+import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
