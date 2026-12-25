@@ -294,7 +294,7 @@ def main() -> None:
     pi = arb.pi()
     sqrt2 = arb(2).sqrt()
     four_pi = arb(4) * pi
-    q0 = arb(str(q_at(WORK_DPS)))
+    q0 = arb(mp.nstr(q_at(WORK_DPS), WORK_DPS))
 
     # Exact SI 2019 hbar * c in MeV fm
     h_SI = arb("6.62607015e-34")

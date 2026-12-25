@@ -49,10 +49,11 @@ from young_qdim import q, qint, qfact, S  # noqa: E402
 # additionally froze the superseded value A. Route through q_parameter, which
 # resolves the anchor from the manifest, so the declaration is EFFECTIVE and
 # the value follows if the declaration later changes. Bean qou-3f7a.
+import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 set_compute_dps(85)
-Q0 = str(q_at(85))
+Q0 = mp.nstr(q_at(85), 85)
 
 MMAX = 10
 print(f"[1/4] Computing binding period S(0..{MMAX}) (symbolic in q) ...", flush=True)

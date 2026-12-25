@@ -769,6 +769,47 @@ def main() -> int:
 
     wb.add_data("one_proton_emitters_8", rows_1p)
     wb.add_data("two_proton_emitters_3", rows_2p)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Owner Ruling #23: Experimental 1p-emitter Q_p and partial half-lives (8 emitters: "
+                "147Tm, 161Re, 167Ir isomer pairs, etc.) and 2p-emitter Q_2p and half-lives "
+                "(45Fe, 48Ni, 54Zn) from ENSDF / NUBASE2020 / AME2020 / Blank & Borge (2008) enter "
+                "strictly at the post-derivation comparison boundary; all Langer centrifugal WKB, "
+                "BCS u_j^2, and Talmi-Moshinsky/Poenaru predictions use zero fitted parameters."
+            ),
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "proton_and_two_proton_half_lives": {
+                    "dataset": "ENSDF / NUBASE2020 / Blank & Borge (2008)",
+                    "citation": (
+                        "F. G. Kondev et al., NUBASE2020, Chin. Phys. C 45, 030001 (2021); "
+                        "B. Blank and M. J. G. Borge, Prog. Part. Nucl. Phys. 60, 403 (2008); "
+                        "NNDC ENSDF Evaluated Nuclear Structure Data File"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+                "proton_separation_energies": {
+                    "dataset": "AME2020",
+                    "citation": (
+                        "M. Wang et al., The AME 2020 atomic mass evaluation (II), "
+                        "Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+                "fundamental_constants": {
+                    "dataset": "CODATA 2022",
+                    "citation": (
+                        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                        "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     # ── 6. Certified Assertions ──
     checks: list[tuple[str, bool]] = [

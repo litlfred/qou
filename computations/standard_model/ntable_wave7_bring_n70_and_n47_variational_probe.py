@@ -541,6 +541,34 @@ def main() -> None:
         },
         "max_algebraic_residual": fmt(max_alg_res, 18),
         "max_flint_arb_radius": fmt(max_rad, 18),
+        "comparison_boundary_experimental": {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Owner Ruling #23: CODATA 2022 metrology constants and empirical nuclear saturation "
+                "reference scales (rho_0, K_0) enter strictly as post-derivation comparison targets; "
+                "all N70 Bring golden-ratio / Szego gap and N47 variational equilibrium certificates "
+                "are derived with zero fitted parameters."
+            ),
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "metrology_constants": {
+                    "dataset": "CODATA 2022",
+                    "citation": (
+                        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                        "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+                "nuclear_saturation_comparison": {
+                    "dataset": "AME2020 / Nuclear Saturation Reference",
+                    "citation": (
+                        "M. Wang et al., The AME 2020 atomic mass evaluation (II), "
+                        "Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     }
 
     out_path = wb.save(payload)

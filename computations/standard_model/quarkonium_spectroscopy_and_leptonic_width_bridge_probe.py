@@ -739,6 +739,37 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Owner Ruling #23: PDG 2024 charmonium & bottomonium spectroscopy splittings, "
+                    "1P fine-structure R_chi ratios (chi_c, chi_b(1P,2P)), and leptonic widths "
+                    "Gamma(V -> e+e-) are strictly post-derivation experimental comparison targets; "
+                    "zero experimental inputs enter the zero-fit QOU Cornell-Laguerre predictions."
+                ),
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "quarkonium_spectroscopy_and_widths": {
+                        "dataset": "PDG 2024",
+                        "citation": (
+                            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+                            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "fundamental_constants": {
+                        "dataset": "CODATA 2022",
+                        "citation": (
+                            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                            "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")
