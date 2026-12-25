@@ -56269,8 +56269,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 773210,
-          "size": "755.1 KB"
+          "bytes": 775199,
+          "size": "757.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",
@@ -76483,6 +76483,11 @@
           "size": "19.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/BohrWheelerFissilityAndFissionBarrierBridge.lean",
+          "bytes": 19352,
+          "size": "18.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean",
           "bytes": 11369,
           "size": "11.1 KB"
@@ -76586,6 +76591,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/BringLatticeRanks.lean",
           "bytes": 7485,
           "size": "7.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/BuchdahlKeplerSpinAndILoveQBridge.lean",
+          "bytes": 18714,
+          "size": "18.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/BulkEdgeShare.lean",
@@ -77058,6 +77068,11 @@
           "size": "23.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/DirectURCAAndNeutronStarCrustCoreBridge.lean",
+          "bytes": 19409,
+          "size": "19.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DiscriminantCurveInQ.lean",
           "bytes": 12376,
           "size": "12.1 KB"
@@ -77216,6 +77231,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ExchangeSignFromTensor.lean",
           "bytes": 11849,
           "size": "11.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ExoticClusterRadioactivityAndPb208MagicBridge.lean",
+          "bytes": 17516,
+          "size": "17.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/FCCMissingBondStiffness.lean",
@@ -78268,6 +78288,11 @@
           "size": "14.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NeutronStarFModeAsteroseismologyAndFPeakBridge.lean",
+          "bytes": 18374,
+          "size": "17.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NeutronStarRMFEosAndCausality.lean",
           "bytes": 21331,
           "size": "20.8 KB"
@@ -78821,6 +78846,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ProjectorBridgeTraces.lean",
           "bytes": 1235,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ProtonAndTwoProtonDripLineRadioactivityBridge.lean",
+          "bytes": 15215,
+          "size": "14.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ProtonBorromeanAssembly.lean",
@@ -81933,6 +81963,11 @@
           "size": "5.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/ABJAnomalyWZWTwoPhotonDecaysBridge.lean",
+          "bytes": 16587,
+          "size": "16.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AllElevenHardRootAndFrontierAttacksCapstone.lean",
           "bytes": 34272,
           "size": "33.5 KB"
@@ -82023,6 +82058,11 @@
           "size": "2.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BBNFreezeoutDeuteriumBottleneckAndHelium4Bridge.lean",
+          "bytes": 19635,
+          "size": "19.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BBNPrimordialHeliumBridge.lean",
           "bytes": 21943,
           "size": "21.4 KB"
@@ -82031,6 +82071,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BCSSuperconductivityAndAbrikosovBridge.lean",
           "bytes": 17441,
           "size": "17.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BECFermiGasPauliLandauAndLorenzBridge.lean",
+          "bytes": 15586,
+          "size": "15.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BMesonSin2BetaAndUnitarityTriangleBridge.lean",
@@ -82046,6 +82091,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BTestWeinbergRG.lean",
           "bytes": 9367,
           "size": "9.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BToDDstarLFURatiosAndVubVcbBridge.lean",
+          "bytes": 12873,
+          "size": "12.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BalancedWritheNeutralState.lean",
@@ -82251,6 +82301,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/CEvNSAndSolarMSWResonanceBridge.lean",
           "bytes": 14136,
           "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/CKMRowUnitarityWTwoAndDSemileptonicBridge.lean",
+          "bytes": 8999,
+          "size": "8.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/CSGramKappaAlgebraic.lean",
@@ -82553,6 +82608,11 @@
           "size": "13.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/DebyePhononT3DulongPetitAndZPEBridge.lean",
+          "bytes": 18119,
+          "size": "17.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/DecupletStrongDecaysAndSU3CGBridge.lean",
           "bytes": 23722,
           "size": "23.2 KB"
@@ -82561,6 +82621,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/DeltaOmegaKStarDecaysBridge.lean",
           "bytes": 11387,
           "size": "11.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/DiracLargeNumbersEddingtonAndDickeBridge.lean",
+          "bytes": 12476,
+          "size": "12.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/DoubleBetaPhaseSpaceBridge.lean",
@@ -82813,6 +82878,11 @@
           "size": "5.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/FortyFourDecadeScaleSpanningClosureCapstone.lean",
+          "bytes": 19828,
+          "size": "19.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/FramedBraidRibbonTwistHypercharge.lean",
           "bytes": 26118,
           "size": "25.5 KB"
@@ -82853,6 +82923,11 @@
           "size": "1.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/GMORCondensateGMOOctetAndBanksCasherBridge.lean",
+          "bytes": 14918,
+          "size": "14.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/GRPrecisionPulsarAndN28BoundsBridge.lean",
           "bytes": 23172,
           "size": "22.6 KB"
@@ -82861,6 +82936,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/GWChirpMassPetersMathewsAndTidalBridge.lean",
           "bytes": 14446,
           "size": "14.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/GZKCutoffSynchrotronICAndHillasBridge.lean",
+          "bytes": 17293,
+          "size": "16.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/GaugeCommutantHighestWeight.lean",
@@ -82941,6 +83021,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/GoldstoneChargeGrading.lean",
           "bytes": 3141,
           "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/HQEBAndCHadronLifetimeHierarchyBridge.lean",
+          "bytes": 12256,
+          "size": "12.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
@@ -83088,6 +83173,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.lean",
+          "bytes": 15299,
+          "size": "14.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/HyperchargeBatteryReduction.lean",
           "bytes": 8138,
           "size": "7.9 KB"
@@ -83161,6 +83251,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/IotaOddTrace.lean",
           "bytes": 5681,
           "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/JeansCollapseVirialAndSphericalTophatBridge.lean",
+          "bytes": 17290,
+          "size": "16.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/JointVolumeCartanF8Bridge.lean",
@@ -83253,6 +83348,11 @@
           "size": "2.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/LandauLevelsCyclotronDHVAAndAharonovBohmBridge.lean",
+          "bytes": 15060,
+          "size": "14.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/LatticeGreensPoleAndCorrelationLengthN65.lean",
           "bytes": 22137,
           "size": "21.6 KB"
@@ -83311,6 +83411,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/LeptonWordPermutationOrbit.lean",
           "bytes": 2439,
           "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/LeptonicTauMuUniversalityAndLifetimeBridge.lean",
+          "bytes": 11721,
+          "size": "11.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/LongBaselineNeutrinoCPBridge.lean",
@@ -84008,9 +84113,19 @@
           "size": "9.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/PseudoscalarLeptonicHelicitySuppressionBridge.lean",
+          "bytes": 11416,
+          "size": "11.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PureBraidConjugacyClass.lean",
           "bytes": 7746,
           "size": "7.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/QCDCasimirScalingAndBanksZaksWindowBridge.lean",
+          "bytes": 13527,
+          "size": "13.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/QCDRunningAlphaSAndRRatioBridge.lean",
@@ -84198,9 +84313,19 @@
           "size": "44.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/RunningQEDAlphaMZAndLeptonicVPBridge.lean",
+          "bytes": 14553,
+          "size": "14.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/S3CirculantKoideTraceIdentity.lean",
           "bytes": 51875,
           "size": "50.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/SahaRecombinationPeeblesAndSilkDampingBridge.lean",
+          "bytes": 16954,
+          "size": "16.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SaturationNotBringFibre.lean",
@@ -84266,6 +84391,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SignCoherentTwist.lean",
           "bytes": 14069,
           "size": "13.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/SirlinDeltaRVeltmanTopScreeningAndMWBridge.lean",
+          "bytes": 15521,
+          "size": "15.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SirlinOnShellMSbarBridge.lean",
@@ -84778,9 +84908,24 @@
           "size": "44.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WeinbergSumRulesAndDGMLYPionSplittingBridge.lean",
+          "bytes": 16705,
+          "size": "16.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WeinbergTable37cRgAndGoldstoneOrbit.lean",
           "bytes": 33999,
           "size": "33.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WeinbergTomozawaPiNAndPiPiScatteringBridge.lean",
+          "bytes": 14916,
+          "size": "14.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WittenVenezianoU1AAndTopologicalSusceptibilityBridge.lean",
+          "bytes": 22136,
+          "size": "21.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WritheChargeLeavesNoHypercharge.lean",
@@ -84831,6 +84976,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ZPoleAsymmetriesAndSin2ThetaEffBridge.lean",
           "bytes": 26577,
           "size": "26.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/ZeemanLandeStarkAndAtomicTRKBridge.lean",
+          "bytes": 15747,
+          "size": "15.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/markov_identification.lean",
