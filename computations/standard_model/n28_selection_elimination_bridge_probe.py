@@ -326,8 +326,10 @@ def main() -> None:
 
     sympy_defects = verify_exact_4d_calculus_sympy()
 
-    # Exact proton-pinned q_0 in 105-dps python-flint arb
-    q0 = arb(str(q_at(105)))
+    # Exact proton-pinned q_0 in 105-dps python-flint arb (scoped mp.workdps avoids 15-dps str() truncation)
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
     p0 = arb(1) / q0
     q2_0 = q0 + p0
     h0 = q0 - p0
@@ -632,6 +634,17 @@ def main() -> None:
             "H_Rcrit_BM": fmt_arb(H_Rcrit_BM),
             "q_Rcrit_BM": fmt_arb(q_Rcrit_BM),
             "H_Rcrit_HS_over_BM": fmt_arb(Rcrit_H_ratio),
+        },
+    )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": "Pure algebraic/differential-calculus N28 selection probe; external experimental reference listed strictly for anchor/classical-GR boundary provenance and never fitted.",
+            "authoritative_sources": [
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): m_p/m_e = 1836.152673426(32) defining the proton-pinned anchor q_0",
+                "Classical General Relativity round-S^3 scalar curvature reference: R_GR = -3 (exact geometric limit as q -> 1)",
+            ],
         },
     )
 

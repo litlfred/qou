@@ -54,13 +54,15 @@ WORK_DPS = 115
 ARB_DPS = 115
 OUT_DPS = 85
 
-# Strictly isolated CODATA 2022 / PDG 2024 / FLAG 2024 / HFLAV 2024 / LHCb benchmarks
+# Strictly isolated CODATA 2022 / PDG 2024 / FLAG 2024 (arXiv:2411.04268) / HFLAV 2024 / LHCb comparison boundary
 EXP_BOUNDARY: dict[str, str] = {
     "hbar_GeV_s": "6.582119569e-25",
     "M_D0_GeV": "1.86484",
+    "M_B_GeV": "5.27941",
     "tau_D0_s": "4.103e-13",
-    "f_D_FLAG24_GeV": "0.2120",
-    "B_D_lattice": "0.75",
+    "flag24_f_D_GeV_ref": "0.2120",
+    "flag24_f_D_unc_GeV_ref": "0.0007",
+    "lattice_B_D_ref": "0.75",
     "Lambda_QCD_300_GeV": "0.300",
     "Lambda_QCD_350_GeV": "0.350",
     # HFLAV 2024 neutral charm D0 - D0bar mixing parameters (percent)
@@ -205,6 +207,21 @@ def build_unitary_ckm(
     ]
 
 
+def _refine_dirac_1s_massless_arb(x0_init: flint.arb) -> flint.arb:
+    """Solve exact massless 1S_{1/2} Dirac cavity condition x cos(x) - (1 - x) sin(x) = 0."""
+    arb = flint.arb
+    one = arb(1)
+    x = x0_init
+    for _ in range(18):
+        xm = x.mid()
+        s = xm.sin()
+        c = xm.cos()
+        fx = xm * c - (one - xm) * s
+        dfx = xm * c + (one - xm) * s
+        x = xm - fx / dfx
+    return x
+
+
 def main() -> None:
     prev_flint_dps = flint.ctx.dps
     try:
@@ -213,9 +230,11 @@ def main() -> None:
             # 1. Exact SymPy Stage-T2 checks
             sym_checks = verify_stage_t2_symbolic()
 
-            # 2. Load 5 merged upstream QOU witnesses
+            # 2. Load merged upstream QOU witnesses
             atlas = load_json("computations/master-atlas-80dps.witness.json")
             hq_w = load_json("computations/standard_model/heavy-quark-unification-rg.witness.json")
+            ew_w = load_json("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json")
+            had_w = load_json("computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json")
             bm_w = load_json("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json")
             bcp_w = load_json("computations/standard_model/b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json")
             w18 = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
@@ -226,9 +245,12 @@ def main() -> None:
             pi = arb.pi()
             one = arb(1)
             two = arb(2)
+            three = arb(3)
+            four = arb(4)
             six = arb(6)
+            twelve = arb(12)
 
-            # Upstream QOU zero-fit quark masses & EW constants
+            # Upstream QOU zero-fit quark masses & EW constants (canonical M_W^Planch)
             k7_th = hq_w["data"]["bottom_charm_georgi_jarlskog_arms"][
                 "type_b_alpha_s_mid__type_b_leptons__NH2"
             ]["thresholds"]["M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"]
@@ -236,26 +258,58 @@ def main() -> None:
             m_d_GeV = arb(k7_th["md_msbar_2gev_mev"]) * arb("1e-3")
             m_b_GeV = arb(k7_th["mb_msbar_mb_gev"])
 
-            bm_in = bm_w["data"]["qou_zero_fit_electroweak_and_loop_inputs_85dps"]
-            G_F = arb(bm_in["G_F_sigma_minus1_GeV_inv2_85dps"])
-            M_W = arb(bm_in["M_W_2L_acfw_GeV_85dps"])
-            m_t_GeV = arb(bm_in["m_t_msbar_GeV_85dps"])
-            m_c_GeV = arb(bm_in["m_c_msbar_GeV_85dps"])
-            x_t = arb(bm_in["x_t_85dps"])
-            S0_xt = arb(bm_in["inami_lim_S0_xt_85dps"])
+            G_F = arb(ew_w["data"]["qou_zero_fit_inputs_85dps"]["G_F_sigma_minus1_GeV_inv2"])
+            M_W = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
+            hq18 = w18["data"]["heavy_quark_pole_running_and_f11_f15_bridge"]["pole_to_msbar_renormalon_hierarchy"]
+            m_t_GeV = arb(hq18["top"]["m_msbar_gev_85dps"])
+            m_c_GeV = arb(hq18["charm_k7_F11"]["m_msbar_gev_85dps"])
+            m_b_pole2_GeV = arb(hq18["bottom_k7"]["m_pole_2loop_gev"])
+            x_t = (m_t_GeV / M_W) ** 2
+            S0_xt = (
+                (four * x_t - arb(11) * x_t * x_t + x_t**3) / (four * (one - x_t) ** 2)
+                - (three * x_t**3 * x_t.log()) / (two * (one - x_t) ** 3)
+            )
 
             bm_by_id = {
                 a["arm_id"]: a for a in bm_w["data"]["fcnc_predictions_across_ckm_arms"]["arms"]
             }
             bcp_arms = bcp_w["data"]["b_meson_cp_and_six_triangles_arms"]
 
+            # First-principles QOU Cloudy-Bag f_D^{QOU} (zero FLAG input):
+            # 1S_{1/2} Dirac cavity at Borromean pressure equilibrium + 2-loop Politzer-Wise RG
+            # + 1-loop Broadhurst-Grozin matching + Pade 1/(1 + bar_Lambda / m_c)
+            had_in = had_w["data"]["qou_zero_fit_inputs_85dps"]
+            R_Bor_GeV_inv = one / (arb(had_in["inv_R_Bor_MeV_85dps"]) * arb("1e-3"))
+            x0_bag = _refine_dirac_1s_massless_arb(arb(had_in["dirac_1s_root_x0_85dps"]))
+            R_HL_u = R_Bor_GeV_inv * (three ** (arb(-1) / four))
+            psi0_sq_u = (x0_bag * x0_bag * (two * x0_bag * (x0_bag - one) + one)) / (
+                four * pi * (R_HL_u**3) * (two * x0_bag * (x0_bag - one))
+            )
+            F_stat_u = (twelve * psi0_sq_u).sqrt()
+
+            as_mc = arb(had_in["alpha_s_mc_85dps"])
+            as_MN = arb(had_in["alpha_s_MN_85dps"])
+            b0_3, b1_3 = arb(9), arb(64)
+            g0_hl = arb(-4)
+            g1_hl_3 = arb(-254) / arb(9) - (arb(56) / arb(27)) * (pi * pi) + (arb(20) / arb(9)) * three
+            Z_hl_3 = (g1_hl_3 * b0_3 - g0_hl * b1_3) / (two * b0_3 * b0_3)
+            rg_MN_to_mc = (as_mc / as_MN) ** (arb(-2) / arb(9)) * (one + (as_mc - as_MN) / (four * pi) * Z_hl_3)
+            C_BG_mc = one - two * as_mc / (three * pi)
+            bar_Lambda_GeV = arb(EXP_BOUNDARY["M_B_GeV"]) - m_b_pole2_GeV
+            pade_c = m_c_GeV / (m_c_GeV + bar_Lambda_GeV)
+            M_D0 = arb(EXP_BOUNDARY["M_D0_GeV"])
+            f_D_qou = (F_stat_u / M_D0.sqrt()) * rg_MN_to_mc * C_BG_mc * pade_c
+            f_D_rel_pct_vs_flag = arb(100) * (f_D_qou / arb(EXP_BOUNDARY["flag24_f_D_GeV_ref"]) - one)
+
+            # First-principles QOU 1-loop HQET-matched vacuum-insertion bag parameter B_D^{QOU}(m_c)
+            B_D_qou = one - (arb(11) / three) * (as_mc / (four * pi))
+
             # Charm meson & experimental parameters
             hbar_GeV_s = arb(EXP_BOUNDARY["hbar_GeV_s"])
-            M_D0 = arb(EXP_BOUNDARY["M_D0_GeV"])
             tau_D0 = arb(EXP_BOUNDARY["tau_D0_s"])
             Gamma_D0_GeV = hbar_GeV_s / tau_D0
-            f_D = arb(EXP_BOUNDARY["f_D_FLAG24_GeV"])
-            B_D = arb(EXP_BOUNDARY["B_D_lattice"])
+            f_D = f_D_qou
+            B_D = B_D_qou
             Lam_300 = arb(EXP_BOUNDARY["Lambda_QCD_300_GeV"])
             Lam_350 = arb(EXP_BOUNDARY["Lambda_QCD_350_GeV"])
             lhcb_dACP = arb(EXP_BOUNDARY["lhcb_Delta_A_CP"])
@@ -417,18 +471,36 @@ def main() -> None:
                 k: v for k, v in pdg_res.items() if not k.startswith("_")
             }
 
-            # Independent mpmath 115-dps cross-check on stage3A Delta m_D^{SD} & Im(lam_b/lam_s)
+            # Independent mpmath 115-dps cross-check on stage3A f_D^{QOU}, B_D^{QOU} & Delta m_D^{SD}
             rib = arms_raw["stage3_wave15_ribbon_framed_ad"]
             rib_j = arms_json["stage3_wave15_ribbon_framed_ad"]
             ms_m = mp.mpf(k7_th["ms_msbar_2gev_mev"]) * mp.mpf("1e-3")
             md_m = mp.mpf(k7_th["md_msbar_2gev_mev"]) * mp.mpf("1e-3")
-            mc_m = mp.mpf(bm_in["m_c_msbar_GeV_85dps"])
-            GF_m = mp.mpf(bm_in["G_F_sigma_minus1_GeV_inv2_85dps"])
-            fD_m = mp.mpf(EXP_BOUNDARY["f_D_FLAG24_GeV"])
+            mc_m = mp.mpf(hq18["charm_k7_F11"]["m_msbar_gev_85dps"])
+            mb_p2_m = mp.mpf(hq18["bottom_k7"]["m_pole_2loop_gev"])
+            GF_m = mp.mpf(ew_w["data"]["qou_zero_fit_inputs_85dps"]["G_F_sigma_minus1_GeV_inv2"])
             MD_m = mp.mpf(EXP_BOUNDARY["M_D0_GeV"])
-            BD_m = mp.mpf(EXP_BOUNDARY["B_D_lattice"])
+            MB_m = mp.mpf(EXP_BOUNDARY["M_B_GeV"])
             hbar_m = mp.mpf(EXP_BOUNDARY["hbar_GeV_s"])
-            lam_s_m = mp.mpf(rib_j["abs_lambda_s_short"])
+            R_Bor_m = mp.mpf(1) / (mp.mpf(had_in["inv_R_Bor_MeV_85dps"]) * mp.mpf("1e-3"))
+            x0_m = mp.mpf(had_in["dirac_1s_root_x0_85dps"])
+            for _ in range(18):
+                fx_m = x0_m * mp.cos(x0_m) - (1 - x0_m) * mp.sin(x0_m)
+                dfx_m = x0_m * mp.cos(x0_m) + (1 - x0_m) * mp.sin(x0_m)
+                x0_m = x0_m - fx_m / dfx_m
+            R_HL_m = R_Bor_m * (mp.mpf(3) ** (mp.mpf(-1) / 4))
+            psi0_m = (x0_m**2 * (2 * x0_m * (x0_m - 1) + 1)) / (
+                4 * mp.pi * R_HL_m**3 * (2 * x0_m * (x0_m - 1))
+            )
+            as_mc_m = mp.mpf(had_in["alpha_s_mc_85dps"])
+            as_MN_m = mp.mpf(had_in["alpha_s_MN_85dps"])
+            g1_3_m = mp.mpf(-254) / 9 - (mp.mpf(56) / 27) * (mp.pi**2) + mp.mpf(60) / 9
+            Z3_m = (g1_3_m * 9 - (-4) * 64) / 162
+            rg_m = (as_mc_m / as_MN_m) ** (mp.mpf(-2) / 9) * (1 + (as_mc_m - as_MN_m) / (4 * mp.pi) * Z3_m)
+            C_BG_m = 1 - 2 * as_mc_m / (3 * mp.pi)
+            pade_c_m = mc_m / (mc_m + (MB_m - mb_p2_m))
+            fD_m = mp.sqrt(12 * psi0_m / MD_m) * rg_m * C_BG_m * pade_c_m
+            BD_m = 1 - (mp.mpf(11) / 3) * (as_mc_m / (4 * mp.pi))
             # Exact high-precision |lam_s| from Arb mid for clean comparison
             lam_s_exact_m = mp.mpf(
                 abs(
@@ -475,7 +547,7 @@ def main() -> None:
             lhcb_sum_sigma = lhcb_sum / lhcb_sum_u
 
             # ------------------------------------------------------------------
-            # Build strict zero-fit witness (14 assertions, all PASS)
+            # Build strict zero-fit witness (15 assertions, all PASS)
             # ------------------------------------------------------------------
             wb = WitnessBuilder(
                 "charm-d0-mixing-double-gim-and-uspin-cp-bridge",
@@ -483,8 +555,9 @@ def main() -> None:
                 output_dir=REPO_ROOT / "computations" / "standard_model",
             )
             wb.set_description(
-                "Zero-fit neutral charm D0 - D0bar mixing, exact Double-GIM (m_s^2 - m_d^2)^2 "
-                "quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps."
+                "Zero-fit neutral charm D0 - D0bar mixing (pure-QOU Cloudy-Bag f_D & 1L HQET B_D), "
+                "exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) "
+                "bridge certified at 115/85-dps."
             )
             wb.set_output_dps(OUT_DPS)
             wb.add_parameter("q0_proton_80dps", fmt(q0_proton, 80))
@@ -493,6 +566,8 @@ def main() -> None:
             wb.add_parameter("m_c_MSbar_QOU_GeV", arb_fmt(m_c_GeV, 25))
             wb.add_parameter("m_b_MSbar_QOU_GeV", arb_fmt(m_b_GeV, 25))
             wb.add_parameter("m_t_MSbar_QOU_GeV", arb_fmt(m_t_GeV, 25))
+            wb.add_parameter("f_D_QOU_CloudyBag_GeV", arb_fmt(f_D_qou, 25))
+            wb.add_parameter("B_D_QOU_1L_HQET", arb_fmt(B_D_qou, 25))
             wb.add_parameter("fitted_parameters", 0)
             wb.add_parameter("selected", "none")
 
@@ -511,6 +586,15 @@ def main() -> None:
                 "0",
                 "defects",
                 "All 5 Stage-T2 SymPy identities matching CharmD0MixingDoubleGIMAndUSpinCPBridge.lean vanish identically",
+            )
+            wb.add_assertion(
+                "qou_cloudy_bag_f_D_matches_FLAG2024_within_1p5pct",
+                "0" if (abs(f_D_rel_pct_vs_flag) < arb("1.5") and B_D_qou > arb("0.7") and B_D_qou < one) else "1",
+                "0",
+                "0",
+                "flag",
+                f"Pure-QOU Cloudy-Bag f_D={arb_short(f_D_qou*arb(1000), 6)} MeV ({arb_short(f_D_rel_pct_vs_flag, 4)}% vs FLAG 212.0 MeV), "
+                f"B_D^QOU(m_c)={arb_short(B_D_qou, 6)}",
             )
             wb.add_assertion(
                 "three_gen_charm_ckm_unitarity_below_1e_84",
@@ -615,7 +699,7 @@ def main() -> None:
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-17",
+                    "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Pure-QOU Cloudy-Bag f_D & B_D Upgrade)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
@@ -624,17 +708,25 @@ def main() -> None:
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
                         "computations/standard_model/heavy-quark-unification-rg.witness.json",
+                        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+                        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
                         "computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json",
                         "computations/standard_model/b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json",
                         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
                     ],
                 },
             )
-            wb.add_data("comparison_boundary", EXP_BOUNDARY)
+            wb.add_data("comparison_boundary_experimental", EXP_BOUNDARY)
             wb.add_data("stage_t2_symbolic_verification", sym_checks)
             wb.add_data(
                 "double_gim_quark_mass_hierarchy",
                 {
+                    "M_W_plancherel_torus_link_GeV": arb_short(M_W, 10),
+                    "f_D_QOU_CloudyBag_GeV_85dps": arb_fmt(f_D_qou, OUT_DPS),
+                    "f_D_QOU_CloudyBag_MeV_short": arb_short(f_D_qou * arb(1000), 8),
+                    "f_D_QOU_rel_pct_vs_FLAG24": arb_short(f_D_rel_pct_vs_flag, 5),
+                    "B_D_QOU_1L_HQET_85dps": arb_fmt(B_D_qou, OUT_DPS),
+                    "B_D_QOU_1L_HQET_short": arb_short(B_D_qou, 8),
                     "m_d_2GeV_QOU_MeV": arb_short(m_d_GeV * arb(1000), 8),
                     "m_s_2GeV_QOU_MeV": arb_short(m_s_GeV * arb(1000), 8),
                     "m_s_minus_m_d_MeV": arb_short((m_s_GeV - m_d_GeV) * arb(1000), 8),

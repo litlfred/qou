@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:20:01.963390+00:00",
-  "commitSha": "b0647bdabf2ebd1f2a75e7ba78b306a1a3017966",
+  "computedAt": "2026-12-25T10:14:09.411792+00:00",
+  "commitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
   "assertions": [
     {
       "name": "all_11_mirrors_strictly_below_2Ft0_ceiling_and_schmidt_dichotomy_exact",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 32,
   "computation": "nuclear-wave20-mirror-beta-decays",
   "scriptFile": "nuclear_wave20_mirror_beta_decays_probe.py",
-  "scriptHash": "ff26a208f32d",
-  "scriptCommitSha": "b0647bdabf2ebd1f2a75e7ba78b306a1a3017966",
+  "scriptHash": "878a5c39b4fc",
+  "scriptCommitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -98,7 +98,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge",
-      "elapsed_seconds": "1946317/62500000"
+      "elapsed_seconds": "7640347/500000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -113,7 +113,7 @@
       "Q_LL_bulk_sq_strength_quenching": "0.7414900000699758887510169717390380993518084808371298602606960432763622683235520175652",
       "Q_LL_bulk_sq_short": "0.7414900001",
       "consistency_Q_LL_vs_19021_diff": "5.81410e-86",
-      "two_Ft_bar_QOU_Stage3A_Weinberg_s": "6139.512380271484272897321819961622617662224360516526151722967328949658312432478883036"
+      "two_Ft_bar_QOU_Stage3A_Weinberg_s": "6138.184628796962380327206589050748291484282742414248152594858590221672284323053390153"
     },
     "pillar1_closed_shell_mirror_chain_6": [
       {
@@ -133,14 +133,14 @@
         "q_GT_exp_PDG_gA": "1.0005221",
         "q_GT_QOU_armB_LL": "1.0000000",
         "q_GT_QOU_armC_LL_2p2h": "1.0000000",
-        "Ft_armA_bare_Schmidt_s": "1044.1462",
-        "Ft_armB_QOU_LL_s": "1044.1462",
-        "Ft_armC_QOU_LL_2p2h_s": "1044.1462",
-        "Ft_armD_pure_QOU_CB_s": "1057.5542",
-        "rel_err_armA_pct": "0.00576732",
-        "rel_err_armB_pct": "0.00576732",
-        "rel_err_armC_pct": "0.00576732",
-        "rel_err_armD_pct": "1.28995"
+        "Ft_armA_bare_Schmidt_s": "1043.9204",
+        "Ft_armB_QOU_LL_s": "1043.9204",
+        "Ft_armC_QOU_LL_2p2h_s": "1043.9204",
+        "Ft_armD_pure_QOU_CB_s": "1057.3255",
+        "rel_err_armA_pct": "-0.0158603",
+        "rel_err_armB_pct": "-0.0158603",
+        "rel_err_armC_pct": "-0.0158603",
+        "rel_err_armD_pct": "1.26805"
       },
       {
         "parent": "3H",
@@ -159,14 +159,14 @@
         "q_GT_exp_PDG_gA": "0.95129499",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "1039.5821",
-        "Ft_armB_QOU_LL_s": "1323.8656",
-        "Ft_armC_QOU_LL_2p2h_s": "1323.8656",
-        "Ft_armD_pure_QOU_CB_s": "1339.9209",
-        "rel_err_armA_pct": "-7.96901",
-        "rel_err_armB_pct": "17.1977",
-        "rel_err_armC_pct": "17.1977",
-        "rel_err_armD_pct": "18.6191"
+        "Ft_armA_bare_Schmidt_s": "1039.3573",
+        "Ft_armB_QOU_LL_s": "1323.5793",
+        "Ft_armC_QOU_LL_2p2h_s": "1323.5793",
+        "Ft_armD_pure_QOU_CB_s": "1339.6311",
+        "rel_err_armA_pct": "-7.98891",
+        "rel_err_armB_pct": "17.1724",
+        "rel_err_armC_pct": "17.1724",
+        "rel_err_armD_pct": "18.5934"
       },
       {
         "parent": "15O",
@@ -185,14 +185,14 @@
         "q_GT_exp_PDG_gA": "0.85037122",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "3966.7450",
-        "Ft_armB_QOU_LL_s": "4366.1924",
-        "Ft_armC_QOU_LL_2p2h_s": "4366.1924",
-        "Ft_armD_pure_QOU_CB_s": "4385.5431",
-        "rel_err_armA_pct": "-9.87128",
-        "rel_err_armB_pct": "-0.795410",
-        "rel_err_armC_pct": "-0.795410",
-        "rel_err_armD_pct": "-0.355742"
+        "Ft_armA_bare_Schmidt_s": "3965.8872",
+        "Ft_armB_QOU_LL_s": "4365.2482",
+        "Ft_armC_QOU_LL_2p2h_s": "4365.2482",
+        "Ft_armD_pure_QOU_CB_s": "4384.5947",
+        "rel_err_armA_pct": "-9.89078",
+        "rel_err_armB_pct": "-0.816864",
+        "rel_err_armC_pct": "-0.816864",
+        "rel_err_armD_pct": "-0.377291"
       },
       {
         "parent": "17F",
@@ -211,14 +211,14 @@
         "q_GT_exp_PDG_gA": "0.85469699",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "1860.0302",
-        "Ft_armB_QOU_LL_s": "2268.8599",
-        "Ft_armC_QOU_LL_2p2h_s": "2268.8599",
-        "Ft_armD_pure_QOU_CB_s": "2290.9237",
-        "rel_err_armA_pct": "-18.8504",
-        "rel_err_armB_pct": "-1.01392",
-        "rel_err_armC_pct": "-1.01392",
-        "rel_err_armD_pct": "-0.0513208"
+        "Ft_armA_bare_Schmidt_s": "1859.6280",
+        "Ft_armB_QOU_LL_s": "2268.3692",
+        "Ft_armC_QOU_LL_2p2h_s": "2268.3692",
+        "Ft_armD_pure_QOU_CB_s": "2290.4282",
+        "rel_err_armA_pct": "-18.8679",
+        "rel_err_armB_pct": "-1.03533",
+        "rel_err_armC_pct": "-1.03533",
+        "rel_err_armD_pct": "-0.0729360"
       },
       {
         "parent": "39Ca",
@@ -237,14 +237,14 @@
         "q_GT_exp_PDG_gA": "0.64667086",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.74149000",
-        "Ft_armA_bare_Schmidt_s": "3068.2645",
-        "Ft_armB_QOU_LL_s": "3523.9775",
-        "Ft_armC_QOU_LL_2p2h_s": "3960.1019",
-        "Ft_armD_pure_QOU_CB_s": "3981.6939",
-        "rel_err_armA_pct": "-29.1623",
-        "rel_err_armB_pct": "-18.6411",
-        "rel_err_armC_pct": "-8.57224",
-        "rel_err_armD_pct": "-8.07374"
+        "Ft_armA_bare_Schmidt_s": "3067.6009",
+        "Ft_armB_QOU_LL_s": "3523.2154",
+        "Ft_armC_QOU_LL_2p2h_s": "3959.2454",
+        "Ft_armD_pure_QOU_CB_s": "3980.8328",
+        "rel_err_armA_pct": "-29.1776",
+        "rel_err_armB_pct": "-18.6587",
+        "rel_err_armC_pct": "-8.59202",
+        "rel_err_armD_pct": "-8.09362"
       },
       {
         "parent": "41Sc",
@@ -263,14 +263,14 @@
         "q_GT_exp_PDG_gA": "0.73390679",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.74149000",
-        "Ft_armA_bare_Schmidt_s": "1953.8761",
-        "Ft_armB_QOU_LL_s": "2371.9002",
-        "Ft_armC_QOU_LL_2p2h_s": "2819.1227",
-        "Ft_armD_pure_QOU_CB_s": "2842.6078",
-        "rel_err_armA_pct": "-31.5102",
-        "rel_err_armB_pct": "-16.8571",
-        "rel_err_armC_pct": "-1.18050",
-        "rel_err_armD_pct": "-0.357270"
+        "Ft_armA_bare_Schmidt_s": "1953.4535",
+        "Ft_armB_QOU_LL_s": "2371.3873",
+        "Ft_armC_QOU_LL_2p2h_s": "2818.5131",
+        "Ft_armD_pure_QOU_CB_s": "2841.9931",
+        "rel_err_armA_pct": "-31.5250",
+        "rel_err_armB_pct": "-16.8751",
+        "rel_err_armC_pct": "-1.20187",
+        "rel_err_armD_pct": "-0.378819"
       }
     ],
     "pillar1_gt_quenching_collapse_summary": {
@@ -280,15 +280,15 @@
         "39Ca",
         "41Sc"
       ],
-      "armA_bare_Schmidt_mean_abs_err_pct": "22.3485",
-      "armB_QOU_Lorentz_Lorenz_mean_abs_err_pct": "9.32690",
-      "armC_QOU_LL_plus_2p2h_mean_abs_err_pct": "2.89052",
-      "armD_pure_QOU_CloudyBag_mean_abs_err_pct": "2.20952",
-      "collapse_factor_A_to_B": "2.39614",
-      "collapse_factor_A_to_C": "7.73167",
-      "collapse_factor_A_to_D": "10.1147",
-      "tritium_3H_Hall_Post_D_only_ft_s": "1144.72271",
-      "tritium_3H_full_D_plus_MEC_ft_s": "1109.05491",
+      "armA_bare_Schmidt_mean_abs_err_pct": "22.3653",
+      "armB_QOU_Lorentz_Lorenz_mean_abs_err_pct": "9.34651",
+      "armC_QOU_LL_plus_2p2h_mean_abs_err_pct": "2.91152",
+      "armD_pure_QOU_CloudyBag_mean_abs_err_pct": "2.23067",
+      "collapse_factor_A_to_B": "2.39291",
+      "collapse_factor_A_to_C": "7.68167",
+      "collapse_factor_A_to_D": "10.0263",
+      "tritium_3H_Hall_Post_D_only_ft_s": "1144.47515",
+      "tritium_3H_full_D_plus_MEC_ft_s": "1108.81506",
       "all_11_mirrors_strictly_below_2Ft0_ceiling": true,
       "schmidt_spin_orbit_dichotomy_verified": true
     },
@@ -366,7 +366,7 @@
       "Sev23_5mirror_world_Ft0_s": "6138.7",
       "Sev23_5mirror_world_sigma_s": "11.1",
       "pull_Sev23_Ft0_vs_2Ft_HT2020_sigma": "-0.493999",
-      "pull_QOU_2Ft_Weinberg_vs_Sev23_Ft0_sigma": "0.0731874",
+      "pull_QOU_2Ft_Weinberg_vs_Sev23_Ft0_sigma": "-0.0464298",
       "three_sector_Vud_literature": {
         "pure_Fermi_0plus_HT2020": "0.97373(00031)",
         "mirror_T_half_Sev2023": "0.97419(00089)",
@@ -403,6 +403,172 @@
       "max_flint_arb_radius": "9.11411e-102",
       "max_flint_vs_95dps_mpmath_diff": "1.5340917e-92",
       "max_stage_t2_cleared_identity_resid": "0"
+    },
+    "comparison_boundary_experimental": {
+      "policy": "Experimental T = 1/2 mirror beta-decay Ft/Ft0 values, correlation-measured mixing ratios, superallowed 0+ -> 0+ 2Ft world average, PDG 2024 g_A, and literature |V_ud| extractions strictly isolated at the post-prediction comparison boundary; never fitted into QOU derivations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "g_A_pdg2024": {
+          "value": "1.2754",
+          "uncertainty": "0.0013",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 world average for free-neutron axial coupling |g_A/g_V|",
+          "role": "experimental_comparison_target_only"
+        },
+        "two_Ft_superallowed_HT2020": {
+          "value": "6144.48",
+          "uncertainty": "3.70",
+          "unit": "s",
+          "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501 (2 * 3072.24 s)",
+          "role": "experimental_comparison_target_only"
+        },
+        "Ft0_mirror_5transition_world_avg": {
+          "value": "6138.7",
+          "uncertainty": "11.1",
+          "unit": "s",
+          "citation": "Severijns et al. (2023), Phys. Rev. C 107, 015502 (5-mirror world average)",
+          "role": "experimental_comparison_target_only"
+        },
+        "V_ud_mirror_Sev2023": {
+          "value": "0.97419",
+          "uncertainty": "0.00089",
+          "unit": "dimensionless",
+          "citation": "Severijns et al. (2023), Phys. Rev. C 107, 015502",
+          "role": "experimental_comparison_target_only"
+        },
+        "V_ud_neutron_Sev2023": {
+          "value": "0.97434",
+          "uncertainty": "0.00064",
+          "unit": "dimensionless",
+          "citation": "Falkowski, Gonzalez-Alonso, Naviliat-Cuncic & Severijns (2023) Table 1",
+          "role": "experimental_comparison_target_only"
+        },
+        "V_ud_superallowed_HT2020": {
+          "value": "0.97373",
+          "uncertainty": "0.00031",
+          "unit": "dimensionless",
+          "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501",
+          "role": "experimental_comparison_target_only"
+        },
+        "closed_shell_mirror_Ft_exp_6": {
+          "n": {
+            "daughter": "p",
+            "A": 1,
+            "value": "1044.086",
+            "uncertainty": "0.6",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "3H": {
+            "daughter": "3He",
+            "A": 3,
+            "value": "1129.6",
+            "uncertainty": "3.0",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "15O": {
+            "daughter": "15N",
+            "A": 15,
+            "value": "4401.2",
+            "uncertainty": "10.6",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "17F": {
+            "daughter": "17O",
+            "A": 17,
+            "value": "2292.1",
+            "uncertainty": "4.3",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "39Ca": {
+            "daughter": "39K",
+            "A": 39,
+            "value": "4331.4",
+            "uncertainty": "17.5",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "41Sc": {
+            "daughter": "41Ca",
+            "A": 41,
+            "value": "2852.8",
+            "uncertainty": "6.4",
+            "unit": "s",
+            "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          }
+        },
+        "correlation_measured_mirror_Ft0_5": {
+          "19Ne": {
+            "daughter": "19F",
+            "A": 19,
+            "value": "6131",
+            "uncertainty": "25",
+            "rho_SM": "-1.6020",
+            "sigma_rho_SM": "0.0009",
+            "observables": "A_beta, a_beta_nu",
+            "unit": "s",
+            "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "21Na": {
+            "daughter": "21Ne",
+            "A": 21,
+            "value": "6152",
+            "uncertainty": "42",
+            "rho_SM": "0.7125",
+            "sigma_rho_SM": "0.0012",
+            "observables": "a_beta_nu",
+            "unit": "s",
+            "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "29P": {
+            "daughter": "29Si",
+            "A": 29,
+            "value": "6496",
+            "uncertainty": "593",
+            "rho_SM": "0.538",
+            "sigma_rho_SM": "0.002",
+            "observables": "A_beta",
+            "unit": "s",
+            "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "35Ar": {
+            "daughter": "35Cl",
+            "A": 35,
+            "value": "6135",
+            "uncertainty": "51",
+            "rho_SM": "0.282",
+            "sigma_rho_SM": "0.002",
+            "observables": "A_beta",
+            "unit": "s",
+            "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          },
+          "37K": {
+            "daughter": "37Ar",
+            "A": 37,
+            "value": "6135",
+            "uncertainty": "33",
+            "rho_SM": "-0.5779",
+            "sigma_rho_SM": "0.0015",
+            "observables": "A_beta, B_nu",
+            "unit": "s",
+            "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+            "role": "experimental_comparison_target_only"
+          }
+        }
+      }
     }
   }
 }

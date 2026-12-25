@@ -718,6 +718,52 @@ def main() -> int:
             source="QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge Wave-13 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published Darmstadt (e,e')/(gamma,gamma') NRF orbital M1 scissors "
+                "centroids, B(M1) strengths, and Raman/ENSDF quadrupole deformations isolated for "
+                "post-prediction comparison only (Owner Ruling #23); never fitted."
+            ),
+            "authoritative_datasets": [
+                "Darmstadt NRF / (e,e') M1 scissors evaluations (Bohle et al., PLB 137, 27, 1984; Heil et al., NPA 476, 39, 1988; Pitz et al., NPA 492, 411, 1989; Ziegler et al., PRL 65, 2515, 1990; Margraf et al., PRC 52, 2429, 1995; Maser et al., PRC 54, R2129, 1996; Enders et al., PRC 59, R1851, 1999; PRC 71, 014306, 2005; Heyde et al., RMP 82, 2365, 2010; Adekola et al., PRC 83, 034615, 2011)",
+                "Raman 2001 / Pritychenko / ENSDF-NNDC E(2+) and B(E2) deformation compilation (ADNDT 78, 1, 2001)",
+            ],
+            "deformed_scissors_targets": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "regime": reg,
+                    "beta2_Raman2001": b2_s,
+                    "E_sc_exp_MeV": esc_s,
+                    "E_sc_unc_MeV": esc_u,
+                    "B_M1_exp_muN2": bm1_s,
+                    "B_M1_unc_muN2": bm1_u,
+                    "E2_plus_ENSDF_MeV": e2_s,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, reg, b2_s, esc_s, esc_u, bm1_s, bm1_u, e2_s, ref_s in SCISSORS_BENCHMARKS_7
+            },
+            "sm_isotopic_chain_targets": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "beta2_Raman2001": b2_s,
+                    "B_M1_exp_muN2": bm1_s,
+                    "B_M1_unc_muN2": bm1_u,
+                    "citation": "Ziegler et al., PRL 65, 2515 (1990)",
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, b2_s, bm1_s, bm1_u in SM_CHAIN_4
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print(

@@ -632,6 +632,67 @@ def main() -> int:
     )
     wb.add_data("actinide_fission_systems", systems_out)
     wb.add_data("assertion_details", {a["name"]: a["detail"] for a in assertions})
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "policy": (
+                "Experimental actinide fission fragment mass/charge distributions, TKE evaluations, "
+                "258Fm bimodal fission measurements, and AME2020 empirical scission Q-values strictly "
+                "isolated at the post-prediction comparison boundary; never fitted into QOU derivations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "actinide_endf_and_tke_benchmarks": {
+                    label: {
+                        "Z_CN": z_cn,
+                        "A_CN": a_cn,
+                        "A_H_mean": ah_exp,
+                        "A_L_mean": al_exp,
+                        "Z_H_mean": zh_exp,
+                        "TKE_MeV": tke_exp,
+                        "mode": mode_exp,
+                        "uncertainty": FM258_HULET_1986["high_tke_unc_MeV"] if label == "258Fm" else None,
+                        "unit": "A (u), TKE (MeV)",
+                        "citation": (
+                            "Hulet et al. (1986), Phys. Rev. Lett. 56, 313"
+                            if label == "258Fm"
+                            else "ENDF/B-VIII.0 (Brown et al. 2018, Nucl. Data Sheets 148, 1); Viola, Kwiatkowski & Walker (1985), Phys. Rev. C 31, 1550"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for label, z_cn, a_cn, ah_exp, al_exp, zh_exp, tke_exp, mode_exp in ACTINIDE_BENCHMARKS
+                },
+                "fm258_bimodal_high_tke_compact": {
+                    "value": FM258_HULET_1986["high_tke_compact_MeV"],
+                    "uncertainty": FM258_HULET_1986["high_tke_unc_MeV"],
+                    "unit": "MeV",
+                    "citation": "Hulet et al. (1986), Phys. Rev. Lett. 56, 313 (258Fm compact symmetric double-Tin mode)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "fm258_bimodal_low_tke_elongated": {
+                    "value": FM258_HULET_1986["low_tke_elongated_MeV"],
+                    "uncertainty": FM258_HULET_1986["low_tke_unc_MeV"],
+                    "unit": "MeV",
+                    "citation": "Hulet et al. (1986), Phys. Rev. Lett. 56, 313 (258Fm elongated symmetric mode)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "fm258_bimodal_tke_jump": {
+                    "value": FM258_HULET_1986["bimodal_jump_MeV"],
+                    "uncertainty": "5.0",
+                    "unit": "MeV",
+                    "citation": "Hulet et al. (1986), Phys. Rev. Lett. 56, 313 (high-TKE minus low-TKE bimodal jump)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "ame2020_mass_table_comparison_arm": {
+                    "value": "computations/data/ame2020.json",
+                    "uncertainty": None,
+                    "unit": "keV",
+                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; Huang et al. 2021, Chin. Phys. C 45, 030002)",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
     for a in assertions:
         wb.add_assertion(
             a["name"],

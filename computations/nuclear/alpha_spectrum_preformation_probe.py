@@ -26,7 +26,7 @@ import os
 import sys
 from pathlib import Path
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +58,7 @@ from bcs_alpha_preformation_probe import (  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
+from qou_qhd1_rmf_alpha_masses import compute_qou_qhd1_alpha_masses  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
     build_fcc_shell_ordering,
@@ -72,8 +73,20 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
 AME_JSON = COMP / "data" / "ame2020.json"
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All WKB reduced masses mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed "
+        "exclusively from QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and QOU QHD-I RMF "
+        "binding energies (zero CODATA u_mev or AME2020 nuclear mass inputs). Pure-QOU end-to-end "
+        "derived-Q_alpha^QOU WKB+BCS predictions are reported alongside the preformation-isolation "
+        "benchmark evaluated at experimental Q_alpha_exp_MeV (F30 drained)."
+    ),
+}
 
 
 def _median(xs: list[mp.mpf]) -> mp.mpf:
@@ -118,8 +131,6 @@ def main() -> int:
     e_c = codata("elementary charge").value
     hbar_c_mev_fm = ((h_j_s / (two * mp.pi)) * c_m_s / (e_c * mp.mpf("1e6"))) * mp.mpf("1e15")
     c_fm_s = c_m_s * mp.mpf("1e15")
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
-    m_e_codata = codata("electron mass energy equivalent in mev").value
 
     r_pi_fm = hbar_c_mev_fm / m_pi
     r0_fcc_fm = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * (three / two) * r_pi_fm
@@ -216,7 +227,6 @@ def main() -> int:
     )
     ame_by_za = {(int(e["Z"]), int(e["A"])): e for e in ame_entries}
     ea_he4 = ame_by_za[(2, 4)]
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     fcc_pts = build_fcc_shell_ordering(260)
     polar_fcc_pts = build_polar_valence_fcc_ordering(fcc_pts, core_a=208, max_a=252)
@@ -237,31 +247,39 @@ def main() -> int:
         ("238U", 92, 238, _nubase_t_half(238, 92), True),
     ]
 
+    # Pure-QOU QHD-I RMF nuclear masses, reduced masses mu_QOU, and derived Q_alpha^QOU (F30 drained)
+    qou_masses = compute_qou_qhd1_alpha_masses(
+        [(zp, ap - zp) for _, zp, ap, _, _ in benchmark_emitters],
+        work_dps=WORK_DPS,
+        flint_dps=WORK_DPS,
+    )
+
     rows_out: dict[str, dict[str, str | int | bool]] = {}
-    d6 = {k: [] for k in ("bare", "bcs_ck", "bcs_rmf", "norm_ck", "norm_rmf")}
-    d12 = {k: [] for k in ("bare", "bcs_ck", "bcs_rmf", "norm_ck", "norm_rmf")}
+    d6 = {k: [] for k in ("bare", "bcs_ck", "bcs_rmf", "norm_ck", "norm_rmf", "bcs_rmf_qou")}
+    d12 = {k: [] for k in ("bare", "bcs_ck", "bcs_rmf", "norm_ck", "norm_rmf", "bcs_rmf_qou")}
     max_bcs_resid = mp.mpf(0)
 
     for nuc, zp, ap, t_exp_s, in_c6 in benchmark_emitters:
         np_ = ap - zp
         zd, ad = zp - 2, ap - 4
         ep, ed = ame_by_za[(zp, ap)], ame_by_za[(zd, ad)]
-        q_ame = (
+        q_exp = (
             mp.mpf(str(ep["mass_excess_keV"]))
             - mp.mpf(str(ed["mass_excess_keV"]))
             - mp.mpf(str(ea_he4["mass_excess_keV"]))
         ) / thousand
-        m_d_nuc = (
-            mp.mpf(ad) * u_mev
-            + mp.mpf(str(ed["mass_excess_keV"])) / thousand
-            - mp.mpf(zd) * m_e_codata
-        )
-        mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+        with mp.workdps(WORK_DPS):
+            mu_mev = qou_masses["mu_qou"][(zp, np_)]
+            q_qou = qou_masses["q_alpha_qou"][(zp, np_)]
         q_dau = cluster_inertia_quadrupole_85dps(polar_fcc_pts[:ad])
         wkb = froman_prolate_wkb_half_life(
-            zd, ad, q_ame, mu_mev, q_dau["beta2_FCC"], r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s
+            zd, ad, q_exp, mu_mev, q_dau["beta2_FCC"], r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s
+        )
+        wkb_qou = froman_prolate_wkb_half_life(
+            zd, ad, q_qou, mu_mev, q_dau["beta2_FCC"], r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s
         )
         t_bare = wkb["T_half_prolate_s"]
+        t_bare_qou = wkb_qou["T_half_prolate_s"]
         gap = kramers_scale / mp.sqrt(mp.mpf(ap))
 
         # NO hardcoded 1/20 at N = 126: every nuclide uses the identical 30-subshell BCS solver!
@@ -290,6 +308,7 @@ def main() -> int:
             "bcs_rmf": mp.log10((t_bare / s_bcs_rmf) / t_exp_s),
             "norm_ck": mp.log10((t_bare / s_norm_ck) / t_exp_s),
             "norm_rmf": mp.log10((t_bare / s_norm_rmf) / t_exp_s),
+            "bcs_rmf_qou": mp.log10((t_bare_qou / s_bcs_rmf) / t_exp_s),
         }
         if in_c6:
             for k, v in dex_vals.items():
@@ -303,7 +322,9 @@ def main() -> int:
             "N": np_,
             "A": ap,
             "in_canonical_6": in_c6,
-            "Q_alpha_AME_MeV": fmt(q_ame),
+            "Q_alpha_exp_MeV": fmt(q_exp),
+            "Q_alpha_QOU_RMF_MeV": fmt(q_qou),
+            "mu_reduced_QOU_MeV": fmt(mu_mev),
             "Delta_pair_MeV": fmt(gap),
             "T_half_exp_s": fmt(t_exp_s),
             "T_half_prolate_bare_s": fmt(t_bare),
@@ -317,6 +338,8 @@ def main() -> int:
             "dex_BCS_30sub_RMF": fmt(dex_vals["bcs_rmf"]),
             "dex_AlphaNorm_CK": fmt(dex_vals["norm_ck"]),
             "dex_AlphaNorm_RMF": fmt(dex_vals["norm_rmf"]),
+            "T_half_BCS_30sub_RMF_pure_QOU_s": fmt(t_bare_qou / s_bcs_rmf),
+            "dex_BCS_30sub_RMF_pure_QOU": fmt(dex_vals["bcs_rmf_qou"]),
         }
 
     s_210_ck = mp.mpf(rows_out["210Po"]["S_BCS_30sub_CK"])
@@ -326,11 +349,12 @@ def main() -> int:
 
     wb = WitnessBuilder("alpha-spectrum-preformation", engine="mpmath", output_dir=HERE)
     wb.set_description(
-        "95/85-dps proton-pinned verification for QOU.Nuclear.AlphaSpectrumPreformation (Gap #4): "
+        "110/85-dps proton-pinned verification for QOU.Nuclear.AlphaSpectrumPreformation (Gap #4): "
         "zero-fit full 30-subshell spectrum-weighted BCS alpha preformation S_alpha^{BCS} retiring "
         "hardcoded N=126 -> 1/20 and (27/26, 33/26) chamber ratios under both QOU Kenyon-Reeb "
-        "C_K(q_0) and N43 RMF C_SO^{RMF} (W_SO=796.49 MeV, M*/M_N=0.5341, 7/7 magic gaps), "
-        "paired with honest AlphaNormOperator single-orbit concentration benchmark across 24.2 decades."
+        "C_K(q_0) and N43 RMF C_SO^{RMF} (W_SO=796.49 MeV, M*/M_N=0.5341, 7/7 magic gaps) with "
+        "pure-QOU QHD-I RMF reduced masses mu_QOU and pure-QOU derived-Q_alpha^QOU arm, paired "
+        "with honest AlphaNormOperator single-orbit concentration benchmark across 24.2 decades."
     )
     wb.add_parameter("q0_proton_pin", fmt(q0))
     wb.add_parameter("hw_unit_MeV", fmt(hw_unit))
@@ -357,6 +381,7 @@ def main() -> int:
         "canonical_6_bcs_ck_mean_abs_dex": fmt(_mean(d6["bcs_ck"])),
         "canonical_6_bcs_rmf_med_abs_dex": fmt(_median(d6["bcs_rmf"])),
         "canonical_6_bcs_rmf_mean_abs_dex": fmt(_mean(d6["bcs_rmf"])),
+        "canonical_6_bcs_rmf_pure_qou_med_abs_dex": fmt(_median(d6["bcs_rmf_qou"])),
         "canonical_6_alphanorm_ck_med_abs_dex": fmt(_median(d6["norm_ck"])),
         "canonical_6_alphanorm_rmf_med_abs_dex": fmt(_median(d6["norm_rmf"])),
         "cohort_12_bare_med_abs_dex": fmt(_median(d12["bare"])),
@@ -365,12 +390,14 @@ def main() -> int:
         "cohort_12_bcs_ck_mean_abs_dex": fmt(_mean(d12["bcs_ck"])),
         "cohort_12_bcs_rmf_med_abs_dex": fmt(_median(d12["bcs_rmf"])),
         "cohort_12_bcs_rmf_mean_abs_dex": fmt(_mean(d12["bcs_rmf"])),
+        "cohort_12_bcs_rmf_pure_qou_med_abs_dex": fmt(_median(d12["bcs_rmf_qou"])),
         "cohort_12_alphanorm_ck_med_abs_dex": fmt(_median(d12["norm_ck"])),
         "cohort_12_alphanorm_rmf_med_abs_dex": fmt(_median(d12["norm_rmf"])),
         "ratio_212Po_over_210Po_bcs_ck": fmt(s_212_ck / s_210_ck),
         "ratio_212Po_over_210Po_bcs_rmf": fmt(s_212_rmf / s_210_rmf),
     })
     wb.add_data("emitters_13", rows_out)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     # Certified exact algebraic & physical assertions
     wb.add_assertion(

@@ -691,6 +691,59 @@ def main() -> int:
             "mpmath_crosscheck_48Ca_skin_diff_fm": mp.nstr(ca_skin_mp_diff, 8),
         },
     )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "policy": (
+                "Experimental nuclear charge radii, parity-violating neutron-skin measurements, proton RMS "
+                "radius, and magic-number targets strictly isolated at the post-prediction comparison boundary; "
+                "never fitted and never fed into zero-fit QOU derivation formulas."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "angeli_marinova_2013_charge_radii_fm": {
+                    nuc: {
+                        "Z": z_val,
+                        "N": n_val,
+                        "value": r_exp_s,
+                        "uncertainty": None,
+                        "unit": "fm",
+                        "citation": "Angeli & Marinova (2013), At. Data Nucl. Data Tables 99, 69-95",
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for nuc, z_val, n_val, r_exp_s in ANGELI_MARINOVA_2013_BENCHMARK
+                },
+                "neutron_skin_48Ca_CREX2022": {
+                    "value": EMPIRICAL_NEUTRON_SKINS["48Ca"]["value_fm"],
+                    "uncertainty": EMPIRICAL_NEUTRON_SKINS["48Ca"]["total_unc_fm"],
+                    "unit": "fm",
+                    "citation": EMPIRICAL_NEUTRON_SKINS["48Ca"]["reference"],
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_skin_208Pb_PREX2_2021": {
+                    "value": EMPIRICAL_NEUTRON_SKINS["208Pb"]["value_fm"],
+                    "uncertainty": EMPIRICAL_NEUTRON_SKINS["208Pb"]["total_unc_fm"],
+                    "unit": "fm",
+                    "citation": EMPIRICAL_NEUTRON_SKINS["208Pb"]["reference"],
+                    "role": "experimental_comparison_target_only",
+                },
+                "proton_rms_charge_radius_CODATA2022": {
+                    "value": "0.84075",
+                    "uncertainty": "0.00064",
+                    "unit": "fm",
+                    "citation": "CODATA 2022 / PDG 2024 muonic-hydrogen & e-p scattering world average",
+                    "role": "experimental_comparison_target_only",
+                },
+                "nuclear_magic_numbers_known_7": {
+                    "value": list(MAGIC_7),
+                    "uncertainty": None,
+                    "unit": "nucleon_number",
+                    "citation": "AME2020 / NUBASE2020 (Wang et al. 2021, Chin. Phys. C 45, 030003)",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     wb.add_assertion(
         "superheavy_45_subshells_strictly_ordered_with_7of7_known_and_114_126_164_184_214_open",

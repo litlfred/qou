@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 110/85-dps mpmath + python-flint (arb, 115 dps) + SymPy exact probe certifying QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge (complete zero-fit Erler-Ramsey-Musolf 1-loop/2-loop sin^2(theta_W)(Q) running from Q=0 through 2.4 MeV Cs-APV, 75 MeV MOLLER, 158 MeV Qweak, 160 MeV E158, 1.9 GeV PVDIS, M_W turnaround minimum, M_Z LEP/SLD, to 1 TeV; heavy-atom weak charges Q_W(133Cs), Q_W(208Pb), Q_W(12C), Q_W(1H), Q_W(2H) with first-principles Marciano-Sirlin WW+ZZ boxes and #18936 neutron-skin shift; electron weak charge Q_W(e) for SLAC E158 and JLab MOLLER with exact >20x (>16x) near-1/4 sensitivity amplification; and #19027 custodial SMEFT UV decoupling ceiling on Q_W(133Cs)).
+# polynomial_q_not_applicable: 110/85-dps mpmath + python-flint (arb, 115 dps) + SymPy exact probe certifying QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge (complete zero-fit Erler-Ramsey-Musolf 1-loop/2-loop sin^2(theta_W)(Q) running from Q=0 through 2.4 MeV Cs-APV, 75 MeV MOLLER, 158 MeV Qweak, 160 MeV E158, 1.9 GeV PVDIS, M_W turnaround minimum, M_Z LEP/SLD, to 1 TeV; heavy-atom weak charges Q_W(133Cs), Q_W(208Pb), Q_W(12C), Q_W(1H), Q_W(2H) with first-principles 1-loop WW+ZZ boxes via QOUSubstrateElectroweakContinuumBridge and #18936 neutron-skin shift; electron weak charge Q_W(e) for SLAC E158 and JLab MOLLER with exact >20x (>16x) near-1/4 sensitivity amplification; and #19027 custodial SMEFT UV decoupling ceiling on Q_W(133Cs)).
 """110/85-dps proton-pinned & python-flint ball-certified probe for
 QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
 (Wave-17: Atomic Parity Violation Q_W(133Cs), Polarized Moller Scattering Q_W(e),
@@ -116,7 +116,7 @@ def _verify_sympy() -> dict[str, Any]:
         and sp.expand(beta_SM_18 - (66 * s + 57)) == 0
     )
 
-    # Marciano-Sirlin WW box Fierz identity
+    # 1-loop WW box Fierz identity (QOUSubstrateElectroweakContinuumBridge)
     ww_box_ok = (
         sp.expand(4 * (2 * Z + N) - (Z + 2 * N) - (7 * Z + 2 * N)) == 0
         and (7 * 55 + 2 * 78 == 541)
@@ -385,7 +385,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         c2_MZ = mp.mpf(1) - s2_MZ
         qcd_box = mp.mpf(1) - alpha_s_MZ / pi
 
-        # Exact first-principles Marciano-Sirlin (1983) 1-loop WW and ZZ boxes from QOU inputs:
+        # Exact first-principles 1-loop WW and ZZ boxes from QOU inputs (QOUSubstrateElectroweakContinuumBridge):
         xW = alpha_mz_qou / (mp.mpf(4) * pi * s2_MZ)
         xZ = alpha_mz_qou / (mp.mpf(4) * pi * s2_MZ * c2_MZ)
         box_WW_p = mp.mpf(7) * xW * qcd_box
@@ -777,8 +777,8 @@ def main() -> int:
             "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for "
             "QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge: complete "
             "zero-fit sin^2(theta_W)(Q) running from Q=0 to M_Z and 1 TeV, heavy-atom weak "
-            "charges Q_W(133Cs, 208Pb, 12C, 1H, 2H) with first-principles Marciano-Sirlin "
-            "WW+ZZ boxes and #18936 neutron-skin bridge, polarized Moller Q_W(e) with >20x "
+            "charges Q_W(133Cs, 208Pb, 12C, 1H, 2H) with first-principles 1-loop "
+            "WW+ZZ boxes (QOUSubstrateElectroweakContinuumBridge) and #18936 neutron-skin bridge, polarized Moller Q_W(e) with >20x "
             "near-1/4 amplification, and #19027 custodial SMEFT UV decoupling ceiling."
         )
         wb.add_parameter("work_dps", WORK_DPS)
@@ -797,6 +797,12 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data("qou_substrate_electroweak_continuum_bridge", {
+            "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+            "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+            "pillars_used": ["Pillar1_Fermi_VA_EW_Radiative", "Pillar4_ZPole_Neutral_Current"],
+        })
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

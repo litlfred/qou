@@ -459,6 +459,15 @@ def main() -> None:
             },
         },
         "comparison_boundary": COMPARISON_BOUNDARY,
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative electroweak experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+            "authoritative_sources": [
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): m_H = 125.20 +- 0.11 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, M_Z = 91.1876 +- 0.0021 GeV",
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): G_F -> v_weak = 246.21964 GeV, 1/alpha(0) = 137.035999177(21)",
+            ],
+            "benchmarks": COMPARISON_BOUNDARY,
+        },
     }
 
     print(f"Wave-2 Electroweak F1/F4/F5 Custodial Bridge ({len(assertions)} assertions):")

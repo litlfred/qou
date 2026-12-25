@@ -437,6 +437,15 @@ def main() -> None:
             "Form_C_vs_Form_B_collapse_factor": arb_str(f7_collapse, 15),
         },
         "comparison_boundary": COMPARISON_BOUNDARY,
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative CODATA 2022 & PDG 2024 experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+            "authoritative_sources": [
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): 1/alpha(0) = 137.035999177(21)",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1876 +- 0.0021 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009",
+            ],
+            "benchmarks": COMPARISON_BOUNDARY,
+        },
     }
 
     print(f"Wave-3 Electroweak F6/F7 Running Bridge ({len(assertions)} assertions):")

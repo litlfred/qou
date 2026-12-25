@@ -16,9 +16,12 @@ Consumes ONLY previously certified zero-fit QOU parameters from merged witnesses
   - Wave-19 baryon octet (`hadron-octet-decuplet-spectrum-bridge.witness.json`, #18955):
     zero-fit `M_Lambda^QOU = M_N + (m_K - m_pi)/2 = 1115.963 MeV` (`+0.025%` vs PDG),
     zero-fit `m_K^QOU = 493.677 MeV`.
-  - Kaon/KSRF vector meson scale (`kaon-decays-vector-meson-ksrf.witness.json`):
-    zero-fit `m_omega^KSRF = m_rho^KSRF = 826.071 MeV` and ideal-mixing GMO
+  - QOU vector-meson scale (`kaon-decays-vector-meson-ksrf.witness.json`):
+    zero-fit `m_omega^QOU = m_rho^QOU = 826.071 MeV` and ideal-mixing GMO
     `m_phi^GMO = sqrt(m_omega^2 + 2 (m_K^2 - m_pi^2)) = 1063.33 MeV`.
+  - QOU nuclear continuum substrate bridge (`qou-substrate-nuclear-continuum-bridge.witness.json`,
+    `QOU.Nuclear.QOUSubstrateNuclearContinuumBridge`): SU(3) quark-counting hyperon RMF hierarchy
+    and A^{-2/3} hypernuclear shell-scaling laws.
 
 FOUR-PILLAR BENCHMARK STRUCTURE (`selected = "none"`, ZERO FITTED PARAMETERS)
 -----------------------------------------------------------------------------
@@ -1038,7 +1041,7 @@ def main() -> int:
             ("Lambda_SU6_no_phi", "npeuLambda with R_omega = 2/3, R_sigma = z_m(q_0), g_{phi Lambda} = 0 (hyperon puzzle)", zero, True),
             (
                 "Lambda_SU6_phi_2over9",
-                "npeuLambda + exact SU(6) hidden-strangeness phi-meson vector repulsion R_phi^2 = 2/9 with QOU KSRF+GMO (m_omega/m_phi)^2",
+                "npeuLambda + exact SU(6) hidden-strangeness phi-meson vector repulsion R_phi^2 = 2/9 with QOU vector-meson+GMO (m_omega/m_phi)^2",
                 (two / nine) * mw_over_mphi_sq_qou / a_v,
                 True,
             ),
@@ -1236,6 +1239,8 @@ def main() -> int:
             "output_dps": OUT_DPS,
             "eos_tov_dps": EOS_DPS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/Nuclear/LambdaHypernucleiAndHyperonPuzzle.lean",
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
             "upstream_witnesses_consumed": [
                 "computations/nuclear/boguta-bodmer-unified-rmf.witness.json",
                 "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",

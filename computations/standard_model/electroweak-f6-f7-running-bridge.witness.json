@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T23:38:32.718087+00:00",
-  "commitSha": "700e02860792dcd66d9626c3a2f585e03dfb0ebb",
+  "computedAt": "2026-12-25T10:15:18.426112+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "assertions": [
     {
       "name": "sympy_f6_lr_hypercharge_embedding",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 190,
+  "durationMs": 139,
   "computation": "electroweak-f6-f7-running-bridge",
   "scriptFile": "electroweak_f6_f7_running_bridge_probe.py",
-  "scriptHash": "55f6831c9ec7",
-  "scriptCommitSha": "700e02860792dcd66d9626c3a2f585e03dfb0ebb",
+  "scriptHash": "4e2e287bed71",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -291,6 +291,25 @@
       "codata2022_alpha_em_inv_0_unc": "0.000000021",
       "kashaev_alpha_U_inv_ref": "42.276",
       "T_ew_alpha_U_inv_ref": "41.765"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative CODATA 2022 & PDG 2024 experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+      "authoritative_sources": [
+        "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): 1/alpha(0) = 137.035999177(21)",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1876 +- 0.0021 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009"
+      ],
+      "benchmarks": {
+        "pdg2024_alpha_em_inv_MZ": "127.951",
+        "pdg2024_alpha_s_MZ": "0.1180",
+        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+        "pdg2024_sin2_theta_W_unc": "0.00004",
+        "pdg2024_M_Z_gev": "91.1876",
+        "codata2022_alpha_em_inv_0": "137.035999177",
+        "codata2022_alpha_em_inv_0_unc": "0.000000021",
+        "kashaev_alpha_U_inv_ref": "42.276",
+        "T_ew_alpha_U_inv_ref": "41.765"
+      }
     }
   },
   "q0Anchor": "proton",

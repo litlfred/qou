@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:18:48.339183+00:00",
-  "commitSha": "81a8d286492a9329effa652c14a269474f9f154b",
+  "computedAt": "2026-12-25T09:19:57.777617+00:00",
+  "commitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
   "assertions": [
     {
       "name": "ias_8_of_8_positive_nsa_a39_gt_a41_inversion_and_emso_stagger",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 78,
+  "durationMs": 26,
   "computation": "isobaric-analog-imme-nolen-schiffer",
   "scriptFile": "isobaric_analog_imme_nolen_schiffer_probe.py",
-  "scriptHash": "b198fbc6708f",
-  "scriptCommitSha": "81a8d286492a9329effa652c14a269474f9f154b",
+  "scriptHash": "46919df1282f",
+  "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,7 +68,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/isobaric_analog_imme_nolen_schiffer_probe.py"
   },
-  "description": "Wave-9 zero-fit Isobaric Analog States (IAS), Coulomb Displacement Energies (CDE), Nolen-Schiffer Anomaly (NSA) resolution via QOU Class-III rho0-omega CSB mixing (theta_{rho-omega} = -2 m_rho^KSRF Delta m_np^strong), 37 AME2020 T=1/2 mirror doublets, and Isobaric Multiplet Mass Equation (IMME a, b, c, d, e) across A = 8, 9, 20, 32, 36 (105-dps flint.arb working / 85-dps output, 95-dps mpmath cross-checked, 0 fitted parameters, selected = none)",
+  "description": "Wave-9 zero-fit Isobaric Analog States (IAS), Coulomb Displacement Energies (CDE), Nolen-Schiffer Anomaly (NSA) resolution via QOU Class-III rho0-omega CSB mixing (theta_{rho-omega} = -2 m_rho^QOU Delta m_np^strong), 37 AME2020 T=1/2 mirror doublets, and Isobaric Multiplet Mass Equation (IMME a, b, c, d, e) across A = 8, 9, 20, 32, 36 (105-dps flint.arb working / 85-dps output, 95-dps mpmath cross-checked, 0 fitted parameters, selected = none)",
   "data": {
     "anti_fit_protocol": {
       "fitted_parameters": 0,
@@ -79,6 +79,8 @@
         "Cal_q (m_p/m_e -> q_0)",
         "Cal_pi (m_{pi^+-})"
       ],
+      "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+      "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
       "comparison_only_boundaries": [
         "AME2020 atomic mass excesses (Wang et al. 2021)",
         "ENSDF / Antony-Pape-Britz (1997) IAS excitation energies",
@@ -956,7 +958,7 @@
       "mpmath_vs_flint_helm_48Ca_diff_fm_inv3": "4.38715155956e-86",
       "mpmath_vs_flint_theta_rw_diff_MeV2": "1.20093003234e-82",
       "mpmath_vs_flint_G_CSB_diff_MeV_fm3": "2.65136203805e-85",
-      "elapsed_ms": 369
+      "elapsed_ms": 105
     }
   },
   "q0Anchor": "proton",

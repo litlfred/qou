@@ -584,6 +584,14 @@ def main() -> int:
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/MuonLeptonRadiativeBridge.lean",
             "audit_doc": "docs/audits/2026-12-24-wave17-muon-lepton-radiative-bridge.md",
         },
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative experimental targets isolated strictly for post-hoc comparison; never used inside QOU predictions.",
+            "authoritative_sources": [
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): m_mu/m_e = 206.7682827(46), m_p/m_e = 1836.152673426(32), 1/alpha = 137.035999177(21), m_tau/m_e = 3477.23(23)",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): m_tau = 1776.93 +- 0.09 MeV, m_e = 0.51099895069(16) MeV",
+            ],
+        },
         "proton_pin_and_elasticities": {
             "q0_proton_85dps": fmt85(q0),
             "q0_anchor_agreement_diff": fmt12(q0_anchor_diff),

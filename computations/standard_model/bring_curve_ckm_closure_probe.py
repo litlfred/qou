@@ -921,6 +921,49 @@ def main() -> int:
                 "max_abs_diff_vs_mpmath": fmt85(max_flint_diff),
             },
         )
+        _pdg24_ckm_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), "
+            "DOI:10.1103/PhysRevD.110.030001"
+        )
+        _ckm_units = {
+            "alpha_deg": "deg",
+            "beta_deg": "deg",
+            "gamma_deg": "deg",
+            "delta_CKM_deg": "deg",
+        }
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 direct and global-fit CKM targets are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    **{
+                        f"direct_{k}": {
+                            "value": fmt12(v_val),
+                            "uncertainty": fmt12(v_unc),
+                            "units": "dimensionless",
+                            "dataset": "PDG 2024 (direct measurement)",
+                            "citation": _pdg24_ckm_cit,
+                            "role": "experimental_comparison_target_only",
+                        }
+                        for k, (v_val, v_unc) in pdg_direct.items()
+                    },
+                    **{
+                        f"global_fit_{k}": {
+                            "value": fmt12(v_val),
+                            "uncertainty": fmt12(v_unc),
+                            "units": _ckm_units.get(k, "dimensionless"),
+                            "dataset": "PDG 2024 (global CKM unitarity fit)",
+                            "citation": _pdg24_ckm_cit,
+                            "role": "experimental_comparison_target_only",
+                        }
+                        for k, (v_val, v_unc) in pdg_fit.items()
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
         print(f"Saved witness: {out_path} ({elapsed_ms} ms)")

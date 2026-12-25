@@ -43,7 +43,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -93,10 +93,22 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
 OUT_DPS = 85
-FLINT_DPS = 105
+FLINT_DPS = 110
 AME_JSON = COMP / "data" / "ame2020.json"
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 separation energies, Q_alpha_exp_MeV, and NUBASE2020 half-lives enter strictly "
+        "at the experimental comparison boundary (or labeled barrier-isolation diagnostic). Primary "
+        "SHE Q_alpha_pred_MeV, reduced mass mu_mev = M_d^QOU M_4He^QOU / (M_d^QOU + M_4He^QOU), "
+        "45-subshell BCS S_alpha, and end-to-end WKB half-lives use exclusively QOU QHD-I RMF "
+        "predictions with zero external AME/CODATA mass inputs (F30 drained)."
+    ),
+}
 
 
 def _median(xs: list[mp.mpf]) -> mp.mpf:
@@ -695,9 +707,10 @@ def main() -> int:
         she_dex_ame_q: list[mp.mpf] = []
         she_dex_pred_q: list[mp.mpf] = []
         she_dex_ee_ame_q: list[mp.mpf] = []
+        she_dex_ee_pred_q: list[mp.mpf] = []
         for tag, z, n, ch_lbl in she_emitters:
             q_pred = b_he4_pred + bmap[(z - 2, n - 2)] - bmap[(z, n)]
-            q_ame = (
+            q_exp = (
                 b_he4_ame * thousand
                 + mp.mpf(str(ame_by_zn[(z - 2, n - 2)]["binding_energy_total_keV"]))
                 - mp.mpf(str(ame_by_zn[(z, n)]["binding_energy_total_keV"]))
@@ -708,22 +721,23 @@ def main() -> int:
             mu_mev = (m_d_pred * m_he4_pred) / (m_d_pred + m_he4_pred)
             beta_d = max(zero, betac[(min(zd, nd), max(zd, nd))])
             sa, fp_m, fn_m = _eval_s_alpha_bcs(z, n, ulev)
-            wkb_ame = froman_prolate_wkb_half_life(
-                zd, ad, q_ame, mu_mev, beta_d, r0_fcc, alpha_q, hbar_c, c_fm_s
+            wkb_exp = froman_prolate_wkb_half_life(
+                zd, ad, q_exp, mu_mev, beta_d, r0_fcc, alpha_q, hbar_c, c_fm_s
             )
             wkb_pred = froman_prolate_wkb_half_life(
                 zd, ad, q_pred, mu_mev, beta_d, r0_fcc, alpha_q, hbar_c, c_fm_s
             )
-            t_bcs_ame = wkb_ame["T_half_prolate_s"] / sa
+            t_bcs_exp = wkb_exp["T_half_prolate_s"] / sa
             t_bcs_pred = wkb_pred["T_half_prolate_s"] / sa
-            dex_ame = mp.log10(t_bcs_ame / t_exp)
+            dex_exp = mp.log10(t_bcs_exp / t_exp)
             dex_pred = mp.log10(t_bcs_pred / t_exp)
-            she_q_abs.append(abs(q_pred - q_ame))
-            she_q_rel.append(abs(q_pred - q_ame) / q_ame * hundred)
-            she_dex_ame_q.append(abs(dex_ame))
+            she_q_abs.append(abs(q_pred - q_exp))
+            she_q_rel.append(abs(q_pred - q_exp) / q_exp * hundred)
+            she_dex_ame_q.append(abs(dex_exp))
             she_dex_pred_q.append(abs(dex_pred))
             if z % 2 == 0 and n % 2 == 0:
-                she_dex_ee_ame_q.append(abs(dex_ame))
+                she_dex_ee_ame_q.append(abs(dex_exp))
+                she_dex_ee_pred_q.append(abs(dex_pred))
             she_rows[tag] = {
                 "Z": z,
                 "N": n,
@@ -731,17 +745,18 @@ def main() -> int:
                 "chain": ch_lbl,
                 "even_even": bool(z % 2 == 0 and n % 2 == 0),
                 "Q_alpha_pred_MeV": fmt(q_pred),
-                "Q_alpha_AME_MeV": fmt(q_ame),
-                "Q_alpha_err_MeV": fmt(q_pred - q_ame),
-                "Q_alpha_rel_err_pct": fmt(abs(q_pred - q_ame) / q_ame * hundred),
+                "Q_alpha_exp_MeV": fmt(q_exp),
+                "Q_alpha_err_MeV": fmt(q_pred - q_exp),
+                "Q_alpha_rel_err_pct": fmt(abs(q_pred - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "beta2_daughter_PN3": fmt(beta_d),
                 "S_alpha_BCS_45subshell": fmt(sa),
                 "four_P_proton_max": fmt(fp_m),
                 "four_P_neutron_max": fmt(fn_m),
                 "log10_T_half_exp_s": fmt(mp.log10(t_exp)),
-                "log10_T_half_BCS_at_Q_AME_s": fmt(mp.log10(t_bcs_ame)),
+                "log10_T_half_BCS_at_Q_AME_s": fmt(mp.log10(t_bcs_exp)),
                 "log10_T_half_BCS_at_Q_pred_s": fmt(mp.log10(t_bcs_pred)),
-                "dex_err_at_Q_AME": fmt(dex_ame),
+                "dex_err_at_Q_AME": fmt(dex_exp),
                 "dex_err_at_Q_pred": fmt(dex_pred),
             }
 
@@ -750,11 +765,11 @@ def main() -> int:
         max_chain_telescope_resid = zero
         for ch_name, z0, n0, k_steps in she_chains:
             q_sum_pred = zero
-            q_sum_ame = zero
+            q_sum_exp = zero
             for st in range(k_steps):
                 zs, ns = z0 - 2 * st, n0 - 2 * st
                 q_sum_pred += b_he4_pred + bmap[(zs - 2, ns - 2)] - bmap[(zs, ns)]
-                q_sum_ame += (
+                q_sum_exp += (
                     b_he4_ame * thousand
                     + mp.mpf(str(ame_by_zn[(zs - 2, ns - 2)]["binding_energy_total_keV"]))
                     - mp.mpf(str(ame_by_zn[(zs, ns)]["binding_energy_total_keV"]))
@@ -772,9 +787,9 @@ def main() -> int:
                 "N_start": n0,
                 "steps": k_steps,
                 "total_Q_alpha_pred_MeV": fmt(q_sum_pred),
-                "total_Q_alpha_AME_MeV": fmt(q_sum_ame),
-                "err_MeV": fmt(q_sum_pred - q_sum_ame),
-                "rel_err_pct": fmt(abs(q_sum_pred - q_sum_ame) / q_sum_ame * hundred),
+                "total_Q_alpha_exp_MeV": fmt(q_sum_exp),
+                "err_MeV": fmt(q_sum_pred - q_sum_exp),
+                "rel_err_pct": fmt(abs(q_sum_pred - q_sum_exp) / q_sum_exp * hundred),
             }
         max_stage_t2_resid = max(max_stage_t2_resid, max_chain_telescope_resid)
 
@@ -847,6 +862,7 @@ def main() -> int:
                 "median_abs_dex_at_Q_AME_all12": fmt(_median(she_dex_ame_q)),
                 "median_abs_dex_at_Q_AME_even_even_5": fmt(_median(she_dex_ee_ame_q)),
                 "median_abs_dex_end_to_end_Q_pred_all12": fmt(_median(she_dex_pred_q)),
+                "median_abs_dex_end_to_end_Q_pred_even_even_5": fmt(_median(she_dex_ee_pred_q)),
             },
             "she_alpha_emitters": she_rows,
             "she_alpha_chains_telescoping": chain_rows,
@@ -985,6 +1001,7 @@ def main() -> int:
     )
     wb.add_data("arms", arms_out)
     wb.add_data("verification_checks", checks)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     for cname, cpass in checks.items():
         wb.add_assertion(

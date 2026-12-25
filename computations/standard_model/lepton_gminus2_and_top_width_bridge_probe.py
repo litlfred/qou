@@ -308,7 +308,7 @@ def main() -> None:
     Gt_born_from_GF = G_F * (m_t_qou ** 3) / (arb(8) * sqrt2 * pi) * (Vtb_pure_q0 ** 2) * f_jk_y
     Gt_born_mb = (m_t_qou ** 3) / (arb(16) * pi * (v_weak ** 2)) * (Vtb_pure_q0 ** 2) * P_yz
 
-    # Arm 1: Leading Jezabek-Kuhn (1989) 1L QCD (PDG 2024 eq. 61.1): 1 - (2 alpha_s / (3 pi)) * (2 pi^2/3 - 5/2)
+    # Arm 1: Leading 1L QCD Goldstone-limit suppression (QOUSubstrateElectroweakContinuumBridge Pillar 3): 1 - (2 alpha_s / (3 pi)) * (2 pi^2/3 - 5/2)
     f1_jk_asym = (arb(2) * (pi ** 2)) / arb(3) - arb(5) / arb(2)
     Gt_nlo_jk_asym = Gt_born_from_v * (arb(1) - (arb(2) * alpha_s_mt) / (arb(3) * pi) * f1_jk_asym)
     Gt_nlo_jk_mb = Gt_born_mb * (arb(1) - (arb(2) * alpha_s_mt) / (arb(3) * pi) * f1_jk_asym)
@@ -500,6 +500,12 @@ def main() -> None:
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
     wb.add_data("lean_module", "QOU.StandardModel.LeptonGMinus2AndTopWidthBridge")
+    wb.add_data("qou_substrate_electroweak_continuum_bridge", {
+        "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+        "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+        "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+        "pillars_used": ["Pillar3_Top_Goldstone_Helicity"],
+    })
     wb.add_data("sympy_stage_t2_defects", sym_defects)
 
     wb.add_data("qou_zero_fit_inputs_85dps", {

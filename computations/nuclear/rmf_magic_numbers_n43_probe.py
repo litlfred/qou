@@ -756,6 +756,53 @@ def main() -> int:
             "flint_vs_mpmath_C_SO_diff": mp.nstr(cso_flint_vs_mp_diff, 8),
         },
     )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "policy": (
+                "Experimental and evaluated nuclear benchmarks strictly isolated at the post-prediction "
+                "comparison boundary; never fitted and never fed into zero-fit QOU Walecka RMF equations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "nuclear_magic_numbers_known_7": {
+                    "value": [2, 8, 20, 28, 50, 82, 126],
+                    "uncertainty": None,
+                    "unit": "nucleon_number",
+                    "citation": "Goeppert-Mayer (1949), Phys. Rev. 75, 1969; Haxel, Jensen & Suess (1949), Phys. Rev. 75, 1766; AME2020 / NUBASE2020",
+                    "role": "experimental_comparison_target_only",
+                },
+                "symmetric_nuclear_matter_rho0_empirical": {
+                    "value": "0.155",
+                    "uncertainty": "0.005",
+                    "unit": "fm^-3",
+                    "citation": "Bender, Heenen & Reinhard (2003), Rev. Mod. Phys. 75, 121 (empirical saturation window [0.148, 0.160] fm^-3)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "symmetric_nuclear_matter_B_sat_empirical": {
+                    "value": "16.0",
+                    "uncertainty": "0.3",
+                    "unit": "MeV",
+                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003) / Bethe-Weizsacker bulk volume binding [15.8, 16.3] MeV",
+                    "role": "experimental_comparison_target_only",
+                },
+                "codata2022_nucleon_mass_avg": {
+                    "value": "938.91875569",
+                    "uncertainty": "0.00000028",
+                    "unit": "MeV",
+                    "citation": "CODATA 2022 average of m_p = 938.27208943(29) MeV and m_n = 939.56542194(48) MeV (comparison-only arm)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "dirac_effective_mass_rmf_phenomenological_window": {
+                    "value": "[0.55, 0.65]",
+                    "uncertainty": None,
+                    "unit": "M*/M_N",
+                    "citation": "Serot & Walecka (1986), Adv. Nucl. Phys. 16, 1; Furnstahl, Rusnak & Serot (1998), Nucl. Phys. A 632, 607",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     wb.add_assertion(
         "walecka_qhd1_ball_certified_zero_pressure_and_hvh_saturation",
