@@ -1191,8 +1191,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/BorromeanWordForcing.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/BraidedStrands.lean": {
    "field-class": 2
@@ -1239,8 +1238,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GammaGammaSelectorH3.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 2
   },
   "QOU/MassTheory/GammaGammaVertexOrder.lean": {
    "field-class": 1
@@ -1255,8 +1253,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/MassTheory/H4GPMTCumulantRatio.lean": {
    "field-class": 2,
@@ -1293,8 +1290,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/NeutronFourStrand.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/NeutronOwnIdentity.lean": {
    "field-class": 1
@@ -1306,8 +1302,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/NucleonWordTraceClosedForm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/PhotonBarClosure.lean": {
    "field-class": 1
@@ -1350,8 +1345,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/TwistKnotNahm.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/MassTheory/TwoRowCapDerived.lean": {
    "field-class": 1
@@ -1364,9 +1358,6 @@
   },
   "QOU/MassTheory/UrsellPartitionFunctionB3.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/WStdSuperExponential.lean": {
-   "field-tactic": 2
   },
   "QOU/MassTheory/brings_euler_characteristic.lean": {
    "field-class": 4

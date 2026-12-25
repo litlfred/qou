@@ -275,7 +275,9 @@ theorem fiveTwo_saddle_of_cubic {t : F} (ht : t ^ 3 - t ^ 2 + 2 * t - 1 = 0)
     subst this
     apply h5
     linear_combination -ht
-  have hq : 1 - (1 + t) / t = -1 / t := by field_simp; ring
+  have hq : 1 - (1 + t) / t = -1 / t := by
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    linear_combination (-1 : F) * mul_inv_cancel₀ ht0
   refine ⟨hX0, ht0, ?_, ?_, ?_, ?_⟩
   · intro h
     -- `t² + t = 1` and the cubic force `5t = 3`, then `−1 = 0`
