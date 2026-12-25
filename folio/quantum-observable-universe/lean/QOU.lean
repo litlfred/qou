@@ -4875,6 +4875,7 @@ import QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
 import QOU.StandardModel.HiggsCovariantShadowObstruction
+import QOU.StandardModel.ChiralProbeSplitReduction
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
