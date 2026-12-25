@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorFloorG
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.IsEntireOfOrderLECanonicalProduct
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfZeroFree
-import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.NormalForm
 
@@ -294,7 +294,6 @@ end Product
 section Enumeration
 open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mem_fiber {f : ℂ → ℂ} {u : ℂ} {i : zeroIndex f} :
     i ∈ fiber f u ↔ zeroSeq f i = u := by
   obtain ⟨⟨v, k⟩, hk⟩ := i
@@ -314,7 +313,6 @@ end Product
 section Enumeration
 open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem card_fiber (f : ℂ → ℂ) (u : ℂ) : (fiber f u).card = (zeroDivisor f u).toNat := by
   classical
   rw [fiber, Finset.card_subtype, Finset.filter_true_of_mem, Finset.card_map,

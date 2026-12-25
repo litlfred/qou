@@ -16,9 +16,6 @@ Names and namespaces are unchanged.
 Archimedean step: T3 parallelogramIntegral_eq_zero_of_differentiable
 -/
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 open Complex
 open MeasureTheory
 

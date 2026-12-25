@@ -51,7 +51,11 @@ variable {K A}
     (sorry-free).**  Restates the B3d keystone through `regTraceBilin`,
     so that Mathlib's `nondegenerate_iff_det_ne_zero` — applied to
     `regTraceBilin` — turns semisimplicity into a Gram-determinant
-    condition on any chosen basis. -/
+    condition on any chosen basis.
+
+    Port note (Mathlib 56a0058): `BilinForm.Nondegenerate` now means left- *and*
+    right-separating; the hypothesis used to be the left-separating condition alone, so it
+    is now spelled `SeparatingLeft` to keep the statement unchanged. -/
 theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
     [IsArtinianRing K] [IsReduced K] [Module.Finite K A]
     (h : (regTraceBilin K A).Nondegenerate) : IsSemisimpleRing A :=

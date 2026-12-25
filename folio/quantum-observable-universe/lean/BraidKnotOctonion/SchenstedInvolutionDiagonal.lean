@@ -195,7 +195,7 @@ theorem insertWord_eq_recording_of_involution {n : ℕ} {σ : Equiv.Perm (Fin n)
     simpa [tableauShape] using this.symm
   · have hsP := rowsSorted_rowAt _ (insertWord_rowsSorted (permWord σ)) k
     have hsQ := rowsSorted_rowAt _ (insertWordRec_snd_rowsSorted (permWord σ)) k
-    refine List.eq_of_perm_of_sorted ?_ hsP hsQ
+    refine List.Perm.eq_of_pairwise (fun _ _ _ _ h₁ h₂ => antisymm h₁ h₂) hsP hsQ ?_
     refine (List.perm_ext_iff_of_nodup (nodup_rowAt _ hcP k) (nodup_rowAt _ hcQ k)).mpr
       (fun v => ?_)
     by_cases hv : v < n

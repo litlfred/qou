@@ -103,7 +103,7 @@ lemma edgeSum_subdivideLast (P : Polygon 𝕜 (Fin 3 → 𝕜)) (c : Fin 3 → �
     (F : (Fin 3 → 𝕜) → (Fin 3 → 𝕜) → ℤ) :
     edgeSum (P.subdivideLast c) F =
       edgeSum P F - F (P.v (Fin.last _)) (P.v 0) + F (P.v (Fin.last _)) c + F c (P.v 0) := by
-  have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
+  have h0 : (0 : Fin ((P.subdivideLast c).n + 1)) = (0 : Fin (P.n + 1)).castSucc := rfl
   unfold edgeSum
   show ∑ i : Fin (P.n + 1 + 1), F ((P.subdivideLast c).v i)
       ((P.subdivideLast c).v ((P.subdivideLast c).next i)) = _

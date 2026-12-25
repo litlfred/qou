@@ -103,7 +103,6 @@ theorem hopf_lkCone' : lkCone (hopfO' 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
     hopf_lkCone]
 
 /-! ## The Hopf link as a polygonal link -/
-set_option backward.isDefEq.respectTransparency false in
 
 variable {𝕜} in
 /-- The coordinates of a point of a segment. -/
@@ -142,7 +141,6 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
          | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
          | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
@@ -171,7 +169,6 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
          | exact ⟨left_mem_segment 𝕜 _ _, right_mem_segment 𝕜 _ _⟩
          | exact ⟨right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   rw [Set.disjoint_left]
   intro x hP hQ

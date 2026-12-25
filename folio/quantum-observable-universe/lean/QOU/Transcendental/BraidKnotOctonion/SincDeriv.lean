@@ -45,6 +45,3 @@ theorem sinc_eventuallyEq {x : ℝ} (hx : x ≠ 0) :
 
 
 end QOU.Knot
-  have h54 : |y| ^ 5 / 100 ≤ |y| ^ 4 * (5 / 96) := by
-    have h45 : |y| ^ 5 ≤ |y| ^ 4 := pow_le_pow_of_le_one (abs_nonneg y) hy1' (by norm_num)
-    nlinarith [pow_nonneg (abs_nonneg y) 4]

@@ -98,7 +98,7 @@ theorem surreal_squeeze_hyperreal (δ : ℝ) (hδ : 0 < δ) :
     Hyperreal.epsilon ^ 3 < (hyperrealSqueezeHom δ) ^ 2 * Hyperreal.epsilon⁻¹ := by
   simpa only [Ring.inverse_eq_inv'] using surreal_squeeze_nonarchimedean hyperrealSqueezeHom
     hyperrealSqueezeHom_strictMono Hyperreal.epsilon_pos Hyperreal.epsilon_pos.ne'.isUnit
-    (fun _ hr => Hyperreal.epsilon_lt_of_pos hr) δ hδ
+    (fun r hr => Hyperreal.epsilon_lt_pos r hr) δ hδ
 
 /-- **surreal_squeeze**: in any `SurrealField K`, for every strictly
     positive infinitesimal `ε ∈ K` and every strictly positive standard
@@ -159,7 +159,7 @@ theorem surreal_squeeze
     abs_of_nonneg hε4_nonneg
   rw [habs_eq] at habs
   -- Assemble: ε^4 < (ofReal δ)^2.
-  have hsq : ε^4 < (QOU.AppendixSurreals.SurrealField.ofReal δ : K)^2 := by
+  have hsq : ε^4 < (QOU.AppendixSurreals.SurrealField.ofReal (K := K) δ : K)^2 := by
     rw [hε4_eq, hpow_ofReal]; exact habs
   -- Apply the abstract pure-algebra form.
   simpa only [Ring.inverse_eq_inv'] using surreal_squeeze_of_pow_lt ε

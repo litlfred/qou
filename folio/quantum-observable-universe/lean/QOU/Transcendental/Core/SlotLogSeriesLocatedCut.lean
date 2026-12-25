@@ -1,5 +1,4 @@
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
 

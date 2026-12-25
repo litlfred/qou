@@ -27,7 +27,6 @@ References: Kassel (1995) `[kassel1995]` Ch. VIII and XIII.
 -/
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Charpoly.Basic
 
 set_option autoImplicit false

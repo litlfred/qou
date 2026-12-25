@@ -2,7 +2,6 @@ import QOU.BraidsAndKnots.RationalAssociator.ExpHalfTrunc
 import QOU.BraidsAndKnots.RationalAssociator.NilAssociator
 import QOU.BraidsAndKnots.RationalAssociator.PentagonObstruction
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.TensorProduct.Finite
 

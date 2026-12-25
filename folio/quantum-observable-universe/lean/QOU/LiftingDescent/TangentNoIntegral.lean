@@ -6,7 +6,6 @@ import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.TensorProduct.Maps
 import QOU.LiftingDescent.TangentAlgebraSplitting
 
 /-!

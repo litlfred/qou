@@ -41,4 +41,3 @@ lemma continuous_ratioPt (r : ℝ) {f g : X → E} (hf : Continuous f) (hg : Con
   simp only [ratioPt]; fun_prop
 
 end QOU.MathlibExt.PL
-set_option backward.isDefEq.respectTransparency false in

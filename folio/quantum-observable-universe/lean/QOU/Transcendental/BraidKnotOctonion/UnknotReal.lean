@@ -21,9 +21,6 @@ Names and namespaces are unchanged.
 Archimedean step: T3 tri_deltaEquiv_unknot
 -/
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 set_option autoImplicit false
 namespace QOU.MathlibExt.PL
 open Set
@@ -69,4 +66,3 @@ theorem tri_deltaEquiv_unknot {A B C : R3} (hd : 0 < det01 (B - A) (C - A))
     PolygonalLink.single_congr e1' (hsim 1) (stdTriangle_isSimple 0)] at hp
   exact hp
 end QOU.MathlibExt.PL
-  all_goals exact hm.symm

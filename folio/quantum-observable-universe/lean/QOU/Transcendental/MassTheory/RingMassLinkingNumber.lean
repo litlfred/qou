@@ -19,9 +19,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 /-! Archimedean step: T3 `hasDerivAt_inv_pow_one`. The remaining 7 statement(s) of this file are one per module in the `RingMassLinkingNumber/` chain; import `QOU.Transcendental.MassTheory.RingMassLinkingNumber.NotConstThree` for all of them. -/
 
 namespace QOU.Transcendental.MassTheory.RingMassLinkingNumber

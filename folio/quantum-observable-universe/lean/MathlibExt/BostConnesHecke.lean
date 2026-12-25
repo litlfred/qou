@@ -140,7 +140,7 @@ theorem mapDomain_rho (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ 
     rw [hK, smul_sub, ← map_nsmul, hs, hs, sub_self]
   unfold rho
   rw [map_mul, mapDomain_avgProj c K u hu]
-  simp only [mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
+  simp only [mapDomainAlgHom_apply, Finsupp.mapDomain_single]
   change single (u (s γ)) (1 : R) * avgProj c K = _
   rw [show single (u (s γ)) (1 : R) = single (s (u γ)) 1 * single (u (s γ) - s (u γ)) 1 by
       rw [single_mul_single, one_mul, add_sub_cancel],

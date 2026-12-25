@@ -2,7 +2,6 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Algebra.NoZeroSMulDivisors.Defs
 import MathlibExt.SymplecticLefschetz
 
 

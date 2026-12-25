@@ -257,7 +257,7 @@ lemma carried_of_isCompl {k m : ℕ} {U C : Submodule K V} (hUC : IsCompl U C)
   let b : Fin m → V := fun j => (bC j : V)
   have hfb : ∀ i j, f i (b j) = if i = j then 1 else 0 := by
     intro i j
-    simp only [f, b, LinearMap.comp_apply, Submodule.linearProjOfIsCompl_apply_left,
+    simp only [f, b, LinearMap.comp_apply, Submodule.projectionOnto_apply_left,
       Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hij : i = j
     · subst hij; simp

@@ -161,7 +161,7 @@ theorem degreeOf_translate_monomial (α : σ → R) (j : σ) (v : σ →₀ ℕ)
 /-- **Translation does not raise the `j`-degree.** -/
 theorem degreeOf_translate (α : σ → R) (j : σ) (P : MvPolynomial σ R) :
     degreeOf j (translate α P) ≤ degreeOf j P := by
-  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (P.coeff v)) := by
+  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (coeff v P)) := by
     conv_lhs => rw [P.as_sum]
     simp only [translate, map_sum]
   rw [hP]
@@ -404,7 +404,7 @@ theorem index_le_card [Fintype σ] (d : σ → ℕ) (α : σ → R) (P : MvPolyn
 /-- The support of a derivative sits inside the shift of the support by `-eⱼ`. -/
 theorem support_pderiv_subset [DecidableEq σ] (i : σ) (P : MvPolynomial σ R) :
     (pderiv i P).support ⊆ P.support.image (fun s => s - Finsupp.single i 1) := by
-  have hP : P = ∑ v ∈ P.support, monomial v (P.coeff v) :=
+  have hP : P = ∑ v ∈ P.support, monomial v (coeff v P) :=
     (support_sum_monomial_coeff P).symm
   intro t ht
   rw [hP, map_sum] at ht

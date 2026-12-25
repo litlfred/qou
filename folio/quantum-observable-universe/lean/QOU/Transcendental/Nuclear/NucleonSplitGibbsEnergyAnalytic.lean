@@ -42,4 +42,3 @@ noncomputable def fSplit (b q : ℝ) : ℝ := -(-2 * Real.log q) / b
 noncomputable def tsSplit (b b' q : ℝ) : ℝ := uSplit b' q - fSplit b q
 
 end QOU.QBeta.NucleonSplitGibbsEnergy
-  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))

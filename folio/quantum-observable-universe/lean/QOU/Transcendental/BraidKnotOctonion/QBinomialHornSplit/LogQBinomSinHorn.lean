@@ -66,7 +66,7 @@ theorem log_qBinomSin_horn {N n k : ℕ} (hkn : k ≤ n) (hnN : n < N) :
     have ha : (0 : ℝ) < ((n - j : ℕ) : ℝ) := by exact_mod_cast (hnum j hj).1
     have hb : (0 : ℝ) < ((j + 1 : ℕ) : ℝ) := by exact_mod_cast (hden j hj).1
     exact (div_pos ha hb).ne'
-  rw [sum_congr rfl hterm, sum_add_distrib, ← Real.log_prod hne,
+  rw [sum_congr rfl hterm, sum_add_distrib, ← Real.log_prod _ _ hne,
     prod_div_distrib, prod_range_sub_eq_choose_mul, mul_div_cancel_right₀ _
       (prod_ne_zero_iff.2 fun j _ => Nat.cast_ne_zero.2 j.succ_ne_zero)]
 

@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # The first Chern class of a braid representation is its determinant exponent

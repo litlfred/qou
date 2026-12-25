@@ -48,7 +48,7 @@ namespace MvPolynomial
 variable {σ : Type*}
 
 /-- `H(1) ≤ 1`: the base case of the product induction. -/
-theorem abs_coeff_one_le (n : σ →₀ ℕ) : |(1 : MvPolynomial σ ℤ).coeff n| ≤ 1 := by
+theorem abs_coeff_one_le (n : σ →₀ ℕ) : |coeff n (1 : MvPolynomial σ ℤ)| ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · have hnot : n ∉ (1 : MvPolynomial σ ℤ).support := by
@@ -120,7 +120,7 @@ theorem abs_coeff_multiset_prod_le {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
     (t : Multiset (MvPolynomial σ ℤ))
     (hS : ∀ f ∈ t, (f.support.card : ℤ) ≤ S) (hB : ∀ f ∈ t, ∀ n, |f.coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |(t.prod).coeff n| ≤ (S * B) ^ Multiset.card t := by
+    |coeff n t.prod| ≤ (S * B) ^ Multiset.card t := by
   have hSB0 : (0 : ℤ) ≤ S * B := mul_nonneg (le_trans zero_le_one hS1) hB0
   revert hS hB n
   induction t using Multiset.induction_on with
@@ -150,7 +150,7 @@ theorem abs_coeff_prod_le {ι : Type*} {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ 
     (s : Finset ι) (F : ι → MvPolynomial σ ℤ)
     (hS : ∀ i ∈ s, ((F i).support.card : ℤ) ≤ S) (hB : ∀ i ∈ s, ∀ n, |(F i).coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |(∏ i ∈ s, F i).coeff n| ≤ (S * B) ^ s.card := by
+    |coeff n (∏ i ∈ s, F i)| ≤ (S * B) ^ s.card := by
   rw [Finset.prod_eq_multiset_prod]
   have hcard : Multiset.card (s.val.map F) = s.card := by
     rw [Multiset.card_map]; rfl
@@ -177,16 +177,16 @@ supplying that for iterated `pderiv`s is `card_support_pderiv_le` in
 theorem abs_coeff_det_le {ι : Type*} [Fintype ι] [DecidableEq ι] {S B : ℤ}
     (hS1 : 1 ≤ S) (hB0 : 0 ≤ B) (M : Matrix ι ι (MvPolynomial σ ℤ))
     (hS : ∀ i j, ((M i j).support.card : ℤ) ≤ S)
-    (hB : ∀ i j, ∀ n, |coeff n (M i j)| ≤ B)
+    (hB : ∀ i j, ∀ n, |(M i j).coeff n| ≤ B)
     (n : σ →₀ ℕ) :
     |coeff n M.det| ≤ ((Fintype.card ι).factorial : ℤ) * (S * B) ^ (Fintype.card ι) := by
   have hsm : ∀ (p : Equiv.Perm ι) (q : MvPolynomial σ ℤ),
-      |coeff n (Equiv.Perm.sign p • q)| = |coeff n q| := by
+      |(Equiv.Perm.sign p • q).coeff n| = |q.coeff n| := by
     intro p q
     rw [Units.smul_def, coeff_smul, smul_eq_mul, abs_mul]
     rcases Int.units_eq_one_or (Equiv.Perm.sign p) with h | h <;> rw [h] <;> simp
   have hterm : ∀ p : Equiv.Perm ι,
-      |coeff n (Equiv.Perm.sign p • ∏ i, M (p i) i)| ≤ (S * B) ^ (Fintype.card ι) := by
+      |(Equiv.Perm.sign p • ∏ i, M (p i) i).coeff n| ≤ (S * B) ^ (Fintype.card ι) := by
     intro p
     rw [hsm]
     have h := abs_coeff_prod_le (σ := σ) hS1 hB0 Finset.univ (fun i => M (p i) i)

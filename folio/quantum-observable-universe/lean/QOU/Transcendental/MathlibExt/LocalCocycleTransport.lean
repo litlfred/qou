@@ -116,4 +116,3 @@ def pt (y : X) (g : G) : C.core.TotalSpace := ⟨y, (Disc.of g : Disc G)⟩
 
 end LocalCocycle
 end MathlibExt
-  erw [core_coordChange, Disc.val_of]

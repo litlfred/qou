@@ -16,7 +16,6 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-set_option synthInstance.maxHeartbeats 100000 in
 lemma continuousOn_kzTerm (Ω : Fin n → Fin n → A) (κ : ℂ) (a b : Fin n) :
     ContinuousOn
       (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b))

@@ -14,9 +14,6 @@ Names and namespaces are unchanged.
 Archimedean step: T3 deltaSet_mem_nhds
 -/
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 set_option autoImplicit false
 namespace QOU.MathlibExt.PL
 open Set Metric

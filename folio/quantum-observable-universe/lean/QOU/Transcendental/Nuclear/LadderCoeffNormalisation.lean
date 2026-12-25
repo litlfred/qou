@@ -80,4 +80,3 @@ noncomputable def normalisedQuadCoeff (A c : ℝ) : ℝ :=
   deriv (deriv (ladderModel A c)) 0 / (2 * ladderModel A c 0)
 
 end QOU.QBeta
-  · rfl

@@ -169,13 +169,13 @@ theorem abs_coeff_le_of_mul_separated {u : MvPolynomial σ ℤ} {v : MvPolynomia
     (i : σ →₀ ℕ) : |coeff i u| ≤ B := by
   obtain ⟨j, hj⟩ : v.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hv (support_eq_empty.mp h))
-  have hvj : coeff j v ≠ 0 := mem_support_iff.mp hj
-  have h1 : (1 : ℤ) ≤ |coeff j v| := Int.one_le_abs (by omega)
-  calc |coeff i u| ≤ |coeff i u| * |coeff j v| :=
+  have hvj : v.coeff j ≠ 0 := mem_support_iff.mp hj
+  have h1 : (1 : ℤ) ≤ |v.coeff j| := Int.one_le_abs (by omega)
+  calc |u.coeff i| ≤ |u.coeff i| * |v.coeff j| :=
         le_mul_of_one_le_right (abs_nonneg _) h1
-    _ = |coeff i u * coeff j v| := (abs_mul _ _).symm
-    _ = |coeff (Finsupp.sumElim i j)
-          ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| := by
+    _ = |u.coeff i * v.coeff j| := (abs_mul _ _).symm
+    _ = |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff
+          (Finsupp.sumElim i j)| := by
         rw [coeff_sumElim_rename_mul]
     _ ≤ B := hB _
 
@@ -191,13 +191,13 @@ theorem abs_coeff_le_of_mul_separated_right {u : MvPolynomial σ ℤ} {v : MvPol
     (j : τ →₀ ℕ) : |coeff j v| ≤ B := by
   obtain ⟨i, hi⟩ : u.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hu (support_eq_empty.mp h))
-  have hui : coeff i u ≠ 0 := mem_support_iff.mp hi
-  have h1 : (1 : ℤ) ≤ |coeff i u| := Int.one_le_abs (by omega)
-  calc |coeff j v| ≤ |coeff i u| * |coeff j v| :=
+  have hui : u.coeff i ≠ 0 := mem_support_iff.mp hi
+  have h1 : (1 : ℤ) ≤ |u.coeff i| := Int.one_le_abs (by omega)
+  calc |v.coeff j| ≤ |u.coeff i| * |v.coeff j| :=
         le_mul_of_one_le_left (abs_nonneg _) h1
-    _ = |coeff i u * coeff j v| := (abs_mul _ _).symm
-    _ = |coeff (Finsupp.sumElim i j)
-          ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| := by
+    _ = |u.coeff i * v.coeff j| := (abs_mul _ _).symm
+    _ = |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff
+          (Finsupp.sumElim i j)| := by
         rw [coeff_sumElim_rename_mul]
     _ ≤ B := hB _
 

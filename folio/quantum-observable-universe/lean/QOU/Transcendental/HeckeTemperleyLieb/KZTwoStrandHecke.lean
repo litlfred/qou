@@ -62,7 +62,6 @@ theorem kzTwoStrand_isHeckeQuad :
   have hβ : Complex.exp (θ * c) • ((kzBraidRep ρ κ c (σ (0 : Fin 1)) : Aˣ) : A) =
       Complex.exp θ • eP ℂ (ρ (adjSwap (0 : Fin 1))) -
         (Complex.exp θ)⁻¹ • eM ℂ (ρ (adjSwap (0 : Fin 1))) := by
-  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     rw [kzBraidRep_two_σ, smul_sub, smul_smul, smul_smul, ← Complex.exp_add, ← Complex.exp_add,
       ← Complex.exp_neg]
     congr 3 <;> ring
@@ -77,7 +76,6 @@ noncomputable def heckeOfKZTwoStrand :
       (Complex.exp (2 * κ * (Real.pi * I)))⁻¹ 1 →ₐ[ℂ] A :=
   heckeOfBraidRepOfZero (s := Complex.exp (2 * κ * (Real.pi * I) * c)) (kzBraidRep ρ κ c)
     (fun _ => kzTwoStrand_isHeckeQuad ρ κ c)
-    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
 
 
 end QOU.Mass.KZTwoStrandHecke

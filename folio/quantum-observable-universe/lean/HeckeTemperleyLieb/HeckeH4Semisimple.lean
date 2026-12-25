@@ -1,9 +1,5 @@
 import HeckeTemperleyLieb.HeckeH4Wedderburn
 import MathlibExt.MatrixSemisimpleGeneral
-
--- Lean v4.35 port: these proofs unfold quotient-algebra and vector-literal definitions at default
--- transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
@@ -354,7 +350,8 @@ theorem exists_pairing_ne_zero₄ (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 
   · -- component: `chiNF₄ (-q⁻¹) y`
     refine ⟨wedderburnInvV₄ q 0 1 0 0 0, ?_⟩
     have hcomp : chiNF₄ (-(Ring.inverse q)) y ≠ 0 := by
-      exact hi
+      simpa only [homVec, wvec, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons, Matrix.cons_val, Fin.isValue] using hi
     rw [trM4_eq_blocks q z hq h2 h3 h4,
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) q (root_q q hq),
       chiNF₄_mulNF₄ (q - (Ring.inverse q)) (-(Ring.inverse q)) (root_negInv q hq),

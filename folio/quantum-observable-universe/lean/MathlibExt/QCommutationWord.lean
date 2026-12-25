@@ -254,7 +254,7 @@ theorem map_ofFn_singleton {φ : A →ₗ[R] R}
   refine mul_eq_zero_of_right _ (List.prod_eq_zero ?_)
   refine List.mem_map.2 ⟨(f k).1, List.mem_range.2 (hM _ ((List.mem_ofFn' _ _).2 ⟨k, rfl⟩)), ?_⟩
   have hs : (List.finRange m).filter (fun l => (f l).1 = (f k).1) = [k] := by
-    refine List.Perm.eq_of_sorted (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
+    refine List.Perm.eq_of_pairwise (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
       ((List.pairwise_lt_finRange m).filter _) (List.pairwise_singleton _) ?_
     refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
       (List.nodup_singleton _)).2 fun l => ?_
@@ -296,7 +296,7 @@ theorem map_ofFn_pair {φ : A →ₗ[R] R}
   · refine Finset.prod_congr rfl fun w hw => ?_
     have hw := (Finset.mem_filter.1 hw).2
     have hs : (List.finRange m).filter (fun l => (f l).1 = (f w).1) = [w, V w] := by
-      refine List.Perm.eq_of_sorted (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
+      refine List.Perm.eq_of_pairwise (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
         ((List.pairwise_lt_finRange m).filter _) (by simpa using hw) ?_
       refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
         (by simpa using hw.ne)).2 fun l => ?_

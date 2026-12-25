@@ -66,4 +66,3 @@ theorem integrable_tri (hT : 0 < T) : Integrable (tri T) :=
       · rw [abs_of_pos (by linarith)]; linarith))
 
 end QOU.Observations.QCltEsseenSharpKernel
-    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))

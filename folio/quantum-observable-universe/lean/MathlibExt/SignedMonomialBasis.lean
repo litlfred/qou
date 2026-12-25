@@ -143,7 +143,7 @@ theorem induction_min {C : Multiset σ → Prop} (h0 : C 0)
       intro h
       rw [List.pairwise_cons] at h
       exact h1 i l (fun j hj => h.1 j hj) (ih h.2)
-  have h := this (b.sort (· ≤ ·)) (b.sort_sorted _)
+  have h := this (b.sort (· ≤ ·)) (b.pairwise_sort _)
   rwa [Multiset.sort_eq] at h
 
 variable {ω x}

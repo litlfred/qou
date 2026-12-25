@@ -272,8 +272,7 @@ theorem sum_partition {n : ℕ} (F : List ℕ → ℕ)
   · obtain ⟨h1, h2, h3⟩ := hs w hw
     refine ⟨⟨w, fun {a} ha => h2 a (Multiset.mem_coe.mp ha), by rw [Multiset.sum_coe, h3]⟩,
       Finset.mem_univ _, ?_⟩
-    exact List.eq_of_perm_of_sorted (Multiset.coe_eq_coe.mp (Multiset.sort_eq _ _))
-      (Multiset.pairwise_sort _ _) h1
+    exact List.Perm.eq_of_pairwise (fun _ _ _ _ h₁ h₂ => antisymm h₁ h₂) (Multiset.pairwise_sort _ _) h1 (Multiset.coe_eq_coe.mp (Multiset.sort_eq _ _))
 
 /-- The number of tableaux with a given pattern, over all shapes with `n = 2m` cells. -/
 theorem sum_card (l : List ℤ) {n : ℕ} (hn : n = 2 * l.length)

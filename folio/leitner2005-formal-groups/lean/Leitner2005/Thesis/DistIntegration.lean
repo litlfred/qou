@@ -591,7 +591,7 @@ theorem integration : ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeo
     apply b.repr.injective; rw [hb, Module.Basis.repr_self]
   have hbO : ∀ J, b J = orderedMono (dpow S hH hc) coords J := fun J => by
     rw [hbL]
-    exact (Lam_list S hH hc coords (Finset.sort_sorted_lt _) J
+    exact (Lam_list S hH hc coords ((List.sortedLT_iff_pairwise.mp (Finset.sortedLT_sort _))) J
       fun j hj => absurd (mem_coords j) hj).1
   have hb0 : b 0 = 1 := by rw [hbO, orderedMono_zero _ (dpow_zero S hH hc)]
   have hdp : ∀ j m, DeltaD hH hc hm (dpow S hH hc j m) =

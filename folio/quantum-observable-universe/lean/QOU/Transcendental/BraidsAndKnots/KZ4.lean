@@ -155,7 +155,6 @@ def sq : Set (ℝ × ℝ) := Ioo 0 1 ×ˢ Ioo 0 1
 the shape `Ω_s = Ωs P Q B`, `Ω_ε = Ωe E A B`. -/
 structure Chart (t : Res R) where
   ψ : ℝ × ℝ → ℝ × ℝ
-    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   ψa : ℝ × ℝ → ℝ × ℝ
   ψb : ℝ × ℝ → ℝ × ℝ
   P : R
@@ -172,7 +171,6 @@ structure Chart (t : Res R) where
 theorem w_pos {s e : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (he : e ∈ Ioo (0 : ℝ) 1) :
     0 < 1 - e * (1 - s) := by
   obtain ⟨hs0, hs1⟩ := hs; obtain ⟨he0, he1⟩ := he; nlinarith
-    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
 
 set_option hygiene false in
 /-- Closes a scalar chart identity after `match_scalars`, once every inverse sits on one of the
@@ -306,4 +304,3 @@ noncomputable def chart1 : Chart t where
     match_scalars <;> chart_scalars
     all_goals chart_inv
 
-    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))

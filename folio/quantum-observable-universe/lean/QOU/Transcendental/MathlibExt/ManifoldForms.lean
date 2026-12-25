@@ -151,4 +151,3 @@ noncomputable def pullback {n : ℕ} (φ : E → E') (ω : E' → E' [⋀^Fin n]
 
 
 end ManifoldForms
-    rfl

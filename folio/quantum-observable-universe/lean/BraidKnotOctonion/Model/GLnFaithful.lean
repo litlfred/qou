@@ -270,7 +270,7 @@ theorem coeff_eq_zero_of_action_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1)
       (∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w)).hom (tvec (m + 1) d) = 0) :
     ∀ w, c w = 0 := by
   let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
-    { toFun := fun f => f.asHom.hom (tvec (m + 1) d)
+    { toFun := fun f => f.hom (tvec (m + 1) d)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hv : evalV ((crossing (n := n) q qi h).heckeAction m

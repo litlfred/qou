@@ -75,4 +75,3 @@ theorem flip_eq {x y : ℂ} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hy1 : y ≠ 1) :
 
 
 end QOU.Archimedean.BlochRigidity
-    ContinuousLinearMap.toSpanSingleton_apply,

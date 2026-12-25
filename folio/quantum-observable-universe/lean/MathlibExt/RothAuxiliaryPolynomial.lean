@@ -108,7 +108,7 @@ theorem le_index_iff_coeff_eq_zero [DecidableEq σ] (d : σ → ℕ) (α : σ �
 translate of the bare monomial `x^n` — Roth's `binom(n,i)·α^{n−i}`, defined without needing the
 closed form. -/
 noncomputable def translateMatrix (α : σ → R) (i n : σ →₀ ℕ) : R :=
-  coeff i (translate α (monomial n 1))
+  (translate α (monomial n 1)).coeff i
 
 /-- **The equations are linear in `P`'s coefficients**, with `translateMatrix` as the matrix.
 This is the input Siegel's lemma takes. -/
@@ -119,7 +119,7 @@ theorem coeff_translate_eq_sum [DecidableEq σ] (α : σ → R) (P : MvPolynomia
     simp only [translate, map_sum]
   rw [hP, coeff_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
-  have hmono : (monomial v (coeff v P) : MvPolynomial σ R) = C (coeff v P) * monomial v 1 := by
+  have hmono : (monomial v (P.coeff v) : MvPolynomial σ R) = C (P.coeff v) * monomial v 1 := by
     rw [C_mul_monomial, mul_one]
   rw [hmono, translate, map_mul, aeval_C, ← translate, translateMatrix]
   simp [coeff_C_mul]

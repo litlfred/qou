@@ -315,7 +315,7 @@ theorem mem_cells_of_parts {n : ℕ} (lam : Nat.Partition n) {l : List ℕ} (hl 
     (hs : l.Pairwise (· ≥ ·)) (i j : ℕ) :
     (i, j) ∈ (partitionShape lam).cells ↔ j < l.getD i 0 := by
   have h : lam.parts.sort (· ≥ ·) = l := by
-    rw [hl]; exact List.eq_of_perm_of_sorted (List.mergeSort_perm l _) (Multiset.pairwise_sort _ _) hs
+    rw [hl]; exact List.Perm.eq_of_pairwise (fun _ _ _ _ h₁ h₂ => antisymm h₁ h₂) (Multiset.pairwise_sort _ _) hs (List.mergeSort_perm l _)
   rw [YoungDiagram.mem_cells, partitionShape, YoungDiagram.mem_ofRowLens]
   simp only [h]
   rcases lt_or_ge i l.length with hi | hi
