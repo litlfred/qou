@@ -3,7 +3,6 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Quaternion
-import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
@@ -24,7 +23,7 @@ into what follows from structure the corpus already has, and what does not.
 no matrix type, no fraction)
 
 **Reduced.** `ChiralProbeSplit` is *equivalent* (`chiralProbeSplit_iff_realified`) to the
-structure `RealifiedDoubletGauge`: two `R`-linear generators on `X_H = ℍ[R]`, read as the
+structure `RealifiedDoubletGauge`: two generators on `X_H = ℍ[R]`, read as the
 realified Higgs doublet `H ∈ V` with complex structure `J = (· * k)` and `ε`-conjugation
 `H ↦ H̃ = (· * j)`, such that
 
@@ -102,7 +101,8 @@ theorem decomp (Φ : ℍ[R]) :
 /-- **The `SU(2)_L` generator is left multiplication.** An `R`-linear map on the realified doublet
 that commutes with the complex structure `J = (· * k)` and with the `ε`-conjugation `(· * j)` is
 left multiplication by its value at `1`. -/
-theorem left_of_J_C_linear (T : ℍ[R] →ₗ[R] ℍ[R])
+theorem left_of_J_C_linear (T : ℍ[R] → ℍ[R])
+    (hadd : ∀ a b, T (a + b) = T a + T b) (hsmul : ∀ (c : R) a, T (c • a) = c • T a)
     (hJ : ∀ Φ, T (Φ * qK) = T Φ * qK) (hC : ∀ Φ, T (Φ * qJ) = T Φ * qJ) (Φ : ℍ[R]) :
     T Φ = T 1 * Φ := by
   have hK1 : T qK = T 1 * qK := by simpa using hJ 1
@@ -111,7 +111,7 @@ theorem left_of_J_C_linear (T : ℍ[R] →ₗ[R] ℍ[R])
     rw [← qJ_mul_qK, hJ, hJ1, mul_assoc]
   conv_lhs => rw [decomp Φ]
   conv_rhs => rw [decomp Φ]
-  simp only [map_add, map_smul, hI1, hJ1, hK1, mul_add, mul_smul_comm, mul_one]
+  simp only [hadd, hsmul, hI1, hJ1, hK1, mul_add, mul_smul_comm, mul_one]
 
 /-! ### (Y): a generator commuting with `SU(2)_L` and `J` is a right Cartan letter -/
 
@@ -145,8 +145,10 @@ the realified Higgs doublet: `TL` (one `SU(2)_L` configuration `g W·σ`) is `J`
 `ε`-commuting and skew; `TY` (the hypercharge configuration `g' B Y`) commutes with `SU(2)_L`
 (every left multiplication), is `J`-linear and skew. -/
 structure RealifiedDoubletGauge (R : Type*) [CommRing R] where
-  TL : ℍ[R] →ₗ[R] ℍ[R]
-  TY : ℍ[R] →ₗ[R] ℍ[R]
+  TL : ℍ[R] → ℍ[R]
+  TY : ℍ[R] → ℍ[R]
+  TL_add : ∀ a b, TL (a + b) = TL a + TL b
+  TL_smul : ∀ (c : R) a, TL (c • a) = c • TL a
   TL_J : ∀ Φ, TL (Φ * qK) = TL Φ * qK
   TL_C : ∀ Φ, TL (Φ * qJ) = TL Φ * qJ
   TL_skew : (TL 1).re = 0
@@ -177,7 +179,7 @@ include h2 in
 theorem RealifiedDoubletGauge.word_eq (G : RealifiedDoubletGauge R) (Φ : ℍ[R]) :
     G.TL Φ - G.TY Φ =
       covWord 1 1 (G.TL 1).imI (G.TL 1).imJ (G.TL 1).imK (G.TY 1).imK Φ := by
-  rw [left_of_J_C_linear G.TL G.TL_J G.TL_C Φ, right_of_left_linear G.TY G.TY_left Φ,
+  rw [left_of_J_C_linear G.TL G.TL_add G.TL_smul G.TL_J G.TL_C Φ, right_of_left_linear G.TY G.TY_left Φ,
     G.left_letter, G.right_letter h2]
   simp only [covWord, covWordGen, leftLetter, rightLetter, one_mul]
 
@@ -198,8 +200,10 @@ theorem rightLetter_comm_qK (g' B : R) : rightLetter g' B * qK = qK * rightLette
 
 /-- Conversely, the letters of any `ChiralProbeSplit` satisfy the reduced premise. -/
 def ofChiralProbeSplit (C : ChiralProbeSplit R) : RealifiedDoubletGauge R where
-  TL := LinearMap.mulLeft R (leftLetter C.g C.W₁ C.W₂ C.W₃)
-  TY := LinearMap.mulRight R (rightLetter C.g' C.B)
+  TL := fun Φ => leftLetter C.g C.W₁ C.W₂ C.W₃ * Φ
+  TY := fun Φ => Φ * rightLetter C.g' C.B
+  TL_add := fun a b => mul_add _ a b
+  TL_smul := fun c a => mul_smul_comm c _ a
   TL_J := fun Φ => by simp [mul_assoc]
   TL_C := fun Φ => by simp [mul_assoc]
   TL_skew := by simp [leftLetter]

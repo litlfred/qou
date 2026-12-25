@@ -7,7 +7,7 @@
   (imported in `lean/QOU.lean`). Checked with `lean -DautoImplicit=false -s 65536`: exit 0, no warnings.
   `#print axioms` reports only `propext`, `Quot.sound` and, for the quaternion `simp` steps,
   `Classical.choice`. There is no new axiom, no `sorry`, no matrix type, no field, no fraction and no
-  ℝ/ℚ. Every statement holds over an arbitrary `[CommRing R]`; where a statement needs `2` to be
+  ℝ/ℚ, and no `LinearMap` (the generators are plain maps with additivity and `R`-homogeneity fields, keeping the file at pre-transcription stage T2). Every statement holds over an arbitrary `[CommRing R]`; where a statement needs `2` to be
   cancellable, that is a hypothesis. No measured value is used, nothing is fitted, and no probe was run.
 
 ## ChiralProbeSplit: derivation / reduction / independence
