@@ -123,9 +123,9 @@ def main() -> int:
           .add_data("beta_per_vertex_norm_growth", mp.nstr(beta, 20))
           .add_data("x_norm", mp.nstr(xnorm, 20))
           .add_data("rule3b", out))
-    wb.add_assertion("bound_geometric_for_some_weight", computed=any(r["bound_available"] for r in out.values()),
-                     expected=any(r["bound_available"] for r in out.values()), tolerance=0,
-                     source="recorded, not required: A >= 3 has none")
+    # Recorded, not required (A >= 3 has none), so it is data, not an
+    # assertion whose computed and expected were the same expression (qou-26f2).
+    wb.add_data("bound_geometric_for_some_weight", any(r["bound_available"] for r in out.values()))
     wb.save({"q0Anchor": "proton", "q0Value": mp.nstr(Q, 50),
              "q0AnchorReason": "q0 enters through cf.Q (committed y-lambda-at-q0 witness, proton pin)"})
     return 0

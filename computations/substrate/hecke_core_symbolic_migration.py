@@ -235,7 +235,8 @@ def main() -> int:
                     worst_nf < mp.mpf("1e-13"), True)
     w.add_assertion("markov_trace_agrees_to_float64_floor",
                     d_tr < mp.mpf("1e-13"), True)
-    w.add_assertion("regenerated_at_canonical_proton_pin", True, True)
+    # The pin is recorded as provenance in q0Anchor / q0Value below, not as an
+    # assertion: "True == True" checked nothing (qou-26f2).
     w.save({
         "q0Anchor": "proton",
         "q0Value": str(Q0_PROTON),
