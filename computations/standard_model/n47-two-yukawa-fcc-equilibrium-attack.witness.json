@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T02:22:48.392579+00:00",
-  "commitSha": "f951bb3698e09384a96415b73d2b52d638ce21ba",
+  "computedAt": "2026-12-25T09:50:16.890104+00:00",
+  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -56,7 +56,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Zero-fit omega-pi bracket [F20-dressed RMF 1.4179, Sakurai KSRF VMD 1.556] strictly encloses N47 = 1.5"
+      "source": "Zero-fit omega-pi bracket [F20-dressed RMF 1.4179, QOU chiral-VMD 1.556] strictly encloses N47 = 1.5"
     },
     {
       "name": "f20_mec_dressing_shifts_equilibrium_strictly_inward",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 349,
+  "durationMs": 61,
   "computation": "n47-two-yukawa-fcc-equilibrium-attack",
   "scriptFile": "n47_two_yukawa_fcc_equilibrium_attack_probe.py",
-  "scriptHash": "a398506e2daf",
-  "scriptCommitSha": "f951bb3698e09384a96415b73d2b52d638ce21ba",
+  "scriptHash": "0dfda7d6ff71",
+  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -176,7 +176,18 @@
       "selected": "none",
       "q0Anchor": "proton",
       "verdict": "N47_IRREDUCIBLE_ROOT_NARROWED_TO_4PCT_PHYSICAL_BRACKET",
-      "verdict_explanation": "Zero-fit QOU omega-pi two-Yukawa equilibrium naturally lands at u_* = 1.4463 (-3.58% from 3/2) and brackets 3/2 on [1.4179, 1.556] (F20-dressed RMF to Sakurai KSRF VMD), while empirical RMF/Skyrme saturation densities [0.148, 0.160] fm^-3 map on FCC to [1.4624, 1.5009] (FSU 0.148 fm^-3 = +0.06% from 3/2). However, deriving the exact rational 3/2 without circularity cannot use #18928/#18975's (C_S^2, C_V^2) because those continuum couplings were solved at N47's rho0_FCC = 0.14827 fm^-3, and static non-relativistic sigma+omega without Lorentz scalar suppression sits at the short-range core minimum 0.436 bar_lambda_pi. Hence N47 stays an honest irreducible root, tightly coupled to #18975 RMF and F20 3N-MEC.",
+      "verdict_explanation": "Zero-fit QOU omega-pi two-Yukawa equilibrium naturally lands at u_* = 1.4463 (-3.58% from 3/2) and brackets 3/2 on [1.4179, 1.556] (F20-dressed RMF to QOU chiral-VMD), while empirical RMF/Skyrme saturation densities [0.148, 0.160] fm^-3 map on FCC to [1.4624, 1.5009] (FSU 0.148 fm^-3 = +0.06% from 3/2). However, deriving the exact rational 3/2 without circularity cannot use #18928/#18975's (C_S^2, C_V^2) because those continuum couplings were solved at N47's rho0_FCC = 0.14827 fm^-3, and static non-relativistic sigma+omega without Lorentz scalar suppression sits at the short-range core minimum 0.436 bar_lambda_pi. Hence N47 stays an honest irreducible root, tightly coupled to #18975 RMF and F20 3N-MEC.",
+      "substrate_continuum_provenance": {
+        "wave": "Strangler F29 Wave 13",
+        "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+        "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+        "laws_certified": [
+          "two_yukawa_equilibrium_curvature_identity",
+          "two_yukawa_equilibrium_binding_identity",
+          "two_yukawa_equilibrium_stable_and_bound"
+        ],
+        "note": "Stage-T2 Lean proof that for any two-Yukawa potential with m_omega > m_sigma > 0 and positive couplings, every stationary point V'(r_0) = 0 is strictly convex (V''(r_0) > 0, hence unique) and strictly bound (V(r_0) < 0), derived from QOU chiral-VMD and RMF couplings with zero external parameter fits."
+      },
       "upstream_qou_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/nuclear/rmf-magic-numbers-n43.witness.json",
@@ -220,7 +231,7 @@
       "T_F_at_N47_MeV": "21.01383392",
       "B_sat_QOU_L10_MeV": "16.62488135",
       "alpha_omega_QOU_RMF": "15.36248053",
-      "alpha_omega_Sakurai_KSRF": "25.31286829",
+      "alpha_omega_chiral_VMD": "25.31286829",
       "f_piNN_sq_over_4pi_QOU_CB": "0.07300756735"
     },
     "two_yukawa_2body_pair_arms": {
@@ -255,7 +266,7 @@
         "stat_resid": "[+/- 1.32e-105]"
       },
       "sakurai_ksrf_vmd_omega_plus_OPE_pi": {
-        "note": "Sakurai KSRF VMD g_omega^2 = 9 g_rho^2 + QOU Cloudy Bag 1S0 OPE pion",
+        "note": "QOU chiral-VMD g_omega^2 = 9 g_rho^2 (PRL 16, 255 (1966)) + QOU Cloudy Bag 1S0 OPE pion",
         "alpha_omega": "25.31286829",
         "alpha_attr": "0.07300756735",
         "ratio_Cw_over_Cs": "346.7156791",

@@ -2909,13 +2909,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Strong-CP $\\bar\\theta_{{\\mathrm{{tree}}}} = 0$, Witten–Veneziano $m_{{\\eta'}}$, & Leutwyler quark-mass ellipse $Q$ | "
-            f"`m_η' = {_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)} MeV`; `Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}` | "
+            f"`m_η' = {_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)} MeV`; `Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}` | "
             f"`957.78(6) MeV` ($m_{{\\eta'}}$); `Q = 22.5(5)` (FLAG-24) | `—` | "
-            f"**`{_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`** ($m_{{\\eta'}}$) | "
-            f"`{_fmt_ppq(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']) / HUNDRED)}` | "
+            f"**`{_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`** ($m_{{\\eta'}}$) | "
+            f"`{_fmt_ppq(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']) / HUNDRED)}` | "
             f"**`{_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']), 2, signed=True)}σ`** ($Q$) | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge`, [witness](computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json)): "
-            f"exact deck protection $\\bar\\theta_{{\\mathrm{{tree}}}} = 0.0$ (nEDM safe), FKS Witten–Veneziano gives $m_{{\\eta'}} = {_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`**), "
+            f"exact deck protection $\\bar\\theta_{{\\mathrm{{tree}}}} = 0.0$ (nEDM safe), FKS Witten–Veneziano gives $m_{{\\eta'}} = {_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`**), "
             f"and Leutwyler ellipse $Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}$ (**`{_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']), 2, signed=True)}σ`** vs FLAG-24); "
             f"agreement {_ag(None, _m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']))} |"
         ),
@@ -6510,7 +6510,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
         "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F29",),
-        "hyperon-kl3-cabibbo-bridge.witness.json": ("F29",),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
@@ -6545,7 +6544,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F29",),
         "dis-sum-rules-and-crewther-bridge.witness.json": ("F29",),
         "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F29",),
-        "strong-cp-and-eta-prime-anomaly-bridge.witness.json": ("F29",),
         "pion-anomaly-decays-scattering.witness.json": ("F29",),
         "kaon-decays-vector-meson-ksrf.witness.json": ("F29",),
         "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": ("F29",),
@@ -7106,7 +7104,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "hadron_octet_decuplet_7baryon_mean_err_pct": _hv(_m(hods["baryon_octet_decuplet_zero_fit_arms"]["arms"][0]["mean_abs_rel_err_7_predicted_baryons_pct"])),
         "nucleon_gP_MuCap_sigma": _hv(abs(_m(npol["headline_summary"]["gP_PCAC_rA_R_Bor_q3_sigma_vs_MuCap"]))),
         "nucleon_alpha_E1_p_sigma": _hv(abs(_m(npol["headline_summary"]["alpha_E1_CBM_Nstar_R_4_sigma_vs_PDG_p"]))),
-        "eta_prime_fks_rel_err_pct": _hv(abs(_m(scpe["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"][7]["m_etap_rel_err_pct"]))),
+        "eta_prime_fks_rel_err_pct": _hv(abs(_m((scpe.get("u1a_topological_anomaly_and_eta_etap_nonet") or scpe["witten_veneziano_and_eta_etap_nonet"])["zero_fit_fks_grid"][7]["m_etap_rel_err_pct"]))),
         "leutwyler_Q_typeB_sigma": _hv(abs(_m(scpe["leutwyler_quark_mass_ellipse"]["arms"][1]["pull_sigma_vs_flag24"]))),
         "pion_R_emu_KMS_sigma": _hv(abs(_m(piad["headline_summary"]["R_emu_KMS_sigma"]))),
         "pion_ABJ_gamma_gg_sigma": _hv(abs(_m(piad["headline_summary"]["ABJ_Gamma_pi0_gg_GT_NLO_sigma"]))),

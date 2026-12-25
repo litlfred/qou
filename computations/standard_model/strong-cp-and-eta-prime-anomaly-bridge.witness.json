@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:09:05.839621+00:00",
-  "commitSha": "859501de55b8af2dfd04f1898cb97766aecd811f",
+  "computedAt": "2026-12-25T09:49:21.331450+00:00",
+  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "assertions": [
     {
       "name": "Stage-T2 Strong-CP NN determinant, NNN leakage law, CDVW, FKS hyperbola, and Leutwyler residuals",
@@ -21,7 +21,7 @@
       "source": "python-flint 384-bit arb vs mpmath 100-dps cross-check"
     },
     {
-      "name": "All Wave 20 Strong-CP, nEDM, Witten-Veneziano, Schwinger obstruction, and Leutwyler checks passed",
+      "name": "All Wave 20 Strong-CP, nEDM, U(1)_A chiral anomaly, Schwinger obstruction, and Leutwyler checks passed",
       "computed": "1.00000000000000000000000000000000000000000000000000000000000",
       "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 70,
   "computation": "strong-cp-and-eta-prime-anomaly-bridge",
   "scriptFile": "strong_cp_and_eta_prime_anomaly_bridge_probe.py",
-  "scriptHash": "de8addd99e61",
-  "scriptCommitSha": "859501de55b8af2dfd04f1898cb97766aecd811f",
+  "scriptHash": "9eeb0f9fb2b4",
+  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -55,7 +55,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/strong_cp_and_eta_prime_anomaly_bridge_probe.py"
   },
-  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 20 Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Witten-Veneziano Chiral Anomaly Bridge (free_parameters = 0, selected = 'none'): certifies exact 3x3 nearest-neighbor Bring/Hecke determinant positivity (theta_bar_tree = 0) and NNN k_13 CP-leakage law, CDVW reduced quark mass and Ellis-Gaillard 3-loop neutron EDM bound (|d_n| << 1.8e-26 e*cm), exact GMOR m_{eta_8} = 564.3 MeV, LO Schwinger hyperbola obstruction (LHS/RHS = 0.245, m_eta^LO <= 493.8 MeV), zero-fit QOU topological susceptibility + FKS NLO eta-eta' predictions, and the exact Leutwyler quark-mass ellipse vs FLAG 2024.",
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 20 Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Topological Chiral Anomaly Bridge (free_parameters = 0, selected = 'none'): certifies exact 3x3 nearest-neighbor Bring/Hecke determinant positivity (theta_bar_tree = 0) and NNN k_13 CP-leakage law, CDVW reduced quark mass and Ellis-Gaillard 3-loop neutron EDM bound (|d_n| << 1.8e-26 e*cm), exact GMOR m_{eta_8} = 564.3 MeV, LO Schwinger hyperbola obstruction (LHS/RHS = 0.245, m_eta^LO <= 493.8 MeV), zero-fit QOU topological susceptibility + FKS NLO eta-eta' predictions, and the exact Leutwyler quark-mass ellipse vs FLAG 2024.",
   "parameters": {
     "work_dps": 100,
     "out_dps": 85,
@@ -65,13 +65,24 @@
   },
   "data": {
     "protocol": {
-      "wave": "Wave 20 — Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Witten-Veneziano Bridge",
+      "wave": "Wave 20 — Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Chiral Anomaly Bridge (F29 Wave 13 Substrate Provenance)",
       "free_parameters": 0,
       "selected": "none",
       "work_dps": 100,
       "out_dps": 85,
       "flint_prec_bits": 384,
       "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/StrongCPAndEtaPrimeAnomalyBridge.lean",
+      "substrate_continuum_provenance": {
+        "wave": "Strangler F29 Wave 13",
+        "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+        "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+        "laws_certified": [
+          "leutwyler_ellipse_cleared_identity",
+          "leutwyler_Q_sq_pos_of_mass_hierarchy",
+          "strong_cp_nn_skew_det_identity",
+          "strong_cp_nn_skew_det_pos"
+        ]
+      },
       "audit_doc": "docs/audits/2026-12-24-wave20-strong-cp-eta-prime-chiral-anomaly.md"
     },
     "strong_cp_deck_protection_and_nedm": {
@@ -89,7 +100,7 @@
       "nedm_2020_upper_bound_e_cm": "1.8e-26",
       "safety_margin_orders_of_magnitude": "3.54142"
     },
-    "witten_veneziano_and_eta_etap_nonet": {
+    "u1a_topological_anomaly_and_eta_etap_nonet": {
       "selected": "none",
       "f_pi_qou_hbar_q_Mp_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
       "m_K_qou_MeV_85dps": "493.67702540923219",
@@ -372,7 +383,7 @@
       "max_abs_diff_overall": "3.24510710631e-87",
       "max_fks_hyperbola_rel_res": "0.0"
     },
-    "elapsed_ms": 28
+    "elapsed_ms": 75
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

@@ -2,12 +2,13 @@
 """85-dps proton-pinned zero-fit probe (`qou-w7a3`):
 Dimension-5 Weinberg-Operator 1-Loop RG Running M_R -> M_Z (Babu-Leung-Pantaleone 1993 /
 Antusch-Drees-Kersten-Lindner-Ratz 2001), Two-Way Seesaw Higgs-Leg Cancellation,
-Weinberg-Gasser-Leutwyler-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d,
+Weinberg-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d (NPB 250, 465 (1985)),
 and CKM Unitarity-Triangle Angle alpha + Exact Strong-CP theta_tree = 0 Response.
 
-Companion Stage-T2 Lean 4 module ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
+Companion Stage-T2 Lean 4 modules ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
 0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical):
   - folio/quantum-observable-universe/lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean
+  - folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateFlavorChiralContinuumBridge.lean
 
 Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
   - Working precision: WORK_DPS = 95 (>= 85 dps) via set_compute_dps(WORK_DPS), serialized at OUT_DPS = 85.
@@ -1786,6 +1787,19 @@ def main() -> int:
             "arms": [
                 {k: v for k, v in a.items() if not k.startswith("_")}
                 for a in res["ckm_arms"]
+            ],
+        },
+    )
+    wb.add_data(
+        "substrate_continuum_provenance",
+        {
+            "wave": "Strangler F29 Wave 13",
+            "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+            "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+            "laws_certified": [
+                "weinberg_dim5_two_gen_vev_cancellation",
+                "weinberg_dim5_seesaw_m_nu_pos",
+                "kaplan_manohar_cleared_ratio_identity",
             ],
         },
     )
