@@ -340,11 +340,11 @@ theorem model_symm [Nontrivial K] (n : ℕ) : Model n n (symm K n) where
         obtain ⟨π, rfl⟩ := exists_perm_of_zc h
         obtain ⟨φ, rfl⟩ := hψ
         exact (congrFun (LinearMap.congr_fun (permE_mul_symm π) φ) c).symm
-      have e : (⟨ψ, hψ⟩ : LinearMap.range (symm K n)) = ∑ j ∈ Finset.range (n + 1), (ψ (w j) * ((j.factorial : ℕ) : K)⁻¹) •
+      have e : (⟨ψ, hψ⟩ : LinearMap.range (symm K n)) = ∑ j ∈ Finset.range (n + 1), (ψ (w j) * Ring.inverse ((j.factorial : ℕ) : K)) •
           ((wordRep K n).restrict (stable_range symm_mem)).word ⟨ind K n 0, ⟨_, symm_ind 0⟩⟩ (List.replicate j 0) := by
         refine Subtype.ext (funext fun c => ?_)
         rw [AddSubmonoidClass.coe_finset_sum, Finset.sum_apply, Finset.sum_eq_single (zc c)]
-        · rw [Submodule.coe_smul, QWt.word_restrict, word_ind, smul_smul, mul_assoc, inv_mul_cancel₀ (fact_ne _), mul_one,
+        · rw [Submodule.coe_smul, QWt.word_restrict, word_ind, smul_smul, mul_assoc, Ring.inverse_mul_cancel _ (fact_unit _), mul_one,
             Pi.smul_apply, ind, if_pos rfl, smul_eq_mul, mul_one]
           exact hsym _ _ (hw _ (hle c)).symm
         · intro j _ hj

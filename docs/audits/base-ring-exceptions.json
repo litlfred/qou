@@ -292,11 +292,6 @@
    "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
    "reason": "Owner card 2026-12-14 (\"Admit thin file, open PR, merge\"): sl3 faithfulness ker rho_3 = <Alt4>. Over a linearly ordered field: it consumes JimboGL.jimbo_eq_zero_iff_wenzl (positivity of the weighted trace) and SeminormalRep.eq_wenzlWtrace_of_markov, both field-bound; the general-ring statement is open and needs the Murphy basis (bean qou-phir)."
   },
-  "BraidKnotOctonion/SymPowerModel.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: one section, the symmetriser (it divides by n!) and the existence of a simple summand of every highest weight. The operators on words are over a commutative ring."
-  },
   "BraidKnotOctonion/SymmetricRange.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm) — needs owner card (audit 2026-12-25, PR 19301)",
