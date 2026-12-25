@@ -109,7 +109,9 @@ theorem precision_ladder_N5_canonical_compat_root
   unfold Q_beta_precision_ladder_root Q_beta_categorical_alg Nk_factor_root
     N2_factor_alg N3_factor_alg N4_factor_alg N5_factor_alg
   simp [Finset.prod_range_succ,
-        qBetaPrecisionLadderCoeffsCanonical, jonesHopfClassicalLimit, ← hb, Ring.inverse_eq_inv']
+        qBetaPrecisionLadderCoeffsCanonical, jonesHopfClassicalLimit, ← hb, Ring.inverse_eq_inv',
+        QBetaPrecisionLadderCoefficients.c_2_eq, QBetaPrecisionLadderCoefficients.c_3_eq,
+        QBetaPrecisionLadderCoefficients.c_4_eq, QBetaPrecisionLadderCoefficients.c_5_eq]
   ring
 
 /-- **Inductive categorical closure of `c_k`** (named conditional conjecture, §3b). -/

@@ -4,6 +4,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.Group
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The degree-1 symbol of a pure braid word is its linking numbers, every word length
 

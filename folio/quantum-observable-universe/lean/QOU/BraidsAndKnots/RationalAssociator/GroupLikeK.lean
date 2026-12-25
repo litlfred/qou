@@ -832,6 +832,8 @@ theorem GL_of_letters {n : ℕ} {c : ℚ} (hc : c ≠ 0) {Φ : F2}
         Algebra.TensorProduct.includeRight from by
       apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp] at key
   have key := (Submodule.smul_mem_iff _ hc).1 key
-  simpa [Algebra.TensorProduct.tmul_mul_tmul] using key
+  simp only [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
+    Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul] at key
+  exact key
 
 end QOU.BraidsAndKnots.RationalAssociator

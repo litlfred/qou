@@ -13,6 +13,8 @@ Base ring (§7c): a commutative ring.
 
 namespace QOU.BraidsAndKnots.HAdicDrinfeld
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 section Lie
 
 variable (k L : Type*) [CommRing k] [LieRing L] [LieAlgebra k L]
@@ -53,7 +55,9 @@ theorem commute_of_ι {B : Type*} [Ring B] [Algebra k B] (f : U →ₐ[k] B) {t 
     (h : ∀ x : L, Commute t (f (UniversalEnvelopingAlgebra.ι k x))) (a : U) : Commute t (f a) := by
   have := mem_of_ι ((Subalgebra.centralizer k ({t} : Set B)).comap f) (fun x => by
     simpa [-UniversalEnvelopingAlgebra.ι_apply, Subalgebra.mem_centralizer_iff] using (h x).eq) a
-  simpa [Subalgebra.mem_centralizer_iff] using this
+  simp only [Subalgebra.mem_comap, Subalgebra.mem_centralizer_iff, Set.mem_singleton_iff,
+    forall_eq] at this
+  exact this
 
 end Lie
 
