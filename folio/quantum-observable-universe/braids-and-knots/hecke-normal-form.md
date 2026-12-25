@@ -11,4 +11,4 @@ $$
 \qquad (j \leq i - 1),
 $$
 
-they form a Gröbner--Shirshov basis, so the Hecke normal form is unique and its standard monomials index the [standard basis](#prop:hecke-standard-basis) $T_w$ ([non-confluence and completion](#rem:hecke-normal-form-completion)).
+they form a Gröbner--Shirshov basis for every $n \geq 2$ over every commutative ring ([proof](#prop:hecke-groebner-shirshov-basis)), so normal forms for the completed system are unique and their standard monomials index the [standard basis](#prop:hecke-standard-basis) $T_w$ ([non-confluence and completion](#rem:hecke-normal-form-completion)).
