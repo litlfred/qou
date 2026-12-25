@@ -1,4 +1,4 @@
-import BraidKnotOctonion.HeckeProductSurjective
+import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.OcneanuRingTransfer
 import BraidKnotOctonion.SchenstedPartitionShape
 import HeckeTemperleyLieb.HeckeSymmetricAlgebra
@@ -8,13 +8,13 @@ import HeckeTemperleyLieb.NumSYTPos
 # QOU.SchurWeyl.HeckeCharacterRing — the irreducible Hecke characters over a commutative ring
 
 Let `R` be a commutative ring, `q · qi = 1`, and suppose that every `1 − q^m` with `m ≠ 0` is a unit
-(`GenericUnits q`). For `λ ⊢ m + 1`, the character `χ_λ = tr ∘ ρ_λ` of the seminormal block is a
-linear form on `H_{m+1}(q)`, defined over `R` (`heckeCharOf`). This file proves the following.
+(`GenericUnits q`). For `λ ⊢ m + 1`, the character `χ_λ = tr ∘ ρ_λ` of the seminormal module
+`V_λ = (SYT λ → R)` is a linear form on `H_{m+1}(q)`, defined over `R` (`heckeCharOf`). This file proves the following.
 
 * `heckeCharOf_cyclic`: every `χ_λ` is a trace.
 * `heckeCharOf_linearIndependent`: the `χ_λ` are linearly independent. The hypothesis is the block
-  separation `hsep` of `heckeProductOf_surjective`. When the block product is onto, each
-  `χ_μ` takes the value `1` on a preimage of a diagonal matrix unit of block `μ`, and every other
+  separation `hsep` of `heckeProductEndOf_bijective`. When the block product is onto, each
+  `χ_μ` takes the value `1` on a preimage of a rank-one projection of block `μ`, and every other
   `χ_λ` takes the value `0` there.
 * `markovTrace_eq_sum_heckeCharOf`: every Markov trace with parameter `z` is
   `Σ_λ w_λ(q, z) χ_λ`, with `w_λ` the Ocneanu weight.
@@ -23,7 +23,8 @@ linear form on `H_{m+1}(q)`, defined over `R` (`heckeCharOf`). This file proves 
   decomposition, with the Molien weight `w_λ(q, 0)` as coefficient, so no division).
 
 Over a field of characteristic `0` with `q ≠ 0` not a root of unity, these are the field statements
-of `HeckeSchurOrthogonality` and `HeckeCharacterTableInvertible`, at `qi = q⁻¹`.
+of `HeckeSchurOrthogonality` and `HeckeCharacterTableInvertible`, at `qi = q⁻¹`. The character
+table itself is invertible over `R` by `CharTableRing.isUnit_charTable`.
 
 LaTeX label: `prop:hecke-characters-ring`
 -/
@@ -33,25 +34,35 @@ namespace QOU.SchurWeyl
 open Finset Hecke HeckeCoset
 open QOU.Mathlib (StandardYoungTableau partitionShape partitionShapeEquiv)
 open QOU.SchurWeyl.OcneanuRingTransfer QOU.SchurWeyl.WenzlRingTransfer.SeminormalRep
+open SeminormalRep
 
 section HeckeCharacterRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The irreducible character** `χ_λ(x) = tr ρ_λ(x)` over a commutative ring. -/
+/-- **The irreducible character** `χ_λ(x) = tr(x | V_λ)` over a commutative ring. -/
 noncomputable def heckeCharOf (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (lam : Nat.Partition (m + 1)) :
     Hecke R q qi m →ₗ[R] R :=
-  Matrix.traceLinearMap _ R R ∘ₗ
-    (LinearMap.proj (R := R) (φ := fun nu : Nat.Partition (m + 1) =>
-      Matrix (StandardYoungTableau (partitionShape nu))
-        (StandardYoungTableau (partitionShape nu)) R) lam) ∘ₗ
-    (heckeProductOf q qi hqi hq2 m).toLinearMap
+  LinearMap.trace R (StandardYoungTableau (partitionShape lam) → R) ∘ₗ
+    (seminormalRepEndOf q qi hqi hq2 m (partitionShape_card_succ lam)).toLinearMap
 
 theorem heckeCharOf_apply (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (lam : Nat.Partition (m + 1))
     (x : Hecke R q qi m) :
-    heckeCharOf q qi hqi hq2 m lam x = (heckeProductOf q qi hqi hq2 m x lam).trace := rfl
+    heckeCharOf q qi hqi hq2 m lam x
+      = LinearMap.trace R _ (heckeProductEndOf q qi hqi hq2 m x lam) := rfl
+
+/-- The character of the module form is the trace of the entry table `seminormalRepOf`. -/
+theorem heckeCharOf_eq_trace (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (lam : Nat.Partition (m + 1))
+    (x : Hecke R q qi m) :
+    heckeCharOf q qi hqi hq2 m lam x
+      = (seminormalRepOf q qi hqi hq2 m (partitionShape_card_succ lam) x).trace := by
+  rw [heckeCharOf_apply, LinearMap.trace_eq_matrix_trace R (Pi.basisFun R _),
+    LinearMap.toMatrix_eq_toMatrix']
+  congr 1
+  exact LinearMap.toMatrixAlgEquiv'.apply_symm_apply _
 
 /-- Every irreducible character is a trace. -/
 theorem heckeCharOf_cyclic (q qi : R) (hqi : q * qi = 1)
@@ -59,44 +70,53 @@ theorem heckeCharOf_cyclic (q qi : R) (hqi : q * qi = 1)
     (x y : Hecke R q qi m) :
     heckeCharOf q qi hqi hq2 m lam (x * y) = heckeCharOf q qi hqi hq2 m lam (y * x) := by
   rw [heckeCharOf_apply, heckeCharOf_apply, map_mul, map_mul, Pi.mul_apply, Pi.mul_apply,
-    Matrix.trace_mul_comm]
+    Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.trace_comp_comm']
 
-/-- On a preimage of a diagonal matrix unit of block `μ`, `χ_λ` is `1` at `λ = μ` and `0`
+/-- The rank-one projection onto the coordinate `a` has trace `1`. -/
+theorem trace_single_comp_proj {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι) :
+    LinearMap.trace R (ι → R) (LinearMap.single R (fun _ => R) a ∘ₗ LinearMap.proj a) = 1 := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Subsingleton.elim _ _
+  · rw [LinearMap.trace_comp_comm', LinearMap.proj_comp_single_same, LinearMap.trace_id,
+      Module.finrank_self, Nat.cast_one]
+
+/-- On a preimage of a rank-one projection of block `μ`, `χ_λ` is `1` at `λ = μ` and `0`
 elsewhere. -/
 theorem heckeCharOf_of_single (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (m : ℕ) (mu : Nat.Partition (m + 1))
+    [DecidableEq (StandardYoungTableau (partitionShape mu))]
     (a : StandardYoungTableau (partitionShape mu)) (x : Hecke R q qi m)
-    (hx : heckeProductOf q qi hqi hq2 m x = Pi.single (M := fun nu : Nat.Partition (m + 1) =>
-      Matrix (StandardYoungTableau (partitionShape nu))
-        (StandardYoungTableau (partitionShape nu)) R) mu (Matrix.single a a 1))
+    (hx : heckeProductEndOf q qi hqi hq2 m x = Pi.single (M := fun nu : Nat.Partition (m + 1) =>
+      Module.End R (StandardYoungTableau (partitionShape nu) → R)) mu
+        (LinearMap.single R (fun _ => R) a ∘ₗ LinearMap.proj a))
     (lam : Nat.Partition (m + 1)) :
     heckeCharOf q qi hqi hq2 m lam x = if lam = mu then 1 else 0 := by
-  classical
   rw [heckeCharOf_apply, hx]
   by_cases h : lam = mu
   · subst h
-    rw [Pi.single_eq_same, Matrix.trace_single_eq_same, if_pos rfl]
-  · rw [Pi.single_eq_of_ne h, Matrix.trace_zero, if_neg h]
+    rw [Pi.single_eq_same, trace_single_comp_proj, if_pos rfl]
+  · rw [Pi.single_eq_of_ne h, map_zero, if_neg h]
 
 /-- **The irreducible characters are linearly independent**, over a commutative ring, when the
-block product is onto (the block separation hypothesis of `heckeProductOf_surjective`). -/
+block product is onto (the block separation hypothesis of `heckeProductEndOf_bijective`). -/
 theorem heckeCharOf_linearIndependent (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (m : ℕ)
     (hsep : ∀ lam lam' : Nat.Partition (m + 1), lam ≠ lam' →
       ∃ k : ℕ, IsUnit (contentPowSumR q lam k - contentPowSumR q lam' k)) :
     LinearIndependent R (heckeCharOf q qi hqi hq2 m) := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro g hg mu
+  haveI : DecidableEq (StandardYoungTableau (partitionShape mu)) :=
+    QOU.Mathlib.StandardYoungTableau.encode_injective.decidableEq
   have hne : Nonempty (StandardYoungTableau (partitionShape mu)) := by
     rw [← Fintype.card_pos_iff, ← Nat.card_eq_fintype_card,
       ← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
     exact QOU.Mathlib.numStandardYoungTableaux_pos _
   obtain ⟨a⟩ := hne
-  obtain ⟨x, hx⟩ := heckeProductOf_surjective q qi hqi hq2 m hsep
+  obtain ⟨x, hx⟩ := (heckeProductEndOf_bijective q qi hqi hq2 m hsep).2
     (Pi.single (M := fun nu : Nat.Partition (m + 1) =>
-      Matrix (StandardYoungTableau (partitionShape nu))
-        (StandardYoungTableau (partitionShape nu)) R) mu (Matrix.single a a 1))
+      Module.End R (StandardYoungTableau (partitionShape nu) → R)) mu
+        (LinearMap.single R (fun _ => R) a ∘ₗ LinearMap.proj a))
   have h0 := LinearMap.congr_fun hg x
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, LinearMap.zero_apply,
     heckeCharOf_of_single q qi hqi hq2 m mu a x hx, mul_ite, mul_one, mul_zero,
@@ -111,7 +131,7 @@ theorem wtraceWOf_eq_sum_heckeCharOf (q qi : R) (hqi : q * qi = 1)
   refine LinearMap.ext fun x => ?_
   rw [wtraceWOf_apply, LinearMap.sum_apply]
   refine (Fintype.sum_equiv (partitionShapeEquiv (m + 1)) _ _ (fun lam => ?_)).symm
-  rw [LinearMap.smul_apply, smul_eq_mul, heckeCharOf_apply, heckeProductOf_apply]
+  rw [LinearMap.smul_apply, smul_eq_mul, heckeCharOf_eq_trace]
   rfl
 
 /-- **Every Markov trace is a combination of the irreducible characters**, with the Ocneanu
