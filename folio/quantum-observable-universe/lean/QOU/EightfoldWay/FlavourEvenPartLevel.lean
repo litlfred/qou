@@ -121,4 +121,38 @@ theorem level_five_conductor :
 /-- Ising is outside (E): the integer-spin part of `C₂` has rank 2. -/
 theorem level_two_even_rank : (evenLabels 2).card = 2 := by decide
 
+/-! ## The two rank-3 levels: colour at `k = 4`, flavour at `k = 5`
+
+Both levels with a rank-3 integer-spin part are used, for different things.
+At `k = 4` the top simple `L₄` is invertible with trivial twist (`h₄ = 1`), so `L₀ ⊕ L₄` passes
+the condensation test; its local modules are the `SU(3)₁` data `𝟙, f₊, f₋` that
+`FlavourLocalModuleSU3LevelOne` uses for the non-self-dual `W` (the colour fundamental).
+At `k = 5` there is no nontrivial invertible simple, so nothing condenses, and the braid
+representation is the primitive conductor-7 one. -/
+
+/-- **Rank 3 with a condensable simple current forces `k = 4`.** -/
+theorem rank_three_condensable_iff (k : ℕ) :
+    ((evenLabels k).card = 3 ∧ IsInvertible k k ∧ TrivialTwist k k) ↔ k = 4 := by
+  constructor
+  · rintro ⟨h3, -, ht⟩
+    rcases (evenLabels_card_eq_three_iff k).mp h3 with rfl | rfl
+    · rfl
+    · exact absurd ht (by decide)
+  · rintro rfl
+    exact ⟨by decide, level_four_has_invertible, by decide⟩
+
+/-- At `k = 4` the top simple is a boson: `h₄ = 1`. -/
+theorem confWeight_level_four_top : confWeight 4 4 = 1 := by
+  rw [confWeight_top]; norm_num
+
+/-- **The rank-3 split.** A rank-3 integer-spin part is either the condensable level `k = 4`
+(colour `W`, via `SU(3)₁`) or the level `k = 5` with no nontrivial invertible simple
+(flavour, conductor 7); never both. -/
+theorem rank_three_split (k : ℕ) (h3 : (evenLabels k).card = 3) :
+    (k = 4 ∧ IsInvertible k k ∧ TrivialTwist k k) ∨
+      (k = 5 ∧ ∀ j ∈ evenLabels k, IsInvertible k j → j = 0) := by
+  rcases (evenLabels_card_eq_three_iff k).mp h3 with rfl | rfl
+  · exact Or.inl ⟨rfl, level_four_has_invertible, by decide⟩
+  · exact Or.inr ⟨rfl, ((rank_three_no_invertible_iff 5).mpr rfl).2⟩
+
 end QOU.EightfoldWay.FlavourEvenPartLevel

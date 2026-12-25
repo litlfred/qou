@@ -138,3 +138,21 @@ the level-`k` `U_q(sl₂)` / Temperley–Lieb category, with three simples.
 (E) is a named hypothesis on the braid side. It replaces "no invertible object" and primitivity
 by "integer spin + three generations + no invertible simple", and the last condition is now a
 statement about the simple current `L_k` and the parity of `k`.
+
+## 2026-12-25: the two rank-3 levels (colour k = 4, flavour k = 5)
+
+PR #16010 (merged 12-21) builds the non-self-dual `W` as a local module of `L₀ ⊕ L₄` in
+`SU(2)₄`, giving the `SU(3)₁` data. Together with the 12-19 result, the two levels whose
+integer-spin part has rank 3 are both used, and they split cleanly:
+
+- `k = 4`: `L₄` is invertible with `h₄ = 1` (`confWeight_level_four_top`), so it condenses
+  (`rank_three_condensable_iff`: rank 3 ∧ condensable simple current ⇔ `k = 4`). Its local modules
+  give `W` (the colour fundamental, per the 12-05 naming note).
+- `k = 5`: no nontrivial invertible simple, nothing condenses; the braid representation is the
+  primitive conductor-7 one (flavour).
+- `rank_three_split`: every rank-3 integer-spin part is exactly one of these.
+
+Reading. The "primitivity" hypothesis for flavour is the same as "the rank-3 level that does
+*not* condense". This does not derive which object is flavour and which is colour; it shows the
+two existing constructions use the two rank-3 levels and cannot collide. Scope (a). Lean in
+`QOU/EightfoldWay/FlavourEvenPartLevel.lean`, std axioms only.
