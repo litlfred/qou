@@ -3176,6 +3176,7 @@ import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourPlaquetteWeightBridge
 import QOU.StandardModel.ColourStrongCouplingSeries
+import QOU.StandardModel.ColourTwistContentBridge
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
