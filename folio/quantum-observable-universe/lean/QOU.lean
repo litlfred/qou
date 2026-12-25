@@ -5037,6 +5037,7 @@ import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
 import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.StandardModel.StrongCPTextureAndRadiativeShape
+import QOU.StandardModel.StrongCPFluxPremise
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.StandardModel.Su2Generators
 import QOU.StandardModel.Su3StructureConstants
