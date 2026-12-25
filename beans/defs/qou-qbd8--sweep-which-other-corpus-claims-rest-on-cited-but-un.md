@@ -86,3 +86,5 @@ Thurston ~45 sites: one wrong source (lepton-connector-monodromy: torus-bundle h
 2026-12-25 round 9: berarducci-mantova2018 wrong source at 3 surreal sites (exp/log is Gonshor; germs/evaluation is berarducci-mantova2019); tran2014 Lean pointer NguyenTranLemma21.lean says Lemmas 3.2/3.3, held v1 numbers them 2.2/2.3; garoufalidis-yoon-2024, susskind-thorlacius1993, seiberg-witten1994b OK.
 
 2026-12-25 sweep of held references complete (rounds 1–10). All fixes on branch claude/qbd8-citation-corrections-2026-12-25 head 63f7352adeb (citation commits + one wording commit dab7d2a6cc4 + KG nodes; KG check PASS). Card to Carl cmsg_01CLiYvjTLE97k3bqmy2GDQMCyhCPSGBrTnJFu4jcJgK7R (open as ready / citations only / hold). Summary /mnt/project-files/qbd8-citation-sweep-2026-12-25/card-summary.md. Open: Ram 1997 clean copy; Śniady printed numbers; source for the four-tetrahedron triangulation of M_V.
+
+2026-12-25 17:39Z: all corrections merged to main via #19383 (the branch's existing PR; head 63f7352adeb is in main, merge edae1b90b76). #19387, #19388 also merged.
