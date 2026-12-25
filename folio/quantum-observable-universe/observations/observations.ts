@@ -181,7 +181,6 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-ports-beta-leptons-intro",
         "per-nucleon-port-budget",
-        "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "hbar-derivative-reading",
         "np-split-galois-pairing",

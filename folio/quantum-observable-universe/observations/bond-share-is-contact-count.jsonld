@@ -14,8 +14,7 @@
   "kind": "conjecture",
   "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-three-strand-port-cap",
-    "papers/quantum-observable-universe/blocks/conj-bond-uses-one-fundamental-port"
+    "papers/quantum-observable-universe/blocks/conj-three-strand-port-cap"
   ],
   "tags": [
     "nuclear-binding"

@@ -18,8 +18,6 @@ constant lives only in the probe.
   contact (route 1, Hafstad-Teller contact in braid form).
 * `OctahedralCellFormula`: an octahedral cell with a repeated colour has a Turaev-Viro weight
   `oct`, and the strong volume is the capped-bond part plus `oct` per cell (route 2).
-* Route 3 (a bond draws one fundamental port) is already stated as
-  `QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort`.
 
 `junction_mul_eq_oct_mul` proves the two formulas cannot both hold unless the two extra terms
 agree on every cluster: at most one route is the right one. Generic `CommRing` (§7c).

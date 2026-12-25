@@ -82,10 +82,8 @@ theorem geomean_le_arith {a b w : K} (ha : 0 ≤ a) (hb : 0 ≤ b)
 
 /-- **Bond port count and the complete graph.** With `6` fundamental ports per nucleon and `p`
 ports per bond, the complete graph `K_A` fits iff `p·(A − 1) ≤ 6`. Strand pairs (`p = 2`) stop
-at `A = 4` (exact saturation, ⁴He); one port per bond (`p = 1`, W6) admits `K_5`, `K_6`, `K_7`. -/
+at `A = 4` (exact saturation, ⁴He). -/
 theorem strand_pair_stops_at_four : 2 * (4 - 1) = 6 ∧ ¬ 2 * (5 - 1) ≤ 6 := by decide
-
-theorem one_port_admits_seven : 1 * (7 - 1) ≤ 6 ∧ ¬ 1 * (8 - 1) ≤ 6 := by decide
 
 end PortCap
 
