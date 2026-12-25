@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Finsupp.Basic
@@ -185,11 +186,14 @@ theorem preForm_eq_sum {u v : Pre ι R H} {s : Finset ι} (h : u.supp ⊆ s) :
 
 theorem star_preForm [PartialOrder R] (hF : ∀ i, IsPositive (F i)) (u v : Pre ι R H) :
     starRingEnd R (preForm F v u) = preForm F u v := by
-  classical
-  rw [preForm, map_sum, Finset.sum_congr rfl fun i _ => star_form (hF i) _ _,
-    preForm_eq_sum (s := u.supp ∪ v.supp) Finset.subset_union_left]
-  exact Finset.sum_subset Finset.subset_union_right fun i _ hi => by
-    rw [Pre.at_eq_zero hi, form_zero_right]
+  have h1 : preForm F u v = ∑ᶠ i, form (F i) (u.at i) (v.at i) :=
+    (finsum_eq_sum_of_support_subset _ fun i hi => by
+      by_contra h; exact hi (by dsimp only; rw [Pre.at_eq_zero h, form_zero_left])).symm
+  have h2 : starRingEnd R (preForm F v u) = ∑ᶠ i, form (F i) (u.at i) (v.at i) := by
+    rw [preForm, map_sum, Finset.sum_congr rfl fun i _ => star_form (hF i) _ _]
+    exact (finsum_eq_sum_of_support_subset _ fun i hi => by
+      by_contra h; exact hi (by dsimp only; rw [Pre.at_eq_zero h, form_zero_right])).symm
+  rw [h1, h2]
 
 theorem preForm_self_nonneg [PartialOrder R] [IsOrderedAddMonoid R] (hF : ∀ i, IsPositive (F i))
     (u : Pre ι R H) : 0 ≤ preForm F u u :=
