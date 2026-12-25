@@ -1283,6 +1283,7 @@ import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
 import MathlibExt.ZBarParity
 import QCalculus.BindingQGaussianHabiro
+import QCalculus.ContiguityDescent
 import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
