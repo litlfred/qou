@@ -19,6 +19,7 @@ export default chapter({
       label: "sec:particles-defined-reading",
       blocks: [
         "particles-defined-intro",
+        "pd-vocabulary",
         "particle-knot-notation",
         "knot-notation-convention-table1-data",
         "particle-knot-catalogue",
