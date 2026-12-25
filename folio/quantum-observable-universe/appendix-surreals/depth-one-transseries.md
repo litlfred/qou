@@ -40,8 +40,6 @@ That is the bookkeeping that the alien calculus of
 [the surrounding resurgence vocabulary](#rem:ecalle-borel-resurgence-vocabulary)
 needs.
 
-**Scope**
-
 Everything here is algebra: the definition is a ring, and no sum is evaluated.
 Turning a transseries into a function of $\hbar$ is the resummation step, which
 is analytic and is not part of this definition.
