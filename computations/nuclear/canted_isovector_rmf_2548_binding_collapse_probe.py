@@ -1236,6 +1236,30 @@ def main() -> int:
         source="Bare two-mass 1,009 Q_beta^- collapses 159.55% -> <19% (>950/1009 exo) and 1,051 Q_alpha collapses 209.09% -> <16% (>1000/1051 exo) simultaneously at zero fit",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_binding_and_decay_atlas": {
+                    "count": 2548,
+                    "qbeta_pairs": 1009,
+                    "qalpha_emitters": 1051,
+                    "mirror_doublets": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "nuclear_charge_radii_and_skins": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013), PREX-2 (PRL 126, 2021) & CREX (PRL 129, 2022)",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"Wrote {out_path} in {t_ms} ms")
     print(
