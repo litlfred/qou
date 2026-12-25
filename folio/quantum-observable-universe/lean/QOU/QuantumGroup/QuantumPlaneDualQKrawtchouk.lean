@@ -30,6 +30,16 @@ This file is ring-first: `R` is any commutative ring, `q : Rˣ`, `c : R`, and no
   `U λ (N+1) = ∏_{x=0}^{N} (λ − (q^{N−2x} + c q^{2x−N}))`.
 * `eigen_lamN`: every `q^{N−2x} + c q^{2x−N}`, `x = 0, …, N`, is an eigenvalue of `T`, with the
   dual q-Krawtchouk eigenvector `w`.
+* `lamN_sub`, `isUnit_lamN_sub_iff`: `λ_x − λ_y = (q^{N−2x} − q^{N−2y})(1 − c q^{2x+2y−2N})`, so the
+  eigenvalues are distinct (unit gaps) exactly when both factors are units.
+* `christoffelDarboux`, `orthogonality`: the ring-form Christoffel–Darboux identity for every `n`,
+  and orthogonality `Σ_a U_a(λ_x) U_a(λ_y) w_a = 0` for `x ≠ y` with a unit gap, the weight
+  `w_a = ∏_{a ≤ j < N} (q − q⁻¹)[N−j] τ_j`.
+* `norm_eq`: the norm `Σ_a U_a(λ_x)² w_a = U_N(λ_x) ∏_{y ≠ x} (λ_x − λ_y)` (proved in `R[X]` by
+  cancelling the monic `X − λ_x`).
+* `eigvec_independent`: with unit gaps and unit norms the `N + 1` eigenvectors are linearly
+  independent. Not established here: a closed form of `U_N(λ_x)` (symbolically `c^x` times a
+  power of `q` times `∏_{m ≤ N} (q^m − q^{−m})` for `N ≤ 4`), and spanning over a ring.
 -/
 
 namespace QOU.QuantumGroup.QuantumPlaneDualQKrawtchouk
@@ -397,5 +407,170 @@ theorem eigen_lamN {x : ℕ} (hx : x ≤ N) :
   (eigen_iff q c N _).mpr (by
     rw [charPoly]
     exact Finset.prod_eq_zero (mem_range.mpr (by omega)) (sub_self _))
+
+/-! ## Distinct eigenvalues, orthogonality, norms, independence -/
+
+/-- **Eigenvalue gaps factor.** `λ_x − λ_y = (q^{N−2x} − q^{N−2y}) (1 − c q^{2x+2y−2N})`. -/
+theorem lamN_sub (x y : ℕ) :
+    lamN q c N x - lamN q c N y =
+      ((q : R) ^ N * qi ^ (2 * x) - (q : R) ^ N * qi ^ (2 * y)) *
+        (1 - c * (q : R) ^ (2 * x) * (q : R) ^ (2 * y) * (qi ^ N) ^ 2) := by
+  have hq : (q : R) * qi = 1 := by simp
+  have hx : (q : R) ^ (2 * x) * qi ^ (2 * x) = 1 := by rw [← mul_pow, hq, one_pow]
+  have hy : (q : R) ^ (2 * y) * qi ^ (2 * y) = 1 := by rw [← mul_pow, hq, one_pow]
+  have hN : (q : R) ^ N * qi ^ N = 1 := by rw [← mul_pow, hq, one_pow]
+  simp only [lamN]
+  linear_combination (((q:R)^(2*y))*((q:R)^N)*(qi^N)^2*c) * hx +
+    (-((q:R)^(2*x))*((q:R)^N)*(qi^N)^2*c) * hy +
+    (-((q:R)^(2*x))*(qi^N)*c + ((q:R)^(2*y))*(qi^N)*c) * hN
+
+/-- **When the eigenvalues are distinct.** The gap `λ_x − λ_y` is a unit exactly when both
+`q^{N−2x} − q^{N−2y}` and `1 − c q^{2x+2y−2N}` are units. -/
+theorem isUnit_lamN_sub_iff (x y : ℕ) :
+    IsUnit (lamN q c N x - lamN q c N y) ↔
+      IsUnit ((q : R) ^ N * qi ^ (2 * x) - (q : R) ^ N * qi ^ (2 * y)) ∧
+        IsUnit (1 - c * (q : R) ^ (2 * x) * (q : R) ^ (2 * y) * (qi ^ N) ^ 2) := by
+  rw [lamN_sub, IsUnit.mul_iff]
+
+/-- The orthogonality weight `∏_{a ≤ j < n} (q − q⁻¹)[N−j] τ_j`. -/
+def ow (n a : ℕ) : R := ∏ j ∈ Ico a n, ((q : R) - qi) * sym (q : R) qi (N - j) * tau q c N j
+
+/-- **Christoffel–Darboux, ring form.** For every `n`,
+`(λ − μ) Σ_{a ≤ n} U_a(λ) U_a(μ) w_{n,a} = U_{n+1}(λ) U_n(μ) − U_n(λ) U_{n+1}(μ)`. -/
+theorem christoffelDarboux (lam mu : R) (n : ℕ) :
+    (lam - mu) * ∑ a ∈ range (n + 1), U q c N lam a * U q c N mu a * ow q c N n a =
+      U q c N lam (n + 1) * U q c N mu n - U q c N lam n * U q c N mu (n + 1) := by
+  induction n with
+  | zero => simp [ow, U]
+  | succ n ih =>
+    rw [sum_range_succ]
+    have hw : ∀ a ∈ range (n + 1), U q c N lam a * U q c N mu a * ow q c N (n + 1) a =
+        (U q c N lam a * U q c N mu a * ow q c N n a) *
+          (((q : R) - qi) * sym (q : R) qi (N - n) * tau q c N n) := by
+      intro a ha
+      rw [mem_range] at ha
+      simp only [ow]
+      rw [Finset.prod_Ico_succ_top (by omega)]; ring
+    rw [sum_congr rfl hw, ← sum_mul]
+    rw [show ow q c N (n + 1) (n + 1) = 1 by simp [ow], mul_one]
+    show _ = ((lam - dg q c N (n + 1)) * U q c N lam (n + 1) -
+        ((q : R) - qi) * sym (q : R) qi (N - n) * tau q c N n * U q c N lam n) *
+          U q c N mu (n + 1) - U q c N lam (n + 1) * ((mu - dg q c N (n + 1)) *
+          U q c N mu (n + 1) - ((q : R) - qi) * sym (q : R) qi (N - n) * tau q c N n *
+          U q c N mu n)
+    linear_combination (((q : R) - qi) * sym (q : R) qi (N - n) * tau q c N n) * ih
+
+/-- **Orthogonality of the dual q-Krawtchouk polynomials, ring form.** For `x, y ≤ N`,
+`(λ_x − λ_y) Σ_{a ≤ N} U_a(λ_x) U_a(λ_y) w_a = 0`. -/
+theorem orthogonality_mul {x y : ℕ} (hx : x ≤ N) (hy : y ≤ N) :
+    (lamN q c N x - lamN q c N y) *
+      ∑ a ∈ range (N + 1), U q c N (lamN q c N x) a * U q c N (lamN q c N y) a * ow q c N N a
+      = 0 := by
+  rw [christoffelDarboux, charPoly, charPoly,
+    Finset.prod_eq_zero (mem_range.mpr (by omega : x < N + 1)) (sub_self _),
+    Finset.prod_eq_zero (mem_range.mpr (by omega : y < N + 1)) (sub_self _)]
+  ring
+
+/-- With a unit gap, distinct dual q-Krawtchouk eigenvectors are orthogonal. -/
+theorem orthogonality {x y : ℕ} (hx : x ≤ N) (hy : y ≤ N)
+    (h : IsUnit (lamN q c N x - lamN q c N y)) :
+    ∑ a ∈ range (N + 1), U q c N (lamN q c N x) a * U q c N (lamN q c N y) a * ow q c N N a
+      = 0 :=
+  (h.mul_right_eq_zero).mp (orthogonality_mul q c N hx hy)
+
+
+section Map
+
+variable {S : Type*} [CommRing S] (f : R →+* S)
+
+theorem sym_map (a b : R) (m : ℕ) : f (sym a b m) = sym (f a) (f b) m := by
+  induction m with
+  | zero => simp [sym]
+  | succ m ih => simp [sym, ih]
+
+theorem U_map (lam : R) (a : ℕ) :
+    f (U q c N lam a) = U (Units.map (f : R →* S) q) (f c) N (f lam) a := by
+  induction a using Nat.strong_induction_on with
+  | _ a ih =>
+    match a, ih with
+    | 0, _ => simp [U]
+    | 1, _ => simp [U, dg]
+    | a + 2, ih =>
+      simp only [U, map_sub, map_mul, ih a (by omega), ih (a + 1) (by omega), dg, tau, map_add,
+        map_one, map_pow, map_neg, sym_map, Units.coe_map, MonoidHom.coe_coe]
+      rfl
+
+end Map
+
+/-- **The norm.** `Σ_{a ≤ N} U_a(λ_x)² w_a = U_N(λ_x) ∏_{y ≠ x} (λ_x − λ_y)`. -/
+theorem norm_eq {x : ℕ} (hx : x ≤ N) :
+    ∑ a ∈ range (N + 1), U q c N (lamN q c N x) a * U q c N (lamN q c N x) a * ow q c N N a =
+      U q c N (lamN q c N x) N * ∏ y ∈ (range (N + 1)).erase x, (lamN q c N x - lamN q c N y) := by
+  open Polynomial in
+  -- Work in `R[X]` with `μ = X`.
+  set qP : (R[X])ˣ := Units.map (C : R →+* R[X]) q
+  set cP : R[X] := C c
+  have hCD := christoffelDarboux qP cP N (C (lamN q c N x)) X N
+  have hlam : ∀ y, lamN qP cP N y = C (lamN q c N y) := by
+    intro y; simp [lamN, qP, cP]
+  have hUC : ∀ lam a, U qP cP N (C lam) a = C (U q c N lam a) := by
+    intro lam a; rw [U_map q c N C]
+  rw [charPoly, charPoly, hUC _ N] at hCD
+  simp only [hlam] at hCD
+  rw [Finset.prod_eq_zero (mem_range.mpr (by omega : x < N + 1)) (sub_self _), zero_mul,
+    zero_sub, ← Finset.mul_prod_erase _ _ (mem_range.mpr (by omega : x < N + 1))] at hCD
+  have hmon : (X - C (lamN q c N x)).Monic := monic_X_sub_C _
+  have hz : (X - C (lamN q c N x)) *
+      (∑ a ∈ range (N + 1), U qP cP N (C (lamN q c N x)) a * U qP cP N X a * ow qP cP N N a -
+        C (U q c N (lamN q c N x) N) * ∏ y ∈ (range (N + 1)).erase x, (X - C (lamN q c N y))) = 0 := by
+    linear_combination -hCD
+  have h0 := (hmon.mul_right_eq_zero_iff).mp hz
+  set f := Polynomial.evalRingHom (lamN q c N x)
+  have hq' : Units.map (f : R[X] →* R) qP = q := by ext; simp [qP, f]
+  have hE : ∀ (p : R[X]) a, f (U qP cP N p a) = U q c N (f p) a := by
+    intro p a; rw [U_map qP cP N f, hq']; simp [cP, f]
+  have hW : ∀ a, f (ow qP cP N N a) = ow q c N N a := by
+    intro a
+    simp only [ow, map_prod, map_mul, map_sub, tau, map_neg, map_pow, sym_map]
+    simp [qP, cP, f]
+  have := congrArg f h0
+  simp only [map_sub, map_sum, map_mul, map_prod, hE, hW, map_zero] at this
+  simpa [f, sub_eq_zero] using this
+
+/-- The left weights `∏_{a ≤ j < N} (q − q⁻¹)[N−j]` (left eigenvectors are `Qe_a U_a`). -/
+def Qe (a : ℕ) : R := ∏ j ∈ Ico a N, ((q : R) - qi) * sym (q : R) qi (N - j)
+
+theorem Qe_mul_P (a : ℕ) : Qe q N a * P q c N a = ow q c N N a := by
+  simp only [Qe, P, ow, ← prod_mul_distrib]
+
+/-- **Linear independence of the eigenvectors.** If the gaps `λ_x − λ_y` (`x ≠ y`) and the norms
+are units, a vanishing combination `Σ_x k_x w(λ_x)` of the dual q-Krawtchouk eigenvectors has
+all coefficients zero. -/
+theorem eigvec_independent (k : ℕ → R)
+    (h : ∀ a ≤ N, ∑ x ∈ range (N + 1), k x * w q c N (lamN q c N x) a = 0)
+    (hgap : ∀ x ≤ N, ∀ y ≤ N, x ≠ y → IsUnit (lamN q c N x - lamN q c N y))
+    {y : ℕ} (hy : y ≤ N)
+    (hnorm : IsUnit (U q c N (lamN q c N y) N *
+      ∏ z ∈ (range (N + 1)).erase y, (lamN q c N y - lamN q c N z))) :
+    k y = 0 := by
+  have hsum : ∑ a ∈ range (N + 1), Qe q N a * U q c N (lamN q c N y) a *
+      (∑ x ∈ range (N + 1), k x * w q c N (lamN q c N x) a) = 0 :=
+    Finset.sum_eq_zero (fun a ha => by rw [h a (by rw [mem_range] at ha; omega), mul_zero])
+  simp only [mul_sum] at hsum
+  rw [Finset.sum_comm] at hsum
+  have hterm : ∀ x ∈ range (N + 1), ∑ a ∈ range (N + 1),
+      Qe q N a * U q c N (lamN q c N y) a * (k x * w q c N (lamN q c N x) a) =
+      k x * ∑ a ∈ range (N + 1),
+        U q c N (lamN q c N y) a * U q c N (lamN q c N x) a * ow q c N N a := by
+    intro x _
+    rw [mul_sum]
+    refine sum_congr rfl (fun a _ => ?_)
+    rw [← Qe_mul_P, w]; ring
+  rw [sum_congr rfl hterm, Finset.sum_eq_single y
+    (fun x hx hxy => by
+      rw [mem_range] at hx
+      rw [orthogonality q c N hy (by omega) (hgap y hy x (by omega) (Ne.symm hxy)), mul_zero])
+    (fun h => absurd (mem_range.mpr (by omega)) h), norm_eq q c N hy] at hsum
+  exact (hnorm.mul_left_eq_zero).mp hsum
 
 end QOU.QuantumGroup.QuantumPlaneDualQKrawtchouk
