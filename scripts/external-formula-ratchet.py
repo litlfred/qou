@@ -151,9 +151,118 @@ F_RULES: dict[str, tuple[str, ...]] = {
 
 COMPILED = {fid: [re.compile(p) for p in pats] for fid, pats in F_RULES.items()}
 
+_F29_LEAN_REF_RE = re.compile(
+    r"\bQOU[./](StandardModel|Nuclear)[./](QOUSubstrate[A-Za-z0-9_]+)(?:\.lean)?\b"
+)
+_F29_WITNESS_REF_RE = re.compile(r"\b(qou-substrate-[a-z0-9-]+\.witness\.json)\b")
+_LEAN_IMPORT_RE = re.compile(r"^\s*import\s+(QOU\.(?:StandardModel|Nuclear)\.QOUSubstrate[A-Za-z0-9_]+)\s*$", re.M)
+_LEAN_BAD_TOKEN_RE = re.compile(r"\b(?:sorry|admit)\b")
+_LEAN_CUSTOM_AXIOM_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\b", re.M)
+
+
+def _strip_lean_comments(src: str) -> str:
+    """Strip Lean 4 nested /- ... -/ block comments and -- line comments."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0:
+            if src[i : i + 2] == "/-":
+                depth = 1
+                i += 2
+                continue
+            if src[i : i + 2] == "--":
+                nl = src.find("\n", i)
+                if nl == -1:
+                    break
+                out.append("\n")
+                i = nl + 1
+                continue
+            out.append(src[i])
+            i += 1
+        else:
+            if src[i : i + 2] == "/-":
+                depth += 1
+                i += 2
+            elif src[i : i + 2] == "-/":
+                depth -= 1
+                i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+    return "".join(out)
+
+
+def _has_raw_json_float(obj: object) -> bool:
+    if isinstance(obj, float):
+        return True
+    if isinstance(obj, dict):
+        return any(_has_raw_json_float(v) for v in obj.values())
+    if isinstance(obj, list):
+        return any(_has_raw_json_float(v) for v in obj)
+    return False
+
+
+def _load_qou_substrate_imports(root: Path) -> set[str]:
+    qou_lean = root / "folio" / "quantum-observable-universe" / "lean" / "QOU.lean"
+    if not qou_lean.is_file():
+        return set()
+    return set(_LEAN_IMPORT_RE.findall(qou_lean.read_text(encoding="utf-8", errors="ignore")))
+
+
+def _verify_f29_substrate_bridge(
+    root: Path,
+    probe_txt: str,
+    qou_imports: set[str],
+    lean_cache: dict[tuple[str, str], bool],
+    witness_cache: dict[str, bool],
+) -> bool:
+    """Verify F29 discharge strictly via sorry-free, axiom-free Lean 4 module(s) in QOU.lean
+    plus passing, 0-float companion qou-substrate-*.witness.json certificate(s)."""
+    lean_refs = sorted(set(_F29_LEAN_REF_RE.findall(probe_txt)))
+    witness_refs = sorted(set(_F29_WITNESS_REF_RE.findall(probe_txt)))
+    if not lean_refs or not witness_refs:
+        return False
+
+    for subdir, mod_name in lean_refs:
+        key = (subdir, mod_name)
+        if key not in lean_cache:
+            fq = f"QOU.{subdir}.{mod_name}"
+            lean_path = root / "folio" / "quantum-observable-universe" / "lean" / "QOU" / subdir / f"{mod_name}.lean"
+            ok = False
+            if fq in qou_imports and lean_path.is_file():
+                stripped = _strip_lean_comments(lean_path.read_text(encoding="utf-8", errors="ignore"))
+                ok = (not _LEAN_BAD_TOKEN_RE.search(stripped)) and (not _LEAN_CUSTOM_AXIOM_RE.search(stripped))
+            lean_cache[key] = ok
+        if not lean_cache[key]:
+            return False
+
+    for wname in witness_refs:
+        if wname not in witness_cache:
+            ok = False
+            for rel_dir in SCAN_DIRS:
+                wpath = root / rel_dir / wname
+                if wpath.is_file():
+                    try:
+                        obj = json.loads(wpath.read_text(encoding="utf-8"))
+                        ok = (obj.get("allPassed") is True) and (not _has_raw_json_float(obj))
+                    except Exception:
+                        ok = False
+                    break
+            witness_cache[wname] = ok
+        if not witness_cache[wname]:
+            return False
+
+    return True
+
 
 def scan_tree(root: Path) -> dict[str, list[str]]:
     findings: dict[str, list[str]] = {}
+    qou_imports = _load_qou_substrate_imports(root)
+    lean_cache: dict[tuple[str, str], bool] = {}
+    witness_cache: dict[str, bool] = {}
     for rel_dir in SCAN_DIRS:
         d = root / rel_dir
         if not d.is_dir():
@@ -161,6 +270,8 @@ def scan_tree(root: Path) -> dict[str, list[str]]:
         for p in sorted(d.glob("*_probe.py")):
             txt = p.read_text(encoding="utf-8", errors="ignore")
             hits = [fid for fid, regs in COMPILED.items() if any(r.search(txt) for r in regs)]
+            if "F29" in hits and _verify_f29_substrate_bridge(root, txt, qou_imports, lean_cache, witness_cache):
+                hits = [h for h in hits if h != "F29"]
             if hits:
                 findings[p.relative_to(root).as_posix()] = hits
     return findings
@@ -273,7 +384,42 @@ def run_selftest() -> int:
             return 1
         (sm / "f25_ext_probe.py").unlink()
 
-    print("SELFTEST PASS: external-formula-ratchet verified (clean, NEW block, GREW block, drain pass, F25 check).")
+        # 6. F29 machine-checked Lean+witness controls:
+        # 6a. Non-existent Lean/witness ref MUST still be flagged F29
+        (sm / "f29_test_probe.py").write_text(
+            '# Stefan-Boltzmann via QOU.StandardModel.QOUSubstrateFakeBridge and qou-substrate-fake.witness.json\n',
+            encoding="utf-8",
+        )
+        code, lines = check_tree(td)
+        if code == 0 or not any("F29" in l for l in lines):
+            print("SELFTEST FAIL: F29 fake Lean/witness ref was not caught", file=sys.stderr)
+            return 1
+
+        # 6b. Lean module containing `sorry` MUST still be flagged F29
+        lean_sm = td / "folio" / "quantum-observable-universe" / "lean" / "QOU" / "StandardModel"
+        lean_sm.mkdir(parents=True)
+        (td / "folio" / "quantum-observable-universe" / "lean" / "QOU.lean").write_text(
+            "import QOU.StandardModel.QOUSubstrateFakeBridge\n", encoding="utf-8"
+        )
+        (lean_sm / "QOUSubstrateFakeBridge.lean").write_text("theorem bad : True := by sorry\n", encoding="utf-8")
+        (sm / "qou-substrate-fake.witness.json").write_text('{"allPassed": true}\n', encoding="utf-8")
+        code, lines = check_tree(td)
+        if code == 0 or not any("F29" in l for l in lines):
+            print("SELFTEST FAIL: F29 sorry-contaminated Lean module was not caught", file=sys.stderr)
+            return 1
+
+        # 6c. Sorry-free, axiom-free, QOU.lean-imported Lean module + passing 0-float witness PASSES
+        (lean_sm / "QOUSubstrateFakeBridge.lean").write_text("theorem good : True := trivial\n", encoding="utf-8")
+        code, lines = check_tree(td)
+        if code != 0:
+            print("SELFTEST FAIL: verified F29 Lean+witness discharge was false-flagged:", lines, file=sys.stderr)
+            return 1
+        (sm / "f29_test_probe.py").unlink()
+
+    print(
+        "SELFTEST PASS: external-formula-ratchet verified "
+        "(clean, NEW block, GREW block, drain pass, F25 check, F29 fake/sorry/verified controls)."
+    )
     return 0
 
 

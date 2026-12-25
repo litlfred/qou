@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:49:32.153365+00:00",
-  "commitSha": "4f1e1826adaf5b21b8e192e952212e700a257353",
+  "computedAt": "2026-12-25T09:28:25.727875+00:00",
+  "commitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
@@ -43,14 +43,22 @@
       "passed": true,
       "tolerance": "1e-80",
       "source": "python-flint 115-dps rigorous arb ball radius across all 8 physical regimes and scale spans"
+    },
+    {
+      "name": "f29_wave10_substrate_multiscale_bridge_cross_certified",
+      "computed": "2.81061978969e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of l_Pl, d_H, decades(d_H/r_v_ew), decades(d_H/l_Pl) against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness"
     }
   ],
   "allPassed": true,
   "durationMs": 57,
   "computation": "forty-four-decade-scale-spanning-closure-capstone",
   "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
-  "scriptHash": "236199d06d4c",
-  "scriptCommitSha": "4f1e1826adaf5b21b8e192e952212e700a257353",
+  "scriptHash": "ada37015c7b4",
+  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -85,13 +93,18 @@
   "data": {
     "fitted_parameters": 0,
     "selected": "none",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+    "f29_wave10_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+      "max_rel_diff_vs_wave10_substrate": "2.81061978969e-85"
+    },
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
     "regimes_covered": 8,
     "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 322,
+    "upstream_certified_assertions_total": 323,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -132,7 +145,8 @@
         "debye_blackbody_rel_res": "2.309846007e-85",
         "eddington_chandrasekhar_960_rel_res": "3.978032935e-85",
         "cosmology_entropy_495_43_rel_res": "3.325328323e-85",
-        "direct_urca_9xp_res": "1.000000000e-85"
+        "direct_urca_9xp_res": "1.000000000e-85",
+        "f29_wave10_substrate_max_rel_diff": "2.81061978969e-85"
       },
       "regime_checks": {
         "R1_planck_inflation_instability_lock": true,
@@ -264,8 +278,8 @@
         "path": "computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },

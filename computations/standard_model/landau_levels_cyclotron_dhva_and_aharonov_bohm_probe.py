@@ -131,7 +131,7 @@ def main() -> None:
     parser.add_argument("--no-write-witness", action="store_true", help="Dry-run assertions without writing witness")
     args = parser.parse_args()
 
-    # Load upstream certified 85-dps QOU witnesses (#19064, #19077, #18978)
+    # Load upstream certified 85-dps QOU witnesses (#19064, #19077, #18978, F29 Wave-6 substrate bridge)
     w_qh = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json")
         .read_text(encoding="utf-8")
@@ -144,6 +144,11 @@ def main() -> None:
         (REPO_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json")
+        .read_text(encoding="utf-8")
+    )["data"]
+    sub_exp = w_sub["qou_substrate_condensed_matter_export_85dps"]
 
     pi = arb.pi()
 
@@ -152,10 +157,12 @@ def main() -> None:
     hbar_SI = h_SI / (arb(2) * pi)
     e_SI = arb("1.602176634e-19")
 
-    # Upstream certified QOU quantities (#19064, #19077, #18978)
+    # Upstream certified QOU quantities (#19064, #19077, #18978 + F29 Wave-6 substrate bridge)
     R_K_19064 = arb(w_qh["pillar1_si2019_metrology_triangle_85dps"]["R_K_ohm"])
     Phi_0_19064 = arb(w_qh["pillar1_si2019_metrology_triangle_85dps"]["Phi_0_Wb"])
     Phi_N_19064 = arb(w_qh["pillar1_si2019_metrology_triangle_85dps"]["Phi_N_normal_h_over_e_Wb"])
+    Phi_N_from_substrate = arb(sub_exp["Phi_0_AB_Wb"])
+    ell_B_1T_from_substrate = arb(sub_exp["ell_B_1T_nm"])
     mu_B_19064 = arb(w_qh["pillar2_formC_vacuum_impedance_and_magnetons_85dps"]["mu_B_J_per_T"])
 
     m_e_kg = arb(w_met["formC_em_vacuum_and_metrology_ladder_85dps"]["m_e_from_Rinf_formC_kg"])
@@ -437,6 +444,17 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge",
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "N28 4D Yang-Mills uniform-B U(1) gauge holonomy",
+                "ChargeFromStrandLabels (elementary charge e quantization)",
+                "Cal_e / Cal_q / Form-C alpha_EM + Wave-5 a_e",
+            ],
+            "Phi_N_rel_diff_vs_substrate": fmt_arb(abs(Phi_N_exact / Phi_N_from_substrate - arb(1)), 20),
+            "ell_B_1T_rel_diff_vs_substrate": fmt_arb(abs(ell_B_1T_nm / ell_B_1T_from_substrate - arb(1)), 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
         "upstream_qou_inputs_85dps": {

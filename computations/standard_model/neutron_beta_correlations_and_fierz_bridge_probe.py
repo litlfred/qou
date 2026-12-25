@@ -340,8 +340,14 @@ def main() -> None:
             atlas["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"]
         )
 
-        # #18924 Cloudy Bag g_A and two-body pion-cloud magnetic moments
-        g_A_cb = mp.mpf(gA_w["headline_before_after_summary"]["protected_g_A_borromean_m3"])
+        # #18924 Cloudy Bag g_A (full 85-dps) and two-body pion-cloud magnetic moments
+        g_A_cb = mp.mpf(
+            gA_w["zero_fit_cavity_and_pion_cloud_arms"]["R_Bor"]["mass_partitions"]["mq_Mp_over_3"][
+                "fpi_arms"
+            ]["fpi_GT_cav"]["arm_A_two_body_pion_inflight_surface_cbm"]["g_parity_protected_beta"][
+                "g_A_bare_85dps"
+            ]
+        )
         mu_p_cb = mp.mpf(
             gA_w["headline_before_after_summary"]["after_2body_Z2_borromean_GT_mu_p"]
         )
@@ -368,7 +374,7 @@ def main() -> None:
 
         # #18950/#18992 Custodial right-handed scale M_R and QOU 2-loop M_W
         M_R_GeV = mp.mpf(mr_w["seesaw_and_leptogenesis_at_MR1110_85dps"]["MR_1110_GeV"])
-        M_W_GeV = mp.mpf(mw_w["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])
+        M_W_GeV = mp.mpf(mw_w["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
 
         # External comparison constants (PDG 2024, PERKEO III/II, UCNA, aSPECT, aCORN, emiT II)
         g_A_pdg = mp.mpf("1.2754")
@@ -712,6 +718,32 @@ def main() -> None:
             "0",
             "flag",
             f"Custodial #18950/#18992 M_R = 4.63e10 GeV suppresses (M_W/M_R)^4 = {delta_LR_sq.str(6, radius=False)} < 1e-34",
+        )
+        f29w16_p2 = load_json(
+            "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json"
+        )["data"]["pillar2_neutron_beta_correlations_85dps"]
+        f29w16_max_abs = max(
+            abs(flint.arb(qou_arm["a0_85dps"]) - flint.arb(f29w16_p2["a0_QOU"])),
+            abs(flint.arb(qou_arm["A0_85dps"]) - flint.arb(f29w16_p2["A0_QOU"])),
+            abs(flint.arb(qou_arm["B0_85dps"]) - flint.arb(f29w16_p2["B0_QOU"])),
+        )
+        wb.add_assertion(
+            "f29_wave16_discrete_substrate_neutron_beta_jtw_cross_cert",
+            f29w16_max_abs.str(12, radius=False),
+            "0",
+            "1e-80",
+            "dimensionless",
+            "Cross-certified QOU Cloudy Bag (a0, A0, B0) against QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge witness",
+        )
+        wb.add_data(
+            "f29_wave16_discrete_substrate_provenance",
+            {
+                "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+                "cross_cert_max_abs_diff": f29w16_max_abs.str(12, radius=False),
+                "tolerance": "1e-80",
+                "status": "certified_exact_neutron_beta_mostovoi_substrate_continuum_law",
+            },
         )
 
         wb.add_data(

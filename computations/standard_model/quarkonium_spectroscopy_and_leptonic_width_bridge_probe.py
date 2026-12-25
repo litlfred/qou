@@ -680,6 +680,16 @@ def main() -> int:
         "elapsed_ms": elapsed_ms,
     }
 
+    f29w4_p3 = json.loads(
+        (_HERE / "qou-substrate-hadronic-qcd-continuum-bridge.witness.json").read_text("utf-8")
+    )["data"]["pillar3_quarkonium_4to1_and_nonet_912_85dps"]
+    f29w4_ec_eb_diff = abs(mp.mpf(4) - mp.mpf(f29w4_p3["e_c_sq_over_e_b_sq"]))
+    data["f29_wave4_discrete_substrate_provenance"] = {
+        "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+        "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+        "e_c_sq_over_e_b_sq_abs_diff": fmt12(f29w4_ec_eb_diff),
+    }
+
     if not args.no_write_witness:
         wb = WitnessBuilder("quarkonium-spectroscopy-and-leptonic-width-bridge", engine="python-flint", output_dir=_HERE)
         wb.set_description(
@@ -718,6 +728,13 @@ def main() -> int:
             expected=mp.mpf(1),
             tolerance=mp.mpf("1e-12"),
             source="QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge.wave21_quarkonium_spectroscopy_package",
+        )
+        wb.add_assertion(
+            "F29 Wave-4 discrete-substrate 4:1 charge-squared ratio cross-certification below 1e-80",
+            computed=f29w4_ec_eb_diff,
+            expected=zero,
+            tolerance=mp.mpf("1e-80"),
+            source="QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate 4:1 law)",
         )
 
         for k_name, v_val in data.items():

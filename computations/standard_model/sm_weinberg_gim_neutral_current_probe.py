@@ -761,6 +761,36 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "sin2_thetaW_MSbar_MZ": {
+                        "value": "0.23122",
+                        "uncertainty": "0.00004",
+                        "citation": "PDG 2024 / LEP/SLD",
+                    },
+                    "sin2_theta_eff_lept": {
+                        "value": "0.23153",
+                        "uncertainty": "0.00016",
+                        "citation": "LEP/SLD & PDG 2024",
+                    },
+                    "M_Z_GeV": {
+                        "value": "91.1880",
+                        "uncertainty": "0.0020",
+                        "unit": "GeV",
+                        "citation": "PDG 2024 / LEP-1",
+                    },
+                    "N_nu_invisible_Z": {
+                        "value": "2.9840",
+                        "uncertainty": "0.0082",
+                        "citation": "LEP-1 & PDG 2024",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")
     return 0

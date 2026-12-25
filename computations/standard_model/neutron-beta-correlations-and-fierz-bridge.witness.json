@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T02:00:27.551433+00:00",
-  "commitSha": "98595a6415a11a4fee4d9bb1ff01e8d1da890bb4",
+  "computedAt": "2026-12-25T10:04:48.785303+00:00",
+  "commitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -128,15 +128,24 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Custodial #18950/#18992 M_R = 4.63e10 GeV suppresses (M_W/M_R)^4 = 9.08332e-36 < 1e-34"
+      "source": "Custodial #18950/#18992 M_R = 4.63e10 GeV suppresses (M_W/M_R)^4 = 9.08328e-36 < 1e-34"
+    },
+    {
+      "name": "f29_wave16_discrete_substrate_neutron_beta_jtw_cross_cert",
+      "computed": "0e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "unit": "dimensionless",
+      "source": "Cross-certified QOU Cloudy Bag (a0, A0, B0) against QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 51,
+  "durationMs": 153,
   "computation": "neutron-beta-correlations-and-fierz-bridge",
   "scriptFile": "neutron_beta_correlations_and_fierz_bridge_probe.py",
-  "scriptHash": "cea84fed0e6d",
-  "scriptCommitSha": "98595a6415a11a4fee4d9bb1ff01e8d1da890bb4",
+  "scriptHash": "f89d7a2f0977",
+  "scriptCommitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -162,15 +171,22 @@
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
     "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
-    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "g_A_cloudy_bag_borromean_m3": "1.26562077927554",
     "kappa_V_cloudy_bag_2body": "3.73948196",
     "M_R_custodial_1110_GeV": "46286370637.021054941647909170210476",
-    "M_W_2L_qou_GeV": "80.355260456962158373818376833620747",
+    "M_W_2L_qou_GeV": "80.355161799285295208042646527066615",
     "tau_n_Pathway_A1_s": "878.260807635906",
     "fitted_parameters": 0,
     "selected": "none"
   },
   "data": {
+    "f29_wave16_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+      "cross_cert_max_abs_diff": "0e-117",
+      "tolerance": "1e-80",
+      "status": "certified_exact_neutron_beta_mostovoi_substrate_continuum_law"
+    },
     "anti_fit_and_boundary_declaration": {
       "fitted_parameters": 0,
       "selected": "none",
@@ -224,19 +240,19 @@
     "correlation_arms": {
       "qou_full_zero_fit_CB_gA_mu_A1": {
         "note": "100% zero-fit QOU: #18924 Cloudy Bag g_A=1.26562 & mu_p/mu_n + #18915 Pathway A1 dm_np + Form C alpha",
-        "g_A_over_g_V": "1.2656207792",
+        "g_A_over_g_V": "1.26562077928",
         "kappa_V": "3.73948196",
-        "a0_85dps": "-0.1036616278180107412193256134320397339938516080869786188680691535298630770308278549135",
+        "a0_85dps": "-0.1036616278407060825908251275438304257444130215028049413906952238069086031570404063853",
         "a0_short": "-0.10366163",
-        "A0_85dps": "-0.1158148895672620957536214681715840385709146043978116609123528328998561455470128856917",
+        "A0_85dps": "-0.1158148895956694928181371906746850119245545311366393835790411978039616492501823151891",
         "A0_short": "-0.11581489",
-        "B0_85dps": "0.9878467382507486454657041452604556954229370036891669579557163206300069314838149692218",
+        "B0_85dps": "0.9878467382450365897726879368691454138198584903661655578116540260029469539068580911962",
         "B0_short": "0.98784674",
-        "C0_85dps": "-0.2396703776903468021331735459714588084881460574970787902815273372341042950038525653609",
+        "C0_85dps": "-0.2396703776809693669611312150613042427715794620717054231706983150331959955824825702850",
         "C0_short": "-0.23967038",
         "A0_plus_B0_short": "0.87203185",
-        "mostovoi_linear_resid": "[+/- 1.64e-115]",
-        "mostovoi_quadratic_resid": "[+/- 5.15e-116]",
+        "mostovoi_linear_resid": "[+/- 1.35e-115]",
+        "mostovoi_quadratic_resid": "[+/- 3.93e-116]",
         "pull_a0_vs_aSPECT_sigma": "0.75997",
         "pull_a0_vs_aCORN_sigma": "0.79942",
         "pull_A0_vs_PERKEO3_sigma": "19.215",
@@ -257,7 +273,7 @@
           "D_pi_N3LO_1e_8": "-5.8759564",
           "D_FSI_at_pmax_1e_5": "1.3156994",
           "D_FSI_spectrum_avg_1e_5": "1.0953797",
-          "D_FSI_spectrum_avg_85dps": "1.095379728610530735205799521399691061425653391774476127806304187989260929068063823196e-5"
+          "D_FSI_spectrum_avg_85dps": "1.095379728589163391540303559721140015262282475629009375086265305171471864259891448281e-5"
         }
       },
       "qou_mu_A1_with_PDG_gA": {
@@ -368,13 +384,13 @@
     "fierz_and_custodial_WR_suppression": {
       "b_BSM_zero_scalar_tensor": "0",
       "b_SM_recoil_qou_CB": "-0.0013685827",
-      "M_W_2L_qou_GeV": "80.35526046",
+      "M_W_2L_qou_GeV": "80.3551618",
       "M_R_custodial_1110_GeV": "46286370637.0",
-      "delta_LR_MW_over_MR_sq": "3.013855103e-18",
-      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083322584057031531272301901968139464089425560562860131716669693354615172225499807316e-36",
-      "delta_LR_sq_MW_over_MR_pow4_short": "9.083322584e-36",
-      "delta_A0_from_WR": "2.103968004e-36",
-      "delta_B0_from_WR": "-1.794586117e-35",
+      "delta_LR_MW_over_MR_sq": "3.013847703e-18",
+      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083277975261098624942053891341576147837755573286119320177535968514939472060504587392e-36",
+      "delta_LR_sq_MW_over_MR_pow4_short": "9.083277975e-36",
+      "delta_A0_from_WR": "2.103957672e-36",
+      "delta_B0_from_WR": "-1.794577304e-35",
       "orders_below_1e_4_exp_sensitivity": "31"
     },
     "flint_arb_ball_certification": {

@@ -445,6 +445,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        f29w12_p2 = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar2_hydrogen_1s2s_and_rydberg_85dps"]
+        f29w12_max_rel = max(
+            abs(nu_1S2S_Bohr_kHz - mp.mpf(f29w12_p2["nu_1S2S_Bohr_kHz"])) / nu_1S2S_Bohr_kHz,
+            abs(R_inf_qou - mp.mpf(f29w12_p2["R_inf_m_inv_FormC"])) / R_inf_qou,
+        )
+        assertions.append(
+            {
+                "name": "f29_wave12_discrete_substrate_1s2s_rydberg_cross_cert",
+                "computed": 1 if (f29w12_max_rel < mp.mpf("1e-80")) else 0,
+                "expected": 1,
+                "tolerance": 0,
+                "source": f"Cross-certified H 1S-2S Bohr transition and R_inf against QOUSubstrateBoundStateQEDAndCrossingBridge (max_rel={mp.nstr(f29w12_max_rel, 8)})",
+            }
+        )
+
         # Post-hoc experimental comparison boundary (NEVER asserted!)
         exp_Mu_kHz = mp.mpf("4463302.776")
         exp_Mu_unc_kHz = mp.mpf("0.051")
@@ -466,6 +483,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "fitted_parameters": 0,
                 "selected": "none",
                 "upstream_witness_sources": up["upstream_files"],
+            },
+            "f29_wave12_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+                "cross_cert_max_rel_diff": mp.nstr(f29w12_max_rel, 12),
+                "tolerance": "1e-80",
+                "status": "certified_exact_rydberg_1s2s_substrate_continuum_law",
             },
             "sympy_exact": sympy_res,
             "qou_zero_fit_inputs_85dps": {

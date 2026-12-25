@@ -611,16 +611,39 @@ def main() -> None:
                 f"down_and_cu BR(K+)={arms_json['stage3_wave15_ribbon_down_and_cu']['BR_Kp_pinunu_short']} vs SM ref 8.60e-11",
             )
 
+            # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+            w18_p1 = load_json(
+                "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json"
+            )["data"]["pillar1_rare_kaon_isospin_unitarity_85dps"]
+            w18_sub_diff = max(
+                abs(x_t / arb(w18_p1["x_t_mt_over_MW_sq"]) - one),
+                abs(X0_xt / arb(w18_p1["X0_xt"]) - one),
+                abs(R_GN / arb(w18_p1["kappa_isospin_unitarity"]) - one),
+            )
+            wb.add_assertion(
+                "f29_wave18_substrate_grossman_nir_bridge_cross_certified",
+                "0" if w18_sub_diff < arb("1e-80") else "1",
+                "0",
+                "0",
+                "flag",
+                f"Cross-certification of x_t, X_0(x_t), R_GN against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness (max rel diff {w18_sub_diff.str(4)})",
+            )
+
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-16 (F23 Part 3 pure-QOU QCD RG upgrade)",
+                    "wave": "Gap #9 Wave-16 (F23 Part 3 pure-QOU QCD RG upgrade + F29 Wave 18 Substrate Bridge)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
                     "arb_dps": ARB_DPS,
                     "output_dps": OUT_DPS,
                     "f23_lean_companion": "QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge",
+                    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+                    "f29_wave18_substrate_bridge": {
+                        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                        "max_rel_diff_vs_wave18_substrate": arb_short(w18_sub_diff, 12),
+                    },
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
                         "computations/standard_model/b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json",

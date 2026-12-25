@@ -561,11 +561,25 @@ def main() -> None:
             "rel_diff_vs_lhchwg_percent": _arb_str(rel_diff_pct, 12),
         }
 
+    sub_w = json.loads((HERE / "qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json").read_text())["data"]
+    sub_exp = sub_w["qou_substrate_qcd_higgs_apv_export_85dps"]
+
     data: dict[str, Any] = {
         "q0Anchor": "proton",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge",
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "SU(3)_c x SU(2)_L x U(1)_Y QOU gauge substrate (N_c = 3, Q_t = +2/3)",
+                "Custodial 1-loop Higgs m_H & torus-link Plancherel M_W",
+            ],
+            "A_half_tau_t_rel_diff_vs_substrate": _arb_str(abs(A_half_t / flint.arb(sub_exp["A_half_tau_t"]) - flint.arb(1)), 20),
+            "A_1_tau_W_rel_diff_vs_substrate": _arb_str(abs(A_one_W / flint.arb(sub_exp["A_1_tau_W"]) - flint.arb(1)), 20),
+            "yt_sign_flip_boost_rel_diff_vs_substrate": _arb_str(abs(flip_boost / flint.arb(sub_exp["yt_sign_flip_boost_finite"]) - flint.arb(1)), 20),
+        },
         "precision": {
             "work_dps": WORK_DPS,
             "output_dps": OUT_DPS,
