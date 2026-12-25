@@ -172,7 +172,9 @@ def main() -> None:
     args = parser.parse_args()
 
     pi = arb.pi()
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
 
     # Load upstream QOU zero-fit witnesses (#19004 cosmology, #18962 Strong-CP, #18950 F6 cells, Wave-17 substrate bridge)
     w_cosmo = json.loads(
