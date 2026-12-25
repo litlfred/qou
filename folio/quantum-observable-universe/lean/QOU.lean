@@ -2078,6 +2078,7 @@ import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.TwistedColourFixedClasses
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GramConeMismatch
+import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
@@ -3187,6 +3188,8 @@ import QOU.StandardModel.ColourStrongCouplingSeries
 import QOU.StandardModel.ColourTwistContentBridge
 import QOU.StandardModel.ColourHaarDegreeThree
 import QOU.StandardModel.ColourHaarLinkGluing
+import QOU.StandardModel.ColourAreaLawTraceInputs
+import QOU.StandardModel.ColourHaarBalancedAllDegrees
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
@@ -4749,6 +4752,7 @@ import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.PodlesWeitzenbock
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
+import QOU.QuantumGroup.QuantumPlaneDualQKrawtchouk
 import QOU.QuantumGroup.Route4BraidedJet
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
@@ -9248,6 +9252,7 @@ import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.SaddleForcesCot
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.CSqSqrtThreeOfSaddle
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.CPowFourEqThird
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.KSqEqHalfOfSaddle
+import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.LaplacePrefactorGivesHc
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorProvenance
 import QOU.Transcendental.MathlibExt.OpenSetLineEscape
 import QOU.Transcendental.MathlibExt.ParallelogramContour

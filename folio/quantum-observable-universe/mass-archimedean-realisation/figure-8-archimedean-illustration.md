@@ -1,7 +1,7 @@
 The figure-8 knot $4_1$ is the smallest hyperbolic knot
 \cite{thurston1978} and serves as the cleanest illustration of the
 dual existence forced by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 *algebraic / motivic in the :refterm[aether]{#aether}, transcendental in the
 laboratory*.
 
@@ -78,7 +78,7 @@ measurement. Both pictures are needed:
 | Archimedean | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $\mathbb{R}$ (transcendental) | Laboratory mass-scale, Higgs-like amphichiral mechanism |
 
 The bridge between the two columns is uniquely determined by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 no other archimedean image is admissible.
 
 The exact algebraic values ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =

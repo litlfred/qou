@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-s5-no-euclidean-generating-vector",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:s5-no-euclidean-generating-vector",
+  "kind": "proof",
+  "title": "Proof that S5 has no generating vector of Euclidean signature",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-s5-no-euclidean-generating-vector"
+  ],
+  "text": "s5-no-euclidean-generating-vector-proof.md",
+  "provenance": "authored"
+}
