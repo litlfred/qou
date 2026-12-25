@@ -73,3 +73,15 @@ Preregistered (`computations/probes/muon_g2_2026_12_18/V7-graded-cup/`). Lean:
   with p a projection (Jones 1983).
 - Framing factors are positive. So the open, closed and framed readouts all give a non-positive
   one-cup term. The open readout route is closed.
+
+## 8. Photon on an extra strand (V8, 2026-12-25)
+
+Preregistered (`computations/probes/muon_g2_2026_12_18/V8-extra-strand/`). Lean:
+`CupLineAnyStrandSignNoGo.lean`.
+- **Sign.** Every word on any number of strands gives a one-cup term ≤ 0 in every positive state
+  (`firstOrder_state_nonpos`). The exact four-strand probe agrees for all three preregistered
+  vertices, lepton-universally.
+- **Tree level.** No candidate gives g = 2 for every lepton at generic q. X1 = σ₂σ₃⁻¹ fails for the
+  electron.
+- What remains is a principled braid-breaking deformation, or a sign convention for the coupling. The
+  latter is an owner definition.
