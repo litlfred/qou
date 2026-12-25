@@ -91,7 +91,6 @@ export default chapter({
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
         "intro-observation-as-cut",
-        "intro-physics-notation-translation",
         "intro-sm-26-parameters",
         "intro-sm-completeness-synopsis",
         "intro-gg-hadron-highlights",

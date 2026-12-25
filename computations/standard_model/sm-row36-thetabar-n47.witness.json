@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T16:20:02.385215+00:00",
-  "commitSha": "8a73c6afd1bac2da86222f2422dc82836e2edc39",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:54:56.063693+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "row36_ker_gsm_fig_eight_cocenter_separation_and_biconsistency",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 91,
   "computation": "sm-row36-thetabar-n47",
   "scriptFile": "sm_row36_thetabar_n47_probe.py",
-  "scriptHash": "b0840a15073d",
-  "scriptCommitSha": "8a73c6afd1bac2da86222f2422dc82836e2edc39",
+  "scriptHash": "6acf3b8529ea",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -157,6 +154,23 @@
       "homothety_strong_invariance_max_residual_95dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
       "o16_coulomb_energy_unscaled_mev_85dps": "13.58077553356576343261117708224011158782608189835415856218109953847122353372001854483",
       "o16_coulomb_shift_at_kappa_8_over_7_mev_85dps": "1.697596941695720429076397135280013948478260237294269820272637442308902941715002318104"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 metrology anchors, PDG 2024 charged-pion mass and strong-CP nEDM upper bound (Abel et al. 2020) enter strictly at the post-derivation comparison boundary; Row-36 IR dichotomy, Jarlskog cubic trace vanishing, and N47 pion-Compton range proofs use zero fitted parameters.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "fundamental_constants": {
+          "dataset": "CODATA 2022 / NIST",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "pion_mass_and_strong_cp_bound": {
+          "dataset": "PDG 2024 / PSI nEDM (Abel et al. 2020)",
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024); C. Abel et al., Phys. Rev. Lett. 124, 081803 (2020)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

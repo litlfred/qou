@@ -35,7 +35,7 @@ import sys
 import mpmath as mp
 from fractions import Fraction
 
-mp.mp.dps = 120
+_WORK_DPS = 120
 
 
 def qint(m, q):
@@ -123,10 +123,11 @@ def identify_rational(x, max_den=10 ** 9):
     """Exact rational reconstruction: parse a 50-digit decimal then limit_denominator.
     D(n) is extracted to ~80+ good digits (the Δ⁶ test is constant to 1e-21), so a
     clean rational with denominator ≤ 1e9 reconstructs unambiguously."""
-    from decimal import Decimal, getcontext
-    getcontext().prec = 60
-    dec = mp.nstr(x, 50)
-    frac = Fraction(Decimal(dec)).limit_denominator(max_den)
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = max(60, ctx.prec)
+        dec = mp.nstr(x, 50)
+        frac = Fraction(Decimal(dec)).limit_denominator(max_den)
     # TIGHT tolerance: the Taylor extraction yields D(n) to ~full working precision, so a
     # genuine rational matches to ≪ 1e-25. Do NOT loosen — if a value fails this, the fix
     # is more extraction precision (raise dps), never a wider acceptance window.
@@ -161,6 +162,11 @@ def poly_eval(coeffs, n):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _run()
+
+
+def _run():
     print("Sub-leading W_λ defect coefficient  D(n):  1−Z(n) = C(n)h² + D(n)h⁴ + O(h⁶)")
     print("=" * 80)
     ns = list(range(2, 11))

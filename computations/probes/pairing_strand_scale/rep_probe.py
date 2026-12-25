@@ -8,7 +8,7 @@ import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
 from q_parameter import q_at
-q0 = sp.Float(str(q_at(85)), 30); Q = sp.symbols("q", positive=True)
+q0 = sp.Float(mp.nstr(q_at(85), 30), 30); Q = sp.symbols("q", positive=True)
 def br(n, qq): return (qq**n - qq**-n)/(qq - 1/qq)
 def dimq(l1, l2, qq):  # SU(3) highest weight (l1,l2): positive roots pair with rho as 1,1,2
     r = [(l1+1, 1), (l2+1, 1), (l1+l2+2, 2)]

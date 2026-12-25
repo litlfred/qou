@@ -1,0 +1,7 @@
+Both characters are algebra maps, so on a word they are the product of their values on the letters. The whole proof is a comparison of those letter values.
+
+A positive letter $\sigma_i$ has values $q$ and $-q^{-1}$. For a negative letter, the quadratic relation gives $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, so its values are $q - (q - q^{-1}) = q^{-1}$ and $-q^{-1} - (q - q^{-1}) = -q$. In both cases the alternating value is $-q^{\mp 2}$ times the symmetric one: $-q^{-1} = -q^{-2}\cdot q$ and $-q = -q^{2}\cdot q^{-1}$. So each positive letter contributes a factor $-q^{-2}$ to the ratio and each negative letter a factor $-q^{2}$, and the ratio of the products is $(-1)^{P+N} q^{-2P+2N} = (-1)^{\ell} q^{-2w}$.
+
+To avoid dividing, multiply through by $q^{2P}$. The identity $\chi_{(1^n)}(\beta)\, q^{2P} = (-1)^{\ell}\chi_{(n)}(\beta)\, q^{2N}$ is then proved by induction on the word. The empty word gives $1 = 1$. Adding a positive letter multiplies the left side by $-q^{-1}\cdot q^{2} = -q$ and the right side by $-1\cdot q$. Adding a negative letter multiplies the left side by $-q$ and the right side by $-1\cdot q^{-1}\cdot q^{2} = -q$. Each step uses only $q\,q^{-1} = 1$, so the identity holds over any commutative ring in which $q$ is a unit.
+
+For the last claim, appending $\sigma_n$ on a new strand is one more positive letter. It multiplies $\chi_{(1^n)}$ by $-q^{-1}$ and $\chi_{(n)}$ by $q$, so the ratio changes by $-q^{-2}$. Two braids with the same closure can therefore have different ratios.

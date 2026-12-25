@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T19:36:16.452884+00:00",
-  "commitSha": "d1ccc9f13a1f1657fc87b65783fc3c172b1f60db",
+  "computedAt": "2026-12-22T22:13:50.038736+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "nucleon_sectors_equal_trace",
@@ -94,23 +94,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 13,
   "computation": "charge_sector_log_energy_probe",
   "scriptFile": "charge_sector_log_energy_probe.py",
   "scriptHash": "878a8b82cb97",
-  "scriptCommitSha": "a65c3550369b9d404644ac00a27bb6c6f9334f97",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -160,7 +164,7 @@
           "-1": "0.50000000000000000000000000000000000000000000000000",
           "-3": "0.33333333333333333333333333333333333333333333333333"
         },
-        "comparison_measured_over_model": "7.5929648676594232558"
+        "comparison_measured_over_model": "7.5929657482874546683"
       },
       "A": {
         "mass_chart_euler": {
@@ -183,7 +187,7 @@
           "-1": "0.11058542192029093775428029576441318634971525389805",
           "-3": "0.099573990201564060452174249211289243773522964140252"
         },
-        "comparison_measured_over_model": "25.418166773234846247"
+        "comparison_measured_over_model": "25.418169721220324617"
       },
       "A'": {
         "mass_chart_euler": {
@@ -206,7 +210,7 @@
           "-1": "0.083037282994955632242665474458217650679738778749446",
           "-3": "0.076670752058811984326010995989459676041426300543714"
         },
-        "comparison_measured_over_model": "33.011131640894269503"
+        "comparison_measured_over_model": "33.011135469507779285"
       }
     },
     "legendre_family_Aprime": {
@@ -252,9 +256,9 @@
       "full_framed_trace_invariant_electron": true
     },
     "comparison_only": {
-      "measured_np_over_me": "2.5309882892198077519",
-      "Ze_A_that_would_match": "0.92085694976862419427",
-      "nucleon_scale_that_would_match_over_me": "12.128478131400841956",
+      "measured_np_over_me": "2.5309885827624848894",
+      "Ze_A_that_would_match": "0.92085695857438587141",
+      "nucleon_scale_that_would_match_over_me": "12.128479538055292101",
       "E0_over_me": "8.1917611721945038989",
       "alpha_bind_8G_over_me": "7.3277247534177521204"
     }

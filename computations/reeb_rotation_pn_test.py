@@ -267,7 +267,13 @@ def main():
     try:
         from experimental_constants import M_P_MEV, M_N_MEV
         d_mass_exp = M_N_MEV - M_P_MEV
-        wb.add_data("experimental_mn_minus_mp_MeV", d_mass_exp)
+        # Exact decimal difference of the two tabulated masses, as a string, not
+        # the float64 difference padded to 50 digits (float64-padding ratchet).
+        # Both registry masses are 11-significant-digit CODATA 2022 decimals.
+        from decimal import Decimal
+        from mpmath import nstr as mp_nstr
+        wb.add_data("experimental_mn_minus_mp_MeV",
+                    str(Decimal(mp_nstr(M_N_MEV, 11)) - Decimal(mp_nstr(M_P_MEV, 11))))
         # The substrate carries NO derived MeV-per-(log|det|) scale: the only
         # existing tr_M→MeV map (atom_mass_derived.E0_MEV) is the proton-mass
         # CALIBRATION, i.e. fitted to m_p. Mapping Δlog|det| to 1.293 MeV would

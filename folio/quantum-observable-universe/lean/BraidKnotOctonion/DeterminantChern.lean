@@ -2,7 +2,8 @@ import BraidKnotOctonion.CrossingAdditiveWrithe
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The first Chern class of a braid representation is its determinant exponent
@@ -62,59 +63,58 @@ end Words
 
 section Adjoint
 
-variable {m K : Type*} [Fintype m] [DecidableEq m] [Field K]
+variable {m K : Type*} [Fintype m] [DecidableEq m] [CommRing K]
 
 /-- **`c₁(Ad) = 0`.** The conjugation `X ↦ A X A⁻¹`, as the Kronecker matrix
 `A ⊗ (A⁻¹)ᵀ`, has determinant `1` for every invertible `A`. -/
-theorem det_kronecker_inv_transpose (A : Matrix m m K) (hA : A.det ≠ 0) :
+theorem det_kronecker_inv_transpose (A : Matrix m m K) (hA : IsUnit A.det) :
     (Matrix.kroneckerMap (· * ·) A (A⁻¹).transpose).det = 1 := by
   rw [Matrix.det_kronecker, Matrix.det_transpose, Matrix.det_nonsing_inv,
-    Ring.inverse_eq_inv', ← mul_pow, mul_inv_cancel₀ hA, one_pow]
+    ← mul_pow, Ring.mul_inverse_cancel _ hA, one_pow]
 
 end Adjoint
 
 section MarkovAverage
 
-variable {R : Type*} [Field R] {ι : Type*}
+variable {R : Type*} [CommRing R] {ι : Type*}
 
 /-- **The eigenvalue split of a Hecke generator's trace.** If `σ` acts with
 eigenvalue `q` on an `m₊`-dimensional subspace and `−q⁻¹` on an
 `m₋`-dimensional one, its trace is `f·(q − q⁻¹)/2 + c₁·(q + q⁻¹)/2` with
 `f = m₊ + m₋` (the dimension) and `c₁ = m₊ − m₋` (the determinant exponent).
-This is the crossing-energy split `E = ℓ·b + w·a`, with `ℓ ↔ f` and `w ↔ c₁`. -/
-theorem eigen_trace_split (h2 : (2 : R) ≠ 0) (q mp mm : R) :
-    mp * q + mm * (-q⁻¹)
-      = (mp + mm) * ((q - q⁻¹) / 2) + (mp - mm) * ((q + q⁻¹) / 2) := by
-  field_simp
-  ring
+Here `c` is one half (`2c = 1`) and `qi` stands for `q⁻¹`; the identity needs neither to
+cancel anything else. This is the crossing-energy split `E = ℓ·b + w·a`, with `ℓ ↔ f` and `w ↔ c₁`. -/
+theorem eigen_trace_split {c : R} (h2 : 2 * c = 1) (q qi mp mm : R) :
+    mp * q + mm * (-qi)
+      = (mp + mm) * (c * (q - qi)) + (mp - mm) * (c * (q + qi)) := by
+  linear_combination (mm * qi - mp * q) * h2
 
 /-- **The Markov average of `c₁`.** Let a trace decompose as `Σ_k y_k χ_k` with
 `Σ_k y_k f_k = tr(1) = 1` and `Σ_k y_k χ_k(σ) = tr(σ) = z`, and let each
-`χ_k(σ) = f_k·h/2 + c_k·[2]/2`. Then `Σ_k y_k c_k = (2z − h)/[2]`.
+`χ_k(σ) = f_k·h/2 + c_k·[2]/2`. Then `[2]·Σ_k y_k c_k = 2z − h`; no inverse of `2` or `[2]` is
+needed, since the hypothesis is stated as `2·χ_k(σ) = f_k·h + c_k·[2]`.
 The inputs are the Markov normalisations, which hold for every `n`; so the
 average does not depend on `n`. At `z = q³/(q²+1)` this is `(q⁴+1)/(q²+1)²`. -/
 theorem markov_average_c1 (s : Finset ι) (y f c χ : ι → R) (h two z : R)
-    (h2 : (2 : R) ≠ 0) (htwo : two ≠ 0)
-    (hχ : ∀ k ∈ s, χ k = f k * (h / 2) + c k * (two / 2))
+    (hχ : ∀ k ∈ s, 2 * χ k = f k * h + c k * two)
     (h1 : ∑ k ∈ s, y k * f k = 1) (hz : ∑ k ∈ s, y k * χ k = z) :
-    ∑ k ∈ s, y k * c k = (2 * z - h) / two := by
-  have hsplit : ∑ k ∈ s, y k * χ k
-      = (h / 2) * ∑ k ∈ s, y k * f k + (two / 2) * ∑ k ∈ s, y k * c k := by
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    two * ∑ k ∈ s, y k * c k = 2 * z - h := by
+  have hsplit : 2 * ∑ k ∈ s, y k * χ k
+      = h * ∑ k ∈ s, y k * f k + two * ∑ k ∈ s, y k * c k := by
+    simp only [Finset.mul_sum]
+    rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k hk => ?_
-    rw [hχ k hk]; ring
-  rw [hsplit, h1] at hz
-  rw [eq_div_iff htwo]
-  field_simp at hz
-  linear_combination hz
+    linear_combination y k * hχ k hk
+  rw [hz, h1] at hsplit
+  linear_combination -hsplit
 
 /-- The short `Q_β` element `Δ_S = (h²/2)·1 − (h/2)(σ₁ + σ₂)` has trace
-`−(h/2)(2z − h)` under any trace with `tr(1) = 1`, `tr(σᵢ) = z`. So the ratio of
+`−(h/2)(2z − h)` (written with `c` for one half) under any trace with `tr(1) = 1`, `tr(σᵢ) = z`. So the ratio of
 its traces at two Markov parameters is the ratio of `(2z − h)`; between `z_D`
 and the augmentation `z = q` that ratio is `(2z_D − h)/[2]`, the Markov
 average of `c₁` above. -/
-theorem trace_deltaS (h z : R) :
-    h ^ 2 / 2 * 1 - h / 2 * (z + z) = -(h / 2) * (2 * z - h) := by
+theorem trace_deltaS (c h z : R) :
+    c * h ^ 2 * 1 - c * h * (z + z) = -(c * h) * (2 * z - h) := by
   ring
 
 end MarkovAverage

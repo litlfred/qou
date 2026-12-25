@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import Mathlib.RingTheory.AlgebraicIndependent.Defs
@@ -28,6 +29,9 @@ Here `Cl₂` is the Clausen series, `D` is the Bloch–Wigner function in Lobach
 (`BlochWigner_lob`), and `G` is Catalan's constant as a series (`catalan_G`). By classical
 hyperbolic geometry (Thurston; Adams 1985) these three numbers are `Vol(4₁)`, `Vol(5₂)` and
 `Vol(𝓑₃)`; that identification is not in Lean and is not used here.
+
+Archimedean step: T3 `vol_4_1_eq_ratCast`. The remaining 3 statement(s) of this file are one per module in the `VolumeIndependenceAudit/` chain; import `QOU.Transcendental.MassTheory.VolumeIndependenceAudit.NotBorelZagierQOU` for all of them.
+
 -/
 
 open QOU.KnotTheory QOU.KnotRegistry
@@ -50,34 +54,5 @@ theorem vol_5_2_eq_ratCast :
   push_cast
   norm_num
 
-/-- `SingleVolumeIrrational` is false: its first field asks that a decimal literal be
-irrational. -/
-theorem not_singleVolumeIrrational : ¬ SingleVolumeIrrational := fun h =>
-  h.vol_4_1_irrational ⟨_, vol_4_1_eq_ratCast.symm⟩
-
-/-- `HyperbolicVolumeIndependence` is false, since it implies `SingleVolumeIrrational`. -/
-theorem not_hyperbolicVolumeIndependence : ¬ HyperbolicVolumeIndependence := fun h =>
-  not_singleVolumeIrrational (@implies_single_irrational h)
-
-/-- `BorelZagierQOU` is false: with `r₁ = vol_4_1`, `r₂ = vol_5_2` rational,
-`r₂ · vol_4_1 − r₁ · vol_5_2 + 0 · vol_B3 = 0` is a non-trivial rational relation. -/
-theorem not_borelZagierQOU : ¬ BorelZagierQOU := by
-  intro h
-  have h₂pos : (282812208833078 / 10 ^ 14 : ℚ) ≠ 0 := by norm_num
-  have key := h.linear_independent (282812208833078 / 10 ^ 14)
-    (-(2029883212819307250042405 / 10 ^ 24)) 0 (by
-      rw [vol_4_1_eq_ratCast, vol_5_2_eq_ratCast]
-      push_cast
-      ring)
-  exact h₂pos key.1
-
-/-- **The intended conjecture, with symbolic volumes.** For every root `z` of the `5₂` shape
-cubic `z³ − z² + 1` with `0 < Im z`, the reals `2·Cl₂(π/3)`, `3·D(z)`, `8·G` are algebraically
-independent over `ℚ`. No instance is given: this is an open problem (it implies, for example,
-that Catalan's constant is irrational, which is unknown). -/
-def VolumeTripleAlgebraicallyIndependent : Prop :=
-  ∀ z : ℂ, fiveTwoShapeCubic z = 0 → 0 < z.im →
-    AlgebraicIndependent ℚ
-      ![2 * Cl_2 (Real.pi / 3), 3 * BlochWigner_lob z, 8 * catalan_G]
 
 end QOU.Archimedean

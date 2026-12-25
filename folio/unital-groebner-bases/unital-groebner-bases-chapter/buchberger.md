@@ -6,11 +6,45 @@ $$
 \mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}
 $$
 
-for some index set $\Gamma$. If $\mathcal{G}$ is a
-[Gröbner basis](#def:groebner-basis) for $I$, then every
-[$S$-polynomial](#def:s-polynomial) for $\mathcal{G}$ has zero remainder
-under the [division algorithm](#def:division-algorithm), whatever choices the
-algorithm makes.
+for some index set $\Gamma$. Then $\mathcal{G}$ is a
+[Gröbner basis](#def:groebner-basis) for $I$ if and only if every
+[$S$-polynomial](#def:s-polynomial) for $\mathcal{G}$ reduces to zero under the
+[division algorithm](#def:division-algorithm).
 
-The source states Theorem 8 as an equivalence; the converse direction is
-[Conjecture](#conj:buchberger-converse).
+Here an $S$-polynomial $S$ *reduces to zero* when it has a representation
+
+$$
+S = \sum_l \lambda_l\, u_l \cdot g_{\gamma_l} \cdot v_l, \qquad
+\lambda_l \in R^{\ast},\ u_l, v_l \in \mathcal{B},\ \gamma_l \in \Gamma,
+$$
+
+with $\LM(u_l \cdot g_{\gamma_l} \cdot v_l) \le \LM(S)$ for every non-zero
+term; this is what a run of the division algorithm that divides by the
+generators and ends with remainder $0$ produces. When $\mathcal{G}$ is a
+Gröbner basis, every run of the division algorithm on an $S$-polynomial ends
+with remainder $0$, whatever choices it makes, provided its divisibility test
+compares $\LT(u \cdot g \cdot v)$ as below.
+
+*Editorial note (correction to Definitions 3.6 and 5.3 as printed).* Here the
+$S$-polynomials and the divisibility test are formed from the leading terms of
+the products themselves: an $S$-polynomial is
+$S = u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'$ for products with a
+common leading monomial and
+$\LC(u \cdot g \cdot v) = \lambda' \LC(u' \cdot g' \cdot v')$, and the
+division algorithm divides $f$ by $u \cdot g \cdot v$ when
+$\LT(f) = \lambda \LT(u \cdot g \cdot v)$ for some $\lambda \in R^{\ast}$, which
+for a unital $\mathcal{G}$ means that the leading monomials agree. The source forms
+both from $\LT(u \cdot \LT(g) \cdot v)$. The two agree whenever
+$u \cdot \LM(g) \cdot v \ne 0$ for all $g \in \mathcal{G}$ and $u, v \in \mathcal{B}$,
+for example when no product of basis elements vanishes, but not in general,
+and with the printed definitions the theorem fails. In
+$A = k[x,y]/(x^2)$ with the degree-lexicographic order, $x > y$, the set
+$\mathcal{G} = \{x + y\}$ is unital and every $S$-polynomial of
+Definition 5.3 has a representation as above, yet $y^2 = (y - x)(x + y)$ has
+none, so $\mathcal{G}$ is not a Gröbner basis: $x \cdot \LT(x + y) = 0$ while
+$x \cdot (x + y) = xy$. With the products' own leading terms the
+$S$-polynomial $y \cdot g - x \cdot g = y^2$ does not reduce to zero, as the
+theorem says. In $A = k[x,y,z]/(x^2, xy)$ with $z > x > y$, the unital
+Gröbner basis $\{x + y,\ z^3 + y^2,\ z^3\}$ has the $S$-polynomial $y^2$, which
+no $\LT(g)$ divides in the sense of Definition 3.6, although
+$y \cdot (x + y) = y^2$.

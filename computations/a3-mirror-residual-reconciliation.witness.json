@@ -1,33 +1,33 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T10:51:53.982175+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:26:42.619156+00:00",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "assertions": [
     {
       "name": "he3_bondcount_residual_pct",
-      "computed": "-2.968654748233188696671842124835890357736514424361588563476783498020436",
-      "expected": -2.9686547,
+      "computed": "-2.96865474823318710188657882242402363181563193076980663611304",
+      "expected": "-2.9686547",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "unit": "percent",
       "source": "³He linear-chain bond-count binding residual m_e·2·Vol(L6a4) vs AME; the −2.97% is the whole A=3 mirror residual (current best, no fit)."
     },
     {
       "name": "derived_coulomb_fraction",
-      "computed": "0.3111881099218833587438368968588999246955864019805201486631606408478167",
-      "expected": 0.31118811,
+      "computed": "0.311188109921883358743836896858899924695586401980528735934269",
+      "expected": "0.31118811",
       "passed": true,
-      "tolerance": "1e-05",
+      "tolerance": "1e-5",
       "source": "tanh(ln q₀)·B_pp / (B_³H − B_³He): the DERIVED pp-Coulomb covers 31.1% of the mirror split; the remaining 3.2× is the OPEN two-like-charge EM-linking invariant (owner-gated; fit-closing is a CAL-4 violation)."
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 29,
   "computation": "a3-mirror-residual-reconciliation",
   "scriptFile": "a3_mirror_residual_reconciliation.py",
-  "scriptHash": "b43f1a1eaf07",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "ecbe919da4a7",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,14 +35,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -53,22 +51,22 @@
   "description": "The ~3% ³He residual of the linear-chain bond-count binding reconciles with the corpus-derived pp-Coulomb mechanism (def:coulomb-charge): the bond-count VOLUME gap (8_11 vs L6a4) and the pp-Coulomb reduction are the same mirror-split object. Residual = the OPEN two-like-charge EM-linking invariant (owner-gated; 3.2× remaining of the split). No fit — fitting a pp-Coulomb constant is a CAL-4 violation.",
   "data": {
     "bond_count": {
-      "3H_err_pct": -0.1556014990299123,
-      "3He_err_pct": -2.9686547482331886
+      "3H_err_pct": "-0.155601499029917273958107498685",
+      "3He_err_pct": "-2.96865474823318710188657882242"
     },
     "coulomb": {
-      "split_AME_MeV": 0.76375488,
-      "derived_MeV": 0.23767143755081482,
-      "derived_fraction": 0.31118810992188334
+      "split_AME_MeV": "0.76375488",
+      "derived_MeV": "0.2376714375508148340313960999",
+      "derived_fraction": "0.311188109921883358743836896859"
     },
     "upstream_witness_hashes": [
       {
         "path": "per-bond-growth-a3.witness.json",
-        "sha256": "6e187a84f13fef26687538acfd613c021151560dd31cddd64ece2e604107c884",
-        "size_bytes": 1990,
-        "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-        "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
-        "computedAt": "2026-08-21T14:57:35.973470+00:00"
+        "sha256": "3257b8f42010d4b560cf33ce3a0e8c723abd1b712bd899f1dd50fb484244f427",
+        "size_bytes": 3402,
+        "commitSha": "738f2c10d0cc0f91df3a9bb4f6dafeb2570146f6",
+        "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+        "computedAt": "2026-08-30T09:47:44.732999+00:00"
       }
     ]
   }

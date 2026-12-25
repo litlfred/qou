@@ -42,15 +42,21 @@ $\Delta F$ on $V \otimes V$ by a direct check on the four basis tensors. An elem
 image of $H_n(R,q)$ is built from the $\rho_n(\sigma_i)$ by sums, products and scalars, so
 it commutes with $K$, $E$ and $F$ as well.
 
-**Part 2** is quantum Schur–Weyl duality \cite{jimbo1986}, taken here as cited
-([knot eigenbasis completeness](#prop:knot-eigenbasis-complete)(1)). For $q$ not a root of
-unity each of the two commuting images found in part 1 is the full centraliser of the
-other. A double-centraliser pair of semisimple algebras splits the space as
-$\bigoplus V_\lambda \otimes S_\lambda$ over a common index set, and with $\dim V = 2$ the
-index set is the partitions of $n$ with at most two rows; $V_\lambda$ has highest weight
-$\lambda_1 - \lambda_2$, that is spin $j = (\lambda_1 - \lambda_2)/2$. Since $B_n$ acts
-only through the $\rho_n(\sigma_i)$, which by part 1 lie in the image of $H_n(R,q)$, a
-braid acts on each $S_\lambda$ through its image in $H_n(R,q)$.
+**Part 2** is [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality)
+\cite{jimbo1986} for $N = 2$, with one step added, because the duality is stated for
+$U_q(\mathfrak{gl}_2)$. It gives $V^{\otimes n} \cong \bigoplus V_\lambda \otimes S_\lambda$
+over the partitions of $n$ with at most two rows, with $V_\lambda$ the irreducible
+$U_q(\mathfrak{gl}_2)$-module of highest weight $\lambda$. The step is that
+$U_q(\mathfrak{sl}_2)$ and $U_q(\mathfrak{gl}_2)$ have the same image in
+$\mathrm{End}(V^{\otimes n})$, so nothing is lost by using only $E$, $F$ and $K$. On $W_k$,
+$K$ acts by $q^{n-2k}$, and these $n + 1$ numbers are distinct because $q$ is not a root of
+unity. So the projection onto each $W_k$ is a polynomial in $K$ (Lagrange interpolation), and
+every Cartan element of $U_q(\mathfrak{gl}_2)$, being a scalar on each $W_k$, is a combination
+of those projections. Hence each $V_\lambda$ is irreducible over $U_q(\mathfrak{sl}_2)$ too, and
+different $\lambda$ stay non-isomorphic. On its highest-weight vector $K$ acts by
+$q^{\lambda_1 - \lambda_2}$, that is spin $j = (\lambda_1 - \lambda_2)/2$. Since $B_n$ acts only
+through the $\rho_n(\sigma_i)$, which by part 1 lie in the image of $H_n(R,q)$, a braid acts on
+each $S_\lambda$ through its image in $H_n(R,q)$.
 
 **Part 3.** A partition of $n$ with at most two rows is a pair of row lengths
 $\lambda_1 \ge \lambda_2 \ge 0$ with $\lambda_1 + \lambda_2 = n$. It is fixed by its second

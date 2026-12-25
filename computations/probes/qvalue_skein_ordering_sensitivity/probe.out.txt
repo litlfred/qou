@@ -1,0 +1,13 @@
+3H     second_row         pn=0.045533467 min=0.038987397 max=0.045533467 spread=0.1679 resid_pn=144.672%
+3H     first_column_main  pn=0.036753965 min=0.036753965 max=0.041468698 spread=0.1283 resid_pn=97.4958%
+14C    second_row         pn=0.30173858 min=0.050060348 max=0.32342069 spread=5.461 resid_pn=92.8288%
+14C    first_column_main  pn=0.14378723 min=0.14378723 max=0.50092858 spread=2.484 resid_pn=-8.11143%
+60Co   second_row         pn=0.16080735 min=0.060267136 max=0.64231648 spread=9.658 resid_pn=-49.4587%
+60Co   first_column_main  pn=0.085532799 min=0.0061071964 max=0.27749939 spread=44.44 resid_pn=-73.1173%
+90Sr   second_row         pn=0.089281252 min=0.011608694 max=0.22969464 spread=18.79 resid_pn=-83.6451%
+90Sr   first_column_main  pn=0.054818866 min=0.005034182 max=0.23889609 spread=46.45 resid_pn=-89.9581%
+137Cs  second_row         pn=0.29726908 min=0.024626914 max=0.36095675 spread=13.66 resid_pn=-42.1655%
+137Cs  first_column_main  pn=0.15313908 min=0.0040058189 max=0.39486185 spread=97.57 resid_pn=-70.2064%
+210Bi  second_row         pn=0.44651803 min=0.33153095 max=0.69793019 spread=1.105 resid_pn=-61.5965%
+210Bi  first_column_main  pn=0.52314044 min=0.23472582 max=0.76986864 spread=2.28 resid_pn=-55.0064%
+H1: refuted

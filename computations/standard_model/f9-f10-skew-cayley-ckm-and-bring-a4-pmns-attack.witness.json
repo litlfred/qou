@@ -1,0 +1,232 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T02:30:55.988723+00:00",
+  "commitSha": "5b64396a3bcac526bc59b0397dbf3a1b36e5f7fd",
+  "assertions": [
+    {
+      "name": "sympy_exact_f9_f10_identities",
+      "computed": "10",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "0",
+      "source": "10 exact SymPy polynomial identities for 3x3 Cayley, ribbon SOS, cleared U_TBM, and H_5 octant"
+    },
+    {
+      "name": "bring_a4_subset_s5_finite_group_indices",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|S_5|=120, |A_5|=60, |A_4|=12, [S_5:A_4]=10, [A_5:A_4]=5 conjugate cusp stabilisers"
+    },
+    {
+      "name": "all_4_patches_f9_ckm_and_f10_pmns_sum_rules_certified",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SU(3) CKM/PMNS unitarity, Jarlskog CP > 0, TM1 < 1/3 < TM2, King sum rule & octant split across 4 patches"
+    },
+    {
+      "name": "max_algebraic_residual_below_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps algebraic, unitarity, det=1 & sum-rule residuals"
+    },
+    {
+      "name": "max_flint_arb_ball_radius_below_1e_95",
+      "computed": "1.9153624e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps rigorous arb/acb ball radius"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 428,
+  "computation": "f9-f10-skew-cayley-ckm-and-bring-a4-pmns-attack",
+  "scriptFile": "f9_f10_skew_cayley_and_a4_pmns_probe.py",
+  "scriptHash": "13e1ee16e314",
+  "scriptCommitSha": "5b64396a3bcac526bc59b0397dbf3a1b36e5f7fd",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f9_f10_skew_cayley_and_a4_pmns_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f9_f10_skew_cayley_and_a4_pmns_probe.py"
+  },
+  "description": "110/85-dps certified python-flint (arb/acb) + SymPy witness for F-Table Deep Frontier Attack #9 (F9 & F10): exact 3x3 real/complex skew-Cayley SU(3) unitarity & det=1, F9 4->0 continuous DOF compression + O(h^5) Jarlskog scaling, Bring A_4 subset S_5 subgroup index & cleared U_TBM orthogonality, and exact TM1/TM2/King-Albright-Rodejohann charged-lepton-corrected TBM sum rules at Bring's C_5 pentagonal phase.",
+  "auditOnly": "docs/audits/2026-12-24-attack-f9-f10-skew-cayley-ckm-and-bring-a4-pmns.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "sympy_exact_checks": {
+      "f9_real_cayley_eq": true,
+      "f9_real_cayley_orth": true,
+      "f9_real_cayley_det": true,
+      "f9_complex_cayley_eq": true,
+      "f9_complex_cayley_unitary": true,
+      "f9_complex_cayley_det": true,
+      "f9_ribbon_sos": true,
+      "f10_cleared_tbm_orth": true,
+      "f10_cleared_tbm_det": true,
+      "f10_h5_upper_octant_id": true
+    },
+    "bring_a4_group_census": {
+      "order_S5": 120,
+      "order_A5": 60,
+      "order_A4": 12,
+      "index_S5_A4": 10,
+      "index_A5_A4_conjugate_cusp_stabilisers": 5,
+      "semidirect_A4_V4_C3": [
+        4,
+        3
+      ]
+    },
+    "patches": [
+      {
+        "label": "proton_q0",
+        "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "f9_ribbon_Vud": "0.974132745963706797",
+        "f9_ribbon_Vus": "0.225944749618925642",
+        "f9_ribbon_Vub": "0.00378990248545797737",
+        "f9_ribbon_Vcb": "0.0400677550436660870",
+        "f9_ribbon_Vtd": "0.00815937141379035933",
+        "f9_ribbon_J_CKM": "3.00857940939e-5",
+        "f9_ih_J_CKM": "3.00278871488e-5",
+        "f9_J_lead_Oh5": "5.52485236478e-6",
+        "f10_c5_pentagonal": "0.30901699437494742410",
+        "f10_z23_zero_s13_sq": "0.0211570836991128043",
+        "f10_z23_zero_s12_sq_king": "0.298170656650739049",
+        "f10_z23_zero_s23_sq_lower_octant": "0.489192809516839107",
+        "f10_tm1_s12_sq": "0.318923746022452143",
+        "f10_tm2_s12_sq": "0.340538126988773928",
+        "f10_plus_ce_s13_sq": "0.0218732909169412346",
+        "f10_plus_ce_s12_sq": "0.298632581192948662",
+        "f10_plus_ce_s23_sq": "0.523342572928718831",
+        "f10_minus_ce_s23_sq": "0.455112292287012830",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "1.7109442e-110"
+      },
+      {
+        "label": "patch_105_100",
+        "q": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f9_ribbon_Vud": "0.994504633522133159",
+        "f9_ribbon_Vus": "0.104691266385499244",
+        "f9_ribbon_Vub": "0.000522154774042777693",
+        "f9_ribbon_Vcb": "0.0168652118962016577",
+        "f9_ribbon_Vtd": "0.00168893567461664790",
+        "f9_ribbon_J_CKM": "8.76911668883e-7",
+        "f9_ih_J_CKM": "8.76554315724e-7",
+        "f9_J_lead_Oh5": "1.24622581219e-7",
+        "f10_c5_pentagonal": "0.30901699437494742410",
+        "f10_z23_zero_s13_sq": "0.00473090018320575473",
+        "f10_z23_zero_s12_sq_king": "0.314878932405178999",
+        "f10_z23_zero_s23_sq_lower_octant": "0.497623306006347126",
+        "f10_tm1_s12_sq": "0.330164408008462835",
+        "f10_tm2_s12_sq": "0.334917795995768583",
+        "f10_plus_ce_s13_sq": "0.00480721732546029253",
+        "f10_plus_ce_s12_sq": "0.315015360668009579",
+        "f10_plus_ce_s23_sq": "0.513820597859543059",
+        "f10_minus_ce_s23_sq": "0.481429443347767114",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "1.6289282e-110"
+      },
+      {
+        "label": "patch_111_100",
+        "q": "1.110000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f9_ribbon_Vud": "0.974122990420340055",
+        "f9_ribbon_Vus": "0.225986773754188704",
+        "f9_ribbon_Vub": "0.00379178357863480418",
+        "f9_ribbon_Vcb": "0.0400768766476518649",
+        "f9_ribbon_Vtd": "0.00816253954779031770",
+        "f9_ribbon_J_CKM": "3.01120820040e-5",
+        "f9_ih_J_CKM": "3.00541035792e-5",
+        "f9_J_lead_Oh5": "5.52992008574e-6",
+        "f10_c5_pentagonal": "0.30901699437494742410",
+        "f10_z23_zero_s13_sq": "0.0211646865489142594",
+        "f10_z23_zero_s12_sq_king": "0.298165697221741821",
+        "f10_z23_zero_s23_sq_lower_octant": "0.489188841954274314",
+        "f10_tm1_s12_sq": "0.318918455939032418",
+        "f10_tm2_s12_sq": "0.340540772030483791",
+        "f10_plus_ce_s13_sq": "0.0218812776763036096",
+        "f10_plus_ce_s12_sq": "0.298627733828719849",
+        "f10_plus_ce_s23_sq": "0.523344692225270775",
+        "f10_minus_ce_s23_sq": "0.455102287942015334",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "1.8076056e-110"
+      },
+      {
+        "label": "patch_115_100",
+        "q": "1.150000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f9_ribbon_Vud": "0.953118991789735262",
+        "f9_ribbon_Vus": "0.302480735418739376",
+        "f9_ribbon_Vub": "0.00834219337207865165",
+        "f9_ribbon_Vcb": "0.0581707863691359796",
+        "f9_ribbon_Vtd": "0.0151235138915172702",
+        "f9_ribbon_J_CKM": "0.000119706172768",
+        "f9_ih_J_CKM": "0.000119306563924",
+        "f9_J_lead_Oh5": "2.33646910558e-5",
+        "f10_c5_pentagonal": "0.30901699437494742410",
+        "f10_z23_zero_s13_sq": "0.0371184158618632257",
+        "f10_z23_zero_s12_sq_king": "0.290094077013204255",
+        "f10_z23_zero_s23_sq_lower_octant": "0.480725347502056832",
+        "f10_tm1_s12_sq": "0.307633796669409109",
+        "f10_tm2_s12_sq": "0.346183101665295445",
+        "f10_plus_ce_s13_sq": "0.0387727785264587941",
+        "f10_plus_ce_s12_sq": "0.290726776432807122",
+        "f10_plus_ce_s23_sq": "0.525818037859380287",
+        "f10_minus_ce_s23_sq": "0.435847685178533984",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "1.9153624e-110"
+      }
+    ],
+    "comparison_boundary_pdg2024_nufit60": {
+      "pdg2024_Vud_fit": "0.97435",
+      "pdg2024_Vus_fit": "0.22501",
+      "pdg2024_Vub": "0.003732",
+      "pdg2024_Vcb": "0.04183",
+      "pdg2024_Vtd": "0.00858",
+      "pdg2024_J_CKM": "3.08e-5",
+      "nufit60_sin2_th12": "0.308",
+      "nufit60_sin2_th13": "0.02215",
+      "nufit60_sin2_th23_NO": "0.470"
+    },
+    "max_algebraic_residual": "0",
+    "max_flint_arb_radius": "1.9153624e-110"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

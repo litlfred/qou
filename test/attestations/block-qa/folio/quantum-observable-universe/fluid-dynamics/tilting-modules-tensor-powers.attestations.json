@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/tilting-modules-tensor-powers",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/tilting-modules-tensor-powers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "86d3f5e71550",
+          "ts": "2221b1735b3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18520",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6e2d57312097028ebde3aae1dae9b6b1a5ab6aa",
+        "evidence": "MathlibExt/TiltingSl2/Summand.lean isTilting_iff; Tilting.lean IsTilting.exists_summand, isTilting_tpow; TensorFiltration.lean HasDelta.noExt; HeckeTemperleyLieb/TiltingTemperleyLieb.lean hom_tpow_basis",
+        "notes": "Items 1 to 4 state the four theorems with the same hypotheses: any commutative ring and unit q for items 1, 2, 4; finitely generated projective modules free for item 3."
+      }
+    ]
+  }
+}

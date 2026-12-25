@@ -15,7 +15,7 @@ The words used by the mass formula, Borromean `(σ₀σ₁⁻¹)³` and figure-e
 
 namespace QOU.AlphaEM.ElectronWord
 
-open Matrix QOU.AlphaEM.IotaOdd
+open QOU.AlphaEM.IotaOdd
 
 variable {K : Type*} [Field K]
 

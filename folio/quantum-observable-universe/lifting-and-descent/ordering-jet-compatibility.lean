@@ -238,21 +238,90 @@ noncomputable def ordering_jet_compatibility : Prop :=
   ∀ n : ℕ, WellFounded (fun (w w' : MonomialBasis) =>
     degLex w w' ∧ ∀ g ∈ w, g < n)
 
+/-- The degree-lexicographic order is transitive. -/
+theorem degLex_trans {a b c : MonomialBasis} (hab : degLex a b) (hbc : degLex b c) :
+    degLex a c := by
+  rcases hab with h | ⟨h, h'⟩ <;> rcases hbc with k | ⟨k, k'⟩
+  · exact Or.inl (h.trans k)
+  · exact Or.inl (k ▸ h)
+  · exact Or.inl (h ▸ k)
+  · exact Or.inr ⟨h.trans k, lt_trans h' k'⟩
+
+/-- No word precedes itself in the degree-lexicographic order. -/
+theorem degLex_irrefl (a : MonomialBasis) : ¬ degLex a a := by
+  rintro (h | ⟨-, h⟩)
+  · exact lt_irrefl _ h
+  · exact lt_irrefl _ h
+
+/-- Any two distinct words are comparable in the degree-lexicographic order. -/
+theorem degLex_total {a b : MonomialBasis} (hab : a ≠ b) : degLex a b ∨ degLex b a := by
+  rcases lt_trichotomy a.length b.length with h | h | h
+  · exact Or.inl (Or.inl h)
+  · rcases lt_or_gt_of_ne hab with h' | h'
+    · exact Or.inl (Or.inr ⟨h, h'⟩)
+    · exact Or.inr (Or.inr ⟨h.symm, h'⟩)
+  · exact Or.inr (Or.inl h)
+
+/-- `m` is the leading monomial of an element with support `s`: it lies in `s` and every
+    other word of `s` precedes it. -/
+def IsLeadingMonomial (s : Finset MonomialBasis) (m : MonomialBasis) : Prop :=
+  m ∈ s ∧ ∀ w ∈ s, w ≠ m → degLex w m
+
+/-- Every nonempty finite set of words has exactly one leading monomial. -/
+theorem existsUnique_isLeadingMonomial {s : Finset MonomialBasis} (hs : s.Nonempty) :
+    ∃! m, IsLeadingMonomial s m := by
+  have hex : ∃ m, IsLeadingMonomial s m := by
+    induction hs using Finset.Nonempty.cons_induction with
+    | singleton a => exact ⟨a, by simp [IsLeadingMonomial]⟩
+    | cons a s ha hs ih =>
+      obtain ⟨m, hm, hlt⟩ := ih
+      have ham : a ≠ m := fun h => ha (h ▸ hm)
+      rcases degLex_total ham with h | h
+      · refine ⟨m, Finset.mem_cons_of_mem hm, fun w hw hwm => ?_⟩
+        rcases Finset.mem_cons.1 hw with rfl | hw
+        · exact h
+        · exact hlt w hw hwm
+      · refine ⟨a, Finset.mem_cons_self a s, fun w hw hwa => ?_⟩
+        rcases Finset.mem_cons.1 hw with rfl | hw
+        · exact absurd rfl hwa
+        · by_cases hwm : w = m
+          · exact hwm ▸ h
+          · exact degLex_trans (hlt w hw hwm) h
+  obtain ⟨m, hm⟩ := hex
+  refine ⟨m, hm, fun m' hm' => ?_⟩
+  by_contra hne
+  exact degLex_irrefl m (degLex_trans (hm'.2 m hm.1 (Ne.symm hne)) (hm.2 m' hm'.1 hne))
+
+/-- The leading monomial does not depend on the level: the embedding `w ↦ w.map φ` carries the
+    leading monomial of `s` to the leading monomial of the image of `s`. -/
+theorem isLeadingMonomial_image {φ : ℕ → ℕ} (hφ : StrictMono φ) {s : Finset MonomialBasis}
+    {m : MonomialBasis} (hm : IsLeadingMonomial s m) :
+    IsLeadingMonomial (s.image (List.map φ)) (m.map φ) := by
+  refine ⟨Finset.mem_image_of_mem _ hm.1, fun w hw hne => ?_⟩
+  obtain ⟨u, hu, rfl⟩ := Finset.mem_image.1 hw
+  exact ordering_extends hφ (hm.2 u hu fun h => hne (h ▸ rfl))
+
 /-- **Ordering–jet compatibility, items 1–4 bundled.** For a strictly monotone
     relabelling `φ` of the alphabet (the jet embedding): (1) `degLex` is carried
     along `ℓ_n(w) = w.map φ`; (2) it is compatible with multiplication of words
-    on both sides; (3) it is well-founded on each level; (4) reduction terminates
-    from every word of a finite level. The order is the same relation on words
-    at every level, so a leading monomial does not depend on the level. -/
+    on both sides; (3) it is well-founded on each level; (4) every nonempty finite
+    support has exactly one leading monomial, the embedding carries it to the leading
+    monomial at the next level, and reduction terminates from every word of a finite
+    level. -/
 -- Ref: [leitner2026] §3/ordering-jet-compatibility
 theorem ordering_jet_compatibility_items {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     (∀ a b : MonomialBasis, degLex a b → degLex (a.map φ) (b.map φ)) ∧
     (∀ a b c d : MonomialBasis, degLex a b → degLex (c ++ a ++ d) (c ++ b ++ d)) ∧
     (∀ n, 0 < n → WellFounded (fun (w w' : MonomialBasis) =>
       degLex w w' ∧ ∀ g ∈ w, g < n)) ∧
-    (∀ n (w : MonomialBasis), (∀ g ∈ w, g < n) →
-      Acc (fun (u v : MonomialBasis) => degLex u v ∧ ∀ g ∈ u, g < n) w) :=
+    ((∀ s : Finset MonomialBasis, s.Nonempty → ∃! m, IsLeadingMonomial s m) ∧
+      (∀ (s : Finset MonomialBasis) (m : MonomialBasis), IsLeadingMonomial s m →
+        IsLeadingMonomial (s.image (List.map φ)) (m.map φ)) ∧
+      ∀ n (w : MonomialBasis), (∀ g ∈ w, g < n) →
+        Acc (fun (u v : MonomialBasis) => degLex u v ∧ ∀ g ∈ u, g < n) w) :=
   ⟨fun _ _ h => ordering_extends hφ h, fun a b c d h => ordering_compatible a b c d h,
-    fun n hn => wellfounded_at_level n hn, fun n w hw => direct_limit_terminates n w hw⟩
+    fun n hn => wellfounded_at_level n hn,
+    fun _ hs => existsUnique_isLeadingMonomial hs, fun _ _ h => isLeadingMonomial_image hφ h,
+    fun n w hw => direct_limit_terminates n w hw⟩
 
 end QOU.Torsion

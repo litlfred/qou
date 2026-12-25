@@ -76,11 +76,13 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 FAILURES: list[str] = []
 CHECKS = 0
+RESULTS: list[tuple[str, bool]] = []
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
     global CHECKS
     CHECKS += 1
+    RESULTS.append((label, bool(ok)))
     print(f"  [{'ok  ' if ok else 'FAIL'}] {label}")
     if detail:
         for line in detail.splitlines():
@@ -303,10 +305,12 @@ def main() -> int:
     print(f"{CHECKS - len(FAILURES)}/{CHECKS} checks pass")
 
     w = WitnessBuilder("bring-h1-tangent-ci-route-and-v4-on-32", engine="exact-rational")
+    for label, ok in RESULTS:
+        w.add_assertion(label, ok, True)
     out = w.save(
         {
             "q0Anchor": "independent",
-            "q0_anchor_reason": "q-independent: S_5 representation theory over Q; no substrate parameter enters",
+            "q0AnchorReason": "q-independent: S_5 representation theory over Q; no substrate parameter enters",
             "description": (
                 "H^1(T) of Bring's curve = [4,1] + [3,2] as an S_5-module, derived by the "
                 "complete-intersection route (H^0(N_C) - sl(V_4)) and shown to agree with the "

@@ -29,19 +29,18 @@ multiplicity `m : ℕ` degenerates at `q = 1` to `(swap a b) ^ m`:
    via `CycleCountSwap.numCycles_mul_swap_of_not_sameCycle`). Inducting along a
    chain of interfaces (`DisjointInterfaceChain`) discharges follow-up (5) of `qou-zrx2`:
    `numCycles (applyInterfaceChain π L) + oddMultiplicityCount L = numCycles π`.
-3. **General interface-parity classical trace floor (`classicalTraceFloorParityField`):**
-   Over any `[Field K]`, with `c_free = 2A` and `c_atom = 2A - O` (`O` odd-multiplicity interfaces
-   on `n = 3A` strands), the `q = 1` Schur–Weyl trace difference equals
+3. **General interface-parity classical trace floor (`classicalTraceFloorParityUnit`):**
+   Over any commutative ring in which `2` is a unit, with `c_free = 2A` and `c_atom = 2A - O`
+   (`O` odd-multiplicity interfaces on `n = 3A` strands), the `q = 1` Schur–Weyl trace difference equals
    `c₀(A, O) = 2^(-A) · (1 - 2^(-O))`.
    - Specialising to `O = A - 1` recovers `2^(-A) - 2^(1 - 2A)` (`ClassicalTraceFloor`).
-   - Over any ordered field, `c₀(A, O) = 0 ↔ O = 0` (`classicalTraceFloorParityField_eq_zero_iff`),
+   - Over any ordered such ring, `c₀(A, O) = 0 ↔ O = 0` (`classicalTraceFloorParityUnit_eq_zero_iff`),
      establishing both that single nucleons (`A = 1`, `O = 0`) carry zero `ℏ_q⁰` floor and that
      among multi-nucleon chains the `ℏ_q⁰` floor vanishes iff every interface has even multiplicity
      (a structural diagnostic, not a parameter choice).
 
-Base ring (§7c): generic `Fintype` permutations (`§1`), generic `[Field K]` / `[LinearOrder K]
-[IsStrictOrderedRing K]` (`§2`), with `ℚ` compatibility to `ClassicalTraceFloor` and `ℝ`
-archimedean specialisation (`§3`). Zero empirical literals.
+Base ring (§7c): generic `Fintype` permutations (`§1`), a unit `u` (at the floor `u = 2`) of any
+commutative ring, ordered where stated (`§2`), with `ℚ` compatibility to `ClassicalTraceFloor`. Zero empirical literals.
 
 -- Ref: [hoefsmit1974] Ch. 2 (seminormal matrices at q = 1 degenerate to S_n transpositions)
 -- Ref: [ram1991] Thm. 4.14 (q = 1 character specialisation on Hecke algebras)
@@ -153,120 +152,101 @@ end CycleMergeParity
 
 /-! ## §2. General Interface-Parity Classical Floor `c₀(A, O) = 2^(-A) · (1 - 2^(-O))` -/
 
-section ParityFloorField
+section ParityFloor
 
-/-- General interface-parity classical trace floor `2^(-A) * (1 - 2^(-O))` over any `[Field K]`,
-where `A` is the nucleon count and `O` is the count of odd-multiplicity interfaces. -/
-def classicalTraceFloorParityField {K : Type*} [Field K] (A O : ℤ) : K :=
-  (2 : K) ^ (-A) * (1 - (2 : K) ^ (-O))
+variable {R : Type*} [CommRing R]
 
-/-- Expanding the parity product over any `[Field K]` with `(2 : K) ≠ 0`:
-`2^(-A) * (1 - 2^(-O)) = 2^(-A) - 2^(-(A + O))`. -/
-theorem classicalTraceFloorParityField_expand {K : Type*} [Field K]
-    (h2 : (2 : K) ≠ 0) (A O : ℤ) :
-    classicalTraceFloorParityField (K := K) A O =
-      (2 : K) ^ (-A) - (2 : K) ^ (-(A + O)) := by
-  unfold classicalTraceFloorParityField
-  rw [mul_sub, mul_one, ← zpow_add₀ h2]
-  have hexp : -A + -O = -(A + O) := by omega
-  rw [hexp]
+/-- General interface-parity classical trace floor `u^(-A) * (1 - u^(-O))` for a unit `u` of a commutative ring,
+where `A` is the nucleon count and `O` is the count of odd-multiplicity interfaces. The classical floor is the case
+`u = 2`, over a ring in which `2` is a unit. -/
+def classicalTraceFloorParityUnit (u : Rˣ) (A O : ℤ) : R :=
+  ↑(u ^ (-A)) * (1 - ↑(u ^ (-O)))
+
+/-- Expanding the parity product: `u^(-A) * (1 - u^(-O)) = u^(-A) - u^(-(A + O))`. -/
+theorem classicalTraceFloorParityUnit_expand (u : Rˣ) (A O : ℤ) :
+    classicalTraceFloorParityUnit u A O = ↑(u ^ (-A)) - ↑(u ^ (-(A + O))) := by
+  unfold classicalTraceFloorParityUnit
+  rw [mul_sub, mul_one, ← Units.val_mul, ← zpow_add, neg_add]
 
 /-- **Bridge to `ClassicalTraceFloor.classicalTraceFloor` over `ℚ`:**
 For `c_free = 2A` and `c_atom = 2A - O` on `n = 3A` strands,
 `classicalTraceFloor (2A) (2A - O) (3A) = 2^(-A) * (1 - 2^(-O))`. -/
-theorem classicalTraceFloor_eq_parity (A O : ℤ) :
-    classicalTraceFloor (2 * A) (2 * A - O) (3 * A) =
-      classicalTraceFloorParityField (K := ℚ) A O := by
+theorem classicalTraceFloor_eq_parity {u : ℚˣ} (hu : (u : ℚ) = 2) (A O : ℤ) :
+    classicalTraceFloor (2 * A) (2 * A - O) (3 * A) = classicalTraceFloorParityUnit u A O := by
   unfold classicalTraceFloor
-  rw [classicalTraceFloorParityField_expand (by norm_num : (2 : ℚ) ≠ 0)]
+  rw [classicalTraceFloorParityUnit_expand, Units.val_zpow_eq_zpow_val, Units.val_zpow_eq_zpow_val, hu]
   congr 2 <;> omega
 
 /-- **Canonical `m = 1` chain recovery (`O = A - 1`):**
-Substituting `O = A - 1` yields `2^(-A) - 2^(1 - 2A)`. -/
-theorem classicalTraceFloorParityField_canonical {K : Type*} [Field K]
-    (h2 : (2 : K) ≠ 0) (A : ℤ) :
-    classicalTraceFloorParityField (K := K) A (A - 1) =
-      (2 : K) ^ (-A) - (2 : K) ^ (1 - 2 * A) := by
-  rw [classicalTraceFloorParityField_expand h2]
-  congr 2
-  omega
+Substituting `O = A - 1` yields `u^(-A) - u^(1 - 2A)`. -/
+theorem classicalTraceFloorParityUnit_canonical (u : Rˣ) (A : ℤ) :
+    classicalTraceFloorParityUnit u A (A - 1) = ↑(u ^ (-A)) - ↑(u ^ (1 - 2 * A)) := by
+  rw [classicalTraceFloorParityUnit_expand, show -(A + (A - 1)) = 1 - 2 * A by omega]
 
 /-- At `O = 0` (either a single nucleon `A = 1` or all-even interface multiplicities), the
 classical trace floor vanishes identically. -/
 @[simp]
-theorem classicalTraceFloorParityField_zero_right {K : Type*} [Field K] (A : ℤ) :
-    classicalTraceFloorParityField (K := K) A 0 = 0 := by
-  unfold classicalTraceFloorParityField
-  simp
+theorem classicalTraceFloorParityUnit_zero_right (u : Rˣ) (A : ℤ) :
+    classicalTraceFloorParityUnit u A 0 = 0 := by
+  simp [classicalTraceFloorParityUnit]
 
-/-- **Zero-floor characterisation over any ordered field (`§7c`):**
+/-- The floor vanishes iff `u^O = 1`, over every commutative ring. -/
+theorem classicalTraceFloorParityUnit_eq_zero_iff_zpow (u : Rˣ) (A O : ℤ) :
+    classicalTraceFloorParityUnit u A O = 0 ↔ u ^ O = 1 := by
+  rw [classicalTraceFloorParityUnit, Units.mul_right_eq_zero, sub_eq_zero, eq_comm, Units.val_eq_one, zpow_neg,
+    inv_eq_one]
+
+section Ordered
+
+variable [LinearOrder R] [IsStrictOrderedRing R] {u : Rˣ}
+
+/-- Integer powers of a positive unit are positive. -/
+theorem unit_zpow_pos (hu : 0 < (u : R)) (k : ℤ) : 0 < ((u ^ k : Rˣ) : R) := by
+  cases k with
+  | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hu n
+  | negSucc n =>
+    rw [zpow_negSucc, Units.inv_pos, Units.val_pow_eq_pow_val]
+    exact pow_pos hu _
+
+/-- Integer powers of a unit greater than `1` are strictly increasing in the exponent. -/
+theorem unit_zpow_lt (hu : 1 < (u : R)) {k l : ℤ} (hkl : k < l) : ((u ^ k : Rˣ) : R) < ((u ^ l : Rˣ) : R) := by
+  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.2 hkl.le)
+  have hn0 : n ≠ 0 := by omega
+  rw [show l = k + n by omega, zpow_add, Units.val_mul, zpow_natCast, Units.val_pow_eq_pow_val]
+  exact lt_mul_of_one_lt_right (unit_zpow_pos (one_pos.trans hu) k) (one_lt_pow₀ hu hn0)
+
+/-- **Zero-floor characterisation over any ordered commutative ring (`§7c`), for `1 < u` (in particular `u = 2`):**
 `c₀(A, O) = 0 ↔ O = 0`. The classical `ℏ_q⁰` floor vanishes if and only if zero inter-nucleon
 interfaces have odd crossing multiplicity. -/
-theorem classicalTraceFloorParityField_eq_zero_iff
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (A O : ℤ) :
-    classicalTraceFloorParityField (K := K) A O = 0 ↔ O = 0 := by
-  unfold classicalTraceFloorParityField
-  have hpow_pos : (0 : K) < (2 : K) ^ (-A) := zpow_pos (by norm_num : (0 : K) < 2) (-A)
-  rw [mul_eq_zero, or_iff_right (ne_of_gt hpow_pos), sub_eq_zero]
-  constructor
-  · intro h1
-    by_contra hO
-    rcases lt_or_gt_of_ne hO with hlt | hgt
-    · have hgt1 : (1 : K) < (2 : K) ^ (-O) :=
-        one_lt_zpow₀ (by norm_num : (1 : K) < 2) (by omega : 0 < -O)
-      linarith
-    · have hlt1 : (2 : K) ^ (-O) < 1 :=
-        zpow_lt_one_of_neg₀ (by norm_num : (1 : K) < 2) (by omega : -O < 0)
-      linarith
-  · rintro rfl
-    simp
+theorem classicalTraceFloorParityUnit_eq_zero_iff (hu : 1 < (u : R)) (A O : ℤ) :
+    classicalTraceFloorParityUnit u A O = 0 ↔ O = 0 := by
+  rw [classicalTraceFloorParityUnit_eq_zero_iff_zpow]
+  refine ⟨fun h => ?_, fun h => by rw [h, zpow_zero]⟩
+  rcases lt_trichotomy O 0 with hO | hO | hO
+  · exact absurd (h.trans (zpow_zero u).symm ▸ unit_zpow_lt hu hO) (lt_irrefl _)
+  · exact hO
+  · exact absurd (h.trans (zpow_zero u).symm ▸ unit_zpow_lt hu hO) (lt_irrefl _)
 
 /-- **Strict monotonicity in the odd-interface count `O`:**
 Increasing `O` strictly increases `c₀(A, O)` at fixed mass number `A`. -/
-theorem classicalTraceFloorParityField_strictMono_right
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (A : ℤ) {O₁ O₂ : ℤ} (hO : O₁ < O₂) :
-    classicalTraceFloorParityField (K := K) A O₁ <
-      classicalTraceFloorParityField (K := K) A O₂ := by
-  unfold classicalTraceFloorParityField
-  have hpow_pos : (0 : K) < (2 : K) ^ (-A) := zpow_pos (by norm_num : (0 : K) < 2) (-A)
-  have hzpow : (2 : K) ^ (-O₂) < (2 : K) ^ (-O₁) :=
-    zpow_lt_zpow_right₀ (by norm_num : (1 : K) < 2) (by omega : -O₂ < -O₁)
-  exact mul_lt_mul_of_pos_left (by linarith) hpow_pos
+theorem classicalTraceFloorParityUnit_strictMono_right (hu : 1 < (u : R)) (A : ℤ) {O₁ O₂ : ℤ} (hO : O₁ < O₂) :
+    classicalTraceFloorParityUnit u A O₁ < classicalTraceFloorParityUnit u A O₂ :=
+  mul_lt_mul_of_pos_left (sub_lt_sub_left (unit_zpow_lt hu (neg_lt_neg hO)) 1)
+    (unit_zpow_pos (one_pos.trans hu) _)
 
-/-- Non-negativity and geometric upper bound `0 ≤ c₀(A, O) < 2^(-A)` whenever `0 ≤ O`. -/
-theorem classicalTraceFloorParityField_bounds
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (A : ℤ) {O : ℤ} (hO : 0 ≤ O) :
-    0 ≤ classicalTraceFloorParityField (K := K) A O ∧
-      classicalTraceFloorParityField (K := K) A O < (2 : K) ^ (-A) := by
-  unfold classicalTraceFloorParityField
-  have hApos : (0 : K) < (2 : K) ^ (-A) := zpow_pos (by norm_num : (0 : K) < 2) (-A)
-  have hOpos : (0 : K) < (2 : K) ^ (-O) := zpow_pos (by norm_num : (0 : K) < 2) (-O)
-  have hOle1 : (2 : K) ^ (-O) ≤ 1 :=
-    zpow_le_one_of_nonpos₀ (by norm_num : (1 : K) ≤ 2) (by omega : -O ≤ 0)
-  refine ⟨mul_nonneg (le_of_lt hApos) (by linarith), ?_⟩
-  have hlt : 1 - (2 : K) ^ (-O) < 1 := by linarith
-  calc
-    (2 : K) ^ (-A) * (1 - (2 : K) ^ (-O)) < (2 : K) ^ (-A) * 1 :=
-      mul_lt_mul_of_pos_left hlt hApos
-    _ = (2 : K) ^ (-A) := mul_one _
+/-- Non-negativity and geometric upper bound `0 ≤ c₀(A, O) < u^(-A)` whenever `0 ≤ O`. -/
+theorem classicalTraceFloorParityUnit_bounds (hu : 1 < (u : R)) (A : ℤ) {O : ℤ} (hO : 0 ≤ O) :
+    0 ≤ classicalTraceFloorParityUnit u A O ∧ classicalTraceFloorParityUnit u A O < ((u ^ (-A) : Rˣ) : R) := by
+  have h0 := one_pos.trans hu
+  constructor
+  · rcases hO.eq_or_lt with rfl | hO
+    · rw [classicalTraceFloorParityUnit_zero_right]
+    · rw [← classicalTraceFloorParityUnit_zero_right u A]
+      exact (classicalTraceFloorParityUnit_strictMono_right hu A hO).le
+  · exact mul_lt_of_lt_one_right (unit_zpow_pos h0 _) (sub_lt_self 1 (unit_zpow_pos h0 _))
 
-end ParityFloorField
+end Ordered
 
-/-! ## §3. Archimedean `ℝ` Specialisation (`§7c`) -/
-
-section ArchimedeanReal
-
-/-- Archimedean `ℝ` specialisation of `classicalTraceFloorParityField_eq_zero_iff` and
-`classicalTraceFloorParityField_bounds`. -/
-theorem classicalTraceFloorParity_real_zero_and_bounds (A O : ℤ) (hO : 0 ≤ O) :
-    (classicalTraceFloorParityField (K := ℝ) A O = 0 ↔ O = 0) ∧
-      0 ≤ classicalTraceFloorParityField (K := ℝ) A O ∧
-      classicalTraceFloorParityField (K := ℝ) A O < (2 : ℝ) ^ (-A) :=
-  ⟨classicalTraceFloorParityField_eq_zero_iff (K := ℝ) A O,
-   classicalTraceFloorParityField_bounds (K := ℝ) A hO⟩
-
-end ArchimedeanReal
+end ParityFloor
 
 end QOU.MassTheory

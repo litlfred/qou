@@ -1,0 +1,2354 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:18:25.630399+00:00",
+  "commitSha": "939a2494b73154bc4b5fc90bbd5c8ad3cfa06f13",
+  "assertions": [
+    {
+      "name": "Stage-T2 exact vacuum CP-asymmetry identity |P_nu - P_nubar + 16 J sin D21 sin D31 sin D32|",
+      "computed": "1.71833709163650811684771858702195841690837781380953041198309e-86",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "QOU.StandardModel.LongBaselineNeutrinoCPBridge.vacuum_appearance_cp_asymmetry_exact"
+    },
+    {
+      "name": "Stage-T2 Cervera-Freund completion-of-the-square positivity identity residual",
+      "computed": "2.67887669831783198956824269134064287371541405036593436222295e-102",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "QOU.StandardModel.LongBaselineNeutrinoCPBridge.cervera_freund_exact_square_positivity"
+    },
+    {
+      "name": "Exact 3-flavor unitary matter evolution residual |sum_alpha P(nu_mu->nu_alpha) - 1|",
+      "computed": "3.92901915753282025136675594729960954811594060720337039792700e-100",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "Viète cubic + Sylvester spectral projector 3-flavor evolution"
+    },
+    {
+      "name": "Independent 384-bit python-flint vs 100-dps mpmath cross-certification max diff",
+      "computed": "4.53236174461086289182087237101075962846309956472146117095594e-91",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "python-flint 384-bit acb/arb vs mpmath 100-dps cross-check"
+    },
+    {
+      "name": "All Wave 25 long-baseline matter-vs-CP separation and positivity checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.LongBaselineNeutrinoCPBridge.wave25_long_baseline_cp_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "long-baseline-neutrino-cp-bridge",
+  "scriptFile": "long_baseline_neutrino_cp_bridge_probe.py",
+  "scriptHash": "a2de376117a4",
+  "scriptCommitSha": "939a2494b73154bc4b5fc90bbd5c8ad3cfa06f13",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/long_baseline_neutrino_cp_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/long_baseline_neutrino_cp_bridge_probe.py"
+  },
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 25 Zero-Fit Long-Baseline Accelerator Oscillations (T2K 295 km, NOvA 810 km, DUNE 1300 km), Cervera-Freund Matter Appearance & Vacuum/Matter CP Asymmetry (free_parameters = 0, selected = 'none'): unites Wave-16 Bring-A4 PMNS (#18933), F3 Markov ratio, promoted sigma=-1 G_F (#18946), and QOU seesaw m_3 using closed-form Viète cubic diagonalization + Sylvester spectral projectors, certifying delta_CP ~ 258 deg (+0.30 sigma T2K), T2K A_CP ~ +0.33 to +0.38, NOvA A_CP ~ +0.40 to +0.44, and DUNE 1300 km NO (+0.64 to +0.68) vs IO (-0.19 to -0.13) >0.80 ordering split.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "free_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "metadata": {
+      "wave": "Wave 25",
+      "title": "Zero-Fit Long-Baseline Accelerator Oscillations (T2K 295 km, NOvA 810 km, DUNE 1300 km), Cervera-Freund Matter Appearance & Vacuum/Matter CP Asymmetry",
+      "q0_anchor": "proton",
+      "free_parameters": 0,
+      "selected": "none",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/LongBaselineNeutrinoCPBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-wave25-long-baseline-dune-t2k-nova.md"
+    },
+    "qou_zero_fit_crust_matter_inputs_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "G_F_sigma_minus1_GeV_inv2_85dps": "0.00001166378768165458190962393494452749864114624860104605163936170357439245120313019899607",
+      "V_CC_per_g_cm3_eV_85dps": "0.00000000000003816233331962349681667930491679119884517682169920429164940856488831757517146087986631",
+      "F3_markov_dm21_over_dm31_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+      "experiment_crust_potentials": {
+        "T2K_295km_0.6GeV": {
+          "L_km": "295.0",
+          "E_GeV": "0.6",
+          "rho_g_cm3": "2.6",
+          "V_CC_eV_85dps": "0.00000000000009922206663102109172336619278365711699745973641793115828846226870962569544579828765241",
+          "A_mat_2EV_eV2_12dps": "0.000119066479957"
+        },
+        "NOvA_810km_2.0GeV": {
+          "L_km": "810.0",
+          "E_GeV": "2.0",
+          "rho_g_cm3": "2.84",
+          "V_CC_eV_85dps": "0.0000000000001083810266277307309593692259636870047203021736257401882843203242828219134869488988203",
+          "A_mat_2EV_eV2_12dps": "0.000433524106511"
+        },
+        "DUNE_1300km_2.5GeV_1stMax": {
+          "L_km": "1300.0",
+          "E_GeV": "2.5",
+          "rho_g_cm3": "2.848",
+          "V_CC_eV_85dps": "0.0000000000001086863252942877189339026604030213343110635881993338226175155928019284540883205858593",
+          "A_mat_2EV_eV2_12dps": "0.000543431626471"
+        },
+        "DUNE_1300km_0.85GeV_2ndMax": {
+          "L_km": "1300.0",
+          "E_GeV": "0.85",
+          "rho_g_cm3": "2.848",
+          "V_CC_eV_85dps": "0.0000000000001086863252942877189339026604030213343110635881993338226175155928019284540883205858593",
+          "A_mat_2EV_eV2_12dps": "0.000184766753"
+        }
+      }
+    },
+    "long_baseline_predictions_across_pmns_arms": {
+      "selected": "none",
+      "arms": [
+        {
+          "arm_id": "PMNS_W16_A_unframed_jm_upper_octant",
+          "free_parameters": 0,
+          "octant": "upper",
+          "sin2_theta23_12dps": "0.55738240969",
+          "disappearance_4s23c23_12dps": "0.986829036233",
+          "delta_CP_deg_12dps": "258.284734565",
+          "pull_sigma_delta_CP_vs_t2k23": "0.300665",
+          "J_CP_PMNS_12dps": "-0.0327030208838",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0620555904118",
+                "vacuum_NO_P_nubar_12dps": "0.0376025011175",
+                "vacuum_NO_A_CP_12dps": "0.245369833188",
+                "stage_t2_vacuum_cp_identity_residual": "1.25433573678e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.166396226436",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06695171852492440552752624799419540256244609313226393737569125203080849923912139483237",
+                    "exact_3f_P_nubar_85dps": "0.03384890444693431266595612128284557337739597562619720266922447050224057770265427128522",
+                    "A_CP_total_12dps": "0.328398903717",
+                    "A_CP_matter_12dps": "0.086182406631",
+                    "A_CP_genuine_12dps": "0.242216497086",
+                    "cervera_freund_P_nu_12dps": "0.0676167496586",
+                    "cervera_freund_P_nubar_12dps": "0.0336430203446",
+                    "cervera_freund_rel_err_nu_pct": "0.9933",
+                    "cervera_freund_rel_err_nubar_pct": "-0.608245",
+                    "cervera_freund_P_atm_nu_12dps": "0.0538678905693",
+                    "cervera_freund_P_int_nu_12dps": "0.0129368798768",
+                    "cervera_freund_P_sol_nu_12dps": "0.000811979212406"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05741353939086729107133666906449714720352852064849147363528601937211785534277391672868",
+                    "exact_3f_P_nubar_85dps": "0.04140471725069981130262360590712720390816122168118490910893823389532647237360759589943",
+                    "A_CP_total_12dps": "0.162002677281",
+                    "A_CP_matter_12dps": "-0.0847205403768",
+                    "A_CP_genuine_12dps": "0.246723217658",
+                    "cervera_freund_P_nu_12dps": "0.0574182559353",
+                    "cervera_freund_P_nubar_12dps": "0.0414623898851",
+                    "cervera_freund_rel_err_nu_pct": "0.00821504",
+                    "cervera_freund_rel_err_nubar_pct": "0.13929",
+                    "cervera_freund_P_atm_nu_12dps": "0.0446694874096",
+                    "cervera_freund_P_int_nu_12dps": "0.0119367893133",
+                    "cervera_freund_P_sol_nu_12dps": "0.000811979212406"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0541959583665",
+                "vacuum_NO_P_nubar_12dps": "0.0357995756401",
+                "vacuum_NO_A_CP_12dps": "0.204414395997",
+                "stage_t2_vacuum_cp_identity_residual": "9.4365337661e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.389406073834",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06391672661429253519837715319717639934698205114374919605334535343780482613487339773566",
+                    "exact_3f_P_nubar_85dps": "0.02769655860065990502337366226720963405848266670959861760113173714989364348228388471337",
+                    "A_CP_total_12dps": "0.395359340391",
+                    "A_CP_matter_12dps": "0.19751313257",
+                    "A_CP_genuine_12dps": "0.197846207821",
+                    "cervera_freund_P_nu_12dps": "0.0653178794477",
+                    "cervera_freund_P_nubar_12dps": "0.0274287321759",
+                    "cervera_freund_rel_err_nu_pct": "2.19215",
+                    "cervera_freund_rel_err_nubar_pct": "-0.967003",
+                    "cervera_freund_P_atm_nu_12dps": "0.0551016712935",
+                    "cervera_freund_P_int_nu_12dps": "0.00967328938962",
+                    "cervera_freund_P_sol_nu_12dps": "0.00054291876466"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04458728537471774765437853895458268234311492731827897010937342335058637830996872097807",
+                    "exact_3f_P_nubar_85dps": "0.04405954715130005423003773062433483040014703562630602242945028185685277653266627311677",
+                    "A_CP_total_12dps": "0.00595326655651",
+                    "A_CP_matter_12dps": "-0.196521159907",
+                    "A_CP_genuine_12dps": "0.202474426464",
+                    "cervera_freund_P_nu_12dps": "0.0440623506236",
+                    "cervera_freund_P_nubar_12dps": "0.0440609013198",
+                    "cervera_freund_rel_err_nu_pct": "-1.17732",
+                    "cervera_freund_rel_err_nubar_pct": "0.0030735",
+                    "cervera_freund_P_atm_nu_12dps": "0.0348888187366",
+                    "cervera_freund_P_int_nu_12dps": "0.00863061312234",
+                    "cervera_freund_P_sol_nu_12dps": "0.00054291876466"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0628211194978",
+                "vacuum_NO_P_nubar_12dps": "0.0370333379007",
+                "vacuum_NO_A_CP_12dps": "0.258253685102",
+                "stage_t2_vacuum_cp_identity_residual": "1.32279957105e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.825718852575",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08879016097430065654919091638930934821614893507811995859473292723928484696765106598266",
+                    "exact_3f_P_nubar_85dps": "0.01946081332763443089485257221696004674265236905655472198925686291599796853036071320405",
+                    "A_CP_total_12dps": "0.640450103047",
+                    "A_CP_matter_12dps": "0.41037568905",
+                    "A_CP_genuine_12dps": "0.230074413998",
+                    "cervera_freund_P_nu_12dps": "0.0911035056868",
+                    "cervera_freund_P_nubar_12dps": "0.0186972377169",
+                    "cervera_freund_rel_err_nu_pct": "2.60541",
+                    "cervera_freund_rel_err_nubar_pct": "-3.92366",
+                    "cervera_freund_P_atm_nu_12dps": "0.0742559762663",
+                    "cervera_freund_P_int_nu_12dps": "0.015975820747",
+                    "cervera_freund_P_sol_nu_12dps": "0.000871708673464"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03932002744830797258499308026545659493791588853419252520529004709603342025281577092798",
+                    "exact_3f_P_nubar_85dps": "0.05720266620192087689695831332297611473073229600095620189838928955959553041595565032912",
+                    "A_CP_total_12dps": "-0.185268749528",
+                    "A_CP_matter_12dps": "-0.443391697431",
+                    "A_CP_genuine_12dps": "0.258122947904",
+                    "cervera_freund_P_nu_12dps": "0.0389532934979",
+                    "cervera_freund_P_nubar_12dps": "0.0580338238231",
+                    "cervera_freund_rel_err_nu_pct": "-0.93269",
+                    "cervera_freund_rel_err_nubar_pct": "1.45301",
+                    "cervera_freund_P_atm_nu_12dps": "0.0283757668346",
+                    "cervera_freund_P_int_nu_12dps": "0.00970581798981",
+                    "cervera_freund_P_sol_nu_12dps": "0.000871708673464"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0936985391091",
+                "vacuum_NO_P_nubar_12dps": "0.0187074104415",
+                "vacuum_NO_A_CP_12dps": "0.667145546721",
+                "stage_t2_vacuum_cp_identity_residual": "3.84671447837e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.20989461451",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.1004287049558588370742358973546152056386131849650090278154288363738338716071658228948",
+                    "exact_3f_P_nubar_85dps": "0.01096946492531285344450296121492086219344037204552452090766896543471998423777401359935",
+                    "A_CP_total_12dps": "0.803058435574",
+                    "A_CP_matter_12dps": "0.176880490002",
+                    "A_CP_genuine_12dps": "0.626177945572",
+                    "cervera_freund_P_nu_12dps": "0.103262712342",
+                    "cervera_freund_P_nubar_12dps": "0.0106621566161",
+                    "cervera_freund_rel_err_nu_pct": "2.82191",
+                    "cervera_freund_rel_err_nubar_pct": "-2.80149",
+                    "cervera_freund_P_atm_nu_12dps": "0.0550274507776",
+                    "cervera_freund_P_int_nu_12dps": "0.0406945290951",
+                    "cervera_freund_P_sol_nu_12dps": "0.00754073246941"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07745552669394033561749495321955041781671993708125418045652975304776554016038243412305",
+                    "exact_3f_P_nubar_85dps": "0.01977932846640186718484032376691760934614846938087353053846804483000620810550495887422",
+                    "A_CP_total_12dps": "0.593163821064",
+                    "A_CP_matter_12dps": "-0.126140890583",
+                    "A_CP_genuine_12dps": "0.719304711647",
+                    "cervera_freund_P_nu_12dps": "0.0795535646093",
+                    "cervera_freund_P_nubar_12dps": "0.0191845400604",
+                    "cervera_freund_rel_err_nu_pct": "2.7087",
+                    "cervera_freund_rel_err_nubar_pct": "-3.00712",
+                    "cervera_freund_P_atm_nu_12dps": "0.0384085102377",
+                    "cervera_freund_P_int_nu_12dps": "0.0336043219022",
+                    "cervera_freund_P_sol_nu_12dps": "0.00754073246941"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0623660032993",
+                "vacuum_NO_P_nubar_12dps": "0.0374990754808",
+                "vacuum_NO_A_CP_12dps": "0.249005239091",
+                "stage_t2_vacuum_cp_identity_residual": "1.27556382964e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.17100066626",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06739678735489752069413997015704245425668753983232837041497795877647862756673873402503",
+                    "exact_3f_P_nubar_85dps": "0.03366626802812186512560093369111503284600355064484815247576068505019377133628477435231",
+                    "A_CP_total_12dps": "0.333757169709",
+                    "A_CP_matter_12dps": "0.0880779875736",
+                    "A_CP_genuine_12dps": "0.245679182135",
+                    "cervera_freund_P_nu_12dps": "0.0680276818826",
+                    "cervera_freund_P_nubar_12dps": "0.0334404881026",
+                    "cervera_freund_rel_err_nu_pct": "0.93609",
+                    "cervera_freund_rel_err_nubar_pct": "-0.670641",
+                    "cervera_freund_P_atm_nu_12dps": "0.0539653883586",
+                    "cervera_freund_P_int_nu_12dps": "0.0132239180955",
+                    "cervera_freund_P_sol_nu_12dps": "0.000838375428451"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05749876205773575772729654059581800654881954891236809549877075218960027716329589191425",
+                    "exact_3f_P_nubar_85dps": "0.0414020170601277556443843401244536529659527328633806893259013995427672371344216718771",
+                    "A_CP_total_12dps": "0.162756503449",
+                    "A_CP_matter_12dps": "-0.0882809375654",
+                    "A_CP_genuine_12dps": "0.251037441014",
+                    "cervera_freund_P_nu_12dps": "0.0575798039251",
+                    "cervera_freund_P_nubar_12dps": "0.0415025529947",
+                    "cervera_freund_rel_err_nu_pct": "0.140945",
+                    "cervera_freund_rel_err_nubar_pct": "0.242829",
+                    "cervera_freund_P_atm_nu_12dps": "0.0446900165522",
+                    "cervera_freund_P_int_nu_12dps": "0.0120514119444",
+                    "cervera_freund_P_sol_nu_12dps": "0.000838375428451"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0550446742707",
+                "vacuum_NO_P_nubar_12dps": "0.0361217349018",
+                "vacuum_NO_A_CP_12dps": "0.207564820648",
+                "stage_t2_vacuum_cp_identity_residual": "9.70663412288e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.399679025184",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06513392584475809442795548860566990316501146660650663601134807694676059334444555947743",
+                    "exact_3f_P_nubar_85dps": "0.02778985847273527197957716903006068398667824276352943141351541848218086556757805789193",
+                    "A_CP_total_12dps": "0.401878460357",
+                    "A_CP_matter_12dps": "0.201226514137",
+                    "A_CP_genuine_12dps": "0.200651946219",
+                    "cervera_freund_P_nu_12dps": "0.0665510026964",
+                    "cervera_freund_P_nubar_12dps": "0.0275021299046",
+                    "cervera_freund_rel_err_nu_pct": "2.17564",
+                    "cervera_freund_rel_err_nubar_pct": "-1.03537",
+                    "cervera_freund_P_atm_nu_12dps": "0.0559768068809",
+                    "cervera_freund_P_int_nu_12dps": "0.010013627583",
+                    "cervera_freund_P_sol_nu_12dps": "0.000560568232513"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04535564197757592634571749768912048094206844126159640772392672243741071698736129513229",
+                    "exact_3f_P_nubar_85dps": "0.04515656624323437377589869479757589026706896119842540318926479566062531037518444470658",
+                    "A_CP_total_12dps": "0.00219943517294",
+                    "A_CP_matter_12dps": "-0.203738986696",
+                    "A_CP_genuine_12dps": "0.205938421869",
+                    "cervera_freund_P_nu_12dps": "0.0448515081623",
+                    "cervera_freund_P_nubar_12dps": "0.0451982948504",
+                    "cervera_freund_rel_err_nu_pct": "-1.11151",
+                    "cervera_freund_rel_err_nubar_pct": "0.0924087",
+                    "cervera_freund_P_atm_nu_12dps": "0.0354195540398",
+                    "cervera_freund_P_int_nu_12dps": "0.00887138589003",
+                    "cervera_freund_P_sol_nu_12dps": "0.000560568232513"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0628627275802",
+                "vacuum_NO_P_nubar_12dps": "0.0367608995359",
+                "vacuum_NO_A_CP_12dps": "0.262004393936",
+                "stage_t2_vacuum_cp_identity_residual": "1.33890877006e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.850382013131",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08957682372970760440304890945582360279930292671187034071412948267891982880647855742361",
+                    "exact_3f_P_nubar_85dps": "0.01897429920448192656371111920484708936225716582540602557526221727320112386768597802384",
+                    "A_CP_total_12dps": "0.650408053061",
+                    "A_CP_matter_12dps": "0.418094027437",
+                    "A_CP_genuine_12dps": "0.232314025624",
+                    "cervera_freund_P_nu_12dps": "0.0918868036766",
+                    "cervera_freund_P_nubar_12dps": "0.0181977154371",
+                    "cervera_freund_rel_err_nu_pct": "2.57877",
+                    "cervera_freund_rel_err_nubar_pct": "-4.09282",
+                    "cervera_freund_P_atm_nu_12dps": "0.0746625088186",
+                    "cervera_freund_P_int_nu_12dps": "0.0163242482541",
+                    "cervera_freund_P_sol_nu_12dps": "0.000900046603945"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03844150083911580277877671136220608266217403097905866901509808393779697858354445009364",
+                    "exact_3f_P_nubar_85dps": "0.05765912319175055365230566815833965308664736324623830765186812139368412999401730713109",
+                    "A_CP_total_12dps": "-0.19997396007",
+                    "A_CP_matter_12dps": "-0.462013462912",
+                    "A_CP_genuine_12dps": "0.262039502842",
+                    "cervera_freund_P_nu_12dps": "0.0381247436523",
+                    "cervera_freund_P_nubar_12dps": "0.0585880722975",
+                    "cervera_freund_rel_err_nu_pct": "-0.823998",
+                    "cervera_freund_rel_err_nubar_pct": "1.61111",
+                    "cervera_freund_P_atm_nu_12dps": "0.0276052066883",
+                    "cervera_freund_P_int_nu_12dps": "0.00961949036009",
+                    "cervera_freund_P_sol_nu_12dps": "0.000900046603945"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.093264838451",
+                "vacuum_NO_P_nubar_12dps": "0.0185359105326",
+                "vacuum_NO_A_CP_12dps": "0.668411693104",
+                "stage_t2_vacuum_cp_identity_residual": "3.83326473523e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.286881957072",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.1036502192673954564790334417181658740774466293326194226051625853125759537489883862213",
+                    "exact_3f_P_nubar_85dps": "0.009940864363839208386733235622799280454816781728874387626607816427852293556861999965368",
+                    "A_CP_total_12dps": "0.824971044451",
+                    "A_CP_matter_12dps": "0.211989417068",
+                    "A_CP_genuine_12dps": "0.612981627383",
+                    "cervera_freund_P_nu_12dps": "0.105959654625",
+                    "cervera_freund_P_nubar_12dps": "0.00980812985654",
+                    "cervera_freund_rel_err_nu_pct": "2.2281",
+                    "cervera_freund_rel_err_nubar_pct": "-1.33524",
+                    "cervera_freund_P_atm_nu_12dps": "0.0563149786129",
+                    "cervera_freund_P_int_nu_12dps": "0.0418588057361",
+                    "cervera_freund_P_sol_nu_12dps": "0.00778587027634"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07106549511005437772263980055368359044883309409395615137766485158114604854907500871956",
+                    "exact_3f_P_nubar_85dps": "0.02134201976433039422436155528749013908051332187765946666894015861481286379625890818115",
+                    "A_CP_total_12dps": "0.538089087379",
+                    "A_CP_matter_12dps": "-0.21311502471",
+                    "A_CP_genuine_12dps": "0.751204112089",
+                    "cervera_freund_P_nu_12dps": "0.0739565680463",
+                    "cervera_freund_P_nubar_12dps": "0.0206484172645",
+                    "cervera_freund_rel_err_nu_pct": "4.06818",
+                    "cervera_freund_rel_err_nubar_pct": "-3.24994",
+                    "cervera_freund_P_atm_nu_12dps": "0.0346919073909",
+                    "cervera_freund_P_int_nu_12dps": "0.031478790379",
+                    "cervera_freund_P_sol_nu_12dps": "0.00778587027634"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_B_unframed_half_jm_c5",
+          "free_parameters": 0,
+          "octant": "upper",
+          "sin2_theta23_12dps": "0.523342572929",
+          "disappearance_4s23c23_12dps": "0.997820497156",
+          "delta_CP_deg_12dps": "258.41342602",
+          "pull_sigma_delta_CP_vs_t2k23": "0.304124",
+          "J_CP_PMNS_12dps": "-0.0323927982483",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0576003314172",
+                "vacuum_NO_P_nubar_12dps": "0.0333792054585",
+                "vacuum_NO_A_CP_12dps": "0.266226085453",
+                "stage_t2_vacuum_cp_identity_residual": "7.19890790467e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.165348577756",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06210602519606485037669437625435816356481599204733714549447688350221258845288835615061",
+                    "exact_3f_P_nubar_85dps": "0.03000192101290939828599600830122366975041436321609463904285759330279177045876061050929",
+                    "A_CP_total_12dps": "0.3485486921",
+                    "A_CP_matter_12dps": "0.0859867105516",
+                    "A_CP_genuine_12dps": "0.262561981548",
+                    "cervera_freund_P_nu_12dps": "0.0627246231061",
+                    "cervera_freund_P_nubar_12dps": "0.0298217577458",
+                    "cervera_freund_rel_err_nu_pct": "0.996035",
+                    "cervera_freund_rel_err_nubar_pct": "-0.600506",
+                    "cervera_freund_P_atm_nu_12dps": "0.0490412816323",
+                    "cervera_freund_P_int_nu_12dps": "0.0128097259747",
+                    "cervera_freund_P_sol_nu_12dps": "0.000873615499028"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05333773431333104035431170053021671039307211865125752172054065909732215397708318948446",
+                    "exact_3f_P_nubar_85dps": "0.03682069901794077128318935266426423221233975251636374988959779916232284294443438632301",
+                    "A_CP_total_12dps": "0.183200114344",
+                    "A_CP_matter_12dps": "-0.0846566988323",
+                    "A_CP_genuine_12dps": "0.267856813177",
+                    "cervera_freund_P_nu_12dps": "0.053358072507",
+                    "cervera_freund_P_nubar_12dps": "0.0368694148719",
+                    "cervera_freund_rel_err_nu_pct": "0.038131",
+                    "cervera_freund_rel_err_nubar_pct": "0.132306",
+                    "cervera_freund_P_atm_nu_12dps": "0.0406670632406",
+                    "cervera_freund_P_int_nu_12dps": "0.0118173937673",
+                    "cervera_freund_P_sol_nu_12dps": "0.000873615499028"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0501250807403",
+                "vacuum_NO_P_nubar_12dps": "0.0319032071014",
+                "vacuum_NO_A_CP_12dps": "0.22214133829",
+                "stage_t2_vacuum_cp_identity_residual": "5.41583369822e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.38835976889",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05904888958633377240155336335474499909114179936857378000647282784754428430709198721172",
+                    "exact_3f_P_nubar_85dps": "0.02460535094334152975421376694282281805088948808888009984607885524174147841045293633129",
+                    "A_CP_total_12dps": "0.41173691166",
+                    "A_CP_matter_12dps": "0.197118703931",
+                    "A_CP_genuine_12dps": "0.21461820773",
+                    "cervera_freund_P_nu_12dps": "0.0603336318381",
+                    "cervera_freund_P_nubar_12dps": "0.0243666822215",
+                    "cervera_freund_rel_err_nu_pct": "2.17573",
+                    "cervera_freund_rel_err_nubar_pct": "-0.969987",
+                    "cervera_freund_P_atm_nu_12dps": "0.0501645145513",
+                    "cervera_freund_P_int_nu_12dps": "0.00958498626434",
+                    "cervera_freund_P_sol_nu_12dps": "0.000584131022412"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04135614637467365284939840089966520621450341603929304058065210675357829761317863844127",
+                    "exact_3f_P_nubar_85dps": "0.03946673826143599698636792535293054646193681444760278179314477364925653954490043202542",
+                    "A_CP_total_12dps": "0.0233771427702",
+                    "A_CP_matter_12dps": "-0.196594416203",
+                    "A_CP_genuine_12dps": "0.219971558974",
+                    "cervera_freund_P_nu_12dps": "0.040886064612",
+                    "cervera_freund_P_nubar_12dps": "0.0394627273172",
+                    "cervera_freund_rel_err_nu_pct": "-1.13667",
+                    "cervera_freund_rel_err_nubar_pct": "-0.0101628",
+                    "cervera_freund_P_atm_nu_12dps": "0.0317627508224",
+                    "cervera_freund_P_int_nu_12dps": "0.00853918276717",
+                    "cervera_freund_P_sol_nu_12dps": "0.000584131022412"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0583821260281",
+                "vacuum_NO_P_nubar_12dps": "0.0328389687304",
+                "vacuum_NO_A_CP_12dps": "0.28001371136",
+                "stage_t2_vacuum_cp_identity_residual": "7.59183686561e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.819505518976",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08226293811197479051066290828804519903952562248166781983811162246946128020783776374886",
+                    "exact_3f_P_nubar_85dps": "0.01708174885259377970513740127016767740967881786896795353688785010251821757409069830012",
+                    "A_CP_total_12dps": "0.656111476627",
+                    "A_CP_matter_12dps": "0.407766845812",
+                    "A_CP_genuine_12dps": "0.248344630815",
+                    "cervera_freund_P_nu_12dps": "0.0843559595244",
+                    "cervera_freund_P_nubar_12dps": "0.016420537849",
+                    "cervera_freund_rel_err_nu_pct": "2.54431",
+                    "cervera_freund_rel_err_nubar_pct": "-3.87086",
+                    "cervera_freund_P_atm_nu_12dps": "0.0676025774625",
+                    "cervera_freund_P_int_nu_12dps": "0.015815503116",
+                    "cervera_freund_P_sol_nu_12dps": "0.00093787894584"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03669083763189731878558068094200086733048429263865981787261892660793628357916481578184",
+                    "exact_3f_P_nubar_85dps": "0.05102270850378562102871924480448940668930388409319428952298442901806951061321628664535",
+                    "A_CP_total_12dps": "-0.163394042349",
+                    "A_CP_matter_12dps": "-0.444768271637",
+                    "A_CP_genuine_12dps": "0.281374229288",
+                    "cervera_freund_P_nu_12dps": "0.0363818170956",
+                    "cervera_freund_P_nubar_12dps": "0.0517303844821",
+                    "cervera_freund_rel_err_nu_pct": "-0.842228",
+                    "cervera_freund_rel_err_nubar_pct": "1.38698",
+                    "cervera_freund_P_atm_nu_12dps": "0.0258332739255",
+                    "cervera_freund_P_int_nu_12dps": "0.00961066422419",
+                    "cervera_freund_P_sol_nu_12dps": "0.00093787894584"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0896060603847",
+                "vacuum_NO_P_nubar_12dps": "0.0153263016441",
+                "vacuum_NO_A_CP_12dps": "0.707882271059",
+                "stage_t2_vacuum_cp_identity_residual": "2.20771380845e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.190552265678",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09581909437008832316810085764166064398808965148517169744200176117143611686128975159337",
+                    "exact_3f_P_nubar_85dps": "0.008736341878407328361974902600378336180407996993462098385506118789428426000565785134037",
+                    "A_CP_total_12dps": "0.832885937033",
+                    "A_CP_matter_12dps": "0.17215887065",
+                    "A_CP_genuine_12dps": "0.660727066382",
+                    "cervera_freund_P_nu_12dps": "0.0984896649322",
+                    "cervera_freund_P_nubar_12dps": "0.00861390654588",
+                    "cervera_freund_rel_err_nu_pct": "2.7871",
+                    "cervera_freund_rel_err_nubar_pct": "-1.40145",
+                    "cervera_freund_P_atm_nu_12dps": "0.0500969442569",
+                    "cervera_freund_P_int_nu_12dps": "0.0402795810054",
+                    "cervera_freund_P_sol_nu_12dps": "0.00811313966989"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.0743267733870797264582858588936247658488996469146641780256666452639394340669640918671",
+                    "exact_3f_P_nubar_85dps": "0.01618683500255515077511299989148364918047684212540348820411086997132940964794988290472",
+                    "A_CP_total_12dps": "0.642333671355",
+                    "A_CP_matter_12dps": "-0.122916045835",
+                    "A_CP_genuine_12dps": "0.765249717191",
+                    "cervera_freund_P_nu_12dps": "0.0763503578417",
+                    "cervera_freund_P_nubar_12dps": "0.0157431667622",
+                    "cervera_freund_rel_err_nu_pct": "2.72255",
+                    "cervera_freund_rel_err_nubar_pct": "-2.74092",
+                    "cervera_freund_P_atm_nu_12dps": "0.0349670749631",
+                    "cervera_freund_P_int_nu_12dps": "0.0332701432087",
+                    "cervera_freund_P_sol_nu_12dps": "0.00811313966989"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0579080323645",
+                "vacuum_NO_P_nubar_12dps": "0.0332769935763",
+                "vacuum_NO_A_CP_12dps": "0.270121530745",
+                "stage_t2_vacuum_cp_identity_residual": "7.32074058548e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.169765236007",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06253844081274212144183013121520765351124661040465792409205293886466915388301976496695",
+                    "exact_3f_P_nubar_85dps": "0.02982907791982759440574008780683317704026187388071660481659520207637702032228864607349",
+                    "A_CP_total_12dps": "0.354121917983",
+                    "A_CP_matter_12dps": "0.0878633621416",
+                    "A_CP_genuine_12dps": "0.266258555841",
+                    "cervera_freund_P_nu_12dps": "0.0631252302497",
+                    "cervera_freund_P_nubar_12dps": "0.0296323131284",
+                    "cervera_freund_rel_err_nu_pct": "0.938286",
+                    "cervera_freund_rel_err_nubar_pct": "-0.659641",
+                    "cervera_freund_P_atm_nu_12dps": "0.0491300435365",
+                    "cervera_freund_P_int_nu_12dps": "0.0130931712957",
+                    "cervera_freund_P_sol_nu_12dps": "0.000902015417524"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05342769362479394820832222668183222709642820902751783935703000920296549901412908686471",
+                    "exact_3f_P_nubar_85dps": "0.036794609230241263147270486948991542451027013997160315970883283702614979682393960781",
+                    "A_CP_total_12dps": "0.184356681976",
+                    "A_CP_matter_12dps": "-0.0882184616438",
+                    "A_CP_genuine_12dps": "0.272575143619",
+                    "cervera_freund_P_nu_12dps": "0.0535198063591",
+                    "cervera_freund_P_nubar_12dps": "0.0368799426266",
+                    "cervera_freund_rel_err_nu_pct": "0.172406",
+                    "cervera_freund_rel_err_nubar_pct": "0.231918",
+                    "cervera_freund_P_atm_nu_12dps": "0.0406857529546",
+                    "cervera_freund_P_int_nu_12dps": "0.0119320379869",
+                    "cervera_freund_P_sol_nu_12dps": "0.000902015417524"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0509235493302",
+                "vacuum_NO_P_nubar_12dps": "0.0321801139937",
+                "vacuum_NO_A_CP_12dps": "0.225542829122",
+                "stage_t2_vacuum_cp_identity_residual": "5.57085021704e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.398492186537",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06018687564346137747818833427241469513318030982261562969694201173660787407687607816736",
+                    "exact_3f_P_nubar_85dps": "0.02467742991139907880536657861378037072793160027276274252363124476766407095507740276355",
+                    "A_CP_total_12dps": "0.418426162801",
+                    "A_CP_matter_12dps": "0.200798625042",
+                    "A_CP_genuine_12dps": "0.217627537758",
+                    "cervera_freund_P_nu_12dps": "0.0614859896361",
+                    "cervera_freund_P_nubar_12dps": "0.0244214683207",
+                    "cervera_freund_rel_err_nu_pct": "2.15847",
+                    "cervera_freund_rel_err_nubar_pct": "-1.03723",
+                    "cervera_freund_P_atm_nu_12dps": "0.0509612372437",
+                    "cervera_freund_P_int_nu_12dps": "0.00992163215396",
+                    "cervera_freund_P_sol_nu_12dps": "0.00060312023843"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04207705032566230707806259211036550589636842332062418047845831047981202482841186939698",
+                    "exact_3f_P_nubar_85dps": "0.04043231068181661094753096885196236681226772125565273711145384645861621039400518463218",
+                    "A_CP_total_12dps": "0.0199339762636",
+                    "A_CP_matter_12dps": "-0.203839848167",
+                    "A_CP_genuine_12dps": "0.22377382443",
+                    "cervera_freund_P_nu_12dps": "0.0416271570286",
+                    "cervera_freund_P_nubar_12dps": "0.0404633178782",
+                    "cervera_freund_rel_err_nu_pct": "-1.06921",
+                    "cervera_freund_rel_err_nubar_pct": "0.0766892",
+                    "cervera_freund_P_atm_nu_12dps": "0.0322459317897",
+                    "cervera_freund_P_int_nu_12dps": "0.00877810500042",
+                    "cervera_freund_P_sol_nu_12dps": "0.00060312023843"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0584423362424",
+                "vacuum_NO_P_nubar_12dps": "0.0325881115592",
+                "vacuum_NO_A_CP_12dps": "0.284017329449",
+                "stage_t2_vacuum_cp_identity_residual": "7.6842910919e-88",
+                "NO_vs_IO_delta_A_CP_12dps": "0.843811094016",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08301227352357855359121773895231816006612617395555008936259217994953855430229820318963",
+                    "exact_3f_P_nubar_85dps": "0.01664301775855753604770269387414156196074063503256562833610448072751317887592753079521",
+                    "A_CP_total_12dps": "0.665988277302",
+                    "A_CP_matter_12dps": "0.41531359468",
+                    "A_CP_genuine_12dps": "0.250674682622",
+                    "cervera_freund_P_nu_12dps": "0.0851005066655",
+                    "cervera_freund_P_nubar_12dps": "0.0159718029757",
+                    "cervera_freund_rel_err_nu_pct": "2.51557",
+                    "cervera_freund_rel_err_nubar_pct": "-4.03301",
+                    "cervera_freund_P_atm_nu_12dps": "0.0679726843514",
+                    "cervera_freund_P_int_nu_12dps": "0.0161594543423",
+                    "cervera_freund_P_sol_nu_12dps": "0.000968367971791"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03588780629088144842689440179002065017714289671400425013137305730974805584822868139325",
+                    "exact_3f_P_nubar_85dps": "0.05141163966904198514550400689613394872338047905248149884608936772888096821871034519002",
+                    "A_CP_total_12dps": "-0.177822816714",
+                    "A_CP_matter_12dps": "-0.463568231818",
+                    "A_CP_genuine_12dps": "0.285745415104",
+                    "cervera_freund_P_nu_12dps": "0.0356263292453",
+                    "cervera_freund_P_nubar_12dps": "0.0522027919909",
+                    "cervera_freund_rel_err_nu_pct": "-0.728596",
+                    "cervera_freund_rel_err_nubar_pct": "1.53886",
+                    "cervera_freund_P_atm_nu_12dps": "0.0251317566255",
+                    "cervera_freund_P_int_nu_12dps": "0.00952620464803",
+                    "cervera_freund_P_sol_nu_12dps": "0.000968367971791"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0892827500847",
+                "vacuum_NO_P_nubar_12dps": "0.0152627048427",
+                "vacuum_NO_A_CP_12dps": "0.708017821467",
+                "stage_t2_vacuum_cp_identity_residual": "2.19999470588e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.2584573349",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09891170074927539826727690314464490440654416868342704696763198653876571001442704808357",
+                    "exact_3f_P_nubar_85dps": "0.007949316991429227801775871398427542732577695618788290782535884189309666691499745018741",
+                    "A_CP_total_12dps": "0.851221387191",
+                    "A_CP_matter_12dps": "0.20590669676",
+                    "A_CP_genuine_12dps": "0.645314690431",
+                    "cervera_freund_P_nu_12dps": "0.101070669945",
+                    "cervera_freund_P_nubar_12dps": "0.00801827506754",
+                    "cervera_freund_rel_err_nu_pct": "2.18272",
+                    "cervera_freund_rel_err_nubar_pct": "0.867472",
+                    "cervera_freund_P_atm_nu_12dps": "0.0512691085001",
+                    "cervera_freund_P_int_nu_12dps": "0.0414246758755",
+                    "cervera_freund_P_sol_nu_12dps": "0.00837688556912"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.06834311281091747738702087545688782857641686157523584279629148244365397526834481722062",
+                    "exact_3f_P_nubar_85dps": "0.01747388276052954337910594694276744783954938225224938592540732687108544971627869693278",
+                    "A_CP_total_12dps": "0.592764052291",
+                    "A_CP_matter_12dps": "-0.208329432171",
+                    "A_CP_genuine_12dps": "0.801093484462",
+                    "cervera_freund_P_nu_12dps": "0.0711358846613",
+                    "cervera_freund_P_nubar_12dps": "0.0168663369964",
+                    "cervera_freund_rel_err_nu_pct": "4.0864",
+                    "cervera_freund_rel_err_nubar_pct": "-3.47688",
+                    "cervera_freund_P_atm_nu_12dps": "0.0315834829012",
+                    "cervera_freund_P_int_nu_12dps": "0.031175516191",
+                    "cervera_freund_P_sol_nu_12dps": "0.00837688556912"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_C_ribbon_lower_octant",
+          "free_parameters": 0,
+          "octant": "lower",
+          "sin2_theta23_12dps": "0.453930630562",
+          "disappearance_4s23c23_12dps": "0.991510452798",
+          "delta_CP_deg_12dps": "259.063532303",
+          "pull_sigma_delta_CP_vs_t2k23": "0.3216",
+          "J_CP_PMNS_12dps": "-0.0328132776717",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0532465922114",
+                "vacuum_NO_P_nubar_12dps": "0.0287110604084",
+                "vacuum_NO_A_CP_12dps": "0.29936840574",
+                "stage_t2_vacuum_cp_identity_residual": "2.10293107196e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.162784585446",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05733759956955751324202362015929921820944081575024310538099175350952065995244010434273",
+                    "exact_3f_P_nubar_85dps": "0.02575132725231050852695731969570038507844265094205423090237271371545519204692133061263",
+                    "A_CP_total_12dps": "0.380150202023",
+                    "A_CP_matter_12dps": "0.0853107541474",
+                    "A_CP_genuine_12dps": "0.294839447876",
+                    "cervera_freund_P_nu_12dps": "0.0579378925995",
+                    "cervera_freund_P_nubar_12dps": "0.0255785811234",
+                    "cervera_freund_rel_err_nu_pct": "1.04694",
+                    "cervera_freund_rel_err_nubar_pct": "-0.670824",
+                    "cervera_freund_P_atm_nu_12dps": "0.0439597638579",
+                    "cervera_freund_P_int_nu_12dps": "0.0129818076338",
+                    "cervera_freund_P_sol_nu_12dps": "0.0009963211079"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04938051844139043531519892194828655934524393333586519504210308686095207998563733465763",
+                    "exact_3f_P_nubar_85dps": "0.03174633082882856735608046228176424724121622302852969423709010304936307730254190020238",
+                    "A_CP_total_12dps": "0.217365616577",
+                    "A_CP_matter_12dps": "-0.0841738130813",
+                    "A_CP_genuine_12dps": "0.301539429658",
+                    "cervera_freund_P_nu_12dps": "0.0494151496155",
+                    "cervera_freund_P_nubar_12dps": "0.0317842649806",
+                    "cervera_freund_rel_err_nu_pct": "0.0701312",
+                    "cervera_freund_rel_err_nubar_pct": "0.119491",
+                    "cervera_freund_P_atm_nu_12dps": "0.0364532580991",
+                    "cervera_freund_P_int_nu_12dps": "0.0119655704085",
+                    "cervera_freund_P_sol_nu_12dps": "0.0009963211079"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0461019850745",
+                "vacuum_NO_P_nubar_12dps": "0.0276435797578",
+                "vacuum_NO_A_CP_12dps": "0.250298514341",
+                "stage_t2_vacuum_cp_identity_residual": "1.5820628789e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.384654535766",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05417162095422205635385937422287525837935464909745199600427129004648296439038683242",
+                    "exact_3f_P_nubar_85dps": "0.02123246044170465743163833516021725825643792305966551181142354258608010874961538241339",
+                    "A_CP_total_12dps": "0.436835246882",
+                    "A_CP_matter_12dps": "0.195648505682",
+                    "A_CP_genuine_12dps": "0.2411867412",
+                    "cervera_freund_P_nu_12dps": "0.0553811149713",
+                    "cervera_freund_P_nubar_12dps": "0.0209970715977",
+                    "cervera_freund_rel_err_nu_pct": "2.23271",
+                    "cervera_freund_rel_err_nubar_pct": "-1.10863",
+                    "cervera_freund_P_atm_nu_12dps": "0.0449666105844",
+                    "cervera_freund_P_int_nu_12dps": "0.00974832794193",
+                    "cervera_freund_P_sol_nu_12dps": "0.000666176444965"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03818940801981498565487386267161631287679301342232623347751523669446598427610772837854",
+                    "exact_3f_P_nubar_85dps": "0.03440155970340849229756917138971581637290879485728732532421066107079471532343068244298",
+                    "A_CP_total_12dps": "0.0521807111161",
+                    "A_CP_matter_12dps": "-0.195910435078",
+                    "A_CP_genuine_12dps": "0.248091146194",
+                    "cervera_freund_P_nu_12dps": "0.0377579537352",
+                    "cervera_freund_P_nubar_12dps": "0.0344112983435",
+                    "cervera_freund_rel_err_nu_pct": "-1.12977",
+                    "cervera_freund_rel_err_nubar_pct": "0.0283087",
+                    "cervera_freund_P_atm_nu_12dps": "0.0284715851453",
+                    "cervera_freund_P_int_nu_12dps": "0.00862019214491",
+                    "cervera_freund_P_sol_nu_12dps": "0.000666176444965"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0540614721851",
+                "vacuum_NO_P_nubar_12dps": "0.0281867482234",
+                "vacuum_NO_A_CP_12dps": "0.314593116218",
+                "stage_t2_vacuum_cp_identity_residual": "2.21771272107e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.805703303901",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.07569486895154116921927749003209263000517776225239759691614234722781817943315687566101",
+                    "exact_3f_P_nubar_85dps": "0.01444564025356753304658170633968994550017984958337913943272991700803443579020641912684",
+                    "A_CP_total_12dps": "0.679486162638",
+                    "A_CP_matter_12dps": "0.402254044237",
+                    "A_CP_genuine_12dps": "0.277232118401",
+                    "cervera_freund_P_nu_12dps": "0.077678545997",
+                    "cervera_freund_P_nubar_12dps": "0.0138579881245",
+                    "cervera_freund_rel_err_nu_pct": "2.62062",
+                    "cervera_freund_rel_err_nubar_pct": "-4.06802",
+                    "cervera_freund_P_atm_nu_12dps": "0.0605977911368",
+                    "cervera_freund_P_int_nu_12dps": "0.0160111440401",
+                    "cervera_freund_P_sol_nu_12dps": "0.00106961082013"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03426310179408295697056681860111195057387829486374772696714621206930447423410792239529",
+                    "exact_3f_P_nubar_85dps": "0.04416164973657788105130445739671757545172861644441181456208132921386392810156087303788",
+                    "A_CP_total_12dps": "-0.126217141263",
+                    "A_CP_matter_12dps": "-0.444973104867",
+                    "A_CP_genuine_12dps": "0.318755963603",
+                    "cervera_freund_P_nu_12dps": "0.0339671243111",
+                    "cervera_freund_P_nubar_12dps": "0.0447891160842",
+                    "cervera_freund_rel_err_nu_pct": "-0.863837",
+                    "cervera_freund_rel_err_nubar_pct": "1.42084",
+                    "cervera_freund_P_atm_nu_12dps": "0.0231565037381",
+                    "cervera_freund_P_int_nu_12dps": "0.00974100975284",
+                    "cervera_freund_P_sol_nu_12dps": "0.00106961082013"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0866726917843",
+                "vacuum_NO_P_nubar_12dps": "0.0114287338445",
+                "vacuum_NO_A_CP_12dps": "0.767001676658",
+                "stage_t2_vacuum_cp_identity_residual": "6.44913093386e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.160228575318",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09237127857339623097788880655393105453801410921728495592593082552641602460234254573357",
+                    "exact_3f_P_nubar_85dps": "0.006190645716278502004643260280484763033565265951022660971254196561714947284199730223807",
+                    "A_CP_total_12dps": "0.874380583356",
+                    "A_CP_matter_12dps": "0.16424287306",
+                    "A_CP_genuine_12dps": "0.710137710297",
+                    "cervera_freund_P_nu_12dps": "0.0949029905148",
+                    "cervera_freund_P_nubar_12dps": "0.00625999450617",
+                    "cervera_freund_rel_err_nu_pct": "2.7408",
+                    "cervera_freund_rel_err_nubar_pct": "1.12022",
+                    "cervera_freund_P_atm_nu_12dps": "0.0449060417313",
+                    "cervera_freund_P_int_nu_12dps": "0.040744260028",
+                    "cervera_freund_P_sol_nu_12dps": "0.00925268875547"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07238484076826708005613245147798340639488645324639355989961294707550991543495352637942",
+                    "exact_3f_P_nubar_85dps": "0.01207072726637459766060226248046598275519440735654266419394553215729494501310099521637",
+                    "A_CP_total_12dps": "0.714152008038",
+                    "A_CP_matter_12dps": "-0.116784048655",
+                    "A_CP_genuine_12dps": "0.830936056692",
+                    "cervera_freund_P_nu_12dps": "0.0742938057464",
+                    "cervera_freund_P_nubar_12dps": "0.0117633502794",
+                    "cervera_freund_rel_err_nu_pct": "2.63724",
+                    "cervera_freund_rel_err_nubar_pct": "-2.54647",
+                    "cervera_freund_P_atm_nu_12dps": "0.0313438863549",
+                    "cervera_freund_P_int_nu_12dps": "0.0336972306361",
+                    "cervera_freund_P_sol_nu_12dps": "0.00925268875547"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0535563918855",
+                "vacuum_NO_P_nubar_12dps": "0.0286056263201",
+                "vacuum_NO_A_CP_12dps": "0.303677612969",
+                "stage_t2_vacuum_cp_identity_residual": "2.13852059935e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.166901196045",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05776162691528999004295317829175446266175038153957816781086638677856291497217706219834",
+                    "exact_3f_P_nubar_85dps": "0.02558503831135342286803122337097495490629453134586298304944963195335905220074749334551",
+                    "A_CP_total_12dps": "0.38605730075",
+                    "A_CP_matter_12dps": "0.0871514887347",
+                    "A_CP_genuine_12dps": "0.298905812016",
+                    "cervera_freund_P_nu_12dps": "0.0583331597682",
+                    "cervera_freund_P_nubar_12dps": "0.0253993743268",
+                    "cervera_freund_rel_err_nu_pct": "0.989468",
+                    "cervera_freund_rel_err_nubar_pct": "-0.725674",
+                    "cervera_freund_P_atm_nu_12dps": "0.0440393285066",
+                    "cervera_freund_P_int_nu_12dps": "0.0132651212615",
+                    "cervera_freund_P_sol_nu_12dps": "0.00102871000014"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04948489229272842641270856863312834714075141129798733596219766709684297669984917180831",
+                    "exact_3f_P_nubar_85dps": "0.03169403483853624030907139274549358661540862131536518284324502772169600807992133551258",
+                    "A_CP_total_12dps": "0.219156104705",
+                    "A_CP_matter_12dps": "-0.0877152845285",
+                    "A_CP_genuine_12dps": "0.306871389233",
+                    "cervera_freund_P_nu_12dps": "0.0495863376008",
+                    "cervera_freund_P_nubar_12dps": "0.0317611990554",
+                    "cervera_freund_rel_err_nu_pct": "0.205003",
+                    "cervera_freund_rel_err_nubar_pct": "0.211914",
+                    "cervera_freund_P_atm_nu_12dps": "0.0364700112382",
+                    "cervera_freund_P_int_nu_12dps": "0.0120876163625",
+                    "cervera_freund_P_sol_nu_12dps": "0.00102871000014"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0468541197876",
+                "vacuum_NO_P_nubar_12dps": "0.0278673825658",
+                "vacuum_NO_A_CP_12dps": "0.254100046489",
+                "stage_t2_vacuum_cp_identity_residual": "1.62734600495e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.394515171901",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05523240035982963433483907094485772339187769670146705067754956064389219232821923565875",
+                    "exact_3f_P_nubar_85dps": "0.02127833947395953061898583743227005348769327464714139202281165829444429506190484558799",
+                    "A_CP_total_12dps": "0.443781630653",
+                    "A_CP_matter_12dps": "0.199264116547",
+                    "A_CP_genuine_12dps": "0.244517514106",
+                    "cervera_freund_P_nu_12dps": "0.0564563357524",
+                    "cervera_freund_P_nubar_12dps": "0.0210279649203",
+                    "cervera_freund_rel_err_nu_pct": "2.21597",
+                    "cervera_freund_rel_err_nubar_pct": "-1.17666",
+                    "cervera_freund_P_atm_nu_12dps": "0.0456807791431",
+                    "cervera_freund_P_int_nu_12dps": "0.0100877237757",
+                    "cervera_freund_P_sol_nu_12dps": "0.000687832833573"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03887061263757598623901871926763513665123349061406119169107263846692584933351928783252",
+                    "exact_3f_P_nubar_85dps": "0.03522041031156733215807806350081367890069251388147345094924668977226575311760285913536",
+                    "A_CP_total_12dps": "0.0492664587519",
+                    "A_CP_matter_12dps": "-0.203162585669",
+                    "A_CP_genuine_12dps": "0.252429044421",
+                    "cervera_freund_P_nu_12dps": "0.0384574911832",
+                    "cervera_freund_P_nubar_12dps": "0.0352601285957",
+                    "cervera_freund_rel_err_nu_pct": "-1.06281",
+                    "cervera_freund_rel_err_nubar_pct": "0.112771",
+                    "cervera_freund_P_atm_nu_12dps": "0.0289047002785",
+                    "cervera_freund_P_int_nu_12dps": "0.00886495807112",
+                    "cervera_freund_P_sol_nu_12dps": "0.000687832833573"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0541450277211",
+                "vacuum_NO_P_nubar_12dps": "0.0279551985185",
+                "vacuum_NO_A_CP_12dps": "0.318998258618",
+                "stage_t2_vacuum_cp_identity_residual": "2.24472027107e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.829328839056",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.07640751970982865851432481936353719874039780432173136141418792203245469925852630822242",
+                    "exact_3f_P_nubar_85dps": "0.01405685308889764960036022347384545968356329428071966210683292693516470822125276902632",
+                    "A_CP_total_12dps": "0.689228971494",
+                    "A_CP_matter_12dps": "0.409526917253",
+                    "A_CP_genuine_12dps": "0.279702054241",
+                    "cervera_freund_P_nu_12dps": "0.0783882778108",
+                    "cervera_freund_P_nubar_12dps": "0.0134628715546",
+                    "cervera_freund_rel_err_nu_pct": "2.59236",
+                    "cervera_freund_rel_err_nubar_pct": "-4.22557",
+                    "cervera_freund_P_atm_nu_12dps": "0.0609295486052",
+                    "cervera_freund_P_int_nu_12dps": "0.0163543469556",
+                    "cervera_freund_P_sol_nu_12dps": "0.00110438225007"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03354488823222733591691307227585381845707931562998995900271292365788613480139291472397",
+                    "exact_3f_P_nubar_85dps": "0.04447553987752212501303354241793641943527214791951886566629095777710532648158486358888",
+                    "A_CP_total_12dps": "-0.140099867562",
+                    "A_CP_matter_12dps": "-0.463946669244",
+                    "A_CP_genuine_12dps": "0.323846801682",
+                    "cervera_freund_P_nu_12dps": "0.0332926784393",
+                    "cervera_freund_P_nubar_12dps": "0.0451727941428",
+                    "cervera_freund_rel_err_nu_pct": "-0.751858",
+                    "cervera_freund_rel_err_nubar_pct": "1.56773",
+                    "cervera_freund_P_atm_nu_12dps": "0.0225276756606",
+                    "cervera_freund_P_int_nu_12dps": "0.00966062052867",
+                    "cervera_freund_P_sol_nu_12dps": "0.00110438225007"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0864645487408",
+                "vacuum_NO_P_nubar_12dps": "0.0114836755484",
+                "vacuum_NO_A_CP_12dps": "0.765515390775",
+                "stage_t2_vacuum_cp_identity_residual": "6.42658204051e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.21473772962",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09533414867618863706921935733146600566108384290166057832434867922482561459730369029016",
+                    "exact_3f_P_nubar_85dps": "0.005684546034059812950527757252008137744464731460594230428253260647962804695196691814833",
+                    "A_CP_total_12dps": "0.88745556354",
+                    "A_CP_matter_12dps": "0.195836845812",
+                    "A_CP_genuine_12dps": "0.691618717728",
+                    "cervera_freund_P_nu_12dps": "0.0973754619721",
+                    "cervera_freund_P_nubar_12dps": "0.0059770251192",
+                    "cervera_freund_rel_err_nu_pct": "2.14122",
+                    "cervera_freund_rel_err_nubar_pct": "5.14516",
+                    "cervera_freund_P_atm_nu_12dps": "0.0459567496577",
+                    "cervera_freund_P_int_nu_12dps": "0.0418652326425",
+                    "cervera_freund_P_sol_nu_12dps": "0.00955347967186"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.06683620013125703759401036368405873674311962261338648127124541453903054717947372982879",
+                    "exact_3f_P_nubar_85dps": "0.01307709878375036600272264377890403890916404506933221997319842435952591963350984887577",
+                    "A_CP_total_12dps": "0.67271783392",
+                    "A_CP_matter_12dps": "-0.198857086273",
+                    "A_CP_genuine_12dps": "0.871574920193",
+                    "cervera_freund_P_nu_12dps": "0.0694899552038",
+                    "cervera_freund_P_nubar_12dps": "0.0125164872006",
+                    "cervera_freund_rel_err_nu_pct": "3.97054",
+                    "cervera_freund_rel_err_nubar_pct": "-4.28697",
+                    "cervera_freund_P_atm_nu_12dps": "0.028310892455",
+                    "cervera_freund_P_int_nu_12dps": "0.0316255830769",
+                    "cervera_freund_P_sol_nu_12dps": "0.00955347967186"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_D_asym_ih_lower_octant",
+          "free_parameters": 0,
+          "octant": "lower",
+          "sin2_theta23_12dps": "0.453963026525",
+          "disappearance_4s23c23_12dps": "0.991522388293",
+          "delta_CP_deg_12dps": "259.052669912",
+          "pull_sigma_delta_CP_vs_t2k23": "0.321308",
+          "J_CP_PMNS_12dps": "-0.0327719378765",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0531301846798",
+                "vacuum_NO_P_nubar_12dps": "0.0286255639572",
+                "vacuum_NO_A_CP_12dps": "0.2997296353",
+                "stage_t2_vacuum_cp_identity_residual": "1.82916489179e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.162779709123",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05721209280120455205079161243565801109099093226356216077624186177497477832669847023796",
+                    "exact_3f_P_nubar_85dps": "0.02567367973695642479090702662015269797208583161532178258421817191741016232517585327501",
+                    "A_CP_total_12dps": "0.380504543765",
+                    "A_CP_matter_12dps": "0.085314724783",
+                    "A_CP_genuine_12dps": "0.295189818982",
+                    "cervera_freund_P_nu_12dps": "0.0578103532892",
+                    "cervera_freund_P_nubar_12dps": "0.0255020696096",
+                    "cervera_freund_rel_err_nu_pct": "1.04569",
+                    "cervera_freund_rel_err_nubar_pct": "-0.668428",
+                    "cervera_freund_P_atm_nu_12dps": "0.0438489776",
+                    "cervera_freund_P_int_nu_12dps": "0.0129650406561",
+                    "cervera_freund_P_sol_nu_12dps": "0.000996335033125"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04927307461786216595153900372053032307014759387183131024429440719424317531904271119744",
+                    "exact_3f_P_nubar_85dps": "0.0316533764425663617671781416305765968996993107924297901885679699237349643398524125107",
+                    "A_CP_total_12dps": "0.217724834642",
+                    "A_CP_matter_12dps": "-0.0841805393022",
+                    "A_CP_genuine_12dps": "0.301905373944",
+                    "cervera_freund_P_nu_12dps": "0.0493080166087",
+                    "cervera_freund_P_nubar_12dps": "0.0316912231862",
+                    "cervera_freund_rel_err_nu_pct": "0.070915",
+                    "cervera_freund_rel_err_nubar_pct": "0.119566",
+                    "cervera_freund_P_atm_nu_12dps": "0.0363613895425",
+                    "cervera_freund_P_int_nu_12dps": "0.0119502920331",
+                    "cervera_freund_P_sol_nu_12dps": "0.000996335033125"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0459978239043",
+                "vacuum_NO_P_nubar_12dps": "0.0275626734024",
+                "vacuum_NO_A_CP_12dps": "0.250612097211",
+                "stage_t2_vacuum_cp_identity_residual": "1.37610495811e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.384676410821",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05404921622667702686001450877060978370820887592717989695391243488860801588102171025789",
+                    "exact_3f_P_nubar_85dps": "0.0211685533887088684123386642881550925185733270705969645509483030449697916650701938151",
+                    "A_CP_total_12dps": "0.43713956165",
+                    "A_CP_matter_12dps": "0.195659666631",
+                    "A_CP_genuine_12dps": "0.241479895019",
+                    "cervera_freund_P_nu_12dps": "0.0552546341638",
+                    "cervera_freund_P_nubar_12dps": "0.0209345878679",
+                    "cervera_freund_rel_err_nu_pct": "2.23022",
+                    "cervera_freund_rel_err_nubar_pct": "-1.10525",
+                    "cervera_freund_P_atm_nu_12dps": "0.0448532868975",
+                    "cervera_freund_P_int_nu_12dps": "0.00973516151038",
+                    "cervera_freund_P_sol_nu_12dps": "0.000666185755876"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03810535244926027877623542551792807642795059176258237278594970850148473476330995259816",
+                    "exact_3f_P_nubar_85dps": "0.03430640357138906749351963700200137340438539592956832074420785444223794996819934326914",
+                    "A_CP_total_12dps": "0.0524631508285",
+                    "A_CP_matter_12dps": "-0.195929013891",
+                    "A_CP_genuine_12dps": "0.248392164719",
+                    "cervera_freund_P_nu_12dps": "0.0376756372059",
+                    "cervera_freund_P_nubar_12dps": "0.0343155562208",
+                    "cervera_freund_rel_err_nu_pct": "-1.1277",
+                    "cervera_freund_rel_err_nubar_pct": "0.0266791",
+                    "cervera_freund_P_atm_nu_12dps": "0.0283998317941",
+                    "cervera_freund_P_int_nu_12dps": "0.00860961965589",
+                    "cervera_freund_P_sol_nu_12dps": "0.000666185755876"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0539446599234",
+                "vacuum_NO_P_nubar_12dps": "0.0281025342227",
+                "vacuum_NO_A_CP_12dps": "0.314966599036",
+                "stage_t2_vacuum_cp_identity_residual": "1.92900390485e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.80564273999",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.07553028355725309438017384499334774737743819261055926242112618386401147634845535862696",
+                    "exact_3f_P_nubar_85dps": "0.01439895371981391697963045893464466642137819521827286370397221093348533894124517852069",
+                    "A_CP_total_12dps": "0.679771470196",
+                    "A_CP_matter_12dps": "0.402236101224",
+                    "A_CP_genuine_12dps": "0.277535368972",
+                    "cervera_freund_P_nu_12dps": "0.0775054444015",
+                    "cervera_freund_P_nubar_12dps": "0.0138144125586",
+                    "cervera_freund_rel_err_nu_pct": "2.61506",
+                    "cervera_freund_rel_err_nubar_pct": "-4.05961",
+                    "cervera_freund_P_atm_nu_12dps": "0.0604450741537",
+                    "cervera_freund_P_int_nu_12dps": "0.0159907444782",
+                    "cervera_freund_P_sol_nu_12dps": "0.0010696257697"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03418961000571965996780081048323982558396034930988619167783301972898358819846029861088",
+                    "exact_3f_P_nubar_85dps": "0.04403596209662503180360852890805565219908604756637744840296537816855708195900097734703",
+                    "A_CP_total_12dps": "-0.125871269794",
+                    "A_CP_matter_12dps": "-0.445038485578",
+                    "A_CP_genuine_12dps": "0.319167215783",
+                    "cervera_freund_P_nu_12dps": "0.0338961789669",
+                    "cervera_freund_P_nubar_12dps": "0.0446595924938",
+                    "cervera_freund_rel_err_nu_pct": "-0.858246",
+                    "cervera_freund_rel_err_nubar_pct": "1.41618",
+                    "cervera_freund_P_atm_nu_12dps": "0.0230981453174",
+                    "cervera_freund_P_int_nu_12dps": "0.00972840787978",
+                    "cervera_freund_P_sol_nu_12dps": "0.0010696257697"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0865269781287",
+                "vacuum_NO_P_nubar_12dps": "0.0113778162604",
+                "vacuum_NO_A_CP_12dps": "0.767573869464",
+                "stage_t2_vacuum_cp_identity_residual": "5.60956278789e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.159896368305",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09221216128160736131835044596386768566584420345190147899128604066222678622558758487455",
+                    "exact_3f_P_nubar_85dps": "0.006159453278203188561658232200084311669347843935733683761468590314008981672573608412985",
+                    "A_CP_total_12dps": "0.874771735612",
+                    "A_CP_matter_12dps": "0.164166486976",
+                    "A_CP_genuine_12dps": "0.710605248636",
+                    "cervera_freund_P_nu_12dps": "0.0947385969292",
+                    "cervera_freund_P_nubar_12dps": "0.00623248221152",
+                    "cervera_freund_rel_err_nu_pct": "2.73981",
+                    "cervera_freund_rel_err_nubar_pct": "1.18564",
+                    "cervera_freund_P_atm_nu_12dps": "0.0447928706884",
+                    "cervera_freund_P_int_nu_12dps": "0.0406929081637",
+                    "cervera_freund_P_sol_nu_12dps": "0.009252818077"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07226407558301568786271272853155432322251459057170782753906005599808143764066444638408",
+                    "exact_3f_P_nubar_85dps": "0.01201502359896438878598207377084756165613667823937323898685271460808628525694328457812",
+                    "A_CP_total_12dps": "0.714875367307",
+                    "A_CP_matter_12dps": "-0.116738994916",
+                    "A_CP_genuine_12dps": "0.831614362223",
+                    "cervera_freund_P_nu_12dps": "0.0741717510533",
+                    "cervera_freund_P_nubar_12dps": "0.011711563488",
+                    "cervera_freund_rel_err_nu_pct": "2.63987",
+                    "cervera_freund_rel_err_nubar_pct": "-2.52567",
+                    "cervera_freund_P_atm_nu_12dps": "0.0312648943046",
+                    "cervera_freund_P_int_nu_12dps": "0.0336540386718",
+                    "cervera_freund_P_sol_nu_12dps": "0.009252818077"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0534396833121",
+                "vacuum_NO_P_nubar_12dps": "0.0285203519592",
+                "vacuum_NO_A_CP_12dps": "0.304042467411",
+                "stage_t2_vacuum_cp_identity_residual": "1.86012126259e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.166891610641",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05763558101537703641233335124453816607293894100897246789990522130921451435407223200708",
+                    "exact_3f_P_nubar_85dps": "0.02550778195405729656594365339655278412740728829632834215198651294091196868129580969915",
+                    "A_CP_total_12dps": "0.38641447632",
+                    "A_CP_matter_12dps": "0.0871551929734",
+                    "A_CP_genuine_12dps": "0.299259283347",
+                    "cervera_freund_P_nu_12dps": "0.0582051200614",
+                    "cervera_freund_P_nubar_12dps": "0.0253233155405",
+                    "cervera_freund_rel_err_nu_pct": "0.988173",
+                    "cervera_freund_rel_err_nubar_pct": "-0.723177",
+                    "cervera_freund_P_atm_nu_12dps": "0.043928341732",
+                    "cervera_freund_P_int_nu_12dps": "0.0132480539514",
+                    "cervera_freund_P_sol_nu_12dps": "0.00102872437806"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.0493772617180349001006820446347357031628365035415675884399854178439191767272862232159",
+                    "exact_3f_P_nubar_85dps": "0.03160073895362174588276283208538614406302624804672441734026659056696304634343349300885",
+                    "A_CP_total_12dps": "0.219522865679",
+                    "A_CP_matter_12dps": "-0.0877224610069",
+                    "A_CP_genuine_12dps": "0.307245326686",
+                    "cervera_freund_P_nu_12dps": "0.0494789076021",
+                    "cervera_freund_P_nubar_12dps": "0.0316677106509",
+                    "cervera_freund_rel_err_nu_pct": "0.205856",
+                    "cervera_freund_rel_err_nubar_pct": "0.211931",
+                    "cervera_freund_P_atm_nu_12dps": "0.0363781004608",
+                    "cervera_freund_P_int_nu_12dps": "0.0120720827633",
+                    "cervera_freund_P_sol_nu_12dps": "0.00102872437806"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0467485094167",
+                "vacuum_NO_P_nubar_12dps": "0.0277856926285",
+                "vacuum_NO_A_CP_12dps": "0.254417653478",
+                "stage_t2_vacuum_cp_identity_residual": "1.41549298441e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.394534455976",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05510787196021361888105268857103291745098013172846681000808055506635465616528340587374",
+                    "exact_3f_P_nubar_85dps": "0.02121413838950546377142265188959474422869055107561218278867297027582875042628590244926",
+                    "A_CP_total_12dps": "0.444088584871",
+                    "A_CP_matter_12dps": "0.199274869971",
+                    "A_CP_genuine_12dps": "0.2448137149",
+                    "cervera_freund_P_nu_12dps": "0.0563276465733",
+                    "cervera_freund_P_nubar_12dps": "0.0209652547034",
+                    "cervera_freund_rel_err_nu_pct": "2.21343",
+                    "cervera_freund_rel_err_nubar_pct": "-1.1732",
+                    "cervera_freund_P_atm_nu_12dps": "0.0455656556271",
+                    "cervera_freund_P_int_nu_12dps": "0.010074148499",
+                    "cervera_freund_P_sol_nu_12dps": "0.000687842447167"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03878509173716752075823252353089613381665474046768063206410424721425663088345659688613",
+                    "exact_3f_P_nubar_85dps": "0.03512265760019560040152107816277994153219418720473916073881930602579264346532774378921",
+                    "A_CP_total_12dps": "0.0495541288946",
+                    "A_CP_matter_12dps": "-0.203182448591",
+                    "A_CP_genuine_12dps": "0.252736577486",
+                    "cervera_freund_P_nu_12dps": "0.0383737234417",
+                    "cervera_freund_P_nubar_12dps": "0.035161663001",
+                    "cervera_freund_rel_err_nu_pct": "-1.06064",
+                    "cervera_freund_rel_err_nubar_pct": "0.111055",
+                    "cervera_freund_P_atm_nu_12dps": "0.0288318554017",
+                    "cervera_freund_P_int_nu_12dps": "0.00885402559276",
+                    "cervera_freund_P_sol_nu_12dps": "0.000687842447167"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.054028454272",
+                "vacuum_NO_P_nubar_12dps": "0.0278716203157",
+                "vacuum_NO_A_CP_12dps": "0.319374971122",
+                "stage_t2_vacuum_cp_identity_residual": "1.95249552706e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.829261227878",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.0762418671730306600914714862744782167183409068754438612434108412894986200712983681624",
+                    "exact_3f_P_nubar_85dps": "0.01401128339069795842316105464859765311405598524393430530115371225033181862152675296722",
+                    "A_CP_total_12dps": "0.689511484016",
+                    "A_CP_matter_12dps": "0.409505890695",
+                    "A_CP_genuine_12dps": "0.280005593321",
+                    "cervera_freund_P_nu_12dps": "0.0782139867299",
+                    "cervera_freund_P_nubar_12dps": "0.0134204564451",
+                    "cervera_freund_rel_err_nu_pct": "2.58666",
+                    "cervera_freund_rel_err_nubar_pct": "-4.21679",
+                    "cervera_freund_P_atm_nu_12dps": "0.0607759955354",
+                    "cervera_freund_P_int_nu_12dps": "0.0163335935089",
+                    "cervera_freund_P_sol_nu_12dps": "0.00110439768562"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03347302827286701903274582315163463594515543879202086187496384578557789051041768012412",
+                    "exact_3f_P_nubar_85dps": "0.04434857778657077684086312502895683819388241868992355768190821728196500979387709293132",
+                    "A_CP_total_12dps": "-0.139749743862",
+                    "A_CP_matter_12dps": "-0.46401734234",
+                    "A_CP_genuine_12dps": "0.324267598478",
+                    "cervera_freund_P_nu_12dps": "0.0332233355071",
+                    "cervera_freund_P_nubar_12dps": "0.0450416654285",
+                    "cervera_freund_rel_err_nu_pct": "-0.745952",
+                    "cervera_freund_rel_err_nubar_pct": "1.56282",
+                    "cervera_freund_P_atm_nu_12dps": "0.0224709019961",
+                    "cervera_freund_P_int_nu_12dps": "0.00964803582539",
+                    "cervera_freund_P_sol_nu_12dps": "0.00110439768562"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0863212962188",
+                "vacuum_NO_P_nubar_12dps": "0.0114348876506",
+                "vacuum_NO_A_CP_12dps": "0.766052904318",
+                "stage_t2_vacuum_cp_identity_residual": "5.58994938039e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.214225875348",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09517136922816947777189750104632777796208942836213520952289100499528762530312106740956",
+                    "exact_3f_P_nubar_85dps": "0.005657655226495967221780905031245301745826773411095314616641728719983555127634571739006",
+                    "A_CP_total_12dps": "0.887777249515",
+                    "A_CP_matter_12dps": "0.195739338683",
+                    "A_CP_genuine_12dps": "0.692037910832",
+                    "cervera_freund_P_nu_12dps": "0.0972076345362",
+                    "cervera_freund_P_nubar_12dps": "0.0059536336666",
+                    "cervera_freund_rel_err_nu_pct": "2.13958",
+                    "cervera_freund_rel_err_nubar_pct": "5.23147",
+                    "cervera_freund_P_atm_nu_12dps": "0.045840930648",
+                    "cervera_freund_P_int_nu_12dps": "0.0418130906908",
+                    "cervera_freund_P_sol_nu_12dps": "0.00955361319744"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.06672567997858510236691854994315458385245379812441891915981667169428959107763109470792",
+                    "exact_3f_P_nubar_85dps": "0.01301573819184664235756398068825948913059069816875252780211912714383582624191910286843",
+                    "A_CP_total_12dps": "0.673551374167",
+                    "A_CP_matter_12dps": "-0.198790318862",
+                    "A_CP_genuine_12dps": "0.872341693029",
+                    "cervera_freund_P_nu_12dps": "0.0693773729959",
+                    "cervera_freund_P_nubar_12dps": "0.0124585806633",
+                    "cervera_freund_rel_err_nu_pct": "3.97402",
+                    "cervera_freund_rel_err_nubar_pct": "-4.28064",
+                    "cervera_freund_P_atm_nu_12dps": "0.0282395440773",
+                    "cervera_freund_P_int_nu_12dps": "0.0315842157211",
+                    "cervera_freund_P_sol_nu_12dps": "0.00955361319744"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_E_half_skein_half_jm_c5",
+          "free_parameters": 0,
+          "octant": "upper",
+          "sin2_theta23_12dps": "0.523224631512",
+          "disappearance_4s23c23_12dps": "0.997842465965",
+          "delta_CP_deg_12dps": "258.452772179",
+          "pull_sigma_delta_CP_vs_t2k23": "0.305182",
+          "J_CP_PMNS_12dps": "-0.0325580576842",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0581189216977",
+                "vacuum_NO_P_nubar_12dps": "0.0337742260003",
+                "vacuum_NO_A_CP_12dps": "0.26492395034",
+                "stage_t2_vacuum_cp_identity_residual": "2.92489827397e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.165348761335",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.0626656377754477067013352113434153708845675349951793126508742854500026161979762744749",
+                    "exact_3f_P_nubar_85dps": "0.03036102244475370461362048571689157736559459272697749734228618651325769826492735227569",
+                    "A_CP_total_12dps": "0.347261905933",
+                    "A_CP_matter_12dps": "0.0859669180438",
+                    "A_CP_genuine_12dps": "0.26129498789",
+                    "cervera_freund_P_nu_12dps": "0.0632927906139",
+                    "cervera_freund_P_nubar_12dps": "0.030176077188",
+                    "cervera_freund_rel_err_nu_pct": "1.00079",
+                    "cervera_freund_rel_err_nubar_pct": "-0.609154",
+                    "cervera_freund_P_atm_nu_12dps": "0.0495425374475",
+                    "cervera_freund_P_int_nu_12dps": "0.0128766671045",
+                    "cervera_freund_P_sol_nu_12dps": "0.000873586061937"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05381604725509178852765320184234042148782336956766202513197957535100755650137169403316",
+                    "exact_3f_P_nubar_85dps": "0.03724994604749572915915422805953333704362063827506049991944235432071542423795297073228",
+                    "A_CP_total_12dps": "0.181913144598",
+                    "A_CP_matter_12dps": "-0.0846268679559",
+                    "A_CP_genuine_12dps": "0.266540012554",
+                    "cervera_freund_P_nu_12dps": "0.0538348243586",
+                    "cervera_freund_P_nubar_12dps": "0.0372993627069",
+                    "cervera_freund_rel_err_nu_pct": "0.0348913",
+                    "cervera_freund_rel_err_nubar_pct": "0.132662",
+                    "cervera_freund_P_atm_nu_12dps": "0.0410827253371",
+                    "cervera_freund_P_int_nu_12dps": "0.0118785129596",
+                    "cervera_freund_P_sol_nu_12dps": "0.000873586061937"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0505899513906",
+                "vacuum_NO_P_nubar_12dps": "0.0322751146019",
+                "vacuum_NO_A_CP_12dps": "0.22101999883",
+                "stage_t2_vacuum_cp_identity_residual": "2.20043968416e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.388255266709",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05959616197305847634944456354221306962423940495809211399106799255464953995854886398646",
+                    "exact_3f_P_nubar_85dps": "0.02489959196317135217927184653454468897516348059591877984960189112442365642206533464942",
+                    "A_CP_total_12dps": "0.410630929882",
+                    "A_CP_matter_12dps": "0.197067359128",
+                    "A_CP_genuine_12dps": "0.213563570754",
+                    "cervera_freund_P_nu_12dps": "0.0608985184177",
+                    "cervera_freund_P_nubar_12dps": "0.0246548542789",
+                    "cervera_freund_rel_err_nu_pct": "2.1853",
+                    "cervera_freund_rel_err_nubar_pct": "-0.982898",
+                    "cervera_freund_P_atm_nu_12dps": "0.0506772510419",
+                    "cervera_freund_P_int_nu_12dps": "0.00963715603613",
+                    "cervera_freund_P_sol_nu_12dps": "0.000584111339705"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04173108694474952403001833946860252047231768069219054042515348295714950518136546637589",
+                    "exact_3f_P_nubar_85dps": "0.03990443793703835056122597598411682882148259520812116171016920520252479200389685899904",
+                    "A_CP_total_12dps": "0.0223756631731",
+                    "A_CP_matter_12dps": "-0.196516053191",
+                    "A_CP_genuine_12dps": "0.218891716364",
+                    "cervera_freund_P_nu_12dps": "0.0412532915233",
+                    "cervera_freund_P_nubar_12dps": "0.0399031173536",
+                    "cervera_freund_rel_err_nu_pct": "-1.14494",
+                    "cervera_freund_rel_err_nubar_pct": "-0.00330936",
+                    "cervera_freund_P_atm_nu_12dps": "0.0320874010564",
+                    "cervera_freund_P_int_nu_12dps": "0.00858177912719",
+                    "cervera_freund_P_sol_nu_12dps": "0.000584111339705"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0589022486069",
+                "vacuum_NO_P_nubar_12dps": "0.0332287769186",
+                "vacuum_NO_A_CP_12dps": "0.278662606238",
+                "stage_t2_vacuum_cp_identity_residual": "3.08454432791e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.819631874212",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08299888116876434038942486937911162755431458980461894066013654558936548816661622181632",
+                    "exact_3f_P_nubar_85dps": "0.01729944207470976293626177128764420457101828056368908594657785353297478106142185046763",
+                    "A_CP_total_12dps": "0.65504025361",
+                    "A_CP_matter_12dps": "0.407809023595",
+                    "A_CP_genuine_12dps": "0.247231230015",
+                    "cervera_freund_P_nu_12dps": "0.08512853739",
+                    "cervera_freund_P_nubar_12dps": "0.0166243533674",
+                    "cervera_freund_rel_err_nu_pct": "2.56589",
+                    "cervera_freund_rel_err_nubar_pct": "-3.90237",
+                    "cervera_freund_P_atm_nu_12dps": "0.0682935501278",
+                    "cervera_freund_P_int_nu_12dps": "0.0158971399189",
+                    "cervera_freund_P_sol_nu_12dps": "0.000937847343347"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03701611990904582005850382493542785285946092935479352540792272282785412241400531418666",
+                    "exact_3f_P_nubar_85dps": "0.05160190409434637149375370439911589188812424261607483202495629015779590918240631734815",
+                    "A_CP_total_12dps": "-0.164591620602",
+                    "A_CP_matter_12dps": "-0.444507193757",
+                    "A_CP_genuine_12dps": "0.279915573155",
+                    "cervera_freund_P_nu_12dps": "0.0366961279562",
+                    "cervera_freund_P_nubar_12dps": "0.0523271637695",
+                    "cervera_freund_rel_err_nu_pct": "-0.864466",
+                    "cervera_freund_rel_err_nubar_pct": "1.40549",
+                    "cervera_freund_P_atm_nu_12dps": "0.0260973183866",
+                    "cervera_freund_P_int_nu_12dps": "0.00966096222619",
+                    "cervera_freund_P_sol_nu_12dps": "0.000937847343347"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0902415911403",
+                "vacuum_NO_P_nubar_12dps": "0.0155828768388",
+                "vacuum_NO_A_CP_12dps": "0.705495767918",
+                "stage_t2_vacuum_cp_identity_residual": "8.96988597893e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.19175813866",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09651413895579086355246871074735438702945060395129897907010148724521504487562103283592",
+                    "exact_3f_P_nubar_85dps": "0.008899404502480183280383428834707194935530502753197531581432711854643419660889577370781",
+                    "A_CP_total_12dps": "0.831152540546",
+                    "A_CP_matter_12dps": "0.172424818961",
+                    "A_CP_genuine_12dps": "0.658727721585",
+                    "cervera_freund_P_nu_12dps": "0.0992073326288",
+                    "cervera_freund_P_nubar_12dps": "0.00876000004127",
+                    "cervera_freund_rel_err_nu_pct": "2.79047",
+                    "cervera_freund_rel_err_nubar_pct": "-1.56645",
+                    "cervera_freund_P_atm_nu_12dps": "0.0506089901048",
+                    "cervera_freund_P_int_nu_12dps": "0.0404854762321",
+                    "cervera_freund_P_sol_nu_12dps": "0.00811286629193"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07485066414113918296377823595614318700382282172901736334698968758953410829172718485383",
+                    "exact_3f_P_nubar_85dps": "0.01646435322747910809791460012313214528417554981193145645875503799225085385183991652104",
+                    "A_CP_total_12dps": "0.639394401886",
+                    "A_CP_matter_12dps": "-0.123053845816",
+                    "A_CP_genuine_12dps": "0.762448247703",
+                    "cervera_freund_P_nu_12dps": "0.076880155257",
+                    "cervera_freund_P_nubar_12dps": "0.0160038105816",
+                    "cervera_freund_rel_err_nu_pct": "2.71139",
+                    "cervera_freund_rel_err_nubar_pct": "-2.79721",
+                    "cervera_freund_P_atm_nu_12dps": "0.0353244769127",
+                    "cervera_freund_P_int_nu_12dps": "0.0334428120524",
+                    "cervera_freund_P_sol_nu_12dps": "0.00811286629193"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.058427886103",
+                "vacuum_NO_P_nubar_12dps": "0.03367118631",
+                "vacuum_NO_A_CP_12dps": "0.268805093736",
+                "stage_t2_vacuum_cp_identity_residual": "2.97439858743e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.169779880772",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06310038767309574700385987568291950297920004011418374214979589114145726413038512808324",
+                    "exact_3f_P_nubar_85dps": "0.03018657032310211520861918716764706250974802939905704524435565996828561613796388680063",
+                    "A_CP_total_12dps": "0.352823353414",
+                    "A_CP_matter_12dps": "0.0878443474846",
+                    "A_CP_genuine_12dps": "0.264979005929",
+                    "cervera_freund_P_nu_12dps": "0.0636955482616",
+                    "cervera_freund_P_nubar_12dps": "0.0299847359573",
+                    "cervera_freund_rel_err_nu_pct": "0.943196",
+                    "cervera_freund_rel_err_nubar_pct": "-0.668623",
+                    "cervera_freund_P_atm_nu_12dps": "0.0496322065959",
+                    "cervera_freund_P_int_nu_12dps": "0.0131613566422",
+                    "cervera_freund_P_sol_nu_12dps": "0.000901985023478"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05390665710384241506545060753396215006243842409856621671847199820429525496623561745403",
+                    "exact_3f_P_nubar_85dps": "0.03722550895845051159778584494125607920869238933886311502376535620092870982771826318673",
+                    "A_CP_total_12dps": "0.183043472642",
+                    "A_CP_matter_12dps": "-0.0881867118549",
+                    "A_CP_genuine_12dps": "0.271230184496",
+                    "cervera_freund_P_nu_12dps": "0.0539977000555",
+                    "cervera_freund_P_nubar_12dps": "0.0373120501855",
+                    "cervera_freund_rel_err_nu_pct": "0.16889",
+                    "cervera_freund_rel_err_nubar_pct": "0.232478",
+                    "cervera_freund_P_atm_nu_12dps": "0.0411016060805",
+                    "cervera_freund_P_int_nu_12dps": "0.0119941089515",
+                    "cervera_freund_P_sol_nu_12dps": "0.000901985023478"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0513948190129",
+                "vacuum_NO_P_nubar_12dps": "0.0325557596576",
+                "vacuum_NO_A_CP_12dps": "0.224406545537",
+                "stage_t2_vacuum_cp_identity_residual": "2.26342250799e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.398394754056",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06074358817385891921579374309885569416132843158872395900832804547825334044837734487737",
+                    "exact_3f_P_nubar_85dps": "0.02497315945379281391297766456615849307474636294127132590856419622321393482460044527223",
+                    "A_CP_total_12dps": "0.417309682297",
+                    "A_CP_matter_12dps": "0.200748476283",
+                    "A_CP_genuine_12dps": "0.216561206015",
+                    "cervera_freund_P_nu_12dps": "0.0620606715648",
+                    "cervera_freund_P_nubar_12dps": "0.0247108246829",
+                    "cervera_freund_rel_err_nu_pct": "2.16827",
+                    "cervera_freund_rel_err_nubar_pct": "-1.05047",
+                    "cervera_freund_P_atm_nu_12dps": "0.0514821171161",
+                    "cervera_freund_P_int_nu_12dps": "0.00997545453278",
+                    "cervera_freund_P_sol_nu_12dps": "0.000603099915868"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04245838833130970470103198580533930569979973443723500431026206496935312244496229735254",
+                    "exact_3f_P_nubar_85dps": "0.04088201066474520663478356156232706218416720700773640509997306210003114443223714028504",
+                    "A_CP_total_12dps": "0.0189149282407",
+                    "A_CP_matter_12dps": "-0.203756452348",
+                    "A_CP_genuine_12dps": "0.222671380589",
+                    "cervera_freund_P_nu_12dps": "0.042000728981",
+                    "cervera_freund_P_nubar_12dps": "0.0409162994466",
+                    "cervera_freund_rel_err_nu_pct": "-1.0779",
+                    "cervera_freund_rel_err_nubar_pct": "0.0838725",
+                    "cervera_freund_P_atm_nu_12dps": "0.0325755206644",
+                    "cervera_freund_P_int_nu_12dps": "0.00882210840071",
+                    "cervera_freund_P_sol_nu_12dps": "0.000603099915868"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0589613194134",
+                "vacuum_NO_P_nubar_12dps": "0.0329751933566",
+                "vacuum_NO_A_CP_12dps": "0.282652944667",
+                "stage_t2_vacuum_cp_identity_residual": "3.12210824878e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.843957372571",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08375296686213788254914211481895184388895565903111611225836897366819772384484619418176",
+                    "exact_3f_P_nubar_85dps": "0.0168557289651524385778740456791460937353120437028258788088963237825937807708626015308",
+                    "A_CP_total_12dps": "0.66492500819",
+                    "A_CP_matter_12dps": "0.4153665361",
+                    "A_CP_genuine_12dps": "0.24955847209",
+                    "cervera_freund_P_nu_12dps": "0.0858783408104",
+                    "cervera_freund_P_nubar_12dps": "0.0161704172705",
+                    "cervera_freund_rel_err_nu_pct": "2.53767",
+                    "cervera_freund_rel_err_nubar_pct": "-4.06575",
+                    "cervera_freund_P_atm_nu_12dps": "0.068667439916",
+                    "cervera_freund_P_int_nu_12dps": "0.0162425655525",
+                    "cervera_freund_P_sol_nu_12dps": "0.000968335341949"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.0362056401796979140113488895179337611694456871241523860716431560502719745449603831356",
+                    "exact_3f_P_nubar_85dps": "0.05199671667055457382682871951308962670988064885006010551075096428192345666487739981147",
+                    "A_CP_total_12dps": "-0.179032364381",
+                    "A_CP_matter_12dps": "-0.46328711153",
+                    "A_CP_genuine_12dps": "0.284254747149",
+                    "cervera_freund_P_nu_12dps": "0.0359333405859",
+                    "cervera_freund_P_nubar_12dps": "0.0528069864069",
+                    "cervera_freund_rel_err_nu_pct": "-0.752092",
+                    "cervera_freund_rel_err_nubar_pct": "1.55831",
+                    "cervera_freund_P_atm_nu_12dps": "0.0253886308086",
+                    "cervera_freund_P_int_nu_12dps": "0.00957637443537",
+                    "cervera_freund_P_sol_nu_12dps": "0.000968335341949"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0899076124755",
+                "vacuum_NO_P_nubar_12dps": "0.0155099366617",
+                "vacuum_NO_A_CP_12dps": "0.705742795414",
+                "stage_t2_vacuum_cp_identity_residual": "8.93852345825e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.260306362998",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.0996233890649499771612435967840071690405602605129673481773874586477219334006933426013",
+                    "exact_3f_P_nubar_85dps": "0.008092619609157071560300720692961444100372174558331084546506021105090604354283294446662",
+                    "A_CP_total_12dps": "0.849741561932",
+                    "A_CP_matter_12dps": "0.206250837102",
+                    "A_CP_genuine_12dps": "0.64349072483",
+                    "cervera_freund_P_nu_12dps": "0.101803916792",
+                    "cervera_freund_P_nubar_12dps": "0.0081450056133",
+                    "cervera_freund_rel_err_nu_pct": "2.18877",
+                    "cervera_freund_rel_err_nubar_pct": "0.647331",
+                    "cervera_freund_P_atm_nu_12dps": "0.0517931351553",
+                    "cervera_freund_P_int_nu_12dps": "0.0416341783323",
+                    "cervera_freund_P_sol_nu_12dps": "0.00837660330406"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.06882117814680363255105088835987013520149370193957568374592670825496145983808941716711",
+                    "exact_3f_P_nubar_85dps": "0.0177771030451344205854815053613692913120547140882241531205181951568577897118283054561",
+                    "A_CP_total_12dps": "0.589435198934",
+                    "A_CP_matter_12dps": "-0.208521865847",
+                    "A_CP_genuine_12dps": "0.79795706478",
+                    "cervera_freund_P_nu_12dps": "0.071623218546",
+                    "cervera_freund_P_nubar_12dps": "0.0171556469898",
+                    "cervera_freund_rel_err_nu_pct": "4.07148",
+                    "cervera_freund_rel_err_nubar_pct": "-3.49582",
+                    "cervera_freund_P_atm_nu_12dps": "0.03190630082",
+                    "cervera_freund_P_int_nu_12dps": "0.0313403144219",
+                    "cervera_freund_P_sol_nu_12dps": "0.00837660330406"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_F_orthogonal_pi2_upper",
+          "free_parameters": 0,
+          "octant": "upper",
+          "sin2_theta23_12dps": "0.55738240969",
+          "disappearance_4s23c23_12dps": "0.986829036233",
+          "delta_CP_deg_12dps": "275.673582489",
+          "pull_sigma_delta_CP_vs_t2k23": "0.768107",
+          "J_CP_PMNS_12dps": "-0.0343859910778",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0628772161406",
+                "vacuum_NO_P_nubar_12dps": "0.0371657164816",
+                "vacuum_NO_A_CP_12dps": "0.257004657751",
+                "stage_t2_vacuum_cp_identity_residual": "5.6031494773e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.164314007183",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06779050958331190730517375820291759573539421725130905088807848144298825394844344566879",
+                    "exact_3f_P_nubar_85dps": "0.03344343948511171747955431001211480667566702791933113599292828121907990204422360324307",
+                    "A_CP_total_12dps": "0.339284107893",
+                    "A_CP_matter_12dps": "0.0856940743922",
+                    "A_CP_genuine_12dps": "0.253590033501",
+                    "cervera_freund_P_nu_12dps": "0.0683623855549",
+                    "cervera_freund_P_nubar_12dps": "0.0331134804865",
+                    "cervera_freund_rel_err_nu_pct": "0.843593",
+                    "cervera_freund_rel_err_nubar_pct": "-0.986618",
+                    "cervera_freund_P_atm_nu_12dps": "0.0538678905693",
+                    "cervera_freund_P_int_nu_12dps": "0.0136253088388",
+                    "cervera_freund_P_sol_nu_12dps": "0.000869186146775"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05792560357369870807588315095479503421508736001725524659162317947700080402513508247658",
+                    "exact_3f_P_nubar_85dps": "0.04067367744404210772625948577093218254043414515547776272059590549323438566791506363932",
+                    "A_CP_total_12dps": "0.17497010071",
+                    "A_CP_matter_12dps": "-0.0850274481649",
+                    "A_CP_genuine_12dps": "0.259997548875",
+                    "cervera_freund_P_nu_12dps": "0.0578225596818",
+                    "cervera_freund_P_nubar_12dps": "0.040575883159",
+                    "cervera_freund_rel_err_nu_pct": "-0.17789",
+                    "cervera_freund_rel_err_nubar_pct": "-0.240436",
+                    "cervera_freund_P_atm_nu_12dps": "0.0446694874096",
+                    "cervera_freund_P_int_nu_12dps": "0.0122838861255",
+                    "cervera_freund_P_sol_nu_12dps": "0.000869186146775"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0555746301368",
+                "vacuum_NO_P_nubar_12dps": "0.0362315286374",
+                "vacuum_NO_A_CP_12dps": "0.210695031332",
+                "stage_t2_vacuum_cp_identity_residual": "4.21532351256e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.380739683243",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06537475158640918123270570568630125507334307346985385559259177309457408829751213148272",
+                    "exact_3f_P_nubar_85dps": "0.02810223840691187458351027498992304782653498427679523532565803122300427763874211042073",
+                    "A_CP_total_12dps": "0.398734631722",
+                    "A_CP_matter_12dps": "0.194860288813",
+                    "A_CP_genuine_12dps": "0.203874342909",
+                    "cervera_freund_P_nu_12dps": "0.0668130719942",
+                    "cervera_freund_P_nubar_12dps": "0.0277870380093",
+                    "cervera_freund_rel_err_nu_pct": "2.20012",
+                    "cervera_freund_rel_err_nubar_pct": "-1.12162",
+                    "cervera_freund_P_atm_nu_12dps": "0.0551016712935",
+                    "cervera_freund_P_int_nu_12dps": "0.011130231304",
+                    "cervera_freund_P_sol_nu_12dps": "0.000581169396774"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04425084022613328355910562864280569019561792482820371618674563135706613227737939307134",
+                    "exact_3f_P_nubar_85dps": "0.04268640890703765890931660651933374817675631838462599063274330215244985372788683437469",
+                    "A_CP_total_12dps": "0.0179949484794",
+                    "A_CP_matter_12dps": "-0.199091685954",
+                    "A_CP_genuine_12dps": "0.217086634433",
+                    "cervera_freund_P_nu_12dps": "0.0436415841117",
+                    "cervera_freund_P_nubar_12dps": "0.0425167570316",
+                    "cervera_freund_rel_err_nu_pct": "-1.37682",
+                    "cervera_freund_rel_err_nubar_pct": "-0.397438",
+                    "cervera_freund_P_atm_nu_12dps": "0.0348888187366",
+                    "cervera_freund_P_int_nu_12dps": "0.00817159597833",
+                    "cervera_freund_P_sol_nu_12dps": "0.000581169396774"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.063353059374",
+                "vacuum_NO_P_nubar_12dps": "0.0362381811778",
+                "vacuum_NO_A_CP_12dps": "0.272261677292",
+                "stage_t2_vacuum_cp_identity_residual": "5.90897915748e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.824065966422",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08931422024170483251691803021595078791373117255164745191992938663114747744710514459613",
+                    "exact_3f_P_nubar_85dps": "0.01891550661926302275599157678506727519165198799058821569384776995465404672707414147921",
+                    "A_CP_total_12dps": "0.650456354869",
+                    "A_CP_matter_12dps": "0.408528509868",
+                    "A_CP_genuine_12dps": "0.241927845001",
+                    "cervera_freund_P_nu_12dps": "0.0915567985599",
+                    "cervera_freund_P_nubar_12dps": "0.0180185487542",
+                    "cervera_freund_rel_err_nu_pct": "2.51089",
+                    "cervera_freund_rel_err_nubar_pct": "-4.74192",
+                    "cervera_freund_P_atm_nu_12dps": "0.0742559762663",
+                    "cervera_freund_P_int_nu_12dps": "0.0163676985247",
+                    "cervera_freund_P_sol_nu_12dps": "0.000933123768961"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03997504325804943208873289807161511084243396684551373132556753777978678090228487293623",
+                    "exact_3f_P_nubar_85dps": "0.05677110436636221592749679086887666951468295116379106396600091635515849421450343164903",
+                    "A_CP_total_12dps": "-0.173609611553",
+                    "A_CP_matter_12dps": "-0.444425293854",
+                    "A_CP_genuine_12dps": "0.270815682301",
+                    "cervera_freund_P_nu_12dps": "0.0395649570874",
+                    "cervera_freund_P_nubar_12dps": "0.0573710573261",
+                    "cervera_freund_rel_err_nu_pct": "-1.02586",
+                    "cervera_freund_rel_err_nubar_pct": "1.05679",
+                    "cervera_freund_P_atm_nu_12dps": "0.0283757668346",
+                    "cervera_freund_P_int_nu_12dps": "0.0102560664838",
+                    "cervera_freund_P_sol_nu_12dps": "0.000933123768961"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0955301359693",
+                "vacuum_NO_P_nubar_12dps": "0.0166797970223",
+                "vacuum_NO_A_CP_12dps": "0.702703734374",
+                "stage_t2_vacuum_cp_identity_residual": "1.71833709164e-86",
+                "NO_vs_IO_delta_A_CP_12dps": "0.216720924163",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.1018281511084280948709846479951888553557774189464508220634846299095051113396783564195",
+                    "exact_3f_P_nubar_85dps": "0.009484686858841550232602978210073500370861383442656617891410335799299270507868511489158",
+                    "A_CP_total_12dps": "0.829585032022",
+                    "A_CP_matter_12dps": "0.170884337091",
+                    "A_CP_genuine_12dps": "0.658700694931",
+                    "cervera_freund_P_nu_12dps": "0.103877253253",
+                    "cervera_freund_P_nubar_12dps": "0.00814866492814",
+                    "cervera_freund_rel_err_nu_pct": "2.01231",
+                    "cervera_freund_rel_err_nubar_pct": "-14.0861",
+                    "cervera_freund_P_atm_nu_12dps": "0.0550274507776",
+                    "cervera_freund_P_int_nu_12dps": "0.0407777975539",
+                    "cervera_freund_P_sol_nu_12dps": "0.00807200492181"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07984025846327450690510068107870386131898774832372219664703396089746108701748522980521",
+                    "exact_3f_P_nubar_85dps": "0.01916406319562112612442100612944132902885561790630657300856008511602809630889706486385",
+                    "A_CP_total_12dps": "0.612864107859",
+                    "A_CP_matter_12dps": "-0.130091986656",
+                    "A_CP_genuine_12dps": "0.742956094515",
+                    "cervera_freund_P_nu_12dps": "0.0813321564179",
+                    "cervera_freund_P_nubar_12dps": "0.0172581706485",
+                    "cervera_freund_rel_err_nu_pct": "1.8686",
+                    "cervera_freund_rel_err_nubar_pct": "-9.94514",
+                    "cervera_freund_P_atm_nu_12dps": "0.0384085102377",
+                    "cervera_freund_P_int_nu_12dps": "0.0348516412584",
+                    "cervera_freund_P_sol_nu_12dps": "0.00807200492181"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0631111836978",
+                "vacuum_NO_P_nubar_12dps": "0.0369645484638",
+                "vacuum_NO_A_CP_12dps": "0.261268488067",
+                "stage_t2_vacuum_cp_identity_residual": "5.69797590526e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.170049912779",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06815618346994770431423468194555769927441600638684117755658514726209322763525736819895",
+                    "exact_3f_P_nubar_85dps": "0.03316827140481572273057387869182741319234377525151627098021188390631923695964391502549",
+                    "A_CP_total_12dps": "0.345305702442",
+                    "A_CP_matter_12dps": "0.0876511422701",
+                    "A_CP_genuine_12dps": "0.257654560172",
+                    "cervera_freund_P_nu_12dps": "0.0686831175299",
+                    "cervera_freund_P_nubar_12dps": "0.0328101021755",
+                    "cervera_freund_rel_err_nu_pct": "0.773127",
+                    "cervera_freund_rel_err_nubar_pct": "-1.07985",
+                    "cervera_freund_P_atm_nu_12dps": "0.0539653883586",
+                    "cervera_freund_P_int_nu_12dps": "0.0138202870976",
+                    "cervera_freund_P_sol_nu_12dps": "0.000897442073729"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.05817185534999295769231085957725789151814636838344046399466338332088515017916407785691",
+                    "exact_3f_P_nubar_85dps": "0.04082251823512577489710463272852258507738568048732022547965673177706268877761180492671",
+                    "A_CP_total_12dps": "0.175255789663",
+                    "A_CP_matter_12dps": "-0.0884524057529",
+                    "A_CP_genuine_12dps": "0.263708195416",
+                    "cervera_freund_P_nu_12dps": "0.0581517755082",
+                    "cervera_freund_P_nubar_12dps": "0.0407717575916",
+                    "cervera_freund_rel_err_nu_pct": "-0.0345181",
+                    "cervera_freund_rel_err_nubar_pct": "-0.124345",
+                    "cervera_freund_P_atm_nu_12dps": "0.0446900165522",
+                    "cervera_freund_P_int_nu_12dps": "0.0125643168823",
+                    "cervera_freund_P_sol_nu_12dps": "0.000897442073729"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0564004451415",
+                "vacuum_NO_P_nubar_12dps": "0.0365036892235",
+                "vacuum_NO_A_CP_12dps": "0.214164375504",
+                "stage_t2_vacuum_cp_identity_residual": "4.33597802543e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.391420271716",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.06656858904758838619711418109604664129533407950357822069469737497348399716499523918818",
+                    "exact_3f_P_nubar_85dps": "0.02815113807430055743230293997945775779585742704933426390229973476071858985326709564945",
+                    "A_CP_total_12dps": "0.40559081134",
+                    "A_CP_matter_12dps": "0.198619358998",
+                    "A_CP_genuine_12dps": "0.206971452343",
+                    "cervera_freund_P_nu_12dps": "0.0680172568669",
+                    "cervera_freund_P_nubar_12dps": "0.0278105371548",
+                    "cervera_freund_rel_err_nu_pct": "2.1762",
+                    "cervera_freund_rel_err_nubar_pct": "-1.2099",
+                    "cervera_freund_P_atm_nu_12dps": "0.0559768068809",
+                    "cervera_freund_P_int_nu_12dps": "0.0114403876512",
+                    "cervera_freund_P_sol_nu_12dps": "0.000600062334821"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04510358531431694007000117376517197815413874007028001279092697016927347460203998962663",
+                    "exact_3f_P_nubar_85dps": "0.04384316190835582806581231292897159695597885694970765560767814676170011994044375073309",
+                    "A_CP_total_12dps": "0.0141705396242",
+                    "A_CP_matter_12dps": "-0.206183344023",
+                    "A_CP_genuine_12dps": "0.220353883648",
+                    "cervera_freund_P_nu_12dps": "0.044516567143",
+                    "cervera_freund_P_nubar_12dps": "0.0437117408345",
+                    "cervera_freund_rel_err_nu_pct": "-1.30149",
+                    "cervera_freund_rel_err_nubar_pct": "-0.299753",
+                    "cervera_freund_P_atm_nu_12dps": "0.0354195540398",
+                    "cervera_freund_P_int_nu_12dps": "0.0084969507684",
+                    "cervera_freund_P_sol_nu_12dps": "0.000600062334821"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0633007854753",
+                "vacuum_NO_P_nubar_12dps": "0.0358556993032",
+                "vacuum_NO_A_CP_12dps": "0.276785590306",
+                "stage_t2_vacuum_cp_identity_residual": "5.98093935707e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.849510447774",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.08998874624619012066234844033754532515618645940913468852457647598654109971941165394608",
+                    "exact_3f_P_nubar_85dps": "0.01835247225819883571631883542399758940009803193547546373797849738300829603617401948558",
+                    "A_CP_total_12dps": "0.661209786791",
+                    "A_CP_matter_12dps": "0.416503246198",
+                    "A_CP_genuine_12dps": "0.244706540594",
+                    "cervera_freund_P_nu_12dps": "0.0922143529897",
+                    "cervera_freund_P_nubar_12dps": "0.0174386893051",
+                    "cervera_freund_rel_err_nu_pct": "2.47321",
+                    "cervera_freund_rel_err_nubar_pct": "-4.97907",
+                    "cervera_freund_P_atm_nu_12dps": "0.0746625088186",
+                    "cervera_freund_P_int_nu_12dps": "0.0165883859599",
+                    "cervera_freund_P_sol_nu_12dps": "0.000963458211304"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03922943187934479765388100923040789024722488051526748050016680274575262859337218613475",
+                    "exact_3f_P_nubar_85dps": "0.05743057508047627538490200184249049970185114085372325033915651076275691213598363804091",
+                    "A_CP_total_12dps": "-0.188300660983",
+                    "A_CP_matter_12dps": "-0.462269627421",
+                    "A_CP_genuine_12dps": "0.273968966439",
+                    "cervera_freund_P_nu_12dps": "0.0388756260656",
+                    "cervera_freund_P_nubar_12dps": "0.0581357943943",
+                    "cervera_freund_rel_err_nu_pct": "-0.901889",
+                    "cervera_freund_rel_err_nubar_pct": "1.22795",
+                    "cervera_freund_P_atm_nu_12dps": "0.0276052066883",
+                    "cervera_freund_P_int_nu_12dps": "0.010306961166",
+                    "cervera_freund_P_sol_nu_12dps": "0.000963458211304"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0942449279408",
+                "vacuum_NO_P_nubar_12dps": "0.0156702831768",
+                "vacuum_NO_A_CP_12dps": "0.71486597683",
+                "stage_t2_vacuum_cp_identity_residual": "1.71232905734e-86",
+                "NO_vs_IO_delta_A_CP_12dps": "0.319720484491",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.1041648932093116360748318134593455298595908968366039674841087020676699951061606223153",
+                    "exact_3f_P_nubar_85dps": "0.007837685277743884002945068384032103616579453908257600838312962107230691605013197605276",
+                    "A_CP_total_12dps": "0.860044556409",
+                    "A_CP_matter_12dps": "0.206608895573",
+                    "A_CP_genuine_12dps": "0.653435660836",
+                    "cervera_freund_P_nu_12dps": "0.105577051983",
+                    "cervera_freund_P_nubar_12dps": "0.00671849211529",
+                    "cervera_freund_rel_err_nu_pct": "1.3557",
+                    "cervera_freund_rel_err_nubar_pct": "-14.2796",
+                    "cervera_freund_P_atm_nu_12dps": "0.0563149786129",
+                    "cervera_freund_P_int_nu_12dps": "0.0409276597774",
+                    "cervera_freund_P_sol_nu_12dps": "0.0083344135926"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.07461496425710170104530124161867391751541480438147537087842991828453322660769808094625",
+                    "exact_3f_P_nubar_85dps": "0.02226719920113334082378847551582482637291477382605638667407544495938839621554195221636",
+                    "A_CP_total_12dps": "0.540324071918",
+                    "A_CP_matter_12dps": "-0.213258449266",
+                    "A_CP_genuine_12dps": "0.753582521184",
+                    "cervera_freund_P_nu_12dps": "0.0770321022149",
+                    "cervera_freund_P_nubar_12dps": "0.0202384683286",
+                    "cervera_freund_rel_err_nu_pct": "3.23948",
+                    "cervera_freund_rel_err_nubar_pct": "-9.11085",
+                    "cervera_freund_P_atm_nu_12dps": "0.0346919073909",
+                    "cervera_freund_P_int_nu_12dps": "0.0340057812314",
+                    "cervera_freund_P_sol_nu_12dps": "0.0083344135926"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "arm_id": "PMNS_W16_G_single_step_c0_control",
+          "free_parameters": 0,
+          "octant": "lower",
+          "sin2_theta23_12dps": "0.489192809517",
+          "disappearance_4s23c23_12dps": "0.999532818535",
+          "delta_CP_deg_12dps": "258.538421734",
+          "pull_sigma_delta_CP_vs_t2k23": "0.307484",
+          "J_CP_PMNS_12dps": "-0.0319087290666",
+          "experiments_by_anchor": {
+            "QOU_F3_markov_x_NuFIT60_dm31": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0532248225146",
+                "vacuum_NO_P_nubar_12dps": "0.0293656504856",
+                "vacuum_NO_A_CP_12dps": "0.288885281344",
+                "stage_t2_vacuum_cp_identity_residual": "1.67843513749e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.164069622185",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05734912304819703717622980273105409875944976562986963644626142943454324819821814989297",
+                    "exact_3f_P_nubar_85dps": "0.02635002592780787531750721797826263730037965969976881353461219713604280193651528482287",
+                    "A_CP_total_12dps": "0.370363348966",
+                    "A_CP_matter_12dps": "0.0857400950553",
+                    "A_CP_genuine_12dps": "0.284623253911",
+                    "cervera_freund_P_nu_12dps": "0.0579218624163",
+                    "cervera_freund_P_nubar_12dps": "0.0261941998248",
+                    "cervera_freund_rel_err_nu_pct": "0.998689",
+                    "cervera_freund_rel_err_nubar_pct": "-0.59137",
+                    "cervera_freund_P_atm_nu_12dps": "0.0443726504144",
+                    "cervera_freund_P_int_nu_12dps": "0.0126138394612",
+                    "cervera_freund_P_sol_nu_12dps": "0.000935372540695"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04933198813559936153694678092396764453066372739966380825452559352792558647008867609501",
+                    "exact_3f_P_nubar_85dps": "0.0324590168914158893502225938305874712478910589146505442651982423455715411917391597064",
+                    "A_CP_total_12dps": "0.206293726781",
+                    "A_CP_matter_12dps": "-0.0845541056423",
+                    "A_CP_genuine_12dps": "0.290847832423",
+                    "cervera_freund_P_nu_12dps": "0.0493657160671",
+                    "cervera_freund_P_nubar_12dps": "0.0325003270055",
+                    "cervera_freund_rel_err_nu_pct": "0.0683693",
+                    "cervera_freund_rel_err_nubar_pct": "0.127269",
+                    "cervera_freund_P_atm_nu_12dps": "0.0367956407438",
+                    "cervera_freund_P_int_nu_12dps": "0.0116347027827",
+                    "cervera_freund_P_sol_nu_12dps": "0.000935372540695"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.046140342439",
+                "vacuum_NO_P_nubar_12dps": "0.0281907715322",
+                "vacuum_NO_A_CP_12dps": "0.241481257953",
+                "stage_t2_vacuum_cp_identity_residual": "1.26270896896e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.387032492669",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05428715070557057189837579337714887127264068370614979758288691276106068305199623587876",
+                    "exact_3f_P_nubar_85dps": "0.02166693815707214623738776760449450396405021629547726813081733621026362218405021663568",
+                    "A_CP_total_12dps": "0.429472764889",
+                    "A_CP_matter_12dps": "0.196624868546",
+                    "A_CP_genuine_12dps": "0.232847896344",
+                    "cervera_freund_P_nu_12dps": "0.0554592628121",
+                    "cervera_freund_P_nubar_12dps": "0.0214555704372",
+                    "cervera_freund_rel_err_nu_pct": "2.1591",
+                    "cervera_freund_rel_err_nubar_pct": "-0.975531",
+                    "cervera_freund_P_atm_nu_12dps": "0.0453889538223",
+                    "cervera_freund_P_int_nu_12dps": "0.00944488496842",
+                    "cervera_freund_P_sol_nu_12dps": "0.00062542402137"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03818508460891627740520357119328444717468954745072466574201942139511929147258236333613",
+                    "exact_3f_P_nubar_85dps": "0.03507586976228123610414680402152532504295306568491476368075510789899015008463794445208",
+                    "A_CP_total_12dps": "0.0424402722203",
+                    "A_CP_matter_12dps": "-0.196613940101",
+                    "A_CP_genuine_12dps": "0.239054212321",
+                    "cervera_freund_P_nu_12dps": "0.0377667180952",
+                    "cervera_freund_P_nubar_12dps": "0.0350684198254",
+                    "cervera_freund_rel_err_nu_pct": "-1.09563",
+                    "cervera_freund_rel_err_nubar_pct": "-0.0212395",
+                    "cervera_freund_P_atm_nu_12dps": "0.02873900093",
+                    "cervera_freund_P_int_nu_12dps": "0.00840229314376",
+                    "cervera_freund_P_sol_nu_12dps": "0.00062542402137"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0540176618504",
+                "vacuum_NO_P_nubar_12dps": "0.0288562145599",
+                "vacuum_NO_A_CP_12dps": "0.30361132338",
+                "stage_t2_vacuum_cp_identity_residual": "1.77004705743e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.811995606138",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.07585908055810049533794682820221180710650887960596756757887462632206344274239285953851",
+                    "exact_3f_P_nubar_85dps": "0.01483937437436855499436022334729731678764718635033822959380336519758877836225245246939",
+                    "A_CP_total_12dps": "0.67277558619",
+                    "A_CP_matter_12dps": "0.404796990689",
+                    "A_CP_genuine_12dps": "0.267978595501",
+                    "cervera_freund_P_nu_12dps": "0.0777416312205",
+                    "cervera_freund_P_nubar_12dps": "0.0142732455901",
+                    "cervera_freund_rel_err_nu_pct": "2.48164",
+                    "cervera_freund_rel_err_nubar_pct": "-3.81504",
+                    "cervera_freund_P_atm_nu_12dps": "0.0611669482732",
+                    "cervera_freund_P_int_nu_12dps": "0.0155705040912",
+                    "cervera_freund_P_sol_nu_12dps": "0.00100417885604"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03409820826584477244126023619279766157467207634479442718332856982850386196186879741006",
+                    "exact_3f_P_nubar_85dps": "0.04512809591422599100242853765066408835375939859269841333967589014225815291830836336061",
+                    "A_CP_total_12dps": "-0.139220019948",
+                    "A_CP_matter_12dps": "-0.446106536776",
+                    "A_CP_genuine_12dps": "0.306886516828",
+                    "cervera_freund_P_nu_12dps": "0.0338421068638",
+                    "cervera_freund_P_nubar_12dps": "0.0457237295457",
+                    "cervera_freund_rel_err_nu_pct": "-0.75107",
+                    "cervera_freund_rel_err_nubar_pct": "1.31987",
+                    "cervera_freund_P_atm_nu_12dps": "0.0233739982889",
+                    "cervera_freund_P_int_nu_12dps": "0.00946392971888",
+                    "cervera_freund_P_sol_nu_12dps": "0.00100417885604"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0854556491186",
+                "vacuum_NO_P_nubar_12dps": "0.0122859069241",
+                "vacuum_NO_A_CP_12dps": "0.748604228917",
+                "stage_t2_vacuum_cp_identity_residual": "5.14731467427e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.169615550137",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.09115900819867716841284352855805923921948138474283020663895774807952954836843825441441",
+                    "exact_3f_P_nubar_85dps": "0.006771394853116393318769565811927162852679878100813401123654476959845917474377369936105",
+                    "A_CP_total_12dps": "0.861710058529",
+                    "A_CP_matter_12dps": "0.166937136218",
+                    "A_CP_genuine_12dps": "0.694772922311",
+                    "cervera_freund_P_nu_12dps": "0.0936638050437",
+                    "cervera_freund_P_nubar_12dps": "0.00681743880971",
+                    "cervera_freund_rel_err_nu_pct": "2.74772",
+                    "cervera_freund_rel_err_nubar_pct": "0.679977",
+                    "cervera_freund_P_atm_nu_12dps": "0.0453278160838",
+                    "cervera_freund_P_int_nu_12dps": "0.039649320655",
+                    "cervera_freund_P_sol_nu_12dps": "0.00868666830487"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.0711403803592568091447912363859652193926643912464952797521300002283066565251010129152",
+                    "exact_3f_P_nubar_85dps": "0.01294520706678383953332892808961305181706365274351655430983737837317938943353631161136",
+                    "A_CP_total_12dps": "0.692094508392",
+                    "A_CP_matter_12dps": "-0.119196015679",
+                    "A_CP_genuine_12dps": "0.811290524071",
+                    "cervera_freund_P_nu_12dps": "0.0730826079784",
+                    "cervera_freund_P_nubar_12dps": "0.0126439556493",
+                    "cervera_freund_rel_err_nu_pct": "2.73013",
+                    "cervera_freund_rel_err_nubar_pct": "-2.32713",
+                    "cervera_freund_P_atm_nu_12dps": "0.0316382798677",
+                    "cervera_freund_P_int_nu_12dps": "0.0327576598058",
+                    "cervera_freund_P_sol_nu_12dps": "0.00868666830487"
+                  }
+                }
+              }
+            },
+            "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov": {
+              "T2K_295km_0.6GeV": {
+                "vacuum_NO_P_nu_12dps": "0.053528486412",
+                "vacuum_NO_P_nubar_12dps": "0.0292655271797",
+                "vacuum_NO_A_CP_12dps": "0.293052096158",
+                "stage_t2_vacuum_cp_identity_residual": "1.70684059219e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.168261808191",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05776772902366840276421719293989919836749960391166687716988578119996107550752951368347",
+                    "exact_3f_P_nubar_85dps": "0.02618747884910215510734770812730935884870352466584312682391549269542879402373564961443",
+                    "A_CP_total_12dps": "0.376155940468",
+                    "A_CP_matter_12dps": "0.0875948607459",
+                    "A_CP_genuine_12dps": "0.288561079722",
+                    "cervera_freund_P_nu_12dps": "0.0583109554348",
+                    "cervera_freund_P_nubar_12dps": "0.0260181195561",
+                    "cervera_freund_rel_err_nu_pct": "0.940363",
+                    "cervera_freund_rel_err_nubar_pct": "-0.646719",
+                    "cervera_freund_P_atm_nu_12dps": "0.0444529623641",
+                    "cervera_freund_P_int_nu_12dps": "0.0128922129835",
+                    "cervera_freund_P_sol_nu_12dps": "0.000965780087206"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.04942608362291480156530458871136693758501129700845014333373935372576437954184119072616",
+                    "exact_3f_P_nubar_85dps": "0.03241235287939533263191507714755514596561526082464639594619894836468859760145262642133",
+                    "A_CP_total_12dps": "0.207894132277",
+                    "A_CP_matter_12dps": "-0.0881151009942",
+                    "A_CP_genuine_12dps": "0.296009233271",
+                    "cervera_freund_P_nu_12dps": "0.049527022322",
+                    "cervera_freund_P_nubar_12dps": "0.0324844614197",
+                    "cervera_freund_rel_err_nu_pct": "0.204222",
+                    "cervera_freund_rel_err_nubar_pct": "0.222472",
+                    "cervera_freund_P_atm_nu_12dps": "0.0368125512346",
+                    "cervera_freund_P_int_nu_12dps": "0.0117486910002",
+                    "cervera_freund_P_sol_nu_12dps": "0.000965780087206"
+                  }
+                }
+              },
+              "NOvA_810km_2.0GeV": {
+                "vacuum_NO_P_nu_12dps": "0.0468886396393",
+                "vacuum_NO_P_nubar_12dps": "0.0284253011113",
+                "vacuum_NO_A_CP_12dps": "0.245151672373",
+                "stage_t2_vacuum_cp_identity_residual": "1.29885128047e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.396993098533",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.05534663319305491619379748613743960969005945720367271876175303002533270803755238769539",
+                    "exact_3f_P_nubar_85dps": "0.02171966362014211502062688630480493142382506671688802583136593240925215200716746002933",
+                    "A_CP_total_12dps": "0.436338204422",
+                    "A_CP_matter_12dps": "0.200266635016",
+                    "A_CP_genuine_12dps": "0.236071569406",
+                    "cervera_freund_P_nu_12dps": "0.0565316368405",
+                    "cervera_freund_P_nubar_12dps": "0.0214934440062",
+                    "cervera_freund_rel_err_nu_pct": "2.14106",
+                    "cervera_freund_rel_err_nubar_pct": "-1.04154",
+                    "cervera_freund_P_atm_nu_12dps": "0.0461098301193",
+                    "cervera_freund_P_int_nu_12dps": "0.00977605111078",
+                    "cervera_freund_P_sol_nu_12dps": "0.000645755610326"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.0388588799081534749006177053036880408827970135555452501104109669627596894974916810642",
+                    "exact_3f_P_nubar_85dps": "0.0359168219986891250300856136779826951881476816995919593378441432361471012362793763755",
+                    "A_CP_total_12dps": "0.0393451058892",
+                    "A_CP_matter_12dps": "-0.203886833158",
+                    "A_CP_genuine_12dps": "0.243231939047",
+                    "cervera_freund_P_nu_12dps": "0.0384599944574",
+                    "cervera_freund_P_nubar_12dps": "0.035939428094",
+                    "cervera_freund_rel_err_nu_pct": "-1.0265",
+                    "cervera_freund_rel_err_nubar_pct": "0.0629401",
+                    "cervera_freund_P_atm_nu_12dps": "0.0291761840427",
+                    "cervera_freund_P_int_nu_12dps": "0.00863805480439",
+                    "cervera_freund_P_sol_nu_12dps": "0.000645755610326"
+                  }
+                }
+              },
+              "DUNE_1300km_2.5GeV_1stMax": {
+                "vacuum_NO_P_nu_12dps": "0.0540946861397",
+                "vacuum_NO_P_nubar_12dps": "0.0286268199702",
+                "vacuum_NO_A_CP_12dps": "0.307874788155",
+                "stage_t2_vacuum_cp_identity_residual": "1.79160288563e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.83586275746",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.07657030013873233902302603675324538877625271529378423337346677262999745040447201611225",
+                    "exact_3f_P_nubar_85dps": "0.01444697561245438662587920213757904721834341604319086318421582260417344228007239357635",
+                    "A_CP_total_12dps": "0.682544319346",
+                    "A_CP_matter_12dps": "0.412155068915",
+                    "A_CP_genuine_12dps": "0.270389250431",
+                    "cervera_freund_P_nu_12dps": "0.0784468356343",
+                    "cervera_freund_P_nubar_12dps": "0.0138735896029",
+                    "cervera_freund_rel_err_nu_pct": "2.45074",
+                    "cervera_freund_rel_err_nubar_pct": "-3.9689",
+                    "cervera_freund_P_atm_nu_12dps": "0.0615018217319",
+                    "cervera_freund_P_int_nu_12dps": "0.0159081907106",
+                    "cervera_freund_P_sol_nu_12dps": "0.00103682319179"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.03336887872239678996674873805952137879752587087394630652621237372453372302599652530848",
+                    "exact_3f_P_nubar_85dps": "0.04545385753297904271055827645254063425869720775064498659183377558964770259489419760622",
+                    "A_CP_total_12dps": "-0.153318438114",
+                    "A_CP_matter_12dps": "-0.465091352205",
+                    "A_CP_genuine_12dps": "0.311772914091",
+                    "cervera_freund_P_nu_12dps": "0.0331578231392",
+                    "cervera_freund_P_nubar_12dps": "0.046119727122",
+                    "cervera_freund_rel_err_nu_pct": "-0.632492",
+                    "cervera_freund_rel_err_nubar_pct": "1.46494",
+                    "cervera_freund_P_atm_nu_12dps": "0.0227392640226",
+                    "cervera_freund_P_int_nu_12dps": "0.00938173592484",
+                    "cervera_freund_P_sol_nu_12dps": "0.00103682319179"
+                  }
+                }
+              },
+              "DUNE_1300km_0.85GeV_2ndMax": {
+                "vacuum_NO_P_nu_12dps": "0.0852374223977",
+                "vacuum_NO_P_nubar_12dps": "0.0123235126138",
+                "vacuum_NO_A_CP_12dps": "0.747367886289",
+                "stage_t2_vacuum_cp_identity_residual": "5.12931748197e-87",
+                "NO_vs_IO_delta_A_CP_12dps": "0.227648548191",
+                "orderings": {
+                  "NO": {
+                    "exact_3f_P_nu_85dps": "0.0941188871603827304456938937163782811714012519406848448372725864524594729861455837699",
+                    "exact_3f_P_nubar_85dps": "0.006210893731275603910218903758183501920553960135885052122160604112233284653975843734252",
+                    "A_CP_total_12dps": "0.876190425693",
+                    "A_CP_matter_12dps": "0.199236518049",
+                    "A_CP_genuine_12dps": "0.676953907643",
+                    "cervera_freund_P_nu_12dps": "0.0961269618515",
+                    "cervera_freund_P_nubar_12dps": "0.00646219338502",
+                    "cervera_freund_rel_err_nu_pct": "2.13355",
+                    "cervera_freund_rel_err_nubar_pct": "4.04611",
+                    "cervera_freund_P_atm_nu_12dps": "0.0463883926524",
+                    "cervera_freund_P_int_nu_12dps": "0.0407695104466",
+                    "cervera_freund_P_sol_nu_12dps": "0.00896905875254"
+                  },
+                  "IO": {
+                    "exact_3f_P_nu_85dps": "0.06556528427038055276272467232961993767286826510739306805876721755616644231810399875349",
+                    "exact_3f_P_nubar_85dps": "0.01397808088785350780147257983771002604092135516802262791919958222196130887770778191531",
+                    "A_CP_total_12dps": "0.648541877502",
+                    "A_CP_matter_12dps": "-0.202679969316",
+                    "A_CP_genuine_12dps": "0.851221846818",
+                    "cervera_freund_P_nu_12dps": "0.0682504894507",
+                    "cervera_freund_P_nubar_12dps": "0.0134564074384",
+                    "cervera_freund_rel_err_nu_pct": "4.09547",
+                    "cervera_freund_rel_err_nubar_pct": "-3.73208",
+                    "cervera_freund_P_atm_nu_12dps": "0.0285767989538",
+                    "cervera_freund_P_int_nu_12dps": "0.0307046317443",
+                    "cervera_freund_P_sol_nu_12dps": "0.00896905875254"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "N_A_mol_inv": "6.02214076e+23",
+      "hbar_c_eV_cm": "1.973269804e-5",
+      "hbar_c_eV_m": "1.973269804e-7",
+      "Y_e_earth_crust": "0.5",
+      "T2K_L_m": "295000.0",
+      "T2K_E_GeV": "0.6",
+      "T2K_rho_g_cm3": "2.6",
+      "NOvA_L_m": "810000.0",
+      "NOvA_E_GeV": "2.0",
+      "NOvA_rho_g_cm3": "2.84",
+      "DUNE_L_m": "1300000.0",
+      "DUNE_E1_GeV": "2.5",
+      "DUNE_E2_GeV": "0.85",
+      "DUNE_rho_g_cm3": "2.848",
+      "nufit60_dm31_NO_eV2": "0.002513",
+      "nufit60_dm32_IO_abs_eV2": "0.002484",
+      "nufit60_delta_CP_NO_deg": "212.0",
+      "nufit60_delta_CP_NO_err_hi_deg": "26.0",
+      "nufit60_delta_CP_NO_err_lo_deg": "41.0",
+      "t2k23_delta_CP_NO_best_deg": "247.1",
+      "t2k23_delta_CP_NO_err_deg": "37.2"
+    },
+    "flint_384bit_vs_mpmath_crosscheck": {
+      "flint_prec_bits": 384,
+      "max_abs_diff_overall": "4.53236174461e-91",
+      "max_3flavor_unitarity_residual": "3.92901915753e-100",
+      "max_stage_t2_vacuum_cp_residual": "1.71833709164e-86",
+      "max_cervera_freund_square_residual": "2.67887669832e-102"
+    },
+    "elapsed_ms": 1952
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

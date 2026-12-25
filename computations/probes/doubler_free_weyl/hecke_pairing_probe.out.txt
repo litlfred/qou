@@ -1,0 +1,13 @@
+sigma_2 on (2,1): Matrix([[-1/(q**3 + q), (q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)], [1, q**3/(q**2 + 1)]])
+PASS Hecke relation sigma_2^2 = h sigma_2 + 1
+PASS braid relation
+PASS g5^2 = 1, eps^2 = 1
+PASS Ginsparg-Wilson on the (2,1) block
+PASS tr(E_2 E_1) = -4 - 2 h^2
+det D on (2,1) = 4*q**2/(q**2 + 1)**2
+PASS det D = 4/c^2 (predicted |1 + e^{i theta}|^2)
+PASS det D != 0 for every q > 0 (no zero mode on the (2,1) block)
+PASS trivial block: D = 2
+PASS sign block: D = 2
+
+9/9 checks pass

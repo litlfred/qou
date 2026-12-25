@@ -12,10 +12,11 @@
   ],
   "label": "prop:deuteron-binding-dressing-proton-net",
   "kind": "proposition",
-  "title": "The deuteron binding dressing $(1-\\tfrac{h}{2})$ is the proton NF net coefficient",
+  "title": "The neutron–proton trace difference is the proton's trivial channel times $-h/q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-quark",
-    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-deuteron-binding-dressing-proton-net"
@@ -28,7 +29,7 @@
     "conditional",
     "observation-tier"
   ],
-  "leanRef": "qou:QOU.Mass.binding_dressing_eq_qbeta_over_h",
+  "leanRef": "qou:QOU.MassTheory.NucleonCharacterChannels.markov_trace_neutron_sub_proton",
   "text": "deuteron-binding-dressing-proton-net.md",
   "provenance": "authored"
 }

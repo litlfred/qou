@@ -246,7 +246,10 @@ def main() -> None:
                 "winding in the set -- n=9, the unique composite -- so the "
                 "generation count 3 is derived from the genus bound plus "
                 "the continuant divisibility."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact integer continuant divisibility derivation for three-generation primality; no q0 dependence",
+    })
 
     print("ROUTE A: DERIVE THE PRIMALITY CONDITION (normal-form level)")
     print("  continuant closed forms:")

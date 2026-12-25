@@ -1,0 +1,225 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T01:41:19.537867+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "assertions": [
+    {
+      "name": "core_closure_is_8G",
+      "computed": "7.3277247534177521204368281194590728861931949942534",
+      "expected": "7.3277247534177521204368281194590728861931949942534",
+      "passed": true,
+      "tolerance": "1e-45",
+      "unit": "volume",
+      "source": "LinkVolume.borromean_linkVol"
+    },
+    {
+      "name": "deuteron_volume_is_sum_of_blocks",
+      "computed": "2.4892e-60",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-45",
+      "unit": "volume",
+      "source": "LinkVolume.linkVol_join"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1236,
+  "computation": "a3lh-block-closure-volumes",
+  "scriptFile": "block_closure_volumes.py",
+  "scriptHash": "0e8a6dd27013",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 60,
+    "guard_digits": 0,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/a3lh_true_volume/block_closure_volumes.py"
+    ],
+    "reproduce": "python3 -u computations/probes/a3lh_true_volume/block_closure_volumes.py"
+  },
+  "description": "Hyperbolic volume of the closure of each nucleon block of the atom word, for each choice of sign of its two averaged letters, and the mean over the choices.",
+  "parameters": {
+    "snappy_version": "3.3.2"
+  },
+  "data": {
+    "block_p": [
+      {
+        "signs": [
+          1,
+          1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "volume": "9.9665118836983732666790742943402450283722928394353"
+      },
+      {
+        "signs": [
+          1,
+          -1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "16.191142963967618569323169167853199264165216583859"
+      },
+      {
+        "signs": [
+          -1,
+          1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -1,
+          2,
+          1,
+          1
+        ],
+        "volume": "4.7494999818744385084980865556375718851941577840553"
+      },
+      {
+        "signs": [
+          -1,
+          -1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "11.942872449472386662070975919674581378137982603858"
+      }
+    ],
+    "mean_volume_p": "10.712506819753204251642826484376399388967412452802",
+    "block_n": [
+      {
+        "signs": [
+          1,
+          1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "16.191142963967618569323169167853199264165216583859"
+      },
+      {
+        "signs": [
+          1,
+          -1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "11.942872449472386662070975919674581378137982603858"
+      },
+      {
+        "signs": [
+          -1,
+          1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          -1,
+          1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "11.942872449472386662070975919674581378137982603858"
+      },
+      {
+        "signs": [
+          -1,
+          -1
+        ],
+        "braid_word": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2,
+          -1,
+          -1,
+          -2,
+          1,
+          1
+        ],
+        "volume": "8.1957030825888198122508938032324724361944971509213"
+      }
+    ],
+    "mean_volume_n": "12.068147736375302926429003702608708614158919735624"
+  }
+}

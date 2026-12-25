@@ -4,7 +4,7 @@ The atomic mass formula recombines CODATA \cite{codata2022} nucleon masses and A
 
 Converting dimensionless mass ratios into physical units requires one external input: $m_e \approx 0.511$ MeV. This fixes the absolute energy scale.
 
-The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. This agrees with the calibrated scale $E_0^{(\mathrm{cal})} \approx 4.155$ MeV to $0.75\%$. The neutron $Q$-value is a prediction: $\mathfrak{Q}_\beta = |\Delta\mathrm{net}| \times E_0 \approx 0.788$ MeV.
+The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron $Q$-value is $\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times E_0 \approx 0.4447$ MeV, the convention-D Markov trace of the neutron–proton difference; it falls $43\%$ short of the measured $0.7823$ MeV, and the gap is open.
 
 **Genuine predictions of the aether parameter $q$**
 
@@ -34,15 +34,9 @@ See [Table 4](#tbl:mass-formula-validation-table4-data).
 
 MAE is $4.4\%$ across all benchmarks.
 
-**BW mass table**
-
-See [Table 5](#tbl:mass-formula-validation-table5-data).
-
-All $\beta$-stable nuclei satisfy $|\Delta/M| < 0.04\%$. For $Z = N$ odd-odd nuclei, entanglement imbalance produces a residual $0.05\%$ error.
-
 **What $\Delta/M$ measures, and what it does not**
 
-The denominator in Table 5 is the **atomic mass**, which is not a quantity
+A mass residual $\Delta$ is often quoted against the **atomic mass**, which is not a quantity
 this framework predicts: absolute mass is $m_e$ times a dimensionless ratio,
 and $m_e$ fixes the MeV scale by fiat as $\mathrm{Cal}_e$, so a MeV figure carries no
 content beyond the ratio. Normalising a residual by it therefore divides a
@@ -50,7 +44,7 @@ binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.
 
 Against the **binding energy** $B$ — the extensive quantity the framework
-does predict — the same residuals of Table 5 read:
+does predict — the residuals read:
 
 | Atom | $\Delta$ (MeV) | $\Delta/M$ | $B_{\mathrm{AME}}$ (MeV) | $|\Delta|/B$ |
 |:-----|---------------:|-----------:|-------------------------:|-------------:|
@@ -61,12 +55,12 @@ does predict — the same residuals of Table 5 read:
 | ${}^{10}$B | $+0.648$ | $0.007\%$ | $64.751$ | $1.00\%$ |
 | ${}^{12}$C | $+0.618$ | $0.006\%$ | $92.162$ | $0.67\%$ |
 
-So ${}^6$Li, the row against which the $0.04\%$ bound is tightest, is
-$6.85\%$ of the binding it is meant to reproduce — a factor of $176$ between
-the two normalisations. The bound as stated is a statement about the choice
-of denominator at least as much as about the accuracy of the formula.
+So ${}^6$Li, at $|\Delta/M| = 0.039\%$, is $6.85\%$ of the binding it is
+meant to reproduce — a factor of $176$ between the two normalisations. A small
+$|\Delta/M|$ is a statement about the choice of denominator at least as much
+as about the accuracy of the formula.
 
-The ${}^1$H row is not an accuracy result at all. Hydrogen is a free
+${}^1$H is not an accuracy result at all. Hydrogen is a free
 nucleon: it has no binding energy, and Table 1 classifies it as such. Its
 agreement to $10^{-6}\%$ is the $m_e$ scale returning the value that was put
 in, the same round-trip for which the per-observable dashboard excludes
@@ -78,11 +72,11 @@ See [Table 6](#tbl:mass-formula-validation-table6-data).
 
 **Hecke-engine certificate validation**
 
-Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$, $\mathrm{tr\_alt}(q_0)$, and $F_\mathrm{Pauli}(q_0)$. The fields encode combinatorial crossing structure, not direct mass.
+Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$ and $\mathrm{tr\_alt}(q_0)$ of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.
 
 **Certificate fields and the $6 \times 6$ transfer matrix**
 
-The certificate fields evaluate polynomials from the $6 \times 6$ transfer matrix of $H_3(q)$. This matrix captures all three irreps. The adjoint representation requires all three channels to compute $F_\mathrm{Pauli}$.
+The Pauli factor is not a certificate field. It is the ratio $\chi_{(1^A)}/\chi_{(A)}$ of the two one-dimensional characters, which factor over the crossings of the nucleus element, so $F_\mathrm{Pauli} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$ without any normal form. The $6 \times 6$ transfer matrix of $H_3(q)$ carries all three irreps; only the standard block $\chi_{(2,1)}$ needs more than the per-crossing eigenvalues.
 
 **Nucleon NF structure and binding receptivity**
 

@@ -59,7 +59,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 
 from hecke_characters import (  # noqa: E402
     chi_lambda_braid, partitions_of, dim_q
@@ -71,7 +70,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 def main() -> int:
     # Was a BARE FLOAT literal of the superseded muon pin A -- two defects in
     # one line: a stale pin, and a float64 input to a file that runs at
-    # mp.dps = 65, so 49 of its digits were noise. Read the anchor as mpf.
+    # 65 dps, so 49 of its digits were noise. Read the anchor as mpf.
     # Bean qou-3f7a.
     from q_parameter import q_at  # noqa: E402
     Q0 = mp.mpf(str(q_at(mp.mp.dps)))

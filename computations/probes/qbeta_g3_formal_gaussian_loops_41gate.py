@@ -65,14 +65,14 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 
 EPS_ORD = 18          # fluctuation order kept (≥ 18 needed for c₃)
 H_ORD = 3             # loop orders in ħ kept (c₁..c₃)
 
 # Bernoulli(1/2) / (2n)! for the Faddeev expansion (n = 1, 2)
-B2_HALF_OVER_2F = mp.mpf(-1) / 24          # B₂(1/2)/2!
-B4_HALF_OVER_4F = mp.mpf(7) / 5760         # B₄(1/2)/4!
+with mp.workdps(max(60, mp.mp.dps)):
+    B2_HALF_OVER_2F = mp.mpf(-1) / 24          # B₂(1/2)/2!
+    B4_HALF_OVER_4F = mp.mpf(7) / 5760         # B₄(1/2)/4!
 
 
 def polylog_neg(k, y):
@@ -176,6 +176,11 @@ def loop_ratios(derivs0, derivs2, derivs4):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" W2 part 1 — formal-Gaussian loop engine, gated on the "
           "printed 4₁ (42)")
@@ -304,7 +309,10 @@ def main() -> int:
                      tolerance=0.5,
                      source="c_1..c_3 match the printed exact rationals "
                             "to < 1e-45 relative at dps 60")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "formal Gaussian loop expansion 4_1 gate; no q0 parameter dependence",
+    })
     return 0 if ok else 1
 
 

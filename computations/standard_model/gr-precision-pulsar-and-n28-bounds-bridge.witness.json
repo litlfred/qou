@@ -1,0 +1,276 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:02:52.458242+00:00",
+  "commitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "mercury_perihelion_positive_and_eccentricity_enhanced",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.mercury_perihelion_positive_and_eccentricity_enhanced"
+    },
+    {
+      "name": "eddington_light_deflection_positive_and_monotone",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.eddington_light_deflection_positive_and_monotone"
+    },
+    {
+      "name": "peters_mathews_eccentricity_enhancement_exceeds_11",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.peters_mathews_eccentricity_amplifies_gw"
+    },
+    {
+      "name": "peters_mathews_orbital_decay_strictly_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.peters_mathews_orbital_decay_strictly_negative"
+    },
+    {
+      "name": "hulse_taylor_symmetric_mass_ratio_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.binary_symmetric_mass_ratio_upper_bound"
+    },
+    {
+      "name": "bekenstein_hawking_first_law_1Msun_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.bekenstein_hawking_first_law_exact"
+    },
+    {
+      "name": "bekenstein_hawking_first_law_GW150914_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.bekenstein_hawking_first_law_exact"
+    },
+    {
+      "name": "bekenstein_hawking_area_vs_mass_sq_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.bekenstein_hawking_area_entropy_equivalence"
+    },
+    {
+      "name": "hawking_negative_heat_capacity_1Msun_vs_GW150914",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.hawking_temp_decreases_entropy_increases_with_mass"
+    },
+    {
+      "name": "kerr_gw150914_horizon_vieta_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.kerr_horizon_discriminant_identity"
+    },
+    {
+      "name": "kerr_gw150914_subextremal_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.kerr_extremal_bound_and_equality"
+    },
+    {
+      "name": "hawking_area_theorem_GW150914_merger",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.hawking_area_theorem_binary_merger"
+    },
+    {
+      "name": "n28_local_h0_squared_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.n28_local_h_squared_positive (#18957 N28)"
+    },
+    {
+      "name": "n28_inverse_square_scaling_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.n28_curvature_inverse_square_scaling"
+    },
+    {
+      "name": "n28_strict_monotone_suppression_across_all_scales",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.n28_suppression_strictly_monotone_in_radius"
+    },
+    {
+      "name": "n28_planck_horizon_equals_certified_c_N28",
+      "computed": "0e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.n28_planck_discriminant_and_astrophysical_ceiling"
+    },
+    {
+      "name": "n28_gw150914_suppression_below_1e_minus_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GRPrecisionPulsarAndN28BoundsBridge.n28_planck_discriminant_and_astrophysical_ceiling"
+    },
+    {
+      "name": "planck_length_and_mass_consistency_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Exact Planck-unit identity ell_P * M_Pl * c = hbar"
+    },
+    {
+      "name": "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+      "computed": "3.2454811008035027138e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "gr-precision-pulsar-and-n28-bounds-bridge",
+  "scriptFile": "gr_precision_pulsar_and_n28_bounds_bridge_probe.py",
+  "scriptHash": "fc8a8a3aa145",
+  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of GRPrecisionPulsarAndN28BoundsBridge.lean: PPN gamma=beta=1 GR tests (Mercury, Eddington, Hulse-Taylor PSR B1913+16), Schwarzschild/Kerr horizon thermodynamics (GW150914), and #18957 N28 O(h^2) quantum-gravity suppression across 5 physical scales.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+    "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+    "f29_wave15_substrate_max_rel_err": "3.2454811008035027138e-85",
+    "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (G_N, (GM)_sun per conj:gravitational-coupling-fefferman); NEVER fake-derived",
+    "gravity_coupling_scope_note": "PPN gamma=beta=1 follows from QOU Palatini trace-reversal -1/2; G_N & (GM)_sun use CODATA 2022 / IAU 2015 anchors (QOU kappa open per conj:gravitational-coupling-fefferman); N28 O(h^2) discriminant comes directly from #18957.",
+    "sympy_stage_t2_defects": {
+      "palatini_trace_reversal_defect": 0,
+      "peters_mathews_diff_defect": 0,
+      "symmetric_mass_ratio_defect": 0,
+      "kerr_discriminant_defect": 0
+    },
+    "qou_and_fundamental_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_proton_pin": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "h0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "n28_l2_HS_minus_BM_q0": "0.05079123872166346744540217316243590517094099026371094795638609385914546307237847101045",
+      "n28_l3_HS_minus_BM_q0": "0.01937179533106462462067318302467552812538445109557389698481197533736786166672542729900",
+      "n28_l5_HS_minus_BM_Oh3_q0": "0.003648604921800958987878065367549017448315250961215617080532954831900702377938690966215",
+      "G_N_CODATA2022_SI": "6.674300000000000000000000000000000000000000000000000000000000000000000000000000000000e-11",
+      "ell_P_m": "1.616255023928550050684814801996345607235474332756065196684491525708406850273259820513e-35",
+      "M_Pl_kg": "2.176434342051126668645876760458364139796610102629815454156501573100929903340021638530e-8",
+      "T_sun_s": "4.925490947641266978197229498498379006272904695898399673003372502378850819913513828070e-6"
+    },
+    "ppn_gr_and_pulsar_85dps": {
+      "mercury_perihelion_circular_arcsec_per_cent": "41.16322043503790536381294834854751969995406424191853460388022335605237510436529826301",
+      "mercury_perihelion_elliptic_arcsec_per_cent": "42.98061179328460013388148448878564899803209779104372081711988694364061927523379644906",
+      "solar_light_deflection_arcsec": "1.751190325559984248770977830146513531172057617071122443295997011413964778563352232021",
+      "hulse_taylor_f_e": "11.85683668817043830875778954506334494196707602728288326653799516067163853421227487790",
+      "hulse_taylor_Pdot_GR_s_per_s": "-2.402648040628577057705952195082197672505522791090055882211145388138133702848846862911e-12",
+      "hulse_taylor_semimajor_axis_m": "1949118928.484252788588891347136068797245350032712724979148123751507877514026666011435"
+    },
+    "horizon_thermodynamics_85dps": {
+      "bh_1Msun_r_s_m": "2953.250076100249459255959680289872702612303035166247512472154569555533069034375315868",
+      "bh_1Msun_T_H_K": "6.170260407184339796559392401215272102718447917344385949921434518646730579734816952979e-8",
+      "bh_1Msun_S_BH_over_kB": "104889144848923322342467838973073215290820079102708742886399495062028983515680.8138797",
+      "gw150914_remnant_r_s_m": "186350.0798019257408790510558262909675348363215189902180369929533389541366560690824313",
+      "gw150914_remnant_T_H_K": "9.778542642130490961266865929025787801455543450625017353282780536682615815744559354959e-10",
+      "gw150914_remnant_S_BH_over_kB": "417627668021921589471993372333578044734082135156136157763917093533925221055869885.3515",
+      "gw150914_kerr_r_plus_m": "161492.1076172337581235925185264652876401618811001154398077269000080597925086319454703",
+      "gw150914_kerr_r_minus_m": "24857.97218469198275545853729982567989467444041887477822926605333089434414743713696104",
+      "gw150914_area_increase_ratio": "1.806767647432523188063819359991287459386854954349917412375437895921441925471475505055"
+    },
+    "n28_qg_suppression_85dps": {
+      "delta_N28_hulse_taylor_orbit": "3.492463711658057398924493097331325443974811884997745465272396520931088085671611292589e-90",
+      "delta_N28_solar_limb": "2.741350545242221203852886599929353069252717907671392641132788523411681195124627185014e-89",
+      "delta_N28_gw150914_horizon": "3.820756972124933155880882217502502324866544306549425468991283750528240931656605263919e-82",
+      "delta_h0sq_gw150914_horizon": "3.287787523570571164872198781515029848895043642496916557824805554977609854331143070846e-82",
+      "delta_N28_neutron_star_12km": "9.213955030957720464658189559076673556910978442423010100731816214031828797234131384444e-80",
+      "delta_N28_1Msun_bh_horizon": "1.521276416778235510278687944603013828171188147640025794159038529394074937589325608487e-78",
+      "delta_N28_planck_horizon": "0.05079123872166346744540217316243590517094099026371094795638609385914546307237847101045"
+    },
+    "comparison_boundary_observational": {
+      "note": "Observational benchmarks recorded for zero-fit comparison ONLY; never asserted.",
+      "mercury_MESSENGER_Park2017_arcsec_per_cent": {
+        "obs": "42.9799(9)",
+        "pull_sigma": "0.7908814273"
+      },
+      "solar_deflection_Cassini_Bertotti2003": {
+        "GR_nominal_arcsec": "1.7512",
+        "Cassini_gamma_minus_1": "(2.1 +/- 2.3)e-5",
+        "N28_margin_orders_of_magnitude": "84"
+      },
+      "hulse_taylor_WeisbergHuang2016": {
+        "Pdot_GR_ref": "-2.40263(5)e-12",
+        "Pdot_obs_intrinsic": "-2.398(4)e-12",
+        "ratio_obs_over_GR": "0.9980654509",
+        "pull_sigma_vs_obs_int": "-1.162010157"
+      },
+      "LIGO_GW150914_Abbott2016": {
+        "M1_M2_Mf_Msun": "35.6 + 30.6 -> 63.1 (E_GW = 3.1 M_sun c^2)",
+        "area_ratio_Af_over_A1_plus_A2": "1.806767647"
+      }
+    }
+  }
+}

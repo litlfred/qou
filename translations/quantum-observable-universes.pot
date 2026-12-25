@@ -187,7 +187,7 @@ msgid "(Rigidity) Every object $W \\in \\mathrm{Ob}(\\mathcal{D}_R)$ has left an
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:7
-msgid "(sum over perfect matchings $\\pi$ of $[2n]$) diverges super-exponentially. It is nevertheless a positive-definite moment sequence: its Jacobi coefficients are $[k]_{q_0} = 1 + q_0 + \\cdots + q_0^{k-1} > 0$, so its Hankel determinants $\\prod_{k=1}^{n-1} [k]_{q_0}^{\\,n-k}$ are positive and probability measures with these moments exist. None of them arises from the $q$-Fock construction, and none has a finite moment-generating function."
+msgid "(sum over perfect matchings $\\pi$ of $[2n]$) diverges super-exponentially. It is nevertheless a positive-definite moment sequence: its Jacobi coefficients are $[k]_{q} = 1 + q + \\cdots + q^{k-1} > 0$, so its Hankel determinants $\\prod_{k=1}^{n-1} [k]_{q}^{\\,n-k}$ are positive and probability measures with these moments exist. None of them arises from the $q$-Fock construction, and none has a finite moment-generating function."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md:5
@@ -739,7 +739,7 @@ msgid "Archimedean commutative limit"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:11
-msgid "Archimedean specialisation. What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$."
+msgid "Archimedean specialisation. What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real $q > 1$."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.md:1
@@ -819,7 +819,7 @@ msgid "At parameter one the conjecture fails exactly for the binary dihedral gro
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:1
-msgid "At the :refterm[aether parameter]{#aether-parameter} $q_0 \\approx 1.10998 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments"
+msgid "For every real $q > 1$, in particular at the :refterm[aether parameter]{#aether-parameter} $q_0 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor-proof.md:25
@@ -991,7 +991,7 @@ msgid "Braid relation. The same recursion pushes the relation for an adjacent pa
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:9
-msgid "Braid-word fluctuations at $q_0$ cannot be modeled by the Bożejko-Speicher $q$-Gaussian. The valid substitutes are the inner Perron-Frobenius dominant eigenvalue and the outer Féray-Méliot $q$-Plancherel CLT."
+msgid "Braid-word fluctuations at any $q > 1$, $q_0$ included, cannot be modeled by the Bożejko-Speicher $q$-Gaussian. Possible substitutes, not established here, are the inner Perron-Frobenius dominant eigenvalue and the outer Féray-Méliot $q$-Plancherel CLT."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.md:3
@@ -1053,7 +1053,7 @@ msgid "Categorical Chern classes are defined through the fibre functor, $c_i(X) 
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-action-notation-su2.md:3
-msgid "Categorical trace: $\\mathrm{tr}(T) = \\sum_m \\langle j,m \\mid T \\mid j,m \\rangle$ is the usual matrix trace."
+msgid "Categorical trace: $\\mathrm{tr}(T) = \\sum_m e_m^{\\vee}(T e_m)$, the sum of the diagonal matrix coefficients of $T$ in the weight basis $\\{e_m\\}$ of $V_j$ with dual basis $\\{e_m^{\\vee}\\}$, is the usual matrix trace."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/qou-axioms-physical-reading.md:13
@@ -3854,7 +3854,7 @@ msgid "Simple fundamental object (former named choice N68). The fundamental obje
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:14
-msgid "since $\\ln q_0 > 0$. The exponent is quadratic in $n$, so $T_n(q_0)$ outgrows $c^{\\,n}$ for every constant $c$ — super-exponential divergence."
+msgid "since $\\ln q > 0$. The exponent is quadratic in $n$, so $T_n(q)$ outgrows $c^{\\,n}$ for every constant $c$ — super-exponential divergence."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator-proof.md:1
@@ -4098,7 +4098,7 @@ msgid "Step 1. The global order is well defined. Fix an adelic observable $f = (
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:7
-msgid "Step 2 — super-exponential lower bound. Each summand $q_0^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
+msgid "Step 2 — super-exponential lower bound. Each summand $q^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.md:34
@@ -4130,7 +4130,7 @@ msgid "Step 2. Additivity over places. Let $a = (a_v)$ and $b = (b_v)$ be two fa
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:17
-msgid "Step 3 — no $q$-Fock realisation. By Bożejko–Speicher \\cite{bozejko-speicher1991}, the $q$-deformed commutation relations $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ admit a positive (Fock-space) representation iff $-1 \\le q \\le 1$. At $q_0 > 1$ the associated Gram form fails to be positive semi-definite, so no $q$-Gaussian state on the $q$-Fock space exists."
+msgid "Step 3 — no $q$-Fock realisation. By Bożejko–Speicher \\cite{bozejko-speicher1991}, the $q$-deformed commutation relations $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ admit a positive (Fock-space) representation iff $-1 \\le q \\le 1$. At $q > 1$ the associated Gram form fails to be positive semi-definite, so no $q$-Gaussian state on the $q$-Fock space exists."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-brings.md:7
@@ -4158,7 +4158,7 @@ msgid "Step 3. Squeeze coherence. Here squeeze coherence means: if $\\ordw_v(g_v
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:23
-msgid "Step 4 — a measure still exists. The moments $T_n$ are those of the three-term recurrence $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ with $[k]_q = 1 + q + \\cdots + q^{k-1}$ (the Touchard–Riordan expansion of the $q$-Hermite moments). For $q_0 > 1$ every coefficient $[k]_{q_0}$ is positive, so the Hankel determinants equal $\\prod_{k=1}^{n-1}[k]_{q_0}^{\\,n-k} > 0$ and, by Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \\cite{simon1998}), probability measures with moments $T_n(q_0)$ exist (for example $\\det H_3 = 1 + q_0$). None of them has a finite moment-generating function: if $\\mathbb{E}\\,e^{t|x|} < \\infty$ for some $t > 0$, then $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$, contradicting the quadratic exponent of Step 2. The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\\square$"
+msgid "Step 4 — a measure still exists. The moments $T_n$ are those of the three-term recurrence $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ with $[k]_q = 1 + q + \\cdots + q^{k-1}$ (the Touchard–Riordan expansion of the $q$-Hermite moments). For $q > 1$ every coefficient $[k]_{q}$ is positive, so the Hankel determinants equal $\\prod_{k=1}^{n-1}[k]_{q}^{\\,n-k} > 0$ by the Heilermann (Flajolet–Viennot) formula for a Jacobi recurrence, and, by Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \\cite{simon1998}), probability measures with moments $T_n(q)$ exist (for example $\\det H_3 = 1 + q$). None of them has a finite moment-generating function: if $\\mathbb{E}\\,e^{t|x|} < \\infty$ for some $t > 0$, then $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$, contradicting the quadratic exponent of Step 2 (this step is argued here and not formalised). The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\\square$"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md:9
@@ -4318,7 +4318,7 @@ msgid "The :defterm[thermal circle]{#reeb-thermal-circle} of the Reeb grading is
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md:3
-msgid "The :defterm[vertex operator algebra]{#vertex-operator} at $p$ is the triple $(V, Y, |0\\rangle)$, with the vacuum state written in :refterm[categorical bra–ket notation]{#categorical-bra-ket} on the weight-zero level $V_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the Hecke tower on which the modes below act:"
+msgid "The :defterm[vertex operator algebra]{#vertex-operator} at $p$ is the triple $(V, Y, v_{\\mathrm{vac}})$, with the vacuum vector $v_{\\mathrm{vac}}$ in the weight-zero level $V_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the Hecke tower on which the modes below act:"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-planck.md:1
@@ -5805,7 +5805,7 @@ msgid "The universal family. The universal aether differential $\\mathbf{d}$ is 
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md:25
-msgid "The vacuum is the unknot unit ket $|0\\rangle \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \\in H_0$. The translation operator $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ advances one level in the tower."
+msgid "The vacuum vector is the unknot unit $v_{\\mathrm{vac}} \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \\in H_0$. The translation operator $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ advances one level in the tower."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion-action-terms.md:9

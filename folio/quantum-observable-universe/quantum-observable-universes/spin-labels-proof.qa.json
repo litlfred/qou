@@ -1,0 +1,38 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "14757e3c5b54",
+          "ts": "e14de391867f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:57:44.569Z",
+        "reviewed_sha": "9a1c865abade0e27215a0ce71c89a32e12291c24",
+        "evidence": "Highest-weight argument matches exists_highest_weight, e_f_pow_succ, exists_iso_of_isSimple and isSimple_V."
+      },
+      {
+        "field_hash": {
+          "md": "398771125cad",
+          "ts": "e14de391867f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:24:27.510Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "Narrative covers q not a root of unity and q = 1 and gives the half-spin square explicitly; UqSl2Mod.spin_labels proves the classification in both cases."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:24:27.510Z"
+}

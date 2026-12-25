@@ -116,8 +116,7 @@ sys.path.insert(0, str(HERE))
 
 from mpmath import mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
-mp.dps = max(mp.dps, 80)
+set_compute_dps(80)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_2022_source import (  # noqa: E402
     M_E_MEV,

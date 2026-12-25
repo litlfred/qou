@@ -209,11 +209,12 @@ def main() -> int:
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, q0_stamped as _q0_stamped
     import os as _os  # noqa: E402 -- provenance stamp
+    witness = _q0_stamped(witness, "proton")
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
+        witness, script_path=__file__, engine="mpmath", q0_anchor=False)
     atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwrote {out}   allPassed={all_passed}")
     return 0 if all_passed else 1

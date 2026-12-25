@@ -66,7 +66,7 @@ from closed_form_tau_M import markov_z, hecke_h  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 
 def constants():
@@ -95,7 +95,8 @@ TARGETS = {
 }
 
 # Physically plausible coordination numbers for a 3D packing.
-K_MIN, K_MAX = mp.mpf(2), mp.mpf(12)          # chain-like .. fcc/hcp close packing
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    K_MIN, K_MAX = mp.mpf(2), mp.mpf(12)          # chain-like .. fcc/hcp close packing
 
 
 def fmt(x, n=8):
@@ -103,6 +104,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, E0, f, eps = constants()
 
     print("bounded_degree_coordination_genericity_probe")
