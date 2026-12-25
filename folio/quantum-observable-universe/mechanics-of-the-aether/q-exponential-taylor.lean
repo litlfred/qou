@@ -105,7 +105,7 @@ theorem qExponentialTaylor (q : ℝ) (x : ℝ) (hq : 1 < q) :
         show (1 : ℝ) - q = -(q - 1) by ring, neg_div_neg_eq]
     rw [Filter.tendsto_congr hform]
     have hpow : Filter.Tendsto (fun n : ℕ => q ^ (n + 1)) Filter.atTop Filter.atTop := by
-      simpa using (tendsto_pow_atTop_atTop_of_one_lt hq).comp (Filter.tendsto_add_atTop_nat 1)
+      simpa [Function.comp_def] using (tendsto_pow_atTop_atTop_of_one_lt hq).comp (Filter.tendsto_add_atTop_nat 1)
     have hsub : Filter.Tendsto (fun n : ℕ => q ^ (n + 1) - 1) Filter.atTop Filter.atTop := by
       simpa [sub_eq_add_neg] using
         Filter.tendsto_atTop_add_const_right Filter.atTop (-1 : ℝ) hpow

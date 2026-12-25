@@ -89,11 +89,11 @@ theorem gaugeEquiv_equivalence : Equivalence G.GaugeEquiv where
 submonoid of `End X`: the **residual (unbroken) symmetries** of that
 state. Closure is additivity of the action; the identity is free. -/
 def zeroActionEnd (X : G.states) : Submonoid (End X) where
-  carrier := { f | G.act f = 0 }
-  one_mem' := G.act_id X
+  carrier := { f | G.act f.asHom = 0 }
+  one_mem' := by exact G.act_id X
   mul_mem' := by
     intro f g hf hg
-    show G.act (g ≫ f) = 0
+    show G.act (g.asHom ≫ f.asHom) = 0
     rw [G.act_comp, hg, hf, add_zero]
 
 end GaugeActionGroupoid

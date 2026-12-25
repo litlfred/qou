@@ -213,7 +213,7 @@ theorem good_step {v : Fin 6 → ℤ[X]} {L : ℕ} (hv : Good v L) (s : Fin 2) :
       omega
     have hlow : 2 * (L + 1) ≤ (step s v j).natDegree + len j := by
       rw [hsum j, hdeg]
-      simp only at hge
+      try simp only at hge
       rw [natDegree_mul' hm] at hge
       omega
     omega
@@ -293,7 +293,7 @@ theorem trace_degree (w : List (Fin 2)) :
     have := hv.2.1 u hu
     omega
   · have hge := Finset.le_sup' (fun u => (nf w u * tau u).natDegree) hin
-    simp only at hge
+    try simp only at hge
     rw [(hfacts i hi).2] at hge
     omega
 

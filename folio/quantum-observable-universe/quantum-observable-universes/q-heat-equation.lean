@@ -53,7 +53,7 @@ structure QHeatEquation (S : Type*) where
 -- Ref: [leitner2026] §2
 def QHeatEquation.classicalLimit {S : Type*} (H : QHeatEquation S)
     (t : ℝ) (x : S) : ℤ :=
-  (H.u t x).sum (fun _ c => c)
+  (H.u t x).coeff.sum (fun _ c => c)
 
 end
 

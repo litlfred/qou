@@ -183,7 +183,7 @@ theorem partitionTranspose_involutive_of_genuine {n : ℕ} (l : Partition n)
       exact List.countP_le_length
     · have ha : 0 < a := hp a (by simp [hl])
       refine List.mem_map.mpr ⟨0, by simpa using ha, ?_⟩
-      exact List.countP_eq_length.mpr (fun p hp' => by simpa using hp p hp')
+      exact List.countP_eq_length.mpr (fun p hp' => by simpa [Nat.one_le_iff_ne_zero, Nat.pos_iff_ne_zero] using hp p hp')
   rw [hT]
   apply List.ext_getElem (by simp)
   intro i h1 h2

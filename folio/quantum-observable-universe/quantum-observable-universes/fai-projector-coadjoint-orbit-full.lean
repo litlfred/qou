@@ -213,7 +213,7 @@ theorem exists_su {v w : V} (hv : ⟪v, v⟫ = 1) (hw : ⟪w, w⟫ = 1) : ∃ u,
   have hs' : u * star u = 1 := by
     have h : (star u : V →L[ℂ] V).toLinearMap * u.toLinearMap = 1 :=
       congrArg ContinuousLinearMap.toLinearMap hs
-    exact ContinuousLinearMap.coe_injective (LinearMap.mul_eq_one_comm.mp h)
+    exact ContinuousLinearMap.coe_injective (mul_eq_one_comm.mp h)
   exact ⟨u, ⟨hs, hs', hdet⟩, u0⟩
 
 theorem isProj_conj {u ρ : V →L[ℂ] V} (hu : IsSU u) (h : IsProj ρ) :

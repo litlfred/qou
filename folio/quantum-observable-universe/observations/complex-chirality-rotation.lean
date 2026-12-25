@@ -50,7 +50,7 @@ theorem eval_invert_unit_circle {S : Type*} [CommRing S] [StarRing S] (p : ℤ[T
           (Units.map (starRingEnd S).toMonoidHom z) p := map_eval₂ _ (starRingEnd S) _ _
   have h2 : (starRingEnd S).comp (Int.castRingHom S) = Int.castRingHom S := RingHom.ext_int _ _
   have h3 : Units.map (starRingEnd S).toMonoidHom z = z⁻¹ := by
-    ext; simpa using hz
+    ext; simpa [starRingEnd_apply] using hz
   rw [h1, h2, h3, eval₂_invert]
 
 /-- **Equal modulus on the unit circle.** A word and its mirror have the

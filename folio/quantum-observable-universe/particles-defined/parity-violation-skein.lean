@@ -127,7 +127,7 @@ theorem skein_mirror_proportional_iff (s : K) (hs : 0 < s) :
     -- From `h2`, `c = −s⁴`; then `h1` gives `s⁸ = 1`.
     have hc : c = -(s ^ 2) ^ 2 := by
       have := congrArg (· * s ^ 2) h2
-      simp only at this
+      try simp only at this
       field_simp at this
       linarith
     rw [hc] at h1

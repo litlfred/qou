@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.Tactic
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 
 /-!

@@ -12,7 +12,7 @@ pairing against the real-exponential grouplike exp_q(-s·), recorded as a
 family of grouplikes (characters) `exp s : G →* R`.  The convolution `∗` is
 the product of Mathlib's group algebra `MonoidAlgebra R G`, the product dual
 to the group-like coproduct `Δ g = g ⊗ g`; the transform at `s` is the
-algebra map `MonoidAlgebra.lift R G R (exp s)`, so it takes convolution to
+algebra map `MonoidAlgebra.lift R R G (exp s)`, so it takes convolution to
 the product and the unit to `1`.
 
 LaTeX label: `def:categorical-laplace`
@@ -49,7 +49,7 @@ variable {R : Type*} [CommSemiring R] {G : Type*} [CommMonoid G] {S : Type*}
     induced by the grouplike `exp s`. -/
 noncomputable def transform (L : CategoricalLaplace R G S) (s : S) :
     MonoidAlgebra R G →ₐ[R] R :=
-  MonoidAlgebra.lift R G R (L.exp s)
+  MonoidAlgebra.lift R R G (L.exp s)
 
 /-- Monoidal: `L[f ∗ g](s) = L[f](s) · L[g](s)`. -/
 theorem monoidal_mul (L : CategoricalLaplace R G S) (s : S) (f g : MonoidAlgebra R G) :

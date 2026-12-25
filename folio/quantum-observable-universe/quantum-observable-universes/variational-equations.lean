@@ -126,7 +126,7 @@ pairing is non-degenerate, then `D_∇ψ = 0`. -/
 theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
     (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ : M)
     (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
-  hB Dψ h
+  hB.1 Dψ h
 
 /-- **First variation of the matter term.** The matter term `ψ* ↦ ⟨D_∇ψ, ψ*⟩` is linear in
 `ψ*`, so its change under `ψ* ↦ ψ* + δ` is `⟨D_∇ψ, δ⟩`; if that change is zero for every `δ`

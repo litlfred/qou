@@ -32,9 +32,12 @@ def truncPairing (h : A →ₗ[K] K) (W : Submodule K A) : LinearMap.BilinForm K
 /-- On a `*`-closed truncation the restricted pairing is non-degenerate. -/
 theorem truncPairing_nondegenerate (h : A →ₗ[K] K) (hf : ∀ a : A, h (a * star a) = 0 → a = 0)
     (W : Submodule K A) (hW : ∀ a ∈ W, star a ∈ W) : (truncPairing h W).Nondegenerate := by
-  intro a ha
-  have := ha ⟨star (a : A), hW a a.2⟩
-  exact Subtype.ext (hf a this)
+  refine ⟨fun a ha => ?_, fun b hb => ?_⟩
+  · have := ha ⟨star (a : A), hW a a.2⟩
+    exact Subtype.ext (hf a this)
+  · have := hb ⟨star (b : A), hW b b.2⟩
+    have h0 : star (b : A) = 0 := hf (star (b : A)) (by rw [star_star]; exact this)
+    exact Subtype.ext (by simpa using congrArg star h0)
 
 /-- Over a field, a pairing of a finite-dimensional space with trivial left radical is perfect. -/
 theorem truncPairing_bijective (hK : IsField K) (h : A →ₗ[K] K)
@@ -44,7 +47,7 @@ theorem truncPairing_bijective (hK : IsField K) (h : A →ₗ[K] K)
   letI := hK.toField
   have hinj : Function.Injective (truncPairing h W : W →ₗ[K] Module.Dual K W) := by
     refine (injective_iff_map_eq_zero _).2 fun a ha => ?_
-    exact truncPairing_nondegenerate h hf W hW a fun b => LinearMap.congr_fun ha b
+    exact (truncPairing_nondegenerate h hf W hW).1 a fun b => LinearMap.congr_fun ha b
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (Subspace.dual_finrank_eq (K := K) (V := W)).symm).1 hinj⟩
 
