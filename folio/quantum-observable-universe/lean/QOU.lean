@@ -4833,6 +4833,7 @@ import QOU.StandardModel.HeavyMesonLeptonicAndHQETBridge
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
+import QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
@@ -5021,6 +5022,7 @@ import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
 import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
+import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -12578,4 +12580,8 @@ import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
+import QOU.Nuclear.FissionBarriersAndFissilityLimit
+import QOU.StandardModel.LongBaselineNeutrinoCPBridge
+import QOU.StandardModel.NTableTenRootIndependenceAudit
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
+import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
