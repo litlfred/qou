@@ -59,8 +59,20 @@ if __name__ == "__main__":
     DST.mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "inputs.json", DST / "inputs.json")
     src_set = json.loads((SRC / f"set-{KEY}.json").read_text())
-    with mpr.Pool(int(os.environ.get("DN2M_S8_PROCS", "4"))) as pool:
-        res = sorted(pool.map(row, [(src_set["D"], ig) for ig in range(len(INP["grid"]))]))
+    # Resumable: each finished grid row is appended to a checkpoint, so a killed run continues where it stopped.
+    ckpt = DST / f"rows-{KEY}.jsonl"
+    done = {}
+    if ckpt.exists():
+        for line in ckpt.read_text().splitlines():
+            r_ = json.loads(line)
+            done[r_[0]] = tuple(r_)
+    todo = [(src_set["D"], ig) for ig in range(len(INP["grid"])) if ig not in done]
+    with mpr.Pool(int(os.environ.get("DN2M_S8_PROCS", "4"))) as pool, ckpt.open("a") as fh:
+        for r_ in pool.imap_unordered(row, todo):
+            fh.write(json.dumps(list(r_)) + "\n")
+            fh.flush()
+            done[r_[0]] = r_
+    res = [done[ig] for ig in range(len(INP["grid"]))]
     out = dict(src_set)
     out["dP"] = [r[1] for r in res]
     out["ln_resid_max"] = max(r[2] for r in res)

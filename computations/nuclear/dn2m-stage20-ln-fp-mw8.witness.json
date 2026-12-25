@@ -1,0 +1,174 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-25T19:31:35.954127+00:00",
+  "commitSha": "cdc008617259caae095f80bb55312a7d1d008bdb",
+  "assertions": [
+    {
+      "name": "arm4_ln_every_entry_reaches_fixed_point",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "stage 20 FP arm"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 69,
+  "computation": "dn2m-stage20-ln-fp-mw8",
+  "scriptFile": "dn2m_stage20_ln_fixed_point_probe.py",
+  "scriptHash": "59f09138f2c8",
+  "scriptCommitSha": "02f8b2230542e19c74cba644f56c649aac34b7b9",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 85,
+    "guard_digits": 0,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/dn2m_stage20_ln_fixed_point_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/dn2m_stage20_ln_fixed_point_probe.py"
+  },
+  "description": "dn2m stage 20 (qou-11j1), preregistered in PREREGISTRATION_dn2m_stage20_ln_fixed_point.md, LN arm fp-mw8 (P10 = the fixed 10/8 damped steps of main; FP = the same steps to the fixed point; mw = LN window half-width), on the stage-19 scorer (two-mass Q_beta, amendment A1 Z, N >= 49). Stage 8: c1bP (stage 4) with the l^2 strength D = 11/500, D_Thomas = (q0-1)/(4 q0^2) (#15352), or D_p, D_n from the corpus well per A bin. fitted_parameters = 0, selected = 'none'.",
+  "contentBlock": "thm:lipkin-nogami-shared-core-qbeta-qalpha",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "duration_ms": 147413
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "preregistration": "computations/nuclear/PREREGISTRATION_dn2m_stage20_ln_fixed_point.md",
+      "stage19_preregistration": "computations/nuclear/PREREGISTRATION_dn2m_stage19_c1bp_qbeta.md",
+      "stage8_preregistration": "computations/nuclear/PREREGISTRATION_dn2m_stage8_species_d_scored.md",
+      "built_on_stage4": "computations/nuclear/PREREGISTRATION_dn2m_stage4_deformed_pairing.md",
+      "bin_d_table": "computations/nuclear/dn2m-stage8-bin-d-table.result.json",
+      "calibration_policy": "NO FITTING, EXCEPT CAL-1/2/3"
+    },
+    "d_sets": {
+      "thomas": "0.022316132397495858"
+    },
+    "diagnostics": {
+      "convergence_keV_at_A_min_S_per_set": {
+        "thomas": "0.949253"
+      },
+      "ln_final_gap_residual_over_dbar_max_per_set": {
+        "thomas": "7.382479553704823e-07"
+      },
+      "eigenvalue_bound_hw_max_per_set": {
+        "thomas": "9.507411270159281e-11"
+      },
+      "arm4_reference_vs_production_witness_resid": "0.3771885482073644481161308807438467652882425115294362549752090570967522783931921334875",
+      "ln_arm": {
+        "fixed_point": true,
+        "window_half_width": 8
+      },
+      "arm4_ln_cap_hits": [],
+      "arm4_ln_last_step_resid_over_dbar_max": "9.993761043100943805411680637148847797981214732520974668659345530983126729968293792796e-41",
+      "arm4_ln_steps_max": 1572,
+      "c1bp_ln_set_arm": {
+        "thomas": {
+          "fp": true,
+          "mw": 8
+        }
+      },
+      "deformed_and_boundary_counts": {
+        "thomas": [
+          1165,
+          13
+        ]
+      },
+      "median_E_def_per_bin_MeV": {
+        "thomas": {
+          "100_130": "-0.3340531966820532662271723781258638523592706997313715019342197764139887139406402084584",
+          "130_160": "-0.3108282609513770604330119638046280635918800962865519117725306941861061937583619097534",
+          "160_190": "-5.022694883052730604670797228250746865049653948790861773502156147093827063253137545279",
+          "190_220": "-0.07519472145906394986473871633326834679944447945358207207706560650693023711433729961547",
+          "220_250": "-5.214257396345646076338852874518332211742468016599963268519464097308566879847739455129",
+          "250_271": "-11.59024310678351205912200190494301744467168406198248011605968456058179687085234515412"
+        }
+      }
+    },
+    "arms": {
+      "arm_4_production_reference": {
+        "binding_2548_median_pct": "0.5568450607248291331664434444707736925513988505153144781728769352873448645341688180312",
+        "binding_S_full_median_pct": "1.124291138268042420655352555827769921472133528094799501460350150381809437611914677809",
+        "binding_S_full_count": 1481,
+        "qalpha_A_lt_150_median_pct": "31.68359750199238854602131675040844099568392203174220377322796459230901077380568485918",
+        "qalpha_1051_median_pct": "17.83651734576079223944461433486076211948782818460822033777370832417118048150666302431",
+        "qalpha_A_ge_150_median_pct": "15.52879665191579494538854724854581624288687137672033830861662987203551385998287777226",
+        "qalpha_150_to_209_median_pct": "22.63722949443081603988134143753447022712779754760538791406008538687746631175747237056",
+        "qalpha_180_to_209_median_pct": "29.43769385493814659503809843945757559965581989430194713808572597126078121110346199895",
+        "qalpha_180_to_209_count": 277,
+        "qalpha_180_to_209_signed_median_MeV": "-1.241677269795739639874608311489813028174478883510428586145924865706319121889643181334",
+        "qalpha_150_to_209_signed_median_MeV": "-0.9889660114165272823719634009884100679218107392760258758284795722348858786382651228955",
+        "qalpha_180_to_209_by_parent_class_median_pct": {
+          "ee": "32.05248204586562325401604601867946582432571840404564579030321140827912077697387602228",
+          "oddA": "27.05187419432114247799409325854719522160433761022937826686069768073862843873652010668",
+          "oo": "29.43769385493814659503809843945757559965581989430194713808572597126078121110346199895"
+        },
+        "qalpha_180_to_209_by_parent_class_count": {
+          "ee": 72,
+          "oddA": 138,
+          "oo": 67
+        },
+        "qbeta_1013_two_mass_median_pct": "11.94507800595463641772792663608736232856740067148266713914851898682944019351422334920",
+        "qbeta_1013_two_mass_median_abs_keV": "526.2455124689539562433245286879234173257811192037770216070454904988029370519048996260",
+        "qbeta_1009_two_mass_median_pct": "11.89525002564600279522924484492244294178974934501100891671942825885118359471114960491",
+        "qbeta_1009_two_mass_median_abs_keV": "525.0307146248273641199312516322267177896841476339888196821877065852207782265384172553",
+        "qbeta_c1bp_domain_count_1013": 452,
+        "qbeta_c1bp_domain_median_pct_1013": "13.77061091189127425803469285551155139676729149810653281146082828867298750802104720079",
+        "qbeta_c1bp_domain_count_1009": 452,
+        "qbeta_c1bp_domain_median_pct_1009": "13.77061091189127425803469285551155139676729149810653281146082828867298750802104720079"
+      },
+      "c1bP_thomas": {
+        "binding_2548_median_pct": "0.5594609157734678124702554131508200431869729029725058112936337723710105346739186767413",
+        "binding_S_full_median_pct": "1.008247490055370543603185031331877386994430192316882550476916800117812086200212326152",
+        "binding_S_full_count": 1481,
+        "qalpha_A_lt_150_median_pct": "28.37606865831767171826490324501390570522006352204178125516526519542294070192007091012",
+        "qalpha_1051_median_pct": "19.95922057918563425823382354249170606123426807395563310711717195223265136049672268976",
+        "qalpha_A_ge_150_median_pct": "19.17176108720990861650652153795036856049384513052858774653567190364661032419871970450",
+        "qalpha_150_to_209_median_pct": "22.03349577300524319925353405008373406353465536615973445874324241419381919281261971137",
+        "qalpha_180_to_209_median_pct": "22.82908496538079645556448060904344322528876510678353460043829466948622317176971448542",
+        "qalpha_180_to_209_count": 277,
+        "qalpha_180_to_209_signed_median_MeV": "-1.164325706258437529314189804593064747395357711166653919807049133596003015096427055949",
+        "qalpha_150_to_209_signed_median_MeV": "-0.9576789849976006260091652410016204088388433566990521668978194024394284530591266936477",
+        "qalpha_180_to_209_by_parent_class_median_pct": {
+          "ee": "21.61956660504261692800748462820569893962791653111396522090365503957249003080616248201",
+          "oddA": "23.04617732395892209866303480177094440186051559985645672321789730630293525260430502419",
+          "oo": "24.87336200578408015791021247139038675778691645627023076555226301903264598487572150850"
+        },
+        "qalpha_180_to_209_by_parent_class_count": {
+          "ee": 72,
+          "oddA": 138,
+          "oo": 67
+        },
+        "qbeta_1013_two_mass_median_pct": "11.74926088200513686533263288274816673928965385922219537253178844037585830194122777904",
+        "qbeta_1013_two_mass_median_abs_keV": "489.4537396035323491245971710687120661993279347703247015431363933744763082226672127523",
+        "qbeta_1009_two_mass_median_pct": "11.73555124119692478758708621927893059493481629595974008377960678075557292271222472569",
+        "qbeta_1009_two_mass_median_abs_keV": "486.4853220067081711724879796319059388046083021469218788749568598588267951719176798919",
+        "qbeta_c1bp_domain_count_1013": 452,
+        "qbeta_c1bp_domain_median_pct_1013": "13.53395009200416188613289172688430917655898452784810935284049866606672943196547369644",
+        "qbeta_c1bp_domain_count_1009": 452,
+        "qbeta_c1bp_domain_median_pct_1009": "13.53395009200416188613289172688430917655898452784810935284049866606672943196547369644"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
