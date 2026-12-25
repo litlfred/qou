@@ -575,7 +575,7 @@ def main() -> int:
             nu_hat = min(one, var_intra / om_sh)
 
         deff_ln = delta_cur + two * lam2_cur
-        q_ln_ratio = min(mp.mpf(23) / mp.mpf(20), deff_ln / deff_unif)
+        q_ln_ratio = deff_ln / deff_unif
         ln_unit_even_tbl[m_even] = {
             "q_ln": q_ln_ratio,
             "nu_hat": nu_hat,
