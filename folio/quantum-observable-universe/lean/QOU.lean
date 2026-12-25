@@ -2727,6 +2727,8 @@ import QOU.Core.RileyKnotGroups
 import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.RileyFigureEightCover
+import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
 import QOU.Core.SignTwistCosets
@@ -4788,6 +4790,7 @@ import QOU.StandardModel.ComptonHelicityTrace
 import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.ElectronTwoOneInvolution
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
@@ -5015,6 +5018,7 @@ import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
 import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
+import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -12566,3 +12570,4 @@ import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings
 import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
+import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
