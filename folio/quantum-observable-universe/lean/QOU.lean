@@ -3130,6 +3130,7 @@ import QOU.EightfoldWay.ObstructionClassForcesComplexType
 import QOU.EightfoldWay.ObstructionH2
 import QOU.EightfoldWay.ObstructionH2Mathlib
 import QOU.EightfoldWay.ParabolicPairFamily
+import QOU.EightfoldWay.PeriodWeightGrading
 import QOU.EightfoldWay.PionOffsetFusionRules
 import QOU.EightfoldWay.PionKaonMassLaws
 import QOU.EightfoldWay.PionTypedCrossingReduction
