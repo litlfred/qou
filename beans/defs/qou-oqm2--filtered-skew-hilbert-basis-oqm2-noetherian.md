@@ -22,3 +22,7 @@ Done on branch `claude/filtered-skew-hilbert-2026-12-25` (head 1ac415a3da), sorr
 - `MathlibExt/SkewMonomialNoetherian.lean`: `isNoetherianRing_of_basis_leading` / `_op_` (leading-term shifts); the exact-shift theorems are corollaries, signatures unchanged; dependents rebuild clean.
 - `MathlibExt/QuantumMatrixTwoNoetherian.lean`: PBW basis `dˡcᵏbʲaⁱ` of O_q(M₂) (any comm ring, unit q), `isNoetherianRing` (lex, a-degree dominates), `isNoetherianRing_op` (anti-automorphism a ↔ d).
 PR waits on the owner's card (math PR). Next lead: O_q(M_n) / O_q(SL₃) PBW for qou-7l5v via the same filtered theorem.
+
+## 2026-12-25 later: all n
+
+Head 9e948fca5f. New: `isNoetherianRing_of_span_leading` (spanning family, no independence); `MathlibExt/GAlgebraNoetherian.lean` (G-algebras / solvable type are left Noetherian; ordered monomials span); `MathlibExt/QuantumMatrixNoetherian.lean` (O_q(Mₙ) and O_q(SLₙ) left and right Noetherian, every n); `MathlibExt/QuantumSLTwoNoetherian.lean`. This also settles the Noetherian half of qou-7l5v (O_q(SL₃)); the PBW *basis* (independence) for n ≥ 3 is still open there.
