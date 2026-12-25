@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T21:44:14.672063+00:00",
-  "commitSha": "6930595067bf06005e9293f05157ea7fe9cb20ca",
+  "computedAt": "2026-12-25T10:13:55.785385+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "sympy_cartan_hypercharge_eps_defect",
@@ -142,11 +142,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 282,
+  "durationMs": 281,
   "computation": "electroweak-vev-custodial-closure",
   "scriptFile": "electroweak_vev_custodial_closure_probe.py",
-  "scriptHash": "906a7ae1c954",
-  "scriptCommitSha": "6930595067bf06005e9293f05157ea7fe9cb20ca",
+  "scriptHash": "ccd9e4ef7058",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -245,6 +245,77 @@
       "pdg2024_m_H_gev": "125.20",
       "pdg2024_tau_n_bottle_s": "878.4",
       "pdg2024_tau_n_bottle_unc_s": "0.5"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: external experimental benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "m_p_mev": {
+          "value": "938.27208943",
+          "uncertainty": "0.00000029",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_e_mev": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "G_F_gev_inv2": {
+          "value": "1.1663787e-5",
+          "uncertainty": "0.0000006e-5",
+          "units": "GeV^-2",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "v_ew_gev_derived_from_G_F": {
+          "value": "246.219650794",
+          "uncertainty": "6.33293e-5",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001 (v = (sqrt(2) G_F)^(-1/2))",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_W_gev": {
+          "value": "80.3692",
+          "uncertainty": "0.0133",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_Z_gev": {
+          "value": "91.1876",
+          "uncertainty": "0.0021",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_H_gev": {
+          "value": "125.20",
+          "uncertainty": "0.11",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "tau_n_bottle_s": {
+          "value": "878.4",
+          "uncertainty": "0.5",
+          "units": "s",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
