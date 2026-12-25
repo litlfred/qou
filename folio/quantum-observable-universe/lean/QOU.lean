@@ -12751,3 +12751,4 @@ import QOU.StandardModel.F27CosmicEpochSeparationBridge
 import QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge
 import QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure
 import QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge
+import QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge
