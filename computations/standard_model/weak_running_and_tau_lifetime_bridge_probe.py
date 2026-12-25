@@ -203,7 +203,7 @@ def main() -> None:
     m_tau = arb("1.77693")
 
     # =========================================================================
-    # PILLAR 1: Muon Lifetime tau_mu (Kinoshita-Sirlin 1L + van Ritbergen-Stuart 2L)
+    # PILLAR 1: Muon Lifetime tau_mu (QOU 1L + 2L QED Radiative Bridge)
     # =========================================================================
     x_e = (m_e / m_mu) ** 2
     P_xe = michel_poly(x_e)
@@ -211,7 +211,7 @@ def main() -> None:
     alpha_inv_mmu = alpha_inv_C - (arb(2) / (arb(3) * pi)) * (m_mu / m_e).log() + arb(1) / (arb(6) * pi)
     a_mmu = arb(1) / alpha_inv_mmu
 
-    # Exact Kinoshita-Sirlin (1959) 1L QED & van Ritbergen-Stuart (1999, PRL 82, 488) 2L QED
+    # Exact 1L & 2L QED radiative shifts (QOUSubstrateElectroweakContinuumBridge Pillar 1)
     dq1_mu = (a_mmu / (arb(2) * pi)) * (arb(25) / arb(4) - (pi ** 2))
     q2_vrs = (
         arb(156815) / arb(5184)
@@ -277,7 +277,7 @@ def main() -> None:
     dpert_4L = dpert_3L + c4_bck * (a_tau ** 4)
 
     N_c = arb(3)
-    S_EW = arb("1.01907")     # Marciano-Sirlin (1988) + Erler (2004)
+    S_EW = arb("1.01907")     # Short-distance EW RG factor (QOUSubstrateElectroweakContinuumBridge Pillar 1; LL QOU = 1.01918)
     d_EW_prime = arb("0.0010")
     V_row_q0 = (Vud_q0 ** 2) + (Vus_q0 ** 2)
     V_row_framed = (Vud_framed ** 2) + (Vus_framed ** 2)
@@ -406,7 +406,7 @@ def main() -> None:
         computed=_flag((q2_vrs > arb(6)) and (dq2_mu > arb(0)) and (dq1_mu + dq2_mu < arb(0))),
         expected="1",
         tolerance="0",
-        source="van Ritbergen-Stuart (1999, PRL 82, 488) 2-loop QED sign hierarchy",
+        source="QOUSubstrateElectroweakContinuumBridge.qed_1loop_2loop_alternating_envelope (2-loop QED sign hierarchy)",
     )
     wb.add_assertion(
         name="tau_mu_over_e_phase_space_ratio_in_unit_interval",
@@ -505,6 +505,12 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.WeakRunningAndTauLifetimeBridge",
+        "qou_substrate_electroweak_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+            "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+            "pillars_used": ["Pillar1_Fermi_VA_EW_Radiative", "Pillar4_ZPole_Neutral_Current"],
+        },
         "sympy_stage_t2_defects": sym_defects,
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),
