@@ -466,13 +466,13 @@
   },
   "HeckeTemperleyLieb/FusionGraphOfFunctor.lean": {
    "field-class": 1,
-   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
   },
   "HeckeTemperleyLieb/GarsiaProcesiFlags.lean": {
    "field-class": 1,
-   "pr": "qou-tits (Springer 2.1, algebraic model) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
+   "pr": "qou-tits (Springer 2.1, algebraic model) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
   },
   "HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean": {
    "field-class": 2,
@@ -481,18 +481,18 @@
   },
   "HeckeTemperleyLieb/HyperplaneCount.lean": {
    "field-class": 1,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The count theta*(q-1)+1 = q^(dim W - dim A) holds over a field with q elements only. Over Z/4 there are 16-4 linear maps of R^2 onto R and two units, so theta = 6 and 6*3+1 is not 16. The count over any commutative ring is card_rankOneQuot (FreeFlag.lean), from which this file derives the field case."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The count theta*(q-1)+1 = q^(dim W - dim A) holds over a field with q elements only. Over Z/4 there are 16-4 linear maps of R^2 onto R and two units, so theta = 6 and 6*3+1 is not 16. The count over any commutative ring is card_rankOneQuot (FreeFlag.lean), from which this file derives the field case."
   },
   "HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean": {
    "field-class": 1,
-   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
   },
   "HeckeTemperleyLieb/KirillovOstrikTypeD.lean": {
    "field-class": 1,
-   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
   },
   "HeckeTemperleyLieb/MixedCumulantTiltBounds.lean": {
    "field-class": 2,
@@ -507,18 +507,18 @@
   },
   "HeckeTemperleyLieb/NilpotentJordanType.lean": {
    "field-class": 1,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
   },
   "HeckeTemperleyLieb/SpechtRecognition.lean": {
    "field-class": 1,
-   "pr": "ring versions of the Specht and Springer files (refs #18078) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] One corollary, iso_specht_of_signVec: over a field the condition that a linear form takes the value 1 at v becomes v != 0, which is false over a ring (v = 2 in Z). The theorem itself, iso_specht_of_signVec_ring, is over any commutative ring with n! a unit."
+   "pr": "ring versions of the Specht and Springer files (refs #18078) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. One corollary, iso_specht_of_signVec: over a field the condition that a linear form takes the value 1 at v becomes v != 0, which is false over a ring (v = 2 in Z). The theorem itself, iso_specht_of_signVec_ring, is over any commutative ring with n! a unit."
   },
   "HeckeTemperleyLieb/SpechtSignCharacterisation.lean": {
    "field-class": 1,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Two statements that are false over a ring: every invariant submodule has an invariant complement (2Z in Z has none), and a non-zero vector survives in a map to some Specht module (Z/2 over Z has no non-zero map to a free module). Everything else in the file is over any commutative ring, and the recognition theorem is over any commutative ring with n! a unit (SpechtRecognition.lean)."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Two statements that are false over a ring: every invariant submodule has an invariant complement (2Z in Z has none), and a non-zero vector survives in a map to some Specht module (Z/2 over Z has no non-zero map to a free module). Everything else in the file is over any commutative ring, and the recognition theorem is over any commutative ring with n! a unit (SpechtRecognition.lean)."
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
@@ -527,28 +527,28 @@
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceProof.lean": {
    "field-class": 6,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
   },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The base k is a field as in SpringerCorrespondenceProof.lean. The representations exist over every non-zero commutative ring with n! a unit (exists_topCounts); the instance of SpringerData needs that structure's algebraically closed fields."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The base k is a field as in SpringerCorrespondenceProof.lean. The representations exist over every non-zero commutative ring with n! a unit (exists_topCounts); the instance of SpringerData needs that structure's algebraically closed fields."
   },
   "HeckeTemperleyLieb/SpringerGarsiaProcesi.lean": {
    "field-class": 6,
-   "pr": "qou-tits (Springer 2.1, algebraic model) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
+   "pr": "qou-tits (Springer 2.1, algebraic model) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
   },
   "HeckeTemperleyLieb/StrictFlagCount.lean": {
    "field-class": 2,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Counts over F_q, uniform in q: f^lambda q^n(lambda) + O(q^(n(lambda)-1)). It rests on card_hyper, which fails over Z/4 (see HyperplaneCount). The uniqueness of the flag of columns is over any commutative ring (freeFlag_cols in FreeFlag.lean)."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. Counts over F_q, uniform in q: f^lambda q^n(lambda) + O(q^(n(lambda)-1)). It rests on card_hyper, which fails over Z/4 (see HyperplaneCount). The uniqueness of the flag of columns is over any commutative ring (freeFlag_cols in FreeFlag.lean)."
   },
   "HeckeTemperleyLieb/StrictFlagDominance.lean": {
    "field-class": 2,
-   "pr": "qou-spg1 (Springer 2.1) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] The field case, in terms of dimensions, of dom_of_freeFlag (FreeFlag.lean), which is over any non-zero commutative ring; and the equality case, which compares dimensions n(nu) and n(mu) through it."
+   "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
+   "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The field case, in terms of dimensions, of dom_of_freeFlag (FreeFlag.lean), which is over any non-zero commutative ring; and the equality case, which compares dimensions n(nu) and n(mu) through it."
   },
   "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
    "field-class": 1,
