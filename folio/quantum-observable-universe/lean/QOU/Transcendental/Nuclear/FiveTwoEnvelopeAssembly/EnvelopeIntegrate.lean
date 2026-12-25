@@ -44,7 +44,7 @@ theorem envelope_integrate {S : ℝ → ℝ} {b c : ℝ}
       intro φ hφ hne
       have hsq : HasDerivWithinAt (fun s : ℝ => s ^ 2) (2 * φ) (Ici φ) φ := by
         simpa using ((hasDerivAt_pow 2 φ).hasDerivWithinAt (s := Ici φ))
-      simpa using (hderiv φ hφ hne).sub hsq)
+      simpa [Pi.sub_def] using (hderiv φ hφ hne).sub hsq)
   intro φ hφ
   have := key φ hφ
   linarith [this]

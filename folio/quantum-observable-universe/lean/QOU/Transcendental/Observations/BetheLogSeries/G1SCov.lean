@@ -24,7 +24,7 @@ theorem g1S_cov (n : ℕ) :
     rw [Set.uIcc_of_le zero_le_one] at hx
     have h1 : (1 + x) ≠ 0 := by linarith [hx.1]
     have := ((hasDerivAt_id x).const_sub 1).div ((hasDerivAt_id x).const_add 1) h1
-    convert this using 1; simp [φ']; field_simp; ring
+    convert this using 1; (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring))); simp [φ']; field_simp; ring
   have hφ' : ContinuousOn φ' (Set.uIcc 0 1) := by
     apply ContinuousOn.div continuousOn_const (by fun_prop)
     intro x hx; rw [Set.uIcc_of_le zero_le_one] at hx

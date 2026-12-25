@@ -22,6 +22,7 @@ theorem integral_half_zero (hT : 0 < T) :
   have h : ∀ t ∈ uIcc 0 T, HasDerivAt (fun s : ℝ => s - s ^ 2 / (2 * T)) (1 - t / T) t := by
     intro t _
     convert ((hasDerivAt_id t).sub ((hasDerivAt_pow 2 t).div_const (2 * T))) using 1
+    (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
     field_simp; ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h
     (by apply Continuous.intervalIntegrable; fun_prop)]

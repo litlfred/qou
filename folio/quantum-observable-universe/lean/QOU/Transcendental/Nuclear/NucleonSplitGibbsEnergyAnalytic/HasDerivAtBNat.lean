@@ -20,6 +20,7 @@ theorem hasDerivAt_bNat (q : ℝ) (hq : 1 < q) :
   have h1 : q - 1 ≠ 0 := by linarith
   have := (hasDerivAt_id q).div ((hasDerivAt_id q).sub_const 1) h1
   convert this using 1
+  (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
   simp only [id]
   field_simp
   ring

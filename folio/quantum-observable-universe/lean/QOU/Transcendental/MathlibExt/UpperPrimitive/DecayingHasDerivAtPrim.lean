@@ -46,8 +46,8 @@ theorem Decaying.hasDerivAt_prim (H : Decaying h) {z : ℂ} (hz : 0 < z.im) :
     (H.diff.differentiableAt (isOpen_upper.mem_nhds hw)).hasDerivAt
   have key := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ)))
     (F := fun w t => h (w + t * I) * I) (F' := fun w t => deriv h (w + t * I) * I)
-    (bound := fun t => C * Real.exp (-1 * t)) (x₀ := z)
-    (half_pos hz)
+    (bound := fun t => C * Real.exp (-1 * t)) (x₀ := z) (s := Metric.ball z (z.im / 2))
+    (Metric.ball_mem_nhds z (half_pos hz))
     (by
       filter_upwards [Metric.ball_mem_nhds z (half_pos hz)] with w hw
       have hw' : 0 < w.im := by linarith [(hball w hw).2]

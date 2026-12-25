@@ -43,6 +43,7 @@ theorem sturmian_step (a b r : ℝ) (hr : 0 < r) :
       simpa using (hasDerivAt_neg r).exp
     have := h1.mul h2
     convert this using 1
+    try (funext x; rfl)
     ring
   have deriv_g : deriv (g a b) = fun r => (a + 2 * b * r - (a * r + b * r ^ 2)) * Real.exp (-r) :=
     funext fun r => (hasDeriv_g r).deriv
@@ -56,6 +57,7 @@ theorem sturmian_step (a b r : ℝ) (hr : 0 < r) :
       simpa using (hasDerivAt_neg r).exp
     have := h1.mul h2
     convert this using 1
+    try (funext x; rfl)
     ring
   rw [deriv_g, hasDeriv_dg.deriv]
   simp only [g]

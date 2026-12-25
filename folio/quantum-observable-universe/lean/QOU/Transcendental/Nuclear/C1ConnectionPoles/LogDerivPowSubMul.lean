@@ -34,7 +34,7 @@ theorem logDeriv_pow_sub_mul (u : ℂ → ℂ) (a : ℂ) (m : ℕ) (z : ℂ)
   have hsubne : (z - a) ≠ 0 := sub_ne_zero.mpr hz
   have hpow : DifferentiableAt ℂ (fun w : ℂ => (w - a) ^ m) z := hsub.pow m
   have hpowne : ((z - a) ^ m) ≠ 0 := pow_ne_zero _ hsubne
-  rw [logDeriv_mul z hpowne hun hpow hu, logDeriv_fun_pow hsub m]
+  rw [logDeriv_fun_mul z hpowne hun hpow hu, logDeriv_fun_pow hsub m]
   congr 1
   rw [logDeriv_apply]
   have : deriv (fun w : ℂ => w - a) z = 1 := by

@@ -48,9 +48,10 @@ theorem mertensSqrtBound_iff : MertensSqrtBound ↔
     rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_natCast, ← Real.rpow_mul
       (by positivity)]
     gcongr
-    · exact hn1
-    · refine le_trans (le_of_eq ?_) hr
-      push_cast; ring
+    all_goals first
+      | exact hn1
+      | (refine le_trans (le_of_eq ?_) hr
+         push_cast; ring)
   · intro h k hk
     have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
     have hσ : (0 : ℝ) < (k + 1) / (2 * k) := by positivity

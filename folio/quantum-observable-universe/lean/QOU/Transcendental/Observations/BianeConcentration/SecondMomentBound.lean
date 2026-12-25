@@ -96,7 +96,7 @@ theorem norm_sum_sub_le {q n : ℕ} (hq : 0 < q) {r C δ : ℝ} (hr : 0 < r) (hr
       have h7 : (q : ℝ) ^ i ≤ ∑ j ∈ range n, if j + 1 ≤ ov τ then (q : ℝ) ^ j else 0 := by
         refine le_trans (le_of_eq ?_) (single_le_sum (f := fun j =>
           if j + 1 ≤ ov τ then (q : ℝ) ^ j else 0)
-          (fun j _ => by dsimp only; split_ifs <;> positivity) (mem_range.2 hin))
+          (fun j _ => by (try dsimp only); split_ifs <;> positivity) (mem_range.2 hin))
         simp [hi]
       calc _ ≤ C * (R * (q : ℝ) ^ i) + C ^ 2 * (R * (q : ℝ) ^ i) :=
             (norm_sub_le _ _).trans (add_le_add h4 h5)

@@ -30,6 +30,6 @@ theorem hasDerivWithinAt_ringInverse [CompleteSpace A] {f : ℝ → A} {f' : A} 
   have h := (hu ▸ hasFDerivAt_ringInverse (𝕜 := ℝ) u : HasFDerivAt Ring.inverse
     (-ContinuousLinearMap.mulLeftRight ℝ A ↑u⁻¹ ↑u⁻¹) (f x)).comp_hasDerivWithinAt x hf
   rw [← hu, Ring.inverse_unit]
-  simpa using h
+  simpa [Function.comp_def] using h
 
 end SurfaceStokes

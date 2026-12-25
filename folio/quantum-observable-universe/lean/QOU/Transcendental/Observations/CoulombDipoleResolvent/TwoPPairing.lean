@@ -55,7 +55,7 @@ theorem twoP_pairing {p κ : ℝ} (hp : 0 < p) (hκ : p < κ) :
       (f := fun s => s ^ (2 - β) * ((1 - tS p κ ^ 2 * s) ^ 4)⁻¹)
       (f' := fun s => s ^ (1 - β) * ((2 - β) * (1 - tS p κ * s) / (1 - tS p κ ^ 2 * s) ^ 5))
       (zero_le_one' ℝ) ?_ ?_ ?_
-    · rw [this]; simp only []; rw [one_rpow, zero_rpow (by linarith)]; simp
+    · rw [this]; (try simp only []); rw [one_rpow, zero_rpow (by linarith)]; simp
     · refine ContinuousOn.mul (continuousOn_id.rpow_const fun s _ => Or.inr (by linarith)) ?_
       exact ContinuousOn.inv₀ (by fun_prop) fun s hs => (pow_pos (hQ s hs) 4).ne'
     · intro s hs

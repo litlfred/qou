@@ -77,7 +77,7 @@ theorem sum_integral_le {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) (N : 
       (Set.uIcc 0 ε) := continuousOn_finset_sum _ (fun n _ => cont_diff n hε0 hε1)
   calc ∫ y in (0:ℝ)..ε, ∑ n ∈ range N, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|
       ≤ ∫ y in (0:ℝ)..ε, (2304 : ℝ) := by
-        apply integral_mono_on hε0 hc.intervalIntegrable intervalIntegral.intervalIntegrable_const
+        apply integral_mono_on hε0 hc.intervalIntegrable intervalIntegrable_const
         intro y hy
         calc ∑ n ∈ range N, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|
             ≤ ∑ n ∈ range N, 768 * (qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3)) :=

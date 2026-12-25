@@ -110,7 +110,7 @@ theorem map_norm_newton (x : E3) :
   refine Measure.ext_of_Ico' _ _ (fun a b _ => ?_) fun a b hab => ?_
   · refine ((measure_mono Ico_subset_Iio_self).trans_lt ?_).ne
     rw [mapNorm_Iio]; exact ENNReal.ofReal_lt_top
-  · rw [← Iio_diff_Iio, measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet,
+  · rw [← Iio_sdiff_Iio, measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet,
       measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet]
     · simp only [mapNorm_Iio, radial_Iio]
     · rw [radial_Iio]; exact ENNReal.ofReal_ne_top
@@ -121,7 +121,7 @@ theorem lintegral_radial_newton (x : E3) {f : ℝ → ℝ≥0∞} (hf : Measurab
     ∫⁻ y : E3, f ‖y‖ * ENNReal.ofReal (1 / ‖x - y‖) =
       ∫⁻ r in Ioi 0, f r * ENNReal.ofReal (shellWeight ‖x‖ r) := by
   have h := congrArg (fun μ => ∫⁻ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
+  try simp only at h
   rw [lintegral_map hf measurable_norm, lintegral_withDensity_eq_lintegral_mul _
     (measurable_newton x).ennreal_ofReal (g := fun y => f ‖y‖) (hf.comp measurable_norm),
     lintegral_withDensity_eq_lintegral_mul _ (measurable_shellWeight _).ennreal_ofReal hf] at h
@@ -131,7 +131,7 @@ theorem lintegral_radial_newton (x : E3) {f : ℝ → ℝ≥0∞} (hf : Measurab
 theorem integral_radial_newton (x : E3) {f : ℝ → ℝ} (hf : Measurable f) :
     ∫ y : E3, f ‖y‖ * (1 / ‖x - y‖) = ∫ r in Ioi 0, f r * shellWeight ‖x‖ r := by
   have h := congrArg (fun μ => ∫ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
+  try simp only at h
   rw [integral_map measurable_norm.aemeasurable hf.aestronglyMeasurable,
     integral_withDensity_eq_integral_toReal_smul (measurable_newton x).ennreal_ofReal
       (.of_forall fun _ => ENNReal.ofReal_lt_top),
