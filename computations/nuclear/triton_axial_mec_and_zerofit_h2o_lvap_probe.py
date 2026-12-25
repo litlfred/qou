@@ -1558,6 +1558,69 @@ def main() -> int:
             "zero_fit_oh_bond_and_lvap_arms": bond_arms,
         },
     )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Experimental triton half-life, superallowed 0+ -> 0+ Ft average, AME2020 3H-3He Q-value, "
+                "and NIST/CRC H2O bond-dissociation and vaporization enthalpies strictly isolated at the "
+                "post-prediction comparison boundary; never fitted into zero-fit QOU MEC or O-H bond formulas."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "triton_half_life_t_half": {
+                    "value": EMPIRICAL_COMPARATORS["triton_t_half_exp_s"],
+                    "uncertainty": EMPIRICAL_COMPARATORS["triton_t_half_unc_s"],
+                    "unit": "s",
+                    "citation": "NUBASE2020 / Lucas & Unterweger (2000), J. Res. NIST 105, 541; Akulov & Mamyrin (2005), PLB 610, 45 (12.323(2) yr)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "superallowed_0plus_Ft_HT2020": {
+                    "value": EMPIRICAL_COMPARATORS["ft_00_hardy_towner2020_s"],
+                    "uncertainty": EMPIRICAL_COMPARATORS["ft_00_hardy_towner2020_unc_s"],
+                    "unit": "s",
+                    "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501",
+                    "role": "experimental_comparison_target_only",
+                },
+                "triton_Q_beta_AME2020": {
+                    "value": fmt(q_3h_exp_meV, 12),
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "water_OH_bond_energy_0K": {
+                    "value": EMPIRICAL_COMPARATORS["e_oh_bond_0K_kJmol"],
+                    "uncertainty": None,
+                    "unit": "kJ/mol",
+                    "citation": "NIST Chemistry WebBook / Active Thermochemical Tables (half 0 K H2O atomization enthalpy; purged literal comparator)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "water_L_vap_100C_boiling": {
+                    "value": EMPIRICAL_COMPARATORS["lvap_h2o_100C_kJmol"],
+                    "uncertainty": EMPIRICAL_COMPARATORS["lvap_h2o_100C_unc_kJmol"],
+                    "unit": "kJ/mol",
+                    "citation": "NIST Chemistry WebBook / CRC Handbook of Chemistry and Physics (373.15 K boiling point)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "water_L_vap_25C_standard": {
+                    "value": EMPIRICAL_COMPARATORS["lvap_h2o_25C_kJmol"],
+                    "uncertainty": None,
+                    "unit": "kJ/mol",
+                    "citation": "NIST Chemistry WebBook / CRC Handbook of Chemistry and Physics (298.15 K standard state)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "water_OH_bond_length_r_OH": {
+                    "value": EMPIRICAL_COMPARATORS["r_oh_exp_angstrom"],
+                    "uncertainty": None,
+                    "unit": "angstrom",
+                    "citation": "NIST CCCBDB / Benedict, Gailar & Plyler (1956), J. Chem. Phys. 24, 1139",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     tol_exact = mp.mpf(10) ** (-84)
     wb.add_assertion(

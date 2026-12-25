@@ -334,6 +334,17 @@ def certify_44_decade_closure_flint(q0: arb) -> tuple[dict, arb, arb]:
             max_res = x
     max_rad = arb_max_rad(tracked)
 
+    # Cross-certify against F29 Wave-10 QOU discrete-substrate multiscale continuum bridge
+    w10_p2 = load_payload(
+        "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json"
+    )["pillar2_dirac_and_44decade_multiscale_85dps"]
+    w10_max_diff = max(
+        abs(l_Pl_m / arb(w10_p2["l_Pl_m"]) - arb(1)),
+        abs(d_H_m / arb(w10_p2["d_H_m"]) - arb(1)),
+        abs(dec_dH_rv / arb(w10_p2["decades_ew_to_hubble"]) - arb(1)),
+        abs(dec_dH_lPl / arb(w10_p2["decades_planck_to_hubble"]) - arb(1)),
+    )
+
     summary = {
         "coupling_hierarchy_85dps": {
             "alpha_G_proton": arb_str(alpha_G_p, 20),
@@ -365,6 +376,7 @@ def certify_44_decade_closure_flint(q0: arb) -> tuple[dict, arb, arb]:
             "eddington_chandrasekhar_960_rel_res": arb_str(res_edd_ch, 10),
             "cosmology_entropy_495_43_rel_res": arb_str(res_cosmo_ent, 10),
             "direct_urca_9xp_res": arb_str(res_urca, 10),
+            "f29_wave10_substrate_max_rel_diff": arb_str(w10_max_diff, 12),
         },
         "regime_checks": regime_checks,
         "all_10_checks_ok": all(regime_checks.values()),
@@ -441,9 +453,24 @@ def main() -> int:
         tolerance="1e-80",
         source="python-flint 115-dps rigorous arb ball radius across all 8 physical regimes and scale spans",
     )
+    wb.add_assertion(
+        "f29_wave10_substrate_multiscale_bridge_cross_certified",
+        computed=closure["cross_regime_lock_residuals_85dps"]["f29_wave10_substrate_max_rel_diff"],
+        expected="0",
+        tolerance="1e-80",
+        source="Cross-certification of l_Pl, d_H, decades(d_H/r_v_ew), decades(d_H/l_Pl) against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness",
+    )
 
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
+    wb.add_data("substrate_derivation_lean_module", "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge")
+    wb.add_data(
+        "f29_wave10_substrate_bridge",
+        {
+            "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+            "max_rel_diff_vs_wave10_substrate": closure["cross_regime_lock_residuals_85dps"]["f29_wave10_substrate_max_rel_diff"],
+        },
+    )
     wb.add_data("work_dps", WORK_DPS)
     wb.add_data("flint_dps", FLINT_DPS)
     wb.add_data("output_dps", OUT_DPS)

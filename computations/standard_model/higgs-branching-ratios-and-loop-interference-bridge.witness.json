@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:10:04.142559+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T09:43:01.719439+00:00",
+  "commitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "assertions": [
     {
       "name": "sympy_fermion_bottom_tau_ratio_defect",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 118,
   "computation": "higgs-branching-ratios-and-loop-interference-bridge",
   "scriptFile": "higgs_branching_ratios_and_loop_interference_probe.py",
-  "scriptHash": "cea4d4af3950",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "53e7a0a56ab9",
+  "scriptCommitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -131,6 +131,17 @@
   "fitted_parameters": 0,
   "selected": "none",
   "lean_module": "QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge",
+  "substrate_continuum_bridge": {
+    "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+    "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+    "substrate_anchors": [
+      "SU(3)_c x SU(2)_L x U(1)_Y QOU gauge substrate (N_c = 3, Q_t = +2/3)",
+      "Custodial 1-loop Higgs m_H & torus-link Plancherel M_W"
+    ],
+    "A_half_tau_t_rel_diff_vs_substrate": "1.97778e-85",
+    "A_1_tau_W_rel_diff_vs_substrate": "6.79330e-86",
+    "yt_sign_flip_boost_rel_diff_vs_substrate": "2.27649e-85"
+  },
   "precision": {
     "work_dps": 105,
     "output_dps": 85,

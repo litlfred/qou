@@ -602,6 +602,30 @@ def main() -> int:
     wb.add_data("multimessenger_comparison_benchmarks", MULTIMESSENGER_BENCHMARKS)
     wb.add_data("rmf_arms", arms_out)
     wb.add_data("verification_checks", checks)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Multi-messenger NICER pulsar mass/radius measurements and LIGO/Virgo GW170817 tidal "
+                "deformability benchmarks strictly isolated at the post-prediction comparison boundary; "
+                "never fitted and never fed into zero-fit QOU RMF + Wigner-Seitz crust-core EOS equations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                k: {
+                    "value": v["central"],
+                    "uncertainty": f"+{v['sigma_plus']}/-{v['sigma_minus']}",
+                    "unit": "M_sun" if "Msun" in k else ("km" if "_km" in k else "dimensionless"),
+                    "citation": (
+                        f"NICER: {v['reference']}" if k.startswith("NICER") else f"LIGO/Virgo GW170817: {v['reference']}"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                }
+                for k, v in MULTIMESSENGER_BENCHMARKS.items()
+            },
+        },
+    )
 
     for cname, cpass in checks.items():
         wb.add_assertion(

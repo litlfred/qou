@@ -496,11 +496,38 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             },
         ]
 
+        sub_w = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-thermo-and-qed-vacuum-bridge.witness.json")
+            .read_text(encoding="utf-8")
+        )["data"]["pillar1_discrete_mode_counting_blackbody_85dps"]
+        sub_bb_rel_diff = max(
+            abs(sigma_SB_hbar_mp / mp.mpf(sub_w["sigma_rad_W_m2_K4"]) - mp.mpf(1)),
+            abs(a_rad_mp / mp.mpf(sub_w["a_rad_J_m3_K4"]) - mp.mpf(1)),
+            abs(x_nu_mp / mp.mpf(sub_w["x_nu_root"]) - mp.mpf(1)),
+            abs(x_lam_mp / mp.mpf(sub_w["x_lambda_root"]) - mp.mpf(1)),
+        )
+        assertions.append(
+            {
+                "name": "qou_discrete_mode_counting_substrate_bridge_matches_to_1e_minus_80",
+                "computed": mp.nstr(sub_bb_rel_diff, 8),
+                "expected": "0",
+                "passed": bool(sub_bb_rel_diff < mp.mpf("1e-80")),
+                "tolerance": "1e-80",
+                "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 discrete 3D mode-counting & Euler-Maclaurin bridge)",
+            }
+        )
+
         data: dict[str, Any] = {
             "q0Anchor": "proton",
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+            "f29_wave2_substrate_bridge": {
+                "witness": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+                "status": "derived_from_qou_discrete_substrate",
+                "max_rel_err_vs_substrate_bridge": mp.nstr(sub_bb_rel_diff, 8),
+            },
             "precision_config": {
                 "work_dps": WORK_DPS,
                 "out_dps": OUT_DPS,

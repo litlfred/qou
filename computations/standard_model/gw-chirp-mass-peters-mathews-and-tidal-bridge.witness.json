@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:16:05.487414+00:00",
-  "commitSha": "cf5cd04a7a0a594a0533e6bd3766cf3ce382f083",
+  "computedAt": "2026-12-25T09:29:26.648029+00:00",
+  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "assertions": [
     {
       "name": "sympy_all_six_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "Observable multi-radian 5PN tidal dephasing at f = 1000 Hz for QOU Lambda_1.4 = 294.0"
+    },
+    {
+      "name": "qou_discrete_substrate_quadrupole_gw_bridge_matches_to_1e_minus_80",
+      "computed": "3.8203598232195313615e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 spin-2 quadrupole flux, chirp-mass AM-GM ceiling & eccentricity enhancement)"
     }
   ],
   "allPassed": true,
-  "durationMs": 453,
+  "durationMs": 213,
   "computation": "gw-chirp-mass-peters-mathews-and-tidal-bridge",
   "scriptFile": "gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py",
-  "scriptHash": "382c7fd4c627",
-  "scriptCommitSha": "cf5cd04a7a0a594a0533e6bd3766cf3ce382f083",
+  "scriptHash": "dd9662954b1e",
+  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,10 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.GWChirpMassPetersMathewsAndTidalBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+    "f29_wave3_substrate_max_rel_err": "3.82035982322e-85",
+    "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (solar gravitational time T_sun = G M_sun / c^3 kept honestly external; never fake-derived)",
     "sympy_stage_t2_defects": {
       "symmetric_mass_ratio_deficit_defect": 0,
       "peters_mathews_numerator_defect": 0,

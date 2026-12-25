@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:29:08.161445+00:00",
-  "commitSha": "cdd5a8a62763798b7316b11a36a17435e14c9e86",
+  "computedAt": "2026-12-25T09:42:32.793273+00:00",
+  "commitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "assertions": [
     {
       "name": "Stage-T2 CKS 2L/3L O(a^4) matching invertibility exact algebraic residual",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 17,
   "computation": "qcd-running-alpha-s-and-r-ratio-bridge",
   "scriptFile": "qcd_running_alpha_s_and_r_ratio_bridge_probe.py",
-  "scriptHash": "b19a39d27557",
-  "scriptCommitSha": "cdd5a8a62763798b7316b11a36a17435e14c9e86",
+  "scriptHash": "cb68651cef80",
+  "scriptCommitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -75,6 +75,17 @@
       "flint_prec_bits": 384,
       "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/QCDRunningAlphaSAndRRatioBridge.lean",
       "audit_doc": "docs/audits/2026-12-24-wave26-qcd-running-alpha-s-and-r-ratio.md"
+    },
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "SU(3)_c colour multiplicity N_c = 3 & ChargeFromStrandLabels (Q_u = +2/3, Q_d = -1/3)",
+        "Exact tree-level Adler R(s) staircase (2, 10/3, 11/3)"
+      ],
+      "R0_nf3_abs_diff_vs_substrate": "0.0",
+      "R0_nf4_abs_diff_vs_substrate": "3.33333333333e-85",
+      "R0_nf5_abs_diff_vs_substrate": "3.33333333333e-85"
     },
     "qou_zero_fit_qcd_thresholds_85dps": {
       "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -432,7 +443,7 @@
       "max_cks_invertibility_residual": "7.14367119551e-102",
       "diagnostic_rk4_200steps_err_MZ_to_mb": "1.19339984126e-12"
     },
-    "elapsed_ms": 13220
+    "elapsed_ms": 13291
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

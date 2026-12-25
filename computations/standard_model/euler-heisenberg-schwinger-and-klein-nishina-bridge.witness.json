@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T03:16:36.094206+00:00",
-  "commitSha": "60f51dca2e30052c7aefc3eac48275f629d4c00c",
+  "computedAt": "2026-12-25T09:11:59.645738+00:00",
+  "commitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "assertions": [
     {
       "name": "sympy_exact_euler_heisenberg_klein_nishina_and_bw_all_identities",
@@ -51,14 +51,22 @@
       "passed": true,
       "tolerance": 0,
       "source": "python-flint 115-dps arb balls vs mpmath 110-dps across Schwinger, EH, KN, and BW"
+    },
+    {
+      "name": "qou_proper_time_dirac_substrate_bridge_matches_to_1e_minus_80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 Compton threshold & Dirac proper-time Bernoulli 4:7 kernel)"
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 62,
   "computation": "euler-heisenberg-schwinger-and-klein-nishina-bridge",
   "scriptFile": "euler_heisenberg_schwinger_and_klein_nishina_probe.py",
-  "scriptHash": "75e4a4f3d9d6",
-  "scriptCommitSha": "60f51dca2e30052c7aefc3eac48275f629d4c00c",
+  "scriptHash": "48024e86cd71",
+  "scriptCommitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -101,6 +109,9 @@
       "flint_dps": 115,
       "fitted_parameters": 0,
       "selected": "none",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+      "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+      "f29_wave2_substrate_max_rel_err": "3.7530166e-85",
       "upstream_witness_sources": {
         "quantum_metrology": "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json",
         "hq": "computations/standard_model/heavy-quark-unification-rg.witness.json"

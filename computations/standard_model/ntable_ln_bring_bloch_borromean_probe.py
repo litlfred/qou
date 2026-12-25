@@ -570,6 +570,24 @@ def main() -> int:
         source="NilssonScalingBringBlochAndBorromeanStability.not_fixedSubjectBorromeanCalibration_const_zero & borromean_brunnian_confinement_separates_from_ecross_stability",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_p_over_m_e": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+                "nuclear_pairing_and_alpha_eval": {
+                    "citation": "AME2020 / NUBASE2020 / ENSDF",
+                },
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"Wrote witness: {out_path}")
     return 0

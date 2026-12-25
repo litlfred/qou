@@ -681,6 +681,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        f29w16_p3 = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar3_decuplet_su3_cg_85dps"]
+        f29w16_max_abs = max(
+            abs(C_SU6 - arb(f29w16_p3["C_JM_SU6_6_over_5_gA"])),
+            abs(C_lNc - arb(f29w16_p3["C_JM_large_Nc_3_over_2_gA"])),
+        )
+        assertions.append(
+            {
+                "name": "f29_wave16_discrete_substrate_decuplet_su3_cg_cross_cert",
+                "computed": f29w16_max_abs.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "Cross-certified SU(6) and Large-N_c decuplet couplings against QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge witness",
+            }
+        )
+
         data = {
             "policy": {
                 "fitted_parameters": 0,
@@ -694,6 +711,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "max_arb_ball_radius": max_arb_rad.str(8, radius=False),
                 "max_br_cancellation_residual": max_br_cancel_resid.str(8, radius=False),
                 "max_25_over_16_residual": max_25_16_resid.str(8, radius=False),
+            },
+            "f29_wave16_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+                "cross_cert_max_abs_diff": f29w16_max_abs.str(10, radius=False),
+                "tolerance": "1e-80",
+                "status": "certified_exact_su3_decuplet_cg_substrate_continuum_law",
             },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {

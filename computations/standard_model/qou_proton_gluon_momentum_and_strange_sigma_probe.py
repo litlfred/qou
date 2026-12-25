@@ -635,7 +635,15 @@ def main() -> None:
         "sympy_exact_identities": sympy_identities,
         "proton_gluon_momentum_fraction_2GeV_arms": xg_arms,
         "strange_sigma_term_cbm_arms": strange_sigma_arms,
-        "comparison_boundary_experimental": EXP_BOUNDARY,
+        "comparison_boundary_experimental": {
+            **EXP_BOUNDARY,
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "provenance": {
+                "gluon_momentum_fraction": "Hou et al., PRD 103 (2021) 014013 & Yang et al., PRL 121 (2018) 212001 & PDG 2024",
+                "strange_sigma_term": "FLAG 2024 (Nf=2+1+1 lattice QCD world average) & PDG 2024",
+            },
+        },
         "flint_390bit_vs_mpmath_105dps_crosscheck": {
             "flint_prec_bits": FLINT_PREC_BITS,
             "mpmath_work_dps": MP_DPS,

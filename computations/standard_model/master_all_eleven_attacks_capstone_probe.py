@@ -475,6 +475,32 @@ def main() -> int:
     wb.add_data("cross_root_locks_at_q0", cross_locks)
     wb.add_data("max_algebraic_residual", arb_sci(max_res))
     wb.add_data("max_flint_arb_radius", arb_sci(max_rad))
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: this capstone audits purely algebraic cross-root locks across 11 certified attack witnesses evaluated at the CODATA 2022 proton-pin q_0 local ambient benchmark; sector experimental comparison targets live in each audited witness's own comparison_boundary_experimental block with zero leakage into QOU predictions.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "proton_electron_mass_ratio_Cal_q_anchor": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+                "electron_mass_mev_Cal_e_anchor": {
+                    "value": "0.51099895069",
+                    "uncertainty": "0.00000000016",
+                    "units": "MeV",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_arb)})
     all_ok = all(a.passed for a in wb.assertions)

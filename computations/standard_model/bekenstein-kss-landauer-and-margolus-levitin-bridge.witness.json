@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T05:18:19.920577+00:00",
-  "commitSha": "0d4654c57fd00f69d977679b66f61227bf9a6b85",
+  "computedAt": "2026-12-25T09:12:01.750104+00:00",
+  "commitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "assertions": [
     {
       "name": "all_4_upstream_witnesses_verified",
@@ -43,14 +43,22 @@
       "passed": true,
       "tolerance": "1e-100",
       "source": "python-flint 115-dps rigorous relative arb ball radius across all holographic and quantum-info bounds"
+    },
+    {
+      "name": "qou_discrete_qinfo_and_horizon_substrate_bridge_matches_to_1e_minus_18",
+      "computed": "5.6297103e-21",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-18",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 discrete microstate, unitary speed-limit & horizon-cell bridge)"
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 96,
   "computation": "bekenstein-kss-landauer-and-margolus-levitin-bridge",
   "scriptFile": "bekenstein_kss_landauer_and_margolus_levitin_probe.py",
-  "scriptHash": "f7619f92613c",
-  "scriptCommitSha": "0d4654c57fd00f69d977679b66f61227bf9a6b85",
+  "scriptHash": "baabbf6f475a",
+  "scriptCommitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -85,11 +93,14 @@
   "data": {
     "fitted_parameters": 0,
     "selected": "none",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+    "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+    "f29_wave2_substrate_max_rel_err": "5.6297103e-21",
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
     "upstream_witnesses_verified": 4,
-    "upstream_certified_assertions_total": 65,
+    "upstream_certified_assertions_total": 66,
     "sympy_exact_checks": {
       "bekenstein_exact_schwarzschild_saturation": true,
       "bekenstein_mass_squared_formula": true,
@@ -180,8 +191,8 @@
       {
         "path": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
         "allPassed": true,
-        "assertions_passed": 6,
-        "assertions_total": 6,
+        "assertions_passed": 7,
+        "assertions_total": 7,
         "sha_present": true,
         "ok": true
       }

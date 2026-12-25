@@ -518,11 +518,34 @@ def main() -> None:
         source="EddingtonLuminosityAndStellarMassBoundsBridge.carter_carr_rees_stellar_existence_window",
     )
 
+    # F29 Wave-3 discrete-substrate bridge cross-certification (QOUSubstrateAstroAndGRContinuumBridge)
+    sub_w = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-astro-and-gr-continuum-bridge.witness.json").read_text()
+    )
+    sub_p2 = sub_w["data"]["pillar2_formC_thomson_radiation_balance_85dps"]
+    kappa_rad_local = L_Edd_1Msun_W / GM_sun_SI
+    err_sub_p2 = max(
+        abs(sigma_T_m2 / arb(sub_p2["sigma_T_formC_m2"]) - arb(1)),
+        abs(kappa_rad_local / arb(sub_p2["kappa_rad_Rinf_arm_W_s2_m_inv3"]) - arb(1)),
+        abs(edd_ch_ratio_computed / arb(sub_p2["radiation_to_degeneracy_960_ratio_8sqrt15_over_pi2"]) - arb(1)),
+    )
+    wb.add_assertion(
+        name="qou_discrete_substrate_formC_thomson_radiation_bridge_matches_to_1e_minus_80",
+        computed=fmt_arb(err_sub_p2, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 QOU Form C Thomson balance & 960 mass-ratio derivation)",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+        "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+        "f29_wave3_substrate_max_rel_err": fmt_arb(err_sub_p2, 12),
+        "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
         "sympy_stage_t2_defects": sympy_defects,
         "fundamental_micro_macro_inputs_85dps": {
             "alpha_inv_formC_from_18978": fmt_arb(alpha_inv_formC),

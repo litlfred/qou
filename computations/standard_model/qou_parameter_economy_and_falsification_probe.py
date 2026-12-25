@@ -235,7 +235,7 @@ def certify_twelve_falsification_margins_flint(q0_arb: arb) -> tuple[dict[str, A
     t02_ok = bool(sum_no < arb(72)) and bool(sum_no > arb(58))
     tracked.append(sum_no)
 
-    # 3. CMB-S4 / LiteBIRD Starobinsky/Higgs r = 12/N^2 at N=55 vs chaotic 8/N
+    # 3. CMB-S4 / LiteBIRD R^2 / Higgs plateau r = 12/N^2 at N=55 vs chaotic 8/N
     N_star = arb(55)
     r_star = arb(12) / (N_star**2)
     r_chaotic = arb(8) / N_star
@@ -274,11 +274,11 @@ def certify_twelve_falsification_margins_flint(q0_arb: arb) -> tuple[dict[str, A
     tracked.extend([A_W, A_t, boost])
 
     # 8. Z-pole A_l sensitivity at QOU sin^2 theta_eff^l
-    s2_eff = arb(
-        load_j("computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json")[
-            "zpole_arms_85dps"
-        ]["Arm1_QOU_DFGRU_2L"]["sin2_theta_eff_l"]
-    )
+    zpole_arms = load_j("computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json")[
+        "zpole_arms_85dps"
+    ]
+    zpole_arm = zpole_arms.get("Arm2_QOU_DGG_GambinoSirlin") or zpole_arms["Arm1_QOU_DGG_MSbar_Bare"]
+    s2_eff = arb(zpole_arm["sin2_theta_eff_l"])
     vl = arb(1) - arb(4) * s2_eff
     Al = arb(2) * vl / (arb(1) + vl**2)
     t08_ok = bool(vl > arb(0)) and bool(Al > arb(14) / arb(100)) and bool(Al < arb(16) / arb(100))
@@ -446,6 +446,14 @@ def main() -> int:
 
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
+    wb.add_data(
+        "substrate_continuum_bridge_lean",
+        "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean",
+    )
+    wb.add_data(
+        "substrate_continuum_bridge_witness",
+        "computations/standard_model/qou-substrate-weak-current-and-g2-bridge.witness.json",
+    )
     wb.add_data("work_dps", WORK_DPS)
     wb.add_data("flint_dps", FLINT_DPS)
     wb.add_data("output_dps", OUT_DPS)
