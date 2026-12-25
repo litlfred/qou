@@ -43,7 +43,10 @@ theorem isAlgebraic_sub {a b : A} (h : Commute a b) (ha : IsAlgebraic K a)
     · exact h.eq
     · exact h.eq.symm
     · rfl
-  letI := Algebra.adjoinCommRingOfComm K hs
+  haveI hcomm : IsMulCommutative (Algebra.adjoin K ({a, b} : Set A)) :=
+    Algebra.isMulCommutative_adjoin K (fun u hu v hv _ => hs u hu v hv)
+  letI : CommRing (Algebra.adjoin K ({a, b} : Set A)) :=
+    { (Algebra.adjoin K ({a, b} : Set A)).toRing with mul_comm := fun x y => hcomm.is_comm.comm x y }
   let S := Algebra.adjoin K ({a, b} : Set A)
   let a' : S := ⟨a, Algebra.subset_adjoin (by simp)⟩
   let b' : S := ⟨b, Algebra.subset_adjoin (by simp)⟩
@@ -70,7 +73,7 @@ theorem isUnit_algebraMap_sub {T : A} {p : F[X]} (hp : aeval T p = 0) {t : F}
   rw [map_sub, map_mul, map_sub, aeval_X, aeval_C, aeval_C, hp, zero_sub] at h
   have hc : Commute (algebraMap F A t - T) (aeval T r) :=
     (show Commute (algebraMap F A t) (aeval T r) from Algebra.commutes t _).sub_left
-      (by simpa using congrArg (aeval T) (mul_comm X r))
+      (by have h := congrArg (aeval T) (mul_comm X r); simp only [map_mul, aeval_X] at h; exact h)
   have e : (algebraMap F A t - T) * aeval T r = algebraMap F A (p.eval t) := by
     rw [← neg_sub T, neg_mul, ← h, neg_neg]
   exact (hc.isUnit_mul_iff.1 (e ▸ ht.map (algebraMap F A))).1

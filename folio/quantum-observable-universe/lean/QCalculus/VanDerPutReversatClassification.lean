@@ -148,7 +148,7 @@ theorem unique_of_iso {n : ℕ} (hn : n ≠ 0) {t t' : ℤ} {p c c' : Kˣ} (hp :
       fun t a f => by
         conv_lhs => rw [show m = (m - t) + t by ring, monoR, coeff_single_mul_add]
     simpa only [ea, phiR_iter_coeff] using h3
-  have hord : (v j).coeff (v j).order ≠ 0 := coeff_order_ne_zero hj
+  have hord : (v j).coeff (v j).order ≠ 0 := HahnSeries.coeff_order_eq_zero.not.2 hj
   have ht : t = t' := by
     rcases lt_trichotomy t t' with h | h | h
     · exfalso

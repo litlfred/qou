@@ -272,7 +272,7 @@ theorem iota_mono (n : ℕ) [NeZero n] (t : ℤ) (a : k) : iota v n (mono v t a)
 noncomputable def ord (f : ConvLaurent v) : ℤ := f.1.order
 
 theorem cf_ord_ne {f : ConvLaurent v} (hf : f ≠ 0) : cf f (ord f) ≠ 0 :=
-  HahnSeries.coeff_order_ne_zero fun h => hf (Subtype.ext h)
+  HahnSeries.coeff_order_eq_zero.not.2 fun h => hf (Subtype.ext h)
 
 theorem cf_of_lt_ord {f : ConvLaurent v} {i : ℤ} (hi : i < ord f) : cf f i = 0 :=
   HahnSeries.coeff_eq_zero_of_lt_order hi

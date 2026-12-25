@@ -32,7 +32,7 @@ open Polynomial LaurentPolynomial Finset
 local notation "𝔸" => ℤ[T;T⁻¹]
 
 theorem T_ne {a b : ℤ} (h : a ≠ b) : (T a : 𝔸) ≠ T b := fun h' =>
-  h (Finsupp.single_left_injective one_ne_zero h')
+  h (AddMonoidAlgebra.single_left_injective one_ne_zero h')
 
 theorem T_mul_T_neg (a : ℤ) : (T a : 𝔸) * T (-a) = 1 := by rw [← T_add]; simp
 

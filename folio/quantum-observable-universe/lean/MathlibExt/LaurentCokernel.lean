@@ -32,7 +32,7 @@ variable {K : Type*} [Field K]
 /-- The Laurent polynomials over a field are a principal ideal domain. -/
 instance : IsPrincipalIdealRing K[T;T⁻¹] := by
   refine ⟨fun I => ?_⟩
-  obtain ⟨g, hg⟩ := IsPrincipalIdealRing.principal (I.comap (algebraMap K[X] K[T;T⁻¹]))
+  obtain ⟨g, hg⟩ := IsPrincipalIdealRing.principal (I.under K[X])
   refine ⟨algebraMap K[X] K[T;T⁻¹] g, ?_⟩
   have h := IsLocalization.map_comap (M := Submonoid.powers (X : K[X])) (S := K[T;T⁻¹]) I
   rw [hg] at h

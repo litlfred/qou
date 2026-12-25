@@ -47,7 +47,7 @@ namespace Bridge
 lemma pow_mod_period (σ : Equiv.Perm (Fin n)) (r : Fin n) (m : ℕ) :
     (σ ^ (m % period σ r)) r = (σ ^ m) r := by
   have := Function.iterate_mod_minimalPeriod_eq (f := σ) (x := r) (n := m)
-  simpa only [Equiv.Perm.iterate_eq_pow] using this
+  simpa only [Equiv.Perm.iterate_eq_pow, period] using this
 
 lemma repOf_inj_of_sameCycle (σ : Equiv.Perm (Fin n)) {a b : Fin (reps σ).card}
     (h : σ.SameCycle (repOf σ a) (repOf σ b)) : a = b := by

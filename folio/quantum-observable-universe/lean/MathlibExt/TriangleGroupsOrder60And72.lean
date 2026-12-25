@@ -1,6 +1,8 @@
 import Mathlib.GroupTheory.Transfer
 import Mathlib.Tactic
 
+open scoped IsMulCommutative
+
 /-!
 # Triangle groups with periods 2, 3 without quotients of order 60 and 72
 
@@ -193,7 +195,7 @@ theorem no_two_three_fifteen (hG : Nat.card G = 60) (hgen : closure {a, b} = (�
       factorization_pow_mul (k := 1) (m := 12) (by norm_num)
     rw [this]; norm_num
   let P : Sylow 5 G := Sylow.ofCard _ hcard
-  have hP : (P : Subgroup G).normalizer ≤ centralizer (P : Set G) := by
+  have hP : Subgroup.normalizer (P : Set G) ≤ centralizer (P : Set G) := by
     intro g _ y hy
     obtain ⟨i, rfl⟩ : y ∈ zpowers ((a * b) ^ 3) := hy
     have h1 : Commute g ((a * b) ^ 3) := hz g
@@ -223,17 +225,17 @@ theorem no_two_three_nine (hG : Nat.card G = 72) (hgen : closure {a, b} = (⊤ :
       factorization_pow_mul (k := 2) (m := 8) (by norm_num)
     rw [this]; norm_num
   let P : Sylow 3 G := Sylow.ofCard _ hcard
-  have hP : (P : Subgroup G).normalizer ≤ centralizer (P : Set G) := by
+  have hP : Subgroup.normalizer (P : Set G) ≤ centralizer (P : Set G) := by
     intro g hg y hy
     obtain ⟨i, rfl⟩ : y ∈ zpowers (a * b) := hy
     suffices h : Commute g (a * b) from (h.zpow_right i).symm.eq
     -- `g⁸ ∈ ⟨c⟩`
     have h8 : g ^ 8 ∈ zpowers (a * b) := by
-      have h1 := Subgroup.pow_index_mem ((P : Subgroup G).subgroupOf (P : Subgroup G).normalizer)
+      have h1 := Subgroup.pow_index_mem ((P : Subgroup G).subgroupOf (Subgroup.normalizer ((P : Subgroup G) : Set G)))
         ⟨g, hg⟩
-      have h2 : g ^ (P : Subgroup G).relIndex (P : Subgroup G).normalizer ∈ (P : Subgroup G) :=
+      have h2 : g ^ (P : Subgroup G).relIndex (Subgroup.normalizer ((P : Subgroup G) : Set G)) ∈ (P : Subgroup G) :=
         mem_subgroupOf.1 h1
-      have h3 : (P : Subgroup G).relIndex (P : Subgroup G).normalizer ∣ 8 :=
+      have h3 : (P : Subgroup G).relIndex (Subgroup.normalizer ((P : Subgroup G) : Set G)) ∣ 8 :=
         hi ▸ relIndex_dvd_index_of_le le_normalizer
       obtain ⟨l, hl⟩ := h3
       rw [hl, pow_mul]

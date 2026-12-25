@@ -120,7 +120,7 @@ def dualEquiv [DecidableEq ι] (A : (ι → R) ≃ₗ[R] (ι → R)) : (ι → R
 theorem pair_dualEquiv [DecidableEq ι] (A : (ι → R) ≃ₗ[R] (ι → R)) (x θ : ι → R) :
     pair (dualEquiv A x) (A θ) = pair x θ := by
   have h := pair_basis x A.symm.toLinearMap (A θ)
-  simpa only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using h
+  simpa only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, dualEquiv] using h
 
 end Pairing
 

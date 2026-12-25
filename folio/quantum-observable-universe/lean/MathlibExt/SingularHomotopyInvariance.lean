@@ -37,7 +37,7 @@ def theta (n : ℕ) (j : Fin (n + 1)) : ⦋n + 1⦌ ⟶ ⦋1⦌ :=
   mkHom ⟨fun k => if (k : ℕ) ≤ j then 0 else 1, fun a b hab => by
     dsimp only
     have : (a : ℕ) ≤ b := hab
-    split_ifs <;> first | exact le_rfl | omega | exact Fin.zero_le _⟩
+    split_ifs <;> (first | (exact le_rfl) | omega | (exact Fin.zero_le _))⟩
 
 theorem theta_apply (n : ℕ) (j : Fin (n + 1)) (k : Fin (n + 2)) :
     ((theta n j).toOrderHom k : ℕ) = if (k : ℕ) ≤ j then 0 else 1 := by

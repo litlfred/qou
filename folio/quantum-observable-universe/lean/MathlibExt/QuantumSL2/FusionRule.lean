@@ -124,7 +124,7 @@ theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
     (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q) (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
     (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) {d : Rˣ} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X)
     (h : coev ≫ ev = (d : R) • 𝟙 (𝟙_ C)) :
-    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((d : R), 0) := by
+    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (End.of (ev ≫ coev)) = ((d : R), 0) := by
   obtain ⟨v, w, hvw, htr⟩ := exists_column_row (F := F) (b := b) ev coev h
   obtain ⟨s, t, hst⟩ := exists_fibreCoeff_eq hc h2 (ev ≫ coev)
   have he : (ev ≫ coev) ≫ ev ≫ coev = (d : R) • (ev ≫ coev) := by

@@ -159,7 +159,7 @@ theorem exists_extension (hB : IsOpen B) (hβ : ∀ b ∈ B, AnalyticAt ℂ β b
       have := good_widen hB hβ pos hc ih
       have e : (fun b => W b + n * (β b).re + (β b).re) =
           fun b => W b + (n + 1 : ℕ) * (β b).re := by funext b; push_cast; ring
-      simpa only [e] using this
+      simpa only [e, iter] using this
   have stab : ∀ n k : ℕ, ∀ ζ : ℂ, ∀ b ∈ B, |ζ.re| < W b + n * (β b).re →
       iter β c W F (n + k) ζ b = iter β c W F n ζ b := by
     intro n k ζ b hb h1

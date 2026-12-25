@@ -93,7 +93,10 @@ theorem mul_shift [Algebra ℚ K] {H : I → 𝓔} {S : Finset (I → ℤ)} {P :
 theorem exists_weights [Algebra ℚ K] (H : I → 𝓔) (hc : ∀ i j, H i * H j = H j * H i) (Z : Finset ℤ) (hne : Z.Nonempty) (hZ : ∀ i, aeval (H i) (nod K Z) = 0) :
     ∃ (S : Finset (I → ℤ)) (P : (I → ℤ) → 𝓔), (∀ μ ∉ S, P μ = 0) ∧ ∑ μ ∈ S, P μ = 1 ∧ (∀ i μ, H i * P μ = (μ i : K) • P μ) ∧
       ∀ i μ, P μ * H i = (μ i : K) • P μ := by
-  letI : CommRing (Algebra.adjoin K (Set.range H)) := Algebra.adjoinCommRingOfComm K (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩; exact hc i j)
+  haveI hcomm : IsMulCommutative (Algebra.adjoin K (Set.range H)) :=
+    Algebra.isMulCommutative_adjoin K (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ -; exact hc i j)
+  letI : CommRing (Algebra.adjoin K (Set.range H)) :=
+    { (Algebra.adjoin K (Set.range H)).toRing with mul_comm := fun x y => hcomm.is_comm.comm x y }
   let h : I → Algebra.adjoin K (Set.range H) := fun i => ⟨H i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
   have hv : ∀ i (F : K[X]), ((aeval (h i) F : Algebra.adjoin K (Set.range H)) : 𝓔) = aeval (H i) F := fun i F =>
     (Polynomial.aeval_algHom_apply (Algebra.adjoin K (Set.range H)).val (h i) F).symm

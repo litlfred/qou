@@ -50,7 +50,7 @@ noncomputable def inclAlg (q : ℕ) : MonoidAlgebra k (Perm (Fin q)) →ₐ[k] M
 
 theorem inclAlg_single {q : ℕ} (g : Perm (Fin q)) (r : k) :
     inclAlg q (single g r) = single (incl q g) r :=
-  Finsupp.mapDomain_single
+  MonoidAlgebra.mapDomain_single
 
 theorem inclAlg_jucysMurphy {q : ℕ} (i : Fin q) :
     inclAlg (k := k) q (jucysMurphy q i) = jucysMurphy (q + 1) i.castSucc := by

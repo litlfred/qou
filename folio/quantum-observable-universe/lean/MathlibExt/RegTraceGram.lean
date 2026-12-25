@@ -60,7 +60,7 @@ theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
     [IsArtinianRing K] [IsReduced K] [Module.Finite K A]
     (h : (regTraceBilin K A).Nondegenerate) : IsSemisimpleRing A :=
   isSemisimpleRing_of_regTraceForm_nondegenerate fun x hx =>
-    h x fun y => (regTraceBilin_apply x y).trans (hx y)
+    h.1 x fun y => (regTraceBilin_apply x y).trans (hx y)
 
 /-- **A Gram determinant that is not a zero divisor gives a nondegenerate form**, for any
     bilinear form over any commutative ring: `B(x, b_j) = 0` for all `j` says the coordinate
@@ -69,8 +69,22 @@ theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
 theorem bilin_nondegenerate_of_det_mem_nonZeroDivisors {M : Type*} [AddCommGroup M] [Module K M]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K M) {B : LinearMap.BilinForm K M}
     (h : (BilinForm.toMatrix b B).det ∈ nonZeroDivisors K) : B.Nondegenerate := by
-  intro x hx
   let G := BilinForm.toMatrix b B
+  have hadj' : ∀ i k, ∑ j, G.adjugate i j * G j k = if i = k then G.det else 0 := fun i k =>
+    (congrFun₂ G.adjugate_mul i k).trans (by by_cases hik : i = k <;> simp [hik])
+  refine ⟨fun x hx => ?_, fun y hy => ?_⟩
+  swap
+  · have hv : ∀ i, ∑ j, G i j * b.repr y j = 0 := fun i => by
+      rw [← hy (b i)]
+      simpa only [G, BilinForm.toMatrix_apply, map_sum, map_smul, smul_eq_mul, mul_comm] using
+        congrArg (fun z => B (b i) z) (b.sum_repr y)
+    refine b.repr.injective (Finsupp.ext fun k => ?_)
+    rw [map_zero, Finsupp.zero_apply, ← mul_right_mem_nonZeroDivisors_eq_zero_iff h]
+    calc b.repr y k * G.det = ∑ j, (∑ i, G.adjugate k i * G i j) * b.repr y j := by
+          simp [hadj', mul_comm]
+      _ = ∑ i, G.adjugate k i * ∑ j, G i j * b.repr y j := by
+          simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
+      _ = 0 := by simp [hv]
   have hv : ∀ j, ∑ i, b.repr x i * G i j = 0 := fun j => by
     rw [← hx (b j)]
     simpa only [G, BilinForm.toMatrix_apply, map_sum, map_smul, LinearMap.sum_apply,

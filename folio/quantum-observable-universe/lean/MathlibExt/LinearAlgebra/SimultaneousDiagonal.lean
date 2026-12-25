@@ -35,12 +35,14 @@ theorem exists_basis_diagonal (M C : LinearMap.BilinForm ℝ E) (hM : ∀ x y, M
       definite := fun x hx => by
         by_contra h
         exact absurd hx (hpos x h).ne' }
-  letI : NormedAddCommGroup E := core.toNormedAddCommGroup
-  letI : InnerProductSpace ℝ E := InnerProductSpace.ofCore core
+  letI : NormedAddCommGroup E := InnerProductSpace.Core.toNormedAddCommGroup (cd := core)
+  letI : InnerProductSpace ℝ E := InnerProductSpace.ofCore core.toCore
   have hin : ∀ x y : E, inner ℝ x y = M x y := fun _ _ => rfl
-  have hnd : M.Nondegenerate := fun x h => by
-    by_contra hx
-    exact absurd (h x) (hpos x hx).ne'
+  have hnd : M.Nondegenerate := ⟨fun x h => by
+      by_contra hx
+      exact absurd (h x) (hpos x hx).ne', fun x h => by
+      by_contra hx
+      exact absurd (h x) (hpos x hx).ne'⟩
   let T : E →ₗ[ℝ] E := (M.toDual hnd).symm.toLinearMap ∘ₗ C
   have hT : ∀ x y, M (T x) y = C x y := fun x y => by
     simp [T, LinearMap.BilinForm.apply_toDual_symm_apply]

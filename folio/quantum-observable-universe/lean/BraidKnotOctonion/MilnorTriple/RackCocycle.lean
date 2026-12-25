@@ -292,7 +292,7 @@ theorem intertwine {T S : Type*} (F : Braid m →* Equiv.Perm T) (G : Braid m �
     intro t
     have := hx (F x⁻¹ t)
     rw [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
-    rw [map_inv, map_inv, Equiv.Perm.eq_inv_iff_eq, ← this]
+    rw [map_inv, map_inv, Equiv.Perm.eq_inv_iff_eq, Equiv.Perm.inv_def, ← this]
 
 theorem Cocycle.col_eq (w : Q.Cocycle A) (b : Braid m) (t : Fin (m + 1) → X) :
     w.col b t = Q.braidCol b t := by

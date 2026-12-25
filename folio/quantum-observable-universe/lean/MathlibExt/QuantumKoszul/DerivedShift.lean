@@ -409,7 +409,7 @@ omit h [HasProjectiveResolutions C] in
 /-- `Extᵈ (M, -)` is right exact. -/
 theorem top_rightExact [EnoughProjectives C] (h : DualityAt M d) :
     PreservesFiniteColimits (extFunctorObj M d : C ⥤ AddCommGrpCat.{w}) := by
-  have t := (extFunctorObj M d : C ⥤ AddCommGrpCat.{w}).preservesFiniteColimits_tfae.out 0 3
+  have t := (extFunctorObj M d : C ⥤ AddCommGrpCat.{w}).preservesFiniteColimits_tfae.out 1 4
   refine t.1 fun S hS => And.intro ?_ ?_
   · refine (ShortComplex.ab_exact_iff _).2 fun x hx => ?_
     exact Ext.covariant_sequence_exact₂ M hS x hx

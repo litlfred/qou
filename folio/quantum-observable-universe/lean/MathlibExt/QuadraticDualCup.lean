@@ -342,7 +342,8 @@ theorem finrank_deg_zero [Nontrivial R] : Module.finrank R (deg E 0) = 1 := by
         (fun _ : Unit => (1 : Dual E)) = fun _ => (1 : R) := by
       funext; simp [evalVac_one]
     rw [this]
-    simpa using (Module.Basis.singleton Unit R).linearIndependent
+    convert (Module.Basis.singleton Unit R).linearIndependent using 1
+    funext u; simp
   have h := finrank_span_eq_card hli
   rw [Set.range_const] at h
   simpa [deg] using h
@@ -369,7 +370,8 @@ theorem finrank_deg_two [Nontrivial R] : Module.finrank R (deg E 2) = 1 := by
         (evalVac E)))) ∘ (fun _ : Unit => omega D) = fun _ => (1 : R) := by
       funext; simp [evalVac_omega D]
     rw [this]
-    simpa using (Module.Basis.singleton Unit R).linearIndependent
+    convert (Module.Basis.singleton Unit R).linearIndependent using 1
+    funext u; simp
   have h := finrank_span_eq_card hli
   rw [Set.range_const] at h
   rw [deg_two D]
@@ -428,7 +430,7 @@ theorem hilbert_identity [Nontrivial R] (q : R) :
     ext k
     rw [PowerSeries.coeff_mk, quantumPlane_dualRank q k]
     rcases k with _ | _ | _ | k <;>
-      simp [coeff_X_pow, coeff_one, h2, h2']
+      simp [coeff_X_pow, coeff_X, coeff_one, h2, h2']
   rw [hA, hD]
   ext k
   rcases k with _ | _ | k

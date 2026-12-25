@@ -102,7 +102,7 @@ theorem isTorsion_sum {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (h : �
 theorem eq_zero_of_isTorsion {N : AddMonoidAlgebra ℤ A} (h : IsTorsion fun x => N.coeff x) : N = 0 := by
   obtain ⟨D, hD, h⟩ := h
   rw [act_coe] at h
-  have : D * N = 0 := Finsupp.ext fun x => congrFun h x
+  have : D * N = 0 := AddMonoidAlgebra.ext (Finsupp.ext fun x => congrFun h x)
   exact (mul_eq_zero.1 this).resolve_left hD
 
 end Domain
@@ -122,7 +122,7 @@ theorem HasValue.unique [IsDomain R] {f : A → ℤ} {ρ ρ' : R} (h : HasValue 
   obtain ⟨D, N, hD, hf, hρ⟩ := h
   obtain ⟨D', N', hD', hf', hρ'⟩ := h'
   have : D' * N = D * N' := by
-    refine Finsupp.ext fun x => ?_
+    refine AddMonoidAlgebra.ext (Finsupp.ext fun x => ?_)
     have h1 := congrFun (act_coe D' N) x
     have h2 := congrFun (act_coe D N') x
     rw [← h1, ← h2, ← hf, ← hf', ← act_mul, ← act_mul, mul_comm]
@@ -150,7 +150,7 @@ theorem hasValue_coe [Nontrivial R] (N : AddMonoidAlgebra ℤ A) : HasValue φ (
 theorem hasValue_sum [IsDomain R] {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (ρ : ι → R)
     (h : ∀ i ∈ s, HasValue φ (f i) (ρ i)) : HasValue φ (∑ i ∈ s, f i) (∑ i ∈ s, ρ i) := by
   induction s using Finset.cons_induction with
-  | empty => simpa using hasValue_coe φ (0 : AddMonoidAlgebra ℤ A)
+  | empty => simpa [← Pi.zero_def] using hasValue_coe φ (0 : AddMonoidAlgebra ℤ A)
   | cons i s hi ih =>
     rw [sum_cons, sum_cons]
     exact (h i (mem_cons_self _ _)).add φ (ih fun j hj => h j (mem_cons_of_mem hj))

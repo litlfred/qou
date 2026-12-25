@@ -5,6 +5,7 @@ import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The formal `q`-exponential over a commutative ring

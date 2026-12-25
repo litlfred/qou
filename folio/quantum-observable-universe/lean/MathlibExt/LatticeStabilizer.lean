@@ -84,7 +84,7 @@ theorem commensurable_stabilizer [IsAddTorsionFree V] {A B : AddSubgroup V} (hA 
       · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
         exact ⟨n • a, ⟨a, ha, rfl⟩, smul_comm _ _ _⟩
     rw [this]
-    exact (AddSubgroup.map_injective (nsmul_right_injective hn)).eq_iff
+    exact (AddSubgroup.map_injective (fun a b h => ((AddCommute.all a b).nsmul_right_inj hn).mp h)).eq_iff
   refine ⟨relIndex_stabilizer_ne_zero hA hn h₁ h₂, hC ▸ relIndex_stabilizer_ne_zero hB hn ?_ ?_⟩
   · exact fun b hb => ⟨b, h₂ hb, rfl⟩
   · rintro _ ⟨a, ha, rfl⟩

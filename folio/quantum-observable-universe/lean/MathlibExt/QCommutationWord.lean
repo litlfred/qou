@@ -44,7 +44,7 @@ instance : IsTrans (ℕ × σ) idxLe := ⟨fun _ _ _ h h' => le_trans h h'⟩
 variable {x : ℕ × σ → A} {c : ℕ × σ → ℕ × σ → R}
 
 theorem mul_prod_orderedInsert (hx : ∀ a p, p.1 < a.1 → x a * x p = c p a • (x p * x a))
-    (a : ℕ × σ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe) :
+    (a : ℕ × σ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe) :
     x a * (l.map x).prod = (l.map fun p => if p.1 < a.1 then c p a else 1).prod •
       ((l.orderedInsert idxLe a).map x).prod := by
   induction l with
@@ -103,7 +103,7 @@ theorem filter_insertionSort (j : ℕ) (l : List (ℕ × σ)) :
     rw [show (a :: l).insertionSort idxLe = (l.insertionSort idxLe).orderedInsert idxLe a from rfl,
       filter_orderedInsert, List.filter_cons, List.filter_cons, ih]
 
-theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
+theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe)
     (hM : ∀ p ∈ l, p.1 < M + 1) :
     l = l.filter (fun p => p.1 < M) ++ l.filter (fun p => p.1 = M) := by
   induction l with
@@ -126,7 +126,7 @@ theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
         Bool.false_eq_true, if_false, List.nil_append]
       rw [← hr]
 
-theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
+theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe)
     (hM : ∀ p ∈ l, p.1 < M) :
     l = (List.range M).flatMap fun j => l.filter (fun p => p.1 = j) := by
   induction M generalizing l with
@@ -176,7 +176,7 @@ theorem prod_filter_ne_one {S : Type*} [Monoid S] (P : ℕ → Prop) [DecidableP
     · simp [hj, ih', h j List.mem_cons_self hj]
 
 theorem map_prod_sorted {φ : A →ₗ[R] R} (h1 : φ 1 = 1) (hφ : Factors φ x) (M : ℕ)
-    (l : List (ℕ × σ)) (hl : l.Sorted idxLe) (hM : ∀ p ∈ l, p.1 < M) :
+    (l : List (ℕ × σ)) (hl : l.Pairwise idxLe) (hM : ∀ p ∈ l, p.1 < M) :
     φ (l.map x).prod
       = ((List.range M).map fun j => φ ((l.filter fun p => p.1 = j).map x).prod).prod := by
   let P : ℕ → Prop := fun j => (l.filter fun p => p.1 = j).isEmpty = false
@@ -195,7 +195,7 @@ theorem map_prod_sorted {φ : A →ₗ[R] R} (h1 : φ 1 = 1) (hφ : Factors φ x
     conv_lhs => rw [sorted_eq_flatMap M l hl hM]
     rw [List.map_flatMap, List.flatMap_def, List.prod_flatten, List.map_map]
     rfl
-  · have : ((List.range M).filter P).Pairwise (· < ·) := (List.sorted_lt_range M).filter _
+  · have : ((List.range M).filter P).Pairwise (· < ·) := (List.pairwise_lt_range (n := M)).filter _
     exact List.pairwise_map.2 this
   · intro b hb
     obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hb
@@ -255,7 +255,7 @@ theorem map_ofFn_singleton {φ : A →ₗ[R] R}
   refine List.mem_map.2 ⟨(f k).1, List.mem_range.2 (hM _ ((List.mem_ofFn' _ _).2 ⟨k, rfl⟩)), ?_⟩
   have hs : (List.finRange m).filter (fun l => (f l).1 = (f k).1) = [k] := by
     refine List.Perm.eq_of_pairwise (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
-      ((List.pairwise_lt_finRange m).filter _) (List.pairwise_singleton _) ?_
+      ((List.pairwise_lt_finRange m).filter _) (List.pairwise_singleton _ _) ?_
     refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
       (List.nodup_singleton _)).2 fun l => ?_
     simp only [List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq, List.mem_singleton]

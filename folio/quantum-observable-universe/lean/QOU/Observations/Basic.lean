@@ -308,8 +308,8 @@ theorem IsInfinitesimal.mul_finite {x y : K}
       rwa [heq] at this
     have hlt : |x| * |y| ≤ SurrealField.ofReal (K := K) (ε / n) * SurrealField.ofReal (K := K) (n : ℝ) := by
       apply mul_le_mul hxlt.le hyn hy_nonneg hofReal_nonneg
-    have heq_mul : SurrealField.ofReal (ε / n) * SurrealField.ofReal (n : ℝ)
-                    = (SurrealField.ofReal ε : K) := by
+    have heq_mul : SurrealField.ofReal (K := K) (ε / n) * SurrealField.ofReal (K := K) (n : ℝ)
+                    = SurrealField.ofReal (K := K) ε := by
       rw [← map_mul]; congr 1; exact div_mul_cancel₀ _ hn_pos_real.ne'
     rw [heq_mul] at hlt
     -- Strict: |x * y| < ofReal ε.  We have |x * y| = |x| * |y| ≤ ofReal ε.

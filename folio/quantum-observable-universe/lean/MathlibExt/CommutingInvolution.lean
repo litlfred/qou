@@ -69,7 +69,7 @@ theorem exists_commuting_involution (hG : Nat.card G = 420) :
   rw [h3] at h2
   have h4 := (Subgroup.normalizer (P : Set G)).card_mul_index
   rw [← P.card_eq_index_normalizer, hG] at h4
-  have h5 : 4 ∣ Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G)) := by
+  have h5 : 4 ∣ Nat.card (Subgroup.normalizer (P : Set G)) := by
     have h6 := Nat.le_of_dvd (by norm_num) h2
     generalize Nat.card (Sylow 7 G) = n at *
     interval_cases n <;> first | omega | (exfalso; revert h1; decide)
@@ -168,7 +168,7 @@ theorem nonempty_mulEquiv_perm_four (hG : Nat.card G = 24)
     DFunLike.congr_fun (MonoidHom.mem_ker.1 hx) Q
   have hnorm : ∀ x ∈ φ.ker, ∀ Q : Sylow 3 G, x ∈ Subgroup.normalizer ((Q : Subgroup G) : Set G) := fun x hx Q =>
     Sylow.smul_eq_iff_mem_normalizer.1 (hker x hx Q)
-  have hN : Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G)) = 6 := by
+  have hN : Nat.card (Subgroup.normalizer (P : Set G)) = 6 := by
     have h4 := (Subgroup.normalizer (P : Set G)).card_mul_index
     rw [← P.card_eq_index_normalizer, hG, hn] at h4
     omega

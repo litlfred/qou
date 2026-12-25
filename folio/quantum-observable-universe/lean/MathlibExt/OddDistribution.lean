@@ -503,7 +503,8 @@ theorem odd_primitiveCharacter {R : Type*} [CommRing R] {χ : DirichletCharacter
     (ho : χ.Odd) : χ.primitiveCharacter.Odd := by
   have h1 := congrArg (fun φ : DirichletCharacter R N => φ ((-1 : (ZMod N)ˣ) : ZMod N))
     χ.factorsThrough_conductor.eq_changeLevel
-  have h2 : χ ((-1 : (ZMod N)ˣ) : ZMod N) = -1 := by simpa using ho
+  have h2 : χ ((-1 : (ZMod N)ˣ) : ZMod N) = -1 := by
+    have h := ho; unfold DirichletCharacter.Odd at h; simpa using h
   have h3 : (ZMod.cast (((-1 : (ZMod N)ˣ)) : ZMod N) : ZMod χ.conductor) = -1 := by
     simp [ZMod.cast_neg χ.conductor_dvd_level, ZMod.cast_one χ.conductor_dvd_level]
   beta_reduce at h1

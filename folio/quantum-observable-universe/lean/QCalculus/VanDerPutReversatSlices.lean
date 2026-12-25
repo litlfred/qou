@@ -54,7 +54,7 @@ theorem exists_scalar_solution (r : ℕ) (B : ℕ → PowerSeries K) (p ρ : K)
     refine sum_congr rfl fun ab _ => sum_congr rfl fun i _ => by ring
   rw [hc, map_zero]
   rcases Nat.eq_zero_or_pos m with rfl | hmpos
-  · simp only [antidiagonal_zero, sum_singleton, hY0, G, pow_zero, mul_one]; exact h0
+  · simp only [Finset.Nat.antidiagonal_zero, sum_singleton, hY0, G, pow_zero, mul_one]; exact h0
   · have hG : G 0 m ≠ 0 := by
       have := hm m hmpos.ne'
       convert this using 2 with i
@@ -210,7 +210,7 @@ theorem exists_slope (r : ℕ) (l : ℕ → KhatR K) (h : ∃ j, 1 ≤ j ∧ j �
     have h4 : (s.num : ℚ) * i ≤ s.den * k := by
       rw [← hsnum]; nlinarith
     exact_mod_cast h4
-  · exact coeff_order_ne_zero hj2
+  · exact HahnSeries.coeff_order_eq_zero.not.2 hj2
   · have hjpos : (j : ℚ) ≠ 0 := by positivity
     have h3 : s * j = (l j).order := div_mul_cancel₀ _ hjpos
     have h4 : (s.num : ℚ) * j = s.den * (l j).order := by rw [← hsnum, ← h3]; ring

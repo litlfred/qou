@@ -4,6 +4,9 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Lie.Subalgebra
 import MathlibExt.LieCohomology.ChevalleyEilenberg
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Relative Lie algebra cohomology
 
@@ -142,9 +145,8 @@ noncomputable def relCohomologyIsoOfRelDEqZero (h : ∀ n, relD K S n = 0) (n : 
     intro i j
     by_cases hij : i + 1 = j
     · subst hij
-      refine (CochainComplex.of_d (V := ModuleCat R) _ _ i).trans ?_
-      rw [h]; rfl
-    · exact CochainComplex.of_d_ne _ _ hij
+      simp only [relComplex, CochainComplex.of_d, h]; rfl
+    · simp only [relComplex]; exact CochainComplex.of_d_ne _ _ hij
   exact (((relComplex K S).isoHomologyπ _ n rfl (h0 _ _)).symm ≪≫
     (relComplex K S).iCyclesIso n _ rfl (h0 _ _)).toLinearEquiv
 

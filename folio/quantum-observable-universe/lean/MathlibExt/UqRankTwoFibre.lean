@@ -266,7 +266,8 @@ theorem eq_add_smul (h : q * p = 1) (h2 : q + p ∈ nonZeroDivisors R) {B : T R 
     module
   have e7 : (q + p) * d = p * (c - a) := by
     have h3 := congrFun (congrFun e6 0) 1
-    simpa [cup] using h3
+    have hd' : d = B w 0 1 - a * w 0 1 := by simp [hd]
+    simpa [cup, ← hd'] using h3
   have hBw : B w = a • w + d • cup q := by
     rw [← sub_eq_iff_eq_add']
     refine sub_eq_zero.1 (cancelT _ ?_)

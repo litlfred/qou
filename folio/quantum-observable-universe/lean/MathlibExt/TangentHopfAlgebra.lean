@@ -209,7 +209,7 @@ noncomputable def diff₃ : A ⊗[R] (A ⊗[R] A) →ₗ[R] T ⊗[R] (T ⊗[R] T
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_incl₂_tmul (x : A ⊗[R] A) (b : A) :
-    Algebra.TensorProduct.assoc R R T T T (incl₂ R A x ⊗ₜ[R] incl R b) =
+    Algebra.TensorProduct.assoc R R R T T T (incl₂ R A x ⊗ₜ[R] incl R b) =
       incl₃ (TensorProduct.assoc R A A A (x ⊗ₜ b)) := by
   induction x with
   | add x y hx hy => simp only [map_add, add_tmul, hx, hy]
@@ -217,7 +217,7 @@ lemma assoc_incl₂_tmul (x : A ⊗[R] A) (b : A) :
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_diff₂_tmul (x : A ⊗[R] A) (b : A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (diff₂ R A x ⊗ₜ[R] incl R b + incl₂ R A x ⊗ₜ[R] diff R b) =
       diff₃ (TensorProduct.assoc R A A A (x ⊗ₜ b)) := by
   induction x with
@@ -228,7 +228,7 @@ lemma assoc_diff₂_tmul (x : A ⊗[R] A) (b : A) :
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_map_comulHom_incl₂ (t : A ⊗[R] A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (Algebra.TensorProduct.map (comulHom R A) (.id R T) (incl₂ R A t)) =
       incl₃ (TensorProduct.assoc R A A A (comul.rTensor A t)) := by
   induction t with
@@ -237,7 +237,7 @@ lemma assoc_map_comulHom_incl₂ (t : A ⊗[R] A) :
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_map_comulHom_diff₂ (t : A ⊗[R] A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (Algebra.TensorProduct.map (comulHom R A) (.id R T) (diff₂ R A t)) =
       diff₃ (TensorProduct.assoc R A A A (comul.rTensor A t)) := by
   induction t with
@@ -261,7 +261,7 @@ lemma map_id_comulHom_diff₂ (t : A ⊗[R] A) :
   | tmul a b => simp
 
 theorem comulHom_coassoc :
-    (Algebra.TensorProduct.assoc R R T T T).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R T T T).toAlgHom.comp
         ((Algebra.TensorProduct.map (comulHom R A) (.id R T)).comp (comulHom R A)) =
       (Algebra.TensorProduct.map (.id R T) (comulHom R A)).comp (comulHom R A) := by
   refine hom_ext (R := R) (A := A) (C := T ⊗[R] (T ⊗[R] T)) (fun a => ?_) (fun a => ?_)

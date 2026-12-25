@@ -51,7 +51,7 @@ theorem b_braid : b q 0 * b q 1 * b q 0 - b q 0 = b q 1 * b q 0 * b q 1 - b q 1 
   have h1 := Hecke.σ_quadratic_qou K q q⁻¹ 2 (mul_inv_cancel₀ hq) 1
   have hb' : Hecke.σ K q q⁻¹ 2 0 * (Hecke.σ K q q⁻¹ 2 1 * Hecke.σ K q q⁻¹ 2 0)
       = Hecke.σ K q q⁻¹ 2 1 * (Hecke.σ K q q⁻¹ 2 0 * Hecke.σ K q q⁻¹ 2 1) := by
-    simpa only [mul_assoc] using hb
+    simpa [mul_assoc] using hb
   simp only [b, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     smul_sub, mul_assoc]
   rw [hb', h0, h1]
