@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/prf-strange-ratio-from-kaon-pion-core"
   ],
   "cites": [
+    "references/weinberg1977-quark-masses",
     "references/gellmannoakesrenner1968",
     "references/kaplan-manohar1986",
     "references/leutwyler1996-ratios",

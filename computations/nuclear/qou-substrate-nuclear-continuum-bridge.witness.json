@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:19:56.705699+00:00",
-  "commitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:01.260959+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_four_stage_t2_nuclear_continuum_defects_zero",
@@ -14,7 +14,7 @@
     },
     {
       "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
-      "computed": "1.314135203e-100",
+      "computed": "1.209265379e-100",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-84",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 148,
+  "durationMs": 10,
   "computation": "qou-substrate-nuclear-continuum-bridge",
   "scriptFile": "qou_substrate_nuclear_continuum_bridge_probe.py",
-  "scriptHash": "a0634ac24983",
-  "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "scriptHash": "523c81dd8fc0",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -131,11 +131,11 @@
     },
     "pillar2_imme_and_nolen_schiffer_fcc_85dps": {
       "c_Coul_FCC_MeV": {
-        "A_9": "0.3543825361665805939133936689821017847344885421297516839823186543052146236772065425092",
-        "A_13": "0.3135008318899743964098803893414249251706333988439236396773181690694540962472910813486",
-        "A_17": "0.2866840346581819033339100100245147276111205530402281665053883703933245096203160061540",
-        "A_21": "0.2671858063236532401866910573102235766022432505028092188435338631861859296858758957173",
-        "A_37": "0.2212173779150080220501074592161579236135973693223928843875205711133445746755645325889"
+        "A_9": "0.3543825361665788319950822036698532857006322402690309194141180781012427623948954534466",
+        "A_13": "0.3135008318899728377471360522123580277446021929107135043349262583186814733136013476497",
+        "A_17": "0.2866840346581804779988589860266648356324271449548503880410861443947357489052536832571",
+        "A_21": "0.2671858063236519117928886494386459237916766774944419175552527121391099169797135722503",
+        "A_37": "0.2212173779150069222020359967402352163244689854287687425216238341201547547807071902338"
       },
       "quartet_A9_third_diff_resid": "0e-105",
       "quartet_A9_mirror_diff_resid": "0e-106"
@@ -184,5 +184,8 @@
       "qou_B_Lambda_208Pb_1s_MeV": "26.8655",
       "qou_B_Lambda_208Pb_pull_sigma": "0.706871"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): boguta-bodmer-unified-rmf, hadron-octet-decuplet-spectrum-bridge, kaon-decays-vector-meson-ksrf, nucleon-two-body-pion-cloud-moments, quantum-metrology-and-alpha-recoil-bridge, superheavy-magic-and-charge-radii",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

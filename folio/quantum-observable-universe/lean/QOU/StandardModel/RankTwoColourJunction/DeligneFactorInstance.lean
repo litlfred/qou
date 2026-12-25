@@ -88,10 +88,10 @@ theorem rank_one_factor {K : Type*} [Field K] {c₁ c₂ c₃ c₄ : K} (h : c�
         rw [h1, zero_mul] at h
         exact (mul_eq_zero.mp h.symm).resolve_left h2
       refine ⟨1, c₄ / c₂, 0, c₂, by simp [h1], by ring, by simp [h3], ?_⟩
-      field_simp
+      exact (div_mul_cancel₀ c₄ h2).symm
   · refine ⟨1, c₃ / c₁, c₁, c₂, by ring, by ring, ?_, ?_⟩
-    · field_simp
-    · field_simp
+    · exact (div_mul_cancel₀ c₃ h1).symm
+    · rw [div_mul_eq_mul_div, eq_div_iff h1]
       linear_combination h
 
 end Generic

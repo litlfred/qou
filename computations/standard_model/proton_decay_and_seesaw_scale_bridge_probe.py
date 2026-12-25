@@ -442,7 +442,7 @@ def main() -> None:
     print(f"  Davidson-Ibarra clearance    : M_R/M_DI = {fmt_arb(di_headroom_1110, 6)}x, eps_max(M_R) = {fmt_arb(eps_MR_1110, 6)}, sum(m_nu)_NH = {fmt_arb(sum_mnu_nh_eV, 6)} eV")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

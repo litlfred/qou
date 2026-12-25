@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-21: Zero-Fit Purely Leptonic Pseudoscalar Meson Decays P^- -> l^- nubar_l
+Gap #9 Wave-21: Purely Leptonic Pseudoscalar Meson Decays P^- -> l^- nubar_l
 Across All 6 Flavors (pi^-, K^-, D^-, D_s^-, B^-, B_c^-): Exact Chiral Helicity
 Suppression, Unique Rate Maximum at m_l^2 = M_P^2 / 3, 1L+2LL QED Radiative Locks
 on R_{e/mu}(pi) & R_{e/mu}(K), Universal f_P |V_{Qq}|-Free LFU Ladders, and
 Global 6-Flavor Branching-Fraction Closure Across All 6 QOU CKM Arms.
+
+Measured inputs (tier-1 remedy #30, owner ruling 2026-12-25): the measured PDG M_B, M_D and M_Ds set Lambda-bar and the HQET-normalised F_D, F_Ds, F_B (row F23, External input); these F_P are not pure-QOU.
 
 Unites 6 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
@@ -689,11 +691,12 @@ def main() -> None:
         output_dir=REPO_ROOT / "computations" / "standard_model",
     )
     wb.set_description(
-        "115/85-dps certified flint.arb/acb proton-pinned zero-fit witness for Gap #9 Wave-21: "
+        "115/85-dps certified flint.arb/acb proton-pinned witness for Gap #9 Wave-21: "
         "purely leptonic pseudoscalar meson decays P^- -> l^- nubar across all 6 flavors "
-        "(pi, K, D, D_s, B, B_c) using pure-QOU decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, "
+        "(pi, K, D, D_s, B, B_c) using decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, "
         "Laguerre Cornell F_Bc), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, "
         "first-principles MS93 QED locks, and flavor-monotonic LFU ladders."
+        " Measured inputs (tier-1 remedy #30): the measured PDG M_B, M_D and M_Ds set Lambda-bar and the HQET-normalised F_D, F_Ds, F_B (row F23, External input); these F_P are not pure-QOU."
     )
     wb.set_output_dps(OUT_DPS)
     wb.add_parameter("q0_proton_80dps", q0_proton_str)
@@ -702,6 +705,7 @@ def main() -> None:
     wb.add_parameter("output_dps", OUT_DPS)
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
+    wb.add_parameter("measured_inputs", "the measured PDG M_B, M_D and M_Ds set Lambda-bar and the HQET-normalised F_D, F_Ds, F_B (row F23, External input); these F_P are not pure-QOU.")
 
     # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
     # a literal "0" == "0" assertion checked nothing (qou-tz14).
@@ -841,7 +845,7 @@ def main() -> None:
     wb.add_data(
         "protocol",
         {
-            "wave": "Gap #9 Wave-21 (Strangler F23 Part 4 Pure-QOU 6-Flavor F_P Upgrade)",
+            "wave": "Gap #9 Wave-21 (Strangler F23 Part 4 6-Flavor F_P Upgrade; F_D, F_Ds, F_B HQET-normalised with PDG meson masses, F23 External input)",
             "fitted_parameters": 0,
             "selected": "none",
             "working_dps": WORK_DPS,
