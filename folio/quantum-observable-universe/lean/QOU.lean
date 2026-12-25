@@ -5039,6 +5039,7 @@ import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge
+import QOU.StandardModel.BECFermiGasPauliLandauAndLorenzBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
@@ -5057,6 +5058,7 @@ import QOU.StandardModel.WeinbergPeriodFamilyReduction
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
+import QOU.StandardModel.WeinbergSumRulesAndDGMLYPionSplittingBridge
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
@@ -12663,4 +12665,11 @@ import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
 
 import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
+import QOU.StandardModel.BBNFreezeoutDeuteriumBottleneckAndHelium4Bridge
 import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
+import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
+
+import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
+import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
+
+import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
