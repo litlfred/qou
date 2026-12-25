@@ -30,3 +30,14 @@ Lean now proves the following, with no measured values and no fitting:
 * C. Itzykson, M. Peskin and J.-B. Zuber, "Roughening of Wilson's surface", Phys. Lett. B 95 (1980) 259.
 
 None of these states the minimal-surface uniqueness over an arbitrary coefficient ring, and none proves that the order is exactly 8·Rt·Rx with a classification of the leading colourings. Those two results are formalised here for the first time, as far as this survey finds.
+
+## Premises the string-tension result still rests on
+
+Added after PR #19365 merged. `character_expansion_order` is proved, and these are its inputs:
+
+1. **The plaquette weight is the twist** s^{k(λ)} with k = `twistExp3`. This is a modelling choice and the subject of gap 2. It is not yet tied to the paper's block energies E(λ, q).
+2. **The Wilson loop is a sum over coloured spanning surfaces.** For central idempotents the sewing rule is derived (#15670). The general surface sum, with a channel per plaquette, is taken as the form of the strong-coupling expansion (Drouffe–Zuber §3) and not derived from the paper's trace.
+3. **The family of surfaces is finite.** The order is exact for every finite truncation. The statement for the full formal power series (an infinite sum in ℤ⟦s⟧) is not written yet.
+4. **The leading colourings do not cancel (`hlead`).** `lead_ne_zero_of_uniform` discharges it whenever the N leading terms share one weight w₀ with N•w₀ ≠ 0. That covers ℤ, and any ring with no zero divisors of characteristic 0. `two_pow_smul_eq_zero_char_two` shows that it really fails in characteristic 2. With 2^A equal-weight colourings over ZMod 2, the leading term vanishes. Over ZMod 3, 2^A is a unit, so only w₀ matters.
+5. **Triality uses the colour W hypothesis** Λ³W ≅ 𝟙. This is a named hypothesis, per Carl's ruling of Dec 4.
+6. **Units.** The tension is measured in orders of s = q⁻¹. A physical scale would need a measured value, and none enters a proof.
