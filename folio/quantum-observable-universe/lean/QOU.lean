@@ -12748,3 +12748,4 @@ import QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge
 import QOU.StandardModel.F3BringDoubletMeanSelection
 import QOU.StandardModel.F7N70BringTrilogarithmUnification
 import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
+import QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini
