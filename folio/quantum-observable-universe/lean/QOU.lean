@@ -1283,6 +1283,7 @@ import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
 import MathlibExt.ZBarParity
 import QCalculus.BindingQGaussianHabiro
+import QCalculus.ContiguityDescent
 import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
@@ -2726,7 +2727,9 @@ import QOU.Core.RileyKnotGroups
 import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
+import QOU.Core.SignTwistCosets
 import QOU.Core.RingInverse
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RothArithmetic
@@ -5006,8 +5009,11 @@ import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
+import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
+import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
+import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
@@ -5030,6 +5036,7 @@ import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
 import QOU.StandardModel.N18MixedCableRecouplingDefect
+import QOU.StandardModel.PionAnomalyDecaysAndScatteringBridge
 import QOU.StandardModel.SpinLiftKinematics
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.Clausen.AbsDeviationLe
@@ -12543,3 +12550,7 @@ import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
 import QOU.Nuclear.N44AndN69AlgebraicClosures
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.StandardModel.NTableWave5HardRootsWaveA
+import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
+import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
+import QOU.StandardModel.NTableWave6WaveBHardRoots
+import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
