@@ -54,3 +54,12 @@ with the two archimedean steps stated as named hypotheses: the cone as first jet
 - the Fermi golden rule / Kubo linear-response formula for the absorption rate, and the minimal coupling e v sigma_x A_x;
 - the flavour count 4 = 2 spins x 2 valleys (K, K'); the valleys are the two zeros on main, but spin is an input;
 - the thin-film transmission T = (1 + sigma/(2 eps0 c))^{-2} and the SI definition of alpha.
+
+## Corpus correction (found after the route was fixed)
+
+The Lean grep in the literature section was too narrow. Main already has, since 2026-12-21:
+`MathlibExt/Electrical/DiracConeGoldenRule.lean` (`per_cone`: the golden-rule algebra to 16 hbar sigma_1 = e^2, premises
+explicit), `DiracConeCount.four_cones`, `DiracConeAbsorbance` (class `DiracConeKubo`, `absorbance_eq_pi_alpha`) and
+`QOU/Transcendental/Electrical/DiracConeKuboIntegral.lean` (the angular integral). Steps 4-6 of this route are therefore
+already on main. The new Lean on this branch keeps only what is not: the exact Dirac-point linearity (step 1), the cleared
+matrix element (step 2), and the exact N-point angle average 1/2 (step 3), which is algebraic, not archimedean.
