@@ -2,7 +2,7 @@
 # qou-tduc
 $schema: bean/1.0.0
 title: 'Prove or refute the Graver/Gröbner-fan enumeration of A_0 and that G_phys is the reduced Gröbner basis on C_phys (conj:nuclear-chamber-graver-enumeration)'
-status: todo
+status: in-progress
 type: task
 parent: b9cj
 priority: normal
