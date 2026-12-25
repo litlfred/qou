@@ -1400,12 +1400,10 @@
    "field-class": 5
   },
   "QOU/Nuclear/DilogTheory.lean": {
-   "field-class": 4,
-   "field-tactic": 5
+   "field-class": 4
   },
   "QOU/Nuclear/E0WeightCandidates.lean": {
-   "field-class": 2,
-   "field-tactic": 11
+   "field-class": 2
   },
   "QOU/Nuclear/ECatLPDualRadical.lean": {
    "field-class": 1
@@ -1419,8 +1417,7 @@
    "field-tactic": 4
   },
   "QOU/Nuclear/FlavourWeightSplit.lean": {
-   "field-class": 1,
-   "field-tactic": 10
+   "field-class": 1
   },
   "QOU/Nuclear/FlavourWeightSplitPivotalSkewHowe.lean": {
    "field-class": 2,
@@ -1466,8 +1463,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/LadderPhaseFromWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/Nuclear/LadderPhaseMirrorCovariance.lean": {
    "field-class": 1,
@@ -1480,8 +1476,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/MBetaV21Spectrum.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/Nuclear/MeridianHolonomyAnchorCarrier.lean": {
    "field-class": 1,
