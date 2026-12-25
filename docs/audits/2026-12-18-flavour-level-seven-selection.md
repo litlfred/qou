@@ -176,3 +176,16 @@ categorical analogue does separate them:
 So "flavour = the rank-3 Deligne factor of SU(2)_k" picks k = 5, and "colour = the rank-3 local
 modules" picks k = 4. This is a reading, not a derivation from the QOU axioms: the axioms still
 postulate W.
+
+### Relation to `FlavourColourDiscriminator` and a naming tension
+
+`FlavourColourDiscriminator.no_object_gate_separates` shows no object-level gate (dimension,
+FS type, triality) separates the colour and flavour triples. The monodromy split above is not
+such a gate: it reads the category the triple lives in (degenerate even part that must condense,
+vs a Deligne factor), not the triple's own data. It is a second candidate beside that file's
+Young-channel gate.
+
+Naming: `FlavourLevelFourConformal` and #16010 call the k = 4 condensate the *flavour* W. The
+2026-12-05 naming note in `FlavouredQuantumObservableUniverse` reads that W as the colour
+fundamental. Under that note the split reads colour = k = 4, flavour = k = 5; under the file
+names it would read the other way. Which object is called flavour is the owner's call.
