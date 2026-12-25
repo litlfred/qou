@@ -12723,3 +12723,4 @@ import QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge
 import QOU.StandardModel.QOUProtonGluonMomentumAndStrangeSigmaBridge
 import QOU.StandardModel.QOUHeavyLightDecayConstantsAndBagFactors
 import QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge
+import QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge
