@@ -469,13 +469,11 @@ theorem end_conj_shift_eigenvector_pair {k : Type} [Field k] {V : Type*}
     rw [h, hA, map_smul]
   constructor
   · have hsc : cb * (cb - ca)⁻¹ = (cb - ca)⁻¹ * ca + 1 := by
-      field_simp
-      ring
+      linear_combination mul_inv_cancel₀ hne
     rw [map_sub, map_smul, hA, hASv, smul_sub, smul_smul, smul_smul, hsc, add_smul, one_smul]
     abel
   · have hsc : ca * (cb - ca)⁻¹ = (cb - ca)⁻¹ * cb - 1 := by
-      field_simp
-      ring
+      linear_combination -(mul_inv_cancel₀ hne)
     rw [map_sub, map_smul, hB, hBSv, smul_sub, smul_smul, smul_smul, hsc, sub_smul, one_smul]
     abel
 

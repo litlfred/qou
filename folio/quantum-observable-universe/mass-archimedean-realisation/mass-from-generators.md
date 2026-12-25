@@ -6,4 +6,4 @@ A single Hopf linking on the :refterm[exceptional divisor]{#exceptional-divisor}
 
 Baryonic mass requires three generators threaded through color tubes. The color-tube fiber geometry imposes a cubic constraint. The Skein polynomial of the three-component link determines the hadronic mass. 
 
-The entire particle mass spectrum organizes into a generative chart. Row depth corresponds to the number of Hopf linkings. Column structure separates colorless leptons from colored hadrons. The system derives the full chart using exactly three inputs: the :refterm[aether parameter]{#aether-parameter} $q_0$, the seven basic generators, and the two geometric :refterm[linking operations]{#linking-operations}.
+The entire particle mass spectrum organizes into a generative chart. Row depth corresponds to the number of Hopf linkings. Column structure separates colorless leptons from colored hadrons. The system derives the full chart using exactly three inputs: the :refterm[aether deformation parameter]{#aether-parameter} $q_0$, the seven basic generators, and the two geometric :refterm[linking operations]{#linking-operations}.

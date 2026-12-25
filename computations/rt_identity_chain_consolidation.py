@@ -61,10 +61,12 @@ except Exception:
 try:
     from q_parameter import q_at
     if HAVE_MP:
-        with mp.workdps(max(70, mp.mp.dps)):
-            Q0 = str(q_at())
+        _dps = max(70, mp.mp.dps)
+        with mp.workdps(_dps):
+            Q0 = mp.nstr(q_at(_dps), _dps)
     else:
-        Q0 = str(q_at())
+        import mpmath as _mp
+        Q0 = _mp.nstr(q_at(70), 70)
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A

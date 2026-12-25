@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "heueyama2022",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 573,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-2111.04245v3/arxiv-2111.04245v3.pdf"
+        },
+        "id": "heueyama2022",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-2111.04245v3. Source: https://arxiv.org/abs/2111.04245. Owner upload 2026-12-18; copy held in litlfred/qou-private library/arxiv-2111.04245v3/.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Twisted Segre product A o_psi B of graded algebras by a twisting map. If A and B are noetherian Koszul AS-regular and the product is noetherian, it is a noncommutative graded isolated singularity; for k[u,v] and k[x,y] with a diagonal twist it is a noncommutative quadric surface. This is the source behind PR 15650, which proved the coloured strand ring (a twisted Segre product) noetherian.",
+          "keyResults": [
+            {
+              "locator": "Thm. 1.2 (Thm. 4.16)",
+              "statement": "Noetherian Koszul AS-regular A, B and a twisting map psi with A o_psi B noetherian give a noncommutative graded isolated singularity."
+            },
+            {
+              "locator": "Thm. 1.4 (Thm. 6.4(ii))",
+              "statement": "For A = k[u,v], B = k[x,y] and a diagonal twisting map, A o_psi B is a noncommutative quadric surface, hence noetherian."
+            },
+            {
+              "locator": "Thm. 1.5 (Cor. 6.12)",
+              "statement": "The stable category of graded maximal Cohen-Macaulay modules over that quadric is computed explicitly."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Source for PR 15650 (coloured strand ring, a twisted Segre product, is noetherian); add this key where that result is stated."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-25T14:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:05:58.655064+00:00",
+  "commitSha": "d185f6fa6df495e972240194515a26499850894c",
+  "assertions": [
+    {
+      "name": "sympy_exact_4_stage_t2_mbb_davidson_ibarra_sphaleron_and_mstar_locks",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge (exact SymPy ring & rational identity checks)"
+    },
+    {
+      "name": "majorana_mbb_strictly_nonzero_anticancellation_floor_both_f10_branches",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.majorana_mbb_sq_extrema_and_nonzero_floor"
+    },
+    {
+      "name": "strict_NO_vs_IO_mbb_band_separation_and_f10_opposite_octant_sign",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.no_vs_io_strict_mbb_band_separation_and_f3_cleared_lock"
+    },
+    {
+      "name": "pmns_row_unitarity_and_f3_cleared_mbb_envelope_locks_below_1e_80",
+      "computed": "1.663166924e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.f10_binary_pair_mbb_envelope_shift_and_octant_sign"
+    },
+    {
+      "name": "cleared_davidson_ibarra_and_sm_sphaleron_371063_etaB_lock_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.sm_sphaleron_entropy_dilution_and_eta_b_cleared_ceiling"
+    },
+    {
+      "name": "k_med_15_leptogenesis_monotone_and_strong_washout_hierarchy_1_lt_K2_lt_K3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.washout_equilibrium_mass_cleared_identity_and_strong_washout_hierarchy"
+    },
+    {
+      "name": "cleared_equilibrium_mass_6832_and_K2_eq_rInv_K3_locks_below_1e_100",
+      "computed": "5.949951382e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F6F10LeptogenesisAndMajoranaMbbBridge.washout_equilibrium_mass_cleared_identity_and_strong_washout_hierarchy"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "7.30611068234e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across |m_bb|, Davidson-Ibarra, d_SM, and K_i"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "9.749385363e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous interval radius across all certified observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 122,
+  "computation": "f6-f10-leptogenesis-and-mbb-bridge",
+  "scriptFile": "f6_f10_leptogenesis_and_mbb_bridge_probe.py",
+  "scriptHash": "705d7b10ac75",
+  "scriptCommitSha": "d185f6fa6df495e972240194515a26499850894c",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F6F10LeptogenesisAndMajoranaMbbBridge",
+    "honest_root_status": {
+      "F6": "K_MED_15_CLEARS_THERMAL_LEPTOGENESIS_AND_SEPARATES_DIRAC_VS_MAJORANA_UV_R_MATRIX_OPEN",
+      "F10": "BOTH_OCTANT_BRANCHES_LOCK_NONZERO_MBB_NO_FLOOR_DUNE_HYPERK_BINARY_BIT_OPEN",
+      "headline_summary": "Across BOTH surviving F10 branches (Branch A upper octant vs Branch B lower octant), QOU's hierarchical NO spectrum (m_1 = 0, r_inv = 16 h^2/[2]_q^2 = 0.172935) obeys A_2 = |U_e2|^2 m_2 > 2.2x |U_e3|^2 m_3 = A_3, proving an unconditional non-zero Majorana floor |m_bb^{NO}| in [1.414, 3.696] meV (Branch A) / [1.388, 3.674] meV (Branch B) disjoint from Dirac |m_bb| = 0 and separated by a 5.2x desert from IO ([19.32, 48.87] meV, testable across LEGEND-1000 & nEXO). At the unique N70 k_med = 15 seesaw (#19204), exact Davidson-Ibarra + SM (N_g=3, N_H=1) sphaleron-dilution d_SM = 3612/371063 = 0.0097342 yields |eps_1^{max}| = 1.604e-6 (pure ladder Lambda_13) to 3.549e-6 (2-loop M_R/Lambda_15), giving eta_B^{max} = 1.561e-8 to 3.455e-8 (25.6x to 56.6x above Planck 2018 6.104e-10). The required efficiency-phase product kappa*sin(phi_eff) = 0.0177-0.0391 lands dead-center inside QOU's natural strong-washout window [0.00724, 0.0597] (1 < K_2 = 8.16 < K_3 = 47.21) with O(1) CP phase (sin phi_eff = 0.30-0.65 at K_2), while honestly isolating the unfixed Casas-Ibarra R matrix, Majorana phases, and DUNE/Hyper-K octant bit."
+    },
+    "sympy_exact_checks": {
+      "mbb_sq_extrema_and_anticancellation_identities": true,
+      "f3_cleared_envelopes_and_pmns_row_unitarity": true,
+      "davidson_ibarra_and_sm_sphaleron_dilution_3612_over_371063": true,
+      "equilibrium_mass_cleared_integer_6832_at_4gstar_427": true
+    },
+    "f10_binary_pair_majorana_mbb_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r_inv_F3_linear_m2_over_m3": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+      "m3_QOU_NO_meV": "50.5323681943815695821653800000",
+      "m2_QOU_NO_meV": "8.73882763207893834946870979344",
+      "dirac_limit_mbb_meV": "0",
+      "branches": {
+        "branch_A_upper_octant_ke0_eps_plus1": {
+          "octant": "upper",
+          "sin2_theta12": "0.299115111596984542948630233644",
+          "sin2_theta13": "0.0225749472955716525798062833845",
+          "sin2_theta23": "0.557382409689503097349771754534",
+          "delta_CP_deg": "258.28473456494001381",
+          "octant_cp_discriminator_2s23_m1_sinD": "-0.1123741243704963802430024",
+          "Ue1_sq": "0.685062448987054763734761934956",
+          "Ue2_sq": "0.292362603717373583685431781660",
+          "Ue3_sq": "0.0225749472955716525798062833845",
+          "NO_mbb_min_destructive_meV": "1.414140851243343605882141766438573383246024335663305934576565984131860010021368208620",
+          "NO_mbb_max_constructive_meV": "3.695671948660514020039737430223444374637739827178369146163350674728193745363940640085",
+          "NO_A2_over_A3_anticancellation_ratio": "2.2396419692409501522",
+          "IO_mbb_min_destructive_meV": "19.32247313202274288942009144669629862223367534587175705030129260962263138981134420874",
+          "IO_mbb_max_constructive_meV": "48.87002260665152633338555359983251392281370394815985900692140509788767361118889062748",
+          "IO_min_over_NO_max_desert_ratio": "5.2284059300842758325"
+        },
+        "branch_B_lower_octant_ke1_eps_minus1": {
+          "octant": "lower",
+          "sin2_theta12": "0.296301322064232458559726119169",
+          "sin2_theta13": "0.0226223095627264664628490863159",
+          "sin2_theta23": "0.453930630561812688322836692877",
+          "delta_CP_deg": "259.06353230307351783",
+          "octant_cp_discriminator_2s23_m1_sinD": "0.09046532966580308581106011",
+          "Ue1_sq": "0.687779388604623255476268766338",
+          "Ue2_sq": "0.289598301832650278060882147346",
+          "Ue3_sq": "0.0226223095627264664628490863159",
+          "NO_mbb_min_destructive_meV": "1.387590766027327974649782664886665295110748816457246987597053653617201959652878642704",
+          "NO_mbb_max_constructive_meV": "3.673908518489273828683279205117056991507734521199131950068165591435392985081872083772",
+          "NO_A2_over_A3_anticancellation_ratio": "2.2138214511374428424",
+          "IO_mbb_min_destructive_meV": "19.59738467309058331544029618774647353977726207662860983476020609393925993245372129186",
+          "IO_mbb_max_constructive_meV": "48.86556070644084476511042615943140350620647613384774356371225999233242750235575179549",
+          "IO_min_over_NO_max_desert_ratio": "5.3342059483694242460"
+        }
+      }
+    },
+    "f6_k_med_15_thermal_leptogenesis_85dps": {
+      "v_EW_QOU_GeV": "246.219643598656821606506880688",
+      "v0_doublet_GeV": "174.103579649945146022055964830",
+      "harvey_turner_sphaleron_Ng3_NH1": "28/79",
+      "g_star_SM": "427/4",
+      "entropy_dilution_f_dil": "4697/172",
+      "d_SM_exact_rational": "3612/371063",
+      "d_SM_85dps": "0.009734196079910958516478333867833764077798109754947273104567148974702409024882567111245",
+      "equilibrium_mass_mStar_meV": "1.070314018859658792381373",
+      "washout_K2_solar": "8.1647324785949447285",
+      "washout_K3_atmospheric": "47.212656569910302950",
+      "kappa_SP_at_K2": "0.059747924959842250324",
+      "kappa_SP_at_K3": "0.0072355196903496210301",
+      "both_k_med_15_arms_inside_natural_strong_washout_window": true,
+      "arms": [
+        {
+          "arm": "k_med_15_pure_ladder_M1_eq_Lam13",
+          "M1_GeV": "16118166198.43068108482713",
+          "eps1_max_davidson_ibarra": "1.603693170884620501587910336322229790938639034854903846405148142045932860503867236223e-6",
+          "etaB_max_at_kappa1": "1.561066377740504779979553912622895304805481601209474588739754459234660823671443516933e-8",
+          "etaB_at_strong_washout_K2_max_phase": "9.327047679457243623085431e-10",
+          "etaB_at_strong_washout_K3_max_phase": "1.129512651408418168106675e-10",
+          "post_hoc_vs_planck2018": {
+            "role": "post_hoc_comparison_only",
+            "etaB_max_over_planck2018": "25.5744819420",
+            "required_kappa_times_sin_phi_eff": "0.0391014763180",
+            "required_sin_phi_eff_at_K2_solar_washout": "0.654440741570",
+            "inside_natural_K3_to_K2_strong_washout_window": true
+          }
+        },
+        {
+          "arm": "k_med_15_2loop_MR1110_over_Lam15",
+          "M1_GeV": "35669137388.17721534053524",
+          "eps1_max_davidson_ibarra": "3.548936729932372997730202528282884042568091719526365829836294065231772082081116217528e-6",
+          "etaB_max_at_kappa1": "3.454604600435972130824547726978377569780858584911250482362481347808097482227274553839e-8",
+          "etaB_at_strong_washout_K2_max_phase": "2.064054564327742833994408e-9",
+          "etaB_at_strong_washout_K3_max_phase": "2.499585960882686135574419e-10",
+          "post_hoc_vs_planck2018": {
+            "role": "post_hoc_comparison_only",
+            "etaB_max_over_planck2018": "56.5957503348",
+            "required_kappa_times_sin_phi_eff": "0.0176691711672",
+            "required_sin_phi_eff_at_K2_solar_washout": "0.295728616166",
+            "inside_natural_K3_to_K2_strong_washout_window": true
+          }
+        }
+      ]
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "max_row_unitarity_err": "0",
+      "max_f3_cleared_envelope_err": "0",
+      "max_davidson_ibarra_371063_err": "0",
+      "mStar_cleared_6832_err": "5.949951382e-116",
+      "K2_eq_rInv_K3_err": "2.486736037e-116",
+      "max_flint_vs_mpmath_rel_diff": "7.30611068234e-114",
+      "max_arb_rel_radius": "9.749385363e-115"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Authoritative external experimental values isolated strictly for post-hoc comparison. Zero values below enter any QOU derivation, assertion, or parameter fit.",
+      "datasets": {
+        "planck2018_baryon_asymmetry": {
+          "citation": "Planck Collaboration (2020), A&A 641, A6 (Planck 2018 VI: TT,TE,EE+lowE+lensing)",
+          "eta_B_baryon_to_photon": "6.104e-10",
+          "eta_B_unc": "0.058e-10",
+          "omega_b_h2": "0.02237",
+          "omega_b_h2_unc": "0.00015"
+        },
+        "kamland_zen_800_2024": {
+          "citation": "KamLAND-Zen Collaboration (2024), arXiv:2406.11438 (136Xe 0nu2beta search)",
+          "m_bb_upper_90CL_min_NME_meV": "28",
+          "m_bb_upper_90CL_max_NME_meV": "122"
+        },
+        "legend_and_nexo_projections": {
+          "citation": "LEGEND Collaboration (2021), arXiv:2107.11462; nEXO Collaboration (2022), J. Phys. G 49, 015104",
+          "legend1000_m_bb_reach_meV": [
+            "9",
+            "21"
+          ],
+          "nexo_m_bb_reach_meV": [
+            "4.7",
+            "20.3"
+          ]
+        },
+        "nufit60_ic24": {
+          "citation": "Esteban et al. (2024), JHEP 12 (2024) 216 (NuFIT 6.0 IC24 NO, with SK atmospheric)",
+          "dm21_sq_eV2": "7.49e-5",
+          "dm31_sq_NO_eV2": "2.513e-3",
+          "sin2_theta12": "0.308",
+          "sin2_theta13": "0.02215",
+          "sin2_theta23": "0.470",
+          "delta_CP_deg": "212"
+        },
+        "codata2022_pdg2024_reference": {
+          "citation": "CODATA 2022 (Rev. Mod. Phys. 97, 025002, 2025) & PDG 2024 (Phys. Rev. D 110, 030001)",
+          "planck_mass_GeV": "1.220890e19",
+          "v_EW_GeV": "246.21965"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

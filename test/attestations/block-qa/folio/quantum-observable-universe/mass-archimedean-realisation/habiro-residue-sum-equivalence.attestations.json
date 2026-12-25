@@ -106,6 +106,38 @@
         "reviewed_at": "2026-12-18T14:36:57.715697Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "lean-direct exit 0 on QOU/MassTheory/MarkovTracePoleStructure.lean; habiro_residue_sum_equivalence axioms [propext, Classical.choice, Quot.sound]. Over CommRing K with u*ui=1, (u^4+1)w=1, (u^4+1)z=u^6 (=z=q^3/(q^2+1), q=u^2), x in adjoin of generators of H_{m+1} (m=n-1): gives N∈Z[u] with u^e(u^4+1)^m tr = N(u), Habiro expansion N=Σ a_k (u;u)_k with natDegree a_k<=k, partial fractions deg A<e, deg B<4m, and both evaluations = tr — matches md items 1,2 and the displayed agreement (K=R at u0=sqrt q0>0 gives the units). Habiro-ring embedding clause is toHabiro/toHabiro_injective in the same file. Numerical table is labelled a non-premise cross-check. prf block explains the cleared numerator, sequential division by 1-u^(m+1), and evaluation."
+      },
+      {
+        "field_hash": {
+          "md": "7c78a40d43b0",
+          "ts": "3ecab9ff74b9",
+          "lean": "62485b5dd334",
+          "lean_statement": "2901b43d9933"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:26.188Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "103d78f61f98",
+          "ts": "3ecab9ff74b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-statement-integrity": [

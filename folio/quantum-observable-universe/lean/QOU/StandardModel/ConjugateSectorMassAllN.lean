@@ -1,7 +1,8 @@
-import HeckeTemperleyLieb.TLCableBraiding
+import HeckeTemperleyLieb.TLHeckeHalfTwist
 import HeckeTemperleyLieb.TemperleyLiebSpinChainTwo
 import HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # Conjugate weight sectors on every number of strands: `S_w = q^{2w} S_{−w}`
@@ -11,8 +12,8 @@ identity on three strands; this file proves it for every strand count, and for e
 element of the Temperley–Lieb algebra, not only braid words.
 
 Everything is over a commutative ring `K`. The spin parameter is a pair `q, q'` with
-`q q' = 1`, so no inverse and no field are used; at the half twist `q = A²` and
-`q' = A'²` for a unit `A` with inverse `A'`.
+`q q' = 1`, so no inverse and no field are used. The half twist is built from the Hecke
+crossings `q − e_i` (`TLHeckeHalfTwist`), so no square root of `q` is needed either.
 
 ## Statement
 
@@ -24,17 +25,19 @@ rank-one operator `[[q, −1], [−1, q']]` on `|01⟩, |10⟩`, so a crossing `
 `S_k(F) = Σ_{cnt τ = k} wt(τ) F_{ττ}`, with `wt(τ) = ∏ g(τ_t)`, `g(0) = q`, `g(1) = q'`
 (the pivotal weight).
 
-* `secTr_flip`: for every `x` and `k ≤ n + 1`, with `q = A²`,
+* `secTr_flip`: for every `x` and `k ≤ n + 1`, with `q` a unit,
   `S_k(ρ x) = q'^{2(n+1)} q^{4(n+1−k)} S_{n+1−k}(ρ x)`. In the weight `w = #0 − #1` this is
   `S_w = q^{2w} S_{−w}`.
-* `secTr_product_nonneg`, `det_sector_nonneg`: over an ordered commutative ring the factor is
-  a square, so `S_k · S_{n+1−k} ≥ 0`, and the conjugate-sector mass products of any family of
-  generation words have `∏ S_k · ∏ S_{n+1−k} ≥ 0`.
+* `secTr_product_sq`, `det_sector_sq`: over any commutative ring the factor is a square, so
+  `S_k · S_{n+1−k}` is a square, and so is `∏ S_k · ∏ S_{n+1−k}` for any family of generation
+  words. No order is used.
+* `secTr_product_nonneg`, `det_sector_nonneg`: the order corollary. Over an ordered commutative
+  ring both products are `≥ 0`, because squares are.
 
 ## Proof
 
 * `Jop_Er_Jop`: `J` (flip every site, reverse the order) sends `e_i` to `e_{rev i}`.
-* `D_e_Di`: the half twist `Δ` of `TLCableBraiding` (`D_mul_E`) also sends `e_i` to
+* `D_e_Di`: the half twist `Δ` of `TLHeckeHalfTwist` (`D_mul_E`) also sends `e_i` to
   `e_{rev i}`, so `Jop_rep`: `J ρ(x) J = ρ(Δ) ρ(x) ρ(Δ)⁻¹` for every `x`.
 * `Pop_comm_rep`: each sector weight `P_k W` commutes with `ρ(x)`, because every `e_i` keeps
   the number of `1` sites and the weight.
@@ -209,7 +212,7 @@ def jflip (τ : Spin n) : Spin n := fun t => 1 - τ (Fin.rev t)
 theorem one_sub_one_sub (x : Fin 2) : 1 - (1 - x) = x := by fin_cases x <;> rfl
 
 @[simp] theorem jflip_jflip (τ : Spin n) : jflip (jflip τ) = τ := by
-  funext t; simp [jflip]
+  funext t; simp [jflip, one_sub_one_sub]
 
 /-- `jflip` as a permutation of configurations. -/
 def jEquiv : Equiv.Perm (Spin n) := ⟨jflip, jflip, jflip_jflip, jflip_jflip⟩
@@ -233,7 +236,7 @@ theorem jflip_put (τ : Spin n) (i : Fin n) (a b : Fin 2) :
         have := congrArg Fin.rev h; rwa [Fin.rev_rev, Fin.rev_succ] at this)
       have e2 : Fin.rev t ≠ i.castSucc := fun h => h1 (by
         have := congrArg Fin.rev h; rwa [Fin.rev_rev, Fin.rev_castSucc] at this)
-      simp [e1, e2, h1, h2]
+      simp [e1, e2, h1, h2, one_sub_one_sub]
 
 /-- The operator `(Jv)(τ) = v(jflip τ)`. -/
 def Jop : Module.End K (Spin n → K) where
@@ -417,47 +420,46 @@ theorem secTr_Jop_eq {q qi : K} (hq : q * qi = 1) {k : ℕ} (hk : k ≤ n + 1)
 /-! ## The half twist undoes the flip -/
 
 section HalfTwist
-open QOU.HeckeTemperleyLieb.TLCableBraiding
+open QOU.HeckeTemperleyLieb.TLHeckeHalfTwist
 
-variable {δ A : K} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
-include hA hδ
+variable {δ q : K} (hq : IsUnit q) (hδ : δ = q + Ring.inverse q)
+include hq hδ
 
 set_option linter.unusedSectionVars false in
-theorem hq_of : A ^ 2 * Ring.inverse A ^ 2 = 1 := by
-  rw [← mul_pow, Ring.mul_inverse_cancel A hA, one_pow]
+theorem hq_of : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
 
-/-- The spin-chain representation at `q = A²`, `q' = A'²`. -/
+/-- The spin-chain representation at `q`, `q' = q⁻¹`. -/
 noncomputable abbrev rep : TLFin K δ n →ₐ[K] Module.End K (Spin n → K) :=
-  spinRep (hq_of hA hδ) hδ n
+  spinRep (hq_of hq hδ) hδ n
 
-theorem rep_Di_D : rep hA hδ (Di δ A n 0 n) * rep hA hδ (D δ A n 0 n) = 1 := by
-  rw [← map_mul, Di_mul_D hA hδ, map_one]
+theorem rep_Di_D : rep hq hδ (Di δ q n 0 n) * rep hq hδ (D δ q n 0 n) = 1 := by
+  rw [← map_mul, Di_mul_D hq hδ, map_one]
 
-theorem rep_D_Di : rep hA hδ (D δ A n 0 n) * rep hA hδ (Di δ A n 0 n) = 1 := by
-  rw [← map_mul, D_mul_Di hA hδ, map_one]
+theorem rep_D_Di : rep hq hδ (D δ q n 0 n) * rep hq hδ (Di δ q n 0 n) = 1 := by
+  rw [← map_mul, D_mul_Di hq hδ, map_one]
 
 /-- On a generator: `Δ e_i Δ⁻¹ = e_{rev i}`. -/
 theorem D_e_Di (i : Fin n) :
-    D δ A n 0 n * e K δ adjFin i * Di δ A n 0 n = e K δ adjFin (Fin.rev i) := by
-  have h := D_mul_E (N := n) hA hδ n 0 (i := i.val) i.isLt (by omega)
+    D δ q n 0 n * e K δ adjFin i * Di δ q n 0 n = e K δ adjFin (Fin.rev i) := by
+  have h := D_mul_E (N := n) hq hδ n 0 (i := i.val) i.isLt (by omega)
   rw [zero_add, E_of_lt i.isLt] at h
   have hr : (0 + n - 1 - i.val) < n := by omega
   rw [E_of_lt hr] at h
   have hrev : (⟨0 + n - 1 - i.val, hr⟩ : Fin n) = Fin.rev i := by
     ext; simp [Fin.val_rev]; omega
   rw [hrev] at h
-  rw [h, mul_assoc, D_mul_Di hA hδ, mul_one]
+  rw [h, mul_assoc, D_mul_Di hq hδ, mul_one]
 
 /-- **`J ρ(x) J = ρ(Δ) ρ(x) ρ(Δ)⁻¹`** for every Temperley–Lieb element `x`. -/
 theorem Jop_rep (x : TLFin K δ n) :
-    Jop * rep hA hδ x * Jop =
-      rep hA hδ (D δ A n 0 n) * rep hA hδ x * rep hA hδ (Di δ A n 0 n) := by
+    Jop * rep hq hδ x * Jop =
+      rep hq hδ (D δ q n 0 n) * rep hq hδ x * rep hq hδ (Di δ q n 0 n) := by
   have hx : x ∈ Algebra.adjoin K (Set.range (e K δ adjFin)) := mem_adjoin_e x
   induction hx using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
-    rw [spinRep_e, Jop_Er_Jop, ← spinRep_e (hq_of hA hδ) hδ (Fin.rev i),
-      ← D_e_Di hA hδ i, map_mul, map_mul]
+    rw [spinRep_e, Jop_Er_Jop, ← spinRep_e (hq_of hq hδ) hδ (Fin.rev i),
+      ← D_e_Di hq hδ i, map_mul, map_mul]
     simp only [rep, spinRep_e]
   | algebraMap r =>
     rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc,
@@ -465,52 +467,69 @@ theorem Jop_rep (x : TLFin K δ n) :
   | add y z _ _ hy hz =>
     rw [map_add, mul_add, add_mul, hy, hz, mul_add, add_mul]
   | mul y z _ _ hy hz =>
-    have e1 : Jop * rep hA hδ (y * z) * Jop =
-        (Jop * rep hA hδ y * Jop) * (Jop * rep hA hδ z * Jop) := by
+    have e1 : Jop * rep hq hδ (y * z) * Jop =
+        (Jop * rep hq hδ y * Jop) * (Jop * rep hq hδ z * Jop) := by
       rw [map_mul]; simp only [mul_assoc]; rw [← mul_assoc Jop Jop, Jop_mul_Jop, one_mul]
     rw [e1, hy, hz, map_mul]; simp only [mul_assoc]
-    rw [← mul_assoc (rep hA hδ (Di δ A n 0 n)) (rep hA hδ (D δ A n 0 n)), rep_Di_D, one_mul]
+    rw [← mul_assoc (rep hq hδ (Di δ q n 0 n)) (rep hq hδ (D δ q n 0 n)), rep_Di_D, one_mul]
 
 /-- **Conjugate sectors, every strand count.** For every element `x` of `TL_{n+1}(δ)` (in
-    particular every braid word, each crossing being `q − e_i`), with `q = A²`, `q' = A'²`:
+    particular every braid word, each crossing being `q − e_i`), with `q` a unit and `q' = q⁻¹`:
     `S_k(ρ x) = q'^{2(n+1)} q^{4(n+1−k)} S_{n+1−k}(ρ x)`, i.e. `S_w = q^{2w} S_{−w}` in the
     weight `w = #(0) − #(1)`. -/
 theorem secTr_flip (x : TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
-    secTr (A ^ 2) (Ring.inverse A ^ 2) k (rep hA hδ x) =
-      ((Ring.inverse A ^ 2) ^ 2) ^ (n + 1) * ((A ^ 2) ^ 4) ^ (n + 1 - k) *
-        secTr (A ^ 2) (Ring.inverse A ^ 2) (n + 1 - k) (rep hA hδ x) := by
-  have hJ : rep hA hδ x = Jop * (Jop * rep hA hδ x * Jop) * Jop := by
+    secTr q (Ring.inverse q) k (rep hq hδ x) =
+      ((Ring.inverse q) ^ 2) ^ (n + 1) * (q ^ 4) ^ (n + 1 - k) *
+        secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x) := by
+  have hJ : rep hq hδ x = Jop * (Jop * rep hq hδ x * Jop) * Jop := by
     simp only [← mul_assoc, Jop_mul_Jop, one_mul]; rw [mul_assoc, Jop_mul_Jop, mul_one]
   conv_lhs => rw [hJ]
-  rw [secTr_Jop_eq (hq_of hA hδ) hk, Jop_rep hA hδ,
-    secTr_conj _ _ _ _ _ _ (Pop_comm_rep (hq_of hA hδ) hδ _ _) (rep_Di_D hA hδ)]
+  rw [secTr_Jop_eq (hq_of hq hδ) hk, Jop_rep hq hδ,
+    secTr_conj _ _ _ _ _ _ (Pop_comm_rep (hq_of hq hδ) hδ _ _) (rep_Di_D hq hδ)]
+
+/-- **The conjugate-sector product is a square, over any commutative ring.**
+`S_k · S_{n+1−k} = (q⁻ⁿ⁻¹ q^{2(n+1−k)} S_{n+1−k})²`. No order is used. -/
+theorem secTr_product_sq (x : TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
+    secTr q (Ring.inverse q) k (rep hq hδ x) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x) =
+    ((Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x)) ^ 2 := by
+  rw [secTr_flip hq hδ x hk]
+  have : ((Ring.inverse q) ^ 2) ^ (n + 1) * (q ^ 4) ^ (n + 1 - k) =
+      ((Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k)) ^ 2 := by
+    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]; ring_nf
+  rw [this]; ring
+
+/-- **The determinant-shaped product is a square, over any commutative ring.** -/
+theorem det_sector_sq {m : ℕ} (x : Fin m → TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
+    (∏ j, secTr q (Ring.inverse q) k (rep hq hδ (x j))) *
+      ∏ j, secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j)) =
+    (∏ j, (Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j))) ^ 2 := by
+  rw [← Finset.prod_mul_distrib, ← Finset.prod_pow]
+  exact Finset.prod_congr rfl fun j _ => secTr_product_sq hq hδ (x j) hk
 
 end HalfTwist
 
 section Ordered
-open QOU.HeckeTemperleyLieb.TLCableBraiding
+open QOU.HeckeTemperleyLieb.TLHeckeHalfTwist
 variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
-variable {δ A : F} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
-include hA hδ
+variable {δ q : F} (hq : IsUnit q) (hδ : δ = q + Ring.inverse q)
+include hq hδ
 
-/-- **The conjugate-sector product is a square.** -/
+/-- **Order corollary.** In an ordered ring the conjugate-sector product is `≥ 0`,
+because it is a square (`secTr_product_sq`). -/
 theorem secTr_product_nonneg (x : TLFin F δ n) {k : ℕ} (hk : k ≤ n + 1) :
-    0 ≤ secTr (A ^ 2) (Ring.inverse A ^ 2) k (rep hA hδ x) *
-      secTr (A ^ 2) (Ring.inverse A ^ 2) (n + 1 - k) (rep hA hδ x) := by
-  rw [secTr_flip hA hδ x hk]
-  have : ((Ring.inverse A ^ 2) ^ 2) ^ (n + 1) * ((A ^ 2) ^ 4) ^ (n + 1 - k) =
-      ((Ring.inverse A ^ 2) ^ (n + 1) * ((A ^ 2) ^ 2) ^ (n + 1 - k)) ^ 2 := by
-    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]; ring_nf
-  rw [this, mul_assoc, ← sq]
-  exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
+    0 ≤ secTr q (Ring.inverse q) k (rep hq hδ x) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x) := by
+  rw [secTr_product_sq hq hδ x hk]; exact sq_nonneg _
 
-/-- **`∏ S_k · ∏ S_{n+1−k} ≥ 0` for every strand count**, reading each generation's flavour
-    masses as the conjugate sector masses of its word. -/
+/-- **Order corollary.** `det M_u · det M_d ≥ 0` in an ordered ring
+(`det_sector_sq`). -/
 theorem det_sector_nonneg {m : ℕ} (x : Fin m → TLFin F δ n) {k : ℕ} (hk : k ≤ n + 1) :
-    0 ≤ (∏ j, secTr (A ^ 2) (Ring.inverse A ^ 2) k (rep hA hδ (x j))) *
-      ∏ j, secTr (A ^ 2) (Ring.inverse A ^ 2) (n + 1 - k) (rep hA hδ (x j)) := by
-  rw [← Finset.prod_mul_distrib]
-  exact Finset.prod_nonneg fun j _ => secTr_product_nonneg hA hδ (x j) hk
+    0 ≤ (∏ j, secTr q (Ring.inverse q) k (rep hq hδ (x j))) *
+      ∏ j, secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j)) := by
+  rw [det_sector_sq hq hδ x hk]; exact sq_nonneg _
 
 end Ordered
 

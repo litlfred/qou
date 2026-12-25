@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidKnot.KnotOperatorEnergy",
     validation: "not_checked",
   },
-  uses: ["def:categorical-hamiltonian", "def:stable-atom", "prop:operator-selection-lp"],
+  uses: ["def:categorical-hamiltonian", "def:stable-atom"],
   cites: [],
   tags: [
     "knot-operator",

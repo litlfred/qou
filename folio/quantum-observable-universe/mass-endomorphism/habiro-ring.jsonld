@@ -19,7 +19,7 @@
   "defines": [
     "habiro-ring"
   ],
-  "leanRef": "qou:QOU.HabiroRing.HabiroElement",
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiroRing",
   "text": "habiro-ring.md",
   "leanSource": "habiro-ring.lean",
   "provenance": "authored"

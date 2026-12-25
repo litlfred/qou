@@ -1,6 +1,6 @@
-This evaluation near the aether parameter illustrates, but does not enter, [the nine-strand conditional discharge](#prop:nine-strand-conditional-discharge).
+This evaluation near the aether deformation parameter illustrates, but does not enter, [the nine-strand conditional discharge](#prop:nine-strand-conditional-discharge).
 
-On the rational interval $q \in [\tfrac{11099}{10000}, \tfrac{11100}{10000}]$, which contains the aether parameter $q_0$, the volume scales and the Reeb-tick scales of item 5 are ordered as
+On the rational interval $q \in [\tfrac{11099}{10000}, \tfrac{11100}{10000}]$, which contains the aether deformation parameter $q_0$, the volume scales and the Reeb-tick scales of item 5 are ordered as
 
 $$
   1 < V_{\mathrm{lo}} < V_{\mathrm{hi}} < (q(q - 1))^{-1} < q((q - 1)(2q - 1))^{-1}

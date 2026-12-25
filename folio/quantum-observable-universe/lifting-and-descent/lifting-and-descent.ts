@@ -67,6 +67,7 @@ export default chapter({
       blocks: [
         "yekutieli-lifting-intro",
         "yekutieli-lifting-condition",
+        "yekutieli-lifting-condition-cases",
         "quantum-characteristic-classes",
         "quantum-characteristic-classes-exists",
         "quantum-characteristic-classes-unique",
