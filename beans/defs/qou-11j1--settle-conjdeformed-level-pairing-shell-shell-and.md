@@ -2,13 +2,13 @@
 # qou-11j1
 $schema: bean/1.0.0
 title: 'Settle conj:deformed-level-pairing-shell: Shell and pairing energy on the $\Delta N \le 2$ deformed oscillator levels'
-status: todo
+status: in-progress
 type: task
 tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:35Z
-updated_at: 2026-12-22T11:24:35Z
+updated_at: 2026-12-25T16:50:00Z
 parent: qou-0uga
 ---
 
@@ -22,3 +22,7 @@ Possible duplicate: the block also names qou-dn2m (open) as its tracker.
 ## 2026-12-22 duplicate check against qou-dn2m (thread "Prove the 3D binding network conjectures")
 
 Not a duplicate; both stay. The block `nuclear-interactions/deformed-level-pairing-shell-conjecture.ts` says "Tracked by bean qou-dn2m", but qou-dn2m is one compute route ("Done when. A preregistered arm with a converged (< 1 keV) shell correction is scored on all 1,051 Q_α, 2,548 B and 1,009 Q_β⁻ against arm_4"). This item tracks settling the conjecture itself (prove, refute or supersede). Related: qou-dn2m.
+
+## 2026-12-25 claim (thread "Diagonalise the ΔN=2 deformed oscillator")
+
+Part taken: remove the numerical premises c1bP inherits from production's LN rule (the 8/10 damped iteration counts and the ±10-doublet window). LN will be iterated to its fixed point, and a window scan preregistered, to report whether c1bP and production move. The pairing strength G and 3w/√A stay with qou-r6r0.

@@ -2,7 +2,7 @@
 # qou-dn2m
 $schema: bean/1.0.0
 title: 'Convergent shell correction for the C1 deformation energy: full deformed-oscillator diagonalisation with ΔN = 2 mixing'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
 parent: qou-10v9
 related: [qou-9t44]
 created_at: 2026-12-11T12:25:00Z
-updated_at: 2026-12-11T12:25:00Z
+updated_at: 2026-12-25T16:50:00Z
 ---
 
 Opened 2026-12-11 on the owner card (verbatim): *"Close; bean for ΔN=2 mixing (Recommended)"*. **Not started.** Tracking only.
@@ -43,3 +43,7 @@ The probe asked for on the owner card already exists: draft PR #13543 (head 12cc
 ## 2026-12-22 note (thread "Prove the 3D binding network conjectures")
 
 qou-11j1 now tracks settling conj:deformed-level-pairing-shell; this item stays the compute route (draft PR #13543).
+
+## 2026-12-25 completed (thread "Diagonalise the ΔN=2 deformed oscillator")
+
+Done criterion met. Stage 19 (PR #19330, checks #19340, merged) scored the converged arm on all three sets: certificate 0.949 keV at Z, N ≥ 49. B 2548 median 0.564 %, Q_α 1051 20.10 %, Q_β⁻ 1009 two-mass 11.75 %, against arm_4's 0.557 %, 17.93 % and 11.98 %. Carl tapped a Selected Q_β row (PR #19382). The conjecture itself stays with qou-11j1.
