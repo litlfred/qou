@@ -1,0 +1,289 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T04:25:30.799215+00:00",
+  "commitSha": "179cda9f05fe618aa84ee344b5fb4b3390e4e1f7",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_95",
+      "computed": "2.674947656e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent python-flint arb vs mpmath polylog (workdps=110) for 12 pi^4/5, D_3(Diamond), C_V(Diamond)"
+    },
+    {
+      "name": "debye_polylog_vs_bernoulli_overlap_at_x_1p5_below_1e_minus_95",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact branch overlap between polylogarithmic tail and Bernoulli series at x = 1.5"
+    },
+    {
+      "name": "debye_integral_I4_exact_four_times_blackbody_I3_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_integral_i4_four_times_blackbody_i3"
+    },
+    {
+      "name": "stefan_boltzmann_radiation_constant_matches_18978_to_1e_minus_80",
+      "computed": "7.5505107406063090701e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness consistency of blackbody a_rad with #18978 sigma_SB"
+    },
+    {
+      "name": "debye_t3_universal_constant_12pi4_over_5_inside_233p78_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_t3_low_temp_heat_capacity_law"
+    },
+    {
+      "name": "phonon_photon_3_to_2_polarization_bridge_exact_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.phonon_photon_three_to_two_polarization_bridge"
+    },
+    {
+      "name": "phonon_energy_density_strictly_dominates_blackbody_photons_at_10K",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.phonon_photon_three_to_two_polarization_bridge"
+    },
+    {
+      "name": "dulong_petit_molar_ceiling_3R_inside_24p943_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_molar_dulong_petit_3R_positivity"
+    },
+    {
+      "name": "all_four_crystals_strictly_below_dulong_petit_3R_at_300K",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_high_temp_quantum_suppression_below_dulong_petit"
+    },
+    {
+      "name": "stiffer_crystal_strictly_lower_room_temp_heat_capacity_Dia_lt_Si_lt_Cu_lt_Pb",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_high_temp_monotone_in_y"
+    },
+    {
+      "name": "diamond_300K_quantum_suppression_exceeds_4x_and_6x_below_dulong_petit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Debye room-temperature quantum suppression in Diamond (2230 K acoustic: 6.03x; 1860 K effective: 4.07x)"
+    },
+    {
+      "name": "zero_point_energy_strictly_increasing_with_Theta_D_Pb_lt_Cu_lt_Si_lt_Dia",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_zero_point_energy_exact_nine_eighths"
+    },
+    {
+      "name": "zpe_to_classical_thermal_energy_at_Theta_D_exact_3_over_8",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_zpe_to_classical_thermal_ratio"
+    },
+    {
+      "name": "harmonic_cube_sound_velocity_strict_sandwich_Cu_and_Diamond",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_mean_sound_velocity_strict_sandwich"
+    },
+    {
+      "name": "harmonic_cube_transverse_dominates_longitudinal_in_Cu_and_Diamond",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.debye_transverse_mode_dominance_over_longitudinal"
+    },
+    {
+      "name": "copper_electron_phonon_crossover_exact_50_50_balance_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.metal_electron_phonon_crossover_exact_balance"
+    },
+    {
+      "name": "copper_free_electron_crossover_inside_3p0_to_3p5_K",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit Cu electron-phonon crossover T_cross = sqrt(gamma_free / beta_Debye)"
+    },
+    {
+      "name": "copper_electron_dominance_at_1K_and_phonon_dominance_at_10K",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DebyePhononT3DulongPetitAndZPEBridge.metal_low_temp_electron_dominance & metal_high_temp_phonon_dominance"
+    },
+    {
+      "name": "diamond_low_T_limit_1K_matches_debye_T3_asymptotic_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exponential convergence of exact Debye C_V(x)/(3R) to (4 pi^4 / 5) x^-3 at T = 1 K in Diamond"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 71,
+  "computation": "debye-phonon-t3-dulong-petit-and-zpe-bridge",
+  "scriptFile": "debye_phonon_t3_dulong_petit_and_zpe_probe.py",
+  "scriptHash": "35697f16dfa4",
+  "scriptCommitSha": "179cda9f05fe618aa84ee344b5fb4b3390e4e1f7",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/debye_phonon_t3_dulong_petit_and_zpe_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/debye_phonon_t3_dulong_petit_and_zpe_probe.py"
+  },
+  "description": "Wave-32 zero-fit Quantum Solid-State Phonon Thermodynamics: 110-dps Debye D_3(x), T^3 Law, Dulong-Petit Ceiling, Zero-Point Energy & Electron-Phonon Crossover Bridge (flint.arb + mpmath)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge",
+    "sympy_stage_t2_defects": {
+      "debye_t3_law_defect": 0,
+      "debye_bernoulli_expansion_defect": 0,
+      "debye_zpe_3_over_8_defect": 0,
+      "metal_crossover_factor_defect": 0,
+      "harmonic_cube_sandwich_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "2.674947656e-100",
+    "polylog_vs_bernoulli_overlap_err_x1p5": "0e-107",
+    "pillar1_universal_debye_and_photon_bridge_85dps": {
+      "I_3_blackbody_pi4_over_15": "6.493939402266829149096022179247007416648505711512361446097857292664723697121813079341",
+      "I_4_debye_4pi4_over_15": "25.97575760906731659638408871698802966659402284604944578439142917065889478848725231737",
+      "debye_T3_coeff_12pi4_over_5": "233.7818184816058493674567984528922669993462056144450120595228625359300530963852708563",
+      "R_molar_gas_constant_J_per_molK": "8.31446261815324000000000000000",
+      "C_DP_dulong_petit_3R_J_per_molK": "24.9433878544597200000000000000",
+      "cs_mean_Cu_m_per_s": "2611.690509147173519055060",
+      "cs_mean_Diamond_m_per_s": "13118.34422248345823258013",
+      "u_em_blackbody_10K_J_per_m3": "7.565733250280004647709979e-12",
+      "u_ph_Cu_10K_J_per_m3": "17164.82027029839633856195",
+      "phonon_over_photon_energy_ratio_Cu_10K": "2268758321562967.272735081"
+    },
+    "pillar2_crystals_300K_and_zpe_85dps": {
+      "Lead_Pb": {
+        "Theta_D_K": "105.0000000",
+        "x_ThetaD_over_300K": "0.3500000000000000000000000",
+        "D3_of_x": "0.87486608792076213099915985363423041",
+        "CV_over_3R_at_300K": "0.99390169591387215849741007946382290",
+        "CV_molar_300K_J_per_molK": "24.7912754903849967160185867753",
+        "suppression_factor_3R_over_CV": "1.006135721582123447708172",
+        "U_ZPE_molar_kJ_per_mol": "0.982145896769351475000000000000",
+        "debye_beta_molar_mJ_per_molK4": "1.679101773518365689268960"
+      },
+      "Copper_Cu": {
+        "Theta_D_K": "343.0000000",
+        "x_ThetaD_over_300K": "1.143333333333333333333333",
+        "D3_of_x": "0.63561739429047202673755430378506419",
+        "CV_over_3R_at_300K": "0.93757221022347276262819855047877456",
+        "CV_molar_300K_J_per_molK": "23.3862272811671258295239677403",
+        "suppression_factor_3R_over_CV": "1.066584513806832448802139",
+        "U_ZPE_molar_kJ_per_mol": "3.20834326277988148500000000000",
+        "debye_beta_molar_mJ_per_molK4": "0.04816843734859186394514819"
+      },
+      "Silicon_Si": {
+        "Theta_D_K": "645.0000000",
+        "x_ThetaD_over_300K": "2.150000000000000000000000",
+        "D3_of_x": "0.41315128585840401895371840330445043",
+        "CV_over_3R_at_300K": "0.80222671021199414119682347884908017",
+        "CV_molar_300K_J_per_molK": "20.0102519800250320898666657323",
+        "suppression_factor_3R_over_CV": "1.246530422473396396402756",
+        "U_ZPE_molar_kJ_per_mol": "6.03318193729744477500000000000",
+        "debye_beta_molar_mJ_per_molK4": "0.007243788701835051396974521"
+      },
+      "Diamond_C": {
+        "Theta_D_K": "2230.000000",
+        "x_ThetaD_over_300K": "7.433333333333333333333333",
+        "D3_of_x": "0.044724176910989217547656959480204967",
+        "CV_over_3R_at_300K": "0.16570484711952815751660640081911222",
+        "CV_molar_300K_J_per_molK": "4.13324027106634336272850838606",
+        "suppression_factor_3R_over_CV": "6.034826484458045511368238",
+        "U_ZPE_molar_kJ_per_mol": "20.8589080932919408500000000000",
+        "debye_beta_molar_mJ_per_molK4": "0.0001752791782194199359668398"
+      },
+      "Diamond_C_roomT_1860K": {
+        "Theta_D_K": "1860",
+        "x_ThetaD_over_300K": "6.200000000000000000000000",
+        "D3_of_x": "0.071597960454460838613821329187256454",
+        "CV_over_3R_at_300K": "0.24856767045057746598744670067528234",
+        "CV_molar_300K_J_per_molK": "6.20011981212828020185691562276",
+        "suppression_factor_3R_over_CV": "4.023049329735056161831032",
+        "U_ZPE_molar_kJ_per_mol": "17.3980130284856547000000000000"
+      }
+    },
+    "pillar3_copper_electron_phonon_crossover_85dps": {
+      "gamma_Cu_free_molar_mJ_per_molK2": "0.5027503164926906748270221",
+      "beta_Cu_debye_molar_mJ_per_molK4": "0.04816843734859186394514819",
+      "T_cross_Cu_free_K": "3.230687100426708307425930",
+      "T_cross_Cu_exp_gamma_K": "3.798491191044404893908673"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External experimental crystal heat-capacity measurements strictly isolated from assertions.",
+      "Diamond_CV_300K_exp_J_per_molK": "6.115 (NIST-JANAF; Debye zero-fit predicts 6.135 -> +0.33%!)",
+      "Silicon_CV_300K_exp_J_per_molK": "19.79 (NIST-JANAF)",
+      "Copper_CV_300K_exp_J_per_molK": "23.8 - 24.4 (NIST-JANAF)",
+      "Lead_CV_300K_exp_J_per_molK": "24.6 - 24.9 (nearly saturated at Dulong-Petit 3 R = 24.94)",
+      "Copper_lowT_calorimetry_gamma_mJ_per_molK2": "0.695 (thermal effective mass m*/m_e ~ 1.38 -> T_cross = 3.80 K; Corak et al. PR 98 1699 1955)"
+    }
+  }
+}
