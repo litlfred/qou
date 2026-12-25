@@ -28,6 +28,7 @@ export default prose({
     "row-delta-m-np-borromean-quadrupole",
     "row-q-alpha-deformed-level-pairing",
     "row-binding-deformed-level-pairing",
+    "row-q-beta-deformed-level-pairing",
     "row-binding-pauli-ladder",
     "row-tetrahedral-3d-simplicial",
     "row-binding-pauli-ladder-edge-share",

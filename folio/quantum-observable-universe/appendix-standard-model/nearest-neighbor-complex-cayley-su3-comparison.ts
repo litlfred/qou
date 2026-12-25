@@ -20,7 +20,6 @@ export default remark({
     "pdg2024",
     "codata2022",
     "ellis-gaillard1979",
-    "vafa-witten1984",
     "jarlskog1985",
     "kobayashi-maskawa1973",
   ],

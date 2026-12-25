@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.QGammaTower
 import QOU.Core.QPochhammerThetaTerm
+import MathlibExt.LagrangeCoeffSum
 
 /-!
 # QCalculus.QPartialFractions — finite partial fractions in `q`-Pochhammer form
@@ -15,7 +16,10 @@ The algebra behind the connection formula of the basic hypergeometric series `_r
 * `finite_partialFractions`: the resulting identity for every `N`.
 
 The limit `N → ∞` is in `QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection`.
-The statements divide by the differences of the poles, so they are over a field.
+`prod_div_prod_eqR` is the partial-fraction identity over any commutative ring in which the poles
+`a i`, their pairwise differences and the denominators are units (`Ring.inverse` for division;
+few-roots lemma `LagrangeCoeffSum.eq_zero_of_eval_eq_zero_of_isUnit_sub`). The field form
+`prod_div_prod_eq` is its corollary. The `q`-Pochhammer part below is still stated over a field.
 -/
 
 set_option autoImplicit false
@@ -25,6 +29,134 @@ namespace QOU.QCalculus.QPartialFractions
 open Finset Polynomial
 open QOU.Core.QGammaTower (cPoch)
 open QOU.Core.QPochhammerThetaTerm (tri tri_sub_one)
+
+section RingCore
+
+variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_eq {a b : R} (h : a * b = 1) : ri a = b :=
+  Ring.inverse_unit ⟨a, b, h, by rw [mul_comm]; exact h⟩
+
+omit [DecidableEq ι] in
+/-- Ring form of `degree_diff_lt`: the numerator minus its leading constant times the denominator
+has degree less than the number of factors, when every `a i` is a unit. -/
+theorem degree_diff_ltR (a b : ι → R) (ha : ∀ i, IsUnit (a i)) :
+    (∏ i, (1 - C (b i) * X) - C (∏ i, b i * ri (a i)) * ∏ i, (1 - C (a i) * X) : R[X]).degree <
+      ((univ : Finset ι).card : WithBot ℕ) := by
+  have hd : ∀ c : ι → R, ∀ i ∈ (univ : Finset ι), (1 - C (c i) * X : R[X]).natDegree ≤ 1 := by
+    intro c i _; compute_degree
+  have hn : ∀ c : ι → R, (∏ i, (1 - C (c i) * X) : R[X]).natDegree ≤ (univ : Finset ι).card := by
+    intro c
+    refine (natDegree_prod_le _ _).trans ?_
+    exact (sum_le_sum (hd c)).trans (by simp)
+  have hc : ∀ c : ι → R, (∏ i, (1 - C (c i) * X) : R[X]).coeff (univ : Finset ι).card = ∏ i, -c i := by
+    intro c
+    have := coeff_prod_of_natDegree_le (univ : Finset ι) (fun i => (1 - C (c i) * X : R[X])) 1 (hd c)
+    rw [mul_one] at this
+    rw [this]
+    refine prod_congr rfl fun i _ => ?_
+    simp [coeff_one]
+  refine (degree_lt_iff_coeff_zero _ _).2 fun m hm => ?_
+  rcases hm.eq_or_lt with h | h
+  · rw [← h, coeff_sub, coeff_C_mul, hc, hc, ← prod_mul_distrib, sub_eq_zero]
+    refine prod_congr rfl fun i _ => ?_
+    have e := Ring.inverse_mul_cancel (a i) (ha i)
+    linear_combination (b i) * e
+  · rw [coeff_sub, coeff_C_mul, coeff_eq_zero_of_natDegree_lt ((hn b).trans_lt h),
+      coeff_eq_zero_of_natDegree_lt ((hn a).trans_lt h), mul_zero, sub_zero]
+
+/-- **Partial fractions over a commutative ring.** If the poles `a i`, their pairwise differences
+and the denominators `1 − a i x` are units, the quotient of two products of the same number of
+linear factors splits into its constant and its simple poles. -/
+theorem prod_div_prod_eqR (a b : ι → R) (ha : ∀ i, IsUnit (a i))
+    (hd : ∀ i j, i ≠ j → IsUnit (a i - a j)) {x : R} (hx : ∀ i, IsUnit (1 - a i * x)) :
+    ∏ i, (1 - b i * x) * ri (1 - a i * x) = ∏ i, b i * ri (a i) +
+      ∑ j, (∏ i, (1 - b i * ri (a j))) * ri (∏ i ∈ univ.erase j, (1 - a i * ri (a j))) *
+        ri (1 - a j * x) := by
+  -- the residues
+  set r : ι → R := fun j =>
+    (∏ i, (1 - b i * ri (a j))) * ri (∏ i ∈ univ.erase j, (1 - a i * ri (a j))) with hr
+  set c : R := ∏ i, b i * ri (a i) with hc
+  have e : ∀ i, a i * ri (a i) = 1 := fun i => Ring.mul_inverse_cancel _ (ha i)
+  -- `1 − a i · a_j⁻¹ = (a j − a i) · a_j⁻¹` is a unit for `i ≠ j`
+  have hfac : ∀ i j, i ≠ j → IsUnit (1 - a i * ri (a j)) := by
+    intro i j hij
+    have : 1 - a i * ri (a j) = (a j - a i) * ri (a j) := by linear_combination -(e j)
+    rw [this]
+    exact (hd j i (Ne.symm hij)).mul (ha j).ringInverse
+  have hQ : ∀ j, IsUnit (∏ i ∈ univ.erase j, (1 - a i * ri (a j))) := fun j =>
+    Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one
+      fun i hi => hfac i j (mem_erase.1 hi).1
+  -- the polynomial that should vanish
+  set P : R[X] := ∏ i, (1 - C (b i) * X) - C c * ∏ i, (1 - C (a i) * X) -
+    ∑ j, C (r j) * ∏ i ∈ univ.erase j, (1 - C (a i) * X) with hP
+  have ev : ∀ (c' : ι → R) (s : Finset ι) (y : R),
+      eval y (∏ i ∈ s, (1 - C (c' i) * X) : R[X]) = ∏ i ∈ s, (1 - c' i * y) := by
+    intro c' s y; rw [eval_prod]; simp
+  have hP0 : P = 0 := by
+    refine LagrangeCoeffSum.eq_zero_of_eval_eq_zero_of_isUnit_sub (s := univ)
+      (v := fun k => ri (a k)) ?_ ?_ ?_
+    · intro k _ l _ hkl
+      have : ri (a k) - ri (a l) = (a l - a k) * ri (a k) * ri (a l) := by
+        linear_combination (-ri (a k)) * e l + ri (a l) * e k
+      rw [this]
+      exact ((hd l k (Ne.symm hkl)).mul (ha k).ringInverse).mul (ha l).ringInverse
+    · -- degree
+      have h1 := degree_diff_ltR a b ha
+      have h2 : (∑ j, C (r j) * ∏ i ∈ univ.erase j, (1 - C (a i) * X) : R[X]).degree <
+          ((univ : Finset ι).card : WithBot ℕ) := by
+        refine lt_of_le_of_lt (degree_sum_le _ _) ?_
+        rcases Nat.eq_zero_or_pos (univ : Finset ι).card with h0 | hpos
+        · have hu := Finset.card_eq_zero.1 h0
+          rw [hu]; simp
+        refine (Finset.sup_lt_iff (WithBot.bot_lt_coe _)).2 fun j _ => ?_
+        refine lt_of_le_of_lt (degree_mul_le _ _) ?_
+        refine lt_of_le_of_lt (add_le_add degree_C_le (degree_prod_le _ _)) ?_
+        have hle : ∑ i ∈ univ.erase j, (1 - C (a i) * X : R[X]).degree ≤
+            ((univ.erase j).card : WithBot ℕ) := by
+          refine (Finset.sum_le_sum fun i _ => (?_ : (1 - C (a i) * X : R[X]).degree ≤ 1)).trans ?_
+          · compute_degree
+          · simp
+        rw [card_erase_of_mem (mem_univ j)] at hle
+        refine lt_of_le_of_lt (add_le_add_left hle 0) ?_
+        rw [zero_add]
+        exact_mod_cast Nat.sub_lt hpos one_pos
+      exact lt_of_le_of_lt (degree_sub_le _ _) (max_lt h1 h2)
+    · -- roots at the nodes `a_k⁻¹`
+      intro k _
+      have hz : ∀ s : Finset ι, k ∈ s → ∏ i ∈ s, (1 - a i * ri (a k)) = 0 := fun s hs =>
+        prod_eq_zero hs (by rw [e k, sub_self])
+      simp only [hP, eval_sub, eval_mul, eval_C, eval_finset_sum, ev]
+      rw [hz univ (mem_univ k), mul_zero, sub_zero,
+        Finset.sum_eq_single k (fun j _ hjk => by rw [hz _ (mem_erase.2 ⟨Ne.symm hjk, mem_univ k⟩),
+          mul_zero]) (fun h => absurd (mem_univ k) h)]
+      simp only [hr]
+      rw [mul_assoc, Ring.inverse_mul_cancel _ (hQ k), mul_one, sub_self]
+  -- evaluate at `x` and divide by the denominator
+  have hx' := congrArg (eval x) hP0
+  simp only [hP, eval_sub, eval_mul, eval_C, eval_finset_sum, ev, eval_zero] at hx'
+  have hD : ri (∏ i, (1 - a i * x)) = ∏ i, ri (1 - a i * x) :=
+    ri_eq (by rw [← prod_mul_distrib]; exact prod_eq_one fun i _ => Ring.mul_inverse_cancel _ (hx i))
+  have hsplit : ∀ j, (∏ i ∈ univ.erase j, (1 - a i * x)) * ∏ i, ri (1 - a i * x) =
+      ri (1 - a j * x) := by
+    intro j
+    rw [← mul_prod_erase univ (fun i => ri (1 - a i * x)) (mem_univ j), mul_left_comm,
+      ← prod_mul_distrib, prod_eq_one fun i _ => Ring.mul_inverse_cancel _ (hx i), mul_one]
+  have hDu : (∏ i, (1 - a i * x)) * ∏ i, ri (1 - a i * x) = 1 := by
+    rw [← prod_mul_distrib]; exact prod_eq_one fun i _ => Ring.mul_inverse_cancel _ (hx i)
+  rw [prod_mul_distrib, ← hD]
+  rw [hD]
+  have key : ∏ i, (1 - b i * x) =
+      c * ∏ i, (1 - a i * x) + ∑ j, r j * ∏ i ∈ univ.erase j, (1 - a i * x) := by
+    linear_combination hx'
+  rw [key, add_mul, sum_mul, mul_assoc, hDu, mul_one]
+  congr 1
+  refine sum_congr rfl fun j _ => ?_
+  rw [mul_assoc, hsplit]
+
+end RingCore
 
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι] {n : ℕ}
 
@@ -53,37 +185,16 @@ theorem degree_diff_lt (a b : ι → K) (ha : ∀ i, a i ≠ 0) :
   · rw [coeff_sub, coeff_C_mul, coeff_eq_zero_of_natDegree_lt ((hn b).trans_lt h),
       coeff_eq_zero_of_natDegree_lt ((hn a).trans_lt h), mul_zero, sub_zero]
 
-/-- Partial fractions of a quotient of two products of the same number of linear factors. -/
+/-- Partial fractions of a quotient of two products of the same number of linear factors
+(field form of `prod_div_prod_eqR`). -/
 theorem prod_div_prod_eq (a b : ι → K) (ha : ∀ i, a i ≠ 0) (hinj : Function.Injective a)
     {x : K} (hx : ∀ i, 1 - a i * x ≠ 0) :
     ∏ i, (1 - b i * x) / (1 - a i * x) = ∏ i, b i / a i +
       ∑ j, ((∏ i, (1 - b i / a j)) / ∏ i ∈ univ.erase j, (1 - a i / a j)) / (1 - a j * x) := by
-  have hv : Set.InjOn (fun i => (a i)⁻¹) (univ : Finset ι) := fun i _ j _ h => hinj (inv_injective h)
-  have h := congrArg (Polynomial.eval x) (Lagrange.eq_interpolate hv (degree_diff_lt a b ha))
-  have hQ : ∏ i, (1 - a i * x) ≠ 0 := prod_ne_zero_iff.2 fun i _ => hx i
-  have ev : ∀ (c : ι → K) (y : K), Polynomial.eval y (∏ i, (1 - C (c i) * X) : K[X]) = ∏ i, (1 - c i * y) := by
-    intro c y; rw [eval_prod]; simp
-  rw [Lagrange.interpolate_apply, eval_finset_sum, eval_sub, eval_mul, eval_C, ev, ev] at h
-  rw [prod_div_distrib, div_eq_iff hQ, add_mul, ← sub_eq_iff_eq_add', h, sum_mul]
-  refine sum_congr rfl fun j _ => ?_
-  have h0 : ∏ i, (1 - a i * (a j)⁻¹) = 0 := prod_eq_zero (mem_univ j) (by rw [mul_inv_cancel₀ (ha j), sub_self])
-  rw [eval_mul, eval_C, eval_sub, eval_mul, eval_C, ev, ev, h0, mul_zero, sub_zero, Lagrange.basis, eval_prod]
-  rw [← mul_prod_erase univ (fun i => 1 - a i * x) (mem_univ j)]
-  have h1 : ∀ i ∈ univ.erase j, Polynomial.eval x (Lagrange.basisDivisor (a j)⁻¹ (a i)⁻¹) =
-      (1 - a i * x) / (1 - a i / a j) := by
-    intro i hi
-    have hij : a i ≠ a j := fun e => (mem_erase.1 hi).1 (hinj e)
-    have e1 : 1 - a i / a j ≠ 0 := by
-      rw [sub_ne_zero]; intro e; exact hij ((div_eq_one_iff_eq (ha j)).1 e.symm)
-    have e2 : (a j)⁻¹ - (a i)⁻¹ ≠ 0 := sub_ne_zero.2 fun e => hij (inv_injective e).symm
-    simp only [Lagrange.basisDivisor, eval_mul, eval_C, eval_sub, eval_X]
-    rw [eq_div_iff e1, inv_mul_eq_div, div_mul_eq_mul_div, div_eq_iff e2, div_eq_mul_inv]
-    have k1 := mul_inv_cancel₀ (ha i)
-    linear_combination ((a j)⁻¹ - x) * k1
-  rw [prod_congr rfl h1, prod_div_distrib]
-  simp only [div_eq_mul_inv]
-  have k := inv_mul_cancel₀ (hx j)
-  linear_combination (-(∏ i, (1 - b i * (a j)⁻¹)) * (∏ i ∈ univ.erase j, (1 - a i * x)) * (∏ i ∈ univ.erase j, (1 - a i * (a j)⁻¹))⁻¹) * k
+  have h := prod_div_prod_eqR a b (fun i => isUnit_iff_ne_zero.mpr (ha i))
+    (fun i j hij => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun e => hij (hinj e)))
+    (x := x) (fun i => isUnit_iff_ne_zero.mpr (hx i))
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using h
 
 /-- `q · q² ⋯ q^m` -/
 def powProd (q : K) (m : ℕ) : K := ∏ s ∈ range m, q ^ (s + 1)

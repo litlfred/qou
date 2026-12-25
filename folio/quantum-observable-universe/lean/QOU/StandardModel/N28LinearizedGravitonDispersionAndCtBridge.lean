@@ -73,7 +73,7 @@ pivotal anisotropy/birefringence) and the non-perturbative `F26` gravitational c
 explicitly isolated inside the zero-instance `§3b-cond` premise structure.
 
 -- Ref: [abbott2017-gw170817] B. P. Abbott et al. (LIGO/Virgo/Fermi/INTEGRAL), ApJL 848 (2017) L13
--- Ref: [woronowicz1987] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181
+-- Ref: [woronowicz1987-twisted-su2] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181
 -- Ref: [heckenberger-schmudgen1996] I. Heckenberger & K. Schmüdgen, q-alg/9512001 (1996)
 -- Ref: [lifshitz1946] E. M. Lifshitz, J. Phys. (USSR) 10 (1946) 116 (tensor perturbations on S³)
 -/

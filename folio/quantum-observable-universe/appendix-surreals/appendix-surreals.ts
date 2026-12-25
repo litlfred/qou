@@ -204,6 +204,7 @@ export default chapter({
         "tarski-sign-decision-depth",
         "tarski-sign-decision-depth-proof",
         "ecalle-borel-resummation",
+        "ecalle-borel-transseries",
         "analytic-obstructions",
         "analytic-obstructions-table1-data",
         "analytic-obstructions-table2-data",

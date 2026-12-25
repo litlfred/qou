@@ -405,6 +405,73 @@ theorem h3_degree_one_row {K : Type*} [CommRing K] [IsDomain K] (h : K) (t : K) 
   · intro a x hb
     exact (mul_eq_zero.mp (w0Class_not_boundary h a x hb)).resolve_left h2
 
+/-! ### The `T_{w₀}` class survives forever exactly at special `q`
+
+In the length spectral sequence of the Hecke algebra `H₃` (generic parameter `h = q^{1/2} − q^{−1/2}`),
+the weight-`(−2)` class `δ` (`δ(T₁) = δ(T₂) = T_{w₀}`) survives to `E₄`
+(`w0Class_survivesTo_E4`), and a representative reaching `E₅` forces
+`2 a (h² + 3)(h² + 4) = 0` (`w0Class_not_survivesTo_E5`). Since every component of a Hochschild
+`2`-cochain of `H₃` has weight at most `6`, reaching `E₉` means being an honest cocycle, so `E₅`
+is already `E_∞` for this class.
+
+**Theorem (`w0Class_survives_forever_special`).** The obstruction is sharp:
+
+* if `h² + 3 = 0` (that is `[3]_q = 0`, since `[3]_q = h² + 3`), every `a • δ` lifts to a Hochschild cocycle of `H₃`;
+* if `h² + 4 = 0` (that is `[2]_q² = 0`, since `[2]_q² = h² + 4`), every `2a • δ` lifts to a Hochschild cocycle.
+
+The cocycles are explicit (`cocycle3`, `cocycle4`, found by exact linear algebra over `ℚ(h)`).
+Together with `w0Class_not_survivesTo_E5`: over a field of characteristic `≠ 2`, the class `δ`
+survives to `E_∞` exactly when `[2]_q [3]_q = 0`, the `n = 3` case of the special-`q` pattern
+seen for `H₄` (`(h² + 2)(h² + 3)(h² + 4) = 0`).
+
+-/
+
+/-- A Hochschild cocycle with leading part `a • δ` when `h² + 3 = 0`. -/
+def cocycle3 (h a : R) : Fin 6 → Fin 6 → R :=
+  ![![0, 0, 0, 0, 0, 0], ![0, 0, -a, 0, -a*h, a], ![0, -a, 0, -2*a*h, a*h, a],
+    ![-2*a, -a*h, -3*a*h, 6*a, 2*a, 2*a*h], ![-2*a, -2*a*h, 0, 2*a, 0, 0],
+    ![-2*a*h, 3*a, 3*a, 2*a*h, 0, 0]]
+
+/-- A Hochschild cocycle with leading part `2b • δ` when `h² + 4 = 0`. -/
+def cocycle4 (h b : R) : Fin 6 → Fin 6 → R :=
+  ![![0, 0, 0, 0, 0, 0], ![b*h, -2*b, -2*b, -2*b*h, 0, 2*b], ![b*h, -2*b, -2*b, -3*b*h, b*h, 2*b],
+    ![-4*b, -3*b*h, -4*b*h, 16*b, 4*b, 5*b*h], ![-4*b, -b*h, 0, 4*b, -8*b, -b*h],
+    ![-3*b*h, 6*b, 6*b, 6*b*h, 0, -6*b]]
+
+/-- Reduce powers of `h` modulo `h² = s`. -/
+private theorem pow_red {h s : R} (hh : h ^ 2 = s) :
+    h ^ 3 = s * h ∧ h ^ 4 = s * s := by
+  refine ⟨?_, ?_⟩
+  · rw [pow_succ, hh]
+  · rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, hh]
+
+set_option maxHeartbeats 0 in
+/-- **The `T_{w₀}` class survives to `E_∞` at `[3]_q = 0` and (doubled) at `[2]_q = 0`.**
+Every weight of a `2`-cochain is below `7 = −2 + 9`, so `SurvivesTo … 9` says the
+representative is an honest Hochschild cocycle. -/
+theorem w0Class_survives_forever_special (h : R) :
+    (h ^ 2 + 3 = 0 → ∀ a, SurvivesTo h (-2) w0Der a 9) ∧
+      (h ^ 2 + 4 = 0 → ∀ b, SurvivesTo h (-2) w0Der (2 * b) 9) := by
+  refine ⟨fun hh a => ⟨cocycle3 h a, ?_, ?_⟩, fun hh b => ⟨cocycle4 h b, ?_, ?_⟩⟩
+  · intro w v hw
+    fin_cases w <;> fin_cases v <;> simp [Fin.reduceFinMk, Fin.isValue, len, cocycle3, w0Der] at hw ⊢
+  · have h2 : h ^ 2 = -3 := by linear_combination hh
+    obtain ⟨h3, h4⟩ := pow_red h2
+    intro x y v _
+    fin_cases x <;> fin_cases y <;> fin_cases v <;>
+      simp only [Fin.reduceFinMk, Fin.isValue, d1, heckeTbl, cocycle3, Fin.sum_univ_six,
+        Matrix.cons_val] <;>
+      first | ring1 | (ring_nf; simp only [h2, h3, h4]; ring1)
+  · intro w v hw
+    fin_cases w <;> fin_cases v <;> simp [Fin.reduceFinMk, Fin.isValue, len, cocycle4, w0Der] at hw ⊢
+  · have h2 : h ^ 2 = -4 := by linear_combination hh
+    obtain ⟨h3, h4⟩ := pow_red h2
+    intro x y v _
+    fin_cases x <;> fin_cases y <;> fin_cases v <;>
+      simp only [Fin.reduceFinMk, Fin.isValue, d1, heckeTbl, cocycle4, Fin.sum_univ_six,
+        Matrix.cons_val] <;>
+      first | ring1 | (ring_nf; simp only [h2, h3, h4]; ring1)
+
 end H3
 
 end QOU.BraidKnot.LengthSpectralSequence

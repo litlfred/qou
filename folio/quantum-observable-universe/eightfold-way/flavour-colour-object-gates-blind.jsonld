@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-colour-object-gates-blind",
+  "kind": "proposition",
+  "title": "No object-level gate separates the colour triple from the flavour triple",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-conformal-embedding"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "flavour",
+    "discriminator"
+  ],
+  "leanRef": "qou:QOU.Eightfold.FlavourColourDiscriminator.no_object_gate_separates",
+  "text": "flavour-colour-object-gates-blind.md",
+  "provenance": "authored"
+}

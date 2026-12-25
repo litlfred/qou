@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 85-dps proton-pinned zero-fit dn2m stage-2 arm (qou-dn2m): C1's derived deformation energy E_def(beta2, beta4, gamma) with the shell correction taken from the converged full deformed oscillator (kappa = 1, Delta N <= 2 hexadecapole, N_max = 24, Strutinsky order 6 width 1.2), on top of production arm_4.
 # float64_declared: only the single-particle spectrum (binary64 eigenvalues, bound <= 1e-10 hw0) and the binary64 LN pairing correction on it, converted exactly into the 95-digit pipeline (PREREGISTRATION_dn2m_stage2_qalpha_converged_shell.md section 3).
+# measured_inputs_declared: only the three calibrations of three-calibration-discipline.md enter a predicted number: Cal_e (CODATA m_e, M_E_MEV), Cal_q (the q_0 pin on CODATA m_p/m_e, in the Cottingham call) and Cal_pi (PDG m_pi+-, M_PI_PM_MEV_VALIDATION, CAL-3 despite its name). AME2020 masses and Q values are comparison targets only; the scope is chosen by (Z, N) labels alone.
 """
 dn2m_stage8_species_d_scored_probe.py: bean qou-dn2m, stage 8 (c1bP with D = 11/500, D_Thomas, or the corpus well's D_p, D_n).
 Preregistered in PREREGISTRATION_dn2m_stage8_species_d_scored.md. Phases: DN2M_S8_PHASE=prep writes inputs;
@@ -1099,14 +1100,17 @@ def main() -> int:
         parse_float=str,
     )["data"]["ablation_arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
 
-    band_emitters = [
-        t for t in emitters_1051
-        if classify_nuclear_phase(t[0], t[1]) == "bulkFccHoneycomb"
-        and classify_nuclear_phase(t[0] - 2, t[1] - 2) == "bulkFccHoneycomb"
-        and (t[0], t[1]) in parts_arm4 and (t[0] - 2, t[1] - 2) in parts_arm4
-    ]  # stage 3 scope S_full (prereg section 1)
+    # Scope S_full (prereg section 1) is chosen by (Z, N) labels only. The measured Q_alpha in each emitter
+    # tuple is a comparison target and never enters the selection, so the labels are read on their own.
+    emitter_zn = [(int(t[0]), int(t[1])) for t in emitters_1051]
+    band_parents = [
+        (zi, ni) for zi, ni in emitter_zn
+        if classify_nuclear_phase(zi, ni) == "bulkFccHoneycomb"
+        and classify_nuclear_phase(zi - 2, ni - 2) == "bulkFccHoneycomb"
+        and (zi, ni) in parts_arm4 and (zi - 2, ni - 2) in parts_arm4
+    ]
     s_set: set[tuple[int, int]] = set()
-    for zi, ni, _ai, _lbl, _qe in band_emitters:
+    for zi, ni in band_parents:
         s_set.add((zi, ni))
         s_set.add((zi - 2, ni - 2))
     s19_qb_pairs = 0
@@ -1322,6 +1326,8 @@ def main() -> int:
         print("stage9 diag rows", len(rows_d))
         return 0
 
+    s19_dump: dict[str, list] = {}
+
     def score(mode: str) -> tuple[dict[str, Any], dict[str, mp.mpf]]:
         bfun = (lambda z, n: bmap[(z, n)]) if mode == "arm4" else (lambda z, n: binding_c1(z, n, mode))
         rel_b = [abs(bfun(z, n) - b_ame) / b_ame * hundred for z, n, _a, _l, b_ame, _m, _i in nuclides_2548]
@@ -1358,6 +1364,8 @@ def main() -> int:
             if in_dom:
                 n_dom += 1
                 qbdom.append(rp)
+            if os.environ.get("DN2M_S19_DUMP"):
+                s19_dump.setdefault(mode, []).append([za, na, bool(in1009), bool(in_dom), str(qe), str(qp)])
             if in1009:
                 qb09.append(rp)
                 qb09k.append(abs(qp - qe) * thousand)
@@ -1398,6 +1406,8 @@ def main() -> int:
     raws = {}
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
+    if os.environ.get("DN2M_S19_DUMP"):
+        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
     ref_resid = max(
         abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
         abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),

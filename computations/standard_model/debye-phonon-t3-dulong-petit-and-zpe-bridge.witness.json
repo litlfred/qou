@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:16:08.954685+00:00",
-  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:10.631961+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 183,
+  "durationMs": 10,
   "computation": "debye-phonon-t3-dulong-petit-and-zpe-bridge",
   "scriptFile": "debye_phonon_t3_dulong_petit_and_zpe_probe.py",
-  "scriptHash": "63d88736b16a",
-  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "scriptHash": "574829654686",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -180,7 +180,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -282,9 +282,9 @@
       }
     },
     "pillar3_copper_electron_phonon_crossover_85dps": {
-      "gamma_Cu_free_molar_mJ_per_molK2": "0.5027503164926906748270221",
+      "gamma_Cu_free_molar_mJ_per_molK2": "0.5027503164926956739728509",
       "beta_Cu_debye_molar_mJ_per_molK4": "0.04816843734859186394514819",
-      "T_cross_Cu_free_K": "3.230687100426708307425930",
+      "T_cross_Cu_free_K": "3.230687100426724369748928",
       "T_cross_Cu_exp_gamma_K": "3.798491191044404893908673"
     },
     "comparison_boundary_experimental": {
@@ -295,5 +295,8 @@
       "Lead_CV_300K_exp_J_per_molK": "24.6 - 24.9 (nearly saturated at Dulong-Petit 3 R = 24.94)",
       "Copper_lowT_calorimetry_gamma_mJ_per_molK2": "0.695 (thermal effective mass m*/m_e ~ 1.38 -> T_cross = 3.80 K; Corak et al. PR 98 1699 1955)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): qou-substrate-condensed-matter-continuum-bridge, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

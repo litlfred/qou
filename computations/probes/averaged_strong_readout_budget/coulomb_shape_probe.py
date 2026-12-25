@@ -67,6 +67,10 @@ def main():
            "results": results,
            "rows": [{"Z": r["Z"], "N": r["N"], "E_C_MeV": fmt(r["E_C"], 12),
                      **{arm: {k: fmt(v, 12) for k, v in r[arm].items()} for arm in ("G", "IP")}} for r in rows]}
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    out = q0_stamped(out, "proton")
+    out["q0AnchorReason"] = ("takes B and S values from ground-state-readout and ground-state-exact-maximum-rescore, "
+                             "both computed at the proton pin, and evaluates coulomb_energy_mev at the proton q_0")
     (HERE / "coulomb-shape.witness.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

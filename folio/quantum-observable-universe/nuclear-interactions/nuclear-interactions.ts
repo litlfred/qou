@@ -122,6 +122,7 @@ export default chapter({
             "nuclear-chamber-groebner-basis",
             "nuclear-chamber-groebner-basis-proof",
             "nuclear-chamber-graver-enumeration",
+            "nuclear-chamber-graver-enumeration-proof",
             "nuclear-chamber-groebner-basis-aether-location",
             "lp-dual-stability",
             "lp-dual-stability-proof",
