@@ -347,6 +347,17 @@ def main() -> int:
         tolerance="1e-100",
         source="Maximum relative residual across Bekenstein saturation, 2 T_H S_BH = M c^2, pi^2 ML ratio, Lloyd 640 S_BH^2, and Landauer-Hawking locks",
     )
+    sub_qinfo = load_payload("computations/standard_model/qou-substrate-thermo-and-qed-vacuum-bridge.witness.json")[
+        "pillar4_discrete_qinfo_and_horizon_85dps"
+    ]
+    e_land_zJ_chk = arb(summary["landauer_and_ultimate_laptop_85dps"]["E_Landauer_300K_zJ"])
+    nu_ml_chk = arb(summary["landauer_and_ultimate_laptop_85dps"]["nu_ML_1kg_ops_per_s"])
+    kss_chk = arb(summary["kss_viscosity_bound_85dps"]["eta_over_s_KSS_K_s"])
+    sub_qinfo_rel_diff = max(
+        abs(e_land_zJ_chk / arb(sub_qinfo["E_erase_300K_zJ"]) - arb(1)),
+        abs(nu_ml_chk / arb(sub_qinfo["nu_orth_1kg_ops_per_s"]) - arb(1)),
+        abs(kss_chk / arb(sub_qinfo["eta_over_s_floor_K_s"]) - arb(1)),
+    )
     wb.add_assertion(
         "max_flint_arb_rel_radius_below_1e_100",
         computed=arb_str(max_rad, 8),
@@ -354,9 +365,19 @@ def main() -> int:
         tolerance="1e-100",
         source="python-flint 115-dps rigorous relative arb ball radius across all holographic and quantum-info bounds",
     )
+    wb.add_assertion(
+        "qou_discrete_qinfo_and_horizon_substrate_bridge_matches_to_1e_minus_18",
+        computed=arb_str(sub_qinfo_rel_diff, 8),
+        expected="0",
+        tolerance="1e-18",
+        source="QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 discrete microstate, unitary speed-limit & horizon-cell bridge)",
+    )
 
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
+    wb.add_data("substrate_derivation_lean_module", "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge")
+    wb.add_data("f29_wave2_substrate_bridge", "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json")
+    wb.add_data("f29_wave2_substrate_max_rel_err", arb_str(sub_qinfo_rel_diff, 8))
     wb.add_data("work_dps", WORK_DPS)
     wb.add_data("flint_dps", FLINT_DPS)
     wb.add_data("output_dps", OUT_DPS)
