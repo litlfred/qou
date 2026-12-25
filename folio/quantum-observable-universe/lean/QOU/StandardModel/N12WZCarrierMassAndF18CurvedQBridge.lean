@@ -386,21 +386,21 @@ theorem n12_six_torus_link_pairings_strict_total_order {R : Type*}
   have hh12 : 0 < h ^ 12 := by rw [show h ^ 12 = (h ^ 2) ^ 6 by ring]; exact pow_pos_of_pos hh2 6
   have hg1 : pairNum 2 3 h * pairDen 1 2 h - pairNum 1 2 h * pairDen 2 3 h =
       4 * h ^ 2 * (h ^ 2 + 4) := by
-    unfold pairNum pairDen twoP1 twoP2 twoP3; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP3]; ring
   have hg2 : pairNum 3 4 h * pairDen 2 3 h - pairNum 2 3 h * pairDen 3 4 h =
       4 * h ^ 2 * (h ^ 2 + 4) := by
-    unfold pairNum pairDen twoP2 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP2, twoP3, twoP4]; ring
   have hg3 : pairNum 1 3 h * pairDen 3 4 h - pairNum 3 4 h * pairDen 1 3 h =
       4 * h ^ 2 * (h ^ 2 + 4) *
         (h ^ 12 + 14 * h ^ 10 + 73 * h ^ 8 + 178 * h ^ 6 + 206 * h ^ 4 + 96 * h ^ 2 + 5) := by
-    unfold pairNum pairDen twoP1 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP3, twoP4]; ring
   have hg4 : pairNum 2 4 h * pairDen 1 3 h - pairNum 1 3 h * pairDen 2 4 h =
       16 * h ^ 2 * (h ^ 2 + 2) * (h ^ 2 + 4) ^ 2 := by
-    unfold pairNum pairDen twoP1 twoP2 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP3, twoP4]; ring
   have hg5 : pairNum 1 4 h * pairDen 2 4 h - pairNum 2 4 h * pairDen 1 4 h =
       16 * h ^ 2 * (h ^ 2 + 1) * (h ^ 2 + 4) ^ 2 *
         (h ^ 4 + 7 * h ^ 2 + 9) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 + 1) := by
-    unfold pairNum pairDen twoP1 twoP2 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP4]; ring
   have hp1 : 0 < 4 * h ^ 2 * (h ^ 2 + 4) := mul_pos (by linarith) (by linarith)
   have hp3 : 0 < 4 * h ^ 2 * (h ^ 2 + 4) *
       (h ^ 12 + 14 * h ^ 10 + 73 * h ^ 8 + 178 * h ^ 6 + 206 * h ^ 4 + 96 * h ^ 2 + 5) :=
@@ -439,13 +439,13 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
   have hx5_pos : 0 < x ^ 5 := pow_pos_of_pos hx_pos 5
   have hx6_pos : 0 < x ^ 6 := pow_pos_of_pos hx_pos 6
   have h24_den_eq : pairDen 2 4 h = 16 * (1 + 3 * x + x ^ 2) := by
-    unfold pairDen twoP2; dsimp only [x]; ring
+    simp only [pairDen, twoP2, x]; ring
   have h24_den_pos : 0 < pairDen 2 4 h := by rw [h24_den_eq]; linarith
   -- 1. (2, 4): 127 * pairDen 2 4 < 100 * pairNum 2 4 (since 5 * 127^2 = 80645 > 80000 = 8 * 100^2)
   have h24_ratio : 127 * pairDen 2 4 h < 100 * pairNum 2 4 h := by
     have hlin : 100 * pairNum 2 4 h - 127 * pairDen 2 4 h =
         -432 + 10704 * x + 30068 * x ^ 2 + 24200 * x ^ 3 + 8700 * x ^ 4 + 1500 * x ^ 5 + 100 * x ^ 6 := by
-      unfold pairNum pairDen twoP2 twoP4; dsimp only [x]; ring
+      simp only [pairNum, pairDen, twoP2, twoP4, x]; ring
     have hx2_lb : 1 ≤ 625 * x ^ 2 := by
       have h1 : 1 * 1 ≤ (25 * x) * (25 * x) :=
         mul_le_mul hlo hlo (by norm_num) (by linarith)
@@ -467,10 +467,10 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
   -- 2. (1, 4): since R_{2,4} < R_{1,4} from Theorem 3, (1, 4) automatically violates 3/8 too!
   have h14_gt := (n12_six_torus_link_pairings_strict_total_order h hh).2.2.2.2.2.2.2.2.2
   have h14_den_eq : pairDen 1 4 h = 64 * (1 + x) := by
-    unfold pairDen twoP1; dsimp only [x]; ring
+    simp only [pairDen, twoP1, x]; ring
   have h14_den_pos : 0 < pairDen 1 4 h := by rw [h14_den_eq]; linarith
   have h14_num_eq : pairNum 1 4 h = (1 + 10 * x + 15 * x ^ 2 + 7 * x ^ 3 + x ^ 4) * (4 + x) ^ 3 := by
-    unfold pairNum twoP4; dsimp only [x]; ring
+    simp only [pairNum, twoP4, x]; ring
   have h14_num_pos : 0 < pairNum 1 4 h := by
     rw [h14_num_eq]
     exact mul_pos (by linarith) (pow_pos_of_pos (by linarith) 3)
@@ -501,10 +501,10 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
     linarith
   -- 3. Canonical (2, 3): 4 * pairNum 2 3 < 5 * pairDen 2 3 (since 5 * 5^2 = 125 < 128 = 8 * 4^2)
   have h23_den_eq : pairDen 2 3 h = 4 * (1 + 3 * x + x ^ 2) := by
-    unfold pairDen twoP2; dsimp only [x]; ring
+    simp only [pairDen, twoP2, x]; ring
   have h23_den_pos : 0 < pairDen 2 3 h := by rw [h23_den_eq]; linarith
   have h23_num_eq : pairNum 2 3 h = (1 + 6 * x + 5 * x ^ 2 + x ^ 3) * (4 + x) := by
-    unfold pairNum twoP3; dsimp only [x]; ring
+    simp only [pairNum, twoP3, x]; ring
   have h23_num_pos : 0 < pairNum 2 3 h := by rw [h23_num_eq]; exact mul_pos (by linarith) (by linarith)
   have h23_ratio : 4 * pairNum 2 3 h < 5 * pairDen 2 3 h := by
     have hdiff : 5 * pairDen 2 3 h - 4 * pairNum 2 3 h =

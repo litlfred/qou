@@ -105,7 +105,7 @@ theorem bcc_ode {F : ℚ⟦X⟧} (h : IsHeun (-1) (-1 / 16) (1 / 4) (1 / 4) 1 (1
     convert h using 1 <;> norm_num
   have e := g.gauss (by norm_num)
   have c := C_sixteenth
-  have e2 : euler ℚ (euler ℚ F) = X * (X * d⁄dX ℚ (d⁄dX ℚ F)) + X * d⁄dX ℚ F := by
+  have e2 : euler ℚ (euler ℚ F) = X * (X * d⁄dX (d⁄dX F)) + X * d⁄dX F := by
     rw [euler_apply, euler_apply, Derivation.leibniz, derivative_X, smul_eq_mul, smul_eq_mul]; ring
   simp only [show (1 / 4 : ℚ) + 1 / 4 + 1 = 24 * (1 / 16) by norm_num, show (1 / 4 : ℚ) * (1 / 4) = 1 / 16 by norm_num,
     map_mul, map_ofNat, map_one] at e
@@ -113,7 +113,7 @@ theorem bcc_ode {F : ℚ⟦X⟧} (h : IsHeun (-1) (-1 / 16) (1 / 4) (1 / 4) 1 (1
     (C := C 0 * X ^ 2 + C (1 / 16) * X + C 0) (w := 1) (v := 0) (F := F) (by
       rw [e2, euler_apply]
       simp only [map_mul, map_neg, map_ofNat, map_zero, map_one]
-      linear_combination X * e - X ^ 2 * d⁄dX ℚ F * c)
+      linear_combination X * e - X ^ 2 * d⁄dX F * c)
     (euler_quad _ _ _) (euler_quad _ _ _) (euler_quad _ _ _) (by
       simp only [map_mul, map_neg, map_ofNat, map_zero, map_one]; linear_combination -2 * X * c)
   simp only [map_mul, map_neg, map_ofNat, map_zero, map_one] at key

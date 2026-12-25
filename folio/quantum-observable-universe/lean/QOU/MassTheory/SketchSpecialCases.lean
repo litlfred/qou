@@ -60,12 +60,12 @@ theorem qInt_two {K : Type*} [Field K] (q : K) : qInt q 2 = q + q⁻¹ := by
 
 theorem qInt_three {K : Type*} [Field K] (q : K) : qInt q 3 = q ^ 2 + 1 + (q ^ 2)⁻¹ := by
   simp [qInt, sum_range_succ]
-  norm_cast
+  try norm_cast
 
 theorem qInt_four {K : Type*} [Field K] (q : K) :
     qInt q 4 = q ^ 3 + q + q⁻¹ + (q ^ 3)⁻¹ := by
   simp [qInt, sum_range_succ]
-  norm_cast
+  try norm_cast
 
 /-! ### `prf:hook-weight-derivation-sketch`
 
@@ -177,7 +177,7 @@ theorem X_mul_lnqOverT (q : K) : X * lnqOverT q = lnqOnePlus q := by
     rw [coeff_succ_X_mul]
     simp [lnqOverT, lnqOnePlus, pow_succ]
 
-theorem derivative_negLi2qNeg (q : K) : d⁄dX K (negLi2qNeg q) = lnqOverT q := by
+theorem derivative_negLi2qNeg (q : K) : d⁄dX (negLi2qNeg q) = lnqOverT q := by
   ext n
   rw [coeff_derivative]
   simp only [negLi2qNeg, lnqOverT, coeff_mk, Nat.succ_ne_zero, if_false]
@@ -195,7 +195,7 @@ theorem constantCoeff_negLi2qNeg (q : K) : constantCoeff (negLi2qNeg q) = 0 := b
 /-- Uniqueness of the formal antiderivative: any series with zero constant term
 whose derivative is `ln_q(1+t)/t` equals `-Li₂^q(-z)`. -/
 theorem eq_negLi2qNeg_of_derivative (q : K) (F : K⟦X⟧)
-    (hD : d⁄dX K F = lnqOverT q) (h0 : constantCoeff F = 0) :
+    (hD : d⁄dX F = lnqOverT q) (h0 : constantCoeff F = 0) :
     F = negLi2qNeg q :=
   derivative.ext (by rw [hD, derivative_negLi2qNeg]) (by rw [h0, constantCoeff_negLi2qNeg])
 

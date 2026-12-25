@@ -39,7 +39,7 @@ variable {R : Type*} [CommRing R]
 noncomputable def euler (R : Type*) [CommRing R] : Derivation R R⟦X⟧ R⟦X⟧ :=
   (X : R⟦X⟧) • d⁄dX R
 
-theorem euler_apply (F : R⟦X⟧) : euler R F = X * d⁄dX R F := rfl
+theorem euler_apply (F : R⟦X⟧) : euler R F = X * d⁄dX F := rfl
 
 @[simp] theorem coeff_euler (F : R⟦X⟧) (n : ℕ) : coeff n (euler R F) = n * coeff n F := by
   rcases n with _ | n
@@ -56,7 +56,7 @@ theorem IsHeun.euler {a q α β γ δ : R} {F : R⟦X⟧} (h : IsHeun a q α β 
     (X - 1) * (X - C a) * Heun.euler R (Heun.euler R F)
       + (C γ * (X - 1) * (X - C a) + C δ * X * (X - C a) + C (α + β + 1 - γ - δ) * X * (X - 1) - (X - 1) * (X - C a))
         * Heun.euler R F + X * (C (α * β) * X - C q) * F = 0 := by
-  have e : Heun.euler R (Heun.euler R F) = X * (X * d⁄dX R (d⁄dX R F)) + X * d⁄dX R F := by
+  have e : Heun.euler R (Heun.euler R F) = X * (X * d⁄dX (d⁄dX F)) + X * d⁄dX F := by
     rw [euler_apply, euler_apply, Derivation.leibniz, derivative_X, smul_eq_mul, smul_eq_mul]; ring
   rw [IsHeun] at h
   rw [e, euler_apply]
@@ -65,7 +65,7 @@ theorem IsHeun.euler {a q α β γ δ : R} {F : R⟦X⟧} (h : IsHeun a q α β 
 /-- **Gauss's equation is a case of Heun's**: if `δ = α + β + 1 − γ` and `q = aαβ`, then the
 singular point `a` drops out. -/
 theorem IsHeun.gauss {a α β γ : R} {F : R⟦X⟧} (ha : IsUnit a) (h : IsHeun a (a * (α * β)) α β γ (α + β + 1 - γ) F) :
-    X * (X - 1) * d⁄dX R (d⁄dX R F) + (C (α + β + 1) * X - C γ) * d⁄dX R F + C (α * β) * F = 0 := by
+    X * (X - 1) * d⁄dX (d⁄dX F) + (C (α + β + 1) * X - C γ) * d⁄dX F + C (α * β) * F = 0 := by
   have hu : IsUnit (X - C a : R⟦X⟧) := by
     rw [PowerSeries.isUnit_iff_constantCoeff]; simpa using ha
   refine hu.mul_left_cancel ?_
