@@ -1,0 +1,278 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T00:32:09.442629+00:00",
+  "commitSha": "632775fdc74331316d8e6df4a1f0af99f5679f95",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "positronium_ore_powell_tree_ratio_exact",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BoundStateQEDPositroniumLambBridge.positronium_tree_ratio_identity"
+    },
+    {
+      "name": "positronium_ops_positive_and_suppressed_below_pps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.positronium_ops_positive_and_suppressed"
+    },
+    {
+      "name": "positronium_1L_qed_reduces_both_widths",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.positronium_1L_qed_reduces_width"
+    },
+    {
+      "name": "positronium_2L_log_opposite_signs",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.positronium_2L_log_opposite_signs"
+    },
+    {
+      "name": "muonium_hfs_recoil_difference_identity_exact",
+      "computed": "0e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BoundStateQEDPositroniumLambBridge.fermi_hfs_recoil_difference_identity"
+    },
+    {
+      "name": "muonium_hfs_R2_strictly_below_R1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.muonium_hfs_strictly_decreasing_in_mass_ratio"
+    },
+    {
+      "name": "muonium_hfs_elasticity_attenuated_in_unit_interval",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.muonium_hfs_elasticity_attenuation"
+    },
+    {
+      "name": "muonium_breit_positive_kroll_pollock_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.muonium_breit_vs_kroll_pollock_signs"
+    },
+    {
+      "name": "hydrogen_21cm_hfs_monotone_in_mu_p",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.hydrogen_hfs_linear_in_mu_p"
+    },
+    {
+      "name": "lamb_finite_size_cubic_reduced_mass_ratio_exact",
+      "computed": "0e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BoundStateQEDPositroniumLambBridge.finite_size_slope_cubic_reduced_mass_ratio"
+    },
+    {
+      "name": "lamb_muonic_slope_amplification_exceeds_6_million",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.reduced_mass_ordering_and_slope_amplification"
+    },
+    {
+      "name": "muonic_hydrogen_LO_slope_matches_antognini_5_1975",
+      "computed": "4.670007012382082921165349480077475686751867317076446835747074681864373840204036135149e-5",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-4",
+      "source": "LO finite-size slope alpha^4 m_r^3 / (12 (hbar c)^2) vs Antognini et al. (2013)"
+    },
+    {
+      "name": "cloudy_bag_radius_ordering_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU Cloudy Bag proton charge radius bracket (#18949)"
+    },
+    {
+      "name": "muonic_hydrogen_lamb_order_reversing_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.cloudy_bag_bracket_encloses_muonic_lamb_shift"
+    },
+    {
+      "name": "electronic_hydrogen_lamb_order_preserving_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BoundStateQEDPositroniumLambBridge.cloudy_bag_bracket_encloses_electronic_lamb_shift"
+    },
+    {
+      "name": "muonic_lamb_diff_factorization_exact",
+      "computed": "0e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BoundStateQEDPositroniumLambBridge.muonic_lamb_finite_size_diff_factorization"
+    },
+    {
+      "name": "hydrogen_1L_plus_BBF_dominates_lamb_shift",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Bethe-Welton-Kroll-Lamb 1L + Baranger-Bethe-Feynman O(alpha^6) + Layzer O(alpha^7) sign hierarchy"
+    },
+    {
+      "name": "formC_rydberg_frequency_positive_and_consistent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Rydberg frequency c*R_inf = alpha^2 m_e / (4 pi hbar) at Form C 1/alpha"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 106,
+  "computation": "bound-state-qed-positronium-lamb-bridge",
+  "scriptFile": "bound_state_qed_positronium_lamb_bridge_probe.py",
+  "scriptHash": "8ef712fd9572",
+  "scriptCommitSha": "632775fdc74331316d8e6df4a1f0af99f5679f95",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bound_state_qed_positronium_lamb_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bound_state_qed_positronium_lamb_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of BoundStateQEDPositroniumLambBridge.lean: zero-fit Positronium decays (p-Ps, o-Ps), Muonium HFS (R1 vs R2 211 ppb discriminator), Hydrogen 21 cm HFS (QOU mu_p), and Muonic-Hydrogen & Electronic-Hydrogen 2S-2P Lamb shifts at QOU Cloudy Bag r_E^p.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.BoundStateQEDPositroniumLambBridge",
+    "sympy_stage_t2_defects": {
+      "fermi_hfs_recoil_diff_defect": 0,
+      "lamb_finite_size_diff_defect": 0,
+      "reduced_mass_diff_defect": 0,
+      "lamb_rational_constants_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "cR_inf_Hz_formC": "3289841960644623.798810361003299118346325439025902039045587618264850170577932555990871",
+      "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_mu_over_m_e_R2_q0": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "m_mu_over_m_e_R1_CODATA": "206.7682827000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "rE_p_cloudy_bag_GT_fm": "0.8375824145273821554865219197421796057779876190830250198675380845330232349467010805816",
+      "rE_p_cloudy_bag_mid_fm": "0.8414333236076794573566085245269091320153637061431163405484607731367463983394367234539",
+      "rE_p_cloudy_bag_hbar_q_fm": "0.8452842326879767592266951293116386582527397932032076612293834617404695617321723663263",
+      "mu_p_two_body_pion_cloud_nm": "2.811493870000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "positronium_decays_85dps": {
+      "Gamma0_pPs_us_inv": "8032.502913429845007640438127885831070739783527062938004318738125718032960768628944961",
+      "Gamma1L_pPs_us_inv": "7985.249546109744146410582010217329937167434715883607665005100439385234824469584045228",
+      "Gamma_pPs_2L_3Llog_us_inv": "7989.644736437195091137255578021676956368235006783418167192401148964765341326554683969",
+      "Gamma0_oPs_us_inv": "7.211167099232075273180374881093644297171018907903390800784766767106052341334972799197",
+      "Gamma1L_oPs_us_inv": "7.038863987167161982103769811933239431820185073515236289370476125420995284849896841504",
+      "Gamma_oPs_2L_3Llog_us_inv": "7.039947590521854813525599704491114679894581465388520491661171877029275081337047234863",
+      "tree_ratio_oPs_over_pPs": "0.0008977484573551106511337751693424592518470028933612295270980804835187470651392003968101"
+    },
+    "muonium_and_hydrogen_hfs_85dps": {
+      "E_F_Mu_R1_MHz": "4453.838992470931930478403924521431126861013984702181819781404979835423952909592036049",
+      "E_F_Mu_R2_MHz": "4453.838065376797178872891035764109261967777381693689003784723393781771077349537573671",
+      "nu_Mu_R1_analytic_MHz": "4463.297783077225355497643692916616491598363589594730558426252387451686038869178259886",
+      "nu_Mu_R1_full_MHz": "4463.302777077225355497643692916616491598363589594730558426252387451686038869178259886",
+      "nu_Mu_R2_analytic_MHz": "4463.296854151837898832413737103405170199610830318427864263678231023062305868185668442",
+      "nu_Mu_R2_full_MHz": "4463.301848151837898832413737103405170199610830318427864263678231023062305868185668442",
+      "R2_minus_R1_shift_kHz": "-0.9289253874566652299558132113213987527592763026941625741564286237330009925914436584254",
+      "R2_minus_R1_shift_ppb": "-208.1251113474690212001313750012885566189470715929441552592946789138390505367195105603",
+      "mass_ratio_elasticity_at_R1": "0.9855608374819570090233026698641524652694258419646648020352530930362259763722829288226",
+      "nu_H21_qou_mup_MHz": "1429.969363761343626494720315266823178126502236332466404936745763797197551389207839647",
+      "nu_H21_codata_mup_MHz": "1420.485451914970419728055159233714979775623437148339046133603246851256470010687621594"
+    },
+    "lamb_shift_muH_and_H_85dps": {
+      "C_FS_muH_LO_meV_per_fm2": "5.197453299929876179170788346505199225243132481326829235531642529253181356261597959639",
+      "C_FS_H_LO_MHz_per_fm2": "0.1954844158098572481342130977986388398614887785686630055991656253098648320254053133605",
+      "cubic_reduced_mass_amplification": "6428842.992100785921106854874548367621456965877628135909923735093363259890450648965066",
+      "E_muH_QOU_CB_GT_meV": "202.3994771658663471584305409643074693811060569754687091315720931325489663662226557397",
+      "E_muH_QOU_CB_mid_meV": "202.3656775259500474279673438114523635300899042681137623769197121690582257998076342682",
+      "E_muH_QOU_CB_hbar_q_meV": "202.3317228436034616895145647588485332745553573500810555854857760453891144780244530126",
+      "E_muH_old_CODATA14_08751_meV": "202.0635804477250000000000000000000000000000000000000000000000000000000000000000000000",
+      "E_H_1L_Bethe_MHz": "1050.586802939027122128109248002680154626803214371345478404011569704147218169109599028",
+      "E_H_BBF_a6_MHz": "7.128835531603037896790806140843058900983814298011957652690898259059958965384111818869",
+      "E_H_analytic_trunc_plus_FS_mid_MHz": "1057.946451652577920425742453978202828685642239982810239206594034676486553487151342850",
+      "E_H_QOU_CB_GT_MHz": "1057.843740977870256745292881242298689981222131421018994820296240711808767886296589730",
+      "E_H_QOU_CB_mid_MHz": "1057.845004928681088191518571836060384418593314922430290455997635854352801468865952931",
+      "E_H_QOU_CB_hbar_q_MHz": "1057.846274677364499303127421532791983353687944993031541485651727098295286914712656955"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental measurements recorded for zero-fit comparison ONLY; never asserted.",
+      "positronium": {
+        "pPs_exp_AlRamadhanGidley1994_us_inv": "7990.9(1.7)",
+        "pPs_pull_sigma": "-0.7383903311",
+        "oPs_exp_VZG2003_Kataoka2009_us_inv": "7.0401(7)",
+        "oPs_pull_sigma": "-0.2177278259"
+      },
+      "muonium_HFS_LAMPF1999": {
+        "exp_MHz": "4463.302776(51)",
+        "R1_full_diff_Hz": "1.077225355",
+        "R2_full_diff_Hz": "-927.8481621",
+        "R2_minus_R1_Hz": "-928.9253875"
+      },
+      "muonic_hydrogen_CREMA2013": {
+        "exp_meV": "202.3706(23)",
+        "CREMA_inside_QOU_CB_bracket": true,
+        "mid_diff_meV": "-0.004922474050",
+        "mid_rel_pct": "-0.002432405720",
+        "collapse_vs_old_CODATA14_factor": "62.37098442"
+      },
+      "electronic_hydrogen_2S2P_PDG2024": {
+        "exp_MHz": "1057.845(9)",
+        "GT_pull_sigma": "-0.1398913477",
+        "mid_pull_sigma": "0.0005476312320",
+        "hbar_q_pull_sigma": "0.1416308183"
+      }
+    }
+  }
+}
