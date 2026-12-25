@@ -1348,6 +1348,7 @@ import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.ColourVacuumRingGrowth
+import QOU.BraidsAndKnots.ColourRingNoetherian
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
