@@ -94,38 +94,58 @@ include hq in
 theorem D_eq : s1 q (hh q) * s2 q (hh q) * s3 q (hh q) = Dm q := by
   (ext i j; fin_cases i <;> fin_cases j <;>
     simp [Dm, D2m, Fm, F2m, F3m, Wm, s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    field_simp <;> ring)
+    first | ring1 |
+      linear_combination (-1 : R) * mul_inv_cancel₀ hq |
+      linear_combination (-q) * mul_inv_cancel₀ hq |
+      linear_combination (-q⁻¹) * mul_inv_cancel₀ hq |
+      linear_combination q ^ 2 * mul_inv_cancel₀ hq |
+      linear_combination q * mul_inv_cancel₀ hq |
+      linear_combination (1 : R) * mul_inv_cancel₀ hq |
+      linear_combination (-q ^ 2) * mul_inv_cancel₀ hq |
+      linear_combination q⁻¹ * mul_inv_cancel₀ hq |
+      linear_combination (q ^ 2 - 1) * mul_inv_cancel₀ hq |
+      linear_combination (1 - q ^ 2) * mul_inv_cancel₀ hq)
 
 include hq hq2 hq4 in
 theorem D2_eq : Dm q * Dm q = D2m q := by
   (ext i j; fin_cases i <;> fin_cases j <;>
     simp [Dm, D2m, Fm, F2m, F3m, Wm, s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    field_simp <;> ring)
+    first | ring1 |
+      linear_combination (-1 : R) * mul_inv_cancel₀ hq |
+      linear_combination (-q) * mul_inv_cancel₀ hq |
+      linear_combination (-q⁻¹) * mul_inv_cancel₀ hq |
+      linear_combination q ^ 2 * mul_inv_cancel₀ hq |
+      linear_combination q * mul_inv_cancel₀ hq |
+      linear_combination (1 : R) * mul_inv_cancel₀ hq |
+      linear_combination (-q ^ 2) * mul_inv_cancel₀ hq |
+      linear_combination q⁻¹ * mul_inv_cancel₀ hq |
+      linear_combination (q ^ 2 - 1) * mul_inv_cancel₀ hq |
+      linear_combination (1 - q ^ 2) * mul_inv_cancel₀ hq)
 
 include hq hq2 hq4 in
 theorem F_eq : D2m q * D2m q = Fm q := by
   (ext i j; fin_cases i <;> fin_cases j <;>
     simp [Dm, D2m, Fm, F2m, F3m, Wm, s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    field_simp <;> ring)
+    ring1)
 
 include hq hq2 hq4 in
 theorem F2_eq : Fm q * Fm q = F2m q := by
   (ext i j; fin_cases i <;> fin_cases j <;>
     simp [Dm, D2m, Fm, F2m, F3m, Wm, s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    field_simp <;> ring)
+    ring1)
 
 include hq hq2 hq4 in
 theorem F3_eq : Fm q * F2m q = F3m q := by
   (ext i j; fin_cases i <;> fin_cases j <;>
     simp [Dm, D2m, Fm, F2m, F3m, Wm, s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    field_simp <;> ring)
+    ring1)
 
 include hq hq2 hq4 in
 theorem F_minpoly :
     F3m q - (q ^ 12 + q ^ 4 + 1) • F2m q + (q ^ 16 + q ^ 12 + q ^ 4) • Fm q
       - (q ^ 16) • (1 : Matrix (Fin 6) (Fin 6) R) = 0 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [F3m, F2m, Fm, Matrix.one_apply] <;> field_simp <;> ring
+    simp [F3m, F2m, Fm, Matrix.one_apply] <;> ring1
 
 include hq hq2 hq4 h4 h8 h12 in
 theorem W_eq :
@@ -157,23 +177,27 @@ theorem W_eq :
 include hq hq2 hq4 in
 theorem W_init_sum : Wm q 2 2 + Wm q 4 4 + Wm q 5 5 =
     (q ^ 12 + q ^ 10 + 2 * q ^ 8 + 5 * q ^ 4 + q ^ 2 + 2) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-  simp [Wm]; field_simp; ring
+  simp [Wm]; simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (-(q ^ 4 + 1)⁻¹*(q^4 + 1)*(q^6 - q^4 + q^2 + 1)) * mul_inv_cancel₀ hq2
 
 include hq hq2 hq4 in
 theorem W_final_sum : Wm q 0 0 + Wm q 1 1 + Wm q 3 3 =
     2 * q ^ 2 * (q ^ 6 + 3 * q ^ 4 + 2) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-  simp [Wm]; field_simp; ring
+  simp [Wm]; simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (-2*(q ^ 4 + 1)⁻¹*q^2*(q^4 + 1)) * mul_inv_cancel₀ hq2
 
 include hq hq2 hq4 in
 theorem D2_init_sum :
     (Wm q * bBor q (hh q)) 2 2 + (Wm q * bBor q (hh q)) 4 4 + (Wm q * bBor q (hh q)) 5 5 =
       -(q^20 - 4*q^18 + 4*q^16 - 10*q^14 + 10*q^12 - 15*q^10 + 9*q^8 - 10*q^6 + 5*q^4 - 3*q^2 + 1)/(q^6*(q^2 + 1)*(q^4 + 1)) := by
-  simp [Wm, bBor, ma, ma2, Matrix.mul_apply, Fin.sum_univ_succ]; field_simp; ring
+  simp [Wm, bBor, ma, ma2, Matrix.mul_apply, Fin.sum_univ_succ]; simp only [div_eq_mul_inv, mul_inv]
+  linear_combination ((q ^ 2 + 1)⁻¹*(q ^ 4 + 1)⁻¹*(q^19*q⁻¹^5 + q^18*q⁻¹^4 - 4*q^17*q⁻¹^5 + q^17*q⁻¹^3 - 4*q^16*q⁻¹^4 + q^16*q⁻¹^2 + 4*q^15*q⁻¹^5 - 4*q^15*q⁻¹^3 + q^15*q⁻¹ + 4*q^14*q⁻¹^4 - 4*q^14*q⁻¹^2 + q^14 - 10*q^13*q⁻¹^5 + 4*q^13*q⁻¹^3 - 6*q^13*q⁻¹ - 10*q^12*q⁻¹^4 + 11*q^12*q⁻¹^2 + 4*q^12 + 10*q^11*q⁻¹^5 - 19*q^11*q⁻¹^3 - 16*q^11*q⁻¹ + 15*q^10*q⁻¹^4 + 18*q^10*q⁻¹^2 + 2*q^10 - 16*q^9*q⁻¹^5 - 10*q^9*q⁻¹^3 - 4*q^9*q⁻¹ - 8*q^8*q⁻¹^4 - 7*q^8*q⁻¹^2 + 4*q^8 + 8*q^7*q⁻¹^5 + 6*q^7*q⁻¹^3 - 17*q^7*q⁻¹ - 2*q^6*q⁻¹^4 + 26*q^6*q⁻¹^2 + 3*q^6 - 8*q^5*q⁻¹^5 - 30*q^5*q⁻¹^3 - 16*q^5*q⁻¹ + 10*q^4*q⁻¹^4 + 11*q^4*q⁻¹^2 + 2*q^4 + q^3*q⁻¹^5 - 5*q^3*q⁻¹^3 - 8*q^3*q⁻¹ + 8*q^2*q⁻¹^2 - 2*q*q⁻¹^5 - 7*q*q⁻¹^3 - 2*q*q⁻¹ + 2*q⁻¹^4)) * mul_inv_cancel₀ hq + ((q ^ 4 + 1)⁻¹*q*(q^13 - 3*q^12*q⁻¹ + 3*q^11*q⁻¹^2 - q^11 - q^10*q⁻¹^3 + 2*q^10*q⁻¹ - 3*q^9*q⁻¹^2 + q^8*q⁻¹^3 - q^8*q⁻¹ + 6*q^7*q⁻¹^2 + 2*q^7 - 6*q^6*q⁻¹^3 - 6*q^6*q⁻¹ + 2*q^5*q⁻¹^4 - q^5 + 4*q^4*q⁻¹^3 + q^4*q⁻¹ - 2*q^3*q⁻¹^4 + 3*q^3*q⁻¹^2 + q^3 - 5*q^2*q⁻¹^3 - 4*q^2*q⁻¹ + 2*q*q⁻¹^4 + 3*q*q⁻¹^2 - q⁻¹^3 - q⁻¹)) * mul_inv_cancel₀ hq2
 
 include hq hq2 hq4 in
 theorem D2_final_sum :
     (Wm q * bBor q (hh q)) 0 0 + (Wm q * bBor q (hh q)) 1 1 + (Wm q * bBor q (hh q)) 3 3 =
       -2*(q^16 - 3*q^14 + 3*q^12 - 8*q^10 + 6*q^8 - 7*q^6 + 4*q^4 - 3*q^2 + 1)/(q^4*(q^2 + 1)*(q^4 + 1)) := by
-  simp [Wm, bBor, ma, ma2, Matrix.mul_apply, Fin.sum_univ_succ]; field_simp; ring
+  simp [Wm, bBor, ma, ma2, Matrix.mul_apply, Fin.sum_univ_succ]; simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (2*(q ^ 2 + 1)⁻¹*(q ^ 4 + 1)⁻¹*(q^15*q⁻¹^3 + q^14*q⁻¹^2 - 3*q^13*q⁻¹^3 + q^13*q⁻¹ - 3*q^12*q⁻¹^2 + q^12 + 3*q^11*q⁻¹^3 - 3*q^11*q⁻¹ + 4*q^10*q⁻¹^2 - 11*q^9*q⁻¹^3 + q^9*q⁻¹ + 3*q^8*q⁻¹^4 - 9*q^8*q⁻¹^2 + q^8 - q^7*q⁻¹^5 + 7*q^7*q⁻¹^3 - 6*q^7*q⁻¹ + 3*q^6*q⁻¹^2 - 4*q^5*q⁻¹^3 - q^5*q⁻¹ - q^4*q⁻¹^4 - q^3*q⁻¹^3 - 2*q^3*q⁻¹ + 3*q^2*q⁻¹^4 - q*q⁻¹^5 - q⁻¹^4)) * mul_inv_cancel₀ hq + (2*(q ^ 4 + 1)⁻¹*q^2*(q^8 - q^7*q⁻¹^3 - 3*q^7*q⁻¹ + 3*q^6*q⁻¹^4 + 3*q^6*q⁻¹^2 - 3*q^5*q⁻¹^5 - q^5*q⁻¹ + q^4*q⁻¹^6 - 3*q^4*q⁻¹^4 + 3*q^3*q⁻¹^5 - q^3*q⁻¹^3 - q^2*q⁻¹^6 + 3*q^2*q⁻¹^4 - 3*q*q⁻¹^5 - q*q⁻¹ + q⁻¹^6)) * mul_inv_cancel₀ hq2
 
 end QOU.QBeta.H4YoungChannelCert

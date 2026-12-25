@@ -98,7 +98,8 @@ theorem a_braid : a q 0 * a q 1 * a q 0 - a q 0 = a q 1 * a q 0 * a q 1 - a q 1 
   simp only [a, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     smul_add, mul_assoc]
   rw [hb', h0, h1]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> first | ring1 | linear_combination mul_inv_cancel₀ hq |
+    linear_combination -mul_inv_cancel₀ hq
 
 /-- `x = a₀a₁a₀ − a₀`, the unnormalised `q`-symmetriser of `H₃`. -/
 noncomputable def symm3 : H := a q 0 * a q 1 * a q 0 - a q 0
@@ -174,9 +175,9 @@ theorem jimboTrace_symm3 (hω : q ^ 4 + q ^ 2 + 1 = 0) : jimboTrace q hq 2 (symm
   have hT : ∀ n x, jimboTrace q hq n x = T.tr n x := fun _ _ => rfl
   set b : Hecke K q q⁻¹ 1 := Hecke.σ K q q⁻¹ 1 (Fin.last 0) + q⁻¹ • 1 with hb
   have hb0 : T.tr 1 b = 0 := by
-    rw [hb, map_add, map_smul, T.param_eq, T.tr_one, smul_eq_mul, mul_one]
-    field_simp
-    linear_combination hω
+    rw [hb, map_add, map_smul, T.param_eq, T.tr_one, smul_eq_mul, mul_one, div_eq_mul_inv]
+    linear_combination q⁻¹ * (q ^ 2 + 1)⁻¹ * hω - (q ^ 2 + 1)⁻¹ * q ^ 3 * mul_inv_cancel₀ hq
+      - q⁻¹ * mul_inv_cancel₀ hq21
   have ha0 : T.tr 2 (a q 0) = 0 := by rw [a_zero_eq_incl, ← hb, T.tr_incl, hb0]
   have ha01 : T.tr 2 (a q 0 * a q 1) = 0 := by
     rw [a_zero_eq_incl, ← hb, a_one_eq, mul_add, map_add, T.tr_markov, mul_smul_comm, mul_one,
@@ -225,8 +226,7 @@ theorem jimbo_symm3_ne_zero (hω : q ^ 4 + q ^ 2 + 1 = 0) : jimbo q hq 2 (symm3 
   have h1 := jimbo_symm3_apply q hq
   rw [h, Matrix.zero_apply] at h1
   have h2 : q ^ 2 + 1 = 0 := by
-    field_simp at h1
-    linear_combination -h1
+    linear_combination -q * h1 - mul_inv_cancel₀ hq
   exact sq_add_one_ne_zero q hω h2
 
 end Matrix
@@ -241,7 +241,7 @@ through `H/rad ≃ TL`, which needs `q` generic.) -/
 theorem jimbo_eq_tlRep_comp (m : ℕ) :
     jimbo q hq m
       = (tlRep (R := K) q q⁻¹ m (mul_inv_cancel₀ hq)).comp
-          ((skeinToTL hq m (δ := q + q⁻¹) (by field_simp)).comp (theta q hq m)) := by
+          ((skeinToTL hq m (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq m)) := by
   apply Hecke.hom_ext
   intro i
   rw [AlgHom.comp_apply, AlgHom.comp_apply, skeinToTL_theta_σ, map_sub, AlgHom.commutes,
@@ -254,7 +254,7 @@ symmetriser `x = a₀a₁a₀ − a₀ ∈ H₃` lies in the radical of the Jimb
 conditions are equivalent (`TLKernelEquality.theta_mem_tlKernelPulled_iff`). -/
 theorem not_rad_le_tlKernel_rootOfUnity (hω : q ^ 4 + q ^ 2 + 1 = 0) :
     ∃ x : Hecke K q q⁻¹ 2, (∀ y, jimboTrace q hq 2 (x * y) = 0) ∧ jimbo q hq 2 x ≠ 0 ∧
-      theta q hq 2 x ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by field_simp) := by
+      theta q hq 2 x ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
   refine ⟨symm3 q, symm3_mem_rad q hq hω, jimbo_symm3_ne_zero q hq hω, fun hx => ?_⟩
   apply jimbo_symm3_ne_zero q hq hω
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker] at hx

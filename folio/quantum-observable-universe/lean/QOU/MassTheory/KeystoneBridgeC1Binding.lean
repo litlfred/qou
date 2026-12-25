@@ -81,8 +81,7 @@ theorem period_carrier_strip (f : ℕ → ℚ) (m : ℕ) :
   have hm1 : ((m : ℚ) + 1) ≠ 0 := by positivity
   have hfac : ((m + 1).factorial : ℚ) = ((m : ℚ) + 1) * (m.factorial : ℚ) := by
     rw [Nat.factorial_succ]; push_cast; ring
-  rw [hfac]
-  field_simp
+  rw [hfac, ← div_div, div_mul_cancel₀ _ hm]
 
 /-- **Keystone bridge C1 ↔ binding (classical fibre) — PROVED.**
     For any sequence `f` with the involution recurrence
@@ -113,7 +112,10 @@ theorem keystone_bridge_binding_classical (f : ℕ → ℚ) (me : ℚ)
     push_cast at h
     linarith [h]
   rw [hr, hfac2, hfac1]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination me * (f (n + 2) + ((n : ℚ) + 2) * f (n + 1)) * ((n : ℚ) + 2)⁻¹
+      * ((n : ℚ) + 1)⁻¹ * (n.factorial : ℚ)⁻¹ * mul_inv_cancel₀ hn3
+    + me * f (n + 1) * ((n : ℚ) + 1)⁻¹ * (n.factorial : ℚ)⁻¹ * mul_inv_cancel₀ hn2
 
 /-- **Keystone bridge C1 ↔ binding (q-lift) — PROVED.**
     Over a field with non-vanishing q-integers, for any q-na-Stokes numerator `S`
@@ -125,28 +127,37 @@ theorem keystone_bridge_binding_classical (f : ℕ → ℚ) (me : ℚ)
     — with `c(q) = 1`, no free constant. At `q = 1` (`qint 1 k = k`) this is the
     classical bridge above. The q-lift uses the q-natural period `S/[n]_q`; see
     the audit for the plain-`/n` vs `/[n]_q` definitional note. -/
+theorem keystone_bridge_binding_qliftR {R : Type*} [CommRing R] (q : R) (me : R)
+    (S : ℕ → R) (hq : ∀ k, 1 ≤ k → IsUnit (qint q k))
+    (hrec : ∀ n, S (n + 2) = S (n + 1) + qint q (n + 1) * S n) (n : ℕ) :
+    qint q (n + 3) * (me * (S (n + 3) * Ring.inverse (qint q (n + 3)))
+        * Ring.inverse (qfact q (n + 2)))
+      = me * (S (n + 2) * Ring.inverse (qint q (n + 2))) * Ring.inverse (qfact q (n + 1))
+        + me * (S (n + 1) * Ring.inverse (qint q (n + 1))) * Ring.inverse (qfact q n) := by
+  have hf2 : qfact q (n + 2) = qint q (n + 2) * (qint q (n + 1) * qfact q n) := rfl
+  have hf1 : qfact q (n + 1) = qint q (n + 1) * qfact q n := rfl
+  have hr : S (n + 3) = S (n + 2) + qint q (n + 2) * S (n + 1) := by
+    have h := hrec (n + 1)
+    rw [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl] at h
+    exact h
+  have e2 := Ring.mul_inverse_cancel _ (hq (n + 2) (by omega))
+  have e3 := Ring.mul_inverse_cancel _ (hq (n + 3) (by omega))
+  rw [hr, hf2, hf1]
+  simp only [Ring.mul_inverse_rev]
+  linear_combination
+    me * (S (n + 2) + qint q (n + 2) * S (n + 1)) * Ring.inverse (qint q (n + 2))
+        * Ring.inverse (qint q (n + 1)) * Ring.inverse (qfact q n) * e3
+      + me * S (n + 1) * Ring.inverse (qint q (n + 1)) * Ring.inverse (qfact q n) * e2
+
+/-- The field form of `keystone_bridge_binding_qliftR`. -/
 theorem keystone_bridge_binding_qlift {K : Type*} [Field K] (q : K) (me : K)
     (S : ℕ → K) (hq : ∀ k, 1 ≤ k → qint q k ≠ 0)
     (hrec : ∀ n, S (n + 2) = S (n + 1) + qint q (n + 1) * S n) (n : ℕ) :
     qint q (n + 3) * (me * (S (n + 3) / qint q (n + 3)) / qfact q (n + 2))
       = me * (S (n + 2) / qint q (n + 2)) / qfact q (n + 1)
         + me * (S (n + 1) / qint q (n + 1)) / qfact q n := by
-  have hfz : ∀ m, qfact q m ≠ 0 := by
-    intro m
-    induction m with
-    | zero => simp [qfact]
-    | succ k ih => exact mul_ne_zero (hq (k + 1) (Nat.succ_le_succ (Nat.zero_le k))) ih
-  have hq1 : qint q (n + 1) ≠ 0 := hq (n + 1) (by omega)
-  have hq2 : qint q (n + 2) ≠ 0 := hq (n + 2) (by omega)
-  have hq3 : qint q (n + 3) ≠ 0 := hq (n + 3) (by omega)
-  have hf2 : qfact q (n + 2) = qint q (n + 2) * qfact q (n + 1) := rfl
-  have hf1 : qfact q (n + 1) = qint q (n + 1) * qfact q n := rfl
-  have hr : S (n + 3) = S (n + 2) + qint q (n + 2) * S (n + 1) := by
-    have h := hrec (n + 1)
-    rw [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl] at h
-    exact h
-  rw [hr, hf2, hf1]
-  field_simp
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    keystone_bridge_binding_qliftR q me S (fun k hk => (hq k hk).isUnit) hrec n
 
 /-- **Concrete discharge on the involution numbers.** `involutionNumber`
     satisfies the involution recurrence by `rfl`, so `keystone_bridge_binding_classical`

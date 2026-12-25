@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-deformation-gluing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-deformation-gluing",
+  "kind": "proposition",
+  "title": "Twisted deformations over an adic parameter ring glue, uniquely up to gauge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-twisted-associative-deformation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-deformation-gluing"
+  ],
+  "tags": [
+    "yekutieli",
+    "twisted-deformation",
+    "global-gluing",
+    "gauge",
+    "cech-cohomology"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.global_gluing",
+  "text": "twisted-deformation-gluing.md",
+  "provenance": "authored"
+}

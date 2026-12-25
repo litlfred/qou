@@ -1,0 +1,83 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/s5-genus-four-signature",
+    "path": "folio/quantum-observable-universe/brings-surface/s5-genus-four-signature"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d51da2039463",
+          "ts": "f5b492a797b5",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
+        "evidence": "Italic (i)-(iv) match free_hypermap_genus_four_character: V.prod=1, closure{x|x∈V}=⊤, (V.map orderOf).Perm [2,4,5] (so |V|=3), ∀ g≠1, 2 − Σ fixCount x (orderOf x) g = 2ψ g, Σψ²=120. fix_x(g) matches ChevalleyWeilS5.fixCount (Fin (ord x) powers = ⟨x⟩; Nat division exact since the set is right-<x>-invariant); ψ = sign·(#Fix−1) matches. Narrative matches route: rh + branch_sum_zero_or_ge forces h=0, B=246; orders_genus_four; genus0_product_one + hol_eq_top + filter ≠1; parity (sign_four, sign_five, cycleType_two) and fixCount_conj_c reduce to c1,c2,c3; cwTrace_eq; psi_norm by decide.",
+        "notes": "Minor: 'That value is checked against 2ψ(g) on every g≠1' — Lean (cwTrace_eq) checks the seven class representatives and uses cwTrace_conj/psi_conj; suggest 'Both sides are class functions of g, so it suffices to compare them on one representative of each of the six non-trivial conjugacy classes, a finite check.' Context paragraph (W⊗sgn is a character, Chevalley–Weil reading) correctly framed as cited/reading. S5GenusFourSignature.olean not in build cache: compile before merge."
+      },
+      {
+        "field_hash": {
+          "md": "d51da2039463",
+          "ts": "f5b492a797b5",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
+        "evidence": "Statement (i)-(iv) matches free_hypermap_genus_four_character: V.prod=1, closure=top, orders Perm [2,4,5], 2 - sum fixCount x (orderOf x) g = 2 psi g for g!=1, sum psi^2 = 120; fix_x(g) and psi definitions match ChevalleyWeilS5.fixCount/psi. Narrative route = Lean: euler+Sys.rh, branch_sum_zero_or_ge forces h=0, B=246, orders_genus_four, genus0_product_one + hol_eq_top, filter trivial entries; parity (sign_four, sign_five, cycleType_two) forces transposition/4-cycle/5-cycle; fixCount_conj_c reduces to c1,c2,c3; cwTrace_eq class-representative decide; psi_norm decide. Chevalley-Weil/H^1 trace reading explicitly excluded from the statement.",
+        "notes": "Re-review of revised block. Lefschetz/cell-count and W(x)sgn irreducibility interpretations are framed as reading with citations; no overclaim. Arithmetic step 'h>=1 => B<=6 => B=0' correct."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d51da2039463",
+          "ts": "f5b492a797b5",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
+        "evidence": "Non-vacuous existential with content-bearing conjuncts (product, generation, orders, character identity on all g≠1, norm); no sorry/axiom/native_decide in file or cone; derived signature, not assumed. Narrative explains why genus 4 leaves no room (B=246 only as 60+90+96) and why parity fixes cycle types.",
+        "notes": "Lean H1-trace identification explicitly disclaimed in both Lean docstring and .md."
+      },
+      {
+        "field_hash": {
+          "md": "d51da2039463",
+          "ts": "f5b492a797b5",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
+        "evidence": "S5GenusFourSignature + ChevalleyWeilS5 cone sorry/axiom/native_decide-free (comment-stripped scan); kernel decide on finite S5 checks. Conclusion is substantive existence of a concrete branch-data list with proved character identity; not a placeholder.",
+        "notes": "Narrative opens with the mechanism (no room in RH at g=4) and connects each step."
+      }
+    ]
+  }
+}

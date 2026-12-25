@@ -190,6 +190,8 @@ export default chapter({
         "atom-word",
         "isotope-word",
         "stable-atom",
+        "frobenius-positivity-separation",
+        "frobenius-positivity-separation-proof",
         "row2-coulson-bent-and-bcs-alpha-preformation",
         "row2-coulson-bent-and-bcs-alpha-preformation-proof",
         "surface-symmetry-skin-and-alpha-quartet",

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "clark-voight2019",
+  "type": "article-journal",
+  "title": "Algebraic curves uniformized by congruence subgroups of triangle groups",
+  "author": [
+    {
+      "family": "Clark",
+      "given": "Pete L."
+    },
+    {
+      "family": "Voight",
+      "given": "John"
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "371",
+  "issue": "1",
+  "DOI": "10.1090/tran/7139",
+  "URL": "https://doi.org/10.1090/tran/7139",
+  "number": "arXiv:1506.01371"
+}

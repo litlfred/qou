@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-no-s5-regular-map-on-torus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-s5-regular-map-on-torus",
+  "kind": "proposition",
+  "title": "No regular map with automorphism group S5 lies on the torus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-s5-no-euclidean-generating-vector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-no-s5-regular-map-on-torus"
+  ],
+  "cites": [
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "symmetric-group",
+    "torus",
+    "euler-characteristic"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.S5RegularMapTorus.no_S5_regular_map_on_torus",
+  "text": "no-s5-regular-map-on-torus.md",
+  "provenance": "authored"
+}
