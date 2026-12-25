@@ -5011,6 +5011,7 @@ import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
+import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
 import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
@@ -5030,6 +5031,7 @@ import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
+import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
 import QOU.StandardModel.WritheLevelParity
@@ -12559,3 +12561,5 @@ import QOU.StandardModel.NTableWave6WaveBHardRoots
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
 import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
+import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
+import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
