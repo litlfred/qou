@@ -24,13 +24,13 @@ $$
 
 Using the explicit q-hook values for partitions of 3:
 
-- $\dim_q V_{(3)} = 1$ (single-row Young diagram, all hooks contribute trivially)
+- $\dim_q V_{(3)} = 1$ (single-row Young diagram: its hooks $3, 2, 1$ exhaust $[3]_q!$)
 - $\dim_q V_{(2,1)} = [2]_q = q + q^{-1}$ (standard rep at H_3; q-hook computation)
 - $\dim_q V_{(1,1,1)} = 1$ (single-column, conjugate of $V_{(3)}$)
 
 Their sum is $2 + q + q^{-1}$. Dividing by 3 yields $(2 + q + q^{-1})/3 = (q^2 + 2q + 1)/(3q) = (q+1)^2/(3q)$.
 
-This constitutes a pure polynomial-ring identity over $\mathbb{R}_{>0}$ once the $q^{-1}$ denominators are cleared.
+This is an identity in $\mathbb{Z}[\tfrac13][q, q^{-1}]$.
 
 **q-usage discipline**
 

@@ -1,10 +1,10 @@
-The $q$-momentum is the braid writhe of the canonical representative, weighted by the Hecke deformation parameter:
+The $q$-momentum weights each crossing of the canonical representative by the $q$-integer of its sign, and the result is the braid writhe:
 
 $$
-  p_q(\beta) = \sum_{j=1}^{k} \epsilon_j = w(\beta).
+  p_q(\beta) = \sum_{j=1}^{k} [\epsilon_j]_q = \sum_{j=1}^{k} \epsilon_j = w(\beta).
 $$
 
-On that domain, $[+1]_q = 1$ and $[-1]_q = -1$ *exactly*. Each crossing contributes precisely its sign, and the $q$-momentum coincides with the classical writhe $w(\beta)$ for all such $q$ — not only in the limit $q \to 1$ (where the removable $0/0$ singularity of $[\pm 1]_q$ takes the same values $\pm 1$). The $q$-deformation operates trivially at single crossings; it would distinguish multi-strand contributions $|\epsilon| \geq 2$, but these do not occur in a braid word.
+For $q \neq \pm 1$, the domain of [the definition](#def:q-momentum), $[+1]_q = 1$ and $[-1]_q = -1$ *exactly*. Each crossing contributes precisely its sign, and the $q$-momentum coincides with the classical writhe $w(\beta)$ for all such $q$ — not only in the limit $q \to 1$ (where the removable $0/0$ singularity of $[\pm 1]_q$ takes the same values $\pm 1$). The $q$-deformation operates trivially at single crossings; it would distinguish multi-strand contributions $|\epsilon| \geq 2$, but these do not occur in a braid word.
 
 **Equivalently**, the $q$-momentum is the trace of the braid in the fundamental representation of $H_n(R, q)$:
 

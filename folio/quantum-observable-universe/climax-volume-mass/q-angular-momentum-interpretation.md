@@ -14,7 +14,7 @@ This differs from the classical $[J_+, J_-] = 2J_z$: $2J_z$ is replaced by its $
 
 **Connection to the Jones polynomial.**
 
-The Jones polynomial $J_K(q)$ of a knot $K$ is the quantum trace over the spin-$\tfrac{1}{2}$ representation:
+The Jones polynomial $J_K(q)$ of a knot $K$ is, up to the writhe and strand normalisation of [the Jones–Markov theorem](#thm:jones-markov-trace), the quantum trace over the spin-$\tfrac{1}{2}$ representation:
 
 $$
   J_K(q) =  \mathrm{tr}_{V_{1/2}}(\rho(\beta))
@@ -47,4 +47,4 @@ $$
   J_q^2(\mathcal{N}) =  [J]_q  [J+1]_q
 $$
 
-Here $J$ is the spin fixed by the link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$.
+Here $J$ is the spin fixed by the link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with loop value $\delta = q + q^{-1}$.

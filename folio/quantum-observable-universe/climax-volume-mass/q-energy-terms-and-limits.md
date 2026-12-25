@@ -17,7 +17,7 @@ At a single :refterm[brane]{#brane} level, its magnitude equals $|\mathrm{tr}_M(
 | Limit | $\mathfrak{E}_q(K)$ (aether mass chart) |
 |-------|-------|
 | $q = 1$ (classical) | $j(j+1) \cdot 0 + w^2 \cdot 0 + \mathfrak{S}_1 = \mathfrak{S}_1$ |
-| $q \to \infty$ (deep-quantum) | $J_q^2 \to q^{2j+1}, \; p_q \to w \cdot q, \; \mathfrak{S}_q \to \infty$ |
+| $q \to \infty$ (deep-quantum) | $J_q^2 \sim q^{2j-1}, \; p_q = w, \; \mathfrak{S}_q \to \infty$ |
 | Rest frame ($p_q = 0, J_q = 0$) | $\mathfrak{S}_q(K) = \mathfrak{m}(K)$ (rescaled to $\mathfrak{m}(K)\,c_q^2$ in the causal-cone chart) |
 
 **Distinction from crossing energy.**

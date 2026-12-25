@@ -12,7 +12,7 @@ $$
   \right|,
 $$
 
-*where $w_\lambda(q) = d_q(\lambda)^2 / [k]_q!$ is the Wedderburn weight, $d_\lambda(q) = \dim_q V_\lambda$ is the quantum dimension, and $y_0 = 1/[k]_q! = \min_\lambda\, w_\lambda/d_\lambda$ is the dual threshold across partitions of $k$, attained with zero shadow price ($u_\lambda = 0$) on the $1$-dimensional $(k)$ and $(1^k)$ representations.*
+*where $w_\lambda(q) = d_\lambda(q)^2 / [k]_q!$ is the Wedderburn weight, $d_\lambda(q) = \dim_q V_\lambda$ is the quantum dimension, and $y_0 = 1/[k]_q! = \min_\lambda\, w_\lambda/d_\lambda$ is the dual threshold across partitions of $k$, attained with zero shadow price ($u_\lambda = 0$) on the $1$-dimensional $(k)$ and $(1^k)$ representations.*
 
 **Values.**
 *The energy takes values in:*

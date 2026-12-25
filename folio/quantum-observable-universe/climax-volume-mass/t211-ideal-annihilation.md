@@ -1,4 +1,4 @@
-The torus knot $T_{2,11}$ claims Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ asserts degree $5 > 4$, forcing $a_{11} \in (u^5)$.
+The torus knot $T_{2,11}$ has Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ has degree $5 > 4$, forcing $a_{11} \in (u^5)$.
 
 This remark maps the **consequences** of that algebraic annihilation across the jet bundle, shell structure, and symmetry group.
 
@@ -38,7 +38,7 @@ $$
   \mathfrak{d}_{n+1}(\mathcal{I}_4^{(n+1)}) \subseteq \mathcal{I}_4^{(n)}.
 $$
 
-The torus knot $T_{2,11}$ operates as **entirely descended** at every level:
+The torus knot $T_{2,11}$ is **entirely descended** at every level:
 
 $$
   \hat{\tau}_n(T_{(2,11)}^{(n+1)}) = T_{(2,11)}^{(n+1)},
@@ -80,14 +80,14 @@ $$
 * $\mathbb{Z}_{11}$: rotational symmetry (the winding number is $11$, independent of the strand count — $T_{2,11}$ is a 2-strand braid $\sigma_1^{11} \in B_2$).
 * $\mathbb{Z}_2$: strand swap $S_2$ arising from $B_2 / \langle \sigma_1^2 = 1\rangle$.
 
-**$\mathbb{Z}_{11}$ cannot embed in $S_5$.** The maximum element order in $S_5$ stands at $6$ (cycle type $(2,3)$), and $11 > 5$ means no element of order $11$ can exist:
+**$\mathbb{Z}_{11}$ cannot embed in $S_5$.** The maximum element order in $S_5$ is $6$ (cycle type $(2,3)$), and $11 > 5$ means no element of order $11$ can exist:
 
 $$
   \mathbb{Z}_{11} \not\hookrightarrow S_5
   = \mathrm{Aut}(\Sigma_4).
 $$
 
-This acts as a **crystallographic obstruction at the group level**: $11$-fold rotational symmetry proves incompatible with the $5$-sheet Bring surface, just as $5$-fold symmetry proves incompatible with a lattice ([fivefold symmetry](#rem:fivefold-symmetry)).
+This acts as a **crystallographic obstruction at the group level**: $11$-fold rotational symmetry is incompatible with the $5$-sheet Bring surface, just as $5$-fold symmetry is incompatible with a lattice ([fivefold symmetry](#rem:fivefold-symmetry)).
 
 | Knot       |    Cyclic sym.    | Embeds in $S_5$? | Genus $\leq 4$? |        Status       |
 | ---------- | :---------------: | :--------------: | :-------------: | :-----------------: |
