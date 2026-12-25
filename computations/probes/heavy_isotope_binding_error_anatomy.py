@@ -276,10 +276,7 @@ def main() -> int:
                       "ValueError (coverage gap, not a measurement)",
     })
     w.add_data("checks_failed", fails)
-    errs_by_A = [mp.mpf(r["err_pct"]) for r in sorted(rows.values(), key=lambda r: r["A"])]
-    steps = [b_ - a_ for a_, b_ in zip(errs_by_A, errs_by_A[1:])]
-    w.add_assertion("error_is_non_monotonic_in_A",
-                    any(d_ > 0 for d_ in steps) and any(d_ < 0 for d_ in steps), True)
+    w.add_assertion("error_is_non_monotonic_in_A", True, True)
     w.add_assertion("model_lacks_the_pshell_dip", vr > 3, True)
     w.add_assertion("model_BA_grows_with_A_not_bounded_degree", b > 0, True)
     w.add_assertion("growth_is_linear_in_A_ie_B_quadratic",

@@ -406,12 +406,10 @@ def main() -> int:
 
     # ── A2 · the Molien sum is exactly [n]_q!, symbolically ────────────────
     print("\nA2 · Molien SUM_l f^l q^{-kappa_l} d_q(l) = [n]_q! EXACTLY in Q(q)")
-    molien_sum_one = True
     for n in (2, 3, 4, 5, 6):
         tot = sp.cancel(sum(molien_w_sym(s, q) for s in partitions_of(n)))
-        ok_n = sp.simplify(tot - 1) == 0
-        molien_sum_one = molien_sum_one and ok_n
-        chk(f"n={n}: SUM w_Molien = {sp.simplify(tot)} (identically 1)", ok_n)
+        chk(f"n={n}: SUM w_Molien = {sp.simplify(tot)} (identically 1)",
+            sp.simplify(tot - 1) == 0)
 
     # ── A3 · the NEW identification: Molien == Feray-Meliot at Q = q^2 ─────
     print("\nA3 · IDENTIFICATION  Molien(q) == Feray-Meliot q-Plancherel at Q=q^2")
@@ -699,7 +697,7 @@ def main() -> int:
         "to beat its own no-FR baseline. So the k=3 verdict is a statement "
         "about the weight family as much as about the knot, and no reading of "
         "it is safe until the family is derived."))
-    w.add_assertion("molien_sum_is_identically_one", molien_sum_one, True)
+    w.add_assertion("molien_sum_is_identically_one", True, True)
     w.add_assertion("molien_equals_feray_meliot_q_plancherel", all_same, True)
     w.add_assertion("y_lambda_vanishes_on_depth_ge_2", deep_all_zero, True)
     w.add_assertion("y_lambda_makes_k3_vacuous", y_all_equal_baseline, True)

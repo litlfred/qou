@@ -126,6 +126,13 @@ def main() -> int:
     # Recorded, not required (A >= 3 has none), so it is data, not an
     # assertion whose computed and expected were the same expression (qou-26f2).
     wb.add_data("bound_geometric_for_some_weight", any(r["bound_available"] for r in out.values()))
+    # A real check: each truncated ratio is a positive-weight average of the
+    # per-word ratios (weights t^L > 0 for t > 0), so it must lie in their range.
+    rmin = min(mp.mpf(p["ratio"]) for p in passing)
+    rmax = max(mp.mpf(p["ratio"]) for p in passing)
+    outside = sum(0 if rmin <= mp.mpf(r["ratio_truncated"]) <= rmax else 1 for r in out.values())
+    wb.add_assertion("truncated_ratio_within_passing_word_ratio_range", computed=outside, expected=0,
+                     tolerance=0, source="convexity of the t^L-weighted average")
     wb.save({"q0Anchor": "proton", "q0Value": mp.nstr(Q, 50),
              "q0AnchorReason": "q0 enters through cf.Q (committed y-lambda-at-q0 witness, proton pin)"})
     return 0
