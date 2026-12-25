@@ -41,3 +41,20 @@ Added after PR #19365 merged. `character_expansion_order` is proved, and these a
 4. **The leading colourings do not cancel (`hlead`).** `lead_ne_zero_of_uniform` discharges it whenever the N leading terms share one weight w₀ with N•w₀ ≠ 0. That covers ℤ, and any ring with no zero divisors of characteristic 0. `two_pow_smul_eq_zero_char_two` shows that it really fails in characteristic 2. With 2^A equal-weight colourings over ZMod 2, the leading term vanishes. Over ZMod 3, 2^A is a unit, so only w₀ matters.
 5. **Triality uses the colour W hypothesis** Λ³W ≅ 𝟙. This is a named hypothesis, per Carl's ruling of Dec 4.
 6. **Units.** The tension is measured in orders of s = q⁻¹. A physical scale would need a measured value, and none enters a proof.
+
+## Premise 1: twist weight against the paper's block energy (Dec 25, later)
+
+`ColourPlaquetteWeightBridge.lean`. The paper's block energy (`def:knot-operator-energy`) is E(λ, q) = |u_λ|, with [k]_q!·u_λ = d_λ − 1, where d_λ is the quantum dimension.
+
+* **Derived:** for an SU(3) channel (a, b), the q-degree of the quantum dimension [a+1][b+1][a+b+2]/[2] is 2(a+b) (`natDegree_qdim`, stated without division). This degree exponent is ≥ 2 off the singlet, with equality exactly at the fundamental and antifundamental, which is the same shape as the twist exponent (≥ 8, equality at the same two channels). `same_leading_terms`: a coloured spanning surface is of minimal order for the twist weight if and only if it is of minimal order for the dimension-degree weight. Both give the flat disc in fundamental/antifundamental channels. **The leading-order area law and its leading surfaces do not depend on which of the two weights is used**; only the unit changes (8 versus 2 per plaquette).
+* **Not equivalent beyond leading order:** the adjoint and the sextet tie in dimension degree but not in twist (`adj_sextet_tie`). (5,5) is below (9,0) in twist but above it in dimension degree (`twist_qdim_order_reverse`). So no monotone map converts one weight into the other.
+* **Identifications still needed to use E(λ, q) itself as a plaquette weight:**
+  * (I1) rank-three Schur–Weyl, λ ⊢ k with at most three rows ↦ (λ₁−λ₂, λ₂−λ₃), and d_λ read as the U_q(sl₃) quantum dimension (and not the Hecke generic degree);
+  * (I2) a rule for the [k]_q! factor, which depends on k = |λ| and not only on the channel, since adding a column of three boxes changes k but not (a, b);
+  * (I3) a rule turning u_λ into a plaquette weight (for instance, its s-adic order).
+
+  Each of these is a modelling choice, so it is listed here and not adopted.
+
+## Premise 3: the full series (Dec 25, later)
+
+`ColourStrongCouplingSeries.lean`: `order_series` proves the order theorem for the strong-coupling series as an element of K⟦s⟧, summed over an arbitrary (possibly infinite) family of coloured spanning surfaces. The only condition is that each exponent fibre is finite. Premise 3 is closed.
