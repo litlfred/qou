@@ -7,6 +7,7 @@ export default example({
   uses: [
     "conj:topological-mass-formula",
     "rem:torus-knot-zero-volume-via-reeb",
+    "rem:calibration-inputs",
   ],
   cites: ["murakami2004a"],
   authorNotes: [

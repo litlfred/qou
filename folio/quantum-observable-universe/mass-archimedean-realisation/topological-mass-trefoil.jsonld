@@ -15,7 +15,8 @@
   "title": "Topological mass of the trefoil knot (backup electron reading)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
-    "papers/quantum-observable-universe/blocks/rem-torus-knot-zero-volume-via-reeb"
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-zero-volume-via-reeb",
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
   "cites": [
