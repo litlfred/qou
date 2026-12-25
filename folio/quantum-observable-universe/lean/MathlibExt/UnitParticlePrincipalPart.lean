@@ -55,7 +55,7 @@ theorem logqCoeff_succ (h : R) (m : ℕ) :
 
 /-- **The equation of the `q`-logarithm**: `(1 + t) L' = 1 + h L`. -/
 theorem one_add_X_mul_derivative_logq (h : R) :
-    (1 + X) * derivative R (logq h) = 1 + C h * logq h := by
+    (1 + X) * derivative (R := R) (logq h) = 1 + C h * logq h := by
   ext n
   rw [add_mul, one_mul, map_add, map_add, coeff_C_mul]
   cases n with
@@ -71,7 +71,7 @@ theorem one_add_X_mul_derivative_logq (h : R) :
 
 /-- The equation and the value `0` at `t = 0` determine the series. -/
 theorem eq_logq (h : R) {f : R⟦X⟧} (h0 : constantCoeff f = 0)
-    (hf : (1 + X) * derivative R f = 1 + C h * f) : f = logq h := by
+    (hf : (1 + X) * derivative (R := R) f = 1 + C h * f) : f = logq h := by
   have key : ∀ n, coeff n f = logqCoeff h n := by
     have hsucc : ∀ m, coeff (m + 1) f * (m + 1) = (if m = 0 then 1 else 0) +
         (h - m) * coeff m f := fun m => by
@@ -106,7 +106,7 @@ theorem eq_logq (h : R) {f : R⟦X⟧} (h0 : constantCoeff f = 0)
 
 /-- In the classical limit `h = 0` the series is `log (1 + t)`: `(1 + t) L' = 1`. -/
 theorem one_add_X_mul_derivative_logq_zero :
-    (1 + X) * derivative R (logq (0 : R)) = 1 := by
+    (1 + X) * derivative (R := R) (logq (0 : R)) = 1 := by
   rw [one_add_X_mul_derivative_logq, map_zero, zero_mul, add_zero]
 
 /-- `log_q (1 + t) / t`. -/

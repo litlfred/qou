@@ -227,12 +227,12 @@ theorem coeff_rescale_ev (g f : K⟦X⟧) : ev (rescale q g) f = rescale q (ev g
   refine sum_congr rfl fun k _ => ?_
   rw [coeff_smul, coeff_smul, ← map_pow, coeff_rescale, smul_eq_mul, smul_eq_mul]; ring
 
-theorem derivative_ev {g : K⟦X⟧} (hg : Ord 1 g) (f : K⟦X⟧) : d⁄dX K (ev g f) = ev g (d⁄dX K f) * d⁄dX K g := by
+theorem derivative_ev {g : K⟦X⟧} (hg : Ord 1 g) (f : K⟦X⟧) : (PowerSeries.derivative (R := K)) (ev g f) = ev g (d⁄dX (R := K) f) * (PowerSeries.derivative (R := K)) g := by
   ext n
-  have h1 : coeff n (d⁄dX K (ev g f)) = coeff n (d⁄dX K (ev g ((trunc (n + 2) f : Polynomial K) : K⟦X⟧))) := by
+  have h1 : coeff n (d⁄dX (R := K) (ev g f)) = coeff n (d⁄dX (R := K) (ev g ((trunc (n + 2) f : Polynomial K) : K⟦X⟧))) := by
     rw [coeff_derivative, coeff_derivative, coeff_ev_congr fun k hk => (coeff_trunc_eq f hk).symm]
-  have h2 : coeff n (ev g (d⁄dX K f) * d⁄dX K g) =
-      coeff n (ev g ((Polynomial.derivative (trunc (n + 2) f) : Polynomial K) : K⟦X⟧) * d⁄dX K g) := by
+  have h2 : coeff n (ev g (d⁄dX (R := K) f) * (PowerSeries.derivative (R := K)) g) =
+      coeff n (ev g ((Polynomial.derivative (trunc (n + 2) f) : Polynomial K) : K⟦X⟧) * (PowerSeries.derivative (R := K)) g) := by
     rw [coeff_mul, coeff_mul]
     refine sum_congr rfl fun p hp => ?_
     rw [mem_antidiagonal] at hp
@@ -247,7 +247,7 @@ section Exponential
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- A solution of `h' = M h` without constant term is zero. -/
-theorem eq_zero_of_derivative_eq {M h : K⟦X⟧} (h0 : coeff 0 h = 0) (hh : d⁄dX K h = M * h) : h = 0 := by
+theorem eq_zero_of_derivative_eq {M h : K⟦X⟧} (h0 : coeff 0 h = 0) (hh : (PowerSeries.derivative (R := K)) h = M * h) : h = 0 := by
   have key : ∀ n, ∀ m ≤ n, coeff m h = 0 := by
     intro n
     induction n with
@@ -267,7 +267,7 @@ theorem eq_zero_of_derivative_eq {M h : K⟦X⟧} (h0 : coeff 0 h = 0) (hh : d�
         _ = 0 := by rw [h1, zero_mul]
   ext n; exact key n n le_rfl
 
-theorem derivative_exp' : d⁄dX K (exp K) = exp K := by
+theorem derivative_exp' : (PowerSeries.derivative (R := K)) (exp K) = exp K := by
   ext n
   rw [coeff_derivative, coeff_exp, coeff_exp, ← Nat.cast_succ, ← map_natCast (algebraMap ℚ K), ← map_mul]
   congr 1
@@ -290,7 +290,7 @@ theorem coeff_zero_qLi : coeff 0 (qLi u) = 0 := by rw [qLi, coeff_mk]
 
 theorem coeff_one_qLi : coeff 1 (qLi u) = ((u 0)⁻¹ : Kˣ) := by rw [qLi, coeff_mk]; simp
 
-theorem coeff_derivative_qLi (n : ℕ) : coeff n (d⁄dX K (qLi u)) = ((u n)⁻¹ : Kˣ) := by
+theorem coeff_derivative_qLi (n : ℕ) : coeff n (d⁄dX (R := K) (qLi u)) = ((u n)⁻¹ : Kˣ) := by
   have h2 : algebraMap ℚ K (1 / (n + 1)) * ((n : K) + 1) = 1 := by
     have : (algebraMap ℚ K ((n : ℚ) + 1)) = (n : K) + 1 := by simp
     rw [← this, ← map_mul, one_div, inv_mul_cancel₀ (by positivity), map_one]
@@ -314,11 +314,11 @@ theorem rescale_qExp : rescale q (qExp u) = (1 - X) * qExp u := by
   · rw [coeff_succ_X_mul]; linear_combination -coeff_qExp_succ hu n
 
 /-- `e_q' = Li₂' e_q`. -/
-theorem derivative_qExp : d⁄dX K (qExp u) = d⁄dX K (qLi u) * qExp u := by
+theorem derivative_qExp : (PowerSeries.derivative (R := K)) (qExp u) = (PowerSeries.derivative (R := K)) (qLi u) * qExp u := by
   rw [← sub_eq_zero]
-  set M := d⁄dX K (qLi u) with hM
-  set G := d⁄dX K (qExp u) - M * qExp u with hG
-  have h1 : ∀ f : K⟦X⟧, d⁄dX K (rescale q f) = C q * rescale q (d⁄dX K f) := fun f => by
+  set M := (PowerSeries.derivative (R := K)) (qLi u) with hM
+  set G := (PowerSeries.derivative (R := K)) (qExp u) - M * qExp u with hG
+  have h1 : ∀ f : K⟦X⟧, (PowerSeries.derivative (R := K)) (rescale q f) = C q * rescale q (d⁄dX (R := K) f) := fun f => by
     ext n; rw [coeff_derivative, coeff_rescale, coeff_C_mul, coeff_rescale, coeff_derivative]; ring
   have h2 : (1 - X) * (M - C q * rescale q M) = 1 := by
     have : M - C q * rescale q M = PowerSeries.mk fun _ => 1 := by
@@ -349,7 +349,7 @@ theorem ev_qLi_exp : ev (qLi u) (exp K) = qExp u := by
   have hL : Ord 1 (qLi u) := fun m hm => by obtain rfl : m = 0 := by omega
                                             exact coeff_zero_qLi u
   rw [← sub_eq_zero]
-  refine eq_zero_of_derivative_eq (M := d⁄dX K (qLi u)) ?_ ?_
+  refine eq_zero_of_derivative_eq (M := (PowerSeries.derivative (R := K)) (qLi u)) ?_ ?_
   · rw [map_sub, ev, coeff_mk, zero_add, sum_range_one, pow_zero, coeff_smul, qExp, coeff_mk, coeff_exp]; simp
   · rw [map_sub, derivative_ev hL, derivative_exp', derivative_qExp hu]; ring
 

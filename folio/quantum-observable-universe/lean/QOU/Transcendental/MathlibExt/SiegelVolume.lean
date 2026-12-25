@@ -208,7 +208,7 @@ theorem volume_siegelFrames_lt_top (t u Q : ℝ) (n : ℕ) :
     refine (measure_mono hsub).trans ?_
     refine (hΨ.measure_preimage hmeas.nullMeasurableSet).le.trans ?_
     rw [Measure.volume_eq_prod, Measure.prod_prod, hbox]
-    refine (mul_le_mul_left' (volume_siegelFrames_le (by positivity)) _).trans ?_
+    refine (mul_le_mul_right (volume_siegelFrames_le (by positivity)) _).trans ?_
     rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
     refine le_of_eq ?_
     congr 2

@@ -74,7 +74,7 @@ theorem lintegral_cone_le {K : Set E} (hK : IsCompact K) (hKc : Convex ℝ K)
         rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         exact lintegral_congr fun x => lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
     _ ≤ _ := by
-        refine mul_le_mul_left' ?_ _
+        refine mul_le_mul_right ?_ _
         have h₃ : ∫⁻ x in K, ∫⁻ p in K, (∫⁻ t in Ioc (0 : ℝ) 1, g (ray p (x, t))) ∂μ ∂μ =
             ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ x in K, ∫⁻ p in K, g (ray p (x, t)) ∂μ ∂μ := by
           have h₄ (x : E) : ∫⁻ p in K, (∫⁻ t in Ioc (0 : ℝ) 1, g (ray p (x, t))) ∂μ =

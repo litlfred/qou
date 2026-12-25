@@ -58,11 +58,11 @@ theorem exists_lintegral_le_sum [ν.IsOpenPosMeasure] [l.IsMulRightInvariant] [l
       fun a => a.isUnit).enorm.measurable
   refine (h₁ _ hm).trans ?_
   rw [ENNReal.coe_mul, ENNReal.coe_mul, mul_assoc, mul_assoc]
-  refine mul_le_mul_left' ?_ _
+  refine mul_le_mul_right ?_ _
   refine (setLIntegral_mono' hK.measurableSet fun g hg => h₂ ζ.1 g hg).trans ?_
   rw [lintegral_const_mul _ (Finset.measurable_sum _ fun x _ => hT x),
     lintegral_finset_sum _ fun x _ => hT x]
-  refine mul_le_mul_left' ?_ _
+  refine mul_le_mul_right ?_ _
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun x _ => ?_
   have h₄ := h₃ (F x) _ (hF x)

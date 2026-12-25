@@ -33,7 +33,7 @@ theorem radial_ne (s : I) (t : {t : simplex.{u} m // t ≠ bary m}) : radial s t
         have h0 : (s : ℝ) = 0 := congrArg NNReal.toReal hs
         ext; simp [h0]
       rw [hs, this]; simpa using hij
-    · exact add_lt_add_of_le_of_lt (mul_le_mul_left' hij.le _)
+    · exact add_lt_add_of_le_of_lt (mul_le_mul_right hij.le _)
         (mul_lt_mul_of_pos_left h3 (pos_iff_ne_zero.mpr hs))
   have e (i j : Fin (m + 1)) : (radial s t).down.1 i = (radial s t).down.1 j := by
     rw [h, bary_apply, bary_apply]

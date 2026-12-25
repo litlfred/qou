@@ -142,7 +142,7 @@ theorem expPow_pow {d : ℕ} (hd : d ≠ 0) (y : A) (m : ℕ) :
 
 /-- The derivative of `exp(y X^d)`, with `d = e + 1`. -/
 theorem derivative_expPow (e : ℕ) (y : A) :
-    derivative A (expPow (e + 1) y) = C (((e + 1 : ℕ) : A) * y) * (X ^ e * expPow (e + 1) y) := by
+    derivative (R := A) (expPow (e + 1) y) = C (((e + 1 : ℕ) : A) * y) * (X ^ e * expPow (e + 1) y) := by
   ext n
   rw [coeff_derivative, coeff_C_mul, coeff_X_pow_mul', expPow, coeff_mk, coeff_mk]
   by_cases h : e + 1 ∣ n + 1
@@ -173,8 +173,8 @@ noncomputable def dworkCoeff (p n : ℕ) : ℚ :=
 theorem dworkCoeff_rec {p : ℕ} (hp : p ≠ 0) (n : ℕ) :
     ((n + p : ℕ) : ℚ) * dworkCoeff p (n + p) = dworkCoeff p (n + p - 1) + dworkCoeff p n := by
   obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp
-  have h := Derivation.leibniz (derivative ℚ) (expPow 1 (1 : ℚ)) (expPow (e + 1) (1 / (e + 1 : ℕ) : ℚ))
-  rw [derivative_expPow, show derivative ℚ (expPow 1 (1 : ℚ)) = expPow 1 1 by
+  have h := Derivation.leibniz (derivative (R := ℚ)) (expPow 1 (1 : ℚ)) (expPow (e + 1) (1 / (e + 1 : ℕ) : ℚ))
+  rw [derivative_expPow, show derivative (R := ℚ) (expPow 1 (1 : ℚ)) = expPow 1 1 by
     have := derivative_expPow 0 (1 : ℚ)
     rw [this]; simp] at h
   have h1 := congrArg (coeff (n + e)) h

@@ -40,7 +40,7 @@ theorem chartIdeal_le_iff {E E' : HeightOneSpectrum R →₀ ℤ} :
     have hE : E' = E + (E' - E) := by abel
     rw [hE, chartIdeal_add]
     calc chartIdeal (K := K) E = chartIdeal E * 1 := (mul_one _).symm
-      _ ≤ chartIdeal E * chartIdeal (E' - E) := mul_le_mul_left' ?_ _
+      _ ≤ chartIdeal E * chartIdeal (E' - E) := mul_le_mul_right ?_ _
     unfold chartIdeal Finsupp.prod
     refine Finset.prod_induction _ (fun I => 1 ≤ I) (fun a b ha hb => ?_) le_rfl fun v _ => ?_
     · calc (1 : FractionalIdeal R⁰ K) = 1 * 1 := (mul_one 1).symm
@@ -53,7 +53,7 @@ theorem chartIdeal_le_iff {E E' : HeightOneSpectrum R →₀ ℤ} :
         mul_inv_cancel₀ (coeIdeal_ne_zero v)
       calc (1 : FractionalIdeal R⁰ K) = _ := h1.symm
         _ ≤ 1 * (v.asIdeal : FractionalIdeal R⁰ K)⁻¹ :=
-          mul_le_mul_right' FractionalIdeal.coeIdeal_le_one _
+          mul_le_mul_left FractionalIdeal.coeIdeal_le_one _
         _ = _ := one_mul _
 
 theorem chartIdeal_sup (E E' : HeightOneSpectrum R →₀ ℤ) :

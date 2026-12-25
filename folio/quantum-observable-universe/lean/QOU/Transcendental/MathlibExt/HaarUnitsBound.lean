@@ -48,14 +48,14 @@ theorem setLIntegral_le (hd : ∀ g : Aˣ, |LinearMap.det (LinearMap.mulRight �
       ENNReal.ofReal b * Ψ (g : A) := by
     by_cases hg : g ∈ T
     · rw [indicator_of_mem hg]
-      exact mul_le_mul_right' (ENNReal.ofReal_le_ofReal hg) _
+      exact mul_le_mul_left (ENNReal.ofReal_le_ofReal hg) _
     · rw [indicator_of_notMem hg, mul_zero]
       exact zero_le _
   rw [← lintegral_indicator hS, ← lintegral_inv_eq_self]
   refine (lintegral_mono h₁).trans ((lintegral_withDensity_le_lintegral_mul _ hmod _).trans
     ((lintegral_mono h₃).trans ?_))
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  refine mul_le_mul_left' ?_ _
+  refine mul_le_mul_right ?_ _
   rw [← hv.lintegral_map, hv.map_comap]
   exact setLIntegral_le_lintegral _ _
 

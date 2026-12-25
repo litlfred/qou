@@ -357,7 +357,7 @@ lemma exists_of_coderivation (E : D →ₗ[R] D)
       rw [act_basis, act_basis]
       congr 1
       refine Finset.sum_congr rfl fun q hq => ?_
-      have := Finset.antidiagonal.fst_le hq
+      have := Finset.HasAntidiagonal.antidiagonal.fst_le hq
       rw [huniq (n + 1) (q.1 + 1) q.1 (by omega) (by omega)]
     exact LinearMap.congr_fun this x
   intro N
@@ -424,7 +424,7 @@ lemma exists_of_coderivation (E : D →ₗ[R] D)
     · rw [hθ n h, act_basis]
       congr 1
       refine Finset.sum_congr rfl fun q hq => ?_
-      have := Finset.antidiagonal.fst_le hq
+      have := Finset.HasAntidiagonal.antidiagonal.fst_le hq
       rw [if_neg (by omega)]
     · rw [sub_eq_iff_eq_add] at hr
       rw [hr, hWb, ← Finset.add_sum_erase _ _ (show (n, 0) ∈ antidiagonal n by simp),

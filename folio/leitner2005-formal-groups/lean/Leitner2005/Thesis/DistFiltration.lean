@@ -193,7 +193,7 @@ lemma nat_le_order_mul {f g : MvPowerSeries σ R} {a b : ℕ} (hf : (a : ℕ∞)
 
 lemma nat_le_order_pow {g : MvPowerSeries σ R} (hg : 1 ≤ g.order) (n : ℕ) :
     (n : ℕ∞) ≤ (g ^ n).order :=
-  (show (n : ℕ∞) ≤ n * g.order by simpa using mul_le_mul_left' hg (n : ℕ∞)).trans (nsmul_order_le_order_pow g n)
+  (show (n : ℕ∞) ≤ n * g.order by simpa using mul_le_mul_right hg (n : ℕ∞)).trans (nsmul_order_le_order_pow g n)
 
 /-- If `f ≡ g` modulo order `2` and both have no constant term, `f^n ≡ g^n` modulo order
 `n + 1`. -/

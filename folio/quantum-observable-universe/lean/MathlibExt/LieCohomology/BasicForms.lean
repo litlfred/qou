@@ -220,7 +220,7 @@ theorem nonempty_invAlt_equiv (hD : 0 ∈ D) (hA : LinearMap.id ∈ A) (n : ℕ)
   have hl : HasCount R {(0 : Submodule.span R {z} →ₗ[R] Submodule.span R {z})} {LinearMap.id} n
       (1 + PowerSeries.X) := hasCount_line h.spanEquiv
   have e'' := fun a : Finset.antidiagonal n =>
-    hl a.1.1 (Finset.antidiagonal.fst_le a.2) (invAlt R (restrictSet D τ) (restrictSet A τ) a.1.2 M)
+    hl a.1.1 (Finset.HasAntidiagonal.antidiagonal.fst_le a.2) (invAlt R (restrictSet D τ) (restrictSet A τ) a.1.2 M)
   exact ⟨e.trans (e'.trans (LinearEquiv.piCongrRight fun a => (e'' a).some.trans
     (LinearEquiv.piCongrRight fun _ => (h.basicEquiv M a.1.2).symm)))⟩
 

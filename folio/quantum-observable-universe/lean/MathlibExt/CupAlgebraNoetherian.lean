@@ -271,6 +271,9 @@ variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] (s : A ≃�
 /-- Right `A`-linear operators on `ℤ → A`. -/
 abbrev Op (A : Type*) [Ring A] : Type _ := Module.End Aᵐᵒᵖ (ℤ → A)
 
+/-- Lean v4.35 port: instance search no longer finds this inside `Module.End.instRing`. -/
+instance (A : Type*) [Ring A] : AddCommGroup (ℤ → A) := Pi.addCommGroup
+
 /-- `L a` multiplies the value at `n` by `σⁿ a` on the left. -/
 def opL : A →ₐ[R] Op A where
   toFun a :=
@@ -416,11 +419,12 @@ theorem isNoetherianRing_two [IsNoetherianRing R] (E : Fin 2 → Fin 2 → R)
             ← genX_mul_opZ]
           exact neg_smul_mul (B := Op (CupAlg E)) d _ _ _ _ _
       rw [map_mul, map_mul, map_mul, hφ, ← mul_assoc, ha, mul_assoc, hX, mul_assoc]
-  let Φ := OreExtension.lift (polySig hd).toRingEquiv φ.toRingHom (opZ (CupAlg E) 1) hz
+  let Φ : OreExtension (MvPolynomial (Fin 2) R) (polySig hd).toRingEquiv →+* Op (CupAlg E) :=
+    OreExtension.lift (polySig hd).toRingEquiv φ.toRingHom (opZ (CupAlg E) 1) hz
   haveI : IsNoetherianRing (OreExtension (MvPolynomial (Fin 2) R) (polySig hd).toRingEquiv) :=
     OreExtension.isNoetherianRing _
   haveI : IsNoetherianRing Φ.range :=
-    isNoetherianRing_of_surjective _ _ Φ.rangeRestrict Φ.rangeRestrict_surjective
+    (isNoetherianRing_of_surjective _ _ Φ.rangeRestrict Φ.rangeRestrict_surjective :)
   have hgen : ∀ i, opL (sig hd) (gen E i) ∈ Φ.range := fun i => by
     rw [← genX_mul_opZ, ← hφ]
     exact Φ.range.mul_mem ⟨_, OreExtension.lift_C _ _ _ hz _⟩ ⟨_, OreExtension.lift_y _ _ _ hz⟩

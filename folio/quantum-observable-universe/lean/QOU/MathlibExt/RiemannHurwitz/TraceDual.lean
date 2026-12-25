@@ -90,7 +90,7 @@ theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : Fractiona
           have := Submodule.smul_mem (J : Submodule B L) b hj
           rwa [Algebra.smul_def, mul_comm] at this
         exact (hmemI _).1 (h _ hjb) c hc
-    have e := mul_le_mul_left' key (extendedHomₐ A K L B I)
+    have e := mul_le_mul_right key (extendedHomₐ A K L B I)
     rw [← mul_assoc, extended_mul_inv hI, one_mul] at e
     exact e hy
   · intro h y hy

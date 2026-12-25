@@ -42,7 +42,7 @@ theorem setLIntegral_le_det {Y B : Set (Herm A)} (hY : MeasurableSet Y) {ψ : He
   conv_lhs => rw [h₅]
   rw [Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul,
     setLIntegral_map hY hψ E.continuous.measurable]
-  refine mul_le_mul_left' (lintegral_mono_set fun x hx => ?_) _
+  refine mul_le_mul_right (lintegral_mono_set fun x hx => ?_) _
   have h₆ := hB _ hx
   change sandwich (↑g⁻¹ : A) (star (↑g⁻¹ : A)) (sandwich (g : A) (star (g : A)) x) ∈ B at h₆
   rwa [sandwich_inv_sandwich] at h₆

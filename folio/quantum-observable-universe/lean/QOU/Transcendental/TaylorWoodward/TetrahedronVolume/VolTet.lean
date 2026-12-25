@@ -54,7 +54,7 @@ theorem vol_tet (p : Fin 4 → H3) {g : ℝ} (hg : 0 < g) (hd : LinearMap.det (c
   refine le_antisymm ?_ (v0.symm.le.trans (measure_mono (subset_tet p)))
   refine (measure_mono (tet_subset p)).trans ?_
   rw [v1, e1, ENNReal.ofReal_mul (show 0 ≤ 2 * √g by positivity), ← fin]
-  exact mul_le_mul_left' le _
+  exact mul_le_mul_right le _
 
 end
 

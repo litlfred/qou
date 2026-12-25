@@ -63,7 +63,7 @@ theorem length_upTo_le (n : ℕ) : Module.length R (upTo C.gr n) ≤ (n + 1 : �
   | succ n ih =>
     refine (length_sup_le _ _).trans ?_
     rw [Nat.cast_succ (n + 1), add_mul, one_mul]
-    exact add_le_add_right (ih.trans (mul_le_mul_left' (lengthGr_mono hS hs (Nat.le_succ n)) _)) _
+    exact add_le_add_right (ih.trans (mul_le_mul_right (lengthGr_mono hS hs (Nat.le_succ n)) _)) _
 
 include hS hs in
 theorem le_length_upTo (n j : ℕ) : (j : ℕ∞) * Module.length R (C.gr n) ≤ Module.length R (upTo C.gr (n + j)) := by
@@ -120,7 +120,7 @@ theorem rates_of_hasGKdim [IsNoetherianRing S] [Module.Finite S C.X] [Nontrivial
   refine ⟨d, rfl, hu.of_le 1 1 2 (by omega) 0 fun n _ => ?_, hl.of_le 1 2 1 (by omega) 1 fun n hn => ?_⟩
   · rw [pow_one, Nat.cast_one, one_mul]; exact h2 n
   · rw [pow_one, one_mul]
-    refine (length_upTo_le hS hs n).trans (mul_le_mul_right' ?_ _)
+    refine (length_upTo_le hS hs n).trans (mul_le_mul_left ?_ _)
     exact_mod_cast (by omega : n + 1 ≤ 2 * n)
 
 include hS hf hC hs in

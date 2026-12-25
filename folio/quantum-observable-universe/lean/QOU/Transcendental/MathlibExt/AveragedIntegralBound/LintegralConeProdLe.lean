@@ -38,7 +38,7 @@ theorem lintegral_coneProd_le [FiniteDimensional ℝ E] [ν.IsAddHaarMeasure]
       hCU (hKC 0) hc₀
     refine ⟨M * M', fun n t => (hM n (B.cone (μ := μ) F (γ 0) t)).trans ?_⟩
     rw [ENNReal.coe_mul, mul_assoc]
-    exact mul_le_mul_left' (hM' (n + k) (t (n + k + 1))) _
+    exact mul_le_mul_right (hM' (n + k) (t (n + k + 1))) _
 
 end AveragedCones
 

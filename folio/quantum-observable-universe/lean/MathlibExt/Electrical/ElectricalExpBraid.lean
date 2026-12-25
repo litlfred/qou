@@ -588,15 +588,15 @@ theorem cleared_eq_zero {t : k} {e f : A} (h : SerrePair t e f) (E : DivPow e) (
   have key : E'.exp a' * F'.exp (C b : k⟦X⟧) * E'.exp c'
       = F'.exp (C b * c' * Si) * E'.exp S * F'.exp (a' * C b * Si) := by
     obtain ⟨U, hL, hR⟩ := core hP E' F' (δ := pder) pder_mul
-      (d⁄dX k).toLinearMap.toAddMonoidHom
+      (d⁄dX (R := k)).toLinearMap.toAddMonoidHom
       (fun x y => by
-        have := (d⁄dX k).leibniz x y
+        have := (d⁄dX (R := k)).leibniz x y
         simp only [smul_eq_mul] at this
-        change d⁄dX k (x * y) = d⁄dX k x * y + x * d⁄dX k y
+        change (PowerSeries.derivative (R := k)) (x * y) = (PowerSeries.derivative (R := k)) x * y + x * (PowerSeries.derivative (R := k)) y
         rw [this]; ring)
       (fun x => by
         ext n
-        change _ = coeff n (PowerSeries.map η (d⁄dX k x))
+        change _ = coeff n (PowerSeries.map η (d⁄dX (R := k) x))
         rw [hal, coeff_pder, PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_derivative,
           map_mul, nsmul_eq_mul, map_add, map_natCast, map_one, ← Nat.cast_succ,
           (Nat.cast_commute (n + 1) _).eq])

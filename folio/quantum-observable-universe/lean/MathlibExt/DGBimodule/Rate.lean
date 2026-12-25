@@ -110,7 +110,7 @@ theorem le_of_rates {f : ℕ → ℕ∞} {d d' : ℕ} (h : UpperRate f d) (h' : 
   obtain ⟨N, hN⟩ := h 3
   obtain ⟨n, hn, h1⟩ := h' 3 (N + 2)
   have h2 : ((n ^ (d' * 3) : ℕ) : ℕ∞) ≤ ((n * n ^ (d * 3 + 1) : ℕ) : ℕ∞) := h1.trans (by
-    push_cast; exact mul_le_mul_left' (by exact_mod_cast hN n (by omega)) _)
+    push_cast; exact mul_le_mul_right (by exact_mod_cast hN n (by omega)) _)
   have h3 : n ^ (d' * 3) ≤ n * n ^ (d * 3 + 1) := by exact_mod_cast h2
   rw [← pow_succ'] at h3
   have := (Nat.pow_le_pow_iff_right (show 1 < n by omega)).1 h3

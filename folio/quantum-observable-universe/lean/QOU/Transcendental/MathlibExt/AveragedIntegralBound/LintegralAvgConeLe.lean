@@ -43,7 +43,7 @@ theorem lintegral_avgCone_le [FiniteDimensional ℝ E] [ν.IsAddHaarMeasure]
     exact h₂.enorm.aemeasurable hC.measurableSet
   refine h₁.trans ?_
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top]
-  refine (mul_le_mul_left' (lintegral_cone_le hC hCc (η.2.1.continuousOn.mono hCU) hR') _).trans_eq ?_
+  refine (mul_le_mul_right (lintegral_cone_le hC hCc (η.2.1.continuousOn.mono hCU) hR') _).trans_eq ?_
   simp only [ENNReal.coe_mul, ENNReal.coe_toNNReal hC.measure_lt_top.ne, ENNReal.coe_pow,
     ENNReal.coe_ofNat, mul_assoc]
   rfl

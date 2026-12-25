@@ -58,7 +58,7 @@ theorem exists_lintegral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompact
   rw [h₂] at h₃
   have h₄ : ν ((· • y₀) '' B) * ∫⁻ h in K, F (h⁻¹ • y₀) ∂l ≤ l (B * K) * ∫⁻ y, F y ∂ν := by
     rw [mul_comm]
-    refine (mul_le_mul_left' (measure_mono ?_) _).trans h₃
+    refine (mul_le_mul_right (measure_mono ?_) _).trans h₃
     rintro _ ⟨x, hx, rfl⟩
     exact h₁ x hx
   rw [mul_assoc, ← ENNReal.mul_le_iff_le_inv hV hV']

@@ -60,7 +60,7 @@ theorem exists_lintegral_le_nhds (hG : IsOpen (G₀ : Set Aˣ)) {g₀ : Aˣ} (hg
       obtain ⟨n, hn, rfl⟩ := hg
       exact fun x hx => h₁ (hN'G hn).1 (hYY hx)
     refine (setLIntegral_le_det hY.measurableSet hψ h₄).trans ?_
-    refine mul_le_mul_right' (ENNReal.ofReal_le_ofReal ?_) _
+    refine mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _
     have h₅ := hR g hg
     rw [Real.norm_eq_abs, abs_abs] at h₅
     exact h₅

@@ -50,7 +50,7 @@ theorem lintegral_sq_kernel_le {α : Type*} [MeasurableSpace α] {μ : Measure �
       _ = (∫⁻ x, v x ^ 2 * K x y ∂μ) * ∫⁻ x, K x y ∂μ := by
           rw [mul_pow, ← ENNReal.rpow_two, ← ENNReal.rpow_two, sq, sq]
       _ ≤ C * ∫⁻ x, v x ^ 2 * K x y ∂μ := by
-          rw [mul_comm]; exact mul_le_mul_right' (h₁ y) _
+          rw [mul_comm]; exact mul_le_mul_left (h₁ y) _
   have hswap : AEMeasurable (Function.uncurry fun y x => v x ^ 2 * K x y) (μ.prod μ) := by
     refine AEMeasurable.mul ?_ (hK.comp measurable_swap).aemeasurable
     exact (hv.pow_const 2).comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_snd

@@ -77,7 +77,7 @@ theorem lintegral_frames_lt_top [Nonempty ι] {m : ℕ} (hm : m < n * ∑ i, fin
       · have h₃ (i : ι) : r i ∈ I := fun j _ => hr'.1 i j
         simp only [F, f, indicator_of_mem hr', indicator_of_mem (h₃ _)]
         rw [Finset.prod_mul_distrib, mul_assoc]
-        refine mul_le_mul_left' (le_of_eq ?_) _
+        refine mul_le_mul_right (le_of_eq ?_) _
         have h₄ : ∏ i, density (e i) (n + 1) (n + 1) (r i) = ENNReal.ofReal
             (∏ i, ∏ j : Fin (n + 1), r i j ^ (e i * (2 * (n - j) + 1) - 1)) := by
           rw [ENNReal.ofReal_prod_of_nonneg fun i _ =>

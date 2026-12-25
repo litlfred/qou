@@ -225,7 +225,7 @@ theorem orderGE_iff_valuation [IsDomain A] [hP : P.IsPrime]
       rw [← map_mul, ← map_mul, hy, map_one, map_one]
     refine le_antisymm h1 ?_
     calc (1 : WithZero (Multiplicative ℤ)) = _ := h3.symm
-      _ ≤ v (algebraMap Lₚ Kₚ x) * 1 := mul_le_mul_left' h2 _
+      _ ≤ v (algebraMap Lₚ Kₚ x) * 1 := mul_le_mul_right h2 _
       _ = _ := mul_one _
   have htK : algebraMap A Kₚ t ≠ 0 := (map_ne_zero_iff _ hinjK).2 ht.2.1
   have hv1 : ∀ r ∉ P, v (algebraMap A Kₚ r) = 1 := fun r hr => by
@@ -253,7 +253,7 @@ theorem orderGE_iff_valuation [IsDomain A] [hP : P.IsPrime]
   · intro h
     have h1 : v (f * algebraMap A Kₚ t ^ (-n)) ≤ 1 := by
       rw [map_mul, hvp, neg_neg]
-      calc _ ≤ WithZero.exp (-n) * WithZero.exp n := mul_le_mul_right' h _
+      calc _ ≤ WithZero.exp (-n) * WithZero.exp n := mul_le_mul_left h _
         _ = 1 := by rw [← WithZero.exp_add]; simp
     obtain ⟨x, hx⟩ := IsDiscreteValuationRing.exists_lift_of_le_one h1
     obtain ⟨⟨a, r⟩, ha⟩ := IsLocalization.surj P.primeCompl x

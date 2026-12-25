@@ -122,7 +122,7 @@ theorem ae_morse {v : ℝ → V} (hv : ContDiff ℝ 1 v) (hper : Function.Period
         calc (n : ENNReal) * (K * volume (bad R)) = ((K * n : ℕ) : ENNReal) * volume (bad R) := by
               push_cast; ring
           _ ≤ ((K * n : ℕ) : ENNReal) * ∑ i ∈ Finset.range n, volume (S i) :=
-              mul_le_mul_left' ((measure_mono hcover).trans (measure_biUnion_finset_le _ _)) _
+              mul_le_mul_right ((measure_mono hcover).trans (measure_biUnion_finset_le _ _)) _
           _ = ∑ i ∈ Finset.range n, ((K * n : ℕ) : ENNReal) * volume (S i) := Finset.mul_sum _ _ _
           _ ≤ ∑ i ∈ Finset.range n, volume (Metric.ball (0 : V) ((R : ℝ) + 1)) :=
               Finset.sum_le_sum hslab
