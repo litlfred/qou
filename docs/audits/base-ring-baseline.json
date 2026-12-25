@@ -482,9 +482,6 @@
   "HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/FullRankFromWedderburn.lean": {
-   "field-class": 4
-  },
   "HeckeTemperleyLieb/GenericParameter.lean": {
    "field-class": 1
   },
