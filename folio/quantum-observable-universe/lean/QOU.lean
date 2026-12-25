@@ -5012,6 +5012,7 @@ import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
