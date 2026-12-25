@@ -2,11 +2,11 @@
 # qou-s7z2
 $schema: bean/1.0.0
 title: WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-08-26T17:57:00Z
-updated_at: 2026-12-23T01:06:12Z
+updated_at: 2026-12-25T14:20:00Z
 parent: qou-59vq
 ---
 
