@@ -101,7 +101,6 @@ The combinatorial half of the trace computation — this is where
 theorem card_filter_fixed_indexPerm (σ : Perm α) (κ : Type*) [Fintype κ] [DecidableEq κ] :
     #(univ.filter fun f : α → κ => indexPerm σ κ f = f)
       = Fintype.card κ ^ orbitCount σ := by
-  classical
   rw [← orbitCount_invariant_functions σ κ, Fintype.card_subtype]
   congr 1
   ext f
@@ -118,7 +117,6 @@ equivalent is `Matrix.trace_permutation`; reproved here to avoid its import cone
 theorem trace_permMatrixOf {β : Type*} [Fintype β] [DecidableEq β] (τ : Perm β)
     (R : Type*) [AddCommMonoidWithOne R] :
     Matrix.trace (permMatrixOf τ R) = (#(univ.filter fun i => τ i = i) : ℕ) := by
-  classical
   rw [Matrix.trace]
   simp only [Matrix.diag, permMatrixOf, Matrix.of_apply]
   simp [Finset.sum_boole]
@@ -135,7 +133,6 @@ theorem trace_permMatrixOf_indexPerm (σ : Perm α) (κ : Type*) [Fintype κ] [D
     (R : Type*) [AddCommMonoidWithOne R] :
     Matrix.trace (permMatrixOf (indexPerm σ κ) R)
       = (Fintype.card κ ^ orbitCount σ : ℕ) := by
-  classical
   rw [trace_permMatrixOf, card_filter_fixed_indexPerm]
 
 /-- The `card κ = 2` specialisation, in the exact shape `ClassicalTraceFloor` assumes:
