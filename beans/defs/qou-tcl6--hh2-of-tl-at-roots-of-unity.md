@@ -2,13 +2,13 @@
 # qou-tcl6
 $schema: bean/1.0.0
 title: 'HH2 of TL_n at roots of unity beyond delta^2 = 1 and n = 3, 4'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean
 created_at: 2026-12-22T16:29:52Z
-updated_at: 2026-12-22T16:29:52Z
+updated_at: 2026-12-25T15:40:00Z
 parent: qou-tcl0
 ---
 
@@ -21,3 +21,6 @@ Open:
 2. Other roots of unity: no statement held yet. Literature first.
 
 Done when: (1) is a Lean theorem or a cited block, and (2) has a statement with a source or a conjecture block.
+
+## Claim 2026-12-25
+Part 2 (other roots of unity) claimed by thread "Decide whether T3 is a line or a state" (QOU project). Part 1 (n >= 5 at delta = +-1) is left to the thread working issue #16003.
