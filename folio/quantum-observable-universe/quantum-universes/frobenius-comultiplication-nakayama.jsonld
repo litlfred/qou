@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-frobenius-comultiplication-nakayama",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:frobenius-comultiplication-nakayama",
+  "kind": "lemma",
+  "title": "A twisted Frobenius comultiplication: counits, bimodule law, and failure of multiplicativity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule",
+    "papers/quantum-observable-universe/blocks/rem-frobenius-hopf-two-coproducts"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-comultiplication-nakayama"
+  ],
+  "cites": [
+    "references/kock2004",
+    "references/kadison1999"
+  ],
+  "tags": [
+    "frobenius-form",
+    "nakayama-automorphism",
+    "comultiplication",
+    "frobenius-relation"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted",
+  "text": "frobenius-comultiplication-nakayama.md",
+  "provenance": "authored"
+}
