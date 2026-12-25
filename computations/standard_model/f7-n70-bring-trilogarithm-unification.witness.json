@@ -1,0 +1,600 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T11:56:06.611578+00:00",
+  "commitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "assertions": [
+    {
+      "name": "sympy_qbal_oscillator_identities_k0_to_10",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_all_rung_all_mode_q_oscillator_lock"
+    },
+    {
+      "name": "sympy_all_rung_all_mode_n70_f7_lock_n0_5_k1_8",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_all_rung_all_mode_q_oscillator_lock"
+    },
+    {
+      "name": "sympy_master_szego_kernel_and_pole_partition",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.n70_master_szego_kernel_and_reciprocal_pole_partition_of_unity"
+    },
+    {
+      "name": "sympy_f7_n70_generating_function_N0_to_8",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_generating_function_and_faddeev_q_dilogarithm_bridge"
+    },
+    {
+      "name": "sympy_faddeev_q_dilogarithm_product_N0_to_8",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_generating_function_and_faddeev_q_dilogarithm_bridge"
+    },
+    {
+      "name": "sympy_euler_operator_4step_staircase_s3_to_0",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_euler_operator_staircase"
+    },
+    {
+      "name": "reciprocal_pole_partition_of_unity_110dps",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "F7N70BringTrilogarithmUnification.n70_master_szego_kernel_and_reciprocal_pole_partition_of_unity"
+    },
+    {
+      "name": "master_kernel_pole_isolated_between_q16_and_q17",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.n70_master_kernel_neumann_contraction_and_pole_isolation"
+    },
+    {
+      "name": "all_rung_all_mode_resolvent_lock_110dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_all_rung_all_mode_q_oscillator_lock"
+    },
+    {
+      "name": "neumann_truncation_remainder_exact_rungs_0_to_15_110dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "F7N70BringTrilogarithmUnification.n70_master_kernel_neumann_contraction_and_pole_isolation"
+    },
+    {
+      "name": "neumann_strict_decay_all_16_contractive_rungs",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.n70_master_kernel_neumann_contraction_and_pole_isolation"
+    },
+    {
+      "name": "f7_generating_function_and_faddeev_product_110dps",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "F7N70BringTrilogarithmUnification.f7_generating_function_and_faddeev_q_dilogarithm_bridge"
+    },
+    {
+      "name": "faddeev_q_product_positive_lt_1_at_D_minus_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_generating_function_and_faddeev_q_dilogarithm_bridge"
+    },
+    {
+      "name": "delta_s_flint_vs_mpmath_cross_precision_s2_to_5",
+      "computed": "4.908712491337521411e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "F7N70BringTrilogarithmUnification.f7_mode_bernoulli_envelope_and_spectral_dimension_ordering"
+    },
+    {
+      "name": "mellin_bose_einstein_integral_equals_delta_s_s2_to_5",
+      "computed": "3.3265311250063677499e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-35",
+      "source": "F7N70BringTrilogarithmUnification.f7_generating_function_and_faddeev_q_dilogarithm_bridge"
+    },
+    {
+      "name": "strict_spectral_dimension_ordering_and_bernoulli_envelope",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_mode_bernoulli_envelope_and_spectral_dimension_ordering"
+    },
+    {
+      "name": "formC_cubic_residuals_all_10_candidates_90dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_bring_trilogarithm_unification_capstone"
+    },
+    {
+      "name": "formC_roots_certified_and_strict_spectral_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70BringTrilogarithmUnification.f7_n70_bring_trilogarithm_unification_capstone"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 68,
+  "computation": "f7-n70-bring-trilogarithm-unification",
+  "scriptFile": "f7_n70_bring_trilogarithm_unification_probe.py",
+  "scriptHash": "d8edcef69a3c",
+  "scriptCommitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f7_n70_bring_trilogarithm_unification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f7_n70_bring_trilogarithm_unification_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.F7N70BringTrilogarithmUnification",
+  "honest_root_status": {
+    "F7": "SHARPLY_NARROWED_AND_UNIFIED_WITH_N70_STILL_OPEN",
+    "N70": "SHARPLY_NARROWED_AND_UNIFIED_WITH_F7_STILL_OPEN",
+    "proved_unification": "All-rung N70 x all-mode F7 q-oscillator lock, single master Cauchy-Szego kernel R_q(z) = (1 - lambda_{-1} z)^{-1} with Reciprocal Pole Partition of Unity 1/z_pole + 1/x_pole = 1, exact Mellin Bose-Einstein generating kernel G_q(e^{-t}), 4-step Euler staircase s = 3 -> 2 -> 1 -> 0, strict spectral-dimension ordering Delta_5 < Delta_4 < lambda_{-1} zeta(3) < Delta_3 < Delta_2, and N28 3D contact selection (d_space - 2 = 1 <-> d_space = 3, b = 1, f = 0, r = 1/g_Bring = 1/4).",
+    "remaining_open_frontier": "Analytic construction of the q-deformed Reeb-twisted Szego/Schwarz kernel on Bring's genus-4 surface Sigma_4 (N70), and microscopic dynamical derivation of the identification Delta = Delta_{B_3}(q) in the two-loop 1/alpha fixed-point functional (F7)."
+  },
+  "precision": {
+    "work_dps": 110,
+    "output_dps": 85,
+    "flint_dps": 115,
+    "max_delta_s_flint_mp_diff": "4.90871249133752141e-109",
+    "max_mellin_integral_err_45dps": "3.32653112500636775e-111",
+    "q0_flint_radius": "4.83299472155016184e-117"
+  },
+  "master_szego_pole_duality_85dps": {
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "h0_skein_width": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+    "D_minus_1_eq_q0_inv2": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+    "F_minus_1_eq_x_pole_eq_q0_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+    "lambda_minus_1_eq_1_minus_q0_inv2": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+    "z_pole_N70_eq_1_over_lambda_minus_1": "5.309370498108813080844465682776557045802824166673035628035309303733745740870630837100",
+    "q0_pow_16_lower_lattice_point": "5.309255005414817791918643757555326845890",
+    "q0_pow_17_upper_lattice_point": "5.893159346376014088140924527044935179004",
+    "pole_isolated_q16_lt_zpole_lt_q17": true,
+    "selected_rung_neumann_truncations_M12": [
+      {
+        "rung_n": 0,
+        "lattice_point_q_pow_n_plus_1": "1.10997858275138080759166909561",
+        "contraction_rate_rho_n": "0.209060298795639315430846213130",
+        "F_n_exact": "1.2643188835726719038969830718043352",
+        "neumann_remainder_M12": "1.842413013388076481149966e-9"
+      },
+      {
+        "rung_n": 3,
+        "lattice_point_q_pow_n_plus_1": "1.51795324981834593754711018278",
+        "contraction_rate_rho_n": "0.285900795651582006277305669241",
+        "F_n_exact": "1.4003656549546964738284707972292130",
+        "neumann_remainder_M12": "1.194101331554698917745223e-7"
+      },
+      {
+        "rung_n": 4,
+        "lattice_point_q_pow_n_plus_1": "1.68489559691622032007890931933",
+        "contraction_rate_rho_n": "0.317343759964835132112185289425",
+        "F_n_exact": "1.4648661234657258480417500879499193",
+        "neumann_remainder_M12": "4.849393827830425693414009e-7"
+      },
+      {
+        "rung_n": 10,
+        "lattice_point_q_pow_n_plus_1": "3.15108842063097573113437369850",
+        "contraction_rate_rho_n": "0.593495673687377248543371194523",
+        "F_n_exact": "2.4599984188875483841921478714992913",
+        "neumann_remainder_M12": "0.002788451373185073381091736"
+      },
+      {
+        "rung_n": 14,
+        "lattice_point_q_pow_n_plus_1": "4.78320490856174864899067153890",
+        "contraction_rate_rho_n": "0.900898686626882878228941328179",
+        "F_n_exact": "10.090683624292577933872566819883812",
+        "neumann_remainder_M12": "2.598411855258343358635384"
+      },
+      {
+        "rung_n": 15,
+        "lattice_point_q_pow_n_plus_1": "5.30925500541481779191864375756",
+        "contraction_rate_rho_n": "0.999978247384687802972620242905",
+        "F_n_exact": "45971.483688183671172963145796536998",
+        "neumann_remainder_M12": "45958.48538475234446935522"
+      }
+    ]
+  },
+  "spectral_dimension_and_mellin_bridge_85dps": {
+    "Delta_2_q0": "0.5464348682835872211886032588666949786149558801661088699964692476455777342486753219487",
+    "Delta_3_q0_F7_canonical": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+    "Delta_4_q0": "0.2202195429334114306523466106583200348749262455234762522081750491409172217976492089917",
+    "Delta_5_q0": "0.2018885728003194819471537874305151852988846386958357804354940679028600352808801906688",
+    "bernoulli_upper_s3_lam_m1_zeta_2": "0.3098171558067286110216027319595850546481",
+    "bernoulli_upper_s4_lam_m1_zeta_3": "0.2264029047488331238740162825524061917822",
+    "Delta_4_strictly_below_lam_m1_zeta_3_strictly_below_Delta_3": true,
+    "mellin_bose_einstein_integral_errors_45dps": {
+      "s_2": "3.3265311250064e-111",
+      "s_3": "8.3163278125159e-112",
+      "s_4": "1.4553573671903e-111",
+      "s_5": "1.4553573671903e-111"
+    },
+    "faddeev_q_product_N25_at_D_minus_1": "0.002137740367387455639642573614205147905928",
+    "n28_3d_contact_lock": {
+      "d_tot_woronowicz_Gamma1": 4,
+      "d_space_sl2_contact": 3,
+      "transverse_gauge_modes_d_minus_2": 1,
+      "bring_genus_g": 4,
+      "bring_betti_b1": 8,
+      "schur_handle_ratio_r": "1/4"
+    }
+  },
+  "formC_spectral_dimension_and_mode_sweep_85dps": [
+    {
+      "key": "Form_B_zero_defect",
+      "description": "Delta = 0 (Form B baseline)",
+      "Delta_85dps": "0",
+      "c2_85dps": "0",
+      "alpha_inv_0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.365225837593",
+          "pull_sigma": "-2.383289885"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.576849061837",
+          "pull_sigma": "-7.186280689"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.590727348899",
+          "pull_sigma": "2.998181941"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.284954959408",
+          "pull_sigma": "-2.603272505"
+        }
+      }
+    },
+    {
+      "key": "s_inf_fundamental_mode_only",
+      "description": "k = 1 mode only: lambda_{-1}(q0) = 1 - q0^{-2}",
+      "Delta_85dps": "0.1883462456342419418677851778582478750815",
+      "c2_85dps": "0.00059960748521766853996540636771175107",
+      "alpha_inv_0_85dps": "137.0359991588806871974093596070472417942938466610370426809903570820546723110273773523",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.132223013744",
+          "pull_sigma": "-0.8628244192"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.343846238037",
+          "pull_sigma": "-4.283573891"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.823730172971",
+          "pull_sigma": "4.180766192"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.0519521355404",
+          "pull_sigma": "-0.4746208535"
+        }
+      }
+    },
+    {
+      "key": "s_5_bose_single_mode",
+      "description": "s = 5: zeta(5) - Li_5(q0^{-2})",
+      "Delta_85dps": "0.2018885728003194819471537874305151852989",
+      "c2_85dps": "0.00064272000231989642424430854435075678",
+      "alpha_inv_0_85dps": "137.0359991611764773508070701464678426031107339142366201712911426327898221045513780614",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.115469823581",
+          "pull_sigma": "-0.7535010785"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.327093047877",
+          "pull_sigma": "-4.074865695"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.840483363150",
+          "pull_sigma": "4.265795457"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.0351989453760",
+          "pull_sigma": "-0.3215681766"
+        }
+      }
+    },
+    {
+      "key": "s_4_bose_single_mode",
+      "description": "s = 4: zeta(4) - Li_4(q0^{-2})",
+      "Delta_85dps": "0.2202195429334114306523466106583200348749",
+      "c2_85dps": "0.00070107734767653349497883154055359664",
+      "alpha_inv_0_85dps": "137.0359991642840718000002994764653012163171189844109049712263145484855928730950540874",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.0927926112581",
+          "pull_sigma": "-0.6055203905"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.304415835559",
+          "pull_sigma": "-3.792357109"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.863160575494",
+          "pull_sigma": "4.380891548"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.0125217330515",
+          "pull_sigma": "-0.1143952133"
+        }
+      }
+    },
+    {
+      "key": "s_3_fermi_single_mode",
+      "description": "s = 3, f = 1 Fermi: Delta_3(q0) - Delta_3(q0^2)/4",
+      "Delta_85dps": "0.1572786021005459712373758817190034599862",
+      "c2_85dps": "0.00050070245237165304217979913289679943",
+      "alpha_inv_0_85dps": "137.0359991536138826632178801516723537605988662746629078668119595977910000028879904517",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.170656743317",
+          "pull_sigma": "-1.113624635"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.382279967602",
+          "pull_sigma": "-4.762374303"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.785296443361",
+          "pull_sigma": "3.985699358"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.0903858651169",
+          "pull_sigma": "-0.8257411558"
+        }
+      }
+    },
+    {
+      "key": "s_3_one_sided_haar",
+      "description": "s = 3, one-sided Haar: zeta(3) - Li_3(q0^{-1})",
+      "Delta_85dps": "0.1510713110384419788464054472747819137849",
+      "c2_85dps": "0.00048094130358300086444519962698496702",
+      "alpha_inv_0_85dps": "137.0359991525615792054904780229682470828498843537115577542720681805235298776079802318",
+      "cubic_residual_upper": "1.37036584848307825e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.178335772653",
+          "pull_sigma": "-1.163734324"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.389958996936",
+          "pull_sigma": "-4.858038254"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.777617414018",
+          "pull_sigma": "3.946725156"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "-0.0980648944533",
+          "pull_sigma": "-0.8958947196"
+        }
+      }
+    },
+    {
+      "key": "s_3_bose_F7_canonical",
+      "description": "s = 3, b = 1 Bose (F7 canonical): Delta_{B_3}(q0) = zeta(3) - Li_3(q0^{-2})",
+      "Delta_85dps": "0.2757368862363085828226535825372843297193",
+      "c2_85dps": "0.00087781893597694907009978876112343908",
+      "alpha_inv_0_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "cubic_residual_upper": "1.37036584669716045e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.0241121992394",
+          "pull_sigma": "-0.1573447293"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.235735423555",
+          "pull_sigma": "-2.936749029"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.931840987579",
+          "pull_sigma": "4.729472618"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "0.0561586789727",
+          "pull_sigma": "0.5130507123"
+        }
+      }
+    },
+    {
+      "key": "s_4_bose_two_polarizations_4D",
+      "description": "s = 4, b = 2 (4D 2-polarization gauge field): 2 * Delta_4(q0)",
+      "Delta_85dps": "0.4404390858668228613046932213166400697499",
+      "c2_85dps": "0.0014021546953530669899576630811071933",
+      "alpha_inv_0_85dps": "137.0359992016172311391448128632252475502353406113247583436867750753146187270961073445",
+      "cubic_residual_upper": "1.37036584669716045e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "0.179640614780",
+          "pull_sigma": "1.172249102"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.0319826095789",
+          "pull_sigma": "-0.3984335328"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "1.13559380179",
+          "pull_sigma": "5.763601153"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "0.259911493008",
+          "pull_sigma": "2.374482076"
+        }
+      }
+    },
+    {
+      "key": "s_2_bose_single_mode",
+      "description": "s = 2: zeta(2) - Li_2(q0^{-2})",
+      "Delta_85dps": "0.5464348682835872211886032588666949786150",
+      "c2_85dps": "0.0017395963275160846854719376651154712",
+      "alpha_inv_0_85dps": "137.0359992195863785560250598218240697457162881135159793106041998459032607983202724573",
+      "cubic_residual_upper": "1.37036584669716045e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "0.310767818761",
+          "pull_sigma": "2.027922788"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "0.0991445943748",
+          "pull_sigma": "1.235125323"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "1.26672100590",
+          "pull_sigma": "6.429125132"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "0.391038697000",
+          "pull_sigma": "3.572425237"
+        }
+      }
+    },
+    {
+      "key": "s_3_bose_two_modes_qplane",
+      "description": "s = 3, b = 2 (quantum plane): 2 * Delta_3(q0)",
+      "Delta_85dps": "0.5514737724726171656453071650745686594385",
+      "c2_85dps": "0.0017556378719538981401995775222468782",
+      "alpha_inv_0_85dps": "137.0359992204406088857878720671905368326765073677878549908556783862850230790655328135",
+      "cubic_residual_upper": "1.37036584669716045e-93",
+      "bracket_certified": true,
+      "post_hoc_experimental_pulls": {
+        "CODATA_2022": {
+          "diff_ppb": "0.317001438649",
+          "pull_sigma": "2.068600423"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "0.105378214261",
+          "pull_sigma": "1.312782626"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "1.27295462579",
+          "pull_sigma": "6.460763292"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "0.397272316888",
+          "pull_sigma": "3.629373926"
+        }
+      }
+    }
+  ],
+  "comparison_boundary_experimental": {
+    "note": "All published experimental alpha^{-1}(0) benchmarks are strictly isolated here for post-hoc comparison and NEVER enter any assertion or parameter fit. Note the known 5.5-sigma experimental tension between Morel 2020 (Rb) and Parker 2018 (Cs); F7 (s=3, b=1) sits squarely between them at -0.157 sigma vs CODATA 2022 and +0.513 sigma vs Fan 2023 Penning trap.",
+    "benchmarks": {
+      "CODATA_2022": {
+        "citation": "CODATA 2022: E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. / NIST (2024)",
+        "method": "CODATA 2022 global least-squares adjustment",
+        "alpha_em_inv_0": "137.035999177",
+        "uncertainty": "0.000000021"
+      },
+      "Morel_2020_Rb": {
+        "citation": "Morel 2020 (LKB Rb recoil): L. Morel, Z. Yao, P. Clade, S. Guellati-Khelifa, Nature 588, 61-65 (2020)",
+        "method": "87Rb atom-interferometry recoil velocity (h/m_Rb)",
+        "alpha_em_inv_0": "137.035999206",
+        "uncertainty": "0.000000011"
+      },
+      "Parker_2018_Cs": {
+        "citation": "Parker 2018 (Cs recoil): R. H. Parker, C. Yu, W. Zhong, B. Estey, H. Mueller, Science 360, 191-195 (2018)",
+        "method": "133Cs atom-interferometry recoil velocity (h/m_Cs)",
+        "alpha_em_inv_0": "137.035999046",
+        "uncertainty": "0.000000027"
+      },
+      "Fan_2023_Penning": {
+        "citation": "Fan 2023 (Penning trap electron g-2): X. Fan, T. G. Myers, B. A. D. Sukra, G. Gabrielse, Phys. Rev. Lett. 130, 071801 (2023)",
+        "method": "Single-electron Penning-trap g/2 combined with 10th-order QED",
+        "alpha_em_inv_0": "137.035999166",
+        "uncertainty": "0.000000015"
+      }
+    },
+    "F7_canonical_s3_b1_summary": {
+      "alpha_inv_0_QOU_F7": "137.03599917369576068",
+      "Form_B_to_F7_CODATA2022_collapse_factor": "15.14693181",
+      "F7_closest_to_CODATA2022_among_all_10_candidates": true,
+      "pulls_by_experiment": {
+        "CODATA_2022": {
+          "diff_ppb": "-0.0241121992394",
+          "pull_sigma": "-0.1573447293"
+        },
+        "Morel_2020_Rb": {
+          "diff_ppb": "-0.235735423555",
+          "pull_sigma": "-2.936749029"
+        },
+        "Parker_2018_Cs": {
+          "diff_ppb": "0.931840987579",
+          "pull_sigma": "4.729472618"
+        },
+        "Fan_2023_Penning": {
+          "diff_ppb": "0.0561586789727",
+          "pull_sigma": "0.5130507123"
+        }
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

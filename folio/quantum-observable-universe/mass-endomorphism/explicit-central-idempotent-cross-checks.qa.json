@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "89c58a05d52f",
+          "ts": "bf3c2545a863",
+          "lean": "74efe6b4f1a0",
+          "lean_statement": "6eec6b3e0012"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:24.539Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T23:10:24.539Z"
+}

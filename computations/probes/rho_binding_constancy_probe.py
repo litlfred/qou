@@ -24,12 +24,13 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "substrate"))
 
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()  # raise dps BEFORE Q0 and the constants below are built
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
-from wedderburn_jones_markov import global_wedderburn_sum_q_hecke_seminormal  # noqa: E402
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
+from tr_m_wenzl_bridge_mpfr import tr_M_via_wenzl_bridge_mpfr  # noqa: E402
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
 
 # q0 read BY NAME (bean qou-9ugp, 2026-09-03) and carried as mpf, not float.
 # It was the bare float64 literal 1.10997859555733471 -- the RETIRED
@@ -38,38 +39,45 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 # The old comment said the scale cancels in the ratio; that is an argument
 # about the RATIO, not a licence to feed a float64 into the Wedderburn sum.
 Q0 = Q_MP
+Q0_STR = mp.nstr(Q0, mp.mp.dps + 5)
 
-# AME2020 binding energies (MeV).
+# AME2020 binding energies (MeV), carried as mpf (never Python float).
+def _to_mpf(x) -> mp.mpf:
+    return x if isinstance(x, mp.mpf) else mp.mpf(str(x))
+
+
 B_OBS = {
-    "D":   (1, 1, AME_B_DEUTERON_MEV_VALIDATION),
-    "T":   (1, 2, _NI.AME2020_B_H3_MEV),
-    "He3": (2, 1, _NI.AME2020_B_He3_MEV),
+    "D":   (1, 1, _to_mpf(AME_B_DEUTERON_MEV_VALIDATION)),
+    "T":   (1, 2, _to_mpf(_NI.AME2020_B_H3_MEV)),
+    "He3": (2, 1, _to_mpf(_NI.AME2020_B_He3_MEV)),
 }
 
 
 def main() -> int:
-    print(f"ρ_binding constancy test  (q0 = {Q0})")
+    print(f"ρ_binding constancy test  (q0 = {fmt(Q0)})")
     print(f"{'atom':6s} {'Z,N':6s} {'|tr_M|':>14s} {'B_obs':>12s} "
           f"{'B_obs/|tr_M|':>16s}")
     print("-" * 60)
     ratios = {}
     for atom, (Z, N, B) in B_OBS.items():
-        trM, _rows = global_wedderburn_sum_q_hecke_seminormal(
-            Z, N, q_val=Q0, include_inter=True)
+        word = atom_braid_word_3A(Z, N, include_inter=True, q=Q0)
+        trM = tr_M_via_wenzl_bridge_mpfr(
+            word, 3 * (Z + N), Q0_STR, dps=mp.mp.dps)
         r = B / abs(trM)
         ratios[atom] = r
-        print(f"{atom:6s} ({Z},{N})  {abs(trM):14.6f} {B:12.6f} {r:16.4f}")
+        print(f"{atom:6s} ({Z},{N})  {mp.nstr(abs(trM), 8):>14s} "
+              f"{mp.nstr(B, 8):>12s} {mp.nstr(r, 8):>16s}")
     print("-" * 60)
     vals = list(ratios.values())
-    spread = (max(vals) - min(vals)) / (sum(vals) / len(vals))
-    print(f"B_obs/|tr_M| relative spread = {spread*100:.2f}%  "
+    spread = (max(vals) - min(vals)) / (mp.fsum(vals) / len(vals))
+    print(f"B_obs/|tr_M| relative spread = {mp.nstr(spread * 100, 5)}%  "
           f"(0% ⇒ α_M is one forced constant; large ⇒ per-atom fit)")
     # mirror discriminator
     mr = None
     if "T" in ratios and "He3" in ratios:
         mr = abs(ratios["T"] - ratios["He3"]) / (
             (ratios["T"] + ratios["He3"]) / 2)
-        print(f"T vs ³He mirror ratio mismatch = {mr*100:.2f}%")
+        print(f"T vs ³He mirror ratio mismatch = {mp.nstr(mr * 100, 5)}%")
     _emit_witness(ratios, spread, mr)
     return 0
 
@@ -104,10 +112,10 @@ def _emit_witness(ratios, spread, mr):
     data_payload = {
         "name": "rho-binding-constancy",
         "probe": True,
-        "substrate": {"q0": Q0, "q0_pin": "muon (computations-layer canonical)"},
-        "ratios_B_over_trM": {k: float(v) for k, v in ratios.items()},
-        "relative_spread": float(spread),
-        "t_he3_mirror_mismatch": (float(mr) if mr is not None else None),
+        "substrate": {"q0": fmt(Q0), "q0_pin": "proton (computations-layer canonical)"},
+        "ratios_B_over_trM": {k: fmt(v) for k, v in ratios.items()},
+        "relative_spread": fmt(spread),
+        "t_he3_mirror_mismatch": (fmt(mr) if mr is not None else None),
         "witness": {"scriptCommitSha": sha, "scriptHash": script_hash,
                     "producer": "computations/probes/rho_binding_constancy_probe.py"},
     }

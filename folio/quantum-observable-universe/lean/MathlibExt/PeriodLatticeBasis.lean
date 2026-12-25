@@ -32,11 +32,9 @@ theorem periods_linearIndependent {b : ℂ} (hb2 : (b ^ 2).im ≠ 0) :
   have key : (s : ℂ) * b ^ 2 + t = 0 := by
     have hmul := congrArg (fun z => z * b) hst
     simp only [zero_mul] at hmul
-    field_simp [hb] at hmul
+    rw [add_mul, mul_assoc (t : ℂ), div_mul_cancel₀ _ hb] at hmul
     have hI : (I : ℂ) ≠ 0 := Complex.I_ne_zero
     apply mul_left_cancel₀ hI
-    ring_nf
-    ring_nf at hmul
     linear_combination hmul
   have hsim : s * (b ^ 2).im = 0 := by
     have := congrArg Complex.im key

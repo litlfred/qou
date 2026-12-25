@@ -1,0 +1,289 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:00:28.653697+00:00",
+  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "4.73671101e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for alpha_E and B_PB(H 2P)"
+    },
+    {
+      "name": "lande_doublet_qed_invariant_sum_rule_exact_to_1e_minus_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.lande_doublet_universal_sum_rule_all_l_and_qed_ae"
+    },
+    {
+      "name": "lande_doublet_strict_ordering_g_minus_lt_1_lt_g_plus",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.lande_doublet_ordering_and_splitting"
+    },
+    {
+      "name": "sodium_d1_anomalous_zeeman_sigma_to_pi_ratio_exact_2_to_1",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.sodium_d1_d2_anomalous_zeeman_line_count_ratio"
+    },
+    {
+      "name": "breit_rabi_stretched_state_exact_linearity_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.breit_rabi_stretched_state_exact_linearity"
+    },
+    {
+      "name": "breit_rabi_non_stretched_avoided_crossing_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.breit_rabi_non_stretched_strict_level_repulsion"
+    },
+    {
+      "name": "hydrogen_2p_paschen_back_crossover_field_inside_0p783_to_0p785_T",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.paschen_back_crossover_field_positive_and_monotone"
+    },
+    {
+      "name": "hydrogen_1s_static_polarizability_inside_0p6667_to_0p6669_Ang3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Dalgarno-Lewis alpha_E = (9/2) a_0^3 from QOU Form C #18978 a_0"
+    },
+    {
+      "name": "hydrogen_1s_quadratic_stark_strictly_negative_and_sub_linear_n2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.hydrogen_1s_static_polarizability_nine_halves & hydrogen_n2_linear_stark_symmetric_splitting"
+    },
+    {
+      "name": "gordon_lyman_alpha_oscillator_strength_exact_8192_over_19683",
+      "computed": "2.6713407509017934258e-36",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-34",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.gordon_lyman_alpha_oscillator_strength_exact_fraction"
+    },
+    {
+      "name": "gordon_discrete_oscillator_sum_strictly_below_unity_and_above_0p564",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.atomic_trk_discrete_continuum_closure"
+    },
+    {
+      "name": "atomic_trk_discrete_plus_stobbe_continuum_closes_to_1_within_1e_minus_25",
+      "computed": "5.3090038e-42",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-25",
+      "source": "Exact Gordon discrete (0.56500415...) + Stobbe continuum (0.43499585...) = 1 TRK closure"
+    },
+    {
+      "name": "atomic_dipole_variance_S_minus1_closes_to_2_within_1e_minus_25",
+      "computed": "5.1269093e-41",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-25",
+      "source": "Exact discrete + continuum dipole-variance sum rule S(-1) = (2/3) <r^2> = 2"
+    },
+    {
+      "name": "atomic_polarizability_S_minus2_closes_to_9_over_2_within_1e_minus_25",
+      "computed": "3.7426082e-40",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-25",
+      "source": "Exact discrete (3.663258) + Stobbe continuum (0.836742) = 9/2 Dalgarno-Lewis closure"
+    },
+    {
+      "name": "four_tier_polarizability_sandwich_4_lt_9_2_lt_16_3_lt_64_9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.hydrogen_polarizability_four_tier_exact_sandwich"
+    },
+    {
+      "name": "lyman_alpha_polarizability_share_65p77pct_strictly_below_discrete_and_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZeemanLandeStarkAndAtomicTRKBridge.lyman_alpha_polarizability_contribution_strict_lower_bound"
+    },
+    {
+      "name": "continuum_photoionization_exceeds_43pct_of_TRK_and_18pct_of_polarizability",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Continuum oscillator-strength (43.50%) and polarizability (18.59%) shares in Hydrogen"
+    },
+    {
+      "name": "qed_schwinger_ae_shifts_2S_lande_above_2_and_preserves_doublet_sum",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU Form C Schwinger anomaly shift on 2S_{1/2} Lande g-factor"
+    },
+    {
+      "name": "n2_linear_stark_splitting_at_1MV_per_m_inside_158_to_160_ueV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact n=2 linear Stark shift 3 e a_0 E at E = 10^6 V/m"
+    },
+    {
+      "name": "wave17_substrate_bridge_atomic_trk_zeeman_stark_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.ground_state_quadratic_stark_shift_negative"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 56,
+  "computation": "zeeman-lande-stark-and-atomic-trk-bridge",
+  "scriptFile": "zeeman_lande_stark_and_atomic_trk_probe.py",
+  "scriptHash": "c06223c49591",
+  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/zeeman_lande_stark_and_atomic_trk_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/zeeman_lande_stark_and_atomic_trk_probe.py"
+  },
+  "description": "Wave-38 zero-fit Anomalous Zeeman Lande g_J, Breit-Rabi Paschen-Back Crossover, Hydrogen Stark Dichotomy & Exact Discrete+Continuum Atomic TRK Sum Rule Bridge (110/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ZeemanLandeStarkAndAtomicTRKBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "hydrogen_1S_alpha_E_SI_rel_diff_vs_qou_substrate": "2.7765136555354365722e-86",
+      "hydrogen_1S_stark_1MVm_rel_diff_vs_qou_substrate": "1.2874384773776541217e-86"
+    },
+    "sympy_stage_t2_defects": {
+      "lande_doublet_qed_sum_rule_defect": 0,
+      "breit_rabi_repulsion_decomp_defect": 0,
+      "gordon_lyman_alpha_exact_defect": 0,
+      "polarizability_sandwich_defect": 0,
+      "sodium_d1_d2_spacing_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "4.73671101e-101",
+    "pillar1_lande_zeeman_and_sodium_85dps": {
+      "g_2S_half_QOU_ae": "2.0023193043610332920283211582018686",
+      "lande_doublets": {
+        "P_l1": {
+          "g_plus_dirac": "1.3333333333333333333333333333333333",
+          "g_minus_dirac": "0.66666666666666666666666666666666667",
+          "g_plus_QOU_ae": "1.3341064347870110973427737194006229",
+          "g_minus_QOU_ae": "0.66589356521298890265722628059937713",
+          "sum_rule_minus_2": "0e-110"
+        },
+        "D_l2": {
+          "g_plus_dirac": "1.2000000000000000000000000000000000",
+          "g_minus_dirac": "0.80000000000000000000000000000000000",
+          "g_plus_QOU_ae": "1.2004638608722066584056642316403737",
+          "g_minus_QOU_ae": "0.79953613912779334159433576835962628",
+          "sum_rule_minus_2": "0e-110"
+        },
+        "F_l3": {
+          "g_plus_dirac": "1.1428571428571428571428571428571429",
+          "g_minus_dirac": "0.85714285714285714285714285714285714",
+          "g_plus_QOU_ae": "1.1431884720515761845754744511716955",
+          "g_minus_QOU_ae": "0.85681152794842381542452554882830448",
+          "sum_rule_minus_2": "0e-110"
+        }
+      },
+      "max_doublet_sum_rule_err": "0",
+      "Na_D1_pi_shift_muB_B": "0.6666666666666666666666667",
+      "Na_D1_sigma_shift_muB_B": "1.333333333333333333333333"
+    },
+    "pillar2_breit_rabi_and_paschen_back_85dps": {
+      "dnu_FS_H_2P_MHz": "10969.0515109812911210036608699",
+      "B_PaschenBack_H_2P_T": "0.78371388722009480192338228185630537",
+      "stretched_state_linearity_rel_err": "0e-109"
+    },
+    "pillar3_stark_and_atomic_trk_85dps": {
+      "alpha_E_H_1S_au": "4.5",
+      "alpha_E_H_1S_Ang3": "0.66683120022107232428404004809862153",
+      "alpha_E_H_1S_SI_C_m2_per_V": "7.4194977238539299002613601872646576e-41",
+      "dE_1S_quad_at_1MV_per_m_ueV": "-0.0002315443118568763842133701",
+      "dE_n2_lin_at_1MV_per_m_ueV": "158.7531631595097292606920",
+      "gordon_first_five_oscillator_strengths": {
+        "f_1s_to_2p": "0.41619671797998272621043540110755474",
+        "f_1s_to_3p": "0.079101562500000000000000000000000000",
+        "f_1s_to_4p": "0.028991029248000000000000000000000000",
+        "f_1s_to_5p": "0.013938343875251264782746170143830467",
+        "f_1s_to_6p": "0.0077994927187401516481661677454531600"
+      },
+      "TRK_discrete_n2_to_50": "0.564697592769902682555818564336",
+      "TRK_discrete_exact_inf": "0.56500415067485198740167437430960397",
+      "TRK_continuum_Stobbe": "0.43499584932514801259832562569039603",
+      "TRK_closure_err_vs_1": "5.3090038e-42",
+      "S_minus1_closure_err_vs_2": "5.1269093e-41",
+      "polarizability_Lyman_alpha_au": "2.9596211056354327197186517412092782",
+      "polarizability_discrete_inf_au": "3.6632578903094712687122501867262511",
+      "polarizability_continuum_Stobbe_au": "0.83674210969052873128774981327374894",
+      "polarizability_closure_err_vs_9_2": "3.7426082e-40"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External atomic spectroscopy & polarizability measurements strictly isolated from assertions.",
+      "Na_D1_D2_anomalous_Zeeman": "D1 4 lines (+/-2/3, +/-4/3 mu_B B); D2 6 lines (+/-1/3, +/-1, +/-5/3 mu_B B) (Preston 1898; Lande 1923)",
+      "H_2P_Paschen_Back_crossover_T": "~0.784 T (Delta E_FS / mu_B; Paschen & Back 1921)",
+      "H_1S_static_polarizability_Ang3": "0.666793 A^3 (exact (9/2) a_0^3; Dalgarno & Lewis 1955; Schwerdtfeger & Nagle 2019)"
+    }
+  }
+}

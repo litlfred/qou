@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-identities",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae0c60aff376"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "The narrative proof follows MathlibExt.QuantumSixJ.quantum_sixJ_identities: eq_of_universal and isUnit_qInt_universal for the reduction, rSum_up_up, rSum_down_down, rSum_up_down for the telescoping contiguous relations, pentagon_edge_one and pentagon_edge_zero for colours one and zero, exists_unit_tetZ and pentagon (at quantum characteristic 0) for the induction, orthogonality for item 2, racah_pentagon_cleared and racah_orthogonality_cleared for item 3.",
+        "reviewed_tree": "b6a921ea458c75b373aa287c609ae23df5fc389f"
+      }
+    ]
+  }
+}

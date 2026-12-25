@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:35.967669+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:03.244930+00:00",
+  "commitSha": "da52669bba339810ba7c0d22f55f0f592884b4d4",
   "assertions": [
     {
       "name": "pslq_sweep_complete",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 135,
   "computation": "alpha-em-4pi-bring-cm-modular-pslq",
   "scriptFile": "alpha_em_4pi_bring_cm_modular_pslq.py",
   "scriptHash": "c84530abbbaf",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "85be6bb661e7c7598b38b22b46118aaf9a07ea5b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -45,7 +45,7 @@
   "description": "Option-3 derivation continuation of #1457 (q-hyperbolic B_3 PSLQ): extends the search from unit-circle Bring-symmetric angles to OFF-unit-circle modular CM-τ candidates for Bring's curve. Four canonical τ-candidates (pentagon, quintic, Bring-Schwarz, icosahedral) give |z| ≠ 1 evaluations where the full Goncharov D_3 regulator becomes informative (the log|z|·Im(Li_2) and log²|z|·arg(1-z) terms are NOT visible on the unit circle that #1457 explored). PSLQ at maxcoeff = 50, 200, 1000 against the augmented basis. Honest derive-or-refute, no fit.",
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
-    "target_value": "0.000580704866442929781562257812526",
+    "target_value": "0.000580704866048832223960352038921",
     "target_formula": "α/(4π) = 1/(4π · 137.035999084)",
     "bring_cm_points": [
       {

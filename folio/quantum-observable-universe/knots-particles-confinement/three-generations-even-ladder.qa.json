@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3aaa83524795",
+          "ts": "21890d7734df",
+          "lean": "246c3f769d01",
+          "lean_statement": "f4530f8e9dae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.746Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Only an added remark outside the italic statement (the bound uses only g = 4; the S5 match is a separate observation). Statement and Lean unchanged in content. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:39:37.746Z"
+}

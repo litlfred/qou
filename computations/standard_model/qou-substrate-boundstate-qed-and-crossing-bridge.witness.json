@@ -1,0 +1,177 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T09:42:00.774012+00:00",
+  "commitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "p1_positronium_para_ortho_ratio_and_1000x_lifetime_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateBoundStateQEDAndCrossingBridge.positronium_ortho_width_pos_and_lifetime_enhancement"
+    },
+    {
+      "name": "p2_hydrogen_1s2s_and_isotope_reduced_mass_strict_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateBoundStateQEDAndCrossingBridge.bohr_1s_2s_transition_exact & isotope_reduced_mass_strict_monotonicity"
+    },
+    {
+      "name": "p3_qed_crossing_90deg_36_9_4_1_and_60deg_16_over_9_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateBoundStateQEDAndCrossingBridge.qed_ninety_degree_exact_ratios"
+    },
+    {
+      "name": "p4_gamma_z_afb_universal_3_over_4_bound_and_sign_flip",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateBoundStateQEDAndCrossingBridge.gamma_z_universal_afb_three_quarters_bound & gamma_z_interference_sign_structure"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_8_observables",
+      "computed": "6.725793916e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 8 observables (max_rad=1.43378229e-108)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 131,
+  "computation": "qou-substrate-boundstate-qed-and-crossing-bridge",
+  "scriptFile": "qou_substrate_boundstate_qed_and_crossing_bridge_probe.py",
+  "scriptHash": "38641d4b9898",
+  "scriptCommitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_boundstate_qed_and_crossing_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_boundstate_qed_and_crossing_bridge_probe.py"
+  },
+  "description": "Strangler F29 Wave-12 115/110/85-dps certified derivation of four precision bound-state QED and QED crossing/interference continuum laws from QOU's Form-C alpha(0), proton pin, and DGG electroweak substrate: positronium para/ortho annihilation hierarchy, hydrogen 1S-2S reduced-mass Rydberg scaling, QED s<->t<->u crossing symmetry & universal 90-deg 36:9:4:1 ratios, and gamma-Z forward-backward asymmetry |A_FB| <= 3/4 bound (zero fit).",
+  "parameters": {
+    "flint_dps": 115,
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29_Wave12",
+      "q0Anchor": "proton",
+      "flint_dps": 115,
+      "work_dps": 110,
+      "out_dps": 85,
+      "quadrature_calls": 0,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+      "elapsed_ms": 1327
+    },
+    "symbolic_verification": {
+      "p1_positronium_ratio_cleared": 0,
+      "p2_bohr_1s2s_cleared": 0,
+      "p2_reduced_mass_and_isotope_diff": 0,
+      "p3_moller_bhabha_quartic_crossing": 0,
+      "p3_ninety_degree_36_9_4_1_ratios": 0,
+      "p4_angular_prefactor_3_over_4": 0,
+      "p4_chiral_sos_decomposition": 0,
+      "p4_zpole_afb_formula": 0
+    },
+    "precision_certification": {
+      "n_cross_certified_observables": 8,
+      "max_flint_vs_mpmath_rel_diff": "6.725793916e-109",
+      "max_flint_rel_radius": "1.43378229e-108"
+    },
+    "pillar1_positronium_annihilation_85dps": {
+      "alpha_0_FormC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557472999",
+      "alpha_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "Gamma0_pPs_us_inv": "8032.502913429645327739120730381712768248082227223598755306462011882224217327377216117",
+      "Gamma0_pPs_ns_inv": "8.032502913429645327739120730381712768248082227223598755306462011882224217327377216117",
+      "Gamma0_oPs_us_inv": "7.211167099231860158392327864424774304034888183732623445698038985363684365961103823003",
+      "tree_ratio_oPs_over_pPs": "0.0008977484573551061877099755265021260857218076849983651568792410247270728330551634459150",
+      "tree_lifetime_ratio_tau_oPs_over_tau_pPs": "1113.897764799442045984387766304988617920500540578743104260508021075542058948804363866"
+    },
+    "pillar2_hydrogen_1s2s_and_rydberg_85dps": {
+      "cR_inf_Hz_FormC": "3289841960644591.085952357402186404505949586164459764683028993588708408140314996576239",
+      "R_inf_m_inv_FormC": "10973731.56947327569512224821274991683062816131438424872926254064973311683616469289644",
+      "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mu_Ps_over_m_e": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mu_H_over_m_e": "0.9994556794247616025786070079661329347810971885314033438992373692063451499101931013756",
+      "mu_D_2mp_over_m_e": "0.9997277656209939111582130879280304864384443213543961771715055394825533462093147072205",
+      "nu_1S2S_Bohr_kHz": "2466038423982.097203691202853665201499957817158512401741360134041627062433133973304461",
+      "nu_1S2S_D_2mp_Bohr_kHz": "2466709764421.055123948371437764324080182190746105614065918121722055037820592682799718",
+      "isotope_shift_D_minus_H_kHz": "671340438.9579202571685840991225802243735875932123245579876804279753874587094952573105"
+    },
+    "pillar3_qed_crossing_symmetry_85dps": {
+      "M_moller_90deg": "18.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_bhabha_90deg": "4.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_gamma_gamma_90deg": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_mu_mu_90deg": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ratio_90deg_moller_over_mumu": "36.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ratio_90deg_bhabha_over_mumu": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ratio_90deg_gg_over_mumu": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "crossing_60deg_M_mol_over_M_bha": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778"
+    },
+    "pillar4_gamma_z_afb_asymmetry_85dps": {
+      "sin2_theta_eff_l_QOU": "0.2315371578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "v_l_QOU": "-0.03692568426702265212479738914054480090767573530736000000000000000000000000000000000000",
+      "a_l_exact": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "A_l_chiral_asymmetry_QOU": "0.1469015324910603959142855903244864905740765823951296276495245397104814848800087557289",
+      "A_FB_0_l_Zpole_QOU": "0.01618504518616655487735787518290834793621749101520395122855285466154678810749435530340",
+      "A_FB_universal_upper_bound": "0.75",
+      "sign_flip_scan_regimes": {
+        "below_MZ_PETRA_like": "-0.0933758241013481",
+        "at_MZ_Zpole": "7.65473239957273e-7",
+        "above_MZ_LEP2_like": "0.288352288885152"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published CODATA 2022, PDG 2024, LEP/SLD, and MPQ 1S-2S values recorded strictly for post-hoc comparison; NEVER fed into QOU proofs or assertions.",
+      "CODATA2022_alpha_inv": "137.035999177 +- 0.000000021",
+      "CODATA2022_R_inf_m_inv": "10973731.568157 +- 0.000012",
+      "AlRamadhanGidley1994_Gamma_pPs_us_inv": "7990.9 +- 1.7",
+      "VZG2003_Gamma_oPs_us_inv": "7.0401 +- 0.0007",
+      "MPQ2011_H_1S2S_kHz": "2466061413187.035 +- 0.010",
+      "LEP_SLD_2006_A_FB_0_l": "0.0171 +- 0.0010"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "flint_dps": 115,
+  "work_dps": 110,
+  "out_dps": 85
+}

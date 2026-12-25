@@ -64,7 +64,9 @@ namespace QOU.QBeta
 inequality about the whole real branch rather than a fact about `q₀`. -/
 theorem two_le_add_inv_of_pos {q : ℝ} (hq : 0 < q) : 2 ≤ q + 1 / q := by
   have hne : q ≠ 0 := ne_of_gt hq
-  have key : q + 1 / q - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+  have key : q + 1 / q - 2 = (q - 1) ^ 2 / q := by
+    rw [eq_div_iff hne, sub_mul, add_mul, one_div_mul_cancel hne]
+    ring
   have h2 : 0 ≤ (q - 1) ^ 2 / q := div_nonneg (sq_nonneg _) hq.le
   linarith [key, h2]
 
@@ -84,7 +86,6 @@ noncomputable def shortTr (q : ℝ) : ℝ :=
 `γ` coefficient `h²/2` cancels them exactly. -/
 theorem shortTr_eq_zero {q : ℝ} (hq : q ≠ 0) : shortTr q = 0 := by
   unfold shortTr
-  field_simp
   ring
 
 /-- `det Δ_S = −h²/4`, and hence `disc = tr² − 4·det = h²`.
@@ -108,7 +109,28 @@ theorem shortDet_eq {q b : ℝ} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     rcases mul_eq_zero.mp this with h | h
     · exact absurd h hq
     · exact h
-  field_simp
+  have hdetM : (q + -1 / (q ^ 3 + q)) * (-(1 / q) + (q - 1 / q) - -1 / (q ^ 3 + q))
+      - (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 = (q - 1 / q) ^ 2 - 1 := by
+    have hD : q ^ 2 * (q ^ 2 + 1) ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 2 hq2)
+    have h1 : (1 / q) * q = 1 := one_div_mul_cancel hq
+    have h2 : (-1 / (q ^ 3 + q)) * (q * (q ^ 2 + 1)) = -1 := by
+      have : q * (q ^ 2 + 1) = q ^ 3 + q := by ring
+      rw [this, div_mul_cancel₀ _ hq3]
+    have h3 : (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1 :=
+      div_mul_cancel₀ _ (pow_ne_zero 2 hq2)
+    apply mul_right_cancel₀ hD
+    calc ((q + -1 / (q ^ 3 + q)) * (-(1 / q) + (q - 1 / q) - -1 / (q ^ 3 + q))
+          - (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) * (q ^ 2 * (q ^ 2 + 1) ^ 2)
+        = (q ^ 2 * (q ^ 2 + 1) + (-1 / (q ^ 3 + q)) * (q * (q ^ 2 + 1))) *
+            (q ^ 2 * (q ^ 2 + 1) - 2 * ((1 / q) * q) * (q ^ 2 + 1)
+              - (-1 / (q ^ 3 + q)) * (q * (q ^ 2 + 1)))
+          - q ^ 2 * ((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 * (q ^ 2 + 1) ^ 2) := by ring
+      _ = (q ^ 2 * (q ^ 2 + 1) + (-1)) * (q ^ 2 * (q ^ 2 + 1) - 2 * 1 * (q ^ 2 + 1) - (-1))
+          - q ^ 2 * (q ^ 4 + q ^ 2 + 1) := by rw [h1, h2, h3]
+      _ = (q ^ 2 + 1) ^ 2 * (q ^ 4 - 3 * q ^ 2 + 1) := by ring
+      _ = (q ^ 2 + 1) ^ 2 * (q ^ 4 - 2 * q ^ 2 * ((1 / q) * q) + ((1 / q) * q) ^ 2 - q ^ 2) := by rw [h1]; ring
+      _ = ((q - 1 / q) ^ 2 - 1) * (q ^ 2 * (q ^ 2 + 1) ^ 2) := by ring
+  rw [hdetM]
   ring
 
 /-- **The short model is hyperbolic at every real `q`.** `disc_S = h² ≥ 0`, with
@@ -131,8 +153,9 @@ theorem shortModel_not_elliptic (q : ℝ) :
 `x² − 4`, which is why `y² = disc_S` has genus `0`. -/
 theorem shortDisc_in_x {q : ℝ} (hq : q ≠ 0) :
     (q - 1 / q) ^ 2 = (q + 1 / q) ^ 2 - 4 := by
-  field_simp
-  ring
+  have h1 : q * (1 / q) = 1 := mul_one_div_cancel hq
+  calc (q - 1 / q) ^ 2 = (q + 1 / q) ^ 2 - 4 * (q * (1 / q)) := by ring
+    _ = (q + 1 / q) ^ 2 - 4 := by rw [h1]; ring
 
 /-! ### The long model: a degree-18 discriminant, squarefree, even in `x` -/
 

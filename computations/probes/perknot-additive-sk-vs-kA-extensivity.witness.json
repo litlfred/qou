@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T06:10:16.760310+00:00",
-  "commitSha": "c8430e8d7ce8655cfc311050a58b9cd149de7cd6",
+  "computedAt": "2026-12-20T17:10:11.680111+00:00",
+  "commitSha": "ec4fdfe9920d4adbdda43d95e9daac1d64af2ac3",
   "assertions": [
     {
       "name": "cross_check_mu_ext_reproduced",
@@ -18,7 +18,7 @@
       "expected": "True",
       "passed": true,
       "tolerance": 0,
-      "source": "best real per-knot candidate S/(A*m_e) Spearman +0.80 vs best junk JUNK:A +0.63; margin < 0.25 ⇒ no meaningful shape match (n=4)."
+      "source": "best real per-knot candidate S/(A*m_e) Spearman 0.8 vs best junk JUNK:A 0.632; margin < 0.25 ⇒ no meaningful shape match (n=4)."
     },
     {
       "name": "no_perknot_candidate_reproduces_mu_ext_order",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "perknot-additive-sk-vs-kA-extensivity",
   "scriptFile": "perknot_additive_sk_vs_kA_extensivity.py",
-  "scriptHash": "74ac88581293",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "50cf6eef1e1b",
+  "scriptCommitSha": "688a44d374cf00c530cea84066c3b17ce60f2f81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -57,7 +58,7 @@
     ],
     "reproduce": "python3 -u computations/probes/perknot_additive_sk_vs_kA_extensivity.py"
   },
-  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (5.853/4.444/3.292/9.313 for D/T/3He/4He, NON-MONOTONE, 4He max, D 2nd). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
+  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (6.068/6.706/4.905/290.0 for D/T/3He/4He, NON-MONOTONE, 4He max, T 2nd; computed, not typed: the hardcoded figures here went stale when the upstream 4He target moved 31x, bean qou-3x8x). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
   "auditOnly": "docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md",
   "parameters": {
     "m_e_MeV": "0.51099895069"
@@ -433,10 +434,10 @@
       "best_junk_spearman": "0.632455532033675866399778708886543706743911027865043365371501",
       "real_beats_junk_by_0p25": false,
       "any_real_order_matches_mu": false,
-      "any_real_D_at_rank2": true
+      "any_real_D_at_mu_rank": false
     },
     "verdict_tag": "PRUNE",
-    "verdict": "PRUNE (scope-(a)). Cross-check: B_AME/B_base reproduces mu_ext_target for all four isotopes (True). mu_ext is NON-MONOTONE (order 4He/T/D/3He, spread ×59.12, T 2nd-largest). NO parameter-free per-knot reading of the additive S(K)/tr_M structure reproduces that shape: every candidate that has 4He as the max (S/m_e, S/(A m_e), 1/tr_M, constit_sum/tr_M) puts the DEUTERON SMALLEST (rank 4) against mu_ext's D-at-rank-3 — the per-knot S/(A m_e) family is monotone/compressed (spread ×1.05 across the four) and cannot supply mu_ext's ×59.12 non-monotone range, as the formalize-first uniformity argument predicts. tr_M(K) itself is anti-shaped (4He MIN, not max). JUNK CONTROL: the best real candidate (S/(A*m_e), Spearman +0.80) does NOT beat the best junk control (JUNK:A, Spearman +0.63) by a meaningful n=4 margin (beats_by_>0.25=False) — so any apparent partial match is within look-elsewhere noise. CONCLUSION: the per-knot additive S(K) structure does NOT inform the derived k(A) extensivity multiplier; it is pruned as a source of the non-monotone k(A). Scope-limited negative (a): constrains the per-knot S(K)/tr_M single-quantity reading only; NOT a structural exclusion of tr_M in a richer multi-term / operator-valued branching combiner (GAP-A-3/GAP-A-4 remain the open derived directions). No fit, no BW, no rescaler-as-closure.",
+    "verdict": "PRUNE (scope-(a)). Cross-check: B_AME/B_base reproduces mu_ext_target for all four isotopes (True). mu_ext is NON-MONOTONE (order 4He/T/D/3He, spread ×59.12, T 2nd-largest). NO parameter-free per-knot reading of the additive S(K)/tr_M structure reproduces that shape: every candidate that has 4He as the max (S/m_e, S/(A m_e), 1/tr_M, constit_sum/tr_M) puts the DEUTERON SMALLEST (rank 4) against mu_ext's D-at-rank-3 — the per-knot S/(A m_e) family is monotone/compressed (spread ×1.048 across the four) and cannot supply mu_ext's ×59.12 non-monotone range, as the formalize-first uniformity argument predicts. tr_M(K) itself is anti-shaped (4He MIN, not max). JUNK CONTROL: the best real candidate (S/(A*m_e), Spearman 0.8) does NOT beat the best junk control (JUNK:A, Spearman 0.632) by a meaningful n=4 margin (beats_by_>0.25=False) — so any apparent partial match is within look-elsewhere noise. CONCLUSION: the per-knot additive S(K) structure does NOT inform the derived k(A) extensivity multiplier; it is pruned as a source of the non-monotone k(A). Scope-limited negative (a): constrains the per-knot S(K)/tr_M single-quantity reading only; NOT a structural exclusion of tr_M in a richer multi-term / operator-valued branching combiner (GAP-A-3/GAP-A-4 remain the open derived directions). No fit, no BW, no rescaler-as-closure.",
     "upstream_witness_hashes": [
       {
         "path": "deltalambda-extensivity-gap-synthesis.witness.json",

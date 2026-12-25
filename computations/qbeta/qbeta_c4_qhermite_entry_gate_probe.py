@@ -58,7 +58,7 @@ with mp.workdps(DPS):
 # NOT the proved structural targets). Used only for the G3 sign/magnitude
 # comparison. The G2 anchor is the PROVED structural target c_2 = −1 (exact),
 # which these extracted numbers (c_2 ≈ −1.0171) only approximate.
-CK_SDP_EXTRACTED = {2: -1.0171, 3: -2.0097, 4: -1.1435, 5: -1.2229, 6: 3.4976}
+CK_SDP_EXTRACTED = {2: "-1.0171", 3: "-2.0097", 4: "-1.1435", 5: "-1.2229", 6: "3.4976"}
 C2_STRUCTURAL_TARGET = -1  # proved (factor convention); the real G2 anchor
 
 
@@ -114,12 +114,12 @@ def main() -> int:
             u = hbar ** 2  # b absorbed (structural, order-1)
             kappa2 = 2 * mp.cos(2 * theta) / (1 - qv ** 2)
             # coeff of u^2 if t=u would be kappa2 (leading); track kappa2 itself.
-            vals.append(float(kappa2))
+            vals.append(kappa2)
         # diverges (|kappa2| grows as eps→0) ⇒ no finite c_2
-        diverges = abs(vals[-1]) > abs(vals[0]) * 10
-        g2_rows.append({"theta": name, "kappa2_eps_1e-2": f"{vals[0]:.4e}",
-                        "kappa2_eps_1e-6": f"{vals[-1]:.4e}", "diverges": bool(diverges)})
-        print(f"     θ={name:6s}: κ_2 = {vals[0]:.3e} → {vals[-1]:.3e} as q→1  "
+        diverges = bool(abs(vals[-1]) > abs(vals[0]) * 10)
+        g2_rows.append({"theta": name, "kappa2_eps_1e-2": mp.nstr(vals[0], 12),
+                        "kappa2_eps_1e-6": mp.nstr(vals[-1], 12), "diverges": diverges})
+        print(f"     θ={name:6s}: κ_2 = {float(vals[0]):.3e} → {float(vals[-1]):.3e} as q→1  "
               f"({'DIVERGES' if diverges else 'finite'})")
     g2_all_diverge = all(r["diverges"] for r in g2_rows)
 
@@ -127,13 +127,13 @@ def main() -> int:
     # moments at q=1 are (2n-1)!! = 1,1,3,15,105 — strictly positive & growing.
     print("\n  G3 — moment route sign/magnitude:")
     moments_q1 = [1, 1, 3, 15, 105]  # μ_0,μ_2,μ_4,μ_6,μ_8 at q=1 (Gaussian)
-    ck_signs = [CK_SDP_EXTRACTED[k] for k in sorted(CK_SDP_EXTRACTED)]
+    ck_signs = [mp.mpf(CK_SDP_EXTRACTED[k]) for k in sorted(CK_SDP_EXTRACTED)]
     moments_positive_growing = all(
         moments_q1[i] <= moments_q1[i + 1] for i in range(len(moments_q1) - 1))
-    ck_mixed_sign = (min(ck_signs) < 0 < max(ck_signs))
+    ck_mixed_sign = bool(min(ck_signs) < 0 < max(ck_signs))
     print(f"     q-Hermite moments (q=1): {moments_q1}  positive-growing="
           f"{moments_positive_growing}")
-    print(f"     c_k: {ck_signs}  mixed-sign={ck_mixed_sign}, |c_k|~O(1) not growing")
+    print(f"     c_k: {[CK_SDP_EXTRACTED[k] for k in sorted(CK_SDP_EXTRACTED)]}  mixed-sign={ck_mixed_sign}, |c_k|~O(1) not growing")
     g3_excludes = moments_positive_growing and ck_mixed_sign
 
     print("\n  VERDICT (scope-a): natural continuous-q-Hermite route EXCLUDED for c_k.")
@@ -155,14 +155,14 @@ def main() -> int:
     wb.add_data("invariant_cited", "q=1 pole of 1/(1-q^n) (compact q-dilog cumulant) "
                 "vs finite c_2=-1 — same q=1 cusp obstruction as T14 Δ_λ probe")
 
-    wb.add_assertion("G1_cumulant_has_q1_pole", computed=1.0 if g1_all_pole else 0.0,
-                     expected=1.0, tolerance=0.5,
+    wb.add_assertion("G1_cumulant_has_q1_pole", computed="1" if g1_all_pole else "0",
+                     expected="1", tolerance="0.5",
                      source="κ_n=2cos(nθ)/(1-q^n) simple pole at q=1 for structural θ")
-    wb.add_assertion("G2_c2_anchor_diverges", computed=1.0 if g2_all_diverge else 0.0,
-                     expected=1.0, tolerance=0.5,
+    wb.add_assertion("G2_c2_anchor_diverges", computed="1" if g2_all_diverge else "0",
+                     expected="1", tolerance="0.5",
                      source="κ_2 diverges as q→1 (t∝u), cannot equal finite c_2=-1")
-    wb.add_assertion("G3_moment_route_excluded", computed=1.0 if g3_excludes else 0.0,
-                     expected=1.0, tolerance=0.5,
+    wb.add_assertion("G3_moment_route_excluded", computed="1" if g3_excludes else "0",
+                     expected="1", tolerance="0.5",
                      source="q-Hermite moments positive-growing vs c_k small mixed-sign")
 
     ok = g1_all_pole and g2_all_diverge and g3_excludes

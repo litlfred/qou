@@ -1,4 +1,4 @@
-*Item 1.* Both sides are products of three factors of the form $1 + x\,g$, so we expand them and compare the coefficients of the five words $1, e, f, ef, fe$. Every longer word reduces to one of these, because $e^2 = f^2 = 0$ kill repeated letters and $efe = e$, $fef = f$ shorten the alternating words of length three.
+*Item 1.* Both sides are products of three factors of the form $1 + x\,g$, so it is enough to expand them and compare the coefficients of the five words $1, e, f, ef, fe$. Every longer word reduces to one of these, because $e^2 = f^2 = 0$ kill repeated letters and $efe = e$, $fef = f$ shorten the alternating words of length three.
 
 On the left, the eight terms of $(1 + ae)(1 + bf)(1 + ce)$ are $1$, $ae$, $bf$, $ce$, $ab\,ef$, $ac\,e^2 = 0$, $bc\,fe$ and $abc\,efe = abc\,e$. So the left side is
 $$

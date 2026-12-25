@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:01:09.939110+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "computedAt": "2026-12-22T17:55:16.112780+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "alpha_em_prefers_proton_anchor",
@@ -10,7 +10,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "q_alpha within 0.245 ppb of proton pin vs 11.8 ppb of muon pin"
+      "source": "q_alpha within 0.145 ppb of proton pin vs 11.8 ppb of muon pin"
     },
     {
       "name": "proton_delta_sub_ppb",
@@ -18,15 +18,15 @@
       "expected": "0",
       "passed": true,
       "tolerance": "1",
-      "source": "|q_proton - q_alpha| = 0.245 ppb < 1 ppb"
+      "source": "|q_proton - q_alpha| = 0.145 ppb < 1 ppb"
     }
   ],
   "allPassed": true,
   "durationMs": 10,
   "computation": "alpha-em-anchor-preference",
   "scriptFile": "alpha_em_anchor_preference_probe.py",
-  "scriptHash": "f9fb042501ca",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "1fbcc60af4bb",
+  "scriptCommitSha": "d0ee80896d10ac131f5c449451e64e6e4f01c88c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -49,7 +50,7 @@
     ],
     "reproduce": "python3 -u computations/alpha_em_anchor_preference_probe.py"
   },
-  "description": "Inverts the pure-q0 alpha_EM fixed-point form for the q0 that reproduces CODATA (q_alpha), then compares to the proton and muon pins. Finding: q_alpha is ~0.245 ppb from the PROTON pin but ~11.8 ppb from the MUON pin (= the mu-p tension) — alpha_EM is a THIRD EM-sector cross-check preferring the proton anchor, agreeing with m_p against the muon. No coefficient fitted (only q0 solved for); scope-(a).",
+  "description": "Inverts the pure-q0 alpha_EM fixed-point form for the q0 that reproduces CODATA (q_alpha), then compares to the proton and muon pins. Finding: q_alpha is well under 1 ppb from the PROTON pin but ~11.8 ppb from the MUON pin (= the mu-p tension; live offsets in anchor_deltas_ppb) — alpha_EM is a THIRD EM-sector cross-check preferring the proton anchor, agreeing with m_p against the muon. No coefficient fitted (only q0 solved for); scope-(a).",
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
     "q_alpha": "1.10997858258997395309968385902",

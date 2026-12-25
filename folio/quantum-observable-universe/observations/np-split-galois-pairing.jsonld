@@ -18,6 +18,10 @@
     "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+  "cites": [
+    "references/koelink1996lectures",
+    "references/garoufalidis-scholze-wheeler-zagier2024"
+  ],
   "tags": [
     "beta-decay",
     "quadratic-extension",

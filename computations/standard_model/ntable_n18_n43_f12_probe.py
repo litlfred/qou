@@ -404,8 +404,9 @@ def main() -> int:
     # 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0) / (2 pi) from closed-form Bring-Schwinger cubic:
     h_hab = d0 / (eight * mp.pi)
     t_em = q0 * _qbal(9, q0, qi) * _qbal(10, q0, qi) + two / (three * mp.pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_q0 = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     inv_alpha_em_q0 = one / alpha_em_q0
     ae_schwinger_1loop = alpha_em_q0 / (two * mp.pi)
@@ -461,6 +462,33 @@ def main() -> int:
         expected="1",
         tolerance="0",
         source="ExtensivitySpinOrbitClassAndDiracG2.c2_cleared_form_factors_signs & Schwinger 1948 comparison",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 electron magnetic moment anomaly and CODATA 2022 proton-pin benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "electron_anomaly_ae": {
+                    "value": COMPARISON_BOUNDARY["pdg2024_electron_anomaly_ae"],
+                    "uncertainty": COMPARISON_BOUNDARY["pdg2024_electron_anomaly_ae_unc"],
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024 / Fan et al. (2023)",
+                    "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001; X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), DOI:10.1103/PhysRevLett.130.071801",
+                    "role": "experimental_comparison_target_only",
+                },
+                "proton_electron_mass_ratio_Cal_q_anchor": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     )
 
     out_path = wb.save({"q0Anchor": "proton"})

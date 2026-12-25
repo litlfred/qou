@@ -183,13 +183,14 @@ _COMP = _HERE.parent
 sys.path.insert(0, str(_COMP))
 
 import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate import constants as CONST  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    set_compute_dps(60)
     checks: list[dict] = []
 
     def chk(name, ok, detail):

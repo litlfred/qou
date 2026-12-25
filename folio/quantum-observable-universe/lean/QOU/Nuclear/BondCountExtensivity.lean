@@ -18,7 +18,7 @@ generator `T_1`.
 2. `twoEigen_trace`: if `T_1` acts with eigenvalue `q` with multiplicity `m₊` and `-q⁻¹` with
    multiplicity `m₋`, then `2(q m₊ - q⁻¹ m₋) = (q - q⁻¹) f + (q + q⁻¹)(m₊ - m₋)`, with `f = m₊ + m₋`.
    Everything is stated over a commutative ring, division-free.
-3. `FrobeniusTwoRowRatio` (cited, not proved here) gives `r = C(λ)/binom(A,2)` on the two-row Specht
+3. `FrobeniusTwoRowRatio` (proved in `QOU.Nuclear.FrobeniusTwoRow`) gives `r = C(λ)/binom(A,2)` on the two-row Specht
    module (Frobenius 1900, Ingram 1950). The multiplicities do not depend on `q` (Tits deformation,
    Geck–Pfeiffer 2000 §8.1). `bond_average` then gives
    `τ(Σ_E X_e) = f · |E| · ((q - q⁻¹)/2 + (q + q⁻¹) C(λ)/(A(A-1)))`, proved multiplied out by `4A(A-1)`.
@@ -78,17 +78,17 @@ theorem twoRowC4_eq (a T : R) :
     twoRowC4 (2 * a) T = 2 * (rowContent2 1 (a + T) + rowContent2 2 (a - T)) := by
   rw [twoRow_content]; unfold twoRowC4; ring
 
-/-- CITED (Frobenius 1900; Ingram 1950; for the Hecke algebra the multiplicities are those at `q = 1`
-by Tits deformation, Geck–Pfeiffer 2000 §8.1). On the two-row Specht module `S^(A/2+T, A/2-T)` of
+/-- The Frobenius ratio (Frobenius 1900; Ingram 1950), proved for every two-row shape in
+`QOU.Nuclear.FrobeniusTwoRow.frobeniusTwoRowRatio`. On the two-row Specht module `S^(A/2+T, A/2-T)` of
 dimension `f`, the generator `T_1` has eigenvalue `q` with multiplicity `mp` and `-q⁻¹` with
 multiplicity `mm`. Their difference is the transposition character, `χ(τ)/f = C(λ)/binom(A,2)`,
-written without division as `2A(A-1)(mp - mm) = f · 4C(λ)`. Stated as a hypothesis class, not proved
-here. -/
+written without division as `2A(A-1)(mp - mm) = f · 4C(λ)`. Stated here as
+a class, so that `bond_average` is pure algebra. -/
 class FrobeniusTwoRowRatio (A T f mp mm : R) : Prop where
   dim : mp + mm = f
   ratio : 2 * A * (A - 1) * (mp - mm) = f * twoRowC4 A T
 
-/-- **Bond average.** Under the cited Frobenius ratio, `|E|` bond terms (each a conjugate of `T_1`) have
+/-- **Bond average.** Under the Frobenius ratio, `|E|` bond terms (each a conjugate of `T_1`) have
 trace `f |E| ((q - q⁻¹)/2 + (q + q⁻¹) C(λ)/(A(A-1)))` on the isospin-`T` Specht module. Written
 without division (multiplied by `4A(A-1)`):
 `4A(A-1) |E| (q mp - qi mm) = f |E| (2A(A-1)(q - qi) + (q + qi) · 4C(λ))`. -/

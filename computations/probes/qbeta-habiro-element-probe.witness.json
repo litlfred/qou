@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T10:38:31.525546+00:00",
-  "commitSha": "e0fa8d7e50029b30e2e972daf610417359aee37d",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T16:24:54.066455+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "habiro_infrastructure_reproduces_witness",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 699,
+  "durationMs": 6492,
   "computation": "qbeta-habiro-element-probe",
   "scriptFile": "qbeta_habiro_element_probe.py",
-  "scriptHash": "b5bdca14ba6e",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "959af39ea355",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -48,15 +47,15 @@
     "subtask_A_habiro_reproduction": {
       "p": {
         "tr_M_habiro": "0.629328402202921918165345746778",
-        "tr_M_witness": "0.629328402202921905144397938208",
-        "abs_diff": "1.3020948e-17",
+        "tr_M_witness": "0.629328402202921918165345746778",
+        "abs_diff": "4.8592760e-31",
         "rel_ppm": "0.000000",
         "passes_10ppm": true
       },
       "n": {
         "tr_M_habiro": "0.475133517155682212506090232675",
-        "tr_M_witness": "0.475133517155682211280693507071",
-        "abs_diff": "1.2253967e-18",
+        "tr_M_witness": "0.475133517155682212506090232675",
+        "abs_diff": "5.7995584e-33",
         "rel_ppm": "0.000000",
         "passes_10ppm": true
       }
@@ -173,12 +172,15 @@
     "upstream_witness_hashes": [
       {
         "path": "habiro-coefficients-atomic.witness.json",
-        "sha256": "4ec945d56ca192a8d4bf0a5890bcddf0fadba045e93d12a816c847f8b4299bf3",
-        "size_bytes": 23838,
-        "commitSha": "647a6b4cff291f0c9c650c5a1320451745bc53fe",
-        "scriptCommitSha": "126edfa8929a1489af3b7466099d46492545b86f",
-        "computedAt": "2026-09-06T12:47:31.488343+00:00"
+        "sha256": "cc364274823777f53260159cbe57a481fc3396e0f0664c4da1a9f78b39c9f935",
+        "size_bytes": 23871,
+        "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "computedAt": "2026-12-23T03:12:26.706913+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Habiro element probe at canonical proton anchor Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

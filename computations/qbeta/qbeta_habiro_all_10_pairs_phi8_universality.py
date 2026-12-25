@@ -50,7 +50,7 @@ DATA SOURCES
 
   - computations/habiro-coefficients-atomic.witness.json
     (p, n, D)
-  - /tmp/he3.json, /tmp/he4.json (helium from PR #1618 branch)
+  - habiro-coefficients-helium-3.witness.json, …-helium-4.witness.json
 
 USAGE
 -----
@@ -133,13 +133,12 @@ def load_atomic(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
 
 
 def load_helium(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
+    """The committed ³He and ⁴He coefficient witnesses."""
     out: dict[str, dict[int, sp.Poly]] = {}
-    for label, fname in (("He3", "/tmp/he3.json"), ("He4", "/tmp/he4.json")):
-        p = Path(fname)
-        if not p.exists():
-            raise FileNotFoundError(f"Cannot find helium witness for {label}: {p}")
-        log(f"Loading helium witness: {p}")
-        d = json.loads(p.read_text())
+    for label, fname in (("He3", "habiro-coefficients-helium-3.witness.json"),
+                         ("He4", "habiro-coefficients-helium-4.witness.json")):
+        path = _pb.witness_path(fname, HERE)
+        d = record_upstream(path, _UPSTREAM_RECORDS)
         out[label] = parse_coeffs(d["habiro_coefficients"], u)
     return out
 
@@ -314,7 +313,6 @@ def main() -> int:
         engine="python+sympy",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Φ_8 universality probe across ALL 10 distinct pair-differences "
         "(X − Y) with X, Y ∈ {p, n, D, ³He, ⁴He}. For each pair, compute "
@@ -441,7 +439,7 @@ def main() -> int:
         )
     elif pairs_no_phi8:
         verdict = (
-            f"PARTIAL: {len(pairs - set(pairs_no_phi8))}/10 pairs hit "
+            f"PARTIAL: {len(set(pairs) - set(pairs_no_phi8))}/10 pairs hit "
             f"M_first_Φ_8 ∈ {sorted(m_first_set)}; pairs without Φ_8 in range: "
             f"{pairs_no_phi8} (M_common may be < 7)"
         )
@@ -460,6 +458,7 @@ def main() -> int:
         tolerance=0,
         source="PR #1625 Track 1 mechanism doc; level-2 SU(2) Wenzl annihilator.",
     )
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log("\n  ✓ Witness saved: qbeta-habiro-all-10-pairs-phi8-universality.witness.json")
     return 0

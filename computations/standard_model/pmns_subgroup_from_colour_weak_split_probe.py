@@ -9,6 +9,7 @@ Exact sympy arithmetic; no measured input. Writes the witness next to this file.
 """
 import itertools, json, os
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 W = [0, 1, 2]
 V = [3, 4]
@@ -83,9 +84,30 @@ def run():
         "every_Z3_gives_TBM_when_i_in_W": z3_only_tbm,
         "remaining_choice": "order of G_e (3 gives TBM; 4 gives bimaximal or one-angle-zero)",
     }
+    out["comparison_boundary_experimental"] = {
+        "role": "experimental_comparison_target_only",
+        "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+        "benchmarks": {
+            "NuFIT60_sin2_theta12": {
+                "value": "0.307",
+                "uncertainty": "0.012",
+                "citation": "NuFIT 6.0 / PDG 2024",
+            },
+            "NuFIT60_sin2_theta23": {
+                "value": "0.561",
+                "uncertainty": "0.015",
+                "citation": "NuFIT 6.0 / PDG 2024",
+            },
+            "NuFIT60_sin2_theta13": {
+                "value": "0.02195",
+                "uncertainty": "0.00058",
+                "citation": "NuFIT 6.0 / Daya Bay / RENO / Double Chooz / PDG 2024",
+            },
+        },
+    }
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pmns-subgroup-colour-weak-split.witness.json")
     with open(path, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "independent", 'exact sympy over the S5 / Bring split; reads no q0'), f, indent=1, sort_keys=True)
         f.write("\n")
     print(json.dumps(out["verdict"], indent=1))
 

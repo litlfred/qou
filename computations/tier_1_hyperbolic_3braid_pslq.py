@@ -40,10 +40,11 @@ from pathlib import Path
 
 import mpmath
 from mpmath import mp, mpf, pslq, pi as mp_pi
+from _precision import set_compute_dps  # noqa: E402
 
 
 def main() -> None:
-    mp.dps = 100
+    set_compute_dps(max(100, mp.dps))
 
     target = 2 / (3 * mp_pi)
 
@@ -118,6 +119,7 @@ def main() -> None:
         "Vol(7_4)",
     ]
 
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(basis, tol=mpf("1e-50"), maxcoeff=10**6)
 
     result = {

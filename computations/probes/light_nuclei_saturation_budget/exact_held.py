@@ -21,6 +21,8 @@ from fractions import Fraction
 import mpmath
 import sympy as sp
 
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV
 from ame_2020_binding_energies import _binding_mev_exact
 

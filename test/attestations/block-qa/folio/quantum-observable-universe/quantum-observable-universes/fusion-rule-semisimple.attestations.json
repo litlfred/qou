@@ -57,6 +57,37 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Hypothesis wording 'coend Hopf algebra H of the quantum gauge group' becomes 'coend Hopf algebra H of the transcription tau'. Same object: def:quantum-gauge-group defines H as the coend of tau, so the hypothesis is unchanged. The trailing pointer to the fusion conjecture is removed. Proof: same rename and the sentence 'Both steps are proved in Lean' removed; steps unchanged.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "bcecbab43017",
+          "ts": "dd71f67c115d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:39:58.000Z",
+        "reviewed_sha": "19f173dca2b965952db805a606e716a633d2de75",
+        "evidence": "Read statement, narrative proof and HeckeTemperleyLieb/TLRectFibreFusion.lean, QOU/MassTheory/BridgeAFusionSemisimple.lean and BridgeAFusionFreeness.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. fusion_of_monoidal_fibre: any commutative ring, q and delta units, faithful transcription into comodule maps. The converse is isUnit_of_fusion; 'why they agree' is cupCap_not_scalar."
+      },
+      {
+        "field_hash": {
+          "md": "9ee07d5a9b79",
+          "ts": "dd71f67c115d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T16:23:38.485Z",
+        "evidence": "Verified byte-for-byte that folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple.md differs from prior PASS-attested main (bcecbab43017) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
+        "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
       }
     ]
   }

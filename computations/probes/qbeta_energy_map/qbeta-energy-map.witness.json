@@ -110,15 +110,15 @@
     }
   },
   "comparison": {
-    "Q_beta_MeV": "0.78233340931",
-    "mn_minus_mp_MeV": "1.29333236",
+    "Q_beta_MeV": "0.78233355931",
+    "mn_minus_mp_MeV": "1.29333251",
     "rows": {
       "linear_E0": {
         "vs_Q_beta_pct": "-58.8105",
         "vs_mn_minus_mp_pct": "-75.0846"
       },
       "linear_E0full": {
-        "vs_Q_beta_pct": "-58.4021",
+        "vs_Q_beta_pct": "-58.4022",
         "vs_mn_minus_mp_pct": "-74.8376"
       },
       "L0_log_E0": {
@@ -138,16 +138,21 @@
         "vs_mn_minus_mp_pct": "553.735"
       },
       "D_unit_me_cq2": {
-        "vs_Q_beta_pct": "10700.5",
+        "vs_Q_beta_pct": "10700.4",
         "vs_mn_minus_mp_pct": "6433.16"
       },
       "D_unit_me": {
-        "vs_Q_beta_pct": "30.6346",
+        "vs_Q_beta_pct": "30.6345",
         "vs_mn_minus_mp_pct": "-20.9795"
       }
     }
   },
   "ok": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-23T00:45:01.015075+00:00",
+  "scriptFile": "qbeta_energy_map_probe.py",
+  "scriptHash": "24f861de361c",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
 }

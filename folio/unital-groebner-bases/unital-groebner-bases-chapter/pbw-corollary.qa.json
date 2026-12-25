@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1c08414b07b4",
+          "ts": "a69793382de2",
+          "lean": "e2afaa9b5a82",
+          "lean_statement": "6421601e826d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:07:22.017Z",
+        "reviewed_sha": "84885124e1ff0744f2866e4cd116ceca7e96ea3c",
+        "notes": "Two independent fresh readers (prose + Lean only), 2026-12-23, against nonempty_equiv_symmetric; the narrative gaps they named were fixed (no diamond lemma; disjoint-descent case; uniqueness; context of settled terms)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "1c08414b07b4",
+          "ts": "a69793382de2",
+          "lean": "e2afaa9b5a82",
+          "lean_statement": "6421601e826d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-reader",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:07:22.901Z",
+        "reviewed_sha": "84885124e1ff0744f2866e4cd116ceca7e96ea3c",
+        "notes": "Two independent fresh readers (prose + Lean only), 2026-12-23, against nonempty_equiv_symmetric; the narrative gaps they named were fixed (no diamond lemma; disjoint-descent case; uniqueness; context of settled terms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T03:07:22.901Z"
+}

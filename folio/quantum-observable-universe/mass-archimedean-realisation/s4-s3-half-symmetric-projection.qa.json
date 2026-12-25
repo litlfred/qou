@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9c8bb357312",
+          "ts": "f4ff950b246e",
+          "lean": "113f786bd00d",
+          "lean_statement": "2daa842ef463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:38:53.715Z",
+        "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
+        "notes": "Statement now names the members (4), (3,1); the Lean table halfSymRepresentatives uses exactly these. (RT-3 pass 21, 2026-12-22)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:38:53.715Z"
+}

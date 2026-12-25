@@ -59,7 +59,7 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 
 from _m1_io_constants import M_INF, SIG_RATIO_INF  # merged #5901 IO leading constants -- single source, see that module
 
@@ -79,6 +79,11 @@ def _load_UV():
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     U_and_V = _load_UV()
     print(f"# pointwise-route shortfall, RECOMPUTED; dps={mp.mp.dps}; NO float64")
     print(f"# m_inf = {mp.nstr(M_INF,9)}   sig_ratio_inf = {mp.nstr(SIG_RATIO_INF,9)}")

@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c64c37a5572",
+          "ts": "c62385f1bfbe",
+          "lean": "893b728bae9f",
+          "lean_statement": "4a1bb74a7b43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:28:06.951Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Items 1-4 match dq_square_varying_parameter conjunct by conjunct (X*Y = X∘Y; T=qi(1-πV)+πV, ℓ=d qi - qi d). Lean items 3-4 use weaker hypotheses than graded centrality (only q̂ commutes with dq̂, q̂⁻¹ with Θ), so the paper's hypotheses imply them. The rewrite T_q = π_H q̂⁻¹ + π_V is a one-line consequence of piV_mul, not stated separately. Narrative proof explains the reordering argument and the noncommutative inverse formula; checked by hand. Axioms: propext only."
+      },
+      {
+        "field_hash": {
+          "md": "e466f36308e7",
+          "ts": "c62385f1bfbe",
+          "lean": "093e02cefbf7",
+          "lean_statement": "6f3e76533159"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:29:59.245Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Items 1-4 match dq_square_varying_parameter (dq_sq_varying, dq_sq_const, comm_d_mul, d_inv, piV_mul, dq_sq_forms); Lean hypotheses are weaker than the paper's (only q commuting with dq and Theta; dq_sq_forms takes arbitrary piV), so no stub-weakening. T_q = piH q^-1 + piV rewrite is not in Lean but is one line from piV_mul. Lean compiles; proof is explanatory. Residual overclaim in the reworded sentence: 'The first term is present whenever q != 1 and d.piV.d != 0' - for a varying unit q, (1 - q^-1) can be a zero divisor (q = 1 on the support of d piV d omega), so the term can vanish with q != 1 and d piV d != 0. Correct form: 'it vanishes when q = 1 or d.piV.d = 0'."
+      },
+      {
+        "field_hash": {
+          "md": "de9f2a188630",
+          "ts": "c62385f1bfbe",
+          "lean": "5dcad5194187",
+          "lean_statement": "dd7eefe9f6c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:00.491Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Lean dq_square_varying_parameter (compiles) covers item 1 (dq_sq_varying, no idempotence/inverse used), item 2 (dq_sq_const), item 3 (comm_d_mul: l = left mult by d(qhi); d_inv: d(qhi) = -qhi qhi dqh; piV_mul: Theta iota commutes with qhi), item 4 (dq_sq_forms, same signs and T). Lean hypotheses are weaker than graded centrality (only qh commutes with dqh, qhi with Theta), so Lean is at least as general. Remark now says first term vanishes when q=1 or d piV d = 0 and 'in general it does not' -- no overclaim. Nit: T_q = piH qhi + piV is immediate from piV_mul but not a separate Lean conjunct."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:31:00.491Z"
+}

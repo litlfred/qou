@@ -8,7 +8,7 @@ export default proposition({
   },
   title:
     "Decomposition quantity $c_5^{\\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$",
-  uses: ["prop:silver-ratio-beta-decay-null"],
+  uses: [],
   cites: [
     "wenzl1988",
     "hoefsmit1974",

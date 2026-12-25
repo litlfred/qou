@@ -2,6 +2,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Kronecker
+import HeckeTemperleyLieb.HoefsmitBranchingOneStrand
+import BraidKnotOctonion.HeckeBranchedTrace
 
 /-!
 # `prop:hecke-branching-trace-decomposition` — Hecke branching trace decomposition
@@ -83,7 +85,7 @@ theorem branch_trace_of_branching {ι : Type*} [Fintype ι] [DecidableEq ι]
     congr 1
     funext p
     rw [← mul_kronecker_mul, one_mul, mul_one]
-  rw [Matrix.trace_mul_cycle, hcomm, Matrix.trace_mul_comm, trace_mul_blockDiagonal']
+  rw [trace_mul_cycle, hcomm, trace_mul_comm, trace_mul_blockDiagonal']
 
 /-- **`prop:hecke-branching-trace-decomposition`, bundled.** Under the branching hypotheses
 `h₁`, `h₂` (in the branched basis `ρ_λ(β₁)` has blocks `ρ_μ(β₁) ⊗ 1` and `ρ_λ(β₂)` has blocks
@@ -106,6 +108,146 @@ theorem hecke_branching_trace_decomposition {ι : Type*} [Fintype ι] [Decidable
   have h1 : (blockDiagonal' fun p => (1 : Matrix (Tμ p × Tν p) (Tμ p × Tν p) R)) = 1 :=
     blockDiagonal'_one
   simpa only [h1, mul_one] using h
+
+/-! ## The branched basis for a one-strand second factor
+
+For the Hoefsmit seminormal module of `λ` at a generic parameter and the inclusion
+`H_{|λ|-1}(q) ⊗ H_1(q) ↪ H_{|λ|}(q)`, both hypotheses hold in the branched basis indexed by the
+corners `c` of `λ` (`QOU.SchurWeyl.HoefsmitBranching.branchedBasis`). -/
+
+section OneStrand
+
+open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeInclusion
+  QOU.SchurWeyl.TableauCells QOU.SchurWeyl.HoefsmitBranching
+
+variable {K : Type*} [CommRing K] {μ : YoungDiagram}
+
+/-- **`h₁` for the Hoefsmit module, one-strand second factor.** In the branched basis the
+seminormal matrix of `ι y` is block diagonal, with block `ρ_{λ∖c}(y) ⊗ 1` at the corner `c`:
+off the diagonal it vanishes because `ι y` preserves the cell of the top entry, and on the block
+of `c` it is the seminormal matrix of `λ ∖ c`. -/
+theorem seminormal_heckeIncl_branched {q : K} (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) {m : ℕ} (hN : μ.cells.card = m + 2)
+    (y : Hecke K q qi m) :
+    (seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y)).submatrix
+        (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm
+      = blockDiagonal' fun c : Corner μ =>
+          seminormalRepOf q qi hqi hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y ⊗ₖ 1 := by
+  have hblock := seminormalRepOf_heckeIncl_mem_blockSubalgebra (μ := μ) qi hqi hq2 m hN y
+  ext ⟨c, S, u⟩ ⟨c', S', u'⟩
+  rw [submatrix_apply, branchedBasis_symm_apply, branchedBasis_symm_apply]
+  by_cases hcc : c = c'
+  · subst hcc
+    rw [blockDiagonal'_apply_eq, kronecker_apply, one_apply_eq, mul_one]
+    have hcomp := compress_seminormalRepOf_heckeIncl qi hqi hq2 m hN c.1 c.2
+      (card_eraseCorner_of_card c.1 c.2 hN) y
+    exact congrArg (fun M => M S S') hcomp
+  · rw [blockDiagonal'_apply_ne _ _ _ hcc]
+    apply hblock
+    rw [← hN, cellOf_insertMax_top, cellOf_insertMax_top]
+    exact fun h => hcc (Subtype.ext h)
+
+/-- **`h₂` for a one-strand second factor.** The one-strand Hecke algebra is the scalars; in the
+branched basis the seminormal matrix of a scalar `r` is block diagonal with blocks `1 ⊗ r`. -/
+theorem seminormal_scalar_branched {q : K} (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) {m : ℕ} (hN : μ.cells.card = m + 2) (r : K) :
+    (seminormalRepOf q qi hqi hq2 (m + 1) hN (algebraMap K _ r)).submatrix
+        (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm
+      = blockDiagonal' fun c : Corner μ =>
+          (1 : Matrix (StandardYoungTableau (eraseCorner μ c.1 c.2))
+            (StandardYoungTableau (eraseCorner μ c.1 c.2)) K) ⊗ₖ of fun (_ _ : Unit) => r := by
+  rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
+  ext ⟨c, S, u⟩ ⟨c', S', u'⟩
+  rw [submatrix_apply]
+  by_cases hcc : c = c'
+  · subst hcc
+    rw [blockDiagonal'_apply_eq, kronecker_apply, of_apply]
+    by_cases hSS : S = S'
+    · subst hSS
+      simp
+    · have hne : (branchedBasis (μ := μ) (by omega)).symm ⟨c, S, u⟩
+          ≠ (branchedBasis (μ := μ) (by omega)).symm ⟨c, S', u'⟩ := by
+        intro h
+        have := (branchedBasis (μ := μ) (by omega)).symm.injective h
+        simp only [Sigma.mk.inj_iff, heq_eq_eq, Prod.mk.injEq, true_and] at this
+        exact hSS this.1
+      simp [one_apply_ne hne, one_apply_ne hSS]
+  · rw [blockDiagonal'_apply_ne _ _ _ hcc]
+    have hne : (branchedBasis (μ := μ) (by omega)).symm ⟨c, S, u⟩
+        ≠ (branchedBasis (μ := μ) (by omega)).symm ⟨c', S', u'⟩ := by
+      intro h
+      have := (branchedBasis (μ := μ) (by omega)).symm.injective h
+      simp only [Sigma.mk.inj_iff] at this
+      exact hcc this.1
+    simp [one_apply_ne hne]
+
+/-- **`prop:hecke-branching-trace-decomposition` for a one-strand second factor, unconditional.**
+For `y` on the first `|λ| − 1` strands, a scalar `r` (the one-strand Hecke algebra) and every
+interface element `I`, with `A_c(I)` the diagonal block of `ρ_λ(I)` at the corner `c` in the
+branched basis:
+`tr ρ_λ(ι y) ρ_λ(I) ρ_λ(r) = Σ_c tr(A_c(I) · (ρ_{λ∖c}(y) ⊗ r))`, and `χ^λ(I) = Σ_c tr A_c(I)`. -/
+theorem hecke_branching_trace_decomposition_one_strand {q : K} (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) {m : ℕ} (hN : μ.cells.card = m + 2)
+    (y : Hecke K q qi m) (r : K) (I : Hecke K q qi (m + 1)) :
+    ((seminormalRepOf q qi hqi hq2 (m + 1) hN (heckeIncl K q qi m y)).submatrix
+          (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm
+        * (seminormalRepOf q qi hqi hq2 (m + 1) hN I).submatrix
+          (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm
+        * (seminormalRepOf q qi hqi hq2 (m + 1) hN (algebraMap K _ r)).submatrix
+          (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm).trace
+      = ∑ c : Corner μ, (blockDiag' ((seminormalRepOf q qi hqi hq2 (m + 1) hN I).submatrix
+            (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm) c
+          * (seminormalRepOf q qi hqi hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y
+            ⊗ₖ of fun (_ _ : Unit) => r)).trace ∧
+      ((seminormalRepOf q qi hqi hq2 (m + 1) hN I).submatrix
+          (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm).trace
+        = ∑ c : Corner μ, (blockDiag' ((seminormalRepOf q qi hqi hq2 (m + 1) hN I).submatrix
+            (branchedBasis (μ := μ) (by omega)).symm (branchedBasis (μ := μ) (by omega)).symm) c).trace :=
+  hecke_branching_trace_decomposition _ (fun _ => of fun (_ _ : Unit) => r) _ _ _
+    (seminormal_heckeIncl_branched qi hqi hq2 hN y) (seminormal_scalar_branched qi hqi hq2 hN r)
+
+end OneStrand
+
+/-! ## Every split of the strands
+
+For a second factor with any number of strands the restriction is
+`HeckeBranched.phi : Π_{μ, μ'} V_μ ⊗ V_{μ'} ⊗ M_{μμ'} ≃ V_ν`, with `x` on the first
+`m + 1` strands acting on the block `(μ, μ')` as `ρ_μ(x) ⊗ 1 ⊗ 1` and `y` on the last
+`m' + 1` as `1 ⊗ ρ_{μ'}(y) ⊗ 1`; the multiplicity space `M_{μμ'}` has dimension
+`c^ν_{μμ'}` in characteristic `0` (`HeckeBranched.finrank_M_eq_lrCoeff`). This is
+Halverson–Ram's Theorem 2.4 for every split, over any field with `q ≠ 0` not a root of
+unity, stated over linear maps. -/
+
+section General
+
+open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.HeckeBranched QOU.SchurWeyl.HeckeParabolic
+
+variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+  (m m' : ℕ) (nu : Nat.Partition (m + 1 + m' + 1))
+
+/-- **`prop:hecke-branching-trace-decomposition` for every split of the strands,
+unconditional.** For `x` on the first `m + 1` strands, `y` on the last `m' + 1` and every
+interface element `I` of `H_{M+1}(q)`, with `A_{μμ'}(I) = π_{μμ'} ρ_ν(I) ι_{μμ'}` the
+diagonal block of `ρ_ν(I)` at `(μ, μ')`:
+
+1. `tr ρ_ν(x · I · y) = Σ_{μ, μ'} tr(A_{μμ'}(I) ∘ (ρ_μ(x) ⊗ ρ_{μ'}(y) ⊗ 1))`;
+2. `χ^ν(I) = Σ_{μ, μ'} tr A_{μμ'}(I)`. -/
+theorem hecke_branching_trace_decomposition_general (x : Hecke K q q⁻¹ m)
+    (y : Hecke K q q⁻¹ m') (I : Hecke K q q⁻¹ (m + 1 + m')) :
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu
+        (blockIncl q q⁻¹ 0 (by omega) x * I
+          * blockIncl q q⁻¹ (m + 1) (by omega) y))
+      = ∑ pp, LinearMap.trace K _ (projB q hq hq2 m m' nu pp ∘ₗ rhoEnd q hq hq2 m m' nu I
+          ∘ₗ incB q hq hq2 m m' nu pp
+          ∘ₗ (rightBlk q hq hq2 m m' nu pp y ∘ₗ leftBlk q hq hq2 m m' nu pp x)) ∧
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu I)
+      = ∑ pp, LinearMap.trace K _ (projB q hq hq2 m m' nu pp ∘ₗ rhoEnd q hq hq2 m m' nu I
+          ∘ₗ incB q hq hq2 m m' nu pp) := by
+  refine ⟨?_, branching_character q hq hq2 m m' nu I⟩
+  rw [map_mul (rhoEnd q hq hq2 m m' nu), map_mul (rhoEnd q hq hq2 m m' nu)]
+  exact branching_trace q hq hq2 m m' nu x y I
+
+end General
 
 end BranchingDerived
 

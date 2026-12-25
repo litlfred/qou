@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:16:24.272458+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:22:49.008912+00:00",
+  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "assertions": [
     {
       "name": "the_whole_pn_distinction_is_the_three_letter_quark_block",
@@ -23,7 +23,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "multiplying the per-letter alternating characters and taking the trace of the (1,1,1) Hoefsmit projection are different routes to the same number, and they agree to 4.569e-39: -0.73922357077647 (proton), -0.91076221455307 (neutron). Without this the letter-level computation above would be an unchecked convention"
+      "source": "multiplying the per-letter alternating characters and taking the trace of the (1,1,1) Hoefsmit projection are different routes to the same number, and they agree to 3.718e-59: -0.73922357077647 (proton), -0.91076221455307 (neutron). Without this the letter-level computation above would be an unchecked convention"
     },
     {
       "name": "the_corpus_separates_the_nucleons_in_the_invariant_the_ruling_pins",
@@ -48,26 +48,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 67,
   "computation": "qbeta-pn-asymmetry-has-one-home-under-the-ruling",
   "scriptFile": "qbeta_pn_asymmetry_has_one_home_under_the_ruling_probe.py",
-  "scriptHash": "0435b4c2a8bc",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "602260dda0fc",
+  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

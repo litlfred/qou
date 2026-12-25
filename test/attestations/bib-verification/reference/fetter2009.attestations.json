@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": null,
-        "note": "PDF verified: 'Rotating Trapped Bose-Einstein Condensates' by Alexander L. Fetter, arXiv:0801.2952. Vortex physics \u2014 matches cited topic.",
+        "note": "PDF verified: 'Rotating Trapped Bose-Einstein Condensates' by Alexander L. Fetter, arXiv:0801.2952. Vortex physics \u2014 matches cited topic. | UPDATE 2026-12-22: uploads/fetter2009.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:0801.2952v1); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/fetter2009.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/0801.2952"
         },
-        "local_pdf": "uploads/fetter2009.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "BROKEN SOURCE JOIN: the named file does not exist in the tree, so identity could not be confirmed from front matter. Exactly one citation site: observations/bec-vortex-data.md:1, a two-key \\cite backing the claim that Bose-Einstein condensates provide the cleanest experimental realisation of quantised vortex dynamics. That is a review-article-level claim and the registered entry is a review on rotating trapped condensates, so the citation is prima facie appropriate and modestly load-bearing: it sources the empirical framing the whole bec-vortex-data block compares the q -> 1 vortex spectrum against. The specific claim could not be checked against the text without the file.",

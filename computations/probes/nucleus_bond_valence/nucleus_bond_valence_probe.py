@@ -51,7 +51,6 @@ ROOT = HERE.parents[2]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 A_MAX = 60
 PREMISES = ("chain", "T3", "V3", "V6", "planar", "KA")
 
@@ -188,6 +187,11 @@ def exhaustive(A):
 
 
 def main():
+    with mp.workdps(max(70, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     checks = []
     caps = {"chain": 2, "V3": 3, "T3": 3, "V6": 6, "KA": None}
     fails = []
@@ -246,7 +250,7 @@ def main():
         print(A, *[bound(p, A) for p in PREMISES])
 
     out = {
-        "producer": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
+        "scriptFile": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
         "q0Anchor": "proton", "q0Value": mp.nstr(q, 50),
         "reads_AME": False,
         "bond": {"z_minus_h_over_2": mp.nstr(f, 40), "minus_ln": mp.nstr(L, 40),

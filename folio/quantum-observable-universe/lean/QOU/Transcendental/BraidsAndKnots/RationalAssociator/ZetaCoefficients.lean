@@ -22,6 +22,9 @@ Le–Murakami formula assigns to the coefficients of the KZ associator in degree
 (cited result: `le-murakami-1996-universal-vassiliev-kontsevich#prop-sec-front-matter-01`),
 but they do not derive the rational associator from the KZ connection: that derivation is the
 cited hypothesis `KZAssociatorExists`, proved here only through level `5`.
+
+Archimedean step: T3 `coeff_two`. The remaining 3 statement(s) of this file are one per module in the `ZetaCoefficients/` chain; import `QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffThreeOne` for all of them.
+
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator.ZetaCoefficients
@@ -32,16 +35,5 @@ open Real MZV
 theorem coeff_two : ((1 / 24 : ℚ) : ℝ) = mzv [2] / (2 * π) ^ 2 := by
   rw [mzv_singleton_two]; field_simp; push_cast; ring
 
-/-- `1/1152 = ½ (ζ(2)/(2π)²)²`. -/
-theorem coeff_two_sq : ((1 / 1152 : ℚ) : ℝ) = (mzv [2] / (2 * π) ^ 2) ^ 2 / 2 := by
-  rw [mzv_singleton_two]; field_simp; push_cast; ring
-
-/-- `1/1440 = ζ(4)/(2π)⁴`. -/
-theorem coeff_four : ((1 / 1440 : ℚ) : ℝ) = mzv [4] / (2 * π) ^ 4 := by
-  rw [mzv_singleton_four]; field_simp; push_cast; ring
-
-/-- `1/5760 = ζ(3, 1)/(2π)⁴`. -/
-theorem coeff_three_one : ((1 / 5760 : ℚ) : ℝ) = mzv [3, 1] / (2 * π) ^ 4 := by
-  rw [mzv_three_one]; field_simp; push_cast; ring
 
 end QOU.BraidsAndKnots.RationalAssociator.ZetaCoefficients

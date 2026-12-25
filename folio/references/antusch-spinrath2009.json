@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "antusch-spinrath2009",
+  "type": "article-journal",
+  "title": "New GUT predictions for quark and lepton mass ratios confronted with phenomenology",
+  "author": [
+    {
+      "family": "Antusch",
+      "given": "Stefan"
+    },
+    {
+      "family": "Spinrath",
+      "given": "Martin"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "79",
+  "page": "095004",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.79.095004",
+  "URL": "https://doi.org/10.1103/PhysRevD.79.095004",
+  "note": "arXiv:0902.4644. Verified from arXiv abs 2026-12-18 (T6-lit); volume/article from DOI. Alternative Clebsch ratios 9/2, 6, 3/2, 2 (P2, P3). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}
