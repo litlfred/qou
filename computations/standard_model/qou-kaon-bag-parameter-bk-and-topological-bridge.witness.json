@@ -1,0 +1,275 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:43:36.239242+00:00",
+  "commitSha": "e2b4ed289b64e4a593d8a783b0e3ea4e589abdaf",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge (SymPy exact verification)"
+    },
+    {
+      "name": "partA_bk_vmd2_sandwiched_and_straddles_flag2024",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUKaonBagParameterBKAndLargeNcBridge.bk_vmd2_strictly_sandwiched_between_bare_and_large_nc"
+    },
+    {
+      "name": "partA_eta_tt_and_eta_B_positive_perturbative_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUKaonBagParameterBKAndLargeNcBridge.rgi_2loop_enhancement_and_epsilon_k_positivity"
+    },
+    {
+      "name": "partB_quenched_and_unquenched_topological_screening_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUKaonBagParameterBKAndLargeNcBridge.leutwyler_smilga_3flavor_strictly_below_2flavor & quenched_vs_unquenched_topological_screening"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_agreement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "flint.arb (115 dps) vs mpmath (with mp.workdps(115)) cross-check < 1e-85"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 20548,
+  "computation": "qou-kaon-bag-parameter-bk-and-topological-bridge",
+  "scriptFile": "qou_kaon_bag_parameter_bk_and_topological_bridge_probe.py",
+  "scriptHash": "daa74a13b5a8",
+  "scriptCommitSha": "e2b4ed289b64e4a593d8a783b0e3ea4e589abdaf",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_kaon_bag_parameter_bk_and_topological_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_kaon_bag_parameter_bk_and_topological_bridge_probe.py"
+  },
+  "description": "First-Principles QOU Kaon Bag Parameter B_K_hat (large-N_c, SU(3) VIA, Sakurai Double-VMD 1/N_c chiral loop + 2-loop NDR RGI with J_3 = 307/162), 3-threshold RG eta_B & eta_tt, and pure-QOU chiral-large-N_c quenched & unquenched topological susceptibility chi_top (F23 Part 5 closure).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "strangler_lane": "F23-Part-5-BK-and-Topological-Susceptibility-Closure",
+    "lean_module": "QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge",
+    "sympy_stage_t2_defects": {
+      "bk_via_fierz_defect": "0",
+      "bk_via_su3_unity_defect": "0",
+      "ndr_j_general_poly_defect": "0",
+      "ndr_j3_307_over_162_defect": "0",
+      "ndr_j4_6719_over_3750_defect": "0",
+      "ndr_j5_5165_over_3174_defect": "0",
+      "vmd2_midpoint_defect": "0",
+      "leutwyler_smilga_amgm_defect": "0",
+      "leutwyler_smilga_3flavor_screening_defect": "0"
+    },
+    "upstream_qou_witnesses": [
+      "computations/standard_model/qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json",
+      "computations/standard_model/gmor-condensate-gmo-octet-and-banks-casher-bridge.witness.json",
+      "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json",
+      "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
+      "computations/standard_model/witten-veneziano-u1a-and-topological-susceptibility-bridge.witness.json"
+    ],
+    "qou_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "f_pi_hbar_q0_Mp_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "fK_over_fpi_QOU": "1.166341521072404543491936457350316434431771196448160817917342338443911481735607080192",
+      "f_K_QOU_GeV": "0.1084296495016077808584881432217051133449696335180063395801909900760585909300646862040",
+      "m_pi_Cal3_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_K_QOU_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000",
+      "ms_over_mhat_QOU": "27.19649982580000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_rho_KSRF_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "sqrt_s0_SVZ_QOU_GeV": "1.387821635207907985944980292620353049605738265558080283157341637001563723275387997714",
+      "alpha_s_sqrt_s0_QOU": "0.3062272954964043988053889239283043337331466839429959125147096398097722575941442584562",
+      "alpha_s_mrho_2L_nf3_QOU": "0.4215549798528827655561572682863194393824226980759323446220685601858636067405645226920",
+      "alpha_s_mt_nf5_QOU": "0.1084133313185381530309145479045445306151662141328873839149911680771268364412873676972",
+      "alpha_s_mb_nf5_QOU": "0.2257994873661095230391418357332090666963873336816240039992483948324719190057232713737",
+      "alpha_s_mc_nf4_QOU": "0.3852409720921915835176087393016966849708716481005303790051815212845859706697379856672"
+    },
+    "partA_kaon_bag_parameter_bk_85dps": {
+      "selected": "none",
+      "J3_NDR_exact": "307/162",
+      "J4_NDR_exact": "6719/3750",
+      "J5_NDR_exact": "5165/3174",
+      "RGI_2L_nf3_at_sqrt_s0": "1.360877498478919681425263853289243318189366355933146340713481281978040975321030761535",
+      "RGI_2L_nf3_at_mrho": "1.288643340571952856110696952090106118580369780937920127496682766626859388476550691775",
+      "arms": {
+        "arm1_strict_large_Nc_exact": {
+          "B_K_hat_85dps": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "pull_vs_FLAG2024_sigma": "-1.28865979381443"
+        },
+        "arm2_double_VMD_at_sqrt_s0_SVZ_QOU": {
+          "B_K_mu_85dps": "0.5464523996485719663601924553387768991678565898310416277720082228142380830025962898119",
+          "B_K_hat_85dps": "0.7436547746715515060069639267683828163982212559747977612710960341320705178398516464415",
+          "pull_vs_FLAG2024_sigma": "-1.94280673489160"
+        },
+        "arm3_double_VMD_at_mrho_KSRF_QOU": {
+          "B_K_mu_85dps": "0.6121680821948248293089178710258701085523930463381545980972379343531242331751583304073",
+          "B_K_hat_85dps": "0.7888663224310648817867117675132272342775863142580748545457791724389918036588833109263",
+          "pull_vs_FLAG2024_sigma": "2.71817757021287"
+        },
+        "arm4_single_VMD_at_mrho_KSRF_QOU": {
+          "B_K_mu_85dps": "0.5589243895643454103329369098618751804427425882631722048864489933665637754411248661915",
+          "B_K_hat_85dps": "0.7202541924953376154463615111176970997747436854679872292561552327135166802676639271910",
+          "pull_vs_FLAG2024_sigma": "-4.35523788707860"
+        },
+        "arm5_bare_pseudoscalar_no_VMD_at_mrho": {
+          "B_K_mu_85dps": "0.4743361643896496586178357420517402171047860926763091961944758687062484663503166608146",
+          "B_K_hat_85dps": "0.6112501394331651214904008209588748796198952928127096134690462699078390659603536030213",
+          "pull_vs_FLAG2024_sigma": "-15.5927691306015"
+        },
+        "reference_SU3_VIA_no_loops": {
+          "B_K_VIA_3": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "short_distance_qcd_factors_QOU": {
+        "eta_B_LO_QOU_85dps": "0.5601217548344757591870977194554447718223898290010602678353309819193946303905587869233",
+        "eta_B_NLO_RG_QOU_85dps": "0.5679853051460863636703217746518537291270235163144567717012571728830445967725838524736",
+        "eta_tt_LO_3thresh_QOU_85dps": "0.5876716196096392723791435139538455332017511653759242275665741913859486870172852345130",
+        "eta_tt_NLO_RG_3thresh_QOU_85dps": "0.5995285415281988096453876806497530971959710970258133809342900191580162484287616067443"
+      }
+    },
+    "partB_topological_susceptibility_qou_85dps": {
+      "selected": "none",
+      "quenched_pure_YM_QOU": {
+        "arm_borromean_FKS_LO_y1": {
+          "m_eta_QOU_MeV": "500.9491934262163118492493113407768269870828164044660434402042767568336181040533055151",
+          "m_etap_QOU_MeV": "990.1982100636091268720716181361697467770327452163830951680275935829206770639934568288",
+          "Delta_WV_QOU_MeV2": "744008.5787737367005424374857278250805318427427303833230165790021663612433209826938402",
+          "chi_YM_QOU_MeV4": "1071695303.727725216313437157690057580748802817083602038857930860703623365814550985115",
+          "chi_YM_14_QOU_MeV": "180.9330198858686499012396195039088176501829416751989475035807230848800074655997056108",
+          "pull_vs_Ce2015_sigma": "-0.507788385364110",
+          "pull_vs_Bonati2016_sigma": "0.186603977173730"
+        },
+        "arm_borromean_FKS_NLO_inv_q0_sq": {
+          "m_eta_QOU_MeV": "531.8889593698420577646827797752800549032376017528733913188686879503240937206424345073",
+          "m_etap_QOU_MeV": "929.4695473083263373008222245387950725367850309054383537081653786890322239587672806604",
+          "Delta_WV_QOU_MeV2": "659385.4936392632158392461602395753569499325436682261891711979939595315392283104480869",
+          "chi_YM_QOU_MeV4": "949801328.9632933094291418862804773558884154718174480441182568140229128134933105786464",
+          "chi_YM_14_QOU_MeV": "175.5529748438870870333843480702991335917818055771851224938802266434862904442917547577",
+          "pull_vs_Ce2015_sigma": "-1.13337501815266",
+          "pull_vs_Bonati2016_sigma": "-0.889405031222583"
+        }
+      },
+      "unquenched_full_QCD_QOU": {
+        "amgm_isospin_ceiling_MeV4": "42089253.92878162916356405865537554924124626152992632753145793765236263330216641749784",
+        "amgm_isospin_ceiling_14_MeV": "80.54578284427845025265985668561175409059912831256165962283447317904681006395783879703",
+        "arms": {
+          "weinberg_1977_LO_dashen_eps_1": {
+            "z_mu_over_md": "0.558514291382000",
+            "chi_2f_MeV4_85dps": "38711850.43330411264135567277360079588291893003313246714987828972650167309677955923678",
+            "chi_2f_14_MeV_85dps": "78.87892492608769666824332151554106347540498621390445950246792018349576073119632629096",
+            "chi_3f_MeV4_85dps": "38068138.82909577121883959384278688911421131753177791076383323529313876898309095503374",
+            "chi_3f_14_MeV_85dps": "78.54895490376776571057611386374593655354635590898417507680772727611404914587245108159",
+            "quenched_over_full_3f_screening_factor": "28.1520278293359",
+            "pull_3f_vs_Borsanyi2016_sigma": "1.47447745188388"
+          },
+          "weinberg_qou_typeB_eps_qDim3_half_LO_S": {
+            "z_mu_over_md": "0.515843145440000",
+            "chi_2f_MeV4_85dps": "37795522.57123507808028023424501955333565110281787629675701512166890745687200964747203",
+            "chi_2f_14_MeV_85dps": "78.40794807843679920987941650075236367909322433557267557909503169386019602943995040143",
+            "chi_3f_MeV4_85dps": "37181682.61198398510639625589434520524955804065347916282837709560804230795976881494934",
+            "chi_3f_14_MeV_85dps": "78.08763321330552799641924847835607854679166528536006934670114568605843527577184445912",
+            "quenched_over_full_3f_screening_factor": "28.8232061714794",
+            "pull_3f_vs_Borsanyi2016_sigma": "1.24381660665276"
+          },
+          "weinberg_qou_doublet_eps_qDim2_LO_S": {
+            "z_mu_over_md": "0.477922592796000",
+            "chi_2f_MeV4_85dps": "36837097.52569480913354660102951837567388692028466048795411322858781058929299626219476",
+            "chi_2f_14_MeV_85dps": "77.90607972448422363843580191562764016245057161584357183879270287236469133736757638032",
+            "chi_3f_MeV4_85dps": "36253754.30689043074073448993371906740672569878066070395643445672937009267102146945270",
+            "chi_3f_14_MeV_85dps": "77.59580568266115599780310213351914488038410836673885063840084772163058521272550657532",
+            "quenched_over_full_3f_screening_factor": "29.5609468375538",
+            "pull_3f_vs_Borsanyi2016_sigma": "0.997902841330578"
+          }
+        }
+      }
+    },
+    "dual_engine_crosscheck_115dps": {
+      "work_dps": 115,
+      "output_dps": 85,
+      "max_rel_diff_flint_vs_mpmath": "6.3240569e-109",
+      "per_observable_rel_diff": {
+        "BK_hat_vmd2_s0": "3.47661e-109",
+        "BK_hat_vmd2_mrho": "5.75114e-109",
+        "eta_tt_lo_qou": "3.27616e-109",
+        "chi_YM_14_qou_lo_MeV": "3.25707e-109",
+        "chi_3f_14_doublet_MeV": "6.32406e-109"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Strictly external lattice/phenomenology comparison benchmarks with citations. Zero external lattice values, fits, or constants enter QOU predictions.",
+      "B_K_hat_FLAG2024": {
+        "value": "0.7625",
+        "unc": "0.0097",
+        "ref": "FLAG Review 2024 (N_f = 2+1+1 / 2+1 RGI kaon bag parameter)"
+      },
+      "eta_tt_NLO_benchmark": {
+        "value": "0.5765",
+        "unc": "0.0065",
+        "ref": "2-loop NLO QCD short-distance epsilon_K top factor (Nucl. Phys. B 347 (1990) 491)"
+      },
+      "eta_B_NLO_benchmark": {
+        "value": "0.5510",
+        "unc": "0.0022",
+        "ref": "2-loop NLO QCD short-distance B-mixing factor (Nucl. Phys. B 347 (1990) 491)"
+      },
+      "chi_YM_14_Ce2015_MeV": {
+        "value": "185.3",
+        "unc": "8.6",
+        "ref": "Ce et al., Phys. Rev. D 92, 074502 (2015) (pure-YM gradient flow)"
+      },
+      "chi_YM_14_Bonati2016_MeV": {
+        "value": "180.0",
+        "unc": "5.0",
+        "ref": "Bonati et al., JHEP 03 (2016) 155 (pure-YM lattice)"
+      },
+      "chi_QCD_14_Borsanyi2016_MeV": {
+        "value": "75.6",
+        "unc": "2.0",
+        "ref": "Borsanyi et al., Nature 539, 69 (2016) (full-QCD lattice)"
+      },
+      "chi_QCD_14_Gorghetto2019_MeV": {
+        "value": "75.5",
+        "unc": "0.5",
+        "ref": "Gorghetto & Villadoro, JHEP 03 (2019) 033 (NLO ChPT)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

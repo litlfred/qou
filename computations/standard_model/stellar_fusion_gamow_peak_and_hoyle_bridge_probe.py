@@ -119,12 +119,15 @@ def main() -> None:
     pi = arb.pi()
     q0 = arb(str(q_at(105)))
 
-    # Load upstream QOU zero-fit witnesses (#19004 Form C alpha, #18972 solar pp S_11(0))
+    # Load upstream QOU zero-fit witnesses (#19004 Form C alpha, #18972 solar pp S_11(0), Wave-17 substrate bridge)
     w_cosmo = json.loads(
         (REPO_ROOT / "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json").read_text()
     )["data"]
     w_pp = json.loads(
         (REPO_ROOT / "computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json").read_text()
+    )["data"]
+    w_sub_w17 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json").read_text()
     )["data"]
 
     alpha_inv_qou = arb(w_cosmo["qou_zero_fit_inputs_85dps"]["alpha_inv_formC"])
@@ -442,11 +445,31 @@ def main() -> None:
         source="StellarFusionGamowPeakAndHoyleBridge.stellar_burning_energy_ladder",
     )
 
+    sub_p1 = w_sub_w17["pillar1_gamow_peak_and_hoyle_85dps"]
+    sub_pp_E0_keV = arb(sub_p1["pp_E_0_keV"])
+    sub_hoyle_nu = arb(sub_p1["hoyle_nu_3alpha_at_T8_1"])
+    err_sub_pp_E0 = abs(sub_pp_E0_keV - gp_pp["E_0_MeV"] * arb(1000)) / (gp_pp["E_0_MeV"] * arb(1000))
+    err_sub_hoyle_nu = abs(sub_hoyle_nu - nu_3a_vals[0]) / abs(nu_3a_vals[0])
+    wb.add_assertion(
+        name="wave17_substrate_bridge_gamow_and_hoyle_cross_certified",
+        computed=_flag(bool(err_sub_pp_E0 < arb("1e-7")) and bool(err_sub_hoyle_nu < arb("1e-7"))),
+        expected="1",
+        tolerance="0",
+        source="QOUSubstrateStellarFreezeOutAndAtomicBridge.gamow_saddle_stationarity_cleared",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.StellarFusionGamowPeakAndHoyleBridge",
+        "qou_substrate_continuum_bridge_provenance": {
+            "wave": "F29 Wave 17",
+            "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+            "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+            "pp_E0_rel_diff_vs_qou_substrate": fmt_arb(err_sub_pp_E0, 20),
+            "hoyle_nu_T8_1_rel_diff_vs_qou_substrate": fmt_arb(err_sub_hoyle_nu, 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),

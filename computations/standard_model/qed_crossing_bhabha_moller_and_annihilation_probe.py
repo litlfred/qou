@@ -509,6 +509,24 @@ def main() -> None:
             tolerance="1e-95",
             source="Independent 120-dps FLINT arb vs 105-dps mpmath cross-check",
         )
+        import json as _json
+        f29w12_d = _json.loads(
+            (HERE / "qou-substrate-boundstate-qed-and-crossing-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]
+        f29w12_p1 = f29w12_d["pillar1_positronium_annihilation_85dps"]
+        f29w12_p3 = f29w12_d["pillar3_qed_crossing_symmetry_85dps"]
+        f29w12_max_rel = max(
+            abs(alpha0_inv - flint.arb(f29w12_p1["alpha_inv_FormC"])) / alpha0_inv,
+            abs(Gamma_pPs_Born - flint.arb(f29w12_p1["Gamma0_pPs_ns_inv"])) / Gamma_pPs_Born,
+            abs(flint.arb(f29w12_p3["ratio_90deg_moller_over_mumu"]) - flint.arb(36)),
+        )
+        wb.add_assertion(
+            "f29_wave12_discrete_substrate_qed_crossing_cross_cert",
+            computed=_arb_str(f29w12_max_rel, 16),
+            expected="0",
+            tolerance="1e-80",
+            source="QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge (qou-substrate-boundstate-qed-and-crossing-bridge.witness.json)",
+        )
 
         elapsed_ms = int((time.monotonic() - t0) * 1000)
 
@@ -517,6 +535,13 @@ def main() -> None:
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge",
+            "f29_wave12_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+                "cross_cert_max_rel_diff": _arb_str(f29w12_max_rel, 16),
+                "tolerance": "1e-80",
+                "status": "certified_exact_qed_crossing_substrate_continuum_law",
+            },
             "precision": {
                 "flint_dps": FLINT_DPS,
                 "mpmath_crosscheck_dps": WORK_DPS,

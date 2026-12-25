@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:03:47.034590+00:00",
-  "commitSha": "14806e3a0e72fed535303fa830fb214863bdd162",
+  "computedAt": "2026-12-25T10:53:46.332952+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "exact_durca_thresholds_and_mpmath_95dps_crosscheck_lt_1e80",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 71,
+  "durationMs": 127,
   "computation": "direct-urca-and-neutron-star-crust-core-bridge",
   "scriptFile": "direct_urca_and_neutron_star_crust_core_probe.py",
-  "scriptHash": "9a48950ed008",
-  "scriptCommitSha": "14806e3a0e72fed535303fa830fb214863bdd162",
+  "scriptHash": "f8a8ab95ba95",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -116,7 +116,7 @@
     "work_dps": 95,
     "flint_dps": 105,
     "output_dps": 85,
-    "duration_ms": 63051,
+    "duration_ms": 73284,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge"
   },
@@ -367,6 +367,55 @@
       "wave5_unified_h0_simultaneously_hits_NICER_J0030_J0740_within_1sigma_and_GW170817_PRL2017": true,
       "wave5_unified_1over5_hits_NICER_J0030_J0740_within_1sigma_and_GW170817_PRL2017": true,
       "compactness_tidal_ordering_R1p4_h0_lt_1over5_lt_qhd1_matches_Lambda1p4_ordering": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Multi-messenger NICER pulsar mass/radius measurements and LIGO/Virgo GW170817 tidal deformability benchmarks strictly isolated at the post-prediction comparison boundary; never fitted and never fed into zero-fit QOU RMF + Wigner-Seitz crust-core EOS equations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "NICER_PSR_J0030_R1p4_km": {
+          "value": "12.71",
+          "uncertainty": "+1.14/-1.19",
+          "unit": "km",
+          "citation": "NICER: Riley et al. ApJL 887 (2019) L21 (M ~ 1.34-1.44 M_sun)",
+          "role": "experimental_comparison_target_only"
+        },
+        "NICER_PSR_J0437_R1p4_km": {
+          "value": "11.36",
+          "uncertainty": "+0.95/-0.63",
+          "unit": "km",
+          "citation": "NICER: Choudhury et al. ApJL 971 (2024) L20 (M = 1.418 +- 0.037 M_sun)",
+          "role": "experimental_comparison_target_only"
+        },
+        "NICER_PSR_J0740_Mmax_Msun": {
+          "value": "2.08",
+          "uncertainty": "+0.07/-0.07",
+          "unit": "M_sun",
+          "citation": "NICER: Fonseca et al. ApJL 915 (2021) L12 / Miller et al. ApJL 918 (2021) L28",
+          "role": "experimental_comparison_target_only"
+        },
+        "NICER_PSR_J0740_R2p0_km": {
+          "value": "12.39",
+          "uncertainty": "+1.30/-0.98",
+          "unit": "km",
+          "citation": "NICER: Riley et al. ApJL 918 (2021) L27 / Salmi et al. ApJ 974 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "GW170817_Lambda_1p4": {
+          "value": "190",
+          "uncertainty": "+390/-120",
+          "unit": "dimensionless",
+          "citation": "LIGO/Virgo GW170817: Abbott et al. (LIGO/Virgo) PRL 121 (2018) 161101",
+          "role": "experimental_comparison_target_only"
+        },
+        "GW170817_R1p4_km": {
+          "value": "11.90",
+          "uncertainty": "+1.40/-1.40",
+          "unit": "km",
+          "citation": "LIGO/Virgo GW170817: Abbott et al. (LIGO/Virgo) PRL 121 (2018) 161101",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

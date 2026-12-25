@@ -733,6 +733,41 @@ def main() -> int:
     wb.add_data("magic_shell_pairing_collapse", magic_collapse_out)
     wb.add_data("isotopic_chains", chains_out)
     wb.add_data("assertion_details", {a["name"]: a["detail"] for a in assertions})
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Measured AME2020 odd-even mass staggering gaps (Delta^(3), Delta^(4)), magic neutron-shell "
+                "closures, and the empirical Bohr-Mottelson 12/sqrt(A) MeV pairing law strictly isolated at "
+                "the post-prediction comparison boundary; never fitted into zero-fit QOU BCS/Kramers formulas."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "ame2020_isotopic_chains_Ca_Ni_Sn_Pb": {
+                    "value": "computations/data/ame2020.json (measured non-estimated bindings for Z = 20, 28, 50, 82)",
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; Huang et al. 2021, Chin. Phys. C 45, 030002)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "bohr_mottelson_empirical_pairing_scale": {
+                    "value": "12.0",
+                    "uncertainty": None,
+                    "unit": "MeV * A^(-1/2)",
+                    "citation": "Bohr & Mottelson (1969), Nuclear Structure Vol. I (empirical Delta ~ 12 / sqrt(A) MeV); AME2020",
+                    "role": "experimental_comparison_target_only",
+                },
+                "magic_neutron_shell_pairing_collapse_closures": {
+                    "value": [20, 28, 50, 82, 126],
+                    "uncertainty": None,
+                    "unit": "neutron_number",
+                    "citation": "AME2020 / NUBASE2020 / ENSDF/NNDC closed neutron shells",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
     for a in assertions:
         wb.add_assertion(
             a["name"],

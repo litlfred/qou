@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T04:59:28.749792+00:00",
-  "commitSha": "8e570583aad513c6f92f3b3982c76fd132b7e6f5",
+  "computedAt": "2026-12-25T09:19:50.631733+00:00",
+  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "assertions": [
     {
       "name": "su3_casimir_9_over_4_matches_bali_delphi_opal_within_0p25sigma",
@@ -67,14 +67,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "max_rel_diff=4.4718334e-105"
+    },
+    {
+      "name": "f29_wave8_discrete_substrate_casimir_and_bz_cross_cert",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_abs_diff=2.249342280e-87 (< 1e-80 vs QOUSubstrateQCDSumRulesAndAxionBridge)"
     }
   ],
   "allPassed": true,
-  "durationMs": 230,
+  "durationMs": 65,
   "computation": "qcd-casimir-scaling-and-banks-zaks-window-bridge",
   "scriptFile": "qcd_casimir_scaling_and_banks_zaks_window_probe.py",
-  "scriptHash": "1db24daad4c5",
-  "scriptCommitSha": "8e570583aad513c6f92f3b3982c76fd132b7e6f5",
+  "scriptHash": "a463e7c580bf",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -102,6 +110,13 @@
   "fitted_parameters": 0,
   "selected": "none",
   "wave": "Lean Wave 39",
+  "f29_wave8_discrete_substrate_provenance": {
+    "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+    "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+    "cross_cert_max_abs_diff": "2.249342280e-87",
+    "tolerance": "1e-80",
+    "status": "certified_exact_su3_casimir_and_bz_continuum_law"
+  },
   "upstream_qou_alpha_s_MZ_typeB_85dps": "0.1177021193209977889959059757215829328768831737964453386984532302410902755452298271673",
   "upstream_qou_alpha_s_MZ_upward_85dps": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
   "sympy_exact_identities": {
@@ -583,6 +598,6 @@
     "mpmath_work_dps": 105,
     "max_rel_diff": "4.47183340929e-105"
   },
-  "elapsed_ms": 2169,
+  "elapsed_ms": 612,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:45:50.055460+00:00",
-  "commitSha": "b09143502a07819efcb9c5d3d7e0d9573728d17f",
+  "computedAt": "2026-12-25T10:39:44.319036+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "n18_product_madelung_and_divided_power_log_identities",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 344,
   "computation": "ntable-n18-n43-f12",
   "scriptFile": "ntable_n18_n43_f12_probe.py",
-  "scriptHash": "abcdf72c6bed",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "07f3c2af6aa9",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -74,8 +74,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -161,6 +161,29 @@
       "pdg2024_ae_comparison_boundary": "0.001159652180590000000000000000000000000000000000000000000000000000000000000000000000000",
       "schwinger_1loop_rel_pct_vs_pdg2024": "0.1515585415401965505454909638772321136041113436673520910789556432228441749525545843537",
       "scope_conclusion": "Proves over arbitrary non-commutative [Ring A] the Pauli-Dirac Clifford Weizenbock identity (sigma . Pi)^2 = Pi^2 - e (sigma . B) fixing tree-level g_0 = 2, and proves that under C2 (H_3 conditional-expectation retraction E_{n,3}(iota_{3,n}(v)) = v followed by Z(H_3) projection) any internal (sigma_0, sigma_1) electron vertex preserves F_1 = q^3(q^4+1)/(q^2+1)^2 and F_2 = 0 (g_0 = 2) identically across all tower heights n >= 3, whereas an external-strand vertex yields F_2 = -q/(q^2+1)^3 < 0; C2 itself remains an honestly named reading (reserved N62 / F12), contrasted without selection against the 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0)/(2 pi) = 0.00116141."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: PDG 2024 electron magnetic moment anomaly and CODATA 2022 proton-pin benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "electron_anomaly_ae": {
+          "value": "0.00115965218059",
+          "uncertainty": "0.00000000000013",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / Fan et al. (2023)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001; X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), DOI:10.1103/PhysRevLett.130.071801",
+          "role": "experimental_comparison_target_only"
+        },
+        "proton_electron_mass_ratio_Cal_q_anchor": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

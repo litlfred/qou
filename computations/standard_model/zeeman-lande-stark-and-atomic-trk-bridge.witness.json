@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T05:10:07.129329+00:00",
-  "commitSha": "b9634f9b946811494b9de1017227bf9a6c988891",
+  "computedAt": "2026-12-25T10:00:28.653697+00:00",
+  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "Exact n=2 linear Stark shift 3 e a_0 E at E = 10^6 V/m"
+    },
+    {
+      "name": "wave17_substrate_bridge_atomic_trk_zeeman_stark_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.ground_state_quadratic_stark_shift_negative"
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 56,
   "computation": "zeeman-lande-stark-and-atomic-trk-bridge",
   "scriptFile": "zeeman_lande_stark_and_atomic_trk_probe.py",
-  "scriptHash": "bce59c6371a9",
-  "scriptCommitSha": "b9634f9b946811494b9de1017227bf9a6c988891",
+  "scriptHash": "c06223c49591",
+  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,13 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.ZeemanLandeStarkAndAtomicTRKBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "hydrogen_1S_alpha_E_SI_rel_diff_vs_qou_substrate": "2.7765136555354365722e-86",
+      "hydrogen_1S_stark_1MVm_rel_diff_vs_qou_substrate": "1.2874384773776541217e-86"
+    },
     "sympy_stage_t2_defects": {
       "lande_doublet_qed_sum_rule_defect": 0,
       "breit_rabi_repulsion_decomp_defect": 0,
