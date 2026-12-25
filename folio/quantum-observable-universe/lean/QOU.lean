@@ -4731,6 +4731,7 @@ import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
 import QOU.Spacetime.OpenInterfaceClosures
+import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
@@ -5040,6 +5041,7 @@ import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge
 import QOU.StandardModel.BECFermiGasPauliLandauAndLorenzBridge
+import QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
@@ -5060,6 +5062,7 @@ import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergSumRulesAndDGMLYPionSplittingBridge
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
+import QOU.StandardModel.WeinbergTomozawaPiNAndPiPiScatteringBridge
 import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
@@ -12662,6 +12665,7 @@ import QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
 import QOU.StandardModel.NeutrinolessDoubleBetaAndMajoranaBoundsBridge
 import QOU.StandardModel.RareBsMuMuAndBToXsGammaFCNCBridge
+import QOU.Nuclear.BohrWheelerFissilityAndFissionBarrierBridge
 import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
 
 import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
@@ -12671,6 +12675,15 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
 
 import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
+import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
+import QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge
+
+import QOU.StandardModel.RunningQEDAlphaMZAndLeptonicVPBridge
+import QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge
+import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
+
+import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
+import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
