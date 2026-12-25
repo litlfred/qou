@@ -22,7 +22,7 @@ labelled as one.
 | 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
 | 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 | 2026-12-25 | table A −1 | N20 retired into the cited exclusion premise (PR 18966). Active mass-tower choices: N18 only (register: 10 active in all) |
-| 2026-12-25 (evening) | no change | U-bond and U-mb annotated from PRs 19233 and 19489 (section below); issue 18668 closed as done by PR 18669 |
+| 2026-12-25 (evening) | table A +1 | N20 reopened in the register (15:55Z), so the morning's −1 is undone. Active mass-tower choices: N18, N20 (register: 16 active in all). Also U-bond and U-mb annotated from PRs 19233 and 19489, and issue 18668 closed as done by PR 18669 (section below) |
 
 ## A. Named choices of the mass tower
 
@@ -37,7 +37,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
 | N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice; narrowed by PRs 19011, 19182, 19215 (section 2026-12-25): what is left is additivity over the levels of a slot (with the logarithmic readout) | keep; held by the other swarm's workers W2, W5 | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
-| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | **retired** into the cited exclusion premise (former N36), PR 18966, after PR 18345 narrowed it to two requirements (section 2026-12-25) | — | exclusion premise (cited) |
+| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | **reopened** (register, 2026-12-25 15:55Z): the PR 18966 closure into the exclusion premise (former N36) used totality as an unnamed input, dropped the second requirement (a one-generator quadratic level algebra), and nothing proved carries the cited premise to slot levels. The closure is kept in the register as a record, not accepted | choice again; see the section below | exclusion premise (cited), not yet carried to slot levels |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
 | N23 | Fixed presentations | **closed: derived** (centre projection E_Z, owner 2026-12-04; register, checked 2026-12-19) | — (§4, route 3) | — |
 | N24 | Vacuum form (sign of the subtraction) | **closed: merged** into N18 (passivity above the unknot vacuum fixes λ > 0; register, checked 2026-12-19) | — | N18 |
@@ -1038,12 +1038,19 @@ PR 18679 (the Euler characteristic doubles at each brane level; closes issue 186
 tower evaluation modulo primes, with rational lifting), PR 17083 (μ₀ = E₀; no free energy unit),
 PR 17239 (fitted-E₀ producers moved to the bin).
 
-Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). Every other
+Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). (Superseded the same evening: N20 was reopened, see the evening section.) Every other
 row is closed, derived, cited or owned by another thread.
 
-## Two binding results that touch table B (2026-12-25, evening)
+## N20 reopened, and two binding results that touch table B (2026-12-25, evening)
 
-Neither result changes a count. Both are preregistered probes, and nothing in production changed.
+**N20 is a choice again.** The register reopened it at 15:55Z, after this ledger's morning refresh. The
+PR 18966 closure read each slot level on the exterior side through the cited exclusion premise, but it
+used totality itself as an unnamed input, it dropped the second requirement of the PR 18345 narrowing (a
+one-generator quadratic level algebra), and nothing proved carries the cited premise to slot levels. The
+morning section's q* check still stands: the sign change of t(q, q⁻¹) = 3 − h⁴[3]_q uses no measured
+input. What it supports is the need for an exterior reading somewhere on (1, 2), not the closure.
+
+Neither binding result below changes a count. Both are preregistered probes, and nothing in production changed.
 
 **U-bond (bond selection): least action and fewest crossings are different rules on bonds.**
 PR 19233 (`computations/probes/least_action_agreement/`, issue 16232) tests `conj:least-action-principle`
