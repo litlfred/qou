@@ -46,6 +46,7 @@ export default chapter({
         "quantum-modules-no-symmetry",
         "quantum-modules-no-symmetry-proof",
         "q-deformation-weight-lattice",
+        "two-hypercharges-note",
         "flavor-charge-assignments",
       ],
     }),
