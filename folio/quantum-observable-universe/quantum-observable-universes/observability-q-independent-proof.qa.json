@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d168f4947818",
+          "ts": "40ff92929914"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:22:58.555Z",
+        "reviewed_sha": "2c63e82139def06b28a771aa50deb3af89163066",
+        "notes": "Generators: adjoin_σ_eq_top (generation), σUnit (inverses), σ_quadratic_factored (corpus quadratic). Observability: ObservabilitySection.hom_eq, observable_iff (the section labels a category with the morphism spaces of C). Anyonic conjecture: quadratic now matches σ_quadratic_factored; the anyon reading stays conjectural. Sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T20:22:58.555Z"
+}
