@@ -591,11 +591,35 @@ def main() -> None:
         source="ChandrasekharLimitAndPolytropeStabilityBridge.free_fermi_ov_below_rmf_lift_ordering",
     )
 
+    # F29 Wave-3 discrete-substrate bridge cross-certification (QOUSubstrateAstroAndGRContinuumBridge)
+    sub_w = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-astro-and-gr-continuum-bridge.witness.json").read_text()
+    )
+    sub_p1 = sub_w["data"]["pillar1_fermi_sea_n3_polytrope_85dps"]
+    crit_coeff_local = om_n3_34 * (arb(3) * pi).sqrt() / arb(2)
+    err_sub_p1 = max(
+        abs(xi1_n3_34 / arb(sub_p1["n3_xi1"]) - arb(1)),
+        abs(om_n3_34 / arb(sub_p1["n3_omega3_0"]) - arb(1)),
+        abs(crit_coeff_local / arb(sub_p1["critical_mass_planck_unit_coeff_omega3_sqrt3pi_over_2"]) - arb(1)),
+        abs(fe_co_ratio / arb(sub_p1["fe_over_co_critical_mass_ratio_169_196"]) - arb(1)),
+    )
+    wb.add_assertion(
+        name="qou_discrete_substrate_n3_polytrope_bridge_matches_to_1e_minus_80",
+        computed=fmt_arb(err_sub_p1, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 Fermi-sea n=3 polytrope & Planck-unit critical mass derivation)",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+        "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+        "f29_wave3_substrate_max_rel_err": fmt_arb(err_sub_p1, 12),
+        "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
         "sympy_stage_t2_defects": sympy_defects,
         "pillar1_lane_emden_85dps": {
             "n1_validation_err_xi1": fmt_arb(err_n1_xi, 20),

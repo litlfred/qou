@@ -106,7 +106,8 @@ def main() -> None:
     w_gr = json.loads(
         (REPO_ROOT / "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json").read_text()
     )
-    q0 = arb(str(q_at(105)))
+    from qou_substrate.precision import fmt as _fmt_q0
+    q0 = arb(_fmt_q0(q_at(105), 105))
     p0 = arb(1) / q0
     h0 = q0 - p0
     H0 = h0 ** 2
@@ -420,11 +421,38 @@ def main() -> None:
         tolerance="0",
         source="Strict horizon ordering r_s(Planck) < r_s(PBH) < r_s(GW150914) < r_s(Sgr A*) < r_s(M87*)",
     )
+    # 21. F29 Wave-3 discrete-substrate horizon cell + G-free viscosity/entropy universality cross-check
+    sub_w = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-astro-and-gr-continuum-bridge.witness.json").read_text()
+    )
+    sub_p4 = sub_w["data"]["pillar4_horizon_cells_and_gn_free_viscosity_85dps"]
+    eta_H_local = (c_SI ** 3) / (arb(16) * pi * G_N)
+    s_H_local = (kB_SI * (c_SI ** 3)) / (arb(4) * hbar_SI * G_N)
+    eta_over_s_local = eta_H_local / s_H_local
+    err_sub_p4 = max(
+        abs(S_cell / arb(sub_p4["S_cell_q0"]) - arb(1)),
+        abs(cells_per_nat / arb(sub_p4["QOU_cells_per_nat_4_over_Scell"]) - arb(1)),
+        abs(eta_over_s_local / arb(sub_p4["horizon_eta_over_s_SI_K_s"]) - arb(1)),
+    )
+    wb.add_assertion(
+        name="qou_discrete_substrate_horizon_cells_and_viscosity_ratio_matches_to_1e_minus_80",
+        computed=fmt_arb(err_sub_p4, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 horizon cell bridge 4/S_cell & G-free eta_H/s_H = hbar/(4 pi k_B))",
+    )
 
     wb.add_data("q0Anchor", "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)")
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
     wb.add_data("lean_module", "QOU.StandardModel.BlackHoleThermoQNMAndN28RingdownBridge")
+    wb.add_data("substrate_derivation_lean_module", "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge")
+    wb.add_data("f29_wave3_substrate_bridge", "qou-substrate-astro-and-gr-continuum-bridge.witness.json")
+    wb.add_data("f29_wave3_substrate_max_rel_err", fmt_arb(err_sub_p4, 12))
+    wb.add_data(
+        "f26_gravity_scale_boundary_status",
+        "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
+    )
     wb.add_data("sympy_stage_t2_defects", sympy_defects)
 
     wb.add_data(
@@ -434,6 +462,7 @@ def main() -> None:
             "H0_h0_squared": fmt_arb(H0),
             "S_cell_q0_18934": fmt_arb(S_cell),
             "QOU_cells_per_nat_4_over_Scell": fmt_arb(cells_per_nat),
+            "horizon_eta_over_s_SI_K_s": fmt_arb(eta_over_s_local),
             "ell_P_m": fmt_arb(ell_P),
             "M_Pl_kg": fmt_arb(M_Pl_kg),
             "M_Pl_GeV": fmt_arb(M_Pl_GeV),
