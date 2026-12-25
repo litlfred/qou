@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:55:31.763762+00:00",
-  "commitSha": "6f0a07207786c7a90292450fd4323ca32621fdd5",
+  "computedAt": "2026-12-25T08:34:39.691230+00:00",
+  "commitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "QuantumHallJosephsonAndImpedanceBridge.jain_sequence_strictly_monotone_in_p"
+    },
+    {
+      "name": "qou_discrete_substrate_holonomy_derivation_matches_to_1e_minus_80",
+      "computed": "1.9348963155785484704e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 discrete U(1) holonomy & Form-C bridge)"
     }
   ],
   "allPassed": true,
-  "durationMs": 50,
+  "durationMs": 651,
   "computation": "quantum-hall-josephson-and-impedance-bridge",
   "scriptFile": "quantum_hall_josephson_and_impedance_probe.py",
-  "scriptHash": "d54cad902fe1",
-  "scriptCommitSha": "6f0a07207786c7a90292450fd4323ca32621fdd5",
+  "scriptHash": "57af5ceb9be3",
+  "scriptCommitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,12 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+    "f29_wave1_substrate_bridge": {
+      "witness": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+      "status": "derived_from_qou_discrete_substrate",
+      "max_rel_err_vs_substrate_bridge": "1.9348963155785484704e-85"
+    },
     "sympy_stage_t2_defects": {
       "metrology_triangle_closure_defect": 0,
       "metrology_triangle_ohms_law_defect": 0,
@@ -211,8 +225,7 @@
       "alpha_inv_formC_from_18978": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
       "alpha_formC": "0.007297352564507416530162889062847127064479233703692831394950340674101376924556301799442",
       "m_p_over_m_e_from_18978": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
-      "m_e_kg_from_18978": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31",
-      "G_N_SI_from_18974": "6.674300000000000000000000000000000000000000000000000000000000000000000000000000000000e-11"
+      "m_e_kg_from_18978": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31"
     },
     "pillar1_si2019_metrology_triangle_85dps": {
       "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
