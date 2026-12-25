@@ -59,6 +59,39 @@
         "reviewed_at": "2026-12-14T21:12:59.598Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:30 'an input with no Lean' became 'an input'; the evaluation at q_0 is still marked as not part of the proposition. proof.md:1,3 'We establish' and 'we obtain' became impersonal, with the same steps. tetrahedral-simplicial-network-saturation.lean:29 unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "0ba328a071e9",
+          "ts": "8124ab3fb66c",
+          "lean": "5a800c0158cd",
+          "lean_statement": "bbab4392919a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.906Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Term only: complete graph K_4 (edges of a 3-simplex); quoted q0 bounds rechecked (0.1062 lies in (1/10, 11/100)); Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      },
+      {
+        "field_hash": {
+          "md": "4d968acd9ad0",
+          "ts": "8124ab3fb66c",
+          "lean": "5a800c0158cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

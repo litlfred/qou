@@ -773,7 +773,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F20 Borromean Pion-Cloud + Recoil)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): deuteron-triton-coupled-tensor, few-nucleon-pion-mec-and-f20, hadron-octet-decuplet-spectrum-bridge'})
         print(f"Wrote {out_path}")
     print(f"  Canonical delta_G_MEC^QOU = {fmt_arb(canon_record['dg_qou'], 7)} (vs CODATA 0.132863: {fmt_arb(_rel_pct(canon_record['dg_qou'], exp_dg_req), 4)}%)")
     print(f"  mu_p = {fmt_arb(canon_record['mu_p'], 6)} ({fmt_arb(_rel_pct(canon_record['mu_p'], exp_mu_p), 4)}%), mu_n = {fmt_arb(canon_record['mu_n'], 6)} ({fmt_arb(_rel_pct(canon_record['mu_n'], exp_mu_n), 4)}%), mu_p/mu_n = {fmt_arb(canon_record['rat'], 7)} ({fmt_arb(_rel_pct(canon_record['rat'], exp_mu_rat), 4)}%)")

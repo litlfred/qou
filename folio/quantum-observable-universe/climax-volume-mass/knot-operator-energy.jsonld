@@ -15,8 +15,7 @@
   "title": "Knot operator energy (LP-dual shadow price)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
-    "papers/quantum-observable-universe/blocks/def-stable-atom",
-    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
+    "papers/quantum-observable-universe/blocks/def-stable-atom"
   ],
   "tags": [
     "knot-operator",

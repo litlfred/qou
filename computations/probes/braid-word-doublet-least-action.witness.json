@@ -139,5 +139,7 @@
    0
   ]
  ],
- "allPassed": true
+ "allPassed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "Laurent polynomials in a symbolic q with z kept symbolic; q is never evaluated, so q_0 is not read"
 }

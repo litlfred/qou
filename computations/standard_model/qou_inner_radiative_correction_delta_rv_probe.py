@@ -677,7 +677,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F25 QOU Inner Radiative Correction)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): dis-sum-rules-and-crewther-bridge, nucleon-two-body-pion-cloud-moments, qcd-running-alpha-s-and-r-ratio-bridge, qou-hadronic-dispersion-and-analytical-sirlin-mw, quantum-metrology-and-alpha-recoil-bridge, sirlin-delta-r-veltman-top-screening-and-mw-bridge'})
         print(f"Wrote {out_path}")
     print(f"  delta_rv^QOU (3L GLS) = {fmt_arb(delta_rv_qou_3L, 8)} (vs Seng 2018 0.02467 +/- 0.00022: {fmt_arb((delta_rv_qou_3L - seng18_drv)/seng18_unc, 4)} sigma)")
     print(f"  Box_gW^VA,QOU         = {fmt_arb(box_va_tot_3L, 8)} (vs Seng 2018 0.00379 +/- 0.00010: {fmt_arb((box_va_tot_3L - seng18_box)/seng18_box_unc, 4)} sigma)")

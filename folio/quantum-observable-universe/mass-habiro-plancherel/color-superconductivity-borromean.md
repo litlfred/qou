@@ -1,4 +1,4 @@
-*Consider the [Descartes universe](#ex:c-quantum-universe) at :refterm[aether parameter]{#aether-parameter} $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:*
+*Consider the [Descartes universe](#ex:c-quantum-universe) at :refterm[aether deformation parameter]{#aether-parameter} $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:*
 
 *1. The Borromean linking $\mathcal{B}_3$ of each baryon is disrupted.*
 *2. Quarks recombine into [Hopf diquark](#def:hopf-diquark) Cooper pairs $D_{[ij]}^{[ab]}$ in the color-antitriplet channel.*

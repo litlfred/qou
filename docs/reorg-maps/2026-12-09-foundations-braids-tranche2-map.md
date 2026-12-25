@@ -53,7 +53,7 @@ All splits and merges strictly preserve relative block reading order (`0` new fo
 ### 3.1 Dense Body Sections Split (`> 18` -> `6–16` blocks)
 
 1. **`quantum-observable-universes` — `sec:aether-parameter` (`35` blocks) -> 3 sections (`15 + 8 + 13`):**
-   - `sec:aether-parameter` (*Braiding eigenvalues and the aether parameter*, `15` blocks; preserves `Q_INTRO_SECTION` boundary at `substrate-parameter-intro`)
+   - `sec:aether-parameter` (*Braiding eigenvalues and the aether deformation parameter*, `15` blocks; preserves `Q_INTRO_SECTION` boundary at `substrate-parameter-intro`)
    - `sec:aether-transcription-uniqueness` (*Counting-ring transcription and parameter uniqueness*, `8` blocks; lead `aether-transcription-uniqueness-intro`)
    - `sec:quantum-gauge-group-exceptional-divisor` (*Quantum gauge group, $q$-steps, and the exceptional divisor*, `13` blocks; lead `quantum-universe-explication`)
 2. **`quantum-observable-universes` — `sec:particles` (`24` blocks) -> 2 sections (`10 + 15`):**

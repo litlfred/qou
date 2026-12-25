@@ -12,6 +12,7 @@ source (the honest wall recorded in
 `S5So3WLambdaLift.lean` (#4376) + `s5so3_wlambda_borromean_lift_probe.py` re-weighted
 the `H₉` cabled-Borromean cluster with the **q-Plancherel proxy**
 `W^{raw}_λ = d_q(λ)² / [n]_q!` and measured the re-weight ratio
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r_raw = c₃(W^{raw})/c₃(y_λ) = 52.62` vs the needed `r* = μ₃/v_y ≈ 1.585` — a
 **33× overshoot, WALL(scope-a)**.
 

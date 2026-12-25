@@ -263,6 +263,22 @@
         "reviewed_at": "2026-12-22T18:17:10.128Z",
         "reviewed_sha": "27f08c311b95345de58953e81074833811823c96",
         "evidence": "The one-step argument and the induction on the zigzag match weak_equiv_invariance_of_descent, with (H) and (C) as its hypotheses. The reviewer asked that the domain of iota_n be End(A_n), as in the direct limit; the text now says so in the reviewer's wording."
+      },
+      {
+        "field_hash": {
+          "md": "74e3f32f5a9d",
+          "ts": "b925709a7c96",
+          "lean": "204c3857a763"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

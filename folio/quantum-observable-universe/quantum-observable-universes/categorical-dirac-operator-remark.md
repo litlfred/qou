@@ -1,4 +1,4 @@
-In [the categorical Dirac operator](#def:categorical-dirac-operator), the interior product $\iota$ and the unit $q$ are free ring-level data. A quantum observable universe supplies a canonical choice: the [aether parameter](#def:aether-parameter) $q$ and the contraction $\iota = \iota_\xi$ with the [Reeb generator](#def:categorical-reeb) $\xi$. With this choice the Reeb term is $\iota_\xi\nabla$ and
+In [the categorical Dirac operator](#def:categorical-dirac-operator), the interior product $\iota$ and the unit $q$ are free ring-level data. A quantum observable universe supplies a canonical choice: the [aether deformation parameter](#def:aether-parameter) $q$ and the contraction $\iota = \iota_\xi$ with the [Reeb generator](#def:categorical-reeb) $\xi$. With this choice the Reeb term is $\iota_\xi\nabla$ and
 $$
   \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla ,
 $$

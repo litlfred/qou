@@ -178,8 +178,8 @@ def main() -> int:
 
 def _main() -> int:
     t0 = time.monotonic()
-    q_p = mp.mpf(str(q_at()))
-    q_m = mp.mpf(str(q_muon_at()))
+    q_p = q_at(mp.mp.dps)
+    q_m = q_muon_at(mp.mp.dps)
 
     print("=" * 78)
     print(" c_3 refutation chain vs the C->D trace-convention flip (owner redirect)")

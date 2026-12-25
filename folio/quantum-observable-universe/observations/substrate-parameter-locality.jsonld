@@ -12,7 +12,7 @@
   ],
   "label": "conj:substrate-parameter-locality",
   "kind": "conjecture",
-  "title": "The aether parameter is a local value, and the constants it fixes drift together",
+  "title": "The aether deformation parameter is a local value, and the constants it fixes drift together",
   "tags": [
     "varying-constants",
     "substrate-parameter",

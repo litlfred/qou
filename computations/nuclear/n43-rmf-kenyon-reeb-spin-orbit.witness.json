@@ -1,0 +1,775 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0 + sympy 1.14.0",
+  "computedAt": "2026-12-25T14:57:36.547307+00:00",
+  "commitSha": "232cb702b4c1425ab360d11407482ce0e4cbf7b7",
+  "assertions": [
+    {
+      "name": "sympy_all_algebraic_and_taylor_defects_zero",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "0 defects"
+    },
+    {
+      "name": "borromean_mp_roundtrip_lt_1e-45",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "3.03479527764e-102"
+    },
+    {
+      "name": "dual_flint_mp_q0_agreement_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "1.8483438318108994241e-108"
+    },
+    {
+      "name": "dual_flint_mp_r3_q1_limit_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "2.6144504344013761474e-109"
+    },
+    {
+      "name": "dual_flint_mp_chamber_roots_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "3.5998700743275629246e-108"
+    },
+    {
+      "name": "c2_armc_matches_ck0_to_0p0945pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "-0.000945105520867"
+    },
+    {
+      "name": "c1_vs_c2_analytic_ratio_resid_lt_1e-105",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "0e-121"
+    },
+    {
+      "name": "regime1_opposite_slopes_C1_and_C2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "-0.7077473510"
+    },
+    {
+      "name": "regime2_opposite_slope_C1_and_steep_C2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "2.331943270"
+    },
+    {
+      "name": "regime3_distinct_slopes_and_positive_q1_intercept",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "0.0289823328901"
+    },
+    {
+      "name": "thermal_step_all_7_identities_lt_1e-105",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "all < 1e-105"
+    },
+    {
+      "name": "n51_pairing_gap_positivity_CK_gt_2D",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "0.0224751109761"
+    },
+    {
+      "name": "q0_strictly_inside_6_facet_q_window",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "0.4220532293"
+    },
+    {
+      "name": "lean_corridor_1107_1115_strictly_inside_q_window",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "corridor certified"
+    },
+    {
+      "name": "lean_lower_obstruction_11_10_outside_chamber",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "-0.0363589097887"
+    },
+    {
+      "name": "lean_upper_obstruction_28_25_outside_chamber",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "-0.0158930370329"
+    },
+    {
+      "name": "all_four_zero_fit_couplings_7_of_7_zero_FP",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "4/4 models 7/7 magic 0 FP"
+    },
+    {
+      "name": "corridor_endpoints_both_7_of_7_zero_FP",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "1107/1000 and 1115/1000"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 65,
+  "computation": "n43-rmf-kenyon-reeb-spin-orbit",
+  "scriptFile": "n43_rmf_kenyon_reeb_spin_orbit_probe.py",
+  "scriptHash": "bd66eebe74c6",
+  "scriptCommitSha": "232cb702b4c1425ab360d11407482ce0e4cbf7b7",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n43_rmf_kenyon_reeb_spin_orbit_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n43_rmf_kenyon_reeb_spin_orbit_probe.py"
+  },
+  "description": "Certified 135-dps FLINT + 125-dps mpmath + exact SymPy witness for Active N-Table N43 closure attack: transverse-crossing separation of Walecka QHD-I RMF vs Kenyon-Reeb C_K(q) across all 3 q-scaling regimes, N43(b) thermal-step unification, and exact 6-facet 7/7 magic-chamber q-window.",
+  "contentBlock": "QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge",
+  "parameters": {
+    "flint_work_dps": 135,
+    "mpmath_work_dps": 125,
+    "output_dps": 85,
+    "duration_ms": 111508
+  },
+  "data": {
+    "schemaVersion": "qou.n43_rmf_kenyon_reeb_spin_orbit.v1",
+    "leanModule": "QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge",
+    "precision": {
+      "flintWorkDps": 135,
+      "mpmathWorkDps": 125,
+      "outputDps": 85,
+      "dualMaxDiffQ0": "1.8483438318108994241e-108",
+      "dualMaxDiffRegime3Limit": "2.6144504344013761474e-109",
+      "dualMaxDiffChamberRoots": "3.5998700743275629246e-108"
+    },
+    "calibrationDiscipline": {
+      "q0Anchor": "proton",
+      "localPatchNote": "q(x) > 1 varies locally across spacetime patches; q_0 is our local ambient patch benchmark.",
+      "freeParametersBeyondCal": 0,
+      "fakeRetirements": 0
+    },
+    "sympyExactVerification": {
+      "all_defects_zero": true,
+      "defects": {
+        "n3_eq_3_plus_h2": "0",
+        "n4_eq_n2_mul_2_plus_h2": "0",
+        "n2_n3_minus_n4_eq_n2": "0",
+        "3n4_minus_2n2n3_eq_n2_h2": "0",
+        "rho_sq_reduction": "0",
+        "d_thomas_diff_identity": "0",
+        "n43b_thermal_step_chain": "0",
+        "ck_d_thomas_ratio_sq": "0",
+        "rmf_c1_c2_ratio_identity": "0",
+        "ck_taylor_order_4": "0",
+        "dth_taylor_order_4": "0"
+      },
+      "ck_taylor_q_eq_1_plus_eps": "sqrt(6)*eps**4/12 - sqrt(6)*eps**3/12 + sqrt(6)*eps/4",
+      "d_thomas_taylor_q_eq_1_plus_eps": "-eps**4 + 3*eps**3/4 - eps**2/2 + eps/4",
+      "ck_over_d_thomas_taylor": "-sqrt(6)*eps**3/3 + 2*sqrt(6)*eps**2/3 + 2*sqrt(6)*eps + sqrt(6)"
+    },
+    "partA_rmfVsKenyonReebSeparation": {
+      "verdict": "TRANSVERSE_LOCAL_CROSSING_NOT_Q_IDENTITY: Both C1 (scale-invariant) and C2 (canted-probe) diverge from C_K(q) away from q_0 in all three q-scaling regimes (opposite signs in Regime I; opposite sign for C1 and 2.33x O((q-1)^4) slope for C2 in Regime II; distinct slopes 0.513x/0.740x plus nonzero zero-binding q->1+ intercept C1(1+)=0.02898, C2(1+)=0.02086 vs C_K(1+)=0 in Regime III). The 0.0945% (C2) / 1.93% (C1) match at q_0 reflects independent convergence inside the narrow 6-facet 7/7 magic chamber with a transverse crossing at q_cross^(2)=1.109917 (-0.0055% vs q_0).",
+      "atQ0": {
+        "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "rho_q0": "1.220371714060093647035206192241378733027349814785481208309459472436701890639539561308",
+        "C_K_q0": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734840",
+        "D_Thomas_q0": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+        "a_vol_armC_MeV": "16.13451148459150177367371148797902448614187603677666124944233230858520596335283648789",
+        "B_sat_L10_MeV": "16.62488134648206714122085527406092115260829157909245857566138075938902861398662267540",
+        "armC_Mstar_over_MN": "0.5376922531189694499237479660755585713867211200642469314908629103676656910191981475043",
+        "armC_W_SO_MeV": "790.5944777183489609805430588200446507454813579254942688074716355897589685597128493744",
+        "armC_C1_scale_invariant": "0.06840201389975692373872985935369916670454968145262715724776783190165878249541094022153",
+        "armC_C1_rel_diff_vs_CK": "0.01929203926959720272039105520520437670001098143098741111615522502296506832671421798404",
+        "armC_C2_canted_probe": "0.06704395221976903709865852614141170419185013047867160823221116244566304222555283994386",
+        "armC_C2_rel_diff_vs_CK": "-0.0009451055208673258130313514640173615075264784938664202531021329671601660240879117867962",
+        "armC_C2_over_C1_ratio": "0.9801458816405884695021683590277082826142134181661852497550821825645490994429421801082",
+        "L10_Mstar_over_MN": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+        "L10_W_SO_MeV": "796.4797098437028897266812732116745908853702089653498465645951435674955191058931626048",
+        "L10_C1_scale_invariant": "0.06937452515451547452445255991986371950269903894386586644440963210165683984045015330576",
+        "L10_C1_rel_diff_vs_CK": "0.03378390761616646398212489409702677084888912207704519370090342568151954550532925357649",
+        "L10_C2_canted_probe": "0.06845433215907609640886447184280205257853331077156284583765971809176550760689293568197",
+        "L10_C2_rel_diff_vs_CK": "0.02007165937421322523546021532573307292075888644553046084691556886425991595348262884215"
+      },
+      "regimeI_fixedHadronScales": {
+        "slopesAtQ0": {
+          "dC_K_dq": "0.60609988088517594293939960581795000",
+          "dC1_dq": "-0.29719951382619983076048000699582239",
+          "dC2_dq": "-0.42896558513162144471987938303566401",
+          "slope_ratio_C1_over_CK": "-0.49034742160344280133292420436498031",
+          "slope_ratio_C2_over_CK": "-0.70774735098964302046184187928936547"
+        },
+        "qCross_C1_eq_CK": "1.1114172565630707241621347",
+        "qCross_C1_rel_vs_q0": "0.0012961275415997452206",
+        "qCross_C2_eq_CK": "1.1099173225915191730017482",
+        "qCross_C2_rel_vs_q0": "-5.5190398097398228921e-5"
+      },
+      "regimeII_borromeanMNFlowFixedMpi": {
+        "slopesAtQ0": {
+          "dC_K_dq": "0.60609988088517594293939960581795000",
+          "dC1_dq": "-0.85211115624314902285771783986020442",
+          "dC2_dq": "1.4133905378906368664440961344959204",
+          "slope_ratio_C1_over_CK": "-1.4058923011149366661268130471519001",
+          "slope_ratio_C2_over_CK": "2.3319432695259018760411558896681671"
+        },
+        "qCross_C1_eq_CK": "1.1108729970943466928636454",
+        "qCross_C2_eq_CK": "1.1100570271973121772113276"
+      },
+      "regimeIII_scaleCovariantCoflow": {
+        "slopesAtQ0": {
+          "dC_K_dq": "0.60609988088517594293939960581795000",
+          "dC1_dq": "0.31073167383153626348043279674748985",
+          "dC2_dq": "0.44849734970300796596992449473619736",
+          "slope_ratio_C1_over_CK": "0.51267403877019335128638630577951919",
+          "slope_ratio_C2_over_CK": "0.73997267421996842553058217067889004"
+        },
+        "qCross_C1_eq_CK": "1.11435048848675430462704839",
+        "qCross_C2_eq_CK": "1.1095765666003561750208366",
+        "zeroBindingLimit_q_to_1_plus": {
+          "Mstar_over_MN": "0.7323835895481906814802938628298887153082737928318130617786508226475050214896333312893",
+          "W_SO_over_MN": "0.4859583255890991067165072604551370941167463836655698093360766430312509115249879492739",
+          "C1_at_q1_plus": "0.02898233289009715509644664055125158955577520138729763911123642868822041337543408970941",
+          "C2_at_q1_plus": "0.02085543413378652342838622146400434481169320446876481609125299019576580523857453685361",
+          "C_K_at_q1_plus": "0"
+        }
+      },
+      "qScanTable": [
+        {
+          "label": "1.05",
+          "q": "1.050000000000000000000000",
+          "C_K": "0.03059441256101364494677334",
+          "C1_regime1": "0.1028921692486781030751771",
+          "C2_regime1": "0.1254598042474380258816201",
+          "C1_regime1_rel_vs_CK_pct": "236.310328049",
+          "C2_regime1_rel_vs_CK_pct": "310.074238220",
+          "C1_regime3": "0.04861583227572410362767907",
+          "C2_regime3": "0.04121804483574377472276695",
+          "Mstar_over_MN_regime1": "0.432217370284939",
+          "Mstar_over_MN_regime3": "0.621605482887291"
+        },
+        {
+          "label": "1.08",
+          "q": "1.080000000000000000000000",
+          "C_K": "0.04889392453190655514287390",
+          "C1_regime1": "0.08010139836935415126455617",
+          "C2_regime1": "0.08490709345575117411963294",
+          "C1_regime1_rel_vs_CK_pct": "63.8268949286",
+          "C2_regime1_rel_vs_CK_pct": "73.6557134013",
+          "C1_regime3": "0.05884271845909677322432387",
+          "C2_regime3": "0.05388876387871773423942392",
+          "Mstar_over_MN_regime1": "0.497187981940821",
+          "Mstar_over_MN_regime3": "0.575465120141393"
+        },
+        {
+          "label": "1.10",
+          "q": "1.100000000000000000000000",
+          "C_K": "0.06105430983012784335082086",
+          "C1_regime1": "0.07162206845020694743013368",
+          "C2_regime1": "0.07176518602156489859133960",
+          "C1_regime1_rel_vs_CK_pct": "17.3087840146",
+          "C2_regime1_rel_vs_CK_pct": "17.5431942827",
+          "C1_regime3": "0.06527705538713536294441724",
+          "C2_regime3": "0.06260246430185488014539489",
+          "Mstar_over_MN_regime1": "0.525965845244411",
+          "Mstar_over_MN_regime3": "0.549532807164379"
+        },
+        {
+          "label": "q0",
+          "q": "1.109978582751380807591669",
+          "C_K": "0.06710737577110122308032156",
+          "C1_regime1": "0.06840201389975692373872986",
+          "C2_regime1": "0.06704395221976903709865853",
+          "C1_regime1_rel_vs_CK_pct": "1.92920392696",
+          "C2_regime1_rel_vs_CK_pct": "-0.0945105520867",
+          "C1_regime3": "0.06840201389975692373872986",
+          "C2_regime3": "0.06704395221976903709865853",
+          "Mstar_over_MN_regime1": "0.537692253118969",
+          "Mstar_over_MN_regime3": "0.537692253118969"
+        },
+        {
+          "label": "1.12",
+          "q": "1.120000000000000000000000",
+          "C_K": "0.07317604289442875775916689",
+          "C1_regime1": "0.06564204355050563132844631",
+          "C2_regime1": "0.06311412146037880231915509",
+          "C1_regime1_rel_vs_CK_pct": "-10.2957184427",
+          "C2_regime1_rel_vs_CK_pct": "-13.7502945446",
+          "C1_regime3": "0.07149400235022504706673850",
+          "C2_regime3": "0.07157460127571410834222351",
+          "Mstar_over_MN_regime1": "0.548125555009938",
+          "Mstar_over_MN_regime3": "0.526423382891514"
+        },
+        {
+          "label": "1.15",
+          "q": "1.150000000000000000000000",
+          "C_K": "0.09127481317118886521362442",
+          "C1_regime1": "0.05935885447499032893604161",
+          "C2_regime1": "0.05456645104055754356374194",
+          "C1_regime1_rel_vs_CK_pct": "-34.9668847159",
+          "C2_regime1_rel_vs_CK_pct": "-40.2174059363",
+          "C1_regime3": "0.08054287446983466029932546",
+          "C2_regime3": "0.08561974489395425191487055",
+          "Mstar_over_MN_regime1": "0.573303114993775",
+          "Mstar_over_MN_regime3": "0.495767090208160"
+        },
+        {
+          "label": "1.20",
+          "q": "1.200000000000000000000000",
+          "C_K": "0.1211819287874798027313873",
+          "C1_regime1": "0.05274336193020076931251582",
+          "C2_regime1": "0.04615915274021366109702403",
+          "C1_regime1_rel_vs_CK_pct": "-56.4758850945",
+          "C2_regime1_rel_vs_CK_pct": "-61.9092110498",
+          "C1_regime3": "0.09531567134114976873945059",
+          "C2_regime3": "0.1111174077507755264014787",
+          "Mstar_over_MN_regime1": "0.602191302917432",
+          "Mstar_over_MN_regime3": "0.452071062877554"
+        }
+      ]
+    },
+    "partB_n43abThermalStepAndMagicChamber": {
+      "n43bThermalStepChain": {
+        "n43Raw": "0.08926452958998343402860806033934181109620908881404787313845431503481681381808826474041",
+        "n43Kinetic": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+        "hbar_q": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "S_cell_F14": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+        "bulkGap_Q_N64": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "z2_N44": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+        "tau_e_N44": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+        "C_K_over_D_Thomas": "3.007123930606877331893333193998675953147627579250853401735223397397942665281396297738",
+        "C_K_minus_2D_Thomas_N51": "0.02247511097610950606601753006638512920419775544511139617657433247368407909467296497820",
+        "clearedIdentityResiduals": {
+          "q2_raw_minus_kin": "0e-135",
+          "q2_scell_minus_Q": "0e-134",
+          "z2_minus_q2_taue": "0e-135",
+          "4D_minus_raw": "0e-135",
+          "4qD_minus_hbarq": "0e-135",
+          "4D_hbarq_minus_scell": "0e-135",
+          "CK_minus_2q2_rho_D": "0e-135"
+        }
+      },
+      "sixFacetQWindowOnQOUCurve": {
+        "q_min_active_f5": "1.104173302670226126038297664987383177205529415638347392006381071976917618167445051550",
+        "q_max_active_f2": "1.117928155560470435432979452382469905206274599412182154498109533288756753237026765275",
+        "width_delta_q": "0.01375485289024430939468178739508672800074518377383476249172846131183913506958171372429",
+        "relative_width_pct": "1.23919984619426",
+        "q0_fractional_position": "0.422053229320402",
+        "leanCertifiedCorridor": [
+          "1107/1000",
+          "1115/1000"
+        ],
+        "leanObstructionEndpoints": {
+          "lower_f5_fail": "11/10",
+          "upper_f2_fail": "28/25"
+        },
+        "allSixFacetQRoots": {
+          "f1_upper_12C_5D_lt_1": "1.120287018926235218322368792602233483308325602201380187017370198050842064862436921574",
+          "f2_upper_8C_18D_lt_1": "1.117928155560470435432979452382469905206274599412182154498109533288756753237026765275",
+          "f3_upper_neg3C_47D_lt_1": "1.138012539849051836389919014964256752700305715307514567517003464826117486110172318331",
+          "f4_lower_14C_6D_gt_1": "1.102237393595992876821973272901502009314902973045590637558017059353535967095845322507",
+          "f5_lower_8C_23D_gt_1": "1.104173302670226126038297664987383177205529415638347392006381071976917618167445051550",
+          "f6_lower_5C_33D_gt_1": "1.101501612076703759913571396971448326232808729301511302419431273553965118392754575030"
+        }
+      },
+      "magicSpectrumCertificates": {
+        "C_K_q0": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.7037565780018764358787969453009476219432224132971127047888833874153976919559093757469",
+          "max_non_magic_gap_twice_hw": "0.6144920484118930018501888849616058108470133244830648316504290723805808781378211110065",
+          "min_facet_margin": "0.05013005131121453030706882883966369182162065949785793251252423137893656748374430104460",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.08313082875930603050038120174315031910211104075681616562731422631336915068278450089365",
+            "f2_1_minus_8C_18D": "0.06145061067626476222869124658451357204864070151970190891054366241458444978886602988092",
+            "f3_1_minus_neg3C_47D": "0.1524639046309983194048199717209018238764501059913434888605662683141798956486141813453",
+            "f4_14C_6D_minus_1": "0.07340005518039227416741393381379720317654583115096646814890233242752002477917175998826",
+            "f5_8C_23D_minus_1": "0.05013005131121453030706882883966369182162065949785793251252423137893656748374430104460",
+            "f6_5C_33D_minus_1": "0.07196924797286944613762429897985011530523648197657161712125554899270114401781367085043"
+          }
+        },
+        "C1_armC_q0": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.6882209204580080279778973558892300385162538340912108107652872844886021340555832612694",
+          "max_non_magic_gap_twice_hw": "0.5989563908680245939492892955498882274200447452771629376268329694537853202374949965289",
+          "min_facet_margin": "0.05109350564701915696142485364336851643066164871576731289481292713005407785531528689590",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.06759517121543762259948161233143273567514246155091427160371812338657359278245838641612",
+            "f2_1_minus_8C_18D": "0.05109350564701915696142485364336851643066164871576731289481292713005407785531528689590",
+            "f3_1_minus_neg3C_47D": "0.1563478190169654213800448690738312197331922507928189623664652940458787851236957099647",
+            "f4_14C_6D_minus_1": "0.09152498898157208338513012146080105050800917355785201117643111917544817566288556021204",
+            "f5_8C_23D_minus_1": "0.06048715634046013557433522178080874743959971230179252852825496666346693941729504402962",
+            "f6_5C_33D_minus_1": "0.07844243861614794942966579456806577506647338997903073963108725854553262647628288521606"
+          }
+        },
+        "C2_armC_q0": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.7045176606178626676587533544366795886686484457786773989519673179605510172938804646014",
+          "max_non_magic_gap_twice_hw": "0.6152531310278792336301452940973377775724393569646295258135130029257342034757921998610",
+          "min_facet_margin": "0.04962266290055704245376455608250904733800330451014813640380161101550101725843024180823",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.08389191137529226228033761087888228582753707323838085979039815685852247602075558974820",
+            "f2_1_minus_8C_18D": "0.06195799908692225008199551934166821653225805650741170501926628277802000001418008911729",
+            "f3_1_minus_neg3C_47D": "0.1522736339770017614598308694369688321950935978709523153197952856778915643141214091317",
+            "f4_14C_6D_minus_1": "0.07251212546174167042413145648877657533021545992247432495863774679150781188487215632461",
+            "f5_8C_23D_minus_1": "0.04962266290055704245376455608250904733800330451014813640380161101550101725843024180823",
+            "f6_5C_33D_minus_1": "0.07165213021620851622930912850662846250297563510925299455330391126555392512699238382770"
+          }
+        },
+        "C1_L10_q0": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.6765507854009054185492249490952554049384615441963463004055856820886254459151127042587",
+          "max_non_magic_gap_twice_hw": "0.5872862558109219845206168887559135938422524553822984272671313670538086320970244395182",
+          "min_facet_margin": "0.04331341560895075067564324911405209404546678878585763932167852553006961909500158222209",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.05592503615833501317080920553745810209735017165604976124401652098659690464198782940542",
+            "f2_1_minus_8C_18D": "0.04331341560895075067564324911405209404546678878585763932167852553006961909500158222209",
+            "f3_1_minus_neg3C_47D": "0.1592653527812410737372129707723248781276403232665350899563906946458729571588133492174",
+            "f4_14C_6D_minus_1": "0.1051401465481917943852479293871047896821001784351939399294163219754209784934345433912",
+            "f5_8C_23D_minus_1": "0.06826724637852854186011682631012516982479457223170220210138936826345139817760874870342",
+            "f6_5C_33D_minus_1": "0.08330499488994070335827929739888853905722017743522428561429625954552291320147895063719"
+          }
+        },
+        "corridor_lo_1107_1000": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.6977810771997445603962700704217154214400451021077152265718037467906193109348208359947",
+          "max_non_magic_gap_twice_hw": "0.6488337174210845858300538948706455964590566469935570145623596011727514307839038785404",
+          "min_facet_margin": "0.02447367988932998728310808777553491249049422755707910600472207280893394007545847872715",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.1072371271101046919299405486603993928226752063950498551456886503620689788826007643349",
+            "f2_1_minus_8C_18D": "0.08466998908424622845496016312678741997703400087184776080083246271233214280518363693821",
+            "f3_1_minus_neg3C_47D": "0.1699543126274633451451562416274896434826837940620932715399765696292650554811533927455",
+            "f4_14C_6D_minus_1": "0.04519480733733039993967163492627811945579653348673939789021505909496172739965384546479",
+            "f5_8C_23D_minus_1": "0.02447367988932998728310808777553491249049422755707910600472207280893394007545847872715",
+            "f6_5C_33D_minus_1": "0.04685621685740264567624678947086000874810154312092702010364194032229987127755343005793"
+          }
+        },
+        "corridor_hi_1115_1000": {
+          "in_6_facet_chamber": true,
+          "strictly_ordered_30": true,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": true,
+          "min_magic_gap_twice_hw": "0.6494481048329183668621449143346661210225110634225302175608783575163954933975167393651",
+          "max_non_magic_gap_twice_hw": "0.5581022153053805126070796755417790321386685658070810111532176406728948803101804451334",
+          "min_facet_margin": "0.02254760542455036250729090932787188605345576589031222813093526702638743980594971320409",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.04257887359963396540625398550038431362642427301854059380009491123756422793873011586578",
+            "f2_1_minus_8C_18D": "0.02254760542455036250729090932787188605345576589031222813093526702638743980594971320409",
+            "f3_1_minus_neg3C_47D": "0.1235576584827957657217739928163214043499343809802177542827881123643506229204030347891",
+            "f4_14C_6D_minus_1": "0.1208455373569634677960773019276469105005825952979380364120384521220688785277679371419",
+            "f5_8C_23D_minus_1": "0.09307909127154246059391764101498640588887164869674964723354018995042689388264245635492",
+            "f6_5C_33D_minus_1": "0.1138838772376598039232003756615136411657143997722740152536336959576502016666573668291"
+          }
+        },
+        "obstruction_lo_11_10": {
+          "in_6_facet_chamber": false,
+          "strictly_ordered_30": false,
+          "magic_dominates_all_22_non_magic": false,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": false,
+          "min_magic_gap_twice_hw": "0.6574403798163791419983247719189923684913364822244073180169615285516724409282498642675",
+          "max_non_magic_gap_twice_hw": "0.7301581993938377806165959321769071920466517103515714343788674804606851565540933824041",
+          "min_facet_margin": "-0.03635890978872931930913558012895741177765761406358205818095297595450635781292175906829",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.1640424969144989376413893206066592581623541896904144095854790507086190408516140435611",
+            "f2_1_minus_8C_18D": "0.1396646949126962614578959107074698084718724900966399094206223974421096635980457260104",
+            "f3_1_minus_neg3C_47D": "0.2120885493250942738541154797656905573602378988583881331408203199674733389606502081180",
+            "f4_14C_6D_minus_1": "-0.02127272022944986250999552968848538796627272543771488280840324511046877080071225192323",
+            "f5_8C_23D_minus_1": "-0.03635890978872931930913558012895741177765761406358205818095297595450635781292175906829",
+            "f6_5C_33D_minus_1": "-0.01291026903117896506407750617563970467508559556659829049532701493024415958348932255818"
+          }
+        },
+        "obstruction_hi_28_25": {
+          "in_6_facet_chamber": false,
+          "strictly_ordered_30": false,
+          "magic_dominates_all_22_non_magic": true,
+          "magic_closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "zero_false_positives": false,
+          "min_magic_gap_twice_hw": "0.5957395260831814375022421885121547444779649279757759443259356114278666249824339180330",
+          "max_non_magic_gap_twice_hw": "0.5796939674960823779754430800197579423168688335318842090342119390478539821487125035128",
+          "min_facet_margin": "-0.01589303703298108248149840493747506830720705481887045888475040870795286225660868049504",
+          "facets": {
+            "f1_1_minus_12C_5D": "0.002308403634201845665507494634603724069801662669653495346343774693172747431413509869690",
+            "f2_1_minus_8C_18D": "-0.01589303703298108248149840493747506830720705481887045888475040870795286225660868049504",
+            "f3_1_minus_neg3C_47D": "0.09548476133634749776729659572910417102336591086319887106137324000017620089724866334890",
+            "f4_14C_6D_minus_1": "0.1679594984811862820977242494569079001498572438922069765177009703409583252755958031112",
+            "f5_8C_23D_minus_1": "0.1354721186656341437059882008558424152459825650229520915378116331977487806239556192705",
+            "f6_5C_33D_minus_1": "0.1551021532476539928774671153308198768756778786495491388437853319730827838083396089829"
+          }
+        }
+      },
+      "honestOpenContinuumBoundary": {
+        "leanStructure": "QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge.N43ContinuumSpinOrbitClosurePremise",
+        "remainingOpenHypotheses": [
+          "Direct microscopic lift of the continuum N43(a) Nilsson harmonic + spin-orbit + l^2 Hamiltonian from QOU's discrete simplicial braid Hamiltonian without invoking continuum Dirac-Walecka Hartree-Fock.",
+          "Continuum renormalization explanation of why the independent transverse crossing q_cross^(2)=1.109917 sits within -0.0055% of q_0=1.109979 despite proved non-identity of C_SO^RMF(q) and C_K(q)."
+        ],
+        "fakeRetirements": 0
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schemaVersion": "qou.comparison_boundary_experimental.v1",
+      "policy": "All empirical nuclear magic numbers, Nilsson phenomenological couplings, and literature RMF benchmarks are strictly comparison targets with zero feedback into QOU zero-parameter predictions.",
+      "entries": [
+        {
+          "observable": "spherical_nuclear_magic_numbers",
+          "value": "[2, 8, 20, 28, 50, 82, 126]",
+          "uncertainty": "exact_empirical_shell_closures",
+          "unit": "nucleon_number",
+          "citation": "M. Goeppert Mayer, Phys. Rev. 75 (1949) 1969-1970; O. Haxel, J. H. D. Jensen, H. E. Suess, Phys. Rev. 75 (1949) 1766; AME2020: M. Wang et al., Chin. Phys. C 45 (2021) 030003",
+          "role": "experimental_comparison_target_only"
+        },
+        {
+          "observable": "nilsson_phenomenological_kappa_and_mu",
+          "value": "kappa = 0.0637 (heavy nuclei), D_Nilsson = kappa * mu / 2 ~ 0.019-0.022",
+          "uncertainty": "shell-dependent (~5-10% across major shells)",
+          "unit": "dimensionless (hbar_omega0 units)",
+          "citation": "S. G. Nilsson, Mat. Fys. Medd. Dan. Vid. Selsk. 29 (1955) no. 16; S. G. Nilsson et al., Nucl. Phys. A 131 (1969) 1-66",
+          "role": "experimental_comparison_target_only"
+        },
+        {
+          "observable": "walecka_qhd1_dirac_effective_mass_and_spin_orbit_depth",
+          "value": "M*/M_N = 0.541, W_SO = U_V - U_S ~ 780-800 MeV (QHD-I benchmark)",
+          "uncertainty": "model benchmark at (rho_0 = 0.1484 fm^-3, B_sat = 15.75 MeV)",
+          "unit": "dimensionless / MeV",
+          "citation": "J. D. Walecka, Ann. Phys. (N.Y.) 83 (1974) 491-529; B. D. Serot & J. D. Walecka, Adv. Nucl. Phys. 16 (1986) 1-327; P. Ring, Prog. Part. Nucl. Phys. 37 (1996) 193-263",
+          "role": "experimental_comparison_target_only"
+        }
+      ]
+    },
+    "assertions": [
+      {
+        "name": "sympy_all_algebraic_and_taylor_defects_zero",
+        "passed": true,
+        "evidence": "0 defects"
+      },
+      {
+        "name": "borromean_mp_roundtrip_lt_1e-45",
+        "passed": true,
+        "evidence": "3.03479527764e-102"
+      },
+      {
+        "name": "dual_flint_mp_q0_agreement_lt_1e-100",
+        "passed": true,
+        "evidence": "1.8483438318108994241e-108"
+      },
+      {
+        "name": "dual_flint_mp_r3_q1_limit_lt_1e-100",
+        "passed": true,
+        "evidence": "2.6144504344013761474e-109"
+      },
+      {
+        "name": "dual_flint_mp_chamber_roots_lt_1e-100",
+        "passed": true,
+        "evidence": "3.5998700743275629246e-108"
+      },
+      {
+        "name": "c2_armc_matches_ck0_to_0p0945pct",
+        "passed": true,
+        "evidence": "-0.000945105520867"
+      },
+      {
+        "name": "c1_vs_c2_analytic_ratio_resid_lt_1e-105",
+        "passed": true,
+        "evidence": "0e-121"
+      },
+      {
+        "name": "regime1_opposite_slopes_C1_and_C2",
+        "passed": true,
+        "evidence": "-0.7077473510"
+      },
+      {
+        "name": "regime2_opposite_slope_C1_and_steep_C2",
+        "passed": true,
+        "evidence": "2.331943270"
+      },
+      {
+        "name": "regime3_distinct_slopes_and_positive_q1_intercept",
+        "passed": true,
+        "evidence": "0.0289823328901"
+      },
+      {
+        "name": "thermal_step_all_7_identities_lt_1e-105",
+        "passed": true,
+        "evidence": "all < 1e-105"
+      },
+      {
+        "name": "n51_pairing_gap_positivity_CK_gt_2D",
+        "passed": true,
+        "evidence": "0.0224751109761"
+      },
+      {
+        "name": "q0_strictly_inside_6_facet_q_window",
+        "passed": true,
+        "evidence": "0.4220532293"
+      },
+      {
+        "name": "lean_corridor_1107_1115_strictly_inside_q_window",
+        "passed": true,
+        "evidence": "corridor certified"
+      },
+      {
+        "name": "lean_lower_obstruction_11_10_outside_chamber",
+        "passed": true,
+        "evidence": "-0.0363589097887"
+      },
+      {
+        "name": "lean_upper_obstruction_28_25_outside_chamber",
+        "passed": true,
+        "evidence": "-0.0158930370329"
+      },
+      {
+        "name": "all_four_zero_fit_couplings_7_of_7_zero_FP",
+        "passed": true,
+        "evidence": "4/4 models 7/7 magic 0 FP"
+      },
+      {
+        "name": "corridor_endpoints_both_7_of_7_zero_FP",
+        "passed": true,
+        "evidence": "1107/1000 and 1115/1000"
+      }
+    ],
+    "summary": {
+      "allPassed": true,
+      "passedCount": 18,
+      "totalCount": 18,
+      "elapsedMs": 111508
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

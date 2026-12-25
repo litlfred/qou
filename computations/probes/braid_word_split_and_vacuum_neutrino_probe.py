@@ -104,6 +104,7 @@ def main():
     res["allPassed"] = all(res["claims"].values())
     if worst:
         res["S6counterexample"] = worst
+    res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact Fraction and integer-permutation arithmetic; no q, no q_0 is read'})
     Path(__file__).with_name("braid-word-split-and-vacuum-neutrino.witness.json").write_text(
         json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"claims": res["claims"], "allPassed": res["allPassed"],

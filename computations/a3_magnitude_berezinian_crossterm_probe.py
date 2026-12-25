@@ -32,6 +32,13 @@ DM-cubic-derived off-block (qou-jqof), which is open.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[0])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -94,7 +101,16 @@ def log2_3_exceeds(x: Fr) -> bool:
 
 
 def within_of_log2_3(x: Fr, eps: Fr) -> bool:
-    """Exact test |x - log2 3| < eps (x - eps > 0)."""
+    """Exact test |x - log2 3| < eps (x - eps > 0).
+
+    Decided first from the exact bracket LO <= log2 3 < LO + 1/N; the power test
+    (3**den against 2**num) runs only when the bracket straddles an endpoint, since
+    for a many-digit rational x its exponents are astronomically large."""
+    lo, hi = _LOG2_3_LO, _LOG2_3_LO + Fr(1, _LOG2_3_N)
+    if x - eps >= hi or x + eps <= lo:
+        return False
+    if x - eps < lo and x + eps > hi:
+        return True
     return log2_3_exceeds(x - eps) and not log2_3_exceeds(x + eps)
 
 
@@ -105,7 +121,7 @@ HBAR_Q = (Q0 - 1) / Q0           # ℏ_q = (q-1)/q
 
 # --- The A=3 magnitude targets (from the option-e ledger; NOT recomputed here) ---
 MU3 = Fr("0.4708")                     # AME residual 3-body moment (additive-residual simplex, #4320)
-C3_SINGLE = Fr("0.297")                # single-trace derived Borromean H₉ cluster deficit (#4364)
+C3_SINGLE = Fr(c3_cluster_mev_str())                # single-trace derived Borromean H₉ cluster deficit (#4364)
 R_STAR = MU3 / C3_SINGLE         # the missing magnitude factor
 RHO_NEEDED = 1 - R_STAR        # t/A that a fit would require:  (A−t)/A = r*  ⟺  t/A = 1 − r*
 

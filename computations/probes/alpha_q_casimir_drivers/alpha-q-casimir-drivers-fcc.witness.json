@@ -1,0 +1,204 @@
+{
+  "description": "Diagnostic: nuclides driving the alpha-Q rise under R3, rerun on the FCC site-sum production Coulomb (PREREGISTRATION.md, Preregistration 2026-12-25); exact rationals; nothing wired.",
+  "preregistration": "computations/probes/alpha_q_casimir_drivers/PREREGISTRATION.md (Preregistration 2026-12-25, FCC site-sum Coulomb rerun)",
+  "allPassed": true,
+  "checks": {
+    "R1_table_on_production_coulomb": true,
+    "R2_n_equals_1477": true,
+    "old_numeric_reproduction_2026_12_12": false
+  },
+  "data": {
+    "n": 1477,
+    "baseline_median": "1.65754",
+    "R3_median": "1.53349",
+    "reproduction_holds": false,
+    "A1_top25pct_share_of_worsening": "0.9274",
+    "A1_holds": true,
+    "A2_median_abs_d_20_149": "1.0396",
+    "A2_median_abs_d_150_399": "2.8947",
+    "A2_holds": true,
+    "A3_spearman_d_vs_A": "-0.19308",
+    "A4_share_s0_positive": "0.8653",
+    "A4_share_d_positive": "0.2986",
+    "A4_systematic": false,
+    "A5_base_near_magic": "0.3074",
+    "A5_worsened_near_magic": "0.2995",
+    "A5_enrichment": "0.974",
+    "A5_holds": false,
+    "A6_small_chain_base_share": "0.0000",
+    "A6_small_chain_share_of_worsening": "0.0000",
+    "A6_factor": null,
+    "A6_holds": false,
+    "bands": {
+      "100-149": {
+        "n": 235,
+        "median_s0": "7.3884",
+        "median_d": "-0.8227",
+        "share_worsened": "0.3064",
+        "sum_w": "-79.960"
+      },
+      "150-199": {
+        "n": 489,
+        "median_s0": "7.0208",
+        "median_d": "-0.4737",
+        "share_worsened": "0.5869",
+        "sum_w": "194.694"
+      },
+      "200-249": {
+        "n": 496,
+        "median_s0": "10.6584",
+        "median_d": "-2.2992",
+        "share_worsened": "0.2460",
+        "sum_w": "-204.402"
+      },
+      "250-399": {
+        "n": 257,
+        "median_s0": "10.2152",
+        "median_d": "-3.2128",
+        "share_worsened": "0.4280",
+        "sum_w": "-19.884"
+      }
+    },
+    "top15_worsened": [
+      {
+        "A": 184,
+        "Z": 73,
+        "N": 111,
+        "s0_MeV": "7.766",
+        "d_MeV": "11.543",
+        "w": "8.174"
+      },
+      {
+        "A": 184,
+        "Z": 74,
+        "N": 110,
+        "s0_MeV": "5.631",
+        "d_MeV": "11.931",
+        "w": "7.235"
+      },
+      {
+        "A": 186,
+        "Z": 74,
+        "N": 112,
+        "s0_MeV": "17.044",
+        "d_MeV": "7.163",
+        "w": "6.418"
+      },
+      {
+        "A": 183,
+        "Z": 73,
+        "N": 110,
+        "s0_MeV": "12.853",
+        "d_MeV": "7.657",
+        "w": "5.712"
+      },
+      {
+        "A": 184,
+        "Z": 75,
+        "N": 109,
+        "s0_MeV": "7.538",
+        "d_MeV": "12.209",
+        "w": "5.334"
+      },
+      {
+        "A": 185,
+        "Z": 74,
+        "N": 111,
+        "s0_MeV": "10.983",
+        "d_MeV": "8.249",
+        "w": "5.188"
+      },
+      {
+        "A": 182,
+        "Z": 72,
+        "N": 110,
+        "s0_MeV": "15.370",
+        "d_MeV": "6.109",
+        "w": "5.080"
+      },
+      {
+        "A": 197,
+        "Z": 80,
+        "N": 117,
+        "s0_MeV": "7.256",
+        "d_MeV": "7.461",
+        "w": "4.926"
+      },
+      {
+        "A": 157,
+        "Z": 66,
+        "N": 91,
+        "s0_MeV": "-0.233",
+        "d_MeV": "-5.083",
+        "w": "4.919"
+      },
+      {
+        "A": 198,
+        "Z": 80,
+        "N": 118,
+        "s0_MeV": "10.585",
+        "d_MeV": "6.710",
+        "w": "4.859"
+      },
+      {
+        "A": 183,
+        "Z": 74,
+        "N": 109,
+        "s0_MeV": "10.625",
+        "d_MeV": "8.120",
+        "w": "4.855"
+      },
+      {
+        "A": 181,
+        "Z": 72,
+        "N": 109,
+        "s0_MeV": "17.255",
+        "d_MeV": "5.188",
+        "w": "4.478"
+      },
+      {
+        "A": 182,
+        "Z": 73,
+        "N": 109,
+        "s0_MeV": "13.192",
+        "d_MeV": "6.610",
+        "w": "4.459"
+      },
+      {
+        "A": 184,
+        "Z": 76,
+        "N": 108,
+        "s0_MeV": "9.419",
+        "d_MeV": "12.376",
+        "w": "4.183"
+      },
+      {
+        "A": 183,
+        "Z": 75,
+        "N": 108,
+        "s0_MeV": "12.722",
+        "d_MeV": "8.482",
+        "w": "3.996"
+      }
+    ],
+    "A3_holds": false,
+    "fcc_rerun_R1_table_on_production_coulomb": true,
+    "fcc_rerun_R1_rows_checked": 1620,
+    "fcc_rerun_R1_mismatches": [],
+    "fcc_rerun_R2_n_equals_1477": true,
+    "mass_table_provenance": {
+      "scriptHash": "43dbfb787969",
+      "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
+      "computedAt": "2026-12-18T19:47:20.217610+00:00"
+    },
+    "corpus_object_explains_sign_falsified": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-25T16:32:45.950318+00:00",
+  "scriptFile": "alpha_q_casimir_drivers_probe.py",
+  "scriptHash": "2e736c0f32de",
+  "commitSha": "d3edf827291e777556c2129d4ce88da9fb6ac655",
+  "q0AnchorReason": "takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin q_at(95); reads no q_0 of its own"
+}

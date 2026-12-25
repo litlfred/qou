@@ -123,6 +123,7 @@ export default chapter({
       blocks: [
         "phase-transitions-intro",
         "phase-transition-boundary",
+        "phase-transition-split-channels",
         "noble-gas-characterization",
         "composite-crossing-parity",
         "composite-crossing-sublimation-criteria",
