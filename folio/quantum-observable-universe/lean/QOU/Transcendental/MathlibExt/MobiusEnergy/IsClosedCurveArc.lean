@@ -43,7 +43,7 @@ include h
 theorem arc : Arc p (arcLength γ p) (arcLength γ) fun t => ‖deriv γ t‖ where
   pos := h.pos
   hasDeriv s := h.contDiff_speed.continuous.integral_hasStrictDerivAt 0 s |>.hasDerivAt
-  diff := h.contDiff_speed.differentiable le_rfl
+  diff := h.contDiff_speed.differentiable (by simp)
   speed := h.speed_pos
   per s := by
     have hc := h.contDiff_speed.continuous

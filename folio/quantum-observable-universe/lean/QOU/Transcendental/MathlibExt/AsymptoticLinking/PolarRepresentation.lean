@@ -83,7 +83,7 @@ variable {f : Eu3 → ℝ}
 
 lemma integrable_kernel_fderiv (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (y : Eu3) :
     Integrable fun z : Eu3 => (4 * π)⁻¹ * ‖z‖⁻¹ ^ 3 * fderiv ℝ f (y - z) z := by
-  have hdc : Continuous (fderiv ℝ f) := hf.continuous_fderiv le_rfl
+  have hdc : Continuous (fderiv ℝ f) := hf.continuous_fderiv (by simp)
   obtain ⟨C, hC⟩ := (hs.fderiv (𝕜 := ℝ)).exists_bound_of_continuous hdc
   obtain ⟨R, hR⟩ := (hs.fderiv (𝕜 := ℝ)).isCompact.isBounded.subset_ball y
   have hsupp : Function.support (fun z : Eu3 => (4 * π)⁻¹ * ‖z‖⁻¹ ^ 3 * fderiv ℝ f (y - z) z) ⊆
@@ -130,7 +130,7 @@ theorem integral_kernel_fderiv (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f
       intro r
       have h1 : HasDerivAt (fun r : ℝ => y - r • (ω : Eu3)) (-(ω : Eu3)) r := by
         simpa using ((hasDerivAt_id r).smul_const (ω : Eu3)).const_sub y
-      have := ((hf.differentiable le_rfl _).hasFDerivAt.comp_hasDerivAt r h1).deriv
+      have := ((hf.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt r h1).deriv
       rw [map_neg] at this
       exact this
     have hint := hhs.integral_Ioi_deriv_eq hh 0

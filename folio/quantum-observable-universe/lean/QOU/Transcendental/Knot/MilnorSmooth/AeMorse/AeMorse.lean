@@ -1,5 +1,6 @@
 import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.PeriodicDeriv
 import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.MulVolumeSlabLe
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-!
 # Almost every height function on a smooth closed curve is Morse: `ae_morse`
@@ -27,7 +28,7 @@ variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 /-- **Almost every height function is Morse**, for a `C¹` periodic nowhere zero velocity `v`. -/
 theorem ae_morse {v : ℝ → V} (hv : ContDiff ℝ 1 v) (hper : Function.Periodic v 1)
     (hv0 : ∀ t, v t ≠ 0) : ∀ᵐ u ∂(volume : Measure V), Morse v u := by
-  have hd : Differentiable ℝ v := hv.differentiable le_rfl
+  have hd : Differentiable ℝ v := hv.differentiable (by simp)
   have hdc : Continuous (deriv v) := hv.continuous_deriv le_rfl
   have hdper : Function.Periodic (deriv v) 1 := periodic_deriv hper
   -- a lower bound for the speed
@@ -127,7 +128,7 @@ theorem ae_morse {v : ℝ → V} (hv : ContDiff ℝ 1 v) (hper : Function.Period
           _ ≤ ∑ i ∈ Finset.range n, volume (Metric.ball (0 : V) ((R : ℝ) + 1)) :=
               Finset.sum_le_sum hslab
           _ = _ := by simp
-      exact (ENNReal.mul_le_mul_left (by exact_mod_cast (Nat.cast_pos.1 hn0).ne')
+      exact (ENNReal.mul_le_mul_iff_right (by exact_mod_cast (Nat.cast_pos.1 hn0).ne')
         (ENNReal.natCast_ne_top n)).1 h1
     by_contra h0
     obtain ⟨K, hK⟩ := ENNReal.exists_nat_gt (ENNReal.div_ne_top hW h0)

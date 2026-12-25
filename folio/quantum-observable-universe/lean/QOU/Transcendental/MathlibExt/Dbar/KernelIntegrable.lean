@@ -44,8 +44,8 @@ theorem integrableOn_inv {K : Set ℂ} (hK : IsCompact K) : IntegrableOn (fun w 
         ← ofReal_norm, norm_inv, hn, ← ENNReal.ofReal_mul hr.le, mul_inv_cancel₀ hr.ne',
         ENNReal.ofReal_one]
     · rw [indicator_of_notMem hb, smul_zero]
-      exact zero_le _
+      exact zero_le
   · rw [indicator_of_notMem hp]
-    exact zero_le _
+    exact zero_le
 
 end MathlibExt.Dbar

@@ -34,9 +34,9 @@ noncomputable def kernelOp {k : ℕ} (κ : BitVec k → BitVec k → ℝ) : Wire
   LinearMap.toContinuousLinearMap
     { toFun := fun v => (WithLp.toLp 2 (applyRealOp κ (WithLp.ofLp v)) : WireSpace k)
       map_add' := fun v w => by
-        funext x; simp [applyRealOp, mul_add, Finset.sum_add_distrib]
+        ext x; simp [applyRealOp, mul_add, Finset.sum_add_distrib]
       map_smul' := fun c v => by
-        funext x
+        ext x
         change ∑ y, κ x y * (c * v y) = c * ∑ y, κ x y * v y
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun y _ => mul_left_comm _ _ _ }
@@ -46,12 +46,12 @@ noncomputable def gateOp {k : ℕ} (s : ℝ) (g : THGate k) : WireOp k :=
   LinearMap.toContinuousLinearMap
     { toFun := fun v => (WithLp.toLp 2 (evalTHGate s g (WithLp.ofLp v)) : WireSpace k)
       map_add' := fun v w => by
-        funext x
+        ext x
         have := evalTHGate_linear s g 1 1 (WithLp.ofLp v) (WithLp.ofLp w) x
         simp only [one_mul] at this
         exact this
       map_smul' := fun c v => by
-        funext x
+        ext x
         have := evalTHGate_linear s g c 0 (WithLp.ofLp v) (WithLp.ofLp v) x
         simp only [zero_mul, add_zero] at this
         exact this }
@@ -69,7 +69,7 @@ noncomputable def gateU {k : ℕ} {s : ℝ} (hs : 2 * s ^ 2 = 1) (g : THGate k) 
       exact this
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h2
   have h2 : gateOp s g * gateOp s g = 1 := by
-    ext1 v; exact evalTHGate_involution hs g v
+    ext1 v; exact congrArg (WithLp.toLp 2) (evalTHGate_involution hs g v.ofLp)
   have h3 : star (gateOp s g) = gateOp s g := by
     calc star (gateOp s g) = star (gateOp s g) * (gateOp s g * gateOp s g) := by rw [h2, mul_one]
       _ = _ := by rw [← mul_assoc, h1, one_mul]

@@ -255,7 +255,7 @@ theorem tendsto_avg_nat [IsFiniteMeasure μ] (hf : Measurable f) (hC : ∀ x, |f
   have hK : ‖K.toContinuousLinearMap‖ ≤ 1 := K.norm_toContinuousLinearMap_le
   have hlim := K.toContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection hK
     (hF.toLp (avg G 1 f))
-  set P : Lp ℝ 2 μ := ((LinearMap.eqLocus K.toContinuousLinearMap 1).orthogonalProjection
+  set P : Lp ℝ 2 μ := ((K.toContinuousLinearMap.eqLocus (1 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)).orthogonalProjectionOnto
     (hF.toLp (avg G 1 f)) : Lp ℝ 2 μ)
   have hit : ∀ k : ℕ, (K.toContinuousLinearMap^[k] (hF.toLp (avg G 1 f)) : Lp ℝ 2 μ) =ᵐ[μ]
       fun x => avg G 1 f ((G.g 1)^[k] x) := by

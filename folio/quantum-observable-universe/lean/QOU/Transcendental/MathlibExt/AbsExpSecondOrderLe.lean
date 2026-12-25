@@ -48,7 +48,7 @@ theorem abs_exp_second_order_le {R₁ R₂ E : ℝ} (hR : |R₁ + R₂| ≤ 1) (
     rw [abs_mul, abs_of_nonneg (by positivity : (0:ℝ) ≤ R₂ ^ 2 / 2)]
   calc _ ≤ |Real.exp R * (Real.exp E - 1)| + |Real.exp R - (1 + R + R ^ 2 / 2)|
         + |R₁ * R₂ + R₂ ^ 2 / 2| :=
-        (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+        (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ _ := by linarith
 
 end MathlibExt

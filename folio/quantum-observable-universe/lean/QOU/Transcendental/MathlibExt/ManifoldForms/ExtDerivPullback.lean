@@ -36,9 +36,9 @@ theorem extDeriv_pullback {r : WithTop ℕ∞} (hφ : ContDiffAt 𝕜 r φ x)
     extDeriv (pullback φ ω) x = pullback φ (extDeriv ω) x := by
   have h2r : (2 : WithTop ℕ∞) ≤ r := le_minSmoothness.trans hr
   have h1 : DifferentiableAt 𝕜 φ x :=
-    hφ.differentiableAt ((by norm_num : (1 : WithTop ℕ∞) ≤ 2).trans h2r)
+    hφ.differentiableAt (ne_of_gt (lt_of_lt_of_le (by norm_num) h2r))
   have h2 : DifferentiableAt 𝕜 (fderiv 𝕜 φ) x :=
-    (hφ.fderiv_right (m := 1) (by simpa using h2r)).differentiableAt le_rfl
+    (hφ.fderiv_right (m := 1) (by rw [one_add_one_eq_two]; exact h2r)).differentiableAt (by simp)
   have hsym := hφ.isSymmSndFDerivAt hr
   ext v
   rw [extDeriv_apply (differentiableAt_pullback h1 h2 hω), pullback_apply,

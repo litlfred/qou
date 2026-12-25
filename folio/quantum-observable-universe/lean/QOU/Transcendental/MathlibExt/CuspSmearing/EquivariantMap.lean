@@ -90,6 +90,6 @@ theorem exists_equivariant_map {Γ Y M : Type*} [Group Γ] [MetricSpace Y] [Prop
     rw [h2]
     refine le_trans ?_ (Finset.single_le_sum (f := fun i => r (c i) + dist (c i) x₀)
       (fun j _ => add_nonneg (hr _).le dist_nonneg) hiN)
-    exact (dist_triangle _ (c i) _).trans (add_le_add_right (mem_ball.1 h1).le _)
+    exact (dist_triangle _ (c i) _).trans (add_le_add_left (mem_ball.1 h1).le _)
 
 end MathlibExt.CuspChains

@@ -30,14 +30,14 @@ theorem hasFDerivAt_integral {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
     {x : E} (hx : ∀ p ∈ K, (x, p) ∈ W) :
     HasFDerivAt (fun y => ∫ p in K, f (y, p) ∂μ) (∫ p in K, fderivFst f (x, p) ∂μ) x := by
   have hf' : ContinuousOn (fderivFst f) W :=
-    (hf.continuousOn_fderiv_of_isOpen hW le_rfl).clm_comp continuousOn_const
+    (hf.continuousOn_fderiv_of_isOpen hW (by simp)).clm_comp continuousOn_const
   obtain ⟨ε, hε, C, hC⟩ := exists_ball_bound hK hW hf' hx
   have hs {V' : Type _} [NormedAddCommGroup V'] {g : E × P → V'} (hg : ContinuousOn g W) {y : E}
       (hy : ∀ p ∈ K, (y, p) ∈ W) : ContinuousOn (fun p => g (y, p)) K :=
     hg.comp (Continuous.prodMk_right y).continuousOn hy
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ) (μ := μ.restrict K)
     (F := fun y p => f (y, p)) (F' := fun y p => fderivFst f (y, p)) (bound := fun _ => C)
-    hε ?_ ?_ ?_ ?_ (integrableOn_const hK.measure_lt_top.ne) ?_
+    (ball_mem_nhds x hε) ?_ ?_ ?_ ?_ (integrableOn_const hK.measure_lt_top.ne) ?_
   · filter_upwards [ball_mem_nhds x hε] with y hy
     exact (hf.continuousOn.comp (Continuous.prodMk_right y).continuousOn
       fun p hp => (hC y hy p hp).1).aestronglyMeasurable_of_isCompact hK hK.measurableSet
@@ -47,7 +47,7 @@ theorem hasFDerivAt_integral {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
       (hC y hy p hp).2)
   · refine (ae_restrict_iff' hK.measurableSet).2 (Eventually.of_forall fun p hp y hy => ?_)
     have h : HasFDerivAt f (fderiv ℝ f (y, p)) (y, p) :=
-      ((hf.differentiableOn le_rfl).differentiableAt (hW.mem_nhds (hC y hy p hp).1)).hasFDerivAt
+      ((hf.differentiableOn (by simp)).differentiableAt (hW.mem_nhds (hC y hy p hp).1)).hasFDerivAt
     exact h.comp y (hasFDerivAt_prodMk_left y p)
 
 end MathlibExt.CompactParameter

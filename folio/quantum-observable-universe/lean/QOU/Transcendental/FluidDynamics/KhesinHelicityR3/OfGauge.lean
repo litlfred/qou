@@ -37,7 +37,7 @@ theorem khesinTheorem22_of_gauge (hG : HelicityGaugeInvariance) (φ : VolDiffeo)
     KhesinTheorem22 φ := by
   intro ξ A A' hξ hA hA' hcurl hcurl'
   rw [hG (φ.pushVF ξ) A' (φ.pullPot A) (φ.hasCompactSupport_pushVF hξ) hA'
-      (φ.contDiff_pullPot hA) hcurl' (φ.curl_pullPot (hA.differentiable le_rfl) hcurl),
+      (φ.contDiff_pullPot hA) hcurl' (φ.curl_pullPot (hA.differentiable (by simp)) hcurl),
     helicity_pushVF_pullPot]
 
 end QOU.FluidDynamics.KhesinHelicityR3

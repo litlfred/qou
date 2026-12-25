@@ -40,6 +40,7 @@ theorem first_identity {φ : ℂ → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) �
     have := (hasDerivAt_const y (1 - x)).div ((hasDerivAt_const y (1 : ℂ)).sub (hasDerivAt_id y))
       h1y
     convert this using 1
+    · rfl
     simp
   have d4 : HasDerivAt (fun y => y / x * ((1 - x) / (1 - y)))
       ((1 - x) / (x * (1 - y) ^ 2)) y := by

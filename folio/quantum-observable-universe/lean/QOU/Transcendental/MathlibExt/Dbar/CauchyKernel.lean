@@ -42,9 +42,9 @@ theorem integral_inv_mul_dbar {h : ℂ → ℂ} (hh : ContDiff ℝ 1 h) (hc : Ha
     refine this.congr_deriv ?_
     simp only [e]; push_cast
     linear_combination -Complex.sin θ * Complex.I_sq
-  have hd : Continuous (fderiv ℝ h) := hh.continuous_fderiv le_rfl
+  have hd : Continuous (fderiv ℝ h) := hh.continuous_fderiv (by simp)
   have hhd : ∀ z, HasFDerivAt h (fderiv ℝ h z) z := fun z =>
-    (hh.differentiable le_rfl z).hasFDerivAt
+    (hh.differentiable (by simp) z).hasFDerivAt
   let A : ℝ × ℝ → ℂ := fun p => fderiv ℝ h (p.1 * e p.2) (e p.2)
   let B : ℝ × ℝ → ℂ := fun p => fderiv ℝ h (p.1 * e p.2) (I * e p.2)
   have hA : Continuous A := (hd.comp (by fun_prop)).clm_apply (by fun_prop)

@@ -26,9 +26,9 @@ theorem exists_hasFDerivAt_of_closed {E : Type*} [NormedAddCommGroup E] [NormedS
     [ProperSpace E] {ω : E → E →L[ℝ] ℝ} (hω : ContDiff ℝ 1 ω)
     (hcl : ∀ x u v, fderiv ℝ ω x u v = fderiv ℝ ω x v u) :
     ∃ f : E → ℝ, ∀ x, HasFDerivAt f (ω x) x := by
-  have hd : Differentiable ℝ ω := hω.differentiable le_rfl
+  have hd : Differentiable ℝ ω := hω.differentiable (by simp)
   have hcω : Continuous ω := hω.continuous
-  have hcD : Continuous (fderiv ℝ ω) := hω.continuous_fderiv le_rfl
+  have hcD : Continuous (fderiv ℝ ω) := hω.continuous_fderiv (by simp)
   -- the derivative of the integrand in `x`
   let F' : E → ℝ → E →L[ℝ] ℝ := fun x t =>
     ω (t • x) + t • (ContinuousLinearMap.apply ℝ ℝ x).comp (fderiv ℝ ω (t • x))
@@ -53,7 +53,7 @@ theorem exists_hasFDerivAt_of_closed {E : Type*} [NormedAddCommGroup E] [NormedS
   have hF'x : Continuous (F' x) := hF'c.comp (Continuous.prodMk_right x)
   have key := intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ)
     (μ := volume) (a := 0) (b := 1) (F := fun y t => ω (t • y) y) (F' := F') (x₀ := x)
-    (bound := fun _ => C) one_pos
+    (bound := fun _ => C) (Metric.ball_mem_nhds x one_pos)
     (Filter.Eventually.of_forall fun y => (hFc y).aestronglyMeasurable)
     ((hFc x).intervalIntegrable _ _) hF'x.aestronglyMeasurable
     (Filter.Eventually.of_forall fun t ht y hy => hC (y, t)

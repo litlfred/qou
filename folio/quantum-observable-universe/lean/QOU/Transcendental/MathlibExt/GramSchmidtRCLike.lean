@@ -25,7 +25,8 @@ theorem isUnit_dot_gs {v : ℕ → Fin N → 𝕜} (hv : LinearIndependent 𝕜 
         (‖(WithLp.toLp 2 (gs v j) : EuclideanSpace 𝕜 (Fin N))‖ : 𝕜) ^ 2 := by
   refine ⟨StarDot.isUnit_dot_gs v (fun y hy => ?_)
     (fun e he => ⟨1, one_ne_zero, by rw [one_mul, not_not.1 (mt isUnit_iff_ne_zero.2 he)]⟩)
-    fun a ha => ?_, (inner_eq_dot _ _).symm.trans (inner_self_eq_norm_sq_to_K _)⟩
+    fun a ha => ?_, (inner_eq_dot (WithLp.toLp 2 (gs v j)) (WithLp.toLp 2 (gs v j))).symm.trans
+      (inner_self_eq_norm_sq_to_K _)⟩
   · have h₁ : ⟪(WithLp.toLp 2 y : EuclideanSpace 𝕜 (Fin N)), WithLp.toLp 2 y⟫_𝕜 = 0 :=
       (inner_eq_dot _ _).trans hy
     exact congrArg WithLp.ofLp (inner_self_eq_zero.1 h₁)

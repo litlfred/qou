@@ -25,7 +25,7 @@ lemma logDeriv_zpow_sub_mul_split {g : ℂ → ℂ} {w z : ℂ} {n : ℤ}
   have hdf : DifferentiableAt ℂ (fun ζ => ζ - w) z := (differentiableAt_id).sub_const w
   have hdpow : DifferentiableAt ℂ (fun ζ => (ζ - w) ^ n) z := hdf.zpow (Or.inl hzw)
   have hpne : ((z - w) ^ n) ≠ 0 := zpow_ne_zero n hzw
-  rw [logDeriv_mul z hpne hgz hdpow hg]
+  rw [logDeriv_fun_mul z hpne hgz hdpow hg]
   congr 1
   rw [logDeriv_fun_zpow hdf n]
   have h2 : logDeriv (fun ζ => ζ - w) z = (z - w)⁻¹ := by

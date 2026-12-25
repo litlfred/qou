@@ -60,7 +60,7 @@ theorem regSum_split {x q p w z : ℝ} {K : ℕ} (hx0 : 0 < x) (hx1 : x < 1) (hq
   have hpx1 : p * x < 1 := mul_lt_one_of_nonneg_of_lt_one_left hp0.le hp1 hx1.le
   have lsum : ∀ {y : ℝ}, 0 < y → y < 1 → ∀ n : ℕ,
       ∑ j ∈ range n, Real.log (1 - y * p ^ j) = Real.log (∏ j ∈ range n, (1 - y * p ^ j)) :=
-    fun h0 h1 n => (Real.log_prod _ _ fun j _ => pos h0 h1 j).symm
+    fun h0 h1 n => (Real.log_prod fun j _ => pos h0 h1 j).symm
   -- the positive factors, read downward from the crossing
   have hlow : ∑ k ∈ range (K + 1), (if x * q ^ k < 1 then Real.log (1 - x * q ^ k)
         else Real.log (1 - (x * q ^ k)⁻¹))

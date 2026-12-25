@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Symbol
 import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Geometry.Manifold.HasGroupoid
 
 /-!
 # `LiWangRegulatorPeriods`, Proposition 3.2 on the surface: `inChart_opens`
