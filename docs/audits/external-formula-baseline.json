@@ -1,10 +1,10 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 80,
-  "total_tag_hits": 98,
+  "total_files": 79,
+  "total_tag_hits": 97,
   "counts_by_f_id": {
-    "F23": 13,
+    "F23": 12,
     "F26": 12,
     "F27": 2,
     "F29": 63,
@@ -203,9 +203,6 @@
     ],
     "computations/standard_model/qcd_running_alpha_s_and_r_ratio_bridge_probe.py": [
       "F29"
-    ],
-    "computations/standard_model/qcd_trace_anomaly_ji_proton_mass_and_svz_higgs_probe.py": [
-      "F23"
     ],
     "computations/standard_model/qou_parameter_economy_and_falsification_probe.py": [
       "F29"

@@ -12719,3 +12719,5 @@ import QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge
 import QOU.StandardModel.QOUInnerRadiativeDeltaRV
 import QOU.StandardModel.QOUFccDeltaCAndNuclearWeakStructure
 import QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge
+import QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge
+import QOU.StandardModel.QOUProtonGluonMomentumAndStrangeSigmaBridge
