@@ -1180,8 +1180,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/MassTheory/BalancedMomentConfluence.lean": {
    "field-tactic": 1
@@ -1245,8 +1244,7 @@
    "field-tactic": 4
   },
   "QOU/MassTheory/GammaGammaVertexOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/GammaGammaWordSelection.lean": {
    "field-class": 1
@@ -1255,8 +1253,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GradedBindingFunctionalPairTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
    "field-class": 1,
@@ -1283,8 +1280,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/KeystoneBridgeC1Binding.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/KohnoComparison.lean": {
    "field-class": 2
@@ -1315,8 +1311,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/PhotonBarClosure.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/PhotonPairNoFactorSector.lean": {
    "field-class": 1
