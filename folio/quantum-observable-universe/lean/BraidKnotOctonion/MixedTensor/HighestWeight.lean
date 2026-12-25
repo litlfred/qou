@@ -3,11 +3,15 @@ import BraidKnotOctonion.MixedTensor.Density
 import BraidKnotOctonion.MixedTensor.Bend
 import BraidKnotOctonion.QuantumGLHWDimEq
 import HeckeTemperleyLieb.NumSYTPos
+import Mathlib.RingTheory.Localization.Integer
+import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Highest-weight vectors of the mixed tensor space
 
-`q ≠ 0` is not a root of unity. For a weight `μ` let `μ⁺ = μ − n` and `μ⁻ = n − μ` (truncated subtraction), so that the
+Over a commutative ring, `q` is a unit with inverse `qi` and `1 − qᵏ` a unit for `k ≠ 0`
+(`GenericUnits`; over a field: `q ≠ 0` not a root of unity). The existence statements ask for a domain:
+they are transferred from the fraction field by clearing denominators. For a weight `μ` let `μ⁺ = μ − n` and `μ⁻ = n − μ` (truncated subtraction), so that the
 staircase `μ − n` is `μ⁺ − μ⁻`.
 
 * `hw_word_ne_bot`, `hw_dword_ne_bot`: `V^{⊗k}` has highest-weight vectors of each dominant weight of size `k`, and `W^{⊗l}`
@@ -25,7 +29,7 @@ namespace QOU.SchurWeyl.MixedTensor
 open Finset QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL QOU.SchurWeyl
 open GenericParameter
 
-variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ}
+variable {K : Type*} [CommRing K] {d : ℕ} {m n : ℕ}
 
 /-! ## Reversal of the letters -/
 
@@ -67,22 +71,57 @@ theorem content_le (a : Fin n → Fin d) (x : Fin d) : content a x ≤ n := by
 
 /-! ## The two factors -/
 
-section Field
+section Ring
 
-variable {q : K} (hq : q ≠ 0) (hgen : NotRootOfUnity q)
+/-- For a unit generic `q`, `q^k c = q^l c` with `c ≠ 0` forces `k = l`. -/
+private theorem pow_inj_of_mul_eq {q c : K} (hq : IsUnit q) (hgen : GenericUnits q) (hc : c ≠ 0)
+    {k l : ℕ} (h : q ^ k * c = q ^ l * c) : k = l := by
+  have key : ∀ k l : ℕ, k ≤ l → q ^ k * c = q ^ l * c → k = l := by
+    intro k l hkl h
+    obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hkl
+    rcases Nat.eq_zero_or_pos e with rfl | he
+    · rfl
+    have hu : IsUnit (1 - q ^ e) := by
+      have := hgen (e : ℤ) (by exact_mod_cast he.ne')
+      rwa [rzpow_natCast] at this
+    have h0 : (q ^ k * (1 - q ^ e)) * c = 0 := by linear_combination h
+    exact absurd ((((hq.pow k).mul hu).mul_right_eq_zero).1 h0) hc
+  rcases le_total k l with hkl | hkl
+  · exact key k l hkl h
+  · exact (key l k hkl h.symm).symm
 
-include hq hgen
+/-- The raising operators commute with a change of base ring. -/
+theorem map_raiseEnd {S : Type*} [CommRing S] (φ : K →+* S) (q qi : K) (i j : Fin d)
+    (v : Tensor K d n) (a : Fin n → Fin d) :
+    φ (raiseEnd q qi n i j v a) = raiseEnd (φ q) (φ qi) n i j (fun c => φ (v c)) a := by
+  rw [raiseEnd, raiseEnd, endOf_apply, endOf_apply, map_sum, ← raiseOp_map φ q qi i j]
+  simp only [map_mul, Matrix.map_apply]
+
+variable {q qi : K} (hqi : q * qi = 1) (hgen : GenericUnits q)
+
+include hqi hgen
+
+omit hqi in
+/-- `[d]_{q²} = ∑_{k < d} q^{2k}` is a unit for `d ≠ 0`. -/
+theorem sum_pow_isUnit {k : ℕ} (hk : k ≠ 0) : IsUnit (∑ j ∈ range k, (q ^ 2) ^ j) := by
+  have h1 := geom_sum_mul (q ^ 2) k
+  have h2 : IsUnit (1 - q ^ (2 * k)) := by
+    have := hgen ((2 * k : ℕ) : ℤ) (by exact_mod_cast (by omega : 2 * k ≠ 0))
+    rwa [rzpow_natCast] at this
+  have h3 : IsUnit ((∑ j ∈ range k, (q ^ 2) ^ j) * (q ^ 2 - 1)) := by
+    rw [h1, ← pow_mul, ← neg_sub]; exact h2.neg
+  exact isUnit_of_mul_isUnit_left h3
 
 /-- Weights of highest-weight vectors in `V^{⊗n}`. -/
-theorem content_of_hw_word {μ : Fin d → ℕ} {v : Tensor K d n} (hv : v ∈ hw (word q q⁻¹ n) μ) {a : Fin n → Fin d}
-    (ha : v a ≠ 0) : content a = μ := funext fun x => by
-  have h1 := mul_right_cancel₀ ha (hv.1 (fun y => if y = x then q else 1) a)
-  change ∏ k, (fun y => if y = x then q else (1 : K)) (a k) = _ at h1
+theorem content_of_hw_word {μ : Fin d → ℕ} {v : Tensor K d n} (hv : v ∈ hw (word q qi n) μ)
+    {a : Fin n → Fin d} (ha : v a ≠ 0) : content a = μ := funext fun x => by
+  have h1 := hv.1 (fun y => if y = x then q else 1) a
+  change (∏ k, (fun y => if y = x then q else (1 : K)) (a k)) * v a = _ at h1
   rw [prod_eq_prod_pow_content (fun y => if y = x then q else (1 : K)) a] at h1
   simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true] at h1
-  exact pow_left_injective hq hgen h1
+  exact pow_inj_of_mul_eq (isUnit_of_mul_eq_one q qi hqi) hgen ha h1
 
-omit hq hgen in
+omit hqi hgen in
 theorem mem_hw_word {q qi : K} {μ : Fin d → ℕ} {v : Tensor K d n} (h : ∀ a, v a ≠ 0 → content a = μ)
     (h' : ∀ i j : Fin d, (j : ℕ) = i + 1 → raiseEnd q qi n i j v = 0) : v ∈ hw (word q qi n) μ := by
   refine ⟨fun g a => ?_, h'⟩
@@ -91,7 +130,7 @@ theorem mem_hw_word {q qi : K} {μ : Fin d → ℕ} {v : Tensor K d n} (h : ∀ 
   · change (∏ k, g (a k)) * _ = _
     rw [prod_eq_prod_pow_content, h a ha]
 
-omit hq hgen in
+omit hqi hgen in
 theorem mem_hw_dword {q qi : K} {β : Fin d → ℕ} {v : Tensor K d n} (h : ∀ a, v a ≠ 0 → content a = β)
     (h' : ∀ i j : Fin d, (j : ℕ) = i + 1 → lowerEnd qi q n i j v = 0) : v ∈ hw (dword q qi n) fun x => n - β x := by
   refine ⟨fun g a => ?_, h'⟩
@@ -100,32 +139,54 @@ theorem mem_hw_dword {q qi : K} {β : Fin d → ℕ} {v : Tensor K d n} (h : ∀
   · rw [dword_wt]
     simp only [exponent_eq, h a ha]
 
-theorem hw_word_ne_bot [NeZero d] {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ x, μ x = n) : hw (word q q⁻¹ n) μ ≠ ⊥ := by
-  cases n with
-  | zero =>
-    have h0 : μ = 0 := funext fun x => (sum_eq_zero_iff.1 hs) x (mem_univ x)
-    subst h0
-    rw [hw_word_zero (Summand.refl _)]
-    intro h
-    have h1 : (fun _ => 1 : (Fin 0 → Fin d) → K) ∈ (⊥ : Submodule K _) := h ▸ Submodule.mem_top
-    exact one_ne_zero (congrFun ((Submodule.mem_bot K).1 h1) Fin.elim0)
-  | succ M =>
-    rw [hw_word_of hq hgen]
-    intro h
-    have h1 := finrank_hwSpace_eq_numSYT q hq hgen M μ hμ hs
-    rw [h, finrank_bot] at h1
-    exact (QOU.Mathlib.numStandardYoungTableaux_pos _).ne h1
+/-- **`V^{⊗n}` has highest-weight vectors of every dominant weight of size `n`**, over a domain.
+Over the fraction field this is `hw_word_ne_bot_field`; a nonzero vector there, with its
+denominators cleared, is a nonzero highest-weight vector over `K`. -/
+theorem hw_word_ne_bot [IsDomain K] [NeZero d] {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ x, μ x = n) :
+    hw (word q qi n) μ ≠ ⊥ := by
+  let φ := algebraMap K (FractionRing K)
+  have hinj : Function.Injective φ := IsFractionRing.injective K (FractionRing K)
+  have hφ : φ q * φ qi = 1 := by rw [← map_mul, hqi, map_one]
+  have hq0 : φ q ≠ 0 := left_ne_zero_of_mul_eq_one hφ
+  have hφqi : φ qi = (φ q)⁻¹ := eq_inv_of_mul_eq_one_right hφ
+  have hgenF : NotRootOfUnity (φ q) := fun m hm h1 => by
+    have hu := (hgen (m : ℤ) (by exact_mod_cast hm.ne')).map φ
+    rw [rzpow_natCast, map_sub, map_one, map_pow, h1, sub_self] at hu
+    exact not_isUnit_zero hu
+  have hF := hw_word_ne_bot_field hq0 hgenF n hμ hs
+  rw [← hφqi] at hF
+  obtain ⟨w, hwF, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hF
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples (nonZeroDivisors K) Finset.univ w
+  choose v hv using fun a => hb a (mem_univ a)
+  have hv' : ∀ a, φ (v a) = φ b * w a := fun a => (hv a).trans (Algebra.smul_def _ _)
+  have hb0 : φ b ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2
+  have hmem : v ∈ hw (word q qi n) μ := by
+    refine mem_hw_word (fun a ha => content_of_hw_word hφ
+      ((notRootOfUnity_iff_genericUnits).1 hgenF) hwF fun h0 => ha (hinj ?_))
+      fun i j hij => funext fun a => hinj ?_
+    · rw [map_zero, ← mul_eq_zero_of_right (φ b) h0, ← hv' a]
+    · rw [map_raiseEnd, Pi.zero_apply, map_zero]
+      rw [show (fun c => φ (v c)) = φ b • w from funext fun c => hv' c, map_smul,
+        show raiseEnd (φ q) (φ qi) n i j w = 0 from hwF.2 i j hij, smul_zero, Pi.zero_apply]
+  obtain ⟨a, ha⟩ := Function.ne_iff.1 hw0
+  intro h
+  have h1 : v = 0 := (Submodule.mem_bot K).1 (h ▸ hmem)
+  have h2 := hv' a
+  rw [h1, Pi.zero_apply, map_zero] at h2
+  exact mul_ne_zero hb0 ha h2.symm
 
-theorem hw_dword_ne_bot [NeZero d] {β : Fin d → ℕ} (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i) (hs : ∑ x, β x = n) :
-    ∃ v ∈ hw (dword q q⁻¹ n) fun x => n - β x, v ≠ 0 := by
-  have h1 : hw (word q q⁻¹ n) (fun x => β x.rev) ≠ ⊥ := hw_word_ne_bot hq hgen
+theorem hw_dword_ne_bot [IsDomain K] [NeZero d] {β : Fin d → ℕ}
+    (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i) (hs : ∑ x, β x = n) :
+    ∃ v ∈ hw (dword q qi n) fun x => n - β x, v ≠ 0 := by
+  have h1 : hw (word q qi n) (fun x => β x.rev) ≠ ⊥ := hw_word_ne_bot hqi hgen
     (fun i j hij => hβ j.rev i.rev (by rw [Fin.val_rev, Fin.val_rev]; omega))
     ((Equiv.sum_comp Fin.revPerm β).trans hs)
   obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h1
-  refine ⟨fun b => v (Fin.rev ∘ b), mem_hw_dword (fun b hb => funext fun x => ?_) (fun i j hij => funext fun b => ?_), fun h => hv0 ?_⟩
-  · have h2 := congrFun (content_of_hw_word hq hgen hv hb) x.rev
+  refine ⟨fun b => v (Fin.rev ∘ b), mem_hw_dword (fun b hb => funext fun x => ?_)
+    (fun i j hij => funext fun b => ?_), fun h => hv0 ?_⟩
+  · have h2 := congrFun (content_of_hw_word hqi hgen hv hb) x.rev
     rwa [content_rev, Fin.rev_rev] at h2
-  · rw [lowerEnd_rev q q⁻¹ hij]
+  · rw [lowerEnd_rev q qi hij]
     exact congrFun (hv.2 j.rev i.rev (by rw [Fin.val_rev, Fin.val_rev]; omega)) _
   · funext b
     have h2 := congrFun h (Fin.rev ∘ b)
@@ -133,45 +194,56 @@ theorem hw_dword_ne_bot [NeZero d] {β : Fin d → ℕ} (hβ : ∀ i j : Fin d, 
 
 /-! ## The mixed tensor space -/
 
-theorem weight_of_mem {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ∈ hw (mixed q q⁻¹ m n) μ)
-    {a : Fin m → Fin d} {b : Fin n → Fin d} (hab : v (a, b) ≠ 0) (x : Fin d) : μ x + content b x = content a x + n :=
-  weight_of_mem_hw (q := Units.mk0 q hq) hgen hv hab x
+theorem weight_of_mem {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K}
+    (hv : v ∈ hw (mixed q qi m n) μ) {a : Fin m → Fin d} {b : Fin n → Fin d} (hab : v (a, b) ≠ 0)
+    (x : Fin d) : μ x + content b x = content a x + n := by
+  have h1 := hv.1 (fun y => if y = x then q else 1) (a, b)
+  rw [mixed_wt] at h1
+  simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true] at h1
+  have h3 := pow_inj_of_mul_eq (isUnit_of_mul_eq_one q qi hqi) hgen hab h1
+  have h4 := exponent_eq b x
+  have h5 := content_le b x
+  omega
 
 omit hgen in
-theorem cup_mem_hw {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ∈ hw (mixed q q⁻¹ m n) μ) :
-    cup q m n v ∈ hw (mixed q q⁻¹ (m + 1) (n + 1)) fun x => μ x + 1 := by
+theorem cup_mem_hw {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K}
+    (hv : v ∈ hw (mixed q qi m n) μ) :
+    cup q m n v ∈ hw (mixed q qi (m + 1) (n + 1)) fun x => μ x + 1 := by
   refine ⟨fun h p => ?_, fun i j hij => ?_⟩
-  · have h1 := congrFun (cup_wt q q⁻¹ h v) p
-    rw [show (fun p => (mixed q q⁻¹ m n).wt h p * v p) = (∏ x, h x ^ μ x) • v from funext fun p => hv.1 h p, map_smul] at h1
+  · have h1 := congrFun (cup_wt q qi h v) p
+    rw [show (fun p => (mixed q qi m n).wt h p * v p) = (∏ x, h x ^ μ x) • v from
+      funext fun p => hv.1 h p, map_smul] at h1
     refine h1.trans ?_
     change (∏ y, h y) * ((∏ x, h x ^ μ x) * _) = _
     rw [← mul_assoc, ← prod_mul_distrib]
     exact congrArg (· * _) (prod_congr rfl fun x _ => (pow_succ' _ _).symm)
-  · rw [← cup_up (mul_inv_cancel₀ hq) hij, hv.2 i j hij, map_zero]
+  · rw [← cup_up hqi hij, hv.2 i j hij, map_zero]
 
-theorem cup_ne_zero [NeZero d] {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ≠ 0) : cup q m n v ≠ 0 := fun h => hv <| by
+theorem cup_ne_zero [NeZero d] {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ≠ 0) :
+    cup q m n v ≠ 0 := fun h => hv <| by
   have h1 := cap_cup (q := q) v
   rw [h, map_zero] at h1
-  exact (smul_eq_zero.1 h1.symm).resolve_left (sum_pow_ne_zero (q := Units.mk0 q hq) hgen (NeZero.ne d))
+  exact (sum_pow_isUnit hgen (NeZero.ne d)).smul_left_cancel.1 (h1.symm.trans (smul_zero _).symm)
 
-theorem hw_mixed_ne_bot [NeZero d] {α β : Fin d → ℕ} (hα : IsDom α) (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i)
-    (hm : ∑ x, α x = m) (hn : ∑ x, β x = n) : ∀ s, ∃ v ∈ hw (mixed q q⁻¹ (m + s) (n + s)) (fun x => α x + (n - β x) + s), v ≠ 0
+theorem hw_mixed_ne_bot [IsDomain K] [NeZero d] {α β : Fin d → ℕ} (hα : IsDom α)
+    (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i) (hm : ∑ x, α x = m) (hn : ∑ x, β x = n) :
+    ∀ s, ∃ v ∈ hw (mixed q qi (m + s) (n + s)) (fun x => α x + (n - β x) + s), v ≠ 0
   | 0 => by
-    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hw_word_ne_bot hq hgen hα hm)
-    obtain ⟨w, hw', hw0⟩ := hw_dword_ne_bot hq hgen hβ hn
+    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hw_word_ne_bot hqi hgen hα hm)
+    obtain ⟨w, hw', hw0⟩ := hw_dword_ne_bot hqi hgen hβ hn
     refine ⟨fun p => v p.1 * w p.2, ⟨fun h p => ?_, fun i j hij => ?_⟩, fun h => ?_⟩
     · have h1 := hv.1 h p.1
       have h2 := hw'.1 h p.2
-      change (word q q⁻¹ m).wt h p.1 * (dword q q⁻¹ n).wt h p.2 * (v p.1 * w p.2) = _
+      change (word q qi m).wt h p.1 * (dword q qi n).wt h p.2 * (v p.1 * w p.2) = _
       simp only [add_zero, pow_add, prod_mul_distrib]
-      linear_combination (dword q q⁻¹ n).wt h p.2 * w p.2 * h1 + (∏ x, h x ^ α x) * v p.1 * h2
+      linear_combination (dword q qi n).wt h p.2 * w p.2 * h1 + (∏ x, h x ^ α x) * v p.1 * h2
     · funext ⟨a, b⟩
-      have h1 : raiseEnd q q⁻¹ m i j v = 0 := hv.2 i j hij
-      have h2 : lowerEnd q⁻¹ q n i j w = 0 := hw'.2 i j hij
-      rw [mixed_up_apply (mul_inv_cancel₀ hq) hij]
-      have h3 : raiseEnd q q⁻¹ m i j (fun a => v a * w b) = 0 := by
+      have h1 : raiseEnd q qi m i j v = 0 := hv.2 i j hij
+      have h2 : lowerEnd qi q n i j w = 0 := hw'.2 i j hij
+      rw [mixed_up_apply hqi hij]
+      have h3 : raiseEnd q qi m i j (fun a => v a * w b) = 0 := by
         rw [show (fun a => v a * w b) = w b • v from funext fun a => mul_comm _ _, map_smul, h1, smul_zero]
-      have h4 : lowerEnd q⁻¹ q n i j (fun b => v a * w b) = 0 := by
+      have h4 : lowerEnd qi q n i j (fun b => v a * w b) = 0 := by
         rw [show (fun b => v a * w b) = v a • w from rfl, map_smul, h2, smul_zero]
       exact (congrArg₂ (fun x y => _ * x + y) (congrFun h3 a) (congrFun h4 b)).trans (by simp)
     · obtain ⟨a, ha⟩ := Function.ne_iff.1 hv0
@@ -179,21 +251,23 @@ theorem hw_mixed_ne_bot [NeZero d] {α β : Fin d → ℕ} (hα : IsDom α) (hβ
       exact mul_ne_zero ha hb (congrFun h (a, b))
   | s + 1 => by
     obtain ⟨v, hv, hv0⟩ := hw_mixed_ne_bot hα hβ hm hn s
-    exact ⟨cup q (m + s) (n + s) v, cup_mem_hw hq hv, cup_ne_zero hq hgen hv0⟩
+    exact ⟨cup q (m + s) (n + s) v, cup_mem_hw hqi hv, cup_ne_zero hqi hgen hv0⟩
 
 /-- `e` is not `0` on the highest-weight vectors of weight `μ` with `|μ⁺| ≤ m`. -/
-theorem exists_e_ne_zero [NeZero d] {α β μ : Fin d → ℕ} (hα : IsDom α) (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i) {s : ℕ}
+theorem exists_e_ne_zero [IsDomain K] [NeZero d] {α β μ : Fin d → ℕ} (hα : IsDom α)
+    (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i) {s : ℕ}
     (hm : m = ∑ x, α x + s) (hn : n = ∑ x, β x + s) (hμ : ∀ x, μ x = α x + (∑ x, β x - β x) + s + 1) :
-    ∃ x ∈ hw (mixed q q⁻¹ (m + 1) (n + 1)) μ, con0 K d q (m + 1) (n + 1) x ≠ 0 := by
+    ∃ x ∈ hw (mixed q qi (m + 1) (n + 1)) μ, con0 K d q (m + 1) (n + 1) x ≠ 0 := by
   obtain rfl : μ = _ := funext hμ
   subst hm hn
-  obtain ⟨v, hv, hv0⟩ := hw_mixed_ne_bot hq hgen hα hβ rfl rfl s
-  refine ⟨_, cup_mem_hw hq hv, ?_⟩
+  obtain ⟨v, hv, hv0⟩ := hw_mixed_ne_bot hqi hgen hα hβ rfl rfl s
+  refine ⟨_, cup_mem_hw hqi hv, ?_⟩
   change cup q _ _ (cap q _ _ (cup q _ _ v)) ≠ 0
   rw [cap_cup, map_smul]
-  exact smul_ne_zero (sum_pow_ne_zero (q := Units.mk0 q hq) hgen (NeZero.ne d)) (cup_ne_zero hq hgen hv0)
+  exact fun h => cup_ne_zero hqi hgen hv0
+    ((sum_pow_isUnit hgen (NeZero.ne d)).smul_left_cancel.1 (h.trans (smul_zero _).symm))
 
-omit hq hgen in
+omit hqi hgen in
 theorem raise_ne_zero {q qi : K} {i j : Fin d} (hij : (j : ℕ) = i + 1) {v : Tensor K d n} {a : Fin n → Fin d}
     (h : raiseEnd q qi n i j v a ≠ 0) : ∃ c, v c ≠ 0 ∧ content a j = content c j + 1 := by
   rw [raiseEnd, endOf_apply] at h
@@ -201,27 +275,29 @@ theorem raise_ne_zero {q qi : K} {i j : Fin d} (hij : (j : ℕ) = i + 1) {v : Te
   exact ⟨c, right_ne_zero_of_mul hc, (content_of_raiseOp_ne_zero q qi hij (left_ne_zero_of_mul hc)).1⟩
 
 /-- Highest-weight vectors of weight `μ` with `|μ⁺| = m` are highest-weight vectors in each factor. -/
-theorem rows_of_top {μ : Fin d → ℕ} (hs : ∑ x, (μ x - n) = m) {v : (Fin m → Fin d) × (Fin n → Fin d) → K}
-    (hv : v ∈ hw (mixed q q⁻¹ m n) μ) :
-    (∀ b, (fun a => v (a, b)) ∈ hw (word q q⁻¹ m) fun x => μ x - n) ∧
-      ∀ a, (fun b => v (a, b)) ∈ hw (dword q q⁻¹ n) fun x => n - (n - μ x) := by
+theorem rows_of_top [IsDomain K] {μ : Fin d → ℕ} (hs : ∑ x, (μ x - n) = m) {v : (Fin m → Fin d) × (Fin n → Fin d) → K}
+    (hv : v ∈ hw (mixed q qi m n) μ) :
+    (∀ b, (fun a => v (a, b)) ∈ hw (word q qi m) fun x => μ x - n) ∧
+      ∀ a, (fun b => v (a, b)) ∈ hw (dword q qi n) fun x => n - (n - μ x) := by
   have hc : ∀ a b, v (a, b) ≠ 0 → content a = fun x => μ x - n := fun a b hab => by
-    have h1 : ∀ x ∈ univ, μ x - n ≤ content a x := fun x _ => by have := weight_of_mem hq hgen hv hab x; omega
+    have h1 : ∀ x ∈ univ, μ x - n ≤ content a x := fun x _ => by have := weight_of_mem hqi hgen hv hab x; omega
     exact funext fun x => ((sum_eq_sum_iff_of_le h1).1 (hs.trans (sum_content a).symm) x (mem_univ x)).symm
   have hc' : ∀ a b, v (a, b) ≠ 0 → content b = fun x => n - μ x := fun a b hab => funext fun x => by
-    have h1 := weight_of_mem hq hgen hv hab x
+    have h1 := weight_of_mem hqi hgen hv hab x
     have h2 := congrFun (hc a b hab) x
     simp only at h2
     omega
-  have hu : ∀ i j : Fin d, (j : ℕ) = i + 1 → ∀ a b, raiseEnd q q⁻¹ m i j (fun a => v (a, b)) a = 0 := fun i j hij a b => by
+  have hu : ∀ i j : Fin d, (j : ℕ) = i + 1 → ∀ a b, raiseEnd q qi m i j (fun a => v (a, b)) a = 0 := fun i j hij a b => by
     by_contra h
     obtain ⟨c, h1, h2⟩ := raise_ne_zero hij h
     have h3 := congrFun (hv.2 i j hij) (a, b)
-    rw [mixed_up_apply (mul_inv_cancel₀ hq) hij] at h3
-    have h4 : lowerEnd q⁻¹ q n i j (fun b => v (a, b)) b ≠ 0 := fun h5 => by
+    rw [mixed_up_apply hqi hij] at h3
+    have h4 : lowerEnd qi q n i j (fun b => v (a, b)) b ≠ 0 := fun h5 => by
       rw [h5, add_zero] at h3
       refine mul_ne_zero (prod_ne_zero_iff.2 fun k _ => ?_) h h3
-      unfold kap; split_ifs <;> simp [hq]
+      have hq0 : q ≠ 0 := (isUnit_of_mul_eq_one q qi hqi).ne_zero
+      have hqi0 : qi ≠ 0 := (isUnit_of_mul_eq_one_right q qi hqi).ne_zero
+      unfold kap; split_ifs <;> simp [hq0, hqi0]
     have h5 : ∃ c, v (a, c) ≠ 0 := by
       by_contra h6
       push_neg at h6
@@ -233,8 +309,8 @@ theorem rows_of_top {μ : Fin d → ℕ} (hs : ∑ x, (μ x - n) = m) {v : (Fin 
   refine ⟨fun b => mem_hw_word (fun a ha => hc a b ha) fun i j hij => funext fun a => hu i j hij a b,
     fun a => mem_hw_dword (β := fun x => n - μ x) (fun b hb => hc' a b hb) fun i j hij => funext fun b => ?_⟩
   have h3 := congrFun (hv.2 i j hij) (a, b)
-  rwa [mixed_up_apply (mul_inv_cancel₀ hq) hij, hu i j hij, mul_zero, zero_add] at h3
+  rwa [mixed_up_apply hqi hij, hu i j hij, mul_zero, zero_add] at h3
 
-end Field
+end Ring
 
 end QOU.SchurWeyl.MixedTensor
