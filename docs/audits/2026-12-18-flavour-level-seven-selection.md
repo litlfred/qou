@@ -185,7 +185,7 @@ such a gate: it reads the category the triple lives in (degenerate even part tha
 vs a Deligne factor), not the triple's own data. It is a second candidate beside that file's
 Young-channel gate.
 
-Naming: `FlavourLevelFourConformal` and #16010 call the k = 4 condensate the *flavour* W. The
-2026-12-05 naming note in `FlavouredQuantumObservableUniverse` reads that W as the colour
-fundamental. Under that note the split reads colour = k = 4, flavour = k = 5; under the file
-names it would read the other way. Which object is called flavour is the owner's call.
+Naming (owner ruling 2026-12-25, card cmsg_01CLiYvjTLE97k3bqmy2GDQMCv6KZQqYCswk1xZU7NcuzC): the level-4
+`SU(3)₁` condensate is the **colour** fundamental, as in the 2026-12-05 note in
+`FlavouredQuantumObservableUniverse`; level 5 is flavour, conductor 7. `FlavourLevelFourConformal`
+and `FlavourLocalModuleSU3LevelOne` keep their file names for now; a rename is a separate proposal.
