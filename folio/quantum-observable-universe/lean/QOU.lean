@@ -12660,3 +12660,4 @@ import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
 
 import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
+import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
