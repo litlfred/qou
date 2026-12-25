@@ -3185,6 +3185,7 @@ import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
 import QOU.StandardModel.ColourStringTensionValuation
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourPlaquetteWeightBridge
 import QOU.StandardModel.ColourStrongCouplingSeries
