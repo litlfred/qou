@@ -96,7 +96,8 @@ noncomputable def qDeformedMobiusFrobeniusContext : MobiusFrobeniusKernelContext
 theorem qDeformedMobiusFrobeniusContext_q_dependent :
     qDeformedMobiusFrobeniusContext.K_FH 2 0 1 ≠
       qDeformedMobiusFrobeniusContext.K_FH 1 0 1 := by
-  show (2 : ℚ) * (1 / ((0 : ℚ) - 1) ^ 2) ≠ 1 * (1 / ((0 : ℚ) - 1) ^ 2)
+  show (2 : ℚ) * Ring.inverse (((0 : ℚ) - 1) ^ 2) ≠ 1 * Ring.inverse (((0 : ℚ) - 1) ^ 2)
+  rw [Ring.inverse_eq_inv']
   norm_num
 
 /-- `MobiusFrobeniusKernelContext ℚ ℚ` is inhabitable by a `q`-dependent model. -/

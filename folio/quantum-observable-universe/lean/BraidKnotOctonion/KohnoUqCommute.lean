@@ -57,7 +57,7 @@ theorem rev2_rev2 (x : Fin d × Fin d) : rev2 (rev2 x) = x := by
 theorem kohnoTR_eq {q qi : R} (h : q * qi = 1) :
     kohnoTR (d := d) q = q • (rCheckN (d := d) qi q).submatrix rev2 rev2 := by
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [kohnoTR, of_apply, smul_apply, submatrix_apply, rCheckN_apply, rev2,
+  simp only [kohnoTR, of_apply, smul_apply (r := _) (A := _), submatrix_apply, rCheckN_apply, rev2,
     Equiv.prodCongr_apply, Prod.map, Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj,
     Fin.rev_lt_rev, smul_eq_mul, ne_eq]
   by_cases hab : a1 = b1 ∧ a2 = b2
@@ -89,7 +89,6 @@ theorem commute_of_rev {q qi : R} (h : q * qi = 1) {Z : Matrix (Fin d × Fin d) 
   rw [kohnoTR_eq h]
   refine Commute.smul_left ?_ q
   have e := congrArg (fun M => M.submatrix rev2 rev2) hZ
-  simp only at e
   rw [← submatrix_mul_equiv _ _ _ rev2, ← submatrix_mul_equiv _ _ _ rev2,
     submatrix_rev2_rev2] at e
   exact e
@@ -107,7 +106,7 @@ theorem wDiag2_eq (w : Fin d → R) : wDiag2 w = diagonal w ⊗ₖ diagonal w :=
 theorem delta2_eq (X : Matrix (Fin d) (Fin d) R) (w : Fin d → R) :
     delta2 X w = X ⊗ₖ diagonal w + 1 ⊗ₖ X := by
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [delta2, of_apply, add_apply, kroneckerMap_apply, diagonal_apply, one_apply]
+  simp only [delta2, of_apply, add_apply (A := _), kroneckerMap_apply, diagonal_apply, one_apply]
   split_ifs <;> simp_all
 
 theorem single_submatrix_rev (r c : Fin d) :
@@ -144,7 +143,7 @@ theorem coproduct_factor (k ki : Fin d → R) (hk : ∀ x, k x * ki x = 1) (r c 
   rw [delta2_eq, diagonal_kronecker_diagonal]
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
   rw [diagonal_mul]
-  simp only [add_apply, smul_apply, kroneckerMap_apply, diagonal_apply, one_apply,
+  simp only [add_apply (A := _), smul_apply (r := _) (A := _), kroneckerMap_apply, diagonal_apply, one_apply,
     single_apply', smul_eq_mul]
   have h1 := hk a1; have h2 := hk a2; have h3 := hk r
   split_ifs <;> grind

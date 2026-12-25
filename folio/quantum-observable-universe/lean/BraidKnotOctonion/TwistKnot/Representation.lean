@@ -580,9 +580,9 @@ theorem aPolynomial_eq_zero_iff (hK : IsField K) (p : ℤ) (l : K) (m : Kˣ) (hm
       TwistRel p (f (merA p)) (f (merB p)) := by
     intro Γ _ f
     refine TwistRel.map f ?_
-    have h := PresentedGroup.one_of_mem (rels := ({FreeGroup.of 0 *
+    have h := PresentedGroup.one_of_mem (rels := ({(FreeGroup.of 0 *
       wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p)
-        * (wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p) * FreeGroup.of 1)⁻¹} :
+        * (wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p) * FreeGroup.of 1)⁻¹)} :
           Set (FreeGroup (Fin 2)))) rfl
     rw [map_mul, map_inv, mul_inv_eq_one] at h
     simpa [TwistRel, map_wordW, merA, merB, PresentedGroup.of] using h

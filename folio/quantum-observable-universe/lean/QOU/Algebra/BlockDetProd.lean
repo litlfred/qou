@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Block determinants on `M × M`, basis-free

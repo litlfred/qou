@@ -14,6 +14,20 @@ open Set QOU.MathlibExt.PL
 
 namespace MathlibExt.SphereChart
 
+@[local simp] private lemma stdTriangle_next_zero (h : ℝ) : (stdTriangle h).next 0 = 1 := rfl
+@[local simp] private lemma stdTriangle_next_one (h : ℝ) : (stdTriangle h).next 1 = 2 := rfl
+@[local simp] private lemma stdTriangle_next_two (h : ℝ) : (stdTriangle h).next 2 = 0 := rfl
+@[local simp] private lemma stdTriangle_mk_one (h : ℝ) (hh : 1 < (stdTriangle h).n + 1) :
+    (⟨1, hh⟩ : Fin ((stdTriangle h).n + 1)) = 1 := rfl
+@[local simp] private lemma stdTriangle_mk_two (h : ℝ) (hh : 2 < (stdTriangle h).n + 1) :
+    (⟨2, hh⟩ : Fin ((stdTriangle h).n + 1)) = 2 := rfl
+@[local simp] private lemma stdTriangle_mk_two' (h : ℝ) (hh : 1 + 1 < (stdTriangle h).n + 1) :
+    (⟨1 + 1, hh⟩ : Fin ((stdTriangle h).n + 1)) = 2 := rfl
+@[local simp] private lemma stdTriangle_mk_last (h : ℝ) (hh : (stdTriangle h).n < (stdTriangle h).n + 1) :
+    (⟨(stdTriangle h).n, hh⟩ : Fin ((stdTriangle h).n + 1)) = 2 := rfl
+private lemma stdTriangle_v (h : ℝ) :
+    (stdTriangle h).v = ![![0, 0, h], ![1, 0, h], ![0, 1, h]] := rfl
+
 /-- The solid triangle with the vertices `0`, `1` and `i`. -/
 def solidTriangle : Set ℂ := {z | 0 ≤ z.re ∧ 0 ≤ z.im ∧ z.re + z.im ≤ 1}
 
@@ -28,7 +42,7 @@ theorem mem_carrier_stdTriangle (x : Fin 3 → ℝ) :
   · rintro ⟨i, hi⟩
     obtain ⟨t, h0, h1, h⟩ := mem_segment_coord hi
     have a0 := h 0; have a1 := h 1; have a2 := h 2
-    fin_cases i <;> simp [stdTriangle, Polygon.next] at a0 a1 a2
+    fin_cases i <;> simp [stdTriangle_v, Fin.reduceFinMk, Fin.reduceFinMk] at a0 a1 a2
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inr (Or.inl (by linarith))⟩
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inr (Or.inr (by linarith))⟩
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inl (by linarith)⟩
@@ -37,14 +51,14 @@ theorem mem_carrier_stdTriangle (x : Fin 3 → ℝ) :
     · refine ⟨2, ?_⟩
       rw [Polygon.edge, segment_eq_image]
       refine ⟨1 - x 1, ⟨by linarith, by linarith⟩, ?_⟩
-      funext i; fin_cases i <;> simp [stdTriangle, Polygon.next, h, h2]
+      funext i; fin_cases i <;> simp [stdTriangle_v, Fin.reduceFinMk, h, h2]
     · refine ⟨0, ?_⟩
       rw [Polygon.edge, segment_eq_image]
       refine ⟨x 0, ⟨by linarith, by linarith⟩, ?_⟩
-      funext i; fin_cases i <;> simp [stdTriangle, Polygon.next, h, h2]
+      funext i; fin_cases i <;> simp [stdTriangle_v, Fin.reduceFinMk, h, h2]
     · refine ⟨1, ?_⟩
       rw [Polygon.edge, segment_eq_image]
       refine ⟨x 1, ⟨by linarith, by linarith⟩, ?_⟩
-      funext i; fin_cases i <;> simp [stdTriangle, Polygon.next, h2] <;> linarith
+      funext i; fin_cases i <;> simp [stdTriangle_v, Fin.reduceFinMk, h2] <;> linarith
 
 end MathlibExt.SphereChart
