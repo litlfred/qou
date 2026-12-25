@@ -216,6 +216,10 @@ export default chapter({
         "bring-length-spectrum-traces-proof",
         "bring-selberg-zeta-formal",
         "bring-selberg-zeta-formal-proof",
+        "s5-free-hypermap-least-genus-four",
+        "s5-free-hypermap-least-genus-four-proof",
+        "s5-genus-four-signature",
+        "s5-genus-four-signature-proof",
       ],
     }),
     section({
