@@ -12817,3 +12817,4 @@ import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
 import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
 import QOU.StandardModel.N12ElectroweakTorusLinkAndMwBridge
 import QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
+import QOU.Nuclear.N47LightClusterA5A8BbnBottleneckBridge
