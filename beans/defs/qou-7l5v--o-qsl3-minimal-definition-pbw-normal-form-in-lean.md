@@ -44,3 +44,6 @@ Thread "Prove cited information and knot results in Lean". Over any CommRing, an
 - 2026-12-23: the structure for every n is PR litlfred/qou#18155 (issue #18154), approved by the owner on a card. S^2 on the generators is proved too (round5/oqsln/CompactQuantumMetrics/OqSLAntipodeSq.lean), left for lane 1, which builds the Haar weights on it.
 
 - 2026-12-23 09:26Z: PR 18155 merged. Open here: the Haar weights for every n (lane 1), the invariant functional, the PBW basis.
+
+## 2026-12-25 note from qou-oqm2
+Thread "Prove the quantum plane is Noetherian" is generalising `MathlibExt/SkewMonomialNoetherian.lean` to leading-term shifts: generators act on a PBW basis as unit·b_{m+e_i} plus terms strictly lower in a monomial order ⇒ left and right Noetherian (bean qou-oqm2, branch claude/filtered-skew-hilbert-2026-12-25). Once the O_q(SL3) PBW basis here lands, O_q(SL3) Noetherian should follow from it directly.
