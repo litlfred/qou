@@ -47,6 +47,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -1031,7 +1032,8 @@ def main() -> int:
 
     def bcs_window_energy(lv: list[mp.mpf], n_pairs: int, g_val: mp.mpf) -> mp.mpf:
         """Constant-G BCS energy sum 2 e v^2 - Delta^2/G of n_pairs pairs on doubly
-        degenerate levels lv (sorted). Collapsed gap falls back to the sharp filling."""
+        degenerate levels lv (sorted), evaluated in 45-dps python-flint Arb ball arithmetic.
+        Collapsed gap falls back to the sharp filling."""
         k_n = len(lv)
         if n_pairs <= 0:
             return zero
@@ -1040,55 +1042,89 @@ def main() -> int:
         e_sharp = two * mp.fsum(lv[:n_pairs])
         if g_val <= zero:
             return e_sharp
-        d_cur = g_val * mp.sqrt(mp.mpf(n_pairs))
-        lam = half * (lv[n_pairs - 1] + lv[n_pairs])
-        e_best = e_sharp
-        target = two * n_pairs
-        tol = mp.mpf(10) ** (-14)
-        first = True
-        d_prev2 = None
-        for _it in range(60):
-            if first:
-                lo_m = lv[0] - mp.mpf(50) * (d_cur + g_val)
-                hi_m = lv[-1] + mp.mpf(50) * (d_cur + g_val)
-                for _b in range(30):
-                    lam = half * (lo_m + hi_m)
-                    nn = mp.fsum(one - (e_k - lam) / mp.sqrt((e_k - lam) ** 2 + d_cur ** 2) for e_k in lv)
-                    if nn < target:
-                        lo_m = lam
+        prev_dps = flint.ctx.dps
+        flint.ctx.dps = 45
+        try:
+            z0 = flint.arb(0)
+            a1 = flint.arb(1)
+            a2 = flint.arb(2)
+            ah = a1 / a2
+            a50 = flint.arb(50)
+            lv_a = [flint.arb(mp.nstr(x, 35)) for x in lv]
+            g_a = flint.arb(mp.nstr(g_val, 35))
+            e_sharp_a = a2 * sum(lv_a[:n_pairs], z0)
+            d_cur = g_a * flint.arb(n_pairs).sqrt()
+            lam = ah * (lv_a[n_pairs - 1] + lv_a[n_pairs])
+            target = flint.arb(2 * n_pairs)
+            tol = flint.arb(10) ** (-14)
+            tol_nw = flint.arb(10) ** (-20)
+            tol_col = flint.arb(10) ** (-12)
+            tol_den = flint.arb(10) ** (-30)
+            first = True
+            d_prev2 = None
+            for _it in range(60):
+                d_cur = flint.arb(d_cur.mid())
+                lam = flint.arb(lam.mid())
+                d2 = d_cur * d_cur
+                if first:
+                    lo_m = lv_a[0] - a50 * (d_cur + g_a)
+                    hi_m = lv_a[-1] + a50 * (d_cur + g_a)
+                    for _b in range(30):
+                        lam = ah * (lo_m + hi_m)
+                        nn = z0
+                        for e_k in lv_a:
+                            de = e_k - lam
+                            nn += a1 - de / (de * de + d2).sqrt()
+                        if nn < target:
+                            lo_m = lam
+                        else:
+                            hi_m = lam
+                    lam = flint.arb(lam.mid())
+                    first = False
+                inv_sum = z0
+                for _nw in range(4):
+                    nn = z0
+                    dn = z0
+                    inv_sum = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        inv_ek = a1 / (de * de + d2).sqrt()
+                        nn += a1 - de * inv_ek
+                        dn += d2 * (inv_ek * inv_ek * inv_ek)
+                        inv_sum += inv_ek
+                    if dn > z0:
+                        step = (target - nn) / dn
+                        lam = flint.arb((lam + step).mid())
+                        if abs(step) < tol_nw * (a1 + abs(lam)):
+                            break
                     else:
-                        hi_m = lam
-                first = False
-            for _nw in range(4):
-                d2 = d_cur ** 2
-                nn = zero
-                dn = zero
-                for e_k in lv:
-                    ek = mp.sqrt((e_k - lam) ** 2 + d2)
-                    nn += one - (e_k - lam) / ek
-                    dn += d2 / ek ** 3
-                if dn > zero:
-                    lam += (target - nn) / dn
-            uv = mp.fsum(d_cur / (two * mp.sqrt((e_k - lam) ** 2 + d_cur ** 2)) for e_k in lv)
-            d_new = g_val * uv
-            if abs(d_new - d_cur) < tol * (one + d_cur):
+                        break
+                d_new = g_a * (ah * d_cur * inv_sum)
+                if abs(d_new - d_cur) < tol * (a1 + d_cur):
+                    d_cur = d_new
+                    break
+                # Steffensen-style step on the gap map F(D) = G sum uv: undamped update, with an
+                # Aitken extrapolation every third step (convergence aid only; the fixed point is unchanged).
+                if _it % 3 == 2 and d_prev2 is not None:
+                    den_a = d_new - a2 * d_cur + d_prev2
+                    d_next = d_new - ((d_new - d_cur) ** 2) / den_a if abs(den_a) > tol_den else d_new
+                    d_prev2 = None
+                    d_cur = d_next if d_next > z0 else d_new
+                    continue
+                d_prev2 = d_cur
                 d_cur = d_new
-                break
-            # Steffensen-style step on the gap map F(D) = G sum uv: undamped update, with an
-            # Aitken extrapolation every third step (convergence aid only; the fixed point is unchanged).
-            if _it % 3 == 2 and d_prev2 is not None:
-                den_a = d_new - two * d_cur + d_prev2
-                d_next = d_new - ((d_new - d_cur) ** 2) / den_a if den_a != zero else d_new
-                d_prev2 = None
-                d_cur = d_next if d_next > zero else d_new
-                continue
-            d_prev2 = d_cur
-            d_cur = d_new
-            if d_cur < mp.mpf(10) ** (-12):
-                return e_sharp
-        v2s = [half * (one - (e_k - lam) / mp.sqrt((e_k - lam) ** 2 + d_cur ** 2)) for e_k in lv]
-        e_bcs = two * mp.fsum(e_k * v2 for e_k, v2 in zip(lv, v2s)) - (d_cur ** 2) / g_val
-        return min(e_bcs, e_best)
+                if d_cur < tol_col:
+                    return e_sharp
+            d2 = d_cur * d_cur
+            s_ev = z0
+            for e_k in lv_a:
+                de = e_k - lam
+                s_ev += e_k * ah * (a1 - de / (de * de + d2).sqrt())
+            e_bcs = a2 * s_ev - (d_cur * d_cur) / g_a
+            res_a = e_bcs if (e_bcs.is_finite() and e_bcs < e_sharp_a) else e_sharp_a
+            return mp.mpf(res_a.mid().str(35, radius=False))
+        finally:
+            flint.ctx.dps = prev_dps
 
     def blocked_staggering(m_odd: int, a_val: int, b2_val: mp.mpf, mode: str) -> mp.mpf:
         """Three-point odd-even staggering Delta^(3)(M) at odd M = E_odd(M) - (E(M-1)+E(M+1))/2
