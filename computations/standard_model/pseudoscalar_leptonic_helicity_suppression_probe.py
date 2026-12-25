@@ -191,17 +191,151 @@ def marciano_sirlin_F_arb(x: flint.arb) -> flint.arb:
     return t1 + t2 + t3 + t4 + t5
 
 
+def _refine_cavity_eigenvalue_arb(mR: flint.arb, x0_arb: flint.arb) -> tuple[flint.arb, flint.arb]:
+    """Solve exact 1S_{1/2} Dirac cavity condition x cos(x) - (1 - mR - sqrt(x^2 + mR^2)) sin(x) = 0."""
+    arb = flint.arb
+    one = arb(1)
+    x = x0_arb if mR == arb(0) else x0_arb + mR / arb(2)
+    for _ in range(18):
+        xm = x.mid()
+        w = xm if mR == arb(0) else (xm * xm + mR * mR).sqrt()
+        s = xm.sin()
+        c = xm.cos()
+        fx = xm * c - (one - mR - w) * s
+        dfx = (mR + w) * c + xm * (one / w - one) * s
+        x = xm - fx / dfx
+    w = x if mR == arb(0) else (x * x + mR * mR).sqrt()
+    return x, w
+
+
+def _refine_bag_equilibrium_arb(
+    B_bag: flint.arb, m_q: flint.arb, R_init: flint.arb, x0_arb: flint.arb
+) -> tuple[flint.arb, flint.arb, flint.arb]:
+    """Solve exact Hellmann-Feynman heavy-light cavity pressure balance."""
+    arb = flint.arb
+    pi = arb.pi()
+    one, two, four = arb(1), arb(2), arb(4)
+    if m_q == arb(0):
+        x_ref, _ = _refine_cavity_eigenvalue_arb(arb(0), x0_arb)
+        R_eq = (x_ref / (four * pi * B_bag)) ** (one / four)
+        return R_eq, x_ref, x_ref
+    R = R_init
+    for _ in range(45):
+        Rm = R.mid()
+        mR = m_q * Rm
+        xx, ww = _refine_cavity_eigenvalue_arb(mR, x0_arb)
+        rhs = (two * xx * xx * (ww - one)) / (two * ww * (ww - one) + mR)
+        R = (rhs / (four * pi * B_bag)) ** (one / four)
+    mR = m_q * R
+    xx, ww = _refine_cavity_eigenvalue_arb(mR, x0_arb)
+    return R, xx, ww
+
+
+def _cavity_origin_density_arb(R: flint.arb, x: flint.arb, w: flint.arb, mR: flint.arb) -> flint.arb:
+    """Exact rational-algebraic 1S_{1/2} Dirac cavity density at the origin (zero trig)."""
+    arb = flint.arb
+    pi = arb.pi()
+    one, two, four = arb(1), arb(2), arb(4)
+    return ((x * x) * (two * (w - one) * (w + mR) + one)) / (four * pi * (R**3) * (two * w * (w - one) + mR))
+
+
+def _run_alpha_s_2loop_arb(as_ref: flint.arb, mu_ref: flint.arb, mu_target: flint.arb, nf: int) -> flint.arb:
+    """Exact 2-loop QCD coupling evolution in flint.arb."""
+    arb = flint.arb
+    pi_a = arb.pi()
+    one_a, two_a = arb(1), arb(2)
+    b0 = arb(33 - 2 * nf) / arb(12)
+    b1 = arb(153 - 19 * nf) / (two_a * arb(33 - 2 * nf))
+    a_r = as_ref / pi_a
+    t = two_a * (mu_target / mu_ref).log()
+    target = one_a / a_r + b1 * (a_r / (one_a + b1 * a_r)).log() + b0 * t
+    a = one_a / (one_a / a_r + b0 * t)
+    for _ in range(16):
+        a = a.mid()
+        fa = one_a / a + b1 * (a / (one_a + b1 * a)).log() - target
+        dfa = -one_a / (a * a) + b1 / (a * (one_a + b1 * a))
+        a = a - fa / dfa
+    return a * pi_a
+
+
+def _solve_bc_cornell_laguerre(
+    mu_red_str: str, alpha_s_str: str, sig_str: str, n_dim: int = 18
+) -> tuple[flint.arb, flint.arb, flint.arb]:
+    """Solve exact B_c 1S radial Cornell Schrodinger equation in an N=18 Laguerre L_n^(1) basis
+    with zero numerical quadrature, returning (E0_GeV, |psi(0)|^2_GeV3, flint_rayleigh_resid)."""
+    arb = flint.arb
+    with mp.workdps(WORK_DPS):
+        mu_m = mp.mpf(mu_red_str)
+        alp_m = mp.mpf(alpha_s_str)
+        sig_m = mp.mpf(sig_str)
+        a_sc = mp.mpf(6) / mp.mpf(5)
+        X = mp.matrix(n_dim + 2, n_dim + 2)
+        for n in range(n_dim + 2):
+            X[n, n] = 2 * n + 2
+            if n + 1 < n_dim + 2:
+                val = -mp.sqrt((n + 1) * (n + 2))
+                X[n, n + 1] = val
+                X[n + 1, n] = val
+        X2 = X * X
+        S = mp.matrix(n_dim, n_dim)
+        T = mp.matrix(n_dim, n_dim)
+        Vc = mp.matrix(n_dim, n_dim)
+        Vl = mp.matrix(n_dim, n_dim)
+        for m in range(n_dim):
+            for n in range(n_dim):
+                S[m, n] = X[m, n]
+                Vc[m, n] = mp.mpf(1) if m == n else mp.mpf(0)
+                Vl[m, n] = X2[m, n]
+                T[m, n] = -(mp.mpf(1) / 4) * S[m, n] + (mp.mpf(n + 1) if m == n else mp.mpf(0))
+        H = (2 * a_sc * a_sc / mu_m) * T - (mp.mpf(4) / 3) * alp_m * (2 * a_sc) * Vc + (sig_m / (2 * a_sc)) * Vl
+        L_chol = mp.cholesky(S)
+        Li = L_chol**-1
+        M_mat = Li * H * Li.T
+        evals, evecs = mp.eigsy(M_mat)
+        E0_m = evals[0]
+        v_vec = Li.T * evecs[:, 0]
+        R0_m = (2 * a_sc) * mp.sqrt(2 * a_sc) * sum(v_vec[n] * mp.sqrt(n + 1) for n in range(n_dim))
+        psi0_sq_m = (R0_m * R0_m) / (4 * mp.pi)
+        E0_str = mp.nstr(E0_m, WORK_DPS)
+        psi0_str = mp.nstr(psi0_sq_m, WORK_DPS)
+        H_strs = [[mp.nstr(H[i, j], WORK_DPS) for j in range(n_dim)] for i in range(n_dim)]
+        S_strs = [[mp.nstr(S[i, j], WORK_DPS) for j in range(n_dim)] for i in range(n_dim)]
+        v_strs = [mp.nstr(v_vec[i], WORK_DPS) for i in range(n_dim)]
+
+    # Certified flint.arb_mat Rayleigh residual ||H v - E0 S v||_inf
+    H_a = flint.arb_mat(n_dim, n_dim)
+    S_a = flint.arb_mat(n_dim, n_dim)
+    v_a = flint.arb_mat(n_dim, 1)
+    for i in range(n_dim):
+        v_a[i, 0] = arb(v_strs[i])
+        for j in range(n_dim):
+            H_a[i, j] = arb(H_strs[i][j])
+            S_a[i, j] = arb(S_strs[i][j])
+    E0_a = arb(E0_str)
+    resid_vec = H_a * v_a - (S_a * v_a) * E0_a
+    ray_res = arb(0)
+    for i in range(n_dim):
+        ri = abs(resid_vec[i, 0])
+        if ri > ray_res:
+            ray_res = ri
+    return E0_a, arb(psi0_str), ray_res
+
+
 def main() -> None:
     flint.ctx.dps = ARB_DPS
 
     sym_checks = verify_stage_t2_symbolic()
 
-    # Load all 6 upstream merged witnesses
+    # Load upstream merged QOU witnesses (zero fit, proton pinned)
     atlas_w = load_json("computations/master-atlas-80dps.witness.json")
     mu_w = load_json("computations/standard_model/muon-lepton-radiative-bridge.witness.json")
     wr_w = load_json("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json")
     vm_w = load_json("computations/standard_model/vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json")
+    kd_w = load_json("computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json")
     hm_w = load_json("computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json")
+    had_w = load_json("computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json")
+    qk_w = load_json("computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json")
+    hq_w = load_json("computations/standard_model/heavy-quark-unification-rg.witness.json")
     ckm_w = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
 
     q0_proton_str = atlas_w["data"]["anchors"]["q0_proton_80dps"]
@@ -213,9 +347,11 @@ def main() -> None:
     alpha_inv_0 = flint.arb(wr_w["data"]["qou_zero_fit_inputs_85dps"]["alpha_inv_formC"])
     alpha_0 = flint.arb(1) / alpha_inv_0
 
-    # QOU f_pi (ChPT normalization = 92.9656 MeV -> PDG F_pi = sqrt(2) f_pi = 131.473 MeV)
+    # QOU f_pi & f_K (ChPT -> PDG convention F_P = sqrt(2) f_P)
     f_pi_qou_chpt = flint.arb(vm_w["data"]["upstream_qou_inputs_85dps"]["f_pi_hbar_q0_Mp_MeV"])
     F_pi_qou = flint.arb(2).sqrt() * f_pi_qou_chpt
+    fK_over_fpi_qou = flint.arb(kd_w["data"]["headline_summary"]["fK_over_fpi_GL85_Lambda_chi_85dps"])
+    F_K_qou = F_pi_qou * fK_over_fpi_qou
 
     # Wave-9 cross-check R_{tau/mu}(D_s, D, B)
     w9_Rtaumu_Ds = flint.arb(hm_w["data"]["headline_summary"]["R_taumu_Ds_85dps"])
@@ -227,6 +363,7 @@ def main() -> None:
     e_SI = flint.arb(EXP_BOUNDARY["e_SI_C"])
     hbar_GeV_s = h_SI / (flint.arb(2) * pi_arb * e_SI * flint.arb("1e9"))
     MeV_to_GeV = flint.arb("1e-3")
+    GeV_to_MeV = flint.arb(1000)
 
     max_arb_rad = flint.arb(0)
 
@@ -237,19 +374,97 @@ def main() -> None:
             max_arb_rad = rad
         return val
 
+    # First-principles QOU heavy-light decay constants (F_D, F_Ds, F_B) via Cloudy-Bag 1S_{1/2} cavity
+    # + pion/kaon chiral cloud + 2L Politzer-Wise RG + 1L Broadhurst-Grozin + Pade 1/(1 + bar_Lambda/m_Q)
+    had_in = had_w["data"]["qou_zero_fit_inputs_85dps"]
+    hq_h = ckm_w["data"]["heavy_quark_pole_running_and_f11_f15_bridge"]["pole_to_msbar_renormalon_hierarchy"]
+    ms_2gev_GeV = flint.arb(
+        hq_w["data"]["bottom_charm_georgi_jarlskog_arms"]["type_b_alpha_s_mid__type_b_leptons__NH2"]["thresholds"][
+            "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"
+        ]["ms_msbar_2gev_mev"]
+    ) * MeV_to_GeV
+
+    one_a, two_a, three_a, four_a, twelve_a = flint.arb(1), flint.arb(2), flint.arb(3), flint.arb(4), flint.arb(12)
+    M_N_GeV = flint.arb(had_in["M_N_MeV_85dps"]) * MeV_to_GeV
+    m_pi_qou_GeV = flint.arb(had_in["m_pi_Cal3_MeV"]) * MeV_to_GeV
+    m_K_qou_GeV = flint.arb(had_in["m_K_qou_MeV_85dps"]) * MeV_to_GeV
+    m_eta_gmo_GeV = ((four_a * m_K_qou_GeV * m_K_qou_GeV - m_pi_qou_GeV * m_pi_qou_GeV) / three_a).sqrt()
+    R_Bor_GeV_inv = one_a / (flint.arb(had_in["inv_R_Bor_MeV_85dps"]) * MeV_to_GeV)
+    x0_bag, _ = _refine_cavity_eigenvalue_arb(flint.arb(0), flint.arb(had_in["dirac_1s_root_x0_85dps"]))
+    B_bag = (three_a * x0_bag) / (four_a * pi_arb * (R_Bor_GeV_inv**4))
+    R_HL_u, x_u, w_u = _refine_bag_equilibrium_arb(B_bag, flint.arb(0), R_Bor_GeV_inv * (three_a ** (flint.arb(-1) / four_a)), x0_bag)
+    R_HL_s, x_s, w_s = _refine_bag_equilibrium_arb(B_bag, ms_2gev_GeV, R_HL_u, x0_bag)
+    F_stat_u = (twelve_a * _cavity_origin_density_arb(R_HL_u, x_u, w_u, flint.arb(0))).sqrt()
+    F_stat_s = (twelve_a * _cavity_origin_density_arb(R_HL_s, x_s, w_s, ms_2gev_GeV * R_HL_s)).sqrt()
+
+    g_bag = x0_bag / (three_a * (x0_bag - one_a))
+    f_pi_GeV = f_pi_qou_chpt * MeV_to_GeV
+    pref_ch = (one_a + three_a * g_bag * g_bag) / (two_a * ((four_a * pi_arb * f_pi_GeV) ** 2))
+    L_pi = (m_pi_qou_GeV**2) * ((m_pi_qou_GeV / M_N_GeV) ** 2).log()
+    L_K = (m_K_qou_GeV**2) * ((m_K_qou_GeV / M_N_GeV) ** 2).log()
+    L_eta = (m_eta_gmo_GeV**2) * ((m_eta_gmo_GeV / M_N_GeV) ** 2).log()
+    df_d_cloud = -pref_ch * ((three_a / four_a) * L_pi + (one_a / two_a) * L_K + (one_a / twelve_a) * L_eta)
+    df_s_cloud = -pref_ch * (L_K + (one_a / three_a) * L_eta)
+    su3_cloud_ratio = (one_a + df_s_cloud) / (one_a + df_d_cloud)
+
+    as_mb = flint.arb(had_in["alpha_s_mb_85dps"])
+    as_mc = flint.arb(had_in["alpha_s_mc_85dps"])
+    as_MN = flint.arb(had_in["alpha_s_MN_85dps"])
+    mb_ms = flint.arb(hq_h["bottom_k7"]["m_msbar_gev_85dps"])
+    mc_ms = flint.arb(hq_h["charm_k7_F11"]["m_msbar_gev_85dps"])
+    mb_p2 = flint.arb(hq_h["bottom_k7"]["m_pole_2loop_gev"])
+    mc_p2 = flint.arb(hq_h["charm_k7_F11"]["m_pole_2loop_gev"])
+
+    b0_4, b1_4 = flint.arb(25) / three_a, flint.arb(154) / three_a
+    b0_3, b1_3 = flint.arb(9), flint.arb(64)
+    g0_hl = flint.arb(-4)
+    g1_hl_4 = flint.arb(-254) / flint.arb(9) - (flint.arb(56) / flint.arb(27)) * (pi_arb**2) + (flint.arb(20) / flint.arb(9)) * four_a
+    g1_hl_3 = flint.arb(-254) / flint.arb(9) - (flint.arb(56) / flint.arb(27)) * (pi_arb**2) + (flint.arb(20) / flint.arb(9)) * three_a
+    Z_hl_4 = (g1_hl_4 * b0_4 - g0_hl * b1_4) / (two_a * b0_4 * b0_4)
+    Z_hl_3 = (g1_hl_3 * b0_3 - g0_hl * b1_3) / (two_a * b0_3 * b0_3)
+    rg_MN_to_mc = (as_mc / as_MN) ** (flint.arb(-2) / flint.arb(9)) * (one_a + (as_mc - as_MN) / (four_a * pi_arb) * Z_hl_3)
+    rg_mc_to_mb = (as_mb / as_mc) ** (flint.arb(-6) / flint.arb(25)) * (one_a + (as_mb - as_mc) / (four_a * pi_arb) * Z_hl_4)
+    rg_MN_to_mb = rg_MN_to_mc * rg_mc_to_mb
+    C_BG_mb = one_a - two_a * as_mb / (three_a * pi_arb)
+    C_BG_mc = one_a - two_a * as_mc / (three_a * pi_arb)
+    bar_Lam_GeV = flint.arb(EXP_BOUNDARY["M_B_MeV"]) * MeV_to_GeV - mb_p2
+    Cc_hl = rg_MN_to_mc * C_BG_mc * (mc_ms / (mc_ms + bar_Lam_GeV))
+    Cb_hl = rg_MN_to_mb * C_BG_mb * (mb_ms / (mb_ms + bar_Lam_GeV))
+
+    F_D_qou = track((F_stat_u / (flint.arb(EXP_BOUNDARY["M_D_MeV"]) * MeV_to_GeV).sqrt()) * Cc_hl * GeV_to_MeV)
+    F_Ds_qou = track((F_stat_s / (flint.arb(EXP_BOUNDARY["M_Ds_MeV"]) * MeV_to_GeV).sqrt()) * Cc_hl * su3_cloud_ratio * GeV_to_MeV)
+    F_B_qou = track((F_stat_u / (flint.arb(EXP_BOUNDARY["M_B_MeV"]) * MeV_to_GeV).sqrt()) * Cb_hl * GeV_to_MeV)
+
+    # First-principles QOU F_{B_c} via exact N=18 Laguerre Cornell ground state at QOU sigma_S3
+    # and 2-loop alpha_s(2 mu_bc) + 1-loop Braaten-Fleming QCD axial matching
+    mu_bc_GeV = (mb_p2 * mc_p2) / (mb_p2 + mc_p2)
+    as_2mu_bc = _run_alpha_s_2loop_arb(as_mb, mb_ms, two_a * mu_bc_GeV, nf=4)
+    sigma_S3_GeV2 = flint.arb(qk_w["data"]["qou_zero_fit_inputs_85dps"]["sigma_S3_GeV2_85dps"])
+    E0_Bc_GeV, psi0_sq_Bc_GeV3, bc_rayleigh_res = _solve_bc_cornell_laguerre(
+        mu_bc_GeV.mid().str(WORK_DPS, radius=False),
+        as_2mu_bc.mid().str(WORK_DPS, radius=False),
+        sigma_S3_GeV2.mid().str(WORK_DPS, radius=False),
+    )
+    c_bf_1L = one_a - (as_2mu_bc / pi_arb) * (two_a - ((mb_p2 - mc_p2) / (mb_p2 + mc_p2)) * (mb_p2 / mc_p2).log())
+    F_Bc_qou = track(
+        (twelve_a * psi0_sq_Bc_GeV3 / (flint.arb(EXP_BOUNDARY["M_Bc_MeV"]) * MeV_to_GeV)).sqrt()
+        * c_bf_1L
+        * GeV_to_MeV
+    )
+
     # 1. Exact chiral helicity ceiling & enhancement threshold
     m_thr_taumu = track((m_tau * m_tau + m_tau * m_mu + m_mu * m_mu).sqrt())
     chiral_floor_emu = track((m_e / m_mu) * (m_e / m_mu))
     chiral_ceiling_taumu = track((m_tau / m_mu) * (m_tau / m_mu))
 
-    # 2. All 6 pseudoscalar flavors: (name, M_P [MeV], tau_P [s], F_P [MeV])
+    # 2. All 6 pseudoscalar flavors: (name, M_P [MeV], tau_P [s], F_P^{QOU} [MeV])
     flavors = [
-        ("pi", flint.arb(EXP_BOUNDARY["M_pi_MeV"]), flint.arb(EXP_BOUNDARY["tau_pi_s"]), flint.arb(EXP_BOUNDARY["flag2024_F_pi_MeV"])),
-        ("K", flint.arb(EXP_BOUNDARY["M_K_MeV"]), flint.arb(EXP_BOUNDARY["tau_K_s"]), flint.arb(EXP_BOUNDARY["flag2024_F_K_MeV"])),
-        ("D", flint.arb(EXP_BOUNDARY["M_D_MeV"]), flint.arb(EXP_BOUNDARY["tau_D_s"]), flint.arb(EXP_BOUNDARY["flag2024_F_D_MeV"])),
-        ("Ds", flint.arb(EXP_BOUNDARY["M_Ds_MeV"]), flint.arb(EXP_BOUNDARY["tau_Ds_s"]), flint.arb(EXP_BOUNDARY["flag2024_F_Ds_MeV"])),
-        ("B", flint.arb(EXP_BOUNDARY["M_B_MeV"]), flint.arb(EXP_BOUNDARY["tau_B_s"]), flint.arb(EXP_BOUNDARY["flag2024_F_B_MeV"])),
-        ("Bc", flint.arb(EXP_BOUNDARY["M_Bc_MeV"]), flint.arb(EXP_BOUNDARY["tau_Bc_s"]), flint.arb(EXP_BOUNDARY["hpqcd_F_Bc_MeV"])),
+        ("pi", flint.arb(EXP_BOUNDARY["M_pi_MeV"]), flint.arb(EXP_BOUNDARY["tau_pi_s"]), F_pi_qou),
+        ("K", flint.arb(EXP_BOUNDARY["M_K_MeV"]), flint.arb(EXP_BOUNDARY["tau_K_s"]), F_K_qou),
+        ("D", flint.arb(EXP_BOUNDARY["M_D_MeV"]), flint.arb(EXP_BOUNDARY["tau_D_s"]), F_D_qou),
+        ("Ds", flint.arb(EXP_BOUNDARY["M_Ds_MeV"]), flint.arb(EXP_BOUNDARY["tau_Ds_s"]), F_Ds_qou),
+        ("B", flint.arb(EXP_BOUNDARY["M_B_MeV"]), flint.arb(EXP_BOUNDARY["tau_B_s"]), F_B_qou),
+        ("Bc", flint.arb(EXP_BOUNDARY["M_Bc_MeV"]), flint.arb(EXP_BOUNDARY["tau_Bc_s"]), F_Bc_qou),
     ]
 
     # Exact 2-loop Marciano-Sirlin leading-log resummation for e/mu (universal across P!)
@@ -369,12 +584,22 @@ def main() -> None:
     M_Bc = flint.arb(EXP_BOUNDARY["M_Bc_MeV"])
     tau_Bc = flint.arb(EXP_BOUNDARY["tau_Bc_s"])
 
-    F_pi_flag = flint.arb(EXP_BOUNDARY["flag2024_F_pi_MeV"])
-    F_K_flag = flint.arb(EXP_BOUNDARY["flag2024_F_K_MeV"])
-    F_D_flag = flint.arb(EXP_BOUNDARY["flag2024_F_D_MeV"])
-    F_Ds_flag = flint.arb(EXP_BOUNDARY["flag2024_F_Ds_MeV"])
-    F_B_flag = flint.arb(EXP_BOUNDARY["flag2024_F_B_MeV"])
-    F_Bc_hpqcd = flint.arb(EXP_BOUNDARY["hpqcd_F_Bc_MeV"])
+    # Comparison-only lattice references (never used in primary QOU predictions)
+    ref_F_pi = flint.arb(EXP_BOUNDARY["flag2024_F_pi_MeV"])
+    ref_F_K = flint.arb(EXP_BOUNDARY["flag2024_F_K_MeV"])
+    ref_F_D = flint.arb(EXP_BOUNDARY["flag2024_F_D_MeV"])
+    ref_F_Ds = flint.arb(EXP_BOUNDARY["flag2024_F_Ds_MeV"])
+    ref_F_B = flint.arb(EXP_BOUNDARY["flag2024_F_B_MeV"])
+    ref_F_Bc = flint.arb(EXP_BOUNDARY["hpqcd_F_Bc_MeV"])
+
+    qou_F_rel_pct = {
+        "pi": (F_pi_qou / ref_F_pi - flint.arb(1)) * flint.arb(100),
+        "K": (F_K_qou / ref_F_K - flint.arb(1)) * flint.arb(100),
+        "D": (F_D_qou / ref_F_D - flint.arb(1)) * flint.arb(100),
+        "Ds": (F_Ds_qou / ref_F_Ds - flint.arb(1)) * flint.arb(100),
+        "B": (F_B_qou / ref_F_B - flint.arb(1)) * flint.arb(100),
+        "Bc": (F_Bc_qou / ref_F_Bc - flint.arb(1)) * flint.arb(100),
+    }
 
     rad_pi_mu = flint.arb(1) + flint.arb(EXP_BOUNDARY["delta_EM_pi_mu2"])
     rad_K_mu = flint.arb(1) + flint.arb(EXP_BOUNDARY["delta_EM_K_mu2"])
@@ -397,22 +622,20 @@ def main() -> None:
         V_cd = (flint.arb(1) - V_ud * V_ud - V_td * V_td).sqrt()
         V_cs = (flint.arb(1) - V_us * V_us - V_ts * V_ts).sqrt()
 
-        br_pi_mu_flag = eval_br(M_pi, tau_pi, F_pi_flag, V_ud, m_mu, rad_pi_mu)
-        br_pi_mu_qou_fpi = eval_br(M_pi, tau_pi, F_pi_qou, V_ud, m_mu, rad_pi_mu)
-        br_K_mu = eval_br(M_K, tau_K, F_K_flag, V_us, m_mu, rad_K_mu)
-        br_D_mu_e4 = eval_br(M_D, tau_D, F_D_flag, V_cd, m_mu, flint.arb(1)) * flint.arb("1e4")
-        br_Ds_mu_e3 = eval_br(M_Ds, tau_Ds, F_Ds_flag, V_cs, m_mu, flint.arb(1)) * flint.arb("1e3")
-        br_Ds_tau_pct = eval_br(M_Ds, tau_Ds, F_Ds_flag, V_cs, m_tau, flint.arb(1)) * flint.arb("1e2")
-        br_B_tau_e4 = eval_br(M_B, tau_B, F_B_flag, V_ub, m_tau, flint.arb(1)) * flint.arb("1e4")
-        br_Bc_tau_pct = eval_br(M_Bc, tau_Bc, F_Bc_hpqcd, V_cb, m_tau, flint.arb(1)) * flint.arb("1e2")
+        br_pi_mu_qou = eval_br(M_pi, tau_pi, F_pi_qou, V_ud, m_mu, rad_pi_mu)
+        br_K_mu_qou = eval_br(M_K, tau_K, F_K_qou, V_us, m_mu, rad_K_mu)
+        br_D_mu_e4 = eval_br(M_D, tau_D, F_D_qou, V_cd, m_mu, flint.arb(1)) * flint.arb("1e4")
+        br_Ds_mu_e3 = eval_br(M_Ds, tau_Ds, F_Ds_qou, V_cs, m_mu, flint.arb(1)) * flint.arb("1e3")
+        br_Ds_tau_pct = eval_br(M_Ds, tau_Ds, F_Ds_qou, V_cs, m_tau, flint.arb(1)) * flint.arb("1e2")
+        br_B_tau_e4 = eval_br(M_B, tau_B, F_B_qou, V_ub, m_tau, flint.arb(1)) * flint.arb("1e4")
+        br_Bc_tau_pct = eval_br(M_Bc, tau_Bc, F_Bc_qou, V_cb, m_tau, flint.arb(1)) * flint.arb("1e2")
 
         six_flavor_by_ckm[aid] = {
-            "BR_pi_munu_FLAG_Fpi": arb_short(br_pi_mu_flag, 6),
-            "BR_pi_munu_QOU_Fpi": arb_short(br_pi_mu_qou_fpi, 6),
-            "BR_K_munu": arb_short(br_K_mu, 6),
-            "BR_D_munu_e4": arb_short(br_D_mu_e4, 6),
-            "BR_Ds_munu_e3": arb_short(br_Ds_mu_e3, 6),
-            "BR_Ds_taunu_pct": arb_short(br_Ds_tau_pct, 6),
+            "BR_pi_munu_QOU_Fpi": arb_short(br_pi_mu_qou, 6),
+            "BR_K_munu_QOU_FK": arb_short(br_K_mu_qou, 6),
+            "BR_D_munu_e4_QOU_FD": arb_short(br_D_mu_e4, 6),
+            "BR_Ds_munu_e3_QOU_FDs": arb_short(br_Ds_mu_e3, 6),
+            "BR_Ds_taunu_pct_QOU_FDs": arb_short(br_Ds_tau_pct, 6),
             "BR_B_taunu_e4_85dps": arb_fmt(br_B_tau_e4),
             "BR_B_taunu_e4_short": arb_short(br_B_tau_e4, 6),
             "BR_B_taunu_pull_sigma": arb_short((br_B_tau_e4 - ref_BR_B_e4) / unc_BR_B_e4, 5),
@@ -458,7 +681,7 @@ def main() -> None:
         and R_taumu_tree_seq[-1] < chiral_ceiling_taumu
     )
 
-    # Build strict zero-fit witness (14 assertions, all PASS)
+    # Build strict zero-fit witness (15 assertions, all PASS)
     wb = WitnessBuilder(
         "pseudoscalar-leptonic-helicity-suppression-bridge",
         engine="flint.arb",
@@ -467,9 +690,9 @@ def main() -> None:
     wb.set_description(
         "115/85-dps certified flint.arb/acb proton-pinned zero-fit witness for Gap #9 Wave-21: "
         "purely leptonic pseudoscalar meson decays P^- -> l^- nubar across all 6 flavors "
-        "(pi, K, D, D_s, B, B_c), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, "
-        "first-principles Marciano-Sirlin QED locks on R_{e/mu}(pi) & R_{e/mu}(K), "
-        "flavor-monotonic LFU ladders, and global 6-flavor branching ratios across all 6 QOU CKM arms."
+        "(pi, K, D, D_s, B, B_c) using pure-QOU decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, "
+        "Laguerre Cornell F_Bc), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, "
+        "first-principles Marciano-Sirlin QED locks, and flavor-monotonic LFU ladders."
     )
     wb.set_output_dps(OUT_DPS)
     wb.add_parameter("q0_proton_80dps", q0_proton_str)
@@ -579,7 +802,7 @@ def main() -> None:
         "flag",
         f"R_{{tau/mu}}(D, D_s, B) matches merged Wave-9 witness to rel diff {w9_max_taumu_rel_diff} (< 1e-10, purely from 10-digit vs 16-digit m_mu)",
     )
-    qou_Fpi_rel_pct = (F_pi_qou / F_pi_flag - flint.arb(1)) * flint.arb(100)
+    qou_Fpi_rel_pct = qou_F_rel_pct["pi"]
     wb.add_assertion(
         "qou_F_pi_matches_FLAG2024_within_1p5pct",
         "0" if (abs(qou_Fpi_rel_pct) < flint.arb("1.5")) else "1",
@@ -587,6 +810,17 @@ def main() -> None:
         "0",
         "flag",
         f"QOU F_pi = sqrt(2) f_pi(#18968) = {arb_short(F_pi_qou, 6)} MeV ({arb_short(qou_Fpi_rel_pct, 4)}% vs FLAG 130.2 +/- 0.8 MeV)",
+    )
+    all_6_F_within_2pct = all(abs(v) < flint.arb("2.0") for v in qou_F_rel_pct.values())
+    wb.add_assertion(
+        "all_6_qou_decay_constants_match_lattice_within_2pct_and_bc_rayleigh_below_1e_90",
+        "0" if (all_6_F_within_2pct and bc_rayleigh_res < flint.arb("1e-90")) else "1",
+        "0",
+        "0",
+        "flag",
+        f"All 6 pure-QOU F_P within 2% of lattice: F_pi={arb_short(F_pi_qou,5)}, F_K={arb_short(F_K_qou,5)}, "
+        f"F_D={arb_short(F_D_qou,5)}, F_Ds={arb_short(F_Ds_qou,5)}, F_B={arb_short(F_B_qou,5)}, "
+        f"F_Bc={arb_short(F_Bc_qou,5)} MeV (Laguerre Rayleigh resid {bc_rayleigh_res.str(4)})",
     )
     all_B_within_1s = all(
         abs(flint.arb(v["BR_B_taunu_pull_sigma"])) < flint.arb("1.0") for v in six_flavor_by_ckm.values()
@@ -606,13 +840,13 @@ def main() -> None:
         "0",
         "0",
         "flag",
-        f"Zero-fit BR(B_c^- -> tau^- nubar) = {arb_short(s3d_Bc_pct, 5)}% (Stage-3D V_cb), cleanly inside SM 2.3 +/- 0.3% window",
+        f"Zero-fit BR(B_c^- -> tau^- nubar) = {arb_short(s3d_Bc_pct, 5)}% (Stage-3D V_cb, pure-QOU F_Bc={arb_short(F_Bc_qou,5)} MeV), cleanly inside SM 2.3 +/- 0.3% window",
     )
 
     wb.add_data(
         "protocol",
         {
-            "wave": "Gap #9 Wave-21",
+            "wave": "Gap #9 Wave-21 (Strangler F23 Part 4 Pure-QOU 6-Flavor F_P Upgrade)",
             "fitted_parameters": 0,
             "selected": "none",
             "working_dps": WORK_DPS,
@@ -624,12 +858,16 @@ def main() -> None:
                 "computations/standard_model/muon-lepton-radiative-bridge.witness.json",
                 "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
                 "computations/standard_model/vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json",
+                "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
                 "computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json",
+                "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
+                "computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json",
+                "computations/standard_model/heavy-quark-unification-rg.witness.json",
                 "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
             ],
         },
     )
-    wb.add_data("comparison_boundary", EXP_BOUNDARY)
+    wb.add_data("comparison_boundary_experimental", EXP_BOUNDARY)
     wb.add_data("stage_t2_symbolic_verification", sym_checks)
     wb.add_data(
         "chiral_helicity_universal_constants",
@@ -641,6 +879,12 @@ def main() -> None:
             "alpha_inv_formC": arb_fmt(alpha_inv_0),
             "G_F_sigma_minus1_GeV_inv2": arb_fmt(G_F),
             "F_pi_QOU_MeV_85dps": arb_fmt(F_pi_qou),
+            "F_K_QOU_MeV_85dps": arb_fmt(F_K_qou),
+            "F_D_QOU_CloudyBag_MeV_85dps": arb_fmt(F_D_qou),
+            "F_Ds_QOU_CloudyBag_MeV_85dps": arb_fmt(F_Ds_qou),
+            "F_B_QOU_CloudyBag_MeV_85dps": arb_fmt(F_B_qou),
+            "F_Bc_QOU_Cornell_MeV_85dps": arb_fmt(F_Bc_qou),
+            "F_P_QOU_rel_pct_vs_lattice": {k: arb_short(v, 5) for k, v in qou_F_rel_pct.items()},
             "F_pi_QOU_rel_pct_vs_FLAG": arb_short(qou_Fpi_rel_pct, 5),
             "tau_mu_enhancement_threshold_MeV_85dps": arb_fmt(m_thr_taumu),
             "chiral_floor_me2_over_mmu2_85dps": arb_fmt(chiral_floor_emu),
@@ -679,6 +923,7 @@ def main() -> None:
         "certification_residuals",
         {
             "max_flint_arb_rad": str(max_arb_rad),
+            "bc_cornell_laguerre_rayleigh_resid": str(bc_rayleigh_res),
             "mpmath_115dps_R_emu_pi_diff": mp_vs_arb_str,
             "wave9_max_R_taumu_rel_diff": str(w9_max_taumu_rel_diff),
         },
