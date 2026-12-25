@@ -1,5 +1,8 @@
 # External-Formula Strangler F23 (Part 1): First-Principles QOU Proton Gluon Momentum Fraction `<x>_g^QOU(2 GeV)` & `SU(3)` Cloudy Bag Strange Sigma Term `sig_s^QOU`
 
+> **Relabel note (2026-12-25).** The value `m_s/m̂ = 27.1965` used below is the **retired** chiral premise P7, `3(q₀ + 1 + q₀⁻¹)²`, i.e. `3[3]²` in the half-step convention `[n]_{q^{1/2}}`; with the balanced `[3]_{q₀}` of N40 it would be 27.79. The owner retired it on 2026-12-18; the paper now uses the leading-order meson-scheme ratio `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173` ([strange ratio from the kaon–pion core](#prop:strange-ratio-from-kaon-pion-core)), itself resting on the Selected core N40. It is not a zero-fit QOU value. The original numbers are kept; rows with the current ρ are added beside them. No production value or paper statement changes. Audit: `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`.
+
+
 **Date:** 2026-12-25
 **Milestone:** External-Formula Strangler (`#19120`, `qou-ifwe`), Lane W2 (`F23` Part 1)
 **Branch:** `antigravity/strangler-f23-proton-gluon-and-sigma-s`
@@ -62,7 +65,7 @@ Extending QOU's certified Cloudy Bag pion-cloud formula (`nucleon-polarizabiliti
 - `N → Sigma* K`: `w_SigS = 8/25` (exact `1/4` of `N → Delta pi` weight `32/25`),
 - `N → N eta_8`: `w_eta = 1/25` (total kaon weight `18/25`, total strange cloud weight `19/25`).
 
-By exact GMOR differentiation $m_s \partial M_M^2 / \partial m_s = f_s(M) M_M^2$ using QOU's `m_s / m_hat = 27.1965`, we obtain $f_s(K) = \frac{m_s}{\hat m + m_s} = 0.964535$ and $f_s(\eta_8) = \frac{4 m_s}{2\hat m + 4 m_s} = 0.981947$ (with exact strict hierarchy $1/2 < f_s(K) < f_s(\eta_8) < 1$ proved in Lean). Using the exact zero-quadrature Cloudy Bag residue function
+By exact GMOR differentiation $m_s \partial M_M^2 / \partial m_s = f_s(M) M_M^2$ using the retired P7 value `m_s / m_hat = 27.1965` (relabel note), we obtain $f_s(K) = \frac{m_s}{\hat m + m_s} = 0.964535$ and $f_s(\eta_8) = \frac{4 m_s}{2\hat m + 4 m_s} = 0.981947$ (with exact strict hierarchy $1/2 < f_s(K) < f_s(\eta_8) < 1$ proved in Lean). Using the exact zero-quadrature Cloudy Bag residue function
 $$J_M(z) = \frac{9\pi}{8 z^5}\Bigl[(z^2 - 3) + (2 z^3 + 5 z^2 + 6 z + 3)e^{-2z}\Bigr],$$
 evaluated at QOU's `g_A_Bor`, `f_pi`, `f_K / f_pi`, `m_K`, `m_eta8`, `Lambda_bag(R_Bor, R_4)`, and Wave-19 baryon mass splittings (`Delta_Lam = 177.05 MeV`, `Delta_Sig = 247.70 MeV`, `Delta_SigS = 467.50 MeV`), we obtain:
 
@@ -72,6 +75,8 @@ evaluated at QOU's `g_A_Bor`, `f_pi`, `f_K / f_pi`, `m_K`, `m_eta8`, `Lambda_bag
 | `SU(3)`-LO `f_pi`, physical Wave-19 splittings | **`23.102`** | `-2.36σ` |
 | `QOU`-NLO `f_K`, degenerate baryon multiplet | `26.909` | `-1.87σ` |
 | `QOU`-NLO `f_K`, physical Wave-19 splittings | `16.852` | `-3.18σ` |
+
+*Current ρ (relabel note).* With `ρ = 24.0173`, `f_s(K) = 0.960028` and `f_s(η₈) = 0.979606`, smaller by factors `0.995327` and `0.997616`. If `sig_s` is a positive combination of the `f_s(M)` terms as above, each arm moves down by between `0.24 %` and `0.47 %`: `36.61–36.70`, `22.99–23.05`, `26.78–26.84`, `16.77–16.81 MeV`. The probe was not re-run.
 
 **Honest Physics Accounting:** The degenerate `SU(3)`-LO kaon+eta cloud (`36.78 MeV`, `-0.59σ`) matches lattice QCD directly, while inserting physical Wave-19 hyperon splittings (`23.10 MeV`) or NLO `f_K > f_pi` (`16.85–26.91 MeV`) suppresses the meson-cloud-only contribution by `1.37×–2.18×`, cleanly exposing the `~14–18 MeV` OZI-violating gluonic strange-sea core contribution not captured by meson loops alone.
 
