@@ -5548,6 +5548,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevRatioQuartic
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticAt
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
+import QOU.Transcendental.BraidKnotOctonion.FourOneModelD4Bound
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowOneOverN
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNFullSum
@@ -9018,6 +9019,7 @@ import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqOfBranchRela
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReVRealRootEqRogers
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLeHalfDecay
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyOneD4XPowLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussWindowSubSqrtLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsHalfGaussWindowSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsPowMulExpLe
@@ -9026,6 +9028,7 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowGaussPolySubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowMomentSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.CompositeGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.GaussDIterScale
+import QOU.Transcendental.MathlibExt.GaussPoly.GaussPolyXPowScale
 import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
 import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
