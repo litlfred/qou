@@ -38,10 +38,10 @@ theorem bethe_prefactor_of_bridge {A : Type*} [Ring A] [Algebra ℂ A] {Q P : A}
     3 * (π : ℂ) * ((4 * π * α) * T * ρ * φ (Q * Q)) = 2 * α * ω := by
   have hi : Complex.I * Complex.I = -1 := Complex.I_mul_I
   have hreg2 : IsLeftRegular (2 * (ω : ℂ)) :=
-    (isRegular_of_ne_zero (by exact_mod_cast (by positivity : (2 * ω : ℝ) ≠ 0))).left
+    (IsRegular.of_ne_zero (by exact_mod_cast (by positivity : (2 * ω : ℝ) ≠ 0))).left
   have hN := QOU.StandardModel.PhotonModeNorm.two_omega_vacuum_variance hφ hi hQP hreg2
   have hreg : IsLeftRegular (4 * (π : ℂ) * ω) :=
-    (isRegular_of_ne_zero (by exact_mod_cast (by positivity : (4 * π * ω : ℝ) ≠ 0))).left
+    (IsRegular.of_ne_zero (by exact_mod_cast (by positivity : (4 * π * ω : ℝ) ≠ 0))).left
   exact QOU.StandardModel.PhotonModeNorm.bethe_prefactor_assembly (α : ℂ) (π : ℂ) (ω : ℂ)
     _ T _ ρ rfl hT hN hρ hreg
 

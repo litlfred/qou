@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # `QExponentialAsymptotics`, step 1 of 5: `abs_inv_sub_inv_sinh_le`

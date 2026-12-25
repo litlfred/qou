@@ -31,6 +31,7 @@ theorem emission_integral {b : ℝ} (h0 : 0 < b) (h1 : b < 1) :
       simpa using ((hasDerivAt_id c).const_mul b).const_sub 1
     convert (((hu.inv hp).const_mul ((b ^ 2 - 1) / b)).sub
       ((hu.log hp).const_mul (2 / b))).sub (hasDerivAt_id c) using 1
+    (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
     field_simp
     ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd]

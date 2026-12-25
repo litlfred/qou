@@ -71,7 +71,7 @@ theorem perronFrobenius {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [
     have h1 : (μ + c / r) • y ≤ Ψ y := by
       refine le_trans ?_ h
       rw [add_smul]
-      refine add_le_add_left ?_ _
+      refine add_le_add_right ?_ _
       calc (c / r) • y ≤ (c / r) • r • e := smul_le_smul_of_nonneg_left hyr (by positivity)
         _ = c • e := by rw [smul_smul, div_mul_cancel₀ _ hr.ne']
     have := hmax (mem y (μ + c / r) hy hy0 (by positivity) h1)

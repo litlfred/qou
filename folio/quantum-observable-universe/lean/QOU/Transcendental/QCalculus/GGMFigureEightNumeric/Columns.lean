@@ -39,10 +39,10 @@ theorem isSol_columns {A : Type*} [NormedCommRing A] [CompleteSpace A] (s : Aˣ)
   have sol0 : IsSol (fun m => 2 - ((s ^ m : Aˣ) : A)) (G0 s) := fun m => by
     have key := shift (fun n => term s (m + 1) n - 2 * term s m n + term s (m - 1) n) (term s m)
       (-((s ^ m : Aˣ) : A)) (((S0 _).sub ((S0 _).mul_left 2)).add (S0 _)) (S0 m)
-      (by dsimp only; rw [i1, i2 m]; ring)
+      (by (try dsimp only); rw [i1, i2 m]; ring)
       (fun n => by
         have st := term_step s hu m n
-        dsimp only
+        try dsimp only
         rw [i1, i2 m (n + 1)]
         linear_combination st)
     rw [((S0 _).sub ((S0 _).mul_left 2)).tsum_add (S0 _), (S0 _).tsum_sub ((S0 _).mul_left 2),
@@ -60,11 +60,11 @@ theorem isSol_columns {A : Type*} [NormedCommRing A] [CompleteSpace A] (s : Aˣ)
   have key := shift (fun n => (term s (m + 1) n * harm s n - 2 * (term s m n * harm s n) +
       term s (m - 1) n * harm s n) + (term s (m + 1) n - term s (m - 1) n))
     (fun n => term s m n * harm s n) (-((s ^ m : Aˣ) : A)) (E1.add E2) (S1 m)
-    (by dsimp only; rw [i1, i2 m]; simp [harm])
+    (by (try dsimp only); rw [i1, i2 m]; simp [harm])
     (fun n => by
       have st := term_step s hu m n
       have hv := Ring.inverse_mul_cancel _ (hu n)
-      dsimp only
+      try dsimp only
       rw [i1, i2 m (n + 1), harm_succ]
       generalize Ring.inverse (1 - (s : A) ^ (n + 1)) = B at hv ⊢
       linear_combination harm s n * st + (term s (m - 1) (n + 1) * (1 - (s : A) ^ (n + 1)) *
