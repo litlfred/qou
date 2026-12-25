@@ -3,7 +3,7 @@
 
   Each hydrogen atom A(1,0) has:
   - Borromean proton (amphichiral, writhe = 0)
-  - Trefoil electron (Vol = 0, mass from vacuum drag)
+  - Electron word σ₀σ₁σ₀ (Hopf-link closure, Vol = 0; backup reading: trefoil)
   - Rotational modes from SU_q(2): J² = [j]_q · [j+1]_q
 
 **Ground ring**: `ℝ` (geometric/analytic realisation).

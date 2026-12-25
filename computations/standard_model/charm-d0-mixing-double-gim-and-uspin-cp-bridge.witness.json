@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:45:53.801416+00:00",
-  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "computedAt": "2026-12-25T17:42:41.540416+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -20,7 +20,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Pure-QOU Cloudy-Bag f_D=210.108 MeV (-0.8926% vs FLAG 212.0 MeV), B_D^QOU(m_c)=0.892233"
+      "source": "Cloudy-Bag f_D (PDG-mass normalised)=210.108 MeV (-0.8926% vs FLAG 212.0 MeV), B_D^QOU(m_c)=0.892233"
     },
     {
       "name": "three_gen_charm_ckm_unitarity_below_1e_84",
@@ -132,10 +132,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 13,
   "computation": "charm-d0-mixing-double-gim-and-uspin-cp-bridge",
   "scriptFile": "charm_d0_mixing_double_gim_and_uspin_cp_probe.py",
-  "scriptHash": "904537ea0e95",
+  "scriptHash": "2a323b68e111",
   "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -145,14 +145,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -160,7 +157,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/charm_d0_mixing_double_gim_and_uspin_cp_probe.py"
   },
-  "description": "Zero-fit neutral charm D0 - D0bar mixing (pure-QOU Cloudy-Bag f_D & 1L HQET B_D), exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps.",
+  "description": "Neutral charm D0 - D0bar mixing (Cloudy-Bag f_D & 1L HQET B_D), exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps. Measured inputs (tier-1 remedy #27): the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "m_s_2GeV_QOU_MeV": "95.84056975934080852473521",
@@ -171,11 +168,12 @@
     "f_D_QOU_CloudyBag_GeV": "0.2101077831235441029476153",
     "B_D_QOU_1L_HQET": "0.8922327433936688498304791",
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit."
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Pure-QOU Cloudy-Bag f_D & B_D Upgrade)",
+      "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Cloudy-Bag f_D & B_D Upgrade; f_D HQET-normalised with PDG M_D0, F23 External input)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
