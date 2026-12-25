@@ -9035,6 +9035,7 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowMomentSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.CompositeGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.GaussDIterScale
 import QOU.Transcendental.MathlibExt.GaussPoly.GaussHalfConstEqSumRange
+import QOU.Transcendental.MathlibExt.GaussPoly.GaussMomentErrLe
 import QOU.Transcendental.MathlibExt.GaussPoly.GaussPolyXPowScale
 import QOU.Transcendental.MathlibExt.GaussPoly.GaussPowBoundSq
 import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
