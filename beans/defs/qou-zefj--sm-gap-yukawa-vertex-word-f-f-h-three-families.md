@@ -49,3 +49,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-25 claimed (thread "Separate charm from strange in the quark labels")
 Re-measure on main first: Y3 sandwich word, YukawaCovariantReading premises (covariance, grading). Inputs from this thread: Y_u ∝ Y_d no-go (CharmStrangeLabelCollapse, QuarkMassOperatorRank, OrderingFlipNeedsRankTwo), round 3 A4 singlet degeneracy.
+
+## Outcome (2026-12-25, thread "Separate charm from strange in the quark labels")
+Sandwich covariance derived; coupling = coordinate ℓ on the 1-dim L→R block (a definition); det Y = 0 for any three family words in H₃ (owner: "Stay in H3, record no-go"). Lean + audit in qou PR #19550. F15 sign clash split out to qou-f15m. Close when #19550 merges.
