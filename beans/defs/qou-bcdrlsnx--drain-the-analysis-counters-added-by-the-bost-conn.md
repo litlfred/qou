@@ -54,3 +54,6 @@ Drain:
 
 ## 2026-12-25 17:5xZ partial claim
 Thread "Prove the n = 2 Koszul dual ranks" takes BostConnes/Enveloping.lean only. It restates the algebraic GNS pre-form (pair, form, lmul, preForm, act and their lemmas) over a commutative star-ordered ring in MathlibExt, on branch claude/gns-preform-ring-2026-12-25. The original branch claude/project-thread-7qhxct has been idle since 2026-12-24 07:21Z. Every other item of this bean stays open.
+
+## 2026-12-25 Enveloping part done
+Done on branch claude/gns-preform-ring-2026-12-25 (ca61e3ab8b). MathlibExt/GNSPreForm now holds the GNS pre-form over a commutative ring with an involution. BostConnes/Enveloping per-theorem debt went from 46 to 19, and the baseline is lowered. All 15 ratchets are clean against main. A PR awaits the owner's tap. The rest of this bean is untouched.
