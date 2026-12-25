@@ -28,7 +28,7 @@ The operators are written by their action on vectors, with no basis-indexed matr
 
 set_option autoImplicit false
 
-namespace QOU.StandardModel.BurauTwoBlockEnd
+namespace QOU.HeckeTemperleyLieb.BurauTwoBlockEnd
 
 open QOU.MathlibExt.Braid
 
@@ -156,4 +156,4 @@ theorem burauEnd_natural (f : R →+* S) (q : Rˣ) (g : BraidGroup 2) (v : Fin 2
       | mul x y hx hy => exact hmul _ _ hx hy
   exact hall g v
 
-end QOU.StandardModel.BurauTwoBlockEnd
+end QOU.HeckeTemperleyLieb.BurauTwoBlockEnd

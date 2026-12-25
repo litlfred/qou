@@ -12692,12 +12692,9 @@ import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.BraidsAndKnots.MirrorSelfPairing
 import QOU.Nuclear.IsobaricAnalogIMMEBridge
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.BurauTwoBlockKernelEnd
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.F1F4F2F6CustodialQuarticAndSweedlerLockAttack
 import QOU.StandardModel.FTableMasterFrontierBridge
-import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.HadronicTauDecayRTauBridge
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
 import QOU.StandardModel.N12PartitionUniquenessAndParityAttack
