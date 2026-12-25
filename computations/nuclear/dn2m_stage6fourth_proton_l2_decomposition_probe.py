@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
+import dn2m_stage8_bin_d_table as _bdt  # noqa: E402  (shared chamber bounds and resonance scan)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -25,7 +26,7 @@ from q_parameter import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 
 TEST = [(50, 70), (70, 100), (82, 126), (92, 146)]
-CHAMBER = (0.020137, 0.025560)
+CHAMBER = _bdt.CHAMBER
 
 q = q_at(mtc.COMPUTE_DPS)
 m_p = mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
@@ -90,19 +91,8 @@ def phase_shifts(a, r0, depth, l, coul, energies, extra=0.0):
 
 
 def resonances(a, r0, depth, l, coul, extra=0.0):
-    es = np.arange(0.005, 30.0, 0.005)
-    d = phase_shifts(a, r0, depth, l, coul, es, extra)
-    dd = np.gradient(d, es)
-    res = []
-    for i in range(1, len(es) - 1):
-        if dd[i] > dd[i - 1] and dd[i] >= dd[i + 1] and dd[i] > 0:
-            lo, hi = es[i - 1], es[i + 1]
-            fine = np.linspace(lo, hi, 201)
-            dfn = phase_shifts(a, r0, depth, l, coul, fine, extra)
-            dfd = np.gradient(dfn, fine)
-            j = int(np.argmax(dfd))
-            res.append((float(fine[j]), float(2.0 / dfd[j])))
-    return res
+    # The one resonance scan lives in dn2m_stage8_bin_d_table.resonances; this probe passes its own phase shifts.
+    return _bdt.resonances(a, r0, depth, l, coul, extra, ps=phase_shifts)
 
 
 def radial_levels(a, r0, depth, l, coul=None):

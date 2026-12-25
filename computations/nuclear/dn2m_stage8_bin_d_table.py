@@ -89,16 +89,19 @@ def phase_shifts(a, r0, depth, l, coul, energies, extra=0.0):
     return d
 
 
-def resonances(a, r0, depth, l, coul, extra=0.0):
+def resonances(a, r0, depth, l, coul, extra=0.0, ps=None):
+    """Phase-shift resonances. `ps` is the phase-shift routine (default: this module's well), so the stage-6 fourth
+    and fifth probes reuse this one scan instead of carrying copies."""
+    ps = phase_shifts if ps is None else ps
     es = np.arange(0.005, 30.0, 0.005)
-    d = phase_shifts(a, r0, depth, l, coul, es, extra)
+    d = ps(a, r0, depth, l, coul, es, extra)
     dd = np.gradient(d, es)
     res = []
     for i in range(1, len(es) - 1):
         if dd[i] > dd[i - 1] and dd[i] >= dd[i + 1] and dd[i] > 0:
             lo, hi = es[i - 1], es[i + 1]
             fine = np.linspace(lo, hi, 201)
-            dfn = phase_shifts(a, r0, depth, l, coul, fine, extra)
+            dfn = ps(a, r0, depth, l, coul, fine, extra)
             dfd = np.gradient(dfn, fine)
             j = int(np.argmax(dfd))
             res.append((float(fine[j]), float(2.0 / dfd[j])))
@@ -161,29 +164,6 @@ def shell_projection(a, r0, depth, n_sh, hw, coul=None):
 
 import multiprocessing as mpr
 
-BINS = [(100, 130), (130, 160), (160, 190), (190, 220), (220, 250), (250, 271)]
-w4 = json.loads((HERE / "dn2m-stage4-deformed-pairing.witness.json").read_text())["data"]["per_nuclide_minimum"]
-s_full = [(r["Z"], r["N"]) for r in w4]
-reps = []
-for lo, hi in BINS:
-    inb = sorted([zn for zn in s_full if lo <= sum(zn) < hi], key=lambda zn: (sum(zn), zn[0]))
-    a_list = sorted(sum(zn) for zn in inb)
-    a_med = a_list[(len(a_list) - 1) // 2]
-    at_a = sorted(zn for zn in inb if sum(zn) == a_med)
-    reps.append(at_a[(len(at_a) - 1) // 2])
-tasks = []
-for (lo, hi), (z, n) in zip(BINS, reps):
-    a = z + n
-    bpa = float((te.strong_contact_budget_mev(z, n) - ce.coulomb_energy_mev(z, a)) / a)
-    hw = hbar_omega(a)
-    rc = float(ce.nuclear_radius_fm(a, "q0sq"))
-    zq = float((z - 1) * ce.alpha_em_hbar_c_mev_fm())
-    vc0 = 1.5 * zq / rc
-    for sp, m in (("Z", z), ("N", n)):
-        ef_t = fermi_energy(r0_fcc, mp.mpf(m) / a)
-        depth, coul = (ef_t + bpa, None) if sp == "N" else (ef_t + bpa + vc0, (zq, rc))
-        tasks.append(((lo, hi), z, n, sp, a, depth, fermi_shell(m), hw, coul))
-
 
 def run(t):
     bin_, z, n, sp, a, depth, nf, hw, coul = t
@@ -191,8 +171,35 @@ def run(t):
     return {"bin": list(bin_), "Z": z, "N": n, "species": sp, "fermi_shell": nf, "D_F": d_f, "all_levels_exist": ok, "levels": det}
 
 
-with mpr.Pool(4) as pool:
-    res = pool.map(run, tasks)
-for r_ in res:
-    print(r_["bin"], r_["Z"], r_["N"], r_["species"], r_["fermi_shell"], r_["D_F"], {l: (v["kind"][0], None if v["E"] is None else round(v["E"], 3)) for l, v in r_["levels"].items()}, flush=True)
-(HERE / "dn2m-stage8-bin-d-table.result.json").write_text(json.dumps({"bins": BINS, "representatives": reps, "rows": res}, indent=1, default=str))
+def main():
+    BINS = [(100, 130), (130, 160), (160, 190), (190, 220), (220, 250), (250, 271)]
+    w4 = json.loads((HERE / "dn2m-stage4-deformed-pairing.witness.json").read_text())["data"]["per_nuclide_minimum"]
+    s_full = [(r["Z"], r["N"]) for r in w4]
+    reps = []
+    for lo, hi in BINS:
+        inb = sorted([zn for zn in s_full if lo <= sum(zn) < hi], key=lambda zn: (sum(zn), zn[0]))
+        a_list = sorted(sum(zn) for zn in inb)
+        a_med = a_list[(len(a_list) - 1) // 2]
+        at_a = sorted(zn for zn in inb if sum(zn) == a_med)
+        reps.append(at_a[(len(at_a) - 1) // 2])
+    tasks = []
+    for (lo, hi), (z, n) in zip(BINS, reps):
+        a = z + n
+        bpa = float((te.strong_contact_budget_mev(z, n) - ce.coulomb_energy_mev(z, a)) / a)
+        hw = hbar_omega(a)
+        rc = float(ce.nuclear_radius_fm(a, "q0sq"))
+        zq = float((z - 1) * ce.alpha_em_hbar_c_mev_fm())
+        vc0 = 1.5 * zq / rc
+        for sp, m in (("Z", z), ("N", n)):
+            ef_t = fermi_energy(r0_fcc, mp.mpf(m) / a)
+            depth, coul = (ef_t + bpa, None) if sp == "N" else (ef_t + bpa + vc0, (zq, rc))
+            tasks.append(((lo, hi), z, n, sp, a, depth, fermi_shell(m), hw, coul))
+    with mpr.Pool(4) as pool:
+        res = pool.map(run, tasks)
+    for r_ in res:
+        print(r_["bin"], r_["Z"], r_["N"], r_["species"], r_["fermi_shell"], r_["D_F"], {l: (v["kind"][0], None if v["E"] is None else round(v["E"], 3)) for l, v in r_["levels"].items()}, flush=True)
+    (HERE / "dn2m-stage8-bin-d-table.result.json").write_text(json.dumps({"bins": BINS, "representatives": reps, "rows": res}, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()
