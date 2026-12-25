@@ -12644,3 +12644,4 @@ import QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge
 import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
 import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
+import QOU.StandardModel.BMesonSin2BetaAndUnitarityTriangleBridge
