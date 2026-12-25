@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -54,67 +53,130 @@ namespace QOU.FlavorDressing.PivotSplitOrder
 
 open Polynomial
 
-/-! ## 1. Inverting the strand sum -/
+/-! ## 1. Inverting the strand sum (over any commutative ring) -/
+
+section RingForms
+
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  simpa using (Ring.inverse_mul_eq_iff_eq_mul a 1 b ha).mpr h.symm
 
 /-- From a nucleon ratio `m_p = ρ · m_n` and additive strands, the per-quark
-split is `6(1 − ρ)/(1 + ρ)`. -/
-theorem perQuark_split_of_nucleon_ratio {K : Type*} [Field K] [CharZero K]
+split is `6(1 − ρ)/(1 + ρ)`; over any commutative ring, with `A` and `1 + ρ`
+units (then `U + D` is a unit too, since `3 (U + D) = A (1 + ρ)`). -/
+theorem perQuark_split_of_nucleon_ratioR
     (U D A ρ : K) (hp : 2 * U + D = ρ * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hρ : 1 + ρ ≠ 0) :
-    (D - U) / ((U + D) / 2) = 6 * (1 - ρ) / (1 + ρ) := by
-  have hDU : D - U = A * (1 - ρ) := by linear_combination hn - hp
-  have hS : U + D = A * (1 + ρ) / 3 := by
-    rw [eq_div_iff (by norm_num)]
-    linear_combination hp + hn
-  rw [hDU, hS]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-6*(1 + ρ)⁻¹*(ρ - 1)) * (mul_inv_cancel₀ hA)
+    (hA : IsUnit A) (hρ : IsUnit (1 + ρ)) :
+    (D - U) * 2 * ri (U + D) = 6 * (1 - ρ) * ri (1 + ρ) := by
+  have h3 : 3 * (U + D) = A * (1 + ρ) := by linear_combination hp + hn
+  have hu : IsUnit (U + D) := isUnit_of_mul_isUnit_right (h3 ▸ hA.mul hρ)
+  have eu := Ring.mul_inverse_cancel _ hu
+  have er := Ring.mul_inverse_cancel _ hρ
+  linear_combination 2 * ri (U + D) * (hn - hp) - 2 * A * (1 - ρ) * ri (U + D) * er
+    + 6 * (1 - ρ) * ri (1 + ρ) * eu - 2 * (1 - ρ) * ri (U + D) * ri (1 + ρ) * (hp + hn)
 
-/-- The pivot split `g(q) = 6(1 − q²)/(1 + q²)` (proton heavier by `q²`). -/
-noncomputable def pivotSplit {K : Type*} [Field K] (q : K) : K :=
-  6 * (1 - q ^ 2) / (1 + q ^ 2)
+/-- The pivot split `g(q) = 6(1 − q²)/(1 + q²)` (proton heavier by `q²`), with the
+division read as `Ring.inverse`. -/
+noncomputable def pivotSplit (q : K) : K :=
+  6 * (1 - q ^ 2) * ri (1 + q ^ 2)
 
 /-- Pivot ratio `ρ = q²` substituted into the inversion. -/
-theorem perQuark_split_pivot {K : Type*} [Field K] [CharZero K]
+theorem perQuark_split_pivotR
     (U D A q : K) (hp : 2 * U + D = q ^ 2 * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hq2 : 1 + q ^ 2 ≠ 0) :
-    (D - U) / ((U + D) / 2) = pivotSplit q :=
-  perQuark_split_of_nucleon_ratio U D A (q ^ 2) hp hn hA hq2
+    (hA : IsUnit A) (hq2 : IsUnit (1 + q ^ 2)) :
+    (D - U) * 2 * ri (U + D) = pivotSplit q :=
+  perQuark_split_of_nucleon_ratioR U D A (q ^ 2) hp hn hA hq2
 
 /-! ## 2. Bar parity -/
 
 /-- The pivot split is exactly bar-odd. -/
-theorem pivotSplit_bar_odd {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
-    (hq2 : 1 + q ^ 2 ≠ 0) : pivotSplit q⁻¹ = -pivotSplit q := by
-  have hq2' : q ^ 2 + 1 ≠ 0 := by rwa [add_comm]
+theorem pivotSplit_bar_oddR (q : K) (hq : IsUnit q) (hq2 : IsUnit (1 + q ^ 2)) :
+    pivotSplit (ri q) = -pivotSplit q := by
   unfold pivotSplit
-  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hw : 1 + q⁻¹ ^ 2 = q⁻¹ ^ 2 * (1 + q ^ 2) := by
-    linear_combination (-(q * q⁻¹ + 1)) * e
-  simp only [div_eq_mul_inv]
-  rw [hw, mul_inv, ← inv_pow, inv_inv]
-  linear_combination (-6 * (1 + q ^ 2)⁻¹ * (q * q⁻¹ + 1)) * e
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have hw : ri (1 + ri q ^ 2) = q ^ 2 * ri (1 + q ^ 2) :=
+    inverse_eq_of_mul_eq_one (by linear_combination e2 + ri (1 + q ^ 2) * (q * ri q + 1) * e)
+  rw [hw]
+  linear_combination (-6 * ri (1 + q ^ 2) * (q * ri q + 1)) * e
 
-/-- The Step-2 ansatz in `t = √q`: `h² ħ_q /√q = (t⁴ − 1)²(t² − 1)/t⁷`. -/
-noncomputable def ansatz {K : Type*} [Field K] (t : K) : K :=
-  (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) / t ^ 7
+/-- The Step-2 ansatz in `t = √q`: `h² ħ_q /√q = (t⁴ − 1)²(t² − 1)/t⁷`, with the
+division read as `Ring.inverse`. -/
+noncomputable def ansatz (t : K) : K :=
+  (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) * ri (t ^ 7)
 
 /-- The ansatz written from its factors: `h = (t⁴−1)/t²`, `ħ_q = (t²−1)/t²`. -/
-theorem ansatz_eq_factors {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
-    ansatz t = ((t ^ 4 - 1) / t ^ 2) ^ 2 * ((t ^ 2 - 1) / t ^ 2) / t := by
+theorem ansatz_eq_factorsR (t : K) :
+    ansatz t = ((t ^ 4 - 1) * ri (t ^ 2)) ^ 2 * ((t ^ 2 - 1) * ri (t ^ 2)) * ri t := by
   unfold ansatz
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  simp only [← Ring.inverse_pow]
+  ring
 
 /-- Condition (a) of Step 2 fails: the ansatz is bar-odd only up to `t⁴ = q²`. -/
-theorem ansatz_bar {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
-    ansatz t⁻¹ = -(t ^ 4) * ansatz t := by
+theorem ansatz_barR (t : K) (ht : IsUnit t) :
+    ansatz (ri t) = -(t ^ 4) * ansatz t := by
   unfold ansatz
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (t^4*(t^9*t⁻¹^6 + t^8*t⁻¹^5 - t^7*t⁻¹^6 + t^7*t⁻¹^4 - t^6*t⁻¹^5
-      + t^6*t⁻¹^3 - 2*t^5*t⁻¹^6 - t^5*t⁻¹^4 + t^5*t⁻¹^2 - 2*t^4*t⁻¹^5 - t^4*t⁻¹^3 + t^4*t⁻¹
-      + 2*t^3*t⁻¹^6 - 2*t^3*t⁻¹^4 - t^3*t⁻¹^2 + t^3 + t^2*t⁻¹^9 - t^2*t⁻¹^7 + t*t⁻¹^8
-      + t⁻¹^7)) * (mul_inv_cancel₀ ht)
+  have e := Ring.mul_inverse_cancel t ht
+  have hinv : ri (ri t) = t := inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel t ht)
+  simp only [← Ring.inverse_pow, hinv]
+  linear_combination (t^4*(t^9*ri t^6 + t^8*ri t^5 - t^7*ri t^6 + t^7*ri t^4 - t^6*ri t^5
+    + t^6*ri t^3 - 2*t^5*ri t^6 - t^5*ri t^4 + t^5*ri t^2 - 2*t^4*ri t^5 - t^4*ri t^3 + t^4*ri t
+    + 2*t^3*ri t^6 - 2*t^3*ri t^4 - t^3*ri t^2 + t^3 + t^2*ri t^9 - t^2*ri t^7 + t*ri t^8
+    + ri t^7)) * e
+
+end RingForms
+
+/-! ### The same statements over a field -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+theorem pivotSplit_eq_div (q : K) : pivotSplit q = 6 * (1 - q ^ 2) / (1 + q ^ 2) := by
+  rw [pivotSplit, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem ansatz_eq_div (t : K) : ansatz t = (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) / t ^ 7 := by
+  rw [ansatz, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- From a nucleon ratio `m_p = ρ · m_n` and additive strands, the per-quark
+split is `6(1 − ρ)/(1 + ρ)`. -/
+theorem perQuark_split_of_nucleon_ratio [CharZero K]
+    (U D A ρ : K) (hp : 2 * U + D = ρ * A) (hn : U + 2 * D = A)
+    (hA : A ≠ 0) (hρ : 1 + ρ ≠ 0) :
+    (D - U) / ((U + D) / 2) = 6 * (1 - ρ) / (1 + ρ) := by
+  have h := perQuark_split_of_nucleon_ratioR U D A ρ hp hn hA.isUnit hρ.isUnit
+  simp only [Ring.inverse_eq_inv'] at h
+  rw [div_div_eq_mul_div, div_eq_mul_inv, div_eq_mul_inv]
+  exact h
+
+/-- Pivot ratio `ρ = q²` substituted into the inversion. -/
+theorem perQuark_split_pivot [CharZero K]
+    (U D A q : K) (hp : 2 * U + D = q ^ 2 * A) (hn : U + 2 * D = A)
+    (hA : A ≠ 0) (hq2 : 1 + q ^ 2 ≠ 0) :
+    (D - U) / ((U + D) / 2) = pivotSplit q :=
+  (perQuark_split_of_nucleon_ratio U D A (q ^ 2) hp hn hA hq2).trans (pivotSplit_eq_div q).symm
+
+/-- The pivot split is exactly bar-odd. -/
+theorem pivotSplit_bar_odd (q : K) (hq : q ≠ 0)
+    (hq2 : 1 + q ^ 2 ≠ 0) : pivotSplit q⁻¹ = -pivotSplit q := by
+  simpa only [Ring.inverse_eq_inv'] using pivotSplit_bar_oddR q hq.isUnit hq2.isUnit
+
+/-- The ansatz written from its factors: `h = (t⁴−1)/t²`, `ħ_q = (t²−1)/t²`. -/
+theorem ansatz_eq_factors (t : K) (_ht : t ≠ 0) :
+    ansatz t = ((t ^ 4 - 1) / t ^ 2) ^ 2 * ((t ^ 2 - 1) / t ^ 2) / t := by
+  rw [ansatz_eq_factorsR]
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Condition (a) of Step 2 fails: the ansatz is bar-odd only up to `t⁴ = q²`. -/
+theorem ansatz_bar (t : K) (ht : t ≠ 0) :
+    ansatz t⁻¹ = -(t ^ 4) * ansatz t := by
+  simpa only [Ring.inverse_eq_inv'] using ansatz_barR t ht.isUnit
+
+end FieldForms
 
 /-! ## 3. Order of vanishing at `t = 1` -/
 

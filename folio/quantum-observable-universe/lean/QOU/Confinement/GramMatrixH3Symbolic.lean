@@ -587,8 +587,8 @@ noncomputable def markovWeightD (q : ℝ) : ℝ := q^3 / (q^2 + 1)
 theorem markovWeightD_root (q : ℝ) : (q^2 + 1) * markovWeightD q - q^3 = 0 := by
   have hd : (q^2 + 1) ≠ 0 := by positivity
   simp only [markovWeightD]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3) * (mul_inv_cancel₀ hd)
 
 /-- The 36 Gram entries on the H_3(q) NF basis in **convention D**, as
     rational functions of `q`. Every denominator is a power of `q² + 1`,
