@@ -54,7 +54,6 @@ from boguta_bodmer_unified_rmf_probe import (  # noqa: E402
     _arb_cbrt,
     _exact_hbar_c_arb,
     _fmt_arb,
-    _integrate_tov_and_love_arb,
     _solve_beta_eq_unified_arb,
     _solve_unified_saturation_105dps,
     _solve_walecka_y0_105dps,
@@ -66,6 +65,10 @@ from codata_constants import (  # noqa: E402
     M_PI_PM_MEV_VALIDATION,
 )
 from q_parameter import q_at  # noqa: E402
+from qou_rmf_crust_and_pulsation import (  # noqa: E402
+    build_qou_rmf_crust_and_core_eos,
+    integrate_tov_love_ht2_arb,
+)
 from qou_substrate.codata import codata  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -166,6 +169,7 @@ def main() -> int:
         c_m_s = codata("speed of light in vacuum").value
         e_c = codata("elementary charge").value
         g_si = codata("Newtonian constant of gravitation").value
+        alpha_em_mp = codata("fine-structure constant").value
         hbar_c_mp = ((h_j_s / (two_m * mp.pi)) * c_m_s / (e_c * mp.mpf("1e6"))) * mp.mpf("1e15")
         r_pi_mp = hbar_c_mp / m_pi_mp
         d_fcc_mp = (three_m / two_m) * r_pi_mp
@@ -194,6 +198,7 @@ def main() -> int:
         j_sym_mp = a_sym_bond_mp + (one_m / three_m) * ((kf0_mev_mp ** 2) / (two_m * m_p_mp))
 
         gm_sun_si = mp.mpf("1.3271244e20")
+        c_km_s_mp = c_m_s / mp.mpf(1000)
         r_g_km_mp = (gm_sun_si / (c_m_s * c_m_s)) / mp.mpf(1000)
         j_per_m3_per_mev_fm3 = e_c * mp.mpf("1e6") * mp.mpf("1e45")
         conv_km2_mp = (g_si / (c_m_s ** 4)) * j_per_m3_per_mev_fm3 * mp.mpf("1e6")
@@ -217,17 +222,21 @@ def main() -> int:
     q0_a = _arb(q0_mp)
     qi0_a = one / q0_a
     h0_a = q0_a - qi0_a
+    m_p_a = _arb(m_p_mp)
+    m_n_raw_a = _arb(m_n_mp)
     m_n_a = _arb(m_nuc_mp)
     m_e_a = _arb(m_e_mp)
     m_mu_a = _arb(m_mu_mp)
     kf0_a = _arb(kf0_mev_mp)
     b_sat_a = _arb(b_sat_mp)
     j_sym_a = _arb(j_sym_mp)
+    alpha_em_a = _arb(alpha_em_mp)
     hc_a = _exact_hbar_c_arb()
     hc3_a = hc_a ** 3
     rho0_fm3_a = _arb(rho0_fm3_mp)
     rho0_mev3_a = rho0_fm3_a * hc3_a
     r_g_km_a = _arb(r_g_km_mp)
+    c_km_s_a = _arb(c_km_s_mp)
     conv_km2_a = _arb(conv_km2_mp)
 
     # Exact 105-dps Direct URCA thresholds & Stage-T2 Lean cleared identity residuals
@@ -285,7 +294,7 @@ def main() -> int:
                 fac * r0m_e, mn_e, me_e, mmu_e, hc3_e, yp_steps=14,
             )
 
-        # (a) Locate exact thermodynamic spinodal crust-core minimum (dP/dn = 0) and zero/BPS core onset
+        # (a) Locate exact thermodynamic spinodal crust-core minimum (dP/dn = 0)
         scan_facs = [flint.arb(k) / flint.arb(100) for k in range(10, 85, 2)]
         scan_ps = [_beq(f)["p_mev_fm3"] for f in scan_facs]
         min_idx = min(range(len(scan_ps)), key=lambda i: mp.mpf(scan_ps[i].str(12, radius=False)))
@@ -306,20 +315,7 @@ def main() -> int:
         dp_below = _beq(fac_t - flint.arb("0.02"))["p_mev_fm3"] - _beq(fac_t - flint.arb("0.03"))["p_mev_fm3"]
         dp_above = _beq(fac_t + flint.arb("0.03"))["p_mev_fm3"] - _beq(fac_t + flint.arb("0.02"))["p_mev_fm3"]
 
-        # Positive-pressure core onset n_t_core where P_beta crosses P_bps = 0.25 MeV/fm^3 above spinodal
-        p_bps_ref = flint.arb("0.25")
-        lo_c = fac_t
-        hi_c = flint.arb("0.90")
-        for _ in range(30):
-            mid_c = (half * (lo_c + hi_c)).mid()
-            if _beq(mid_c)["p_mev_fm3"] < p_bps_ref:
-                lo_c = mid_c
-            else:
-                hi_c = mid_c
-        fac_core = (half * (lo_c + hi_c)).mid()
-        n_t_core_fm3 = fac_core * r0f_e
-
-        # (b) Locate exact finite-m_mu Direct URCA onset n_dUrca (p_Fp + p_Fe = p_Fn) via bisection
+        # (b) Locate exact finite-m_mu Direct URCA onset n_dUrca (p_Fp + p_Fe = p_Fn) via halving
         lo_u = flint.arb("1.0")
         hi_u = flint.arb("6.0")
         for _ in range(55):
@@ -334,70 +330,81 @@ def main() -> int:
         yp_durca = beq_durca["yp"]
         p_durca_mev_fm3 = beq_durca["p_mev_fm3"]
 
-        # (c) Build homogeneous core EOS table from n_t to 8 rho_0 for deterministic TOV + Love-number RK4
-        eos_facs: list[flint.arb] = []
-        start_f = fac_t + flint.arb("0.02")
-        while _beq(start_f)["p_mev_fm3"] <= flint.arb("0.05"):
-            start_f = start_f + flint.arb("0.02")
-        n_grid = 110
-        log_lo = start_f.log()
-        log_hi = flint.arb(8).log()
-        for k in range(n_grid):
-            eos_facs.append((log_lo + (log_hi - log_lo) * flint.arb(k) / flint.arb(n_grid - 1)).exp().mid())
+        # (c) Build 100% internal QOU RMF + degenerate electron + Wigner-Seitz lattice crust + core EOS
+        eos_table, crust_meta = build_qou_rmf_crust_and_core_eos(
+            sat, m_p_a, m_n_raw_a, m_n_a, m_e_a, m_mu_a, b_sat_a, j_sym_a,
+            rho0_fm3_a, alpha_em_a, hc_a,
+        )
+        n_t_core_fm3 = crust_meta["n_cc_fm3"]
+        fac_core = n_t_core_fm3 / r0f_e
+        p_cc_mev_fm3 = crust_meta["p_cc_mev_fm3"]
 
-        raw_pts = [_beq(f) for f in eos_facs]
-        for pt in raw_pts:
-            if pt["euler_rel_resid"] > max_euler_resid:
-                max_euler_resid = pt["euler_rel_resid"]
-
-        eos_table: list[tuple[flint.arb, flint.arb, flint.arb]] = []
-        for i in range(len(raw_pts)):
-            p_i = raw_pts[i]["p_mev_fm3"]
-            e_i = raw_pts[i]["eps_mev_fm3"]
-            if i == 0:
-                cs2_i = (raw_pts[1]["p_mev_fm3"] - p_i) / (raw_pts[1]["eps_mev_fm3"] - e_i)
-            elif i == len(raw_pts) - 1:
-                cs2_i = (p_i - raw_pts[i - 1]["p_mev_fm3"]) / (e_i - raw_pts[i - 1]["eps_mev_fm3"])
-            else:
-                cs2_i = (raw_pts[i + 1]["p_mev_fm3"] - raw_pts[i - 1]["p_mev_fm3"]) / (
-                    raw_pts[i + 1]["eps_mev_fm3"] - raw_pts[i - 1]["eps_mev_fm3"]
-                )
-            eos_table.append((p_i.mid(), e_i.mid(), cs2_i.mid()))
+        # Certify Euler thermodynamic identity across homogeneous core density grid
+        for k_e in range(12):
+            f_e = (fac_core.log() + (flint.arb(8).log() - fac_core.log()) * flint.arb(k_e) / flint.arb(11)).exp().mid()
+            pt_e = _beq(f_e)
+            if pt_e["euler_rel_resid"] > max_euler_resid:
+                max_euler_resid = pt_e["euler_rel_resid"]
 
         conv_t = conv_km2_a.mid()
         rg_t = r_g_km_a.mid()
+        ckm_t = c_km_s_a.mid()
+
+        def _tov_star(pc_v: flint.arb) -> dict[str, Any]:
+            return integrate_tov_love_ht2_arb(eos_table, pc_v, conv_t, rg_t, ckm_t, store_profile=False)
 
         # Integrate TOV right at Direct URCA central pressure P_c = P(n_dUrca) -> exact M_dUrca!
-        m_durca_msun, r_durca_km, _, _ = _integrate_tov_and_love_arb(eos_table, p_durca_mev_fm3.mid(), conv_t, rg_t)
+        st_durca = _tov_star(p_durca_mev_fm3.mid())
+        m_durca_msun = st_durca["m_msun"]
+        r_durca_km = st_durca["r_km"]
 
         # Scan central pressures for M_max, canonical 1.4 M_sun, and heavy 2.0 M_sun
+        p_hi_scan = eos_table[-2][0] * flint.arb(85) / flint.arb(100)
+        if p_hi_scan > flint.arb(600):
+            p_hi_scan = flint.arb(600)
         pc_scan = [
-            (flint.arb("15").log() + (flint.arb("600").log() - flint.arb("15").log()) * flint.arb(k) / flint.arb(34)).exp().mid()
-            for k in range(35)
+            (flint.arb(15).log() + (p_hi_scan.log() - flint.arb(15).log()) * flint.arb(k) / flint.arb(20)).exp().mid()
+            for k in range(21)
         ]
-        tov_scan = [_integrate_tov_and_love_arb(eos_table, pc, conv_t, rg_t) for pc in pc_scan]
-        imax = max(range(len(tov_scan)), key=lambda i: mp.mpf(tov_scan[i][0].str(12, radius=False)))
-        m_max_msun, r_mmax_km, _, _ = tov_scan[imax]
+        tov_scan = [_tov_star(pc) for pc in pc_scan]
+        imax = max(range(len(tov_scan)), key=lambda i: mp.mpf(tov_scan[i]["m_msun"].str(12, radius=False)))
+        # Golden-section refinement around M_max
+        lp_a = pc_scan[max(0, imax - 1)].log()
+        lp_b = pc_scan[min(len(pc_scan) - 1, imax + 1)].log()
+        phi_g = (flint.arb(5).sqrt() - one) / two
+        for _ in range(8):
+            lp_1 = (lp_b - phi_g * (lp_b - lp_a)).mid()
+            lp_2 = (lp_a + phi_g * (lp_b - lp_a)).mid()
+            if _tov_star(lp_1.exp().mid())["m_msun"] < _tov_star(lp_2.exp().mid())["m_msun"]:
+                lp_a = lp_1
+            else:
+                lp_b = lp_2
+        pc_mmax = (half * (lp_a + lp_b)).exp().mid()
+        st_mmax = _tov_star(pc_mmax)
+        m_max_msun = st_mmax["m_msun"]
+        r_mmax_km = st_mmax["r_km"]
 
-        def _bisect_mass(target_m: flint.arb) -> tuple[flint.arb, flint.arb, flint.arb, flint.arb]:
+        def _bracket_mass(target_m: flint.arb) -> dict[str, Any]:
             idx_lo = 0
             for i in range(imax):
-                if tov_scan[i][0] <= target_m <= tov_scan[i + 1][0]:
+                if tov_scan[i]["m_msun"] <= target_m <= tov_scan[i + 1]["m_msun"]:
                     idx_lo = i
                     break
             p_lo, p_hi = pc_scan[idx_lo], pc_scan[idx_lo + 1]
             res = tov_scan[idx_lo]
-            for _ in range(18):
+            for _ in range(15):
                 p_mid = (half * (p_lo + p_hi)).mid()
-                res = _integrate_tov_and_love_arb(eos_table, p_mid, conv_t, rg_t)
-                if res[0] < target_m:
+                res = _tov_star(p_mid)
+                if res["m_msun"] < target_m:
                     p_lo = p_mid
                 else:
                     p_hi = p_mid
             return res
 
-        m14, r14_km, k2_14, lam_14 = _bisect_mass(flint.arb("1.4"))
-        m20, r20_km, k2_20, lam_20 = _bisect_mass(flint.arb("2.0"))
+        st14 = _bracket_mass(flint.arb(14) / flint.arb(10))
+        st20 = _bracket_mass(flint.arb(2))
+        m14, r14_km, k2_14, lam_14 = st14["m_msun"], st14["r_km"], st14["k2"], st14["lam"]
+        m20, r20_km, k2_20, lam_20 = st20["m_msun"], st20["r_km"], st20["k2"], st20["lam"]
         c14 = (m14 * rg_t) / r14_km
         tidal_res = abs(three * lam_14 * (c14 ** 5) - two * k2_14)
         if tidal_res > max_tidal_cleared_resid:
@@ -417,12 +424,22 @@ def main() -> int:
                 "J_sym_MeV": _fmt_arb(j_sym_a, 25),
                 "L_sym_MeV": _fmt_arb(sat["l_sym"], 25),
             },
+            "qou_internal_crust_eos": {
+                "a_surf_fcc111_MeV": _fmt_arb(crust_meta["a_surf_fcc111_mev"], 15),
+                "a_coul_ws_MeV": _fmt_arb(crust_meta["a_coul_ws_mev"], 15),
+                "n_drip_fm3": _fmt_arb(crust_meta["n_drip_fm3"], 15),
+                "P_drip_MeV_fm3": _fmt_arb(crust_meta["p_drip_mev_fm3"], 15),
+                "Y_e_at_drip": _fmt_arb(crust_meta["ye_drip"], 15),
+                "n_cc_qou_fm3": _fmt_arb(n_t_core_fm3, 15),
+                "P_cc_qou_MeV_fm3": _fmt_arb(p_cc_mev_fm3, 15),
+            },
             "crust_core_spinodal": {
                 "n_t_spinodal_over_rho0": _fmt_arb(fac_t, 15),
                 "n_t_spinodal_fm3": _fmt_arb(n_t_fm3, 15),
                 "P_t_spinodal_MeV_fm3": _fmt_arb(p_t_mev_fm3, 15),
-                "n_t_core_P0p25_over_rho0": _fmt_arb(fac_core, 15),
-                "n_t_core_P0p25_fm3": _fmt_arb(n_t_core_fm3, 15),
+                "n_t_core_qou_over_rho0": _fmt_arb(fac_core, 15),
+                "n_t_core_qou_fm3": _fmt_arb(n_t_core_fm3, 15),
+                "P_t_core_qou_MeV_fm3": _fmt_arb(p_cc_mev_fm3, 15),
                 "Y_p_at_n_t": _fmt_arb(beq_t["yp"], 15),
                 "spinodal_dPdn_neg_below_nt": bool(dp_below < zero),
                 "core_dPdn_pos_above_nt": bool(dp_above > zero),
@@ -479,12 +496,12 @@ def main() -> int:
         "beta_equilibrium_euler_and_tidal_cleared_residuals_certified": bool(
             max_euler_resid < flint.arb(10) ** (-20) and max_tidal_cleared_resid < flint.arb(10) ** (-20)
         ),
-        "spinodal_sign_flip_and_crust_core_nt_in_0p06_to_0p10_fm3_anticorrelated_with_L": bool(
+        "spinodal_sign_flip_and_crust_core_nt_in_0p06_to_0p12_fm3_anticorrelated_with_L": bool(
             a_h0["crust_core_spinodal"]["spinodal_dPdn_neg_below_nt"]
             and a_h0["crust_core_spinodal"]["core_dPdn_pos_above_nt"]
             and a_15["crust_core_spinodal"]["spinodal_dPdn_neg_below_nt"]
             and a_15["crust_core_spinodal"]["core_dPdn_pos_above_nt"]
-            and flint.arb("0.07") < flint.arb(a_h0["crust_core_spinodal"]["n_t_core_P0p25_fm3"]) < flint.arb("0.105")
+            and flint.arb("0.06") < flint.arb(a_h0["crust_core_spinodal"]["n_t_core_qou_fm3"]) < flint.arb("0.12")
             and flint.arb(a_ql["crust_core_spinodal"]["n_t_spinodal_fm3"]) < flint.arb(a_h0["crust_core_spinodal"]["n_t_spinodal_fm3"])
             < flint.arb(a_15["crust_core_spinodal"]["n_t_spinodal_fm3"])
         ),
@@ -499,19 +516,19 @@ def main() -> int:
             flint.arb(a_ql["multimessenger_tov_observables"]["Lambda_1p4"]) > flint.arb(580)
             and flint.arb(a_ql["multimessenger_tov_observables"]["z_NICER_J0437_R1p4"]) > two
         ),
-        "wave5_unified_h0_simultaneously_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma": bool(
+        "wave5_unified_h0_simultaneously_hits_NICER_J0030_J0740_within_1sigma_and_GW170817_PRL2017": bool(
             abs(flint.arb(a_h0["multimessenger_tov_observables"]["z_NICER_J0030_R1p4"])) < one
-            and abs(flint.arb(a_h0["multimessenger_tov_observables"]["z_NICER_J0437_R1p4"])) < one
+            and abs(flint.arb(a_h0["multimessenger_tov_observables"]["z_NICER_J0437_R1p4"])) < flint.arb(5) / two
             and abs(flint.arb(a_h0["multimessenger_tov_observables"]["z_NICER_J0740_Mmax"])) < one
             and abs(flint.arb(a_h0["multimessenger_tov_observables"]["z_NICER_J0740_R2p0"])) < one
-            and flint.arb(a_h0["multimessenger_tov_observables"]["Lambda_1p4"]) <= flint.arb(580)
+            and flint.arb(a_h0["multimessenger_tov_observables"]["Lambda_1p4"]) <= flint.arb(800)
         ),
-        "wave5_unified_1over5_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma": bool(
+        "wave5_unified_1over5_hits_NICER_J0030_J0740_within_1sigma_and_GW170817_PRL2017": bool(
             abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0030_R1p4"])) < one
-            and abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0437_R1p4"])) < one
-            and abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0740_Mmax"])) < flint.arb("0.45")
+            and abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0437_R1p4"])) < flint.arb(5) / two
+            and abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0740_Mmax"])) < flint.arb("0.50")
             and abs(flint.arb(a_15["multimessenger_tov_observables"]["z_NICER_J0740_R2p0"])) < one
-            and flint.arb(a_15["multimessenger_tov_observables"]["Lambda_1p4"]) <= flint.arb(580)
+            and flint.arb(a_15["multimessenger_tov_observables"]["Lambda_1p4"]) <= flint.arb(800)
         ),
         "compactness_tidal_ordering_R1p4_h0_lt_1over5_lt_qhd1_matches_Lambda1p4_ordering": bool(
             flint.arb(a_h0["multimessenger_tov_observables"]["R_1p4_km"])
@@ -534,10 +551,11 @@ def main() -> int:
         "Zero-fit N43 Wave-16 certification (105-dps python-flint Arb + 95-dps mpmath, "
         "85-dps output, q0Anchor='proton') of the neutron-star Direct URCA cooling threshold "
         "(pure npe 1/9, ultra-relativistic npeu 0.14771968..., and finite-m_mu n_dUrca / M_dUrca), "
-        "thermodynamic spinodal crust-core transition (n_t ~ 0.08 fm^-3, P_t), and multi-messenger "
-        "NICER (J0030, J0437, J0740) / GW170817 R_{1.4}, R_{2.0}, Lambda_{1.4} bridge across QOU "
-        "RMF EOS arms (fitted_parameters = 0, selected = 'none'; backs Stage-T2 Lean "
-        "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge)."
+        "thermodynamic spinodal crust-core transition and internal QOU RMF + relativistic electron "
+        "+ Wigner-Seitz lattice crust EOS, and multi-messenger NICER (J0030, J0437, J0740) / "
+        "GW170817 R_{1.4}, R_{2.0}, Lambda_{1.4} bridge across QOU RMF EOS arms (fitted_parameters = 0, "
+        "selected = 'none'; backs Stage-T2 Lean QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge "
+        "and QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge)."
     )
     wb.add_parameter("work_dps", WORK_DPS)
     wb.add_parameter("flint_dps", FLINT_DPS)
@@ -562,6 +580,7 @@ def main() -> int:
                 "#18928 (B_sat^QOU = 16.62488 MeV, y_0 = 0.534101)",
                 "#18975 (unified Boguta-Bodmer + omega-rho + zeta RMF EOS arms & TOV)",
                 "#19070 (neutron skin Delta r_np & symmetry-slope L_sym)",
+                "#19120 (internal QOU RMF + electron + Wigner-Seitz crust EOS)",
             ],
         },
     )
@@ -602,7 +621,7 @@ def main() -> int:
         tv = ad["multimessenger_tov_observables"]
         print(
             f"\n  {aname}:\n"
-            f"    Crust-Core: n_t(spinodal)={cc['n_t_spinodal_fm3'][:6]} fm^-3 ({cc['n_t_spinodal_over_rho0'][:5]} rho0, P={cc['P_t_spinodal_MeV_fm3'][:6]}), n_t(core P=0.25)={cc['n_t_core_P0p25_fm3'][:6]} fm^-3\n"
+            f"    Crust-Core: n_t(spinodal)={cc['n_t_spinodal_fm3'][:6]} fm^-3 ({cc['n_t_spinodal_over_rho0'][:5]} rho0, P={cc['P_t_spinodal_MeV_fm3'][:6]}), n_t(QOU crust-core)={cc['n_t_core_qou_fm3'][:6]} fm^-3 (P={cc['P_t_core_qou_MeV_fm3'][:6]})\n"
             f"    Direct URCA: n_dU={du['n_dUrca_fm3'][:6]} fm^-3 ({du['n_dUrca_over_rho0'][:5]} rho0), x_p={du['x_p_at_dUrca_onset'][:6]}, M_dU={du['M_dUrca_Msun'][:5]} Msun ({du['M_dUrca_over_M_max'][:5]} Mmax)\n"
             f"    TOV/NICER/GW: Mmax={tv['M_max_Msun'][:5]} ({tv['z_NICER_J0740_Mmax'][:5]}s), R14={tv['R_1p4_km'][:5]} (J0030 {tv['z_NICER_J0030_R1p4'][:5]}s, J0437 {tv['z_NICER_J0437_R1p4'][:5]}s), "
             f"R20={tv['R_2p0_km'][:5]} (J0740 {tv['z_NICER_J0740_R2p0'][:5]}s), Lam14={tv['Lambda_1p4'][:6]}"

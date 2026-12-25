@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:43:27.907958+00:00",
-  "commitSha": "ccb0178e360bcc6df35f69fe82a7552bf48db8a4",
+  "computedAt": "2026-12-25T09:10:35.471878+00:00",
+  "commitSha": "00e308131032e311f3a209a4758cfa999403f277",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -129,14 +129,23 @@
       "tolerance": "0",
       "unit": "flag",
       "source": "Direct PDG (BR/tau)_K / (BR/tau)_pi = 1.336721 vs PDG 1.3367"
+    },
+    {
+      "name": "qou_short_distance_delta_i_half_rg_enhancement_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "QOU 1L/2L QCD RG at M_W^Planch: C_+(m_c)=0.753594, C_-(m_c)=1.76086, C_-/C_+=2.33662 (> 2)"
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 121,
   "computation": "kaon-epsprime-delta-i-half-and-vus-bridge",
   "scriptFile": "kaon_epsprime_delta_i_half_and_vus_bridge_probe.py",
-  "scriptHash": "773e5cb63288",
-  "scriptCommitSha": "ccb0178e360bcc6df35f69fe82a7552bf48db8a4",
+  "scriptHash": "ea40b42ccdda",
+  "scriptCommitSha": "00e308131032e311f3a209a4758cfa999403f277",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -170,7 +179,7 @@
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-13",
+      "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
@@ -182,10 +191,12 @@
         "computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json",
         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
         "computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json",
-        "computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json"
+        "computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json",
+        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+        "computations/standard_model/heavy-quark-unification-rg.witness.json"
       ]
     },
-    "comparison_boundary": {
+    "comparison_boundary_experimental": {
       "hbar_MeV_s": "6.582119569e-22",
       "m_mu_MeV": "105.6583755",
       "m_pip_MeV": "139.57039",
@@ -251,6 +262,10 @@
       "omega_inv_A0_over_A2_short": "22.445887",
       "omega_A2_over_A0_short": "0.044551592",
       "delta_i_half_rate_enhancement_A0_over_A2_sq": "503.81785",
+      "qou_rg_C_plus_mc_85dps": "0.7535935794618404150628975030488072289103253650134783893037705579907100423594505280384",
+      "qou_rg_C_minus_mc_85dps": "1.760863213726557313998897202011648648294875334010783078091503154523542448218871556157",
+      "qou_rg_delta_i_half_C_minus_over_C_plus_85dps": "2.336621836645732507120263313509338270931074386743585388920844302928906598150159798744",
+      "qou_rg_delta_i_half_C_minus_over_C_plus_short": "2.3366218",
       "delta0_minus_delta2_deg_short": "44.56903",
       "R_pm_over_00_exp": "2.2548061",
       "R_pm_over_00_pure_half_with_ps": "1.9709195",

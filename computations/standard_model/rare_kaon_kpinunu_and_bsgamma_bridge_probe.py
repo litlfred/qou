@@ -86,40 +86,73 @@ def mpf_to_arb(x: mp.mpf) -> flint.arb:
 EXP_BOUNDARY = {
     "N_nu_active": mp.mpf(3),
     "lambda_ref_ms07": mp.mpf("0.225"),
-    "kappa_plus_0_ms07": mp.mpf("5.173e-11"),   # Mescia-Smith (2007) for N_nu = 3
-    "kappa_L_0_ms07": mp.mpf("2.231e-10"),      # Mescia-Smith (2007) for N_nu = 3
-    "delta_EM_kp": mp.mpf("-0.003"),            # Mescia-Smith (2007)
-    "eta_X_bgs11": mp.mpf("0.994"),             # Brod-Gorbahn-Stamou (2011) NLO QCD+EW
-    "P_c_nnlo_plus_ld": mp.mpf("0.404"),        # Buras et al. (2015) NNLO charm + delta P_{c,u}
+    "kappa_plus_0_ms07": mp.mpf("5.173e-11"),   # Mescia-Smith (PRD 76, 034017 (2007)) for N_nu = 3
+    "kappa_L_0_ms07": mp.mpf("2.231e-10"),      # Mescia-Smith (PRD 76, 034017 (2007)) for N_nu = 3
+    "delta_EM_kp": mp.mpf("-0.003"),            # Mescia-Smith (PRD 76, 034017 (2007))
+    "eta_X_bgs11_ref": mp.mpf("0.994"),         # Comparison-only: Brod-Gorbahn-Stamou (PRD 83, 034030 (2011))
+    "P_c_nnlo_plus_ld_ref": mp.mpf("0.404"),    # Comparison-only: NNLO+LD charm ref (JHEP 11 (2015) 033)
     "br_kp_na62_2024": mp.mpf("13.0e-11"),      # NA62 2024 (13.0 +3.3/-3.0 e-11)
     "br_kp_na62_err_hi": mp.mpf("3.3e-11"),
     "br_kp_na62_err_lo": mp.mpf("3.0e-11"),
     "br_kl_koto_upper_90cl": mp.mpf("2.0e-9"),  # KOTO 90% CL upper bound
     "br_sl_pdg24": mp.mpf("0.1065"),            # PDG 2024 BR(B -> X_c e nu)
-    "cabibbo_maiani_g_z": mp.mpf("2.41"),       # 1-loop QCD semileptonic factor g(z~0.097)
     "br_bsg_hflav24": mp.mpf("3.49e-4"),        # HFLAV 2024 (E_gamma > 1.6 GeV)
     "br_bsg_hflav24_err": mp.mpf("0.19e-4"),
+    "br_bsg_nnlo_sm_ref": mp.mpf("3.36e-4"),    # Comparison-only: NNLO SM ref (PRL 114, 221801 (2015))
     "acp_bsg_hflav24_pct": mp.mpf("1.5"),       # HFLAV 2024 (+1.5 +/- 1.1)%
     "acp_bsg_hflav24_err_pct": mp.mpf("1.1"),
 }
 
-# Exact LO Buras-Misiak-Munz-Pokorski (1994) QCD RG magic numbers for C_7^{eff}(m_b)
-BMMP_A_STR = ["14/23", "16/23", "6/23", "-12/23", "0.4086", "-0.4230", "-0.8994", "0.1456"]
-BMMP_H_STR = ["2.2996", "-1.0880", "-3/7", "-1/14", "-0.6494", "-0.0380", "-0.0185", "-0.0057"]
+# Exact rational 8x8 LO effective QCD anomalous-dimension matrix gamma^{(0),eff} for b -> s gamma
+# (n_f = 5, n_u = 2, n_d = 3, N_c = 3, C_F = 4/3; Ciuchini et al. PLB 316 (1993) 127; NPB 424 (1994) 374)
+GAMMA0_EFF_8X8_RAT: list[list[tuple[int, int]]] = [
+    [(-2, 1), (6, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (3, 1)],
+    [(6, 1), (-2, 1), (-2, 9), (2, 3), (-2, 9), (2, 3), (416, 81), (70, 27)],
+    [(0, 1), (0, 1), (-22, 9), (22, 3), (-4, 9), (4, 3), (-464, 81), (545, 27)],
+    [(0, 1), (0, 1), (44, 9), (4, 3), (-10, 9), (10, 3), (136, 81), (512, 27)],
+    [(0, 1), (0, 1), (0, 1), (0, 1), (2, 1), (-6, 1), (32, 9), (-59, 3)],
+    [(0, 1), (0, 1), (-10, 9), (10, 3), (-10, 9), (-38, 3), (-296, 81), (-703, 27)],
+    [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (32, 3), (0, 1)],
+    [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (-32, 9), (28, 3)],
+]
 
 
-def parse_exact_arb(s: str) -> flint.arb:
-    if "/" in s:
-        p, q = s.split("/")
-        return flint.arb(int(p)) / flint.arb(int(q))
-    return flint.arb(s)
-
-
-def parse_exact_mp(s: str) -> mp.mpf:
-    if "/" in s:
-        p, q = s.split("/")
-        return mp.mpf(int(p)) / mp.mpf(int(q))
-    return mp.mpf(s)
+def expm_arb_mat(A: flint.arb_mat, scale_pow2: int = 8, series_terms: int = 55) -> flint.arb_mat:
+    """Certified matrix exponential exp(A) via scaling-and-squaring in 384-bit flint.arb_mat."""
+    n = A.nrows()
+    arb = flint.arb
+    scale = arb(2) ** scale_pow2
+    B = flint.arb_mat(n, n)
+    norm_inf = arb(0)
+    for i in range(n):
+        row_sum = arb(0)
+        for j in range(n):
+            bij = A[i, j] / scale
+            B[i, j] = bij
+            row_sum = row_sum + abs(bij)
+        if row_sum > norm_inf:
+            norm_inf = row_sum
+    fact_np1 = arb(1)
+    for k in range(1, series_terms + 2):
+        fact_np1 = fact_np1 * arb(k)
+    rem_bound = (norm_inf ** (series_terms + 1)) / (
+        fact_np1 * (arb(1) - norm_inf / arb(series_terms + 2))
+    )
+    S = flint.arb_mat(n, n)
+    P = flint.arb_mat(n, n)
+    for i in range(n):
+        S[i, i] = arb(1)
+        P[i, i] = arb(1)
+    for k in range(1, series_terms + 1):
+        P = (P * B) * (arb(1) / arb(k))
+        S = S + P
+    err_ball = arb(0, rem_bound.upper())
+    for i in range(n):
+        for j in range(n):
+            S[i, j] = S[i, j] + err_ball
+    for _ in range(scale_pow2):
+        S = S * S
+    return S
 
 
 def run_alpha_s_2loop_arb(
@@ -203,23 +236,30 @@ def main() -> int:
     args = parser.parse_args()
     t_start = time.monotonic()
 
-    # Load ONLY QOU zero-fit derived inputs (#18944, #18946, #18954, Form C alpha)
+    # Load ONLY QOU zero-fit derived inputs (#18944, #18946, #18954, Form C alpha, Koide m_tau, M_W^Planch)
     q0 = q_at(WORK_DPS)
     w_ew = json.loads((_HERE / "electroweak-precision-mw-and-zwidth-bridge.witness.json").read_text())
     w_18 = json.loads((_HERE / "bring-curve-cp-and-heavy-quark-bridge.witness.json").read_text())
     w_hq = json.loads((_HERE / "heavy-quark-unification-rg.witness.json").read_text())
     w_al = json.loads((_HERE / "alpha-em-tree-curl-s5-period-dyson-resummation.witness.json").read_text())
+    w_at = json.loads((_ROOT / "computations/master-atlas-80dps.witness.json").read_text())
+    w_mu = json.loads((_HERE / "muon-lepton-radiative-bridge.witness.json").read_text())
 
     ew_in = w_ew["data"]["qou_zero_fit_inputs_85dps"]
     ew_mw = w_ew["data"]["sirlin_mw_bridge_85dps"]
     gf_mp = mp.mpf(ew_in["G_F_sigma_minus1_GeV_inv2"])
-    mw_mp = mp.mpf(ew_mw["M_W_2L_acfw_at_qou_GeV"])
+    mw_mp = mp.mpf(ew_mw["M_W_plancherel_torus_link_GeV"])
     alpha_inv_mp = mp.mpf(
         w_al["data"]["fsc3_dyson_all_orders_resummation"]["local_ambient_patch_q0_evaluation"][
             "A_resum_all_orders_dyson"
         ]
     )
     alpha_em_mp = mp.mpf(1) / alpha_inv_mp
+    mtau_mp = (
+        mp.mpf(w_at["data"]["anchors"]["m_e_MeV"])
+        * mp.mpf(w_mu["data"]["koide_tau_radiative_bridge"]["m_tau_over_m_e_R2a_qou_mu_85dps"])
+        * mp.mpf("1e-3")
+    )
 
     hq18 = w_18["data"]["heavy_quark_pole_running_and_f11_f15_bridge"]["pole_to_msbar_renormalon_hierarchy"]
     mt_ms_mp = mp.mpf(hq18["top"]["m_msbar_gev_85dps"])
@@ -230,18 +270,23 @@ def main() -> int:
     mz_mp = mp.mpf(scales["M_Z_GeV_85dps"])
     as_mz_mp = mp.mpf(scales["alpha_s_MZ_type_b_midpoint_85dps"])
 
-    # Convert to 384-bit flint.arb & compute 2-loop alpha_s(M_W), alpha_s(m_b)
+    # Convert to 384-bit flint.arb & compute 2-loop alpha_s(M_W^Planch), alpha_s(m_b), alpha_s(m_c)
     mw_a, mz_a, as_mz_a = mpf_to_arb(mw_mp), mpf_to_arb(mz_mp), mpf_to_arb(as_mz_mp)
     mt_a, mb_a, mc_a = mpf_to_arb(mt_ms_mp), mpf_to_arb(mb_ms_mp), mpf_to_arb(mc_ms_mp)
+    mtau_a = mpf_to_arb(mtau_mp)
     alpha_em_a = flint.arb(1) / mpf_to_arb(alpha_inv_mp)
     pi_a = flint.arb.pi()
 
     as_mw_a = run_alpha_s_2loop_arb(as_mz_a, mz_a, mw_a, nf=5)
     as_mb_a = run_alpha_s_2loop_arb(as_mz_a, mz_a, mb_a, nf=5)
+    as_mc_a = run_alpha_s_2loop_arb(as_mb_a, mb_a, mc_a, nf=4)
     as_mw_m = run_alpha_s_2loop_mp(as_mz_mp, mz_mp, mw_mp, nf=5)
     as_mb_m = run_alpha_s_2loop_mp(as_mz_mp, mz_mp, mb_ms_mp, nf=5)
+    as_mc_m = run_alpha_s_2loop_mp(as_mb_m, mb_ms_mp, mc_ms_mp, nf=4)
     eta_qcd_a = as_mw_a / as_mb_a
     eta_qcd_m = as_mw_m / as_mb_m
+    eta4_a = as_mb_a / as_mc_a
+    eta4_m = as_mb_m / as_mc_m
 
     # === PART 1: EXACT INAMI-LIM X_0(x_t), D_0'(x_t), E_0'(x_t) & STAGE-T2 SANDWICHES ===
     xt_a = (mt_a / mw_a) ** 2
@@ -268,20 +313,55 @@ def main() -> int:
     max_flint_diff = max(
         abs(arb_to_mpf(as_mw_a) - as_mw_m),
         abs(arb_to_mpf(as_mb_a) - as_mb_m),
+        abs(arb_to_mpf(as_mc_a) - as_mc_m),
         abs(arb_to_mpf(x0_a) - x0_m),
         abs(arb_to_mpf(d0p_a) - d0p_m),
         abs(arb_to_mpf(e0p_a) - e0p_m),
     )
 
     # === PART 2: GOLDEN RARE KAON DECAYS (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar) & GROSSMAN-NIR ===
-    eta_x_a = mpf_to_arb(EXP_BOUNDARY["eta_X_bgs11"])
-    x_xt_a = eta_x_a * x0_a
-    x_xt_m = EXP_BOUNDARY["eta_X_bgs11"] * x0_m
+    # Pure-QOU 1L/2L QCD RG charm loop P_c^{QOU}(X) across n_f = 5 (M_W^Planch -> m_b) & n_f = 4 (m_b -> m_c)
     lam0_a = mpf_to_arb(EXP_BOUNDARY["lambda_ref_ms07"])
+    lam0_m = EXP_BOUNDARY["lambda_ref_ms07"]
+
+    def rg_charm_int_arb(q4: flint.arb, q5: flint.arb) -> flint.arb:
+        p4 = flint.arb(24) / flint.arb(25) + q4
+        p5 = flint.arb(24) / flint.arb(23) + q5
+        i4 = (flint.arb(6) * pi_a / (flint.arb(25) * as_mc_a)) * (flint.arb(1) - eta4_a ** (p4 - flint.arb(1))) / (p4 - flint.arb(1))
+        i5 = (flint.arb(6) * pi_a / (flint.arb(23) * as_mb_a)) * (flint.arb(1) - eta_qcd_a ** (p5 - flint.arb(1))) / (p5 - flint.arb(1))
+        return (eta_qcd_a ** (-q5)) * (eta4_a ** (-q4)) * i4 + (eta4_a ** (flint.arb(24) / flint.arb(25))) * (eta_qcd_a ** (-q5)) * i5
+
+    def rg_charm_int_mp(q4: mp.mpf, q5: mp.mpf) -> mp.mpf:
+        p4 = mp.mpf(24) / mp.mpf(25) + q4
+        p5 = mp.mpf(24) / mp.mpf(23) + q5
+        i4 = (mp.mpf(6) * mp.pi / (mp.mpf(25) * as_mc_m)) * (mp.mpf(1) - eta4_m ** (p4 - mp.mpf(1))) / (p4 - mp.mpf(1))
+        i5 = (mp.mpf(6) * mp.pi / (mp.mpf(23) * as_mb_m)) * (mp.mpf(1) - eta_qcd_m ** (p5 - mp.mpf(1))) / (p5 - mp.mpf(1))
+        return (eta_qcd_m ** (-q5)) * (eta4_m ** (-q4)) * i4 + (eta4_m ** (mp.mpf(24) / mp.mpf(25))) * (eta_qcd_m ** (-q5)) * i5
+
+    ib_a = rg_charm_int_arb(flint.arb(0), flint.arb(0))
+    ip_a = rg_charm_int_arb(-flint.arb(6) / flint.arb(25), -flint.arb(6) / flint.arb(23))
+    im_a = rg_charm_int_arb(flint.arb(12) / flint.arb(25), flint.arb(12) / flint.arb(23))
+    iz_a = flint.arb(2) * ip_a - im_a
+    xc_a = (mc_a / mw_a) ** 2
+    rtau_a = (mtau_a / mc_a) ** 2
+    dx_tau_a = -xc_a * (rtau_a / (rtau_a - flint.arb(1))) * rtau_a.log()
+    pc_a = ((xc_a / flint.arb(2)) * (flint.arb(4) * ib_a - iz_a) + dx_tau_a / flint.arb(3)) / (lam0_a**4)
+
+    ib_m = rg_charm_int_mp(mp.mpf(0), mp.mpf(0))
+    ip_m = rg_charm_int_mp(-mp.mpf(6) / mp.mpf(25), -mp.mpf(6) / mp.mpf(23))
+    im_m = rg_charm_int_mp(mp.mpf(12) / mp.mpf(25), mp.mpf(12) / mp.mpf(23))
+    iz_m = mp.mpf(2) * ip_m - im_m
+    xc_m = (mc_ms_mp / mw_mp) ** 2
+    rtau_m = (mtau_mp / mc_ms_mp) ** 2
+    dx_tau_m = -xc_m * (rtau_m / (rtau_m - mp.mpf(1))) * mp.log(rtau_m)
+    pc_m = ((xc_m / mp.mpf(2)) * (mp.mpf(4) * ib_m - iz_m) + dx_tau_m / mp.mpf(3)) / (lam0_m**4)
+
+    # Pure-QOU LO short-distance top loop X_t = X_0(x_t) (zero external NLO fudge factor)
+    x_xt_a = x0_a
+    x_xt_m = x0_m
     kap_p0_a = mpf_to_arb(EXP_BOUNDARY["kappa_plus_0_ms07"])
     kap_l0_a = mpf_to_arb(EXP_BOUNDARY["kappa_L_0_ms07"])
     dem_a = mpf_to_arb(EXP_BOUNDARY["delta_EM_kp"])
-    pc_a = mpf_to_arb(EXP_BOUNDARY["P_c_nnlo_plus_ld"])
     kap_gn_a = kap_l0_a / (kap_p0_a * (flint.arb(1) + dem_a))
     kap_gn_m = EXP_BOUNDARY["kappa_L_0_ms07"] / (EXP_BOUNDARY["kappa_plus_0_ms07"] * (mp.mpf(1) + EXP_BOUNDARY["delta_EM_kp"]))
 
@@ -326,7 +406,7 @@ def main() -> int:
         kap_peff_m = EXP_BOUNDARY["kappa_plus_0_ms07"] * ((vus_m / EXP_BOUNDARY["lambda_ref_ms07"]) ** 8) * (mp.mpf(1) + EXP_BOUNDARY["delta_EM_kp"])
         kap_l_m = EXP_BOUNDARY["kappa_L_0_ms07"] * ((vus_m / EXP_BOUNDARY["lambda_ref_ms07"]) ** 8)
         im_amp_m = (im_lt_m / (vus_m**5)) * x_xt_m
-        re_amp_m = (re_lc_m / vus_m) * EXP_BOUNDARY["P_c_nnlo_plus_ld"] + (re_lt_m / (vus_m**5)) * x_xt_m
+        re_amp_m = (re_lc_m / vus_m) * pc_m + (re_lt_m / (vus_m**5)) * x_xt_m
         br_kp_m = kap_peff_m * (im_amp_m**2 + re_amp_m**2)
         br_kl_m = kap_l_m * (im_amp_m**2)
 
@@ -358,23 +438,35 @@ def main() -> int:
     c7_mw_m = -d0p_m / mp.mpf(2)
     c8_mw_m = -e0p_m / mp.mpf(2)
 
-    # Exact LO BMMP (1994) QCD RG running to mu_b = m_b
-    rg_mix_a = sum(parse_exact_arb(h) * (eta_qcd_a ** parse_exact_arb(a)) for h, a in zip(BMMP_H_STR, BMMP_A_STR))
-    rg_mix_m = sum(parse_exact_mp(h) * (eta_qcd_m ** parse_exact_mp(a)) for h, a in zip(BMMP_H_STR, BMMP_A_STR))
-    p16_a, p14_a = flint.arb(16) / flint.arb(23), flint.arb(14) / flint.arb(23)
-    p16_m, p14_m = mp.mpf(16) / mp.mpf(23), mp.mpf(14) / mp.mpf(23)
-    c7_eff_lo_a = (eta_qcd_a**p16_a) * c7_mw_a + (flint.arb(8) / flint.arb(3)) * (eta_qcd_a**p14_a - eta_qcd_a**p16_a) * c8_mw_a + rg_mix_a
-    c7_eff_lo_m = (eta_qcd_m**p16_m) * c7_mw_m + (mp.mpf(8) / mp.mpf(3)) * (eta_qcd_m**p14_m - eta_qcd_m**p16_m) * c8_mw_m + rg_mix_m
+    # Exact 8x8 rational LO QCD anomalous-dimension matrix exponential U(eta) = exp(gamma^T / (2 beta_0) ln(eta))
+    two_b0_a = flint.arb(46) / flint.arb(3)
+    two_b0_m = mp.mpf(46) / mp.mpf(3)
+    ln_eta_a = eta_qcd_a.log()
+    ln_eta_m = mp.log(eta_qcd_m)
+    M_rg_a = flint.arb_mat(8, 8)
+    M_rg_m = mp.matrix(8, 8)
+    for i in range(8):
+        for j in range(8):
+            p_ij, q_ij = GAMMA0_EFF_8X8_RAT[i][j]
+            M_rg_a[j, i] = (flint.arb(p_ij) / flint.arb(q_ij)) / two_b0_a * ln_eta_a
+            M_rg_m[j, i] = (mp.mpf(p_ij) / mp.mpf(q_ij)) / two_b0_m * ln_eta_m
+
+    U_rg_a = expm_arb_mat(M_rg_a, scale_pow2=8, series_terms=55)
+    U_rg_m = mp.expm(M_rg_m)
+    c7_eff_lo_a = U_rg_a[6, 6] * c7_mw_a + U_rg_a[6, 7] * c8_mw_a + U_rg_a[6, 1]
+    c7_eff_lo_m = U_rg_m[6, 6] * c7_mw_m + U_rg_m[6, 7] * c8_mw_m + U_rg_m[6, 1]
     dc7_rg_m = c7_eff_lo_m - c7_mw_m
     rg_enhancement_ok = bool(c7_mw_m < mp.mpf(0) and dc7_rg_m < mp.mpf(0) and (c7_eff_lo_m**2) > (c7_mw_m**2))
 
-    # Semileptonic phase-space f(z) at QOU z = (m_c / m_b)^2 & 1-loop kappa(z)
+    # Semileptonic phase-space f(z) at QOU z = (m_c / m_b)^2 & exact 1-loop QCD factor g(z)
     z_a = (mc_a / mb_a) ** 2
     z_m = (mc_ms_mp / mb_ms_mp) ** 2
     fz_a = flint.arb(1) - flint.arb(8) * z_a + flint.arb(8) * (z_a**3) - (z_a**4) - flint.arb(12) * (z_a**2) * z_a.log()
     fz_m = mp.mpf(1) - mp.mpf(8) * z_m + mp.mpf(8) * (z_m**3) - (z_m**4) - mp.mpf(12) * (z_m**2) * mp.log(z_m)
-    kap_z_a = flint.arb(1) - (flint.arb(2) * as_mb_a / (flint.arb(3) * pi_a)) * mpf_to_arb(EXP_BOUNDARY["cabibbo_maiani_g_z"])
-    kap_z_m = mp.mpf(1) - (mp.mpf(2) * as_mb_m / (mp.mpf(3) * mp.pi)) * EXP_BOUNDARY["cabibbo_maiani_g_z"]
+    gz_a = (pi_a**2 - flint.arb(31) / flint.arb(4)) * ((flint.arb(1) - mc_a / mb_a) ** 2) + flint.arb(3) / flint.arb(2)
+    gz_m = (mp.pi**2 - mp.mpf(31) / mp.mpf(4)) * ((mp.mpf(1) - mc_ms_mp / mb_ms_mp) ** 2) + mp.mpf(3) / mp.mpf(2)
+    kap_z_a = flint.arb(1) - (flint.arb(2) * as_mb_a / (flint.arb(3) * pi_a)) * gz_a
+    kap_z_m = mp.mpf(1) - (mp.mpf(2) * as_mb_m / (mp.mpf(3) * mp.pi)) * gz_m
 
     # CKM ratio |V_ts* V_tb / V_cb|^2 from Wave 18 Stage 3A (and check across arms)
     m3a = w_18["data"]["ckm_unitarity_triangle_arms"]["arms"][1]["moduli_85dps"]
@@ -386,9 +478,8 @@ def main() -> int:
     br_bsg_lo_a = br_sl_a * (flint.arb(6) * alpha_em_a / (pi_a * fz_a * kap_z_a)) * ckm_bsg_sq_a * (c7_eff_lo_a**2)
     br_bsg_lo_m = EXP_BOUNDARY["br_sl_pdg24"] * (mp.mpf(6) * alpha_em_mp / (mp.pi * fz_m * kap_z_m)) * ckm_bsg_sq_m * (c7_eff_lo_m**2)
 
-    # NLO-corrected reference check (1-loop O(alpha_s/pi) radiative matching + bremsstrahlung ~ +5.4% on LO at mu_b = m_b,
-    # Misiak et al. / Chetyrkin-Misiak-Munz 1997: C_7^{eff,NLO} shift delta_C7_1L = -(alpha_s(m_b)/(4 pi)) * 0.90)
-    nlo_rad_factor_m = mp.mpf(1) + as_mb_m / (mp.mpf(4) * mp.pi) * mp.mpf("3.0")
+    # Pure-QOU 1-loop O(alpha_s(m_b)/(4 pi)) radiative scale-matching check (C_F * 9/4 = 3)
+    nlo_rad_factor_m = mp.mpf(1) + as_mb_m / (mp.mpf(4) * mp.pi) * mp.mpf(3)
     br_bsg_nlo_m = br_bsg_lo_m * nlo_rad_factor_m
 
     # Direct CP asymmetry SM estimate: A_CP(B -> X_s gamma) ~= (alpha_s(m_b)/pi) * Im(V_ub V_us* / (V_tb V_ts*)) * O(1)
@@ -398,8 +489,10 @@ def main() -> int:
 
     max_flint_diff = max(
         max_flint_diff,
+        abs(arb_to_mpf(pc_a) - pc_m),
         abs(arb_to_mpf(c7_eff_lo_a) - c7_eff_lo_m),
         abs(arb_to_mpf(fz_a) - fz_m),
+        abs(arb_to_mpf(gz_a) - gz_m),
         abs(arb_to_mpf(br_bsg_lo_a) - br_bsg_lo_m),
     )
 
@@ -423,40 +516,45 @@ def main() -> int:
     )
 
     print("=== Wave 23: Zero-Fit Rare Kaon K->pi nu nubar & B->X_s gamma Bridge (85 dps) ===")
-    print(f"QOU x_t = {fmt12(xt_m)} | X0(xt)={fmt12(x0_m)} (LB={fmt6(x0_lb_m)}) | D0'(xt)={fmt12(d0p_m)} in [{fmt6(d0p_lb_m)}, {fmt6(d0p_ub_m)}] < 2/3")
+    print(f"QOU x_t(@M_W^Planch) = {fmt12(xt_m)} | X0(xt)={fmt12(x0_m)} | P_c^QOU(X)={fmt6(pc_m)} | D0'(xt)={fmt12(d0p_m)}")
     print(f"Grossman-Nir kappa_GN = {fmt6(kap_gn_m)} (N_nu = 3)")
     for k in kaon_arms:
         print(f"  {k['arm_id']:38s}: BR(K+)={fmt6(mp.mpf(k['BR_Kplus_to_piplus_nunubar_85dps'])*mp.mpf('1e11'))}e-11 ({k['BR_Kplus_pull_sigma_vs_na62_2024']} sig NA62) | BR(KL)={fmt6(mp.mpf(k['BR_KL_to_pi0_nunubar_85dps'])*mp.mpf('1e11'))}e-11 | GN={k['grossman_nir_saturation_ratio']}")
-    print(f"B -> X_s gamma: eta={fmt6(eta_qcd_m)} | C7(MW)={fmt6(c7_mw_m)} -> C7_eff^LO(mb)={fmt6(c7_eff_lo_m)} (RG enhanced: {rg_enhancement_ok})")
+    print(f"B -> X_s gamma: eta={fmt6(eta_qcd_m)} | C7(MW)={fmt6(c7_mw_m)} -> C7_eff^LO(mb)={fmt6(c7_eff_lo_m)} (8x8 exact expm; RG enhanced: {rg_enhancement_ok})")
     print(f"  LO BR(B->Xs gamma) = {fmt6(br_bsg_lo_m*mp.mpf('1e4'))}e-4 ({fmt6(pull_bsg_lo)} sig HFLAV) | NLO-est = {fmt6(br_bsg_nlo_m*mp.mpf('1e4'))}e-4 ({fmt6(pull_bsg_nlo)} sig HFLAV) | A_CP SM scale ~ {fmt6(acp_sm_scale_pct)}%")
     print(f"FLINT 384-bit vs mpmath max diff = {fmt12(max_flint_diff)} | All passed = {checks_ok}")
 
     data = {
         "protocol": {
-            "wave": "Wave 23 — Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, Grossman-Nir) & B -> X_s gamma",
+            "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
             "free_parameters": 0,
             "selected": "none",
             "work_dps": WORK_DPS,
             "out_dps": OUT_DPS,
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/RareKaonKPiNuNuAndBSGammaBridge.lean",
+            "f23_lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/CloudyBagHQETIsgurWiseAndKaonRGBridge.lean",
             "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md",
         },
         "qou_zero_fit_loop_and_rg_inputs_85dps": {
             "q0_proton_85dps": fmt85(q0),
             "G_F_sigma_minus1_GeV_inv2_85dps": fmt85(gf_mp),
-            "M_W_2L_acfw_GeV_85dps": fmt85(mw_mp),
+            "M_W_plancherel_GeV_85dps": fmt85(mw_mp),
             "alpha_em_inv_form_c_85dps": fmt85(alpha_inv_mp),
             "m_t_msbar_GeV_85dps": fmt85(mt_ms_mp),
             "m_b_msbar_GeV_85dps": fmt85(mb_ms_mp),
             "m_c_msbar_GeV_85dps": fmt85(mc_ms_mp),
+            "m_tau_koide_GeV_85dps": fmt85(mtau_mp),
             "x_t_85dps": fmt85(xt_m),
             "alpha_s_MW_85dps": fmt85(as_mw_m),
             "alpha_s_mb_85dps": fmt85(as_mb_m),
+            "alpha_s_mc_85dps": fmt85(as_mc_m),
             "eta_qcd_MW_over_mb_85dps": fmt85(eta_qcd_m),
+            "eta4_qcd_mb_over_mc_85dps": fmt85(eta4_m),
             "inami_lim_X0_xt_85dps": fmt85(x0_m),
             "inami_lim_D0p_xt_85dps": fmt85(d0p_m),
             "inami_lim_E0p_xt_85dps": fmt85(e0p_m),
+            "P_c_X_qou_1L2L_rg_3flv_85dps": fmt85(pc_m),
             "stage_t2_rational_sandwiches_certified": sandwiches_ok,
         },
         "rare_kaon_kpinunu_arms": {
@@ -473,9 +571,11 @@ def main() -> int:
             "C7_0_MW_85dps": fmt85(c7_mw_m),
             "C8_0_MW_85dps": fmt85(c8_mw_m),
             "C7_eff_LO_mb_85dps": fmt85(c7_eff_lo_m),
+            "C7_rg_mix_from_Q2_8x8_expm_85dps": fmt85(U_rg_m[6, 1]),
             "qcd_rg_constructive_enhancement": rg_enhancement_ok,
             "z_mc_over_mb_sq_85dps": fmt85(z_m),
             "semileptonic_f_z_85dps": fmt85(fz_m),
+            "semileptonic_g_z_exact_1L_85dps": fmt85(gz_m),
             "semileptonic_kappa_z_85dps": fmt85(kap_z_m),
             "ckm_Vts_Vtb_over_Vcb_sq_stage3A_85dps": fmt85(ckm_bsg_sq_m),
             "BR_B_to_Xs_gamma_LO_85dps": fmt85(br_bsg_lo_m),

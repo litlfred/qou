@@ -226,7 +226,7 @@ def evaluate_ckm_arm(
     delta_ckm_rad = mp.atan2(sin_delta, cos_delta)
     delta_ckm_deg = delta_ckm_rad * deg_per_rad
 
-    # Exact Buras-Wolfenstein invariants (lambda, A, rho_bar, eta_bar)
+    # Exact Wolfenstein-apex CKM invariants (lambda, A, rho_bar, eta_bar; PRD 50, 3433 (1994))
     lam_w = abs(v_mat[0, 1]) / mp.sqrt(abs(v_mat[0, 0]) ** 2 + abs(v_mat[0, 1]) ** 2)
     a_w = (abs(v_mat[1, 2]) / lam_w**2) * mp.sqrt(one - lam_w**2) / c13
     apex_z = -(v_mat[0, 0] * mp.conj(v_mat[0, 2])) / (v_mat[1, 0] * mp.conj(v_mat[1, 2]))

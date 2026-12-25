@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -85,8 +85,21 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
 OUT_DPS = 85
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "ew_and_quark_masses": "PDG 2024 (Phys. Rev. D 110 (2024) 030001)",
+    "neutrino_splittings": "NuFIT 6.0 (JHEP 12 (2024) 216)",
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All PDG 2024, NuFIT 6.0, AME2020, and NUBASE2020 values enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_predicted_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and core QOU binding energies (F30 drained)."
+    ),
+}
 
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
@@ -759,12 +772,11 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
 
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
-    m_p_pred, _ = proton_neutron_mass_mev()
+    m_p_pred, m_n_pred = proton_neutron_mass_mev()
     set_compute_dps(WORK_DPS)
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
 
@@ -933,7 +945,6 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     beta_1009: list[tuple[int, int, int, mp.mpf]] = []
     emitters_1051: list[tuple[int, int, int, mp.mpf]] = []
@@ -1161,17 +1172,11 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
         zd, nd, ad = zp - 2, np_ - 2, ap - 4
         ep_ame = ame_by_zn[(zp, np_)]
         ed_ame = ame_by_zn[(zd, nd)]
-        q_ame = (
+        q_exp = (
             mp.mpf(str(ep_ame["mass_excess_keV"]))
             - mp.mpf(str(ed_ame["mass_excess_keV"]))
             - mp.mpf(str(ea_he4["mass_excess_keV"]))
         ) / thousand
-        m_d_nuc = (
-            mp.mpf(ad) * u_mev
-            + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-            - mp.mpf(zd) * m_e_codata
-        )
-        mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
         b2_dau = (
             cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
             if ad > 208
@@ -1189,9 +1194,9 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
             "N": np_,
             "A": ap,
             "zd": zd,
+            "nd": nd,
             "ad": ad,
-            "q_ame": q_ame,
-            "mu_mev": mu_mev,
+            "q_exp": q_exp,
             "b2_dau": b2_dau,
             "s_bcs": s_bcs,
             "t_exp_s": t_exp_s,
@@ -1243,13 +1248,20 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
             bench6_out: dict[str, Any] = {}
             abs_dex_all6: list[mp.mpf] = []
             abs_dex_over4: list[mp.mpf] = []  # 214Po, 222Rn, 226Ra, 238U (open-shell actinides above N=128)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - nb_map[(2, 2)]
             for nm, _, _, _ in canon6_specs:
                 m6 = canon6_meta[nm]
                 zp, np_ = m6["Z"], m6["N"]
+                zd, nd, ad = m6["zd"], m6["nd"], m6["ad"]
                 d_be_a = delta_be_qalpha_mev(prof_key, zp)
                 q_pred = bare_qalpha_peel(nb_map, zp, np_) + d_be_a
+                with mp.workdps(WORK_DPS):
+                    b_d_qou = mp.mpf(ad) * a_vol_tfcg + nb_map[(zd, nd)]
+                    m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - b_d_qou
+                    mu_qou = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
                 wkb = froman_prolate_wkb_half_life(
-                    m6["zd"], m6["ad"], q_pred, m6["mu_mev"], m6["b2_dau"],
+                    zd, ad, q_pred, mu_qou, m6["b2_dau"],
                     r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s,
                 )
                 t_bcs_s = wkb["T_half_prolate_s"] / m6["s_bcs"]
@@ -1261,10 +1273,11 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
                     "Z": zp,
                     "N": np_,
                     "A": m6["A"],
-                    "Q_alpha_AME_MeV": fmt(m6["q_ame"], OUT_DPS),
+                    "Q_alpha_exp_MeV": fmt(m6["q_exp"], OUT_DPS),
                     "delta_Be_alpha_keV": fmt(d_be_a * thousand, OUT_DPS),
                     "Q_alpha_predicted_MeV": fmt(q_pred, OUT_DPS),
-                    "Q_alpha_rel_err_pct": fmt((q_pred - m6["q_ame"]) / m6["q_ame"] * hundred, 20),
+                    "Q_alpha_rel_err_pct": fmt((q_pred - m6["q_exp"]) / m6["q_exp"] * hundred, 20),
+                    "mu_reduced_QOU_MeV": fmt(mu_qou, OUT_DPS),
                     "T_half_exp_s": fmt(m6["t_exp_s"], 25),
                     "T_half_prolate_BCS_s": fmt(t_bcs_s, OUT_DPS),
                     "dex_prolate_BCS": fmt(dex_v, 25),
@@ -1391,6 +1404,7 @@ def main() -> int:
     wb.add_data("stage_t2_identities", clean_stage_t2)
     wb.add_data("coupled_beyond_sm_system", clean_beyond_sm)
     wb.add_data("neutral_atomic_comparison_boundary", clean_atomic)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     wb.add_assertion(
         "stage_t2_coupled_3stage_rg_and_tfsd_superadditivity_identities_exact",
