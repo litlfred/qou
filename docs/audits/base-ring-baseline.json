@@ -943,7 +943,7 @@
   },
   "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
    "field-class": 4,
-   "field-tactic": 6
+   "field-tactic": 3
   },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
    "field-class": 1,
@@ -967,7 +967,7 @@
   },
   "QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
    "field-class": 1,
-   "field-tactic": 7
+   "field-tactic": 1
   },
   "QOU/Confinement/GammaGammaFourStrandPureBound.lean": {
    "field-tactic": 5
@@ -1000,20 +1000,17 @@
    "field-tactic": 6
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
-   "field-class": 2,
-   "field-tactic": 11
+   "field-class": 2
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1,
    "field-tactic": 6
   },
   "QOU/Confinement/QBetaChiralityReduction.lean": {
-   "field-class": 2,
-   "field-tactic": 11
+   "field-class": 2
   },
   "QOU/Confinement/RightLineTraceObstruction.lean": {
-   "field-class": 2,
-   "field-tactic": 28
+   "field-class": 2
   },
   "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
    "field-tactic": 1
@@ -1678,8 +1675,7 @@
    "field-tactic": 1
   },
   "QOU/Observations/ElectronUnitSplit.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/Observations/FiniteJetNormPoleOrder.lean": {
    "field-class": 1,
@@ -1693,8 +1689,7 @@
    "field-tactic": 4
   },
   "QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
-   "field-class": 8,
-   "field-tactic": 21
+   "field-class": 8
   },
   "QOU/Observations/QCltCut.lean": {
    "field-class": 2
