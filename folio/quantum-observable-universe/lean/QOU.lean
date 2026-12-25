@@ -4990,6 +4990,7 @@ import QOU.StandardModel.RankTwoColourJunction
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorDegenerate
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorInstance
+import QOU.StandardModel.RankTwoColourJunction.RankOneSplit
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
