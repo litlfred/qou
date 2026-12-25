@@ -123,9 +123,9 @@ def verify_stage_t2_symbolic() -> dict[str, str]:
 
 
 def jezabek_kuhn_f_exact_arb(y: flint.arb) -> flint.arb:
-    """Exact closed-form finite-M_W Jezabek-Kuhn (Nucl. Phys. B 314, 1 (1989)) /
-    Fischer-Groote-Korner-Mauser (PRD 63, 031501 (2001), Eq. 14) NLO QCD suppression
-    function f_JK(y) for y = M_W^2 / m_t^2 in (0, 1), such that
+    """Exact closed-form finite-M_W 1-loop QCD suppression function f_JK(y)
+    (QOUSubstrateElectroweakContinuumBridge Pillar 3 / FGKM PRD 63, 031501 (2001), Eq. 14)
+    for y = M_W^2 / m_t^2 in (0, 1), such that
     Gamma_NLO / Gamma_0 = 1 - (2 * alpha_s / (3 * pi)) * f_JK(y).
     Satisfies lim_{y->0} f_JK(y) = 2*pi^2/3 - 5/2 = 4.079736..."""
     pi = flint.arb.pi()
@@ -277,7 +277,7 @@ def main() -> None:
     G_born_mb_qou = track(G_goldstone * P_yz_qou)
     G_born_mb_pdg = track(G_goldstone * P_yz_pdg)
 
-    # Exact NLO QCD Jezabek-Kuhn (asymptotic y->0 vs exact finite-y)
+    # Exact 1L NLO QCD top-width suppression (QOUSubstrateElectroweakContinuumBridge Pillar 3: asymptotic y->0 vs exact finite-y)
     f_JK_asym = track((flint.arb(2) * pi_arb * pi_arb) / flint.arb(3) - flint.arb(5) / flint.arb(2))
     f_JK_exact = track(jezabek_kuhn_f_exact_arb(y))
     delta_qcd_1L_asym = track(-(flint.arb(2) * alpha_s_mt_4L / (flint.arb(3) * pi_arb)) * f_JK_asym)
@@ -470,7 +470,7 @@ def main() -> None:
     )
     wb.set_description(
         "Gap #9 Wave-23: 115/85-dps flint.arb + mpmath zero-fit certification of "
-        "top-quark total width Gamma_t (LO + exact finite-M_W Jezabek-Kuhn NLO QCD + "
+        "top-quark total width Gamma_t (LO + exact finite-M_W NLO QCD via QOU EW continuum bridge + "
         "BCST/GLZ NNLO QCD + QOU 2L pole m_b + Denner-Sack NLO EW + off-shell W), "
         "exact Goldstone-equivalence longitudinal dominance (F_0 = 0.6974 > 1/2), "
         "99.83% third-row CKM completeness R_b^top = |V_tb|^2 across all 6 QOU CKM arms, "
@@ -546,7 +546,7 @@ def main() -> None:
         expected=arb_fmt(up_dG_tot_fgkm),
         tolerance="1e-82",
         unit="dimensionless",
-        source="Exact equivalence: Jezabek-Kuhn (1989) f_JK(y) == FGKM (2001) Eq.14 (#19040)",
+        source="Exact equivalence: QOUSubstrateElectroweakContinuumBridge f_JK(y) == FGKM (2001) Eq.14 (#19040)",
     )
     wb.add_assertion(
         name="nlo_qcd_finite_MW_softening_sandwich_strict",
@@ -617,6 +617,12 @@ def main() -> None:
         },
     )
     wb.add_data("sympy_stage_t2_checks", sym_checks)
+    wb.add_data("qou_substrate_electroweak_continuum_bridge", {
+        "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+        "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+        "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+        "pillars_used": ["Pillar3_Top_Goldstone_Helicity"],
+    })
     wb.add_data(
         "goldstone_equivalence_and_phase_space_85dps",
         {

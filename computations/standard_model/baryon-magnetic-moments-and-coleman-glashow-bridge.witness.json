@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:59:52.826786+00:00",
-  "commitSha": "1f9fe557751081313fe6a88396b999ae384746fb",
+  "computedAt": "2026-12-25T10:14:36.310921+00:00",
+  "commitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "assertions": [
     {
       "name": "All 8 SymPy exact Coleman-Glashow, Okubo-Franklin, Lambda-Sigma0, and SU(3) identities have zero defect",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 91,
+  "durationMs": 113,
   "computation": "baryon-magnetic-moments-and-coleman-glashow-bridge",
   "scriptFile": "baryon_magnetic_moments_and_coleman_glashow_bridge_probe.py",
-  "scriptHash": "8a9872d24088",
-  "scriptCommitSha": "1f9fe557751081313fe6a88396b999ae384746fb",
+  "scriptHash": "2c1c99d48776",
+  "scriptCommitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -558,7 +558,67 @@
       "out_dps": 85,
       "max_arb_ball_radius": "1.28184e-103"
     },
-    "elapsed_ms": 574
+    "elapsed_ms": 696,
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published PDG 2024 & CODATA 2022 baryon magnetic moments recorded strictly for zero-fit comparison; NEVER fitted.",
+      "benchmarks": {
+        "mu_p_muN": {
+          "value": "2.79284734463",
+          "uncertainty": "0.00000000082",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_n_muN": {
+          "value": "-1.91304273",
+          "uncertainty": "0.00000045",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_Lambda_muN": {
+          "value": "-0.613",
+          "uncertainty": "0.004",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Sigma_plus_muN": {
+          "value": "2.458",
+          "uncertainty": "0.010",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Sigma_minus_muN": {
+          "value": "-1.160",
+          "uncertainty": "0.025",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Xi0_muN": {
+          "value": "-1.250",
+          "uncertainty": "0.014",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Xi_minus_muN": {
+          "value": "-0.6507",
+          "uncertainty": "0.0025",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Omega_minus_muN": {
+          "value": "-2.02",
+          "uncertainty": "0.05",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_LambdaSigma0_muN": {
+          "value": "-1.61",
+          "uncertainty": "0.08",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

@@ -589,6 +589,20 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024, CODATA 2022 & FLAG 2024 nucleon axial/magnetic benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "g_A_nucleon": {"value": "1.2754", "uncertainty": "0.0013", "unit": "dimensionless", "citation": "PDG 2024 (free-neutron beta decay asymmetry)"},
+                    "g_A_FLAG2024": {"value": "1.265", "uncertainty": "0.020", "unit": "dimensionless", "citation": "FLAG 2024 Nf=2+1+1 lattice comparison benchmark"},
+                    "mu_p_muN": {"value": "2.79284734463", "uncertainty": "0.00000000082", "unit": "mu_N", "citation": "CODATA 2022 / PDG 2024"},
+                    "mu_n_muN": {"value": "-1.91304273", "uncertainty": "0.00000045", "unit": "mu_N", "citation": "CODATA 2022 / PDG 2024"},
+                    "mu_p_over_mu_n": {"value": "-1.45989805", "uncertainty": "0.00000034", "unit": "dimensionless", "citation": "CODATA 2022 / PDG 2024"},
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)}")
     return 0

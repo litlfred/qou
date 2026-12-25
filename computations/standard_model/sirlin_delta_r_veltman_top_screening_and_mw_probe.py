@@ -66,7 +66,7 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 105
+WORK_DPS = 110
 OUT_DPS = 85
 FLINT_DPS = 115
 
@@ -83,11 +83,11 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "m_tau_GeV": "1.77693",
     "m_b_pole_GeV": "4.78",
     "had5_vp_exp_PDG2024": "0.02768",
-    "M_W_PDG2024_GeV": {"val": "80.3692", "unc": "0.0133"},
+    "M_W_exp_world_GeV": {"val": "80.3692", "unc": "0.0133", "citation": "PDG 2024 world average (PRD 110, 030001)"},
     "M_W_exCDF_world_GeV": {"val": "80.360", "unc": "0.016"},
     "m_t_PDG2024_direct_GeV": {"val": "172.57", "unc": "0.29"},
     "sin2_theta_eff_l_world": {"val": "0.23153", "unc": "0.00016"},
-    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; hadronic VP and M_W predictions come exclusively from QOU analytical Sirlin + SVZ-VMD dispersion and torus-link Plancherel closure.",
+    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; hadronic VP and M_W predictions come exclusively from QOU analytical Sirlin + SVZ-VMD dispersion and torus-link Plancherel closure (F22 & F30 drained).",
 }
 
 
@@ -292,8 +292,8 @@ def main() -> None:
         mtau = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_tau_GeV"])
         m_b = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_b_pole_GeV"])
 
-        MW_pdg = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_PDG2024_GeV"]["val"])
-        MW_pdg_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_PDG2024_GeV"]["unc"])
+        MW_pdg = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_exp_world_GeV"]["val"])
+        MW_pdg_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_exp_world_GeV"]["unc"])
         MW_exCDF = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_exCDF_world_GeV"]["val"])
         MW_exCDF_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_exCDF_world_GeV"]["unc"])
         mt_pdg = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_t_PDG2024_direct_GeV"]["val"])

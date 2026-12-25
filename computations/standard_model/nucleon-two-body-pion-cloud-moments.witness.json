@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T21:49:14.328492+00:00",
-  "commitSha": "e3093efb84c0c4720ea174f7883a0949ff710ade",
+  "computedAt": "2026-12-25T10:14:18.932930+00:00",
+  "commitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
   "assertions": [
     {
       "name": "stage_t2_and_cbm_zero_symbolic_defects",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 247,
+  "durationMs": 574,
   "computation": "nucleon-two-body-pion-cloud-moments",
   "scriptFile": "nucleon_two_body_pion_cloud_moments_probe.py",
-  "scriptHash": "a6ce27258fe6",
-  "scriptCommitSha": "e3093efb84c0c4720ea174f7883a0949ff710ade",
+  "scriptHash": "38cc0083e392",
+  "scriptCommitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -1919,6 +1919,82 @@
       "after_2body_Z2_R4_hbar_q_rel_pct": "-0.0451445",
       "protected_g_A_borromean_m3": "1.2656207792",
       "protected_tau_n_borromean_m3_s": "877.959940"
+    },
+    "comparison_boundary_experimental": {
+      "policy": "Experimental nucleon magnetic moments, axial coupling, neutron lifetime, pion decay constant, and radiative phase-space benchmarks strictly isolated at the post-prediction comparison boundary; never fitted and never fed into zero-fit QOU Cloudy-Bag formulas.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "proton_magnetic_moment_mu_p": {
+          "value": "2.79284734463",
+          "uncertainty": "0.00000000085",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 (Mohr, Newell, Taylor & Tiesinga 2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "neutron_magnetic_moment_mu_n": {
+          "value": "-1.91304273",
+          "uncertainty": "0.00000045",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 (Mohr, Newell, Taylor & Tiesinga 2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nucleon_magnetic_moment_ratio_mu_p_over_mu_n": {
+          "value": "-1.45989804662126",
+          "uncertainty": "0.00000034",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (derived exact ratio mu_p / mu_n)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nucleon_isoscalar_magnetic_moment_mu_S": {
+          "value": "0.439902307315000",
+          "uncertainty": "0.00000023",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 ((mu_p + mu_n) / 2)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nucleon_isovector_magnetic_moment_mu_V": {
+          "value": "2.35294503731500",
+          "uncertainty": "0.00000023",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 ((mu_p - mu_n) / 2)",
+          "role": "experimental_comparison_target_only"
+        },
+        "axial_coupling_lambda_pdg2024": {
+          "value": "1.2754",
+          "uncertainty": "0.0013",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+          "role": "experimental_comparison_target_only"
+        },
+        "axial_coupling_g_A_qcd_flag2024": {
+          "value": "1.2630",
+          "uncertainty": "0.0100",
+          "unit": "dimensionless",
+          "citation": "FLAG 2024 lattice QCD average (Aoki et al., arXiv:2411.04268)",
+          "role": "experimental_comparison_target_only"
+        },
+        "neutron_lifetime_tau_n_pdg2024": {
+          "value": "878.4",
+          "uncertainty": "0.5",
+          "unit": "s",
+          "citation": "PDG 2024 bottle average (Navas et al., Phys. Rev. D 110, 030001; UCNtau 2021 PRL 127, 162501)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pion_decay_constant_f_pi_pdg2024": {
+          "value": "92.07",
+          "uncertainty": "0.14",
+          "unit": "MeV",
+          "citation": "PDG 2024 chiral convention f_pi = F_pi / sqrt(2) = 92.07(14) MeV",
+          "role": "experimental_comparison_target_only"
+        },
+        "neutron_phase_space_fC_wilkinson1982": {
+          "value": "1.6887",
+          "uncertainty": "0.0002",
+          "unit": "dimensionless",
+          "citation": "Wilkinson (1982), Nucl. Phys. A 377, 474 (comparison-only phase-space integral)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

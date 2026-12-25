@@ -867,6 +867,82 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), "
+            "DOI:10.1103/PhysRevD.110.030001"
+        )
+        _flag21_cit = (
+            "Y. Aoki et al. (Flavour Lattice Averaging Group - FLAG), FLAG Review 2021, "
+            "Eur. Phys. J. C 82, 869 (2022), arXiv:2111.09849, "
+            "DOI:10.1140/epjc/s10052-022-10536-1"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 strong-coupling/threshold benchmarks and FLAG 2021 lattice Lambda_MSbar^(3) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "alpha_s_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_s_mtau": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_mtau"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_mtau_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "lambda_msbar_nf3_mev": {
+                        "value": COMPARISON_BOUNDARY["flag2021_lambda_msbar_nf3_mev"],
+                        "uncertainty": COMPARISON_BOUNDARY["flag2021_lambda_msbar_nf3_unc_mev"],
+                        "units": "MeV",
+                        "dataset": "FLAG 2021 (Nf=3 lattice QCD average)",
+                        "citation": _flag21_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_c_msbar_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mc_msbar_mev"],
+                        "uncertainty": "4.6",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_b_msbar_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mb_msbar_mev"],
+                        "uncertainty": "7",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "M_Z_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_MZ_mev"],
+                        "uncertainty": "2.1",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_tau_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mtau_mev"],
+                        "uncertainty": "0.12",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)}")
     return 0

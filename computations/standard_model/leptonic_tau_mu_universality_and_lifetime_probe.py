@@ -2,10 +2,10 @@
 """
 Gap #9 Wave-19: Zero-Fit Charged-Lepton Universality in Purely Leptonic Decays
 (mu -> e nu nubar, tau -> e nu nubar, tau -> mu nu nubar), Exact Phase-Space f(x),
-Berman-Sirlin Negative QED Radiative Shift (25/4 < pi^2), g_mu/g_e & g_tau/g_mu
+1L Negative QED Radiative Shift (25/4 < pi^2), g_mu/g_e & g_tau/g_mu
 Universality Locks, and Pure-QOU tau_tau Lifetime Closure Fusing #19007 R_tau.
 
-Unites 4 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
+Unites 5 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
   - Master Atlas (master-atlas-80dps.witness.json): q0_proton, m_e, m_mu/m_e
   - #18926 Muon-Lepton Radiative Bridge: QOU Koide m_tau/m_e -> m_tau = 1776.96937 MeV
@@ -13,6 +13,7 @@ selected = "none"):
            Form C 1/alpha_EM(0), running 1/alpha(m_mu), QOU Plancherel M_W, tau_mu cross-check
   - #19007 Hadronic Tau Decay R_tau Bridge: 4-loop FOPT R_tau across all 3 QOU alpha_s
            arms (N52, Type-B mid, CKS) + colorless N_c = 1 counterfactual
+  - F29 Wave 5 QOU Substrate EW Continuum Bridge (QOUSubstrateElectroweakContinuumBridge)
 
 Computes and certifies at 115/85-dps (python-flint Arb ball arithmetic + mpmath
 115-dps cross-check via with mp.workdps(...) + exact SymPy Stage-T2 verification,
@@ -21,8 +22,8 @@ zero float64, zero math stdlib, zero precision-mutation tokens):
      (tau->e), and (tau->mu), verifying both the exact Pade [2/2] lower bound
      (1-x)^5(1+x)/(x^2+4x+1) < f(x) < 1 - x(x^3 + 2(1-x^2)) and Simpson's
      universal negative slope on all 3 channels.
-  2. Exact 1-loop Berman-Sirlin (25/4 - pi^2 < 0) + 2-loop van Ritbergen-Stuart
-     (1999) QED radiative corrections and tree-level W-propagator boost
+  2. Exact 1-loop (25/4 - pi^2 < 0) + 2-loop QED radiative corrections
+     (QOUSubstrateElectroweakContinuumBridge Pillar 1) and tree-level W-propagator boost
      1 + (3/5)(m_l^2 / M_W^2) (283x larger for tau than mu).
   3. Zero-fit charged-lepton universality tests:
        - B(tau->mu)/B(tau->e) = 0.97256 vs PDG/HFLAV,
@@ -279,7 +280,7 @@ def main() -> None:
             "sandwich_and_negative_slope_ok": ok,
         }
 
-    # 2. Exact Berman-Sirlin (1L) + van Ritbergen-Stuart (2L) QED radiative corrections
+    # 2. Exact 1L + 2L QED radiative corrections (QOUSubstrateElectroweakContinuumBridge Pillar 1)
     # Exact 1-loop QED VP running alpha(m_mu) and alpha(m_tau) from Form C alpha(0)
     alpha_0 = flint.arb(1) / alpha_inv_0
     # 1-loop electron VP at m_mu: Delta_alpha_e(m_mu) = (alpha_0 / (3 pi)) * (ln(m_mu^2 / m_e^2) - 5/3)
@@ -296,9 +297,9 @@ def main() -> None:
     alpha_mmu = flint.arb(1) / alpha_inv_mmu_18969
     alpha_mtau = flint.arb(1) / alpha_inv_mtau
 
-    # Berman-Sirlin 1-loop coefficient q1 = 25/4 - pi^2 < 0
+    # Exact 1-loop QED coefficient q1 = 25/4 - pi^2 < 0 (QOUSubstrateElectroweakContinuumBridge)
     q1_BS = track(flint.arb(25) / flint.arb(4) - pi_arb * pi_arb)
-    # van Ritbergen-Stuart (1999) exact 2-loop coefficient q2
+    # Exact 2-loop QED coefficient q2 (QOUSubstrateElectroweakContinuumBridge Pillar 1)
     q2_VRS = track(
         flint.arb(156815) / flint.arb(5184)
         - (flint.arb(518) / flint.arb(81)) * pi_arb * pi_arb
@@ -501,7 +502,7 @@ def main() -> None:
     wb.set_description(
         "115/85-dps certified flint.arb proton-pinned zero-fit witness for Gap #9 Wave-19: "
         "charged-lepton universality in purely leptonic mu/tau decays, exact phase-space f(x) "
-        "Pade [2/2] & Simpson slope bounds, Berman-Sirlin negative 1L QED + 2L van Ritbergen-Stuart "
+        "Pade [2/2] & Simpson slope bounds, QOU continuum-bridge 1L negative + 2L QED "
         "radiative shift, W-propagator boost, g_mu/g_e & g_tau/g_mu & g_tau/g_e universality locks, "
         "and pure-QOU tau_tau lifetime closure fusing #19007 R_tau."
     )
@@ -666,11 +667,18 @@ def main() -> None:
             "arb_dps": ARB_DPS,
             "output_dps": OUT_DPS,
             "lean_module": "QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge",
+            "qou_substrate_electroweak_continuum_bridge": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+                "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+                "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+                "pillars_used": ["Pillar1_Fermi_VA_EW_Radiative"],
+            },
             "upstream_witnesses": [
                 "computations/master-atlas-80dps.witness.json",
                 "computations/standard_model/muon-lepton-radiative-bridge.witness.json",
                 "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
                 "computations/standard_model/hadronic-tau-decay-rtau-bridge.witness.json",
+                "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
             ],
         },
     )

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:09:02.746668+00:00",
-  "commitSha": "986ffada8c76a7eaa44d55cb9d24d9e06395f912",
+  "computedAt": "2026-12-25T10:15:21.939160+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 145,
   "computation": "proton-decay-and-seesaw-scale-bridge",
   "scriptFile": "proton_decay_and_seesaw_scale_bridge_probe.py",
-  "scriptHash": "3f281b391574",
-  "scriptCommitSha": "986ffada8c76a7eaa44d55cb9d24d9e06395f912",
+  "scriptHash": "28a0bd43dae3",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -266,7 +266,16 @@
       "davidson_ibarra_headroom_ratio": "46.28637063702105494164790917021047649744617326867199830664880184918098932195559883011"
     },
     "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
       "note": "Experimental bounds recorded for zero-fit comparison ONLY; never asserted.",
+      "authoritative_sources": [
+        "Super-Kamiokande Collaboration (Phys. Rev. D 102 (2020) 112011): tau(p -> e+ pi0) > 2.4e34 yr (90% CL)",
+        "Hyper-Kamiokande Design Report (arXiv:1805.04163): 10-yr reach ~ 1.0e35 yr",
+        "NuFIT 6.0 (JHEP 12 (2024) 216): sqrt(Delta m^2_31) = 0.0495 eV, sqrt(Delta m^2_21) = 0.0086 eV",
+        "Planck 2018 (A&A 641 (2020) A6) & DESI 2024: sum(m_nu) < 0.12 eV",
+        "Davidson & Ibarra (Phys. Lett. B 535 (2002) 25): thermal leptogenesis floor M_1 >= 4.9e8 - 1.0e9 GeV",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): proton, pion, and Z masses"
+      ],
       "SuperKamiokande_2020_tau_p_e_pi0_yr": "> 2.4e34 (90% CL)",
       "HyperKamiokande_10yr_reach_yr": "~1.0e35",
       "cell_2101_status": "EXCLUDED by Super-K 2020 (1.40e34 - 2.27e34 yr < 2.4e34 yr)",

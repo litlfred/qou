@@ -5467,7 +5467,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **`210Po` + 30-Subshell Spectrum BCS (retiring `1/20`, `N43` RMF & $C_K$)** | `(84, 126, 210)` | "
-            f"`{_fmt_fixed(_m(aspr_po210['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
+            f"`{_fmt_fixed(_m(aspr_po210.get('Q_alpha_exp_MeV', aspr_po210.get('Q_alpha_AME_MeV'))), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
             f"`{_fmt_sci(aspr_po210_t_rmf, 3)}` | **`{_fmt_fixed(aspr_po210_dex_rmf, 3, signed=True)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** abs(aspr_po210_dex_rmf), 2)}x`** | "
             f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"
@@ -6494,32 +6494,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # continuum effective-theory formulas INSIDE the prediction are tagged here.
     # Pure QOU derivations compared against cited experimental data stay untagged.
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
-        # F22 RETIRED (14 -> 0): EW probes now use pure-QOU SVZ-VMD dispersion, analytical Sirlin, Plancherel M_W & DGG+GS (F29 continuum formulas remain tagged honestly)
-        "electroweak-precision-mw-and-zwidth-bridge.witness.json": ("F29",),
+        # F22 RETIRED (14 -> 0) & F29 Wave 5 EW substrate bridge drained 6 EW probes (electroweak-precision, apv-cesium, weak-running, lepton-gminus2, leptonic-tau-mu, top-width-goldstone)
         "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F29",),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F29",),
-        "weak-running-and-tau-lifetime-bridge.witness.json": ("F29",),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F29",),
         "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F29",),
         "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F29",),
         "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
         "top-helicity-and-w-boson-decays-bridge.witness.json": ("F29",),
         "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F29",),
-        # F23: Non-perturbative lattice/PDF/CLN/Buras/Misiak inputs
-        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F23", "F29"),
-        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F23", "F29"),
-        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F23", "F29"),
-        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F23", "F29"),
-        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23", "F29"),
-        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F23", "F29"),
-        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F23", "F29"),
-        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F23", "F29"),
-        "hyperon-kl3-cabibbo-bridge.witness.json": ("F23", "F29"),
+        # F23: Non-perturbative lattice/PDF/Buras/Misiak inputs (draining: 13 -> 1 in ratchet; b-mixing, heavy-baryon, hyperon-kl3 drained to pure QOU; hadronic-tau-decay-rtau & witten-veneziano remaining)
+        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F29",),
+        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F29",),
+        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F29",),
+        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F29",),
+        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F29",),
+        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
+        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
+        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F29",),
+        "hyperon-kl3-cabibbo-bridge.witness.json": ("F29",),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
-        # F24: External BPS/NV NS crust & NR universal fits
-        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative & structure (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V + FCC delta_C; 0nu2beta drained to QOU M_0nu)
-        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
+        # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
+        # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
+        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
         "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
         "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
         "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
@@ -6564,10 +6560,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "neutrino-scattering-cevns-and-ibd-bridge.witness.json": ("F29",),
         "neutron-beta-correlations-and-fierz-bridge.witness.json": ("F29",),
         "b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json": ("F29",),
-        # F30: Hybrid measured Q_alpha / AME kinematic input arm
-        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
+        # F30 (draining: 15 -> 3; nuclear_wave12 & 11 other nuclear/SM probes drained to pure-QOU mu_QOU + derived Q_alpha^QOU arm; final 3 blocked-quasiparticle probes in flight)
     }
-    _FIT_F_IDS = {"F23", "F24"}
+    _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
 
     def _annotate_external_f_tags(doc: str) -> str:

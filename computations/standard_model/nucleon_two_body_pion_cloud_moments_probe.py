@@ -873,6 +873,86 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "protected_g_A_borromean_m3": bor_m3["one_body_beta_observables"]["g_A_bare_85dps"][:12],
             "protected_tau_n_borromean_m3_s": bor_m3["one_body_beta_observables"]["tau_n_bare_2x2_s"][:10],
         },
+        "comparison_boundary_experimental": {
+            "policy": (
+                "Experimental nucleon magnetic moments, axial coupling, neutron lifetime, pion decay constant, "
+                "and radiative phase-space benchmarks strictly isolated at the post-prediction comparison "
+                "boundary; never fitted and never fed into zero-fit QOU Cloudy-Bag formulas."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "proton_magnetic_moment_mu_p": {
+                    "value": COMPARISON_BOUNDARY["codata2022_mu_p_nm"],
+                    "uncertainty": "0.00000000085",
+                    "unit": "mu_N",
+                    "citation": "CODATA 2022 (Mohr, Newell, Taylor & Tiesinga 2024)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_magnetic_moment_mu_n": {
+                    "value": COMPARISON_BOUNDARY["codata2022_mu_n_nm"],
+                    "uncertainty": "0.00000045",
+                    "unit": "mu_N",
+                    "citation": "CODATA 2022 (Mohr, Newell, Taylor & Tiesinga 2024)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "nucleon_magnetic_moment_ratio_mu_p_over_mu_n": {
+                    "value": fmt(mu_ratio_exp, 15),
+                    "uncertainty": COMPARISON_BOUNDARY["codata2022_mu_ratio_unc"],
+                    "unit": "dimensionless",
+                    "citation": "CODATA 2022 (derived exact ratio mu_p / mu_n)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "nucleon_isoscalar_magnetic_moment_mu_S": {
+                    "value": fmt(mu_s_exp, 15),
+                    "uncertainty": "0.00000023",
+                    "unit": "mu_N",
+                    "citation": "CODATA 2022 ((mu_p + mu_n) / 2)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "nucleon_isovector_magnetic_moment_mu_V": {
+                    "value": fmt(mu_v_exp, 15),
+                    "uncertainty": "0.00000023",
+                    "unit": "mu_N",
+                    "citation": "CODATA 2022 ((mu_p - mu_n) / 2)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "axial_coupling_lambda_pdg2024": {
+                    "value": COMPARISON_BOUNDARY["pdg2024_lambda_axial"],
+                    "uncertainty": COMPARISON_BOUNDARY["pdg2024_lambda_axial_unc"],
+                    "unit": "dimensionless",
+                    "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "axial_coupling_g_A_qcd_flag2024": {
+                    "value": COMPARISON_BOUNDARY["flag2024_g_a_qcd"],
+                    "uncertainty": COMPARISON_BOUNDARY["flag2024_g_a_qcd_unc"],
+                    "unit": "dimensionless",
+                    "citation": "FLAG 2024 lattice QCD average (Aoki et al., arXiv:2411.04268)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_lifetime_tau_n_pdg2024": {
+                    "value": COMPARISON_BOUNDARY["pdg2024_tau_n_s"],
+                    "uncertainty": COMPARISON_BOUNDARY["pdg2024_tau_n_unc_s"],
+                    "unit": "s",
+                    "citation": "PDG 2024 bottle average (Navas et al., Phys. Rev. D 110, 030001; UCNtau 2021 PRL 127, 162501)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "pion_decay_constant_f_pi_pdg2024": {
+                    "value": COMPARISON_BOUNDARY["pdg2024_f_pi_mev"],
+                    "uncertainty": "0.14",
+                    "unit": "MeV",
+                    "citation": "PDG 2024 chiral convention f_pi = F_pi / sqrt(2) = 92.07(14) MeV",
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_phase_space_fC_wilkinson1982": {
+                    "value": COMPARISON_BOUNDARY["wilkinson1982_neutron_fC"],
+                    "uncertainty": "0.0002",
+                    "unit": "dimensionless",
+                    "citation": "Wilkinson (1982), Nucl. Phys. A 377, 474 (comparison-only phase-space integral)",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     }
     return data, assertions
 

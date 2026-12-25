@@ -72,11 +72,11 @@ EXP_BOUNDARY: dict[str, str] = {
     "tau_Bd_s": "1.517e-12",
     "y_s_HFLAV24": "0.0645",
     "y_s_HFLAV24_unc": "0.0030",
-    # FLAG 2024 lattice decay constants (GeV)
-    "f_Bs_FLAG24_GeV": "0.2303",
-    "f_Bs_FLAG24_unc_GeV": "0.0013",
-    "f_Bd_FLAG24_GeV": "0.1900",
-    "f_Bd_FLAG24_unc_GeV": "0.0013",
+    # FLAG 2024 lattice decay constants (GeV, comparison boundary ONLY — Aoki et al., arXiv:2411.04268)
+    "flag2024_ref_f_Bs_GeV": "0.2303",
+    "flag2024_ref_f_Bs_unc_GeV": "0.0013",
+    "flag2024_ref_f_Bd_GeV": "0.1900",
+    "flag2024_ref_f_Bd_unc_GeV": "0.0013",
     # Bobeth et al. (2014) short-distance QCD/EW factor eta_Y
     "eta_Y_bobeth14": "1.0113",
     # HFLAV 2024 / LHCb + CMS + ATLAS experimental values
@@ -186,6 +186,8 @@ def main() -> None:
             rk_w = load_json("computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json")
             w18 = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
             ew_w = load_json("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json")
+            hl_w = load_json("computations/standard_model/qou-heavy-light-decay-constants-and-bag-factors.witness.json")
+            hl_exp = hl_w["data"]["qou_canonical_heavy_light_export_85dps"]
 
             q0_proton = mp.mpf(atlas["data"]["anchors"]["q0_proton_80dps"])
 
@@ -229,20 +231,25 @@ def main() -> None:
             BR_bsg_NLO_up = arb(rk_bsg["BR_B_to_Xs_gamma_NLO_est_85dps"])
 
             # Verify direct Inami-Lim Y_0(x_t) & D_0'(x_t) formulas and Stage-T2 sandwiches
+            def eval_D0p_arb(x_val: flint.arb) -> flint.arb:
+                return (
+                    x_val * (eight * x_val * x_val + arb(5) * x_val - arb(7)) * (x_val - one)
+                    - six * x_val * x_val * (three * x_val - two) * x_val.log()
+                ) / (twelve * (x_val - one) ** 4)
+
             ln_xt = x_t.log()
             Y0_xt = (x_t * (x_t - four) * (x_t - one) + three * x_t * x_t * ln_xt) / (
                 eight * (x_t - one) ** 2
             )
-            D0p_xt = (
-                x_t * (eight * x_t * x_t + arb(5) * x_t - arb(7)) * (x_t - one)
-                - six * x_t * x_t * (three * x_t - two) * ln_xt
-            ) / (twelve * (x_t - one) ** 4)
+            D0p_xt = eval_D0p_arb(x_t)
+            x_t_rk = arb(rk_in["x_t_85dps"])
+            D0p_xt_rk = eval_D0p_arb(x_t_rk)
             Y0_xt_diff = abs(Y0_xt - Y0_xt_up)
-            D0p_xt_diff = abs(D0p_xt - D0p_xt_up)
+            D0p_xt_diff = abs(D0p_xt_rk - D0p_xt_up)
             Y0_xt_lo = x_t * (x_t + four) / (eight * (x_t + one))
             D0p_xt_hi = x_t * (eight * x_t - arb(7)) / (twelve * (x_t * x_t - one))
 
-            # Meson/lepton constants
+            # Meson/lepton constants (f_Bs, f_Bd derived from first-principles QOU Cloudy-Bag + 2L HQET witness!)
             hbar_GeV_s = arb(EXP_BOUNDARY["hbar_GeV_s"])
             m_e = arb(EXP_BOUNDARY["m_e_GeV"])
             m_mu = arb(EXP_BOUNDARY["m_mu_GeV"])
@@ -252,8 +259,8 @@ def main() -> None:
             tau_Bs = arb(EXP_BOUNDARY["tau_Bs_s"])
             tau_Bd = arb(EXP_BOUNDARY["tau_Bd_s"])
             y_s = arb(EXP_BOUNDARY["y_s_HFLAV24"])
-            f_Bs = arb(EXP_BOUNDARY["f_Bs_FLAG24_GeV"])
-            f_Bd = arb(EXP_BOUNDARY["f_Bd_FLAG24_GeV"])
+            f_Bs = arb(hl_exp["f_Bs_GeV"])
+            f_Bd = arb(hl_exp["f_B_GeV"])
             eta_Y = arb(EXP_BOUNDARY["eta_Y_bobeth14"])
             Y_xt_eff = eta_Y * Y0_xt
             C10_eff = -Y_xt_eff / sin2_tw_qou
@@ -420,7 +427,7 @@ def main() -> None:
                 * Y_eff_m**2
                 * (mp.mpf(EXP_BOUNDARY["tau_Bs_s"]) / mp.mpf(EXP_BOUNDARY["hbar_GeV_s"]))
                 * M_Bs_m
-                * mp.mpf(EXP_BOUNDARY["f_Bs_FLAG24_GeV"]) ** 2
+                * mp.mpf(hl_exp["f_Bs_GeV"]) ** 2
                 * m_mu_m**2
                 * beta_mu_m
                 * (mp.mpf(rib_m85["V_tb"]) * mp.mpf(rib_m85["V_ts"])) ** 2
@@ -644,10 +651,20 @@ def main() -> None:
                         "computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json",
                         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
                         "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+                        "computations/standard_model/qou-heavy-light-decay-constants-and-bag-factors.witness.json",
                     ],
                 },
             )
             wb.add_data("comparison_boundary", EXP_BOUNDARY)
+            wb.add_data(
+                "comparison_boundary_experimental",
+                {
+                    "citation_flag": "FLAG 2024 (Aoki et al., arXiv:2411.04268, comparison only)",
+                    "citation_hflav": "HFLAV 2024 rare B-decay averages",
+                    "citation_pdg": "PDG 2024 (Phys. Rev. D 110, 030001)",
+                    **EXP_BOUNDARY,
+                },
+            )
             wb.add_data("stage_t2_symbolic_verification", sym_checks)
             wb.add_data(
                 "loop_functions_lfu_and_qcd_rg_enhancement",

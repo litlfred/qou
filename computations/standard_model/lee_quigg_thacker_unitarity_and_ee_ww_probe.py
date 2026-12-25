@@ -23,7 +23,7 @@ Part A: Exact W_L^+ W_L^- -> W_L^+ W_L^- Gauge-Higgs Cancellation & Lee-Quigg-Th
       * Higgsless W_L W_L unitarity violation scale: sqrt(s_c) = sqrt(8 pi) v = 1234.45 GeV (|Re a_0| = 1/2)
         and sqrt(16 pi) v = 1745.78 GeV (|a_0| = 1)
 
-Part B: Exact Closed-Form Alles-Boyer-Buras (1977) e+e- -> W+W- Cross Section & LEP-2 Triple-Gauge Proof:
+Part B: Exact Closed-Form ABB (NPB 119, 125 (1977)) e+e- -> W+W- Cross Section & LEP-2 Triple-Gauge Proof:
   - Exact analytic on-shell Born sigma(e+e- -> W+W-) at sqrt(s) = 161.3, 182.7, 188.6, 199.5, 206.6, 500 GeV
     in both on-shell s_W^2 = 1 - M_W^2/M_Z^2 and QOU MSbar s2hat_Z arms (selected = "none"),
   - Exact high-energy turnover (peaks at ~197 GeV, falls to 7.18 pb at 500 GeV),
@@ -125,7 +125,7 @@ def _solve_ew_vev_sigma_neg1_arb(q0: flint.arb) -> flint.arb:
 
 
 def _abb_ww_functions_arb(b: flint.arb) -> tuple[flint.arb, flint.arb, flint.arb]:
-    """Exact closed-form Alles-Boyer-Buras (1977) angular-integrated functions
+    """Exact closed-form ABB (NPB 119, 125 (1977)) angular-integrated functions
     (I_TT, I_ST, I_SS) for e+e- -> W+W- in 120-dps flint.arb."""
     b2 = b * b
     b4 = b2 * b2

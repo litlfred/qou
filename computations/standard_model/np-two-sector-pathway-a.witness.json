@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T21:48:59.887370+00:00",
-  "commitSha": "0fa36e38d246f439807421cadfb4da991f9e477f",
+  "computedAt": "2026-12-25T10:16:02.284100+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 191,
+  "durationMs": 176,
   "computation": "np-two-sector-pathway-a",
   "scriptFile": "np_two_sector_pathway_a_probe.py",
-  "scriptHash": "c9d297249cc4",
-  "scriptCommitSha": "0fa36e38d246f439807421cadfb4da991f9e477f",
+  "scriptHash": "8cc2f28c0881",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -204,6 +204,77 @@
         "dm_np_B1_quad_4compton_MeV": "1.291229140601128508298063",
         "dm_np_B1_err_eV": "-2103.36939887149",
         "obstruction": "Fails bare_qcd_isospin_lower_bound (> 4 m_e) and gives m_n < m_p under Cottingham EM"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 nucleon masses and lattice/dispersive QCD-QED benchmarks (BMW 2015, WLCM 2012, GLR 2020) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "dm_np_MeV": {
+          "value": "1.29333251000",
+          "uncertainty": "3.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_n_MeV": {
+          "value": "939.565421940",
+          "uncertainty": "4.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "q_beta_MeV": {
+          "value": "0.782333559310",
+          "uncertainty": "3.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002 (Q_beta = m_n - m_p - m_e)",
+          "role": "experimental_comparison_target_only"
+        },
+        "alpha_EM_codata2022": {
+          "value": "0.007297352564300",
+          "uncertainty": "1.1e-12",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "bmw2015_dm_qcd_MeV": {
+          "value": "2.52",
+          "uncertainty": "0.17 (stat) +/- 0.24 (syst)",
+          "units": "MeV",
+          "dataset": "BMW 2015 (lattice QCD+QED)",
+          "citation": "Sz. Borsanyi et al. (BMW Collaboration), Ab initio calculation of the neutron-proton mass difference, Science 347, 1452 (2015), arXiv:1406.4088, DOI:10.1126/science.1257050",
+          "role": "experimental_comparison_target_only"
+        },
+        "bmw2015_dm_qed_MeV": {
+          "value": "-1.00",
+          "uncertainty": "0.16",
+          "units": "MeV",
+          "dataset": "BMW 2015 (lattice QCD+QED)",
+          "citation": "Sz. Borsanyi et al. (BMW Collaboration), Ab initio calculation of the neutron-proton mass difference, Science 347, 1452 (2015), arXiv:1406.4088, DOI:10.1126/science.1257050",
+          "role": "experimental_comparison_target_only"
+        },
+        "wlcm2012_dm_em_MeV": {
+          "value": "-1.30",
+          "uncertainty": "0.47",
+          "units": "MeV",
+          "dataset": "Walker-Loud, Carlson & Miller 2012 (dispersive Cottingham)",
+          "citation": "A. Walker-Loud, C. E. Carlson, and G. A. Miller, The Electromagnetic Self-Energy Contribution to M_p - M_n and the Isovector Nucleon Magnetic Polarizability, Phys. Rev. Lett. 108, 232301 (2012), arXiv:1203.0254, DOI:10.1103/PhysRevLett.108.232301",
+          "role": "experimental_comparison_target_only"
+        },
+        "glr2020_dm_em_MeV": {
+          "value": "-0.58",
+          "uncertainty": "0.16",
+          "units": "MeV",
+          "dataset": "Gasser, Leutwyler & Rusetsky 2020 (dispersive Cottingham)",
+          "citation": "J. Gasser, H. Leutwyler, and A. Rusetsky, Sum rule for the Compton amplitude and implications for the proton-neutron mass difference, Eur. Phys. J. C 80, 1121 (2020), arXiv:2008.05806, DOI:10.1140/epjc/s10052-020-08615-2",
+          "role": "experimental_comparison_target_only"
+        }
       }
     }
   },
