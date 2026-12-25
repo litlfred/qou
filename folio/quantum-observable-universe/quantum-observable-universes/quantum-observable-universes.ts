@@ -723,6 +723,7 @@ export default chapter({
         "q-ext-deriv",
         "q-connection",
         "q-parallel-transport-figure",
+        "q-parallel-transport-sim",
         "q-torsion-leaf",
       ],
     }),
