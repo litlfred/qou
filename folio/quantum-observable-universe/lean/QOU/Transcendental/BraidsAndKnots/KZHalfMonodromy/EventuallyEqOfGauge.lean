@@ -75,7 +75,7 @@ theorem eventuallyEq_of_gauge {A : R}
       rw [show z ^ (m + 1) * ((m + 1 : ℕ) : ℂ) = z * (((m + 1 : ℕ) : ℂ) * z ^ m) by ring,
         show z ^ (m + 1) * z = z * z ^ (m + 1) by ring]
       abel
-    exact (smul_eq_zero.mp key).resolve_left (pow_ne_zero _ hz')
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero key).resolve_left (pow_ne_zero _ hz')
   have hEc : ContinuousAt E 0 := by
     have hg' : ContinuousAt (deriv g) 0 := hg.deriv.continuousAt
     exact ((continuousAt_const.smul hg.continuousAt).add

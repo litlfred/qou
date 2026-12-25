@@ -181,7 +181,7 @@ lemma eq_of_mem_small {τ : ℝ} (hτ : 0 < τ) (hray : ∀ κ : ℝ, 0 < κ →
   rcases hs0.eq_or_lt with h0 | h0
   · subst h0
     rw [zero_mul, zero_smul] at key
-    rcases smul_eq_zero.1 key.symm with g | g
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero key.symm with g | g
     · have : r = 1 := by
         have : r * τ = l := by linarith
         have : (1 - r) * τ ≤ 0 := by nlinarith

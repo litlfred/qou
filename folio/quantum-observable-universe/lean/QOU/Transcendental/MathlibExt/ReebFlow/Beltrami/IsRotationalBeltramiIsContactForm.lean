@@ -76,7 +76,7 @@ theorem IsRotationalBeltrami.isContactForm [FiniteDimensional ℝ E] (hE : Modul
       refine (congrArg c this).trans ((c.map_perm _ _).trans ?_)
       rw [show c ![X x, e 1, e 0] = 0 from h1 _ _, smul_zero]
   simp only [h3, zero_smul, Finset.sum_const_zero] at h2
-  rcases smul_eq_zero.1 h2 with h4 | h4
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h4 | h4
   · exact h.volume x (ContinuousAlternatingMap.toAlternatingMap_injective (ReebVector.eq_zero_of_frame e c h4))
   · exact h.field x h4
 

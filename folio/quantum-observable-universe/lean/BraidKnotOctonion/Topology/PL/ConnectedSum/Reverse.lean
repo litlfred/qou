@@ -49,14 +49,14 @@ theorem of_closed (ne : ∀ i, s i ≠ t i)
     have last : ∀ i {u : 𝕜}, u ∈ Ico (0 : 𝕜) 1 → (1 - u) • s i + u • t i ≠ t i := by
       intro i u hu h
       have h1 : (1 - u) • (s i - t i) = 0 := by rw [← sub_eq_zero.2 h]; module
-      rcases smul_eq_zero.1 h1 with h2 | h2
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h1 with h2 | h2
       · linarith [hu.2]
       · exact ne i (sub_eq_zero.1 h2)
     by_cases hij : i = j
     · subst hij
       refine ⟨rfl, ?_⟩
       have h1 : (u - v) • (t i - s i) = 0 := by rw [← sub_eq_zero.2 h]; module
-      rcases smul_eq_zero.1 h1 with h2 | h2
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h1 with h2 | h2
       · linarith
       · exact absurd (sub_eq_zero.1 h2).symm (ne i)
     · rcases meet i j hij _ (seg _ _ hu) (h ▸ seg _ _ hv) with ⟨h1, -⟩ | ⟨-, h1⟩

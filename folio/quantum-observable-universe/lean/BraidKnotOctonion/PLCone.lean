@@ -91,7 +91,7 @@ theorem notMem_affineSpan_of_rays {p : E} {S : Set E} (hray : RaysMeetOnce 𝕜 
   have h5 : ε • (x0 - p) = 0 := by
     calc ε • (x0 - p) = (1 + ε) • (x0 - p) - (x0 - p) := by module
       _ = 0 := by rw [← hray', sub_self]
-  rcases smul_eq_zero.mp h5 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h5 with h | h
   · exact hε.ne' h
   · exact hp (sub_eq_zero.mp h ▸ hx0)
 

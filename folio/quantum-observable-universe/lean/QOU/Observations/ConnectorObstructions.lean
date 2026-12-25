@@ -190,7 +190,7 @@ theorem vanish_of_isConj_inv (φ : G → A) (hconj : ∀ c x : G, φ (c * x * c�
   obtain ⟨c, hc⟩ := isConj_iff.mp hx
   have h : φ x = -φ x := by rw [← hodd, ← hc, hconj]
   have h2 : (2 : ℕ) • φ x = 0 := by rw [two_nsmul]; nth_rewrite 2 [h]; exact add_neg_cancel _
-  exact (smul_eq_zero.mp h2).resolve_left (by norm_num)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left (by norm_num)
 
 /-- **Item 5a.** A homomorphism `G →* Multiplicative A` is conjugation invariant and odd, so
 it vanishes on every element conjugate to its inverse. -/

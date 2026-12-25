@@ -81,7 +81,7 @@ theorem exists_pair : ∀ (n : ℕ) (A : Fin (n + 2) → Module.End K V) (j : Fi
       ∀ c M, strand c n n * φ M = φ (c * M) ∧ φ M * strand c n n = φ (M * c) := by
     let a := tens n (Fin.init (Fin.init A))
     let ψ := conjHom (TensorProduct.assoc K (TPow K V n) V V).symm
-    refine ⟨ψ.toLinearMap ∘ₗ TensorProduct.mapBilinear K _ _ _ _ a, fun X Y => ?_, fun c M => ?_⟩
+    refine ⟨ψ.toLinearMap ∘ₗ TensorProduct.mapBilinear (RingHom.id K) a, fun X Y => ?_, fun c M => ?_⟩
     · have e0 : Fin.init (Fin.init (Function.update (Function.update A (Fin.last n).castSucc X)
           (Fin.last n).succ Y)) = Fin.init (Fin.init A) := funext fun x => by
         simp only [Fin.init]
@@ -112,7 +112,7 @@ theorem exists_pair : ∀ (n : ℕ) (A : Fin (n + 2) → Module.End K V) (j : Fi
     · rw [Fin.val_last]; exact top (n + 1) A
     · obtain ⟨φ, h1, h2⟩ := ih (Fin.init A) j
       simp only [Fin.coe_castSucc, strand_succ _ (Nat.lt_succ_iff.1 j.isLt)]
-      refine ⟨(TensorProduct.mapBilinear K _ _ _ _).flip (A (Fin.last _)) ∘ₗ φ,
+      refine ⟨(TensorProduct.mapBilinear (RingHom.id K)).flip (A (Fin.last _)) ∘ₗ φ,
         fun X Y => ?_, fun c M => ?_⟩
       · have e1 : Fin.init (Function.update (Function.update A j.castSucc.castSucc X)
             j.castSucc.succ Y) = Function.update (Function.update (Fin.init A) j.castSucc X)

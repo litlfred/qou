@@ -7,6 +7,7 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.TensorProduct.Basic
 import QOU.LiftingDescent.TangentAlgebraSplitting
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The additive group has no invariant integral in characteristic zero

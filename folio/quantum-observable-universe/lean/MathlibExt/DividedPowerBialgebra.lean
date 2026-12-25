@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Bialgebras with a divided power basis

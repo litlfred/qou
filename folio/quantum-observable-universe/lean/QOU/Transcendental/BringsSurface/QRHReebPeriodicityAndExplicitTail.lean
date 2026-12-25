@@ -95,7 +95,7 @@ theorem reeb_spec_pow_eq_one_of_periodic {H : Type*} [AddCommGroup H] [Module �
   simp only [LinearMap.id_coe, id_eq] at h
   have hz : ((R.spec i) ^ Ω - 1) • R.mode i = 0 := by
     rw [sub_smul, one_smul, ← h]; simp
-  rcases smul_eq_zero.mp hz with hc | hm
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with hc | hm
   · linear_combination hc
   · exact absurd hm (R.mode_ne_zero i)
 

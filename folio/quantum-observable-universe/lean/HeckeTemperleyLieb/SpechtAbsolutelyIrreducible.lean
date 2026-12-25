@@ -200,7 +200,7 @@ theorem specht_end_scalar_unique {μ : YoungDiagram} {c d : k}
     congrArg (fun z : SpechtSubmodule (k := k) μ => (z : Mtab (k := k) μ)) hx
   have hsub : (c - d) • polytabloid (k := k) t = 0 := by
     rw [sub_smul, hcoe, sub_self]
-  rcases smul_eq_zero.mp hsub with h0 | h0
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hsub with h0 | h0
   · exact sub_eq_zero.mp h0
   · exact absurd h0 (SpechtCrossKappa.polytabloid_ne_zero (K := k) μ t)
 

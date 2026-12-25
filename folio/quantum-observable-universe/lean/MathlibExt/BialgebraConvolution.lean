@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Opposite
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Convolution inverses are checked on generators

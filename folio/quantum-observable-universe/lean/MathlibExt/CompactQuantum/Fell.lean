@@ -3,6 +3,7 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.Star.BigOperators
 import Mathlib.Algebra.Star.Subalgebra
 import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Fell absorption for a Haar functional, on coefficients

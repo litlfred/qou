@@ -189,7 +189,7 @@ lemma affInd_pair {a b : V} (hab : a ≠ b) (hf : f a ≠ f b) : AffIndOn f {a, 
   rw [hb, neg_smul] at hp
   have hp2 : w a • (f a - f b) = 0 := by rw [smul_sub]; simpa [sub_eq_add_neg] using hp
   have ha : w a = 0 := by
-    rcases smul_eq_zero.mp hp2 with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero hp2 with h | h
     · exact h
     · exact absurd (sub_eq_zero.mp h) hf
   funext v
@@ -231,8 +231,8 @@ lemma affInd_triple {f : V → Fin 3 → ℝ} {a b c : V} (hab : a ≠ b) (hac :
   have h2 : w c • crossProduct u z = 0 := by
     have := congrArg (fun x => crossProduct u x) hp'
     simpa [map_add, map_smul, cross_self] using this
-  have hb : w b = 0 := (smul_eq_zero.mp h1).resolve_right hx
-  have hc : w c = 0 := (smul_eq_zero.mp h2).resolve_right hx
+  have hb : w b = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right hx
+  have hc : w c = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right hx
   funext v
   by_cases e1 : v = a
   · subst e1; simp [hwa, hb, hc]

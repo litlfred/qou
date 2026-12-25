@@ -66,7 +66,7 @@ theorem singlet_eq_cup [NoZeroSMulDivisors R B] [IsDomain R] (s sb δ lam ρ : R
     (hPP : P * P = lam • P) (hcorner : e * P * e = ρ • e) (hP0 : P ≠ 0) :
     P = lam • e := by
   have hreg : ∀ x : B, δ • x = 0 → x = 0 := fun x hx =>
-    (smul_eq_zero.mp hx).resolve_left hδ0
+    (eq_zero_or_eq_zero_of_smul_eq_zero hx).resolve_left hδ0
   obtain ⟨h1, h2⟩ := singlet_absorbs_cup s sb δ T e P hδ hreg he hTP hPT
   have hPe : P = ρ • e := by rw [← hcorner, h1, h2]
   have hρ : (ρ * ρ - lam * ρ) • e = 0 := by
@@ -74,7 +74,7 @@ theorem singlet_eq_cup [NoZeroSMulDivisors R B] [IsDomain R] (s sb δ lam ρ : R
     rw [sub_smul, ← this, hPP, hPe, smul_smul, sub_self]
   have he0 : e ≠ 0 := by rintro rfl; exact hP0 (by rw [hPe, smul_zero])
   have hρ' : ρ * (ρ - lam) = 0 := by
-    have := (smul_eq_zero.mp hρ).resolve_right he0; linear_combination this
+    have := (eq_zero_or_eq_zero_of_smul_eq_zero hρ).resolve_right he0; linear_combination this
   rcases mul_eq_zero.mp hρ' with h | h
   · exact absurd (by rw [hPe, h, zero_smul]) hP0
   · rw [hPe, sub_eq_zero.mp h]

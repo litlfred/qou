@@ -44,7 +44,7 @@ theorem noZeroSMulDivisors_hom_of_fibre [Preadditive C] [Linear R C] [F.Faithful
   have hx : c • (F.map f).hom x = 0 := by
     have := congrArg (fun g => g.hom x) h'
     simpa using this
-  simpa using (smul_eq_zero.mp hx).resolve_left hc
+  simpa using (eq_zero_or_eq_zero_of_smul_eq_zero hx).resolve_left hc
 
 variable [MonoidalCategory C] [F.Monoidal]
 

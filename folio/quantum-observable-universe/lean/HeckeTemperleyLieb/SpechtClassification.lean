@@ -514,7 +514,7 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
     haveI : Nonempty (Specht.colStab t) := ⟨1⟩
     intro hzero
     rw [← Nat.cast_smul_eq_nsmul (R := k)] at hzero
-    rcases smul_eq_zero.mp hzero with hc | hv
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero hzero with hc | hv
     · exact (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) hc
     · exact heyne hv
   -- so some `ν`-tabloid survives `κ_t`; Lemma 2.2.6 turns that into dominance

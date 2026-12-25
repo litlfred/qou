@@ -402,7 +402,7 @@ theorem vanishing_of_cocycle {N : ℕ} {s : F2} (hL : LieLike s)
     · have := coeff_homPoly_euler s n
       rw [coeff_homPoly_of_mem_FF hn hEs] at this
       have hn0 : (n : ℚ) ≠ 0 := by exact_mod_cast hpos.ne'
-      exact (smul_eq_zero.mp this.symm).resolve_left hn0
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero this.symm).resolve_left hn0
   have := sub_sum_homPoly_mem_FF N s
   rwa [Finset.sum_eq_zero (fun n hn => hz n (Finset.mem_range.mp hn)), sub_zero] at this
 

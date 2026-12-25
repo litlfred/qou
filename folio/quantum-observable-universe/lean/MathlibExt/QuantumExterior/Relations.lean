@@ -6,6 +6,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.SuccPred
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # The quantum exterior algebra of `R^n ⊗ R^m`

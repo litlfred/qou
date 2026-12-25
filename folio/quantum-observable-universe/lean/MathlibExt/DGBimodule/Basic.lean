@@ -5,6 +5,7 @@ import Mathlib.Logic.Relation
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Graded complexes of bimodules, by elements

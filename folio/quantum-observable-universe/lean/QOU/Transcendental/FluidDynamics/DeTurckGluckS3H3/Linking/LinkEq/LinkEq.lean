@@ -68,7 +68,7 @@ theorem link_eq {a b : ℝ} {γ η : ℝ → S3} (hγ : ClosedCurve a γ) (hη :
     rw [comb, h1, zero_smul, add_zero] at h
     simp only [cA', cB', h4] at h
     have h5 : (1 / 2 : ℝ) • (flat p.v (γ s).v - flat p.v (η t).v) = 0 := by rw [← h]; module
-    exact hflat s hs t ht (sub_eq_zero.1 ((smul_eq_zero.1 h5).resolve_left (by norm_num)))
+    exact hflat s hs t ht (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_left (by norm_num)))
   have d1 := coneInt_deform hx hy (fun _ => rfl) (fun _ => sub_self 1) n1
   have d2 := coneInt_deform hX hY (fun σ => by simp [cA']) (fun σ => by simp [cB']) n2
   rw [integral_cone (integrable_coneForm hx hy n1 hz), integral_cone (integrable_coneForm hx hy n1 ho)] at d1

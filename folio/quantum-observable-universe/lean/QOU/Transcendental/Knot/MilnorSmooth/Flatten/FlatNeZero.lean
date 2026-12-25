@@ -27,6 +27,6 @@ lemma flat_ne_zero {u : V} (hu : ‖u‖ = 1) {ε : ℝ} (hε : ε ≠ 0) {x : V
     rw [h, norm_zero] at this
     exact abs_eq_zero.1 (le_antisymm this (abs_nonneg _))
   rw [flat, perp, h1, zero_smul, zero_add, sub_zero] at h
-  exact hx ((smul_eq_zero.1 h).resolve_left hε)
+  exact hx ((eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left hε)
 
 end QOU.Transcendental.Knot.MilnorSmooth

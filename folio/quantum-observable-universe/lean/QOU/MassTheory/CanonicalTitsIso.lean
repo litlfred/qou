@@ -53,7 +53,7 @@ theorem smul_eq_self_pins_one {R V : Type*} [Ring R] [AddCommGroup V] [Module R 
     (hprop : X = c • G) (hiso : X = G) (hG : G ≠ 0) : c = 1 := by
   have h : c • G = (1 : R) • G := by rw [← hprop, hiso, one_smul]
   have h2 : (c - 1) • G = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.mp h2 with hc | hg
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with hc | hg
   · exact sub_eq_zero.mp hc
   · exact absurd hg hG
 

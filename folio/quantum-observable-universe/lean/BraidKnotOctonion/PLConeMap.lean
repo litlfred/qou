@@ -52,7 +52,7 @@ lemma ConeRep.ne_apex {p : E} {S : Set E} (hp : p ∉ S) {x : E} {s : 𝕜} {y :
   obtain ⟨hy, _, rfl⟩ := h
   intro he
   have h0 : s • (y - p) = 0 := by simpa using he
-  rcases smul_eq_zero.mp h0 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h0 with h | h
   · exact hspos.ne' h
   · exact hp (sub_eq_zero.mp h ▸ hy)
 
@@ -69,7 +69,7 @@ theorem ConeRep.unique {p : E} {S : Set E} (hray : RaysMeetOnce 𝕜 p S) (hp : 
   have h2 : (s - s') • (y - p) = 0 := by
     rw [sub_smul, sub_eq_zero]
     exact add_left_cancel he
-  rcases smul_eq_zero.mp h2 with h3 | h3
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h3 | h3
   · exact sub_eq_zero.mp h3
   · exact absurd (sub_eq_zero.mp h3 ▸ hy) hp
 

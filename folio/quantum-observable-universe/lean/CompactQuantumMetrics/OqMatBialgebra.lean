@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `O_q(M_n)` is a bialgebra, for every `n`

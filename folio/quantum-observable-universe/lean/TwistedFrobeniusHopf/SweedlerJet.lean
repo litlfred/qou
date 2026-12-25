@@ -7,6 +7,7 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.RingQuot
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Sweedler's four-dimensional Hopf algebra as a noncommutative jet

@@ -243,7 +243,7 @@ theorem pairSums_of_state [NoZeroDivisors R] {S2 T2 c sumS sumT sumST nEven : R}
     obtain ⟨y, hy⟩ := Function.ne_iff.1 hx
     have e1 : (a - b) • ψ x y = 0 := by
       rw [sub_smul, sub_eq_zero]; exact congrFun (congrFun e x) y
-    exact sub_eq_zero.1 ((smul_eq_zero.1 e1).resolve_right hy)
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero e1).resolve_right hy)
   have hc : (2 : R) * (#(pairs A) : R) = A * A - A := by
     exact_mod_cast congrArg (Int.cast (R := R)) (card_pairs A)
   have k4 : ∀ a : R, (4 : ℤ) • a • ψ = (4 * a) • ψ := fun a => by
@@ -303,7 +303,7 @@ theorem contact_energy_of_state [NoZeroDivisors R] (h2 : IsLeftRegular (2 : R))
   have e := congrFun (congrFun (hF.symm.trans (sum_even_force4 Sig Del hS hT hN)) x) y
   have e1 : (2 * evenSumF4 - 2 * (2 * Sig * nEven + Del * (sumS - sumT))) • ψ x y = 0 := by
     rw [sub_smul, sub_eq_zero]; exact e
-  exact sub_eq_zero.1 ((smul_eq_zero.1 e1).resolve_right hy)
+  exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero e1).resolve_right hy)
 
 end Nucleon
 

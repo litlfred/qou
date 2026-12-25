@@ -50,7 +50,7 @@ theorem apply_ne_zero_of_basis (hr : finrank ℝ V = m + 2) {ω : V [⋀^Fin (m 
   have h1 : ∑ i, c i • w i = 0 := by
     simp only [smul_add, Finset.sum_add_distrib, ← Finset.sum_smul, h0, zero_smul, zero_add,
       smul_comm _ s, ← Finset.smul_sum] at hc'
-    exact (smul_eq_zero.1 hc').resolve_left hs
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero hc').resolve_left hs
   have h2 : ∑ j, (c j.succ - c 0) • b j = 0 := by
     apply Subtype.ext
     simp only [Fin.sum_univ_succ (n := m + 1), w, Fin.cons_zero, Fin.cons_succ, smul_neg,

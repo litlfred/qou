@@ -169,9 +169,9 @@ lemma Sys.corner (h : Sys σ V) {i j : I} (hij : i ≠ j) (e : V (σ i) = V j) {
       rcases EdgeSystem.meet h hij hm hm' with ⟨h6, -⟩ | ⟨h6, -⟩
       · simp only [Function.comp_apply] at h6
         have : (1 / 2 : ℝ) • (V i - V (σ i)) = 0 := by rw [← sub_eq_zero.2 h6]; module
-        exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))
+        exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))
       · have : (1 / 2 : ℝ) • (V (σ i) - V i) = 0 := by rw [← sub_eq_zero.2 h6]; module
-        exact (sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))).symm
+        exact (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))).symm
     exact h.ne i h6
 
 omit [Finite I] in
@@ -192,8 +192,8 @@ lemma Sys.direction (h : Sys σ V) (i : I) :
       module
   have e1 : α • (V i - V (σ i)) = 0 := by simpa using hz
   have e2 : β • (V (σ i) - V (σ (σ i))) = 0 := by rw [e1, zero_add] at h3; exact h3
-  have e3 : α = 0 := (smul_eq_zero.1 e1).resolve_right (sub_ne_zero.2 (h.ne i))
-  have e4 : β = 0 := (smul_eq_zero.1 e2).resolve_right (sub_ne_zero.2 (h.ne (σ i)))
+  have e3 : α = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero e1).resolve_right (sub_ne_zero.2 (h.ne i))
+  have e4 : β = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero e2).resolve_right (sub_ne_zero.2 (h.ne (σ i)))
   linarith
 
 omit [Finite I] in
@@ -327,7 +327,7 @@ lemma frame_of_plane {c₀ c₁ c₂ d : ℝ} (hab : a ≠ b) (ha : c₀ * a 0 +
     linear_combination c₀ * e0 + c₁ * e1 + c₂ * e2 + (p + q) * ha - p * hb
   subst hq
   rw [zero_smul, add_zero] at e
-  exact ⟨(smul_eq_zero.1 e).resolve_right (sub_ne_zero.2 hab.symm), rfl⟩
+  exact ⟨(eq_zero_or_eq_zero_of_smul_eq_zero e).resolve_right (sub_ne_zero.2 hab.symm), rfl⟩
 
 /-- **Points in general position are everywhere.** -/
 theorem eventually_generic (huv : u ≠ v) (hvx : v ≠ x) (p : Fin 3 → ℝ) :

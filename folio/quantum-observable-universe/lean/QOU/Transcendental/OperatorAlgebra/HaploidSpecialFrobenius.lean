@@ -98,7 +98,7 @@ theorem haploid_frobenius_of_special [CStarCategory C] {X : C} [MonObj X]
       by_contra hs
       have h6 : (0 : EndAlg X) ≤ (-(t - c / (γ * γ))) • (1 : EndAlg X) := smul_nonneg (by linarith) zero_le_one
       rw [neg_smul] at h6
-      rcases smul_eq_zero.1 (le_antisymm (neg_nonneg.1 h6) h0) with h7 | h7
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero (le_antisymm (neg_nonneg.1 h6) h0) with h7 | h7
       · exact hs h7.ge
       · exact hX1 h7
     have h5 := CStarAlgebra.norm_le_norm_of_nonneg_of_le hz1 h4

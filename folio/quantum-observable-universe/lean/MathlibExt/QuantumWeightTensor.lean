@@ -2,6 +2,7 @@ import MathlibExt.QuantumWeightModule
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Tensor products of weight modules of `U_q(𝔤)`

@@ -155,7 +155,7 @@ theorem EndRepEquiv.scalar_eq [Nontrivial W] [NoZeroSMulDivisors R W]
     have := LinearMap.congr_fun key w
     simp only [LinearMap.smul_apply, Module.End.one_apply] at this
     rw [sub_smul, this, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp hw').resolve_right hw)
+  exact sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero hw').resolve_right hw)
 
 end EndFormDomain
 

@@ -37,7 +37,7 @@ theorem logGamma_distribution : OddDistribution.IsDistribution (logGamma (N := N
       · rw [mem_filter] at hy ⊢; exact ⟨mem_univ _, by rw [mul_neg, hy.2, neg_zero]⟩
       · rw [mem_filter] at hy ⊢; exact ⟨mem_univ _, by rw [mul_neg, hy.2, neg_zero]⟩
     have h2 : (2 : ℚ) • S = 0 := by rw [two_smul]; nth_rw 1 [h1]; exact neg_add_cancel S
-    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left two_ne_zero
   rw [OddDistribution.sum_fibre _ hm]
   set a := x.val % m with ha
   have ha0 : a ≠ 0 := fun h => hx (by rw [← ZMod.val_eq_zero, hv, h, mul_zero])

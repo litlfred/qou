@@ -3,6 +3,7 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.BigOperators.Finprod
 import MathlibExt.TruncatedLog
 import MathlibExt.TruncatedExpLog
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The convolution algebra of a filtered coalgebra

@@ -3,6 +3,7 @@ import MathlibExt.QuantumExterior.Flat
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Base change of the quantum exterior algebra, and the case `q = 1`

@@ -78,7 +78,7 @@ theorem exists_eq_smul_of_commute {T : W →L[ℂ] W}
       have h4 : z • ((2 : ℂ) • P - 1) * T - T * z • ((2 : ℂ) • P - 1) = 0 := sub_eq_zero.2 h1
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one] at h4
       rw [← h4]; module
-    exact sub_eq_zero.1 ((smul_eq_zero.1 h3).resolve_left (mul_ne_zero hz0 two_ne_zero))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_left (mul_ne_zero hz0 two_ne_zero))
   have h3 := congrArg (fun A : W →L[ℂ] W => A v) h2
   simp only [ContinuousLinearMap.mul_apply] at h3
   rw [hPv, hPv v, inv_mul_cancel₀ hn, one_smul] at h3

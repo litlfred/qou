@@ -328,7 +328,7 @@ theorem IsProper.elimination [DecidableEq σ] {s : K} (hs : s ≠ 0) {f : (σ �
     intro h0
     have := hv j₀
     rw [h0, Pi.zero_apply, map_zero] at this
-    rcases smul_eq_zero.1 this.symm with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero this.symm with h | h
     · exact nonZeroDivisors.ne_zero hb0 h
     · exact hj₀ h
   have hrel : ∀ x : σ → ℤ, ∑ j, v j * (C (s ^ (κ * x i₀)) ^ (j.1 : ℕ) * T (fun i => x i + (j.2 i : ℕ)))

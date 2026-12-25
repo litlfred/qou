@@ -122,7 +122,7 @@ theorem coeff_smul_unitOp_eq_zero {x : Hecke K q q⁻¹ m}
     have h1 := unitOp_rho_unitOp q hq hq2 m x lam b k l v
     have h2 : rho d q hq m x (unitOp q hq hq2 m d lam l b v) = 0 := h _ (rho_mem_hwAll q hq m _ hv)
     rw [h2, map_zero] at h1
-    exact (smul_eq_zero.mp h1.symm).resolve_left h0
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1.symm).resolve_left h0
 
 include hq2 in
 /-- **Step 1.** An element of `H` that kills every highest-weight vector acts as zero. -/
@@ -501,7 +501,7 @@ theorem hwRes_unitComb_injective :
   have h1 := coeff_smul_unitOp_eq_zero q hq hq2 m (d := d) (x := unitComb q hq hq2 m a)
     (fun v _ => by rw [h0]; rfl) i.1.1 (baseTab m i.1.1) i.2.1 i.2.2
   rw [coeff_unitComb] at h1
-  exact (smul_eq_zero.mp h1).resolve_right fun h2 =>
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right fun h2 =>
     mult_ne_bot_of_rows q hq hq2 m i.1.1 i.1.2 (LinearMap.range_eq_bot.mpr h2)
 
 include hq hq2 in

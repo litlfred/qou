@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The antipode from an integral and a Frobenius form, for every Hopf algebra

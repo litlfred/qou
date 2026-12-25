@@ -210,8 +210,8 @@ theorem no_one_sided_letter (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
     simp only [mul_assoc, hxm, mul_smul_comm, smul_mul_assoc, add_mul, one_mul, smul_smul,
       neg_mul, mul_neg, neg_neg] at this
     rw [sub_smul, add_smul, this]; module
-  have a := (smul_eq_zero.mp ep).resolve_right hPp
-  have b := (smul_eq_zero.mp em).resolve_right hPm
+  have a := (eq_zero_or_eq_zero_of_smul_eq_zero ep).resolve_right hPp
+  have b := (eq_zero_or_eq_zero_of_smul_eq_zero em).resolve_right hPm
   have hqi : q⁻¹ * q⁻¹ = 1 := by
     have : (2 : K) * (q⁻¹ * q⁻¹ - 1) = 0 := by linear_combination a + b
     have := (mul_eq_zero.mp this).resolve_left h2
@@ -329,7 +329,7 @@ theorem no_linear_flip [Nontrivial A] (h2 : (2 : K) ≠ 0) (hs : IsLetter q s)
     rw [← this]; congr 1; ring
   have h1 : ((2 : K) * (q - q⁻¹)) • (1 : A) = 0 := by
     rw [← (inv_letter hs).2, ← smul_mul_assoc, hz, zero_mul]
-  rcases smul_eq_zero.mp h1 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h1 with h | h
   · exact (mul_eq_zero.mp h).resolve_left h2
   · exact absurd h one_ne_zero
 
@@ -344,7 +344,7 @@ theorem no_linear_neg [Nontrivial A] (h2 : (2 : K) ≠ 0) (hs : IsLetter q s)
     rw [← this]; module
   have h1 : ((2 : K) * (q - q⁻¹)) • (1 : A) = 0 := by
     rw [← (inv_letter hs).1, ← smul_mul_assoc, hz, zero_mul]
-  rcases smul_eq_zero.mp h1 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h1 with h | h
   · exact (mul_eq_zero.mp h).resolve_left h2
   · exact absurd h one_ne_zero
 

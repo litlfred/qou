@@ -44,11 +44,11 @@ def IntSpec (T : End K V) : Prop := ∀ (μ : K) (v : V), v ≠ 0 → T v = μ �
 
 theorem IntSpec.zero : IntSpec (0 : End K V) := fun μ v hv h => ⟨0, by
   have h' : μ • v = 0 := by rw [← h]; rfl
-  simpa using (smul_eq_zero.1 h').resolve_right hv⟩
+  simpa using (eq_zero_or_eq_zero_of_smul_eq_zero h').resolve_right hv⟩
 
 theorem IntSpec.one : IntSpec (1 : End K V) := fun μ v hv h => ⟨1, by
   have h' : (1 - μ) • v = 0 := by rw [sub_smul, one_smul, sub_eq_zero]; exact h
-  have := (smul_eq_zero.1 h').resolve_right hv
+  have := (eq_zero_or_eq_zero_of_smul_eq_zero h').resolve_right hv
   rw [Int.cast_one]
   exact (sub_eq_zero.1 this).symm⟩
 
@@ -113,7 +113,7 @@ theorem IntSpec.jm_step {s X Y : End K V} (hs : s * s = 1) (hY : Y = s * X * s +
       have h6 : s (s w) = w := LinearMap.congr_fun hs w
       rw [h4, map_smul, h4, smul_smul, neg_mul_neg] at h6
       rw [sub_smul, one_smul, h6, sub_self]
-    have h6 := (smul_eq_zero.1 h5).resolve_right hw
+    have h6 := (eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_right hw
     have h7 : (a - μ) * (a - μ) = 1 := by
       have h9 := mul_inv_cancel₀ hab'
       linear_combination (-(a - μ) * (a - μ)) * h6 + ((a - μ) * (a - μ)⁻¹ + 1) * h9

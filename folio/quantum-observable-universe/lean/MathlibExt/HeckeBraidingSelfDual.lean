@@ -165,7 +165,7 @@ theorem smul_sub_eq_zero :
 /-- **The two eigenvalues are tied:** `p³ r = -1`, unless the crossing is the scalar `r`. -/
 theorem cube_mul_eq_neg_one [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
     (hne : (β_ V V).hom ≠ r • 𝟙 (V ⊗ V)) : p ^ 3 * r = -1 := by
-  rcases smul_eq_zero.mp (smul_sub_eq_zero hl hr hH hε) with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero (smul_sub_eq_zero hl hr hH hε) with h | h
   · exact eq_neg_of_add_eq_zero_left h
   · exact absurd (sub_eq_zero.mp h) hne
 
@@ -204,7 +204,7 @@ theorem eq_kauffman [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
     calc _ = (p ^ 4 - 1) • B + (-(p ^ 4 - 1) * p) • 𝟙 (V ⊗ V) + (-(p ^ 4 - 1) * p') • U := by
           module
       _ = _ := by rw [← h3, ← c2, ← c3, ← c1]; module
-  rcases smul_eq_zero.mp h2 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h | h
   · exact absurd (sub_eq_zero.mp h) hp4
   · exact sub_eq_zero.mp h
 

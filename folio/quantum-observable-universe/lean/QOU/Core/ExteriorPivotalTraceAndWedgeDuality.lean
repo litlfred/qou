@@ -11,6 +11,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Pivotal Partial-Trace Ribbon Relation, Spin-1 Hecke Counterexample, `Λ³W ≅ 𝟙 ⟹ Λ²W ≅ Wᘁ` Perfect Wedge Duality, and `Sym²(R²)` vs `Λ²(R²)` Rank Exclusion (`qou-x09d`)

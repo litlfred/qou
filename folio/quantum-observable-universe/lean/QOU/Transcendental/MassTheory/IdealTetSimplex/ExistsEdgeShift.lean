@@ -35,7 +35,7 @@ theorem exists_edge_shift {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
   have hv := vtx_ne_zero D hC
   have hone : ∀ (c : Fin n × Fin 4) (z : ℂ), D.vtx c = z • D.vtx c → z = 1 := fun c z h => by
     have h1 : (1 - z) • D.vtx c = 0 := by rw [sub_smul, one_smul, ← h, sub_self]
-    exact (sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (hv c))).symm
+    exact (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right (hv c))).symm
   obtain ⟨hpv, -, -⟩ := D.placed_vertex_data hC
   have hpv' : ∀ i k m, m ≠ k → ∃ z : ℂ, z ≠ 0 ∧
       linSL (D.pair i k) (D.vtx (i, m)) = z • D.vtx ((D.partner i k).1, D.perm i k m) := fun i k m hm =>

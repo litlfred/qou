@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Invariant quadratic elements act on the smooth vectors and commute with the smoothing operators, step 1 of 7: `quad_tmul`

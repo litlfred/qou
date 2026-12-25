@@ -207,7 +207,7 @@ theorem hexagon_correction_rigid {m N : ℕ} (hm : 2 ≤ m) (hmN : m < N) {c : �
   have h2 : (2 : ℚ) ^ m - 2 ≠ 0 := by
     have : (2 : ℚ) ^ 2 ≤ 2 ^ m := pow_le_pow_right₀ (by norm_num) hm
     intro h0; nlinarith
-  rcases smul_eq_zero.1 key with h0 | h0
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero key with h0 | h0
   · exact (mul_eq_zero.1 h0).resolve_right h2
   · exact absurd h0 (sT_pow_ne_zero m)
 

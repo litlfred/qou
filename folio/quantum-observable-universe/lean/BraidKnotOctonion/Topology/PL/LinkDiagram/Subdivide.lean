@@ -38,7 +38,7 @@ lemma at'_injective {f : E × E} (hf : f.1 ≠ f.2) : Function.Injective (at' f)
   have : (s - t) • (f.1 - f.2) = 0 := by
     have h' : at' f t - at' f s = 0 := sub_eq_zero.2 h.symm
     rw [← h', at', at']; module
-  exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (sub_ne_zero.2 hst))
+  exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (sub_ne_zero.2 hst))
 
 lemma at'_zero (f : E × E) : at' f 0 = f.1 := by simp [at']
 

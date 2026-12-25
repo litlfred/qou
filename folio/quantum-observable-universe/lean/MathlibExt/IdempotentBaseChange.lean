@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # QOU.MathlibExt.IdempotentBaseChange — base change preserves the image of an idempotent

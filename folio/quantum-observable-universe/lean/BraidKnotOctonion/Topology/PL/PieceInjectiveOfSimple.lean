@@ -37,7 +37,7 @@ lemma param_injective {a b : E} (hab : a ≠ b) {u u' : 𝕜}
     have h' : (1 - u) • a + u • b - ((1 - u') • a + u' • b) = 0 := sub_eq_zero.2 h
     rw [← h']
     module
-  rcases smul_eq_zero.1 this with h1 | h1
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h1 | h1
   · exact sub_eq_zero.1 h1
   · exact absurd (sub_eq_zero.1 h1).symm hab
 

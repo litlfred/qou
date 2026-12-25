@@ -218,7 +218,7 @@ noncomputable def colourPointEquiv (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) :
       rw [toC_toE] at this
       have h0' : toC (0 : Fin 3 → F) = 0 := by ext i; fin_cases i <;> simp [toC]
       rw [h0'] at this
-      exact (smul_eq_zero.mp this).resolve_left h5)⟩
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left h5)⟩
   invFun Q := ⟨(planeEquiv (IsUnit.mk0 _ h5)).symm Q.point, by
     rcases Q with @⟨Q, hQ⟩
     induction Q using Quotient.inductionOn with
@@ -231,7 +231,7 @@ noncomputable def colourPointEquiv (h2 : (2 : F) ≠ 0) (h5 : (5 : F) ≠ 0) :
       rw [toE_toC] at this
       have h0' : toE (0 : Fin 3 → F) = 0 := by ext i; fin_cases i <;> simp [toE]
       rw [h0'] at this
-      have hp : p = 0 := (smul_eq_zero.mp this).resolve_left h5
+      have hp : p = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left h5
       rw [hp, nonsingular_iff] at hQ
       simp at hQ⟩
   left_inv P := Subtype.ext ((planeEquiv (IsUnit.mk0 _ h5)).left_inv P.1)

@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic
 import Mathlib.Algebra.Lie.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Braid relation ⟺ Leibniz rule

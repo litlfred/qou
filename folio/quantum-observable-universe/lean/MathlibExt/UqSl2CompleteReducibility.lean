@@ -340,7 +340,7 @@ theorem e_pow_eq_zero (h2 : (2 : 𝕜) ≠ 0) (hε : ε * ε = 1)
       have h6 := congrArg ρ.k hkiu
       rw [k_kinv_apply, map_smul, hku, smul_smul] at h6
       rw [sub_smul, one_smul, ← h6, sub_self]
-    have h7 := sub_eq_zero.mp ((smul_eq_zero.mp h5).resolve_right hi)
+    have h7 := sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_right hi)
     have hpi : p ^ (2 * i) * (q : 𝕜) ^ (2 * i) = 1 := by rw [← mul_pow, q.inv_mul, one_pow]
     have h8 : (q : 𝕜) ^ (2 * n) = (q : 𝕜) ^ (2 * i + 2 * r) := by
       rw [hb] at h7

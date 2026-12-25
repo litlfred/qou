@@ -116,6 +116,6 @@ theorem kirillovOstrik_list_of_twist {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (h
   rw [hθA, hθ j hj, Category.comp_id, Linear.smul_comp] at e1
   replace e1 : f = ζ ^ (j * (j + 2)) • f := e1.trans (congrArg _ (Category.id_comp f))
   have e2 : (ζ ^ (j * (j + 2)) - 1) • f = 0 := by rw [sub_smul, one_smul, ← e1, sub_self]
-  exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.mp e2).resolve_right hf))
+  exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero e2).resolve_right hf))
 
 end HeckeTemperleyLieb.KirillovOstrik

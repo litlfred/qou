@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import MathlibExt.KLR.Basis
 import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The map from a tensor product of Khovanov–Lauda–Rouquier algebras to a larger one

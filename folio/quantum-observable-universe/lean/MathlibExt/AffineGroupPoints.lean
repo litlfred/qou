@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib.RingTheory.TensorProduct.Basic
 import MathlibExt.HopfAntipodeAntimul
+import Mathlib.RingTheory.TensorProduct.Maps
 
 
 /-!

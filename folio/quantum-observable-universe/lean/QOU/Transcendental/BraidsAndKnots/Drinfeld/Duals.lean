@@ -227,7 +227,7 @@ theorem νΨ_ne_zero : νΨ Ψ hcF.out ≠ 0 := by
   have hst := sV_add_tV_ne_zero c hcF.out
   have e2 := sub_eq_zero.2 e
   rw [← sub_smul] at e2
-  have hk := (smul_eq_zero.1 e2).resolve_right etaL_ne_zero_kron
+  have hk := (eq_zero_or_eq_zero_of_smul_eq_zero e2).resolve_right etaL_ne_zero_kron
   apply mul_ne_zero (mul_ne_zero hs ht) hst
   linear_combination hk
 

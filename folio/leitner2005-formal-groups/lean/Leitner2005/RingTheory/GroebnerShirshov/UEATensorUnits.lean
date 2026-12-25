@@ -1,6 +1,7 @@
 import Leitner2005.RingTheory.GroebnerShirshov.UEAUnits
 import Mathlib.Algebra.Lie.DirectSum
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The units of `U(L)^{⊗3}` are scalars

@@ -76,7 +76,7 @@ lemma PolygonalLink.IsDelta.ray (h : IsDelta L L' a b x) (hz : (b, z) ∈ L.dedg
     · have : (s * c) • (z - b) = 0 := by
         have := h6.1
         rw [← sub_eq_zero] at this; rw [← this]; unfold pt; module
-      rcases smul_eq_zero.1 this with h7 | h7
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h7 | h7
       · exact (mul_pos h0 hc).ne' h7
       · exact hbz (sub_eq_zero.1 h7).symm
     · exact hza (h6.2.symm.trans h6.1)

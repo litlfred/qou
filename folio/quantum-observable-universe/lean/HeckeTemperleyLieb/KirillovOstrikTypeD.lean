@@ -117,7 +117,7 @@ theorem indec_of_finrank {X : C} (h : finrank K (X ⟶ X) = 1) : Indec X := by
     rw [sub_smul, sub_eq_zero, mul_smul]
     simpa only [Linear.smul_comp, Linear.comp_smul, Category.comp_id] using he
   have h2 : c * (c - 1) = 0 := by
-    have := (smul_eq_zero.1 h1).resolve_right h0; linear_combination this
+    have := (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right h0; linear_combination this
   rcases mul_eq_zero.1 h2 with h3 | h3
   · left; rw [h3, zero_smul]
   · right; rw [sub_eq_zero.1 h3, one_smul]
@@ -204,7 +204,7 @@ theorem braiding_eq_id (hk : 1 ≤ k) (hL : LevelRules L k)
   have hkk := hL.finrank_hom K hk h1 k le_rfl k le_rfl
   rw [if_pos rfl] at hkk
   have h0 : (c - 1) • 𝟙 (L k) = 0 := by rw [sub_smul, one_smul, ht, sub_self]
-  rw [sub_eq_zero.1 ((smul_eq_zero.1 h0).resolve_right (indec_of_finrank K hkk).1), one_smul]
+  rw [sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right (indec_of_finrank K hkk).1), one_smul]
 
 variable (K) in
 /-- **The evaluation `L k ⊗ L k ⟶ 1` is an isomorphism.** -/

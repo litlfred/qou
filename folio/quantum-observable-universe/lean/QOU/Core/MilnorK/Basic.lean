@@ -9,6 +9,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Group.TypeTags.Hom
 import Mathlib.Algebra.Ring.Parity
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Basic

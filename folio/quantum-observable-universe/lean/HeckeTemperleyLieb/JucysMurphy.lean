@@ -520,7 +520,7 @@ theorem end_involution_eigenvector_ne {k : Type} [Field k] {V : Type*}
   have hz : ((cb - ca)⁻¹ * (cb - ca)⁻¹ - 1) • v = 0 := by
     rw [sub_smul, one_smul, hv2, sub_self]
   have hrr : (cb - ca)⁻¹ * (cb - ca)⁻¹ = 1 := by
-    rcases smul_eq_zero.mp hz with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hv
   apply hsq

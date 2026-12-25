@@ -80,7 +80,7 @@ theorem eq_of_le_of_linearIndependent {R M : Type*} [CommRing R] [AddCommGroup M
     have h0 : g none • D w = 0 := by
       have := congrArg D hg
       simpa [u, map_sum, hDv, hDd] using this
-    have hn0 : g none = 0 := (smul_eq_zero.mp h0).resolve_right hw
+    have hn0 : g none = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right hw
     have hs : ∑ i, g (some i) • v i = 0 := by simpa [u, hn0] using hg
     rintro (_ | i)
     · exact hn0

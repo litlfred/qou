@@ -55,7 +55,7 @@ lemma corner_not_mem (hV : p ∈ V) (hp : p ∉ convexHull ℝ (V \ {p})) (hy : 
   have hα1 : 1 - α ≠ 0 := by
     intro h1
     rw [h1, zero_smul] at e'
-    rcases smul_eq_zero.1 e'.symm with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero e'.symm with h | h
     · exact hα0 h
     · exact hy (sub_eq_zero.1 h)
   have hα' : 0 < α := lt_of_le_of_ne hα (Ne.symm hα0)

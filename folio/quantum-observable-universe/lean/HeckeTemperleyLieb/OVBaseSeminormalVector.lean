@@ -276,7 +276,7 @@ theorem colGarnir_single_column_of_annihilation (t : Specht.Tableau μ)
   have h0 : (n : k) • (Specht.polytabloid (k := k) t
       - ∑ j ∈ C, Specht.polytabloid (k := k) ((Equiv.swap j s) • t)) = 0 := by
     rw [Nat.cast_smul_eq_nsmul]; exact hkey.symm
-  have hv := (smul_eq_zero.mp h0).resolve_left hne
+  have hv := (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_left hne
   exact (sub_eq_zero.mp hv).symm
 
 end Cancellation

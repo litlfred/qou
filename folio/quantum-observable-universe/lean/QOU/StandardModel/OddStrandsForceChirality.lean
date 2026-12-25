@@ -115,6 +115,6 @@ theorem evenPart_odd_moment_zero (hn : Even n) (y : Fin n → K) (htr : ∑ i, y
   simp only [hk.neg_pow, Finset.sum_neg_distrib] at h
   have h2 : (2 : ℕ) • ∑ S ∈ evenPart n, stateCharge y S ^ k = 0 := by
     rw [two_nsmul]; nth_rewrite 1 [h]; ring
-  exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left (by norm_num)
 
 end QOU.StandardModel.OddStrands

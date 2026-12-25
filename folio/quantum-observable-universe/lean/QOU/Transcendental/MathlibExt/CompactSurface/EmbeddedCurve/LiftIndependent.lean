@@ -83,6 +83,6 @@ theorem lift_independent (hj : ∀ x, IsMin z x (j x)) (hE : Embeds ℂ z) (x : 
   have ht : t = 0 := (mul_eq_zero.1 h5).resolve_right hL1
   refine ⟨?_, ht⟩
   rw [ht, zero_smul, add_zero] at hst
-  exact (smul_eq_zero.1 hst).resolve_right (lift_ne_zero hj x)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero hst).resolve_right (lift_ne_zero hj x)
 
 end CompactSurface

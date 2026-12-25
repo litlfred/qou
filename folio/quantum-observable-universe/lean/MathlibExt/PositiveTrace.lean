@@ -39,7 +39,7 @@ theorem isCompl : IsCompl K.toSubmodule P := by
       (eq_top_iff.2 fun x _ => ?_)⟩
   · have h₁ : x = -x := ((hP x).1 hx').symm.trans ((hK x).1 hx)
     have h₂ : (2 : ℝ) • x = 0 := by rw [two_smul]; exact eq_neg_iff_add_eq_zero.1 h₁
-    exact (smul_eq_zero.1 h₂).resolve_left two_ne_zero
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h₂).resolve_left two_ne_zero
   · refine Submodule.mem_sup.2 ⟨(1 / 2 : ℝ) • (x - star x), (hK _).2 ?_, (1 / 2 : ℝ) • (x + star x),
       (hP _).2 ?_, ?_⟩
     · rw [star_smul, star_sub, star_star, star_trivial, ← smul_neg, neg_sub]

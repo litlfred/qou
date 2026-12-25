@@ -108,6 +108,6 @@ theorem centre_intertwiner_zero {K M : Type*} [Field K] [CharZero K] [AddCommGro
       have : i = -1 := by linear_combination -h
       rw [this] at hi; apply h2; linear_combination hi
   have h0 : (i ^ k - 1) • f = 0 := by rw [sub_smul, one_smul, hf, sub_self]
-  exact (smul_eq_zero.mp h0).resolve_left (sub_ne_zero.mpr hne)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_left (sub_ne_zero.mpr hne)
 
 end QOU.Nuclear.QuartetSingletClosure

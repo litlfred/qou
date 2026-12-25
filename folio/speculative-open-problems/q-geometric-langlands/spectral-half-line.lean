@@ -551,7 +551,7 @@ theorem reeb_spectrum_periodic_eigenvalue
   -- h : R.mode i = specᵢ^Ω • R.mode i
   have hz : ((R.spec i) ^ Ω - 1) • R.mode i = 0 := by
     rw [sub_smul, one_smul, ← h]; simp
-  rcases smul_eq_zero.mp hz with hc | hm
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with hc | hm
   · linear_combination hc
   · exact absurd hm (R.mode_ne_zero i)
 

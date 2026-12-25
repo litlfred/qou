@@ -1,6 +1,7 @@
 import MathlibExt.HochschildCochainCupAndGerstenhaber
 import Mathlib.LinearAlgebra.Multilinear.Curry
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Hochschild cohomology of a separable algebra

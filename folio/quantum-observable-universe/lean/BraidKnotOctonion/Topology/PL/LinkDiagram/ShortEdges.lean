@@ -148,7 +148,7 @@ theorem IsRegularProj.exists_fine_off (hL : L.IsRegularProj) {B : Set (ℝ × �
       have h1 : (s - s') • (L.pt (L.succ p) - L.pt p) = 0 := by
         have h2 := sub_eq_zero.2 h
         rw [← h2]; simp only [at', pt, map_add, map_smul]; module
-      exact sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 (hL.pt_ne p).symm))
+      exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right (sub_ne_zero.2 (hL.pt_ne p).symm))
     have hF : ({r | pr (at' (L.vert p, L.vert (L.succ p)) (t - r)) ∈ B} ∪ {r | pr (at' (L.vert p, L.vert (L.succ p)) (t + r)) ∈ B}).Finite :=
       (hB.preimage ((hinj.comp fun a b h => by simpa using h).injOn)).union
         (hB.preimage ((hinj.comp fun a b h => by simpa using h).injOn))

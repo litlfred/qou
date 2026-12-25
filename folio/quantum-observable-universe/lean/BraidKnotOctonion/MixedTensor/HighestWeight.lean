@@ -152,7 +152,7 @@ theorem cup_mem_hw {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin
 theorem cup_ne_zero [NeZero d] {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ≠ 0) : cup q m n v ≠ 0 := fun h => hv <| by
   have h1 := cap_cup (q := q) v
   rw [h, map_zero] at h1
-  exact (smul_eq_zero.1 h1.symm).resolve_left (sum_pow_ne_zero (q := Units.mk0 q hq) hgen (NeZero.ne d))
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h1.symm).resolve_left (sum_pow_ne_zero (q := Units.mk0 q hq) hgen (NeZero.ne d))
 
 theorem hw_mixed_ne_bot [NeZero d] {α β : Fin d → ℕ} (hα : IsDom α) (hβ : ∀ i j : Fin d, (j : ℕ) = i + 1 → β j ≤ β i)
     (hm : ∑ x, α x = m) (hn : ∑ x, β x = n) : ∀ s, ∃ v ∈ hw (mixed q q⁻¹ (m + s) (n + s)) (fun x => α x + (n - β x) + s), v ≠ 0

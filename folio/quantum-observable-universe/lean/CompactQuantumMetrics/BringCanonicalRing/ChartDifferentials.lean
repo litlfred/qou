@@ -136,7 +136,7 @@ end Identities
 variable (k : Type*) [CommRing k]
 
 /-- The equations of the curve on the chart where the last coordinate is `1`. -/
-def chartRel : Ideal (MvPolynomial (Fin 4) k) :=
+noncomputable def chartRel : Ideal (MvPolynomial (Fin 4) k) :=
   Ideal.span {X 0 + X 1 + X 2 + X 3 + 1,
     X 0 * X 1 + X 0 * X 2 + X 0 * X 3 + X 0 * 1 + X 1 * X 2 + X 1 * X 3 + X 1 * 1 + X 2 * X 3 +
       X 2 * 1 + X 3 * 1,

@@ -112,9 +112,9 @@ theorem sl2_triple_trivial_of_comm (h2 : (2 : K) ≠ 0) {e f h : S}
   subst hh
   refine ⟨?_, ?_, rfl⟩
   · have : (2 : K) • e = 0 := by rw [← hhe]; simp
-    exact (smul_eq_zero.mp this).resolve_left h2
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left h2
   · have : (-2 : K) • f = 0 := by rw [← hhf]; simp
-    exact (smul_eq_zero.mp this).resolve_left (neg_ne_zero.mpr h2)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (neg_ne_zero.mpr h2)
 
 end Sl2
 

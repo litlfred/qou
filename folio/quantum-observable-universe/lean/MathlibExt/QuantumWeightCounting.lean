@@ -82,11 +82,11 @@ theorem iso_of_simple (hht : ∀ i, 0 < ht (root a i)) {M N : Type*} [AddCommGro
       rcases h with h | h
       · rw [h, hv.P_v] at h2
         by_contra h4
-        exact (sub_ne_zero.mpr h4) ((smul_eq_zero.mp (by
+        exact (sub_ne_zero.mpr h4) ((eq_zero_or_eq_zero_of_smul_eq_zero (by
           rw [sub_smul, one_smul, ← h2, sub_self] : (c - 1) • v = 0)).resolve_right hv0)
       · rw [h, hw.P_v] at h3
         by_contra h4
-        exact (sub_ne_zero.mpr h4) ((smul_eq_zero.mp (by
+        exact (sub_ne_zero.mpr h4) ((eq_zero_or_eq_zero_of_smul_eq_zero (by
           rw [sub_smul, one_smul, ← h3, sub_self] : (c - 1) • w = 0)).resolve_right hw0)
     rw [hc1, one_smul] at hc
     exact eq_top_of_generator hx hL (hc ▸ hL.P lam y hy)

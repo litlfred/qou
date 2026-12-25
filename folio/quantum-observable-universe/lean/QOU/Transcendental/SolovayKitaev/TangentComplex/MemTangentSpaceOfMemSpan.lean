@@ -32,7 +32,7 @@ theorem mem_tangentSpace_of_mem_span {Z : 𝓡} (h : Z ∈ cspan K) (hs : star Z
     have := sub_eq_zero.2 hs
     calc (2 * I) • Y = (-X + -I • -Y) - -(X + I • Y) := by module
       _ = 0 := this
-  rw [(smul_eq_zero.1 h3).resolve_left (by simp), smul_zero, add_zero]
+  rw [(eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_left (by simp), smul_zero, add_zero]
   exact hX
 
 end QOU.InformationTheory

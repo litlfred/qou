@@ -3,6 +3,7 @@ import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # QOU.frobenius_relation — the Frobenius relation

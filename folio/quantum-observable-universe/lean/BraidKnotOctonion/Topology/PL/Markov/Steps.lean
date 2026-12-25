@@ -45,9 +45,9 @@ lemma mid_ne {a b : Fin 3 → ℝ} (h : a ≠ b) : ∃ z ∈ segment ℝ a b, z 
   refine ⟨(1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩,
     fun e => h ?_, fun e => h ?_⟩
   · have : (1 / 2 : ℝ) • (b - a) = 0 := by rw [← sub_eq_zero.2 e]; module
-    exact (sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))).symm
+    exact (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))).symm
   · have : (1 / 2 : ℝ) • (a - b) = 0 := by rw [← sub_eq_zero.2 e]; module
-    exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))
 
 lemma Clean.not_mem (h : Clean a b x S) {p q : Fin 3 → ℝ} (hpq : p ≠ q)
     (hp : p ∈ convexHull ℝ {a, b, x}) (hq : q ∈ convexHull ℝ {a, b, x})

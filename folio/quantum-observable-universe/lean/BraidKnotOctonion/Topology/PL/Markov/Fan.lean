@@ -78,7 +78,7 @@ theorem frame_of_throw (h : turn p q < 0) (h1 : 0 < turn p c) (h2 : 0 < turn c q
     nlinarith
   refine ⟨?_, hv⟩
   rw [hv, zero_smul, add_zero] at e
-  rcases smul_eq_zero.1 e with h' | h'
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero e with h' | h'
   · exact h'
   · rw [sub_eq_zero.1 h'] at h; unfold turn at h; linarith
 

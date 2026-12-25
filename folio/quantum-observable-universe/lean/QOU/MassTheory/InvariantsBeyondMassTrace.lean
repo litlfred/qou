@@ -368,7 +368,7 @@ theorem singlet_needs_triality_zero {K : Type*} [Field K] {V : Type*} [AddCommGr
     [Module K V] (ω : K) (k : ℕ) (v : V) (hv : v ≠ 0) (hfix : ω ^ k • v = v) : ω ^ k = 1 := by
   by_contra hne
   have : (ω ^ k - 1) • v = 0 := by rw [sub_smul, hfix, one_smul, sub_self]
-  exact hv ((smul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hne))
+  exact hv ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (sub_ne_zero.mpr hne))
 
 /-- For a primitive cube root of unity, `ω^k = 1 ↔ 3 ∣ k`. -/
 theorem cube_root_pow_eq_one_iff {K : Type*} [Field K] (ω : K) (hω : IsPrimitiveRoot ω 3)

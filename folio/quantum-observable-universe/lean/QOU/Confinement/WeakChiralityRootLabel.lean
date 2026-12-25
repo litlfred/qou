@@ -145,7 +145,7 @@ theorem oneSidedL_eq_oneSidedR_iff (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs :
     have h2 : (q - q⁻¹) • (1 : A) = 0 := by
       rw [← grading_sq hq hq2 hs, ← smul_mul_assoc, h1, zero_mul]
     by_contra hne
-    exact one_ne_zero ((smul_eq_zero.mp h2).resolve_left hne)
+    exact one_ne_zero ((eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left hne)
   · intro h
     have e : q⁻¹ = q := (sub_eq_zero.mp h).symm
     exact congrArg (· • grading q s) e

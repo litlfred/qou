@@ -32,6 +32,7 @@
 -/
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Associator
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 namespace QOU.PhotonBraided
 

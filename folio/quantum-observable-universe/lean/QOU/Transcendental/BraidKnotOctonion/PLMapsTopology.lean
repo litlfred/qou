@@ -89,7 +89,7 @@ theorem IsPL.of_leftInverse [FiniteDimensional ℝ E] {f g : E → E} (hf : IsPL
     have h1 : t • v = 0 := by
       have := hfinj heq
       rwa [add_eq_left] at this
-    exact (smul_eq_zero.mp h1).resolve_left ht.ne'
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left ht.ne'
   let Linv : ∀ i, (interior (K i)).Nonempty → E →ₗ[ℝ] E := fun i hi =>
     (LinearEquiv.ofInjectiveEndo (A i).linear (hinj i hi)).symm.toLinearMap
   have hLinv1 : ∀ i hi (y : E), (A i).linear (Linv i hi y) = y := fun i hi y =>

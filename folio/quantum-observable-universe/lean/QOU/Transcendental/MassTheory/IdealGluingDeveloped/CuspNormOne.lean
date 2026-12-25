@@ -57,7 +57,7 @@ theorem sq_eq_one_of_norm_eq_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} 
   have := eq_one_of_devAct_eq hC hγ (hb.1 ((dev_devAct hC hγ x).trans (by rw [hx, hfix])))
   rw [this, linSL_one] at hγu
   have : (κ - 1) • linSL h₀ (D.vtx c₀) = 0 := by rw [sub_smul, one_smul, ← hγu, sub_self]
-  rcases smul_eq_zero.1 this with h3 | h3
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h3 | h3
   · exact h2 (by rw [sub_eq_zero.1 h3, one_pow])
   · exact hu h3
 

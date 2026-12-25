@@ -120,7 +120,7 @@ theorem centralIdem_primitive (f : Hecke K q q⁻¹ n)
     have h1 : (f * f) * centralIdem q n lam = f * (f * centralIdem q n lam) := mul_assoc _ _ _
     rw [hff, hfe, mul_smul_comm, hfe, smul_smul] at h1
     have h2 : (c * c - c) • centralIdem q n lam = 0 := by rw [sub_smul, ← h1, sub_self]
-    rcases smul_eq_zero.mp h2 with h3 | h3
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h3 | h3
     · have h4 : c * (c - 1) = 0 := by rw [mul_sub, mul_one]; exact h3
       rcases mul_eq_zero.mp h4 with h5 | h5
       · exact Or.inl h5

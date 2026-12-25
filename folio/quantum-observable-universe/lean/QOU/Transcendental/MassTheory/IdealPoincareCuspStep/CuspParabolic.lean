@@ -73,7 +73,7 @@ theorem cuspHolonomy_parabolic_of_conditions {n : ℕ} [NeZero n] (D : PlacedIde
           QOU.Core.IdealFaceForm.lin, QOU.Core.IdealTetSideForms.stdV, mul_comm]
     rw [hVp]
     intro h
-    rcases smul_eq_zero.mp h with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
     · exact hκ h
     · exact stdV_ne_zero _ _ _ _ (linSL_eq_zero _ h)
   exact cusp_holonomy_parabolic W (fun s => ψ (i s) (m s)) (fun s => D.pair (i s) (k s)) hol c

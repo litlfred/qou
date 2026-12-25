@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.Algebra.Hom
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # First-order calculus modulo a power of a parameter

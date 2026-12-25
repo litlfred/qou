@@ -218,7 +218,7 @@ theorem nonempty_algHom (hR : IsField R) (hr : HasRoots R) (hF : F.IsExact) (hG 
         rw [← Algebra.algebraMap_eq_smul_one]; exact congrArg Prod.fst hs
       have h3 : s = r := congrArg Prod.snd hs
       rw [← h3]
-      exact (smul_eq_zero.1 h2).resolve_right h01
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right h01
     · rintro _ ⟨x, h, rfl⟩
       obtain ⟨s, rfl⟩ := Algebra.mem_bot.1 h
       refine ⟨𝟙_ C, good_unit, F.unit.symm.toLinearMap, G.unit s, ?_⟩

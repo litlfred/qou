@@ -3,6 +3,7 @@ import Leitner2005.Thesis.DistPresentation
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Data.Finite.Sum
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Homomorphisms of formal group laws and maps of distribution algebras

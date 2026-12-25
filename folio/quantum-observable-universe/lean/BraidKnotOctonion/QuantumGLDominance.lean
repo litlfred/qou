@@ -176,7 +176,7 @@ theorem sq_eq_pow_of_highest (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
   have hC : coefC q x (M + 1) = 0 := by
     have h := E_Fpow_succ ρ hq hq2 hx hv hE M
     rw [hzero, map_zero] at h
-    exact (smul_eq_zero.mp h.symm).resolve_right hne
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h.symm).resolve_right hne
   refine ⟨M, ?_⟩
   set a := q ^ (M + 1) with ha
   have ha0 : a ≠ 0 := pow_ne_zero _ hq

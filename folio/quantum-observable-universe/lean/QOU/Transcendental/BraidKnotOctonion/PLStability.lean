@@ -165,7 +165,7 @@ theorem eventually_segment_inter_convexHull_subset {o w y z : X → E}
       have : s • (w x₀ - o x₀) = 0 := by
         have := congrArg (· - o x₀) (Set.mem_singleton_iff.mp hPo)
         simpa using this
-      exact h3 (sub_eq_zero.mp ((smul_eq_zero.mp this).resolve_left hs0.ne'))
+      exact h3 (sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left hs0.ne'))
     · exact h3 (sub_eq_zero.mp (by simpa using h0))
   have ev5 := eventually_forall_mem_of_isCompact ((isCompact_Icc).prod isCompact_Icc) hH
     isOpen_ne hH0

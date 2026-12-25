@@ -155,7 +155,7 @@ theorem heckeCrossing_iff_loopScalar (hχ : Q.TwoStrandChiral) {n : ℕ}
         Q.braiding_volumeForm (Q.braiding_ne_smul_id hχ b _) hs hp4
     have h2 : (Q.loopScalar + (p ^ 2 + p' ^ 2)) • E = 0 := by
       rw [add_smul, ← hsq, h1, neg_smul, neg_add_cancel]
-    have h3 := (smul_eq_zero.mp h2).resolve_right (hE0 _ _ (Q.braiding_eq_kauffman hχ b hH hp4))
+    have h3 := (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right (hE0 _ _ (Q.braiding_eq_kauffman hχ b hH hp4))
     have h5 : (p ^ 2 - p' ^ 2) ^ 2 = 0 := by
       linear_combination h4 - (Q.loopScalar - (p ^ 2 + p' ^ 2)) * h3 - 4 * (p * p' + 1) * hs
     have h6 : p ^ 2 = p' ^ 2 := sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h5)
@@ -176,7 +176,7 @@ theorem heckeCrossing_iff_loopScalar (hχ : Q.TwoStrandChiral) {n : ℕ}
         rw [← h1, h', Preadditive.add_comp, Linear.smul_comp, Linear.smul_comp, Category.id_comp,
           hsq, smul_smul, add_smul]
       rw [add_smul, this, neg_smul, neg_add_cancel]
-    have h3 := (smul_eq_zero.mp h2).resolve_right (hE0 _ _ h)
+    have h3 := (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right (hE0 _ _ h)
     have hδ : Q.loopScalar = -(x ^ 2 + y ^ 2) := by
       linear_combination x * h3 - (Q.loopScalar + y ^ 2) * hxy
     have hy : x ^ 2 = y ^ 2 := by

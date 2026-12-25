@@ -11,6 +11,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false

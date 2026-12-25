@@ -1,6 +1,7 @@
 import MathlibExt.HopfAntipodeAntimul
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The enveloping algebra of a Hopf algebra is free along `a ↦ a₁ ⊗ S (a₂)`

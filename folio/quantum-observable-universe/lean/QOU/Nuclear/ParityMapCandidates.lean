@@ -290,7 +290,7 @@ theorem iota_not_descend {M : Type*} [AddCommGroup M] [Module K M]
   simp only [hFv a hav, hFv b hbv, LinearMap.map_smul, smul_smul] at h1
   have h2 : ((q + q⁻¹) * (q + q⁻¹) * (q + q⁻¹) - (q + q⁻¹)) • v = 0 := by
     rw [sub_smul, h1, sub_self]
-  rcases smul_eq_zero.mp h2 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h | h
   · apply h3
     have : (q + q⁻¹) * ((q + q⁻¹) ^ 2 - 1) = 0 := by linear_combination h
     rcases mul_eq_zero.mp this with h' | h'

@@ -118,7 +118,7 @@ theorem form_cat (hχ : ∀ i j, χ i j = χ j i) (x y z : List I →₀ A) :
     form χ (cat x y) z = form2 χ x y (cp χ z) := by
   let B : (List I →₀ A) →ₗ[A] ((List I →₀ A) ⊗[A] (List I →₀ A) →ₗ[A] A) :=
     (LinearMap.compRight A (LinearMap.mul' A A)) ∘ₗ
-      (TensorProduct.mapBilinear A _ _ A A).flip (form χ y) ∘ₗ form χ
+      (TensorProduct.mapBilinear (RingHom.id A) (M₂ := A) (N₂ := A)).flip (form χ y) ∘ₗ form χ
   suffices h : (form χ) ∘ₗ cat.flip y = LinearMap.lcomp A A (cp χ) ∘ₗ B from
     LinearMap.congr_fun (LinearMap.congr_fun h x) z
   refine hom_ext fun u => LinearMap.ext fun z => ?_

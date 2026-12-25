@@ -49,7 +49,7 @@ theorem exists_offdiagonal_tangent_of_mem {n : ℕ} {u x : unitary (Lev B.toData
       rw [hfa, sub_mul, mul_sub, mul_assoc y, h1, mul_assoc (u : Lev B.toData n), ← mul_assoc R u,
         h2, mul_smul_comm, mul_smul_comm, smul_mul_assoc, sub_self])
     rw [hfa, mul_assoc X, h1, mul_smul_comm, mul_smul_comm, ← mul_assoc] at h3
-    exact (smul_eq_zero.1 h3).resolve_left ht
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_left ht
   refine ⟨X, Submodule.subset_span hX, hX0, corner P _ hd0 ?_ ?_, corner (1 - P) _ hc0 ?_ ?_⟩ <;>
   · rw [hu']
     simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,

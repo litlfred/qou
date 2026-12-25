@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import Mathlib.Algebra.Algebra.Equiv
 import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Nakayama-twisted Frobenius pairings, ambidextrous adjunction, and the bar involution

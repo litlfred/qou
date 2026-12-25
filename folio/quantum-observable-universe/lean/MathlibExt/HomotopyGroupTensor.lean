@@ -1,6 +1,7 @@
 import MathlibExt.HomotopyGroupFunctor
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Homotopy groups with coefficients

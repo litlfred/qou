@@ -291,7 +291,7 @@ lemma commute_cop_generic {d : Fin N → GRing.{u}ˣ} {r r' : GRing.{u}}
     norm_num
   have reg {u : GRing.{u}} (hu : u ≠ 0)
       (y : Module.End GRing.{u} ((Fin N → GRing.{u}) ⊗[GRing.{u}] (Fin N → GRing.{u})))
-      (h : u • y = 0) : y = 0 := (smul_eq_zero.1 h).resolve_left hu
+      (h : u • y = 0) : y = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left hu
   have hgg (w w' : Fin N → ℤ) : (fun k => (((gs ^ 2) ^ w k : GRing.{u}ˣ) : GRing.{u})) *
       (fun k => ((gs ^ w' k : GRing.{u}ˣ) : GRing.{u})) =
       fun k => ((gs ^ (2 * w k + w' k) : GRing.{u}ˣ) : GRing.{u}) := funext fun k => by

@@ -174,7 +174,7 @@ theorem IsStrictlyNoncommutative.prime {X : Set A} {star₁ : A →ₗ[k] A →�
     rw [eq_neg_iff_add_eq_zero] at this
     exact this
   have h2' : (2 : ℕ) • star₁ a a = 0 := by rw [two_nsmul]; exact h2
-  exact (smul_eq_zero.mp h2').resolve_left (by norm_num)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h2').resolve_left (by norm_num)
 
 end FirstOrderConditions
 

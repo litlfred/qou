@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Nilpotent.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Springer's theorem for `GL_n` (Shoji's survey, Theorem 2.1)
 
@@ -120,7 +123,7 @@ theorem hasJordanType_conj (g : GLn k n) {x : Unipotent k n} {μ : YoungDiagram}
   refine ⟨h.1, fun j => ?_⟩
   rw [← h.2 j]
   show finrank k (LinearMap.range ((((g * x.1 * g⁻¹ : GLn k n) : End k (Fin n → k)) - 1) ^ j)) = _
-  rw [conj_pow_sub_one]
+  erw [conj_pow_sub_one]
   have hr : LinearMap.range ((g : End k (Fin n → k)) * ((x.1 : End k (Fin n → k)) - 1) ^ j *
       ((g⁻¹ : GLn k n) : End k (Fin n → k))) =
       (LinearMap.range (((x.1 : End k (Fin n → k)) - 1) ^ j)).map (g : End k (Fin n → k)) := by

@@ -676,7 +676,7 @@ theorem aPolynomial_eq_zero_iff (hK : IsField K) (p : ℤ) (l : K) (m : Kˣ) (hm
         mul_inv_cancel, LinearEquiv.coe_one, id, map_smul, he, map_smul, hlam] at h4
       have h5 : (c * (l - l')) • v = 0 := by
         rw [mul_sub, sub_smul, mul_smul, mul_smul, h4, smul_comm, sub_self]
-      rcases smul_eq_zero.1 h5 with h | h
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h5 with h | h
       · rcases mul_eq_zero.1 h with h | h
         · exact absurd h hc
         · exact (sub_eq_zero.1 h).symm

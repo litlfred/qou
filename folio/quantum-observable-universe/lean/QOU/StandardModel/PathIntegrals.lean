@@ -16,6 +16,7 @@ import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Data.List.Basic
 import Mathlib.Order.Filter.Basic
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Chapter 3 — Path Integrals and Braiding

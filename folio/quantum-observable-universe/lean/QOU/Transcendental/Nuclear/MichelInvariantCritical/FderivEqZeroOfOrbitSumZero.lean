@@ -32,7 +32,7 @@ theorem fderiv_eq_zero_of_orbit_sum_zero [CharZero 𝕜] (f : E → F) (H : Fins
   rw [hv, map_zero] at h1
   have hc : (H.card : 𝕜) ≠ 0 := Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr hH)
   rw [← Nat.cast_smul_eq_nsmul 𝕜] at h1
-  exact (smul_eq_zero.mp h1.symm).resolve_left hc
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h1.symm).resolve_left hc
 
 
 end QOU.Nuclear.Michel

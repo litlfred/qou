@@ -299,7 +299,7 @@ lemma openSegment_facts {a b c : E} (hab : a ≠ b) (hc : c ∈ openSegment 𝕜
   subst hp'
   have key : ∀ x y : 𝕜, x • (b - a) = y • (b - a) → x = y := fun x y h => by
     have : (x - y) • (b - a) = 0 := by rw [sub_smul, h, sub_self]
-    rcases smul_eq_zero.1 this with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h | h
     · linarith
     · exact absurd h hd
   refine ⟨fun h => ?_, fun h => ?_, ?_⟩

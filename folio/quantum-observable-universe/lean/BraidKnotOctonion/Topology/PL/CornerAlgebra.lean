@@ -68,7 +68,7 @@ theorem eq_zero_of_smul_eq_smul_of_not_sameRay {u w : E} (hu : u ≠ 0) (hw : w 
   · rw [zero_smul, eq_comm, smul_eq_zero] at h
     exact ⟨rfl, h.resolve_right hw⟩
   · rcases hd.eq_or_lt with rfl | hd
-    · rw [zero_smul, smul_eq_zero] at h
+    · rw [zero_smul] at h; replace h := eq_zero_or_eq_zero_of_smul_eq_zero h
       exact absurd (h.resolve_right hu) hc.ne'
     · exact absurd (Or.inr (Or.inr ⟨c, d, hc, hd, h⟩)) hns
 
@@ -76,7 +76,7 @@ omit [IsStrictOrderedRing 𝕜] in
 lemma ratioPt_ne_left {r : 𝕜} (hr0 : 0 < r) {x y : E} (hxy : x ≠ y) : ratioPt r x y ≠ x := by
   intro h
   have : r • (y - x) = 0 := by simpa [ratioPt] using h
-  rw [smul_eq_zero] at this
+  replace this := eq_zero_or_eq_zero_of_smul_eq_zero this
   rcases this with h | h
   · exact hr0.ne' h
   · exact hxy (sub_eq_zero.mp h).symm
@@ -90,7 +90,7 @@ lemma left_notMem_segment_ratioPt {r : 𝕜} (hr0 : 0 < r) (hr1 : r ≤ 1) {x y 
   have e : (r + θ * (1 - r)) • (y - x) = 0 := by
     have : ratioPt r x y + θ • (y - ratioPt r x y) - x = 0 := by rw [h, sub_self]
     rw [← this]; simp only [ratioPt]; module
-  rw [smul_eq_zero] at e
+  replace e := eq_zero_or_eq_zero_of_smul_eq_zero e
   rcases e with e | e
   · nlinarith
   · exact hxy (sub_eq_zero.mp e).symm
@@ -104,7 +104,7 @@ lemma right_notMem_segment_ratioPt {r : 𝕜} (hr0 : 0 ≤ r) (hr1 : r < 1) {x y
   have e : (1 - θ * r) • (y - x) = 0 := by
     have : y - (x + θ • (ratioPt r x y - x)) = 0 := by rw [h, sub_self]
     rw [← this]; simp only [ratioPt]; module
-  rw [smul_eq_zero] at e
+  replace e := eq_zero_or_eq_zero_of_smul_eq_zero e
   rcases e with e | e
   · nlinarith [mul_le_mul_of_nonneg_right h1 hr0]
   · exact hxy (sub_eq_zero.mp e).symm
@@ -151,7 +151,7 @@ lemma ratioPt_ne_right {r : 𝕜} (hr1 : r < 1) {x y : E} (hxy : x ≠ y) : rati
   intro h
   have : (1 - r) • (y - x) = 0 := by
     rw [← neg_eq_zero, ← sub_eq_zero.mpr h]; simp only [ratioPt]; module
-  rw [smul_eq_zero] at this
+  replace this := eq_zero_or_eq_zero_of_smul_eq_zero this
   rcases this with h | h
   · linarith
   · exact hxy (sub_eq_zero.mp h).symm

@@ -64,7 +64,7 @@ theorem mtab_eq_zero_of_zsmul_eq_zero {k : Type} [CommRing k] [NoZeroSMulDivisor
   have hx : d • v x = 0 := by
     have happ := congrArg (fun f : Specht.Mtab (k := k) μ => f x) hv
     simpa [Finsupp.smul_apply] using happ
-  exact (smul_eq_zero.mp hx).resolve_left hd
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero hx).resolve_left hd
 
 /-- Tabloid coordinate evaluation of the Jucys–Murphy polytabloid action via integer cast. -/
 theorem jm_polytabloid_apply_eq_intCast {R : Type} [CommRing R] (μ : YoungDiagram)
@@ -342,7 +342,7 @@ theorem linearIndependent_of_joint_eigenvectors_domain
     · have ht : t = {j} := Finset.eq_singleton_iff_unique_mem.mpr
         ⟨hj, fun x hx => Finset.card_le_one.mp hcard x hx j hj⟩
       rw [ht, Finset.sum_singleton] at hrel
-      exact (smul_eq_zero.mp hrel).resolve_right (hnz j)
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero hrel).resolve_right (hnz j)
     · push_neg at hcard
       obtain ⟨i₀, hi₀t, hi₀j⟩ : ∃ i₀ ∈ t, i₀ ≠ j := by
         obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hcard

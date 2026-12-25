@@ -81,7 +81,7 @@ theorem sum_iVol_eq_of_homologous {Γ S : Type} [Group Γ] [MulAction Γ S] {φ 
   have h2 : push ℝ (Sum.elim Sum.inr Sum.inr : S ⊕ S → S ⊕ S) 4 (push ℝ Sum.inl 4 z) = push ℝ Sum.inr 4 z := by
     rw [push_push]; rfl
   rw [map_nsmul, map_sub, h2, hp, hp] at h1
-  have e2 : L pt' z = L pt z := sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_left (Nat.factorial_ne_zero _))
+  have e2 : L pt' z = L pt z := sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left (Nat.factorial_ne_zero _))
   exact e1.trans e2
 
 end QOU.HyperbolicVolume

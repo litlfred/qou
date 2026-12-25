@@ -592,7 +592,7 @@ theorem exists_mvGenWronskian_ne_zero [Nontrivial K] [NoZeroSMulDivisors ℕ K] 
       Matrix.det_diagonal]
   rw [hzero, map_zero] at hdet
   rw [← Nat.cast_prod, ← nsmul_eq_mul] at hdet
-  exact hα ((smul_eq_zero.mp hdet.symm).resolve_left
+  exact hα ((eq_zero_or_eq_zero_of_smul_eq_zero hdet.symm).resolve_left
     (Finset.prod_ne_zero_iff.mpr fun i _ => (hcpos i).ne'))
 
 /-! ### ⚠ The bounded-order gap, witnessed

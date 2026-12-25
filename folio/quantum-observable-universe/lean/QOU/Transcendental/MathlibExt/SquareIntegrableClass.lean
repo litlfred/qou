@@ -54,10 +54,10 @@ theorem sum_inner_formDelta [CompleteSpace E] (hη : d η = 0) {β : Type*} [Fin
     rw [hy]
     have h₃ := translate_d η (fun j => e (x j)) (Quotient.out y)⁻¹
     rw [hη] at h₃
-    exact (smul_eq_zero.1 h₃.symm).resolve_left (by norm_num)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h₃.symm).resolve_left (by norm_num)
   simp only [h₂, map_zero, LinearMap.zero_apply, Finset.sum_const_zero] at h₁
   refine Eq.trans (Finset.sum_congr rfl fun z _ => ?_)
-    ((smul_eq_zero.1 h₁.symm).resolve_left (Nat.succ_ne_zero _))
+    ((eq_zero_or_eq_zero_of_smul_eq_zero h₁.symm).resolve_left (Nat.succ_ne_zero _))
   rw [formDelta_apply, Submodule.coe_neg, AddSubmonoidClass.coe_finset_sum, inner_neg_right,
     inner_sum, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun b _ => ?_

@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Additive Colour–Flavour Zero Mixed Residue & Bridge B Tensor-Square Stokes Discriminant (`qou-pdio`)

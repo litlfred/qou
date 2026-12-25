@@ -5,6 +5,7 @@ import Mathlib.Algebra.Star.BigOperators
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Compact quantum groups: orthogonality and fusion

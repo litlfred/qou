@@ -7,6 +7,7 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Balanced tensors and split algebras
@@ -143,7 +144,7 @@ theorem act_sum_left {ι : Type*} (s : Finset ι) (h : ι → H) (k : H) (w : C 
     act ρ N (∑ i ∈ s, h i) k w = ∑ i ∈ s, act ρ N (h i) k w := by
   rw [act, map_sum]
   exact LinearMap.congr_fun
-    (map_sum ((TensorProduct.mapBilinear R C F C F).flip (unop (N k))) (fun i => ρ (h i)) s) w |>.trans
+    (map_sum ((TensorProduct.mapBilinear (RingHom.id R) (M := C) (N := F) (M₂ := C) (N₂ := F)).flip (unop (N k))) (fun i => ρ (h i)) s) w |>.trans
       (LinearMap.sum_apply _ _ _)
 
 theorem act_sum_right {ι : Type*} (s : Finset ι) (h : H) (k : ι → H) (w : C ⊗[R] F) :
@@ -151,7 +152,7 @@ theorem act_sum_right {ι : Type*} (s : Finset ι) (h : H) (k : ι → H) (w : C
   rw [act, map_sum, show unop (∑ i ∈ s, N (k i)) = ∑ i ∈ s, unop (N (k i)) from
     map_sum (opAddEquiv (α := Module.End R F)).symm _ _]
   exact LinearMap.congr_fun
-    (map_sum (TensorProduct.mapBilinear R C F C F (ρ h)) (fun i => unop (N (k i))) s) w |>.trans
+    (map_sum (TensorProduct.mapBilinear (RingHom.id R) (M := C) (N := F) (M₂ := C) (N₂ := F) (ρ h)) (fun i => unop (N (k i))) s) w |>.trans
       (LinearMap.sum_apply _ _ _)
 
 theorem act_zero_left (k : H) (w : C ⊗[R] F) : act ρ N 0 k w = 0 := by simp [act]

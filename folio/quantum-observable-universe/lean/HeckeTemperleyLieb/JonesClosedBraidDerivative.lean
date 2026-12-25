@@ -180,7 +180,7 @@ theorem dvd_of_dvd_int_mul {q : Polynomial ℤ} (hq : q.Monic) {n : ℤ} (hn : n
     have h1 : (n • (g' * Polynomial.X ^ M)) %ₘ q = 0 :=
       (Polynomial.modByMonic_eq_zero_iff_dvd hq).2 ⟨_, e.symm⟩
     rw [Polynomial.smul_modByMonic] at h1
-    exact (smul_eq_zero.1 h1).resolve_left hn
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left hn
   obtain ⟨r, hr⟩ := (Polynomial.modByMonic_eq_zero_iff_dvd hq).1 e2
   have h3 := congrArg Polynomial.toLaurent hr
   simp only [map_mul, map_pow, Polynomial.toLaurent_X, hg', T_pow, mul_one, mul_assoc, ← T_add] at h3

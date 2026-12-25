@@ -561,7 +561,7 @@ theorem sphere_zero [NoZeroSMulDivisors ℤ M] (S : Set M) :
     have h1 := (sum_eq_zero_iff_of_nonneg fun v hv => (hs v hv).2).1
       (le_antisymm h0 (sum_nonneg fun v hv => (hs v hv).2))
     rw [sum_eq_zero fun v hv => by rw [h1 v hv, zero_smul]] at hu
-    exact (smul_eq_zero.1 hu).resolve_left hN.ne'
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero hu).resolve_left hN.ne'
   · rintro rfl
     refine ⟨⟨∅, 0, 1, one_pos, by simp, by simp, by simp⟩, ?_⟩
     rintro ⟨s, c, N, hN, hs, -, h0⟩

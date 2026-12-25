@@ -11,6 +11,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Division-Free `[CommRing R]` Pre-Bloch, Suslin `δ₂` Exact Annihilation, & Goncharov `B₃` `δ₃`

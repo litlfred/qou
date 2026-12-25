@@ -5,6 +5,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `O_q(M_n)`: coproduct matrix `Δ(x_ij) = Σ_k x_ik ⊗ x_kj` (bean `qou-7l5v`)

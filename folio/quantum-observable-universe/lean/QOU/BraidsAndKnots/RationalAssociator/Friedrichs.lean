@@ -5,6 +5,7 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Tactic.NoncommRing
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Link
+import Mathlib.RingTheory.TensorProduct.Maps
 
 
 /-!

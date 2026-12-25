@@ -258,7 +258,7 @@ theorem opposite_vertices [IsDomain R] [Module.Free R M] [Module.Finite R M] (h4
           sub_self, map_zero, smul_eq_mul, mul_zero, zero_add] at h1
         exact (mul_eq_zero.1 h1).resolve_right hSk
       rw [hS, zero_smul, add_zero] at hg
-      have h0 := (smul_eq_zero.1 hg).resolve_right hne
+      have h0 := (eq_zero_or_eq_zero_of_smul_eq_zero hg).resolve_right hne
       rintro (_ | _ | a)
       · exact h0
       · exact hS

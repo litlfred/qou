@@ -107,7 +107,7 @@ theorem edgeStep_of_conditions {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (h
     funext (hVpair l)
   have hVne : ∀ l m, Vp l m ≠ 0 := fun l m h => by
     rw [hVpair] at h
-    rcases smul_eq_zero.mp h with h | h
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
     · exact hκ0 l m h
     · exact stdV_ne_zero _ _ _ m (linSL_eq_zero _ h)
   -- the edge quantities of each tetrahedron

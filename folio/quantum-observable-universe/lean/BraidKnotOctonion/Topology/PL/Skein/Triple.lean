@@ -49,7 +49,7 @@ variable {S : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))} {a b c d m z u v w : Fin
 
 lemma pt_inj' {x y : Fin 3 → ℝ} (hxy : x ≠ y) {s t : ℝ} (e : pt x y s = pt x y t) : s = t := by
   have h1 : (s - t) • (y - x) = 0 := by rw [← sub_eq_zero.2 e]; unfold pt; module
-  exact sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 hxy.symm))
+  exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right (sub_ne_zero.2 hxy.symm))
 
 lemma segment_infinite {x y : Fin 3 → ℝ} (hxy : x ≠ y) : (segment ℝ x y).Infinite :=
   infinite_of_injOn_mapsTo (f := pt x y) (s := Icc (0 : ℝ) 1)

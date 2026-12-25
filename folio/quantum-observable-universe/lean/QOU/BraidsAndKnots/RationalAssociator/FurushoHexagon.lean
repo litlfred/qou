@@ -398,7 +398,7 @@ theorem eq_zero_of_hex_relations {d : ℕ} {g : F2} (hd : 3 ≤ d) (hg : Homog d
   have eXY : eval 𝕏 𝕐 g = g := eval_ι_ι g
   have two : ∀ z : F2, z + z = 0 → z = 0 := fun z hz => by
     have : (2 : ℚ) • z = 0 := by rw [two_smul, hz]
-    exact (smul_eq_zero.mp this).resolve_left (by norm_num)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num)
   have hS : -(𝕏 + 𝕐 + 𝕏) = -(𝕏 + 𝕏 + 𝕐) := by abel
   have h1 : eval 𝕏 (-(𝕏 + 𝕏 + 𝕐)) g = -g := by
     have : g + eval 𝕏 (-(𝕏 + 𝕏 + 𝕐)) g = 0 := two _ (by rw [← F1, eXY]; abel)
@@ -437,7 +437,7 @@ theorem eq_zero_of_hex_relations {d : ℕ} {g : F2} (hd : 3 ≤ d) (hg : Homog d
   have hne : (2 : ℚ) ^ d - 4 ≠ 0 := by
     have : (2 : ℚ) ^ 3 ≤ 2 ^ d := pow_le_pow_right₀ (by norm_num) hd
     intro h0; norm_num at this; linarith
-  have hm : m = 0 := (smul_eq_zero.mp k4).resolve_left hne
+  have hm : m = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero k4).resolve_left hne
   rw [← half, hm, add_zero]
 
 /-- **`R = 0`.** For a homogeneous primitive `h` of degree `d ≥ 3` with the 2-cycle relation,

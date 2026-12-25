@@ -49,7 +49,7 @@ lemma sides_meet {a b z : Fin 3 → ℝ} (ha : φ a = c) (hb : φ b = c) (hz : c
   have h4 : t' = s := by linarith
   subst h4
   have h5 : t' • (b - a) = 0 := by rw [← sub_eq_zero.2 h]; module
-  rcases smul_eq_zero.1 h5 with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h5 with h | h
   · rw [mem_singleton_iff, h, show s' = 1 by linarith]; module
   · exact (hab (sub_eq_zero.1 h).symm).elim
 

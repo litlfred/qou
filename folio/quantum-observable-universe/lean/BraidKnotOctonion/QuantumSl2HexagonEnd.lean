@@ -2,6 +2,7 @@ import BraidKnotOctonion.QuantumSl2RMatrixEnd
 import BraidKnotOctonion.QuantumSl2YangBaxterRing
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Hexagon, Yang–Baxter and the braid relation for `Ř`, as endomorphisms, over a commutative ring

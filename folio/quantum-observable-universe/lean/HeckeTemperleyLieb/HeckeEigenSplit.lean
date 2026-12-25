@@ -37,7 +37,7 @@ theorem eigen_quadratic (A : Matrix n n K) (h : K) (hA : A * A = h • A + 1)
   rw [hA, Matrix.add_mulVec, Matrix.smul_mulVec, hAv, Matrix.one_mulVec, smul_smul] at h2
   have h3 : (h * r + 1 - r * r) • v = 0 := by
     rw [sub_smul, add_smul, one_smul, h2, sub_self]
-  rcases smul_eq_zero.mp h3 with h4 | h4
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h3 with h4 | h4
   · linear_combination -h4
   · exact absurd h4 hv0
 

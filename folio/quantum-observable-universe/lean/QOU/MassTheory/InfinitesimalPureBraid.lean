@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Bridge A, step A3 — infinitesimal pure braid relations and flatness for every `n`
@@ -396,7 +397,7 @@ theorem curvature_zero_of_isFlat [CharZero k] (hsym : ∀ i j, M i j = M j i)
     simp only [orbit, Finset.sum_add_distrib, p1, p2, p3, p4, p5] at this
     rw [← this]; module
   have h6' : (6 : k) ≠ 0 := by norm_num
-  exact (smul_eq_zero.1 h6).resolve_left h6'
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h6).resolve_left h6'
 
 /-! ### The Euler (radial) direction, for Bridge B
 
@@ -505,7 +506,7 @@ theorem pole_one {a s₁ s₂ : k} {K₀ K₁ : A} (h12 : s₁ ≠ s₂)
     exact h12 (by have := inv_injective h; linear_combination -this)
   have : ((a - s₁)⁻¹ - (a - s₂)⁻¹) • K₁ = 0 := by
     rw [sub_smul]; linear_combination (norm := module) e1 - e2
-  exact (smul_eq_zero.1 this).resolve_left hd
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left hd
 
 /-- A function of `s` of the form `K₀ + (a − s)⁻¹ K₁ + (b − s)⁻¹ K₂`, `a ≠ b`, vanishing at
 three distinct points off `{a, b}` has `K₁ = 0`. -/
@@ -538,7 +539,7 @@ theorem pole_two {a b s₁ s₂ s₃ : k} {K₀ K₁ K₂ : A} (hab : a ≠ b) (
   have hD : (s₁ - s₂) * (s₁ - s₃) * (s₂ - s₃) * (b - a) ≠ 0 := by
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (sub_ne_zero.2 h12) (sub_ne_zero.2 h13))
       (sub_ne_zero.2 h23)) (sub_ne_zero.2 (Ne.symm hab))
-  exact (smul_eq_zero.1 key).resolve_left hD
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero key).resolve_left hD
 
 /-- `ω(e_a) = Σ_b (z_a − z_b)⁻¹ M_{ab}`: the residue sum at the point `a`. -/
 def resid (M : Fin n → Fin n → A) (z : Fin n → k) (a : Fin n) : A := ∑ b, (z a - z b)⁻¹ • M a b
@@ -716,7 +717,7 @@ theorem isFlat_of_curvature_zero [CharZero k] {M : Fin n → Fin n → A}
       · simp
     rw [hX, ← smul_add] at h
     have hca : z c - z a ≠ 0 := sub_ne_zero.2 (hz.ne hac.symm)
-    have h' := (smul_eq_zero.1 h).resolve_left (inv_ne_zero hca)
+    have h' := (eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left (inv_ne_zero hca)
     rw [hsym c a, hsym c b] at h'
     rw [← sub_eq_zero, ← h']
     noncomm_ring

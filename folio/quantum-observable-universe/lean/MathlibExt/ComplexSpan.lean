@@ -153,7 +153,7 @@ theorem mem_span_lie_of_skew [StarRing 𝓐] [StarModule ℂ 𝓐] [StarModule �
     have := sub_eq_zero.2 h1
     calc (2 * I) • B = (-A + -I • -B) - -(A + I • B) := by module
       _ = 0 := this
-  rw [e, (smul_eq_zero.1 h2).resolve_left (mul_ne_zero two_ne_zero I_ne_zero), smul_zero, add_zero]
+  rw [e, (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left (mul_ne_zero two_ne_zero I_ne_zero), smul_zero, add_zero]
   exact hA
 
 end Submodule
