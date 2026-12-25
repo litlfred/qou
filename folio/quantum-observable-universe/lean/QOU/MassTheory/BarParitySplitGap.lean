@@ -158,8 +158,25 @@ def ruledContext (q : ℚ) : ℚ :=
 theorem ruledTrace_eq_h_mul_context (q : ℚ) (hq : q ≠ 0) :
     ruledTrace q = (q - q⁻¹) * ruledContext q := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hD6 : 4 * q ^ 6 * (q ^ 2 + 1) ^ 2 ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 6 hq)) (pow_ne_zero 2 h1)
+  have hD7 : 4 * q ^ 7 * (q ^ 2 + 1) ^ 2 ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 7 hq)) (pow_ne_zero 2 h1)
+  have hsub : (q - q⁻¹) * q = q ^ 2 - 1 := by rw [sub_mul, inv_mul_cancel₀ hq, sq]
   unfold ruledTrace ruledContext
-  field_simp
+  rw [div_eq_iff hD7]
+  symm
+  calc (q - q⁻¹) *
+        ((q ^ 4 + 1) * (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
+          (4 * q ^ 6 * (q ^ 2 + 1) ^ 2)) * (4 * q ^ 7 * (q ^ 2 + 1) ^ 2)
+      = ((q - q⁻¹) * q) *
+        ((q ^ 4 + 1) * (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
+          (4 * q ^ 6 * (q ^ 2 + 1) ^ 2) * (4 * q ^ 6 * (q ^ 2 + 1) ^ 2)) := by ring
+    _ = (q ^ 2 - 1) * ((q ^ 4 + 1) *
+        (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2)) := by
+        rw [hsub, div_mul_cancel₀ _ hD6]
+    _ = (q ^ 2 - 1) * (q ^ 4 + 1) *
+        (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) := by ring
 
 /-- `g` is not bar-even: `g 2 ≠ g (1/2)`. Equivalent (since `h` is bar-odd and
 nonzero) to `f` not being bar-odd. -/
