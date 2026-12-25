@@ -7,6 +7,7 @@ One extends [Formal proof of the V_(3) per-irrep character difference closed for
 For the canonical typed-$\mathbf{B}_3$ braids
 $\mathcal{B}_p$ (uud, $6\sigma + 3\sigma^{-1} + 2\ \mathrm{averaged}$)
 and $\mathcal{B}_n$ (udd, $5\sigma + 4\sigma^{-1} + 2\ \mathrm{averaged}$),
+each built on the alternating confinement core $(\sigma_0\sigma_1^{-1})^3$,
 the per-Wedderburn-block character differences are:
 
 $$
@@ -14,14 +15,16 @@ $$
   \chi_{(3)}(\mathcal{B}_n) - \chi_{(3)}(\mathcal{B}_p)
    &= -\dfrac{(q^2 + 1)^2 (q^2 - 1)}{4 q}, \\[6pt]
   \chi_{(2,1)}(\mathcal{B}_n) - \chi_{(2,1)}(\mathcal{B}_p)
-   &= -\dfrac{(q^4 + 1)(q^2 - 1)}{4 q^3}, \\[6pt]
+   &= \dfrac{(q^4 + 1)(q^2 - 1)\,P(q)}{4 q^9}, \\[6pt]
   \chi_{(1,1,1)}(\mathcal{B}_n) - \chi_{(1,1,1)}(\mathcal{B}_p)
    &= -\dfrac{(q^2 + 1)^2 (q^2 - 1)}{4 q^5}.
 \end{aligned}
 $$
 
-All three have the common prefactor $-\frac{(q^2 - 1)}{4 \cdot q^{?}}$
-where the denominator power is $1, 3, 5$ for $\lambda = (3), (2,1), (1,1,1)$.
+with $P(q) = 2q^{12} - 5q^{10} + 5q^{8} - 5q^{6} + 5q^{4} - 5q^{2} + 2$, a palindromic
+polynomial irreducible over $\mathbb{Q}$. All three share the factor $q^2 - 1$, so all
+three vanish at $q = 1$. The $(2,1)$ difference is odd under $q \mapsto q^{-1}$, and
+$q \mapsto q^{-1}$ carries the $(3)$ difference to minus the $(1,1,1)$ difference.
 
 **Cyclotomic factorisation**
 
@@ -36,15 +39,7 @@ $\Phi_8(q) = q^4+1$.
    $$\chi_{(1,1,1)}\text{-diff}(q) = \frac{\chi_{(3)}\text{-diff}(q)}{q^4}.$$
    This manifests the conjugate-partition symmetry: $(1,1,1)$ forms the conjugate (transpose) of $(3)$. The corresponding sign-rep $\leftrightarrow$ trivial-rep duality ($\sigma_i \mapsto q$ vs $\sigma_i \mapsto -q^{-1}$) produces the $q \leftrightarrow -q^{-1}$ substitution that maps the two characters into each other.
 
-2. **$V_{(2,1)}$ involves 8th roots of unity** ($\Phi_8 = q^4 + 1$, whose roots form the primitive 8th roots). $V_{(3)}$ and $V_{(1,1,1)}$ involve 4th roots ($\Phi_4 = q^2 + 1$). This structure aligns with the Clifford depth of the $H_3$ representations: $V_{(2,1)}$ forms the 2-d Hoefsmit irrep (Cl(3) depth), while the 1-d irreps $V_{(3)}, V_{(1,1,1)}$ form Cl(2) depth.
-
-3. **Denominator power tracks the content sum**:
-   - $c(\lambda) = \sum_{(i,j) \in \lambda} (j - i)$
-   - $c((3)) = 0+1+2 = 3$, denominator $q$
-   - $c((2,1)) = 0+1-1 = 0$, denominator $q^3$
-   - $c((1,1,1)) = 0-1-2 = -3$, denominator $q^5$
-
-   The denominator exponent obeys $p = 3 - \frac{2}{3} c(\lambda)$, mapping $c \in \{3, 0, -3\}$ to $p \in \{1, 3, 5\}$ exactly.
+2. **$V_{(2,1)}$ involves 8th roots of unity** ($\Phi_8 = q^4 + 1$, whose roots form the primitive 8th roots), times the non-cyclotomic factor $P(q)$. $V_{(3)}$ and $V_{(1,1,1)}$ involve only 4th roots ($\Phi_4 = q^2 + 1$). This structure aligns with the Clifford depth of the $H_3$ representations: $V_{(2,1)}$ forms the 2-d Hoefsmit irrep (Cl(3) depth), while the 1-d irreps $V_{(3)}, V_{(1,1,1)}$ form Cl(2) depth.
 
 **Origin of the V_(2,1) closed form**
 
@@ -52,7 +47,7 @@ V_(2,1) is the **2-dimensional Hoefsmit irrep**. Each typed crossing
 acts as a 2$\times$2 matrix on the SYT basis $\{v_{T_1}, v_{T_2}\}$:
 
 - $\sigma_0 \mapsto \mathrm{diag}(q, -q^{-1})$ (diagonal, eigenvalues $q$ and $-q^{-1}$)
-- $\sigma_1 \mapsto \begin{pmatrix} d_1 & b \\ b & d_2 \end{pmatrix}$ with $d_1 = q^3/(q^2 + 1), d_2 = -q^{-1}/(q^2 + 1), b = \sqrt{d_1 d_2 + 1}$
+- $\sigma_1 \mapsto \begin{pmatrix} d_1 & b \\ b & d_2 \end{pmatrix}$ with $d_1 = -q^{-1}/(q^2 + 1), d_2 = q^3/(q^2 + 1), b = \sqrt{d_1 d_2 + 1}$
 - $\sigma_i^{-1} \mapsto \sigma_i - (q - q^{-1}) I$
 - averaged $\mapsto \frac{1}{2}(\sigma_i + \sigma_i^{-1})$
 

@@ -1,6 +1,7 @@
 import QOU.Core.Sl2Cross
 import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler
+import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler.AbcNsExact
 
 /-!
 # `LambCalculusArchimedean`, step 1 of 2: `sl2_lamb`

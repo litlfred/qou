@@ -1,32 +1,32 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:04:54.258451+00:00",
-  "commitSha": "4c9a01550e94947b92374ac6610f6c7ed4e946eb",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T15:59:47.443093+00:00",
+  "commitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "assertions": [
     {
       "name": "L6a4_is_borromean",
-      "computed": "1.430097132337251377057066441180772066709567192328125305898571676283442e-71",
-      "expected": 0,
+      "computed": "1.4300971323372513771e-71",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-06",
+      "tolerance": "1e-6",
       "source": "Vol(L6a4) = 8G = Vol(Borromean)"
     },
     {
       "name": "deuteron_endomorphism_holds",
-      "computed": 6.320655692767349,
-      "expected": 0,
+      "computed": "6.320655692767349092",
+      "expected": "0",
       "passed": false,
-      "tolerance": 1,
+      "tolerance": "1",
       "source": "B(²H) = m_e·Vol(𝓑₃)·Δtr within 1%"
     }
   ],
   "allPassed": false,
-  "durationMs": 278,
+  "durationMs": 1307,
   "computation": "binding-link-volumes",
   "scriptFile": "binding_link_volumes.py",
-  "scriptHash": "88699e4ef047",
-  "scriptCommitSha": "59ea22b8210c4ca2fdf86167991901727ada14a8",
+  "scriptHash": "ee81724f1d18",
+  "scriptCommitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

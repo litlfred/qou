@@ -97,7 +97,7 @@ def main() -> int:
     exact_does_not_close = imv_anchor < mp.mpf("0.9") * S_muon   # does not reach S(muon) (here ~0.49×)
 
     # boost enhancement c needed: ImV(c·ln q₀) = S(muon)
-    c = mp.findroot(lambda cc: ImV(cc * lnq) - S_muon, mp.mpf("1.43"))
+    c = mp.findroot(lambda cc: ImV(cc * lnq) - S_muon, mp.mpf("1.43"))  # measured-inverse: S(muon) is built from the empirical c3 target (CODATA Q_beta)
     A = S_muon / lead
     print(f"\n boost enhancement for A=2.05: Re u = c·ln q₀, c = {mp.nstr(c,7)}")
     print(f"   √A = {mp.nstr(mp.sqrt(A),7)}  (c≈√A since exact≈leading);  √2 = {mp.nstr(mp.sqrt(2),6)}")

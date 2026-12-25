@@ -24,7 +24,8 @@
      `muon = x₄`, `tau = x₆`, `vtx = x₁`.
   2. `lepton_ladder_relation`: `(1 + h²)·τ = (1 + 3h² + h⁴)·μ + h·V`. The electron does not enter.
      `lepton_ladder_cyclotomic`: for `q·q⁻¹ = 1` and `h = q − q⁻¹`, `q²(1 + h²) = q⁴ − q² + 1` and
-     `q⁴(1 + 3h² + h⁴) = q⁸ − q⁶ + q⁴ − q² + 1`, the 12th and 20th cyclotomic polynomials at `q`.
+     `q⁴(1 + 3h² + h⁴) = q⁸ − q⁶ + q⁴ − q² + 1`, the 12th and 20th cyclotomic polynomials at `q`
+     (`lepton_ladder_cyclotomic_eval`).
      `lepton_ladder`: the bundled statement of the block `prop:lepton-ladder-relation`.
   3. `vertex_cubic`: `V³ = 1 + h²V − h²V²`, i.e. `β_Bor = 1 + h²(V − 4₁)`; it factors as
      `(V − 1)(V² + (1 + h²)V + 1) = 0`.
@@ -39,6 +40,7 @@
   -- Ref: [bokutchen2015pbw] Bokut & Chen, Gröbner–Shirshov bases and PBW theorems, §2
   -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
 -/
+import MathlibExt.LadderCyclotomic
 import QOU.StandardModel.HeckeH3Model
 import QOU.StandardModel.ElectronTwoOneInvolution
 
@@ -185,19 +187,49 @@ theorem lepton_ladder_cyclotomic (q qi : R) (hq : q * qi = 1) :
           = q ^ 4 + 3 * q ^ 2 * (q * (q - qi)) ^ 2 + (q * (q - qi)) ^ 4 := by ring
       _ = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 := by rw [ht]; ring
 
+/-- The same two evaluations, as values of the cyclotomic polynomials `Φ₁₂` and `Φ₂₀`. -/
+theorem lepton_ladder_cyclotomic_eval (q qi : R) (hq : q * qi = 1) :
+    q ^ 2 * (1 + (q - qi) ^ 2) = (Polynomial.cyclotomic 12 R).eval q ∧
+      q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = (Polynomial.cyclotomic 20 R).eval q :=
+  LadderCyclotomic.ladder_cyclotomic hq rfl
+
+/-- Every rung is `x_{n+1} = F_{n+1}(h) x₁ + F_n(h) x₀`, with the Fibonacci polynomials `F_n`. -/
+theorem ladder_eq_fib (h : R) (n : ℕ) :
+    ladder h (n + 1) =
+      LadderCyclotomic.fib h (n + 1) • ladder h 1 + LadderCyclotomic.fib h n • ladder h 0 := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [LadderCyclotomic.fib]
+  | one => rw [lepton_ladder_recurrence]; simp [LadderCyclotomic.fib]
+  | more n h0 h1 =>
+    rw [lepton_ladder_recurrence, h1, h0]
+    simp only [LadderCyclotomic.fib, add_smul, mul_smul, smul_add]
+    abel
+
 /-- **Lepton ladder** (the statement of `prop:lepton-ladder-relation`): the words
 `xₙ = σ₀ⁿσ₁⁻¹` satisfy `x_{n+2} = h·x_{n+1} + xₙ`; the vertex, muon and tau words are `x₁`, `x₄`,
 `x₆`; `(1 + h²)·τ = (1 + 3h² + h⁴)·μ + h·V`; and for `h = q − q⁻¹` the two coefficients, times
-`q²` and `q⁴`, are `Φ₁₂(q)` and `Φ₂₀(q)`. -/
+`q²` and `q⁴`, are `Φ₁₂(q)` and `Φ₂₀(q)`. In general `x_{n+1} = F_{n+1}(h) x₁ + F_n(h) x₀`, and
+`q^{n-1} F_n(q - q⁻¹)` is the product of the `Φ_{4d}(q)` over the divisors `d ≠ 1` of `n`, for odd
+`n`. -/
 theorem lepton_ladder (h : R) :
     (∀ n : ℕ, ladder h (n + 2) = h • ladder h (n + 1) + ladder h n) ∧
       vtx h = ladder h 1 ∧ muon h = ladder h 4 ∧ tau h = ladder h 6 ∧
       (1 + h ^ 2) • tau h = (1 + 3 * h ^ 2 + h ^ 4) • muon h + h • vtx h ∧
       (∀ q qi : R, q * qi = 1 →
         q ^ 2 * (1 + (q - qi) ^ 2) = q ^ 4 - q ^ 2 + 1 ∧
-          q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) :=
+          q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) ∧
+      (∀ q qi : R, q * qi = 1 →
+        q ^ 2 * (1 + (q - qi) ^ 2) = (Polynomial.cyclotomic 12 R).eval q ∧
+          q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = (Polynomial.cyclotomic 20 R).eval q) ∧
+      (∀ n : ℕ, ladder h (n + 1) =
+        LadderCyclotomic.fib h (n + 1) • ladder h 1 + LadderCyclotomic.fib h n • ladder h 0) ∧
+      (∀ q qi : R, q * qi = 1 → ∀ n : ℕ, Odd n →
+        q ^ (n - 1) * LadderCyclotomic.fib (q - qi) n =
+          ∏ d ∈ n.divisors.erase 1, (Polynomial.cyclotomic (4 * d) R).eval q) :=
   ⟨lepton_ladder_recurrence h, vtx_eq_ladder h, muon_eq_ladder h, tau_eq_ladder h,
-    lepton_ladder_relation h, fun q qi hq => lepton_ladder_cyclotomic q qi hq⟩
+    lepton_ladder_relation h, fun q qi hq => lepton_ladder_cyclotomic q qi hq,
+    fun q qi hq => lepton_ladder_cyclotomic_eval q qi hq, ladder_eq_fib h,
+    fun _ _ hq _ hn => LadderCyclotomic.pow_mul_fib_eq_prod hq hn⟩
 
 /-- The electron times its time reversal is `1`: the mirror word is the inverse. -/
 theorem electron_mul_electronTimeReversed (h : R) : electron h * electronTimeReversed h = 1 := by

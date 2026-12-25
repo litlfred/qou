@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-21T02:50:20.388347+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:22:19.388812+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "im_li2q_is_z_independent_above_q0",
@@ -14,7 +14,7 @@
     },
     {
       "name": "im_equals_pi_residue",
-      "computed": "0.000000006226747840562555678041520168824005312235021108431533050788112706129089",
+      "computed": "0.00000000622674784056255567804152016882400531223502110843153305078811",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-06",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 100798,
+  "durationMs": 209,
   "computation": "qbeta-li2q-imaginary-quantization",
   "scriptFile": "qbeta_li2q_imaginary_quantization.py",
-  "scriptHash": "03d7fc5b00fe",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "c586a88c5165",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

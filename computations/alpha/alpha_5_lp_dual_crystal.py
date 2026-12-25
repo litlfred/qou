@@ -333,7 +333,7 @@ def main() -> int:
     print("\n" + "=" * 60)
     print("CRYSTAL-LIMIT q-SWEEP on 2-row stratum (PR #619 follow-up H)")
     print("=" * 60)
-    q_sweep_q = [float(Q0), 1.05, 1.001]
+    q_sweep_q = [float(Q0), 1.05, 1001 / 1000]
     sweep = []
     n_sweep = len(q_sweep_q) * len(atoms)
     t_sweep = time.monotonic()

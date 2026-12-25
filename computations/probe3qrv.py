@@ -2,9 +2,9 @@ import _path_bridge, sympy as sp, mpmath as mp
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 from q_parameter import Q_MP as Q
-from markov.markov_peel import word_to_element
+from markov.markov_peel import crossing_element, word_to_element
 from markov.markov_trace_canonical import tr_M_element
-from hecke_symbolic import q as qsym, HA as H_SYMB, z_markov as Z_SYMB
+from hecke_symbolic import SymbolicHeckeElement, q as qsym, HA as H_SYMB, z_markov as Z_SYMB
 
 q0 = sp.Float(str(Q), 50)
 h0 = q0 - 1/q0
@@ -13,17 +13,21 @@ print("q0 =", q0, " h0 =", sp.N(h0, 25), " z0 =", sp.N(z0, 25))
 
 
 def trace_word(word, n=3, label=""):
-    e = word_to_element(word)
+    if word and isinstance(word[0][1], str):
+        e = SymbolicHeckeElement.identity()
+        for _, ctype, gen in word:
+            e = e * crossing_element(gen, ctype)
+    else:
+        e = word_to_element(word)
     t = tr_M_element(e, n, z=Z_SYMB, h=H_SYMB, simplify=False)
     val = sp.N(t.subs({Z_SYMB: z0, H_SYMB: h0, qsym: q0}), 30)
     print("  %-42s -> %s" % (label, val))
     return val
 
 
-hn = float(h0)
 import named_braid_words as NBW  # noqa: E402
-bor_interleaved = NBW.borromean_core("triple", coeff=(1.0, 0.0), inv_coeff=(1.0, -hn))
-bor_grouped = NBW.borromean_grouped("triple", coeff=(1.0, 0.0), inv_coeff=(1.0, -hn))
+bor_interleaved = NBW.borromean_core("triple", coeff=(1, "sigma"), inv_coeff=(1, "sigma_inv"))
+bor_grouped = NBW.borromean_grouped("triple", coeff=(1, "sigma"), inv_coeff=(1, "sigma_inv"))
 
 print("\n[1] Markov trace of the PURE Borromean word, same machinery:")
 v_int = trace_word(bor_interleaved, 3, "(s0 s1^-1)^3 interleaved (true beta_Bor)")

@@ -1,11 +1,11 @@
 {
   "engine": "python-int",
   "engineVersion": "exact integer enumeration",
-  "computedAt": "2026-08-01T20:39:25.295722+00:00",
-  "commitSha": "36884421d8a2adfb3bad9cd473dd65a598054574",
+  "computedAt": "2026-12-22T16:36:30.111317+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "scriptFile": "computations/probes/arrow_a_s3_equivariance.py",
-  "scriptHash": "5ad5e2611a3f",
-  "scriptCommitSha": "36884421d8a2adfb3bad9cd473dd65a598054574",
+  "scriptHash": "f043841779e2",
+  "scriptCommitSha": "unknown",
   "description": "W1 arrow (A) S\u2083-equivariance: graded 3D-index = 165\u00b7triv\u229584\u00b7sign\u2295240\u00b7std; I_tot_meridian is the S\u2083-trivial projection (under-constrained); the graded standard component maps to the Hecke [2,1] block. Audit-only; no fit.",
   "auditOnly": true,
   "parameters": {
@@ -33,5 +33,8 @@
     },
     "finding": "I_tot_meridian = S3-trivial projection, discards 240 standard copies; triv->triv bridge is S3-unconstrained; build (A) from the graded standard-isotypic component -> Hecke [2,1] block.",
     "verdict_ok": true
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

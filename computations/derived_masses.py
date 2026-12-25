@@ -156,7 +156,6 @@ import mpmath as mp
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: F401  (re-export)
 
 _HERE = Path(__file__).resolve().parent
-_Q_PINNING_WITNESS = _pb.witness_path("q-pinning-50-digit.witness.json", _HERE)
 _FREE_NEUTRON_WITNESS = _pb.witness_path("free-neutron-decay.witness.json", _HERE)
 
 #: dps for the net-coefficient accessors. The witness stores them as JSON
@@ -188,9 +187,10 @@ def _q_0_muon() -> mp.mpf:
     Explicit opt-in only (comparison / CAL-2 producers). It differs from `_q_0()` by
     −11.54 ppb in q at the 9th digit, which IS the μ–p substrate tension.
     """
-    with _Q_PINNING_WITNESS.open() as fh:
-        d = json.load(fh)
-    return mp.mpf(d["derived_50_digit"]["q"])
+    # Through the q_parameter API rather than a direct witness read (qou-aj91);
+    # q_muon_at(70) is the same 70-digit string as the witness field.
+    from qou_substrate.constants import q_muon_at
+    return mp.mpf(mp.nstr(q_muon_at(70), 70, strip_zeros=False))
 
 
 

@@ -1,0 +1,27 @@
+{
+ "dimq27": "29.42974218",
+ "b_pair": "2.278280187",
+ "w_like": "0.7880974389",
+ "E1": {
+  "eps": "0.4488767",
+  "level_MeV": "13.210325",
+  "in_window": true
+ },
+ "E2": {
+  "eps": "0.44402503",
+  "level_MeV": "13.067542",
+  "in_window": true
+ },
+ "E3": {
+  "eps": "0.56341388",
+  "level_MeV": "16.581125",
+  "in_window": false
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T15:14:53.655868+00:00",
+ "scriptFile": "eps_probe.py",
+ "scriptHash": "96765e8dae43",
+ "commitSha": "7555edd1b954c1072ddf65d18550e703906c24a9"
+}

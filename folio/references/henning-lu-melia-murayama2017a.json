@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "henning-lu-melia-murayama2017a",
+  "library": {
+    "docId": "arxiv-1512.03433",
+    "dir": "library/arxiv-1512.03433",
+    "pdf": "library/arxiv-1512.03433/JHEP082017016.pdf",
+    "stage": "sections",
+    "pages": 24,
+    "sections": 14,
+    "arxiv": "1512.03433"
+  },
   "type": "article-journal",
   "title": "2, 84, 30, 993, 560, 15456, 11962, 261485, ...: Higher dimension operators in the SM EFT",
   "author": [
@@ -33,5 +42,5 @@
       ]
     ]
   },
-  "note": "Owner upload 2026-12-13; held in library/arxiv-1512.03433/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+  "note": "Owner upload 2026-12-13; held in library/arxiv-1512.03433/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083). PDF library/arxiv-1512.03433/."
 }

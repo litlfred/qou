@@ -35,30 +35,29 @@ def main():
     print(f"q0 = {mp.nstr(q0, 25)}  dps = {mp.mp.dps}")
     # PR2 truncation check of f = -h Sum_n ln Z_n(x/q) on the Haar ladder (Stieltjes, as F10b)
     import f3c_passivity_probe as P
-    old = mp.mp.dps; mp.mp.dps = 3 * old
-    p = q0 ** -2
-    nodes = [p ** k for k in range(900)]
-    a, b = P.stieltjes(nodes, [(1 - p) * t for t in nodes], 60)
-    n = 60
-    J = mp.matrix(n)
-    for i in range(n):
-        J[i, i] = a[i]
-        if i + 1 < n:
-            J[i, i + 1] = J[i + 1, i] = b[i]
-    x = mp.mpf(1)
-    tot = mp.mpf(0)
-    for k in range(n):
-        Jt = J[k:n, k:n]
-        A = mp.eye(n - k) + x / q0 * Jt
-        e0 = mp.matrix([1] + [0] * (n - k - 1))
-        Zk = (mp.lu_solve(A, e0))[0]
-        tot += -mp.log(Zk)
-    ld = mp.log(mp.det(mp.eye(n) + x / q0 * J))
-    print(f"PR2: -Sum_n ln Z_n(x/q) - ln det(1 + xJ/q) = {mp.nstr(tot - ld, 3)}  (Kron recursion, n = {n});"
-          f"  h ln det = {mp.nstr(h0 * ld, 15)} vs f(1) = {mp.nstr(f(mp.mpf(1)), 15)} (F10b truncation)")
-    Zh = mp.fsum((1 - p) * t / (1 + x / q0 * t) for t in nodes)
-    print(f"     Foster check: Z_0(x/q) = Sum (1-p)p^k/(1 + x p^k/q) = {mp.nstr(Zh, 20)}  vs ladder {mp.nstr(mp.lu_solve(mp.eye(n) + x / q0 * J, mp.matrix([1] + [0] * (n - 1)))[0], 20)}")
-    mp.mp.dps = old
+    with mp.workdps(3 * mp.mp.dps):
+        p = q0 ** -2
+        nodes = [p ** k for k in range(900)]
+        a, b = P.stieltjes(nodes, [(1 - p) * t for t in nodes], 60)
+        n = 60
+        J = mp.matrix(n)
+        for i in range(n):
+            J[i, i] = a[i]
+            if i + 1 < n:
+                J[i, i + 1] = J[i + 1, i] = b[i]
+        x = mp.mpf(1)
+        tot = mp.mpf(0)
+        for k in range(n):
+            Jt = J[k:n, k:n]
+            A = mp.eye(n - k) + x / q0 * Jt
+            e0 = mp.matrix([1] + [0] * (n - k - 1))
+            Zk = (mp.lu_solve(A, e0))[0]
+            tot += -mp.log(Zk)
+        ld = mp.log(mp.det(mp.eye(n) + x / q0 * J))
+        print(f"PR2: -Sum_n ln Z_n(x/q) - ln det(1 + xJ/q) = {mp.nstr(tot - ld, 3)}  (Kron recursion, n = {n});"
+              f"  h ln det = {mp.nstr(h0 * ld, 15)} vs f(1) = {mp.nstr(f(mp.mpf(1)), 15)} (F10b truncation)")
+        Zh = mp.fsum((1 - p) * t / (1 + x / q0 * t) for t in nodes)
+        print(f"     Foster check: Z_0(x/q) = Sum (1-p)p^k/(1 + x p^k/q) = {mp.nstr(Zh, 20)}  vs ladder {mp.nstr(mp.lu_solve(mp.eye(n) + x / q0 * J, mp.matrix([1] + [0] * (n - 1)))[0], 20)}")
 
     # PR3 exact Cauer expansion of the unknot colour ladder
     q, s = sp.symbols("q s", positive=True)

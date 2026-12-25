@@ -1,0 +1,54 @@
+{
+ "id": "alpha-formation-budget-212Po",
+ "bean": "qou-o6v0",
+ "prereg": "PREREGISTRATION.md",
+ "exact": {
+  "mu_22": "4705319619/549755813888",
+  "proton_brackets2": {
+   "1": "297/1792",
+   "3": "11/144",
+   "5": "1/252"
+  },
+  "neutron_brackets2": {
+   "0": "429/7168",
+   "2": "715/5376",
+   "4": "39/1232",
+   "6": "1/924"
+  },
+  "P_p": "63/256",
+  "P_n": "231/1024",
+  "pair_ceiling": "756799659/549755813888",
+  "ceiling_over_mu": "23/143",
+  "ceiling_open_over_mu": "32793636325/206232847821"
+ },
+ "budget_dex": {
+  "norm": "2.06758070174",
+  "proton_neutron_correlation_at_most": "0.793608201447",
+  "closed_intruder_orbits": "0.00496006132215",
+  "level_spacing_at_most": "0.433375976012",
+  "pairing_over_the_shell": "2.80471839757",
+  "tail": "1.24024036316",
+  "needed_S_below_one": "-0.349546774624"
+ },
+ "data": {
+  "total_gap_dex": "6.99493692663",
+  "ceiling_over_mu": "0.160839160839",
+  "ceiling_open_over_mu": "0.159012672673",
+  "degenerate_pairing_over_mu": "0.0586213426526",
+  "single_configuration_over_mu": "9.19046242207e-5"
+ },
+ "checks": {
+  "B1_brackets_match_the_norm_theorem": true,
+  "B2_old_value_below_mu_and_ceiling": true,
+  "B3_norm_worth_2.07_dex": true,
+  "B4_ceiling_over_mu_in_0.1_0.25": true,
+  "B5_degenerate_pairing_above_2_dex": true
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T01:46:29.786664+00:00",
+ "scriptFile": "alpha_formation_budget_probe.py",
+ "scriptHash": "fb3b0191f1e9",
+ "commitSha": "2dfed9c0dab5c842f4ff22f08183f29b92c9b64a"
+}

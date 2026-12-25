@@ -1,5 +1,7 @@
 # Δ_λ: the Borromean 3-body MAGNITUDE lift — H₉ joint-trace, scope-(a) NEAR-MISS LEAD (2026-07-26)
 
+> **Re-run 2026-12-19 (owner card).** This record used convention-C Markov weights and the old `grouped` intra-nucleon word. Two things have changed since: `y_lambda_at` moved to convention D on 2026-08-09, and the canonical intra word is now `borromean` (`atom_braid_word_3A`, `intra_order="borromean"`). A re-run of `borromean_h9_magnitude_lift_probe.py` gives `c₃ = 0.192` MeV `= 0.41× μ₃`, so `r* = 2.458`, and the witness now classifies the result as WALL. The two changes pull in opposite directions. Under D with the `grouped` word, `c₃ = 0.304` MeV and `r* = 1.549` (bean `qou-cds5`, PR #9269). The jump from 1.585 to 2.458 therefore comes mostly from the word, not the convention. The witness's hard-coded `scope` text still describes the old 0.297 MeV figure.
+
 **Branch.** `claude/deltalambda-borromean-magnitude-lift-2026-07-26` (PR #4364).
 **Predecessors (proved, merged).** #4360 (`BorromeanThreeBodyCluster`, sorry-free)
 — Borromean cluster **sign** `c₃^Borr = E₀·(1−τ_Borr) > 0` supplies μ₃=+0.4708>0;

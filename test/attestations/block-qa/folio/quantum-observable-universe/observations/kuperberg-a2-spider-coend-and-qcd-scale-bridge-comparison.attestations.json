@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
+    "path": "folio/quantum-observable-universe/observations/kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1ec7c4e51a5",
+          "ts": "ab0154738abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "9617cfae169265dd494a47c448cca61e7ecd34f4",
+        "notes": "Owner card 2026-12-23 'Fix both, report the miss': only the empirical-comparison numbers changed, recomputed from strong-coupling-upward-rg-audit.witness.json after the producer's upward threshold sign was corrected. The formal statement and its Lean are unchanged and still match."
+      }
+    ]
+  }
+}

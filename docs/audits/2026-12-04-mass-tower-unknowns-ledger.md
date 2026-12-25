@@ -21,6 +21,7 @@ labelled as one.
 | 2026-12-07 02:04Z | (register 26 → 24) | owner cards "Retire N25" and "Apply both": N25 derived from N20 (totality, PR 12676); N17 merged into N18 (extensivity, PR 12620); lepton restart filed under C-FW1 (PR 12635) |
 | 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
 | 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
+| 2026-12-25 | table A −1 | N20 retired into the cited exclusion premise (PR 18966). Active mass-tower choices: N18 only (register: 10 active in all) |
 
 ## A. Named choices of the mass tower
 
@@ -33,9 +34,9 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | N13 | Mass channel read on the closed-diagram layer (categorical trace) | **moved to a cited premise** (Ocneanu–Jones Markov trace; register, checked 2026-12-19) | — | cited |
 | N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
 | N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
-| N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice, reworded 2026-12-07 | keep | — |
+| N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice; narrowed by PRs 19011, 19182, 19215 (section 2026-12-25): what is left is additivity over the levels of a slot (with the logarithmic readout) | keep; held by the other swarm's workers W2, W5 | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
-| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | choice, reworded 2026-12-07 | keep | — |
+| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | **retired** into the cited exclusion premise (former N36), PR 18966, after PR 18345 narrowed it to two requirements (section 2026-12-25) | — | exclusion premise (cited) |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
 | N23 | Fixed presentations | **closed: derived** (centre projection E_Z, owner 2026-12-04; register, checked 2026-12-19) | — (§4, route 3) | — |
 | N24 | Vacuum form (sign of the subtraction) | **closed: merged** into N18 (passivity above the unknot vacuum fixes λ > 0; register, checked 2026-12-19) | — | N18 |
@@ -989,7 +990,7 @@ No. `SlotStatisticSwap.exclusion_neg_eq_bosonic` shows that the slot depends on 
 factor ℓ (exclusion ln(1 + y) or bosonic −ln(1 − y)) and the sign of the level ladder
 (±q^{−(2m+1)}, type 1 or type −1 Verma module). Only their product is visible, since
 (exclusion, −ladder) = (bosonic, +ladder). The ladder sign is already fixed by the definitions: the
-levels are the de-framing by θ = +q² (`FramingLevels.theta_plus`, `level_weight_eq_deframing`), and
+levels are the de-framing by θ = +q² (`FramingLevels.theta_plus_field`, `level_weight_eq_deframing`), and
 the calibration's root clause fixes q > 1. Neither fixes ℓ. N18 does not fix ℓ either:
 `SlotLogUniqueness` forces the cost to be the logarithm of the joint factor, but whether a level's own
 factor is 1 + y (exterior Fock trace) or (1 − y)⁻¹ (symmetric) comes before that. So N20 stays as one
@@ -1001,3 +1002,40 @@ Markov-compatible chart is a proved no-go (PR 11693), so there is nothing to nar
 
 Active mass-tower choices after this pass: N18 (extensivity) and N20 (one bit, the per-level Fock
 factor). Remaining table B rows owned here: U-mes (separated; adoption is the owner's core-definition tap).
+
+## Refresh after the Dec 19–25 merges (2026-12-25)
+
+**N20: retired.** PR 18345 narrowed totality to two requirements, and PR 18966 closed it into the
+exclusion principle, a cited premise (the former N36). Each slot level is read on the exterior side,
+with graded factor 1 + xK_m of Λ(ψ), ψ² = 0. This matches the 2026-12-19 location of the bit
+(the per-level Fock factor); the bit is now supplied by the cited premise, not chosen.
+
+Check that the q* argument uses no measured input: it does not. The register's argument uses only the
+Borromean Markov core t(q, q⁻¹) = 3 − h⁴[3]_q. Then t(1, 1) = 3, and at q = 2 (h = 3/2, [3] = 21/4)
+t = 3 − 1701/64 = −1509/64, so t has a real zero q* in (1, 2). Recomputed here: q* = 1.5733442412.
+Totality asks for the slot at every q > 1, so the argument concerns the whole half-line, not the pin q₀.
+No calibration and no measured value enters.
+
+**N18: still a choice, narrower.** It is held by the other swarm (workers W2, W5), so this ledger only
+records where it stands.
+- PR 19011: the Markov trace is multiplicative under ⊔, so any strictly monotone logarithmic readout
+  gives M(∅) = 0 and split-union additivity. Quadratic and saturating valuations are excluded.
+- PR 19182 (`QOU.StandardModel.N18N32VermaShiftUniquenessAndConvergenceLock`): the coefficient
+  equation k[k]_q c_k = (−1)^{k−1} with c₁ = 1 fixes every slot coefficient; the Verma shift exponent
+  s = 2 is forced; finite-level N24 passivity holds.
+- PR 19215: links the Verma log-determinant reading to N18 (the 2026-12-19 one-premise ruling).
+- PR 18998: N-table independence and countermodels, including for N18.
+
+What N18 still assumes after these: that the cost is additive over the levels of a slot, read through a
+logarithmic readout. Extensivity on link pieces through one-row or one-column cables, and under ⊔, is a
+theorem; through a mixed-shape cable no extensivity is chosen.
+
+**U-mes**: unchanged. It waits on the owner's core-definition tap.
+
+**Tower results to cite** (all merged): PR 18608 (the Markov trace on the Hecke tower is positive),
+PR 18679 (the Euler characteristic doubles at each brane level; closes issue 18677), PR 17664 (exact
+tower evaluation modulo primes, with rational lifting), PR 17083 (μ₀ = E₀; no free energy unit),
+PR 17239 (fitted-E₀ producers moved to the bin).
+
+Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). Every other
+row is closed, derived, cited or owned by another thread.

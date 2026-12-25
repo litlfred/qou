@@ -24,4 +24,4 @@ $$
 q_c (1 - q t) W_{q t} = q_a (q_c - q t) W_t,
 $$
 
-*specializing at $t = 0$ to $(W_0 = q_a W_t)$, at projective $\infty$ ($(u, v) = (1, 0)$ in $(v - q u) W_\infty = q_a (v - q_a q_b u) W_t$) to $(W_\infty = q_a q_c^{-1} W_t)$, and inducing flat simplicial cusp-facet holonomy $q_a q_b (q q_c^{-1})^{-1} = 1$ in $R^\times$.*
+*specializing at $t = 0$ to $(W_{q t} = q_a W_t)$, where $W_{q t}$ and $W_t$ are the two independent slots of the cleared relation (for a single function $W$ both slots are $W(0)$, and the relation forces $W(0) = 0$ unless $q_a = 1$),, at projective $\infty$ ($(u, v) = (1, 0)$ in $(v - q u) W_\infty = q_a (v - q_a q_b u) W_t$) to $(W_\infty = q_a q_c^{-1} W_t)$, and inducing flat simplicial cusp-facet holonomy $q_a q_b (q q_c^{-1})^{-1} = 1$ in $R^\times$.*

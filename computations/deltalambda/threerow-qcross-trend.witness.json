@@ -1,8 +1,8 @@
 {
   "engine": "mpmath50",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:21:25.537859+00:00",
-  "commitSha": "f603607f097ad30e397038d5345d39e2fe740ba0",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T17:59:29.147758+00:00",
+  "commitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
   "assertions": [
     {
       "name": "wenzl_level_is_constant_two",
@@ -36,26 +36,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 101,
   "computation": "threerow-qcross-trend",
   "scriptFile": "threerow_qcross_trend_probe.py",
-  "scriptHash": "d5d44c9634c8",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "b2e2e144f50c",
+  "scriptCommitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

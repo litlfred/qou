@@ -11,7 +11,6 @@ for every q, so the failure is q-independent. Nothing fitted.
 import sys
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
 import h2_gg_atom_probe as ga  # noqa: E402
@@ -37,6 +36,11 @@ WORDS = {
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     res, allfail = {}, True
     for k, (w, n) in WORDS.items():
         lc = ga.level_chars(b.diag_of(w, n), n, 1)

@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1316",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "decides": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "statement": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP ground state under capacity −χ(Σ₄) = 6 (unique optimum {1,2,3}). The row stays named for the Higgs slot.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, add both lines",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1290",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1290",
+      "quote": "Yes, add both lines"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRm7qAcRCmFKyar62f56fj9"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14156",
+      "url": "https://github.com/litlfred/qou/pull/14156"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14156, PR #14160"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1290"
+    }
+  ],
+  "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14156",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14160",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

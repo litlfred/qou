@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions"
   ],
   "leanRef": "qou:MathlibExt.FormalBorelDividedPower.toHurwitz_borelDiv_eq_formalBorel",
+  "leanVerified": true,
   "text": "formal-borel-divided-power-basis-proof.md",
   "provenance": "authored"
 }

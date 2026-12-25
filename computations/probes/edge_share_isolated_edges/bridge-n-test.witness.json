@@ -1,11 +1,11 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T01:26:19.525793+00:00",
-  "commitSha": "fb3072c30a325690100614744630ab1564178505",
+  "computedAt": "2026-12-22T20:15:14.464525+00:00",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 16,
   "computation": "bridge-n-test",
   "scriptFile": "bridge_n_probe.py",
   "scriptHash": "4a30a3401d56",
@@ -20,14 +20,17 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
-      "computations/probes/edge_share_isolated_edges/bridge_n_probe.py"
+      "bridge_n_probe.py"
     ],
-    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/bridge_n_probe.py"
+    "reproduce": "python3 -u bridge_n_probe.py"
   },
   "q0Anchor": "proton",
   "q0AnchorReason": "evaluator proton pin",
@@ -35,8 +38,8 @@
   "description": "PROBE scope (a): flat bridge share solved to D=AME vs number of tetrahedra joined; corpus coulomb_energy_mev; nothing wired.",
   "results": {
     "8": {
-      "s_b": "0.20109",
-      "s_b_over_half": "0.40218",
+      "s_b": "0.18301",
+      "s_b_over_half": "0.36601",
       "n_bridge": 7,
       "mean_n_b": "1.143",
       "n_b_counts": {
@@ -44,35 +47,35 @@
         "1": 4,
         "0": 1
       },
-      "D_S0": "4.3866",
+      "D_S0": "4.6575",
       "D_AME": "-0.09184"
     },
     "12": {
-      "s_b": "0.26252",
-      "s_b_over_half": "0.52505",
+      "s_b": "0.27231",
+      "s_b_over_half": "0.54461",
       "n_bridge": 11,
       "mean_n_b": "1.636",
       "n_b_counts": {
         "2": 7,
         "1": 4
       },
-      "D_S0": "12.882",
+      "D_S0": "12.651",
       "D_AME": "7.2747"
     },
     "16": {
-      "s_b": "-0.30531",
-      "s_b_over_half": "-0.61063",
+      "s_b": "-0.26698",
+      "s_b_over_half": "-0.53396",
       "n_bridge": 12,
       "mean_n_b": "2.0",
       "n_b_counts": {
         "2": 12
       },
-      "D_S0": "37.03",
+      "D_S0": "35.961",
       "D_AME": "14.437"
     },
     "20": {
-      "s_b": "-0.73929",
-      "s_b_over_half": "-1.4786",
+      "s_b": "-0.54259",
+      "s_b_over_half": "-1.0852",
       "n_bridge": 8,
       "mean_n_b": "2.75",
       "n_b_counts": {
@@ -80,7 +83,7 @@
         "4": 1,
         "2": 3
       },
-      "D_S0": "40.72",
+      "D_S0": "37.305",
       "D_AME": "19.167"
     }
   },

@@ -24,7 +24,8 @@ theory and the corpus's flat transport; no analytic input beyond `IsFlatOn` is u
 The earlier steps of this file are a chain of modules under `FlatGauge/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T3 hasFDerivAt_flatGauge
+Archimedean step: T3 `flatGauge_of_mem`. The remaining 3 statement(s) of this file are one per module in the `FlatGauge/` chain; import `QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.HasFDerivAtFlatGauge` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -52,54 +53,5 @@ theorem flatGauge_of_mem {z : E} (hz : z ∈ D) :
       ((LocalCocycle.gauge (flatCocycle hD h₁) (flatCocycle hD h₂) x₀ c ⟨z, hz⟩).unop : A) := by
   rw [flatGauge, dif_pos hz]
 
-theorem isUnit_flatGauge {z : E} (hz : z ∈ D) : IsUnit (flatGauge hD h₁ h₂ x₀ c z) := by
-  rw [flatGauge_of_mem hz]; exact Units.isUnit _
-
-/-- **Local formula**: on the cocycle ball of `y`,
-`g(z) = Φ₂_y(z) · g(y) · Φ₁_y(z)⁻¹` with `Φᵢ_y` radial transport out of `y`. -/
-theorem flatGauge_local (hc : LocalCocycle.ConjMonodromy (flatCocycle hD h₁) (flatCocycle hD h₂) x₀ c)
-    (y : D) {z : E} (hz : z ∈ ball y.1 (ballRadius hD y)) :
-    flatGauge hD h₁ h₂ x₀ c z =
-      radialTransport ω₂ y.1 z * flatGauge hD h₁ h₂ x₀ c y.1 *
-        Ring.inverse (radialTransport ω₁ y.1 z) := by
-  have hzD := ball_subset hD y hz
-  have hm : ∀ t, segPath hD y z hz t ∈ (flatCocycle hD h₁).U y := segPath_mem hD y z hz
-  have hm' : ∀ t, segPath hD y z hz t ∈ (flatCocycle hD h₂).U y := segPath_mem hD y z hz
-  have hl := LocalCocycle.gauge_local hc (segPath hD y z hz) hm hm'
-  have hy : y.1 ∈ ball y.1 (ballRadius hD y) := mem_ball_self (ballRadius_pos hD y)
-  have u₁ := isUnit_radialTransport_of_convex (convex_ball y.1 _) (h₁.mono' (ball_subset hD y))
-    hy hz
-  have u₂ := isUnit_radialTransport_of_convex (convex_ball y.1 _) (h₂.mono' (ball_subset hD y))
-    hy hz
-  have := congrArg (fun u : Aˣᵐᵒᵖ => (u.unop : A)) hl
-  simp only [MulOpposite.unop_mul, MulOpposite.unop_inv, Units.val_mul] at this
-  rw [flatGauge_of_mem hzD, flatGauge_of_mem y.2, this, flatCocycle_P, flatCocycle_P,
-    mul_assoc, ← Ring.inverse_unit]
-  rw [radialUnit_val u₂, radialUnit_val u₁]
-
-/-- **The gauge is differentiable** with `dg = ω₂ g − g ω₁`. -/
-theorem hasFDerivAt_flatGauge
-    (hc : LocalCocycle.ConjMonodromy (flatCocycle hD h₁) (flatCocycle hD h₂) x₀ c) (y : D) :
-    HasFDerivAt (flatGauge hD h₁ h₂ x₀ c)
-      ((ContinuousLinearMap.mul ℝ A).flip (flatGauge hD h₁ h₂ x₀ c y.1) ∘L ω₂ y.1 -
-        (ContinuousLinearMap.mul ℝ A (flatGauge hD h₁ h₂ x₀ c y.1)) ∘L ω₁ y.1) y.1 := by
-  set gy := flatGauge hD h₁ h₂ x₀ c y.1
-  have hseg : ∀ t ∈ Icc (0:ℝ) 1, y.1 + t • (y.1 - y.1) ∈ D := fun _ _ => by simp [y.2]
-  have d₁ := hasFDerivAt_radialTransport hD h₁ hseg
-  have d₂ := hasFDerivAt_radialTransport hD h₂ hseg
-  have hinv : HasFDerivAt (Ring.inverse : A → A)
-      (-ContinuousLinearMap.mulLeftRight ℝ A 1 1) (radialTransport ω₁ y.1 y.1) := by
-    rw [radialTransport_self_of_mem hD h₁ y]
-    exact hasFDerivAt_ringInverse (𝕜 := ℝ) (1 : Aˣ) |>.congr_fderiv (by simp)
-  have dinv := hinv.comp y.1 d₁
-  have hprod := (d₂.mul_const' gy).mul' dinv
-  have heq : (fun z => radialTransport ω₂ y.1 z * gy * Ring.inverse (radialTransport ω₁ y.1 z))
-      =ᶠ[nhds y.1] flatGauge hD h₁ h₂ x₀ c := by
-    filter_upwards [isOpen_ball.mem_nhds (mem_ball_self (ballRadius_pos hD y))] with z hz
-    exact (flatGauge_local hc y hz).symm
-  refine (hprod.congr_of_eventuallyEq heq.symm).congr_fderiv ?_
-  ext v
-  simp [radialTransport_self_of_mem hD h₁ y, radialTransport_self_of_mem hD h₂ y, gy]
-  abel
 
 end KZHolonomy

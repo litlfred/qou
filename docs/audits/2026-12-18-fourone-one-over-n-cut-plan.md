@@ -50,21 +50,3 @@ Estimate: stage 1 is a few hours; stages 2–4 are a multi-session formalisation
   term is resolved from about N = 10^6.
 - Open follow-up: a Lean statement that the closed-form error is ≤ K·N^{-3/2} for N ≥ N₀ (an
   asymptotic of explicit elementary expressions), and an instance at a concrete N₀, W(N), w(N).
-
-## Follow-up: error ≤ K·N^{−3/2} beyond N₀ (branch claude/fourone-one-over-n-asymptotic-2026-12-19, no PR yet)
-
-Coordinator asked (Carl's standing "derive what you can") to start this on a branch; opening the PR waits on Carl's card.
-Choice: W = 3·⌊√N⌋, w = ⌈2N/3⌉. Pieces, each relative to the leading term A·√(π/a), a = √3π/N:
-1. Window term sum: Σ e^{−ad²}·termErr ≤ Σ_i c_i·gaussPowBound(a/2, i)·√(2π/a)(1+θ) with |d|-polynomial
-   bounds for |R₁|, |R₂|, |R|³ — `sum_Icc_abs_pow_mul_shifted_gauss_le` (done). Relative size ε^{3/2}.
-2. Euler–Maclaurin constant gaussUnifConst(D⁴p): needs a coefficient bound for gaussD; size a^{2}.
-3. Endpoint and moment-error terms: each carries e^{−a(W)²/2} ≤ e^{−(9√3π/2)·⌊√N⌋²/N} ≈ e^{−24}: needs W ≈ c√(N log N)
-   for a true N^{−3/2}; take W = ⌊√(N log N)⌋·c or keep W = 3√N and absorb e^{−24.5}·poly into K for N ≤ N₁.
-   Decision: use W = ⌊2√(N·log N)⌋-style choice so every tail is ≤ N^{−2}.
-4. Below/left/right tails: e^{−πW²/(√3N)} with W² ≥ 4N log N gives N^{−7}; below region e^{−cN}.
-5. Assemble: error/lead ≤ K·N^{−3/2} for N ≥ N₀, explicit K, N₀.
-   Note: with W = 3√N the endpoint factor is the constant e^{−24.5}, so it stops being O(N^{−3/2}) near N ≈ 10⁹;
-   the asymptotic statement needs W ≍ √(N log N).
-2'. Route for the Euler–Maclaurin constant: scaling. With S q(x) = q(√a x): D_a(S q) = √a·S(D_1 q) and
-   X^i = a^{−i/2} S(X^i), so |gaussPoly a (D_a⁴ X^i) x| = a^{2−i/2} |gaussPoly 1 (D_1⁴ X^i)(√a x)|
-   ≤ a^{2−i/2}·gaussUnifConst 1 (D_1⁴ X^i), a fixed number per i ≤ 6 (Hermite-type polynomials).

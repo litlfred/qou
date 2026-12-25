@@ -544,4 +544,34 @@ theorem coshSum_transpose (q : K) (μ : YoungDiagram) :
       show (2 : ℤ) * -cellContent c = -(2 * cellContent c) by ring]
     exact add_comm _ _
 
+
+/-! ## Module form: the seminormal representations on `StandardYoungTableau μ → K`
+
+The same separation, stated for `seminormalRepEnd` and `EndRepEquiv`, with no matrices in the
+statement. -/
+
+/-- **Central Murphy power sums act by scalars** (module form): `Σ_k L_k^m` acts on
+`StandardYoungTableau μ → K` by `Σ_{c ∈ μ} (q^{2c})^m`. -/
+theorem seminormalRepEnd_jmPowSum {μ : YoungDiagram} [CharZero K] (q : K) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (m : ℕ) :
+    seminormalRepEnd q hq0 hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
+      = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m) • 1 := by
+  change LinearMap.toMatrixAlgEquiv'.symm (seminormalRep q hq0 hq2 n hN _) = _
+  rw [seminormalRep_jmPowSum, map_smul, map_one]
+
+/-- **Distinct shapes give inequivalent modules** (module form of
+`seminormalRep_not_matRepEquiv_of_ne`): for `μ ≠ ν` of the same size, no linear isomorphism
+conjugates `ρ_μ` into `ρ_ν`.  An equivalence would make every central Murphy power sum act by the
+same scalar on both, and equal content power sums force equal diagrams
+(`youngDiagram_eq_of_contentPowSum_eq`). -/
+theorem seminormalRepEnd_not_equiv_of_ne {μ ν : YoungDiagram}
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1) (hne : μ ≠ ν) :
+    ¬ EndRepEquiv (seminormalRepEnd q hq0 hq2 n hμ) (seminormalRepEnd q hq0 hq2 n hν) := by
+  intro h
+  exact hne (youngDiagram_eq_of_contentPowSum_eq q hq0 hq2 n hμ hν (fun m =>
+    h.scalar_eq (seminormalRepEnd_jmPowSum q hq0 hq2 n hμ m)
+      (seminormalRepEnd_jmPowSum q hq0 hq2 n hν m)))
+
 end QOU.SchurWeyl

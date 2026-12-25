@@ -41,10 +41,14 @@ Blocks are `blk a b = e_a e_{a-1} ⋯ e_b`. A normal form is stored as a
 * `finrank_le_catalan : finrank R (TLFin R δ m) ≤ catalan (m+1)`
   (with `[StrongRankCondition R]`), via `card_normalIdx`.
 
-## 🛑 What is NOT proved
+## Not proved in this file
 
-Linear independence of the normal forms, and hence `finrank = catalan`, is
-**not** here. It needs a representation that separates them.
+Linear independence of the normal forms, and hence `finrank = catalan`, needs a
+representation that separates them, so it is not here. It is proved in
+`TLRectBridge.lean`, over every commutative ring and for every `δ`: `toEnd` into the
+planar-matching category, composed with the normal forms, is a surjection between free
+modules of the same Catalan rank, hence injective (Orzech's theorem).
+That file states `linearIndependent_elt`, `normalBasis` and `finrank_eq_catalan`.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/

@@ -1,0 +1,97 @@
+{
+  "target": "per-partition Hecke character chi^lambda(beta_atomic(Z,N); 1/q_0), the Hecke bar-image evaluation point, in the averaged crossing conventions (colour-blind and colour-weighted)",
+  "target_value": "chi^lambda(beta; q) = tr rho^lambda_Hoefsmit(beta) with averaged crossings whose shifts are rebuilt at q = 1/q_0",
+  "target_tolerance": 0.0,
+  "content_block": "prop:categorical-mass-markov",
+  "description": "Derivation chain for the eight chi-{atom}-h{n}-at-qinv-50dps caches written by chi_at_q_inv_via_native_mpfr.py (deuteron, tritium, helium-3, helium-4; colour-blind and colour-weighted). Companion to chi-at-q0-averaged-atomic.derivation.json, which it shares steps 1-2 with. The new content is step 3: averaged-crossing shifts depend on h(q), which flips sign under q -> 1/q, so they are rebuilt at 1/q_0 rather than carried from q_0. Trust profile: one AXIOM, one MATHLIB_CITED, three DERIVED, two SCRIPT_CITED. SCOPE: the chi-{atom}-free-* witnesses belong to bar_pairing_binding_observable.py and are not covered.",
+  "steps": [
+    {
+      "name": "Hecke relation and the balanced q-integer",
+      "operation": "The Iwahori-Hecke algebra H_n(q) is the braid-group algebra of B_n modulo (sigma_i - q)(sigma_i + q^{-1}) = 0. The eigenvalues q and -q^{-1} are the symmetric and antisymmetric crossing channels; their separation (q - q^{-1}) is the per-crossing Hecke energy scale, the AXIOM entrypoint of every Hecke-side chain.",
+      "inputs": [
+        "Hecke.Energy"
+      ],
+      "output_name": "hecke_relation",
+      "output_value": "sigma_i^2 = (q - q^{-1}) sigma_i + 1;  [k]_q := (q^k - q^{-k}) / (q - q^{-1})",
+      "trust_basis": "axiom",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "lean_ref": "qou:QOU.GaugeFieldFluidDynamics.qInteger",
+      "citation": "kassel1995"
+    },
+    {
+      "name": "Hoefsmit seminormal representation rho^lambda of H_n(q)",
+      "operation": "Wedderburn-decompose H_n(q) over the partitions lambda |- n and realise each block by the Hoefsmit seminormal form: an explicit dim V_lambda x dim V_lambda matrix per generator, entries rational in q, determined by the axial distances of the standard Young tableaux. Semisimplicity holds because q_0 is not a root of unity.",
+      "inputs": [
+        "hecke_relation",
+        "Wedderburn",
+        "Schur"
+      ],
+      "output_name": "rho_lambda",
+      "output_value": "rho^lambda : H_n(q) -> End(V_lambda),  one block per lambda |- n",
+      "trust_basis": "mathlib-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "lean_ref": "qou:STUB:HoefsmitSeminormal",
+      "citation": "kassel1995",
+      "notes": "Identical to step 2 of the sign-only chain -- the representation is shared. The two conventions diverge only at the next step, in how a crossing of the braid word is turned into an element of H_n(q)."
+    },
+    {
+      "name": "Averaged crossing shifts are rebuilt at the evaluation point, not carried across the bar",
+      "operation": "A colour-averaged crossing is the algebra element sigma_g - shift. The word's shifts are recorded at the substrate anchor q_0 as d = -h(q_0)/2 (colour-blind) or d = -h(q_0)(1/2 - delta(q_0)/4) (colour-weighted proton-neutron interface). Because h(q) = q - 1/q changes sign under q -> 1/q, h(1/q_0) = -h(q_0), so the shift recorded at q_0 is not the averaged coefficient at 1/q_0: there the blind shift is h(1/q_0)/2 = -h(q_0)/2 and the weighted shift carries delta evaluated at 1/q_0. The shift must therefore be recomputed at the target point.",
+      "inputs": [
+        "hecke_relation",
+        "rho_lambda"
+      ],
+      "output_name": "beta_averaged_at_qinv",
+      "output_value": "beta(q) = prod_j (sigma_{g_j} - s_j(q)),  s_j(q) in {0 (sign +1), -h(q) (sign -1), h(q)/2 (blind), h(q)(1/2 - delta(q)/4) (weighted)}, evaluated at q = 1/q_0",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "manuscript:atomic-braid-recipe",
+      "notes": "Carrying the shift unchanged across the bar is wrong rather than conservative (bean qou-1oxx). Both frames are emitted on every run: the colour-blind frame is the bar-symmetriser and is a coherent object in its own right; the colour-weighted frame pairs with the colour-weighted chi at q_0 (chi-at-q0-averaged-atomic.derivation.json). The two differ in their shift by h*delta/4, about 7e-5, four orders above the classification tolerance."
+    },
+    {
+      "name": "Block character at q = 1/q_0 and the one-row closed form",
+      "operation": "Define chi^lambda(beta; q) = tr rho^lambda(beta(q)) and evaluate at q = q_0^{-1}, which is real, positive and not 1, so semisimplicity and the archimedean regime are the same as at q_0. On the one-row partition lambda = (n) every generator acts by the scalar q, so the character is the product over crossings of q (sign +1), 1/q (sign -1) or q - s_j(q) (averaged), computable with no matrix product.",
+      "inputs": [
+        "beta_averaged_at_qinv"
+      ],
+      "output_name": "chi_one_row_at_qinv",
+      "output_value": "chi^(n)(beta; 1/q_0) = prod_j f_j(1/q_0),  f_j = q, 1/q, or q - s_j(q)",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "kassel1995",
+      "notes": "The one-row product is the backend-free reference that step 4 checks the Rust kernel against."
+    },
+    {
+      "name": "Numerical evaluation at 1/q_0 by the native Rust kernel",
+      "operation": "Evaluate chi^lambda(beta; 1/q_0) for every lambda |- 3A at 50 dps through pyhecke_native.chi_lambda_all_partitions_mpfr, with per-crossing shifts rebuilt at 1/q_0, for deuteron, tritium, helium-3 and helium-4, in both frames: colour-blind (4 witnesses, convention averaged-crossings) and colour-weighted (4 witnesses, convention colour-weighted-averaged-crossing).",
+      "inputs": [
+        "chi_one_row_at_qinv"
+      ],
+      "output_name": "chi_caches_at_qinv",
+      "output_value": "chi-{atom}-h{n}-at-qinv-50dps and chi-{atom}-h{n}-at-qinv-50dps-colour-weighted for D, T, 3He, 4He",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "kassel1995",
+      "notes": "script: computations/chi_at_q_inv_via_native_mpfr.py -- the frontier step. Anchor: all eight witnesses are PROTON-pinned (q_0 = 1.1099785827513808075916690956107688798744991218736). Scope: the sibling chi-{atom}-free-h{n}-at-qinv-50dps witnesses are written by bar_pairing_binding_observable.py, a different producer, and are NOT claimed here."
+    },
+    {
+      "name": "Agreement with the one-row closed form at the arithmetic floor",
+      "operation": "Recompute the lambda = (n) character from the classified braid word alone, in mpmath at 80 dps with shifts rebuilt at 1/q_0, and compare to the recorded one-row entry of each witness. This used no matrix product and no pyhecke_native.",
+      "inputs": [
+        "chi_caches_at_qinv"
+      ],
+      "output_name": "one_row_agreement",
+      "output_value": "worst relative difference 1.71e-49 over eight witnesses (deuteron 8.8e-50 / 7.9e-50, tritium 1.1e-49 / 1.2e-49, helium-3 1.1e-49 / 1.3e-49, helium-4 1.7e-49 / 1.7e-49; blind / weighted), word lengths 23, 35, 35, 47",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "kassel1995",
+      "notes": "script: computations/chi_at_q_inv_via_native_mpfr.py -- run computations/probes/chi_qinv_one_row_closed_form_check.py, which imports the producer's own _classify_word and atom_braid_word_3A. It covers only the one-row block, one partition of 11 to 77, so it is a consistency check on the shift handling and the word, not on the higher-dimensional blocks. Measured 2026-12-19, mpmath 1.3.0."
+    }
+  ]
+}

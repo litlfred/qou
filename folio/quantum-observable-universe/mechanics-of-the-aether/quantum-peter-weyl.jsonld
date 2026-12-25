@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Quantum Peter--Weyl theorem for $\\mathrm{SU}_q(2)$: twisted orthogonality and completeness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product",
-    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev"
+    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-quantum-peter-weyl-sketch"
@@ -32,6 +31,7 @@
     "quantum-group",
     "spectral-theory"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.SpinCorep.quantum_peter_weyl",
   "text": "quantum-peter-weyl.md",
   "provenance": "authored"
 }

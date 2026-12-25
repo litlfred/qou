@@ -246,6 +246,23 @@
         "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
         "severity": "major",
         "evidence": "The proof establishes only Vol(Borromean)=8G (two regular ideal octahedra of volume 4G; correct). It never argues the stated identification |alpha_q(q0)| = m_e*Vol. It also carries an empirical error budget on m_e and a novelty claim, which do not belong in a formal proof."
+      },
+      {
+        "field_hash": {
+          "md": "b06b2eb285f1",
+          "ts": "3889f3ab4671"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The argument now says which part is a theorem (Vol = 8G) and which is the conjecture, and keeps the measured uncertainty under a comparison heading.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

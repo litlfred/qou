@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "802c57a1f5dd",
+          "ts": "d810c8826281",
+          "lean": "4e4fd50510d7",
+          "lean_statement": "83ce64969816"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-lamb-helium",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:58:09.494Z",
+        "reviewed_sha": "98de301f97242d65aebd1608631a7e6d78c4d3ed",
+        "evidence": "helium_scale_balance_statement proves 8J=5, E(s*)<=E(s) for all unit s>0, and 256 E(s*) = -(16Z-5)^2 kappa^2/(2tau), matching items 1-2, with inputs (b),(c) as heliumEnergy/pairMoment/OneSMoments and the olean srcsha matching the sorry-free source.",
+        "notes": "OneSMoments is satisfiable over Q (1/4,1/4,1/16,1/32,3/128); the Lean's unit hypothesis on (2Z-J)kappa is implicit in the statement's critical scale formula and could be stated explicitly (Z>5/16)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:58:09.494Z"
+}

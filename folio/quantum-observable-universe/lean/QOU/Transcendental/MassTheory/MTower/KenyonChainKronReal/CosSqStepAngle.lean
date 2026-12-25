@@ -27,13 +27,11 @@ theorem cos_sq_stepAngle (hq : 1 < q) (k : ℕ) :
     Real.cos (stepAngle q (k + 1)) ^ 2 =
       qIntBal q (k + 1) / ((q + q⁻¹) * qIntBal q (k + 2)) := by
   have hq0 : q ≠ 0 := by positivity
-  have hq1 : q - q⁻¹ ≠ 0 := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
   have hk := (qIntBal_pos hq k).ne'
   have hk2 := (qIntBal_pos hq (k + 1)).ne'
   rw [stepAngle, Real.cos_sq_arctan, Real.sq_sqrt (stepRatio_pos hq k).le, stepRatio]
-  have h := one_add_tan_sq_step q hq0 hq1 (k + 1) hk
+  have h := one_add_tan_sq_step q hq0.isUnit (k + 1) hk.isUnit
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, ← div_eq_mul_inv] at h
   rw [h]
   have h2 : (q + q⁻¹) ≠ 0 := by positivity
   field_simp

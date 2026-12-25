@@ -12,9 +12,10 @@
   ],
   "label": "rem:quantum-peter-weyl-interpretation",
   "kind": "remark",
-  "title": "Closing the completeness gap and recovering the Kelvin dispersion",
+  "title": "The eigenbasis on $\\mathrm{SU}_q(2)$ and the Kelvin dispersion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl",
+    "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl-casimir",
     "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation"
   ],
