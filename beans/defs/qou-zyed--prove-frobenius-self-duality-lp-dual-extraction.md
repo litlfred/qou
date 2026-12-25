@@ -2,7 +2,7 @@
 # qou-zyed
 $schema: bean/1.0.0
 title: 'Prove or refute that Frobenius self-duality of (TL_n(q), tau) makes tau-extraction produce LP-dual variables (conj:frobenius-self-duality-forces-lp-dual-extraction)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,7 @@ Radical, H/rad = TL, non-degeneracy and Obs_tau: TL = TL^* proved: prop:markov-q
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: mass, binding and molecule conjectures (card G2).
+
+## Fill-lean 2026-12-25 (qou PR #19511, branch claude/fill-lean-W8-2026-12-25)
+
+Proved as prop:frobenius-self-duality-forces-lp-dual-extraction: general LP on TL_{n+1}(q+q^-1) over R (cost Theta, priced constraints a_i, polyhedral order cone from b_j, target N). Under feasibility and boundedness: dual on TL, N u0 is the infimum, shadow prices, complementary slackness, dual cone = generated cone, bounded iff dual feasible, trace extraction for orthogonal idempotents. Lean tl_frobenius_lp_dual_extraction, standard axioms. R13 pass. Completed when the PR merges.
