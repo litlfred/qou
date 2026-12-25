@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/9632ae09b8ac9460eb1b71c84b30a98745f013e7}{\texttt{9632ae09b}})}
+\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/acf39a4017e066639f900dd231dcbc8ded2b2c56}{\texttt{acf39a401}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/9632ae09b8ac9460eb1b71c84b30a98745f013e7}{\texttt{9632ae09b}})}
+{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/acf39a4017e066639f900dd231dcbc8ded2b2c56}{\texttt{acf39a401}})}
 \end{center}
 
 \vspace{0.8em}
@@ -42924,14 +42924,37 @@ Let $U \subset M_0$ be an affine chart carrying a \refterm{bundle-initial-condit
 \phantomsection\label{prose:particles-defined-intro}
 This chapter opens Volume II. It says what each particle of the Standard Model \emph{is} in this paper, one definition at a time, so that the chapters after it can use the names freely.
 
-Each entry has two parts. First comes a short paragraph in plain words: what a physicist means by the particle, and what to keep in mind about it. Then comes the definition itself, as an element, word or class in the braid group $B_n$ or the \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_n(q)$ of Volume I. Nothing here needs more than a passing acquaintance with the Standard Model; the next chapters explain how the pieces fit together, including the eightfold way.
+Each entry has two parts. First comes a short paragraph in plain words: what a physicist means by the particle, and what to keep in mind about it. Then comes the definition itself, as an element, word or class in the braid group $B_n$ or the \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_n(q)$ of Volume I. The plain-words paragraphs use a handful of standard terms (spin, electric charge, weak isospin, hypercharge, baryon number, colour, generation); the \hyperref[prose:particles-defined-vocabulary]{vocabulary} right after this introduction gives each one in a sentence, and the \hyperref[chap:sm-forces-and-charges]{Forces and Charges} guide says more. The next chapters explain how the pieces fit together, including the eightfold way.
 
 The order follows what each definition needs. The \hyperref[def:antiparticle]{antiparticle} comes first, because every later entry obtains its antiparticle from it instead of repeating the construction. The \hyperref[def:photon]{photon} follows, with two sections on its algebra in $H_3(q)$, one on what trace readouts of a photon can detect and one on how two photons multiply channel by channel, and a note on how far the resemblance to pilot-wave theory goes. Leptons, quarks and gluons, and the weak bosons and the Higgs are the elementary words. Hadrons are built from quark strands, so they come after the quarks; nuclei and atoms are built from protons, neutrons and electrons, so they close the chapter.
 
 Two warnings help. A definition fixes an object, not its mass: masses and the numbers compared with experiment come later, the comparisons in Volume III. And some identifications are conditional or open, and the definition says so where it applies (the $W$ and $Z$ words are conditional, the Higgs words open).
 
+\phantomsection\label{prose:particles-defined-vocabulary}
+The plain-words paragraphs of this chapter use the following standard terms. Each is given here in one or two sentences, as a reminder for a reader with only a passing acquaintance with the Standard Model; the \hyperref[chap:sm-forces-and-charges]{Forces and Charges} guide and its linked courses say more.
+
+\begin{itemize}
+  \item \textbf{Spin.} An intrinsic angular momentum carried by every particle, measured in units of $\hbar$. It comes in whole numbers ($0, 1, \dots$) or halves ($\tfrac12, \tfrac32, \dots$).
+  \item \textbf{Fermion and boson.} Particles of half-integer spin are fermions (electrons, quarks, neutrinos): no two of them can occupy the same state. Particles of integer spin are bosons, and any number can share a state: the photon, the gluons and the $W$ and $Z$ carry the forces, and the Higgs boson is the remaining one.
+  \item \textbf{Lepton and quark.} The matter fermions come in two kinds. Leptons (the electron, muon, tau and their neutrinos) feel no strong force. Quarks feel it and are never seen alone.
+  \item \textbf{Hadron, baryon, meson.} A hadron is a bound state of quarks held by the strong force. A baryon (the proton, the neutron) has three quarks; a meson (the pion, the kaon) has a quark and an antiquark.
+  \item \textbf{Generation.} The matter fermions repeat three times with the same charges and rising masses: (electron, electron neutrino, up, down), then (muon, muon neutrino, charm, strange), then (tau, tau neutrino, top, bottom).
+  \item \textbf{Electric charge $Q$.} Measured in units of the proton charge: $-1$ for the electron, $+\tfrac23$ for the up quark, $-\tfrac13$ for the down quark, $0$ for the neutrino and the photon.
+  \item \textbf{Weak isospin $T_3$.} The weak force acts on particles in pairs (doublets), such as (neutrino, electron) and (up, down). $T_3 = +\tfrac12$ marks the upper member of a pair and $-\tfrac12$ the lower one.
+  \item \textbf{Hypercharge $Y$.} The second charge of the electroweak theory, fixed by $Q = T_3 + Y$ in the convention of this volume (\hyperref[chap:sm-one-generation]{One Generation}); some texts write $Q = T_3 + Y/2$.
+  \item \textbf{Baryon number $B$.} $+\tfrac13$ for each quark and $-\tfrac13$ for each antiquark, so a baryon has $B = 1$ and a meson $B = 0$.
+  \item \textbf{Colour.} The charge of the strong force. Each quark carries one of three colours, each antiquark an anticolour, and hadrons are colour-neutral. It has nothing to do with visible colour.
+  \item \textbf{Antiparticle.} For each particle a partner with the same mass and spin and all charges ($Q$, $T_3$, $Y$, $B$, colour) reversed. Some neutral particles, such as the photon, are their own antiparticles.
+\end{itemize}
+
 \phantomsection\label{sec:particle-knot-notation}
-Particles in this framework are identified with braid closures, written in the knot and link notation of \hyperref[sec:knot-notation-convention]{Volume I}. Write $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates chirality under \textbf{mirror reflection} (braid inversion / crossing reversal, $T_{m,n}^{\sigma} = T_{m,-n}$). What that mirror means physically depends on the sector. In the charged-lepton sector, the primary working ladder consists of the two-component torus-link closures $T(2,2k)$ of odd three-braids in $B_3$, with linking number $k$ equal to the generation: $\mathfrak{K}_e^- = 2^2_1 = T(2,2)$ ($\sigma_0\sigma_1\sigma_0$), $\mathfrak{K}_\mu^- = 4^2_1 = T(2,4)$ ($\sigma_0^4\sigma_1^{-1}$), and $\mathfrak{K}_\tau^-\allowbreak{} = 6^2_1 =\allowbreak{} T(2,6)$ ($\sigma_0^6\sigma_1^{-1}$), while the single-component two-strand torus knots $T_{2,3}, T_{2,5}, T_{2,7}$ ($\sigma_0^{2m+1} \in B_2$) are retained as a two-strand comparison model; in both ladders, mirror reflection sends a lepton to the word of its antilepton: the mirror is the parity part of the antiparticle map, which also dualises the strand weights. Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter, and $T_{2,n}$ names its two-strand \textbf{generation-partner winding label}. In the quark sector the mirror exchanges a quark with its \textbf{weak-isospin partner}, not with its antiquark: $\mathfrak{u} \leftarrow T_{2,3}$ and $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$ are the up and down quarks of one doublet, and likewise $(\mathfrak{c}, \mathfrak{s})$ at $n = 5$, where the arrow reads "has winding partner". Concretely the mirror flips the quark strand's crossing orientation, and the weak isospin is that sign: $T_3 =\allowbreak{} \tfrac{1}{2}\mathrm{sgn}\,\kappa$ with $\kappa(\mathfrak{u},\mathfrak{c},\mathfrak{t}) =\allowbreak{} +(3,5,7)$ and $\kappa(\mathfrak{d},\mathfrak{s},\mathfrak{b}) =\allowbreak{} -(3,5,7)$. The magnitude $\vert \kappa\vert $ is the two-strand generation winding count; the sign is the quark's own crossing orientation. Reading the quark rows as charge conjugation instead would assert $\mathfrak{d} = \bar{\mathfrak{u}}$, identifying charge $-1/3$ with charge $-2/3$.
+This block fixes the symbols used for particles in the rest of the volume. In one sentence: each particle is a closed braid, its antiparticle has every crossing reversed, and \hyperref[tbl:knot-notation-convention-table1-data]{Table 1} lists the assignments. The details follow and can be skipped on a first reading.
+
+Particles in this framework are identified with braid closures, written in the knot and link notation of \hyperref[sec:knot-notation-convention]{Volume I}. Write $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates chirality under \textbf{mirror reflection} (braid inversion / crossing reversal, $T_{m,n}^{\sigma} = T_{m,-n}$). What that mirror means physically depends on the sector.
+
+\textbf{Leptons.} In the charged-lepton sector, the primary working ladder consists of the two-component torus-link closures $T(2,2k)$ of odd three-braids in $B_3$, with linking number $k$ equal to the generation: $\mathfrak{K}_e^- = 2^2_1 = T(2,2)$ ($\sigma_0\sigma_1\sigma_0$), $\mathfrak{K}_\mu^- = 4^2_1 = T(2,4)$ ($\sigma_0^4\sigma_1^{-1}$), and $\mathfrak{K}_\tau^-\allowbreak{} = 6^2_1 =\allowbreak{} T(2,6)$ ($\sigma_0^6\sigma_1^{-1}$), while the single-component two-strand torus knots $T_{2,3}, T_{2,5}, T_{2,7}$ ($\sigma_0^{2m+1} \in B_2$) are retained as a two-strand comparison model; in both ladders, mirror reflection sends a lepton to the word of its antilepton: the mirror is the parity part of the antiparticle map, which also dualises the strand weights.
+
+\textbf{Quarks.} Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one positive crossing letter $\sigma_i$, and its generation is that of the charged lepton it descends from (\hyperref[tbl:knot-particle-dictionary-table4-data]{Table 4}: $\mathfrak{u}, \mathfrak{d} \leftarrow T(2,2)$; $\mathfrak{c}, \mathfrak{s} \leftarrow T(2,4)$; $\mathfrak{t}, \mathfrak{b} \leftarrow T(2,6)$). The up-type and down-type quark of a generation differ by the weight of their strand, $T_3 = +\tfrac12$ or $-\tfrac12$, not by crossing orientation. As for leptons, reversing every crossing is the antiparticle map, and it also dualises the weight. Reading up and down as mirror images would make the down quark the anti-up, identifying charge $-1/3$ with charge $-2/3$.
 
 See \hyperref[tbl:knot-notation-convention-table1-data]{Table 1}.
 
@@ -43085,7 +43108,7 @@ On the mass the antiparticle acts as $q \mapsto q^{-1}$: $\mathfrak{m}(\bar\beta
 \label{sec:particles-defined-photon}
 \sectionannot{sec:particles-defined-photon}
 \phantomsection\label{prose:pd-photon-guide}
-The photon is the particle of light and the carrier of the electromagnetic force. It has no mass and no electric charge, and it is its own antiparticle. Here a photon is not a single braid but a conjugacy class in the three-strand Hecke algebra: the identity plus a weighted sum of the two generators and one mixed word, taken up to conjugation by braids. The three weights are its colour weights.
+The photon is the particle of light and the carrier of the electromagnetic force. It has no mass and no electric charge, and it is its own antiparticle. Here a photon is not a single braid but a conjugacy class in the three-strand Hecke algebra: the identity plus a weighted sum of the two generators and one mixed word, taken up to conjugation by braids. The three weights are called its colour weights; the name is only a label and has nothing to do with the colour charge of quarks, which a photon does not carry. Two of the weights sit on the two crossings $\sigma_0$ and $\sigma_1$, and the third on the mixed word $\sigma_0\sigma_1^{-1}$, one crossing of each handedness, which the definition reads as the vertex where a photon meets a particle–antiparticle pair. The polarisation of the photon is read later, in \hyperref[sec:particles-defined-photon-hecke]{the photon in the Hecke algebra}, from how this element acts on a two-dimensional piece of the algebra.
 
 \begin{definition}[{Photon (braid class of a four-term Hecke element with chiral vertex)}]
   \label{def:photon}
@@ -46499,7 +46522,7 @@ Table 1 — $\mathfrak{p}e$, $\mathfrak{n}e$, $ee$ — are part of the definitio
 not an optional dressing. It is therefore a different object from the
 electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three
 quark strands on each nucleon and carries no electron content
-(\href{../notation/notation-collisions.md}{notation register}). The two are not two
+(\hyperref[prose:notation-collisions]{notation register}). The two are not two
 conventions for one braid: $H_{A+Z}(q)$ cannot contain a word on $3A$ strands
 at any $A$, since $A + Z < 3A$ whenever $Z \geq 1$. The symbol $\mathcal{A}$
 denotes the atom defined here; an element of $H_{3A}(q)$ is written
@@ -46781,7 +46804,7 @@ Hopf\allowbreak{}${}^2$ color & — & — & $\leftarrow T_{3,4}$ & — & \emph{(
 \end{tabular}
 \end{adjustbox}
 
-The generation-3 strand of weight $T_3 = +\tfrac12$, the top quark, is forced by the weight symmetry of the fibre (\href{../appendix-standard-model/quark-top-row-from-weight-symmetry.md}{the top row from weight symmetry}). The $\mathrm{Hopf}^2$ colour carrier, which used the symbol $\mathfrak{t}$ while the top was deprecated, is listed without a quark symbol.
+The generation-3 strand of weight $T_3 = +\tfrac12$, the top quark, is forced by the weight symmetry of the fibre (\hyperref[prop:quark-top-row-from-weight-symmetry]{the top row from weight symmetry}). The $\mathrm{Hopf}^2$ colour carrier, which used the symbol $\mathfrak{t}$ while the top was deprecated, is listed without a quark symbol.
 \end{table}
 
 \begin{figure}[htbp]
@@ -47160,7 +47183,7 @@ which satisfies the braid relation and the Hecke relation $(\sigma_i -\allowbrea
 
 \emph{Proof.} Conjugation by $\operatorname{diag}(1,-1)$ carries $\rho(\sigma_i^{-1})(q)$ to $-\rho(\sigma_i)(-q^{-1})$. This holds letter by letter, so it holds for products, and taking the trace gives the mirror law. The three values are direct products of $2\times 2$ matrices. For $q > 1$ each factor of the two numerators is positive: $q^2 - 1 > 0$; $q^4 - q^2 + 1 = (q^2-1)^2 + q^2$; and $q^4 + q^2 + 1$, $q^4 + 1$ and $q^8 + 1$ are sums of positive terms. $\square$
 
-The confinement condition of \href{../molecular-construction/iterated-confinement-layer.md}{the iterated confinement layer} asks for $\chi \ge 0$ on this block. On each heavier lepton word it keeps exactly one chirality, and the same one for both: the mirror of the lepton word, $\bar\mu$ and $\bar\tau$. By the convention of \href{../braids-and-knots/knot-notation-convention.md}{the knot-notation convention}, mirroring a lepton word gives its antiparticle. The electron word lies on the boundary $\chi = 0$. The statement holds for every $q > 1$, so it does not depend on the value of $q_0$.
+The confinement condition of \hyperref[def:iterated-confinement-layer]{the iterated confinement layer} asks for $\chi \ge 0$ on this block. On each heavier lepton word it keeps exactly one chirality, and the same one for both: the mirror of the lepton word, $\bar\mu$ and $\bar\tau$. By the convention of \hyperref[sec:knot-notation-convention]{the knot-notation convention}, mirroring a lepton word gives its antiparticle. The electron word lies on the boundary $\chi = 0$. The statement holds for every $q > 1$, so it does not depend on the value of $q_0$.
 \end{proposition}
 
 \phantomsection\label{rem:cohomological-embedding-hadron}\phantomsection\label{rem:torus-knot-generators-interpretation}\begin{proposition}[{The weak vertex insertion is proportional to the left projector}]
@@ -48153,7 +48176,7 @@ This proposition supplies the genus count behind the electroweak torus-link stor
 \]
 
 \begin{enumerate}
-  \item \emph{(Enumeration.) The even-twist $2$-component torus links $T(2,2k)$ (braid $\sigma_1^{2k}$, Seifert genus $g = k-1$) with genus strictly between the trivial Hopf endpoint $g=0$ and the genus-$4$ Bring saturation ($1 \leq g \leq 3$) are exactly those with $k \in \{2,3,4\}$: the triplet $T(2,4), T(2,6), T(2,8)$.}
+  \item \emph{(Enumeration.) The even-twist $2$-component torus links $T(2,2k)$ (braid $\sigma_1^{2k}$, Seifert genus $g = k-1$) with genus strictly between the Hopf endpoint $g=0$ and the genus-$4$ Bring saturation ($1 \leq g \leq 3$) are exactly those with $k \in \{2,3,4\}$: the triplet $T(2,4), T(2,6), T(2,8)$.}
 \end{enumerate}
 
 This forms the mathematical core of the electroweak selection principle. Both halves rely on elementary $\mathbb{N}$-arithmetic.
@@ -49570,11 +49593,11 @@ Each nucleon carries 3 quark color sheets. The nucleon type fixes the quark-flav
   \item \textbf{neutron} (udd): color sheets $(\mu_u, \mu_d, \mu_d)$
 \end{itemize}
 
-The atomic braid word places one inter-nucleon crossing $\sigma^{\pm 1}$ at every position $3k + 2$ for each adjacent nucleon pair $k, k+1$ with $k = 0, \ldots, A - 2$. This gives $A - 1$ inter-nucleon arcs total (matching \href{../mass-habiro-plancherel/canonical-braid-interface-composition.md}{Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering}). The current production assignment weights each such crossing by a single element of the Hecke algebra $H_{3A}(q)$—$\sigma$ for pp, $\sigma^{-1}$ for nn, and for pn the trace-averaged weight $\sigma_{\mathrm{avg}}$ of its crossing $\sigma^{\pm 1}$, the average over the two crossing signs—regardless of which flavor triple across the three color sheets pairs across the inter-nucleon arc.
+The atomic braid word places one inter-nucleon crossing $\sigma^{\pm 1}$ at every position $3k + 2$ for each adjacent nucleon pair $k, k+1$ with $k = 0, \ldots, A - 2$. This gives $A - 1$ inter-nucleon arcs total (matching \hyperref[def:canonical-braid-interface-composition]{Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering}). The current production assignment weights each such crossing by a single element of the Hecke algebra $H_{3A}(q)$—$\sigma$ for pp, $\sigma^{-1}$ for nn, and for pn the trace-averaged weight $\sigma_{\mathrm{avg}}$ of its crossing $\sigma^{\pm 1}$, the average over the two crossing signs—regardless of which flavor triple across the three color sheets pairs across the inter-nucleon arc.
 
 \textbf{The conjectural refinement}
 
-Per \href{../brings-surface/color-tube-coordinates.md}{Color tube coordinates} and \href{../brings-surface/color-tube-fibers.md}{Color tube fibers}, Bring's surface carries a canonical $(r, g, b)$ color-tube fiber structure. The $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface (conjectural) maps each Bring fiber to a 3-dimensional color rotation. Composing with the nucleon color-sheet assignment gives a canonical $3 \times 3 = 9$-element matrix of color-pair couplings per inter-nucleon arc.
+Per \hyperref[def:color-tube-coordinates]{Color tube coordinates} and \hyperref[def:color-tube-fibers]{Color tube fibers}, Bring's surface carries a canonical $(r, g, b)$ color-tube fiber structure. The $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface (conjectural) maps each Bring fiber to a 3-dimensional color rotation. Composing with the nucleon color-sheet assignment gives a canonical $3 \times 3 = 9$-element matrix of color-pair couplings per inter-nucleon arc.
 
 \textbf{Conjectured refined assignment.} For each inter-nucleon arc with nucleon-pair flavor triples $(F_1, F_2) \in \{u, d\}^3 \times \{u, d\}^3$ across the three color sheets, the canonical Hecke generator is the color-sheet-weighted sum
 
@@ -49632,7 +49655,7 @@ which is proved. The $\mathrm{SO}(3)$ characters are exactly the polynomials in 
 \textbf{Cross-references}
 
 \begin{itemize}
-  \item Existing color-tube infrastructure: \href{../brings-surface/color-tube-coordinates.md}{Color tube coordinates}, \href{../brings-surface/color-tube-fibers.md}{Color tube fibers}, \href{../brings-surface/color-tube-cubic.md}{Color tube cubic}
+  \item Existing color-tube infrastructure: \hyperref[def:color-tube-coordinates]{Color tube coordinates}, \hyperref[def:color-tube-fibers]{Color tube fibers}, \hyperref[rem:color-tube-cubic]{Color tube cubic}
   \item Upstream conjecture: the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface
 \end{itemize}
 \end{conjecture}
@@ -49795,35 +49818,27 @@ with one factor for each nucleon and one for each bond, so every order of vanish
 \phantomsection\label{rem:stable-atom-properties}\begin{proposition}[{Stability is decidable from the normal-form data at fixed q}]
   \label{prop:stable-atom-decidable}
   \blockannot[compiled]{prop:stable-atom-decidable}{QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff}{quantum-observable-universe/knots-particles-confinement/stable-atom-decidable.md}
-  \uses{def:stable-atom, def:confinement-level, def:hecke-normal-form}
-\emph{Fix an \refterm{aether-parameter}{aether deformation parameter} $q$ and let $R$ be a linearly ordered commutative ring with a floor function, such as $\mathbb{Q}$. Let $K$ be an atom-word of type $(Z, N)$, and suppose given, with entries in $R$, the coefficients of its Hecke normal form $T_w$ in the standard basis $\{T_v\}$, the change of basis from $\{T_v\}$ to the primitive Wedderburn-block operators $\{e_\lambda\}$, the energies $E(\lambda, q)$ and the Frobenius Gram matrix $\mathrm{G}(q)$. Then \hyperref[def:stable-atom]{stability of the atom} at $q$, read at the confinement level $\ell(K, q)$, is decided by a finite check on these data: there is an algorithm that returns \texttt{True} if $K$ is stable at $q$ and \texttt{False} otherwise.}
+  \uses{def:stable-atom, def:hecke-normal-form}
+\emph{Fix an \refterm{aether-parameter}{aether deformation parameter} $q$ and let $R$ be a linearly ordered commutative ring, such as $\mathbb{Q}$. Let $K$ be an atom word, and suppose given, with entries in $R$, the coordinates $x(K, q) = (x_w)_w$ of its element $T_K$ in the normal-form basis $\{T_w\}$ of $H_{n(K)}(q)$ and the Markov-trace Gram matrix $\mathrm{G}(q)$ of that basis. Then \hyperref[def:stable-atom]{stability of the atom} at $q$ is decided by a finite check on these data: there is an algorithm that returns \texttt{True} if $K$ is stable at $q$ and \texttt{False} otherwise.}
 
-These data come from $H_{n(K)}(q)$ at $q$ in the generic locus, where the primitive operators $e_\lambda$ exist. The normal-form coefficients are themselves computable: Gröbner–Shirshov reduction (\hyperref[def:hecke-normal-form]{hecke normal form}) terminates by the Diamond Lemma \cite{bergman1978}, \cite{bokut2001}. That computation, and the computation of the change of basis, the energies and the Gram matrix from $H_{n(K)}(q)$, are not part of this proposition and are pending.
+The normal-form coordinates are themselves computable: Gröbner–Shirshov reduction (\hyperref[def:hecke-normal-form]{hecke normal form}) terminates by the Diamond Lemma \cite{bergman1978}, \cite{bokut2001}, and the Gram matrix is a table of Markov traces of basis products. Those computations are not part of this proposition.
 \end{proposition}
 
 \begin{proof}[{Proof that stability is decidable from the normal-form data}]
   \label{prf:stable-atom-decidable}
   \blockannot[drafted]{prf:stable-atom-decidable}{QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff}{quantum-observable-universe/knots-particles-confinement/stable-atom-decidable-proof.md}
   \uses{prop:stable-atom-decidable}
-Everything stability asks for is a finite amount of arithmetic in $R$. The confinement level is the largest energy rank over the support of $T_w$, so it is computed rather than searched for; at that level, stability asks finitely many questions about given elements of $R$, and each question — is this element $\geq 0$, is it a natural number — is decidable in a linearly ordered ring with a floor. The algorithm computes the level and asks those questions, and it answers \texttt{True} exactly when the definition of stability holds.
-
-\emph{The coefficient vector.} The coefficients $x_\lambda$ of $T_w$ in the primitive basis are obtained from the normal-form coefficients $(a_v)_v$ by the given change of basis, $x_\lambda =\allowbreak{} \sum_v P_{\lambda v}\, a_v$: a finite sum in $R$.
-
-\emph{The confinement level.} Sort the finite set of distinct positive energies $E_1(q) < \cdots < E_m(q)$ and set $E_0(q) = 0$. The operator $e_\lambda$ enters $J^\ell(q)$ when $E(\lambda, q) \leq E_\ell(q)$, that is, when its energy rank, the number of distinct positive energies at most $E(\lambda, q)$, is at most $\ell$; an operator of energy $0$ has rank $0$ and lies in $J^0(q)$. So $T_w \in J^\ell(q)$ exactly when every $e_\lambda$ in the support of $x$ has rank at most $\ell$, and the least such level is the largest rank over the support. Every rank is at most $m$, so the level is at most $m$ and $T_w \in J^m(q)$: every $T_w$ has a \hyperref[def:confinement-level]{confinement level}, and finding it is a finite computation.
-
-\emph{The check at that level.} Let $N$ be the number of primitive operators in $J^{\ell(K, q)}(q)$, a finite set. Stability asks that each of the $N$ coordinates of $x$ be a natural number and that each of the $N$ coordinates of $\mathrm{G}(q)\, x$, restricted to those operators, be $\geq 0$. An element $y \in R$ is a natural number exactly when $0 \leq y$ and $\lfloor y \rfloor = y$, and the order of $R$ decides $\geq 0$; so the check reduces to $2N$ decidable tests.
-
-\emph{Correctness.} Running the finite test at the computed level checks the unique least level named by the definition of stability, and so accepts precisely when $K$ is stable. Over $\mathbb{Q}$ every step is computable. $\square$
+By \hyperref[def:stable-atom]{the definition}, $K$ is stable at $q$ exactly when every coordinate of the vector $\mathrm{G}(q)\,x(K, q)$ is $\geq 0$. The basis $\{T_w\}_{w \in S_{n(K)}}$ is finite, so each coordinate $\sum_w \mathrm{G}_{vw}\, x_w$ is a finite sum of products of given elements of $R$, and the order of $R$ decides whether it is $\geq 0$. The algorithm computes the $\vert S_{n(K)}\vert $ coordinates and returns \texttt{True} exactly when all of them are $\geq 0$, which is the definition of stability. Over $\mathbb{Q}$ every step is computable. $\square$
 
 \textbf{Complexity.}
-\emph{Given the data, the level sorts at most as many energies as there are primitive operators, and the check is one matrix-vector product of size $N$. No integer-programming search is needed, because the vector being tested is fixed by $T_w$. When the data must first be computed, the bottleneck is the normal-form reduction.}
+\emph{Given the data, the check is one matrix–vector product of size $n(K)!$ followed by $n(K)!$ sign tests. No integer-programming search is needed, because the vector being tested is fixed by $T_K$. When the data must first be computed, the bottleneck is the normal-form reduction.}
 \end{proof}
 
 \begin{definition}[{Unstable atom (failure of normal-form positivity)}]
   \label{def:unstable-atom}
   \blockannot[compiled]{def:unstable-atom}{QOU.BraidKnot.UnstableAtom}{quantum-observable-universe/knots-particles-confinement/unstable-atom.md}
   \uses{def:stable-atom}
-\emph{An atom-word $K$ is \textbf{\defterm{unstable-atom}{unstable at $q$}} if and only if it fails to satisfy the \hyperref[def:stable-atom]{stable atom} condition. That is, the coefficient vector $x(K, q)$ of $T_w$ within the \refterm{confinement-level}{confinement filtration} $J^{\ell(K, q)}(q)$ either fails to lie in $\mathbb{Z}_{\geq 0}^N$ or violates $\mathrm{G}(q)\,x(K, q) \geq 0$ in some coordinate.}
+\emph{An atom word $K$ is \textbf{\defterm{unstable-atom}{unstable at $q$}} if and only if it fails the \hyperref[def:stable-atom]{stable atom} condition: with $x(K, q)$ the normal-form coordinate vector of its element $T_K$ and $\mathrm{G}(q)$ the Markov-trace Gram matrix, some coordinate of $\mathrm{G}(q)\,x(K, q)$ is negative.}
 \end{definition}
 
 \section{Magic shells and the $\\kappa$ coupling}
@@ -50786,6 +50801,8 @@ The weight lattice of the previous section places single quark states. The first
 
 \hyperref[prop:meson-octet-decomposition]{The octet proposition} finds every invariant submodule of $V \otimes V^{*}$ for $U_q(\mathfrak{sl}_N)$ when the quantum dimension $[N]_q$ is invertible: $V \otimes V^{*}$ is the sum of the image of coevaluation and the kernel of evaluation, of ranks $1$ and $N^2 - 1$, and over a field both are irreducible; at $N = 3$ this is $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$. Its use for flavour is conditional on $N = 3$. \hyperref[rem:meson-octet-naming]{The naming remark} reads the two summands as the meson octet and the flavour singlet. \hyperref[rem:meson-mass-splitting]{The mass-splitting remark} shows that the Gell-Mann–Okubo combination vanishes identically for every first-order octet breaking, so reproducing it is evidence for nothing; \hyperref[rem:vector-meson-nonet]{the vector-nonet remark} identifies singlet–octet mixing as the first content-bearing target. \hyperref[thm:strange-fusion-pair-selection-and-dashen-shift]{The strange-fusion theorem} proves the fusion identities that single out the pair $(3, 4)$ in the two-row ladder and the algebraic form of the Dashen electromagnetic shift, and \hyperref[rem:strange-fusion-pair-selection-and-dashen-shift-comparison]{its comparison} separates what is forced in the kaon-to-pion ratio from the structural choices; the comparison with measured masses belongs to Volume III.
 
+The section ends with an exclusion. \hyperref[prop:strange-down-ratio-no-word]{The strange-to-down proposition} shows that no single braid word gives the quark-scale ratio $2[3][4] - 1$ that the kaon-to-pion routes require, because word masses at $q = 1$ have only the prime factors $2$ and $3$. \hyperref[rem:strange-down-ratio-subword-scope]{Its scope remark} shows that the subword-sum rule fails in the same way.
+
 \begin{proposition}[{The meson octet via $\mathbf{3} \otimes \bar{\mathbf{3}}$}]
   \label{prop:meson-octet-decomposition}
   \blockannot[compiled]{prop:meson-octet-decomposition}{QOU.Eightfold.MesonOctet.meson_octet_decomposition}{quantum-observable-universe/eightfold-way/meson-octet-decomposition.md}
@@ -51083,7 +51100,40 @@ For the logarithm the remainder is not rational, but it lies between two rationa
 All three expressions vanish at $h = 0$, so it is enough to compare derivatives. The middle one has derivative $h^3/(1 + h)$. That is at most $h^3$, the derivative of the right side, and it exceeds the derivative of the left side by $h^4/(4(1 + h)^2) \ge 0$.
 \end{theorem}
 
-\section{Color algebra from octonionic stabilization}
+\begin{proposition}[{No single braid word gives the strange-to-down mass ratio 2[3][4] − 1}]
+  \label{prop:strange-down-ratio-no-word}
+  \blockannot[compiled]{prop:strange-down-ratio-no-word}{QOU.EightfoldWay.StrangeDownRatioAnyWord.word_mass_ratio_ne_target}{quantum-observable-universe/eightfold-way/strange-down-ratio-no-word.md}
+\emph{Under the trace mass of \hyperref[def:mass-identity]{the mass identity}, no two braid words, on any
+numbers of strands and with any colour count, have masses in the ratio $2[3][4] - 1$.}
+
+The $\gamma\gamma$ and Gell-Mann--Oakes--Renner routes for $m_K^2/m_\pi^2 = [3][4]$ both reduce to the
+quark-scale condition $\mu_s/\mu_d = 2[3][4] - 1$. At $q = 1$ its value is $2 \cdot 3 \cdot 4 - 1 = 23$.
+
+At $q = 1$ the framed trace of a word takes the value $2^c$, where $c$ is the number of closure
+components. With colour, a trace over two strand labels and three colours gives $2^a 3^b$. So a ratio
+of two word masses at $q = 1$ has the form $2^a 3^b / 2^c 3^d$, and the prime $23$ divides no such
+numerator. A weight $q^k$ is $1$ at $q = 1$, and a jet weight $(q - 1)^{j+1}$ vanishes there, so neither
+repairs the mismatch. In the reading where the quark word descends from the lepton link $T(2, 2k)$,
+the same holds with the ring values $3 + (-1)^n$ in place of powers of two.
+
+Only the value at $q = 1$ is used, and no measured number enters.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof that no single word gives the strange-to-down ratio}]
+  \label{prf:strange-down-ratio-no-word}
+  \blockannot[compiled]{prf:strange-down-ratio-no-word}{QOU.EightfoldWay.StrangeDownRatioFromGenerationWords.no_ring_ratio_eq_target}{quantum-observable-universe/eightfold-way/strange-down-ratio-no-word-proof.md}
+  \uses{prop:strange-down-ratio-no-word}
+\texttt{Strange\allowbreak{}Down\allowbreak{}Ratio\allowbreak{}Any\allowbreak{}Word} reads the value $2^c$ off \texttt{Categorical\allowbreak{}Mass\allowbreak{}At\allowbreak{}One.\allowbreak{}mass\_\allowbreak{}at\_\allowbreak{}one}, then proves
+$23 \nmid 2^a 3^b$ (\texttt{twentythree\_\allowbreak{}not\_\allowbreak{}dvd}), so $2^a 3^b \ne 23 \cdot 2^c 3^d$ (\texttt{colour\_\allowbreak{}counts\_\allowbreak{}ne\_\allowbreak{}target})
+and no word-mass ratio equals the target (\texttt{word\_\allowbreak{}mass\_\allowbreak{}ratio\_\allowbreak{}ne\_\allowbreak{}target}). The jet weights are handled by
+\texttt{jet\_\allowbreak{}up\_\allowbreak{}ne\_\allowbreak{}target} and \texttt{jet\_\allowbreak{}down\_\allowbreak{}ne\_\allowbreak{}target}.
+
+For the generation-word reading, \texttt{Strange\allowbreak{}Down\allowbreak{}Ratio\allowbreak{}From\allowbreak{}Generation\allowbreak{}Words.\allowbreak{}ring\allowbreak{}Num\_\allowbreak{}eval\_\allowbreak{}one} gives
+$3 + (-1)^n$ at $q = 1$, \texttt{target\_\allowbreak{}eval\_\allowbreak{}one} gives $23$, and \texttt{no\_\allowbreak{}ring\_\allowbreak{}ratio\_\allowbreak{}eq\_\allowbreak{}target}, together with its two
+jet variants, excludes every ratio of ring numbers.
+\end{proof}
+
+\phantomsection\label{rem:strange-down-ratio-subword-scope}\section{Color algebra from octonionic stabilization}
 \label{sec:color-algebra}
 \sectionannot{sec:color-algebra}
 \phantomsection\label{prose:color-algebra-intro}
@@ -51091,7 +51141,7 @@ The meson octet uses a three-dimensional quark space, but the braiding of the fr
 
 The \hyperref[def:octonion-algebra]{octonion algebra} is taken as an external input, not built from the aether. \hyperref[prop:color-su3-from-g2]{The octonionic proposition} proves that the colour triple obtained by stabilising an imaginary unit is of complex type, so $\mathbf{3} \not\cong\allowbreak{} \bar{\mathbf{3}}$, and it refutes the proposed bridge from Bring's surface to the Fano plane through a common $S_4$; the link to the aether therefore remains open. \hyperref[prop:sl-n-color-framing]{The framing proposition} rescales the generators by $q^{-1/N}$ to reproduce the one-gluon colour factors and proves that their ratio equals $-2$ exactly when $N = 3$; \hyperref[rem:sl-n-color-frame-scope]{its scope remark} restricts the rescaling to colour observables. \hyperref[prop:uqsl3-colour-ribbon-twist]{The quantum-group proposition} then puts $U_q(\mathfrak{sl}_3)$ on the colour triple over any commutative ring with $q = t^3$, proves the Hecke and braid relations for its braiding, and computes the ribbon twist $t^8 = q^{8/3}$; \hyperref[rem:uqsl3-colour-ribbon-twist-scope]{its scope remark} separates what is proved from the Drinfeld-element interpretation.
 
-With the framed generators, \hyperref[thm:garside-amphichirality-and-strong-cp-vanishing]{the Garside theorem} proves that every power of the zero-writhe gluon unit is conjugate to its mirror and that the bar-odd part of its trace vanishes at every level $N$; \hyperref[rem:garside-amphichirality-and-strong-cp-vanishing-scope]{its scope} limits the consequence for strong CP to tree level. \hyperref[thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge]{The Kuperberg theorem} computes the quantum dimensions and web projectors of the rank-two spider and substitutes the $q = 1$ values into the one- and two-loop beta coefficients. \hyperref[rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison]{The comparison remark} sets these against measured couplings for Volume III, and \hyperref[rem:kuperberg-a2-web-space-dimension-readings]{the dimension remark} counts matrix coefficients in the coend slices.
+With the framed generators, \hyperref[thm:garside-amphichirality-and-strong-cp-vanishing]{the Garside theorem} proves that every power of the zero-writhe gluon unit is conjugate to its mirror and that the bar-odd part of its trace vanishes at every level $N$; \hyperref[rem:garside-amphichirality-and-strong-cp-vanishing-scope]{its scope} limits the consequence for strong CP to tree level. \hyperref[thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge]{The Kuperberg theorem} computes the quantum dimensions and web projectors of the rank-two spider and substitutes the $q = 1$ values into the one- and two-loop beta coefficients. \hyperref[rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison]{The comparison remark} sets these against measured couplings for Volume III, and \hyperref[rem:kuperberg-a2-web-space-dimension-readings]{the dimension remark} counts matrix coefficients in the coend slices. \hyperref[prop:uqsl3-colour-casimir]{The quantum Casimir proposition} builds a central element of $U_q(\mathfrak{sl}_3)$ from its relations alone and evaluates it on the colour triple; \hyperref[rem:uqsl3-colour-casimir-scope]{its scope remark} records the classical value $C = 8/3$ behind the colour twist. \hyperref[thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge]{The Kuperberg theorem} computes the quantum dimensions and web projectors of the rank-two spider and substitutes the $q = 1$ values into the one- and two-loop beta coefficients. \hyperref[rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison]{The comparison remark} sets these against measured couplings for Volume III, and \hyperref[rem:kuperberg-a2-web-space-dimension-readings]{the dimension remark} counts matrix coefficients in the coend slices.
 
 The section closes with a screen on knot-theoretic sources of a three-dimensional complex-type object. \hyperref[prop:knot-holonomy-self-dual-routes]{The holonomy proposition} shows that the symmetric square of a hyperbolic holonomy, and the holonomy of an amphichiral knot, are self-dual and so fail the symmetric-square gate, and \hyperref[rem:knot-holonomy-ambient-involution-scope]{its scope remark} shows that an outer automorphism of the ambient group does not by itself make a representation complex.
 
@@ -51714,7 +51764,47 @@ Composing with $\sigma_0$-conjugation gives $W\,\mathrm{mirror}(g)\,W^{-1} = g$ 
 \emph{Item 4.} By induction on the power $T_0^m = a_m T_0 + b_m$ in $H_2(R, q) \subset H_3(R, q)$, evaluating $T_0^9$ and subtracting its $(q \leftrightarrow q^{-1})$ partner expands in $R$ to the stated positive sums of odd binomial differences $q^{2r+1} - q^{-(2r+1)}$. For $q > 1$, every term $q^{2r+1} - q^{-(2r+1)} > 0$, making both bar-odd differences strictly positive. The balanced-pair statement needs no computation, only the two facts behind item 2: the cleared trace is additive, and the mirror identity $\mathrm{tr}_M^{(N),\mathrm{cl}}(q^{-1}, q;\,y) =\allowbreak{} \mathrm{tr}_M^{(N),\mathrm{cl}}(q, q^{-1};\,\Phi_h(y))$ holds for every $y \in H_3(R, q^{-1})$, not only for powers of $g$. Expanding the swap image $y + \Phi_{-h}(x)$ by additivity, the term $y$ has the same trace as $\Phi_h(y)$ at $(q, q^{-1})$, and the term $\Phi_{-h}(x)$ has the same trace as $\Phi_h(\Phi_{-h}(x)) = x$, because $\Phi_h$ and $\Phi_{-h}$ are inverse to each other. So the swap image has the trace of $\Phi_h(y) + x$, which is the trace of the pair itself, and the bar-odd difference is $0$ at every level. Taking $x = T_0(q)^9$ and $y = T_0(q^{-1})^9$ gives the mirror-paired singlet sum.
 \end{proof}
 
-\phantomsection\label{rem:garside-amphichirality-and-strong-cp-vanishing-scope}\begin{theorem}[{Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\dim_q(\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl quantum Plancherel sum $[3]_q^4 + 2$, and Caswell--Jones $\mathrm{SU}(3)_c$ beta ladders}]
+\phantomsection\label{rem:garside-amphichirality-and-strong-cp-vanishing-scope}\begin{proposition}[{The quantum Casimir of the colour triple}]
+  \label{prop:uqsl3-colour-casimir}
+  \blockannot[compiled]{prop:uqsl3-colour-casimir}{QOU.EightfoldWay.UqSl3Casimir.casC_fundamental}{quantum-observable-universe/eightfold-way/uqsl3-colour-casimir.md}
+  \uses{prop:sl-n-color-framing}
+\emph{Let $R$ be a commutative ring with $q\,q^{-1} = 1$, and let $E_i, F_i, K_i^{\pm1}$ ($i = 1, 2$) satisfy the
+defining relations of $U_q(\mathfrak{sl}_3)$ in an $R$-algebra $A$. Put}
+$X =\allowbreak{} 1 +\allowbreak{} q^{-2}K_1^{-2} +\allowbreak{} q^{-4}K_1^{-2}K_2^{-2} +\allowbreak{} (q -\allowbreak{} q^{-1})^2\bigl(q^{-1}F_1E_1K_1^{-1} +\allowbreak{} q^{-3}F_2E_2K_1^{-2}K_2^{-1} -\allowbreak{} q^{-2}F_{12}E_{12}K_1^{-1}K_2^{-1}\bigr),$
+\emph{with $E_{12} = E_1E_2 - q^{-1}E_2E_1$ and $F_{12} = F_1F_2 - qF_2F_1$. Then:}
+
+\begin{enumerate}
+  \item \emph{$X$ is twisted-central: $XE_1 = q^{-2}E_1X$, $XF_1 = q^2F_1X$, and $X$ commutes with $E_2$, $F_2$ and every $K_i^{\pm1}$.}
+  \item \emph{If $M \in A$ has the opposite weights ($ME_1 = q^2E_1M$, $MF_1 = q^{-2}F_1M$, and $M$ commutes with the rest), then $XM$ commutes with all eight generators.}
+  \item \emph{On the colour triple $W$, with $M =\allowbreak{} m\,(q^2e_{11} +\allowbreak{} e_{22} +\allowbreak{} e_{33})$, the element $XM$ is the scalar}
+$XM =\allowbreak{} m\,(q^2 +\allowbreak{} q^{-2} +\allowbreak{} q^{-4}) \cdot 1 .$
+\end{enumerate}
+
+With $m = q^{-2/3}$ the scalar is $q^{-14/3}(1 + q^2 + q^6)$. Here $M$ plays the role of $K_{2\varepsilon_1}$, which lies outside the
+root-lattice subalgebra; this is why the companion is carried as a separate element and no cube root of
+$q$ is assumed.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof of the colour quantum Casimir}]
+  \label{prf:uqsl3-colour-casimir}
+  \blockannot[compiled]{prf:uqsl3-colour-casimir}{QOU.EightfoldWay.UqSl3Casimir.casX_E1}{quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.md}
+  \uses{prop:uqsl3-colour-casimir}
+Part 1 is proved from the relations alone in \texttt{Uq\allowbreak{}Sl3\allowbreak{}Quantum\allowbreak{}Casimir}. For each generator $g$, the
+difference $Xg - c_g\,gX$ is written as an explicit two-sided combination $\sum L\,(\text{relator})\,R$ of
+the defining relators, and every relator vanishes (\texttt{cas\allowbreak{}X\_\allowbreak{}E1}, \texttt{cas\allowbreak{}X\_\allowbreak{}E2}, \texttt{cas\allowbreak{}X\_\allowbreak{}F1}, \texttt{cas\allowbreak{}X\_\allowbreak{}F2}, \texttt{cas\allowbreak{}X\_\allowbreak{}K1},
+\texttt{cas\allowbreak{}X\_\allowbreak{}K2}, \texttt{cas\allowbreak{}X\_\allowbreak{}K1i}, \texttt{cas\allowbreak{}X\_\allowbreak{}K2i}). The multipliers are written out in
+the Lean source and checked by \texttt{simp}, with no division. Part 2 follows by moving $M$ past each generator
+(\texttt{cas\allowbreak{}C\_\allowbreak{}comm\_\allowbreak{}E1} through \texttt{cas\allowbreak{}C\_\allowbreak{}comm\_\allowbreak{}K2i}). The first-node $\mathfrak{sl}_2$ Casimir
+$(q -\allowbreak{} q^{-1})^2F_1E_1 +\allowbreak{} qK_1 +\allowbreak{} q^{-1}K_1^{-1}$ is checked the same way (\texttt{casimir1\_\allowbreak{}comm\_\allowbreak{}E1},
+\texttt{casimir1\_\allowbreak{}comm\_\allowbreak{}K1}).
+
+For part 3, \texttt{Uq\allowbreak{}Sl3\allowbreak{}Casimir\allowbreak{}Fundamental} checks that the unit-built generators on $W$ satisfy the relations
+(\texttt{fundamental\_\allowbreak{}rel}), evaluates $X$ to the diagonal element
+$(1 +\allowbreak{} q^{-4} +\allowbreak{} q^{-6})e_{11} +\allowbreak{} (q^2 +\allowbreak{} q^{-2} +\allowbreak{} q^{-4})(e_{22} +\allowbreak{} e_{33})$ (\texttt{cas\allowbreak{}X\_\allowbreak{}fundamental}), checks that
+$M$ is a companion (\texttt{fund\allowbreak{}M\_\allowbreak{}companion}), and multiplies (\texttt{cas\allowbreak{}C\_\allowbreak{}fundamental}).
+\end{proof}
+
+\phantomsection\label{rem:uqsl3-colour-casimir-scope}\begin{theorem}[{Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\dim_q(\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl quantum Plancherel sum $[3]_q^4 + 2$, and Caswell--Jones $\mathrm{SU}(3)_c$ beta ladders}]
   \label{thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge}
   \blockannot[compiled]{thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge}{QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.eightfold_way_tensor_cube_adjoint_square_and_coend_filtration}{quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.md}
   \uses{def:aether-parameter, prop:color-su3-from-g2, thm:garside-amphichirality-and-strong-cp-vanishing}
