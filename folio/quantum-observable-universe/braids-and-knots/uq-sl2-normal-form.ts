@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:uq-sl2-normal-form",
   title: "Normal form for $\\mathcal{U}_q(\\mathfrak{su}(2))$ over a commutative ring",
-  lean: { ref: "qou:QOU.UqSl2.normalForm",
+  lean: { ref: "qou:QOU.UqSl2.normalForm_unique",
     validation: "not_checked",
   },
   uses: ["prop:uq-sl2-bialgebra", "prop:q-casimir-centre"],
