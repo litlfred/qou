@@ -1348,6 +1348,7 @@ import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.ColourVacuumRingGrowth
+import QOU.BraidsAndKnots.ColourRingNoetherian
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
@@ -3130,6 +3131,7 @@ import QOU.EightfoldWay.ObstructionClassForcesComplexType
 import QOU.EightfoldWay.ObstructionH2
 import QOU.EightfoldWay.ObstructionH2Mathlib
 import QOU.EightfoldWay.ParabolicPairFamily
+import QOU.EightfoldWay.PeriodWeightGrading
 import QOU.EightfoldWay.PionOffsetFusionRules
 import QOU.EightfoldWay.PionKaonMassLaws
 import QOU.EightfoldWay.PionTypedCrossingReduction
