@@ -5467,7 +5467,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **`210Po` + 30-Subshell Spectrum BCS (retiring `1/20`, `N43` RMF & $C_K$)** | `(84, 126, 210)` | "
-            f"`{_fmt_fixed(_m(aspr_po210['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
+            f"`{_fmt_fixed(_m(aspr_po210.get('Q_alpha_exp_MeV', aspr_po210.get('Q_alpha_AME_MeV'))), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
             f"`{_fmt_sci(aspr_po210_t_rmf, 3)}` | **`{_fmt_fixed(aspr_po210_dex_rmf, 3, signed=True)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** abs(aspr_po210_dex_rmf), 2)}x`** | "
             f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"

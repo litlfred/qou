@@ -45,7 +45,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "105")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -78,6 +78,7 @@ from canted_isovector_rmf_2548_binding_collapse_probe import (  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from coulomb_energy import LAMBDA_BAR_PI_FM, alpha_em_hbar_c_mev_fm  # noqa: E402
 from q_parameter import q_at  # noqa: E402
+from qou_qhd1_rmf_alpha_masses import compute_qou_qhd1_alpha_masses  # noqa: E402
 from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
 from wave3_quadrupole_be2_rotational_probe import (  # noqa: E402
     _build_deformed_strutinsky_grid_arb,
@@ -85,9 +86,21 @@ from wave3_quadrupole_be2_rotational_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-FLINT_DPS = 105
-MP_DPS = 95
+FLINT_DPS = 110
+MP_DPS = 110
 OUT_DPS = 85
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives_and_branching": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All WKB reduced masses mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed "
+        "exclusively from QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and QOU QHD-I RMF "
+        "binding energies (zero CODATA AMU or AME2020 nuclear mass inputs). Pure-QOU end-to-end "
+        "derived-Q_alpha^QOU arm_E_pure_qou_derived_qalpha_bcs45_tfs is reported alongside the "
+        "WKB/BCS/TFS barrier-isolation arms evaluated at experimental Q_alpha_exp_MeV (F30 drained)."
+    ),
+}
 
 # 16 flagship even-even ground-state alpha emitters spanning 24.18 decades
 # (212Po [294.4 ns] -> 232Th [14.0 Gyr] -> 294Og [0.7 ms]), plus 17th ultra-long
@@ -118,9 +131,8 @@ ULTRA_LONG_DIAGNOSTIC: tuple[str, int, int, str, str] = (
 
 ALL_17: tuple[tuple[str, int, int, str, str], ...] = FLAGSHIP_16 + (ULTRA_LONG_DIAGNOSTIC,)
 
-# Exact SI/CODATA conversion constants (strings -> exact Arb / mpmath, zero float64)
+# Exact SI speed of light (exact definition -> exact Arb / mpmath, zero float64)
 C_FM_PER_S_STR = "299792458000000000000000"  # 2.99792458e23 fm/s (exact SI definition)
-AMU_MEV_STR = "931.49410242"  # CODATA 2018/2022 atomic mass unit [MeV/c^2]
 
 
 def _arb(x: Any) -> flint.arb:
@@ -607,13 +619,12 @@ def main() -> int:
     w_so_rmf_a = _arb(w_so_rmf_m)
     m_star_ratio_a = _arb(m_star_rmf_m / m_N_avg_m)
     c_fm_s_a = flint.arb(C_FM_PER_S_STR)
-    amu_mev_a = flint.arb(AMU_MEV_STR)
 
     # Exact closed-form Thomas-Fermi-Scott Coulomb-cusp atomic screening constant
     c_tf_cusp_a, c_tf_cusp_resid_a = _c_tf_cusp_arb()
     e_hartree_mev_a = (alpha_q_a * alpha_q_a) * m_e_a
 
-    # ── 2. Load AME2020 masses & build 45-subshell Nilsson spectra + Arm D Strutinsky grid ──
+    # ── 2. Load AME2020 masses (comparison boundary) & build QOU QHD-I RMF masses + 45-subshell spectra ──
     with open(COMP / "data" / "ame2020.json", "r", encoding="utf-8") as fh:
         ame_raw = json.load(fh)
     ame_entries = ame_raw["entries"]
@@ -667,17 +678,23 @@ def main() -> int:
         q_fac = (two_a / five_a) * (u_a * u_a - one_a / u_a)
         return ((five_a * pi_a).sqrt() / three_a) * q_fac
 
-    # Nuclear mass of 4He from AME2020 (exact string conversion)
+    # Pure-QOU QHD-I RMF nuclear masses, reduced masses mu_QOU, and derived Q_alpha^QOU (F30 drained)
+    qou_masses = compute_qou_qhd1_alpha_masses(
+        [(z_p, n_p) for _, z_p, n_p, _, _ in ALL_17],
+        work_dps=MP_DPS,
+        flint_dps=FLINT_DPS,
+    )
+    m_alpha_qou_a = _arb(qou_masses["m_alpha_qou"])
     he4_me_mev = flint.arb(str(ame_map[(2, 2)]["mass_excess_keV"])) / flint.arb(1000)
-    m_alpha_nuc = he4_me_mev + flint.arb(4) * amu_mev_a - two_a * m_e_a
 
-    # ── 3. Evaluate all 16 flagship emitters + 17th ultra-long diagnostic across 4 arms ──
+    # ── 3. Evaluate all 16 flagship emitters + 17th ultra-long diagnostic across arms ──
     emitter_rows: list[dict[str, Any]] = []
     abs_dex_A_16: list[flint.arb] = []
     abs_dex_B_16: list[flint.arb] = []
     abs_dex_C_16: list[flint.arb] = []
     abs_dex_D_ck_16: list[flint.arb] = []
     abs_dex_D_prol_16: list[flint.arb] = []
+    abs_dex_E_qou_16: list[flint.arb] = []
 
     gn_x_16: list[flint.arb] = []
     wkb_x_16: list[flint.arb] = []
@@ -711,7 +728,8 @@ def main() -> int:
 
         me_p_mev = flint.arb(str(ame_map[(z_p, n_p)]["mass_excess_keV"])) / flint.arb(1000)
         me_d_mev = flint.arb(str(ame_map[(z_d, n_d)]["mass_excess_keV"])) / flint.arb(1000)
-        q_ame_mev = me_p_mev - me_d_mev - he4_me_mev
+        q_exp_mev = me_p_mev - me_d_mev - he4_me_mev
+        q_qou_mev = _arb(qou_masses["q_alpha_qou"][(z_p, n_p)])
 
         # Exact nuclear-frame Q_alpha with closed-form Thomas-Fermi-Scott Coulomb-cusp screening
         dE_scr_mev = (
@@ -719,15 +737,16 @@ def main() -> int:
             - _b_elec_tfs_mev_arb(z_d, c_tf_cusp_a, e_hartree_mev_a)
             - _b_elec_tfs_mev_arb(2, c_tf_cusp_a, e_hartree_mev_a)
         )
-        q_nuc_mev = q_ame_mev + dE_scr_mev
+        q_nuc_mev = q_exp_mev + dE_scr_mev
+        q_nuc_qou_mev = q_qou_mev + dE_scr_mev
 
-        # Daughter nuclear mass & exact reduced mass
-        m_d_nuc = me_d_mev + flint.arb(a_d) * amu_mev_a - flint.arb(z_d) * m_e_a
-        mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+        # Pure-QOU daughter nuclear mass & exact reduced mass (zero CODATA AMU / AME2020 mass inputs)
+        m_d_qou_a = _arb(qou_masses["m_nuc_qou"][(z_d, n_d)])
+        mu_mev = (m_d_qou_a * m_alpha_qou_a) / (m_d_qou_a + m_alpha_qou_a)
         # Stage-T2 reduced-mass bounds check: 0 < mu < m_alpha and mu < m_d
-        if not (zero_a < mu_mev and mu_mev < m_alpha_nuc and mu_mev < m_d_nuc):
+        if not (zero_a < mu_mev and mu_mev < m_alpha_qou_a and mu_mev < m_d_qou_a):
             reduced_mass_bounds_ok = False
-        rm_resid = abs((m_d_nuc + m_alpha_nuc) * mu_mev - m_d_nuc * m_alpha_nuc)
+        rm_resid = abs((m_d_qou_a + m_alpha_qou_a) * mu_mev - m_d_qou_a * m_alpha_qou_a)
         if rm_resid > max_t2_resid:
             max_t2_resid = rm_resid
 
@@ -761,12 +780,15 @@ def main() -> int:
         # Daughter Wave-3 quadrupole deformation beta_2(Z_d, N_d)
         beta2_d = _daughter_beta2_arb(z_d, n_d)
 
-        # WKB evaluations: atomic Q (Arms A, B, D_prol) and TF-Scott screened nuclear Q (Arm C, D_ck)
+        # WKB evaluations: barrier-isolation Q_exp (Arms A-D) & pure-QOU derived Q_alpha^QOU (Arm E)
         wkb_atom = _wkb_gamow_arb(
-            z_d, a_d, q_ame_mev, mu_mev, beta2_d, r0_fcc_a, alpha_q_a, hbar_c_a, c_fm_s_a
+            z_d, a_d, q_exp_mev, mu_mev, beta2_d, r0_fcc_a, alpha_q_a, hbar_c_a, c_fm_s_a
         )
         wkb_scr = _wkb_gamow_arb(
             z_d, a_d, q_nuc_mev, mu_mev, zero_a, r0_fcc_a, alpha_q_a, hbar_c_a, c_fm_s_a
+        )
+        wkb_qou_scr = _wkb_gamow_arb(
+            z_d, a_d, q_nuc_qou_mev, mu_mev, zero_a, r0_fcc_a, alpha_q_a, hbar_c_a, c_fm_s_a
         )
 
         for rr in (
@@ -774,6 +796,8 @@ def main() -> int:
             wkb_atom["tp_cleared_resid"],
             wkb_scr["gamow_cleared_resid"],
             wkb_scr["tp_cleared_resid"],
+            wkb_qou_scr["gamow_cleared_resid"],
+            wkb_qou_scr["tp_cleared_resid"],
         ):
             if rr > max_t2_resid:
                 max_t2_resid = rr
@@ -786,6 +810,7 @@ def main() -> int:
         t_C = wkb_scr["T_sph_s"] / s_bcs_rmf
         t_D_ck = wkb_scr["T_sph_s"] / s_bcs_ck
         t_D_prol = wkb_atom["T_prol_s"] / s_bcs_rmf
+        t_E_qou = wkb_qou_scr["T_sph_s"] / s_bcs_rmf
 
         if s_bcs_rmf < one_a and not (t_A < t_B):
             bcs_increases_t_ok = False
@@ -797,18 +822,20 @@ def main() -> int:
         logT_C = _arb_log10(t_C)
         logT_D_ck = _arb_log10(t_D_ck)
         logT_D_prol = _arb_log10(t_D_prol)
+        logT_E_qou = _arb_log10(t_E_qou)
 
         dex_A = logT_A - log10_t_exp
         dex_B = logT_B - log10_t_exp
         dex_C = logT_C - log10_t_exp
         dex_D_ck = logT_D_ck - log10_t_exp
         dex_D_prol = logT_D_prol - log10_t_exp
+        dex_E_qou = logT_E_qou - log10_t_exp
 
-        # Independent 95-dps mpmath cross-check of spherical WKB (2 G_sph, log10 T_sph)
+        # Independent 110-dps mpmath cross-check of spherical WKB (2 G_sph, log10 T_sph)
         two_g_mp, logt_mp = _wkb_sphere_mpmath_95dps(
             z_d,
             a_d,
-            _fmt_arb(q_ame_mev, OUT_DPS + 12),
+            _fmt_arb(q_exp_mev, OUT_DPS + 12),
             _fmt_arb(mu_mev, OUT_DPS + 12),
             _fmt_arb(r0_fcc_a, OUT_DPS + 12),
             _fmt_arb(alpha_q_a, OUT_DPS + 12),
@@ -824,9 +851,11 @@ def main() -> int:
         for qty in (
             wkb_atom["two_G_sph"],
             wkb_scr["two_G_sph"],
+            wkb_qou_scr["two_G_sph"],
             logT_A,
             logT_B,
             logT_C,
+            logT_E_qou,
             s_bcs_rmf,
             dE_scr_mev,
         ):
@@ -834,7 +863,7 @@ def main() -> int:
             if rr > max_arb_rad:
                 max_arb_rad = rr
 
-        gn_x = flint.arb(z_d) / q_ame_mev.sqrt()
+        gn_x = flint.arb(z_d) / q_exp_mev.sqrt()
         wkb_x = wkb_scr["two_G_sph"] / flint.arb(10).log()
         gn_x_17.append(gn_x)
         wkb_x_17.append(wkb_x)
@@ -847,6 +876,7 @@ def main() -> int:
             abs_dex_C_16.append(abs(dex_C))
             abs_dex_D_ck_16.append(abs(dex_D_ck))
             abs_dex_D_prol_16.append(abs(dex_D_prol))
+            abs_dex_E_qou_16.append(abs(dex_E_qou))
             gn_x_16.append(gn_x)
             wkb_x_16.append(wkb_x)
             gn_y_exp_16.append(log10_t_exp)
@@ -863,15 +893,17 @@ def main() -> int:
             "N_daughter": n_d,
             "regime": regime,
             "is_flagship_16": idx_em < 16,
-            "Q_alpha_AME_MeV": _fmt_arb(q_ame_mev, 14),
+            "Q_alpha_exp_MeV": _fmt_arb(q_exp_mev, 14),
+            "Q_alpha_QOU_RMF_MeV": _fmt_arb(q_qou_mev, 14),
             "Delta_E_scr_TFS_keV": _fmt_arb(dE_scr_mev * flint.arb(1000), 12),
             "Q_alpha_nuclear_MeV": _fmt_arb(q_nuc_mev, 14),
-            "mu_reduced_MeV": _fmt_arb(mu_mev, 14),
+            "mu_reduced_QOU_MeV": _fmt_arb(mu_mev, 14),
             "R_c_touching_fm": _fmt_arb(wkb_atom["R_c_fm"], 14),
             "R_tp_outer_fm": _fmt_arb(wkb_atom["R_tp_fm"], 14),
             "x_contact_ratio": _fmt_arb(wkb_atom["x_contact"], 14),
             "two_G_WKB_atomic": _fmt_arb(wkb_atom["two_G_sph"], OUT_DPS),
             "two_G_WKB_screened": _fmt_arb(wkb_scr["two_G_sph"], OUT_DPS),
+            "two_G_WKB_pure_QOU": _fmt_arb(wkb_qou_scr["two_G_sph"], OUT_DPS),
             "S_alpha_BCS45_RMF": _fmt_arb(s_bcs_rmf, 14),
             "S_alpha_BCS45_KenyonReeb": _fmt_arb(s_bcs_ck, 14),
             "beta2_daughter_Wave3": _fmt_arb(beta2_d, 10),
@@ -884,17 +916,20 @@ def main() -> int:
             "log10_T_arm_C_bcs45_tfs": _fmt_arb(logT_C, OUT_DPS),
             "log10_T_arm_D_ck_tfs": _fmt_arb(logT_D_ck, 14),
             "log10_T_arm_D_prolate_bcs45": _fmt_arb(logT_D_prol, 14),
+            "log10_T_arm_E_pure_qou_derived_qalpha": _fmt_arb(logT_E_qou, OUT_DPS),
             "dex_err_arm_A": _fmt_arb(dex_A, 12),
             "dex_err_arm_B": _fmt_arb(dex_B, 12),
             "dex_err_arm_C": _fmt_arb(dex_C, 12),
             "dex_err_arm_D_ck": _fmt_arb(dex_D_ck, 12),
             "dex_err_arm_D_prolate": _fmt_arb(dex_D_prol, 12),
+            "dex_err_arm_E_pure_qou": _fmt_arb(dex_E_qou, 12),
             "geiger_nuttall_X_Zd_inv_sqrtQ": _fmt_arb(gn_x, 14),
         }
         emitter_rows.append(row_dict)
         row_by_name[label] = row_dict
         val_by_name[label] = {
-            "Q_ame": q_ame_mev,
+            "Q_ame": q_exp_mev,
+            "Q_qou": q_qou_mev,
             "R_tp": wkb_atom["R_tp_fm"],
             "x_c": wkb_atom["x_contact"],
             "two_G": wkb_atom["two_G_sph"],
@@ -903,13 +938,16 @@ def main() -> int:
             "T_A": t_A,
             "T_B": t_B,
             "T_C": t_C,
+            "T_E_qou": t_E_qou,
             "logT_exp": log10_t_exp,
             "logT_A": logT_A,
             "logT_B": logT_B,
             "logT_C": logT_C,
+            "logT_E_qou": logT_E_qou,
             "dex_A": dex_A,
             "dex_B": dex_B,
             "dex_C": dex_C,
+            "dex_E_qou": dex_E_qou,
         }
 
     # ── 4. Pillar 2: Exact Universal WKB & Raw Geiger-Nuttall Linear Law ──
@@ -1009,6 +1047,11 @@ def main() -> int:
         "arm_D2_froman_prolate_wkb_bcs45",
         "Diagnostic arm adding sharp-surface Froman (1957) prolate WKB from Wave-3 macro-micro beta_2(Z_d, N_d): improves 232Th/238U actinides (+0.136 dex on 238U) while over-enhancing high-beta_2 superheavy 288Fl.",
     )
+    arm_E_qou_sum = _arm_summary(
+        abs_dex_E_qou_16,
+        "arm_E_pure_qou_derived_qalpha_bcs45_tfs",
+        "End-to-end zero-external-mass QOU arm replacing AME2020 Q_alpha with QOU QHD-I RMF + deformed PN3 Strutinsky Q_alpha^QOU alongside pure-QOU reduced mass mu_QOU, 45-subshell BCS preformation, and TFS screening.",
+    )
 
     rms_A = _arb_rms(abs_dex_A_16)
     rms_B = _arb_rms(abs_dex_B_16)
@@ -1022,16 +1065,15 @@ def main() -> int:
         output_dir=HERE,
     )
     wb.set_description(
-        "105-dps working / 85-dps output python-flint Arb + 95-dps mpmath cross-checked "
+        "110-dps working / 85-dps output python-flint Arb + 110-dps mpmath cross-checked "
         "zero-fit verification for QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge "
-        "(Nuclear Wave-12): full-chart closed-form WKB Gamow tunneling across 16 flagship "
-        "even-even alpha emitters spanning 24.18 decades (212Po [294.4 ns] -> 232Th [14.0 Gyr] "
-        "-> 294Og [0.7 ms]) plus ultra-long 148Sm [6.3e15 yr] (29.83 decades), 45-subshell "
-        "RMF BCS preformation S_alpha^{BCS} collapsing N = 126 magic 210Po error by 4.30x "
-        "in dex (9.23x in half-life), exact closed-form Coulomb-cusp Thomas-Fermi-Scott "
-        "atomic screening collapsing 16-emitter RMS 0.499 -> 0.458 -> 0.415 dex (hitting "
-        "212Po to -0.007 dex [1.6%] and 148Sm to +0.214 dex), and exact universal WKB "
-        "Geiger-Nuttall linearity (R^2 = 0.9977 [16] / 0.9983 [17]). Zero fitted parameters, selected = 'none'."
+        "(Nuclear Wave-12): full-chart closed-form WKB Gamow tunneling using pure-QOU "
+        "QHD-I RMF reduced masses mu_QOU across 16 flagship even-even alpha emitters "
+        "spanning 24.18 decades (212Po [294.4 ns] -> 232Th [14.0 Gyr] -> 294Og [0.7 ms]) "
+        "plus ultra-long 148Sm [6.3e15 yr] (29.83 decades), 45-subshell RMF BCS preformation "
+        "S_alpha^{BCS}, exact closed-form Coulomb-cusp Thomas-Fermi-Scott atomic screening, "
+        "end-to-end pure-QOU derived Q_alpha^QOU Arm E, and exact universal WKB "
+        "Geiger-Nuttall linearity. Zero fitted parameters, selected = 'none'."
     )
 
     wb.add_data("protocol", {
@@ -1070,6 +1112,7 @@ def main() -> int:
         "arm_C_spherical_wkb_bcs45_tfs_screening": arm_C_sum,
         "arm_D1_kenyon_reeb_ck_bcs45_tfs": arm_D_ck_sum,
         "arm_D2_froman_prolate_wkb_bcs45": arm_D_prol_sum,
+        "arm_E_pure_qou_derived_qalpha_bcs45_tfs": arm_E_qou_sum,
     })
 
     wb.add_data("geiger_nuttall_analysis", {
@@ -1092,8 +1135,8 @@ def main() -> int:
 
     wb.add_data("n126_magic_shell_closure_jump", {
         "pair": "210Po (Z=84, N=126) -> 212Po (Z=84, N=128)",
-        "Q_alpha_210Po_MeV": row_by_name["210Po"]["Q_alpha_AME_MeV"],
-        "Q_alpha_212Po_MeV": row_by_name["212Po"]["Q_alpha_AME_MeV"],
+        "Q_alpha_210Po_MeV": row_by_name["210Po"]["Q_alpha_exp_MeV"],
+        "Q_alpha_212Po_MeV": row_by_name["212Po"]["Q_alpha_exp_MeV"],
         "Delta_Q_alpha_N126_MeV": _fmt_arb(n126_q_jump_mev, 14),
         "T_half_210Po_exp_s": row_by_name["210Po"]["T_half_alpha_exp_s"],
         "T_half_212Po_exp_s": row_by_name["212Po"]["T_half_alpha_exp_s"],
@@ -1127,6 +1170,7 @@ def main() -> int:
         "all_17_prolate_shortens_T_ok": prolate_shortens_t_ok,
     })
 
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     wb.add_data("emitters_17", emitter_rows)
 
     # ── 8. Certified Assertions ──
