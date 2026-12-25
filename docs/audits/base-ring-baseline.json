@@ -907,8 +907,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetry.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean": {
    "field-class": 3
@@ -990,9 +989,6 @@
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "field-tactic": 5
-  },
-  "QOU/BraidsAndKnots/MmuR9V9Closure.lean": {
-   "field-tactic": 1
   },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
    "field-tactic": 2
