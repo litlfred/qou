@@ -69,6 +69,7 @@ import BraidKnotOctonion.MarkovTraceGramDeterminant
 import BraidKnotOctonion.HeckeIntertwiner
 import BraidKnotOctonion.SiteReversal
 import MathlibExt.Polylog.DepthTwo
+import MathlibExt.SelbergRuelle.EulerFactors
 import MathlibExt.SymmetricCasimir
 import MathlibExt.BringHodgeSplitting
 import MathlibExt.ThreeSymmetric
@@ -2843,6 +2844,8 @@ import QOU.Core.FlipDrawing
 import QOU.Core.Pillowcase
 import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
+import QOU.Transcendental.SelbergRuelle.ZografTail
+import QOU.Transcendental.SelbergRuelle.FriedTorsion
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering
