@@ -217,10 +217,11 @@ def eval_patch(label: str, q: arb) -> dict[str, Any]:
     s5 = (arb(1) - c5 * c5).sqrt()
     res_c5 = abs(arb(4) * c5 * c5 + arb(2) * c5 - arb(1))
 
-    # Full 3x3 PMNS with z_12 = a_e * exp(-2 pi i / 5) = a_e * (c5 - i s5), z_23 = +- c_e
+    # Full 3x3 PMNS with z_12 = -a_e * exp(2 pi i / 5) = a_e * (-c5 - i s5), z_23 = +- c_e
+    # so (U_e^dag)[0,1] = 2 z_12 / D has negative Re part (-c5), yielding U_e2 = (c_e - s_e e^{i phi})/sqrt(3)
     a_e = h / q2
     c_e = h / (arb(2) * q2 * q3)
-    z12_e = acb(a_e * c5, -a_e * s5)
+    z12_e = acb(-a_e * c5, -a_e * s5)
 
     # Single-step z23 = 0 arm (tests exact King / Albright-Rodejohann sum rules!)
     Ue_z0 = cayley_tridiag_acb(z12_e, acb(0))
