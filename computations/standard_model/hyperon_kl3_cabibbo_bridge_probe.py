@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 110-dps flint.arb ball-arithmetic / 85-dps output proton-pinned zero-fit evaluation of Cabibbo semileptonic hyperon decays (Lambda -> p e nu, Sigma- -> n e nu, Xi- -> Lambda e nu), exact cleared Cabibbo sum rules, relativistic exact closed-form hyperon phase space J_V(y) and J_A(y), Ademollo-Gatto second-order SU(3)-breaking protection via Leutwyler-Roos 1-loop ChPT f_+(0), |V_{us}| f_+(0), and exact closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with KSRF+GMO VMD K* slope.
+# polynomial_q_not_applicable: 110-dps flint.arb ball-arithmetic / 85-dps output proton-pinned zero-fit evaluation of Cabibbo semileptonic hyperon decays (Lambda -> p e nu, Sigma- -> n e nu, Xi- -> Lambda e nu), exact cleared Cabibbo sum rules, relativistic exact closed-form hyperon phase space J_V(y) and J_A(y), Ademollo-Gatto second-order SU(3)-breaking protection via Leutwyler-Roos 1-loop ChPT f_+(0), |V_{us}| f_+(0), and exact closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with QOU chiral-VMD+GMO K* slope.
 """85-dps certified flint.arb proton-pinned zero-fit probe: Cabibbo Semileptonic Hyperon
-Decays & K_{l3} Ademollo-Gatto Bridge (Gap #8 — Wave 7).
+Decays & K_{l3} Ademollo-Gatto Bridge (Gap #8 — Wave 7; F29 Wave 13 Substrate Provenance).
 
-Companion Stage-T2 Lean 4 module (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
+Companion Stage-T2 Lean 4 modules (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
 0 custom axioms, 0 Matrix, 0 [Field], 0 Classical, 0 R/C/Q, 0 transcendental-boundary hits):
   - folio/quantum-observable-universe/lean/QOU/StandardModel/HyperonAndKl3CabibboBridge.lean
+  - folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateFlavorChiralContinuumBridge.lean
 
 Upstream QOU zero-fit witnesses consumed directly (zero external fits):
   - Promoted custodial sigma = -1 G_F (`electroweak-vev-custodial-closure.witness.json`, #18946)
@@ -381,7 +382,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         g_A_bor = track(G_cov * qa_u)
 
-        # Two preregistered zero-fit f_pi scales + KSRF m_rho + Sirlin S_EW
+        # Two preregistered zero-fit f_pi scales + QOU chiral-VMD m_rho = 2 sqrt(2) pi f_pi + Sirlin S_EW
         fpi_hq = track(hbar_q * mp_mev)
         fpi_GT = track(g_A_bor * mp_mev / (four * pi))
         m_rho_hq = track(two * arb(2).sqrt() * pi * fpi_hq)
@@ -562,7 +563,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             fplus_0 = track(one + f2_lr)
             Vus_fplus = track(V_us * fplus_0)
 
-            # KSRF + GMO zero-fit vector mass m_{K*} = sqrt(m_rho^2 + m_K^2 - m_pi^2)
+            # QOU chiral-VMD + GMO zero-fit vector mass m_{K*} = sqrt(m_rho^2 + m_K^2 - m_pi^2) (PRL 16, 255 (1966))
             m_rho_s = track(two * arb(2).sqrt() * pi * fpi_val)
             m_Kstar_gmo = track((m_rho_s**2 + mK_qou**2 - mpi_qou**2).sqrt())
             lam_prime_vmd = track((mpi_qou / m_Kstar_gmo) ** 2)
@@ -590,8 +591,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             kl3_scale_reports[sid] = {
                 "label": slabel,
                 "f_pi_MeV_85dps": arb_fmt(fpi_val),
-                "m_rho_KSRF_MeV_85dps": arb_fmt(m_rho_s),
-                "m_Kstar_KSRF_GMO_MeV_85dps": arb_fmt(m_Kstar_gmo),
+                "m_rho_chiral_VMD_MeV_85dps": arb_fmt(m_rho_s),
+                "m_Kstar_chiral_VMD_GMO_MeV_85dps": arb_fmt(m_Kstar_gmo),
                 "S_EW_short_distance_85dps": arb_fmt(S_EW_s),
                 "ademollo_gatto_leutwyler_roos": {
                     "H_Kpi_85dps": arb_fmt(H_Kpi),
@@ -718,7 +719,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "computed": arb_fmt(hq_GKL_ph, 15),
                 "expected": COMPARISON_BOUNDARY["pdg2024_Gamma_KL_e3_1e6s"],
                 "tolerance": "0.20",
-                "source": "Zero-fit exact closed-form Gamma(K_L^0 -> pi+- e-+ nu) [10^6 s^-1] with KSRF+GMO VMD + S_EW vs PDG 2024 7.926(39)",
+                "source": "Zero-fit exact closed-form Gamma(K_L^0 -> pi+- e-+ nu) [10^6 s^-1] with QOU chiral-VMD+GMO + S_EW vs PDG 2024 7.926(39)",
             },
         ]
 
@@ -730,6 +731,16 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "flint_dps": FLINT_DPS,
                 "output_dps": OUT_DPS,
                 "lean_module": "QOU.StandardModel.HyperonAndKl3CabibboBridge",
+                "substrate_continuum_provenance": {
+                    "wave": "Strangler F29 Wave 13",
+                    "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+                    "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+                    "laws_certified": [
+                        "cabibbo_axial_sum_rules",
+                        "cabibbo_vector_clebsch_gordan_sum_rule",
+                        "ademollo_gatto_second_order_cancellation",
+                    ],
+                },
                 "numeric_quadrature_calls": 0,
                 "max_flint_arb_radius": max_rad.str(10, radius=False),
             },
@@ -876,7 +887,7 @@ def main() -> int:
             "delivering Gamma(Lambda -> p e nu) = 3.149e6 s^-1 (-0.37%, -0.20 sigma) and Gamma(Xi- -> Lambda e nu) = "
             "3.425e6 s^-1 (-0.30%, -0.05 sigma) on Wave-19 zero-fit baryon masses; Leutwyler-Roos 1-loop ChPT "
             "f_+(0) = 0.9776 (+0.81% vs FLAG 2024) and |V_{us}| f_+(0) = 0.2209 (+2.01% vs PDG 2024); and exact "
-            "closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with KSRF+GMO VMD K* slope and Sirlin S_EW "
+            "closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with QOU chiral-VMD+GMO K* slope and Sirlin S_EW "
             "giving Gamma(K_L^0 -> pi e nu) = 8.006e6 s^-1 (+1.01% vs PDG 7.926e6)."
         )
         wb.add_parameter("flint_dps", FLINT_DPS)
