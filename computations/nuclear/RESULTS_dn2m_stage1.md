@@ -651,3 +651,45 @@ Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. *
 
    Script and per-transition dumps: `/mnt/project-files/dn2m-stage19-2026-12-25/` (the bootstrap is random, so it is kept out of compute).
 3. **Physical faithfulness.** arm_4's shell term is an interpolated table between magic-number amplitudes, with a selected skew k = 4 and a separate exp(−θ²) deformation damping. c1bP computes the shell and pairing energies from the single-particle levels of the model's own deformed Hamiltonian (C_K, D_Thomas, ΔN ≤ 2), minimised over shape. That removes the selected skew and table. It still inherits production's pairing gap 3w_tet/√A and the LN window, which is why its rows are labelled Selected, not Conditional.
+
+## Stage 20: the LN pairing tables at their fixed point (qou-11j1)
+
+Preregistered in `PREREGISTRATION_dn2m_stage20_ln_fixed_point.md` (commit 001907c2a7, before any stage-20 number).
+Probe `dn2m_stage20_ln_fixed_point_probe.py` (the stage-19 scorer with `DN2M_LN_FP`, `DN2M_LN_MW`), c1bP tables
+from `dn2m_stage20_ln_tables.py` (pairing only, shell corrections kept from stage 19). Witnesses
+`dn2m-stage20-ln-{p10,fp,fp-mw8,fp-mw12,fp-mw14,fp-mw16}.witness.json`. Scored on the stage-19 A1 sets.
+
+**Neither arm's LN table is at its fixed point on main.** After the fixed 10 damped outer steps, the last step still
+moves Δ or λ₂ by up to 0.071 Δ̄ in production arm_4 and 0.068 Δ̄ in c1bP. P10 (the code on main) reproduces the
+stage-19 witness to 5e-84. Iterated to a change below 1e-40 Δ̄, every arm_4 entry converges (at most 1710 steps at
+mw = 10; 5993 at mw = 16).
+
+c1bP: 48 entries in the scored domain (40 to 72 across windows) stop at the 20 000-step cap with a change of at
+most 1e-6 Δ̄. They sit at the N = 82 closure, with Δ/Δ̄ between 0.016 and 2e-5. There the gap equation has only the
+collapsed solution, and the damped map creeps towards it. This is the slow approach to a zero gap, not a cycle.
+Outcome (c) applies to these entries.
+
+Medians (%), fixed point at windows ±8 to ±16 (mw = 10 is main's window):
+
+| arm | observable | P10 (main) | FP mw 10 | FP 8 | FP 12 | FP 14 | FP 16 | FP spread 8–16 |
+|---|---|---|---|---|---|---|---|---|
+| arm_4 | B 2548 | 0.557 | 0.557 | 0.557 | 0.557 | 0.557 | 0.558 | 0.001 |
+| arm_4 | Q_α 1051 | 17.931 | 17.934 | 17.837 | 18.005 | 18.051 | 18.072 | 0.235 |
+| arm_4 | Q_α A < 150 | 31.584 | 31.611 | 31.684 | 31.265 | 30.983 | 30.855 | 0.829 |
+| arm_4 | Q_β 1009 two-mass | 11.983 | 11.966 | 11.895 | 11.979 | 11.972 | 12.005 | 0.110 |
+| arm_4 | Q_β, 452 domain | 13.927 | 13.927 | 13.771 | 14.099 | 14.222 | 14.263 | 0.493 |
+| c1bP | B 2548 | 0.564 | 0.559 | 0.559 | 0.560 | 0.561 | 0.561 | 0.002 |
+| c1bP | Q_α 1051 | 20.102 | 20.068 | 19.959 | 19.763 | 19.751 | 19.904 | 0.317 |
+| c1bP | Q_α A < 150 | 29.303 | 29.084 | 28.376 | 30.683 | 29.842 | 29.829 | 2.307 |
+| c1bP | Q_β 1009 two-mass | 11.748 | 11.746 | 11.736 | 11.937 | 11.830 | 11.758 | 0.202 |
+| c1bP | Q_β, 452 domain | 13.497 | 13.475 | 13.534 | 13.396 | 13.475 | 13.419 | 0.138 |
+
+**Reading.** This is outcome (b): production's Q_β 1009 moves by −0.016 points and its Q_α for A < 150 by +0.027;
+c1bP's Q_α for A < 150 moves by −0.22. Moving production to the fixed point changes numbers of record, so it goes to
+Carl on a card. The FP numbers solve the stated LN equations; P10 does not.
+
+The window is the larger systematic. Across ±8 to ±16, production's Q_α median spans 0.24 points and its Q_β domain
+median 0.49; c1bP's Q_α for A < 150 spans 2.3. G is renormalised in the same window, but that does not make the
+results window-independent. The window stays at ±10 here, and none was chosen by its score. Deriving the window, or
+removing it, is the next premise on this line. It sits next to the pairing strength 3w_tet/√A (qou-r6r0) and to the
+⁴He double-count question (issue #18788).

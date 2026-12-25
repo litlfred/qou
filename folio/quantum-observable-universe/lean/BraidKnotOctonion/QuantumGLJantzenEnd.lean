@@ -1,11 +1,11 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import BraidKnotOctonion.QuantumGLActionEnd
-import BraidKnotOctonion.QuantumGLJantzen
 
 /-!
 # `raiseE` and `lowerE` are Jantzen-coproduct images, on operators
 
-The operator form of `QuantumGLJantzen`, over a commutative ring with `q · qi = 1`, with no
+The operator form of Jantzen's coproduct on `V^{⊗n}` (formerly the coordinate file
+`QuantumGLJantzen`, now in the Recycle Bin), over a commutative ring with `q · qi = 1`, with no
 coordinate matrices. Jantzen's coproduct (Lectures on Quantum Groups, §3.1) is
 `Δ(E) = E ⊗ 1 + K ⊗ E`, `Δ(F) = F ⊗ K⁻¹ + 1 ⊗ F`, `Δ(K) = K ⊗ K`; its iteration on a letter
 move `X : e_u ↦ e_v` is `jDeltaE u v B K = Σ_s K^{⊗s} ⊗ X ⊗ B^{⊗(n−s−1)}`.
@@ -23,6 +23,33 @@ namespace QOU.SchurWeyl.QuantumGLEnd
 open QOU.IwahoriHecke.TensorEmbedGLEnd
 
 variable {R : Type*} [CommRing R] {d n : ℕ}
+
+/-- The Cartan weight of `K_i = q^{ε_i − ε_{i+1}}`: `q` on `e_i`, `qi` on `e_j`, `1` elsewhere.
+Its pointwise inverse is the tail weight `kap q qi i j`. -/
+def kK (q qi : R) (i j : Fin d) (x : Fin d) : R := if x = i then q else if x = j then qi else 1
+
+theorem kK_mul_kap {q qi : R} (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) (x : Fin d) :
+    kK q qi i j x * kap q qi i j x = 1 := by
+  unfold kK kap
+  by_cases hi : x = i
+  · subst hi; simp [hij, hqi]
+  · by_cases hj : x = j
+    · subst hj; simp [hi, mul_comm, hqi]
+    · simp [hi, hj]
+
+theorem prod_Iio_eq (s : Fin n) (f : Fin n → R) :
+    ∏ k ∈ Finset.Iio s, f k = ∏ k, if k < s then f k else 1 := by
+  rw [← Finset.prod_filter]
+  congr 1
+  ext k
+  simp
+
+theorem prod_Ioi_eq (s : Fin n) (f : Fin n → R) :
+    ∏ k ∈ Finset.Ioi s, f k = ∏ k, if s < k then f k else 1 := by
+  rw [← Finset.prod_filter]
+  congr 1
+  ext k
+  simp
 
 /-- `K` on every site before `s`, the move `e_u ↦ e_v` at `s`, `B` on every later site. -/
 noncomputable def jTermE (u v : Fin d) (B K : Fin d → R) (s : Fin n) :
@@ -56,14 +83,12 @@ theorem cartanE_mul_cartanE (c c' : Fin d → R) :
 
 /-- `Δ⁽ⁿ⁾(K_i) · Δ⁽ⁿ⁾(K_i)⁻¹ = 1`. -/
 theorem cartanE_kK_mul_cartanE_kap {q qi : R} (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) :
-    (cartanE (QuantumGL.kK q qi i j) : Module.End R ((Fin n → Fin d) → R))
+    (cartanE (kK q qi i j) : Module.End R ((Fin n → Fin d) → R))
       * cartanE (kap q qi i j) = 1 := by
   rw [cartanE_mul_cartanE]
   apply ext_δ
   intro a
-  have h : ∀ x, QuantumGL.kK q qi i j x * kap q qi i j x = 1 := fun x => by
-    have := QuantumGL.kK_mul_kap hqi hij x
-    simpa [QuantumGL.kap, kap] using this
+  have h : ∀ x, kK q qi i j x * kap q qi i j x = 1 := kK_mul_kap hqi hij
   simp only [cartanE_δ, h, Finset.prod_const_one, one_smul, Module.End.one_apply]
 
 /-- **`E_i`-raising as Jantzen's `Δ⁽ⁿ⁾(F_i)`**, `Δ(F) = F ⊗ K⁻¹ + 1 ⊗ F`. -/
@@ -78,7 +103,7 @@ theorem raiseE_eq_jDeltaE (q qi : R) (i j : Fin d) :
 theorem lowerE_eq_smul_cartanE_mul_jDeltaE {q qi : R} (hqi : q * qi = 1) {i j : Fin d}
     (hij : i ≠ j) :
     (lowerE q qi i j : Module.End R ((Fin n → Fin d) → R))
-      = q • (cartanE (kap q qi i j) * jDeltaE j i (fun _ => 1) (QuantumGL.kK q qi i j)) := by
+      = q • (cartanE (kap q qi i j) * jDeltaE j i (fun _ => 1) (kK q qi i j)) := by
   unfold lowerE siteOpE jDeltaE
   rw [Finset.mul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun s _ => ext_δ fun b => ?_
@@ -87,15 +112,15 @@ theorem lowerE_eq_smul_cartanE_mul_jDeltaE {q qi : R} (hqi : q * qi = 1) {i j : 
   · rw [if_pos hb, if_pos hb, map_smul, cartanE_δ, smul_smul, smul_smul, Finset.prod_const_one,
       mul_one]
     congr 1
-    rw [QuantumGL.prod_Iio_eq, QuantumGL.prod_Ioi_eq]
+    rw [prod_Iio_eq, prod_Ioi_eq]
     have key : ∀ k, kap q qi i j (Function.update b s i k) *
-        (if k < s then QuantumGL.kK q qi i j (b k) else 1)
+        (if k < s then kK q qi i j (b k) else 1)
         = (if k = s then qi else 1) * (if s < k then kap q qi i j (b k) else 1) := by
       intro k
       rcases lt_trichotomy k s with h | rfl | h
       · rw [Function.update_of_ne h.ne, if_pos h, if_neg h.ne, if_neg (not_lt.mpr h.le), mul_comm]
-        have := QuantumGL.kK_mul_kap hqi hij (b k)
-        simp only [QuantumGL.kap, kap] at this ⊢
+        have := kK_mul_kap hqi hij (b k)
+        simp only [kap] at this ⊢
         rw [this, one_mul]
       · rw [Function.update_self, if_neg (lt_irrefl _), if_pos rfl, if_neg (lt_irrefl _)]
         unfold kap; simp [hij]
@@ -110,8 +135,8 @@ theorem lowerE_eq_smul_cartanE_mul_jDeltaE {q qi : R} (hqi : q * qi = 1) {i j : 
 
 /-- **`Δ⁽ⁿ⁾(E_i) = qi · Δ⁽ⁿ⁾(K_i) · lowerE i`.** -/
 theorem jDeltaE_E_eq {q qi : R} (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) :
-    (jDeltaE j i (fun _ => 1) (QuantumGL.kK q qi i j) : Module.End R ((Fin n → Fin d) → R))
-      = qi • (cartanE (QuantumGL.kK q qi i j) * lowerE q qi i j) := by
+    (jDeltaE j i (fun _ => 1) (kK q qi i j) : Module.End R ((Fin n → Fin d) → R))
+      = qi • (cartanE (kK q qi i j) * lowerE q qi i j) := by
   rw [lowerE_eq_smul_cartanE_mul_jDeltaE hqi hij, mul_smul_comm, ← mul_assoc,
     cartanE_kK_mul_cartanE_kap hqi hij, one_mul, smul_smul, mul_comm qi q, hqi, one_smul]
 

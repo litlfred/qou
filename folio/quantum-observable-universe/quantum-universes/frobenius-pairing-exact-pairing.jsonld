@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frobenius-pairing-exact-pairing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-pairing-exact-pairing",
+  "kind": "remark",
+  "title": "A pairing with a coevaluation satisfying the snake identities is an exact pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
+  ],
+  "tags": [
+    "frobenius-pairing",
+    "rigid-monoidal",
+    "duality"
+  ],
+  "leanRef": "qou:QOU.FrobeniusHopfData.exactPairing_of_nondegenerate",
+  "text": "frobenius-pairing-exact-pairing.md",
+  "provenance": "authored"
+}

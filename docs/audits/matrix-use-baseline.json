@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 25552,
-  "literal": 1867
+  "type": 25303,
+  "literal": 1863
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -373,9 +373,6 @@
   "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
    "type": 3
   },
-  "lean/BraidKnotOctonion/QuantumGLJantzen.lean": {
-   "type": 26
-  },
   "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
    "type": 20
   },
@@ -400,9 +397,6 @@
   },
   "lean/BraidKnotOctonion/RossoJonesTorusLink.lean": {
    "type": 2
-  },
-  "lean/BraidKnotOctonion/SchurWeylTrace.lean": {
-   "type": 122
   },
   "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
    "type": 8
@@ -458,10 +452,6 @@
   },
   "lean/BraidKnotOctonion/TensorMarkovModel.lean": {
    "type": 32
-  },
-  "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
-   "type": 94,
-   "literal": 4
   },
   "lean/BraidKnotOctonion/TensorTemperleyLieb.lean": {
    "type": 13
@@ -3703,9 +3693,6 @@
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadHolds.lean": {
    "type": 3
-  },
-  "lean/BraidKnotOctonion/RossoJonesTwoRow.lean": {
-   "type": 7
   },
   "lean/QOU/Core/KohnoThm128Tq.lean": {
    "type": 10
