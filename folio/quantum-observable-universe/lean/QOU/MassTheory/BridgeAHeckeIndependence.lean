@@ -28,12 +28,15 @@ Locality of the `n`-body sector holds in every braided category (`BridgeAHeckeNS
 The premise that is missing is in `BridgeAHeckePremise`. `BridgeALoopValue` derives it when the loop
 value `δ` of the fundamental object is not `±2`; this model has `δ² = 4`.
 
+The fibre computations (`braiding_objVf_sq_ne`, `braiding_objA_involutive`) sit with the model
+in `QFaithfulObservableUniverseWitness`; this file states the consequences in the category.
+
 Ring-first; no measured value.
 -/
 
 set_option autoImplicit false
 
-open CategoryTheory MonoidalCategory TensorProduct Module
+open CategoryTheory MonoidalCategory
 
 universe w
 
@@ -45,48 +48,12 @@ open QOU.QFaithfulWitness QOU.QFaithfulWitness.CartanCat QOU.FreeFin
 
 variable {R : Type w} [CommRing R] (u : Rˣ)
 
-/-- The crossing of the fundamental object, as a linear map on `R² ⊗ R²`. -/
-noncomputable def crossL : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
-  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom
-
-theorem crossL_eb (i j : Fin 2) :
-    crossL u (eb i ⊗ₜ[R] eb j) =
-      ((u ^ lorentzForm (wtV i) (wtV j) : Rˣ) : R) • (eb j ⊗ₜ[R] eb i) :=
-  braidRaw_eb_tmul u wtV wtV i j
-
-/-- The coordinate `x_i y_j` of `x ⊗ y`. -/
-noncomputable def coord (i j : Fin 2) : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] R :=
-  LinearMap.mul' R R ∘ₗ TensorProduct.map (LinearMap.proj i) (LinearMap.proj j)
-
-@[simp] theorem coord_tmul (i j : Fin 2) (x y : Fin 2 → R) :
-    coord i j (x ⊗ₜ[R] y) = x i * y j := rfl
-
-/-- **The crossing of the `q`-faithful model satisfies no quadratic relation** when `q⁴ ≠ 1`. -/
+/-- **The crossing of the `q`-faithful model satisfies no quadratic relation** when `q⁴ ≠ 1`.
+The computation on the fibre is `braiding_objVf_sq_ne`. -/
 theorem braiding_sq_ne (h4 : (u : R) ^ 4 ≠ 1) (a b : R) :
     (β_ (objVf (R := R) u) (objVf u)).hom ≫ (β_ (objVf u) (objVf u)).hom ≠
-      a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) := by
-  intro h
-  have hL : ∀ t, crossL u (crossL u t) = a • crossL u t + b • t := fun t =>
-    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom t) h
-  have w00 : lorentzForm (wtV 0) (wtV 0) = 1 := rfl
-  have w01 : lorentzForm (wtV 0) (wtV 1) = -1 := rfl
-  have w10 : lorentzForm (wtV 1) (wtV 0) = -1 := rfl
-  have e00 := congrArg (coord 0 0) (hL (eb 0 ⊗ₜ[R] eb 0))
-  have e01 := congrArg (coord 0 1) (hL (eb 0 ⊗ₜ[R] eb 1))
-  have e10 := congrArg (coord 1 0) (hL (eb 0 ⊗ₜ[R] eb 1))
-  simp only [crossL_eb, map_smul, map_add, w00, w01, w10, zpow_one, zpow_neg, coord_tmul,
-    smul_eq_mul] at e00 e01 e10
-  simp [eb] at e00 e01 e10
-  -- `e10 : a = 0`, `e01 : q⁻¹ q⁻¹ = b`, `e00 : q q = a q + b`
-  have hu : (u : R) * ↑u⁻¹ = 1 := u.mul_inv
-  apply h4
-  have ha : a = 0 := by linear_combination -(u : R) * e10 - a * hu
-  have hb : (u : R) * u = ↑u⁻¹ * ↑u⁻¹ := by
-    rw [e00, ha, e01]; ring
-  calc (u : R) ^ 4 = (u * u) * (u * u) := by ring
-    _ = (↑u⁻¹ * ↑u⁻¹) * (u * u) := by rw [← hb]
-    _ = (u * ↑u⁻¹) * (u * ↑u⁻¹) := by ring
-    _ = 1 := by rw [hu, one_mul]
+      a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) :=
+  braiding_objVf_sq_ne u h4 a b
 
 /-- **No normal form.** No scalars `c`, `q'` put the two-body crossing of the `q`-faithful model in
 the form `c q' Π₊ - c q'⁻¹ Π₋` that `heckeMonodromy_of_factorizable` takes as input. -/
@@ -136,12 +103,8 @@ omit [IsNoetherianRing R] in
 braiding of the object `A` on which the Lagrangian acts is an involution, although that of the
 fundamental object is not (`braiding_not_symmetric_on_Vf`). -/
 theorem braiding_objA_sq :
-    (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) := by
-  apply CartanCat.Hom.ext
-  rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, braidRaw_objA_eq_comm]
-  apply ModuleCat.hom_ext
-  refine LinearMap.ext fun t => ?_
-  exact (TensorProduct.comm R (F4 R) (F4 R)).symm_apply_apply t
+    (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) :=
+  braiding_objA_involutive u
 
 /-- **Non-vacuity**: over `ℚ`, at `q = 2`, there is a two-strand chiral quantum observable universe
 with no Hecke crossing. -/
