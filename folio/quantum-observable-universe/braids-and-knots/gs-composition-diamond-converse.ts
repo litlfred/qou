@@ -5,7 +5,7 @@ export default remark({
   title: "Without a Gröbner--Shirshov basis the normal-form words are not a basis",
   interprets: "prop:gs-composition-diamond",
   lean: { ref: "qou:QOU.GrobnerShirshov.HeckeCommRing.defining_not_linearIndependent" },
-  uses: ["prop:gs-composition-diamond", "prop:hecke-groebner-shirshov-basis", "def:hecke-normal-form"],
+  uses: ["rem:hecke-normal-form-completion", "prop:gs-composition-diamond", "prop:hecke-groebner-shirshov-basis", "def:hecke-normal-form"],
   tags: ["groebner-shirshov", "normal-form", "hecke-algebra"],
   authorNotes: [
     { kind: "status", date: "2026-12-24", body: "The converse is now proved, in prop:gs-composition-diamond, and the Hecke example in prop:hecke-groebner-shirshov-basis (issue #18672). The note below records the earlier state." },
