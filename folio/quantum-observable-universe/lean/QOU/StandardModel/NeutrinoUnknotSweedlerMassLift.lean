@@ -595,11 +595,11 @@ theorem nh_splittings_pos_and_ratios {b ε : F} (hε : 0 < ε) (hb : 2 * ε < b)
   have hdiff : 0 < b ^ 2 - (2 * ε) ^ 2 := by nlinarith
   unfold dm21Sq dm32Sq dm31Sq
   refine ⟨by nlinarith, by nlinarith, ?_, ?_⟩
-  · field_simp [ne_of_gt hb0]
+  · rw [div_pow, div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
     ring
   · have hden9 : (3 * b) ^ 2 - (6 * ε) ^ 2 = 9 * (b ^ 2 - (2 * ε) ^ 2) := by ring
     rw [hden9]
-    field_simp [ne_of_gt hdiff]
+    rw [div_eq_div_iff (by apply ne_of_gt; nlinarith) (ne_of_gt hdiff)]
     ring
 
 /-- **Minimal Inverted Hierarchy (`IH`, `m₃ = 0`, `0 < a`, `0 < ε`) Sign Flip & Exact Ratio:**
@@ -612,7 +612,7 @@ theorem ih_splittings_sign_and_ratio {a ε : F} (ha : 0 < a) (hε : 0 < ε) :
   have hsum : 0 < a + 6 * ε := by linarith
   unfold dm21Sq dm32Sq
   refine ⟨by nlinarith, by nlinarith, ?_⟩
-  field_simp [ne_of_gt hsum]
+  rw [div_pow, one_sub_div (by positivity), div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
   ring
 
 /-- **Strict Cosmological Mass-Sum Inequality (`∑ m_ν(NH) < ∑ m_ν(IH)` at Matched Splittings):**

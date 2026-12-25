@@ -345,7 +345,15 @@ theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [Field K] [CharZero K]
     ∃ θ : K × K × K × K, ewVacuumOrbit v0 θ = (g₁, g₂, 0, g₃) := by
   refine ⟨fun _ => rfl, ?_⟩
   refine ⟨(2 * g₂ / v0, 2 * g₁ / v0, 0, 2 * g₃ / v0), ?_⟩
-  ext <;> simp [ewVacuumOrbit] <;> field_simp
+  ext <;> simp [ewVacuumOrbit] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) g₁ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) g₂ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) g₃ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₁) * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₂) * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₃) * mul_inv_cancel₀ hv
 
 /-- Quadratic gauge-boson mass form `(v² / 4) · (g₂² (W₁² + W₂²) + (g₂ W₃ - g_Y B)²)` after EWSB,
 and orthogonal Weinberg rotation `(Z, A) = ((g₂ W₃ - g_Y B), (g_Y W₃ + g₂ B))`:
@@ -371,9 +379,12 @@ theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [Field K] [CharZero K]
     g2 ^ 2 / (g2 ^ 2 + gY ^ 2) + gY ^ 2 / (g2 ^ 2 + gY ^ 2) = 1 ∧
     1 / (g2 ^ 2 * gY ^ 2 / (g2 ^ 2 + gY ^ 2)) = 1 / g2 ^ 2 + 1 / gY ^ 2 := by
   refine ⟨?_, ?_, ?_⟩
-  · field_simp
-  · field_simp
-  · field_simp; ring
+  · rw [div_eq_div_iff (by simp [hsum, hv]) hsum]; ring
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (1) * (mul_inv_cancel₀ hsum)
+  · rw [one_div_div, div_add_div _ _ (pow_ne_zero 2 hg2) (pow_ne_zero 2 hgY),
+      div_eq_div_iff (by simp [hg2, hgY]) (by simp [hg2, hgY])]
+    ring
 
 /-- Renormalizable tree-level Higgs potential `V(Φ†Φ) = -μ² (Φ†Φ) + λ_H (Φ†Φ)²` written in terms
 of `phiSq = Φ†Φ`. -/
@@ -696,7 +707,8 @@ theorem weinberg_uv_three_eighths (invAUV : K) (hUV : invAUV ≠ 0) :
   unfold sinSqThetaWOf invAlphaEMOf
   have hden : (5 / 3 : K) * invAUV + invAUV = (8 / 3 : K) * invAUV := by ring
   rw [hden]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (3*8⁻¹) * (mul_inv_cancel₀ hUV)
 
 /-- **All-orders Weinberg shift identity (holds at any loop order):**
 `3 / 8 - sin²θ_W = (5 / 8) · (α₁⁻¹ - α₂⁻¹) / α_EM⁻¹`. -/
@@ -705,9 +717,8 @@ theorem weinberg_universal_shift_from_three_eighths (invA1 invA2 : K)
     (3 / 8 : K) - sinSqThetaWOf invA1 invA2 =
       (5 / 8 : K) * ((invA1 - invA2) / invAlphaEMOf invA1 invA2) := by
   unfold sinSqThetaWOf
-  field_simp
-  unfold invAlphaEMOf
-  ring
+  unfold invAlphaEMOf at hEM ⊢
+  linear_combination (-3 / 8 : K) * mul_inv_cancel₀ hEM
 
 /-- 1-loop evolved inverse couplings `α_i⁻¹(t) = α_i⁻¹(0) + b_i · t` (`t = ln(μ_UV / μ) / (2π)`). -/
 def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
