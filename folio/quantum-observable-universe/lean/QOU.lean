@@ -4937,6 +4937,7 @@ import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.EulerWeightSewing
 import QOU.StandardModel.GaugeSelfCouplingValue
@@ -12576,6 +12577,7 @@ import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
 import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.DoubleBetaPhaseSpaceBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
+import QOU.StandardModel.N28SelectionEliminationBridge
 import QOU.StandardModel.NTableWave7BringN70AndN47Variational
 import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
 import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
@@ -12598,4 +12600,10 @@ import QOU.StandardModel.FTableMasterFrontierBridge
 import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
 import QOU.StandardModel.HadronicTauDecayRTauBridge
+
 import QOU.StandardModel.N12PartitionUniquenessAndParityAttack
+import QOU.StandardModel.N18N26N5TraceExtensivityAndFGOrderingAttack
+import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
+import QOU.StandardModel.N32N34RibbonDualityAndSUq5UnimodularityAttack
+import QOU.StandardModel.N70BringReebResolventAndF7Attack
+import QOU.StandardModel.F1F4F2F6CustodialQuarticAndSweedlerLockAttack

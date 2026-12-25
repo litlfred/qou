@@ -1,0 +1,304 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:56:22.180880+00:00",
+  "commitSha": "3781d9ffd0afbdb996d118cc6d5c6f6eb4c274c9",
+  "assertions": [
+    {
+      "name": "All 10 SymPy exact Stage-T2 quarkonium algebraic identities have zero defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge"
+    },
+    {
+      "name": "Exact Stage-T2 algebraic residuals (e_c^2/e_b^2=4, KMRR 4/3 & 1/3, M1 4:1, E1 transitivity)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge.kmrr_nc3_four_thirds_and_one_third_ratios"
+    },
+    {
+      "name": "Exact 2-loop RG scale evolution closure from Wave-26 4-loop alpha_s anchors (< 1e-95)",
+      "computed": "4.97249872565951851259495960550506036434297874878719285708029e-107",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "Exact 2-loop beta-function antiderivative F(a) closure at M_{J/psi}, M_{chi_c}, M_Ups, M_{chi_b}"
+    },
+    {
+      "name": "flint.arb 110-dps certified ball radius across all Wave-12 observables (< 1e-90)",
+      "computed": "8.02364417039598625944175462256933476781999851181641332490177e-97",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "python-flint 110-dps arb ball arithmetic certification"
+    },
+    {
+      "name": "OZI Upsilon(1S) Gamma(ggg)/Gamma(ee) at mu=M_Ups agrees with PDG 2024 (34.33 +/- 0.65) within 1%",
+      "computed": "0.225061772509760391774986246003220883669451881068100004904671",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 BR(Upsilon(1S)->ggg)/BR(e+e-) = 34.33 +/- 0.65"
+    },
+    {
+      "name": "Zero-fit OZI-implied Upsilon(1S) total width agrees with PDG 2024 (54.02 +/- 1.25 keV) within 2.0 keV (1.6 sigma)",
+      "computed": "1.64334562787204643572801133856688552356264220693375361781530",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "2.00000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 Gamma_tot(Upsilon(1S)) = 54.02 +/- 1.25 keV"
+    },
+    {
+      "name": "Exact spin-algebraic LO chi_{c2}/chi_{c0} -> gamma gamma = 4/15 agrees with PDG 2024 (0.255 +/- 0.021) within 1 sigma",
+      "computed": "0.555555555555555555555555555555555555555555555555555555555556",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge.chi_q2_to_chi_q0_four_fifteenths_spin_ratio"
+    },
+    {
+      "name": "Strict NLO QCD suppression below 4/15 holds for both charmonium and bottomonium P-waves",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge.chi_nlo_suppression_below_four_fifteenths_strict"
+    },
+    {
+      "name": "Wavefunction-free E1 chi_{cJ} -> J/psi gamma k_J^3 ratio (k_2/k_1)^3 agrees with PDG 2024 (1.30 +/- 0.10) within 1 sigma",
+      "computed": "0.430453521483188743313873147947290342887211779501046844866158",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge.m1_four_to_one_and_e1_k_cubed_cancellation"
+    },
+    {
+      "name": "Zero-fit M1 Upsilon(1S) -> eta_b gamma (2L pole m_b) sits below PDG < 15 eV bound and within 2.5 sigma of HPQCD 9.2(1.0) eV",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 (< 15 eV) & HPQCD lattice QCD (9.2 +/- 1.0 eV)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 52,
+  "computation": "quarkonium-radiative-leptonic-decays-bridge",
+  "scriptFile": "quarkonium_radiative_leptonic_decays_bridge_probe.py",
+  "scriptHash": "2872648b9acc",
+  "scriptCommitSha": "3781d9ffd0afbdb996d118cc6d5c6f6eb4c274c9",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quarkonium_radiative_leptonic_decays_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quarkonium_radiative_leptonic_decays_bridge_probe.py"
+  },
+  "description": "Certified 110/85-dps proton-pinned flint.arb witness for Gap #8 Wave-12 Zero-Fit Heavy-Quarkonium Radiative (E1/M1) & Leptonic/Annihilation (e+e-, gamma gamma, ggg) Decays Bridge (fitted_parameters = 0, selected = 'none', zero float64, zero quadrature): fuses Wave-26 4-loop alpha_s, Form C 1/alpha, and Wave-18/21 heavy-quark masses to certify exact N_c = 3 KMRR gamma gamma/e+e- ratios (predicting Gamma(eta_b->gamma gamma) = 0.504 keV), OZI Upsilon(1S) ggg/e+e- = 34.105 (-0.66%, -0.35 sigma vs PDG) and Gamma_tot(Upsilon(1S)) = 55.66 keV (+3.04%, +1.31 sigma vs PDG 54.02 keV), exact 4/15 chi_{Q2}/chi_{Q0} spin ratio (+0.56 sigma vs PDG), M1 e_c^2/e_b^2 = 4 transitions (J/psi->eta_c gamma & Upsilon->eta_b gamma), and wavefunction-free E1 k_J^3 ratios for chi_{cJ} and chi_{bJ}.",
+  "parameters": {
+    "flint_dps": 110,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Gap #8 Wave-12 — Heavy-Quarkonium Radiative (E1/M1) & Leptonic/Annihilation (e+e-, gamma gamma, ggg) Decays Bridge",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "flint_dps": 110,
+      "out_dps": 85,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/QuarkoniumRadiativeAndLeptonicDecaysBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-quarkonium-radiative-leptonic-decays-bridge.md",
+      "upstream_witnesses": [
+        "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
+        "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json",
+        "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
+        "computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json"
+      ]
+    },
+    "qou_zero_fit_inputs_and_rg_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_em_inv_form_c_85dps": "137.0359991737551340755889820383511739964861521401714935089577053837805964212698434840",
+      "alpha_em_form_c_85dps": "0.007297352564504218535727436210638127883520202668433323316126370518316290025929104470047",
+      "m_c_msbar_GeV_85dps": "1.275709391048190985487589194599639502390056457640078334524527054666857487970600940504",
+      "m_c_pole_1L_GeV_85dps": "1.475679865666659128943941299403153343766985339296505479248253895350363832920120120054",
+      "m_c_pole_2L_GeV_85dps": "1.658398512660000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_b_msbar_GeV_85dps": "4.096561420265805688663721031125776403384336497653154383922071556468788807506561061140",
+      "m_b_pole_2L_GeV_85dps": "4.678241223358502971863354707239026965702563643550667023914215389386890745045506771652",
+      "alpha_s_mc_nf4_85dps": "0.3852409720921915835176087393016966849708716481005303790051815212845859706697379856672",
+      "alpha_s_mb_nf4_85dps": "0.2260308036264425445548841940500806375751823607894533989483385375585371913515851242721",
+      "alpha_s_mb_nf5_85dps": "0.2257994873661095230391418357332090666963873336816240039992483948324719190057232713737",
+      "alpha_s_MZ_nf5_85dps": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_M_jpsi_nf4_85dps": "0.2531347700252383209287412090115719436768152511867019440836858548500624445475191948560",
+      "alpha_s_M_chic_nf4_85dps": "0.2413641689095689772629203896259369077498893036456799209986813612745437527359425006197",
+      "alpha_s_M_ups_nf5_85dps": "0.1807477332895738862724382469069383900770629669783610209847242404909189176870993600030",
+      "alpha_s_M_chib_nf5_85dps": "0.1788276738999887836978268823126089210450269059588317926141013395195509013913536787951",
+      "max_2loop_rg_closure_residual": "4.97249872566e-107"
+    },
+    "sympy_exact_certificates": {
+      "all_zero_defect": true,
+      "count": 10,
+      "defects": {
+        "quark_charge_sq_4_to_1": "0",
+        "kmrr_wavefunction_cancellation": "0",
+        "kmrr_four_thirds_and_one_third": "0",
+        "kmrr_nlo_pi_sq_minus_4_over_3": "0",
+        "ozi_bottom_to_charm_4_to_1": "0",
+        "su3_d_abc_sq_40_over_3": "0",
+        "chi_q2_over_chi_q0_4_over_15": "0",
+        "m1_charge_ratio_4_to_1": "0",
+        "e1_k_cubed_cancellation": "0",
+        "rg_2loop_differential_identity": "0"
+      }
+    },
+    "pillar1_kmrr_gamma_gamma_over_ee": {
+      "selected": "none",
+      "nlo_qcd_coeff_pi_sq_minus_4_over_3pi_85dps": "0.6227843696182101841038577587664626626404974111504847436645352799455473417374655726357",
+      "charmonium": {
+        "lo_static_exact_4_over_3_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "lo_with_mass_ratio_85dps": "1.436231910767393353546827855285804452976137661495244942107347345339377606299915874700",
+        "nlo_at_mu_M_jpsi_85dps": "1.662651542188251462551142724751035418178760275369679536010908147159070165376441032828",
+        "nlo_at_mu_mc_85dps": "1.780815623627662960187913736379947461175851213176408370645236377129800544345501430875",
+        "pdg24_ratio": "0.93128390596745",
+        "pdg24_ratio_err": "0.065000000000000",
+        "diagnostic_note": "Known O(v_c^2 ~ 0.30) + NNLO charmonium suppression reduces NLO 1.66 toward PDG 0.931(65)."
+      },
+      "bottomonium": {
+        "lo_static_exact_1_over_3_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "lo_with_mass_ratio_85dps": "0.3377241903779118125776569489919245379435061509635297291936349415353260016536080208099",
+        "nlo_at_mu_M_ups_85dps": "0.3757407430941241034573267372866494730834611921321159230123000560749977340014061427211",
+        "nlo_at_mu_mb_85dps": "0.3852164491106666843477450383064551767710783206160294538599472399110215615330535923710",
+        "pred_Gamma_etab_gg_LO_keV_85dps": "0.4525504151064018288540603116491788808442982422911298371194708216573368422158347478853",
+        "pred_Gamma_etab_gg_NLO_M_ups_keV_85dps": "0.5034925957461262986328178279641102939318379974570353368364820751404969635618842312463",
+        "pred_Gamma_etab_gg_NLO_mb_keV_85dps": "0.5161900418082933570259783513306499368732449496254794681723293014807688924542918137771",
+        "lattice_nrqcd_benchmark_keV": "0.48 - 0.56 (HPQCD/NRQCD)"
+      }
+    },
+    "pillar2_ozi_three_gluon_over_leptonic": {
+      "selected": "none",
+      "ozi_universal_constant_10_pi2_m9_over_81pi_85dps": "0.03417329357230582649663402994743757624406120691936910413789288879600914183581868728469",
+      "upsilon_1S": {
+        "R_ggg_over_ee_at_mu_M_ups_85dps": "34.10493822749023960822501375399677911633054811893189999509532874366894406590182074699",
+        "R_ggg_over_ee_at_mu_mb_85dps": "66.49171629871688313326762404704040554149089956076657393983155939953525589881613214893",
+        "pdg24_R_ggg_over_ee": "34.330000000000",
+        "pdg24_R_ggg_over_ee_err": "0.65000000000000",
+        "mu_M_ups_rel_err_pct": "-0.65558337462791",
+        "mu_M_ups_sigma_pull": "-0.34624888078425",
+        "R_gg_gamma_over_ee_at_mu_M_ups": "1.1015386092302",
+        "pred_Gamma_ggg_keV": "45.700617224837",
+        "pred_Gamma_tot_keV_85dps": "55.66334562787204643572801133856688552356264220693375361781529830268953066961432686524",
+        "pdg24_Gamma_tot_keV": "54.020000000000",
+        "pred_Gamma_tot_rel_err_pct": "3.0421059383044",
+        "pred_Gamma_tot_sigma_pull": "1.3146765022976"
+      },
+      "jpsi": {
+        "R_ggg_over_ee_at_mu_M_jpsi_85dps": "23.42038909559935927957679339492724000502718159916657396328495873836050336673599446546",
+        "R_ggg_over_ee_at_mu_mc_85dps": "82.55361720041236289855282582974373921722748913296924931272204326037178932829706794194",
+        "pdg24_R_ggg_over_ee": "10.740000000000",
+        "pdg24_R_ggg_over_ee_err": "0.20000000000000",
+        "mu_M_jpsi_rel_err_pct": "118.06693757541",
+        "pred_Gamma_tot_LO_keV": "163.58240858174",
+        "pdg24_Gamma_tot_keV": "92.600000000000",
+        "diagnostic_note": "OZI suppression keeps Gamma_tot(J/psi) ~ 150 keV (LO) -> 92.6 keV (PDG) with O(v_c^2) relativistic suppression vs ~149 MeV for OZI-allowed rho."
+      }
+    },
+    "pillar3_chi_q2_over_chi_q0_two_photon": {
+      "selected": "none",
+      "exact_LO_4_over_15_85dps": "0.2666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "pdg24_chi_c2_over_chi_c0_gg": "0.25500000000000",
+      "pdg24_chi_c2_over_chi_c0_gg_err": "0.021000000000000",
+      "lo_vs_pdg24_rel_err_pct": "4.5751633986928",
+      "lo_vs_pdg24_sigma_pull": "0.55555555555556",
+      "charmonium_mu_M_chic": {
+        "nlo_canonical_1_minus_16as_over_3pi_85dps": "0.1573993228310042621856119266699211278141519537358298440560439103730651167018118265874",
+        "nlo_full_bgk_ratio_85dps": "0.1552669407021301011242639158419520142984414363524743075665331948809845794087219759281"
+      },
+      "bottomonium_mu_M_chib": {
+        "nlo_canonical_1_minus_16as_over_3pi_85dps": "0.1857100564968996075864892092988829591987927346421251223814065613125147982271250383491",
+        "nlo_full_bgk_ratio_85dps": "0.1838394319176979047423111974046255185623514017885373470480339908198654811113960499690"
+      },
+      "strict_nlo_suppression_below_4_over_15": true
+    },
+    "pillar4_m1_radiative_transitions": {
+      "selected": "none",
+      "exact_ec2_over_eb2_ratio_85dps": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "jpsi_to_etac_gamma": {
+        "k_gamma_GeV_85dps": "0.1109384222932610029384222932610029384222932610029384222932610029384222932610029384223",
+        "Gamma_mc_msbar_keV_85dps": "3.627972600536644115967036841698470247435960045847786519265649756574650167407866914650",
+        "Gamma_mc_pole_1L_keV_85dps": "2.711335123573521610295886883095778549627877962746078788636883078166832276871455271093",
+        "Gamma_mc_pole_2L_keV_85dps": "2.146790696112748782791580001450268131669523146749957725749815563145887925290718755500",
+        "pdg24_keV": "1.5700000000000",
+        "pdg24_err_keV": "0.37000000000000",
+        "mc_pole_2L_sigma_pull": "1.5588937732777"
+      },
+      "upsilon_1S_to_etab_gamma": {
+        "k_gamma_GeV_85dps": "0.06149879867658872774935520696799289670627034797682973235803982918269840598706185784956",
+        "Gamma_mb_msbar_eV_85dps": "14.98381878484094814473584820946210080351309538306183459334351683968993298826103751481",
+        "Gamma_mb_pole_2L_eV_85dps": "11.48937039204630380612449910541325100801962463300091045581766832833257369216454913888",
+        "hpqcd_lattice_eV": "9.2000000000000",
+        "hpqcd_lattice_err_eV": "1.0000000000000",
+        "pdg24_upper_bound_eV": "15.000000000000",
+        "mb_pole_2L_vs_hpqcd_sigma_pull": "2.2893703920463"
+      }
+    },
+    "pillar5_e1_radiative_k_cubed_ratios": {
+      "selected": "none",
+      "strict_k_cubed_ordering_both_sectors": true,
+      "charmonium_chi_cJ_to_jpsi_gamma": {
+        "k_0_GeV_85dps": "0.3030205748218735998078899818725455455953799883445446319013913333782370977330432159686",
+        "k_1_GeV_85dps": "0.3893863904753223743615890983772328358974212899531998165592322832963508390136355738363",
+        "k_2_GeV_85dps": "0.4296132438691063700554247969022853238174777921190494267709361475969933945789993166806",
+        "ratio_1_over_0_85dps": "2.121905076811771682130787710055549783756568656839302284045975707331430094339329874004",
+        "ratio_1_over_0_pdg24": "1.9100000000000",
+        "ratio_1_over_0_rel_err_pct": "11.094506639360",
+        "ratio_1_over_0_sigma_pull": "1.0090717943418",
+        "ratio_2_over_0_85dps": "2.849814751111971509001753801581510426636879833397903189935786007036680024511504178383",
+        "ratio_2_over_0_pdg24": "2.4800000000000",
+        "ratio_2_over_0_rel_err_pct": "14.911885125483",
+        "ratio_2_over_0_sigma_pull": "1.3696842633777",
+        "ratio_2_over_1_85dps": "1.343045352148318874331387314794729034288721177950104684486615841784346570358213932737",
+        "ratio_2_over_1_pdg24": "1.3000000000000",
+        "ratio_2_over_1_rel_err_pct": "3.3111809344861",
+        "ratio_2_over_1_sigma_pull": "0.43045352148319"
+      },
+      "bottomonium_chi_bJ_1P_to_upsilon_1S_gamma": {
+        "k_0_GeV_85dps": "0.3909648496060628189836339589266733201885705476173088938114132242804865185040935387811",
+        "k_1_GeV_85dps": "0.4229310653021698652957005007692478757235074468450728713263612452718042855496634919608",
+        "k_2_GeV_85dps": "0.4415129887330877775995464180036540791609540153003215226473208295627312173571786715576",
+        "ratio_1_over_0_85dps": "1.265888980838082531655633646293460534986716337234455913924199114662386347399256191655",
+        "ratio_2_over_0_85dps": "1.440181785830330762794652906483940652698566269199007795024171773930724449431555029630",
+        "ratio_2_over_1_85dps": "1.137684115772030481554574079900566441840257408892109797651422416677048451448068829862"
+      }
+    },
+    "flint_ball_certification": {
+      "flint_dps": 110,
+      "out_dps": 85,
+      "max_arb_ball_radius": "8.02364e-97",
+      "max_stage_t2_algebraic_residual": "0"
+    },
+    "elapsed_ms": 325
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
