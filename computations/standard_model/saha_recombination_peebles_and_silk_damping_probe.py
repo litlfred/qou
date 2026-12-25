@@ -895,12 +895,44 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             },
         ]
 
+        # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+        w18_data = json.loads(
+            (_ROOT / "computations" / "standard_model" / "qou-substrate-rare-kaon-and-recombination-bridge.witness.json")
+            .read_text(encoding="utf-8")
+        )["data"]
+        w18_p2 = w18_data["pillar2_two_photon_absorptive_floor_85dps"]
+        w18_p3 = w18_data["pillar3_recombination_and_tophat_virial_85dps"]
+        w18_exact_diff = max(
+            mp.fabs(alpha_inv / mp.mpf(w18_p2["alpha_inv_formC"]) - 1),
+            mp.fabs(sigma_T / mp.mpf(w18_p3["sigma_T_m2"]) - 1),
+        )
+        w18_atomic_diff = max(
+            mp.fabs(a0_m / mp.mpf(w18_p3["a0_Bohr_m"]) - 1),
+            mp.fabs(E_I_eV / mp.mpf(w18_p3["E_I_H_eV"]) - 1),
+        )
+        assertions.append(
+            {
+                "name": "f29_wave18_substrate_recombination_bridge_cross_certified",
+                "computed": mp.nstr(w18_exact_diff, 12),
+                "expected": "0",
+                "passed": bool(w18_exact_diff <= mp.mpf("1e-80") and w18_atomic_diff <= mp.mpf("1e-10")),
+                "tolerance": "1e-80",
+                "source": f"Cross-certification of alpha_inv & sigma_T (< 1e-80) and a_0, E_I(H) (< 1e-10; diff={mp.nstr(w18_atomic_diff, 4)}) against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness",
+            }
+        )
+
         data: dict[str, Any] = {
             "q0Anchor": "proton",
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge",
             "companion_lean_module": "QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+            "f29_wave18_substrate_bridge": {
+                "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                "max_exact_rel_diff_vs_wave18_substrate": mp.nstr(w18_exact_diff, 12),
+                "a0_EI_rel_diff_vs_wave18_substrate": mp.nstr(w18_atomic_diff, 12),
+            },
             "f27_strangler_status": {
                 "empirical_fits_eliminated": [
                     "Pequignot (1991) / RECFAST 1.14 empirical Case-B recombination fit replaced by exact first-principles QED Kramers-Milne Case-B sum at QOU atomic constants",
