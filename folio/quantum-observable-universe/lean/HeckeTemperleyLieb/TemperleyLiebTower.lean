@@ -153,7 +153,11 @@ theorem markov_branching_general (q r X Y D P : R) (hqr : q * r = 1)
   rw [qint_three_term_pair q r X Y hqr, ← hD]
   exact mul_div_mul_left _ _ hDne
 
-/-! ### Normalisation -/
+end BranchingQuotient
+
+section Normalisation
+
+variable {R : Type*} [Field R]
 
 /-- **The `SU(2)` Markov trace normalises at three strands: `[2]³ = [4] + 2[2]`.**
 
@@ -198,7 +202,7 @@ theorem branch_four_to_three_mixed (q : R) (hq : q ≠ 0) :
     (q ^ 2 + 1 + q⁻¹ ^ 2) + 1 = (q + q⁻¹) ^ 2 := by
   linear_combination (-2 : R) * mul_inv_cancel₀ hq
 
-end BranchingQuotient
+end Normalisation
 
 section CatalanCount
 
@@ -479,7 +483,8 @@ def IsConventionD {R : Type*} [CommRing R] (q z : R) : Prop :=
   z * (q ^ 2 + 1) = q ^ 3
 
 /-- The divided form, for reading off the value. -/
-theorem isConventionD_iff_eq_div (q z : R) :
+theorem isConventionD_iff_eq_div {R : Type*} [Field R] [LinearOrder R]
+    [IsStrictOrderedRing R] (q z : R) :
     IsConventionD q z ↔ z = q ^ 3 / (q ^ 2 + 1) := by
   have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
   rw [IsConventionD, eq_div_iff hs]
@@ -499,7 +504,11 @@ theorem antisym_vanishes_iff_two_roots (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < 
   · exact (z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3).2.2
   · exact conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hz h1 h2 h3
 
-/-! ### Characterisation -/
+end PinningOrdered
+
+section Characterisation
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **THE SHARPEST FORM. Convention D ⟺ the antisymmetriser dies and the
 mixed-symmetry block survives.**
@@ -547,7 +556,7 @@ theorem not_conventionD_of_antisym_survives (q z y₃ y₂₁ y₁₃ : R) (hq :
     ¬ IsConventionD q z := fun hD =>
   hsurv (conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hD h1 h2 h3)
 
-end PinningOrdered
+end Characterisation
 
 end ConventionPinning
 
@@ -899,6 +908,8 @@ every weight is `≥ 0`.
 -/
 
 section Weights
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- `[m]_q = (qᵐ − q⁻ᵐ)/(q − q⁻¹)`. -/
 noncomputable def qint (q : R) (m : ℕ) : R := (q ^ m - (q⁻¹) ^ m) / (q - q⁻¹)
