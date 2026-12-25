@@ -12,7 +12,7 @@
   ],
   "label": "prop:frobenius-positivity-separation",
   "kind": "proposition",
-  "title": "Frobenius positivity is not coordinatewise positivity unless the Gram matrix is entrywise nonnegative",
+  "title": "Coordinatewise nonnegativity implies Frobenius positivity exactly when the Gram matrix is entrywise nonnegative",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-stable-atom"
   ],
