@@ -46,6 +46,12 @@ export default chapter({
         "categorical-jet-prolongation",
         "categorical-jet-prolongation-proof",
         "categorical-q-reeb-flow",
+        "chen-signature-group-like",
+        "chen-signature-group-like-proof",
+        "chen-signature-divided-powers",
+        "chen-signature-divided-powers-proof",
+        "integral-shuffle-character-trivial",
+        "integral-shuffle-character-trivial-proof",
       ],
     }),
 
