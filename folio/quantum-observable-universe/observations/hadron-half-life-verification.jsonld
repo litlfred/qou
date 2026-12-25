@@ -14,7 +14,10 @@
   "kind": "example",
   "title": "Half-life predictions for selected beta emitters",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-hadron-half-life-regimes"
+    "papers/quantum-observable-universe/blocks/rem-hadron-half-life-regimes",
+    "papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation",
+    "papers/quantum-observable-universe/blocks/conj-deuteron-counit-skein-binding",
+    "papers/quantum-observable-universe/blocks/rem-qvalue-observation"
   ],
   "tags": [
     "half-life",
