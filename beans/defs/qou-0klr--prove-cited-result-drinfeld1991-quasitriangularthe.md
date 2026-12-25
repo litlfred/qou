@@ -2,13 +2,13 @@
 # qou-0klr
 $schema: bean/1.0.0
 title: Prove cited result drinfeld1991-quasitriangular#theorem:A (no reference key) in Lean
-status: todo
+status: completed
 type: task
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:36Z
-updated_at: 2026-12-23T17:29:36Z
+updated_at: 2026-12-25T14:34:02Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +33,6 @@ Theorem A (Drinfeld 1991, section 1, library page-002): for a deformation algebr
 Putting the tag on `drinfeldKohnoCited` would make the audit say "proved" falsely. To do: state Theorem A itself, then prove it; correct the tag on `DrinfeldKohnoCited`. Not claimed.
 
 2026-12-24 07:36Z: Theorem A is PR #18678, head 1046add4dd42. litlfred admitted its 12 files (card "Admit the 12 files"); all merge checks pass and it is with the merge steward (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3).
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #18678 merged. On main 0efa0ec19c, folio-assistant-sci/scripts/cited-result-audit.py reports drinfeld1991-quasitriangular#theorem:A at rung **proved**, via QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.theoremA_tower (Leitner2005/HAdic/AssociatorNormalised.lean:211). Its doc comment carries the Cited result line, and it has no sorry or axiom. The base is a commutative ℚ-algebra, which is what the result needs.

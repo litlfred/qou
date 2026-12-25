@@ -2,14 +2,14 @@
 # qou-kkx1
 $schema: bean/1.0.0
 title: 'The Riemann surfaces of the Kuribayashi-Komiya quartics exist'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:40:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-25T14:34:02Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,6 @@ Signed, for KuribayashiKomiyaSurfaceExists 6807187cdf34, IsConnectedKk 1c358e28b
 - `eq_empty_of_quotient` says what its docstring says: `N`, `D` homogeneous of one degree, `D` without zero on the clopen part `s`, each equation `N = c D` with finitely many solutions on `s`; then `s` is empty. The hypotheses do not depend on the representative `v` of a point.
 - Compiled here with everything it imports outside main (17 files): no errors; axioms propext, Classical.choice, Quot.sound.
 - About the source, not the Lean: section 2 gives the Klein quartic at `t = (3/2)(-1 ± 7i)`. A square root is missing there; the value is `(3/2)(-1 ± i√7)` (checked numerically: at this value the tangent at a flex meets the curve again in a flex, at the printed value it does not). No Lean statement here uses it.
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #18796 merged. On main 0efa0ec19c, KuribayashiKomiya.exists_kk_surface (QOU/Transcendental/BringsSurface/KuribayashiKomiyaSurfaceExists.lean:26) states ∃ X, IsCurve X {kkQuartic t} for KKAdmissible t, with no sorry and no axiom, and the second reader had signed.

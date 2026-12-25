@@ -2,14 +2,14 @@
 # qou-hcth
 $schema: bean/1.0.0
 title: 'Bring''s curve: the points a, b, c, d of the Hulek-Craig model, and Propositions 2.8, 5.12 and Theorem 5.11 in full'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T07:50:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-25T14:34:02Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +33,6 @@ Signed, for SurfaceFunctionField/BringTheta 286e2ea2e012, BringUniqueTheta fd3be
 - L' = 2b + c and L = 2d + b are the poles of v1/v3 and v3/v2, which are the fibres of f1 and f2 over [1 : 0], as in the source before Proposition 5.12.
 - Proposition 2.8: K = a + 2b + 3c canonical. Theorem 5.11: 3a + b - c is a theta characteristic, invariant, and the only one; the Lean statement is stronger, since invariance under one map of order 5 is enough. Proposition 5.12: all three relations. Nothing of the three results is missing.
 - Compiled here: HulekCraig only. Not compiled here: the other three files, whose import chain has 143 files; for these I rely on the author's build.
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #18814 merged. All 24 Lean files it touched are on main 0efa0ec19c with 0 sorry and 0 axiom. The second reader had signed, and the bean's own note says nothing of the three results is missing. All three boxes of Done when now hold.

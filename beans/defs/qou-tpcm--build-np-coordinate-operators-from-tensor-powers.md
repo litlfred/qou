@@ -1,11 +1,11 @@
 ---
 # qou-tpcm
 title: Build the n-p coordinate operators from the braid generator on a tensor power (drain the admitted T4 files of PRs 15489, 15821)
-status: in-progress
+status: completed
 type: task
 priority: low
 created_at: 2026-12-19T10:30:00Z
-updated_at: 2026-12-24T06:31:43Z
+updated_at: 2026-12-25T14:34:02Z
 parent: qou-rtxm
 ---
 
@@ -27,3 +27,6 @@ Claimed by 'Close mass, binding and spectra gaps' (06:30Z refill).
 2026-12-24 07:20Z: PR #18750 (issue #18748). All six files were already at T3; the operators in four of them are now compressions of the braid generator genEnd on V^(tensor n) to lists of words (new file QOU/MassTheory/TensorPowerCompression.lean), coordinate lists are lemmas, and the bound-electron Markov values are traces on V^(tensor 4). NPPremiseNSuperselection and FlipSymmetryGenInverse already met the condition. Open: the merge checks.
 
 2026-12-24 07:35Z: litlfred admitted the new file (card "Admit the file"); PR #18750 head 0d6fb2b4df06 passes all merge checks and is with the merge steward (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3).
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #18750 merged: the operators are compressions of the braid generator genEnd on V^(⊗n) (QOU/MassTheory/TensorPowerCompression.lean). On main 0efa0ec19c, scripts/pre-transcription-audit.py lists NucleonAetherLink.lean and NPBoundElectronMarkovRatios.lean at T3, and the other admitted files are not flagged above T3. Done when is met: each file is at T3 or below and is built from the braid generator.

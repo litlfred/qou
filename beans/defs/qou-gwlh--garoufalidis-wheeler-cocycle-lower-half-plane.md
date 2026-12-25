@@ -2,14 +2,14 @@
 # qou-gwlh
 $schema: bean/1.0.0
 title: "Garoufalidis-Wheeler Theorem 1.4: the extended cocycle agrees with the cocycle for |q| > 1 on the lower half plane"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - lean-formalisation
 created_at: 2026-12-24T04:30:00Z
-updated_at: 2026-12-24T07:50:00Z
+updated_at: 2026-12-25T14:34:02Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,6 @@ Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmm
 **Correction by the second reader, 2026-12-24.** My reading above missed one point. The clause of `modular_both` for Im tau > 0 is stated on `BothLoci`, which asks the V series to converge too. For r >= 2 and real alpha, beta no point satisfies that, so for those parameters the clause is empty. It should ask `ULocus` at both points only. The clause for Im tau < 0 is not affected. Details in bean qou-gwvl.
 
 2026-12-24: PR 18725 is ready and with the merge steward, head b744d86ea6. Lane R5-N7, session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #18725 merged. On main 0efa0ec19c, modular_both (QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean:47) has no sorry and no axiom, and the second reader signed against arXiv 2203.17029v1 on 2026-12-24. Both items of Done when are on main.
