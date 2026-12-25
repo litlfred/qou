@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T03:56:49.306055+00:00",
-  "commitSha": "3fd828ec831fd8e0d7185ffbf2787204a712247d",
+  "computedAt": "2026-12-25T09:42:10.863168+00:00",
+  "commitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -67,14 +67,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Independent 120-dps FLINT arb vs 105-dps mpmath cross-check"
+    },
+    {
+      "name": "f29_wave12_discrete_substrate_qed_crossing_cross_cert",
+      "computed": "2.829272190559320e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge (qou-substrate-boundstate-qed-and-crossing-bridge.witness.json)"
     }
   ],
   "allPassed": true,
-  "durationMs": 95,
+  "durationMs": 149,
   "computation": "qed-crossing-bhabha-moller-and-annihilation-bridge",
   "scriptFile": "qed_crossing_bhabha_moller_and_annihilation_probe.py",
-  "scriptHash": "109b873a94b3",
-  "scriptCommitSha": "3fd828ec831fd8e0d7185ffbf2787204a712247d",
+  "scriptHash": "a76283bd3a9a",
+  "scriptCommitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -99,6 +107,13 @@
   "fitted_parameters": 0,
   "selected": "none",
   "lean_module": "QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge",
+  "f29_wave12_discrete_substrate_provenance": {
+    "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+    "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+    "cross_cert_max_rel_diff": "2.829272190559320e-86",
+    "tolerance": "1e-80",
+    "status": "certified_exact_qed_crossing_substrate_continuum_law"
+  },
   "precision": {
     "flint_dps": 120,
     "mpmath_crosscheck_dps": 105,
@@ -108,7 +123,7 @@
     "max_crossing_ratio_rel_residual": "0",
     "max_90deg_ratio_residual": "0",
     "max_detailed_balance_rel_residual": "0e-107",
-    "elapsed_ms": 1059
+    "elapsed_ms": 1430
   },
   "sympy_stage_t2_defects": {
     "bhabha_moller_su_crossing_defect": "0",
