@@ -55,6 +55,10 @@ def corner (F : Face d) (a b : Bool) : Pt d :=
 /-- `u` is a corner of `F`. -/
 def Mem (u : Pt d) (F : Face d) : Prop := ∃ a b, u = corner F a b
 
+/-- Being a corner is decidable: there are only four corners to check. -/
+instance (u : Pt d) (F : Face d) : Decidable (Mem u F) := by
+  unfold Mem; infer_instance
+
 /-- `{u, n}` is an edge of `F`. -/
 def EdgeAt (F : Face d) (u n : Pt d) : Prop :=
   ∃ a b, u = corner F a b ∧ (n = corner F (!a) b ∨ n = corner F a (!b))
@@ -145,11 +149,9 @@ theorem face_of_two_edges (F G : Face d) (a b : Bool)
     exact absurd (lt_trans ‹G.j < G.i› ‹G.i < G.j›) (lt_irrefl _)
   · exact absurd ((unit_eq s1).1.trans (unit_eq s2).1.symm) hF
 
-open Classical in
 /-- **Step 1: at least three faces meet at every vertex** of a closed surface. -/
 theorem three_le_faces_at (S : Finset (Face d)) (hS : Closed S) (F₀ : Face d) (hF₀ : F₀ ∈ S)
     (a b : Bool) : 3 ≤ (S.filter (fun G => Mem (corner F₀ a b) G)).card := by
-  classical
   obtain ⟨G₁, hG₁, hG₁F, e₁⟩ :=
     hS F₀ hF₀ _ _ ⟨a, b, rfl, Or.inl rfl⟩
   obtain ⟨G₂, hG₂, hG₂F, e₂⟩ :=
@@ -247,14 +249,12 @@ theorem face_eq_of_base_top {F G : Face d} (hv : F.v = G.v)
   obtain ⟨hi, hj⟩ := pair_inj F.hij G.hij (add_left_cancel ht)
   exact face_ext hv hi hj
 
-open Classical in
 /-- Every vertex of a closed surface lies on at least three of its faces. -/
 theorem three_le_at_vertex {S : Finset (Face d)} (hS : Closed S) {u : Pt d}
     (hu : u ∈ verts S) : 3 ≤ (S.filter (Mem u)).card := by
   obtain ⟨F, hF, a, b, rfl⟩ := mem_verts.mp hu
   exact three_le_faces_at S hS F hF a b
 
-open Classical in
 /-- Two disjoint sets of at least three faces each force six faces. -/
 theorem six_of_disjoint {S A B : Finset (Face d)} (hA : A ⊆ S) (hB : B ⊆ S)
     (hAB : Disjoint A B) (h3A : 3 ≤ A.card) (h3B : 3 ≤ B.card) : 6 ≤ S.card := by
@@ -262,7 +262,6 @@ theorem six_of_disjoint {S A B : Finset (Face d)} (hA : A ⊆ S) (hB : B ⊆ S)
   rw [Finset.card_union_of_disjoint hAB] at this
   omega
 
-open Classical in
 /-- **Six-face bound in every dimension.** A nonempty closed surface of unit
 plaquettes in `ℤ^d` has at least six faces. -/
 theorem six_le_card {S : Finset (Face d)} (hS : Closed S) (hne : S.Nonempty) :
