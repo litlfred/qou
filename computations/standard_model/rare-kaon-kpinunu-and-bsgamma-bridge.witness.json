@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:10:25.721572+00:00",
-  "commitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "computedAt": "2026-12-25T10:03:26.240165+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "Stage-T2 Grossman-Nir exact deficit identity residual across all CKM arms",
@@ -27,14 +27,22 @@
       "passed": true,
       "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge.wave23_rare_kaon_and_bsgamma_package"
+    },
+    {
+      "name": "f29_wave18_substrate_rare_kaon_bridge_cross_certified",
+      "computed": "9.60972731544268575450256560922922033398023868153224863980096e-86",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "Cross-certification of x_t, X_0(x_t), kappa_GN against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 74,
   "computation": "rare-kaon-kpinunu-and-bsgamma-bridge",
   "scriptFile": "rare_kaon_kpinunu_and_bsgamma_bridge_probe.py",
-  "scriptHash": "8bfc33b77dcd",
-  "scriptCommitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "scriptHash": "ce8b742c8c76",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -65,7 +73,7 @@
   },
   "data": {
     "protocol": {
-      "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
+      "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
       "free_parameters": 0,
       "selected": "none",
       "work_dps": 100,
@@ -73,6 +81,11 @@
       "flint_prec_bits": 384,
       "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/RareKaonKPiNuNuAndBSGammaBridge.lean",
       "f23_lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/CloudyBagHQETIsgurWiseAndKaonRGBridge.lean",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+      "f29_wave18_substrate_bridge": {
+        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+        "max_rel_diff_vs_wave18_substrate": "9.60972731544e-86"
+      },
       "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md"
     },
     "qou_zero_fit_loop_and_rg_inputs_85dps": {
@@ -201,7 +214,7 @@
       "flint_prec_bits": 384,
       "max_abs_diff_overall": "3.10344031277e-90"
     },
-    "elapsed_ms": 111
+    "elapsed_ms": 328
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

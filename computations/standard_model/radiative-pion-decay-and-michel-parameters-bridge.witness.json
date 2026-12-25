@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:00:56.475554+00:00",
-  "commitSha": "75359762f301ada447f59825d32dd4d01ac1c7b9",
+  "computedAt": "2026-12-25T09:30:22.825224+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -129,14 +129,23 @@
       "tolerance": "0",
       "unit": "flag",
       "source": "QOU #18969 tau_mu = 2.19698266 us (0.7102s vs PDG 2024)"
+    },
+    {
+      "name": "f29_wave9_substrate_michel_va_and_custodial_wr_match_below_1e_80",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "F29 Wave-9 QOU substrate Michel V-A fixed point & custodial W_R defect match (<1e-80, diff [3.730e-120 +/- 2.37e-124])"
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 62,
   "computation": "radiative-pion-decay-and-michel-parameters-bridge",
   "scriptFile": "radiative_pion_decay_and_michel_parameters_bridge_probe.py",
-  "scriptHash": "e6913604979c",
-  "scriptCommitSha": "75359762f301ada447f59825d32dd4d01ac1c7b9",
+  "scriptHash": "210c5194e93d",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -165,8 +174,8 @@
     "m_rho_KSRF_hbar_q_MeV": "826.07063378763688382739697957402754",
     "f_pi_GT_cav_MeV": "94.497981114768139716580125506071533",
     "M_R_custodial_1110_GeV": "46286370637.021054941647909170210476",
-    "M_W_2L_qou_GeV": "80.355260456962158373818376833620747",
-    "tau_mu_qou_18969_us": "2.1969826623671648707",
+    "M_W_2L_qou_GeV": "80.355161799285295208042646527066615",
+    "tau_mu_qou_18969_us": "2.1969826623615685315",
     "fitted_parameters": 0,
     "selected": "none"
   },
@@ -183,8 +192,20 @@
         "computations/standard_model/pion-anomaly-decays-scattering.witness.json",
         "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
         "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
-        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json"
+        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
       ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "michel_va_fixed_point_from_chiral_vertex",
+        "michel_va_identities_and_endpoint",
+        "michel_endpoint_spectrum_polarization"
+      ],
+      "va_fixed_point_exact_match": true,
+      "custodial_wr_defect_abs_diff": "[3.73023635031117106550011983017e-120 +/- 5.19e-150]"
     },
     "comparison_boundary": {
       "pibeta_FV_free": "0.0258",
@@ -400,15 +421,15 @@
       "pull_delta_vs_TWIST_sigma": "-1.44118",
       "pull_Pmu_xi_vs_TWIST_sigma": "-0.480000",
       "pull_eta_vs_PDG_sigma": "0.521739",
-      "M_W_2L_qou_GeV": "80.35526046",
+      "M_W_plancherel_qou_GeV": "80.35516180",
       "M_R_custodial_1110_GeV": "46286370637.0",
-      "delta_LR_MW_over_MR_sq": "3.013855103e-18",
-      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_85dps": "1.816664516811406306254460380393627892817885112112572026343333938670923034445099961463e-35",
-      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_short": "1.816664517e-35",
-      "Pmu_xi_custodial_85dps": "0.9999999999999999999999999999999999818333548318859369374553961960637210718211488788743",
+      "delta_LR_MW_over_MR_sq": "3.013847703e-18",
+      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_85dps": "1.816655595052219724988410778268315229567551114657223864035507193702987894412100917478e-35",
+      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_short": "1.816655595e-35",
+      "Pmu_xi_custodial_85dps": "0.9999999999999999999999999999999999818334440494778027501158922173168477043244888534278",
       "TWIST_90CL_lower_bound": "0.99909",
       "TWIST_allowed_defect": "0.000910000",
-      "margin_factor_below_TWIST": "5.0091802e+31",
+      "margin_factor_below_TWIST": "5.0092048e+31",
       "orders_of_magnitude_below_TWIST": "31.6998",
       "kinoshita_sirlin_delta_q1_alpha0_85dps": "-0.004203843777868261692458401781155635701616454110372245612135145097908804751973798407933",
       "kinoshita_sirlin_delta_q1_alpha0_short": "-0.004203843778",
@@ -416,7 +437,7 @@
       "kinoshita_sirlin_delta_q1_alpha_mmu_short": "-0.004237186585",
       "kinoshita_sirlin_match_vs_18969_abs_diff": "[1.59477861959550490796720369247e-87 +/- 2.23e-117]",
       "tau_mu_qou_18969_us": "2.196982662",
-      "tau_mu_pull_vs_PDG_sigma": "0.710167"
+      "tau_mu_pull_vs_PDG_sigma": "0.710164"
     },
     "michel_acb_integral_certification": {
       "iso_integrals": {

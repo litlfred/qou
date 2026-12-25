@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T05:13:58.260441+00:00",
-  "commitSha": "6358bb471b2d1d780c604df1a00d7edb95ec3f5a",
+  "computedAt": "2026-12-25T08:59:54.695812+00:00",
+  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -91,14 +91,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Rigorous flint.arb ball radius and flint-vs-mpmath agreement both below 1e-95 at FLINT_DPS=105"
+    },
+    {
+      "name": "f29_wave4_discrete_substrate_u1a_crosscheck_below_1e_minus_80",
+      "computed": "4.562533539e-83",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate U(1)_A law)"
     }
   ],
   "allPassed": true,
-  "durationMs": 82,
+  "durationMs": 72,
   "computation": "witten-veneziano-u1a-and-topological-susceptibility-bridge",
   "scriptFile": "witten_veneziano_u1a_and_topological_susceptibility_probe.py",
-  "scriptHash": "0856fac94a65",
-  "scriptCommitSha": "6358bb471b2d1d780c604df1a00d7edb95ec3f5a",
+  "scriptHash": "96f759fabd41",
+  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -141,6 +149,11 @@
       "numeric_quadrature_calls": 0,
       "max_arb_ball_radius": "5.8407913e-96",
       "flint_vs_mpmath_max_diff": "8.371489682e-104"
+    },
+    "f29_wave4_discrete_substrate_provenance": {
+      "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+      "chi_top_hq_qouK_abs_diff_MeV": "4.562533539e-83"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

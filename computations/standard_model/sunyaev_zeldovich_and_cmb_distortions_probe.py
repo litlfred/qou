@@ -542,6 +542,26 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             },
         ]
 
+        # Cross-certify against F29 Wave-10 QOU discrete-substrate multiscale & SZ continuum bridge
+        w10_path = _ROOT / "computations" / "standard_model" / "qou-substrate-multiscale-and-sz-continuum-bridge.witness.json"
+        w10_p1 = json.loads(w10_path.read_text(encoding="utf-8"))["data"]["pillar1_thermal_sz_and_mu_distortion_85dps"]
+        w10_max_diff = max(
+            mp.fabs(x0_mp / mp.mpf(w10_p1["x0_crossover_null"]) - 1),
+            mp.fabs(nu0_GHz_mp / mp.mpf(w10_p1["nu0_crossover_GHz"]) - 1),
+            mp.fabs(c_mu_mp / mp.mpf(w10_p1["c_mu_exact"]) - 1),
+            mp.fabs(mu_over_y_eq_energy_mp / mp.mpf(w10_p1["mu_over_y_equal_energy"]) - 1),
+        )
+        assertions.append(
+            {
+                "name": "f29_wave10_substrate_sz_continuum_bridge_cross_certified",
+                "computed": mp.nstr(w10_max_diff, 12),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "passed": bool(w10_max_diff <= mp.mpf("1e-80")),
+                "source": "Cross-certification of x_0, nu_0, c_mu, mu/y against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness",
+            }
+        )
+
         bands_out = {
             bname: {
                 "nu_GHz": fmt(bvals["nu_GHz"], OUT_DPS),
@@ -557,6 +577,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+            "f29_wave10_substrate_bridge": {
+                "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+                "max_rel_diff_vs_wave10_substrate": mp.nstr(w10_max_diff, 12),
+            },
             "precision_config": {
                 "work_dps": WORK_DPS,
                 "out_dps": OUT_DPS,

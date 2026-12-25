@@ -233,6 +233,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ew_w = json.loads((_ROOT / "computations/standard_model/electroweak-vev-custodial-closure.witness.json").read_text())
     ckm_w = json.loads((_ROOT / "computations/standard_model/bring-curve-ckm-closure.witness.json").read_text())
     alp_w = json.loads((_ROOT / "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json").read_text())
+    sub_w = json.loads((_ROOT / "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json").read_text())
 
     gf_gev2_str = ew_w["data"]["fixed_point_solutions_85dps"]["sigma_minus_1_custodial_SU2R"]["G_F_GeV_inv2"]
     alpha_inv_formC_str = alp_w["data"]["fsc3_dyson_all_orders_resummation"]["local_ambient_patch_q0_evaluation"]["A_resum_all_orders_dyson"]
@@ -565,6 +566,21 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        sub_p1 = sub_w["data"]["pillar1_abj_axial_anomaly_85dps"]
+        sub_p2 = sub_w["data"]["pillar2_chiral_helicity_suppression_85dps"]
+        sub_abj_diff = abs(gam_hq_LO - arb(sub_p1["Gamma_pi0_gg_hbar_q_LO_eV"]))
+        sub_remu_diff = abs(R_emu_tree_e4 - arb(sub_p2["R_emu_pi_tree_e4"]))
+        sub_w9_max_diff = max(sub_abj_diff, sub_remu_diff)
+        assertions.append(
+            {
+                "name": "f29_wave9_substrate_abj_and_helicity_match_below_1e_80",
+                "computed": arb_fmt(sub_w9_max_diff, 15),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+            }
+        )
+
         data: dict[str, Any] = {
             "protocol": {
                 "q0Anchor": "proton",
@@ -579,7 +595,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
+                    "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
                 ],
+            },
+            "f29_wave9_discrete_substrate_provenance": {
+                "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+                "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+                "theorems": [
+                    "abj_color_charge_cleared_lock",
+                    "abj_nc3_ninefold_enhancement",
+                    "abj_nc_uniqueness",
+                    "abj_width_pos_and_fpi_antitone",
+                    "helicity_ratio_strict_phase_space_enhancement",
+                    "helicity_ratio_strict_suppression_below_one",
+                ],
+                "abj_gamma_pi0_gg_abs_diff_eV": arb_fmt(sub_abj_diff, 12),
+                "R_emu_pi_tree_e4_abs_diff": arb_fmt(sub_remu_diff, 12),
+                "max_cross_check_abs_diff": arb_fmt(sub_w9_max_diff, 12),
             },
             "symbolic_verification": sym_check,
             "comparison_boundary": COMPARISON_BOUNDARY,

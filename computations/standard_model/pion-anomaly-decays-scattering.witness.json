@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T00:11:05.332665+00:00",
-  "commitSha": "ba1ad0a76801f1f208b67f9acb03fd900040ac33",
+  "computedAt": "2026-12-25T09:29:52.303341+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "assertions": [
     {
       "name": "all_8_symbolic_stage_t2_chiral_pion_identities_zero_defect",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "PSI pionic-H a^- m_pi = 0.0861(9) vs zero-fit TW 0.07807 (-9.33%), strictly below -2 a_0^2 = 0.08968"
+    },
+    {
+      "name": "f29_wave9_substrate_abj_and_helicity_match_below_1e_80",
+      "computed": "2.50512122176504e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 203,
+  "durationMs": 57,
   "computation": "pion-anomaly-decays-scattering",
   "scriptFile": "pion_anomaly_decays_scattering_probe.py",
-  "scriptHash": "fff54245c1ef",
-  "scriptCommitSha": "ba1ad0a76801f1f208b67f9acb03fd900040ac33",
+  "scriptHash": "ea1073ed6c0d",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -134,8 +142,24 @@
       "upstream_qou_witnesses": [
         "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
-        "computations/standard_model/bring-curve-ckm-closure.witness.json"
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
       ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "abj_color_charge_cleared_lock",
+        "abj_nc3_ninefold_enhancement",
+        "abj_nc_uniqueness",
+        "abj_width_pos_and_fpi_antitone",
+        "helicity_ratio_strict_phase_space_enhancement",
+        "helicity_ratio_strict_suppression_below_one"
+      ],
+      "abj_gamma_pi0_gg_abs_diff_eV": "2.50512122177e-85",
+      "R_emu_pi_tree_e4_abs_diff": "1.19195263506e-85",
+      "max_cross_check_abs_diff": "2.50512122177e-85"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

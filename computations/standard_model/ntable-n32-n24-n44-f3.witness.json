@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T11:59:26.344459+00:00",
-  "commitSha": "93823dad861badec68bb7070408c79eedacb9afc",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:40:03.711583+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "n32_kauffman_negative_kink_ptr_eq_theta_inv",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 949,
   "computation": "ntable-n32-n24-n44-f3",
   "scriptFile": "ntable_n32_n24_n44_f3_probe.py",
-  "scriptHash": "abb0cd551d6d",
-  "scriptCommitSha": "93823dad861badec68bb7070408c79eedacb9afc",
+  "scriptHash": "89bc206e0523",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -90,15 +90,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -195,6 +192,37 @@
         }
       },
       "scope_conclusion": "Over any CommRing R with q * q^-1 = 1, [2]_q^2 - h^2 = 4 forces ([2]_q h)^2 = (q^2 - q^-2)^2 = 4 h^2 + h^4, identifying F3's factor 4 as [2]_1^2 = (dim V)^2 = 4 with zero free integer choices and an exact h_0^2 / 4 = 1.0927% higher-order dressing; all three parameter-free forms (Arm_F3A +0.95 sigma, Arm_F3B +1.80 sigma, Arm_F3C +0.13 sigma) span 0.02991 .. 0.03124 within +0.13 .. +1.80 sigma of NuFIT 6.0 0.02981(80) without selection."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: NuFIT 6.0 neutrino mass-squared splittings are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "dm31_sq_NO_ev2": {
+          "value": "0.002513",
+          "uncertainty": "0.000021",
+          "units": "eV^2",
+          "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "dm21_sq_ev2": {
+          "value": "0.0000749",
+          "uncertainty": "0.0000019",
+          "units": "eV^2",
+          "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        },
+        "dm21_sq_over_dm31_sq_NO": {
+          "value": "0.0298050139",
+          "uncertainty": "0.00079603",
+          "units": "dimensionless",
+          "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, DOI:10.1007/JHEP12(2024)216",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:28:35.683785+00:00",
-  "commitSha": "799c382d3286117cfa8673a931028b25ad6c9fef",
+  "computedAt": "2026-12-25T09:30:07.303238+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "assertions": [
     {
       "name": "All 8 SymPy exact VMD, Gounaris-Sakurai, and HVP Jacobian identities have zero defect",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
       "source": "python-flint 105-dps certified ball arithmetic"
+    },
+    {
+      "name": "F29 Wave-9 QOU substrate VMD charge radius & dispersive threshold d match (< 1e-80)",
+      "computed": "5.39140939566745059399948441777428641009193411743393232238702e-87",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 192,
+  "durationMs": 58,
   "computation": "pion-kaon-form-factors-and-amu-hvp-pipi-bridge",
   "scriptFile": "pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py",
-  "scriptHash": "aed0869393e5",
-  "scriptCommitSha": "799c382d3286117cfa8673a931028b25ad6c9fef",
+  "scriptHash": "654e81fbbd7b",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -133,8 +141,21 @@
       "audit_doc": "docs/audits/2026-12-24-pion-kaon-form-factors-and-amu-hvp-pipi-bridge.md",
       "upstream_witnesses": [
         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
-        "computations/standard_model/pion-anomaly-decays-scattering.witness.json"
+        "computations/standard_model/pion-anomaly-decays-scattering.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
       ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "vmd_pion_charge_radius_chiral_lock",
+        "vmd_charge_radius_strict_antitone_in_mrho",
+        "gounaris_sakurai_threshold_normalization"
+      ],
+      "r_pi_VMD_qou_abs_diff": "0",
+      "d_dispersive_threshold_abs_diff": "5.39140939567e-87",
+      "max_cross_check_abs_diff": "5.39140939567e-87"
     },
     "sympy_exact_certificates": {
       "all_zero_defect": true,
@@ -284,7 +305,7 @@
       "out_dps": 85,
       "max_arb_ball_radius": "3.53750e-91"
     },
-    "elapsed_ms": 25349
+    "elapsed_ms": 7719
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

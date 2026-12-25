@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:23:47.619214+00:00",
-  "commitSha": "379cfe0c76d2519b1a74507feab00e00b67461cd",
+  "computedAt": "2026-12-25T10:27:16.317101+00:00",
+  "commitSha": "e3be1a2da3372f9990c64c52327377d2f8de0520",
   "assertions": [
     {
       "name": "sympy_all_6_stage_t2_identities_zero_defect",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66,
+  "durationMs": 93,
   "computation": "lee-quigg-thacker-unitarity-and-ee-ww-bridge",
   "scriptFile": "lee_quigg_thacker_unitarity_and_ee_ww_probe.py",
-  "scriptHash": "941cefb5554c",
-  "scriptCommitSha": "379cfe0c76d2519b1a74507feab00e00b67461cd",
+  "scriptHash": "fd880faa5b92",
+  "scriptCommitSha": "e3be1a2da3372f9990c64c52327377d2f8de0520",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -99,12 +99,14 @@
   "fitted_parameters": 0,
   "selected": "none",
   "lean_module": "QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge",
+  "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateUnitarityAndHelicityClosureBridge.lean",
+  "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-unitarity-and-helicity-closure-bridge.witness.json",
   "precision": {
     "flint_dps": 120,
     "mpmath_crosscheck_dps": 105,
     "output_dps": 85,
     "max_flint_vs_mpmath_diff": "3.54058203627673461287936e-100",
-    "elapsed_ms": 1112
+    "elapsed_ms": 3955
   },
   "sympy_stage_t2_defects": {
     "ym_s2_cancellation_defect": "0",
@@ -295,7 +297,7 @@
     }
   },
   "comparison_boundary_experimental": {
-    "source": "LEP Electroweak Working Group (ALEPH, DELPHI, L3, OPAL), Phys. Rept. 532 (2013) 119 [arXiv:1302.3415]; PDG 2024 (PRD 110, 030001); Lee-Quigg-Thacker (PRD 16 (1977) 1519)",
+    "source": "LEP Electroweak Working Group (ALEPH, DELPHI, L3, OPAL), Phys. Rept. 532 (2013) 119 [arXiv:1302.3415]; PDG 2024 (PRD 110, 030001); LQT (PRD 16 (1977) 1519)",
     "m_p_GeV": "0.93827208943",
     "M_Z_GeV": "91.1876",
     "hbar_c_sq_GeV2_pb": "389379372.1",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:35:07.111453+00:00",
-  "commitSha": "4f619dd228a0d190b1140f5b609b113c639d2609",
+  "computedAt": "2026-12-25T09:16:12.089149+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 73,
   "computation": "landau-levels-cyclotron-dhva-and-aharonov-bohm-bridge",
   "scriptFile": "landau_levels_cyclotron_dhva_and_aharonov_bohm_probe.py",
-  "scriptHash": "853371af1a1e",
-  "scriptCommitSha": "4f619dd228a0d190b1140f5b609b113c639d2609",
+  "scriptHash": "ec3264868fc6",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +199,17 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "N28 4D Yang-Mills uniform-B U(1) gauge holonomy",
+        "ChargeFromStrandLabels (elementary charge e quantization)",
+        "Cal_e / Cal_q / Form-C alpha_EM + Wave-5 a_e"
+      ],
+      "Phi_N_rel_diff_vs_substrate": "4.8309292650636969185e-86",
+      "ell_B_1T_rel_diff_vs_substrate": "4.6847177575073345961e-86"
+    },
     "sympy_stage_t2_defects": {
       "landau_filling_qhe_bridge_defect": 0,
       "dirac_schwinger_lifting_defect": 0,
@@ -209,7 +220,7 @@
     "cross_engine_flint_vs_mpmath_max_rel_err": "1.4338217711e-100",
     "upstream_qou_inputs_85dps": {
       "alpha_inv_formC_from_18978": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
-      "a_e_qou_from_18978": "0.001159652180516646014160579100934305890059197215508968092007074700971941563552440022522",
+      "a_e_qou_from_18978": "0.001159652180516645999444437008744972976878757688605511971254954867753124669474802421539",
       "m_e_kg_from_18978": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31",
       "R_K_ohm_from_19064": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
       "mu_B_J_per_T_from_19064": "9.274010066165117758065418241227374719527138736889576337680459817599119118279366075599e-24",
@@ -226,9 +237,9 @@
     "pillar2_cyclotron_dirac_g2_and_schwinger_ae_85dps": {
       "f_c_per_B_GHz_per_T": "27.99248983551771711340972821190966328518915163278063495201740300802314662569446559692",
       "hbar_omega_c_per_B_ueV_per_T": "115.7676359692200798637463869196256761728200155100948293779755599356608656955281258408",
-      "f_a_per_B_MHz_per_T": "32.46155187584817037913965157787139620011438010703105435271654730527217140235285776854",
-      "qed_dirac_lifting_2_ae_muB_ueV_per_T": "0.13425019148496336620605804441006101",
-      "ground_state_shift_E0_dn_ueV_per_T": "-0.067125095742481683103029022205030503",
+      "f_a_per_B_MHz_per_T": "32.46155187584816996719819364422706312798432925850492645756261365435095778207771927667",
+      "qed_dirac_lifting_2_ae_muB_ueV_per_T": "0.13425019148496336450240506381016955",
+      "ground_state_shift_E0_dn_ueV_per_T": "-0.067125095742481682251202531905084774",
       "cyclotron_2muB_rel_err": "2.2106956062847831980e-86"
     },
     "pillar3_onsager_dhva_ab_and_graphene_85dps": {

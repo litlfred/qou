@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:51:20.259288+00:00",
-  "commitSha": "07c719c8926c99994e236ee5251ff59277c9719e",
+  "computedAt": "2026-12-25T09:15:59.743308+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -162,15 +162,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Exact 2019 SI Stefan-Boltzmann constant 2 pi^5 k_B^4 / (15 h^3 c^2)"
+      "source": "QOUSubstrateCondensedMatterContinuumBridge: exact 2019 SI photon-gas radiation constant 2 pi^5 k_B^4 / (15 h^3 c^2)"
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 139,
   "computation": "quantum-metrology-and-alpha-recoil-bridge",
   "scriptFile": "quantum_metrology_and_alpha_recoil_bridge_probe.py",
-  "scriptHash": "8bffbf3f624c",
-  "scriptCommitSha": "07c719c8926c99994e236ee5251ff59277c9719e",
+  "scriptHash": "ba98f61cd40d",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +199,19 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "Cal_e (m_e_MeV), Cal_q (q0_proton, m_p/m_e), Cal_pi (m_pi_pm_MeV)",
+        "Form-C Bloch B_3 alpha_EM + exact 2019 SI (h, c, e, k_B)"
+      ],
+      "R_K_rel_diff_vs_substrate": "8.4130131437377256261e-86",
+      "K_J_rel_diff_vs_substrate": "5.2511494809379425765e-86",
+      "Z_0_rel_diff_vs_substrate": "4.9717977937747925002e-15",
+      "noncircular_R_inf_m_inv_from_substrate": "10973731.56862455967547359340292430573469005836838865387346753620988882011191017570507",
+      "noncircular_m_e_kg_from_Cal_e": "9.109383713868747429561729044296266153208376522066753069409706456161061356220240114839e-31"
+    },
     "sympy_stage_t2_defects": {
       "si_RK_G0_defect": 0,
       "si_KJ_Phi0_defect": 0,
@@ -216,7 +229,7 @@
       "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
       "alpha_formC": "0.007297352564507416530162889062847127064479233703692831394950340674101376924556301799441",
       "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
-      "a_e_wave5_qou": "0.001159652180516646014160579100934305890059197215508968092007074700971941563552440022522"
+      "a_e_wave5_qou": "0.001159652180516645999444437008744972976878757688605511971254954867753124669474802421539"
     },
     "exact_si2019_quantum_standards_85dps": {
       "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",

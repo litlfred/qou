@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:54:39.821209+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-25T10:53:00.169833+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "n44_closed_tetrahedral_layers_closed_form_edge_dihedral_histogram_exact",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 187,
   "computation": "ntable-tier2-n44-fcc-cluster-n47-f4",
   "scriptFile": "ntable_tier2_n44_fcc_cluster_n47_f4_probe.py",
-  "scriptHash": "6c4cb9f231d8",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "9a71766e9d44",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -82,8 +82,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -916,6 +916,60 @@
           "z_score_sigma_vs_pdg": "-10.84909948"
         },
         "plancherel_algebraic_identity_max_residual_95dps": "1.123602325126127598517403859326082376779605601310603995920917308926491986401759915877e-95"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Evaluated AME2020 binding energies for the 18 alpha-conjugate & magic benchmark nuclides, PDG 2024 Higgs mass, and CODATA 2022 electroweak Fermi scale strictly isolated at the post-prediction comparison boundary; never fitted into QOU N44/N47/F4 derivations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "higgs_boson_mass_m_H_pdg2024": {
+          "value": "125.20",
+          "uncertainty": "0.11",
+          "unit": "GeV",
+          "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+          "role": "experimental_comparison_target_only"
+        },
+        "charged_pion_mass_m_pi_pm_pdg2024": {
+          "value": "139.57039",
+          "uncertainty": "0.00018",
+          "unit": "MeV",
+          "citation": "PDG 2024 (Cal_pi calibration anchor reference)",
+          "role": "experimental_comparison_target_only"
+        },
+        "electron_mass_m_e_codata2022": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 (Cal_e calibration anchor reference)",
+          "role": "experimental_comparison_target_only"
+        },
+        "ame2020_18_alpha_conjugate_and_magic_nuclides": {
+          "value": [
+            "4He",
+            "8Be",
+            "12C",
+            "16O",
+            "20Ne",
+            "24Mg",
+            "28Si",
+            "32S",
+            "36Ar",
+            "40Ca",
+            "48Ca",
+            "56Fe",
+            "56Ni",
+            "90Zr",
+            "100Sn",
+            "120Sn",
+            "132Sn",
+            "208Pb"
+          ],
+          "uncertainty": null,
+          "unit": "MeV",
+          "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; computations/data/ame2020.json)",
+          "role": "experimental_comparison_target_only"
+        }
       }
     }
   },

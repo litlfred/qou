@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T04:20:01.796525+00:00",
-  "commitSha": "9099da50c898ca126242184ba50044f6e0144c7a",
+  "computedAt": "2026-12-25T09:19:47.800844+00:00",
+  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -91,14 +91,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Rigorous flint.arb ball radius and flint-vs-mpmath agreement both below 1e-95 at FLINT_DPS=105"
+    },
+    {
+      "name": "f29_wave8_discrete_substrate_spectral_lock_cross_cert",
+      "computed": "3.772076305e-82",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certified m_a1 (4 pi f_pi^hq and g_A M_p) against QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 60,
   "computation": "weinberg-sum-rules-and-dgmly-pion-splitting-bridge",
   "scriptFile": "weinberg_sum_rules_and_dgmly_pion_splitting_probe.py",
-  "scriptHash": "2a9c843aaa87",
-  "scriptCommitSha": "9099da50c898ca126242184ba50044f6e0144c7a",
+  "scriptHash": "4cb5679fd0e7",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -142,6 +150,13 @@
       "max_arb_ball_radius": "1.2572869e-100",
       "flint_vs_mpmath_max_diff": "4.290388462e-102",
       "max_algebraic_identity_residual": "0e-101"
+    },
+    "f29_wave8_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+      "cross_cert_max_abs_diff": "3.772076305e-82",
+      "tolerance": "1e-80",
+      "status": "certified_exact_chiral_substrate_continuum_law"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

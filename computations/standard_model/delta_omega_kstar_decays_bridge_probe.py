@@ -511,6 +511,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        f29w4_p4 = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json").read_text("utf-8")
+        )["data"]["pillar4_borromean_su6_and_pion_cloud_m1_85dps"]
+        f29w4_m1_diff = abs((arb(8) / arb(25)) * (mu_V_qou**2) - arb(f29w4_p4["mu_DN_isovector_sq"]))
+        assertions.append(
+            {
+                "name": "f29_wave4_discrete_substrate_m1_crosscheck_below_1e_minus_80",
+                "computed": f29w4_m1_diff.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate Borromean M1 law)",
+            }
+        )
+
         data: dict[str, Any] = {
             "policy": {
                 "fitted_parameters": 0,
@@ -521,6 +535,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "lean_module": "QOU.StandardModel.DeltaOmegaKStarDecaysBridge",
                 "numeric_quadrature_calls": 0,
                 "max_flint_arb_radius": max_rad.str(10, radius=False),
+            },
+            "f29_wave4_discrete_substrate_provenance": {
+                "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+                "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+                "mu_DN_isovector_sq_abs_diff": f29w4_m1_diff.str(10, radius=False),
             },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {

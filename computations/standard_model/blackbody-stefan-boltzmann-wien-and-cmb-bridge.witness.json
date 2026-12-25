@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T03:46:07.807507+00:00",
-  "commitSha": "6e8123cc2a9df2248df2c4f0a7ed716576df3d25",
+  "computedAt": "2026-12-25T09:11:51.389558+00:00",
+  "commitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_11_polynomial_defects_zero",
@@ -51,14 +51,22 @@
       "passed": true,
       "tolerance": "1e-102",
       "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 25 observables (max_rad=5.55844e-111)"
+    },
+    {
+      "name": "qou_discrete_mode_counting_substrate_bridge_matches_to_1e_minus_80",
+      "computed": "1.1109034e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 discrete 3D mode-counting & Euler-Maclaurin bridge)"
     }
   ],
   "allPassed": true,
-  "durationMs": 74,
+  "durationMs": 109,
   "computation": "blackbody-stefan-boltzmann-wien-and-cmb-bridge",
   "scriptFile": "blackbody_stefan_boltzmann_wien_and_cmb_probe.py",
-  "scriptHash": "95dde54e657e",
-  "scriptCommitSha": "6e8123cc2a9df2248df2c4f0a7ed716576df3d25",
+  "scriptHash": "5b65fe383aaa",
+  "scriptCommitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -96,6 +104,12 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+    "f29_wave2_substrate_bridge": {
+      "witness": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+      "status": "derived_from_qou_discrete_substrate",
+      "max_rel_err_vs_substrate_bridge": "1.1109034e-85"
+    },
     "precision_config": {
       "work_dps": 110,
       "out_dps": 85,
