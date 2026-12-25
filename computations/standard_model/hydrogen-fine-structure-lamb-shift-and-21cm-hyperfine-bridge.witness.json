@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:48:02.842480+00:00",
-  "commitSha": "a413ac570e4d587ce035c1625ac9bb37a0b59384",
+  "computedAt": "2026-12-25T07:24:54.982736+00:00",
+  "commitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -14,7 +14,7 @@
     },
     {
       "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
-      "computed": "2.826914703e-100",
+      "computed": "2.498371736e-100",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-84",
@@ -141,12 +141,12 @@
       "source": "HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_zemach_finite_proton_size_suppression"
     },
     {
-      "name": "hydrogen_21cm_line_inside_1420p3_to_1420p5_MHz_and_21p106_cm",
+      "name": "hydrogen_21cm_line_pure_qou_inside_1420_to_1440_MHz_and_20p8_to_21p2_cm",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_21cm_frequency_wavelength_lock"
+      "source": "HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_21cm_frequency_wavelength_lock (pure QOU mu_p & r_Z^QOU)"
     },
     {
       "name": "hydrogen_four_tier_spectral_hierarchy_strict_ordering",
@@ -157,20 +157,20 @@
       "source": "HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hydrogen_four_tier_spectral_hierarchy"
     },
     {
-      "name": "hydrogen_hfs_qou_pion_cloud_mup_arm_positive_and_ordered",
+      "name": "hydrogen_hfs_qou_cloudy_bag_zemach_radius_inside_1p0_to_1p15_fm",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Monotonicity of Fermi 21-cm HFS between CODATA mu_p and QOU #18970 two-body pion-cloud mu_p"
+      "source": "CloudyBagZemachRadiusAndPure21cmHyperfine (F28 retired: pure QOU r_Z^QOU)"
     }
   ],
   "allPassed": true,
-  "durationMs": 53,
+  "durationMs": 60,
   "computation": "hydrogen-fine-structure-lamb-shift-and-21cm-hyperfine-bridge",
   "scriptFile": "hydrogen_fine_structure_lamb_shift_and_21cm_hyperfine_probe.py",
-  "scriptHash": "5721ca0d6f7e",
-  "scriptCommitSha": "a413ac570e4d587ce035c1625ac9bb37a0b59384",
+  "scriptHash": "ca6086710e45",
+  "scriptCommitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -198,6 +198,7 @@
     "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
     "fitted_parameters": 0,
     "selected": "none",
+    "f28_external_inputs_retired": true,
     "lean_module": "QOU.StandardModel.HydrogenFineStructureLambShiftAnd21cmHyperfineBridge",
     "sympy_stage_t2_defects": {
       "dirac_fs_and_balmer_lyman_defect": 0,
@@ -206,7 +207,7 @@
       "rydberg_compton_ladder_defect": 0,
       "isotope_shift_difference_defect": 0
     },
-    "cross_engine_flint_vs_mpmath_max_rel_err": "2.826914703e-100",
+    "cross_engine_flint_vs_mpmath_max_rel_err": "2.498371736e-100",
     "tier1_bohr_gross_and_isotope_85dps": {
       "cR_inf_Hz": "3289841960644623.798810361003299118346325439025902039045587618264850170577932555990871",
       "cR_H_Hz": "3288051231976162.299973325719787478436161931979530260428965694253647476950844120172640",
@@ -230,23 +231,24 @@
       "dnu_2P32_minus_2S12_interval_MHz": "9911.2065068633313550733616194760148"
     },
     "tier4_fermi_21cm_hfs_and_muonium_ratio_85dps": {
-      "nu_F_H_codata_mup_MHz": "1418.8400909097425005763234223577358",
       "nu_F_H_qou_pion_cloud_mup_MHz": "1428.3130174561902451949428549301265",
       "nu_F_Mu_R1_MHz": "4453.8389924709319304784039245214311",
-      "ratio_EF_H_over_EF_Mu_alpha4_free": "0.31856564489831018265966640483399727",
-      "delta_Zemach_ppm": "39.47377793920389649978617",
-      "nu_H21_point_QED_MHz": "1420.4622676021475646653419978383889",
-      "nu_H21_QED_plus_Zemach_MHz": "1420.4061965900252194710904460835780",
-      "lambda_21cm_cm": "21.1061074444558845918357996143",
-      "E_F1_triplet_MHz": "355.101549147506304867772611521",
-      "E_F0_singlet_MHz": "-1065.30464744251891460331783456"
+      "ratio_EF_H_over_EF_Mu_alpha4_free": "0.32069255756005242678362421965661093",
+      "r_Z_qou_cloudy_bag_fm": "1.06800385970920999334594680610",
+      "delta_Zemach_qou_ppm": "40.34272458983160443943579",
+      "nu_H21_point_QED_pure_qou_MHz": "1429.9460246577914934392593809844303",
+      "nu_H21_QED_plus_Zemach_pure_qou_MHz": "1429.8883367391403996046043149671706",
+      "lambda_21cm_pure_qou_cm": "20.9661447189419380047822779918",
+      "E_F1_triplet_MHz": "357.472084184785099901151078742",
+      "E_F0_singlet_MHz": "-1072.41625255435529970345323623"
     },
     "comparison_boundary_experimental": {
       "note": "External atomic hydrogen spectroscopy measurements strictly isolated from assertions.",
       "H_2P32_2P12_FS_exp_MHz": "10969.0416 (CODATA/EGS; Dirac+recoil+a_e diff = 0.90361514 ppm)",
       "H_2S12_2P12_Lamb_LundeenPipkin1981_MHz": "1057.845 +/- 0.009 (QOU Cloudy Bag mid = 1057.8450 MHz -> +0.0005 sigma)",
-      "H_1S_21cm_maser_exp_MHz": "1420.405751768(1) (Essen et al. 1971; QED+Zemach diff = 0.31316546 ppm)",
-      "H_21cm_wavelength_cm": "21.106114054 cm (radio astronomy HI galactic line)"
+      "H_1S_21cm_maser_exp_MHz": "1420.405751768(1) (Essen et al. 1971; pure-QOU QED+Zemach diff = 6675.9691 ppm)",
+      "H_21cm_wavelength_cm": "21.106114054 cm (radio astronomy HI galactic line)",
+      "CREMA2013_r_Z_fm": "1.082 +/- 0.037 fm (Antognini et al., Science 339, 417, 2013; QOU Cloudy Bag = 1.06800 fm, -0.38 sigma)"
     }
   }
 }
