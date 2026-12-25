@@ -12742,3 +12742,4 @@ import QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge
 import QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge
 import QOU.StandardModel.QOUSubstrateUnitarityAndHelicityClosureBridge
 import QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge
+import QOU.StandardModel.F3BringDoubletMeanSelection
