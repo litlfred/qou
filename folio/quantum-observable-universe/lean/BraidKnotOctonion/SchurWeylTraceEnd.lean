@@ -24,6 +24,7 @@ module `(Fin (n + 1) → Fin 2) → R` on words, and every operator is a `Module
 namespace QOU.Archimedean.SchurWeylTrace
 
 open QOU.Archimedean.RossoJonesGeneral
+open QOU.IwahoriHecke.TensorMarkovModel (zD markov_cox_eq_quantumTrace')
 
 variable {R : Type*} [CommRing R] {q : R}
 
@@ -1061,3 +1062,167 @@ theorem gamWE_fullTwist (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) 
     have : ElE q n (n + 1 - j) u = 0 := hu
     rw [this]; funext c; simp [ext0]
   exact fullTwistE_pow hq hqn j hj (supp_ext0 u) hE t
+
+/-! ## Dimensions of the standard modules, and the per-module Rosso–Jones formula -/
+
+theorem WPE_one {n : ℕ} : WPE (1 : Module.End R ((Fin (n + 1) → Fin 2) → R)) := by
+  intro a b h
+  rw [ent_one] at h
+  split_ifs at h with hab
+  · rw [hab]
+  · exact absurd rfl h
+
+theorem XlE_one {n : ℕ} (m : ℕ) :
+    XlE (1 : Module.End R ((Fin (n + 1) → Fin 2) → R)) m = LinearMap.id := by
+  refine LinearMap.ext fun u => funext fun a => ?_
+  rw [XlE, opR_apply, LinearMap.id_apply, Finset.sum_eq_single a]
+  · rw [ent_one, if_pos rfl, one_mul]
+  · intro b _ hb
+    rw [ent_one, if_neg fun h => hb (Subtype.ext h).symm, zero_mul]
+  · intro h; exact absurd (Finset.mem_univ a) h
+
+/-- The `q`-weighted weight-space trace `Σ_m q^{2m} T_m(X)`: the quantum trace `tr(W X)` of
+`RossoJonesGeneral.trace_W_eq_sum_T`, written on operators. -/
+noncomputable def qtrE {n : ℕ} (q : R) (X : Module.End R ((Fin (n + 1) → Fin 2) → R)) : R :=
+  ∑ m ∈ Finset.range (n + 1 + 1), (q ^ 2) ^ m * TE X m
+
+/-- The coordinate bridge: `qtrE q γ^p` is the quantum trace `tr(W γ^p)`. -/
+theorem qtrE_gamE_pow (q : R) (n p : ℕ) :
+    qtrE q (gamE q n ^ p) = (QOU.IwahoriHecke.TensorMarkovModel.W q (n + 1) * gam q n ^ p).trace := by
+  rw [trace_W_eq_sum_T, qtrE]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [gamE_pow, TE_opE]
+
+section Field
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+theorem trKE_one (q : 𝕜) {n : ℕ} (m : ℕ) :
+    trKE q (n := n) 1 WPE_one (by rw [one_mul, mul_one]) m
+      = Module.finrank 𝕜 (LinearMap.ker (ElE q n m)) := by
+  rw [trKE]
+  have : (XlE (1 : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)) m).restrict
+      (ker_ElE_inv q WPE_one (by rw [one_mul, mul_one]) m) = LinearMap.id := by
+    apply LinearMap.ext; intro u; apply Subtype.ext
+    show XlE (1 : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)) m u.1 = u.1
+    rw [XlE_one]; rfl
+  rw [this, LinearMap.trace_id]
+
+/-- `C(r, m) = Σ_{j ≤ min(m, r−m)} dim W_{r,j}`. -/
+theorem choose_eq_sum_dimE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    (m : ℕ) (hm : m ≤ n + 1) :
+    ((n + 1).choose m : 𝕜) = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
+      (Module.finrank 𝕜 (WmodE q n j) : 𝕜) := by
+  have h := trace_splitE hq hqn WPE_one (by rw [one_mul, mul_one]) m hm
+  rw [XlE_one, LinearMap.trace_id, Module.finrank_fintype_fun_eq_card, card_St] at h
+  rw [h]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [trKE_one]; rfl
+
+/-- **The dimension of the standard module**: `dim W_{r,j} = C(r, j) − C(r, j − 1)` for
+`2j ≤ r` (`C(r, −1) = 0`). -/
+theorem finrank_WmodE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) [CharZero 𝕜]
+    (j : ℕ) (hj : 2 * j ≤ n + 1) :
+    Module.finrank 𝕜 (WmodE q n j) + (if j = 0 then 0 else (n + 1).choose (j - 1))
+      = (n + 1).choose j := by
+  have h1 := choose_eq_sum_dimE hq hqn j (by omega)
+  rw [min_eq_left (by omega), Finset.sum_range_succ] at h1
+  rcases Nat.eq_zero_or_pos j with h0 | hpos
+  · subst h0
+    simp only [Finset.range_zero, Finset.sum_empty, zero_add] at h1
+    simp only [if_true, add_zero]
+    exact_mod_cast h1.symm
+  · have h2 := choose_eq_sum_dimE hq hqn (j - 1) (by omega)
+    rw [min_eq_left (by omega), show j - 1 + 1 = j by omega] at h2
+    rw [← h2] at h1
+    rw [if_neg (by omega)]
+    exact_mod_cast (by rw [h1]; ring : ((Module.finrank 𝕜 (WmodE q n j) : 𝕜)
+      + ((n + 1).choose (j - 1) : 𝕜)) = ((n + 1).choose j : 𝕜))
+
+/-- **Rosso–Jones per standard module, for the full twists `γ^{rt}`.**
+`tr(W γ^{rt}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · (q^{r(r−1)−2j(r−j+1)})^t · dim W_{r,j}`. -/
+theorem qtrE_fullTwist {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (t : ℕ) :
+    qtrE q (gamE q n ^ ((n + 1) * t))
+      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
+          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
+            (twistScalar q n j ^ t * (Module.finrank 𝕜 (WmodE q n j) : 𝕜)) := by
+  rw [qtrE, qtrace_gamE_pow_split hq hqn]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hj' : 2 * j ≤ n + 1 := by
+    have := Finset.mem_range.mp hj; omega
+  rw [gamWE_fullTwist hq hqn j t hj', map_smul, LinearMap.trace_id, smul_eq_mul]
+
+/-- **The same for every Markov trace with `z_D`**: on any Hecke family, `n ≤ N`,
+`(q² + 1)^r t(Δ^{2t}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · s_j^t · dim W_{r,j}`,
+`Δ² = (s₀ ⋯ s_{n−1})^{n+1}` the full twist. -/
+theorem markov_fullTwistE {q : 𝕜} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+    (hqn : QIntRegular q (n + 1))
+    {B : Type*} [Ring B] [Algebra 𝕜 B] {N : ℕ} {s : ℕ → B}
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s)
+    (tr : B →ₗ[𝕜] 𝕜)
+    (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin 𝕜 (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
+    (hn : n ≤ N) (t : ℕ) :
+    (q ^ 2 + 1) ^ (n + 1) * tr (QOU.IwahoriHecke.JonesNormalForm.cox s n ^ ((n + 1) * t))
+      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
+          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
+            (twistScalar q n j ^ t * (Module.finrank 𝕜 (WmodE q n j) : 𝕜)) := by
+  rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
+    ← qtrE_gamE_pow, qtrE_fullTwist hq hqn t]
+  exact Ring.mul_inverse_cancel_left _ _ (hq1.pow _)
+
+/-- **`tr(γ^p | W_{r,j})` for every `p`** (`2j ≤ r`): `q^{np}` on `W_{r,0}`, and
+`T_j(ρ^p) − T_{j−1}(ρ'^p)` on `W_{r,j}`, `j ≥ 1`, with the periodic-state closed forms `rhoTr`,
+`rho'Tr` of `RossoJonesTorusLink`. No coprimality. -/
+theorem trace_gamWE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p j : ℕ)
+    (hj : 2 * j ≤ n + 1) :
+    LinearMap.trace 𝕜 (WmodE q n j) (gamWE hq n p j)
+      = if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1) := by
+  have hT : ∀ m, TE (gamE q n ^ p) m = T (gam q n ^ p) m := fun m => by rw [gamE_pow, TE_opE]
+  rcases Nat.eq_zero_or_pos j with h0 | hpos
+  · subst h0
+    have h := TE_gamE_pow_split hq hqn p 0 (by omega)
+    rw [Nat.zero_min, zero_add, Finset.sum_range_one, hT, T_zero] at h
+    rw [if_pos rfl, h]
+  · obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    have h1 := TE_gamE_pow_split hq hqn p (i + 1) (by omega)
+    have h2 := TE_gamE_pow_split hq hqn p i (by omega)
+    rw [min_eq_left (by omega), Finset.sum_range_succ, hT] at h1
+    rw [min_eq_left (by omega), hT] at h2
+    rw [if_neg (by omega), Nat.add_sub_cancel, ← T_rho_pow, ← T_rho'_pow]
+    have h3 := T_gam_succ hq n p i
+    rw [← h2] at h1
+    linear_combination h1.symm + h3
+
+/-- **Rosso–Jones per standard module, for every torus link `T(r, p)`**:
+`tr(W γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`, with `tr(γ^p | W_{r,j})`
+given by `trace_gamWE`. -/
+theorem qtrE_gamE_pow_explicit {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    (p : ℕ) :
+    qtrE q (gamE q n ^ p)
+      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
+          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
+            (if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1)) := by
+  rw [qtrE, qtrace_gamE_pow_split hq hqn]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hj' : 2 * j ≤ n + 1 := by have := Finset.mem_range.mp hj; omega
+  rw [trace_gamWE hq hqn p j hj']
+
+/-- The same for every Markov trace with `z_D`, on any Hecke family. -/
+theorem markov_gam_pow_explicitE {q : 𝕜} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+    (hqn : QIntRegular q (n + 1))
+    {B : Type*} [Ring B] [Algebra 𝕜 B] {N : ℕ} {s : ℕ → B}
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s)
+    (tr : B →ₗ[𝕜] 𝕜)
+    (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin 𝕜 (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
+    (hn : n ≤ N) (p : ℕ) :
+    (q ^ 2 + 1) ^ (n + 1) * tr (QOU.IwahoriHecke.JonesNormalForm.cox s n ^ p)
+      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
+          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
+            (if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1)) := by
+  rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
+    ← qtrE_gamE_pow, qtrE_gamE_pow_explicit hq hqn p]
+  exact Ring.mul_inverse_cancel_left _ _ (hq1.pow _)
+
+end Field
