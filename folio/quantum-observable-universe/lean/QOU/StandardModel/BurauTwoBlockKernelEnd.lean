@@ -30,6 +30,12 @@ namespace QOU.StandardModel.BurauTwoBlockKernelEnd
 
 open QOU.MathlibExt.Braid QOU.StandardModel.BurauTwoBlockEnd
 
+/-- Entry `0` of a two-entry vector. -/
+@[simp] theorem vec2_zero {α : Type*} (a b : α) : ![a, b] 0 = a := rfl
+
+/-- Entry `1` of a two-entry vector. -/
+@[simp] theorem vec2_one {α : Type*} (a b : α) : ![a, b] 1 = b := rfl
+
 /-! ## `B₃` half-twist `Δ` and braid relation -/
 
 /-- The half-twist `Δ = σ₀ σ₁ σ₀ ∈ B₃`. -/
@@ -263,7 +269,7 @@ theorem φ_yinv_apply (v : Fin 2 → ℤ) : φ yy⁻¹ v = ![v 0 - v 1, v 0] := 
   have h0 := hv 0
   have h1 := hv 1
   simp only [Module.End.mul_apply, Module.End.one_apply, φ_y_apply] at h0 h1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+  simp only [vec2_zero, vec2_one] at h0 h1
   ext i; fin_cases i <;> simp <;> omega
 
 theorem φ_z_apply (v : Fin 2 → ℤ) : φ zz v = ![-v 0, -v 1] := by
@@ -310,11 +316,11 @@ theorem good_blk_mul (b : Bool) (f : Module.End ℤ (Fin 2 → ℤ)) (hf : Good 
     Good (φ (blk b) * f) := by
   unfold Good at hf ⊢
   cases b
-  · simp only [Module.End.mul_apply, φ_blk_false_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one]
+  · simp only [Module.End.mul_apply, φ_blk_false_apply, vec2_zero,
+      vec2_one]
     omega
-  · simp only [Module.End.mul_apply, φ_blk_true_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one]
+  · simp only [Module.End.mul_apply, φ_blk_true_apply, vec2_zero,
+      vec2_one]
     omega
 
 theorem good_blocks : ∀ (bs : List Bool), bs ≠ [] → Good (φ (blocks bs))
@@ -347,13 +353,13 @@ theorem nf_trivial (r e : ℤ) (bs : List Bool) (f : Bool) (hr : r = 0 ∨ r = 1
     have h10 := congrFun (congrArg (fun F : Module.End ℤ (Fin 2 → ℤ) => F ![1, 0]) h) 1 <;>
     have h11 := congrFun (congrArg (fun F : Module.End ℤ (Fin 2 → ℤ) => F ![0, 1]) h) 1 <;>
     simp only [Module.End.mul_apply, Module.End.one_apply, φ_z_apply, φ_x_apply, φ_y_apply,
-      φ_yinv_apply, Matrix.cons_val_zero, Matrix.cons_val_one, neg_zero,
+      φ_yinv_apply, vec2_zero, vec2_one, neg_zero,
       end_eval_0_neg1, Pi.neg_apply] at h00 h01 h10 h11 <;>
     rcases hP with ⟨hb, rfl⟩ | hG
   all_goals
     first
     | exact ⟨rfl, rfl, hb, rfl⟩
-    | (exfalso; simp only [Module.End.one_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h00 h01 h10 h11; omega)
+    | (exfalso; simp only [Module.End.one_apply, vec2_zero, vec2_one] at h00 h01 h10 h11; omega)
     | (exfalso; unfold Good at hG; omega)
 
 end KernelProof
@@ -556,7 +562,7 @@ theorem trace_beta_mirror {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) 
   rw [trace_fin2_end]
   simp only [Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply,
     Module.End.one_apply, gen0_apply, gen1_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_one]
+    vec2_zero, vec2_one]
   linear_combination (-qi ^ 2 + qi * q - q ^ 2 - 1) * hq
 
 end QOU.StandardModel.BurauTwoBlockKernelEnd
