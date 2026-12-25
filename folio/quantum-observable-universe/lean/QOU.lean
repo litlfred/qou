@@ -12632,3 +12632,4 @@ import QOU.StandardModel.EulerHeisenbergSchwingerAndKleinNishinaBridge
 import QOU.StandardModel.MuoniumPositroniumHFSAndHydrogen1S2SBridge
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
+import QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge
