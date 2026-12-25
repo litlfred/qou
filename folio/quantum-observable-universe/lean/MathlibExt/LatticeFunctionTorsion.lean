@@ -32,7 +32,7 @@ def shift (a : A) : Module.End ℤ (A → ℤ) where
 
 /-- The action of the group ring on functions. -/
 noncomputable def act : AddMonoidAlgebra ℤ A →ₐ[ℤ] Module.End ℤ (A → ℤ) :=
-  AddMonoidAlgebra.lift ℤ A (Module.End ℤ (A → ℤ))
+  AddMonoidAlgebra.lift ℤ (Module.End ℤ (A → ℤ)) A
     { toFun := fun a => shift a.toAdd
       map_one' := by ext f x; simp [shift]
       map_mul' := fun a b => by
@@ -54,14 +54,14 @@ theorem act_mul (D E : AddMonoidAlgebra ℤ A) (f : A → ℤ) : act (D * E) f =
   rw [map_mul]; rfl
 
 /-- On finitely supported functions the action is multiplication. -/
-theorem act_coe (D N : AddMonoidAlgebra ℤ A) : act D (fun x => N x) = fun x => (D * N) x := by
+theorem act_coe (D N : AddMonoidAlgebra ℤ A) : act D (fun x => N.coeff x) = fun x => (D * N).coeff x := by
   induction D using AddMonoidAlgebra.induction_on with
-  | hM a =>
+  | of a =>
     ext x
-    show act (mon a) _ x = (AddMonoidAlgebra.single a 1 * N : AddMonoidAlgebra ℤ A) x
-    rw [act_mon, AddMonoidAlgebra.single_mul_apply, one_mul, neg_add_eq_sub]
-  | hadd f g hf hg => ext x; rw [map_add, LinearMap.add_apply, hf, hg, add_mul]; rfl
-  | hsmul r f hf => ext x; rw [map_smul, LinearMap.smul_apply, hf, smul_mul_assoc]; rfl
+    show act (mon a) _ x = (AddMonoidAlgebra.single a 1 * N : AddMonoidAlgebra ℤ A).coeff x
+    rw [act_mon, AddMonoidAlgebra.coeff_single_mul_apply, one_mul, neg_add_eq_sub]
+  | add f g hf hg => ext x; rw [map_add, LinearMap.add_apply, hf, hg, add_mul]; rfl
+  | smul r f hf => ext x; rw [map_smul, LinearMap.smul_apply, hf, smul_mul_assoc]; rfl
 
 /-- `f` is killed by a non-zero element of the group ring. -/
 def IsTorsion (f : A → ℤ) : Prop := ∃ D : AddMonoidAlgebra ℤ A, D ≠ 0 ∧ act D f = 0
@@ -73,7 +73,7 @@ theorem isTorsion_of_period {f : A → ℤ} {a : A} (ha : a ≠ 0) (h : ∀ x, f
   refine ⟨1 - mon a, fun h0 => ha ?_, ?_⟩
   · have := sub_eq_zero.1 h0
     rw [AddMonoidAlgebra.one_def, mon] at this
-    exact ((Finsupp.single_left_inj one_ne_zero).1 this).symm
+    exact ((AddMonoidAlgebra.single_left_inj one_ne_zero).1 this).symm
   · ext x; rw [act_one_sub_mon, h, sub_self]; rfl
 
 theorem IsTorsion.neg {f : A → ℤ} (hf : IsTorsion f) : IsTorsion (-f) := by
@@ -99,7 +99,7 @@ theorem isTorsion_sum {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (h : �
   Finset.sum_induction _ _ (fun _ _ => IsTorsion.add) isTorsion_zero h
 
 /-- A finitely supported torsion function is zero. -/
-theorem eq_zero_of_isTorsion {N : AddMonoidAlgebra ℤ A} (h : IsTorsion fun x => N x) : N = 0 := by
+theorem eq_zero_of_isTorsion {N : AddMonoidAlgebra ℤ A} (h : IsTorsion fun x => N.coeff x) : N = 0 := by
   obtain ⟨D, hD, h⟩ := h
   rw [act_coe] at h
   have : D * N = 0 := Finsupp.ext fun x => congrFun h x
@@ -114,7 +114,7 @@ variable {R : Type*} [CommRing R] (φ : AddMonoidAlgebra ℤ A →+* R)
 /-- `ρ` is the value at `φ` of the transform of `f`: `D · f = N` is finitely supported, `φ D ≠ 0`,
 and `ρ = φ N / φ D`. -/
 def HasValue (f : A → ℤ) (ρ : R) : Prop :=
-  ∃ D N : AddMonoidAlgebra ℤ A, φ D ≠ 0 ∧ act D f = (fun x => N x) ∧ ρ * φ D = φ N
+  ∃ D N : AddMonoidAlgebra ℤ A, φ D ≠ 0 ∧ act D f = (fun x => N.coeff x) ∧ ρ * φ D = φ N
 
 /-- The value is unique. -/
 theorem HasValue.unique [IsDomain R] {f : A → ℤ} {ρ ρ' : R} (h : HasValue φ f ρ)
@@ -144,7 +144,7 @@ theorem HasValue.neg {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) : HasValue 
   exact ⟨D, -N, hD, by rw [map_neg, hf]; rfl, by rw [map_neg, neg_mul, hρ]⟩
 
 /-- A finitely supported function has the obvious value. -/
-theorem hasValue_coe [Nontrivial R] (N : AddMonoidAlgebra ℤ A) : HasValue φ (fun x => N x) (φ N) :=
+theorem hasValue_coe [Nontrivial R] (N : AddMonoidAlgebra ℤ A) : HasValue φ (fun x => N.coeff x) (φ N) :=
   ⟨1, N, by simp, by rw [map_one]; rfl, by simp⟩
 
 theorem hasValue_sum [IsDomain R] {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (ρ : ι → R)

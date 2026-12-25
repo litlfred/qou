@@ -142,9 +142,9 @@ noncomputable def relCohomologyIsoOfRelDEqZero (h : ∀ n, relD K S n = 0) (n : 
     intro i j
     by_cases hij : i + 1 = j
     · subst hij
-      refine (CochainComplex.of_d _ _ _ i).trans ?_
+      refine (CochainComplex.of_d (V := ModuleCat R) _ _ i).trans ?_
       rw [h]; rfl
-    · exact CochainComplex.of_d_ne _ _ _ hij
+    · exact CochainComplex.of_d_ne _ _ hij
   exact (((relComplex K S).isoHomologyπ _ n rfl (h0 _ _)).symm ≪≫
     (relComplex K S).iCyclesIso n _ rfl (h0 _ _)).toLinearEquiv
 
@@ -189,7 +189,7 @@ def RelHom.onCochains (n : ℕ) : relCochains K S n →ₗ[R] relCochains K' S' 
 
 /-- The map of complexes. -/
 noncomputable def RelHom.onComplex : relComplex K S ⟶ relComplex K' S' :=
-  CochainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (F.onCochains n)) fun n =>
+  CochainComplex.ofHom (fun n => ModuleCat.ofHom (F.onCochains n)) fun n =>
     ModuleCat.hom_ext <| LinearMap.ext fun f => Subtype.ext <|
       map_d F.φ F.ψ F.compat (f : L [⋀^Fin n]→ₗ[R] M)
 

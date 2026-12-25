@@ -54,14 +54,14 @@ variable {Y : AffineSimplicial.{u}}
 
 /-- `a ↦ (a, 0)`. -/
 def inlHom (A B : Sieve Y) : (onSetCpx k A).cpx ⟶ prodCpx k A B :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (LinearMap.inl k _ _)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (LinearMap.inl k _ _)) (fun n => by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     refine Prod.ext (Subtype.ext rfl) (Subtype.ext ?_)
     exact (map_zero (sbd (k := k) (A := Y) n)).symm)
 
 /-- `(a, b) ↦ b`. -/
 def sndHom (A B : Sieve Y) : prodCpx k A B ⟶ (onSetCpx k B).cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (LinearMap.snd k _ _)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (LinearMap.snd k _ _)) (fun n => by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext rfl))
 
 variable (k) in

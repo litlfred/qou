@@ -139,7 +139,7 @@ def ofEntries {n : ℕ} (g : Fin n → Fin n → R) : (Fin n → R) →ₗ[R] Fi
 
 theorem toMatrix_ofEntries {n : ℕ} (g : Fin n → Fin n → R) (i j : Fin n) :
     LinearMap.toMatrix' (ofEntries g) i j = g i j := by
-  simp [LinearMap.toMatrix'_apply, ofEntries]
+  simp [LinearMap.toMatrix'_apply, ofEntries, Pi.single_apply]
 
 /-- A triangular map with ones on the diagonal has determinant one. -/
 theorem det_ofEntries_unitriangular {n : ℕ} {g : Fin n → Fin n → R}

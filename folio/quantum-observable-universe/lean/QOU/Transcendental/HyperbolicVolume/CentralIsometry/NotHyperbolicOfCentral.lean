@@ -20,7 +20,7 @@ namespace QOU.HyperbolicVolume
 connected space whose fibres are the orbits of a free action of a group `G`. If the centre of `G` is not
 trivial, then `X` has no complete hyperbolic structure of finite volume. -/
 theorem not_hyperbolic_of_central {G E X : Type*} [Group G] [TopologicalSpace E] [TopologicalSpace X] [MulAction G E]
-    [ContinuousConstSMul G E] [SimplyConnectedSpace E] [LocPathConnectedSpace E] {P : E → X} (hP : IsCoveringMap P)
+    [ContinuousConstSMul G E] [SimplyConnectedSpace E] [LocallyPathConnectedSpace E] {P : E → X} (hP : IsCoveringMap P)
     (hPs : Function.Surjective P) (hfib : ∀ e e', P e = P e' ↔ ∃ g : G, g • e = e') (hfree : ∀ (g : G) (e : E), g • e = e → g = 1)
     {c : G} (hc : ∀ g, g * c = c * g) (hc1 : c ≠ 1) : ¬ IsHyperbolicOfFiniteVolume X := by
   rintro ⟨q, hq, F, hF, hFX, hv⟩

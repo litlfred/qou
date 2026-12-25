@@ -54,7 +54,7 @@ noncomputable def truncOp (N : ℕ) : A⟦X⟧ →+* Module.End R (Fin N → A) 
     show coeff i (f * g * ofVec v) = coeff i (f * ofVec fun l => coeff l (g * ofVec v))
     rw [mul_assoc, coeff_mul, coeff_mul]
     refine sum_congr rfl fun p hp => ?_
-    have h : p.2 < N := lt_of_le_of_lt (antidiagonal.snd_le hp) i.isLt
+    have h : p.2 < N := lt_of_le_of_lt (Finset.HasAntidiagonal.antidiagonal.snd_le hp) i.isLt
     rw [coeff_ofVec, dif_pos h]
 
 lemma truncOp_apply (N : ℕ) (f : A⟦X⟧) (v : Fin N → A) (i : Fin N) :
@@ -66,7 +66,7 @@ lemma truncOp_congr {N : ℕ} {f g : A⟦X⟧} (h : ∀ k < N, coeff k f = coeff
   refine LinearMap.ext fun v => funext fun i => ?_
   rw [truncOp_apply, truncOp_apply, coeff_mul, coeff_mul]
   refine sum_congr rfl fun p hp => ?_
-  rw [h p.1 (lt_of_le_of_lt (antidiagonal.fst_le hp) i.isLt)]
+  rw [h p.1 (lt_of_le_of_lt (Finset.HasAntidiagonal.antidiagonal.fst_le hp) i.isLt)]
 
 /-- The truncations of all orders determine a power series. -/
 theorem eq_of_truncOp {f g : A⟦X⟧} (h : ∀ N, truncOp R N f = truncOp R N g) : f = g := by

@@ -184,7 +184,7 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
     exact ⟨f, ⟨t, ht, near y hy _ h7, near y hy _ h8⟩, rfl⟩
   -- `ℍ³` is simply connected
   have hUo : IsOpen (upperHalf : Set (Fin 3 → ℝ)) := isOpen_lt continuous_const (continuous_apply 2)
-  haveI : LocPathConnectedSpace X := hUo.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace X := hUo.locPathConnectedSpace
   have hconv : Convex ℝ (upperHalf : Set (Fin 3 → ℝ)) :=
     convex_halfSpace_gt (LinearMap.isLinear (LinearMap.proj (2 : Fin 3))) 0
   haveI : ContractibleSpace X :=

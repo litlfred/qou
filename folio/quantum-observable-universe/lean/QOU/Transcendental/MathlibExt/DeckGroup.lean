@@ -23,8 +23,8 @@ variable {G E X Y : Type*} [Group G] [TopologicalSpace E] [TopologicalSpace X] [
 /-- **Simply connected coverings have the same deck group.** Let `P : E → X` and `q : Y → X` be coverings with `E` and
 `Y` simply connected and locally path connected. If the fibres of `P` are the orbits of a free action of a group `G`,
 then the fibres of `q` are the orbits of a free action of `G` on `Y` by homeomorphisms. -/
-theorem exists_action [SimplyConnectedSpace E] [LocPathConnectedSpace E] [SimplyConnectedSpace Y]
-    [LocPathConnectedSpace Y] {P : E → X} (hP : IsCoveringMap P) {q : Y → X} (hq : IsCoveringMap q)
+theorem exists_action [SimplyConnectedSpace E] [LocallyPathConnectedSpace E] [SimplyConnectedSpace Y]
+    [LocallyPathConnectedSpace Y] {P : E → X} (hP : IsCoveringMap P) {q : Y → X} (hq : IsCoveringMap q)
     (hPs : Function.Surjective P) (hfib : ∀ e e', P e = P e' ↔ ∃ g : G, g • e = e')
     (hfree : ∀ (g : G) (e : E), g • e = e → g = 1) :
     ∃ a : G → Y → Y, (∀ g, Continuous (a g)) ∧ (∀ y, a 1 y = y) ∧ (∀ g h y, a (g * h) y = a g (a h y)) ∧

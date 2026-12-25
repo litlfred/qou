@@ -103,7 +103,7 @@ theorem isTraceFrame_of_matrixUnits [Invertible (2 : R)] {τ : A →ₗ[R] R} {E
         map_add' := fun x y => by rw [star_add, smul_add]
         map_smul' := fun r x => by rw [hs, smul_comm]; rfl } ?_ x
     · simpa only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply,
-        LinearMap.mulRight_apply, ← mul_assoc, one_mul] using h2
+        LinearMap.mulRight_apply, ← mul_assoc, one_mul, LinearMap.coe_mk, AddHom.coe_mk] using h2
     · intro r i j
       change _ = ε • star (s r * E i j)
       have h3 : ∀ t p q, s t * E p q * (s r * E i j) * (s t * E p q) =

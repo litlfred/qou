@@ -222,7 +222,7 @@ theorem part_apply (σ b : List V) (z : List V →₀ k) : part k σ z b = z (σ
 theorem part_app_self (σ : List V) (z : List V →₀ k) : part k σ (app k σ z) = z := by
   ext b
   rw [part_apply]
-  exact mapDomain_apply (List.append_right_injective σ) z b
+  exact mapDomain_apply_of_injective (List.append_right_injective σ) z b
 
 theorem part_eq_zero {σ : List V} {B : Set (List V)} {z : List V →₀ k}
     (hz : z ∈ supported k k B) (h : ∀ b, σ ++ b ∉ B) : part k σ z = 0 := by

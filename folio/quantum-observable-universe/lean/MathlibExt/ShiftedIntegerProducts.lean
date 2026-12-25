@@ -48,6 +48,6 @@ theorem one_sub_mul_factorial_le_prod_abs {K : Type*} [CommRing K] [LinearOrder 
   push_cast
   rw [zero_add]
   refine mul_le_mul_of_nonneg_right ?_ (by linarith)
-  exact Finset.prod_le_prod (fun _ _ => by positivity) fun j _ => by linarith
+  exact Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => by linarith
 
 end Finset

@@ -25,7 +25,7 @@ open Topology
 /-- **On a simply connected space, a locally constant cocycle of transition elements between the
 tiles of a locally finite tiling is a coboundary.** -/
 theorem exists_label_of_cocycle {X J H : Type*} [TopologicalSpace X] [SimplyConnectedSpace X]
-    [LocPathConnectedSpace X] [Group H] (τ : J → Set X) (hτ : ∀ j, IsPreconnected (τ j))
+    [LocallyPathConnectedSpace X] [Group H] (τ : J → Set X) (hτ : ∀ j, IsPreconnected (τ j))
     (hcov : ∀ x, ∃ j, x ∈ τ j) (lab : X → J → J → H)
     (hlab : ∀ x i j k, x ∈ τ i → x ∈ τ j → x ∈ τ k → lab x i j * lab x j k = lab x i k)
     (star : ∀ x, ∃ U, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U, ∀ k, y ∈ τ k → x ∈ τ k ∧

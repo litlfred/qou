@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # On `n` strands the Jimbo braiding commutes with the `U_q(𝔤𝔩_d)` coproducts, over a commutative ring
 

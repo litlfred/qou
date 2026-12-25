@@ -262,8 +262,8 @@ theorem digit_bound (X : ℤ) (hX : 1 < X) (a : ℕ → ℤ) :
       2 * |∑ i ∈ s, a i * X ^ i| < X ^ m := by
   intro s
   induction s using Finset.induction_on_max with
-  | h0 => intro m _ _; simp [pow_pos (by omega : (0 : ℤ) < X)]
-  | step j s hs ih =>
+  | empty => intro m _ _; simp [pow_pos (by omega : (0 : ℤ) < X)]
+  | insert j s hs ih =>
     intro m hm ha
     have hj : j < m := hm j (by simp)
     have hsj := ih j (fun i hi => hs i hi) (fun i hi => ha i (by simp [hi]))
@@ -286,8 +286,8 @@ theorem digits_zero (X : ℤ) (hX : 1 < X) (a : ℕ → ℤ) :
     ∀ s : Finset ℕ, (∀ i ∈ s, 2 * |a i| < X) → ∑ i ∈ s, a i * X ^ i = 0 → ∀ i ∈ s, a i = 0 := by
   intro s
   induction s using Finset.induction_on_max with
-  | h0 => simp
-  | step j s hs ih =>
+  | empty => simp
+  | insert j s hs ih =>
     intro ha h0
     have hjs : j ∉ s := fun h => lt_irrefl _ (hs j h)
     rw [Finset.sum_insert hjs] at h0

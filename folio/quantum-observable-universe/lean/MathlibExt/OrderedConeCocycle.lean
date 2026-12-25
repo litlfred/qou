@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The signed count of the faces of a simplex that contain a point

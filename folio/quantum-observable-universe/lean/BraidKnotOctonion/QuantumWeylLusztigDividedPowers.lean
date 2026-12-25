@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Module
+import Mathlib.Algebra.NoZeroSMulDivisors.Pi
 
 /-!
 # Lusztig's formula with the integral divided powers, and with every term

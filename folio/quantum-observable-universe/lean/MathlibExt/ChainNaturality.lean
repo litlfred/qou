@@ -46,7 +46,7 @@ def cmapOf (h : Hom A Y) : CMap k A Y where
 
 /-- A `CMap` as a map of chain complexes. -/
 def CMap.toHom (φ : CMap k A Y) : fullCpx k A ⟶ fullCpx k Y :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (φ.g n))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (φ.g n))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => φ.comm n y))
 
 section rel
@@ -61,7 +61,7 @@ def subG (h : Carries φ Q Q') (n : ℕ) : Q.N n →ₗ[k] Q'.N n := (φ.g n).re
 
 /-- The map of subcomplexes. -/
 def subHom (h : Carries φ Q Q') : Q.cpx ⟶ Q'.cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (subG φ h n))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (subG φ h n))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (φ.comm n y.1)))
 
 theorem relN_comap_subG (hP : Carries φ P P') (hQ : Carries φ Q Q') (n : ℕ) :
@@ -69,8 +69,7 @@ theorem relN_comap_subG (hP : Carries φ P P') (hQ : Carries φ Q Q') (n : ℕ) 
 
 /-- The map of relative complexes. -/
 def relHom (hP : Carries φ P P') (hQ : Carries φ Q Q') : relCpx P Q ⟶ relCpx P' Q' :=
-  ChainComplex.ofHom _ _ _ _ _ _
-    (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (subG φ hQ n) (relN_comap_subG φ hP hQ n)))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (subG φ hQ n) (relN_comap_subG φ hP hQ n)))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => by
       induction y using Submodule.Quotient.induction_on with
       | H x =>

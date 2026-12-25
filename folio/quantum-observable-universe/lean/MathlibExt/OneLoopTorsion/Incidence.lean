@@ -76,7 +76,7 @@ theorem bijective_incidence [DecidableEq E]
   intro v
   have hv : v = ∑ i, v i • (δ (e i).1 - δ r) := by
     funext l
-    rw [hr, sum_apply, sum_eq_single l]
+    rw [hr, Finset.sum_apply, sum_eq_single l]
     · simp [δ]
     · intro i _ hi
       have : (e l).1 ≠ (e i).1 := fun h => hi (e.injective (Subtype.ext h)).symm

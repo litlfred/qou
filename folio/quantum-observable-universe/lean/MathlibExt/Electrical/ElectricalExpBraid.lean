@@ -89,7 +89,7 @@ def ofDivisible [IsAddTorsionFree A] [DivisibleBy A ℕ] {N : ℕ} (he : e ^ N =
   top := N
   factorial_nsmul n := DivisibleBy.div_cancel _ n.factorial_ne_zero
   eq_zero n hn := by
-    apply nsmul_right_injective n.factorial_ne_zero
+    refine ((AddCommute.all _ _).nsmul_right_inj n.factorial_ne_zero).mp ?_
     simp only [DivisibleBy.div_cancel _ n.factorial_ne_zero, smul_zero]
     exact pow_eq_zero_of_le hn he
 
@@ -114,7 +114,7 @@ end Exp
 variable [IsAddTorsionFree A]
 
 theorem nsmul_cancel {n : ℕ} (hn : n ≠ 0) {x y : A} (h : n • x = n • y) : x = y :=
-  nsmul_right_injective hn h
+  ((AddCommute.all x y).nsmul_right_inj hn).mp h
 
 theorem succ_nsmul (E : DivPow e) (n : ℕ) : (n + 1) • E.pow (n + 1) = E.pow n * e := by
   apply nsmul_cancel n.factorial_ne_zero
@@ -509,9 +509,9 @@ theorem pder_C (x : A) : pder (C x) = 0 := by
   ext n; simp [coeff_pder]
 
 theorem isAddTorsionFree_series [IsAddTorsionFree A] : IsAddTorsionFree A⟦X⟧ where
-  nsmul_right_injective n hn g h hgh := by
+  eq_of_nsmul_eq_nsmul_of_addCommute n hn g h _ hgh := by
     ext m
-    apply nsmul_right_injective hn
+    refine ((AddCommute.all _ _).nsmul_right_inj hn).mp ?_
     simpa only [map_nsmul] using congrArg (coeff m) hgh
 
 theorem eq_one_of_pder_eq_zero [IsAddTorsionFree A] {g : A⟦X⟧} (hg : pder g = 0)
@@ -523,7 +523,8 @@ theorem eq_one_of_pder_eq_zero [IsAddTorsionFree A] {g : A⟦X⟧} (hg : pder g 
     have h := congrArg (coeff n) hg
     rw [coeff_pder, map_zero] at h
     have : coeff (n + 1) g = 0 :=
-      nsmul_right_injective (Nat.succ_ne_zero n) (by simpa using h)
+      eq_of_nsmul_eq_nsmul_of_addCommute (Nat.succ_ne_zero n) (AddCommute.all (coeff (n + 1) g) 0)
+        (by simpa using h)
     rw [this, coeff_one, if_neg (Nat.succ_ne_zero n)]
 
 theorem mul_inv_three {B : Type*} [Ring B] {x x' y y' z z' : B} (hx : x * x' = 1)
@@ -588,19 +589,19 @@ theorem cleared_eq_zero {t : k} {e f : A} (h : SerrePair t e f) (E : DivPow e) (
   have key : E'.exp a' * F'.exp (C b : k⟦X⟧) * E'.exp c'
       = F'.exp (C b * c' * Si) * E'.exp S * F'.exp (a' * C b * Si) := by
     obtain ⟨U, hL, hR⟩ := core hP E' F' (δ := pder) pder_mul
-      (d⁄dX (R := k)).toLinearMap.toAddMonoidHom
+      ((PowerSeries.derivative (R := k))).toLinearMap.toAddMonoidHom
       (fun x y => by
-        have := (d⁄dX (R := k)).leibniz x y
+        have := ((PowerSeries.derivative (R := k))).leibniz x y
         simp only [smul_eq_mul] at this
         change (PowerSeries.derivative (R := k)) (x * y) = (PowerSeries.derivative (R := k)) x * y + x * (PowerSeries.derivative (R := k)) y
         rw [this]; ring)
       (fun x => by
         ext n
-        change _ = coeff n (PowerSeries.map η (d⁄dX (R := k) x))
+        change _ = coeff n (PowerSeries.map η ((PowerSeries.derivative (R := k)) x))
         rw [hal, coeff_pder, PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_derivative,
           map_mul, nsmul_eq_mul, map_add, map_natCast, map_one, ← Nat.cast_succ,
           (Nat.cast_commute (n + 1) _).eq])
-      (fun n => pder_C _) (fun n => pder_C _) (derivative_C t) (derivative_C b) (a := a') (b := C b) (c := c') (S := S) rfl hu
+      (fun n => pder_C _) (fun n => pder_C _) derivative_C derivative_C (a := a') (b := C b) (c := c') (S := S) rfl hu
       hβ hα
     refine eq_of_core pder_mul hL hR (V := F'.exp (-(a' * C b * Si)) * E'.exp (-S)
       * F'.exp (-(C b * c' * Si))) ?_ ?_ ?_

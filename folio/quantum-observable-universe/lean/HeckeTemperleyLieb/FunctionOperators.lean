@@ -77,6 +77,13 @@ theorem ent_mul (M N : Op R X) (x y : X) : ent (M * N) x y = ∑ z, ent M x z * 
 theorem Op.ext_ent {M N : Op R X} (h : ∀ x y, ent M x y = ent N x y) : M = N :=
   Op.ext fun f x => by rw [Op.apply_eq, Op.apply_eq]; exact Finset.sum_congr rfl fun y _ => by rw [h]
 
+theorem toMatrix'_eq_ent (M : Op R X) (x y : X) :
+    LinearMap.toMatrix' (M : (X → R) →ₗ[R] (X → R)) x y = ent M x y := by
+  rw [LinearMap.toMatrix'_apply]
+  have hs : (Pi.single y 1 : X → R) = Sp.single y := funext fun z => by
+    simp [Sp.single, Pi.single_apply]
+  exact congrArg (fun v => M v x) hs
+
 /-- The determinant commutes with ring homomorphisms. -/
 theorem Op.map_det {S : Type*} [CommRing S] (φ : R →+* S) {T : Op R X} {T' : Op S X} (h : ∀ x y, φ (ent T x y) = ent T' x y) :
     φ T.det = T'.det := by
@@ -85,21 +92,20 @@ theorem Op.map_det {S : Type*} [CommRing S] (φ : R →+* S) {T : Op R X} {T' : 
   rw [h1, h2, RingHom.map_det]
   congr 1
   ext x y
-  exact (congrArg φ (LinearMap.toMatrix'_apply (T : (X → R) →ₗ[R] (X → R)) x y)).trans
-    ((h x y).trans (LinearMap.toMatrix'_apply (T' : (X → S) →ₗ[S] (X → S)) x y).symm)
+  exact (congrArg φ (toMatrix'_eq_ent T x y)).trans ((h x y).trans (toMatrix'_eq_ent T' x y).symm)
 
 /-- The determinant as a sum over permutations of the coefficients. -/
 theorem Op.det_eq_sum (T : Op R X) : T.det = ∑ π : Equiv.Perm X, Equiv.Perm.sign π • ∏ x, ent T (π x) x := by
   have h1 : T.det = (LinearMap.toMatrix' (T : (X → R) →ₗ[R] (X → R))).det := (LinearMap.det_toMatrix' _).symm
   rw [h1, (LinearMap.toMatrix' (T : (X → R) →ₗ[R] (X → R))).det_apply]
-  exact Finset.sum_congr rfl fun π _ => congrArg _ (Finset.prod_congr rfl fun x _ => LinearMap.toMatrix'_apply _ _ _)
+  exact Finset.sum_congr rfl fun π _ => congrArg _ (Finset.prod_congr rfl fun x _ => toMatrix'_eq_ent _ _ _)
 
 /-- The trace is the sum of the coefficients on the diagonal. -/
 theorem Op.trace_eq_sum (T : Op R X) : LinearMap.trace R _ T = ∑ x, ent T x x := by
   have h1 := LinearMap.trace_eq_matrix_trace R (Pi.basisFun R X) (T : (X → R) →ₗ[R] (X → R))
   rw [LinearMap.toMatrix_eq_toMatrix'] at h1
   refine h1.trans (Finset.sum_congr rfl fun x _ => ?_)
-  exact LinearMap.toMatrix'_apply _ _ _
+  exact toMatrix'_eq_ent _ _ _
 
 theorem Op.det_upper [LinearOrder X] (T : Op R X) (h : ∀ x y, y < x → ent T x y = 0) : T.det = ∏ x, ent T x x := by
   rw [Op.det_eq_sum, Finset.sum_eq_single 1]
@@ -128,8 +134,7 @@ theorem Op.det_tr (T : Op R X) : T.tr.det = T.det := by
   rw [h1, h1 T, ← (LinearMap.toMatrix' (T : (X → R) →ₗ[R] (X → R))).det_transpose]
   congr 1
   ext x y
-  exact (LinearMap.toMatrix'_apply (T.tr : (X → R) →ₗ[R] (X → R)) x y).trans
-    ((T.ent_tr x y).trans (LinearMap.toMatrix'_apply (T : (X → R) →ₗ[R] (X → R)) y x).symm)
+  exact (toMatrix'_eq_ent T.tr x y).trans ((T.ent_tr x y).trans (toMatrix'_eq_ent T y x).symm)
 
 theorem Op.det_lower [LinearOrder X] (T : Op R X) (h : ∀ x y, x < y → ent T x y = 0) : T.det = ∏ x, ent T x x := by
   rw [← T.det_tr, T.tr.det_upper fun x y hxy => (T.ent_tr x y).trans (h y x hxy)]
@@ -196,7 +201,7 @@ theorem trace_op2 (a b c d : R) : LinearMap.trace R _ (op2 a b c d) = a + d := b
 theorem det_op2 (a b c d : R) : (op2 a b c d).det = a * d - b * c := by
   have h1 : (op2 a b c d).det = (LinearMap.toMatrix' (op2 a b c d : (Fin 2 → R) →ₗ[R] (Fin 2 → R))).det := (LinearMap.det_toMatrix' _).symm
   have h2 : ∀ x y, LinearMap.toMatrix' (op2 a b c d : (Fin 2 → R) →ₗ[R] (Fin 2 → R)) x y = ent (op2 a b c d) x y :=
-    fun x y => LinearMap.toMatrix'_apply _ _ _
+    fun x y => toMatrix'_eq_ent _ _ _
   rw [h1, (LinearMap.toMatrix' (op2 a b c d : (Fin 2 → R) →ₗ[R] (Fin 2 → R))).det_fin_two, h2, h2, h2, h2]
   simp [ent, op2_apply, Sp.single_apply]
 

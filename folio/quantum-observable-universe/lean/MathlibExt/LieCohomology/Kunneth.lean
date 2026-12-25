@@ -242,7 +242,7 @@ theorem components_bijective : Bijective (components R P Q M n) := by
       refine wedge_mixed_eq_zero (g c) (fun h => hc (Subtype.ext ?_))
         ((splitEquiv (Finset.mem_antidiagonal.mp c.2)).trans
           (splitEquiv (Finset.mem_antidiagonal.mp a.2)).symm) x y
-      exact (Finset.antidiagonal_congr a.2 c.2).mpr h |>.symm
+      exact (Finset.HasAntidiagonal.antidiagonal_congr a.2 c.2).mpr h |>.symm
     · simp
 
 variable (R P Q M n) in

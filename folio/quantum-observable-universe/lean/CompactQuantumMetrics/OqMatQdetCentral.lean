@@ -5,6 +5,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FinCases
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.AlgebraicSubstrate.OqMat
 section QdetCentral3
 variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ}

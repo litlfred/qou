@@ -36,7 +36,7 @@ theorem exists_simplex_lift {n : ℕ} {G : Gluing n} {q : H3 → GluedSimplices 
     · subst h; rw [zero_add] at hab; subst hab; linarith
     · nlinarith
   haveI : ContractibleSpace IdealSimplex := hS.contractibleSpace ⟨x₀.1, x₀.2⟩
-  haveI : LocPathConnectedSpace IdealSimplex := hS.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace IdealSimplex := hS.locPathConnectedSpace
   obtain ⟨s, ⟨h0, h1⟩, -⟩ := hq.cov.existsUnique_continuousMap_lifts
     ⟨fun x : IdealSimplex => (Quot.mk _ (i, x) : GluedSimplices G), continuous_quot_mk.comp (by fun_prop)⟩ x₀ y₀ h
   exact ⟨s, s.continuous, h0, congrFun h1⟩

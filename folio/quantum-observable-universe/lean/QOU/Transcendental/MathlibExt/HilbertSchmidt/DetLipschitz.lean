@@ -70,7 +70,7 @@ theorem norm_det_one_add_sub_le (e : OrthonormalBasis κ 𝕜 V) (X Y : V →ₗ
   calc ∏ j, (if j = i then ‖(e i + X (e i)) - (e i + Y (e i))‖
         else max ‖e j + X (e j)‖ ‖e j + Y (e j)‖)
       ≤ ∏ j, ((if j = i then ‖X (e i) - Y (e i)‖ else 1) * Real.exp (a j)) :=
-        Finset.prod_le_prod (fun j _ => by split_ifs <;> positivity) fun j _ => hg j
+        Finset.prod_le_prod₀ (fun j _ => by split_ifs <;> positivity) fun j _ => hg j
     _ = ‖X (e i) - Y (e i)‖ * Real.exp (∑ k, a k) := by
         rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _),
           Real.exp_sum]

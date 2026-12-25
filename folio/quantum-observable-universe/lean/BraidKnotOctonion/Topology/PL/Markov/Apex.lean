@@ -59,7 +59,7 @@ theorem eventually_disjoint_tri (hK : IsClosed K) (h : Disjoint (convexHull ℝ 
       Disjoint (convexHull ℝ {q.1, q.2.1, q.2.2}) K := by
   have key : ∀ᶠ q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) in 𝓝 (u, v, w),
       ∀ k ∈ stdSimplex ℝ (Fin 3), k 0 • q.1 + k 1 • q.2.1 + k 2 • q.2.2 ∈ Kᶜ := by
-    refine (isCompact_stdSimplex (Fin 3)).eventually_forall_of_forall_eventually fun k hk => ?_
+    refine (isCompact_stdSimplex ℝ (Fin 3)).eventually_forall_of_forall_eventually fun k hk => ?_
     refine near_of_continuous
       (f := fun z : ((Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) × (Fin 3 → ℝ) =>
         z.2 0 • z.1.1 + z.2 1 • z.1.2.1 + z.2 2 • z.1.2.2) (P := (· ∈ Kᶜ)) (by fun_prop)

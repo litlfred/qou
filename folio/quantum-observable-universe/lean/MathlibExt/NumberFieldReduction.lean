@@ -60,7 +60,7 @@ theorem norm_le_of_forall_le {q : ℝ} (hq : 0 ≤ q) {x y : mixedSpace K}
     mixedEmbedding.norm x ≤ q ^ Module.finrank ℚ K * mixedEmbedding.norm y := by
   simp only [mixedEmbedding.norm_apply]
   calc ∏ w, normAtPlace w x ^ w.mult ≤ ∏ w, (q * normAtPlace w y) ^ w.mult :=
-        Finset.prod_le_prod (fun w _ => pow_nonneg (normAtPlace_nonneg w x) _)
+        Finset.prod_le_prod₀ (fun w _ => pow_nonneg (normAtPlace_nonneg w x) _)
           fun w _ => pow_le_pow_left₀ (normAtPlace_nonneg w x) (h w) _
     _ = q ^ Module.finrank ℚ K * ∏ w, normAtPlace w y ^ w.mult := by
         simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, sum_mult_eq]

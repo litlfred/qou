@@ -80,7 +80,7 @@ lemma cycleMins_inv (σ : Perm α) : cycleMins σ⁻¹ = cycleMins σ := by
 theorem card_cycleMins (σ : Perm α) :
     (cycleMins σ).card = σ.cycleType.card + (Fintype.card α - σ.support.card) := by
   -- split the minima into fixed points and the rest
-  have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
+  have hsplit := Finset.card_filter_add_card_filter_not
     (s := cycleMins σ) (fun r => r ∈ σ.support)
   -- every fixed point is a minimum: its cycle is itself
   have hfix : (cycleMins σ).filter (fun r => r ∉ σ.support) = σ.supportᶜ := by

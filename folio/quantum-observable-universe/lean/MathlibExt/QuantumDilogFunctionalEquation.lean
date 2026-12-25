@@ -10,6 +10,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Positivity
+import Mathlib.RingTheory.PowerSeries.Exp
 
 /-!
 # Kirillov, Proposition 2: functional equations of the quantum dilogarithm
@@ -227,11 +228,11 @@ theorem coeff_rescale_ev (g f : K⟦X⟧) : ev (rescale q g) f = rescale q (ev g
   refine sum_congr rfl fun k _ => ?_
   rw [coeff_smul, coeff_smul, ← map_pow, coeff_rescale, smul_eq_mul, smul_eq_mul]; ring
 
-theorem derivative_ev {g : K⟦X⟧} (hg : Ord 1 g) (f : K⟦X⟧) : (PowerSeries.derivative (R := K)) (ev g f) = ev g (d⁄dX (R := K) f) * (PowerSeries.derivative (R := K)) g := by
+theorem derivative_ev {g : K⟦X⟧} (hg : Ord 1 g) (f : K⟦X⟧) : (PowerSeries.derivative (R := K)) (ev g f) = ev g ((PowerSeries.derivative (R := K)) f) * (PowerSeries.derivative (R := K)) g := by
   ext n
-  have h1 : coeff n (d⁄dX (R := K) (ev g f)) = coeff n (d⁄dX (R := K) (ev g ((trunc (n + 2) f : Polynomial K) : K⟦X⟧))) := by
+  have h1 : coeff n ((PowerSeries.derivative (R := K)) (ev g f)) = coeff n ((PowerSeries.derivative (R := K)) (ev g ((trunc (n + 2) f : Polynomial K) : K⟦X⟧))) := by
     rw [coeff_derivative, coeff_derivative, coeff_ev_congr fun k hk => (coeff_trunc_eq f hk).symm]
-  have h2 : coeff n (ev g (d⁄dX (R := K) f) * (PowerSeries.derivative (R := K)) g) =
+  have h2 : coeff n (ev g ((PowerSeries.derivative (R := K)) f) * (PowerSeries.derivative (R := K)) g) =
       coeff n (ev g ((Polynomial.derivative (trunc (n + 2) f) : Polynomial K) : K⟦X⟧) * (PowerSeries.derivative (R := K)) g) := by
     rw [coeff_mul, coeff_mul]
     refine sum_congr rfl fun p hp => ?_
@@ -290,7 +291,7 @@ theorem coeff_zero_qLi : coeff 0 (qLi u) = 0 := by rw [qLi, coeff_mk]
 
 theorem coeff_one_qLi : coeff 1 (qLi u) = ((u 0)⁻¹ : Kˣ) := by rw [qLi, coeff_mk]; simp
 
-theorem coeff_derivative_qLi (n : ℕ) : coeff n (d⁄dX (R := K) (qLi u)) = ((u n)⁻¹ : Kˣ) := by
+theorem coeff_derivative_qLi (n : ℕ) : coeff n ((PowerSeries.derivative (R := K)) (qLi u)) = ((u n)⁻¹ : Kˣ) := by
   have h2 : algebraMap ℚ K (1 / (n + 1)) * ((n : K) + 1) = 1 := by
     have : (algebraMap ℚ K ((n : ℚ) + 1)) = (n : K) + 1 := by simp
     rw [← this, ← map_mul, one_div, inv_mul_cancel₀ (by positivity), map_one]
@@ -318,7 +319,7 @@ theorem derivative_qExp : (PowerSeries.derivative (R := K)) (qExp u) = (PowerSer
   rw [← sub_eq_zero]
   set M := (PowerSeries.derivative (R := K)) (qLi u) with hM
   set G := (PowerSeries.derivative (R := K)) (qExp u) - M * qExp u with hG
-  have h1 : ∀ f : K⟦X⟧, (PowerSeries.derivative (R := K)) (rescale q f) = C q * rescale q (d⁄dX (R := K) f) := fun f => by
+  have h1 : ∀ f : K⟦X⟧, (PowerSeries.derivative (R := K)) (rescale q f) = C q * rescale q ((PowerSeries.derivative (R := K)) f) := fun f => by
     ext n; rw [coeff_derivative, coeff_rescale, coeff_C_mul, coeff_rescale, coeff_derivative]; ring
   have h2 : (1 - X) * (M - C q * rescale q M) = 1 := by
     have : M - C q * rescale q M = PowerSeries.mk fun _ => 1 := by

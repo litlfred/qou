@@ -56,7 +56,7 @@ theorem conductor_dvd {χ : DirichletCharacter R N} {M : ℕ} (h : χ.FactorsThr
     χ.conductor ∣ M := by
   have hc := χ.factorsThrough_conductor
   set f := χ.conductor
-  have hf0 : f ≠ 0 := χ.conductor_ne_zero (NeZero.ne N)
+  have hf0 : f ≠ 0 := χ.conductor_ne_zero
   have hg : χ.FactorsThrough (Nat.gcd M f) := by
     have hd : Nat.gcd M f ∣ N := (Nat.gcd_dvd_right _ _).trans hc.dvd
     rw [DirichletCharacter.factorsThrough_iff_ker_unitsMap hd]

@@ -46,7 +46,7 @@ variable {K : Type*} [CommRing K]
 /-! ## 1. A window on Laurent polynomials -/
 
 /-- Every exponent of `p` lies in `[a, b]`. -/
-def Win (a b : ℤ) (p : K[T;T⁻¹]) : Prop := ∀ i ∈ p.support, a ≤ i ∧ i ≤ b
+def Win (a b : ℤ) (p : K[T;T⁻¹]) : Prop := ∀ i ∈ p.coeff.support, a ≤ i ∧ i ≤ b
 
 theorem Win.zero (a b : ℤ) : Win a b (0 : K[T;T⁻¹]) := by simp [Win]
 
@@ -60,7 +60,7 @@ theorem Win.add {a b : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win a b r
   exacts [hp i h, hr i h]
 
 theorem Win.neg {a b : ℤ} {p : K[T;T⁻¹]} (hp : Win a b p) : Win a b (-p) := by
-  intro i hi; rw [Finsupp.support_neg] at hi; exact hp i hi
+  intro i hi; rw [AddMonoidAlgebra.coeff_neg, Finsupp.support_neg] at hi; exact hp i hi
 
 theorem Win.sub {a b : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win a b r) :
     Win a b (p - r) := by
@@ -69,7 +69,7 @@ theorem Win.sub {a b : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win a b r
 theorem Win.mul {a b c d : ℤ} {p r : K[T;T⁻¹]} (hp : Win a b p) (hr : Win c d r) :
     Win (a + c) (b + d) (p * r) := by
   intro i hi
-  obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_add.mp (AddMonoidAlgebra.support_mul p r hi)
+  obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_add.mp (AddMonoidAlgebra.support_coeff_mul_subset p r hi)
   exact ⟨add_le_add (hp x hx).1 (hr y hy).1, add_le_add (hp x hx).2 (hr y hy).2⟩
 
 theorem Win.T (k : ℤ) : Win k k (T k : K[T;T⁻¹]) := by

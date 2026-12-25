@@ -67,7 +67,7 @@ theorem eq_of_len_le {V W : Submodule R M} (h : V ≤ W) (h' : len W ≤ len V) 
 /-- Kernel and image. -/
 theorem len_ker_add (g : M →ₗ[R] M') (V : Submodule R M) :
     len V = len (V ⊓ LinearMap.ker g) + len (V.map g) := by
-  haveI : IsNoetherian R (V.map g) := isNoetherian_of_surjective _ (g.submoduleMap V)
+  haveI : IsNoetherian R (V.map g) := isNoetherian_of_surjective (g.submoduleMap V)
     (LinearMap.range_eq_top.2 (g.submoduleMap_surjective V))
   haveI : IsArtinian R (V.map g) := isArtinian_of_surjective _ (g.submoduleMap V)
     (g.submoduleMap_surjective V)

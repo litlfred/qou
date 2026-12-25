@@ -33,7 +33,9 @@ theorem pow_eq_zero_of_le {τ : F →ₗ[R] F} {x : F} {k l : ℕ} (h : k ≤ l)
 theorem exists_pow_rTensor_eq_zero {ι : V →ₗ[R] F} {τ : F →ₗ[R] F} {K : Submodule R V}
     (h : ∀ x ∈ K, ∃ k : ℕ, (τ ^ k) (ι x) = 0) (z : K ⊗[R] W) :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ((τ ^ k) ∘ₗ ι).rTensor W (K.subtype.rTensor W z) = 0 := by
-  refine TensorProduct.induction_on z ⟨0, fun k _ => by rw [map_zero, map_zero]⟩ (fun x y => ?_) ?_
+  refine TensorProduct.induction_on
+    (motive := fun z => ∃ k₀ : ℕ, ∀ k ≥ k₀, ((τ ^ k) ∘ₗ ι).rTensor W (K.subtype.rTensor W z) = 0)
+    z ⟨0, fun k _ => by rw [map_zero, map_zero]⟩ (fun x y => ?_) ?_
   · obtain ⟨k₀, hk⟩ := h x.1 x.2
     refine ⟨k₀, fun k hk' => ?_⟩
     rw [LinearMap.rTensor_tmul, LinearMap.rTensor_tmul]

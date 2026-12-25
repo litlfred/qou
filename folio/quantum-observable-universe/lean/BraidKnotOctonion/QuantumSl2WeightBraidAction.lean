@@ -2,6 +2,9 @@ import BraidKnotOctonion.QuantumSl2WeightRMatrix
 import BraidKnotOctonion.QuantumSl2IrrepEnd
 import HeckeTemperleyLieb.YangBaxterBraidAction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hexagons, and the braid group action on tensor powers of any weight module of `U_q(sl₂)`
 

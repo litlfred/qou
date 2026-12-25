@@ -35,8 +35,8 @@ namespace QOU.Springer
 lemma sum_le_csum {c : ℕ → ℕ} (hc : Antitone c) (T : Finset ℕ) :
     ∑ j ∈ T, c j ≤ csum c T.card := by
   induction T using Finset.induction_on_max with
-  | h0 => simp
-  | step a s h ih =>
+  | empty => simp
+  | insert a s h ih =>
     have ha : a ∉ s := fun h' => lt_irrefl _ (h a h')
     rw [Finset.sum_insert ha, Finset.card_insert_of_notMem ha, csum_succ, add_comm]
     have h1 : s.card ≤ a := by

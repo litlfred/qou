@@ -40,15 +40,15 @@ theorem haagDual_types (X Y : Type u) : HaagDual X Y := by
   intro F hF
   by_cases hY : Nonempty Y
   · obtain ⟨y₀⟩ := hY
-    refine ⟨fun x => (F (x, y₀)).1, ?_⟩
-    funext p
+    refine ⟨TypeCat.ofHom fun x => (F (x, y₀)).1, ?_⟩
+    ext p
     obtain ⟨x, y⟩ := p
-    have h := congrFun (hF (fun _ => y)) (x, y₀)
+    have h := congrFun (hF (TypeCat.ofHom fun _ => y)) (x, y₀)
     simp only [types_comp_apply, whiskerLeft_apply] at h
     rw [whiskerRight_apply]
     exact h.symm
   · refine ⟨𝟙 X, ?_⟩
-    funext p
+    ext p
     exact (hY ⟨p.2⟩).elim
 
 /-! ## Free modules over a commutative ring -/

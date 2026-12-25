@@ -51,7 +51,7 @@ theorem sum_level_excess (s : Finset (ℕ × ℕ)) (k : ℕ) :
     refine (sum_subset inter_subset_right fun c hc hn => ?_).symm
     have : ¬ level c ≤ k := fun h => hn (mem_inter.2 ⟨mem_cellsLE.2 h, hc⟩)
     omega
-  have h3 := sum_inter_add_sum_diff (cellsLE k) s fun c => k + 1 - level c
+  have h3 := sum_inter_add_sum_sdiff (cellsLE k) s fun c => k + 1 - level c
   rw [deficit]
   omega
 

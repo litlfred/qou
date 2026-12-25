@@ -59,7 +59,7 @@ theorem exists_form_ne_zero {ι : Type*} {x : R} (hx : x ≠ 0) :
     rw [Fintype.linearIndependent_iff] at hv
     refine hφ ?_
     have h := hv (fun i : Fin (k + 1) => x * ((-1) ^ (i : ℕ) * φ (i.removeNth v))) ?_ 0
-    · simpa [Fin.removeNth_zero] using h
+    · simpa [Fin.removeNth_zero, Fin.tail_def, Function.comp_def] using h
     · funext a
       have ha := hne (coordWedge φ a)
       rw [coordWedge_apply, Finset.mul_sum] at ha

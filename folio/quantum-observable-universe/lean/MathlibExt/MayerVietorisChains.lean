@@ -150,7 +150,7 @@ theorem mv_exact_middle (A B : Sieve Y) (n : ℕ) (y : onSet (k := k) A n × onS
 variable (k) in
 /-- `x ↦ (x, -x)` as a chain map. -/
 def mvFHom (A B : Sieve Y) : (onSetCpx k (A.inf B)).cpx ⟶ prodCpx k A B :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (mvF A B n)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (mvF A B n)) (fun n => by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
     · rfl
@@ -159,7 +159,7 @@ def mvFHom (A B : Sieve Y) : (onSetCpx k (A.inf B)).cpx ⟶ prodCpx k A B :=
 variable (k) in
 /-- `(a, b) ↦ a + b` as a chain map. -/
 def mvGHom (A B : Sieve Y) : prodCpx k A B ⟶ (smallCpx k A B).cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (mvG A B n)) (fun n => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (mvG A B n)) (fun n => by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
     exact map_add (sbd n) x.1.1 x.2.1)
 
@@ -195,7 +195,7 @@ theorem fullCpx_d (n : ℕ) : (fullCpx k Y).d (n + 1) n = ModuleCat.ofHom (sbd n
 variable (k) in
 /-- The inclusion of a subcomplex. -/
 def SubCpx.incl (P : SubCpx k Y) : P.cpx ⟶ fullCpx k Y :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (P.N n).subtype)
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (P.N n).subtype)
     (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 variable {U : Sieve Y} (hU : ∀ {n : ℕ} (σ : Y.S n), ∃ r, Leb U σ r)
@@ -207,8 +207,7 @@ def smallU : SubCpx k Y := ⟨fun n => Csm U k n, fun _ _ h => sbd_mem_Csm h⟩
 include hU in
 /-- The retraction `ρ` as a chain map onto the small chains. -/
 def ρHom : fullCpx k Y ⟶ (smallU k U).cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _
-    (fun n => ModuleCat.ofHom ((ρ U n).codRestrict _ (ρ_mem hU n)))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom ((ρ U n).codRestrict _ (ρ_mem hU n)))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (sbd_ρ n y)))
 
 /-- `D` as data for a null-homotopic map. -/

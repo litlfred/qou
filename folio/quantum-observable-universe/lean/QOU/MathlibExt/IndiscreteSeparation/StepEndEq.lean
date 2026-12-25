@@ -38,8 +38,8 @@ theorem sum_increment (a : Fin (n + 1) → ℝ) (G : ℝ → ℝ) (S : Finset (F
     (hS : IsLowerSet (S : Set (Fin (n + 1)))) :
     ∑ j ∈ S, (G (stepEnd a j) - G (stepStart a j)) = G (∑ j ∈ S, a j) - G 0 := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step i S hi ih =>
+  | empty => simp
+  | insert i S hi ih =>
     have hSi : S = Finset.Iio i := by
       ext j
       refine ⟨fun h => Finset.mem_Iio.mpr (hi j h), fun h => ?_⟩

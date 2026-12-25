@@ -30,8 +30,8 @@ theorem card_mul_succ_le_two_mul_sum : ∀ (T : Finset ℕ), 0 ∉ T →
     T.card * (T.card + 1) ≤ 2 * ∑ n ∈ T, n := by
   intro T
   induction T using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hlt ih =>
+  | empty => simp
+  | insert a s hlt ih =>
     intro h0
     have ha : a ∉ s := fun h => lt_irrefl a (hlt a h)
     have h0s : 0 ∉ s := fun h => h0 (mem_insert_of_mem h)

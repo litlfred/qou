@@ -91,7 +91,7 @@ theorem apply_character_eq_zero (hβ0 : 0 < β) (hβ : β ≤ 1) (hF : IsState F
       ε * ∏ p ∈ S, ‖1 - ω * ((p : ℝ) ^ (-β) : ℝ)‖ := by
     calc ∏ p ∈ S, (1 - (p : ℝ) ^ (-β))
         ≤ ∏ p ∈ S, (exp (-(c * (p : ℝ)⁻¹)) * ‖1 - ω * ((p : ℝ) ^ (-β) : ℝ)‖) := by
-          refine Finset.prod_le_prod (fun p hp => by linarith [(ht p hp).2.1]) fun p hp => ?_
+          refine Finset.prod_le_prod₀ (fun p hp => by linarith [(ht p hp).2.1]) fun p hp => ?_
           obtain ⟨h1, h2, h3⟩ := ht p hp
           refine (one_sub_le_exp_mul h1.le h2.le hc0.le hc1 hωc).trans ?_
           refine mul_le_mul_of_nonneg_right (exp_le_exp.2 ?_) (norm_nonneg _)

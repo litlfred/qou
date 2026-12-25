@@ -68,7 +68,7 @@ theorem truncBound_le (K : ℕ) (e : Edge I) (x : R) : truncBound f K e x ≤ ab
 
 /-- The truncation error is nonnegative. -/
 theorem truncError_nonneg (K : ℕ) (z : Edge I → R) : 0 ≤ truncError f K z :=
-  sub_nonneg.2 (Finset.prod_le_prod (fun _ _ => truncBound_nonneg _ _ _) fun _ _ => truncBound_le _ _ _)
+  sub_nonneg.2 (Finset.prod_le_prod₀ (fun _ _ => truncBound_nonneg _ _ _) fun _ _ => truncBound_le _ _ _)
 
 /-- Truncation changes a term by at most `truncError`. -/
 theorem abs_edgeProd_sub_le (K : ℕ) (g : I ↪ ℕ) (z : Edge I → R) :
@@ -85,13 +85,13 @@ theorem abs_edgeProd_sub_le (K : ℕ) (g : I ↪ ℕ) (z : Edge I → R) :
     have h2 : ∏ e, truncBound f K e (z e) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ e) (if_neg (not_le.2 he))
     rw [h1, sub_zero, truncError, h2, sub_zero, edgeProd, Finset.abs_prod]
-    exact Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun _ _ => abs_le_absBound _ _ _
+    exact Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun _ _ => abs_le_absBound _ _ _
 
 /-- The truncated product is bounded. -/
 theorem abs_edgeProd_truncate_le (K : ℕ) (g : I ↪ ℕ) (z : Edge I → R) :
     |edgeProd (truncate f K) g z| ≤ (K : R) ^ Fintype.card (Edge I) := by
   rw [edgeProd, Finset.abs_prod, ← Finset.card_univ, ← Finset.prod_const]
-  refine Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun e _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun e _ => ?_
   unfold truncate; split_ifs with h
   · exact (abs_le_absBound _ _ _).trans h
   · simp

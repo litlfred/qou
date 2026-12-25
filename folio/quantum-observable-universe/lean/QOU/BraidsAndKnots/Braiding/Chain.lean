@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowLink
 import BraidKnotOctonion.Topology.PL.Braiding.Count
 import BraidKnotOctonion.PLCollinear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

@@ -38,7 +38,7 @@ def sortFactor (c : ℕ × σ → ℕ × σ → R) : List (ℕ × σ) → R
 /-- The preorder "first index at most". -/
 abbrev idxLe (a b : ℕ × σ) : Prop := a.1 ≤ b.1
 
-instance : Std.Total (ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
+instance : Std.Total (α := ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
 instance : IsTrans (ℕ × σ) idxLe := ⟨fun _ _ _ h h' => le_trans h h'⟩
 
 variable {x : ℕ × σ → A} {c : ℕ × σ → ℕ × σ → R}

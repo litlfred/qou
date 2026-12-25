@@ -108,7 +108,7 @@ theorem add_le_of_mem (ν : YoungDiagram) {i j : ℕ} (h : (i, j) ∈ ν) :
 
 /-- The one-row diagram `(n + 1)`. -/
 def rowDiagram (n : ℕ) : YoungDiagram :=
-  YoungDiagram.ofRowLens [n + 1] (by simp)
+  YoungDiagram.ofRowLens [n + 1] (List.sortedGE_cons.mpr ⟨by simp, List.sortedGE_nil⟩)
 
 theorem rowDiagram_card (n : ℕ) : (rowDiagram n).cells.card = n + 1 := by
   rw [rowDiagram, QOU.Mathlib.card_cells_ofRowLens]; simp

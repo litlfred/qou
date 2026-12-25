@@ -68,12 +68,12 @@ def relCpx (P Q : SubCpx k Y) : ChainComplex (ModuleCat.{u} k) ℕ :=
 
 /-- The inclusion of `P` in `Q` as a map of complexes. -/
 def inclLe {P Q : SubCpx k Y} (h : Le P Q) : P.cpx ⟶ Q.cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (Submodule.inclusion (h n)))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.inclusion (h n)))
     (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-- The projection of `Q` onto `Q / P`. -/
 def proj (P Q : SubCpx k Y) : Q.cpx ⟶ relCpx P Q :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (relN P Q n).mkQ)
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (relN P Q n).mkQ)
     (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-- The short complex `P → Q → Q / P`. -/
@@ -108,8 +108,7 @@ theorem relN_comap (hP : Le P P') (hQ : Le Q Q') (n : ℕ) :
 
 /-- The map of relative complexes induced by `P ≤ P'`, `Q ≤ Q'`. -/
 def relMap (hP : Le P P') (hQ : Le Q Q') : relCpx P Q ⟶ relCpx P' Q' :=
-  ChainComplex.ofHom _ _ _ _ _ _
-    (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (Submodule.inclusion (hQ n)) (relN_comap hP hQ n)))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (Submodule.inclusion (hQ n)) (relN_comap hP hQ n)))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => by
       induction y using Submodule.Quotient.induction_on with
       | H x => rfl))

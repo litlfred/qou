@@ -28,6 +28,6 @@ theorem eq_sum_of_dual {K E ι : Type*} [CommRing K] [AddCommGroup E] [Module K 
   have hsurj : Function.Surjective ((LinearMap.pi L) ∘ₗ (e.symm : (ι → K) →ₗ[K] E)) := fun c =>
     ⟨e (∑ m, c m • R m), funext fun k => by simpa using hk c k⟩
   have hinj := OrzechProperty.injective_of_surjective_endomorphism _ hsurj
-  exact e.injective (hinj (funext fun k => by simpa using (hk (fun m => l m x) k).symm))
+  exact e.injective (hinj (funext fun k => by simpa [-map_sum] using (hL k x).trans (hk (fun m => l m x) k).symm))
 
 end MathlibExt.DualFamily

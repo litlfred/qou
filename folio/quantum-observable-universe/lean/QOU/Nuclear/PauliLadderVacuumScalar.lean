@@ -28,8 +28,8 @@ open Finset
 theorem two_mul_sum_ge : ∀ (S : Finset ℕ), S.card * (S.card - 1) ≤ 2 * ∑ i ∈ S, i := by
   intro S
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a S hlt ih =>
+  | empty => simp
+  | insert a S hlt ih =>
     have ha : a ∉ S := fun h => lt_irrefl a (hlt a h)
     rw [card_insert_of_notMem ha, sum_insert ha]
     -- `a` exceeds every element of `S`, so `a ≥ |S|`.

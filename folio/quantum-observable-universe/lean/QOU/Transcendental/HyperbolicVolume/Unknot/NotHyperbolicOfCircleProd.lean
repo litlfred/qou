@@ -26,7 +26,7 @@ instance : ContractibleSpace H3 := by
   haveI := h1.contractibleSpace ⟨_, ⟨⟨0, 1, one_pos⟩, rfl⟩⟩
   exact H3.isOpenEmbedding_coords.toIsEmbedding.toHomeomorph.contractibleSpace
 
-instance : LocPathConnectedSpace H3 := by
+instance : LocallyPathConnectedSpace H3 := by
   haveI := H3.isOpenEmbedding_coords.isOpen_range.locPathConnectedSpace
   exact H3.isOpenEmbedding_coords.locPathConnectedSpace
 

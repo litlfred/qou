@@ -47,7 +47,7 @@ theorem gap_count (ℓ : ℕ → ℕ) (g : ℕ) (h0 : ℓ 0 = 1) (hmono : ∀ n,
     (hstep : ∀ n, ℓ (n + 1) ≤ ℓ n + 1) (hlarge : ∀ n : ℕ, 2 * g ≤ n + 1 → (ℓ n : ℤ) = n + 1 - g) :
     ((Finset.Icc 1 (2 * g - 1)).filter fun n => ℓ n = ℓ (n - 1)).card = g := by
   have hs := card_steps ℓ hmono hstep (2 * g - 1)
-  have hsplit := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.Icc 1 (2 * g - 1))
+  have hsplit := Finset.card_filter_add_card_filter_not (s := Finset.Icc 1 (2 * g - 1))
     (fun n => ℓ n = ℓ (n - 1))
   rw [Nat.card_Icc] at hsplit
   rcases Nat.eq_zero_or_pos g with rfl | hg

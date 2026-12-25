@@ -57,8 +57,8 @@ instance (x : SimplexCategory) : ContractibleSpace x.toTopObj :=
   (toTopObjHomeo x).contractibleSpace_iff.mpr
     ((convex_stdSimplex ℝ _).contractibleSpace ⟨_, single_mem_stdSimplex ℝ 0⟩)
 
-instance (x : SimplexCategory) : LocPathConnectedSpace x.toTopObj :=
-  haveI : LocPathConnectedSpace (stdSimplex ℝ (Fin (x.len + 1))) :=
+instance (x : SimplexCategory) : LocallyPathConnectedSpace x.toTopObj :=
+  haveI : LocallyPathConnectedSpace (stdSimplex ℝ (Fin (x.len + 1))) :=
     (convex_stdSimplex ℝ (Fin (x.len + 1))).locPathConnectedSpace
   (toTopObjHomeo x).isOpenEmbedding.locPathConnectedSpace
 

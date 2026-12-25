@@ -96,7 +96,7 @@ def twoWeight (n j : ℕ) : Fin 2 → ℕ := ![j, n + 1 - j]
 theorem content_one {n : ℕ} (a : Fin n → Fin 2) : content a 1 = ones a := rfl
 
 theorem content_zero {n : ℕ} (a : Fin n → Fin 2) : content a 0 = n - ones a := by
-  have h := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ)
+  have h := Finset.card_filter_add_card_filter_not (s := Finset.univ)
     (fun k => a k = 1)
   have h0 : (Finset.univ.filter fun k => ¬ a k = 1) = Finset.univ.filter fun k => a k = 0 := by
     ext k; rcases Fin.exists_fin_two.mp ⟨a k, rfl⟩ with h | h <;> simp [h]

@@ -21,8 +21,8 @@ instance (p : ℕ) : ContractibleSpace (Δ p) :=
   inferInstanceAs (ContractibleSpace (SimplexCategory.mk p).toTopObj)
 
 /-- The simplex is locally path connected. -/
-instance (p : ℕ) : LocPathConnectedSpace (Δ p) :=
-  inferInstanceAs (LocPathConnectedSpace (SimplexCategory.mk p).toTopObj)
+instance (p : ℕ) : LocallyPathConnectedSpace (Δ p) :=
+  inferInstanceAs (LocallyPathConnectedSpace (SimplexCategory.mk p).toTopObj)
 
 variable {Y M : Type*} [TopologicalSpace Y] [TopologicalSpace M]
 

@@ -59,7 +59,7 @@ theorem exists_enorm_le {β : Type*} [Fintype β] (b : Module.Basis β ℝ (Herm
     rw [h₁, Finset.sum_mul]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun x _ => ?_)
     rw [norm_smul, norm_prod, mul_right_comm, ← Finset.prod_mul_distrib]
-    exact mul_le_mul_of_nonneg_right (Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ =>
+    exact mul_le_mul_of_nonneg_right (Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ =>
       ((c (x i)).comp S).le_opNorm (v i)) (norm_nonneg _)
   have h₃ : ‖ζ (square g)‖₊ ≤ ∑ x : Fin n → β, M * ‖translate ζ (fun i => b (x i)) (g : A)‖₊ := by
     refine (show ‖ζ (square g)‖₊ ≤ ∑ x : Fin n → β, (∏ i, ‖(c (x i)).comp S‖₊) *

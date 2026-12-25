@@ -38,7 +38,9 @@ theorem measurable_snoc {X : Type*} [MeasurableSpace X] (k : ℕ) :
   refine measurable_pi_iff.2 fun i => ?_
   induction i using Fin.lastCases with
   | last => simpa only [Fin.snoc_last] using measurable_snd
-  | cast i => simpa only [Fin.snoc_castSucc] using (measurable_pi_apply i).comp measurable_fst
+  | cast i =>
+    simp only [Fin.snoc_castSucc]
+    exact (measurable_pi_apply i).comp measurable_fst
 
 end MathlibExt.FrameIntegral
 

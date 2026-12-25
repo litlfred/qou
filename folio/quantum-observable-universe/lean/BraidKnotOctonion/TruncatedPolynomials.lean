@@ -31,10 +31,10 @@ lemma h_pow (m : ℕ) : h m ^ m = 0 := by
 /-- The homomorphism `h ↦ c`, for `c^m = 0`. -/
 noncomputable def lift {L : Type*} [CommRing L] [Algebra ℚ L] {c : L} (hc : c ^ m = 0) :
     Trunc m →ₐ[ℚ] L :=
-  AdjoinRoot.liftHom _ c (by rw [map_pow, aeval_X, hc])
+  AdjoinRoot.liftAlgHom _ (Algebra.ofId ℚ L) c (by simp [hc])
 
 @[simp] lemma lift_h {L : Type*} [CommRing L] [Algebra ℚ L] {c : L} (hc : c ^ m = 0) :
-    lift hc (h m) = c := AdjoinRoot.liftHom_root _ _
+    lift hc (h m) = c := AdjoinRoot.liftAlgHom_root _ _ _ _
 
 /-- An element that `h^j` kills is a multiple of `h^{m−j}`. -/
 theorem dvd_of_pow_mul {j : ℕ} (hj : j ≤ m) {x : Trunc m} (hx : h m ^ j * x = 0) :
@@ -52,7 +52,7 @@ theorem dvd_of_pow_mul {j : ℕ} (hj : j ≤ m) {x : Trunc m} (hx : h m ^ j * x 
 noncomputable def res (hm : m ≠ 0) : Trunc m →ₐ[ℚ] ℚ := lift (c := (0 : ℚ)) (zero_pow hm)
 
 lemma res_mk (hm : m ≠ 0) (p : ℚ[X]) : res hm (AdjoinRoot.mk _ p) = p.coeff 0 := by
-  rw [res, lift, AdjoinRoot.liftHom_mk, coeff_zero_eq_aeval_zero]
+  simp [res, lift, coeff_zero_eq_eval_zero, Polynomial.eval₂_at_zero]
 
 /-- An element with zero constant term is a multiple of `h`. -/
 theorem dvd_of_res (hm : m ≠ 0) {x : Trunc m} (hx : res hm x = 0) : ∃ y, x = h m * y := by

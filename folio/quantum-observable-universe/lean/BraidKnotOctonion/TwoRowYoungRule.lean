@@ -100,7 +100,7 @@ theorem eq_zero_of_faces {j : ℕ} (hj : 2 * j < N) (w : Finset (Fin N) → ℚ)
           exact fun h => mem_compl.1 hx (mem_inter.1 h).1
         · rw [insert_inter_of_notMem hxs, if_neg hxs]
       rw [filter_congr fun x hx => by rw [h1 x hx]]
-      rw [← filter_card_add_filter_neg_card_eq_card
+      rw [← card_filter_add_card_filter_not
         (s := {x ∈ tᶜ | (if x ∈ s then #(t ∩ s) + 1 else #(t ∩ s)) = i})
         (p := fun x => x ∉ s), filter_filter, filter_filter]
       congr 1

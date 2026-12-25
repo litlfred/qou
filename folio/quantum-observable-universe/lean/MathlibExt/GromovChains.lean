@@ -199,7 +199,7 @@ end Chains
 section Lifts
 variable {E X : Type} [TopologicalSpace E] [TopologicalSpace X] {p : E → X} (hp : IsCoveringMap p)
 variable {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
-  [SimplyConnectedSpace A] [LocPathConnectedSpace A] [SimplyConnectedSpace B] [LocPathConnectedSpace B]
+  [SimplyConnectedSpace A] [LocallyPathConnectedSpace A] [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]
 include hp
 
 /-- Two lifts of the same map from a simply connected, locally path-connected space agree
@@ -265,7 +265,7 @@ lemma mem_liftSet_iff {x : SimplexCategory} (σ : SS X x) (τ : SS E x) :
     exact ContinuousMap.ext (fun a => congrFun h a)
 
 variable [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-  [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj]
+  [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj]
 
 include hp
 
@@ -435,7 +435,7 @@ theorem exists_rep_of_push_eq_smul {X : TopCat.{0}} (f : X ⟶ X) (n : ℕ) (z :
 section TransferBounds
 variable {E X : TopCat.{0}} (p : E ⟶ X) (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite)
 variable [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-  [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj]
+  [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj]
 variable (k : ℕ) (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k)
 include hk
 
@@ -460,7 +460,7 @@ end TransferBounds
 /-- A self-cover with `k` sheets whose transfer fixes the class of `z`: `a = k`, `c = 1`. -/
 theorem exists_rep_of_selfCover {X : TopCat.{0}} (p : X ⟶ X) (hp : IsCoveringMap p)
     (hfin : ∀ x, (p ⁻¹' {x}).Finite) [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-    [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj] (k : ℕ)
+    [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj] (k : ℕ)
     (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) (n : ℕ) (z : Chain R X n)
     (hz : tr R p hp hfin _ z - z ∈ boundaries R X n) :
     ∀ b ∈ boundaries R X n, ∃ b₀ ∈ boundaries R X n, l1 ((k : R) • z + b₀) ≤ l1 (z + b) := by

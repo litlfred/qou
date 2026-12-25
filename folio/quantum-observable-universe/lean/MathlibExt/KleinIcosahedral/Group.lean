@@ -13,6 +13,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import MathlibExt.KleinIcosahedral.Words
 import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 
 namespace KleinIcosahedral
 
@@ -73,6 +74,7 @@ theorem homOfRel_mem (h : KleinRel s t u) (H : Subgroup G) (hs : s ∈ H) (ht : 
 theorem homOfRel_injective (h : KleinRel s t u) (hs : s ≠ 1) :
     Function.Injective (homOfRel h) := by
   rw [← MonoidHom.ker_eq_bot_iff]
+  haveI : IsSimpleGroup A5 := alternatingGroup.isSimpleGroup (by simp)
   rcases (homOfRel h).normal_ker.eq_bot_or_eq_top with e | e
   · exact e
   · refine absurd ?_ hs

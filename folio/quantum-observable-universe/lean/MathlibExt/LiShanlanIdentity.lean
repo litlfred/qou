@@ -46,7 +46,7 @@ theorem choose_sq_eq_sum (X n : ℕ) :
     refine sum_congr rfl fun j _ => ?_
     have hm : X.choose (n + j) * (n + j).choose n = X.choose n * (X - n).choose j := by
       rcases le_or_gt (n + j) X with hj | hj
-      · rw [Nat.choose_mul hj (Nat.le_add_right n j), Nat.add_sub_cancel_left]
+      · rw [Nat.choose_mul (Nat.le_add_right n j), Nat.add_sub_cancel_left]
       · rw [Nat.choose_eq_zero_of_lt hj, Nat.choose_eq_zero_of_lt (by omega : X - n < j)]; simp
     calc _ = X.choose n * (X - n).choose j * n.choose j := by ring
       _ = _ := by rw [← hm]; ring
@@ -59,7 +59,7 @@ theorem sum_choose_sq_mul (n j : ℕ) (hj : j ≤ n) :
   refine sum_congr rfl fun k hk => ?_
   have hk' := Nat.lt_succ_iff.1 (mem_range.1 hk)
   rcases le_or_gt k j with h | h
-  · have h1 := Nat.choose_mul (n := n) (k := j) (s := k) hj h
+  · have h1 := Nat.choose_mul (n := n) (k := j) (s := k) h
     have h2 : (n - k).choose (n - j) = (n - k).choose (j - k) := by
       rw [← Nat.choose_symm (by omega : j - k ≤ n - k)]; congr 1; omega
     rw [h2]

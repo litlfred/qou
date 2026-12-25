@@ -44,7 +44,7 @@ theorem iter_bound {q t : ℂ} (hq : ‖q‖ < 1) {SeriesParam ε : ℝ} (hW : 0
     exact div_le_div₀ (by positivity) (mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans (by linarith [ha i, hb i])) (by positivity)) hε (hb' i n)
   have h2 : ∀ n, ‖∏ i, (1 - a i * q ^ n) / (1 - b i * q ^ n)‖ ≤ Real.exp (K * ‖q‖ ^ n) := fun n => by
     rw [norm_prod]
-    refine (Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => h1 i n).trans ?_
+    refine (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => h1 i n).trans ?_
     rw [Finset.prod_const, ← Real.exp_nat_mul, Finset.card_univ]; exact (Real.exp_le_exp.2 (by rw [mul_assoc]))
   have h3 : ∀ n, ‖g n‖ ≤ Real.exp (K * ∑ k ∈ Finset.range n, ‖q‖ ^ k) * ‖t‖ ^ n * ‖g 0‖ := fun n => by
     induction n with

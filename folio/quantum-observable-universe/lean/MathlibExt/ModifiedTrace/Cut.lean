@@ -1,6 +1,9 @@
 import MathlibExt.ModifiedTrace.RibbonGraph
 import MathlibExt.ModifiedTrace.Circle
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Cutting a ribbon graph at a coloured edge
 

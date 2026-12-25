@@ -65,8 +65,8 @@ theorem card_out_eq_card_in (X : Finset T) (v : V) :
       exact ⟨⟨he.2, he.1.2⟩, he.1.1⟩
     · simp only [mem_filter, not_not, Prod.swap_swap] at he ⊢
       exact ⟨⟨he.2, he.1.2⟩, he.1.1⟩
-  have h3 := filter_card_add_filter_neg_card_eq_card (s := (dirs tri X).filter fun e => e.1 = v) fun e => e.swap ∉ dirs tri X
-  have h4 := filter_card_add_filter_neg_card_eq_card (s := (dirs tri X).filter fun e => e.2 = v) fun e => e.swap ∉ dirs tri X
+  have h3 := card_filter_add_card_filter_not (s := (dirs tri X).filter fun e => e.1 = v) fun e => e.swap ∉ dirs tri X
+  have h4 := card_filter_add_card_filter_not (s := (dirs tri X).filter fun e => e.2 = v) fun e => e.swap ∉ dirs tri X
   have e1 : ((bd tri X).filter fun e => e.1 = v) = ((dirs tri X).filter fun e => e.1 = v).filter fun e => e.swap ∉ dirs tri X := by
     rw [bd, filter_filter, filter_filter]; exact filter_congr fun _ _ => and_comm
   have e2 : ((bd tri X).filter fun e => e.2 = v) = ((dirs tri X).filter fun e => e.2 = v).filter fun e => e.swap ∉ dirs tri X := by
