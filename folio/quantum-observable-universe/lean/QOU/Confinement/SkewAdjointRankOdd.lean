@@ -350,26 +350,49 @@ theorem rank_le_card_odd [CharZero K] (hS : IsSplitOdd B b) :
   exact (LieAlgebra.rank_le_finrank_engel K h).trans
     (finrank_engel_oDiag_le hS h d rfl hinj)
 
-theorem charpoly_diagEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V) (a : ι → K) :
-    (diagEnd b a).charpoly = ∏ i, (X - C (a i)) := by
-  rw [← LinearMap.charpoly_toMatrix _ b]
-  have : LinearMap.toMatrix b b (diagEnd b a) = Matrix.diagonal a := by
-    ext i j
-    rw [LinearMap.toMatrix_apply, diagEnd_basis, map_smul, Finsupp.smul_apply, Basis.repr_self,
-      Matrix.diagonal_apply, Finsupp.single_apply, smul_eq_mul]
-    by_cases hij : i = j
-    · subst hij; simp
-    · simp [hij, Ne.symm hij]
-  rw [this, Matrix.charpoly_diagonal]
+omit [FiniteDimensional K V] in
+theorem coord_pow_diagEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V) (a : ι → K)
+    (k : ℕ) (p : ι) (v : V) : b.coord p ((diagEnd b a ^ k) v) = a p ^ k * b.coord p v := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ', Module.End.mul_apply, coord_diagEnd, ih]; ring
 
-/-- The witness `diag(1, −1, 0)` has `0` as a simple root of its characteristic polynomial. -/
+/-- The witness `diag(1, −1, 0)` has `0` as a simple root of its characteristic polynomial: its
+generalized `0`-eigenspace is the line through `e₀`. -/
 theorem charpoly_oDiag_one_coeff_one :
     (diagEnd b (oDiag (fun _ : l => (1 : K)))).charpoly.coeff 1 ≠ 0 := by
-  rw [charpoly_diagEnd, Fintype.prod_sum_type, Fintype.prod_unique (ι := Unit)]
-  simp only [oDiag, Sum.elim_inr, map_zero, sub_zero, Sum.elim_inl]
-  rw [show (1 : ℕ) = 0 + 1 from rfl, coeff_mul_X, coeff_zero_eq_eval_zero, eval_prod,
-    Finset.prod_ne_zero_iff]
-  rintro (i | i) - <;> simp [spDiag]
+  set x := diagEnd b (oDiag (fun _ : l => (1 : K)))
+  have hsub : x.maxGenEigenspace 0 ≤ K ∙ b (.inr ()) := by
+    intro v hv
+    obtain ⟨k, hk⟩ := (Module.End.mem_maxGenEigenspace x 0 v).mp hv
+    rw [zero_smul, sub_zero] at hk
+    have hc : ∀ p, p ≠ .inr () → b.coord p v = 0 := by
+      intro p hp
+      have := congrArg (b.coord p) hk
+      rw [coord_pow_diagEnd, map_zero] at this
+      rcases p with (i | i) | u
+      · simpa [oDiag, spDiag] using this
+      · simpa [oDiag, spDiag] using this
+      · exact absurd rfl hp
+    refine Submodule.mem_span_singleton.mpr ⟨b.coord (.inr ()) v, b.ext_elem fun p => ?_⟩
+    rw [map_smul, Finsupp.smul_apply, Basis.repr_self, Finsupp.single_apply, smul_eq_mul]
+    by_cases hp : p = .inr ()
+    · subst hp; simp [Basis.coord_apply]
+    · rw [if_neg (Ne.symm hp), mul_zero, ← Basis.coord_apply, hc p hp]
+  have hmem : b (.inr ()) ∈ x.maxGenEigenspace 0 := by
+    apply Module.End.eigenspace_le_maxGenEigenspace
+    rw [Module.End.eigenspace_zero, LinearMap.mem_ker, diagEnd_basis]
+    simp [oDiag]
+  have hle : finrank K (x.maxGenEigenspace 0) ≤ 1 :=
+    (Submodule.finrank_mono hsub).trans (finrank_span_singleton (b.ne_zero _)).le
+  have hpos : finrank K (x.maxGenEigenspace 0) ≠ 0 := by
+    rw [Ne, Submodule.finrank_eq_zero]
+    intro h
+    exact b.ne_zero _ ((Submodule.mem_bot K).mp (h ▸ hmem))
+  rw [LinearMap.finrank_maxGenEigenspace_zero_eq] at hle hpos
+  have h1 : natTrailingDegree x.charpoly = 1 := by omega
+  rw [← h1]
+  exact mt trailingCoeff_eq_zero.mp (LinearMap.charpoly_monic x).ne_zero
 
 /-- **`rank 𝔰𝔬₂ₗ₊₁ = l`.** A symmetric form with a split basis of odd dimension `2l + 1`, over a
 field of characteristic zero: its skew-adjoint Lie algebra (type `B_l`) has rank `l`. -/
