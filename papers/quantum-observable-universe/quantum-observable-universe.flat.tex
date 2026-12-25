@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/64c2aefc958a4f3a76e1ee519af11a0857dd5ba6}{\texttt{64c2aefc9}})}
+\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/8092014b12032f30f8f41d843ce513964a2f331f}{\texttt{8092014b1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/64c2aefc958a4f3a76e1ee519af11a0857dd5ba6}{\texttt{64c2aefc9}})}
+{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/8092014b12032f30f8f41d843ce513964a2f331f}{\texttt{8092014b1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4271,6 +4271,471 @@ With this form the relation is associativity. Read in an $R$-algebra, for $a, b 
 The same computation works in $\mathbf{C}$ itself, with no elements and no ground ring. On the right-hand side $\Delta_\mu \circ \mu$, the multiplication $\mu$ is applied before the copairing is inserted; naturality of the unitor $\rho^{-1}$ and the interchange law let it slide past $\gamma$, and naturality of the associator moves it next to the first factor $\mu \otimes \mathrm{id}$ of $\Delta_\mu$. What is left is $\gamma$ followed by the two multiplications in the order $(\mu \circ (\mu \otimes \mathrm{id})) \otimes \mathrm{id}$, which associativity rewrites as $(\mu \circ (\mathrm{id} \otimes \mu) \circ \alpha) \otimes \mathrm{id}$. On the left-hand side, naturality of the associator moves the inner $\mu$ of $\Delta_\mu$ past $\alpha^{-1}$, giving $\gamma$ followed by $(\mu \circ (\mathrm{id} \otimes \mu)) \otimes \mathrm{id}$. The two sides now contain the same non-structural morphisms in the same order, $\gamma$, then $\mathrm{id} \otimes \mu$, then $\mu$, joined by associators and unitors, so they agree by the coherence theorem for monoidal categories.
 
 Hence $(\mu \otimes \mathrm{id}) \circ \alpha^{-1} \circ (\mathrm{id} \otimes \Delta_\mu) =\allowbreak{} \Delta_\mu \circ \mu$. $\square$
+\end{proof}
+
+\begin{lemma}[{The two one-sided forms of the Frobenius relation, exchanged by an involution}]
+  \label{lem:mirror-frobenius-from-antipode}
+  \blockannot[compiled]{lem:mirror-frobenius-from-antipode}{QOU.MassTheory.MirrorFrobeniusFromAntipode.mirror_of_antipode}{quantum-observable-universe/quantum-universes/mirror-frobenius-from-antipode.md}
+  \uses{prop:frobenius-relation}
+Let $R$ be a commutative ring and $A$ an $R$-algebra, with $R$-linear maps $\Delta \colon A \to A \otimes_R A$ and $S \colon A \to A$, and let $\sigma \colon A \otimes_R A \to\allowbreak{} A \otimes_R A$, $a \otimes b \mapsto b \otimes a$, be the flip. Suppose that
+
+\begin{itemize}
+  \item $\Delta(ab) =\allowbreak{} \Delta(a)\,(1 \otimes b)$ for all $a, b$;
+  \item $S(ab) = S(b)\,S(a)$ for all $a, b$;
+  \item $\Delta \circ S =\allowbreak{} \sigma \circ (S \otimes S) \circ \Delta$;
+  \item $S \circ S = \mathrm{id}_A$.
+\end{itemize}
+
+Then $\Delta(ab) =\allowbreak{} (a \otimes 1)\,\Delta(b)$ for all $a, b$, which is the element form of the \hyperref[prop:frobenius-relation]{Frobenius relation} $\Delta \circ \mu =\allowbreak{} (\mu \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \Delta)$.
+
+So, for the symmetric braiding of modules over a commutative ring, an involution that reverses both the multiplication and the comultiplication turns either one-sided form of the Frobenius relation into the other. No antipode axiom is used. The braided case, and maps $S$ that are not involutions (the antipode of a \hyperref[def:frobenius-hopf-aether]{Frobenius–Hopf aether} need not be one), are not covered.
+\end{lemma}
+
+\begin{proof}[{Proof: the two forms of the Frobenius relation are exchanged by an involution}]
+  \label{prf:mirror-frobenius-from-antipode}
+  \blockannot[drafted]{prf:mirror-frobenius-from-antipode}{}{quantum-observable-universe/quantum-universes/mirror-frobenius-from-antipode-proof.md}
+  \uses{lem:mirror-frobenius-from-antipode}
+The idea is to conjugate the given relation by $S$, which exchanges the left and right sides of every product.
+
+First, $S \otimes S$ reverses products in $A \otimes_R A$: on pure tensors, $(S \otimes S)\bigl((a \otimes b)(c \otimes d)\bigr) =\allowbreak{} S(ac) \otimes S(bd) =\allowbreak{} S(c)S(a) \otimes S(d)S(b) =\allowbreak{} (S(c) \otimes S(d))(S(a) \otimes S(b))$, and both sides are biadditive. The flip $\sigma$ is an algebra automorphism of $A \otimes_R A$. Also $S(1) = 1$: taking $a = 1$ and $b = S(1)$ in the product-reversal law gives $S(S(1)) = S(S(1))\,S(1)$, that is, $1 = S(1)$, since $S \circ S = \mathrm{id}$.
+
+Now fix $a, b$ and put $y = S(b)\,S(a)$. Since $S$ reverses products and is an involution, $S(y) = S(S(a))\,S(S(b)) = ab$. Hence
+
+\[
+  \Delta(ab) = \Delta(S(y)) = \sigma\bigl((S \otimes S)(\Delta(y))\bigr).
+\]
+
+By the first hypothesis, $\Delta(y) =\allowbreak{} \Delta(S(b))\,(1 \otimes S(a))$. Applying $S \otimes S$, which reverses products, gives $(S(1) \otimes S(S(a)))\,(S \otimes S)(\Delta(S(b))) =\allowbreak{} (1 \otimes a)\,(S \otimes S)(\Delta(S(b)))$. Applying $\sigma$, which is multiplicative, gives
+
+\[
+  \Delta(ab) = (a \otimes 1)\,\sigma\bigl((S \otimes S)(\Delta(S(b)))\bigr) = (a \otimes 1)\,\Delta(S(S(b))) = (a \otimes 1)\,\Delta(b),
+\]
+where the middle step is the hypothesis $\Delta \circ S =\allowbreak{} \sigma \circ (S \otimes S) \circ \Delta$ applied to $S(b)$, and the last uses $S \circ S = \mathrm{id}$.
+\end{proof}
+
+\begin{lemma}[{The snake identities do not fix the scale of the Frobenius form}]
+  \label{lem:frobenius-form-scale-free}
+  \blockannot[compiled]{lem:frobenius-form-scale-free}{QOU.MassTheory.FrobeniusFormScaleFree.leftTrace_rescale}{quantum-observable-universe/quantum-universes/frobenius-form-scale-free.md}
+  \uses{def:frobenius-pairing, def:snake-identity}
+Let $F$ be a commutative ring and $\mathbf{C}$ an $F$-linear monoidal category whose tensor product is $F$-linear in each variable. Let $A$ be an object with a multiplication $\mu \colon A \otimes A \to A$, a form $\varphi \colon A \to \mathbf{1}$ and a coevaluation $\tilde{\eta} \colon \mathbf{1} \to\allowbreak{} A \otimes A$, and let $s \in F$ be a unit.
+
+\begin{enumerate}
+  \item If the pairing $\varphi \circ \mu$ and $\tilde{\eta}$ satisfy the left \hyperref[def:snake-identity]{snake identity} of the \hyperref[def:frobenius-pairing]{Frobenius pairing}, so do $(s\varphi) \circ \mu$ and $s^{-1}\tilde{\eta}$; the same holds for the right snake identity.
+  \item For every $x \colon \mathbf{1} \to A$ and every $t \in F$, $(t\varphi) \circ x =\allowbreak{} t\,(\varphi \circ x)$.
+  \item For every $f \colon A \to A$, the closed composite $\varphi \circ \mu \circ (f \otimes \mathrm{id}_A) \circ \tilde{\eta} \colon \mathbf{1} \to\allowbreak{} \mathbf{1}$ is unchanged when $\varphi$ is replaced by $s\varphi$ and $\tilde{\eta}$ by $s^{-1}\tilde{\eta}$.
+\end{enumerate}
+
+So the snake identities do not fix the scale of the Frobenius form: the value of the pairing on an open state, part 2, scales with the choice, while the closed loop of part 3, the trace that the coevaluation and the form compute together, does not.
+\end{lemma}
+
+\begin{proof}[{Proof: the snake identities do not fix the scale of the Frobenius form}]
+  \label{prf:frobenius-form-scale-free}
+  \blockannot[drafted]{prf:frobenius-form-scale-free}{}{quantum-observable-universe/quantum-universes/frobenius-form-scale-free-proof.md}
+  \uses{lem:frobenius-form-scale-free}
+Every composite involved is built from $\varphi$ and $\tilde{\eta}$ by composition, by tensoring with identities and by structure isomorphisms (associators and unitors). In an $F$-linear monoidal category with $F$-linear tensor product, a scalar multiple can be moved out of each of these operations: $g \circ (c\,h) = c\,(g \circ h)$, $(c\,h) \circ g = c\,(h \circ g)$, and $\mathrm{id} \otimes (c\,h) =\allowbreak{} c\,(\mathrm{id} \otimes h)$, $(c\,h) \otimes \mathrm{id} =\allowbreak{} c\,(h \otimes \mathrm{id})$.
+
+\emph{Part 1.} In the left snake composite $\lambda_A \circ ((\varphi \circ \mu) \otimes \mathrm{id}) \circ \alpha^{-1} \circ (\mathrm{id} \otimes \tilde{\eta}) \circ \rho^{-1}$, the form $\varphi$ appears once and $\tilde{\eta}$ appears once. After the rescaling, the two scalars move to the front and multiply to $s\,s^{-1} = 1$, so the composite is the original one, which is $\mathrm{id}_A$ by hypothesis. The right snake identity is the same argument.
+
+\emph{Part 2.} This is the linearity of composition in its second argument.
+
+\emph{Part 3.} Again $\varphi$ and $\tilde{\eta}$ each appear exactly once, so the closed composite picks up the factor $s\,s^{-1} = 1$.
+\end{proof}
+
+\phantomsection\label{rem:frobenius-pairing-exact-pairing}\begin{lemma}[{The Higman norm map of a Casimir element}]
+  \label{lem:higman-norm-map}
+  \blockannot[compiled]{lem:higman-norm-map}{QOU.QuantumObservableUniverse.Higman.norm_comm_of_casimir}{quantum-observable-universe/quantum-universes/higman-norm-map.md}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, and $e_1, \dots, e_n, f_1, \dots, f_n \in A$. The \emph{Higman norm map} is
+
+\[
+  N(x) = \sum_{i=1}^{n} e_i\,x\,f_i .
+\]
+
+\begin{enumerate}
+  \item If $\sum_i a\,e_i \otimes f_i =\allowbreak{} \sum_i e_i \otimes f_i\,a$ in $A \otimes_R A$ for every $a \in A$, then $N(x)$ is central for every $x$: $a\,N(x) = N(x)\,a$.
+  \item If $\sum_i e_i \otimes a\,f_i =\allowbreak{} \sum_i e_i\,a \otimes f_i$ for every $a \in A$, then $N(xy) = N(yx)$ for all $x, y$, so $N$ vanishes on commutators and factors through $A/[A, A]$.
+\end{enumerate}
+
+The first condition says that $\sum_i e_i \otimes f_i$ is a Casimir element; for a symmetric Frobenius algebra with dual bases $e_i$, $f_i$ both conditions hold \cite{higman1955}. Here they are hypotheses and are not derived from a form.
+\end{lemma}
+
+\begin{proof}[{Proof: the Higman norm map is central and kills commutators}]
+  \label{prf:higman-norm-map}
+  \blockannot[drafted]{prf:higman-norm-map}{}{quantum-observable-universe/quantum-universes/higman-norm-map-proof.md}
+  \uses{lem:higman-norm-map}
+For a fixed $x \in A$, the map $u \otimes v \mapsto u\,x\,v$ is well defined on $A \otimes_R A$, because $(u, v) \mapsto u x v$ is $R$-bilinear. Call it $\mathrm{sw}_x$. By definition $N(x) =\allowbreak{} \mathrm{sw}_x\bigl(\sum_i e_i \otimes f_i\bigr)$, and the proof applies $\mathrm{sw}_x$ to each hypothesis.
+
+\emph{Part 1.} Applying $\mathrm{sw}_x$ to $\sum_i a e_i \otimes f_i =\allowbreak{} \sum_i e_i \otimes f_i a$ gives $\sum_i a e_i x f_i =\allowbreak{} \sum_i e_i x f_i a$, that is, $a\,N(x) = N(x)\,a$.
+
+\emph{Part 2.} Applying $\mathrm{sw}_x$ to the hypothesis with $a = y$, that is to $\sum_i e_i \otimes y f_i =\allowbreak{} \sum_i e_i y \otimes f_i$, gives $\sum_i e_i\,x\,y\,f_i =\allowbreak{} \sum_i e_i\,y\,x\,f_i$, that is, $N(xy) = N(yx)$. In particular $N(xy - yx) = 0$, and since $N$ is $R$-linear it vanishes on the span $[A, A]$ of the commutators.
+\end{proof}
+
+\begin{lemma}[{The Nakayama twist preserves the form and is compatible with a bar map}]
+  \label{lem:nakayama-twist-properties}
+  \blockannot[compiled]{lem:nakayama-twist-properties}{QOU.QuantumObservableUniverse.Nakayama.nu_dag}{quantum-observable-universe/quantum-universes/nakayama-twist-properties.md}
+  \uses{prop:sweedler-frobenius-nakayama}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
+
+\[
+  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,
+\]
+so that $\nu$ is a Nakayama twist of $\lambda$.
+
+\begin{enumerate}
+  \item $\lambda(\nu(a)) = \lambda(a)$ for every $a \in A$.
+  \item Suppose the right radical of the pairing $(x, y) \mapsto \lambda(xy)$ is zero: if $\lambda(xy) = 0$ for every $x$, then $y = 0$. Let $\sigma$ be a ring endomorphism of $R$ and $a \mapsto a^{\ddagger}$ a surjective map $A \to A$ with
+\end{enumerate}
+
+\[
+  (ab)^{\ddagger} = b^{\ddagger} a^{\ddagger}
+  \qquad\text{and}\qquad
+  \lambda(a^{\ddagger}) = \sigma\bigl(\lambda(a)\bigr)
+  \qquad \text{for all } a, b \in A .
+\]
+
+Then $\nu(a^{\ddagger}) =\allowbreak{} \bigl(\nu^{-1}(a)\bigr)^{\ddagger}$ for every $a \in A$.
+
+Part 2 is the case met with a bar map: $\ddagger$ reverses products and acts on the values of the form by a ring automorphism such as $q \mapsto q^{-1}$. The relation between $\ddagger$ and $\nu$ is then forced by the pairing and need not be imposed. For $\nu$ the identity, that is for a symmetric form, the conclusion is empty; it has content only for a twisted form, such as the one on \hyperref[prop:sweedler-frobenius-nakayama]{Sweedler's algebra}.
+\end{lemma}
+
+\begin{proof}[{Proof: the Nakayama twist preserves the form and intertwines a bar map with its inverse}]
+  \label{prf:nakayama-twist-properties}
+  \blockannot[drafted]{prf:nakayama-twist-properties}{}{quantum-observable-universe/quantum-universes/nakayama-twist-properties-proof.md}
+  \uses{lem:nakayama-twist-properties}
+\emph{Part 1.} Put $b = 1$ in the twist relation: $\lambda(a) =\allowbreak{} \lambda(a \cdot 1) =\allowbreak{} \lambda(1 \cdot \nu(a)) =\allowbreak{} \lambda(\nu(a))$.
+
+\emph{Part 2.} Since the right radical is zero, it suffices to show that $\nu(a^{\ddagger})$ and $(\nu^{-1}(a))^{\ddagger}$ give the same value of $\lambda(x\,\cdot\,)$ for every $x \in A$. As $\ddagger$ is surjective, write $x = y^{\ddagger}$. On one side, the twist relation with $a^{\ddagger}$ in the first slot, then the reversal of products and the action on values, give
+
+\[
+  \lambda\bigl(y^{\ddagger}\,\nu(a^{\ddagger})\bigr)
+  = \lambda\bigl(a^{\ddagger} y^{\ddagger}\bigr)
+  = \lambda\bigl((y a)^{\ddagger}\bigr)
+  = \sigma\bigl(\lambda(y a)\bigr).
+\]
+
+On the other side,
+
+\[
+  \lambda\bigl(y^{\ddagger}\,(\nu^{-1}(a))^{\ddagger}\bigr)
+  = \lambda\bigl((\nu^{-1}(a)\,y)^{\ddagger}\bigr)
+  = \sigma\bigl(\lambda(\nu^{-1}(a)\,y)\bigr)
+  = \sigma\bigl(\lambda(y\,a)\bigr),
+\]
+where the last step is the twist relation applied to $\nu^{-1}(a)$ and $y$: $\lambda(\nu^{-1}(a)\,y) =\allowbreak{} \lambda(y\,\nu(\nu^{-1}(a)))$. The two values agree, so the difference lies in the right radical and is zero. Neither additivity of $\ddagger$ nor $\ddagger^2 = \mathrm{id}$ is used.
+\end{proof}
+
+\begin{proposition}[{A twisted Frobenius form identifies the algebra, with its right action twisted, with its dual}]
+  \label{prop:frobenius-dual-twisted-bimodule}
+  \blockannot[compiled]{prop:frobenius-dual-twisted-bimodule}{QOU.QuantumObservableUniverse.Nakayama.frobLinearMap_bijective}{quantum-observable-universe/quantum-universes/frobenius-dual-twisted-bimodule.md}
+  \uses{lem:nakayama-twist-properties}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
+
+\[
+  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,
+\]
+and let $e_1, \dots, e_n, f_1, \dots, f_n \in A$ be dual bases for $\lambda$:
+
+\[
+  \sum_{i=1}^{n} \lambda(a\,e_i)\,f_i = a
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{n} \lambda(f_i\,a)\,e_i = a
+  \qquad \text{for all } a \in A .
+\]
+
+For $a \in A$ let $\lambda_a \in A^{\vee} =\allowbreak{} \mathrm{Hom}_R(A, R)$ be the functional $x \mapsto \lambda(x a)$.
+
+\begin{enumerate}
+  \item The map $a \mapsto \lambda_a$ is an $R$-linear isomorphism $A \to A^{\vee}$, with inverse $\phi \mapsto \sum_i \phi(f_i)\,e_i$.
+  \item For all $a, b, x \in A$,
+\end{enumerate}
+
+\[
+  \lambda_{ba}(x) = \lambda_a(x b)
+  \qquad\text{and}\qquad
+  \lambda_{a\,\nu(b)}(x) = \lambda_a(b x).
+\]
+
+Give $A^{\vee}$ its usual bimodule structure, $(b \cdot \phi)(x) = \phi(xb)$ and $(\phi \cdot b)(x) = \phi(bx)$, and write ${}_1A_\nu$ for $A$ with left action by multiplication and right action $a \cdot b = a\,\nu(b)$. Part 2 says that $a \mapsto \lambda_a$ is a map of bimodules ${}_1A_\nu \to A^{\vee}$, and part 1 that it is invertible. The left action passes through untouched; all of the asymmetry of $\lambda$ sits in the right action, and it disappears when $\lambda$ is symmetric and $\nu$ is the identity.
+\end{proposition}
+
+\begin{proof}[{Proof: the twisted algebra is isomorphic to its dual}]
+  \label{prf:frobenius-dual-twisted-bimodule}
+  \blockannot[drafted]{prf:frobenius-dual-twisted-bimodule}{}{quantum-observable-universe/quantum-universes/frobenius-dual-twisted-bimodule-proof.md}
+  \uses{prop:frobenius-dual-twisted-bimodule}
+\emph{Part 1.} Each $\lambda_a$ is $R$-linear, and $a \mapsto \lambda_a$ is $R$-linear because $\lambda$ is and multiplication is bilinear. Write $\psi(\phi) = \sum_i \phi(f_i)\,e_i$. Starting from $a$, one gets $\psi(\lambda_a) =\allowbreak{} \sum_i \lambda(f_i a)\,e_i =\allowbreak{} a$ by the second dual-basis identity. Starting from $\phi$, for every $x$,
+
+\[
+  \lambda_{\psi(\phi)}(x) = \sum_i \phi(f_i)\,\lambda(x e_i)
+  = \phi\Bigl(\sum_i \lambda(x e_i)\,f_i\Bigr) = \phi(x),
+\]
+by the $R$-linearity of $\phi$ and the first dual-basis identity. So the two maps are inverse to each other. The twist $\nu$ plays no part here.
+
+\emph{Part 2.} The first identity is associativity: $\lambda(x\,(ba)) = \lambda((xb)\,a)$. For the second, apply the twist relation to the pair $b$ and $xa$:
+
+\[
+  \lambda_{a\,\nu(b)}(x) = \lambda\bigl((xa)\,\nu(b)\bigr) = \lambda\bigl(b\,(xa)\bigr) = \lambda\bigl((bx)\,a\bigr) = \lambda_a(bx).
+\]
+
+This is where $\nu$ enters: moving $b$ from the right of $a$ to the left of $x$ costs one application of $\nu$.
+\end{proof}
+
+\begin{proposition}[{Equivariant maps into a twisted induced module are maps of the underlying modules}]
+  \label{prop:twisted-induction-coinduction}
+  \blockannot[compiled]{prop:twisted-induction-coinduction}{QOU.QuantumObservableUniverse.Nakayama.twistedAmbidextrous_bijective}{quantum-observable-universe/quantum-universes/twisted-induction-coinduction.md}
+  \uses{prop:frobenius-dual-twisted-bimodule}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
+
+\[
+  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,
+\]
+and let $e_1, \dots, e_n, f_1, \dots, f_n \in A$ be dual bases for $\lambda$:
+
+\[
+  \sum_{i=1}^{n} \lambda(a\,e_i)\,f_i = a
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{n} \lambda(f_i\,a)\,e_i = a
+  \qquad \text{for all } a \in A .
+\]
+
+Let $M$ be a left $A$-module and $N$ an $R$-module. Call an $R$-linear map $\Phi \colon M \to A \otimes_R N$ \emph{twisted equivariant} if
+
+\[
+  \Phi(a m) = \bigl(\nu^{-1}(a) \otimes 1\bigr)\,\Phi(m)
+  \qquad \text{for all } a \in A,\ m \in M ,
+\]
+where $A$ acts on $A \otimes_R N$ by left multiplication on the first factor.
+
+\begin{enumerate}
+  \item The maps
+\end{enumerate}
+
+\[
+  \Phi \longmapsto (\lambda \otimes \mathrm{id}_N) \circ \Phi ,
+  \qquad
+  g \longmapsto \Bigl(m \mapsto \sum_i f_i \otimes g(e_i m)\Bigr)
+\]
+are mutually inverse $R$-linear bijections between the twisted equivariant maps $M \to A \otimes_R N$ and all $R$-linear maps $M \to N$.
+2. If $\lambda$ is symmetric, $\lambda(ab) = \lambda(ba)$, then $\nu$ may be taken to be the identity, and part 1 identifies the $A$-linear maps $M \to A \otimes_R N$ with the $R$-linear maps $M \to N$.
+
+The functor $N \mapsto A \otimes_R N$ with this twisted action is induction from $R$ to $A$ twisted by $\nu^{-1}$, and part 1 is the hom-set bijection that makes it right adjoint to restriction, alongside the usual adjunction in which induction is left adjoint. As a left $A$-module the twisted $A \otimes_R N$ is isomorphic to the ordinary one, through $y \otimes n \mapsto\allowbreak{} \nu(y) \otimes n$, so induction and coinduction from $R$ to $A$ agree for every such form, symmetric or not; the twist becomes visible only once the right action is kept, as in \hyperref[prop:twisted-centre-symmetric-traces]{twisted invariants}. This last isomorphism is not part of the formal statement. The formulas in part 1 are visibly natural in $M$ and $N$; that naturality is not part of the formal statement. The mirror statement, for right $A$-modules $N'$ and maps $N' \to M' \otimes_R A$ that turn the right action into right multiplication by $\nu(a)$ on the second factor, holds with the same proof read in a mirror, and is formalised separately.
+\end{proposition}
+
+\begin{proof}[{Proof: twisted equivariant maps correspond to linear maps}]
+  \label{prf:twisted-induction-coinduction}
+  \blockannot[drafted]{prf:twisted-induction-coinduction}{}{quantum-observable-universe/quantum-universes/twisted-induction-coinduction-proof.md}
+  \uses{prop:twisted-induction-coinduction, prop:frobenius-dual-twisted-bimodule}
+Write $\Phi_g(m) =\allowbreak{} \sum_i f_i \otimes g(e_i m)$ and $g_\Phi =\allowbreak{} (\lambda \otimes \mathrm{id}_N) \circ \Phi$. Both assignments are $R$-linear. Three things need checking: $\Phi_g$ is twisted equivariant, and the two composites are identities.
+
+\emph{$\Phi_g$ is twisted equivariant.} Fix $a$ and $m$. Expanding $e_i a$ by the second dual-basis identity gives $e_i a =\allowbreak{} \sum_j \lambda(f_j e_i a)\,e_j$, so
+
+\[
+  \Phi_g(a m) = \sum_i f_i \otimes g(e_i a m) = \sum_j \Bigl(\sum_i \lambda(f_j e_i a)\,f_i\Bigr) \otimes g(e_j m).
+\]
+
+The twist relation, applied to $\nu^{-1}(a)$ and $f_j e_i$, gives $\lambda(f_j e_i a) =\allowbreak{} \lambda(\nu^{-1}(a) f_j e_i)$, and then the first dual-basis identity collapses the inner sum to $\nu^{-1}(a) f_j$. What remains is $\sum_j \nu^{-1}(a) f_j \otimes g(e_j m) =\allowbreak{} (\nu^{-1}(a) \otimes 1)\,\Phi_g(m)$.
+
+\emph{From $g$ and back.} $g_{\Phi_g}(m) =\allowbreak{} \sum_i \lambda(f_i)\,g(e_i m) =\allowbreak{} g\bigl(\bigl(\sum_i \lambda(f_i)\,e_i\bigr) m\bigr) =\allowbreak{} g(m)$, because the second dual-basis identity at $a = 1$ gives $\sum_i \lambda(f_i)\,e_i = 1$.
+
+\emph{From $\Phi$ and back.} By twisted equivariance, $\Phi(e_i m) =\allowbreak{} (\nu^{-1}(e_i) \otimes 1)\,\Phi(m)$, so $\Phi_{g_\Phi}(m) =\allowbreak{} \sum_i f_i \otimes (\lambda \otimes \mathrm{id})\bigl((\nu^{-1}(e_i) \otimes 1)\,\Phi(m)\bigr)$. It suffices to show that $\sum_i f_i \otimes (\lambda \otimes \mathrm{id})((\nu^{-1}(e_i) \otimes 1) z) =\allowbreak{} z$ for every $z \in A \otimes_R N$, and by additivity for $z = y \otimes n$. There the left side is $\sum_i \lambda(\nu^{-1}(e_i)\,y)\,f_i \otimes n$. The twist relation turns $\lambda(\nu^{-1}(e_i)\,y)$ into $\lambda(y\,e_i)$, and the first dual-basis identity gives $\sum_i \lambda(y e_i)\,f_i = y$.
+
+\emph{Part 2.} If $\lambda$ is symmetric, the identity automorphism satisfies the twist relation, and twisted equivariance with $\nu = \mathrm{id}$ is $A$-linearity.
+\end{proof}
+
+\begin{proposition}[{Twisted invariants of A ⊗ N are the same as trace maps A → N}]
+  \label{prop:twisted-centre-symmetric-traces}
+  \blockannot[compiled]{prop:twisted-centre-symmetric-traces}{QOU.QuantumObservableUniverse.Nakayama.twistedCenterTrace_bijective}{quantum-observable-universe/quantum-universes/twisted-centre-symmetric-traces.md}
+  \uses{prop:frobenius-dual-twisted-bimodule, lem:higman-norm-map}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
+
+\[
+  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,
+\]
+and let $e_1, \dots, e_n, f_1, \dots, f_n \in A$ be dual bases for $\lambda$:
+
+\[
+  \sum_{i=1}^{n} \lambda(a\,e_i)\,f_i = a
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{n} \lambda(f_i\,a)\,e_i = a
+  \qquad \text{for all } a \in A .
+\]
+
+Let $N$ be an $R$-module, and let $A$ act on $A \otimes_R N$ on both sides through the first factor. Put
+
+\[
+  Z_\nu(N) = \bigl\{\, z \in A \otimes_R N : (b \otimes 1)\,z = z\,(\nu(b) \otimes 1) \text{ for all } b \in A \,\bigr\},
+\]
+
+\[
+  T(N) = \bigl\{\, g \in \mathrm{Hom}_R(A, N) : g(ab) = g(ba) \text{ for all } a, b \in A \,\bigr\}.
+\]
+
+Then
+
+\[
+  z \longmapsto \Bigl(a \mapsto (\lambda \otimes \mathrm{id}_N)\bigl((a \otimes 1)\,z\bigr)\Bigr),
+  \qquad
+  g \longmapsto \sum_i e_i \otimes g(f_i)
+\]
+are mutually inverse $R$-linear bijections $Z_\nu(N) \to T(N)$ and $T(N) \to Z_\nu(N)$.
+
+For $N = R$, using $A \otimes_R R \cong A$, this identifies the twisted centre $\{z \in A : bz = z\,\nu(b)\}$ with the trace functionals on $A$, the dual of $A/[A, A]$. When $\lambda$ is symmetric the twisted centre is the centre, and the bijection is the familiar identification of central elements with traces through a symmetric form. When $\lambda$ is not symmetric, it is the twisted centre that the bijection matches with the traces. The element $\sum_i e_i \otimes g(f_i)$ has the shape of the Casimir element $\sum_i e_i \otimes f_i$ behind the \hyperref[lem:higman-norm-map]{Higman norm map}, with $g$ applied to the second factor.
+\end{proposition}
+
+\begin{proof}[{Proof: twisted invariants correspond to trace maps}]
+  \label{prf:twisted-centre-symmetric-traces}
+  \blockannot[drafted]{prf:twisted-centre-symmetric-traces}{}{quantum-observable-universe/quantum-universes/twisted-centre-symmetric-traces-proof.md}
+  \uses{prop:twisted-centre-symmetric-traces}
+Write $g_z(a) =\allowbreak{} (\lambda \otimes \mathrm{id})((a \otimes 1) z)$ and $z_g = \sum_i e_i \otimes g(f_i)$. Both assignments are $R$-linear, and $g_z$ is $R$-linear in $a$.
+
+\emph{$g_z$ is a trace map.} For $a, b \in A$, $g_z(ab) =\allowbreak{} (\lambda \otimes \mathrm{id})((a \otimes 1)(b \otimes 1) z) =\allowbreak{} (\lambda \otimes \mathrm{id})((a \otimes 1)\,z\,(\nu(b) \otimes 1))$, by the defining property of $z$. On a pure tensor $y \otimes n$ the right side is $\lambda(a y\,\nu(b))\,n$, and the twist relation applied to $b$ and $ay$ turns it into $\lambda(b a y)\,n$. By additivity, $g_z(ab) =\allowbreak{} (\lambda \otimes \mathrm{id})((ba \otimes 1)\,z) =\allowbreak{} g_z(ba)$.
+
+\emph{$z_g$ lies in $Z_\nu(N)$.} Two rearrangements, each a dual-basis expansion followed by a collapse. First, expanding $b e_i =\allowbreak{} \sum_j \lambda(f_j b e_i)\,e_j$ and collapsing $\sum_i \lambda(f_j b e_i)\,f_i =\allowbreak{} f_j b$ by $R$-linearity of $g$ and the first identity gives
+
+\[
+  (b \otimes 1)\,z_g = \sum_i b e_i \otimes g(f_i) = \sum_j e_j \otimes g(f_j b).
+\]
+
+Second, expanding $e_j\,\nu(b) =\allowbreak{} \sum_i \lambda(f_i e_j \nu(b))\,e_i$, rewriting $\lambda(f_i e_j \nu(b)) =\allowbreak{} \lambda(b f_i e_j)$ by the twist relation, and collapsing $\sum_j \lambda(b f_i e_j)\,f_j =\allowbreak{} b f_i$ gives
+
+\[
+  z_g\,(\nu(b) \otimes 1) = \sum_j e_j \nu(b) \otimes g(f_j) = \sum_i e_i \otimes g(b f_i).
+\]
+
+Since $g(f_i b) = g(b f_i)$, the two agree.
+
+\emph{The composites are identities.} From $g$: $g_{z_g}(a) =\allowbreak{} \sum_i \lambda(a e_i)\,g(f_i) =\allowbreak{} g\bigl(\sum_i \lambda(a e_i)\,f_i\bigr) =\allowbreak{} g(a)$. From $z$: by additivity it is enough to take $z = y \otimes n$ when computing $\sum_i e_i \otimes (\lambda \otimes \mathrm{id})((f_i \otimes 1) z)$, which is then $\sum_i \lambda(f_i y)\,e_i \otimes n =\allowbreak{} y \otimes n$ by the second identity. This identity holds for every $z \in A \otimes_R N$, in particular for $z \in Z_\nu(N)$.
+\end{proof}
+
+\begin{lemma}[{A twisted Frobenius comultiplication: counits, bimodule law, and failure of multiplicativity}]
+  \label{lem:frobenius-comultiplication-nakayama}
+  \blockannot[compiled]{lem:frobenius-comultiplication-nakayama}{QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted}{quantum-observable-universe/quantum-universes/frobenius-comultiplication-nakayama.md}
+  \uses{prop:frobenius-dual-twisted-bimodule, rem:frobenius-hopf-two-coproducts}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
+
+\[
+  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,
+\]
+and let $e_1, \dots, e_n, f_1, \dots, f_n \in A$ be dual bases for $\lambda$:
+
+\[
+  \sum_{i=1}^{n} \lambda(a\,e_i)\,f_i = a
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{n} \lambda(f_i\,a)\,e_i = a
+  \qquad \text{for all } a \in A .
+\]
+
+The \emph{$\nu$-twisted Frobenius comultiplication} is the $R$-linear map
+
+\[
+  \Delta_\lambda \colon A \to A \otimes_R A, \qquad \Delta_\lambda(a) = \sum_i a f_i \otimes e_i .
+\]
+
+It is built from the copairing $\sum_i f_i \otimes e_i$ of the transposed pairing $(x, y) \mapsto \lambda(yx)$. The comultiplication of the Frobenius pairing itself, $a \mapsto \sum_i a\,e_i \otimes f_i$, is counital on both sides and a bimodule map \cite{kock2004}; the transposed copairing is the one in which the twist shows.
+
+\begin{enumerate}
+  \item $(\mathrm{id} \otimes \lambda)\,\Delta_\lambda(a) =\allowbreak{} a$ and $(\lambda \otimes \mathrm{id})\,\Delta_\lambda(a) =\allowbreak{} \nu(a)$ for every $a$. In particular both contractions of $\Delta_\lambda(1) =\allowbreak{} \sum_i f_i \otimes e_i$ equal $1$, and when $\lambda$ is symmetric, so that $\nu = \mathrm{id}$, both counit laws hold untwisted.
+  \item $\sum_i a f_i \otimes e_i =\allowbreak{} \sum_i f_i \otimes e_i\,\nu(a)$ for every $a$.
+  \item $\Delta_\lambda(ab) =\allowbreak{} (a \otimes 1)\,\Delta_\lambda(b) =\allowbreak{} \Delta_\lambda(a)\,(1 \otimes \nu(b))$ for all $a, b$.
+  \item Let $A = R[\varepsilon]/(\varepsilon^2)$ with $R$ nontrivial, $\lambda(x + y\varepsilon) = y$ and $\nu = \mathrm{id}$, with dual bases $(e_1, e_2) = (\varepsilon, 1)$ and $(f_1, f_2) = (1, \varepsilon)$. Then $\Delta_\lambda(1) =\allowbreak{} 1 \otimes \varepsilon +\allowbreak{} \varepsilon \otimes 1$, which is not $1 \otimes 1$, and $\Delta_\lambda(1 \cdot 1) \neq\allowbreak{} \Delta_\lambda(1)\,\Delta_\lambda(1)$.
+\end{enumerate}
+
+The first equality of part 3 is the \hyperref[prop:frobenius-relation]{Frobenius relation} for the copairing $\sum_i f_i \otimes e_i$; the second shows that the transposed copairing moves elements across with a twist by $\nu$. Part 4 shows that a Frobenius comultiplication need not be unital or multiplicative, so in general it is not the coproduct of a bialgebra; \hyperref[rem:frobenius-hopf-two-coproducts]{the two coproducts of a Frobenius–Hopf algebra} are different maps.
+\end{lemma}
+
+\begin{proof}[{Proof: counit laws, the twisted Frobenius relation, and the dual-number example}]
+  \label{prf:frobenius-comultiplication-nakayama}
+  \blockannot[drafted]{prf:frobenius-comultiplication-nakayama}{}{quantum-observable-universe/quantum-universes/frobenius-comultiplication-nakayama-proof.md}
+  \uses{lem:frobenius-comultiplication-nakayama}
+\emph{Part 1.} $(\mathrm{id} \otimes \lambda)\,\Delta_\lambda(a) =\allowbreak{} \sum_i \lambda(e_i)\,a f_i =\allowbreak{} a \sum_i \lambda(1 \cdot e_i)\,f_i =\allowbreak{} a$, by the first dual-basis identity at $1$. For the other side, the twist relation gives $\lambda(a f_i) =\allowbreak{} \lambda(f_i\,\nu(a))$, so $(\lambda \otimes \mathrm{id})\,\Delta_\lambda(a) =\allowbreak{} \sum_i \lambda(f_i\,\nu(a))\,e_i =\allowbreak{} \nu(a)$ by the second identity. At $a = 1$, and when $\nu$ is the identity, both sides are untwisted.
+
+\emph{Part 2.} Start from the right side and expand each $e_i\,\nu(a)$ by the second dual-basis identity: $e_i\,\nu(a) =\allowbreak{} \sum_k \lambda(f_k e_i\,\nu(a))\,e_k$. The twist relation, applied to $a$ and $f_k e_i$, gives $\lambda(f_k e_i\,\nu(a)) =\allowbreak{} \lambda(a f_k e_i)$. Moving the scalars to the first factor,
+
+\[
+  \sum_i f_i \otimes e_i\,\nu(a) = \sum_k \Bigl(\sum_i \lambda(a f_k e_i)\,f_i\Bigr) \otimes e_k = \sum_k a f_k \otimes e_k ,
+\]
+where the inner sum collapses to $a f_k$ by the first identity.
+
+\emph{Part 3.} The first equality is associativity: $\Delta_\lambda(ab) =\allowbreak{} \sum_i a\,(b f_i) \otimes e_i =\allowbreak{} (a \otimes 1)\,\Delta_\lambda(b)$. For the second, rewrite $\Delta_\lambda(b)$ by part 2 as $\sum_i f_i \otimes e_i\,\nu(b)$; then $(a \otimes 1)\,\Delta_\lambda(b) =\allowbreak{} \sum_i a f_i \otimes e_i\,\nu(b) =\allowbreak{} \Delta_\lambda(a)\,(1 \otimes \nu(b))$.
+
+\emph{Part 4.} Write elements as $x + y\varepsilon$. The form is symmetric because the algebra is commutative, so $\nu = \mathrm{id}$ is a Nakayama twist. The dual-basis identities hold: $\lambda(a\varepsilon)\cdot 1 +\allowbreak{} \lambda(a)\,\varepsilon =\allowbreak{} x +\allowbreak{} y\varepsilon$ and $\lambda(a)\,\varepsilon +\allowbreak{} \lambda(\varepsilon a)\cdot 1 =\allowbreak{} y\varepsilon +\allowbreak{} x$ for $a = x + y\varepsilon$. Hence $\Delta_\lambda(1) =\allowbreak{} \sum_i f_i \otimes e_i =\allowbreak{} 1 \otimes \varepsilon +\allowbreak{} \varepsilon \otimes 1$. To separate elements of $A \otimes_R A$, use the $R$-bilinear functionals $(x +\allowbreak{} y\varepsilon,\, x' +\allowbreak{} y'\varepsilon) \mapsto\allowbreak{} x x'$ and $\mapsto x y'$, which induce $R$-linear maps $A \otimes_R A \to R$. The first sends $1 \otimes 1$ to $1$ and $\Delta_\lambda(1)$ to $0$, so they differ because $1 \neq 0$ in $R$. For multiplicativity, $\Delta_\lambda(1)^2 =\allowbreak{} 1 \otimes \varepsilon^2 +\allowbreak{} 2\,\varepsilon \otimes \varepsilon +\allowbreak{} \varepsilon^2 \otimes 1 =\allowbreak{} 2\,\varepsilon \otimes \varepsilon$, which the second functional sends to $0$, while it sends $\Delta_\lambda(1 \cdot 1) =\allowbreak{} \Delta_\lambda(1)$ to $1$. No assumption on the characteristic of $R$ is needed.
+\end{proof}
+
+\begin{lemma}[{The Higman norm on a matrix block is the trace times the identity}]
+  \label{lem:matrix-block-higman-norm}
+  \blockannot[compiled]{lem:matrix-block-higman-norm}{QOU.AlgebraicSubstrate.schurWeightedNorm_eq_trace_smul_one}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm.md}
+  \uses{lem:higman-norm-map}
+Let $R$ be a commutative ring, $n \ge 0$, and $E_{ij}$ the matrix units of the matrix algebra $\mathrm{M}_n(R)$.
+
+\begin{enumerate}
+  \item For every $M \in \mathrm{M}_n(R)$,
+\end{enumerate}
+
+\[
+  \sum_{i,j=1}^{n} E_{ij}\,M\,E_{ji} = \mathrm{tr}(M)\,\mathbf{1} .
+\]
+
+\begin{enumerate}
+  \item For a unit $u \in R$ let $\tau_u(M) = u\,\mathrm{tr}(M)$. Then $\tau_u(MN) = \tau_u(NM)$, and the families $E_{pq}$ and $u^{-1}E_{qp}$, indexed by pairs $(p, q)$, are dual bases for $\tau_u$:
+\end{enumerate}
+
+\[
+  \sum_{p,q} \tau_u\bigl(M\,u^{-1}E_{qp}\bigr)\,E_{pq} = M
+  \qquad\text{and}\qquad
+  \sum_{p,q} \tau_u\bigl(E_{pq}\,M\bigr)\,u^{-1}E_{qp} = M .
+\]
+
+\begin{enumerate}
+  \item For any $c \in R$, put $N_c(M) =\allowbreak{} \sum_{i,j} E_{ij}\,M\,(c\,E_{ji})$. Then $N_c(M) =\allowbreak{} c\,\mathrm{tr}(M)\,\mathbf{1}$, and in particular $N_c(\mathbf{1}) = c\,n\,\mathbf{1}$. Moreover $N_0(M) = 0$ for every $M$, and $N_c(\mathbf{1}) = 0$ whenever $n = 0$ in $R$, whatever $c$ is.
+\end{enumerate}
+
+Part 1 is the \hyperref[lem:higman-norm-map]{Higman norm map} for the symmetric form $\mathrm{tr}$ on a matrix algebra, computed: it lands in the centre $R\,\mathbf{1}$ and kills commutators because the trace does. In a split semisimple algebra each Wedderburn block is such a matrix algebra and the symmetrising form restricts on it to a multiple of the trace; part 3 with $c$ playing the role of the Schur element of the block then says how the block's central idempotent is scaled \cite{higman1955, geckpfeiffer2000}. That identification with Schur elements is the standard setting and is not part of the statement here. Part 3 needs no inverse of $c$, so the formula remains meaningful when $c$ is not a unit, as at a root of unity.
+\end{lemma}
+
+\begin{proof}[{Proof: matrix units sandwich a matrix into its trace}]
+  \label{prf:matrix-block-higman-norm}
+  \blockannot[drafted]{prf:matrix-block-higman-norm}{}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm-proof.md}
+  \uses{lem:matrix-block-higman-norm}
+\emph{Part 1.} Matrix units multiply by $E_{ij}E_{kl} = \delta_{jk}E_{il}$, so $E_{ij}\,M\,E_{ji} = M_{jj}\,E_{ii}$: the left unit picks out row $j$ and moves it to row $i$, the right unit picks out column $j$ and moves it to column $i$, and only the entry $M_{jj}$ survives. Summing over $j$ gives $\mathrm{tr}(M)\,E_{ii}$, and summing over $i$ gives $\mathrm{tr}(M) \sum_i E_{ii} =\allowbreak{} \mathrm{tr}(M)\,\mathbf{1}$.
+
+\emph{Part 2.} Symmetry of $\tau_u$ is symmetry of the trace. For the first identity, $\tau_u(M\,u^{-1}E_{qp}) =\allowbreak{} u\,u^{-1}\,\mathrm{tr}(M E_{qp}) =\allowbreak{} M_{pq}$, since $\mathrm{tr}(M E_{qp})$ is the $(p, q)$ entry of $M$; so the sum is $\sum_{p,q} M_{pq}E_{pq} = M$. For the second, $\tau_u(E_{pq} M) = u\,M_{qp}$, and $\sum_{p,q} u\,M_{qp}\,u^{-1}E_{qp} =\allowbreak{} M$.
+
+\emph{Part 3.} The scalar $c$ commutes with everything, so $N_c(M) =\allowbreak{} c \sum_{i,j} E_{ij} M E_{ji} =\allowbreak{} c\,\mathrm{tr}(M)\,\mathbf{1}$ by part 1. At $M = \mathbf{1}$, $\mathrm{tr}(\mathbf{1}) = n$. The two vanishing statements are the cases where one factor of $c\,n$ is zero.
+\end{proof}
+
+\begin{lemma}[{Conditioned expectations do not see a rescaling of the trace}]
+  \label{lem:conditioned-expectation-scale-free}
+  \blockannot[compiled]{lem:conditioned-expectation-scale-free}{QOU.AlgebraicSubstrate.expectation_framing_invariant}{quantum-observable-universe/quantum-universes/conditioned-expectation-scale-free.md}
+  \uses{lem:frobenius-form-scale-free}
+Let $R$ be a commutative ring, $A$ an $R$-algebra, $\tau \colon A \to R$ an $R$-linear form, $u \in R$, and $\tau_u = u\,\tau$. For $e, x \in A$, call $w \in R$ an \emph{expectation of $x$ conditioned on $e$} for $\tau$ if
+
+\[
+  w\,\tau(e) = \tau(e x),
+\]
+the division-free form of $w = \tau(ex)/\tau(e)$.
+
+\begin{enumerate}
+  \item If $\tau(e)$ is a unit, there is exactly one such $w$.
+  \item If $u$ is not a zero divisor, then $w$ is an expectation of $x$ conditioned on $e$ for $\tau_u$ if and only if it is one for $\tau$. This applies to $u = q^m$ for every unit $q \in R$ and every $m \in \mathbb{Z}$.
+  \item For every $u$, $\tau_u(ex)\,\tau(e) =\allowbreak{} \tau(ex)\,\tau_u(e)$.
+  \item If $R$ is an integral domain, $u \ne 1$ and $\tau(ex) \ne 0$, then $\tau_u(ex) \ne \tau(ex)$.
+  \item If $e^2 = e$ and $u$ is not a zero divisor, then $1$ is an expectation of $e$ conditioned on $e$ for $\tau_u$, and the expectations of every $x$ conditioned on $e$ are the same for $\tau_u$ as for $\tau$.
+\end{enumerate}
+
+So rescaling the form, as the \hyperref[lem:frobenius-form-scale-free]{Frobenius form's freedom of scale} allows (the $s$ there), changes every nonzero unnormalised value $\tau(ex)$ over an integral domain when $u \ne 1$, part 4, but, when $u$ is not a zero divisor, no conditioned expectation, part 2, and an idempotent state stays normalised, part 5. A rescaling by a power of a unit, such as a framing factor $q^{\pm 3}$, therefore cancels from every ratio of the form $\tau(ex)/\tau(e)$.
+\end{lemma}
+
+\begin{proof}[{Proof: the scale factor cancels from a conditioned expectation}]
+  \label{prf:conditioned-expectation-scale-free}
+  \blockannot[drafted]{prf:conditioned-expectation-scale-free}{}{quantum-observable-universe/quantum-universes/conditioned-expectation-scale-free-proof.md}
+  \uses{lem:conditioned-expectation-scale-free}
+\emph{Part 1.} If $\tau(e)$ is a unit, $w = \tau(ex)\,\tau(e)^{-1}$ satisfies the equation, and any solution equals it after multiplying by $\tau(e)^{-1}$.
+
+\emph{Part 2.} The condition for $\tau_u$ reads $w\,u\,\tau(e) = u\,\tau(ex)$, that is $u\,\bigl(w\,\tau(e)\bigr) =\allowbreak{} u\,\tau(ex)$. Multiplying the condition for $\tau$ by $u$ gives this, and since $u$ is not a zero divisor, $u$ can be cancelled to go back. A unit is not a zero divisor, and $q^m$ is a unit for every integer $m$.
+
+\emph{Part 3.} Both sides equal $u\,\tau(ex)\,\tau(e)$, by commutativity of $R$.
+
+\emph{Part 4.} If $\tau_u(ex) = \tau(ex)$, then $(u - 1)\,\tau(ex) = 0$, and in an integral domain one factor must vanish; neither does.
+
+\emph{Part 5.} For $x = e$, $\tau_u(e e) =\allowbreak{} \tau_u(e) =\allowbreak{} 1 \cdot \tau_u(e)$; this step uses only $e^2 = e$. The second statement is part 2.
 \end{proof}
 
 \begin{definition}[{Involutive structure ($\ast$-structure)}]
@@ -12287,6 +12752,80 @@ Both items follow one pattern: compute the first-order change of the action unde
 \emph{Item (2).} Expand $S(A + t\,a)$. The field term $\lVert d_1(A + t a)\rVert^2$ is $\lVert d_1 A\rVert^2 +\allowbreak{} 2t\langle d_1 A, d_1 a\rangle +\allowbreak{} t^2 \lVert d_1 a\rVert^2$, using symmetry of the pairing, and the source term changes by $-2t\langle a, J\rangle$. The adjointness $\langle d_1 A, d_1 a\rangle =\allowbreak{} \langle d_1^{\mathsf{T}} d_1 A, a\rangle$ moves $d_1$ off the variation $a$; this is the discrete form of the Stokes property, integration by parts on the complex. Collecting terms gives the displayed expansion. The first variation is the pairing $\langle d_1^{\mathsf{T}} d_1 A -\allowbreak{} J, a\rangle$, the coefficient of $2t$. Taking $a$ to be each basis cochain in turn shows that it vanishes for every $a$ exactly when every component of $d_1^{\mathsf T} d_1 A - J$ is zero, which is the discrete Ampère law. Reading the first variation as the coefficient of $2t$ rather than of $t$ means no division by $2$ is needed, so the argument holds over a field of any characteristic; in characteristic $2$ the coefficient of $t$ itself vanishes identically. $\square$
 \end{proof}
 
+\begin{lemma}[{Quadratic actions on the module of pairings, and what a scalar contraction forgets}]
+  \label{lem:quadratic-action-pairings}
+  \blockannot[compiled]{lem:quadratic-action-pairings}{QOU.Variational.QuadraticAction.value_add}{quantum-observable-universe/quantum-observable-universes/quadratic-action-pairings.md}
+  \uses{prop:variational-equations, def:frobenius-pairing}
+Let $R$ be a commutative ring and $W$ an $R$-module. A \emph{quadratic action} on $W$ is a symmetric $R$-bilinear form $\beta$ on $W$; its \emph{value} is $S(e) = \beta(e, e)$ and its \emph{variation} at $e$ is the linear form $\delta S_e(h) = 2\,\beta(e, h)$.
+
+\begin{enumerate}
+  \item $S(e +\allowbreak{} h) =\allowbreak{} S(e) +\allowbreak{} \delta S_e(h) +\allowbreak{} S(h)$ for all $e, h \in W$.
+  \item $S(r e) = r^2\,S(e)$, $\delta S_e(e) = 2\,S(e)$, and $\delta S_e(h) =\allowbreak{} S(e +\allowbreak{} h) -\allowbreak{} S(e) -\allowbreak{} S(h)$.
+  \item For an $R$-linear $\varepsilon \colon W \to R$, $\beta(x, y) =\allowbreak{} \varepsilon(x)\,\varepsilon(y)$ is a quadratic action with $S(e) = \varepsilon(e)^2$ and $\delta S_e(h) =\allowbreak{} 2\,\varepsilon(e)\,\varepsilon(h)$.
+  \item The value at one field does not determine the variation there: on $W = \mathbb{Z}$ with $\beta(x, y) = xy$, $S(1) = S(-1)$ but $\delta S_1 \ne \delta S_{-1}$.
+\end{enumerate}
+
+Now let $\mathbf{C}$ be a preadditive $R$-linear monoidal category, $V$ and $V^{\vee}$ objects, and $P =\allowbreak{} \mathrm{Hom}(V^{\vee} \otimes V, \mathbf{1})$ the $R$-module of pairings, which contains the \hyperref[def:frobenius-pairing]{Frobenius pairing} $\int_A \circ \mu$ when $V = V^{\vee} = A$. For a co-pairing $\eta \colon \mathbf{1} \to\allowbreak{} V^{\vee} \otimes V$ let $c_\eta(T) =\allowbreak{} T \circ \eta \in \mathrm{End}(\mathbf{1})$.
+
+\begin{enumerate}
+  \item $c_\eta$ is $R$-linear, and $c_\eta(G) = c_\eta(T)$ if and only if $G - T \in \ker c_\eta$.
+  \item If $c_\eta(G) = c_\eta(T)$ implied $G = T$ for every co-pairing $\eta$ and all $G, T$, then $P$ would have at most one element.
+\end{enumerate}
+
+Part 1 is what makes $\delta S$ the variational derivative of $S$: it is the first-order term of $S$ at $e$, with remainder exactly $S(h)$, so for a quadratic action the derivative is algebraic and needs no limit, as in the abelian gauge case of \hyperref[prop:variational-equations]{the variational equations}. Part 3, applied to $\varepsilon \circ c_\eta$ for an $R$-linear $\varepsilon \colon \mathrm{End}(\mathbf{1}) \to\allowbreak{} R$, gives a quadratic action on the pairings built from a single scalar reading, whose variation is nonetheless a bilinear form on $P$. Parts 4 to 6 say that a scalar does not carry that bilinear form: an equation between contractions is an equation between pairings only up to the kernel of the contraction.
+\end{lemma}
+
+\begin{proof}[{Proof: the Taylor identity, polarization, and the degenerate co-pairing}]
+  \label{prf:quadratic-action-pairings}
+  \blockannot[drafted]{prf:quadratic-action-pairings}{}{quantum-observable-universe/quantum-observable-universes/quadratic-action-pairings-proof.md}
+  \uses{lem:quadratic-action-pairings}
+\emph{Part 1.} Expand by bilinearity: $\beta(e +\allowbreak{} h, e +\allowbreak{} h) =\allowbreak{} \beta(e, e) +\allowbreak{} \beta(e, h) +\allowbreak{} \beta(h, e) +\allowbreak{} \beta(h, h)$. Symmetry makes the middle two terms equal, so together they are $2\beta(e, h) = \delta S_e(h)$. This is the only place symmetry is used, and it is why the factor in $\delta S$ is $2$.
+
+\emph{Part 2.} Bilinearity gives $\beta(re, re) = r^2\beta(e, e)$; $\delta S_e(e) = 2\beta(e, e)$ by definition; and the last identity is part 1 rearranged.
+
+\emph{Part 3.} $(x, y) \mapsto\allowbreak{} \varepsilon(x)\varepsilon(y)$ is bilinear because $\varepsilon$ is linear, and symmetric because $R$ is commutative. Its diagonal is $\varepsilon(e)^2$ and twice its value at $(e, h)$ is $2\varepsilon(e)\varepsilon(h)$.
+
+\emph{Part 4.} $S(\pm 1) = 1$, while $\delta S_1(1) = 2$ and $\delta S_{-1}(1) = -2$, which differ in $\mathbb{Z}$.
+
+\emph{Part 5.} In an $R$-linear category precomposition with $\eta$ is $R$-linear, so $c_\eta$ is a linear map; then $c_\eta(G) = c_\eta(T)$ is $c_\eta(G - T) = 0$.
+
+\emph{Part 6.} Take $\eta = 0$. Every pairing contracts to $T \circ 0 = 0$, so the hypothesis would give $G = T$ for all $G, T \in P$.
+\end{proof}
+
+\begin{proposition}[{Pure-gauge variations of a pairing are zero modes of the contraction action}]
+  \label{prop:pure-gauge-pairing-zero-modes}
+  \blockannot[compiled]{prop:pure-gauge-pairing-zero-modes}{QOU.Variational.contractionAction_massless}{quantum-observable-universe/quantum-observable-universes/pure-gauge-pairing-zero-modes.md}
+  \uses{lem:quadratic-action-pairings, def:frobenius-pairing, def:snake-identity}
+Keep the notation of \hyperref[lem:quadratic-action-pairings]{quadratic actions on pairings}. Call $g \in W$ an \emph{invariant direction} of a quadratic action $S$ if $S(e + g) = S(e)$ for every $e \in W$.
+
+\begin{enumerate}
+  \item $g$ is an invariant direction if and only if $S(g) = 0$ and $\delta S_e(g) = 0$ for every $e$. The invariant directions form a submodule of $W$.
+\end{enumerate}
+
+In the category $\mathbf{C}$, fix a co-pairing $\eta \colon \mathbf{1} \to\allowbreak{} V^{\vee} \otimes V$ and an $R$-linear $\varepsilon \colon \mathrm{End}(\mathbf{1}) \to\allowbreak{} R$, and let $S_{\eta,\varepsilon}(T) =\allowbreak{} \varepsilon(T \circ \eta)^2$ be the \emph{contraction action} on pairings $T \in P$. An endomorphism $D$ of $V^{\vee} \otimes V$ moves a pairing $\lambda$ to $\lambda \circ D$.
+
+\begin{enumerate}
+  \item If $D \circ \eta = 0$, then for every pairing $\lambda$ and every $\varepsilon$, $\lambda \circ D$ is an invariant direction of $S_{\eta,\varepsilon}$: $S_{\eta,\varepsilon}(\lambda \circ D) =\allowbreak{} 0$ and $\delta (S_{\eta,\varepsilon})_T(\lambda \circ D) =\allowbreak{} 0$ for every $T$.
+  \item Suppose $\eta$ is the coevaluation of an exact pairing $(\mathrm{ev} \colon V \otimes V^{\vee} \to\allowbreak{} \mathbf{1},\ \eta)$, so that $V^{\vee}$ is a right dual of $V$. For $f \colon V^{\vee} \to V^{\vee}$ let $f^{\natural} =\allowbreak{} (\mathrm{ev} \otimes \mathrm{id}_V) \circ (\mathrm{id}_V \otimes f \otimes \mathrm{id}_V) \circ (\mathrm{id}_V \otimes \eta) \colon V \to\allowbreak{} V$ be its mate (associators suppressed) and $D_f =\allowbreak{} f \otimes \mathrm{id}_V -\allowbreak{} \mathrm{id}_{V^{\vee}} \otimes f^{\natural}$. Then $D_f \circ \eta = 0$, so every $\lambda \circ D_f$ is an invariant direction.
+  \item Suppose $\mathbf{C}$ is braided with braiding $c$, and a pairing $\lambda_0 \colon V^{\vee} \otimes V \to\allowbreak{} \mathbf{1}$ (the Frobenius pairing when $V = V^{\vee} = A$) is non-degenerate: some $\tilde\eta \colon \mathbf{1} \to\allowbreak{} V \otimes V^{\vee}$ satisfies the \hyperref[def:snake-identity]{snake identities} with it, with $V^{\vee}$ in the role of $V$ there. Then $\lambda_0$ and $\tilde\eta$ form an exact pairing, and with $\eta' =\allowbreak{} c_{V, V^{\vee}} \circ \tilde\eta$ and ${}^{\natural}f$ the mate of $f$ for this pairing, $D'_f =\allowbreak{} f \otimes \mathrm{id}_V -\allowbreak{} \mathrm{id}_{V^{\vee}} \otimes {}^{\natural}f$ satisfies $D'_f \circ \eta' = 0$. So every $\lambda \circ D'_f$ is an invariant direction of $S_{\eta',\varepsilon}$.
+\end{enumerate}
+
+In the language of fields, an invariant direction carries no quadratic term and decouples from every field at quadratic order, and we call it a zero mode. The operators $D_f$ are infinitesimal changes of frame on $V^{\vee}$ and $V$ that move together, and parts 3 and 4 say that such pure-gauge changes of a pairing cost nothing for the action the pairing itself supplies. The contraction action factors through a single scalar, so its zero modes are many more than the gauge directions; the proposition says the gauge directions are among them, not that the other fluctuations are massive.
+\end{proposition}
+
+\begin{proof}[{Proof: invariant directions, and the coevaluation killing the mate generators}]
+  \label{prf:pure-gauge-pairing-zero-modes}
+  \blockannot[drafted]{prf:pure-gauge-pairing-zero-modes}{}{quantum-observable-universe/quantum-observable-universes/pure-gauge-pairing-zero-modes-proof.md}
+  \uses{prop:pure-gauge-pairing-zero-modes}
+\emph{Part 1.} By the Taylor identity, $S(e +\allowbreak{} g) -\allowbreak{} S(e) =\allowbreak{} \delta S_e(g) +\allowbreak{} S(g)$. If $S(g) = 0$ and every $\delta S_e(g) = 0$, the difference vanishes. Conversely, $e = 0$ gives $S(g) = S(0) = 0$, and then $\delta S_e(g) =\allowbreak{} S(e +\allowbreak{} g) -\allowbreak{} S(e) -\allowbreak{} S(g) =\allowbreak{} 0$. The characterisation is linear in $g$: $S(g +\allowbreak{} g') =\allowbreak{} S(g) +\allowbreak{} \delta S_g(g') +\allowbreak{} S(g')$ and $S(rg) = r^2 S(g)$ vanish when the conditions hold for $g$ and $g'$, and $\delta S_e$ is linear. So the invariant directions are closed under sums and scalar multiples, and contain $0$.
+
+\emph{Part 2.} Composition is additive in a preadditive category, so $(T +\allowbreak{} \lambda \circ D) \circ \eta =\allowbreak{} T \circ \eta +\allowbreak{} \lambda \circ (D \circ \eta) =\allowbreak{} T \circ \eta$. Hence $S_{\eta,\varepsilon}(T +\allowbreak{} \lambda \circ D) =\allowbreak{} \varepsilon(T \circ \eta)^2 =\allowbreak{} S_{\eta,\varepsilon}(T)$ for every $T$, and part 1 gives the two vanishing statements.
+
+\emph{Part 3.} The mate is defined so that $f$ and $f^{\natural}$ can be slid across the coevaluation: $(f \otimes \mathrm{id}_V) \circ \eta =\allowbreak{} (\mathrm{id}_{V^{\vee}} \otimes f^{\natural}) \circ \eta$. Subtracting, $D_f \circ \eta = 0$, and part 2 applies.
+
+\emph{Part 4.} The snake identities are exactly the axioms of an exact pairing with evaluation $\lambda_0$ and coevaluation $\tilde\eta$. For this pairing the left mate satisfies $({}^{\natural}f \otimes \mathrm{id}_{V^{\vee}}) \circ \tilde\eta =\allowbreak{} (\mathrm{id}_V \otimes f) \circ \tilde\eta$. Naturality of the braiding moves each term of $D'_f$ past $c$: $(f \otimes \mathrm{id}_V) \circ c_{V,V^{\vee}} =\allowbreak{} c_{V,V^{\vee}} \circ (\mathrm{id}_V \otimes f)$ and $(\mathrm{id}_{V^{\vee}} \otimes {}^{\natural}f) \circ c_{V,V^{\vee}} =\allowbreak{} c_{V,V^{\vee}} \circ ({}^{\natural}f \otimes \mathrm{id}_{V^{\vee}})$. So $D'_f \circ \eta' =\allowbreak{} c_{V,V^{\vee}} \circ \bigl((\mathrm{id}_V \otimes f) -\allowbreak{} ({}^{\natural}f \otimes \mathrm{id}_{V^{\vee}})\bigr) \circ \tilde\eta =\allowbreak{} 0$, and part 2 applies. The braiding is needed because a non-degenerate Frobenius pairing supplies a coevaluation into $V \otimes V^{\vee}$, while the contraction needs one into $V^{\vee} \otimes V$.
+\end{proof}
+
 \begin{conjecture}[{Einstein and Yang–Mills equations of the categorical action}]
   \label{conj:variational-einstein-yang-mills}
   \blockannot[drafted]{conj:variational-einstein-yang-mills}{}{quantum-observable-universe/quantum-observable-universes/variational-einstein-yang-mills.md}
@@ -15459,6 +15998,240 @@ Let $A$ be a bialgebra over a commutative ring $R$, and give $A \otimes A$ its t
 
 So a Frobenius–Hopf structure on $A$ is not inherited by the \refterm{categorical-jet}{jet object} through restriction of $\Delta$, unless $m$ is injective. The smallest example is the group algebra $A = k[\mathbb{Z}/2]$ with generator $g$: the element $x = g \otimes g - 1 \otimes 1$ lies in $\Omega^1(A)$ because $g^2 = 1$, while applying $m \otimes \mathrm{Id}$ to $\Delta(x)$ gives $1 \otimes (g \otimes g -\allowbreak{} 1 \otimes 1) \neq\allowbreak{} 0$, and $m \otimes \mathrm{Id}$ vanishes on $\Omega^1(A) \otimes \Omega^1(A)$.
 \end{remark}
+
+\begin{proposition}[{A primitive element obstructs a bialgebra structure on the jet object}]
+  \label{prop:jet-no-bialgebra-primitive}
+  \blockannot[compiled]{prop:jet-no-bialgebra-primitive}{QOU.LiftingDescent.jet_polynomial_no_bialgebra}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-primitive.md}
+  \uses{lem:jet-prolongation-categorical-jet, def:categorical-jet, prop:jet-prolongation}
+Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, $I =\allowbreak{} \ker(m \colon S \otimes_k S \to\allowbreak{} S)$, and $J^1(S) = (S \otimes_k S)/I^2$ the \hyperref[def:categorical-jet]{jet object}, with its two sections $\ell(a) = [a \otimes 1]$ and $\ell'(a) = [1 \otimes a]$. Call $y$ \emph{primitive} for a linear map $\Delta$ if $\Delta y =\allowbreak{} y \otimes 1 +\allowbreak{} 1 \otimes y$.
+
+\begin{enumerate}
+  \item Let $B$ be a $k$-algebra that is projective as a $k$-module, where $k$ is reduced and $2$ is not a zero divisor in $k$. Let $\Delta \colon B \to B \otimes_k B$ be $k$-linear and $y \in B$ primitive with $\Delta(y^2) = \Delta(y)^2$ and $y^2 = 0$. Then $y = 0$.
+  \item Let $k$ be reduced with $2$ not a zero divisor, and let $J^1(S)$ be projective over $k$. Let $\Delta$ be a $k$-linear, multiplicative map $J^1(S) \to J^1(S) \otimes_k J^1(S)$ and $\Delta_S \colon S \to S \otimes_k S$ a $k$-linear map such that both sections intertwine them: $\Delta \circ \ell =\allowbreak{} (\ell \otimes \ell) \circ \Delta_S$ and $\Delta \circ \ell' =\allowbreak{} (\ell' \otimes \ell') \circ \Delta_S$. Then $x \otimes 1 - 1 \otimes x \in I^2$ for every $x \in S$ that is primitive for $\Delta_S$.
+  \item If $k$ is nontrivial, then $X \otimes 1 -\allowbreak{} 1 \otimes X \notin I^2$ in $k[X] \otimes_k k[X]$.
+  \item Hence, over a field $k$ of characteristic zero, no $k$-linear multiplicative $\Delta$ on $J^1(k[X])$ is intertwined by both sections with a linear $\Delta_S$ for which $X$ is primitive.
+\end{enumerate}
+
+So, over a field of characteristic zero, the commutative jet object of the additive group carries no bialgebra structure compatible with both ways of including the base (\hyperref[prop:jet-no-bialgebra-group-like]{the group-like obstruction} extends this to rings). Since only the multiplicativity of $\Delta$ is used, even a structure without coassociativity, counit or antipode is excluded; this is why the \hyperref[prop:jet-prolongation]{prolongation} puts the Hopf structure on the tangent algebra and not on $J^1$.
+\end{proposition}
+
+\begin{proof}[{Proof: a primitive element obstructs a bialgebra structure on the jet object}]
+  \label{prf:jet-no-bialgebra-primitive}
+  \blockannot[drafted]{prf:jet-no-bialgebra-primitive}{}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-primitive-proof.md}
+  \uses{prop:jet-no-bialgebra-primitive}
+\emph{Part 1.} Since $\Delta$ is multiplicative at $y$ and $y$ is primitive,
+
+\[
+  0 = \Delta(y^2) = (y \otimes 1 + 1 \otimes y)^2 = y^2 \otimes 1 + 2\,y \otimes y + 1 \otimes y^2 = 2\,(y \otimes y).
+\]
+
+For every $k$-linear $\varphi \colon B \to k$, applying $\varphi \otimes \varphi$ gives $2\,\varphi(y)^2 = 0$ in $k$. Since $2$ is not a zero divisor, $\varphi(y)^2 = 0$, and since $k$ is reduced, $\varphi(y) = 0$. A projective module is a direct summand of a free module, so its elements are separated by linear functionals (the coordinate functionals of the free module, restricted). Hence $y = 0$.
+
+\emph{Part 2.} Put $e =\allowbreak{} \ell(x) -\allowbreak{} \ell'(x) =\allowbreak{} [x \otimes 1 -\allowbreak{} 1 \otimes x]$. Since $\ell$ and $\ell'$ are algebra maps, $\ell(1) = \ell'(1) = 1$, and both intertwine $\Delta_S$ with $\Delta$,
+
+\[
+  \Delta e = (\ell \otimes \ell)(x \otimes 1 + 1 \otimes x) - (\ell' \otimes \ell')(x \otimes 1 + 1 \otimes x) = e \otimes 1 + 1 \otimes e,
+\]
+so $e$ is primitive. The element $x \otimes 1 - 1 \otimes x$ lies in $I$, because $m$ sends it to $x - x = 0$, so its square lies in $I^2$ and $e^2 = 0$ in $J^1(S)$. Part 1, applied to $B = J^1(S)$, gives $e = 0$, that is, $x \otimes 1 - 1 \otimes x \in I^2$.
+
+\emph{Part 3.} For any derivation $D$ of $S$, the $k$-linear map $f_D(a \otimes b) = a\,D(b)$ vanishes on $I^2$. Indeed, for $t = \sum_i a_i \otimes b_i$ and $u = \sum_j c_j \otimes d_j$ in $I$, so that $\sum_i a_i b_i = 0 = \sum_j c_j d_j$,
+
+\[
+  f_D(tu) = \sum_{i,j} a_i c_j\,D(b_i d_j) = \Bigl(\sum_i a_i b_i\Bigr)\Bigl(\sum_j c_j D(d_j)\Bigr) + \Bigl(\sum_j c_j d_j\Bigr)\Bigl(\sum_i a_i D(b_i)\Bigr) = 0,
+\]
+and $I^2$ is spanned by such products. For $S = k[X]$ and $D = d/dX$, $f_D(X \otimes 1 -\allowbreak{} 1 \otimes X) =\allowbreak{} X \cdot 0 -\allowbreak{} 1 \cdot 1 =\allowbreak{} -1$, which is nonzero because $k$ is nontrivial, so the element is not in $I^2$.
+
+\emph{Part 4.} A field of characteristic zero is reduced, $2$ is a non-zero-divisor in it, and every vector space is projective. If such a $\Delta$ existed, part 2 with $x = X$ would put $X \otimes 1 - 1 \otimes X$ in $I^2$, contradicting part 3.
+\end{proof}
+
+\begin{proposition}[{Group-like and primitive elements obstruct a bialgebra on the jet object over any ring with 2 ≠ 0}]
+  \label{prop:jet-no-bialgebra-group-like}
+  \blockannot[compiled]{prop:jet-no-bialgebra-group-like}{QOU.LiftingDescent.jet_laurent_no_bialgebra}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-group-like.md}
+  \uses{prop:jet-no-bialgebra-primitive, lem:jet-prolongation-categorical-jet}
+Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, and $J^1(S)$, $\ell$, $\ell'$ as in \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction}. Let $\Delta \colon J^1(S) \to\allowbreak{} J^1(S) \otimes_k J^1(S)$ be $k$-linear and multiplicative, and $\Delta_S \colon S \to S \otimes_k S$ $k$-linear, such that both sections intertwine them.
+
+\begin{enumerate}
+  \item \emph{Group-like case.} Suppose $\Delta_S(1) = 1 \otimes 1$, and let $g, g' \in S$ with $g' g = 1$, $\Delta_S g = g \otimes g$ and $\Delta_S g' = g' \otimes g'$. If there are a derivation $D$ of $S$ and a $k$-linear $\varphi \colon S \to k$ with $\varphi\bigl(g'\,D(g)\bigr)^2 = 1$, then $2 = 0$ in $k$.
+  \item \emph{Primitive case.} Let $x \in S$ be primitive for $\Delta_S$. If there are a derivation $D$ of $S$ and a $k$-linear $\varphi$ with $\varphi\bigl(D(x)\bigr)^2 = 1$, then $2 = 0$ in $k$.
+  \item Hence, if $2 \neq 0$ in $k$, there is no such $\Delta$ for $S = k[t, t^{-1}]$ with its coproduct $t^n \mapsto t^n \otimes t^n$, nor for $S = k[X]$ with any $\Delta_S$ for which $X$ is primitive.
+  \item \emph{Integrals.} The coefficient of $t^0$ is a $k$-linear form $\int$ on $k[t, t^{-1}]$ with $\int 1 = 1$ and $(\mathrm{id} \otimes \int)\Delta(a) =\allowbreak{} (\int \otimes \mathrm{id})\Delta(a) =\allowbreak{} (\int a)\,1$ for every $a$. In contrast, let $S$ be any $k$-algebra with a $k$-linear $\Delta_S$ and a primitive $x$ such that $r x = 0$ implies $r = 0$ for $r \in k$. Then every $k$-linear $\varphi \colon S \to k$ with $(\mathrm{id} \otimes \varphi)\Delta_S(a) =\allowbreak{} \varphi(a)\,1$ for all $a$ has $\varphi(1) = 0$.
+\end{enumerate}
+
+Part 3 extends part 4 of \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction} from fields of characteristic zero to every ring with $2 \neq 0$, and adds the multiplicative group. Part 4 records the difference between the two base Hopf algebras: the multiplicative group has a normalised invariant integral, while on the additive group (with $k$ nontrivial, where $r X = 0$ forces $r = 0$) every right-invariant form vanishes at $1$.
+\end{proposition}
+
+\begin{proof}[{Proof: group-like and primitive elements obstruct a bialgebra on the jet object}]
+  \label{prf:jet-no-bialgebra-group-like}
+  \blockannot[drafted]{prf:jet-no-bialgebra-group-like}{}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-group-like-proof.md}
+  \uses{prop:jet-no-bialgebra-group-like}
+Two facts do the work. First, if $e \in J^1(S)$ has $e^2 = 0$ and $\Delta(e^2) = \Delta(e)^2$, and $\Delta e$ is either $e \otimes 1 + 1 \otimes e$ or $e \otimes 1 +\allowbreak{} 1 \otimes e +\allowbreak{} e \otimes e$, then squaring gives $0 = 2\,(e \otimes e)$: every other term of the square contains $e^2$. Second, a derivation $D$ of $S$ gives the $k$-linear map $f_D(a \otimes b) = a\,D(b)$, which vanishes on $I^2$ (proof of part 3 of \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction}) and so defines $\psi = \varphi \circ f_D$ on $J^1(S)$. If $2\,(e \otimes e) = 0$, applying $\psi \otimes \psi$ gives $2\,\psi(e)^2 = 0$, so $\psi(e)^2 = 1$ forces $2 = 0$.
+
+\emph{Part 1.} Since $\Delta_S(1) = 1 \otimes 1$ and $\ell$ intertwines, $\Delta(1) = 1 \otimes 1$. The elements $u = \ell(g')$ and $v = \ell'(g)$ are group-like, $\Delta u = u \otimes u$ and $\Delta v = v \otimes v$, so $uv = [g' \otimes g]$ is group-like by multiplicativity. Put $e =\allowbreak{} uv -\allowbreak{} 1 =\allowbreak{} [g' \otimes g -\allowbreak{} 1 \otimes 1]$. Then $\Delta e =\allowbreak{} (1 +\allowbreak{} e) \otimes (1 +\allowbreak{} e) -\allowbreak{} 1 \otimes 1 =\allowbreak{} e \otimes 1 +\allowbreak{} 1 \otimes e +\allowbreak{} e \otimes e$. The element $g' \otimes g - 1 \otimes 1$ lies in $I$, since $m$ sends it to $g'g - 1 = 0$, so $e^2 = 0$. Finally $f_D(g' \otimes g -\allowbreak{} 1 \otimes 1) =\allowbreak{} g' D(g) -\allowbreak{} D(1) =\allowbreak{} g' D(g)$, since $D(1) = 0$ for a derivation, so $\psi(e) = \varphi(g' D(g))$ has square $1$.
+
+\emph{Part 2.} As in part 2 of \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction}, $e = [x \otimes 1 - 1 \otimes x]$ is primitive with $e^2 = 0$, and $\psi(e) =\allowbreak{} \varphi(x D(1) -\allowbreak{} D(x)) =\allowbreak{} -\varphi(D(x))$ has square $1$.
+
+\emph{Part 3.} For $k[t, t^{-1}]$ take $g = t$, $g' = t^{-1}$; then $g'g = 1$, both are group-like, and $\Delta_S(1) =\allowbreak{} \Delta_S(t^0) =\allowbreak{} 1 \otimes 1$. Take the derivation $D = t\,d/dt$ (so $D(t^n) = n t^n$, and $t^{-1} D(t) = 1$) and $\varphi = \int$, with $\int 1 = 1$. For $k[X]$ take $D = d/dX$ and $\varphi$ the constant coefficient, so $\varphi(D(X)) = 1$. In both cases parts 1 and 2 give $2 = 0$.
+
+\emph{Part 4.} On a monomial, $\Delta(t^n) = t^n \otimes t^n$, so $(\mathrm{id} \otimes \int)\Delta(t^n) =\allowbreak{} t^n \int t^n$, which is $1$ for $n = 0$ and $0$ otherwise, and equals $(\int t^n)\,1$; the other side is the same. Both sides are linear in $a$. For the primitive $x$, the invariance condition at $a = x$ reads $\varphi(1)\,x +\allowbreak{} \varphi(x)\,1 =\allowbreak{} \varphi(x)\,1$, so $\varphi(1)\,x = 0$ and $\varphi(1) = 0$.
+\end{proof}
+
+\begin{proposition}[{Sweedler's four-dimensional Hopf algebra and its maps into square-zero extensions}]
+  \label{prop:sweedler-hopf-algebra}
+  \blockannot[compiled]{prop:sweedler-hopf-algebra}{QOU.LiftingDescent.Sweedler.antipode_laws}{quantum-observable-universe/lifting-and-descent/sweedler-hopf-algebra.md}
+Let $k$ be a commutative ring and let $H_4$ be the $k$-algebra presented by generators $G, X$ and the relations
+
+\[
+  G^2 = 1, \qquad X^2 = 0, \qquad XG = -GX.
+\]
+
+\begin{enumerate}
+  \item Every element of $H_4$ is a $k$-linear combination of $1, G, X, GX$.
+  \item The algebra maps given on generators by
+\end{enumerate}
+
+\[
+  \Delta G = G \otimes G, \qquad \Delta X = X \otimes 1 + G \otimes X, \qquad \varepsilon(G) = 1, \qquad \varepsilon(X) = 0
+\]
+are well defined and make $H_4$ a bialgebra over $k$. The $k$-linear map $S$ with $S(1) = 1$, $S(G) = G$, $S(X) = -GX$, $S(GX) = X$ reverses products and is an antipode, so $H_4$ is a Hopf algebra over $k$.
+3. Let $A$ be a $k$-algebra, $M$ an $A$-bimodule compatible with the $k$-module structure, and $A \ltimes M$ the square-zero extension, in which $(a, m)(a', m') = (aa', a m' + m a')$. For every $g \in A$ with $g^2 = 1$ and every $m \in M$ with $m g = -g m$ there is exactly one algebra map $H_4 \to A \ltimes M$ with $G \mapsto (g, 0)$ and $X \mapsto (0, m)$. Its composite with the projection $A \ltimes M \to A$ sends $X$ to $0$.
+
+So $X$ is a square-zero element that is skew-primitive, $\Delta X =\allowbreak{} X \otimes 1 +\allowbreak{} G \otimes X$, rather than primitive. For a primitive $y$ one has $\Delta(y^2) =\allowbreak{} y^2 \otimes 1 +\allowbreak{} 2\,y \otimes y +\allowbreak{} 1 \otimes y^2$, so $y^2 = 0$ forces $2\,y \otimes y = 0$, which kills $y$ over a field of characteristic zero; the twist by $G$ removes the cross term. Part 3 shows where $X$ lives: in the differential part of a square-zero extension, which the projection to the base forgets.
+\end{proposition}
+
+\begin{proof}[{Proof: Sweedler's algebra is a Hopf algebra with maps into square-zero extensions}]
+  \label{prf:sweedler-hopf-algebra}
+  \blockannot[drafted]{prf:sweedler-hopf-algebra}{}{quantum-observable-universe/lifting-and-descent/sweedler-hopf-algebra-proof.md}
+  \uses{prop:sweedler-hopf-algebra}
+\emph{Part 1.} The span of $1, G, X, GX$ contains the generators and is closed under multiplication by $G$ and by $X$ on either side, by the relations: $G \cdot G = 1$, $G \cdot X = GX$, $X \cdot G = -GX$, $X \cdot X = 0$, $G \cdot GX = X$, $X \cdot GX = -GX^2 = 0$, $GX \cdot G = -G^2 X = -X$, $GX \cdot X = 0$, and $GX \cdot GX = 0$. So it is a subalgebra containing the generators, which is all of $H_4$.
+
+\emph{Part 2.} An algebra map out of $H_4$ is a choice of images of $G$ and $X$ that satisfy the three relations. For $\Delta$, $(G \otimes G)^2 = 1$; expanding $(X \otimes 1 + G \otimes X)^2$ gives $X^2 \otimes 1 +\allowbreak{} XG \otimes X +\allowbreak{} GX \otimes X +\allowbreak{} G^2 \otimes X^2$, which is $0$ because $XG = -GX$ and $X^2 = 0$; and $(X \otimes 1 +\allowbreak{} G \otimes X)(G \otimes G) =\allowbreak{} XG \otimes G +\allowbreak{} 1 \otimes XG$ is minus $(G \otimes G)(X \otimes 1 +\allowbreak{} G \otimes X) =\allowbreak{} GX \otimes G +\allowbreak{} 1 \otimes GX$, again because $XG = -GX$. For $\varepsilon$ the relations read $1 = 1$, $0 = 0$, $0 = 0$. Coassociativity and the two counit laws are identities between algebra maps out of $H_4$, so it suffices to check them on $G$ and $X$, where they hold by inspection; for instance both $(\Delta \otimes 1)\Delta X$ and $(1 \otimes \Delta)\Delta X$ equal $X \otimes 1 \otimes 1 +\allowbreak{} G \otimes X \otimes 1 +\allowbreak{} G \otimes G \otimes X$.
+
+For the antipode, the images $G$ and $-GX$ satisfy the three relations in the opposite algebra, so $S$ is a well-defined algebra map $H_4 \to H_4^{\mathrm{op}}$, that is, a linear map reversing products; on the spanning set it takes the stated values, and $S(GX) = S(X)S(G) = -GXG = X$. The two antipode axioms $m(S \otimes 1)\Delta =\allowbreak{} \eta\varepsilon =\allowbreak{} m(1 \otimes S)\Delta$ are linear in their argument, so by part 1 it suffices to check them on $1, G, X, GX$. On $X$, for example, $m(S \otimes 1)\Delta X =\allowbreak{} S(X) +\allowbreak{} S(G)X =\allowbreak{} -GX +\allowbreak{} GX =\allowbreak{} 0 =\allowbreak{} \varepsilon(X)$.
+
+\emph{Part 3.} In $A \ltimes M$ the elements $(g, 0)$ and $(0, m)$ satisfy the relations: $(g,0)^2 = (g^2, 0) = 1$, $(0,m)^2 = 0$ because the product of two elements of $M$ is zero in the square-zero extension, and $(0,m)(g,0) =\allowbreak{} (0, mg) =\allowbreak{} -(0, gm) =\allowbreak{} -(g,0)(0,m)$. So the map exists, and it is unique because an algebra map out of $H_4$ is fixed by its values on $G$ and $X$. The projection to $A$ sends $(0, m)$ to $0$.
+\end{proof}
+
+\begin{proposition}[{Sweedler's algebra is the noncommutative first jet of $k[\mathbb{Z}/2]$}]
+  \label{prop:sweedler-noncommutative-jet}
+  \blockannot[compiled]{prop:sweedler-noncommutative-jet}{QOU.LiftingDescent.Sweedler.jetMap_bijective}{quantum-observable-universe/lifting-and-descent/sweedler-noncommutative-jet.md}
+  \uses{prop:sweedler-hopf-algebra}
+Let $k$ be a commutative ring and $A = k[\mathbb{Z}/2]$ the group algebra, with generator $g$. Let $\Omega^1_u(A) =\allowbreak{} \ker(m \colon A \otimes_k A \to\allowbreak{} A)$ be the module of universal (noncommutative) differentials, an $A$-bimodule by $a \cdot \omega \cdot b =\allowbreak{} (a \otimes b)\,\omega$, and let $dg =\allowbreak{} 1 \otimes g -\allowbreak{} g \otimes 1 \in \Omega^1_u(A)$. Then $dg \cdot g = -\,g \cdot dg$, and the algebra map
+
+\[
+  H_4 \longrightarrow A \ltimes \Omega^1_u(A), \qquad G \mapsto (g, 0), \qquad X \mapsto (0, dg),
+\]
+given by \hyperref[prop:sweedler-hopf-algebra]{Sweedler's algebra}, part 3, is an isomorphism of $k$-algebras.
+
+So Sweedler's Hopf algebra is the first noncommutative jet of the group algebra of $\mathbb{Z}/2$: the base $k[\mathbb{Z}/2]$ together with its universal differentials, multiplied as a square-zero extension. The commutative jet $(A \otimes A)/I^2$ of the \hyperref[lem:jet-prolongation-categorical-jet]{jet object} replaces $\Omega^1_u(A) = I$ by $I/I^2$; here nothing is divided out.
+\end{proposition}
+
+\begin{proof}[{Proof: Sweedler's algebra is the noncommutative jet of $k[\mathbb{Z}/2]$}]
+  \label{prf:sweedler-noncommutative-jet}
+  \blockannot[drafted]{prf:sweedler-noncommutative-jet}{}{quantum-observable-universe/lifting-and-descent/sweedler-noncommutative-jet-proof.md}
+  \uses{prop:sweedler-noncommutative-jet}
+Write $e_{11} = 1 \otimes 1$, $e_{1g} = 1 \otimes g$, $e_{g1} = g \otimes 1$, $e_{gg} = g \otimes g$; every element of $A \otimes A$ is a combination $p\,e_{11} +\allowbreak{} q\,e_{1g} +\allowbreak{} r\,e_{g1} +\allowbreak{} s\,e_{gg}$. Since $(g \otimes 1)(1 \otimes g -\allowbreak{} g \otimes 1) =\allowbreak{} e_{gg} -\allowbreak{} e_{11}$ and $(1 \otimes g)(1 \otimes g -\allowbreak{} g \otimes 1) =\allowbreak{} e_{11} -\allowbreak{} e_{gg}$, we get $g \cdot dg =\allowbreak{} e_{gg} -\allowbreak{} e_{11} =\allowbreak{} -\,dg \cdot g$, which is the relation needed for the map to exist.
+
+By part 1 of \hyperref[prop:sweedler-hopf-algebra]{Sweedler's algebra}, every element of $H_4$ is $a + bG + cX + dGX$ for some $a, b, c, d \in k$, and the map sends it to
+
+\[
+  \bigl(a + b g,\; c\,dg + d\,g \cdot dg\bigr) = \bigl(a + b g,\; -d\,e_{11} + c\,e_{1g} - c\,e_{g1} + d\,e_{gg}\bigr).
+\]
+
+\emph{Injective.} Since $A$ is free on $1, g$, the module $A \otimes_k A$ is free on $e_{11}, e_{1g}, e_{g1}, e_{gg}$, so coefficients in both can be compared. If the image is $0$, the first entry gives $a = b = 0$, and the second entry gives $c = d = 0$ (read off the coefficients of $e_{1g}$ and $e_{gg}$). So the element was $0$.
+
+\emph{Surjective.} Every element of $A$ is $a + bg$, so it remains to reach every $\omega \in \Omega^1_u(A)$. Write $\omega =\allowbreak{} p\,e_{11} +\allowbreak{} q\,e_{1g} +\allowbreak{} r\,e_{g1} +\allowbreak{} s\,e_{gg}$. Then $m(\omega) = (p + s) + (q + r) g = 0$ forces $s = -p$ and $r = -q$, so $\omega = q\,dg + s\,(g \cdot dg)$, which is the image of $qX + sGX$.
+
+A bijective algebra map is an isomorphism of algebras.
+\end{proof}
+
+\begin{proposition}[{A nondegenerate form on Sweedler's algebra, symmetric only up to a Nakayama twist}]
+  \label{prop:sweedler-frobenius-nakayama}
+  \blockannot[compiled]{prop:sweedler-frobenius-nakayama}{QOU.LiftingDescent.Sweedler.frob_mul_eq_frob_mul_nakayama}{quantum-observable-universe/lifting-and-descent/sweedler-frobenius-nakayama.md}
+  \uses{prop:sweedler-hopf-algebra, prop:sweedler-noncommutative-jet}
+Let $k$ be a commutative ring and $H_4$ \hyperref[prop:sweedler-hopf-algebra]{Sweedler's algebra}. There is a $k$-linear form $\lambda \colon H_4 \to k$ with
+
+\[
+  \lambda(a + bG + cX + dGX) = d \qquad \text{for all } a, b, c, d \in k,
+\]
+the coefficient of $GX$. It has the following properties.
+
+\begin{enumerate}
+  \item For $x = a + bG + cX + dGX$ and $y = a' + b'G + c'X + d'GX$,
+\end{enumerate}
+
+\[
+  \lambda(xy) = ad' + bc' - cb' + da'.
+\]
+
+\begin{enumerate}
+  \item The pairing $(x, y) \mapsto \lambda(xy)$ has zero left and zero right radical: if $\lambda(xy) = 0$ for every $y$, then $x = 0$, and if $\lambda(xy) = 0$ for every $x$, then $y = 0$.
+  \item The algebra map $\nu$ with $\nu(G) = -G$ and $\nu(X) = -X$ is an involution, and $\lambda(xy) = \lambda(y\,\nu(x))$ for all $x, y$: $\nu$ is the Nakayama twist of the pairing.
+  \item $\lambda$ itself is not symmetric: $\lambda(GX) = 1$ and $\lambda(XG) = -1$.
+  \item If $k$ is nontrivial and $2$ is a unit in $k$, no symmetric form is nondegenerate: for every $k$-linear $\mu \colon H_4 \to k$ with $\mu(xy) = \mu(yx)$ for all $x, y$, one has $\mu(yX) = 0$ for every $y$, while $X \neq 0$.
+\end{enumerate}
+
+So the noncommutative first jet of $k[\mathbb{Z}/2]$ (\hyperref[prop:sweedler-noncommutative-jet]{Sweedler's algebra as a jet}) carries a pairing with zero radicals on both sides, but one that is symmetric only up to the twist $\nu$, and when $2$ is invertible no choice of form removes the twist.
+\end{proposition}
+
+\begin{proof}[{Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist}]
+  \label{prf:sweedler-frobenius-nakayama}
+  \blockannot[drafted]{prf:sweedler-frobenius-nakayama}{}{quantum-observable-universe/lifting-and-descent/sweedler-frobenius-nakayama-proof.md}
+  \uses{prop:sweedler-frobenius-nakayama}
+The form $\lambda$ is well defined because the coefficients $a, b, c, d$ of an element of $H_4$ are unique: the isomorphism of \hyperref[prop:sweedler-noncommutative-jet]{Sweedler's algebra as a jet} sends $a + bG + cX + dGX$ to a pair from which all four coefficients can be read off, and $\lambda$ is defined as the coefficient of $g \otimes g$ in the second entry. (Coefficients in $A = k[\mathbb{Z}/2]$ and in $A \otimes_k A$ are unique because $A$ is free on $1, g$, so $A \otimes_k A$ is free on the four products of these.)
+
+\emph{Part 1.} Multiply out $xy$ with the multiplication table of the basis elements: $G^2 = 1$, $X^2 = 0$, $XG = -GX$, $G \cdot GX = X$, $X \cdot GX = 0$, $GX \cdot G = -X$, $GX \cdot X = 0$, $GX \cdot GX = 0$. The products that contribute to the coefficient of $GX$ are $1 \cdot GX$, $G \cdot X$, $X \cdot G = -GX$ and $GX \cdot 1$, with coefficients $ad'$, $bc'$, $-cb'$ and $da'$.
+
+\emph{Part 2.} Take $y$ to be $1$, $G$, $X$, $GX$ in turn. By part 1, $\lambda(xy)$ is then $d$, $-c$, $b$, $a$. If all four vanish, $x = 0$. On the other side, taking $x$ to be $1$, $G$, $X$, $GX$ gives $d'$, $c'$, $-b'$, $a'$, and the same conclusion holds for $y$.
+
+\emph{Part 3.} The elements $-G$ and $-X$ satisfy the three defining relations, so $\nu$ is a well-defined algebra map; it fixes $1$ and $GX$ and negates $G$ and $X$, so $\nu \circ \nu$ is the identity. With $\nu(x) = a - bG - cX + dGX$, part 1 gives
+
+\[
+  \lambda(y\,\nu(x)) = a'd + b'(-c) - c'(-b) + d'a = ad' + bc' - cb' + da' = \lambda(xy).
+\]
+
+\emph{Part 4.} This is part 1 with $x = G$, $y = X$ and with $x = X$, $y = G$.
+
+\emph{Part 5.} Let $\mu$ be symmetric. From $G \cdot GX = X$ and $GX \cdot G = -X$, symmetry gives $\mu(X) =\allowbreak{} \mu(G \cdot GX) =\allowbreak{} \mu(GX \cdot G) =\allowbreak{} -\mu(X)$, so $2\mu(X) = 0$ and $\mu(X) = 0$ because $2$ is a unit. In the same way $\mu(GX) = \mu(X \cdot G) = -\mu(GX)$ gives $\mu(GX) = 0$. Since $X \cdot X = 0$ and $GX \cdot X = 0$, the value $\mu(yX)$ vanishes for $y$ equal to each of $1, G, X, GX$, hence for every $y$. Finally $X \neq 0$, because $\lambda(GX) = 1 \neq 0$ in a nontrivial ring while $GX = G \cdot X$ would be $0$ if $X$ were. So $X$ is a nonzero element of the radical of $\mu$, and $\mu$ is degenerate.
+\end{proof}
+
+\begin{proposition}[{The antipode of Sweedler's algebra is built from its integral and Frobenius form}]
+  \label{prop:sweedler-antipode-from-frobenius}
+  \blockannot[compiled]{prop:sweedler-antipode-from-frobenius}{QOU.LiftingDescent.Sweedler.antipode_eq_frobenius}{quantum-observable-universe/lifting-and-descent/sweedler-antipode-from-frobenius.md}
+  \uses{prop:sweedler-hopf-algebra, prop:sweedler-frobenius-nakayama}
+Let $k$ be a commutative ring, $H_4$ \hyperref[prop:sweedler-hopf-algebra]{Sweedler's Hopf algebra} with comultiplication $\Delta$, counit $\varepsilon$ and antipode $S$, and $\lambda$ its \hyperref[prop:sweedler-frobenius-nakayama]{Frobenius form}. Let $\Lambda = X + GX$.
+
+\begin{enumerate}
+  \item $G\Lambda = \varepsilon(G)\,\Lambda$ and $X\Lambda = \varepsilon(X)\,\Lambda$, and $\lambda(\Lambda) = 1$.
+  \item $\Delta\Lambda =\allowbreak{} X \otimes 1 +\allowbreak{} G \otimes X +\allowbreak{} GX \otimes G +\allowbreak{} 1 \otimes GX$.
+  \item For every $a \in H_4$,
+\end{enumerate}
+
+\[
+  S(a) = \lambda(a)\,X + \lambda(aX)\,G + \lambda(aG)\,GX + \lambda(aGX)\,1,
+\]
+which is $\sum \Lambda_{(1)}\, \lambda\bigl(a\,\Lambda_{(2)}\bigr)$ read off part 2.
+4. $S(S(a)) = G a G$ for every $a$; in particular $S(S(X)) = -X$.
+
+So the antipode of Sweedler's algebra is assembled from the element $\Lambda$, which absorbs the generators as a left integral does, and the form $\lambda$, normalised by $\lambda(\Lambda) = 1$. Collins and Duncan prove this shape of formula, built from an integral and a Frobenius form, for finite-dimensional Hopf algebras over a field. Here the statement holds over any commutative ring, and since $S^2$ is conjugation by $G$ rather than the identity, the formula does more than repeat the group-algebra case.
+\end{proposition}
+
+\begin{proof}[{Proof: the antipode of Sweedler's algebra from its integral and Frobenius form}]
+  \label{prf:sweedler-antipode-from-frobenius}
+  \blockannot[drafted]{prf:sweedler-antipode-from-frobenius}{}{quantum-observable-universe/lifting-and-descent/sweedler-antipode-from-frobenius-proof.md}
+  \uses{prop:sweedler-antipode-from-frobenius}
+\emph{Part 1.} $G\Lambda =\allowbreak{} GX +\allowbreak{} G^2X =\allowbreak{} GX +\allowbreak{} X =\allowbreak{} \Lambda$, and $\varepsilon(G) = 1$. $X\Lambda = X^2 + XGX = 0 - GX^2 = 0$, and $\varepsilon(X) = 0$. The coefficient of $GX$ in $\Lambda$ is $1$, so $\lambda(\Lambda) = 1$.
+
+\emph{Part 2.} $\Delta$ is an algebra map, so
+
+\[
+  \Delta\Lambda = \Delta X + \Delta G\,\Delta X = (X \otimes 1 + G \otimes X) + (G \otimes G)(X \otimes 1 + G \otimes X) = X \otimes 1 + G \otimes X + GX \otimes G + 1 \otimes GX,
+\]
+using $G^2 = 1$ in the last term.
+
+\emph{Part 3.} Both sides are $k$-linear in $a$, and $1, G, X, GX$ span $H_4$, so it suffices to compare them on these four elements, using the values $\lambda(1) =\allowbreak{} \lambda(G) =\allowbreak{} \lambda(X) =\allowbreak{} 0$, $\lambda(GX) = 1$ and the multiplication table. For $a = 1$ only the last term survives and gives $1 = S(1)$. For $a = G$ only the second term survives, $\lambda(GX)\,G = G = S(G)$. For $a = X$, $\lambda(X) =\allowbreak{} \lambda(X^2) =\allowbreak{} \lambda(XGX) =\allowbreak{} 0$ and $\lambda(XG) = -1$, so the right side is $-GX = S(X)$. For $a = GX$, $\lambda(GX) = 1$ and $\lambda(GX \cdot X) =\allowbreak{} \lambda(GX \cdot G) =\allowbreak{} \lambda(GX \cdot GX) =\allowbreak{} 0$, since $GX \cdot G = -X$; so the right side is $X = S(GX)$. Reading part 2 as $\Lambda_{(1)} \otimes \Lambda_{(2)} =\allowbreak{} X \otimes 1 +\allowbreak{} G \otimes X +\allowbreak{} GX \otimes G +\allowbreak{} 1 \otimes GX$, the four terms are exactly $\Lambda_{(1)}\,\lambda(a\Lambda_{(2)})$.
+
+\emph{Part 4.} Both $S \circ S$ and $a \mapsto GaG$ are $k$-linear, so it suffices to compare them on the spanning set; on $1$ and $G$ both are the identity, $S(S(X)) = S(-GX) = -X = GXG$, and $S(S(GX)) =\allowbreak{} S(X) =\allowbreak{} -GX =\allowbreak{} G \cdot GX \cdot G$.
+\end{proof}
 
 \begin{proof}[{Proof of Jet Prolongation}]
   \label{prf:jet-prolongation}
@@ -32626,6 +33399,46 @@ $n \leq 2$ the row cap is vacuous, and M1 together with M3 leaves one
 free parameter, so $z$ is genuinely undetermined there. $\blacksquare$
 \end{proof}
 
+\begin{lemma}[{The block measure carried by the character expansion of a normalised trace}]
+  \label{lem:markov-block-measure}
+  \blockannot[compiled]{lem:markov-block-measure}{QOU.MassTheory.BlockMeasure.FrobeniusPairingData.trM_eq_expectation}{quantum-observable-universe/mass-endomorphism/markov-block-measure.md}
+  \uses{prop:markov-trace-frobenius-selection}
+Let $R$ be a commutative ring, $A$ a ring and $\Lambda$ a finite set. Let $\tau \colon A \to R$, and for each $\lambda \in \Lambda$ let $y_\lambda \in R$, $\chi_\lambda \colon A \to R$ and $d_\lambda \in \mathbb{N}$, with
+
+\[
+  \tau(x) = \sum_{\lambda} y_\lambda\,\chi_\lambda(x), \qquad \chi_\lambda(1) = d_\lambda, \qquad \tau(1) = 1 .
+\]
+
+Put $m_\lambda = y_\lambda\,d_\lambda$, the \emph{mass} of the block $\lambda$.
+
+\begin{enumerate}
+  \item $\sum_\lambda m_\lambda = 1$.
+  \item If every $d_\lambda$ is a unit in $R$, then $\tau(x) =\allowbreak{} \sum_\lambda m_\lambda\,\chi_\lambda(x)\,d_\lambda^{-1}$ for every $x$.
+  \item If $\chi_\lambda(a) = \chi_\lambda(b)$ for every $\lambda$, then $\tau(a) = \tau(b)$. So $\tau(a) \ne \tau(b)$ forces a block on which the characters of $a$ and $b$ differ.
+  \item Let $E \colon \Lambda \to \mathbb{N}$ rank the blocks, and let $\ell_E(x)$ be the largest $E(\lambda)$ over the blocks with $\chi_\lambda(x) \ne 0$ (and $0$ if there are none). If every $d_\lambda$ is nonzero in $R$, then $\ell_E(1) = \max_\lambda E(\lambda)$, and $\ell_E(x) \le \ell_E(1)$ for every $x$.
+  \item If $R$ is linearly ordered and every $y_\lambda \ge 0$, then every $m_\lambda \ge 0$, and, for $M \in R$, $\chi_\lambda(x) \le M\,d_\lambda$ for all $\lambda$ implies $\tau(x) \le M$.
+\end{enumerate}
+
+These are the data of a Markov trace expanded in irreducible characters, as in \hyperref[prop:markov-trace-frobenius-selection]{the Frobenius selection of the Markov trace}, and nothing about linearity of the $\chi_\lambda$ is used. Axiom M1, $\tau(1) = 1$, read through the expansion, is exactly the statement that the block masses sum to $1$; it needs no further hypothesis. With nonnegative weights the masses form a probability vector and $\tau$ is an average of the normalised characters $\chi_\lambda / d_\lambda$ (when the $d_\lambda$ are units, part 2), which is what part 5 bounds. Part 4 says that a level which ranks blocks and takes the most expensive block in the character support places the unit at the top of the ranking, not at the bottom. Nonnegativity of the weights is a hypothesis here and is not derived.
+\end{lemma}
+
+\begin{proof}[{Proof: normalisation, expectation, and the position of the unit}]
+  \label{prf:markov-block-measure}
+  \blockannot[drafted]{prf:markov-block-measure}{}{quantum-observable-universe/mass-endomorphism/markov-block-measure-proof.md}
+  \uses{lem:markov-block-measure}
+Everything follows from evaluating the expansion $\tau =\allowbreak{} \sum_\lambda y_\lambda \chi_\lambda$ at suitable elements.
+
+\emph{Part 1.} At $x = 1$: $1 =\allowbreak{} \tau(1) =\allowbreak{} \sum_\lambda y_\lambda\,\chi_\lambda(1) =\allowbreak{} \sum_\lambda y_\lambda\,d_\lambda =\allowbreak{} \sum_\lambda m_\lambda$.
+
+\emph{Part 2.} For each $\lambda$, $m_\lambda\,\chi_\lambda(x)\,d_\lambda^{-1} =\allowbreak{} y_\lambda\,\chi_\lambda(x)\,(d_\lambda d_\lambda^{-1}) =\allowbreak{} y_\lambda\,\chi_\lambda(x)$; summing gives $\tau(x)$.
+
+\emph{Part 3.} If the characters agree on every block, the two expansions agree term by term.
+
+\emph{Part 4.} Since $\chi_\lambda(1) = d_\lambda \ne 0$, every block lies in the character support of $1$, so $\ell_E(1)$ is the maximum of $E$ over all of $\Lambda$. The character support of any $x$ is a subset of $\Lambda$, and a maximum over a subset is at most the maximum over the whole set.
+
+\emph{Part 5.} $m_\lambda = y_\lambda d_\lambda$ is a product of nonnegative elements. Each term satisfies $y_\lambda\,\chi_\lambda(x) \le\allowbreak{} y_\lambda\,M d_\lambda =\allowbreak{} M\,m_\lambda$ because $y_\lambda \ge 0$, and summing with part 1 gives $\tau(x) \le\allowbreak{} M \sum_\lambda m_\lambda =\allowbreak{} M$.
+\end{proof}
+
 \begin{proposition}[{Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$}]
   \label{prop:borromean-markov-trace-closed-form}
   \blockannot[compiled]{prop:borromean-markov-trace-closed-form}{QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete}{quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.md}
@@ -44036,6 +44849,32 @@ A \textbf{\refterm{stable-atom}{stable atom}} appends $Z$ electrons $e^-$ (\hype
 
 \emph{that is, if and only if $T_K$ is \refterm{lp-stable}{LP-stable} (\hyperref[def:lp-stable]{LP-stable}), with the definition read on $H_{n(K)}(q)$ in place of $H_3(q)$. This is the test that the \hyperref[prop:categorical-proton-exists]{categorical proton} satisfies for $1 < q \le q^*$.}
 \end{definition}
+
+\begin{proposition}[{Coordinatewise nonnegativity implies Frobenius positivity exactly when the Gram matrix is entrywise nonnegative}]
+  \label{prop:frobenius-positivity-separation}
+  \blockannot[compiled]{prop:frobenius-positivity-separation}{QOU.ParticleInteractions.coordPos_imp_frobPos_iff_entriesNonneg}{quantum-observable-universe/particles-defined/frobenius-positivity-separation.md}
+  \uses{def:stable-atom}
+Let $R$ be a linearly ordered commutative ring and $\mathrm{G}$ an $N \times N$ matrix over $R$. Call $x \in R^N$ \emph{$\mathrm{G}$-positive} if $(\mathrm{G}x)_\gamma =\allowbreak{} \sum_i \mathrm{G}_{\gamma i}\,x_i \ge\allowbreak{} 0$ for every $\gamma$, which, with $R = \mathbb{R}$, $q$ real and $S_{n(K)}$ enumerated as $1, \dots, N$, is the condition in the definition of a \hyperref[def:stable-atom]{stable atom}.
+
+\begin{enumerate}
+  \item The $\mathrm{G}$-positive vectors form a convex cone: $0$ is $\mathrm{G}$-positive, and so are $x + x'$ and $c\,x$ whenever $x$, $x'$ are and $c \ge 0$.
+  \item If every entry of $\mathrm{G}$ is $\ge 0$, every $x$ with $x_i \ge 0$ for all $i$ is $\mathrm{G}$-positive. If some entry $\mathrm{G}_{\gamma_0 i_0}$ is $< 0$, the basis vector $x = \mathbf{e}_{i_0}$ has nonnegative coordinates and is not $\mathrm{G}$-positive. So every coordinatewise nonnegative vector is $\mathrm{G}$-positive if and only if $\mathrm{G}$ is entrywise nonnegative.
+  \item For symmetric idempotent $n \times n$ matrices $P$, $Q$ over $R$, $\mathrm{tr}(PQ) \ge 0$. Hence the Gram matrix $\bigl(\mathrm{tr}(e_a e_b)\bigr)_{a,b}$ of any family of symmetric idempotent matrices is entrywise nonnegative.
+\end{enumerate}
+
+Part 2 says that reading the stability condition as "every coefficient $x_w$ is nonnegative" replaces it by a different condition, and that the second implies the first for every vector exactly when $\mathrm{G}$ has no negative entry (the converse implication generally fails), which has to be checked for the Gram matrix at hand. Part 3 gives one source of entrywise nonnegative Gram matrices, families of symmetric idempotents; the Gram matrix of the stable-atom definition is taken in the normal-form basis $T_w$, which is not such a family, so part 3 does not apply to it directly.
+\end{proposition}
+
+\begin{proof}[{Proof: the positivity cone, the separating vector, and traces of idempotents}]
+  \label{prf:frobenius-positivity-separation}
+  \blockannot[drafted]{prf:frobenius-positivity-separation}{}{quantum-observable-universe/particles-defined/frobenius-positivity-separation-proof.md}
+  \uses{prop:frobenius-positivity-separation}
+\emph{Part 1.} Each condition $(\mathrm{G}x)_\gamma \ge 0$ is a nonnegativity condition on a linear function of $x$, and such conditions survive $0$, sums and multiplication by $c \ge 0$.
+
+\emph{Part 2.} If all entries are nonnegative and $x_i \ge 0$, each term $\mathrm{G}_{\gamma i}\,x_i$ is a product of nonnegative elements, so the sum is nonnegative. If $\mathrm{G}_{\gamma_0 i_0} < 0$, then $(\mathrm{G}\,\mathbf{e}_{i_0})_{\gamma_0} =\allowbreak{} \mathrm{G}_{\gamma_0 i_0} <\allowbreak{} 0$, while $\mathbf{e}_{i_0}$ has coordinates $0$ and $1$. The equivalence combines the two: the first statement is one direction, and the second, read contrapositively, is the other.
+
+\emph{Part 3.} The idea is to write $\mathrm{tr}(PQ)$ as a sum of squares. For any matrix $M$, $\mathrm{tr}(M^{\mathsf{T}} M) =\allowbreak{} \sum_{i,j} M_{ij}^2 \ge\allowbreak{} 0$, since squares are nonnegative in an ordered ring. Take $M = PQ$. Then $M^{\mathsf{T}} M =\allowbreak{} Q^{\mathsf{T}} P^{\mathsf{T}} P Q =\allowbreak{} Q P P Q =\allowbreak{} Q P Q$, using symmetry and then idempotency of $P$. By cyclicity of the trace and idempotency of $Q$, $\mathrm{tr}(QPQ) =\allowbreak{} \mathrm{tr}(P Q Q) =\allowbreak{} \mathrm{tr}(PQ)$. So $\mathrm{tr}(PQ) =\allowbreak{} \mathrm{tr}(M^{\mathsf{T}}M) \ge\allowbreak{} 0$, and applying this to each pair $e_a$, $e_b$ gives the statement about the Gram matrix.
+\end{proof}
 
 \begin{theorem}[{Row-$2$ inner-$p$-core Coulson--Bent valence-simplex rehybridization, bar-odd skein-cube factorization, and cleared BCS Kramers pair-condensation laws}]
   \label{thm:row2-coulson-bent-and-bcs-alpha-preformation}
@@ -88406,7 +89245,7 @@ Multiplying by $m_e$ gives the stated closed form. Every factor is positive for 
 
 \phantomsection\label{rem:tritium-qvalue-evaluation}\begin{proposition}[{Frobenius positivity filter for even-$A$ decays}]
   \label{prop:frobenius-positivity-filter}
-  \blockannot[compiled]{prop:frobenius-positivity-filter}{QOU.Nuclear.FrobeniusPositivityFilter.frobenius_positivity_filter_package}{quantum-observable-universe/nuclear-interactions/frobenius-positivity-filter.md}
+  \blockannot[compiled]{prop:frobenius-positivity-filter}{QOU.ParticleInteractions.frobenius_positivity_filter}{quantum-observable-universe/nuclear-interactions/frobenius-positivity-filter.md}
   \uses{thm:parity-regime-selection}
 \emph{A channel configuration is Frobenius-positive if and only if both parent and daughter yield non-negative Markov traces. The filter is applied in the even-$A$ regime.}
 
@@ -121732,6 +122571,11 @@ Peter~A. Hendriks and Michael~F. Singer.
 Marc Henneaux and Claudio Teitelboim.
 \newblock {\em {Quantization of Gauge Systems}}.
 \newblock Princeton University Press, 1992.
+
+\bibitem{higman1955}
+D.~G. Higman.
+\newblock {On orders in separable algebras}.
+\newblock {\em Canadian Journal of Mathematics}, 7:509--515, 1955.
 
 \bibitem{1172-4}
 Kazuhiro Hikami.
