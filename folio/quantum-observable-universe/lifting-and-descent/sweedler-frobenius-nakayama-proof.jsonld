@@ -12,7 +12,7 @@
   ],
   "label": "prf:sweedler-frobenius-nakayama",
   "kind": "proof",
-  "title": "Proof: Sweedler's algebra is Frobenius, symmetric only up to its Nakayama automorphism",
+  "title": "Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sweedler-frobenius-nakayama"
   ],

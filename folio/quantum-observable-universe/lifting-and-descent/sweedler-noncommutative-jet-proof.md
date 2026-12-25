@@ -5,7 +5,7 @@ $$
   \bigl(a + b g,\; c\,dg + d\,g \cdot dg\bigr) = \bigl(a + b g,\; -d\,e_{11} + c\,e_{1g} - c\,e_{g1} + d\,e_{gg}\bigr).
 $$
 
-*Injective.* If the image is $0$, the first entry gives $a = b = 0$ (in $A$, the elements $1$ and $g$ have independent coefficients), and the second entry gives $c = d = 0$ (read off the coefficients of $e_{1g}$ and $e_{gg}$). So the element was $0$.
+*Injective.* Since $A$ is free on $1, g$, the module $A \otimes_k A$ is free on $e_{11}, e_{1g}, e_{g1}, e_{gg}$, so coefficients in both can be compared. If the image is $0$, the first entry gives $a = b = 0$, and the second entry gives $c = d = 0$ (read off the coefficients of $e_{1g}$ and $e_{gg}$). So the element was $0$.
 
 *Surjective.* Every element of $A$ is $a + bg$, so it remains to reach every $\omega \in \Omega^1_u(A)$. Write $\omega = p\,e_{11} + q\,e_{1g} + r\,e_{g1} + s\,e_{gg}$. Then $m(\omega) = (p + s) + (q + r) g = 0$ forces $s = -p$ and $r = -q$, so $\omega = q\,dg + s\,(g \cdot dg)$, which is the image of $qX + sGX$.
 

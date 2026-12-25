@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sweedler-frobenius-nakayama",
-  title: "Sweedler's algebra is Frobenius, symmetric only up to its Nakayama automorphism",
+  title: "A nondegenerate form on Sweedler's algebra, symmetric only up to a Nakayama twist",
   lean: { ref: "qou:QOU.LiftingDescent.Sweedler.frob_mul_eq_frob_mul_nakayama",
     validation: "not_checked",
   },
