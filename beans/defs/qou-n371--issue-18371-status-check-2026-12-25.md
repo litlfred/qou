@@ -1,5 +1,5 @@
 ---
-# qou-ntck
+# qou-n371
 $schema: bean/1.0.0
 title: 'Issue #18371 status check 2026-12-25: top-level named choices, what is left'
 status: todo
