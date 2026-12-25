@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.TLRectFibreComodule
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Fullness of the Temperley–Lieb fibre functor (milestone M8, second part)
 
@@ -384,10 +387,10 @@ theorem eq_zero_of_capRel : ∀ (n : ℕ) (y : (Fin n → Fin 2) → K), CapRel 
   | succ n ih =>
     intro y hc hz
     have h1 : ∀ u, y (sn u 1) = 0 := ih (fun v => y (sn v 1)) (capRel_snoc hc 1)
-      (fun a ha => by simp only; rw [zoN_one ha]; exact hz a (by omega))
+      (fun a ha => by (try simp only); rw [zoN_one ha]; exact hz a (by omega))
     have h0 : ∀ u, y (sn u 0) = 0 := by
       refine ih (fun v => y (sn v 0)) (capRel_snoc hc 0) (fun a ha => ?_)
-      simp only
+      (try simp only)
       rcases ha.lt_or_eq with ha | rfl
       · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
         rw [← zoN_one (show a ≤ m by omega), capRel_last hc, h1, mul_zero]
@@ -627,9 +630,12 @@ theorem isComod_rhoM' {X Y : TLCat K δ} (f : X ⟶ Y) :
     IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) (rhoM q f) :=
   isComod_rhoM_of_intertwines hq hδ hp (oqMatrix_intertwines p) f
 
+private theorem end_zero_asHom' {C : Type*} [Category C] [Preadditive C] {X : C} :
+    (0 : End X).asHom = 0 := rfl
+
 include hq hδ in
 theorem rhoM_toEnd_mul (n : ℕ) (x y : TLFin K δ n) :
-    rhoM q (toEnd δ n (x * y)) = rhoM q (toEnd δ n x) ∘ₗ rhoM q (toEnd δ n y) := by
+    rhoM q (toEnd δ n (x * y)).asHom = rhoM q (toEnd δ n x).asHom ∘ₗ rhoM q (toEnd δ n y).asHom := by
   rw [toEnd_mul, rhoM_comp hq hδ]
 
 include hq hδ hp in
@@ -661,51 +667,51 @@ theorem inv_full : ∀ N : ℕ, (∀ k < N, IsUnit (qint δ (k + 1))) →
     simp
   | succ n =>
     have spec := jw_spec_of_isUnit δ n (fun k hk => hg k (by omega))
-    have hY : IsComod _ (oqMatrix p) (rhoM q (toEnd δ n (jw δ n)) ∘ₗ F) :=
+    have hY : IsComod _ (oqMatrix p) (rhoM q (toEnd δ n (jw δ n)).asHom ∘ₗ F) :=
       isComod_mul hF (isComod_rhoM' hq hδ hp _)
     have hU : ∀ i (hi : i + 1 < n + 1),
-        rhoL q (TLRect.U (n + 1) i hi) ∘ₗ (rhoM q (toEnd δ n (jw δ n)) ∘ₗ F) = 0 := by
+        rhoL q (TLRect.U (n + 1) i hi) ∘ₗ (rhoM q (toEnd δ n (jw δ n)).asHom ∘ₗ F) = 0 := by
       intro i hi
       have e1 : rhoL q (TLRect.U (n + 1) i hi) =
-          rhoM q (toEnd δ n (e K δ adjFin ⟨i, by omega⟩)) := by
+          rhoM q (toEnd δ n (e K δ adjFin ⟨i, by omega⟩)).asHom := by
         rw [toEnd_e, rhoM_dg]
-      rw [e1, ← LinearMap.comp_assoc, ← rhoM_toEnd_mul hq hδ, spec.2.1, map_zero, rhoM_zero,
+      rw [e1, ← LinearMap.comp_assoc, ← rhoM_toEnd_mul hq hδ, spec.2.1, map_zero, end_zero_asHom', rhoM_zero,
         LinearMap.zero_comp]
     have hcap := capRel_of_rhoU hq _ hU
     obtain ⟨hE, hF'⟩ := inv_eqs hY
     have hs : ∀ k ≤ n, IsUnit (qs q (k + 1)) := fun k hk => isUnit_qs hq hδ (hg k (by omega))
     have hY0 := eq_zero_of_inv (pinv_eq hq hp) _ hs hcap hE hF'
-    have hY0' : rhoM q (toEnd δ n (jw δ n)) ∘ₗ F = 0 := by
+    have hY0' : rhoM q (toEnd δ n (jw δ n)).asHom ∘ₗ F = 0 := by
       refine ext_coeff fun v w => ?_
       rw [Subsingleton.elim w w0, coeff_zero]; exact hY0 v
     have hideal : ∀ x ∈ genIdeal K δ adjFin, ∃ f : obj δ 0 ⟶ obj δ (n + 1),
-        rhoM q f = rhoM q (toEnd δ n x) ∘ₗ F := by
+        rhoM q f = rhoM q (toEnd δ n x).asHom ∘ₗ F := by
       intro x hx
       induction hx using Submodule.span_induction with
       | mem z hz =>
         obtain ⟨a, b, i, rfl⟩ := hz
         obtain ⟨c, u, hcu⟩ := U_factor (δ := δ) (n + 1) i.val (by omega)
-        have hG : IsComod _ (oqMatrix p) (rhoM q c ∘ₗ (rhoM q (toEnd δ n b) ∘ₗ F)) :=
+        have hG : IsComod _ (oqMatrix p) (rhoM q c ∘ₗ (rhoM q (toEnd δ n b).asHom ∘ₗ F)) :=
           isComod_mul (isComod_mul hF (isComod_rhoM' hq hδ hp _)) (isComod_rhoM' hq hδ hp c)
         obtain ⟨g, hg'⟩ := ih (n + 1 - 2) (by omega) (fun k hk => hg k (by omega)) _ hG
-        refine ⟨g ≫ u ≫ toEnd δ n a, ?_⟩
-        have hgen : rhoM q (gen δ n i) = rhoM q u ∘ₗ rhoM q c := by
+        refine ⟨g ≫ u ≫ (toEnd δ n a).asHom, ?_⟩
+        have hgen : rhoM q (gen δ n i).asHom = rhoM q u ∘ₗ rhoM q c := by
           rw [← rhoM_comp hq hδ, hcu]
         rw [rhoM_comp hq hδ, rhoM_comp hq hδ, hg', rhoM_toEnd_mul hq hδ, rhoM_toEnd_mul hq hδ,
           toEnd_e, hgen]
         simp only [LinearMap.comp_assoc]
-      | zero => exact ⟨0, by rw [rhoM_zero, map_zero, rhoM_zero, LinearMap.zero_comp]⟩
+      | zero => exact ⟨0, by rw [rhoM_zero, map_zero, end_zero_asHom', rhoM_zero, LinearMap.zero_comp]⟩
       | add x y _ _ hx hy =>
         obtain ⟨f1, h1⟩ := hx
         obtain ⟨f2, h2⟩ := hy
-        exact ⟨f1 + f2, by rw [rhoM_add, h1, h2, map_add, rhoM_add, LinearMap.add_comp]⟩
+        exact ⟨f1 + f2, by rw [rhoM_add, h1, h2, map_add, toEnd_add_asHom, rhoM_add, LinearMap.add_comp]⟩
       | smul r x _ hx =>
         obtain ⟨f1, h1⟩ := hx
-        exact ⟨r • f1, by rw [rhoM_smul, h1, map_smul, rhoM_smul, LinearMap.smul_comp]⟩
+        exact ⟨r • f1, by rw [rhoM_smul, h1, map_smul, End.smul_asHom, rhoM_smul, LinearMap.smul_comp]⟩
     obtain ⟨f, hf⟩ := hideal _ spec.2.2.2.1
     refine ⟨f, ?_⟩
-    have hsum : rhoM q (toEnd δ n (1 - jw δ n)) + rhoM q (toEnd δ n (jw δ n)) = LinearMap.id := by
-      rw [← rhoM_add, ← map_add (toEnd δ n), sub_add_cancel, toEnd_one, rhoM_id]
+    have hsum : rhoM q (toEnd δ n (1 - jw δ n)).asHom + rhoM q (toEnd δ n (jw δ n)).asHom = LinearMap.id := by
+      rw [← rhoM_add, ← toEnd_add_asHom, ← map_add (toEnd δ n), sub_add_cancel, toEnd_one, rhoM_id]
     rw [hf, eq_sub_of_add_eq hsum, LinearMap.sub_comp, hY0', sub_zero, LinearMap.id_comp]
 
 end Invariant

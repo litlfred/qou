@@ -94,7 +94,8 @@ theorem a_braid : a q 0 * a q 1 * a q 0 - a q 0 = a q 1 * a q 0 * a q 1 - a q 1 
   have h1 := Hecke.σ_quadratic_qou K q q⁻¹ 2 (mul_inv_cancel₀ hq) 1
   have hb' : Hecke.σ K q q⁻¹ 2 0 * (Hecke.σ K q q⁻¹ 2 1 * Hecke.σ K q q⁻¹ 2 0)
       = Hecke.σ K q q⁻¹ 2 1 * (Hecke.σ K q q⁻¹ 2 0 * Hecke.σ K q q⁻¹ 2 1) := by
-    simpa only [mul_assoc] using hb
+    simp only [mul_assoc] at hb
+    exact hb
   simp only [a, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     smul_add, mul_assoc]
   rw [hb', h0, h1]

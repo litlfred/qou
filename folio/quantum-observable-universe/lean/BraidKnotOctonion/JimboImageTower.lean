@@ -3,6 +3,9 @@ import BraidKnotOctonion.JimboKernelGeneric
 import HeckeTemperleyLieb.OcneanuTrace
 import HeckeTemperleyLieb.SeparatedLevelRelations
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Jimbo image tower and its convention-D Markov trace
 

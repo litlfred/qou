@@ -1,6 +1,9 @@
 import QOU.BringsSurface.HypermapCycles
 import QOU.BringsSurface.S5GenusFourSignature
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.BringsSurface.S5H1Character` — the Lefschetz count of a genus-4 free `S₅`-hypermap
 
@@ -260,7 +263,7 @@ theorem card_fixedOver_eq_fc (p : Perm E) (ν : E → S5) (g : S5) (e : E) :
 theorem fc_mon_sameCycle (p : Perm E) (ν : E → S5) (g : S5) {x y : E} (h : p.SameCycle x y) :
     fc g (mon p ν x) = fc g (mon p ν y) :=
   VoltageGraph.eq_of_sameCycle_of_invariant (fun e => fc g (mon p ν e))
-    (fun e => by simp only; rw [mon_apply, fc_conj']) h
+    (fun e => by (try simp only); rw [mon_apply, fc_conj']) h
 
 theorem fc_val (s : Sys S5 E) (g : S5) (q : Tag × Lift S5 E) :
     fc g (s.val q) = fc g (mon (s.base q.1) (s.vol q.1) q.2.2) := by

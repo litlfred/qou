@@ -161,7 +161,7 @@ theorem shape_of_carrier_zero_two (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
   dsimp only at hp
   rcases l with _ | ⟨a, _ | ⟨b, t⟩⟩
   · simp at hp
-  · exact ⟨a, by simpa using hp, rfl⟩
+  · exact ⟨a, by simp at hp; omega, rfl⟩
   · have := hpos b (by simp)
     simp at h1
     omega
@@ -207,7 +207,7 @@ theorem shape_of_carrier_zero_one (l : List ℕ) (hs : l.Pairwise (· ≥ ·))
   rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, t⟩⟩⟩
   · simp at hp
   · simp at h10
-  · exact ⟨a, b, by simpa using hp, by simpa using h10, by simpa using h12, rfl⟩
+  · exact ⟨a, b, by simp at hp; omega, by simp at h10; omega, by simp at h12; omega, rfl⟩
   · have := hpos c (by simp)
     simp at h2
     omega

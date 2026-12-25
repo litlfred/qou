@@ -7,6 +7,9 @@ import HeckeTemperleyLieb.BraidGroup
 import Mathlib.Algebra.RingQuot
 import Mathlib.CategoryTheory.Endomorphism
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -31,7 +34,7 @@ Everything in this module is pure algebra over `[CommRing k] [Algebra ℚ k]` an
      with split Casimir `t = e ⊗ f + f ⊗ e + (1/2) h ⊗ h`, `sl2CounitData k`, and the fundamental
      module `sl2FundRep k` on `V = Fin 2 → k`, proving `ρ_{V⊗V}(t) = P - (1/2) id`.
    - Proves `hadicKZBraidGen_hecke_quad`: for `E = expHalfTrunc M` and `c ^ M = 0`, the rescaled
-     generator `g = s_M • (genAut P (sl2FundRep k) m j).hom.f` (`s_M = expTrunc M (c/4)`,
+     generator `g = s_M • (genAut P (sl2FundRep k) m j).asIso.hom.f` (`s_M = expTrunc M (c/4)`,
      `q_M = expTrunc M (c/2)`, `q_M⁻¹ = expTrunc M (-c/2)`) satisfies
      `(g - q_M • 1) * (g + q_M⁻¹ • 1) = 0`.
 
@@ -83,42 +86,43 @@ theorem strand_hom_comp_inv (V : C) (e : V ⊗ V ≅ V ⊗ V) :
         MonoidalCategory.whiskerLeft_id, Category.id_comp, Iso.hom_inv_id]
     · simp only [strand, hi, ↓reduceIte, ← comp_whiskerRight,
         strand_hom_comp_inv V e (n + 1) i, MonoidalCategory.id_whiskerRight]
-      rfl
+      try rfl
 
 /-- Local 2-strand isomorphism `e : V ⊗ V ≅ V ⊗ V` embedded at strands `i, i + 1` of `tpow V n`
     as an object automorphism in `Aut (tpow V n)` (zero duals, zero coevaluation). -/
-def strandIso (V : C) (e : V ⊗ V ≅ V ⊗ V) (n i : ℕ) : Aut (tpow V n) where
-  hom := strand V e.hom n i
-  inv := strand V e.inv n i
-  hom_inv_id := strand_hom_comp_inv V e n i
-  inv_hom_id := strand_hom_comp_inv V e.symm n i
+def strandIso (V : C) (e : V ⊗ V ≅ V ⊗ V) (n i : ℕ) : Aut (tpow V n) :=
+  Aut.of
+    { hom := strand V e.hom n i
+      inv := strand V e.inv n i
+      hom_inv_id := strand_hom_comp_inv V e n i
+      inv_hom_id := strand_hom_comp_inv V e.symm n i }
 
 @[simp]
 theorem strandIso_hom (V : C) (e : V ⊗ V ≅ V ⊗ V) (n i : ℕ) :
-    (strandIso V e n i).hom = strand V e.hom n i := rfl
+    (strandIso V e n i).asIso.hom = strand V e.hom n i := rfl
 
 @[simp]
 theorem strandIso_inv (V : C) (e : V ⊗ V ≅ V ⊗ V) (n i : ℕ) :
-    (strandIso V e n i).inv = strand V e.inv n i := rfl
+    (strandIso V e n i).asIso.inv = strand V e.inv n i := rfl
 
 omit [MonoidalCategory C] in
 private theorem aut_comm_rel_of_hom {Z : C} {a b : Aut Z}
-    (h : a.hom ≫ b.hom = b.hom ≫ a.hom) :
+    (h : a.asIso.hom ≫ b.asIso.hom = b.asIso.hom ≫ a.asIso.hom) :
     a * b * a⁻¹ * b⁻¹ = 1 := by
   have hab : a * b = b * a := by
-    ext
-    simp only [Aut.Aut_mul_def, Iso.trans_hom]
+    ext1; ext
+    simp only [Aut.mul_asIso, Iso.trans_hom]
     exact h.symm
   rw [hab]
   group
 
 omit [MonoidalCategory C] in
 private theorem aut_braid_rel_of_hom {Z : C} {a b : Aut Z}
-    (h : a.hom ≫ b.hom ≫ a.hom = b.hom ≫ a.hom ≫ b.hom) :
+    (h : a.asIso.hom ≫ b.asIso.hom ≫ a.asIso.hom = b.asIso.hom ≫ a.asIso.hom ≫ b.asIso.hom) :
     a * b * a * (b * a * b)⁻¹ = 1 := by
   have haba : a * b * a = b * a * b := by
-    ext
-    simp only [Aut.Aut_mul_def, Iso.trans_hom]
+    ext1; ext
+    simp only [Aut.mul_asIso, Iso.trans_hom]
     exact h
   rw [haba, mul_inv_cancel]
 
@@ -141,7 +145,7 @@ theorem braidGroup_induction {m : ℕ} {P : BraidGroup m → Prop}
   obtain ⟨w, rfl⟩ : ∃ w : FreeGroup (Fin m), (QuotientGroup.mk w : BraidGroup m) = β :=
     QuotientGroup.mk_surjective β
   induction w using FreeGroup.induction_on with
-  | C1 => exact h1
+  | one => exact h1
   | of j => exact hgen j
   | inv_of j _ =>
     change P ((QuotientGroup.mk (FreeGroup.of j) : BraidGroup m))⁻¹
@@ -211,10 +215,10 @@ variable {k : Type u} {A : Type w} [CommRing k] [Algebra ℚ k] [Ring A] [Algebr
     (`(a * b : Aut X).hom.f = (b.hom ≫ a.hom).f = a.hom.f ∘ₗ b.hom.f`). -/
 def repAutToEndUnits (X : Rep.{u, w, v} D) : Aut X →* (Module.End k X.V)ˣ where
   toFun u :=
-    { val := u.hom.f
-      inv := u.inv.f
-      val_inv := congrArg Rep.Hom.f u.inv_hom_id
-      inv_val := congrArg Rep.Hom.f u.hom_inv_id }
+    { val := u.asIso.hom.f
+      inv := u.asIso.inv.f
+      val_inv := congrArg Rep.Hom.f u.asIso.inv_hom_id
+      inv_val := congrArg Rep.Hom.f u.asIso.hom_inv_id }
   map_one' := Units.ext rfl
   map_mul' _ _ := Units.ext rfl
 
@@ -265,7 +269,8 @@ def conjByIsoEndAlgHom {X Y : Rep.{u, w, v} D} (e : X ≅ Y) :
     ext x
     simp only [Module.End.mul_apply, LinearMap.comp_apply]
     have hx := LinearMap.congr_fun hmid (g₂ (e.hom.f x))
-    simpa only [LinearMap.comp_apply, LinearMap.id_apply] using congrArg (e.inv.f ∘ g₁) hx.symm
+    simpa only [LinearMap.comp_apply, LinearMap.id_apply, Function.comp_apply] using
+      congrArg (e.inv.f ∘ g₁) hx.symm
   map_zero' := by simp
   map_add' g₁ g₂ := by
     change e.inv.f ∘ₗ (g₁ + g₂) ∘ₗ e.hom.f = _
@@ -434,9 +439,9 @@ theorem usl2_algHom_ext_apply {k B : Type*} [CommRing k] [Semiring B] [Algebra k
     (hF : φ (sl2F k) = ψ (sl2F k))
     (hH : φ (sl2H k) = ψ (sl2H k)) (a : Usl2 k) : φ a = ψ a := by
   refine usl2_induction (P := fun a => φ a = ψ a)
-    (fun r => by dsimp only; rw [AlgHom.commutes, AlgHom.commutes]) hE hF hH
-    (fun x y hx hy => by dsimp only at hx hy ⊢; rw [map_add, map_add, hx, hy])
-    (fun x y hx hy => by dsimp only at hx hy ⊢; rw [map_mul, map_mul, hx, hy]) a
+    (fun r => by (try dsimp only); rw [AlgHom.commutes, AlgHom.commutes]) hE hF hH
+    (fun x y hx hy => by (try dsimp only at hx hy ⊢); rw [map_add, map_add, hx, hy])
+    (fun x y hx hy => by (try dsimp only at hx hy ⊢); rw [map_mul, map_mul, hx, hy]) a
 
 private theorem prim_comm_eq {k B : Type*} [CommRing k] [Ring B] [Algebra k B] (x y : B) :
     (x ⊗ₜ[k] (1 : B) + 1 ⊗ₜ[k] x) * (y ⊗ₜ[k] 1 + 1 ⊗ₜ[k] y) -
@@ -557,7 +562,7 @@ noncomputable def sl2CasimirData (k : Type*) [CommRing k] [Algebra ℚ k] :
   Δ := sl2Comul k
   t := sl2CasimirTensor k
   cocomm := fun a => by
-    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] using
+    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom] using
       usl2_algHom_ext_apply
         ((Algebra.TensorProduct.comm k (Usl2 k) (Usl2 k)).toAlgHom.comp (sl2Comul k))
         (sl2Comul k)
@@ -623,8 +628,7 @@ noncomputable def sl2CounitData (k : Type*) [CommRing k] [Algebra ℚ k] :
   ε := sl2Counit k
   coassoc := fun a => by
     dsimp only [sl2CasimirData]
-    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] using
-      usl2_algHom_ext_apply
+    have h := usl2_algHom_ext_apply
         ((Algebra.TensorProduct.assoc k k k (Usl2 k) (Usl2 k) (Usl2 k)).symm.toAlgHom.comp
           ((Algebra.TensorProduct.map (AlgHom.id k (Usl2 k)) (sl2Comul k)).comp (sl2Comul k)))
         ((Algebra.TensorProduct.map (sl2Comul k) (AlgHom.id k (Usl2 k))).comp (sl2Comul k))
@@ -638,9 +642,11 @@ noncomputable def sl2CounitData (k : Type*) [CommRing k] [Algebra ℚ k] :
           Algebra.TensorProduct.one_def, Algebra.TensorProduct.assoc_symm_tmul,
           TensorProduct.tmul_add, TensorProduct.add_tmul, add_assoc])
         a
+    simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom] at h
+    exact h
   counit_left := fun a => by
     dsimp only [sl2CasimirData]
-    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgHom.id_apply] using
+    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, AlgHom.id_apply] using
       usl2_algHom_ext_apply
         ((Algebra.TensorProduct.lid k (Usl2 k)).toAlgHom.comp
           ((Algebra.TensorProduct.map (sl2Counit k) (AlgHom.id k (Usl2 k))).comp (sl2Comul k)))
@@ -650,7 +656,7 @@ noncomputable def sl2CounitData (k : Type*) [CommRing k] [Algebra ℚ k] :
         (by simp [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe]) a
   counit_right := fun a => by
     dsimp only [sl2CasimirData]
-    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgHom.id_apply] using
+    simpa only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, AlgHom.id_apply] using
       usl2_algHom_ext_apply
         ((Algebra.TensorProduct.rid k k (Usl2 k)).toAlgHom.comp
           ((Algebra.TensorProduct.map (AlgHom.id k (Usl2 k)) (sl2Counit k)).comp (sl2Comul k)))
@@ -1135,13 +1141,13 @@ theorem sl2_braiding_twoStrand_hecke_quad {M : ℕ} {k : Type*} [CommRing k] [Al
 
 /-- **All-Strand `h`-Adic `sl₂` KZ Braid Generator Hecke Quadratic (`(g - q_M)(g + q_M⁻¹) = 0`):**
     for any `P : Rep.BraidData (sl2CasimirData k)` with `P.E = expHalfTrunc M` and `P.c ^ M = 0`,
-    every rescaled Artin generator `g = s_M(P.c) • (genAut P (sl2FundRep k) m j).hom.f` on
+    every rescaled Artin generator `g = s_M(P.c) • (genAut P (sl2FundRep k) m j).asIso.hom.f` on
     `tensorPowLeft P (sl2FundRep k) m` satisfies `(g - q_M • 1) * (g + q_M⁻¹ • 1) = 0`. -/
 theorem hadicKZBraidGen_hecke_quad {k : Type} [CommRing k] [Algebra ℚ k]
     (P : Rep.BraidData (sl2CasimirData k)) {M : ℕ}
     (hE : P.E = expHalfTrunc M) (hcM : P.c ^ M = 0) (m : ℕ) (j : Fin m) :
     let g : Module.End k (tensorPowLeft P (sl2FundRep k) m).V :=
-      sHAdic M P.c • (genAut P (sl2FundRep k) m j).hom.f
+      sHAdic M P.c • (genAut P (sl2FundRep k) m j).asIso.hom.f
     (g - qHAdic M P.c • 1) * (g + qiHAdic M P.c • 1) = 0 := by
   letI := Rep.monoidal P.toAssocData
   letI := Rep.braided P
@@ -1515,7 +1521,7 @@ theorem preservesHammingWt_of_comm_sl2H {k : Type} [CommRing k] [Algebra ℚ k] 
     exact congrArg (endToMat k n) hf
   rw [hH] at hcomm
   have hentry := congrArg (fun M => M a b) hcomm
-  dsimp only at hentry
+  (try dsimp only at hentry)
   rw [Matrix.mul_diagonal, Matrix.diagonal_mul] at hentry
   have hdiff : qK k ((cartanWt a - cartanWt b : ℤ) : ℚ) * endToMat k n f a b = 0 := by
     have hcast : qK k ((cartanWt a - cartanWt b : ℤ) : ℚ) =
@@ -1548,12 +1554,9 @@ noncomputable def repAutToSl2MatUnits {k : Type} [CommRing k] [Algebra ℚ k]
     tpow_eq_tpowSl2Obj P.toAssocData hU (m + 1)
   (Units.map (endToMat k (m + 1)).toMonoidHom).comp
     ((repAutToEndUnits (tpowSl2Obj k (m + 1))).comp
-      { toFun := fun u => eqToIso heq.symm ≪≫ u ≪≫ eqToIso heq
-        map_one' := by
-          refine Iso.ext ?_
-          change eqToHom heq.symm ≫ 𝟙 _ ≫ eqToHom heq = 𝟙 _
-          simp
-        map_mul' := fun u v => by refine Iso.ext ?_; simp [Aut.Aut_mul_def] })
+      { toFun := fun u => Aut.of (eqToIso heq.symm ≪≫ u.asIso ≪≫ eqToIso heq)
+        map_one' := by ext1; ext; simp
+        map_mul' := fun u v => by ext1; ext; simp [Aut.mul_asIso] })
 
 /-- Writhe-rescaled `h`-adic `sl₂` KZ matrix braid representation
     `BraidGroup m →* (Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) k)ˣ`,
@@ -1614,7 +1617,7 @@ theorem hadicKZBraidMat_eq {k : Type} [CommRing k] [Algebra ℚ k]
       (((sHAdicUnit hcM) ^ Multiplicative.toAdd (exponentSum m β) : kˣ) : k) •
         endToMat k (m + 1)
           ((eqToIso (tpow_eq_tpowSl2Obj P.toAssocData hU (m + 1)).symm ≪≫
-            hadicBraidRep P (sl2FundRep k) m β ≪≫
+            (hadicBraidRep P (sl2FundRep k) m β).asIso ≪≫
             eqToIso (tpow_eq_tpowSl2Obj P.toAssocData hU (m + 1))).hom.f) := by
   change algebraMap k (Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) k)
       (((sHAdicUnit hcM) ^ Multiplicative.toAdd (exponentSum m β) : kˣ) : k) * _ = _
@@ -1630,7 +1633,7 @@ theorem preservesHammingWt_hadicKZBraidMat {k : Type} [CommRing k] [Algebra ℚ 
   refine preservesHammingWt_smul _ ?_
   set heq := tpow_eq_tpowSl2Obj P.toAssocData hU (m + 1)
   let φ : tpowSl2Obj k (m + 1) ⟶ tpowSl2Obj k (m + 1) :=
-    (eqToIso heq.symm ≪≫ hadicBraidRep P (sl2FundRep k) m β ≪≫ eqToIso heq).hom
+    (eqToIso heq.symm ≪≫ (hadicBraidRep P (sl2FundRep k) m β).asIso ≪≫ eqToIso heq).hom
   exact preservesHammingWt_of_comm_sl2H φ.f (φ.comm (sl2H k))
 
 /-- Matrix version of `hadicKZBraidGen_hecke_quad` on `hadicKZBraidMat P hU hcM m (σ j)`. -/
@@ -1643,10 +1646,10 @@ theorem hadicKZBraidMat_σ_hecke_quad {k : Type} [CommRing k] [Algebra ℚ k]
   let heq := tpow_eq_tpowSl2Obj P.toAssocData hU (m + 1)
   have hG : G = endToMat k (m + 1)
       (conjByIsoEndAlgHom (eqToIso heq.symm)
-        (sHAdic M P.c • (genAut P (sl2FundRep k) m j).hom.f)) := by
+        (sHAdic M P.c • (genAut P (sl2FundRep k) m j).asIso.hom.f)) := by
     unfold G
     rw [hadicKZBraidMat_eq, exponentSum_σ, toAdd_ofAdd, sHAdicUnit_zpow_one_val,
-      hadicBraidRep_σ, eqToIso_conj_hom_f heq (genAut P (sl2FundRep k) m j),
+      hadicBraidRep_σ, eqToIso_conj_hom_f heq (genAut P (sl2FundRep k) m j).asIso,
       ← map_smul (endToMat k (m + 1)),
       ← algHom_map_smul (conjByIsoEndAlgHom (eqToIso heq.symm))]
   rw [hG]
@@ -1895,7 +1898,7 @@ private theorem strand_sl2_eq_pureStrandFlip_add_smul {k : Type} [CommRing k] [A
     letI := Rep.braided P
     ∃ zn : Module.End k (tpowSl2Obj k n).V,
       (eqToIso (tpow_eq_tpowSl2Obj P.toAssocData hU n).symm ≪≫
-        strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) n i ≪≫
+        (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) n i).asIso ≪≫
         eqToIso (tpow_eq_tpowSl2Obj P.toAssocData hU n)).hom.f =
         pureStrandFlip k n i + P.c • zn := by
   letI := Rep.monoidal P.toAssocData
@@ -1959,8 +1962,8 @@ private theorem strand_sl2_eq_pureStrandFlip_add_smul {k : Type} [CommRing k] [A
   | zero =>
     refine ⟨0, ?_⟩
     rw [eqToIso_conj_hom_f (htpow 0)
-      (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 0 i)]
-    have h0f : (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 0 i).hom.f = 1 := rfl
+      (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 0 i).asIso]
+    have h0f : (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 0 i).asIso.hom.f = 1 := rfl
     rw [h0f, algHom_map_one, smul_zero, add_zero]
     rfl
   | succ n ih =>
@@ -1968,8 +1971,8 @@ private theorem strand_sl2_eq_pureStrandFlip_add_smul {k : Type} [CommRing k] [A
     | zero =>
       refine ⟨0, ?_⟩
       rw [eqToIso_conj_hom_f (htpow 1)
-        (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 1 i)]
-      have h1f : (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 1 i).hom.f = 1 := rfl
+        (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 1 i).asIso]
+      have h1f : (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) 1 i).asIso.hom.f = 1 := rfl
       rw [h1f, algHom_map_one, smul_zero, add_zero]
       rfl
     | succ n =>
@@ -1979,7 +1982,7 @@ private theorem strand_sl2_eq_pureStrandFlip_add_smul {k : Type} [CommRing k] [A
         have hgen : ∀ (W : Rep.{0, 0, 0} (sl2CasimirData k)) (hW : tpow (sl2FundRep k) i = W),
             ∃ zn : Module.End k ((W.V ⊗[k] (Fin 2 → k)) ⊗[k] (Fin 2 → k)),
               (eqToIso (congrArg (fun X => Rep.tensorObj (Rep.tensorObj X (sl2FundRep k)) (sl2FundRep k)) hW).symm ≪≫
-                strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (i + 2) i ≪≫
+                (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (i + 2) i).asIso ≪≫
                 eqToIso (congrArg (fun X => Rep.tensorObj (Rep.tensorObj X (sl2FundRep k)) (sl2FundRep k)) hW)).hom.f =
                 ((TensorProduct.assoc k W.V (Fin 2 → k) (Fin 2 → k)).symm.toLinearMap ∘ₗ
                   TensorProduct.map LinearMap.id (flipEndV k) ∘ₗ
@@ -2010,10 +2013,10 @@ private theorem strand_sl2_eq_pureStrandFlip_add_smul {k : Type} [CommRing k] [A
         have hgen : ∀ (W : Rep.{0, 0, 0} (sl2CasimirData k)) (hW : tpow (sl2FundRep k) (n + 1) = W)
             (f0 : Module.End k W.V) (zn' : Module.End k W.V),
             (eqToIso hW.symm ≪≫
-              strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (n + 1) i ≪≫
+              (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (n + 1) i).asIso ≪≫
               eqToIso hW).hom.f = f0 + P.c • zn' →
             (eqToIso (congrArg (fun X => Rep.tensorObj X (sl2FundRep k)) hW).symm ≪≫
-              strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (n + 2) i ≪≫
+              (strandIso (sl2FundRep k) (β_ (sl2FundRep k) (sl2FundRep k)) (n + 2) i).asIso ≪≫
               eqToIso (congrArg (fun X => Rep.tensorObj X (sl2FundRep k)) hW)).hom.f =
               TensorProduct.map f0 LinearMap.id + P.c • TensorProduct.map zn' LinearMap.id := by
           intro W hW f0 zn' hf0
@@ -2490,7 +2493,7 @@ theorem symGen_comm_of_far {m : ℕ} (i j : Fin m) (h : (i : ℕ) + 2 ≤ (j : �
     rw [mul_inv_rev]
     simp only [mul_assoc]
   have hb : σ i * σ j = σ j * σ i := by
-    simpa only [σ, PresentedGroup.of, QuotientGroup.mk_mul] using
+    exact
       (presentedGroup_eq_of_mul_inv_mem hmem :
         (QuotientGroup.mk (FreeGroup.of i * FreeGroup.of j) : BraidGroup m) =
           QuotientGroup.mk (FreeGroup.of j * FreeGroup.of i))
@@ -2505,7 +2508,7 @@ theorem symGen_braid_adj {m : ℕ} (i : Fin m) (h : (i : ℕ) + 1 < m) :
       braidRelators m := Or.inr ⟨i, h, rfl⟩
   have hb : σ i * σ ⟨(i : ℕ) + 1, h⟩ * σ i =
       σ ⟨(i : ℕ) + 1, h⟩ * σ i * σ ⟨(i : ℕ) + 1, h⟩ := by
-    simpa only [σ, PresentedGroup.of, QuotientGroup.mk_mul] using
+    exact
       (presentedGroup_eq_of_mul_inv_mem hmem :
         (QuotientGroup.mk (FreeGroup.of i * FreeGroup.of ⟨(i : ℕ) + 1, h⟩ * FreeGroup.of i) :
           BraidGroup m) =
@@ -2612,15 +2615,15 @@ private theorem symQuot_closure_symGen (m : ℕ) :
   intro x _
   obtain ⟨b, rfl⟩ := QuotientGroup.mk_surjective x
   refine braidGroup_induction (P := fun b => QuotientGroup.mk b ∈ Subgroup.closure (Set.range (symGen (m := m))))
-    (by dsimp only; rw [QuotientGroup.mk_one]; exact one_mem _)
+    (by (try dsimp only); rw [QuotientGroup.mk_one]; exact one_mem _)
     (fun i => Subgroup.subset_closure ⟨i, rfl⟩)
     (fun i => by
-      dsimp only
+      (try dsimp only)
       rw [QuotientGroup.mk_inv]
       change (symGen i)⁻¹ ∈ _
       rw [symGen_inv]
       exact Subgroup.subset_closure ⟨i, rfl⟩)
-    (fun u v hu hv => by dsimp only at hu hv ⊢; rw [QuotientGroup.mk_mul]; exact mul_mem hu hv) b
+    (fun u v hu hv => by (try dsimp only at hu hv ⊢); rw [QuotientGroup.mk_mul]; exact mul_mem hu hv) b
 
 /-- **Every symmetric Coxeter quotient `SymQuot m` is finite** (at most `(m + 1)!` elements). -/
 theorem finite_symQuot : ∀ m : ℕ, Finite (SymQuot m)
@@ -2916,7 +2919,8 @@ theorem exists_hamming_intertwiner_step {N r m : ℕ} (hr1 : 1 ≤ r) (hrN : r <
           (θ₂ (σ j) : MatFin2 (TruncQ N) (m + 1)) := by
         have h1 := matCongrMod_mul hrN.le hcU (hcongr (σ j))
         have h2 := matCongrMod_mul hrN.le h1 hcUinv
-        simpa [θ₁', MulAut.conj_apply] using h2
+        simp only [one_mul, mul_one] at h2
+        exact h2
       exact hc_all k hkr
     · -- Degree `k = r`:
       subst k
@@ -2925,7 +2929,9 @@ theorem exists_hamming_intertwiner_step {N r m : ℕ} (hr1 : 1 ≤ r) (hrN : r <
         have hleft_c : MatCongrMod N r
             ((U : MatFin2 (TruncQ N) (m + 1)) * (θ₁ (σ j) : MatFin2 (TruncQ N) (m + 1)))
             (θ₂ (σ j) : MatFin2 (TruncQ N) (m + 1)) := by
-          simpa using matCongrMod_mul hrN.le hcU (hcongr (σ j))
+          have h0 := matCongrMod_mul hrN.le hcU (hcongr (σ j))
+          simp only [one_mul] at h0
+          exact h0
         have hstep1 := matCoeff_mul_sub_of_congrMod hr1 hrN hcU (hcongr (σ j))
         have h10 := matCoeff_zero_one hN1 (m + 1)
         simp only [one_mul, h10, hrU, ← hθ₀_val (σ j)] at hstep1
@@ -2991,8 +2997,7 @@ noncomputable def toBraidGroupN (m : ℕ) :
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) j =
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) j *
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) i := by
-          simpa only [QOU.IwahoriHecke.BraidGroup.braidGen, PresentedGroup.of,
-            QuotientGroup.mk_mul] using presentedGroup_eq_of_mul_inv_mem hrel
+          exact presentedGroup_eq_of_mul_inv_mem hrel
         rw [hcomm]; group
       · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
         let j : Fin m := ⟨(i : ℕ) + 1, h⟩
@@ -3012,9 +3017,9 @@ noncomputable def toBraidGroupN (m : ℕ) :
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) j *
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) i *
             QOU.IwahoriHecke.BraidGroup.braidGen (QOU.IwahoriHecke.TensorEmbed.coxA m) j := by
-          simpa only [QOU.MathlibExt.IwahoriHecke.altProd_three,
-            QOU.IwahoriHecke.BraidGroup.braidGen, PresentedGroup.of,
-            QuotientGroup.mk_mul, ← mul_assoc] using presentedGroup_eq_of_mul_inv_mem hrel
+          have h := presentedGroup_eq_of_mul_inv_mem hrel
+          simp only [QOU.MathlibExt.IwahoriHecke.altProd_three, ← mul_assoc] at h
+          exact h
         rw [heq, mul_inv_cancel])
 
 @[simp]
@@ -3125,11 +3130,11 @@ theorem preservesHammingWt_jimboBraidUnits {R : Type*} [CommRing R] (q qi : R)
   refine braidGroup_induction
     (P := fun b => PreservesHammingWt ((jimboBraidUnits q qi hqi m b : (MatFin2 R (m + 1))ˣ) :
       MatFin2 R (m + 1)))
-    (by dsimp only; rw [map_one, Units.val_one]; exact preservesHammingWt_one)
-    (fun j => by dsimp only; rw [jimboBraidUnits_σ]; exact (hgen j).1)
-    (fun j => by dsimp only; rw [map_inv]; exact (hgen j).2)
+    (by (try dsimp only); rw [map_one, Units.val_one]; exact preservesHammingWt_one)
+    (fun j => by (try dsimp only); rw [jimboBraidUnits_σ]; exact (hgen j).1)
+    (fun j => by (try dsimp only); rw [map_inv]; exact (hgen j).2)
     (fun u v ih₁ ih₂ => by
-      dsimp only at ih₁ ih₂ ⊢; rw [map_mul, Units.val_mul]; exact preservesHammingWt_mul ih₁ ih₂)
+      (try dsimp only at ih₁ ih₂ ⊢); rw [map_mul, Units.val_mul]; exact preservesHammingWt_mul ih₁ ih₂)
     β
 
 /-- **Full Nilpotent Intertwiner Theorem over `TruncQ N`:**
