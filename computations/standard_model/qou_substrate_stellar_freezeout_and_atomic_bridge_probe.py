@@ -297,7 +297,8 @@ def main() -> None:
     )["data"]
 
     pi = arb.pi()
-    q0 = arb(str(q_at(WORK_DPS)))
+    with mp.workdps(WORK_DPS):
+        q0 = arb(mp.nstr(q_at(WORK_DPS), WORK_DPS))
 
     # QOU zero-fit inputs
     alpha_inv_qou = arb(w_met["qou_inputs_85dps"]["alpha_inv_formC"])

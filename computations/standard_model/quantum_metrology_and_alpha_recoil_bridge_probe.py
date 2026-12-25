@@ -122,7 +122,9 @@ def main() -> None:
     pi = arb.pi()
 
     # Exact QOU Form C 1/alpha (#18950) & proton-pin m_p/m_e
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
     alpha, alpha_inv = solve_alpha_form_c(q0)
 
     w_mu = json.loads((REPO_ROOT / "computations/standard_model/muon-lepton-radiative-bridge.witness.json").read_text())["data"]

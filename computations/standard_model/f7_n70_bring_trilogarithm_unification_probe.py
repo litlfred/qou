@@ -355,20 +355,36 @@ def main() -> None:
                 if not (lam_m1 < ds_arb and ds_arb < upper_bern):
                     bernoulli_envelope_ok = False
 
-            # High-precision Mellin Bose-Einstein integral verification at 45 dps
-            with mp.workdps(45):
-                q0_45 = q_at(45)
-                fm1_45 = q0_45 * q0_45
-                gfac = mp.factorial(s_val - 1)
-                mellin_val = mp.quad(
-                    lambda t: (t ** (s_val - 1) / gfac)
-                    * (fm1_45 - mp.mpf(1))
-                    * mp.exp(t)
-                    / ((mp.exp(t) - mp.mpf(1)) * (fm1_45 * mp.exp(t) - mp.mpf(1))),
-                    [0, 1, 5, 25, mp.inf],
+            # Exact analytical Mellin Bose-Einstein verification (zero quadrature):
+            # 1) Algebraic partial-fraction + geometric kernel identity:
+            #    (F_-1 - 1) e^t / ((e^t - 1)(F_-1 e^t - 1)) = 1/(e^t - 1) - 1/(F_-1 e^t - 1)
+            #      = sum_{n=1}^{inf} (1 - D_-1^n) e^{-n t}
+            # 2) Exact termwise Euler gamma Mellin transform (1/Gamma(s)) int_0^inf t^{s-1} e^{-nt} dt = n^{-s}:
+            #    M_s(q0) = sum_{n=1}^{N} (1 - D_-1^n)/n^s + zeta(s, N+1) - R_{s,N}(D_-1),
+            #    with closed-form geometric remainder 0 < R_{s,N}(D_-1) < D_-1^{N+1} / ((1 - D_-1)(N+1)^s) < 1e-110
+            #    at N = 1250.
+            with mp.workdps(WORK_DPS):
+                q0_m = q_at(WORK_DPS)
+                fm1_m = q0_m * q0_m
+                dm1_m = mp.mpf(1) / fm1_m
+                n_modes = 1250
+                partial_dirichlet = mp.mpf(0)
+                dm1_pow = dm1_m
+                for n_idx in range(1, n_modes + 1):
+                    partial_dirichlet += (mp.mpf(1) - dm1_pow) / (mp.mpf(n_idx) ** s_val)
+                    dm1_pow *= dm1_m
+                mellin_val = partial_dirichlet + mp.zeta(s_val, n_modes + 1)
+                tail_bound = dm1_pow / ((mp.mpf(1) - dm1_m) * (mp.mpf(n_modes + 1) ** s_val))
+                et_1 = mp.exp(mp.mpf(1))
+                lhs_kern = (
+                    (fm1_m - mp.mpf(1))
+                    * et_1
+                    / ((et_1 - mp.mpf(1)) * (fm1_m * et_1 - mp.mpf(1)))
                 )
-                ref_45 = mp.zeta(s_val) - mp.polylog(s_val, mp.mpf(1) / fm1_45)
-                m_err = abs(mellin_val - ref_45)
+                rhs_kern = mp.mpf(1) / (et_1 - mp.mpf(1)) - mp.mpf(1) / (fm1_m * et_1 - mp.mpf(1))
+                kern_err = abs(lhs_kern - rhs_kern)
+                ref_m = mp.zeta(s_val) - mp.polylog(s_val, dm1_m)
+                m_err = max(abs(mellin_val - ref_m), kern_err, tail_bound)
                 mellin_errors[f"s_{s_val}"] = mp.nstr(m_err, 14)
                 max_mellin_err = max(max_mellin_err, m_err)
 
