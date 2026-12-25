@@ -69,10 +69,13 @@ F_RULES: dict[str, tuple[str, ...]] = {
     ),
     "F25": (
         r"\bSGPR\b",
-        r"Delta_R_V",
-        r"DELTA_R_V",
+        r"DELTA_R_V_(?:SGPR|CIRIGLIANO|MA2024)",
+        r"ext_(?:sgpr|seng|cirigliano|ma2024|marciano_sirlin)",
+        r"\b(?:Delta_R_V|DELTA_R_V|drv_sgpr|drv_ext|delta_rv_ext)\w*\s*=\s*(?:(?:flint\.)?arb|mp\.mpf)?\(?\"?0\.024(?:67|26|39)",
         r"delta_NS",
-        r"Hardy-Towner",
+        r"dNS_ht",
+        r"dC_sm\s*=",
+        r"delta_C_SMSW",
         r"M_0nu",
     ),
     "F26": (
@@ -257,7 +260,20 @@ def run_selftest() -> int:
             print("SELFTEST FAIL: drained file failed:", lines, file=sys.stderr)
             return 1
 
-    print("SELFTEST PASS: external-formula-ratchet verified (clean, NEW block, GREW block, drain pass).")
+        # 5. F25 negative control (blocks external SGPR / 0.02467 / delta_NS) & pure-QOU pass
+        (sm / "f25_ext_probe.py").write_text('Delta_R_V = "0.02467"\n', encoding="utf-8")
+        code, lines = check_tree(td)
+        if code == 0 or not any("F25" in l for l in lines):
+            print("SELFTEST FAIL: external F25 Delta_R_V=0.02467 was not caught", file=sys.stderr)
+            return 1
+        (sm / "f25_ext_probe.py").write_text('delta_rv = ew["Delta_R_V_qou_85dps"]\n', encoding="utf-8")
+        code, lines = check_tree(td)
+        if code != 0:
+            print("SELFTEST FAIL: pure-QOU Delta_R_V_qou_85dps was false-flagged:", lines, file=sys.stderr)
+            return 1
+        (sm / "f25_ext_probe.py").unlink()
+
+    print("SELFTEST PASS: external-formula-ratchet verified (clean, NEW block, GREW block, drain pass, F25 check).")
     return 0
 
 

@@ -31,9 +31,13 @@ davies_nix_droplet_qalpha_slope_probe.py — Certified 85-dps (`set_compute_dps(
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
+
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
@@ -79,7 +83,18 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 OUT_DPS = 85
-WORK_DPS = 95
+WORK_DPS = 110
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_derived_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and QOU nuclear binding energies (F30 drained)."
+    ),
+}
 
 CLOSURES: tuple[int, ...] = (0, 2, 8, 20, 28, 50, 82, 126, 184, 258)
 HEAVY_FCC_SHELLS: tuple[int, ...] = (68, 104, 140, 180, 216, 240, 276, 312)
@@ -198,8 +213,6 @@ def main() -> int:
     ten_pow_15 = mp.mpf(10) ** 15
     hbar_c_codata = ((h_j_s / (two * mp.pi)) * c_m_s / (e_c * ten_pow_6)) * ten_pow_15
     c_fm_s = c_m_s * ten_pow_15
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
-    m_e_codata = codata("electron mass energy equivalent in mev").value
 
     # Derived lengths, kinetic scales, and FCC (111) broken-bond droplet ratio kappa_SS = (9/4) q_0^{-1}
     r0_fcc_fm = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * (three / two) * lam_pi_fm
@@ -750,11 +763,10 @@ def main() -> int:
         "238U": (mp.mpf(25) / mp.mpf(54), "Racah S_mid = 25/54 (1h_9/2^10 x 1i_11/2^10)"),
     }
     ea_he4 = ame_by_za[(2, 4)]
-    m_alpha_nuc = (
-        four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
-    )
     polar_208 = polar_by_core[208]
     ba4_full = b_full_w5n1[(2, 2)]
+    with mp.workdps(WORK_DPS):
+        m_alpha_qou = two * m_p_pred + two * m_n_pred - ba4_full
 
     wkb_derived_rows: dict[str, dict[str, str | int]] = {}
     abs_dex_all6: list[mp.mpf] = []
@@ -763,21 +775,18 @@ def main() -> int:
         row = n126_emitters[nuc]
         zp, ap = int(row["Z"]), int(row["A"])
         np_ = ap - zp
-        zd, ad = zp - 2, ap - 4
+        zd, nd, ad = zp - 2, np_ - 2, ap - 4
         ep = ame_by_za[(zp, ap)]
         ed = ame_by_za[(zd, ad)]
-        q_ame = (
+        q_exp = (
             mp.mpf(str(ep["mass_excess_keV"]))
             - mp.mpf(str(ed["mass_excess_keV"]))
             - mp.mpf(str(ea_he4["mass_excess_keV"]))
         ) / thousand
-        q_der = b_full_w5n1[(zd, np_ - 2)] + ba4_full - b_full_w5n1[(zp, np_)]
-        m_d_nuc = (
-            mp.mpf(ad) * u_mev
-            + mp.mpf(str(ed["mass_excess_keV"])) / thousand
-            - mp.mpf(zd) * m_e_codata
-        )
-        mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+        q_der = b_full_w5n1[(zd, nd)] + ba4_full - b_full_w5n1[(zp, np_)]
+        with mp.workdps(WORK_DPS):
+            m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - b_full_w5n1[(zd, nd)]
+            mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
         t_exp_s = mp.mpf(str(row["T_half_exp_s"]))
         b2_d = cluster_inertia_quadrupole_85dps(polar_208[:ad])["beta2_FCC"]
 
@@ -803,9 +812,10 @@ def main() -> int:
             "Z": zp,
             "N": np_,
             "A": ap,
-            "Q_alpha_AME_MeV": fmt(q_ame, OUT_DPS),
+            "Q_alpha_exp_MeV": fmt(q_exp, OUT_DPS),
             "Q_alpha_derived_MeV": fmt(q_der, OUT_DPS),
-            "Q_alpha_rel_err_pct": fmt((q_der - q_ame) / q_ame * hundred, OUT_DPS),
+            "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred, OUT_DPS),
+            "mu_reduced_QOU_MeV": fmt(mu_mev, OUT_DPS),
             "daughter_beta2_FCC": fmt(b2_d, OUT_DPS),
             "S_seniority_zero_fit": fmt(s_fac, OUT_DPS),
             "S_seniority_rule": s_rule,
@@ -951,6 +961,7 @@ def main() -> int:
             "emitters": wkb_derived_rows,
         },
     )
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     elapsed_ms = (time.perf_counter_ns() - t0_ns) // (10 ** 6)
     out_path = wb.save()
