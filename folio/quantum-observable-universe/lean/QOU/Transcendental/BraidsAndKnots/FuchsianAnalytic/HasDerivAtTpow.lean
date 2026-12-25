@@ -20,7 +20,7 @@ open Finset QOU.KZ.FuchsianFormal QOU.KZ.FuchsianConvergence
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
 /-- `exp(log t · A)`, i.e. `t^A` for `t > 0`. -/
-noncomputable def tpow (A : R) (t : ℝ) : R := NormedSpace.exp ℝ (Real.log t • A)
+noncomputable def tpow (A : R) (t : ℝ) : R := NormedSpace.exp (Real.log t • A)
 
 theorem hasDerivAt_tpow (A : R) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (tpow A) (t⁻¹ • (A * tpow A t)) t :=

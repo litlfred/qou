@@ -22,5 +22,6 @@ theorem tendsto_hbarQ_atTop :
     Filter.Tendsto hbarQ Filter.atTop (nhds (1 : ℝ)) := by
   have h : Filter.Tendsto (fun q : ℝ => 1 - q⁻¹) Filter.atTop (nhds (1 - 0)) :=
     Filter.Tendsto.sub tendsto_const_nhds tendsto_inv_atTop_zero
-  simpa [hbarQ, QStep.stepBwd] using h
+  rw [sub_zero] at h
+  exact h.congr fun q => by simp [hbarQ, QStep.stepBwd]
 end QOU.ParticleInteractions.SilverRatioBetaDecayNull

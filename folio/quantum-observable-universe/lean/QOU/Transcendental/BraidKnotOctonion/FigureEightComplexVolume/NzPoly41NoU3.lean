@@ -17,7 +17,6 @@ open scoped Real
     `NeumannZagierParity.no_cubic_rung`): the classical potential's cubic
     coefficient vanishes. -/
 theorem nzPoly₄₁_no_u3 : nzPoly₄₁.coeff 3 = 0 := by
-  have h := QOU.Knot.NeumannZagierParity.no_cubic_rung ℝ
-  simpa using h
+  exact QOU.Knot.NeumannZagierParity.no_cubic_rung ℝ
 
 end QOU.Knot.FigureEightComplexVolume

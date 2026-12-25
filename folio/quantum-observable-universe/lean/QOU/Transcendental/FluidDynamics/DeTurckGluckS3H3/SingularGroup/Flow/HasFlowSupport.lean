@@ -32,7 +32,8 @@ lemma HasFlow.support (h : HasFlow g V V') (hg : Flows g) (a : ι) : tsupport (V
   have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), V (g a s * x) = 0 := by
     have hc : Tendsto (fun s => g a s * x) (𝓝 0) (𝓝 x) := by
       have := ((hg.cont a).mul (continuous_const (y := x))).tendsto 0
-      simpa [hg.zero] using this
+      simp only [Pi.mul_apply, hg.zero, one_mul] at this
+      exact this
     filter_upwards [hc ((isClosed_tsupport V).isOpen_compl.mem_nhds hn)] with s hs
     exact image_eq_zero_of_notMem_tsupport hs
   exact hx ((h.deriv a x).unique ((hasDerivAt_const (0 : ℝ) (0 : E)).congr_of_eventuallyEq h1))

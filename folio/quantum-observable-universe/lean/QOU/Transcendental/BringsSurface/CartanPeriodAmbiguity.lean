@@ -32,12 +32,12 @@ namespace QOU.Transcendental.BringsSurface
 -- Ref: [leitner2026] brings-surface/mi-sw-abelianisation
 theorem no_period_norm_of_holonomy :
     ¬ ∃ N : (Fin 2 → ℂ) → ℝ, ∀ c : ℂ,
-      N (NormedSpace.exp ℂ ((2 * Real.pi * I * c) • ![(1 : ℂ), -1])) =
+      N (NormedSpace.exp ((2 * Real.pi * I * c) • ![(1 : ℂ), -1])) =
         ‖2 * Real.pi * I * c‖ := by
   rintro ⟨N, hN⟩
-  have h1 : NormedSpace.exp ℂ ((2 * Real.pi * I * 1) • ![(1 : ℂ), -1]) = 1 := by
+  have h1 : NormedSpace.exp ((2 * Real.pi * I * 1) • ![(1 : ℂ), -1]) = 1 := by
     ext i
-    rw [Pi.coe_exp ℂ, ← Complex.exp_eq_exp_ℂ]
+    rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ]
     fin_cases i <;> simp [Complex.exp_neg, Complex.exp_two_pi_mul_I]
   have e1 := hN 1
   have e0 := hN 0

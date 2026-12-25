@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal.IsOpenForallEvalNeZero
 import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-! Chain step of `QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal`: `isOpen_det4_ne_zero`. Statement and proof unchanged. -/
 
 namespace QOU.MathlibExt.PL

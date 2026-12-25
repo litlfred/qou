@@ -7,6 +7,9 @@ import QOU.Core.Cech.ExtendZero
 import MathlibExt.CechChernClass
 import Mathlib.Topology.PartitionOfUnity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A partition of unity contracts the Čech complex of continuous real functions
 

@@ -53,7 +53,9 @@ theorem hasDerivAt_sinc_zero : HasDerivAt Real.sinc 0 0 := by
     calc |Real.sin y - y|
         = |(Real.sin y - (y - y ^ 3 / 6)) + (-(y ^ 3) / 6)| := by rw [← hsplit]
       _ ≤ |Real.sin y - (y - y ^ 3 / 6)| + |(-(y ^ 3) / 6)| := abs_add_le _ _
-      _ ≤ |y| ^ 4 * (5 / 96) + |y| ^ 3 / 6 := by rw [habs3]; linarith [hb]
+      _ ≤ |y| ^ 4 * (5 / 96) + |y| ^ 3 / 6 := by
+          have h54 : |y| ^ 5 ≤ |y| ^ 4 := pow_le_pow_of_le_one (abs_nonneg y) hy1' (by norm_num)
+          rw [habs3]; linarith [hb, h54, pow_nonneg (abs_nonneg y) 4]
   have hy2 : |y ^ 2| = |y| ^ 2 := by rw [abs_pow]
   have hy2pos : (0:ℝ) < |y| ^ 2 := by positivity
   rw [hy2, div_le_iff₀ hy2pos]

@@ -1,5 +1,6 @@
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesMono
 import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # A bounded Lipschitz field has a solution on every bounded interval
@@ -20,7 +21,7 @@ lemma exists_solves_of_bounded {G : E → E} {K L : ℝ≥0} (hK : LipschitzWith
     { lipschitzOnWith := fun _ _ => hK.lipschitzOnWith
       continuousOn := fun _ _ => continuousOn_const
       norm_le := fun _ _ y _ => hL y
-      mul_max_le := by simp [hT] }
+      mul_max_le := by simp [hT]; exact le_of_eq rfl }
   exact this.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
 
 end QOU.FluidDynamics.FiniteRankFlow

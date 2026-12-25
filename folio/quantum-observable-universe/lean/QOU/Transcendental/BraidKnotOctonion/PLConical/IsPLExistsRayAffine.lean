@@ -54,7 +54,7 @@ theorem IsPL.exists_ray_affine [FiniteDimensional ℝ E] {f : E → F} (hf : IsP
     by_contra hno
     push_neg at hno
     have hall : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ i, p + s • u ∉ K i :=
-      eventually_all.mpr fun i => (not_frequently.mp (hno i))
+      eventually_all.mpr fun i => hno i
     obtain ⟨s, hs⟩ := hall.exists
     have hmem : p + s • u ∈ ⋃ i, K i := hKu ▸ mem_univ _
     obtain ⟨i, hi⟩ := mem_iUnion.mp hmem
