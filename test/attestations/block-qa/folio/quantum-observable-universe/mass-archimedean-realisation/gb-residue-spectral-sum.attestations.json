@@ -283,6 +283,23 @@
         "reviewed_at": "2026-12-25T14:45:49.995815Z",
         "reviewed_sha": "0efa0ec19c25bd6972afb51b0bee41b2a77be096",
         "evidence": "Re-review at 0efa0ec19c2; only .md change since the 2026-12-14 pass is the link in the confinement-filtration paragraph (5f6f032f9cf, conj:gs-spectral-sum-finite -> prop:graded-trace-residue-vanishing, which exists), outside the proposition. Lean folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832 gb_residue_spectral_sum_decomposition: any MarkovTraceFamily over CommRing K with q=u^2, u*ui=1, (u^4+1)*w=1, (u^4+1)z=u^6, m=n-1 (Hecke K q qi m = H_{m+1}). Conjunct 1 (markovTrace_cleared :388) = item 1 cleared form / prf Step 2; conjunct 2 (markovTrace_partialFraction :469 via partialFraction_int :446, Bezout + monic division over Z) = item 1 split / prf Step 3; conjunct 3 (markovTrace_sigma_two :493) = item 3 example / Step 5. Item 2 is the K=R instance of these ring identities combined with prop:categorical-mass-markov (prf Step 1/4), as the narrative says. Minor, not a disagreement: the two existentials in the Lean carry separate e, but the decomposition implies the cleared form with its own e, so the statement's shared e follows. File compiles with lean -DautoImplicit=false (v4.24.0, exit 0); #print axioms = [propext, Classical.choice, Quot.sound]; no sorry; hypotheses satisfiable (not vacuous); no measured values in the proof; narrative opens with the mechanism and explains each step."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b",
+          "lean": "14dc7d1b8660",
+          "lean_statement": "a02b34142a3a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "review-gb-residue-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "severity": "major",
+        "evidence": "Independent review at origin/main. Lean gb_residue_spectral_sum_decomposition (QOU/MassTheory/MarkovTracePoleStructure.lean) compiles with lean-direct, no sorry, axioms only propext/Classical.choice/Quot.sound, and is non-vacuous (ocneanuTraceFamily gives a MarkovTraceFamily over any commutative ring at any z). It matches claims 1 and 3: for any Markov trace over a commutative ring with q=u^2, u and u^4+1 units and (u^4+1)z=u^6, u^e(u^4+1)^m tr(x)=N(u), tr(x)=P(u)+A(u)u^-e+B(u)(u^4+1)^-m with deg A<e, deg B<4m (m=n-1), and tr(sigma_1)=u^2-u^2/(u^4+1); the ring-generic hypotheses over the integral Hecke algebra cover braid images (braidWordImage_mem). The narrative proof explains the mechanism and follows the Lean steps (markovTrace_cleared, partialFraction_int, markovTrace_partialFraction, markovTrace_sigma_two). Drift (narrative claims more than the Lean): claim 2, that the categorical mass m_{q0,K} equals |L(u0)+B(u0)/(u0^4+1)^(n-1)|, has no Lean counterpart; the theorem never mentions the mass, the modulus or prop:categorical-mass-markov, and proof Step 1 (int_A = tr_M on the quotient by the radical, specialisation of the generic trace at q0) is not formalised. Only the reality of the cyclotomic term follows, as the instance K=R. Minor: that the n=2 poles are simple (u^4+1 has distinct roots) is stated but not in Lean. Fix: add the mass identification to the Lean (or take it as an explicit hypothesis linked to prop:categorical-mass-markov), or move claim 2 out of the proposition."
       }
     ],
     "proof-rater-strategy-clarity": [

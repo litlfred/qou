@@ -15,7 +15,7 @@ export default theorem({
   ],
   cites: [
     "podles1987",
-    "woronowicz1987",
+    "woronowicz1987-twisted-su2",
     "woronowicz1989",
     "madelung1927",
     "eckmann1944",
