@@ -6568,7 +6568,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # F30: Hybrid measured Q_alpha / AME kinematic input arm
         "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
     }
-    _FIT_F_IDS = {"F22", "F24", "F27"}
+    _FIT_F_IDS = {"F23", "F24"}
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
 
     def _annotate_external_f_tags(doc: str) -> str:
