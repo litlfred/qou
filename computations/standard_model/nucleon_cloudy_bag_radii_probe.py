@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import json
 import sys
 import time
 from pathlib import Path
@@ -937,6 +938,26 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         },
     ]
 
+    # Cross-certify against F29 Wave-10 QOU discrete-substrate cavity continuum bridge
+    w10_path = _ROOT / "computations" / "standard_model" / "qou-substrate-multiscale-and-sz-continuum-bridge.witness.json"
+    w10_p3 = json.loads(w10_path.read_text(encoding="utf-8"))["data"]["pillar3_cloudy_bag_cavity_scaling_85dps"]
+    w10_max_diff = max(
+        mp.fabs(R_Bor_fm / mp.mpf(w10_p3["R_Bor_fm"]) - one),
+        mp.fabs(r2E_n_lo_bor / mp.mpf(w10_p3["r2E_n_fm2"]) - one),
+        mp.fabs(rE_p_bor_hq / mp.mpf(w10_p3["rE_p_fm"]) - one),
+        mp.fabs(rA_r4_q3_gt / mp.mpf(w10_p3["rA_fm"]) - one),
+        mp.fabs(MA_r4_q3_gt / mp.mpf(w10_p3["MA_MeV"]) - one),
+    )
+    assertions.append(
+        {
+            "name": "f29_wave10_substrate_cavity_scaling_bridge_cross_certified",
+            "computed": fmt(w10_max_diff, 12),
+            "expected": "0",
+            "tolerance": "1e-80",
+            "source": "Cross-certification of R_Bor, <r_E^2>_n, r_E^p, r_A, M_A against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness",
+        }
+    )
+
     data: dict[str, Any] = {
         "protocol": {
             "q0Anchor": "proton",
@@ -946,6 +967,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "selected": "none",
             "quadrature_calls": 0,
             "lean_module": "QOU.StandardModel.NucleonCloudyBagRadii",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+            "f29_wave10_substrate_bridge": {
+                "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+                "max_rel_diff_vs_wave10_substrate": fmt(w10_max_diff, 12),
+            },
         },
         "symbolic_verification": sym_check,
         "comparison_boundary": COMPARISON_BOUNDARY,
