@@ -2,14 +2,14 @@
 # qou-zefj
 $schema: bean/1.0.0
 title: 'SM gap: Yukawa vertex word f f H (three families)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-25T18:05:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -46,3 +46,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a derivation of the covariance and grading premises behind the Yukawa sandwich word, and the identification of that word with the coupling.
+
+## 2026-12-25 claimed (thread "Separate charm from strange in the quark labels")
+Re-measure on main first: Y3 sandwich word, YukawaCovariantReading premises (covariance, grading). Inputs from this thread: Y_u ∝ Y_d no-go (CharmStrangeLabelCollapse, QuarkMassOperatorRank, OrderingFlipNeedsRankTwo), round 3 A4 singlet degeneracy.
