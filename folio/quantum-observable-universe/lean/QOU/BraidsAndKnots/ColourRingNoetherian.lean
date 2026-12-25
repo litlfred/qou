@@ -80,6 +80,6 @@ theorem epsqW_isNoetherianRing [IsNoetherianRing R] (q qi : R) (hq : q * qi = 1)
     show _ - qi • _ = 0
     rw [sub_eq_zero]
     fin_cases i <;> fin_cases j <;> simp at hij <;> assumption
-  rw [h]; exact Submodule.zero_mem _
+  rw [h]; exact zero_mem _
 
 end QOU.BraidsAndKnots.ColourVacuumRingGrowth
