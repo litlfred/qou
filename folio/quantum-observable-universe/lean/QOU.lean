@@ -5030,6 +5030,7 @@ import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
 import QOU.StandardModel.N18MixedCableRecouplingDefect
+import QOU.StandardModel.PionAnomalyDecaysAndScatteringBridge
 import QOU.StandardModel.SpinLiftKinematics
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.Clausen.AbsDeviationLe
