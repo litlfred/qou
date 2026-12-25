@@ -1,0 +1,286 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T03:41:36.735611+00:00",
+  "commitSha": "bb86fa0791eb81362b94311d384d56125118f9c0",
+  "assertions": [
+    {
+      "name": "sympy_all_6_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EEMuMuGammaZInterferenceAndZLineshapeBridge (all 6 SymPy identities)"
+    },
+    {
+      "name": "chiral_sos_decomposition_and_universal_afb_bound_100dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "EEMuMuGammaZInterferenceAndZLineshapeBridge.ee_mumu_chiral_sos_and_universal_afb_bound"
+    },
+    {
+      "name": "axial_gamma_z_sign_flip_across_MZ_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EEMuMuGammaZInterferenceAndZLineshapeBridge.ee_mumu_axial_interference_sign_flip"
+    },
+    {
+      "name": "all_6_collider_afb_benchmarks_within_1p1sigma",
+      "computed": "1.02147598246",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.1",
+      "source": "PETRA + TRISTAN + LEP-1 + LEP-2 A_FB(e+e- -> mu+mu-) zero-fit closure"
+    },
+    {
+      "name": "lep1_rl_factorization_identity_100dps",
+      "computed": "0e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "EEMuMuGammaZInterferenceAndZLineshapeBridge.lep1_sigma_had0_rl_identity_and_nnu_monotonicity"
+    },
+    {
+      "name": "lep1_lineshape_GZ_Gl_Rl_sigma_had0_within_1sigma_pdg_jj2020",
+      "computed": "0.844435731612",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "PDG 2024 Gamma_Z, Gamma_l, R_l & Janot-Jadach 2020 sigma_had^0"
+    },
+    {
+      "name": "lep1_nnu_strict_monotonicity_and_nnu2_nnu4_excluded_over_150sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EEMuMuGammaZInterferenceAndZLineshapeBridge.lep1_sigma_had0_rl_identity_and_nnu_monotonicity"
+    },
+    {
+      "name": "flint_120dps_vs_mpmath_105dps_crosscheck",
+      "computed": "1.35457679300097249326684e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 120-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 126,
+  "computation": "ee-mumu-gamma-z-interference-and-z-lineshape-bridge",
+  "scriptFile": "ee_mumu_gamma_z_interference_and_z_lineshape_probe.py",
+  "scriptHash": "5df00c44bf50",
+  "scriptCommitSha": "bb86fa0791eb81362b94311d384d56125118f9c0",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ee_mumu_gamma_z_interference_and_z_lineshape_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ee_mumu_gamma_z_interference_and_z_lineshape_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge",
+  "precision": {
+    "flint_dps": 120,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_diff": "1.35457679300097249326684e-100",
+    "max_chiral_sos_residual": "0",
+    "rl_factorization_residual": "0e-96",
+    "elapsed_ms": 965
+  },
+  "sympy_stage_t2_defects": {
+    "chiral_sos_F1_defect": "0",
+    "chiral_sos_F3_defect": "0",
+    "chiral_sos_F1_plus_F3_defect": "0",
+    "chiral_sos_F1_minus_F3_defect": "0",
+    "lep1_nnu_monotonicity_defect": "0",
+    "lep1_rl_factorization_defect": "0"
+  },
+  "upstream_qou_zero_fit_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "v_weak_sigma_neg1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "G_F_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+    "alpha_0_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "m_t_pole_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+    "alpha_s_MZ": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sin2_theta_eff_l_Wave29": "0.2315371578664886739376013054297275995461621323463200000000000000000000000000000000000"
+  },
+  "lep1_z_lineshape_and_nnu_85dps": {
+    "Gamma_nu_MeV": "167.1447927583350842563940645469951537597546778362274511964841982420083049489906040037",
+    "Gamma_l_MeV": "83.96775496878494498455646470015083309668251370120999752538409134961503362723602664709",
+    "Gamma_had_MeV": "1741.985733121784840009799320894245987366938011721576493815893261227907552265198898341",
+    "Gamma_Z_GeV": "2.495323376303144927732650908635683947936249586333888839981498130002777567993878790294",
+    "R_l": "20.74588910670969957241364060319156808524133934480780428341370103510210254685080337972",
+    "r_nu_Gamma_nu_over_Gamma_l": "1.990583085381659242638961753158733524586849931767885293621878392939473231378643584602",
+    "pull_Gamma_Z_PDG_sigma": "-0.0767929116761",
+    "pull_Gamma_l_PDG_sigma": "-0.188895711803",
+    "pull_R_l_PDG_sigma": "-0.844435731612",
+    "sigma_mumu_peak_nb": "1.998959068172504711314526007964789599111229309633497469488070232752464444186041938902",
+    "R_peak_vs_QED_alpha0": "191.374145275518217176115",
+    "R_peak_vs_QED_alphaMZ": "166.840426554221331828299",
+    "N_nu_scan": {
+      "N_nu_2": {
+        "Gamma_Z_GeV": "2.328178583544809843476256844088688794176494908497661388785013931760769263044888186290",
+        "sigma_had0_nb": "47.63838652376303031362304347474590369608111640957439486370436964515086673986570819288",
+        "pull_vs_JanotJadach2020_sigma": "186.375349205",
+        "pull_vs_LEP2006_sigma": "164.821257399"
+      },
+      "N_nu_3": {
+        "Gamma_Z_GeV": "2.495323376303144927732650908635683947936249586333888839981498130002777567993878790294",
+        "sigma_had0_nb": "41.47018315715853721514809609869243015899333929615687824244884572491914584952279079533",
+        "pull_vs_JanotJadach2020_sigma": "-0.539904328529",
+        "pull_vs_LEP2006_sigma": "-1.88694169842"
+      },
+      "N_nu_4": {
+        "Gamma_Z_GeV": "2.662468169061480011989044973182679101696004264170116291177982328244785872942869394297",
+        "sigma_had0_nb": "36.42677935053441835573379325079972257563637172883289213775863758856974037291463232228",
+        "pull_vs_JanotJadach2020_sigma": "-153.370322711",
+        "pull_vs_LEP2006_sigma": "-138.195152688"
+      }
+    }
+  },
+  "ee_mumu_gamma_z_interference_curve_85dps": {
+    "34.8": {
+      "collider": "PETRA (JADE/MARK-J/TASSO/CELLO)",
+      "alpha_em_inv_s": "129.313792899246716897325",
+      "kappa_s": "1.41143590300668918494642",
+      "F1_s": "1.002998593677513703061648984361168034525269885469724202679923237169180653944749114336",
+      "F3_s": "-0.1201013466787820162400635051202367012645147819120603363636696558828779196020418845051",
+      "sigma_mumu_Born_pb": "80.7818296875550178364908267958",
+      "A_FB_mumu_Born": "-0.08980671615781741316576136813027458182190335715730867690136014557019488822903550476495",
+      "pull_vs_experiment_sigma": "1.02147598246"
+    },
+    "43.6": {
+      "collider": "PETRA high-E",
+      "alpha_em_inv_s": "128.994860874870188604679",
+      "kappa_s": "1.40795481951411568036549",
+      "F1_s": "1.009850908160206968917969270736541613630072188933245772755875113553899628457397195264",
+      "F3_s": "-0.2081360441515000469058129571500949846671864097921964758514994948323763810573965424792",
+      "sigma_mumu_Born_pb": "52.0716110635835621831922448676",
+      "A_FB_mumu_Born": "-0.1545792867563182467234345266115873535578944199194153770407300608552406330271527151629",
+      "pull_vs_experiment_sigma": "0.628047549579"
+    },
+    "58.0": {
+      "collider": "TRISTAN (TOPAZ/VENUS/AMY)",
+      "alpha_em_inv_s": "128.591122471865755255196",
+      "kappa_s": "1.40354809023453269403131",
+      "F1_s": "1.054742296246388271693944886673919933110388400989248120706046727618172940857811737343",
+      "F3_s": "-0.4745670217164710610879794664727406485434008573154232062824978778156074098517919655078",
+      "sigma_mumu_Born_pb": "30.9264413973853234710180352859",
+      "A_FB_mumu_Born": "-0.3374523497863112095896027562220230921981141919990600888233510108908822127050847693040",
+      "pull_vs_experiment_sigma": "-0.872617489316"
+    },
+    "91.1876": {
+      "collider": "LEP-1 Z-pole",
+      "alpha_em_inv_s": "127.951000000000000000000",
+      "kappa_s": "1.39656127298282110718190",
+      "F1_s": "165.5668443356146278826524737684679527897888534295283461124619731876105512440685834830",
+      "F3_s": "3.551362415622347082585062165414649571407129914368149324272034770659959810612756242287",
+      "sigma_mumu_Born_pb": "1983.69994436464416202911427286",
+      "A_FB_mumu_Born": "0.01608728983393335999496900417055202650306406840023956456388482354494318868118796048679",
+      "pull_vs_experiment_sigma": "-1.01271016607"
+    },
+    "188.6": {
+      "collider": "LEP-2 (ALEPH/DELPHI/L3/OPAL)",
+      "alpha_em_inv_s": "126.922916437995893501684",
+      "kappa_s": "1.38533993287539585794433",
+      "F1_s": "1.211452985152470080137988722911774411487766982098551799339000125989757466776066832605",
+      "F3_s": "0.9083908519507441662344951039744090573871707439264092232080869688486994279339326911826",
+      "sigma_mumu_Born_pb": "3.44829690084288326987342599529",
+      "A_FB_mumu_Born": "0.5623768708426703642244424730450244622132754763655451093648805599317962067372688733826",
+      "pull_vs_experiment_sigma": "-0.410625197968"
+    },
+    "206.6": {
+      "collider": "LEP-2 top-E (ALEPH/DELPHI/L3/OPAL)",
+      "alpha_em_inv_s": "126.793956814238717110816",
+      "kappa_s": "1.38393236266244161827631",
+      "F1_s": "1.191332699272144880226231305147669062715068949581835975444036933972750943336692128865",
+      "F3_s": "0.8633724942403958165290367773229512022384124126094443607994136467449773695134588006224",
+      "sigma_mumu_Born_pb": "2.83163236666361431640700578457",
+      "A_FB_mumu_Born": "0.5435336166596540060149945764186541967175460430292144979581021257341358717637758793594",
+      "pull_vs_experiment_sigma": "0.406362698079"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "LEP/SLD EWWG (Phys. Rept. 427 (2006) 257); Janot & Jadach (PLB 803 (2020) 135319); LEP-2 EWWG (Phys. Rept. 532 (2013) 119, arXiv:1302.3415); PETRA (JADE/TASSO/MARK-J/CELLO) & TRISTAN (TOPAZ/VENUS/AMY) combinations; PDG 2024 (PRD 110, 030001)",
+    "m_p_GeV": "0.93827208943",
+    "M_Z_GeV": "91.1876",
+    "m_b_MZ_GeV": "2.80",
+    "alpha_em_inv_MZ": "127.951",
+    "hbar_c_sq_GeV2_nb": "389379.3721",
+    "Gamma_Z_PDG_GeV": {
+      "val": "2.4955",
+      "unc": "0.0023"
+    },
+    "Gamma_l_PDG_MeV": {
+      "val": "83.984",
+      "unc": "0.086"
+    },
+    "R_l_PDG": {
+      "val": "20.767",
+      "unc": "0.025"
+    },
+    "sigma_had0_LEP2006_nb": {
+      "val": "41.540",
+      "unc": "0.037"
+    },
+    "sigma_had0_JanotJadach2020_nb": {
+      "val": "41.488",
+      "unc": "0.033"
+    },
+    "AFB_mumu_benchmarks": {
+      "34.8": {
+        "collider": "PETRA (JADE/MARK-J/TASSO/CELLO)",
+        "val": "-0.099",
+        "unc": "0.009"
+      },
+      "43.6": {
+        "collider": "PETRA high-E",
+        "val": "-0.164",
+        "unc": "0.015"
+      },
+      "58.0": {
+        "collider": "TRISTAN (TOPAZ/VENUS/AMY)",
+        "val": "-0.320",
+        "unc": "0.020"
+      },
+      "91.1876": {
+        "collider": "LEP-1 Z-pole",
+        "val": "0.0171",
+        "unc": "0.0010"
+      },
+      "188.6": {
+        "collider": "LEP-2 (ALEPH/DELPHI/L3/OPAL)",
+        "val": "0.571",
+        "unc": "0.021"
+      },
+      "206.6": {
+        "collider": "LEP-2 top-E (ALEPH/DELPHI/L3/OPAL)",
+        "val": "0.535",
+        "unc": "0.021"
+      }
+    },
+    "note": "All collider benchmarks isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
