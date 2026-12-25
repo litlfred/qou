@@ -212,6 +212,10 @@ export default chapter({
         "bring-orbifold-signatures-proof",
         "bring-orbifold-reflection-quotients",
         "bring-orbifold-reflection-quotients-proof",
+        "bring-length-spectrum-traces",
+        "bring-length-spectrum-traces-proof",
+        "bring-selberg-zeta-formal",
+        "bring-selberg-zeta-formal-proof",
       ],
     }),
     section({
