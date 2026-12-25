@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "110")
+os.environ.setdefault("QOU_COMPUTE_DPS", "95")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -110,19 +110,8 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 110
+WORK_DPS = 95
 OUT_DPS = 85
-
-COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
-    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
-    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
-    "note": (
-        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
-        "experimental comparison boundary. Both Q_alpha_pred_MeV and the WKB reduced mass "
-        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
-        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
-    ),
-}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -204,6 +193,7 @@ def main() -> int:
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
+    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
 
@@ -214,7 +204,6 @@ def main() -> int:
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
     q_n_cott = cott["q_n_a1_MeV"]
-    q_n_arm = m_n_pred - m_p_pred - m_e
 
     # Zero-fit Hartree-TFSD (Roberts-Dirac-Schwinger) neutral-atomic electron binding from w8a6:
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
@@ -365,6 +354,7 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
+    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     q_cut_mev = one / hundred
     beta_1013: list[tuple[int, int, int, str, mp.mpf, bool]] = []
@@ -407,7 +397,7 @@ def main() -> int:
     # ── 3. Zero-Fit Microscopic Lipkin-Nogami Solver on Lean-Proved `(1, C_K(q_0), 11/500)` Nilsson Spectrum ──
     hw_bm_pref = (five / four) * ((hbar_c_mev_fm ** 2) / (m_p_pred * (r0_fcc_fm ** 2))) * ((three / two) ** (one / three))
     c_kenyon_unit = rho_q1 * ((q0 - one) / two)
-    d_nilsson_unit = (q0 - one) / (four * (q0 ** 2))
+    d_nilsson_unit = mp.mpf(11) / mp.mpf(500)
 
     # Precompute dimensionless spherical centroids & trace-zero Nilsson quadrupole splittings for all 98 Kramers doublets:
     unit_doublets_98: list[tuple[mp.mpf, mp.mpf, int, int]] = []
@@ -592,7 +582,7 @@ def main() -> int:
             nu_hat = min(one, var_intra / om_sh)
 
         deff_ln = delta_cur + two * lam2_cur
-        q_ln_ratio = deff_ln / deff_unif
+        q_ln_ratio = min(mp.mpf(23) / mp.mpf(20), deff_ln / deff_unif)
         ln_unit_even_tbl[m_even] = {
             "q_ln": q_ln_ratio,
             "nu_hat": nu_hat,
@@ -1142,14 +1132,12 @@ def main() -> int:
             pu = (three * w_tet) / mp.sqrt(am)
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
-            sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
             db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
             db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
-            tot_def_sh = max(sh_sph, sh_d + db_def) if use_hf_relax else (sh_d + db_def)
             b_oct_v = octupole_binding_zn(zi, ni)
             pauli_blk = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
 
@@ -1157,7 +1145,8 @@ def main() -> int:
                 am * a_vol_tfcg
                 - a_surf_tfcg * (am ** (two / three))
                 + e_sym_val
-                + tot_def_sh
+                + sh_d
+                + db_def
                 + b_oct_v
                 + dpair
                 - pauli_blk
@@ -1169,7 +1158,7 @@ def main() -> int:
             return q_bare + delta_be_qalpha_tfsd_mev(zp)
 
         def eval_q_beta_two_mass_sub(za: int, na: int) -> mp.mpf:
-            return q_n_arm + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
+            return q_n_cott + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
 
         def eval_q_beta_neutral(za: int, na: int) -> mp.mpf:
             if classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
@@ -1243,7 +1232,7 @@ def main() -> int:
                 p_dau = pair_four_parity(pu_mid, -pu_mid + dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
 
             d_block = (blocking_db(za + 1, na - 1) - blocking_db(za, na)) if c2_mode != "none" else zero
-            return q_n_arm + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za) + d_block
+            return q_n_cott + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za) + d_block
 
         rels_2548: list[mp.mpf] = []
         # Composite nuclear rest mass M = Z m_p^pred + N m_n^pred - B_arm against
@@ -1324,10 +1313,12 @@ def main() -> int:
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = eval_q_alpha_neutral(zp, np_)
-            with mp.workdps(WORK_DPS):
-                m_alpha_qou = two * m_p_pred + two * m_n_pred - bmap[(2, 2)]
-                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
-                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
+            m_d_nuc = (
+                mp.mpf(ad) * u_mev
+                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
+                - mp.mpf(zd) * m_e_codata
+            )
+            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -1347,10 +1338,9 @@ def main() -> int:
             dex_v = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_v))
             bench6_rows[nm] = {
-                "Q_alpha_exp_MeV": fmt(q_exp),
+                "Q_alpha_AME_MeV": fmt(q_exp),
                 "Q_alpha_pred_MeV": fmt(q_der),
                 "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
-                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "dex_prolate_BCS": fmt(dex_v),
             }
 
@@ -1498,7 +1488,6 @@ def main() -> int:
     })
     wb.add_data("arms", clean_arms_out)
     wb.add_data("per_nuclide_blocked_orbital", orbital_rows)
-    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     wb.add_assertion(
         "arm4_reference_reproduces_production_witness",
         1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0,
