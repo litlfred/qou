@@ -523,6 +523,12 @@ def main() -> int:
             "frac_of_TI2020_506p0_pct": _arb_short(_arb(100) * res["amu_hvp_pipi_e10"] / ti20_amu_pipi_e10),
         }
 
+    w_sub = json.loads((_HERE / "qou-substrate-chiral-anomaly-and-michel-bridge.witness.json").read_text())
+    sub_p4 = w_sub["data"]["pillar4_vmd_dispersion_and_hlbl_pole_85dps"]
+    sub_rpi_diff = abs(_arb(arm_r_C["r_pi_VMD_fm_85dps"]) - _arb(sub_p4["r_pi_VMD_qou_fm"]))
+    sub_d_diff = abs(gs_pure_qou["d_gs"] - _arb(sub_p4["d_dispersive_threshold_qou"]))
+    sub_w9_max_diff = max(sub_rpi_diff, sub_d_diff)
+
     data = {
         "protocol": {
             "wave": "Gap #8 Wave-13 — Pion & Kaon EM Charge Radii, Gounaris-Sakurai Form Factor & Two-Pion HVP a_mu^{HVP,pipi}",
@@ -537,7 +543,20 @@ def main() -> int:
             "upstream_witnesses": [
                 "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
                 "computations/standard_model/pion-anomaly-decays-scattering.witness.json",
+                "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
             ],
+        },
+        "f29_wave9_discrete_substrate_provenance": {
+            "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+            "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+            "theorems": [
+                "vmd_pion_charge_radius_chiral_lock",
+                "vmd_charge_radius_strict_antitone_in_mrho",
+                "gounaris_sakurai_threshold_normalization",
+            ],
+            "r_pi_VMD_qou_abs_diff": _arb_mid_str(sub_rpi_diff, 12),
+            "d_dispersive_threshold_abs_diff": _arb_mid_str(sub_d_diff, 12),
+            "max_cross_check_abs_diff": _arb_mid_str(sub_w9_max_diff, 12),
         },
         "sympy_exact_certificates": {
             "all_zero_defect": sympy_all_zero,
@@ -662,6 +681,13 @@ def main() -> int:
                 tol_rad,
                 "python-flint 105-dps certified ball arithmetic",
             ),
+            (
+                "F29 Wave-9 QOU substrate VMD charge radius & dispersive threshold d match (< 1e-80)",
+                _arb_to_mpf(sub_w9_max_diff),
+                mp.mpf(0),
+                mp.mpf("1e-80"),
+                "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+            ),
         ]
 
     all_passed = all(abs(c - e) <= t for _, c, e, t, _ in assertions)
@@ -673,7 +699,7 @@ def main() -> int:
     print(f"a_mu^(HVP,pipi) [GS, QOU KSRF hbar_q]: {_arb_short(gs_hq_coarse['amu_hvp_pipi_e10'])} x 10^-10 ({_arb_short(hq_frac_ti20_pct)}% of TI2020 506.0, {_arb_short(hq_vs_pdg_gs_pct)}% vs PDG-GS)")
     print(f"a_mu^(HVP,pipi) [GS, QOU KSRF GT_cav]: {_arb_short(gs_gt['amu_hvp_pipi_e10'])} x 10^-10 ({_arb_short(gt_frac_ti20_pct)}% of TI2020 506.0)")
     print(f"a_mu^(HVP,pipi) [GS, PDG benchmark]  : {_arb_short(gs_pdg['amu_hvp_pipi_e10'])} x 10^-10 | 5-vs-10 panel diff={_arb_mid_str(panel_xcheck_diff, 6)}")
-    print(f"Max arb radius = {_arb_mid_str(max_arb_rad, 6)} | All 10 assertions passed = {all_passed}")
+    print(f"Max arb radius = {_arb_mid_str(max_arb_rad, 6)} | All {len(assertions)} assertions passed = {all_passed}")
 
     if not args.no_write_witness:
         wb = WitnessBuilder(

@@ -12733,3 +12733,4 @@ import QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge
 import QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge
 import QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge
 import QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge
+import QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge

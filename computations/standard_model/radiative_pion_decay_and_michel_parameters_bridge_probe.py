@@ -343,9 +343,10 @@ def main() -> None:
             alpha_mmu = one / alpha_inv_mmu
             delta_q1_upstream = arb(weak_w["data"]["muon_lifetime_85dps"]["delta_q1_kinoshita_sirlin"])
 
-            # Custodial W_R scale M_R (#18950/#18992) & 2-loop M_W
+            # Custodial W_R scale M_R (#18950/#18992) & QOU Plancherel torus-link M_W
             M_R_GeV = arb(mr_w["data"]["seesaw_and_leptogenesis_at_MR1110_85dps"]["MR_1110_GeV"])
-            M_W_GeV = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])
+            M_W_GeV = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
+            sub_w = load_json("computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json")
 
             # Experimental benchmarks as Arb
             exp_FV_free = arb(EXP_BENCHMARKS["pibeta_FV_free"])
@@ -751,6 +752,22 @@ def main() -> None:
                 "flag",
                 f"QOU #18969 tau_mu = {arb_short(tau_mu_qou, 9)} us ({arb_short(pull_tau_mu, 4)}s vs PDG 2024)",
             )
+            sub_p3 = sub_w["data"]["pillar3_michel_va_polarization_85dps"]
+            sub_defect_diff = abs(defect_Pmu_xi_WR - arb(sub_p3["defect_1_minus_Pmu_xi_custodial"]))
+            sub_va_exact_ok = (
+                sub_p3["rho_VA"] == "0.75"
+                and sub_p3["eta_VA"] == "0"
+                and sub_p3["xi_VA"] == "1"
+                and sub_p3["delta_VA"] == "0.75"
+            )
+            wb.add_assertion(
+                "f29_wave9_substrate_michel_va_and_custodial_wr_match_below_1e_80",
+                "0" if (sub_va_exact_ok and sub_defect_diff < arb("1e-80")) else "1",
+                "0",
+                "0",
+                "flag",
+                f"F29 Wave-9 QOU substrate Michel V-A fixed point & custodial W_R defect match (<1e-80, diff {sub_defect_diff.str(4)})",
+            )
 
             # Data payload
             wb.add_data(
@@ -768,7 +785,22 @@ def main() -> None:
                         "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
                         "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
                         "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+                        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
                     ],
+                },
+            )
+            wb.add_data(
+                "f29_wave9_discrete_substrate_provenance",
+                {
+                    "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+                    "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+                    "theorems": [
+                        "michel_va_fixed_point_from_chiral_vertex",
+                        "michel_va_identities_and_endpoint",
+                        "michel_endpoint_spectrum_polarization",
+                    ],
+                    "va_fixed_point_exact_match": sub_va_exact_ok,
+                    "custodial_wr_defect_abs_diff": str(sub_defect_diff),
                 },
             )
             wb.add_data("comparison_boundary", EXP_BENCHMARKS)
@@ -795,7 +827,7 @@ def main() -> None:
                     "pull_delta_vs_TWIST_sigma": arb_short(pull_delta, 6),
                     "pull_Pmu_xi_vs_TWIST_sigma": arb_short(pull_Pmu_xi, 6),
                     "pull_eta_vs_PDG_sigma": arb_short(pull_eta, 6),
-                    "M_W_2L_qou_GeV": arb_short(M_W_GeV, 10),
+                    "M_W_plancherel_qou_GeV": arb_short(M_W_GeV, 10),
                     "M_R_custodial_1110_GeV": arb_short(M_R_GeV, 12),
                     "delta_LR_MW_over_MR_sq": arb_short(delta_LR, 10),
                     "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_85dps": arb_fmt(defect_Pmu_xi_WR, OUT_DPS),
