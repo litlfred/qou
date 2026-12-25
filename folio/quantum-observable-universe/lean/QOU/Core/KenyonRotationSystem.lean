@@ -76,7 +76,9 @@ theorem RotationSystem.cornerBalanced [Fintype E] [DecidableEq V] [DecidableEq F
     intro e
     simp only [PlaneGraph.sgnV, PlaneGraph.sgnF, RotationSystem.toPlaneGraph, hg, flip,
       Bool.not_true, Bool.not_false]
-    split_ifs <;> ring
+    by_cases h1 : M.vert (e, true) = v <;> by_cases h2 : M.vert (e, false) = v <;>
+      by_cases h3 : M.lf (e, true) = f <;> by_cases h4 : M.lf (e, false) = f <;>
+      simp [h1, h2, h3, h4]
   -- sum over edges = sum over darts
   have hdarts : ∑ e : E, M.toPlaneGraph.sgnV v e * M.toPlaneGraph.sgnF f e = ∑ x, g x := by
     rw [Fintype.sum_prod_type]

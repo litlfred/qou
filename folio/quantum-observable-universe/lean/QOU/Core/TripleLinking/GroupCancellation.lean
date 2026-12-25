@@ -3,6 +3,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # Cancellations in groups

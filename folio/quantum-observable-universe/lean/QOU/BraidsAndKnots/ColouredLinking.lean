@@ -93,7 +93,7 @@ def colAct (m : ℕ) : Braid m →* Equiv.Perm ((Fin (m + 1) → Γ) × A) :=
   lift (fun i => crossAt hw i.castSucc i.succ)
     (fun i j h => by
       have e : i.succ = j.castSucc := Fin.ext (by simpa using h)
-      dsimp only
+      try dsimp only
       rw [e]
       exact crossAt_braid hw (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff]; omega))
     (fun i j h => crossAt_comm hw (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega)

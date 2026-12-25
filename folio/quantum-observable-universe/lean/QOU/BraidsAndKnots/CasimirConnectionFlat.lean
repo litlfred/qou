@@ -5,6 +5,7 @@ import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.RingTheory.Localization.Away.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The type-A Casimir connection is flat, for every number of strands
@@ -42,6 +43,8 @@ Weyl group action, is `KZHolonomy.toledano_laredo_orbit`.
 namespace QOU.BraidsAndKnots.CasimirFlatness
 
 open Finset
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ### The commutator computation in a ring -/
 
@@ -184,7 +187,7 @@ theorem nabla_commute {σ : S →+* E} {d : ι → E} {D : ι → Derivation R S
     (fun i j k l => casimirK_commute_of_disjoint hx) (fun i j k => casimirK_commute_A2 hx)
     hdd (fun i => hcK (hdx i)) ?_ hhd (fun i j => hhσ _) (hcK hhx) i j
   · exact fun i j k l => (Commute.all (u i j) (u k l)).map σ
-  · intro i j hij; dsimp only; rw [hanti i j hij, map_neg]
+  · intro i j hij; (try dsimp only); rw [hanti i j hij, map_neg]
   · intro i j m hij him hjm
     simp only [← map_mul, ← map_add, ← map_sub]
     rw [← map_zero σ, hanti i j hij]
@@ -192,7 +195,7 @@ theorem nabla_commute {σ : S →+* E} {d : ι → E} {D : ι → Derivation R S
     linear_combination (-(u i j * u j m)) * hu i m him + u i m * u j m * hu i j hij +
       u i m * u i j * hu j m hjm
   · intro i j l hij hjl
-    dsimp only
+    try dsimp only
     rw [Ring.lie_def, hdσ, add_sub_cancel_left, hDu i j l hij hjl, apply_ite σ, map_mul, map_zero]
 
 end Connection

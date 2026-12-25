@@ -19,6 +19,8 @@ set_option autoImplicit false
 
 namespace QOU.TripleLinking
 
+open scoped commutatorElement
+
 /-- `d` is additive on `C`, `C` contains the commutators, and `d` is unchanged by conjugation. -/
 structure IsCommDeg {P A : Type*} [Group P] [AddCommGroup A] (C : Subgroup P) (d : P → A) : Prop where
   mul : ∀ {a b : P}, a ∈ C → b ∈ C → d (a * b) = d a + d b
