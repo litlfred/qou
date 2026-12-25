@@ -1,0 +1,194 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T05:18:19.920577+00:00",
+  "commitSha": "0d4654c57fd00f69d977679b66f61227bf9a6b85",
+  "assertions": [
+    {
+      "name": "all_4_upstream_witnesses_verified",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "4/4 merged QOU upstream witnesses (GR, metrology, BH thermo, blackbody/CMB) verified"
+    },
+    {
+      "name": "sympy_exact_6_holographic_and_qinfo_identities",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "6 exact SymPy algebraic identities matching BekensteinKSSLandauerAndMargolusLevitinBridge.lean"
+    },
+    {
+      "name": "all_6_quantum_info_holographic_checks_certified",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 6 Bekenstein, Hawking, Landauer, Margolus-Levitin/Lloyd, KSS, and cosmic entropy checks certified"
+    },
+    {
+      "name": "max_identity_residual_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Maximum relative residual across Bekenstein saturation, 2 T_H S_BH = M c^2, pi^2 ML ratio, Lloyd 640 S_BH^2, and Landauer-Hawking locks"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "2.3868944e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous relative arb ball radius across all holographic and quantum-info bounds"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 54,
+  "computation": "bekenstein-kss-landauer-and-margolus-levitin-bridge",
+  "scriptFile": "bekenstein_kss_landauer_and_margolus_levitin_probe.py",
+  "scriptHash": "f7619f92613c",
+  "scriptCommitSha": "0d4654c57fd00f69d977679b66f61227bf9a6b85",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py"
+  },
+  "description": "115/85-dps certified python-flint (arb) + SymPy witness for Quantum-Information & Holographic Bounds: exact Bekenstein-Hawking saturation, 2 T_H S_BH = M c^2, Landauer 300 K erasure, Margolus-Levitin & Lloyd 640 S_BH^2 lock, KSS viscosity bound, and S_CMB << S_SMBH << S_dS ladder.",
+  "auditOnly": "docs/audits/2026-12-25-master-bekenstein-kss-landauer-and-margolus-levitin-bounds.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "upstream_witnesses_verified": 4,
+    "upstream_certified_assertions_total": 65,
+    "sympy_exact_checks": {
+      "bekenstein_exact_schwarzschild_saturation": true,
+      "bekenstein_mass_squared_formula": true,
+      "hawking_bekenstein_2TH_SBH_eq_Mc2": true,
+      "bremermann_margolus_levitin_pi2_ratio": true,
+      "lloyd_bh_operations_640_SBH_squared": true,
+      "landauer_hawking_energy_bit_budget": true
+    },
+    "holographic_bounds_certification_85dps": {
+      "black_hole_saturation_and_lloyd_85dps": {
+        "solar_mass_1Msun": {
+          "R_s_m": "2953.25007610024986",
+          "S_BH_over_kB": "1.04889144784655759e+77",
+          "T_H_K": "6.17026041096497593e-8",
+          "t_evap_s": "6.61287082422599959e+74",
+          "N_ops_Lloyd_total": "7.13413490328242842e+155",
+          "saturation_rel_res": "0e-114",
+          "first_law_rel_res": "0e-114",
+          "lloyd_640_rel_res": "0e-114"
+        },
+        "M87_star_6p5e9Msun": {
+          "R_s_m": "19196125494651.6241",
+          "S_BH_over_kB": "4.43156636715170580e+96",
+          "T_H_K": "9.49270832456150144e-18",
+          "t_evap_s": "1.81605965010306514e+104",
+          "N_ops_Lloyd_total": "1.27348766857905899e+195",
+          "saturation_rel_res": "0e-114",
+          "first_law_rel_res": "0e-114",
+          "lloyd_640_rel_res": "0e-114"
+        }
+      },
+      "landauer_and_ultimate_laptop_85dps": {
+        "E_Landauer_300K_zJ": "2.8709788850787237945",
+        "E_Landauer_300K_meV": "17.919240763804097486",
+        "nu_ML_1kg_ops_per_s": "5.4255699586085284050e+50",
+        "nu_BB_1kg_ops_per_s": "5.3548229141900941220e+51"
+      },
+      "kss_viscosity_bound_85dps": {
+        "eta_over_s_KSS_K_s": "6.0783123597594553683e-13",
+        "QGP_over_KSS_approx": "1.5",
+        "liquid_4He_over_KSS_approx": "8.8",
+        "water_300K_over_KSS_approx": "380"
+      },
+      "cosmic_holographic_entropy_ladder_85dps": {
+        "S_CMB_Hubble_over_kB": "3.1311503095126213938e+88",
+        "S_SMBH_EganLineweaver_over_kB": "3.100000000e+104",
+        "S_dS_H0_over_kB": "2.2654412287829455741e+122",
+        "S_dS_Lambda_asymp_over_kB": "3.3072134726758329549e+122",
+        "S_SMBH_over_S_CMB": "9.90051480627e+15",
+        "S_dS_over_S_SMBH": "7.30787493156e+17",
+        "S_dS_over_S_CMB": "7.23517239623e+33"
+      },
+      "checks": {
+        "01_bekenstein_schwarzschild_exact_saturation": true,
+        "02_hawking_bekenstein_2TH_SBH_eq_Mc2": true,
+        "03_lloyd_640_SBH_sq_and_1kg_rate_5p426e50": true,
+        "04_landauer_300K_2p871zJ_17p92meV": true,
+        "05_kss_viscosity_bound_6p079e_13_and_fluid_order": true,
+        "06_cosmic_entropy_ladder_CMB_SMBH_dS": true
+      },
+      "all_6_checks_ok": true
+    },
+    "upstream_witness_audit": [
+      {
+        "path": "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 19,
+        "assertions_total": 19,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 6,
+        "assertions_total": 6,
+        "sha_present": true,
+        "ok": true
+      }
+    ],
+    "max_identity_residual": "0",
+    "max_flint_arb_rel_radius": "2.3868944e-115"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
