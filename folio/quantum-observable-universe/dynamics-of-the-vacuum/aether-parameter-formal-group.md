@@ -4,7 +4,7 @@ $$
   \hbar_{q q'} = \hbar_q + \hbar_{q'} - \hbar_q\,\hbar_{q'} .
 $$
 
-*So multiplying [aether parameters](#def:aether-parameter) composes their deviations by the formal group law $F(s, t) = s + t - st$ of the multiplicative formal group $\widehat{\mathbb{G}}_m$. The classical point $q = 1$ is its identity $\hbar = 0$, and its logarithm is $-\log(1 - \hbar_q) = \log q$.*
+*So multiplying [aether deformation parameters](#def:aether-parameter) composes their deviations by the formal group law $F(s, t) = s + t - st$ of the multiplicative formal group $\widehat{\mathbb{G}}_m$. The classical point $q = 1$ is its identity $\hbar = 0$, and its logarithm is $-\log(1 - \hbar_q) = \log q$.*
 
 **Proof.** $1 - (qq')^{-1} = 1 - (1 - \hbar_q)(1 - \hbar_{q'})$; expand. The logarithm statement follows from $1 - \hbar_q = q^{-1}$. $\square$
 

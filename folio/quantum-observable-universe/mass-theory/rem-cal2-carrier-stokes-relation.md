@@ -7,7 +7,7 @@ either one.
 
 **Two variables for one step.** Write $t = \ln q$, so $q = e^{t}$. The
 step of the $q$-difference operator $d_q$ is
-$\hbar_q = 1 - e^{-t}$ ([aether parameter](#def:aether-parameter)). It is
+$\hbar_q = 1 - e^{-t}$ ([aether deformation parameter](#def:aether-parameter)). It is
 the discrete step, and $t$ is its continuum generator. The two are related
 by the Todd series
 

@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# Existence of the aether parameter
+# Existence of the aether deformation parameter
 
 Content block `thm:aether-parameter-exists`. The algebra is in
 `QOU.Core.AetherParameterAlgebra`; this file states the theorem. The braiding
@@ -15,7 +15,7 @@ namespace QOU.AetherParameterAlgebra
 
 variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
 
-/-- **Aether parameter exists.** With Hecke normalisation `λ₊λ₋ = −1` and
+/-- **Aether deformation parameter exists.** With Hecke normalisation `λ₊λ₋ = −1` and
 `q := λ₊` a unit, the braiding satisfies `(T − q)(T + q⁻¹) = 0`; if `T² ≠ 1`
 then `q² ≠ 1`, so `q ≠ ±1`; and the inverse braiding has parameter `q⁻¹`. -/
 theorem aether_parameter_exists (T : Eˣ) (lp lm : R) (q : Rˣ) (hq : lp = q)

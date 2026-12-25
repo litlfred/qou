@@ -268,6 +268,21 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change is inside the principal-parts reading marked 'not part of the proposition or of its proof': the trailing forward pointer to the Habiro/residue-sum equivalence is removed. Statement unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rg-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-25T14:45:49.995815Z",
+        "reviewed_sha": "0efa0ec19c25bd6972afb51b0bee41b2a77be096",
+        "evidence": "Re-review at 0efa0ec19c2; only .md change since the 2026-12-14 pass is the link in the confinement-filtration paragraph (5f6f032f9cf, conj:gs-spectral-sum-finite -> prop:graded-trace-residue-vanishing, which exists), outside the proposition. Lean folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832 gb_residue_spectral_sum_decomposition: any MarkovTraceFamily over CommRing K with q=u^2, u*ui=1, (u^4+1)*w=1, (u^4+1)z=u^6, m=n-1 (Hecke K q qi m = H_{m+1}). Conjunct 1 (markovTrace_cleared :388) = item 1 cleared form / prf Step 2; conjunct 2 (markovTrace_partialFraction :469 via partialFraction_int :446, Bezout + monic division over Z) = item 1 split / prf Step 3; conjunct 3 (markovTrace_sigma_two :493) = item 3 example / Step 5. Item 2 is the K=R instance of these ring identities combined with prop:categorical-mass-markov (prf Step 1/4), as the narrative says. Minor, not a disagreement: the two existentials in the Lean carry separate e, but the decomposition implies the cleared form with its own e, so the statement's shared e follows. File compiles with lean -DautoImplicit=false (v4.24.0, exit 0); #print axioms = [propext, Classical.choice, Quot.sound]; no sorry; hypotheses satisfiable (not vacuous); no measured values in the proof; narrative opens with the mechanism and explains each step."
       }
     ],
     "proof-rater-strategy-clarity": [
