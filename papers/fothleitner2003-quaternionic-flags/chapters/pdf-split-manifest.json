@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 30,
+  "total_pages": 31,
   "outputs": [
     {
       "slug": "introduction",
@@ -43,7 +43,7 @@
       "title": "Quatrisson structures on flag manifolds",
       "pages": [
         15,
-        21
+        22
       ],
       "path": "flag-manifolds.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "quatrisson-action",
       "title": "Quatrisson action and intrinsic derivative",
       "pages": [
-        22,
-        23
+        23,
+        24
       ],
       "path": "quatrisson-action.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "dressing-action",
       "title": "Dressing action",
       "pages": [
-        24,
-        25
+        25,
+        26
       ],
       "path": "dressing-action.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "further-remarks",
       "title": "Further remarks",
       "pages": [
-        26,
-        26
+        27,
+        27
       ],
       "path": "further-remarks.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "errata",
       "title": "Errata",
       "pages": [
-        27,
-        27
+        28,
+        28
       ],
       "path": "errata.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        28,
-        30
+        29,
+        31
       ],
       "path": "glossary.pdf"
     },
