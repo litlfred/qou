@@ -42,6 +42,12 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
   is a polynomial in `ζ = βγ`, for every `l`.
 * `W_le`, `mc_entry`: every weight piece is one PBW monomial times a polynomial in `ζ`. So the
   `j`-th coefficient of `x^a y^b` is `pbwMono (a − j, (j − b)⁺, (b − j)⁺) · P(ζ)`, every entry.
+* `mcX_eq`, `mc_eq`, `mc_eq_pbw`: **every entry in closed form.** The first row is
+  `t_{a0,j} = [a, j]_{q⁻²} α^{a−j} β^j`; every row is the double q-binomial sum
+  `t_{ab,j} = Σ_{i+l=j} q^{−i(b−l)} [a, i]_{q⁻²} [b, l]_{q⁻²} α^{a−i} β^i γ^{b−l} δ^l`; and normal
+  ordering (`alpha_delta_pow`: `α^n δ^{s+n} = δ^s ∏_{r<n} (1 + q^{2(s+r)+1} ζ)`) gives
+  `t_{ab,j} = pbwMono (a − j, (j − b)⁺, (b − j)⁺) · Pq(ζ)` with `Pq a b j` an explicit
+  q-hypergeometric sum in Pochhammer form.
 * `counit_mc`, `mc_middle_normalised`: `ε(t_{ab,j}) = [j = b]`, and over such a domain
   `p_l(0) ≠ 0` and `p_l(0) · mc l l l = p_l(ζ)`: the scalar is `1 / p_l(0)`.
 * `ev_injective`, `mc_middle_eq_smul_jacobiPoly`: over a domain with `q²` not a root of unity,
@@ -52,8 +58,10 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
 
 ## Not established here
 
-* The identification of the polynomial `P` in `mc_entry` off the middle weight with the
-  little q-Jacobi polynomial of shifted parameters (Koornwinder 1989; Masuda et al. 1991).
+* The identification of `Pq` off the middle weight with the little q-Jacobi polynomial of
+  shifted parameters (Koornwinder 1989; Masuda et al. 1991), i.e. the passage from the
+  Pochhammer form to the power form. A symbolic check for `a + b ≤ 4` gives the parameters
+  `(q^{2|e₂|}, q^{2|e₁|})`, argument `−q^{−(2e₁⁺+1)} ζ` and degree `min(j, a, b, a + b − j)`.
 * The `q`-Krawtchouk side (a twisted primitive on the degree-`N` plane) is treated separately.
 
 Everything is algebraic. No empirical value enters any proof.
@@ -848,6 +856,235 @@ theorem counit_aeval_zetaB (P : R[X]) : counit q (aeval (zetaB q) P) = P.coeff 0
   simp [zetaB, cβ]
 
 end Counit
+
+/-! ## Every matrix coefficient in closed form
+
+Expanding `(αx + βy)^a (γx + δy)^b` row by row gives a double q-binomial sum of ordered
+monomials `α^{a−i} β^i γ^{b−l} δ^l` (`mc_eq`). Normal ordering with
+`α^n δ^{s+n} = δ^s ∏_{r<n} (1 + q^{2(s+r)+1} ζ)` (`alpha_delta_pow`) turns every term into the PBW
+monomial of weight `(a − j, j − b)` times a polynomial in `ζ` (`om_term`), so
+`t_{ab,j} = pbwMono · Pq(ζ)` with an explicit q-hypergeometric sum `Pq` in Pochhammer form
+(`mc_eq_pbw`). -/
+
+section Gauss
+variable {S : Type*} [CommRing S]
+
+/-- Gaussian binomial in base `Q`, by the Pascal rule
+`[a+1, j+1] = Q^{j+1} [a, j+1] + [a, j]`. -/
+def gs (Q : S) : ℕ → ℕ → S
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | a + 1, j + 1 => Q ^ (j + 1) * gs Q a (j + 1) + gs Q a j
+
+theorem gs_zero_right (Q : S) (a : ℕ) : gs Q a 0 = 1 := by cases a <;> simp [gs]
+theorem gs_zero_succ (Q : S) (j : ℕ) : gs Q 0 (j + 1) = 0 := by simp [gs]
+theorem gs_succ (Q : S) (a j : ℕ) :
+    gs Q (a + 1) (j + 1) = Q ^ (j + 1) * gs Q a (j + 1) + gs Q a j := by simp [gs]
+
+theorem gs_gt (Q : S) : ∀ a j, a < j → gs Q a j = 0
+  | 0, j + 1, _ => gs_zero_succ Q j
+  | a + 1, j + 1, h => by
+    rw [gs_succ, gs_gt Q a (j + 1) (by omega), gs_gt Q a j (by omega)]; ring
+end Gauss
+
+
+/-- **The first row in closed form**: `t_{a0, j} = [a choose j]_{q⁻²} α^{a−j} β^j`. -/
+theorem mcX_eq (a j : ℕ) :
+    mcX (q := q) a j = gs (qi * qi) a j • (α q ^ (a - j) * β q ^ j) := by
+  induction a generalizing j with
+  | zero =>
+    rcases j with _ | j
+    · simp [mcX, baseRow, gs_zero_right]
+    · simp [mcX, baseRow, gs_zero_succ]
+  | succ a ih =>
+    rcases j with _ | j
+    · simp only [mcX, newRow_zero, ih, gs_zero_right, one_smul, Nat.sub_zero, pow_zero,
+        mul_one, pow_succ]
+    · simp only [mcX, newRow_succ] at *
+      rw [ih, ih, gs_succ]
+      rcases Nat.lt_or_ge a (j + 1) with h | h
+      · rw [gs_gt _ a (j + 1) h]
+        rcases Nat.lt_or_ge a j with h' | h'
+        · rw [gs_gt _ a j h']; simp
+        · obtain rfl : j = a := by omega
+          simp [pow_succ]
+      · obtain ⟨m, rfl⟩ : ∃ m, a = j + 1 + m := ⟨a - (j + 1), by omega⟩
+        rw [show j + 1 + m - (j + 1) = m by omega, show j + 1 + m + 1 - (j + 1) = m + 1 by omega,
+          show j + 1 + m - j = m + 1 by omega]
+        rw [smul_mul_assoc, mul_assoc, skew_pow_left (beta_alpha_skew (R := R) q),
+          mul_smul_comm, ← mul_assoc, ← pow_succ, smul_mul_assoc, mul_assoc, ← pow_succ]
+        simp only [smul_smul, ← add_smul]
+        congr 1
+        rw [mul_pow]; ring
+
+
+/-- The ordered monomial `α^{a−i} β^i γ^c δ^l`. -/
+noncomputable def om (a i c l : ℕ) : O := α q ^ (a - i) * β q ^ i * γ q ^ c * δ q ^ l
+
+theorem om_mul_gamma (a i c l : ℕ) : om q a i c l * γ q = qi ^ l • om q a i (c + 1) l := by
+  have h : δ q * γ (R := R) q = qi • (γ q * δ q) := by
+    rw [rel_gd, smul_smul]; simp
+  simp only [om]
+  rw [mul_assoc, skew_pow_left h, mul_smul_comm, ← mul_assoc, pow_succ (γ q) c]
+  simp only [mul_assoc]
+
+theorem om_mul_delta (a i c l : ℕ) : om q a i c l * δ q = om q a i c (l + 1) := by
+  simp only [om, mul_assoc, ← pow_succ]
+
+/-- The coefficient of `om a i (b−l) l` in `t_{ab, i+l}`. -/
+def cf (a b i l : ℕ) : R := qi ^ (i * (b - l)) * gs (qi * qi) a i * gs (qi * qi) b l
+
+/-- **Every row in closed form** (double q-binomial sum). -/
+theorem mc_eq (a b j : ℕ) :
+    mc (q := q) a b j = ∑ i ∈ range (j + 1), cf q a b i (j - i) • om q a i (b - (j - i)) (j - i) := by
+  induction b generalizing j with
+  | zero =>
+    rw [sum_range_succ, sum_eq_zero]
+    · simp [mc, mcX_eq, cf, om, gs_zero_right]
+    · intro i hi
+      rw [mem_range] at hi
+      simp [cf, gs_gt _ 0 (j - i) (by omega)]
+  | succ b ih =>
+    rcases j with _ | j
+    · simp only [mc, newRow_zero, ih, zero_add, range_one, sum_singleton, Nat.sub_self,
+        smul_mul_assoc, om_mul_gamma, smul_smul, cf, gs_zero_right]
+      congr 1
+      · ring
+    · simp only [mc, newRow_succ, ih, sum_mul, smul_sum, smul_mul_assoc, om_mul_gamma,
+        om_mul_delta, smul_smul]
+      rw [sum_range_succ _ (j + 1), sum_range_succ _ (j + 1), add_right_comm,
+        ← sum_add_distrib]
+      congr 1
+      · refine sum_congr rfl fun i hi => ?_
+        rw [mem_range] at hi
+        obtain ⟨l, hl⟩ : ∃ l, j - i = l := ⟨_, rfl⟩
+        rw [show j + 1 - i = l + 1 by omega, hl]
+        rcases Nat.lt_or_ge b (l + 1) with hb | hb
+        · rw [show b - (l + 1) = 0 by omega, show b + 1 - (l + 1) = b - l by omega]
+          simp only [cf, gs_gt _ b (l + 1) hb, mul_zero, zero_mul, zero_smul, zero_add, gs_succ]
+          rw [show b + 1 - (l + 1) = b - l by omega]
+        · rw [show b - (l + 1) + 1 = b - l by omega, show b + 1 - (l + 1) = b - l by omega,
+            ← add_smul]
+          congr 1
+          simp only [cf, gs_succ, show b + 1 - (l + 1) = b - l by omega]
+          obtain ⟨n, rfl⟩ : ∃ n, b = l + 1 + n := ⟨b - (l + 1), by omega⟩
+          obtain rfl : j = i + l := by omega
+          rw [show l + 1 + n - (l + 1) = n by omega, show l + 1 + n - l = n + 1 by omega]
+          ring
+      · simp [cf, gs_zero_right]
+        congr 1; ring
+
+
+open Polynomial in
+theorem aeval_zeta_commute {y : O} (h : Commute (zetaB q) y) (P : R[X]) :
+    Commute (aeval (zetaB q) P) y := by
+  induction P using Polynomial.induction_on' with
+  | add p r hp hr => rw [map_add]; exact hp.add_left hr
+  | monomial n a =>
+    rw [aeval_monomial]
+    exact (Algebra.commute_algebraMap_left a y).mul_left (h.pow_left n)
+
+theorem zeta_commute_monoY (i c : ℕ) : Commute (zetaB q) (monoY (R := R) q i c) := by
+  have hbg : Commute (β (R := R) q) (γ q) := rel_bg q
+  unfold zetaB monoY
+  exact (((Commute.refl _).pow_right i).mul_right (hbg.pow_right c)).mul_left
+    ((hbg.symm.pow_right i).mul_right ((Commute.refl _).pow_right c))
+
+theorem zeta_delta_pow' (n : ℕ) : zetaB q * δ q ^ n = ((q : R) * q) ^ n • (δ q ^ n * zetaB (R := R) q) := by
+  apply skew_pow_right
+  have := monoY_mul_delta (R := R) q 1 1
+  rw [monoY_diag (R := R) q 1, pow_one] at this
+  rw [this, pow_one]
+
+theorem alpha_delta_succ (n : ℕ) :
+    α q * δ q ^ (n + 1) = δ q ^ n * (1 + (q : R) ^ (2 * n + 1) • zetaB (R := R) q) := by
+  rw [pow_succ', ← mul_assoc, alpha_delta, add_mul, one_mul, smul_mul_assoc, zeta_delta_pow',
+    smul_smul, mul_add, mul_one, mul_smul_comm]
+  congr 2; ring
+
+open Polynomial in
+/-- `∏_{r<n} (1 + q^{2(s+r)+1} X)`. -/
+noncomputable def poch (s n : ℕ) : R[X] := ∏ r ∈ range n, (1 + C ((q : R) ^ (2 * (s + r) + 1)) * X)
+
+open Polynomial in
+theorem alpha_delta_pow (s n : ℕ) :
+    α q ^ n * δ q ^ (s + n) = δ q ^ s * aeval (zetaB q) (poch q s n) := by
+  induction n with
+  | zero => simp [poch]
+  | succ n ih =>
+    rw [pow_succ, mul_assoc, show s + (n + 1) = (s + n) + 1 by omega, alpha_delta_succ,
+      ← mul_assoc, ih]
+    simp only [poch, prod_range_succ, map_mul, mul_assoc]
+    congr 2
+    simp [Algebra.smul_def]
+
+open Polynomial in
+/-- **Normal ordering** of `α^m β^i γ^c δ^l`. -/
+theorem om_normal (m i c l : ℕ) :
+    α q ^ m * β q ^ i * γ q ^ c * δ q ^ l =
+      ((q : R) ^ ((c + i) * l)) • (α q ^ (m - min m l) * δ q ^ (l - min m l) * monoY q i c *
+        aeval (zetaB q) (poch q (l - min m l) (min m l))) := by
+  have hY : monoY q i c * δ q ^ l = ((q : R) ^ ((c + i) * l)) • (δ q ^ l * monoY (R := R) q i c) := by
+    rw [skew_pow_right (monoY_mul_delta (R := R) q i c), ← pow_add, ← pow_mul]
+  have hA : α q ^ m * δ q ^ l = α q ^ (m - min m l) * (δ q ^ (l - min m l) *
+      aeval (zetaB q) (poch q (l - min m l) (min m l))) := by
+    rw [← alpha_delta_pow, ← mul_assoc, ← pow_add, Nat.sub_add_cancel (min_le_left _ _),
+      Nat.sub_add_cancel (min_le_right _ _)]
+  rw [mul_assoc (α q ^ m), show β q ^ i * γ q ^ c = monoY (R := R) q i c from rfl, mul_assoc, hY, mul_smul_comm, ← mul_assoc, hA]
+  congr 1
+  simp only [mul_assoc]
+  rw [(aeval_zeta_commute q (zeta_commute_monoY q i c) _).eq]
+
+
+theorem pbwMono_split (m l i c : ℕ) :
+    pbwMono q ((m : ℤ) - l, i, c) = α q ^ (m - min m l) * δ q ^ (l - min m l) * monoY (R := R) q i c := by
+  rcases le_total l m with h | h
+  · rw [min_eq_right h, Nat.sub_self, pow_zero, mul_one,
+      show (m : ℤ) - l = ((m - l : ℕ) : ℤ) by omega, pbwMono_nat, monoA]
+  · rw [min_eq_left h, Nat.sub_self, pow_zero, one_mul,
+      show (m : ℤ) - l = -((l - m : ℕ) : ℤ) by omega, pbwMono_neg_nat, monoD]
+
+open Polynomial in
+/-- One term of the double sum as a PBW monomial times a polynomial in `ζ`. -/
+theorem om_term (i m c l : ℕ) :
+    om q (i + m) i c l = ((q : R) ^ ((c + i) * l)) •
+      (pbwMono q ((m : ℤ) - l, i - min i c, c - min i c) *
+        aeval (zetaB q) (X ^ min i c * poch q (l - min m l) (min m l))) := by
+  rw [om, show i + m - i = m by omega, om_normal]
+  congr 1
+  have h := pbwMono_add_diag (R := R) q ((m : ℤ) - l) (i - min i c) (c - min i c) (min i c)
+  rw [Nat.sub_add_cancel (min_le_left _ _), Nat.sub_add_cancel (min_le_right _ _)] at h
+  rw [map_mul, map_pow, aeval_X, ← mul_assoc, ← h, pbwMono_split]
+
+open Polynomial in
+/-- The polynomial of `t_{ab,j}` in closed form (a q-hypergeometric sum in Pochhammer form). -/
+noncomputable def Pq (a b j : ℕ) : R[X] :=
+  ∑ i ∈ range (j + 1), C (cf q a b i (j - i) * (q : R) ^ ((b - (j - i) + i) * (j - i))) *
+    (X ^ min i (b - (j - i)) * poch q ((j - i) - min (a - i) (j - i)) (min (a - i) (j - i)))
+
+open Polynomial in
+/-- **Every matrix coefficient in closed form**: `t_{ab,j} = (PBW monomial of weight
+`(a − j, j − b)`) · P_{abj}(ζ)` with the explicit `P_{abj} = Pq a b j`. -/
+theorem mc_eq_pbw (a b j : ℕ) :
+    mc (q := q) a b j = pbwMono q ((a : ℤ) - j, ((j : ℤ) - b).toNat, ((b : ℤ) - j).toNat) *
+      aeval (zetaB q) (Pq q a b j) := by
+  rw [mc_eq, Pq, map_sum, mul_sum]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  rw [map_mul, aeval_C, ← Algebra.smul_def, mul_smul_comm, ← smul_smul]
+  rcases Nat.lt_or_ge a i with ha | ha
+  · simp [cf, gs_gt _ a i ha]
+  rcases Nat.lt_or_ge b (j - i) with hb | hb
+  · simp [cf, gs_gt _ b (j - i) hb]
+  congr 1
+  obtain ⟨m, rfl⟩ : ∃ m, a = i + m := ⟨a - i, by omega⟩
+  obtain ⟨l, hl⟩ : ∃ l, j - i = l := ⟨_, rfl⟩
+  obtain ⟨c, rfl⟩ : ∃ c, b = l + c := ⟨b - l, by omega⟩
+  obtain rfl : j = i + l := by omega
+  rw [hl, show l + c - l = c by omega, show i + m - i = m by omega, om_term]
+  rw [show ((i + m : ℕ) : ℤ) - ((i + l : ℕ) : ℤ) = (m : ℤ) - l by push_cast; ring]
+  rw [show (((i + l : ℕ) : ℤ) - ((l + c : ℕ) : ℤ)).toNat = i - min i c by omega,
+    show (((l + c : ℕ) : ℤ) - ((i + l : ℕ) : ℤ)).toNat = c - min i c by omega]
 
 section Field
 
