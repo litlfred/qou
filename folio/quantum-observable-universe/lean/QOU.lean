@@ -9088,6 +9088,11 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLeHalfDecay
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyOneD4XPowLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussWindowSubSqrtLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsExpNegSubLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.CubicMomentLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsLaplaceCubicLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsRiemannSumSubIntegralLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsLatticeLaplaceCubicLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsHalfGaussWindowSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsPowMulExpLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe
