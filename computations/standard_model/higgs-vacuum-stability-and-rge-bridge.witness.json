@@ -1,0 +1,280 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T00:58:56.546243+00:00",
+  "commitSha": "e88b91f5af3ce7911359c882e585dc24f94e4f58",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "rk4_step_doubling_convergence_400_vs_800_below_1e_minus_9",
+      "computed": "8.122838933787646528416645190467862327256140089447931967383620068659125231841732886888e-10",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-9",
+      "source": "Pure 105-dps flint.arb RK4 convergence check (400 vs 800 steps)"
+    },
+    {
+      "name": "sm_1L_gauge_beta_signs_three_generations",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.sm_gauge_beta_signs_three_generations"
+    },
+    {
+      "name": "higgs_yukawa_core_golden_square_identity_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_yukawa_core_golden_square_identity"
+    },
+    {
+      "name": "higgs_below_golden_threshold_and_negative_core",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_below_top_mass_forces_negative_core"
+    },
+    {
+      "name": "higgs_full_1L_beta_negative_at_mt",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_beta1_full_negative_criterion"
+    },
+    {
+      "name": "top_yukawa_qcd_suppression_negative_at_mt",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.top_yukawa_qcd_suppression_negative"
+    },
+    {
+      "name": "qcd_and_su2_decrease_u1_increases_to_planck",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2-loop SM RG monotonicity from m_t to M_Pl"
+    },
+    {
+      "name": "two_loop_raises_instability_scale_above_one_loop",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1-loop vs 2-loop SM Higgs instability scale hierarchy"
+    },
+    {
+      "name": "msbar_threshold_raises_instability_scale_above_tree",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Tree vs Buttazzo 2-loop MSbar threshold matching (large negative QCD top-mass shift)"
+    },
+    {
+      "name": "higher_alpha_s_raises_instability_scale",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.top_yukawa_beta_decreases_with_g3"
+    },
+    {
+      "name": "sensitivity_dlogL_dmt_strictly_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.top_tree_yukawa_increases_with_mt"
+    },
+    {
+      "name": "sensitivity_dlogL_dmH_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_tree_quartic_increases_with_mH"
+    },
+    {
+      "name": "sensitivity_dlogL_das_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.top_yukawa_beta_decreases_with_g3"
+    },
+    {
+      "name": "higgs_quartic_crosses_zero_before_planck",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_instability_crossing_drop"
+    },
+    {
+      "name": "qou_sm_vacuum_inside_buttazzo_metastability_corridor",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_metastability_corridor_margin"
+    },
+    {
+      "name": "custodial_lr_MR_within_0_25_dex_of_2L_instability",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.scale_coincidence_dex_window"
+    },
+    {
+      "name": "custodial_lr_MR_below_3L_nnlo_instability_estimate",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Custodial LR bidoublet turns on right at/below 3-loop NNLO instability frontier"
+    },
+    {
+      "name": "sm_quartic_tiny_at_MR_requiring_tiny_portal_stabilization",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsVacuumStabilityAndRGEBridge.custodial_lr_portal_restores_stability"
+    },
+    {
+      "name": "critical_mass_ratio_threshold_identity_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "HiggsVacuumStabilityAndRGEBridge.higgs_critical_mass_ratio_threshold"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 62,
+  "computation": "higgs-vacuum-stability-and-rge-bridge",
+  "scriptFile": "higgs_vacuum_stability_and_rge_bridge_probe.py",
+  "scriptHash": "8102f1060180",
+  "scriptCommitSha": "e88b91f5af3ce7911359c882e585dc24f94e4f58",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/higgs_vacuum_stability_and_rge_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/higgs_vacuum_stability_and_rge_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of HiggsVacuumStabilityAndRGEBridge.lean: 1L/2L SM RGEs at QOU's zero-fit EW stack (m_H, m_t, v_weak, M_W, alpha_s), exact sensitivities, and cross-sector scale coincidence between Lambda_inst and #18950's custodial LR scale log10(M_R/GeV) = 10.6655.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge",
+    "sympy_stage_t2_defects": {
+      "golden_square_core_defect": 0,
+      "critical_mass_ratio_defect": 0,
+      "higgs_beta1_expansion_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_W_2L_acfw_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+      "alpha_s_MZ_upward": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_MZ_cks_ref": "0.1177020000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "log10_MR_1110_GeV_from_18950": "10.66545312863095939900000000000000000000000000000000000000000000000000000000000000000",
+      "log10_MR_1100_GeV_from_18950": "10.68660237617195422500000000000000000000000000000000000000000000000000000000000000000",
+      "m_H_golden_critical_tree_GeV": "191.7981271163339896697310357170734408119358150952921291709239645166880049163867840199"
+    },
+    "rge_integration_results_85dps": {
+      "rk4_step_doubling_err_dex": "8.122838933787646528416645190467862327256140089447931967383620068659125231841732886888e-10",
+      "arm_upward_as_0_11795": {
+        "y0_mt": [
+          "0.3586196541816107946597374738054178988172186234172786317676098502098409653148037775586",
+          "0.6475311308614554729371443894070201556505297571204967525278145823845874690768579223428",
+          "1.164961600668771371428571428571428571428571428571428571428571428571428571428571428571",
+          "0.9325748763886392000000000000000000000000000000000000000000000000000000000000000000000",
+          "0.1261616138704791180671739909578540694313929683425583355190575261990762045419311520070"
+        ],
+        "log10_Lambda_inst_1L_GeV": "8.378304796702548037086862575480638291563093462363990911994493005674680577042044969558",
+        "log10_Lambda_inst_2L_GeV": "10.54966648566199960824047862965040297564982392255146583687530514035981080873054558286",
+        "log10_Lambda_inst_2L_tree_matched_GeV": "5.755995743935819124263662748688189733792724951972958869122197241927890052394178197586",
+        "log10_Lambda_inst_3L_NNLO_est_GeV": "10.79966648566199960824047862965040297564982392255146583687530514035981080873054558286",
+        "lambda_at_M_Pl_1L": "-0.02917097765543648405329737061975202692038606249172532525001408387584940852460074007571",
+        "lambda_at_M_Pl_2L": "-0.01076700728241873409002418948324553016705738902595883027391900350920835821141212071204",
+        "lambda_at_MR_1110_2L": "-0.0004599743678584385305645286687246204670533379074053443950441080101043395271075737001190",
+        "y_at_M_Pl_2L": [
+          "0.4774102055530208708616694739805585950228792118570783488099567512955589748774041573804",
+          "0.5052570400678306734252921634690203692697753434705144412683228686974294676964944719942",
+          "0.4871662668305861909992670848922854221520399245325129325166525031519766585409263949183",
+          "0.3802692265227787548941529393943223186531194036819858257026751798353014023039121250715",
+          "-0.01076700728241873409002418948324553016705738902595883027391900350920835821141212071204"
+        ]
+      },
+      "arm_cks_as_0_117702": {
+        "y0_mt": [
+          "0.3586196541816107946597374738054178988172186234172786317676098502098409653148037775586",
+          "0.6475311308614554729371443894070201556505297571204967525278145823845874690768579223428",
+          "1.163849143525914228571428571428571428571428571428571428571428571428571428571428571429",
+          "0.9327236763886392000000000000000000000000000000000000000000000000000000000000000000000",
+          "0.1261616138704791180671739909578540694313929683425583355190575261990762045419311520070"
+        ],
+        "log10_Lambda_inst_1L_GeV": "8.328558003086136008010108048334358404545499362701868151123211491219797859162978327476",
+        "log10_Lambda_inst_2L_GeV": "10.42202656168198457217699851037922619495105858295549213922059673934080571827553486016",
+        "log10_Lambda_inst_3L_NNLO_est_GeV": "10.67202656168198457217699851037922619495105858295549213922059673934080571827553486016",
+        "lambda_at_M_Pl_1L": "-0.02982459480237307178392570229350981082868545011755528197213533260264349701036415324136",
+        "lambda_at_M_Pl_2L": "-0.01141657346906317431914607610202061821138283569270779652149232971281828622645711919735"
+      },
+      "exact_2L_sensitivities_at_QOU": {
+        "d_log10_Lambda_d_mt_GeV_inv": "-1.468860447861339988481721577948607297111587427505072545568683527940722969742793428416",
+        "d_log10_Lambda_d_mH_GeV_inv": "0.8221719596949047784135695657653703937682107078761463734358099209669321669232591587256",
+        "d_log10_Lambda_d_alpha_s_MZ": "528.8753556586818135473097779526778188438709630626666530195252678280459851334492557120"
+      }
+    },
+    "custodial_lr_scale_coincidence_85dps": {
+      "log10_MR_1110_minus_log10_L_2L_up_dex": "0.1157866429689597907595213703495970243501760774485341631246948596401891912694544171351",
+      "log10_MR_1100_minus_log10_L_2L_up_dex": "0.1369358905099546167595213703495970243501760774485341631246948596401891912694544171351",
+      "log10_MR_1110_minus_log10_L_2L_cks_dex": "0.2434265669489748268230014896207738050489414170445078607794032606591942817244651398404",
+      "log10_MR_1110_minus_log10_L_3L_est_up_dex": "-0.1342133570310402092404786296504029756498239225514658368753051403598108087305455828649",
+      "log10_MR_1110_minus_log10_L_3L_est_cks_dex": "-0.006573433051025173176998510379226194951058582955492139220596739340805718275534860159576"
+    },
+    "comparison_boundary_literature": {
+      "note": "Literature SM stability benchmarks recorded for transparent comparison ONLY; never asserted.",
+      "Buttazzo_2013_JHEP12_089": {
+        "metastability_ceiling_abs_lambda_MPl": "0.065",
+        "NNLO_3L_shift_dex": "+0.25",
+        "PDG2024_mt_172_57_mH_125_20_log10_Lambda": "~10.7"
+      }
+    }
+  }
+}
