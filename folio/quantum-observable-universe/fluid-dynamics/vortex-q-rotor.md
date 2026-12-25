@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring in which the [aether parameter](#def:aether-parameter) $q$ is a unit, let $M$ be a module over $R$ on which $\mathcal{U}_q(\mathfrak{su}(2))$ acts, and let $\hbar_q/(2I_q)$ be an element of $R$. A **:defterm[$q$-rotor]{#q-rotor}** on $M$ is an $R$-linear operator $H_q$ with
+Let $R$ be a commutative ring in which the [aether deformation parameter](#def:aether-parameter) $q$ is a unit, let $M$ be a module over $R$ on which $\mathcal{U}_q(\mathfrak{su}(2))$ acts, and let $\hbar_q/(2I_q)$ be an element of $R$. A **:defterm[$q$-rotor]{#q-rotor}** on $M$ is an $R$-linear operator $H_q$ with
 
 $$
   (q - q^{-1})^2\, H_q = \frac{\hbar_q}{2I_q}\,\bigl((q - q^{-1})^2\, F E + q\,K + q^{-1} K^{-1} - (q + q^{-1})\bigr).

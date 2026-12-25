@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T13:03:01.870Z",
+  "generated": "2026-12-25T15:03:51.673Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -87,7 +87,7 @@
       "slug": "aether-line-bundle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:aether-line-bundle",
       "kind": "definition",
       "lean": "qou:SubstrateLineBundle"
@@ -253,6 +253,24 @@
       "block": "def:atomic-valence-open-sites",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.atomicValence"
+    },
+    {
+      "slug": "auslander-condition",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
+      "block": "def:graded-dualizing-complexes",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumObservableUniverses.BalancedDualizingComplex"
+    },
+    {
+      "slug": "balanced-dualizing-complex",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
+      "block": "def:graded-dualizing-complexes",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumObservableUniverses.BalancedDualizingComplex"
     },
     {
       "slug": "balanced-writhe-knot-energy",
@@ -468,7 +486,7 @@
       "section": "Notes et remarques: quarks, hadrons and binding knots",
       "block": "def:breit-wheeler-pair-production",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.BreitWheelerPairProduction"
+      "lean": "qou:QOU.Archimedean.breitWheeler_channels"
     },
     {
       "slug": "briggs-klein-chart",
@@ -487,6 +505,15 @@
       "block": "def:bring-cone-tetraplectic-structure",
       "kind": "definition",
       "lean": "qou:QOU.Tetraplectic.BringCone"
+    },
+    {
+      "slug": "bring-resolvent",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
+      "section": "Interface averaging and the Bring resolvent",
+      "block": "def:bring-resolvent",
+      "kind": "definition",
+      "lean": "qou:QOU.BraidKnot.bring_residue_equation"
     },
     {
       "slug": "brings-coordinate-ring",
@@ -526,8 +553,8 @@
     },
     {
       "slug": "canonical-braid-interface-composition",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
       "block": "def:canonical-braid-interface-composition",
       "kind": "definition",
@@ -649,6 +676,15 @@
       "block": "def:categorical-meson",
       "kind": "definition",
       "lean": "qou:QOU.Torsion.CategoricalMeson"
+    },
+    {
+      "slug": "categorical-module-connection",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Structures on a Quantum Universe",
+      "block": "def:categorical-module-connection",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.ModuleConnection.IsModuleConnection"
     },
     {
       "slug": "categorical-mordell-weil",
@@ -792,7 +828,16 @@
       "section": "Cosimplicial Crossed Groupoid Structure",
       "block": "def:ccg-cosimplicial-identities",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.ccg_cosimplicial_identities"
+      "lean": "qou:CosimplicialIdentities"
+    },
+    {
+      "slug": "cell-term",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "The cell expansion of an observable",
+      "block": "def:cell-term",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
     },
     {
       "slug": "cemetery-group",
@@ -801,7 +846,7 @@
       "section": "Confinement level and the cemetery group",
       "block": "def:cemetery-group",
       "kind": "definition",
-      "lean": "qou:QOU.BraidKnot.CemeteryGroup"
+      "lean": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery"
     },
     {
       "slug": "ch4-molecular-braid",
@@ -910,6 +955,15 @@
       "block": "rem:glossary-clifford-algebra",
       "kind": "remark",
       "lean": null
+    },
+    {
+      "slug": "cluster-n-body-term",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
+      "section": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
+      "block": "def:cluster-n-body-term",
+      "kind": "definition",
+      "lean": "qou:QOU.ClusterNBodyTerm"
     },
     {
       "slug": "cmb-boundary-datum",
@@ -1038,6 +1092,15 @@
       "lean": "qou:QOU.Confinement.colour_factor_nucleon_blind"
     },
     {
+      "slug": "colour-tube-casimir-monodromy",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Categorical origin of braiding: the braid action",
+      "block": "def:colour-tube-casimir-monodromy",
+      "kind": "definition",
+      "lean": "qou:QOU.ColourTubeCasimirMonodromy"
+    },
+    {
       "slug": "colour-vacuum-ring",
       "chapter": "eightfold-way",
       "chapterTitle": "The Eightfold Way and Flavor Structure",
@@ -1063,6 +1126,15 @@
       "block": "def:photon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
+    },
+    {
+      "slug": "common-frame",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
     },
     {
       "slug": "commutative-qou",
@@ -1143,7 +1215,25 @@
       "section": "Confinement level and the cemetery group",
       "block": "def:confinement-level",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.ConfinementLevel"
+      "lean": "qou:QOU.HeckeTL.BlockEnergyLevel.level"
+    },
+    {
+      "slug": "connected-cluster",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "The cell expansion of an observable",
+      "block": "def:cell-term",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
+    },
+    {
+      "slug": "connected-sum",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
+      "block": "def:connected-sum-links",
+      "kind": "definition",
+      "lean": "qou:QOU.MathlibExt.PL.IsConnectedSum"
     },
     {
       "slug": "constituent-magnetic-moment",
@@ -1291,8 +1381,8 @@
     },
     {
       "slug": "cyclotomic-principal-part",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-archimedean-realisation",
+      "chapterTitle": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "section": "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums",
       "block": "def:cyclotomic-principal-part",
       "kind": "definition",
@@ -1309,8 +1399,8 @@
     },
     {
       "slug": "delta-q-decoration",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
@@ -1333,6 +1423,15 @@
       "block": "def:depth-one-transseries",
       "kind": "definition",
       "lean": "qou:QOU.Observations.TransseriesDepthOne.Trans"
+    },
+    {
+      "slug": "dequantised-action",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
+      "block": "def:dequantised-action",
+      "kind": "definition",
+      "lean": "qou:QOU.DequantisedAction"
     },
     {
       "slug": "derived-atom",
@@ -1359,7 +1458,7 @@
       "section": "Descent Preliminaries",
       "block": "lem:descent",
       "kind": "lemma",
-      "lean": "qou:QOU.descentHom_surjective"
+      "lean": "qou:QOU.tower_descentHom_surjective"
     },
     {
       "slug": "descent-involution",
@@ -1467,7 +1566,7 @@
       "section": "Electrical networks and Kron reduction",
       "block": "def:electrical-network",
       "kind": "definition",
-      "lean": "qou:MathlibExt.Electrical.Network.effRes"
+      "lean": "qou:MathlibExt.Electrical.ConstructiveStrata.RingNet"
     },
     {
       "slug": "eigenvalue",
@@ -1485,7 +1584,7 @@
       "section": "Electrical networks and Kron reduction",
       "block": "def:electrical-network",
       "kind": "definition",
-      "lean": "qou:MathlibExt.Electrical.Network.effRes"
+      "lean": "qou:MathlibExt.Electrical.ConstructiveStrata.RingNet"
     },
     {
       "slug": "electron-knot",
@@ -1515,9 +1614,18 @@
       "lean": null
     },
     {
+      "slug": "embeddable-knot-operator",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Trefoil representations, root-of-unity factorisation, and closed-braid geometry",
+      "block": "def:embeddable-knot-operator",
+      "kind": "definition",
+      "lean": "qou:QOU.Molecular.embeddableBinding"
+    },
+    {
       "slug": "equivariant-polarised-hodge-datum",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
       "block": "def:equivariant-polarised-hodge-datum",
       "kind": "definition",
@@ -1714,8 +1822,8 @@
     },
     {
       "slug": "flavor-dressing-functor",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-archimedean-realisation",
+      "chapterTitle": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "section": "Plancherel Knot-Factor and Mass-Tower Closure",
       "block": "def:flavor-dressing-functor",
       "kind": "definition",
@@ -2002,8 +2110,8 @@
     },
     {
       "slug": "gs-quotient-ideals-i8-i9",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Gröbner–Shirshov Axiomatic Backing",
       "block": "def:gs-quotient-ideals-I8-I9",
       "kind": "definition",
@@ -2034,7 +2142,7 @@
       "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:habiro-ring",
       "kind": "definition",
-      "lean": "qou:QOU.HabiroRing.HabiroElement"
+      "lean": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiroRing"
     },
     {
       "slug": "hadron",
@@ -2116,6 +2224,15 @@
       "block": "def:helion",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.helion"
+    },
+    {
+      "slug": "higgs-bidoublet-vacuum",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents",
+      "block": "def:higgs-bidoublet-vacuum",
+      "kind": "definition",
+      "lean": "qou:QOU.Gravity.HiggsBidoublet.bidoubletVacuum"
     },
     {
       "slug": "higgs-boson",
@@ -2367,7 +2484,7 @@
       "section": "Nuclei and atoms",
       "block": "def:isotope-word",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.IsotopeWord"
+      "lean": "qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope"
     },
     {
       "slug": "iterated-confinement-layer",
@@ -2379,6 +2496,15 @@
       "lean": "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer"
     },
     {
+      "slug": "jackson-depth-filtration",
+      "chapter": "stochastic-mechanics",
+      "chapterTitle": "Stochastic Mechanics",
+      "section": "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
+      "block": "def:jackson-depth-filtration",
+      "kind": "definition",
+      "lean": "qou:QOU.JacksonDepthFiltration"
+    },
+    {
       "slug": "jet-horizon",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
@@ -2386,6 +2512,15 @@
       "block": "def:jet-horizon",
       "kind": "definition",
       "lean": "qou:QOU.InformationTheory.JetHorizon"
+    },
+    {
+      "slug": "jet-prefix-block-idempotent",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
+      "section": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
+      "block": "def:jet-prefix-block-idempotent",
+      "kind": "definition",
+      "lean": "qou:QOU.MassTheory.JetPrefixBlockIdempotent.sum_idempotent"
     },
     {
       "slug": "kaon",
@@ -2614,8 +2749,8 @@
     },
     {
       "slug": "lp-duality-hypothesis-class",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Confinement Normal-Form Forcing and the Per-Nucleon Shift",
       "block": "def:lp-duality-hypothesis-class",
       "kind": "definition",
@@ -2650,8 +2785,8 @@
     },
     {
       "slug": "markov-axiom-recursive-ascent",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-archimedean-realisation",
+      "chapterTitle": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "section": "Markov-Trace Ratio Resummation and Recursive Ascent",
       "block": "def:markov-axiom-recursive-ascent",
       "kind": "definition",
@@ -3378,7 +3513,25 @@
       "lean": null
     },
     {
+      "slug": "named-choice-n69",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "named-choice-n7",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n70",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
@@ -3546,7 +3699,7 @@
       "section": "Observable modular tensor categories and non-symmetric braiding at roots of unity",
       "block": "def:observable-mtc",
       "kind": "definition",
-      "lean": "qou:QOU.ObservableMTC"
+      "lean": "qou:QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj"
     },
     {
       "slug": "observable-subcategory",
@@ -3555,7 +3708,7 @@
       "section": "Jet horizons and aeon adjacency",
       "block": "def:observable-subcategory",
       "kind": "definition",
-      "lean": "qou:QOU.Core.ObservableSubcategory"
+      "lean": "qou:QOU.Observable"
     },
     {
       "slug": "observation",
@@ -3573,7 +3726,7 @@
       "section": "Glossary of geometric, information-theoretic, and homological notions",
       "block": "rem:glossary-observed-value",
       "kind": "remark",
-      "lean": "qou:QOU.BringsSurface.BringsSurfaceRoot.observedValue"
+      "lean": "qou:QOU.BringsSurface.observedValue"
     },
     {
       "slug": "octonion-algebra",
@@ -3657,6 +3810,15 @@
       "lean": "qou:QOU.Molecular.ParabolicHecke"
     },
     {
+      "slug": "particle-class",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
       "slug": "partition",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -3673,6 +3835,15 @@
       "block": "def:per-nucleon-channel-decomposition",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.PerNucleonChannelDecomposition"
+    },
+    {
+      "slug": "perfect-in-each-degree",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
+      "block": "def:graded-dualizing-complexes",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumObservableUniverses.BalancedDualizingComplex"
     },
     {
       "slug": "phi-q-piece",
@@ -3928,8 +4099,8 @@
     },
     {
       "slug": "q-dimension-layer",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
@@ -3954,13 +4125,22 @@
       "lean": "qou:QOU.QExponential"
     },
     {
+      "slug": "q-fourier-model",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
+      "block": "def:q-fourier-model",
+      "kind": "definition",
+      "lean": "qou:QOU.QFourierModel"
+    },
+    {
       "slug": "q-from-epsilon",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "The algebraic layer and the Reeb derivation",
       "block": "def:q-from-epsilon",
       "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.QFromEpsilon"
+      "lean": "qou:QOU.AlgebraicSubstrate.QFromEpsilon"
     },
     {
       "slug": "q-harmonic-form",
@@ -4027,8 +4207,8 @@
     },
     {
       "slug": "q-pochhammer-partial-product",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
       "block": "def:q-pochhammer-partial-product",
       "kind": "definition",
@@ -4051,6 +4231,15 @@
       "block": "def:q-resolvent",
       "kind": "definition",
       "lean": "qou:QOU.QResolvent"
+    },
+    {
+      "slug": "q-rotor",
+      "chapter": "fluid-dynamics",
+      "chapterTitle": "Fluid Dynamics of the Brane",
+      "section": "Vortex spectrum and helicity",
+      "block": "def:vortex-q-rotor",
+      "kind": "definition",
+      "lean": "qou:QOU.FluidDynamics.VortexRotorSpectrum.IsQRotor"
     },
     {
       "slug": "q-step",
@@ -4089,6 +4278,15 @@
       "lean": "qou:QOU.QYangMillsLevi"
     },
     {
+      "slug": "qbeta-d-frame-ck-ladder",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
+      "block": "def:qbeta-d-frame-ck-ladder",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.DFrameCkLadder.sixRungs"
+    },
+    {
       "slug": "qns-unit-layers",
       "chapter": "mechanics-of-the-aether",
       "chapterTitle": "Mechanics of the Aether",
@@ -4117,9 +4315,9 @@
     },
     {
       "slug": "quantum-dilogarithm-disambiguation",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Magic shells and the $\\\\kappa$ coupling",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:quantum-dilogarithm-disambiguation",
       "kind": "definition",
       "lean": "qou:QCalculus.BraidKnot.QuantumDilogarithm"
@@ -4227,7 +4425,7 @@
       "slug": "quantum-su2",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:quantum-su2",
       "kind": "definition",
       "lean": "qou:QOU.QuantumSu2"
@@ -4315,8 +4513,8 @@
     },
     {
       "slug": "qz-bicompletion",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
       "block": "def:qz-bicompletion",
       "kind": "definition",
@@ -4347,7 +4545,7 @@
       "section": "Jet Prolongation and the Recursive Brane Tower",
       "block": "def:recursive-brane-tower",
       "kind": "definition",
-      "lean": "qou:QOU.RecursiveBraneTower"
+      "lean": "qou:TangentAlgebra.tower"
     },
     {
       "slug": "reeb-bundle",
@@ -4566,7 +4764,61 @@
       "lean": null
     },
     {
+      "slug": "row-binding-projector-bond-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-quartet-cell-law-h",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-quartet-cell-law-l2",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-quartet-loop-law-h",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-quartet-loop-law-l2",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-binding-turnback-bulk-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-two-ended-projector-share",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
@@ -4971,6 +5223,15 @@
       "lean": null
     },
     {
+      "slug": "separable-observable",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "The cell expansion of an observable",
+      "block": "def:cell-term",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
+    },
+    {
       "slug": "sheaf",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5107,8 +5368,8 @@
     },
     {
       "slug": "standard-representation-of-s5",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
       "block": "def:equivariant-polarised-hodge-datum",
       "kind": "definition",
@@ -5314,8 +5575,8 @@
     },
     {
       "slug": "torus-knot-top-channel-decoration",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
@@ -5349,6 +5610,15 @@
       "lean": "qou:QOU.TruncatedAction"
     },
     {
+      "slug": "twisted-associative-deformation",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Direct Limit Algebra",
+      "block": "def:twisted-associative-deformation",
+      "kind": "definition",
+      "lean": "qou:QOU.LiftingDescent.TwistedData"
+    },
+    {
       "slug": "two-q-adic-valuation",
       "chapter": "appendix-surreals",
       "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
@@ -5359,8 +5629,8 @@
     },
     {
       "slug": "two-row-projection",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
       "block": "def:two-row-projection",
       "kind": "definition",
@@ -5368,8 +5638,8 @@
     },
     {
       "slug": "two-row-stratum",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
       "block": "def:two-row-stratum",
       "kind": "definition",
@@ -5502,6 +5772,15 @@
       "lean": "qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode"
     },
     {
+      "slug": "virtual-subword",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Inductive Markov trace and Borromean character fibres",
+      "block": "def:virtual-subword",
+      "kind": "definition",
+      "lean": "qou:QOU.VirtualSubword.IsVirtual"
+    },
+    {
       "slug": "w-boson",
       "chapter": "particles-defined",
       "chapterTitle": "Particles",
@@ -5512,8 +5791,8 @@
     },
     {
       "slug": "weak-symmetric-normalization",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection",
       "block": "def:weak-symmetric-normalization",
       "kind": "definition",
@@ -5548,8 +5827,8 @@
     },
     {
       "slug": "wenzl-a-operator",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
       "block": "def:wenzl-A-operator",
       "kind": "definition",
@@ -5665,57 +5944,12 @@
     },
     {
       "slug": "z-habiro-ring",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
+      "chapter": "mass-habiro-plancherel",
+      "chapterTitle": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
       "section": "Hoefsmit Convergence and the $z$-Habiro Completion",
       "block": "def:z-habiro-ring",
       "kind": "definition",
       "lean": "qou:QOU.HabiroRing.ZHabiroElement"
-    },
-    {
-      "slug": "common-frame",
-      "chapter": "particles-defined",
-      "chapterTitle": "Particles",
-      "section": "The photon",
-      "block": "def:particle-conjugacy-class",
-      "kind": "definition",
-      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
-    },
-    {
-      "slug": "dequantised-action",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
-      "block": "def:dequantised-action",
-      "kind": "definition",
-      "lean": "qou:QOU.DequantisedAction"
-    },
-    {
-      "slug": "named-choice-n69",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "sec:introduction-named-choices",
-      "kind": "prose",
-      "lean": null
-    },
-    {
-      "slug": "particle-class",
-      "chapter": "particles-defined",
-      "chapterTitle": "Particles",
-      "section": "The photon",
-      "block": "def:particle-conjugacy-class",
-      "kind": "definition",
-      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
-    },
-    {
-      "slug": "qbeta-d-frame-ck-ladder",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
-      "block": "def:qbeta-d-frame-ck-ladder",
-      "kind": "definition",
-      "lean": "qou:QOU.QBeta.DFrameCkLadder.sixRungs"
     }
   ],
   "duplicates": {

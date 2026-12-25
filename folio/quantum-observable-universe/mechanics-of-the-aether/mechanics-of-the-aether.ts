@@ -65,6 +65,8 @@ export default chapter({
         "braid-fluid-table-data",
         "two-vortex-channel-algebra",
         "two-vortex-channel-algebra-proof",
+        "vortex-filament-q-laplacian",
+        "vortex-filament-q-laplacian-proof",
         "kelvin-dispersion-derivation",
         "kelvin-dispersion-derivation-proof",
         "kelvin-dispersion-derivation-steps",

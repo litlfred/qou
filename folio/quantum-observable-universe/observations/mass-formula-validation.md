@@ -6,7 +6,7 @@ Converting dimensionless mass ratios into physical units requires one external i
 
 The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron $Q$-value is $\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times E_0 \approx 0.4447$ MeV, the convention-D Markov trace of the neutron–proton difference; it falls $43\%$ short of the measured $0.7823$ MeV, and the gap is open.
 
-**Genuine predictions of the aether parameter $q$**
+**Genuine predictions of the aether deformation parameter $q$**
 
 The derivation chain yields:
 

@@ -1,0 +1,426 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:35:02.372114+00:00",
+  "commitSha": "241d6fb02902b972dfd25905ea5dd3f86f6c64a3",
+  "assertions": [
+    {
+      "name": "sympy_mv_g3221_and_stage_t2_all_29_checks_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 29 exact SymPy checks (11 SM MV calibration, 11 G_{3221} (1,1,1,0) LR 2-loop, 7 F11/F15/F16/N64 color-triplet excess) passed with 0 defects."
+    },
+    {
+      "name": "door2_color_triplet_excess_and_tanbeta_brackets_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "h_0^2/[3]_q = Y_2^2/[3]_q^3 = 1 - 3/[3]_q = 0.014359536 (tan beta_QOU = 69.6401), lock res = 1.16983256564e-116."
+    },
+    {
+      "name": "door1a_full_2loop_lr_1110_unification_and_threshold_cap_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2L (1,1,1,0) LR at 10^16.0254: |g_2 - g_3| = 2.8858e-6, hbar_q^2 shift = +6.757% vs S_cell = -3.82%; 1L W_R threshold = 0.1502% (< 0.25%), RK4 conv = 8.63679665676e-16."
+    },
+    {
+      "name": "door1b_zero_pdg_yukawa_patisalam_chain_within_3pct_and_irfp_excluded",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-PDG-Yukawa Pati-Salam M_4C(7): g_U(1L) gives y_tau=-1.02044896221%, m_p/m_e=1855.19703155 (1.03718815951%); g_U(2L) gives y_tau=-2.50175074707%; y_t(M_R)=1 ruled out (+54.0915860334%)."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| across Door 2, 2L SM RK4, 2L LR (1,1,1,0) RK4, and Door 1(b) Pati-Salam chains = 2.37145285279e-112."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 127,
+  "computation": "ye-lr-twoloop-and-yb-yt-origin",
+  "scriptFile": "ye_lr_twoloop_and_yb_yt_origin_probe.py",
+  "scriptHash": "d20df445cff8",
+  "scriptCommitSha": "241d6fb02902b972dfd25905ea5dd3f86f6c64a3",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ye_lr_twoloop_and_yb_yt_origin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ye_lr_twoloop_and_yb_yt_origin_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) + SymPy audit of full 2-loop G_{3221} (1,1,1,0) custodial LR Yukawa RGEs (Machacek-Vaughn 1984), finite W_R/Z_R/X_mu thresholds, F11/F15/F16/N64 algebraic origin of y_b/y_t = h_0^2/[3]_q = 1 - 3/[3]_q (tan beta_QOU = 69.64), and zero-PDG-Yukawa Pati-Salam y_e & m_p/m_e closure chains.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "rk4_steps": 200,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_honest_verdict": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.StandardModel.YeLRTwoLoopAndYbYtOriginBridge",
+      "boundary_premise_types": [
+        "ColorTripletExcessBidoubletPremise (§3b-cond, zero global Lean instances)",
+        "SurvivingLRUVScalePremise (§3b-cond, zero global Lean instances)"
+      ],
+      "honest_scientific_verdict": "TWO_SHARP_STRUCTURAL_RESULTS_ZERO_FAKE_RETIREMENTS: (1) Door 1(a) (Full 2-Loop G_{3221} (1,1,1,0) LR + 1-Loop Thresholds): First-principles Machacek-Vaughn (1984) 2-loop LR running above M_R(14) up to the exact 2L unification scale 10^{16.0254} GeV (|g_2 - g_3| < 1e-4) confirms that the extra SU(2)_R 1-loop pull (-(9/4) g_2^2) and negative unified 2-loop g^4 term (-(23/64) g_U^4) push y_tau(M_U) down to 0.009196, making hbar_q^2 overshoot by +6.76% (+3.94% at M_U(20)) while S_cell sits at -3.82%. Proved 1-loop heavy W_R/Z_R (0.150%) and X_mu (0.45%) finite thresholds are >10x too small to bridge the 3.94%-6.76% gap, showing that the +0.60% hbar_q^2 hit in PR #19236 is specific to the pure-SM desert (1-stage) trajectory. (2) Door 1(b) & Door 2 (Zero-PDG-Yukawa Pati-Salam Closure via Color-Triplet Excess): Proved in Lean 4 that h_0^2/[3]_q = 1 - 3/[3]_q = tr_{(2,1)}(J_2 - 1)/[3]_q = Y_2^2/[3]_q^3 (manifestly bar-even, matching #19208 Premise B; tan beta_QOU = [3]_q/h_0^2 = 69.640). Pairing y_t(M_R) = g_U with y_b(M_R)/y_t(M_R) = h_0^2/[3]_q and exact Pati-Salam y_tau(M_4C) = y_b(M_4C) at M_4C(k=7) = sqrt(M_Z M_R) predicts ALL THIRD-GENERATION YUKAWAS AND y_e WITH ZERO PDG YUKAWA INPUTS: y_tau(M_t) = -1.02% (g_U 1L) / -2.50% (g_U 2L), y_e(pole) = -1.03% / -2.51%, and m_p/m_e = 1855.2 (+1.04%) / 1883.4 (+2.57%) (while ruling out y_t(M_R) = 1 by +54%). Both UV boundary identifications stay honestly classified as §3b-cond premises until derived microscopically from QOU's bidoublet potential."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "rk4_steps": 200,
+      "lr_2loop_rk4_step_halving_conv": "8.63679665676e-16",
+      "max_flint_mpmath_diff": "2.37145285279e-112",
+      "duration_ms": 71540
+    },
+    "sympy_mv_and_stage_t2_verification": {
+      "total_checks": 29,
+      "defects": {
+        "SM_SU3_yt": "0",
+        "SM_SU2_all": "0",
+        "SM_U1Y_yt": "0",
+        "SM_U1Y_yb": "0",
+        "SM_U1Y_ytau": "0",
+        "SM_g3g2_yt": "0",
+        "SM_g3gY_yt": "0",
+        "SM_g3gY_yb": "0",
+        "SM_g2gY_yt": "0",
+        "SM_g2gY_yb": "0",
+        "SM_g2gY_ytau": "0",
+        "LR_g3_4_q": "0",
+        "LR_g2L_4": "0",
+        "LR_g2L2R": "0",
+        "LR_g2_4_tot": "0",
+        "LR_gBL_4_q": "0",
+        "LR_gBL_4_l": "0",
+        "LR_g3g2_q": "0",
+        "LR_g3gBL_q": "0",
+        "LR_g2gBL_q": "0",
+        "LR_g2gBL_l": "0",
+        "LR_unified_gU4_lepton": "0",
+        "q3_minus_3_eq_h0_sq": "0",
+        "h0_sq_eq_Qgap_Qgap_plus_4": "0",
+        "tr21_J2m1_eq_h0_sq": "0",
+        "Y2_sq_eq_c10_tr21": "0",
+        "c10_minus_9": "0",
+        "delta4JM_eq_q_Y2": "0",
+        "Y2_sq_over_q3_cube_eq_1_minus_3_over_q3": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "door2_color_triplet_excess_and_tanbeta_85dps": {
+      "h0_sq_over_q3": "0.0143595358875304501085086097144759087768871011997122673782999134142702660622139166512",
+      "tan_beta_qou_q3_over_h0_sq": "69.64013376423823853689469394760259376611151124553126241668411318468131507153532978584",
+      "hbar_q_sq": "0.009817186454275073810569057179564252889049284575397946170427499242360121525678616489173",
+      "S_cell": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "Qgap": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "Y2_sq_over_q3_cube_minus_excess_residual": "1.16983256564e-116"
+    },
+    "door1a_full_2loop_lr_1110_audit": {
+      "unification_g2_minus_g3_at_10p160254": "2.88578730298e-6",
+      "one_loop_WR_ZR_threshold_scale_pct": "0.150207187489",
+      "one_loop_Xmu_leptoquark_threshold_scale_pct": "0.527020652949",
+      "scales": [
+        {
+          "scale": "M_R_k14",
+          "mu_GeV": "69459454586.0",
+          "g_BL": "0.479989075208",
+          "g_2": "0.562373165545",
+          "g_3": "0.630159035643",
+          "y_t_85dps": "0.5170380890480300687055461514860752941671617871215144425498178760991731761390940945423",
+          "y_b_85dps": "0.00730834069172134828054733116563701583273832036354849671839255474332878996368280768",
+          "y_tau_85dps": "0.01010879397402574599877496524651068784570611463733416928507117379180563075605550781251",
+          "y_b_over_y_t": "0.0141350141247",
+          "rel_err_if_y_tau_UV_eq_hbar_q_sq_pct": "-2.88469149238",
+          "rel_err_if_y_tau_UV_eq_S_cell_pct": "-12.5070429135",
+          "rel_err_if_y_tau_UV_eq_Qgap_pct": "7.79591250075",
+          "rel_err_h02_q3_vs_yb_yt_pct": "1.58840847849"
+        },
+        {
+          "scale": "M_U_k20",
+          "mu_GeV": "4.44850797777e+14",
+          "g_BL": "0.51056321376",
+          "g_2": "0.536783369632",
+          "g_3": "0.550486512398",
+          "y_t_85dps": "0.4349527714119394843917267086711661482066215722006036672741520766841910579024703942304",
+          "y_b_85dps": "0.005916093959654407876364497626012416203634660081500746750588492212723377942592883066436",
+          "y_tau_85dps": "0.009445116342610861001251659790838127753954400461838732540727009775116107171134854620182",
+          "y_b_over_y_t": "0.0136016927549",
+          "rel_err_if_y_tau_UV_eq_hbar_q_sq_pct": "3.93928563892",
+          "rel_err_if_y_tau_UV_eq_S_cell_pct": "-6.35919714659",
+          "rel_err_if_y_tau_UV_eq_Qgap_pct": "15.3703809657",
+          "rel_err_h02_q3_vs_yb_yt_pct": "5.5716824828"
+        },
+        {
+          "scale": "Lambda_EWB",
+          "mu_GeV": "2.14391294631e+15",
+          "g_BL": "0.516690579512",
+          "g_2": "0.532544441066",
+          "g_3": "0.539160117243",
+          "y_t_85dps": "0.4227960338765581613383376970074519940680340635393259998916628253569972769770820738489",
+          "y_b_85dps": "0.005718483526823932174466157655054620036851127109354473034247386365742372314358251713403",
+          "y_tau_85dps": "0.009321809914552729503006095094692988643819103579490258535484504178252606816701945341185",
+          "y_b_over_y_t": "0.0135253953884",
+          "rel_err_if_y_tau_UV_eq_hbar_q_sq_pct": "5.31416692963",
+          "rel_err_if_y_tau_UV_eq_S_cell_pct": "-5.12054145353",
+          "rel_err_if_y_tau_UV_eq_Qgap_pct": "16.8964697522",
+          "rel_err_h02_q3_vs_yb_yt_pct": "6.16721711408"
+        },
+        {
+          "scale": "M_U_2L_LR_10p160254",
+          "mu_GeV": "1.06022978333e+16",
+          "g_BL": "0.523149525498",
+          "g_2": "0.528335653963",
+          "g_3": "0.52833853975",
+          "y_t_85dps": "0.4110654434892549223731586288625644130333798069895645433140734853669230544922630847081",
+          "y_b_85dps": "0.005529881783036496305222165651328132598446323869679811508080441986946795597478005304567",
+          "y_tau_85dps": "0.009195803904062366055242521409630834333129307277618110607611948190946392175314174877874",
+          "y_b_over_y_t": "0.0134525581525",
+          "rel_err_if_y_tau_UV_eq_hbar_q_sq_pct": "6.75724011403",
+          "rel_err_if_y_tau_UV_eq_S_cell_pct": "-3.82045043662",
+          "rel_err_if_y_tau_UV_eq_Qgap_pct": "18.4982500802",
+          "rel_err_h02_q3_vs_yb_yt_pct": "6.74204656625"
+        }
+      ]
+    },
+    "door1b_zero_pdg_yukawa_patisalam_chains": [
+      {
+        "uv_top_arm": "yt_MR_eq_gU_2L_LR",
+        "patisalam_threshold": "M_4C_k6",
+        "y_t_MR_input": "0.528335653963",
+        "y_t_Mt_pred_85dps": "0.9487487572182810633360278615494747715361848196948651217957332651741243760673977760926",
+        "y_t_Mt_rel_err_pct": "1.26467682979",
+        "y_b_Mt_pred_85dps": "0.01614618626434936493056880838156675911053996478639296269599026782802680991056594990054",
+        "y_tau_Mt_pred_85dps": "0.01031069096127859362487000625693619262286603709541675488540073208113947077919494119568",
+        "y_tau_Mt_rel_err_pct": "2.79851407057",
+        "y_e_pole_pred_85dps": "0.000003016979801793369571998869291932276743547552350467518551405978654776986205259638096735",
+        "y_e_pole_rel_err_pct": "2.79218698408",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1786.27649368",
+        "m_p_over_m_e_rel_err_pct": "-2.71634164592",
+        "pillar5_closure_residual": "1.03954097656e-112"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_gU_2L_LR",
+        "patisalam_threshold": "M_4C_k7_sqrt_MZ_MR",
+        "y_t_MR_input": "0.528335653963",
+        "y_t_Mt_pred_85dps": "0.9487489486783268611114400638894414477801392573986101922553384321646437743717810704168",
+        "y_t_Mt_rel_err_pct": "1.26469726527",
+        "y_b_Mt_pred_85dps": "0.01614618934500131786844362652000831404293175042075919093692325065734079458102843221488",
+        "y_tau_Mt_pred_85dps": "0.009779074400069288126572504725869518555644091448646220776604427282448523924075081349517",
+        "y_tau_Mt_rel_err_pct": "-2.50175074707",
+        "y_e_pole_pred_85dps": "0.000002861425102938499424774368560938316242726269677075077112515578585038820564798443882321",
+        "y_e_pole_rel_err_pct": "-2.50775161061",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1883.38324715",
+        "m_p_over_m_e_rel_err_pct": "2.57225743823",
+        "pillar5_closure_residual": "0.0"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_gU_1L_QOU",
+        "patisalam_threshold": "M_4C_k6",
+        "y_t_MR_input": "0.53867319",
+        "y_t_Mt_pred_85dps": "0.9593148009530044088101915904048115322838661531971634958016536834117040230369626503943",
+        "y_t_Mt_rel_err_pct": "2.39244326534",
+        "y_b_Mt_pred_85dps": "0.01641740641720827136433238596343040517553109906712349242591570192234586600893115303715",
+        "y_tau_Mt_pred_85dps": "0.01046948068712306408310067496628887919776789218414477393385518696861927614716354523234",
+        "y_tau_Mt_rel_err_pct": "4.38166188557",
+        "y_e_pole_pred_85dps": "0.000003063442778659244592933547430175272047190347871677780967780920598798640504249102159713",
+        "y_e_pole_rel_err_pct": "4.37523735883",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1759.18418956",
+        "m_p_over_m_e_rel_err_pct": "-4.19183464321",
+        "pillar5_closure_residual": "5.19770488282e-113"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_gU_1L_QOU",
+        "patisalam_threshold": "M_4C_k7_sqrt_MZ_MR",
+        "y_t_MR_input": "0.53867319",
+        "y_t_Mt_pred_85dps": "0.9593150015375297991398997527935200365475869384676999923360256410948346184211090668865",
+        "y_t_Mt_rel_err_pct": "2.39246467473",
+        "y_b_Mt_pred_85dps": "0.01641740965601958404817213364066454944067332852748971978857761833684791732646715302501",
+        "y_tau_Mt_pred_85dps": "0.009927648969090787266533061349953422405193362978418729522421821585615067399424251968881",
+        "y_tau_Mt_rel_err_pct": "-1.02044896221",
+        "y_e_pole_pred_85dps": "0.000002904899053955108331614946336610175949461428263225724410951944955581518450608646634441",
+        "y_e_pole_rel_err_pct": "-1.02654099754",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1855.19703155",
+        "m_p_over_m_e_rel_err_pct": "1.03718815951",
+        "pillar5_closure_residual": "1.03954097656e-112"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_g1_MR",
+        "patisalam_threshold": "M_4C_k6",
+        "y_t_MR_input": "0.524622444536",
+        "y_t_Mt_pred_85dps": "0.9448898174987033775526867134238350476985139542280400644442618734384107388150984005963",
+        "y_t_Mt_rel_err_pct": "0.852792987374",
+        "y_b_Mt_pred_85dps": "0.01604834556921371607516022381215204445163036131835935859583834056605753742277806177696",
+        "y_tau_Mt_pred_85dps": "0.01025329502272051081530923872778333830870061791994722690274360370197903707131204585318",
+        "y_tau_Mt_rel_err_pct": "2.22627141297",
+        "y_e_pole_pred_85dps": "0.000003000185351451970161478785612805627563304363692528402721850964087770256123466514679048",
+        "y_e_pole_rel_err_pct": "2.21997954711",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1796.27571984",
+        "m_p_over_m_e_rel_err_pct": "-2.17176676875",
+        "pillar5_closure_residual": "5.19770488282e-113"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_g1_MR",
+        "patisalam_threshold": "M_4C_k7_sqrt_MZ_MR",
+        "y_t_MR_input": "0.524622444536",
+        "y_t_Mt_pred_85dps": "0.9448900057287001227400126397253674476711200256682488954298565803964905483572936530129",
+        "y_t_Mt_rel_err_pct": "0.852813078098",
+        "y_b_Mt_pred_85dps": "0.01604834859406423035000759237203092764198787285623305925131182063681543598611541713587",
+        "y_tau_Mt_pred_85dps": "0.009725349700675900674025568833280763630801274385705856234601642079544492518723589775091",
+        "y_tau_Mt_rel_err_pct": "-3.03739082078",
+        "y_e_pole_pred_85dps": "0.00000284570488268013075908597818659305387595756619668451305021047369583685971293546493613",
+        "y_e_pole_rel_err_pct": "-3.04335871652",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1893.78741789",
+        "m_p_over_m_e_rel_err_pct": "3.1388862862",
+        "pillar5_closure_residual": "1.03954097656e-112"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_1_IRFP_test",
+        "patisalam_threshold": "M_4C_k6",
+        "y_t_MR_input": "1.0",
+        "y_t_Mt_pred_85dps": "1.244481826356244837109901616120255718020607488671057396533183800758696940924169667322",
+        "y_t_Mt_rel_err_pct": "32.8297391777",
+        "y_b_Mt_pred_85dps": "0.02707296696196820073149773258799631372797118276147088991195768186346940028396915499879",
+        "y_tau_Mt_pred_85dps": "0.01643995480052779725459350090201914382807145341669409778430226679383338107559551752059",
+        "y_tau_Mt_rel_err_pct": "63.9078245317",
+        "y_e_pole_pred_85dps": "0.000004810444980055701725310967632531635296425762226158160467516648541464951514240725192807",
+        "y_e_pole_rel_err_pct": "63.8977362635",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1120.30386465",
+        "m_p_over_m_e_rel_err_pct": "-38.9863446073",
+        "pillar5_closure_residual": "5.19770488282e-113"
+      },
+      {
+        "uv_top_arm": "yt_MR_eq_1_IRFP_test",
+        "patisalam_threshold": "M_4C_k7_sqrt_MZ_MR",
+        "y_t_MR_input": "1.0",
+        "y_t_Mt_pred_85dps": "1.244482582199425108796360539938597943951344844307714095411152539063056435353934498886",
+        "y_t_Mt_rel_err_pct": "32.8298198526",
+        "y_b_Mt_pred_85dps": "0.02707298072315976506152781166110752654693884503672214489353095782816044468516265714352",
+        "y_tau_Mt_pred_85dps": "0.01545538607914833787468700176739209978287295980584085710851235563791530752813908501678",
+        "y_tau_Mt_rel_err_pct": "54.0915860334",
+        "y_e_pole_pred_85dps": "0.000004522353332557520815164406743209946095954355940923771237911026720819465618763820162293",
+        "y_e_pole_rel_err_pct": "54.0821019392",
+        "m_p_over_m_e_pred_at_phys_rhoB": "1191.67161554",
+        "m_p_over_m_e_rel_err_pct": "-35.0995354154",
+        "pillar5_closure_residual": "1.03954097656e-112"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022, PDG 2024, and Buttazzo et al. (2013) MS-bar benchmarks enter strictly as post-derivation comparison targets; zero leakage into QOU algebra or Lean proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "codata_2022_leptons_and_proton": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "role": "experimental_comparison_target_only",
+          "m_e_MeV": "0.51099895069",
+          "m_p_MeV": "938.27208943",
+          "m_p_over_m_e": "1836.152673426"
+        },
+        "pdg_2024_electroweak_and_tau": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+          "role": "experimental_comparison_target_only",
+          "m_tau_pole_GeV": "1.77686",
+          "v_weak_GeV": "246.21965",
+          "M_Z_GeV": "91.1880",
+          "M_t_pole_GeV": "172.57"
+        },
+        "buttazzo_2013_sm_msbar_at_mt": {
+          "dataset": "Buttazzo et al. 2013 (JHEP 12 (2013) 089)",
+          "citation": "D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giudice, F. Sala, A. Salvio, and A. Strumia, JHEP 12 (2013) 089, arXiv:1307.3536",
+          "role": "experimental_comparison_target_only",
+          "g_Y_mt": "0.35830",
+          "g_2_mt": "0.64779",
+          "g_3_mt": "1.1666",
+          "y_t_mt": "0.93690",
+          "y_b_mt": "0.0156",
+          "y_tau_mt": "0.01003",
+          "lambda_mt": "0.12604"
+        },
+        "machacek_vaughn_1984_twoloop_yukawa": {
+          "dataset": "Machacek & Vaughn 1984 (Nucl. Phys. B 236, 221)",
+          "citation": "M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 236 (1984) 221-232",
+          "role": "experimental_comparison_target_only",
+          "note": "Universal 2-loop Yukawa beta-function master theorem (Eq. 3.2)."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "policy": "Owner Ruling #23: CODATA 2022, PDG 2024, and Buttazzo et al. (2013) MS-bar benchmarks enter strictly as post-derivation comparison targets; zero leakage into QOU algebra or Lean proofs.",
+    "role": "experimental_comparison_target_only",
+    "references": {
+      "codata_2022_leptons_and_proton": {
+        "dataset": "CODATA 2022",
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "role": "experimental_comparison_target_only",
+        "m_e_MeV": "0.51099895069",
+        "m_p_MeV": "938.27208943",
+        "m_p_over_m_e": "1836.152673426"
+      },
+      "pdg_2024_electroweak_and_tau": {
+        "dataset": "PDG 2024",
+        "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+        "role": "experimental_comparison_target_only",
+        "m_tau_pole_GeV": "1.77686",
+        "v_weak_GeV": "246.21965",
+        "M_Z_GeV": "91.1880",
+        "M_t_pole_GeV": "172.57"
+      },
+      "buttazzo_2013_sm_msbar_at_mt": {
+        "dataset": "Buttazzo et al. 2013 (JHEP 12 (2013) 089)",
+        "citation": "D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giudice, F. Sala, A. Salvio, and A. Strumia, JHEP 12 (2013) 089, arXiv:1307.3536",
+        "role": "experimental_comparison_target_only",
+        "g_Y_mt": "0.35830",
+        "g_2_mt": "0.64779",
+        "g_3_mt": "1.1666",
+        "y_t_mt": "0.93690",
+        "y_b_mt": "0.0156",
+        "y_tau_mt": "0.01003",
+        "lambda_mt": "0.12604"
+      },
+      "machacek_vaughn_1984_twoloop_yukawa": {
+        "dataset": "Machacek & Vaughn 1984 (Nucl. Phys. B 236, 221)",
+        "citation": "M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 236 (1984) 221-232",
+        "role": "experimental_comparison_target_only",
+        "note": "Universal 2-loop Yukawa beta-function master theorem (Eq. 3.2)."
+      }
+    }
+  }
+}

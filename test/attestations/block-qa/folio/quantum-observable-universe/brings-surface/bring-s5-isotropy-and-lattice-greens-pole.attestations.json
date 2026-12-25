@@ -23,6 +23,21 @@
         "reviewed_at": "2026-12-17T06:42:58.412Z",
         "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
         "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/BringS5HyperplaneSchurQuadraticIsotropyN64.lean and LatticeGreensPoleAndCorrelationLengthN65.lean: Item 1 matches five_coord_newton_polarization_identity, s5_invariant_quadratic_unique_on_w4, parity_eliminates_cubic_s5_invariant, parity_on_w4_forces_cubic_coeff_zero, and a4_root_lattice_quadratic_and_quartic_moments_on_w4; Item 2 matches axis_projected_4d_laplacian_reduces_to_1d, lattice_greens_function_homogeneous_and_wronskian_origin, bernoulli_linear_lower_bound_on_growing_mode, decaying_greens_mode_step_ratio_and_uniqueness, and joint_n64_n65_w4_isotropic_dispersion_and_pole."
+      },
+      {
+        "field_hash": {
+          "md": "a46181239576",
+          "ts": "2ded5c938360"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

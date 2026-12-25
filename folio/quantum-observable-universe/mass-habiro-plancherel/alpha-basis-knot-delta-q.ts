@@ -17,7 +17,6 @@ export default proposition({
   },
   uses: [
     "def:torus-knot-top-channel-decoration",
-    "prop:alpha-em-categorical-trace-ratio",
   ],
   proofs: ["prf:alpha-basis-knot-delta-q"],
   tags: [

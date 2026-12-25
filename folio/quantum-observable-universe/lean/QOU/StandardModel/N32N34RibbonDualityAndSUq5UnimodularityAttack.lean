@@ -46,11 +46,13 @@ roots `N32` and `N34` beyond Wave-5 (`NTableWave5HardRootsWaveA`) and Wave-6
      the single binary reading bit *"evaluate CP-mirrored chiral states in `C^rev` (at `qi`)"*.
 
 2. **Section 2 — `N34` Quantum Exterior Algebra `Λ_q(5)` & Non-Diagonal `q`-Determinant Factorisation:**
-   * `qDetEnd`: basis-free quantum determinant of any `f : Module.End R (Fin n → R)`, defined as
+   * `qDetEnd`: quantum determinant of any operator `f : (Fin n → R) → (Fin n → R)` (read off
+     its values on the standard vectors; no `Matrix` type), defined as
      `∑ π : Equiv.Perm (Fin n), (-qi) ^ invCount π * ∏ i, f (Pi.single (π i) 1) i`.
-   * `n34_qdet_block_sum_factorization`: over ANY `[CommRing R]`, for ANY `fW : Module.End R (Fin 3 → R)`
-     and ANY `fV : Module.End R (Fin 2 → R)` (not merely diagonal!), the quantum determinant of the
-     Levi block sum `blockSumEnd fW fV : Module.End R (Fin 5 → R)` factorises **identically**:
+   * `n34_qdet_block_sum_factorization`: over ANY `[CommRing R]`, for ANY additive
+     `fW : (Fin 3 → R) → (Fin 3 → R)` and ANY additive `fV : (Fin 2 → R) → (Fin 2 → R)` (in
+     particular every `R`-linear endomorphism, not merely diagonal!), the quantum determinant of the
+     Levi block sum `blockSumEnd fW fV` factorises **identically**:
      `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW * qDetEnd 2 qi fV`.
    * `n34_exterior_kunneth_binomial_ranks`: exact PBW subset counts `1, 5, 10, 10, 5, 1` summing to
      `16 + 16 = 32` (`Λ^even(5)` and `Λ^odd(5)`).
@@ -304,11 +306,12 @@ the number of pairs `(i, j)` with `i < j` and `π j < π i`. -/
 def invCount {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=
   ((Finset.univ : Finset (Fin n × Fin n)).filter fun p => p.1 < p.2 ∧ π p.2 < π p.1).card
 
-/-- Basis-free quantum determinant of an endomorphism `f : Module.End R (Fin n → R)`:
+/-- Quantum determinant of an operator `f : (Fin n → R) → (Fin n → R)` (an endomorphism, read
+off its values on the standard vectors):
 `det_q(f) = ∑_{π ∈ S_n} (-qi)^{inv(π)} ∏_{i} (f e_{π(i)})_i`,
 matching the induced scalar action of `f` on the top quantum exterior line `Λ_q^n(R^n)`
 with relations `e_i ∧_q e_j = -qi * e_j ∧_q e_i` (`i < j`). Zero `Matrix` tokens. -/
-def qDetEnd (n : ℕ) (qi : R) (f : Module.End R (Fin n → R)) : R :=
+def qDetEnd (n : ℕ) (qi : R) (f : (Fin n → R) → (Fin n → R)) : R :=
   ∑ π : Equiv.Perm (Fin n), (-qi) ^ invCount π * ∏ i : Fin n, f (Pi.single (π i) 1) i
 
 /-- Restrict a vector `v : Fin 5 → R` to its `W`-part (`Fin 3 → R`). -/
@@ -321,23 +324,38 @@ def projV (v : Fin 5 → R) : Fin 2 → R := fun j => v ⟨j.1 + 3, by omega⟩
 def joinWV (u : Fin 3 → R) (w : Fin 2 → R) : Fin 5 → R :=
   fun i => if h : i.1 < 3 then u ⟨i.1, h⟩ else w ⟨i.1 - 3, by omega⟩
 
-/-- Levi block direct sum of arbitrary endomorphisms `fW : End(W)` and `fV : End(V)` on
+/-- Levi block direct sum of arbitrary operators `fW` on `W` and `fV` on `V` on
 `5 = W ⊕ V` (zero off-diagonal `W ↔ V` leptoquark blocks). -/
-def blockSumEnd (fW : Module.End R (Fin 3 → R)) (fV : Module.End R (Fin 2 → R)) :
-    Module.End R (Fin 5 → R) where
-  toFun v := joinWV (fW (projW v)) (fV (projV v))
-  map_add' v w := by
-    funext i
-    have hW : projW (v + w) = projW v + projW w := rfl
-    have hV : projV (v + w) = projV v + projV w := rfl
-    simp only [joinWV, hW, hV, map_add, Pi.add_apply]
-    split_ifs <;> rfl
-  map_smul' r v := by
-    funext i
-    have hW : projW (r • v) = r • projW v := rfl
-    have hV : projV (r • v) = r • projV v := rfl
-    simp only [joinWV, hW, hV, map_smul, Pi.smul_apply, RingHom.id_apply]
-    split_ifs <;> rfl
+def blockSumEnd (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R)) :
+    (Fin 5 → R) → (Fin 5 → R) :=
+  fun v => joinWV (fW (projW v)) (fV (projV v))
+
+/-- The block sum of additive operators is additive. -/
+theorem blockSumEnd_add (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R))
+    (hW : ∀ u w, fW (u + w) = fW u + fW w) (hV : ∀ u w, fV (u + w) = fV u + fV w)
+    (v w : Fin 5 → R) : blockSumEnd fW fV (v + w) = blockSumEnd fW fV v + blockSumEnd fW fV w := by
+  funext i
+  have hW' : projW (v + w) = projW v + projW w := rfl
+  have hV' : projV (v + w) = projV v + projV w := rfl
+  simp only [blockSumEnd, joinWV, hW', hV', hW, hV, Pi.add_apply]
+  split_ifs <;> rfl
+
+/-- The block sum of `R`-homogeneous operators is `R`-homogeneous. -/
+theorem blockSumEnd_smul (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R))
+    (hW : ∀ (r : R) u, fW (r • u) = r • fW u) (hV : ∀ (r : R) u, fV (r • u) = r • fV u)
+    (r : R) (v : Fin 5 → R) : blockSumEnd fW fV (r • v) = r • blockSumEnd fW fV v := by
+  funext i
+  have hW' : projW (r • v) = r • projW v := rfl
+  have hV' : projV (r • v) = r • projV v := rfl
+  simp only [blockSumEnd, joinWV, hW', hV', hW, hV, Pi.smul_apply]
+  split_ifs <;> rfl
+
+/-- An additive operator fixes `0`. -/
+private theorem map_zero_of_add {m : ℕ} (f : (Fin m → R) → (Fin m → R))
+    (hf : ∀ u w, f (u + w) = f u + f w) : f 0 = 0 := by
+  have h := hf 0 0
+  rw [add_zero] at h
+  exact left_eq_add.mp h
 
 /-- Embed `S₃ × S₂ ↪ S₅` as block-preserving permutations on `{0, 1, 2} ⊔ {3, 4}`. -/
 def permBlock (σ : Equiv.Perm (Fin 3)) (τ : Equiv.Perm (Fin 2)) : Equiv.Perm (Fin 5) where
@@ -499,8 +517,8 @@ theorem invCount_permBlock (σ : Equiv.Perm (Fin 3)) (τ : Equiv.Perm (Fin 2)) :
   rw [hunion, Finset.card_union_of_disjoint hdisj, Finset.card_map, Finset.card_map]
 
 /-- Block-sum action on a standard basis vector in the `W` block (`j < 3`). -/
-theorem blockSumEnd_single_W (fW : Module.End R (Fin 3 → R)) (fV : Module.End R (Fin 2 → R))
-    (j : Fin 3) (i : Fin 5) :
+theorem blockSumEnd_single_W (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R))
+    (hV : ∀ u w, fV (u + w) = fV u + fV w) (j : Fin 3) (i : Fin 5) :
     blockSumEnd fW fV (Pi.single (⟨j.1, by omega⟩ : Fin 5) 1) i =
       if h : i.1 < 3 then fW (Pi.single j 1) ⟨i.1, h⟩ else 0 := by
   have hpW : projW (Pi.single (⟨j.1, by omega⟩ : Fin 5) (1 : R)) = Pi.single j 1 := by
@@ -519,13 +537,13 @@ theorem blockSumEnd_single_W (fW : Module.End R (Fin 3 → R)) (fV : Module.End 
       omega
     simp [hne]
   change joinWV (fW (projW _)) (fV (projV _)) i = _
-  rw [hpW, hpV, map_zero]
+  rw [hpW, hpV, map_zero_of_add _ hV]
   unfold joinWV
   split_ifs <;> rfl
 
 /-- Block-sum action on a standard basis vector in the `V` block (`j ≥ 3`). -/
-theorem blockSumEnd_single_V (fW : Module.End R (Fin 3 → R)) (fV : Module.End R (Fin 2 → R))
-    (j : Fin 2) (i : Fin 5) :
+theorem blockSumEnd_single_V (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R))
+    (hW : ∀ u w, fW (u + w) = fW u + fW w) (j : Fin 2) (i : Fin 5) :
     blockSumEnd fW fV (Pi.single (⟨j.1 + 3, by omega⟩ : Fin 5) 1) i =
       if h : i.1 < 3 then 0 else fV (Pi.single j 1) ⟨i.1 - 3, by omega⟩ := by
   have hpW : projW (Pi.single (⟨j.1 + 3, by omega⟩ : Fin 5) (1 : R)) = 0 := by
@@ -544,19 +562,21 @@ theorem blockSumEnd_single_V (fW : Module.End R (Fin 3 → R)) (fV : Module.End 
         h (Fin.ext (by have h1 : k.1 + 3 = j.1 + 3 := congrArg Fin.val hc; omega))
       simp [h, hne]
   change joinWV (fW (projW _)) (fV (projV _)) i = _
-  rw [hpW, hpV, map_zero]
+  rw [hpW, hpV, map_zero_of_add _ hW]
   unfold joinWV
   split_ifs <;> rfl
 
 /-- **Theorem 2.1 (`N34` Non-Diagonal Quantum Determinant Factorisation on `5 = W ⊕ V`):**
 Over ANY commutative ring `R` and ANY parameter `qi : R`, for ANY arbitrary endomorphisms
-`fW : Module.End R (Fin 3 → R)` and `fV : Module.End R (Fin 2 → R)`:
+additive operators `fW : (Fin 3 → R) → (Fin 3 → R)` and `fV : (Fin 2 → R) → (Fin 2 → R)` (in
+particular for every pair of `R`-linear endomorphisms):
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW * qDetEnd 2 qi fV`.
 Consequently, whenever `qDetEnd 2 qi fV = 1` (`Λ_q^2 V ≅ 1` from Axiom 3(b)),
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW` identically, so
 `qDetEnd 5 qi (blockSumEnd fW fV) = 1 ↔ qDetEnd 3 qi fW = 1`. -/
 theorem n34_qdet_block_sum_factorization (qi : R)
-    (fW : Module.End R (Fin 3 → R)) (fV : Module.End R (Fin 2 → R)) :
+    (fW : (Fin 3 → R) → (Fin 3 → R)) (fV : (Fin 2 → R) → (Fin 2 → R))
+    (hW : ∀ u w, fW (u + w) = fW u + fW w) (hV : ∀ u w, fV (u + w) = fV u + fV w) :
     qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW * qDetEnd 2 qi fV := by
   unfold qDetEnd
   let emb : Equiv.Perm (Fin 3) × Equiv.Perm (Fin 2) ↪ Equiv.Perm (Fin 5) :=
@@ -575,11 +595,11 @@ theorem n34_qdet_block_sum_factorization (qi : R)
       · have hpi : ¬ (π i₀).1 < 3 := by
           rcases hi₀ with ⟨_, h⟩ | ⟨h, _⟩ <;> omega
         have hpi_eq : π i₀ = ⟨((π i₀).1 - 3) + 3, by omega⟩ := by ext; simp; omega
-        rw [hpi_eq, blockSumEnd_single_V fW fV ⟨(π i₀).1 - 3, by omega⟩ i₀, dif_pos hi]
+        rw [hpi_eq, blockSumEnd_single_V fW fV hW ⟨(π i₀).1 - 3, by omega⟩ i₀, dif_pos hi]
       · have hpi : (π i₀).1 < 3 := by
           rcases hi₀ with ⟨h, _⟩ | ⟨_, h⟩ <;> omega
         have hpi_eq : π i₀ = ⟨(π i₀).1, by omega⟩ := by ext; rfl
-        rw [hpi_eq, blockSumEnd_single_W fW fV ⟨(π i₀).1, hpi⟩ i₀, dif_neg hi]
+        rw [hpi_eq, blockSumEnd_single_W fW fV hV ⟨(π i₀).1, hpi⟩ i₀, dif_neg hi]
     have hprod0 : (∏ i : Fin 5, blockSumEnd fW fV (Pi.single (π i) 1) i) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ i₀) hzero
     rw [hprod0, mul_zero]
@@ -602,19 +622,19 @@ theorem n34_qdet_block_sum_factorization (qi : R)
     rw [Fin.prod_univ_five, Fin.prod_univ_three, Fin.prod_univ_two]
     have h0 : blockSumEnd fW fV (Pi.single (permBlock σ τ 0) 1) 0 = fW (Pi.single (σ 0) 1) 0 := by
       have hpb : permBlock σ τ 0 = ⟨(σ 0).1, by omega⟩ := by ext; simp [permBlock]
-      rw [hpb, blockSumEnd_single_W fW fV (σ 0) 0]; rfl
+      rw [hpb, blockSumEnd_single_W fW fV hV (σ 0) 0]; rfl
     have h1 : blockSumEnd fW fV (Pi.single (permBlock σ τ 1) 1) 1 = fW (Pi.single (σ 1) 1) 1 := by
       have hpb : permBlock σ τ 1 = ⟨(σ 1).1, by omega⟩ := by ext; simp [permBlock]
-      rw [hpb, blockSumEnd_single_W fW fV (σ 1) 1]; rfl
+      rw [hpb, blockSumEnd_single_W fW fV hV (σ 1) 1]; rfl
     have h2 : blockSumEnd fW fV (Pi.single (permBlock σ τ 2) 1) 2 = fW (Pi.single (σ 2) 1) 2 := by
       have hpb : permBlock σ τ 2 = ⟨(σ 2).1, by omega⟩ := by ext; simp [permBlock]
-      rw [hpb, blockSumEnd_single_W fW fV (σ 2) 2]; rfl
+      rw [hpb, blockSumEnd_single_W fW fV hV (σ 2) 2]; rfl
     have h3 : blockSumEnd fW fV (Pi.single (permBlock σ τ 3) 1) 3 = fV (Pi.single (τ 0) 1) 0 := by
       have hpb : permBlock σ τ 3 = ⟨(τ 0).1 + 3, by omega⟩ := by ext; simp [permBlock]
-      rw [hpb, blockSumEnd_single_V fW fV (τ 0) 3]; rfl
+      rw [hpb, blockSumEnd_single_V fW fV hW (τ 0) 3]; rfl
     have h4 : blockSumEnd fW fV (Pi.single (permBlock σ τ 4) 1) 4 = fV (Pi.single (τ 1) 1) 1 := by
       have hpb : permBlock σ τ 4 = ⟨(τ 1).1 + 3, by omega⟩ := by ext; simp [permBlock]
-      rw [hpb, blockSumEnd_single_V fW fV (τ 1) 4]; rfl
+      rw [hpb, blockSumEnd_single_V fW fV hW (τ 1) 4]; rfl
     rw [h0, h1, h2, h3, h4]
     ring
   rw [hprod]
