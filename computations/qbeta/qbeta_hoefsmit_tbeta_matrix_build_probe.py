@@ -73,7 +73,7 @@ def main() -> int:
     # 65 dps, so 49 of its digits were noise. Read the anchor as mpf.
     # Bean qou-3f7a.
     from q_parameter import q_at  # noqa: E402
-    Q0 = mp.mpf(str(q_at(mp.mp.dps)))
+    Q0 = q_at(mp.mp.dps)
 
     t0 = time.monotonic()
     builder = WitnessBuilder(

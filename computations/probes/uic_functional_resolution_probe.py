@@ -107,7 +107,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 
 
 # ── exact substrate constants, recomputed in mpf at the proton pin ──────────
-Q = mp.mpf(str(q_at()))
+Q = q_at(mp.dps)
 QI = 1 / Q
 HA = Q - QI
 S_STAR = (Q - 1) / Q                       # the Planck-step Reeb frequency
