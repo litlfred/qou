@@ -1362,8 +1362,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
-   "field-class": 5,
-   "field-tactic": 17
+   "field-class": 5
   },
   "QOU/Nuclear/CoefficientPurity.lean": {
    "field-class": 1
@@ -1411,8 +1410,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/ECatRadicalShadowPriceEvaluation.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 2
   },
   "QOU/Nuclear/FiveTwoSumRuleIntegrand.lean": {
    "field-class": 4,
@@ -1437,7 +1435,7 @@
   },
   "QOU/Nuclear/GramSignature.lean": {
    "field-class": 6,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
@@ -1452,7 +1450,7 @@
   },
   "QOU/Nuclear/HydrogenFlavourSplit.lean": {
    "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 2
   },
   "QOU/Nuclear/ImQCannotSupplyEllipticGenerator.lean": {
    "field-tactic": 1
@@ -1554,8 +1552,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/QDimNormalisation.lean": {
-   "field-class": 3,
-   "field-tactic": 2
+   "field-class": 3
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "field-class": 2,
@@ -1580,8 +1577,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
-   "field-class": 5,
-   "field-tactic": 2
+   "field-class": 5
   },
   "QOU/Nuclear/ThomaeJacksonCoulombAndAlphaTunneling.lean": {
    "field-class": 5,
@@ -1602,8 +1598,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/WeightSpaceMarkov.lean": {
-   "field-class": 1,
-   "field-tactic": 15
+   "field-class": 1
   },
   "QOU/Nuclear/WeightSpaceNucleon.lean": {
    "field-class": 1,

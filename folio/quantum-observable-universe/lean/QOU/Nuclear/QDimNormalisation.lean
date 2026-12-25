@@ -121,8 +121,8 @@ theorem qdim_normalisation_five (q : R) (hq : q ≠ 0) :
       = (q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5)
         + 4 * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)
         + 5 * (q + q⁻¹) := by
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (5*(q + q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2 + 2)) * e
 
 /-- **`[2]⁶ = [7] + 5[5] + 9[3] + 5[1]`.** Coefficients `1, 5, 9, 5` are
 `ballot 6 0, 1, 2, 3`. -/
@@ -132,8 +132,9 @@ theorem qdim_normalisation_six (q : R) (hq : q ≠ 0) :
         + 5 * (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
         + 9 * (q ^ 2 + 1 + q⁻¹ ^ 2)
         + 5 * 1 := by
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (6*q^4 + 15*q^3*q⁻¹ + 20*q^2*q⁻¹^2 + 15*q^2 + 15*q*q⁻¹^3 + 20*q*q⁻¹
+      + 6*q⁻¹^4 + 15*q⁻¹^2 + 20) * e
 
 end SmallCases
 
