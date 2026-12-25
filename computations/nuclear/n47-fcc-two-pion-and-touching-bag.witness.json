@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:35:52.928110+00:00",
-  "commitSha": "f03f44c47063e33bcb7b5aba38359d9df37fbc36",
+  "computedAt": "2026-12-25T12:54:43.436780+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_7_defects_zero",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1872,
+  "durationMs": 118,
   "computation": "n47-fcc-two-pion-and-touching-bag",
   "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
-  "scriptHash": "1712d7a4a77b",
-  "scriptCommitSha": "f03f44c47063e33bcb7b5aba38359d9df37fbc36",
+  "scriptHash": "32a64779cda5",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -136,7 +136,7 @@
     },
     "non_circular_upstream_qou_inputs_85dps": {
       "note": "Strictly zero RMF (#18928/#18975) inputs; pure hadron/substrate QOU witnesses only.",
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "hbar_c_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
       "m_pi_pm_MeV_Cal_pi": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
       "m_p_MeV_Cal_q": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",

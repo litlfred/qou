@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:43:58.584282+00:00",
-  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "computedAt": "2026-12-25T12:54:36.542830+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "trace-ratio identity: alpha_EM=h^2/(q dq9 dq10) is 1/(q[9]_q[10]_q)",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 61,
   "computation": "alpha-basis-knot-couplings",
   "scriptFile": "alpha_basis_knot_couplings.py",
-  "scriptHash": "6a6da31c64cb",
-  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "scriptHash": "5fa23fbccc5e",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -49,14 +49,14 @@
   "contentBlock": "prop:alpha-em-categorical-trace-ratio",
   "data": {
     "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
-    "h": "0.209060298795639315430846213129674943859757495263024555381696054458976",
+    "h": "0.2090602987956393154308462131296749438597574952630245553816960544589759",
     "basis_knots": {
       "T_2_3": {
         "strand": 2,
         "k_eff": 3,
         "force": "electromagnetic (= alpha_EM particle, trefoil)",
         "qbracket": "3.04370620853252198940201933567738830976821396071350610903595079685529",
-        "delta_q": "0.6363181294019515139253712488142545739471077114432856525408475083536772"
+        "delta_q": "0.636318129401951513925371248814254573947107711443285652540847508353677"
       },
       "T_2_5": {
         "strand": 2,
@@ -69,22 +69,22 @@
         "strand": 2,
         "k_eff": 7,
         "force": "charm / 3rd generation",
-        "qbracket": "7.625342037132496956701417629892559246231369862099751206274393560130806",
-        "delta_q": "1.594156284701868797602245650114350220181861076834695654333573384122148"
+        "qbracket": "7.625342037132496956701417629892559246231369862099751206274393560130805",
+        "delta_q": "1.594156284701868797602245650114350220181861076834695654333573384122147"
       },
       "T_2_9": {
         "strand": 2,
         "k_eff": 9,
         "force": "strong binding (force-carrier)",
         "qbracket": "10.3635175881448146154760052356181233360487736351127375694972183228255",
-        "delta_q": "2.166600083551418249953243795422177917535904294209919408659280265148226"
+        "delta_q": "2.166600083551418249953243795422177917535904294209919408659280265148225"
       },
       "T_3_5": {
         "strand": 3,
         "k_eff": 10,
         "force": "weak / beta-decay (force-carrier; Rosso-Jones->[10])",
         "qbracket": "11.89427522820016978504740777238092244938011281391924746506418488888182",
-        "delta_q": "2.486620733165098499023862223672432009639190308674340629266773293231987"
+        "delta_q": "2.486620733165098499023862223672432009639190308674340629266773293231986"
       },
       "T_3_4": {
         "strand": 3,
@@ -94,9 +94,9 @@
       }
     },
     "inv_alpha_em_bare": "136.8232088535825843080461054044414784949299951797473600635303837071519",
-    "trace_ratio_check": "0.007308701560055656891420380639412235606267646151677753333843048344441257",
+    "trace_ratio_check": "0.007308701560055656891420380639412235606267646151677753333843048344441259",
     "codata_inv_alpha": "137.035999177",
-    "bare_residual_rel": "-0.001552806012254991681308216448781222762025680502931893738744306896250931",
+    "bare_residual_rel": "-0.001552806012254991681308216448781222762025680502931893738744306896251168",
     "finding": "The alpha_{basis-knot} family is founded on the pre-archimedean q-dimension decorations delta_q(T_{2,k}) = q^k-q^-k = h[k]_q (no pi). alpha_EM := alpha_{T_2_3} bare = 1/(q[9]_q[10]_q) (the e_- sinh Hopf coupling), residual -1.55e-3. The pi corrections are the archimedean image of the Hopf/e_-/sinh channel (= the van der Waals channel); the no-pi optimization is their pre-archimedean sinh/q source. Open: 3-strand T_{3,4} Rosso-Jones exponent; the per-force alpha_K assembly (which carriers mediate which force)."
   },
   "q0Anchor": "proton",
