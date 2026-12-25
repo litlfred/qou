@@ -1,0 +1,285 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T00:09:14.479308+00:00",
+  "commitSha": "5bf5ce79a0ede23a53329f1c88f3b03c929dec63",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "qed_schwinger_petermann_laporta_alternating_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.qed_3loop_alternating_bracket"
+    },
+    {
+      "name": "qed_petermann_A1_4_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.schwinger_positive_and_petermann_reduces_below_schwinger"
+    },
+    {
+      "name": "qed_laporta_remiddi_A1_6_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.qed_3loop_alternating_bracket"
+    },
+    {
+      "name": "qed_3loop_factorization_identity",
+      "computed": "0.002319304462537516575633234622402462226853838140895305488542428743607665436840641273330",
+      "expected": "0.002319304462537516575633234622402462226853838140895305488542428743607665436840641273330",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.schwinger_petermann_cleared_identity"
+    },
+    {
+      "name": "lepton_ew_1loop_mass_squared_scaling_exact",
+      "computed": "5.086375301502906573887528857229697990485258459660053617335345957000438172915697333183e-16",
+      "expected": "5.086375301502906573887528857229697990485258459660053617335345957000438172915697333183e-16",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.lepton_mass_scaling_a_ew_ratio"
+    },
+    {
+      "name": "amu_ew_1loop_gauge_positive_and_above_quarter_angle_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.amu_ew_one_loop_strictly_positive"
+    },
+    {
+      "name": "amu_ew_1loop_higgs_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.amu_ew_higgs_one_loop_positive"
+    },
+    {
+      "name": "amu_ew_2loop_reduces_1loop_stays_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.amu_ew_two_loop_reduces_one_loop"
+    },
+    {
+      "name": "amu_hvp_linear_separation_exact",
+      "computed": "2.300000000000000000000000000000000000000000000000000000000000000000000000000000000000e-9",
+      "expected": "2.300000000000000000000000000000000000000000000000000000000000000000000000000000000000e-9",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.amu_decomposition_transparency"
+    },
+    {
+      "name": "jk_phase_space_polynomial_expansion_exact",
+      "computed": "0.8792090853598945848486398814581349684860175683190513587275815335929977957434222681542",
+      "expected": "0.8792090853598945848486398814581349684860175683190513587275815335929977957434222681542",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.jk_phase_space_expansion_and_factor"
+    },
+    {
+      "name": "jk_phase_space_in_open_unit_interval",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.jk_phase_space_positive_on_unit_interval"
+    },
+    {
+      "name": "jk_phase_space_strictly_decreasing_in_y",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.jk_phase_space_strictly_decreasing"
+    },
+    {
+      "name": "top_width_born_sqrt2_cancellation_exact",
+      "computed": "1.478908177911215662741755791418674067375700015071727554352814601029203378623324345679",
+      "expected": "1.478908177911215662741755791418674067375700015071727554352814601029203378623324345679",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.top_width_born_sqrt2_cancellation"
+    },
+    {
+      "name": "top_width_finite_mb_reduces_born",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.jk_finite_mb_reduces_to_massless"
+    },
+    {
+      "name": "top_width_qcd_1loop_strictly_reduces_born",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.top_width_qcd_correction_reduces_born"
+    },
+    {
+      "name": "top_width_helicity_fractions_sum_one_exact",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "LeptonGMinus2AndTopWidthBridge.top_width_helicity_fractions_sum_one"
+    },
+    {
+      "name": "top_width_longitudinal_W_dominates_left_handed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.top_width_helicity_fractions_sum_one"
+    },
+    {
+      "name": "top_width_nnlo_ew_positive_below_born",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonGMinus2AndTopWidthBridge.wave5_lepton_g2_and_top_width_consequences"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 57,
+  "computation": "lepton-gminus2-and-top-width-bridge",
+  "scriptFile": "lepton_gminus2_and_top_width_bridge_probe.py",
+  "scriptHash": "72052374d10b",
+  "scriptCommitSha": "5bf5ce79a0ede23a53329f1c88f3b03c929dec63",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/lepton_gminus2_and_top_width_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/lepton_gminus2_and_top_width_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of QOU/StandardModel/LeptonGMinus2AndTopWidthBridge.lean: zero-fit electron a_e, muon a_mu^{QED+EW} (with transparent HVP/HLbL separation), and top-quark width Gamma_t atop Form C 1/alpha (#18950), promoted sigma=-1 v_weak (#18946), custodial m_H (#18929), 2L m_t (#18944), 2L ACFW/Plancherel M_W (#18954), and CKM |V_tb| (#18921).",
+  "parameters": {
+    "work_dps": 105,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.LeptonGMinus2AndTopWidthBridge",
+    "sympy_stage_t2_defects": {
+      "jk_expansion_defect": 0,
+      "jk_one_minus_f_defect": 0,
+      "jk_difference_identity_defect": 0,
+      "jk_massless_limit_defect": 0,
+      "qed_factorization_defect": 0,
+      "amu_hvp_separation_defect": 0,
+      "amu_ew_quarter_min_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_W_2L_acfw_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+      "M_W_plancherel_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "V_tb_pure_q0": "0.9991883715970297752138839581318256771468212987034567270306808151337562110523739583332",
+      "V_tb_q0_framed": "0.9990578920228001600329841770913257144351941352322207727392487955109186263904659552238",
+      "alpha_s_mt": "0.1085591947758856794994463317601634154269954682249538261215824757450567454395130824527"
+    },
+    "electron_ae_bridge_85dps": {
+      "A1_2_Schwinger": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "A1_4_Petermann_Sommerfield": "-0.3284789655791937845821728169648923924111192986796278218945275875116206743644935532408",
+      "A1_6_Laporta_Remiddi": "1.181241456587200006274753982212877853368789390932131668957200115786422744661665278098",
+      "a_e_1L_Schwinger": "0.00116140973212567437",
+      "a_e_2L": "0.00115963742706512566",
+      "a_e_3L": "0.00115965223126875829",
+      "a_e_5L_univ": "0.00115965217605632728",
+      "a_e_QED_mass_dep": "2.7217569720793e-12",
+      "a_e_EW_1L": "4.5561765397669e-14",
+      "a_e_QED_plus_EW_zero_had": "0.001159652178823646014160579100934305890059197215508968092007074700971941563552440022522",
+      "a_e_QED_EW_plus_ext_had": "0.001159652180516646014160579100934305890059197215508968092007074700971941563552440022522",
+      "pull_sigma_vs_Fan2023": "-0.56426142953401",
+      "rel_err_ppb_vs_Fan2023": "-0.063255161389944"
+    },
+    "muon_amu_qed_ew_bridge_85dps": {
+      "A2_4_mu_e_Elend_Passera": "1.0942582601809",
+      "A2_4_mu_tau_LMS93": "7.8122996725184e-5",
+      "a_mu_QED_5L_times_1e11": "116584718.81875",
+      "a_mu_EW_1L_gauge_times_1e11": "194.79077480338",
+      "a_mu_EW_1L_higgs_times_1e11": "0.0021575822624558",
+      "a_mu_EW_1L_total_times_1e11": "194.79293238564",
+      "a_mu_EW_1L_plus_2L_CKM_times_1e11": "153.59293238564",
+      "a_mu_QED_plus_EW_85dps": "0.001165848724116816889120512000929630278838061157853542789939257847580367700688423476254",
+      "comparison_with_ext_HVP_WP2020_times_1e11": "116591809.41168",
+      "comparison_with_ext_HVP_BMW_times_1e11": "116592039.41168",
+      "Delta_a_mu_exp_minus_WP2020_times_1e11": "249.58831831109",
+      "Delta_a_mu_exp_minus_BMW_times_1e11": "19.588318311088"
+    },
+    "top_width_bridge_85dps": {
+      "y_MW2_over_mt2": "0.2169612915936449783573381826483791385205621490531844846553739256307700783480943428068",
+      "jk_phase_space_f_y": "0.8792090853598945848486398814581349684860175683190513587275815335929977957434222681542",
+      "Gamma_t_Born_mb0_GeV": "1.478908177911215662741755791418674067375700015071727554352814601029203378623324345679",
+      "Gamma_t_Born_finite_mb_GeV": "1.474854148556324653602048131901183572546879807855155198882902688430073619650685191364",
+      "arm1_Gamma_t_NLO_JK_asym_GeV": "1.339913304835134556179235084885288591288275542800248155291836447024347190641290661356",
+      "arm1_Gamma_t_NLO_JK_mb_GeV": "1.336240292573830550744439482367142628209139949056971654560151331234370438448638497558",
+      "arm2_Gamma_t_NNLO_QCD_NLO_EW_GeV": "1.324911026031005958735489835990659699049885879588408959621992428589010924740158551890",
+      "arm3_Gamma_t_NNNLO_CCGM_GeV": "1.307902158871915192017661132164988262933091257559857871606098084272204800104633036935",
+      "Born_helicity_f0": "0.69738771934062",
+      "Born_helicity_fL": "0.30261228065938",
+      "arm1_pull_sigma_vs_PDG2024": "-0.53391130109910",
+      "arm2_pull_sigma_vs_PDG2024": "-0.63392649312663",
+      "arm2_pull_sigma_vs_CMS": "-0.31899067244540",
+      "arm3_pull_sigma_vs_PDG2024": "-0.74731894085390",
+      "arm3_pull_sigma_vs_CMS": "-0.47361673752804"
+    },
+    "comparison_boundary_experimental": {
+      "Fan2023_a_e": "0.00115965218059",
+      "Fan2023_a_e_unc": "0.00000000000013",
+      "WP2020_a_mu_QED_times_1e11": "116584718.93",
+      "WP2020_a_mu_EW_times_1e11": "153.6",
+      "WP2020_a_mu_EW_unc_times_1e11": "1.0",
+      "FNAL_BNL_2023_a_mu_times_1e11": "116592059",
+      "FNAL_BNL_2023_a_mu_unc_times_1e11": "22",
+      "PDG2024_Gamma_t_GeV": "1.42",
+      "PDG2024_Gamma_t_unc_hi_GeV": "0.19",
+      "PDG2024_Gamma_t_unc_lo_GeV": "0.15",
+      "CMS_Gamma_t_GeV": "1.36",
+      "ATLAS_f0_W_helicity": "0.684",
+      "ATLAS_fL_W_helicity": "0.318"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513800000000000000000000000000000000000"
+}
