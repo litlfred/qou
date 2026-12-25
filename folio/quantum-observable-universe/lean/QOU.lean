@@ -4731,6 +4731,7 @@ import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
 import QOU.Spacetime.OpenInterfaceClosures
+import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
@@ -12670,6 +12671,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
 
 import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
+import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
