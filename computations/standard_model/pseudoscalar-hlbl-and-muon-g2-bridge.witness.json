@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:47:34.658879+00:00",
-  "commitSha": "3f2a0e629afa5227c817c973c05f6f27460508ff",
+  "computedAt": "2026-12-25T09:30:20.386180+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "assertions": [
     {
       "name": "All 7 SymPy exact HLbL, ABJ-proportionality, FKS sum-rule, and Jacobian identities have zero defect",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
       "source": "python-flint 125-dps certified ball arithmetic"
+    },
+    {
+      "name": "F29 Wave-9 QOU substrate F_{P gamma gamma}(0,0) anomaly normalizations match across pi0, eta, eta' (< 1e-80)",
+      "computed": "2.90898000294229501065612718604919608897703171789133201075081e-89",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 180,
+  "durationMs": 68,
   "computation": "pseudoscalar-hlbl-and-muon-g2-bridge",
   "scriptFile": "pseudoscalar_hlbl_and_muon_g2_bridge_probe.py",
-  "scriptHash": "8b15138d000e",
-  "scriptCommitSha": "3f2a0e629afa5227c817c973c05f6f27460508ff",
+  "scriptHash": "47c76ab5d2b1",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -132,8 +140,21 @@
       "audit_doc": "docs/audits/2026-12-24-pseudoscalar-hlbl-and-muon-g2-bridge.md",
       "upstream_witnesses": [
         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
-        "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json"
+        "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
       ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "hlbl_pseudoscalar_pole_weight_hierarchy",
+        "hlbl_three_tier_pole_ordering"
+      ],
+      "F_pi0_gg_0_abs_diff": "9.03172979644e-90",
+      "F_eta_gg_0_abs_diff": "2.90898000294e-89",
+      "F_etap_gg_0_abs_diff": "2.24179594063e-89",
+      "max_cross_check_abs_diff": "2.90898000294e-89"
     },
     "sympy_exact_certificates": {
       "all_zero_defect": true,
@@ -217,7 +238,7 @@
       "out_dps": 85,
       "max_arb_ball_radius": "1.20780e-104"
     },
-    "elapsed_ms": 69844
+    "elapsed_ms": 10355
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
