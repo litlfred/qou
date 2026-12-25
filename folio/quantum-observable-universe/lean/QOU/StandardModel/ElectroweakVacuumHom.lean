@@ -4,6 +4,9 @@ import HeckeTemperleyLieb.KaroubiTLBraided
 import HeckeTemperleyLieb.KaroubiTLDecomp
 import QOU.StandardModel.ElectroweakVacuumCount
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.StandardModel.ElectroweakVacuumHom` — `Hom(𝟙, V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇) ≅ K²`
 
@@ -83,10 +86,11 @@ theorem Uh_whisker (l a r j : ℕ) (h : j + 1 < a) :
 
 /-- `pₛ` kills every generator on its own `s + 1` strands: `Uⱼ ≫ pₛ = toEnd(pₛ eⱼ) = 0`. -/
 theorem U_jw_zero {s j : ℕ} (hg : ∀ k ≤ s, IsUnit (qint δ (k + 1))) (hj : j + 1 < s + 1) :
-    Uh (δ := δ) (s + 1) j hj ≫ toEnd δ s (jw δ s) = 0 := by
+    Uh (δ := δ) (s + 1) j hj ≫ (toEnd δ s (jw δ s)).asHom = 0 := by
   have h0 := (jw_spec_of_isUnit (δ := δ) s hg).1 ⟨j, by omega⟩
-  rw [show Uh (δ := δ) (s + 1) j hj = toEnd δ s (e K δ adjFin ⟨j, by omega⟩) from
-    (toEnd_e δ s ⟨j, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+  rw [show Uh (δ := δ) (s + 1) j hj = (toEnd δ s (e K δ adjFin ⟨j, by omega⟩)).asHom from
+    congrArg End.asHom (toEnd_e δ s ⟨j, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+  rfl
 
 /-- A generator killed by `Q` stays killed when strands are put to the right: if `Uⱼ ≫ Q = 0` then
 `Uⱼ ≫ (Q ⊗ g) = 0` on `a + r` strands. -/
@@ -226,13 +230,14 @@ theorem EndsInU.tens_left {l a : ℕ} {I : ℕ → Prop} {h : obj δ a ⟶ obj �
 /-- **The projector is the identity plus terms ending in a generator.** -/
 theorem jw_eq_id_add {s : ℕ} (hg : ∀ k ≤ s, IsUnit (qint δ (k + 1))) :
     ∃ R, EndsInU (s + 1) (fun i => i + 1 < s + 1) R ∧
-      toEnd δ s (jw δ s) = 𝟙 (obj δ (s + 1)) + R := by
+      (toEnd δ s (jw δ s)).asHom = 𝟙 (obj δ (s + 1)) + R := by
   obtain ⟨ys, hys⟩ := aug_expand (δ := δ) (jw δ s)
-  refine ⟨∑ j : Fin s, toEnd δ s (ys j) ≫ Uh (s + 1) j.val (by omega),
-    EndsInU.sum Finset.univ (fun j : Fin s => toEnd δ s (ys j) ≫ Uh (s + 1) j.val (by omega))
+  refine ⟨∑ j : Fin s, (toEnd δ s (ys j)).asHom ≫ Uh (s + 1) j.val (by omega),
+    EndsInU.sum Finset.univ (fun j : Fin s => (toEnd δ s (ys j)).asHom ≫ Uh (s + 1) j.val (by omega))
       fun j _ => .gen _ _ (by omega), ?_⟩
   conv_lhs => rw [hys]
-  rw [QOU.HeckeTemperleyLieb.KaroubiTLJW.augmentation_jw s hg, map_one, map_add, map_one, map_sum]
+  rw [QOU.HeckeTemperleyLieb.KaroubiTLJW.augmentation_jw s hg, map_one, map_add, map_one, map_sum,
+    End.add_asHom, End.one_asHom, End.sum_asHom]
   refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun j _ => ?_)
   rw [toEnd_mul, toEnd_e]
 
@@ -299,8 +304,8 @@ noncomputable abbrev carrierObj : Karoubi (TLCat K δ) := ((S hg 1 ⊗ S hg 3) �
 
 /-- The idempotent of the carrier object, as a morphism on 16 strands. -/
 theorem carrierObj_p : (carrierObj hg).p =
-    tensL δ (tensL δ (tensL δ (toEnd δ 0 (jw δ 0)) (toEnd δ 2 (jw δ 2))) (toEnd δ 4 (jw δ 4)))
-      (toEnd δ 6 (jw δ 6)) := rfl
+    tensL δ (tensL δ (tensL δ ((toEnd δ 0 (jw δ 0)).asHom) ((toEnd δ 2 (jw δ 2)).asHom)) ((toEnd δ 4 (jw δ 4)).asHom))
+      ((toEnd δ 6 (jw δ 6)).asHom) := rfl
 
 include hg in
 /-- The generator on two neighbouring top points of one block of the carrier object is killed by
@@ -312,18 +317,18 @@ theorem carrier_U_zero {i : ℕ} (hi : i + 1 < 16)
   rcases hb with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
   · obtain ⟨j, rfl⟩ : ∃ j, i = 1 + j := ⟨i - 1, by omega⟩
     have e1 := U_jw_zero (δ := δ) (s := 2) (j := j) (hgB hg 2) (by omega)
-    have e2 := U_tensL_left_zero (l := 1) (by omega) e1 (toEnd δ 0 (jw δ 0))
-    have e3 := U_tensL_right_zero (r := 5) (by omega) e2 (toEnd δ 4 (jw δ 4))
-    exact U_tensL_right_zero (r := 7) (by omega) e3 (toEnd δ 6 (jw δ 6))
+    have e2 := U_tensL_left_zero (l := 1) (by omega) e1 ((toEnd δ 0 (jw δ 0)).asHom)
+    have e3 := U_tensL_right_zero (r := 5) (by omega) e2 ((toEnd δ 4 (jw δ 4)).asHom)
+    exact U_tensL_right_zero (r := 7) (by omega) e3 ((toEnd δ 6 (jw δ 6)).asHom)
   · obtain ⟨j, rfl⟩ : ∃ j, i = 4 + j := ⟨i - 4, by omega⟩
     have e1 := U_jw_zero (δ := δ) (s := 4) (j := j) (hgB hg 4) (by omega)
     have e2 := U_tensL_left_zero (l := 1 + 3) (by omega) e1
-      (tensL δ (toEnd δ 0 (jw δ 0)) (toEnd δ 2 (jw δ 2)))
-    exact U_tensL_right_zero (r := 7) (by omega) e2 (toEnd δ 6 (jw δ 6))
+      (tensL δ ((toEnd δ 0 (jw δ 0)).asHom) ((toEnd δ 2 (jw δ 2)).asHom))
+    exact U_tensL_right_zero (r := 7) (by omega) e2 ((toEnd δ 6 (jw δ 6)).asHom)
   · obtain ⟨j, rfl⟩ : ∃ j, i = 9 + j := ⟨i - 9, by omega⟩
     have e1 := U_jw_zero (δ := δ) (s := 6) (j := j) (hgB hg 6) (by omega)
     exact U_tensL_left_zero (l := 1 + 3 + 5) (by omega) e1
-      (tensL δ (tensL δ (toEnd δ 0 (jw δ 0)) (toEnd δ 2 (jw δ 2))) (toEnd δ 4 (jw δ 4)))
+      (tensL δ (tensL δ ((toEnd δ 0 (jw δ 0)).asHom) ((toEnd δ 2 (jw δ 2)).asHom)) ((toEnd δ 4 (jw δ 4)).asHom))
 
 /-- The two admissible diagrams `0 → 16` (H2d). -/
 def carrierD1 : TLDiagram 0 16 := mkD 0 16 carrierPi1 carrierPi1_valid.1 carrierPi1_valid.2.1
