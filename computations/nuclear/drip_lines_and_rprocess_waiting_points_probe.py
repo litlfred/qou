@@ -691,6 +691,45 @@ def main() -> int:
             source="QOU.Nuclear.NuclearDripLinesAndRProcessPeaks Wave-8 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published experimental nuclear drip-line and solar r-process abundance "
+                "peak benchmarks isolated for post-prediction comparison only (Owner Ruling #23); "
+                "never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)",
+                "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 030001, 2021)",
+                "ENSDF / NNDC nuclear drip-line evaluations",
+                "RIKEN BigRIPS 60Ca discovery (Tarasov et al., PRL 121, 022501, 2018)",
+                "Solar r-process waiting-point peaks (Dillmann et al., PRL 91, 162503, 2003; Sneden, Cowan & Gallino, ARAA 46, 241, 2008; Cowan et al., RMP 93, 015002, 2021)",
+            ],
+            "drip_line_benchmarks": {
+                sym: {
+                    "Z": info["Z"],
+                    "exp_p_drip_N": info["exp_p_drip_N"],
+                    "exp_n_drip_N": info["exp_n_drip_N"],
+                    "provenance": info["note"],
+                    "role": "experimental_comparison_target_only",
+                }
+                for sym, info in DRIP_LINE_BENCHMARKS.items()
+            },
+            "solar_rprocess_peaks": {
+                pk: {
+                    "N_magic": info["N_magic"],
+                    "solar_A_peak": info["solar_A_peak"],
+                    "canonical_waiting_point": info["canonical_waiting_point"],
+                    "citation": info["reference"],
+                    "role": "experimental_comparison_target_only",
+                }
+                for pk, info in SOLAR_RPROCESS_PEAKS.items()
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print("\n--- Drip Lines (p-drip / n-drip) ---")
