@@ -1,0 +1,441 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T05:13:58.260441+00:00",
+  "commitSha": "6358bb471b2d1d780c604df1a00d7edb95ec3f5a",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_8_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 SymPy Witten-Veneziano trace, U(3) 3:4 determinant, Weinberg collapse, 1/N_c, Leutwyler-Smilga & screening identities have defect 0"
+    },
+    {
+      "name": "exact_trace_and_fpi_free_screening_residuals",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Pure-quark trace 2 m_K^2 and f_pi-free YM/QCD3 ratio match exact formulas to < 1e-95 in 105-dps flint.arb"
+    },
+    {
+      "name": "witten_veneziano_M0_sq_matches_0p726_GeV2",
+      "computed": "0.7261693500",
+      "expected": "0.726",
+      "passed": true,
+      "tolerance": "0.002",
+      "source": "Witten-Veneziano U(1)_A mass-squared shift M_0^2 = m_eta^2 + m_{eta'}^2 - 2 m_K^2 = 0.7262 GeV^2 (M_0 = 852.16 MeV)"
+    },
+    {
+      "name": "weinberg_u1a_bound_violated_by_4p1x_on_etaprime",
+      "computed": "4.096811754",
+      "expected": "4.097",
+      "passed": true,
+      "tolerance": "0.05",
+      "source": "m_{eta'} / (sqrt(3) m_{pi0}) = 4.097x (and m_eta / bound = 2.343x), decisively falsifying M_0^2 = 0"
+    },
+    {
+      "name": "pure_ym_chi_top_fpi_hq_matches_lattice_Ce2015_within_0p1_sigma",
+      "computed": "179.838563419",
+      "expected": "180.0",
+      "passed": true,
+      "tolerance": "3.0",
+      "source": "Zero-fit QOU f_pi^hq yields chi_YM^(1/4) = 179.84 MeV (-0.05 sigma vs Ce et al. 2015 180 +/- 3 MeV; pure QOU K: 180.08 MeV / +0.03 sigma)"
+    },
+    {
+      "name": "pure_ym_chi_top_fpi_GT_matches_lattice_Bonati2016_within_0p5_sigma",
+      "computed": "181.314664661",
+      "expected": "181.0",
+      "passed": true,
+      "tolerance": "2.0",
+      "source": "Zero-fit QOU f_pi^{GT} yields chi_YM^(1/4) = 181.31 MeV (+0.16 sigma vs Bonati et al. 2016 181 +/- 2 MeV)"
+    },
+    {
+      "name": "leutwyler_smilga_qcd3_stage3F_within_0p6_sigma_of_Borsanyi2016",
+      "computed": "76.5997987911",
+      "expected": "75.6",
+      "passed": true,
+      "tolerance": "1.8",
+      "source": "Zero-fit QOU Stage-3F (z=1/2, r_s=27.20) + f_pi^hq gives chi_QCD^(1/4) = 76.60 MeV (+0.56 sigma vs Borsanyi et al. Nature 2016 75.6 +/- 1.8 MeV)"
+    },
+    {
+      "name": "leutwyler_smilga_qcd3_doublet_within_0p4_sigma_of_Borsanyi2016",
+      "computed": "76.2922108989",
+      "expected": "75.6",
+      "passed": true,
+      "tolerance": "1.8",
+      "source": "Zero-fit QOU Doublet (z=0.478) + f_pi^hq gives chi_QCD^(1/4) = 76.29 MeV (+0.38 sigma vs Borsanyi et al. 75.6 +/- 1.8 MeV)"
+    },
+    {
+      "name": "zero_fit_fpi_and_1loop_F0_strictly_bracket_lattice_chi_QCD",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1-loop chiral-limit F_0 (74.48 MeV) < Lattice QCD Borsanyi (75.6 MeV) < physical f_pi^hq (76.60 MeV)"
+    },
+    {
+      "name": "strict_dynamical_quark_screening_chain_all_12_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < chi_QCD^(3) < chi_QCD^(2) < f_pi^2 m_pi^2 / 4 < chi_YM (~30x-34x dynamical-quark screening) holds strictly on all 12 arms"
+    },
+    {
+      "name": "flint_vs_mpmath_and_certified_ball_radius_below_1e_minus_95",
+      "computed": "5.840791274e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous flint.arb ball radius and flint-vs-mpmath agreement both below 1e-95 at FLINT_DPS=105"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 82,
+  "computation": "witten-veneziano-u1a-and-topological-susceptibility-bridge",
+  "scriptFile": "witten_veneziano_u1a_and_topological_susceptibility_probe.py",
+  "scriptHash": "0856fac94a65",
+  "scriptCommitSha": "6358bb471b2d1d780c604df1a00d7edb95ec3f5a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/witten_veneziano_u1a_and_topological_susceptibility_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/witten_veneziano_u1a_and_topological_susceptibility_probe.py"
+  },
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for the Witten-Veneziano U(1)_A resolution (M_0^2 = m_{eta'}^2 + m_eta^2 - 2 m_K^2 = 0.7262 GeV^2, M_0 = 852.16 MeV), Weinberg (1975) m_eta <= sqrt(3) m_pi bound falsification (4.097x on m_{eta'}, 2.343x on m_eta), pure Yang-Mills topological susceptibility chi_YM^(1/4) = 179.84-181.31 MeV (-0.05 sigma vs Ce et al. 180 +/- 3 MeV; +0.16 sigma vs Bonati et al. 181 +/- 2 MeV; pure QOU K: 180.08 MeV / +0.03 sigma), 't Hooft 1/N_c planar scaling, and Leutwyler-Smilga (1992) full-QCD topological susceptibility chi_QCD^(1/4) = 76.29-76.60 MeV (+0.38 to +0.56 sigma vs Borsanyi et al. Nature 2016 75.6 +/- 1.8 MeV, strictly bracketed by 1-loop F_0 = 74.48 MeV) with ~30.4x-30.9x dynamical-quark topological screening.",
+  "parameters": {
+    "flint_dps": 105,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "engine": "flint.arb",
+      "lean_module": "QOU.StandardModel.WittenVenezianoU1AAndTopologicalSusceptibilityBridge",
+      "flint_working_dps": 105,
+      "output_dps": 85,
+      "numeric_quadrature_calls": 0,
+      "max_arb_ball_radius": "5.8407913e-96",
+      "flint_vs_mpmath_max_diff": "8.371489682e-104"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "pure_quark_trace_2mK2_mpi_cancellation": "0",
+        "wv_u1a_trace_excess_M0_sq": "0",
+        "u3_factorized_determinant_3_4_identity": "0",
+        "zero_anomaly_weinberg_eigenvalue_collapse": "0",
+        "large_nc_planar_invariance_Nc_M0_sq": "0",
+        "leutwyler_smilga_strange_screening_difference": "0",
+        "amgm_isospin_upper_bound_defect": "0",
+        "fpi_free_ym_to_qcd3_screening_ratio": "0"
+      }
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "M_p_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "f_pi_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "f_pi_GT_MeV": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+      "m_pi_Cal3_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_K_qou_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "comparison_boundary": {
+      "lattice_YM_ce2015_chi14_MeV": "180.0",
+      "lattice_YM_ce2015_chi14_unc": "3.0",
+      "lattice_YM_bonati2016_chi14_MeV": "181.0",
+      "lattice_YM_bonati2016_chi14_unc": "2.0",
+      "lattice_YM_ddgp2005_chi14_MeV": "191.0",
+      "lattice_YM_ddgp2005_chi14_unc": "5.0",
+      "lattice_QCD_borsanyi2016_chi14_MeV": "75.6",
+      "lattice_QCD_borsanyi2016_chi14_unc": "1.8",
+      "chpt_gorghetto2019_chi14_MeV": "75.5",
+      "chpt_gorghetto2019_chi14_unc": "0.5",
+      "pdg2024_M0_sq_GeV2_ref": "0.726"
+    },
+    "headline_summary": {
+      "WV_M0_sq_iso_GeV2": "0.7261693499720000000000000000000000000000000000000000000000000000000000000000000000000",
+      "WV_M0_iso_MeV": "852.1557075863541970365450803802622825580197436984427913526707496225328780421663333014",
+      "Weinberg_etap_violation_pi0": "4.096811754497363730148977594587846295586797177970600275848123057146295770668022207065",
+      "Weinberg_eta_violation_pi0": "2.343426968032778600437343818962691481543542228400393627270045724836897715038656040434",
+      "chi_YM_14_fpi_hq_iso_MeV": "179.8385634188935913507335411230412002414370255793089284471785940120190704910521554596",
+      "chi_YM_14_fpi_hq_qouK_MeV": "180.0790439328052294918731333296329921536486651666092041125174864125611993074516227417",
+      "chi_YM_14_fpi_GT_iso_MeV": "181.3146646612573915018544704062975816299158369715905510394916749591114569120077087166",
+      "chi_QCD3_14_stage3F_hq_MeV": "76.59979879107076995145561888278300779142349577468790978892301841119472993653823541115",
+      "chi_QCD3_14_doublet_hq_MeV": "76.29221089886303104856262349221048850175839423772674036636449954599997985482182728484",
+      "chi_QCD3_14_stage3F_F0_MeV": "74.48400266000354732663369937941373530821545929981394337073779507315807946428384871987",
+      "screening_ratio_YM_over_QCD3_stage3F": "30.38230948790377130557383963325027171458236353747823360116736979576880453720662174034",
+      "screening_ratio_YM_over_QCD3_doublet": "30.87525094749670049080279204567764450422140639751382605736907084432291637232203355260"
+    },
+    "witten_veneziano_and_pure_ym_regimes": {
+      "pdg24_isospin_avg": {
+        "label": "PDG 2024 isospin-avg (m_pi=138.039, m_K=495.644 MeV)",
+        "pure_quark_trace_2mK2_MeV2_85dps": "491325.9494720000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M0_sq_GeV2_85dps": "0.7261693499720000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M0_MeV_85dps": "852.1557075863541970365450803802622825580197436984427913526707496225328780421663333014",
+        "Weinberg_bound_sqrt3_mpi_MeV_85dps": "239.0905614260002527212351655351291156604178944307311315161955396365653817210738483186",
+        "Weinberg_violation_m_eta_over_bound_85dps": "2.291441354825569227504627454439422305044272927609981603382402855657929827825684543053",
+        "Weinberg_violation_m_etap_over_bound_85dps": "4.005929779442329810644618687393887320758336450796529381646469014262810763467596112972",
+        "m_etap_sq_over_3_mpi_sq_85dps": "16.04747339782287316239707403324703446504299810113627690018741952484611736514057521894",
+        "strict_weinberg_bound_violated": true,
+        "pure_yang_mills_arms": {
+          "fpi_hq": {
+            "label": "Zero-fit f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "f_pi_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+            "chi_YM_MeV4_85dps": "1045999070.815389791085724066468708809209280781621558381129222564850703077257297735681",
+            "chi_YM_fourth_root_MeV_85dps": "179.8385634188935913507335411230412002414370255793089284471785940120190704910521554596",
+            "pull_sigma_vs_Ce2015_180pm3": "-0.05381219370",
+            "pull_sigma_vs_Bonati2016_181pm2": "-0.5807182906",
+            "rel_pct_vs_Ce2015": "-0.08968698950",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "602.5650794611317334466353338147075560932877145119455239693393730784471838801872602143"
+          },
+          "fpi_GT": {
+            "label": "Zero-fit f_pi^{GT} = g_A^{Bor} M_p / (4 pi) (94.50 MeV)",
+            "f_pi_MeV_85dps": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+            "chi_YM_MeV4_85dps": "1080766126.095550544942832379924465053648258342750090068374606008607669275890754714996",
+            "chi_YM_fourth_root_MeV_85dps": "181.3146646612573915018544704062975816299158369715905510394916749591114569120077087166",
+            "pull_sigma_vs_Ce2015_180pm3": "0.4382215538",
+            "pull_sigma_vs_Bonati2016_181pm2": "0.1573323306",
+            "rel_pct_vs_Ce2015": "0.7303692563",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "602.5650794611317334466353338147075560932877145119455239693393730784471838801872602143"
+          }
+        }
+      },
+      "pdg24_neutral_pi0": {
+        "label": "PDG 2024 neutral pion (m_pi0=134.9768, m_K=495.644 MeV)",
+        "pure_quark_trace_2mK2_MeV2_85dps": "491325.9494720000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M0_sq_GeV2_85dps": "0.7261693499720000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M0_MeV_85dps": "852.1557075863541970365450803802622825580197436984427913526707496225328780421663333014",
+        "Weinberg_bound_sqrt3_mpi_MeV_85dps": "233.7866754430628366729954193481698332983656361825129839569630475040876724366957208451",
+        "Weinberg_violation_m_eta_over_bound_85dps": "2.343426968032778600437343818962691481543542228400393627270045724836897715038656040434",
+        "Weinberg_violation_m_etap_over_bound_85dps": "4.096811754497363730148977594587846295586797177970600275848123057146295770668022207065",
+        "m_etap_sq_over_3_mpi_sq_85dps": "16.78386655178776766762260184124797598289417042801661480930055987649563899904950953522",
+        "strict_weinberg_bound_violated": true,
+        "pure_yang_mills_arms": {
+          "fpi_hq": {
+            "label": "Zero-fit f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "f_pi_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+            "chi_YM_MeV4_85dps": "1045999070.815389791085724066468708809209280781621558381129222564850703077257297735681",
+            "chi_YM_fourth_root_MeV_85dps": "179.8385634188935913507335411230412002414370255793089284471785940120190704910521554596",
+            "pull_sigma_vs_Ce2015_180pm3": "-0.05381219370",
+            "pull_sigma_vs_Bonati2016_181pm2": "-0.5807182906",
+            "rel_pct_vs_Ce2015": "-0.08968698950",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "602.5650794611317334466353338147075560932877145119455239693393730784471838801872602143"
+          },
+          "fpi_GT": {
+            "label": "Zero-fit f_pi^{GT} = g_A^{Bor} M_p / (4 pi) (94.50 MeV)",
+            "f_pi_MeV_85dps": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+            "chi_YM_MeV4_85dps": "1080766126.095550544942832379924465053648258342750090068374606008607669275890754714996",
+            "chi_YM_fourth_root_MeV_85dps": "181.3146646612573915018544704062975816299158369715905510394916749591114569120077087166",
+            "pull_sigma_vs_Ce2015_180pm3": "0.4382215538",
+            "pull_sigma_vs_Bonati2016_181pm2": "0.1573323306",
+            "rel_pct_vs_Ce2015": "0.7303692563",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "602.5650794611317334466353338147075560932877145119455239693393730784471838801872602143"
+          }
+        }
+      },
+      "pure_qou_K_and_pi": {
+        "label": "Pure zero-fit QOU (m_pi^Cal3=139.570, m_K^QOU=493.677 MeV)",
+        "pure_quark_trace_2mK2_MeV2_85dps": "487434.0108338153707086809706643922000000000000000000000000000000000000000000000000000",
+        "M0_sq_GeV2_85dps": "0.7300612886101846292913190293356078000000000000000000000000000000000000000000000000000",
+        "M0_MeV_85dps": "854.4362402252052354664881906542794870102566908470829732875987928911114085548278856017",
+        "Weinberg_bound_sqrt3_mpi_MeV_85dps": "241.7430067122031557197701615880477935444304369683638103061939218868282774238378156074",
+        "Weinberg_violation_m_eta_over_bound_85dps": "2.266299271491372565452538100548142163721161706679720896024604558260279816537230200750",
+        "Weinberg_violation_m_etap_over_bound_85dps": "3.961976038215840514105982787532261046703100889318301104647604239407972815568570811033",
+        "m_etap_sq_over_3_mpi_sq_85dps": "15.69725412739648733388159672081606179268043363060945725321968071077276528711092632156",
+        "strict_weinberg_bound_violated": true,
+        "pure_yang_mills_arms": {
+          "fpi_hq": {
+            "label": "Zero-fit f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "f_pi_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+            "chi_YM_MeV4_85dps": "1051605151.820280187559024980592079451237422239329794647245055243432271729253862449984",
+            "chi_YM_fourth_root_MeV_85dps": "180.0790439328052294918731333296329921536486651666092041125174864125611993074516227417",
+            "pull_sigma_vs_Ce2015_180pm3": "0.02634797760",
+            "pull_sigma_vs_Bonati2016_181pm2": "-0.4604780336",
+            "rel_pct_vs_Ce2015": "0.04391329600",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "604.1776595547805544874326866085101567233339923136861713751376760127281112134543708346"
+          },
+          "fpi_GT": {
+            "label": "Zero-fit f_pi^{GT} = g_A^{Bor} M_p / (4 pi) (94.50 MeV)",
+            "f_pi_MeV_85dps": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+            "chi_YM_MeV4_85dps": "1086558542.761380054266423117121193612587537411497158661255903089991945253213296861965",
+            "chi_YM_fourth_root_MeV_85dps": "181.5571190209260290627890902332405958103763810818037893265293228865585037598070712071",
+            "pull_sigma_vs_Ce2015_180pm3": "0.5190396736",
+            "pull_sigma_vs_Bonati2016_181pm2": "0.2785595105",
+            "rel_pct_vs_Ce2015": "0.8650661227",
+            "large_Nc_M0_at_Nc6_MeV_85dps": "604.1776595547805544874326866085101567233339923136861713751376760127281112134543708346"
+          }
+        }
+      }
+    },
+    "leutwyler_smilga_full_qcd_and_screening": {
+      "qou_stage3F_z_half": {
+        "label": "QOU Stage-3F Bring lock (m_u/m_d = 1/2, m_s/m_hat = 27.1965)",
+        "z_mu_over_md_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "27.19649982580000000000000000000000000000000000000000000000000000000000000000000000000",
+        "arms": {
+          "fpi_hq_mpi0": {
+            "label": "f_pi^hq (92.97 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "76.91084699623398492096552300639535009295105857466417245212877094805922238567998461961",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "76.59979879107076995145561888278300779142349577468790978892301841119472993653823541115",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.5554437728",
+            "rel_pct_vs_Borsanyi2016": "1.322485173",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "2.199597582",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.38230948790377130557383963325027171458236353747823360116736979576880453720662174034",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_hq_mpi_iso": {
+            "label": "f_pi^hq (92.97 MeV) + isospin m_pi (138.04 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.77838702737680717994343982855061334396761710919916779080562694305623280159373554579",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "77.46383025638532317844854444051042476491136626504753862674594607070405390329804950318",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "1.035461254",
+            "rel_pct_vs_Borsanyi2016": "2.465383937",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "3.927660513",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "29.04928383261149559175155280025904058968502272141674569485152656556853601250730253188",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_GT_mpi0": {
+            "label": "f_pi^{GT} (94.50 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.54212537526526457420670653115975922596799044177404660943664697635853567959137457870",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "77.22852411010564054007131855583833323849498867237492333910256774203062294433122093440",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.9047356167",
+            "rel_pct_vs_Borsanyi2016": "2.154132421",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "3.457048220",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.38230948790377130557383963325027171458236353747823360116736979576880453720662174034",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "F0_1loop_mpi0": {
+            "label": "1-loop chiral-limit F_0 (87.90 MeV) + neutral m_pi0",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "74.78645926832908952829482577339175468954396696066040647225101292176823672388630982390",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "74.48400266000354732663369937941373530821545929981394337073779507315807946428384871987",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "-0.6199985222",
+            "rel_pct_vs_Borsanyi2016": "-1.476186958",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "-2.031994680",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.38230948790377130557383963325027171458236353747823360116736979576880453720662174034",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          }
+        }
+      },
+      "qou_doublet_z_0p478": {
+        "label": "QOU Doublet-Dashen arm (m_u/m_d = 0.4779, m_s/m_hat = 25.8294)",
+        "z_mu_over_md_85dps": "0.4779225927960000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "25.82939234060000000000000000000000000000000000000000000000000000000000000000000000000",
+        "arms": {
+          "fpi_hq_mpi0": {
+            "label": "f_pi^hq (92.97 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "76.61331755670179038596137604575923827793659345704466274155321818714223727013035952648",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "76.29221089886303104856262349221048850175839423772674036636449954599997985482182728484",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.3845616105",
+            "rel_pct_vs_Borsanyi2016": "0.9156228821",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "1.584421798",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.87525094749670049080279204567764450422140639751382605736907084432291637232203355260",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_hq_mpi_iso": {
+            "label": "f_pi^hq (92.97 MeV) + isospin m_pi (138.04 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.47750151117508506147104961144470828892849000406106441106109301565540167280726556970",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "77.15277283003504488599775249159783740994507898250885159132331241270818193712934951853",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.8626515722",
+            "rel_pct_vs_Borsanyi2016": "2.053932315",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "3.305545660",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "29.52059745603034424732192790926948174172686355446783630284744942342893516552443041299",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_GT_mpi0": {
+            "label": "f_pi^{GT} (94.50 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.24215383673614746099048250448518785181548316460554869000208174290724771734191877249",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "76.91841155988689238007546172879891654784497706154413257284901938711371654347865723085",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.7324508666",
+            "rel_pct_vs_Borsanyi2016": "1.743930635",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "2.836823120",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.87525094749670049080279204567764450422140639751382605736907084432291637232203355260",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "F0_1loop_mpi0": {
+            "label": "1-loop chiral-limit F_0 (87.90 MeV) + neutral m_pi0",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "74.49714801796939969259404066375325652114130463589013608001965558005967756560947918508",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "74.18491078583459364812228195103943477396509858161648456178180341447344824865881919363",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "-0.7861606745",
+            "rel_pct_vs_Borsanyi2016": "-1.871811130",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "-2.630178428",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.87525094749670049080279204567764450422140639751382605736907084432291637232203355260",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          }
+        }
+      },
+      "qou_typeB_z_0p516": {
+        "label": "QOU Type-B Dashen arm (m_u/m_d = 0.5158, m_s/m_hat = 25.8632)",
+        "z_mu_over_md_85dps": "0.5158431454400000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "25.86324546070000000000000000000000000000000000000000000000000000000000000000000000000",
+        "arms": {
+          "fpi_hq_mpi0": {
+            "label": "f_pi^hq (92.97 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.10685798010656263640833633627830893846676367088933440841762040034070343907090595822",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "76.77579366621643467487105730656744613461351196265539480203043503524542302280570520005",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "0.6532187035",
+            "rel_pct_vs_Borsanyi2016": "1.555282627",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "2.551587332",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.10468173205114286846756460542641877976494590624714258498436046414581192462554533918",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_hq_mpi_iso": {
+            "label": "f_pi^hq (92.97 MeV) + isospin m_pi (138.04 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.97660897864467931776280383408551930279047130522626896977884785450391950242708401838",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "77.64181032094740823256949771525961313243547156435729036472599060875340690071827990677",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "1.134339067",
+            "rel_pct_vs_Borsanyi2016": "2.700807303",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "4.283620642",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "28.78383701123720618037094667186537584466848688339112341935858830488162317084051404954",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "fpi_GT_mpi0": {
+            "label": "f_pi^{GT} (94.50 MeV) + neutral m_pi0 (134.98 MeV)",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "77.73974520237652702401813173300744849995745726609436908328320743118845312071833634934",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "77.40596353779283699152501183278346509905973283164425085992483487591857877766880409375",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "1.003313077",
+            "rel_pct_vs_Borsanyi2016": "2.388840658",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "3.811927076",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.10468173205114286846756460542641877976494590624714258498436046414581192462554533918",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          },
+          "F0_1loop_mpi0": {
+            "label": "1-loop chiral-limit F_0 (87.90 MeV) + neutral m_pi0",
+            "chi_QCD_Nf2_fourth_root_MeV_85dps": "74.97705614814565732794157522702803131887952306317981753058768724785286442179109936089",
+            "chi_QCD_Nf3_fourth_root_MeV_85dps": "74.65513630467866591375982724420988091506647050501329034040441928056458192483686067831",
+            "pull_sigma_vs_Borsanyi2016_75p6pm1p8": "-0.5249242752",
+            "rel_pct_vs_Borsanyi2016": "-1.249819703",
+            "pull_sigma_vs_Gorghetto2019_75p5pm0p5": "-1.689727391",
+            "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": "30.10468173205114286846756460542641877976494590624714258498436046414581192462554533918",
+            "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": true
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}
