@@ -231,7 +231,7 @@ instance exactPairingDualSummand : ExactPairing P (dualSummand P X') where
   coevaluation' := ⟨η_ P.X X' ≫ (P.p ⊗ₘ mateIdem P X'), by
     simp [tensorHom_comp_tensorHom, mateIdem_idem]⟩
   evaluation' := ⟨(mateIdem P X' ⊗ₘ P.p) ≫ ε_ P.X X', by
-    simp [tensorHom_comp_tensorHom_assoc, mateIdem_idem]; erw [mateIdem_idem]⟩
+    simp [tensorHom_comp_tensorHom_assoc, mateIdem_idem]; erw [mateIdem_idem]; rfl⟩
   coevaluation_evaluation' := by
     have hη : η_ P.X X' ≫ (P.p ⊗ₘ mateIdem P X') = η_ P.X X' ≫ P.X ◁ mateIdem P X' := by
       rw [tensorHom_def, ← reassoc_of% coev_mateIdem P X', ← whiskerLeft_comp, mateIdem_idem]
@@ -252,6 +252,8 @@ instance exactPairingDualSummand : ExactPairing P (dualSummand P X') where
           rw [tensorHom_def, whiskerLeft_comp]
           simp only [Category.assoc, associator_inv_naturality_assoc,
             associator_inv_naturality_right_assoc]
+          erw [associator_inv_naturality_right_assoc]
+          rfl
       _ = mateIdem P X' ▷ 𝟙_ C ≫ (X' ◁ η_ P.X X' ≫ (α_ X' P.X X').inv ≫ ε_ P.X X' ▷ X') ≫
             𝟙_ C ◁ mateIdem P X' := by
           rw [hc, ← associator_inv_naturality_left_assoc, whisker_exchange_assoc,
@@ -260,6 +262,7 @@ instance exactPairingDualSummand : ExactPairing P (dualSummand P X') where
       _ = _ := by
           rw [ExactPairing.coevaluation_evaluation, tensorHom_id]
           simp
+          rfl
   evaluation_coevaluation' := by
     have hη : η_ P.X X' ≫ (P.p ⊗ₘ mateIdem P X') = η_ P.X X' ≫ P.p ▷ X' := by
       rw [tensorHom_def', reassoc_of% coev_mateIdem P X', ← comp_whiskerRight, P.idem]
@@ -280,6 +283,7 @@ instance exactPairingDualSummand : ExactPairing P (dualSummand P X') where
           rw [tensorHom_def', comp_whiskerRight]
           simp only [Category.assoc, associator_naturality_assoc,
             associator_naturality_left_assoc]
+          erw [associator_naturality_left_assoc]
       _ = 𝟙_ C ◁ P.p ≫ (η_ P.X X' ▷ P.X ≫ (α_ P.X X' P.X).hom ≫ P.X ◁ ε_ P.X X') ≫
             P.p ▷ 𝟙_ C := by
           rw [hc, ← associator_naturality_right_assoc, ← whisker_exchange_assoc,
