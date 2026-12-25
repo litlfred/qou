@@ -36,6 +36,7 @@ import sys
 from pathlib import Path
 
 from flint import arb, ctx
+import mpmath as mp
 import sympy as sp
 
 THIS = Path(__file__).resolve()
@@ -149,7 +150,8 @@ def main() -> None:
     args = parser.parse_args()
 
     pi = arb.pi()
-    q0 = arb(str(q_at(105)))
+    with mp.workdps(105):
+        q0 = arb(mp.nstr(q_at(105), 105))
     h0 = q0 - arb(1) / q0
     H0 = h0 ** 2  # Exact #19014 N28 deformation parameter H = h^2 = (q - q^{-1})^2
 
@@ -598,11 +600,49 @@ def main() -> None:
         source="N28 O(h^2) curvature correction vs slow-roll eps_* at H_inf(55)",
     )
 
+    # Cross-certify against F29 Wave-15 pure-QOU substrate bridge witness
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]
+    sub_const = w_sub["qou_pure_substrate_constants_85dps"]
+    sub_p2 = w_sub["pillar2_plateau_higgs_attractor_85dps"]
+    sub_errs = [
+        abs(q0 - arb(sub_const["q0_proton_pin"])) / q0,
+        abs(lambda_Pl_q0 - arb(sub_const["lambda_Pl_q0"])) / lambda_Pl_q0,
+        abs(c_HS_q0 - arb(sub_const["c_HS_q0"])) / c_HS_q0,
+        abs(c_BM_q0 - arb(sub_const["c_BM_q0"])) / c_BM_q0,
+        abs(unitarity_ratio - arb(sub_p2["higgs_unitarity_ratio_sqrt_lambda_Pl_over_12"])) / unitarity_ratio,
+    ]
+    for N_int in N_grid:
+        k = f"N_{N_int}"
+        sub_n = sub_p2["by_N_efolds"][k]
+        sub_errs.append(abs(arb(attractor_results[k]["n_s_leading"]) - arb(sub_n["n_s_leading"])))
+        sub_errs.append(abs(arb(attractor_results[k]["r_leading"]) - arb(sub_n["r_leading"])) / arb(sub_n["r_leading"]))
+        sub_errs.append(
+            abs(arb(attractor_results[k]["alpha_s_leading"]) - arb(sub_n["alpha_s_leading"]))
+            / abs(arb(sub_n["alpha_s_leading"]))
+        )
+    f29_w15_max_rel_err = max(sub_errs)
+    wb.add_assertion(
+        name="f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+        computed=fmt_arb(f29_w15_max_rel_err, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+        "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+        "f29_wave15_substrate_max_rel_err": fmt_arb(f29_w15_max_rel_err, 20),
+        "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (M_Pl from Newton constant); NEVER fake-derived",
+        "f27_cosmic_epoch_boundary_status": "OPEN external cosmic-epoch input (scalar amplitude A_s); NEVER fake-derived",
         "sympy_stage_t2_defects": sympy_defects,
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),

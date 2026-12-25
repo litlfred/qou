@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 from flint import arb, ctx
+import mpmath as mp
 import sympy as sp
 
 THIS = Path(__file__).resolve()
@@ -75,8 +76,9 @@ def main() -> None:
 
     pi = arb.pi()
 
-    # Exact QOU proton-pinned q_0 and #18957 certified N28 O(h^2) HS-vs-BM discriminant
-    q0 = arb(str(q_at(105)))
+    # Exact QOU proton-pinned q_0 (full 105-dps string) and #18957 certified N28 O(h^2) HS-vs-BM discriminant
+    with mp.workdps(105):
+        q0 = arb(mp.nstr(q_at(105), 105))
     h0 = q0 - arb(1) / q0
     h0_sq = h0 ** 2
 
@@ -328,11 +330,40 @@ def main() -> None:
         source="Exact Planck-unit identity ell_P * M_Pl * c = hbar",
     )
 
+    # Cross-certify against F29 Wave-15 pure-QOU substrate bridge witness
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]
+    sub_q0 = arb(w_sub["qou_pure_substrate_constants_85dps"]["q0_proton_pin"])
+    sub_h0_sq = arb(w_sub["qou_pure_substrate_constants_85dps"]["H0_h0_squared"])
+    sub_ht = w_sub["pillar1_gr_pulsar_pk_85dps"]["hulse_taylor_psr_b1913p16"]
+    sub_fe_ht = arb(sub_ht["quadrupole_enhancement_f_e"])
+    sub_pdot_ht = arb(sub_ht["orbital_decay_Pdot_GR_s_per_s"])
+    f29_w15_max_rel_err = max(
+        abs(q0 - sub_q0) / q0,
+        abs(h0_sq - sub_h0_sq) / h0_sq,
+        abs(f_e_ht - sub_fe_ht) / f_e_ht,
+        abs(Pdot_ht_GR - sub_pdot_ht) / abs(Pdot_ht_GR),
+    )
+    wb.add_assertion(
+        name="f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+        computed=fmt_arb(f29_w15_max_rel_err, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+        "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+        "f29_wave15_substrate_max_rel_err": fmt_arb(f29_w15_max_rel_err, 20),
+        "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (G_N, (GM)_sun per conj:gravitational-coupling-fefferman); NEVER fake-derived",
         "gravity_coupling_scope_note": "PPN gamma=beta=1 follows from QOU Palatini trace-reversal -1/2; G_N & (GM)_sun use CODATA 2022 / IAU 2015 anchors (QOU kappa open per conj:gravitational-coupling-fefferman); N28 O(h^2) discriminant comes directly from #18957.",
         "sympy_stage_t2_defects": sym_defects,
         "qou_and_fundamental_inputs_85dps": {

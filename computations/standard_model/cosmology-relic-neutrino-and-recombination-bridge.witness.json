@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:46:53.174988+00:00",
-  "commitSha": "0ae82c72c4a4c969e06801e8b5ab18382226072a",
+  "computedAt": "2026-12-25T10:09:32.101062+00:00",
+  "commitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_five_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0.00050",
       "source": "105-dps 100 theta_* = 1.040760 (-0.032% / -1.10 sigma vs Planck 2018 1.04109 +/- 0.00030)"
+    },
+    {
+      "name": "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+      "computed": "2.2221228285550550873e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)"
     }
   ],
   "allPassed": true,
-  "durationMs": 77,
+  "durationMs": 93,
   "computation": "cosmology-relic-neutrino-and-recombination-bridge",
   "scriptFile": "cosmology_relic_neutrino_and_recombination_bridge_probe.py",
-  "scriptHash": "eab9bb766af1",
-  "scriptCommitSha": "0ae82c72c4a4c969e06801e8b5ab18382226072a",
+  "scriptHash": "7cfd0e8adbda",
+  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,11 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+    "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+    "f29_wave15_substrate_max_rel_err": "2.2221228285550550873e-85",
+    "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (Newton constant G_N & M_Pl); NEVER fake-derived",
+    "f27_cosmic_epoch_boundary_status": "OPEN external cosmic-epoch inputs (CMB monopole temperature, Hubble parameter, baryon & CDM densities); NEVER fake-derived",
     "sympy_stage_t2_defects": {
       "epem_entropy_11_4_defect": 0,
       "relic_number_3_11_defect": 0,
@@ -207,7 +220,7 @@
       "baryon_photon_sound_speed_defect": 0
     },
     "qou_zero_fit_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
       "m_e_kg": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31",
       "m_p_over_m_e": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
