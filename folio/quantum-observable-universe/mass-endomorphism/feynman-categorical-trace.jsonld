@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Feynman transition amplitude as categorical trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
     "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification"
   ],
   "proofs": [
@@ -27,7 +26,7 @@
     "markov-trace",
     "eigenbasis"
   ],
-  "leanRef": "qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
   "text": "feynman-categorical-trace.md",
   "provenance": "authored"
 }

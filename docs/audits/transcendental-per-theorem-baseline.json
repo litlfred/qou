@@ -208,7 +208,7 @@
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxisUniqueness.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicIsometryAffine.lean": 0,
   "QOU/Transcendental/MassTheory/HyperbolicIsometryReflection.lean": 1,
-  "QOU/Transcendental/MassTheory/HyperbolicMetric.lean": 5,
+  "QOU/Transcendental/MassTheory/HyperbolicMetric.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicNormalization.lean": 4,
   "QOU/Transcendental/MassTheory/HyperbolicQuotient.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicVolumeInversion.lean": 2,
