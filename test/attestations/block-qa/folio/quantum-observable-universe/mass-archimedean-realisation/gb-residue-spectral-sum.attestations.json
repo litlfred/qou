@@ -268,6 +268,22 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change is inside the principal-parts reading marked 'not part of the proposition or of its proof': the trailing forward pointer to the Habiro/residue-sum equivalence is removed. Statement unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b",
+          "lean": "14dc7d1b8660",
+          "lean_statement": "a02b34142a3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R12-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "dfdb452de6e8d938f06a20c0fb4bb7a0d5e128fd",
+        "evidence": "Branch changes only the 2026-12-07 status authorNote in the .ts (now marked superseded; says the class-based sibling is retired and the Lean gb_residue_spectral_sum_decomposition matches). Statement .md unchanged. Lean MarkovTracePoleStructure.lean:832 recompiled (R12 overlay), axioms propext/Classical.choice/Quot.sound; q=u^2, u*ui=1, (u^4+1)w=1, (u^4+1)z=u^6, cleared numerator N/(u^e(u^4+1)^m) and P + A u^-e + B (u^4+1)^-m with deg A<e, deg B<4m, and tr(sigma_1)=u^2-u^2 w = items 1 and 3 with m=n-1. Item 2 is item 1 evaluated at u0 through the categorical-mass definition (as accepted by the previous agreement passes; not separately in Lean). The new note is accurate."
       }
     ],
     "proof-rater-strategy-clarity": [
