@@ -10,7 +10,7 @@ selected = "none", q0Anchor = "proton").
 Physics fused directly from zero-fit QOU proton-pinned inputs:
   - v_weak = 246.21964 GeV, G_F = 1 / (sqrt(2) v^2) (promoted custodial sigma = -1 #18946)
   - m_H = 125.1930 GeV (custodial 1-loop Bring-Goldstone #18929, tree 72 lambda = [3]_q^2)
-  - M_W = 80.35526 GeV (2-loop ACFW / Plancherel #18954), M_Z = 91.1876 GeV (boundary)
+  - M_W = 80.35516 GeV (pure-QOU torus-link Plancherel, F22 drained), M_Z = 91.1876 GeV (boundary)
   - s2hat_Z_MSbar = 0.231247 (DGG #18954) & on-shell s_W^2 = 1 - M_W^2/M_Z^2 = 0.223462
 
 Part A: Exact W_L^+ W_L^- -> W_L^+ W_L^- Gauge-Higgs Cancellation & Lee-Quigg-Thacker (1977) Unitarity:
@@ -203,7 +203,7 @@ def _load_upstream_qou_inputs() -> dict[str, str]:
     """Load exact zero-fit upstream M_W and DGG s2hat_Z_MSbar strings."""
     w_wk = json.loads((HERE / "weak-running-and-tau-lifetime-bridge.witness.json").read_text())["data"]["qou_zero_fit_inputs_85dps"]
     return {
-        "M_W_2L_GeV": str(w_wk["M_W_2loop_ACFW_GeV"]),
+        "M_W_2L_GeV": str(w_wk["M_W_qou_plancherel_GeV"]),
         "s2hat_Z_MSbar": str(w_wk["sin2_thetaW_MSbar_MZ"]),
     }
 

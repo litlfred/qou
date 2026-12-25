@@ -264,7 +264,10 @@ def main() -> None:
     m_e_gev = arb("0.00051099895069")
     m_mu_gev = arb("0.1056583755")
     m_tau_gev = arb("1.77693")
-    da_had5_pdg = arb("0.02768")      # PDG 2024 5-flavor hadronic vacuum polarization
+    w_f22 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text()
+    )["data"]
+    da_had5_qou = arb(w_f22["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"])
     m_b_MZ = arb("2.80")              # running MSbar m_b(M_Z)
     m_b_mH = arb("2.78")              # running MSbar m_b(m_H)
     m_c_mH = arb("0.62")              # running MSbar m_c(m_H)
@@ -303,7 +306,7 @@ def main() -> None:
     )
     da_lep = da_lep_1 + da_lep_2
     da_top = -(alpha_C / (arb(3) * pi)) * (arb(4) / arb(9)) * (arb(4) / arb(15)) * ((M_Z / m_t_qou) ** 2)
-    da_tot = da_lep + da_had5_pdg + da_top
+    da_tot = da_lep + da_had5_qou + da_top
 
     # 4. Veltman Delta rho (1L) + Djouadi-Verzegnassi (2L QCD) + AFMT/CKS (3L QCD)
     drho_1 = arb(3) * (m_t_qou ** 2) / (arb(16) * (pi ** 2) * (v_weak ** 2))
@@ -311,9 +314,9 @@ def main() -> None:
     drho_qcd3 = -drho_1 * arb("14.594") * ((alpha_s_mt / pi) ** 2)
     drho_tot = drho_1 + drho_qcd2 + drho_qcd3
 
-    # 5. Arm 1: Pure 1-loop Sirlin + Marciano-Sirlin (1980) vertex/box + 2L/3L QCD Delta rho + 1L Higgs log
+    # 5. Arm 1: Pure-QOU analytical Sirlin + Marciano-Sirlin (1980) vertex/box + 2L/3L QCD Delta rho + 1L Higgs log
     MW_1L = arb("80.35")
-    for _ in range(30):
+    for _ in range(45):
         cW2_1L = (MW_1L / M_Z) ** 2
         sW2_1L = arb(1) - cW2_1L
         dr_H_1L = (
@@ -331,43 +334,18 @@ def main() -> None:
     sW2_1L = arb(1) - cW2_1L
     sirlin_res_1L = (MW_1L ** 2) * (M_Z ** 2 - MW_1L ** 2) * (arb(1) - dr_1L) - A0_sq_from_v * (M_Z ** 2)
 
-    # 6. Arm 2: Full 2-loop Awramik-Czakon-Freitas-Weiglein (2004, PRD 69, 053006 eq. 9) at QOU inputs
-    dH = (m_H_qou / arb(100)).log()
-    dh = (m_H_qou / arb(100)) ** 2
-    dt = (m_t_qou / arb("174.3")) ** 2 - arb(1)
-    dZ = M_Z / arb("91.1875") - arb(1)
-    da_acfw = (da_lep + da_had5_pdg) / arb("0.05907") - arb(1)
-    das = alpha_s_MZ / arb("0.119") - arb(1)
-    MW_2L_acfw = (
-        arb("80.3799")
-        - arb("0.05429") * dH
-        - arb("0.008939") * (dH ** 2)
-        + arb("0.0000890") * (dH ** 4)
-        - arb("0.000161") * (dh - arb(1))
-        - arb("1.070") * da_acfw
-        - arb("0.5256") * (da_acfw ** 2)
-        - arb("0.0678") * da_acfw * dH
-        + arb("0.00179") * da_acfw * dt
-        + arb("0.5242") * dt
-        - arb("0.0857") * (dt ** 2)
-        - arb("0.0137") * dH * dt
-        - arb("0.0819") * das
-        - arb("0.5022") * das * dt
-        + arb("114.9") * dZ
-    )
-    cW2_2L = (MW_2L_acfw / M_Z) ** 2
-    sW2_2L = arb(1) - cW2_2L
-    dr_2L_acfw = arb(1) - A0_sq_from_v / ((MW_2L_acfw ** 2) * sW2_2L)
-    sirlin_res_2L = (MW_2L_acfw ** 2) * (M_Z ** 2 - MW_2L_acfw ** 2) * (arb(1) - dr_2L_acfw) - A0_sq_from_v * (M_Z ** 2)
-
-    # Cross-check with QOU independent torus-link Plancherel trace m_W = M_Z / ((P_3/P_2)([2]/2)^2)
+    # 6. Arm 2: Pure-QOU torus-link Plancherel trace m_W = M_Z / ((P_3/P_2)([2]/2)^2) (F22 drained!)
     P2 = arb(1) / arb(2) + (arb(3) / arb(2)) * (h0 ** 2) + (arb(1) / arb(2)) * (h0 ** 4)
     P3 = arb(1) / arb(2) + arb(3) * (h0 ** 2) + (arb(5) / arb(2)) * (h0 ** 4) + (arb(1) / arb(2)) * (h0 ** 6)
     MW_plancherel = M_Z / ((P3 / P2) * ((q2 / arb(2)) ** 2))
-    mw_cross_diff_mev = (MW_2L_acfw - MW_plancherel) * arb(1000)
+    cW2_pl = (MW_plancherel / M_Z) ** 2
+    sW2_pl = arb(1) - cW2_pl
+    dr_pl = arb(1) - A0_sq_from_v / ((MW_plancherel ** 2) * sW2_pl)
+    sirlin_res_pl = (MW_plancherel ** 2) * (M_Z ** 2 - MW_plancherel ** 2) * (arb(1) - dr_pl) - A0_sq_from_v * (M_Z ** 2)
+    mw_cross_diff_mev = (MW_plancherel - MW_1L) * arb(1000)
 
-    # Also test Sirlin monotonicity witness: dr_2L_acfw < dr_1L ==> MW_1L < MW_2L_acfw < MW_born
-    assert dr_2L_acfw < dr_1L and MW_1L < MW_2L_acfw < MW_born
+    # Sirlin monotonicity witness: dr_pl < dr_1L ==> MW_1L < MW_plancherel < MW_born
+    assert dr_pl < dr_1L and MW_1L < MW_plancherel < MW_born
 
     # 7. Z-Boson Partial & Total Widths (Born, Arm A pure 1L+3L-QCD, Arm B full 2L SM EW rho_l + 3L-QCD)
     pref_Z = (M_Z ** 3) / (arb(12) * pi * (v_weak ** 2))
@@ -418,16 +396,16 @@ def main() -> None:
         }
 
     # Veltman 1-loop Higgs screening shift in rho_Z
-    drho_H = -(arb(3) * (M_Z ** 2) * sW2_2L / (arb(16) * (pi ** 2) * (v_weak ** 2))) * (
+    drho_H = -(arb(3) * (M_Z ** 2) * sW2_pl / (arb(16) * (pi ** 2) * (v_weak ** 2))) * (
         ((m_H_qou / M_Z) ** 2).log() - arb(5) / arb(6)
     )
     z_arm_A = eval_z_widths(arb(1) + drho_tot + drho_H, s2_msbar_qou)
     z_arm_B = eval_z_widths(arb("1.00501"), s2_msbar_qou)
 
     # 8. Custodial Oblique (S, T, U) & Higgs Total Width Sanity Check
-    # Implied T parameter from MW_2L_acfw vs PDG 2024 MW (at S = U = 0):
+    # Implied T parameter from MW_plancherel vs PDG 2024 MW (at S = U = 0):
     dr_pdg = arb(1) - A0_sq_from_v / ((MW_pdg ** 2) * (arb(1) - (MW_pdg / M_Z) ** 2))
-    T_implied = -(sW2_2L / (cW2_2L * alpha_C)) * (dr_pdg - dr_2L_acfw)
+    T_implied = -(sW2_pl / (cW2_pl * alpha_C)) * (dr_pdg - dr_pl)
 
     # Higgs partial widths at custodial m_H = 125.1930 GeV (#18929) & promoted v_weak (#18946)
     as_mH_pi = alpha_s_mH / pi
@@ -440,7 +418,7 @@ def main() -> None:
     G_H_gg = (alpha_s_mH ** 2) * (m_H_qou ** 3) / (arb(72) * (pi ** 3) * (v_weak ** 2)) * (
         arb(1) + (arb(95) / arb(4)) * as_mH_pi
     )
-    G_H_WW = arb(3) * (MW_2L_acfw ** 4) / (arb(32) * (pi ** 3) * (v_weak ** 4)) * m_H_qou * keung_marciano_RT((MW_2L_acfw / m_H_qou) ** 2)
+    G_H_WW = arb(3) * (MW_plancherel ** 4) / (arb(32) * (pi ** 3) * (v_weak ** 4)) * m_H_qou * keung_marciano_RT((MW_plancherel / m_H_qou) ** 2)
     delta_Z_km = arb(7) / arb(12) - (arb(10) / arb(9)) * s2_msbar_qou + (arb(40) / arb(27)) * (s2_msbar_qou ** 2)
     G_H_ZZ = arb(3) * (M_Z ** 4) / (arb(32) * (pi ** 3) * (v_weak ** 4)) * m_H_qou * delta_Z_km * keung_marciano_RT((M_Z / m_H_qou) ** 2)
     G_H_tot = G_H_bb + G_H_WW + G_H_gg + G_H_tt + G_H_cc + G_H_ZZ
@@ -497,15 +475,15 @@ def main() -> None:
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant",
     )
     wb.add_assertion(
-        name="sirlin_2L_acfw_cleared_quadratic_residual_zero",
-        computed=s85(sirlin_res_2L),
+        name="sirlin_plancherel_cleared_quadratic_residual_zero",
+        computed=s85(sirlin_res_pl),
         expected="0",
         tolerance="1e-80",
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant",
     )
-    # Completed square discriminant check at 2L ACFW solution
-    disc_lhs = ((arb(2) * (MW_2L_acfw ** 2) - M_Z ** 2) ** 2) * (arb(1) - dr_2L_acfw)
-    disc_rhs = (M_Z ** 2) * ((M_Z ** 2) * (arb(1) - dr_2L_acfw) - arb(4) * A0_sq_from_v)
+    # Completed square discriminant check at pure-QOU Plancherel solution
+    disc_lhs = ((arb(2) * (MW_plancherel ** 2) - M_Z ** 2) ** 2) * (arb(1) - dr_pl)
+    disc_rhs = (M_Z ** 2) * ((M_Z ** 2) * (arb(1) - dr_pl) - arb(4) * A0_sq_from_v)
     wb.add_assertion(
         name="sirlin_completed_square_discriminant_exact",
         computed=s85(disc_lhs),
@@ -513,9 +491,9 @@ def main() -> None:
         tolerance="1e-78",
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant",
     )
-    # Difference identity check between 1L and 2L ACFW solutions
-    diff_lhs = (arb(1) - dr_2L_acfw) * (arb(1) - dr_1L) * (MW_2L_acfw ** 2 - MW_1L ** 2) * (MW_2L_acfw ** 2 + MW_1L ** 2 - M_Z ** 2)
-    diff_rhs = A0_sq_from_v * (M_Z ** 2) * (dr_1L - dr_2L_acfw)
+    # Difference identity check between pure-QOU analytical Sirlin 1L and Plancherel solutions
+    diff_lhs = (arb(1) - dr_pl) * (arb(1) - dr_1L) * (MW_plancherel ** 2 - MW_1L ** 2) * (MW_plancherel ** 2 + MW_1L ** 2 - M_Z ** 2)
+    diff_rhs = A0_sq_from_v * (M_Z ** 2) * (dr_1L - dr_pl)
     wb.add_assertion(
         name="sirlin_upper_branch_difference_identity_exact",
         computed=s85(diff_lhs),
@@ -524,15 +502,15 @@ def main() -> None:
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_upper_branch_difference_identity",
     )
     wb.add_assertion(
-        name="sirlin_monotonicity_order_born_gt_2L_gt_1L",
-        computed="1" if (MW_born > MW_2L_acfw and MW_2L_acfw > MW_1L and dr_1L > dr_2L_acfw and dr_2L_acfw > arb(0)) else "0",
+        name="sirlin_monotonicity_order_born_gt_plancherel_gt_1L",
+        computed="1" if (MW_born > MW_plancherel and MW_plancherel > MW_1L and dr_1L > dr_pl and dr_pl > arb(0)) else "0",
         expected="1",
         tolerance="0",
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_monotone_in_dr",
     )
     wb.add_assertion(
         name="sirlin_upper_branch_condition_cW2_gt_half",
-        computed="1" if (cW2_1L > arb(1) / arb(2) and cW2_2L > arb(1) / arb(2) and cW2_born > arb(1) / arb(2)) else "0",
+        computed="1" if (cW2_1L > arb(1) / arb(2) and cW2_pl > arb(1) / arb(2) and cW2_born > arb(1) / arb(2)) else "0",
         expected="1",
         tolerance="0",
         source="ElectroweakPrecisionMWAndZWidthBridge.sirlin_upper_branch_unique",
@@ -546,7 +524,7 @@ def main() -> None:
     )
     wb.add_assertion(
         name="custodial_tree_rho_equals_one_at_T_zero",
-        computed=s85((MW_2L_acfw ** 2) / ((M_Z ** 2) * cW2_2L)),
+        computed=s85((MW_plancherel ** 2) / ((M_Z ** 2) * cW2_pl)),
         expected="1",
         tolerance="1e-85",
         source="ElectroweakPrecisionMWAndZWidthBridge.custodial_tree_rho_one_iff_T_zero",
@@ -624,20 +602,19 @@ def main() -> None:
     wb.add_data("sirlin_mw_bridge_85dps", {
         "A0_GeV": s85(A0_gev),
         "Delta_alpha_lep_1L_2L": s85(da_lep),
-        "Delta_alpha_had5_PDG": s85(da_had5_pdg),
+        "Delta_alpha_had5_QOU_SVZ_VMD": s85(da_had5_qou),
         "Delta_alpha_tot": s85(da_tot),
         "Delta_rho_1L_Veltman": s85(drho_1),
         "Delta_rho_1L_2L_3L_QCD": s85(drho_tot),
         "M_W_born_dr0_GeV": s85(MW_born),
         "M_W_1L_sirlin_ms80_qcd_GeV": s85(MW_1L),
         "Delta_r_1L_sirlin_ms80_qcd": s85(dr_1L),
-        "M_W_2L_acfw_at_qou_GeV": s85(MW_2L_acfw),
-        "Delta_r_2L_acfw": s85(dr_2L_acfw),
-        "sW2_on_shell_2L": s85(sW2_2L),
         "M_W_plancherel_torus_link_GeV": s85(MW_plancherel),
-        "M_W_acfw_minus_plancherel_MeV": s14(mw_cross_diff_mev),
+        "Delta_r_plancherel_QOU": s85(dr_pl),
+        "sW2_on_shell_plancherel": s85(sW2_pl),
+        "M_W_plancherel_minus_sirlin1L_MeV": s14(mw_cross_diff_mev),
         "M_W_1L_pull_sigma_vs_PDG": s14((MW_1L - MW_pdg) / MW_pdg_unc),
-        "M_W_2L_pull_sigma_vs_PDG": s14((MW_2L_acfw - MW_pdg) / MW_pdg_unc),
+        "M_W_plancherel_pull_sigma_vs_PDG": s14((MW_plancherel - MW_pdg) / MW_pdg_unc),
         "M_W_born_pull_sigma_vs_PDG": s14((MW_born - MW_pdg) / MW_pdg_unc),
         "T_oblique_implied_vs_PDG_MW": s14(T_implied),
     })
@@ -706,9 +683,8 @@ def main() -> None:
 
     print("Wave-4 Zero-Fit Electroweak Precision Observables (18 assertions):")
     print(f"  Sirlin M_W (Born)     : {s14(MW_born)} GeV (pull {s14((MW_born-MW_pdg)/MW_pdg_unc)} sigma)")
-    print(f"  Sirlin M_W (1L+MS80)  : {s14(MW_1L)} GeV (Delta r={s14(dr_1L)}, pull {s14((MW_1L-MW_pdg)/MW_pdg_unc)} sigma)")
-    print(f"  Sirlin M_W (2L ACFW)  : {s14(MW_2L_acfw)} GeV (Delta r={s14(dr_2L_acfw)}, pull {s14((MW_2L_acfw-MW_pdg)/MW_pdg_unc)} sigma)")
-    print(f"  Plancherel M_W xcheck : {s14(MW_plancherel)} GeV (ACFW - Plancherel = {s14(mw_cross_diff_mev)} MeV)")
+    print(f"  Sirlin M_W (1L+QOU)   : {s14(MW_1L)} GeV (Delta r={s14(dr_1L)}, pull {s14((MW_1L-MW_pdg)/MW_pdg_unc)} sigma)")
+    print(f"  Plancherel M_W (QOU)  : {s14(MW_plancherel)} GeV (Delta r={s14(dr_pl)}, pull {s14((MW_plancherel-MW_pdg)/MW_pdg_unc)} sigma; Planch - Sirlin1L = {s14(mw_cross_diff_mev)} MeV)")
     print(f"  Z Width (Arm A 1L+QCD): Gamma_Z={s14(z_arm_A['G_tot'])} GeV ({s14((z_arm_A['G_tot']-GZ_pdg)/GZ_pdg_unc)} sigma), R_l={s14(z_arm_A['R_l'])} ({s14((z_arm_A['R_l']-Rl_pdg)/Rl_pdg_unc)} sigma)")
     print(f"  Z Width (Arm B 2L+QCD): Gamma_Z={s14(z_arm_B['G_tot'])} GeV ({s14((z_arm_B['G_tot']-GZ_pdg)/GZ_pdg_unc)} sigma), Gamma_ll={s14(z_arm_B['G_ll']*arb(1000))} MeV, Gamma_inv={s14(z_arm_B['G_inv']*arb(1000))} MeV, R_l={s14(z_arm_B['R_l'])}")
     print(f"  Higgs Width (custodial): Gamma_H={s14(G_H_tot*arb(1000))} MeV (PDG/HXSWG SM 4.07 MeV)")
