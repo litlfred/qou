@@ -112,6 +112,7 @@ export default chapter({
             "hecke-log-decomposition-table-data",
             "hecke-algebra-from-braiding",
             "f-bor-borromean-observable",
+            "f-bor-borromean-observable-normaliser",
             "proton-normaliser-kl-coordinate",
             "borromean-word-minimal",
             "borromean-character-fibre",
