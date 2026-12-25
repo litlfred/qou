@@ -9,7 +9,7 @@ Bean `qou-99qc`. Pre-registered in
 PR #8676 (`QOU.QuarkState.HyperchargeGradingNoGo`) proves that an energy depending only on the
 total of a **separable** additive strand charge `α(type) + β(flavour)` gives a zero split between
 `n ⊗ ν = (q u)(q d)(q d)(ℓ u)` and `p ⊗ e⁻ = (q u)(q u)(q d)(ℓ d)`, and that an additive charge `χ`
-has equal totals iff `χ(q,d) + χ(ℓ,u) = χ(q,u) + χ(ℓ,d)`. Electric charge `Q = T³ + Y/2` is
+has equal totals iff `χ(q,d) + χ(ℓ,u) = χ(q,u) + χ(ℓ,d)`. Electric charge `Q = T³ + Y` is
 separable. This file asks whether a **pairwise** charge energy escapes that no-go.
 
 ## Results (generic field `R`, §7c; an ordered field only in §B's sign lemma)
@@ -23,7 +23,7 @@ separable. This file asks whether a **pairwise** charge energy escapes that no-g
 * `sqSum_diff` : under charge conservation `c_d + c_ν = c_u + c_e`,
   `ΣQ²(n⊗ν) − ΣQ²(p⊗e⁻) = (c_u − c_d)·((c_ν + c_e) − (c_u + c_d))`
   — a product of the flavour gap and the type (hypercharge) gap: exactly the type × flavour
-  interaction #8676's `total_eq_iff` requires, produced by the cross term of `(T³ + Y/2)²`.
+  interaction #8676's `total_eq_iff` requires, produced by the cross term of `(T³ + Y)²`.
 * `uniform_split` : the split is `(s − w/2)(c_u − c_d)((c_ν + c_e) − (c_u + c_d))`.
 * `uniform_split_SM` : at `Q = (2/3, −1/3; 0, −1)` the split is `(2w − 4s)/3`;
   `uniform_split_SM_eq_zero_iff` : zero iff `w = 2s`. `pairOnly_split_SM` : the pure pairwise
