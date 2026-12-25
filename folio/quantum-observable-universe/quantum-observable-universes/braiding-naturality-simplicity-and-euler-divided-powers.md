@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring with invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ ([aether parameter](#def:aether-parameter)), and let $V := R^2$ carry the rank-two Drinfeld--Jimbo braiding $c_q : V \otimes V \to V \otimes V$ ([emergence of $\mathrm{SU}(2)$](#thm:su2-emergence)) \cite{drinfeld1985, jimbo1986}:
+Let $R$ be a commutative ring with invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)), and let $V := R^2$ carry the rank-two Drinfeld--Jimbo braiding $c_q : V \otimes V \to V \otimes V$ ([emergence of $\mathrm{SU}(2)$](#thm:su2-emergence)) \cite{drinfeld1985, jimbo1986}:
 
 1. *Braiding-naturality Schur simplicity and classical $q = 1$ sharpness.* For an endomorphism $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \mathrm{End}_R(V)$, naturality $c_q \circ (M \otimes \mathrm{id}_V) = (\mathrm{id}_V \otimes M) \circ c_q$ holds over $R$ if and only if
 

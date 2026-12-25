@@ -77,10 +77,10 @@ def ptrL (d₀ d₁ : R) (M : Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 2) (Fin 2)
      d₀ * M 1 0 + d₁ * M 3 2, d₀ * M 1 1 + d₁ * M 3 3]
 
 /-- **The left peel is Markov with the exchanged weight** `diag(q⁻¹, q)`, with the same `q²`. -/
-theorem ptrL_markov (q : R) (hq : q ≠ 0) :
+theorem ptrL_markov (q : R) (_hq : q ≠ 0) :
     ptrL q⁻¹ q (QOU.QuarkState.OverStrandWeight.Rch q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrL, QOU.QuarkState.OverStrandWeight.Rch] <;> field_simp <;> ring
+    simp [ptrL, QOU.QuarkState.OverStrandWeight.Rch] <;> ring
 
 /-- **The left peel is not Markov with the right peel's weight** `diag(q, q⁻¹)` (for `q⁴ ≠ 1`). -/
 theorem ptrL_other_not_scalar (q : R) (hq : q ≠ 0) (h4 : q ^ 4 ≠ 1) :
@@ -91,8 +91,7 @@ theorem ptrL_other_not_scalar (q : R) (hq : q ≠ 0) (h4 : q ^ 4 ≠ 1) :
   simp [ptrL, QOU.QuarkState.OverStrandWeight.Rch] at h00 h11
   apply h4
   have e : q * q + q⁻¹ * (q - q⁻¹) = q⁻¹ * q := by rw [h11, ← h00]
-  field_simp at e
-  linear_combination e
+  linear_combination q ^ 2 * e + (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
 
 /-! ### Four strands: reflection of words on the weight spaces -/
 

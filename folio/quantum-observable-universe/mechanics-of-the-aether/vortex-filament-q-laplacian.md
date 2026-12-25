@@ -1,4 +1,4 @@
-Let $\varrho$ be a closed vortex filament in the :refterm[brane]{#brane} fluid, with coordinate $z$ along it, so that its modes are the monomials $z^k$, $k \in \mathbb{Z}$, of the Laurent polynomial ring $R[z, z^{-1}]$ over a commutative ring $R$ in which the [aether parameter](#def:aether-parameter) $q$ is a unit. Let $D_q f(z) = f(qz)$ denote the dilation by $q$. A **$q$-Euler operator** is an $R$-linear operator $E_q$ on $R[z, z^{-1}]$ with
+Let $\varrho$ be a closed vortex filament in the :refterm[brane]{#brane} fluid, with coordinate $z$ along it, so that its modes are the monomials $z^k$, $k \in \mathbb{Z}$, of the Laurent polynomial ring $R[z, z^{-1}]$ over a commutative ring $R$ in which the [aether deformation parameter](#def:aether-parameter) $q$ is a unit. Let $D_q f(z) = f(qz)$ denote the dilation by $q$. A **$q$-Euler operator** is an $R$-linear operator $E_q$ on $R[z, z^{-1}]$ with
 
 $$
   (q - q^{-1})\, E_q = D_q - D_{q^{-1}},

@@ -3,7 +3,7 @@
 This would supply the compactness needed for the $\{v_q\}_{q > 1}$ solutions to converge to a distributional solution of the Euler equation.
 
 **Step 1: Uniform embedding.**
-Introduce the $q$-independent space $\mathcal{H} = L^2(\mathcal{S}; T\mathcal{S})$. For each $q > 1$, the fibre functor embeds $L^2_q(A) \hookrightarrow \mathcal{H}$ with uniformly bounded embeddings. The fibre functor preserves inner products up to a factor controlled by the :refterm[aether parameter]{#aether-parameter}.
+Introduce the $q$-independent space $\mathcal{H} = L^2(\mathcal{S}; T\mathcal{S})$. For each $q > 1$, the fibre functor embeds $L^2_q(A) \hookrightarrow \mathcal{H}$ with uniformly bounded embeddings. The fibre functor preserves inner products up to a factor controlled by the :refterm[aether deformation parameter]{#aether-parameter}.
 
 **Step 2: Uniform energy bound.**
 The energy inequality gives $\sup_{t \geq 0} \lVert v_q(t) \rVert_{L^2_q}^2 \leq 2\lVert v_0 \rVert_{\mathcal{H}}^2$ for $q$ close to $1$. The bound is uniform in $q$.

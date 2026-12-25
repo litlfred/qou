@@ -17,7 +17,7 @@ Each has full rank (`full_xD`, `full_yW`), so `κ(g)` has rank `7 + 8 (n - 2)`
 (`rank_kappaR_rotG`), which is odd for every `n ≥ 2` (`exists_odd_rank`). Modulo the diagonal
 the first span drops to dimension four, and the image `ℵ` of `κ` has rank `4 + 8 (n - 2)`
 (`rank_alephR_rotG`). So Theorem 5.7 fails for every `n ≥ 3` and every pair of neighbouring rows
-(`theorem_5_7_as_printed`, `theorem_5_7_false`: erratum pair E5.3, adjudicated by the author
+(`theorem_5_7_as_printed` in `LeafRankAsPrinted`, `theorem_5_7_false`: erratum pair E5.3, adjudicated by the author
 2026-12-19; `LeavesErratum` is the case `n = 3` in coordinates). The rank is that of
 `RankClassification.rank`, the rank of the image of contraction `⋀³ V* → V`.
 
@@ -974,15 +974,6 @@ theorem rank_alephR_rotG_of_ordered {F : Type*} [CommRing F] [LinearOrder F] [Is
     exact (Odd.strictMono_pow (by decide : Odd 3)).injective h3
   have h4 : 2 * s ^ 2 = 0 := by linear_combination h - h2
   exact hs (by simpa using h4)
-
-/-- **Theorem 5.7 of [fothleitner2003] as printed, for every `n`**, read through the rank of `ℵ`:
-at a rotation in the neighbouring rows `i, i + 1` that is not diagonal the leaf is the
-four-dimensional Bruhat cell of `(i, i + 1)`, so `ℵ` has rank `4`.
--- Ref: [fothleitner2003, Theorem 5.7]
-Erratum: E5.3 (as printed). False for every `n ≥ 3`: see `theorem_5_7_false`. -/
-theorem theorem_5_7_as_printed (n : ℕ) (i j : Fin n) (hij : (i : ℕ) + 1 = j) (c s : ℝ)
-    (h : c ^ 2 + s ^ 2 = 1) (hs : s ≠ 0) : rank (alephR (rotG i j c s)) = 4 := by
-  sorry
 
 /-- **Theorem 5.7 is false for every `n ≥ 3` and every pair of neighbouring rows**: at
 `c = 3/5`, `s = 4/5` the rank is `4 + 8 (n - 2)`, the dimension of the span of `V_{ij}` and all

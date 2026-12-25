@@ -64,7 +64,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "The aether parameter",
+          title: "The aether deformation parameter",
           label: "sec:aether-parameter",
           renamedFrom: ["sec:substrate-parameter"],
           blocks: [
@@ -169,7 +169,7 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Braiding eigenvalues and the aether parameter",
+      title: "Braiding eigenvalues and the aether deformation parameter",
       // The label sec:aether-parameter moved with def:aether-parameter to
       // Chapter 1 (reading-order drain, owner card 2026-12-14).
       label: "sec:aether-braiding-eigenvalues",
@@ -780,6 +780,7 @@ export default chapter({
         "degree-max-plus-homomorphism",
         "degree-max-plus-homomorphism-proof",
         "dequantised-action",
+        "dequantised-action-max-plus",
         "least-action-principle",
         "max-plus-composition",
         "max-plus-composition-proof",

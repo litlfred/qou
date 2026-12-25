@@ -74,6 +74,21 @@
         "reviewed_at": "2026-12-18T14:47:20.134468Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Diff since the #15279 independent pass (md 388bc64c70ef, d62f664e640 -> 335b8a7db81): one phrase in the inline proof, 'whiskering by V is a functor' -> 'tensoring on the right with id_V is functorial'; same argument (comp_whiskerRight). Re-read against QOU/StandardModel/HeckeRelationsFromBraiding.lean: item 1 = qRoot_mul_inv (L61, q(delta - q) = 1 in AdjoinRoot(X^2 - C delta X + 1)) and h_sq (L66, (2q - delta)^2 = delta^2 - 4 from k); item 2 = heckeH3Rel_of_braiding (L88) with genA = c > V, genB = alpha >> (V < c) >> alpha^-1 (diagrammatic order = the .md's alpha^-1 o (id x c) o alpha), quadratic relations by whiskering linearity, braid relation from BraidedCategory.yang_baxter; Lean holds for any CommRing R and h, the .md specialises to k_q. Compiled with lean-direct, rc=0; #print axioms of all three = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "53e6988bee94",
+          "ts": "559536ff235a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

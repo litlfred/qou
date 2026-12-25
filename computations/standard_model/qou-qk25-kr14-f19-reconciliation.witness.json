@@ -1,0 +1,312 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:48:53.729320+00:00",
+  "commitSha": "cb89926ea8b124efdbf4b49379909d30dc00066c",
+  "assertions": [
+    {
+      "name": "structural_conflict_X_M7_strictly_below_M14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "M(7)/M(14) = w_0^7 = 3.62329054647e-5 < 1 (M_R / M_4C = 27599.22196x > 1, violating gauge SU(4)_C M_4C >= M_R)"
+    },
+    {
+      "name": "geometric_mean_universal_k_free_nonselection",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy verified M(k)^2 = M_Z M(2k) holds identically for every k = 1..15 (selects zero integers)"
+    },
+    {
+      "name": "n70_ceiling_without_parity_is_15_not_14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "D_14(q_0) = 0.09910131337 > 0, D_15(q_0) = 2.175261531e-5 > 0, D_16(q_0) = -0.1099544378 < 0 => n_max(q_0) = 15 (not 14)"
+    },
+    {
+      "name": "n70_D15_sixth_decimal_knife_edge_sign_flip",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "D_15 root sits +0.883591 ppm above q_0; D_15(1109979/1e6) = +1.2498427e-5 > 0 flips to D_15(1109980/1e6) = -9.6809290e-6 < 0 (+1.27683 ppm from q_0)"
+    },
+    {
+      "name": "n70_D14_and_D16_wide_bracket_robustness",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact integer SymPy check: D_14(1114/1000) > 0 (+4466 ppm) and D_16(1106/1000) < 0 (-4034 ppm)"
+    },
+    {
+      "name": "n32_bar_involution_fixes_at_most_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy verified w(1/q) = -w(q)/q^2; all even rungs 2m share +1 sign and all odd rungs share -1 sign"
+    },
+    {
+      "name": "optionA_MU_patisalam_e871_quartic_decoupling_gt_1e36",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Option A (M_4C = M_U): M_U/M(7) = 5931687927. > 1e9, quartic E871 suppression (M_U/M(7))^4 = 1.237978712e+39 > 1e36"
+    },
+    {
+      "name": "preserved_partB_diophantine_straddling_no_integer_kU",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1878*dL_S (436.6204300) < 109*t_F (440.7639767) < 1922*dL_S (446.8500886); k_U^cont = 22.4050522986 in (22, 23)"
+    },
+    {
+      "name": "dual_flint_mpmath_115dps_agreement_lt_1e_105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max FLINT arb vs mpmath relative diff = 4.22250116775e-109 < 1e-105"
+    },
+    {
+      "name": "reconciliation_artifacts_present_and_selected_none",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Verified #19238 fit audit, qou-qk25 reconciliation note, and Stage-T2 Lean module present; selected = none, fitted_parameters = 0, fake_retirements = 0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 84,
+  "computation": "qou-qk25-kr14-f19-reconciliation",
+  "scriptFile": "qou_qk25_kr14_f19_reconciliation_probe.py",
+  "scriptHash": "9ca9c1172304",
+  "scriptCommitSha": "cb89926ea8b124efdbf4b49379909d30dc00066c",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_qk25_kr14_f19_reconciliation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_qk25_kr14_f19_reconciliation_probe.py"
+  },
+  "parameters": {
+    "bean": "qou-qk25",
+    "lean_module": "QOU.StandardModel.QouQk25KR14F19ReconciliationBridge",
+    "audit_note": "docs/audits/2026-12-25-qou-qk25-kr14-f19-reconciliation.md",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "recommended_F2_status": "Fit",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 115,
+    "flint_dps": 115,
+    "out_dps": 85
+  },
+  "data": {
+    "reconciliation_verdict": {
+      "bean": "qou-qk25",
+      "hostile_audit_ref": "docs/audits/2026-12-25-kr14-and-f19-fit-audit.md",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "recommended_F2_status": "Fit",
+      "recommended_F19_resolution": "Option A (M_4C := M_U, y_b = y_tau at M_U = Lambda_EWB, delete geometric-mean lock and E871 k_4C=6 exclusion) or reinstate F19 as Fit with PR #15476 text (owner tap required)",
+      "open_derivation_targets_for_future_nonfit_F2": [
+        "1. Derived/declared bar-character of the M_R threshold operator fixing parity without F19 geometric mean",
+        "2. Proved structural map from Sweedler w^{-1}-ladder exponent k_R to N70 Bring resolvent index n",
+        "3. Non-empirical termination principle selecting maximal pole-safe rung without measured bounds"
+      ]
+    },
+    "proton_substrate_invariants": {
+      "q0_mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_flint": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "w0_sweedler_step_mpmath": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "w0_sweedler_step_flint": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "tF_period_mpmath": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "tF_period_flint": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "dLS_rung_step_mpmath": "0.2324922417385937642377480533756849738917592907627987985188195000894998472398996091096",
+      "dLS_rung_step_flint": "0.2324922417385937642377480533756849738917592907627987985188195000894998472398996091096"
+    },
+    "structural_conflict_X_gauge_vs_geometric_mean": {
+      "M7_over_M14_equals_w0_pow_7": "0.00003623290546472306841509166709766854936000466924343790769497301942804798786577365554108",
+      "M14_over_M7_gauge_violation_factor": "27599.2219551262833367776673812",
+      "verdict": "CONCEDED: M(7) < M(14) by 27,600x strictly violates gauge SU(4)_C Cartan inequality M_4C >= M_{B-L} = M_R; no positive rung pair satisfies 2 k_4C = k_R and k_4C >= k_R."
+    },
+    "n70_ceiling_and_D15_knife_edge": {
+      "unconditional_n_max_at_q0_without_parity": 15,
+      "D_n_values_at_q0": {
+        "12": {
+          "D_n_q0_mpmath": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+          "D_n_q0_flint": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+          "sign": "positive"
+        },
+        "13": {
+          "D_n_q0_mpmath": "0.1883639012261273606613814847548350948942301284884725752543613083489060731232060843403",
+          "D_n_q0_flint": "0.1883639012261273606613814847548350948942301284884725752543613083489060731232060843403",
+          "sign": "positive"
+        },
+        "14": {
+          "D_n_q0_mpmath": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+          "D_n_q0_flint": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+          "sign": "positive"
+        },
+        "15": {
+          "D_n_q0_mpmath": "0.00002175261531219702737975709525863530379502659344039224234770192948473181675906059419134",
+          "D_n_q0_flint": "2.175261531219702737975709525863530379502659344039224234770192948473181675906059419134e-5",
+          "sign": "positive"
+        },
+        "16": {
+          "D_n_q0_mpmath": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+          "D_n_q0_flint": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+          "sign": "negative"
+        },
+        "17": {
+          "D_n_q0_mpmath": "-0.2320256538036839933944449168941740733861106823979230470607807026259640339043820548927",
+          "D_n_q0_flint": "-0.2320256538036839933944449168941740733861106823979230470607807026259640339043820548927",
+          "sign": "negative"
+        }
+      },
+      "exact_roots": {
+        "14": {
+          "q_root_mpmath": "1.114935722614829722265916276854011759749537912889067802459448429540355108702346945282",
+          "q_root_flint": "1.114935722614829722265916276854011759749537912889067802459448429540355108702346945282",
+          "q_root_minus_q0": "0.00495713986344891467424718124324",
+          "rel_distance_ppm": "4465.9779391069949165"
+        },
+        "15": {
+          "q_root_mpmath": "1.109979563518433566268820721643076361118178573117356327250688260144041137699769862730",
+          "q_root_flint": "1.109979563518433566268820721643076361118178573117356327250688260144041137699769862730",
+          "q_root_minus_q0": "0.000000980767052758677151626032307481",
+          "rel_distance_ppm": "0.88359097013167759926"
+        },
+        "16": {
+          "q_root_mpmath": "1.105501085690987018804786133487479140773406432851904821744205284458151811720488250001",
+          "q_root_flint": "1.105501085690987018804786133487479140773406432851904821744205284458151811720488250001",
+          "q_root_minus_q0": "-0.00447749706039378878688296212329",
+          "rel_distance_ppm": "-4033.8589680668492194"
+        }
+      },
+      "knife_edge_sign_flip_bracket": {
+        "q_lo_rational": "1109979/1000000",
+        "D15_at_q_lo_mpmath": "0.00001249842714769089269106404612331831879240568848058497008903976018415289189819066942368",
+        "D15_at_q_lo_flint": "1.249842714769089269106404612331831879240568848058497008903976018415289189819066942368e-5",
+        "q_hi_rational": "1109980/1000000",
+        "D15_at_q_hi_mpmath": "-0.000009680929034311768076630736559557725007694406016710746514225526950534840975360000000000",
+        "D15_at_q_hi_flint": "-9.680929034311768076630736559557725007694406016710746514225526950534840975360000000000e-6",
+        "shift_above_q0_ppm": "1.27682519394"
+      }
+    },
+    "optionA_MU_patisalam_decoupling": {
+      "kU_continuous_at_kR_14": "22.40505229863508425642466654858556495622552602838933055558182689426108118307055112996",
+      "MU_over_M7_dimensionless": "5931687926.825035116997039696266618214198271633781331585774316950746753821281799933854",
+      "E871_quartic_suppression_MU_over_M7_pow_4": "1237978712307728279042828425794236074802.174156628873005468417462491306547566517490767",
+      "lhs_1878_dLS": "436.6204299850790892384908442395363809687239480525361436183430211680807131165314659078",
+      "mid_109_tF": "440.7639767300448968448201075888353257647353217177721658849186368572266405602142313577",
+      "rhs_1922_dLS": "446.8500886215772148649517585880665198199613568460992907531710791720187063950870487086"
+    },
+    "sympy_exact_checks": {
+      "bar_involution_base_zero": true,
+      "bar_involution_even_sign_plus1_all_m_1_to_8": true,
+      "bar_involution_odd_sign_minus1_all_m_1_to_8": true,
+      "cleared_D15_1109979_over_1e6_positive": true,
+      "cleared_D15_1109980_over_1e6_negative": true,
+      "cleared_D14_1114_over_1000_positive": true,
+      "cleared_D16_1106_over_1000_negative": true,
+      "geometric_mean_universal_k_1_to_15": true,
+      "cleared_D15_1109979_exact_sign": "+1",
+      "cleared_D15_1109980_exact_sign": "-1"
+    },
+    "flint_vs_mpmath_crosscheck": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "out_dps": 85,
+      "max_flint_vs_mpmath_rel_diff": "4.22250116775e-109",
+      "elapsed_ms": 7003
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "M_Z_GeV": {
+          "value": "91.1876",
+          "uncertainty": "0.0021",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP Z-boson mass"
+        },
+        "inv_alpha_EM_MZ_MSbar": {
+          "value": "127.951",
+          "uncertainty": "0.009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
+        },
+        "sin2_theta_W_MZ_MSbar": {
+          "value": "0.23122",
+          "uncertainty": "0.00004",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
+        },
+        "alpha_s_MZ": {
+          "value": "0.1180",
+          "uncertainty": "0.0009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (QCD world average at M_Z)"
+        },
+        "BNL_E871_M_4C_lower_bound_GeV": {
+          "value": "1.5e6",
+          "uncertainty": "90% CL lower limit",
+          "unit": "GeV",
+          "citation": "BNL E871 Collaboration (Ambrose et al., Phys. Rev. Lett. 81, 5734 (1998)); Valencia & Willenbrock, Phys. Rev. D 50, 6843 (1994) (BR(K_L -> mu e) < 4.7e-12)"
+        },
+        "SuperK_tau_p_e_pi0_lower_bound_yr": {
+          "value": "2.4e34",
+          "uncertainty": "90% CL lower limit",
+          "unit": "yr",
+          "citation": "Super-Kamiokande Collaboration (Takenaka et al., Phys. Rev. D 102, 112011 (2020))"
+        },
+        "Planck_DESI_sum_m_nu_upper_bound_eV": {
+          "value": "0.12",
+          "uncertainty": "95% CL upper limit (Planck 2018 TT,TE,EE+lowE+lensing+BAO)",
+          "unit": "eV",
+          "citation": "Planck Collaboration 2018 (A&A 641, A6 (2020)); DESI 2024 BAO"
+        },
+        "Davidson_Ibarra_M_N1_lower_bound_GeV": {
+          "value": "1.0e9",
+          "uncertainty": "hierarchical thermal leptogenesis floor",
+          "unit": "GeV",
+          "citation": "Davidson & Ibarra, Phys. Lett. B 535, 25 (2002)"
+        },
+        "m_p_over_m_e_CODATA2022": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. 2024)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

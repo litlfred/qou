@@ -104,12 +104,15 @@ theorem pin_three (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) :
   have hq0 : q ≠ 0 := hq.ne'
   have hq2 : q ^ 2 ≠ 1 := fun h => hq1 ((pow_eq_one_iff_of_nonneg hq.le two_ne_zero).mp h)
   have hq21 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hu2 : IsUnit (q ^ 2 + 1) := Ne.isUnit hq21
+  have hu3 : IsUnit (q ^ 4 + q ^ 2 + 1) := Ne.isUnit (by positivity)
   set z := zD q with hzdef
-  have e1 := markovWeights_one q hq0 z
+  have e1 := markovWeights_one q q⁻¹ hqi hu2 hu3 z
   rw [markovTrace3_one] at e1
-  have e2 := markovWeights_σ0 q hq0 z
+  have e2 := markovWeights_σ0 q q⁻¹ hqi hu2 hu3 z
   rw [markovTrace3_σ0] at e2
-  have e3 := markovWeights_markov_σ0σ1 q hq0 z
+  have e3 := markovWeights_markov_σ0σ1 q q⁻¹ hqi hu2 hu3 z
   rw [markovTrace3_σ0σ1, markovTrace3_σ0] at e3
   have hz : z * (q ^ 2 + 1) = q ^ 3 := by
     rw [hzdef, zD, div_mul_cancel₀ _ hq21]
@@ -118,7 +121,7 @@ theorem pin_three (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) :
     (by linear_combination e1)
     (by linear_combination e2)
     (by linear_combination e3 + z * e2)
-  rw [ocneanuWeight_rowLens_oneCubed q z hq2]
+  rw [ocneanuWeight_rowLens_oneCubed q z (Ne.isUnit (sub_ne_zero.mpr hq2))]
   exact key
 
 /-- The pinned shape `(1³)` at size `3`. -/

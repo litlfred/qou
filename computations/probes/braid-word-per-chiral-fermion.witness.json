@@ -570,5 +570,7 @@
    "name": "nu_R"
   }
  ],
- "allPassed": true
+ "allPassed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact Fraction and integer-permutation arithmetic; no q, no q_0 is read"
 }

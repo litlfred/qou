@@ -534,7 +534,7 @@ def main() -> None:
     print(f"  Hydrogen 21cm (QOU mu_p)   : {fmt_arb(nu_H21_qou_mup, 10)} MHz (CODATA mu_p: {fmt_arb(nu_H21_codata_mup, 10)} MHz, exp: 1420.4058 MHz)")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:
