@@ -363,8 +363,8 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
-        f3_w = load_json(
-            "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"
+        ir_w = load_json(
+            "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json"
         )["data"]
         np_w = load_json(
             "computations/standard_model/np-two-sector-pathway-a.witness.json"
@@ -405,7 +405,7 @@ def main() -> None:
         V_ud_3A = mp.mpf(ckm_by_id["stage3_wave15_ribbon_framed_ad"]["V_ud"])
         V_ud_3B = mp.mpf(ckm_by_id["stage3_wave15_asym_iwahori_ad"]["V_ud"])
         dRV_wein = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm1_weinberg_va_two_pole_ln3"]["Delta_R_V_shared_g"]
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_total"]
         )
         dm_A1_MeV = mp.mpf(np_w["pathway_A1_certified_observables"]["dm_np_pred_MeV"])
         dm_exp_MeV = mp.mpf(np_w["pathway_A1_certified_observables"]["dm_np_exp_MeV"])
@@ -820,7 +820,7 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
-                    "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+                    "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
                     "computations/standard_model/np-two-sector-pathway-a.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
                     "computations/standard_model/nucleon-cloudy-bag-radii.witness.json",
