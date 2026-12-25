@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-23T09:19:03.899351+00:00",
-  "commitSha": "19b444c7210234553a09bfc615fe4aece6d0a546",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:03:52.438944+00:00",
+  "commitSha": "b75cb21abb0091e715067e97c4648b4ffb8acda0",
   "assertions": [
     {
       "name": "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 26,
   "computation": "surface-symmetry-skin-and-alpha-quartet",
   "scriptFile": "surface_symmetry_skin_and_alpha_quartet_probe.py",
   "scriptHash": "bef934db7efb",
-  "scriptCommitSha": "ec07362105cd9e65163e17d67a82023197b5b37a",
+  "scriptCommitSha": "4319e9a73d022aaa35fb8091b0d7c1f88568b5d1",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -50,11 +50,11 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -68,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 38335
+    "duration_ms": 1353394
   },
   "data": {
     "anti_fit_protocol": {
