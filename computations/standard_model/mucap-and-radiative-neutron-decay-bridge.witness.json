@@ -1,0 +1,309 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T01:42:15.615095+00:00",
+  "commitSha": "d33e489a7b76aad7297dad60c68a3650b4411b3c",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 5 Stage-T2 SymPy identities matching Lean MuCapAndRadiativeNeutronDecayBridge vanish identically"
+    },
+    {
+      "name": "mucap_qou_full_zero_fit_LamS_within_1sigma_MuCap2013",
+      "computed": "712.714483",
+      "expected": "715.6",
+      "passed": true,
+      "tolerance": "7.4",
+      "unit": "s^-1",
+      "source": "100% zero-fit QOU (Cloudy Bag g_A + #18958 g_P=8.1085 + #18924 mu + #18949 r_A/r_E) vs MuCap 2013 715.6(7.4) s^-1"
+    },
+    {
+      "name": "mucap_qou_gP_PDG_gA_LamS_within_1sigma_MuCap2013",
+      "computed": "721.333362",
+      "expected": "715.6",
+      "passed": true,
+      "tolerance": "7.4",
+      "unit": "s^-1",
+      "source": "QOU #18958 g_P=8.1085 + PDG g_A=1.2754 vs MuCap 2013 715.6(7.4) s^-1"
+    },
+    {
+      "name": "mucap_cms2007_benchmark_matches_712p7_within_0p3pct",
+      "computed": "713.828747",
+      "expected": "712.7",
+      "passed": true,
+      "tolerance": "2.0",
+      "unit": "s^-1",
+      "source": "Exact relativistic Dirac formula reproduces Czarnecki-Marciano-Sirlin (2007) 712.7 s^-1"
+    },
+    {
+      "name": "mucap_VA_hyperfine_suppression_ratio_gt_55",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Full relativistic V-A hyperfine suppression Lambda_S / Lambda_T = 59.4 > 55"
+    },
+    {
+      "name": "mucap_gP_negative_slope_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exact analytical pseudoscalar slope d Lambda_S / d g_P ~ -16.8 s^-1 < -15 s^-1"
+    },
+    {
+      "name": "mucap_hyperfine_ratio_weak_invariance_arb_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "115-dps flint.arb certifies Lambda_S / Lambda_T invariant across Stage 3A vs 3B V_ud to < 1e-100"
+    },
+    {
+      "name": "rdk_all_four_acb_integrals_certified_lt_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.acb.integral certifies all 4 RDK-II radiative branching ratios to max rad [8.859e-103 +/- 2.66e-107]"
+    },
+    {
+      "name": "rdk_disjoint_window_additivity_certified_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exact additivity BR(0.4-14.1 keV) + BR(14.1-782 keV) = BR(0.4-782 keV) certified to < 1e-95"
+    },
+    {
+      "name": "rdk_BGO_Pathway_A1_collapse_gt_400x_vs_R2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Pathway A1 collapses pre-swarm R2 RDK-II BGO branching-ratio error by 486.315x"
+    },
+    {
+      "name": "rdk_BGO_14p1_782keV_matches_QED_theory_3p08e_3_within_1pct",
+      "computed": "3.0929669",
+      "expected": "3.08",
+      "passed": true,
+      "tolerance": "0.031",
+      "unit": "1e-3",
+      "source": "Zero-fit Form C alpha_EM + Pathway A1 Sirlin outer-RC BR(14.1-782 keV) vs RDK-II QED theory 3.08e-3"
+    },
+    {
+      "name": "rdk_BGO_14p1_782keV_within_2sigma_RDK2_exp",
+      "computed": "3.0929669",
+      "expected": "3.35",
+      "passed": true,
+      "tolerance": "0.32",
+      "unit": "1e-3",
+      "source": "NIST RDK-II (2016) PRL 117, 172501 BGO 3.35 +- 0.16 e-3 (2 sigma band)"
+    },
+    {
+      "name": "rdk_APD_0p4_14p1keV_matches_QED_theory_5p15e_3_within_1pct",
+      "computed": "5.1965251",
+      "expected": "5.15",
+      "passed": true,
+      "tolerance": "0.052",
+      "unit": "1e-3",
+      "source": "Zero-fit Form C alpha_EM + Pathway A1 Sirlin outer-RC BR(0.4-14.1 keV) vs RDK-II QED theory 5.15e-3"
+    },
+    {
+      "name": "rdk_APD_0p4_14p1keV_within_2sigma_RDK2_exp",
+      "computed": "5.1965251",
+      "expected": "5.82",
+      "passed": true,
+      "tolerance": "1.26",
+      "unit": "1e-3",
+      "source": "NIST RDK-II (2016) PRL 117, 172501 APD 5.82 +- 0.63 e-3 (2 sigma band)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 50,
+  "computation": "mucap-and-radiative-neutron-decay-bridge",
+  "scriptFile": "mucap_and_radiative_neutron_decay_bridge_probe.py",
+  "scriptHash": "1a6371bcb909",
+  "scriptCommitSha": "d33e489a7b76aad7297dad60c68a3650b4411b3c",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py"
+  },
+  "description": "Zero-fit MuCap ordinary muon capture on hydrogen (Lambda_S, Lambda_T) and NIST RDK-II radiative neutron beta decay (n -> p e^- anti-nu_e gamma) branching-ratio bridge certified via flint.acb.integral at 115/85-dps.",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
+    "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+    "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+    "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "g_P_PCAC_rA_R_Bor_q3": "8.1084768444109",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+        "computations/standard_model/np-two-sector-pathway-a.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/standard_model/nucleon-cloudy-bag-radii.witness.json",
+        "computations/standard_model/nucleon-polarizabilities-sigma-piN-gp.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "MuCap_2013_PRL110_012504_Lambda_S_s_inv": "715.6 +- 7.4",
+        "CMS_2007_PRL99_032003_Lambda_S_s_inv": "712.7",
+        "CMS_2007_Delta_RC_outer_plus_VP": "0.0035",
+        "Sirlin_1967_Wilkinson_1982_delta_R_outer": "0.01505",
+        "NIST_RDK2_2016_PRL117_172501_BGO_14p1_782keV": "3.35 +- 0.16 e-3 (QED theory 3.08e-3)",
+        "NIST_RDK2_2016_PRL117_172501_APD_0p4_14p1keV": "5.82 +- 0.63 e-3 (QED theory 5.15e-3)",
+        "CODATA_m_mu_MeV": "105.6583755"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "static_hyperfine_sum_rule_defect": "0",
+        "VA_suppression_49_factorization_defect": "0",
+        "rdk_br_weak_coupling_cancellation_defect": "0",
+        "sirlin_bernard_soft_limit_defect": "0",
+        "mucap_singlet_gP_derivative_defect": "0"
+      }
+    },
+    "mucap_hydrogen_capture": {
+      "E_nu_MeV": "99.1481588031",
+      "Q2_GeV2": "0.00978797447261",
+      "Q2_over_mmu2": "0.8767685635",
+      "Delta_RC_QOU_Weinberg_plus_outer": "0.028022321",
+      "hyperfine_ratio_weak_invariance_diff": "[+/- 9.76e-112]",
+      "arms": {
+        "qou_full_zero_fit_CB_gP_q3_Stage3A": {
+          "note": "100% zero-fit QOU: Cloudy Bag g_A=1.26562, #18958 g_P=8.1085, #18924 mu_p/mu_n, #18949 r_E^p/M_A, #18907 Weinberg ln3 + 0.35% outer RC",
+          "Lam_S_tree_s_inv": "693.2869728",
+          "Lam_S_RC_s_inv_85dps": "712.7144830435654736502122881380288513392257278333520889592922451248164410733261864201",
+          "Lam_S_RC_short_s_inv": "712.714483",
+          "Lam_T_RC_short_s_inv": "11.995762",
+          "hyperfine_ratio_LamS_over_LamT": "59.413856",
+          "dLamS_dgP_s_inv": "-15.428609",
+          "rel_err_pct_vs_MuCap_715p6": "-0.40323",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.389935"
+        },
+        "qou_full_zero_fit_CB_gP_m3_Stage3A": {
+          "note": "100% zero-fit QOU: GT r_E^p=0.8376 fm + #18958 g_P(m3)=8.1237 + Cloudy Bag g_A",
+          "Lam_S_tree_s_inv": "693.2873557",
+          "Lam_S_RC_s_inv_85dps": "712.7148766996701155383427260854765599869005227220371050751364327828111274609962575732",
+          "Lam_S_RC_short_s_inv": "712.714877",
+          "Lam_T_RC_short_s_inv": "12.013993",
+          "hyperfine_ratio_LamS_over_LamT": "59.323731",
+          "dLamS_dgP_s_inv": "-15.428613",
+          "rel_err_pct_vs_MuCap_715p6": "-0.403175",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.389882"
+        },
+        "qou_full_zero_fit_CB_gP_dGT_Stage3A": {
+          "note": "100% zero-fit QOU: #18958 g_P(+dGT)=8.3812 + Cloudy Bag g_A",
+          "Lam_S_tree_s_inv": "689.2005635",
+          "Lam_S_RC_s_inv_85dps": "708.5135630988500438151329222032451885823907252333854418950594818274863317258085180011",
+          "Lam_S_RC_short_s_inv": "708.513563",
+          "Lam_T_RC_short_s_inv": "12.387557",
+          "hyperfine_ratio_LamS_over_LamT": "57.195583",
+          "dLamS_dgP_s_inv": "-15.383072",
+          "rel_err_pct_vs_MuCap_715p6": "-0.990279",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.957627"
+        },
+        "qou_gP_q3_PDG_gA_Stage3A": {
+          "note": "QOU #18958 g_P=8.1085 + PDG 2024 g_A=1.2754 + QOU Stage 3A electroweak",
+          "Lam_S_tree_s_inv": "701.6709144",
+          "Lam_S_RC_s_inv_85dps": "721.3333621434338386618694026950186517608262910973744347640722159087765582670804959752",
+          "Lam_S_RC_short_s_inv": "721.333362",
+          "Lam_T_RC_short_s_inv": "12.142766",
+          "hyperfine_ratio_LamS_over_LamT": "59.404369",
+          "dLamS_dgP_s_inv": "-15.521618",
+          "rel_err_pct_vs_MuCap_715p6": "0.801196",
+          "pull_sigma_vs_MuCap_715p6_7p4": "0.774779"
+        },
+        "cms2007_PDG_benchmark": {
+          "note": "Czarnecki-Marciano-Sirlin (2007) reference benchmark (g_A=1.2695, g_P=8.2, Delta_RC=2.80%)",
+          "Lam_S_tree_s_inv": "694.3859410",
+          "Lam_S_RC_s_inv_85dps": "713.8287473001164655234461655325558377147075358853223733677050077934072522991412297597",
+          "Lam_S_RC_short_s_inv": "713.828747",
+          "Lam_T_RC_short_s_inv": "12.104655",
+          "hyperfine_ratio_LamS_over_LamT": "58.971426",
+          "dLamS_dgP_s_inv": "-15.440497",
+          "rel_err_pct_vs_MuCap_715p6": "-0.24752",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.239358"
+        },
+        "qou_gP_zero_pseudoscalar_ablation": {
+          "note": "Ablation g_P = 0 demonstrating ~140 s^-1 pseudoscalar suppression",
+          "Lam_S_tree_s_inv": "820.3195451",
+          "Lam_S_RC_s_inv_85dps": "843.3068028356905308448499296666413427675641097608679375211023396761423272348881061156",
+          "Lam_S_RC_short_s_inv": "843.306803",
+          "Lam_T_RC_short_s_inv": "6.0198208",
+          "hyperfine_ratio_LamS_over_LamT": "140.08836",
+          "dLamS_dgP_s_inv": "-16.782698",
+          "rel_err_pct_vs_MuCap_715p6": "17.8461",
+          "pull_sigma_vs_MuCap_715p6_7p4": "17.2577"
+        }
+      }
+    },
+    "radiative_neutron_decay_rdk2": {
+      "BR_BGO_14p1_782keV_Pathway_A1_Coulomb_85dps": "0.003139516025952157975929669277638918860964453167226149925538715919479307462596353813730",
+      "BR_BGO_14p1_782keV_Pathway_A1_Sirlin_outer_RC_1e3": "3.0929669",
+      "BR_BGO_14p1_782keV_Pathway_A1_Coulomb_1e3": "3.139516",
+      "BR_BGO_14p1_782keV_Pathway_A1_bare_1e3": "3.1482820",
+      "BR_BGO_14p1_782keV_R2_Coulomb_1e3": "3.0409712",
+      "BR_BGO_14p1_782keV_pull_sigma_vs_RDK2": "-1.60646",
+      "BR_BGO_Pathway_A1_vs_R2_collapse_factor": "486.31521",
+      "BR_APD_0p4_14p1keV_Pathway_A1_Coulomb_85dps": "0.005274732795048735963176330129445285571051628915199529145346962601939089288104665887587",
+      "BR_APD_0p4_14p1keV_Pathway_A1_Sirlin_outer_RC_1e3": "5.1965251",
+      "BR_APD_0p4_14p1keV_Pathway_A1_Coulomb_1e3": "5.2747328",
+      "BR_APD_0p4_14p1keV_Pathway_A1_bare_1e3": "5.2962528",
+      "BR_APD_0p4_14p1keV_pull_sigma_vs_RDK2": "-0.989643",
+      "BR_15_782keV_Pathway_A1_Coulomb_1e3": "3.0527606",
+      "BR_15_782keV_Pathway_A1_Sirlin_outer_RC_1e3": "3.0074978",
+      "BR_0p4_782keV_total_Pathway_A1_Coulomb_1e3": "8.4142488",
+      "window_additivity_diff": "[+/- 2.19e-102]"
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 115,
+      "max_rdk_acb_integral_ball_rad": "[8.858734463573084541601661971216204890101949906985623123766277365002940565731755255252525611609204880287339101130827e-103 +/- 5.10e-219]",
+      "rdk_window_additivity_diff": "[+/- 2.19e-102]",
+      "mucap_hyperfine_ratio_invariance_diff": "[+/- 9.76e-112]"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}
