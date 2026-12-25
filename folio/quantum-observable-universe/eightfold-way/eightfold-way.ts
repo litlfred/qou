@@ -62,6 +62,9 @@ export default chapter({
         "meson-mass-splitting",
         "vector-meson-nonet",
         "strange-fusion-pair-selection-and-dashen-shift",
+        "strange-down-ratio-no-word",
+        "strange-down-ratio-no-word-proof",
+        "strange-down-ratio-subword-scope",
       ],
     }),
 
