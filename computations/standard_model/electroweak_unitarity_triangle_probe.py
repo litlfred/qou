@@ -1018,6 +1018,22 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024 & Hardy-Towner 2020 electroweak/CKM benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "V_ud": {"value": "0.97367", "uncertainty": "0.00032", "unit": "dimensionless", "citation": "PDG 2024 / Hardy & Towner (2020) PRC 102"},
+                    "V_us": {"value": "0.22431", "uncertainty": "0.00085", "unit": "dimensionless", "citation": "PDG 2024"},
+                    "V_cb": {"value": "0.0411", "uncertainty": "0.0012", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
+                    "V_ub": {"value": "0.00382", "uncertainty": "0.00020", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
+                    "Ft_superallowed_s": {"value": "3072.24", "uncertainty": "1.85", "unit": "s", "citation": "Hardy & Towner (2020) PRC 102, 045501"},
+                    "tau_neutron_s": {"value": "878.4", "uncertainty": "0.5", "unit": "s", "citation": "PDG 2024"},
+                    "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)}")
     return 0

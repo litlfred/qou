@@ -571,6 +571,24 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024 & CODATA 2022 baryon magnetic moments recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "mu_p_muN": {"value": "2.79284734463", "uncertainty": "0.00000000082", "unit": "mu_N", "citation": "CODATA 2022 / PDG 2024"},
+                    "mu_n_muN": {"value": "-1.91304273", "uncertainty": "0.00000045", "unit": "mu_N", "citation": "CODATA 2022 / PDG 2024"},
+                    "mu_Lambda_muN": {"value": "-0.613", "uncertainty": "0.004", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_Sigma_plus_muN": {"value": "2.458", "uncertainty": "0.010", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_Sigma_minus_muN": {"value": "-1.160", "uncertainty": "0.025", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_Xi0_muN": {"value": "-1.250", "uncertainty": "0.014", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_Xi_minus_muN": {"value": "-0.6507", "uncertainty": "0.0025", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_Omega_minus_muN": {"value": "-2.02", "uncertainty": "0.05", "unit": "mu_N", "citation": "PDG 2024"},
+                    "mu_LambdaSigma0_muN": {"value": "-1.61", "uncertainty": "0.08", "unit": "mu_N", "citation": "PDG 2024"},
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _arb_mid_str(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")
