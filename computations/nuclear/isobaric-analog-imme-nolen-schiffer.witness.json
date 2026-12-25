@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:19:57.777617+00:00",
-  "commitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "computedAt": "2026-12-25T12:13:21.197444+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "ias_8_of_8_positive_nsa_a39_gt_a41_inversion_and_emso_stagger",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 132,
   "computation": "isobaric-analog-imme-nolen-schiffer",
   "scriptFile": "isobaric_analog_imme_nolen_schiffer_probe.py",
-  "scriptHash": "46919df1282f",
-  "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "scriptHash": "4d3d427237d2",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -958,7 +958,28 @@
       "mpmath_vs_flint_helm_48Ca_diff_fm_inv3": "4.38715155956e-86",
       "mpmath_vs_flint_theta_rw_diff_MeV2": "1.20093003234e-82",
       "mpmath_vs_flint_G_CSB_diff_MeV_fm3": "2.65136203805e-85",
-      "elapsed_ms": 105
+      "elapsed_ms": 301
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_37_mirror_doublets": {
+          "count": 37,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "ENSDF_IAS_and_IMME_multiplets": {
+          "count": 8,
+          "citation": "ENSDF / MacCormick & Audi (NPA 925, 2014) / Antony-Pape-Britz (ADNDT 66, 1997)"
+        },
+        "theta_rho_omega_MeV2": {
+          "value": "-4520",
+          "uncertainty": "600",
+          "unit": "MeV^2",
+          "citation": "Coon & Barrett (PRC 36, 1987) & PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

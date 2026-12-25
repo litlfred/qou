@@ -1,0 +1,310 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:23:20.639079+00:00",
+  "commitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
+  "assertions": [
+    {
+      "name": "sympy_exact_6_stage_t2_twoloop_portal_and_majorana_checks",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F4F6TwoLoopUnificationAndPortalClosure (exact SymPy Machacek-Vaughn, portal & Majorana checks)"
+    },
+    {
+      "name": "1loop_unification_matches_upstream_f6_f7_witness_to_1e_17",
+      "computed": "4.484319808e-19",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-17",
+      "source": "Cross-check 1-loop (1,1,1,0) & (1,1,0,1) unification against 20-digit serialized electroweak-f6-f7-running-bridge.witness.json"
+    },
+    {
+      "name": "2loop_unification_residual_below_1e_80",
+      "computed": "2.65100479e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Exact 2-loop unification matching residual |alpha_BL^-1 - alpha_2^-1| & |alpha_2^-1 - alpha_3^-1|"
+    },
+    {
+      "name": "2loop_rk4_step_doubling_convergence_below_1e_11",
+      "computed": "7.687534339e-12",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-11",
+      "source": "RK4 n=250 vs n=500 step-doubling convergence on 2-loop log10(M_R) and log10(M_U)"
+    },
+    {
+      "name": "2loop_flint_vs_mpmath_cross_engine_diff_below_1e_95",
+      "computed": "4.41999122772e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across 2-loop (1,1,1,0) & (1,1,0,1) unification"
+    },
+    {
+      "name": "2loop_proton_decay_quartic_ratio_exact_to_1e_95",
+      "computed": "0e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "F2F4F6TwoLoopUnificationAndPortalClosure.twoloop_proton_decay_quartic_ratio_identity"
+    },
+    {
+      "name": "2loop_doublet_1110_strictly_outlives_triplet_1101_by_gt_500x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F4F6TwoLoopUnificationAndPortalClosure.proton_decay_strict_lifetime_ordering_from_MU_and_alphaU"
+    },
+    {
+      "name": "f4_f6_custodial_portal_copositivity_and_stability_corridor_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F4F6TwoLoopUnificationAndPortalClosure.f4_f6_portal_copositivity_dichotomy"
+    },
+    {
+      "name": "f6_d5_mediator_monotone_hierarchy_MPl_lt_MU_lt_MR_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F4F6TwoLoopUnificationAndPortalClosure.f6_d5_seesaw_mediator_scale_monotone_lock"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_90",
+      "computed": "3.021150199e-123",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "python-flint 115-dps rigorous interval radius across all 2-loop unification & proton-decay quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "f2-f4-f6-twoloop-unification-and-portal",
+  "scriptFile": "f2_f4_f6_twoloop_unification_and_portal_probe.py",
+  "scriptHash": "189cf93695fb",
+  "scriptCommitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
+  "precisionMetadata": {
+    "compute_dps": 125,
+    "output_dps": 85,
+    "guard_digits": 40,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f2_f4_f6_twoloop_unification_and_portal_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f2_f4_f6_twoloop_unification_and_portal_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb) + mpmath + SymPy witness for F2+F4+F6 2-loop gauge unification ((1,1,1,0) vs (1,1,0,1)), dimension-6 proton decay, Elias-Miro/Lebedev custodial-portal vacuum stability & copositivity, and d=5 vs d=4 Majorana closure.",
+  "parameters": {
+    "work_dps": 125,
+    "flint_dps": 125,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure",
+    "honest_root_status": {
+      "F2": "SHARPLY_NARROWED_STILL_OPEN_MAXIMAL_POLE_SAFE_RUNG",
+      "F4": "SHARPLY_NARROWED_STILL_OPEN_REPULSIVE_PORTAL_CORRIDOR_REQUIRED",
+      "F6": "DOUBLET_1110_DECISIVELY_SELECTED_AT_2LOOP_D5_MEDIATOR_STILL_OPEN",
+      "headline_findings": "1) At exact 2-loop Machacek-Vaughn gauge running, the triplet cell (1,1,0,1) drops to log10(M_U) = 15.3544 (tau_p = 4.65e33 yr SU(5) / 2.86e33 yr SO(10)), excluded by Super-Kamiokande 2020 (2.4e34 yr) by 5.2x-8.4x, whereas the minimal doublet cell (1,1,1,0) lands at log10(M_U) = 16.0254 (tau_p = 2.43e36 yr SU(5) / 1.49e36 yr SO(10)), surviving Super-K by 62x-101x (522x longer than 1101). 2) At M_R(1110), a perturbative repulsive custodial portal (Delta_lam_min = 0.01203, |lam_Hchi|_min = 0.1097 at lam_chi = 0.25, ~30x wide no-Landau-pole corridor) stabilizes the SM Higgs vacuum to M_Pl, with repulsive sign lam_Hchi > 0 uniquely forced by copositivity whenever lam_IR(M_R) <= 0. 3) For chi_R (|B-L|=1), U(1)_{B-L} + SU(2)_R parity forces d=5 (chi_R^dag)^2 N_R N_R / Lambda, so clearing Davidson-Ibarra (M_1 > 1e9 GeV) requires a UV mediator Lambda_med <= 1.07e13 GeV (bare Planck suppression yields M_NR = M_R^2/M_Pl = 876 GeV at 2-loop M_R)."
+    },
+    "sympy_exact_checks": {
+      "sm_twoloop_machacek_vaughn_reciprocity_and_nh2_shift": true,
+      "lr_twoloop_machacek_vaughn_first_principles_and_reciprocity": true,
+      "lr_triplet_over_doublet_exact_10x_6x_198_dominance": true,
+      "f4_f6_custodial_portal_tree_matching_and_copositivity_ray": true,
+      "proton_decay_quartic_ratio_identity": true,
+      "f6_d4_vs_d5_majorana_charge_and_parity_separation": true
+    },
+    "twoloop_unification_and_proton_decay_85dps": {
+      "doublet_1110_1L": {
+        "log10_MR_GeV": "10.66545312863095939936664386966490797475487057656784529323160983390902840721033207286",
+        "log10_MU_GeV": "16.48149620240453633755156801921134206960993855633285058727743972239221742906376793569",
+        "alpha_U_inv": "45.72636630407670159399210424767728338626851494553118228501884888242453026210335717890",
+        "tau_p_SU5_yr": "1.6759166451504361140e+38",
+        "tau_p_SO10_yr": "1.0320096674222705447e+38"
+      },
+      "doublet_1110_2L": {
+        "log10_MR_GeV": "11.01421795225689928555834759791304182259104708467696560254761963632040139239536331880",
+        "log10_MU_GeV": "16.02535036840073184743047181258254625523602121694585899827735572196950186510093653285",
+        "alpha_U_inv": "44.96960437703417582910781542689945760844553757427786131841872682405393241190844727759",
+        "delta_log10_MR_2L_minus_1L": "0.34876482362593988619",
+        "delta_log10_MU_2L_minus_1L": "-0.45614583400380449012",
+        "delta_alpha_U_inv_2L_minus_1L": "-0.75676192704252576488",
+        "tau_p_SU5_yr": "2.4275815601606462697e+36",
+        "tau_p_SO10_yr": "1.4948760403993373242e+36",
+        "post_hoc_ratio_to_SuperK_2020_SU5": "101.1492317",
+        "post_hoc_ratio_to_SuperK_2020_SO10": "62.28650168"
+      },
+      "doublet_1110_2L_with_MH2_1p69TeV": {
+        "log10_MR_GeV": "11.34958521248759036930410",
+        "log10_MU_GeV": "15.72300323531177997886706",
+        "alpha_U_inv": "44.19112154422464943364858",
+        "tau_p_SU5_yr": "1.447495464329243e+35",
+        "tau_p_SO10_yr": "8.913506033013806e+34"
+      },
+      "triplet_1101_1L": {
+        "log10_MR_GeV": "10.11154426446204731001569871256524758476867362611403526522724508262491516703381437164",
+        "log10_MU_GeV": "15.75943643304149022107622879656357048980650324591984822934317852875399838383366450374",
+        "alpha_U_inv": "43.87408472087974172719935431799838579499596448748991121872477804681194511702986279257",
+        "tau_p_SU5_yr": "1.9957038441730842326e+35",
+        "tau_p_SO10_yr": "1.2289308459690940761e+35"
+      },
+      "triplet_1101_2L": {
+        "log10_MR_GeV": "10.49743207473617015791961987251288265016586784184032850077875335219962557621659238997",
+        "log10_MU_GeV": "15.35441856064322723478548954187696787159208479086209148147950201690956636570068387680",
+        "alpha_U_inv": "43.23920529199442531805100994291153306015815770015710903705098605310121224825357732274",
+        "delta_log10_MR_2L_minus_1L": "0.38588781027412284790",
+        "delta_log10_MU_2L_minus_1L": "-0.40501787239826298629",
+        "delta_alpha_U_inv_2L_minus_1L": "-0.63487942888531640915",
+        "tau_p_SU5_yr": "4.6490463050436804282e+33",
+        "tau_p_SO10_yr": "2.8628277814307355889e+33",
+        "post_hoc_ratio_to_SuperK_2020_SU5": "0.1937102627",
+        "post_hoc_ratio_to_SuperK_2020_SO10": "0.1192844909"
+      },
+      "triplet_1101_2L_with_MH2_1p69TeV": {
+        "log10_MR_GeV": "10.87464730147741341953128",
+        "log10_MU_GeV": "15.14953858979496867864102",
+        "alpha_U_inv": "42.71195881059990566422413",
+        "tau_p_SU5_yr": "6.873652301368505e+32",
+        "tau_p_SO10_yr": "4.232713867982905e+32"
+      },
+      "tau_p_ratio_1110_over_1101_2L": "522.16764490536468499",
+      "F2_sweedler_log10_M4C_7": "6.207392949312094516877109",
+      "F2_sweedler_log10_MR_14": "10.45485011312155594059460"
+    },
+    "f4_f6_custodial_portal_stability_windows_85dps": {
+      "MR_1110_1L": {
+        "log10_MR_GeV": "10.66545312863095939936664",
+        "lam_IR_at_MR": "-0.0004599990228022634053494616",
+        "Delta_lam_min_stabilize_to_MPl": "0.01202282392659981269389391",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3586883848783067054443895",
+        "corridor_width_ratio_max_over_min": "29.8339547404",
+        "lam_Hchi_min_by_lam_chi": {
+          "lam_chi_0p10": "0.06934788800417735",
+          "lam_chi_0p25": "0.1096486385077344",
+          "lam_chi_0p50": "0.1550665916733828",
+          "lam_chi_1p00": "0.2192972770154688"
+        },
+        "lam_Hchi_max_at_lam_chi_0p25": "0.5989059900170533",
+        "attractive_portal_ray_Q_negative_when_lamIR_lt_0": true,
+        "repulsive_portal_forced_by_copositivity": true
+      },
+      "MR_F2_rung14": {
+        "log10_MR_GeV": "10.45485011312155594059460",
+        "lam_IR_at_MR": "0.0003872783283845148937376920",
+        "Delta_lam_min_stabilize_to_MPl": "0.01201344456458173226565123",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3497535059653326945363604",
+        "corridor_width_ratio_max_over_min": "29.1135072947",
+        "lam_Hchi_min_by_lam_chi": {
+          "lam_chi_0p10": "0.06932083255293962",
+          "lam_chi_0p25": "0.1096058600832170",
+          "lam_chi_0p50": "0.1550060938452533",
+          "lam_chi_1p00": "0.2192117201664339"
+        },
+        "lam_Hchi_max_at_lam_chi_0p25": "0.5913996161355980",
+        "attractive_portal_ray_Q_negative_when_lamIR_lt_0": false,
+        "repulsive_portal_forced_by_copositivity": false
+      },
+      "MR_1110_2L": {
+        "log10_MR_GeV": "11.01421795225689928555835",
+        "lam_IR_at_MR": "-0.001762571829611809305601755",
+        "Delta_lam_min_stabilize_to_MPl": "0.01203129645109584089368582",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3743025767778419255432260",
+        "corridor_width_ratio_max_over_min": "31.1107434098",
+        "lam_Hchi_min_by_lam_chi": {
+          "lam_chi_0p10": "0.06937231854593254",
+          "lam_chi_0p25": "0.1096872665859435",
+          "lam_chi_0p50": "0.1551212200254745",
+          "lam_chi_1p00": "0.2193745331718870"
+        },
+        "lam_Hchi_max_at_lam_chi_0p25": "0.6118027270107922",
+        "attractive_portal_ray_Q_negative_when_lamIR_lt_0": true,
+        "repulsive_portal_forced_by_copositivity": true
+      }
+    },
+    "f6_d5_vs_d4_majorana_scale_audit_85dps": {
+      "vR_eq_M4C_7_Lambda_MPl_GeV": "2.128675011804786e-7",
+      "vR_eq_MR_1110_1L_Lambda_MPl_GeV": "175.4808464929424",
+      "vR_eq_MR_14_Lambda_MPl_GeV": "66.53094461966007",
+      "vR_eq_MR_1110_2L_Lambda_MPl_GeV": "874.4991022235737",
+      "vR_eq_MR_1110_2L_Lambda_MU_2L_GeV": "1007130.007783011",
+      "vR_eq_MU_1110_2L_Lambda_MPl_GeV": "9205008635138.589",
+      "vR_required_for_vR2_over_MPl_eq_MR_14_GeV": "589879529041535.6",
+      "Lambda_med_max_for_DI_at_MR_1110_1L_GeV": "2142428106747.685",
+      "Lambda_med_max_for_DI_at_MR_1110_2L_GeV": "10676672089137.39",
+      "Lambda_med_max_over_MR_at_2L": "103.327983089"
+    },
+    "precision": {
+      "work_dps": 125,
+      "flint_dps": 125,
+      "output_dps": 85,
+      "upstream_1L_match_err": "4.484319808e-19",
+      "rk4_gauge_step_doubling_err": "7.687534339e-12",
+      "flint_vs_mpmath_2L_max_diff": "4.41999122772e-114",
+      "tau_p_quartic_ratio_rel_err": "0e-121",
+      "max_arb_rel_radius": "3.021150199e-123"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "All published experimental limits, reference gauge couplings at M_Z, lattice hadronic matrix elements, and NNLO vacuum-stability benchmarks are strictly isolated here for post-hoc comparison and NEVER enter any algebraic theorem or parameter fit.",
+      "datasets": {
+        "pdg_2024_electroweak_and_hadrons": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "alpha_em_inv_MZ": "127.951",
+          "alpha_s_MZ": "0.1180",
+          "sin2_thetaW_MSbar_MZ": "0.23122",
+          "M_Z_GeV": "91.1876",
+          "m_p_GeV": "0.93827208943",
+          "m_pi0_GeV": "0.1349768",
+          "hbar_GeV_s": "6.582119569e-25",
+          "julian_year_s": "31557600",
+          "M_Pl_GeV_ref": "1.220890e19"
+        },
+        "super_kamiokande_2020": {
+          "citation": "A. Takenaka et al. (Super-Kamiokande Collaboration), Search for proton decay via p -> e+ pi0 and p -> mu+ pi0, Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098",
+          "tau_p_e_pi0_lower_90cl_yr": "2.4e34"
+        },
+        "hyper_kamiokande_tdr_2018": {
+          "citation": "K. Abe et al. (Hyper-Kamiokande Proto-Collaboration), Hyper-Kamiokande Design Report, arXiv:1805.04163 (2018)",
+          "tau_p_e_pi0_10yr_discovery_reach_yr": "1.0e35",
+          "tau_p_e_pi0_20yr_sensitivity_yr": "1.3e35"
+        },
+        "buttazzo_2013_and_portal_refs": {
+          "citation": "D. Buttazzo et al., Investigating the near-criticality of the Higgs boson, JHEP 12, 089 (2013); M. E. Machacek & M. T. Vaughn, Nucl. Phys. B 222, 83 (1983); J. Elias-Miro et al., JHEP 06, 031 (2012); O. Lebedev, Eur. Phys. J. C 72, 2058 (2012)",
+          "buttazzo_3L_instability_shift_dex": "+0.25"
+        },
+        "proton_decay_hadronic_and_leptogenesis_refs": {
+          "citation": "Y. Aoki et al. (RBC-UKQCD), Phys. Rev. D 96, 014506 (2017) (W_0 = 0.131 GeV^2); T. Nihei & J. Arafune, Prog. Theor. Phys. 93, 665 (1995) (A_R = 2.7434); S. Davidson & A. Ibarra, Phys. Lett. B 535, 25 (2002) (M_DI ~ 1e9 GeV)",
+          "aoki2017_W0_GeV2": "0.131",
+          "nihei_arafune_AR": "2.7434",
+          "davidson_ibarra_M1_floor_GeV": "1.0e9"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

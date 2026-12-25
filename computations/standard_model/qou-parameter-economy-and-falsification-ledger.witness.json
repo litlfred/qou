@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:54:16.453461+00:00",
-  "commitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "computedAt": "2026-12-25T12:13:14.586889+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "all_15_upstream_falsification_witnesses_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 124,
+  "durationMs": 228,
   "computation": "qou-parameter-economy-and-falsification-ledger",
   "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
-  "scriptHash": "b8913426cfb3",
-  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "scriptHash": "b0fe3d0c9125",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -100,7 +100,7 @@
     "output_dps": 85,
     "upstream_witnesses_verified": 15,
     "upstream_witnesses_total": 15,
-    "upstream_certified_assertions_total": 161,
+    "upstream_certified_assertions_total": 164,
     "accuracy_headlines_count": 359,
     "upstream_witness_audit": [
       {
@@ -125,7 +125,7 @@
         "test": "03_cmbs4_tensor_ratio",
         "witness_file": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
         "allPassed": true,
-        "assertions_count": 20,
+        "assertions_count": 21,
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "audit_ok": true
@@ -179,7 +179,7 @@
         "test": "06d_nc3_pseudoscalar_hlbl",
         "witness_file": "computations/standard_model/pseudoscalar-hlbl-and-muon-g2-bridge.witness.json",
         "allPassed": true,
-        "assertions_count": 10,
+        "assertions_count": 11,
         "sha_match_and_hex40": true,
         "engine": "flint.arb",
         "audit_ok": true
@@ -215,7 +215,7 @@
         "test": "09b_gr_pulsar_n28_bounds",
         "witness_file": "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json",
         "allPassed": true,
-        "assertions_count": 19,
+        "assertions_count": 20,
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "audit_ok": true
@@ -260,8 +260,8 @@
       "06_w_br_had_nc1": "0.40932172249309347962",
       "07_higgs_diphoton_yt_flip_boost": "2.4495092554513261252",
       "08_zpole_Al_pred": "0.14690153249106039591",
-      "09_n28_div2_ratio": "20.670039728170195293",
-      "09_n28_dR_from_GR_BM_over_HS": "6.9081356903692173869",
+      "09_n28_div2_ratio": "20.670039728169981415",
+      "09_n28_dR_from_GR_BM_over_HS": "6.9081356903692161396",
       "09_n28_ricci_BM_over_HS": "4.0000000000000000000",
       "10_tbb_diquark_B_bb_MeV": "278.17013685755858421",
       "10_tbb_binding_MeV": "-212.82659852422525088",
@@ -286,7 +286,26 @@
       "all_12_ok": true
     },
     "max_algebraic_residual": "4.8302033e-20",
-    "max_flint_arb_radius": "3.1700041e-101"
+    "max_flint_arb_radius": "3.1700041e-101",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "fundamental_constants": {
+          "citation": "CODATA 2022 (NIST) & PDG 2024"
+        },
+        "neutrino_and_flavour": {
+          "citation": "NuFIT 6.0 / HFLAV 2024 / FLAG 2024 / PDG 2024"
+        },
+        "cosmology_and_astrophysics": {
+          "citation": "Planck 2018 / DESI 2024 / LIGO/Virgo/KAGRA / NICER"
+        },
+        "nuclear_masses_and_decays": {
+          "citation": "AME2020 / NUBASE2020 / ENSDF"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
