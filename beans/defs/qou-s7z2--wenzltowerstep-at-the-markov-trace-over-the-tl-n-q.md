@@ -2,11 +2,11 @@
 # qou-s7z2
 $schema: bean/1.0.0
 title: WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T17:57:00Z
-updated_at: 2026-12-25T16:40:00Z
+updated_at: 2026-12-25T16:15:00Z
 parent: qou-59vq
 ---
 
@@ -694,4 +694,4 @@ PR 17711 is on main (2026-12-23T00:58:58Z). It adds what a tower step can use: `
 - Trace route: finite algebra + tracial nondegenerate trace killing nilpotents ⇒ semisimple.
 - q² = −1: FALSE unless z = q. H₂ = K[ε], g = q + ε; Markov trace nondegenerate for z ≠ q,
   τ ε = z − q ≠ 0, H₂ not semisimple (MarkovTraceRootOfUnityCounterexample.lean).
-- Follow-up audit: bean qou-s7z9. Close this bean when #19348 merges.
+- Follow-up audit: bean qou-s7z9. #19348 merged 2026-12-25 16:14Z.
