@@ -26,12 +26,13 @@ theorem integral_weight (a b : ℝ) :
       ((x - a) * (b - x)) x := by
     intro x
     have h3 : HasDerivAt (fun y : ℝ => y ^ 3) (3 * x ^ 2) x := by
-      simpa using (hasDerivAt_id x).pow 3
+      simpa using hasDerivAt_pow 3 x
     have h2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
-      simpa using (hasDerivAt_id x).pow 2
+      simpa using hasDerivAt_pow 2 x
     have h := ((h3.neg.div_const 3).add ((h2.const_mul (a + b)).div_const 2)).sub
       ((hasDerivAt_id x).const_mul (a * b))
     convert h using 1
+    · funext y; simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply, id]; try ring
     ring
   have hcont : Continuous fun x : ℝ => (x - a) * (b - x) := by fun_prop
   rw [integral_eq_sub_of_hasDerivAt (fun x _ => hG x) (hcont.intervalIntegrable a b)]

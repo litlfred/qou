@@ -23,7 +23,7 @@ theorem exists_forall_step_mem_of_isOpen {E : Type*} [AddCommGroup E] [Module �
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {U : Set E}
     (hU : IsOpen U) {x : E} (hx : x ∈ U) (w : E) (r : ℝ) :
     ∃ N : ℕ, ∀ m ≥ N, (1 - 1 / ((m : ℝ) + 1) * r)⁻¹ • (x - (1 / ((m : ℝ) + 1)) • w) ∈ U := by
-  have h0 := tendsto_one_div_add_atTop_nhds_zero_nat
+  have h0 := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have h1 : Filter.Tendsto (fun m : ℕ => (1 - 1 / ((m : ℝ) + 1) * r)⁻¹ •
       (x - (1 / ((m : ℝ) + 1)) • w)) Filter.atTop (nhds ((1 - 0 * r)⁻¹ • (x - (0 : ℝ) • w))) :=
     ((tendsto_const_nhds.sub (h0.mul_const r)).inv₀ (by simp)).smul

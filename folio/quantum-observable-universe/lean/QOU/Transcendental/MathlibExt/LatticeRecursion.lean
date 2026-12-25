@@ -41,13 +41,13 @@ theorem block_eq_zero {a : ℤ → ℤ → ℂ} {ε ε' : ℤ → ℂ}
       linear_combination this
     have n1 : ∀ n, ‖a (-k + 1) n‖ ≤ (2 + ‖ε (-k)‖) * ‖a (-k) n‖ + ‖a (-k - 1) n‖ := fun n => by
       rw [r1]
-      refine (norm_sub_le _ _).trans (add_le_add_right ?_ _)
+      refine (norm_sub_le _ _).trans (add_le_add_left ?_ _)
       rw [norm_mul]
       refine mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans ?_) (norm_nonneg _)
       simp
     have n2 : ∀ m, ‖a m k‖ ≤ (2 + ‖ε' (k + 1)‖) * ‖a m (k + 1)‖ + ‖a m (k + 2)‖ := fun m => by
       rw [r2]
-      refine (norm_sub_le _ _).trans (add_le_add_right ?_ _)
+      refine (norm_sub_le _ _).trans (add_le_add_left ?_ _)
       rw [norm_mul]
       refine mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans ?_) (norm_nonneg _)
       simp

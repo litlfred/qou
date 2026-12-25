@@ -30,7 +30,7 @@ namespace Complex.LineResidue
 theorem eq_zero_of_tendsto_inv {A : ℂ[X]} (h : Tendsto (fun u : ℂ => A.eval u⁻¹) (𝓝[≠] 0) (𝓝 0)) : A = 0 := by
   rcases lt_or_ge 0 A.degree with hd | hd
   · have h1 := A.tendsto_norm_atTop hd (l := 𝓝[≠] (0:ℂ)) (z := fun u => u⁻¹)
-      (tendsto_norm_atTop_iff_cobounded.2 tendsto_inv₀_nhdsWithin_ne_zero)
+      (tendsto_norm_atTop_iff_cobounded.2 tendsto_inv₀_nhdsNE_zero)
     exact absurd h.norm (not_tendsto_nhds_of_tendsto_atTop h1 _)
   · rw [eq_C_of_degree_le_zero hd] at h ⊢
     simp only [eval_C] at h

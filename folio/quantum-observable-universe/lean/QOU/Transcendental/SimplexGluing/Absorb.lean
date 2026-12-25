@@ -40,7 +40,7 @@ theorem exists_absorb {W Z : Type*} [TopologicalSpace W] [TopologicalSpace Z] {m
     have hS : IsEmbedding (S.restrict j) := hj.isEmbedding.comp IsEmbedding.subtypeVal
     have hr : range (S.restrict j) = j '' S := range_restrict j S
     rw [← hr, continuousOn_iff_continuous_restrict]
-    have : (range (S.restrict j)).restrict H = K ∘ hS.toHomeomorph.symm := by
+    have : (range (S.restrict j)).domRestrict H = K ∘ hS.toHomeomorph.symm := by
       funext w
       obtain ⟨x, rfl⟩ := hS.toHomeomorph.surjective w
       rw [Function.comp_apply, Homeomorph.symm_apply_apply]

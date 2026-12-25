@@ -22,6 +22,7 @@ theorem integrable_inv_mul_exp {ε : ℝ} (hε : 0 < ε) :
   · refine ((integrableOn_Ioc_iff_integrableOn_Ioo (by simp)).2
         ((intervalIntegral.integrableOn_Ioo_rpow_iff
       zero_lt_one).2 (show -1 < ε - 1 by linarith))).congr_fun (fun r hr => ?_) measurableSet_Ioc
+    beta_reduce
     rw [abs_of_nonpos (Real.log_nonpos hr.1.le hr.2), Real.rpow_sub hr.1, Real.rpow_one,
       Real.rpow_def_of_pos hr.1, div_eq_inv_mul]
     ring_nf

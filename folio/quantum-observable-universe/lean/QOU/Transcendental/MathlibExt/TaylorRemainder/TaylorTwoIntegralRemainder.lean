@@ -39,7 +39,7 @@ theorem taylor_two_integral_remainder {f f₁ f₂ f₃ : ℝ → ℝ} {a b : �
       simpa using (hasDerivAt_id x).const_sub b
     have hbx2 : HasDerivAt (fun s : ℝ => (b - s) ^ 2 / 2) (-(b - x)) x := by
       have h2 : HasDerivAt (fun s : ℝ => (b - s) ^ 2) (2 * (b - x) * (-1)) x := by
-        simpa using hbx.pow 2
+        simpa [Pi.pow_def] using hbx.pow 2
       have := h2.div_const 2
       convert this using 1
       ring

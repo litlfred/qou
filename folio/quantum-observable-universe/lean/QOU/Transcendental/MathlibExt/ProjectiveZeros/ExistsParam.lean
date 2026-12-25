@@ -47,8 +47,8 @@ theorem exists_param {m : ℕ} (P : Fin m → MvPolynomial (Fin (m + 2)) ℂ) {v
   have hd : HasFDerivAt Φ (A : (Fin (m + 2) → ℂ) →L[ℂ] _) v := hA ▸ hΦ.hasFDerivAt
   obtain ⟨e, he, hve, hsymm⟩ : ∃ e : OpenPartialHomeomorph (Fin (m + 2) → ℂ) ((Fin m → ℂ) × ℂ × ℂ), (∀ y, e y = Φ y) ∧ v ∈ e.source ∧
       ContDiffAt ℂ ω e.symm (Φ v) :=
-    ⟨hC.toOpenPartialHomeomorph Φ hd le_top, fun _ => rfl, hC.mem_toOpenPartialHomeomorph_source hd le_top,
-      hC.to_localInverse hd le_top⟩
+    ⟨hC.toOpenPartialHomeomorph Φ hd (by simp), fun _ => rfl, hC.mem_toOpenPartialHomeomorph_source hd (by simp),
+      hC.to_localInverse hd (by simp)⟩
   obtain ⟨W, hW, hWo, hvW⟩ := eventually_nhds_iff.1 (hsymm.eventually (by simp))
   have hc : Continuous fun z : ℂ => ((0 : Fin m → ℂ), (1 : ℂ), z) := by fun_prop
   refine ⟨e.source ∩ e ⁻¹' W, {z | ((0 : Fin m → ℂ), (1 : ℂ), z) ∈ e.target ∩ W}, fun z => e.symm (0, 1, z),

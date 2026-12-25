@@ -41,7 +41,7 @@ theorem cLiTwo_hasFPowerSeriesOnBall :
     exact_mod_cast hz
   have hsum : (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).sum z
       = ∑' n : ℕ, cLiTwoCoeff n * z ^ n := by
-    simpa [smul_eq_mul] using
+    simpa [smul_eq_mul, FormalMultilinearSeries.ofScalarsSum] using
       congrFun (FormalMultilinearSeries.ofScalarsSum_eq_tsum cLiTwoCoeff) z
   rw [hsum, ← cLiTwo_eq_tsum_coeff hz']
 

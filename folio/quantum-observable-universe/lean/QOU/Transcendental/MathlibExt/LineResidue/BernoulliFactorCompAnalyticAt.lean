@@ -28,6 +28,6 @@ namespace Complex.LineResidue
 
 /-- The factor in the variable `ku`. -/
 theorem bernoulliFactor_comp_analyticAt (α : ℂ) (k : ℂ) : AnalyticAt ℂ (fun u => bernoulliFactor α (k * u)) 0 :=
-  AnalyticAt.comp (f := fun u : ℂ => k * u) (by simpa using bernoulliFactor_analyticAt α) (by fun_prop)
+  AnalyticAt.comp (g := bernoulliFactor α) (f := fun u : ℂ => k * u) (by show AnalyticAt ℂ _ (k * 0); rw [mul_zero]; exact bernoulliFactor_analyticAt α) (by fun_prop)
 
 end Complex.LineResidue

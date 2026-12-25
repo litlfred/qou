@@ -42,7 +42,7 @@ theorem sub_eq_log_sub {f g : I → ℂ} (hg : Continuous g) (h : ∀ t, Complex
     have h3 : Continuous fun t => ((n t : ℤ) : ℂ) := by
       rwa [show u = fun t => ((n t : ℤ) : ℂ) from funext hn] at hu
     exact Int.isClosedEmbedding_coe_real.isEmbedding.continuous_iff.mpr
-      (by simpa using Complex.continuous_re.comp h3)
+      (by simpa [Function.comp_def] using Complex.continuous_re.comp h3)
   have h3 : n 1 = n 0 := PreconnectedSpace.constant inferInstance hncont
   have h4 : u 1 = u 0 := by rw [hn, hn, h3]
   have h5 := (div_left_inj' h2).mp h4

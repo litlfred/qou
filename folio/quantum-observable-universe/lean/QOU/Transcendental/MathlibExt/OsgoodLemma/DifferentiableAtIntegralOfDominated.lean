@@ -30,7 +30,7 @@ theorem differentiableAt_integral_of_dominated {α : Type*} [MeasurableSpace α]
     ((hd x).differentiableAt (isOpen_ball.mem_nhds hz)).hasDerivAt
   have hz0 := mem_ball_self (x := z₀) hr
   refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := F) (F' := fun z x => deriv (fun z => F z x) z)
-    (bound := fun x => g x / (r/4)) hr2
+    (bound := fun x => g x / (r/4)) (s := Metric.ball z₀ (r / 2)) (ball_mem_nhds z₀ hr2)
     (eventually_of_mem (ball_mem_nhds z₀ hr) hm)
     (hg.mono' (hm _ hz0) (Eventually.of_forall (hb _ hz0))) ?_ (Eventually.of_forall fun x z hz => ?_)
     (hg.div_const _) (Eventually.of_forall fun x z hz => hda x z (ball_subset_ball (by linarith) hz))).2.differentiableAt

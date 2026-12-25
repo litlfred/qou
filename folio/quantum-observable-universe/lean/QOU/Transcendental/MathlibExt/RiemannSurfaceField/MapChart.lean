@@ -22,7 +22,7 @@ namespace RiemannSurfaceField
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
 
 /-- The function in the coordinate of the chart at `p`. -/
-def coordFun (p : X) (f : X → ℂ) : ℂ → ℂ := f ∘ (chartAt ℂ p).symm
+noncomputable def coordFun (p : X) (f : X → ℂ) : ℂ → ℂ := f ∘ (chartAt ℂ p).symm
 
 /-- `f` is meromorphic at `p`. -/
 def MeroAt (f : X → ℂ) (p : X) : Prop := MeromorphicAt (coordFun p f) (chartAt ℂ p p)

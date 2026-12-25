@@ -161,7 +161,7 @@ theorem exists_merge {Y : Type*} [TopologicalSpace Y] {χ : ℝ → ℝ → Y}
       refine ⟨((FG _ a b).1 u hu c).1, ?_⟩
       rintro (e | e)
       · exact ((FG _ a b).2.2.2.2.2.1 u e).1
-      · dsimp only
+      · try dsimp only
         rw [r1 v s hs.1 (.inl e)]; exact (FG 1 zero_le_one le_rfl).2.2.2.2.2.2 u
   have G1 : ∀ u, |u| ≤ 1 → G (1, u) = u := fun u hu => by
     have := ((FG 1 zero_le_one le_rfl).1 u hu fun e => absurd e one_ne_zero).2.1
@@ -177,7 +177,7 @@ theorem exists_merge {Y : Type*} [TopologicalSpace Y] {χ : ℝ → ℝ → Y}
       refine ⟨((FG _ a b).2.1 u hu (hT0 hu hv h)).1, ?_⟩
       rintro (e | e)
       · exact ((FG _ a b).2.2.2.2.2.1 u e).2
-      · dsimp only
+      · try dsimp only
         rw [r1 v s hs.1 (.inl e)]; exact G1 u hu
   -- Outside of the square both conditions are empty.
   have outS : ∀ {z s}, z ∈ C → 0 ≤ s ∧ s ≤ 1 → (z, s) ∈ S ∧ (z, s) ∈ T := by
@@ -214,7 +214,7 @@ theorem exists_merge {Y : Type*} [TopologicalSpace Y] {χ : ℝ → ℝ → Y}
   refine ⟨⟨fun x => ⟨Φ x, ΦT x⟩, fun x => ⟨Ψ x, ΨS x⟩, ?_, ?_⟩, cΦ.subtype_mk _, cΨ.subtype_mk _, ?_, ?_, ?_, ?_⟩
   · rintro ⟨⟨z, s⟩, hx⟩
     refine Subtype.ext ?_
-    dsimp only
+    try dsimp only
     rcases cov z with hz | ⟨u, v, hu, hv, rfl⟩
     · have e : (⟨Φ ⟨(z, s), hx⟩, ΦT _⟩ : T) = ⟨(z, s), (outS hz hx.1).2⟩ := Subtype.ext (ΦC _ hz)
       rw [e]; exact ΨC _ hz
@@ -227,7 +227,7 @@ theorem exists_merge {Y : Type*} [TopologicalSpace Y] {χ : ℝ → ℝ → Y}
       rw [e, Ψχ _ v s e1 hv, e2]
   · rintro ⟨⟨z, s⟩, hx⟩
     refine Subtype.ext ?_
-    dsimp only
+    try dsimp only
     rcases cov z with hz | ⟨u, v, hu, hv, rfl⟩
     · have e : (⟨Ψ ⟨(z, s), hx⟩, ΨS _⟩ : S) = ⟨(z, s), (outS hz hx.1).1⟩ := Subtype.ext (ΨC _ hz)
       rw [e]; exact ΦC _ hz
@@ -259,7 +259,7 @@ theorem exists_merge {Y : Type*} [TopologicalSpace Y] {χ : ℝ → ℝ → Y}
     have hu' : |u| ≤ 1 := by rwa [abs_of_nonneg (by linarith)]
     refine ⟨(congrArg Prod.fst (Φχ u v s hu' hv hx)).trans (congrArg (χ · v) ((FG _ a b).2.2.2.1 u hu)),
       fun hx' => (congrArg Prod.fst (Φχ (-u) v s (by rwa [abs_neg]) hv hx')).trans (congrArg (χ · v) ?_)⟩
-    dsimp only
+    try dsimp only
     rw [(FG _ a b).2.2.2.2.1 u, (FG _ a b).2.2.2.1 u hu]
 
 end QOU.Core.SimplexGluing

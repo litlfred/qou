@@ -69,12 +69,12 @@ theorem integral_strip {f : ℂ → ℂ} {U : Set ℂ} {S : Finset ℂ} {A : ℂ
     have n2 : 0 ≤ ∑ a ∈ S, |a.re| := Finset.sum_nonneg fun _ _ => abs_nonneg _
     have hsS : s ∉ S := fun h => by
       have := Finset.single_le_sum (f := fun a : ℂ => |a.re|) (fun _ _ => abs_nonneg _) h
-      simp only at this; linarith
+      (try simp only at this); linarith
     rw [← hFR s hsS, add_div, Finset.sum_div]
     refine (norm_sub_le _ _).trans (add_le_add (hb s h0 h1 ((le_max_left _ _).trans hs))
       ((norm_sum_le _ _).trans (Finset.sum_le_sum fun a ha => hCb a s ?_)))
     have := Finset.single_le_sum (f := fun a : ℂ => |Xb a|) (fun _ _ => abs_nonneg _) ha
-    simp only at this; linarith [le_abs_self (Xb a)]
+    (try simp only at this); linarith [le_abs_self (Xb a)]
   have key := integral_shift_to_real (R := fun s => R (s + y₀ * I)) (U := (fun s : ℂ => s + y₀ * I) ⁻¹' V) (c := y₁ - y₀)
     (C := C + ∑ a ∈ S, Cb a) (X := X') (by linarith)
     (fun s h0 h1 => hVs _ (by simp; linarith) (by simp; linarith)) (hVo.preimage (by fun_prop))

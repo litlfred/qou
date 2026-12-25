@@ -27,7 +27,7 @@ open scoped Nat
 
 theorem integrableOn_euler {a s : ℝ} (ha : 0 < a) (hs : s < 0) :
     IntegrableOn (fun t : ℝ => t ^ (-s - 1) * Real.exp (-(a * t))) (Ioi 0) := by
-  have h := integrableOn_rpow_mul_exp_neg_mul_rpow (s := -s - 1) (by linarith) le_rfl ha
+  have h := integrableOn_rpow_mul_exp_neg_mul_rpow (s := -s - 1) (by linarith) zero_lt_one ha
   simpa only [Real.rpow_one, neg_mul] using h
 
 end MathlibExt.BesselAiry

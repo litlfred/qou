@@ -21,7 +21,7 @@ namespace MathlibExt.TimeSlots
 theorem σ_eq {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ Real.pi) :
     σ n j θ = F n j (-Real.cos θ) := by
   have hF : ∀ x, HasDerivAt (fun x => F n j (-Real.cos x)) (f n j (-Real.cos x) * Real.sin x) x :=
-    fun x => by simpa using (hasDerivAt_F n j (-Real.cos x)).comp x (Real.hasDerivAt_cos x).neg
+    fun x => by simpa [Function.comp_def] using (hasDerivAt_F n j (-Real.cos x)).comp x (Real.hasDerivAt_cos x).neg
   have hc : Continuous fun x : ℝ => f n j (-Real.cos x) * Real.sin x :=
     ((contDiff_f n j).continuous.comp Real.continuous_cos.neg).mul Real.continuous_sin
   have := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hF x)
