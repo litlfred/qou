@@ -182,8 +182,8 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
-        f3_w = load_json(
-            "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"
+        ir_w = load_json(
+            "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json"
         )["data"]
         np_w = load_json(
             "computations/standard_model/np-two-sector-pathway-a.witness.json"
@@ -219,7 +219,7 @@ def main() -> None:
         )
         sec_per_julian_year = mp.mpf("31557600")  # 365.25 * 86400 s
 
-        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, retired-F8 Delta_R^V
+        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, first-principles QOU delta_rv
         G_F_cust = mp.mpf(
             vev_w["fixed_point_solutions_85dps"]["sigma_minus_1_custodial_SU2R"][
                 "G_F_GeV_inv2"
@@ -232,10 +232,10 @@ def main() -> None:
         V_ud_3B = mp.mpf(ckm_by_id["stage3_wave15_asym_iwahori_ad"]["V_ud"])
 
         dRV_wein = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm1_weinberg_va_two_pole_ln3"]["Delta_R_V_shared_g"]
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_total"]
         )
         dRV_sec5 = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm0_baseline_sharp_mp_sector5"]["Delta_R_V_shared_g"]
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_2L_GLS"]
         )
 
         # QOU superallowed master constant Ft_bar (and 2 * Ft_bar)
@@ -779,7 +779,7 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
-                    "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+                    "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
                     "computations/standard_model/np-two-sector-pathway-a.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
                     "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json",

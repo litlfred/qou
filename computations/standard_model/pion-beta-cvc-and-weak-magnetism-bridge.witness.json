@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T02:37:44.082938+00:00",
-  "commitSha": "b7dfb580d285be568a801227bb64097f888656de",
+  "computedAt": "2026-12-25T08:27:51.228679+00:00",
+  "commitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -33,7 +33,7 @@
     },
     {
       "name": "pibeta_qou_Stage3A_PDG_tau_within_1sigma_PSI_PIBETA",
-      "computed": "1.0388170",
+      "computed": "1.0390398",
       "expected": "1.036",
       "passed": true,
       "tolerance": "0.006",
@@ -42,7 +42,7 @@
     },
     {
       "name": "pibeta_qou_full_zero_fit_tree_tau_within_1sigma_PSI_PIBETA",
-      "computed": "1.0417232",
+      "computed": "1.0419466",
       "expected": "1.036",
       "passed": true,
       "tolerance": "0.006",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 92,
+  "durationMs": 69,
   "computation": "pion-beta-cvc-and-weak-magnetism-bridge",
   "scriptFile": "pion_beta_cvc_and_weak_magnetism_bridge_probe.py",
-  "scriptHash": "5082a8a70432",
-  "scriptCommitSha": "b7dfb580d285be568a801227bb64097f888656de",
+  "scriptHash": "b3c7fe048e0e",
+  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -163,7 +163,7 @@
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
     "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
     "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
-    "Delta_R_V_Weinberg_two_pole": "0.024522321191207286369",
+    "delta_rv_QOU_inner_radiative": "0.024743935740932687532",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
     "mu_V_cloudy_bag_2body": "4.73948196",
     "r2_pi_KSRF_ChLog_fm2": "0.415295534282164",
@@ -179,7 +179,7 @@
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
         "computations/standard_model/bring-curve-ckm-closure.witness.json",
-        "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+        "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
         "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
         "computations/standard_model/pion-anomaly-decays-scattering.witness.json"
       ],
@@ -217,44 +217,44 @@
       "delta_recoil_O_Delta2": "-0.0001233903043",
       "kallen_sirlin_f_at_eps": "0.909088651933",
       "kallen_sirlin_artanh_lb_at_eps": "0.905740492315",
-      "delta_pie3_QOU_Weinberg_plus_CKNP_outer": "0.033402321",
+      "delta_pie3_QOU_Weinberg_plus_CKNP_outer": "0.033623936",
       "ademollo_gatto_quadratic_shift_est": "6.0500000e-5",
       "arms": {
         "qou_Stage3A_WeinbergRC_r2pi_PDG_tau": {
           "note": "QOU G_F + Stage 3A |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
           "Gamma_0_s_inv": "0.3861405353",
-          "Gamma_rad_s_inv": "0.3990385255",
-          "BR_85dps": "1.038816993388505307485181076392683703231591591141280400777090278009055606433485114484e-8",
-          "BR_1e_8": "1.0388170",
-          "rel_err_vs_PIBETA_pct": "0.27191",
-          "pull_sigma_vs_PIBETA_1p036_0p006": "0.4695"
+          "Gamma_rad_s_inv": "0.3991240998",
+          "BR_85dps": "1.039039769122133926166153791074138793151385341473892027671835557423372675117421945606e-8",
+          "BR_1e_8": "1.0390398",
+          "rel_err_vs_PIBETA_pct": "0.29341",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.50663"
         },
         "qou_Stage3B_WeinbergRC_r2pi_PDG_tau": {
           "note": "QOU G_F + Stage 3B |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
           "Gamma_0_s_inv": "0.3861906336",
-          "Gamma_rad_s_inv": "0.3990902972",
-          "BR_85dps": "1.038951770625665615639356436627775114567109305974240320475266095515549179356443567668e-8",
-          "BR_1e_8": "1.0389518",
-          "rel_err_vs_PIBETA_pct": "0.28492",
-          "pull_sigma_vs_PIBETA_1p036_0p006": "0.49196"
+          "Gamma_rad_s_inv": "0.3991758826",
+          "BR_85dps": "1.039174575262458194786023997135857584021900321663072520457788931553790866537787877752e-8",
+          "BR_1e_8": "1.0391746",
+          "rel_err_vs_PIBETA_pct": "0.30643",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.5291"
         },
         "qou_full_zero_fit_Stage3A_tree_tau": {
           "note": "100% zero-fit QOU including #18963 tree tau_pi+ = 26.1058 ns",
           "Gamma_0_s_inv": "0.3861405353",
-          "Gamma_rad_s_inv": "0.3990385255",
-          "BR_85dps": "1.041723215891429275679206429101588201256036810580797158859633521596151218065300735516e-8",
-          "BR_1e_8": "1.0417232",
-          "rel_err_vs_PIBETA_pct": "0.55243",
-          "pull_sigma_vs_PIBETA_1p036_0p006": "0.95387"
+          "Gamma_rad_s_inv": "0.3991240998",
+          "BR_85dps": "1.041946614868472564564789128834025634741564334618820008084839659948236960472373503928e-8",
+          "BR_1e_8": "1.0419466",
+          "rel_err_vs_PIBETA_pct": "0.574",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.9911"
         },
         "qou_full_zero_fit_Stage3A_MS_tau": {
           "note": "100% zero-fit QOU including #18963 MS tau_pi+ = 25.6397 ns",
           "Gamma_0_s_inv": "0.3861405353",
-          "Gamma_rad_s_inv": "0.3990385255",
-          "BR_85dps": "1.023120984595944485468320768190170592126438242781937117059666689238485270324089630082e-8",
-          "BR_1e_8": "1.0231210",
-          "rel_err_vs_PIBETA_pct": "-1.2431",
-          "pull_sigma_vs_PIBETA_1p036_0p006": "-2.1465"
+          "Gamma_rad_s_inv": "0.3991240998",
+          "BR_85dps": "1.023340394298890069042617973183206064413233191523443258007478943641351091772359946137e-8",
+          "BR_1e_8": "1.0233404",
+          "rel_err_vs_PIBETA_pct": "-1.222",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "-2.1099"
         },
         "qou_Stage3A_CKNP2003_RC_bare_fplus": {
           "note": "QOU G_F + Stage 3A |V_ud| + CKNP (2003) delta_pie3=0.0334 + bare CVC f_+(0)=sqrt(2)",
