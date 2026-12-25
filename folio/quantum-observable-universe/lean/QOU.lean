@@ -2726,7 +2726,9 @@ import QOU.Core.RileyKnotGroups
 import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
+import QOU.Core.SignTwistCosets
 import QOU.Core.RingInverse
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RothArithmetic
