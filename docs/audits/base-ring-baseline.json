@@ -567,9 +567,6 @@
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/Orbit6Braid.lean": {
-   "field-tactic": 1
-  },
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
