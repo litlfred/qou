@@ -15,9 +15,12 @@ Consumes ONLY previously certified zero-fit QOU parameters from merged witnesses
   - Wave-19 zero-fit baryon octet (`hadron-octet-decuplet-spectrum-bridge.witness.json`, #18955):
     `M_Lambda^QOU = 1115.963 MeV`, `M_Sigma^QOU = 1177.393 MeV`, `M_Xi^QOU = 1328.799 MeV`,
     `m_K^QOU = 493.677 MeV`.
-  - Kaon/KSRF vector meson scale (`kaon-decays-vector-meson-ksrf.witness.json`):
-    `m_omega^KSRF = 826.071 MeV`, ideal-mixing GMO `m_phi^GMO = 1063.42 MeV`,
+  - QOU vector-meson scale (`kaon-decays-vector-meson-ksrf.witness.json`):
+    `m_omega^QOU = 826.071 MeV`, ideal-mixing GMO `m_phi^GMO = 1063.42 MeV`,
     `m_sigma = 4 m_pi = 558.28 MeV`, ideal-mixing GMO `m_sigma*^GMO = 871.87 MeV`.
+  - QOU nuclear continuum substrate bridge (`qou-substrate-nuclear-continuum-bridge.witness.json`,
+    `QOU.Nuclear.QOUSubstrateNuclearContinuumBridge`): SU(3) quark-counting hyperon RMF hierarchy
+    and double-Lambda bond-energy & A^{-2/3} shell-scaling laws.
 
 THREE-PILLAR BENCHMARK ARCHITECTURE (`selected = "none"`, ZERO FITTED PARAMETERS)
 ---------------------------------------------------------------------------------
@@ -1250,6 +1253,8 @@ def main() -> int:
             "working_dps_mpmath": WORK_DPS,
             "output_dps": OUT_DPS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/Nuclear/DoubleLambdaXiHypernucleiAndOctetNS.lean",
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
             "upstream_witnesses_consumed": [
                 "computations/nuclear/boguta-bodmer-unified-rmf.witness.json",
                 "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
