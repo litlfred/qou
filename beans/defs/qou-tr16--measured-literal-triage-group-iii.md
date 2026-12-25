@@ -9,7 +9,7 @@ tags:
     - fit-audit-2026-12-25
     - antigravity-swarm
 created_at: 2026-12-25T16:08:12Z
-updated_at: 2026-12-25T16:49:32Z
+updated_at: 2026-12-25T18:10:09Z
 parent: qou-myts
 ---
 Triage of the warn-only measured-literal audit (PR #19316). Full table: /mnt/project-files/ntable-fit-audit-2026-12-25/triage-216.md (project files). Groups: I declared (Cal_e, Cal_q, Cal_pi, F26/F27 External input) 63 files; II comparison only 20; III undeclared measured value inside a predicted number 133 (tier 1: 31, tier 2: 45, tier 3: 57). No number or row changed.
@@ -46,3 +46,9 @@ No repo change; waiting on the owner's card for the tier-1 set.
 - PR #19362 (antigravity wave15 N28/N47/N12/F9/BBN): f9_ckm_unitarity_triangle_and_fcnc
 - PR #19330 (Claude dn2m thread): dn2m_stage19_c1bp_qbeta
 Owner cards posted 2026-12-25 ~16:55Z: tier-2/3 labels (extend _EXTERNAL_F_TAGS to F22/F23/F25/F30 + relabel the rest) and the five selection-by-miss files (#38, #61, #71, #75, #85; /mnt/project-files/ntable-fit-audit-2026-12-25/selection-by-miss-five.md).
+
+Owner taps 2026-12-25 17:25-17:28Z, all applied in ready PRs (Anti-gravity merges):
+- #19436 tier-1: 16 relabelled, 6 inputs swapped (BBN Y_p 0.24417 -> 0.24103; Higgs CW range shifts; wave-20 arm C 2.912 -> 2.231 %; N47 pure arms only).
+- #19461 scorecard _EXTERNAL_F_TAGS += F22/F23/F25/F30 (20 rows), 28 rows + 35 probes relabelled. No number change.
+- #19462 structural arms: rotational bands arm A, polarizabilities R_Bor (Conditional on F20) + Form-C alpha, alpha_s pure-q0 thresholds (0.11586), CKM unframed arm (V_ub 0.003425). Triton arm: owner card (A1 conjecture vs A3 full).
+Swarm: rebase on these before re-scoring these rows.
