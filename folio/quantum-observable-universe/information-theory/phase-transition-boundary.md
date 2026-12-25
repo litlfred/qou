@@ -18,4 +18,4 @@ where $n_K$ denotes the crossing number of the particle knot.
 
 Sublimation represents a direct solid--gas transition. It occurs when the intermediate liquid phase is not populated at any temperature between the two critical values.
 
-The symmetric and antisymmetric channels split, so no extension class obstructs sublimation ([split channels](#rem:phase-transition-split-channels)).
+Whenever $[2]_q$ is invertible, as the critical temperatures above already require, the symmetric and antisymmetric channels split, so no extension class obstructs the liquid phase or selects sublimation ([split channels](#rem:phase-transition-split-channels)).
