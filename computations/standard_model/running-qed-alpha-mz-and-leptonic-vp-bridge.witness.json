@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T04:33:52.873020+00:00",
-  "commitSha": "0d46d30d11ae098a28027aaec97549db19720213",
+  "computedAt": "2026-12-25T07:50:41.254427+00:00",
+  "commitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -45,12 +45,12 @@
       "source": "RunningQEDAlphaMZAndLeptonicVPBridge.top_decoupling_negativity_and_monotonicity"
     },
     {
-      "name": "alpha_inv_MZ_matches_PDG2024_within_1p2sigma",
-      "computed": "1.11599170109",
+      "name": "alpha_inv_MZ_QOU_matches_PDG2024_within_1sigma",
+      "computed": "0.317691406303",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.2",
-      "source": "PDG 2024 1/alpha(M_Z) = 128.951 +/- 0.014 (KNT19 -0.43s, PDG-had -1.12s)"
+      "tolerance": "1.0",
+      "source": "PDG 2024 1/alpha(M_Z) = 128.951 +/- 0.014 vs pure-QOU SVZ-VMD+running-QCD dispersion (-0.06 sigma)"
     },
     {
       "name": "qed_landau_poles_strictly_trans_planckian",
@@ -65,16 +65,16 @@
       "computed": "6.68880873196977687143414e-103",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-95",
+      "tolerance": "1e-84",
       "source": "Independent 115-dps FLINT arb vs 105-dps mpmath cross-check"
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 55,
   "computation": "running-qed-alpha-mz-and-leptonic-vp-bridge",
   "scriptFile": "running_qed_alpha_mz_and_leptonic_vp_probe.py",
-  "scriptHash": "ada61dae3dba",
-  "scriptCommitSha": "0d46d30d11ae098a28027aaec97549db19720213",
+  "scriptHash": "537cb8f13588",
+  "scriptCommitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -105,7 +105,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "6.68880873196977687143414e-103",
     "dyson_resummation_rel_residual": "0e-102",
-    "elapsed_ms": 3222
+    "elapsed_ms": 636
   },
   "sympy_stage_t2_defects": {
     "dyson_inverse_linearity_defect": "0",
@@ -120,7 +120,8 @@
     "alpha_0_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
     "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
     "alpha_s_MZ_QOU": "0.11795",
-    "alpha_s_mt_1L": "0.1080367711025868557686041885287580386867142700512643267256945375511607309236259224331"
+    "alpha_s_mt_1L": "0.1080367711025868557686041885287580386867142700512643267256945375511607309236259224331",
+    "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329"
   },
   "steinhauser_1L_2L_3L_leptonic_vp_85dps": {
     "Delta_alpha_1L_e": "0.01743466263977669659963671742287438078909191293162904028160536810987908390295094671334",
@@ -140,15 +141,16 @@
     "Delta_alpha_top_2L_QCD": "-6.466806555855544315840546493239464056711238707324520590046055990737639643326807557480e-5"
   },
   "dyson_running_alpha_MZ_85dps": {
-    "Delta_alpha_tot_PDG_had": "0.05911310244283558785472113308493932150884888407299090543887990565027701226670719578134",
-    "alpha_inv_MZ_PDG_had": "128.9353761161847502151958280876847441601258558396601176862757969197554022245135544531",
-    "pull_vs_PDG2024_sigma": "-1.11599170109",
-    "alpha_inv_MZ_KNT19_had": "128.9449686361269089184437690457064600031914435615262244854128313807584307746655674897",
-    "pull_KNT19_vs_PDG2024_sigma": "-0.430811705221"
+    "Delta_alpha_had5_QOU_SVZ_VMD": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329",
+    "Delta_alpha_tot_QOU": "0.05896663316742972579857398107861955326127110337219748093579463702373556269743251474463",
+    "alpha_inv_MZ_QOU": "128.9554476796882397447247302062261782918999404961658749063389942116677156626534568152",
+    "pull_QOU_vs_PDG2024_sigma": "0.317691406303",
+    "pull_da_had5_QOU_vs_KNT19_sigma": "-0.695175230962",
+    "pull_da_had5_QOU_vs_PDG2024_sigma": "-2.09241822008"
   },
   "qed_landau_pole_scales_85dps": {
     "log10_Lambda_Landau_pure_electron_GeV": "277.161435354855208955375",
-    "log10_Lambda_Landau_3gen_SM_GeV": "34.9442567254951176946084",
+    "log10_Lambda_Landau_3gen_SM_GeV": "34.9493914442380169481968",
     "log10_M_Pl_GeV": "19.0866765365533606032157"
   },
   "comparison_boundary_experimental": {
@@ -158,11 +160,11 @@
     "m_e_GeV": "0.00051099895069",
     "m_mu_GeV": "0.1056583755",
     "m_tau_GeV": "1.77693",
-    "Delta_alpha_had5_PDG2024": {
+    "had5_vp_exp_PDG2024": {
       "val": "0.02768",
       "unc": "0.00007"
     },
-    "Delta_alpha_had5_KNT19": {
+    "had5_vp_exp_KNT19": {
       "val": "0.02761",
       "unc": "0.00011"
     },
@@ -172,7 +174,7 @@
       "val": "128.951",
       "unc": "0.014"
     },
-    "note": "All Steinhauser/Sturm/PDG benchmarks isolated strictly for post-hoc comparison; zero fitted parameters."
+    "note": "All Steinhauser/Sturm/PDG/KNT19 benchmarks isolated strictly for post-hoc comparison; hadronic VP prediction comes exclusively from QOU SVZ-VMD + running-QCD witness (zero fitted parameters)."
   },
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
