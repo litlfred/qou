@@ -9,7 +9,7 @@ Lean Wave 30 — Zero-Fit Higgs Boson Partial Widths, Branching Ratios & LHC Run
     - Promoted custodial sigma = -1 VEV v_weak = 246.2196436 GeV (#18946)
     - Custodial 1-loop Bring-Goldstone m_H = 125.1930 GeV (#18929)
     - Form C Bloch B_3 fine-structure 1/alpha = 137.0359991737 (#18950)
-    - 2-loop ACFW / Plancherel M_W = 80.35526 GeV (#18954)
+    - Pure-QOU torus-link Plancherel M_W = 80.35516 GeV (F22 drained)
     - 2-loop Pendleton-Ross m_t = 172.5135 GeV & m_c(m_c) = 1.2757 GeV (#18944)
     - Upward Lambert-W 4L QCD alpha_s(M_Z) = 0.11795 (#18996)
     - Koide tau lepton mass m_tau = 1.776969 GeV (#18940)
@@ -297,7 +297,7 @@ def _load_upstream_qou_inputs() -> dict[str, str]:
                     as_str = vv
                     break
 
-    # Extract M_W (2L ACFW from #18954) and m_c(m_c) (from #18944) and m_tau (Koide from #18940)
+    # Extract pure-QOU torus-link Plancherel M_W (F22 drained) and m_c(m_c) and m_tau (Koide)
     def _find_prefix(obj: Any, prefix: str) -> str | None:
         if isinstance(obj, dict):
             for v in obj.values():
@@ -313,7 +313,7 @@ def _load_upstream_qou_inputs() -> dict[str, str]:
             return obj
         return None
 
-    mw_str = _find_prefix(w_ewpo["data"], "80.3552") or "80.35526045696"
+    mw_str = str(w_ewpo["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
     mc_str = _find_prefix(w_cp["data"], "1.275") or "1.2757"
     mtau_str = _find_prefix(w_mu["data"], "1.7769") or "1.776969"
 

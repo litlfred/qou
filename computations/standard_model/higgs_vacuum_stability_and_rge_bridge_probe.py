@@ -10,7 +10,7 @@ strictly at QOU's own zero-fit electroweak stack:
   - Custodial 1-loop Higgs mass:           m_H = 125.1930 GeV (#18929)
   - 2-loop Pendleton-Ross top pole mass:   m_t = 172.5135 GeV (#18944)
   - Promoted custodial sigma = -1 VEV:     v_weak = 246.2196436 GeV (#18946)
-  - 2-loop ACFW / Plancherel W mass:       M_W = 80.35526 GeV (#18954)
+  - Pure-QOU torus-link Plancherel W mass: M_W = 80.35516 GeV (F22 drained)
   - Upward RG / CKS strong coupling:       alpha_s(M_Z) = 0.11795 & 0.117702
   - Custodial LR unification scale M_R:    log10(M_R/GeV) = 10.6655 (1110) & 10.6866 (1100) (#18950)
 
@@ -184,7 +184,7 @@ def main() -> None:
     v_qou = arb(w4["qou_zero_fit_inputs_85dps"]["v_weak_sigma_minus1_GeV"])
     mH_qou = arb(w4["qou_zero_fit_inputs_85dps"]["m_H_custodial_1L_GeV"])
     mt_qou = arb(w4["qou_zero_fit_inputs_85dps"]["m_t_pole_2L_GeV"])
-    MW_qou = arb(w4["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])
+    MW_qou = arb(w4["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
     as_upward = arb(w4["qou_zero_fit_inputs_85dps"]["alpha_s_MZ_upward"])
     as_cks = arb("0.117702")
     M_Pl_GeV = arb("1.220890e19")
@@ -442,7 +442,7 @@ def main() -> None:
             "v_weak_sigma_minus1_GeV": fmt_arb(v_qou),
             "m_H_custodial_1L_GeV": fmt_arb(mH_qou),
             "m_t_pole_2L_GeV": fmt_arb(mt_qou),
-            "M_W_2L_acfw_GeV": fmt_arb(MW_qou),
+            "M_W_qou_plancherel_GeV": fmt_arb(MW_qou),
             "alpha_s_MZ_upward": fmt_arb(as_upward),
             "alpha_s_MZ_cks_ref": fmt_arb(as_cks),
             "log10_MR_1110_GeV_from_18950": fmt_arb(log10_MR_1110),
