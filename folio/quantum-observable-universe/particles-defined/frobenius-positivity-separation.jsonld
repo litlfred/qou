@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-positivity-separation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-positivity-separation",
+  "kind": "proposition",
+  "title": "Frobenius positivity is not coordinatewise positivity unless the Gram matrix is entrywise nonnegative",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-stable-atom"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-positivity-separation"
+  ],
+  "tags": [
+    "stability",
+    "gram-matrix",
+    "frobenius-positivity",
+    "idempotent"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.coordPos_imp_frobPos_iff_entriesNonneg",
+  "text": "frobenius-positivity-separation.md",
+  "provenance": "authored"
+}
