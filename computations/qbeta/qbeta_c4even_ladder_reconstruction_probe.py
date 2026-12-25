@@ -99,7 +99,7 @@ def main() -> int:
     # Fall back to the ANCHOR, not to a frozen digit string. Bean qou-3f7a.
     from q_parameter import q_at  # noqa: E402
     q0 = mp.mpf(str(params["q"])) if params and "q" in params else \
-        mp.mpf(str(q_at(mp.dps)))
+        q_at(mp.dps)
     dn_wit = mp.mpf(str(d_wit["transition"]["delta_net"]))
     dnet_f = sp.lambdify(q, dnet, "mpmath")
     dn_mine = dnet_f(q0)
