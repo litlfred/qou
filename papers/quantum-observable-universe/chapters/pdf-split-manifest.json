@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 2169,
+  "total_pages": 2248,
   "outputs": [
     {
       "slug": "introduction",
@@ -16,7 +16,7 @@
       "title": "Author's Note",
       "pages": [
         114,
-        116
+        195
       ],
       "path": "authors-note.pdf"
     },
@@ -24,8 +24,8 @@
       "slug": "quantum-universes",
       "title": "Quantum Universes",
       "pages": [
-        117,
-        152
+        196,
+        231
       ],
       "path": "quantum-universes.pdf"
     },
@@ -33,8 +33,8 @@
       "slug": "dynamics-of-the-vacuum",
       "title": "Dynamics of the Vacuum",
       "pages": [
-        153,
-        180
+        232,
+        259
       ],
       "path": "dynamics-of-the-vacuum.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "quantum-observable-universes",
       "title": "Quantum Observable Universes",
       "pages": [
-        181,
-        345
+        260,
+        424
       ],
       "path": "quantum-observable-universes.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "models-of-qous",
       "title": "Models of QOUs",
       "pages": [
-        346,
-        358
+        425,
+        437
       ],
       "path": "models-of-qous.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "lifting-and-descent",
       "title": "Lifting and Descent",
       "pages": [
-        359,
-        410
+        438,
+        489
       ],
       "path": "lifting-and-descent.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "braids-and-knots",
       "title": "Braids and Knots",
       "pages": [
-        411,
-        514
+        490,
+        593
       ],
       "path": "braids-and-knots.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "quantum-networks-and-entanglement",
       "title": "Quantum Networks and Entanglement",
       "pages": [
-        515,
-        555
+        594,
+        634
       ],
       "path": "quantum-networks-and-entanglement.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "brings-surface",
       "title": "Bring's Surface",
       "pages": [
-        556,
-        630
+        635,
+        709
       ],
       "path": "brings-surface.pdf"
     },
@@ -96,8 +96,8 @@
       "slug": "mass-endomorphism",
       "title": "The Mass Endomorphism",
       "pages": [
-        631,
-        740
+        710,
+        819
       ],
       "path": "mass-endomorphism.pdf"
     },
@@ -105,8 +105,8 @@
       "slug": "climax-volume-mass",
       "title": "q-Hyperbolic Geometry",
       "pages": [
-        741,
-        760
+        820,
+        839
       ],
       "path": "climax-volume-mass.pdf"
     },
@@ -114,8 +114,8 @@
       "slug": "mechanics-of-the-aether",
       "title": "Mechanics of the Aether",
       "pages": [
-        761,
-        828
+        840,
+        907
       ],
       "path": "mechanics-of-the-aether.pdf"
     },
@@ -123,8 +123,8 @@
       "slug": "particles-defined",
       "title": "Particles",
       "pages": [
-        829,
-        869
+        908,
+        948
       ],
       "path": "particles-defined.pdf"
     },
@@ -132,8 +132,8 @@
       "slug": "sm-forces-and-charges",
       "title": "Forces and Charges",
       "pages": [
-        870,
-        873
+        949,
+        952
       ],
       "path": "sm-forces-and-charges.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "sm-qed",
       "title": "QED",
       "pages": [
-        874,
-        875
+        953,
+        954
       ],
       "path": "sm-qed.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "sm-qcd",
       "title": "QCD",
       "pages": [
-        876,
-        877
+        955,
+        956
       ],
       "path": "sm-qcd.pdf"
     },
@@ -159,8 +159,8 @@
       "slug": "sm-weak-force",
       "title": "The Weak Force",
       "pages": [
-        878,
-        879
+        957,
+        958
       ],
       "path": "sm-weak-force.pdf"
     },
@@ -168,8 +168,8 @@
       "slug": "sm-one-generation",
       "title": "One Generation",
       "pages": [
-        880,
-        881
+        959,
+        960
       ],
       "path": "sm-one-generation.pdf"
     },
@@ -177,8 +177,8 @@
       "slug": "knots-particles-confinement",
       "title": "Knots, Particles, and Confinement",
       "pages": [
-        882,
-        978
+        961,
+        1057
       ],
       "path": "knots-particles-confinement.pdf"
     },
@@ -186,8 +186,8 @@
       "slug": "eightfold-way",
       "title": "The Eightfold Way and Flavor Structure",
       "pages": [
-        979,
-        1017
+        1058,
+        1096
       ],
       "path": "eightfold-way.pdf"
     },
@@ -195,8 +195,8 @@
       "slug": "mass-theory",
       "title": "Mass Analysis",
       "pages": [
-        1018,
-        1104
+        1097,
+        1183
       ],
       "path": "mass-theory.pdf"
     },
@@ -204,8 +204,8 @@
       "slug": "mass-habiro-plancherel",
       "title": "Habiro Completion, Plancherel\u2013Wenzl Measure and the Crystal Tower",
       "pages": [
-        1105,
-        1223
+        1184,
+        1302
       ],
       "path": "mass-habiro-plancherel.pdf"
     },
@@ -213,8 +213,8 @@
       "slug": "mass-archimedean-realisation",
       "title": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "pages": [
-        1224,
-        1459
+        1303,
+        1538
       ],
       "path": "mass-archimedean-realisation.pdf"
     },
@@ -222,8 +222,8 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        1460,
-        1618
+        1539,
+        1697
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -231,8 +231,8 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        1619,
-        1649
+        1698,
+        1728
       ],
       "path": "molecular-construction.pdf"
     },
@@ -240,8 +240,8 @@
       "slug": "organic-chemistry",
       "title": "Organic Chemistry from Hopf Chains",
       "pages": [
-        1650,
-        1655
+        1729,
+        1734
       ],
       "path": "organic-chemistry.pdf"
     },
@@ -249,8 +249,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        1656,
-        1660
+        1735,
+        1739
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -258,8 +258,8 @@
       "slug": "fluid-dynamics",
       "title": "Fluid Dynamics of the Brane",
       "pages": [
-        1661,
-        1688
+        1740,
+        1767
       ],
       "path": "fluid-dynamics.pdf"
     },
@@ -267,8 +267,8 @@
       "slug": "stochastic-mechanics",
       "title": "Stochastic Mechanics",
       "pages": [
-        1689,
-        1698
+        1768,
+        1777
       ],
       "path": "stochastic-mechanics.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "information-theory",
       "title": "Information-Theoretic Perspectives",
       "pages": [
-        1699,
-        1732
+        1778,
+        1811
       ],
       "path": "information-theory.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "measurement-observation",
       "title": "Measurement and Observation",
       "pages": [
-        1733,
-        1743
+        1812,
+        1822
       ],
       "path": "measurement-observation.pdf"
     },
@@ -294,8 +294,8 @@
       "slug": "predicted-spectra",
       "title": "Predicted Particle Spectra",
       "pages": [
-        1744,
-        1798
+        1823,
+        1877
       ],
       "path": "predicted-spectra.pdf"
     },
@@ -303,8 +303,8 @@
       "slug": "observations",
       "title": "Physical Observations",
       "pages": [
-        1799,
-        1861
+        1878,
+        1940
       ],
       "path": "observations.pdf"
     },
@@ -312,8 +312,8 @@
       "slug": "appendix-knot-periodic-table",
       "title": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
       "pages": [
-        1862,
-        1878
+        1941,
+        1957
       ],
       "path": "appendix-knot-periodic-table.pdf"
     },
@@ -321,8 +321,8 @@
       "slug": "appendix-mass-binding-algorithms",
       "title": "Computational, Dual-Certificate, and Transfer-Matrix Algorithms",
       "pages": [
-        1879,
-        1924
+        1958,
+        2003
       ],
       "path": "appendix-mass-binding-algorithms.pdf"
     },
@@ -330,8 +330,8 @@
       "slug": "appendix-standard-model",
       "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
       "pages": [
-        1925,
-        1993
+        2004,
+        2072
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -339,8 +339,8 @@
       "slug": "appendix-surreals",
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
-        1994,
-        2073
+        2073,
+        2152
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -348,8 +348,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        2074,
-        2083
+        2153,
+        2162
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -357,8 +357,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        2084,
-        2104
+        2163,
+        2183
       ],
       "path": "notation.pdf"
     },
@@ -366,8 +366,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        2105,
-        2111
+        2184,
+        2190
       ],
       "path": "glossary.pdf"
     },
@@ -375,8 +375,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        2112,
-        2123
+        2191,
+        2202
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -384,8 +384,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        2124,
-        2169
+        2203,
+        2248
       ],
       "path": "appendix-classical-results.pdf"
     },
