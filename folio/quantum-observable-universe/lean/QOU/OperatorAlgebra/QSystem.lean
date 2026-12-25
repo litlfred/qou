@@ -72,7 +72,7 @@ theorem smul_smul_le_of_corner {𝒜 : Type*} [Ring 𝒜] [StarRing 𝒜] [Parti
     [StarOrderedRing 𝒜] [Algebra R 𝒜] [StarModule R 𝒜] {y e : 𝒜} (hy : 0 ≤ y) (he : star e = e)
     {α τ : R} (hα : star α = α) (hee : e * e = α • e) (hey : e * y = τ • e)
     (hye : y * e = τ • e) : α • τ • e ≤ α • α • y := by
-  have h := conjugate_nonneg' hy (α • 1 - e)
+  have h := star_right_conjugate_nonneg hy (α • 1 - e)
   have h1 : (α • 1 - e) * y * star (α • 1 - e) = α • α • y - α • τ • e := by
     simp only [star_sub, star_smul, star_one, hα, he, sub_mul, mul_sub, smul_mul_assoc,
       mul_smul_comm, _root_.one_mul, _root_.mul_one, hey, hye, hee, smul_comm τ α, smul_sub]

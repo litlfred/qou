@@ -146,9 +146,9 @@ theorem sbar_root : aeval (sbar δ) (aetherPoly δ) = 0 := by
   linear_combination s_sq δ
 
 /-- The bar involution `s ↦ s̄`, a `k`-algebra map. -/
-noncomputable def bar : Ks δ →ₐ[k] Ks δ := AdjoinRoot.liftHom (aetherPoly δ) (sbar δ) (sbar_root δ)
+noncomputable def bar : Ks δ →ₐ[k] Ks δ := AdjoinRoot.liftAlgHom (aetherPoly δ) (Algebra.ofId k (Ks δ)) (sbar δ) (sbar_root δ)
 
-@[simp] theorem bar_root : bar δ (s δ) = sbar δ := AdjoinRoot.liftHom_root _ _
+@[simp] theorem bar_root : bar δ (s δ) = sbar δ := AdjoinRoot.liftAlgHom_root _ _ _ _
 
 @[simp] theorem bar_vacuum (a : k) : bar δ (ι δ a) = ι δ a := (bar δ).commutes a
 

@@ -507,6 +507,7 @@ theorem value_idModel_braidClosure (b : ι) (w : List (Fin m × Bool))
       refine ⟨a 0, funext fun p => ?_⟩
       obtain ⟨n, hn⟩ := hcyc 0 p
       rw [← hn, apply_zpow_of_comp_eq ha.symm]
+      rfl
     · rintro ⟨x, rfl⟩; rfl
   rw [hset, Finset.card_map, Finset.card_univ]
 

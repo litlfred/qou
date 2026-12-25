@@ -129,7 +129,7 @@ theorem no_root_of_monic_irreducible_cubic {p : R[X]} (hp : Irreducible p) (hm :
   intro ha
   have hint : IsIntegral R a := ⟨p, hm, by simpa [aeval_def] using ha⟩
   have h3 := degree_minpoly_eq_of_monic_irreducible hp hm ha
-  have hle := (minpoly.IsIntegrallyClosed.degree_le_of_ne_zero hint hg0 hga).trans hg2
+  have hle := (minpoly.IsIntegrallyClosed.degree_le_of_ne_zero hg0 hga).trans hg2
   rw [h3, hp3] at hle
   norm_num at hle
 

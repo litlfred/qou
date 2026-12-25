@@ -17,6 +17,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hard-Root Attack #1: `N32` (Ribbon Duality & Crossing Inversion) and `N34` (`Λ_q(5)` Unimodularity, Anomaly Cancellation & Quantum Hodge Chirality)
 
@@ -184,7 +187,7 @@ theorem n32_hecke_crossing_inversion_forces_q_swap
     have hdiff : ((α - β) - (qi - q)) • σInv = 0 := by
       have heq : (α - β) • σInv + 1 = (qi - q) • σInv + 1 := hab.symm.trans hdual
       have hsub := congrArg (fun x : A => x - ((qi - q) • σInv + 1)) heq
-      dsimp only at hsub
+      try dsimp only at hsub
       rw [sub_self] at hsub
       have hre : (α - β) • σInv + 1 - ((qi - q) • σInv + 1) = ((α - β) - (qi - q)) • σInv := by
         calc

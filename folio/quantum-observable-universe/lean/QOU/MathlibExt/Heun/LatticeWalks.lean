@@ -46,7 +46,7 @@ theorem centralBinom_rec (n : ℕ) : ((n : ℤ) + 1) * (n + 1).centralBinom = 2 
 
 theorem choose_left (i j : ℕ) : ((i : ℤ) + 1) * ((i + 1 + j).choose (i + 1) : ℤ) = (i + j + 1) * (i + j).choose i := by
   have h := Nat.add_one_mul_choose_eq (i + j) i
-  rw [show (i + j).succ = i + 1 + j by omega] at h
+  rw [show i + j + 1 = i + 1 + j by omega] at h
   have h' : ((i : ℤ) + 1 + j) * (i + j).choose i = (i + 1 + j).choose (i + 1) * (i + 1) := by exact_mod_cast h
   linear_combination -h'
 
@@ -64,7 +64,7 @@ def term (y : ℕ → ℤ) (i j : ℕ) : ℤ := ((i + j).choose i : ℤ) ^ 2 * i
 theorem term_left (y : ℕ → ℤ) (i j : ℕ) :
     ((i : ℤ) + 1) ^ 3 * term y (i + 1) j = 2 * (2 * i + 1) * (i + j + 1) ^ 2 * term y i j := by
   have h1 := choose_left i j; have h2 := centralBinom_rec i
-  have h3 := congrArg (· ^ 2) h1; dsimp only at h3
+  have h3 := congrArg (· ^ 2) h1; try dsimp only at h3
   unfold term
   linear_combination ((i : ℤ) + 1) * (i + 1).centralBinom * y j * h3 + (i + j + 1) ^ 2 * (i + j).choose i ^ 2 * y j * h2
 
@@ -92,7 +92,7 @@ theorem sum_sq_mul (P : ℤ → ℤ → ℤ) (n : ℕ) :
   simp only [Nat.cast_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, zero_add]
   refine sum_congr rfl fun p hp => ?_
   have h : (p.1 : ℤ) + p.2 = n := by exact_mod_cast mem_antidiagonal.1 hp
-  have h3 := congrArg (· ^ 2) (choose_right p.1 p.2); dsimp only at h3
+  have h3 := congrArg (· ^ 2) (choose_right p.1 p.2); try dsimp only at h3
   rw [h] at h3
   unfold term; push_cast; linear_combination P p.1 (p.2 + 1) * p.1.centralBinom * h3
 
@@ -199,7 +199,7 @@ theorem sc_rec (n : ℕ) : ((n : ℤ) + 2) ^ 3 * scWalks (n + 2)
     - 18 * (n + 1) * (2 * n + 3) * honeycombWalks n * b1
 
 theorem bcc_rec (n : ℕ) : ((n : ℤ) + 1) ^ 3 * bccWalks (n + 1) = 8 * (2 * n + 1) ^ 3 * bccWalks n := by
-  have h := congrArg (· ^ 3) (centralBinom_rec n); dsimp only at h
+  have h := congrArg (· ^ 3) (centralBinom_rec n); try dsimp only at h
   unfold bccWalks; linear_combination h
 
 /-- The transform `d ↦ (∑ₖ C(n,k) (−4)ⁿ⁻ᵏ d(k))ₙ` of a sequence, by recursion on `n`. -/

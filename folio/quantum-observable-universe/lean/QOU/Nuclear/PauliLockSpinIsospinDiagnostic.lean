@@ -4,6 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.BraidsAndKnots.S5SO3FiberAction
+import Mathlib.Tactic.Ring
 
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.

@@ -76,7 +76,7 @@ theorem exists_boundary_eq_abs : ∃ r : R, ∀ u : R, r ≤ |u| → boundary μ
   refine ⟨∑ c ∈ μ.cells, |(content c : R)| + 1, fun u hu => boundary_eq_abs μ fun c hc => ?_⟩
   have h1 := single_le_sum (f := fun c => |(content c : R)|) (fun c _ => abs_nonneg _) hc
   have h2 := abs_sub_abs_le_abs_sub u (content c)
-  simp only at h1
+  try simp only at h1
   linarith
 
 /-- The boundary, row by row. -/

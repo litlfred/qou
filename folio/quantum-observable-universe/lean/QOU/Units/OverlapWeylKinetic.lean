@@ -234,7 +234,7 @@ theorem overlap_zero_forces_hop (g5 ε a b : A) (h5 : g5 * g5 = 1)
     rw [two_nsmul]
     conv_lhs => arg 2; rw [h']
     exact add_neg_cancel a
-  exact (nsmul_right_injective (by norm_num : (2 : ℕ) ≠ 0)) (h2.trans (nsmul_zero 2).symm)
+  exact (nsmul_eq_zero_iff_right (by norm_num : (2 : ℕ) ≠ 0)).1 h2
 
 end OverlapZero
 

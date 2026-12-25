@@ -166,12 +166,12 @@ theorem exists_top_recurrence {q : K} {J : ℕ → K} (P : QDiffOp K) (hP : P.An
   let a : ℕ → K[X] := fun j => if h : j < P.order + 1 then P.coeff ⟨j, h⟩ else 0
   obtain ⟨j₀, hj₀⟩ := P.nontrivial
   refine exists_top_recurrence_aux P.order a
-    ⟨j₀.val, Nat.lt_succ_iff.mp j₀.isLt, by simpa [a, j₀.isLt] using hj₀⟩ fun n => ?_
+    ⟨j₀.val, Nat.lt_succ_iff.mp j₀.isLt, by simpa [a, j₀.isLt, Nat.le_of_lt_succ j₀.isLt] using hj₀⟩ fun n => ?_
   have h := hP n
   simp only [QDiffOp.act] at h
   rw [← Fin.sum_univ_eq_sum_range (fun j => (a j).eval (q ^ n) * J (n + j)), ← h]
   refine Finset.sum_congr rfl fun j _ => ?_
-  simp [a, j.isLt]
+  simp [a, j.isLt, Nat.le_of_lt_succ j.isLt]
 
 /-- **Every shift is a polynomial combination of the first `t` values**, up to a nonzero
 polynomial factor: for each `k` there are `E ≠ 0` and `r_i` with
@@ -197,7 +197,7 @@ theorem shift_rep {q : K} (hq : q ≠ 0) {J : ℕ → K} (t : ℕ) (a : ℕ → 
         ∀ n, E.eval (q ^ n) * J (n + (s + j)) = ∑ i : Fin t, (r i).eval (q ^ n) * J (n + i) :=
       fun j => ih (s + j) (by omega)
     choose E hE r hr using hsub
-    have hreg : IsRegular (q ^ s) := isRegular_of_ne_zero (pow_ne_zero s hq)
+    have hreg : IsRegular (q ^ s) := IsRegular.of_ne_zero (pow_ne_zero s hq)
     refine ⟨(a t).comp (C (q ^ s) * X) * ∏ j : Fin t, E j,
       mul_ne_zero (comp_C_mul_X_ne_zero hreg ha)
         (Finset.prod_ne_zero_iff.mpr fun j _ => hE j),

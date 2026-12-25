@@ -277,7 +277,7 @@ theorem jimbo_weight_trace_mirror {h d₀ : R} {A : ℕ} (hJ : JimboHecke h d₀
       simp only [genE]
       rw [op_mul, op_mul, flipRevMat_mul_gen h d₀ (i := i) (j := j) (by omega)])
     (fun m => by
-      simp only
+      try simp only
       rw [op_mul, op_mul, flipRevMat_mul_wproj]) m hX
 
 end JimboMirror
@@ -472,7 +472,8 @@ theorem opW2_eq_left (h d₀ : R) (hi : i + 3 ≤ A) :
   by_cases h2 : offW 2 i x y
   · have h3 : offW 3 i x y := fun k hk => h2 k (by omega)
     have h22 : at' x (i + 2) = at' y (i + 2) := at'_eq_of_offW h2 (by omega)
-    rw [if_pos h2, if_pos h3, if_pos h22, mul_one]
+    rw [if_pos h2, if_pos h3]
+    simp [h22]
   · rw [if_neg h2]
     by_cases h3 : offW 3 i x y
     · rw [if_pos h3]
@@ -485,7 +486,7 @@ theorem opW2_eq_left (h d₀ : R) (hi : i + 3 ≤ A) :
           have hk' : k = ⟨i + 2, by omega⟩ := Fin.ext hk2
           rw [hk']; exact this
         · exact h3 k (by omega)
-      rw [if_neg h22, mul_zero]
+      simp [h22]
     · rw [if_neg h3]
 
 theorem opW2_eq_right (h d₀ : R) (hi : i + 3 ≤ A) :
@@ -497,7 +498,7 @@ theorem opW2_eq_right (h d₀ : R) (hi : i + 3 ≤ A) :
   by_cases h2 : offW 2 (i + 1) x y
   · have h3 : offW 3 i x y := fun k hk => h2 k (by omega)
     have h00 : at' x i = at' y i := at'_eq_of_offW h2 (by omega)
-    rw [if_pos h2, if_pos h3, if_pos h00, one_mul]
+    rw [if_pos h2, if_pos h3]; simp [h00]
   · rw [if_neg h2]
     by_cases h3 : offW 3 i x y
     · rw [if_pos h3]
@@ -510,7 +511,7 @@ theorem opW2_eq_right (h d₀ : R) (hi : i + 3 ≤ A) :
           have hk' : k = ⟨i, by omega⟩ := Fin.ext hk2
           rw [hk']; exact this
         · exact h3 k (by omega)
-      rw [if_neg h00, zero_mul]
+      simp [h00]
     · rw [if_neg h3]
 
 /-- The braid relation for the Jimbo kernels, given `d₀ h = d₀² − 1`. -/
