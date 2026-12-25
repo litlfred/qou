@@ -56,6 +56,8 @@ set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 
+open scoped commutatorElement
+
 open QOU.BraidsAndKnots.HeckeAugmentationFiltrationBorromean
 
 variable {A : Type*} [Ring A]

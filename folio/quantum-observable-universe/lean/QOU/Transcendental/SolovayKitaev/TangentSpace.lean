@@ -3,6 +3,7 @@ import Mathlib.Algebra.Group.Commutator
 import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Module
+import Mathlib.Algebra.Star.Unitary
 
 /-!
 # Tangent directions of a subgroup of the unitary group

@@ -2,6 +2,7 @@ import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Data.Finset.Finsupp
 import Mathlib.NumberTheory.Divisors
+import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
 # Counting multisets of weighted points

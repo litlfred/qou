@@ -3,6 +3,7 @@ import Mathlib.Computability.Halting
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Finite.Prod
+import Mathlib.Computability.TuringMachine.StackTuringMachine
 
 /-!
 # A universal Turing machine with finitely many states

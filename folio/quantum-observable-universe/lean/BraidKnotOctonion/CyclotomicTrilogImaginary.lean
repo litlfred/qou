@@ -45,7 +45,6 @@ theorem two_mul_bernoulli3_eval {A : Type*} [CommRing A] [Algebra ℚ A] (x : A)
       bernoulli'_three, Nat.choose, Polynomial.coeff_X, Polynomial.coeff_X_pow,
       Polynomial.coeff_monomial]
     rcases n with _ | _ | _ | _ | n <;> norm_num
-    rw [if_neg (by omega), if_neg (by omega), sub_zero]
   have := congrArg (fun p => Polynomial.eval x (Polynomial.map (algebraMap ℚ A) p)) hB
   simpa using this
 

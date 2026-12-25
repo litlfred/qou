@@ -124,7 +124,7 @@ end Universal
 /-! ## The universal case and its specialisations -/
 
 /-- The products of elements `1 − Q^h` of `ℤ[Q][X]`, for `1 ≤ h ≤ n`. -/
-def hookDenoms (n : ℕ) : Submonoid ℤ[X][X] :=
+noncomputable def hookDenoms (n : ℕ) : Submonoid ℤ[X][X] :=
   Submonoid.closure {d | ∃ h : ℕ, 1 ≤ h ∧ h ≤ n ∧ d = 1 - C X ^ h}
 
 theorem X_pow_ne_one {h : ℕ} (hh : h ≠ 0) : (C X : ℤ[X][X]) ^ h ≠ 1 := by

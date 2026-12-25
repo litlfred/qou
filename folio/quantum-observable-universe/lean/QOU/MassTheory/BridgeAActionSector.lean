@@ -1,6 +1,9 @@
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.Core.QDifferentialGeometry
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Bridge A: the `n`-body sector of a one-body action is a factorizable local system
 
@@ -124,7 +127,7 @@ theorem crossN_total (f : X ⟶ X) : ∀ (n i : ℕ), i ≤ n →
 
 /-- **The total insertion is flat.** The monodromy of every braid commutes with it. -/
 theorem monodromyN_total (f : X ⟶ X) (n : ℕ) (g : BraidGroup (n + 1)) :
-    (monodromyN X n g).hom ≫ total f (n + 1) = total f (n + 1) ≫ (monodromyN X n g).hom := by
+    (monodromyN X n g).asIso.hom ≫ total f (n + 1) = total f (n + 1) ≫ (monodromyN X n g).asIso.hom := by
   induction g using PresentedGroup.induction_on with
   | _ w =>
   induction w using FreeGroup.induction_on with
@@ -146,8 +149,8 @@ theorem monodromyN_total (f : X ⟶ X) (n : ℕ) (g : BraidGroup (n + 1)) :
 `A^{⊗(n+2)}`, commutes with the braid monodromy, for every `n`. -/
 theorem lagrangian_flat {R : Type*} [CommRing R] [Linear R C] {fh : QOU.FrobeniusHopfData C}
     (L : QOU.CategoricalLagrangian R C fh) (n : ℕ) (g : BraidGroup (n + 1)) :
-    (monodromyN fh.obj n g).hom ≫ total L.lagrangian (n + 1) =
-      total L.lagrangian (n + 1) ≫ (monodromyN fh.obj n g).hom :=
+    (monodromyN fh.obj n g).asIso.hom ≫ total L.lagrangian (n + 1) =
+      total L.lagrangian (n + 1) ≫ (monodromyN fh.obj n g).asIso.hom :=
   monodromyN_total L.lagrangian n g
 
 end Flat
@@ -168,9 +171,9 @@ theorem halfTwists_eq_of_adjoin_commuting {K A : Type*} [CommRing K] [Ring A] [A
     (hmem : ∀ i, (s i : A) ∈ Algebra.adjoin K S)
     (hbraid : ∀ i, s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)) (i : ℕ) :
     s i = s (i + 1) := by
-  letI := Algebra.adjoinCommRingOfComm K hS
+  have hc := Algebra.isMulCommutative_adjoin K (s := S) fun x hx y hy _ => hS x hx y hy
   refine eq_of_braid_of_commute (hbraid i) (Units.ext ?_)
-  have := mul_comm (⟨_, hmem i⟩ : Algebra.adjoin K S) ⟨_, hmem (i + 1)⟩
+  have := hc.is_comm.comm (⟨_, hmem i⟩ : Algebra.adjoin K S) ⟨_, hmem (i + 1)⟩
   exact congrArg Subtype.val this
 
 end QOU.MassTheory.BridgeAActionSector
