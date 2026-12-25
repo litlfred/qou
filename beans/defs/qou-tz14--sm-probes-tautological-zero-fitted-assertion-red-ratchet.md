@@ -1,7 +1,7 @@
 ---
 # qou-tz14
 title: 'SM probes: tautological "zero_fitted_parameters" assertion turns the tautological-assertion ratchet red'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - standard-model
 created_at: 2026-12-25T14:08:59Z
-updated_at: 2026-12-25T15:49:38Z
+updated_at: 2026-12-25T15:51:04Z
 parent: qou-5vkl
 related:
     - qou-26f2
@@ -56,3 +56,6 @@ No open PR touches the flagged files (the 8 open SM PRs add new probes without t
 
 ## 2026-12-25 16:10Z — PR #19317 (ready)
 16 SM sites fixed: 12 template assertions dropped, 2 uq_gl5 compliance statements moved to data, and 2 topdown assertions now computed. Census 22 -> 6, ratchet --max 11 -> 6 (green). Not touched: kl_mumu_unitarity_and_gim_fcnc_bridge and radiative_pion_decay_and_michel_parameters_bridge. Both now fail an f29 substrate assertion on main (f29_wave18_substrate_two_photon_unitarity_bridge_cross_certified and f29_wave9_substrate_michel_va_and_custodial_wr_match_below_1e_80), so their 2 template sites wait for that fix. Close this bean when #19317 merges and the f29 failures are filed or fixed.
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+PR #19317 merged at 15:50Z. The ratchet is green on main: census 6, bound --max 6. The 2 remaining SM template sites, kl_mumu and radiative_pion, move to qou-dr25: drop them once their f29 failures are fixed.
