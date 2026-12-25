@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 # GW Radiation Damping, Keplerian Ratio & BNS Post-Merger `f_peak` / Prompt-Collapse Bridge
 
 Pure Stage-T2 (`[CommRing R]` / `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`,
-zero `[Field]`, zero `Matrix`, zero `Classical`, zero `sorry`) algebraic formalization of:
+division-free, constructive ordered-ring) algebraic formalization of:
 
 1. **Kelvin / Andersson–Kokkotas Quadrupole `f`-Mode Mean-Density Scaling:**
    In geometric units (`C * R = M`) with quadrupole oscillation law `ω_f² R³ = κ_f² M`,
