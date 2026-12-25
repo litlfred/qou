@@ -2728,6 +2728,7 @@ import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyFigureEightCover
+import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
@@ -12813,4 +12814,6 @@ import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeComm
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterCoverVolume
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterGroups
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolume
-import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolumeOneHyp
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
