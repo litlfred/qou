@@ -12704,3 +12704,4 @@ import QOU.StandardModel.QCDCasimirScalingAndBanksZaksWindowBridge
 import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
 import QOU.StandardModel.QCDTraceAnomalyJiProtonMassAndSVZHiggsBridge
 import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
+import QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge
