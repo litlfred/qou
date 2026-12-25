@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-25T19:44:40.733612+00:00",
-  "commitSha": "cdc008617259caae095f80bb55312a7d1d008bdb",
+  "computedAt": "2026-12-25T20:31:09.864719+00:00",
+  "commitSha": "6e0593ba8f6a777fff79dd160698cdea06b8a0f0",
   "assertions": [
     {
       "name": "arm4_ln_every_entry_reaches_fixed_point",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 17,
   "computation": "dn2m-stage20-ln-fp-mw12",
   "scriptFile": "dn2m_stage20_ln_fixed_point_probe.py",
-  "scriptHash": "59f09138f2c8",
+  "scriptHash": "ca1fad9c03b2",
   "scriptCommitSha": "02f8b2230542e19c74cba644f56c649aac34b7b9",
   "precisionMetadata": {
     "compute_dps": 85,
@@ -47,7 +47,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 197440
+    "duration_ms": 215611
   },
   "data": {
     "anti_fit_protocol": {
