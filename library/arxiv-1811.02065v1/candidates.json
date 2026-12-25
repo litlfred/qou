@@ -1,0 +1,69 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1811.02065v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "2aaa09149e16d7ab7083767401c0c303115f870b08e88bc1bce9b35c433009b9",
+    "file": "arxiv-1811.02065v1.pdf"
+  },
+  "provenance": {
+    "title": "SU_q(3) corepresentations and bivariate q-Krawtchouk polynomials",
+    "authors": "Geoffroy Bergeron, Erik Koelink, Luc Vinet",
+    "document_number": "arXiv:1811.02065v1",
+    "url": "https://arxiv.org/abs/1811.02065"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "colours",
+    "rationale": "Matrix elements of the unitary SU_q(3) corepresentations on q-symmetric powers of the natural representation are bivariate q-Krawtchouk polynomials. A quantum-group reading of a two-variable q-orthogonal family, next to QOU's colour SU_q(3) sector and its q-Askey spectrum work (PR 15579)."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "theorem": 1,
+      "proposition": 1
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "The corepresentation of SU_q(3) on the degree-N q-symmetric power of the natural corepresentation is unitary.",
+      "section_file": null,
+      "section_title": "Thm. 2",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Algebraic over the Hopf algebra C_q[SU(3)]; a Lean statement over a commutative ring with q invertible is plausible.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": null,
+      "name": null,
+      "statement": "Its matrix elements are bivariate q-Krawtchouk polynomials; evaluated in elementary representations they act as shift operators, giving the polynomials' recurrence and difference relations.",
+      "section_file": null,
+      "section_title": "Prop. 1, Props. 2-3",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Finite polynomial identities; Lean-able case by case.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}
