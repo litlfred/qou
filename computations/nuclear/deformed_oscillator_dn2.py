@@ -20,9 +20,11 @@ No measured quantity enters this module.
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
 import mpmath as mp
+
 import numpy as np
 from scipy.special import erf
 
@@ -345,8 +347,13 @@ def shell_corrections(levels: np.ndarray, m_parts: list[int], gs: float = 1.0, o
 # Every step below copies the spherical LN table of lipkin_nogami_shared_core_qbeta_qalpha_probe.py /
 # dn2m_stage3prime_full_range_certified_probe.py (`ln_unit_even_tbl`), batched over B problems in binary64.
 
-_LN_MW = 10
+_LN_MW = int(os.environ.get("DN2M_LN_MW", "10"))
 _LN_TOL_DEN = 1e-65
+# Stage 20 (PREREGISTRATION_dn2m_stage20_ln_fixed_point.md): DN2M_LN_FP=1 iterates the same damped steps to the
+# fixed point (change in Delta and lambda_2 below 1e-12 dbar, cap 20000) instead of the fixed 10/8 step counts.
+_LN_FP = os.environ.get("DN2M_LN_FP", "") == "1"
+_LN_FP_TOL = 1e-12
+_LN_FP_CAP = 20000
 
 
 def ln_strength(eps_all: np.ndarray, ef_mid: np.ndarray, width: float, dbar: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -369,7 +376,9 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
     v2[:, :n_occ] = 1.0
     lam1 = ef_mid.copy()
     target = 2.0 * n_occ
-    for outer in range(10):
+    n_steps = _LN_FP_CAP if _LN_FP else 10
+    steps_used = np.full(b, n_steps)
+    for outer in range(n_steps):
         te = eps_w + 4.0 * lam2[:, None] * v2
         if outer == 0:
             lo = te[:, 0] - 30.0 * dbar
@@ -407,12 +416,19 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
         lam2_new = np.where(okd, np.clip((g / 4.0) * (s1 * s3 - s4) / np.where(okd, den, 1.0), 0.0, g / 4.0), 0.0)
         delta_new = np.maximum(floor, g * uv_sum)
         resid = np.abs(delta_new - delta) / dbar
+        resid_l2 = np.abs(lam2_new - lam2) / dbar
         delta = 0.5 * (delta + delta_new)
         lam2 = 0.5 * (lam2 + lam2_new)
+        if _LN_FP:
+            done = (resid < _LN_FP_TOL) & (resid_l2 < _LN_FP_TOL)
+            steps_used = np.where(done & (steps_used == n_steps), outer + 1, steps_used)
+            if done.all():
+                break
     e_hf = 2.0 * eps_w[:, :n_occ].sum(axis=1)
     e_bcs = (2.0 * eps_w * v2).sum(axis=1) - delta ** 2 / g
     e_ln = e_bcs - lam2 * 4.0 * s2
-    return {"e_corr": np.maximum(0.0, e_hf - e_ln), "delta": delta, "lam2": lam2, "resid": resid}
+    return {"e_corr": np.maximum(0.0, e_hf - e_ln), "delta": delta, "lam2": lam2, "resid": resid,
+            "resid_l2": resid_l2, "steps": steps_used}
 
 
 def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndarray) -> dict[str, np.ndarray]:
@@ -423,7 +439,8 @@ def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndar
     l2 = g / 8.0
     v2 = np.zeros((b, k))
     v2[:, :n_occ] = 1.0
-    for _ in range(8):
+    n_steps = _LN_FP_CAP if _LN_FP else 8
+    for _ in range(n_steps):
         te = eps + 4.0 * l2[:, None] * v2
         l1 = 0.5 * (te[:, n_occ - 1] + te[:, n_occ])
         d_e = te - l1[:, None]
@@ -440,8 +457,11 @@ def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndar
         den = s2 ** 2 - s4
         okd = den > _LN_TOL_DEN
         l2n = np.where(okd, np.clip((g / 4.0) * (s1 * s3 - s4) / np.where(okd, den, 1.0), 0.0, g / 4.0), 0.0)
+        dcn = g * uvs
+        if _LN_FP and (np.abs(l2n - l2) / dbar < _LN_FP_TOL).all() and (np.abs(dcn - dc) / dbar < _LN_FP_TOL).all():
+            break
         l2 = 0.5 * (l2 + l2n)
-        dc = 0.5 * (dc + g * uvs)
+        dc = 0.5 * (dc + dcn)
     e_hf = 2.0 * eps[:, :n_occ].sum(axis=1)
     e_bcs = (2.0 * eps * v2).sum(axis=1) - dc ** 2 / g
     e_ln = e_bcs - l2 * 4.0 * s2
@@ -466,4 +486,4 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
     dis = ln_discrete(eps_w, n_occ, ef_mid, g, dbar)
     uni = ln_uniform(d_t, eps_w.shape[1], n_occ, g, dbar)
     return {"dP": -(dis["e_corr"] - uni["e_corr"]), "e_corr": dis["e_corr"], "e_corr_unif": uni["e_corr"],
-            "resid": dis["resid"], "delta": dis["delta"], "G": g}
+            "resid": dis["resid"], "delta": dis["delta"], "G": g, "resid_l2": dis["resid_l2"], "steps": dis["steps"]}
