@@ -12736,3 +12736,4 @@ import QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge
 import QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge
 import QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge
 import QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge
+import QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge
