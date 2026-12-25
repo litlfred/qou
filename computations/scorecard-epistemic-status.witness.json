@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T16:59:50.496856+00:00",
-  "commitSha": "cafba657dfab4622d7efc26e5c4f10e95bc77321",
+  "computedAt": "2026-12-25T18:16:31.419435+00:00",
+  "commitSha": "f4565bcd9c2dd8369210d8e82f1e8f04b910ed97",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "12d31fbeb627",
-  "scriptCommitSha": "cafba657dfab4622d7efc26e5c4f10e95bc77321",
+  "scriptHash": "0720b0b70137",
+  "scriptCommitSha": "f4565bcd9c2dd8369210d8e82f1e8f04b910ed97",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -516,6 +516,22 @@
           }
         ],
         "name": "alpha-decay Q-values with pairing on deformed levels"
+      },
+      "q_beta_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "two-mass Q_beta- on the deformed-level pairing binding, c1bP used only where both nuclei have Z, N >= 49 (arm_4 elsewhere); same premises and selected constants as binding_deformed_level_pairing. Limits: the Z, N >= 49 cut was set after a void first run in which c1bP did worse; the difference of the two medians is not resolved; A 98-150 gets slightly worse",
+        "depends_on": [
+          {
+            "row": "binding_deformed_level_pairing",
+            "verified": true,
+            "note": "two-mass Q_beta computed on the deformed-level pairing binding"
+          }
+        ],
+        "name": "beta-decay Q-values with pairing on deformed levels"
       },
       "binding_pauli_ladder": {
         "status": "Conditional",
@@ -2853,7 +2869,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 0,
-      "Selected": 13,
+      "Selected": 14,
       "Conditional": 74,
       "Identification": 1,
       "Unclassified": 7

@@ -194,6 +194,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "q_alpha_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
                                        "derived Q_alpha on the deformed-level pairing binding; same premises and selected "
                                        "constants as binding_deformed_level_pairing"),
+    # 2026-12-25 Carl's tap "Selected Q_beta row beside c1bP" (card cmsg_01CLiYvjTLE97k3bqmy2GDQM6nFRFjE9TwJ9QuV9U8z8Vo),
+    # stage 19 of bean qou-dn2m (PR 19330, checks PR 19340). Selected for the same inherited constants as the binding row.
+    "q_beta_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
+                                      "two-mass Q_beta- on the deformed-level pairing binding, c1bP used only where both "
+                                      "nuclei have Z, N >= 49 (arm_4 elsewhere); same premises and selected constants as "
+                                      "binding_deformed_level_pairing. Limits: the Z, N >= 49 cut was set after a void first "
+                                      "run in which c1bP did worse; the difference of the two medians is not resolved; "
+                                      "A 98-150 gets slightly worse"),
     "binding_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                              "production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); "
                              "conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) "
@@ -938,6 +946,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
             ("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
     "delta_m_np": [("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
     "q_alpha_deformed_level_pairing": [("binding_deformed_level_pairing", True, "Q_alpha computed on the deformed-level pairing binding")],
+    "q_beta_deformed_level_pairing": [("binding_deformed_level_pairing", True, "two-mass Q_beta computed on the deformed-level pairing binding")],
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
     "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
     "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
@@ -993,6 +1002,7 @@ NAMES: dict[str, str] = {
     "q_beta_borromean_quadrupole": "neutron beta-decay Q-value, Borromean diquark-quadrupole split",
     "binding_deformed_level_pairing": "binding with pairing on deformed levels",
     "q_alpha_deformed_level_pairing": "alpha-decay Q-values with pairing on deformed levels",
+    "q_beta_deformed_level_pairing": "beta-decay Q-values with pairing on deformed levels",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
     "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_light_full_bond_share": "binding with full bond share on A<=4", "binding_turnback_bulk_share": "binding with turnback bulk share", "binding_projector_bond_share": "binding with projector bond share", "binding_two_ended_projector_share": "binding with two-ended projector share", "binding_quartet_cell_law_h": "binding with quartet cell, Coulomb law H", "binding_quartet_loop_law_h": "binding with closed-loop quartet cell, Coulomb law H", "binding_quartet_loop_law_l2": "binding with closed-loop quartet cell, Coulomb law L2", "binding_quartet_cell_law_l2": "binding with quartet cell, Coulomb law L2", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",

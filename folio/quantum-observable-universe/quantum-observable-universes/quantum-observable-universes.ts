@@ -291,6 +291,7 @@ export default chapter({
         "jones-markov-trace",
         "jones-markov-trace-proof",
         "vertex-operator",
+        "vertex-operator-modes",
       ],
     }),
 
