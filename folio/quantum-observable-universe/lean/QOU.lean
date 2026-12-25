@@ -12758,3 +12758,4 @@ import QOU.Nuclear.N47BruecknerSRCAndNuclearEOSBridge
 import QOU.StandardModel.N34OctonionBraidingAndChannelReconciliationBridge
 import QOU.StandardModel.N40KaonPionGMORAndProtonTwelveBridge
 import QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
+import QOU.StandardModel.F7TwoLoopEffectiveActionAndPrefactorBridge
