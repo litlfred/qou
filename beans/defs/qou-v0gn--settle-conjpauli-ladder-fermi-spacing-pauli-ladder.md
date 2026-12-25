@@ -26,3 +26,10 @@ Branch `claude/project-thread-avgz2j`, note `docs/audits/2026-12-23-pauli-ladder
 - Every ε satisfies the restated class and the level-count premises; one spacing fixes ε. One number is missing.
 - One nucleon per site gives ε = 0 (with PR #18356), and the continuum value is above the lattice Fermi level at the same density.
 - Missing: a premise that nucleons move on sites finer than one per nucleon, and the density. Bean stays open.
+
+## 2026-12-25 note from thread "Derive the missing strong binding" (qou-h1e0), for whoever holds this bean
+FCC Pauli ladder findings (on main, or on branch claude/h1e0-layer-spacing-cojh; nothing wired):
+- The exact ladder on the FCC taxicab layers (four spin-isospin cosets, per-label counts C(N+2,2), closures 4,16,40,80,140,224; Lean FccLayerOscillatorCount) is piecewise LINEAR in |N-Z| at real nuclei (Lean LadderTransferLinear): one level per nucleon moved across a closed layer, zero within an open layer. Its smooth average is quadratic, about 5.7 D^2/A MeV at the corpus hbar*omega(A).
+- With step = corpus hbar*omega(A) (shell-term value) it fixes the light neutron-rich band (median +20.9% -> -0.3%) but overbinds A>150 (mean 0.94% -> 2.92%) (computations/probes/quartet_count_shape/RESULTS-layer-quantum-ladder.md). Along isobars the base (with the quartet term) still overbinds at a ladder-sized slope (heavy 2.43 vs 2.38 MeV per |D|, post hoc), so the heavy miss is a D-independent shortfall, not a double count with the quartet Wigner term (1.588 MeV per |D|).
+- Layer-signature test (preregistered 8901a48283): at matched |N-Z| there is no oscillator-layer fine structure in the residual (p = 0.25 without the shell term); the production shell term carries spin-orbit steps (28, 50, 82, 126) with the opposite sign. So only the smooth a_kin part is left for a ladder; its scale (epsilon of docs/audits/2026-12-23-pauli-ladder-spacing-not-fixed.md) stays free.
+Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-layer-spacing-cojh).
