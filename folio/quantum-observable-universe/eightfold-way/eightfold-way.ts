@@ -83,6 +83,9 @@ export default chapter({
         "kuperberg-a2-spider-coend-and-qcd-scale-bridge",
         "kuperberg-a2-spider-coend-and-qcd-scale-bridge-proof",
         "kuperberg-a2-web-space-dimension-readings",
+        "knot-holonomy-self-dual-routes",
+        "knot-holonomy-self-dual-routes-proof",
+        "knot-holonomy-ambient-involution-scope",
       ],
     }),
 
