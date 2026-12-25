@@ -1,7 +1,7 @@
 ---
 # qou-tz14
 title: 'SM probes: tautological "zero_fitted_parameters" assertion turns the tautological-assertion ratchet red'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - standard-model
 created_at: 2026-12-25T14:08:59Z
-updated_at: 2026-12-25T14:08:59Z
+updated_at: 2026-12-25T15:43:23Z
 parent: qou-5vkl
 related:
     - qou-26f2
@@ -50,3 +50,6 @@ Drop the assertion and keep `wb.add_parameter("fitted_parameters", 0)`. If a che
 
 ## Claim note
 Thread "Drain work items on epics" is leaving these files alone until the in-flight SM PRs merge. If the gate is still red then and nobody has claimed this bean, that thread takes it.
+
+## 2026-12-25 15:45Z — claimed (thread "Drain work items on epics")
+No open PR touches the flagged files (the 8 open SM PRs add new probes without the template). The census on main 0efa0ec19c is 22, with 18 SM sites: the 14 template sites plus 4 in uq_gl5_klein_group_and_premise_b_audit (2) and topdown_symbolic_proton_mass_ratio (2). Taking all 18.
