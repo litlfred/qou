@@ -2044,8 +2044,7 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerLift.lean": {
-   "field-class": 5,
-   "field-tactic": 7
+   "field-class": 3
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
    "field-class": 6,
