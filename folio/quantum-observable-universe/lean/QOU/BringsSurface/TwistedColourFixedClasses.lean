@@ -106,4 +106,27 @@ theorem nullHomologous_iff_sign_nontrivial [Nontrivial R] (ε : Bool) :
 
 end Lift
 
+/-! ## Which `H_ε` is the colour Weyl group
+
+The colour group acts on `5 = W ⊕ V` through `SL(W) × 1`: it has determinant one on `W`
+(`Λ³W ≅ 𝟙`) and acts trivially on `V`. A Weyl element of `SL(W)` lifts to a signed permutation of
+the three colour slots with determinant one: an odd permutation takes the sign `(−1)³ = −1`, so
+`sign σ · (−1)³ = 1` (`odd_colour_lift_det_one`). On `V` it is the identity, so the total
+determinant on `5` is one, and `Λ⁵(W ⊕ V) ≅ 𝟙` holds. The signs are torus elements, which do not
+act on Bring's coordinates, so Bring sees only the Weyl image. That image fixes the weak slots
+`0` and `1`, which singles out `H₀` (`gen_fix_weak_iff`). `H₁` moves a weak slot, so it is not the
+Weyl image of any subgroup that acts trivially on `V`. -/
+
+/-- An odd colour permutation, lifted with the sign `−1` on each of the three colour slots, has
+determinant one on `W`. -/
+theorem odd_colour_lift_det_one :
+    ((Perm.sign (swap (2 : Fin 5) 3) : ℤ)) * (-1) ^ 3 = 1 ∧
+      ((Perm.sign (swap (3 : Fin 5) 4) : ℤ)) * (-1) ^ 3 = 1 := by
+  decide
+
+/-- The generators of `H_ε` fix both weak slots exactly when `ε = false`. -/
+theorem gen_fix_weak_iff (ε : Bool) :
+    (gen1 ε 0 = 0 ∧ gen1 ε 1 = 1 ∧ gen2 ε 0 = 0 ∧ gen2 ε 1 = 1) ↔ ε = false := by
+  cases ε <;> decide
+
 end QOU.BringsSurface.TwistedColourFixedClasses

@@ -18,17 +18,32 @@ S₃(colour {2,3,4}) × S₂(weak {0,1}), the subgroups isomorphic to S₃ that 
 
 Standard axioms only; no sorry.
 
+## What the core says about the colour action, and N34
+
+- The core gives two volume forms: `Λ³W ≅ 𝟙` (`def:flavoured-quantum-observable-universe`) and
+  `Λ²V ≅ 𝟙` (the SU(2) fibre). The colour group acts on `5 = W ⊕ V` as `SL(W) × 1`, and the weak
+  group as `1 × SL(V)`. That is the product structure of the gauge datum.
+- A Weyl element of `SL(W)` is a class in `N(T)/T`. Its lift to `SL(W)` is a **signed**
+  permutation: an odd colour permutation takes the sign −1 on the three colour slots, with
+  `sign σ · (−1)³ = 1` (`odd_colour_lift_det_one`). On `V` it is the identity, so
+  `det = 1` on `5` and **N34 (`Λ⁵(W ⊕ V) ≅ 𝟙`) holds for these lifts**.
+- The signs are torus elements, which do not act on Bring's coordinates (a sign flip of three
+  coordinates does not preserve `∑ xᵢ = 0`). So Bring's S₅ sees only the Weyl image. That image
+  fixes the weak slots, which is `H₀` (`gen_fix_weak_iff`).
+- `H₁` is also the Weyl image of lifts inside `SL(W) × SL(V)`: an odd colour lift paired with
+  the weak Weyl element. But it moves a weak slot, so it is not the Weyl group of any subgroup
+  acting trivially on `V`.
+
+**So the tension dissolves.** The earlier "plain permutation" reading applied `Λ⁵` to Weyl
+images, but `Λ⁵` constrains the lifts, and the signed lifts satisfy it with the point-stabiliser
+image. Given the slot assignment (Bring's coordinates are the weights of `5`) and the product
+structure (colour acts trivially on `V`), the definitions give `H₀`, and #13467's remaining premise
+holds.
+
+What remains a premise: (i) the slot assignment, the framework's conditional definition, and
+(ii) that Bring's S₅ acts as the Weyl group `W(SL₅)` on those weights. Neither is new.
+
 ## Test against the naming ruling (level 4 = colour)
 
-The level-4 reading gives colour the SU(3)₁ data, with `Λ³W ≅ 1`. It says nothing about how the
-colour Weyl group S₃ acts on Bring's five coordinates, so it does not choose ε. One related axiom
-does point somewhere: N34's unimodularity `Λ⁵(W ⊕ V) ≅ 1` (#19013). If the colour S₃ acts on the
-five slots by **plain permutations**, preserving `Λ⁵` forces every element to be even, which is
-`H₁`, and then null-homology **fails**. Null-homology needs `H₀`, whose odd elements act on `Λ⁵` by
-−1. This is consistent only if a colour transposition acts on the weak slots trivially and the sign
-is absorbed elsewhere, for example by the SU(3) lift −P_σ of an odd permutation.
-
-So the remaining premise of #13467 is sharpened to: **the colour S₃ acts on Bring's coordinates as
-the point stabiliser, with the sign of S₅ non-trivial on it.** The naming ruling is compatible but
-does not decide it, and a plain permutation reading of N34 points the other way. This is an open
-question, not a result.
+The level-4 reading gives colour the SU(3)₁ data with `Λ³W ≅ 𝟙`, so colour is `SL(W)`. That is
+exactly the input used above. It is consistent with `H₀`.
