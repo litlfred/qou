@@ -3514,6 +3514,7 @@ import BraidKnotOctonion.TwistKnotDiagram
 import BraidKnotOctonion.TwistKnotStrings
 import QOU.MassTheory.TwistKnotColouredJones
 import QOU.MassTheory.TwistKnotColouredJonesExamples
+import QOU.MassTheory.ComplexVolumeFibreClass
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume
