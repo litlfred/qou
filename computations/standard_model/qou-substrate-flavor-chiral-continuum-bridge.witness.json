@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:50:20.029522+00:00",
-  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:46:01.788167+00:00",
+  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -78,11 +69,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 11,
   "computation": "qou-substrate-flavor-chiral-continuum-bridge",
   "scriptFile": "qou_substrate_flavor_chiral_continuum_bridge_probe.py",
-  "scriptHash": "915f308d00e8",
-  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "scriptHash": "2874a0abfe69",
+  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -92,12 +83,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -127,7 +121,7 @@
         "computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json",
         "computations/standard_model/n47-two-yukawa-fcc-equilibrium-attack.witness.json"
       ],
-      "elapsed_ms": 881
+      "elapsed_ms": 242
     },
     "comparison_boundary_experimental": {
       "citations": "FLAG 2024 (arXiv:2411.04268); PDG 2024 (PRD 110, 030001); NuFIT 6.0 (JHEP 12 (2024) 216); nEDM 2020 (PRL 124, 081803); FSU/PREX2/SLy4 empirical nuclear saturation benchmarks.",

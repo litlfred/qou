@@ -102,6 +102,22 @@
         "reviewed_at": "2026-12-09T14:00:37.120Z",
         "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
         "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      },
+      {
+        "field_hash": {
+          "md": "be4a1bd01963",
+          "ts": "16a348a108ce",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-statement-integrity": [

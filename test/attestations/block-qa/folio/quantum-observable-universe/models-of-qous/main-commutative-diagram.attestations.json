@@ -246,6 +246,22 @@
         "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
         "evidence": "main_commutative_diagram_square (main-commutative-diagram.lean:91-116): h1 coupling (EL j) = q and h2 transport s in Sol q are hypotheses 1 and 2; the conclusion matches. Theta, S, A and q are introduced in the new opening; C and G were never used. Thin but not vacuous.",
         "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
+      },
+      {
+        "field_hash": {
+          "md": "e3ec77a92dbe",
+          "ts": "2ab401826913",
+          "lean": "2c258c698f4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

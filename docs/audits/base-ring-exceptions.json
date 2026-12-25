@@ -161,7 +161,6 @@
   },
   "BraidKnotOctonion/PLBall.lean": {
    "field-class": 4,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },

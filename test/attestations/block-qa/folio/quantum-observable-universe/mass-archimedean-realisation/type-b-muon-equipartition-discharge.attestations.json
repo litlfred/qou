@@ -41,6 +41,22 @@
         "reviewed_sha": "f4982ad1971acbc3970a2e95a08fb4a835f3cc53",
         "evidence": "Only change since the last pass: a parenthetical convention in item 1 identifying T0 = diag(q^2, 1) with q^2 times the double braiding of V with the Verma core M(0) [kassel1995, jantzen2003]. It changes no definition, hypothesis or conclusion: T0, T0^-1, Delta_B and every equation of items 1-5 are as before and match type_b_muon_equipartition_discharge_package (typeBSpinorT0 / typeBSpinorT0Inv, the quadratic relation, det, trace, equipartition). The convention is cited, adds no parameter, and is not claimed as a Lean result. Arithmetic checked: theta_mu = q^{mu(mu+2)/2} gives theta_V = q^{3/2}, theta_0 = 1, theta_1/(theta_V theta_0) = 1, theta_{-1}/(theta_V theta_0) = q^{-2}, so q^2 times the double braiding is diag(q^2, 1); for V_k the ratio is q^{2k+2}. Non-blocking: \"q^{2k+2} != q^2\" holds as Laurent polynomials or for q not a root of unity, but not in every ring R with q a unit (it fails when q^{2k} = 1); a qualifier would make the parenthetical exact.",
         "notes": "Independent review, PR #14670 head f4982ad1971acbc3970a2e95a08fb4a835f3cc53."
+      },
+      {
+        "field_hash": {
+          "md": "83dd22a6554d",
+          "ts": "0bc9e1680e61",
+          "lean": "20c334e5c45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }
