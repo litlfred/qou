@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-21T22:28:53Z
+updated_at: 2026-12-25T14:21:45Z
 parent: qou-5vkl
 ---
 
@@ -583,3 +583,6 @@ Later in PR #16971: deuteron_deficit_off_gate also done; census 11, ratchet --ma
 
 ## 2026-12-22T10:15Z (thread "Work the backlog, lane 1 of 3 (evening)")
 PR #16971 merged: ratchet 11 on main.
+
+## 2026-12-25 — batch 4 (thread "Drain work items on epics")
+Batch 3 (PR #15754) merged Dec 19. Batch 4 is PR #19242 (open, ready): 7 sites, census 25 -> 18. The ratchet stays at --max 11 and is red on main because of 14 new templated sites in computations/standard_model/, filed as qou-tz14. Two producers now fail an unrelated check on main, so their witnesses were not regenerated: heavy_isotope_binding_error_anatomy (model_lacks_the_pshell_dip, variance ratio 2.497 < 3) and phi_k_weight_family_discriminator (reproduces_committed_producer_under_dq2_over_D2). Left for later: symbolic_nf_q_degree_magic (its producer takes about 65 min) and the witness_reproducibility_check self-test fixture, which stays by design.
