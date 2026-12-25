@@ -268,6 +268,10 @@ export default chapter({
         "gm-automorphisms-proof",
         "gm-primitive-distribution",
         "gm-primitive-distribution-proof",
+        "cartier-divided-power-bialgebra",
+        "cartier-divided-power-bialgebra-proof",
+        "splay-integration-any-ring",
+        "splay-integration-any-ring-proof",
       ],
     }),
 
