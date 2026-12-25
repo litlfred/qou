@@ -74,6 +74,13 @@ float64: no `float(`, no `statistics`, no `math.`.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import json
 import pathlib as _pl
@@ -90,7 +97,6 @@ from mpmath import mp                                           # noqa: E402
 
 from q_parameter import q_at                                    # noqa: E402
 
-mp.dps = 50
 
 RESULTS: list[dict] = []
 
@@ -131,158 +137,163 @@ def im_num(p):
     return mpm.sin(2 * p) - mpm.sin(p)
 
 
-N_SCAN = 20000
-two_pi = 2 * mp.pi
+# sin 2p - sin p = sin p (2 cos p - 1): zeros where sin p = 0 or cos p = 1/2.
+with mp.workdps(max(70, mp.dps)):
+    EXACT_ZEROS = [mp.mpf(0), mp.pi / 3, mp.pi, 5 * mp.pi / 3, 2 * mp.pi]
 
 
-def circ_dist(a, b):
-    """Distance on the circle. phi = 0 and phi = 2*pi are the SAME point; a
-    linear |a-b| calls them 2*pi apart and reports a spurious fifth zero."""
-    d = abs(mpm.fmod(a - b, two_pi))
-    return min(d, two_pi - d)
+    N_SCAN = 20000
+    two_pi = 2 * mp.pi
 
 
-zeros_found = []
-prev_p = mp.mpf(0)
-prev_v = im_num(prev_p)
-for i in range(1, N_SCAN + 1):
-    p = two_pi * i / N_SCAN
-    v = im_num(p)
-    if prev_v == 0 or (prev_v < 0) != (v < 0):
-        # bracket -> refine
-        try:
-            root = mpm.findroot(im_num, (prev_p, p), solver="bisect", tol=mp.mpf(10) ** (-45))
-        except Exception:
-            root = prev_p
-        if all(circ_dist(root, z) > mp.mpf(10) ** (-20) for z in zeros_found):
-            zeros_found.append(root)
-    prev_p, prev_v = p, v
-
-exp_num = [mp.mpf(0), mp.pi / 3, mp.pi, 5 * mp.pi / 3]
-matched = len(zeros_found) == len(exp_num) and all(
-    min(circ_dist(z, e) for e in exp_num) < mp.mpf(10) ** (-15) for z in zeros_found
-)
-record(
-    "dense_scan_finds_no_fifth_zero",
-    matched,
-    f"scanned {N_SCAN} points on [0,2pi) with sign-change bracketing; found "
-    f"{len(zeros_found)} zero(s), each within 1e-15 of one of "
-    f"{{0, pi/3, pi, 5pi/3}}. An independent check that sympy's solveset is "
-    f"complete — a missed branch would show as an unmatched bracket here.",
-)
-
-# ------------------------------------------------------- 3. all four die -----
-def hoefsmit_b2(qv):
-    return (qv**4 + qv**2 + 1) / (qv**2 + 1) ** 2
+    def circ_dist(a, b):
+        """Distance on the circle. phi = 0 and phi = 2*pi are the SAME point; a
+        linear |a-b| calls them 2*pi apart and reports a spurious fifth zero."""
+        d = abs(mpm.fmod(a - b, two_pi))
+        return min(d, two_pi - d)
 
 
-def h_of(qv):
-    return qv - 1 / qv
+    zeros_found = []
+    prev_p = mp.mpf(0)
+    prev_v = im_num(prev_p)
+    for i in range(1, N_SCAN + 1):
+        p = two_pi * i / N_SCAN
+        v = im_num(p)
+        if prev_v == 0 or (prev_v < 0) != (v < 0):
+            # bracket -> the exact zero inside it. im_num(p) = sin p (2 cos p - 1), so
+            # its zeros on [0, 2pi] are exactly 0, pi/3, pi, 5pi/3, 2pi (closed form,
+            # no iteration); the scan only says which one this bracket holds.
+            inside = [z for z in EXACT_ZEROS if prev_p <= z <= p]
+            root = inside[0] if inside else prev_p
+            if all(circ_dist(root, z) > mp.mpf(10) ** (-20) for z in zeros_found):
+                zeros_found.append(root)
+        prev_p, prev_v = p, v
+
+    exp_num = [mp.mpf(0), mp.pi / 3, mp.pi, 5 * mp.pi / 3]
+    matched = len(zeros_found) == len(exp_num) and all(
+        min(circ_dist(z, e) for e in exp_num) < mp.mpf(10) ** (-15) for z in zeros_found
+    )
+    record(
+        "dense_scan_finds_no_fifth_zero",
+        matched,
+        f"scanned {N_SCAN} points on [0,2pi) with sign-change bracketing; found "
+        f"{len(zeros_found)} zero(s), each within 1e-15 of one of "
+        f"{{0, pi/3, pi, 5pi/3}}. An independent check that sympy's solveset is "
+        f"complete — a missed branch would show as an unmatched bracket here.",
+    )
+
+    # ------------------------------------------------------- 3. all four die -----
+    def hoefsmit_b2(qv):
+        return (qv**4 + qv**2 + 1) / (qv**2 + 1) ** 2
 
 
-deg = {}
-# phi = 0  ->  q = 1
-q1 = mp.mpf(1)
-deg["0"] = {
-    "h": mpm.nstr(h_of(q1), 8),
-    "E_0 denominator q(q-1)": mpm.nstr(q1 * (q1 - 1), 8),
-    "verdict": "h = 0 kills Delta(net) AND q(q-1) = 0 is a pole of E_0 — degenerate twice",
-}
-# phi = pi -> q = -1
-qm = mp.mpf(-1)
-deg["pi"] = {
-    "h": mpm.nstr(h_of(qm), 8),
-    "verdict": "h = q - 1/q = 0 — the substrate degenerates",
-}
-# phi = pi/3, 5pi/3 -> primitive 6th roots
-for nm, p in (("pi/3", mp.pi / 3), ("5pi/3", 5 * mp.pi / 3)):
-    qv = mpm.exp(1j * p)
-    b2 = hoefsmit_b2(qv)
-    deg[nm] = {
-        "|b^2|": mpm.nstr(abs(b2), 8),
-        "|q^2+1| (denominator)": mpm.nstr(abs(qv**2 + 1), 8),
-        "verdict": "primitive 6th root: q^6-1 = (q^2-1)(q^4+q^2+1) forces "
-        "q^4+q^2+1 = 0, so Hoefsmit b^2 = 0 and V_(2,1) decouples",
+    def h_of(qv):
+        return qv - 1 / qv
+
+
+    deg = {}
+    # phi = 0  ->  q = 1
+    q1 = mp.mpf(1)
+    deg["0"] = {
+        "h": mpm.nstr(h_of(q1), 8),
+        "E_0 denominator q(q-1)": mpm.nstr(q1 * (q1 - 1), 8),
+        "verdict": "h = 0 kills Delta(net) AND q(q-1) = 0 is a pole of E_0 — degenerate twice",
     }
+    # phi = pi -> q = -1
+    qm = mp.mpf(-1)
+    deg["pi"] = {
+        "h": mpm.nstr(h_of(qm), 8),
+        "verdict": "h = q - 1/q = 0 — the substrate degenerates",
+    }
+    # phi = pi/3, 5pi/3 -> primitive 6th roots
+    for nm, p in (("pi/3", mp.pi / 3), ("5pi/3", 5 * mp.pi / 3)):
+        qv = mpm.exp(1j * p)
+        b2 = hoefsmit_b2(qv)
+        deg[nm] = {
+            "|b^2|": mpm.nstr(abs(b2), 8),
+            "|q^2+1| (denominator)": mpm.nstr(abs(qv**2 + 1), 8),
+            "verdict": "primitive 6th root: q^6-1 = (q^2-1)(q^4+q^2+1) forces "
+            "q^4+q^2+1 = 0, so Hoefsmit b^2 = 0 and V_(2,1) decouples",
+        }
 
-all_degenerate = (
-    abs(h_of(q1)) < mp.mpf(10) ** (-40)
-    and abs(h_of(qm)) < mp.mpf(10) ** (-40)
-    and abs(hoefsmit_b2(mpm.exp(1j * mp.pi / 3))) < mp.mpf(10) ** (-35)
-    and abs(hoefsmit_b2(mpm.exp(1j * 5 * mp.pi / 3))) < mp.mpf(10) ** (-35)
-)
-record(
-    "all_four_reality_solutions_are_degenerate",
-    all_degenerate,
-    "phi=0: h = 0 and E_0 has a pole (degenerate twice — #6889 called it "
-    "'the pole' and checked only the second); phi=pi: h = 0; phi=pi/3 and "
-    "5pi/3: |b^2| < 1e-35, the V_(2,1) coupling vanishes identically at a "
-    "primitive 6th root. Sixth-root denominators |q^2+1| are non-zero, so the "
-    "vanishing is the numerator's, not an indeterminate form.",
-)
+    all_degenerate = (
+        abs(h_of(q1)) < mp.mpf(10) ** (-40)
+        and abs(h_of(qm)) < mp.mpf(10) ** (-40)
+        and abs(hoefsmit_b2(mpm.exp(1j * mp.pi / 3))) < mp.mpf(10) ** (-35)
+        and abs(hoefsmit_b2(mpm.exp(1j * 5 * mp.pi / 3))) < mp.mpf(10) ** (-35)
+    )
+    record(
+        "all_four_reality_solutions_are_degenerate",
+        all_degenerate,
+        "phi=0: h = 0 and E_0 has a pole (degenerate twice — #6889 called it "
+        "'the pole' and checked only the second); phi=pi: h = 0; phi=pi/3 and "
+        "5pi/3: |b^2| < 1e-35, the V_(2,1) coupling vanishes identically at a "
+        "primitive 6th root. Sixth-root denominators |q^2+1| are non-zero, so the "
+        "vanishing is the numerator's, not an indeterminate form.",
+    )
 
-# --------------------------------------- 4. the strengthened conclusion ------
-record(
-    "partial_projection_excludes_the_ENTIRE_fibre_locus",
-    sols_set == expected and all_degenerate,
-    "reality cuts |q| = 1 to four points and non-degeneracy removes all four, "
-    "so under the block's partial projection NO point of the fibre locus "
-    "survives — not merely no root of unity. This strengthens #6889, whose "
-    "scope line ('|q| = 1 is a great deal more than its roots of unity') "
-    "described the non-rational phases as still open when reality had already "
-    "excluded them.",
-)
+    # --------------------------------------- 4. the strengthened conclusion ------
+    record(
+        "partial_projection_excludes_the_ENTIRE_fibre_locus",
+        sols_set == expected and all_degenerate,
+        "reality cuts |q| = 1 to four points and non-degeneracy removes all four, "
+        "so under the block's partial projection NO point of the fibre locus "
+        "survives — not merely no root of unity. This strengthens #6889, whose "
+        "scope line ('|q| = 1 is a great deal more than its roots of unity') "
+        "described the non-rational phases as still open when reality had already "
+        "excluded them.",
+    )
 
-# ---------------------------------------------- 5. the dichotomy, restated ---
-# Full projection: |Delta(net) * E_0| is a modulus, real for every q.
-q0 = q_at(50)
-probe_pts = [mpm.exp(1j * mp.mpf(1) / 7), mpm.exp(1j * mp.mpf(2)), mpm.mpf(q0)]
-full_all_real = True
-for qv in probe_pts:
-    hv = h_of(qv)
-    val = abs(hv * (hv - 2) / 2 * (_qbeta_e0.order_zero_scaled(1, qv)))
-    if abs(mpm.im(mpm.mpmathify(val))) > mp.mpf(10) ** (-40):
-        full_all_real = False
-record(
-    "full_projection_imposes_nothing_so_route5_predicts_nothing_either_way",
-    full_all_real,
-    "|Delta(net) * E_0| evaluated at q = e^(i/7), e^(2i) and the proton q_0 is "
-    "real in every case (it is a modulus), so a full projection imposes no "
-    "condition and selects no N. Combined with the assertion above: PARTIAL "
-    "kills the whole locus, FULL selects nothing — route 5's N-selection "
-    "mechanism yields no prediction under either reading. Scope-(a) on the "
-    "MECHANISM; it says nothing about route 5's underlying fibre-Habiro idea.",
-)
+    # ---------------------------------------------- 5. the dichotomy, restated ---
+    # Full projection: |Delta(net) * E_0| is a modulus, real for every q.
+    q0 = q_at(50)
+    probe_pts = [mpm.exp(1j * mp.mpf(1) / 7), mpm.exp(1j * mp.mpf(2)), mpm.mpf(q0)]
+    full_all_real = True
+    for qv in probe_pts:
+        hv = h_of(qv)
+        val = abs(hv * (hv - 2) / 2 * (_qbeta_e0.order_zero_scaled(1, qv)))
+        if abs(mpm.im(mpm.mpmathify(val))) > mp.mpf(10) ** (-40):
+            full_all_real = False
+    record(
+        "full_projection_imposes_nothing_so_route5_predicts_nothing_either_way",
+        full_all_real,
+        "|Delta(net) * E_0| evaluated at q = e^(i/7), e^(2i) and the proton q_0 is "
+        "real in every case (it is a modulus), so a full projection imposes no "
+        "condition and selects no N. Combined with the assertion above: PARTIAL "
+        "kills the whole locus, FULL selects nothing — route 5's N-selection "
+        "mechanism yields no prediction under either reading. Scope-(a) on the "
+        "MECHANISM; it says nothing about route 5's underlying fibre-Habiro idea.",
+    )
 
-# ------------------------------------------------------------------ witness --
-out = {
-    "probe": _HERE.stem,
-    "bean": "qou-cds1",
-    "strengthens": "my own #6889 — its scope line described the non-rational "
-    "phases as open when the reality condition had already excluded them",
-    "question": "does the partial projection exclude only the root-of-unity "
-    "sublocus, or the whole fibre locus?",
-    "answer": "the whole fibre locus. Reality is a condition at every point of "
-    "|q| = 1 and has exactly four solutions {0, pi/3, pi, 5pi/3}, all "
-    "degenerate. With the full projection imposing nothing, route 5's "
-    "N-selection mechanism predicts nothing under either reading.",
-    "scope": "(a), conditional on the reality assumption route 5's N-selection "
-    "already rests on (that Q_beta must be real AT the fibre evaluation point, "
-    "not merely after the archimedean functor). Not a refutation of route 5's "
-    "underlying fibre-Habiro idea.",
-    "reality_solution_set": "{0, pi/3, pi, 5pi/3}",
-    "im_factored": str(factored),
-    "scan_points": N_SCAN,
-    "zeros_found": len(zeros_found),
-    "degeneracy": deg,
-    "q0": mpm.nstr(q0, 20),
-    "q0_pin": "proton (q_at)", "q0Anchor": "proton",
-    "dps": mp.dps,
-    "assertions": RESULTS,
-    "allPassed": all(r["passed"] for r in RESULTS),
-}
-wpath = _HERE.parent / "qbeta-fibre-partial-projection-kills-whole-locus.witness.json"
-wpath.write_text(json.dumps(out, indent=2) + "\n")
-print(f"witness -> {wpath}")
-print(f"allPassed: {out['allPassed']}")
-_sys.exit(0 if out["allPassed"] else 1)
+    # ------------------------------------------------------------------ witness --
+    out = {
+        "probe": _HERE.stem,
+        "bean": "qou-cds1",
+        "strengthens": "my own #6889 — its scope line described the non-rational "
+        "phases as open when the reality condition had already excluded them",
+        "question": "does the partial projection exclude only the root-of-unity "
+        "sublocus, or the whole fibre locus?",
+        "answer": "the whole fibre locus. Reality is a condition at every point of "
+        "|q| = 1 and has exactly four solutions {0, pi/3, pi, 5pi/3}, all "
+        "degenerate. With the full projection imposing nothing, route 5's "
+        "N-selection mechanism predicts nothing under either reading.",
+        "scope": "(a), conditional on the reality assumption route 5's N-selection "
+        "already rests on (that Q_beta must be real AT the fibre evaluation point, "
+        "not merely after the archimedean functor). Not a refutation of route 5's "
+        "underlying fibre-Habiro idea.",
+        "reality_solution_set": "{0, pi/3, pi, 5pi/3}",
+        "im_factored": str(factored),
+        "scan_points": N_SCAN,
+        "zeros_found": len(zeros_found),
+        "degeneracy": deg,
+        "q0": mpm.nstr(q0, 20),
+        "q0_pin": "proton (q_at)", "q0Anchor": "proton",
+        "dps": mp.dps,
+        "assertions": RESULTS,
+        "allPassed": all(r["passed"] for r in RESULTS),
+    }
+    wpath = _HERE.parent / "qbeta-fibre-partial-projection-kills-whole-locus.witness.json"
+    atomic_write_json(wpath, out, indent=2, ensure_ascii=True)
+    print(f"witness -> {wpath}")
+    print(f"allPassed: {out['allPassed']}")
+    _sys.exit(0 if out["allPassed"] else 1)

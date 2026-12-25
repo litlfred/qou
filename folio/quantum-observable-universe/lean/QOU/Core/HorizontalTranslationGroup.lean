@@ -71,6 +71,12 @@ theorem height_eq_zero [IsHorizontal Γ] (g : Γ) : (g : Fin 3 → R) 2 = 0 :=
     (g +ᵥ p) 2 = p 2 := by
   rw [vadd_def, Pi.add_apply, height_eq_zero Γ g, zero_add]
 
+/-- **`Γ` acts on the upper half-space**: a horizontal translation keeps the height
+positive (stated with `0 < p 2`, which is membership in `H³` over `ℝ`). -/
+theorem vadd_mem_upperHalfSpace [LT R] [IsHorizontal Γ] (g : Γ) {p : Fin 3 → R}
+    (hp : 0 < p 2) : 0 < (g +ᵥ p) 2 := by
+  rwa [vadd_height Γ g p]
+
 /-- Translation by a fixed group element is injective. -/
 theorem vadd_right_injective (g : Γ) : Function.Injective (fun p : Fin 3 → R => g +ᵥ p) :=
   fun _ _ h => add_left_cancel h

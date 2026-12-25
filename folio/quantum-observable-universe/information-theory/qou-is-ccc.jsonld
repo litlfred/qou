@@ -27,7 +27,7 @@
     "jet-horizon",
     "conformal-invariance"
   ],
-  "leanRef": "qou:QOU.qou_is_ccc",
+  "leanRef": "qou:QOU.qou_is_ccc_statement",
   "text": "qou-is-ccc.md",
   "provenance": "authored"
 }

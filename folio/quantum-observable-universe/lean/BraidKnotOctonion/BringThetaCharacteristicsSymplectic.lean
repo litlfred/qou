@@ -973,7 +973,7 @@ theorem phiOrbit_seed {s : B8} (hs : s ∈ bOrbitFrom 14 [s])
 
 theorem ncard_image_ofB8 {L : List B8} (h : L.Nodup) :
     (ofB8 '' {b | b ∈ L}).ncard = L.length := by
-  classical
+  letI : DecidableEq B8 := b8Equiv.decidableEq
   have hinj : Function.Injective ofB8 := fun a b hab => by
     simpa [toB8_ofB8] using congrArg toB8 hab
   rw [Set.ncard_image_of_injective _ hinj]
@@ -1030,7 +1030,7 @@ theorem ofB8_injective : Function.Injective ofB8 := fun a b hab => by
 contains all of `A`. -/
 theorem mem_of_subset_of_length {F A : List B8} (hF : F.Nodup) (hA : A.Nodup)
     (hsub : ∀ b ∈ F, b ∈ A) (hlen : A.length ≤ F.length) : ∀ b ∈ A, b ∈ F := by
-  classical
+  letI : DecidableEq B8 := b8Equiv.decidableEq
   have h1 : F.toFinset ⊆ A.toFinset := fun b hb => by
     simpa using hsub b (by simpa using hb)
   have h2 : A.toFinset.card ≤ F.toFinset.card := by
@@ -1055,7 +1055,8 @@ it is even exactly when `q₀(c) = 0`, and `S₅` moves it by moving `c` under `
 So the statement is: the ten orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise
 disjoint, and together are the `136` points with `q₀ = 0`. The identification of the model with
 `H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.
-Cited result: s40879-023-00706-0#theorem:5.9 -/
+Cited result: s40879-023-00706-0#theorem:5.9 (part; missing:
+that the module is the first homology of the curve) -/
 theorem bdh_even_theta_orbit_decomposition :
     (∀ i, (phiOrbit (ofB8 (evenSeed i))).ncard = evenOrbitSizes i) ∧
       (∀ i j, i ≠ j →
@@ -1125,7 +1126,8 @@ it is odd exactly when `q₀(c) = 1`, and `S₅` moves it by moving `c` under `�
 So the statement is: the four orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise
 disjoint, and together are the `120` points with `q₀ = 1`. The identification of the model with
 `H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.
-Cited result: s40879-023-00706-0#corollary:5.7 -/
+Cited result: s40879-023-00706-0#corollary:5.7 (part; missing:
+that the module is the first homology of the curve) -/
 theorem bdh_odd_theta_orbit_decomposition :
     (∀ i, (phiOrbit (ofB8 (oddSeed i))).ncard = oddOrbitSizes i) ∧
       (∀ i j, i ≠ j →
@@ -1189,7 +1191,8 @@ and it is even: among all quadratic refinements `q` of `ω`, `q` is `S₅`-invar
 `unique_fiveCycle_invariant_quadRefinement`). The identification of the model with
 `H₁(Bring; 𝔽₂)` and of theta characteristics with quadratic refinements is the source's;
 see the scope note of §6.
-Cited result: s40879-023-00706-0#corollary:5.10 -/
+Cited result: s40879-023-00706-0#corollary:5.10 (part; missing:
+that the module is the first homology of the curve) -/
 theorem bdh_unique_invariant_theta_characteristic :
     (∃! q : H8 → ZMod 2, IsQuadRefinement q ∧
         ∀ g : Equiv.Perm (Fin 5), ∀ x : H8, q (Phi g x) = q x) ∧ q0 0 = 0 := by

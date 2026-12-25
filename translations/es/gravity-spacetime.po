@@ -13,10 +13,18 @@ msgstr "Gravedad y emergencia del espacio-tiempo"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introducción"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
+msgstr "Cinemática y posicionamiento frente a los programas canónicos de gravedad cuántica"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
-msgstr "Posicionamiento frente a los programas canónicos de gravedad cuántica"
+msgid "Routes to a gravitational coupling"
+msgstr "Vías hacia un acoplamiento gravitatorio"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introducción"
+
+#~ msgctxt "title"
+#~ msgid "Positioning against canonical quantum-gravity programmes"
+#~ msgstr "Posicionamiento frente a los programas canónicos de gravedad cuántica"

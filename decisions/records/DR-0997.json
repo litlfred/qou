@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0997",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Philosophical Ramblings: Max Born epigraph",
+  "decides": "Should PR #13167 land: Philosophical Ramblings: Max Born epigraph?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13167",
+      "url": "https://github.com/litlfred/qou/pull/13167"
+    }
+  ],
+  "raisedAt": "2026-12-07T21:51:19Z",
+  "history": [
+    {
+      "at": "2026-12-07T21:51:19Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Philosophical Ramblings: Max Born epigraph",
+  "createdAt": "2026-12-07T21:51:19Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13167",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13167",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

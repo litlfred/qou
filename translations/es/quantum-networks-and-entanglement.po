@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "Redes cuánticas y entrelazamiento"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "Redes eléctricas y reducción de Kron"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
+msgstr "Leyes de circuitos de $\\mathrm{SU}_q(2)$, inductancia de girador y eliminación de Gröbner"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Network collisions, rebound forces, and current rerouting"
+msgstr "Colisiones en redes, fuerzas de rebote y reencaminamiento de corrientes"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+msgstr "Proyección de Cartan electrodébil, límite continuo de Maxwell y estratos constructivos del anillo base"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+msgstr "$q$-geodésicas de Huygens y plegamiento de cinturones tetraédricos"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
+msgstr "Notes et remarques: reducciones de Kron y $q$-geodésicas de Huygens"

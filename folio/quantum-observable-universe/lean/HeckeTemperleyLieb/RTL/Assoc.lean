@@ -410,7 +410,6 @@ theorem noRepeat (H : WalkHyp f1 f2 m D) {b0 : Bool} {x0 : Pt} (hx0 : D b0 x0)
 theorem count_mids (H : WalkHyp f1 f2 m D) {b0 : Bool} {x0 : Pt} (hx0 : D b0 x0)
     (hnm : ¬ IsMid m x0) (hfix : F f1 f2 (!b0) x0 = x0) {N : ℕ}
     (hN : ∀ s, 1 ≤ s → s ≤ N → IsMid m (alt f1 f2 b0 x0 s)) : N ≤ m := by
-  classical
   let idx : ℕ → ℕ := fun s => match alt f1 f2 b0 x0 s with
     | .mid j => j
     | _ => 0
@@ -450,7 +449,10 @@ theorem IsEnd.unique {b0 : Bool} {x0 : Pt} {T T' : ℕ} (h : IsEnd (f1 := f1) (f
 theorem exists_end (H : WalkHyp f1 f2 m D) {b0 : Bool} {x0 : Pt} (hx0 : D b0 x0)
     (hnm : ¬ IsMid m x0) (hfix : F f1 f2 (!b0) x0 = x0) :
     ∃ T, IsEnd (f1 := f1) (f2 := f2) (m := m) b0 x0 T ∧ T ≤ m + 1 := by
-  classical
+  letI : DecidablePred (IsMid m) := fun
+    | .mid j => inferInstanceAs (Decidable (j < m))
+    | .bot _ => isFalse False.elim
+    | .top _ => isFalse False.elim
   have hex : ∃ t, ¬ IsMid m (alt f1 f2 b0 x0 (t + 1)) := by
     by_contra hne; push_neg at hne
     have := count_mids H hx0 hnm hfix (N := m + 1)

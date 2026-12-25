@@ -12,6 +12,7 @@
   ],
   "label": "prf:triton-axial-mec-and-zerofit-h2o-lvap",
   "kind": "proof",
+  "leanVerified": true,
   "text": "triton-axial-mec-and-zerofit-h2o-lvap-proof.md",
   "provenance": "authored"
 }

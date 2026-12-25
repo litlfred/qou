@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hyperbolic-knot-shape-field-degrees",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hyperbolic-knot-shape-field-degrees",
+  "kind": "remark",
+  "title": "Shape fields of $4_1$, $5_2$, $6_1$, $7_2$: minimal polynomials, discriminants and degrees",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
+  "tags": [
+    "shape-field",
+    "invariant-trace-field",
+    "hyperbolic-knots"
+  ],
+  "text": "hyperbolic-knot-shape-field-degrees.md",
+  "provenance": "authored"
+}

@@ -63,24 +63,42 @@ def pressure_coeff_cfl (q : ℝ) : ℝ :=
 def stiffness_ratio (q : ℝ) : ℝ :=
   M_B q / M_D q * 3 ^ (5/3 : ℝ)
 
-/-- At q = 1.1097, M_B is large. -/
+/-- `M_B` is large in the band `1 < q ≤ 2`, which contains the substrate:
+    there `ℏ_q ≤ 1/2`, so `M_B q ≥ 4 · V_B'`. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows");
+    at `q₀ ≈ 1.10998` the value is about `746`, which is prose. -/
 -- Ref: [leitner2026] Ch. 7
-theorem M_B_large : M_B 1.1097 > 700 := by
+theorem M_B_large (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2) : 4 * V_B' ≤ M_B q := by
   unfold M_B V_B' hbarQ
-  norm_num
+  have hq0 : 0 < q := by linarith
+  have hh0 : 0 < 1 - q⁻¹ := by have := inv_lt_one_of_one_lt₀ hq; linarith
+  have hh : 1 - q⁻¹ ≤ 1 / 2 := by
+    have : (1 : ℝ) / 2 ≤ q⁻¹ := by rw [one_div]; exact inv_anti₀ hq0 hq2
+    linarith
+  have hsq0 : 0 < (1 - q⁻¹) ^ 2 := by positivity
+  have hsq : (1 - q⁻¹) ^ 2 ≤ 1 / 4 := by nlinarith
+  rw [le_div_iff₀ hsq0]
+  nlinarith
 
-/-- At q = 1.1097, M_D is small. -/
+/-- `M_D` is small in the band `1 < q < 2`: `q + q⁻¹ < 5/2`, so `M_D q < 1`.
+    Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"). -/
 -- Ref: [leitner2026] Ch. 7
-theorem M_D_small : M_D 1.1097 < 1 := by
+theorem M_D_small (q : ℝ) (hq : 1 < q) (hq2 : q < 2) : M_D q < 1 := by
   unfold M_D
-  norm_num
+  have hq0 : 0 < q := by linarith
+  have hinv : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  linarith
 
-/-- The mass ratio M_B/M_D exceeds 1000 at q = 1.1097. -/
+/-- The exact mass ratio: `M_B/M_D = 3 V_B' q³ / ((q − 1)² (q² + 1))` for `q > 1`.
+    Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"). Its size at `q₀ ≈ 1.10998`, above `1000`, is
+    prose; the decimal lemma `mass_ratio_gt_1000` is archived in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. -/
 -- Ref: [leitner2026] Ch. 7
-theorem mass_ratio_gt_1000 :
-    M_B 1.1097 / M_D 1.1097 > 1000 := by
-  unfold M_B M_D V_B' hbarQ
-  norm_num
+theorem mass_ratio_closed_form (q : ℝ) (hq : 1 < q) :
+    M_B q / M_D q = 3 * V_B' * q ^ 3 / ((q - 1) ^ 2 * (q ^ 2 + 1)) := by
+  unfold M_B M_D hbarQ
+  have hq0 : q ≠ 0 := (by linarith : (0 : ℝ) < q).ne'
+  have hd : q - 1 ≠ 0 := by linarith
+  have hs : q ^ 2 + 1 ≠ 0 := by positivity
+  field_simp
 
 /-- The conformal speed of sound squared. -/
 -- Ref: [leitner2026] Ch. 7
@@ -96,13 +114,13 @@ def cs_squared_borromean (q : ℝ) (E_F : ℝ) : ℝ :=
     We show: for any E_F < M_B/100, c_s² < 1/100. -/
 -- Ref: [leitner2026] Ch. 7
 theorem cs_borromean_nonrelativistic (q : ℝ) (E_F : ℝ)
-    (hq : q = 1.1097) (hEF : E_F > 0) (hsmall : E_F < M_B q / 100) :
+    (hq : 1 < q) (hEF : E_F > 0) (hsmall : E_F < M_B q / 100) :
     cs_squared_borromean q E_F < 1 / 100 := by
-  subst hq
+  have hh0 : 0 < 1 - q⁻¹ := by have := inv_lt_one_of_one_lt₀ hq; linarith
   unfold cs_squared_borromean M_B V_B' hbarQ at *
-  set C : ℝ := 7.32772 / (1 - (1.1097 : ℝ)⁻¹) ^ 2 with hC_def
+  set C : ℝ := 7.32772 / (1 - q⁻¹) ^ 2 with hC_def
   -- C > 0
-  have hC_pos : (0 : ℝ) < C := by rw [hC_def]; norm_num
+  have hC_pos : (0 : ℝ) < C := by rw [hC_def]; positivity
   -- C + E_F > 0
   have hCE_pos : (0 : ℝ) < C + E_F := by linarith
   -- Goal: 2/3 * E_F / (C + E_F) < 1/100

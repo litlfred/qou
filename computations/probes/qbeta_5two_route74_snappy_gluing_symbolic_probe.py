@@ -35,6 +35,13 @@ conjecture is Ohtsuki's theorem and is not formalised here, and no claim here is
 about the topological manifold S^3 \\ 5_2.
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 import warnings
@@ -42,7 +49,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 import sympy as sp
-from mpmath import fabs, im, mp, mpc, mpf, nstr, polyroots
+from mpmath import fabs, im, mp, mpc, mpf, nstr
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -51,6 +58,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import upper_half_root  # noqa: E402
 
 MINPOLY_COEFFS = [1, -2, 3, -1]          # y^3 - 2y^2 + 3y - 1
 
@@ -71,8 +79,7 @@ def main() -> int:
     rows = [[int(x) for x in r] for r in M.gluing_equations()]
     snappy_shapes = [mpc(str(z.real()), str(z.imag())) for z in M.tetrahedra_shapes("rect")]
 
-    y1 = [r for r in polyroots(MINPOLY_COEFFS, maxsteps=2000, extraprec=6000)
-          if im(r) > mpf(10) ** -30][0]
+    y1 = upper_half_root(MINPOLY_COEFFS).approx()
 
     # ---- G1: identify SnapPy's shapes as exact algebraic numbers -----------
     expected = [y1, 1 / (1 - y1), y1]
@@ -178,7 +185,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:70]}")
     print(f"\nwitness -> {dest}")

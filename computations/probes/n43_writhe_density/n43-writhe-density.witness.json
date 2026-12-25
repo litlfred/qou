@@ -1,0 +1,42 @@
+{
+ "description": "N43 F3: writhe density as vector carrier; exact sympy; preregistered W1-W4",
+ "W1": {
+  "twist_commutes_with_D": true,
+  "twist_commutes_with_Gamma": true,
+  "f_twist_commutes_with_D": true,
+  "block_values": {
+   "1/2": "q**(3/2)",
+   "3/2": "q**(15/2)"
+  },
+  "commutator_D_X_zero": true,
+  "holds": true
+ },
+ "W2": {
+  "E_general_chi": [
+   "0",
+   "0",
+   "0"
+  ],
+  "V0_writhe_rate": "w(sqrt(x**2 + y**2 + z**2))",
+  "E_writhe_rate": [
+   "0",
+   "0",
+   "0"
+  ],
+  "holds": true
+ },
+ "W3": {
+  "holds": true,
+  "statement": "neither the twist (natural, block-constant) nor a writhe phase (exact, F=0) gives a non-gauge V0 with gradient"
+ },
+ "W4": {
+  "twist_on_block_l": "q^(2 l (l+1)) * 1 (vector channel, l(l+1) type, not l.s)"
+ },
+ "all_hold": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "n43_writhe_density_probe.py",
+ "scriptHash": "290e9ef828ad",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+}

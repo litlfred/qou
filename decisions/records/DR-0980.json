@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0980",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Write four missing narrative proofs with Lean backing",
+  "decides": "Should PR #13037 land: Write four missing narrative proofs with Lean backing?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13037",
+      "url": "https://github.com/litlfred/qou/pull/13037"
+    }
+  ],
+  "raisedAt": "2026-12-07T18:21:55Z",
+  "history": [
+    {
+      "at": "2026-12-07T18:21:55Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Write four missing narrative proofs with Lean backing",
+  "createdAt": "2026-12-07T18:21:55Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13037",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13037",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

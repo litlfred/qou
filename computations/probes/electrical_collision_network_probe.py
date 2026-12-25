@@ -46,6 +46,13 @@ Lean companion: `folio/quantum-observable-universe/lean/ToricConicOpt/Electrical
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import heapq
 import json
 import sys
@@ -70,6 +77,7 @@ import mpmath as mp  # noqa: E402
 from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from exact_algebraic import certified_real_root  # noqa: E402
 from y_lambda_su_n import partitions_of, y_lambda_su_n  # noqa: E402
 
 COMPUTE_DPS = 60
@@ -982,7 +990,9 @@ def verify_part_e_rebound_and_fusion(q: mp.mpf, a2_res: dict):
     # Solve exact equilibrium y_eq > 0 where F_rebound(y_eq) = rho * y_eq - kappa * alpha / (1 + beta * y_eq)^2 = 0
     f_reb = lambda y: rho * y - kappa * alpha / ((1 + beta * y) ** 2)
     u_eff = lambda y: mp.mpf("0.5") * rho * y * y - kappa * alpha * y / (1 + beta * y)
-    y_eq = mp.findroot(f_reb, y_sat_bound / 2)
+    # rho y (1 + beta y)^2 - kappa alpha = 0 is a cubic, strictly increasing for y >= 0; its unique
+    # positive root lies in [0, y_sat_bound] (certified sign change and monotonicity, exact_algebraic, sdx8)
+    y_eq = certified_real_root([rho * beta ** 2, 2 * rho * beta, rho, -kappa * alpha], 0, y_sat_bound)
     eq_residual = abs(f_reb(y_eq))
     u_eq = u_eff(y_eq)
     f_at_2ysat = f_reb(2 * y_sat_bound)
@@ -1059,7 +1069,7 @@ def main() -> int:
 
     print("[1/4] Verifying Part A (Kennelly R3 Y-Delta & R2 exactness vs inelastic jumps)...", flush=True)
     part_a = verify_part_a_elastic_vs_inelastic(q, h)
-    print("  Part A:", json.dumps(part_a, indent=2), flush=True)
+    print("  Part A:", json.dumps(part_a, indent=2, default=_mpf_strict_json_default), flush=True)
 
     print("[2/4] Verifying Part B (Thomson current localization on 6-strand H_6 collision network)...", flush=True)
     part_b = verify_part_b_thomson_localization(q)
@@ -1119,11 +1129,11 @@ def main() -> int:
 
     print("[4/5] Verifying Part C (Minimax vs Sum/Average counterexamples)...", flush=True)
     part_c = verify_part_c_minimax_vs_sum_avg(a2_res)
-    print("  Part C:", json.dumps(part_c, indent=2), flush=True)
+    print("  Part C:", json.dumps(part_c, indent=2, default=_mpf_strict_json_default), flush=True)
 
     print("[5/5] Verifying Part E (Inward cushion saturation, rebound force, & fusion bond gaps)...", flush=True)
     part_e = verify_part_e_rebound_and_fusion(q, a2_res)
-    print("  Part E:", json.dumps(part_e, indent=2), flush=True)
+    print("  Part E:", json.dumps(part_e, indent=2, default=_mpf_strict_json_default), flush=True)
 
     # Build certified witness
     wb = WitnessBuilder("electrical-collision-network-probe", engine="python", start_time=t0)

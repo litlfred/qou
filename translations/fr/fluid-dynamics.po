@@ -18,8 +18,18 @@ msgstr "Dynamique des fluides de la brane"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "$q$-deformed hydrodynamics"
-msgstr "Hydrodynamique $q$-déformée"
+msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
+msgstr "Hydrodynamique $q$-déformée et pression quantique simpliciale"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+msgstr "Géométrie acoustique de Madelung et flot géodésique de phase tourbillonnaire"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
+msgstr "Le système de $q$-Navier–Stokes et les canaux de diffusion à deux tourbillons"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
@@ -38,15 +48,46 @@ msgstr "Régularité globale pour $q > 1$"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction: statement and observability"
-msgstr "Obstruction NS : énoncé et observabilité"
+msgid "Levi vorticity twist and NS-regular observability"
+msgstr "Torsion de vorticité de Levi et observabilité NS-régulière"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction tower, specialisations, and observable MTC"
-msgstr "Tour d'obstructions NS, spécialisations et MTC observable"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
+msgstr "Le fibré différentiel $\\mathbb{G}_m$, l'obstruction d'Euler de surface et le relèvement en cohomologie locale"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "Approaches and open problems"
-msgstr "Approches et problèmes ouverts"
+msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+msgstr "Tour d'obstructions, spécialisation de Kummer et flots de Reeb–Beltrami"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
+msgstr "Catégories tensorielles modulaires observables et tressage non symétrique aux racines de l'unité"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+msgstr "Couches unités, effondrement des queues de couches, profils de Leray et universalité des exposants critiques"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
+msgstr "Collision de filaments antiparallèles, saturation de déformation de Biot–Savart et isotropie cométrique de contact"
+
+#~ msgctxt "title"
+#~ msgid "$q$-deformed hydrodynamics"
+#~ msgstr "Hydrodynamique $q$-déformée"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction: statement and observability"
+#~ msgstr "Obstruction NS : énoncé et observabilité"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction tower, specialisations, and observable MTC"
+#~ msgstr "Tour d'obstructions NS, spécialisations et MTC observable"
+
+#~ msgctxt "title"
+#~ msgid "Approaches and open problems"
+#~ msgstr "Approches et problèmes ouverts"

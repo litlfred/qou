@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "morrison2007-thesis",
   "type": "thesis",
-  "title": "A diagrammatic category for the representation theory of U_q(sl_n)",
+  "title": "A diagrammatic category for the representation theory of $U_q(\\mathfrak{sl}_n)$",
   "author": [
     {
       "family": "Morrison",

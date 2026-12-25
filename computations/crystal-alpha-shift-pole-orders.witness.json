@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:08:23.868567+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:06:16.312547+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "alpha_shift_T_2_9_eq_9",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 1483,
   "computation": "crystal-alpha-shift-pole-orders",
   "scriptFile": "crystal_alpha_shift_pole_orders.py",
-  "scriptHash": "884c81a56976",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "39362e8d75ca",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -111,5 +109,8 @@
       }
     ],
     "axkia_chain_at_q0": "136.823208853582584308046105404441478494929995179747360063530"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates crystal R-matrix pole orders with canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1151",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open a Lean-only PR for the lattice local CLT (dossier item B)",
+  "decides": "Open a PR for the lattice local CLT proof?",
+  "statement": "Open a Lean-only PR with an issue: 12 Lean modules under QOU/Transcendental/MassTheory/LatticeLocalCLT and 3 bib entries; no content block or paper text.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:lattice-local-clt-thread",
+      "name": "Lattice local CLT thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open Lean-only PR (with issue)",
+      "chosen": true
+    },
+    {
+      "label": "PR plus a paper proposition",
+      "chosen": false
+    },
+    {
+      "label": "Hold the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKopEysCABS3eBxJx59uXsL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14465",
+      "url": "https://github.com/litlfred/qou/pull/14465"
+    },
+    {
+      "kind": "issue",
+      "ref": "#14464",
+      "url": "https://github.com/litlfred/qou/issues/14464"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open a Lean-only PR for the lattice local CLT (dossier item B)",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "lattice-local-clt-thread",
+        "displayName": "Lattice local CLT thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14465",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

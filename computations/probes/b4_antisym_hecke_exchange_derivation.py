@@ -46,12 +46,15 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_COMP / "substrate")):
+for _p in (str(_COMP), str(_COMP / "substrate"), str(_COMP.parent / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+from codata_constants import M_E_MEV  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
 COMP = str(_COMP)
@@ -63,7 +66,8 @@ def det_uniform(g):
 
 
 def main() -> int:
-    q = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
+    set_compute_dps(85)
+    q = q_at(85)
     # Convention D (canonical, owner ruling 2026-08-15 R1, re-affirmed by the
     # owner 2026-08-29). This read `1/(sq + 1/sq)` with `sq = sqrt(q)` = z_C — unannounced, and
     # invisible to scripts/convention-c-producer-audit.py, whose matcher does
@@ -72,8 +76,8 @@ def main() -> int:
     z = q ** 3 / (q ** 2 + 1)
     h = q - 1 / q
     lam_minus = -1 / sq
-    E0 = mp.mpf("0.51099895069") / (q * (q - 1))
-    b4_target = mp.mpf("9.243")
+    E0 = M_E_MEV / (q * (q - 1))
+    b4_target = mp.mpf(9243) / mp.mpf(1000)
 
     g1 = lam_minus * z
     d1 = det_uniform(g1)
@@ -125,7 +129,14 @@ def main() -> int:
                      computed=str(bool(c1_unphysical)), expected="True")
     wb.add_assertion("candidate2_bar_odd_far_below_target",
                      computed=str(bool(c2_too_small)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    _payload = wb.build()
+    _payload["auditOnly"] = True
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q)
+    out = atomic_write_json(
+        os.path.join(COMP, "probes", "b4-antisym-hecke-exchange-derivation.witness.json"),
+        _payload,
+    )
 
     print("=== Antisymmetric-Hecke exchange derivation (one shot each, no tuning) ===")
     print(f"  z={float(z):.4f}  λ_−={float(lam_minus):.4f}  −h/2={float(-h/2):.4f}")

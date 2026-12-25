@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.GammaMultiplication
+import QOU.Transcendental.Zeta.GammaMultiplication.GaussMultiplication
 import QOU.Transcendental.Core.GammaLocatedCut
 
 /-!

@@ -75,7 +75,7 @@ namespace QOU.Hecke.TwBasis
 
 open QOU.Hecke.SymmetricCoxeter
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- **The canonical trace `τ`**: the `T_1`-coordinate in the `T_w` basis.
 
@@ -139,7 +139,7 @@ theorem tauGram_det_of_structure_constants
 /-- **Hence `H_n(q)` is Frobenius for every `q ≠ 0`** — the `τ`-Gram is
     nondegenerate.  Note this is *not* semisimplicity, which fails at roots of
     unity; see the module docstring. -/
-theorem tauGram_det_ne_zero_of_structure_constants (hq : q ≠ 0)
+theorem tauGram_det_ne_zero_of_structure_constants [IsDomain K] (hq : q ≠ 0)
     (hsc : ∀ v w : Equiv.Perm (Fin (n + 1)),
       tau K q n (Tw K q n v * Tw K q n w)
         = if w = v⁻¹ then q ^ (permCoxeterSystem n).length v else 0) :

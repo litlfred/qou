@@ -328,8 +328,11 @@ theorem hoefsmitA_add_A' {q : ℝ} (hq : 0 < q) (hq1 : q ≠ 1) :
   unfold hoefsmitA hoefsmitA'
   rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by field_simp]
   rw [div_div_eq_mul_div]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((hOf q)*(q^4*(1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - q^4*(q ^ 4 - 1)⁻¹ - (1
+      - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - (1 - q ^ 4)⁻¹ + 1)) * (mul_inv_cancel₀ h4)
+      + ((hOf q)*(1 - q ^ 4)⁻¹*(q - 1)*(q + 1)*(q^2
+      + 1)*((1 - q ^ 4)⁻¹ - 1)) * (mul_inv_cancel₀ h4m)
 
 /-- `a·a' + 1 = [3]_q / [2]_q²` — so the Hoefsmit `b²` is a ratio of quantum
 integers, independent of the square root's sign convention. -/

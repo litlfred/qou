@@ -28,6 +28,7 @@
     "lim1",
     "kummer"
   ],
+  "leanRef": "qou:QOU.Transcendental.Zeta.PadicZetaKummer.uniformContinuous_padicZeta",
   "text": "rh-kummer-padic-lim1.md",
   "provenance": "authored"
 }

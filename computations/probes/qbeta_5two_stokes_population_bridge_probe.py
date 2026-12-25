@@ -59,6 +59,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
@@ -70,7 +71,7 @@ _UPSTREAM_RECORDS: list = []
 from qbeta_5two_phi_series_engine_probe import (  # noqa: E402
     build_vertex_tower, phi_series_at, OMAX)
 
-mp.mp.dps = 60
+set_compute_dps(85)
 
 # q0 read BY NAME from `q_parameter` (bean qou-9ugp, 2026-09-03). It was the
 # literal 1.1099785955573... -- the RETIRED self-certified muon pin A,
@@ -90,7 +91,10 @@ Q0_MUON = Q_MP
 from fivetwo_saddle_values import saddle_values  # noqa: E402
 V1, V2, V3 = saddle_values("ggm")
 D_ODD = mp.mpf("-0.007579403739")          # g3 median (proton); muon −2.2e-9
-O_PHI = mp.mpf("0.0109089607387")          # A6.2 σ-pair projection
+_CONFRONT = record_upstream(
+    _HERE / "qbeta-5two-odd-two-route-confrontation.witness.json", _UPSTREAM_RECORDS
+)
+O_PHI = mp.mpf(str(_CONFRONT["data"]["sigma_pair"]["O_phi_trunc"]))  # A6.2 σ-pair projection
 GATE = mp.mpf("1e-6")                      # pin-band-limited match gate
 T0 = time.monotonic()
 
@@ -116,10 +120,21 @@ def main() -> int:
 
     x0 = -mp.log(Q0_MUON)
 
-    # ---- saddles + Gaussian data (V₀'' = 3x/(1−x) + 2 at the root) ----
-    roots = mp.polyroots([1, -2, 3, -1], maxsteps=100, extraprec=80)
-    x_real = [r for r in roots if abs(mp.im(r)) < mp.mpf("1e-40")][0]
-    x_geo = [r for r in roots if mp.im(r) > 0][0]
+    # ---- saddles + Gaussian data (exact Cardano roots of x³−2x²+3x−1 = 0) ----
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s69 = mp.sqrt(mp.mpf(69)) / 18
+        _up = (-mp.mpf(11) / 54 + _s69) ** _third
+        _um = -((mp.mpf(11) / 54 + _s69) ** _third)
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _xr = mp.mpf(2) * _third + _up + _um
+        _xg = mp.mpf(2) * _third + _om * _up + mp.conj(_om) * _um
+        for _r in (_xr, _xg, mp.conj(_xg)):
+            assert abs(_r ** 3 - 2 * _r ** 2 + 3 * _r - 1) < mp.mpf("1e-70")
+    x_real = +mp.mpf(_xr)
+    x_geo = +mp.mpc(mp.re(_xg), mp.im(_xg))
+    roots = [x_real, x_geo, mp.conj(x_geo)]
     g2 = {s: 3 * z / (1 - z) + 2
           for s, z in (("s1", x_geo), ("s3", mp.mpf(mp.re(x_real))))}
     C = {s: 1 / mp.sqrt(-g2[s]) for s in g2}      # Gaussian ∝ 1/√(−V₀'')
@@ -238,7 +253,7 @@ def main() -> int:
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
 
     wb.add_assertion("sigma3_series_real",
-                     computed=float(reality3), expected=0.0, tolerance=1e-40,
+                     computed=mp.nstr(reality3, 12), expected="0", tolerance="1e-40",
                      source="the real-saddle φ_σ3 series is real at ±x₀")
     # Was `computed=float(overshoot), expected=float(overshoot)` with
     # `tolerance = overshoot/2 if g_t1 else 0.0` — and that tolerance dance is

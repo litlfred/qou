@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lusztig2025-history-canonical-basis",
+  "type": "manuscript",
+  "title": "History of the canonical basis and crystal basis",
+  "author": [
+    {
+      "family": "Lusztig",
+      "given": "George"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "note": "ACCESS: light ingest. Six-page note by Lusztig, identified from the first page; no arXiv stamp and no venue; year from the PDF creation date (2025-07-05), unverified. Sets out the history of the canonical basis and the crystal basis. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/lusztig-history-of-canonical-basis-and-crystal-basis.pdf), not committed here."
+}

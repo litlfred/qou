@@ -21,23 +21,23 @@ $$
 
 *where $\mathrm{C}(n) := \{c(\square; q) : \square \in \mu,\; \mu \vdash n\}$ comprises the distinct $q$-contents arising across every partition $\mu \vdash n$. The inner product excludes the eigenvalue $c(T(k); q)$. Each factor forms a Lagrange-interpolation projector onto the eigenspace where $J_k = c(T(k); q)$. This construction completely specifies $Z(H_n(q))$.*
 
-## Cross-checks
+**Cross-checks**
 
 1. **Sum-to-identity.** $\sum_{\lambda \vdash n} e_\lambda = 1 \in H_n(q)$, confirming the completeness of the partition decomposition.
 2. **Orthogonality.** $e_\lambda e_\mu = \delta_{\lambda \mu} e_\lambda$ via Lagrange interpolation in commuting variables.
 3. **Bar-invariance.** The bar involution ($\sigma_i \mapsto \sigma_i^{-1}$, $q \mapsto q^{-1}$) fixes every $e_\lambda$, self-conjugate or not.
 4. **Conjugate pairing.** The sign twist ($\sigma_i \mapsto -\sigma_i^{-1}$) sends $e_\lambda$ to $e_{\lambda'}$. The bar involution does not pair $\lambda$ with $\lambda'$.
 
-## Small $n$ examples
+**Small $n$ examples**
 
 | $n$ | $\lambda$ | conjugation class | $e_\lambda$ structure |
 |---|---|---|---|
-| $2$ | $(2)$ | chiral pair w/ $(1,1)$ | $\frac{L_2 - q^{-2}}{q^2 - q^{-2}} = \frac{\sigma_1 + q^{-1}}{q + q^{-1}}$ |
-| $2$ | $(1,1)$ | chiral pair w/ $(2)$ | $\frac{L_2 - q^{2}}{q^{-2} - q^2} = \frac{q - \sigma_1}{q + q^{-1}}$ |
+| $2$ | $(2)$ | chiral pair w/ $(1,1)$ | $\frac{J_2 - q^{-2}}{q^2 - q^{-2}} = \frac{\sigma_1 + q^{-1}}{q + q^{-1}}$ |
+| $2$ | $(1,1)$ | chiral pair w/ $(2)$ | $\frac{J_2 - q^{2}}{q^{-2} - q^2} = \frac{q - \sigma_1}{q + q^{-1}}$ |
 | $3$ | $(3)$ | chiral pair w/ $(1,1,1)$ | $q$-deformed symmetriser |
 | $3$ | $(2,1)$ | self-conjugate | standard 2D representation idempotent |
 | $4$ | $(2,2)$ | self-conjugate | bar-fixed; witnesses $\mathrm{Vol}(4_1)$ via depth-2 pairing with $\mathrm{Li}_2^q(\zeta_6)$ |
 
-## Provenance
+**Provenance**
 
 The Murphy-element diagonalization of $Z(H_n(q))$ originates with Murphy (1981, symmetric group) and Dipper–James (1986, Hecke algebra). The Lagrange-interpolation form offers the cleanest computable expression. It is standard in computer-algebra implementations of Hecke algebras.

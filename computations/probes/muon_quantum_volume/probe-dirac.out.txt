@@ -1,0 +1,6 @@
+predicted D1 coefficient 0.01240968355
+B1 k=2: (Q_D-Vol)/t^2 = 0.01240907
+B1 k=3: (Q_D-Vol)/t^2 = 0.01240967
+(hbar_q/hbar_D)^2 at q0 = 0.90091828  Q_D(q0)/Vol-1 = 6.6196968e-5
+muon-only residual -0.099021888 B2 fail (x4.688e+5)
+two-pin  residual -0.012449895 B2 fail (x5.895e+4), q0' = 1.10480194233416

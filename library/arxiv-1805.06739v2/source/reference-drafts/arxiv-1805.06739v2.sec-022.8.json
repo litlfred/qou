@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.8",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[BS] C.H. Barton, A. Sudbery, Magic squares and matrix models of Lie algebras, Adv. in Math. 180 (2003) 596-647; math/0203010v2.",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  }
+}

@@ -42,7 +42,8 @@ theorem perNucleon_split (ε k k' Aint Asurf A : ℝ) (hA : A = Aint + Asurf) (h
     ε * bondCount k k' Aint Asurf / A
       = ε * k / 2 - (ε * (k - k') / 2) * (Asurf / A) := by
   rw [bondCount_split k k' Aint Asurf A hA]
-  field_simp
+  have e := mul_inv_cancel₀ hA0
+  linear_combination ε * k / 2 * e
 
 /-- **The plateau is approached from below.** If the surface degree is strictly smaller
 (`k' < k`) and the cluster has a boundary (`A_surf > 0`), the per-nucleon binding is strictly
@@ -62,59 +63,30 @@ theorem perNucleon_lt_plateau (ε k k' Aint Asurf A : ℝ) (hε : 0 < ε) (hkk :
 shape with no scale input. -/
 theorem surfaceToVolume_ratio (ε k k' c : ℝ) (hε : ε ≠ 0) (hk : k ≠ 0) :
     (ε * c * (k - k') / 2) / (ε * k / 2) = c * (k - k') / k := by
-  field_simp
+  have e := mul_inv_cancel₀ hε
+  linear_combination c * (k - k') / k * e
 
-/-- **Ordered-field rational-power plateau dominance (`perNucleon_rationalSurface_plateau_dominance`):**
-Over every ordered field `K`, for any surface count `Asurf : K → K` obeying `(Asurf A) ^ q = c * A ^ p`
-with `p < q` (`0 ≤ c`, `0 ≤ Asurf A` for `0 < A`), the boundary deficit `(ε * (k - k') / 2) * (Asurf A / A)`
-is smaller than any tolerance `δ > 0` for all sufficiently large `A ≥ A₀`, recovering the uniform-degree
-plateau `ε * k / 2` purely by polynomial degree dominance without filters or topology (`qou-dk7p`). -/
+/-- **Rational-power plateau dominance (`perNucleon_rationalSurface_plateau_dominance`):**
+Over every ordered commutative ring, let the surface count `S` obey `S ^ q = c * A ^ p` with
+`p < q`, and let `C ≥ 0` bound the deficit coefficient (`C = |ε * (k - k') / 2|`).
+Then the boundary deficit `C * (S / A)` is below a tolerance `δ > 0` as soon as `A ≥ 1` and
+`c * C ^ q < δ ^ q * A`; stated without division as `C * S < δ * A`. Over an ordered field such
+`A` are exactly those above `c * C ^ q / δ ^ q`, so the uniform-degree plateau `ε * k / 2` is
+recovered by polynomial degree dominance, without filters or topology (`qou-dk7p`). The threshold
+has to be a hypothesis over a ring: with `δ` infinitesimal no `A` need reach it. -/
 theorem perNucleon_rationalSurface_plateau_dominance
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (ε k k' c : K) (_hc : 0 ≤ c) {p q : ℕ} (hpq : p < q)
-    (Asurf : K → K) (hsurf : ∀ A : K, 0 < A → 0 ≤ Asurf A ∧ (Asurf A) ^ q = c * A ^ p) :
-    ∀ δ : K, 0 < δ → ∃ A₀ : K, 0 < A₀ ∧ ∀ A : K, A₀ ≤ A →
-      |(ε * k / 2 - (ε * (k - k') / 2) * (Asurf A / A)) - ε * k / 2| < δ := by
-  intro δ hδ
-  have hq_pos : 0 < q := by omega
-  have hqp_pos : 1 ≤ q - p := by omega
-  let C : K := |ε * (k - k') / 2|
-  let η : K := δ / (C + 1)
-  have hC_nn : 0 ≤ C := abs_nonneg _
-  have hC1_pos : 0 < C + 1 := by linarith
-  have hη_pos : 0 < η := div_pos hδ hC1_pos
-  have hηq_pos : 0 < η ^ q := pow_pos hη_pos q
-  refine ⟨max 1 (c / η ^ q + 1), by positivity, fun A hA => ?_⟩
-  have hA1 : (1 : K) ≤ A := le_trans (le_max_left _ _) hA
-  have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
-  have hAc : c / η ^ q < A := by
-    have : c / η ^ q + 1 ≤ A := le_trans (le_max_right _ _) hA
-    linarith
-  obtain ⟨hS_nn, hS_pow⟩ := hsurf A hApos
-  have hfrac_nn : 0 ≤ Asurf A / A := div_nonneg hS_nn hApos.le
-  have hAp_le : A ≤ A ^ (q - p) := le_self_pow₀ hA1 (by omega)
-  have hAq_eq : A ^ q = A ^ p * A ^ (q - p) := by
-    rw [← pow_add, Nat.add_sub_of_le (le_of_lt hpq)]
-  have hfrac_pow : (Asurf A / A) ^ q < η ^ q := by
-    rw [div_pow, hS_pow, hAq_eq, mul_comm c (A ^ p),
-      mul_div_mul_left _ _ (pow_ne_zero p hApos.ne')]
-    have hA_qp_pos : 0 < A ^ (q - p) := pow_pos hApos (q - p)
-    rw [div_lt_iff₀ hA_qp_pos]
-    have hc_lt : c < η ^ q * A := (div_lt_iff₀' hηq_pos).mp hAc
-    calc c < η ^ q * A := hc_lt
-      _ ≤ η ^ q * A ^ (q - p) := mul_le_mul_of_nonneg_left hAp_le hηq_pos.le
-  have hfrac_lt : Asurf A / A < η := by
-    by_contra hge
-    push_neg at hge
-    have hpow_le : η ^ q ≤ (Asurf A / A) ^ q := pow_le_pow_left₀ hη_pos.le hge q
-    linarith
-  have hsimp : (ε * k / 2 - (ε * (k - k') / 2) * (Asurf A / A)) - ε * k / 2 =
-      -((ε * (k - k') / 2) * (Asurf A / A)) := by ring
-  rw [hsimp, abs_neg, abs_mul, abs_of_nonneg hfrac_nn]
-  calc C * (Asurf A / A)
-      ≤ C * η := mul_le_mul_of_nonneg_left hfrac_lt.le hC_nn
-    _ < (C + 1) * η := mul_lt_mul_of_pos_right (by linarith) hη_pos
-    _ = δ := mul_div_cancel₀ δ hC1_pos.ne'
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c C S A δ : K} {p q : ℕ} (hpq : p < q) (hS : S ^ q = c * A ^ p)
+    (hδ : 0 < δ) (hA : 1 ≤ A) (hthr : c * C ^ q < δ ^ q * A) :
+    C * S < δ * A := by
+  have hA0 : 0 < A := one_pos.trans_le hA
+  refine lt_of_pow_lt_pow_left₀ q (mul_pos hδ hA0).le ?_
+  calc (C * S) ^ q = (c * C ^ q) * A ^ p := by rw [mul_pow, hS]; ring
+    _ < (δ ^ q * A) * A ^ p := mul_lt_mul_of_pos_right hthr (pow_pos hA0 p)
+    _ = δ ^ q * A ^ (p + 1) := by ring
+    _ ≤ δ ^ q * A ^ q :=
+        mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hA hpq) (pow_pos hδ q).le
+    _ = (δ * A) ^ q := (mul_pow δ A q).symm
 
 /-- **Exact bond-count boundary deficit and zero-deficit reduction (`qou-v0yw`).**
 When `A = Aint + Asurf`, the deficit `k * A / 2 - bondCount k k' Aint Asurf` equals

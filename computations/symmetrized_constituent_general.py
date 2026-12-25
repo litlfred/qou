@@ -75,6 +75,7 @@ from hecke_symbolic import SymbolicHeckeDivision, q as q_sym  # noqa: E402
 # first measured instance.
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
@@ -82,11 +83,7 @@ DIV = SymbolicHeckeDivision()
 
 # Isotope set: light + a few doubly-magic. (Z, N). max(Z,N) sets the power-sum
 # order; ¹⁶O (8,8) caps kmax at 8 — p_1..p_8 per nucleon is the only Hecke cost.
-ISOTOPES = [
-    ("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-    ("5Li", 3, 2), ("6Li", 3, 3), ("7Li", 3, 4),
-    ("8Be", 4, 4), ("12C", 6, 6), ("16O", 8, 8),
-]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He", "5Li", "6Li", "7Li", "8Be", "12C", "16O")]
 
 
 def _trM(elem, n=3):

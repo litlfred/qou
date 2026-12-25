@@ -106,7 +106,8 @@ theorem one_sub_odd {φ : ℂ → ℝ}
     rw [show (1 : ℂ) - 2 = -1 by norm_num, e1, e2]; simp
   by_cases h6 : z ^ 2 - z + 1 = 0
   · have : 1 - z = z⁻¹ := by
-      field_simp; linear_combination -h6
+      apply mul_right_cancel₀ hz0
+      rw [inv_mul_cancel₀ hz0]; linear_combination -h6
     rw [this, hinv z hz0 hz1]
   · have := two_term hinv h5 hz0 hz1 h2 h6
     rw [nsmul_eq_mul] at this
@@ -136,9 +137,13 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
   have hx0 : x ≠ 0 := div_ne_zero h1b hab'
   have hy0 : y ≠ 0 := mul_ne_zero ha0 hx0
   have h1x : 1 - x = b * (1 - a) / (1 - a * b) := by
-    rw [hxdef, eq_div_iff hab']; field_simp; ring
+    rw [hxdef, eq_div_iff hab']
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (b - 1) * (mul_inv_cancel₀ hba)
   have h1y : 1 - y = (1 - a) / (1 - a * b) := by
-    rw [hydef, hxdef]; field_simp; ring
+    rw [hydef, hxdef]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-1) * (mul_inv_cancel₀ hba)
   have hx1 : x ≠ 1 := fun e => by
     have : 1 - x = 0 := by rw [e]; ring
     rw [h1x] at this; exact div_ne_zero (mul_ne_zero hb0 h1a) hab' this
@@ -150,8 +155,9 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
     rcases mul_eq_zero.1 this with h | h
     · exact hx0 h
     · exact h1a h
-  have hya : y / x = a := by rw [hydef]; field_simp
-  have hyb : (1 - x) / (1 - y) = b := by rw [h1x, h1y]; field_simp
+  have hya : y / x = a := by rw [hydef, mul_div_cancel_right₀ _ hx0]
+  have hyb : (1 - x) / (1 - y) = b := by
+    rw [h1x, h1y, div_div_div_cancel_right₀ hab', mul_div_cancel_right₀ _ h1a]
   have Hc := h x y hx0 hx1 hy0 hy1 hxy
   rw [hya, hyb] at Hc
   have cj : ∀ z : ℂ, z ≠ 0 → (starRingEnd ℂ) z ≠ 0 := fun z hz => by

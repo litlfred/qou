@@ -52,20 +52,20 @@ namespace QOU.BraidKnot.Hecke
 
 open Matrix
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-! ## §1  The Hecke relation supplies the inverse -/
 
 /-- `X · (X − (q − q⁻¹)) = 1` for any Hecke-quadratic `X`.  Scalars are central, so this is pure
 rearrangement — no invertibility hypothesis is needed. -/
-theorem hecke_mul_sub_eq_one {X : A} (h : X * X = algebraMap R A (q - q⁻¹) * X + 1) :
-    X * (X - algebraMap R A (q - q⁻¹)) = 1 := by
+theorem hecke_mul_sub_eq_one {X : A} (h : X * X = algebraMap R A (q - Ring.inverse q) * X + 1) :
+    X * (X - algebraMap R A (q - Ring.inverse q)) = 1 := by
   rw [mul_sub, h, Algebra.commutes]
   abel
 
 /-- The other side: `(X − (q − q⁻¹)) · X = 1`. -/
-theorem sub_mul_hecke_eq_one {X : A} (h : X * X = algebraMap R A (q - q⁻¹) * X + 1) :
-    (X - algebraMap R A (q - q⁻¹)) * X = 1 := by
+theorem sub_mul_hecke_eq_one {X : A} (h : X * X = algebraMap R A (q - Ring.inverse q) * X + 1) :
+    (X - algebraMap R A (q - Ring.inverse q)) * X = 1 := by
   rw [sub_mul, h]
   abel
 
@@ -79,12 +79,12 @@ difference is not cosmetic — `stdTwo_no_stable_extension` shows the unbounded 
 2-dimensional representation outright.
 
 No `σinv` field: §1 derives the inverse from `hecke`. -/
-class HeckeGeneratorsBelow (R : Type*) [Field R] (A : Type*) [Ring A] [Algebra R A] (q : R)
+class HeckeGeneratorsBelow (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A] (q : R)
     (n : ℕ) where
   /-- The braid generators; only `σ i` for `i + 1 < n` is constrained. -/
   σ : ℕ → A
   /-- **Hecke relation**, for each generator of `H_n(q)`. -/
-  hecke : ∀ i, i + 1 < n → σ i * σ i = algebraMap R A (q - q⁻¹) * σ i + 1
+  hecke : ∀ i, i + 1 < n → σ i * σ i = algebraMap R A (q - Ring.inverse q) * σ i + 1
   /-- **Braid relation**, whenever both `σ i` and `σ (i+1)` are generators of `H_n(q)`. -/
   braid : ∀ i, i + 2 < n → σ i * σ (i + 1) * σ i = σ (i + 1) * σ i * σ (i + 1)
   /-- **Far commutation**, whenever both indices are generators of `H_n(q)`. -/
@@ -107,7 +107,7 @@ theorem jmRawB_succ (H : HeckeGeneratorsBelow R A q n) (i : ℕ) :
 
 section StdThree
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The generator family: `σ₀ = stdTwo0`, and every later index `stdTwo1`.  Only `σ₀` and `σ₁` are
 constrained at `n = 3`, so the tail is free. -/
@@ -123,7 +123,7 @@ Hecke-quadratic generators and one braid relation — all three already proved f
 seminormal pair.  Far-commutation is vacuous: it would need `i + 1 < j` with `j + 1 < 3`.
 
 This is precisely what `HeckeGenerators` cannot admit (`stdTwo_no_stable_extension`). -/
-noncomputable def stdTwoBelow3 (q : K) (hq : q ≠ 0) :
+noncomputable def stdTwoBelow3 (q : K) (hq : IsUnit q) :
     HeckeGeneratorsBelow K (Matrix (Fin 2) (Fin 2) K) q 3 where
   σ := stdTwoσ q
   hecke i hi := by
@@ -137,12 +137,12 @@ noncomputable def stdTwoBelow3 (q : K) (hq : q ≠ 0) :
     exact stdTwo_braid hq
   far i j hij hj := by exfalso; omega
 
-theorem stdTwoBelow3_jmRaw_one (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_jmRaw_one (q : K) (hq : IsUnit q) :
     jmRawB (stdTwoBelow3 q hq) 1 = stdTwo0 q * stdTwo0 q := by
   rw [jmRawB_succ, jmRawB_zero]
   simp [stdTwoBelow3]
 
-theorem stdTwoBelow3_jmRaw_two (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_jmRaw_two (q : K) (hq : IsUnit q) :
     jmRawB (stdTwoBelow3 q hq) 2 = stdTwo1 q * (stdTwo0 q * stdTwo0 q) * stdTwo1 q := by
   rw [jmRawB_succ, stdTwoBelow3_jmRaw_one]
   simp [stdTwoBelow3]
@@ -150,7 +150,7 @@ theorem stdTwoBelow3_jmRaw_two (q : K) (hq : q ≠ 0) :
 /-! ## §4  The seminormal vector and its content spectrum -/
 
 /-- The seminormal vector `e₀ = (1,0)`. -/
-noncomputable def seminormalE0 (K : Type*) [Field K] : Fin 2 → K := ![1, 0]
+noncomputable def seminormalE0 (K : Type*) [CommRing K] : Fin 2 → K := ![1, 0]
 
 /-- `L₁ = σ₀²` acts on `e₀` by `q²`, the content-`+1` eigenvalue. -/
 theorem stdTwo_jm1_smul (q : K) :
@@ -161,13 +161,14 @@ theorem stdTwo_jm1_smul (q : K) :
       Fin.sum_univ_two, pow_two]
 
 /-- `L₂ = σ₁σ₀²σ₁` acts on `e₀` by `q⁻²`, the content-`−1` eigenvalue. -/
-theorem stdTwo_jm2_smul (q : K) (hq : q ≠ 0) :
+theorem stdTwo_jm2_smul (q : K) (hq : IsUnit q) :
     (stdTwo1 q * (stdTwo0 q * stdTwo0 q) * stdTwo1 q).mulVec (seminormalE0 K)
-      = ((q ^ 2)⁻¹) • seminormalE0 K := by
+      = (Ring.inverse q ^ 2) • seminormalE0 K := by
+  have h := Ring.mul_inverse_cancel q hq
   funext i
   fin_cases i <;>
     simp [seminormalE0, stdTwo0, stdTwo1, Matrix.mulVec, Matrix.mul_apply, dotProduct,
-      Fin.sum_univ_two] <;> field_simp <;> ring
+      Fin.sum_univ_two] <;> grind
 
 /-- **The Jucys–Murphy spectral half, first instance.**
 
@@ -178,20 +179,19 @@ of the standard tableau `[[1,2],[3]]`.
 This is the statement `HeckeJucysMurphyElements.lean` records as untouched for want of Young's
 seminormal form.  It is one tableau at one `n`, so it does **not** prove the general spectral
 theorem; it shows the content spectrum is realised on a genuinely multi-dimensional module. -/
-theorem stdTwoBelow3_jm_content (q : K) (hq : q ≠ 0) :
-    (jmRawB (stdTwoBelow3 q hq) 0).mulVec (seminormalE0 K)
-        = (q ^ (2 * (0 : ℤ))) • seminormalE0 K
-      ∧ (jmRawB (stdTwoBelow3 q hq) 1).mulVec (seminormalE0 K)
-        = (q ^ (2 * (1 : ℤ))) • seminormalE0 K
-      ∧ (jmRawB (stdTwoBelow3 q hq) 2).mulVec (seminormalE0 K)
-        = (q ^ (2 * (-1 : ℤ))) • seminormalE0 K := by
+theorem stdTwoBelow3_jm_content (q : Kˣ) :
+    (jmRawB (stdTwoBelow3 (q : K) q.isUnit) 0).mulVec (seminormalE0 K)
+        = ((q ^ (2 * (0 : ℤ)) : Kˣ) : K) • seminormalE0 K
+      ∧ (jmRawB (stdTwoBelow3 (q : K) q.isUnit) 1).mulVec (seminormalE0 K)
+        = ((q ^ (2 * (1 : ℤ)) : Kˣ) : K) • seminormalE0 K
+      ∧ (jmRawB (stdTwoBelow3 (q : K) q.isUnit) 2).mulVec (seminormalE0 K)
+        = ((q ^ (2 * (-1 : ℤ)) : Kˣ) : K) • seminormalE0 K := by
   refine ⟨?_, ?_, ?_⟩
   · simp [jmRawB_zero]
-  · rw [stdTwoBelow3_jmRaw_one, stdTwo_jm1_smul,
-      show (2 * (1 : ℤ)) = ((2 : ℕ) : ℤ) by norm_num, zpow_natCast]
-  · rw [stdTwoBelow3_jmRaw_two, stdTwo_jm2_smul q hq]
-    rw [show (2 * (-1 : ℤ)) = -2 by ring, zpow_neg, ← zpow_natCast q 2]
-    norm_num
+  · rw [stdTwoBelow3_jmRaw_one, stdTwo_jm1_smul]
+    norm_cast
+  · rw [stdTwoBelow3_jmRaw_two, stdTwo_jm2_smul _ q.isUnit, Ring.inverse_unit]
+    norm_cast
 
 end StdThree
 

@@ -59,6 +59,7 @@ REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 
 # Reuses the sibling probe's `linking`, rather than reimplementing it. Stated
@@ -70,8 +71,7 @@ from atom_closure_milnor_indeterminacy_probe import linking  # noqa: E402
 SOURCE = (REPO / "library" / "arxiv-0808.1533v1" / "sections"
           / "sec-001-energy-bound.md")
 
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"),
-            (2, 2, "4He"), (3, 3, "6Li"), (4, 4, "8Be")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be")]
 
 # +1 resolves every averaged letter to sigma, -1 to sigma^-1. Both are checked:
 # `lk` is branch-dependent (unlike the component count), so a result read off one

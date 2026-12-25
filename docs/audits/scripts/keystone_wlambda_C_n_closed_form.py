@@ -54,7 +54,7 @@ from math import factorial
 
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 
 # ----- exact (q = 1) combinatorics -----
@@ -141,6 +141,11 @@ def C_emp(n):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print("Closed form for the W_lambda defect coefficient C(n)")
     print("=" * 64)
 

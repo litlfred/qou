@@ -49,18 +49,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 
 # --- McKay 2I <-> affine E8-hat: irrep dims = Coxeter marks of the 9 nodes -------------------
 # 2I irrep dims (with the two dim-2, two dim-3, two dim-4 pairs distinguished by ' ):
@@ -148,11 +148,14 @@ def run():
     # (3) d_q → dim as q→1 (the q-deformation limit), verified numerically at q=1+eps.
     eps = mpf("1e-12")
     dq_limit = []
+    limit_ok = True
     for lam in PARTS5:
         dqe = d_q(lam, 1 + eps)
+        err_lam = abs(dqe - classical_dim(lam))
+        if err_lam >= mpf("1e-4"):
+            limit_ok = False
         dq_limit.append({"lambda": list(lam), "dim": classical_dim(lam),
-                         "d_q_near1": float(dqe), "abs_err": float(abs(dqe - classical_dim(lam)))})
-    limit_ok = all(e["abs_err"] < 1e-4 for e in dq_limit)
+                         "d_q_near1": mp.nstr(dqe, 15), "abs_err": mp.nstr(err_lam, 8)})
 
     # (4) The value map at q0: bwS0(λ)=d_q(λ)/D, the single global normalizer D.
     # KEY EXACT FINDING (generic q, machine-zero to 60 dps): for the 3 UNSPLIT A₅-McKay nodes
@@ -170,9 +173,9 @@ def run():
         diff_qmark = dq - qint(mark)
         valuemap.append({
             "class": [list(l) for l in node["class"]], "a5_mark": mark, "split": node["split"],
-            "d_q": float(dq), "bwS0": float(dq / D),
-            "qint_mark": float(qint(mark)),
-            "d_q_minus_qint_mark": float(diff_qmark),
+            "d_q": fmt(dq), "bwS0": fmt(dq / D),
+            "qint_mark": fmt(qint(mark)),
+            "d_q_minus_qint_mark": fmt(diff_qmark),
             "d_q_eq_qint_mark_exact": bool(abs(diff_qmark) < mpf("1e-40")),
         })
     # For the 3 UNSPLIT nodes, is d_q(λ) = [mark]_q exact?
@@ -184,13 +187,13 @@ def run():
     count_match = len(CLASS_TO_NODE) == 4 == len({v["a5_mark"] for v in valuemap})
 
     return {
-        "q0": float(Q0), "mckay_dims": MCKAY_DIMS, "h_E8": H_E8, "order_2I": ORDER_2I,
+        "q0": fmt(Q0), "mckay_dims": MCKAY_DIMS, "h_E8": H_E8, "order_2I": ORDER_2I,
         "E8_exponents": list(E8_EXPONENTS), "sum_marks": sum_marks, "sum_dim_sq": sum_sq,
         "mckay_structural_ok": mckay_ok, "a5_faithful_partition_ok": partition_ok,
         "a5_factoring_marks": A5_FACTORING_MARKS, "faithful_marks": FAITHFUL_MARKS,
         "dim_eq_mark": dim_eq_mark, "q1_anchor_ok": anchor_ok,
         "dq_limit": dq_limit, "dq_to_dim_limit_ok": limit_ok,
-        "D2": float(D2), "valuemap": valuemap,
+        "D2": fmt(D2), "valuemap": valuemap,
         "unsplit_dq_eq_qint_mark_exact": unsplit_exact,
         "electron_dq_eq_qint5_plus_one_exact": electron_plus_one_exact,
         "class_node_count_match_4": count_match,
@@ -199,7 +202,7 @@ def run():
 
 def report(res):
     print("# Keystone geometric W_λ — McKay 2I↔Ê₈ colour→λ value-map dictionary (no fit)\n")
-    print(f"q₀ = {res['q0']:.10f}\n")
+    print(f"q₀ = {mp.nstr(mpf(res['q0']), 11)}\n")
     print("## McKay 2I ↔ affine Ê₈ (structural checks)\n")
     print(f"- 2I irrep dims = Ê₈ Coxeter marks = {res['mckay_dims']}")
     print(f"- Σ marks = {res['sum_marks']} = h(E₈) = 30 = P = 2·3·5   ✓{res['mckay_structural_ok']}")
@@ -222,8 +225,8 @@ def report(res):
     print("|---|--:|:-:|--:|--:|--:|:-:|")
     for v in res["valuemap"]:
         cls = " ~ ".join("(" + ",".join(map(str, l)) + ")" for l in v["class"])
-        print(f"| {cls} | {v['a5_mark']} | {v['split']} | {v['d_q']:.6f} | {v['qint_mark']:.6f} | "
-              f"{v['d_q_minus_qint_mark']:+.2e} | {v['d_q_eq_qint_mark_exact']} |")
+        print(f"| {cls} | {v['a5_mark']} | {v['split']} | {mp.nstr(mpf(v['d_q']), 7)} | {mp.nstr(mpf(v['qint_mark']), 7)} | "
+              f"{mp.nstr(mpf(v['d_q_minus_qint_mark']), 3)} | {v['d_q_eq_qint_mark_exact']} |")
     print(f"\n- **The 3 UNSPLIT A₅-McKay nodes give `d_q(λ)=[mark]_q` EXACTLY at generic q "
           f"(machine-zero, both q₀ and q=1.37): {res['unsplit_dq_eq_qint_mark_exact']}.** "
           f"`d_q((5))=[1]_q`, `d_q((4,1))=[4]_q` (= the proved standard-rep theorem #3640), and the "

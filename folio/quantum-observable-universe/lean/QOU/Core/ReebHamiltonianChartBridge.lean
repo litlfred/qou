@@ -36,17 +36,21 @@ variable {K : Type*} [Field K]
 /-- The Reeb module's causal speed `(q - 1)⁻¹` is the Hamiltonian module's `lightconeSpeed`. -/
 theorem causalSpeed_eq_lightconeSpeed (q : K) : causalSpeed q = lightconeSpeed q := by
   unfold causalSpeed lightconeSpeed
-  rw [one_div]
+  rw [one_div, Ring.inverse_eq_inv']
 
 /-- The Reeb share `hbarQ` is the Hamiltonian module's `hbarQ` (`qou-6bla`). -/
 theorem hbarQ_eq_hbarChart (q : K) :
     QOU.InformationTheory.UnifiedClockScaleLayers.hbarQ q =
-      QOU.Core.CategoricalHamiltonianLegendre.hbarQ q := rfl
+      QOU.Core.CategoricalHamiltonianLegendre.hbarQ q := by
+  unfold QOU.InformationTheory.UnifiedClockScaleLayers.hbarQ
+    QOU.Core.CategoricalHamiltonianLegendre.hbarQ
+  rw [Ring.inverse_eq_inv']
 
 /-- The clock-layer Planck tick `(hbarQ q)⁻¹` equals `planckTickChart q = q / (q - 1)`. -/
 theorem planckTick_eq_planckTickChart {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
     planckTick q = planckTickChart q := by
-  rw [planckTick_eq_div hq0 hq1]
+  rw [planckTick_eq_div hq0.isUnit (sub_ne_zero.mpr hq1).isUnit, Ring.inverse_eq_inv',
+    ← div_eq_mul_inv]
   rfl
 
 /-- `categoricalEnergy q m = m · lightconeSpeed q ²`. -/

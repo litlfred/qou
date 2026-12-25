@@ -12,24 +12,32 @@ import sys
 import time
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import isobar_ground_state_chain_probe as P  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAIRS = {6: "6He/6Li", 10: "10Be/10B", 14: "14C/14N", 18: "18O/18F"}
 
 
 def sector_min(A, k):
     n, entries = P.int_matrix_4H(A, k, P.chain_edges(A))
-    lam, res, vec = P.lowest_eig_mp(n, entries, "SA")
-    T = P.total_T_of(A, k, vec) if n <= 20000 else None
+    tres = mp.mpf(10) ** -32 if A >= 16 else mp.mpf(10) ** -36
+    need_vec = n <= 20000
+    lam, res, vec = P.lowest_eig_mp(n, entries, "SA", target_res=tres, return_vec=need_vec)
+    T = P.total_T_of(A, k, vec) if need_vec else None
     return lam, res, T, n
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     rows = {}
     for A in range(2, 19, 2):
         t0 = time.time()

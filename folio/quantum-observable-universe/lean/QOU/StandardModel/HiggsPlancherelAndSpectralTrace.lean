@@ -33,13 +33,14 @@ quartic self-coupling `λ`:
    coupling, `(Tr(Y†Y))² = 3 · Tr((Y†Y)²)` (`π₄ / π₂² = 1 / 3`), and for a full generation trace
    `Tr(Y†Y) = 3 y_t² + 3 y_b² + y_τ²` the exact trace-variance polynomial identity holds over `R`.
 3. **Cleared Higgs Quartic Lock & Near-Critical UV Boundary
-   (`higgs_plancherel_quartic_and_uv_boundary_cleared`, `higgs_plancherel_proton_pin_ordered_bounds`):**
+   (`higgs_plancherel_quartic_and_uv_boundary_cleared`):**
    From `m_H² = 2 λ v²` and `6 m_H = [3]_q v`, `72 λ_Pl = [3]_q²` deviates from `72 · (1/8) = 9` by
    `72 λ_Pl - 9 = h_A² (6 + h_A²)`, while the single-sheet quantum-group curvature minimum at the
-   chiral bar-symmetry breaking threshold `M_R` satisfies `24 λ_UV = [3]_q - 3 = h_A²`. Over any
-   strict ordered commutative ring, cleared proton-pinned bounds certify `3.043706 < [3]_{q₀} < 3.043707`,
-   `0.507284 < [3]_{q₀} / 6 < 0.507285`, `0.128668 < λ_Pl(q₀) < 0.128669`,
-   `0.001821 < λ_UV(q₀) < 0.001822`, and `124.903 < ([3]_{q₀} / 6) v_weak(q₀) < 124.904` without `ℝ` or `ℚ`.
+   chiral bar-symmetry breaking threshold `M_R` satisfies `24 λ_UV = [3]_q - 3 = h_A²`. All of this
+   is symbolic in `q`; evaluation at `q₀` (`[3]_{q₀} ≈ 3.0437`, `λ_Pl(q₀) ≈ 0.12867`,
+   `λ_UV(q₀) ≈ 0.00182`) lives in the block's "Evaluation at q₀" paragraph, not in Lean (owner card
+   2026-12-11, "Extend the Dec 7 rule to all"; the proton-pinned bounds theorem is archived in
+   fsh-guts, `retired-lean/q0-windows-2026-12-11/`).
 4. **Honest `[Conditional]` Premise Isolation (`HiggsPlancherelAndCriticalityClass`):**
    Isolates the physical tree-level Plancherel ratio and UV criticality identifications in a
    non-vacuous `Prop`-valued class (`0` global instances + constructive `ℤ` witness).
@@ -171,177 +172,9 @@ theorem higgs_plancherel_quartic_and_uv_boundary_cleared
 
 end PlancherelAndSpectralIdentities
 
-/-! ## Section 2: Strict Ordered-Ring Positivity, Proton-Pin Enclosures & Conditional Premise Class -/
+/-! ## Section 2: Conditional Premise Class -/
 
 section OrderedBoundsAndConditionalPremise
-
-/-- **Denominator-Cleared Proton-Pin Enclosures over Any Strict Ordered Commutative Ring (`0` `ℝ`/`ℚ`):**
-For any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and `q, q_inv, v_ew : R` satisfying
-`q * q_inv = 1`, `110997858 ≤ 100000000 * q ≤ 110997859`, and `24621964 ≤ 100000 * v_ew ≤ 24621965`:
-1. `3043706 < 1000000 * [3]_q < 3043707` (`[3]_{q₀} = 3.0437062...`);
-2. `507284 * 6 < 1000000 * [3]_q < 507285 * 6` (`0.507284 < [3]_{q₀} / 6 < 0.507285`);
-3. `128668 * 72 < 1000000 * [3]_q² < 128669 * 72` (`0.128668 < λ_Pl(q₀) < 0.128669`);
-4. `1821 * 24 < 1000000 * ([3]_q - 3) < 1822 * 24` (`0.001821 < λ_UV(q₀) < 0.001822`);
-5. `124903 * 6 * 100000 < 1000 * ([3]_q * (100000 * v_ew)) < 124904 * 6 * 100000`
-   (`124.903 < ([3]_{q₀} / 6) v_weak(q₀) < 124.904` GeV). -/
-theorem higgs_plancherel_proton_pin_ordered_bounds
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q q_inv v_ew : R)
-    (hq : q * q_inv = 1)
-    (hq_lo : (110997858 : R) ≤ 100000000 * q)
-    (hq_hi : 100000000 * q ≤ (110997859 : R))
-    (hv_lo : (24621964 : R) ≤ 100000 * v_ew)
-    (hv_hi : 100000 * v_ew ≤ (24621965 : R)) :
-    (3043706 : R) < 1000000 * qDimSpin1 q q_inv ∧
-    1000000 * qDimSpin1 q q_inv < (3043707 : R) ∧
-    (507284 * 6 : R) < 1000000 * qDimSpin1 q q_inv ∧
-    1000000 * qDimSpin1 q q_inv < (507285 * 6 : R) ∧
-    (128668 * 72 : R) < 1000000 * (qDimSpin1 q q_inv) ^ 2 ∧
-    1000000 * (qDimSpin1 q q_inv) ^ 2 < (128669 * 72 : R) ∧
-    (1821 * 24 : R) < 1000000 * (qDimSpin1 q q_inv - 3) ∧
-    1000000 * (qDimSpin1 q q_inv - 3) < (1822 * 24 : R) ∧
-    (124903 * 6 : R) < 1000 * (qDimSpin1 q q_inv * v_ew) ∧
-    1000 * (qDimSpin1 q q_inv * v_ew) < (124904 * 6 : R) := by
-  have h1e8_pos : (0 : R) < 100000000 := by norm_num
-  have hq_pos : (0 : R) < q :=
-    pos_of_mul_pos_right (lt_of_lt_of_le (by norm_num) hq_lo) h1e8_pos.le
-  have hqi_pos : (0 : R) < q_inv := by
-    have h1 : (0 : R) < q * q_inv := by rw [hq]; norm_num
-    exact pos_of_mul_pos_right h1 hq_pos.le
-  have hqi_hi : 110997858 * q_inv ≤ (100000000 : R) := by
-    have hm : 110997858 * q_inv ≤ (100000000 * q) * q_inv :=
-      mul_le_mul_of_nonneg_right hq_lo hqi_pos.le
-    have hr : (100000000 * q) * q_inv = 100000000 := by linear_combination 100000000 * hq
-    linarith
-  have hqi_lo : (100000000 : R) ≤ 110997859 * q_inv := by
-    have hm : (100000000 * q) * q_inv ≤ 110997859 * q_inv :=
-      mul_le_mul_of_nonneg_right hq_hi hqi_pos.le
-    have hr : (100000000 * q) * q_inv = 100000000 := by linear_combination 100000000 * hq
-    linarith
-  have hh_lo : (20906029 : R) < 100000000 * (q - q_inv) := by
-    have h1 : (110997858 : R) * 20906029 <
-        110997858 * (100000000 * q) - 100000000 * (110997858 * q_inv) := by
-      have hc : (110997858 : R) * 20906029 <
-          (110997858 : R) * 110997858 - 100000000 * 100000000 := by norm_num
-      linarith
-    have h2 : 110997858 * (100000000 * q) - 100000000 * (110997858 * q_inv) =
-        (110997858 : R) * (100000000 * (q - q_inv)) := by ring
-    rw [h2] at h1
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hh_hi : 100000000 * (q - q_inv) < (20906032 : R) := by
-    have h1 : 110997859 * (100000000 * q) - 100000000 * (110997859 * q_inv) <
-        (110997859 : R) * 20906032 := by
-      have hc : (110997859 : R) * 110997859 - 100000000 * 100000000 <
-          (110997859 : R) * 20906032 := by norm_num
-      linarith
-    have h2 : 110997859 * (100000000 * q) - 100000000 * (110997859 * q_inv) =
-        (110997859 : R) * (100000000 * (q - q_inv)) := by ring
-    rw [h2] at h1
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hh_pos : (0 : R) < 100000000 * (q - q_inv) := lt_trans (by norm_num) hh_lo
-  have hh2_lo : (20906029 : R) ^ 2 < (100000000 * (q - q_inv)) ^ 2 :=
-    pow_lt_pow_left₀ hh_lo (by norm_num) (by decide)
-  have hh2_hi : (100000000 * (q - q_inv)) ^ 2 < (20906032 : R) ^ 2 :=
-    pow_lt_pow_left₀ hh_hi hh_pos.le (by decide)
-  have hsk := qDimSpin1_minus_three_eq_skein_sq q q_inv hq
-  have hq3_eq : (100000000 : R) ^ 2 * (qDimSpin1 q q_inv - 3) = (100000000 * (q - q_inv)) ^ 2 := by
-    rw [hsk]; ring
-  have huv_lo : (1821 * 24 : R) < 1000000 * (qDimSpin1 q q_inv - 3) := by
-    have h1 : (10000000000 : R) * (1821 * 24) < (10000000000 : R) * (1000000 * (qDimSpin1 q q_inv - 3)) := by
-      have hr : (10000000000 : R) * (1000000 * (qDimSpin1 q q_inv - 3)) =
-          (100000000 : R) ^ 2 * (qDimSpin1 q q_inv - 3) := by ring
-      rw [hr, hq3_eq]
-      exact lt_trans (by norm_num) hh2_lo
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have huv_hi : 1000000 * (qDimSpin1 q q_inv - 3) < (1822 * 24 : R) := by
-    have h1 : (10000000000 : R) * (1000000 * (qDimSpin1 q q_inv - 3)) < (10000000000 : R) * (1822 * 24) := by
-      have hr : (10000000000 : R) * (1000000 * (qDimSpin1 q q_inv - 3)) =
-          (100000000 : R) ^ 2 * (qDimSpin1 q q_inv - 3) := by ring
-      rw [hr, hq3_eq]
-      exact lt_trans hh2_hi (by norm_num)
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hq3_e16_lo : (3 * 100000000 ^ 2 + 20906029 ^ 2 : R) < (100000000 : R) ^ 2 * qDimSpin1 q q_inv := by
-    linarith [hq3_eq, hh2_lo]
-  have hq3_e16_hi : (100000000 : R) ^ 2 * qDimSpin1 q q_inv < (3 * 100000000 ^ 2 + 20906032 ^ 2 : R) := by
-    linarith [hq3_eq, hh2_hi]
-  have hq3_lo : (3043706 : R) < 1000000 * qDimSpin1 q q_inv := by
-    have h1 : (10000000000 : R) * 3043706 < (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) := by
-      have hr : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) =
-          (100000000 : R) ^ 2 * qDimSpin1 q q_inv := by ring
-      rw [hr]
-      exact lt_trans (by norm_num) hq3_e16_lo
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hq3_hi : 1000000 * qDimSpin1 q q_inv < (3043707 : R) := by
-    have h1 : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) < (10000000000 : R) * 3043707 := by
-      have hr : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) =
-          (100000000 : R) ^ 2 * qDimSpin1 q q_inv := by ring
-      rw [hr]
-      exact lt_trans hq3_e16_hi (by norm_num)
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hpl_lo : (507284 * 6 : R) < 1000000 * qDimSpin1 q q_inv := by
-    have h1 : (10000000000 : R) * (507284 * 6) < (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) := by
-      have hr : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) =
-          (100000000 : R) ^ 2 * qDimSpin1 q q_inv := by ring
-      rw [hr]
-      exact lt_trans (by norm_num) hq3_e16_lo
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hpl_hi : 1000000 * qDimSpin1 q q_inv < (507285 * 6 : R) := by
-    have h1 : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) < (10000000000 : R) * (507285 * 6) := by
-      have hr : (10000000000 : R) * (1000000 * qDimSpin1 q q_inv) =
-          (100000000 : R) ^ 2 * qDimSpin1 q q_inv := by ring
-      rw [hr]
-      exact lt_trans hq3_e16_hi (by norm_num)
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hq3_e16_pos : (0 : R) < (100000000 : R) ^ 2 * qDimSpin1 q q_inv :=
-    lt_trans (by norm_num) hq3_e16_lo
-  have hlam_lo : (128668 * 72 : R) < 1000000 * (qDimSpin1 q q_inv) ^ 2 := by
-    have hsq : ((3 * 100000000 ^ 2 + 20906029 ^ 2 : R)) ^ 2 <
-        ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) ^ 2 :=
-      pow_lt_pow_left₀ hq3_e16_lo (by norm_num) (by decide)
-    have h1 : (100000000000000000000000000 : R) * (128668 * 72) <
-        (100000000000000000000000000 : R) * (1000000 * (qDimSpin1 q q_inv) ^ 2) := by
-      have hr : (100000000000000000000000000 : R) * (1000000 * (qDimSpin1 q q_inv) ^ 2) =
-          ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) ^ 2 := by ring
-      rw [hr]
-      exact lt_trans (by norm_num) hsq
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hlam_hi : 1000000 * (qDimSpin1 q q_inv) ^ 2 < (128669 * 72 : R) := by
-    have hsq : ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) ^ 2 <
-        ((3 * 100000000 ^ 2 + 20906032 ^ 2 : R)) ^ 2 :=
-      pow_lt_pow_left₀ hq3_e16_hi hq3_e16_pos.le (by decide)
-    have h1 : (100000000000000000000000000 : R) * (1000000 * (qDimSpin1 q q_inv) ^ 2) <
-        (100000000000000000000000000 : R) * (128669 * 72) := by
-      have hr : (100000000000000000000000000 : R) * (1000000 * (qDimSpin1 q q_inv) ^ 2) =
-          ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) ^ 2 := by ring
-      rw [hr]
-      exact lt_trans hsq (by norm_num)
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hmH_lo : (124903 * 6 : R) < 1000 * (qDimSpin1 q q_inv * v_ew) := by
-    have hmul : (3 * 100000000 ^ 2 + 20906029 ^ 2 : R) * 24621964 <
-        ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) * (100000 * v_ew) :=
-      lt_of_lt_of_le (mul_lt_mul_of_pos_right hq3_e16_lo (by norm_num))
-        (mul_le_mul_of_nonneg_left hv_lo hq3_e16_pos.le)
-    have h1 : (1000000000000000000 : R) * (124903 * 6) <
-        (1000000000000000000 : R) * (1000 * (qDimSpin1 q q_inv * v_ew)) := by
-      have hr : (1000000000000000000 : R) * (1000 * (qDimSpin1 q q_inv * v_ew)) =
-          ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) * (100000 * v_ew) := by ring
-      rw [hr]
-      exact lt_trans (by norm_num) hmul
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  have hmH_hi : 1000 * (qDimSpin1 q q_inv * v_ew) < (124904 * 6 : R) := by
-    have hv_pos : (0 : R) < 100000 * v_ew := lt_of_lt_of_le (by norm_num) hv_lo
-    have hmul : ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) * (100000 * v_ew) <
-        (3 * 100000000 ^ 2 + 20906032 ^ 2 : R) * 24621965 :=
-      lt_of_lt_of_le (mul_lt_mul_of_pos_right hq3_e16_hi hv_pos)
-        (mul_le_mul_of_nonneg_left hv_hi (by norm_num))
-    have h1 : (1000000000000000000 : R) * (1000 * (qDimSpin1 q q_inv * v_ew)) <
-        (1000000000000000000 : R) * (124904 * 6) := by
-      have hr : (1000000000000000000 : R) * (1000 * (qDimSpin1 q q_inv * v_ew)) =
-          ((100000000 : R) ^ 2 * qDimSpin1 q q_inv) * (100000 * v_ew) := by ring
-      rw [hr]
-      exact lt_trans hmul (by norm_num)
-    exact lt_of_mul_lt_mul_left h1 (by norm_num)
-  exact ⟨hq3_lo, hq3_hi, hpl_lo, hpl_hi, hlam_lo, hlam_hi, huv_lo, huv_hi, hmH_lo, hmH_hi⟩
 
 /-- **Non-Vacuous Conditional Premise Carrier (`§3b-cond`, `0` Global Instances):**
 Isolates the two physical identifications bridging the proved `[CommRing R]` `U_q(su₂)` spin-1

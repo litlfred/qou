@@ -9,7 +9,7 @@ The prediction is two structurally distinct scattering modes:
 | **Band-width shift** | Wider by $(1 - q^{-1})^2$ | Power-law tails |
 | **:refterm[Classical limit]{#classical-limit-functor}** ($q \to 1$) | Fraunhofer | Airy |
 
-## Band-width predictions versus observation
+**Band-width predictions versus observation**
 
 Standard theory predicts band widths from slit geometry alone.
 
@@ -17,11 +17,11 @@ Standard theory predicts band widths from slit geometry alone.
 2. **Molecular diffraction**: Heavier particles have larger $\langle\Delta_\xi\rangle / \langle\Delta\rangle$, yielding wider envelopes scaling with molecular complexity.
 3. **Photon diffraction**: The Julia-set envelope suppresses subsidiary maxima and broadens tails.
 
-## Observation and coherence loss
+**Observation and coherence loss**
 
 A detector at one slit shifts the aether parameter $q \mapsto q + \delta q$ via Hopf coaction ([observation](#def:observation)). The Reeb phases become incommensurate. Fringes vanish, and the single-slit pattern carries an asymmetry of order $\delta q / q$.
 
-## Experimental discriminant
+**Experimental discriminant**
 
 The modes predict a specific width ratio:
 
@@ -35,7 +35,7 @@ $$
 
 Simultaneous electron–photon double-slit measurements isolate this ratio.
 
-## Color-content discriminant
+**Color-content discriminant**
 
 Linearly polarized light traces a sinusoidal fringe modulation:
 

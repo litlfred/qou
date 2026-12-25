@@ -12,16 +12,21 @@ rests on `Real.rpow_le_rpow_left_iff`); it is back here, with the rest of the re
 
 The real place enters through `log_of_mul_add` (kept with it, because their statements or proofs are analytic or use it: `levels_forced_by_stabilisation`). Every declaration whose statement and proof are algebraic lives in Core.
 
-Archimedean step: T2 log_of_mul_add
+Archimedean step: T2 rpow_inj (the marker formerly named `log_of_mul_add`, now in the chain)
+
+The other archimedean statements of this file are one per module in the `SlotOriginReal/` chain; import `QOU.Transcendental.MassTheory.MTower.SlotOriginReal.LogOfMulAdd` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.MTower.SlotOrigin
 
 theorem rpow_inj {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
   le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
 
+end QOU.MTower.SlotOrigin
+
+set_option autoImplicit false
+namespace QOU.MTower.SlotOrigin
 open Real
 
 /-- **S1.** Stabilisation at `z_D` forces `a = −1`, `b = −2` and the levels `q^{−(2m+1)}`. -/
@@ -46,24 +51,5 @@ theorem levels_forced_by_stabilisation {q a b : ℝ} (hq : 1 < q)
   have hb : b = -2 := by linarith
   refine ⟨ha, hb, fun m => ?_⟩
   rw [ha, hb]; congr 1; ring
-
-/-- **S3.** Continuous `F` with `F(e^{t+s}) = F(e^t) + F(e^s)` is `c · log` on `(0, ∞)`. -/
-theorem log_of_mul_add (F : ℝ → ℝ) (hF : Continuous fun t => F (exp t))
-    (hadd : ∀ t s : ℝ, F (exp (t + s)) = F (exp t) + F (exp s)) :
-    ∃ c : ℝ, ∀ x : ℝ, 0 < x → F x = c * log x := by
-  let G : ℝ →+ ℝ :=
-    { toFun := fun t => F (exp t)
-      map_zero' := by
-        have := hadd 0 0
-        simp only [add_zero] at this
-        linarith
-      map_add' := hadd }
-  have hG : Continuous G := hF
-  refine ⟨G 1, fun x hx => ?_⟩
-  have key : G (log x) = log x * G 1 := by
-    have := map_real_smul G hG (log x) 1
-    simpa [smul_eq_mul, mul_one] using this
-  have : F x = G (log x) := by simp [G, exp_log hx]
-  rw [this, key, mul_comm]
 
 end QOU.MTower.SlotOrigin

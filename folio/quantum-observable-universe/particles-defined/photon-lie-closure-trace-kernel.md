@@ -1,0 +1,11 @@
+*Let $R$ be a commutative ring, $h \in R$, and let $H_3$ be the Hecke algebra over $R$ with basis $T_e, T_0, T_1, T_{01}, T_{10}, T_{010}$, where $T_{010} = \sigma_0\sigma_1\sigma_0$. Let $W = \operatorname{span}\{\sigma_0, \sigma_1, V\}$ be the directions of the [photon](#def:photon), and put*
+
+$$
+  \mathfrak g_W = \operatorname{span}\{\sigma_0,\; \sigma_1,\; V,\; [\sigma_0, \sigma_1],\; \sigma_0\sigma_1\sigma_0\} .
+$$
+
+*Then $\mathfrak g_W$ is the smallest submodule containing $W$ and closed under the commutator, the five spanning elements are linearly independent, and an element $\sum_w c_w T_w$ lies in $\mathfrak g_W$ exactly when $c_e = 0$. In particular $1 \notin \mathfrak g_W$ when $R$ is nontrivial.*
+
+**Proof.** Work in the regular representation, where an element is determined by its coordinate vector $(c_e, c_0, c_1, c_{01}, c_{10}, c_{010})$. The five spanning elements have coordinates $\sigma_0 = (0,1,0,0,0,0)$, $\sigma_1 = (0,0,1,0,0,0)$, $V = (0,-h,0,1,0,0)$, $[\sigma_0,\sigma_1] = (0,0,0,1,-1,0)$ and $\sigma_0\sigma_1\sigma_0 = (0,0,0,0,0,1)$. This matrix is triangular with unit pivots, so the five are linearly independent over any $R$, and every vector $(0, a, b, c, d, e)$ is the combination $(a + h(c+d))\sigma_0 + b\sigma_1 + (c+d)V - d\,[\sigma_0,\sigma_1] + e\,\sigma_0\sigma_1\sigma_0$. So $\mathfrak g_W$ is exactly the set of elements with $c_e = 0$. That set is closed under the commutator: the ten brackets of the spanning elements all have $c_e = 0$, computed in the regular representation, and the bracket is bilinear. Conversely, any bracket-closed submodule containing $W$ contains $[\sigma_0, \sigma_1]$ and $\sigma_0\sigma_1\sigma_0 = h^2\sigma_0 + \sigma_1 + hV - [\sigma_0, V]$, an identity that needs no division. $\square$
+
+The coefficient $c_e$ is the canonical symmetrising trace $\tau(T_w) = \delta_{w,e}$ of the Hecke algebra \cite{geckpfeiffer2000}. Every commutator lies in its kernel, so the statement reads: the photon directions together with their brackets span exactly the traceless elements of $H_3$. This sharpens the [bracket identity](#prop:photon-lie-closure): the five-dimensional closure, formerly an exact computation over $\mathbb Q(q)$, holds over every commutative ring, and one bracket of photon directions reaches the electron word $\sigma_0\sigma_1\sigma_0$.

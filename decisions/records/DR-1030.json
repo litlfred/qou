@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1030",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "beans: Lean-formalisation beans for all provedIn blocks (epic qou-pcit)",
+  "decides": "Should PR #13435 land: beans: Lean-formalisation beans for all provedIn blocks (epic qou-pcit)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13435",
+      "url": "https://github.com/litlfred/qou/pull/13435"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:17:14Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:17:14Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "beans: Lean-formalisation beans for all provedIn blocks (epic qou-pcit)",
+  "createdAt": "2026-12-11T14:17:14Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13435",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13435",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

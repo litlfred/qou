@@ -12,11 +12,11 @@
   ],
   "label": "prf:qu-to-qou",
   "kind": "proof",
-  "title": "Proof of QU with observability and categorical lifting is a QOU",
+  "title": "Proof of the structural properties",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
-    "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
+    "papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number",
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
   ],
   "text": "qu-to-qou-proof.md",
   "provenance": "authored"

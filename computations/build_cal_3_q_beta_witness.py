@@ -116,8 +116,7 @@ sys.path.insert(0, str(HERE))
 
 from mpmath import mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
-mp.dps = max(mp.dps, 80)
+set_compute_dps(80)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_2022_source import (  # noqa: E402
     M_E_MEV,
@@ -253,6 +252,14 @@ def main() -> int:
         "neutron-gap-probes-round3.witness.json 3-input mass split: "
         "m_n_pred = m_p_pred + Q_β + m_e",
     ])
+
+    w.add_assertion(
+        "codata_2022_direct_vs_difference_route_agreement",
+        computed=route_gap,
+        expected=mp.mpf(0),
+        tolerance=mp.mpf("1e-40"),
+        source="CODATA-2022 (M_N_MINUS_P_MEV - M_E_MEV) agrees with (M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV) at 80 dps",
+    )
 
     out = w.save(extra={
         "q0Anchor": "independent",

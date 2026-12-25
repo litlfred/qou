@@ -4,7 +4,7 @@
 - $\lambda_+ > 1 > |\lambda_-|$ for all $q > 1$
 - At $q = 1$: $\lambda_+ = 1$, $\lambda_- = -1$ (degenerate)
 
-## Numerical shell energies
+**Numerical shell energies**
 
 | $n$ | $\lambda_+^n$ | $\hat{V}(n)$ | $E_n / E_1$ | Rydberg $1/n^2$ |
 |:---:|:---:|:---:|:---:|:---:|
@@ -16,7 +16,7 @@
 
 The binding energy $\mathfrak{E}_{\mathrm{bind}}(n) = E_\infty - E_n \propto 1/\lambda_+^n$ gives a geometric ladder in $n$. The last two columns show that it does not reproduce the Rydberg ratios $1/n^2$; a derived $1/n^2$ ladder is open.
 
-## Sub-shell structure from multi-electron tensor products
+**Sub-shell structure from multi-electron tensor products**
 
 For atoms with $Z$ electrons, the transfer matrix at each electron-nucleus generator is a **tensor product**:
 
@@ -36,13 +36,13 @@ The angular momentum quantum number $\ell$ counts how many electrons at shell $n
 
 The capacity per sub-shell is $2(2\ell + 1)$. The capacity per shell is $\sum_{\ell=0}^{n-1} 2(2\ell+1) = 2n^2$.
 
-## Determining shells from an arbitrary Skein polynomial
+**Determining shells from an arbitrary Skein polynomial**
 
 Given a Skein polynomial $P(q) = \prod_i \hat{V}_i(q)$ ([Skein polynomial](#prop:skein-polynomial-transfer-matrix)), extract the orbital shell structure via:
 
 1. **Identify the electron-nucleus generators.** These are the generators $\sigma_i$ where electron strands cross nuclear strands.
 2. **Extract the transfer matrix** $M_i(q)$ at each such generator from the chain reduction.
 3. **Diagonalize** $M_i = S \Lambda S^{-1}$ to find the eigenvalues $\lambda_{\pm}^{(i)}$.
-4. **Shell $n$** at generator $i$ is the $n$-th power: $\hat{V}_i(n) = z(S\Lambda^n S^{-1})_{11} + (S\Lambda^n S^{-1})_{21}$.
+4. **Shell $n$** at generator $i$ is the $n$-th power, read out by the second row as in the [Skein polynomial](#prop:skein-polynomial-transfer-matrix): $\hat{V}_i(n) = z(S\Lambda^n S^{-1})_{21} + (S\Lambda^n S^{-1})_{22}$. (For $M_i = T_{pp}$ this is the first-row readout of $T_{pp}^{n-1}$ used in [the shell-structure proposition](#prop:shell-structure-eigenvalues), whose $\hat{V}(n-1)$ it equals.)
 5. **Sub-shells** emerge from the tensor product eigenvalue degeneracies for multi-electron atoms.
 6. **Transition energies** follow from $\hat{V}(n+1) - \hat{V}(n)$ via the Chebyshev recurrence.

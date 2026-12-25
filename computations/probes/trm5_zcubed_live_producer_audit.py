@@ -149,7 +149,7 @@ def check4_same_gram(ranks: dict) -> dict:
              * (u**6 - u**5 + u**4 - u**3 + 2 * u**2 - u + 1)
              * (u**6 + u**5 + 2 * u**4 + u**3 + u**2 + u + 1)
              / (u**10 * (u**2 + 1) ** 12))
-    q0s = sp.Float(str(q_at(40)), 40)
+    q0s = sp.Float(mp.nstr(q_at(40), 40), 40)
     indep = sp.N(det_u.subs(u, sp.sqrt(q0s)), 20)
     mine = mp.mpf(ranks["z_C/correct"]["det"])
     return {
@@ -204,9 +204,11 @@ def scan_corpus_for_six_vectors(repo):
             continue
         try:
             text = path.read_text()
-            lines = text.splitlines()
         except (OSError, UnicodeDecodeError):
             continue
+        if not _SIX_VEC.search(text):
+            continue
+        lines = text.splitlines()
         # Lines living inside a STRING literal are prose or test fixtures, not
         # code, and must not be flagged. Without this the scan reports four
         # BUGs against `_selftest`'s own synthetic fixtures in this very file,
@@ -288,7 +290,11 @@ def _selftest() -> int:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q0 = q_at(55)
 
     c1 = check1_derivation()

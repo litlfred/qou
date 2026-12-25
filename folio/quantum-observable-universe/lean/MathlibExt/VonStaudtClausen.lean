@@ -68,7 +68,7 @@ lemma padicNorm_pow_div_succ_le (m j : ℕ) (hjm : j ≤ m) (hlt : m + 1 < p ^ (
     have hu0 : (u : ℚ) ≠ 0 := by exact_mod_cast hupos.ne'
     rw [hm1, show (p : ℚ) ^ m = (p : ℚ) ^ e * ((p : ℚ) ^ j * (p : ℚ) ^ (m - e - j)) by
       rw [← pow_add, ← pow_add]; congr 1; omega]
-    field_simp
+    exact mul_div_mul_left _ _ (pow_ne_zero _ hp0)
   rw [hq, padicNorm.div, padicNorm.mul, padicNorm_p_pow, padicNorm_p_pow,
     (padicNorm.nat_eq_one_iff u).2 hu, div_one]
   exact mul_le_of_le_one_right (pow_nonneg (inv_nonneg.2 (Nat.cast_nonneg _)) _)
@@ -85,7 +85,9 @@ lemma p_mul_bernoulli_eq (k : ℕ) :
   simp only [Nat.choose_succ_self_right, Nat.add_sub_cancel_left, pow_one]
   have hk : (k : ℚ) + 1 ≠ 0 := by positivity
   have hlast : bernoulli k * ((k + 1 : ℕ) : ℚ) * (p : ℚ) / ((k : ℚ) + 1) = (p : ℚ) * bernoulli k := by
-    push_cast; field_simp
+    push_cast
+    rw [div_eq_mul_inv]
+    linear_combination (bernoulli k * (p : ℚ)) * mul_inv_cancel₀ hk
   rw [hlast]
   have hsum : ∑ x ∈ range k, bernoulli x * (((k + 1).choose x : ℕ) : ℚ) * (p : ℚ) ^ (k + 1 - x) /
       ((k : ℚ) + 1) = ∑ i ∈ range k, ((p : ℚ) * bernoulli i) * (k.choose i : ℚ) *
@@ -100,8 +102,15 @@ lemma p_mul_bernoulli_eq (k : ℕ) :
       exact_mod_cast hc
     have hki : (((k - i : ℕ) : ℚ) + 1) ≠ 0 := by positivity
     rw [show k + 1 - i = (k - i) + 1 by omega, pow_succ]
-    field_simp
-    linear_combination (-1 * bernoulli i * (p : ℚ) ^ (k - i) * (p : ℚ)) * hc'
+    have ea := mul_inv_cancel₀ hk
+    have eb := mul_inv_cancel₀ hki
+    simp only [div_eq_mul_inv]
+    linear_combination (bernoulli i * (p : ℚ) ^ (k - i) * p * (k.choose i : ℚ)
+        * ((((k - i : ℕ) : ℚ) + 1))⁻¹) * ea
+      + (-(bernoulli i * (p : ℚ) ^ (k - i) * p * ((k + 1).choose i : ℚ)
+        * ((k : ℚ) + 1)⁻¹)) * eb
+      + (-(bernoulli i * (p : ℚ) ^ (k - i) * p * ((k : ℚ) + 1)⁻¹
+        * ((((k - i : ℕ) : ℚ) + 1))⁻¹)) * hc'
   rw [hsum]; ring
 
 lemma padicNorm_natSum_pow_le_one (k : ℕ) : padicNorm p (∑ a ∈ range p, (a : ℚ) ^ k) ≤ 1 := by

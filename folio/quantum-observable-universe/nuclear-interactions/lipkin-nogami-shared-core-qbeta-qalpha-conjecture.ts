@@ -31,6 +31,7 @@ export default conjecture({
     requires: ["mpmath"],
   },
   tags: [
+    "fitted-input",
     "lipkin-nogami",
     "pairing",
     "pauli-blocking",

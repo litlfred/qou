@@ -10,7 +10,7 @@ instantiated at `p = Real.pi` behind the `QOU/Transcendental/` boundary (`epic q
 The earlier steps of this file are a chain of modules under `ElectroweakBringSchwingerBridgeReal/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 ew_vev_is_fixed_point_root
+Archimedean step: T3 ew_vev_is_fixed_point_root (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 set_option autoImplicit false
 
@@ -29,7 +29,8 @@ theorem ew_vev_is_fixed_point_root (q α_v : ℝ)
     [inst : ElectroweakVevFixedPointClass q α_v] :
     ewFixedPointCubic q α_v = 0 ∧
     ewFixedPointConst q = ewDressedTreeComplexity q + 1 / Real.pi := by
-  letI : ElectroweakVevFixedPointClassP Real.pi q α_v := ⟨inst.alpha_v_pos, inst.fixed_point⟩
-  exact ew_vev_is_fixed_point_rootP Real.pi q α_v Real.pi_ne_zero
+  refine ⟨(ewFixedPoint_iff_cubic q α_v inst.alpha_v_pos.ne').mp inst.fixed_point, ?_⟩
+  unfold ewFixedPointConst
+  rw [ewBringZeroMode_eq_one_div_pi]
 
 end QOU.StandardModel

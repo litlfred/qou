@@ -1,0 +1,6 @@
+phonons with e-ph
+ &inputph
+   prefix='na', outdir='./out', tr2_ph=1.0d-16, fildyn='na.dyn', fildvscf='dvscf',
+   ldisp=.true., nq1=6, nq2=6, nq3=6, amass(1)=23.1674,
+   electron_phonon='interpolated', el_ph_sigma=0.005, el_ph_nsigma=10
+ /

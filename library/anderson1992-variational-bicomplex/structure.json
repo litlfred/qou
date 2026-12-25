@@ -1,0 +1,331 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "anderson1992-variational-bicomplex",
+ "source": {
+  "file": "Introduction_to_the_Variational_Bicomplex.pdf",
+  "sha256": "c613523b8001addf77ac770040b419d727600ce57a225b0c840215aed0ca72bd",
+  "bytes": 9418814,
+  "pages": 23,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-14T16:14:45Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": "10.1090/conm/132/1188434",
+  "title": "Introduction to the variational bicomplex",
+  "authors_raw": "Ian M. Anderson",
+  "title_lines": [
+   "Contemporary Mathematics"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "CreationDate": "D:20111117114424-07'00'",
+   "Producer": "Adobe Acrobat 9.46 Paper Capture Plug-in"
+  },
+  "title_raw": "Contemporary Mathematics",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "text": "Contemporary Mathematics",
+   "corroborated_by": [],
+   "browser_print": false
+  },
+  "year": 1992
+ },
+ "toc": [],
+ "toc_source": "none",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-000-document",
+   "number": null,
+   "title": "Document",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 7,
+   "n_chars": 13046,
+   "n_words": 2324,
+   "label_start": "51",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-001-ax",
+   "number": null,
+   "title": "ax'",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 17,
+   "n_chars": 21123,
+   "n_words": 3748,
+   "label_start": "57",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-002-vu-uv",
+   "number": null,
+   "title": "vu-uv",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 23,
+   "n_chars": 15793,
+   "n_words": 2688,
+   "label_start": "67",
+   "label_end": "73"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 2,
+  "toc_inferred_mean_confidence": 0.6,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 3,
+  "chars_total": 49962,
+  "furniture_lines_stripped": 0,
+  "oversized_split": [
+   {
+    "title": "Document",
+    "page_start": 1,
+    "page_end": 23,
+    "words": 8778,
+    "by": "headings",
+    "into": 3
+   }
+  ],
+  "headings_tidied": [
+   {
+    "title": "ax'",
+    "page": 7,
+    "action": "dropped",
+    "why": "opens in lower case"
+   },
+   {
+    "title": "vu-uv",
+    "page": 17,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

@@ -70,6 +70,13 @@ Algebras of the Symmetric Group*.  Bean `qou-qhs3`.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -79,6 +86,9 @@ from mpmath import mp, mpf
 import pyhecke_native as pn
 
 mp.dps = 60
+
+import _path_bridge  # noqa: E402,F401  (puts computations/substrate on sys.path)
+from q_parameter import q_str  # noqa: E402
 
 # Tolerance for the closed-form checks.  Well above the 50-dps native
 # precision floor and well below any quantity being distinguished.
@@ -102,7 +112,7 @@ WORDS = {
 # q = 1 (the seminormal pole, checked separately).
 SAMPLE_Q = [
     "0.779544663820934968877573423932",   # q*, the Jones-coincidence root
-    "1.1099785956427390466817951293800017527",  # substrate q0 (muon pin)
+    q_str(40),  # substrate q0: the proton pin (was the muon pin under this label)
     "0.5",
     "2.0",
     "0.1",
@@ -260,7 +270,7 @@ def main() -> int:
                    else "0.9.0"},
     }
     path = Path(__file__).with_name("descartes-n3-channel-separation.witness.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(f"wrote {path.name}")
     return 0 if "INCONCLUSIVE" not in verdict else 1
 

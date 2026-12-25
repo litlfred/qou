@@ -63,7 +63,8 @@ _T0 = _time.monotonic()
 import json, math, os, hashlib, datetime
 from mpmath import mp, mpf
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
@@ -71,7 +72,6 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -135,21 +135,25 @@ CONVENTIONS = {
     "fake_degree": dim_fake,
 }
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 ISOTOPES = {
     "D":   ("atom-chi-rust-d.witness.json",   "6",  AME_B_DEUTERON_MEV_VALIDATION),
     "T":   ("atom-chi-rust-t.witness.json",   "9",  AME_B_TRITIUM_MEV_VALIDATION),
     "3He": ("atom-chi-rust-3he.witness.json", "9",  AME_B_HE3_MEV_VALIDATION),
     "4He": ("atom-chi-rust-4he.witness.json", "12", AME_B_HE4_MEV_VALIDATION),
 }
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def main():
+    set_compute_dps(85)
     ywit = os.path.join(HERE, "y-lambda-at-q0.witness.json")
     ydat = json.load(open(ywit))["data"]["by_n"]
     q0 = mpf(json.load(open(ywit))["parameters"]["q_0"])
 
     rows = []
+    rows_disp = []
     span_min = None
     span_max = None
     for name, (chif, nkey, B) in ISOTOPES.items():
@@ -164,19 +168,20 @@ def main():
             l1["classic"] += base * dim_classic(list(p))
             for conv, fn in CONVENTIONS.items():
                 l1[conv] += base * abs(fn(list(p), q0))
-        ratios = {k: float(v / abs(target)) for k, v in l1.items()}
-        for v in ratios.values():
+        ratios_mp = {k: v / abs(target) for k, v in l1.items()}
+        for v in ratios_mp.values():
             span_min = v if span_min is None else min(span_min, v)
             span_max = v if span_max is None else max(span_max, v)
-        rows.append({"atom": name, "B_AME_MeV": B,
-                     "target_units_m_e": float(target),
-                     "ceiling_over_target": ratios})
+        rows.append({"atom": name, "B_AME_MeV": fmt_datum(B, AME_SIG[name]),
+                     "target_units_m_e": fmt(target),
+                     "ceiling_over_target": {k: fmt(v) for k, v in ratios_mp.items()}})
+        rows_disp.append((name, {k: float(v) for k, v in ratios_mp.items()}))
 
-    any_overshoot = any(r["ceiling_over_target"][c] >= 1.0
+    any_overshoot = any(mpf(r["ceiling_over_target"][c]) >= mpf(1)
                         for r in rows for c in CONVENTIONS)
     witness = {
         "engine": "mpmath",
-        "engineVersion": "mpmath 50dps on canonical witnesses",
+        "engineVersion": "mpmath 85dps on canonical witnesses",
         "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "computation": "delta-lambda-qdim-route-probe",
         "scriptFile": "delta_lambda_qdim_route_probe.py",
@@ -200,29 +205,50 @@ def main():
             "unbalanced": "[n]_q!/∏[h]_q, [k]=(1-q^k)/(1-q)",
             "fake_degree": "q^{n(λ)}·unbalanced, n(λ)=Σ(i-1)λ_i (principal specialization)",
         },
-        "parameters": {"q_0": float(q0), "m_e_MeV": float(M_E_MEV)},
+        "parameters": {"q_0": fmt(q0), "m_e_MeV": fmt_datum(M_E_MEV, 11)},
         "data": {
             "rows": rows,
-            "ceiling_span_across_conventions": [span_min, span_max],
+            "ceiling_span_across_conventions": [fmt(span_min), fmt(span_max)],
             "some_convention_overshoots_target": any_overshoot,
         },
     }
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "delta-lambda-qdim-route-probe", witness,
         script_path=__file__, engine="mpmath", start_time=_T0,
-    ).save()
+    ))
 
     cols = ["classic"] + list(CONVENTIONS)
     print(f"q_0={float(q0):.5f}   ‖c‖₁(conv)/|target|")
     print(f"{'iso':>4}" + "".join(f"{c:>12}" for c in cols))
-    for r in rows:
-        print(f"{r['atom']:>4}" + "".join(f"{r['ceiling_over_target'][c]:>12.3f}" for c in cols))
-    print(f"\nconvention span {span_min:.2f}–{span_max:.2f}×target; "
+    for atom_nm, rmap in rows_disp:
+        print(f"{atom_nm:>4}" + "".join(f"{rmap[c]:>12.3f}" for c in cols))
+    print(f"\nconvention span {float(span_min):.2f}–{float(span_max):.2f}×target; "
           f"some convention overshoots: {any_overshoot} ⟹ route (i) under-constrained (hidden DOF)")
     print(f"wrote {out}")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

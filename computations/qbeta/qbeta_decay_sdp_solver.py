@@ -43,25 +43,25 @@ del _sys, _Path, _bridge
 import sys
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "pyhecke" / "python"))
 
-from _precision import set_compute_dps  # noqa: E402
-from witness_base import WitnessBuilder  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 
-set_compute_dps()
+DPS = 85
+set_compute_dps(DPS)
+
 from mpmath import mp, mpf  # noqa: E402
-from pyhecke.gram import NF_BASIS, NF_NAMES, TR_M, gram_matrix  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+from pyhecke.gram import NF_NAMES  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
-from q_parameter import Q as Q_0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 import sympy as sp  # noqa: E402
 
 q_sym = sp.Symbol("q", positive=True)
-z_sym = q_sym**3 / (q_sym**2 + 1)
+z_sym = q_sym ** 3 / (q_sym ** 2 + 1)
 h_sym = q_sym - 1 / q_sym
 
 # NF basis t_i(q) Markov-trace functions on H_3(q) (post-2026-05-19 fix):
@@ -73,95 +73,81 @@ T_SYM = [sp.Integer(1), z_sym, z_sym, z_sym ** 2, z_sym ** 2,
          h_sym * z_sym ** 2 + z_sym]
 
 
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
 def main() -> None:
-    E_0 = float(M_E_MEV) / (float(Q_0) * (float(Q_0) - 1))
-    n_target = float(Q_BETA_MEV) / E_0
+    Q_0 = q_at(DPS)
+    h_0 = Q_0 - mpf(1) / Q_0
+    z_0 = Q_0 ** 3 / (Q_0 ** 2 + 1)
+    E_0 = M_E_MEV / (Q_0 * (Q_0 - mpf(1)))
+    n_target = Q_BETA_MEV / E_0
 
     print("=" * 78)
     print("β-decay knot-operator T_β: SDP identification + symbolic τ_M")
     print("=" * 78)
     print()
     print(f"q_0 = {float(Q_0):.10f}")
-    print(f"E_0 = m_e / (q_0(q_0-1)) = {E_0:.6f} MeV")
+    print(f"E_0 = m_e / (q_0(q_0-1)) = {float(E_0):.6f} MeV")
     print(f"Q_β CODATA = {float(Q_BETA_MEV):.10f} MeV")
-    print(f"Target Markov trace τ_M(T_β) at q_0 = Q_β/E_0 = +{n_target:.10f}")
+    print(f"Target Markov trace τ_M(T_β) at q_0 = Q_β/E_0 = +{float(n_target):.10f}")
     print()
 
-    # Step 1: SDP via min-L2-norm Moore-Penrose pseudoinverse
-    # (LP-dual is infeasible with negative target; min-L2 gives the
-    # canonical least-norm x* satisfying t·x = n_target.)
-    t = np.asarray(TR_M, dtype=float)
-    x_star = (n_target / (t @ t)) * t
+    # Step 1: SDP via min-L2-norm Moore-Penrose pseudoinverse in 85-dps mpmath
+    t = [mpf(1), z_0, z_0, z_0 ** 2, z_0 ** 2, h_0 * (z_0 ** 2) + z_0]
+    t_dot_t = mp.fsum(ti * ti for ti in t)
+    x_star = [(n_target / t_dot_t) * ti for ti in t]
+    sum_tx = mp.fsum(ti * xi for ti, xi in zip(t, x_star))
     print("STEP 1: SDP-identified T_β (min-norm) NF coefficients")
     print(f"{'name':6s} {'x_i*':>14s} {'t_i (TR_M)':>14s} {'t_i · x_i*':>14s}")
     for name, x, t_i in zip(NF_NAMES, x_star, t):
-        print(f"{name:6s} {x:>14.10f} {t_i:>14.6f} {x*t_i:>14.10f}")
-    print(f"  Sum t·x* = {t @ x_star:.10f}  (target {n_target:.10f})")
+        print(f"{name:6s} {float(x):>14.10f} {float(t_i):>14.6f} {float(x * t_i):>14.10f}")
+    print(f"  Sum t·x* = {float(sum_tx):.10f}  (target {float(n_target):.10f})")
     print()
 
-    # Step 2: τ_M(T_β)(q) symbolic
-    tau_sym = sum(sp.Rational(float(x)).limit_denominator(10**12) * T_SYM[i]
-                  for i, x in enumerate(x_star))
-    # Or just use float coefficients in sympy
-    tau_sym_float = sum(sp.Float(x, 20) * T_SYM[i] for i, x in enumerate(x_star))
+    # Step 2: τ_M(T_β)(q) symbolic with 80-dps coefficients
+    q0_sym = sp.Float(mp.nstr(Q_0, 80), 80)
+    tau_sym_mp = sum(sp.Float(mp.nstr(x, 80), 80) * T_SYM[i] for i, x in enumerate(x_star))
     print("STEP 2: τ_M(T_β)(q) symbolic")
-    print(f"  τ_M(T_β)(q) = {tau_sym_float}")
+    print(f"  τ_M(T_β)(q) = {tau_sym_mp}")
     print()
 
     # Verify at q=1 and q=q_0
-    val_at_1 = float(tau_sym_float.subs(q_sym, 1))
-    val_at_q0 = float(tau_sym_float.subs(q_sym, float(Q_0)))
-    print(f"  τ_M(T_β)(q=1)   = {val_at_1:.10f}")
-    print(f"  τ_M(T_β)(q=q_0) = {val_at_q0:.10f}  (target {n_target:.10f})")
+    val_at_1 = mp.mpf(str(sp.N(tau_sym_mp.subs(q_sym, 1), 80)))
+    val_at_q0 = mp.mpf(str(sp.N(tau_sym_mp.subs(q_sym, q0_sym), 80)))
+    print(f"  τ_M(T_β)(q=1)   = {float(val_at_1):.10f}")
+    print(f"  τ_M(T_β)(q=q_0) = {float(val_at_q0):.10f}  (target {float(n_target):.10f})")
     print()
 
     # Step 3: Taylor expand around q=1
     print("STEP 3: Taylor expansion around q=1")
     series_order = 16
-    tau_taylor = sp.series(tau_sym_float, q_sym, 1, series_order).removeO()
-    # Extract coefficients
-    poly = sp.Poly(tau_taylor.subs(q_sym - 1, sp.Symbol("eps")).simplify(),
-                   sp.Symbol("eps"))
-    # Simpler: just collect terms
-    print(f"  τ_M(T_β)(q) = a_0 + a_1(q-1) + a_2(q-1)² + ...")
+    print("  τ_M(T_β)(q) = a_0 + a_1(q-1) + a_2(q-1)² + ...")
     taylor_coeffs = []
     eps = sp.Symbol("eps")
-    tau_in_eps = sp.expand(tau_sym_float.subs(q_sym, 1 + eps))
+    tau_in_eps = sp.expand(tau_sym_mp.subs(q_sym, 1 + eps))
     tau_series = sp.series(tau_in_eps, eps, 0, series_order).removeO()
     for k in range(series_order):
-        a_k = float(tau_series.coeff(eps, k))
+        a_k = mp.mpf(str(sp.N(tau_series.coeff(eps, k), 80)))
         taylor_coeffs.append(a_k)
-        if abs(a_k) > 1e-14:
-            print(f"  a_{k:2d} = {a_k:>16.10e}")
+        if abs(a_k) > mpf("1e-14"):
+            print(f"  a_{k:2d} = {float(a_k):>16.10e}")
     print()
 
     # Step 4: precision-ladder factorization
-    # The precision-ladder formula:
-    #   Q_β(q) = Q_A(q) · cos(α(q) - b(q)ℏ_q²/2) · ∏_k (1 + c_k · b^k · ℏ_q^(2k))
-    #
-    # τ_M(T_β)(q) = Q_β(q) / E_0(q) (by construction at q_0; symbolically
-    # this is the operator's trace, not Q_β itself).
-    #
-    # The Taylor coefficients a_k of τ_M(T_β)(q) around q=1 are
-    # cumulative — they include contributions from Q_A(q) baseline as
-    # well as the c_k corrections.
-    #
-    # To extract the c_k, we'd need to subtract off Q_A's contribution
-    # at each order. Q_A(q) = m_e · |q²-2q-1|·(q+1)/(2q³) — itself a
-    # rational function in q with its own Taylor series.
-
     print("STEP 4: Connecting τ_M(T_β)(q) Taylor expansion to c_k")
     print()
     Q_A_sym = sp.Abs(q_sym ** 2 - 2 * q_sym - 1) * (q_sym + 1) / (2 * q_sym ** 3)
     print(f"  Q_A(q) / m_e = {Q_A_sym}")
-    Q_A_at_q0 = float(Q_A_sym.subs(q_sym, float(Q_0)))
-    print(f"  Q_A(q_0) / m_e = {Q_A_at_q0:.6f}")
-    print(f"  Q_β(q_0) / m_e = {float(Q_BETA_MEV) / float(M_E_MEV):.6f}")
+    Q_A_at_q0 = abs(Q_0 ** 2 - 2 * Q_0 - 1) * (Q_0 + 1) / (2 * (Q_0 ** 3))
+    print(f"  Q_A(q_0) / m_e = {float(Q_A_at_q0):.6f}")
+    print(f"  Q_β(q_0) / m_e = {float(Q_BETA_MEV / M_E_MEV):.6f}")
     print()
     print("  CRUCIAL: τ_M(T_β)(q_0) = Q_β/E_0 = 0.18689")
     print("           Q_A(q_0) / E_0 = ?")
-    Q_A_over_E_0 = Q_A_at_q0 * float(M_E_MEV) / E_0
-    print(f"  Q_A(q_0) / E_0 = {Q_A_over_E_0:.6f}")
+    Q_A_over_E_0 = Q_A_at_q0 * M_E_MEV / E_0
+    print(f"  Q_A(q_0) / E_0 = {float(Q_A_over_E_0):.6f}")
     print()
     print("  These differ — Q_A is a SYMBOLIC closed form; τ_M(T_β) at")
     print("  q_0 matches Q_β EXACTLY (by construction). The c_k come from")
@@ -169,7 +155,7 @@ def main() -> None:
     print()
 
     # Witness emit
-    w = WitnessBuilder("qbeta-decay-sdp-knot-operator", engine="python")
+    w = WitnessBuilder("qbeta-decay-sdp-knot-operator", engine="mpmath")
     w.set_description(
         "β-decay knot operator T_β identified as the min-L2-norm element "
         "of H_3(q)'s NF basis satisfying τ_M(T_β) = Q_β/E_0 at q_0. "
@@ -178,19 +164,19 @@ def main() -> None:
         "from which the c_k precision-ladder coefficients can be "
         "extracted (after subtracting Q_A and cos contributions)."
     )
-    w.add_parameter("q_0", str(float(Q_0)))
-    w.add_parameter("Q_beta_codata", str(float(Q_BETA_MEV)))
-    w.add_parameter("E_0", str(E_0))
-    w.add_parameter("n_target", str(n_target))
+    w.add_parameter("q_0", _fmt(Q_0))
+    w.add_parameter("Q_beta_codata", fmt_datum(Q_BETA_MEV, 11))
+    w.add_parameter("E_0", _fmt(E_0))
+    w.add_parameter("n_target", _fmt(n_target))
     w.add_data("T_beta_nf_coefficients", {
-        name: float(x) for name, x in zip(NF_NAMES, x_star)
+        name: _fmt(x) for name, x in zip(NF_NAMES, x_star)
     })
-    w.add_data("tau_M_at_q0", float(val_at_q0))
-    w.add_data("tau_M_at_q_1", float(val_at_1))
+    w.add_data("tau_M_at_q0", _fmt(val_at_q0))
+    w.add_data("tau_M_at_q_1", _fmt(val_at_1))
     w.add_data("tau_M_taylor_coefficients", {
-        f"a_{k}": float(c) for k, c in enumerate(taylor_coeffs[:8])
+        f"a_{k}": _fmt(c) for k, c in enumerate(taylor_coeffs[:8])
     })
-    w.add_data("Q_A_at_q0", float(Q_A_at_q0 * float(M_E_MEV)))
+    w.add_data("Q_A_at_q0", _fmt(Q_A_at_q0 * M_E_MEV))
     w.add_data("structural_finding", (
         "T_β is identified as a 6-coefficient NF expansion (min-L2-norm). "
         "Its τ_M(q) is a sum of z(q)^k contributions for k=0..3. The c_k "
@@ -199,9 +185,9 @@ def main() -> None:
     ))
     w.add_assertion(
         "tau_M_T_beta_matches_target_at_q0",
-        computed=float(abs(val_at_q0 - n_target) / n_target),
+        computed=_fmt(abs(val_at_q0 - n_target) / n_target),
         expected=0,
-        tolerance=1e-10,
+        tolerance="1e-60",
         source="min-L2-norm SDP exactly reproduces τ_M(T_β) = Q_β/E_0 at q_0",
     )
     w.save()

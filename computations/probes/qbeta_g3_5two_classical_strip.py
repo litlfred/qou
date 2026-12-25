@@ -64,8 +64,39 @@ P2 = [135, -101, -11, 61, -33, 5]
 
 
 def saddles(x):
-    return mp.polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                        maxsteps=200, extraprec=80)
+    """Exact Cardano radical roots of x·y³ − (x²+1)·y² + (x²+x+1)·y − x = 0."""
+    orig = int(mp.mp.dps)
+    work = max(orig, 85) + 20
+    a3, a2, a1, a0 = x, -(x ** 2 + 1), x ** 2 + x + 1, -x
+    with mp.workdps(work):
+        A3, A2, A1, A0 = mp.mpc(a3), mp.mpc(a2), mp.mpc(a1), mp.mpc(a0)
+        B, C_, D = A2 / A3, A1 / A3, A0 / A3
+        third = mp.mpf(1) / 3
+        p = C_ - B * B * third
+        q = (2 * B * B * B) / 27 - (B * C_) * third + D
+        hq, tp = q / 2, p * third
+        s = mp.sqrt(hq * hq + tp * tp * tp)
+        cp, cm = -hq + s, -hq - s
+        W = cp if abs(cp) >= abs(cm) else cm
+        u = mp.mpc(0) if W == 0 else W ** third
+        v = mp.mpc(0) if W == 0 else -tp / u
+        om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        om2 = mp.conj(om)
+        sh = -B * third
+        raw = [sh + u + v, sh + om * u + om2 * v, sh + om2 * u + om * v]
+        for r in raw:
+            assert abs(((A3 * r + A2) * r + A1) * r + A0) < mp.mpf("1e-70")
+    real_poly = all(mp.im(mp.mpc(c)) == 0 for c in (a3, a2, a1, a0))
+    tol_im = mp.mpf(10) ** -(max(orig, 85) - 10)
+    reals, cmplx = [], []
+    for r in raw:
+        if real_poly and abs(mp.im(r)) < tol_im:
+            reals.append(+mp.mpf(mp.re(r)))
+        else:
+            cmplx.append(+mp.mpc(mp.re(r), mp.im(r)))
+    reals.sort()
+    cmplx.sort(key=lambda z: (mp.re(z), -mp.im(z)))
+    return reals + cmplx
 
 
 def branch_v(u, y):

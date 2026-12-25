@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1009",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "B4 closed (Jones–Wenzl trace, Karoubi TL lemma) + sin²θ_W row: four candidates, none selected",
+  "decides": "Should PR #13404 land: B4 closed (Jones–Wenzl trace, Karoubi TL lemma) + sin²θ_W row: four candidates, none selected?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13404",
+      "url": "https://github.com/litlfred/qou/pull/13404"
+    }
+  ],
+  "raisedAt": "2026-12-11T00:18:27Z",
+  "history": [
+    {
+      "at": "2026-12-11T00:18:27Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "B4 closed (Jones–Wenzl trace, Karoubi TL lemma) + sin²θ_W row: four candidates, none selected",
+  "createdAt": "2026-12-11T00:18:27Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13404",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13404",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -12,7 +12,7 @@
   ],
   "label": "conj:physics-sm-completeness-against-qou",
   "kind": "conjecture",
-  "title": "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+  "title": "Completeness of the Standard Model against the exhausted operator algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
@@ -20,12 +20,15 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
-    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands"
   ],
   "cites": [
     "references/minkowski1977",
     "references/lohitsiri-tong2020-hypercharge-flt",
-    "references/pdg2024"
+    "references/pdg2024",
+    "references/bharathram-birman-brendle2026-burau4",
+    "references/magnus-peluso1969"
   ],
   "tags": [
     "appendix",
@@ -33,7 +36,8 @@
     "open-problem",
     "operator-completeness",
     "dark-sector",
-    "hecke-kernel"
+    "hecke-kernel",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
   "text": "physics-sm-completeness-against-qou-question.md",

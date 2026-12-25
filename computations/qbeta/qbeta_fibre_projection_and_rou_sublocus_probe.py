@@ -122,6 +122,13 @@ happened here and is why both routes are run).  `q_0` from `q_at`,
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import json
 import pathlib as _pl
@@ -148,7 +155,11 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     qs, phi = sp.symbols("q"), sp.symbols("phi", real=True)
 
     print("=" * 78)
@@ -207,7 +218,6 @@ def main() -> int:
     )
 
     # ---- 3. every admissible phase is degenerate -------------------------
-    mpm.mp.dps = 40
     print("\n[3] every reality-admissible phase is DEGENERATE")
     degen = {}
     for name, ph in (("pi/3", mpm.pi / 3), ("pi", mpm.pi), ("5pi/3", 5 * mpm.pi / 3)):
@@ -289,7 +299,7 @@ def main() -> int:
         "allPassed": allp,
     }
     dest = _HERE.parent / "qbeta-fibre-projection-and-rou-sublocus.witness.json"
-    dest.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {dest.relative_to(_COMP.parent)}")
     return 0 if allp else 1
 

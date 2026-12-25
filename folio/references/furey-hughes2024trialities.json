@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "furey-hughes2024trialities",
+  "type": "article-journal",
+  "title": "Three Generations and a Trio of Trialities",
+  "author": [
+    {
+      "family": "Furey",
+      "given": "N."
+    },
+    {
+      "family": "Hughes",
+      "given": "M. J."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2025.139473",
+  "URL": "https://arxiv.org/abs/2409.17948",
+  "note": "arXiv:2409.17948 (submitted 26 Sep 2024; v2 listed), report HU-EP-24/26. Journal from DOI prefix; year from DOI string; volume/pages unverified. TeX source read 2026-12-19 (Sections 1-2, 3.1-3.2, Yukawa/multiple-Higgs subsection, Summary). Higgs sits in the vector rep V of tri(H) (Hughes' left-right Higgs (2,2,1)); C_V x H_V x O_V contains four SM-Higgs-type (1,2,-1/2) reps. HUMAN-REVIEW: unreviewed."
+}

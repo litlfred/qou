@@ -29,7 +29,8 @@ ONE, ZERO = mp.mpf(1), mp.mpf(0)
 fcode = M.tower_term_li2q            # production f, takes |x|
 KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 EN = G.Engine(q)
-E0 = mp.mpf("0.78233340931")         # Q_beta(n) (pyhecke.constants.Q_BETA_N_MEV), the CAL-2 unit; not E0 = m_e/(q0(q0-1))
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+E0 = mp.mpf(_Q_N_STR)         # E_0_CALIBRATION_MEV as binding_3A_tower uses it (f3b probe header)
 
 
 def e(v, d=12):
@@ -267,7 +268,7 @@ def section_I2_I8():
 
 
 def main():
-    print(f"q0 = {e(q, 25)}  h = {e(h, 20)}  dps = {mp.mp.dps}  KMAX = {KMAX}  Q_beta(n) = {E0} MeV (CAL-2 unit; not E0)")
+    print(f"q0 = {e(q, 25)}  h = {e(h, 20)}  dps = {mp.mp.dps}  KMAX = {KMAX}  E0 = {E0} MeV")
     section_I1()
     section_I6()
     section_I3_I7()

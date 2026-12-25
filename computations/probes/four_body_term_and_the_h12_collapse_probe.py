@@ -207,18 +207,29 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
-HF = float(_H)
-DPN = float(D_PN)
-_MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
-ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
+with mp.workdps(max(40, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    _H = _Q - 1 / _Q
+    HF = float(_H)
+    DPN = float(D_PN)
+    _MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
+    ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-AME_2H, AME_4HE = AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
-REF_PAIR = {"pp": 0.489899384255, "pn": 0.676821592386, "nn": 0.907262265533}
-REF_PPN = 1.607030798          # H9, bonds appended after all nucleon words
+AME_2H, AME_4HE = float(AME_B_DEUTERON_MEV_VALIDATION), float(AME_B_HE4_MEV_VALIDATION)
+def _load_upstream_refs() -> tuple[dict[str, float], float]:
+    import json as _json
+    from pathlib import Path as _Path
+    _dir = _Path(__file__).resolve().parent
+    _pw = _json.loads((_dir / "pairwise_ceiling_is_overstated_probe.witness.json").read_text(encoding="utf-8"))
+    _bc = _pw["data"]["bond_constants"]
+    ref_pair = {k: float(_bc[k]["measured"]) for k in ("pp", "pn", "nn")}
+    _tw = _json.loads((_dir / "three_body_term_has_the_wrong_sign_probe.witness.json").read_text(encoding="utf-8"))
+    ref_ppn = float(_tw["data"]["three_body_by_ordering"]["ppn"]["true_K3"])
+    return ref_pair, ref_ppn
+
+
+REF_PAIR, REF_PPN = _load_upstream_refs()  # H6 pair constants & H9 ppn true_K3
 ORDERS4 = ("ppnn", "pnpn", "pnnp", "nppn", "npnp", "nnpp")
 ALLB = list(combinations(range(4), 2))
 
@@ -232,12 +243,13 @@ def dim2(n: int, k: int) -> int:
 
 
 def weights(n: int):
-    ks = list(range(n // 2 + 1))
-    parts = [((n - k, k) if k else (n,)) for k in ks]
-    raw = [qint(n - 2 * k + 1) for k in ks]
-    dims = [dim2(n, k) for k in ks]
-    Z = sum(r * d for r, d in zip(raw, dims))
-    return parts, [float(r / Z) for r in raw], dims
+    with mp.workdps(max(40, mp.mp.dps)):
+        ks = list(range(n // 2 + 1))
+        parts = [((n - k, k) if k else (n,)) for k in ks]
+        raw = [qint(n - 2 * k + 1) for k in ks]
+        dims = [dim2(n, k) for k in ks]
+        Z = sum(r * d for r, d in zip(raw, dims))
+        return parts, [float(r / Z) for r in raw], dims
 
 
 def nucleon_word(betas, g0: int, g1: int):
@@ -270,6 +282,28 @@ def band_perm(i: int, j: int, n: int = 12):
     return p
 
 
+def word_mats(blks, word):
+    mats = []
+    for _wt, s in blks:
+        d = s[0].shape[0]
+        m = np.eye(d)
+        for c, dd, g in word:
+            m = m @ (c * s[g] + dd * np.eye(d))
+        mats.append(m)
+    return mats
+
+
+def trM_from(blks, prefix_mats, suffix_word) -> float:
+    tot = 0.0
+    for (wt, s), m0 in zip(blks, prefix_mats):
+        d = s[0].shape[0]
+        m = m0
+        for c, dd, g in suffix_word:
+            m = m @ (c * s[g] + dd * np.eye(d))
+        tot += wt * float(np.trace(m))
+    return tot
+
+
 def trM(blks, word) -> float:
     tot = 0.0
     for wt, s in blks:
@@ -282,6 +316,11 @@ def trM(blks, word) -> float:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — the four-body term, and the H_12 collapse that reached it")
 
@@ -356,28 +395,29 @@ def main() -> int:
         d = bond_d(order[i], order[j])
         return [(1, d, 3 * i + 2)] if j == i + 1 else band_between(i, j, d)
 
-    def L_bonds(order, bonds, base, tf):
-        w = list(base)
+    def L_bonds(order, bonds, base_mats, tf):
+        w = []
         for (i, j) in bonds:
             w = w + bond_word(order, i, j)
-        return float(np.log(tf / trM(BLK, w)))
+        return float(np.log(tf / trM_from(BLK, base_mats, w)))
 
     o = "ppnn"
     base = free4(o)
-    tf = trM(BLK, base)
+    base_mats = word_mats(BLK, base)
+    tf = sum(wt * float(np.trace(m)) for (wt, _s), m in zip(BLK, base_mats))
     diffs = []
     for S, lbl in (((0, 1), "pp"), ((2, 3), "nn"), ((1, 2), "pn")):
-        v = L_bonds(o, [S], base, tf)
+        v = L_bonds(o, [S], base_mats, tf)
         diffs.append(abs(v - REF_PAIR[lbl]))
         print(f"     adjacent {lbl}  H12 {v:.12f}  ref {REF_PAIR[lbl]:.12f}  "
               f"diff {abs(v - REF_PAIR[lbl]):.2e}")
     far = []
     for S in ((0, 2), (1, 3), (0, 3)):
-        v = L_bonds(o, [S], base, tf)
+        v = L_bonds(o, [S], base_mats, tf)
         far.append(abs(v - REF_PAIR["pn"]))
         print(f"     band-routed {S} sep {S[1] - S[0]} = pn  H12 {v:.12f}  "
               f"diff {abs(v - REF_PAIR['pn']):.2e}")
-    tri = abs(L_bonds(o, [(0, 1), (1, 2), (0, 2)], base, tf) - REF_PPN)
+    tri = abs(L_bonds(o, [(0, 1), (1, 2), (0, 2)], base_mats, tf) - REF_PPN)
     print(f"     ppn triangle at the H9 bond order: diff {tri:.2e}")
     print(f"     the separation-3 agreement extends no_distance_decay one step")
     print(f"     further out, and comes free here.")
@@ -389,7 +429,7 @@ def main() -> int:
 
     # ── A4. bond insertion order is a second labelling artifact ────────
     print("\n  4. bonds do not commute — insertion order changes the answer")
-    vals = [L_bonds(o, list(bo), base, tf)
+    vals = [L_bonds(o, list(bo), base_mats, tf)
             for bo in permutations([(0, 1), (1, 2), (0, 2)])]
     spread3 = (max(vals) - min(vals)) / float(np.mean(vals))
     uniq = sorted({round(v, 10) for v in vals})
@@ -442,7 +482,7 @@ def main() -> int:
         B = ALPHA * full
         res[order] = (full, s2, s3, c4, B)
         print(f"     {order:<6s} {full:11.7f} {s2:10.6f} {s3:10.6f} "
-              f"{c4:11.7f} {B:9.5f} {100 * (B / AME_4HE - 1):+8.2f}%")
+              f"{c4:11.7f} {B:9.5f} {100 * (B / float(AME_4HE) - 1):+8.2f}%")
     naive = REF_PAIR["pp"] + 4 * REF_PAIR["pn"] + REF_PAIR["nn"]
     s2v = res["ppnn"][1]
     print(f"     sum c2 = {s2v:.6f} reproduces the independent naive sum "
@@ -453,16 +493,17 @@ def main() -> int:
     Bmax = 0.0
     for order in ("ppnn", "pnpn"):
         b = free4(order)
-        t = trM(BLK, b)
+        bm = word_mats(BLK, b)
+        t = sum(wt * float(np.trace(m)) for (wt, _s), m in zip(BLK, bm))
         for _ in range(40):
             bo = list(ALLB)
             rng.shuffle(bo)
             pos = {x: i for i, x in enumerate(bo)}
 
-            def LS2(S, _p=pos, _o=order, _b=b, _t=t):
+            def LS2(S, _p=pos, _o=order, _bm=bm, _t=t):
                 bs = sorted([x for x in ALLB if x[0] in S and x[1] in S],
                             key=lambda x: _p[x])
-                return L_bonds(_o, bs, _b, _t)
+                return L_bonds(_o, bs, _bm, _t)
             c2 = {S: LS2(S) for S in combinations(range(4), 2)}
             c3 = {S: LS2(S) - sum(c2[p] for p in combinations(S, 2))
                   for S in combinations(range(4), 3)}

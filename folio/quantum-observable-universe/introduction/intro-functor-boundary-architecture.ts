@@ -37,4 +37,7 @@ export default prose({
         "Milestone qou-5vkl / epic qou-pt00 / bean qou-pt01: upfront six-stage functor-boundary architecture (T0 -> T1 -> T2 -> T3 -> T4 -> T5) backed by QOU.PreTranscription.T0RingFree, QOU.PreTranscription.T1ObservableQuotient, QOU.PreTranscription.T2BraidedPreFibre, QOU.Core.HabiroPochhammerCountingTower, QOU.Core.FunctorialQOUModelsAndNaturality, and enforced across all 6,497 QOU modules by scripts/pre-transcription-audit.py.",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/intro-functor-boundary-architecture-0.svg", blockIndex: 0, hash: "f4ccd933b11b" },
+  ],
 });

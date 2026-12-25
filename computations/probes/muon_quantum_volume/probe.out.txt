@@ -1,0 +1,14 @@
+== B1 scaling (float64 direct sums): (Q_J-Vol)/hbar_q and (Q_S-Vol)/(log q)^2
+predicted cJ 0.03225594479  cS 0.04963873421
+2 J: 0.03200899  S: 0.04962898
+3 J: 0.03223114  S: 0.04963864
+4 J: 0.03225346  S: 0.04963873
+== q0 (proton pin, classical Vol) 1.10997858275138080759166909561
+current muon residual 2.11205864459e-7
+D = -0.1282459252
+Q_J: V(q0)=2.03282345847924  V/Vol-1=0.0014484802
+   muon-only : residual 0.0014486917  B2 fail (x6859.0 the current residual)
+   two-pin   : q0'=1.1100556700943436144 residual 0.00018601481  B2 fail (x880.7); elimination identity check 8.46e-56
+Q_S: V(q0)=2.0304118263705  V/Vol-1=0.00026041575
+   muon-only : residual 0.00026062701  B2 fail (x1234.0 the current residual)
+   two-pin   : q0'=1.1099924415568810031 residual 3.3614192e-5  B2 fail (x159.2); elimination identity check -7.76e-57

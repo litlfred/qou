@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wigner-spin-isospin-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wigner-spin-isospin-singlet",
+  "kind": "proposition",
+  "title": "The four-nucleon spin-isospin singlet: $\\dim \\Lambda^4(K^2 \\otimes K^2) = 1$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wigner-spin-isospin-singlet"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "wigner-su4",
+    "spin-isospin",
+    "exterior-power",
+    "magic-shell",
+    "helium-4"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.wigner_spin_isospin_singlet",
+  "text": "wigner-spin-isospin-singlet.md",
+  "provenance": "authored"
+}

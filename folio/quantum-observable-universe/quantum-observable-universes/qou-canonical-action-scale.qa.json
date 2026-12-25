@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3b4431114389",
+          "ts": "638ea8bdcdec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:31:22.052Z",
+        "reviewed_sha": "72365c6e17ec23923f14b645e7e7ac3c46b222eb",
+        "evidence": "QOU.CanonicalAction.proportional_iff, not_proportional, not_unique_up_to_scalar",
+        "notes": "Author's own reading: statement and proof match proportional_iff (V = vacuum, coupling c(psi) = f(S psi * D psi), R' arbitrary); the integer example is not_unique_up_to_scalar. Not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:31:22.052Z"
+}

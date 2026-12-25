@@ -17,6 +17,9 @@
     "papers/leitner2005-formal-groups/blocks/lem-skewed-cohomologous",
     "papers/leitner2005-formal-groups/blocks/def-deformation"
   ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-cohomologous"
+  ],
   "cites": [
     "references/leitner2005"
   ],

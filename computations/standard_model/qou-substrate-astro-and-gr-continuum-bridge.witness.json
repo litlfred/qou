@@ -1,0 +1,207 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:13:02.222319+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_13_substrate_continuum_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge (exact SymPy ring check across all 4 pillars)"
+    },
+    {
+      "name": "polytrope_n3_ode_order_68_vs_80_converged_to_1e_minus_100",
+      "computed": "8.1495367e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Exact local power-series continuation of n=3 polytropic ODE to first zero xi_1"
+    },
+    {
+      "name": "qou_formC_radiation_salpeter_and_960_identities_exact",
+      "computed": "1.3335213e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "2 alpha^2 hbar^2 L_rad = 3 G M m_p m_e^2 c^3, t_Salp L_rad = eps M c^2, and 3 < 8 sqrt(15)/pi^2 < 4"
+    },
+    {
+      "name": "quadrupole_chirp_ceiling_and_eccentricity_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict 1 < f(e_DP) < f(e_HT) and 2/5 < 2^(-6/5) < 1/2"
+    },
+    {
+      "name": "horizon_cell_entropy_merger_ceiling_and_gn_free_viscosity_ratio",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < 1 - 1/sqrt(2) < 3/10, 4/S_cell(q0) > 4, and G-free eta_H / s_H = hbar / (4 pi k_B) > 0"
+    },
+    {
+      "name": "upstream_qou_anchors_q0_and_sigmaT_exact_85dps",
+      "computed": "3.9280854e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Exact 85-dps match with #18978 QOU Form C sigma_T and heavy-quark q_0"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_20_observables",
+      "computed": "2.6886253e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent flint.arb (115 dps, with IVT enclosure on n=3 polytrope zero) vs mpmath (110 dps) across 20 observables (max_rad=5.93977e-104)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 174,
+  "computation": "qou-substrate-astro-and-gr-continuum-bridge",
+  "scriptFile": "qou_substrate_astro_and_gr_continuum_bridge_probe.py",
+  "scriptHash": "3682f80e04d3",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_astro_and_gr_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_astro_and_gr_continuum_bridge_probe.py"
+  },
+  "description": "F29 Wave 3 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge: discrete-substrate derivation of n=3 ultrarelativistic Fermi polytrope critical-mass coefficient, QOU Form C Thomson radiation-balance coupling & 960 mass ratio, spin-2 quadrupole GW chirp-mass ceiling & eccentricity enhancement, and discrete horizon cell entropy 4/S_cell(q0) + G-free viscosity-to-entropy ratio hbar/(4 pi k_B) (Newton's constant G honestly kept open as F26).",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f26_gravity_scale_boundary": {
+      "status": "OPEN_EXTERNAL_F26_INPUT",
+      "note": "Newton's gravitational constant G is NOT derived from QOU. All invariants in this bridge are exact G-independent QOU discrete-substrate continuum laws (or dimensionless Planck-unit coefficients); the 4 downstream astro/GR probes honestly flag CODATA-22 G as an open F26 external gravity-scale input."
+    },
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 20,
+      "max_flint_vs_mpmath_rel_diff": "2.6886253e-109",
+      "max_flint_rel_radius": "5.9397671e-104",
+      "polytrope_n3_order_68_vs_80_rel_diff": "8.1495367e-103"
+    },
+    "sympy_stage_t2_defects": {
+      "p1_fermi_sea_n3_polytrope_eos": 0,
+      "p1_polytrope_virial_n_minus_3_identity": 0,
+      "p1_iron_vs_co_196_169_ratio": 0,
+      "p2_qou_formC_thomson_sigma_T": 0,
+      "p2_radiation_luminosity_qou_formC": 0,
+      "p2_salpeter_timescale_product": 0,
+      "p3_symmetric_mass_ratio_amgm_deficit": 0,
+      "p3_quadrupole_gw_chirp_flux_law": 0,
+      "p3_eccentricity_circular_limit": 0,
+      "p4_horizon_area_entropy_mass_sq": 0,
+      "p4_horizon_smarr_2TS_eq_Mc2": 0,
+      "p4_horizon_qou_discrete_cell_bridge": 0,
+      "p4_horizon_gn_free_viscosity_entropy_ratio": 0
+    },
+    "upstream_qou_substrate_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "m_e_kg": "9.109383713900000000000000000000000000000000000000000000000000000000000000000000000001e-31",
+      "m_p_over_m_e": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_kg": "0.000000000000000000000000001672621925954074971682140000000000000000000000000000000000000000000000000000000000000"
+    },
+    "pillar1_fermi_sea_n3_polytrope_85dps": {
+      "n3_xi1": "6.896848619376960375454528187123121276972189114184943529563510118684484825312554196017",
+      "n3_minus_theta_prime_xi1": "0.04242975760445295167160002222784186064930402956241641899286977601552597656994417459286",
+      "n3_omega3_0": "2.018235950966228402812813170057969585302183202862202577717886005970707684353269150167",
+      "critical_mass_planck_unit_coeff_omega3_sqrt3pi_over_2": "3.097972127342281611428132442687589516083759732958544396865978811548197256876700011810",
+      "fe_over_co_critical_mass_ratio_169_196": "0.8622448979591836734693877551020408163265306122448979591836734693877551020408163265306"
+    },
+    "pillar2_formC_thomson_radiation_balance_85dps": {
+      "r_e_formC_m": "0.000000000000002817940320526836018001826881575521964970726894855462983732445951369082851746152145312",
+      "sigma_T_formC_m2": "6.652458705364380140722819676142452394995985712353670933509310930625952452450134728006e-29",
+      "kappa_rad_L_over_GM_W_s2_m_inv3": "94720976164.73588740319178539146592114893987591553947752550928116748560091762242007329",
+      "kappa_rad_Rinf_arm_W_s2_m_inv3": "94720976160.37418282034330471944881171302063727561628378397598375570799581933890898954",
+      "salpeter_G_invariant_m3_s_inv1_kg_inv1": "948844.9286816148586308480902507717902161421646455348422771785298109903038589070271671",
+      "radiation_to_degeneracy_960_ratio_8sqrt15_over_pi2": "3.139322054918380268981356574443967118307767621457767130302469243599118345385115764346"
+    },
+    "pillar3_spin2_quadrupole_gw_invariants_85dps": {
+      "chirp_mass_amgm_ceiling_2_pow_minus6_over_5": "0.4352752816480620695681350087398730494895627121740015241209297842533750088762390050942",
+      "quadrupole_flux_prefactor_32_over_5": "32/5",
+      "ecc_factor_B1913p16_e0p6171340": "11.85683668817043830875778954506334494196707602728288326653799516067163853421227487790",
+      "ecc_factor_J0737_3039_e0p087777023": "1.051543049918405981614094275233400443146032121212690024739137474211674863920805508553"
+    },
+    "pillar4_horizon_cells_and_gn_free_viscosity_85dps": {
+      "S_cell_q0": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "QOU_cells_per_nat_4_over_Scell": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+      "horizon_eta_over_s_SI_K_s": "0.0000000000006078312359759455368288863709856736739154469942635210784442741826528488375215274973483",
+      "horizon_eta_over_s_natural_1_over_4pi": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+      "equal_mass_merger_radiation_ceiling_1_minus_inv_sqrt2": "0.2928932188134524755991556378951509607151640623115259634116601310046337607689464805748",
+      "capture_to_horizon_ratio_27_16": "1.687500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "alpha_em_inv_0": {
+          "value": "137.035999177",
+          "uncertainty": "0.000000021",
+          "citation": "CODATA 2022 (NIST)"
+        },
+        "m_e_MeV": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "m_p_MeV": {
+          "value": "938.27208943",
+          "uncertainty": "0.00000029",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "PSR_B1913_16_eccentricity": {
+          "value": "0.6171334",
+          "citation": "Weisberg & Huang (ApJ 829, 2016) Hulse-Taylor binary pulsar timing"
+        },
+        "PSR_J0737_3039_eccentricity": {
+          "value": "0.087777023",
+          "citation": "Kramer et al. (PRX 11, 2021) Double Pulsar timing"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

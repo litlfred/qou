@@ -40,27 +40,30 @@ list).
 --      predicted-spectra, conj:schwinger-measure-computational-time.
 -/
 
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace QOU.AlgebraicSubstrate.DualFrameGaussianExponents
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
 /-- **M1 — lattice-Gaussian completion of the square.** The Gaussian
 exponent at the lattice point `t_j = uln + j·L`, with center
-`μ̂ = −L/2` and variance `σ² = L`, equals the atomic B-factor mass
+`μ̂ = −L/2` (`⅟(2 : K)`) and variance `σ² = L` (`L : Kˣ`), equals the atomic B-factor mass
 exponent `−L·j(j+1)/2 − j·uln` plus the `j`-independent translate
 constant `−(uln + L/2)²/(2L)`. This is the exact statement that the
 whole `u`-translate atomic continuum samples ONE Gaussian — the a.c.
 log-normal member. -/
-theorem lattice_gaussian_complete_square (L uln j : K) (hL : L ≠ 0)
-    (h2 : (2 : K) ≠ 0) :
-    -((uln + j * L) - (-(L / 2))) ^ 2 / (2 * L)
-      = (-(L * (j * (j + 1))) / 2 - j * uln)
-        + (-(uln + L / 2) ^ 2 / (2 * L)) := by
-  field_simp
-  ring
+theorem lattice_gaussian_complete_square (L : Kˣ) (uln j : K) :
+    -((uln + j * (L : K)) - (-((L : K) * ⅟(2 : K)))) ^ 2 * (⅟(2 : K) * (↑L⁻¹ : K))
+      = (-((L : K) * (j * (j + 1))) * ⅟(2 : K) - j * uln)
+        + (-(uln + (L : K) * ⅟(2 : K)) ^ 2 * (⅟(2 : K) * (↑L⁻¹ : K))) := by
+  linear_combination
+    -(j * uln + j * (L : K) * ⅟(2 : K)) * ((L : K) * (↑L⁻¹ : K)) * mul_invOf_self (2 : K)
+      - (j * uln + j * (L : K) * ⅟(2 : K) + j ^ 2 * (L : K) * ⅟(2 : K)) * L.mul_inv
 
 /-- **M2 — dual-mode moment shift.** For the complex shift `z = k + d`
 (`d` the dual-mode shift, `d·L = 2πi m` in the wall-side reading), the
@@ -70,23 +73,20 @@ exactly into (i) the mode-independent moment ladder `L·k(k−1)/2`,
 term `k·(d·L)` — an integer multiple of `2πi` in the wall-side
 reading, invisible to the exponential. The algebraic mechanism is
 `variance = lattice step`. -/
-theorem dual_mode_moment_shift (L k d : K) (h2 : (2 : K) ≠ 0) :
-    (k + d) * (-(L / 2)) + (k + d) ^ 2 * L / 2
-      = L * (k * (k - 1)) / 2 + (d * (-(L / 2)) + d ^ 2 * L / 2)
+theorem dual_mode_moment_shift (L k d : K) :
+    (k + d) * (-(L * ⅟(2 : K))) + (k + d) ^ 2 * L * ⅟(2 : K)
+      = L * (k * (k - 1)) * ⅟(2 : K) + (d * (-(L * ⅟(2 : K))) + d ^ 2 * L * ⅟(2 : K))
         + k * (d * L) := by
-  field_simp
-  ring
+  linear_combination (k * d * L) * mul_invOf_self (2 : K)
 
 /-- **M1 restated on the mass side** (rearrangement of
 `lattice_gaussian_complete_square`): the atomic mass exponent is the
 sampled Gaussian minus the translate constant — the form used when
 reading the continuum as samplings. -/
-theorem atomic_mass_exponent_eq_sampled_gaussian (L uln j : K)
-    (hL : L ≠ 0) (h2 : (2 : K) ≠ 0) :
-    -(L * (j * (j + 1))) / 2 - j * uln
-      = -((uln + j * L) - (-(L / 2))) ^ 2 / (2 * L)
-        - (-(uln + L / 2) ^ 2 / (2 * L)) := by
-  field_simp
-  ring
+theorem atomic_mass_exponent_eq_sampled_gaussian (L : Kˣ) (uln j : K) :
+    -((L : K) * (j * (j + 1))) * ⅟(2 : K) - j * uln
+      = -((uln + j * (L : K)) - (-((L : K) * ⅟(2 : K)))) ^ 2 * (⅟(2 : K) * (↑L⁻¹ : K))
+        - (-(uln + (L : K) * ⅟(2 : K)) ^ 2 * (⅟(2 : K) * (↑L⁻¹ : K))) := by
+  linear_combination -lattice_gaussian_complete_square L uln j
 
 end QOU.AlgebraicSubstrate.DualFrameGaussianExponents

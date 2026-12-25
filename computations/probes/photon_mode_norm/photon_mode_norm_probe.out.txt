@@ -1,0 +1,7 @@
+n=3: [Q,P]_00=I  [a,a*]_00=2*omega  <Q^2>=1/(2*omega)  <P^2>=omega/2  <2H>=omega
+n=4: [Q,P]_00=I  [a,a*]_00=2*omega  <Q^2>=1/(2*omega)  <P^2>=omega/2  <2H>=omega
+n=6: [Q,P]_00=I  [a,a*]_00=2*omega  <Q^2>=1/(2*omega)  <P^2>=omega/2  <2H>=omega
+P4: G0 = 2*alpha*omega/(3*pi)  (target 2*alpha*omega/(3*pi))
+P4: without N (N = 1), G0 = 4*alpha*omega**2/(3*pi) = (4*alpha/(3*pi)) * omega^2: prefactor doubled
+P5: int rho e^(-t w^2) dw = 1/(8*pi**(3/2)*t**(3/2))
+P1 P2 P3 P4 P5: all hold

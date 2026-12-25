@@ -11,7 +11,7 @@ import Mathlib.Tactic.LinearCombination
 # QOU.Mass.CyclotomicBoundaryKeystone — the Habiro-tail cyclotomic boundary at n = 5
 
 Formalizes the *finite forward direction* of `conj:cyclotomic-boundary-at-keystone`
-([`cyclotomic-boundary-at-keystone.md`](../../../mass-theory/cyclotomic-boundary-at-keystone.md))
+([`cyclotomic-boundary-at-keystone.md`](../../../mass-habiro-plancherel/cyclotomic-boundary-at-keystone.md))
 and the n = 6 non-cyclotomicity certificate, as far as is honestly provable.
 
 The binding `q`-deformation of the na-Stokes period `S(n) = Σ_{λ⊢n} dim_q(λ)`
@@ -190,8 +190,10 @@ theorem C6ℂ_eq (z : ℂ) : C6ℂ z = (C6core.map (Int.castRingHom ℂ)).eval z
 theorem C6_reciprocal (z : ℂ) (hz : z ≠ 0) :
     C6ℂ z = z ^ 4 * Ctilℂ (z + z⁻¹) := by
   simp only [C6ℂ, Ctilℂ]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*z^6 - 6*z^5*z⁻¹ - 12*z^5 - 4*z^4*z⁻¹^2 - 12*z^4*z⁻¹ - 10*z^4
+      - z^3*z⁻¹^3 - 4*z^3*z⁻¹^2 - 6*z^3*z⁻¹ - 2*z^3 - z^2*z⁻¹^2 - 4*z^2*z⁻¹ - 6*z^2 - z*z⁻¹ - 4*z
+      - 1) * (mul_inv_cancel₀ hz)
 
 /-- If `‖z‖ = 1` then `z + z⁻¹` is real (its imaginary part vanishes, since
     `z⁻¹ = conj z`).  Fully proved. -/
@@ -299,23 +301,23 @@ theorem C6core_offcircle_root :
   refine ⟨(y + w) / 2, ?_, ?_⟩
   · set z : ℂ := (y + w) / 2 with hz_def
     have hquad : z ^ 2 - y * z + 1 = 0 := by
-      rw [hz_def]; field_simp; linear_combination hw
+      rw [hz_def]; linear_combination hw / 4
     have hz0 : z ≠ 0 := by
       intro h; rw [h] at hquad; norm_num at hquad
     have hsum : z + z⁻¹ = y := by
       have : z * (z + z⁻¹) = z * y := by
-        field_simp; linear_combination hquad
+        rw [mul_add, mul_inv_cancel₀ hz0]; linear_combination hquad
       exact mul_left_cancel₀ hz0 this
     rw [C6_reciprocal z hz0, hsum, hy_root, mul_zero]
   · intro hnorm
     set z : ℂ := (y + w) / 2 with hz_def
     have hquad : z ^ 2 - y * z + 1 = 0 := by
-      rw [hz_def]; field_simp; linear_combination hw
+      rw [hz_def]; linear_combination hw / 4
     have hz0 : z ≠ 0 := by
       intro h; rw [h] at hquad; norm_num at hquad
     have hsum : z + z⁻¹ = y := by
       have : z * (z + z⁻¹) = z * y := by
-        field_simp; linear_combination hquad
+        rw [mul_add, mul_inv_cancel₀ hz0]; linear_combination hquad
       exact mul_left_cancel₀ hz0 this
     have him := unit_circle_sum_real z hnorm
     rw [hsum] at him

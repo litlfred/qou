@@ -60,7 +60,6 @@ theorem contractLeft_assoc_coevalFree :
         (TensorProduct.assoc R _ _ _).symm.toLinearMap ∘ₗ
           (coevalFree V).lTensor (Module.Dual R V) =
       (TensorProduct.lid R _).symm.toLinearMap ∘ₗ (TensorProduct.rid R _).toLinearMap := by
-  classical
   apply TensorProduct.ext
   apply (Module.Free.chooseBasis R V).dualBasis.ext; intro j; apply LinearMap.ext_ring
   rw [LinearMap.compr₂_apply, LinearMap.compr₂_apply, TensorProduct.mk_apply]
@@ -76,7 +75,6 @@ theorem contractLeft_assoc_coevalFree' :
     (contractLeft R V).lTensor _ ∘ₗ
         (TensorProduct.assoc R _ _ _).toLinearMap ∘ₗ (coevalFree V).rTensor V =
       (TensorProduct.rid R _).symm.toLinearMap ∘ₗ (TensorProduct.lid R _).toLinearMap := by
-  classical
   apply TensorProduct.ext
   apply LinearMap.ext_ring; apply (Module.Free.chooseBasis R V).ext; intro j
   rw [LinearMap.compr₂_apply, LinearMap.compr₂_apply, TensorProduct.mk_apply]

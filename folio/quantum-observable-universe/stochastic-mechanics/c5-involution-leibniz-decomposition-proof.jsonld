@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-c5-involution-leibniz-decomposition"
   ],
+  "leanRef": "qou:QOU.BraidKnot.c5_decomposition_via_quantum_two",
   "text": "c5-involution-leibniz-decomposition-proof.md",
   "provenance": "authored"
 }

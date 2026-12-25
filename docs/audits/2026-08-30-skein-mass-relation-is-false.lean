@@ -85,18 +85,23 @@
 
   The `rintro`/`nlinarith` proof this file used to carry moved verbatim into
   `skein_pnd_identity_false`; nothing was lost by deleting it here.
+
+  ## 2026-12-11 — the decimal `q` was retired, so the guard is now symbolic
+
+  `substrate_q := 1.1097` (a stale muon-pin decimal) and the decimal proof
+  `skein_pnd_identity_false` are archived in fsh-guts,
+  `retired-lean/hadronic-mass-data-2026-12-11/` (owner card 2026-12-11, "Restate
+  symbolic, retire windows").  The surviving Lean is the exact criterion
+  `QOU.HadronicMass.skein_pnd_identity_iff_quartic`: the instantiation holds iff
+  `q^{1/2}` is a root of `m_p s⁴ − m_d s³ + m_d s − m_n`.  At the CODATA masses
+  that quartic's only positive root is `q ≈ 1.17296`, 5.7 % from `q₀`, so the
+  refutation is now prose; the guard below checks that the criterion is present.
 -/
-import QOU.HadronicMass
+import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 
-open QOU.HadronicMass QOU.MassDerivation in
-/-- **Guard: the refutation survived the class's removal.**
-
-`SkeinMassRelationHolds` asserted `q·m_p − q⁻¹·m_n = (√q − 1/√q)·m_d`, which
-is false at the file's own constants — LHS `194.5164`, RHS `195.3202`, `0.41 %`
-apart, against a `1e-3 MeV` sibling tolerance.  The class is gone; the
-inequality is proved in the library file, and this restatement fails to
-elaborate if that ever stops being true. -/
-theorem skein_pnd_identity_false_guard :
-    substrate_q * proton_mass_MeV - substrate_q⁻¹ * neutron_mass_MeV ≠
-      (substrate_q ^ (1/2 : ℝ) - substrate_q ^ (-(1/2 : ℝ))) * deuteron_mass_MeV :=
-  skein_pnd_identity_false
+open QOU.HadronicMass in
+/-- **Guard: the exact criterion for the (p, n, d) instantiation is present.** -/
+theorem skein_pnd_identity_false_guard (q mp mn md : ℝ) (hq : 0 < q) :
+    q * mp - q⁻¹ * mn = (q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))) * md ↔
+      mp * (q ^ (1/2 : ℝ)) ^ 4 - md * (q ^ (1/2 : ℝ)) ^ 3 + md * q ^ (1/2 : ℝ) - mn = 0 :=
+  skein_pnd_identity_iff_quartic q mp mn md hq

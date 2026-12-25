@@ -7,24 +7,16 @@ $$
 $$
 The first homology of that one-boundary Seifert surface has rank $(r-1)(s-1)$, twice its genus.
 
-**(ii)** *Fiber degree.* The maximum fiber degree for $T_{r, p^k}$ on $\Sigma_g$ is:
+**(ii)** *Fiber degree.* Let $p$ be a prime that does not divide $r$, so that $T_{r, p^k}$ is a knot. The maximum fiber degree for $T_{r, p^k}$ on $\Sigma_g$ is:
 $$
   k_{\max}(r, p, g)
   = \max\!\left\{k : \frac{(r-1)(p^k - 1)}{2} \leq g\right\}
 $$
 
-**(iii)** *Rank bound.* The Jones evaluations of the embeddable torus knots on the irreducible characters of $H_2(q)$ and $H_3(q)$ form a block matrix of rank at most $4$ for every $q$, so they do not span the $5$-dimensional space of irrep characters. (Corrected 2026-12-04: this item previously claimed completeness, which is false; Lean `QOU.BringsSurface.TorusEvaluationBlockRank`.)
+**(iii)** *Rank bound.* Let $g \leq 5$. The Jones evaluations of the torus knots on at most three strands that embed on $\Sigma_g$, on the irreducible characters of $H_2(q)$ and $H_3(q)$, form a block matrix of rank at most $4$ for every $q$, so they do not span the $5$-dimensional space of irrep characters. The two-strand block has $2$ columns, and at most two three-strand knots embed ($T_{3,4}$ and $T_{3,5}$). From $g = 6$ the knot $T_{3,7}$ embeds as well and the three-strand block can reach rank $3$.
 
-**(iv)** *Genus 4 is forced.* Assume that $T_{2,3}$ and $T_{2,9}$ are embeddable on $\Sigma_g$ and $T_{2,11}$ is not. Then $g = 4$ and $\chi(\Sigma_g) = -6$, and the embeddable torus knots are exactly $T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}$.
+**(iv)** *Genus 4 is forced.* Assume that $T_{2,3}$ and $T_{2,9}$ are embeddable on $\Sigma_g$ and $T_{2,11}$ is not. Then $g = 4$ and $\chi(\Sigma_g) = -6$, and the embeddable torus knots $T_{r,s}$ with $2 \le r < s$ are exactly $T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}$.
 
 See [Table 1](#tbl:cohomological-embedding-table1-data).
-
-The cohomology of $\Sigma_4$ admits a knot basis:
-$$
-  H^*(\Sigma_4)
-  = \underbrace{H^0 \oplus H^2}_{\dim 2} \oplus \underbrace{H^{1,0}}_{\dim 4} \oplus \underbrace{H^{0,1}}_{\dim 4}
-$$
-
-See [Table 2](#tbl:cohomological-embedding-table2-data).
 
 The $6$ embeddable knots do not form a basis of the $5$-dimensional space of irrep characters: by (iii) their evaluations span at most $4$ dimensions.

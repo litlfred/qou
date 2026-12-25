@@ -33,10 +33,10 @@ print("R^2 at c=1/2 =", R2h.tolist())
 tr = sp.simplify(R2h.trace())
 print("trace =", tr, "; trace = -12 iff kappa^2 =", sp.solve(sp.Eq(tr, -12), kappa**2))
 
-mp.mp.dps = 50
-from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (default), 50 digits
-q0 = mp.mpf(Q_50_DIGIT_STR)
-k2 = 9 * mp.log(q0) ** 2 / (4 * mp.pi ** 2)
-print("q0 (proton pin) =", mp.nstr(q0, 20))
-print("k^2 at q0 = 9 (ln q0)^2 / (4 pi^2) =", mp.nstr(k2, 20), "; k =", mp.nstr(mp.sqrt(k2), 20))
-print("q needed for k = 2: exp(+-4 pi/3) =", mp.nstr(mp.exp(4 * mp.pi / 3), 20), mp.nstr(mp.exp(-4 * mp.pi / 3), 20))
+with mp.workdps(max(50, mp.mp.dps)):
+    from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (default), 50 digits
+    q0 = mp.mpf(Q_50_DIGIT_STR)
+    k2 = 9 * mp.log(q0) ** 2 / (4 * mp.pi ** 2)
+    print("q0 (proton pin) =", mp.nstr(q0, 20))
+    print("k^2 at q0 = 9 (ln q0)^2 / (4 pi^2) =", mp.nstr(k2, 20), "; k =", mp.nstr(mp.sqrt(k2), 20))
+    print("q needed for k = 2: exp(+-4 pi/3) =", mp.nstr(mp.exp(4 * mp.pi / 3), 20), mp.nstr(mp.exp(-4 * mp.pi / 3), 20))

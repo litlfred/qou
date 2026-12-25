@@ -1,19 +1,17 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T11:17:27.794642+00:00",
-  "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 11,
+  "computedAt": "2026-12-16T07:30:48.325702+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 6,
   "computation": "molecular-experimental-refs",
   "scriptFile": "molecular_experimental_refs.py",
-  "scriptHash": "77efe44c3bd3",
-  "scriptCommitSha": "bd1bdfe0583787dcbaaaa0a6d7b40a50159cdfb6",
+  "scriptHash": "93f82812ea4b",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -21,8 +19,17 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/molecular_experimental_refs.py"
+    ],
+    "reproduce": "python3 -u computations/molecular_experimental_refs.py"
   },
   "description": "Experimental molecular comparison references (bond dissociation energies, benzene bond lengths, benzene resonance energy) — the single source of truth for the :val-pinned literals in the molecular-construction .md blocks. All values are experimental (NIST / standard), NOT derived from q₀. De-hardcodes the inline literals flagged in organic-chem-redo WS-B (B1).",
   "data": {

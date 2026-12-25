@@ -31,6 +31,7 @@ export default proposition({
     "effective-resistance",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): the module-by-stratum table in `MathlibExt.Electrical.ConstructiveStrataClassification` records it as bookkeeping." },
     {
       kind: "status",
       date: "2026-12-01",

@@ -1,0 +1,24 @@
+F2b: per labelling, q = q0
+  none_nnpp: p0=0.804722 d_aa=0.00174056 d_ap=0.0259968 d_an=0.0275635
+  none_npnp: p0=0.795132 d_aa=0.00195986 d_ap=0.0277906 d_an=0.029467
+  none_nppn: p0=0.83116 d_aa=0.00118154 d_ap=0.020441 d_an=0.0216656
+  none_pnnp: p0=0.799003 d_aa=0.0017714 d_ap=0.0258671 d_an=0.0274231
+  none_pnpn: p0=0.833572 d_aa=0.0010409 d_ap=0.0183587 d_an=0.0194524
+  none_ppnn: p0=0.828792 d_aa=0.00106644 d_ap=0.0180333 d_an=0.0191038
+  positive_nnpp: p0=1.33686 d_aa=0.0266479 d_ap=-0.115752 d_an=-0.122903
+  positive_npnp: p0=1.28309 d_aa=0.0149408 d_ap=-0.0819821 d_an=-0.0870033
+  positive_nppn: p0=1.05089 d_aa=0.0021153 d_ap=-0.0181428 d_an=-0.0192081
+  positive_pnnp: p0=1.2796 d_aa=0.0118608 d_ap=-0.0702123 d_an=-0.0744889
+  positive_pnpn: p0=1.03414 d_aa=0.00174552 d_ap=0.000433079 d_an=0.000539712
+  positive_ppnn: p0=0.974788 d_aa=0.00591246 d_ap=0.0404335 d_an=0.0430671
+  negative_nnpp: p0=1.16461 d_aa=0.00482818 d_ap=-0.0165023 d_an=-0.017395
+  negative_npnp: p0=1.07697 d_aa=0.00589985 d_ap=0.0229364 d_an=0.0245171
+  negative_nppn: p0=0.895724 d_aa=0.0158051 d_ap=0.0801538 d_an=0.0852869
+  negative_pnnp: p0=1.09085 d_aa=0.00538678 d_ap=0.0199386 d_an=0.0213297
+  negative_pnpn: p0=0.895381 d_aa=0.0162972 d_ap=0.0826914 d_an=0.0879801
+  negative_ppnn: p0=0.819145 d_aa=0.0320628 d_ap=0.121577 d_an=0.129311
+F2b max |delta| = 0.129311; pass = False
+F2c: q scan, bonded no-lift alpha word (uniform labelling average)
+  q0^(1/2): ln q=0.0521704 p0=0.880733 d_aa=0.000276317 d/ln^2q=0.101522
+  q0: ln q=0.104341 p0=0.816013 d_aa=0.00140827 d/ln^2q=0.129354
+  q0^2: ln q=0.208681 p0=1.02954 d_aa=0.989886 d/ln^2q=22.731

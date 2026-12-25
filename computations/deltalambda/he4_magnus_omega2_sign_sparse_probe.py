@@ -79,6 +79,13 @@ Magnus-wall audit (2026-08-29), qou-v7ro/#6077 (sign convention), qou-oppb (⁴H
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import datetime as _dt
 import hashlib
@@ -627,7 +634,7 @@ def pairing_for_word(gens, n_strands, log_prefix="", a_baseline_sign=None, worke
         n_hcheck_measured += 1
         done += 1
         if ckpt_fh is not None:
-            ckpt_fh.write(json.dumps({**row, "_st": _ck_stamp}) + "\n")
+            ckpt_fh.write(json.dumps({**row, "_st": _ck_stamp}, default=_mpf_strict_json_default) + "\n")
             ckpt_fh.flush()
             os.fsync(ckpt_fh.fileno())
         el = time.time() - t0
@@ -920,9 +927,7 @@ def run_he4(workers=1, checkpoint=None, refresh_committed=False):
     from witness_base import WitnessBuilder as _WB
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
     out = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(witness, fh, indent=1)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
 
     print(f"\nq0={mp.nstr(Q0,17)}  ⁴He word: {mult}  ({len(gens)} crossings, 12 strands, H₁₂)")
     print(f"P_control (ρ=I, must be 0) = {mp.nstr(P_ctrl,6)} -> vanishes: {ctrl_ok}")

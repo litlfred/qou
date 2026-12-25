@@ -24,6 +24,13 @@ Phase A.3 of issue #522.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 import json
@@ -379,8 +386,34 @@ def main():
 
     P = L0 * R1                                # 180 x 180
 
+    def _fast_matmul(A: mp.matrix, B: mp.matrix) -> mp.matrix:
+        try:
+            import flint
+        except ImportError:
+            return A * B
+        work_dps = mp.mp.dps + 15
+        old_dps = flint.ctx.dps
+        flint.ctx.dps = work_dps
+        try:
+            a_mat = flint.arb_mat(
+                A.rows, A.cols,
+                [flint.arb(mp.nstr(A[i, j], work_dps)) for i in range(A.rows) for j in range(A.cols)],
+            )
+            b_mat = flint.arb_mat(
+                B.rows, B.cols,
+                [flint.arb(mp.nstr(B[i, j], work_dps)) for i in range(B.rows) for j in range(B.cols)],
+            )
+            c_mat = a_mat * b_mat
+            out_m = mp.matrix(A.rows, B.cols)
+            for i in range(A.rows):
+                for j in range(B.cols):
+                    out_m[i, j] = mp.mpf(c_mat[i, j].str(work_dps, radius=False))
+            return out_m
+        finally:
+            flint.ctx.dps = old_dps
+
     # Verify P^2 = P (it should, since R1 L0 = I).
-    P2 = P * P
+    P2 = _fast_matmul(P, P)
     err_P = mp.mpf(0)
     for i in range(dim_A1):
         for j in range(dim_A1):
@@ -420,8 +453,8 @@ def main():
         for i in range(dim_A1):
             for j in range(dim_A1):
                 phi[i, j] = mp.mpf((i * 7 + j * 11 + s) % 97 - 48) / 100
-        t1 = P * phi * P
-        t2 = P * t1 * P
+        t1 = _fast_matmul(_fast_matmul(P, phi), P)
+        t2 = _fast_matmul(_fast_matmul(P, t1), P)
         for i in range(dim_A1):
             for j in range(dim_A1):
                 err_tau = max(err_tau, abs(t2[i, j] - t1[i, j]))
@@ -433,6 +466,7 @@ def main():
     # ------------------------------------------------------------------
     witness = {
         "computation": "tau-hat-n-proton-realisation",
+        "auditOnly": "docs/audits/2026-05-03-tau-hat-n-proton-realisation.md",
         "description": (
             "Numerical realisation of the descent involution "
             "tau_hat_0 = ell_0 . d_1 acting on End_C(A_1) at A=1 "
@@ -448,7 +482,7 @@ def main():
         "verdict": "full-realisation",
         "stage": "complete",
         "parameters": {
-            "q0": float(Q0),
+            "q0": fmt(Q0),
             "mp_dps": mp.mp.dps,
             "A": 1,
         },
@@ -508,7 +542,7 @@ def main():
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n[witness] -> {out}")
 
 

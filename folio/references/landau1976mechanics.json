@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "landau1976mechanics",
+  "type": "book",
+  "title": "Mechanics",
+  "author": [{ "family": "Landau", "given": "Lev D." }, { "family": "Lifshitz", "given": "Evgeny M." }],
+  "edition": "3rd",
+  "publisher": "Pergamon Press",
+  "publisher-place": "Oxford",
+  "collection-title": "Course of Theoretical Physics",
+  "volume": 1,
+  "issued": { "date-parts": [[1976]] },
+  "note": "Section 13, Reduced mass. Section number recalled, not re-checked against the book."
+}

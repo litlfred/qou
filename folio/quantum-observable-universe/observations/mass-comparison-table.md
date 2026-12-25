@@ -24,25 +24,25 @@ See [Table 2](#tbl:mass-comparison-table-table2-data).
 
 † **Tautological under the LO chain.** The proton, neutron, and $n$-$p$ split rows return the CODATA inputs because the LO formula collapses to $Z m_p + N m_n$ (no binding correction).
 
-#### FULL $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)
+**FULL $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)**
 
 Per [Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md), the framework evaluates the $\beta$-decay Q-value from the electron scale $m_e$ and proton-anchored $q_0$ alone:
 
 $$
 \boxed{
-\mathfrak{Q}_\beta^{\Delta} = \Bigl|\tfrac{h^2}{2} - h\,z\Bigr|\,\frac{m_e}{q_0(q_0-1)(1-\hbar_q^2)} \approx {{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S | precision: 4 }} \text{ MeV}
+\mathfrak{Q}_\beta^{\Delta} = \bigl|\mathrm{tr}_M(\Delta)\bigr|\,\frac{m_e}{q_0(q_0-1)(1-\hbar_q^2)} \approx 0.9386 \text{ MeV}
 }
 $$
 
-with $h = q_0 - q_0^{-1}$, $\hbar_q = 1 - q_0^{-1}$, and $z = q_0^3/(q_0^2+1) \approx {{ qou.computations.master-atlas-80dps.data.anchors.markov_z_proton_80dps | precision: 6 }}$. Using the tower-summed $E_0$ (the order-zero form $m_e/(q_0(q_0-1))$ gives $0.4447$ MeV), this Markov-trace $\Delta$ evaluation sits at $-42.59\%$ ($-333.2$ keV) relative to CODATA ${{ qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.exp | precision: 4 }}$ MeV; no $c_k$ correction ladder at $z = q^3/(q^2+1)$ has yet been derived, and a cosine factor cannot exceed $1$ ([cos-resummation](#prop:q-beta-cos-resummation)).
+where $\Delta$ is the neutron–proton difference of the full-twist nucleon words of [the counit closed form](#prop:qbeta-counit-closed-form), $\mathrm{tr}_M(\Delta) = \tfrac{h}{4}\bigl(2h^4 + h^2 - 2 + (h^5 - 5h^3 - 10h)z - (h^6 + 9h^4 + 14h^2 + 2)z^2\bigr)$, with $h = q_0 - q_0^{-1}$, $\hbar_q = 1 - q_0^{-1}$, and $z = q_0^3/(q_0^2+1) \approx {{ qou.computations.master-atlas-80dps.data.anchors.markov_z_proton_80dps | precision: 6 }}$. Using the tower-summed $E_0$ (the order-zero form $m_e/(q_0(q_0-1))$ gives $0.9294$ MeV), this Markov-trace $\Delta$ evaluation sits at $+19.98\%$ ($+156.3$ keV) relative to CODATA ${{ qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.exp | precision: 4 }}$ MeV; no $c_k$ correction ladder at $z = q^3/(q^2+1)$ has yet been derived.
 
-The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta^{\mathrm{scored}} = |\varepsilon_{\mathrm{flavour}}(V^3)|\,E_0 \approx {{ qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred | precision: 4 }}$ MeV (${{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct | precision: 4 }}\%$) and $\mathfrak{m}_n - \mathfrak{m}_p \approx {{ qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4 }}$ MeV ($-35.33\%$). On the $\Delta$ evaluation above (${{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S | precision: 4 }}$ MeV), $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.9601$ MeV ($-25.77\%$ relative to CODATA ${{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5 }}$ MeV).
+The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta^{\mathrm{scored}} = |\varepsilon_{\mathrm{flavour}}(V^3)|\,E_0 \approx {{ qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred | precision: 4 }}$ MeV (${{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct | precision: 4 }}\%$) and $\mathfrak{m}_n - \mathfrak{m}_p \approx {{ qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4 }}$ MeV ($-35.33\%$). On the $\Delta$ evaluation above ($0.9386$ MeV), $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 1.4496$ MeV ($+12.08\%$ relative to CODATA ${{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5 }}$ MeV).
 
-*Coordinate-sum Form A ($z = 1$ comparison).* Evaluating $\varepsilon$ at $z = 1$ gives $m_e\,|q_0^2 - 2q_0 - 1|\,(q_0 + 1)/(2 q_0^3) \approx 0.7836$ MeV ($+0.168\%$, $m_n - m_p \approx 1.295$ MeV); because $z = 1$ does not satisfy $y_{(1^3)}(z) = 0$, it serves only as an algebraic comparison.
+*Coordinate-sum Form A.* The coordinate sum $\varepsilon$ gives $m_e\,(q_0 + 1)\,|P_{12}(q_0)|/(4 q_0^8) \approx 1.4285$ MeV, with $P_{12}$ as in [the counit closed form](#prop:qbeta-counit-closed-form) ($+82.59\%$, $m_n - m_p \approx 1.939$ MeV); because $\varepsilon$ does not annihilate the three-row ideal $J_{(1^3)}$, it serves only as an algebraic comparison.
 
 *Light nuclei (from multi-body Skein).* 
 
-All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../mass-endomorphism/recomputed-low-isotope-mass-table.md)).
+All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
 
 See [Table 3](#tbl:mass-comparison-table-table3-data).
 
@@ -58,5 +58,5 @@ The hecke-engine provides exact Skein polynomial evaluations at $q_0$ for 47 iso
 
 See [Table 4](#tbl:mass-comparison-table-table4-data).
 
-The $F_{\mathrm{Pauli}}$ factor remains $O(1)$ across all isotopes and encodes the Pauli exclusion statistical weight. The $\ln|P|$ column records the transfer matrix Skein polynomial evaluated at $q_0$. Neither field maps linearly to $B/A$ or mass in MeV.
+The $F_{\mathrm{Pauli}}$ column is the ratio $\chi_{(1^A)}/\chi_{(A)}$ of the two one-dimensional characters on the nucleus element, $(-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$: it is $\pm 1$ when $Z = N$ and a power of $q$ otherwise. The $\ln|P|$ column records the transfer matrix Skein polynomial evaluated at $q_0$. Neither field maps linearly to $B/A$ or mass in MeV.
 

@@ -40,7 +40,8 @@ vacuum `δ⁻¹ e_0` on two strands, and `capEmb` of a standard object two stran
 Not proved here: the rectangular hom spaces `Hom(m, n)` for `m ≠ n`. Moving between strand
 numbers is again done through the cup–cap corner.
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring; the list of
+simple objects is over a local ring, see `TLCupCap.exists_simple_not_mvn_std`.
 
 -- Ref: [jones1983] Index for subfactors, §4 (the basic construction and `e x e = E(x) e`).
 -- Ref: [leitner2026] the Temperley–Lieb chapter (bean `hkmt`).
@@ -50,18 +51,19 @@ namespace QOU.HeckeTemperleyLieb.TLNegligible
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLCable QOU.HeckeTemperleyLieb.TLSemisimpleQuotient
+open QOU.HeckeTemperleyLieb.TLVacuumRow (LevelRoot)
 open QOU.HeckeTemperleyLieb.TLCupCap
 
 /-! ## Standard objects with labels below `k` -/
 
 section Std
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- **The standard objects with labels below `k`** on `N + 1` strands. -/
 inductive StdLt (k : ℕ) : (N : ℕ) → TLFin K δ N → Prop
   | jw (m : ℕ) (hm : m + 1 ≤ k) : StdLt k m (jw δ m)
-  | vac : StdLt k 1 (δ⁻¹ • e K δ adjFin (Fin.last 0))
+  | vac : StdLt k 1 (Ring.inverse δ • e K δ adjFin (Fin.last 0))
   | cap {n : ℕ} {s : TLFin K δ n} : StdLt k n s → StdLt k (n + 1 + 1) (capEmb δ n s)
 
 /-- Below `k + 1` strands every standard object has labels below `k`. -/
@@ -78,7 +80,7 @@ end Std
 
 section Quotient
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- `x` is negligible: `τ(x y) = 0` for every `y`. -/
 def Negl (n : ℕ) (x : TLFin K δ n) : Prop := ∀ y, T.τ n (x * y) = 0
@@ -157,15 +159,15 @@ theorem capEmb_sub (n : ℕ) (a b : TLFin K δ n) :
 /-- **`capEmb a` is negligible iff `a` is**, with no nondegeneracy hypothesis. -/
 theorem negl_capEmb_iff (hε : δ * ε = 1) {n : ℕ} (a : TLFin K δ n) :
     Negl T (n + 1 + 1) (capEmb δ n a) ↔ Negl T n a := by
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
-  have hε0 : ε ≠ 0 := right_ne_zero_of_mul_eq_one hε
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
   constructor
   · intro h y
     have h1 := tau_capEmb T n (a * y)
     rw [capEmb_mul δ hδ, h] at h1
-    rcases mul_eq_zero.mp h1.symm with h2 | h2
-    · exact absurd h2 (inv_ne_zero hδ)
-    · exact (mul_eq_zero.mp h2).resolve_left hε0
+    calc T.τ n (a * y) = δ * (δ * (Ring.inverse δ * (ε * T.τ n (a * y)))) := by
+          rw [← mul_assoc δ (Ring.inverse δ), Ring.mul_inverse_cancel δ hδ, one_mul, ← mul_assoc,
+            hε, one_mul]
+      _ = 0 := by rw [← h1, mul_zero, mul_zero]
   · intro h z
     have hE : capEmb δ n a = capEmb δ n 1 * capEmb δ n a * capEmb δ n 1 := by
       rw [← capEmb_mul δ hδ, ← capEmb_mul δ hδ, one_mul, mul_one]
@@ -184,7 +186,7 @@ theorem coe_capEmb_eq_iff (hε : δ * ε = 1) {n : ℕ} (a b : TLFin K δ n) :
 theorem mvn_coe_capEmb (hε : δ * ε = 1) {n : ℕ} {f s : TLFin K δ n}
     (h : MvN (f : Q T n) (s : Q T n)) :
     MvN (capEmb δ n f : Q T (n + 1 + 1)) (capEmb δ n s : Q T (n + 1 + 1)) := by
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
   obtain ⟨hf, hs, a, b, ha, hb, hab, hba⟩ := h
   obtain ⟨a, rfl⟩ := coe_surj T a
   obtain ⟨b, rfl⟩ := coe_surj T b
@@ -200,6 +202,12 @@ theorem inclIter_genIdeal (r m : ℕ) {u : TLFin K δ r} (hu : u ∈ genIdeal K 
   | zero => exact hu
   | succ m ih => exact incl_genIdeal δ (r + m) ih
 
+end Quotient
+
+section QuotientField
+
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
+
 /-- From `k + 1` strands up, `1` is congruent to an element of the ideal of the generators. -/
 theorem exists_unit_mod {k : ℕ} (hS : ∀ m ≤ k, JWSpec δ m) (htop : T.τ k (jw δ k) = 0)
     (N : ℕ) (hN : k ≤ N) :
@@ -210,19 +218,19 @@ theorem exists_unit_mod {k : ℕ} (hS : ∀ m ≤ k, JWSpec δ m) (htop : T.τ k
   exact jw_negligible_up T (hS k le_rfl) htop j
 
 /-- The vacuum on two strands is not negligible. -/
-theorem vac_not_negl (hε : δ * ε = 1) :
-    ¬ Negl T 1 (δ⁻¹ • e K δ adjFin (Fin.last 0)) := by
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
-  have hε0 : ε ≠ 0 := right_ne_zero_of_mul_eq_one hε
+theorem vac_not_negl [Nontrivial K] (hε : δ * ε = 1) :
+    ¬ Negl T 1 (Ring.inverse δ • e K δ adjFin (Fin.last 0)) := by
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hε0 : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
   intro h
   have h1 := h 1
   have h2 := T.tr_markov 0 1
   rw [map_one, one_mul, T.tr_one, mul_one] at h2
   rw [mul_one, map_smul, h2, smul_eq_mul] at h1
-  exact mul_ne_zero (inv_ne_zero hδ) hε0 h1
+  exact ((isUnit_ringInverse.mpr hδ).mul hε0).ne_zero h1
 
 /-- **No standard object with labels below `k` is negligible.** -/
-theorem stdLt_not_negl (hε : δ * ε = 1) {k : ℕ}
+theorem stdLt_not_negl [Nontrivial K] (hε : δ * ε = 1) {k : ℕ}
     (hτ : ∀ m, m + 1 ≤ k → JWSpec δ m ∧ T.τ m (jw δ m) ≠ 0)
     {N : ℕ} {s : TLFin K δ N} (hs : StdLt δ k N s) : ¬ Negl T N s := by
   induction hs with
@@ -232,17 +240,18 @@ theorem stdLt_not_negl (hε : δ * ε = 1) {k : ℕ}
   | vac => exact vac_not_negl T hε
   | cap _ ih => rwa [negl_capEmb_iff T hε]
 
-theorem stdLt_ne_zero (hε : δ * ε = 1) {k : ℕ}
+theorem stdLt_ne_zero [Nontrivial K] (hε : δ * ε = 1) {k : ℕ}
     (hτ : ∀ m, m + 1 ≤ k → JWSpec δ m ∧ T.τ m (jw δ m) ≠ 0)
     {N : ℕ} {s : TLFin K δ N} (hs : StdLt δ k N s) : (s : Q T N) ≠ 0 := by
   rw [Ne, coe_eq_zero_iff]; exact stdLt_not_negl T hε hτ hs
 
-/-- **Completeness of the simples in the semisimplified tower, on every number of strands.** -/
-theorem simple_mvn_stdLt (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec δ m)
+/-- **Completeness of the simples in the semisimplified tower, on every number of strands**, over a
+local ring. -/
+theorem simple_mvn_stdLt [IsLocalRing K] (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec δ m)
     (hnd : ∀ m, m + 1 ≤ k → Nondegenerate T m) (htop : T.τ k (jw δ k) = 0)
     (N : ℕ) (φ : Q T N) (hφ : IsSimpleIdem K φ) :
     ∃ s, StdLt δ k N s ∧ MvN φ (s : Q T N) := by
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
   induction N using Nat.strong_induction_on with
   | _ N ih =>
   by_cases hNk : N + 1 ≤ k
@@ -270,22 +279,22 @@ theorem simple_mvn_stdLt (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec
         rw [level_zero δ u, aug_eq_zero_of_mem_genIdeal hu, zero_smul]
       rw [hφu, h1, RingCon.coe_zero, mul_zero]
     · -- two strands: the vacuum
-      have hE : (δ⁻¹ • e K δ adjFin (Fin.last 0)) * (δ⁻¹ • e K δ adjFin (Fin.last 0)) =
-          δ⁻¹ • e K δ adjFin (Fin.last 0) := by
-        rw [smul_mul_smul_comm, e_sq', smul_smul, mul_assoc, inv_mul_cancel₀ hδ, mul_one]
-      have hJ : φ ∈ J K ((δ⁻¹ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
+      have hE : (Ring.inverse δ • e K δ adjFin (Fin.last 0)) * (Ring.inverse δ • e K δ adjFin (Fin.last 0)) =
+          Ring.inverse δ • e K δ adjFin (Fin.last 0) := by
+        rw [smul_mul_smul_comm, e_sq', smul_smul, mul_assoc, Ring.inverse_mul_cancel δ hδ, mul_one]
+      have hJ : φ ∈ J K ((Ring.inverse δ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
         rw [hφu]
-        exact J_mul_left _ _ (coe_J T (J_smul (inv_ne_zero hδ) (genIdeal_le_J δ 0 hu)))
-      have hEQ : ((δ⁻¹ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) *
-          ((δ⁻¹ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) =
-          ((δ⁻¹ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
+        exact J_mul_left _ _ (coe_J T (J_smul (isUnit_ringInverse.mpr hδ) (genIdeal_le_J δ 0 hu)))
+      have hEQ : ((Ring.inverse δ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) *
+          ((Ring.inverse δ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) =
+          ((Ring.inverse δ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
         rw [← RingCon.coe_mul, hE]
       obtain ⟨g, hφg, hgE⟩ := exists_mvn_corner hφ hEQ hJ
       have hgs := IsSimpleIdem.of_mvn hφ hφg
       obtain ⟨z, rfl⟩ := coe_surj T g
       obtain ⟨c, hc⟩ := corner_one δ z
-      have hg : (z : Q T 1) = (δ⁻¹ * c) •
-          ((δ⁻¹ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
+      have hg : (z : Q T 1) = (Ring.inverse δ * c) •
+          ((Ring.inverse δ • e K δ adjFin (Fin.last 0) : TLFin K δ 1) : Q T 1) := by
         rw [← hgE, ← RingCon.coe_mul, ← RingCon.coe_mul, ← coe_smul', smul_mul_assoc,
           smul_mul_smul_comm, hc, smul_smul, smul_smul]
         congr 2; ring
@@ -294,7 +303,7 @@ theorem simple_mvn_stdLt (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec
     · -- `n + 3` strands: through the cup–cap corner
       have hJ : φ ∈ J K ((capEmb δ n 1 : TLFin K δ (n + 1 + 1)) : Q T (n + 1 + 1)) := by
         rw [hφu, capEmb_one]
-        exact J_mul_left _ _ (coe_J T (J_smul (inv_ne_zero hδ) (genIdeal_le_J δ (n + 1) hu)))
+        exact J_mul_left _ _ (coe_J T (J_smul (isUnit_ringInverse.mpr hδ) (genIdeal_le_J δ (n + 1) hu)))
       have hEQ : ((capEmb δ n 1 : TLFin K δ (n + 1 + 1)) : Q T (n + 1 + 1)) *
           ((capEmb δ n 1 : TLFin K δ (n + 1 + 1)) : Q T (n + 1 + 1)) =
           ((capEmb δ n 1 : TLFin K δ (n + 1 + 1)) : Q T (n + 1 + 1)) := by
@@ -322,19 +331,19 @@ theorem simple_mvn_stdLt (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec
       obtain ⟨s, hs, hhs'⟩ := ih n (by omega) _ hhs
       exact ⟨_, StdLt.cap hs, hφg.trans (hgh ▸ mvn_coe_capEmb T hε hhs')⟩
 
-end Quotient
+end QuotientField
 
 /-! ## At a root of unity -/
 
 section RootOfUnity
 
-variable {K : Type*} [Field K] {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) {ε : K}
+variable {K : Type*} [CommRing K] [IsLocalRing K] {ζ : Kˣ} (k : ℕ) (hζ : LevelRoot ζ k) {ε : K}
   (T : MarkovTower ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ε)
   (hε : ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * ε = 1)
 include hζ hε
 
 /-- **The simple objects of the semisimplified Temperley–Lieb category at a root of unity.**
-At a primitive `2(k+2)`-th root `ζ`, `δ = ζ + ζ⁻¹`, every simple idempotent of the quotient
+Over a local ring, at a root `ζ` of level `k` (over a field: a primitive `2(k+2)`-th root), `δ = ζ + ζ⁻¹`, every simple idempotent of the quotient
 by negligibles on any number of strands is equivalent to the vacuum or to some `p_m` with
 `m < k`, with cups; and none of these standard objects is negligible. -/
 theorem simple_mvn_stdLt_root (N : ℕ)
@@ -343,7 +352,7 @@ theorem simple_mvn_stdLt_root (N : ℕ)
   obtain ⟨s, hs, hφs⟩ := simple_mvn_stdLt T hε k (fun m hm => jwSpec_root k hζ hm)
     (fun m hm => nondegenerate_root k hζ T hε hm) (tau_jw_top k hζ T hε) N φ hφ
   exact ⟨s, hs, hφs, stdLt_ne_zero T hε
-    (fun m hm => ⟨jwSpec_root k hζ (by omega), tau_jw_ne_zero k hζ T hε hm⟩) hs⟩
+    (fun m hm => ⟨jwSpec_root k hζ (by omega), (isUnit_tau_jw k hζ T hε hm).ne_zero⟩) hs⟩
 
 end RootOfUnity
 

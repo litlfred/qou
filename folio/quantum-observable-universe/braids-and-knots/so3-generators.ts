@@ -8,7 +8,7 @@ export default definition({
   tags: ["so3", "rotation-group"],
   uses: ["def:su2-generators"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/so3-generators-0.svg", blockIndex: 0, hash: "a75c2979e568" },
+    { mime: "image/svg+xml", url: "rendered/so3-generators-0.svg", blockIndex: 0, hash: "f73affbaa453" },
   ],
 
 });

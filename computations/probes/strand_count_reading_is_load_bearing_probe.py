@@ -225,8 +225,8 @@ def main() -> int:
     #   1  the TREFOIL's H_3         electron-shell-braid-capacity (check 13)
     #   1  catalogue                 definition-index.md, 18x H_3 from other titles
     per_nucleon = {
-        "knots-particles-confinement/atom-knot-exists-proof.md",
-        "mass-theory/active-set-trace-concentration.ts",
+        "knots-particles-confinement/atom-word-exists-proof.md",
+        "mass-habiro-plancherel/active-set-trace-concentration.ts",
     }
     catalogue = {"index-of-definitions/definition-index.md"}
     trefoil = {"molecular-construction/electron-shell-braid-capacity.md"}
@@ -234,9 +234,9 @@ def main() -> int:
     check("the 7 partition exhaustively: 3 A+Z, 2 per-nucleon, 1 trefoil, 1 catalogue",
           len(az_dep) == 3 and per_nucleon | catalogue | trefoil <= set(numeric),
           f"A+Z dependants: {sorted(x.split('/')[-1] for x in az_dep)}")
-    akep = " ".join((CB / "knots-particles-confinement/atom-knot-exists-proof.md")
+    akep = " ".join((CB / "knots-particles-confinement/atom-word-exists-proof.md")
                     .read_text().split())
-    check("atom-knot-exists-proof's H_3 is PER-NUCLEON, and it writes 3(Z+N) for the atom",
+    check("atom-word-exists-proof's H_3 is PER-NUCLEON, and it writes 3(Z+N) for the atom",
           "canonical NF in $H_3(R, q)$ on $3$ strands" in akep
           and "H_{3(Z+N)}(q)" in akep,
           "so a bare H_3 means three different things across these blocks")
@@ -311,9 +311,9 @@ def main() -> int:
             "Hecke strand count: three strands per nucleon (`H_{3A}`)",
         "mass-theory/conj-rho-prefactor-structural.lean":
             "the strand count is exactly `3 * (Z + N)`",
-        "mass-theory/habiro-expansion-atomic.lean":
+        "mass-habiro-plancherel/habiro-expansion-atomic.lean":
             "H_{3A}(q)",
-        "mass-theory/schur-weyl-mass-decomposition.lean":
+        "mass-archimedean-realisation/schur-weyl-mass-decomposition.lean":
             "H_{3A}(q)",
     }
     missing = [f for f, q in lean_3a.items()

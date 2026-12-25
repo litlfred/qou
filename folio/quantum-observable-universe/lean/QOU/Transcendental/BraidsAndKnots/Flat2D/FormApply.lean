@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
+import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
 
 /-!
 # `Flat2D`, step 1 of 15: `form_apply`

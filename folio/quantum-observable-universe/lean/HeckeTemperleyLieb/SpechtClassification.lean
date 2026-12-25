@@ -104,7 +104,11 @@ open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open Equiv (Perm)
 
-variable {k : Type} [Field k] [CharZero k]
+section Ring
+
+/-! The definitions and the lemmas on them hold over any commutative ring. -/
+
+variable {k : Type} [CommRing k]
 
 /-! ## 1. The index set: partitions of `n` ↔ Young diagrams of size `n` -/
 
@@ -216,7 +220,6 @@ theorem card_partitionIndex (n : ℕ) :
 
 /-! ### Helper lemmas for `specht_smul_mem` (the `S_n`-stability proof) -/
 
-omit [CharZero k] in
 /-- Conjugation `σ · σ⁻¹` carries `colStab t` into `colStab (σ • t)`. -/
 theorem conj_mem_colStab_fwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     (t : Tableau μ) (π : Perm (Fin (Specht.nOf μ))) (hπ : π ∈ colStab t) :
@@ -224,7 +227,6 @@ theorem conj_mem_colStab_fwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)
   rw [mem_colStab] at hπ ⊢
   rw [colPattern_smul, mul_smul, mul_smul, inv_smul_smul, hπ]
 
-omit [CharZero k] in
 /-- Conjugation `σ⁻¹ · σ` carries `colStab (σ • t)` back into `colStab t`. -/
 theorem conj_mem_colStab_bwd {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     (t : Tableau μ) (ρ : Perm (Fin (Specht.nOf μ))) (hρ : ρ ∈ colStab (σ • t)) :
@@ -249,7 +251,6 @@ noncomputable def conjStabEquiv {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf 
     show σ * (σ⁻¹ * (ρ : Perm (Fin (Specht.nOf μ))) * σ) * σ⁻¹ = (ρ : Perm (Fin (Specht.nOf μ)))
     rw [mul_assoc, mul_assoc, mul_inv_cancel, mul_one, ← mul_assoc, mul_inv_cancel, one_mul]
 
-omit [CharZero k] in
 /-- **`rep σ` permutes polytabloids: `σ · e_t = e_{σ•t}`.**  The linear action sends
 the polytabloid of `t` to the polytabloid of `σ • t`, via `map_sum`/`map_zsmul`
 (`rep` is `k`-linear) + `rep_of`, reindexing the column-stabilizer sum along the
@@ -283,7 +284,6 @@ theorem rep_polytabloid {μ : YoungDiagram} (σ : Perm (Fin (Specht.nOf μ)))
     rw [mul_smul, mul_smul, inv_smul_smul, ← mul_smul]
   rw [hsign, htab]
 
-omit [CharZero k] in
 /-- **`S^μ` is `S_n`-stable.**  The Specht submodule is invariant under the
 permutation action `Specht.Mtab.rep`: this is what makes the restricted
 representation `spechtRep` below well-formed.  It holds because `rep σ` permutes
@@ -319,7 +319,6 @@ noncomputable def spechtRep (μ : YoungDiagram) :
     refine LinearMap.ext fun x => Subtype.ext ?_
     simp only [LinearMap.restrict_apply, map_mul, Module.End.mul_apply]
 
-omit [CharZero k] in
 @[simp] theorem spechtRep_apply_coe (μ : YoungDiagram) (σ : Perm (Fin (Specht.nOf μ)))
     (x : SpechtSubmodule (k := k) μ) :
     ((spechtRep (k := k) μ σ x : SpechtSubmodule (k := k) μ) : Mtab (k := k) μ)
@@ -349,11 +348,6 @@ namespace IsRepIso
 variable {G V V' V'' : Type} [Monoid G]
   [AddCommGroup V] [Module k V] [AddCommGroup V'] [Module k V']
   [AddCommGroup V''] [Module k V'']
-
--- `IsRepIso` is an equivalence relation on representations over any field; the
--- `CharZero k` section hypothesis is genuinely unused here (it is only needed for
--- the *classification* theorems below), so we `omit` it to keep the surface clean.
-omit [CharZero k]
 
 /-- Representation isomorphism is reflexive (the identity equiv intertwines). -/
 theorem refl (ρ : Representation k G V) : IsRepIso (k := k) ρ ρ :=
@@ -403,6 +397,10 @@ classification cleanly. -/
 noncomputable def spechtRepOn {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν) :
     Representation k (Perm (Fin (Specht.nOf μ))) (SpechtSubmodule (k := k) ν) :=
   (spechtRep (k := k) ν).comp (transportPermHom h)
+
+end Ring
+
+variable {k : Type} [Field k] [CharZero k]
 
 /-! ## 3.5  Dominance (majorization) order on Young diagrams
 
@@ -473,7 +471,6 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (ht : θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0) :
     partitionDom μ ν := by
-  classical
   set y : Specht.SpechtSubmodule (k := k) μ :=
     ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ with hy
   have heyne : θ y ≠ 0 := ht
@@ -549,7 +546,6 @@ theorem dom_of_nonzero_hom {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (hne : θ ≠ 0) :
     partitionDom μ ν := by
-  classical
   -- some polytabloid survives `θ`: they span `S^μ`
   obtain ⟨t, ht⟩ : ∃ t : Specht.Tableau μ,
       θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0 := by
@@ -583,7 +579,6 @@ theorem dom_of_intertwiner {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
     (he : ∀ (σ : Perm (Fin (Specht.nOf μ))) (x : Specht.SpechtSubmodule (k := k) μ),
       e (spechtRep (k := k) μ σ x) = spechtRepOn (k := k) h σ (e x)) :
     partitionDom μ ν := by
-  classical
   refine dom_of_nonzero_hom h ((Specht.SpechtSubmodule (k := k) ν).subtype ∘ₗ (e : _ →ₗ[k] _))
     (fun σ x => ?_) ?_
   · show ((e (spechtRep (k := k) μ σ x) : Specht.SpechtSubmodule (k := k) ν) :
@@ -713,7 +708,7 @@ theorem transportPermHom_surjective {a b : ℕ} (h : a = b) :
 
 /-- `S^μ` as a representation of `Perm (Fin n)`, for `h : nOf μ = n`.  This is
 the composite that `specht_exhausts_irreducibles` compares against. -/
-noncomputable def spechtRepAt {n : ℕ} {μ : YoungDiagram} (h : Specht.nOf μ = n) :
+noncomputable def spechtRepAt {k : Type} [CommRing k] {n : ℕ} {μ : YoungDiagram} (h : Specht.nOf μ = n) :
     Representation k (Perm (Fin n)) (Specht.SpechtSubmodule (k := k) μ) :=
   (spechtRep (k := k) μ).comp (transportPermHom h.symm)
 
@@ -796,7 +791,6 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     ∃ (μ : YoungDiagram) (h : Specht.nOf μ = n),
       IsRepIso (k := k) ρ
         ((spechtRep (k := k) μ).comp (transportPermHom h.symm)) := by
-  classical
   by_contra hcon
   push_neg at hcon
   haveI := hsimple

@@ -49,12 +49,12 @@ def main() -> int:
     hbar = (q - 1) / q
     lead = flavor_split_leading(q)
 
-    trunc = lead * (1 + hbar**3)          # current canonical subleading
+    subleading = lead * (1 + hbar**3)     # current canonical subleading
     closed = lead / (1 - hbar**3)         # geometric closed-form hypothesis
     next_term = lead * hbar**6            # first dropped geometric term
 
-    rel_trunc_vs_closed = abs(closed - trunc) / trunc
-    err_trunc = abs(trunc - CODATA_DMN_OVER_MN) / CODATA_DMN_OVER_MN
+    rel_subleading_vs_closed = abs(closed - subleading) / subleading
+    err_subleading = abs(subleading - CODATA_DMN_OVER_MN) / CODATA_DMN_OVER_MN
     err_closed = abs(closed - CODATA_DMN_OVER_MN) / CODATA_DMN_OVER_MN
     err_lead = abs(lead - CODATA_DMN_OVER_MN) / CODATA_DMN_OVER_MN
 
@@ -64,13 +64,13 @@ def main() -> int:
     print(f"  ℏ_q³                    = {mp.nstr(hbar**3, 6)}")
     print(f"  ℏ_q⁶ (next geom. term)  = {mp.nstr(hbar**6, 6)}")
     print(f"  leading                 = {mp.nstr(lead, 14)}  (err vs CODATA {mp.nstr(err_lead*100,3)}%)")
-    print(f"  (1+ℏ³)   [canonical]    = {mp.nstr(trunc, 16)}  (err {mp.nstr(err_trunc*100,3)}%)")
+    print(f"  (1+ℏ³)   [canonical]    = {mp.nstr(subleading, 16)}  (err {mp.nstr(err_subleading*100,3)}%)")
     print(f"  1/(1−ℏ³) [hypothesis]   = {mp.nstr(closed, 16)}  (err {mp.nstr(err_closed*100,3)}%)")
-    print(f"  closed − trunc          = {mp.nstr(closed-trunc, 4)}  (= ℏ⁶ order {mp.nstr(next_term,4)})")
-    print(f"  rel(closed,trunc)       = {mp.nstr(rel_trunc_vs_closed, 4)}")
+    print(f"  closed − trunc          = {mp.nstr(closed-subleading, 4)}  (= ℏ⁶ order {mp.nstr(next_term,4)})")
+    print(f"  rel(closed,trunc)       = {mp.nstr(rel_subleading_vs_closed, 4)}")
     print(f"  CODATA Δm_pn/M_N        = {mp.nstr(CODATA_DMN_OVER_MN, 10)}")
     print()
-    closes = err_closed < err_trunc / 10  # would need ≥10× improvement to "close"
+    closes = err_closed < err_subleading / 10  # would need ≥10× improvement to "close"
     print(f"  VERDICT: geometric closed form { 'CLOSES' if closes else 'does NOT close'} "
           f"the Δm_pn gap (scope-a, near-match).")
     print("  The closed form is a HYPOTHESIS — (1+ℏ³) is documented as a")
@@ -100,10 +100,10 @@ def main() -> int:
     w.add_parameter("q0", Q_50_DIGIT_STR)
     w.add_data("hbar_q", str(hbar))
     w.add_data("leading", str(lead))
-    w.add_data("subleading_1_plus_hbar3", str(trunc))
+    w.add_data("subleading_1_plus_hbar3", str(subleading))
     w.add_data("geometric_closed_1_over_1_minus_hbar3", str(closed))
-    w.add_data("rel_closed_vs_trunc", str(rel_trunc_vs_closed))
-    w.add_data("err_trunc_vs_codata", str(err_trunc))
+    w.add_data("rel_closed_vs_trunc", str(rel_subleading_vs_closed))
+    w.add_data("err_trunc_vs_codata", str(err_subleading))
     w.add_data("err_closed_vs_codata", str(err_closed))
     w.add_data("codata_dmn_over_mn", str(CODATA_DMN_OVER_MN))
     w.add_data("geometric_closes_gap", bool(closes))
@@ -112,7 +112,7 @@ def main() -> int:
     w.add_data("fraction_of_correction_supplied_by_1plus_hbar3", str(hbar**3/(C_true-1)))
     w.add_assertion(
         name="geometric_closed_form_differs_only_at_hbar6",
-        computed=1 if rel_trunc_vs_closed < mpf("1e-5") else 0,
+        computed=1 if rel_subleading_vs_closed < mpf("1e-5") else 0,
         expected=1,
         source="(1+ℏ³) and 1/(1−ℏ³) agree to O(ℏ⁶); the inversion is a "
                "sub-ppm refinement, not the missing Δm_pn physics",

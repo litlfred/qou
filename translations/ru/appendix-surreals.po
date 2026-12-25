@@ -8,8 +8,8 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
-msgstr "Сюрреальный и неархимедов подъём эфира и граница континуума"
+msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
+msgstr "Неархимедовы расширения, ряды с разделёнными степенями и сюрреальные нормирования"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -43,23 +43,23 @@ msgstr "Стандартная часть вместо классических 
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
+msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
+msgstr "Разделение седловых разрезов, знаменатели кручения и борелевские рекуррентности с разделёнными степенями"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
 msgid "Conway normal form and asymptotic notation"
 msgstr "Нормальная форма Конвея и асимптотические обозначения"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Named surreals for singular objects"
-msgstr "Именованные сюрреальные числа для сингулярных объектов"
+msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
+msgstr "Именованные сюрреальные концевые точки и $(1 + \\varepsilon)$-ослабленные равенства"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Relaxing strict equalities to $1 + \\varepsilon$"
-msgstr "Ослабление строгих равенств до $1 + \\varepsilon$"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Speculative reformulations"
-msgstr "Спекулятивные переформулировки"
+msgid "Conjectural reformulations"
+msgstr "Гипотетические переформулировки"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -68,18 +68,8 @@ msgstr "Сюрреальное исчисление скоростей и нер
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
-msgstr "Категорные инварианты Hom и аффинная динамика $[2]_q$-деления"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Categorical Hom groups and localisation kernel"
-msgstr "Категорные группы Hom и ядро локализации"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
-msgstr "Аффинная динамика $[2]_q$-деления в $\\mathbb{Z}[q^{\\pm 1}]$"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "Категорные Hom-инварианты и аффинная динамика $[2]_q$-деления в $\\mathbb{Z}[q^{\\pm 1}]$"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -95,3 +85,41 @@ msgstr "Архимедова специализация: диофантов де
 msgctxt "title"
 msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
 msgstr "Архимедова специализация: отражательная положительность, унитарность Венцля и перспективы"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
+msgstr "Задачи: дни рождения параметров эфира при $q = 1 + \\varepsilon$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Notes et remarques: birthday grading and the surreal blow-up"
+msgstr "Notes et remarques: градуировка по дню рождения и сюрреальное раздутие"
+
+#~ msgctxt "title"
+#~ msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
+#~ msgstr "Сюрреальный и неархимедов подъём эфира и граница континуума"
+
+#~ msgctxt "title"
+#~ msgid "Named surreals for singular objects"
+#~ msgstr "Именованные сюрреальные числа для сингулярных объектов"
+
+#~ msgctxt "title"
+#~ msgid "Relaxing strict equalities to $1 + \\varepsilon$"
+#~ msgstr "Ослабление строгих равенств до $1 + \\varepsilon$"
+
+#~ msgctxt "title"
+#~ msgid "Speculative reformulations"
+#~ msgstr "Спекулятивные переформулировки"
+
+#~ msgctxt "title"
+#~ msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
+#~ msgstr "Категорные инварианты Hom и аффинная динамика $[2]_q$-деления"
+
+#~ msgctxt "title"
+#~ msgid "Categorical Hom groups and localisation kernel"
+#~ msgstr "Категорные группы Hom и ядро локализации"
+
+#~ msgctxt "title"
+#~ msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+#~ msgstr "Аффинная динамика $[2]_q$-деления в $\\mathbb{Z}[q^{\\pm 1}]$"

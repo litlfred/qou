@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "terekli-2026-quantum-group-package",
   "type": "article",
-  "title": "quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)",
+  "title": "quantum-group: exact symbolic verification of $R$-matrix and Yang-Baxter identities for $U_q(\\mathfrak{sl}_2)$ and $GL_q(2|1)$",
   "author": [
     {
       "family": "Terekli",

@@ -1,0 +1,649 @@
+Dicarbon
+Formula: C
+Molecular weight: 24.0214
+IUPAC Standard InChI: InChI=1S/C2/c1-2
+IUPAC Standard InChIKey: LBVWYGNGGJURHQ-UHFFFAOYSA-N
+CAS Registry Number: 12070-15-4
+Chemical structure:
+This structure is also available as a 2d Mol file or as a computed 3d SD file
+View 3d structure (requires JavaScript / HTML 5)
+Permanent link for this species. Use this link for bookmarking this species for future reference.
+Information on this page:
+Constants of diatomic molecules
+References
+Notes
+Other data available:
+Gas phase thermochemistry data
+Reaction thermochemistry data
+Gas phase ion energetics data
+Ion clustering data
+Data at other public NIST sites:
+Gas Phase Kinetics Database
+Options:
+Switch to calorie-based units
+Constants of diatomic molecules
+Go To: Top, References, Notes
+Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+Data collected through JULY, 1976
+Symbols used in the table of constants
+Symbol Meaning
+State electronic state and / or symmetry symbol
+An official website of the United States government Here's how you know
+NIST Chemistry WebBook, SRD 69
+2
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 1/9
+Symbol Meaning
+T minimum electronic energy (cm )
+ω vibrational constant – first term (cm )
+ω x vibrational constant – second term (cm )
+ω y vibrational constant – third term (cm )
+B rotational constant in equilibrium position (cm )
+α rotational constant – first term (cm )
+γ rotation-vibration interaction constant (cm )
+D centrifugal distortion constant (cm )
+β rotational constant – first term, centrifugal force (cm )
+r internuclear distance (Å)
+Trans. observed transition(s) corresponding to electronic state
+ν position of 0-0 band (units noted in table)
+Diatomic constants for C
+State T ω ω x ω y B α γ D β r Trans. ν
+Theoretical work and potential functions Read and Vanerslice, 1962 Fougere and Nesbet, 1966 Verhaegen, Richards, et al.,
+1967 Verhaegen, 1968.
+F Π
+[75456.9]
+[1557.5]
+Z
+1.645 0.019 0.000006 1.307 F ← X R
+74532.9
+Z
+↳missing citation
+g Δ
+[73183.6]
+1
+[1458.06]
+Z
+1.5238 0.170 0.0000066 1.3579 g ← a R
+71649.6
+Z
+↳missing citation
+f Σ
+71045.8 1360.5 Z 14.8 1.448 2 0.04 3 0.006 0.000010 1.393 f ← a R
+70188.4
+Z
+↳missing citation
+State T ω ω x ω y B α γ D β r Trans. ν
+E Σ
+55034.7
+1671.5
+Z
+40.02 0.248 1.7897
+0.0387
+4
+-0.0005 0.0000083 0.0000006 1.2529 E → A 5 V
+46668.3
+Z
+↳missing citation
+d Σ
+43239.4
+1829.57
+Z
+13.94
+1.8332
+6
+0.0196
+0.00000732
+6
+1.238 D ↔ X 7
+43226.74
+6 Z
+↳missing citation; Norrish, Porter, et al., 1952; Messerle, 1968
+e Π
+40796.65
+8
+1106.56
+Z
+39.26 2.805 9 1.1922 0.0242 0.0000063 0.00000029 1.5351 e → a 10 R
+39806.46
+Z
+↳missing citation
+C' Π Preliminary constants from perturbations in C Π ; see Messerle and Krauss, 1967.
+State T ω ω x ω y B α γ D β r Trans. ν
+C Π
+34261.3 1809.1 Z
+15.81
+11
+1.7834
+0.018
+11
+0.0000068 1.2552 C → A 12 V
+25969.19
+Z
+↳Dieke and Lochte-Holtgreven, 1930; Herzberg and Sutton, 1940; Herzberg, 1945; Cisak, Dabrowska, et al., 1969
+e
+-1
+e
+-1
+e e
+-1
+e e
+-1
+e
+-1
+e
+-1
+e
+-1
+e
+-1
+e
+-1
+e
+00
+12
+2
+e e e e e e e e e e e e 00
+1
+u
+3
+g
+3
+g
+-
+e e e e e e e e e e e e 00
+1
+g
++
+0
+5
+1
+u
++
+4
+3
+g
+1
+g
+1
+g
+e e e e e e e e e e e e 00
+1
+g
+R
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 2/9
+d Π
+20022.50
+13
+1788.22
+Z
+16.440
+-0.5067
+14
+1.7527
+15
+0.01608 -0.001274 0.0000067 0.000000103 1.2661 d ↔ a 16 V
+19378.44
+Z
+↳missing citation; Bugrim, Lyutyi, et al., 1965; missing citation; Phillips and Davis, 1968
+(d ← X) 17
+c Σ 13312. 1961. 18 13. 1.87 18 1.23
+A Π
+8391.00
+1608.35
+Z
+12.07 -0.0119
+1.613
+20
+0.0168
+19
+-0.000054
+0.00000644
+19
+0.000000036 1.3184 A ↔ X 21 R
+8268.16
+Z
+↳Ballik and Ramsay, 1963
+State T ω ω x ω y B α γ D β r Trans. ν
+b Σ
+6434.2
+1470.4
+Z
+11.1
+0.028
+22
+1.4985
+23
+0.01634
+-0.000087
+24
+0.00000622 1.3692 b → a 25 R 5632.7 Z
+↳missing citation
+a Π 716.2 26
+1641.35
+Z
+11.67
+1.6324
+27
+0.01661 0.00000644 1.3119
+X Σ 0
+1854.71
+Z
+13.34
+28
+-0.17
+28
+1.8198
+0.0176
+28
+-0.00023
+0.00000692
+28
+0.000000081 1.2425
+Notes
+1 A = -8.8+0.020J; A = -7.4.
+2 Spin splitting constant λ ~0.41.
+3 missing note
+4 Rotational constants reevaluated; Freymark, 1951 gives B = 1.7930, α = 0.0421.
+5 Franck-Condon factors Halmann and Laulicht, 1966; electronic transition moment Cooper and Nicholls, 1975.
+6 From Messerle, 1968; slightly different constants in Landsverk, 1939. βe~3E-8.
+7 Radiative lifetime τ=l4. ns Smith, 1969, f = 0.055 Smith, 1969. The corresponding electronic transition moment is in only
+moderate agreement with Cooper and Nicholls, 1975. Franck-Condon factors Nicholls, Fraser, et al., 1959, Halmann and
+Laulicht, 1966.
+8 A not determined, but much smaller than for a Π .
+9 ω z = -0.1271.
+1
+0
+Franck-Condon factors Nicholls, Fraser, et al., 1959, Jain, 1964, Halmann and Laulicht, 1966: el. trans. moment Cooper and
+Nicholls, 1975.
+1
+1
+The ΔG and B curves are irregular Phillips, 1950, Messerle and Krauss, 1967, 2 and cannot be represented by the
+constants given without the use of higher order terms. The perturbation is strongest near v=5. Breaking-off at high J
+observed Messerle and Krauss, 1967 in v=0, 1, 2.
+1
+2
+Franck-Condon factors Nicholls, Fraser, et al., 1959, Halmann and Laulicht, 1966; el. trans. moment Cooper and Nicholls,
+1975.
+1
+3
+A= -16.9.
+1
+4
+Kini and Savadatti, 1969 have observed bands up to v'=14
+1
+5
+Numerous small perturbations by higher levels of b Σ Callomon and Gilby, 1963 and X Σ Phillips, 1968 and by
+unidentified states. Swan bands emitted in low-pressure oxy-acetylene flames show a distinct intensity alternation
+ascribed to excitation by collisions with c Σ carbon molecules Bleekrode and Nieuwpoort, 1965, Bleekrode, 1967.
+3
+g
+4 R
+3
+u
++
+1 6 7
+1
+u
+8
+4 6
+3
+e e e e e e e e e e e e 00
+3
+g
+-
+7
+5
+9
+2
+8
+3
+u 4
+6
+0
+1
+g
++ 0 2
+4
+5
+3
+0 1
+e e
+6 00
+3
+u
+e e
+v
+3
+g
+- 1
+g
++
+3
+u
++
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 3/9
+Under certain conditions in discharges through CO the v'=6 progression of the Swan system appears almost exclusively
+and was at one time considered as a separate band system, the so-called high-pressure bands of carbon Herzberg, 1946,
+Kunz, Harteck, et al., 1967, Meinel and Messerle, 1968*. Isotope studies Dhumwad and Narasimham, 1968 leave no doubt
+that the high-pressure bands are the v'=6 progression of the Swan system.
+1
+6
+Radiative lifetime τ = 170 ns Smith, 1969, in reasonable agreement with Fink and Welge, 1967 but much shorter than
+Jeunehomme and Schwenker, 1965. f values obtained from the lifetime measurements as well as by other methods
+Fairbairn, 1966, Harrington, Modica, et al., 1966, Sviridov, Sobolev, et al., 1966, Arnold, 1968 have been reviewed in
+Danylewych and Nicholls, 1974. The latter authors' expression for the r dependence of the electronic transition moment
+was placed on an absolute scale using an average f = 0.020. For a more recent measurement of the electronic transition
+moment see Cooper and Nicholls, 1975. Franck-Condon factors Nicholls, Fraser, et al., 1959, Jain, 1964, Ortenberg, 1964,
+Spindler, 1965, Halmann and Laulicht, 1966.
+1
+7
+In solid matrices; tentative assignment by Barger and Broida, 1965 who also report the observation of d←a. See, however,
+Weltner and McLeod, 1966.
+1
+8
+From perturbations in A Π Ballik and Ramsay, 1963.
+1
+9
+Very slightly revised constants in Marenin and Johnson, 1970 based on the same data.
+2
+0
+Λ-type doubling, Δv = -0.00023J(J+1). Perturbations by c Σ .
+2
+1
+f = 0.0025; see Roux, Cerny, et al., 1976 for a comparison with other absolute measurements. Reasonably consistent with
+the electronic transition moment obtained by Cooper and Nicholls, 1975. Franck-Condon factors Nicholls, Fraser, et al.,
+1959, Ortenberg, 1964, Spindler, 1965, Halmann and Laulicht, 1966.
+2
+2
+Callomon and Gilby, 1963
+2
+3
+Spin-splitting parameters λ = 0.11, γ = -0.0036 Veseth, 1975. Small perturbations by levels of X Σ Ballik and Ramsay,
+1963, 2.
+2
+4
+Callomon and Gilby, 1963.
+2
+5
+Franck-Condon factors Halmann and Laulicht, 1966; electronic transition moment Cooper and Nicholls, 1975.
+2
+6
+A = -15.25; Veseth, 1975 gives additional spin-coupling constants.
+2
+7
+Λ-type doubling; see Ballik and Ramsay, 1963, 2 and Veseth, 1975.
+2
+8
+From Ballik and Ramsay, 1963, very slightly revised constants in Marenin and Johnson, 1970 based on the same data.
+2
+9
+Average of thermochemical values Brewer, Hicks, et al., 1962, Kordis and Gingerich, 1973. Smaller values of 6.07 and 6.11
+eV have been derived on the basis of a somewhat doubtful extrapolation of the vibrational levels in d Π Messerle and
+Krauss, 1967, 3 and of an extrapolated limiting curve of the C Π state Messerle and Krauss, 1967. See also Drowart,
+Burns, et al., 1959.
+3
+0
+From photoionization and heat of formation of C N Dibeler and Liston, 1967.
+References
+Go To: Top, Constants of diatomic molecules, Notes
+00
+1
+u
+ef
+3
+u
++
+00
+0 0 5
+1
+g
++
+3
+g
+1
+g
+2 2
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 4/9
+Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+Read and Vanerslice, 1962
+Read, S.M.; Vanerslice, J.T., Potential energy curves for C , J. Chem. Phys., 1962, 36, 2366. [all data]
+Fougere and Nesbet, 1966
+Fougere, P.F.; Nesbet, R.K., Electronic structure of C , J. Chem. Phys., 1966, 44, 285. [all data]
+Verhaegen, Richards, et al., 1967
+Verhaegen, G.; Richards, W.G.; Moser, C.M., Low-lying valence levels of BN and C . The ground state of BN, J. Chem. Phys.,
+1967, 46, 160. [all data]
+Verhaegen, 1968
+Verhaegen, G., Theoretical calculation of the electronic states of C , J. Chem. Phys., 1968, 49, 4696. [all data]
+Norrish, Porter, et al., 1952
+Norrish, R.G.W.; Porter, G.; Thrush, B.A., Detection of diatomic radical absorption spectra during combustion, Nature
+(London), 1952, 169, 582. [all data]
+Messerle, 1968
+Messerle, G., Anregung hoher Rotationsniveaus von C -Banden, Z. Naturforsch. A, 1968, 23, 470. [all data]
+Messerle and Krauss, 1967
+Messerle, G.; Krauss, L., Die Dissoziation des C - Molekuls durch Rotation, Z. Naturforsch. A, 1967, 22, 2023. [all data]
+Dieke and Lochte-Holtgreven, 1930
+Dieke, G.H.; Lochte-Holtgreven, W., Uber einige banden des kohlenstoffmolekuls, Z. Phys., 1930, 62, 767. [all data]
+Herzberg and Sutton, 1940
+Herzberg, G.; Sutton, R.B., Tail bands of the deslandres-d'azambuja system of the C molecule, Can. J. Res. Sect. A, 1940, 18,
+74. [all data]
+Herzberg, 1945
+Herzberg, G., Molecular spectra and molecular structure. II. Infrared and Raman spectra of polyatomic molecules, Pub.
+D. Van Nostrand Company, Inc., Princeton, New Jersey, 1945, 0. [all data]
+Cisak, Dabrowska, et al., 1969
+Cisak, H.; Dabrowska, K.; Rytel, M., The Deslandres-d'Azambuja bands of isotopic C molecules, Acta Phys. Pol., 1969, 36, 497.
+[all data]
+Bugrim, Lyutyi, et al., 1965
+Bugrim, E.D.; Lyutyi, A.I.; Rossikhin, V.S.; Tsikora, I.L., New bands in the Swan system of the C molecule, Opt. Spectrosc.
+Engl. Transl., 1965, 19, 292, In original 524. [all data]
+Phillips and Davis, 1968
+Phillips, J.G.; Davis, S.P., Berkely analyses of molecular spectra, Pub. University of California Press, Berkeley and Los
+Angeles, 1968, 0. [all data]
+Ballik and Ramsay, 1963
+Ballik, E.A.; Ramsay, D.A., An extension of the Phillips system of C and a survey of C states, Astrophys. J., 1963, 137, 84. [all
+2
+2
+2
+2
++
+2
+2
+2
+2
+2
+2 2
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 5/9
+data]
+Freymark, 1951
+Freymark, H., Uber ein neues Bandensystem des C -Molekuls im Ultravioletten, Ann. Phys. (Neue Folge), 1951, 8, 221. [all
+data]
+Halmann and Laulicht, 1966
+Halmann, M.; Laulicht, I., Isotope effects on vibrational transition probabilities. IV. Electronic transitions of isotopic C , CO, CN,
+H , and CH molecules, Astrophys. J. Suppl. Ser., 1966, 12, 307. [all data]
+Cooper and Nicholls, 1975
+Cooper, D.M.; Nicholls, R.W., Measurments of the electronic transition moments of C -band systems, J. Quant. Spectrosc.
+Radiat. Transfer, 1975, 15, 139. [all data]
+Landsverk, 1939
+Landsverk, O.G., A Σ→ Σ transition of the C molecule, Phys. Rev., 1939, 56, 769-777. [all data]
+Smith, 1969
+Smith, W.H., Transition probabilities for the Swan and Mulliken C bands, Astrophys. J., 1969, 156, 791. [all data]
+Nicholls, Fraser, et al., 1959
+Nicholls, R.W.; Fraser, P.A.; Jarmain, W.R., Transition probability parameters of molecular spectra arising from combustion
+processes, Combust. Flame, 1959, 3, 13. [all data]
+Jain, 1964
+Jain, D.C., Transition probability parameters of the Swan and the Fox-Herzberg band systems of the C molecule, J. Quant.
+Spectrosc. Radiat. Transfer, 1964, 4, 427. [all data]
+Phillips, 1950
+Phillips, J.G., On the identification of the 3670 A band of the C molecule, Astrophys. J., 1950, 112, 131. [all data]
+Messerle and Krauss, 1967, 2
+Messerle, G.; Krauss, L., Ein neues c' Π - b Π - Bandensystem des C - Molekuls, Z. Naturforsch. A, 1967, 22, 2015. [all data]
+Kini and Savadatti, 1969
+Kini, K.S.; Savadatti, M.I., Extension of the C (A Π -X' Π ) band system, J. Phys. B:, 1969, 2, 307. [all data]
+Callomon and Gilby, 1963
+Callomon, J.H.; Gilby, A.C., New observations on the Swan bands of C , Can. J. Phys., 1963, 41, 995. [all data]
+Phillips, 1968
+Phillips, J.G., Perturbations in the Swan system of the C molecule, J. Mol. Spectrosc., 1968, 28, 233. [all data]
+Bleekrode and Nieuwpoort, 1965
+Bleekrode, R.; Nieuwpoort, W.C., Absorption and emission measurements of C and CH electronic bands in low-pressure
+oxyacetylene flames, J. Chem. Phys., 1965, 43, 3680. [all data]
+Bleekrode, 1967
+Bleekrode, R., Absorption and emission spectroscopy of C , CH and OH in low-pressure oxyacetylene flames, Philips Res. Rep.
+Suppl., 1967, 7, 1. [all data]
+2
+2
+2
+2
+1 1
+2
+2
+2
+2
+1
+g
+1
+u 2
+2
+3
+g
+3
+u
+2
+2
+2
+2
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 6/9
+Herzberg, 1946
+Herzberg, G., On the high pressure bands of carbon and the formation of C molecules, Phys. Rev., 1946, 70, 762. [all data]
+Kunz, Harteck, et al., 1967
+Kunz, C.; Harteck, P.; Dondes, S., Mechanism for excitation of the C high-pressure bands (C + C O → C (A Π) + CO), J. Chem.
+Phys., 1967, 46, 4157. [all data]
+Meinel and Messerle, 1968
+Meinel, H.; Messerle, G., Investigation of the fine structure of the C high-pressure bands, Astrophys. J., 1968, 154, 381. [all
+data]
+Dhumwad and Narasimham, 1968
+Dhumwad, R.K.; Narasimham, N.A., Isotope shift studies of the high-pressure carbon bands, Can. J. Phys., 1968, 46, 1254. [all
+data]
+Fink and Welge, 1967
+Fink, E.H.; Welge, K.H., Lifetime measurements on CH(A Δ), CH(B Σ ), and C (A Π ) by the phase-shift method, J. Chem. Phys.,
+1967, 46, 4315. [all data]
+Jeunehomme and Schwenker, 1965
+Jeunehomme, M.; Schwenker, R.P., Focused laser-beam experiment and the oscillator strength of the Swan system, J. Chem.
+Phys., 1965, 42, 2406. [all data]
+Fairbairn, 1966
+Fairbairn, A.R., A shock-tube study of the oscillator strength of the C Swan bands, J. Quant. Spectrosc. Radiat. Transfer,
+1966, 6, 325. [all data]
+Harrington, Modica, et al., 1966
+Harrington, J.A.; Modica, A.P.; Libby, D.R., Shock-tube determination of the C (A Π → X Π) and CF(A Σ → X Π) band-system
+oscillator strengths, J. Chem. Phys., 1966, 44, 3380. [all data]
+Sviridov, Sobolev, et al., 1966
+Sviridov, A.G.; Sobolev, N.N.; Novgorodov, M.Z., Determination of the matrix elements of the dipole moments of the electronic
+transitions of the Swan band system of the C molecule. II. Absorption method, J. Quant. Spectrosc. Radiat. Transfer, 1966,
+6, 337. [all data]
+Arnold, 1968
+Arnold, J.O., A shock tube determination of the electronic transition moment of the C (Swan), bands, J. Quant. Spectrosc.
+Radiat. Transfer, 1968, 8, 1781. [all data]
+Danylewych and Nicholls, 1974
+Danylewych, L.L.; Nicholls, R.W., Intensity measurements on the C (d Π -a Π ) Swan band system. I. Intercept and partial
+band methods, Proc. R. Soc. London A, 1974, 339, 197-212. [all data]
+Ortenberg, 1964
+Ortenberg, F.S., Calculation of Franck-Condon factors for the NO, C , and CO band systems, Opt. Spectrosc. Engl. Transl.,
+1964, 16, 398, In original 729. [all data]
+2
+2 2 2
+3
+2
+2 2 -
+2
+3
+g
+2
+2
+3 3 2 + 2
+2
+2
+2
+3
+g
+3
+u
+2
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 7/9
+Spindler, 1965
+Spindler, R.J., Franck-Condon factors based on RKR potentials with applications to radiative absorption coefficients, J. Quant.
+Spectrosc. Radiat. Transfer, 1965, 5, 165. [all data]
+Barger and Broida, 1965
+Barger, R.L.; Broida, H.P., Spectra of C in solidified gases at 4º and 20 ºK, J. Chem. Phys., 1965, 43, 7, 2371-2376. [all data]
+Weltner and McLeod, 1966
+Weltner, W., Jr.; McLeod, D., Jr., Spectroscopy of Carbon Vapor Condensed in Rare-Gas Matrices at 4°K. III, J. Chem. Phys.,
+1966, 45, 8, 3096, https://doi.org/10.1063/1.1728066 . [all data]
+Marenin and Johnson, 1970
+Marenin, I.R.; Johnson, H.R., New molecular constants for the Phillips system of C , J. Quant. Spectrosc. Radiat. Transfer,
+1970, 10, 305. [all data]
+Roux, Cerny, et al., 1976
+Roux, F.; Cerny, D.; d'Incan, J., Experimental oscillator strengths in the C (A Π -X Σ ) Phillips band system, Astrophys. J.,
+1976, 204, 940. [all data]
+Veseth, 1975
+Veseth, L., Molecular parameters for the a Π and b Σ states in C , Can. J. Phys., 1975, 53, 299. [all data]
+Ballik and Ramsay, 1963, 2
+Ballik, E.A.; Ramsay, D.A., The A' Σ -X' Π band system of the C molecule, Astrophys. J., 1963, 137, 61. [all data]
+Brewer, Hicks, et al., 1962
+Brewer, L.; Hicks, W.T.; Krikorian, O.H., Heat of sublimation and dissociation energy of gaseous C , J. Chem. Phys., 1962, 36,
+182. [all data]
+Kordis and Gingerich, 1973
+Kordis, J.; Gingerich, K.A., Gaseous phosphorus compounds. IX. Mass spectrometric studies of equilibria in the carbon-
+phosporus system, J. Chem. Phys., 1973, 58, 5058. [all data]
+Messerle and Krauss, 1967, 3
+Messerle, G.; Krauss, L., Spektroskopische Bestimmung der Dissoziationsenergie des C -Molekuls aus den Π - Termen, Z.
+Naturforsch. A, 1967, 22, 1744. [all data]
+Drowart, Burns, et al., 1959
+Drowart, J.; Burns, R.P.; DeMaria, G.; Inghram, M.G., Mass spectrometric study of carbon vapor, J. Chem. Phys., 1959, 31,
+1131. [all data]
+Dibeler and Liston, 1967
+Dibeler, V.H.; Liston, S.K., Mass-spectrometric study of photoionization. VIII.Dicyanogen and the cyanogen halides, J. Chem.
+Phys., 1967, 47, 4548. [all data]
+Notes
+Go To: Top, Constants of diatomic molecules, References
+2
+2
+2
+1
+u
+1
+g
++
+3
+u
+3
+g
+-
+2
+3
+g
+- 3
+u 2
+2
+2
+3
+g
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 8/9
+Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high quality copy of the
+Database and to verify that the data contained therein have been selected on the basis of sound scientific judgment.
+However, NIST makes no warranties to that effect, and NIST shall not be liable for any damage that may result from
+errors or omissions in the Database.
+Customer support for NIST Standard Reference Data products.
+© 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) | Vulnerability Disclosure |
+No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity | Information Quality Standards | Commerce.gov |
+Science.gov | USA.gov | Vote.gov
+12/12/26, 3:00 PM Dicarbon
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C12070154&Mask=1000&Units=SI 9/9
+

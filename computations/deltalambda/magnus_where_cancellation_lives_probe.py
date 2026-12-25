@@ -61,7 +61,8 @@ def main():
     ap.add_argument("--A", type=int, default=3)
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps           # AFTER the imports — see the module docstring
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(args.dps, mp.mp.dps))  # AFTER the imports — see the module docstring
     C._WANT_DPS = args.dps
     K._WANT_DPS = args.dps
 

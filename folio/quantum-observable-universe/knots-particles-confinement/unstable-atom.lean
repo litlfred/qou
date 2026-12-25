@@ -1,5 +1,5 @@
 import QOU.Core.Basic
-import QOU.Confinement.AtomKnot
+import QOU.Confinement.AtomWord
 
 
 /-!
@@ -16,8 +16,8 @@ universe u
 
 /-- **Unstable atom predicate** at substrate parameter `q : R`. -/
 structure UnstableAtom (R : Type u) [CommRing R] where
-  /-- The atom-knot. -/
-  knot : AtomKnot
+  /-- The atom-word. -/
+  knot : AtomWord
   /-- Substrate parameter. -/
   q : R
   /-- The unstable atom is not feasible (ILP-infeasible). -/

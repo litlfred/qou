@@ -1,0 +1,197 @@
+{
+ "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "illustrative q values only; q0 is not read",
+ "figure": "fig:q-double-slit-pattern",
+ "generator": "computations/figures/q_double_slit_pattern/q_double_slit_pattern.py",
+ "model": "rem:double-slit-massive-pattern with Delta phi_xi = beta_xi = 0",
+ "illustrative": "q = 1, 6/5, 3/2 and d/a = 3 are illustrative; no measured value enters",
+ "checks": {
+  "stretch_identity_I_q(x)=I_1(x/q)": true,
+  "heights_at_centres_independent_of_q": true
+ },
+ "ratio": "3",
+ "panels": [
+  {
+   "q": "1",
+   "fringeCentres": [
+    {
+     "m": -5,
+     "x": "-5"
+    },
+    {
+     "m": -4,
+     "x": "-4"
+    },
+    {
+     "m": -3,
+     "x": "-3"
+    },
+    {
+     "m": -2,
+     "x": "-2"
+    },
+    {
+     "m": -1,
+     "x": "-1"
+    },
+    {
+     "m": 0,
+     "x": "0"
+    },
+    {
+     "m": 1,
+     "x": "1"
+    },
+    {
+     "m": 2,
+     "x": "2"
+    },
+    {
+     "m": 3,
+     "x": "3"
+    },
+    {
+     "m": 4,
+     "x": "4"
+    },
+    {
+     "m": 5,
+     "x": "5"
+    }
+   ],
+   "envelopeZeros": [
+    "-3",
+    "3"
+   ],
+   "spacing": "1",
+   "missingOrders": [
+    -3,
+    3
+   ],
+   "exactHeightsAtCentres": {
+    "-4": "27/(64*pi**2)",
+    "-3": "0",
+    "-2": "27/(16*pi**2)",
+    "-1": "27/(4*pi**2)",
+    "0": "1",
+    "1": "27/(4*pi**2)",
+    "2": "27/(16*pi**2)",
+    "3": "0",
+    "4": "27/(64*pi**2)"
+   }
+  },
+  {
+   "q": "6/5",
+   "fringeCentres": [
+    {
+     "m": -4,
+     "x": "-24/5"
+    },
+    {
+     "m": -3,
+     "x": "-18/5"
+    },
+    {
+     "m": -2,
+     "x": "-12/5"
+    },
+    {
+     "m": -1,
+     "x": "-6/5"
+    },
+    {
+     "m": 0,
+     "x": "0"
+    },
+    {
+     "m": 1,
+     "x": "6/5"
+    },
+    {
+     "m": 2,
+     "x": "12/5"
+    },
+    {
+     "m": 3,
+     "x": "18/5"
+    },
+    {
+     "m": 4,
+     "x": "24/5"
+    }
+   ],
+   "envelopeZeros": [
+    "-18/5",
+    "18/5"
+   ],
+   "spacing": "6/5",
+   "missingOrders": [
+    -3,
+    3
+   ],
+   "exactHeightsAtCentres": {
+    "-4": "27/(64*pi**2)",
+    "-3": "0",
+    "-2": "27/(16*pi**2)",
+    "-1": "27/(4*pi**2)",
+    "0": "1",
+    "1": "27/(4*pi**2)",
+    "2": "27/(16*pi**2)",
+    "3": "0",
+    "4": "27/(64*pi**2)"
+   }
+  },
+  {
+   "q": "3/2",
+   "fringeCentres": [
+    {
+     "m": -3,
+     "x": "-9/2"
+    },
+    {
+     "m": -2,
+     "x": "-3"
+    },
+    {
+     "m": -1,
+     "x": "-3/2"
+    },
+    {
+     "m": 0,
+     "x": "0"
+    },
+    {
+     "m": 1,
+     "x": "3/2"
+    },
+    {
+     "m": 2,
+     "x": "3"
+    },
+    {
+     "m": 3,
+     "x": "9/2"
+    }
+   ],
+   "envelopeZeros": [
+    "-9/2",
+    "9/2"
+   ],
+   "spacing": "3/2",
+   "missingOrders": [
+    -3,
+    3
+   ],
+   "exactHeightsAtCentres": {
+    "-3": "0",
+    "-2": "27/(16*pi**2)",
+    "-1": "27/(4*pi**2)",
+    "0": "1",
+    "1": "27/(4*pi**2)",
+    "2": "27/(16*pi**2)",
+    "3": "0"
+   }
+  }
+ ]
+}

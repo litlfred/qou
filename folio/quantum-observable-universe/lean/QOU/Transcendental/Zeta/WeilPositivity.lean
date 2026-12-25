@@ -1,9 +1,4 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
-import QOU.Core.RiemannXiAlgebra
+import QOU.Transcendental.Zeta.WeilPositivity.ZeroMultEqZero
 
 /-!
 # Weil positivity and the Riemann hypothesis
@@ -19,7 +14,7 @@ where `g^♯(x) = conj(g(1/x))/x` is the adjoint for the multiplicative convolut
 explicit formula the same number is a sum over primes plus an archimedean term, and that is
 where its content lies; this file only uses the zero side.
 
-This file states the criterion concretely and proves its easy half:
+This file states the criterion concretely; the modules under `WeilPositivity/` prove both halves:
 
 * `riemannXi`: Riemann's `ξ(s) = ½ s(s-1) π^{-s/2} Γ(s/2) ζ(s)`, written as
   `½ (s(s-1) Λ₀(s) + 1)` with Mathlib's entire `completedRiemannZeta₀`, so entire;
@@ -33,38 +28,30 @@ This file states the criterion concretely and proves its easy half:
   `Re s = 1/2` (the zeros of `ξ` are exactly the nontrivial zeros of `ζ`);
 * `weilPositivity_of_RH`: **RH ⇒ Weil positivity**, proved. On the line `1 - conj ρ = ρ`, so
   each term is `mult(ρ) |ĝ(ρ)|² ≥ 0`.
-* `WeilCriterion` (cited class, §3b-cond): the converse, **Weil positivity ⇒ RH**. It is a
-  classical theorem (Weil 1952; Bombieri 2000) not yet in Mathlib, not a QOU conjecture.
-  `rh_iff_weilPositivity` gives the equivalence under it. Neither side is claimed: RH is
-  open.
+* `rh_of_weilPositivity`: the converse, **Weil positivity ⇒ RH**, proved. A zero off the line makes
+  the functional negative at some test function (`WeilForm.exists_negative`).
+* `rh_iff_weilPositivity`: the equivalence. Neither side is claimed: RH is open.
 
 The functional is stated as a relation, `HasSum (weilTerm g) W`, not as a `tsum` value, so no
 junk value enters and no limit is assumed to exist. For smooth compactly supported `g`, `ĝ`
-decays faster than any power on vertical lines and the sum converges absolutely (then `W` is
-unique); that is not used.
+decays faster than any power on vertical lines and the sum converges absolutely, so `W` exists and
+is unique (`existsUnique_weilSum`).
 
-This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
-equivalences turning RH into a positivity or growth statement. Archimedean step: T2 (the
+This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are
+equivalences turning RH into a positivity or growth statement (that one is proved). 
 Mellin transform and the zeros of `ξ` live at the real place).
+
+The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.
+
+The earlier steps of this file are a chain of modules under `WeilPositivity/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 riemannZeta_nat_ne_zero
 -/
 
 namespace QOU.Transcendental.Zeta.Weil
-
 open Complex ComplexConjugate
 open scoped ComplexOrder
-
-theorem differentiable_riemannXi : Differentiable ℂ riemannXi := by
-  unfold riemannXi
-  exact (((differentiable_id.mul (differentiable_id.sub_const 1)).mul
-    differentiable_completedZeta₀).add_const 1).div_const 2
-
-/-- The multiplicity of `ρ` as a zero of `ξ` (`0` when `ξ(ρ) ≠ 0`). -/
-noncomputable def zeroMult (ρ : ℂ) : ℕ := analyticOrderNatAt riemannXi ρ
-
-theorem zeroMult_eq_zero {ρ : ℂ} (h : riemannXi ρ ≠ 0) : zeroMult ρ = 0 := by
-  have ha : AnalyticAt ℂ riemannXi ρ := differentiable_riemannXi.analyticAt ρ
-  rw [zeroMult, analyticOrderNatAt, (ha.analyticOrderAt_eq_zero).mpr h]
-  rfl
 
 /-- The term of Weil's functional at the zero `ρ`: `mult(ρ) ĝ(ρ) conj(ĝ(1 - conj ρ))`. -/
 noncomputable def weilTerm (g : ℝ → ℂ) (ρ : ℂ) : ℂ :=
@@ -95,54 +82,7 @@ theorem riemannZeta_nat_ne_zero {k : ℕ} (hk : 1 < k) : riemannZeta k ≠ 0 := 
     simpa using this
   linarith
 
-/-- **Zeros of `ξ` are nontrivial zeros of `ζ`; under RH they lie on `Re s = 1/2`.** -/
-theorem re_half_of_xi_eq_zero (hRH : RiemannHypothesis) {ρ : ℂ} (h : riemannXi ρ = 0) :
-    ρ.re = 1 / 2 := by
-  have h0 : ρ ≠ 0 := by rintro rfl; rw [riemannXi_zero] at h; norm_num at h
-  have h1 : ρ ≠ 1 := by rintro rfl; rw [riemannXi_one] at h; norm_num at h
-  have hΛ : completedRiemannZeta ρ = 0 := by
-    rw [riemannXi_eq h0 h1] at h
-    have h2 : ρ - 1 ≠ 0 := sub_ne_zero.mpr h1
-    simpa [h0, h2] using h
-  apply hRH ρ
-  · rw [riemannZeta_def_of_ne_zero h0, hΛ, zero_div]
-  · rintro ⟨n, rfl⟩
-    -- `Λ(-2(n+1)) = Λ(2n+3) = Γℝ(2n+3) ζ(2n+3) ≠ 0`
-    have hk : (1 - (-2 * ((n : ℂ) + 1))) = ((2 * n + 3 : ℕ) : ℂ) := by push_cast; ring
-    have hζ := riemannZeta_nat_ne_zero (k := 2 * n + 3) (by omega)
-    have hne : ((2 * n + 3 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast (show 2 * n + 3 ≠ 0 by omega)
-    have hΓ : Gammaℝ ((2 * n + 3 : ℕ) : ℂ) ≠ 0 :=
-      Gammaℝ_ne_zero_of_re_pos (by simp; positivity)
-    rw [← completedRiemannZeta_one_sub, hk] at hΛ
-    rw [riemannZeta_def_of_ne_zero hne, hΛ, zero_div] at hζ
-    exact hζ rfl
-  · exact h1
-
-/-- **RH ⇒ Weil positivity.** Every term is `mult(ρ) |ĝ(ρ)|² ≥ 0`. -/
-theorem weilPositivity_of_RH (hRH : RiemannHypothesis) : WeilPositivity := by
-  intro g _ W hW
-  refine HasSum.nonneg (fun ρ => ?_) hW
-  by_cases hρ : riemannXi ρ = 0
-  · rw [weilTerm, one_sub_conj_of_re_half (re_half_of_xi_eq_zero hRH hρ), mul_conj]
-    have : ((zeroMult ρ : ℂ) * ((normSq (mellin g ρ) : ℝ) : ℂ)) =
-        (((zeroMult ρ : ℝ) * normSq (mellin g ρ) : ℝ) : ℂ) := by push_cast; ring
-    rw [this]
-    exact Complex.zero_le_real.mpr (mul_nonneg (Nat.cast_nonneg _) (normSq_nonneg _))
-  · simp [weilTerm, zeroMult_eq_zero hρ]
-
-/-- **Weil's criterion, converse half (cited, not formalised).** Positivity of Weil's
-functional implies the Riemann hypothesis.
-Refs: A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm.
-Sém. Math. Univ. Lund (1952), tome suppl., 252–265; E. Bombieri, *Remarks on Weil's quadratic
-functional in the theory of prime numbers I*, Rend. Mat. Acc. Lincei (9) 11 (2000) 183–233;
-A. Connes, C. Consani, *Weil positivity and trace formula, the archimedean place*, Selecta
-Math. 27 (2021), arXiv:2006.13771. -/
-class WeilCriterion : Prop where
-  /-- Weil positivity implies RH. -/
-  rh_of_positivity : WeilPositivity → RiemannHypothesis
-
-/-- **Weil's criterion:** under the cited converse, RH is equivalent to Weil positivity. -/
-theorem rh_iff_weilPositivity [WeilCriterion] : RiemannHypothesis ↔ WeilPositivity :=
-  ⟨weilPositivity_of_RH, WeilCriterion.rh_of_positivity⟩
+/- `re_half_of_xi_eq_zero` lives in `QOU.Core.RiemannXiAlgebra` (same namespace,
+re-exported via `ZeroMultEqZero` -> `DifferentiableRiemannXi`). -/
 
 end QOU.Transcendental.Zeta.Weil

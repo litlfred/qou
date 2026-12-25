@@ -1,0 +1,541 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
+  "computedAt": "2026-12-25T13:08:44.313722+00:00",
+  "commitSha": "a3c5583fd75d1679c51a8bebd4c74008fb38f2f4",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_identities_zero_defects",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent SymPy verification of all 7 Mexican-Hat, MIT-bag QMC, BB & HLS identities"
+    },
+    {
+      "name": "bare_chiral_mexican_hat_lee_wick_collapse_all_three_scalars",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge.chiral_mexican_hat_shift_and_lee_wick_barrier"
+    },
+    {
+      "name": "mit_bag_exact_polarizability_positive_and_matches_guichon_range",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge.qmc_mit_bag_polarizability_positivity_and_softening"
+    },
+    {
+      "name": "qmc_strictly_softens_K_inf_but_exits_7of7_magic_chamber",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QMC polarizability strictly lowers K_inf (573->286 MeV) while lifting M*/M_N to 0.78-0.81 and exiting the 7/7 magic chamber"
+    },
+    {
+      "name": "hls_quartic_c0_softens_K_inf_into_220_260_MeV_preserving_7of7_magic",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge.hls_quartic_vector_softening_and_bb_decoupling"
+    },
+    {
+      "name": "hls_omega_rho_strictly_softens_L_sym_at_fixed_J_sym_and_fixed_K_inf",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge.omega_rho_coupling_softens_L_sym_at_fixed_J_sym"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_and_arb_rel_radius_below_1e100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "120-dps python-flint arb relative ball radius and 110-dps mpmath relative cross-check both < 1e-100"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "n47-chiral-boguta-bodmer-and-qmc-eos",
+  "scriptFile": "n47_chiral_boguta_bodmer_and_qmc_eos_probe.py",
+  "scriptHash": "ccd95e451091",
+  "scriptCommitSha": "a3c5583fd75d1679c51a8bebd4c74008fb38f2f4",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n47_chiral_boguta_bodmer_and_qmc_eos_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n47_chiral_boguta_bodmer_and_qmc_eos_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 120-dps python-flint arb + 110-dps mpmath witness backing QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge: proves the bare O(4) Mexican-Hat Lee-Wick collapse no-go, exact MIT-bag QMC polarizability K_inf/magic-number trade-off, and zero-fit HLS chiral-VMD softening of K_inf (573.1 -> 232.2 MeV, -0.39 sigma) and L_sym (94.3 -> 72.5 / 66.6 MeV) with 7/7 magic numbers preserved.",
+  "contentBlock": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_working_dps": 110,
+    "output_dps": 85,
+    "flint_version": "0.9.0",
+    "duration_ms": 6757
+  },
+  "data": {
+    "protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "quadrature_calls": 0,
+      "fake_retirements": 0,
+      "section_3b_conditional_status": "conditional_open_cubic_sign_origin",
+      "lean_module": "QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge",
+      "flint_working_dps": 120,
+      "mpmath_working_dps": 110,
+      "output_dps": 85,
+      "max_rel_arb_ball_radius": "1.3095192e-115",
+      "flint_vs_mpmath_max_rel_diff": "8.9213187e-109"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "mexican_hat_shift": "0",
+        "mexican_hat_expansion": "0",
+        "lee_wick_barrier_27": "0",
+        "mit_bag_c2_positivity_shift": "0",
+        "bb_curvature_decoupling": "0",
+        "omega_rho_dL_dz_exact": "0",
+        "omega_rho_reduction_exact": "0"
+      }
+    },
+    "upstream_noncircular_qou_scales_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000",
+      "m_pi_pm_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_N_avg_QOU_MeV": "938.9101341452438722593367251698165303590632109068040830561200614050793534062794950000",
+      "f_pi_QOU_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "g_rho_chiral_VMD": "5.896713963699842782689525185619842239760420885436157633230707335569706854149347223106",
+      "R_Bor_fm": "0.7711762399119985066868538364194530171397308195072797996524261553075244781965597020695",
+      "d_FCC_N47_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "rho_B_FCC_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "B_sat_QOU_L10_MeV": "16.62488134648206714122085527406092115260829157909245857566138075938902861398662267540",
+      "c_chiral_f0_dimless": "0.0012998294205961752601",
+      "Lambda_HLS_1_over_grho2": "0.028759403674214544299",
+      "Lambda_HLS_1_over_2grho2": "0.014379701837107272149",
+      "Lambda_chiral_1_over_8pi": "0.039788735772973833942"
+    },
+    "part1_chiral_mexican_hat_lee_wick_obstruction": {
+      "inflection_M_star_over_M_N": "0.5773502691896257645091488",
+      "critical_stability_m_sigma_MeV": "777.46680273744097654",
+      "channels": {
+        "f0_500_2sqrt3_mpi": {
+          "description": "Chiral f_0(500) scalar m_sigma = 2 sqrt(3) m_pi",
+          "m_sigma_MeV": "483.4860134244063114395403",
+          "V_prime_max_MeV3": "4182233.394208642579966910",
+          "nuclear_drive_at_inflection_MeV3": "10814442.68774936322473528",
+          "drive_over_barrier_ratio": "2.5858056374196351380",
+          "lee_wick_chiral_collapse": true,
+          "b_MH_dimless_negative": "-0.0019497441308942628902",
+          "c_MH_dimless_positive": "0.00064991471029808763005",
+          "barrier_identity_27Vp2_minus_ms4fpi2_resid": "0e-104"
+        },
+        "four_mpi": {
+          "description": "Two-pion 4 m_pi scalar m_sigma = 4 m_pi",
+          "m_sigma_MeV": "558.2815600000000000000000",
+          "V_prime_max_MeV3": "5576311.192278190106622547",
+          "nuclear_drive_at_inflection_MeV3": "10814442.68774936322473528",
+          "drive_over_barrier_ratio": "1.9393542280647263535",
+          "lee_wick_chiral_collapse": true,
+          "b_MH_dimless_negative": "-0.0025996588411923505202",
+          "c_MH_dimless_positive": "0.00086655294706411684007",
+          "barrier_identity_27Vp2_minus_ms4fpi2_resid": "0e-104"
+        },
+        "njl_2over3_MN": {
+          "description": "NJL chiral scalar m_sigma = (2/3) M_N",
+          "m_sigma_MeV": "625.9400894301625815062245",
+          "V_prime_max_MeV3": "7009805.543116790573239356",
+          "nuclear_drive_at_inflection_MeV3": "10814442.68774936322473528",
+          "drive_over_barrier_ratio": "1.5427592992744996438",
+          "lee_wick_chiral_collapse": true,
+          "b_MH_dimless_negative": "-0.0032679494251391843508",
+          "c_MH_dimless_positive": "0.0010893164750463947836",
+          "barrier_identity_27Vp2_minus_ms4fpi2_resid": "0e-104"
+        }
+      }
+    },
+    "part2_mit_bag_qmc_polarizability_and_magic_tradeoff": {
+      "mit_bag_1s12_eigenvalue_x0": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "x0_bracket_certified": true,
+      "c1_exact": "0.4794843313697185769828195",
+      "c2_exact": "0.1565105200199260483268062",
+      "d_QMC_coeff_fixed_R_over_RB_hc": "0.2269203475488650146858066",
+      "d_QMC_coeff_relaxed_bag_over_RB_hc": "0.1861264049257431177695926",
+      "qmc_saturation_arms": {
+        "qmc_0_linear_walecka": {
+          "label": "qmc_0_linear_walecka",
+          "delta_dQMC_MN": "0",
+          "bracket_certified": true,
+          "phi_hat_Phi_over_MN": "0.4658987621453736846824491",
+          "M_star_over_M_N": "0.5341012378546263153175509183901262600273392924763362446184918967024582771188879751623",
+          "C_S_sq": "363.5886051755301417031356",
+          "C_V_sq": "277.8260636941872787973750",
+          "W_SO_MeV": "796.4797098437028897266812",
+          "C_SO": "0.06937452515451547452445255912869282485888887361352902968150058033748521395783835405003",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_inf_MeV": "573.0919058922398730861615313553285164663334504451725629633154269753287958383957013046",
+          "J_sym_MeV": "27.69948603180714218572953",
+          "L_sym_MeV": "94.25354318861841996226524",
+          "flint_vs_mpmath_max_rel_diff": "6.6868225e-110"
+        },
+        "qmc_1_small_delta_0p10": {
+          "label": "qmc_1_small_delta_0p10",
+          "delta_dQMC_MN": "0.1000000000000000000000000",
+          "bracket_certified": true,
+          "phi_hat_Phi_over_MN": "0.4098668326258674635310971",
+          "M_star_over_M_N": "0.5985327083984705791414250647026394665145703718822999461328714999316160312484652330105",
+          "C_S_sq": "329.0383447473954345196595",
+          "C_V_sq": "235.6731870889801476177455",
+          "W_SO_MeV": "681.5089701614526474647007",
+          "C_SO": "0.05297031788852077377893658565574770437379681320804832534144885046801131636864310010233",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "K_inf_MeV": "444.5066370603498798923780477120801405257076186460507041121039997069077902373069926291",
+          "J_sym_MeV": "25.98327249461923811835445",
+          "L_sym_MeV": "82.19596005541075180640557",
+          "flint_vs_mpmath_max_rel_diff": "2.1648696e-109"
+        },
+        "qmc_2_R_Bor_relaxed_bag": {
+          "label": "qmc_2_R_Bor_relaxed_bag",
+          "delta_dQMC_MN": "0.6829661602759801208261012",
+          "bracket_certified": true,
+          "phi_hat_Phi_over_MN": "0.2444302198648709955356289",
+          "M_star_over_M_N": "0.7759720734476725567329590597628694326166314593679482133905690281077451468905767222773",
+          "C_S_sq": "220.8762931798590661306087",
+          "C_V_sq": "115.9924376960741683837918",
+          "W_SO_MeV": "360.2424655180425576881006",
+          "C_SO": "0.02159721272575688987231213787178661050259099713244933830632310321771067737058994844847",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "K_inf_MeV": "302.3681492249972820768981274618697384726412329947760981044158493950103815043477337009",
+          "J_sym_MeV": "22.42998663460675463424487",
+          "L_sym_MeV": "59.50932284165297379120072",
+          "flint_vs_mpmath_max_rel_diff": "2.8727358e-109"
+        },
+        "qmc_3_R_Bor_fixed_bag": {
+          "label": "qmc_3_R_Bor_fixed_bag",
+          "delta_dQMC_MN": "0.8326541229642809440195624",
+          "bracket_certified": true,
+          "phi_hat_Phi_over_MN": "0.2254523961161365615500355",
+          "M_star_over_M_N": "0.7957090017133739103512441708687515030467270628537907791158194224833132346412676905612",
+          "C_S_sq": "208.5926474280827304228785",
+          "C_V_sq": "102.4479717480050502983715",
+          "W_SO_MeV": "324.2073592946350426792161",
+          "C_SO": "0.01895472504453519228086765060921219856290507724460304331369081739338737890916855193771",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "K_inf_MeV": "292.0948697840454914556122004122525698965747707176569671407455920236180587600328619914",
+          "J_sym_MeV": "22.11550735362473126512364",
+          "L_sym_MeV": "57.73702038474628684762713",
+          "flint_vs_mpmath_max_rel_diff": "8.9213187e-109"
+        },
+        "qmc_4_R_MIT_dFCC_half_relaxed": {
+          "label": "qmc_4_R_MIT_dFCC_half_relaxed",
+          "delta_dQMC_MN": "0.9390743685863533655083475",
+          "bracket_certified": true,
+          "phi_hat_Phi_over_MN": "0.2143353618642792358249858",
+          "M_star_over_M_N": "0.8072350107977443637001789359079978162011902476680576779715624407785487249054003593872",
+          "C_S_sq": "201.4863652470166668165103",
+          "C_V_sq": "94.52169045400072631488700",
+          "W_SO_MeV": "303.1421104787239829520925",
+          "C_SO": "0.01747009117942854233587352210324792705638848304033938117867427501878370998966432001693",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "K_inf_MeV": "285.8481024645542431910599086768102196100690094750142893207153368338329343091965240921",
+          "J_sym_MeV": "21.93785470881793604627869",
+          "L_sym_MeV": "56.75722797484299242271106",
+          "flint_vs_mpmath_max_rel_diff": "2.0854236e-110"
+        }
+      }
+    },
+    "part3_hls_quartic_boguta_bodmer_and_omega_rho_eos": {
+      "preserved_magic_chamber_facets": {
+        "facet_1_12C_5D_lt_1": "0.0559250361583350132",
+        "facet_2_8C_18D_lt_1": "0.0433134156089507507",
+        "facet_3_neg3C_47D_lt_1": "0.159265352781241074",
+        "facet_4_1_lt_14C_6D": "0.105140146548191794",
+        "facet_5_1_lt_8C_23D": "0.0682672463785285419",
+        "facet_6_1_lt_5C_33D": "0.0833049948899407034"
+      },
+      "hls_bb_arms": {
+        "arm0_linear_walecka": {
+          "arm_key": "arm0_linear_walecka",
+          "description": "Linear Walecka QHD-I baseline (zeta=0, c=0, Lambda_V=0)",
+          "zeta_quartic_vector": "0",
+          "zeta_f_sat_fraction": "0",
+          "b_BB_dimless": "-1.0206959827692314973e-29",
+          "c_BB_dimless": "0",
+          "vacuum_stable_c_ge_0": true,
+          "Lambda_V_omega_rho": "0",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "3231.3837652171831410",
+          "K_inf_MeV": "573.0919058922398730861615358543349554942279443670862068907619248087979247798988861350",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "27.69948603180714218572953",
+          "L_sym_fixed_J_MeV": "94.25354318861841996226523911395479085287917032494333978267146515093180202953666466658",
+          "L_sym_fixed_Crho_MeV": "94.25354318861841996226524",
+          "dL_pot_dzeta_wr_MeV": "-49.431948499771760737",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.19802649467053104500",
+            "Pb208_eos_bulk": "0.28681037187425223974",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.15761596084136513546"
+          },
+          "flint_vs_mpmath_max_rel_diff": "2.5261329e-109"
+        },
+        "arm1_hls_quartic_c0_lv0": {
+          "arm_key": "arm1_hls_quartic_c0_lv0",
+          "description": "Zero-fit HLS quartic vector zeta=1/g_rho^2 + vacuum-stable Boguta-Bodmer c=0, Lambda_V=0",
+          "zeta_quartic_vector": "0.028759403674214544299",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "b_BB_dimless": "0.0015203137598421028055",
+          "c_BB_dimless": "0",
+          "vacuum_stable_c_ge_0": true,
+          "Lambda_V_omega_rho": "0",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "2325.6208649121032075",
+          "K_inf_MeV": "232.1672210967353466868872226740340370346454260822611383828388554375150172231969183135",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "27.69948603180714218572953",
+          "L_sym_fixed_J_MeV": "87.74822375651263945874824224499951365973652482489336965810427681631232740680802349153",
+          "L_sym_fixed_Crho_MeV": "87.74822375651263945874824",
+          "dL_pot_dzeta_wr_MeV": "-35.576081077638025378",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.18110314664893195086",
+            "Pb208_eos_bulk": "0.26701490294690095461",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.14806283880651357310"
+          },
+          "flint_vs_mpmath_max_rel_diff": "4.1540227e-109"
+        },
+        "arm2_hls_quartic_c0_lv_hls": {
+          "arm_key": "arm2_hls_quartic_c0_lv_hls",
+          "description": "Zero-fit HLS quartic vector zeta=1/g_rho^2 + vacuum-stable BB c=0 + HLS omega-rho Lambda_V=1/g_rho^2",
+          "zeta_quartic_vector": "0.028759403674214544299",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "b_BB_dimless": "0.0015203137598421028055",
+          "c_BB_dimless": "0",
+          "vacuum_stable_c_ge_0": true,
+          "Lambda_V_omega_rho": "0.028759403674214544299",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "2325.6208649121032075",
+          "K_inf_MeV": "232.1672210967353466868872226740340370346454260822611383828388554375150172231969183135",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "25.22627853290994142168473",
+          "L_sym_fixed_J_MeV": "72.48713891768127340877373171449305188480537905197312201826602248349493986840796968426",
+          "L_sym_fixed_Crho_MeV": "72.85484455100940317781106",
+          "dL_pot_dzeta_wr_MeV": "-11.600464685306162403",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.14140199859460945533",
+            "Pb208_eos_bulk": "0.22057593344237535972",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.12460944807960339727"
+          },
+          "flint_vs_mpmath_max_rel_diff": "4.1540227e-109"
+        },
+        "arm3_hls_quartic_c0_lv_chiral8pi": {
+          "arm_key": "arm3_hls_quartic_c0_lv_chiral8pi",
+          "description": "Zero-fit HLS quartic vector zeta=1/g_rho^2 + vacuum-stable BB c=0 + chiral-loop omega-rho Lambda_V=1/(8 pi)",
+          "zeta_quartic_vector": "0.028759403674214544299",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "b_BB_dimless": "0.0015203137598421028055",
+          "c_BB_dimless": "0",
+          "vacuum_stable_c_ge_0": true,
+          "Lambda_V_omega_rho": "0.039788735772973833942",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "2325.6208649121032075",
+          "K_inf_MeV": "232.1672210967353466868872226740340370346454260822611383828388554375150172231969183135",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "24.63105139309182640750155",
+          "L_sym_fixed_J_MeV": "66.63445939826114250624237580000608911198306511738664982295110198082122519636762906091",
+          "L_sym_fixed_Crho_MeV": "70.22774592939628370771240",
+          "dL_pot_dzeta_wr_MeV": "-5.8791918209146834973",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.12617646917983472437",
+            "Pb208_eos_bulk": "0.20276642588819772576",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.11520405925309287255"
+          },
+          "flint_vs_mpmath_max_rel_diff": "4.1540227e-109"
+        },
+        "arm4_hls_quartic_c_pos_chiral_half": {
+          "arm_key": "arm4_hls_quartic_c_pos_chiral_half",
+          "description": "Zero-fit HLS zeta=Lambda_V=1/g_rho^2 + positive chiral quartic c = +c_chiral/2 (+0.00065)",
+          "zeta_quartic_vector": "0.028759403674214544299",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "b_BB_dimless": "0.0010661220713001805446",
+          "c_BB_dimless": "0.00064991471029808763005",
+          "vacuum_stable_c_ge_0": true,
+          "Lambda_V_omega_rho": "0.028759403674214544299",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "2325.6208649121032075",
+          "K_inf_MeV": "277.0167819088840587348907134971603609010724955778515850231494102287384257215884418128",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "25.22627853290994142168473",
+          "L_sym_fixed_J_MeV": "71.97060035591015532080383487661148660629922438790614420866108328203412639818387523800",
+          "L_sym_fixed_Crho_MeV": "72.33830598923828508984116",
+          "dL_pot_dzeta_wr_MeV": "-11.600464685306162403",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.14005824262095402522",
+            "Pb208_eos_bulk": "0.21900412391694994881",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.12378883422472103891"
+          },
+          "flint_vs_mpmath_max_rel_diff": "3.5660175e-109"
+        },
+        "arm5_hls_quartic_c_neg_chiral_half": {
+          "arm_key": "arm5_hls_quartic_c_neg_chiral_half",
+          "description": "Zero-fit HLS zeta=Lambda_V=1/g_rho^2 + negative chiral quartic c = -c_chiral/2 (-0.00065, FSU-like sensitivity)",
+          "zeta_quartic_vector": "0.028759403674214544299",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "b_BB_dimless": "0.0019745054483840250665",
+          "c_BB_dimless": "-0.00064991471029808763005",
+          "vacuum_stable_c_ge_0": false,
+          "Lambda_V_omega_rho": "0.028759403674214544299",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_V_lin_MeV": "3231.3837652171831410",
+          "K_V_HLS_MeV": "2325.6208649121032075",
+          "K_inf_MeV": "185.6087045732452715675731406418394135333546106799447015418569192766496449528525107964",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "J_sym_fixed_Crho_MeV": "25.22627853290994142168473",
+          "L_sym_fixed_J_MeV": "73.02335975747879507733335366857353522803381747551097178758654015024728549837104318679",
+          "L_sym_fixed_Crho_MeV": "73.39106539080692484637068",
+          "dL_pot_dzeta_wr_MeV": "-11.600464685306162403",
+          "bb_curvature_decoupling_resid_MeV6": "0e-107",
+          "droplet_skins_fm": {
+            "Pb208_qou_msc": "0.11814742495422793055",
+            "Pb208_eos_msc": "0.14279695728695918924",
+            "Pb208_eos_bulk": "0.22220763547994525738",
+            "Ca48_qou_msc": "0.11014763082471576116",
+            "Ca48_eos_msc": "0.12545941660795908138"
+          },
+          "flint_vs_mpmath_max_rel_diff": "5.402492e-109"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "All empirical nuclear-matter incompressibility, symmetry-energy, neutron-skin, and reference QHD-I/QMC benchmark values reside strictly on the comparison target side. Zero experimental EOS parameters enter any QOU chiral, MIT-bag, or HLS coupling.",
+      "targets": {
+        "K_inf_ISGMR_MeV": {
+          "value": "240",
+          "uncertainty": "20",
+          "units": "MeV",
+          "citation": "U. Garg & G. Colo, Prog. Part. Nucl. Phys. 101 (2018) 55-95, DOI:10.1016/j.ppnp.2018.03.001",
+          "role": "experimental_comparison_target_only"
+        },
+        "J_sym_empirical_MeV": {
+          "value": "31.7",
+          "uncertainty": "3.2",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "L_sym_empirical_MeV": {
+          "value": "58.7",
+          "uncertainty": "28.1",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_r_np_208Pb_PREX2_fm": {
+          "value": "0.283",
+          "uncertainty": "0.071",
+          "units": "fm",
+          "citation": "D. Adhikari et al. (PREX-2 Collaboration), Phys. Rev. Lett. 126 (2021) 172502, DOI:10.1103/PhysRevLett.126.172502",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_r_np_208Pb_RCNP_fm": {
+          "value": "0.156",
+          "uncertainty": "0.025",
+          "units": "fm",
+          "citation": "A. Tamii et al., Phys. Rev. Lett. 107 (2011) 062502 & X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_r_np_48Ca_CREX_fm": {
+          "value": "0.121",
+          "uncertainty": "0.035",
+          "units": "fm",
+          "citation": "D. Adhikari et al. (CREX Collaboration), Phys. Rev. Lett. 129 (2022) 042501, DOI:10.1103/PhysRevLett.129.042501",
+          "role": "experimental_comparison_target_only"
+        },
+        "Lee_Wick_chiral_collapse_ref": {
+          "value": "1.0",
+          "uncertainty": "0.0",
+          "units": "dimensionless_barrier_ratio",
+          "citation": "T. Matsui & B. D. Serot, Ann. Phys. 144 (1982) 107-167; T. D. Lee & G. C. Wick, Phys. Rev. D 9 (1974) 2291",
+          "role": "experimental_comparison_target_only"
+        },
+        "Guichon_QMC_polarizability_ref": {
+          "value": "0.20",
+          "uncertainty": "0.02",
+          "units": "R_B_over_hbar_c",
+          "citation": "P. A. M. Guichon, Phys. Lett. B 200 (1988) 235; P. A. M. Guichon et al., Nucl. Phys. A 772 (2006) 1",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    },
+    "honest_section_3b_cond_verdict": {
+      "fake_retirements": 0,
+      "proved_and_quantitatively_closed": [
+        "Bare O(4) Chiral Mexican-Hat is algebraically proved to carry negative cubic -m_s^2/(2 f_pi) s^3 < 0 and exact Lee-Wick barrier 27 (V'_max)^2 = m_s^4 f_pi^2, collapsing for all m_sigma < 777.5 MeV (drive/barrier = 2.586 for f_0(500)).",
+        "Exact first-principles MIT-bag 1s_{1/2} polarizability c_2 > 0 (for all x_0 > 2) gives d_QMC = 0.1861 R_B/(hbar c) (relaxed) and 0.2269 R_B/(hbar c) (fixed), strictly softening K_inf (573.1 -> 302.4 MeV) and L_sym (94.3 -> 59.5 MeV) at R_Bor, BUT inevitably lifting M*/M_N -> 0.776-0.807 and falsifying 7/7 magic numbers (C_SO -> 0.017-0.022).",
+        "Zero-fit HLS chiral-VMD quartic vector coupling zeta_omega = 1/g_rho^2 = 0.028760 with vacuum-stable Boguta-Bodmer (c = 0, b = +0.00152 > 0) keeps C_SO = 0.069375 locked inside all 6 facets of the 7/7 magic chamber while softening K_inf from 573.1 MeV to 232.2 MeV (-0.39 sigma vs Garg & Colo 240 +/- 20 MeV!).",
+        "Zero-fit HLS omega-rho coupling Lambda_V = 1/g_rho^2 (or 1/(8 pi)) strictly softens L_sym (dL_pot/dzeta_wr < 0) from 94.3 MeV to 72.5 MeV (+0.49 sigma) / 66.6 MeV (+0.28 sigma) at fixed J_sym with symmetric matter 100% untouched."
+      ],
+      "remaining_open_boundary": "Deriving the positive Boguta-Bodmer cubic sign (b = +0.00152 > 0, opposite to bare O(4) Mexican-Hat b_MH = -0.00195 < 0) directly from QOU's simplicial braid effective action remains an honest open research boundary (N47 NOT retired)."
+    },
+    "elapsed_ms": 6757
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

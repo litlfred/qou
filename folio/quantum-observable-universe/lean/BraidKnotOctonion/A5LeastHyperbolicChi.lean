@@ -50,6 +50,30 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, 2nd ed., §V.1 (Riemann�
 
 namespace QOU.BringsSurface.A5LeastHyperbolicChi
 
+private def decSameCycle {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) :
+    DecidableRel (Equiv.Perm.SameCycle.setoid σ).r := fun x y =>
+  decidable_of_iff (∃ n ∈ Finset.range (Fintype.card (Equiv.Perm α) + 1), (σ ^ n) x = y)
+    ⟨fun ⟨n, _, hn⟩ => ⟨(n : ℤ), by simpa using hn⟩,
+     fun h => by
+       let M : ℕ := Fintype.card (Equiv.Perm α)
+       have hM : 0 < M := Fintype.card_pos
+       have hpow : σ ^ M = 1 := pow_card_eq_one
+       obtain ⟨k, rfl⟩ := h
+       refine ⟨(k % (M : ℤ)).toNat, Finset.mem_range.mpr ?_, ?_⟩
+       · have := Int.emod_lt_of_pos k (Nat.cast_pos.mpr hM)
+         have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hM.ne')
+         omega
+       · have hk : k = (M : ℤ) * (k / (M : ℤ)) + (k % (M : ℤ)).toNat := by
+           have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hM.ne')
+           have hdiv := (Int.mul_ediv_add_emod k (M : ℤ)).symm
+           omega
+         conv_rhs => rw [hk, zpow_add, zpow_mul, zpow_natCast, hpow, one_zpow, one_mul, zpow_natCast]⟩
+
+private def decOrbitRel (G X : Type*) [Group G] [Fintype G] [MulAction G X] [DecidableEq X] :
+    DecidableRel (MulAction.orbitRel G X).r := fun a b =>
+  decidable_of_iff (∃ g : G, g • b = a) Iff.rfl
+
+
 open MulAction Equiv
 open CombinatorialMapQuotient MapGenusNonneg
   CombinatorialMapEuler GermStabiliserCyclic
@@ -142,7 +166,28 @@ theorem chi_le_neg_six_of_A5_map
     (hcycA : letI := cycleAction hσA; ∀ v : Cycles σ, IsCyclic (stabilizer GA v))
     (hχ2 : (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) ≤ -2) :
     (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) ≤ -6 := by
-  classical
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid σ).r := decSameCycle σ
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid α).r := decSameCycle α
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid (σ * α)).r := decSameCycle (σ * α)
+  letI : DecidableEq (Cycles σ) := Quotient.decidableEq
+  letI : DecidableEq (Cycles α) := Quotient.decidableEq
+  letI : DecidableEq (Cycles (σ * α)) := Quotient.decidableEq
+  letI : Fintype (Cycles σ) := Quotient.fintype _
+  letI : Fintype (Cycles α) := Quotient.fintype _
+  letI : Fintype (Cycles (σ * α)) := Quotient.fintype _
+  letI iVA := cycleAction (G := GA) hσA
+  letI iEA := cycleAction (G := GA) hαA
+  letI iFA := cycleAction (G := GA) (hσA.mul hαA)
+  letI : DecidableRel (orbitRel GA (Cycles σ)).r := decOrbitRel GA (Cycles σ)
+  letI : DecidableRel (orbitRel GA (Cycles α)).r := decOrbitRel GA (Cycles α)
+  letI : DecidableRel (orbitRel GA (Cycles (σ * α))).r := decOrbitRel GA (Cycles (σ * α))
+  letI : Fintype (orbitRel.Quotient GA (Cycles σ)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GA (Cycles α)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GA (Cycles (σ * α))) := Quotient.fintype _
+  letI : ∀ e : Cycles α, Fintype (stabilizer GA e) := fun e =>
+    @Subtype.fintype GA (fun g => g ∈ stabilizer GA e) (fun g => decidable_of_iff (g • e = e) Iff.rfl) _
+  letI : ∀ f : Cycles (σ * α), Fintype (stabilizer GA f) := fun f =>
+    @Subtype.fintype GA (fun g => g ∈ stabilizer GA f) (fun g => decidable_of_iff (g • f = f) Iff.rfl) _
   obtain ⟨g, hg⟩ := exists_genus_nonneg σ α hinv hfix hconn
   obtain ⟨hA, hYA⟩ := quotient_genus hσA hαA hinv hfix hEA hconn
   have hX : ((Nat.card (Cycles σ) : ℕ) : ℤ) - (Nat.card (Cycles α) : ℕ)

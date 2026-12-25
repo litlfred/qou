@@ -97,6 +97,13 @@ searched for.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import json
 import subprocess
@@ -109,22 +116,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
-H = Q0 - 1/Q0
-Z_M = Q0**3 / (Q0**2 + 1)
-DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3          # flavour_split_leading
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
+    H = Q0 - 1/Q0
+    Z_M = Q0**3 / (Q0**2 + 1)
+    DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3          # flavour_split_leading
 
-STRANDS_PER_NUCLEON = 3                          # atom_braid_word_3A, base_g0 = 3k
+    STRANDS_PER_NUCLEON = 3                          # atom_braid_word_3A, base_g0 = 3k
 
-#: the three interface letters `(c, d)` meaning `c.sigma + d`, convention D
-LETTERS = {
-    "pp": (mp.mpf(1), mp.mpf(0)),
-    "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA/4)),
-    "nn": (mp.mpf(1), -H),
-}
+    #: the three interface letters `(c, d)` meaning `c.sigma + d`, convention D
+    LETTERS = {
+        "pp": (mp.mpf(1), mp.mpf(0)),
+        "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA/4)),
+        "nn": (mp.mpf(1), -H),
+    }
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -157,6 +165,11 @@ def _pct(vals, num, den=100):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -327,7 +340,7 @@ def main() -> int:
                        "elapsed_sec": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-strand-multiplicity.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

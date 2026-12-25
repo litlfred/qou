@@ -5,7 +5,8 @@ import { remark } from "../../schema/builders";
  *
  * Re-derived 2026-11-15 (owner ruling: bonds follow gamma-gamma +
  * reading 3): the bond letter is V^3 when the constituents pass
- * reading 3 alone; the inverse trefoil is not a gamma-gamma word.
+ * reading 3 alone; the inverse electron word sigma_0^-1 sigma_1^-1 sigma_0^-1
+ * (closure: negative Hopf link) is not a gamma-gamma word.
  */
 export default remark({
   label: "rem:ilp-covalent-bond",

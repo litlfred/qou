@@ -21,7 +21,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_UT",
+  "leanRef": "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_lift",
   "text": "braid-chirality-blind-to-hypercharge-sign.md",
   "provenance": "authored"
 }

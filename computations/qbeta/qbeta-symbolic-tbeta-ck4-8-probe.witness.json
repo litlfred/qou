@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:52:38.154045+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "computedAt": "2026-12-16T02:09:03.613221+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "at_least_one_candidate_respects_c2_structural",
@@ -14,39 +14,48 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 379,
+  "durationMs": 624,
   "computation": "qbeta-symbolic-tbeta-ck4-8-probe",
   "scriptFile": "qbeta_symbolic_tbeta_ck4_8_probe.py",
-  "scriptHash": "b401dadb0bf2",
-  "scriptCommitSha": "a2ddbd04658a8877f2c0366de03f2c19ca9be286",
+  "scriptHash": "c8d347e7bf95",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 65,
-    "output_dps": 50,
-    "guard_digits": 10,
-    "truncation_bound": "1e-50"
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_symbolic_tbeta_ck4_8_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_symbolic_tbeta_ck4_8_probe.py"
   },
   "description": "1 ppQ keystone: compute c_4..c_8 symbolically (unbiased) from canonical operator-valued T_β candidates using PR #1786's exact α(q),b(q) chain. Filters by c_2=-1 (structural), evaluates Q_β(q_0) ppQ vs CODATA, and cross-anchor stability. Reports which candidate reaches 1 ppQ + is q-stable.",
   "contentBlock": "prop:q-beta-c-k-recursion-from-habiro-q-difference",
   "data": {
     "substrate": {
       "u_at_q_proton": "0.008517234550156142189255574",
-      "u_at_q_muon": "0.008517236339459495239237414",
+      "u_at_q_muon": "0.008517236352424823107358221",
       "Q_A_q_proton_MeV": "0.7836458273746212130749398",
-      "Q_beta_codata_MeV": "0.78233"
+      "Q_beta_codata_MeV": "0.7823335593"
     },
     "candidates": [
       {
         "candidate": "C0: (1-u²) only [proven N=2]",
-        "c_2": -1.0,
-        "c_3": 0.0,
+        "c_2": "-1",
+        "c_3": "0",
         "c2_structural_ok": true,
         "q_stable": true,
         "ck_2_to_8": {
@@ -58,14 +67,14 @@
           "7": "0",
           "8": "0"
         },
-        "Q_beta_qp_MeV": "0.782334410277840138",
-        "eps_qp_ppm": 5.6373625453935805,
-        "cross_anchor_swing": 3.035282532325721e-08
+        "Q_beta_qp_MeV": "0.782804713582601608047366699594231456515048200356438384329965",
+        "eps_qp_ppm": "602.242185567438977574006270110054899631479745268891895933485",
+        "cross_anchor_swing": "0.0000000303692789315809644948127189547357768973274704189335247019525"
       },
       {
         "candidate": "C1: cos(√2·u) [matrix-exp tail]",
-        "c_2": -1.0,
-        "c_3": 0.0,
+        "c_2": "-1",
+        "c_3": "0",
         "c2_structural_ok": true,
         "q_stable": true,
         "ck_2_to_8": {
@@ -77,14 +86,14 @@
           "7": "0",
           "8": "131/840"
         },
-        "Q_beta_qp_MeV": "0.782334410964062738",
-        "eps_qp_ppm": 5.6382396977459175,
-        "cross_anchor_swing": 3.035282458614641e-08
+        "Q_beta_qp_MeV": "0.782804714269236733175475566410444166037141716818375929838519",
+        "eps_qp_ppm": "602.243063243101688125595142883588792651810929989606198425117",
+        "cross_anchor_swing": "0.0000000303692781891290496312506256228361280164290249536103911885149"
       },
       {
         "candidate": "C2: exp(-u²/(1-u))",
-        "c_2": -1.0,
-        "c_3": -1.0,
+        "c_2": "-1",
+        "c_3": "-1",
         "c2_structural_ok": true,
         "q_stable": true,
         "ck_2_to_8": {
@@ -96,14 +105,14 @@
           "7": "-1",
           "8": "-5/8"
         },
-        "Q_beta_qp_MeV": "0.782333924804665807",
-        "eps_qp_ppm": 5.0168147275539665,
-        "cross_anchor_swing": 3.035321698766789e-08
+        "Q_beta_qp_MeV": "0.782804227817583233320305025675416773910688899651636994496686",
+        "eps_qp_ppm": "601.621267529865387470573028685448826306082717182925875687189",
+        "cross_anchor_swing": "0.0000000303696734340003900229955343615514010681778348570153264781530"
       },
       {
         "candidate": "C3: 1/(1+u²)",
-        "c_2": -1.0,
-        "c_3": 0.0,
+        "c_2": "-1",
+        "c_3": "0",
         "c2_structural_ok": true,
         "q_stable": true,
         "ck_2_to_8": {
@@ -115,14 +124,14 @@
           "7": "0",
           "8": "1"
         },
-        "Q_beta_qp_MeV": "0.782334414394896984",
-        "eps_qp_ppm": 5.642625103197036,
-        "cross_anchor_swing": 3.0352820901041584e-08
+        "Q_beta_qp_MeV": "0.782804717702133438798496956492909812160151429992643046074316",
+        "eps_qp_ppm": "602.247451264892100333433276389013812548000015877071776482388",
+        "cross_anchor_swing": "0.0000000303692744773218691481587416364818902360938151334747219646529"
       },
       {
         "candidate": "C4: exp(-u²-2u³)",
-        "c_2": -1.0,
-        "c_3": -2.0,
+        "c_2": "-1",
+        "c_3": "-2",
         "c2_structural_ok": true,
         "q_stable": true,
         "ck_2_to_8": {
@@ -134,9 +143,9 @@
           "7": "0",
           "8": "3/8"
         },
-        "Q_beta_qp_MeV": "0.782333445578005022",
-        "eps_qp_ppm": 4.404251409280223,
-        "cross_anchor_swing": 3.0353601923780886e-08
+        "Q_beta_qp_MeV": "0.782803748302833519324754235751930521383544770901514912385168",
+        "eps_qp_ppm": "601.008338755421764720762803001634900611829796662532213068860",
+        "cross_anchor_swing": "0.0000000303700611593687422646912950426348394860192217800410542689149"
       }
     ],
     "c2_respecting_candidates": [

@@ -13,7 +13,7 @@ below interpret as an infinitesimal
 Frobenius deviation. In a surreal QOU, the strict axiom can
 accordingly be relaxed.
 
-## Conjecture
+**Conjecture**
 
 Let $A$ be a Frobenius--Hopf object in a $K$-linear monoidal
 category with $K = \mathbf{No}$. The **$\varepsilon$-relaxed
@@ -47,7 +47,7 @@ If (2) holds, the relaxation is a *strict* generalisation of the
 classical Frobenius axiom, with the surreal QOU carrying first-
 order $\varepsilon$-corrections invisible to the archimedean QOU.
 
-## Plausibility
+**Plausibility**
 
 The classical Frobenius axiom $\int \circ \mu = \mathrm{id}$ is a
 *non-degeneracy* condition. In a $\mathbb{R}$-linear category, this
@@ -68,7 +68,7 @@ candidate is to deform $A$ by a coboundary at infinitesimal order:
 Whether the resulting structure is gauge-equivalent to the
 strict $A$ is open.
 
-## Significance
+**Significance**
 
 Three uses:
 
@@ -91,7 +91,8 @@ Three uses:
  Frobenius algebras, parallel to the classical
  Hochschild-cohomology obstruction theory but valued in
  $\mathbf{No}$ rather than $\mathbb{R}$.
-## Proof strategy
+
+**Proof strategy**
 
 The conjecture has two halves: standard-part recovery (easy)
 and strict generalisation (hard).

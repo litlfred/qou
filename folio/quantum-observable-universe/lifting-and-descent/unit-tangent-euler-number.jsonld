@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:unit-tangent-euler-number",
+  "kind": "lemma",
+  "title": "The Euler number of the tangent circle bundle of a triangulated surface is its Euler characteristic",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-unit-tangent-euler-number"
+  ],
+  "cites": [
+    "references/milnor-stasheff1974"
+  ],
+  "tags": [
+    "euler-class",
+    "euler-characteristic",
+    "unit-tangent-bundle",
+    "classical"
+  ],
+  "leanRef": "qou:MathlibExt.SurfaceEulerNumber.euler_number_singular",
+  "text": "unit-tangent-euler-number.md",
+  "provenance": "authored"
+}

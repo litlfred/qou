@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-inductive-gb-reduction-separation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:inductive-gb-reduction-separation",
+  "kind": "remark",
+  "title": "Separated supports do not split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "hecke-algebra",
+    "normal-form"
+  ],
+  "text": "inductive-gb-reduction-separation.md",
+  "provenance": "authored"
+}

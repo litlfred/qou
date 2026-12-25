@@ -38,11 +38,17 @@ there. Without that gate this whole file would be unfalsifiable.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (arg, cos, exp, fabs, findroot, im, mp, mpf, nstr, pi,
-                    polyroots, re, sin, sqrt)
+from mpmath import (arg, cos, exp, fabs, findroot, im, mp, mpf, nstr, pi, re, sin, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -50,15 +56,16 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
 def ggm_roots(x):
-    return polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x], maxsteps=500, extraprec=1000)
+    return certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x])
 
 
 def reduced_roots(c):
-    return polyroots([1, -2 * c, 1 + 2 * c, -1], maxsteps=500, extraprec=1000)
+    return certified_poly_roots([1, -2 * c, 1 + 2 * c, -1])
 
 
 def match_dist(a, b):
@@ -143,7 +150,7 @@ def main() -> int:
     # ---- G4: the quintic has no positive real root --------------------------
     rc = sqrt(mpf(3) / 5)
     qmin = rc ** 5 - rc ** 3 + 1
-    pos_roots = [re(z) for z in polyroots([1, 0, -1, 0, 0, 1], maxsteps=400, extraprec=400)
+    pos_roots = [re(z) for z in certified_poly_roots([1, 0, -1, 0, 0, 1])
                  if fabs(im(z)) < mpf(10) ** -20 and re(z) > 0]
     gates.append({
         "gate": "G4",
@@ -172,8 +179,7 @@ def main() -> int:
     ts = [x_star * y for y in ys]
     real_ts = [t for t in ts if fabs(im(t)) < mpf(10) ** -25]
     # and the value attained is EXACTLY the quintic's unique real root
-    quintic_real_root = [re(z) for z in polyroots([1, 0, -1, 0, 0, 1], maxsteps=400,
-                                                  extraprec=400)
+    quintic_real_root = [re(z) for z in certified_poly_roots([1, 0, -1, 0, 0, 1])
                          if fabs(im(z)) < mpf(10) ** -20]
     sharp = min(fabs(re(t) - r) for t in real_ts for r in quintic_real_root)
     gates.append({
@@ -207,7 +213,7 @@ def main() -> int:
     })
 
     # ---- G7: the endpoint is outside the theorem's scope, and is the contact -
-    w1 = max(re(r) for r in polyroots([1, -2, -1, 1], maxsteps=400, extraprec=400)
+    w1 = max(re(r) for r in certified_poly_roots([1, -2, -1, 1])
              if fabs(im(r)) < mpf(10) ** -30)
     ys_end = reduced_roots(mpf(-1))
     ts_end = sorted((re(-y) for y in ys_end), reverse=True)   # x = -1, so t = x*y = -y
@@ -256,7 +262,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:86]}")
     print(f"\nwitness -> {dest}")

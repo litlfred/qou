@@ -1,0 +1,718 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T02:41:50.507347+00:00",
+  "commitSha": "7515a9cfcb7444502ff1d3eab3b3da8610b4d1a3",
+  "assertions": [
+    {
+      "name": "sympy_exact_warsaw_custodial_decoupling_all_identities",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.F18SMEFTDim6WarsawAndSTUAttack (SymPy exact)"
+    },
+    {
+      "name": "warsaw_d6_and_d5_exact_operator_counts_ng1_ng2_ng3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.F18SMEFTDim6WarsawAndSTUAttack.warsaw_exact_counts_ng1_ng2_ng3 (59 structures; 76 / 582 / 2499; +546 = 3045; d=5: 6/12)"
+    },
+    {
+      "name": "q0_proton_pin_consistent_with_upstream_hq_witness",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "q_at(110) vs computations/standard_model/heavy-quark-unification-rg.witness.json (85 dps)"
+    },
+    {
+      "name": "lean_qou_scale_hypotheses_satisfied_at_M4C_MR_MU",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.F18SMEFTDim6WarsawAndSTUAttack.f18_qou_uv_scale_quadratic_suppression"
+    },
+    {
+      "name": "qou_d6_uv_suppression_ceilings_certified_at_M4C_MR_MU",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.F18SMEFTDim6WarsawAndSTUAttack.f18_uv_decoupling_envelope & f18_qou_uv_scale_quadratic_suppression"
+    },
+    {
+      "name": "flint_arb_115dps_ball_identities_and_cross_engine_agreement",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "python-flint 115-dps arb ball enclosures vs mpmath 110-dps across all 13 QOU UV thresholds"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 55,
+  "computation": "f18-smeft-d6-warsaw-stu-attack",
+  "scriptFile": "f18_smeft_d6_warsaw_stu_attack_probe.py",
+  "scriptHash": "d7b0740d472a",
+  "scriptCommitSha": "7515a9cfcb7444502ff1d3eab3b3da8610b4d1a3",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_smeft_d6_warsaw_stu_attack_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_smeft_d6_warsaw_stu_attack_probe.py"
+  },
+  "description": "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.F18SMEFTDim6WarsawAndSTUAttack: exact Warsaw-basis d=6 baryon-conserving operator polynomials (59 structures; 76 at N_g=1; 582 at N_g=2; 2499 = 1350 CP-even + 1149 CP-odd at N_g=3; +546 DeltaB=1 = 3045; d=5 Weinberg 6/12), exact custodial SU(2)_L x SU(2)_R protection of T and universal kappa_V, exact two-doublet decoupling, and certified UV suppression bounds on (|DeltaS|, |DeltaT|, |DeltaKappa_V|, |DeltaM_W|) at QOU scales M_4C, M_R, and M_U.",
+  "auditOnly": "docs/audits/2026-12-24-attack-f18-smeft-d6-warsaw-and-stu.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_precision_scope": {
+      "q0_anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_upstream_agreement_diff": "1.38257e-85",
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "upstream_witness_sources": {
+        "ewpo": "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+        "f6f7": "computations/standard_model/electroweak-f6-f7-running-bridge.witness.json",
+        "hq": "computations/standard_model/heavy-quark-unification-rg.witness.json"
+      }
+    },
+    "sympy_exact": {
+      "warsaw_structure_count_baryon_conserving": 59,
+      "warsaw_structure_count_total_with_dB1": 63,
+      "warsaw_cleared_polynomials_exact": true,
+      "custodial_stu_mw_identities_exact": true,
+      "two_doublet_decoupling_exact": true,
+      "f18_d4_single_doublet_bridge_exact": true,
+      "all_symbolic_identities_zero_residual": true,
+      "cleared_polynomials": {
+        "4_N_tot_dB0": "107*N_g^4 + 2*N_g^3 + 135*N_g^2 + 60",
+        "8_N_cp_even_dB0": "107*N_g^4 + 2*N_g^3 + 213*N_g^2 + 30*N_g + 72",
+        "8_N_cp_odd_dB0": "107*N_g^4 + 2*N_g^3 + 57*N_g^2 - 30*N_g + 48",
+        "8_cp_excess": "156*N_g^2 + 60*N_g + 24",
+        "6_N_dB1_complex": "19*N_g^4 + 3*N_g^3 + 2*N_g^2",
+        "2_N_d5_weinberg_complex": "N_g*(N_g + 1)"
+      },
+      "counts_by_generation": {
+        "N_g_1": {
+          "N_g": 1,
+          "classes": {
+            "X3": {
+              "cp_even": 2,
+              "cp_odd": 2,
+              "total": 4
+            },
+            "H6": {
+              "cp_even": 1,
+              "cp_odd": 0,
+              "total": 1
+            },
+            "H4D2": {
+              "cp_even": 2,
+              "cp_odd": 0,
+              "total": 2
+            },
+            "X2H2": {
+              "cp_even": 4,
+              "cp_odd": 4,
+              "total": 8
+            },
+            "psi2_H3": {
+              "cp_even": 3,
+              "cp_odd": 3,
+              "total": 6
+            },
+            "psi2_XH": {
+              "cp_even": 8,
+              "cp_odd": 8,
+              "total": 16
+            },
+            "psi2_H2D": {
+              "cp_even": 8,
+              "cp_odd": 1,
+              "total": 9
+            },
+            "psi4_dB0": {
+              "cp_even": 25,
+              "cp_odd": 5,
+              "total": 30
+            }
+          },
+          "d6_baryon_conserving_cp_even": 53,
+          "d6_baryon_conserving_cp_odd": 23,
+          "d6_baryon_conserving_total": 76,
+          "d6_baryon_violating_complex": 4,
+          "d6_baryon_violating_real": 8,
+          "d6_all_real": 84,
+          "d5_weinberg_complex": 1,
+          "d5_weinberg_real": 2
+        },
+        "N_g_2": {
+          "N_g": 2,
+          "classes": {
+            "X3": {
+              "cp_even": 2,
+              "cp_odd": 2,
+              "total": 4
+            },
+            "H6": {
+              "cp_even": 1,
+              "cp_odd": 0,
+              "total": 1
+            },
+            "H4D2": {
+              "cp_even": 2,
+              "cp_odd": 0,
+              "total": 2
+            },
+            "X2H2": {
+              "cp_even": 4,
+              "cp_odd": 4,
+              "total": 8
+            },
+            "psi2_H3": {
+              "cp_even": 12,
+              "cp_odd": 12,
+              "total": 24
+            },
+            "psi2_XH": {
+              "cp_even": 32,
+              "cp_odd": 32,
+              "total": 64
+            },
+            "psi2_H2D": {
+              "cp_even": 25,
+              "cp_odd": 11,
+              "total": 36
+            },
+            "psi4_dB0": {
+              "cp_even": 261,
+              "cp_odd": 182,
+              "total": 443
+            }
+          },
+          "d6_baryon_conserving_cp_even": 339,
+          "d6_baryon_conserving_cp_odd": 243,
+          "d6_baryon_conserving_total": 582,
+          "d6_baryon_violating_complex": 56,
+          "d6_baryon_violating_real": 112,
+          "d6_all_real": 694,
+          "d5_weinberg_complex": 3,
+          "d5_weinberg_real": 6
+        },
+        "N_g_3": {
+          "N_g": 3,
+          "classes": {
+            "X3": {
+              "cp_even": 2,
+              "cp_odd": 2,
+              "total": 4
+            },
+            "H6": {
+              "cp_even": 1,
+              "cp_odd": 0,
+              "total": 1
+            },
+            "H4D2": {
+              "cp_even": 2,
+              "cp_odd": 0,
+              "total": 2
+            },
+            "X2H2": {
+              "cp_even": 4,
+              "cp_odd": 4,
+              "total": 8
+            },
+            "psi2_H3": {
+              "cp_even": 27,
+              "cp_odd": 27,
+              "total": 54
+            },
+            "psi2_XH": {
+              "cp_even": 72,
+              "cp_odd": 72,
+              "total": 144
+            },
+            "psi2_H2D": {
+              "cp_even": 51,
+              "cp_odd": 30,
+              "total": 81
+            },
+            "psi4_dB0": {
+              "cp_even": 1191,
+              "cp_odd": 1014,
+              "total": 2205
+            }
+          },
+          "d6_baryon_conserving_cp_even": 1350,
+          "d6_baryon_conserving_cp_odd": 1149,
+          "d6_baryon_conserving_total": 2499,
+          "d6_baryon_violating_complex": 273,
+          "d6_baryon_violating_real": 546,
+          "d6_all_real": 3045,
+          "d5_weinberg_complex": 6,
+          "d5_weinberg_real": 12
+        },
+        "N_g_4": {
+          "N_g": 4,
+          "classes": {
+            "X3": {
+              "cp_even": 2,
+              "cp_odd": 2,
+              "total": 4
+            },
+            "H6": {
+              "cp_even": 1,
+              "cp_odd": 0,
+              "total": 1
+            },
+            "H4D2": {
+              "cp_even": 2,
+              "cp_odd": 0,
+              "total": 2
+            },
+            "X2H2": {
+              "cp_even": 4,
+              "cp_odd": 4,
+              "total": 8
+            },
+            "psi2_H3": {
+              "cp_even": 48,
+              "cp_odd": 48,
+              "total": 96
+            },
+            "psi2_XH": {
+              "cp_even": 128,
+              "cp_odd": 128,
+              "total": 256
+            },
+            "psi2_H2D": {
+              "cp_even": 86,
+              "cp_odd": 58,
+              "total": 144
+            },
+            "psi4_dB0": {
+              "cp_even": 3619,
+              "cp_odd": 3305,
+              "total": 6924
+            }
+          },
+          "d6_baryon_conserving_cp_even": 3890,
+          "d6_baryon_conserving_cp_odd": 3545,
+          "d6_baryon_conserving_total": 7435,
+          "d6_baryon_violating_complex": 848,
+          "d6_baryon_violating_real": 1696,
+          "d6_all_real": 9131,
+          "d5_weinberg_complex": 10,
+          "d5_weinberg_real": 20
+        }
+      }
+    },
+    "qou_zero_fit_ew_inputs_85dps": {
+      "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
+      "alpha_inv_formC_0": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "alpha_formC_0": "0.007297352564507416530162889062847127064479233703692831394950340674101376924556301799442",
+      "alpha_inv_MZ_qou": "128.5051747449856544461800816992938526914482284645330490676700748407788410870435710799",
+      "sin2_thetaW_MSbar_DGG": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "M_W_2L_acfw_at_qou_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+      "M_Z_anchor_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335"
+    },
+    "primary_qou_uv_hierarchy_summary": {
+      "M4C_primary": {
+        "label": "M4C_PatiSalam_k7_primary",
+        "Lambda_GeV_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+        "log10_Lambda_GeV_85dps": "6.400207991594447700858358454873864725086137699215032777483686523298450952594054640899",
+        "v_over_Lambda_sq_85dps": "0.000000009599075630926382346213205086906380115400629158315840765589206152981628282884762783937",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000006577094601139321519288846585434561568904463171011138767033124528615529220328048828870",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000002218480647703724829857528261310851612522189587563890287276050398861410196955323561173",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000006167654456712640927873630440413612370211281624490156553288670599107126542000020024917",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000002080374828662249880279379393172222442796251192500810675729965391154075898203343062865",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.000000009599075630926382346213205086906380115400629158315840765589206152981628282884762783937",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000001199884453865797793276650635863297514425078644789480095698650769122703535360595347992",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0006050513500196633874207215068637708109145861681999424184068886589845856760911671398636",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0002757956476647809711245224024645771707936748077797666917950380385897116409457811575482",
+        "safety_margin_below_1sigma_S_alpha0": "45075.8946685",
+        "safety_margin_below_1sigma_T_alpha0": "182451.382073",
+        "safety_margin_below_1sigma_kappaV": "3125300.93037",
+        "safety_margin_below_1sigma_MW_cust": "21981.6053622",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "2.14763e-110",
+        "max_flint_rel_radius": "2.62031e-115"
+      },
+      "MR_primary": {
+        "label": "MR_custodial_1110_primary",
+        "Lambda_GeV_85dps": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
+        "log10_Lambda_GeV_85dps": "10.66545312863095939900000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.00000000000000002829691820381568090018934949388823702311132398190516102627860305261029448296756012740",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000001938848229798101448674648733624627862839255290200533917510179095333546184262381575481",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000006539813606902685244048925351158549159015993626453771152394131797517674410531014194876",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000001818150209262949832443480298279253527452369700742723903503071484873828600620887939075",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000006132694295091362568990567981838171192954670245938807471023435560648022263304007534158",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000002829691820381568090018934949388823702311132398190516102627860305261029448296756012740",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000003537114775476960112523668686736029627888915497738145128284825381576286810370945015925",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000001783618466912980608024944685185000998837141881977104248602958608104729992432369095405",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000008130123339996557639900742736359617782884137114909255193396517826881731311741993397658",
+        "safety_margin_below_1sigma_S_alpha0": "1.52909556772e+13",
+        "safety_margin_below_1sigma_T_alpha0": "6.18924153813e+13",
+        "safety_margin_below_1sigma_kappaV": "1.06018612288e+15",
+        "safety_margin_below_1sigma_MW_cust": "7.45675168021e+12",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "5.68244e-110",
+        "max_flint_rel_radius": "2.58156e-115"
+      },
+      "MU_primary": {
+        "label": "MU_custodial_1110_primary",
+        "Lambda_GeV_85dps": "30303737992151890.25351748865757662066524590477077673020300654734235015565362284223846",
+        "log10_Lambda_GeV_85dps": "16.48149620240453633800000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "6.601657543776242642905938523602910943845803341805062497782741692051786290008432679310e-29",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000000000000000004523323688569695370370494432018615278961186841665525694941977844702052080538470412522",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.00000000000000000000000001525735400651436016790560380782732107214361223704674816937430741742514136842533186647",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000000000000000004241735781347594217862766764148538877298978583366445301805834756014364581538253784814",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.00000000000000000000000001430754659049907321005955897995652668207038599459152454020483133339728232412357370679",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "6.601657543776242642905938523602910943845803341805062497782741692051786290008432679310e-29",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "8.252071929720303303632423154503638679807254177256328122228427115064732862510540849138e-29",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000000000000000004161173390863081367384993793614462242647018641165244740852779698406098757634483773370",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.000000000000000000000001896753904178942324593496911741399106284405066308308877627794866928793917908749197816",
+        "safety_margin_below_1sigma_S_alpha0": "6.55421640982e+24",
+        "safety_margin_below_1sigma_T_alpha0": "2.65291648933e+25",
+        "safety_margin_below_1sigma_kappaV": "4.544313273e+26",
+        "safety_margin_below_1sigma_MW_cust": "3.1962138442e+24",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "5.63589e-110",
+        "max_flint_rel_radius": "2.65541e-115"
+      },
+      "max_mp_vs_flint_rel_diff_all_thresholds": "6.48573e-110",
+      "max_flint_rel_radius_all_thresholds": "2.70472e-115"
+    },
+    "all_qou_uv_thresholds": [
+      {
+        "label": "M4C_PatiSalam_k6_lower",
+        "Lambda_GeV_85dps": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
+        "log10_Lambda_GeV_85dps": "5.765794157434810657929460785982444916580953366833265207184330684981633067470375113897",
+        "v_over_Lambda_sq_85dps": "0.0000001782613051069127562528793152913945228907946571276250602017967651425150534893404791029",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.00001221410802966635144901458209511992665157950369186249366771889730281901748213648905737",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.00004119868108341275684146709993053124045977133858130351266181105077850121223818386532260",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.00001145375008151651369629971386347024101551100288408743977464025497355475106601562296614",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.00003863396292806506970351620402470733150192436733664316013091584876148492688885292911086",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.0000001782613051069127562528793152913945228907946571276250602017967651425150534893404791029",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.0000002228266313836409453160991441142431536134933214095313252522459564281438168616755988787",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.01123621142891189520728916340062416609792041548449176405187662948418209159203637325445",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.005121711088215008529075167402855376855035880072803661670080005609451702385297870479611",
+        "safety_margin_below_1sigma_S_alpha0": "2427.26216884",
+        "safety_margin_below_1sigma_T_alpha0": "9824.70432622",
+        "safety_margin_below_1sigma_kappaV": "168292.271741",
+        "safety_margin_below_1sigma_MW_cust": "1183.67299193",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.84407e-110",
+        "max_flint_rel_radius": "2.30751e-115"
+      },
+      {
+        "label": "M4C_PatiSalam_k7_primary",
+        "Lambda_GeV_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+        "log10_Lambda_GeV_85dps": "6.400207991594447700858358454873864725086137699215032777483686523298450952594054640899",
+        "v_over_Lambda_sq_85dps": "0.000000009599075630926382346213205086906380115400629158315840765589206152981628282884762783937",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000006577094601139321519288846585434561568904463171011138767033124528615529220328048828870",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000002218480647703724829857528261310851612522189587563890287276050398861410196955323561173",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000006167654456712640927873630440413612370211281624490156553288670599107126542000020024917",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000002080374828662249880279379393172222442796251192500810675729965391154075898203343062865",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.000000009599075630926382346213205086906380115400629158315840765589206152981628282884762783937",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000001199884453865797793276650635863297514425078644789480095698650769122703535360595347992",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0006050513500196633874207215068637708109145861681999424184068886589845856760911671398636",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0002757956476647809711245224024645771707936748077797666917950380385897116409457811575482",
+        "safety_margin_below_1sigma_S_alpha0": "45075.8946685",
+        "safety_margin_below_1sigma_T_alpha0": "182451.382073",
+        "safety_margin_below_1sigma_kappaV": "3125300.93037",
+        "safety_margin_below_1sigma_MW_cust": "21981.6053622",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "2.14763e-110",
+        "max_flint_rel_radius": "2.62031e-115"
+      },
+      {
+        "label": "M4C_PatiSalam_k8_upper",
+        "Lambda_GeV_85dps": "10829834.64724914480858304589829307043833366337542031885877923905234824695850269052246",
+        "log10_Lambda_GeV_85dps": "7.034621825754084743787256123765284533591322031596800347783042361615268837717734167901",
+        "v_over_Lambda_sq_85dps": "0.0000000005168943025127193517124120429594011187869132986892292336603326664899967494779577577838",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.00000003541656360601035173458983649065291485761124936445824861529872712297456806858249752723",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.0000001194615034950105586694493743403909284916439341773693156871959174674913179091765886334",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.00000003321179633454223887095535960957262678139121928076018964080070274825311108784771792285",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.0000001120247341902247251065852244725009605401154762506616824828827552082403626966348231439",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.0000000005168943025127193517124120429594011187869132986892292336603326664899967494779577577838",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.0000000006461178781408991896405150536992513984836416233615365420754158331124959368474471972297",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.00003258101171170902158826912219094630548916655630821578026775421821084697648461384283959",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.00001485113821547969441971057760316852031889062074143184951607466055061013786459120248858",
+        "safety_margin_below_1sigma_S_alpha0": "837089.749203",
+        "safety_margin_below_1sigma_T_alpha0": "3388245.15373",
+        "safety_margin_below_1sigma_kappaV": "58038945.0109",
+        "safety_margin_below_1sigma_MW_cust": "408213.229156",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.36288e-110",
+        "max_flint_rel_radius": "2.56042e-115"
+      },
+      {
+        "label": "MR_custodial_1110_primary",
+        "Lambda_GeV_85dps": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
+        "log10_Lambda_GeV_85dps": "10.66545312863095939900000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.00000000000000002829691820381568090018934949388823702311132398190516102627860305261029448296756012740",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000001938848229798101448674648733624627862839255290200533917510179095333546184262381575481",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000006539813606902685244048925351158549159015993626453771152394131797517674410531014194876",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000001818150209262949832443480298279253527452369700742723903503071484873828600620887939075",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000006132694295091362568990567981838171192954670245938807471023435560648022263304007534158",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000002829691820381568090018934949388823702311132398190516102627860305261029448296756012740",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000003537114775476960112523668686736029627888915497738145128284825381576286810370945015925",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000001783618466912980608024944685185000998837141881977104248602958608104729992432369095405",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000008130123339996557639900742736359617782884137114909255193396517826881731311741993397658",
+        "safety_margin_below_1sigma_S_alpha0": "1.52909556772e+13",
+        "safety_margin_below_1sigma_T_alpha0": "6.18924153813e+13",
+        "safety_margin_below_1sigma_kappaV": "1.06018612288e+15",
+        "safety_margin_below_1sigma_MW_cust": "7.45675168021e+12",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "5.68244e-110",
+        "max_flint_rel_radius": "2.58156e-115"
+      },
+      {
+        "label": "MR_Sweedler_k14",
+        "Lambda_GeV_85dps": "69359320647.39324347764689883801106142410698665105313444989723331680798067053615663400",
+        "log10_Lambda_GeV_85dps": "10.84110483071190700136064213711380338462242802588740576957917739151617614845981132992",
+        "v_over_Lambda_sq_85dps": "0.00000000000000001260189147540377269274497313148638666036348376876181686554602104841324774473849708575",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000000000000008634563949052132296732382446605928718561271955793246045634364752856655316550177796896",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000002912473391976779979793780911294817691942331984073528218124253377075590232845696895122",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000000000000008097041330820534491005293957601139543916326824901912616634717701649750927907910905074",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000002731164835757553884243770131244216739051046949957804549326569351953887994484145124270",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000001260189147540377269274497313148638666036348376876181686554602104841324774473849708575",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000001575236434425471586593121641435798332545435471095227108193252631051655968092312135719",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0000000000007943255937507902654119601983830532554240382869323183051637494345194239735987901936654",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000003620709904673237328599351943724831159302147101504027767046590742103092300933177752786",
+        "safety_margin_below_1sigma_S_alpha0": "3.4335077627e+13",
+        "safety_margin_below_1sigma_T_alpha0": "1.38976328982e+14",
+        "safety_margin_below_1sigma_kappaV": "2.38059501294e+15",
+        "safety_margin_below_1sigma_MW_cust": "1.67437636463e+13",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "1.61876e-110",
+        "max_flint_rel_radius": "2.26697e-115"
+      },
+      {
+        "label": "MU_Lambda_EWB",
+        "Lambda_GeV_85dps": "2143912667635223.271871621801378632931256543817069184932650000163691468839674201269915",
+        "log10_Lambda_GeV_85dps": "15.33120709037866051533315166059978756584858047109316917510405996385907962211961529189",
+        "v_over_Lambda_sq_85dps": "0.00000000000000000000000001318958757821220492487376750691338055256046357340732831012641273596286931854130208112",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000000000000000000000009037241562346332985612782677656168133305997969019897147092760542375147029051814504910",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000000000000003048298181877469605655539211047076811411255454871680629717003673086943531850849207701",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000000000000000000000008474651282762257683120936607386338329824351853961381763309622996527899833545102755444",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000000000000002858534201954283335712538654567739165411010740652376639000128739044232298627045519650",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000000000000001318958757821220492487376750691338055256046357340732831012641273596286931854130208112",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000000000000001648698447276525615609220938364172569070057946675916038765801591995358664817662760140",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0000000000000000000008313694023504335291107795357091226227715888543206863267332789773686439041866261258656",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000000000000003789563691783649910815530256588308741123694643225073721214976174266390228246965298044",
+        "safety_margin_below_1sigma_S_alpha0": "3.28051896611e+22",
+        "safety_margin_below_1sigma_T_alpha0": "1.32783880095e+23",
+        "safety_margin_below_1sigma_kappaV": "2.27452146036e+24",
+        "safety_margin_below_1sigma_MW_cust": "1.59977020593e+22",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.09674e-110",
+        "max_flint_rel_radius": "2.64023e-115"
+      },
+      {
+        "label": "MU_custodial_1110_primary",
+        "Lambda_GeV_85dps": "30303737992151890.25351748865757662066524590477077673020300654734235015565362284223846",
+        "log10_Lambda_GeV_85dps": "16.48149620240453633800000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "6.601657543776242642905938523602910943845803341805062497782741692051786290008432679310e-29",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000000000000000004523323688569695370370494432018615278961186841665525694941977844702052080538470412522",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.00000000000000000000000001525735400651436016790560380782732107214361223704674816937430741742514136842533186647",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000000000000000004241735781347594217862766764148538877298978583366445301805834756014364581538253784814",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.00000000000000000000000001430754659049907321005955897995652668207038599459152454020483133339728232412357370679",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "6.601657543776242642905938523602910943845803341805062497782741692051786290008432679310e-29",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "8.252071929720303303632423154503638679807254177256328122228427115064732862510540849138e-29",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000000000000000004161173390863081367384993793614462242647018641165244740852779698406098757634483773370",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.000000000000000000000001896753904178942324593496911741399106284405066308308877627794866928793917908749197816",
+        "safety_margin_below_1sigma_S_alpha0": "6.55421640982e+24",
+        "safety_margin_below_1sigma_T_alpha0": "2.65291648933e+25",
+        "safety_margin_below_1sigma_kappaV": "4.544313273e+26",
+        "safety_margin_below_1sigma_MW_cust": "3.1962138442e+24",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "5.63589e-110",
+        "max_flint_rel_radius": "2.65541e-115"
+      },
+      {
+        "label": "MR_custodial_minimal_bidoublet_1100",
+        "Lambda_GeV_85dps": "48596207320.18143832345719858704823182476190727757543860252185046125650282572224997809",
+        "log10_Lambda_GeV_85dps": "10.68660237617195422500000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.00000000000000002567087336506063169880989041408524236656502179015092065614083423853578903420440222329",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000001758916890621239873524222092413903694692068198881263808358100601366506588546742148578",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000005932897912227812763753888096646771339844881490891803303970285674070847908038746459367",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000001649420033816757195540094195844476255823465388920687538811973715729992361442456618713",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000005563560579352820599649897914956157118819932571252737383751085982716669532537949988016",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000002567087336506063169880989041408524236656502179015092065614083423853578903420440222329",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000003208859170632578962351236301760655295820627723768865082017604279816973629275550277911",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000001618092947999283721453975822545833648821975098297989135269190325507390407876184022927",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000007375621797402389730203362963902018589036945827941508802461955262903368837563620142870",
+        "safety_margin_below_1sigma_S_alpha0": "1.68551695107e+13",
+        "safety_margin_below_1sigma_T_alpha0": "6.82238033189e+13",
+        "safety_margin_below_1sigma_kappaV": "1.1686396319e+15",
+        "safety_margin_below_1sigma_MW_cust": "8.21955253958e+12",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "1.76374e-110",
+        "max_flint_rel_radius": "2.25968e-115"
+      },
+      {
+        "label": "MU_custodial_minimal_bidoublet_1100",
+        "Lambda_GeV_85dps": "53053317864395695.41487480137191093957349057965206540539395986587716078293988763213785",
+        "log10_Lambda_GeV_85dps": "16.72471254912597682800000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "2.153874022894850049724877002268967268282268179016438200696988887083483448534916519609e-29",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000000000000000001475791394108309839390363010468403521633760908548410324217520643336228582160906449028",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000000000000000004977904145258672297227164128097184536631283861474988844303790034977452792249122734126",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000000000000000001383919788453939689423752481683014802835457630066782494255725915220462869165963314006",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000000000000000004668017498376046910935915082536406214987713541429649882837638797519172801220578397919",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "2.153874022894850049724877002268967268282268179016438200696988887083483448534916519609e-29",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "2.692342528618562562156096252836209085352835223770547750871236108854354310668645649511e-29",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000000000000000001357635292638113585976214134499985116796737336662408499335772135844156636410982982643",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000000000000000006188398799763433190675845564178851776787682152499845378432795621610718077451370806221",
+        "safety_margin_below_1sigma_S_alpha0": "2.00887757341e+25",
+        "safety_margin_below_1sigma_T_alpha0": "8.13123050311e+25",
+        "safety_margin_below_1sigma_kappaV": "1.39283912063e+27",
+        "safety_margin_below_1sigma_MW_cust": "9.79644538715e+24",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "6.48573e-110",
+        "max_flint_rel_radius": "2.37615e-115"
+      },
+      {
+        "label": "MR_custodial_minimal_triplet_1101",
+        "Lambda_GeV_85dps": "12928384636.66383471125171503609749244651452186747976496475720705304960664999363047477",
+        "log10_Lambda_GeV_85dps": "10.11154426446204731000000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.0000000000000003627077771200322694475543361160716384334067883397323409593050874548392999580409963595",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.00000000000002485201132285676054540762354493769353776401002159329003787239299481884732631293139050",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.00000000000008382684075537091576307170287504719305213372862156318434304340874103457241938953323096",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.00000000000002330491314008752819072965811046300972672978858197441280305199232074467618797357188972",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.00000000000007860841592387070306944627003295866383875790161359447736548260934631867319319982278696",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.0000000000000003627077771200322694475543361160716384334067883397323409593050874548392999580409963595",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.0000000000000004533847214000403368094429201450895480417584854246654261991313593185491249475512454493",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.00000000002286228785426576333294188533864778551811309092000747703143226127219587579417718397868",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.00000000001042113117450439056221974044775670606834775307277458738597439820873617730177702174596",
+        "safety_margin_below_1sigma_S_alpha0": "1.19293533072e+12",
+        "safety_margin_below_1sigma_T_alpha0": "4.82858302457e+12",
+        "safety_margin_below_1sigma_kappaV": "8.27112124207e+13",
+        "safety_margin_below_1sigma_MW_cust": "581744053123.0",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "5.53262e-110",
+        "max_flint_rel_radius": "2.46687e-115"
+      },
+      {
+        "label": "MU_custodial_minimal_triplet_1101",
+        "Lambda_GeV_85dps": "5746936957320698.636721433438752654823306201690465178303351526951849973877263092309074",
+        "log10_Lambda_GeV_85dps": "15.75943643304149022100000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.000000000000000000000000001835576675808894239028709534388080286413135964799438225141513202996043828622899541093",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000000000000000000000001257700419147007957621212954126436184357288043885737341512849307218000351646432183091",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.0000000000000000000000004242274453530239564822427604332011718038243822571734144817201481289272649886700906605",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000000000000000000000001179405507413209180238073572846826978054277226844122449477942831275726639989717943513",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.0000000000000000000000003978182545128898770021995345169789844268940476900300580702592170392639972986875729549",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.000000000000000000000000001835576675808894239028709534388080286413135964799438225141513202996043828622899541093",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.000000000000000000000000002294470844761117798785886917985100358016419955999297781426891503745054785778624426366",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0000000000000000000001157005308078393093628052190572485127114734647857908014999430225391347038006298067700",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.00000000000000000000005273883419691562063100101145016392703265396846411063447878510973668118585557573870594",
+        "safety_margin_below_1sigma_S_alpha0": "2.35722608463e+23",
+        "safety_margin_below_1sigma_T_alpha0": "9.54122286779e+23",
+        "safety_margin_below_1sigma_kappaV": "1.63436376128e+25",
+        "safety_margin_below_1sigma_MW_cust": "1.14951935891e+23",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.82871e-110",
+        "max_flint_rel_radius": "2.61693e-115"
+      },
+      {
+        "label": "MR_typeB_2H_triplet_2101",
+        "Lambda_GeV_85dps": "33046440562.40505862151517328697829166903857911517812279184643015627293685589591777731",
+        "log10_Lambda_GeV_85dps": "10.51912468841001802100000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.00000000000000005551316898390096842548770369098097488226292767605457998608199775726984995337915047182",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.000000000000003803651289503524208985221092114923375656710567855071124453805845356120141711797705312",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.00000000000001282986985608379704741022781301504702581150533702227618609424521073540757159155946803",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.000000000000003566864740462055836069326051994449606522282576743589020612050029038005728523396432766",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.00000000000001203117923576939558112233955903327206773052817659234956429351585697924442129825652192",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.00000000000000005551316898390096842548770369098097488226292767605457998608199775726984995337915047182",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.00000000000000006939146122987621053185962961372621860282865959506822498260249719658731244172393808978",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.000000000003499120032908571128224735700739374444151462506590578053624941162109925938978965542223",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.000000000001594975493735310992451496318614759448779422719055770493523825758640802436310038910357",
+        "safety_margin_below_1sigma_S_alpha0": "7.79431133143e+12",
+        "safety_margin_below_1sigma_T_alpha0": "3.154863337e+13",
+        "safety_margin_below_1sigma_kappaV": "5.40412312053e+14",
+        "safety_margin_below_1sigma_MW_cust": "3.80095563311e+12",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.68459e-110",
+        "max_flint_rel_radius": "2.70472e-115"
+      },
+      {
+        "label": "MU_typeB_2H_triplet_2101",
+        "Lambda_GeV_85dps": "3361501687752668.138543191659214603231634693442813912560351221216948963594146899830163",
+        "log10_Lambda_GeV_85dps": "15.52653333364264981500000000000000000000000000000000000000000000000000000000000000000",
+        "v_over_Lambda_sq_85dps": "0.000000000000000000000000005365111219613621579803900294793027598559955321258537708724753851243691536123789611797",
+        "abs_DeltaT_max_c1_alpha0_85dps": "0.0000000000000000000000003676066883288772231569323774648803981923006502459732292813887567343584649020337364931",
+        "abs_DeltaS_max_c1_alpha0_85dps": "0.000000000000000000000001239952248646079101605404940282735487744950648827192760457703428487556966093397173870",
+        "abs_DeltaT_max_c1_alphaMZ_85dps": "0.0000000000000000000000003447222774013657735016261777463774592344509501594463969232624744981021702678017075740",
+        "abs_DeltaS_max_c1_alphaMZ_85dps": "0.000000000000000000000001162762203716530161878654502996256602297722206000491234749145423658302358102484567949",
+        "abs_DeltaKappaV_max_custodial_c1_85dps": "0.000000000000000000000000005365111219613621579803900294793027598559955321258537708724753851243691536123789611797",
+        "abs_DeltaKappaW_max_noncustodial_c1_85dps": "0.000000000000000000000000006706389024517026974754875368491284498199944151573172135905942314054614420154737014746",
+        "abs_DeltaMW_max_custodial_S_MeV_85dps": "0.0000000000000000000003381750401022296236075552953706535560723600757965810844041541862711241080955939399218",
+        "abs_DeltaMW_max_noncustodial_T_MeV_85dps": "0.0000000000000000000001541475846736423827122117828424432740580519461240668584897746449460305581063880170166",
+        "safety_margin_below_1sigma_S_alpha0": "8.0648266987e+22",
+        "safety_margin_below_1sigma_T_alpha0": "3.26435845184e+23",
+        "safety_margin_below_1sigma_kappaV": "5.59168277637e+24",
+        "safety_margin_below_1sigma_MW_cust": "3.93287452438e+22",
+        "flint_ball_identities_contain_zero": true,
+        "max_mp_vs_flint_rel_diff": "3.74264e-110",
+        "max_flint_rel_radius": "2.40237e-115"
+      }
+    ],
+    "two_doublet_decoupling_summary": {
+      "lambda_SM_at_qou_mH_85dps": "0.1292660916096017558441937764717819885986500087498435310005869544318114688476454336881",
+      "tree_Q_H_shift_v2_over_M4C2_85dps": "0.000000009599075630926382346213205086906380115400629158315840765589206152981628282884762783937",
+      "tree_Q_H_shift_v2_over_MR2_85dps": "0.00000000000000002829691820381568090018934949388823702311132398190516102627860305261029448296756012740",
+      "tree_Q_H_shift_v2_over_MU2_85dps": "6.601657543776242642905938523602910943845803341805062497782741692051786290008432679310e-29",
+      "tree_cHD_cHWB_cHBox_all_zero": true
+    },
+    "comparison_boundary_experimental": {
+      "note": "PDG 2024 / LEP / SLD / LHC global EWPO & Higgs-coupling fit values strictly isolated from all zero-fit derivations and assertions.",
+      "pdg2024_S": "-0.0400000",
+      "pdg2024_S_1sigma": "0.100000",
+      "pdg2024_T": "0.0100000",
+      "pdg2024_T_1sigma": "0.120000",
+      "pdg2024_U": "-0.0100000",
+      "pdg2024_U_1sigma": "0.0900000",
+      "lhc_run2_kappaV_1sigma": "0.0300000",
+      "pdg2024_MW_world_avg_1sigma_MeV": "13.3000"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

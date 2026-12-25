@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "78857a6c9b7f",
+          "ts": "75d98fc80b63",
+          "lean": "83a836d64c72",
+          "lean_statement": "9f7a46a9dbae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T13:10:36.470Z",
+        "reviewed_sha": "67ff304bd1015601e826c1a87d73e16492c542e0",
+        "evidence": "Lean prop_2_2_5: for an alternating bracket and 2 invertible, half the KKS bracket is the first coefficient of a deformation of order n iff the skewed bracket is, every n in N or infinity. The statement asks a Q-algebra and a finite dimensional Lie algebra, a special case. The written proof is the Lean one: transport along 1 - lambda phi, comparison after applying 1 - lambda phi, truncation, and the converse with -phi."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T13:10:36.470Z"
+}

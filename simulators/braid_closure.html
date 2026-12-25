@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Braid Closure Geometry</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <style>
 :root { --bg:#fafbff; --fg:#1a1a2e; --muted:#667; --panel:#eef1f8; --line:#ccd; }
 @media (prefers-color-scheme: dark) { :root { --bg:#14151c; --fg:#e4e6ef; --muted:#9aa; --panel:#20222c; --line:#3a3d4a; } }
@@ -29,6 +31,30 @@ th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: le
   <label>word <input id="w" type="text" value="s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0"></label>
   <label>preset <select id="preset">
     <option value="">—</option>
+    <!-- BEGIN GENERATED particle presets (gen_presets.py) -->
+    <option value="3|s0 s1 s0">electron (T(2,2), Ruled)</option>
+    <option value="3|s0^-1 s1^-1 s0^-1">positron (mirror T(2,2), Ruled)</option>
+    <option value="3|s0 s0 s0 s0 s1^-1">muon (T(2,4), Ruled)</option>
+    <option value="3|s0 s0 s0 s0 s0 s0 s1^-1">tau lepton (T(2,6), Ruled)</option>
+    <option value="2|s0">neutrino (unknot, Ruled)</option>
+    <option value="2|s0^-1">antineutrino (unknot, Ruled)</option>
+    <option value="2|s0 s0 s0 s0">W boson (T(2,4), Conditional)</option>
+    <option value="2|s0^-1 s0^-1 s0^-1 s0^-1">W⁻ boson (mirror T(2,4), Conditional)</option>
+    <option value="2|s0 s0 s0 s0 s0 s0">Z boson (T(2,6), Conditional)</option>
+    <option value="2|s0 s0 s0 s0 s0 s0 s0 s0">Higgs boson (T(2,8), Open)</option>
+    <option value="3|s0 s1^-1 s0 s1^-1">Higgs field (4_1, Open)</option>
+    <option value="2|s0 s0">pion π⁺ (T(2,2), Ruled)</option>
+    <option value="2|s0^-1 s0^-1">pion π⁻ (mirror T(2,2), Ruled)</option>
+    <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1">proton (Borromean, Ruled)</option>
+    <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1">neutron (Borromean, Defined)</option>
+    <option value="3|s0^-1 s0^-1 s0^-1 s0^-1 s1">antimuon (mirror T(2,4), Ruled)</option>
+    <option value="3|s0^-1 s0^-1 s0^-1 s0^-1 s0^-1 s0^-1 s1">antitau (mirror T(2,6), Ruled)</option>
+    <option value="3|s0^-1 s1 s0^-1 s1 s0^-1 s1">antiproton (Borromean, Ruled)</option>
+    <option value="3|s0^-1 s1 s0^-1 s1 s0^-1 s1">antineutron (Borromean, Ruled)</option>
+    <option value="3|s0 s1 s0 s1 s0 s1 s0 s1">T(3,4), Hopf² colour (T(3,4), Open)</option>
+    <option value="3|s0 s1 s0 s1 s0 s1 s0 s1 s0 s1">T(3,5) (T(3,5), Open)</option>
+    <option value="2|s0 s0 s0 s0 s0 s0 s0 s0 s0">T(2,9) (T(2,9), Open)</option>
+    <!-- END GENERATED particle presets -->
     <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0">proton lift word (F6b, 11 letters)</option>
     <option value="3|s0 s1 s0">electron σ₀σ₁σ₀ (Hopf)</option>
     <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1">Borromean (σ₀σ₁⁻¹)³</option>
@@ -64,7 +90,8 @@ no prior over words, and no fitted parameter. The genus is that of Seifert's sur
 genus, not an invariant. For any 11-letter word in B₃ it is 4 (Lean <code>odd_word_two_components</code>), whichever word is taken.
 </p>
 <script>
-const COLORS = ['#2563c9','#d0452f','#1f9d63','#b07a00','#8a3fc2','#0f8fa3','#c2367f','#5a6b20','#444'];
+// identity colours: the qou figure style order (simulators/lib/qou-figure.css), then distinct extras
+const COLORS = ['#1f4e9e','#f0a03a','#2a9d55','#8e44ad','#c0392b','#0f8fa3','#c2367f','#5a6b20','#444'];
 const $ = id => document.getElementById(id);
 
 function parseWord(text, n) {
@@ -252,7 +279,18 @@ function tick() {
   $('t').value = t; draw(); raf = requestAnimationFrame(tick);
 }
 $('play').addEventListener('change', () => { if ($('play').checked && !raf) raf = requestAnimationFrame(tick); });
+// URL parameters (QouSim, the sim:braid-closure views): n, word, t
+{ const P = (window.QouSim && QouSim.params) || {};
+  if (P.n && /^[2-9]$/.test(P.n)) $('n').value = P.n;
+  if (P.word) $('w').value = P.word;
+  if (P.t && /^\d+$/.test(P.t) && +P.t <= 1000) $('t').value = P.t; }
 recompute();
+if (window.QouSim) {
+  QouSim.register({ ref: 'sim:braid-closure', title: 'Closed braid in the solid torus', figure: '#top',
+    uses: ['prop:braid-closure-geometry'], lean: [], empiricalInputs: false,
+    getParams: () => ({ n: +$('n').value, word: $('w').value.trim(), t: +$('t').value }) });
+  QouSim.ready();
+}
 </script>
 </body>
 </html>

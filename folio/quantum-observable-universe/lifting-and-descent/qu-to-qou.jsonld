@@ -12,10 +12,11 @@
   ],
   "label": "thm:qu-to-qou",
   "kind": "theorem",
-  "title": "Quantum universe with observability and categorical lifting is a QOU",
+  "title": "Structural properties of a quantum observable universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number",
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-qu-to-qou"
@@ -29,8 +30,7 @@
     "yekutieli",
     "descent"
   ],
-  "leanRef": "qou:QOU.Torsion.qu_to_qou",
+  "leanRef": "qou:QOU.LiftingDescent.QuToQou.qu_to_qou",
   "text": "qu-to-qou.md",
-  "leanSource": "qu-to-qou.lean",
   "provenance": "authored"
 }
