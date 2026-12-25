@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:05:38.376668+00:00",
-  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:39:07.479489+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "all_6_rotors_strictly_inside_superfluid_sandwich_both_MB_and_exp",
@@ -62,10 +62,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 5,
   "computation": "nuclear-rotational-bands-and-bcs-cranking",
   "scriptFile": "nuclear_rotational_bands_and_bcs_cranking_probe.py",
-  "scriptHash": "5fe4696ab988",
+  "scriptHash": "d1c2a96122bb",
   "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -74,9 +74,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -1866,7 +1865,7 @@
       "max_stage_t2_identity_resid": "0",
       "max_flint_vs_mpmath_rel_diff": "1.88806003053e-85",
       "walecka_qhd1_self_consistency_resid": "9.58807317441e-94",
-      "elapsed_seconds_str": "77.07"
+      "elapsed_seconds_str": "24.74"
     },
     "comparison_boundary_experimental": {
       "provenance_note": "Published experimental yrast level energies, B(E2) transition strengths, quadrupole deformations beta_2, and backbending transition energies recorded strictly for zero-fit comparison (Owner Ruling #23).",
@@ -1874,5 +1873,8 @@
       "quadrupole_deformations_and_BE2": "Raman, Nestor & Tikkanen, ADNDT 78 (2001) 1-128 & Pritychenko et al., ADNDT 107 (2016) 1-139 (Raman 2001 / NNDC adopted B(E2; 0+ -> 2+) and Alaga ratios)",
       "nuclear_masses": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

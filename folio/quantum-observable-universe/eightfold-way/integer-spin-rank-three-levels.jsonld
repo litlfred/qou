@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:integer-spin-rank-three-levels",
+  "kind": "proposition",
+  "title": "Integer-spin parts of rank three: levels four and five",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
+  ],
+  "tags": [
+    "eightfold-way",
+    "su2-level",
+    "rank-three"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourEvenPartLevel.rank_three_no_invertible_iff",
+  "text": "integer-spin-rank-three-levels.md",
+  "provenance": "authored"
+}

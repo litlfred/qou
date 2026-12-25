@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:14:42.040496+00:00",
-  "commitSha": "2fe3d55c97daf00eede7bd9dadbc80ebf2393feb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:05.028969+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66,
+  "durationMs": 17,
   "computation": "bec-fermi-gas-pauli-landau-and-lorenz-bridge",
   "scriptFile": "bec_fermi_gas_pauli_landau_and_lorenz_probe.py",
-  "scriptHash": "5d9d73df07fc",
-  "scriptCommitSha": "2fe3d55c97daf00eede7bd9dadbc80ebf2393feb",
+  "scriptHash": "e8fa9a800495",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -180,7 +180,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -209,9 +209,9 @@
     "cross_engine_flint_vs_mpmath_max_rel_err": "3.5057410167e-100",
     "upstream_qou_inputs_85dps": {
       "R_K_ohm_from_19064": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
-      "mu_0_formC_N_per_A2_from_19064": "1.256637061298532817174481825631341697690976098216041670150435119557348406142711982082e-6",
-      "mu_B_J_per_T_from_19064": "9.274010066165117758065418241227374719527138736889576337680459817599119118279366075599e-24",
-      "m_e_kg_from_18978": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31"
+      "mu_0_formC_N_per_A2_from_19064": "1.256637061298526569429112885978259084864094776394306456443448840022713987391404538097e-6",
+      "mu_B_J_per_T_from_19064": "9.274010066165025541059845432015322733082321542550538661513976889217479496325240979993e-24",
+      "m_e_kg_from_18978": "9.109383713480622345000839656268107340694590128079431745902288950494861820072425018752e-31"
     },
     "pillar1_bec_universal_and_benchmarks_85dps": {
       "zeta_3_over_2_85dps": "2.612375348685488343348567567924071630570800652400063407573328248814927767688272860996",
@@ -225,18 +225,18 @@
       "Tc_23Na_MIT_uK": "1.97319035965430499012702424520"
     },
     "pillar2_degenerate_fermi_gas_Cu_85dps": {
-      "E_F_Cu_eV": "7.03276129413164790959563747283",
-      "T_F_Cu_K": "81611.8058822867187870999417470",
-      "v_F_Cu_m_per_s": "1572854.81077146285662002897549",
-      "c_s_Cu_m_per_s": "908088.148395101973747513342179",
-      "P_0_Cu_GPa": "38.1750550712394259110668252439",
-      "B_0_Cu_GPa": "63.6250917853990431851113754064",
-      "Cel_over_classical_Cu_300K": "0.01209335376713124342182617"
+      "E_F_Cu_eV": "7.03276129413157797866146485639",
+      "T_F_Cu_K": "81611.8058822859072723070786935",
+      "v_F_Cu_m_per_s": "1572854.81077144721678787273235",
+      "c_s_Cu_m_per_s": "908088.148395092944086207854638",
+      "P_0_Cu_GPa": "38.1750550712390463137576644079",
+      "B_0_Cu_GPa": "63.6250917853984105229294406799",
+      "Cel_over_classical_Cu_300K": "0.01209335376713136367324533"
     },
     "pillar3_pauli_landau_lorenz_wilson_85dps": {
-      "chi_Pauli_Cu_SI": "1.21866233502823004256722196028e-5",
-      "chi_Landau_Cu_SI": "-4.06220778342743347522407320092e-6",
-      "chi_total_Cu_SI": "8.12441556685486695044814640183e-6",
+      "chi_Pauli_Cu_SI": "1.21866233502821186573909601108e-5",
+      "chi_Landau_Cu_SI": "-4.06220778342737288579698670361e-6",
+      "chi_total_Cu_SI": "8.12441556685474577159397340722e-6",
       "mstar_over_me_crossover_1_over_sqrt3": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
       "chiTot_over_chiP_Bi_at_mstar_0p05": "-132.3333333333333333333333",
       "L_0_Lorenz_W_Ohm_per_K2": "2.443004509073666056725312769430352868394981721803904325835228463893908482032355214370e-8",
@@ -253,5 +253,8 @@
       "Bi_strong_diamagnetism": "m^*/m_e ~ 0.01 - 0.05 << 1/sqrt(3) -> huge Landau diamagnetism (chi ~ -1.66e-4)",
       "He3_and_Pd_Fermi_liquid_Wilson_ratio": "3He: R_W ~ 3.3 (F_0^a ~ -0.70); Pd: R_W ~ 6-10 (Stoner-enhanced)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): quantum-hall-josephson-and-impedance-bridge, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
