@@ -1,6 +1,6 @@
 (cf. \cite{lu1999}, \cite{soibelman1991}.) Immediately follows from the discussion above. $\square$
 
-> **Status (this edition).** Still a sketch. The factorisation $F_w$ being a tetraplectomorphism rests on [Lemma 5.5](#lem:fl-embeddings-respect), which is false for $n\ge3$ (erratum E5.2). The first claim (every leaf lies in a single $\mathcal{Z}_w$) and the last ($\Sigma$-translates of leaves) need a separate argument, which is not yet written. The leaves do not fill $\mathrm{Sp}(n)$ (erratum E5.5 below).
+> **Status (this edition).** Still a sketch. The factorisation $F_w$ being a tetraplectomorphism rests on [Lemma 5.5](#lem:fl-embeddings-respect), which is false for $n\ge3$ (erratum E5.2). The first claim (every leaf lies in a single $\mathcal{Z}_w$) needs a separate argument, which is not yet written. The last claim ($\Sigma$-translates of leaves) is proved below for every $n$, as a bijection between the leaves through $P_w$ and those through $\sigma P_w$. The leaves do not fill $\mathrm{Sp}(n)$ (erratum E5.5 below).
 
 > **Erratum E5.5** *(settled by the author, 2026-12-22)*. The tetraplectic leaves do not fill $\mathrm{Sp}(n)$ for any $n\ge2$. Let $A$ be a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$ in $\mathrm{Sp}(2)$. At the point $f_{1,2}(A)$ (for $n=2$ this is $A$) the field $\kappa$ has rank $7+8(n-2)$. This is odd, so no tetraplectic leaf passes through the point.
 
@@ -20,3 +20,12 @@ For $\sin2\theta\ne0$ the seven vectors $E,T_i,T_j,T_k,S_i,S_j,S_k$ are linearly
 So the rank of $\kappa$ at $g$ is $7+8(n-2)$. $\square$
 
 **Consequence for Theorem 5.7.** Modulo $\mathfrak{s}$ the $4$-vector on $D$ becomes a multiple of $\omega_{12}$, which is not zero by erratum E5.3. So the rank of $\aleph$ at $\Sigma g$ is $4+8(n-2)$. The point $\Sigma g$ lies in the Bruhat cell of $(1\,2)$, which has dimension $4$. Hence Theorem 5.7 fails for every $n\ge3$.
+
+**Proof of the last claim (this edition).** Let $\sigma\in\Sigma$ and write $l_g$ and $r_g$ for left and right translation by $g$, so that $\kappa(g)=(l_g)_*\Lambda-(r_g)_*\Lambda$ (the other reading of the source's left and right conventions changes only the sign of $\kappa$, which does not affect the argument). Left and right translations commute, and $(l_\sigma)_*\Lambda=(r_\sigma)_*\mathrm{Ad}_\sigma\Lambda$ at the identity. The proof of the [Bruhat quatrisson structure on the flag](#prop:fl-bruhat-quatrisson-flag) shows $\mathrm{Ad}_\sigma\Lambda=\Lambda$, because $\mathrm{Ad}_\sigma$ acts on each block $V_{pq}$ by $u\mapsto\sigma_pu\bar\sigma_q$, which has determinant $1$. Hence, for every $g$,
+$$
+(l_\sigma)_*\kappa(g)=(l_{\sigma g})_*\Lambda-(r_g)_*(l_\sigma)_*\Lambda=(l_{\sigma g})_*\Lambda-(r_g)_*(r_\sigma)_*\Lambda=(l_{\sigma g})_*\Lambda-(r_{\sigma g})_*\Lambda=\kappa(\sigma g).
+$$
+So $l_\sigma$ is a diffeomorphism of $\mathrm{Sp}(n)$ that carries $\kappa$ to $\kappa$. Conditions 1 to 3 of [Definition 3.7](#def:fl-tetraplectic-leaf) are statements about $\kappa$ along a submanifold and about inclusions of such submanifolds, and condition 4 does not involve the submanifold. All of them are preserved by a diffeomorphism that carries $\kappa$ to itself, and so is the inverse $l_{\sigma^{-1}}$. Hence $L\mapsto\sigma L$ is a bijection from the tetraplectic leaves through $P_w$ onto the tetraplectic leaves through $\sigma P_w$. In particular, if $L_w$ is a tetraplectic leaf containing $P_w$, then $\sigma L_w$ is a tetraplectic leaf containing $\sigma P_w$, and it is the only one exactly when $L_w$ is the only leaf through $P_w$. $\square$
+
+The argument uses only $\mathrm{Ad}_\sigma\Lambda=\Lambda$, which holds for every $n$ ([erratum E5.4, formalised](#rem:erratum-e5-4-lean)). It does not use [Lemma 5.5](#lem:fl-embeddings-respect), and it does not show that any leaf exists through $P_w$.
+
