@@ -707,41 +707,6 @@ def main() -> None:
     )
     wb.add_data("zero_fit_A17_to_56_arms", arms_out)
     wb.add_data("iron_peak_and_magic_shell_benchmarks", benchmark_rows)
-    wb.add_data(
-        "comparison_boundary_experimental",
-        {
-            "schema": "qou.comparison_boundary_experimental.v1",
-            "policy": (
-                "Measured AME2020 binding energies for all 327 A = 17..56 nuclides (including 16O, 28Si, 40Ca, "
-                "48Ca, 56Fe, 56Ni) and PDG 2024 / CODATA 2022 calibration references strictly isolated at the "
-                "post-prediction comparison boundary; never fitted into zero-fit QOU Otsuka tensor formulas."
-            ),
-            "role": "experimental_comparison_target_only",
-            "targets": {
-                "ame2020_A17_to_56_binding_dataset": {
-                    "value": "327 nuclides (A = 17..56) including sd-pf shell and 56Fe iron peak",
-                    "uncertainty": None,
-                    "unit": "MeV",
-                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; computations/data/ame2020.json)",
-                    "role": "experimental_comparison_target_only",
-                },
-                "magic_and_ls_closed_shell_benchmarks": {
-                    "value": ["16O", "28Si", "40Ca", "48Ca", "56Fe", "56Ni"],
-                    "uncertainty": None,
-                    "unit": "nuclide",
-                    "citation": "AME2020 / NUBASE2020 / ENSDF/NNDC",
-                    "role": "experimental_comparison_target_only",
-                },
-                "codata2022_pdg2024_calibration_references": {
-                    "value": "Cal_e (m_e), Cal_q (m_p/m_e), Cal_pi (m_pi_pm)",
-                    "uncertainty": None,
-                    "unit": "MeV",
-                    "citation": "CODATA 2022 / PDG 2024",
-                    "role": "experimental_comparison_target_only",
-                },
-            },
-        },
-    )
 
     wb.add_assertion(
         "stage_t2_otsuka_and_wigner_identities_exact",
