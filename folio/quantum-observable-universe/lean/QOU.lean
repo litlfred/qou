@@ -3479,6 +3479,7 @@ import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
 import QOU.MassTheory.BreitWheelerProduct
 import QOU.MassTheory.BridgeAAetherInstance
+import QOU.MassTheory.HyperbolicElementaryAlgebra
 import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAActionSector
@@ -4570,6 +4571,7 @@ import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
+import QOU.Observations.QVolumeCarrierAlgebra
 import QOU.Observations.TableauBirthdayGrading
 import QOU.Observations.AxisConvolutionOperator
 import QOU.Observations.AxisKashaevReading
