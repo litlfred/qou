@@ -12586,6 +12586,7 @@ import QOU.StandardModel.NPTwoSectorPathwayA
 import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.NTableCrossRowEquivalences
 import QOU.StandardModel.BringCurvePMNSClosure
+import QOU.StandardModel.F9F10BringDiscreteBitsAndOrientationLock
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
 import QOU.Nuclear.SuperheavyMagicAndChargeRadii
 import QOU.StandardModel.MuonLeptonRadiativeBridge
