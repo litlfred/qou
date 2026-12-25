@@ -1,0 +1,299 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:02:42.285067+00:00",
+  "commitSha": "501fb957fd08f98764f2db4c720253741c5c9953",
+  "assertions": [
+    {
+      "name": "sympy_64dim_su6_5channel_weights_and_casimirs_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.su6_five_channel_exact_closures_and_mirror_symmetry"
+    },
+    {
+      "name": "dirac_cavity_1s_1p32_1p12_eigenvalues_certified_100dps",
+      "computed": "2.537941837315649223274025e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.dirac_1p_spin_orbit_average_and_ordering"
+    },
+    {
+      "name": "hyperfine_universal_ordering_and_sum_rules_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.su6_color_hyperfine_universal_ordering_and_impossibility"
+    },
+    {
+      "name": "five_channel_mag_bounds_and_3channel_suppression",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.five_channel_mag_strict_bounds_and_3channel_comparison"
+    },
+    {
+      "name": "five_channel_prob_positivity_and_z2_contraction",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.five_channel_prob_positivity_and_z2_contraction"
+    },
+    {
+      "name": "f20_1p12_hyperfine_band_encloses_codata_and_cuts_overhang_gt_4x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.su6_color_hyperfine_universal_ordering_and_impossibility"
+    },
+    {
+      "name": "f20_fpi_z2_damping_law_exact_95dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.fpi_goldberger_treiman_ratio_scaling_law"
+    },
+    {
+      "name": "f20_proton_patch_hbar_q_n64_lock_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_proton_patch_hbar_q_bracket"
+    },
+    {
+      "name": "flint_vs_mpmath_independent_agreement_100dps",
+      "computed": "8.6377430830343183104e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 115-dps python-flint arb vs 115-dps mpmath cross-check"
+    },
+    {
+      "name": "honest_status_zero_fake_retirements",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_five_channel_su6_hyperfine_capstone"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 79,
+  "computation": "f20-five-channel-su6-hyperfine-and-spin-orbit",
+  "scriptFile": "f20_five_channel_su6_hyperfine_and_spin_orbit_probe.py",
+  "scriptHash": "2f60a6e1a4cc",
+  "scriptCommitSha": "501fb957fd08f98764f2db4c720253741c5c9953",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f20_five_channel_su6_hyperfine_and_spin_orbit_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f20_five_channel_su6_hyperfine_and_spin_orbit_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "durationMs_internal": 53101,
+  "lean_module": "QOU.StandardModel.F20FiveChannelSU6HyperfineAndSpinOrbitBridge",
+  "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20FiveChannelSU6HyperfineAndSpinOrbitBridge.lean",
+  "honest_scientific_verdict": {
+    "fake_retirements": 0,
+    "F20_status": "RETIRED_AS_FREE_VALUE_WITH_BOUNDED_CAVITY_SYSTEMATICS",
+    "what_is_closed": "Exact 64-dim SU(6) 5-channel decomposition (20'=0, 70-plet split into -16/75 (70,^2 8), +2/75 (70,^4 8), +2/75 (70,^2 10)) and exact SU(6) color-hyperfine Casimir theorem eliminate the ad-hoc [0, 1] Delta M_Delta hyperfine scan (proving 0 < Delta M_hf(70,^2 8) < Delta M_Delta/3), cutting the 1p_{1/2} upper overhang 4.58x (+1.801% -> +0.393%) into a tight +-0.516% band [0.132013, 0.133384] centered at 0.132718 (-0.109% vs CODATA 2022).",
+    "what_remains_open_systematics": "Two honest Borromean cavity systematics remain: (1) Dirac 1p_{3/2}/1p_{1/2} spin-orbit and P-wave bag-surface energy shift (-0.63% between 1p_{1/2} and 1p_avg, -1.12% at pure 1p_{3/2}), and (2) Z_2-damped Goldberger-Treiman f_pi discrepancy (2.456% damped shift vs 3.217% bare 1/f_pi^2 between fpi_hbar_q = 92.97 MeV and bare fpi_GT_cav = 94.13 MeV)."
+  },
+  "precision": {
+    "flint_dps": 115,
+    "mpmath_dps": 115,
+    "output_dps": 85,
+    "max_flint_mpmath_rel_diff": "8.6377430830343e-114",
+    "cross_check_rel_diffs": {
+      "G_q_borromean": "8.6377430830343e-114",
+      "hbar_q": "9.6054875408924e-116",
+      "g_cov": "9.2285023285428e-116",
+      "x_1s": "8.907897378867e-115",
+      "om_1s": "2.5581764803127e-114",
+      "x_1p12": "2.0656360562275e-115",
+      "om_1p12": "1.010913534796e-114",
+      "x_1p32": "7.7683597978843e-115",
+      "om_1p32": "1.6447574889915e-114",
+      "om_1p_bar": "1.3395128730184e-114"
+    }
+  },
+  "sympy_64dim_su6_exact": {
+    "all_64dim_exact_ok": true,
+    "mag_weights_75x": {
+      "56_N": "50",
+      "56_Delta": "16",
+      "70_2_8": "-16",
+      "70_4_8": "2",
+      "70_2_10": "2",
+      "20_antisym": "0",
+      "sum_70": "-12",
+      "grand_total": "54"
+    },
+    "prob_weights_75x": {
+      "56_N": "50",
+      "56_Delta": "64",
+      "70_2_8": "-16",
+      "70_4_8": "-4",
+      "70_2_10": "-4",
+      "20_antisym": "0",
+      "sum_70": "-24",
+      "grand_total": "90"
+    },
+    "pair_spin_casimirs_1s1s_and_1s1p": {
+      "56_N": [
+        "-1",
+        "-2"
+      ],
+      "56_Delta": [
+        "1",
+        "2"
+      ],
+      "70_2_8": [
+        "-1",
+        "-2"
+      ],
+      "70_4_8": [
+        "1",
+        "2"
+      ],
+      "70_2_10": [
+        "1",
+        "-4"
+      ]
+    }
+  },
+  "borromean_dirac_cavity_85dps": {
+    "G_q_borromean_85dps": "0.9167184594755520292197637254908954309035441438889793358378397358139129011350803474547",
+    "Mp_R_Bor_85dps": "3.666873837902208116879054901963581723614176575555917343351358943255651604540321389819",
+    "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122947",
+    "f_pi_hbar_q_MeV": "92.965608736891",
+    "f_pi_GT_cav_MeV": "94.497981114499",
+    "x_1s_85dps": "2.450219044136624388484001703682440593544774326560442227724956990844548804240832568584",
+    "om_1s_85dps": "2.738168975009472129927369352923688713923941655515300397109035561995317754338835251960",
+    "x_1p32_85dps": "3.593726466953232758175869222891852963803281908786002061881378235398609367623729078098",
+    "om_1p32_85dps": "3.795901196123892086681199033144870521411438973662732554186939677627719971673163275323",
+    "x_1p12_85dps": "3.931677051688587416259421043715532040147187279477524837716458686703764357733231923322",
+    "om_1p12_85dps": "4.117290420923607035879618510705821454759715244580100693409124352886844782636487956784",
+    "om_1p_bar_85dps": "3.903030937723797069747338858998520832527531063968521933927667902714094908660938169143",
+    "dE_kin_1p32_MeV": "270.650331872",
+    "dE_kin_1p_bar_MeV": "298.062468458",
+    "dE_kin_1p12_MeV": "352.886741632",
+    "max_dirac_bc_residual": "2.5379418373156e-116"
+  },
+  "five_channel_f20_results_85dps": {
+    "1p12_r0_upper_hf": {
+      "dG_MEC_5ch_85dps": "0.1333843364809190631372841865226949147529765936518967030623453863224626196124619449617",
+      "dG_MEC_3ch_at_M28_85dps": "0.1339701812001347601871868992733137049581991117222822656559955564779202661375430875176",
+      "rel_pct_5ch_vs_codata": "0.39271787737898",
+      "P2b_5ch_85dps": "0.3228395069346327796899083338479669903030929255260302920644347934467833193211012807436",
+      "Z2_5ch_85dps": "0.7559496029244417813095207937374214294741881512966268725483348623849463035729924129948",
+      "M_70_2_8_MeV": "1384.87887349",
+      "M_70_2_10_MeV": "1477.96087120",
+      "M_70_4_8_MeV": "1477.96087120"
+    },
+    "1p12_r05_mid_hf": {
+      "dG_MEC_5ch_85dps": "0.1327183426838064222797166766684596526740383380965214715407128771845309172312621093695",
+      "dG_MEC_3ch_at_M28_85dps": "0.1334970880015935897790246655919603027569580589579910008767179357403597981598050837716",
+      "rel_pct_5ch_vs_codata": "-0.10854733220715",
+      "P2b_5ch_85dps": "0.3202731081544327713786627966537113898852706397177983646452655805413988936651531798447",
+      "Z2_5ch_85dps": "0.7574190474862187963323390149746126692003395268750870112623384757867410715877963509752",
+      "M_70_2_8_MeV": "1338.33787463",
+      "M_70_2_10_MeV": "1384.87887349",
+      "M_70_4_8_MeV": "1524.50187005"
+    },
+    "1p12_r1_lower_hf": {
+      "dG_MEC_5ch_85dps": "0.1320133095404672845549364460519060608315277724017358269982160254863920790727942499992",
+      "dG_MEC_3ch_at_M28_85dps": "0.1329297661481595300117872433937548420634758049750306686169359075478030625474611368975",
+      "rel_pct_5ch_vs_codata": "-0.63919579754305",
+      "P2b_5ch_85dps": "0.3170316878205347770328302196297035986151584481410423821649554100794326517142524452522",
+      "Z2_5ch_85dps": "0.7592831738580498938546839741542034857566626123254584129505287205322520150959634085748",
+      "M_70_2_8_MeV": "1291.79687578",
+      "M_70_2_10_MeV": "1291.79687578",
+      "M_70_4_8_MeV": "1571.04286891"
+    },
+    "1p_avg_r05_mid_hf": {
+      "dG_MEC_5ch_85dps": "0.1318793130722773869460074490328611571434986564962844832656539868098488867301015138262",
+      "dG_MEC_3ch_at_M28_85dps": "0.1328169427758220031501120145829247799068300504924666572830786496255519371416521503778",
+      "rel_pct_5ch_vs_codata": "-0.74004924092677",
+      "P2b_5ch_85dps": "0.3163549671330984655818276039303531013802111561703820586524254145689900297069427554482",
+      "Z2_5ch_85dps": "0.7596735113006100134256033348488370619021675782198236285157555628525865406026314944467",
+      "M_70_2_8_MeV": "1283.51360146",
+      "M_70_2_10_MeV": "1330.05460031",
+      "M_70_4_8_MeV": "1469.67759688"
+    },
+    "1p32_r05_mid_hf": {
+      "dG_MEC_5ch_85dps": "0.1313793218363562292004754716492812903890971391717754984634243918177939269148527106256",
+      "dG_MEC_3ch_at_M28_85dps": "0.1324136928690804520268956088088371644545946990684380607738368739245092119171089739459",
+      "rel_pct_5ch_vs_codata": "-1.1163713819915",
+      "P2b_5ch_85dps": "0.3141002676981388941380259220199384560827051840606638520862227944994985129206552860911",
+      "Z2_5ch_85dps": "0.7609769395692029038638170404655858926559140265990609614214485252625745397387939463432",
+      "M_70_2_8_MeV": "1256.10146487",
+      "M_70_2_10_MeV": "1302.64246373",
+      "M_70_4_8_MeV": "1442.26546029"
+    },
+    "1p12_r05_fpi_GT_cav": {
+      "dG_MEC_5ch_85dps": "0.1294591826018456031081814172894174353786608485258701086300406342986255255549778516567",
+      "dG_MEC_3ch_at_M28_85dps": "0.1302134353175167890968486457708808310866026338762139380091372907233305492578806880590",
+      "rel_pct_5ch_vs_codata": "-2.5615785295570",
+      "P2b_5ch_85dps": "0.3099702752037175610704025835411479316870954200836161752013971968968853335564184873505",
+      "Z2_5ch_85dps": "0.7633761001519571752859872375424895249234617187509845109848761645880817142461381112504",
+      "M_70_2_8_MeV": "1338.33787463",
+      "M_70_2_10_MeV": "1384.87887349",
+      "M_70_4_8_MeV": "1524.50187005"
+    },
+    "hyperfine_band_1p12_summary": {
+      "dG_band_lo_r1": "0.13201330954047",
+      "dG_band_mid_r05": "0.13271834268381",
+      "dG_band_hi_r0": "0.13338433648092",
+      "half_width_pct": "0.5159568375",
+      "overhang_reduction_factor_vs_old_1p0_dMD": "4.585624375"
+    },
+    "fpi_z2_damping_summary": {
+      "naive_inv_sq_fpi_shift_pct": "3.21688980073",
+      "actual_z2_damped_fpi_shift_pct": "2.45569679070",
+      "law_residual": "7.8607330499860e-112"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "codata2022_mu_p_nm": "2.79284734463",
+    "codata2022_mu_n_nm": "-1.91304273",
+    "pdg2024_f_pi_MeV": "92.21",
+    "pdg2024_N1520_mass_MeV": "1515",
+    "pdg2024_N1535_mass_MeV": "1530",
+    "pdg2024_Delta1620_mass_MeV": "1610",
+    "pdg2024_N1675_mass_MeV": "1675",
+    "citations": [
+      "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): mu_p = 2.79284734463(82) mu_N, mu_n = -1.91304273(45) mu_N",
+      "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): f_pi = 92.21 MeV, N(1520) 3/2-, N(1535) 1/2-, Delta(1620) 1/2-, N(1675) 5/2-",
+      "Thomas, Theberge, Miller (1981), Cloudy bag model of the nucleon, Phys. Rev. D 24 (1981) 216-229",
+      "De Rujula, Georgi, Glashow (1975), Hadron masses in a gauge theory, Phys. Rev. D 12 (1975) 147-162"
+    ],
+    "derived_codata2022_dG_MEC_req": "0.13286256144976222028"
+  }
+}

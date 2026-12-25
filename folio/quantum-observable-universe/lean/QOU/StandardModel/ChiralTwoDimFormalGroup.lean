@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 
 Reading under test (bean `qou-jpyb`, owner 2026-12-13): `f_π` lives on a 2-dimensional,
 1-geometric formal group (Leitner 2005, Def. 4.1.1 and 6.1.1). The first coordinate is the
-multiplicative coordinate `ħ_q = 1 - q⁻¹` of the aether parameter, with law `s + t - s t`;
+multiplicative coordinate `ħ_q = 1 - q⁻¹` of the aether deformation parameter, with law `s + t - s t`;
 the second is a chiral-breaking coordinate with the additive law. The chiral limit is the
 one-parameter subgroup where the second coordinate vanishes.
 
@@ -37,7 +37,7 @@ theorem law_zero (x : R × R) : law x (0, 0) = x := by
 theorem chiralLimit_closed (s t : R) : law (s, 0) (t, 0) = (s + t - s * t, (0 : R)) := by
   simp [law]
 
-/-- The multiplicative coordinate composes as the aether parameter does:
+/-- The multiplicative coordinate composes as the aether deformation parameter does:
 `1 - (q q')⁻¹`, written over `R` via the cleared form with `u = q⁻¹`, `u' = q'⁻¹`. -/
 theorem hbar_compose (u u' : R) : (1 - u * u') = (1 - u) + (1 - u') - (1 - u) * (1 - u') := by
   ring

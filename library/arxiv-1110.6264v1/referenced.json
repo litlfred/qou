@@ -1,0 +1,60 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Exact canonical occupation numbers in a Fermi gas with finite level spacing and a q-analog of Fermi-Dirac distribution",
+    "version": "v1",
+    "document_number": "arXiv:1110.6264v1",
+    "date": "2011-10-28",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1110.6264v1.pdf",
+    "sha256": "022c2b35f1baf3d554fa4fa752863aa4f9ef308a12446c5d82f8ad967bb45742",
+    "bytes": 149037,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 General expressions for fermion partition functions and the occupation numbers",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3 Example: equidistant spectrum",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.1 Exact finite-n results: polynomials",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.2 Large-n limit: q-analog of Fermi-Dirac distribution",
+      "page": 4
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1110.6264"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'). Licence not established: export.arxiv.org is blocked by this session's network policy, and the PDF carries no licence notice. Copy held in litlfred/qou-private."
+  }
+}

@@ -1,4 +1,4 @@
-Let $\varrho$ be a knot embedding with categorical Möbius energy $E_{\mathrm{cat}}(\varrho)$ as in [Proposition](#prop:mobius-energy), and let the aether parameter $q$ ([Definition](#def:aether-parameter)) be real with $q > 0$, $q \neq 1$.
+Let $\varrho$ be a knot embedding with categorical Möbius energy $E_{\mathrm{cat}}(\varrho)$ as in [Proposition](#prop:mobius-energy), and let the aether deformation parameter $q$ ([Definition](#def:aether-parameter)) be real with $q > 0$, $q \neq 1$.
 
 Assume:
 

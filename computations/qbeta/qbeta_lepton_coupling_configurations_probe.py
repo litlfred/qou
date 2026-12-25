@@ -108,7 +108,7 @@ def _main() -> int:
     import sys
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import q_at
-    q0 = mp.mpf(str(q_at()))
+    q0 = q_at(mp.mp.dps)
 
     vecs = lowest_doublet_vectors()
     a, b = sp.symbols("a b", real=True)
