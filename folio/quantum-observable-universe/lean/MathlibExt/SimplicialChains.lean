@@ -167,7 +167,7 @@ def stdSimplexCone (m : ℕ) : Cone (Δ[m] : SSet.{u}) where
 
 /-- The end of the cylinder `K ⊗ Δ[1]` at a vertex of `Δ[1]`. -/
 def cylinderEnd (K : SSet.{u}) (e : Fin 2) : K ⟶ K ⊗ Δ[1] where
-  app n x := (x, stdSimplex.const 1 e n)
+  app n := TypeCat.ofHom fun x => (x, stdSimplex.const 1 e n)
 
 /-- The two ends of the cylinder agree on homology. -/
 theorem homologyMap_cylinderEnd (K : SSet.{u}) (n : ℕ) :

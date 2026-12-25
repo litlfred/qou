@@ -153,7 +153,7 @@ theorem U_diag_eq {a : A} {i : ι} {k : n i}
     rw [Pi.single_eq_same, Pi.single_eq_same]
     ext s t
     rw [LinearMap.toMatrixAlgEquiv'_apply, Matrix.single_apply, LinearMap.comp_apply, LinearMap.proj_apply,
-      LinearMap.coe_single]
+      LinearMap.coe_single, Pi.single_apply t (1 : R) k]
     change (if k = s ∧ k = t then (1 : R) else 0) = (Pi.single k (if k = t then (1 : R) else 0) : n j → R) s
     by_cases h1 : k = s
     · subst h1; simp

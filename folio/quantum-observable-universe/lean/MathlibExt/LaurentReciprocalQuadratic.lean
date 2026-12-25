@@ -79,11 +79,11 @@ theorem reciprocal_anisotropic {c : k[T;T⁻¹]} (hc : ∀ (a b : k) (n : ℤ), 
   subst hy
   exact ⟨by simpa using h, rfl⟩
 
+-- Lean v4.35 port: defeq checks through the new `LaurentPolynomial` structure are slower.
+set_option maxHeartbeats 1000000 in
 /-- **A root test.** There are a field `F` over `S = k[T;T⁻¹]` and a unit `z` of `F` such that
 `(L - 1)(L + L⁻¹ - c)` divides `q ∈ S[L;L⁻¹]` exactly when `q(1) = 0` and `q(z) = 0`,
 and `z` is a root of `L + L⁻¹ - c`. -/
--- Lean v4.35 port: defeq checks through the new `LaurentPolynomial` structure are slower.
-set_option maxHeartbeats 1000000 in
 theorem exists_root_test {c : k[T;T⁻¹]} (hc : ∀ (a b : k) (n : ℤ), c ≠ C a * T n + C b * T (-n)) :
     ∃ z : (AlgebraicClosure (FractionRing k[T;T⁻¹]))ˣ,
       eval₂ (algebraMap _ _) z (T 1 + T (-1) - C c) = 0 ∧ ∀ q : (k[T;T⁻¹])[T;T⁻¹],
@@ -134,12 +134,12 @@ theorem exists_root_test {c : k[T;T⁻¹]} (hc : ∀ (a b : k) (n : ℤ), c ≠ 
     have h3 := congrArg (eval₂ ι u) hp
     rw [map_mul] at h3
     erw [h2] at h3
-    rw [zero_mul, ← modByMonic_add_div p hP, map_add, map_mul, map_add, map_mul, hPl, map_mul, ez,
+    rw [zero_mul, ← modByMonic_add_div p P, map_add, map_mul, map_add, map_mul, hPl, map_mul, ez,
       mul_zero, zero_mul, add_zero, eval₂_toLaurent, hr', Polynomial.eval₂_add,
       Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_C, Polynomial.eval₂_X] at h3
     obtain ⟨h4, h5⟩ := hlin _ _ h3
     rw [h4, h5, Polynomial.C_0, zero_mul, add_zero] at hr'
-    have h6 := modByMonic_add_div p hP
+    have h6 := modByMonic_add_div p P
     rw [hr', zero_add] at h6
     refine ⟨T 1 * toLaurent (p /ₘ P) * T (-m), ?_⟩
     have h7 : q = toLaurent p * T (-m) := by

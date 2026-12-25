@@ -153,18 +153,19 @@ noncomputable def derivOp (p : κ) (i : ι) : AddMonoid.End (MvPolynomial (κ ×
 
 omit [Fintype κ] in
 /-- **Polynomials on `k × n` matrices** carry the two actions. -/
--- Lean v4.35 port: the `show` steps unfold `AddMonoid.End` multiplication on the new `MvPolynomial`.
-set_option maxHeartbeats 1000000 in
 theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   XX p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.X (p, i) * (MvPolynomial.X (q, j) * f) =
-      MvPolynomial.X (q, j) * (MvPolynomial.X (p, i) * f)
+    erw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul]
+    simp only [Function.comp_apply, coordOp]
+    erw [AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulLeft]
     ring
   DD p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.pderiv (p, i) (MvPolynomial.pderiv (q, j) f) =
-      MvPolynomial.pderiv (q, j) (MvPolynomial.pderiv (p, i) f)
+    erw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul]
+    simp only [Function.comp_apply, derivOp]
+    erw [LinearMap.toAddMonoidHom_coe, LinearMap.toAddMonoidHom_coe]
+    simp only [Derivation.coeFn_coe]
     induction f using MvPolynomial.induction_on with
     | C a => simp
     | add f g hf hg => simp only [map_add, hf, hg]
@@ -176,14 +177,15 @@ theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
       ring
   DX p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.pderiv (p, i) (MvPolynomial.X (q, j) * f) =
-      MvPolynomial.X (q, j) * MvPolynomial.pderiv (p, i) f +
-        (if p = q ∧ i = j then 1 else 0 : AddMonoid.End (MvPolynomial (κ × ι) R)) f
+    erw [AddMonoid.End.coe_mul, AddMonoidHom.add_apply, AddMonoid.End.coe_mul]
+    simp only [Function.comp_apply, derivOp, coordOp]
+    erw [LinearMap.toAddMonoidHom_coe, AddMonoidHom.coe_mulLeft]
+    simp only [Derivation.coeFn_coe]
     rw [Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul, smul_eq_mul]
     by_cases e : p = q ∧ i = j
-    · obtain ⟨rfl, rfl⟩ := e; simp
+    · obtain ⟨rfl, rfl⟩ := e; simp; rfl
     · rw [if_neg e, Pi.single_eq_of_ne (fun e' => e ⟨(Prod.ext_iff.1 e').1.symm ,
         (Prod.ext_iff.1 e').2.symm⟩)]
-      simp
+      simp; rfl
 
 end QOU.BraidsAndKnots.CasimirFlatness
