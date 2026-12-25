@@ -7,13 +7,14 @@ Ladder (k = 6, 7, 8) K_L -> mu+- e-+ Exclusion Bridge.
 Unites 6 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
   - Master Atlas: q0_proton, Form C 1/alpha_EM(0)
-  - #18971 B-mixing & FCNC: G_F (sigma = -1), M_W (2L), m_t(MSbar), m_c(MSbar),
-           x_t, x_c, Inami-Lim Y_0(x_t)
-  - Wave-18 Bring-curve CP & heavy-quark bridge: all QOU CKM unitarity-triangle arms
+  - Electroweak precision M_W & Z-width bridge: G_F (sigma = -1), M_W^{Planch},
+           sin^2(theta_W)^{MSbar}, Delta_alpha_tot
+  - Heavy-quark unification RG bridge: M_Z, alpha_s(M_Z) for 1L/2L QCD RG P_c^{QOU}(Y)
+  - Wave-18 Bring-curve CP & heavy-quark bridge: m_t(MSbar), m_b(MSbar), m_c(MSbar),
+           all QOU CKM unitarity-triangle arms
   - #18968 Kaon decays & KSRF: f_pi^{hbar_q}, f_K / f_pi (GL85), m_K
   - #19015 F1/F4/F2/F6 Custodial & Sweedler lock: Sweedler rungs M(k = 5, 6, 7, 8),
            s = q0^2 - 1, quartic E871 jump s^{-4} = 344.87
-  - Electroweak precision M_W & Z-width bridge: sin^2(theta_W)^{MSbar} & Delta_alpha_tot
 
 Computes and certifies at 115/85-dps (python-flint Arb ball arithmetic +
 flint.acb.integral for Li_2 + exact SymPy Stage-T2 verification, zero float64,
@@ -24,9 +25,10 @@ zero math stdlib, zero precision-mutation tokens):
      bound + 6.520e-12 pure-QED leading-log dispersive vs BNL E871 (8.7 +5.7 -4.1)e-12,
      the smallest branching ratio ever measured in particle physics).
   2. Exact short-distance Inami-Lim GIM top/charm contribution BR_SD(K_L -> mu+ mu-)
-     via BOTH direct QOU f_K (#18968) AND Buchalla-Buras f_K-free ratio to K+ -> mu+ nu,
-     across all QOU CKM arms, plus exact GIM cancellation (lam_u + lam_c + lam_t = 0)
-     and exact two-sided Inami-Lim Y_0(x) rational sandwich x(x+4)/(8(x+1)) <= Y_0 <= 5x/16.
+     via BOTH direct QOU f_K (#18968) AND exact f_K-free ratio to K+ -> mu+ nu (NPB 412, 106 (1994)),
+     using QOU's own 1L/2L QCD RG P_c^{QOU}(Y) at M_W^{Planch} across all QOU CKM arms, plus exact
+     GIM cancellation (lam_u + lam_c + lam_t = 0) and exact two-sided Inami-Lim Y_0(x) rational
+     sandwich x(x+4)/(8(x+1)) <= Y_0 <= 5x/16.
   3. Exact Pati-Salam leptoquark K_L -> mu+- e-+ quartic M_4C^{-4} exclusion across
      QOU's Sweedler ladder M(k = 5, 6, 7, 8): k = 6 excluded 43.5x-262.2x by BNL E871
      (< 4.7e-12) while k = 7 (M_4C = 2.517e6 GeV) is strictly safe (3.57e-12 < 4.7e-12)!
@@ -78,11 +80,11 @@ EXP_BOUNDARY: dict[str, str] = {
     "e871_BR_KL_ee_err_lo": "4.1e-12",
     "gomez_dumm_pich_1998_BR_KL_ee": "9.0e-12",
     "gomez_dumm_pich_1998_BR_KL_ee_unc": "0.5e-12",
-    # PDG 2024 K+ -> mu+ nu_mu & short-distance NNLO QCD factors (Gorbahn-Haisch 2006)
+    # PDG 2024 K+ -> mu+ nu_mu & comparison-only NNLO QCD refs (Gorbahn-Haisch PRL 97, 122002 (2006))
     "pdg2024_BR_Kp_munu": "0.6356",
     "pdg2024_BR_Kp_munu_unc": "0.0011",
-    "gorbahn_haisch_eta_Y": "1.012",
-    "gorbahn_haisch_Pc_Y": "0.113",
+    "gorbahn_haisch_eta_Y_ref": "1.012",
+    "gorbahn_haisch_Pc_Y_ref": "0.113",
     "gorbahn_haisch_Pc_Y_unc": "0.017",
     "pdg2024_BR_SD_ref": "0.80e-9",
     # BNL E871 K_L -> mu+- e-+ 90% CL upper bound (Ambrose et al. PRL 81, 5734 (1998))
@@ -190,6 +192,27 @@ def compute_dilog_acb(z_arb: flint.arb) -> tuple[flint.arb, flint.arb]:
     return res, res.rad()
 
 
+def run_alpha_s_2loop_arb(
+    as_ref: flint.arb, mu_ref: flint.arb, mu_target: flint.arb, nf: int
+) -> flint.arb:
+    """Exact 2-loop QCD coupling evolution in flint.arb."""
+    arb = flint.arb
+    pi_a = arb.pi()
+    one_a, two_a = arb(1), arb(2)
+    b0 = arb(33 - 2 * nf) / arb(12)
+    b1 = arb(153 - 19 * nf) / (two_a * arb(33 - 2 * nf))
+    a_r = as_ref / pi_a
+    t = two_a * (mu_target / mu_ref).log()
+    target = one_a / a_r + b1 * (a_r / (one_a + b1 * a_r)).log() + b0 * t
+    a = one_a / (one_a / a_r + b0 * t)
+    for _ in range(16):
+        a = a.mid()
+        fa = one_a / a + b1 * (a / (one_a + b1 * a)).log() - target
+        dfa = -one_a / (a * a) + b1 / (a * (one_a + b1 * a))
+        a = a - fa / dfa
+    return a * pi_a
+
+
 def main() -> None:
     prev_flint_dps = flint.ctx.dps
     try:
@@ -200,11 +223,11 @@ def main() -> None:
 
             # 2. Load 6 merged upstream QOU witnesses (proton anchor, zero fit)
             atlas = load_json("computations/master-atlas-80dps.witness.json")
-            bm_w = load_json("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json")
+            ew_w = load_json("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json")
+            hq_w = load_json("computations/standard_model/heavy-quark-unification-rg.witness.json")
             w18 = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
             kd_w = load_json("computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json")
             f1_w = load_json("computations/standard_model/f1-f4-f2-f6-custodial-and-sweedler-attack.witness.json")
-            ew_w = load_json("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json")
 
             q0_proton = mp.mpf(atlas["data"]["anchors"]["q0_proton_80dps"])
 
@@ -215,6 +238,7 @@ def main() -> None:
             three = arb(3)
             four = arb(4)
             five = arb(5)
+            six = arb(6)
             eight = arb(8)
             twelve = arb(12)
             sixteen = arb(16)
@@ -227,14 +251,17 @@ def main() -> None:
             delta_alpha_tot = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["Delta_alpha_tot"])
             alpha_MZ_qou = alpha_0 / (one - delta_alpha_tot)
 
-            bm_in = bm_w["data"]["qou_zero_fit_electroweak_and_loop_inputs_85dps"]
-            G_F_GeV_inv2 = arb(bm_in["G_F_sigma_minus1_GeV_inv2_85dps"])
-            M_W_GeV = arb(bm_in["M_W_2L_acfw_GeV_85dps"])
-            m_t_msbar_GeV = arb(bm_in["m_t_msbar_GeV_85dps"])
-            m_c_msbar_GeV = arb(bm_in["m_c_msbar_GeV_85dps"])
-            x_t = arb(bm_in["x_t_85dps"])
-            x_c = arb(bm_in["x_c_85dps"])
-            Y0_xt_upstream = arb(bm_in["inami_lim_Y0_xt_85dps"])
+            G_F_GeV_inv2 = arb(ew_w["data"]["qou_zero_fit_inputs_85dps"]["G_F_sigma_minus1_GeV_inv2"])
+            M_W_GeV = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
+            M_Z_GeV = arb(hq_w["data"]["qou_derived_scales_and_couplings"]["M_Z_GeV_85dps"])
+            alpha_s_MZ = arb(hq_w["data"]["qou_derived_scales_and_couplings"]["alpha_s_MZ_type_b_midpoint_85dps"])
+
+            hq18 = w18["data"]["heavy_quark_pole_running_and_f11_f15_bridge"]["pole_to_msbar_renormalon_hierarchy"]
+            m_t_msbar_GeV = arb(hq18["top"]["m_msbar_gev_85dps"])
+            m_b_msbar_GeV = arb(hq18["bottom_k7"]["m_msbar_gev_85dps"])
+            m_c_msbar_GeV = arb(hq18["charm_k7_F11"]["m_msbar_gev_85dps"])
+            x_t = (m_t_msbar_GeV / M_W_GeV) ** 2
+            x_c = (m_c_msbar_GeV / M_W_GeV) ** 2
 
             # QOU f_K from #18968 (PDG convention F_K = sqrt(2) * f_K^{92 MeV} ~ 155 MeV)
             f_pi_qou_MeV = arb(kd_w["data"]["f_pi_scales"]["fpi_hbar_q"]["f_pi_MeV_85dps"])
@@ -328,11 +355,11 @@ def main() -> None:
 
             # ------------------------------------------------------------------
             # Pillar 2: Exact Short-Distance Inami-Lim GIM Top/Charm Amplitude
+            #           with Pure-QOU 1L/2L QCD RG P_c^{QOU}(Y) at M_W^{Planch}
             # ------------------------------------------------------------------
             Y0_xt_direct = (x_t / eight) * (
                 (x_t - four) / (x_t - one) + (three * x_t / (x_t - one) ** 2) * x_t.log()
             )
-            Y0_xt_upstream_diff = abs(Y0_xt_direct - Y0_xt_upstream)
             Y0_xt_sandwich_lo = x_t * (x_t + four) / (eight * (x_t + one))
             Y0_xt_sandwich_hi = five * x_t / sixteen
 
@@ -341,11 +368,41 @@ def main() -> None:
                 (x_c - four) / (x_c - one) + (three * x_c / (x_c - one) ** 2) * x_c.log()
             )
 
-            eta_Y = arb(EXP_BOUNDARY["gorbahn_haisch_eta_Y"])
-            Y_t_eff = eta_Y * Y0_xt_direct
-            Pc_Y = arb(EXP_BOUNDARY["gorbahn_haisch_Pc_Y"])
+            # Pure-QOU 1L/2L QCD RG derivation of charm loop P_c^{QOU}(Y) across nf = 5, 4
+            as_MW = run_alpha_s_2loop_arb(alpha_s_MZ, M_Z_GeV, M_W_GeV, nf=5)
+            as_mb = run_alpha_s_2loop_arb(alpha_s_MZ, M_Z_GeV, m_b_msbar_GeV, nf=5)
+            as_mc = run_alpha_s_2loop_arb(as_mb, m_b_msbar_GeV, m_c_msbar_GeV, nf=4)
+            eta5 = as_MW / as_mb
+            eta4 = as_mb / as_mc
 
-            # Exact Buchalla-Buras phase-space ratio & direct-vs-ratio check
+            def rg_charm_integral_arb(q4: flint.arb, q5: flint.arb) -> flint.arb:
+                b0_4 = arb(25) / three
+                b0_5 = arb(23) / three
+                p4 = arb(24) / arb(25) + q4
+                p5 = arb(24) / arb(23) + q5
+                i4 = (two * pi / (b0_4 * as_mc)) * (one - eta4 ** (p4 - one)) / (p4 - one)
+                i5 = (two * pi / (b0_5 * as_mb)) * (one - eta5 ** (p5 - one)) / (p5 - one)
+                return (eta5 ** (-q5)) * (eta4 ** (-q4)) * i4 + (eta4 ** (arb(24) / arb(25))) * (
+                    eta5 ** (-q5)
+                ) * i5
+
+            I_box = rg_charm_integral_arb(arb(0), arb(0))
+            I_plus = rg_charm_integral_arb(-six / arb(25), -six / arb(23))
+            I_minus = rg_charm_integral_arb(arb(12) / arb(25), arb(12) / arb(23))
+            I_Z = two * I_plus - I_minus
+
+            lam_ref = arb("0.225")
+            Y_NL_LL_qou = (x_c / two) * (I_box - I_Z)
+            Pc_Y_qou = (Y_NL_LL_qou + x_c / two) / (lam_ref**4)
+            Pc_Y_pull_vs_gh06 = (
+                Pc_Y_qou - arb(EXP_BOUNDARY["gorbahn_haisch_Pc_Y_ref"])
+            ) / arb(EXP_BOUNDARY["gorbahn_haisch_Pc_Y_unc"])
+
+            # Pure-QOU LO top function Y_t = Y_0(x_t) (zero external NNLO QCD fit)
+            Y_t_eff = Y0_xt_direct
+            Pc_Y = Pc_Y_qou
+
+            # Exact f_K-free phase-space ratio & direct-vs-ratio check (NPB 412, 106 (1994))
             ps_Kp = (one - (m_mu_MeV / m_Kp_MeV) ** 2) ** 2
             ps_ratio_KL_over_Kp = (m_KL_MeV / m_Kp_MeV) * mrs_mu["beta"] / ps_Kp
 
@@ -368,7 +425,7 @@ def main() -> None:
                 # Demonstrate exact GIM cancellation with universal constant Y_const = 1
                 gim_degenerate_resid = abs(re_lam_u * one + re_lam_c * one + re_lam_t * one)
 
-                # Charm NNLO Y_NL = P_c(Y) * lambda^4 (Gorbahn-Haisch 2006)
+                # Pure-QOU 1L/2L QCD RG charm loop Y_NL = P_c^{QOU}(Y) * lambda^4
                 Y_NL_charm = Pc_Y * (vus**4)
                 amp_top = re_lam_t * Y_t_eff
                 amp_charm = re_lam_c * Y_NL_charm
@@ -387,8 +444,8 @@ def main() -> None:
                 )
                 BR_SD_direct = Gamma_SD_direct * tau_KL_s / hbar_GeV_s
 
-                # Method B: Buchalla-Buras f_K-free ratio normalized to BR(K+ -> mu+ nu)
-                BR_SD_bb_ratio = (
+                # Method B: Exact f_K-free ratio normalized to BR(K+ -> mu+ nu) (NPB 412, 106 (1994))
+                BR_SD_fK_free = (
                     BR_Kp_munu_exp
                     * (tau_KL_s / tau_Kp_s)
                     * (alpha_MZ_qou**2 / (pi**2 * sin2_tw_qou**2))
@@ -396,13 +453,13 @@ def main() -> None:
                     * ((amp_tot / vus) ** 2)
                 )
 
-                # Verify exact Buchalla-Buras cancellation using QOU tree Gamma(K+ -> mu+ nu)
+                # Verify exact f_K-free cancellation using QOU tree Gamma(K+ -> mu+ nu)
                 Gamma_Kp_tree = (
                     (G_F_GeV_inv2**2 * vus**2 * F_K_GeV**2 * (m_Kp_MeV * arb("1e-3")) * m_mu_GeV**2)
                     / (eight * pi)
                     * ps_Kp
                 )
-                bb_cancel_resid = abs(
+                fk_cancel_resid = abs(
                     pi**2 * sin2_tw_qou**2 * vus**2 * (m_Kp_MeV * arb("1e-3")) * ps_Kp * Gamma_SD_direct
                     - alpha_MZ_qou**2 * m_KL_GeV * mrs_mu["beta"] * (amp_tot**2) * Gamma_Kp_tree
                 ) / (alpha_MZ_qou**2 * m_KL_GeV * mrs_mu["beta"] * (amp_tot**2) * Gamma_Kp_tree)
@@ -419,13 +476,13 @@ def main() -> None:
                     "charm_over_top_constructive_pct": arb_short(charm_over_top_pct, 6),
                     "BR_SD_direct_QOU_fK_85dps": arb_fmt(BR_SD_direct, OUT_DPS),
                     "BR_SD_direct_QOU_fK_short": arb_short(BR_SD_direct, 8),
-                    "BR_SD_buchalla_buras_fK_free_85dps": arb_fmt(BR_SD_bb_ratio, OUT_DPS),
-                    "BR_SD_buchalla_buras_fK_free_short": arb_short(BR_SD_bb_ratio, 8),
-                    "BR_SD_fraction_of_PDG_total_pct": arb_short(arb(100) * BR_SD_bb_ratio / BR_KL_mumu_exp, 6),
-                    "buchalla_buras_cancellation_rel_resid": str(bb_cancel_resid),
+                    "BR_SD_fK_free_ratio_85dps": arb_fmt(BR_SD_fK_free, OUT_DPS),
+                    "BR_SD_fK_free_ratio_short": arb_short(BR_SD_fK_free, 8),
+                    "BR_SD_fraction_of_PDG_total_pct": arb_short(arb(100) * BR_SD_fK_free / BR_KL_mumu_exp, 6),
+                    "fK_free_cancellation_rel_resid": str(fk_cancel_resid),
                     "_BR_SD_direct": BR_SD_direct,
-                    "_BR_SD_bb": BR_SD_bb_ratio,
-                    "_bb_cancel_resid": bb_cancel_resid,
+                    "_BR_SD_fk_free": BR_SD_fK_free,
+                    "_fk_cancel_resid": fk_cancel_resid,
                     "_gim_resid": gim_degenerate_resid,
                 }
 
@@ -462,7 +519,7 @@ def main() -> None:
                 k: v for k, v in pdg_sd.items() if not k.startswith("_")
             }
 
-            max_bb_cancel_resid = max(v["_bb_cancel_resid"] for v in sd_arms_raw.values())
+            max_fk_cancel_resid = max(v["_fk_cancel_resid"] for v in sd_arms_raw.values())
             max_gim_resid = max(v["_gim_resid"] for v in sd_arms_raw.values())
 
             # ------------------------------------------------------------------
@@ -520,8 +577,9 @@ def main() -> None:
             wb.add_parameter("alpha_em_inv_form_c_bloch_b3", arb_fmt(alpha_inv_0, 80))
             wb.add_parameter("sin2_thetaW_MSbar_DGG", arb_fmt(sin2_tw_qou, 35))
             wb.add_parameter("G_F_sigma_minus1_GeV_inv2", arb_fmt(G_F_GeV_inv2, 35))
-            wb.add_parameter("M_W_2L_acfw_GeV", arb_fmt(M_W_GeV, 35))
+            wb.add_parameter("M_W_plancherel_torus_link_GeV", arb_fmt(M_W_GeV, 35))
             wb.add_parameter("x_t_qou", arb_fmt(x_t, 35))
+            wb.add_parameter("P_c_Y_qou_1L2L_rg", arb_fmt(Pc_Y_qou, 25))
             wb.add_parameter("F_K_qou_pdg_MeV", arb_fmt(F_K_qou_pdg_MeV, 25))
             wb.add_parameter("M_4C_Sweedler_k7_GeV", arb_fmt(M_rung_arb["k7"], 25))
             wb.add_parameter("fitted_parameters", 0)
@@ -608,19 +666,19 @@ def main() -> None:
                 f"R_mu / R_e = {arb_short(helicity_ratio_mu_over_e, 7)}x helicity suppression, identity resid {cross_lepton_resid.str(4)}",
             )
             wb.add_assertion(
-                "inami_lim_Y0_xt_matches_18971_and_satisfies_exact_sandwich",
+                "inami_lim_Y0_xt_and_qou_1L2L_Pc_Y_certified",
                 "0"
                 if (
-                    Y0_xt_upstream_diff < arb("1e-80")
-                    and Y0_xt_sandwich_lo < Y0_xt_direct
+                    Y0_xt_sandwich_lo < Y0_xt_direct
                     and Y0_xt_direct < Y0_xt_sandwich_hi
+                    and abs(Pc_Y_pull_vs_gh06) < one
                 )
                 else "1",
                 "0",
                 "0",
                 "flag",
                 f"Y_0(x_t) = {arb_short(Y0_xt_direct, 8)} in ({arb_short(Y0_xt_sandwich_lo, 6)}, {arb_short(Y0_xt_sandwich_hi, 6)}), "
-                f"|diff vs #18971| = {Y0_xt_upstream_diff.str(4)}",
+                f"P_c^QOU(Y) = {arb_short(Pc_Y_qou, 6)} ({arb_short(Pc_Y_pull_vs_gh06, 4)}s vs GH06 NNLO)",
             )
             wb.add_assertion(
                 "gim_degenerate_cancellation_exact_across_all_ckm_arms",
@@ -631,19 +689,19 @@ def main() -> None:
                 f"Exact GIM cancellation lam_u + lam_c + lam_t = 0 verified across all CKM arms (max resid {max_gim_resid.str(4)})",
             )
             wb.add_assertion(
-                "buchalla_buras_fk_free_cancellation_below_1e_100",
-                "0" if max_bb_cancel_resid < arb("1e-100") else "1",
+                "fk_free_ratio_cancellation_below_1e_100",
+                "0" if max_fk_cancel_resid < arb("1e-100") else "1",
                 "0",
                 "0",
                 "flag",
-                f"f_K^2 G_F^2 m_mu^2 cancels identically in Gamma_SD / Gamma(K+->munu) (max rel resid {max_bb_cancel_resid.str(4)})",
+                f"f_K^2 G_F^2 m_mu^2 cancels identically in Gamma_SD / Gamma(K+->munu) (max rel resid {max_fk_cancel_resid.str(4)})",
             )
             wb.add_assertion(
                 "qou_short_distance_BR_SD_in_physical_sub_nanobr_window",
                 "0"
                 if (
-                    ribbon_arm["_BR_SD_bb"] > arb("0.5e-9")
-                    and ribbon_arm["_BR_SD_bb"] < arb("1.2e-9")
+                    ribbon_arm["_BR_SD_fk_free"] > arb("0.5e-9")
+                    and ribbon_arm["_BR_SD_fk_free"] < arb("1.2e-9")
                     and ribbon_arm["_BR_SD_direct"] > arb("0.5e-9")
                     and ribbon_arm["_BR_SD_direct"] < arb("1.2e-9")
                 )
@@ -651,7 +709,7 @@ def main() -> None:
                 "0",
                 "0",
                 "flag",
-                f"Stage-3 ribbon BR_SD = {ribbon_j['BR_SD_buchalla_buras_fK_free_short']} (f_K-free) / "
+                f"Stage-3 ribbon BR_SD = {ribbon_j['BR_SD_fK_free_ratio_short']} (f_K-free) / "
                 f"{ribbon_j['BR_SD_direct_QOU_fK_short']} (direct QOU F_K)",
             )
             wb.add_assertion(
@@ -706,7 +764,7 @@ def main() -> None:
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-12",
+                    "wave": "Gap #9 Wave-12 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
@@ -714,15 +772,15 @@ def main() -> None:
                     "output_dps": OUT_DPS,
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
-                        "computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json",
+                        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+                        "computations/standard_model/heavy-quark-unification-rg.witness.json",
                         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
                         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
                         "computations/standard_model/f1-f4-f2-f6-custodial-and-sweedler-attack.witness.json",
-                        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
                     ],
                 },
             )
-            wb.add_data("comparison_boundary", EXP_BOUNDARY)
+            wb.add_data("comparison_boundary_experimental", EXP_BOUNDARY)
             wb.add_data("stage_t2_symbolic_verification", sym_checks)
             wb.add_data(
                 "martin_de_rafael_smith_unitarity_bounds",
@@ -771,15 +829,18 @@ def main() -> None:
             wb.add_data(
                 "inami_lim_Y0_and_gim_short_distance",
                 {
+                    "M_W_plancherel_torus_link_GeV_85dps": arb_fmt(M_W_GeV, OUT_DPS),
                     "x_t_85dps": arb_fmt(x_t, OUT_DPS),
                     "x_c_85dps": arb_fmt(x_c, OUT_DPS),
                     "Y0_xt_85dps": arb_fmt(Y0_xt_direct, OUT_DPS),
                     "Y0_xt_short": arb_short(Y0_xt_direct, 10),
-                    "Y0_xt_upstream_18971_diff": str(Y0_xt_upstream_diff),
                     "Y0_xt_universal_sandwich_lo": arb_short(Y0_xt_sandwich_lo, 10),
                     "Y0_xt_universal_sandwich_hi": arb_short(Y0_xt_sandwich_hi, 10),
                     "Y0_xc_LO_short": arb_short(Y0_xc_direct, 10),
-                    "Y_t_eff_NNLO_short": arb_short(Y_t_eff, 10),
+                    "Y_t_qou_LO_short": arb_short(Y_t_eff, 10),
+                    "P_c_Y_qou_1L2L_rg_85dps": arb_fmt(Pc_Y_qou, OUT_DPS),
+                    "P_c_Y_qou_1L2L_rg_short": arb_short(Pc_Y_qou, 10),
+                    "P_c_Y_qou_pull_vs_GH06_sigma": arb_short(Pc_Y_pull_vs_gh06, 6),
                     "F_K_qou_pdg_MeV_short": arb_short(F_K_qou_pdg_MeV, 10),
                     "alpha_inv_MZ_qou_short": arb_short(one / alpha_MZ_qou, 10),
                     "sin2_thetaW_qou_short": arb_short(sin2_tw_qou, 10),
@@ -821,11 +882,12 @@ def main() -> None:
             print("=== 2. Short-Distance Inami-Lim GIM BR_SD(K_L -> mu+mu-) (selected = none) ===")
             print(
                 f"  Y_0(x_t)={arb_short(Y0_xt_direct, 8)} in ({arb_short(Y0_xt_sandwich_lo, 6)}, {arb_short(Y0_xt_sandwich_hi, 6)}), "
+                f"P_c^QOU(Y)={arb_short(Pc_Y_qou, 6)} ({arb_short(Pc_Y_pull_vs_gh06, 4)}s vs GH06), "
                 f"F_K(QOU)={arb_short(F_K_qou_pdg_MeV, 6)} MeV"
             )
             for k, v in sd_arms_json.items():
                 print(
-                    f"  {k:34s}: BR_SD(fK-free)={v['BR_SD_buchalla_buras_fK_free_short']}, "
+                    f"  {k:34s}: BR_SD(fK-free)={v['BR_SD_fK_free_ratio_short']}, "
                     f"BR_SD(QOU F_K)={v['BR_SD_direct_QOU_fK_short']}, "
                     f"charm/top=+{v['charm_over_top_constructive_pct']}%"
                 )
