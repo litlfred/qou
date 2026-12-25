@@ -213,8 +213,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1236 | 1221 | **1221 sorry-free (98.8%)** |
-| | Conjectures (open) | 347 | 302 | **227 class-axiomatised (65.4%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1241 | 1226 | **1226 sorry-free (98.8%)** |
+| | Conjectures (open) | 346 | 302 | **227 class-axiomatised (65.6%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -446,6 +446,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CupAlgebraNotNoetherian` | `CupAlgebraNotNoetherian.lean` |
 | `MathlibExt.CupAlgebraNotNoetherianAll` | `CupAlgebraNotNoetherianAll.lean` |
 | `MathlibExt.CupEigenspace` | `CupEigenspace.lean` |
+| `MathlibExt.CupKoszulAbstract` | `CupKoszulAbstract.lean` |
 | `MathlibExt.CuspShapeBarParity` | `CuspShapeBarParity.lean` |
 | `MathlibExt.CuspWindingLattice` | `CuspWindingLattice.lean` |
 | `MathlibExt.CycleClass` | `CycleClass.lean` |
@@ -562,6 +563,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FrobeniusPowerSums` | `FrobeniusPowerSums.lean` |
 | `MathlibExt.FundamentalClass` | `FundamentalClass.lean` |
 | `MathlibExt.GAlgebraNoetherian` | `GAlgebraNoetherian.lean` |
+| `MathlibExt.GAlgebraTools` | `GAlgebraTools.lean` |
 | `MathlibExt.GammaRationalRelations` | `GammaRationalRelations.lean` |
 | `MathlibExt.GateChains` | `GateChains.lean` |
 | `MathlibExt.GaussianWindowSum` | `GaussianWindowSum.lean` |
@@ -578,6 +580,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GermStabiliserCyclic` | `GermStabiliserCyclic.lean` |
 | `MathlibExt.GLTower` | `GLTower.lean` |
 | `MathlibExt.GlueMatrixUnits` | `GlueMatrixUnits.lean` |
+| `MathlibExt.GolodShafarevich` | `GolodShafarevich.lean` |
 | `MathlibExt.GradedCommutativeSeries` | `GradedCommutativeSeries.lean` |
 | `MathlibExt.GramNondegenerate` | `GramNondegenerate.lean` |
 | `MathlibExt.GramRowExtend` | `GramRowExtend.lean` |
@@ -964,6 +967,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumPlanePBW` | `QuantumPlanePBW.lean` |
 | `MathlibExt.QuantumSimplicity` | `QuantumSimplicity.lean` |
 | `MathlibExt.QuantumSLTwoNoetherian` | `QuantumSLTwoNoetherian.lean` |
+| `MathlibExt.QuantumSpaceNoetherian` | `QuantumSpaceNoetherian.lean` |
 | `MathlibExt.QuantumStrings` | `QuantumStrings.lean` |
 | `MathlibExt.QuantumTensorRule` | `QuantumTensorRule.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
@@ -1256,6 +1260,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.UnitsExtend` | `UnitsExtend.lean` |
 | `MathlibExt.UnitSpecialization` | `UnitSpecialization.lean` |
 | `MathlibExt.UqMinus` | `UqMinus.lean` |
+| `MathlibExt.UqMinusA2Noetherian` | `UqMinusA2Noetherian.lean` |
 | `MathlibExt.UqMinusA2PBW` | `UqMinusA2PBW.lean` |
 | `MathlibExt.UqRankTwoFibre` | `UqRankTwoFibre.lean` |
 | `MathlibExt.UqSl2Classification` | `UqSl2Classification.lean` |
@@ -1265,6 +1270,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.UqSl2SpinOne` | `UqSl2SpinOne.lean` |
 | `MathlibExt.UqSl2TensorInvariants` | `UqSl2TensorInvariants.lean` |
 | `MathlibExt.UqSl2WeightStrings` | `UqSl2WeightStrings.lean` |
+| `MathlibExt.UqSl3Noetherian` | `UqSl3Noetherian.lean` |
 | `MathlibExt.VacuumAlgebra` | `VacuumAlgebra.lean` |
 | `MathlibExt.VacuumAlgebraNoetherianIff` | `VacuumAlgebraNoetherianIff.lean` |
 | `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |
@@ -1316,7 +1322,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AmenableCollapse.*` | `7 files` |
 | `MathlibExt.AngleStructure.*` | `3 files` |
 | `MathlibExt.BostConnes.*` | `11 files` |
-| `MathlibExt.CategoryTheory.*` | `6 files` |
+| `MathlibExt.CategoryTheory.*` | `7 files` |
 | `MathlibExt.Cellular.*` | `2 files` |
 | `MathlibExt.Cluster.*` | `22 files` |
 | `MathlibExt.CompactQuantum.*` | `1 files` |
@@ -1360,6 +1366,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RigidDual.*` | `18 files` |
 | `MathlibExt.RingTheory.*` | `0 files` |
 | `MathlibExt.RootSystem.*` | `1 files` |
+| `MathlibExt.SelbergRuelle.*` | `1 files` |
 | `MathlibExt.Smearing.*` | `6 files` |
 | `MathlibExt.Stickelberger.*` | `4 files` |
 | `MathlibExt.StraightDegree.*` | `7 files` |

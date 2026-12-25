@@ -36,7 +36,10 @@ inductive MassNFBasis : Type
     An instance for braid data `β` over `R` asserts that the Hecke mass element
     decomposes in the 4-channel NF basis with vanishing `γ` coefficient `a₀ = 0`
     (photon masslessness) and strictly positive massive-channel coefficients
-    `a₁, a₃, a₅ > 0`. -/
+    `a₁, a₃, a₅ > 0`. These are hypotheses of the class, not results: the
+    proposition `prop:mass-element-nf` (proved in
+    `QOU.MassTheory.Backing.MassElementNF.mass_element_nf`) does not assert
+    `a₀ = 0` or the signs of `a₁, a₃, a₅`. -/
 -- Ref: [leitner2026] conj:mass-element-nf
 -- Ref: [leitner2026] def:hecke-mass-element
 class HeckeMassNF (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
