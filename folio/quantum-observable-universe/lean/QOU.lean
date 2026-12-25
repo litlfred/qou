@@ -12813,3 +12813,4 @@ import QOU.Core.N18N32KmsModularPositivityBridge
 import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
 import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
 import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
+import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
