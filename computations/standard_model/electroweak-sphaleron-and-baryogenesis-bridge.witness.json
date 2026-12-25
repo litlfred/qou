@@ -1,0 +1,287 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:32:25.011042+00:00",
+  "commitSha": "b807d6055ccb01d5a2253f6a415d71cb2088d3a0",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_five_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of KLRS, Debye, sphaleron prefactor, Harvey-Turner & 516/53009 identities"
+    },
+    {
+      "name": "klrs_ratio_vev_cancellation_identity",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact algebraic cancellation of v_weak^2 in x_EW = lam/g_2^2 = m_H^2/(8 M_W^2)"
+    },
+    {
+      "name": "klrs_crossover_ratio_strictly_above_endpoint",
+      "computed": "0.3034180389697826885522466",
+      "expected": "0.3034",
+      "passed": true,
+      "tolerance": "0.001",
+      "source": "QOU x_EW = m_H^2/(8 M_W^2) = 0.30342 >> KLRS critical endpoint x_c^* = 0.11 (2.76x margin)"
+    },
+    {
+      "name": "klrs_crossover_margin_exceeds_2p75x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "x_EW / x_c^* = 2.758x > 2.75x closes minimal SM first-order EWPT"
+    },
+    {
+      "name": "thermal_debye_mass_sum_identity",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity c_T = (2 M_W^2 + M_Z^2 + 2 m_t^2)/(4 v^2) + lam/2 = (2 M_W^2 + M_Z^2 + 2 m_t^2 + m_H^2)/(4 v^2)"
+    },
+    {
+      "name": "thermal_debye_cT_tree_value",
+      "computed": "0.3976315530221131550023596",
+      "expected": "0.39763",
+      "passed": true,
+      "tolerance": "0.0001",
+      "source": "Exact QOU tree-coupling thermal Debye coefficient c_T = 2 D_Quiros"
+    },
+    {
+      "name": "thermal_cubic_barrier_shifts_Tc_above_T0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1-loop high-T cubic term E > 0 shifts T_c = 140.64 GeV > T_0 = 140.39 GeV"
+    },
+    {
+      "name": "sakharov_sphaleron_washout_criterion_fails_by_6p75x",
+      "computed": "0.1481358483468311621429792",
+      "expected": "0.1481",
+      "passed": true,
+      "tolerance": "0.001",
+      "source": "Perturbative 1-loop v_c/T_c = 2 E / lam = 0.1481 << 1.0 (6.75x washout failure)"
+    },
+    {
+      "name": "sphaleron_prefactor_identity_exact",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity 4 pi v_weak / g_2 = 2 pi v_weak^2 / M_W = 4740.356 GeV"
+    },
+    {
+      "name": "klinkhamer_manton_bvp_ode_residual_below_1e55",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Pure 105-dps flint.arb Chebyshev-Lobatto N=40 Newton residual on radial sphaleron BVP"
+    },
+    {
+      "name": "klinkhamer_manton_bvp_spectral_convergence",
+      "computed": "1.147213012823294877557227e-11",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-10",
+      "source": "Spectral convergence |B_40(x_EW) - B_32(x_EW)| = 1.15e-11"
+    },
+    {
+      "name": "klinkhamer_manton_B_monotone_and_bracketed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict monotonicity 1.52 < B(0.1) < B(x_EW) < B(1.0) < B(10.0) < 2.72"
+    },
+    {
+      "name": "klinkhamer_manton_B_at_qou_xEW",
+      "computed": "1.916340374546608802358939",
+      "expected": "1.9163403745",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "Exact 105-dps spectral BVP solution B(x_EW = 0.303418) = 1.91634037455"
+    },
+    {
+      "name": "klinkhamer_manton_static_sphaleron_energy_TeV",
+      "computed": "9.084135457992831370012339",
+      "expected": "9.08414",
+      "passed": true,
+      "tolerance": "0.001",
+      "source": "Zero-fit QOU SU(2)_L sphaleron energy E_sph(0) = (2 pi v^2 / M_W) B(x_EW) = 9.0841 TeV"
+    },
+    {
+      "name": "harvey_turner_c_sph_exact_28_79_and_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique Harvey-Turner ratio c_sph(N_g=3, N_H=1) = 28/79 inside universal (4/13, 4/11) bracket"
+    },
+    {
+      "name": "sm_relativistic_and_entropy_dof_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SM degrees of freedom g_*^SM(3,1) = 427/4 = 106.75 and g_{*S,0}(3) = 43/11"
+    },
+    {
+      "name": "leptogenesis_transcendental_cancellation_exact",
+      "computed": "0e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact cancellation of zeta(3) and pi^4: Y_{N1}^eq * (s_0 / n_gamma_0) = 129/4697"
+    },
+    {
+      "name": "leptogenesis_rational_transfer_516_53009_exact",
+      "computed": "0e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact lowest-terms Buchmuller-Di Bari-Plumacher transfer c_sph * 129/4697 = 516/53009 = 0.0097342"
+    },
+    {
+      "name": "leptogenesis_eta_B_max_clears_planck_by_35p9x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At QOU M_R(1110)=4.63e10 GeV, eta_B^max(kappa=1)=2.196e-8 clears Planck 6.12e-10 by 35.88x"
+    },
+    {
+      "name": "leptogenesis_required_washout_in_strong_washout_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Required efficiency kappa_f^req = 0.02787 sits dead-center in BDP strong-washout window [0.01, 0.05]"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 578,
+  "computation": "electroweak-sphaleron-and-baryogenesis-bridge",
+  "scriptFile": "electroweak_sphaleron_and_baryogenesis_bridge_probe.py",
+  "scriptHash": "26e64d71a4ea",
+  "scriptCommitSha": "b807d6055ccb01d5a2253f6a415d71cb2088d3a0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/electroweak_sphaleron_and_baryogenesis_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/electroweak_sphaleron_and_baryogenesis_bridge_probe.py"
+  },
+  "description": "Wave-12 Zero-Fit Electroweak Phase Transition (KLRS x_EW, thermal Debye c_T, T_0, T_c), Klinkhamer-Manton Sphaleron Energy E_sph(0) via 105-dps Chebyshev-Lobatto BVP, and Harvey-Turner 28/79 & exact rational 516/53009 baryogenesis closure at QOU's M_R(1110).",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ElectroweakSphaleronAndBaryogenesisBridge",
+    "sympy_stage_t2_defects": {
+      "klrs_ratio_defect": 0,
+      "debye_mass_sum_defect": 0,
+      "sphaleron_prefactor_defect": 0,
+      "harvey_turner_derivation_defect": 0,
+      "leptogenesis_516_53009_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "M_W_2L_acfw_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+      "M_Z_anchor_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "sW2_on_shell_2L": "0.2234721160099511157221804224862564096294741374554450625833186158596097304293030973589",
+      "log10_MR_1110_GeV_from_18950": "10.66545312863095939900000000000000000000000000000000000000000000000000000000000000000",
+      "MR_1110_GeV": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
+      "N_g": 3,
+      "N_H": 1,
+      "N_nu": 3
+    },
+    "pillar1_klrs_ewpt_crossover_85dps": {
+      "lambda_H_tree": "0.1292660916096017558441937764717819885986500087498435310005869544318114688476454336881",
+      "g2_tree": "0.6527120199045860585867480679129391107877653318197674573550365313583159273535606799988",
+      "g2_sq_tree": "0.4260329809279247471370931734931148143819310305031975616015135412499175659069304358930",
+      "gp_sq_tree": "0.1226053741287293560887591115956153056228885321647575184696903771308444497789617150903",
+      "yt_sq_tree": "0.9818179496411232089460412072316557852788363855860520994755558060079097340376903438807",
+      "x_EW_klrs": "0.3034180389697826885522465718370763274812702696343601850023280444559649677774116106264",
+      "x_EW_over_xc_star_0p11": "2.758345808816206259565877925791602977102456996676001681839345858690590616158287369331",
+      "c_T_debye_tree": "0.3976315530221131550023596045484899249170767022510816780738218662729204896519798667373",
+      "D_quiros_tree": "0.1988157765110565775011798022742449624585383511255408390369109331364602448259899333687",
+      "T0_spinodal_tree_GeV": "140.3862546322277321992102017245193256693571584495427786292945691091121952589999128598",
+      "E_cubic_1L": "0.009574471071533774911453797061139802046999962667768119423098923964698987145571263135938",
+      "Tc_1L_tree_GeV": "140.6373001309422099584220392125354174862511467342866193469956740743284023066910250856",
+      "vc_over_Tc_1L": "0.1481358483468311621429792268141482283995589764841496827373037317669554379089185840473",
+      "sakharov_washout_deficit_factor": "6.750560456228631923380109436778923146059567750327952128309703685540552550701773992695",
+      "Tc_3DEFT_scaled_GeV": "159.6185579328517416424695255747934626058655151631628852851298589429530341724213590103",
+      "Tc_3DEFT_pull_sigma": "0.07903862190116109497968371652897507057701010877525685675323929530202278161423934022515"
+    },
+    "pillar2_klinkhamer_manton_sphaleron_85dps": {
+      "sphaleron_prefactor_4pi_v_over_g2_GeV": "4740.355929797735969669917990260974759520449194453434324964405302024881618532809499253",
+      "B_x_0p1_N40": "1.7993934292653852646710979718492277671671642457073793084249219214962029364202631054",
+      "B_x_EW_N32": "1.916340374535136672230706199164026497308254175394444549632893165003224717163672470897",
+      "B_x_EW_N40": "1.916340374546608802358939147939598765134939358300571127755363737635993019950820247600",
+      "B_x_EW_convergence_N40_N32": "1.14721301282329487755722678266851829061265781224705726327683027871477767026e-11",
+      "B_x_EW_ode_residual_N40": "4.47968730796190358387e-64",
+      "B_x_1p0_N40": "2.06599326666304566848483847769432597294192047880241470090591403541560408395584113556",
+      "B_x_10p0_N40": "2.364898404500564805136085327267115180498586838838035421381430677483934",
+      "E_sph_0_SU2_GeV": "9084.135457992831370012339177071650745781354989765978566821974409807507810581332865948",
+      "E_sph_0_SU2_TeV": "9.084135457992831370012339177071650745781354989765978566821974409807507810581332865948",
+      "kkb_thetaW_factor": "0.9919550038236417598340015047904947692533389310516039777470005298290540497045450884951",
+      "E_sph_0_SM_with_thetaW_TeV": "9.011053622967758730810752899103181484795192091692006743364573280909208904389944816079"
+    },
+    "pillar3_harvey_turner_leptogenesis_85dps": {
+      "c_sph_exact_rational": "28/79",
+      "c_sph_decimal": "0.3544303797468354430379746835443037974683544303797468354430379746835443037974683544304",
+      "g_star_SM_exact_rational": "427/4",
+      "g_starS0_exact_rational": "43/11",
+      "R_ent_exact_rational": "129/4697",
+      "T_lep_exact_rational": "516/53009",
+      "T_lep_decimal": "0.009734196079910958516478333867833764077798109754947273104567148974702409024882567111245",
+      "Y_N1_eq": "0.003901498367656258022864644421361184551062947812180272430966816371161997224543768592736",
+      "s0_over_ngamma0": "7.039433661546651365684438055391348844021649537229342432709117301089045454438241317216",
+      "eps_max_at_MR_1110": "2.255611656499745813212839485422221510704739364556429327942710097214842167121389210436e-6",
+      "Y_B_max_kappa1": "3.119081335255762293947830004844387800936663667594524425036300569958908867500719763586e-9",
+      "eta_B_max_kappa1": "2.195656614450128920782933415981939481076129548022255717365802807377725590436787776764e-8",
+      "eta_B_headroom_over_planck": "35.87674206617857713697603620885522027902172464088653132950658181989747696792136890138",
+      "kappa_f_required": "0.02787321095531446413775577009678239781209791405971789618272876186189270071048018364328",
+      "kappa_f_bdp_strong_washout_ref": "0.02023453226966214516925200005088396502989688990301063674489373663815871244485478432922"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External lattice EWPT, sphaleron, and Planck 2018 CMB benchmarks (read-only comparison; zero parameters fitted).",
+      "klrs_1996_critical_endpoint_xc_star": "0.11",
+      "klrs_1996_critical_mH_GeV": "72",
+      "donofrio_rummukainen_tranberg_2014_Tc_GeV": "159.5",
+      "donofrio_rummukainen_tranberg_2014_Tc_unc_GeV": "1.5",
+      "donofrio_rummukainen_tranberg_2014_Tstar_freezeout_GeV": "131.7",
+      "donofrio_rummukainen_tranberg_2014_Tstar_unc_GeV": "2.3",
+      "klinkhamer_manton_1984_B_bounds": "[1.52, 2.72]",
+      "planck_2018_eta_B": "6.12000000000000e-10",
+      "planck_2018_eta_B_unc": "4.00000000000000e-12",
+      "planck_2018_Y_B": "8.69388120443678e-11",
+      "bdp_2005_strong_washout_kappa_window": "[0.01, 0.05]"
+    }
+  }
+}
