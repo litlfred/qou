@@ -126,7 +126,7 @@ theorem mul_apply (f g : Convolution k C A) (x : C) :
 @[simp] theorem one_apply (x : C) :
     (1 : Convolution k C A) x = algebraMap k A (Coalgebra.counit x) := rfl
 
-theorem mul_apply_eq (f g : Convolution k C A) {x : C} (r : Coalgebra.Repr k x) :
+theorem mul_apply_eq (f g : Convolution k C A) {x : C} {ι : Type*} (r : Coalgebra.Repr k x ι) :
     (f * g) x = ∑ i ∈ r.index, f (r.left i) * g (r.right i) := by
   rw [mul_apply, ← r.eq, map_sum]; rfl
 
@@ -303,7 +303,7 @@ theorem series_comp_sub_mem {D : Type*} [AddCommGroup D] [Module k D] {G : ℕ �
 
 theorem series_sub_mem (t : ℕ → Convolution k C A) (ht : ∀ n, t n ∈ vanish F n) {m N : ℕ}
     (hN : m ≤ N) : series hF t ht - ∑ n ∈ Finset.range N, t n ∈ vanish F m :=
-  series_comp_sub_mem hF t ht LinearMap.id (r := 0) (by simpa using ht) (by simpa using hN)
+  series_comp_sub_mem hF t ht LinearMap.id (r := 0) (fun n => by simp only [LinearMap.comp_id, Nat.sub_zero]; exact ht n) (by simpa using hN)
 
 end Order
 

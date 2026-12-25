@@ -399,7 +399,8 @@ theorem periodic (hc : c ≤ 3) (h : IsYSystem q c X) (m : ℤ) :
 /-- A solution at `q = 1` in type `G₂`: `1, 1, 2, 27, 14, 125, 9, 8` repeated. -/
 theorem exists_isYSystem_three : ∃ X : ℤ → ℚˣ, IsYSystem (1 : ℚ) 3 X ∧ X 1 ≠ X 3 := by
   let v : ZMod 8 → ℕ := ![8, 1, 1, 2, 27, 14, 125, 9]
-  have hv : ∀ i, v i ≠ 0 := by decide
+  have hv : ∀ i : ZMod 8, v i ≠ 0 := by
+    intro i; fin_cases i <;> simp [v]
   have he : ∀ i : ZMod 8, v (2 * i - 1) * v (2 * i + 1) = 1 + v (2 * i) := by decide
   have ho : ∀ i : ZMod 8, v (2 * i) * v (2 * i + 1 + 1) = (1 + v (2 * i + 1)) ^ 3 := by decide
   refine ⟨fun m => Units.mk0 (v m : ℚ) (Nat.cast_ne_zero.mpr (hv _)), ⟨?_, ?_, ?_⟩, ?_⟩

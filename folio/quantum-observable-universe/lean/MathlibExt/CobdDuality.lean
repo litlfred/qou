@@ -18,6 +18,7 @@ homology is needed.
 * `AveragingZigzag.exists_invariant_cobd_eq`: the criterion.
 -/
 
+
 namespace MathlibExt.AveragingZigzag
 
 variable {K F Γ : Type*} [CommRing K] [AddCommGroup F] [Module K F]
@@ -62,8 +63,10 @@ theorem exists_invariant_cobd_eq (k : ℕ) (j : (Fin (k + 1) → Γ) → F)
       Finsupp.lhom_ext fun γ a => by
         simp only [D, LinearMap.comp_apply, Finsupp.linearCombination_single, map_smul, hC']
     rw [h₁, LinearMap.comp_apply, show D z = 0 from hz, map_zero]
-  have : Module.Projective K (LinearMap.range D) := Module.projective_of_isSemisimpleRing K _
+  have : Module.Projective K (LinearMap.range D) :=
+    @Module.projective_of_isSemisimpleRing K _ _ (LinearMap.range D) (Submodule.addCommGroup _) _
   obtain ⟨s, hs⟩ := D.rangeRestrict.exists_rightInverse_of_surjective D.range_rangeRestrict
+  letI : AddCommGroup (LinearMap.range D) := Submodule.addCommGroup _
   obtain ⟨p, hp⟩ := IsSemisimpleModule.extension_property (LinearMap.range D).subtype
     (LinearMap.range D).subtype_injective LinearMap.id
   refine ⟨fun γ => J (s (p (u γ))), fun g γ => congrArg (fun y => J (s (p y))) (hu g γ), funext fun γ => ?_⟩
