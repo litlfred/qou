@@ -455,6 +455,37 @@ def main() -> int:
     wb.add_data("anti_fit_declaration", {"selected": "none", "fitted_parameters": 0, "q0_anchor": "proton"})
     wb.add_data("stage_t2_symbolic_verification", sym)
     wb.add_data("numerical_85dps_flint_arb_certification", num)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Owner Ruling #23: CODATA 2022 proton-pinned q_0 anchor and PDG 2024 colour-singlet "
+                "hadron / electromagnetic charge-quantization benchmarks enter strictly at the "
+                "comparison boundary; all N44 Z/3 triality and N69 H_3(q) gauge-invariance closures "
+                "are exact symbolic + 85-dps Flint Arb certificates with zero fitted parameters."
+            ),
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "proton_anchor_metrology": {
+                    "dataset": "CODATA 2022",
+                    "citation": (
+                        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                        "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+                "colour_singlet_spectrum_reference": {
+                    "dataset": "PDG 2024",
+                    "citation": (
+                        "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+                        "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _s(q0, 50)})
     print(f"Wrote witness: {out_path}")

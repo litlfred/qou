@@ -846,6 +846,30 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "RIPL3_actinide_fission_barriers_MeV": {
+                    "count": 7,
+                    "nuclides": "232Th (6.20), 235U (5.70), 238U (6.00), 239Pu (6.05), 240Pu (5.95), 248Cm (5.70), 252Cf (5.30)",
+                    "unit": "MeV",
+                    "citation": "RIPL-3 (Capote et al., Nucl. Data Sheets 110, 2009) & ENSDF",
+                },
+                "NUBASE2020_alpha_and_SF_half_lives": {
+                    "count": 11,
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & AME2020 (Wang et al. 2021)",
+                },
+                "superheavy_synthesis_288Fl_294Og": {
+                    "citation": "Oganessian et al. (PRC 74, 2006; Rep. Prog. Phys. 78, 2015) & NUBASE2020",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"Saved witness: {out_path}")
     print(f"QOU (Z^2/A)_crit = {_fmt_arb(z2_over_a_crit_a, 8)} | a_S0 = {_fmt_arb(a_s0_a, 8)} MeV | kappa_s = {_fmt_arb(kappa_s_a, 8)} | a_C = {_fmt_arb(a_c_cont_a, 8)} MeV")

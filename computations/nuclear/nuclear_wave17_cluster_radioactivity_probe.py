@@ -830,6 +830,30 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "atomic_masses_Q_cluster": {
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "alpha_and_cluster_half_lives": {
+                    "count": 13,
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021), ENSDF & Qi et al. (PRL 103, 2009)",
+                },
+                "atomic_mass_unit_MeV": {
+                    "value": "931.49410242",
+                    "uncertainty": "0.00000028",
+                    "unit": "MeV/c^2",
+                    "citation": "CODATA 2022 (NIST)",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"Saved witness: {out_path}")
     print(f"Derived median S_alpha^ov = {_fmt_arb(med_sa_ov, 6)} (cf. Blendowski-Walliser 0.0063)")

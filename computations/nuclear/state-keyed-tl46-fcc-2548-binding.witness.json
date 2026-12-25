@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T19:31:41.154391+00:00",
-  "commitSha": "f9d23f05d5c1de2e3f7b3fcf8dfb651176eca6e9",
+  "computedAt": "2026-12-25T12:24:02.295405+00:00",
+  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "assertions": [
     {
       "name": "fast_integer_multiplicity_matches_direct_95dps_cell_sum",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 398,
+  "durationMs": 134,
   "computation": "state-keyed-tl46-fcc-2548-binding",
   "scriptFile": "state_keyed_tl46_fcc_2548_binding_probe.py",
-  "scriptHash": "2a26226ef8e1",
-  "scriptCommitSha": "f9d23f05d5c1de2e3f7b3fcf8dfb651176eca6e9",
+  "scriptHash": "e41605305da9",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -55,8 +55,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -69,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 44370
+    "duration_ms": 47203
   },
   "data": {
     "anti_fit_protocol": {
@@ -419,6 +418,26 @@
             "rel_err_pct": "-0.3087385686479581885973904252279353721047452418417601723063213264867918669101574776608",
             "E_coul_MeV": "1028.040364251211482865419205467483304429978709711755739433389894189997536950550426063"
           }
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_2548_nuclear_binding_atlas": {
+          "count": 2548,
+          "qbeta_pairs": 1009,
+          "qalpha_emitters": 1051,
+          "mirror_doublets": 37,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "nuclear_charge_radii_and_ENSDF": {
+          "citation": "Angeli & Marinova (ADNDT 99, 2013) & ENSDF / NUBASE2020"
+        },
+        "fundamental_mass_anchor": {
+          "citation": "CODATA 2022 / PDG 2024"
         }
       }
     }

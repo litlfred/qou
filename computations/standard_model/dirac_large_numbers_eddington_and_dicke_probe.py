@@ -422,6 +422,38 @@ def main() -> int:
     wb.add_data("upstream_witness_audit", records)
     wb.add_data("max_identity_residual", arb_str(max_res, 8))
     wb.add_data("max_flint_arb_rel_radius", arb_str(max_rad, 8))
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_p_over_m_e": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+                "alpha_em_inv_0": {
+                    "value": "137.035999177",
+                    "uncertainty": "0.000000021",
+                    "citation": "CODATA 2022 (NIST)",
+                },
+                "H0_km_s_Mpc": {
+                    "value": "67.4",
+                    "uncertainty": "0.5",
+                    "unit": "km s^-1 Mpc^-1",
+                    "citation": "Planck 2018 (A&A 641, A6)",
+                },
+                "m_pi0_MeV": {
+                    "value": "134.9768",
+                    "uncertainty": "0.0005",
+                    "unit": "MeV",
+                    "citation": "PDG 2024",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_arb)})
     all_ok = all(a.passed for a in wb.assertions)

@@ -332,7 +332,7 @@ def main() -> int:
     mrho_ksrf_gt = _arb(w_k["data"]["f_pi_scales"]["fpi_GT_cav"]["m_rho_KSRF_MeV_85dps"])
 
     # FKS eta-etap mixing arm from #18962 (chi3_two_fpi_qou + y_NLO_qou_inv_q0_sq)
-    fks_grid = w_s["data"]["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"]
+    fks_grid = w_s["data"]["u1a_topological_anomaly_and_eta_etap_nonet"]["zero_fit_fks_grid"]
     fks_arm = [
         a
         for a in fks_grid
@@ -735,6 +735,40 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "a_mu_HLbL_PS_WP20_e11": {
+                        "value": "93.8",
+                        "uncertainty": "4.0",
+                        "unit": "10^-11",
+                        "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020)",
+                    },
+                    "a_mu_HLbL_total_WP20_e11": {
+                        "value": "92",
+                        "uncertainty": "19",
+                        "unit": "10^-11",
+                        "citation": "Aoyama et al. (WP20, Phys. Rept. 887, 2020) & PDG 2024",
+                    },
+                    "a_mu_exp_world_avg_e11": {
+                        "value": "116592059",
+                        "uncertainty": "22",
+                        "unit": "10^-11",
+                        "citation": "Fermilab Muon g-2 Run-1/2/3 & BNL E821 / PDG 2024",
+                    },
+                    "Gamma_pi0_gg_eV": {
+                        "value": "7.802",
+                        "uncertainty": "0.117",
+                        "unit": "eV",
+                        "citation": "PrimEx-II (Science 368, 2020) & PDG 2024",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _arb_mid_str(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")

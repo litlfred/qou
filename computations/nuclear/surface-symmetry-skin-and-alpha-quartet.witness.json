@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:03:52.438944+00:00",
-  "commitSha": "b75cb21abb0091e715067e97c4648b4ffb8acda0",
+  "computedAt": "2026-12-25T12:30:28.903514+00:00",
+  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "assertions": [
     {
       "name": "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 112,
   "computation": "surface-symmetry-skin-and-alpha-quartet",
   "scriptFile": "surface_symmetry_skin_and_alpha_quartet_probe.py",
-  "scriptHash": "bef934db7efb",
-  "scriptCommitSha": "4319e9a73d022aaa35fb8091b0d7c1f88568b5d1",
+  "scriptHash": "162e9cc5bc73",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -68,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 1353394
+    "duration_ms": 432919
   },
   "data": {
     "anti_fit_protocol": {
@@ -608,7 +608,40 @@
       }
     },
     "kappa_w_derived_MeV": "3.862187251459874062981189077298587838327339871129222723678566126438060550548940496839",
-    "kappa_w_corrected_MeV": "5.149583001946498750641585436398117117769786494838963631571421501917414067398587329118"
+    "kappa_w_corrected_MeV": "5.149583001946498750641585436398117117769786494838963631571421501917414067398587329118",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_2548_binding_and_rest_masses": {
+          "count": 2548,
+          "qbeta_pairs": 1013,
+          "qalpha_emitters": 1051,
+          "mirror_doublets": 37,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "NUBASE2020_alpha_half_lives": {
+          "count": 6,
+          "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF"
+        },
+        "PREX2_208Pb_neutron_skin_fm": {
+          "value": "0.283",
+          "uncertainty": "0.071",
+          "unit": "fm",
+          "citation": "PREX-2 Collaboration (Adhikari et al., PRL 126, 2021)"
+        },
+        "CREX_48Ca_neutron_skin_fm": {
+          "value": "0.121",
+          "uncertainty": "0.035",
+          "unit": "fm",
+          "citation": "CREX Collaboration (Adhikari et al., PRL 129, 2022)"
+        },
+        "nuclear_charge_radii": {
+          "citation": "Angeli & Marinova (ADNDT 99, 2013)"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

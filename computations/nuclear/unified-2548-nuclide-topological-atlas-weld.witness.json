@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:40:56.955058+00:00",
-  "commitSha": "b75cb21abb0091e715067e97c4648b4ffb8acda0",
+  "computedAt": "2026-12-25T12:33:02.571171+00:00",
+  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "assertions": [
     {
       "name": "stage_t2_simplicial_3regime_partition_pauli_k4_and_isobaric_conservation_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 78,
   "computation": "unified-2548-nuclide-topological-atlas-weld",
   "scriptFile": "unified_2548_nuclide_topological_atlas_weld_probe.py",
-  "scriptHash": "e9138878eacc",
-  "scriptCommitSha": "4319e9a73d022aaa35fb8091b0d7c1f88568b5d1",
+  "scriptHash": "bb8aa24e22cf",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -60,7 +60,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 232790
+    "duration_ms": 140881
   },
   "data": {
     "anti_fit_protocol": {
@@ -595,6 +595,28 @@
         "S_p_5Li_MeV": "-2.082717791087726566169146885523890678719980021902694064779050913410560098458723989308",
         "S_n_4H_MeV": "-10.71567564787847973053573352950335433028463482353596040226010206523575088231461239263",
         "S_p_4Li_MeV": "-11.52521509902775989696458784057428400101478230291405480040162522712836282055920252406"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_2548_nuclide_atlas": {
+          "count": 2548,
+          "beta_minus_pairs": 1013,
+          "alpha_emitters": 1119,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "NUBASE2020_alpha_half_lives_and_drip_resonances": {
+          "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF (8Be, 5He, 5Li, 4H, 4Li, 3H)"
+        },
+        "nuclear_charge_radii": {
+          "citation": "Angeli & Marinova (ADNDT 99, 2013)"
+        },
+        "fundamental_mass_anchor": {
+          "citation": "CODATA 2022 / PDG 2024"
+        }
       }
     }
   },

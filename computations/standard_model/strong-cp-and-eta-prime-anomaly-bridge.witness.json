@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:49:21.331450+00:00",
-  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "computedAt": "2026-12-25T12:11:50.313261+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "Stage-T2 Strong-CP NN determinant, NNN leakage law, CDVW, FKS hyperbola, and Leutwyler residuals",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 115,
   "computation": "strong-cp-and-eta-prime-anomaly-bridge",
   "scriptFile": "strong_cp_and_eta_prime_anomaly_bridge_probe.py",
-  "scriptHash": "9eeb0f9fb2b4",
-  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "scriptHash": "837cf2cca031",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -383,7 +383,36 @@
       "max_abs_diff_overall": "3.24510710631e-87",
       "max_fks_hyperbola_rel_res": "0.0"
     },
-    "elapsed_ms": 75
+    "elapsed_ms": 124,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_eta_MeV": {
+          "value": "547.862",
+          "uncertainty": "0.017",
+          "unit": "MeV",
+          "citation": "PDG 2024"
+        },
+        "m_etap_MeV": {
+          "value": "957.78",
+          "uncertainty": "0.06",
+          "unit": "MeV",
+          "citation": "PDG 2024"
+        },
+        "Q_leutwyler": {
+          "value": "22.5",
+          "uncertainty": "0.5",
+          "citation": "FLAG 2024"
+        },
+        "d_n_upper_bound_e_cm": {
+          "upper_bound": "1.8e-26",
+          "unit": "e cm",
+          "citation": "nEDM Collaboration (PRL 124, 2020) & PDG 2024"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

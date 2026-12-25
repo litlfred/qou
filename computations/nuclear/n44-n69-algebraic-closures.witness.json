@@ -1,8 +1,8 @@
 {
   "engine": "python-flint-arb+mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T23:26:59.937007+00:00",
-  "commitSha": "c36e108663b772857888c542aaff63a8269256b6",
+  "computedAt": "2026-12-25T12:54:39.492632+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "stage_t2_symbolic_n44_and_n69_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 172,
   "computation": "n44-n69-algebraic-closures",
   "scriptFile": "n44_n69_algebraic_closures_probe.py",
-  "scriptHash": "42322b266f29",
-  "scriptCommitSha": "c36e108663b772857888c542aaff63a8269256b6",
+  "scriptHash": "91a556cdbb19",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -159,6 +159,23 @@
         "outside_vertex_arb_rad": "7.271872367e-117"
       },
       "max_certified_arb_residual_upper": "6.015147086e-115"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 proton-pinned q_0 anchor and PDG 2024 colour-singlet hadron / electromagnetic charge-quantization benchmarks enter strictly at the comparison boundary; all N44 Z/3 triality and N69 H_3(q) gauge-invariance closures are exact symbolic + 85-dps Flint Arb certificates with zero fitted parameters.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "proton_anchor_metrology": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "colour_singlet_spectrum_reference": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

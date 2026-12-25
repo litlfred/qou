@@ -106,7 +106,7 @@ def _run_main() -> int:
 
     q0 = q_at(mp.mp.dps)
     def at0(e):
-        return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q_at(40)), 40)), 40)))
+        return mp.mpf(str(sp.N(e.subs(q, sp.Float(mp.nstr(q0, 40), 40)), 40)))
 
     v_total, v_share, v_dim = at0(ell_total), at0(ell_share), at0(ell_dim)
     ratio = v_dim / v_share

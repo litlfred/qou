@@ -680,6 +680,43 @@ def main() -> int:
 
     for k, v in data.items():
         wb.add_data(k, v)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "Q_EC_37Ar_to_37Cl_keV": {
+                    "value": "813.87",
+                    "unit": "keV",
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "Q_EC_71Ge_to_71Ga_keV": {
+                    "value": "232.47",
+                    "unit": "keV",
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "Cl37_Homestake_rate_SNU": {
+                    "value": "2.56",
+                    "uncertainty": "0.23",
+                    "unit": "SNU",
+                    "citation": "Homestake (Cleveland et al., ApJ 496, 1998) & PDG 2024",
+                },
+                "Ga71_GALLEX_GNO_SAGE_rate_SNU": {
+                    "value": "67.6",
+                    "uncertainty": "3.7",
+                    "unit": "SNU",
+                    "citation": "GALLEX/GNO & SAGE & PDG 2024",
+                },
+                "Q_GT_90Zr_RCNP": {
+                    "value": "0.88",
+                    "uncertainty": "0.06",
+                    "citation": "RCNP (Wakasa et al., PRC 55, 1997) & ENSDF",
+                },
+            },
+        },
+    )
     out_path = wb.save()
 
     print(f"Wrote {out_path} (allPassed={all([c1, c2, c3, c4, c5])}, elapsed={cert['elapsed_ms']}ms)")

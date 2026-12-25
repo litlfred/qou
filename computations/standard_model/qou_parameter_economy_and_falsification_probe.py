@@ -466,6 +466,28 @@ def main() -> int:
     wb.add_data("top_12_falsification_margins", falsif_summary)
     wb.add_data("max_algebraic_residual", arb_sci(max_res))
     wb.add_data("max_flint_arb_radius", arb_sci(max_rad))
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "fundamental_constants": {
+                    "citation": "CODATA 2022 (NIST) & PDG 2024",
+                },
+                "neutrino_and_flavour": {
+                    "citation": "NuFIT 6.0 / HFLAV 2024 / FLAG 2024 / PDG 2024",
+                },
+                "cosmology_and_astrophysics": {
+                    "citation": "Planck 2018 / DESI 2024 / LIGO/Virgo/KAGRA / NICER",
+                },
+                "nuclear_masses_and_decays": {
+                    "citation": "AME2020 / NUBASE2020 / ENSDF",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_arb)})
     all_ok = all(a.passed for a in wb.assertions)

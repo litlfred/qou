@@ -165,6 +165,8 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 \DeclareUnicodeCharacter{FB02}{fl}
 \DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
 \DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+\DeclareUnicodeCharacter{2223}{\unimathsafe{\mid}}
+\DeclareUnicodeCharacter{2224}{\unimathsafe{\nmid}}
 % UTF-8 Russian Cyrillic ("Задачи: ...") + accented French ("Compléments ...")
 % across every paper built by build-paper-pdf.sh (idempotent with layout.tex).
 \makeatletter
@@ -529,17 +531,25 @@ print(f"==> {n} measured value(s) re-set as one formula")
 PY7
 
 # A generated table is one unbreakable box inside adjustbox. When its text
-# columns already wrap (every column p{...}) and it has many rows, it can be
-# taller than TeX's largest dimension, and pdflatex stops with "Dimension too
-# large" before the bibliography runs (the named-choices table in the
-# introduction, 2026-12-14). Set such a table as a longtable, which breaks
-# across pages; the column widths already fit, so adjustbox had nothing to
-# scale. Tables inside a float are left alone. A platform renderer limit
-# (cat-harness-tools render-latex.ts); this keeps the build whole.
+# columns already wrap (mixed atomic l/c/r plus p{...} columns from
+# chooseColumnSpec) and it has many rows or heavy prose (e.g. the N-table and
+# F-table in intro-named-choices.md), it can exceed TeX's \maxdimen (16384pt),
+# and pdflatex aborts with "Dimension too large" (\@ovri) at \end{adjustbox}.
+# Set such a table as a longtable, which breaks across pages; chooseColumnSpec
+# already water-filled the p{...} widths after subtracting atomic columns, so
+# adjustbox had nothing to scale. Tables inside a float or pure l/c/r tables
+# without any p{...} column are left alone.
 python3 -I - "$OUT/chapters" <<'PY8'
 import pathlib, re, sys
-pat = re.compile(r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n\\begin\{tabular\}\{((?:>\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\})+)\}\n(.*?)\\end\{tabular\}\n\\end\{adjustbox\}", re.S)
+col_p = r">\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\}"
+pat = re.compile(
+    rf"\\begin\{{adjustbox\}}\{{max width=\\linewidth\}}\n"
+    rf"\\begin\{{tabular\}}\{{((?:[lcr]|{col_p})+)\}}\n"
+    rf"(.*?)\\end\{{tabular\}}\n\\end\{{adjustbox\}}",
+    re.S,
+)
 MIN_ROWS = 25
+MIN_CHARS = 20000
 n = 0
 for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
     s = f.read_text(encoding="utf-8")
@@ -548,7 +558,9 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
         before = s[:m.start()]
         if before.rfind("\\begin{table") > before.rfind("\\end{table"):
             return m.group(0)
-        if m.group(2).count("\\\\") < MIN_ROWS:
+        if "p{" not in m.group(1):
+            return m.group(0)
+        if m.group(2).count("\\\\") < MIN_ROWS and len(m.group(2)) < MIN_CHARS:
             return m.group(0)
         n += 1
         return f"\\begin{{longtable}}{{{m.group(1)}}}\n{m.group(2)}\\end{{longtable}}"

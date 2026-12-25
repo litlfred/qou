@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:28:25.727875+00:00",
-  "commitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "computedAt": "2026-12-25T12:13:11.347517+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 222,
   "computation": "forty-four-decade-scale-spanning-closure-capstone",
   "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
-  "scriptHash": "ada37015c7b4",
-  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "scriptHash": "4ac30d063dda",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -104,7 +104,7 @@
     "regimes_covered": 8,
     "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 323,
+    "upstream_certified_assertions_total": 333,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -178,8 +178,8 @@
         "path": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -218,8 +218,8 @@
         "path": "computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 14,
-        "assertions_total": 14,
+        "assertions_passed": 15,
+        "assertions_total": 15,
         "sha_present": true,
         "ok": true
       },
@@ -228,8 +228,8 @@
         "path": "computations/standard_model/drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 9,
-        "assertions_total": 9,
+        "assertions_passed": 10,
+        "assertions_total": 10,
         "sha_present": true,
         "ok": true
       },
@@ -238,8 +238,8 @@
         "path": "computations/standard_model/weinberg-sum-rules-and-dgmly-pion-splitting-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 11,
-        "assertions_total": 11,
+        "assertions_passed": 12,
+        "assertions_total": 12,
         "sha_present": true,
         "ok": true
       },
@@ -308,8 +308,8 @@
         "path": "computations/standard_model/chandrasekhar-limit-and-polytrope-stability-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -328,8 +328,8 @@
         "path": "computations/standard_model/gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -338,8 +338,8 @@
         "path": "computations/standard_model/eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -348,8 +348,8 @@
         "path": "computations/standard_model/stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -368,8 +368,8 @@
         "path": "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 20,
-        "assertions_total": 20,
+        "assertions_passed": 21,
+        "assertions_total": 21,
         "sha_present": true,
         "ok": true
       },
@@ -378,14 +378,48 @@
         "path": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 6,
-        "assertions_total": 6,
+        "assertions_passed": 7,
+        "assertions_total": 7,
         "sha_present": true,
         "ok": true
       }
     ],
     "max_cross_regime_lock_residual": "3.9780329e-85",
-    "max_flint_arb_radius": "2.2796132e-115"
+    "max_flint_arb_radius": "2.2796132e-115",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_e_MeV": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "m_p_MeV": {
+          "value": "938.27208943",
+          "uncertainty": "0.00000029",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "M_Z_GeV": {
+          "value": "91.1880",
+          "uncertainty": "0.0020",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP-1"
+        },
+        "H0_km_s_Mpc": {
+          "value": "67.4",
+          "uncertainty": "0.5",
+          "unit": "km s^-1 Mpc^-1",
+          "citation": "Planck 2018 & DESI 2024"
+        },
+        "nuclear_atlas_2548": {
+          "citation": "AME2020 (Wang et al. 2021) / NUBASE2020"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

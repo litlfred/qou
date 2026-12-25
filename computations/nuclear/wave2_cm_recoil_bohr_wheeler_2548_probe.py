@@ -845,6 +845,30 @@ def main() -> int:
             source=f"Wave-2 zero-fit 95-dps/105-dps flint.arb check `{k_chk}` (certified={v_chk})",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_binding_and_separation_atlas": {
+                    "count": 2548,
+                    "qbeta_pairs": 1009,
+                    "qalpha_emitters": 1051,
+                    "mirror_doublets": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "nuclear_charge_radii_and_NUBASE2020": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013) & NUBASE2020 (Kondev et al. 2021)",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
+
     out_p = wb.save()
     print(f"Wrote {out_p} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     for k_arm, v_arm in payload["arms"].items():
