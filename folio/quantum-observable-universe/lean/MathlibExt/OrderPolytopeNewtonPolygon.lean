@@ -106,7 +106,7 @@ theorem Lead.apply {f : Λ} {e c : ℤ} (hε : ε ≠ 0) (h : Lead ε f e c) : f
   rw [apply_T_mul_sub]
   have h1 : ∀ n : ℕ, e + ε * n = e ↔ n = 0 := fun n => by
     simp [hε]
-  simp only [h1, sum_ite_eq']
+  (try simp only [h1, sum_ite_eq'])
   split_ifs with h2
   · rfl
   · exact (notMem_support_iff.1 h2).symm

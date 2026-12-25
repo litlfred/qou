@@ -228,7 +228,7 @@ theorem s_lt_s (i : Fin n) (a b : Fin (n + 1)) (hab : a < b)
     (h : ¬ (a = i.castSucc ∧ b = i.succ)) : s i a < s i b := by
   simp only [s, Equiv.swap_apply_def]
   simp only [Fin.ext_iff, Fin.lt_iff_val_lt_val, Fin.coe_castSucc, Fin.val_succ] at *
-  split_ifs <;> simp only [Fin.coe_castSucc, Fin.val_succ] at * <;> omega
+  split_ifs <;> (try simp only [Fin.coe_castSucc, Fin.val_succ] at *) <;> omega
 
 theorem s_apply_castSucc (i : Fin n) : s i i.castSucc = i.succ := by simp [s]
 

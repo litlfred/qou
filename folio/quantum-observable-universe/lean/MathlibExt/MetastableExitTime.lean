@@ -137,7 +137,7 @@ theorem le_card_mul_step [IsArtinianRing R] (hP : IsChain P)
       hHx.harmonic z (by simp [hzx]) fun h => hzM (mem_of_mem_erase h)
     have h2 : step P g' z = H x z * step P G z := by
       have h3 := congrArg (fun f => step P f z) hren
-      simp only at h3
+      (try simp only at h3)
       rw [step_add, step_mul, step_sub, hP.step_const, ← hzH] at h3
       linear_combination -h3
     rw [h2, ← mul_assoc, hzH]

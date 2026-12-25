@@ -52,28 +52,32 @@ theorem scaleHom_single (u : Rˣ) (m : ℤ) (a : R) :
   change a • ((u ^ m : Rˣ) : R) • (AddMonoidAlgebra.single m 1 : AddMonoidAlgebra R ℤ) = _
   rw [smul_smul, AddMonoidAlgebra.smul_single', mul_one, mul_comm]
 
-theorem scaleHom_apply (u : Rˣ) (p : R[T;T⁻¹]) (m : ℤ) : scaleHom u p m = ((u ^ m : Rˣ) : R) * p m := by
-  induction p using Finsupp.induction_linear with
+theorem scaleHom_apply (u : Rˣ) (p : R[T;T⁻¹]) (m : ℤ) :
+    (scaleHom u p).coeff m = ((u ^ m : Rˣ) : R) * p.coeff m := by
+  induction p using AddMonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; exact (mul_zero _).symm
-  | add f g hf hg => rw [map_add]; exact (congrArg₂ (· + ·) hf hg).trans (mul_add _ _ _).symm
+  | add f g hf hg =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Finsupp.add_apply,
+      hf, hg, mul_add]
   | single n a =>
-    refine (congrArg (fun p : R[T;T⁻¹] => p m) (scaleHom_single u n a)).trans ?_
+    rw [scaleHom_single, AddMonoidAlgebra.coeff_single, AddMonoidAlgebra.coeff_single]
     rcases eq_or_ne n m with rfl | h
-    · exact Finsupp.single_eq_same.trans (congrArg _ Finsupp.single_eq_same.symm)
-    · exact (Finsupp.single_eq_of_ne h.symm).trans
-        ((congrArg _ (Finsupp.single_eq_of_ne h.symm)).trans (mul_zero _)).symm
+    · rw [Finsupp.single_eq_same, Finsupp.single_eq_same]
+    · rw [Finsupp.single_eq_of_ne h.symm, Finsupp.single_eq_of_ne h.symm, mul_zero]
 
 theorem scaleHom_comp (u v : Rˣ) (h : u * v = 1) (p : R[T;T⁻¹]) : scaleHom u (scaleHom v p) = p :=
-  Finsupp.ext fun m => by
+  AddMonoidAlgebra.ext <| Finsupp.ext fun m => by
     rw [scaleHom_apply, scaleHom_apply, ← mul_assoc, ← Units.val_mul, ← mul_zpow, h, one_zpow, Units.val_one,
       one_mul]
 
 /-- `Tᵐ ↦ uᵐ Tᵐ` as an automorphism. -/
 def scale (u : Rˣ) : R[T;T⁻¹] ≃ₐ[R] R[T;T⁻¹] :=
-  AlgEquiv.ofAlgHom (scaleHom u) (scaleHom u⁻¹) (AlgHom.ext (scaleHom_comp _ _ (mul_inv_cancel u)))
-    (AlgHom.ext (scaleHom_comp _ _ (inv_mul_cancel u)))
+  AlgEquiv.ofAlgHom (scaleHom u) (scaleHom u⁻¹)
+    (AlgHom.ext fun p => (AlgHom.comp_apply _ _ p).trans (scaleHom_comp _ _ (mul_inv_cancel u) p))
+    (AlgHom.ext fun p => (AlgHom.comp_apply _ _ p).trans (scaleHom_comp _ _ (inv_mul_cancel u) p))
 
-theorem scale_apply (u : Rˣ) (p : R[T;T⁻¹]) (m : ℤ) : scale u p m = ((u ^ m : Rˣ) : R) * p m :=
+theorem scale_apply (u : Rˣ) (p : R[T;T⁻¹]) (m : ℤ) :
+    (scale u p).coeff m = ((u ^ m : Rˣ) : R) * p.coeff m :=
   scaleHom_apply u p m
 
 theorem scale_T (u : Rˣ) (m : ℤ) : scale u (T m) = ((u ^ m : Rˣ) : R) • T m := by
@@ -83,6 +87,9 @@ theorem scale_T (u : Rˣ) (m : ℤ) : scale u (T m) = ((u ^ m : Rˣ) : R) • T 
 variable (R) in
 /-- `R[K^{±1}][X]`, where `X` stands for `F E`. -/
 abbrev Cartan : Type _ := R[T;T⁻¹][X]
+
+/-- The `AddCommGroup` on coefficient sequences, named so that `Module.End` on them finds its ring. -/
+noncomputable instance : AddCommGroup (ℤ →₀ Cartan R) := Finsupp.instAddCommGroup
 
 /-- A subalgebra that contains `K`, `K⁻¹` and `X` is everything. -/
 theorem cartan_eq_top {S : Subalgebra R (Cartan R)} (h1 : (C (T 1) : Cartan R) ∈ S)
@@ -385,7 +392,7 @@ theorem aeval_casimirOf (p : R[X]) :
 theorem aeval_casimirOf_injective : Function.Injective (aeval (R := R) (casimirOf q c d)) := fun x y h => by
   rw [aeval_casimirOf, aeval_casimirOf] at h
   refine Polynomial.map_injective _ (fun a b hab => ?_) ((toCasimir q d).injective (cartan_injective q c h))
-  have := congrArg (fun p : R[T;T⁻¹] => p 0) hab
+  have := congrArg (fun p : R[T;T⁻¹] => p.coeff 0) hab
   simpa [LaurentPolynomial.algebraMap_apply, LaurentPolynomial.C_apply] using this
 
 /-! ## The centre -/
@@ -443,13 +450,13 @@ theorem NonTorsion.eq_zero (hq : NonTorsion q) {m : ℤ} (hm : m ≠ 0) {a : R}
     rwa [zpow_neg, zpow_natCast, inv_pow, inv_inv] at h
 
 theorem NonTorsion.eq_C (hq : NonTorsion q) {p : R[T;T⁻¹]} (h : scale (q ^ 2)⁻¹ p = p) :
-    p = LaurentPolynomial.C (p 0) := by
-  refine Finsupp.ext fun m => ?_
+    p = LaurentPolynomial.C (p.coeff 0) := by
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun m => ?_
   rw [LaurentPolynomial.C_apply]
   split_ifs with hm
   · rw [← hm]
   · refine hq.eq_zero hm ?_
-    exact (scale_apply _ p m).symm.trans (congrArg (fun p : R[T;T⁻¹] => p m) h)
+    exact (scale_apply _ p m).symm.trans (congrArg (fun p : R[T;T⁻¹] => p.coeff m) h)
 
 /-- **The centre of `U_q(sl₂)`** consists of the polynomials in the Casimir element, if no `q^{2n} − 1` is a
 zero divisor. -/
@@ -475,10 +482,10 @@ theorem center_eq (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) 
         have h6 : (C (T (-1)) * C (T 1) : Cartan R) = 1 := by rw [← C_mul, ← T_add]; exact map_one _
         change C (T (-1)) * (C (T 1) * v j) = C (T (-1)) * _ at h5
         rwa [← mul_assoc, ← mul_assoc, h6, one_mul, one_mul] at h5
-      refine Polynomial.ext fun n => Finsupp.ext fun m => hq.eq_zero hj ?_
-      have h7 := congrArg (fun x : Cartan R => x.coeff n m) h4
+      refine Polynomial.ext fun n => AddMonoidAlgebra.ext <| Finsupp.ext fun m => hq.eq_zero hj ?_
+      have h7 := congrArg (fun x : Cartan R => (x.coeff n).coeff m) h4
       refine Eq.trans ?_ h7.symm
-      change _ = ((((q ^ 2)⁻¹ ^ j : Rˣ) : R) • v j).coeff n m
+      change _ = (((((q ^ 2)⁻¹ ^ j : Rˣ) : R) • v j).coeff n).coeff m
       rw [coeff_smul]; rfl
     have h2 : v = Finsupp.single 0 (v 0) := Finsupp.ext fun j => by
       rcases eq_or_ne j 0 with rfl | hj
@@ -501,7 +508,7 @@ theorem center_eq (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) 
       refine (Polynomial.mem_lifts _).1 ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => ?_)
       have h6 := congrArg (fun x : Cartan R => x.coeff n) h5
       rw [coe_mapAlgEquiv] at h6
-      exact ⟨x.coeff n 0, (hq.eq_C ((coeff_map _ _).symm.trans h6)).symm⟩
+      exact ⟨(x.coeff n).coeff 0, (hq.eq_C ((coeff_map _ _).symm.trans h6)).symm⟩
     exact ⟨p, by change aeval _ p = _; rw [h3, ← hx, ← hp, aeval_casimirOf]⟩
   · rintro _ ⟨p, rfl⟩
     change aeval _ p ∈ _
@@ -532,13 +539,13 @@ theorem center_eq_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
   rw [aeval_casimirOf] at hp
   have h3 := cartan_injective q c hp
   rw [← toCasimir_C q d] at h3
-  have h4 := congrArg (fun x : Cartan R => x.coeff 0 (n : ℤ)) ((toCasimir q d).injective h3)
+  have h4 := congrArg (fun x : Cartan R => (x.coeff 0).coeff (n : ℤ)) ((toCasimir q d).injective h3)
   simp only [coeff_map, coeff_C_zero] at h4
-  have h5 : (a • T (n : ℤ) : R[T;T⁻¹]) (n : ℤ) = a := by
-    rw [Finsupp.smul_apply, LaurentPolynomial.T_apply, if_pos rfl, smul_eq_mul, mul_one]
+  have h5 : (a • T (n : ℤ) : R[T;T⁻¹]).coeff (n : ℤ) = a := by
+    rw [AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, LaurentPolynomial.T_apply, if_pos rfl, smul_eq_mul, mul_one]
   rw [h5, LaurentPolynomial.algebraMap_apply] at h4
   refine h4.symm.trans ?_
-  change (LaurentPolynomial.C (p.coeff 0) : R[T;T⁻¹]) (n : ℤ) = 0
+  change (LaurentPolynomial.C (p.coeff 0) : R[T;T⁻¹]).coeff (n : ℤ) = 0
   rw [LaurentPolynomial.C_apply, if_neg (by omega)]
 
 /-- **The centre is the polynomial ring** in the Casimir element. -/
@@ -561,8 +568,8 @@ theorem casimirType_mem_center_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq
       have hE : word (E q c) (F q c) 1 = E q c := by rw [word_of_nonneg _ _ (by omega)]; exact pow_one _
       refine Polynomial.C_injective (Finsupp.single_injective (1 : ℤ) ((normalForm q c).injective ?_))
       rw [normalForm_single, normalForm_single, hE, h4]
-    refine ⟨(φ - shift q d) 0, ?_⟩
-    have h5 : cartanK q c φ = cartanK q c (shift q d) + algebraMap R _ ((φ - shift q d) 0) := by
+    refine ⟨(φ - shift q d).coeff 0, ?_⟩
+    have h5 : cartanK q c φ = cartanK q c (shift q d) + algebraMap R _ ((φ - shift q d).coeff 0) := by
       rw [← sub_eq_iff_eq_add', ← map_sub]
       conv_lhs => rw [hq.eq_C h3]
       exact (cartanK q c).commutes _

@@ -164,7 +164,7 @@ theorem bianeTheorem2 : BianeTheorem2 := by
       have hmem : μ ∈ S ρ.cycleType := hS _ μ hμ ⟨ρ, rfl, hρ', hlt⟩
       refine le_trans (le_of_eq (if_pos hmem).symm) (single_le_sum
         (f := fun t => if μ ∈ S t then p μ else 0) (fun t _ => ?_) (hT ρ hρ'))
-      dsimp only
+      (try dsimp only)
       split_ifs
       · exact hp0 μ
       · exact le_rfl

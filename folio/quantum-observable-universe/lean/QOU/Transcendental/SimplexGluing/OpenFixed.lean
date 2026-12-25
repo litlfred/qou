@@ -131,7 +131,7 @@ theorem exists_open_fixed {S Z : Type*} [Finite S] [DecidableEq S] [TopologicalS
     have he' := hS.symm he
     rcases hS.rel (hS.rel_of_eq hμ hE e) with e | ⟨k, ρ, h1, h2, -⟩
     · have := congrArg (fun x => x.map (τ s₀)⁻¹) (Prod.mk.inj e).2
-      dsimp only at this
+      (try dsimp only at this)
       rwa [minv, minv] at this
     · dsimp only at h1 h2
       have hk : k = τ s₀ k₀ := by

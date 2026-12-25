@@ -34,7 +34,7 @@ theorem gauss_Iic_ge (y a : ℝ) (v : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
       simp only [mem_setOf_eq]; rw [abs_of_nonneg (by linarith)]; linarith
     have ht := (measureReal_mono hsub).trans (gaussianReal_tail y v hδ)
     have hc := measureReal_compl (μ := gaussianReal y v) (measurableSet_Iic (a := a))
-    rw [compl_Iic, measureReal_univ_eq_one] at hc
+    rw [compl_Iic, probReal_univ] at hc
     linarith
   · linarith [measureReal_nonneg (μ := gaussianReal y v) (s := Iic a)]
 

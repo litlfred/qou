@@ -196,13 +196,13 @@ noncomputable instance : Linear ℚ (Rep.{u, w, v} D) where
 
 /-- Evaluation in `End X` and in the algebra acting on `X` agree. -/
 theorem eval_f {T : Type*} [Ring T] [Algebra ℚ T] (X : Rep.{u, w, v} D)
-    (act : T →+* Module.End k X.V) (a b : T) (φ ψ : End X) (ha : Hom.f φ = act a)
-    (hb : Hom.f ψ = act b) (p : FreeAlgebra ℚ (Fin 2)) :
-    Hom.f (eval φ ψ p) = act (eval a b p) := by
+    (act : T →+* Module.End k X.V) (a b : T) (φ ψ : End X) (ha : Hom.f φ.asHom = act a)
+    (hb : Hom.f ψ.asHom = act b) (p : FreeAlgebra ℚ (Fin 2)) :
+    Hom.f (eval φ ψ p).asHom = act (eval a b p) := by
   letI : Algebra ℚ (Module.End k X.V) := Algebra.compHom _ (algebraMap ℚ k)
   have h1 := map_eval (endRingHom X).toRatAlgHom φ ψ p
   have h2 := map_eval act.toRatAlgHom a b p
-  change Hom.f (eval φ ψ p) = eval (Hom.f φ) (Hom.f ψ) p at h1
+  change Hom.f (eval φ ψ p).asHom = eval (Hom.f φ.asHom) (Hom.f ψ.asHom) p at h1
   change act (eval a b p) = eval (act a) (act b) p at h2
   rw [h1, h2, ha, hb]
 

@@ -84,7 +84,7 @@ instance realLine : Fact (OrderedLine ℝ) := by
     have m5 : (x - c) * α < (y - c) * α := mul_lt_mul_of_pos_right (by linarith) pα
     have m6 : (d - y) * β < (d - x) * β := mul_lt_mul_of_pos_right (by linarith) pβ
     split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 h9 <;>
-      simp only [not_le, not_lt] at * <;>
+      (try simp only [not_le, not_lt] at *) <;>
       first
         | linarith
         | linarith [m1 x (by assumption), m2 y (by assumption)]

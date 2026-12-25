@@ -136,7 +136,6 @@ omit [Coalgebra k H] in
 theorem top_le_of_homogeneous {S : Submodule k (H ⊗[k] H)}
     (h : ∀ i j, ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, a ⊗ₜ[k] b ∈ S) (t : H ⊗[k] H) : t ∈ S := by
   induction t with
-  | zero => exact zero_mem _
   | add x y hx hy => exact add_mem hx hy
   | tmul a b =>
     induction a using DirectSum.Decomposition.inductionOn 𝒜 with

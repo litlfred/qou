@@ -43,6 +43,6 @@ theorem gram_star_mul (u : ℕ → EuclideanSpace 𝕜 (Fin N))
   refine Eq.trans ?_ (inner_eq_dot _ _)
   change ⟪u k, (ContinuousLinearMap.adjoint S) (S (u l))⟫_𝕜 = _
   rw [ContinuousLinearMap.adjoint_inner_right]
-  rfl
+  (try rfl)
 
 end MathlibExt.GramCoordinates

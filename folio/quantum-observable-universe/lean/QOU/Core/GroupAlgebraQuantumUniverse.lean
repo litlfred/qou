@@ -49,7 +49,7 @@ noncomputable def e (g : G) : A R G := MonoidAlgebra.single g 1
 
 /-- The linear map out of `R[G]` with given values on the basis. -/
 noncomputable def lift {M : Type w} [AddCommGroup M] [Module R M] (f : G → M) : A R G →ₗ[R] M :=
-  Finsupp.lift M R G f
+  Finsupp.lift M R G f ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 variable {R G}
 
@@ -68,7 +68,7 @@ theorem e_mul (g k : G) : (e g * e k : A R G) = e (g * k) := by
 omit [Group G] [DecidableEq G] in
 theorem hom_ext₁ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G →ₗ[R] M}
     (h : ∀ g, f (e g) = f' (e g)) : f = f' :=
-  Finsupp.lhom_ext' fun g => LinearMap.ext_ring (h g)
+  MonoidAlgebra.lhom_ext' fun g => LinearMap.ext_ring (h g)
 
 omit [Group G] [DecidableEq G] in
 theorem hom_ext₂ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G ⊗[R] A R G →ₗ[R] M}
@@ -159,7 +159,7 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
   mul_assoc := mor_ext₃ fun g k l => by
     change (mulM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k) ⊗ₜ[R] e l) =
       (mulM R G).hom (e g ⊗ₜ[R] (mulM R G).hom (e k ⊗ₜ[R] e l))
-    erw [mulM_e, mulM_e, mulM_e, mulM_e, mul_assoc]
+    rw [mulM_e, mulM_e, mulM_e, mulM_e, mul_assoc]
   counit_comul := mor_ext₁ fun g => by
     change ((counitM R G) ▷ Ob R G).hom ((comulM R G).hom (e g)) = (1 : R) ⊗ₜ[R] e g
     rw [comulM_e]
@@ -279,7 +279,7 @@ noncomputable def model : QUModel.{w + 1, w, w + 1, w, w} R :=
   { base := base R G
     D := ModuleCat.{w} R
     transcribe := 𝟭 (ModuleCat.{w} R)
-    transcribeMonoidal := inferInstanceAs (𝟭 (ModuleCat.{w} R)).Monoidal
+    transcribeMonoidal := (inferInstance : (𝟭 (ModuleCat.{w} R)).Monoidal)
     fibre := 𝟭 (ModuleCat.{w} R)
     transcribedHopfHaar := hopfHaar
     transcribedObjIso := Iso.refl (Ob R G)
@@ -478,12 +478,12 @@ theorem isIso_counit_of_iso_unit {C : Type*} [Category C] [MonoidalCategory C]
       _ = (H.comul ≫ H.counit ▷ H.obj) ≫ 𝟙_ C ◁ φ.hom ≫ (λ_ (𝟙_ C)).hom := by
           rw [Category.assoc, whisker_exchange_assoc, unitors_equal]
       _ = φ.hom := by rw [H.counit_comul, leftUnitor_naturality, Iso.inv_hom_id_assoc]
-  let a : End (𝟙_ C) := φ.inv ≫ t ≫ φ.hom
-  let b : End (𝟙_ C) := φ.inv ≫ H.counit
+  let a : 𝟙_ C ⟶ 𝟙_ C := φ.inv ≫ t ≫ φ.hom
+  let b : 𝟙_ C ⟶ 𝟙_ C := φ.inv ≫ H.counit
   have hab : a ≫ b = 𝟙 _ := by simp [a, b, ht]
   have hba : b ≫ a = 𝟙 _ := by
-    have := hcomm a b
-    simp only [End.mul_def] at this
+    have := congrArg End.asHom (hcomm (End.of a) (End.of b))
+    simp only [End.mul_asHom] at this
     rw [this, hab]
   have hb : IsIso b := ⟨a, hba, hab⟩
   have : H.counit = φ.hom ≫ b := by simp [b]
@@ -531,7 +531,7 @@ def constVacuum (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
   res_δ _ := rfl
 
 /-- The constant presheaf glues over joins, so the model satisfies the causal axioms. -/
-def causal (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
+noncomputable def causal (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
     QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α :=
   .ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab =>
     ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩

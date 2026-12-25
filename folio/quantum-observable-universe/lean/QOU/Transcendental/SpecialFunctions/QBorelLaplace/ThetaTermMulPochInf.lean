@@ -31,7 +31,7 @@ theorem thetaTerm_mul_pochInf {q : Aˣ} (hq : ‖(q : A)‖ < 1) (a z : Aˣ)
   · have h1 := pochInf_shift hq ((q ^ (-n) * a⁻¹ : Aˣ) : A)
     rw [← Units.val_mul, show q ^ (-n) * a⁻¹ * q = q ^ (1 - n) * a⁻¹ by
       rw [mul_right_comm, ← zpow_add_one]; congr 2; ring] at h1
-    simp only
+    (try simp only)
     rw [show 1 - (n + 1) = -n by ring, h1, thetaTerm_succ]
     have h2 : ((q ^ n * -(a * z) : Aˣ) : A) * ((z ^ (-(n + 1)) : Aˣ) : A)
         = -(((a * q ^ n : Aˣ) : A) * ((z ^ (-n) : Aˣ) : A)) := by

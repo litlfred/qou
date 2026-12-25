@@ -41,8 +41,8 @@ theorem eventually_scalar_eq_inv {z r r' δ c c' : X → ℂ} {t₁ t₂ e₁ e�
   filter_upwards [h, hc, hc', hz, f₁.eventually_ne h₁, f₂.eventually_ne h₂, f₃.eventually_ne hr,
     he₀.eventually_ne hE] with x h hc hc' hz g₁ g₂ g₃ g₄
   have hf (a : ℂ) (ha : a • e₁ x = 0) : a = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero ha).resolve_right g₄
-  have k : c x = r' x := h.scalar_eq_inv hc hc' hf (isRegular_of_ne_zero hz)
-    (isRegular_of_ne_zero g₁) (isRegular_of_ne_zero g₂)
+  have k : c x = r' x := h.scalar_eq_inv hc hc' hf (IsRegular.of_ne_zero hz)
+    (IsRegular.of_ne_zero g₁) (IsRegular.of_ne_zero g₂)
   rw [k] at hc
   refine ⟨hc, ?_⟩
   rw [hc', h.loop_two_eq_one hc hc' hf fun a ha => (mul_eq_zero.1 ha).resolve_right g₃, one_smul]

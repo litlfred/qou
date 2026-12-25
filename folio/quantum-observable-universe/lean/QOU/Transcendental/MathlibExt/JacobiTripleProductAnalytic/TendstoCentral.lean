@@ -26,10 +26,10 @@ theorem tendsto_central (hq : ‖q‖ < 1) (k : ℤ) :
   have a1 : Tendsto (fun N : ℕ => 2 * N) atTop atTop :=
     tendsto_atTop_mono (fun N => by dsimp only [id]; omega) tendsto_id
   have a2 : Tendsto (fun N : ℕ => (k + N).toNat) atTop atTop :=
-    tendsto_atTop_mono (f := fun N : ℕ => N - k.natAbs) (fun N => by dsimp only; omega)
+    tendsto_atTop_mono (f := fun N : ℕ => N - k.natAbs) (fun N => by (try dsimp only); omega)
       (tendsto_sub_atTop_nat _)
   have a3 : Tendsto (fun N : ℕ => 2 * N - (k + N).toNat) atTop atTop :=
-    tendsto_atTop_mono (f := fun N : ℕ => N - k.natAbs) (fun N => by dsimp only; omega)
+    tendsto_atTop_mono (f := fun N : ℕ => N - k.natAbs) (fun N => by (try dsimp only); omega)
       (tendsto_sub_atTop_nat _)
   have h := ((h1.comp a1).mul (h2.comp a2)).mul (h2.comp a3)
   rw [mul_inv_cancel₀ h0, one_mul] at h

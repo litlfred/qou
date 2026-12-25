@@ -1,5 +1,6 @@
 import BraidKnotOctonion.BMWFormalConjugacy
 import BraidKnotOctonion.BMWPositivity
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The kernel comparison modulo a nilpotent parameter

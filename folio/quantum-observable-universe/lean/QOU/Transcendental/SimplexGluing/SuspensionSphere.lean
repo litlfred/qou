@@ -59,7 +59,7 @@ theorem exists_suspension_sphere :
       p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2 = 1 := fun p => by
     rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_four]
     simp only [Real.norm_eq_abs, sq_abs]
-    exact Iff.rfl
+    (try exact Iff.rfl)
   let G : V → Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := fun x => ⟨WithLp.toLp 2 (g x), (mem _).2 (by
     change (c x * _) ^ 2 + (c x * _) ^ 2 + (c x * _) ^ 2 + (1 - 2 * x.1.2) ^ 2 = 1
     have h1 := sq x

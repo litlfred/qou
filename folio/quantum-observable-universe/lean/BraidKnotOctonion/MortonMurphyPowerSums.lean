@@ -207,12 +207,12 @@ variable {C : Type w} [Category.{v} C] [Preadditive C] [Linear R C]
 def wl (E P : C) : End P →ₐ[R] End (E ⊗ P) where
   toFun f := E ◁ f
   map_one' := MonoidalCategory.whiskerLeft_id _ _
-  map_mul' f g := by simp [End.mul_def]
+  map_mul' f g := by (try simp [End.mul_def])
   map_zero' := MonoidalPreadditive.whiskerLeft_zero
   map_add' _ _ := MonoidalPreadditive.whiskerLeft_add _ _
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
-    exact (MonoidalLinear.whiskerLeft_smul _ _ _).trans (by simp [End.one_def])
+    exact (MonoidalLinear.whiskerLeft_smul _ _ _).trans (by (try simp [End.one_def]))
 
 theorem wl_apply (E P : C) (f : End P) : wl (R := R) E P f = E ◁ f := rfl
 
@@ -223,12 +223,12 @@ def sh (E : C) (n : ℕ) : End (tpow E n) →ₐ[R] End (tpow E (n + 1)) := wl E
 def wr (P E : C) : End P →ₐ[R] End (P ⊗ E) where
   toFun f := f ▷ E
   map_one' := MonoidalCategory.id_whiskerRight _ _
-  map_mul' f g := by simp [End.mul_def]
+  map_mul' f g := by (try simp [End.mul_def])
   map_zero' := MonoidalPreadditive.zero_whiskerRight
   map_add' _ _ := MonoidalPreadditive.add_whiskerRight _ _
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
-    exact (MonoidalLinear.smul_whiskerRight _ _ _).trans (by simp [End.one_def])
+    exact (MonoidalLinear.smul_whiskerRight _ _ _).trans (by (try simp [End.one_def]))
 
 /-- **The Homfly skein relation** for the braiding of `E` with itself, `u = s⁻¹`. -/
 structure Skein (s u : R) (E : C) : Prop where

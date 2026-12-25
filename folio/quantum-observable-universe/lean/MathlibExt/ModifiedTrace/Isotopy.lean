@@ -156,22 +156,22 @@ theorem Isotopic.matched {X Y : RibObj C} {T T' : Diagram X Y} (h : Isotopic T T
     rintro (h | h | h)
     · exact .inl (.inl (.inl h))
     · obtain ⟨_, a, b, c⟩ := exists_cut h
-      exact .inr (Matched.of_slide ((c.first g).left W) ((c.left W).first _) (𝟙 _) (by simp)
+      exact .inr (Matched.of_slide ((c.first g).left W) ((c.left W).first _) (𝟙 _) (by (try simp))
         (by simp [Diagram.eval]))
     · obtain ⟨_, a, b, c⟩ := exists_cut h
       exact .inr (Matched.of_slide ((c.second f).left W) ((c.left W).second _) (𝟙 _)
-        (by simp [Diagram.eval]) (by simp))
+        (by simp [Diagram.eval]) (by (try simp)))
   | comp_whiskerRight f g W =>
     refine Matched.of (.comp_whiskerRight f g W) (by
       simp only [Diagram.HasEdge, Diagram.HasEnd, Coloured, or_assoc, or_left_comm, or_comm,
           or_self_left, or_self, or_false, false_or]) ?_
     rintro ((h | h) | h)
     · obtain ⟨_, a, b, c⟩ := exists_cut h
-      exact .inr (Matched.of_slide ((c.first g).right W) ((c.right W).first _) (𝟙 _) (by simp)
+      exact .inr (Matched.of_slide ((c.first g).right W) ((c.right W).first _) (𝟙 _) (by (try simp))
         (by simp [Diagram.eval]))
     · obtain ⟨_, a, b, c⟩ := exists_cut h
       exact .inr (Matched.of_slide ((c.second f).right W) ((c.right W).second _) (𝟙 _)
-        (by simp [Diagram.eval]) (by simp))
+        (by simp [Diagram.eval]) (by (try simp)))
     · exact .inl (.inl (.inr h))
   | @exchange W X Y Z f g =>
     have hf := f.hasEdge_of_boundary (P := M.mem)

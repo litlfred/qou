@@ -161,7 +161,7 @@ theorem hexagon_left {M : ℕ} (hF : τ.F ^ (M + 1) = 0)
 variable (R A B C) in
 /-- `(A ⊗ B) ⊗ C ≃ A ⊗ (B ⊗ C)`. -/
 noncomputable abbrev asc : (A ⊗[R] B) ⊗[R] C ≃ₐ[R] A ⊗[R] (B ⊗[R] C) :=
-  Algebra.TensorProduct.assoc R R A B C
+  Algebra.TensorProduct.assoc R R R A B C
 
 /-- `Θ_{ρ,σ⊗τ} = Θ₁₂ Θ₁₃`. -/
 lemma theta_tensor_right :

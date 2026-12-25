@@ -113,7 +113,7 @@ theorem isIso_homologyMap_of_homotopic (f : X ⟶ Y) (g : Y ⟶ X)
       CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
 
 /-- The singular simplicial set of a point is contractible. -/
-def pointCone : SSet.Cone (toSSet.obj (of PUnit.{u + 1})) where
+noncomputable def pointCone : SSet.Cone (toSSet.obj (of PUnit.{u + 1})) where
   pt := (⟨ofHom (ContinuousMap.const _ PUnit.unit)⟩ : ULift (_ ⟶ of PUnit.{u + 1}))
   s _ _ := (⟨ofHom (ContinuousMap.const _ PUnit.unit)⟩ : ULift (_ ⟶ of PUnit.{u + 1}))
   δ_zero _ _ := rfl

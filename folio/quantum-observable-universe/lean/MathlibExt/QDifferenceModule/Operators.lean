@@ -111,7 +111,7 @@ theorem scale_mem (q : kˣ) {f : HahnSeries ℤ k} (hf : f ∈ ConvLaurent v) : 
 variable (v)
 
 /-- The substitution `f(x) ↦ f(q x)` on convergent Laurent series. -/
-def sigma (q : kˣ) : ConvLaurent v →+* ConvLaurent v :=
+noncomputable def sigma (q : kˣ) : ConvLaurent v →+* ConvLaurent v :=
   ((scale q).comp (ConvLaurent v).subtype).codRestrict _ fun f => scale_mem q f.2
 
 variable {v}

@@ -109,7 +109,7 @@ theorem mem_normOne {R : Type*} [CommRing R] {g : (Quaternion R)ˣ} :
   rw [normOne, MonoidHom.mem_ker, Units.ext_iff]; rfl
 
 /-- The special linear group: the automorphisms of determinant 1. -/
-def specialLinear (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] :
+noncomputable def specialLinear (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] :
     Subgroup (Module.End R M)ˣ :=
   (Units.map (LinearMap.det : Module.End R M →* R)).ker
 

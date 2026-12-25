@@ -111,10 +111,10 @@ theorem exists_zip_band {Z J : Type*} [TopologicalSpace Z] [TopologicalSpace J] 
       exact band_side he a.1 a.2 fun e => (c e).1)
     (fun j s h => by
       have := ((FG _ (hδ j).1 (hδ j).2).1 0 s le_rfl zero_le_two h.2.1.1 h.2.1.2 h.2.2).2.2.2.2.1.2 (.inl rfl)
-      dsimp only
+      (try dsimp only)
       rw [this, mul_zero, mul_zero])
     (fun ε he j s h => by
-      dsimp only
+      (try dsimp only)
       rw [(FG _ (hδ j).1 (hδ j).2).2.2.2.1 s h.2.1.1 h.2.1.2]; rfl)
   obtain ⟨Ψ, cΨ, ΨC, Ψb⟩ := exists_band_map (S := T) (Q := Folded (fun _ : Z => (1 : ℝ)) r₀ r₁) (f₀ := q)
     (V := {y | (0 ≤ y.1 ∧ y.1 ≤ 2) ∧ (0 ≤ y.2.2 ∧ y.2.2 ≤ 1) ∧ (δ y.2.1 = 0 → y.1 < 1 ∧ 0 < y.2.2)})

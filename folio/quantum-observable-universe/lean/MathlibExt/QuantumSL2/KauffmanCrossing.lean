@@ -218,7 +218,7 @@ theorem pairCoeff_add_smul (a s : R) (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (
   have h1 : (a • 𝟙 (Y ⊗ Y) + s • (e ≫ g)).hom (b.tensorProduct b y) =
       (a • b.tensorProduct b y + s • g' (e' (b.tensorProduct b y)) : Y ⊗[R] Y) := by rw [he', hg']; rfl
   have h2 : g' (e' (b.tensorProduct b y)) = e' (b.tensorProduct b y) • g' 1 := by rw [← map_smul, smul_eq_mul, mul_one]
-  have h3 : e' (b.tensorProduct b y) = e.hom (b y.1 ⊗ₜ[R] b y.2) := by rw [Module.Basis.tensorProduct_apply', he']; rfl
+  have h3 : e' (b.tensorProduct b y) = e.hom (b y.1 ⊗ₜ[R] b y.2) := by rw [Module.Basis.tensorProduct_apply', he']; (try rfl)
   refine (congrArg (fun t => (b.tensorProduct b).repr t (x0, x1)) h1).trans ?_
   rw [h2, h3]
   simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, hr, Module.Basis.repr_self, Finsupp.single_apply,

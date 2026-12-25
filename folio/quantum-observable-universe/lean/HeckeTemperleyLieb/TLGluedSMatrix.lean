@@ -208,7 +208,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
         rw [show (0 + 1 + 1) * (0 + 1 + 1) = 2 * 2 from rfl, pow_mul, hι]; norm_num
       have h5 : θjw A 0 * A ^ 3 = (A ^ 2) ^ (0 + 1 + 2) := by simp only [θjw]; ring
       rw [h4, h5, ← mul_pow, huw, one_pow, one_mul]
-    simp only at h
+    (try simp only at h)
     rw [e1] at h
     simp only [circ]
     rw [qint_one] at hbal
@@ -224,7 +224,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
       have : θjw A (m + 1) * A ^ 3 = θjw A m * (A ^ 2) ^ (m + 1 + 1 + 2) := by
         simp only [θjw]; ring
       rw [this, mul_assoc, ← mul_pow, huw, one_pow, mul_one]
-    simp only at h
+    (try simp only at h)
     rw [e1, e2] at h
     simp only [circ]
     linear_combination h + ι ^ ((m + 1 + 1 + 1) * (m + 1 + 1 + 1)) * θjw A (m + 1) * A ^ 3 * hbal

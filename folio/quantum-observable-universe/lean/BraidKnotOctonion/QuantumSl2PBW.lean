@@ -384,7 +384,6 @@ variable (q c) in
 lemma exists_coeff (x : Uq q c ⊗[R] N) :
     ∃ g : (ℕ × ℤ × ℕ) →₀ N, x = g.sum fun i ν => mono q c i ⊗ₜ[R] ν := by
   induction x with
-  | zero => exact ⟨0, by simp⟩
   | add x y hx hy =>
     obtain ⟨g, rfl⟩ := hx
     obtain ⟨g', rfl⟩ := hy

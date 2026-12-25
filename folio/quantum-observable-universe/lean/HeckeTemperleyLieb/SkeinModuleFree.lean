@@ -95,7 +95,7 @@ theorem IsSkein.eq_homfly_smul {M : Type*} [AddCommGroup M] [Module R M] {f : Br
   rw [← h2, h1]
 
 /-- The skein relations in the free module on braid closures. -/
-def skeinRelations : Submodule R (BraidClosure →₀ R) :=
+noncomputable def skeinRelations : Submodule R (BraidClosure →₀ R) :=
   Submodule.span R {x | ∃ (m : ℕ) (β γ : Braid m) (i : Fin m),
     x = a • Finsupp.single (close ⟨m, β * σ i * γ⟩) 1
         - a⁻¹ • Finsupp.single (close ⟨m, β * (σ i)⁻¹ * γ⟩) 1

@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.CasesM
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # One deformation, whole double braidings: exactly two and three give the magic ladder

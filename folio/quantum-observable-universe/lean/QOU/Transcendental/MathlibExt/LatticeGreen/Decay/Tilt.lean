@@ -145,7 +145,7 @@ theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     refine HasSum.mul_right _ ?_
     simp only [map_smul, map_pow]
     simpa only [smul_eq_mul, div_eq_inv_mul, Complex.exp_eq_exp_ℂ] using
-      NormedSpace.expSeries_div_hasSum_exp ℂ (tiltEval l θ p)
+      NormedSpace.expSeries_div_hasSum_exp (tiltEval l θ p)
 
 theorem integral_exp_tilt_eq [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :

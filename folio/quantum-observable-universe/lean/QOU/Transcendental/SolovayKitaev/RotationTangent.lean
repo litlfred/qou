@@ -39,7 +39,7 @@ theorem mem_tangentSpace_of_rotation {𝓡 : Type*} [NormedRing 𝓡] [NormedAlg
       Real.cos_neg, neg_mul_neg]
     module
   have hun : ∀ φ, E φ ∈ unitary 𝓡 := fun φ => by
-    rw [unitary.mem_iff, hstar, ← hE, ← hE]; simp [hE0]
+    rw [Unitary.mem_iff, hstar, ← hE, ← hE]; simp [hE0]
   let F : ℝ → unitary 𝓡 := fun φ => ⟨E φ, hun φ⟩
   have hF : ∀ φ ψ, F (φ + ψ) = F φ * F ψ := fun φ ψ => Subtype.ext (hE φ ψ)
   have hF0 : F 0 = 1 := Subtype.ext hE0

@@ -146,7 +146,7 @@ theorem pair_face_cocycle {z : Dart → R} (hz : ∀ g, faceSum z g = 0) {w : Da
   have h4 := shift_inv hw (fun y => z (y * F * F * F))
   have h0 : ∑ g, w g * faceSum z g = 0 := by simp [hz]
   simp only [faceSum, mul_add, Finset.sum_add_distrib] at h0
-  simp only at h2' h3 h4
+  (try simp only at h2' h3 h4)
   rw [h4, h3, h2', h1] at h0
   linear_combination h0 - 2 * (∑ g, w g * z g) * h2
 

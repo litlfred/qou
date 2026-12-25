@@ -132,7 +132,7 @@ theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitive
     rw [h2S, hhalf]; ring
   have hle := single_le_sum (f := fun k => if 2 * k < n then h k else 0)
     (s := range (n + 1)) (fun k _ => by
-      dsimp only
+      (try dsimp only)
       split_ifs
       · exact star_mul_self_nonneg _
       · exact le_rfl) (mem_range.2 (Nat.succ_pos n))

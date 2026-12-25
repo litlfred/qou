@@ -162,7 +162,6 @@ lemma map_lift₂_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (lift₂ R A) (lift₂ R A) (incl₂ R A t) =
       incl₂ R (TangentAlgebra R A) (incl₂ R A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -170,7 +169,6 @@ lemma map_lift₂_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (lift₂ R A) (lift₂ R A) (diff₂ R A t) =
       diff₂ R (TangentAlgebra R A) (incl₂ R A t) + incl₂ R (TangentAlgebra R A) (diff₂ R A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy =>
     simp only [map_add, hx, hy]
     exact add_add_add_comm _ _ _ _

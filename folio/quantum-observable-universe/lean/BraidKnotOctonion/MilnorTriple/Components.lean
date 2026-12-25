@@ -238,7 +238,7 @@ theorem exists_count_potential (b : Braid m) {T : Fin 3 → Comp b} (hT : Functi
     refine Eq.trans ?_ h1.symm
     refine sum_congr rfl fun p _ => ?_
     have h3 := label_col (Q := labRack R) (fun x : Lab R => x.1) (fun _ _ => rfl) b t₀ p
-    simp only at h3
+    (try simp only at h3)
     rw [h3, show (t₀ p).1 = strandTag b T p from rfl, ind_strandTag b hT]
     simp [f]
   obtain ⟨v, hv⟩ := exists_potential (isCycleOn_comp b (T d)) (f e) hf
@@ -277,7 +277,7 @@ theorem exists_labelling_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function
   funext q
   obtain ⟨p, rfl⟩ := (perm m b).surjective q
   have h3 := label_col (Q := labRack R) (fun x : Lab R => x.1) (fun _ _ => rfl) b t₀ p
-  simp only at h3
+  (try simp only at h3)
   refine Prod.ext ?_ (funext fun e => ?_)
   · simp only [shift]
     rw [h3]; exact (strandTag_perm b T p).symm

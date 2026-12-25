@@ -91,11 +91,11 @@ theorem exists_folded {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G : Glu
       fun a => congrArg q ((hF i hi).top_f a), fun a => congrArg q ((hF i hi).top_g a),
       fun s a hf hg => congrArg q ((hF i hi).other s a hf hg)⟩)
     (fun s a => by
-      dsimp only
+      (try dsimp only)
       rw [hq _ (hL 0 N.zero_le s a), hq _ (hL 0 N.zero_le (φ₀ s) (a.map (τ₀ s)))]
       exact Quot.sound (.inl ⟨s, a, hL0 _ _, hL0 _ _⟩))
     (fun s a => by
-      dsimp only
+      (try dsimp only)
       rw [hq _ (hL N le_rfl s a), hq _ (hL N le_rfl (φ₁ s) (a.map (τ₁ s)))]
       exact Quot.sound (.inr ⟨s, a, hLμ _ _, hLμ _ _⟩))
   choose idx hidx hnidx using hsurj
@@ -117,7 +117,7 @@ theorem exists_folded {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G : Glu
     rw [this]
     exact continuous_quot_mk.comp (((cJ _ (hidx t)).comp (hmap _)).subtype_mk _)
   let Θ : Quot r → Glue.Space G ℝ 2 := Quot.lift (fun x => Φ x.1) fun x y hxy => by
-    dsimp only
+    (try dsimp only)
     rcases hxy with ⟨s, a, hx, hy⟩ | ⟨s, a, hx, hy⟩
     · rw [hx, hy, ← hL0, ← hL0, hΦ0, hΦ0]; exact h₀ s a
     · rw [hx, hy, ← hLμ, ← hLμ, hΦN, hΦN]; exact h₁ s a

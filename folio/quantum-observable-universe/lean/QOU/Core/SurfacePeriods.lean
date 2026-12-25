@@ -417,7 +417,7 @@ theorem IsClosed.add {c g : D → M} (hc : S.IsClosed c) (hg : S.IsClosed g) :
     S.IsClosed fun e => c e + g e where
   tri e := by
     refine Eq.trans ?_ ((congrArg₂ (· + ·) (hc.tri e) (hg.tri e)).trans (add_zero 0))
-    dsimp only
+    (try dsimp only)
     abel
   vertex e := by simp only [sum_add_distrib, hc.vertex, hg.vertex, add_zero]
 

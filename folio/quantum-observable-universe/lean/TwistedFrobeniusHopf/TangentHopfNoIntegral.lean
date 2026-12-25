@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Algebra.Rat
 import TwistedFrobeniusHopf.TangentHopf
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The tangent group has no invariant integral in characteristic zero
@@ -165,7 +166,7 @@ lemma fst_flow (x : tangentAlgebra R A) : (verticalFlow v hv x).fst = x := by
     have h1 : (dualMap (TrivSqZeroExt.fstHom R (tangentAlgebra R A) (tangentAlgebra R A))).comp
         (shiftPoint v hv) = oneHom (R := R) (H := A) (S := DualNumber (tangentAlgebra R A)) := by
       ext a <;> simp [shiftPoint_apply, oneHom_apply, TrivSqZeroExt.algebraMap_eq_inl']
-      exact smul_zero (A := tangentAlgebra R A) (v a)
+      (try exact smul_zero (A := tangentAlgebra R A) (v a))
     rw [h1, ← pointOf_comp]
     refine (oneHom_mul (S := DualNumber (tangentAlgebra R A)) _).trans ?_
     congr 1

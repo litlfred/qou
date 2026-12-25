@@ -125,7 +125,7 @@ theorem coef_compl (B : LinearMap.BilinForm k (Fin n → k)) (f g : Module.End k
     smul_eq_mul, Fintype.sum_prod_type, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  ring
+  (try ring)
 
 /-- The new generator `Σ_j (P e_j)_i x_j`. -/
 noncomputable def gen (P : Module.End k (Fin n → k)) (i : Fin n) : MA (Fin n) k :=
@@ -294,14 +294,14 @@ theorem hilb_congr (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k
     (hPQ : P * Q = 1) (d : ℕ) :
     hilb (coef (B.compl₁₂ P P)) d = hilb (coef B) d := by
   refine le_antisymm ?_ (hilb_le P Q B hPQ d)
-  have hQP : Q * P = 1 := LinearMap.mul_eq_one_comm.1 hPQ
+  have hQP : Q * P = 1 := mul_eq_one_comm.1 hPQ
   have h := hilb_le Q P (B.compl₁₂ P P) hQP d
   rwa [compl_compl, hPQ, show B.compl₁₂ (1 : Module.End k (Fin n → k)) 1 = B by ext; simp] at h
 
 /-- Left separation survives an invertible change of generators. -/
 theorem separatingLeft_compl (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k (Fin n → k))
     (hPQ : P * Q = 1) (hB : B.SeparatingLeft) : (B.compl₁₂ P P).SeparatingLeft := by
-  have hQP : Q * P = 1 := LinearMap.mul_eq_one_comm.1 hPQ
+  have hQP : Q * P = 1 := mul_eq_one_comm.1 hPQ
   intro x hx
   have hPx : P x = 0 := hB _ fun z => by
     have := hx (Q z)

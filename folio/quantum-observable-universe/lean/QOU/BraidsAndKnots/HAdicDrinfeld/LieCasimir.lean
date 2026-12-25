@@ -25,6 +25,8 @@ Base ring (§7c): an arbitrary commutative ring. Sorry-free.
 -- Ref: [kassel1995] Quantum Groups, Ch. V, Ch. XX
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 namespace QOU.BraidsAndKnots.HAdicDrinfeld
 
 open scoped TensorProduct
@@ -119,7 +121,7 @@ def ofLie (t : L ⊗[k] L) (hs : TensorProduct.comm k L L t = t) (ht : ∀ x : L
       simp only [map_add, ha, hb]; abel
 
 /-- `(id ⊗ Δ) Δ x`, re-associated, on `L`. -/
-theorem comul_right_ι (x : L) : (Algebra.TensorProduct.assoc k k U U U).symm
+theorem comul_right_ι (x : L) : (Algebra.TensorProduct.assoc k k k U U U).symm
     (Algebra.TensorProduct.map (AlgHom.id k U) (comul k L)
       (comul k L (UniversalEnvelopingAlgebra.ι k x))) =
     (UniversalEnvelopingAlgebra.ι k x ⊗ₜ[k] 1) ⊗ₜ[k] 1 +
@@ -141,20 +143,20 @@ theorem comul_left_ι (x : L) : Algebra.TensorProduct.map (comul k L) (AlgHom.id
     TensorProduct.add_tmul, AlgHom.id_apply, add_assoc]
 
 /-- The coproduct of `U(L)` is coassociative. -/
-theorem comul_coassoc (a : U) : (Algebra.TensorProduct.assoc k k U U U).symm
+theorem comul_coassoc (a : U) : (Algebra.TensorProduct.assoc k k k U U U).symm
     (Algebra.TensorProduct.map (AlgHom.id k U) (comul k L) (comul k L a)) =
     Algebra.TensorProduct.map (comul k L) (AlgHom.id k U) (comul k L a) := by
   let f : U →ₐ[k] (U ⊗[k] U) ⊗[k] U :=
-    (Algebra.TensorProduct.assoc k k U U U).symm.toAlgHom.comp
+    (Algebra.TensorProduct.assoc k k k U U U).symm.toAlgHom.comp
       ((Algebra.TensorProduct.map (AlgHom.id k U) (comul k L)).comp (comul k L))
   let g : U →ₐ[k] (U ⊗[k] U) ⊗[k] U :=
     (Algebra.TensorProduct.map (comul k L) (AlgHom.id k U)).comp (comul k L)
   have h : ∀ x : L, f (UniversalEnvelopingAlgebra.ι k x) = g (UniversalEnvelopingAlgebra.ι k x) :=
     fun x => by
-      simp only [f, g, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+      simp only [f, g, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom]
       rw [comul_right_ι, comul_left_ι]
   have e : f a = g a := envelope_ext h a
-  simpa only [f, g, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] using e
+  simpa only [f, g, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom] using e
 
 /-- The counit data of a Lie algebra with an invariant symmetric tensor. -/
 def ofLieCounit (t : L ⊗[k] L) (hs : TensorProduct.comm k L L t = t) (ht : ∀ x : L, ⁅x, t⁆ = 0) :
@@ -270,14 +272,12 @@ theorem vectorRep_flip : Rep.pairAction (vectorRep k V) (vectorRep k V) (glData 
   change Rep.pairAction _ _ (envelopeTensor (glTensor k V)) = _
   generalize glTensor k V = s
   induction s using TensorProduct.induction_on with
-  | zero => simp
+  | zero => (try simp) <;> rfl
   | tmul f g =>
     rw [envelopeTensor_tmul, Rep.pairAction_tmul, endPair_tmul]
-    change TensorProduct.map (UniversalEnvelopingAlgebra.lift k _ _)
-      (UniversalEnvelopingAlgebra.lift k _ _) = _
-    rw [UniversalEnvelopingAlgebra.lift_ι_apply, UniversalEnvelopingAlgebra.lift_ι_apply]
+    erw [UniversalEnvelopingAlgebra.lift_ι_apply, UniversalEnvelopingAlgebra.lift_ι_apply]
     rfl
-  | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
+  | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]; (try rfl)
 
 end GL
 

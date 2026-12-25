@@ -138,7 +138,7 @@ theorem hasseDavenport_core (H : Stickelberger.InverseTeichmuller (residue O) ι
   have huN : u ^ N = 1 := by
     have h2 := Stickelberger.mulChar_pow_card_sub_one ((τ ^ c)⁻¹)
     have h3 := congrArg (fun χ : MulChar F O => χ (Units.mk0 (n : F) hnF)) h2
-    simp only at h3
+    (try simp only at h3)
     rw [MulChar.pow_apply_coe, MulChar.one_apply_coe, Units.val_mk0] at h3
     rw [hu, ← pow_mul, mul_comm, pow_mul, h3, one_pow]
   have hεM : ε ^ (m * N) = 1 := by
@@ -263,7 +263,7 @@ theorem hasseDavenport_local_of_core [CharZero O] (p : ℕ) [hp : Fact p.Prime] 
     rw [prod_pow_pow_of_coprime hn hσ1 he (fun φ => gaussSum (τ ^ c * φ) ψ)]
     rw [hc]
     have := prod_pow_add hn hσ1 l (fun φ => gaussSum (τ ^ c₀ * φ) ψ)
-    simp only at this
+    (try simp only at this)
     rw [show ∏ j ∈ range n, gaussSum (τ ^ c₀ * σ ^ l * σ ^ j) ψ =
         ∏ j ∈ range n, gaussSum (τ ^ c₀ * σ ^ (j + l)) ψ from
       prod_congr rfl fun j _ => by rw [mul_assoc, ← pow_add, add_comm l j], this]

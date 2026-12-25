@@ -34,9 +34,9 @@ variable {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
 
 /-- `x ⊗ y ⊗ z ↦ x ⊗ z ⊗ y`. -/
 noncomputable def tau23 : T3 k A →ₐ[k] T3 k A :=
-  (Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+  (Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
     ((Algebra.TensorProduct.map (AlgHom.id k A) (Algebra.TensorProduct.comm k A A).toAlgHom).comp
-      (Algebra.TensorProduct.assoc k k A A A).toAlgHom)
+      (Algebra.TensorProduct.assoc k k k A A A).toAlgHom)
 
 @[simp] theorem tau12_tmul (x y z : A) :
     tau12 ((x ⊗ₜ[k] y) ⊗ₜ[k] z) = (y ⊗ₜ[k] x) ⊗ₜ[k] z := by simp [tau12]
@@ -76,7 +76,7 @@ def cof1 : A ⊗[k] A →ₐ[k] T3 k A := Algebra.TensorProduct.map Δ (AlgHom.i
 
 /-- `(id ⊗ Δ)` on two legs, associated to the left. -/
 def cof2 : A ⊗[k] A →ₐ[k] T3 k A :=
-  (Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+  (Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
     (Algebra.TensorProduct.map (AlgHom.id k A) Δ)
 
 /-- `x ⊗ 1` as an algebra map. -/
@@ -201,8 +201,8 @@ theorem perm_middle (a z : A) (T : A ⊗[k] A) :
     ((a ⊗ₜ[k] 1) * T) ⊗ₜ[k] z - rot231 (tau12 (((a ⊗ₜ[k] 1) * T) ⊗ₜ[k] z)) +
         tau12 (((a ⊗ₜ[k] 1) * T) ⊗ₜ[k] z) - rot231 (((a ⊗ₜ[k] 1) * T) ⊗ₜ[k] z) =
       ((a ⊗ₜ[k] 1) * T) ⊗ₜ[k] z + ((1 ⊗ₜ[k] a) * Algebra.TensorProduct.comm k A A T) ⊗ₜ[k] z -
-        (Algebra.TensorProduct.assoc k k A A A).symm (z ⊗ₜ[k] ((a ⊗ₜ[k] 1) * T)) -
-        (Algebra.TensorProduct.assoc k k A A A).symm
+        (Algebra.TensorProduct.assoc k k k A A A).symm (z ⊗ₜ[k] ((a ⊗ₜ[k] 1) * T)) -
+        (Algebra.TensorProduct.assoc k k k A A A).symm
           (z ⊗ₜ[k] ((1 ⊗ₜ[k] a) * Algebra.TensorProduct.comm k A A T)) := by
   induction T using TensorProduct.induction_on with
   | zero => simp
@@ -219,12 +219,12 @@ theorem perm_middle (a z : A) (T : A ⊗[k] A) :
 
 /-- The part of the key identity with `Δ z`. -/
 theorem perm_right (p : A) (V : A ⊗[k] A) :
-    -(Algebra.TensorProduct.assoc k k A A A).symm (p ⊗ₜ[k] V) +
-        rot231 (tau12 ((Algebra.TensorProduct.assoc k k A A A).symm (p ⊗ₜ[k] V))) -
-        tau12 ((Algebra.TensorProduct.assoc k k A A A).symm (p ⊗ₜ[k] V)) +
-        rot231 ((Algebra.TensorProduct.assoc k k A A A).symm
+    -(Algebra.TensorProduct.assoc k k k A A A).symm (p ⊗ₜ[k] V) +
+        rot231 (tau12 ((Algebra.TensorProduct.assoc k k k A A A).symm (p ⊗ₜ[k] V))) -
+        tau12 ((Algebra.TensorProduct.assoc k k k A A A).symm (p ⊗ₜ[k] V)) +
+        rot231 ((Algebra.TensorProduct.assoc k k k A A A).symm
           (p ⊗ₜ[k] Algebra.TensorProduct.comm k A A V)) =
-      -(Algebra.TensorProduct.assoc k k A A A).symm (p ⊗ₜ[k] V) +
+      -(Algebra.TensorProduct.assoc k k k A A A).symm (p ⊗ₜ[k] V) +
         Algebra.TensorProduct.comm k A A V ⊗ₜ[k] p := by
   induction V using TensorProduct.induction_on with
   | zero => simp
@@ -259,7 +259,7 @@ theorem rest_perm (f : T3 k A) : H.rest f - rot231 (tau12 (H.rest f)) + tau12 (H
   rw [← add_zero (0 : T3 k A)]
   nth_rw 1 [← hy]
   rw [← hz]
-  simp only [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+  simp only [Algebra.TensorProduct.tmul_mul_tmul, one_mul, AlgEquiv.coe_algHom]
   abel
 
 /-- Symmetric form of `tau12 ∘ rot231`: reversing the three legs. -/
