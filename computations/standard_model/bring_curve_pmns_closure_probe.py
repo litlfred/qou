@@ -724,6 +724,99 @@ def main() -> int:
                 "max_abs_diff_vs_mpmath": fmt85(max_flint_diff),
             },
         )
+        _nufit60_cit = (
+            "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, "
+            "J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of "
+            "three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, "
+            "DOI:10.1007/JHEP12(2024)216"
+        )
+        _pdg24_nu_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), Sec. 14 (Neutrino Masses, Mixing, and "
+            "Oscillations), DOI:10.1103/PhysRevD.110.030001"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: NuFIT 6.0 and PDG 2024 oscillation parameters are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "dm21_sq_over_dm31_sq_nufit60_ic24_NO": {
+                        "value": fmt12(f3_ic24),
+                        "uncertainty": fmt12(f3_ic24_u),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "dm21_sq_over_dm31_sq_nufit60_ic19_NO": {
+                        "value": fmt12(f3_ic19),
+                        "uncertainty": fmt12(f3_ic19_u),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta13_nufit60_ic19_NO": {
+                        "value": fmt12(pmns_targets["s13_sq_ic19"][0]),
+                        "uncertainty": fmt12(pmns_targets["s13_sq_ic19"][1]),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta13_nufit60_ic24_NO": {
+                        "value": fmt12(pmns_targets["s13_sq_ic24"][0]),
+                        "uncertainty": fmt12(pmns_targets["s13_sq_ic24"][1]),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "theta13_deg_pdg2024": {
+                        "value": fmt12(pmns_targets["th13_pdg_deg"][0]),
+                        "uncertainty": fmt12(pmns_targets["th13_pdg_deg"][1]),
+                        "units": "deg",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_nu_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta12_nufit60_NO": {
+                        "value": fmt12(pmns_targets["s12_sq_nufit"][0]),
+                        "uncertainty": fmt12(pmns_targets["s12_sq_nufit"][1]),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta23_nufit60_ic19_lower_NO": {
+                        "value": fmt12(pmns_targets["s23_sq_ic19"][0]),
+                        "uncertainty": fmt12(pmns_targets["s23_sq_ic19"][1]),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC19 w/ SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta23_nufit60_ic24_upper_NO": {
+                        "value": fmt12(pmns_targets["s23_sq_ic24"][0]),
+                        "uncertainty": fmt12(pmns_targets["s23_sq_ic24"][1]),
+                        "units": "dimensionless",
+                        "dataset": "NuFIT 6.0 (2024, IC24 w/o SK-atm, Normal Ordering)",
+                        "citation": _nufit60_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_theta23_pdg2024": {
+                        "value": fmt12(pmns_targets["s23_sq_pdg"][0]),
+                        "uncertainty": fmt12(pmns_targets["s23_sq_pdg"][1]),
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_nu_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
         print(f"Saved witness: {out_path} ({elapsed_ms} ms)")
