@@ -40,9 +40,10 @@ import Mathlib.Tactic
 namespace QOU.Hecke.SymmetrySignAmGm
 
 /-- Order-preserving homomorphism from positive elements of an ordered field `K`
-to an ordered additive target field `G`, abstracting `log : K_{>0} → G`. -/
-structure OrderedLogHom (K G : Type*) [Field K] [LinearOrder K]
-    [Field G] [LinearOrder G] where
+to an ordered additive target field `G`, abstracting `log : K_{>0} → G`.  The
+structure itself only uses `*`, `0`, `+` and the order, so it asks for no more. -/
+structure OrderedLogHom (K G : Type*) [Mul K] [Zero K] [LinearOrder K]
+    [Add G] [LinearOrder G] where
   /-- Underlying additive valuation on bond weights. -/
   toFun : K → G
   /-- Multiplicativity `L(x · y) = L(x) + L(y)` on positive weights. -/

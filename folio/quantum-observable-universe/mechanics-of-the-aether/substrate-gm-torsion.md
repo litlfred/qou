@@ -1,7 +1,7 @@
-The [aether parameter](#def:aether-parameter) is an element of $\mathrm{End}(\mathbf{1}) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
+The [aether deformation parameter](#def:aether-parameter) is an element of $\mathrm{End}(\mathbf{1}) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
 
 **The multiplicative group scheme.**
-The aether parameter is a section $q \colon M \to \mathbb{G}_m(k)$ where $\mathbb{G}_m(k) = k^\times$. The $\mathbb{G}_m$-family of operators
+The aether deformation parameter is a section $q \colon M \to \mathbb{G}_m(k)$ where $\mathbb{G}_m(k) = k^\times$. The $\mathbb{G}_m$-family of operators
 
 $$
   d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d
@@ -18,7 +18,7 @@ $$
   \mathbb{G}_m[\mathrm{tors}] = \mu_\infty = \bigcup_{n \geq 1} \mu_n.
 $$
 
-The axiom on the [aether parameter](#def:aether-parameter) requires:
+The axiom on the [aether deformation parameter](#def:aether-parameter) requires:
 
 $$
   q(p) \notin \mu_\infty(k)

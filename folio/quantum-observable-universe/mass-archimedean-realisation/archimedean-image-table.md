@@ -2,7 +2,7 @@ The fibre functor $\tau \colon \mathbf{C} \to \mathbf{Arch}$, followed by
 the archimedean evaluation $\pi_\infty \colon \mathrm{Obj}(\mathbf{Arch}) \to \mathbb{R}$
 ([archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor)),
 maps each algebraic structure on the categorical side to a concrete
-real-valued object at the :refterm[aether parameter]{#aether-parameter} $q_0$. (Per the notation
+real-valued object at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$. (Per the notation
 register, $\tau$ is the functor; the archimedean realization
 $\pi_\infty \circ \tau$ is an evaluation into $\mathbb{R}$, not itself a
 functor between QOU categories.) The table below

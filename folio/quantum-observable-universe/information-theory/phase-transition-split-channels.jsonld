@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-phase-transition-split-channels",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:phase-transition-split-channels",
+  "kind": "remark",
+  "title": "The symmetric and antisymmetric channels split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
+  "tags": [
+    "phase-transition",
+    "hecke-algebra",
+    "sublimation"
+  ],
+  "text": "phase-transition-split-channels.md",
+  "provenance": "authored"
+}

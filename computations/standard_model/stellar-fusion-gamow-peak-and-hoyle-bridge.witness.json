@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:52:11.676288+00:00",
-  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:35.148807+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -174,10 +174,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1123,
+  "durationMs": 11,
   "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
   "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
-  "scriptHash": "216c5c1efbff",
+  "scriptHash": "b0cc881c1803",
   "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -188,8 +188,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -292,5 +292,8 @@
       "Borexino_2020_CNO_flux_cm2_s": "7.0 (+3.0/-2.0) e8 (Nature 587 577 2020)",
       "Adelberger_2011_S11_0_MeV_b": "4.01 +/- 0.04 e-25 (RMP 83 195 2011)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

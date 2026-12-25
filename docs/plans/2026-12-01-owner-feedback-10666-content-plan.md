@@ -82,7 +82,7 @@ Owner: "way tooo jargony for intro … just say pending and link to rmk/section 
   +211.2 ppb and the 11.6 ppb shift).
 * Replacement:
 
-> The aether parameter $q_0 \approx 1.10998$ is fixed by the proton-to-electron mass ratio. The muon relation
+> The aether deformation parameter $q_0 \approx 1.10998$ is fixed by the proton-to-electron mass ratio. The muon relation
 > above is pending; its status is explained in [the epistemic status of the calibrations](#rem:epistemic-status-of-calibrations).
 
 * No value changes. The numbers stay where they already are: the SM-26 table and the remark.

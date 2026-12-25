@@ -13,7 +13,7 @@ Addendum to [`2026-12-04-one-ordering-sign-bits.md`](2026-12-04-one-ordering-sig
 - "Record in sign-bits audit + Lean" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMULGzH9DohNNeSj9iUfEb8n).
 - "Yes: exact sign lemma + named hypothesis" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMHBNwgrLCYbzdEuCdTMGDwZ).
 
-**Status.** Nothing is adopted. The 2026-12-04 ruling "Two bits, record both, adopt none" stands. Each test below was written down before it was run. The preregistrations are in the project files, under `chiral-bits-coaction-2026-12-11/`.
+**Status.** Nothing is adopted. The count of the 2026-12-04 ruling "Two bits, record both, adopt none" was superseded on 2026-12-18 (owner, *"do it"*): C is the N37 convention up to an inner Weyl element, and one deck bit is left, which N26 and `def:three-calibration-discipline` already choose (2026-12-19). See [One bit, not two](2026-12-04-one-ordering-sign-bits.md#one-bit-not-two-2026-12-18). The direction ε of the trace-to-mass map f in §3 below is the vacuum-passivity sign of N24 (merged into N18), so β⁻ decay fixes the product of ε and the deck bit. Each test below was written down before it was run. The preregistrations are in the project files, under `chiral-bits-coaction-2026-12-11/`.
 
 **Lean.** `QOU/StandardModel/TauPositivityThreshold.lean`. It has no sorry and depends only on the standard axioms (propext, Classical.choice, Quot.sound). It uses no measured value.
 

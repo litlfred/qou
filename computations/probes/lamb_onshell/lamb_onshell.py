@@ -519,6 +519,7 @@ def main():
         "P4 C without Uehling = 5/6": {"pass": False,
             "note": "only if F2 = alpha/2pi is put in by hand: 11/24 + (3/4)(1/2) = 5/6"},
     }
+    W.update({"q0Anchor": "independent", "q0AnchorReason": 'QED bound-state constant in exact sympy rationals (units m = 1, per alpha/pi); no q_0 is read'})
     (OUT / "lamb-onshell.witness.json").write_text(json.dumps(W, indent=1, default=str) + "\n")
     print("written", flush=True)
 

@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T01:40:13.311528+00:00",
-  "commitSha": "9bd79b76981f314aee1e02b55d951ad4ffe85ef2",
+  "computedAt": "2026-12-25T13:21:15.435883+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "bar_odd_coeffs_derived_equal_hardcoded",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 229,
+  "durationMs": 76,
   "computation": "qbeta-jacobi-anger-tower-general",
   "scriptFile": "qbeta_jacobi_anger_tower_general.py",
-  "scriptHash": "d82c66df4014",
-  "scriptCommitSha": "9bd79b76981f314aee1e02b55d951ad4ffe85ef2",
+  "scriptHash": "4fa98c6507fd",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

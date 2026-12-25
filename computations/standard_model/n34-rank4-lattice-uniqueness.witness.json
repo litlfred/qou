@@ -1,0 +1,392 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:46:44.167065+00:00",
+  "commitSha": "11b7079ac9d42e25d07618bbbc9542838727a61a",
+  "assertions": [
+    {
+      "name": "sympy_all_18_lattice_classification_and_f8_identities_zero_defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "18/18 exact SymPy identities verified with 0 defect"
+    },
+    {
+      "name": "a4_star_unique_survivor_across_all_6_rank4_lattices",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "Unique survivor: A4* (5|240, A2+A1 Levi, carries 5+10 chiral weights, 30 Voronoi facets)"
+    },
+    {
+      "name": "global_6_lattice_covering_density_strict_total_order",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "Theta(A4*)=1.7655285081494 < D4 < A2+A2 < A4 < A3+Z < Z4=4.9348022005447, A4/A4*-9/5=2.5379418373156e-116"
+    },
+    {
+      "name": "exact_115dps_poisson_theta_duality_a4_a4star_and_d4_d4star",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "|Theta(A4*)-sqrt(5)Theta(A4)|=2.2841476535841e-114, |Theta(D4*)-2Theta(D4)|=2.0303534698525e-115"
+    },
+    {
+      "name": "f8_split_levi_branch2_theta_L_lock_at_q0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "theta_L(q_0)=q_0^(6/5)=1.1333851521379 > 1, |theta_L^5 - q_0^6|=1.3641437375572e-115"
+    },
+    {
+      "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max_arb_rad=9.6725400176045e-114, max_flint_vs_mpmath_diff=3.7561539192272e-114"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 242,
+  "computation": "n34-rank4-lattice-uniqueness",
+  "scriptFile": "n34_rank4_lattice_uniqueness_probe.py",
+  "scriptHash": "abeae1dcefca",
+  "scriptCommitSha": "11b7079ac9d42e25d07618bbbc9542838727a61a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n34_rank4_lattice_uniqueness_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n34_rank4_lattice_uniqueness_probe.py"
+  },
+  "description": "Certified 115/85-dps dual FLINT+mpmath+SymPy witness exhausting all 6 competing rank-4 root/weight lattices {A_4*, A_4, D_4, Z^4, A_2+A_2, A_3+Z} for independent root N34 & F8 Cartan volume-form uniqueness (fitted_parameters=0, selected='none', fake_retirements=0).",
+  "parameters": {
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "schema_family": "n34_rank4_lattice_uniqueness_and_f8_cartan",
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "provenance": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/N34Rank4LatticeUniquenessAndF8CartanBridge.lean",
+      "upstream_anchor": "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
+      "working_dps": 115,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "honest_status": {
+        "N34": "narrowed_not_retired (A_4* unconditionally proved unique across all 6 competing rank-4 lattices {A_4*, A_4, D_4, Z^4, A_2+A_2, A_3+Z} on Bring S_5 symmetry, irreducible A_2+A_1 Levi embedding with F8 sin^2(theta_W)=3/8, chiral 5+10 matter weights, and globally thinnest 4D covering; physical existence axiom that the aether realizes Bring's A_4* lattice with chiral colour braiding remains honestly isolated in N34A4StarPhysicalRealizationPremise)",
+        "F8": "retired_merged_into_N34 (re-certified with exact A_2+A_2 countermodel exclusions 3/16 and 1/4 vs 3/8 and Split-Levi Branch-2 theta_L^5 = q^6 > 1)"
+      }
+    },
+    "precision_certification": {
+      "flint_working_dps": 115,
+      "mpmath_working_dps": 115,
+      "max_flint_arb_ball_radius": "9.6725400176045e-114",
+      "max_flint_vs_mpmath_abs_diff": "3.7561539192272e-114",
+      "sympy_identities_checked": 18,
+      "sympy_all_zero_defect": true
+    },
+    "sympy_exact_certificates": {
+      "01_gram_a4_det_5_and_a4star_duality": "0",
+      "02_gram_d4_z4_a2a2_a3z_determinants": "0",
+      "03_s5_divisibility_iff_a4_pair": "0",
+      "04_dynkin_levi_a2_plus_a1_a4_yes_d4_no": "0",
+      "05_a4star_matter_weights_and_voronoi_shells": "0",
+      "06_a4star_2nd_and_4th_moments": "0",
+      "07_a4_roots_2nd_and_4th_moments": "0",
+      "08_d4_exact_spherical_4_design": "0",
+      "09_a2_plus_a2_2nd_and_4th_moments": "0",
+      "10_z4_and_a3z_moment_laws": "0",
+      "11_covering_density_6lattice_strict_order": "0",
+      "12_covering_ratio_a4_over_a4star_eq_9_over_5": "0",
+      "13_f8_5bar_trQ2_4_over_3_and_sin2_3_over_8": "0",
+      "14_f8_cartan_crossing_selects_s_plus_1": "0",
+      "15_f8_opposite_chirality_s_minus_1_gives_3_over_2": "0",
+      "16_a2a2_3c3l_sin2_3_over_16_not_3_over_8": "0",
+      "17_a2a2_3l_sin2_1_over_4_not_3_over_8": "0",
+      "18_kurtosis_spread_a4star_vs_z4_exact_9_over_5": "0"
+    },
+    "q0_and_f8_split_levi_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "f8_cartan_a5_exact": "3/4",
+      "f8_sin2_thetaW_UV_exact": "3/8",
+      "f8_split_levi_theta_L_q0_85dps": "1.133385152137945602334771962486730114008833244320200293690713489534726628142642015477",
+      "f8_theta_L_pow5_minus_q0_pow6": "1.3641437375572e-115"
+    },
+    "exact_theta_series_and_poisson_duality": {
+      "a4_first_6_shells_norm2_count": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          6,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          10,
+          120
+        ]
+      ],
+      "a4star_first_6_shells_5norm2_count": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          14,
+          60
+        ],
+        [
+          16,
+          50
+        ]
+      ],
+      "Theta_A4_at_e_minus_pi_85dps": "1.037453866381994645532838598430495579898524836871898835170412100647541312827887173857",
+      "Theta_A4star_at_e_minus_pi_85dps": "2.319817368750123829179027020271446783697950481000297449082969892737428298914859190482",
+      "poisson_A4_duality_residual": "2.2841476535841e-114",
+      "Theta_D4_at_e_minus_pi_85dps": "1.044902947264257644388184695244026181993110913136713409230711223910243009431277473009",
+      "Theta_D4star_at_e_minus_pi_85dps": "2.089805894528515288776369390488052363986221826273426818461422447820486018862554946018",
+      "poisson_D4_duality_residual": "2.0303534698525e-115",
+      "Theta_A4_at_q0_pow_minus10_85dps": "4.076137557187587012447400468359609606491603284432038469478793926649512076343539275982",
+      "Theta_A4star_at_q0_pow_minus10_85dps": "20.27109174637842839920240362089505167787561799923755699262941100508374570553364028696"
+    },
+    "exhaustive_six_rank4_lattice_comparison": [
+      {
+        "lattice": "A4*",
+        "minimal_norm_sq_exact": "4/5",
+        "gram_det_exact": "1/5",
+        "covering_radius_sq_exact": "2/5",
+        "covering_radius_85dps": "0.6324555320336758663997787088865437067439110278650433653715009705585188877278476442688",
+        "kissing_number": 10,
+        "voronoi_facets": 30,
+        "weyl_order": 120,
+        "aut_order": 240,
+        "bring_s5_compatible": true,
+        "irred_sm_levi_a2_plus_a1": true,
+        "carries_chiral_5_plus_10_matter": true,
+        "f8_sin2_thetaW_UV": "3/8",
+        "f8_cartan_a5": "3/4",
+        "casimir_quartic_spread": "5/12",
+        "normalized_kurtosis_spread": "25/12",
+        "packing_density_Delta_85dps": "0.4413821270373381062068769848516025172876540449080917899638233763535485027739893798021",
+        "covering_density_Theta_85dps": "1.765528508149352424827507939406410069150616179632367159855293505414194011095957519208",
+        "theta_series_at_e_minus_pi_85dps": "2.319817368750123829179027020271446783697950481000297449082969892737428298914859190482"
+      },
+      {
+        "lattice": "D4",
+        "minimal_norm_sq_exact": "2",
+        "gram_det_exact": "4",
+        "covering_radius_sq_exact": "1",
+        "covering_radius_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "kissing_number": 24,
+        "voronoi_facets": 24,
+        "weyl_order": 192,
+        "aut_order": 1152,
+        "bring_s5_compatible": false,
+        "irred_sm_levi_a2_plus_a1": false,
+        "carries_chiral_5_plus_10_matter": false,
+        "f8_sin2_thetaW_UV": "N/A (no A2+A1 Levi)",
+        "f8_cartan_a5": "N/A",
+        "casimir_quartic_spread": "0 (4-design)",
+        "normalized_kurtosis_spread": "0",
+        "packing_density_Delta_85dps": "0.6168502750680849136771556874922594459571062129525494141508343360137528014012003276876",
+        "covering_density_Theta_85dps": "2.467401100272339654708622749969037783828424851810197656603337344055011205604801310750",
+        "theta_series_at_e_minus_pi_85dps": "1.044902947264257644388184695244026181993110913136713409230711223910243009431277473009"
+      },
+      {
+        "lattice": "A2+A2",
+        "minimal_norm_sq_exact": "2",
+        "gram_det_exact": "9",
+        "covering_radius_sq_exact": "4/3",
+        "covering_radius_85dps": "1.154700538379251529018297561003914911295203502540253752037204652967955344605866691387",
+        "kissing_number": 12,
+        "voronoi_facets": 12,
+        "weyl_order": 36,
+        "aut_order": 288,
+        "bring_s5_compatible": false,
+        "irred_sm_levi_a2_plus_a1": false,
+        "carries_chiral_5_plus_10_matter": false,
+        "f8_sin2_thetaW_UV": "3/16 or 1/4 (!= 3/8)",
+        "f8_cartan_a5": "N/A",
+        "casimir_quartic_spread": "reducible",
+        "normalized_kurtosis_spread": "3/2",
+        "packing_density_Delta_85dps": "0.4112335167120566091181037916615062973047374753016996094338895573425018676008002184584",
+        "covering_density_Theta_85dps": "2.924327229952402553728738074037378114167022046589863889307659074435568836272357109038",
+        "theta_series_at_e_minus_pi_85dps": "1.022534936277472513373605063901189969777163493026107090953727109289915135891994275233"
+      },
+      {
+        "lattice": "A4",
+        "minimal_norm_sq_exact": "2",
+        "gram_det_exact": "5",
+        "covering_radius_sq_exact": "6/5",
+        "covering_radius_85dps": "1.095445115010332226913939565601604267905489389995966508453788899464986554245445467602",
+        "kissing_number": 20,
+        "voronoi_facets": 30,
+        "weyl_order": 120,
+        "aut_order": 240,
+        "bring_s5_compatible": true,
+        "irred_sm_levi_a2_plus_a1": true,
+        "carries_chiral_5_plus_10_matter": false,
+        "f8_sin2_thetaW_UV": "adjoint only (0 matter)",
+        "f8_cartan_a5": "adjoint only",
+        "casimir_quartic_spread": "5/12",
+        "normalized_kurtosis_spread": "5/6",
+        "packing_density_Delta_85dps": "0.5517276587966726327585962310645031466095675561351147374547792204419356284674867247526",
+        "covering_density_Theta_85dps": "3.177951314668834364689514290931538124471109123338260887739528309745549219972723534575",
+        "theta_series_at_e_minus_pi_85dps": "1.037453866381994645532838598430495579898524836871898835170412100647541312827887173857"
+      },
+      {
+        "lattice": "A3+Z",
+        "minimal_norm_sq_exact": "1",
+        "gram_det_exact": "4",
+        "covering_radius_sq_exact": "5/4",
+        "covering_radius_85dps": "1.118033988749894848204586834365638117720309179805762862135448622705260462818902449707",
+        "kissing_number": 2,
+        "voronoi_facets": 14,
+        "weyl_order": 24,
+        "aut_order": 96,
+        "bring_s5_compatible": false,
+        "irred_sm_levi_a2_plus_a1": false,
+        "carries_chiral_5_plus_10_matter": false,
+        "f8_sin2_thetaW_UV": "N/A (no A2+A1 Levi)",
+        "f8_cartan_a5": "N/A",
+        "casimir_quartic_spread": "fails 2nd-moment isotropy",
+        "normalized_kurtosis_spread": "anisotropic",
+        "packing_density_Delta_85dps": "0.1542125687670212284192889218730648614892765532381373535377085840034382003503000819219",
+        "covering_density_Theta_85dps": "3.855314219175530710482223046826621537231913830953433838442714600085955008757502048048",
+        "theta_series_at_e_minus_pi_85dps": "1.110803971300827838436252283466133039571905075538188140016352312626963929493170341981"
+      },
+      {
+        "lattice": "Z4",
+        "minimal_norm_sq_exact": "1",
+        "gram_det_exact": "1",
+        "covering_radius_sq_exact": "1",
+        "covering_radius_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "kissing_number": 8,
+        "voronoi_facets": 8,
+        "weyl_order": 16,
+        "aut_order": 384,
+        "bring_s5_compatible": false,
+        "irred_sm_levi_a2_plus_a1": false,
+        "carries_chiral_5_plus_10_matter": false,
+        "f8_sin2_thetaW_UV": "N/A (abelian)",
+        "f8_cartan_a5": "N/A",
+        "casimir_quartic_spread": "3/4",
+        "normalized_kurtosis_spread": "3",
+        "packing_density_Delta_85dps": "0.3084251375340424568385778437461297229785531064762747070754171680068764007006001638438",
+        "covering_density_Theta_85dps": "4.934802200544679309417245499938075567656849703620395313206674688110022411209602621501",
+        "theta_series_at_e_minus_pi_85dps": "1.393203929685676859184246260325368242657481217515617878974281631880324012575036630679"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published mathematical lattice constants & PDG 2024 electroweak measurements strictly isolated on the comparison boundary; ZERO external inputs enter any QOU derivation or classification theorem.",
+      "benchmarks": [
+        {
+          "name": "4D lattice packing, covering, theta series & Voronoi polytopes",
+          "citation": "Conway & Sloane, Sphere Packings, Lattices and Groups (3rd ed., Springer, 1999), Ch. 4 & Ch. 21; Delone & Ryskov (1963)",
+          "benchmark_value": "A_4* is the unique globally thinnest 4D covering lattice (Theta = 2 pi^2 / (5 sqrt(5)) = 1.765529); D_4 is the densest 4D lattice packing (Delta = pi^2/16 = 0.616850)"
+        },
+        {
+          "name": "SU(5) Georgi-Glashow fundamental 5-bar + 10 anomaly-free unification",
+          "citation": "H. Georgi & S. L. Glashow, Phys. Rev. Lett. 32 (1974) 438",
+          "benchmark_value": "sin^2(theta_W)(M_U) = tr(T_3^2)/tr(Q^2) = (1/2)/(4/3) = 3/8 = 0.375"
+        },
+        {
+          "name": "PDG 2024 electroweak mixing angle & gauge couplings at M_Z (IR reference context only)",
+          "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+          "benchmark_value": "sin^2(theta_W)(M_Z, MS-bar) = 0.23129(4), alpha^-1(M_Z) = 127.951(9), alpha_s(M_Z) = 0.1180(9)"
+        }
+      ]
+    },
+    "assertion_summary": [
+      {
+        "name": "sympy_all_18_lattice_classification_and_f8_identities_zero_defect",
+        "passed": true,
+        "detail": "18/18 exact SymPy identities verified with 0 defect"
+      },
+      {
+        "name": "a4_star_unique_survivor_across_all_6_rank4_lattices",
+        "passed": true,
+        "detail": "Unique survivor: A4* (5|240, A2+A1 Levi, carries 5+10 chiral weights, 30 Voronoi facets)"
+      },
+      {
+        "name": "global_6_lattice_covering_density_strict_total_order",
+        "passed": true,
+        "detail": "Theta(A4*)=1.7655285081494 < D4 < A2+A2 < A4 < A3+Z < Z4=4.9348022005447, A4/A4*-9/5=2.5379418373156e-116"
+      },
+      {
+        "name": "exact_115dps_poisson_theta_duality_a4_a4star_and_d4_d4star",
+        "passed": true,
+        "detail": "|Theta(A4*)-sqrt(5)Theta(A4)|=2.2841476535841e-114, |Theta(D4*)-2Theta(D4)|=2.0303534698525e-115"
+      },
+      {
+        "name": "f8_split_levi_branch2_theta_L_lock_at_q0",
+        "passed": true,
+        "detail": "theta_L(q_0)=q_0^(6/5)=1.1333851521379 > 1, |theta_L^5 - q_0^6|=1.3641437375572e-115"
+      },
+      {
+        "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+        "passed": true,
+        "detail": "max_arb_rad=9.6725400176045e-114, max_flint_vs_mpmath_diff=3.7561539192272e-114"
+      }
+    ],
+    "elapsed_ms": 2511
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

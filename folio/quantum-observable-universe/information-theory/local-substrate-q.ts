@@ -11,7 +11,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Experimental.local_aether_q_unique_root",
     validation: "not_checked",
   },
-  title: "Local Value of the Aether Parameter",
+  title: "Local Value of the Aether Deformation Parameter",
   uses: [
     "rem:photonic-hall",
   ],
