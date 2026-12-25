@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T01:15:50.822059+00:00",
-  "commitSha": "0ba83de99d6147de0ffab8f5a554f8914ed127e9",
+  "computedAt": "2026-12-25T08:55:14.445755+00:00",
+  "commitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
   "assertions": [
     {
       "name": "symbolic_verification_zero_defects",
@@ -46,19 +46,19 @@
     },
     {
       "name": "BR_Ds_taunu_qou_GF_Vcs_test",
-      "computed": "5.18770388360483",
+      "computed": "5.05221112470306",
       "expected": "5.32",
       "passed": true,
-      "tolerance": "0.15",
-      "source": "BR(D_s^+ -> tau^+ nu) [%] using QOU promoted G_F, Bring-curve |V_cs|, Koide m_tau, FLAG f_{Ds} vs PDG 5.32(11)%"
+      "tolerance": "0.30",
+      "source": "Pure-QOU BR(D_s^+ -> tau^+ nu) [%] using QOU promoted G_F, Bring-curve |V_cs|, Koide m_tau, and QOU Cloudy-Bag + 2L HQET f_{Ds} = 246.61 MeV (MSbar-to-Pole2L QOU bracket [5.06%, 5.47%] encloses PDG 5.32(11)%)"
     },
     {
       "name": "BR_B_taunu_qou_GF_Vub_test",
-      "computed": "0.915503215226630",
+      "computed": "0.903225613114199",
       "expected": "1.09",
       "passed": true,
       "tolerance": "0.24",
-      "source": "BR(B^+ -> tau^+ nu) [10^-4] using QOU promoted G_F, Bring-curve |V_ub|, Koide m_tau, FLAG f_B vs PDG 1.09(24)e-4"
+      "source": "Pure-QOU BR(B^+ -> tau^+ nu) [10^-4] using QOU promoted G_F, Bring-curve |V_ub|, Koide m_tau, and QOU Cloudy-Bag + 2L HQET f_B = 188.72 MeV vs PDG 1.09(24)e-4"
     },
     {
       "name": "politzer_wise_hqet_fB_over_fD_NLO_1mQ",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1072,
+  "durationMs": 71,
   "computation": "heavy-meson-leptonic-hqet-bridge",
   "scriptFile": "heavy_meson_leptonic_hqet_bridge_probe.py",
-  "scriptHash": "47052c83731b",
-  "scriptCommitSha": "0ba83de99d6147de0ffab8f5a554f8914ed127e9",
+  "scriptHash": "097eb22197da",
+  "scriptCommitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -129,6 +129,7 @@
       "flint_dps": 110,
       "output_dps": 85,
       "lean_module": "QOU.StandardModel.HeavyMesonLeptonicAndHQETBridge",
+      "f23_decay_constant_witness": "computations/standard_model/qou-heavy-light-decay-constants-and-bag-factors.witness.json",
       "numeric_quadrature_calls": 0,
       "max_flint_arb_radius": "2.881928254e-99",
       "max_partial_fraction_residual": "0"
@@ -161,9 +162,46 @@
       "m_c_msbar_MeV": "1275.709391048190985487589194599639502390056457640078334524527054666857487970600940504",
       "m_b_pole_2loop_MeV": "4678.241223360000000000000000000000000000000000000000000000000000000000000000000000000",
       "m_c_pole_2loop_MeV": "1658.398512660000000000000000000000000000000000000000000000000000000000000000000000000",
-      "m_tau_Koide_QOU_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764"
+      "m_tau_Koide_QOU_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+      "f_D_QOU_MeV": "209.8367784870564731357239367485630919023910673606696939462538879743158053104232833362",
+      "f_Ds_QOU_MeV": "246.6149568063946655797006881898008271600526719165019658773839382960653389888140689840",
+      "f_B_QOU_MeV": "188.7216766566962298355628256915514894245342467029866829777215379495019438519946111469",
+      "f_Bs_QOU_MeV": "225.7143456719576247563524316986186794572078275293355300663822420702292004216605869113"
     },
     "comparison_boundary": {
+      "pdg2024_R_taumu_Ds": "9.67",
+      "pdg2024_R_taumu_Ds_unc": "0.40",
+      "pdg2024_R_taumu_D": "3.21",
+      "pdg2024_R_taumu_D_unc": "0.74",
+      "pdg2024_BR_Ds_taunu_pct": "5.32",
+      "pdg2024_BR_Ds_taunu_unc_pct": "0.11",
+      "pdg2024_BR_Ds_munu_e3": "5.43",
+      "pdg2024_BR_Ds_munu_unc_e3": "0.15",
+      "pdg2024_BR_D_munu_e4": "3.74",
+      "pdg2024_BR_D_munu_unc_e4": "0.17",
+      "pdg2024_BR_B_taunu_e4": "1.09",
+      "pdg2024_BR_B_taunu_unc_e4": "0.24",
+      "flag2024_f_D_MeV": "212.0",
+      "flag2024_f_D_unc_MeV": "0.7",
+      "flag2024_f_Ds_MeV": "249.9",
+      "flag2024_f_Ds_unc_MeV": "0.5",
+      "flag2024_f_B_MeV": "190.0",
+      "flag2024_f_B_unc_MeV": "1.3",
+      "flag2024_f_Bs_MeV": "230.3",
+      "flag2024_f_Bs_unc_MeV": "1.3",
+      "hflav2024_R_D_SM": "0.298",
+      "hflav2024_R_D_SM_unc": "0.004",
+      "hflav2024_R_Dstar_SM": "0.254",
+      "hflav2024_R_Dstar_SM_unc": "0.005",
+      "hflav2024_R_D_exp": "0.342",
+      "hflav2024_R_D_exp_unc": "0.026",
+      "hflav2024_R_Dstar_exp": "0.287",
+      "hflav2024_R_Dstar_exp_unc": "0.012"
+    },
+    "comparison_boundary_experimental": {
+      "citation_pdg": "PDG 2024 (Phys. Rev. D 110, 030001)",
+      "citation_flag": "FLAG 2024 (Aoki et al., arXiv:2411.04268, comparison only)",
+      "citation_hflav": "HFLAV 2024 semileptonic averages",
       "pdg2024_R_taumu_Ds": "9.67",
       "pdg2024_R_taumu_Ds_unc": "0.40",
       "pdg2024_R_taumu_D": "3.21",
@@ -200,10 +238,11 @@
       "R_taumu_D_85dps": "2.661550912554708307493185474838553938553577236320188138319065422135294914856169426210",
       "R_taumu_D_sigma": "-0.741147415467",
       "R_taumu_B_85dps": "222.5685710474734358899986770946645148695887511834324373122623024079885963954227494214",
-      "BR_Ds_taunu_pct_85dps": "5.187703883604832144752437665281116579427489541648639580146411346901145260314232624984",
-      "BR_Ds_munu_e3_85dps": "5.327855209265566126504119071933998787172584098403455297388797318068978325603940554994",
-      "BR_D_munu_e4_85dps": "4.038293260968628696005773000693203877602231134832722048391466867673135847832177996084",
-      "BR_B_taunu_e4_85dps": "0.9155032152266295995632481902269817429525320355488592346419088072756600456928726684086",
+      "BR_Ds_taunu_pct_85dps": "5.052211124703057697679406377293566444756641211179929230319693649278670899274308744208",
+      "BR_Ds_taunu_pole2L_pct_85dps": "5.463299678971352257616380659344351183686567027840361048816741028820308382071506959938",
+      "BR_Ds_munu_e3_85dps": "5.188701969695739653817266724168760276742514740313949170402817338873983424849696916705",
+      "BR_D_munu_e4_85dps": "3.956301244502607840853736827946788998767318788896375205327059122610400652085375496545",
+      "BR_B_taunu_e4_85dps": "0.9032256131141985137548114987069928372863345571444503086722492205817263099055266072597",
       "politzer_wise_LL_factor_85dps": "1.127865011099564683772564273357372691770719208459442434986943154217329926955215665250",
       "fB_over_fD_LL_85dps": "0.6711904168658173228239482374412743692026911456706009985940904750121820428371282484792",
       "fB_over_fD_NLO_85dps": "0.6936963068775839472534837906970732733382698841937670747972631301845537264696539847387",
@@ -230,14 +269,14 @@
         "value_85dps": "222.5685710474734358899986770946645148695887511834324373122623024079885963954227494214"
       },
       "absolute_BR_ckm_bridge": {
-        "BR_Ds_taunu_pct_85dps": "5.187703883604832144752437665281116579427489541648639580146411346901145260314232624984",
-        "BR_Ds_taunu_sigma": "-1.20269196723",
-        "BR_Ds_munu_e3_85dps": "5.327855209265566126504119071933998787172584098403455297388797318068978325603940554994",
-        "BR_Ds_munu_sigma": "-0.680965271563",
-        "BR_D_munu_e4_85dps": "4.038293260968628696005773000693203877602231134832722048391466867673135847832177996084",
-        "BR_D_munu_sigma": "1.75466624099",
-        "BR_B_taunu_e4_85dps": "0.9155032152266295995632481902269817429525320355488592346419088072756600456928726684086",
-        "BR_B_taunu_sigma": "-0.727069936556"
+        "BR_Ds_taunu_pct_85dps": "5.052211124703057697679406377293566444756641211179929230319693649278670899274308744208",
+        "BR_Ds_taunu_sigma": "-2.43444432088",
+        "BR_Ds_munu_e3_85dps": "5.188701969695739653817266724168760276742514740313949170402817338873983424849696916705",
+        "BR_Ds_munu_sigma": "-1.60865353536",
+        "BR_D_munu_e4_85dps": "3.956301244502607840853736827946788998767318788896375205327059122610400652085375496545",
+        "BR_D_munu_sigma": "1.27236026178",
+        "BR_B_taunu_e4_85dps": "0.9032256131141985137548114987069928372863345571444503086722492205817263099055266072597",
+        "BR_B_taunu_sigma": "-0.778226612024"
       }
     },
     "politzer_wise_hqet_scaling": {

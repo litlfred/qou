@@ -220,6 +220,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     eta_w = json.loads(
         (_ROOT / "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json").read_text()
     )
+    sub_w = json.loads(
+        (_ROOT / "computations/standard_model/qou-substrate-metrology-and-chiral-continuum-bridge.witness.json").read_text()
+    )
 
     alpha_inv_formC_str = alp_w["data"]["fsc3_dyson_all_orders_resummation"]["local_ambient_patch_q0_evaluation"][
         "A_resum_all_orders_dyson"
@@ -229,6 +232,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # Zero-fit FKS angle from chi1_borromean_cav + y_NLO_constituent_qou (index 1, phi_P = 39.4067 deg)
     phi_P_deg_str = fks_grid[1]["phi_P_deg"]
     bar_arms = bar_w["data"]["zero_fit_baryon_moment_arms"]["arms"]
+    sub_p2 = sub_w["data"]["pillar2_chiral_sum_rules_and_vmd_85dps"]
 
     q0_mp_str = fmt(q_at(FLINT_DPS), FLINT_DPS)
 
@@ -464,6 +468,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         all_kstar0_brighter = int(all(v["ratios"]["Kstar0_strictly_brighter_than_Kstarp"] for v in m1_arms_report.values()))
 
+        alpha_sub = arb(sub_w["data"]["upstream_qou_substrate_inputs_85dps"]["alpha_formC"])
+        err_sub_vmd = max(
+            abs(g_rho_ksrf1 / arb(sub_p2["g_rho_kinematic_mrho_arm"]) - one),
+            abs(G_rho_pipi_ksrf1 / arb(sub_p2["Gamma_rho_pipi_kinematic_arm_MeV"]) - one),
+            abs((G_rho_ee_ksrf1_kev / alpha_em**2) / (arb(sub_p2["Gamma_rho_ee_kinematic_arm_keV"]) / alpha_sub**2) - one),
+        )
         assertions = [
             {
                 "name": "stage_t2_symbolic_10_identities_zero_defects",
@@ -478,6 +488,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "expected": "0",
                 "tolerance": "1e-95",
                 "source": "Exact g_rho elimination in KSRF leptonic width, Sakurai hadronic-leptonic product, and omega-phi trace invariance",
+            },
+            {
+                "name": "qou_chiral_sum_rule_substrate_bridge_matches_to_1e_minus_80",
+                "computed": err_sub_vmd.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 WSR-1/WSR-2/VMD derivation of m_rho^2 = 2 g_rho^2 f_pi^2)",
             },
             {
                 "name": "ksrf1_rho_to_pipi_width_within_3pct_of_PDG",
@@ -558,6 +575,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "q0Anchor": "proton",
                 "engine": "flint.arb",
                 "lean_module": "QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge",
+                "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+                "f29_wave1_substrate_bridge": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+                "f29_wave1_substrate_max_rel_err": err_sub_vmd.str(8, radius=False),
                 "flint_working_dps": FLINT_DPS,
                 "output_dps": OUT_DPS,
                 "numeric_quadrature_calls": 0,

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T04:06:49.831157+00:00",
-  "commitSha": "6cdf4357bb646b3894d76f3efbfe4004a8dab923",
+  "computedAt": "2026-12-25T08:34:47.943455+00:00",
+  "commitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "assertions": [
     {
       "name": "stage_t2_symbolic_10_identities_zero_defects",
@@ -19,6 +19,14 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Exact g_rho elimination in KSRF leptonic width, Sakurai hadronic-leptonic product, and omega-phi trace invariance"
+    },
+    {
+      "name": "qou_chiral_sum_rule_substrate_bridge_matches_to_1e_minus_80",
+      "computed": "2.287260014e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 WSR-1/WSR-2/VMD derivation of m_rho^2 = 2 g_rho^2 f_pi^2)"
     },
     {
       "name": "ksrf1_rho_to_pipi_width_within_3pct_of_PDG",
@@ -102,11 +110,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 55,
   "computation": "vector-meson-leptonic-radiative-and-ksrf-bridge",
   "scriptFile": "vector_meson_leptonic_radiative_and_ksrf_probe.py",
-  "scriptHash": "3a1cdd1758cc",
-  "scriptCommitSha": "6cdf4357bb646b3894d76f3efbfe4004a8dab923",
+  "scriptHash": "952e1eb23336",
+  "scriptCommitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -144,6 +152,9 @@
       "q0Anchor": "proton",
       "engine": "flint.arb",
       "lean_module": "QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+      "f29_wave1_substrate_bridge": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+      "f29_wave1_substrate_max_rel_err": "2.2872600e-85",
       "flint_working_dps": 105,
       "output_dps": 85,
       "numeric_quadrature_calls": 0,

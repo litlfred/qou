@@ -203,6 +203,27 @@ def verify_stage_t2_symbolic() -> dict[str, str]:
     }
 
 
+def run_alpha_s_2loop_arb(
+    as_ref: flint.arb, mu_ref: flint.arb, mu_target: flint.arb, nf: int
+) -> flint.arb:
+    """Exact 2-loop QCD coupling evolution in flint.arb."""
+    arb = flint.arb
+    pi_a = arb.pi()
+    one_a, two_a = arb(1), arb(2)
+    b0 = arb(33 - 2 * nf) / arb(12)
+    b1 = arb(153 - 19 * nf) / (two_a * arb(33 - 2 * nf))
+    a_r = as_ref / pi_a
+    t = two_a * (mu_target / mu_ref).log()
+    target = one_a / a_r + b1 * (a_r / (one_a + b1 * a_r)).log() + b0 * t
+    a = one_a / (one_a / a_r + b0 * t)
+    for _ in range(16):
+        a = a.mid()
+        fa = one_a / a + b1 * (a / (one_a + b1 * a)).log() - target
+        dfa = -one_a / (a * a) + b1 / (a * (one_a + b1 * a))
+        a = a - fa / dfa
+    return a * pi_a
+
+
 def main() -> None:
     prev_flint_dps = flint.ctx.dps
     try:
@@ -211,13 +232,15 @@ def main() -> None:
             # 1. Exact SymPy Stage-T2 checks
             sym_checks = verify_stage_t2_symbolic()
 
-            # 2. Load 6 merged upstream QOU witnesses (proton anchor, zero fit)
+            # 2. Load merged upstream QOU witnesses (proton anchor, zero fit)
             atlas = load_json("computations/master-atlas-80dps.witness.json")
             w18 = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
             bm_w = load_json("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json")
             kd_w = load_json("computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json")
             hk_w = load_json("computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json")
             sf_w = load_json("computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json")
+            ew_w = load_json("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json")
+            hq_w = load_json("computations/standard_model/heavy-quark-unification-rg.witness.json")
 
             q0_proton = mp.mpf(atlas["data"]["anchors"]["q0_proton_80dps"])
 
@@ -244,6 +267,22 @@ def main() -> None:
             bm_by_id = {
                 a["arm_id"]: a for a in bm_w["data"]["fcnc_predictions_across_ckm_arms"]["arms"]
             }
+
+            # Pure-QOU short-distance Delta I = 1/2 QCD RG enhancement C_-(m_c)/C_+(m_c)
+            M_W_planch_GeV = arb(ew_w["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
+            M_Z_GeV = arb(hq_w["data"]["qou_derived_scales_and_couplings"]["M_Z_GeV_85dps"])
+            alpha_s_MZ = arb(hq_w["data"]["qou_derived_scales_and_couplings"]["alpha_s_MZ_type_b_midpoint_85dps"])
+            hq18 = w18["data"]["heavy_quark_pole_running_and_f11_f15_bridge"]["pole_to_msbar_renormalon_hierarchy"]
+            m_b_msbar = arb(hq18["bottom_k7"]["m_msbar_gev_85dps"])
+            m_c_msbar = arb(hq18["charm_k7_F11"]["m_msbar_gev_85dps"])
+            as_MW = run_alpha_s_2loop_arb(alpha_s_MZ, M_Z_GeV, M_W_planch_GeV, nf=5)
+            as_mb = run_alpha_s_2loop_arb(alpha_s_MZ, M_Z_GeV, m_b_msbar, nf=5)
+            as_mc = run_alpha_s_2loop_arb(as_mb, m_b_msbar, m_c_msbar, nf=4)
+            eta5_qou = as_MW / as_mb
+            eta4_qou = as_mb / as_mc
+            C_plus_mc_qou = (eta5_qou ** (six / arb(23))) * (eta4_qou ** (six / arb(25)))
+            C_minus_mc_qou = (eta5_qou ** (-arb(12) / arb(23))) * (eta4_qou ** (-arb(12) / arb(25)))
+            delta_i_half_qou_rg_ratio = C_minus_mc_qou / C_plus_mc_qou
 
             # Physical masses, lifetimes & comparison-boundary benchmarks
             hbar_MeV_s = arb(EXP_BOUNDARY["hbar_MeV_s"])
@@ -278,7 +317,7 @@ def main() -> None:
             # Cirigliano amplitudes (MeV -> GeV via * 1e-3)
             A2_cir_MeV = (two / three) * M_p0_sq.sqrt()
             A0_cir_MeV = ((two / three) * (M_pm_sq + M_00_sq / two) - A2_cir_MeV * A2_cir_MeV).sqrt()
-            # Orthonormal RBC/UKQCD / Buras amplitudes: A_I^{RBC} = sqrt(3/2) * A_I^{Cir}
+            # Orthonormal RBC/UKQCD (PRD 102, 054509 (2020)) isospin-basis amplitudes: A_I^{RBC} = sqrt(3/2) * A_I^{Cir}
             scale_rbc = (three / two).sqrt()
             ReA0_rbc_GeV = A0_cir_MeV * scale_rbc * arb("1e-3")
             ReA2_rbc_GeV = A2_cir_MeV * scale_rbc * arb("1e-3")
@@ -657,12 +696,28 @@ def main() -> None:
                 "flag",
                 f"Direct PDG (BR/tau)_K / (BR/tau)_pi = {arb_short(marciano_ratio_exp, 7)} vs PDG 1.3367",
             )
+            wb.add_assertion(
+                "qou_short_distance_delta_i_half_rg_enhancement_certified",
+                "0"
+                if (
+                    C_plus_mc_qou > arb(0)
+                    and C_plus_mc_qou < one
+                    and C_minus_mc_qou > one
+                    and delta_i_half_qou_rg_ratio > two
+                )
+                else "1",
+                "0",
+                "0",
+                "flag",
+                f"QOU 1L/2L QCD RG at M_W^Planch: C_+(m_c)={arb_short(C_plus_mc_qou, 6)}, "
+                f"C_-(m_c)={arb_short(C_minus_mc_qou, 6)}, C_-/C_+={arb_short(delta_i_half_qou_rg_ratio, 6)} (> 2)",
+            )
 
             # Data payload
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-13",
+                    "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
@@ -675,10 +730,12 @@ def main() -> None:
                         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
                         "computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json",
                         "computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json",
+                        "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+                        "computations/standard_model/heavy-quark-unification-rg.witness.json",
                     ],
                 },
             )
-            wb.add_data("comparison_boundary", EXP_BOUNDARY)
+            wb.add_data("comparison_boundary_experimental", EXP_BOUNDARY)
             wb.add_data("stage_t2_symbolic_verification", sym_checks)
             wb.add_data(
                 "k_pipi_isospin_and_delta_i_half",
@@ -694,6 +751,10 @@ def main() -> None:
                     "omega_inv_A0_over_A2_short": arb_short(omega_inv, 8),
                     "omega_A2_over_A0_short": arb_short(omega, 8),
                     "delta_i_half_rate_enhancement_A0_over_A2_sq": arb_short(rate_enhancement, 8),
+                    "qou_rg_C_plus_mc_85dps": arb_fmt(C_plus_mc_qou, OUT_DPS),
+                    "qou_rg_C_minus_mc_85dps": arb_fmt(C_minus_mc_qou, OUT_DPS),
+                    "qou_rg_delta_i_half_C_minus_over_C_plus_85dps": arb_fmt(delta_i_half_qou_rg_ratio, OUT_DPS),
+                    "qou_rg_delta_i_half_C_minus_over_C_plus_short": arb_short(delta_i_half_qou_rg_ratio, 8),
                     "delta0_minus_delta2_deg_short": arb_short(delta0_minus_delta2_deg, 7),
                     "R_pm_over_00_exp": arb_short(R_pm_over_00_exp, 8),
                     "R_pm_over_00_pure_half_with_ps": arb_short(R_pm_over_00_pure_half_ps, 8),
