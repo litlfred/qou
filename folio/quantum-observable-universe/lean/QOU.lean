@@ -12782,3 +12782,4 @@ import QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 import QOU.StandardModel.N5KoideQEDRunningScaleBridge
 import QOU.StandardModel.YeTauPatiSalamAndUVRGEBridge
 import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
+import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
