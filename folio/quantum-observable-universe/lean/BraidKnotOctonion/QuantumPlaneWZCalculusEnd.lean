@@ -282,18 +282,20 @@ and gives the Wess–Zumino relations `u du = q² du u`, `u dv = q dv u + (q² �
 satisfies the Leibniz rule (`dd_mul`).
 
 In the maximal prolongation, `Ω²` is `Ω¹ ⊗_A Ω¹` modulo the relations `Σ daᵢ ⊗ dbᵢ` with
-`Σ aᵢ dbᵢ = 0`. To see that `du ⊗ du` survives it is enough to give one map out of
-`Ω¹ × Ω¹` that is balanced, kills those relations, and does not kill `du ⊗ du`. The map
-`wedge` sends `ω ⊗ η` to `A³`, read as the coordinates on `du∧du, du∧dv, dv∧dv`, with
-`dv ∧ du = −q du∧dv`. It is balanced by construction (`wedge_balanced`). At `q² = −1` the
-second derivatives `∂_u²` and `∂_v²` vanish (`du_du`, `dv_dv`), and with `∂_v ∂_u = q ∂_u ∂_v`
-this gives `da ∧ db = D(a db)` for one additive map `D` (`wedge_dd`). So the relations are
-killed (`wedge_prolongation`), while `du ∧ du = (1, 0, 0) ≠ 0` over any nontrivial ring
-(`wedge_du_du`).
+`Σ aᵢ dbᵢ = 0`. These relations already form a sub-bimodule (Leibniz gives
+`Σ daᵢ bᵢ = d(Σ aᵢ bᵢ) − Σ aᵢ dbᵢ`), so to see that `du ⊗ du` survives it is enough to give one
+biadditive, balanced map out of `Ω¹ × Ω¹` that kills those relations and not `du ⊗ du`. The
+map `wedge` sends `ω ⊗ η` to `A³`, read as the coordinates on `du∧du, du∧dv, dv∧dv`, with
+`dv ∧ du = −q du∧dv`. It is biadditive (`wedge_add_left`, `wedge_add_right`) and balanced by
+construction (`wedge_balanced`). At `q² = −1` the second derivatives `∂_u²` and `∂_v²` vanish
+(`du_du`, `dv_dv`), and with `∂_v ∂_u = q ∂_u ∂_v` this gives `da ∧ db = D(a db)` for one
+additive map `D` (`wedge_dd`). So the relations are killed (`wedge_prolongation`), while
+`du ∧ du = (1, 0, 0)` is nonzero over any nontrivial ring (`wedge_du_du`). The forms are
+spanned by `A · dA` (`form_decomp`, `dd_rmul`), so this is a first-order calculus.
 
 For a general `q` the relation `d(u²) = (1 + q²) du u` forces `(1 + q²) du∧du = 0`, so
-`du ∧ du` dies whenever `1 + q²` is a unit. The case `q² = −1` is exactly the case where it
-can live, and it does.
+`du ∧ du` dies whenever `1 + q²` is a unit. Over a field, `q² = −1` is exactly the case where
+it can live, and it does.
 -/
 
 /-! ### The first-order calculus in right coordinates
@@ -377,6 +379,17 @@ theorem dd_mul (x y : P) :
   simp only at h2
   exact h2.symm
 
+/-- `(d x) y = d(x y) − x · d y`. -/
+theorem dd_rmul (x y : P) : ((dd x).1 * y, (dd x).2 * y) = dd (x * y) - lact x (dd y) := by
+  rw [dd_mul]
+  refine Prod.ext ?_ ?_ <;> simp [dd]
+
+/-- Every form is `du f + dv g`, and `du f = d(u f) − u · d f`, so the forms are spanned by
+`A · dA`: this is a first-order calculus. -/
+theorem form_decomp (ω : P × P) :
+    ω = ((dd (u : P)).1 * ω.1, (dd (u : P)).2 * ω.1) + ((dd (v : P)).1 * ω.2, (dd (v : P)).2 * ω.2) := by
+  simp [dd]
+
 /-! ### Second derivatives at `q² = −1` -/
 
 theorem du_du (hq : q ^ 2 = -1) (x : P) : du q (du q x) = 0 := by
@@ -431,6 +444,14 @@ theorem lact_v_dv : lact (v : P) (0, 1) = (0, q ^ 2 • v) := by
 noncomputable def wedge (ω η : P × P) : P × (P × P) :=
   ((lact ω.1 η).1, ((lact ω.1 η).2 - q • (lact ω.2 η).1, (lact ω.2 η).2))
 
+theorem wedge_add_left (ω θ η : P × P) : wedge (ω + θ) η = wedge ω η + wedge θ η := by
+  simp only [wedge, Prod.fst_add, Prod.snd_add, lact_add_left, smul_add, Prod.mk_add_mk]
+  congr 2; abel
+
+theorem wedge_add_right (ω η θ : P × P) : wedge ω (η + θ) = wedge ω η + wedge ω θ := by
+  simp only [wedge, lact_add, Prod.fst_add, Prod.snd_add, smul_add, Prod.mk_add_mk]
+  congr 2; abel
+
 /-- The wedge is balanced: `(ω·a) ∧ η = ω ∧ (a·η)`. -/
 theorem wedge_balanced (ω : P × P) (a : P) (η : P × P) :
     wedge (ω.1 * a, ω.2 * a) η = wedge ω (lact a η) := by
@@ -471,7 +492,7 @@ theorem wedge_prolongation (hq : q ^ 2 = -1) {ι : Type*} (s : Finset ι) (a b :
   simp only [wedge_dd hq]
   rw [← hD, h, D2_zero]
 
-theorem one_ne_zero_P [Nontrivial R] : (1 : P) ≠ 0 := by
+theorem qplane_one_ne_zero [Nontrivial R] : (1 : P) ≠ 0 := by
   intro h
   have := congrArg (liftP (q := q) (0 : R) 0 (by simp)) h
   simp at this
@@ -480,6 +501,6 @@ theorem one_ne_zero_P [Nontrivial R] : (1 : P) ≠ 0 := by
 theorem wedge_du_du [Nontrivial R] : wedge (dd (u : P)) (dd u) ≠ 0 := by
   simp only [dd, du_u, dv_u, wedge, lact_one, lact_zero_left]
   intro h
-  exact one_ne_zero_P (congrArg Prod.fst h)
+  exact qplane_one_ne_zero (congrArg Prod.fst h)
 
 end QOU.QuantumGroup.QuantumPlaneWZ
