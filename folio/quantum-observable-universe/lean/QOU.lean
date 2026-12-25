@@ -2114,6 +2114,12 @@ import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
 import QOU.Confinement.AtomicityTangentForm
+import QOU.Confinement.LieRankEquiv
+import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.SkewAdjointRankEnd
+import QOU.Confinement.SkewAdjointRankHyperbolic
+import QOU.Confinement.RankGroupLieEnd
+import QOU.Confinement.CommutantDimension
 import QOU.Confinement.AtomicityBridgeFromSelfDuality
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
