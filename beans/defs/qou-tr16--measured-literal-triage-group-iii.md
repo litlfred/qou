@@ -9,7 +9,7 @@ tags:
     - fit-audit-2026-12-25
     - antigravity-swarm
 created_at: 2026-12-25T16:08:12Z
-updated_at: 2026-12-25T16:47:15Z
+updated_at: 2026-12-25T16:49:32Z
 parent: qou-myts
 ---
 Triage of the warn-only measured-literal audit (PR #19316). Full table: /mnt/project-files/ntable-fit-audit-2026-12-25/triage-216.md (project files). Groups: I declared (Cal_e, Cal_q, Cal_pi, F26/F27 External input) 63 files; II comparison only 20; III undeclared measured value inside a predicted number 133 (tier 1: 31, tier 2: 45, tier 3: 57). No number or row changed.
@@ -38,3 +38,11 @@ Owner card posted; NO repo change until Carl taps. Comparison-dict evasion now a
 - Selection by match flagged only: #38, #61, #71, #75, #85.
 - Owners: F22 lineage (no QOU M_Z on main), F2/F6 PDG couplings, AME S_n, lattice T_c, m_pi0/eta, Gamma_ee.
 No repo change; waiting on the owner's card for the tier-1 set.
+
+14 NEW measured-literal findings on main (probes added after the baseline; left visible, baseline not grown):
+- PR #19284 (antigravity wave12 muon/N34/qk25/4-fermion/Cal_q): gauge_yukawa_four_fermion_closure, muon_gap_borel_pade_and_hvp_scheme, muon_proton_gap_triangulation_and_radiative, proton_alpha_radiative_stability_and_triangulation_lock, proton_free_end_to_end_mass_ladder
+- PR #19314 (antigravity wave13 F7/F4/qd25/F11r/N28ct): muon_qed_ew_and_figure_eight_framing, n28_linearized_graviton_dispersion_and_ct, n5_koide_s3_circulant_and_radiative_stability, qou_qd25_down_sector_lr_running, qtower_sduality_and_saddle_amplitude
+- PR #19323 (antigravity wave14 N18/N32/optionA/F6/N70): down_sector_optionA_threshold_ckm, n70_bring_tower_ceiling_and_majorana_parity
+- PR #19362 (antigravity wave15 N28/N47/N12/F9/BBN): f9_ckm_unitarity_triangle_and_fcnc
+- PR #19330 (Claude dn2m thread): dn2m_stage19_c1bp_qbeta
+Owner cards posted 2026-12-25 ~16:55Z: tier-2/3 labels (extend _EXTERNAL_F_TAGS to F22/F23/F25/F30 + relabel the rest) and the five selection-by-miss files (#38, #61, #71, #75, #85; /mnt/project-files/ntable-fit-audit-2026-12-25/selection-by-miss-five.md).
