@@ -3459,6 +3459,7 @@ import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
 import QOU.MassTheory.BreitWheelerProduct
 import QOU.MassTheory.BridgeAAetherInstance
+import QOU.MassTheory.HyperbolicPathConcat
 import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAActionSector
