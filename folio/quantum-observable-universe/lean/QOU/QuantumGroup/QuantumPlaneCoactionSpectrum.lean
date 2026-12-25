@@ -40,6 +40,10 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
 * `mc_mem_W`, `mc_middle_mem`: the two torus weights of the PBW monomials. The `j`-th
   coefficient of `x^a y^b` has weight `(a − j, j − b)`, so the middle coefficient of `x^l y^l`
   is a polynomial in `ζ = βγ`, for every `l`.
+* `W_le`, `mc_entry`: every weight piece is one PBW monomial times a polynomial in `ζ`. So the
+  `j`-th coefficient of `x^a y^b` is `pbwMono (a − j, (j − b)⁺, (b − j)⁺) · P(ζ)`, every entry.
+* `counit_mc`, `mc_middle_normalised`: `ε(t_{ab,j}) = [j = b]`, and over such a domain
+  `p_l(0) ≠ 0` and `p_l(0) · mc l l l = p_l(ζ)`: the scalar is `1 / p_l(0)`.
 * `ev_injective`, `mc_middle_eq_smul_jacobiPoly`: over a domain with `q²` not a root of unity,
   `b · mc l l l = c · p_l(ζ)` with `b ≠ 0`. Over a field the degree-`2l` zero-weight matrix
   coefficient is a scalar multiple of the little q-Jacobi polynomial `p_l(ζ)`, every `l`.
@@ -48,10 +52,9 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
 
 ## Not established here
 
-* The value of the scalar `c` (Koornwinder's normalisation of the matrix coefficient;
-  Vaksman–Soibelman 1988; Koornwinder 1989; Masuda et al. 1991).
-* The `q`-Krawtchouk polynomials (Clebsch–Gordan / matrix elements at group-like points): cited,
-  not formalised.
+* The identification of the polynomial `P` in `mc_entry` off the middle weight with the
+  little q-Jacobi polynomial of shifted parameters (Koornwinder 1989; Masuda et al. 1991).
+* The `q`-Krawtchouk side (a twisted primitive on the degree-`N` plane) is treated separately.
 
 Everything is algebraic. No empirical value enters any proof.
 -/
@@ -758,6 +761,48 @@ theorem W_zero_le {x : O} (hx : InW q 0 0 x) : ∃ P : R[X], Polynomial.aeval (z
 theorem mc_middle_mem (l : ℕ) :
     ∃ P : R[X], Polynomial.aeval (zetaB q) P = mc (q := q) l l l := by
   exact W_zero_le q (mem_W_of_eq q (mc_mem_W q l l l) (by omega) (by omega))
+
+theorem monoY_add_diag (b c m : ℕ) :
+    monoY q (b + m) (c + m) = monoY (R := R) q b c * zetaB q ^ m := by
+  have hc : Commute (β (R := R) q ^ m) (γ q ^ c) :=
+    (show Commute (β (R := R) q) (γ q) from rel_bg q).pow_pow m c
+  rw [← monoY_diag, monoY, monoY, monoY, pow_add, pow_add, mul_assoc, ← mul_assoc (β q ^ m),
+    hc.eq]
+  simp only [mul_assoc]
+
+theorem pbwMono_add_diag (a : ℤ) (b c m : ℕ) :
+    pbwMono q (a, b + m, c + m) = pbwMono (R := R) q (a, b, c) * zetaB q ^ m := by
+  unfold pbwMono
+  split_ifs <;> simp only [monoA, monoD, monoY_add_diag, mul_assoc]
+
+/-- **Every weight piece is a monomial times a polynomial in `ζ`.** -/
+theorem W_le {e₁ e₂ : ℤ} {x : OqSU2 R q} (hx : InW q e₁ e₂ x) :
+    ∃ P : R[X], pbwMono q (e₁, e₂.toNat, (-e₂).toNat) * Polynomial.aeval (zetaB q) P = x := by
+  induction hx with
+  | zero => exact ⟨0, by simp⟩
+  | add _ _ ihx ihy =>
+    obtain ⟨P, hP⟩ := ihx; obtain ⟨Q, hQ⟩ := ihy
+    exact ⟨P + Q, by rw [map_add, mul_add, hP, hQ]⟩
+  | smul r _ ih =>
+    obtain ⟨P, hP⟩ := ih
+    exact ⟨r • P, by rw [map_smul, mul_smul_comm, hP]⟩
+  | mono i ha hst =>
+    obtain ⟨a, s, t⟩ := i
+    simp only at ha hst
+    subst ha
+    refine ⟨X ^ min s t, ?_⟩
+    rw [map_pow, aeval_X, ← pbwMono_add_diag]
+    subst hst
+    congr 2
+    exact Prod.ext (by simp only; omega) (by simp only; omega)
+
+/-- **General entries.** The `j`-th coefficient of `x^a y^b` is the PBW monomial of weight
+`(a − j, j − b)` times a polynomial in `ζ = βγ`. -/
+theorem mc_entry (a b j : ℕ) :
+    ∃ P : R[X], pbwMono q ((a : ℤ) - j, ((j : ℤ) - b).toNat, ((b : ℤ) - j).toNat) *
+      Polynomial.aeval (zetaB q) P = mc (q := q) a b j := by
+  obtain ⟨P, hP⟩ := W_le q (mc_mem_W q a b j)
+  exact ⟨P, by rw [← hP, neg_sub]⟩
 
 end Weight
 
