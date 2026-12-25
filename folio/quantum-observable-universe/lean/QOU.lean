@@ -12814,3 +12814,4 @@ import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
 import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
 import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
 import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
+import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
