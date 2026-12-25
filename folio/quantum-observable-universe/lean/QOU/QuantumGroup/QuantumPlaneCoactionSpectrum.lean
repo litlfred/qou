@@ -48,6 +48,17 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
   ordering (`alpha_delta_pow`: `α^n δ^{s+n} = δ^s ∏_{r<n} (1 + q^{2(s+r)+1} ζ)`) gives
   `t_{ab,j} = pbwMono (a − j, (j − b)⁺, (b − j)⁺) · Pq(ζ)` with `Pq a b j` an explicit
   q-hypergeometric sum in Pochhammer form.
+* `F_rec`, `mc_eq_F`: **every entry in power form.** `t_{ab,j} = pbwMono (a − j, (j − b)⁺,
+  (b − j)⁺) · F(ζ)` with `F a b j = Σ_t cco a b j t · X^t`, where for `t ≤ n` (and `0` beyond)
+  `cco a b j t = q^{m₀(M₀ − m₀) + t(2m₀ − t)} · gp`, `m₀ = min(b, j)`, `M₀ = max(b, j)`, and
+  `gp = [b, m − t]·[a + b − m + t, a + b − j]` (`j ≤ a`, `m = min(b, j)`) or
+  `gp = [a, m′ − t]·[a + b − m′ + t, j]` (`j > a`, `m′ = min(a, a + b − j)`), all Gaussian
+  binomials in base `q⁻²`; the degree is `n = min(j, a, b, a + b − j)`. The proof is the row
+  recursion `F(a, b+1, j+1) = q^{−(j+1)}(X or 1)F(a, b, j+1) + q^{|j−b|}((1 + qX) or 1)F(a, b, j)(q²X)`,
+  read off from `γ`, `δ` moves on PBW monomials, plus one Gaussian identity per case (Pascal,
+  symmetry and the trinomial revision `gs_rev`, `gs_bnd`). Written with the ratios of the
+  Gaussian binomials, `F` is the little q-Jacobi polynomial with parameters
+  `(q^{2|a−j|}, q^{2|j−b|})` in `ζ` (Koornwinder 1989; Masuda et al. 1991).
 * `counit_mc`, `mc_middle_normalised`: `ε(t_{ab,j}) = [j = b]`, and over such a domain
   `p_l(0) ≠ 0` and `p_l(0) · mc l l l = p_l(ζ)`: the scalar is `1 / p_l(0)`.
 * `ev_injective`, `mc_middle_eq_smul_jacobiPoly`: over a domain with `q²` not a root of unity,
@@ -58,10 +69,9 @@ vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
 
 ## Not established here
 
-* The identification of `Pq` off the middle weight with the little q-Jacobi polynomial of
-  shifted parameters (Koornwinder 1989; Masuda et al. 1991), i.e. the passage from the
-  Pochhammer form to the power form. A symbolic check for `a + b ≤ 4` gives the parameters
-  `(q^{2|e₂|}, q^{2|e₁|})`, argument `−q^{−(2e₁⁺+1)} ζ` and degree `min(j, a, b, a + b − j)`.
+* The renaming of `F` into the `₂φ₁` notation of the little q-Jacobi polynomial is not stated
+  as a separate theorem: that notation needs the inverse of `1 − q²`, which a general ring
+  does not have.
 * The `q`-Krawtchouk side (a twisted primitive on the degree-`N` plane) is treated separately.
 
 Everything is algebraic. No empirical value enters any proof.
@@ -1085,6 +1095,574 @@ theorem mc_eq_pbw (a b j : ℕ) :
   rw [show ((i + m : ℕ) : ℤ) - ((i + l : ℕ) : ℤ) = (m : ℤ) - l by push_cast; ring]
   rw [show (((i + l : ℕ) : ℤ) - ((l + c : ℕ) : ℤ)).toNat = i - min i c by omega,
     show (((l + c : ℕ) : ℤ) - ((i + l : ℕ) : ℤ)).toNat = c - min i c by omega]
+
+section PowerForm
+
+open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2 Finset
+
+section Gauss2
+variable {S : Type*} [CommRing S]
+
+theorem gs_self (Q : S) : ∀ n, gs Q n n = 1
+  | 0 => gs_zero_right Q 0
+  | n + 1 => by rw [gs_succ, gs_gt Q n (n + 1) (by omega), gs_self Q n]; ring
+
+theorem gs_pascal_eq (Q : S) : ∀ n k,
+    Q ^ (k + 1) * gs Q n (k + 1) + gs Q n k = gs Q n (k + 1) + Q ^ (n - k) * gs Q n k
+  | 0, 0 => by simp [gs_zero_right, gs_zero_succ]
+  | 0, k + 1 => by simp [gs_zero_succ]
+  | n + 1, 0 => by
+    have I := gs_pascal_eq Q n 0
+    rw [gs_succ Q n 0, gs_zero_right, gs_zero_right] at *
+    rw [show n + 1 - 0 = n + 1 by omega]
+    rw [show n - 0 = n by omega] at I
+    linear_combination Q * I
+  | n + 1, k + 1 => by
+    rw [gs_succ Q n (k + 1), gs_succ Q n k]
+    rcases Nat.lt_or_ge k n with h | h
+    · obtain ⟨m, rfl⟩ : ∃ m, n = k + 1 + m := ⟨n - (k + 1), by omega⟩
+      have I1 := gs_pascal_eq Q (k + 1 + m) (k + 1)
+      have I0 := gs_pascal_eq Q (k + 1 + m) k
+      rw [show k + 1 + m - (k + 1) = m by omega] at I1
+      rw [show k + 1 + m - k = m + 1 by omega] at I0
+      rw [show k + 1 + m + 1 - (k + 1) = m + 1 by omega]
+      linear_combination Q ^ (k + 1 + 1) * I1 + I0
+    · rw [gs_gt Q n (k + 1 + 1) (by omega), gs_gt Q n (k + 1) (by omega),
+        show n + 1 - (k + 1) = 0 by omega]
+      ring
+
+/-- The second Pascal rule `[n+1, k+1] = [n, k+1] + Q^{n−k} [n, k]`. -/
+theorem gs_succ' (Q : S) (n k : ℕ) :
+    gs Q (n + 1) (k + 1) = gs Q n (k + 1) + Q ^ (n - k) * gs Q n k := by
+  rw [gs_succ, gs_pascal_eq]
+
+theorem gs_symm (Q : S) : ∀ n k, k ≤ n → gs Q n (n - k) = gs Q n k
+  | n, 0, _ => by simp [gs_self, gs_zero_right]
+  | 0, k + 1, h => by omega
+  | n + 1, k + 1, h => by
+    rw [show n + 1 - (k + 1) = n - k by omega]
+    rcases Nat.eq_or_lt_of_le h with h' | h'
+    · obtain rfl : n = k := by omega
+      simp [gs_self, gs_zero_right]
+    · obtain ⟨m, hm⟩ : ∃ m, n - k = m + 1 := ⟨n - k - 1, by omega⟩
+      have I1 := gs_symm Q n (k + 1) (by omega)
+      have I0 := gs_symm Q n k (by omega)
+      rw [show n - (k + 1) = m by omega] at I1
+      rw [hm] at I0
+      rw [hm, gs_succ', gs_succ, show n - m = k + 1 by omega, I1, I0]
+      ring
+end Gauss2
+
+
+
+open Polynomial
+
+theorem zeta_mul_gamma : Commute (zetaB q) (γ (R := R) q) := by
+  have hbg : Commute (β (R := R) q) (γ q) := rel_bg q
+  unfold zetaB; exact hbg.mul_left (Commute.refl _)
+
+theorem zeta_mul_delta : zetaB q * δ q = ((q : R) * q) • (δ q * zetaB (R := R) q) := by
+  have := zeta_delta_pow' q 1; simpa using this
+
+theorem aeval_mul_delta (P : R[X]) :
+    aeval (zetaB q) P * δ q = δ q * aeval (zetaB q) (P.comp (C ((q : R) * q) * X)) := by
+  induction P using Polynomial.induction_on' with
+  | add p r hp hr => simp only [map_add, add_mul, mul_add, hp, hr, add_comp]
+  | monomial n a =>
+    have hz : zetaB q ^ n * δ q = (((q : R) * q) ^ n) • (δ q * zetaB (R := R) q ^ n) :=
+      skew_pow_left (zeta_mul_delta q) n
+    rw [monomial_comp, mul_pow, ← C_pow, ← mul_assoc, ← C_mul, map_mul, aeval_C, map_pow, aeval_X,
+      aeval_monomial, mul_assoc, hz, Algebra.smul_def, ← mul_assoc, ← mul_assoc,
+      ← Algebra.commutes, ← Algebra.commutes, map_mul, mul_assoc, mul_assoc, mul_assoc]
+    simp only [← Algebra.smul_def, mul_smul_comm, smul_smul]
+
+theorem pbw_mul_gamma_pos (e : ℤ) (s : ℕ) :
+    pbwMono q (e, s + 1, 0) * γ q = pbwMono q (e, s, 0) * zetaB (R := R) q := by
+  have h := pbwMono_add_diag (R := R) q e s 0 1
+  rw [pow_one, zero_add] at h
+  rw [← h]
+  unfold pbwMono
+  split_ifs <;> simp [monoA, monoD, monoY, mul_assoc]
+
+theorem pbw_mul_gamma_neg (e : ℤ) (t : ℕ) :
+    pbwMono q (e, 0, t) * γ q = pbwMono (R := R) q (e, 0, t + 1) := by
+  unfold pbwMono
+  split_ifs <;> simp [monoA, monoD, monoY, mul_assoc, pow_succ]
+
+theorem pbw_mul_delta_pos (n s t : ℕ) :
+    pbwMono q (((n + 1 : ℕ) : ℤ), s, t) * δ q =
+      ((q : R) ^ (t + s)) • (pbwMono q ((n : ℤ), s, t) * (1 + (q : R) • zetaB (R := R) q)) := by
+  rw [pbwMono_nat, pbwMono_nat, monoA, monoA, mul_assoc, monoY_mul_delta, mul_smul_comm,
+    ← mul_assoc, pow_succ, mul_assoc (α q ^ n), alpha_delta, ← pow_add]
+  congr 1
+  rw [mul_assoc, (show Commute (1 + (q : R) • zetaB q) (monoY (R := R) q s t) from
+    (Commute.one_left _).add_left ((zeta_commute_monoY q s t).smul_left _)).eq]
+  simp only [mul_assoc]
+
+theorem pbw_mul_delta_neg (n s t : ℕ) :
+    pbwMono q (-(n : ℤ), s, t) * δ q =
+      ((q : R) ^ (t + s)) • pbwMono (R := R) q (-((n + 1 : ℕ) : ℤ), s, t) := by
+  rw [pbwMono_neg_nat, pbwMono_neg_nat, monoD, monoD, mul_assoc, monoY_mul_delta, mul_smul_comm,
+    ← mul_assoc, ← pow_succ, ← pow_add]
+
+
+/-! ## The power form of the matrix-coefficient polynomial -/
+
+/-- The degree of the polynomial of `t_{ab,j}`: `min(j, a, b, a+b−j)`, written by half-plane. -/
+def nM (a b j : ℕ) : ℕ := if j ≤ a then min b j else min a (a + b - j)
+
+/-- The Gaussian part of the `t`-th coefficient (base `q⁻²`). -/
+noncomputable def gp (a b j t : ℕ) : R :=
+  if j ≤ a then gs (qi * qi) b (min b j - t) * gs (qi * qi) (a + b - min b j + t) (a + b - j)
+  else gs (qi * qi) a (min a (a + b - j) - t) * gs (qi * qi) (a + b - min a (a + b - j) + t) j
+
+/-- The `t`-th coefficient of the polynomial of `t_{ab,j}`. -/
+noncomputable def cco (a b j t : ℕ) : R :=
+  if t ≤ nM a b j then
+    (q : R) ^ (min b j * (max b j - min b j) + t * (2 * min b j - t)) * gp q a b j t
+  else 0
+
+/-- **The polynomial of `t_{ab,j}` in power form.** -/
+noncomputable def F (a b j : ℕ) : R[X] := ∑ t ∈ range (a + b + 1), monomial t (cco q a b j t)
+
+theorem cco_eq_zero (a b j t : ℕ) (h : a + b < t) : cco q a b j t = 0 := by
+  unfold cco nM; split_ifs <;> first | rfl | omega
+
+theorem coeff_F (a b j t : ℕ) : (F q a b j).coeff t = cco q a b j t := by
+  unfold F
+  rw [finset_sum_coeff]
+  simp only [coeff_monomial]
+  rw [sum_eq_single t]
+  · simp
+  · intro i _ hi; simp [hi]
+  · intro ht; rw [mem_range] at ht; simp [cco_eq_zero q a b j t (by omega)]
+
+theorem F_zero_col (a b : ℕ) : F q a b 0 = 1 := by
+  ext t
+  rw [coeff_F, coeff_one]
+  unfold cco nM gp
+  rcases t with _ | t
+  · simp [gs_zero_right, gs_self]
+  · simp
+
+theorem F_row_zero (a j : ℕ) : F q a 0 j = C (gs (qi * qi) a j) := by
+  ext t
+  rw [coeff_F, coeff_C]
+  unfold cco nM gp
+  by_cases hj : j ≤ a
+  · rcases t with _ | t
+    · simp [hj, gs_zero_right, gs_symm _ a j hj]
+    · simp [hj]
+  · rw [gs_gt _ a j (by omega)]
+    rcases t with _ | t
+    · simp [hj, show a - j = 0 by omega, gs_zero_right, gs_gt _ a j (by omega)]
+    · simp [hj, show a - j = 0 by omega]
+
+theorem term1 (a b j : ℕ) :
+    pbwMono q ((a : ℤ) - (j + 1 : ℕ), (((j + 1 : ℕ) : ℤ) - b).toNat, ((b : ℤ) - (j + 1 : ℕ)).toNat) *
+        γ q =
+      pbwMono q ((a : ℤ) - (j + 1 : ℕ), (((j + 1 : ℕ) : ℤ) - (b + 1 : ℕ)).toNat,
+        (((b + 1 : ℕ) : ℤ) - (j + 1 : ℕ)).toNat) * aeval (zetaB q) (if b ≤ j then X else (1 : R[X])) := by
+  by_cases h : b ≤ j
+  · rw [if_pos h, aeval_X, show (((j + 1 : ℕ) : ℤ) - b).toNat = (j - b) + 1 by omega,
+      show ((b : ℤ) - (j + 1 : ℕ)).toNat = 0 by omega,
+      show (((j + 1 : ℕ) : ℤ) - (b + 1 : ℕ)).toNat = j - b by omega,
+      show (((b + 1 : ℕ) : ℤ) - (j + 1 : ℕ)).toNat = 0 by omega, pbw_mul_gamma_pos]
+  · rw [if_neg h, map_one, mul_one, show (((j + 1 : ℕ) : ℤ) - b).toNat = 0 by omega,
+      show ((b : ℤ) - (j + 1 : ℕ)).toNat = b - j - 1 by omega,
+      show (((j + 1 : ℕ) : ℤ) - (b + 1 : ℕ)).toNat = 0 by omega,
+      show (((b + 1 : ℕ) : ℤ) - (j + 1 : ℕ)).toNat = b - j - 1 + 1 by omega, pbw_mul_gamma_neg]
+
+theorem term2 (a b j : ℕ) :
+    pbwMono q ((a : ℤ) - j, ((j : ℤ) - b).toNat, ((b : ℤ) - j).toNat) * δ q =
+      ((q : R) ^ ((b - j) + (j - b))) •
+        (pbwMono q ((a : ℤ) - (j + 1 : ℕ), (((j + 1 : ℕ) : ℤ) - (b + 1 : ℕ)).toNat,
+          (((b + 1 : ℕ) : ℤ) - (j + 1 : ℕ)).toNat) *
+          aeval (zetaB q) (if j + 1 ≤ a then 1 + C (q : R) * X else (1 : R[X]))) := by
+  rw [show (((j + 1 : ℕ) : ℤ) - (b + 1 : ℕ)).toNat = ((j : ℤ) - b).toNat by omega,
+    show (((b + 1 : ℕ) : ℤ) - (j + 1 : ℕ)).toNat = ((b : ℤ) - j).toNat by omega,
+    show (b - j) + (j - b) = ((b : ℤ) - j).toNat + ((j : ℤ) - b).toNat by omega]
+  by_cases h : j + 1 ≤ a
+  · rw [if_pos h, map_add, map_one, map_mul, aeval_C, aeval_X, ← Algebra.smul_def,
+      show (a : ℤ) - j = ((a - j - 1 + 1 : ℕ) : ℤ) by omega,
+      show (a : ℤ) - (j + 1 : ℕ) = ((a - j - 1 : ℕ) : ℤ) by omega, pbw_mul_delta_pos]
+  · rw [if_neg h, map_one, mul_one, show (a : ℤ) - j = -((j - a : ℕ) : ℤ) by omega,
+      show (a : ℤ) - (j + 1 : ℕ) = -((j - a + 1 : ℕ) : ℤ) by omega, pbw_mul_delta_neg]
+
+
+section Gauss3
+variable {S : Type*} [CommRing S]
+
+/-- **Trinomial revision** `[i+j+l, i+j][i+j, i] = [i+j+l, i][j+l, j]`. -/
+theorem gs_rev (Q : S) : ∀ i j l : ℕ,
+    gs Q (i + j + l) (i + j) * gs Q (i + j) i = gs Q (i + j + l) i * gs Q (j + l) j
+  | i, j, 0 => by simp [gs_self]
+  | 0, j, l => by simp [gs_zero_right]
+  | i + 1, 0, l => by simp [gs_self, gs_zero_right]
+  | i + 1, j + 1, l + 1 => by
+    have I1 : gs Q (i + j + l + 2) (i + j + 2) * gs Q (i + j + 2) (i + 1) =
+        gs Q (i + j + l + 2) (i + 1) * gs Q (j + l + 1) (j + 1) := by
+      have h := gs_rev Q (i + 1) (j + 1) l
+      rw [show i + 1 + (j + 1) + l = i + j + l + 2 by ring, show i + 1 + (j + 1) = i + j + 2 by ring,
+        show j + 1 + l = j + l + 1 by ring] at h
+      exact h
+    have I2 : gs Q (i + j + l + 2) (i + j + 1) * gs Q (i + j + 1) (i + 1) =
+        gs Q (i + j + l + 2) (i + 1) * gs Q (j + l + 1) j := by
+      have h := gs_rev Q (i + 1) j (l + 1)
+      rw [show i + 1 + j + (l + 1) = i + j + l + 2 by ring, show i + 1 + j = i + j + 1 by ring,
+        show j + (l + 1) = j + l + 1 by ring] at h
+      exact h
+    have I3 : gs Q (i + j + l + 2) (i + j + 1) * gs Q (i + j + 1) i =
+        gs Q (i + j + l + 2) i * gs Q (j + l + 2) (j + 1) := by
+      have h := gs_rev Q i (j + 1) (l + 1)
+      rw [show i + (j + 1) + (l + 1) = i + j + l + 2 by ring, show i + (j + 1) = i + j + 1 by ring,
+        show j + 1 + (l + 1) = j + l + 2 by ring] at h
+      exact h
+    have f1 := gs_succ Q (i + j + l + 2) (i + j + 1)
+    have f2 := gs_succ Q (i + j + 1) i
+    have g1 := gs_succ Q (i + j + l + 2) i
+    have g2 := gs_succ Q (j + l + 1) j
+    rw [show i + 1 + (j + 1) + (l + 1) = i + j + l + 2 + 1 by ring,
+      show i + 1 + (j + 1) = i + j + 1 + 1 by ring, show j + 1 + (l + 1) = j + l + 1 + 1 by ring]
+    linear_combination gs Q (i + j + 1 + 1) (i + 1) * f1 +
+      gs Q (i + j + l + 2) (i + j + 1) * f2 - gs Q (j + l + 1 + 1) (j + 1) * g1 -
+      Q ^ (i + 1) * gs Q (i + j + l + 2) (i + 1) * g2 +
+      Q ^ (i + j + 2) * I1 + Q ^ (i + 1) * I2 + I3
+  termination_by i j l => i + j + l
+
+/-- The two half-plane forms agree on the line `j = a`:
+`[i+β, i][i+α+β, i+β] = [i+α, i][i+α+β, i+α]`. -/
+theorem gs_bnd (Q : S) (i α β : ℕ) :
+    gs Q (i + β) i * gs Q (i + α + β) (i + β) = gs Q (i + α) i * gs Q (i + α + β) (i + α) := by
+  have h1 := gs_rev Q i β α
+  have h2 := gs_rev Q i α β
+  have hs := gs_symm Q (α + β) α (by omega)
+  rw [show α + β - α = β by omega] at hs
+  rw [show i + β + α = i + α + β by ring, add_comm β α] at h1
+  rw [mul_comm, h1, mul_comm (gs Q (i + α) i), h2, hs]
+
+end Gauss3
+
+
+macro "qpf_nat_eq" : tactic => `(tactic| first | omega | (simp (disch := omega) only [← Nat.cast_inj (R := ℤ), Nat.cast_add,
+  Nat.cast_mul, Nat.cast_sub, Nat.cast_ofNat, Nat.cast_one, Nat.cast_pow]; ring))
+
+theorem rA1t0 (j r s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17}
+    (h1 : z1 = j*s + j + s + 1 := by qpf_nat_eq) (h2 : z2 = j + s + 2 := by qpf_nat_eq) (h3 : z3 = j + 1 := by qpf_nat_eq) (h4 : z4 = j + r + s + 2 := by qpf_nat_eq) (h5 : z5 = j + r + s + 2 := by qpf_nat_eq) (h6 : z6 = j + 1 := by qpf_nat_eq) (h7 : z7 = j*s + s := by qpf_nat_eq) (h8 : z8 = j + s + 1 := by qpf_nat_eq) (h9 : z9 = j + 1 := by qpf_nat_eq) (h10 : z10 = j + r + s + 1 := by qpf_nat_eq) (h11 : z11 = j + r + s + 1 := by qpf_nat_eq) (h12 : z12 = s + 1 := by qpf_nat_eq) (h13 : z13 = j*s + j := by qpf_nat_eq) (h14 : z14 = j + s + 1 := by qpf_nat_eq) (h15 : z15 = j := by qpf_nat_eq) (h16 : z16 = j + r + s + 2 := by qpf_nat_eq) (h17 : z17 = j + r + s + 2 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) ^ z13 * (gs (qi * qi) z14 z15 * gs (qi * qi) z16 z17))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17
+  have hP0 : gs (qi * qi) (j + s + 2) (j + 1) = (qi * qi) ^ (j + 1) * gs (qi * qi) (j + s + 1) (j + 1) + gs (qi * qi) (j + s + 1) (j) := by have h := gs_succ (qi * qi) (j + s + 1) (j); simp only [show j + s + 1 + 1 = j + s + 2 by ring, show j + 1 = j + 1 by ring] at h; exact h
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(j*s + s) * qi^(j + 1) * gs (qi * qi) (j + s + 1) (j + 1) * (qq q (j + 1))
+
+theorem rA1mid (p u s r : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18} {z19} {z20} {z21} {z22} {z23} {z24}
+    (h1 : z1 = p^2 + p*s + 2*p*u + 5*p + s*u + 2*s + 3*u + 5 := by qpf_nat_eq) (h2 : z2 = p + s + u + 3 := by qpf_nat_eq) (h3 : z3 = u + 1 := by qpf_nat_eq) (h4 : z4 = 2*p + r + s + u + 4 := by qpf_nat_eq) (h5 : z5 = p + r + s + u + 3 := by qpf_nat_eq) (h6 : z6 = p + u + 2 := by qpf_nat_eq) (h7 : z7 = p^2 + p*s + 2*p*u + 4*p + s*u + 2*s + 2*u + 3 := by qpf_nat_eq) (h8 : z8 = p + s + u + 2 := by qpf_nat_eq) (h9 : z9 = u + 1 := by qpf_nat_eq) (h10 : z10 = 2*p + r + s + u + 3 := by qpf_nat_eq) (h11 : z11 = p + r + s + u + 2 := by qpf_nat_eq) (h12 : z12 = s + 1 := by qpf_nat_eq) (h13 : z13 = p + 1 := by qpf_nat_eq) (h14 : z14 = p^2 + p*s + 2*p*u + 3*p + s*u + s + 3*u + 2 := by qpf_nat_eq) (h15 : z15 = p + s + u + 2 := by qpf_nat_eq) (h16 : z16 = u := by qpf_nat_eq) (h17 : z17 = 2*p + r + s + u + 4 := by qpf_nat_eq) (h18 : z18 = p + r + s + u + 3 := by qpf_nat_eq) (h19 : z19 = p := by qpf_nat_eq) (h20 : z20 = p^2 + p*s + 2*p*u + 3*p + s*u + s + u + 1 := by qpf_nat_eq) (h21 : z21 = p + s + u + 2 := by qpf_nat_eq) (h22 : z22 = u + 1 := by qpf_nat_eq) (h23 : z23 = 2*p + r + s + u + 3 := by qpf_nat_eq) (h24 : z24 = p + r + s + u + 3 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18)) + (q : R) * ((q : R) * q) ^ z19 * ((q : R) ^ z20 * (gs (qi * qi) z21 z22 * gs (qi * qi) z23 z24))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18 z19 z20 z21 z22 z23 z24
+  have hP0 : gs (qi * qi) (p + s + u + 3) (u + 1) = (qi * qi) ^ (u + 1) * gs (qi * qi) (p + s + u + 2) (u + 1) + gs (qi * qi) (p + s + u + 2) (u) := by have h := gs_succ (qi * qi) (p + s + u + 2) (u); simp only [show p + s + u + 2 + 1 = p + s + u + 3 by ring, show u + 1 = u + 1 by ring] at h; exact h
+  have hP1 : gs (qi * qi) (2*p + r + s + u + 4) (p + r + s + u + 3) = gs (qi * qi) (2*p + r + s + u + 3) (p + r + s + u + 3) + (qi * qi) ^ (p + 1) * gs (qi * qi) (2*p + r + s + u + 3) (p + r + s + u + 2) := by have h := gs_succ' (qi * qi) (2*p + r + s + u + 3) (p + r + s + u + 2); simp only [show 2*p + r + s + u + 3 + 1 = 2*p + r + s + u + 4 by ring, show p + r + s + u + 2 + 1 = p + r + s + u + 3 by ring, show 2*p + r + s + u + 3 - (p + r + s + u + 2) = p + 1 by omega] at h; exact h
+  rw [hP0, hP1]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(p^2 + p*s + 2*p*u + 5*p + s*u + 2*s + u + 3) * qi^(0) * gs (qi * qi) (2*p + r + s + u + 3) (p + r + s + u + 3) * gs (qi * qi) (p + s + u + 2) (u + 1) * (qq q (2*u + 2)) + (q : R)^(p^2 + p*s + 2*p*u + 4*p + s*u + 2*s + 2*u + 3) * qi^(p + u + 2) * gs (qi * qi) (2*p + r + s + u + 3) (p + r + s + u + 2) * gs (qi * qi) (p + s + u + 2) (u + 1) * (qq q (p + u + 2))
+
+theorem rA1top (j r s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = j^2 + j*s + 3*j + s + 2 := by qpf_nat_eq) (h2 : z2 = j + s + 2 := by qpf_nat_eq) (h3 : z3 = 0 := by qpf_nat_eq) (h4 : z4 = 2*j + r + s + 3 := by qpf_nat_eq) (h5 : z5 = j + r + s + 2 := by qpf_nat_eq) (h6 : z6 = j + 1 := by qpf_nat_eq) (h7 : z7 = j^2 + j*s + 2*j + s + 1 := by qpf_nat_eq) (h8 : z8 = j + s + 1 := by qpf_nat_eq) (h9 : z9 = 0 := by qpf_nat_eq) (h10 : z10 = 2*j + r + s + 2 := by qpf_nat_eq) (h11 : z11 = j + r + s + 1 := by qpf_nat_eq) (h12 : z12 = s + 1 := by qpf_nat_eq) (h13 : z13 = j := by qpf_nat_eq) (h14 : z14 = j^2 + j*s + j := by qpf_nat_eq) (h15 : z15 = j + s + 1 := by qpf_nat_eq) (h16 : z16 = 0 := by qpf_nat_eq) (h17 : z17 = 2*j + r + s + 2 := by qpf_nat_eq) (h18 : z18 = j + r + s + 2 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * ((q : R) * ((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hP0 : gs (qi * qi) (2*j + r + s + 3) (j + r + s + 2) = gs (qi * qi) (2*j + r + s + 2) (j + r + s + 2) + (qi * qi) ^ (j + 1) * gs (qi * qi) (2*j + r + s + 2) (j + r + s + 1) := by have h := gs_succ' (qi * qi) (2*j + r + s + 2) (j + r + s + 1); simp only [show 2*j + r + s + 2 + 1 = 2*j + r + s + 3 by ring, show j + r + s + 1 + 1 = j + r + s + 2 by ring, show 2*j + r + s + 2 - (j + r + s + 1) = j + 1 by omega] at h; exact h
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(j^2 + j*s + 2*j + s + 1) * qi^(j + 1) * gs (qi * qi) (2*j + r + s + 2) (j + r + s + 1) * (qq q (j + 1))
+
+theorem rA2t0 (b s r : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11}
+    (h1 : z1 = b*s + s := by qpf_nat_eq) (h2 : z2 = b + 1 := by qpf_nat_eq) (h3 : z3 = b + 1 := by qpf_nat_eq) (h4 : z4 = b + r + s + 1 := by qpf_nat_eq) (h5 : z5 = b + r + 1 := by qpf_nat_eq) (h6 : z6 = s := by qpf_nat_eq) (h7 : z7 = b*s := by qpf_nat_eq) (h8 : z8 = b := by qpf_nat_eq) (h9 : z9 = b := by qpf_nat_eq) (h10 : z10 = b + r + s + 1 := by qpf_nat_eq) (h11 : z11 = b + r + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      (q : R) ^ z6 * (((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11
+
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem rA2mid (p u s r : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18} {z19} {z20} {z21} {z22} {z23} {z24}
+    (h1 : z1 = p^2 + p*s + 2*p*u + 4*p + s*u + 2*s + 2*u + 3 := by qpf_nat_eq) (h2 : z2 = p + u + 2 := by qpf_nat_eq) (h3 : z3 = u + 1 := by qpf_nat_eq) (h4 : z4 = 2*p + r + s + u + 3 := by qpf_nat_eq) (h5 : z5 = p + r + u + 2 := by qpf_nat_eq) (h6 : z6 = p + s + u + 2 := by qpf_nat_eq) (h7 : z7 = p^2 + p*s + 2*p*u + 3*p + s*u + s + u + 1 := by qpf_nat_eq) (h8 : z8 = p + u + 1 := by qpf_nat_eq) (h9 : z9 = u + 1 := by qpf_nat_eq) (h10 : z10 = 2*p + r + s + u + 2 := by qpf_nat_eq) (h11 : z11 = p + r + u + 1 := by qpf_nat_eq) (h12 : z12 = s := by qpf_nat_eq) (h13 : z13 = p + 1 := by qpf_nat_eq) (h14 : z14 = p^2 + p*s + 2*p*u + 2*p + s*u + s + 2*u + 1 := by qpf_nat_eq) (h15 : z15 = p + u + 1 := by qpf_nat_eq) (h16 : z16 = u := by qpf_nat_eq) (h17 : z17 = 2*p + r + s + u + 3 := by qpf_nat_eq) (h18 : z18 = p + r + u + 2 := by qpf_nat_eq) (h19 : z19 = p := by qpf_nat_eq) (h20 : z20 = p^2 + p*s + 2*p*u + 2*p + s*u + s := by qpf_nat_eq) (h21 : z21 = p + u + 1 := by qpf_nat_eq) (h22 : z22 = u + 1 := by qpf_nat_eq) (h23 : z23 = 2*p + r + s + u + 2 := by qpf_nat_eq) (h24 : z24 = p + r + u + 2 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18)) + (q : R) * ((q : R) * q) ^ z19 * ((q : R) ^ z20 * (gs (qi * qi) z21 z22 * gs (qi * qi) z23 z24))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18 z19 z20 z21 z22 z23 z24
+  have hP0 : gs (qi * qi) (p + u + 2) (u + 1) = (qi * qi) ^ (u + 1) * gs (qi * qi) (p + u + 1) (u + 1) + gs (qi * qi) (p + u + 1) (u) := by have h := gs_succ (qi * qi) (p + u + 1) (u); simp only [show p + u + 1 + 1 = p + u + 2 by ring, show u + 1 = u + 1 by ring] at h; exact h
+  have hP1 : gs (qi * qi) (2*p + r + s + u + 3) (p + r + u + 2) = gs (qi * qi) (2*p + r + s + u + 2) (p + r + u + 2) + (qi * qi) ^ (p + s + 1) * gs (qi * qi) (2*p + r + s + u + 2) (p + r + u + 1) := by have h := gs_succ' (qi * qi) (2*p + r + s + u + 2) (p + r + u + 1); simp only [show 2*p + r + s + u + 2 + 1 = 2*p + r + s + u + 3 by ring, show p + r + u + 1 + 1 = p + r + u + 2 by ring, show 2*p + r + s + u + 2 - (p + r + u + 1) = p + s + 1 by omega] at h; exact h
+  rw [hP0, hP1]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(p^2 + p*s + 2*p*u + 4*p + s*u + 2*s + 1) * qi^(0) * gs (qi * qi) (2*p + r + s + u + 2) (p + r + u + 2) * gs (qi * qi) (p + u + 1) (u + 1) * (qq q (2*u + 2)) + (q : R)^(p^2 + p*s + 2*p*u + 3*p + s*u + s + u + 1) * qi^(p + s + u + 2) * gs (qi * qi) (2*p + r + s + u + 2) (p + r + u + 1) * gs (qi * qi) (p + u + 1) (u + 1) * (qq q (p + s + u + 2))
+
+theorem rA2top (b s r : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = b^2 + b*s + 2*b + s + 1 := by qpf_nat_eq) (h2 : z2 = b + 1 := by qpf_nat_eq) (h3 : z3 = 0 := by qpf_nat_eq) (h4 : z4 = 2*b + r + s + 2 := by qpf_nat_eq) (h5 : z5 = b + r + 1 := by qpf_nat_eq) (h6 : z6 = b + s + 1 := by qpf_nat_eq) (h7 : z7 = b^2 + b*s + b := by qpf_nat_eq) (h8 : z8 = b := by qpf_nat_eq) (h9 : z9 = 0 := by qpf_nat_eq) (h10 : z10 = 2*b + r + s + 1 := by qpf_nat_eq) (h11 : z11 = b + r := by qpf_nat_eq) (h12 : z12 = s := by qpf_nat_eq) (h13 : z13 = b := by qpf_nat_eq) (h14 : z14 = b^2 + b*s := by qpf_nat_eq) (h15 : z15 = b := by qpf_nat_eq) (h16 : z16 = 0 := by qpf_nat_eq) (h17 : z17 = 2*b + r + s + 1 := by qpf_nat_eq) (h18 : z18 = b + r + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * ((q : R) * ((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hP0 : gs (qi * qi) (2*b + r + s + 2) (b + r + 1) = gs (qi * qi) (2*b + r + s + 1) (b + r + 1) + (qi * qi) ^ (b + s + 1) * gs (qi * qi) (2*b + r + s + 1) (b + r) := by have h := gs_succ' (qi * qi) (2*b + r + s + 1) (b + r); simp only [show 2*b + r + s + 1 + 1 = 2*b + r + s + 2 by ring, show b + r + 1 = b + r + 1 by ring, show 2*b + r + s + 1 - (b + r) = b + s + 1 by omega] at h; exact h
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(b^2 + b*s + b) * qi^(b + s + 1) * gs (qi * qi) (2*b + r + s + 1) (b + r) * (qq q (b + s + 1))
+
+theorem rB0a (w u s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = s*u + s*w + s + 2*u*w + u + w^2 + 3*w + 1 := by qpf_nat_eq) (h2 : z2 = u + w := by qpf_nat_eq) (h3 : z3 = u := by qpf_nat_eq) (h4 : z4 = s + u + 2*w + 2 := by qpf_nat_eq) (h5 : z5 = u + w + 1 := by qpf_nat_eq) (h6 : z6 = u + w + 1 := by qpf_nat_eq) (h7 : z7 = s*u + s*w + s + 2*u*w + w^2 + 2*w := by qpf_nat_eq) (h8 : z8 = u + w := by qpf_nat_eq) (h9 : z9 = u := by qpf_nat_eq) (h10 : z10 = s + u + 2*w + 1 := by qpf_nat_eq) (h11 : z11 = u + w + 1 := by qpf_nat_eq) (h12 : z12 = s + 1 := by qpf_nat_eq) (h13 : z13 = w := by qpf_nat_eq) (h14 : z14 = s*u + s*w + 2*u*w + u + w^2 + w := by qpf_nat_eq) (h15 : z15 = s + u + w + 1 := by qpf_nat_eq) (h16 : z16 = u := by qpf_nat_eq) (h17 : z17 = s + u + 2*w + 1 := by qpf_nat_eq) (h18 : z18 = s + u + w + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hB : gs (qi * qi) (s + u + w + 1) (u) * gs (qi * qi) (s + u + 2*w + 1) (s + u + w + 1) = gs (qi * qi) (u + w) (u) * gs (qi * qi) (s + u + 2*w + 1) (u + w) := by have h := gs_bnd (qi * qi) (u) (w) (s + w + 1); rw [show (u) + (w) + (s + w + 1) = s + u + 2*w + 1 by ring, show (u) + (s + w + 1) = s + u + w + 1 by ring, show (u) + (w) = u + w by ring] at h; exact h
+  have hP0 : gs (qi * qi) (s + u + 2*w + 2) (u + w + 1) = (qi * qi) ^ (u + w + 1) * gs (qi * qi) (s + u + 2*w + 1) (u + w + 1) + gs (qi * qi) (s + u + 2*w + 1) (u + w) := by have h := gs_succ (qi * qi) (s + u + 2*w + 1) (u + w); simp only [show s + u + 2*w + 1 + 1 = s + u + 2*w + 2 by ring, show u + w + 1 = u + w + 1 by ring] at h; exact h
+  rw [hB]
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(s*u + s*w + s + 2*u*w + w^2 + 2*w) * qi^(u + w + 1) * gs (qi * qi) (s + u + 2*w + 1) (u + w + 1) * gs (qi * qi) (u + w) (u) * (qq q (u + w + 1))
+
+theorem rB0b0t0 (s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11}
+    (h1 : z1 = s := by qpf_nat_eq) (h2 : z2 = s := by qpf_nat_eq) (h3 : z3 = 0 := by qpf_nat_eq) (h4 : z4 = s + 1 := by qpf_nat_eq) (h5 : z5 = s + 1 := by qpf_nat_eq) (h6 : z6 = s := by qpf_nat_eq) (h7 : z7 = 0 := by qpf_nat_eq) (h8 : z8 = 0 := by qpf_nat_eq) (h9 : z9 = 0 := by qpf_nat_eq) (h10 : z10 = s := by qpf_nat_eq) (h11 : z11 = 0 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      (q : R) ^ z6 * (((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11
+  have hB : gs (qi * qi) (0) (0) * gs (qi * qi) (s) (0) = gs (qi * qi) (s) (0) * gs (qi * qi) (s) (s) := by have h := gs_bnd (qi * qi) (0) (s) (0); rw [show (0) + (s) + (0) = s by ring, show (0) + (0) = 0 by ring, show (0) + (s) = s by ring] at h; exact h
+  rw [hB]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem rB0bt0 (b s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11}
+    (h1 : z1 = b*s + 2*s := by qpf_nat_eq) (h2 : z2 = b + s + 1 := by qpf_nat_eq) (h3 : z3 = b + 1 := by qpf_nat_eq) (h4 : z4 = b + s + 2 := by qpf_nat_eq) (h5 : z5 = b + s + 2 := by qpf_nat_eq) (h6 : z6 = s := by qpf_nat_eq) (h7 : z7 = b*s + s := by qpf_nat_eq) (h8 : z8 = b + 1 := by qpf_nat_eq) (h9 : z9 = b + 1 := by qpf_nat_eq) (h10 : z10 = b + s + 1 := by qpf_nat_eq) (h11 : z11 = b + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      (q : R) ^ z6 * (((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11
+  have hB : gs (qi * qi) (b + 1) (b + 1) * gs (qi * qi) (b + s + 1) (b + 1) = gs (qi * qi) (b + s + 1) (b + 1) * gs (qi * qi) (b + s + 1) (b + s + 1) := by have h := gs_bnd (qi * qi) (b + 1) (s) (0); rw [show (b + 1) + (s) + (0) = b + s + 1 by ring, show (b + 1) + (0) = b + 1 by ring, show (b + 1) + (s) = b + s + 1 by ring] at h; exact h
+  rw [hB]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem rB0bmid (w u s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = s*u + s*w + 2*s + 2*u*w + 2*u + w^2 + 4*w + 3 := by qpf_nat_eq) (h2 : z2 = s + u + w + 1 := by qpf_nat_eq) (h3 : z3 = u := by qpf_nat_eq) (h4 : z4 = s + u + 2*w + 3 := by qpf_nat_eq) (h5 : z5 = s + u + w + 2 := by qpf_nat_eq) (h6 : z6 = s + u + w + 2 := by qpf_nat_eq) (h7 : z7 = s*u + s*w + s + 2*u*w + u + w^2 + 3*w + 1 := by qpf_nat_eq) (h8 : z8 = s + u + w + 1 := by qpf_nat_eq) (h9 : z9 = u := by qpf_nat_eq) (h10 : z10 = s + u + 2*w + 2 := by qpf_nat_eq) (h11 : z11 = s + u + w + 2 := by qpf_nat_eq) (h12 : z12 = s := by qpf_nat_eq) (h13 : z13 = w + 1 := by qpf_nat_eq) (h14 : z14 = s*u + s*w + s + 2*u*w + 2*u + w^2 + 2*w + 1 := by qpf_nat_eq) (h15 : z15 = u + w + 1 := by qpf_nat_eq) (h16 : z16 = u := by qpf_nat_eq) (h17 : z17 = s + u + 2*w + 2 := by qpf_nat_eq) (h18 : z18 = u + w + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hB : gs (qi * qi) (u + w + 1) (u) * gs (qi * qi) (s + u + 2*w + 2) (u + w + 1) = gs (qi * qi) (s + u + w + 1) (u) * gs (qi * qi) (s + u + 2*w + 2) (s + u + w + 1) := by have h := gs_bnd (qi * qi) (u) (s + w + 1) (w + 1); rw [show (u) + (s + w + 1) + (w + 1) = s + u + 2*w + 2 by ring, show (u) + (w + 1) = u + w + 1 by ring, show (u) + (s + w + 1) = s + u + w + 1 by ring] at h; exact h
+  have hP0 : gs (qi * qi) (s + u + 2*w + 3) (s + u + w + 2) = (qi * qi) ^ (s + u + w + 2) * gs (qi * qi) (s + u + 2*w + 2) (s + u + w + 2) + gs (qi * qi) (s + u + 2*w + 2) (s + u + w + 1) := by have h := gs_succ (qi * qi) (s + u + 2*w + 2) (s + u + w + 1); simp only [show s + u + 2*w + 2 + 1 = s + u + 2*w + 3 by ring, show s + u + w + 1 + 1 = s + u + w + 2 by ring] at h; exact h
+  rw [hB]
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(s*u + s*w + s + 2*u*w + u + w^2 + 3*w + 1) * qi^(s + u + w + 2) * gs (qi * qi) (s + u + 2*w + 2) (s + u + w + 2) * gs (qi * qi) (s + u + w + 1) (u) * (qq q (s + u + w + 2))
+
+theorem rBp1 (w u v s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = s*u + s*v + s*w + 2*s + 2*u*w + u + 2*v*w + v + w^2 + 5*w + 2 := by qpf_nat_eq) (h2 : z2 = u + w := by qpf_nat_eq) (h3 : z3 = u := by qpf_nat_eq) (h4 : z4 = s + u + v + 2*w + 3 := by qpf_nat_eq) (h5 : z5 = u + v + w + 2 := by qpf_nat_eq) (h6 : z6 = u + v + w + 2 := by qpf_nat_eq) (h7 : z7 = s*u + s*v + s*w + 2*s + 2*u*w + 2*v*w + w^2 + 4*w := by qpf_nat_eq) (h8 : z8 = u + w := by qpf_nat_eq) (h9 : z9 = u := by qpf_nat_eq) (h10 : z10 = s + u + v + 2*w + 2 := by qpf_nat_eq) (h11 : z11 = u + v + w + 2 := by qpf_nat_eq) (h12 : z12 = s + 1 := by qpf_nat_eq) (h13 : z13 = w := by qpf_nat_eq) (h14 : z14 = s*u + s*v + s*w + s + 2*u*w + u + 2*v*w + v + w^2 + 3*w + 1 := by qpf_nat_eq) (h15 : z15 = u + w := by qpf_nat_eq) (h16 : z16 = u := by qpf_nat_eq) (h17 : z17 = s + u + v + 2*w + 2 := by qpf_nat_eq) (h18 : z18 = u + v + w + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hP0 : gs (qi * qi) (s + u + v + 2*w + 3) (u + v + w + 2) = (qi * qi) ^ (u + v + w + 2) * gs (qi * qi) (s + u + v + 2*w + 2) (u + v + w + 2) + gs (qi * qi) (s + u + v + 2*w + 2) (u + v + w + 1) := by have h := gs_succ (qi * qi) (s + u + v + 2*w + 2) (u + v + w + 1); simp only [show s + u + v + 2*w + 2 + 1 = s + u + v + 2*w + 3 by ring, show u + v + w + 1 + 1 = u + v + w + 2 by ring] at h; exact h
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(s*u + s*v + s*w + 2*s + 2*u*w + 2*v*w + w^2 + 4*w) * qi^(u + v + w + 2) * gs (qi * qi) (s + u + v + 2*w + 2) (u + v + w + 2) * gs (qi * qi) (u + w) (u) * (qq q (u + v + w + 2))
+
+theorem rBp2t0 (c x v : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11}
+    (h1 : z1 = c*x + v*x + 2*x := by qpf_nat_eq) (h2 : z2 = c + x := by qpf_nat_eq) (h3 : z3 = c := by qpf_nat_eq) (h4 : z4 = c + v + x + 2 := by qpf_nat_eq) (h5 : z5 = c + v + x + 2 := by qpf_nat_eq) (h6 : z6 = x := by qpf_nat_eq) (h7 : z7 = c*x + v*x + x := by qpf_nat_eq) (h8 : z8 = c + x := by qpf_nat_eq) (h9 : z9 = c := by qpf_nat_eq) (h10 : z10 = c + v + x + 1 := by qpf_nat_eq) (h11 : z11 = c + v + x + 1 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      (q : R) ^ z6 * (((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11
+
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem rBp2mid (w y x v : ℕ) {z1} {z2} {z3} {z4} {z5} {z6} {z7} {z8} {z9} {z10} {z11} {z12} {z13} {z14} {z15} {z16} {z17} {z18}
+    (h1 : z1 = 2*v*w + v*x + 2*v + w^2 + w*x + 2*w*y + 6*w + x*y + 3*x + 2*y + 5 := by qpf_nat_eq) (h2 : z2 = w + x + y + 1 := by qpf_nat_eq) (h3 : z3 = y := by qpf_nat_eq) (h4 : z4 = v + 2*w + x + y + 4 := by qpf_nat_eq) (h5 : z5 = v + w + x + y + 3 := by qpf_nat_eq) (h6 : z6 = v + w + x + y + 3 := by qpf_nat_eq) (h7 : z7 = 2*v*w + v*x + v + w^2 + w*x + 2*w*y + 5*w + x*y + 2*x + y + 2 := by qpf_nat_eq) (h8 : z8 = w + x + y + 1 := by qpf_nat_eq) (h9 : z9 = y := by qpf_nat_eq) (h10 : z10 = v + 2*w + x + y + 3 := by qpf_nat_eq) (h11 : z11 = v + w + x + y + 3 := by qpf_nat_eq) (h12 : z12 = x := by qpf_nat_eq) (h13 : z13 = w + 1 := by qpf_nat_eq) (h14 : z14 = 2*v*w + v*x + 2*v + w^2 + w*x + 2*w*y + 4*w + x*y + 2*x + 2*y + 3 := by qpf_nat_eq) (h15 : z15 = w + x + y + 1 := by qpf_nat_eq) (h16 : z16 = y := by qpf_nat_eq) (h17 : z17 = v + 2*w + x + y + 3 := by qpf_nat_eq) (h18 : z18 = v + w + x + y + 2 := by qpf_nat_eq) :
+    (q : R) ^ z1 * (gs (qi * qi) z2 z3 * gs (qi * qi) z4 z5) =
+      qi ^ z6 * ((q : R) ^ z7 * (gs (qi * qi) z8 z9 * gs (qi * qi) z10 z11)) + (q : R) ^ z12 * (((q : R) * q) ^ z13 * ((q : R) ^ z14 * (gs (qi * qi) z15 z16 * gs (qi * qi) z17 z18))) := by
+  subst z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18
+  have hP0 : gs (qi * qi) (v + 2*w + x + y + 4) (v + w + x + y + 3) = (qi * qi) ^ (v + w + x + y + 3) * gs (qi * qi) (v + 2*w + x + y + 3) (v + w + x + y + 3) + gs (qi * qi) (v + 2*w + x + y + 3) (v + w + x + y + 2) := by have h := gs_succ (qi * qi) (v + 2*w + x + y + 3) (v + w + x + y + 2); simp only [show v + 2*w + x + y + 3 + 1 = v + 2*w + x + y + 4 by ring, show v + w + x + y + 2 + 1 = v + w + x + y + 3 by ring] at h; exact h
+  rw [hP0]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination (q : R)^(2*v*w + v*x + v + w^2 + w*x + 2*w*y + 5*w + x*y + 2*x + y + 2) * qi^(v + w + x + y + 3) * gs (qi * qi) (v + 2*w + x + y + 3) (v + w + x + y + 3) * gs (qi * qi) (w + x + y + 1) (y) * (qq q (v + w + x + y + 3))
+
+theorem rB0b0t1 (s : ℕ) {z1} {z2} {z3} {z4} {z5} {z6}
+    (h1 : z1 = s + 1 := by qpf_nat_eq) (h2 : z2 = 0 := by qpf_nat_eq) (h3 : z3 = s := by qpf_nat_eq) (h4 : z4 = 0 := by qpf_nat_eq) (h5 : z5 = s := by qpf_nat_eq) (h6 : z6 = s + 1 := by qpf_nat_eq) :
+    0 =
+      qi ^ z1 * ((q : R) ^ z2 * (gs (qi * qi) z3 z4 * gs (qi * qi) z5 z6)) := by
+  subst z1 z2 z3 z4 z5 z6
+
+  rw [gs_gt (qi * qi) (s) (s + 1) (by omega)]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem rBp2c0t1 (x v : ℕ) {z1} {z2} {z3} {z4} {z5} {z6}
+    (h1 : z1 = v + x + 2 := by qpf_nat_eq) (h2 : z2 = v*x + v + x + 1 := by qpf_nat_eq) (h3 : z3 = x := by qpf_nat_eq) (h4 : z4 = 0 := by qpf_nat_eq) (h5 : z5 = v + x + 1 := by qpf_nat_eq) (h6 : z6 = v + x + 2 := by qpf_nat_eq) :
+    0 =
+      qi ^ z1 * ((q : R) ^ z2 * (gs (qi * qi) z3 z4 * gs (qi * qi) z5 z6)) := by
+  subst z1 z2 z3 z4 z5 z6
+
+  rw [gs_gt (qi * qi) (v + x + 1) (v + x + 2) (by omega)]
+  try simp only [gs_zero_right, gs_self]
+  linear_combination 0
+
+theorem cco_zero_of_gt (a b j t : ℕ) (h : a + b < j) : cco q a b j t = 0 := by
+  have hj : ¬ j ≤ a := by omega
+  simp only [cco, nM, gp, if_neg hj]
+  split_ifs with ht
+  · rw [show t = 0 by omega, show a + b - j = 0 by omega, min_eq_right (Nat.zero_le a),
+      gs_gt _ (a + b - 0 + 0) j (by omega)]
+    ring
+  · rfl
+
+macro "qpf_leaf" : tactic => `(tactic| simp (disch := omega) only [if_pos, if_neg, min_eq_left, min_eq_right,
+  max_eq_left, max_eq_right, if_true, mul_zero, add_zero, zero_add, pow_zero, one_mul])
+
+set_option maxHeartbeats 4000000 in
+theorem cco_rec (a b j t : ℕ) :
+    cco q a (b + 1) (j + 1) t =
+      qi ^ (j + 1) * (if b ≤ j then (if t = 0 then 0 else cco q a b (j + 1) (t - 1))
+        else cco q a b (j + 1) t) +
+      (q : R) ^ ((b - j) + (j - b)) * (((q : R) * q) ^ t * cco q a b j t +
+        (if j + 1 ≤ a then (if t = 0 then 0 else (q : R) * ((q : R) * q) ^ (t - 1) * cco q a b j (t - 1))
+          else 0)) := by
+  by_cases hz : a + b < j
+  · have z0 : ∀ t, cco q a (b + 1) (j + 1) t = 0 := fun t => cco_zero_of_gt q _ _ _ _ (by omega)
+    have z1 : ∀ t, cco q a b (j + 1) t = 0 := fun t => cco_zero_of_gt q _ _ _ _ (by omega)
+    have z2 : ∀ t, cco q a b j t = 0 := fun t => cco_zero_of_gt q _ _ _ _ hz
+    simp only [z0, z1, z2]
+    split_ifs <;> simp
+  simp only [cco, nM, gp]
+  rcases Nat.lt_or_ge j a with hA | hA
+  · rcases Nat.lt_or_ge j b with hb | hb
+    · obtain ⟨r, rfl⟩ : ∃ r, a = j + 1 + r := ⟨a - (j + 1), by omega⟩
+      obtain ⟨s, rfl⟩ : ∃ s, b = j + 1 + s := ⟨b - (j + 1), by omega⟩
+      rcases t with _ | p
+      · qpf_leaf; exact rA1t0 q j r s
+      rcases Nat.lt_or_ge j (p + 1) with ht | ht
+      · rcases Nat.eq_or_lt_of_le ht with ht | ht
+        · have e : j = p := by omega
+          subst e
+          qpf_leaf
+          exact rA1top q j r s
+        · qpf_leaf
+      obtain ⟨u, rfl⟩ : ∃ u, j = p + 1 + u := ⟨j - (p + 1), by omega⟩
+      qpf_leaf; exact rA1mid q p u s r
+    · obtain ⟨r, rfl⟩ : ∃ r, a = j + 1 + r := ⟨a - (j + 1), by omega⟩
+      obtain ⟨s, rfl⟩ : ∃ s, j = b + s := ⟨j - b, by omega⟩
+      rcases t with _ | p
+      · qpf_leaf; exact rA2t0 q b s r
+      rcases Nat.lt_or_ge b (p + 1) with ht | ht
+      · rcases Nat.eq_or_lt_of_le ht with ht | ht
+        · have e : b = p := by omega
+          subst e
+          qpf_leaf; exact rA2top q b s r
+        · qpf_leaf
+      obtain ⟨u, rfl⟩ : ∃ u, b = p + 1 + u := ⟨b - (p + 1), by omega⟩
+      qpf_leaf; exact rA2mid q p u s r
+  · rcases Nat.eq_or_lt_of_le hA with hA | hA
+    · subst hA
+      rcases Nat.lt_or_ge a b with hb | hb
+      · obtain ⟨s, rfl⟩ : ∃ s, b = a + 1 + s := ⟨b - (a + 1), by omega⟩
+        rcases Nat.lt_or_ge a t with ht | ht
+        · qpf_leaf
+        obtain ⟨u, rfl⟩ : ∃ u, a = t + u := ⟨a - t, by omega⟩
+        qpf_leaf; exact rB0a q t u s
+      · obtain ⟨s, rfl⟩ : ∃ s, a = b + s := ⟨a - b, by omega⟩
+        rcases b with _ | b
+        · rcases t with _ | t
+          · qpf_leaf; exact rB0b0t0 q s
+          · rcases t with _ | t
+            · qpf_leaf; exact rB0b0t1 q s
+            · qpf_leaf
+        rcases t with _ | w
+        · qpf_leaf; exact rB0bt0 q b s
+        rcases Nat.lt_or_ge (b + 1) (w + 1) with ht | ht
+        · qpf_leaf
+        obtain ⟨u, hu⟩ : ∃ u, b = w + u := ⟨b - w, by omega⟩
+        subst hu
+        qpf_leaf; exact rB0bmid q w u s
+    · obtain ⟨v, rfl⟩ : ∃ v, j = a + 1 + v := ⟨j - (a + 1), by omega⟩
+      rcases Nat.lt_or_ge (a + 1 + v) b with hb | hb
+      · obtain ⟨s, rfl⟩ : ∃ s, b = a + 1 + v + 1 + s := ⟨b - (a + 1 + v + 1), by omega⟩
+        rcases Nat.lt_or_ge a t with ht | ht
+        · qpf_leaf
+        obtain ⟨u, rfl⟩ : ∃ u, a = t + u := ⟨a - t, by omega⟩
+        qpf_leaf; exact rBp1 q t u v s
+      · obtain ⟨c, hc⟩ : ∃ c, a + b = a + 1 + v + c := ⟨a + b - (a + 1 + v), by omega⟩
+        obtain ⟨x, rfl⟩ : ∃ x, a = c + x := ⟨a - c, by omega⟩
+        obtain rfl : b = c + 1 + v := by omega
+        rcases t with _ | w
+        · qpf_leaf; exact rBp2t0 q c x v
+        rcases Nat.lt_or_ge c (w + 1) with ht | ht
+        · by_cases h0 : c = 0 ∧ w = 0
+          · obtain ⟨rfl, rfl⟩ := h0
+            qpf_leaf; exact rBp2c0t1 q x v
+          · qpf_leaf
+        obtain ⟨y, rfl⟩ : ∃ y, c = w + 1 + y := ⟨c - (w + 1), by omega⟩
+        qpf_leaf; exact rBp2mid q w y x v
+
+
+theorem F_rec (a b j : ℕ) :
+    F q a (b + 1) (j + 1) =
+      C (qi ^ (j + 1)) * ((if b ≤ j then X else 1) * F q a b (j + 1)) +
+      C ((q : R) ^ ((b - j) + (j - b))) * ((if j + 1 ≤ a then 1 + C (q : R) * X else 1) *
+        (F q a b j).comp (C ((q : R) * q) * X)) := by
+  ext t
+  have hcomp : ∀ n, ((F q a b j).comp (C ((q : R) * q) * X)).coeff n = ((q : R) * q) ^ n * cco q a b j n := by
+    intro n
+    rw [F, Polynomial.sum_comp]
+    simp only [monomial_comp, finset_sum_coeff, mul_pow, ← C_pow, coeff_C_mul, coeff_C_mul_X_pow,
+      ← mul_assoc]
+    rw [sum_eq_single n]
+    · rw [← C_mul, coeff_C_mul_X_pow, if_pos rfl]
+      ring
+    · intro i _ hi
+      simp only [← C_pow, ← C_mul, coeff_C_mul_X_pow, if_neg (Ne.symm hi)]
+    · intro hn; rw [mem_range] at hn; simp [cco_eq_zero q a b j n (by omega)]
+  rw [coeff_F, cco_rec, coeff_add, coeff_C_mul, coeff_C_mul]
+  congr 1
+  · congr 1
+    split_ifs with h1 h2
+    · rw [h2, coeff_X_mul_zero]
+    · obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+      rw [coeff_X_mul, coeff_F]; rfl
+    · rw [one_mul, coeff_F]
+  · congr 1
+    split_ifs with h1 h2
+    · rw [h2, add_mul, one_mul, coeff_add, hcomp, mul_assoc (C _) X, coeff_C_mul, coeff_X_mul_zero, mul_zero]
+    · obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+      rw [add_mul, one_mul, coeff_add, hcomp, mul_assoc (C _) X, coeff_C_mul, coeff_X_mul, hcomp,
+        Nat.add_sub_cancel]
+      ring
+    · rw [one_mul, hcomp, add_zero]
+/-- **Every matrix coefficient in power form**: `t_{ab,j} = pbwMono · F(ζ)`. -/
+theorem mc_eq_F (a b j : ℕ) :
+    mc (q := q) a b j = pbwMono q ((a : ℤ) - j, ((j : ℤ) - b).toNat, ((b : ℤ) - j).toNat) *
+      aeval (zetaB q) (F q a b j) := by
+  induction b generalizing j with
+  | zero =>
+    rw [F_row_zero, aeval_C, ← Algebra.commutes, ← Algebra.smul_def]
+    simp only [mc]
+    rw [mcX_eq]
+    rcases Nat.lt_or_ge a j with h | h
+    · rw [gs_gt _ a j h, zero_smul, zero_smul]
+    · congr 1
+      rw [show (a : ℤ) - j = ((a - j : ℕ) : ℤ) by omega, pbwMono_nat, monoA, monoY,
+        show ((j : ℤ) - (0 : ℕ)).toNat = j by omega, show (((0 : ℕ) : ℤ) - j).toNat = 0 by omega,
+        pow_zero, mul_one]
+  | succ b ih =>
+    rcases j with _ | j
+    · simp only [mc, newRow_zero]
+      rw [ih, F_zero_col, F_zero_col, map_one, mul_one, mul_one]
+      rw [show ((0 : ℕ) : ℤ) - (b : ℤ) = -(b : ℤ) by simp,
+        show ((0 : ℕ) : ℤ) - ((b + 1 : ℕ) : ℤ) = -((b + 1 : ℕ) : ℤ) by simp]
+      simp only [Int.toNat_neg_natCast, Int.toNat_natCast, Nat.cast_zero, sub_zero]
+      rw [pbw_mul_gamma_neg]
+    · simp only [mc, newRow_succ]
+      rw [ih, ih, F_rec]
+      simp only [map_add, map_mul, aeval_C]
+      rw [← C_mul, mul_assoc (pbwMono q _), (aeval_zeta_commute q (zeta_mul_gamma q) _).eq,
+        ← mul_assoc, term1, mul_assoc _ (aeval (zetaB q) (F q a b j)) (δ q), aeval_mul_delta,
+        ← mul_assoc _ (δ q), term2]
+      simp only [← Algebra.smul_def, smul_mul_assoc, mul_smul_comm, mul_add, mul_assoc]
+
+end PowerForm
 
 section Field
 
