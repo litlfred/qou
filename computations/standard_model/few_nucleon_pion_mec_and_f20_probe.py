@@ -800,6 +800,15 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "mu_3He_sachsD_lbond_GT": f"{fmt(he3_lbond_sd, 7)} mu_N ({fmt(_rel_pct(he3_lbond_sd, mu_3he_exp), 5)}% vs CODATA)",
             "coleman_glashow_2body_bare": f"+{fmt(cg_2b_bare, 5)} mu_N ({fmt(_rel_pct(cg_2b_bare, cg_exp_val), 5)}% vs PDG +{fmt(cg_exp_val, 5)})",
         },
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative CODATA 2022 nuclear magnetic moments and PDG 2024 octet baryon magnetic moments isolated strictly for post-hoc comparison; never used inside QOU predictions.",
+            "authoritative_sources": [
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): mu_p, mu_n, mu_d = 0.8574382335(22) mu_N, mu(3H) = 2.9789624650(23) mu_N, mu(3He) = -2.1276253498(29) mu_N",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): octet baryon magnetic moments (Lambda, Sigma+, Sigma-, Xi0, Xi-)",
+            ],
+            "benchmarks": COMPARISON_BOUNDARY,
+        },
     }
     return data, assertions
 
