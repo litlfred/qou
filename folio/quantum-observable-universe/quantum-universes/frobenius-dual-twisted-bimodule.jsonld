@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-dual-twisted-bimodule",
+  "kind": "proposition",
+  "title": "A twisted Frobenius form identifies the algebra, with its right action twisted, with its dual",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-nakayama-twist-properties"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-dual-twisted-bimodule"
+  ],
+  "cites": [
+    "references/nakayama1939",
+    "references/kadison1999"
+  ],
+  "tags": [
+    "frobenius-form",
+    "nakayama-automorphism",
+    "duality",
+    "bimodule"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.frobDualEquiv",
+  "text": "frobenius-dual-twisted-bimodule.md",
+  "provenance": "authored"
+}

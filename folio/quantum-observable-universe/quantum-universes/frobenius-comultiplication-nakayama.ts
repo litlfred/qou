@@ -1,0 +1,16 @@
+import { lemma } from "../../schema/builders";
+
+export default lemma({
+  label: "lem:frobenius-comultiplication-nakayama",
+  title: "The Frobenius comultiplication of a twisted form: counits, bimodule law, and failure of multiplicativity",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted",
+    validation: "not_checked",
+  },
+  proofs: ["prf:frobenius-comultiplication-nakayama"],
+  uses: ["prop:frobenius-dual-twisted-bimodule", "rem:frobenius-hopf-two-coproducts"],
+  cites: ["kock2004", "kadison1999"],
+  tags: ["frobenius-form", "nakayama-automorphism", "comultiplication", "frobenius-relation"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "New block for a TwistedFrobeniusHopf Lean module with no block (bean qou-j1fx, epic qou-qm2d; owner card 2026-12-25 18:04Z \"Write all 21, plus fix the 2 copies\"), in the style of the U_q(sl2) sample (PR 19426). The module has no sorry and no axiom. Module: lean/TwistedFrobeniusHopf/TwistedAmbidextrousAdjunction.lean." },
+  ],
+});
