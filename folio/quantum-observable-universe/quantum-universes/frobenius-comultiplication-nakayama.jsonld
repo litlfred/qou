@@ -12,7 +12,7 @@
   ],
   "label": "lem:frobenius-comultiplication-nakayama",
   "kind": "lemma",
-  "title": "The Frobenius comultiplication of a twisted form: counits, bimodule law, and failure of multiplicativity",
+  "title": "A twisted Frobenius comultiplication: counits, bimodule law, and failure of multiplicativity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule",
     "papers/quantum-observable-universe/blocks/rem-frobenius-hopf-two-coproducts"
