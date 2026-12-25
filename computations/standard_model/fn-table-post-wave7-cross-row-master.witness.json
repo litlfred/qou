@@ -1,0 +1,321 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:24:02.959620+00:00",
+  "commitSha": "1e60dd3b3b8aec097b22975130ca8ad1992b7390",
+  "assertions": [
+    {
+      "name": "sympy_all_7_cross_sector_theorem_groups_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of N64, N70/N18/N20/F7, F1/F4/F5/N12, F11/F15/F16, F2/F6/F18, N44, and N32 locks"
+    },
+    {
+      "name": "live_repo_n_table_and_f_table_accounting_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 4: 62 N-labels = 10 active + 2 conv + 2 cited + 48 retired; 29 F-labels = 17 retired + 2 readings + 8 open + 2 external; 11/13 ratchet"
+    },
+    {
+      "name": "cross_sector_algebraic_residuals_115dps",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorems 1, 2, 5, 6: N64 7-sector lock, F11 norm, F7 fugacity & genus-4 measure residuals at q_0"
+    },
+    {
+      "name": "n70_ceiling_and_n20_deck_dual_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 7 & 10: D_14 > 0, D_15 > 0, D_16 < 0, and Dbar_15 > 1 at q_0"
+    },
+    {
+      "name": "f11_premise_b_strict_bar_broken_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6: 0 < gbar^2 < c_10 < g^2 strictly at q_0"
+    },
+    {
+      "name": "f2_f5_diophantine_straddling_obstruction_at_k14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 9: 1878 dL_S < 109 t_F < 1922 dL_S (no integer k_U hits 109 t_F)"
+    },
+    {
+      "name": "master_premise_proton_pin_brackets_satisfied",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "FNTablePostWave7MasterPremise rational brackets all satisfied by proton-pinned q_0"
+    },
+    {
+      "name": "external_formula_ratchet_only_F26_and_F27_remain",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "7 of 9 external buckets (F22-F25, F28-F30) retired to 0; only F26 (11) and F27 (2) remain"
+    },
+    {
+      "name": "audit_dossier_file_present_and_nonempty",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Comprehensive Post-Wave-7 F & N Table Closure Dossier present on disk"
+    },
+    {
+      "name": "flint_vs_mpmath_115dps_crosscheck",
+      "computed": "2.088447973e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Dual FLINT (arb, 115 dps) vs mpmath (with mp.workdps(115)) agreement"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2767,
+  "computation": "fn-table-post-wave7-cross-row-master",
+  "scriptFile": "fn_table_post_wave7_cross_row_master_probe.py",
+  "scriptHash": "9fb553c99b1d",
+  "scriptCommitSha": "1e60dd3b3b8aec097b22975130ca8ad1992b7390",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/fn_table_post_wave7_cross_row_master_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/fn_table_post_wave7_cross_row_master_probe.py"
+  },
+  "parameters": {
+    "lean_module": "QOU.StandardModel.FNTablePostWave7CrossRowMasterBridge",
+    "audit_dossier": "docs/audits/2026-12-25-fn-table-post-wave7-closure-ledger.md",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 115,
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none"
+  },
+  "data": {
+    "sympy_exact_checks": {
+      "n64_bulk_gap_7_sector_universal_generator": true,
+      "n70_n18_n20_f7_unified_bring_lock": true,
+      "f1_f4_f5_n12_electroweak_custodial_lock": true,
+      "f11_f15_f16_n5_n32_yukawa_bridge": true,
+      "f2_f6_f18_n70_571_cleared_lr_lock": true,
+      "n44_triality_integrality_and_unique_split": true,
+      "n32_mirror_invariance_obstruction": true
+    },
+    "live_repo_ledger_audit": {
+      "n_total_assigned": 62,
+      "n_baseline_active_plus_conventions": 12,
+      "n_active_choices": 10,
+      "n_conventions": 2,
+      "n_cited_premises": 2,
+      "n_retired": 48,
+      "f_total_assigned": 29,
+      "f_counts": {
+        "RETIRED": 17,
+        "READING": 2,
+        "OPEN": 8,
+        "EXTERNAL_INPUT": 2
+      },
+      "f_statuses": {
+        "F1": "OPEN",
+        "F2": "OPEN",
+        "F3": "OPEN",
+        "F4": "OPEN",
+        "F5": "RETIRED",
+        "F6": "OPEN",
+        "F7": "OPEN",
+        "F8": "RETIRED",
+        "F9": "OPEN",
+        "F10": "OPEN",
+        "F11": "RETIRED",
+        "F12": "RETIRED",
+        "F13": "RETIRED",
+        "F14": "RETIRED",
+        "F15": "READING",
+        "F16": "READING",
+        "F18": "RETIRED",
+        "F19": "RETIRED",
+        "F20": "RETIRED",
+        "F21": "RETIRED",
+        "F22": "RETIRED",
+        "F23": "RETIRED",
+        "F24": "RETIRED",
+        "F25": "RETIRED",
+        "F26": "EXTERNAL_INPUT",
+        "F27": "EXTERNAL_INPUT",
+        "F28": "RETIRED",
+        "F29": "RETIRED",
+        "F30": "RETIRED"
+      },
+      "external_formula_total_files": 11,
+      "external_formula_total_tag_hits": 13,
+      "external_formula_counts_by_f_id": {
+        "F26": 11,
+        "F27": 2
+      }
+    },
+    "post_wave7_four_bucket_classification": {
+      "n_table_buckets": {
+        "retired_on_main_count": 48,
+        "conventions_count": 2,
+        "cited_premises_count": 2,
+        "bucket3_binary_or_dictionary_narrowed": [
+          "N32",
+          "N5",
+          "N12"
+        ],
+        "bucket4_irreducible_axiomatic_roots": [
+          "N64",
+          "N47",
+          "N70",
+          "N18",
+          "N28",
+          "N26",
+          "N34"
+        ]
+      },
+      "f_table_buckets": {
+        "bucket1_retired_on_main": [
+          "F5",
+          "F8",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F22",
+          "F23",
+          "F24",
+          "F25",
+          "F28",
+          "F29",
+          "F30"
+        ],
+        "algebraically_complete_readings": [
+          "F15",
+          "F16"
+        ],
+        "bucket2_proved_ready_for_owner_merge_or_retire": [
+          "F2",
+          "F3",
+          "F1"
+        ],
+        "bucket3_single_binary_bit_or_experimental_falsifier": [
+          "F9",
+          "F10"
+        ],
+        "bucket4_irreducible_uv_dynamical_or_external": [
+          "F6",
+          "F7",
+          "F4",
+          "F26",
+          "F27"
+        ]
+      }
+    },
+    "shared_substrate_invariants_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h_skein": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "N64_bulk_gap_Q": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "F2_sweedler_step_w": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "F2_period_per_rung_dL_S": "0.2324922417385937642377480533756849738917592907627987985188195000894998472398996091096",
+      "F5_custodial_tF": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "F11_norm_c10": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "N70_D14": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+      "N70_D15": "2.175261531219702737975709525863530379502659344039224234770192948473181675906059419134e-5",
+      "N70_D16": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+      "N20_Dbar15": "1.043707159277544142743103594306855290226898745648553895205930402223168358108085051261",
+      "max_algebraic_residual": "0e-114"
+    },
+    "honest_scope_boundary": {
+      "fake_retirements": 0,
+      "lean_premise_structure": "QOU.StandardModel.FNTablePostWave7CrossRowMasterBridge.FNTablePostWave7MasterPremise",
+      "summary": "Certifies cross-sector consistency across Waves 1-7 while preserving every genuinely open axiomatic root (6 top-level N-roots, 3 dynamical F-atoms, 2 binary experimental falsifiers, 2 irreducible external inputs)."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "inv_alpha_EM_0": {
+          "value": "137.035999177",
+          "uncertainty": "0.000000021",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 / PDG 2024 (fine-structure constant inverse at q^2 = 0)"
+        },
+        "sin2_theta_W_MZ_MSbar": {
+          "value": "0.23122",
+          "uncertainty": "0.00004",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
+        },
+        "alpha_s_MZ": {
+          "value": "0.1180",
+          "uncertainty": "0.0009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (QCD world average at M_Z)"
+        },
+        "m_H_GeV": {
+          "value": "125.20",
+          "uncertainty": "0.11",
+          "unit": "GeV",
+          "citation": "PDG 2024 (Higgs boson mass)"
+        },
+        "M_Z_GeV": {
+          "value": "91.1876",
+          "uncertainty": "0.0021",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP Z-boson mass"
+        },
+        "tau_p_e_pi0_SuperK_2020_yr": {
+          "value": "2.4e34",
+          "confidence_level": "90% CL lower bound",
+          "unit": "yr",
+          "citation": "Super-Kamiokande 2020, Phys. Rev. D 102, 112011"
+        }
+      }
+    },
+    "flint_vs_mpmath_crosscheck": {
+      "flint_dps": 115,
+      "mpmath_work_dps": 115,
+      "max_rel_diff": "2.08844797313e-109",
+      "max_arb_radius": "1.110189648e-114",
+      "elapsed_ms": 120220
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
