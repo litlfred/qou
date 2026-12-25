@@ -1,9 +1,10 @@
+-- Scope: `c₃` here is the producer value 0.1915 MeV (convention D, canonical borromean word), so
+-- `r* = μ₃/c₃ ≈ 2.458` (owner ruling 2026-12-22; the convention-C value 1.585 ≈ log₂ 3 at the
+-- retired literal 0.297 is recorded as refuted, owner card 2026-12-25).
 /-
--- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
--- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
-# GAP-A-3 ROUTE 4 (beyond-Hecke): can a Habiro-ring FIBRE element supply `r* ≈ 1.585`?
+# GAP-A-3 ROUTE 4 (beyond-Hecke): can a Habiro-ring FIBRE element supply `r* ≈ 2.458`?
 
-The A=3 (triton) Δ_λ 3-body **magnitude** factor `r* = μ₃ / c₃ ≈ 1.585` is the ratio
+The A=3 (triton) Δ_λ 3-body **magnitude** factor `r* = μ₃ / c₃ ≈ 2.458` is the ratio
 between the target additive-residual moment `μ₃ = +0.4708` (`AdditiveResidualSimplex`,
 #4320) and the Hecke-level near-miss `c₃ = +0.297` (#4364 `BorromeanMagnitudeLift`, the
 `H₉` joint-trace lift of the proved Borromean 3-body cluster). It is already bracketed out
@@ -42,9 +43,9 @@ The ONLY Habiro-shape elements with a well-defined evaluation at `q₀ > 1` are 
 (Laurent-polynomial / rational) ones — exactly the α_EM shape `[k]_q·(1 − h²X)`. Those are
 governed by the already-established finite-type bracketing (`VassilievMagnitudeA3`): their
 value is a quantum integer `[k]_q` times a NEGLIGIBLE correction `(1 − h²X)` (`X` the
-categorical deficit, `h²X ≈ 6·10⁻⁵`), and `r* ∈ (3/2, 2)` lies STRICTLY BETWEEN `[1]_{q₀} ≈ 1`
-and `[2]_{q₀} ≈ 2.01`, so no integer `k` — and no 0-fit categorical `X` — lands on it. A
-quantum-integer ratio near `r*` (best `[6]_q/[4]_q = 1.554`, −1.9%) is a fit-scan match, not a
+categorical deficit, `h²X ≈ 6·10⁻⁵`), and `r* ∈ (12/5, 5/2)` lies STRICTLY BETWEEN `[2]_{q₀} ≈ 2.01`
+and `[3]_{q₀} ≈ 3.03`, so no integer `k` — and no 0-fit categorical `X` — lands on it. A
+quantum-integer ratio near `r*` (best `[7]_q/[3]_q = 2.505`, +1.9%) is a fit-scan match, not a
 forced value.
 
 ## Verdict — no DERIVED Habiro element reproduces `r*`; two-part honest negative
@@ -54,8 +55,8 @@ forced value.
    invariant `pochAbs_unbounded` (a proved growth/non-summability fact). No well-defined value
    exists, so none can equal `r*`.
 2. **WALL(scope-a)** for the finite (Laurent) α_EM-shape sub-case: reduces to the quantum
-   integers `[k]_q`; `r*` lies strictly between `[1]_{q₀}` and `[2]_{q₀}`, no derived (0-fit)
-   element lands on it (`rStar_strictly_between_q1_q2`). A coefficient tuned to hit `1.585` is
+   integers `[k]_q`; `r*` lies strictly between `[2]_{q₀}` and `[3]_{q₀}`, no derived (0-fit)
+   element lands on it (`rStar_strictly_between_q2_q3`). A coefficient tuned to hit `2.458` is
    a FIT, declined.
 
 Nothing is fit; nothing is wired. "No seventh fit-based ansatz" + PROBE-4 KL-prune stand.
@@ -181,19 +182,23 @@ theorem habiro_terms_not_tendsto_zero (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ)
 
 /-! ### 4. The finite (Laurent) α_EM-shape sub-case: bracketed by the quantum integers -/
 
-/-- Hecke-level near-miss `c₃ = +0.297 MeV` (#4364). Mirrors `VassilievMagnitudeA3.c3bare`. -/
-noncomputable def c3bare : ℝ := 297 / 1000
+/-- The A=3 cluster energy `c₃ ≈ 0.1915 MeV` from its producer (convention D, canonical
+`borromean` word; `computations/a3_cluster_c3.py`). Mirrors `VassilievMagnitudeA3.c3bare`. -/
+noncomputable def c3bare : ℝ := 191528824491551247060712499456 / 10 ^ 30
 
 /-- Target additive-residual moment `μ₃ = +0.4708 MeV` (#4320). Mirrors `VassilievMagnitudeA3.mu3`. -/
 noncomputable def mu3 : ℝ := 4708 / 10000
 
-/-- The required A=3 magnitude factor `r* = μ₃ / c₃ ≈ 1.585`. -/
+/-- The required A=3 magnitude factor `r* = μ₃ / c₃ ≈ 2.458`. -/
 noncomputable def rStar : ℝ := mu3 / c3bare
 
 theorem rStar_gt_three_halves : (3 / 2 : ℝ) < rStar := by
   unfold rStar mu3 c3bare; norm_num
 
-theorem rStar_lt_two : rStar < 2 := by
+theorem rStar_gt_twelve_fifths : (12 / 5 : ℝ) < rStar := by
+  unfold rStar mu3 c3bare; norm_num
+
+theorem rStar_lt_five_halves : rStar < 5 / 2 := by
   unfold rStar mu3 c3bare; norm_num
 
 /-- The balanced quantum integer `[n]_q = (q^n − q^{-n})/(q − q^{-1})`, written with real
@@ -230,24 +235,39 @@ theorem qInt_two (q : ℝ) (hq : 1 < q) : qIntBal 2 q = q + q⁻¹ := by
     field_simp; ring
   rw [hnum, mul_div_assoc, div_self hne, mul_one]
 
-/-- **MAIN (scope-(a) bracketing of the finite sub-case).** The required `r*` lies STRICTLY
-between the quantum integers `[1]_q = 1` and `[2]_q = q + q⁻¹` for any `q` with
-`q + q⁻¹ ≥ 2` — in particular for the substrate `q₀ > 1`, where `q₀ + q₀⁻¹ ≈ 2.01 ≥ 2`. Since
-`r* ∈ (3/2, 2)` and the α_EM-shape finite Habiro element evaluates (to leading order) to a
-quantum integer `[k]_q`, no integer `k` lands on `r*`: `[1]_q = 1 < 3/2 < r* < 2 ≤ [2]_q`. A
-value hitting `r*` requires a NON-forced (fit) coefficient. -/
-theorem rStar_strictly_between_q1_q2 (q : ℝ) (hq : 1 < q) (hqq : 2 ≤ q + q⁻¹) :
-    qIntBal 1 q < rStar ∧ rStar < qIntBal 2 q := by
-  constructor
-  · rw [qInt_one q hq]; linarith [rStar_gt_three_halves]
-  · rw [qInt_two q hq]; linarith [rStar_lt_two]
+/-- `[3]_q = (q + q⁻¹)² − 1`. -/
+theorem qInt_three (q : ℝ) (hq : 1 < q) : qIntBal 3 q = (q + q⁻¹) ^ 2 - 1 := by
+  unfold qIntBal
+  have hne : q - q⁻¹ ≠ 0 := denom_ne q hq
+  have hq0 : q ≠ 0 := by linarith
+  rw [div_eq_iff hne]
+  field_simp
+  ring
 
-/-- Consequently no `[k]_q` for `k ∈ {1, 2}` — the two quantum integers bracketing `r*` — can
+/-- **MAIN (scope-(a) bracketing of the finite sub-case).** The required `r*` lies STRICTLY
+between the quantum integers `[2]_q = q + q⁻¹` and `[3]_q = (q + q⁻¹)² − 1` for any `q > 1`
+with `q + q⁻¹ ≤ 12/5`, in particular for the substrate `q₀ > 1`, where `q₀ + q₀⁻¹ ≈ 2.01`.
+Since `r* ∈ (12/5, 5/2)` and the α_EM-shape finite Habiro element evaluates (to leading order)
+to a quantum integer `[k]_q`, no integer `k` lands on `r*`:
+`[2]_q ≤ 12/5 < r* < 5/2 < 3 ≤ [3]_q`. A value hitting `r*` requires a NON-forced (fit)
+coefficient. -/
+theorem rStar_strictly_between_q2_q3 (q : ℝ) (hq : 1 < q) (hqq : q + q⁻¹ ≤ 12 / 5) :
+    qIntBal 2 q < rStar ∧ rStar < qIntBal 3 q := by
+  have hs : 2 ≤ q + q⁻¹ := by
+    have hq0 : (0:ℝ) < q := by linarith
+    have : 0 ≤ (q - 1) ^ 2 / q := div_nonneg (sq_nonneg _) hq0.le
+    have e : (q - 1) ^ 2 / q = q + q⁻¹ - 2 := by field_simp; ring
+    linarith
+  constructor
+  · rw [qInt_two q hq]; linarith [rStar_gt_twelve_fifths]
+  · rw [qInt_three q hq]; nlinarith [rStar_lt_five_halves]
+
+/-- Consequently neither `[2]_q` nor `[3]_q`, the two quantum integers bracketing `r*`, can
 equal it; the α_EM-shape's leading factor cannot supply `r*` at any `q > 1` with
-`q + q⁻¹ ≥ 2` (0-fit). -/
-theorem no_bracketing_qInt_eq_rStar (q : ℝ) (hq : 1 < q) (hqq : 2 ≤ q + q⁻¹) :
-    qIntBal 1 q ≠ rStar ∧ qIntBal 2 q ≠ rStar := by
-  obtain ⟨h1, h2⟩ := rStar_strictly_between_q1_q2 q hq hqq
+`q + q⁻¹ ≤ 12/5` (0-fit). -/
+theorem no_bracketing_qInt_eq_rStar (q : ℝ) (hq : 1 < q) (hqq : q + q⁻¹ ≤ 12 / 5) :
+    qIntBal 2 q ≠ rStar ∧ qIntBal 3 q ≠ rStar := by
+  obtain ⟨h1, h2⟩ := rStar_strictly_between_q2_q3 q hq hqq
   exact ⟨ne_of_lt h1, (ne_of_lt h2).symm⟩
 
 end QOU.MassTheory.HabiroMagnitudeA3
