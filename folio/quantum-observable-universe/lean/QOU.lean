@@ -12731,3 +12731,4 @@ import QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge
 import QOU.StandardModel.QOUSubstrateWeakCurrentAndG2Bridge
 import QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge
 import QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge
+import QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge
