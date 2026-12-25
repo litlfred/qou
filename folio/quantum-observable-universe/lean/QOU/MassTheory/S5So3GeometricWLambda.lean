@@ -1,3 +1,4 @@
+-- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 /-
 # The GENUINE geometric (Beasley–Witten / WRT(S³/2I)) keystone `W_λ` re-weight of the
 # A=3 Borromean H₉ cluster is `d_q²/D²` (a probability measure), NOT the sibling's
