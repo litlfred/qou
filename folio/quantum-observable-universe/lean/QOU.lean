@@ -9140,6 +9140,7 @@ import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobIntCastMul
 import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobEqNegIntegral
 import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport.CoreCoordChange
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.IsCoveringMap
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.ExtPt
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.ContinuousMulLeft
