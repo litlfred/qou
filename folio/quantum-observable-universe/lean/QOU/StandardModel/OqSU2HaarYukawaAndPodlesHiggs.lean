@@ -66,7 +66,7 @@ Higgs quartic couplings, and QOU's electroweak/Higgs sector:
      on `(2,1)` and `[2]_q²` on `(2,2)`, while `[2]_q [3]_q > 6` for `1 < q` separates the quantum
      factorial `[3]_q! / 5` from the undeformed Wedderburn rank ratio `dim H₃ / dim Z(H₄) = 6 / 5`.
 
--- Ref: [woronowicz1987] Woronowicz, Compact matrix pseudogroups and Haar state on SU_q(2)
+-- Ref: [woronowicz1987-twisted-su2] Woronowicz, Twisted SU(2) group (the Haar state on SU_q(2), §1); general theory: [woronowicz1987] Compact matrix pseudogroups
 -- Ref: [podles1987] Podleś, Quantum spheres S^2_q as U(1)-invariant subalgebras
 -- Ref: [hajac-majid1999] Hajac & Majid, Projective module description of the q-monopole
 -- Ref: [connes-lott1990] Connes & Lott, Particle models and noncommutative geometry

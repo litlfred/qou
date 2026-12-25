@@ -626,7 +626,7 @@ def main() -> None:
     print(f"  Q_W(p) / Q_W(Cs) / Q_W(e)   : {fmt_arb(QW_p_full, 8)} / {fmt_arb(QW_Cs_full, 8)} / {fmt_arb(QW_e_tree_016, 8)} (Qweak 0.0719(45), APV -72.82(42), E158 -0.0403(53))")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

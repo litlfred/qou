@@ -409,20 +409,13 @@ def main() -> int:
         tolerance="0",
         source="Strict algebraic ordering 0 < gbar^2 < [3]_q^2 < g^2 for q_0 > 1",
     )
-    wb.add_assertion(
-        name="premise_b_honestly_retained_open_zero_fake_retirements",
-        computed="0",
-        expected="0",
-        tolerance="0",
-        source="Hostile audit #19239 compliance: Premise B stays open inside F11PremiseBPartnerSelectionPremise",
-    )
-    wb.add_assertion(
-        name="zero_measurement_based_pass_fail_assertions_enforced",
-        computed="0",
-        expected="0",
-        tolerance="0",
-        source="Hostile audit #19239 §4 compliance: zero experimental selection/exclusion inside pass/fail set",
-    )
+    # Two compliance statements from hostile audit #19239 were recorded here as
+    # literal "0" == "0" assertions, which check nothing (qou-tz14). They are
+    # provenance, so they are data:
+    wb.add_data("audit_19239_compliance", {
+        "premise_b_retained_open": "Premise B stays open inside F11PremiseBPartnerSelectionPremise",
+        "measurement_based_pass_fail_assertions": "none: no experimental selection or exclusion in the pass/fail set",
+    })
 
     payload: dict[str, Any] = {
         "metadata": {

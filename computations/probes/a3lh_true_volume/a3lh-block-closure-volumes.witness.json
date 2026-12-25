@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:41:19.537867+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "computedAt": "2026-12-25T15:46:18.220838+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "core_closure_is_8G",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1236,
+  "durationMs": 1149,
   "computation": "a3lh-block-closure-volumes",
   "scriptFile": "block_closure_volumes.py",
-  "scriptHash": "0e8a6dd27013",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ad3978118352",
+  "scriptCommitSha": "c14cb8019e1b297322de86285540b2e69b03fc1a",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -40,8 +40,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -221,5 +220,8 @@
       }
     ],
     "mean_volume_n": "12.068147736375302926429003702608708614158919735624"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through _li_2_q_util.load_q_50dps() with its default anchor='proton' (q_parameter.Q_MP)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

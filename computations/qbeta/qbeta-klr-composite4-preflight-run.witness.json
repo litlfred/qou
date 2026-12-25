@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:07.776033+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-25T15:57:33.407686+00:00",
+  "commitSha": "eac8b820fe0cc887fe906ea780f5993d7941fa23",
   "assertions": [
     {
       "name": "parity_gate_analytical_pass",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "qbeta-klr-composite4-preflight-run",
   "scriptFile": "qbeta_klr_composite4_preflight_run.py",
-  "scriptHash": "73345d9cea82",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "4dfa8e928ef1",
+  "scriptCommitSha": "94b036ba8e71a83c8477865832f8150502bb40b8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,7 +31,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -43,7 +43,7 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_klr_composite4_preflight_run.py"
   },
-  "description": "KLR tranche 2 preflight RUN — sanity-check the Composite-4 ansatz (Wenzl × q-Pochhammer, cont. 9 master infra scope Option B) against the c_2 = -1 magnitude target with both the bare (q;q)_k form and the Y_k = q^{-k(k+1)/4}·(q;q)_k renormalisation that passes the bar-odd parity gate (PR #1914 §3c). One focused session, no fit, no production wiring. Verdict gates the 5-6 session infra investment.",
+  "description": "KLR tranche 2 preflight RUN — sanity-check the Composite-4 ansatz (Wenzl × q-Pochhammer, cont. 9 master infra scope Option B) against the c_2 = -1 magnitude target with both the bare (q;q)_k form and the Y_k = q^{-k(k+1)/4}·(q;q)_k renormalisation that passes the bar-odd parity gate (PR #1914 §3c). One focused session, no fit, no production wiring. Verdict gates the 5-6 session infra investment. Convention C throughout: tr_M(p_2^JW) = -1/[2]_q equals -z_C.",
   "contentBlock": "conj:qbeta-precision-ladder",
   "data": {
     "anchors": [
@@ -79,7 +79,7 @@
     "parity_gate_pass_analytic": true,
     "c2_magnitude_gate_pass": false,
     "verdict": "PARITY_PASS_C2_MAGNITUDE_FAIL_BUILD_NOT_AUTHORISED",
-    "interpretation": "Even with the bar-eigenvector renormalisation Y_k = q^{-k(k+1)/4}·(q;q)_k that the preflight scope §3c showed is bar-odd at k=3 (passing the parity gate the kernel constraint requires), the naive Composite-4 ansatz A_k = tr_M(p_k^JW)·Y_k produces |A_2| ≈ 0.011 at both anchors, NOT the proved target |c_2| = 1. Off by ~92× — not a rescaling that can come from a non-fit constant. So Composite 4 as written in cont. 9 cannot source c_2 = -1, let alone the bar-odd c_3, even after the parity rescue. The 5-6 session infra build (cont. 9 Option B) would discover this failure at the end; the one-session preflight surfaces it now. Redirect: cont. 9 Option C (Composite 1 Demazure × q-Poch) or a reformulated Composite 4 with an additional categorical normalising factor (which must come from structure, not a fit, per the Δ_λ gate)."
+    "interpretation": "Even with the bar-eigenvector renormalisation Y_k = q^{-k(k+1)/4}·(q;q)_k that the preflight scope §3c showed is bar-odd at k=3 (passing the parity gate the kernel constraint requires), the naive Composite-4 ansatz A_k = tr_M(p_k^JW)·Y_k produces |A_2| ≈ 0.011 at both anchors, NOT the structural target |c_2| = 1. Off by ~92× — not a rescaling that can come from a non-fit constant. So Composite 4 as written in cont. 9 cannot source c_2 = -1, let alone the bar-odd c_3, even after the parity rescue. The 5-6 session infra build (cont. 9 Option B) would discover this failure at the end; the one-session preflight surfaces it now. Redirect: cont. 9 Option C (Composite 1 Demazure × q-Poch) or a reformulated Composite 4 with an additional categorical normalising factor (which must come from structure, not a fit, per the Δ_λ gate)."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

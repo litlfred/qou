@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/su2-level-four-local-modules",
+    "path": "folio/quantum-observable-universe/eightfold-way/su2-level-four-local-modules"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1008239f465d",
+          "ts": "fc10b7b3dea7",
+          "lean": "62491d73c39e",
+          "lean_statement": "bc1af3aad958"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lean S_sq_eq_C checks a hard-coded SU(3)_1 table; SU(2)_4 local modules and the fixed-point resolution are cited inputs stated as proved; FSS96 missing from cites.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      }
+    ]
+  }
+}
