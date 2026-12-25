@@ -51,3 +51,6 @@ Drain:
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 09:25Z (lane 2). The owner approved the four sets of issue #18158 (card tap 09:11:47Z, DR-1854); the branch is ready (lane2-next, kesten.bundle in the project files) and waits for PR 18038 to merge. The ring pass is issue #18184, read and passed by another thread, on its own card; measured ratchet: no growth beyond the +197 of #18158.
+
+## 2026-12-25 17:5xZ partial claim
+Thread "Prove the n = 2 Koszul dual ranks" takes BostConnes/Enveloping.lean only. It restates the algebraic GNS pre-form (pair, form, lmul, preForm, act and their lemmas) over a commutative star-ordered ring in MathlibExt, on branch claude/gns-preform-ring-2026-12-25. The original branch claude/project-thread-7qhxct has been idle since 2026-12-24 07:21Z. Every other item of this bean stays open.
