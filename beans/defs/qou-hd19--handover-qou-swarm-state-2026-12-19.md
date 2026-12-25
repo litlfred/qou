@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-25T21:34:00Z
+updated_at: 2026-12-25T22:36:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 ---
 
@@ -45,88 +45,69 @@ The "Prepare swarm handover" thread folds that file into section 3 below about e
 
 ## 3. Thread status (folded from the status file)
 
-_Folded 2026-12-25T21:34:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
+_Folded 2026-12-25T22:36:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
 
 ### QOU beans/PRs merge management (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPmdG3X45XPNUfYKNR3AYpZ)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Blocked on Carl's cards (20:01Z), incl. close-9 card cmsg_01CLiYvjTLE97k3bqmy2GDQM4yS12sqVt5WBjT3H4DWxjv. Bean qou-ehd8 can close (#19500 merged); store-wide backlog of 304 judgements remains (migrate:check exits 1). Anti-gravity merges; this thread only marks ready.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Done (22:06Z). KG check passes on main b7cdbae7d8 (6,140 qou nodes, 40 Gröbner nodes up to date); no PR needed. Anti-gravity merges.
 
 ### Finish the Vol II and Vol III reorg (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMRAEbqd7YEany5MsTpwemTi)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: PR 15741 merged; reorg finished, thread resolved Dec 19.
 
 ### Port the QuantumSl2 R-matrix chain to Module.End (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQvKrpcYVEbckn1Ke9QBu47)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Working (21:33Z), math-PR card waiting on Carl. YoungTL6 and PairCharsTL6 on Module.End compile (0 Matrix tokens); all 11 users compile; branch pushed, KG passes. Strangler ratchet comparison running. No PR until Carl taps.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:31Z), math-PR cards waiting on Carl. TL6 (4,2) branch done (pushed, KG passes). Now TLHecke33/51/32/41 (1,078 uses): HeckeTransport operator lemmas done, TLHecke33 on Module.End compiles; 51, 32, 41 compiling. No PR until Carl taps.
 
 ### Reorganise the paper into Mechanics, Elements, Empirical (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKggkD11bRotyAijenEeGpK)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: 15719, 19270 (maximal-torus block matches its Lean), 19276 (10 uncited forward edges dropped), 19280 (2 math blocks into Vol I; forward edges 125 → 112).
-- Vol III predictions chapter queued with Anti-gravity.
-- Blocker: card separating the 6 wording-only trefoil-electron blocks from the 2 computing ones.
-- Remaining 13 forward edges: targets pinned by the matrix-use ratchet, or real citations.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Blocked on Carl's PR card (22:15Z). Vol II exposition spots 5–10 on branch claude/vol-ii-exposition-5-10-2026-12-25 (six prose changes; attested blocks untouched with lead-ins; hypercharge note uses Q = T₃ + Y, Y_s). Wording in /mnt/project-files/volume-reorg-2026-12-18/vol-ii-exposition/spots-5-10-before-after-2026-12-25.md.
 
 ### Write proof sketches out as full proofs (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM15zeSnoe8yTZxTZcTDn9TF)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Bean qou-skf0. Merged since Dec 19: #15780, #15801. 42 sketches left, all on open conjectures or refuted Foth–Leitner results.
-- Issue #18647 (SU(2) examples) rewritten.
-- Open card cmsg_01CLiYvjTLE97k3bqmy2GDQMFK7Gd53obTESY2KAvL8GZg: say in the Q_β ladder block that its residuals hold only at z_C (at canonical z, c3 goes −2.07 → −974).
-- 16:56Z card cmsg_01CLiYvjTLE97k3bqmy2GDQMYSH3TfmiVBUHc4HStFEx4v: promote "observability is section-independent" to a proposition (fixed base category) with Lean, or keep as conjecture.
-- 19:05Z: PR 19503 merged, all 7 proved-result-axiom flags cleared on main. Open cards (project chat): the Q_β wording and the Σ-translate proof.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Blocked on Carl's card (22:18Z). Before/after wording for 9 definitions (set 3) in /mnt/project-files/cldt-set3-2026-12-25/before-after.md.
 
 ### Attack the α_s conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQLGRsLtP1yLEhpemwPL8Xe)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: 15575, 15494, 19243 (Deligne factor for gl2×gl3, over a field), 19248 (class not vacuous).
-- Open cards: add the Deligne-factor theorem to N34 (cmsg_01CLiYvjTLE97k3bqmy2GDQM9x97EEp23GTDgcsdbrWXu2); extend the Dec 18 T3 admit to DeligneFactorInstance.lean and DeligneFactorDegenerate.lean or move them to T2 (recommended b). Then baseline entries + rulings row, or move; PR ready, no merge.
-- 16:23Z: base-ring PR 19374 (now merged) edited DeligneFactorInstance.lean; when Carl answers the T3 card, build on that version and re-check the card's options. Thread paused (marked done) for session slots.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Review ready (21:46Z). PR 19539 ready (nine-crossings Lean; colour block cites it, 'p, q > 0, p, q ≠ 1'), stacked on 19470.
 
 ### Pull back N-table rows and test duals (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMVHrJdA89o5iFzJLhDqhswX)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: thread resolved 18:18Z. Merged: #19379, #19436, #19461, #19462 (plus #19344 N43 edits, #19316/#19318 ratchet fixes).
 - Handed to the other swarm in bean qou-tr16: 6 partial tier-1 files; 16 partial tier-2/3 files; 14 new probes from waves 12–15 flagged by the warn audit; KeyError probes abj_anomaly and qou_substrate_chiral_anomaly (fail on main too); rare-kaon cross-certification failing by 3e-15 on main.
 
 ### Derive generations, chirality and mixing (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - All four PRs from today merged, last PR 19507. Three generations now rests on one named premise: each link component stays null-homologous on Bring's surface. S₅ order test labelled numerical; old odd-ladder remark flagged for review.
 - Blocker: the earlier g_A restatement card.
 
 ### Upgrade Lean to 4.35 with Verso (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R)
-_Updated 2026-12-25 21:20Z_
-- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head 0fee741d15a (round 50j), pushed. No PR yet.
-- State: pass 16 ended (733 modules had their own errors; most fixed in rounds 49y-50j while it ran). About 105 of the 115 Transcendental files fixed and checked. Pass 17 (full build) running to get the true current failure list.
-- Parked: RingSpectrum, group-homology Rep cluster, toTop simplex files, FusionRule, AffineTowerStrands, CausalSite, StdTriangleEdges, HopfLink, QuantumWeylOnMonomials, JimboImageTowerLaurent, NguyenTranTorus, MeanErgodicFlow, ReebFlow ExistsMetric. Heavy bond case files to build one at a time.
-- Next: last Transcendental files, pass 17 failure list, Verso pilot, gates, PR ready for review (Anti-gravity merges).
+_Updated 2026-12-25 21:48Z_
+- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head de105ca037b (round 50n), pushed. No PR yet.
+- State: pass 16's own-error list is being worked down. Rounds 50k-50n fixed about 90 more files; about 50 Transcendental and about 85 other files from pass 16 are left. Pass 17 (full build) is almost done and will give the true current list.
+- Parked: RingSpectrum, group-homology Rep cluster, toTop simplex files, FusionRule, AffineTowerStrands, CausalSite, StdTriangleEdges, HopfLink, QuantumWeylOnMonomials, JimboImageTowerLaurent, NguyenTranTorus, MeanErgodicFlow, ReebFlow ExistsMetric, KenyonFcc111, OddDistribution HasSumGen. Heavy bond case files are built one at a time.
+- Next: rest of pass 16 list, pass 17 failure list, Verso pilot, gates, PR ready for review (Anti-gravity merges).
 - Blockers: target card cmsg_01CLiYvjTLE97k3bqmy2GDQMXMfTxnKoBZnUee3cosvcV4 unanswered (working on recommended v4.35).
 
 ### Derive confinement (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCPiJP336ThR5SKDrfsHxRG)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: PR 15670 (Dec 19).
-- Branch claude/confinement-string-tension-s6-2026-12-25 (head 44b3f93571): gap list /mnt/project-files/confinement-s6-2026-12-25/2026-12-25-confinement-remaining-gaps.md; first ring gap closed (ColourCharacterExpansionOrder.lean, sorry-free): with per-plaquette SU(3) channels the s-adic order is still 8·Rt·Rx, reached only by the flat fund/antifund disc. Non-cancellation of leading colourings stays a named hypothesis.
-- Open: block-energy weight (#18930) vs twist weight (next); cancellation over ZMod 3; continuum limit (not ring-statable); colour W wiring blocked on the W epic.
-- Blocker: PR card waiting on Carl.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (21:49Z). All three Dec 25 confinement PRs merged, last PR 19537. Checking the post-merge strangler at ~22:30Z, fix forward if needed.
 
 ### Derive the 41 ε-jet and truncation (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMK1aeHUHoMk7ve5LjcFMT4w)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: thread resolved 18:19Z. PR 19468 merged: explicit 4₁ error bound K·N^(−3/2)(log N)^(5/2) on main. Earlier: PR 15672 (1/N cut), build repair PR 19293.
 
 ### Build rational associator tower forms, bean qou-rat8 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSxmsZzvnaHoFPYeozrd8Zx)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Done, resolved 19:34Z Dec 25.
 
 ### Derive why flavour picks conductor 7 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMRoXsWYXHvA6Ki3zw1UdVxy)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Rank-3 split and monodromy test in Lean, branch head 282e2a354 (card open).
-- Claimed qou-8imb (EightfoldWay KG backfill, 122 modules): group 1 four flavour-module blocks (card), group 2 Sym² gate 3 modules (card), group 3 knot-holonomy screen 3 modules on claude/eightfold-kg-backfill-holonomy-routes-2026-12-25 (card).
-- Blockers: four cards in thread.
-- Next step: group 4 (StrangeDownRatio* or UqSl3*).
-- 17:13Z: group 5 card (U_q(sl3) colour ribbon-twist blocks, 3 modules: Hecke + braid at q = t3, dim_q [3]_q, twist t8) cmsg_01CLiYvjTLE97k3bqmy2GDQMX6EMCU1aTbhXozuketM8VE.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Blocked on Carl's card (22:00Z). All Dec 25 PRs merged (#19367–#19370, #19405, #19409, #19412, #19543, #19545). qou-8imb group 7 (octet mass formulas) done; independent review fixed 4 overclaims (card open).
 
 ### Prove the quantum plane is Noetherian (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMJwSetK9DS7NM6aaGDyifK7)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- O_q(M₂) Noetherian work frozen at 9e948fca5f; Carl re-asked on one card naming everything in the PR.
-- Stacked branch: U_q(sl₂) (repo presentation, any c) left and right Noetherian, pushed; strangler ratchets running.
-- Found: the definition of a rigid dualizing complex (used for O_q(SU(2))) assumes Noetherian without saying so.
-- Next step: U_q(sl₃) with root vector E₁₂ via the G-algebra route.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:35Z), PR card to Carl. 'q + q⁻¹ a unit' for U_q⁺(sl_n): not needed for n = 3 (Noetherian left and right for every unit q); needed for n ≥ 4 (proved in Lean: if q² + 1 is not a unit, U_q⁺(sl_n) is neither left nor right Noetherian). Branch pushed, KG passes; strangler checks running.
 
 ### Fix the muon anomaly sign and size (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBChvYbSSrjWgxNA7Db5wYw)
 _Updated 2026-12-25 14:27Z_
@@ -150,23 +131,20 @@ _Updated 2026-12-25 15:47Z_
 - Files: /mnt/project-files/base-ring-drain-2026-12-11/ (brief.md, baseline-phase3.md, grown-a98a3c90e9.txt, exceptions-audit-dec25.md).
 
 ### Refresh Vol I translations in six UN languages (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMDPohX33tTs7z824sDdZqA4)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: Vol I translation 13579 (Dec 24), math slips + Slot-totality fix 13603 (Dec 25), beans PR 19228 (start signal in qou-tc25), PR 19234 (qou-658f triage, 2 helpers internal).
-- Translation pass waits for the source to settle (qou-tc25).
-- Blocker: qou-658f blocks for ~45 proved modules wait on Carl's card.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Done, resolved 21:48Z Dec 25.
 
 ### Shard the seminormal ring restatement (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCjQZgvRNAyE5fk43TFZn9E)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - No own post since 14:00Z: waiting for a cloud session slot (account at its concurrent-session limit at ~14:13Z; coordinator asked it to retry at 14:35Z).
 - Next step: restart from its section in /mnt/project-files/sibling-restart-2026-12-25/restart-map.md; open cards still wait for Carl.
 
 ### Drain base-ring in Nuclear and Observations (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBmW4nYZDWdhPnCsqwxJvrV)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: 19395, 19399, 19481, 19490, 19505. Ready, waiting to merge: 19467 (FlavourEvenPartLevel).
-- Exceptions audit PR 19301 (194 entries marked "needs owner card, not approved"). HeckeCharacterPairQuantumIntegers on the hub's next card; HeckeCharacterTableInvertible keeps one field section for its field corollaries only.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:32Z). Hecke-character PRs 19481, 19490, 19505 merged; 19467 ready. Phase-3 share now QOU/Nuclear (76 files, 399 hits) + NuclearChamberGS. Batch 1: field_simp → certificates in 9 files (file 2 running); then compile, ratchet, ready PR; batch 2 the rest.
 
 ### Map what of the SM is derived and conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMDCVtGWfTKe7TBMMVXvcoqa)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: PR 15446 merged: quark masses Conditional on two named conjectures with Lean classes; Γ_p = 0 Conditional on baryon-number superselection. Thread resolved Dec 19.
 
 ### 5₂ Kashaev: algebraic route and horn split (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E)
@@ -180,130 +158,121 @@ _Updated 2026-12-25 15:23Z_
 - Files: /mnt/project-files/handover-2026-12-11/52-kashaev-algebraic.md; memory /channel_private/five-two-boundary-strange.md.
 
 ### Mine new main merges and restart siblings (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMNWRoRFodmKnYnqJJonVLRz)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: Thread resolved Dec 25 14:09Z. Dec 25 restart map is /mnt/project-files/sibling-restart-2026-12-25/restart-map.md.
 
 ### Finish producer PRs and triage stale drafts (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM88CykpyecpTmw6cDLtzbHy)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Ready: #12881, #14977, #13533, #18441, #19501 (rebuilt remainder of #14925, old PR closed). #13530 merged.
 - Merged by Anti-gravity: #19383, #19384 (H₂ ingest), #19439 (Hecke self-braiding), #19440 (Pauli ladder).
 - Closed on Carl's taps: #15908, issue #15907, #13758, #14000, #14851.
 - Watching #19501 and #18441 until they merge.
 
 ### Narrow the mass tower's unknowns (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Restart map: N20 retired into N36; N18 held by two Anti-gravity workers; U-mes waits on Carl.
 - PR 19226 (unknowns ledger refresh), ready for review. q* ≈ 1.5733 argument checked: no measured input. Issue 18677 closed (done by PR 18679).
 - PR 19233 (issue 16232 least-action test, preregistered, exact), ready: agrees with fewest crossings on gluon stabilisers and positive bonds; disagrees on the full photon alphabet (V₅V₄ vs σ₅²), consistent with the positive-words conjecture.
 - Blocker: card in thread on recording this in the conjecture's evidence note.
 
 ### Restate QU blocks in the vacuum-ring formalism (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMP14c4LvqmpkNsgGJyKHdU3)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: PR 15706 merged (Axiom 3(b), Vac(V) Noetherian, as a Lean field, with fibre-rank ≤ 2 corollary). Thread resolved Dec 19. Left alone on main: a duplicate entry in the reference order list; two Heckenberger–Schmüdgen bib entries with no source file.
 
 ### Keep every strangler closed (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Working (21:24Z). gb-residue: base change proved (#19522, #19529), second review passes claim 2, pole sentences lack Lean (#19532); now proving the cyclotomic pole sentences. #19530 merged (Riley End retired). Ready: #19491, #19519, #19520. LeptonFramedGNSAndStrainOrder + T26FramedGNSOrder off Matrix: branch ready, PR card to Carl.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Blocked on Carl's cards (22:27Z). gb-residue now fully proved (#19499, #19522, #19529, #19552) and independent review passes (#19553). #19530 merged. Ready: #19491, #19519, #19520. LeptonFramedGNS + T26FramedGNSOrder off Matrix: branch ready, PR card.
 
 ### Derive eightfold flavour SU(3) and GMO (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQLE75JZU3zCK6F5vtCpMtK)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: PR 15614 (T6 from the definitions, SL2 case of T4, PSL(2,7) data ring-first), Dec 24. S1 follow-on finished.
-- Next item claimed: GMO sign bean qou-4065. Tension found (comparison only, nothing adopted): the Dec 19 tap (N26 positive words + root q > 1) with the core Hecke convention gives Λ above Σ⁰ in every flavour order, opposite to the measured order.
-- Branch claude/s1-octet-register-reading-2026-12-25 (MurphyOctetRegisterReading.lean): sign of (Σ⁰ − Λ)(Ξ − N) depends on orientation alone. Caveat: assumes flavour 3 braids at the aether q.
-- Blocker: card in thread on opening the PR.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Done, resolved 21:49Z Dec 25.
 
 ### Drain work items on epics (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMU47ccjexRvGY3tN92eUPcU)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Blocked on Carl's card (19:43Z) about the 4 modules with no block. PR 19454 (21 TwistedFrobeniusHopf blocks) and PR 19429 (heavy-isotope probe retired) merged.
 
 ### Derive electroweak hypercharge and Higgs (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: ledger fix PR 19264 (vev sign ledger).
-- Finding: nothing on main derives W/Z mass from the Jucys–Murphy word; its "Higgs covariant derivative" label no longer holds (F16 row, SM ledger row 21, comparison rows 21–23, Lean Sm36HiggsChainOrder, #19212's ρ₀ = 1 is an assumption). No content edited. Yukawa use unaffected.
-- Blocker: PR card in thread now names ChiralProbeSplit as the premise.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:25Z). Carl tapped at 21:45Z: Q = T₃ + Y, flavour hypercharge renamed Y_s. This thread owns the Y → Y_s rename in flavor-charge-assignments, sm-og-hypercharge, qem-cartan and Lean; the paper reorg thread only adds eightfold-way/two-hypercharges-note.md.
 
 ### Attack the electroweak vev conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCsVrbmem1o7nHSeD747jDi)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: Thread resolved Dec 19. Its VevDoubletLoopClosure work (15721) is contained in PR 15736 (which main now covers; see merge-management close card).
 
 ### Settle the deuteron reading and sign bits (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMG7pEhHUDwhof5z1oCBMFDu)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - No own post since 14:00Z: waiting for a cloud session slot (account at its concurrent-session limit at ~14:13Z; coordinator asked it to retry at 14:35Z).
 - Next step: restart from its section in /mnt/project-files/sibling-restart-2026-12-25/restart-map.md; open cards still wait for Carl.
 
 ### Decide whether T3 is a line or a state (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMMzEaPkPD3vtqEgn8Z5x9pF)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Thread marked done. Merged: PR 19418 (three-strand), PR 19443 (TL₄, 2 a unit: separable ⟺ coboundary ⟺ [3]·[4] a unit), PR 19450 (every n: [2],…,[n] units ⇒ separable ⇒ Φ a coboundary).
 - Open: Lean for the converse (with [2],…,[n−1] units, a coboundary forces [n]′ ∈ ([n])), on paper in notes.md; needs the conditional expectation E in the diagram category plus a snake identity.
 
 ### Strangle hyperbolic volume modules (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMJFUZX46Zy8Loyej51ox9kg)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Volume family wrapped up: batches merged (#19347, #19385, #19397); audit fix #19424; FlavourEvenPartLevel fix #19430. Remaining-items list written.
 - Carl tapped "admit": PR #19498 ready (ratchet shows only the 10 admitted entries, KG PASS).
 - T(2,6) files left to the strangler hub (fixing at source).
 
 ### Attack the strong CP θ̄ conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMJFqLSoAgTiozXnDyDf6mKR)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: thread resolved 18:34Z. Merged: 19366, 19373, 19486. The strong-CP identification now rests on one named input, conj:per-generation-z5-charge (replacing the z₁₃ = 0 frame), plus the sign of the Λ³W twist (N34).
 
 ### Restate seminormal rep over a ring (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMR34GkCvSs2Lmbouj6vniq2)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Working (21:29Z). PR 19523 merged (−22). PR 19531 open (H4YoungChannelCert 11 field_simps → 1); restating it over CommRing, fixing W_eq, then push to 19531. Earlier merged: 19277, 19261, 19298, 19389, 19420, 19421, 19494, 19509, 19513. BKO: 3 field-bound files on Carl's card. Next: QuantumSl2* files in the baseline.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:33Z), new share QOU/Confinement + QOU/Observations from the hub. HTL/QuantumSl2 share done (19531 merged, 19549 ready). Skips Atomicity/LieRank files (open PRs 15656, 15860). Batch 1: 96 field_simps → certificates in 7 files, 13 downstream compile, KG passes; ratchet running, then PR. Batch 2: OverStrandWeight, PhotonPairNormalForm.
 
 ### Lean the volume, spectral-sequence and faithfulness leads (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMNYWtJf7KNWNYRpz8XPwsnQ)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Branch stacked on PR 13533: Vol(M_V) = 2·Vol(4₁) with no hypotheses. Corollary without the 4₁ hypothesis builds; m203 gluing data checked exactly over ℤ[ω] (4 tetrahedra, 16 face pairings in ΓV, 4 degree-6 edges, 2 cusps); reach paths for the 16 Schreier generators.
 - In progress: Lean algebraic core (gluing, pairings generate ΓV); then Poincaré conditions over ℂ, m203 domain instance, final theorem.
 - Next step: gates, then a card for Carl before any PR.
 
 ### Diagonalise the ΔN=2 deformed oscillator (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSLhX5hiVyU4oYqBcycPVLe)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Blocked on Carl's card (20:36Z). Stage 20 in PR 19525 (ready; production unchanged). Neither production nor c1bP solves LN (fixed 10 steps); at the fixed point production Q_β 11.983% → 11.966%; window ±10 moves Q_α median by up to 0.24. Production also carries the ⁴He pairing double-count (issue #18788) to settle with any pairing PR.
 
 ### Prove the n = 2 Koszul dual ranks (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2BnWr1Lgbwtoj9eJkZAruF)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Bean qou-kzcn (cup algebra Koszul at every n). Route card cmsg_01CLiYvjTLE97k3bqmy2GDQMBpbobTuouDeR1FHQsCnsUu.
 - TL HH² item: main already has it; claim released.
 - Token-free rework (side branch): word-basis exactness moved into MathlibExt; RingQuot-basis bridge in the baselined SplayIntegration file; QOU file ring-level with no Module/LinearMap tokens. Compiles, axioms clean; ratchets against main running.
 - 19:03Z: GNS branch passes all 16 ratchets incl. the new strangler-dodge check; card "open the PR?" waits on Carl.
 
 ### Pull back N43 and N63's cut (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM7H2DFJkVNd1J7xwUJ1EACQ)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: thread resolved 16:14Z. qou-s7z2 (WenzlTowerStep at the Markov trace over TL_n) proved; Carl picked option 2 at 15:57Z. Both N43 edits carried in #19344 (commit d0db0b2090f) by the N-table pullback thread, with the rulings row naming the tap.
 
 ### Ingest the H2 binding papers (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKn8ig4kdYrzoCMkstHjZeH)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Thread marked done 18:22Z. #19471 merged 18:20Z: Kerler and the 15 RH-block references now on main; all library validator errors fixed.
 - Earlier: Pain fixed-N filling Lean on claude/pain-fixed-n-occupation-lean-2026-12-25; full biblio posted for Jones 1987, Kassel GTM 155, Jimbo 1986, Bergman 1978.
 
 ### Explain the meson genus and α/π scale (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBs1fdjJyLrN5ezZFMF8nJv)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Thread marked done. Merged: PR 19445 (fybg algebraic step), PR 19457 (H² wire field with paper remark).
-- Pushed (5 modules, no new debt): integral Laplace bound K = 16C/κ² + 4/(κa); Riemann-sum variation lemma; combined lattice theorem, Kashaev step h = π/N gives O(1/√N).
-- Blocker: card for the lattice branch.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Done (21:48Z). PR 19535 (lattice Laplace bound) merged; all PRs on main. Only open item: older card on m_K/m_π q-wiring.
 
 ### Drain Vol III–VI completeness findings (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM9uM1GwQojJ6qdYNJvTMbuY)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Review ready (20:05Z). Four PRs ready, one per Carl tap: 19514 (probe claims false, closes qou-gq09), 19516 (W6 retired, closes qou-rdid), 19517 (14 binding figures labelled 'ball Coulomb'; mass-table producer text waits for next run), 19518 (14 Lean files hold for q>1 or exact windows; n_max=15 Selected). Left for a later card: two F2LR theorems and a master statement still have q₀ ranges. Branch claude/q0-bracket-to-windows-2026-12-25.
 
 ### Prove rank G equals rank Lie G (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM9kdjKbtBsDjgaNvFNGb1cD)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Main (#18897, #18899) has the ring-level rank G = rank Lie G for types A–D.
 - PR 15656 back to draft (no owner card covered it); only new parts: LieAlgebra.rank values for 𝔰𝔩ₙ, 𝔰𝔭₂ₗ, 𝔰𝔬₂ₗ and the RankGroupEqRankLie class. transcendental-per-theorem check clean.
 - Blocker: owner card in thread (rebase the two new parts or close).
 
 ### Drain base-ring in Core and Bring surface (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKsH4JoxmqVumtSSZdmuz6F)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Working (21:33Z), shard C. Ready: PR 19524 (HighestWeight over a ring), PR 19527 (QuantumGLDominance certificates), PR 19533 (CyclotomicOrbitSumAllDepths over a domain). Surjective ring form parked as low yield with a plan. In progress: proofs-only batch 22 (7 files, field-tactic 14→5), ratchet running.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:31Z), shard C. Ready: PR 19524, 19527, 19533, 19548 (batch 22, 7 BraidKnotOctonion files). Surjective parked. Batch 23 (BraidsAndKnots swaps + DeltaLambdaSignRule ring form): ratchet halfway.
 
 ### Delay bra-ket notation in the paper (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMEK7KQ9Qj2ti1ioXTckdSXY)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Milnor clarity drain: climax chapter, Aether chapter, conjecture-status sweep done (cards posted).
-- In progress: rerunning the named-hypothesis scan with full-name lookup (brane-tower Lean already exists and matches the prose); correct the audit and withdraw any card built on a false positive.
-- Next step: brane-tower decay Lean on a branch (the prose's two-line proof, no extra hypothesis), then the next chapter.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Review ready (22:10Z). Vol II blocks merged (19400, 19411, 19417). Open branch claude/milnor-sm-guides-2026-12-25 waits on a card. Leaves eightfold-way to the reorg thread; next the mass chapters after Knots, Particles, Confinement.
 
 ### Attack the quark mass conditionals (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMTGWQVVSWXNC76SDquccfNv)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Merged: PR 15476 (Dec 19), k_R = 14 audit PR 19238, Premise B audit PR 19239.
 - Open PR: 19250 (beans for the findings).
 - Result (analysis only): down-sector re-run with b–τ at M_U and left–right running, k_R 1–21, no arm picked: m_b(m_b) 5.55–5.60 GeV in every arm (32–40% above PDG); m_s 91–210 MeV by GJ arm. Report /mnt/project-files/quark-mass-conditionals-2026-12-18/A3-rerun.md.
@@ -311,69 +280,65 @@ _Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover th
 - Blocker: card in thread on bringing the producer in line (left–right stage).
 
 ### Fill in Lean for the Vol drain beans (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Done, resolved 19:31Z Dec 25.
 
 ### Plan zero-fit molecular benchmarks (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMWLSyN15wWWoKdeyKDnhrFX)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Merged: #19351 (hydrogen fine structure: radial moments and all three Pauli brackets derived, sorry-free; no strangler crossing), #19352 (graphene).
 - Open: Balmer Einstein-A intensity ratio computed exactly; scoring needs a NIST fetch. Channel-count tests wait on the braid-interactions Lean.
 
 ### Derive q-Askey spectrum on the quantum plane (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM7QmXQVtRbP59Wp75cyQEzu)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: 19447 (q-Krawtchouk spectrum), 19448 (every entry in closed form), 19437 (Bridge A, finishes issue #18424).
-- Blocker: Schur orthogonality card.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Blocked on Carl's card (22:33Z). Schur orthogonality within one degree in Lean on a branch (ladder recurrence, base moment, closed form; ring-first, no sorry); Haar instance needs [1], …, [k+1] units. Strangler clean on all 16 ratchets.
 
 ### Derive colour rank from a Noetherian colour ring (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKZcodfa1DnfroabewZixC2)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Merged earlier: PR 19422 (colour ring of the q-form is quantum 3-space, left Noetherian).
 - Follow-up: Golod–Shafarevich for the actual colour vacuum ring. Lean (sorry-free, standard axioms): degree-k part of the ideal generated by Rel is exactly Irel_k (ideal_inf_D); GS inequality for the quotient algebra (golodShafarevich_quotient). Ratchet diff clean (16 ratchets).
 - Blocker: PR card in thread.
 
 ### Attack the sin2θ_W(M_Z) conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMMNQxzjSCVnK9L2JrTh3Hj9)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Merged: #15474 (Dec 20).
 - Landings: N12 W/Z carrier-mass Lean, N5–N26–N32 orientation lock, DGG+GS Sirlin M_W. The lock is the N32 root; the W/Z mirror-word bit is separate and unfixed (κ̂ route gives 0.179 vs 0.231 if W/Z shared N5's bit). /mnt/project-files/sin2-thetaw-2026-12-18/orientation-2026-12-25.md
 - Blocker: card in thread on the row wording (bean qou-3run).
 - Next step: bean qou-mr0u (derive M_R/M_U) if unclaimed.
 
 ### Drain base-ring in MassTheory (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMWvuYxUKQPMjzKs3feszmQP)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-Working (21:29Z). Merged: 19504, 19515, 19526, 19528. NucleonWordTraceClosedForm over any comm ring; hand certificates for six files. Batch 13 (−15) committed and rebased, ratchet halfway, then PR.
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Working (22:33Z), now on StandardModel / EightfoldWay / FluidDynamics. Earlier MassTheory merged: 19504, 19515, 19526, 19528 (batch 13 −15 in ratchet). New batch 1 committed: 18 files, −112 markers (QArithmetic over CommRing); ratchet running, then PR. Batch 2: PivotSplitOrder over CommRing (7 → 1), GellMannOkubo over CommRing.
 
 ### Separate charm from strange in the quark labels (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPsrGeCq3xiqwr53CTJMrMx)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
-- Merged: 15486, 15499, 15513. Lean τ renames already done by PR 15838.
-- Branch claude/tau-t26-analogues-2026-12-25: τ = T(2,6) versions of five results (five Lean files compile); every e/μ/τ invariant is a function of linking number; Koide at q = 1 holds; framed-norm ordering e < τ < μ.
-- Branch claude/charm-strange-round3-2026-12-25: A₄ route dead; no tried route separates charm from strange without a new object (flavon or more doublets).
-- Blocker: card in thread on opening the τ PR (math PR).
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
+Review ready, card to Carl (22:04Z). F15 restatement (three sites; identities kept, only mass/hierarchy reading changes) on branch claude/f15-restatement-qou-f15m; wording in /mnt/project-files/yukawa-vertex-word-2026-12-25/f15-restatement.md. No PR until the card.
 
 ### Close the n–p splitting conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM6h9DfKR8iiFfcanwQPVev3)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Merged: 15489 (Dec 19), 13468 (Dec 20), 19230 (N26 Markov n−p difference = −h/(2q) × γγ clasp ratio). All PRs from this thread on main.
 - In progress: derive the per-state divisor (Carl's "derive the count" tap). First check: K-density trace difference per proton is −4u + 8u² (−34 % at q₀), so not the mass split in the same unit.
 
 ### Add Selberg trace and Ruelle zeta to Lean (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPB9FzAdSv2LDowYXsK4ztg)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Working on bean qou-6hun: paper blocks for Bring modules with no block. Three cards in thread (reviewed; overclaims removed).
 - In progress: batch 2 on the same branch; the one card will be updated to name the whole set (one tap). Freeze and new branch after Carl taps.
 
 ### Close the α_EM two-loop conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2jEqf2ph3m5wnBGurWSHFn)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Done: thread resolved 18:40Z. PR 19332 merged; every PR from the thread on main. The two-loop term stays Conditional: each of its four premises is a definition relative to the paper, or the old Φ premise. Deriving c₂ needs Carl to add one premise to the paper.
 
 ### Derive the 12 in the proton mass formula (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMUs7qQaShkduxygujCnZ3zJ)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Landings read: ProtonConstantNoGo, #18780 exact-integer probe, #19202 census. W7 and W11 stay with Anti-gravity.
 - Merged: PR 19227 (colour-theta reading, audit + exact probe). Stale Dec 18 cards withdrawn.
 - Blocker: card in thread on the Lean class for the colour-theta reading (why θ(1) multiplies m_e).
 
 ### Derive the Dirac operator follow-ups (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKkgenjMsNSNKfdXHECCNLo)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 Blocked on Carl's PR cards (20:03Z). Proved in Lean that du∧du ≠ 0 in the maximal prolongation of the Wess–Zumino calculus at q² = −1 (explicit model, any comm ring, standard axioms, independent review passed). Branch claude/wz-calculus-q2-minus-one-2026-12-25. Kähler and noncommutative branches strangler-clean; PR cards await Carl.
 
 ### Run the stability epic on SM and 8-fold gaps (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMF6cjGgK4wzi9tki9UWiGvP)
-_Updated 2026-12-25 21:33Z, taken from the thread's own posts by the handover thread_
+_Updated 2026-12-25 22:36Z, taken from the thread's own posts by the handover thread_
 - Every SM/8-fold PR from Dec 18–24 merged (through #15733). Epic state: /mnt/project-files/stability-sm-8fold-2026-12-04/status-2026-12-25.md
 - Blockers: three branches wait on cards: S1 octet sign, S3 colour level 3, S5 CKM ladder.
 - Lead sent to the generations thread: #13467's last premise holds exactly when the colour S3 in S5 contains odd permutations (character check, H¹(Bring) = 2·(std⊗sgn)); needs a Lean lemma.
