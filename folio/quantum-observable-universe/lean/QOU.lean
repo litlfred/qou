@@ -4740,6 +4740,7 @@ import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AxialVectorCoincidence
+import QOU.StandardModel.BBNPrimordialHeliumBridge
 import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BarEvenVertexConjugateMass
 import QOU.StandardModel.BondWordFermiChannel
@@ -5036,6 +5037,7 @@ import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
 import QOU.StandardModel.N18MixedCableRecouplingDefect
+import QOU.StandardModel.PionAnomalyDecaysAndScatteringBridge
 import QOU.StandardModel.SpinLiftKinematics
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.Clausen.AbsDeviationLe
@@ -12553,3 +12555,5 @@ import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
+import QOU.Nuclear.NeutronStarRMFEosAndCausality
+import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
