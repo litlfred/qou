@@ -30,6 +30,9 @@ a field with `q²` not a root of unity it is the Ocneanu-weighted seminormal tra
 * **Item 3.**  `not_exists_markov_param_habiro`: no element of the Habiro ring solves
   `(1 + q²)·z = q³` (evaluate at `q = i`).
 * **Placement depth 0.**  `markovTrace_mem_subalgebra`, `braidWordImage_mem`.
+* **Mass, as a hypothesis.**  `CategoricalMassMarkovIdentity` packages the mass identity of
+  `prop:categorical-mass-markov` and Step 1 of `prf:gb-residue-spectral-sum`; from it
+  `mass_eq_abs_partialFraction` derives claim 2 of `prop:gb-residue-spectral-sum`.
 
 Headlines: `full_pole_structure_mass_trace`, `gb_residue_spectral_sum_decomposition`,
 `habiro_residue_sum_equivalence`, `knot_indexed_convolution_grid_depth_zero`.
@@ -823,12 +826,59 @@ theorem full_pole_structure_mass_trace (hq : q * qi = 1) (T : MarkovTraceFamily 
   refine ⟨(↑v⁻¹ : Habiro) * toHabiro P, ?_, habiro_cyclotomic_expansion _⟩
   rw [← hv, ← mul_assoc, Units.mul_inv, one_mul]
 
+/-- **Hypothesis: the mass identity of `prop:categorical-mass-markov`, with proof Step 1 of
+`prop:gb-residue-spectral-sum`.**  For a value `𝔪` (the single-level categorical mass), a value
+`intA` (the descended trace `∫_A ρ(β_𝒦)`) and a value `trw` (the Markov trace `tr_M(T_w)`
+evaluated in the coefficient ring of the mass):
+
+* `mass_eq_abs` is the definition of the single-level mass in `prop:categorical-mass-markov`,
+  `𝔪 = |∫_A ρ(β_𝒦)|`;
+* `quotTrace_eq` is Step 1 of the proof: `∫_A` is the Markov trace descended to the quotient by
+  its radical, so `∫_A ρ(β_𝒦) = tr_M(T_w)`.
+
+This is a hypothesis taken by `gb_residue_spectral_sum_decomposition`, not an axiom: neither
+identity is proved in this file (relating `ρ(β)` on the braid-group carrier to the Hecke carrier
+is open, see `prop:categorical-mass-markov`).  `|·|` needs only a lattice-ordered ring. -/
+structure CategoricalMassMarkovIdentity {L : Type*} [CommRing L] [Lattice L]
+    (𝔪 intA trw : L) : Prop where
+  /-- `prop:categorical-mass-markov`: `𝔪 = |∫_A ρ(β_𝒦)|`. -/
+  mass_eq_abs : 𝔪 = |intA|
+  /-- Proof Step 1: `∫_A ρ(β_𝒦) = tr_M(T_w)`. -/
+  quotTrace_eq : intA = trw
+
+/-- **Claim 2, from the mass identity.**  Under `CategoricalMassMarkovIdentity` the mass is the
+modulus of the trace (Step 1), and the trace is `P + A·u^{-e} + B/(u⁴+1)^m` after evaluation along
+any ring homomorphism `φ : K →+* L` into a lattice-ordered ring (for `L = ℝ`, `φ(u) = u₀ > 0`).
+The cyclotomic term `B(φ u)·(φ w)^m` lies in `L`, with `B ∈ ℤ[u]`. -/
+theorem mass_eq_abs_partialFraction {L : Type*} [CommRing L] [Lattice L] (φ : K →+* L)
+    {u ui w : K} (hu : u * ui = 1) (hw : (u ^ 4 + 1) * w = 1)
+    (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z) (hz : (u ^ 4 + 1) * z = u ^ 6) (m : ℕ)
+    {x : Hecke K (u ^ 2) (ui ^ 2) m}
+    (hx : x ∈ Algebra.adjoin (coeffRing (u ^ 2) (ui ^ 2)) (Set.range (σ K (u ^ 2) (ui ^ 2) m)))
+    {𝔪 intA : L} (hmass : CategoricalMassMarkovIdentity 𝔪 intA (φ (T.tr m x))) :
+    𝔪 = |φ (T.tr m x)| ∧
+    ∃ (e : ℕ) (P A B : ℤ[X]), A.degree < e ∧ B.degree < ((4 * m : ℕ) : WithBot ℕ) ∧
+      𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m| := by
+  have hstep1 : 𝔪 = |φ (T.tr m x)| := by rw [hmass.mass_eq_abs, hmass.quotTrace_eq]
+  refine ⟨hstep1, ?_⟩
+  obtain ⟨e, P, A, B, hA, hB, htr⟩ := markovTrace_partialFraction hu hw T hz m hx
+  refine ⟨e, P, A, B, hA, hB, ?_⟩
+  have hφ : ∀ p : ℤ[X], φ (aeval u p) = aeval (φ u) p := fun p =>
+    (Polynomial.aeval_algHom_apply φ.toIntAlgHom u p).symm
+  rw [hstep1, htr]
+  simp only [map_add, map_mul, map_pow, hφ]
+
 /-- **`prop:gb-residue-spectral-sum`.**  With `q = u²`, `qi = ui²`, `u·ui = 1`, `(u⁴+1)·w = 1`
 and `(u⁴+1)·z = u⁶`, the trace of every `x ∈ H_{m+1}(q)` over `ℤ[q^{±1}]` (in particular the
 image of every braid word) is
 `tr(x) = N(u)/(u^e (u⁴+1)^m) = P(u) + A(u)·u^{-e} + B(u)/(u⁴+1)^m`
 with `N, P, A, B ∈ ℤ[u]`, `deg A < e`, `deg B < 4m`: a Laurent polynomial plus a cyclotomic part
-with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1`. -/
+with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1` (claim 1).
+
+Claim 2 (the third conjunct) takes the mass identity of `prop:categorical-mass-markov` and proof
+Step 1 as the hypothesis `CategoricalMassMarkovIdentity`: for every ring homomorphism
+`φ : K →+* L` into a lattice-ordered ring and every mass `𝔪` satisfying it, `𝔪 = |tr|` and
+`𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`.  The fourth conjunct is claim 3. -/
 theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (hw : (u ^ 4 + 1) * w = 1) (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
     (hz : (u ^ 4 + 1) * z = u ^ 6) (m : ℕ) {x : Hecke K (u ^ 2) (ui ^ 2) m}
@@ -836,8 +886,14 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (∃ (N : ℤ[X]) (e : ℕ), u ^ e * (u ^ 4 + 1) ^ m * T.tr m x = aeval u N) ∧
     (∃ (e : ℕ) (P A B : ℤ[X]), A.degree < e ∧ B.degree < ((4 * m : ℕ) : WithBot ℕ) ∧
       T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m) ∧
+    (∀ (L : Type) [CommRing L] [Lattice L] (φ : K →+* L) (𝔪 intA : L),
+      CategoricalMassMarkovIdentity 𝔪 intA (φ (T.tr m x)) →
+      𝔪 = |φ (T.tr m x)| ∧
+      ∃ (e : ℕ) (P A B : ℤ[X]), A.degree < e ∧ B.degree < ((4 * m : ℕ) : WithBot ℕ) ∧
+        𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m|) ∧
     T.tr 1 (σ K (u ^ 2) (ui ^ 2) 1 (Fin.last 0)) = u ^ 2 - u ^ 2 * w :=
   ⟨markovTrace_cleared hu T hz m hx, markovTrace_partialFraction hu hw T hz m hx,
+    fun _ _ _ φ _ _ hmass => mass_eq_abs_partialFraction φ hu hw T hz m hx hmass,
     markovTrace_σ_two hw T hz⟩
 
 /-- **`prop:habiro-residue-sum-equivalence`.**  In the setting of
