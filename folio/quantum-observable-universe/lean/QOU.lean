@@ -5012,6 +5012,7 @@ import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
+import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
