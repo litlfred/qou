@@ -300,7 +300,9 @@ def main() -> None:
     args = parser.parse_args()
 
     pi = arb.pi()
-    q0 = arb(str(q_at(110)))
+    from mpmath import mp as _mp
+    with _mp.workdps(110):
+        q0 = arb(_mp.nstr(q_at(110), 110))
 
     # Load upstream QOU zero-fit witnesses (#18974 GR, #18975 RMF TOV neutron stars)
     w_gr = json.loads(
