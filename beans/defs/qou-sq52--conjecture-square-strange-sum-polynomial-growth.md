@@ -97,3 +97,18 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+## Dec 25: the kzs1 cycle method does not transfer directly
+
+- qou-kzs1 (main, 83a17e22683, Dec 22) proves |K_N| ≤ 4N² in Lean (`MathlibExt/StrangeSumRootOfUnity.lean`):
+  T(x) = Σ xⁿ(x;q)_{n+1} obeys a FIRST-order q-difference equation with unimodular coefficient −q²x³,
+  and iterating it N times closes the cycle. The boundary lemma now rests on this bean alone.
+- Analogue for S: T₂(x) = Σ xⁿ(x;q)_{n+1}(q;q)_n has −T₂′(1) = S_N and obeys the SECOND-order equation
+  T₂(x) = 1 + x − 2qx² − x(1 + q − qx + q²x²)·T₂(qx) − q²x²(1 − qx)·T₂(q²x)  (formal; found by ansatz).
+- Iterating the 2×2 transfer around μ_N: the monodromy at x = 1 stays small (max entry about 4, 6 and 12 at N = 20, 50, 100), but the partial
+  products grow like e^{0.3N}, so the closed form has exponentially large terms and gives no bound term by term.
+- No first-order variant: for weights x^{an} (a = 0..3) times (x;q)_{n+1}·{(q;q)_n, (qx;q)_n, xⁿ(q/x;q)_n} there is no
+  relation D·T = A + B·T(qx) with polynomial A, B, D of degree ≤ 6 (q = 3/7 test). The operator above has no
+  rational right factor with numerator degree ≤ 3 and denominator degree ≤ 2.
+- Next: look for cancellation in the monodromy sum (the small monodromy suggests a conserved bilinear form),
+  or the analytic route (quantum modularity of the sum of tails).
