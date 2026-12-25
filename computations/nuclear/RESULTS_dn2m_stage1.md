@@ -623,3 +623,31 @@ Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. *
 - **Reading (a): c1bP is better than arm_4 on Q_β⁻** (ratio 0.98, inside the 1.25 scale). B 2548 is 0.564 % (arm_4 0.557 %, on scale) and Q_α 1051 is 20.10 % (unchanged from stage 8).
 - **qou-dn2m's done criterion is met.** A preregistered arm with a converged (< 1 keV) shell correction has now been scored on Q_α 1051, B 2548 and Q_β⁻ 1009 against arm_4.
 - Nothing new is wired. The existing Selected rows (binding/q_alpha_deformed_level_pairing) stand. A Q_β row would need its own card.
+
+### Stage 19 checks (2026-12-25, after the A1 run; diagnostics, not preregistered)
+
+1. **Same set.** Both arms are scored on main's 1,013/1,009 lists. A transition uses c1bP's B only when both nuclei are in the domain; every other transition is arm_4's on both sides, so the two arms differ only on the domain transitions.
+
+   | domain | n (1009) | arm_4 median | c1bP median |
+   |---|---|---|---|
+   | run 1 (all bulk, **void**: certificate 1.714 keV) | 982 | 11.97 % | 14.61 % |
+   | A1 (Z, N ≥ 49; certificate 0.949 keV) | 452 | 13.93 % | 13.50 % |
+
+   The A1 cut was decided by the certificate, but it was set after run 1 had been seen. In the void run c1bP was worse, through the light particle numbers. That is the region A1 removes, so the A1 result holds only for Z, N ≥ 49.
+2. **Paired comparison on the A1 domain (n = 452).**
+   - c1bP is closer on 257 transitions and arm_4 on 195.
+   - The median of the per-transition differences (c1bP − arm_4) is **−1.23 points**, 95 % bootstrap interval **[−2.42, −0.48]** (4,000 resamples, seed fixed). This difference is more than noise.
+   - The difference of the two medians is −0.43 points, interval [−2.52, +1.33]. That is not resolved.
+   - By band (median, arm_4 → c1bP):
+
+     | A | n | arm_4 → c1bP | c1bP closer on |
+     |---|---|---|---|
+     | 98–150 | 153 | 10.83 → 11.29 % | 85 |
+     | 150–200 | 159 | 12.75 → 11.95 % | 84 |
+     | ≥ 200 | 140 | 20.19 → 15.95 % | 88 |
+
+     The gain is in the heavy region.
+   - On the whole 1,009 list the gap is 0.23 points, because 557 transitions are identical in the two arms.
+
+   Script and per-transition dumps: `/mnt/project-files/dn2m-stage19-2026-12-25/` (the bootstrap is random, so it is kept out of compute).
+3. **Physical faithfulness.** arm_4's shell term is an interpolated table between magic-number amplitudes, with a selected skew k = 4 and a separate exp(−θ²) deformation damping. c1bP computes the shell and pairing energies from the single-particle levels of the model's own deformed Hamiltonian (C_K, D_Thomas, ΔN ≤ 2), minimised over shape. That removes the selected skew and table. It still inherits production's pairing gap 3w_tet/√A and the LN window, which is why its rows are labelled Selected, not Conditional.
