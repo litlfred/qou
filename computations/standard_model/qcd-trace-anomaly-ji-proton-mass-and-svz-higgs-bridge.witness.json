@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:47:46.953079+00:00",
-  "commitSha": "0068c66aef35710b38a5a4d65782e9873dd57fe1",
+  "computedAt": "2026-12-25T10:34:11.051889+00:00",
+  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "assertions": [
     {
       "name": "ji_sum_rule_and_virial_identities_105dps",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 106,
+  "durationMs": 89,
   "computation": "qcd-trace-anomaly-ji-proton-mass-and-svz-higgs-bridge",
   "scriptFile": "qcd_trace_anomaly_ji_proton_mass_and_svz_higgs_probe.py",
-  "scriptHash": "6d702dd69743",
-  "scriptCommitSha": "0068c66aef35710b38a5a4d65782e9873dd57fe1",
+  "scriptHash": "bc020ceacb89",
+  "scriptCommitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -391,13 +391,21 @@
     "yang2018_Mg_stat": "0.05",
     "yang2018_Mg_syst": "0.04",
     "hoferichter17_fN": "0.308",
-    "hoferichter17_fN_err": "0.018"
+    "hoferichter17_fN_err": "0.018",
+    "role": "experimental_comparison_target_only",
+    "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+    "provenance": {
+      "proton_mass": "CODATA 2022 / PDG 2024",
+      "ji_mass_decomposition": "Yang et al., PRL 121 (2018) 212001 (lattice QCD at mu = 2 GeV) & PDG 2024",
+      "sigma_piN_Roy_Steiner": "Hoferichter et al., PRL 119 (2017) 181803 & FLAG 2024",
+      "higgs_nucleon_coupling": "ATLAS/CMS LHC Run-2 & FLAG 2024 & PDG 2024"
+    }
   },
   "flint_390bit_vs_mpmath_105dps_crosscheck": {
     "flint_prec_bits": 390,
     "mpmath_work_dps": 105,
     "max_rel_diff": "4.30819792592e-105"
   },
-  "elapsed_ms": 532,
+  "elapsed_ms": 3589,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

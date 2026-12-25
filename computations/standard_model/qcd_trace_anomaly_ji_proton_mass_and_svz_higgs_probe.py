@@ -551,7 +551,17 @@ def main() -> None:
             "c_rg_t": arb_str12(c_rg_t),
         },
         "arms": arms_results,
-        "comparison_boundary_experimental": EXP_BOUNDARY,
+        "comparison_boundary_experimental": {
+            **EXP_BOUNDARY,
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "provenance": {
+                "proton_mass": "CODATA 2022 / PDG 2024",
+                "ji_mass_decomposition": "Yang et al., PRL 121 (2018) 212001 (lattice QCD at mu = 2 GeV) & PDG 2024",
+                "sigma_piN_Roy_Steiner": "Hoferichter et al., PRL 119 (2017) 181803 & FLAG 2024",
+                "higgs_nucleon_coupling": "ATLAS/CMS LHC Run-2 & FLAG 2024 & PDG 2024",
+            },
+        },
         "flint_390bit_vs_mpmath_105dps_crosscheck": {
             "flint_prec_bits": FLINT_PREC_BITS,
             "mpmath_work_dps": MP_DPS,

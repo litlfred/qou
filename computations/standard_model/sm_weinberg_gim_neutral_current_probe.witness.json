@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T12:01:17.261000+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-25T10:52:30.659637+00:00",
+  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "assertions": [
     {
       "name": "qou_4b84_weinberg_rotation_det_neg_one",
@@ -142,11 +142,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 1984,
   "computation": "sm_weinberg_gim_neutral_current_probe",
   "scriptFile": "sm_weinberg_gim_neutral_current_probe.py",
-  "scriptHash": "40997d790aa2",
-  "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+  "scriptHash": "ee115925a138",
+  "scriptCommitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -154,8 +154,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -445,6 +445,33 @@
       "fund5_sum_6Q_sq": 48,
       "dynkin_ratio_LambdaEven5_over_fund5_T3": 4,
       "dynkin_ratio_LambdaEven5_over_fund5_Q": 4
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "sin2_thetaW_MSbar_MZ": {
+          "value": "0.23122",
+          "uncertainty": "0.00004",
+          "citation": "PDG 2024 / LEP/SLD"
+        },
+        "sin2_theta_eff_lept": {
+          "value": "0.23153",
+          "uncertainty": "0.00016",
+          "citation": "LEP/SLD & PDG 2024"
+        },
+        "M_Z_GeV": {
+          "value": "91.1880",
+          "uncertainty": "0.0020",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP-1"
+        },
+        "N_nu_invisible_Z": {
+          "value": "2.9840",
+          "uncertainty": "0.0082",
+          "citation": "LEP-1 & PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
