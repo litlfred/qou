@@ -4791,6 +4791,7 @@ import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
 import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
+import QOU.StandardModel.DoublyHeavyBaryonsBcAndTetraquarksBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.ElectronTwoOneInvolution
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
@@ -5015,6 +5016,7 @@ import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
+import QOU.StandardModel.ElectroweakSphaleronAndBaryogenesisBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
 import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
@@ -12585,3 +12587,7 @@ import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.NTableTenRootIndependenceAudit
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
+import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
+import QOU.StandardModel.DISSumRulesAndCrewtherBridge
+
+import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
