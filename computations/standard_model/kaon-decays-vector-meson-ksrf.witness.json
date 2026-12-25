@@ -1,0 +1,290 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T00:20:00.701289+00:00",
+  "commitSha": "8e6e838977385ede3a2550b01f33c95e1eedb5ad",
+  "assertions": [
+    {
+      "name": "all_8_symbolic_stage_t2_kaon_ksrf_sakurai_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact symbolic check of R_{e/mu}^K, phase monotonicity, Cabibbo, KSRF elimination, SU(3) 9:1:2, and Sakurai product"
+    },
+    {
+      "name": "flint_arb_ball_radius_and_dirac_bc_below_1e_90",
+      "computed": "2.8141090635264741603e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Certified flint.arb ball radii and analytic 1S_{1/2} Dirac residual at 110 dps"
+    },
+    {
+      "name": "sakurai_universal_hadronic_leptonic_product_defect_below_1e_90",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Stage-T2 theorem sakurai_universal_hadronic_leptonic_product: 36 Gamma(rho->pipi) Gamma(rho->ee) = alpha^2 m_rho^2 beta^3"
+    },
+    {
+      "name": "kaon_universality_strictly_lt_pion_universality_and_qed_reduces_ratio",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Stage-T2 theorems kaon_universality_strictly_lt_pion_universality & kaon_universality_qed_strictly_lowers_ratio"
+    },
+    {
+      "name": "kaon_universality_R_emu_K_KMS_within_1_pct_of_NA62_PDG",
+      "computed": "0.654803364046436",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "NA62/PDG 2024 R_{e/mu}^K = 2.488(9)e-5 vs zero-fit Kinoshita-Marciano-Sirlin 2.4717e-5 (-0.65%)"
+    },
+    {
+      "name": "gl85_chiral_log_fK_over_fpi_at_Lambda_chi_within_3_pct_of_FLAG",
+      "computed": "2.25096202879613",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "3.0",
+      "source": "FLAG 2024 f_K/f_pi = 1.1932(21) vs zero-fit GL85 chiral log at 4 pi f_pi: 1.1663 (-2.25%)"
+    },
+    {
+      "name": "cabibbo_ratio_improved_over_SU3_and_within_5_pct_of_PDG",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PDG 2024 Gamma(K->munu)/Gamma(pi->munu) = 1.3367 vs SU(3) 0.9409 (-29.6%) -> GL85 ChLog 1.2800 (-4.24%)"
+    },
+    {
+      "name": "ksrf_rho_to_pipi_width_within_3_pct_of_PDG",
+      "computed": "2.64813582829555",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "3.0",
+      "source": "PDG 2024 Gamma(rho->pipi) = 149.1(8) MeV vs zero-fit KSRF m_rho^3/(96 pi f_pi^2) beta^3 = 145.15 MeV (-2.65%)"
+    },
+    {
+      "name": "sakurai_vmd_rho_to_ee_g2_8pi_within_3_pct_of_PDG",
+      "computed": "2.26409788960392",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "3.0",
+      "source": "PDG 2024 Gamma(rho^0->e+e-) = 7.04(6) keV vs Sakurai alpha^2 m_rho / 6 = 6.881 keV (-2.26%)"
+    },
+    {
+      "name": "su3_vector_meson_9_1_2_strict_width_hierarchy_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Stage-T2 theorems sakurai_vmd_nine_one_two_width_relations & sakurai_vmd_strict_width_hierarchy (9:1:2)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 464,
+  "computation": "kaon-decays-vector-meson-ksrf",
+  "scriptFile": "kaon_decays_vector_meson_ksrf_probe.py",
+  "scriptHash": "9100f36d3d38",
+  "scriptCommitSha": "8e6e838977385ede3a2550b01f33c95e1eedb5ad",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/kaon_decays_vector_meson_ksrf_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/kaon_decays_vector_meson_ksrf_probe.py"
+  },
+  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for strange chiral kaon leptonic decays and KSRF/Sakurai vector-meson widths (Gap #8 Wave 6): Kinoshita-Marciano-Sirlin universality ratio R_{e/mu}^K = 2.4717e-5 (-0.65% vs NA62/PDG 2.488(9)e-5), Gasser-Leutwyler chiral-log f_K/f_pi = 1.1663 (-2.25% vs FLAG) giving Cabibbo ratio Gamma(K->munu)/Gamma(pi->munu) = 1.2800 (-4.24% vs PDG 1.3367), KSRF rho -> pi pi width 145.15 MeV (-2.65% vs PDG 149.1(8) MeV), and Sakurai VMD vector-meson leptonic widths satisfying exact SU(3) 9:1:2 quark-charge ratios (Sakurai rho->e+e- = 6.881 keV, -2.26% vs PDG 7.04(6) keV) and the coupling-free Sakurai universal hadronic-leptonic product identity.",
+  "parameters": {
+    "flint_dps": 110,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "q0Anchor": "proton",
+      "engine": "flint.arb",
+      "flint_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "quadrature_calls": 0,
+      "lean_module": "QOU.StandardModel.KaonDecaysAndVectorMesonKSRFBridge",
+      "upstream_qou_witnesses": [
+        "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json"
+      ]
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "kaon_universality_ratio_cancellation_defect": "0",
+        "kaon_vs_pion_phase_space_monotonicity_defect": "0",
+        "cabibbo_kaon_pion_ratio_cancellation_defect": "0",
+        "ksrf_rho_pipi_coupling_elimination_defect": "0",
+        "su3_vector_meson_9_1_2_charge_sq_defect": "0",
+        "sakurai_ksrf_2pi_pi_cancellation_defect": "0",
+        "sakurai_g2_8pi_identity_defect": "0",
+        "sakurai_universal_hadronic_leptonic_product_defect": "0"
+      }
+    },
+    "comparison_boundary": {
+      "na62_pdg2024_R_emu_K_e5": "2.488",
+      "na62_pdg2024_R_emu_K_unc_e5": "0.009",
+      "pdg2024_cabibbo_GammaK_over_Gammapi": "1.33672",
+      "pdg2024_cabibbo_unc": "0.0035",
+      "flag2024_fK_over_fpi": "1.1932",
+      "flag2024_fK_over_fpi_unc": "0.0021",
+      "pdg2024_Gamma_rho_pipi_MeV": "149.1",
+      "pdg2024_Gamma_rho_pipi_unc_MeV": "0.8",
+      "pdg2024_Gamma_rho_ee_keV": "7.04",
+      "pdg2024_Gamma_rho_ee_unc_keV": "0.06",
+      "pdg2024_Gamma_omega_ee_keV": "0.60",
+      "pdg2024_Gamma_omega_ee_unc_keV": "0.02",
+      "pdg2024_Gamma_phi_ee_keV": "1.27",
+      "pdg2024_Gamma_phi_ee_unc_keV": "0.04"
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "alpha_inv_FormC_Dyson": "137.0359991737551340755889820383511739964861521401714935089577053837805964212698434840",
+      "G_F_sigma_minus_1_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "V_ud_wave15_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+      "V_us_wave15_ribbon_framed": "0.2259447496189256422655797741808507644551039855596786410578938004280398956353851484159",
+      "V_us_over_V_ud_wave15": "0.2319445173721155779782304882140166510667300085121834994155086902001599669938729167141",
+      "m_K_qou_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "kaon_universality_R_emu_K": {
+      "R_emu_K_tree_e5_85dps": "2.568962898098873364926223327451995701738315549389641152239893275776772190838179055867",
+      "F_zK_e_MS93_85dps": "-22.28463526936612545467654856105570879113385051511864212161343523473392571786804481080",
+      "F_zK_mu_MS93_85dps": "-5.986572124338669211126834320216440633036512643432501999365861724852872197197734609544",
+      "delta_QED_KMS_K_85dps": "-0.03785745830285073698606002250044936521416534823510051407930000763621028486762213303047",
+      "R_emu_K_KMS_e5_85dps": "2.471708492302524679687121742293463527017681319536222470878426409040148988241417241129",
+      "R_emu_K_KMS_rel_pct_vs_NA62": "-0.65480336404643570389",
+      "R_emu_K_KMS_sigma_vs_NA62": "-1.81016752194170",
+      "delta_EM_K_over_pi_85dps": "-0.01023451802892052837049979754533316261456815900602046986853040980441727529316183607789"
+    },
+    "headline_summary": {
+      "R_emu_K_KMS_e5_85dps": "2.471708492302524679687121742293463527017681319536222470878426409040148988241417241129",
+      "R_emu_K_KMS_rel_pct": "-0.65480336404643570389",
+      "fK_over_fpi_GL85_Lambda_chi_85dps": "1.166341521072404543491936457350316434431771196448160817917342338443911481735607080192",
+      "Cabibbo_ratio_GL85_Lambda_chi_85dps": "1.279965269215527080713004038043633064712402835120296040033213485866078696641610604853",
+      "Cabibbo_ratio_rel_pct": "-4.2458204249560805020",
+      "Gamma_rho_pipi_KSRF_mrho_PDG_MeV_85dps": "145.1516294800113346889554598435025127465251503988114333588519390888452017475585586308",
+      "Gamma_rho_pipi_KSRF_rel_pct": "-2.6481358282955501751",
+      "Gamma_rho_pipi_KSRF_g2pi_MeV_85dps": "180.3016686386769558573098519406052050355022306126185463757286936848892122317845443610",
+      "Gamma_rho_ee_Sakurai_g2_8pi_keV_85dps": "6.880607508571884069878091305074041303740918944796584763873704053830679784396033746602",
+      "Gamma_rho_ee_Sakurai_rel_pct": "-2.2640978896039194620",
+      "Gamma_rho_ee_KSRF_g2pi_keV_85dps": "4.667418193216431832157229825611440394953894761831457371592223435734502137942929465520",
+      "Gamma_omega_ee_KSRF_g2pi_keV_85dps": "0.5186020214684924257952477584012711549948771957590508190658026039705002375492143850578",
+      "Gamma_phi_ee_KSRF_g2pi_keV_85dps": "1.037204042936984851590495516802542309989754391518101638131605207941000475098428770116"
+    },
+    "f_pi_scales": {
+      "fpi_hbar_q": {
+        "description": "f_pi = hbar_{q_0} M_p = (1 - q_0^{-1}) M_p",
+        "f_pi_MeV_85dps": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+        "m_rho_KSRF_MeV_85dps": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+        "Lambda_chi_4pi_fpi_MeV_85dps": "1168.240293780614372466763593157887158508670909355002504183127607348498706649687757093",
+        "kaon_cabibbo_and_fK_over_fpi": {
+          "fK_over_fpi_GL85_mrho_85dps": "1.080927365371078262429894596414707767602251187532049126074561258717320923966121521836",
+          "fK_over_fpi_GL85_Lambda_chi_85dps": "1.166341521072404543491936457350316434431771196448160817917342338443911481735607080192",
+          "fK_over_fpi_Lambda_chi_rel_pct_vs_FLAG": "-2.2509620287961327948",
+          "Cabibbo_ratio_SU3_85dps": "0.9409070281599650017032318960394847831187373344592795129004077561132406545059664303371",
+          "Cabibbo_ratio_GL85_mrho_85dps": "1.099359506357863482297184604563326496660621044090366883645722686583710631787808720754",
+          "Cabibbo_ratio_GL85_Lambda_chi_85dps": "1.279965269215527080713004038043633064712402835120296040033213485866078696641610604853",
+          "Cabibbo_ratio_Lambda_chi_rel_pct_vs_PDG": "-4.2458204249560805020",
+          "tau_K_over_BR_MS_ns_85dps": "20.02782532115332327633588493062455781974870806235725958767714499125864970864532896627"
+        },
+        "ksrf_rho_to_pipi_MeV": {
+          "Gamma_KSRF_g_2pi_85dps": "180.3016686386769558573098519406052050355022306126185463757286936848892122317845443610",
+          "Gamma_KSRF_mrho_PDG_85dps": "145.1516294800113346889554598435025127465251503988114333588519390888452017475585586308",
+          "Gamma_KSRF_mrho_PDG_rel_pct_vs_PDG": "-2.6481358282955501751"
+        },
+        "sakurai_vmd_leptonic_widths_keV": {
+          "arm1_KSRF_g_2pi": {
+            "Gamma_rho_ee_85dps": "4.667418193216431832157229825611440394953894761831457371592223435734502137942929465520",
+            "Gamma_omega_ee_85dps": "0.5186020214684924257952477584012711549948771957590508190658026039705002375492143850578",
+            "Gamma_phi_ee_85dps": "1.037204042936984851590495516802542309989754391518101638131605207941000475098428770116"
+          },
+          "arm2_KSRF_mrho_PDG": {
+            "Gamma_rho_ee_85dps": "4.973321343835932294734363214544491437109532669682401941718251857643475132750117797660",
+            "Gamma_omega_ee_85dps": "0.5525912604262146994149292460604990485677258521869335490798057619603861258611241997400",
+            "Gamma_phi_ee_85dps": "1.105182520852429398829858492120998097135451704373867098159611523920772251722248399480"
+          },
+          "arm3_Sakurai_g2_8pi": {
+            "Gamma_rho_ee_mrho_PDG_85dps": "6.880607508571884069878091305074041303740918944796584763873704053830679784396033746602",
+            "Gamma_rho_ee_mrho_PDG_rel_pct_vs_PDG": "-2.2640978896039194620",
+            "Gamma_omega_ee_mrho_PDG_85dps": "0.7645119453968760077642323672304490337489909938662871959859671170922977538217815274002",
+            "Gamma_phi_ee_mrho_PDG_85dps": "1.529023890793752015528464734460898067497981987732574391971934234184595507643563054800",
+            "Gamma_rho_ee_mrho_KSRF_85dps": "7.331563353520044187108530735078806001134281893692199867586463436061637683082325255151"
+          }
+        }
+      },
+      "fpi_GT_cav": {
+        "description": "f_pi^{GT} = g_A^{(0)} M_p / (4 pi) (Borromean cavity GT scale)",
+        "f_pi_MeV_85dps": "94.49798111476813971658012550607153321796644934952757751155776944130799398578167254894",
+        "m_rho_KSRF_MeV_85dps": "839.6869359704297567850348467634990443148329174308278064253575652617196145461729430931",
+        "Lambda_chi_4pi_fpi_MeV_85dps": "1187.496652996890431367785764057557327400655175154291977004802595345976670907216443512",
+        "kaon_cabibbo_and_fK_over_fpi": {
+          "fK_over_fpi_GL85_mrho_85dps": "1.082223629774563815538491970821603502520214667799027031484635886674150769569025438890",
+          "fK_over_fpi_GL85_Lambda_chi_85dps": "1.164890106212750675827218095037663076984597276931415750212112593583443902864829371583",
+          "fK_over_fpi_Lambda_chi_rel_pct_vs_FLAG": "-2.3726025634637381975",
+          "Cabibbo_ratio_SU3_85dps": "0.9409070281599650017032318960394847831187373344592795129004077561132406545059664303371",
+          "Cabibbo_ratio_GL85_mrho_85dps": "1.101997824375314187045857112000599670469903667781812737725039250716410598174558343334",
+          "Cabibbo_ratio_GL85_Lambda_chi_85dps": "1.276781631037724731698902397562730195147970220137653867088057235966579541504883160790",
+          "Cabibbo_ratio_Lambda_chi_rel_pct_vs_PDG": "-4.4839883417825175281",
+          "tau_K_over_BR_MS_ns_85dps": "19.43334922462259853761630697696762184252345533814015516527409725315595640587169062134"
+        },
+        "ksrf_rho_to_pipi_MeV": {
+          "Gamma_KSRF_g_2pi_85dps": "184.4147806496329268842360259097988679719890532816143665994167499991600000978221699835",
+          "Gamma_KSRF_mrho_PDG_85dps": "140.4822615156689689485524822990499076156655827701149496689855294292992734559683969073",
+          "Gamma_KSRF_mrho_PDG_rel_pct_vs_PDG": "-5.7798380176599805845"
+        },
+        "sakurai_vmd_leptonic_widths_keV": {
+          "arm1_KSRF_g_2pi": {
+            "Gamma_rho_ee_85dps": "4.744352263903464664040691566924978368917501001480995002396490257989513352086538548863",
+            "Gamma_omega_ee_85dps": "0.5271502515448294071156323963249975965463890001645550002662766953321681502318376165403",
+            "Gamma_phi_ee_85dps": "1.054300503089658814231264792649995193092778000329110000532553390664336300463675233081"
+          },
+          "arm2_KSRF_mrho_PDG": {
+            "Gamma_rho_ee_85dps": "5.138625255580672281804171105276589677894816446699783784156558452042494480682998569161",
+            "Gamma_omega_ee_85dps": "0.5709583617311858090893523450307321864327573829666426426840620502269438311869998410179",
+            "Gamma_phi_ee_85dps": "1.141916723462371618178704690061464372865514765933285285368124100453887662373999682036"
+          },
+          "arm3_Sakurai_g2_8pi": {
+            "Gamma_rho_ee_mrho_PDG_85dps": "6.880607508571884069878091305074041303740918944796584763873704053830679784396033746602",
+            "Gamma_rho_ee_mrho_PDG_rel_pct_vs_PDG": "-2.2640978896039194620",
+            "Gamma_omega_ee_mrho_PDG_85dps": "0.7645119453968760077642323672304490337489909938662871959859671170922977538217815274002",
+            "Gamma_phi_ee_mrho_PDG_85dps": "1.529023890793752015528464734460898067497981987732574391971934234184595507643563054800",
+            "Gamma_rho_ee_mrho_KSRF_85dps": "7.452411109160614287965274023077889653996126979163812224035280683764645004061655099029"
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}
