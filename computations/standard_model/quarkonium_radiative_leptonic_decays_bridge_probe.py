@@ -823,6 +823,44 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "Upsilon1S_BR_ggg_over_ee": {
+                        "value": "34.33",
+                        "uncertainty": "0.65",
+                        "citation": "PDG 2024",
+                    },
+                    "Upsilon1S_Gamma_tot_keV": {
+                        "value": "54.02",
+                        "uncertainty": "1.25",
+                        "unit": "keV",
+                        "citation": "PDG 2024",
+                    },
+                    "chi_c2_over_chi_c0_gg": {
+                        "value": "0.255",
+                        "uncertainty": "0.021",
+                        "citation": "PDG 2024",
+                    },
+                    "J_psi_to_eta_c_gamma_keV": {
+                        "value": "1.57",
+                        "uncertainty": "0.37",
+                        "unit": "keV",
+                        "citation": "PDG 2024",
+                    },
+                    "Upsilon1S_to_eta_b_gamma_eV": {
+                        "upper_bound": "15",
+                        "lattice_benchmark": "9.2 +/- 1.0",
+                        "unit": "eV",
+                        "citation": "PDG 2024 & HPQCD lattice QCD",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _arb_mid_str(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")

@@ -825,6 +825,30 @@ def main() -> int:
 
     for k, v in data.items():
         wb.add_data(k, v)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_37_mirror_doublets": {
+                    "count": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "ENSDF_IAS_and_IMME_multiplets": {
+                    "count": 8,
+                    "citation": "ENSDF / MacCormick & Audi (NPA 925, 2014) / Antony-Pape-Britz (ADNDT 66, 1997)",
+                },
+                "theta_rho_omega_MeV2": {
+                    "value": "-4520",
+                    "uncertainty": "600",
+                    "unit": "MeV^2",
+                    "citation": "Coon & Barrett (PRC 36, 1987) & PDG 2024",
+                },
+            },
+        },
+    )
     out_path = wb.save()
 
     print(f"Wrote {out_path} (allPassed={all([c1, c2, c3, c4, c5])}, elapsed={cert['elapsed_ms']}ms)")

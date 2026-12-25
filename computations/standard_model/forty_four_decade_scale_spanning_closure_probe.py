@@ -483,6 +483,43 @@ def main() -> int:
     wb.add_data("upstream_regime_witness_audit", records)
     wb.add_data("max_cross_regime_lock_residual", arb_str(max_res, 8))
     wb.add_data("max_flint_arb_radius", arb_str(max_rad, 8))
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_e_MeV": {
+                    "value": "0.51099895069",
+                    "uncertainty": "0.00000000016",
+                    "unit": "MeV",
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+                "m_p_MeV": {
+                    "value": "938.27208943",
+                    "uncertainty": "0.00000029",
+                    "unit": "MeV",
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+                "M_Z_GeV": {
+                    "value": "91.1880",
+                    "uncertainty": "0.0020",
+                    "unit": "GeV",
+                    "citation": "PDG 2024 / LEP-1",
+                },
+                "H0_km_s_Mpc": {
+                    "value": "67.4",
+                    "uncertainty": "0.5",
+                    "unit": "km s^-1 Mpc^-1",
+                    "citation": "Planck 2018 & DESI 2024",
+                },
+                "nuclear_atlas_2548": {
+                    "citation": "AME2020 (Wang et al. 2021) / NUBASE2020",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_arb)})
     all_ok = all(a.passed for a in wb.assertions)

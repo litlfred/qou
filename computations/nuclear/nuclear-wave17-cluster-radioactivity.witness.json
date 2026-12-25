@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:45:30.899935+00:00",
-  "commitSha": "942693e775e9ec149099270377a2057fded141fc",
+  "computedAt": "2026-12-25T12:13:26.953068+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "derived_poenaru_alpha_overlap_preformation_matches_blendowski_walliser_order_of_magnitude",
@@ -69,11 +69,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 627,
+  "durationMs": 59,
   "computation": "nuclear-wave17-cluster-radioactivity",
   "scriptFile": "nuclear_wave17_cluster_radioactivity_probe.py",
-  "scriptHash": "dd6d5728bc4f",
-  "scriptCommitSha": "942693e775e9ec149099270377a2057fded141fc",
+  "scriptHash": "c928738384a9",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -110,7 +110,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge",
-      "elapsed_seconds": "2570859303/125000000"
+      "elapsed_seconds": "1390465667/500000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -653,6 +653,26 @@
         "pb208_no_shell_counterfactual_shift_decades": "13.6161566353",
         "log10_T_cl_no_pb208_shell_s": "36.6360778665"
       }
-    ]
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "atomic_masses_Q_cluster": {
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "alpha_and_cluster_half_lives": {
+          "count": 13,
+          "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021), ENSDF & Qi et al. (PRL 103, 2009)"
+        },
+        "atomic_mass_unit_MeV": {
+          "value": "931.49410242",
+          "uncertainty": "0.00000028",
+          "unit": "MeV/c^2",
+          "citation": "CODATA 2022 (NIST)"
+        }
+      }
+    }
   }
 }
