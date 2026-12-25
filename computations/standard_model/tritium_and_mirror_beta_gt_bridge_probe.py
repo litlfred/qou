@@ -182,8 +182,8 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
-        f3_w = load_json(
-            "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"
+        f25_w = load_json(
+            "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json"
         )["data"]
         np_w = load_json(
             "computations/standard_model/np-two-sector-pathway-a.witness.json"
@@ -219,7 +219,7 @@ def main() -> None:
         )
         sec_per_julian_year = mp.mpf("31557600")  # 365.25 * 86400 s
 
-        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, retired-F8 Delta_R^V
+        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, and QOU chiral-VMD superallowed anchor
         G_F_cust = mp.mpf(
             vev_w["fixed_point_solutions_85dps"]["sigma_minus_1_custodial_SU2R"][
                 "G_F_GeV_inv2"
@@ -231,12 +231,15 @@ def main() -> None:
         V_ud_3A = mp.mpf(ckm_by_id["stage3_wave15_ribbon_framed_ad"]["V_ud"])
         V_ud_3B = mp.mpf(ckm_by_id["stage3_wave15_asym_iwahori_ad"]["V_ud"])
 
-        dRV_wein = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm1_weinberg_va_two_pole_ln3"]["Delta_R_V_shared_g"]
-        )
-        dRV_sec5 = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm0_baseline_sharp_mp_sector5"]["Delta_R_V_shared_g"]
-        )
+        qou_sa_anchor = f25_w["qou_superallowed_anchor_85dps"]
+        dRV_wein = mp.mpf(qou_sa_anchor["qou_chiral_vmd_weinberg_ln3"])
+        dRV_sec5 = mp.mpf(qou_sa_anchor["qou_chiral_vmd_sector5_sharp"])
+
+        # Per-transition QOU FCC Coulomb isospin-breaking delta_C^QOU(Z, A) for 6-member mirror tower
+        mirror_fcc_dC_by_name = {
+            row["transition"]: row
+            for row in f25_w["pillar1_mirror_tower_6_fcc_delta_c"]["transitions"]
+        }
 
         # QOU superallowed master constant Ft_bar (and 2 * Ft_bar)
         Ft_bar_3A_wein = K_GeV_inv4_s / (
@@ -543,12 +546,17 @@ def main() -> None:
             M_S_sq = sp_row["M_GT_schmidt_sq"]
             r_av = sp_row["fA_over_fV"]
             Ft_exp = sp_row["Ft_exp_s"]
+            dC_rec = mirror_fcc_dC_by_name[sp_row["nucleus"]]
+            dC_qou = mp.mpf(dC_rec["delta_C_total_QOU"])
 
             Ft_schmidt_cb = two_Ft_bar / (mp.mpf("1") + r_av * g_A_cb ** 2 * M_S_sq)
+            Ft_schmidt_cb_fcc_dC = two_Ft_bar / (
+                (mp.mpf("1") - dC_qou) + r_av * g_A_cb ** 2 * M_S_sq
+            )
             Ft_schmidt_pdg = two_Ft_bar / (mp.mpf("1") + r_av * g_A_pdg ** 2 * M_S_sq)
 
             # Extracted |M_GT|^2 and quenching factor q_GT = |M_GT_exp| / |M_GT_Schmidt|
-            M_GT_exp_sq_cb = (two_Ft_bar / Ft_exp - mp.mpf("1")) / (r_av * g_A_cb ** 2)
+            M_GT_exp_sq_cb = (two_Ft_bar / Ft_exp - (mp.mpf("1") - dC_qou)) / (r_av * g_A_cb ** 2)
             M_GT_exp_sq_pdg = (two_Ft_bar / Ft_exp - mp.mpf("1")) / (r_av * g_A_pdg ** 2)
             q_GT_cb = mp.sqrt(M_GT_exp_sq_cb / M_S_sq)
             q_GT_pdg = mp.sqrt(M_GT_exp_sq_pdg / M_S_sq)
@@ -563,7 +571,9 @@ def main() -> None:
                     "M_GT_schmidt_exact": sp_row["M_GT_schmidt_exact_str"],
                     "M_GT_schmidt_sq": fmt_short(M_S_sq, 10),
                     "fA_over_fV": fmt_short(r_av, 8),
+                    "delta_C_FCC_QOU_pct": dC_rec["delta_C_total_QOU_pct"],
                     "Ft_Schmidt_CloudyBag_s": fmt_short(Ft_schmidt_cb, 9),
+                    "Ft_Schmidt_CloudyBag_FCC_dC_s": fmt_short(Ft_schmidt_cb_fcc_dC, 9),
                     "Ft_Schmidt_PDG_gA_s": fmt_short(Ft_schmidt_pdg, 9),
                     "Ft_exp_s": fmt_short(Ft_exp, 9),
                     "Ft_exp_unc_s": fmt_short(sp_row["Ft_exp_unc_s"], 6),
@@ -779,7 +789,7 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
-                    "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+                    "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json",
                     "computations/standard_model/np-two-sector-pathway-a.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
                     "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
