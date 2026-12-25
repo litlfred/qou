@@ -787,5 +787,12 @@
    ]
   ],
   "c_divides_a1_and_2a2": []
- }
+ },
+ "scriptFile": "cyclotomic_boundary_power_sum.py",
+ "scriptHash": "0030b9924a6e",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+ "engine": "python",
+ "computedAt": "2026-12-19T11:14:31.719908+00:00",
+ "durationMs": 0
 }

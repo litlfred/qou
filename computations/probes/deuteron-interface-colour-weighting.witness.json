@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T15:32:59.730776+00:00",
-  "commitSha": "58be958ddf1173362eba805e98f50ee0e8c629e0",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:33:32.482175+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "the colour weighting closes under 0.1% of the deuteron binding gap",
@@ -46,27 +46,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 13,
   "computation": "deuteron-interface-colour-weighting",
   "scriptFile": "deuteron_interface_colour_weighting_probe.py",
-  "scriptHash": "a36e03ac1afa",
-  "scriptCommitSha": "58be958ddf1173362eba805e98f50ee0e8c629e0",
+  "scriptHash": "8086dbab396c",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "a22b08f9db48ed97"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -8,14 +8,14 @@ import MathlibExt.MagicNumbers
 # Categorical neutrality of saturated shells (Lean class)
 
 The conjecture asserts that the categorical mass endomorphism `Φ_n`
-at level `n ∈ {2, 8, 20, 28, 50, 82, 126}` is a fixed point of the
-full-twist action on `H_n(q)`. At generic `q` this says `Φ_n` is supported
-on the blocks `λ ⊢ n` with total content `κ_λ = 0`
+at level `n ∈ {8, 20, 28, 50, 82, 126}` is a fixed point of the
+full-twist action on `H_n(q)`. For generic `q` this says that `Φ_n` is
+supported on partitions `λ ⊢ n` of content sum zero
 (`QOU.BraidKnot.FullTwistBlockSupport.fullTwist_fixed_iff`). Every
-self-conjugate `λ` has `κ_λ = 0`, but not conversely from `n = 15` on
-(at `n = 20`, `(6,4,4,3,3)` has `κ = 0`). At `n = 2` no block has
-`κ = 0`, so the statement forces `Φ_2 = 0`
-(`QOU.BraidKnot.FullTwistBlockSupport.twoStrand_fixed_eq_zero`).
+self-conjugate `λ` has content sum zero, but not conversely from `n = 15` on
+(at `n = 20`, `(6,4,4,3,3)` has content sum zero). The magic number `2`
+is excluded: neither partition of `2` has content sum zero, so a fixed point
+at `n = 2` is zero (`QOU.BraidKnot.FullTwistBlockSupport.twoStrand_fixed_eq_zero`).
 
 We axiomatise the conjecture as a `class` per AGENTS.md §3b: the
 typeclass instance is the conjectural input; downstream results
@@ -88,6 +88,9 @@ attribute [instance] MassEndoModule.endoMonoid
 class SaturatedShellConjecture (n : ℕ) extends MassEndoModule n where
   /-- The level `n` lies in the magic set (precondition). -/
   saturated : Saturated n
+  /-- The level is at least `8`: no partition of the magic number `2` has
+      content sum zero, so there only `Φ_2 = 0` is fixed by the full twist. -/
+  eight_le : 8 ≤ n
   /-- The asserted neutrality: full-twist commutes-and-fixes `Φ_n`
       from the left. -/
   neutrality_left : fullTwist * phi = phi

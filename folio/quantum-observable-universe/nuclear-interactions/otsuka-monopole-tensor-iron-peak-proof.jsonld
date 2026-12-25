@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
   ],
   "leanRef": "qou:QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package",
+  "leanVerified": true,
   "text": "otsuka-monopole-tensor-iron-peak-proof.md",
   "provenance": "authored"
 }

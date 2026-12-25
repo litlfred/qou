@@ -269,6 +269,26 @@
         "reviewed_at": "2026-12-07T20:15:43.182Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "QOU.Transcendental...ground_state_ordering: ordering 5 1 = n p n n n; Phi_q(p n n n n) < Phi_q(n p n n n) at z = q^3/(q^2+1), 1 < q <= 6/5; the general-window absProd clause; equality at q = 1. All readouts, the gap identity and the absProd comparisons are proved by ring arithmetic in QOU.MassTheory.Backing.GroundStateOrdering, Real.log only in the last step."
+      },
+      {
+        "field_hash": {
+          "md": "d6d0bcb9587c",
+          "ts": "c9b24604f457"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T20:15:43.182Z (md hash d3e7471aa4cc) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T20:15:43.182Z",
+          "md": "d3e7471aa4cc"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

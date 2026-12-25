@@ -35,3 +35,13 @@ msgstr "Énergie des opérateurs de nœuds"
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr "Relations de tressage et filtre spectral"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
+msgstr "Задачи : énergie de croisement du trèfle et $q$-impulsions des briques élémentaires"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
+msgstr "Notes et remarques : poids de croisement et les trois termes d'énergie"

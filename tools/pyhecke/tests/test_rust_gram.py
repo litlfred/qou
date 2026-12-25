@@ -90,12 +90,12 @@ def test_python_gram_certificate_validates_against_schema():
     GP = np.linalg.pinv(G)
     # Closed-form three-strand q-antisymmetriser (-1/q)^len(w) on NF_BASIS
     lengths = [len(w) for w in pg.NF_BASIS]
-    rad = np.array([(-1.0 / float(pg.q0)) ** k for k in lengths], dtype=float)
+    rad = np.array([(-1.0 / float(pg.q0)) ** k for k in lengths], dtype=float)  # float64-ok: JSON schema contract test for f64 GramCertificate mirror
 
     cert = {
-        "q": float(pg.q0),
-        "z": float(pg.z),
-        "h": float(pg.h),
+        "q": float(pg.q0),  # float64-ok: JSON schema contract test for f64 GramCertificate mirror
+        "z": float(pg.z),  # float64-ok: JSON schema contract test for f64 GramCertificate mirror
+        "h": float(pg.h),  # float64-ok: JSON schema contract test for f64 GramCertificate mirror
         "n": 3,
         "basis": list(pg.NF_NAMES),
         "trace_weights": [float(x) for x in pg.TR_M],

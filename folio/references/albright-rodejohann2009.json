@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "albright-rodejohann2009",
+  "type": "article-journal",
+  "title": "Comparing trimaximal mixing and its variants with deviations from tri-bimaximal mixing",
+  "author": [
+    {
+      "family": "Albright",
+      "given": "Carl H."
+    },
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "The European Physical Journal C",
+  "volume": "62",
+  "issue": "3",
+  "page": "599-608",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1140/epjc/s10052-009-1074-3",
+  "URL": "https://doi.org/10.1140/epjc/s10052-009-1074-3",
+  "_comment": [
+    "arXiv:0812.0436. Trimaximal TM1 and TM2 mixing."
+  ]
+}

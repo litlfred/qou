@@ -45,6 +45,13 @@ Run:  python3 -u qbeta_sdeformed_leading_bound_probe.py 2>&1 | tee /tmp/bound.lo
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 from datetime import datetime, timezone
@@ -109,8 +116,8 @@ def main() -> int:
     print(f"     leading cap κ·(ln q₀)² = {mp.nstr(cap, 12)}  (= G1 real-boost value)")
     assertions.append({
         "name": "leading_cap_equals_real_boost_value",
-        "computed": float(cap), "expected": 0.004714, "tolerance": _tol(1e-5),
-        "passed": bool(abs(cap - mp.mpf("0.004714")) < 1e-5),
+        "computed": mp.nstr(cap, 30), "expected": "0.004714", "tolerance": _tol(1e-5),
+        "passed": bool(abs(cap - mp.mpf("0.004714")) < mp.mpf("1e-5")),
         "source": "κ·(ln q₀)² = the pure-boost Im 𝔙₄₁ (G1), the leading upper bound"})
 
     # [C2] muon: unreachable at leading order.
@@ -124,13 +131,13 @@ def main() -> int:
           f"{mu_unreachable}")
     assertions.append({
         "name": "muon_exceeds_leading_cap",
-        "computed": float(ratio_mu), "expected": 2.054, "tolerance": _tol(1e-2),
-        "passed": bool(mu_unreachable and ratio_mu > 2.0),
+        "computed": mp.nstr(ratio_mu, 30), "expected": "2.054", "tolerance": _tol(1e-2),
+        "passed": bool(mu_unreachable and ratio_mu > 2),
         "source": "S_μ = 2.054 × κ(ln q₀)² > cap ⇒ required Im²u < 0 ⇒ "
                   "unreachable by leading form for any real spin"})
     assertions.append({
         "name": "muon_required_im2_negative",
-        "computed": float(need_im2_mu), "expected": -0.01147, "tolerance": _tol(1e-4),
+        "computed": mp.nstr(need_im2_mu, 30), "expected": "-0.01147", "tolerance": _tol(1e-4),
         "passed": bool(need_im2_mu < 0),
         "source": "Im²u = Re²u − S_μ/κ < 0 (impossible): muon magnitude is NOT a "
                   "spin datum; needs O(u⁴) NZ tail or enlarged Re u"})
@@ -144,7 +151,7 @@ def main() -> int:
     print(f"     ⇒ the sign flip IS realizable by the spin part (diagonal crossed)")
     assertions.append({
         "name": "proton_signflip_spin_exists",
-        "computed": float(need_im2_pr), "expected": 0.10201, "tolerance": _tol(1e-4),
+        "computed": mp.nstr(need_im2_pr, 30), "expected": "0.10201", "tolerance": _tol(1e-4),
         "passed": bool(pr_spin_exists),
         "source": "Im²u = Re²u − S_p/κ > 0 ⇒ a real spin part reproduces S_p<0 "
                   "(the sign flip is a spin datum, open bean qou-fook)"})
@@ -160,7 +167,7 @@ def main() -> int:
           f"Q_β does NOT flip near q₀; the flip is the c₃ leak (two-S distinction)")
     assertions.append({
         "name": "gross_Qbeta_no_signflip_near_substrate",
-        "computed": 1.0 if gross_no_flip else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if gross_no_flip else 0, "expected": 1, "tolerance": 0,
         "passed": bool(gross_no_flip),
         "source": "(q₀²−2q₀−1) constant-sign near q₀ (zero only at q=1+√2); the "
                   "measured sign flip lives in the c₃ complex-volume leak"})
@@ -238,7 +245,7 @@ def main() -> int:
     # silent Q0_ANCHOR_MISSING (bean qou-1c4y). Resolving is the default.
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwitness → {out.name}")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")

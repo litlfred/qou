@@ -74,6 +74,7 @@ import sys
 import mpmath as mp
 
 import mass_binding_dashboard as mbd
+from q_parameter import q_at  # noqa: E402
 
 # Catalan's constant. Vol(L6a4) = 8G is the hyperbolic volume the magic-A form uses.
 EIGHT_G = 8 * float(mp.catalan)
@@ -87,7 +88,7 @@ ISOTOPES = [
     ("7Li", 7, (6, 6, 5, 4)),
 ]
 
-Q_SWEEP = [1.02, 1.05, 1.08, 1.10998, 1.13, 1.16, 1.20, 1.30, 1.50]
+Q_SWEEP = [1.02, 1.05, 1.08, float(q_at(85)), 1.13, 1.16, 1.20, 1.30, 1.50]
 
 
 def main() -> int:
@@ -116,7 +117,7 @@ def main() -> int:
         print(f"| {q:7.5f} | {g:13.6f} | {m:11.6f} | {g / m:7.5f} | {g / m - 1:+.3e} |")
 
     # Bisect the crossing. Bracket chosen from the sweep, which straddles 1.
-    lo, hi = 1.105, 1.115
+    lo, hi = 221 / 200, 223 / 200
     for _ in range(200):
         mid = (lo + hi) / 2
         if diff(lo) * diff(mid) <= 0:

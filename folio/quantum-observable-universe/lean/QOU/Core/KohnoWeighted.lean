@@ -32,7 +32,7 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.Mass.KohnoWeighted
 
 open QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
-open QOU.SchurWeyl Matrix
+open QOU.SchurWeyl
 
 /-- Everything in the image of a map out of `H_m(q)` lies in any subalgebra containing the
 generator images. -/
@@ -91,60 +91,68 @@ theorem cnt_eq_of_embedPair_ne_zero {q qi : R} {i j : Fin N} (hij : i ≠ j)
     rw [hab s hs.1 hs.2]
   · rw [if_neg hab] at h; exact absurd rfl h
 
-/-- `X` preserves total weight: its entries vanish between basis vectors of different weight. -/
-def WP (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) : Prop :=
-  ∀ a b, cnt a ≠ cnt b → X a b = 0
+/-! ### Operators on `V^{⊗N}` -/
 
-/-- The weight-preserving matrices form a subalgebra. -/
-def wpSub (N : ℕ) : Subalgebra R (Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) where
+/-- `V^{⊗N}` with `V = R²`, as functions on the basis labels `a : Fin N → Fin 2`. -/
+abbrev Vt (R : Type*) (N : ℕ) := (Fin N → Fin 2) → R
+
+/-- The projector onto the weight-`k` subspace `V_k`: keep the coordinates of weight `k`. -/
+def wproj (N k : ℕ) : Module.End R (Vt R N) :=
+  LinearMap.pi fun a => if cnt a = k then LinearMap.proj a else 0
+
+/-- The weight-diagonal operator acting by `f k` on `V_k`. -/
+def wdiag (f : ℕ → R) : Module.End R (Vt R N) :=
+  LinearMap.pi fun a => f (cnt a) • LinearMap.proj a
+
+@[simp] theorem wproj_apply (k : ℕ) (v : Vt R N) (a : Fin N → Fin 2) :
+    wproj N k v a = if cnt a = k then v a else 0 := by
+  unfold wproj; split_ifs <;> simp_all
+
+@[simp] theorem wdiag_apply (f : ℕ → R) (v : Vt R N) (a : Fin N → Fin 2) :
+    wdiag f v a = f (cnt a) * v a := by
+  simp [wdiag]
+
+/-- `X` preserves total weight: it commutes with every weight projector. -/
+def WP (X : Module.End R (Vt R N)) : Prop :=
+  ∀ k, Commute (wproj N k) X
+
+/-- The weight-preserving operators form a subalgebra: the centraliser of the weight
+projectors. -/
+def wpSub (N : ℕ) : Subalgebra R (Module.End R (Vt R N)) where
   carrier := {X | WP X}
-  mul_mem' := by
-    intro X Y hX hY a b hab
-    rw [Matrix.mul_apply]
-    refine Finset.sum_eq_zero fun c _ => ?_
-    by_cases hac : cnt a = cnt c
-    · rw [hY c b (hac ▸ hab), mul_zero]
-    · rw [hX a c hac, zero_mul]
-  add_mem' := by
-    intro X Y hX hY a b hab
-    rw [Matrix.add_apply, hX a b hab, hY a b hab, add_zero]
-  algebraMap_mem' := by
-    intro r a b hab
-    have hne : a ≠ b := fun h => hab (by rw [h])
-    show (algebraMap R (Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) r) a b = 0
-    rw [Algebra.algebraMap_eq_smul_one, Matrix.smul_apply, Matrix.one_apply_ne hne, smul_zero]
+  mul_mem' := fun hX hY k => (hX k).mul_right (hY k)
+  add_mem' := fun hX hY k => (hX k).add_right (hY k)
+  algebraMap_mem' := fun r k => Algebra.commute_algebraMap_right r (wproj N k)
 
-/-- The projector onto the weight-`k` subspace `V_k`. -/
-def wproj (N k : ℕ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R :=
-  Matrix.diagonal fun a => if cnt a = k then 1 else 0
+theorem commute_wproj_of_WP {X : Module.End R (Vt R N)} (hX : WP X) (k : ℕ) :
+    Commute (wproj N k) X :=
+  hX k
 
-theorem commute_wproj_of_WP {X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R} (hX : WP X) (k : ℕ) :
-    Commute (wproj N k) X := by
-  show wproj N k * X = X * wproj N k
-  ext a b
-  rw [wproj, Matrix.diagonal_mul, Matrix.mul_diagonal]
-  by_cases hab : cnt a = cnt b
-  · rw [hab]; ring
-  · rw [hX a b hab]; ring
+theorem WP_of_commute_wproj {X : Module.End R (Vt R N)} (h : ∀ k, Commute (wproj N k) X) :
+    WP X :=
+  h
 
-theorem WP_of_commute_wproj {X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R}
-    (h : ∀ k, Commute (wproj N k) X) : WP X := by
-  intro a b hab
-  have e := congrFun (congrFun (h (cnt a)).eq a) b
-  rw [wproj, Matrix.diagonal_mul, Matrix.mul_diagonal, if_pos rfl, if_neg (Ne.symm hab)] at e
-  simpa using e
+/-- A weight-diagonal operator is a combination of the weight projectors. -/
+theorem wdiag_eq_sum (f : ℕ → R) :
+    wdiag (N := N) f = ∑ k ∈ Finset.range (N + 1), f k • wproj N k := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [wdiag_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+    wproj_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
+  rw [Finset.sum_ite_eq (Finset.range (N + 1)) (cnt a) (fun k => f k * v a),
+    if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le (cnt_le a)))]
 
-theorem WP_permRep (σ : Equiv.Perm (Fin N)) : WP (permRep σ : Matrix _ _ R) := by
-  intro a b hab
-  rw [permRep_apply, if_neg]
-  rintro rfl
-  exact hab (cnt_comp_perm a σ).symm
+/-- The weight-diagonal operators are weight-preserving. -/
+theorem WP_wdiag (f : ℕ → R) : WP (wdiag (N := N) f) := by
+  intro k
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [Module.End.mul_apply, wproj_apply, wdiag_apply]
+  split_ifs <;> simp
 
-theorem WP_strandBraid {m : ℕ} (q qi : R) (j : Fin m) :
-    WP (strandBraid q qi j) := by
-  intro a b hab
-  by_contra h
-  exact hab (cnt_eq_of_embedPair_ne_zero (by simp [Fin.ext_iff]) h)
+/-- A weight-preserving operator commutes with every weight-diagonal operator. -/
+theorem commute_wdiag_of_WP {X : Module.End R (Vt R N)} (hX : WP X) (f : ℕ → R) :
+    Commute (wdiag f) X := by
+  rw [wdiag_eq_sum]
+  exact Commute.sum_left _ _ _ fun k _ => (hX k).smul_left (f k)
 
 end Weight
 
@@ -157,62 +165,125 @@ variable {N : ℕ} (k : ℕ) {R : Type*} [CommRing R]
 /-- The weight-`k` basis vectors. -/
 abbrev Wt (N k : ℕ) := {a : Fin N → Fin 2 // cnt a = k}
 
-/-- Restriction of a matrix to `V_k`. -/
-def res (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) : Matrix (Wt N k) (Wt N k) R :=
-  X.submatrix Subtype.val Subtype.val
+/-- The inclusion `V_k → V^{⊗N}`, extending by zero off weight `k`. -/
+def incl : (Wt N k → R) →ₗ[R] Vt R N :=
+  LinearMap.pi fun a => if h : cnt a = k then LinearMap.proj (⟨a, h⟩ : Wt N k) else 0
 
-theorem res_mul {X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R} (hX : WP X)
-    (Y : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) : res k (X * Y) = res k X * res k Y := by
-  ext a b
-  simp only [res, Matrix.submatrix_apply, Matrix.mul_apply]
-  rw [← Finset.sum_filter_of_ne (p := fun c => cnt c = k)]
-  · exact Finset.sum_subtype _ (fun c => by simp) (fun c => X a.1 c * Y c b.1)
-  · intro c _ hc
-    by_contra hck
-    exact hc (by rw [hX a.1 c (by rw [a.2]; exact Ne.symm hck), zero_mul])
+/-- The coordinate projection `V^{⊗N} → V_k`. -/
+def restr : Vt R N →ₗ[R] (Wt N k → R) :=
+  LinearMap.pi fun b => LinearMap.proj (b : Wt N k).1
+
+@[simp] theorem incl_apply (v : Wt N k → R) (a : Fin N → Fin 2) :
+    incl k v a = if h : cnt a = k then v ⟨a, h⟩ else 0 := by
+  unfold incl; split_ifs <;> simp_all
+
+@[simp] theorem restr_apply (v : Vt R N) (b : Wt N k) : restr k v b = v b.1 := rfl
+
+theorem restr_comp_incl : restr (R := R) (N := N) k ∘ₗ incl k = LinearMap.id := by
+  refine LinearMap.ext fun v => funext fun b => ?_
+  simp [b.2]
+
+theorem incl_comp_restr : incl (R := R) (N := N) k ∘ₗ restr k = wproj N k := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [LinearMap.comp_apply, incl_apply, restr_apply, wproj_apply]
+  split_ifs <;> rfl
+
+theorem restr_comp_wproj : restr (R := R) (N := N) k ∘ₗ wproj N k = restr k := by
+  rw [← incl_comp_restr, ← LinearMap.comp_assoc, restr_comp_incl, LinearMap.id_comp]
+
+theorem restr_comp_incl_of_ne {j : ℕ} (h : j ≠ k) :
+    restr (R := R) (N := N) k ∘ₗ incl j = 0 := by
+  refine LinearMap.ext fun v => funext fun b => ?_
+  simp [b.2, Ne.symm h]
+
+theorem wproj_comp_incl : wproj (R := R) N k ∘ₗ incl k = incl k := by
+  rw [← incl_comp_restr, LinearMap.comp_assoc, restr_comp_incl, LinearMap.comp_id]
+
+theorem wproj_comp_incl_of_ne {j : ℕ} (h : j ≠ k) : wproj (R := R) N j ∘ₗ incl k = 0 := by
+  rw [← incl_comp_restr, LinearMap.comp_assoc, restr_comp_incl_of_ne j (Ne.symm h),
+    LinearMap.comp_zero]
+
+theorem restr_comp_wproj_of_ne {j : ℕ} (h : j ≠ k) : restr (R := R) (N := N) k ∘ₗ wproj N j = 0 := by
+  rw [← incl_comp_restr, ← LinearMap.comp_assoc, restr_comp_incl_of_ne k h, LinearMap.zero_comp]
+
+/-- The weight projectors sum to the identity. -/
+theorem sum_wproj : ∑ k ∈ Finset.range (N + 1), wproj (R := R) N k = 1 := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [LinearMap.coeFn_sum, Finset.sum_apply, wproj_apply, Module.End.one_apply]
+  rw [Finset.sum_ite_eq (Finset.range (N + 1)) (cnt a),
+    if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le (cnt_le a)))]
+
+/-- A weight space of weight above `N` is zero. -/
+theorem isEmpty_Wt {k : ℕ} (hk : k ∉ Finset.range (N + 1)) : IsEmpty (Wt N k) :=
+  ⟨fun b => hk (Finset.mem_range.mpr (Nat.lt_succ_of_le (b.2 ▸ cnt_le b.1)))⟩
+
+/-- Restriction of an operator to `V_k` (the compression `restr ∘ X ∘ incl`). -/
+def res (X : Module.End R (Vt R N)) : Module.End R (Wt N k → R) :=
+  restr k ∘ₗ X ∘ₗ incl k
+
+theorem res_mul {X : Module.End R (Vt R N)} (hX : WP X) (Y : Module.End R (Vt R N)) :
+    res k (X * Y) = res k X * res k Y := by
+  have h2 : X ∘ₗ wproj N k = wproj N k ∘ₗ X := ((hX k).eq).symm
+  symm
+  calc res k X * res k Y = restr k ∘ₗ (X ∘ₗ (incl k ∘ₗ restr k)) ∘ₗ Y ∘ₗ incl k := by
+        simp only [res, Module.End.mul_eq_comp, LinearMap.comp_assoc]
+    _ = (restr k ∘ₗ wproj N k) ∘ₗ X ∘ₗ Y ∘ₗ incl k := by
+        rw [incl_comp_restr, h2]; simp only [LinearMap.comp_assoc]
+    _ = res k (X * Y) := by
+        rw [restr_comp_wproj]; simp only [res, Module.End.mul_eq_comp, LinearMap.comp_assoc]
+
+/-- On a weight-preserving operator, `p_k X` is the block `incl ∘ res_k X ∘ restr`. -/
+theorem wproj_mul_of_WP {X : Module.End R (Vt R N)} (hX : WP X) :
+    wproj N k * X = incl k ∘ₗ res k X ∘ₗ restr k := by
+  have h2 : X ∘ₗ wproj N k = wproj N k ∘ₗ X := ((hX k).eq).symm
+  rw [res, Module.End.mul_eq_comp, ← incl_comp_restr]
+  simp only [LinearMap.comp_assoc]
+  rw [incl_comp_restr, h2, ← LinearMap.comp_assoc X (wproj N k) (restr k), restr_comp_wproj]
 
 /-- The restriction to `V_k` of a weight-preserving representation. -/
-noncomputable def resHom {B : Type*} [Ring B] [Algebra R B]
-    (φ : B →ₐ[R] Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) (h : ∀ x, WP (φ x)) :
-    B →ₐ[R] Matrix (Wt N k) (Wt N k) R where
+def resHom {B : Type*} [Ring B] [Algebra R B]
+    (φ : B →ₐ[R] Module.End R (Vt R N)) (h : ∀ x, WP (φ x)) :
+    B →ₐ[R] Module.End R (Wt N k → R) where
   toFun x := res k (φ x)
   map_one' := by
-    ext a b
-    simp [res, Matrix.one_apply, Subtype.ext_iff]
+    rw [map_one, res, Module.End.one_eq_id, LinearMap.id_comp, restr_comp_incl]; rfl
   map_mul' x y := by rw [map_mul, res_mul k (h x)]
-  map_zero' := by ext a b; simp [res]
-  map_add' x y := by ext a b; simp [res]
+  map_zero' := by simp [res]
+  map_add' x y := by simp [res, LinearMap.add_comp, LinearMap.comp_add]
   commutes' r := by
-    ext a b
-    simp [res, Algebra.algebraMap_eq_smul_one, Matrix.one_apply, Subtype.ext_iff]
+    rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, res,
+      LinearMap.smul_comp, LinearMap.comp_smul, Module.End.one_eq_id, LinearMap.id_comp,
+      restr_comp_incl]
+    rfl
 
 @[simp] theorem resHom_apply {B : Type*} [Ring B] [Algebra R B]
-    (φ : B →ₐ[R] Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) (h : ∀ x, WP (φ x)) (x : B) :
+    (φ : B →ₐ[R] Module.End R (Vt R N)) (h : ∀ x, WP (φ x)) (x : B) :
     resHom k φ h x = res k (φ x) := rfl
 
+/-- The trace of `p_k X` is the trace of the restriction of `X` to `V_k`. -/
+theorem trace_wproj_mul (X : Module.End R (Vt R N)) :
+    LinearMap.trace R _ (wproj N k * X) = LinearMap.trace R _ (res k X) := by
+  rw [Module.End.mul_eq_comp, ← incl_comp_restr, LinearMap.comp_assoc,
+    LinearMap.trace_comp_comm', res, LinearMap.comp_assoc]
+
 /-- **Weighted traces split over weight spaces.** -/
-theorem trace_diag_mul (f : ℕ → R) (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) :
-    (Matrix.diagonal (fun a => f (cnt a)) * X).trace =
-      ∑ k ∈ Finset.range (N + 1), f k * (res k X).trace := by
-  simp only [Matrix.trace, Matrix.diag, Matrix.diagonal_mul]
-  rw [← Finset.sum_fiberwise_of_maps_to (g := cnt) (t := Finset.range (N + 1))
-    (fun a _ => Finset.mem_range.mpr (Nat.lt_succ_of_le (cnt_le a)))]
+theorem trace_diag_mul (f : ℕ → R) (X : Module.End R (Vt R N)) :
+    LinearMap.trace R _ (wdiag f * X) =
+      ∑ k ∈ Finset.range (N + 1), f k * LinearMap.trace R _ (res k X) := by
+  rw [wdiag_eq_sum, Finset.sum_mul, map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.mul_sum]
-  simp only [res, Matrix.submatrix_apply]
-  rw [← Finset.sum_subtype (Finset.univ.filter fun a => cnt a = k) (fun a => by simp)
-    (fun a => f k * X a a)]
-  refine Finset.sum_congr rfl fun a ha => ?_
-  rw [(Finset.mem_filter.mp ha).2]
+  rw [smul_mul_assoc, LinearMap.map_smul, trace_wproj_mul, smul_eq_mul]
 
 end Restrict
 
-theorem trace_eq_of_conj {R : Type*} [CommRing R] {M : Type*} [Fintype M] [DecidableEq M]
-    {A B : Matrix M M R} (U : (Matrix M M R)ˣ) (h : (U : Matrix M M R) * A = B * U) :
-    A.trace = B.trace := by
-  have hB : B = (U : Matrix M M R) * A * ((U⁻¹ : (Matrix M M R)ˣ) : Matrix M M R) := by
+/-- **Conjugate operators have the same trace**, on any free module of finite rank. -/
+theorem trace_eq_of_conj {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+    [Module.Free R M] [Module.Finite R M] {A B : Module.End R M} (U : (Module.End R M)ˣ)
+    (h : (U : Module.End R M) * A = B * U) :
+    LinearMap.trace R M A = LinearMap.trace R M B := by
+  have hB : B = (U : Module.End R M) * A * ((U⁻¹ : (Module.End R M)ˣ) : Module.End R M) := by
     rw [h, mul_assoc, Units.mul_inv, mul_one]
-  rw [hB, Matrix.trace_mul_comm, ← mul_assoc, Units.inv_mul, one_mul]
+  rw [hB, LinearMap.trace_mul_comm, ← mul_assoc, Units.inv_mul, one_mul]
 
 /-! ## Matching the mass identity of `MassTraceMarkov` -/
 
@@ -237,12 +308,68 @@ theorem prod_weight_eq {R : Type*} [CommRing R] (w : Fin 2 → R) :
           N - cnt (fun s : Fin N => a s.succ) by omega, pow_add, pow_one]
         ring
 
-theorem siteWeight_eq_diag_cnt {R : Type*} [CommRing R] {N : ℕ} (w : Fin 2 → R) :
-    (QOU.IwahoriHecke.QuantumTrace.siteWeight w : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) =
-      Matrix.diagonal (fun a => (fun k => w 0 ^ (N - k) * w 1 ^ k) (cnt a)) := by
-  unfold QOU.IwahoriHecke.QuantumTrace.siteWeight
-  congr 1
-  funext a
-  exact prod_weight_eq w a
+/-! ## Coordinate bridge
+
+The generators (`permRep`, `strandBraid`, the site weight `siteWeight`) and the KZ and Jimbo
+representations upstream are defined by their entries on the basis `a ↦ Pi.single a 1`. `toEnd`
+reads such an entry table as an operator. These are the only coordinate statements of the file
+(case 3 of `skills/local/matrix-to-end.md`).
+-/
+
+section Bridge
+
+variable {N : ℕ} {R : Type*} [CommRing R]
+
+/-- An entry table on the basis of `V^{⊗N}`, read as an operator. -/
+abbrev toEnd : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R ≃ₐ[R] Module.End R (Vt R N) :=
+  Matrix.toLinAlgEquiv'
+
+theorem trace_toEnd (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) :
+    LinearMap.trace R (Vt R N) (toEnd X) = X.trace :=
+  Matrix.trace_toLin'_eq X
+
+theorem trace_toEnd_mul (A B : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R) :
+    LinearMap.trace R (Vt R N) (toEnd A * toEnd B) = (A * B).trace := by
+  rw [← map_mul, trace_toEnd]
+
+/-- An entry table vanishing between basis vectors of different weight is weight-preserving. -/
+theorem WP_toEnd_of_entries {X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) R}
+    (hX : ∀ a b, cnt a ≠ cnt b → X a b = 0) : WP (toEnd X) := by
+  intro k
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [Module.End.mul_apply, wproj_apply, toEnd, Matrix.toLinAlgEquiv'_apply,
+    Matrix.mulVec, dotProduct]
+  split_ifs with ha
+  · refine Finset.sum_congr rfl fun b _ => ?_
+    split_ifs with hb
+    · rfl
+    · rw [hX a b (by rw [ha]; exact Ne.symm hb), zero_mul, zero_mul]
+  · refine (Finset.sum_eq_zero fun b _ => ?_).symm
+    split_ifs with hb
+    · rw [hX a b (by rw [hb]; exact ha), zero_mul]
+    · rw [mul_zero]
+
+theorem WP_permRep (σ : Equiv.Perm (Fin N)) : WP (toEnd (permRep (R := R) σ)) := by
+  refine WP_toEnd_of_entries fun a b hab => ?_
+  rw [permRep_apply, if_neg]
+  rintro rfl
+  exact hab (cnt_comp_perm a σ).symm
+
+theorem WP_strandBraid {m : ℕ} (q qi : R) (j : Fin m) :
+    WP (toEnd (strandBraid q qi j)) := by
+  refine WP_toEnd_of_entries fun a b hab => ?_
+  by_contra h
+  exact hab (cnt_eq_of_embedPair_ne_zero (by simp [Fin.ext_iff]) h)
+
+/-- The site weight `K^{⊗N}` is the weight-diagonal operator `w₀^{N−k} w₁^k` on `V_k`. -/
+theorem siteWeight_eq_diag_cnt (w : Fin 2 → R) :
+    toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight (n := N) w) =
+      wdiag (fun k => w 0 ^ (N - k) * w 1 ^ k) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [wdiag_apply, ← prod_weight_eq w a]
+  simp [toEnd, Matrix.toLinAlgEquiv'_apply, QOU.IwahoriHecke.QuantumTrace.siteWeight,
+    Matrix.mulVec_diagonal]
+
+end Bridge
 
 end QOU.Mass.KohnoWeighted

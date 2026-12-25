@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # QOU.AlgebraicSubstrate.KernelGrowthBound — growth from the kernel, algebraically
 
 **The claim being made good.**
-[`prop:binding-genfun-qdifference`](../../../quantum-observable-universe/mass-theory/binding-genfun-qdifference.md)
+[`prop:binding-genfun-qdifference`](../../../quantum-observable-universe/mass-habiro-plancherel/binding-genfun-qdifference.md)
 states that if the binding generating function satisfies a fibre-level
 q-difference equation `G(qx;q) = R(q,x)·G(x;q)` of bounded depth `d`, then the
 body terms obey a depth-`d` linear recurrence, and — its words —
@@ -38,7 +38,7 @@ an overclaim and is withdrawn.** Two independent reasons:
 
 **Where it does apply, and it is not vacuous:** a recursion whose kernel is
 *constant in the index*. The corpus has one —
-[`conj:q-beta-c-k-recursion-from-habiro-q-difference`](../../../quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md):
+[`conj:q-beta-c-k-recursion-from-habiro-q-difference`](../../../quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md):
 `c_{k+1} = Σ_{j=1}^{d} a_j(q₀)·c_{k+1-j}` with `a_j(q₀) ∈ ℚ(q₀)`, fixed in `k`.
 That is slope 0 and squarely in scope.
 
@@ -60,7 +60,7 @@ is the content of `PolyhedralDomination.Face`, and picking the face is picking
 which bound you get.
 
 **Worked calibration of exactly that, already in the corpus.** The Morgan–Voyce
-continuant of the lepton tower ([`lepton-continuant-recurrence`](../../../quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md))
+continuant of the lepton tower ([`lepton-continuant-recurrence`](../../../quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md))
 is `b_{n+1} = h·b_n + b_{n-1}` with `h = q − q⁻¹` — constant kernel, slope 0, in
 scope here. The `ℓ¹` face gives `R = 1 + |h| ≈ 1.209` at `q₀`. The *sharp* face
 gives the characteristic roots of `x² − (q−q⁻¹)x − 1`, which are exactly `q` and

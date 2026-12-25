@@ -1,0 +1,10 @@
+The normaliser $[3]_q!/q^3 = (1 + q^{-2})(1 + q^{-2} + q^{-4})$ of the [Borromean observable](#def:f-bor-borromean-observable) has a reading on the colour factor of the [labelled mass trace](#def:labelled-mass-trace). The colour singlet of three strands is the antisymmetriser $x_- = \sum_{w \in S_3} (-q)^{-\ell(w)}\,\sigma_w$, on which every generator acts by $-q^{-1}$. Take it **monic**, that is, with coefficient $1$ on the identity braid. Then two numbers coincide:
+
+1. its self-scalar, $x_-^2 = c\,x_-$ with $c = [3]_q!/q^3$;
+2. its closure in the colour skein at the $\mathfrak{sl}_3$ point $[3]\,z = q^3$, counting $[3]$ per strand: $[3]^3\,\mathrm{tr}(x_-) = q^{-3}[2][3] = [3]_q!/q^3$.
+
+The second holds because the closure of $x_- = c\,e$, with $e$ the singlet idempotent, is $c \cdot \dim_q \Lambda^3 V$, and $\dim_q \Lambda^3 V = 1$ for three colours. At $q = 1$ both numbers are $6 = \varepsilon_{abc}\varepsilon^{abc}$.
+
+This reading accounts for the exponent $q^{-3}$ through two facts. The colour singlet is the sign block, and in the relation $(\sigma - q)(\sigma + q^{-1}) = 0$ that block has eigenvalue $-q^{-1}$. The mirror eigenvalue would give $q^{3}[3]_q!$. The reading also places the factor where the two-row Markov trace cannot remove it. The Markov trace at $z = q^3/(q^2+1)$ annihilates the sign block, so it reads the word on the weak factor, while the normaliser is the closure of the singlet on the colour factor.
+
+The reading rests on one named choice: the proton's colour state is the monic singlet $x_-$. The labelled mass trace instead normalises the singlet to the projector $e$, whose closure is $1$, and that is its colour factor $1$ for the proton. The bar-invariant generator $q^{3}x_-$ would give $[3]_q!$ ([Kazhdan–Lusztig coordinate](#conj:proton-normaliser-kl-coordinate)). For a meson, the singlet $W \otimes \overline{W} \to \mathbf{1}$ taken unnormalised closes to $[3]$ rather than $1$, so the choice is stated for the baryon singlet only. Nothing here selects it, and the [proton identity](#conj:proton-borromean-assembly) is unchanged.

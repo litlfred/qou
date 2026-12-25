@@ -327,7 +327,9 @@ theorem chirality_writhe_ribbon
             + (h * (writhe : ℝ)) * (ch.weight * cv.val * (ch.kappa : ℝ))
             + h ^ 2 * (ch.weight * cv.val
                 * ((q ^ (2 * writhe * ch.kappa) - 1 - (writhe : ℝ) * (ch.kappa : ℝ) * h) / h ^ 2))) := by
-      funext ch cv; field_simp; ring
+      funext ch cv
+      rw [mul_left_comm (h ^ 2), mul_div_cancel₀ _ h2]
+      ring
     have hsplit :
         (List.zipWith (fun ch cv => ch.weight * cv.val * q ^ (2 * writhe * ch.kappa))
           channels chars).sum
@@ -338,8 +340,8 @@ theorem chirality_writhe_ribbon
                 channels chars).sum) := by
       rw [hfun2, sum_zipWith_add3, sum_zipWith_const_mul, sum_zipWith_const_mul, ← hUdef, ← hKw]
       ring
-    rw [hcf, hsplit]
-    field_simp
+    rw [hcf, hsplit, add_div, add_div, div_self h_denom]
+    ring
 
 /-! ## §5  Amphichiral case (sanity check) -/
 
@@ -378,7 +380,7 @@ noncomputable def pnCrossingProduct (q : ℝ) (crossings : List PNCrossing) : �
 
 /-- **Empirical multiplicative crossing rule (conjecture).**
 
-    For nuclear knots (`D`, `T`, `³He`, `⁴He`), paper assigns
+    For nuclear words (`D`, `T`, `³He`, `⁴He`), paper assigns
 
       `a_K = Π_{c ∈ pn-crossings(β)} (1 + sign(c)·h)`.
 

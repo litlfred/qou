@@ -14,7 +14,7 @@ violation.
 
 Pure tower formula for absolute M(isotope) — no CODATA m_p, m_n inputs.
 
-Per conj:mass-endomorphism-tower:
+Per ident:mass-endomorphism-tower:
   𝔪(ρ) = |Π_i V̂_i^full|  +  Σ_i Φ_q(|V̂_i^full|)
          +  z² · Σ_{|i-j|=1} Φ_q(|V̂_i^full · V̂_j^full|)
 
@@ -61,7 +61,7 @@ from hecke_core import (
     vertex_volume,
 )
 from hecke_characters import partitions_of, young_hooks
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP
+from q_parameter import Q_MP, Q_INV_MP
 from experimental_constants import M_E_MEV
 
 Q0 = Q_MP  # was f64 roundtrip
@@ -73,7 +73,7 @@ Z_MP = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) at the high-precisio
 Z_SQ = Z_MP * Z_MP
 
 # CODATA masses (MeV) — atomic masses, neutral atom
-M_E_CODATA = mp.mpf(str(M_E_MEV))
+M_E_CODATA = M_E_MEV if isinstance(M_E_MEV, mp.mpf) else mp.mpf(str(M_E_MEV))
 CODATA_ATOMIC = {
     "p":     mp.mpf(M_P_MEV_VALIDATION),       # bare proton (not neutral H)
     "n":     mp.mpf(M_N_MEV_VALIDATION),
@@ -89,7 +89,7 @@ CODATA_ATOMIC = {
 def Phi_q(v, max_iter=4000, tol=mp.mpf("1e-40")):
     """Φ_q(v) = Π_{k≥1} (1 − q^{-k} v)^{-1}."""
     if not isinstance(v, mp.mpf):
-        v = mp.mpf(str(float(v)))
+        v = mp.mpf(str(v))
     prod = mp.mpf(1)
     coef = mp.mpf(1) / Q0
     for k in range(1, max_iter + 1):
@@ -111,7 +111,7 @@ def tower_level0(V_arr, use_pairs=True):
     if not V_arr:
         return mp.mpf(0)
     # Absolute values
-    abs_V = [mp.fabs(mp.mpf(str(float(v)))) for v in V_arr]
+    abs_V = [mp.fabs(v if isinstance(v, mp.mpf) else mp.mpf(str(v))) for v in V_arr]
     # Product term
     prod = mp.mpf(1)
     for v in abs_V:
@@ -153,7 +153,7 @@ def compute_electron_tower():
     #   σ_0^3 = (c=1,d=0) applied 3 times at same generator.
     # Then V̂_e = vertex_volume([(1,0),(1,0),(1,0)]).
     V_e = vertex_volume([(1.0, 0.0), (1.0, 0.0), (1.0, 0.0)])
-    V_e_mp = mp.mpf(str(float(V_e)))
+    V_e_mp = V_e if isinstance(V_e, mp.mpf) else mp.mpf(str(V_e))
     # Level-0 tower for electron: |V̂_e| + Φ_q(|V̂_e|)
     # (no pair term since only 1 generator).
     abs_V = mp.fabs(V_e_mp)
@@ -187,7 +187,7 @@ def compute_isotope_tower(Z: int, N: int, m_e_H: mp.mpf) -> dict:
     # Tower level-0 in Hecke units
     M_H = tower_level0(V_full_arr, use_pairs=True)
     # Convert to MeV via electron calibration
-    if mp.isnan(mp.re(mp.mpf(str(float(mp.fabs(M_H)))))):
+    if mp.isnan(mp.re(M_H)):
         M_MeV = mp.mpc("nan")
         M_corrected = mp.mpc("nan")
     else:
@@ -196,7 +196,7 @@ def compute_isotope_tower(Z: int, N: int, m_e_H: mp.mpf) -> dict:
     return {
         "Z": Z, "N": N, "A": A, "n_strands": n_strands,
         "n_generators": len(V_full_arr),
-        "V_full_arr": [float(v) for v in V_full_arr],
+        "V_full_arr": [mp.nstr(v, 25) if isinstance(v, mp.mpf) else str(v) for v in V_full_arr],
         "M_Hecke_units": mp.nstr(M_H, 30),
         "M_MeV_raw": (mp.nstr(M_MeV, 25) if not mp.isnan(mp.re(M_MeV))
                        else "nan"),
@@ -210,9 +210,9 @@ def main() -> int:
     print("=" * 100)
     print("PURE TOWER M(isotope) — test m_e · Σ 1/d_λ hypothesis")
     print("=" * 100)
-    print(f"  q_0 = {Q0_FLOAT}")
+    print(f"  q_0 = {mp.nstr(Q_MP, 20)}")
     m_e_H, V_e = compute_electron_tower()
-    print(f"  V̂_e = {float(V_e):.8f}")
+    print(f"  V̂_e = {mp.nstr(V_e, 10)}")
     print(f"  m_e (Hecke units, level-0 tower) = {mp.nstr(m_e_H, 20)}")
     print(f"  m_e (MeV, calibration)           = {M_E_CODATA}")
     print(f"  conversion factor               = {mp.nstr(M_E_CODATA / m_e_H, 15)} MeV/Hecke-unit")
@@ -232,42 +232,46 @@ def main() -> int:
           f"{'err (MeV)':>12} {'err/m_e':>10} {'Σ 1/d_λ':>10}")
     out_rows = []
     for label, Z, N, M_CODATA in ISOTOPES:
+        M_CODATA_mp = M_CODATA if isinstance(M_CODATA, mp.mpf) else mp.mpf(str(M_CODATA))
         r = compute_isotope_tower(Z, N, m_e_H)
         A = r["A"]
         s = partition_sum_inv(3 * A)
+        s_mp = mp.mpf(s.numerator) / mp.mpf(s.denominator)
         M_corr = r["M_MeV_corrected"]
         if M_corr == "nan":
             print(f"  {label:<6} {Z:>2} {N:>2} {A:>2} {3*A:>3} "
-                  f"{'nan':>16} {'nan':>16} {float(M_CODATA):>14.5f} "
+                  f"{'nan':>16} {'nan':>16} {mp.nstr(M_CODATA_mp, 10):>14s} "
                   f"{'nan':>12} {'nan':>10} {str(s)[:10]:>10}")
             out_rows.append({"label": label, "Z": Z, "N": N,
                                **r, "sum_inv_d": str(s),
-                               "M_CODATA": float(M_CODATA)})
+                               "M_CODATA": mp.nstr(M_CODATA_mp, 15)})
             continue
         M_corr_mp = mp.mpf(M_corr)
-        err = M_CODATA - M_corr_mp
+        err = M_CODATA_mp - M_corr_mp
         err_me = err / M_E_CODATA
         print(f"  {label:<6} {Z:>2} {N:>2} {A:>2} {3*A:>3} "
-              f"{float(r['M_MeV_raw']):>16.5f} {float(M_corr_mp):>16.5f} "
-              f"{float(M_CODATA):>14.5f} "
-              f"{float(err):>+12.4f} {float(err_me):>+10.4f} "
+              f"{mp.nstr(mp.mpf(r['M_MeV_raw']), 10):>16s} {mp.nstr(M_corr_mp, 10):>16s} "
+              f"{mp.nstr(M_CODATA_mp, 10):>14s} "
+              f"{mp.nstr(err, 8):>12s} {mp.nstr(err_me, 8):>10s} "
               f"{str(s)[:10]:>10}")
         out_rows.append({"label": label, "Z": Z, "N": N,
                            **r,
-                           "M_CODATA": float(M_CODATA),
-                           "err_MeV": float(err),
-                           "err_over_m_e": float(err_me),
+                           "M_CODATA": mp.nstr(M_CODATA_mp, 15),
+                           "err_MeV": mp.nstr(err, 25),
+                           "err_over_m_e": mp.nstr(err_me, 25),
                            "sum_inv_d": str(s),
-                           "sum_inv_d_float": float(s)})
+                           "sum_inv_d_decimal": mp.nstr(s_mp, 25)})
 
     print()
     print("  Compare err/m_e to Σ 1/d_λ — does the partition-sum hypothesis extend?")
     print(f"  {'iso':<6}  {'err/m_e':>12}  {'Σ 1/d_λ':>15}  {'ratio':>8}")
     for row in out_rows:
-        if 'err_over_m_e' in row and row.get('sum_inv_d_float'):
-            r = row['err_over_m_e'] / row['sum_inv_d_float']
-            print(f"  {row['label']:<6}  {row['err_over_m_e']:>+12.4f}  "
-                  f"{row['sum_inv_d_float']:>15.6f}  {r:>+8.4f}")
+        if 'err_over_m_e' in row and row.get('sum_inv_d_decimal'):
+            em = mp.mpf(row['err_over_m_e'])
+            sd = mp.mpf(row['sum_inv_d_decimal'])
+            ratio = em / sd
+            print(f"  {row['label']:<6}  {mp.nstr(em, 8):>12s}  "
+                  f"{mp.nstr(sd, 8):>15s}  {mp.nstr(ratio, 6):>8s}")
 
     witness = {
         "computation": "tower-isotope-absolute",
@@ -281,7 +285,7 @@ def main() -> int:
             "hypothesis err = m_e · Σ_λ 1/d_λ at n = 3A."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "q_0": Q0_FLOAT,
+        "q_0": mp.nstr(Q_MP, 50),
         "m_e_Hecke": mp.nstr(m_e_H, 30),
         "isotopes": out_rows,
     }

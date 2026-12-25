@@ -1,0 +1,30 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "fr",
+ "official": false,
+ "note": "Refresh 2026-12-17 (terminology sweep: 'substrate side' -> 'aether side' in information-theory/toffoli-lp-stability.md:38, owner ruling 2026-11-27 'aether, not substrate', 1 segment). Agent translation back-translated blind by a fresh subagent of session_01EucfRqm6G9mfzrAwgFGDgH (given only the five target-language sentences, 0 tools used, 0 repo files read, no English msgid) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/information-theory/toffoli-lp-stability.md",
+   "line": 38,
+   "segment": "S01",
+   "locale": "fr",
+   "backTranslation": "Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for all $q \\geq 9/10$, in particular on the entire aether side $q > 1$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH (subagent)"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Monotone numerator, positivity for q >= 9/10 and the clause 'on the whole aether side q > 1' all survive the blind round trip; the term comes back as 'aether'.",
+   "uncertainties": []
+  }
+ ]
+}

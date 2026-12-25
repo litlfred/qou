@@ -67,6 +67,13 @@ Audit-only.  No float64 enters the witness.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -76,6 +83,7 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
+from exact_algebraic import real_root_in  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
@@ -120,7 +128,7 @@ def det_j(M) -> mp.mpf:
 def main() -> int:
     import snappy
 
-    plastic = mp.findroot(lambda x: x ** 3 - x - 1, mp.mpf("1.3"))
+    plastic = real_root_in([1, 0, -1, -1], 1, 2).approx()  # exact: x^3 - x - 1
     results = {}
     print(f"1-loop |det J| ambiguity-group probe — dps={mp.mp.dps}, "
           f"bits_prec={BITS}, {N_TRIALS} retriangulations\n")
@@ -244,7 +252,7 @@ def main() -> int:
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, wit, indent=2, ensure_ascii=False)
     print(f"\nWitness: {out.name}")
     return 0
 

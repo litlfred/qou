@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:majorana-condensate-scale",
+  "kind": "conjecture",
+  "title": "Majorana mass scale of the full-twist $B - L$ condensate in the seesaw clause",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/elias-hogancamp-full-twists",
+    "references/arrieta-diaz2026-a5cp-hecke-seesaw"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "neutrino",
+    "seesaw",
+    "hecke-algebra",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MajoranaCondensateScale.MajoranaCondensateScalePremise",
+  "text": "majorana-condensate-scale.md",
+  "leanSource": "majorana-condensate-scale.lean",
+  "provenance": "authored"
+}

@@ -12,6 +12,9 @@ export default conjecture({
     "quantum-observable-universe:def:bar-involution",
     "quantum-observable-universe:def:hecke-normal-form",
     "quantum-observable-universe:rem:vol-as-motivic-period",
+    "quantum-observable-universe:prop:descartes-elliptic-curve",
+    "quantum-observable-universe:conj:borromean-bloch-group-element",
+    "quantum-observable-universe:conj:kashaev-volume-conjecture",
   ],
   cites: [
     "garoufalidis2013",

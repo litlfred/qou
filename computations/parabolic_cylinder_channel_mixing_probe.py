@@ -29,8 +29,17 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import mpmath as mp
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
+import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+COMPUTE_DPS = 85
 DPS = 50
 Q0_KEY = "q_0"
 WITNESS_IN = Path(__file__).with_name("binding-bar-even-odd-probe.witness.json")
@@ -56,13 +65,14 @@ def weber_ratio(nu: mp.mpf, gamma) -> mp.mpf:
 
 def invert_ratio(rho: mp.mpf, gamma) -> mp.mpf:
     """Solve R(nu) = rho for nu in (0, 1); R is monotone increasing there."""
+    eps = mp.mpf(10) ** (-6)
     return mp.findroot(lambda nu: weber_ratio(nu, gamma) - rho,
-                       (mp.mpf("1e-6"), mp.mpf("1") - mp.mpf("1e-6")),
-                       solver="anderson", tol=mp.mpf(10) ** (-(DPS - 10)))
+                       (eps, mp.mpf(1) - eps),
+                       solver="anderson", tol=mp.mpf(10) ** (-(COMPUTE_DPS - 20)))
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    set_compute_dps(COMPUTE_DPS)
     src = json.loads(WITNESS_IN.read_text())
     q0 = mp.mpf(src["constants"][Q0_KEY])
 
@@ -143,10 +153,18 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "parabolic-cylinder-channel-mixing-probe", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("parabolic-cylinder-channel-mixing-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

@@ -1,12 +1,12 @@
 The torus knots embeddable on $\Sigma_4$ form a **complete, self-dual basis** for the regular representation of the Iwahori--Hecke algebra $H_n(q)$. The $Q$-value of :refterm[beta decay]{#beta-decay-skein} is the spectral decomposition of the decay operator in this basis. The decomposition is **exact and finite**. It terminates at degree $2$ because the embeddability bound on $\Sigma_4$ kills all higher jets.
 
-### The six embeddable torus knots on $\Sigma_4$
+**The six embeddable torus knots on $\Sigma_4$**
 
 See [Table 1](#tbl:spectral-decomposition-qvalue-table1-data).
 
 Degree-$1$ knots are already encoded in $\mathcal{Q}_{\mathrm{bare}}$ through distinct vertex weights ($\mathfrak{p} {}^i\!\oplus_j \mathfrak{p}$, $\mathfrak{n} {}^i\!\oplus_j \mathfrak{n}$, $\mathfrak{p} {}^i\!\oplus_j \mathfrak{n}$ — inter-particle Hopf links with crossing indices $i, j$), so $F = 1$ for shells $1$–$4$. The active correction comes from degree-$2$ knots only.
 
-### Jet bundle structure
+**Jet bundle structure**
 
 The knot operators form a **jet bundle over the exceptional divisor chain** of $\Sigma_g$. The jet index is the Gröbner--Shirshov class (the degree in the degree tower) of each torus knot.
 
@@ -14,7 +14,7 @@ See [Table 2](#tbl:spectral-decomposition-qvalue-table2-data).
 
 The jet decomposition is exact and finite. This finiteness arises not from truncation, but from the finite dimensionality of the regular representation of $H_n(q)$ on $\Sigma_g$. Completeness follows from the self-duality $\tau(r,s) \leftrightarrow \tau(s,r)$ and the Rosso–Jones expansion. Every irrep of $H_n(q)$ is recoverable from the torus knot invariants. Consequently, the knots form a complete orthogonal basis under the Markov trace inner product.
 
-### Geometric interpretation
+**Geometric interpretation**
 
 Each factor in $Q$ reads geometrically:
 
@@ -22,7 +22,7 @@ See [Table 3](#tbl:spectral-decomposition-qvalue-table3-data).
 
 The ratio $\hbar_q / \ln q = 0.9496$ is the **discretisation correction**. The exceptional divisors are $q$-spaced (discrete), not $e$-spaced (continuous).
 
-### Shell correction proportions
+**Shell correction proportions**
 
 The product $\prod F(\tau, N)$ reduces to two categorically defined proportions for shells $\geq 5$ ($N > 28$):
 
@@ -77,21 +77,21 @@ $$
 
 where $[\cdot]$ is the Iverson bracket. At $z = q^3/(q^2+1)$, $F_{\mathrm{deg2}} \approx 3.6844$ and the Markov-trace Pauli factor vanishes on filled shells (such as ${}^{137}\mathrm{Cs}$ with $N = 82$).
 
-### Benchmark $Q$-values at $z = q^3/(q^2+1)$
+**Benchmark $Q$-values at $z = q^3/(q^2+1)$**
 
-The bare term and the combined formula, evaluated at the proton-anchored $q_0$ with $z = q^3/(q^2+1)$, the normalisation $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3$ of the corollary, and nucleons ordered protons first ($F_{\mathrm{deg2}} \approx 3.6844$ applied for converting-neutron shells $\geq 5$; for ${}^{137}\mathrm{Cs}$ at $N = 82$, the Markov-trace Pauli factor gives $0$). ${}^{3}\mathrm{H}$ ($N = 2$) and ${}^{14}\mathrm{C}$ ($N = 8$) also fill a shell, but lie in shells $1$–$4$, where $F = 1$; read literally, part (iii) of the corollary would give $Q = 0$ for them as well.
+The bare term and the combined formula, evaluated at the proton-anchored $q_0$ with $z = q^3/(q^2+1)$, the normalisation $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3$ of the corollary, and nucleons ordered protons first. This order is an assumption: no canonical order has been derived, and the bare term depends on it, by up to a factor of about $20$ among the $13$ orders tested. The factor $F_{\mathrm{deg2}} \approx 3.6844$ is applied for converting-neutron shells $\geq 5$; for ${}^{137}\mathrm{Cs}$ at $N = 82$, the Markov-trace Pauli factor gives $0$. ${}^{3}\mathrm{H}$ ($N = 2$) and ${}^{14}\mathrm{C}$ ($N = 8$) also fill a shell, but lie in shells $1$–$4$, where $F = 1$; read literally, part (iii) of the corollary would give $Q = 0$ for them as well.
 
 | Decay | $N$ | Shell | $\mathcal{Q}_{\mathrm{bare}}$ (MeV) | Error | Combined $Q$ (MeV) | Error | $Q_{\mathrm{exp}}$ (MeV) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ${}^{3}\mathrm{H}$ | $2$ | $1$ | $\approx 0.03675$ | $+97.5\%$ | $\approx 0.03675$ | $+97.5\%$ | $0.01861$ |
-| ${}^{14}\mathrm{C}$ | $8$ | $2$ | $\approx 0.14379$ | $-8.1\%$ | $\approx 0.14379$ | $-8.1\%$ | $0.15648$ |
-| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.08553$ | $-73.1\%$ | $\approx 0.31514$ | $-1.0\%$ | $0.31817$ |
-| ${}^{90}\mathrm{Sr}$ | $52$ | $6$ | $\approx 0.05482$ | $-90.0\%$ | $\approx 0.20198$ | $-63.0\%$ | $0.54590$ |
-| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.15314$ | $-70.2\%$ | $0$ | $-100\%$ | $0.51400$ |
-| ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.52314$ | $-55.0\%$ | $\approx 1.92747$ | $+65.8\%$ | $1.16270$ |
+| ${}^{3}\mathrm{H}$ | $2$ | $1$ | $\approx 0.04553$ | $+144.7\%$ | $\approx 0.04553$ | $+144.7\%$ | $0.01861$ |
+| ${}^{14}\mathrm{C}$ | $8$ | $2$ | $\approx 0.30174$ | $+92.8\%$ | $\approx 0.30174$ | $+92.8\%$ | $0.15648$ |
+| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.16081$ | $-94.3\%$ | $\approx 0.59248$ | $-79.0\%$ | $2.8228$ |
+| ${}^{90}\mathrm{Sr}$ | $52$ | $6$ | $\approx 0.08928$ | $-83.6\%$ | $\approx 0.32895$ | $-39.7\%$ | $0.54590$ |
+| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.29727$ | $-74.7\%$ | $0$ | $-100\%$ | $1.1756$ |
+| ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.44652$ | $-61.6\%$ | $\approx 1.64516$ | $+41.5\%$ | $1.16270$ |
 
-The bare term misses by $8$–$98\%$ and the combined formula by $1$–$100\%$. The single close entry (${}^{60}\mathrm{Co}$) sits among misses of tens of percent on both sides and is not evidence for the formula. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
+Every $Q_{\mathrm{exp}}$ is the ground-to-ground value (AME2020 \cite{ame2020tables} for ${}^{60}\mathrm{Co}$ and ${}^{137}\mathrm{Cs}$), since a mass difference with no excited states predicts nothing else. The bare term misses by $62$–$145\%$ and the combined formula by $40$–$145\%$; no entry is close. This table is therefore an unscored baseline. The scored ground-state $Q$ for the six emitters is the [three-dimensional binding difference](#conj:composite-beta-fns-and-3d-benchmark-qbeta) $Q = Q_{\beta^-}(n) + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C$, which has a median error of $16.7\%$ and gives ${}^{60}\mathrm{Co}$ at $2.745$ MeV ($-2.8\%$), ${}^{210}\mathrm{Bi}$ at $1.034$ MeV ($-10.9\%$) and ${}^{137}\mathrm{Cs}$ at $0.912$ MeV ($-22.4\%$), while ${}^{14}\mathrm{C}$ and ${}^{90}\mathrm{Sr}$ stay far off ($+2125\%$, $+186\%$). The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
 
-### Error structure
+**Error structure**
 
-Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $8$–$98\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $1$–$100\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.
+Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $62$–$145\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $40$–$145\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.

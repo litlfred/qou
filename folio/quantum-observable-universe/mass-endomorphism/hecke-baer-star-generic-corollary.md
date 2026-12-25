@@ -1,4 +1,4 @@
-## Corollary: the central primitive idempotents are central projections
+**Corollary: the central primitive idempotents are central projections**
 
 Work under the hypotheses of [the Baer-* proposition](#prop:hecke-baer-star-generic), and assume moreover that $q$ is not a root of unity, so that the [explicit central primitive idempotents](#prop:explicit-central-idempotent) $\{e_\lambda\}_{\lambda \vdash n}$ are defined. Then each $e_\lambda$ is a projection for the anti-involution $*$, that is $e_\lambda^* = e_\lambda = e_\lambda^2$, and the $e_\lambda$ form a complete system of pairwise orthogonal central projections of $H_n(q)$, indexed by partitions of $n$. Every $e_\lambda$ is fixed by the bar involution, whether or not $\lambda$ is self-conjugate; the pairing $\lambda \leftrightarrow \lambda'$ of conjugate partitions is carried instead by the sign twist $\#$, which sends $e_\lambda$ to $e_{\lambda'}$ ([cross-checks](#thm:explicit-central-idempotent-cross-checks)).
 

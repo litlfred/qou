@@ -1,30 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T21:18:28.493853+00:00",
-  "commitSha": "e63080f4957c474fbae4f4bdf957b99dfdaf16c2",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:05:38.970967+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "durationMs": 0,
   "computation": "categorical_linking_reeb_flow_attack",
   "scriptFile": "categorical_linking_reeb_flow_probe.py",
-  "scriptHash": "27b450924642",
-  "scriptCommitSha": "d882d17218e4ba101e32cf5905bce4f9b4ccfb81",
+  "scriptHash": "3c0bebf056d8",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,11 +33,13 @@
   },
   "description": "Cross-validation of the pn-bond sub-ceiling magnitude via Reeb-flow helicity (Routes A, B, C).",
   "inputs": {
-    "q0": "1.109978583"
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
-    "ceiling": "0.4472136",
-    "z_naive": "0.61268804",
-    "g_derived": "0.44672707"
-  }
+    "ceiling": "0.447213595499957939281834733746255247088123671922305144854179",
+    "z_naive": "0.612688037146465251595829863945899248026308391545064759724287",
+    "g_derived": "0.446727067905661380152533681323644424725253662282078698870678"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
 }

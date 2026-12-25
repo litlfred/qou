@@ -48,7 +48,8 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 
 import pyhecke_native  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -58,16 +59,8 @@ from codata_constants import (  # noqa: E402
     M_E_MEV,
 )
 from functools import lru_cache  # noqa: E402
-from mass_at_3A_proper import qfac  # noqa: E402  (dim_q now local, mpmath)
-from q_parameter import Q as Q0, Q_50_DIGIT_STR  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 
-
-# Precision must be raised BEFORE the module-scope constants below: at
-# import time mp.dps is still mpmath's default 15 (~binary64), and a
-# literal rounded there cannot be recovered by raising dps afterwards.
-# Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
 
 B_AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
@@ -75,6 +68,7 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
@@ -138,22 +132,25 @@ def embed_knot_braid(knot_word: list[tuple[int, int]],
     return knot_word
 
 
+@lru_cache(maxsize=None)
+def _chi_lambda_braid_mpfr_cached(
+    shape_t: tuple[int, ...],
+    word_t: tuple[tuple[int, int], ...],
+    q_str: str,
+    dps: int,
+) -> str:
+    return pyhecke_native.chi_lambda_braid_mpfr(
+        list(shape_t), [(int(s), int(g)) for (s, g) in word_t], q_str, dps
+    )
+
+
 def chi_lambda_braid_via_rust(shape: list[int],
                                 braid_word_signed: list,
                                 q_str: str) -> mp.mpf:
-    """χ^λ(β) at q via pyhecke_native, MPFR tier (50 dps).
-
-    FIXED 2026-09-04 (bean qou-7o7h follow-up): this took `q: float` and
-    called the f64 kernel, so every FR weight in this test carried ~1e-16
-    rounding — a NO-FLOAT64 violation on the production path, and one
-    that a caller could not see because the f64-ness was buried behind a
-    `q_f64 = float(Q0)` two frames up. `chi_lambda_braid_mpfr` takes the
-    q as a DECIMAL STRING precisely to avoid the lossy f64 boundary
-    conversion, and returns a decimal string for the caller to parse.
-    """
-    word = [(int(s), int(g)) for (s, g) in braid_word_signed]
-    return mp.mpf(pyhecke_native.chi_lambda_braid_mpfr(
-        list(shape), word, str(q_str), 50))
+    """χ^λ(β) at q via pyhecke_native, MPFR tier."""
+    word = tuple((int(s), int(g)) for (s, g) in braid_word_signed)
+    dps = max(50, mp.mp.dps)
+    return mp.mpf(_chi_lambda_braid_mpfr_cached(tuple(shape), word, str(q_str), dps))
 
 
 def _hooks(shape: tuple) -> list:
@@ -433,7 +430,7 @@ def compute_atom_binding_fr(atom: str, knot_word: list[tuple[int, int]],
     upstream_sha = w.get("commitSha", "unknown")
 
     embedded_word = embed_knot_braid(knot_word, n_strands)
-    q_str = str(Q0)
+    q_str = Q_50_DIGIT_STR
 
     fr_atom_weights, atom_errors = fr_pullback_weight_per_partition(
         atom_data["by_partition"], n_strands, 3, embedded_word, q_str, family)
@@ -512,7 +509,7 @@ def compute_atom_binding_no_fr(atom: str,
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("fr-pullback-k3-test")
     builder.set_description(
         "Empirical test of conj:depth-stratified-frobenius-reciprocity "
@@ -558,8 +555,8 @@ def main() -> int:
         "Braid words sourced from "
         "_deprecated/hyperbolic_knot_db_extended.py canonical table."
     )
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
-    builder.add_parameter("q0_50dps", str(Q0))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
+    builder.add_parameter("q0_50dps", Q_50_DIGIT_STR)
 
     builder.add_data("candidate_knots", {
         name: {
@@ -594,7 +591,7 @@ def main() -> int:
                 B_pred = mp.mpf(r["B_MeV"])
                 B_emp = B_AME[atom]
                 ratio = B_pred / B_emp
-                r["B_AME_MeV"] = fmt(B_emp)
+                r["B_AME_MeV"] = fmt_datum(B_emp, AME_SIG[atom])
                 r["ratio_pred_over_AME"] = fmt(ratio)
                 results[atom] = r
                 print(f"  {atom:<6} {r['A']:>3} {float(B_pred):>10.4f} "
@@ -764,7 +761,7 @@ def main() -> int:
                    "need refinement.")
     builder.add_data("verdict", verdict)
     builder.add_data("best_knot", best_knot)
-    builder.add_data("best_max_over_min", best_mom)
+    builder.add_data("best_max_over_min", fmt(best_mom))
     builder.add_data("paper_named_knot", paper_knot)
     builder.add_data("paper_named_knot_max_over_min",
                       fmt(mp.mpf(paper_knot_mom))
@@ -774,9 +771,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=fmt(B_AME["D"]),
-        expected=fmt(AME_B_DEUTERON_MEV_VALIDATION),
-        tolerance=1e-10,
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020 deuteron binding — SELF-COMPARISON, see caveat",
     )

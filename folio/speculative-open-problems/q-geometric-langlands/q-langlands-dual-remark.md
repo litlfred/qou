@@ -1,4 +1,4 @@
-For $G_q = \mathrm{SU}_q(2)$ ([quantum $\mathrm{SU}(2)$](quantum-observable-universe:def:quantum-su2)), the [$q$-Langlands dual group](#def:q-langlands-dual) is
+For $G_q = \mathrm{SU}_q(2)$ ([quantum $\mathrm{SU}(2)$](#quantum-observable-universe:def:quantum-su2)), the [$q$-Langlands dual group](#def:q-langlands-dual) is
 
 $$
   \check{G}_q = \mathrm{SU}_{q^{-1}}(2).

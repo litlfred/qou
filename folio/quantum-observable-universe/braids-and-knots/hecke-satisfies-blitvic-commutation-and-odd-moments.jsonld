@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Blitvić's commutation hypothesis, and the odd moments",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis"
+    "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis",
+    "papers/quantum-observable-universe/blocks/prop-hecke-no-scalar-commutation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis",
   "cites": [

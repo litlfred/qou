@@ -61,6 +61,9 @@ Base ring is `ℝ` (archimedean: `Real.cos`, order, limits).
 
 -- Ref: [garoufalidis-gu-marino2023peacock] GGM 2012.00062 (Stokes constant 3; eq 46/60)
 -- Ref: [leitner2026] docs/audits/2026-08-01-stokes3-largeorder-amplitude-41.md
+
+Archimedean step: T3 `amplitude_extraction_single`. The remaining 4 statement(s) of this file are one per module in the `Stokes3LargeOrderAmplitude/` chain; import `QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.CosEnvelopeIntervalBounds` for all of them.
+
 -/
 
 namespace QOU.QBeta.Stokes3LargeOrderAmplitude
@@ -90,60 +93,5 @@ theorem amplitude_extraction_single
     h1.const_mul P
   simpa using h2
 
-/-! ## Provable layer 2 — the conjugate-pair envelope (the ruled-out case) -/
-
-/-- **Conjugate-pair envelope bound.** A single conjugate-pair contribution
-`A_amp · cos(θ n)` (`A_amp ≥ 0`) never exceeds its envelope `A_amp`. Had the `4₁`
-leading singularity been a genuine `±𝔙` pair, such a term would make the
-amplitude oscillate; the 12-order data instead shows a single real singularity
-(monotone `A_n`), so this documents the alternative the probe **ruled out**. -/
-theorem cos_envelope (A_amp : ℝ) (hA : 0 ≤ A_amp) (θ : ℕ → ℝ) (n : ℕ) :
-    |A_amp * Real.cos (θ n)| ≤ A_amp := by
-  rw [abs_mul, abs_of_nonneg hA]
-  have hc : |Real.cos (θ n)| ≤ 1 := Real.abs_cos_le_one _
-  nlinarith [hc, hA, abs_nonneg (Real.cos (θ n))]
-
-/-- The normalized cosine ratio is bounded by `1` (companion to `cos_envelope`:
-`A_amp` is the tight envelope of the oscillation). -/
-theorem cos_ratio_le_one (θ : ℕ → ℝ) (n : ℕ) : |Real.cos (θ n)| ≤ 1 :=
-  Real.abs_cos_le_one _
-
-/-! ## Open layer — the resurgent action (content-bearing carrier) -/
-
-/-- **OPEN conjecture-carrier.** The derived `4₁` geometric κ-tower's **action
-limit** `n·κ_n/κ_{n+1} → A` exists and equals `A` — numerically `A = Vol(4₁)/π`
-(this branch's probe, 12 orders, ~0.3%). Fields:
-
-* `kpos` — the derived positivity of the Ohtsuki κ-tower;
-* `hA` — the action is positive;
-* `action_limit` — the action-extraction limit (the numerically-confirmed but
-  unproved resurgent content).
-
-The amplitude `= 3` is **deliberately not asserted** (the probe finds it `≈ 1`,
-not `3`, so the GGM integer stays the state-integral algebraic value). NO
-instance ⇒ open; the fields are genuine analytic content, not `True`. -/
-class GeometricKappaAction (κ : ℕ → ℝ) (A : ℝ) : Prop where
-  /-- the derived Ohtsuki κ-tower is positive -/
-  kpos : ∀ n, 0 < κ n
-  /-- the resurgent action is positive -/
-  hA : 0 < A
-  /-- the action-extraction limit `n·κ_n/κ_{n+1} → A` (numerically `Vol/π`) -/
-  action_limit : Tendsto (fun n : ℕ => (n : ℝ) * κ n / κ (n + 1)) atTop (𝓝 A)
-
-/-- **Conditional consequence (proved from the carrier).** If the resurgent
-action holds, the reciprocal ratio `κ_{n+1}/(n·κ_n)` converges to `A⁻¹`. This
-inverts the action limit — a genuine derivation of a *new* limit from the class
-field (not a restatement), so the carrier is non-degenerate (§3b-cond item 5). -/
-theorem action_recip_tendsto (κ : ℕ → ℝ) (A : ℝ)
-    [inst : GeometricKappaAction κ A] :
-    Tendsto (fun n : ℕ => κ (n + 1) / ((n : ℝ) * κ n)) atTop (𝓝 A⁻¹) := by
-  have h := inst.action_limit.inv₀ (ne_of_gt inst.hA)
-  exact h.congr (fun n => inv_div ((n : ℝ) * κ n) (κ (n + 1)))
-
-/-- Two-sided interval bound `-A_amp ≤ A_amp * Real.cos (θ n) ∧ A_amp * Real.cos (θ n) ≤ A_amp`
-for a conjugate-pair oscillation term with `0 ≤ A_amp`. -/
-theorem cos_envelope_interval_bounds (A_amp : ℝ) (hA : 0 ≤ A_amp) (θ : ℕ → ℝ) (n : ℕ) :
-    -A_amp ≤ A_amp * Real.cos (θ n) ∧ A_amp * Real.cos (θ n) ≤ A_amp :=
-  abs_le.mp (cos_envelope A_amp hA θ n)
 
 end QOU.QBeta.Stokes3LargeOrderAmplitude

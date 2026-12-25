@@ -4,7 +4,7 @@
 
 The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#def:color-tube-coordinates)). The :refterm[brane]{#brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#def:borromean-quark)) lies at the intersection of these three divisors.
 
-The torus links $T(2, 2k)$ on the Bring's surface have genus $k - 1$ and interact with the exceptional divisors by genus:
+The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link proposition](#prop:torus-link-t2n-genus)), and on the Bring's surface they interact with the exceptional divisors by genus:
 
 | Link | Genus | Divisors spanned | Role |
 |------|------:|:----------------:|------|
@@ -50,15 +50,17 @@ $$
   \cdot c_{\mathcal{B}}
 $$
 
-Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula), recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
+Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula), recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
 
-The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#conj:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
+The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#ident:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
 $$
   m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
   \qquad
   m_H^{(Z)} \;=\; m_Z\,\frac{P_4(h_0)}{P_3(h_0)}\,\frac{6}{5}\,\frac{2}{[2]_{q_0}}\,C_{\mathrm{loop}},
 $$
 so the $W$-anchor and $Z$-anchor evaluations agree to within $21.9\;\mathrm{MeV}$ ($174.7\;\mathrm{ppm}$) and land inside the PDG \cite{pdg2024} $125.20 \pm 0.11\;\mathrm{GeV}$ window under the parameter-free 1-loop / Bring zero-mode factors ($125.230\;\mathrm{GeV}$ from $W$ and $125.208\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \tfrac{2}{3\pi}\hbar_q^2$; $125.200\;\mathrm{GeV}$ from $W$ and $125.178\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \alpha_{\mathrm{EM}}/\pi$; or $125.052\;\mathrm{GeV}$ / $125.030\;\mathrm{GeV}$ with $C_{\mathrm{loop}} = 1 - 2G h_0^4$). Which 1-loop factor is canonical remains open alongside the C1/C$_{\text{sector}}$ torus-link identification.
+
+**Fitted and derived Higgs dressings.** Write $D = [2]_q/2$. The Higgs factors above, $D^{1}$ against $W$ and $D^{-1}$ against $Z$, are matched to the measured masses (fitted); no rule derives them. The one sewing rule that gives the $W \to Z$ step weights each carrier by $D^{-\chi}$, with $\chi$ the Euler characteristic of its minimal Seifert surface. A two-component link of Seifert genus $g$ has $\chi = -2g$, so $W = T(2,4)$, $Z = T(2,6)$ and $H = T(2,8)$, of genus $1$, $2$ and $3$, carry $D^{2}$, $D^{4}$ and $D^{6}$. The derived exponents are therefore $Z/W = D^{2}$ (the step used above), $H/W = D^{4}$ and $H/Z = D^{2}$. *Parity.* An orientable surface of genus $g$ bounded by a two-component link has $\chi = 2 - 2g - 2$, which is even, so any two-component Higgs carrier has an even exponent against $W$. The fitted exponent $1$ is odd, so it is not of this form.
 
 **Uniqueness of the Higgs.**
 

@@ -24,7 +24,7 @@
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
-    "papers/speculative-open-problems/blocks/rem-yang-mills-surreal-bound",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
     "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",

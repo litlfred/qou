@@ -28,6 +28,7 @@ Emits: qbeta-residue-followup-pslq-periods.witness.json
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -41,8 +42,10 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
-# Step-1 (PR #1727) tail_mean — the precision-limiting empirical input.
-TAIL_MEAN = mp.mpf("2.11794472225e-13")          # ~12 sig figs
+_SINGULARITY_WITNESS_PATH = Path(__file__).resolve().parent / "qbeta-singularity-type-probe.witness.json"
+_SINGULARITY_DATA = json.loads(_SINGULARITY_WITNESS_PATH.read_text(encoding="utf-8"))["data"]
+# Step-1 (PR #1727) tail_mean — read directly from upstream witness (never copied).
+TAIL_MEAN = mp.mpf(str(_SINGULARITY_DATA["simple_pole_constant_prefactor_tail_mean_(k_8_to_10)"]))
 TAIL_MEAN_SIGFIGS = 12
 # Usable digits of agreement on A/P (conservative — below the 12 sig figs).
 D_DIGITS = mp.mpf("11")
@@ -116,7 +119,7 @@ def period_basis(q: mp.mpf) -> dict[str, mp.mpf]:
         basis["Vol(Borromean)"] = mp.mpf(str(VOL_BORROMEAN))
     except Exception:
         # Canonical literals (Catalan-volume of 4_1 ≈ 2.029883; Borromean ≈ 7.327724)
-        basis["Vol(4_1)"] = mp.mpf("2.029883212819")
+        basis["Vol(4_1)"] = 2 * mp.clsin(2, mp.pi / 3)  # derived, was 13 digits (bean qou-q5pf)
         basis["Vol(Borromean)"] = mp.mpf("7.327724753417")
     return basis
 
@@ -203,17 +206,31 @@ def main() -> int:
         print(f"  {r['note']}")
         print()
 
-    # (b) Pairwise sub-basket PSLQ: [P, const] (and [A, const]). A 2-term
-    # relation P·c0 = const·c1 has LOW entropy, so it IS testable at
-    # 11-digit precision up to height ~1e3 — this is the meaningful probe.
-    print("--- PAIRWISE sub-basket PSLQ (2-term, genuinely testable) ---")
+    # (b) Pairwise sub-basket check: [P, const] (and [A, const]). A 2-term
+    # relation P·c0 = const·c1 has LOW entropy (meaningful iff height <= ~5000
+    # at 11-digit precision). By Legendre's theorem, since PSLQ_TOL = 1e-11 <<
+    # 1/(2 * 5000^2), every meaningful 2-term rational relation is guaranteed
+    # to be a continued-fraction best approximant via Fraction.limit_denominator.
+    from fractions import Fraction
+
+    def _exact_pair_relation(tval: mp.mpf, cval: mp.mpf, maxcoeff: int, tol: mp.mpf):
+        ratio = tval / cval
+        scale = 10 ** 30
+        approx = Fraction(int(mp.nint(ratio * scale)), scale)
+        cand = approx.limit_denominator(maxcoeff)
+        p, q = cand.numerator, cand.denominator
+        if p != 0 and q > 0 and max(abs(p), abs(q)) <= maxcoeff:
+            if abs(q * tval - p * cval) <= tol * max(abs(tval), abs(cval)):
+                return [q, -p]
+        return None
+
+    print("--- PAIRWISE sub-basket check (2-term, exact CF / Legendre) ---")
     pair_hits = []
     for tname, tval in (("P", P), ("A", A)):
         for cname, cval in basis.items():
             if cval == 0:
                 continue
-            rel = mp.pslq([tval, cval], tol=PSLQ_TOL,
-                          maxcoeff=PSLQ_MAXCOEFF, maxsteps=10 ** 5)
+            rel = _exact_pair_relation(tval, cval, PSLQ_MAXCOEFF, PSLQ_TOL)
             if rel is None:
                 continue
             height = int(max(abs(c) for c in rel))
@@ -254,6 +271,7 @@ def main() -> int:
 
     # ─── Witness ──────────────────────────────────────────────────────
     w = WitnessBuilder("qbeta-residue-followup-pslq-periods", engine="mpmath")
+    w.add_upstream(_SINGULARITY_WITNESS_PATH)
     w.set_description(
         f"Direction 3 of the residue-A follow-up: PSLQ integer-relation probe "
         f"testing whether residue A / prefactor P=A/ℏ_q^15 ≈ {mp.nstr(P, 8)} is "

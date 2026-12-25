@@ -62,5 +62,7 @@
    4
   ],
   "tests": 12
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "Markov traces at random residues q mod primes; no q0"
 }

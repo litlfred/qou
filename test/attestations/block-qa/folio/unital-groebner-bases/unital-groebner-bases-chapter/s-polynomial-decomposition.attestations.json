@@ -20,6 +20,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2e1c243fc0cb",
+          "ts": "41c19939fd94",
+          "lean": "7bde0bdebe91",
+          "lean_statement": "d5c179a8a3b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:companion-result-completeness-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:58:55.969Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Statement & hypotheses match: s-polynomial-decomposition.md states Proposition 7 over a commutative ring R with unity, an R-algebra A free as an R-module on an admissible system (B, <), elements f_1..f_n with LM(f_i) = alpha and a_i := LC(f_i) in R^x, and f := sum c_i f_i satisfying LM(f) < alpha, concluding f = sum d_{i,j} S_{i,j} with S_{i,j} = a_i^{-1} f_i - a_j^{-1} f_j. UGB.UnitalGroebner.Prop7.s_polynomial_decomposition (s-polynomial-decomposition.lean:160-175) takes [CommRing R] [Ring A] [Algebra R A] [LinearOrder iota] (b : Module.Basis iota R A) (IsMonomialOrdering b), hLM : forall i, LM b (f i) = alpha, ha : forall i, (a i : R) = LC b (f i) with a i : R^x, and hdrop : LM b (sum c_i • f_i) < alpha. Proof steps match prf:s-polynomial-decomposition line for line: Step 1 (lead_coeff_sum_eq_zero, :138-153) derives sum c_i * LC(f_i) = 0 from LM(f) < alpha via repr_eq_zero_of_LM_lt (settled editorial note (b) of prf:s-polynomial-decomposition); Step 2 (s_polynomial_abel_telescope, :47-122) performs the displayed Abel summation by parts sum c_i • f_i = sum_{k < n} (sum_{j <= k} c_j a_j) • S_{k,k+1} + (sum c_i a_i) • (a_n^{-1} • f_n) and substitutes sum c_i a_i = 0. Compiled with lean -DautoImplicit=false (exit 0, 0 sorry, axioms propext, Classical.choice, Quot.sound).",
+        "notes": "No retired in-tree .qa.json written; recorded directly in test/attestations/block-qa."
       }
     ],
     "voice-statement-no-interpretation": [

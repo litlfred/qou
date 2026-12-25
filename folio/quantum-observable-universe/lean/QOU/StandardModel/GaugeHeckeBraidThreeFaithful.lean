@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.BurauTwoBlockMatrixBridge
+import QOU.StandardModel.BurauTwoBlockKernelEnd
 
 /-!
 # `B₃ → H₃(q)ˣ` is injective at generic `q`
@@ -22,15 +22,15 @@ is the case `n = 3` of `conj:gauge-hecke-realization`, read through the canonica
   Hecke eigenvalues `q, −q⁻¹` (`BurauTwoBlockEnd`). A braid `g` goes to `burauEnd q g`.
 
 Specialise `q ↦ i` in the Gaussian integers (`burauEnd_natural`). There the block is `i^{e(g)}`
-times the integer Burau matrix at `t = −1` (`burauNeg`), which is the content of the coordinate
-file `BurauTwoBlockMatrixBridge`.
+times the integer Burau endomorphism at `t = −1` (`burauNegEnd`), proved in the basis-free
+kernel module `BurauTwoBlockKernelEnd`.
 
 If `g ↦ 1` in `H₃(q)`, then `q^{e(g)} = 1` in `L`, so `e(g) = 0`, and `burauEnd i g = 1`;
-hence `burauNeg g = 1`. The kernel of `burauNeg` is `⟨Δ⁴⟩` (`kernelIsDeltaFour`), so
-`g = Δ^{4k}`, and `e(Δ^{4k}) = 12k = 0` forces `k = 0`.
+hence `burauNegEnd g = 1`. The kernel of `burauNegEnd` is `⟨Δ⁴⟩`
+(`ker_burauNegEnd_eq_delta_four`), so `g = Δ^{4k}`, and `e(Δ^{4k}) = 12k = 0` forces `k = 0`.
 
-No field and no numerical value of `q` is used: the coefficients are the ring `ℤ[q, q⁻¹]` and
-the specialisation is a ring map to `ℤ[i]`.
+No field, no matrix, and no numerical value of `q` is used: the coefficients are the ring
+`ℤ[q, q⁻¹]` and the specialisation is a ring map to `ℤ[i]`.
 
 -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §3.3 (Burau),
 --      §4.2 (Hecke algebras)
@@ -41,8 +41,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.GaugeHeckeBraidThree
 
-open QOU.MathlibExt.Braid QOU.Mass.BorromeanWordForcing LaurentPolynomial
-open QOU.StandardModel.BurauTwoBlockEnd QOU.StandardModel.BurauTwoBlockMatrixBridge
+open QOU.MathlibExt.Braid LaurentPolynomial
+open QOU.StandardModel.BurauTwoBlockEnd QOU.StandardModel.BurauTwoBlockKernelEnd
 
 /-- The coefficient ring `ℤ[q, q⁻¹]`. -/
 abbrev L : Type := LaurentPolynomial ℤ
@@ -193,11 +193,11 @@ theorem heckeBraidThree_injective : Function.Injective hecke := by
     rw [ev_uq] at hn
     rw [hn, hL]
     rfl
-  -- The bridge: `burauNeg g = 1`; its kernel is `⟨Δ⁴⟩`, and `e(Δ⁴) = 12`.
-  have hb := burauNeg_eq_one_of_burauEnd_i he hI
-  obtain ⟨k, rfl⟩ := kernelIsDeltaFour g hb
+  -- The bridge: `burauNegEnd g = 1`; its kernel is `⟨Δ⁴⟩`, and `e(Δ⁴) = 12`.
+  have hb := burauNegEnd_eq_one_of_burauEnd_i he hI
+  obtain ⟨k, rfl⟩ := ker_burauNegEnd_eq_delta_four g hb
   have h12 : Multiplicative.toAdd (exponentSum 2 ((delta ^ 4) ^ k)) = 12 * k := by
-    rw [map_zpow, exponentSum_delta_four, toAdd_zpow, toAdd_ofAdd, smul_eq_mul, mul_comm]
+    rw [map_zpow, toAdd_zpow, exponentSum_delta_four, smul_eq_mul, mul_comm]
   rw [h12] at he
   have : k = 0 := by omega
   simp [this]

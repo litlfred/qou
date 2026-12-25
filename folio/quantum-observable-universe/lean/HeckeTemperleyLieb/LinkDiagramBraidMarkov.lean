@@ -21,9 +21,8 @@ are Markov equivalent in the Artin tower `artinBraidTower` have Reidemeister equ
 The converse (Reidemeister equivalent closures come from Markov equivalent braids) is Markov's
 theorem proper. It is not proved here.
 
-`ReidemeisterEquiv` includes the turn slide (`Move.slide`) as a primitive move, and the
-conjugation and far-commutation steps use it. Whether the slide follows from the other moves is
-not settled here, so every result in this file holds for the move set that includes it.
+The conjugation and far-commutation steps use the turn slide, which `ReidemeisterEquiv.slide`
+derives from the other moves.
 
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, §2.5 (closure and Markov moves)
 -/

@@ -467,6 +467,23 @@
         "notes": "The referenced Lean file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing, leading to complete divergence.",
         "severity": "minor",
         "evidence": "The referenced Lean file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "3b3048b99630",
+          "ts": "61a7745879aa"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean reference resolves to lean/QOU/Observations/SDPRegimeSwitch.lean and proves positivity of the displayed two-by-two form.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [
@@ -612,6 +629,23 @@
         "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing, preventing formal verification of the claims in 'Discrete regime switches in SDP cross-channel couplings across isotopes'.",
         "severity": "critical",
         "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/observations/sdp-regime-switch.lean is missing."
+      },
+      {
+        "field_hash": {
+          "md": "3b3048b99630",
+          "ts": "61a7745879aa"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean reference resolves to lean/QOU/Observations/SDPRegimeSwitch.lean and proves positivity of the displayed two-by-two form.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

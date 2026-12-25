@@ -44,6 +44,13 @@ workflow WAY TOO SLOW"*). Recorded in
   copy and no recorded owner consent: name it in the merge report so the owner
   sees it, and retire the files to the bin in a follow-up. See
   [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+- **The merging agent also runs the voice-leak diff, as a WARNING, not a merge
+  block** (owner card 2026-12-22, *"Reword, and warn on new ones"*).
+  `bun run folio/pipeline/voice-leak-diff.ts --base origin/main` on the PR head
+  takes seconds. It lists each prose line the PR adds that names Lean or one of
+  its declarations, or speaks in the first person. Name the findings in the
+  merge report and send them to the PR's thread for a follow-up. Exit 2 means
+  the PR is unchecked, not clean.
 - **Third merge-queue block: NEW strangler crossings** (owner card 2026-12-04,
   *"Block on merge queue only"*). The merging agent runs
   `python3 scripts/strangler-ratchet-diff.py` on the PR head. Exit 1 (the PR
@@ -52,6 +59,20 @@ workflow WAY TOO SLOW"*). Recorded in
   `Strangler-admit:` line) means **do not merge**: send it back to the PR's
   thread. Exit 3 is UNKNOWN, never a pass. The backlog never blocks; the commit
   hook and PR checks stay warnings. See [`strangler-guard`](strangler-guard.md).
+- **Fourth merge-queue block: the paper preflight** (owner card 2026-12-13,
+  *"A: PR check, blocks new breakage"*; issue #14147). A PR touching `folio/`,
+  `references.bib` or the paper build scripts runs `Paper preflight`
+  (`.github/workflows/paper-preflight.yml`: `scripts/paper-preflight.sh --base
+  <PR base>`, a few minutes, no TeX). Red means the PR itself adds a
+  `\ref`/`\hyperref` target with no `\label`, or the LaTeX build stops:
+  **do not merge**; send it back with the listed keys. Bibliography findings
+  (`references.bib` drift, a `\cite` key with no entry, library-record
+  completeness) are QA warnings only and never block a merge or a site/PDF
+  publish (owner, 2026-12-19 01:59Z: *"Biblio is not supposed to be merge
+  gate. Only qa"*).
+  What main already has is printed as carried and never blocks. No run (the PR
+  touches none of those paths) is a pass. When Actions cannot run, the steward
+  runs the script by hand. It is not a GitHub required status check.
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
@@ -59,12 +80,47 @@ workflow WAY TOO SLOW"*). Recorded in
   `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
   post-merge failure becomes a bean and a follow-up PR, never a revert by
   default.
-- **No GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`, no
-  Actions merge-guard callers, no required status checks.
+- **No other GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`,
+  no Actions merge-guard callers, no required status checks. The one PR
+  workflow the steward reads is `Paper preflight` (above).
+- **A failed or stale publish opens an issue by itself:** `publish-health.yml`
+  opens "Publish failing on main: <workflow>" (label `publish-alert`) when Paper
+  PDF or Site publish fails on main, and "Live site lags main" when the site or
+  the default PDF is more than 6 h behind. The merge steward treats an open
+  `publish-alert` issue as its next post-merge job.
 - **This supersedes** the Phase 1b / Phase 4 "verification gate" in §Branch +
   PR workflow rule 10 and in `prepare-merge-auto`, wherever they make the
   listed checks pre-merge. Those checks still run; they run after.
 - **KG node:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+
+### Merge-Steward Queue Discovery & Fast-Lane Finisher Hardening (`2026-12-16` — STRICT)
+
+1. **Paginated `READY_FOR_REVIEW_EVENT` sweep for owner-clicked Ready PRs (`first: 40`, omit `statusCheckRollup`):**
+   Label-only queue queries (`merge:watch --queue`, which filters on `ready-to-merge` / `needs-repin`) miss PRs where the owner (`litlfred`) clicked **Ready for review** directly in the GitHub UI without adding `ready-to-merge`. On every merge-steward sweep (on local/steward hosts with GraphQL access), paginate open non-draft PRs in pages of **`first: 40`** (NEVER `first: 100` and **NEVER request `statusCheckRollup`**, which triggers GitHub GraphQL `HTTP 502` timeouts on large PR queues) and inspect `timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT])`:
+   ```graphql
+   query($cursor: String) {
+     repository(owner: "litlfred", name: "qou") {
+       pullRequests(states: OPEN, first: 40, after: $cursor, orderBy: {field: UPDATED_AT, direction: DESC}) {
+         pageInfo { hasNextPage endCursor }
+         nodes {
+           number isDraft headRefOid headRefName
+           labels(first: 10) { nodes { name } }
+           timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT]) {
+             nodes { ... on ReadyForReviewEvent { createdAt actor { login } } }
+           }
+         }
+       }
+     }
+   }
+   ```
+   (In cloud sessions where GraphQL is `403`-blocked per rule 8a below, query REST `GET /repos/litlfred/qou/pulls?state=open&sort=updated&direction=desc&per_page=40` and check `GET /repos/litlfred/qou/issues/<n>/timeline` for `event == "ready_for_review"`.) Any non-draft PR with a `ReadyForReviewEvent` by `litlfred` (`ready_for_review@litlfred`) and no `needs-merge-human` hold enters the steward's verification & promotion lane even if `ready-to-merge` was not yet applied.
+
+2. **Fast-lane independent finisher check (`#never-self-merge`) for owner-approved net-new Stage-`T2` math PR batches:**
+   When the owner approves a batch of sibling math Draft PRs that touch **only net-new files** (`0` modified existing files or baselines), an independent finisher / merge-steward lane (distinct from the PR's authoring session, preserving Check 2 `#never-self-merge`) can verify each PR in seconds without extracting redundant `~587 MB` full-tree merge-base archives per PR:
+   - Verify `git diff --name-status origin/main...HEAD` has **only `A` (Added) rows** (`0` `M`/`D`/`R` rows on existing files, `ACCURACY.md`, or `*-baseline.json`, and `0` `qou-v0t8` contended audit witnesses);
+   - Verify each added Stage-`T2` `.lean` file compiles exit `0` under single-threaded `scripts/lean-direct-env.sh` (`LEAN_NUM_THREADS=1 nice -n 15 lean -j 1` into a `< 50 MB` `/tmp/lean-ovl-*` deleted immediately), passes `#print axioms` (`0` `sorryAx`, `0` custom axioms), and carries `0` Stage-`T2` strangler tokens (`Matrix`, `Module`, `Classical`/`classical`, `[Field`, `DivisionRing`, `field_simp`, `ℝ`/`ℂ`, `LinearOrderedCommRing`);
+   - Verify each added `.witness.json` satisfies `allPassed == true`, `scriptCommitSha == git log -n 1 --format=%H -- <probe.py>` (`0` `SELF-stale`), explicit `q0Anchor`, and `selected == "none"` (`fitted_parameters == 0`);
+   - Run `bash scripts/kg-update-check.sh --check` (`KG-UPDATE: PASS`) and one shared `strangler-ratchet-diff.py` pass on the combined batch train head before landing.
 
 ## 🟥 REBUILD THE SITE AFTER EVERY MERGE TO MAIN (owner directive 2026-11-23) — STRICT
 
@@ -251,7 +307,11 @@ ephemeral.
    `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
    goes to the merge steward. The same holds for every other generated file
    (block `.jsonld` nodes: [`kg-update`](kg-update.md); ACCURACY.md:
-   [`accuracy-scorecard`](accuracy-scorecard.md)).
+   [`accuracy-scorecard`](accuracy-scorecard.md); `references.bib`: keep both
+   sides in `folio/references/` and in ORDER in `folio/schema/references.ts`,
+   then `bun run scripts/check-references-bib.ts --write`). Keeping both sides
+   of `references.bib` by hand drops the closing brace between them, which
+   broke the bibliography three times on 2026-12-22.
 
 8a. **Draft → ready: ONE REST CALL, and READ THE STATUS CODE — a 403
    never clears, a 503 does. Never close-and-reopen a PR to get past

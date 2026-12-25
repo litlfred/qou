@@ -1,4 +1,4 @@
-The CAL-2 relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$
+The $\mathrm{Cal}_q$ relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$
 ([calibration inputs](#rem:calibration-inputs)) contains the hyperbolic
 volume of the figure-eight knot complement. This remark explains where
 that volume comes from, and separates the parts that are proved from the
@@ -85,10 +85,13 @@ to the knot.
 - **The step from braid to bundle.** That $\rho$ is the Birman–Hilden map
   to the mapping class group of the punctured torus is the reading that
   makes "the bundle of a braid" meaningful. It is cited, not proved.
-- **No extension to $\tau$.** For $\tau = \sigma_0^{2}\sigma_1^{-1}\sigma_0\sigma_1^{-1}$,
-  $\rho(\tau e^{-1})$ has trace $2$ (parabolic) and $\rho(\tau\mu^{-1})$
-  has trace $1$ (elliptic). Under a further cited hyperbolisation
-  criterion, both bundles have volume $0$. The same mechanism therefore
-  gives no volume for the $\tau$ ratios.
+- **The $\tau$ connectors.** For $\tau = \sigma_0^{6}\sigma_1^{-1}$, the
+  tau–electron connector is conjugate to $\sigma_0^{3}\sigma_1^{-1}$, and
+  $\rho(\tau e^{-1}) = R^{2}(R^{3}L)R^{-2}$ has trace $5$, so it is Anosov
+  and its bundle is hyperbolic ([connector monodromies](#prop:lepton-connector-monodromy));
+  the tau–muon connector is $\tau\mu^{-1} = \sigma_0^{2}$, sent to the
+  parabolic $R^{2}$ (trace $2$), whose bundle has no volume. Whether the
+  mass of the $\tau$ reads the volume of the $\tau e^{-1}$ bundle, as the
+  muon reads $\mathrm{Vol}(4_1)$, is open.
 
 No measured value and no $q_0$ enter any step above.

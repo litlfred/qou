@@ -82,9 +82,13 @@ def ladder_inv_alpha(q, mu, n_loops=2):
     for L in range(1, n_loops + 1):
         c[L + 1] = (-1) ** (L + 1) * qb(L + 1, q) * mu ** L
     P = [c.get(k, mp.mpf(0)) for k in range(deg, -1, -1)]
-    roots = mp.polyroots(P, maxsteps=200, extraprec=100)
-    real = [mp.re(r) for r in roots if abs(mp.im(r)) < mp.mpf("1e-30") and mp.re(r) > 0]
-    a = min(real, key=lambda r: abs(r - mp.mpf("0.0073")))
+    # The self-consistent root continuing the tree value a = 1/T: isolated in
+    # [(1 - e)/T, (1 + e)/T] and proved unique there by a certified sign change
+    # and a nonvanishing derivative (exact_algebraic.certified_real_root,
+    # bean qou-y3xi); was mp.polyroots + nearest-to-0.0073.
+    from exact_algebraic import certified_real_root
+    e = sum(abs(c[k]) / T ** k for k in range(2, deg + 1)) * 4
+    a = certified_real_root(P, (1 - e) / T, (1 + e) / T)
     return 1 / a
 
 

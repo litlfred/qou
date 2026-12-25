@@ -110,6 +110,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d95fe4f5b6d0",
+          "ts": "f53be0b83b13"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T15:37:36.000Z",
+        "reviewed_sha": "9dea1686b891f77df07707e34c611756c2b0c91e",
+        "evidence": "Read statement, inline proof, MathlibExt/BringHodgeSplitting.lean and QOU/StandardModel/StrandChargesAreHolomorphicDifferentials.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. Items 1 and 2: hodge_splitting (IsCompl of the two eigenspaces, mirror exchanges them, exists_eig_equiv onto the charge vectors with relabel). Coordinates: sum_stdR, ofFour_equivariant, exists_normal_form. Item 4 and the character: four_dim_irreps, strand_count_of_h0K, h0K_is_signed_strand_charges. Cited and stated as cited: item 3, the Hodge star of a compact Riemann surface on harmonic forms."
       }
     ]
   }

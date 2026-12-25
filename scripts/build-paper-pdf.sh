@@ -2,7 +2,12 @@
 # build-paper-pdf.sh — build the qou paper PDF with LaTeX (traditional math
 # typesetting), from the content blocks, and verify the log.
 #
-#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG] [--engine pdf|lua]
+#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG] [--engine pdf|lua] [--tex-only]
+#
+# --tex-only stops after the LaTeX sources and the PDF's bibliography copy are
+# written to the out dir, before latexmk. It needs no TeX Live, and is what
+# scripts/paper-preflight.sh runs to check citation and reference keys in
+# seconds instead of a full build.
 #
 # Pipeline (one command, the same locally and in CI):
 #   1. compose the preamble: the shared paper template
@@ -26,12 +31,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PAPER="$DEFAULT_PAPER"
 OUT="$ROOT/build/paper"
 ENGINE="pdf"
+TEX_ONLY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --out-dir) OUT="$2"; shift 2 ;;
     --paper)   PAPER="$2"; shift 2 ;;
     --engine)  ENGINE="$2"; shift 2 ;;
-    -h|--help) sed -n 2,21p "$0"; exit 0 ;;
+    --tex-only) TEX_ONLY=1; shift ;;
+    -h|--help) sed -n 2,26p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -42,7 +49,7 @@ FA=$(qou_platform_root "$ROOT") || FA="$ROOT/folio-assistant"
 TEMPLATE="$FA/folio-assistant-sci/adapters/paper/latex/paper-preamble.tex"
 LAYOUT="$ROOT/folio/$PAPER/latex/layout.tex"
 [ -f "$TEMPLATE" ] || { echo "missing $TEMPLATE — run scripts/setup-folio-assistant.sh" >&2; exit 2; }
-command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
+[ "$TEX_ONLY" = 1 ] || command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
 # Ensure T2A Cyrillic encoding definitions and LH metrics (t2aenc.def, t2acmr.fd)
 # are present for "Задачи: ..." section headings; cm-super Type 1 outlines are
 # already installed by paper-pdf.yml.
@@ -158,6 +165,8 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 \DeclareUnicodeCharacter{FB02}{fl}
 \DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
 \DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+\DeclareUnicodeCharacter{2223}{\unimathsafe{\mid}}
+\DeclareUnicodeCharacter{2224}{\unimathsafe{\nmid}}
 % UTF-8 Russian Cyrillic ("Задачи: ...") + accented French ("Compléments ...")
 % across every paper built by build-paper-pdf.sh (idempotent with layout.tex).
 \makeatletter
@@ -522,17 +531,25 @@ print(f"==> {n} measured value(s) re-set as one formula")
 PY7
 
 # A generated table is one unbreakable box inside adjustbox. When its text
-# columns already wrap (every column p{...}) and it has many rows, it can be
-# taller than TeX's largest dimension, and pdflatex stops with "Dimension too
-# large" before the bibliography runs (the named-choices table in the
-# introduction, 2026-12-14). Set such a table as a longtable, which breaks
-# across pages; the column widths already fit, so adjustbox had nothing to
-# scale. Tables inside a float are left alone. A platform renderer limit
-# (cat-harness-tools render-latex.ts); this keeps the build whole.
+# columns already wrap (mixed atomic l/c/r plus p{...} columns from
+# chooseColumnSpec) and it has many rows or heavy prose (e.g. the N-table and
+# F-table in intro-named-choices.md), it can exceed TeX's \maxdimen (16384pt),
+# and pdflatex aborts with "Dimension too large" (\@ovri) at \end{adjustbox}.
+# Set such a table as a longtable, which breaks across pages; chooseColumnSpec
+# already water-filled the p{...} widths after subtracting atomic columns, so
+# adjustbox had nothing to scale. Tables inside a float or pure l/c/r tables
+# without any p{...} column are left alone.
 python3 -I - "$OUT/chapters" <<'PY8'
 import pathlib, re, sys
-pat = re.compile(r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n\\begin\{tabular\}\{((?:>\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\})+)\}\n(.*?)\\end\{tabular\}\n\\end\{adjustbox\}", re.S)
+col_p = r">\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\}"
+pat = re.compile(
+    rf"\\begin\{{adjustbox\}}\{{max width=\\linewidth\}}\n"
+    rf"\\begin\{{tabular\}}\{{((?:[lcr]|{col_p})+)\}}\n"
+    rf"(.*?)\\end\{{tabular\}}\n\\end\{{adjustbox\}}",
+    re.S,
+)
 MIN_ROWS = 25
+MIN_CHARS = 20000
 n = 0
 for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
     s = f.read_text(encoding="utf-8")
@@ -541,7 +558,9 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
         before = s[:m.start()]
         if before.rfind("\\begin{table") > before.rfind("\\end{table"):
             return m.group(0)
-        if m.group(2).count("\\\\") < MIN_ROWS:
+        if "p{" not in m.group(1):
+            return m.group(0)
+        if m.group(2).count("\\\\") < MIN_ROWS and len(m.group(2)) < MIN_CHARS:
             return m.group(0)
         n += 1
         return f"\\begin{{longtable}}{{{m.group(1)}}}\n{m.group(2)}\\end{{longtable}}"
@@ -582,8 +601,20 @@ python3 -I - "$ROOT/references.bib" references.bib <<'PY'
 import sys
 src, dst = sys.argv[1], sys.argv[2]
 out, skip, depth = [], False, 0
+# A merge that keeps both of two new neighbouring entries loses the first one's
+# closing brace (git treats the shared "}" line as common): three times on
+# 2026-12-22, and the first stopped all six papers. Close such an entry here;
+# the committed file still needs `scripts/check-references-bib.ts --write`.
+entry = None
 for line in open(src, encoding="utf-8"):
     s = line.lstrip()
+    if line.startswith("@"):
+        if entry:
+            print(f"::warning::references.bib: {entry} has no closing brace; closed it for this build", file=sys.stderr)
+            out.append("}\n")
+        entry, skip = line.strip(), False
+    elif line.startswith("}"):
+        entry = None
     if not skip and s.lower().startswith("note") and "=" in s.split("{", 1)[0]:
         skip, depth = True, 0
     if skip:
@@ -595,9 +626,17 @@ for line in open(src, encoding="utf-8"):
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
 
+if [ "$TEX_ONLY" = 1 ]; then
+  echo "==> --tex-only: LaTeX sources in $OUT; latexmk skipped"
+  exit 0
+fi
+
 echo "==> latexmk ($ENGINE)"
 set +e
-latexmk -"$ENGINE" -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
+# -f: carry on past an error. Without it one bad bibliography title stops the run
+# one pass early and every citation prints as "?". The errors are still counted
+# from main.log below, and the publish step still reads those counts.
+latexmk -"$ENGINE" -f -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
 rc=$?
 set -e
 
@@ -608,6 +647,13 @@ cites=$(grep -c 'Citation .* undefined' "$L" || true)
 refs=$(grep -c 'LaTeX Warning: Reference' "$L" || true)
 pages=$( { grep -oE '\(([0-9]+) pages' "$L" || true; } | tail -1 | tr -dc 0-9)
 echo "==> pages=$pages errors=$errs undefined-citations=$cites undefined-refs=$refs latexmk-exit=$rc"
+# Name the first fatal errors in the run log: one "!" error stops the first
+# pass, bibtex then sees no citations, and the counts above (1959 undefined
+# citations on 2026-12-13, issue #14147) describe the abort, not the bib.
+if [ "$errs" != 0 ]; then
+  echo "==> first LaTeX errors (main.log):"
+  grep -n -E '^! |:[0-9]*: ' -A 2 "$L" | head -n 45 | sed 's/^/    /' || true
+fi
 [ -f main.pdf ] || { echo "no PDF produced"; exit 1; }
 echo "PDF: $OUT/main.pdf ($(du -h main.pdf | cut -f1))"
 # Render QA: what the reader of the PDF trips on (Lean names and raw labels in

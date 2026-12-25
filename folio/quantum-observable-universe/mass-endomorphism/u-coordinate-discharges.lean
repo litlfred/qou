@@ -23,10 +23,8 @@ identities that substantively back the per-instance discharges in
   - `Δ_Hecke_root_sum(q) = q − q⁻¹ ↔ u⁻¹·(u − 1)`  (`q^k = u^{k/2}` info)
   - `[3]_q(q) · [2]_q(q) = u^{−1}(u² + u + 1)(u + 1)`  (q-fact components)
 
-These are **polynomial** (or rational) identities in `u`, provable
-by `field_simp + ring` without `Real.sqrt` machinery, suitable for
-both the chapter-block documentation tier AND eventual Mathlib-tier
-formalisation.
+They hold at a unit `q` of any commutative ring (the first also needs
+`q² + 1` to be a unit), and no square root enters.
 
 LaTeX label: `rem:u-coordinate-discharges`
 -/
@@ -35,8 +33,10 @@ LaTeX label: `rem:u-coordinate-discharges`
 
 namespace QOU.BraidKnot
 
+variable {R : Type*} [CommRing R]
+
 /-- The Macdonald coordinate `u := q²`. -/
-noncomputable def uCoord (q : ℝ) : ℝ := q^2
+def uCoord (q : R) : R := q^2
 
 /-! ## Hoefsmit b² in the u coordinate
 
@@ -47,13 +47,14 @@ under `u = q²`. -/
 -- Ref: [leitner2026] rem:u-coordinate-discharges §"b² in u"
 -- Ref: [hoefsmit1974]
 /-- `hoefsmit_b_sq q = (u² + u + 1)/(u + 1)²` with `u = q²`. -/
-theorem hoefsmit_b_sq_in_u (q : ℝ) (hq : q ≠ 0) :
+theorem hoefsmit_b_sq_in_u (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     hoefsmit_b_sq q
-      = ((uCoord q)^2 + uCoord q + 1) / (uCoord q + 1)^2 := by
+      = ((uCoord q)^2 + uCoord q + 1) * Ring.inverse (uCoord q + 1) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
   unfold hoefsmit_b_sq hoefsmit_d1 hoefsmit_d2 uCoord
-  have hq2 : (q^2 + 1 : ℝ) ≠ 0 := by positivity
-  field_simp
-  ring
+  linear_combination (-q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2) * e
+    - ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) + 1) * e2
 
 /-! ## dim_q(V_(2,1))² in the u coordinate
 
@@ -63,11 +64,11 @@ theorem hoefsmit_b_sq_in_u (q : ℝ) (hq : q ≠ 0) :
 -- Ref: [wenzl1988]
 /-- The squared q-dimension of `V_(2,1)` equals `u + 2 + u⁻¹` with
     `u = q²`. -/
-theorem dimQ_V21_sq_in_u (q : ℝ) (hq : q ≠ 0) :
-    (dimQ_V21 q)^2 = uCoord q + 2 + (uCoord q)⁻¹ := by
+theorem dimQ_V21_sq_in_u (q : R) (hq : IsUnit q) :
+    (dimQ_V21 q)^2 = uCoord q + 2 + Ring.inverse (uCoord q) := by
   unfold dimQ_V21 uCoord
-  field_simp
-  ring
+  rw [← Ring.inverse_pow]
+  linear_combination 2 * Ring.mul_inverse_cancel _ hq
 
 /-! ## Hecke root-sum / root-product identities -/
 
@@ -75,12 +76,10 @@ theorem dimQ_V21_sq_in_u (q : ℝ) (hq : q ≠ 0) :
 /-- The Hecke quadratic root sum `q − q⁻¹ = u^{-1/2}·(u − 1)`
     expressed multiplicatively: `q · (q − q⁻¹) = u − 1` with
     `u = q²`. -/
-theorem hecke_root_sum_times_q (q : ℝ) (hq : q ≠ 0) :
-    q * (q - q⁻¹) = uCoord q - 1 := by
+theorem hecke_root_sum_times_q (q : R) (hq : IsUnit q) :
+    q * (q - Ring.inverse q) = uCoord q - 1 := by
   unfold uCoord
-  field_simp
-  -- `field_simp` closes this on its own; the `ring` that used to
-  -- follow reported `No goals to be solved`.
+  linear_combination -Ring.mul_inverse_cancel _ hq
 
 /-! ## Per-block eigenvalue products in u
 
@@ -91,19 +90,17 @@ are:
 
 -- Ref: [leitner2026] rem:u-coordinate-discharges §"per-block eigenvalues"
 /-- σ_i eigenvalue squared on `V_(3)` equals `u = q²`. -/
-theorem sigma_eigval_V3_sq_eq_u (q : ℝ) (i : Fin 2) :
+theorem sigma_eigval_V3_sq_eq_u (q : R) (i : Fin 2) :
     (sigma_eigval_V3 q i)^2 = uCoord q := by
   unfold sigma_eigval_V3 uCoord
   ring
 
 -- Ref: [leitner2026] rem:u-coordinate-discharges §"per-block eigenvalues"
 /-- σ_i eigenvalue squared on `V_(1,1,1)` equals `u⁻¹ = q⁻²`. -/
-theorem sigma_eigval_V111_sq_eq_u_inv (q : ℝ) (hq : q ≠ 0) (i : Fin 2) :
-    (sigma_eigval_V111 q i)^2 = (uCoord q)⁻¹ := by
+theorem sigma_eigval_V111_sq_eq_u_inv (q : R) (i : Fin 2) :
+    (sigma_eigval_V111 q i)^2 = Ring.inverse (uCoord q) := by
   unfold sigma_eigval_V111 uCoord
-  field_simp
-  -- `field_simp` closes this on its own; the `ring` that used to
-  -- follow reported `No goals to be solved`.
+  rw [neg_sq, Ring.inverse_pow]
 
 /-! ## Per-block dim_q identity in u (Wedderburn completeness)
 
@@ -112,11 +109,11 @@ Total `dim_q² = 1 + (q+q⁻¹)² + 1 = 2 + u + 2 + u⁻¹ = u + 4 + u⁻¹`. -/
 -- Ref: [leitner2026] rem:u-coordinate-discharges §"Wedderburn completeness"
 /-- Sum of squared q-dimensions at H_3 equals `u + 4 + u⁻¹` with
     `u = q²`. -/
-theorem dimQ_sq_sum_H3_in_u (q : ℝ) (hq : q ≠ 0) :
+theorem dimQ_sq_sum_H3_in_u (q : R) (hq : IsUnit q) :
     (dimQ_V3 q)^2 + (dimQ_V21 q)^2 + (dimQ_V111 q)^2
-      = uCoord q + 4 + (uCoord q)⁻¹ := by
-  unfold dimQ_V3 dimQ_V21 dimQ_V111 uCoord
-  field_simp
+      = uCoord q + 4 + Ring.inverse (uCoord q) := by
+  rw [dimQ_V21_sq_in_u q hq]
+  unfold dimQ_V3 dimQ_V111
   ring
 
 /-! ## Status
@@ -129,8 +126,7 @@ discharges of:
   • the σ_0, σ_1 eigenvalue closed forms used in Rule 1
     (`sigma_eigval_V3_sq_eq_u`, `sigma_eigval_V111_sq_eq_u_inv`)
 
-All theorems above are **sorry-free**; each closes via
-`field_simp + ring` after unfolding the relevant definitions. The
+The
 `u = q²` coordinate transforms otherwise-sqrt-laden Hoefsmit
 expressions into clean rational functions, satisfying Gemini-flagged
 "concrete mathematical statement" requirements at the scalar level.

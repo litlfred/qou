@@ -109,7 +109,7 @@ is actually used in: a self-conjugate partition of `n ≥ 5` necessarily has
 `ℓ(λ) > 2`, hence `y_λ = 0` under convention D.
 
 The rest of the chain lives in the content sibling
-`folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.lean`,
+`fsh-guts/retired-blocks/mass-theory-2026-12-22/mass-coefficient-shadow-price.lean`,
 which the library tree cannot import (siblings sit outside the package globs):
 `shadow_price_eq_zero_of_weight_eq_zero` proves `w̃_λ = 0 → u*_λ = 0` from the
 class field `C_eq : C λ = w̃_λ · h·⅟2`. Joined, they say **the Wigner mechanism

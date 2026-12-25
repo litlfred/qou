@@ -64,10 +64,15 @@ from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # CODATA-2022 full precision
 
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     Q0 = mp.mpf(Q_50_DIGIT_STR)
     h_q = Q0 - 1 / Q0
     h2 = h_q * h_q
@@ -190,7 +195,7 @@ def main() -> int:
         "~3 %. Layer-2 flavor split matches Δm to 0.03 % (PROVED). "
         "Production today is option (a)."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_data("results", results)
     w.add_data("delta_m_over_M_N_substrate", mp.nstr(delta_m_over_M_N, 25))
@@ -224,7 +229,10 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "computes composed m_p/m_n predictions at canonical proton anchor Q_50_DIGIT_STR",
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 

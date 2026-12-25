@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:50:58.137127+00:00",
-  "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:29:17.540068+00:00",
+  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 269,
+  "durationMs": 100,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "60b42527ad81",
-  "scriptCommitSha": "ab5376c290865d1245540feab2f9cb2e11dd79dd",
+  "scriptHash": "b24b24ad0ee1",
+  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -697,27 +694,27 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
-        "size_bytes": 12980,
-        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
-        "computedAt": "2026-12-07T21:08:38.519305+00:00"
+        "sha256": "7f1da3d5e77d84ff739650c67f6794ae95441a6c0f36d235c78ed8a466abb8a2",
+        "size_bytes": 12988,
+        "commitSha": "ea9b76a1343b539bae060ea985b4134a6b07c537",
+        "scriptCommitSha": "0369aab288f316e459bb02c84382d84e459142ce",
+        "computedAt": "2026-12-19T12:01:48.297771+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "37155017c70945c91fa2a0a7d4f85debf05de38c1eaa36edbf12008d58c8851a",
-        "size_bytes": 12261,
-        "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-        "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
-        "computedAt": "2026-12-10T19:36:32.140811+00:00"
+        "sha256": "863bbd3644b2bb5c8e6cb4a60fde73196939ff1b787fccd36419ebaf11b459ce",
+        "size_bytes": 12343,
+        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "computedAt": "2026-12-16T02:34:33.837906+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "ccc915ce5b98f6c6f827c319097234d025a79efa521e9fdb18206bc8a847001d",
-        "size_bytes": 5678,
-        "commitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "scriptCommitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "computedAt": "2026-08-21T16:24:01.734853+00:00"
+        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
+        "size_bytes": 6809,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
+        "computedAt": "2026-12-20T11:11:06.481445+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -729,27 +726,27 @@
       },
       {
         "path": "cal-3-q-beta.witness.json",
-        "sha256": "7b198a3577e88b39f0d877d0080fa3c717f3732c7d57c2be99f08f63320e9248",
-        "size_bytes": 5235,
-        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "computedAt": "2026-11-24T09:34:49.944728+00:00"
+        "sha256": "837df2e992116bf41b975b35798aab7d1ea1a2cc4bec049c9dc8a4da2b093fc0",
+        "size_bytes": 5688,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:03.081515+00:00"
       },
       {
         "path": "meson-kaon-pion-derivation.witness.json",
-        "sha256": "39905ccf47579d681636d9c899ad01d359573dac1710d6c730e589ebc05a883d",
-        "size_bytes": 5459,
-        "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
-        "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-        "computedAt": "2026-11-20T15:37:55.673703+00:00"
+        "sha256": "56caa0a34d9959562ba557eae8153e199ba768fb76b3c1f51f09c7130582b0e9",
+        "size_bytes": 5819,
+        "commitSha": "ac44870bfce683d53167174a06428cf73eebaa1b",
+        "scriptCommitSha": "578f189a635ddae1b6593dfc8c31883153efeb9b",
+        "computedAt": "2026-12-19T12:00:34.401241+00:00"
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ef70c9e45dd84099c0227bb787cce3ef2733b5734e1ff24dcc72741f5789b5ad",
-        "size_bytes": 7223,
-        "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
-        "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
-        "computedAt": "2026-12-15T12:05:39.100914+00:00"
+        "sha256": "ef1209427b5e9f1b5830a03d1bfb7b1db1635b7a4952a7557f2ddb2aa868b2b2",
+        "size_bytes": 7234,
+        "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
+        "scriptCommitSha": "095439d2bd057b9f522173e9e8d7cbd9eef1ae1c",
+        "computedAt": "2026-12-22T12:52:09.903193+00:00"
       }
     ]
   },

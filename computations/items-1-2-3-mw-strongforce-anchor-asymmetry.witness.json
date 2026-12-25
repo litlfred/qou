@@ -1,7 +1,7 @@
 {
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "compute": "items_1_2_3_mw_strongforce_anchor_asymmetry",
-  "computedAt": "2026-08-23T09:09:31.827334+00:00",
+  "computedAt": "2026-12-20T21:52:10.473239+00:00",
   "description": "Items 1-3 from prior session queue: derive m_W from substrate, apply formula to T(2,9)/T(3,5) strong-force, investigate W/Z anchor asymmetry. Honestly frames each as derivation OR negative finding.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -38,9 +38,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
   "scriptFile": "items_1_2_3_mw_strongforce_anchor_asymmetry.py",
-  "scriptHash": "a804b9b93139",
+  "scriptHash": "dd0b061c6fac",
   "status": "exploratory",
   "tags": [
     "items-1-2-3",

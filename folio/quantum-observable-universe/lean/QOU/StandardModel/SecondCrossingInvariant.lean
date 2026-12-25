@@ -97,14 +97,13 @@ hypercharge conjecture requires.  This is the constructive converse of
 `HyperchargeInvariant.exists_writhe_degenerate_pair`: a genuine second
 invariant automatically discharges the non-factorization clause. -/
 theorem secondInvariant_gives_separating_pair {S : Type*}
-    (B : S → ℚ) (w : S → ℤ)
+    (B : S → ℚ) (w : S → ℤ) [∀ z : ℤ, Decidable (∃ X, w X = z)]
     (hB : ¬ ∃ f : ℤ → ℚ, ∀ X, B X = f (w X)) :
     ∃ X X' : S, w X = w X' ∧ B X ≠ B X' := by
   by_contra h
   push_neg at h
   -- `h : ∀ X X', w X = w X' → B X = B X'`; build the factoring map by choice.
   apply hB
-  classical
   refine ⟨fun z => if hz : ∃ X, w X = z then B hz.choose else 0, fun X => ?_⟩
   have hex : ∃ X', w X' = w X := ⟨X, rfl⟩
   simp only [dif_pos hex]
@@ -203,6 +202,7 @@ its hypotheses genuinely deliver the object the `HyperchargeInvariant`
 conjecture demands. -/
 theorem SecondCrossingInvariant.exists_writhe_degenerate_pair
     {S : Type u} [Groupoid.{v} S] {Q I3 : S → ℚ} {w : S → ℤ}
+    [∀ z : ℤ, Decidable (∃ X, w X = z)]
     [inst : SecondCrossingInvariant S Q I3 w] :
     ∃ (Y : S → ℚ) (X X' : S), w X = w X' ∧ Y X ≠ Y X' := by
   obtain ⟨B, a, b, _, _, _, _, hnf⟩ := inst.exists_second_invariant

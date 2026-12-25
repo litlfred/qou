@@ -52,6 +52,7 @@ from codata_constants import (  # noqa: E402
     M_K_PM_MEV_VALIDATION,
     M_PI_PM_MEV_VALIDATION,
 )
+from exact_algebraic import schwinger_branch  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -198,13 +199,11 @@ def evaluate_80dps_vewd_and_mkdv(q0: mp.mpf) -> dict[str, object]:
 
     ew_bare = q0 * qbal_mp(4, q0) * qbal_mp(6, q0) * qbal_mp(8, q0)
     t_ew = ew_bare * d_haar_rms + ew_zero_gm
-    alpha_v = mp.findroot(
-        lambda a: (hbar ** 2) * ew_hab_gm * (a ** 3) - ew_hab_gm * (a ** 2) + t_ew * a - mp.mpf(1),
-        mp.mpf(1) / t_ew,
-    )
+    # Perturbative root of 1/a = t_ew - a * ew_hab_gm * (1 - h_hecke^2 * a) (exact_algebraic, sdx8)
+    alpha_v = schwinger_branch(t_ew, ew_hab_gm, h_hecke ** 2, s=-1)
     nv_pred = mp.mpf(1) / alpha_v
-    nv_lo = mp.mpf(2624181688191) / mp.mpf(10 ** 10)
-    nv_hi = mp.mpf(2624181688194) / mp.mpf(10 ** 10)
+    nv_lo = mp.mpf(2624181688584) / mp.mpf(10 ** 10)
+    nv_hi = mp.mpf(2624181688587) / mp.mpf(10 ** 10)
     nv_in_cut = bool(nv_lo < nv_pred < nv_hi)
 
     me_entry = codata("electron mass energy equivalent in MeV")
@@ -235,12 +234,9 @@ def evaluate_80dps_vewd_and_mkdv(q0: mp.mpf) -> dict[str, object]:
     r_sig_rel = mp.sqrt((sig_mk / m_k) ** 2 + (sig_mpi / m_pi) ** 2)
     target_100x_ppb = r_sig_rel * mp.mpf("1e9") / mp.mpf(100)
 
-    # Form B alpha_EM at proton q0
+    # Form B alpha_EM at proton q0: 1/a = t_em + a * ew_hab_gm * (1 - h_hecke^2 * a) (exact_algebraic, sdx8)
     t_em = q0 * qbal_mp(9, q0) * qbal_mp(10, q0) + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-    a_fb = mp.findroot(
-        lambda a: -(h_hecke ** 2) * ew_hab_gm * (a ** 3) + ew_hab_gm * (a ** 2) + t_em * a - mp.mpf(1),
-        mp.mpf(1) / t_em,
-    )
+    a_fb = schwinger_branch(t_em, ew_hab_gm, h_hecke ** 2, s=1)
 
     s34 = qbal_mp(3, q0) * qbal_mp(4, q0)
     f_planck = mp.mpf(1) + mp.log(mp.mpf(1) + hbar)

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "furey2025superalgebra",
+  "type": "article-journal",
+  "title": "A Superalgebra Within: representations of lightest standard model particles form a $\\mathbb{Z}_2^5$-graded algebra",
+  "author": [
+    {
+      "family": "Furey",
+      "given": "N."
+    }
+  ],
+  "container-title": "Annalen der Physik",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.1002/andp.202500229",
+  "URL": "https://arxiv.org/abs/2505.07923",
+  "note": "arXiv:2505.07923 (submitted 12 May 2025; v3 listed), report HU-EP-25/16. Journal from DOI prefix; year from DOI string; volume/pages unverified. TeX source skimmed 2026-12-19 by grep (section list, Higgs mentions, Peirce block H_34). No bidoublet or custodial content; the Higgs enters only as Higgs x (anti)neutrino product states (1,2,-1/2) x 4. HUMAN-REVIEW: unreviewed."
+}

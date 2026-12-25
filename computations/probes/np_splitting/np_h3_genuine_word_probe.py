@@ -58,20 +58,20 @@ def word(o,gens):
         x=mul(x,gen(s,dval[(o[a],o[b])]))
         pos[s-1],pos[s]=b,a
     return x
-mp.mp.dps=80
-q0=mp.mpf(q_at(80))
-al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
-zD=q0**3/(q0**2+1); zC=mp.sqrt(q0)/(q0+1)
-for name,gens in (('half twist g1g2g1',[1,2,1]),('full twist (g1g2g1)^2',[1,2,1,1,2,1])):
-    tp=tr(word([1,1,0],gens)); tn=tr(word([1,0,0],gens))
-    print('==',name); print(' tr(uud)=',sp.factor(tp)); print(' tr(udd)=',sp.factor(tn))
-    print(' D closed ratio tr(udd)/tr(uud)=',sp.factor(sp.simplify((tn/tp).subs(z,q**3/(q**2+1)))))
-    for zn,zz in (('C',zC),('D',zD)):
-        P=sp.lambdify((q,z),tp,'mpmath')(q0,zz); N=sp.lambdify((q,z),tn,'mpmath')(q0,zz)
-        d=mp.log(abs(N))-mp.log(abs(P))
-        print(f'  {zn}: Phi(uud)={mp.nstr(mp.log(abs(P)),7)} Phi(udd)={mp.nstr(mp.log(abs(N)),7)} dPhi={mp.nstr(d,7)} Dm={mp.nstr(al*abs(d),6)} vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')
-# channel check: w_(111) of tr_z on H_3 = coefficient s.t. tr = sum w_l chi_l ; sign rep chi(g)=-1/q
-# solve w's from tr on basis 1, g1, g1g2 (class reps) using characters
-chi={'3':{0:1,1:q,2:q**2},'111':{0:1,1:-1/q,2:q**-2},'21':{0:2,1:q-1/q,2:-1}}
-w=sp.symbols('w3 w21 w111'); eqs=[sp.Eq(sum(wi*chi[k][n] for wi,k in zip(w,['3','21','111'])),[1,z,z**2][n]) for n in range(3)]
-sol=sp.solve(eqs,w); print('w_(111) at z_D =',sp.simplify(sol[w[2]].subs(z,q**3/(q**2+1))))
+with mp.workdps(max(80, mp.mp.dps)):
+    q0=mp.mpf(q_at(80))
+    al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
+    zD=q0**3/(q0**2+1); zC=mp.sqrt(q0)/(q0+1)
+    for name,gens in (('half twist g1g2g1',[1,2,1]),('full twist (g1g2g1)^2',[1,2,1,1,2,1])):
+        tp=tr(word([1,1,0],gens)); tn=tr(word([1,0,0],gens))
+        print('==',name); print(' tr(uud)=',sp.factor(tp)); print(' tr(udd)=',sp.factor(tn))
+        print(' D closed ratio tr(udd)/tr(uud)=',sp.factor(sp.simplify((tn/tp).subs(z,q**3/(q**2+1)))))
+        for zn,zz in (('C',zC),('D',zD)):
+            P=sp.lambdify((q,z),tp,'mpmath')(q0,zz); N=sp.lambdify((q,z),tn,'mpmath')(q0,zz)
+            d=mp.log(abs(N))-mp.log(abs(P))
+            print(f'  {zn}: Phi(uud)={mp.nstr(mp.log(abs(P)),7)} Phi(udd)={mp.nstr(mp.log(abs(N)),7)} dPhi={mp.nstr(d,7)} Dm={mp.nstr(al*abs(d),6)} vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')
+    # channel check: w_(111) of tr_z on H_3 = coefficient s.t. tr = sum w_l chi_l ; sign rep chi(g)=-1/q
+    # solve w's from tr on basis 1, g1, g1g2 (class reps) using characters
+    chi={'3':{0:1,1:q,2:q**2},'111':{0:1,1:-1/q,2:q**-2},'21':{0:2,1:q-1/q,2:-1}}
+    w=sp.symbols('w3 w21 w111'); eqs=[sp.Eq(sum(wi*chi[k][n] for wi,k in zip(w,['3','21','111'])),[1,z,z**2][n]) for n in range(3)]
+    sol=sp.solve(eqs,w); print('w_(111) at z_D =',sp.simplify(sol[w[2]].subs(z,q**3/(q**2+1))))

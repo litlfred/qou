@@ -191,7 +191,7 @@ def main() -> int:
     q_exact = Q_MP
     q_f64 = float(q_exact)
     h_f64 = q_f64 - 1.0 / q_f64
-    print(f"mp.dps = {mp.dps}   q = {mp.nstr(q_exact, 20)} (proton pin)\n")
+    print(f"working dps: {mp.dps}   q = {mp.nstr(q_exact, 20)} (proton pin)\n")
 
     cache_mp = BlockCacheMP(q_exact)
     cache64 = BlockCache(q_f64, h_f64)

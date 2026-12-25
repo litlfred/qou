@@ -1,0 +1,51 @@
+{
+ "arfe9934": {
+  "locale": "ar",
+  "source": ":defterm[Markov trace]{#markov-trace}. A Markov trace on the tower of :refterm[Hecke algebras]{#hecke-algebra} $H_1(q) \\subset H_2(q) \\subset \\cdots$ is a linear map $\\mathrm{tr}_M$ to the coefficient ring with $\\mathrm{tr}_M(1) = 1$, $\\mathrm{tr}_M(xy) = \\mathrm{tr}_M(yx)$, and $\\mathrm{tr}_M(x\\,\\sigma_n) = z\\,\\mathrm{tr}_M(x)$ for $x \\in H_n(q)$. It turns a closed braid into a number that does not depend on how the knot was drawn. Jones and Ocneanu showed that it exists and is unique for each $z$ \\cite{jones1987}.",
+  "back": ":defterm[Markov trace]{#markov-trace}. A Markov trace on the tower of :refterm[Hecke algebras]{#hecke-algebra} $H_1(q) \\subset H_2(q) \\subset \\cdots$ is a linear map $\\mathrm{tr}_M$ to the coefficient ring satisfying $\\mathrm{tr}_M(1) = 1$, and $\\mathrm{tr}_M(xy) = \\mathrm{tr}_M(yx)$, and $\\mathrm{tr}_M(x\\,\\sigma_n) = z\\,\\mathrm{tr}_M(x)$ for every $x \\in H_n(q)$. It converts the closed braid into a number that does not depend on the way the knot is drawn. Jones and Ocneanu showed that it exists and is unique for every $z$ \\cite{jones1987}.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar44d5f0": {
+  "locale": "ar",
+  "source": "Gröbner–Shirshov steps as graph moves. Top: each rule of the completed system for the Hecke algebra as a local piece of the chamber graph, coloured by generator: the quadratic rule is a panel (one edge at $q = 1$, a clique $K_{q+1}$ in general), the braid rule a hexagon, far commutation a square, the Bokut–Shiao rule a hexagon followed by a square, and Markov stabilisation the removal of a curl. Middle left: the flag graph of $\\mathbb F_2^3$ (the Heawood graph, $21$ flags) with one point panel and one line panel highlighted; its panel matrices satisfy $A_i^2 = A_i + 2I$ and $A_0A_1A_0 = A_1A_0A_1$ exactly. Middle right and bottom: $s_2s_2s_0s_1s_2$ in $H_4$ reduced one rule at a time to $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$, and the same element as a walk of $\\delta_e$ on the permutahedron of $S_4$.",
+  "back": "Gröbner–Shirshov steps as moves on graphs. Top: each rule of the completed system for the Hecke algebra as a local piece of the chamber graph, colored by generator: the quadratic rule a panel (a single edge at $q = 1$, and a complete graph $K_{q+1}$ in general), the braid rule a hexagon, the distant commutation a square, the Bokut–Shiao rule a hexagon followed by a square, and Markov stabilization the removal of a twist. Middle left: the flag graph of $\\mathbb F_2^3$ (the Heawood graph, $21$ flags) with one point panel and one line panel highlighted; the matrices of its panels satisfy $A_i^2 = A_i + 2I$ and $A_0A_1A_0 = A_1A_0A_1$ exactly. Middle right and bottom: $s_2s_2s_0s_1s_2$ in $H_4$ reduced rule by rule to $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$, and the same element as a path for $\\delta_e$ on the permutohedron of $S_4$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar23558e": {
+  "locale": "ar",
+  "source": ":refterm[selected]{#estimate-status-selected}; depends on rows :refterm[proton-to-electron mass ratio]{#row-m-p}, :refterm[electron mass]{#row-m-e}",
+  "back": ":refterm[selected from a finite scan]{#estimate-status-selected}; depends on the rows :refterm[proton-to-electron mass ratio]{#row-m-p}, :refterm[electron mass]{#row-m-e}",
+  "grade": "major",
+  "note": "status \"selected\" became \"selected from a finite scan\" (clause added)"
+ },
+ "es0deaac": {
+  "locale": "es",
+  "source": "Two signs govern every word in $\\sigma_0, \\sigma_1, \\ldots$. By the right-hand rule a right-handed crossing is $\\sigma_i$ and a left-handed one is $\\sigma_i^{-1}$ (handedness); the position of a crossing in the word is a separate sign (order). The two commute. Both are stated in full under <a0>Knot and link notation</a0>.",
+  "back": "Two signs govern every word in $\\sigma_0, \\sigma_1, \\ldots$. By the right-hand rule, a right-handed crossing is $\\sigma_i$ and a left-handed one is $\\sigma_i^{-1}$ (chirality); the position of a crossing in the word is a separate sign (order). The two commute. Both are stated in full in <a0>Knot and link notation</a0>.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es3e1019": {
+  "locale": "es",
+  "source": "Composition and tensoring with identities. Composition of morphisms is written $g \\circ f$ (first $f$, then $g$) throughout; the paper uses no diagrammatic composition symbol. A morphism tensored with an identity is always written out as $f \\otimes \\mathrm{id}_X$ or $\\mathrm{id}_X \\otimes f$, never abbreviated by writing the object $X$ in place of $\\mathrm{id}_X$ or by triangle-action shorthand. The Haar-dual convolution action morphism is written $\\mathrm{act}_X \\colon A \\otimes X \\to X$ (never with a subscripted prefix triangle). The binary infix symbols $\\triangleright$ and $\\triangleleft$ are kept only for genuine infix binary relations: the Hopf adjoint action $h \\triangleright a$, a quandle operation $a \\triangleleft b$, and an ideal $I \\triangleleft R$.",
+  "back": "Composition and tensor product with identities. Composition of morphisms is written $g \\circ f$ (first $f$, then $g$) throughout the text; the paper uses no diagrammatic composition symbol. A morphism tensored with an identity is always written explicitly as $f \\otimes \\mathrm{id}_X$ or $\\mathrm{id}_X \\otimes f$, never abbreviated by writing the object $X$ in place of $\\mathrm{id}_X$ nor by means of the abbreviated triangle action notation. The dual Haar convolution action morphism is written $\\mathrm{act}_X \\colon A \\otimes X \\to X$ (never with a subscripted prefix triangle). The infix binary symbols $\\triangleright$ and $\\triangleleft$ are reserved solely for genuine infix binary relations: the Hopf adjoint action $h \\triangleright a$, a quandle operation $a \\triangleleft b$ and an ideal $I \\triangleleft R$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es886654": {
+  "locale": "es",
+  "source": "cascade depth $N_{\\mathrm{eff}} = \\lfloor \\log_q(\\mathrm{Re}(N)^{3/4}) \\rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.",
+  "back": "cascade depth $N_{\\mathrm{eff}} = \\lfloor \\log_q(\\mathrm{Re}(N)^{3/4}) \\rfloor$ — the Reynolds cutoff of the $q$-turbulence of the fluid dynamics chapter. It is not a filtration at all, and bears no relation to any of the preceding senses.",
+  "grade": "ok",
+  "note": ""
+ },
+ "rue188ee": {
+  "locale": "ru",
+  "source": ":defterm[Littlewood–Richardson rule]{#littlewood-richardson-rule}. The Littlewood–Richardson coefficients $c^{\\nu}_{\\lambda\\mu}$ are the multiplicities in $\\mathrm{Ind}_{S_k \\times S_{n-k}}^{S_n}(S^\\lambda \\boxtimes S^\\mu) = \\bigoplus_\\nu c^{\\nu}_{\\lambda\\mu} S^\\nu$; by Frobenius reciprocity they are also the branching multiplicities of restriction. The rule computes them by counting Littlewood–Richardson tableaux \\cite{macdonald1995,fulton1997}, and the same numbers govern $H_n(q)$ at generic $q$.",
+  "back": ":defterm[Littlewood–Richardson rule]{#littlewood-richardson-rule}. The Littlewood–Richardson coefficients $c^{\\nu}_{\\lambda\\mu}$ are the multiplicities in $\\mathrm{Ind}_{S_k \\times S_{n-k}}^{S_n}(S^\\lambda \\boxtimes S^\\mu) = \\bigoplus_\\nu c^{\\nu}_{\\lambda\\mu} S^\\nu$; by Frobenius reciprocity they are also the branching multiplicities under restriction. The rule computes them by counting Littlewood–Richardson tableaux \\cite{macdonald1995,fulton1997}, and the same numbers govern $H_n(q)$ for generic $q$.",
+  "grade": "ok",
+  "note": ""
+ }
+}

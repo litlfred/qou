@@ -91,8 +91,7 @@ theorem twoRowCap_violation_share_identity (t_le2 t_gt2 : ℝ)
     have h_zero : t_gt2 = 0 := by linarith
     exact h_gt2 h_zero
   have h_share : t_gt2 / (t_le2 + t_gt2) = 1 - t_le2 / (t_le2 + t_gt2) := by
-    field_simp [h_tot]
-    ring
+    rw [eq_sub_iff_add_eq, ← add_div, add_comm, div_self h_tot]
   exact ⟨h_ne, h_share⟩
 
 end QOU.MassTheory.MirrorBarCancellationAndTwoRowCapRatio

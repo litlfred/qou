@@ -63,3 +63,14 @@ photon propagator is used.
 The Schwinger one-loop vertex is a virtual-photon loop, and the owner ruling "virtual photons do
 not exist in QOU" (2026-11-16, re-confirmed 2026-11-21) excludes it as a derivation. The
 derivative GDH sum rule needs only real photons and tree graphs.
+
+## Follow-up 2026-12-15: Eq. 12 in Lean (P4)
+
+P4 is now split into two Lean results joined by named inputs.
+
+- Step A, `QOU.Transcendental.StandardModel.ComptonHelicityAngular.angular_integral`: ∫₋₁¹ f(x, c) dc = g(x)/x for x > 0.
+- Step B, `QOU.StandardModel.ComptonHelicityTrace.T4_eq`: in any algebra with the Cl(1,3) relations and an additive, K-homogeneous, cyclic trace τ (2 a non-zero-divisor), the κ₀-linear helicity-difference trace is −128 (x − w)(w² + 2wx² + wx − 2x²)·τ(1). No matrix representation is used (owner card, 2026-12-15). `T4_cleared` turns this into 4f under Compton's relation.
+- Generator: `gen_compton_trace_lean.py`. It computes inside the Clifford algebra in the 16 ordered monomials (exact sympy, about 3 s) and writes the Lean file. Checking the Lean takes about 8 minutes.
+- Named inputs, not proved in Lean: the tree Feynman rules with the Pauli vertex; the trace as the spin sum and −g_{μν} as the polarisation sum (gauge invariance; the independent review checked the Ward identity on shell); the lab cross section dσ/dΩ = (e⁴/64π²)(ω′/ω)²|M|² with e² = 4πα. So Eq. 12 follows from the two Lean results together with these inputs. It is not proved end to end in Lean.
+- Normalisation note: `dgdh_stage2_symbolic.py` builds the spin-difference density matrix with a factor ½ (the spin average). The Lean ρ = (p̸ + 1)γ⁵S̸ = uū(S) − uū(−S) has no ½. The two differ by that factor 2, and the stated normalisations account for it.
+- Independent review (2026-12-15): PASS WITH FIXES. The reviewer re-derived every coefficient with separate code. All the fixes concerned framing, and they are applied in the docstrings above.

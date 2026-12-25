@@ -12,7 +12,7 @@
   ],
   "label": "tbl:confinement-operator-selection-table2-data",
   "kind": "table",
-  "title": "Ranking of candidate three-strand confinement operators by $|\\Delta\\mathrm{net}|$ and Markov trace",
+  "title": "Candidate three-strand confinement operators of exponent sum zero: $(2,1)$ character and Markov trace on the proton",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],

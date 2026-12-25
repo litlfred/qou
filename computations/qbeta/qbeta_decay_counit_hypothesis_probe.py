@@ -56,6 +56,7 @@ pin is fixed through F_Bor and so presupposes it).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -66,9 +67,10 @@ _COMP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "substrate")]
 import _path_bridge  # noqa: F401,E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(85)
 
 
 def main() -> int:
@@ -95,7 +97,8 @@ def main() -> int:
     zD = q0 ** 3 / (q0 ** 2 + 1)
     g = lambda zz: (-q0 ** 2 + 2 * q0 * zz + 1) / (q0 ** 2 + 1)   # noqa: E731
     wt = lambda zz: (q0 ** 2 + 1) * zz ** 2 - (2 * q0 ** 3 + q0) * zz + q0 ** 4  # noqa: E731
-    g_req = mp.mpf("0.8891258104440578")
+    _req_wit = json.loads((_COMP / "qbeta" / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
+    g_req = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["g_required"]))
 
     print(f"\n[2] the decay scalar at each candidate (q0 = {mp.nstr(q0, 18)}, MUON pin)")
     rows = {}

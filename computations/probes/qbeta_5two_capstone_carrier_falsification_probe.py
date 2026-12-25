@@ -36,6 +36,7 @@ Run: python3 -u computations/probes/qbeta_5two_capstone_carrier_falsification_pr
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -48,20 +49,20 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
 import qbeta_5two_quantum_volume_probe as qv  # noqa: E402  (saddle machinery)
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP, q_at, q_muon_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
-# Both anchors read BY NAME (bean qou-9ugp, 2026-09-03). `Q_MUON` was the
-# literal "1.1099785955573…" — the RETIRED self-certified muon pin A,
-# superseded 2026-08-22 by the live CODATA-2022 lepton-ratio derivation
-# `q_muon_at()` (+0.0769 ppb). `Q_PROTON` was the correct proton 50-digit
-# string re-typed by hand. A hardcoded pin cannot be checked against the name
-# it is bound to, so both are now derived rather than transcribed.
-Q_MUON = mp.mpf(mp.nstr(q_muon_at(50), 50, strip_zeros=False))
-Q_PROTON = Q_MP
-# decay-sector zero of N_odd (qbeta_c3_mq0_nk_scan.py, 80.3% muon-ward)
-Q_STAR = mp.mpf("1.10997859303152")
+# Both anchors read BY NAME (bean qou-9ugp, 2026-09-03).
+Q_MUON = q_muon_at(85)
+Q_PROTON = q_at(85)
+# decay-sector zero of N_odd from committed upstream witness qbeta-magnitude-taylor-qstar
+_QSTAR_WIT = json.loads(
+    (Path(__file__).resolve().parent.parent / "qbeta" / "qbeta-magnitude-taylor-qstar.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+Q_STAR = mp.mpf(str(_QSTAR_WIT["data"]["magnitude_taylor_qstar_readout"]["q_star"]))
 A_PRIME = mp.mpf("2.37")            # capstone slope target dN_odd/dq at q*
 VOL_5_2 = qv.VOL_5_2
 

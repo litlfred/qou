@@ -111,7 +111,8 @@ _T0 = time.monotonic()
 
 # Every comparison below is exact-decimal on 50-digit strings via mpmath at
 # raised precision; no float64 anywhere.
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 
 #: The four witnesses whose muon leg carries value B.
 _B_WITNESSES = [

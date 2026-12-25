@@ -1,10 +1,15 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Archimedean step: T3 `circle_exp_pi_ne_one`. The remaining 11 statement(s) of this file are one per module in the `CechChernGoodCoverLift/` chain; import `QOU.Transcendental.MathlibExt.CechChernGoodCoverLift.PrincipalCircleChernCechH2HomEqZeroIff` for all of them.
+
 -/
 import QOU.Transcendental.MathlibExt.CechChernClassH2
+import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechLocalLog
+import QOU.Core.CutLimit
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Homotopy.Equiv
@@ -58,14 +63,21 @@ set_option autoImplicit false
 namespace CechChernGoodCoverLift
 
 open CategoryTheory Opposite TopologicalSpace Complex Filter Topology
+
 open _root_.CentralExtension
+
 open CentralExtension.Cech
+
 open CentralExtension.CechGerbe
+
 open _root_.MathlibExt.CechH2ColimitAndBundleClassification
+
 
 /-! ## §1. Null-Homotopic & Good-Cover Continuous Real Lifts (`IsRealLift`) -/
 
+
 section HomotopyLift
+
 
 /-- `Circle.exp π ≠ 1` (`-1 ≠ 1` on the unit circle). -/
 theorem circle_exp_pi_ne_one : _root_.Circle.exp Real.pi ≠ 1 := by
@@ -135,6 +147,7 @@ theorem unique_unitInterval_exp_lift (α β : unitInterval → ℝ)
     rw [hgt_eq] at hexp_t
     exact circle_exp_pi_ne_one hexp_t
 
+
 /-- Clamped subdivision point `((min k N : ℝ) / N) * s ∈ [0, 1]` for `N ≥ 1`. -/
 noncomputable def clampedStep (N k : ℕ) (hN : 0 < N) (s : unitInterval) : unitInterval :=
   ⟨((min k N : ℕ) : ℝ) / (N : ℝ) * s.1, by
@@ -145,13 +158,16 @@ noncomputable def clampedStep (N k : ℕ) (hN : 0 < N) (s : unitInterval) : unit
       (div_le_one hNpos).mpr (Nat.cast_le.mpr (Nat.min_le_right k N))
     exact ⟨mul_nonneg hdiv0 s.2.1, mul_le_one₀ hdiv1 s.2.1 s.2.2⟩⟩
 
+
 theorem continuous_clampedStep (N k : ℕ) (hN : 0 < N) :
     Continuous (clampedStep N k hN) :=
   (continuous_const.mul continuous_subtype_val).subtype_mk _
 
+
 theorem clampedStep_zero_idx (N : ℕ) (hN : 0 < N) (s : unitInterval) :
     clampedStep N 0 hN s = 0 := by
   ext; simp [clampedStep]
+
 
 theorem clampedStep_self_idx (N : ℕ) (hN : 0 < N) (s : unitInterval) :
     clampedStep N N hN s = s := by
@@ -159,9 +175,11 @@ theorem clampedStep_self_idx (N : ℕ) (hN : 0 < N) (s : unitInterval) :
   have hNne : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   simp [clampedStep, div_self hNne]
 
+
 theorem clampedStep_zero_val (N k : ℕ) (hN : 0 < N) :
     clampedStep N k hN 0 = 0 := by
   ext; simp [clampedStep]
+
 
 theorem dist_clampedStep_succ_le (N k : ℕ) (hN : 0 < N) (s : unitInterval) :
     dist (clampedStep N (k + 1) hN s) (clampedStep N k hN s) ≤ 1 / (N : ℝ) := by
@@ -180,6 +198,7 @@ theorem dist_clampedStep_succ_le (N k : ℕ) (hN : 0 < N) (s : unitInterval) :
   · have hkN : N ≤ k := le_of_not_gt hk
     rw [Nat.min_eq_right (Nat.le_succ_of_le hkN), Nat.min_eq_right hkN, sub_self, abs_zero]
     positivity
+
 
 /-- If two points `u, v : Circle` satisfy `‖u - w‖ < 1/2` and `‖v - w‖ < 1/2`, then
 `u * v⁻¹ ≠ Circle.exp π` (`-1`). -/
@@ -201,6 +220,7 @@ theorem circle_div_ne_exp_pi_of_close (u v w : _root_.Circle)
   rw [hc, show -(v : ℂ) - (v : ℂ) = (-2 : ℂ) * (v : ℂ) by ring, norm_mul,
     _root_.Circle.norm_coe] at hlt
   norm_num at hlt
+
 
 /-- **Tube-Lemma Local Subdivision Existence:**
 Given a continuous map `H : unitInterval × Y → Circle` and `y₀ : Y`, there exist an open
@@ -263,6 +283,7 @@ theorem exists_tube_subdivision {Y : Type*} [TopologicalSpace Y]
   exact circle_div_ne_exp_pi_of_close (H (q, y)) (H (p, y)) (H (t, y₀))
     (hclose t q y hqt hyWt) (hclose t p y hpt' hyWt)
 
+
 /-- Local homotopy lift `unitInterval × ↑W → ℝ` built by summing slit-plane arguments over `N`
 subdivision steps. -/
 noncomputable def localHomotopyLift {Y : Type*} [TopologicalSpace Y]
@@ -274,6 +295,7 @@ noncomputable def localHomotopyLift {Y : Type*} [TopologicalSpace Y]
         Complex.arg
           ((H (clampedStep N (k + 1) hN p.1, p.2.1) *
             (H (clampedStep N k hN p.1, p.2.1))⁻¹ : _root_.Circle) : ℂ)
+
 
 theorem continuous_localHomotopyLift {Y : Type*} [TopologicalSpace Y]
     (c : _root_.Circle) (H : C(unitInterval × Y, _root_.Circle))
@@ -303,6 +325,7 @@ theorem continuous_localHomotopyLift {Y : Type*} [TopologicalSpace Y]
   exact ContinuousAt.comp (g := Complex.arg) (Complex.continuousAt_arg hslit)
     (continuous_subtype_val.comp hratio_cont).continuousAt
 
+
 theorem exp_localHomotopyLift {Y : Type*} [TopologicalSpace Y]
     (c : _root_.Circle) (H : C(unitInterval × Y, _root_.Circle))
     (hH0 : ∀ y : Y, H (0, y) = c)
@@ -325,6 +348,7 @@ theorem exp_localHomotopyLift {Y : Type*} [TopologicalSpace Y]
         mul_comm (H (clampedStep N m hN p.1, p.2.1)), inv_mul_cancel_right]
   simpa [localHomotopyLift, clampedStep_self_idx N hN p.1] using hstep N
 
+
 theorem localHomotopyLift_zero {Y : Type*} [TopologicalSpace Y]
     (c : _root_.Circle) (H : C(unitInterval × Y, _root_.Circle))
     (W : Set Y) (N : ℕ) (hN : 0 < N) (y : W) :
@@ -339,6 +363,7 @@ theorem localHomotopyLift_zero {Y : Type*} [TopologicalSpace Y]
   refine Finset.sum_eq_zero fun k _ => ?_
   rw [clampedStep_zero_val, clampedStep_zero_val, mul_inv_cancel, _root_.Circle.coe_one,
     Complex.arg_one]
+
 
 /-- **Global Real Angle Lift of Any Null-Homotopic Circle Map (`exists_continuous_realLift_of_homotopic_const`,
 Bean `qou-bvxd` 4a):**
@@ -386,39 +411,9 @@ theorem exists_continuous_realLift_of_homotopic_const {Y : Type*} [TopologicalSp
   rw [hΦ_exp y 1 ⟨y, hyW y⟩]
   exact H.apply_one y
 
-/-- Every continuous map from a `ContractibleSpace` into `Circle` lifts continuously to `ℝ`. -/
-theorem exists_continuous_realLift_of_contractible {Y : Type*} [TopologicalSpace Y]
-    [ContractibleSpace Y] (f : C(Y, _root_.Circle)) :
-    ∃ F : C(Y, ℝ), ∀ y : Y, _root_.Circle.exp (F y) = f y := by
-  let e : ContinuousMap.HomotopyEquiv Y Unit :=
-    Nonempty.some (ContractibleSpace.hequiv_unit Y)
-  have hconst_eq : f.comp (e.invFun.comp e.toFun) = ContinuousMap.const Y (f (e.invFun ())) := by
-    apply ContinuousMap.ext
-    intro y
-    exact congrArg (fun u : Unit => f (e.invFun u)) (Subsingleton.elim _ _)
-  have hhom : f.Homotopic (ContinuousMap.const Y (f (e.invFun ()))) := by
-    rw [← hconst_eq]
-    exact (ContinuousMap.Homotopic.refl f).comp e.left_inv.symm
-  exact exists_continuous_realLift_of_homotopic_const f (f (e.invFun ())) hhom
-
-/-- Every continuous map `Y → Circle` lifts continuously to `ℝ` whenever `Nonempty Y → ContractibleSpace Y`
-(covering both contractible spaces and the empty space vacuously). -/
-theorem exists_continuous_realLift_of_nonempty_contractible {Y : Type*} [TopologicalSpace Y]
-    (hY : Nonempty Y → ContractibleSpace Y) (f : C(Y, _root_.Circle)) :
-    ∃ F : C(Y, ℝ), ∀ y : Y, _root_.Circle.exp (F y) = f y := by
-  by_cases hne : Nonempty Y
-  · letI : ContractibleSpace Y := hY hne
-    exact exists_continuous_realLift_of_contractible f
-  · haveI : IsEmpty Y := not_nonempty_iff.mp hne
-    exact ⟨⟨fun y => isEmptyElim y, continuous_iff_continuousAt.mpr fun y => isEmptyElim y⟩,
-      fun y => isEmptyElim y⟩
 
 end HomotopyLift
-
-/-! ### Good Covers and Constructive Inhabitation of `Cech.IsRealLift` -/
-
 section GoodCoverRealLift
-
 variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- An open family `U : I → Opens X` has **null-homotopic overlaps** if on every nonempty pairwise
@@ -428,16 +423,26 @@ def HasNullHomotopicOverlaps (U : I → Opens X) : Prop :=
     Nonempty (U i ⊓ U j : Opens X) →
       ∃ c : _root_.Circle, f.Homotopic (ContinuousMap.const _ c)
 
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
 /-- An open family `U : I → Opens X` is a **good-overlap cover** if every nonempty pairwise
 intersection `U i ⊓ U j` is contractible (`ContractibleSpace`). -/
 def IsGoodOverlapCover (U : I → Opens X) : Prop :=
   ∀ i j : I, Nonempty (U i ⊓ U j : Opens X) → ContractibleSpace (U i ⊓ U j : Opens X)
 
-/-- A **good cover** (`IsGoodCover U`): every nonempty member `U i` and every nonempty pairwise
-intersection `U i ⊓ U j` is contractible. -/
-def IsGoodCover (U : I → Opens X) : Prop :=
-  (∀ i : I, Nonempty (U i : Opens X) → ContractibleSpace (U i : Opens X)) ∧
-    IsGoodOverlapCover U
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 theorem IsGoodOverlapCover.hasNullHomotopicOverlaps {U : I → Opens X}
     (hU : IsGoodOverlapCover U) : HasNullHomotopicOverlaps U := by
@@ -453,6 +458,14 @@ theorem IsGoodOverlapCover.hasNullHomotopicOverlaps {U : I → Opens X}
   rw [← hconst_eq]
   exact (ContinuousMap.Homotopic.refl f).comp e.left_inv.symm
 
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
 theorem exists_overlap_realLift_of_nullHomotopicOverlaps {U : I → Opens X}
     (hU : HasNullHomotopicOverlaps U) (i j : I)
     (f : C((U i ⊓ U j : Opens X), _root_.Circle)) :
@@ -463,6 +476,14 @@ theorem exists_overlap_realLift_of_nullHomotopicOverlaps {U : I → Opens X}
   · haveI : IsEmpty (U i ⊓ U j : Opens X) := not_nonempty_iff.mp hne
     exact ⟨⟨fun x => isEmptyElim x, continuous_iff_continuousAt.mpr fun x => isEmptyElim x⟩,
       fun x => isEmptyElim x⟩
+
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Chosen `OneCochain (contPresheaf X (Multiplicative ℝ)) U` lifting `γ` on a cover with
 null-homotopic overlaps. -/
@@ -480,6 +501,14 @@ noncomputable def nullHomotopicRealLift {U : I → Opens X} (hU : HasNullHomotop
             (continuous_subtype_val.subtype_mk fun x => ⟨a.le x.2, b.le x.2⟩))⟩ :
         C(T, Multiplicative ℝ))
     ev_precomp := fun _ _ _ _ _ _ _ => ContinuousMap.ext fun _ => rfl }
+
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 theorem isRealLift_nullHomotopicRealLift {U : I → Opens X} (hU : HasNullHomotopicOverlaps U)
     (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U) :
@@ -502,23 +531,13 @@ theorem isRealLift_nullHomotopicRealLift {U : I → Opens X} (hU : HasNullHomoto
   rw [hspec]
   exact e'
 
-/-- **Existence of `IsRealLift` on Null-Homotopic Overlap Covers (`Bean qou-bvxd` 4a):**
-Every `U(1)`-cocycle on `U` admits a local real lift `IsRealLift γ ξ` on `U` itself. -/
-theorem exists_isRealLift_of_nullHomotopicOverlaps {U : I → Opens X}
-    (hU : HasNullHomotopicOverlaps U)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U) :
-    ∃ ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U, IsRealLift γ ξ :=
-  ⟨nullHomotopicRealLift hU γ, isRealLift_nullHomotopicRealLift hU γ⟩
 
-/-- **Good-Cover Existence of `IsRealLift` (`exists_isRealLift_of_goodOverlapCover`, Bean `qou-bvxd` 4a):**
-On any cover `U` whose nonempty pairwise overlaps `U i ⊓ U j` are contractible, every `U(1)`
-1-cocycle `γ` constructively admits `IsRealLift γ ξ` on `U`, discharging the lift hypothesis of
-`CechChernClass.chernClass`. -/
-theorem exists_isRealLift_of_goodOverlapCover {U : I → Opens X}
-    (hU : IsGoodOverlapCover U)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U) :
-    ∃ ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U, IsRealLift γ ξ :=
-  exists_isRealLift_of_nullHomotopicOverlaps hU.hasNullHomotopicOverlaps γ
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Unconditional first Chern class in `H2 U (contPresheaf X (Multiplicative ℤ))` on a
 good-overlap cover `U` (no `IsRealLift` hypothesis required). -/
@@ -528,6 +547,14 @@ noncomputable def chernH2OfGoodOverlapCover {U : I → Opens X} (hU : IsGoodOver
   chernH2 γ (nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
     (isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
 
+
+end GoodCoverRealLift
+section HomotopyLift
+
+end HomotopyLift
+section GoodCoverRealLift
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
 /-- Independence of `chernH2OfGoodOverlapCover` from any user-supplied real lift `(ξ, hξ)`. -/
 theorem chernH2OfGoodOverlapCover_eq_chernH2 {U : I → Opens X} (hU : IsGoodOverlapCover U)
     (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U)
@@ -536,12 +563,12 @@ theorem chernH2OfGoodOverlapCover_eq_chernH2 {U : I → Opens X} (hU : IsGoodOve
     chernH2OfGoodOverlapCover hU γ = chernH2 γ ξ hξ :=
   chernH2_indep_lift γ ξ hξ _ _
 
+
 end GoodCoverRealLift
+section HomotopyLift
 
-/-! ## §2. Principal $U(1)$-Transition Cocycles (`CechH1 U Circle`) ↔ `CechChernClass` & `CechH2 U ℤ` -/
-
+end HomotopyLift
 section PrincipalCircleChernBridge
-
 variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Definitional equality between `contGrpPresheaf X G` (from `CechH2ColimitAndBundleClassification`)
@@ -549,6 +576,14 @@ and `Cech.contPresheaf X G` (from `CechChernClass`). -/
 theorem contGrpPresheaf_eq_contPresheaf (G : Type) [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] :
     contGrpPresheaf X G = contPresheaf X G := rfl
+
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Extensionality for `CechGerbe.TwoCocycle` via its underlying `TwoCochain`. -/
 theorem twoCocycle_ext {C : Type*} [Category C] {F : Cᵒᵖ ⥤ GrpCat} {J : Type*} {V : J → C}
@@ -560,12 +595,13 @@ theorem twoCocycle_ext {C : Type*} [Category C] {F : Cᵒᵖ ⥤ GrpCat} {J : Ty
   subst h
   rfl
 
-/-- Exact bijection between principal $U(1)$-bundle `TransitionCocycle U Circle` and
-`PresheafOfGroups.OneCocycle (contPresheaf X Circle) U`. -/
-noncomputable def circleTransitionEquivOneCocycle (U : I → Opens X) :
-    TransitionCocycle U _root_.Circle ≃
-      PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U :=
-  transitionCocycleEquivOneCocycle U _root_.Circle
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Every continuous map `C(V, Multiplicative ℤ)` is locally constant (`LocConstMap V ℤ`),
 and conversely, giving an exact additive isomorphism `Additive C(V, Multiplicative ℤ) ≃+ LocConstMap V ℤ`. -/
@@ -609,11 +645,27 @@ def contMultIntEquivLocConst (V : Opens X) :
     ext x
     rfl
 
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
 /-- Canonical evaluation of a `OneCochain (contPresheaf X (Multiplicative ℤ))` on `U i ⊓ U j`. -/
 def oneCochainIntOverlapFn {U : I → Opens X}
     (α : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U) (i j : I) :
     C((U i ⊓ U j : Opens X), Multiplicative ℤ) :=
   sec (α.ev i j (homOfLE inf_le_left) (homOfLE inf_le_right))
+
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 theorem sec_oneCochainInt_ev_eq {U : I → Opens X}
     (α : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U) (i j : I)
@@ -623,6 +675,14 @@ theorem sec_oneCochainInt_ev_eq {U : I → Opens X}
   have e := α.ev_precomp i j (homOfLE hT) (homOfLE inf_le_left) (homOfLE inf_le_right)
   exact (congrArg (fun F : (contPresheaf X (Multiplicative ℤ)).obj (op T) => sec F t) e).symm
 
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
 /-- Canonical evaluation of a `TwoCochain (contPresheaf X (Multiplicative ℤ))` on `U i ⊓ U j ⊓ U k`. -/
 def twoCochainIntOverlapFn {U : I → Opens X}
     (c : TwoCochain U (contPresheaf X (Multiplicative ℤ))) (i j k : I) :
@@ -631,6 +691,14 @@ def twoCochainIntOverlapFn {U : I → Opens X}
     (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
     (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
     (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k)))
+
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 theorem sec_twoCochainInt_ev_eq {U : I → Opens X}
     (c : TwoCochain U (contPresheaf X (Multiplicative ℤ))) (i j k : I)
@@ -643,6 +711,14 @@ theorem sec_twoCochainInt_ev_eq {U : I → Opens X}
     (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
     (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k))
   exact (congrArg (fun F : (contPresheaf X (Multiplicative ℤ)).obj (op T) => sec F t) e).symm
+
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
 
 /-- Transport a multiplicative `TwoCocycle U (contPresheaf X (Multiplicative ℤ))` into the
 additive `CechTwoCocycle U ℤ` of `CechH2ColimitAndBundleClassification`. -/
@@ -671,293 +747,41 @@ def twoCocycleToCechTwoCocycleInt {U : I → Opens X}
       sec_twoCochainInt_ev_eq c.toTwoCochain i j l a b d pt] at hcoc
     exact hcoc⟩
 
-/-- Inverse transport from `CechTwoCocycle U ℤ` to `TwoCocycle U (contPresheaf X (Multiplicative ℤ))`. -/
-def cechTwoCocycleIntToTwoCocycle {U : I → Opens X} (c : CechTwoCocycle U ℤ) :
-    TwoCocycle U (contPresheaf X (Multiplicative ℤ)) where
-  ev i j k _ a b d :=
-    (Additive.toMul ((contMultIntEquivLocConst (U i ⊓ U j ⊓ U k)).symm (c.1 i j k))).comp
-      ⟨Set.inclusion (le_inf (le_inf a.le b.le) d.le), continuous_inclusion _⟩
-  ev_precomp _ _ _ _ _ _ _ _ _ := ContinuousMap.ext fun _ => rfl
-  cocycle i j k l _ a b c₀ d := by
-    apply ContinuousMap.ext
-    intro x
-    have h := (mem_cechTwoCocycle_iff c.1).mp c.2 i j k l x.1 (a.le x.2) (b.le x.2) (c₀.le x.2)
-      (d.le x.2)
-    exact Multiplicative.toAdd.injective h
-
-/-- **Exact Bijection `H2 U (contPresheaf X (Multiplicative ℤ)) ≃ CechH2 U ℤ`:**
-Identifies `CechGerbe.H2` of `C(-, ℤ)` with the additive Čech group `CechH2 U ℤ`. -/
-def cechGerbeH2IntEquivCechH2 (U : I → Opens X) :
-    H2 U (contPresheaf X (Multiplicative ℤ)) ≃ CechH2 U ℤ where
-  toFun := Quot.lift
-    (fun c => cechH2Mk U ℤ (twoCocycleToCechTwoCocycleInt c))
-    (by
-      rintro c₁ c₂ ⟨α, hα⟩
-      symm
-      rw [← sub_eq_zero, ← map_sub, cechH2Mk_eq_zero_iff]
-      refine ⟨fun i j =>
-        contMultIntEquivLocConst (U i ⊓ U j) (Additive.ofMul (oneCochainIntOverlapFn α i j)), ?_⟩
-      funext i j k; ext ⟨x, ⟨hi, hj⟩, hk⟩
-      let T : Opens X := U i ⊓ U j ⊓ U k
-      let pt : T := ⟨x, ⟨hi, hj⟩, hk⟩
-      let a : T ⟶ U i := homOfLE ((inf_le_left : T ≤ U i ⊓ U j).trans inf_le_left)
-      let b : T ⟶ U j := homOfLE ((inf_le_left : T ≤ U i ⊓ U j).trans inf_le_right)
-      let d : T ⟶ U k := homOfLE (inf_le_right : T ≤ U k)
-      have h := congrArg (fun F : (contPresheaf X (Multiplicative ℤ)).obj (op T) =>
-        Multiplicative.toAdd (sec F pt)) (hα i j k a b d)
-      change Multiplicative.toAdd (sec (c₂.ev i j k a b d) pt) =
-        Multiplicative.toAdd
-          (sec (c₁.ev i j k a b d) pt *
-            (sec (α.ev i j a b) pt * sec (α.ev j k b d) pt * (sec (α.ev i k a d) pt)⁻¹)) at h
-      rw [toAdd_mul, toAdd_mul, toAdd_mul, toAdd_inv,
-        sec_twoCochainInt_ev_eq c₂.toTwoCochain i j k a b d pt,
-        sec_twoCochainInt_ev_eq c₁.toTwoCochain i j k a b d pt,
-        sec_oneCochainInt_ev_eq α i j a b pt,
-        sec_oneCochainInt_ev_eq α j k b d pt,
-        sec_oneCochainInt_ev_eq α i k a d pt] at h
-      simp only [cechD1_apply]
-      change Multiplicative.toAdd (oneCochainIntOverlapFn α i j ⟨x, hi, hj⟩) +
-          Multiplicative.toAdd (oneCochainIntOverlapFn α j k ⟨x, hj, hk⟩) -
-          Multiplicative.toAdd (oneCochainIntOverlapFn α i k ⟨x, hi, hk⟩) =
-        Multiplicative.toAdd (twoCochainIntOverlapFn c₂.toTwoCochain i j k ⟨x, ⟨hi, hj⟩, hk⟩) -
-          Multiplicative.toAdd (twoCochainIntOverlapFn c₁.toTwoCochain i j k ⟨x, ⟨hi, hj⟩, hk⟩)
-      linarith)
-  invFun := Quotient.lift
-    (fun c => (cechTwoCocycleIntToTwoCocycle c).class)
-    (by
-      intro c₁ c₂ hrel
-      have hmem : -c₁ + c₂ ∈ CechTwoCoboundary U ℤ :=
-        QuotientAddGroup.leftRel_apply.mp hrel
-      obtain ⟨α, hα⟩ := hmem
-      apply Quot.sound
-      refine ⟨{ ev := fun i j _ a b =>
-                  (Additive.toMul ((contMultIntEquivLocConst (U i ⊓ U j)).symm (α i j))).comp
-                    ⟨Set.inclusion (le_inf a.le b.le), continuous_inclusion _⟩
-                ev_precomp := fun _ _ _ _ _ _ _ => ContinuousMap.ext fun _ => rfl },
-        fun i j k _ a b d => ContinuousMap.ext fun x => ?_⟩
-      have hpt := congrArg
-        (fun f : CechTwoCochain U ℤ => f i j k ⟨x.1, ⟨a.le x.2, b.le x.2⟩, d.le x.2⟩)
-        (congrArg Subtype.val hα)
-      simp only [cechD1ToCocycle, AddMonoidHom.coe_mk, ZeroHom.coe_mk, cechD1_apply,
-        AddSubgroup.coe_add, AddSubgroup.coe_neg, Pi.add_apply, Pi.neg_apply,
-        LocConstMap.add_apply, LocConstMap.neg_apply] at hpt
-      apply Multiplicative.toAdd.injective
-      change c₂.1 i j k ⟨x.1, ⟨a.le x.2, b.le x.2⟩, d.le x.2⟩ =
-        c₁.1 i j k ⟨x.1, ⟨a.le x.2, b.le x.2⟩, d.le x.2⟩ +
-          (α i j ⟨x.1, a.le x.2, b.le x.2⟩ + α j k ⟨x.1, b.le x.2, d.le x.2⟩ -
-            α i k ⟨x.1, a.le x.2, d.le x.2⟩)
-      linarith)
-  left_inv := Quot.ind fun c => by
-    change (cechTwoCocycleIntToTwoCocycle (twoCocycleToCechTwoCocycleInt c)).class = c.class
-    apply congrArg TwoCocycle.class
-    apply twoCocycle_ext
-    ext i j k T a b d
-    apply ContinuousMap.ext
-    intro x
-    have hT : T ≤ U i ⊓ U j ⊓ U k := le_inf (le_inf a.le b.le) d.le
-    have e := c.ev_precomp i j k (homOfLE hT)
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k))
-    exact congrArg (fun F : (contPresheaf X (Multiplicative ℤ)).obj (op T) => sec F x) e
-  right_inv q := Quotient.inductionOn q fun c => by
-    apply congrArg (cechH2Mk U ℤ)
-    ext i j k x
-    rfl
-
-theorem cechGerbeH2IntEquivCechH2_one (U : I → Opens X) :
-    cechGerbeH2IntEquivCechH2 U 1 = 0 := by
-  change cechH2Mk U ℤ (twoCocycleToCechTwoCocycleInt TwoCocycle.one) = 0
-  have hzero : twoCocycleToCechTwoCocycleInt (U := U) TwoCocycle.one = 0 := by
-    ext i j k x
-    rfl
-  rw [hzero, map_zero]
-
-theorem cechGerbeH2IntEquivCechH2_eq_zero_iff {U : I → Opens X}
-    (z : H2 U (contPresheaf X (Multiplicative ℤ))) :
-    cechGerbeH2IntEquivCechH2 U z = 0 ↔ z = 1 := by
-  rw [← cechGerbeH2IntEquivCechH2_one U]
-  exact (cechGerbeH2IntEquivCechH2 U).apply_eq_iff_eq
-
-/-- Additive Čech first Chern class in `CechH2 U ℤ` of a principal $U(1)$-transition cocycle on a
-good-overlap cover `U`. -/
-noncomputable def principalCircleChernOnCocycle {U : I → Opens X} (hU : IsGoodOverlapCover U)
-    (c : TransitionCocycle U _root_.Circle) : CechH2 U ℤ :=
-  cechGerbeH2IntEquivCechH2 U
-    (chernH2OfGoodOverlapCover hU (circleTransitionEquivOneCocycle U c))
-
-theorem principalCircleChernOnCocycle_one {U : I → Opens X} (hU : IsGoodOverlapCover U) :
-    principalCircleChernOnCocycle hU 1 = 0 := by
-  rw [principalCircleChernOnCocycle, cechGerbeH2IntEquivCechH2_eq_zero_iff]
-  unfold chernH2OfGoodOverlapCover
-  rw [chernH2_eq_one_iff]
-  refine ⟨{ ev := fun _ _ _ _ _ => 1
-            ev_precomp := fun _ _ _ _ _ _ _ => rfl
-            ev_trans := fun _ _ _ _ _ _ _ => mul_one 1 }, ?_⟩
-  intro _ _ T _ _
-  exact map_one ((expExtension X).π.app (op T)).hom
-
-theorem principalCircleChernOnCocycle_mul {U : I → Opens X} (hU : IsGoodOverlapCover U)
-    (c₁ c₂ : TransitionCocycle U _root_.Circle) :
-    principalCircleChernOnCocycle hU (c₁ * c₂) =
-      principalCircleChernOnCocycle hU c₁ + principalCircleChernOnCocycle hU c₂ := by
-  let γ₁ := circleTransitionEquivOneCocycle U c₁
-  let γ₂ := circleTransitionEquivOneCocycle U c₂
-  let ξ₁ := nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ₁
-  let ξ₂ := nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ₂
-  have hξ₁ : IsRealLift γ₁ ξ₁ := isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ₁
-  have hξ₂ : IsRealLift γ₂ ξ₂ := isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ₂
-  have hmul_eq : circleTransitionEquivOneCocycle U (c₁ * c₂) =
-      mulOneCocycle contPresheaf_comm γ₁ γ₂ := by
-    apply oneCocycle_ext
-    ext i j T a b
-    rfl
-  let ξ₁₂ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U := ξ₁ * ξ₂
-  have hξ₁₂ : IsRealLift (circleTransitionEquivOneCocycle U (c₁ * c₂)) ξ₁₂ := by
-    rw [hmul_eq]
-    intro i j T a b
-    simp only [ξ₁₂, PresheafOfGroups.OneCochain.mul_ev, map_mul, hξ₁ i j a b, hξ₂ i j a b]
-    rfl
-  have hindep : chernH2OfGoodOverlapCover hU (circleTransitionEquivOneCocycle U (c₁ * c₂)) =
-      chernH2 (circleTransitionEquivOneCocycle U (c₁ * c₂)) ξ₁₂ hξ₁₂ :=
-    chernH2OfGoodOverlapCover_eq_chernH2 hU _ ξ₁₂ hξ₁₂
-  dsimp only [principalCircleChernOnCocycle]
-  rw [hindep]
-  change cechH2Mk U ℤ (twoCocycleToCechTwoCocycleInt (chernCocycle _ ξ₁₂ hξ₁₂)) =
-    cechH2Mk U ℤ (twoCocycleToCechTwoCocycleInt (chernCocycle γ₁ ξ₁ hξ₁)) +
-      cechH2Mk U ℤ (twoCocycleToCechTwoCocycleInt (chernCocycle γ₂ ξ₂ hξ₂))
-  rw [← map_add]
-  congr 1
-  ext i j k x
-  have hmul_c := chernClass_mul γ₁ ξ₁ hξ₁ γ₂ ξ₂ hξ₂ i j k
-    (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-    (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-    (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k))
-  have hcoc_eq : (chernCocycle (circleTransitionEquivOneCocycle U (c₁ * c₂)) ξ₁₂ hξ₁₂).ev i j k
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k)) =
-    (chernClass γ₁ ξ₁ hξ₁).ev i j k
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k)) *
-    (chernClass γ₂ ξ₂ hξ₂).ev i j k
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k)) := by
-    rw [← hmul_c]
-    apply (expExtension X).injective
-    have sA := (expExtension X).ι_obstruction (circleTransitionEquivOneCocycle U (c₁ * c₂))
-      ξ₁₂ hξ₁₂ i j k
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k))
-    have sB := (expExtension X).ι_obstruction (mulOneCocycle contPresheaf_comm γ₁ γ₂)
-      (ξ₁ * ξ₂) (fun a₀ b₀ T₀ f₀ g₀ => by
-        simp only [PresheafOfGroups.OneCochain.mul_ev, map_mul, hξ₁ a₀ b₀ f₀ g₀,
-          hξ₂ a₀ b₀ f₀ g₀]; rfl) i j k
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_left))
-      (homOfLE ((inf_le_left : U i ⊓ U j ⊓ U k ≤ U i ⊓ U j).trans inf_le_right))
-      (homOfLE (inf_le_right : U i ⊓ U j ⊓ U k ≤ U k))
-    exact sA.trans sB.symm
-  have hpt := congrArg (fun F : (contPresheaf X (Multiplicative ℤ)).obj (op (U i ⊓ U j ⊓ U k)) =>
-    Multiplicative.toAdd (sec F x)) hcoc_eq
-  exact hpt
-
-/-- **Gauge Invariance on Good Covers:**
-Gauge-equivalent principal $U(1)$-transition cocycles on a good cover `U` induce identical first
-Chern classes in `CechH2 U ℤ`. -/
-theorem principalCircleChernOnCocycle_gauge_inv {U : I → Opens X} (hU : IsGoodCover U)
-    {c₁ c₂ : TransitionCocycle U _root_.Circle} (hg : GaugeEquiv c₁ c₂) :
-    principalCircleChernOnCocycle hU.2 c₁ = principalCircleChernOnCocycle hU.2 c₂ := by
-  obtain ⟨h, hh⟩ := hg
-  choose s hs using fun i : I =>
-    exists_continuous_realLift_of_nonempty_contractible (hU.1 i) (h i)
-  let sSec : ∀ i : I, (contPresheaf X (Multiplicative ℝ)).obj (op (U i)) := fun i =>
-    (⟨fun x => Multiplicative.ofAdd (s i x), continuous_ofAdd.comp (s i).continuous⟩ :
-      C(U i, Multiplicative ℝ))
-  let γ₁ := circleTransitionEquivOneCocycle U c₁
-  let γ₂ := circleTransitionEquivOneCocycle U c₂
-  let ξ₁ := nullHomotopicRealLift hU.2.hasNullHomotopicOverlaps γ₁
-  have hξ₁ : IsRealLift γ₁ ξ₁ := isRealLift_nullHomotopicRealLift hU.2.hasNullHomotopicOverlaps γ₁
-  have hconj : ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j),
-      γ₂.ev i j a b =
-        (expExtension X).π.app (op T) ((contPresheaf X (Multiplicative ℝ)).map a.op (sSec i)) *
-          γ₁.ev i j a b *
-          ((expExtension X).π.app (op T)
-            ((contPresheaf X (Multiplicative ℝ)).map b.op (sSec j)))⁻¹ := by
-    intro i j T a b
-    apply ContinuousMap.ext
-    intro x
-    change c₂.g i j ⟨x.1, a.le x.2, b.le x.2⟩ =
-      _root_.Circle.exp (s i ⟨x.1, a.le x.2⟩) * c₁.g i j ⟨x.1, a.le x.2, b.le x.2⟩ *
-        (_root_.Circle.exp (s j ⟨x.1, b.le x.2⟩))⁻¹
-    rw [hs i ⟨x.1, a.le x.2⟩, hs j ⟨x.1, b.le x.2⟩, hh i j x.1 (a.le x.2) (b.le x.2)]
-  have heq : chernH2OfGoodOverlapCover hU.2 γ₂ = chernH2OfGoodOverlapCover hU.2 γ₁ := by
-    rw [chernH2OfGoodOverlapCover_eq_chernH2 hU.2 γ₂ (conjLift ξ₁ sSec)
-      (isRealLift_conjLift γ₁ ξ₁ hξ₁ sSec γ₂ hconj)]
-    unfold chernH2OfGoodOverlapCover
-    apply congrArg TwoCocycle.class
-    apply twoCocycle_ext
-    ext i j k T a b d
-    exact congrArg (fun F => F.ev i j k a b d)
-      (chernClass_conj γ₁ ξ₁ hξ₁ sSec γ₂ hconj)
-  dsimp only [principalCircleChernOnCocycle]
-  rw [heq]
-
-/-- **Principal $U(1)$-Bundle First Chern Connecting Homomorphism (`principalCircleChernCechH2Hom`,
-Bean `qou-bvxd` 4c):**
-Canonical group homomorphism `δ : Ȟ¹(U; U(1)) →+ Ȟ²(U; ℤ)` on any good cover `U`, agreeing
-with `CechChernClass.chernClass`. -/
-noncomputable def principalCircleChernCechH2Hom {U : I → Opens X} (hU : IsGoodCover U) :
-    Additive (CechH1 U _root_.Circle) →+ CechH2 U ℤ where
-  toFun a := Quotient.liftOn (Additive.toMul a)
-    (principalCircleChernOnCocycle hU.2)
-    (fun _ _ hg => principalCircleChernOnCocycle_gauge_inv hU hg)
-  map_zero' := principalCircleChernOnCocycle_one hU.2
-  map_add' a₁ a₂ := by
-    change Quotient.liftOn (Additive.toMul a₁ * Additive.toMul a₂)
-        (principalCircleChernOnCocycle hU.2) _ =
-      Quotient.liftOn (Additive.toMul a₁) (principalCircleChernOnCocycle hU.2) _ +
-        Quotient.liftOn (Additive.toMul a₂) (principalCircleChernOnCocycle hU.2) _
-    exact Quotient.inductionOn₂ (Additive.toMul a₁) (Additive.toMul a₂) fun c₁ c₂ =>
-      principalCircleChernOnCocycle_mul hU.2 c₁ c₂
-
-@[simp] theorem principalCircleChernCechH2Hom_mk {U : I → Opens X} (hU : IsGoodCover U)
-    (c : TransitionCocycle U _root_.Circle) :
-    principalCircleChernCechH2Hom hU (Additive.ofMul (CechH1.mk c)) =
-      principalCircleChernOnCocycle hU.2 c := rfl
-
-/-- Composition of `principalCircleChernCechH2Hom` into the cover-independent filtered colimit
-group `CechH2Colim X ℤ`. -/
-noncomputable def principalCircleChernColimHom {U : I → Opens X} (hU : IsGoodCover U)
-    (hcov : ∀ x : X, ∃ i : I, x ∈ U i) :
-    Additive (CechH1 U _root_.Circle) →+ CechH2Colim X ℤ :=
-  (CechH2Colim.toCechH2Colim U hcov).comp (principalCircleChernCechH2Hom hU)
-
-/-- **Exactness at `Ȟ¹(U; U(1))` (`principalCircleChernCechH2Hom_eq_zero_iff`, Bean `qou-bvxd` 4a & 4c):**
-On a good cover `U`, a principal $U(1)$-bundle class `[c] ∈ CechH1 U Circle` has vanishing first
-Chern class in `CechH2 U ℤ` **if and only if** `c` lifts to a real `TransitionCocycle U (Multiplicative ℝ)`. -/
-theorem principalCircleChernCechH2Hom_eq_zero_iff {U : I → Opens X} (hU : IsGoodCover U)
-    (c : TransitionCocycle U _root_.Circle) :
-    principalCircleChernCechH2Hom hU (Additive.ofMul (CechH1.mk c)) = 0 ↔
-      ∃ η : TransitionCocycle U (Multiplicative ℝ),
-        ∀ (i j : I) (x : (U i ⊓ U j : Opens X)),
-          _root_.Circle.exp (Multiplicative.toAdd (η.g i j x)) = c.g i j x := by
-  rw [principalCircleChernCechH2Hom_mk, principalCircleChernOnCocycle,
-    cechGerbeH2IntEquivCechH2_eq_zero_iff, chernH2OfGoodOverlapCover, chernH2_eq_one_iff]
-  constructor
-  · rintro ⟨η', hη'⟩
-    refine ⟨(transitionCocycleEquivOneCocycle U (Multiplicative ℝ)).symm η', fun i j x => ?_⟩
-    have h := congrArg (fun F : C((U i ⊓ U j : Opens X), _root_.Circle) => F x)
-      (hη' i j (homOfLE inf_le_left) (homOfLE inf_le_right))
-    exact h
-  · rintro ⟨η, hη⟩
-    refine ⟨transitionCocycleEquivOneCocycle U (Multiplicative ℝ) η, fun i j T a b => ?_⟩
-    apply ContinuousMap.ext
-    intro x
-    exact hη i j ⟨x.1, a.le x.2, b.le x.2⟩
 
 end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
+section PrincipalCircleChernBridge
+variable {X : Type} [TopologicalSpace X] {I : Type}
+
+/-- Located-cut certificate routing `nullHomotopicRealLift`: its induced integer Čech 2-cocycle
+class agrees with `chernH2 γ ξ hξ` for every real lift `(ξ, hξ)`, and on every triple overlap point
+`x ∈ U i ⊓ U j ⊓ U k` its exact integer 2-cocycle value converges as a constant rational sequence
+cut (`QOU.Core.CutLimit.ConvergesTo`). -/
+def nullHomotopicRealLift_chernCocycle_convergesTo {U : I → Opens X}
+    (hU : IsGoodOverlapCover U)
+    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U) :
+    PLift
+      ((∀ (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
+          (hξ : IsRealLift γ ξ),
+          chernH2 γ (nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
+            (isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ) =
+            chernH2 γ ξ hξ) ∧
+        ∀ (i j k : I) (x : (U i ⊓ U j ⊓ U k : Opens X)),
+          let v : ℤ :=
+            (twoCocycleToCechTwoCocycleInt
+              (chernCocycle γ (nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
+                (isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ))).1 i j k x
+          QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => (v : ℚ)) (v : ℚ)) :=
+  ⟨⟨fun ξ hξ => chernH2OfGoodOverlapCover_eq_chernH2 hU γ ξ hξ,
+    fun _ _ _ _ => QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [sub_self, abs_zero, zero_div]⟩⟩
+
+
+end PrincipalCircleChernBridge
+section HomotopyLift
+
+end HomotopyLift
 
 end CechChernGoodCoverLift

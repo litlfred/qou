@@ -76,7 +76,7 @@ def main():
     print()
 
     # Scan: R_meson = 1 + c × param^k for integer c, various params and powers
-    best_err = 1.0
+    best_err = mpf(1)
     best_formula = ""
     best_pred = mpf(0)
     results = []
@@ -84,7 +84,7 @@ def main():
     for pname, pval in params.items():
         for k in range(1, 8):
             pk = pval ** k
-            if float(fabs(pk)) < 1e-20:
+            if fabs(pk) < mpf("1e-20"):
                 continue
             c_exact = residual / pk
             c_int = round(float(c_exact))
@@ -93,10 +93,10 @@ def main():
 
             R = 1 + c_int * pk
             pred = base * R
-            err_ppm = float(fabs(pred - target) / target * 1e6)
+            err_ppm = fabs(pred - target) / target * mpf(10) ** 6
 
             if err_ppm < 200:
-                results.append((pname, k, c_int, err_ppm, float(pred)))
+                results.append((pname, k, c_int, err_ppm, pred))
                 if err_ppm < best_err:
                     best_err = err_ppm
                     best_formula = f"1 + {c_int}·{pname}^{k}"
@@ -113,14 +113,14 @@ def main():
             for p2name, p2val in params.items():
                 for k2 in range(k1, 6):
                     pk2 = p2val ** k2
-                    if float(fabs(pk2)) < 1e-20:
+                    if fabs(pk2) < mpf("1e-20"):
                         continue
                     c2 = round(float(r1 / pk2))
                     if c2 == 0:
                         continue
                     R = 1 + c1 * pk1 + c2 * pk2
                     pred = base * R
-                    err_ppm = float(fabs(pred - target) / target * 1e6)
+                    err_ppm = fabs(pred - target) / target * mpf(10) ** 6
                     if err_ppm < best_err:
                         best_err = err_ppm
                         best_formula = f"1 + {c1}·{p1name}^{k1} + {c2}·{p2name}^{k2}"
@@ -129,20 +129,20 @@ def main():
     results.sort(key=lambda x: x[3])
     print("Top single-term corrections (< 200 ppm):")
     for pname, k, c, err, pred in results[:10]:
-        print(f"  1 + {c:+d}·{pname}^{k}: pred={pred:.10f} err={err:.1f} ppm")
+        print(f"  1 + {c:+d}·{pname}^{k}: pred={float(pred):.10f} err={float(err):.1f} ppm")
 
     print(f"\n★ BEST: R = {best_formula}")
     print(f"  pred = {float(best_pred):.10f}")
-    print(f"  err  = {best_err:.1f} ppm")
+    print(f"  err  = {float(best_err):.1f} ppm")
 
     wb.set_description(
         f"Meson tower correction probe. Base (q⁵−q⁻⁵)×(9/5)² = {float(base):.6f} "
-        f"at 290 ppm. Best correction: R = {best_formula} at {best_err:.1f} ppm."
+        f"at 290 ppm. Best correction: R = {best_formula} at {float(best_err):.1f} ppm."
     )
-    wb.add_data("base", {"value": str(float(base)), "err_ppm": float(residual * 1e6)})
-    wb.add_data("best", {"formula": best_formula, "err_ppm": best_err})
-    wb.add_data("parameters", {k: str(float(v)) for k, v in params.items()})
-    wb.add_assertion("correction_improves", computed=best_err, expected=0, tolerance=290,
+    wb.add_data("base", {"value": mp.nstr(base, 30), "err_ppm": mp.nstr(residual * mpf(10) ** 6, 30)})
+    wb.add_data("best", {"formula": best_formula, "err_ppm": mp.nstr(best_err, 30)})
+    wb.add_data("parameters", {k: mp.nstr(v, 30) for k, v in params.items()})
+    wb.add_assertion("correction_improves", computed=mp.nstr(best_err, 30), expected="0", tolerance="290",
                      source="Tower correction beats base formula")
     wb.save()
 

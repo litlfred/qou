@@ -1,0 +1,294 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "zh",
+ "official": false,
+ "note": "Refresh 2026-12-16 (Ch 21 Gödel–Lawvere–Turing–Hochschild spine & Ch 6 repatriated Hasse–Weil blocks): 13 headline theorems, propositions, definitions, conjectures, and remarks across ar, es, fr, ru, zh. Machine translations by agents, back-translated blind by Sibling W7 (TOOLS_USED: send_message only, 0 repo files read) seeing only target-language text, adjudicated against English (3 terminology drifts fixed and re-verified blind in pass 2: ru G01 counting vs countable rings, ru G05 target-bit vs target-qubit, zh G07 Jones–Wenzl level r vs order r). Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/information-theory/graded-observational-completeness.md",
+   "line": 1,
+   "segment": "G01",
+   "locale": "zh",
+   "backTranslation": "Consider a discrete reversible cellular universe $(S, \\mathrm{step})$ instantiated by a local Hecke gate algebra, paired with an observational precision tower $\\mathcal{T} = \\{(\\mathrm{Stage}_N, \\pi_N : \\mathrm{Stage}_{N+1} \\to \\mathrm{Stage}_N)\\}_{N \\in \\mathbb{N}}$, which may arise either from light-cone jet truncations or from coherent transcriptions $\\tau_N : \\mathcal{A} \\to R_N$ — transcribing the physical :refterm[aether]{#aether} $\\mathcal{A}$ into a projective tower of commutative counting rings $\\pi_N : R_{N+1} \\twoheadrightarrow R_N$. Four structural laws govern observation, intentional back-action, and logical completeness over $\\mathcal{T}$:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon.md",
+   "line": 4,
+   "segment": "G02",
+   "locale": "zh",
+   "backTranslation": "$e \\colon \\mathbb{N} \\twoheadrightarrow P$ provides a surjective enumeration (the :refterm[braid group]{#braid-group} on finitely many strands is countable).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.md",
+   "line": 1,
+   "segment": "G03",
+   "locale": "zh",
+   "backTranslation": "Time relative to the observer and causal acyclicity. In the QOU formalism, time is not an absolute background coordinate, but is measured operationally relative to an observer: a time interval counts the number of discrete crossing applications needed to advance the state space from one configuration to the next. Since every crossing clock-tick strictly increments the writhe degree on braid words and on the braid group $B_n$ (<a0>crossing-application chains</a0>), the precedence relation is well-founded and admits no closed causal loops (<a1>no closed causal chains</a1>), ruling out fixed-level self-referential causal cycles prior to introducing any continuum metric.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.md",
+   "line": 1,
+   "segment": "G04",
+   "locale": "zh",
+   "backTranslation": "Let $R$ be a commutative ring, and let $q \\in R^\\times$ be an invertible element (unit) satisfying $q - 1 \\in R^\\times$, with reduced Planck step $\\hbar_q = (q - 1)q^{-1}$ and <a0>Planck time</a0> $t_P(q) = q(q - 1)^{-1}$. Under the discrete Reeb circuit relation $n_R \\cdot \\hbar_q = 1$ (across a unit Reeb circuit, each phase increment $\\hbar_q$ corresponds to one $f_q$-iteration), $\\hbar_q$ is a unit of $R$, and the circuit step count satisfies",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/substrate-computation.md",
+   "line": 1,
+   "segment": "G05",
+   "locale": "zh",
+   "backTranslation": "Discrete time at the Planck scale replaces continuum differential equations with algebraic gate schedules in the Iwahori–Hecke algebra $H_n(q)$. Under the rank-two Ocneanu–Jones Markov weight $z = q^3/(q^2 + 1)$ of <a0>Toffoli LP-dual stability</a0>, the off-diagonal target-flip amplitudes are rational functions of the :refterm[aether parameter]{#aether-parameter} $q$ in $\\mathbb{Q}(q)$, with no square-root branch:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical.md",
+   "line": 1,
+   "segment": "G06",
+   "locale": "zh",
+   "backTranslation": "On a closed Riemannian $3$-manifold, a conformal change of the metric maps any nowhere-vanishing stationary Euler field to the Reeb vector field $R_\\alpha$ of a contact form. There exists such a Reeb field whose first-return map simulates an arbitrary Turing machine. Consequently, the orbit (reachability) problem for its flow is undecidable: no algorithm can decide whether the orbit passing through a given point ever enters a given region.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/flw-jones-wenzl-density.md",
+   "line": 1,
+   "segment": "G07",
+   "locale": "zh",
+   "backTranslation": "Let $q \\in \\mathbb{C}^\\times$ satisfy $|q| = 1$ and $q^2 = e^{2\\pi i / r}$ (for an integer $r \\ge 5$), so that the two-strand Hecke generator carries the unitary eigenvalues $q$ and $-q^{-1}$. Consider the unitary Temperley–Lieb braid representation $\\rho_q \\colon B_n \\to \\mathrm{End}(V^{\\otimes n})$ and its decomposition into irreducible Jones–Wenzl direct summands $W_\\lambda$ (at level $r$). Then:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Initial draft had 阶数 $r$ ('order $r$'); fixed to 层级 $r$ ('level $r$') after pass 1 and re-verified blind in pass 2. Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/quantum-computational-universality.md",
+   "line": 1,
+   "segment": "G08",
+   "locale": "zh",
+   "backTranslation": "Let $\\beta \\in B_n$ be a braid on $n$ strands with $c = 3N$ crossings encoding a reversible circuit composed of $N$ Toffoli gates, and let $P_L(q)$ be the skein polynomial of its closure $L = \\hat{\\beta}$, whose Laurent degree span is controlled by a linear upper bound in $c$. It is conjectured that real-$q$ reversible braid dynamics connects to root-of-unity unitary quantum computation via the following three-part descent bridge:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.md",
+   "line": 1,
+   "segment": "G09",
+   "locale": "zh",
+   "backTranslation": "Let $R$ be a commutative ring, and let $A$ be an associative $R$-algebra with commutator $R$-submodule $[A, A] = \\mathrm{span}_R\\{ab - ba \\mid a, b \\in A\\}$ and degree-zero Hochschild homology (cocenter) $HH_0(A) = A / [A, A]$. Call an $R$-linear functional $\\tau \\colon A \\to R$ cyclic if $\\tau(ab) = \\tau(ba)$ holds for all $a, b \\in A$. Then:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
+   "line": 1,
+   "segment": "G10",
+   "locale": "zh",
+   "backTranslation": "Let $\\mathcal{O} = (S, \\mathrm{step}, \\mathrm{obs}, s_\\star, \\ell)$ be a length-filtered observation system with state space $S$, single-step reduction $\\mathrm{step} \\colon S \\to S$, observable readout $\\mathrm{obs} \\colon S \\to V$, target normal form $s_\\star \\in S$, and complexity filtration $\\ell \\colon S \\to \\mathbb{N}$. Call a cost function $g \\colon \\mathbb{N} \\to \\mathbb{N}$ of level $0$ (polynomially bounded) if $g(n) \\le C n^k + C$ (for some constants $C, k \\in \\mathbb{N}$); and of level $\\ge 1$ (superpolynomial) if for all $C, k \\in \\mathbb{N}$ there exists $n > 0$ such that $C n^k < g(n)$. Then:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.md",
+   "line": 1,
+   "segment": "G11",
+   "locale": "zh",
+   "backTranslation": "Defining <a0>quantum entropy</a0> as $S_q(U) = -\\partial F_q / \\partial T|_{V_q}$ (defined over the multisite divided-power partition function of <a1>quantum pressure</a1>) places Landauer's bit-erasure work \\cite{landauer1970,bennett1973} on an exact thermodynamic foundation, while distinguishing macroscopic ensemble coarse-graining from microscopic reversible braid steps:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md",
+   "line": 1,
+   "segment": "H01",
+   "locale": "zh",
+   "backTranslation": "The :defterm[local $q$-zeta function]{#local-q-zeta-function} (corresponding to Bring's curve $\\mathcal{B}$) is the generating function of point counts over finite extensions:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md",
+   "line": 1,
+   "segment": "H02",
+   "locale": "zh",
+   "backTranslation": "Conditional on the Weil data. Let $Z$ be the local $q$-zeta function (corresponding to a smooth projective geometrically irreducible curve over $\\mathbb{F}_q$) — specifically, assume that the functional equation pairs each Frobenius eigenvalue $\\alpha_i$ with $q/\\alpha_i$, and that the Castelnuovo–Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$ gives $|\\alpha_i|^2 \\le q$. Then the eight fundamental eigenvalues of the Frobenius endomorphism satisfy",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, Conditional, conjectured, open), mathematical hypothesis, quantifier, number, math span, :refterm/:defterm #id anchor, citation, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "bib_key": "hatcher2002",
+  "author": "Allen Hatcher",
+  "exposition_exemplars": [
+    {
+      "locator": "Chapter 1, opening (p. 21)",
+      "role": "chapter overview: hook and central object",
+      "text": "Algebraic topology can be roughly defined as the study of techniques for forming algebraic images of topological spaces. [...] This first chapter introduces one of the simplest and most important functors of algebraic topology, the fundamental group, which creates an algebraic image of a space from the loops in the space, the paths in the space starting and ending at the same point.",
+      "quoted_by": "skills/local/section-overview.md"
+    },
+    {
+      "locator": "Chapter 1, \"The Idea of the Fundamental Group\" (pp. 21-22)",
+      "role": "intuition before formalism, from a concrete picture",
+      "text": "To get a feeling for what the fundamental group is about, let us look at a few preliminary examples before giving the formal definitions. Consider two linked circles A and B in R^3 [...] At least that is what intuition suggests, and the fundamental group will give a way of making this intuition mathematically rigorous.",
+      "quoted_by": "skills/local/section-overview.md"
+    }
+  ]
+}

@@ -107,7 +107,6 @@ theorem qHilbert_nondegenerate {p : K} (hp0 : IsUnit p) (hu : ∀ m : ℕ, IsUni
     (n : ℕ) (c : ℕ → K)
     (h : ∀ i ≤ n, ∑ j ∈ range (n + 1), c j * Ring.inverse (1 - p ^ (i + j + 1)) = 0) :
     ∀ j ≤ n, c j = 0 := by
-  classical
   have hinj := pow_injective_of_not_root hp0.ne_zero (not_root_of_isUnit_one_sub hu)
   -- Step 1: the numerator vanishes.
   have hN : lagNum p n c = 0 := by

@@ -14,7 +14,8 @@ its A - 1 inter-nucleon connectors (the construction of
 for A = 2, 3, 4 and for both intra-nucleon orderings ("borromean", the ruled
 one, and "grouped"). Consequence: the log-ratio bond
 E0 * ln(S_off/S_on) / (A - 1) = -E0 ln z is the same for every A and either
-ordering, and equals the chain bond of `bpp_a_dependence_bound_probe.py`.
+ordering, and equals the chain bond of `bpp_a_dependence_bound_probe.py`
+(retired to fsh-guts 2026-12-24).
 
 Why (cited, not derived here): Sum_lambda y_lambda chi^lambda is the Ocneanu
 Markov trace, and each connector closes two blocks by one crossing, a connected
@@ -109,7 +110,10 @@ def main() -> int:
     wb.add_data("z", mp.nstr(z, 30))
     wb.add_data("chain_bond_MeV", mp.nstr(chain_bond, 25))
     wb.add_data("rows", rows)
-    out = wb.save()
+    import q_parameter as _qp  # the anchor Q_MP was resolved under
+    _a = "muon" if _qp._anchor in ("ideal", "muon") else "proton"
+    out = wb.save({"q0Anchor": _a, "q0Value": mp.nstr(Q_MP, 50, strip_zeros=False),
+                   "q0AnchorReason": "evaluates at q_parameter.Q_MP"})
     print(f"\n  witness: {out}")
     return 0
 

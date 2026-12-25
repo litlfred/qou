@@ -1,29 +1,29 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T19:12:22.230134+00:00",
-  "commitSha": "e08ddb48ba3b1e7ee94bafdd365730c793cecc0b",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T13:44:43.202315+00:00",
+  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "assertions": [
     {
       "name": "phi_quasi_periodicity",
-      "computed": 5.347498919704711e-71,
-      "expected": 0.0,
+      "computed": "5.34749891970471107345338146843144049330169937803627274720073e-71",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-25",
       "source": "G1: Φ(z−τ;τ)=(1−e(z))Φ(z;τ) max rel err over 3 pts"
     },
     {
       "name": "I00_eps_independence",
-      "computed": 3.1811504278560277e-23,
-      "expected": 0.0,
+      "computed": "3.18115042785602756603787486873966517032457344507973529365498e-23",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-15",
       "source": "G2: I_{0,0} independent of contour tilt ε∈{0.04..0.20}"
     },
     {
       "name": "I00_phase_matches_ggm_factorization",
-      "computed": 1.1745506142181496e-32,
-      "expected": 0.0,
+      "computed": "1.17455061421814960824007544691237082389376461639204586339763e-32",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-20",
       "source": "G3: Im(I_FW/Z_GGM)/|ratio|→0 — same analytic object"
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "fivetwo-ak-state-integral",
   "scriptFile": "fivetwo_ak_state_integral.py",
-  "scriptHash": "eb3260800e7d",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "998f27c0a045",
+  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -108,7 +105,7 @@
     ],
     "crosscheck_delta": {
       "g1_phi_quasiperiodicity_relerr": "5.3475e-71",
-      "g2_eps_independence_spread": "3.1811504278560277e-23",
+      "g2_eps_independence_spread": "3.18115e-23",
       "g3_phase_residual_im_over_abs": "1.17455e-32",
       "interpretation": "G3 phase residual → 0 confirms I_{0,0}^{FW} equals the corpus GGM H-series state integral up to a real τ-dependent Jacobian; that Jacobian's closed form + the exact ℤ[q^±] Stokes prefactor of FW Thm 1.4 are the bean-filed GAPs."
     },

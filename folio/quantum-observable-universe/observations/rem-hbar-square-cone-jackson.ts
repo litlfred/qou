@@ -4,11 +4,12 @@ export default remark({
   label: "rem:hbar-square-cone-jackson",
   title: "The factor $1/\\hbar_q^2$ as a double Jackson sum of angular momentum over the connector's cone",
   interprets: "conj:muon-lepton-relation",
-  uses: ["conj:muon-lepton-relation", "rem:vol41-from-connector", "rem:cal2-carrier-stokes-relation", "def:aether-parameter"],
+  uses: ["conj:muon-lepton-relation", "rem:vol41-from-connector", "rem:cal2-carrier-stokes-relation", "def:aether-parameter", "prop:cone-sum-figure-eight-volume"],
   lean: { ref: "qou:QOU.MassTheory.ConeJacksonVolume.cone_double_telescope" },
-  cites: ["zagier-dilogarithm", "thurston1978"],
-  tags: ["cal-2", "muon", "jackson-derivative", "angular-momentum", "punctured-torus-bundle", "open-derivation"],
+  cites: ["thurston1978"],
+  tags: ["cal-q", "muon", "jackson-derivative", "angular-momentum", "punctured-torus-bundle", "open-derivation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The facts about $D$ that were cited are now proved in prop:cone-sum-figure-eight-volume." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"Three facts are cited, not proved here.\" and \"Every step above is proved in Lean except the three cited facts about $D$ and the identification of the connector's bundle.\"" },
     {
       kind: "status",

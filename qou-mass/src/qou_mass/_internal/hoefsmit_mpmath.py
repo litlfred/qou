@@ -148,7 +148,10 @@ def _extract_coo_exact(M, dim: int) -> list[tuple[int, int, object]]:
         coo = M.tocoo()
         return [(int(r), int(c), v)
                 for r, c, v in zip(coo.row, coo.col, coo.data) if v != 0]
+    # mpmath 1.3 stores the entries as `_matrix__data`, 1.4 as `_data`.
     data = getattr(M, "_matrix__data", None)
+    if data is None and isinstance(M, mp.matrix):
+        data = getattr(M, "_data", None)
     if isinstance(data, dict):
         return [(int(i), int(j), v) for (i, j), v in data.items() if v != 0]
     if hasattr(M, "shape") and hasattr(M, "dtype") and hasattr(M, "nonzero"):

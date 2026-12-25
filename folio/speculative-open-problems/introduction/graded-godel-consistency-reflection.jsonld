@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-graded-godel-consistency-reflection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:graded-godel-consistency-reflection",
+  "kind": "remark",
+  "title": "Lawvere diagonalisation, degree-zero jet horizons, and stratified Gödel consistency reflection",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-causal-writhe-and-tarski-decidability",
+    "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
+    "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
+  ],
+  "cites": [
+    "references/goedel1931",
+    "references/lawvere1969"
+  ],
+  "tags": [
+    "goedel-incompleteness",
+    "consistency",
+    "lawvere-diagonal",
+    "jet-horizon",
+    "cellular-automata",
+    "rung-0"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.GradedGodelCompletenessAndInnerOuterCA",
+  "text": "graded-godel-consistency-reflection.md",
+  "provenance": "authored"
+}

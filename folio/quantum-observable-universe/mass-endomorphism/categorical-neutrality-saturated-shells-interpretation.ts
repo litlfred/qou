@@ -16,10 +16,11 @@ export default remark({
     "conj:categorical-neutrality-saturated-shells",
     "prop:hoefsmit-seminormal-form",
     "rem:phi-n-global-section",
-    "conj:atom-knot-mass-derivation",
+    "conj:atom-word-mass-derivation",
   ],
-  cites: ["geckpfeiffer2000", "mathas1999", "ame2020"],
+  cites: ["geckpfeiffer2000", "mathas1999"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qou-lrf1: \"Numerical verification at k = 3, …, 10 confirms the shell pattern at the magic value n = 8\" and \"Numerical witnesses at k = 3, …, 10 support the saturation condition\" are withdrawn: the computation is of the full-twist eigenvalue, which is a theorem, and Φ_n is not constructed. The sentence on the +0.74 correlation with the AME residual is moved here: \"Empirically, the GS-filtration Term 6 plus a magic-pair operator correction captures the magic-shell signal, correlating at +0.74 to the AME residual.\"" },
     {
       kind: "note",
       date: "2026-08-08",

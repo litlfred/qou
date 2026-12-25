@@ -45,7 +45,7 @@ The corpus places the elliptic factor of the Jacobian of Bring's curve in the `�
 the colour cover is a curve in that same class. It does not construct a map from Bring's curve to
 the colour cubic.
 
-Base ring §7c: `CommRing` identities, plus `Field` corollaries.
+Base ring §7c: `CommRing` identities and unit-denominator corollaries.
 
 -- Ref: [leitner2026] computations/probes/colour_cubic_braid_monodromy_probe.py
 -/
@@ -138,39 +138,48 @@ theorem inverse_forward_cross_zw (X z w : R) :
 
 end Generic
 
-section Field
+section Units
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The forward map lands on `E`.** Over any field, a point of `h₃ = 0` off the line `L = 0`
-maps to a point of `y² + xy + y = x³ − x − 2`. -/
-theorem weier_of_colour {X z w : K} (h : colourCubicHom X z w = 0) (hL : lineL X z w ≠ 0) :
-    weier (numX X z w / lineL X z w) (numY X z w / lineL X z w ^ 2) = 0 := by
+/-- **The forward map lands on `E`.** Over any commutative ring, a point of `h₃ = 0` where
+`lineL X z w` is a unit `L` maps to a point of `y² + xy + y = x³ − x − 2`. -/
+theorem weier_of_colour {X z w : K} (L : Kˣ) (h : colourCubicHom X z w = 0)
+    (hL : (L : K) = lineL X z w) :
+    weier (numX X z w * (↑L⁻¹ : K)) (numY X z w * (↑L⁻¹ : K) ^ 2) = 0 := by
   have key := elliptic_of_colour X z w
   simp only [] at key
-  rw [h, mul_zero] at key
+  rw [h, mul_zero, ← hL] at key
   unfold weier
-  field_simp
-  linear_combination key
+  have hLi : (L : K) * (↑L⁻¹ : K) = 1 := L.mul_inv
+  set P := numX X z w
+  set Q := numY X z w
+  set Li : K := ↑L⁻¹
+  linear_combination
+    Li ^ 4 * key +
+    (-P * Q * Li ^ 3 - Q * ((L : K) * Li + 1) * Li ^ 2 + P ^ 3 * Li ^ 3
+      - P * ((L : K) ^ 2 * Li ^ 2 + (L : K) * Li + 1) * Li
+      - 2 * ((L : K) ^ 3 * Li ^ 3 + (L : K) ^ 2 * Li ^ 2 + (L : K) * Li + 1)) * hLi
 
 /-- **The inverse lands on the colour cubic.** -/
 theorem colour_of_weier {x y : K} (h : weier x y = 0) :
     colourCubicHom (invX x y) (invZ x y) (invW x y) = 0 := by
   rw [colour_of_elliptic, h, mul_zero]
 
-/-- **Forward ∘ inverse = identity on `E`**, where `y ≠ 1` and `5 ≠ 0`. -/
-theorem forward_inverse {x y : K} (h : weier x y = 0) (hy : y ≠ 1) (h5 : (5 : K) ≠ 0) :
-    numX (invX x y) (invZ x y) (invW x y) / lineL (invX x y) (invZ x y) (invW x y) = x ∧
-    numY (invX x y) (invZ x y) (invW x y) / lineL (invX x y) (invZ x y) (invW x y) ^ 2 = y := by
-  have hL : lineL (invX x y) (invZ x y) (invW x y) ≠ 0 := by
-    rw [forward_inverse_L]; exact mul_ne_zero h5 (sub_ne_zero.mpr hy)
+/-- **Forward ∘ inverse = identity on `E`**, wherever `lineL` is a unit `L`
+(for example when `5` and `y − 1` are units, by `forward_inverse_L`). -/
+theorem forward_inverse {x y : K} (L : Kˣ) (h : weier x y = 0)
+    (hL : (L : K) = lineL (invX x y) (invZ x y) (invW x y)) :
+    numX (invX x y) (invZ x y) (invW x y) * (↑L⁻¹ : K) = x ∧
+    numY (invX x y) (invZ x y) (invW x y) * (↑L⁻¹ : K) ^ 2 = y := by
   refine ⟨?_, ?_⟩
-  · rw [div_eq_iff hL, forward_inverse_x]
-  · rw [div_eq_iff (pow_ne_zero 2 hL)]
-    have := forward_inverse_y x y
-    rw [h, mul_zero] at this
-    linear_combination this
+  · rw [forward_inverse_x, ← hL, mul_assoc, L.mul_inv, mul_one]
+  · have hy := forward_inverse_y x y
+    rw [h, mul_zero, sub_eq_zero] at hy
+    rw [hy, ← hL]
+    have hLi : (L : K) * (↑L⁻¹ : K) = 1 := L.mul_inv
+    linear_combination y * ((L : K) * (↑L⁻¹ : K) + 1) * hLi
 
-end Field
+end Units
 
 end QOU.Mass.ColourCubicElliptic

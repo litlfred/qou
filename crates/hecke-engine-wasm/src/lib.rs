@@ -273,19 +273,19 @@ mod tests {
 
     #[test]
     fn markov_z_positive() {
-        assert!(qou_markov_z(1.10998) > 0.0);
+        assert!(qou_markov_z(hecke_engine::gram::Q_0) > 0.0);
     }
 
     #[test]
     fn hecke_h_formula() {
-        let q = 1.10998_f64;
+        let q = hecke_engine::gram::Q_0;
         let h = qou_hecke_h(q);
         assert!((h - (q - 1.0 / q)).abs() < 1e-12);
     }
 
     #[test]
     fn trace_weights_shape() {
-        let s = qou_trace_weights(1.10998);
+        let s = qou_trace_weights(hecke_engine::gram::Q_0);
         let v: Vec<f64> = serde_json::from_str(&s).unwrap();
         assert_eq!(v.len(), 6);
         assert!((v[0] - 1.0).abs() < 1e-12);
@@ -293,7 +293,7 @@ mod tests {
 
     #[test]
     fn gram_matrix_shape() {
-        let s = qou_gram_matrix(1.10998);
+        let s = qou_gram_matrix(hecke_engine::gram::Q_0);
         let m: Vec<Vec<f64>> = serde_json::from_str(&s).unwrap();
         assert_eq!(m.len(), 6);
         for row in &m {
@@ -304,21 +304,23 @@ mod tests {
 
     #[test]
     fn gram_det_finite() {
-        let d = qou_gram_det(1.10998);
-        assert!(d.is_finite() && d.abs() > 1e-30);
+        // Under trace convention D (qou-m7py 2026-08-15), det(G) ≡ 0 identically
+        // over ℚ(q) (see hecke_engine::gram::tests::det_at_q0_is_zero_under_the_correct_trace).
+        let d = qou_gram_det(hecke_engine::gram::Q_0);
+        assert!(d.is_finite() && d.abs() < 1e-12, "expected singular Gram det ≈ 0, got {d}");
     }
 
     #[test]
     fn chi_lambda_braid_identity() {
         // Empty word on partition [3] → 1.0.
-        let chi = qou_chi_lambda_braid("[3]", "[]", 1.10998).unwrap();
+        let chi = qou_chi_lambda_braid("[3]", "[]", hecke_engine::gram::Q_0).unwrap();
         assert!((chi - 1.0).abs() < 1e-12);
     }
 
     #[test]
     fn chi_lambda_braid_empty_shape() {
         // Empty partition → 1.0 by convention.
-        let chi = qou_chi_lambda_braid("[]", "[[1, 1]]", 1.10998).unwrap();
+        let chi = qou_chi_lambda_braid("[]", "[[1, 1]]", hecke_engine::gram::Q_0).unwrap();
         assert!((chi - 1.0).abs() < 1e-12);
     }
 

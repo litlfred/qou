@@ -260,6 +260,26 @@
         "reviewed_at": "2026-12-11T15:36:56.529Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "nucleon_ordering_factorization_statement (nucleon_ordering_factorization.lean, new): under hdecomp (now stated as hypothesis), channel split, scalar products permutation-invariant, equal std traces => equal tr_M. Matches (i)-(iii). Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "ca2c9f4872b6",
+          "ts": "ae263c0e0d0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:rc-independent-review-rv-vol56-2026-12-11 at 2026-12-11T15:36:56.529Z (md hash 7d814653e9b9) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "reviewed_at": "2026-12-11T15:36:56.529Z",
+          "md": "7d814653e9b9"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

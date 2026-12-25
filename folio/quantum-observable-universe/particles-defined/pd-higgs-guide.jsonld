@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-higgs-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-higgs-guide",
+  "kind": "prose",
+  "title": "The Higgs field and boson in plain words",
+  "text": "pd-higgs-guide.md",
+  "provenance": "authored"
+}

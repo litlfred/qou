@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "leanRef": "qou:HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level",
+  "leanVerified": true,
   "text": "markov-trace-ring-level-proof.md",
   "provenance": "authored"
 }

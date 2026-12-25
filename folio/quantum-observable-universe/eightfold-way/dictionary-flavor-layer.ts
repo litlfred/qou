@@ -14,7 +14,7 @@ export default remark({
   title: "The knot--particle--force dictionary: flavor supplement",
   interprets: "prop:schur-weyl-eightfold",
   lean: {
-    ref: "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
+    ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
   },
   uses: [
     "rem:knot-particle-dictionary",
@@ -24,6 +24,15 @@ export default remark({
     "prop:schur-weyl-eightfold",
     "prop:color-su3-from-g2",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_flavour_cartan_wigner_spinor_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-flavour-cartan-wigner-spinor.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "note",
@@ -32,7 +41,7 @@ export default remark({
     },
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "b6bc5e2172be" },
+    { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "23e461b5ae60" },
   ],
 
 });

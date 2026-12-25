@@ -1,9 +1,11 @@
-"""Simulator data from particle-dictionary.json: <option> presets for simulators/braid_closure.html (format
+"""Simulator data from crates/qou-particles/catalogue.json: <option> presets for simulators/braid_closure.html (format
 "n|s0 s1^-1 ...") and simulator-particles.json, the particle tiles the knot_periodic_table.html rebuild will read."""
-import json, os, html, re
+import json, os, sys, html, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 QOU = os.environ.get('QOU', os.path.abspath(os.path.join(HERE, '..', '..', '..')))
-d = json.load(open(os.path.join(HERE, 'particle-dictionary.json')))
+sys.path.insert(0, HERE)
+from catalogue_source import load  # the one source: crates/qou-particles/catalogue.json
+d = load()
 wit = json.load(open(os.path.join(HERE, 'dictionary.witness.json')))
 def word(w): return ' '.join(f's{i}' + ('' if e > 0 else '^-1') for i, e in w)
 opts, tiles = ['<option value="">—</option>'], []
@@ -19,5 +21,5 @@ B, E = '<!-- BEGIN GENERATED particle presets (gen_presets.py) -->', '<!-- END G
 block = B + '\n    ' + '\n    '.join(opts[1:]) + '\n    ' + E
 page = re.sub(re.escape(B) + '.*?' + re.escape(E), lambda m: block, page, flags=re.S) if B in page else page.replace('<option value="">—</option>', '<option value="">—</option>\n    ' + block, 1)
 open(sim, 'w', encoding='utf-8').write(page)
-json.dump({'generated_from': 'particle-dictionary.json', 'tiles': tiles}, open(os.path.join(HERE, 'simulator-particles.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump({'generated_from': 'crates/qou-particles/catalogue.json', 'tiles': tiles}, open(os.path.join(HERE, 'simulator-particles.json'), 'w'), indent=1, ensure_ascii=False)
 print(len(opts) - 1, 'presets')

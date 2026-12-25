@@ -80,6 +80,7 @@ import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 core.ORD = int(sys.argv[1]) if len(sys.argv) > 1 else 43
@@ -89,7 +90,7 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     ser_log1, ser_cos0, rat_series, load_net_symbolic, ser_div,
 )
 
-mp.mp.dps = 60
+# Working precision (60 dps) scoped via mp.workdps in main().
 HERE = Path(__file__).resolve().parent
 R3 = sp.sqrt(3)
 
@@ -105,7 +106,168 @@ def ser_compose(a, phi):
 
 def build_d_ladder():
     """Exact d_k of O/h = Σ d_k ũ^k (same objects as the merged d-ladder probe,
-    O/h through the valuation-aware ser_div)."""
+    O/h through the valuation-aware ser_div).
+
+    Computed directly in exact ℚ(√3)[[s]] using Python ``Fraction`` pairs
+    ``(a, b)`` representing ``a + b·√3`` — algebraically identical to the
+    SymPy scalar series path, avoiding per-entry ``sp.radsimp`` overhead.
+    """
+    from fractions import Fraction
+
+    ord_ = ORD
+    z0 = (Fraction(0), Fraction(0))
+    z1 = (Fraction(1), Fraction(0))
+
+    def q3_add(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+
+    def q3_sub(x, y):
+        return (x[0] - y[0], x[1] - y[1])
+
+    def q3_mul(x, y):
+        return (x[0] * y[0] + 3 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def q3_inv(x):
+        d = x[0] * x[0] - 3 * x[1] * x[1]
+        return (x[0] / d, -x[1] / d)
+
+    def q3_div(x, y):
+        return q3_mul(x, q3_inv(y))
+
+    def q3_zero(x):
+        return x[0] == 0 and x[1] == 0
+
+    def s_add(a, b):
+        return [q3_add(x, y) for x, y in zip(a, b)]
+
+    def s_scale(c, a):
+        return [q3_mul(c, x) for x in a]
+
+    def s_mul(a, b):
+        out = [z0] * (ord_ + 1)
+        for i, ai in enumerate(a):
+            if ai[0] == 0 and ai[1] == 0:
+                continue
+            for j in range(ord_ + 1 - i):
+                bj = b[j]
+                if bj[0] == 0 and bj[1] == 0:
+                    continue
+                oi = out[i + j]
+                out[i + j] = (
+                    oi[0] + ai[0] * bj[0] + 3 * ai[1] * bj[1],
+                    oi[1] + ai[0] * bj[1] + ai[1] * bj[0],
+                )
+        return out
+
+    def s_inv(a):
+        inv0 = q3_inv(a[0])
+        out = [z0] * (ord_ + 1)
+        out[0] = inv0
+        for n in range(1, ord_ + 1):
+            acc0 = Fraction(0)
+            acc1 = Fraction(0)
+            for k in range(1, n + 1):
+                ak = a[k]
+                ok = out[n - k]
+                if (ak[0] or ak[1]) and (ok[0] or ok[1]):
+                    acc0 += ak[0] * ok[0] + 3 * ak[1] * ok[1]
+                    acc1 += ak[0] * ok[1] + ak[1] * ok[0]
+            out[n] = q3_mul((-acc0, -acc1), inv0)
+        return out
+
+    def s_sqrt(a):
+        assert a[0][1] == 0
+        a0 = a[0][0]
+        if a0 == 1:
+            r0 = z1
+        elif a0 == 3:
+            r0 = (Fraction(0), Fraction(1))
+        else:
+            raise ValueError(f"unexpected sqrt leading coeff {a0}")
+        out = [z0] * (ord_ + 1)
+        out[0] = r0
+        inv2r0 = q3_inv((2 * r0[0], 2 * r0[1]))
+        for n in range(1, ord_ + 1):
+            acc0 = Fraction(0)
+            acc1 = Fraction(0)
+            for k in range(1, n):
+                o1 = out[k]
+                o2 = out[n - k]
+                if (o1[0] or o1[1]) and (o2[0] or o2[1]):
+                    acc0 += o1[0] * o2[0] + 3 * o1[1] * o2[1]
+                    acc1 += o1[0] * o2[1] + o1[1] * o2[0]
+            out[n] = q3_mul((a[n][0] - acc0, a[n][1] - acc1), inv2r0)
+        return out
+
+    def s_cos0(a):
+        assert q3_zero(a[0])
+        out = [z0] * (ord_ + 1)
+        out[0] = z1
+        a2 = s_mul(a, a)
+        term = [z0] * (ord_ + 1)
+        term[0] = z1
+        fact = 1
+        for m in range(1, ord_ // 2 + 1):
+            fact *= (2 * m - 1) * (2 * m)
+            term = s_mul(term, a2)
+            c = (Fraction((-1) ** m, fact), Fraction(0))
+            for i in range(ord_ + 1):
+                if term[i][0] or term[i][1]:
+                    out[i] = q3_add(out[i], q3_mul(c, term[i]))
+        return out
+
+    def s_log1(a):
+        assert a[0] == z1
+        ap = [(a[k][0] * k, a[k][1] * k) for k in range(1, ord_ + 1)] + [z0]
+        qser = s_mul(ap, s_inv(a))
+        out = [z0] * (ord_ + 1)
+        for k in range(1, ord_ + 1):
+            out[k] = (qser[k - 1][0] / k, qser[k - 1][1] / k)
+        return out
+
+    def s_compose_phi(a):
+        phi = [z0] + [(Fraction((-1) ** n), Fraction(0)) for n in range(1, ord_ + 1)]
+        out = [z0] * (ord_ + 1)
+        out[0] = a[ord_]
+        for n in range(ord_ - 1, -1, -1):
+            out = s_mul(out, phi)
+            out[0] = q3_add(out[0], a[n])
+        return out
+
+    def s_div(a, b):
+        vb = next((i for i in range(ord_ + 1) if not q3_zero(b[i])), ord_ + 1)
+        va = next((i for i in range(ord_ + 1) if not q3_zero(a[i])), ord_ + 1)
+        assert va >= vb and vb <= ord_
+        A = a[vb:] + [z0] * vb
+        B = b[vb:] + [z0] * vb
+        quo = s_mul(A, s_inv(B))
+        valid_top = ord_ - vb
+        for n in range(valid_top + 1, ord_ + 1):
+            quo[n] = z0
+        return quo, valid_top
+
+    def rat_ser(expr):
+        s_sym = sp.Symbol("s")
+        num, den = sp.fraction(sp.together(sp.cancel(expr.subs(q, 1 + s_sym))))
+        pnum = sp.Poly(sp.expand(num), s_sym)
+        pden = sp.Poly(sp.expand(den), s_sym)
+
+        def _p2s(poly):
+            out = [z0] * (ord_ + 1)
+            for (k,), v in poly.as_dict().items():
+                if k <= ord_:
+                    rv = sp.Rational(v)
+                    out[k] = (Fraction(int(rv.p), int(rv.q)), Fraction(0))
+            return out
+
+        A = _p2s(pnum)
+        B = _p2s(pden)
+        vb = next(i for i in range(ord_ + 1) if not q3_zero(B[i]))
+        if vb > 0:
+            A = A[vb:] + [z0] * vb
+            B = B[vb:] + [z0] * vb
+        return s_mul(A, s_inv(B))
+
     dnet = sp.simplify(load_net_symbolic("neutron") - load_net_symbolic("proton"))
     dnet_reg = sp.cancel(dnet / (q - 1))
     # q₀ from q_parameter (proton pin, AGENTS.md 2026-08-07 directive).
@@ -113,34 +275,39 @@ def build_d_ladder():
     # MUON anchor’s definition and bypasses the manifest entirely.
     q0 = Q_MP
     sgn = int(mp.sign(sp.lambdify(q, dnet, "mpmath")(q0)))
-    Qb = rat_series(sp.Integer(sgn) * dnet_reg / q)
-    QA = rat_series((2 * q + 1 - q**2) * (q + 1) / (2 * q**3))
-    hbar2 = rat_series(((q - 1) / q) ** 2)
-    b_ser = ser_mul(ser_sqrt(rat_series(q**4 + q**2 + 1)),
-                    ser_inv(rat_series(q**2 + 1)))
-    u_ser = ser_mul(rat_series(q), ser_mul(b_ser, hbar2))    # ũ = q·b·hbar²
-    sqrt_q = ser_sqrt(rat_series(q))
-    z_ser = ser_mul(sqrt_q, ser_inv(rat_series(q + 1)))
-    h_ser = rat_series(q - 1 / q)
-    zm1 = list(z_ser); zm1[0] = simp(zm1[0] - 1)
-    alpha = ser_add(ser_scale(sp.Rational(1, 2), ser_mul(zm1, h_ser)),
-                    ser_scale(sp.Rational(-1, 2), u_ser))
-    R = ser_mul(Qb, ser_inv(ser_mul(QA, ser_cos0(alpha))))
-    logR = ser_log1(R)
-    phi = [sp.Integer(0)] + [sp.Integer(-1) ** n for n in range(1, ORD + 1)]
-    O = [simp((x - y) / 2) for x, y in zip(logR, ser_compose(logR, phi))]
-    G, valid_top = ser_div(O, h_ser)
+    Qb = rat_ser(sp.Integer(sgn) * dnet_reg / q)
+    QA = rat_ser((2 * q + 1 - q**2) * (q + 1) / (2 * q**3))
+    hbar2 = rat_ser(((q - 1) / q) ** 2)
+    b_ser = s_mul(s_sqrt(rat_ser(q**4 + q**2 + 1)), s_inv(rat_ser(q**2 + 1)))
+    u_ser = s_mul(rat_ser(q), s_mul(b_ser, hbar2))    # ũ = q·b·hbar²
+    sqrt_q = s_sqrt(rat_ser(q))
+    z_ser = s_mul(sqrt_q, s_inv(rat_ser(q + 1)))
+    h_ser = rat_ser(q - 1 / q)
+    zm1 = list(z_ser)
+    zm1[0] = q3_sub(zm1[0], z1)
+    alpha = s_add(
+        s_scale((Fraction(1, 2), Fraction(0)), s_mul(zm1, h_ser)),
+        s_scale((Fraction(-1, 2), Fraction(0)), u_ser),
+    )
+    R = s_mul(Qb, s_inv(s_mul(QA, s_cos0(alpha))))
+    logR = s_log1(R)
+    half = (Fraction(1, 2), Fraction(0))
+    O = [q3_mul(half, q3_sub(x, y)) for x, y in zip(logR, s_compose_phi(logR))]
+    G, valid_top = s_div(O, h_ser)
     KMAX = valid_top // 2
     upow = [None, list(u_ser)]
     for k in range(2, KMAX + 1):
-        upow.append(ser_mul(upow[k - 1], u_ser))
-    dk, model = {}, [sp.Integer(0)] * (ORD + 1)
+        upow.append(s_mul(upow[k - 1], u_ser))
+    dk, model = {}, [z0] * (ord_ + 1)
     for k in range(1, KMAX + 1):
-        ek = simp((G[2 * k] - model[2 * k]) / upow[k][2 * k])
-        dk[k] = ek
-        model = ser_add(model, ser_scale(ek, upow[k]))
+        ek = q3_div(q3_sub(G[2 * k], model[2 * k]), upow[k][2 * k])
+        dk[k] = (
+            sp.Rational(ek[0].numerator, ek[0].denominator)
+            + sp.Rational(ek[1].numerator, ek[1].denominator) * R3
+        )
+        model = s_add(model, s_scale(ek, upow[k]))
     # over-determination: odd-order valid residuals must vanish
-    odd_ok = all(sp.simplify(G[n] - model[n]) == 0 for n in range(1, valid_top + 1, 2))
+    odd_ok = all(q3_zero(q3_sub(G[n], model[n])) for n in range(1, valid_top + 1, 2))
     return dk, KMAX, valid_top, odd_ok
 
 
@@ -194,6 +361,11 @@ def growth_diagnostic(dk, lo):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(f" route 2 — D-ladder generating-function structure hunt (ORD {ORD})")
@@ -293,7 +465,8 @@ def main() -> int:
             acc = acc * x + c
         return acc
 
-    q_star_rho = mp.findroot(_qb_deg12, mp.mpf("1.49"))   # real root > 1
+    # the unique real root > 1, isolated exactly in [7/5, 8/5] (CRootOf), no seed
+    q_star_rho = real_root_in(QB_POLY, "7/5", "8/5").approx()
     u_qb = abs(u_of_q(q_star_rho))
     rho_published = mp.mpf("0.142799996644689688905720885779")
     rho_rel = abs(u_qb - rho_published) / rho_published

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hosotani-oda-ohnuma-sakamura2008",
+  "type": "article-journal",
+  "title": "Dynamical electroweak symmetry breaking in SO(5)×U(1) gauge-Higgs unification with top and bottom quarks",
+  "author": [
+    {
+      "family": "Hosotani",
+      "given": "Y."
+    },
+    {
+      "family": "Oda",
+      "given": "K."
+    },
+    {
+      "family": "Ohnuma",
+      "given": "T."
+    },
+    {
+      "family": "Sakamura",
+      "given": "Y."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0806.0480",
+  "note": "arXiv:0806.0480. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

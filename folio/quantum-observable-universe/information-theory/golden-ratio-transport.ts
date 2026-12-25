@@ -19,7 +19,7 @@ export default remark({
     "ex:q-reeb-flow",
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/golden-ratio-transport-0.svg", blockIndex: 0, hash: "40c1e49ed48a" },
+    { mime: "image/svg+xml", url: "rendered/golden-ratio-transport-0.svg", blockIndex: 0, hash: "6728b366488f" },
   ],
 
 });

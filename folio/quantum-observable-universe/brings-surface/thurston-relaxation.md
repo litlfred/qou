@@ -1,4 +1,4 @@
-## Thurston relaxation: SDP as a hyperbolic Newton solver
+**Thurston relaxation: SDP as a hyperbolic Newton solver**
 
 Once the two vortex cores merge inside a tubular neighbourhood $U \subset M$, the operative geometry is the complement $U \setminus K$. Thurston's hyperbolisation programme proves that, excluding a finite list of exceptions, $U \setminus K$ admits a complete finite-volume hyperbolic structure. A triangulation into ideal tetrahedra $\Delta_{z_k}$ and a system of *gluing equations* in the shape parameters $z_k$ encode this structure.
 

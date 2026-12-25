@@ -3,7 +3,7 @@
 
 WHY THIS RUNS BEFORE ANY ATTEMPT TO DERIVE IT
 ---------------------------------------------
-`conj:flavor-split-habiro-derivation` states the position plainly:
+`ident:flavor-split-habiro-derivation` states the position plainly:
 
     X_baseline(q) = (q-1)^2 (1 - q^-4)/3  ~  0.00137571
 
@@ -62,8 +62,6 @@ from itertools import product
 
 from mpmath import mp, mpf
 
-mp.dps = 60
-
 MAX_DEGREE = 4          # the corpus form's own total degree (2 + 1 + 1)
 PREFACTOR_MAX = 12      # p, k in 1..12
 
@@ -99,6 +97,11 @@ def label(names, exps, frac):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP            # noqa: PLC0415

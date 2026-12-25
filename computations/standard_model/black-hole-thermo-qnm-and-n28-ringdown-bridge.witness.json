@@ -1,0 +1,306 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T09:29:30.084686+00:00",
+  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_five_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of Smarr, area-entropy, 27/16 capture, eikonal Q_{l,n}, and N28 shift"
+    },
+    {
+      "name": "bekenstein_hawking_area_mass_entropy_equivalence",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity A/(4 ell_P^2) = 4 pi (M/M_Pl)^2 on 1 M_sun BH"
+    },
+    {
+      "name": "smarr_first_law_exact_on_1Msun_bh",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact Smarr First Law 2 T_H S_BH = M c^2"
+    },
+    {
+      "name": "qou_horizon_cell_density_at_q0",
+      "computed": "452.2593465739953571161027",
+      "expected": "452.25935",
+      "passed": true,
+      "tolerance": "1e-4",
+      "source": "#18934 S_cell(q_0) = (q_0-1)^2/q_0^3 = 0.0088445 -> 452.259 QOU cells per nat of BH entropy"
+    },
+    {
+      "name": "qou_horizon_cell_count_ratio_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity N_cells / S_BH = 4 / S_cell(q_0)"
+    },
+    {
+      "name": "gw150914_hawking_area_increase_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GW150914 binary merger satisfies 36^2 + 29^2 = 2137 < 3844 = 62^2 (Delta S_BH > 0)"
+    },
+    {
+      "name": "pbh_critical_survival_mass_page1976_grams",
+      "computed": "4.6479468681863332217",
+      "expected": "4.648",
+      "passed": true,
+      "tolerance": "0.01",
+      "source": "Page (1976) greybody evaporation gives M_* = 4.648e14 g (T_H = 22.75 MeV, r_s = 0.690 fm)"
+    },
+    {
+      "name": "pbh_survival_mass_sb_below_page_greybody",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "M_*(SB 1-species) = 1.73e14 g < M_*(Page 1976 multi-species) = 4.65e14 g"
+    },
+    {
+      "name": "photon_capture_cross_section_27_16_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact Schwarzschild capture cross-section sigma_abs / A_hor = (pi b_c^2)/(4 pi r_s^2) = 27/16"
+    },
+    {
+      "name": "eht_m87_shadow_diameter_within_1sigma",
+      "computed": "39.688142081008976810",
+      "expected": "42.0",
+      "passed": true,
+      "tolerance": "3.0",
+      "source": "Schwarzschild shadow 6 sqrt(3) GM/(c^2 D) = 39.69 uas (-0.77 sigma vs EHT 2019 42 +/- 3 uas)"
+    },
+    {
+      "name": "eht_sgra_shadow_diameter_within_1sigma",
+      "computed": "53.253614772561697983",
+      "expected": "51.8",
+      "passed": true,
+      "tolerance": "2.3",
+      "source": "Sgr A* shadow = 53.25 uas (+0.63 sigma, GRAVITY) / 50.35 uas (-0.63 sigma, EHT 4.0e6 M_sun)"
+    },
+    {
+      "name": "eikonal_qnm_quadrupole_quality_factor_5_2_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact Cardoso et al. (2009) eikonal quality factor Q_{2,0} = (2*2+1)/(2*(2*0+1)) = 5/2"
+    },
+    {
+      "name": "kerr_ringdown_f_tau_redshift_invariant",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact invariance f_det * tau_det = f_src * tau_src under GW150914 redshift z = 0.09"
+    },
+    {
+      "name": "gw150914_kerr_ringdown_frequency_matches_ligo",
+      "computed": "251.81381826845699917",
+      "expected": "251.0",
+      "passed": true,
+      "tolerance": "8.0",
+      "source": "Berti-Cardoso-Will Kerr (M_det=67.58 M_sun, a_*=0.68): f_220 = 251.81 Hz (+0.10 sigma vs LIGO)"
+    },
+    {
+      "name": "gw150914_kerr_damping_time_matches_ligo",
+      "computed": "4.0514339500755098529",
+      "expected": "4.0",
+      "passed": true,
+      "tolerance": "0.3",
+      "source": "Berti-Cardoso-Will Kerr (M_det=67.58 M_sun, a_*=0.68): tau_220 = 4.051 ms (+0.17 sigma vs LIGO)"
+    },
+    {
+      "name": "n28_ringdown_bm_over_hs_ratio_6p908x_at_q0",
+      "computed": "6.9081356903692161396",
+      "expected": "6.90814",
+      "passed": true,
+      "tolerance": "1e-4",
+      "source": "#19014 N28 relative curvature/ringdown shift ratio d_BM / d_HS = 6.90814x at q_0 (7x as H -> 0)"
+    },
+    {
+      "name": "n28_gw150914_ringdown_shift_below_1e_minus_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At GW150914, delta_HS = 1.75e-82 < delta_BM = 1.21e-81 << LIGO ~1e-2 precision"
+    },
+    {
+      "name": "n28_pbh_shift_dominates_gw150914_by_40_orders",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Quadratic horizon scaling (ell_P / r_s)^2 enhances PBH M_* over GW150914 by 7.0e40x"
+    },
+    {
+      "name": "n28_planck_micro_bh_separates_hs_0p56pct_vs_bm_3p88pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At Planckian horizon r_s = 2 ell_P: HS shift = 0.562% vs BM shift = 3.884% (6.908x discriminant)"
+    },
+    {
+      "name": "n28_ringdown_hierarchy_strictly_monotone_across_five_scales",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict horizon ordering r_s(Planck) < r_s(PBH) < r_s(GW150914) < r_s(Sgr A*) < r_s(M87*)"
+    },
+    {
+      "name": "qou_discrete_substrate_horizon_cells_and_viscosity_ratio_matches_to_1e_minus_80",
+      "computed": "7.213712258184861245e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 horizon cell bridge 4/S_cell & G-free eta_H/s_H = hbar/(4 pi k_B))"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 62,
+  "computation": "black-hole-thermo-qnm-and-n28-ringdown-bridge",
+  "scriptFile": "black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py",
+  "scriptHash": "e0d77bb75166",
+  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py"
+  },
+  "description": "Wave-14 Zero-Fit Black-Hole Thermodynamics (Smarr, QOU S_cell, PBH evaporation M_*), EHT Shadows (M87*, Sgr A*), Eikonal & Kerr QNMs (GW150914), and #19014 N28 HS-vs-BM O(h^2) quantum-gravity ringdown shift hierarchy across M87* to Planck micro-BHs.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.BlackHoleThermoQNMAndN28RingdownBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+    "f29_wave3_substrate_max_rel_err": "7.21371225818e-86",
+    "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
+    "sympy_stage_t2_defects": {
+      "smarr_first_law_defect": 0,
+      "area_entropy_equivalence_defect": 0,
+      "capture_cross_section_27_16_defect": 0,
+      "eikonal_qnm_quality_factor_defect": 0,
+      "n28_ringdown_difference_defect": 0
+    },
+    "pillar1_bh_thermo_cells_and_pbh_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "H0_h0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "S_cell_q0_18934": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "QOU_cells_per_nat_4_over_Scell": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+      "horizon_eta_over_s_SI_K_s": "6.078312359759455368288863709856736739154469942635210784442741826528488375215274973483e-13",
+      "ell_P_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
+      "M_Pl_kg": "2.176434342717898213927914919024147041117391374916514677312312813468755107727034839242e-8",
+      "M_Pl_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "1Msun_S_BH": "104889144784655730335829311741134375017365654737220307101404567167503238963381.3375524",
+      "1Msun_N_cells": "47437096083013593555105588365477412778497905555740891308373096874144891685599632.19413",
+      "1Msun_T_H_K": "6.170260410964976765597293964229444012666278164516570953728529782358859267969902045773e-8",
+      "PBH_M_star_SB_1species_g": "172983803136087.1158237642107818189616452942228920751348217106347935940867469087893491",
+      "PBH_M_star_Page1976_g": "464794686818633.3221735750061428327049672157041795132263844671843508100934354074129562",
+      "PBH_T_H_MeV": "22.74684340826719994431718425077821133980459710124552091358558303094156098046094372516",
+      "PBH_r_s_fm": "0.6903279673099975761555710004834637705129003668073978957875985818101601335157802247005",
+      "PBH_S_BH": "5731140210291892979899731097275924247362.485330088565133697107010689247687584662005392"
+    },
+    "pillar2_eht_shadows_and_gw150914_qnm_85dps": {
+      "capture_to_horizon_ratio_exact": "27/16",
+      "EHT_M87_shadow_uas": "39.68814208100897681002580483553415835591570820572460799452409786013192790622342568280",
+      "EHT_M87_pull_sigma": "-0.770619306330341",
+      "EHT_SgrA_shadow_GRAVITY_uas": "53.25361477256169798282616036570806364346451443923341160921360981559241685075615673965",
+      "EHT_SgrA_pull_GRAVITY_sigma": "0.632006422852912",
+      "EHT_SgrA_shadow_EHT4e6_uas": "50.34531661809916454240177602544399134530506071589794539371438180652884483809748382981",
+      "EHT_SgrA_pull_EHT4e6_sigma": "-0.632471035609059",
+      "eikonal_Q_20_exact": "5/2",
+      "GW150914_eikonal_f220_src_Hz": "250.7477492990820106041219156416775756853823189422745900801383989450894477031673323448",
+      "GW150914_eikonal_tau220_src_ms": "3.173606613355113437351867671155756804727953788116100348270032553593753187453733642650",
+      "GW150914_kerr_Q220_a0p68": "3.205074981057636525431901762750904421175385297210778631149415359149681817261186215979",
+      "GW150914_kerr_f220_src_Hz": "274.4770619126181290945607182583994458253730341990824451807587648857141761784223433242",
+      "GW150914_kerr_tau220_src_ms": "3.716911880803220048575082010534938177191192154865461458374985721690386874288668582736",
+      "GW150914_kerr_f220_det_z0p09_Hz": "251.8138182684569991693217598700912347021770955954884818172098760419396111728645351598",
+      "GW150914_kerr_f220_pull_sigma": "0.101727283557125",
+      "GW150914_kerr_tau220_det_z0p09_ms": "4.051433950075509852946839391483082613138399448803352989628734436642521692974648755182",
+      "GW150914_kerr_tau220_pull_sigma": "0.171446500251700"
+    },
+    "pillar3_n28_hs_vs_bm_ringdown_hierarchy_85dps": {
+      "d_curv_HS_at_q0": "0.02248984848769042735112185937434745568123314657529309738913467781542994138964118704685",
+      "d_curv_BM_at_q0": "0.1553629250088103818942849218992131168997210769734985300532069037916505854405542226604",
+      "d_BM_over_d_HS_at_q0": "6.908135690369216139592613819056006556433789602079299237093116224145349269521710406170",
+      "asymptotic_ratio_H_to_0": "7",
+      "five_bh_scales": {
+        "M87_star": {
+          "r_s_m": "19196125494651.6214851637379219",
+          "eps_curv_ellP_over_rs_sq": "7.08912468710016263922108680836e-97",
+          "delta_ringdown_HS": "1.59433340123228466728627431477e-98",
+          "delta_ringdown_BM": "1.10138714714004893139466330338e-97"
+        },
+        "SgrA_star": {
+          "r_s_m": "12690115577.0027719264228587462",
+          "eps_curv_ellP_over_rs_sq": "1.62214107319724268452058204959e-90",
+          "delta_ringdown_HS": "3.64817069618655352053505729919e-92",
+          "delta_ringdown_BM": "2.52020581908854407743242749081e-91"
+        },
+        "GW150914_remnant": {
+          "r_s_m": "183101.504718215466473869500178",
+          "eps_curv_ellP_over_rs_sq": "7.79176685822013193306688131252e-81",
+          "delta_ringdown_HS": "1.75235656092778426620304604056e-82",
+          "delta_ringdown_BM": "1.21055169007978843265932686180e-81"
+        },
+        "PBH_critical_Mstar": {
+          "r_s_m": "6.90327967309997576155571000483e-16",
+          "eps_curv_ellP_over_rs_sq": "5.48161890708618456695589030366e-40",
+          "delta_ringdown_HS": "1.23280778687627481183634695931e-41",
+          "delta_ringdown_BM": "8.51640347188508017382487485632e-41"
+        },
+        "Planck_micro_BH": {
+          "r_s_m": "3.23251004884741057300009539450e-35",
+          "eps_curv_ellP_over_rs_sq": "0.250000000000000000000000000000",
+          "delta_ringdown_HS": "0.00562246212192260683778046484359",
+          "delta_ringdown_BM": "0.0388407312522025954735712304748"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "Read-only EHT 2019/2022, LIGO GW150914 (2016), and Planck 2018 cosmic age benchmarks (zero fitted parameters).",
+      "planck_2018_cosmic_age_Gyr": "13.797",
+      "eht_2019_M87_ring_uas": "42 +/- 3",
+      "eht_2022_SgrA_ring_uas": "51.8 +/- 2.3",
+      "ligo_2016_GW150914_f220_det_Hz": "251 +/- 8",
+      "ligo_2016_GW150914_tau220_det_ms": "4.0 +/- 0.3",
+      "ligo_2016_GW150914_remnant": "M_f_src = 62 M_sun, z = 0.09, a_* = 0.68"
+    }
+  }
+}

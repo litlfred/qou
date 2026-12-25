@@ -15,17 +15,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "coulomb_fcc_site_radii"), str(HERE.parents[1])]
+import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from flint import acb, arb  # noqa: E402
 from certified_profile import Profile, to_arb  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 C = S.constants()
 L = S.L
 d = to_arb(mp.mpf(3) / 2 * C["lam"])
-m = to_arb((mp.mpf("938.272088") + mp.mpf("939.565420")) / 2)  # comparison-free reduced unit; only enters hbar^2/2m
+m = to_arb((+M_P_MEV_VALIDATION + +M_N_MEV_VALIDATION) / 2)  # comparison-free reduced unit; only enters hbar^2/2m
 h2m = to_arb(C["hbar_c"]) ** 2 / (2 * m)
 XI = arb(1) / 9
 FIVE3 = arb(5) / 3

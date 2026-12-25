@@ -6,7 +6,7 @@ export default remark({
   interprets: "rem:calibration-inputs",
   uses: ["rem:calibration-inputs", "rem:cal2-carrier-stokes-relation", "def:photon", "prop:markov-theorem"],
   lean: { ref: "qou:QOU.Observations.ConnectorVol41Chain.PuncturedTorusBundleCitations.vol_bundle_g" },
-  tags: ["cal-2", "muon", "figure-eight", "cat-map", "punctured-torus-bundle", "open-derivation"],
+  tags: ["cal-q", "muon", "figure-eight", "cat-map", "punctured-torus-bundle", "open-derivation"],
   authorNotes: [
     {
       kind: "note",

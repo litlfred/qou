@@ -33,8 +33,6 @@ against the pinned v4.24.0 oleans; it carries no `sorry`.
   cosmetic normalisation of the same filling).
 -/
 
-open Classical
-
 namespace QOU.BraidKnot
 
 variable {μ : YoungDiagram}

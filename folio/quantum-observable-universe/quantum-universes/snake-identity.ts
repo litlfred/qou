@@ -23,7 +23,7 @@ export default definition({
   examples: [],
   defines: ["exact-pairing"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/snake-identity-0.svg", blockIndex: 0, hash: "1f029ef104c0" },
+    { mime: "image/svg+xml", url: "rendered/snake-identity-0.svg", blockIndex: 0, hash: "ffbaf5a32b83" },
   ],
 
 });

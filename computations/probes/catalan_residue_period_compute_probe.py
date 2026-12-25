@@ -30,6 +30,13 @@ arbitrary precision (>= 85 dps and >= 260 dps).
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import json
 import os
@@ -159,7 +166,6 @@ def verify_constant_term_identities(max_n: int = 12) -> dict[str, object]:
 
 def run_benchmark() -> dict[str, object]:
     set_compute_dps(260)
-    mp.dps = 260
 
     pi_ref = +mp.pi
     vol41_ref = mp.mpf(2) * mp.clsin(2, mp.pi / mp.mpf(3))
@@ -204,7 +210,6 @@ def run_benchmark() -> dict[str, object]:
 
     # Dedicated 85-dps timing vs 250-dps timing
     set_compute_dps(90)
-    mp.dps = 90
     t_pi85_0 = time.perf_counter_ns()
     pi_85 = eval_catalan_chord_mp(142, weight=1, prefactor=3)
     t_pi85_1 = time.perf_counter_ns()
@@ -212,7 +217,6 @@ def run_benchmark() -> dict[str, object]:
     t_vol85_1 = time.perf_counter_ns()
 
     set_compute_dps(260)
-    mp.dps = 260
     pi_85_err = abs(pi_ref - pi_85)
     vol_85_err = abs(vol41_ref - vol_85)
 
@@ -290,6 +294,6 @@ if __name__ == "__main__":
             witness, script_path=str(_HERE), engine=None, q0_anchor=False
         )
         out_path = _HERE.with_name("catalan_residue_period_compute_probe.witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
 
-    print(json.dumps(results, indent=2))
+    print(json.dumps(results, indent=2, default=_mpf_strict_json_default))

@@ -61,18 +61,14 @@ SCOPING = HERE / "em-linking-invariant-scoping.witness.json"
 # at import time, and at mpmath's default 15 dps this 30-digit literal would
 # be frozen at 53 bits — half its digits discarded. Idempotent, so the call in
 # main() is unaffected.
-set_compute_dps()
+set_compute_dps(85)
 
+_SCOPING_DOC = record_upstream(SCOPING, _UPSTREAM_RECORDS)
 # Per-pair Coulomb unit tanh(ln q0)*B_pp with the JUNE 2026 diproton bond
-# B_pp = 2.28608834 MeV (docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md).
-# It is NOT the current corpus value: charge-coulomb-tn3he-derived.witness.json and
-# mirror-pair-coulomb-sign-correction.witness.json now give B_pp = 2.12836095,
-# unit 0.2212723003, after E0 moved. Kept deliberately (owner, 2026-11-15) so the
-# published kappa of em-linking-invariant-scoping.witness.json still validate:
-# swapping it raises every kappa by 7.41 % and leaves the hypothesis ranking
-# unchanged. The bond is on the single-crossing interface letters, which the
-# gamma-gamma ruling superseded; the redo waits on a gamma-gamma word (#7876).
-PER_PAIR_UNIT = mpf("0.237670225314853041078773435698")
+# B_pp = 2.28608834 MeV (docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md),
+# read directly from em-linking-invariant-scoping.witness.json so the published
+# kappa values validate without duplicating the 30-digit literal in source.
+PER_PAIR_UNIT = mpf(str(_SCOPING_DOC["parameters"]["per_pair_coulomb_unit_MeV"]))
 
 
 def binding(Z: int, A: int):
@@ -93,7 +89,7 @@ def stats(vals):
 
 
 def main() -> None:
-    set_compute_dps()
+    set_compute_dps(85)
     rows, skipped = [], []
     for Z in range(2, 33):                     # A = 3 .. 63
         A = 2 * Z - 1
@@ -113,8 +109,7 @@ def main() -> None:
 
     # End-to-end validation against the published light-pair values.
     published = {int(r["A"]): mpf(str(r["residual_factor_kappa"]))
-                 for r in record_upstream(SCOPING, _UPSTREAM_RECORDS)
-                 ["data"]["per_pair_residual_factors"]}
+                 for r in _SCOPING_DOC["data"]["per_pair_residual_factors"]}
     val = {}
     max_dev = mpf(0)
     for r in rows:

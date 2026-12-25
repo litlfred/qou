@@ -1,5 +1,7 @@
 The electroweak coupling $\alpha_v > 0$ is a fixed point of the Bring–Schwinger self-consistency equation whose tree term is the dressed electroweak tree $q\,\tfrac{[2]_q}{2}[4]_q[6]_q[8]_q$ plus the Bring zero mode $1/p$, and the electroweak scale is read from it.
 
-Under the conjecture $\alpha_v$ is a root of the electroweak fixed-point cubic. The fixed-point form is the hypothesis; the factor $[2]_q/2$ is a named choice of the tree.
+The self-energy is $\sigma\,\alpha_v H(1 - c\,\alpha_v)$, entering with loop sign $\sigma = -1$, with $H = [2]_q/(8p)$ and loop parameter $c = h^2$, $h = q - q^{-1}$, the bar-Hermitian two-vertex skein contraction (the same contraction as in the electromagnetic relation; bar-invariance excludes $c = \hbar_q^2$, which differs by $0.15\,\mathrm{ppb}$ on $N_v$). The sign $\sigma = -1$ arises from the custodial $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$ Higgs bidoublet closure on $\Phi = V_L \otimes V_R$: the bidoublet is hypercharge-neutral ($Y(\Phi) = 0$), removing the hypercharge obstruction to the $\varepsilon$-closure while keeping the untwisted pivotal Markov trace $+[2]_q$ on $V_L$ intact.
 
-The experimental uncertainty on the scale is $256\,\mathrm{ppb}$, so the recorded residual of $-29.4\,\mathrm{ppb}$ lies within $0.11\sigma$ and is weak evidence for the form.
+Under the identification $\alpha_v$ is the unique positive root of the electroweak fixed-point cubic (globally unique for $\sigma = -1$ whenever $H^2 < 3 c H T$). The fixed-point form is the hypothesis; the factor $[2]_q/2$ is a named choice of the tree.
+
+The experimental uncertainty on the scale is $256\,\mathrm{ppb}$, and the recorded residual is $-29.2\,\mathrm{ppb}$ ($-0.114\sigma$). Every term of the relation is a closed form in $q$ and $\pi$ with no fitted input.

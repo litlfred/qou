@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-aether-horizontal-vertical-operator",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:aether-horizontal-vertical-operator",
+  "kind": "proposition",
+  "title": "Horizontal--vertical first-order operator deformation over an aether algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-horizontal-vertical-operator"
+  ],
+  "tags": [
+    "substrate",
+    "aether-algebra",
+    "vertical-splitting",
+    "deformation"
+  ],
+  "leanRef": "qou:QOU.AetherParameterRing.aether_parameter_ring",
+  "text": "aether-horizontal-vertical-operator.md",
+  "provenance": "authored"
+}

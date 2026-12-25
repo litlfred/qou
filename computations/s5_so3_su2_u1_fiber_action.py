@@ -29,6 +29,32 @@ Three derivations, each reported RAW against a falsification reference
 All numbers go to an AUDIT-ONLY witness. No production wiring.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -44,7 +70,7 @@ if str(_HERE) not in sys.path:
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 START = time.monotonic()
 
 
@@ -73,24 +99,25 @@ START = time.monotonic()
 # SO(3) ℓ-character at rotation angle θ:  χ_ℓ(θ) = sin((2ℓ+1)θ/2)/sin(θ/2),
 # and χ_ℓ(0) = 2ℓ+1.
 
-ICOS_CLASSES = [
-    ("E", 1, mp.mpf(0)),
-    ("12C5", 12, 2 * mp.pi / 5),
-    ("12C5^2", 12, 4 * mp.pi / 5),
-    ("20C3", 20, 2 * mp.pi / 3),
-    ("15C2", 15, mp.pi),
-]
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    ICOS_CLASSES = [
+        ("E", 1, mp.mpf(0)),
+        ("12C5", 12, 2 * mp.pi / 5),
+        ("12C5^2", 12, 4 * mp.pi / 5),
+        ("20C3", 20, 2 * mp.pi / 3),
+        ("15C2", 15, mp.pi),
+    ]
 
-phi = (1 + mp.sqrt(5)) / 2
-ONE_MINUS_PHI = 1 - phi
+    phi = (1 + mp.sqrt(5)) / 2
+    ONE_MINUS_PHI = 1 - phi
 
-ICOS_IRREP_CHARS = {
-    "A":  [mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1)],
-    "T1": [mp.mpf(3), phi, ONE_MINUS_PHI, mp.mpf(0), mp.mpf(-1)],
-    "T2": [mp.mpf(3), ONE_MINUS_PHI, phi, mp.mpf(0), mp.mpf(-1)],
-    "G":  [mp.mpf(4), mp.mpf(-1), mp.mpf(-1), mp.mpf(1), mp.mpf(0)],
-    "H":  [mp.mpf(5), mp.mpf(0), mp.mpf(0), mp.mpf(-1), mp.mpf(1)],
-}
+    ICOS_IRREP_CHARS = {
+        "A":  [mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1)],
+        "T1": [mp.mpf(3), phi, ONE_MINUS_PHI, mp.mpf(0), mp.mpf(-1)],
+        "T2": [mp.mpf(3), ONE_MINUS_PHI, phi, mp.mpf(0), mp.mpf(-1)],
+        "G":  [mp.mpf(4), mp.mpf(-1), mp.mpf(-1), mp.mpf(1), mp.mpf(0)],
+        "H":  [mp.mpf(5), mp.mpf(0), mp.mpf(0), mp.mpf(-1), mp.mpf(1)],
+    }
 ICOS_IRREP_DIM = {"A": 1, "T1": 3, "T2": 3, "G": 4, "H": 5}
 
 
@@ -117,7 +144,7 @@ def icosahedral_branching_table(ell_max: int = 6):
         for irrep in ICOS_IRREP_CHARS:
             m = branching_multiplicity(ell, irrep)
             m_int = int(mp.nint(m))
-            row[irrep] = {"mult": m_int, "residual": float(m - m_int)}
+            row[irrep] = {"mult": m_int, "residual": m - m_int}
         dim_sum = sum(row[i]["mult"] * ICOS_IRREP_DIM[i] for i in row)
         table[ell] = {"irreps": row, "dim_check": dim_sum, "dim_expected": 2 * ell + 1}
     return table
@@ -236,6 +263,11 @@ def writhe_of_inter_nucleon_words():
 # ---------------------------------------------------------------------------
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print("[s5-so3-su2-u1] starting", flush=True)
 
     table = icosahedral_branching_table(ell_max=6)
@@ -248,7 +280,7 @@ def main():
             "multiplicities": mults,
             "dim_check": row["dim_check"],
             "dim_expected": row["dim_expected"],
-            "max_integrality_residual": max_resid,
+            "max_integrality_residual": mp.nstr(max_resid, 20),
         }
         print(f"  l={ell}: {mults}  sumdim={row['dim_check']} "
               f"(expect {row['dim_expected']})", flush=True)
@@ -321,11 +353,10 @@ def main():
         "u1_hypercharge": u1,
     }
 
-    (WitnessBuilder.wrap_legacy(
+    (_save_silent_witness(WitnessBuilder.wrap_legacy(
         "s5-so3-su2-u1-fiber-action", out,
         script_path=__file__, engine="mpmath", start_time=START)
-        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md")
-        .save())
+        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md"), extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"}))
 
     print(f"[s5-so3-su2-u1] done in {time.monotonic()-START:.1f}s", flush=True)
 

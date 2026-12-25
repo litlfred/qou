@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-spheroid-and-flag",
+  "kind": "prose",
+  "title": "The spheroid, the flag $F_n$ and its Bruhat cells (§2)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/sp-in-sl",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-bruhat-decomposition"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-spheroid-and-flag.md",
+  "provenance": "authored"
+}

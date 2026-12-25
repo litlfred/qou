@@ -29,6 +29,7 @@ open Finset MeasureTheory Set Filter
 noncomputable instance powerSequence : QOU.Core.NewtonDifferencePower.PowerSequence ℂ where
   seq s k := ((k : ℂ) + 1) ^ (-s)
   seq_zero s := by simp
+  seq_at_zero k := by simp
   seq_shift s k := by
     have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
     show ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s)

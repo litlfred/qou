@@ -15,6 +15,13 @@ Model units, mathematics only: no measured value is read.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -83,11 +90,11 @@ def main() -> int:
             "edge_x_minpoly": str(sp.minimal_polynomial(edge, X)),
             "edge_x_value": str(sp.N(edge, 30)),
         }
-        print(json.dumps({"m": m, **out["pairs"]["(3,3,%d)" % m]}), flush=True)
+        print(json.dumps({"m": m, **out["pairs"]["(3,3,%d)" % m]}, default=_mpf_strict_json_default), flush=True)
         exprs[m] = {b: sp.expand(sp.sympify(v["chi_of_x"]).subs(sp.Symbol("x"), X))
                     for b, v in chis.items()}
-    print(json.dumps(all_m(exprs, X)), flush=True)
-    print(json.dumps(bond_identity()), flush=True)
+    print(json.dumps(all_m(exprs, X), default=_mpf_strict_json_default), flush=True)
+    print(json.dumps(bond_identity(), default=_mpf_strict_json_default), flush=True)
     return 0
 
 

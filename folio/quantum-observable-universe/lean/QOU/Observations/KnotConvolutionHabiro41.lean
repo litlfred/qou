@@ -58,7 +58,7 @@ theorem habiroJ41R_inv {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F] (
     (N : ℕ) : habiroJ41R q (Ring.inverse q) N = habiroJ41 q N := by
   simp [habiroJ41R, habiroJ41, Ring.inverse_pow]
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- `e^ℏ · e^{−ℏ} = 1` in `K⟦ℏ⟧`. -/
 theorem gmExp_mul_gmExp_neg : gmExp (X : K⟦X⟧) * gmExp (-X) = 1 := by

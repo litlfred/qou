@@ -5,7 +5,7 @@ export default proposition({
   title: "The mirror self-pairing of $\\sigma_1\\sigma_2^{-1}$ is $z(z - h)$ under every Markov trace",
   proofs: ["prf:mirror-self-pairing"],
   lean: { ref: "qou:QOU.BraidKnot.MirrorSelfPairing.selfPairing_mirror" },
-  uses: ["def:frobenius-self-pairing-chirality", "conj:chirality-from-frobenius-self-pairing"],
+  uses: ["def:frobenius-self-pairing-chirality", "prop:chirality-self-pairing-values"],
   cites: ["jones1987"],
   tags: ["chirality", "self-pairing", "markov-trace", "figure-eight", "mirror"],
   authorNotes: [

@@ -11,7 +11,7 @@ is a **spin-isospin Young-symmetry (Pauli) projection** — i.e. Δ_λ is a
 multiplicity / dimension coming from the Wigner SU(4) = SU(2)_S × SU(2)_I action
 on each nucleon's 4-dim internal space (the corpus already carries this angle:
 `particle-interactions/wigner-su4-from-spin-isospin.md`,
-`mass-theory/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
+`mass-archimedean-realisation/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
 "untested".
 
 It is **neither novel nor untested** in its decisive instance. The
@@ -54,14 +54,15 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401,E402 — puts substrate/ (witness_base) on path
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
 HERE = Path(__file__).parent
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_B = {"tritium": AME_B_TRITIUM_MEV_VALIDATION, "helium-3": mp.mpf("7.7180")}
 CHI = {
     "tritium": "chi-tritium-h9-at-q0-50dps.witness.json",
@@ -202,6 +203,7 @@ def main() -> int:
     w.add_data("diff_wigner_su4_dimGL4", mp.nstr(sum_su4, 16))
     w.add_data("nonneg_family_can_reach_target_sign", bool(family_can_reach_sign))
     w.add_data("sup_over_nonnegative_cone", str(sup_over_nonneg))
+    w.add_data("weight_family", "markov_y_lambda_convention_D")
     w.add_data("by_partition", rows)
     # Expected-negative assertion: the concrete Wigner-SU(4) weight misses the
     # target (sign and/or magnitude). CI-safe.
@@ -222,7 +224,10 @@ def main() -> int:
                    "non-negative cone is unbounded so a free fit exists, but "
                    "the principled Wigner-SU(4) weight is not it.")),
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates T/He-3 Pauli-Young delta_lambda sign test from proton-anchored chi-tritium/chi-helium-3 witnesses",
+    })
     print(f"\nWitness: {out}")
     return 0
 

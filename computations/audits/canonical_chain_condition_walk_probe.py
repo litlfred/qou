@@ -94,7 +94,8 @@ import sys
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.dps))
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 _q = sp.symbols("q", positive=True)
@@ -324,11 +325,11 @@ def main() -> int:
          "archimedean-realization-functor-interpretation.md",
          "\\quad\\text{on } \\widehat{\\mathcal{M}}_{\\mathrm{QOU}}",
          "the identification R_top = tau_arch is SCOPED to a subset M_QOU"),
-        ("folio/quantum-observable-universe/mass-theory/vol-through-tau.md",
+        ("folio/quantum-observable-universe/mass-archimedean-realisation/vol-through-tau.md",
          "On the algebraic quantum volume, $\\tau_{\\mathrm{arch}}$ coincides with",
          "a SIBLING states the same agreement scoped to the algebraic quantum\n"
          "            volume -- and `def:algebraic-quantum-volume` EXISTS"),
-        ("folio/quantum-observable-universe/mass-theory/vol-as-motivic-period.md",
+        ("folio/quantum-observable-universe/mass-archimedean-realisation/vol-as-motivic-period.md",
          "These pictures agree on the algebraic quantum volume domain",
          "and a third states it for all three pictures, same scope"),
     ]
