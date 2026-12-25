@@ -2078,6 +2078,7 @@ import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.TwistedColourFixedClasses
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GramConeMismatch
+import QOU.BringsSurface.H2WireFieldPeriod
 import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
