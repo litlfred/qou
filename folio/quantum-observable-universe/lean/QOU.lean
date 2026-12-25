@@ -12673,3 +12673,5 @@ import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
+
+import QOU.StandardModel.RunningQEDAlphaMZAndLeptonicVPBridge
