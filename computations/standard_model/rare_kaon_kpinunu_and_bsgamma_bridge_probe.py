@@ -524,9 +524,19 @@ def main() -> int:
     print(f"  LO BR(B->Xs gamma) = {fmt6(br_bsg_lo_m*mp.mpf('1e4'))}e-4 ({fmt6(pull_bsg_lo)} sig HFLAV) | NLO-est = {fmt6(br_bsg_nlo_m*mp.mpf('1e4'))}e-4 ({fmt6(pull_bsg_nlo)} sig HFLAV) | A_CP SM scale ~ {fmt6(acp_sm_scale_pct)}%")
     print(f"FLINT 384-bit vs mpmath max diff = {fmt12(max_flint_diff)} | All passed = {checks_ok}")
 
+    # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+    w18_p1 = json.loads(
+        (_HERE / "qou-substrate-rare-kaon-and-recombination-bridge.witness.json").read_text(encoding="utf-8")
+    )["data"]["pillar1_rare_kaon_isospin_unitarity_85dps"]
+    w18_sub_diff = max(
+        abs(xt_m / mp.mpf(w18_p1["x_t_mt_over_MW_sq"]) - mp.mpf(1)),
+        abs(x0_m / mp.mpf(w18_p1["X0_xt"]) - mp.mpf(1)),
+        abs(kap_gn_m / mp.mpf(w18_p1["kappa_isospin_unitarity"]) - mp.mpf(1)),
+    )
+
     data = {
         "protocol": {
-            "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
+            "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
             "free_parameters": 0,
             "selected": "none",
             "work_dps": WORK_DPS,
@@ -534,6 +544,11 @@ def main() -> int:
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/RareKaonKPiNuNuAndBSGammaBridge.lean",
             "f23_lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/CloudyBagHQETIsgurWiseAndKaonRGBridge.lean",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+            "f29_wave18_substrate_bridge": {
+                "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                "max_rel_diff_vs_wave18_substrate": fmt12(w18_sub_diff),
+            },
             "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md",
         },
         "qou_zero_fit_loop_and_rg_inputs_85dps": {
@@ -631,6 +646,13 @@ def main() -> int:
             expected=mp.mpf(1),
             tolerance=mp.mpf("1e-12"),
             source="QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge.wave23_rare_kaon_and_bsgamma_package",
+        )
+        wb.add_assertion(
+            "f29_wave18_substrate_rare_kaon_bridge_cross_certified",
+            computed=w18_sub_diff,
+            expected=zero,
+            tolerance=tol_exact,
+            source="Cross-certification of x_t, X_0(x_t), kappa_GN against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness",
         )
 
         for k_name, v_val in data.items():

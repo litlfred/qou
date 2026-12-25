@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:10:28.776394+00:00",
-  "commitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "computedAt": "2026-12-25T10:03:23.624125+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -129,14 +129,23 @@
       "tolerance": "0",
       "unit": "flag",
       "source": "down_and_cu BR(K+)=8.4583230e-11 vs SM ref 8.60e-11"
+    },
+    {
+      "name": "f29_wave18_substrate_grossman_nir_bridge_cross_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Cross-certification of x_t, X_0(x_t), R_GN against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness (max rel diff [9.172e-86 +/- 3.17e-90])"
     }
   ],
   "allPassed": true,
-  "durationMs": 113,
+  "durationMs": 61,
   "computation": "rare-kaon-golden-modes-and-grossman-nir-bridge",
   "scriptFile": "rare_kaon_golden_modes_and_grossman_nir_probe.py",
-  "scriptHash": "6e7d83a0da0c",
-  "scriptCommitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "scriptHash": "17963e7c8110",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -170,13 +179,18 @@
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-16 (F23 Part 3 pure-QOU QCD RG upgrade)",
+      "wave": "Gap #9 Wave-16 (F23 Part 3 pure-QOU QCD RG upgrade + F29 Wave 18 Substrate Bridge)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
       "arb_dps": 115,
       "output_dps": 85,
       "f23_lean_companion": "QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+      "f29_wave18_substrate_bridge": {
+        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+        "max_rel_diff_vs_wave18_substrate": "9.17168355594e-86"
+      },
       "upstream_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json",
