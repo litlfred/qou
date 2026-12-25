@@ -9249,6 +9249,7 @@ import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.SaddleForcesCot
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.CSqSqrtThreeOfSaddle
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.CPowFourEqThird
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.KSqEqHalfOfSaddle
+import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance.LaplacePrefactorGivesHc
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorProvenance
 import QOU.Transcendental.MathlibExt.OpenSetLineEscape
 import QOU.Transcendental.MathlibExt.ParallelogramContour
