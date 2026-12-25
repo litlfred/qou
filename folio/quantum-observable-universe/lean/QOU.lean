@@ -12809,3 +12809,4 @@ import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
 import QOU.StandardModel.N5KoideS3CirculantAndRadiativeStabilityBridge
 import QOU.MassTheory.QTowerSDualityAndSaddleAmplitude
 import QOU.Core.N18N32KmsModularPositivityBridge
+import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
