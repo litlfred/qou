@@ -138,6 +138,7 @@ out["A3_holds"] = abs(rho_dA) > 0.3
 out["A3_spearman_d_vs_A"] = f"{float(rho_dA):.4f}" if False else str(rho_dA)[:8]
 out["corpus_object_explains_sign_falsified"] = not (out["A3_holds"] or out["A4_systematic"] or out["A5_holds"])
 print(json.dumps(out, indent=1))
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 atomic_write_json(os.path.join(HERE, "alpha-q-casimir-drivers.witness.json"),
-    dict(description="Diagnostic: nuclides driving the alpha-Q rise under R3; exact rationals; nothing wired.", allPassed=bool(repro), checks=dict(reproduction=bool(repro)), data=out))
+    dict(q0_stamped(dict(description="Diagnostic: nuclides driving the alpha-Q rise under R3; exact rationals; nothing wired.", allPassed=bool(repro), checks=dict(reproduction=bool(repro)), data=out), "proton"),
+         q0AnchorReason="takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin q_at(95); reads no q_0 of its own"))
