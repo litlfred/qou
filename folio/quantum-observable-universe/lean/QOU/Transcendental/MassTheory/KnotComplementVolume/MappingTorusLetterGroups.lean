@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KnotComplementVolume.PlaceAtApplyOne
-import QOU.Core.RileyFigureEightCoverEnd
+import QOU.Core.RileyFigureEightCover
 import QOU.Core.MobiusDivisionRing
 
 /-!
@@ -7,9 +7,9 @@ import QOU.Core.MobiusDivisionRing
 
 The cover data of `QOU.Core.RileyFigureEightCover` (exact over `ℤ[ω]`, basis-free: `SQ` is the
 group of norm-one split quaternions) placed in `SL(2, ℂ)` along `ι : ℤ[ω] → ℂ`,
-`ω ↦ e^{2πi/3}`. The map `φC : SQ → SL(2, ℂ)` is the basis-free transfer `φEnd ι` into
-`(Module.End ℂ ℂ²)ˣ` of `RileyFigureEightCoverEnd`, read off in the standard basis (`slMk` of
-its four entries); its determinant is the reduced norm.
+`ω ↦ e^{2πi/3}`. The map `φC : SQ → SL(2, ℂ)` sends `u` to `slMk` of its four Riley
+coordinates `rileyEntry ι u i j` (ring-level, `RileyFigureEightCover`); its determinant is the
+reduced norm.
 
 * `Γ₀ℂ`: the congruence subgroup `Γ₁ ∩ B(1 − ω)` of Riley's group, `π₁` of the irregular
   `4`-fold cover `N = L10n46` of `S³ ∖ 4₁`;
@@ -41,11 +41,12 @@ noncomputable def ιC : Eis →+* ℂ where
   map_zero' := by simp
   map_add' x y := by simp; ring
 
-/-- **`SQ → SL(2, ℂ)`**: the basis-free transfer `φEnd ιC`, read in the standard basis
-(`slMk` of its entries; the determinant is the reduced norm, `entryEnd_det`). -/
+/-- **`SQ → SL(2, ℂ)`**: `slMk` of the Riley coordinates of `u` read along `ιC` (the determinant
+is the reduced norm, `rileyEntry_det`). -/
 noncomputable def φC : SQ →* SL2C where
-  toFun u := slMk (entryEnd ιC u 0 0) (entryEnd ιC u 0 1) (entryEnd ιC u 1 0) (entryEnd ιC u 1 1)
-    (entryEnd_det ιC u)
+  toFun u :=
+    slMk (rileyEntry ιC u 0 0) (rileyEntry ιC u 0 1) (rileyEntry ιC u 1 0) (rileyEntry ιC u 1 1)
+    (rileyEntry_det ιC u)
   map_one' := by
     have ext : ∀ g h : SL2C, g 0 0 = h 0 0 → g 0 1 = h 0 1 → g 1 0 = h 1 0 → g 1 1 = h 1 1 →
         g = h := fun g h e₀₀ e₀₁ e₁₀ e₁₁ =>
@@ -58,7 +59,7 @@ noncomputable def φC : SQ →* SL2C where
       (slMk_entries a b c d h).2.2.1
     have s₁₁ : ∀ a b c d h, (slMk a b c d h : SL2C) 1 1 = d := fun a b c d h =>
       (slMk_entries a b c d h).2.2.2
-    apply ext <;> simp only [s₀₀, s₀₁, s₁₀, s₁₁, entryEnd_one] <;> simp
+    apply ext <;> simp only [s₀₀, s₀₁, s₁₀, s₁₁, rileyEntry_one] <;> simp
   map_mul' x y := by
     have ext : ∀ g h : SL2C, g 0 0 = h 0 0 → g 0 1 = h 0 1 → g 1 0 = h 1 0 → g 1 1 = h 1 1 →
         g = h := fun g h e₀₀ e₀₁ e₁₀ e₁₁ =>
@@ -79,7 +80,7 @@ noncomputable def φC : SQ →* SL2C where
       (sl_mul_entries g h).2.2.1
     have m₁₁ : ∀ g h : SL2C, (g * h) 1 1 = g 1 0 * h 0 1 + g 1 1 * h 1 1 := fun g h =>
       (sl_mul_entries g h).2.2.2
-    apply ext <;> simp only [m₀₀, m₀₁, m₁₀, m₁₁, s₀₀, s₀₁, s₁₀, s₁₁, entryEnd_mul]
+    apply ext <;> simp only [m₀₀, m₀₁, m₁₀, m₁₁, s₀₀, s₀₁, s₁₀, s₁₁, rileyEntry_mul]
 
 /-- `π₁(N)`, Riley's lift. -/
 noncomputable def Γ₀ℂ : Subgroup SL2C := Γ₀.map φC
@@ -109,18 +110,18 @@ theorem mappingTorusLetter_groups :
       have := congrArg Complex.re h'; simpa [omega] using this
     subst ha
     rfl
-  have ent : ∀ u i j, φC u i j = entryEnd ιC u i j := fun u i j => by
-    have s := slMk_entries (K := ℂ) _ _ _ _ (entryEnd_det ιC u)
+  have ent : ∀ u i j, φC u i j = rileyEntry ιC u i j := fun u i j => by
+    have s := slMk_entries (K := ℂ) _ _ _ _ (rileyEntry_det ιC u)
     fin_cases i <;> fin_cases j
     exacts [s.1, s.2.1, s.2.2.1, s.2.2.2]
   have ext : ∀ g h : SL2C, (∀ i j, g i j = h i j) → g = h := fun g h e =>
     Subtype.ext (funext fun i => funext fun j => e i j)
-  refine ⟨fun a b h => entryEnd_injective ιC hι fun i j => by rw [← ent, ← ent, h], ?_, ?_⟩
+  refine ⟨fun a b h => rileyEntry_injective ιC hι fun i j => by rw [← ent, ← ent, h], ?_, ?_⟩
   · refine ext _ _ fun i j => ?_
-    rw [ent, entryEnd_neg_one]
+    rw [ent, rileyEntry_neg_one]
     fin_cases i <;> fin_cases j <;> simp
   · have hc : ιC cE = -omega := by simp [ιC, cE, ωE]
-    obtain ⟨⟨x00, x01, x10, x11⟩, ⟨y00, y01, y10, y11⟩⟩ := entryEnd_holE ιC
+    obtain ⟨⟨x00, x01, x10, x11⟩, ⟨y00, y01, y10, y11⟩⟩ := rileyEntry_holE ιC
     have hφ : φC.comp holE = rileyHolonomy₄₁ := by
       apply PresentedGroup.ext
       intro i
