@@ -4761,6 +4761,7 @@ import QOU.QuantumGroup.PodlesWeitzenbock
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.QuantumPlaneDualQKrawtchouk
+import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.Route4BraidedJet
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
