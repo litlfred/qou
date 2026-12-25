@@ -4745,6 +4745,7 @@ import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BBNPrimordialHeliumBridge
 import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BarEvenVertexConjugateMass
+import QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge
 import QOU.StandardModel.BondWordFermiChannel
 import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
