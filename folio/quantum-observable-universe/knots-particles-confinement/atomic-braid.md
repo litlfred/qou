@@ -18,7 +18,7 @@ Table 1 — $\mathfrak{p}e$, $\mathfrak{n}e$, $ee$ — are part of the definitio
 not an optional dressing. It is therefore a different object from the
 electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three
 quark strands on each nucleon and carries no electron content
-([notation register](../notation/notation-collisions.md)). The two are not two
+([notation register](#prose:notation-collisions)). The two are not two
 conventions for one braid: $H_{A+Z}(q)$ cannot contain a word on $3A$ strands
 at any $A$, since $A + Z < 3A$ whenever $Z \geq 1$. The symbol $\mathcal{A}$
 denotes the atom defined here; an element of $H_{3A}(q)$ is written

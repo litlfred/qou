@@ -87,10 +87,14 @@ theorem twelve_channel_qdim {K : Type*} [Field K] (q : K)
   have hq2 : qIntBal q 2 ≠ 0 := by rw [hb2]; exact hqsum
   rcases classical_dim_twelve_channels n a b h with
     ⟨rfl, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ | ⟨rfl, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ | ⟨-, rfl, rfl⟩
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
+  · simp only [qDimSl3, Nat.reduceAdd, hb1, div_eq_mul_inv]
+    linear_combination qIntBal q 3 * qIntBal q 4 * mul_inv_cancel₀ hq2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1, div_eq_mul_inv]
+    linear_combination qIntBal q 3 * qIntBal q 4 * mul_inv_cancel₀ hq2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1, div_eq_mul_inv]
+    linear_combination qIntBal q 3 * qIntBal q 4 * mul_inv_cancel₀ hq2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1, div_eq_mul_inv]
+    linear_combination qIntBal q 3 * qIntBal q 4 * mul_inv_cancel₀ hq2
   · exact absurd ⟨rfl, rfl⟩ hcol
 
 /-- The colourless channel `V₁₂` has `dim_q = [12]_q`. -/
@@ -99,7 +103,8 @@ theorem colourless_channel_qdim {K : Type*} [Field K] (q : K)
     qIntBal q 12 * qDimSl3 q 0 0 = qIntBal q 12 := by
   obtain ⟨hb1, hb2, -, -, -⟩ := qIntBal_small_laurent q hq hqdiff
   have hq2 : qIntBal q 2 ≠ 0 := by rw [hb2]; exact hqsum
-  simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
+  simp only [qDimSl3, Nat.reduceAdd, hb1, div_eq_mul_inv]
+  linear_combination qIntBal q 12 * mul_inv_cancel₀ hq2
 
 /-- `[12]_q ≠ [3]_q [4]_q` as Laurent polynomials: they differ at `q = 2` over `ℚ`. -/
 theorem qInt12_ne_qInt34_at_two :

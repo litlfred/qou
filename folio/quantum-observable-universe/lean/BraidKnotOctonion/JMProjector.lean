@@ -78,7 +78,8 @@ theorem sq_sub_one_mul_qInt2 (q : K) (hq0 : q ≠ 0) (c : ℤ) :
     have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq0
     have hshift : ∑ j ∈ Finset.range m, r ^ (j + 1) = r * ∑ j ∈ Finset.range m, r ^ j := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun j _ => by ring)
-    have hqr : (q ^ 2 - 1) * r = 1 - r := by rw [hr]; field_simp
+    have hqr : (q ^ 2 - 1) * r = 1 - r := by
+      rw [hr]; linear_combination mul_inv_cancel₀ hq2
     have hz : q ^ (2 * -(m : ℤ)) = r ^ m := by
       rw [hr, inv_pow, ← pow_mul, show (2 : ℤ) * -(m : ℤ) = -((2 * m : ℕ) : ℤ) by push_cast; ring,
         zpow_neg, zpow_natCast]
@@ -166,7 +167,7 @@ theorem sq_sub_one_smul_jmAdd (hq0 : q ≠ 0) (n : ℕ) :
             = s * ((q ^ 2 - 1) • jmAdd q n k) * s by
           rw [mul_smul_comm, smul_mul_assoc]]
         rw [ih]
-        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by field_simp
+        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by linear_combination q * mul_inv_cancel₀ hq0
         rw [hc, mul_sub, sub_mul, mul_one, hquad]
         abel
       · have ih := sq_sub_one_smul_jmAdd hq0 n k
@@ -215,7 +216,7 @@ end Proj
 
 section Diag
 
-variable {K : Type*} [Field K] {m : Type*} [Fintype m] [DecidableEq m]
+variable {K : Type*} [CommSemiring K] {m : Type*} [Fintype m] [DecidableEq m]
 
 theorem list_prod_diagonal {α : Type*} (l : List α) (F : α → m → K) :
     (l.map fun x => Matrix.diagonal (F x)).prod

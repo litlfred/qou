@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-casimir",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uqsl3-colour-casimir",
+  "kind": "proposition",
+  "title": "The quantum Casimir of the colour triple",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "quantum-group",
+    "casimir"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3Casimir.casC_fundamental",
+  "text": "uqsl3-colour-casimir.md",
+  "provenance": "authored"
+}
