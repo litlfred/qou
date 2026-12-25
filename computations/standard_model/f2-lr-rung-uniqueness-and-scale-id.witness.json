@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T13:53:37.421425+00:00",
-  "commitSha": "ffd573360b3d914c3ab2389ccad8e0cd10a30992",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:10.635887+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_all_4_algebraic_theorem_groups_exact",
@@ -134,10 +134,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 117,
+  "durationMs": 14,
   "computation": "f2-lr-rung-uniqueness-and-scale-id",
   "scriptFile": "f2_lr_rung_uniqueness_and_scale_id_probe.py",
-  "scriptHash": "f252795abb35",
+  "scriptHash": "f29c022db2c6",
   "scriptCommitSha": "ffd573360b3d914c3ab2389ccad8e0cd10a30992",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -146,7 +146,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -922,9 +922,12 @@
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "5.635424427e-112",
       "rk4_step_doubling_diff_k14": "9.366332761e-12",
-      "elapsed_ms": 7061
+      "elapsed_ms": 1252
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG alpha_em^-1(M_Z) and alpha_2 benchmarks in the 1-loop and 2-loop scale formulas; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

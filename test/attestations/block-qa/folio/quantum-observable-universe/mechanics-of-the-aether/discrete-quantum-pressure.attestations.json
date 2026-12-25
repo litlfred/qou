@@ -43,6 +43,22 @@
         "reviewed_at": "2026-12-08T00:27:47.026Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "QOU/FluidDynamics/DiscreteQuantumPressure.lean:371 discrete_quantum_pressure bundles (a)-(g) one-to-one: qp_smul (a), qp_boxProd (b), two_mul_sum_sq_qp (c, 'hsym : ∀ A B, κ A B = κ B A'), qp_eq_of_stationary (d), qp_fusion (e, 'qp N d A = (∑ B, N A B) - dX'), chainQp_profile + two_sub_qtwo (f; Clebsch-Gordan recursion 'd n + d (n+2) = t * d (n+1)' is a hypothesis, as the .md says it is an input), qp_starMesh (g, hvv, IsUnit D_v, 'lap κ a v = 0'). CommRing+IsUnit generalises the .md field hypothesis. Sorry-free, lean-verify exit 0. Narrative proof explains each part (linearity, neighbour split, symmetrisation, double count, star-mesh). No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "75e528d22097",
+          "ts": "2b80a2dbd0f1",
+          "lean": "4dbb538da2b9",
+          "lean_statement": "38135f4541de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "notes": "Fresh referee 2026-12-25: discrete_quantum_pressure conjuncts match (a)-(g); CommRing+IsUnit more general than prose. Notes: (f) needs d_n units; constancy-on-components sentence not formalised."
       }
     ]
   }

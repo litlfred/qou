@@ -145,8 +145,10 @@ theorem trefoilOperator_specializes (L M : K) (hM : M ≠ 0) :
   show trCoeff 1 1 (M ^ 2) * L + trCoeff 0 1 (M ^ 2)
       = trUnit M * aPolyTrefoil L M
   simp only [trCoeff, trUnit, aPolyTrefoil]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hM
+  simp only [div_eq_mul_inv, ← inv_pow]
+  linear_combination (L*M⁻¹^4*(M - 1)*(M + 1)*(M*M⁻¹ + 1)*(M^2*M⁻¹^2 - M*M⁻¹ + 1)*(M^2*M⁻¹^2
+      + M*M⁻¹ + 1)) * e
 
 /-- The unit factor is not identically zero (witness `M = 2`). -/
 theorem trUnit_nondegenerate [CharZero K] :

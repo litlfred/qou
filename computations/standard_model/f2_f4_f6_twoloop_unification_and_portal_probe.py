@@ -1002,6 +1002,11 @@ def main() -> int:
 
         all_ok = all(a.passed for a in wb.assertions)
         if not args.no_write_witness:
+            # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+            wb.add_caveat("Measured inputs: uses PDG M_Z, alpha^-1(M_Z), alpha_s(M_Z), sin^2 theta_W in M_4C and the unification solve; the witness numbers are not pure-QOU predictions.")
+            if wb.description:
+                for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                    wb.description = wb.description.replace(_zf, "")
             out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_a)})
             print(f"Wrote certified witness: {out_path}")
 

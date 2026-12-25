@@ -14,7 +14,7 @@ This differs from the classical $[J_+, J_-] = 2J_z$: $2J_z$ is replaced by its $
 
 **Connection to the Jones polynomial.**
 
-The Jones polynomial $J_K(q)$ of a knot $K$ is the quantum trace over the spin-$\tfrac{1}{2}$ representation:
+The Jones polynomial $J_K(q)$ of a knot $K$ is, up to the writhe and strand normalisation of [the Jones–Markov theorem](#thm:jones-markov-trace), the quantum trace over the spin-$\tfrac{1}{2}$ representation:
 
 $$
   J_K(q) =  \mathrm{tr}_{V_{1/2}}(\rho(\beta))
@@ -32,10 +32,10 @@ $$
 | Knot | $n$ (strands) | $j$ | $J_q^2$ at the :refterm[aether deformation parameter]{#aether-parameter} $q$ | Classical $j(j+1)$ |
 |------|:---:|:---:|:---:|:---:|
 | $0_1$ (unknot) | $1$ | $0$ | $0$ | $0$ |
-| $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q = 0.7507$ | $0.75$ |
-| $4_1$ (figure-eight) | $2$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
-| $5_1$ (cinquefoil) | $2$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
-| $\mathcal{B}_3$ (Borromean) | $3$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
+| $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $4_1$ (figure-eight) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $5_1$ (cinquefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $\mathcal{B}_3$ (Borromean) | $3$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
 
 All single-component knots in $B_2$ carry spin $j = \tfrac{1}{2}$. The total spin of a link of $A$ blocks depends on coupling: the $A$ blocks (each $j = 1/2$) couple to total $J$ via $q$-Clebsch--Gordan coefficients.
 
@@ -47,4 +47,4 @@ $$
   J_q^2(\mathcal{N}) =  [J]_q  [J+1]_q
 $$
 
-Here $J$ is the spin fixed by the link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$.
+Here $J$ is the spin fixed by the link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with loop value $\delta = q + q^{-1}$.

@@ -240,6 +240,22 @@
         "reviewed_at": "2026-12-07T23:46:28.396Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "QOU.AetherParameterAlgebra.aether_parameter_unique' (sibling .lean) proves over any ordered field that for q>0 exactly one of q, -q^{-1} is positive and any positive p ∈ {q, -q^{-1}} equals q — the selection step that is the theorem's content; the QOU/braiding layer (eigenvalue pair intrinsic, Hecke product -1) is supplied by the cited upstream blocks, as the narrative proof states. Lean is more general (no QOU hypothesis); no sorry/axiom. The stale .ts comment 'Lean is a stub' on validation no longer applies."
+      },
+      {
+        "field_hash": {
+          "md": "92b920692e2f",
+          "ts": "66e43d356623",
+          "lean": "13f64ab77db3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

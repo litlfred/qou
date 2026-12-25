@@ -136,6 +136,21 @@
         "severity": "info",
         "evidence": "Read the change since the independent review of 2026-12-23: in item 4 the word 'cited' is removed after the link to lem:riemann-hurwitz, and the proof no longer cites Forster for it, because that lemma is now proved (MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz, issue #18711). The proof's introduction says that two inputs are proved separately, which is so for both lemmas. No hypothesis or conclusion changes; items 1, 2, 3 and 5 still agree with QOU.LiftingDescent.QuToQou.qu_to_qou.",
         "notes": "Read by the session that made the change, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "51dc125261b6",
+          "ts": "c686c03bbaac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "voice-branch-jargon": [

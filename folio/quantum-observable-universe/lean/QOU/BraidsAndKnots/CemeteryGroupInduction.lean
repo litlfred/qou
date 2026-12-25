@@ -145,6 +145,12 @@ theorem cemetery_ind_right (χ ψ : Char ι) (h : Cemetery χ) : Cemetery (ind c
   rw [indWord, tauAt_flatMap (G := fun u => shuffle c r.1 u), sum_eq_zero_of_cemetery (fun u => tauAt w (shuffle c r.1 u)) χ h,
     mul_zero]
 
+/-- **The cemetery group is closed under induction on both sides** (`prop:cemetery-group-emergence`):
+for a cemetery character `χ` and any `ψ`, both `χ ∘ ψ` and `ψ ∘ χ` are cemetery. -/
+theorem cemetery_ind (χ ψ : Char ι) (h : Cemetery χ) :
+    Cemetery (ind c χ ψ) ∧ Cemetery (ind c ψ χ) :=
+  ⟨cemetery_ind_left c χ ψ h, cemetery_ind_right c χ ψ h⟩
+
 /-! ## The coarse kernel `τ = 0` is neither summand-closed nor induction-closed -/
 
 /-- `R ⊕ R⟨1⟩` has `τ = 0`; its summand `R` has `τ = 1`. -/

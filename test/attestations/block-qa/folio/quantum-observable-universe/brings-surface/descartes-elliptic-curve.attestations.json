@@ -156,6 +156,22 @@
         },
         "reviewed_tree": "eb700becb390bcedab55fa8832b221f0451cc6a0",
         "evidence": "Re-read after the wording change (coefficients expressible in s, not directly in q). descartes_elliptic_curve_statement proves the shift of the colour cubic, the s-forms of p and r, and their equality with weierstrass_p and weierstrass_r for q > 0, s = q^(1/2); the narrative proof takes the same route. The smoothness criterion (nonzero discriminant) is the standard fact, stated in the narrative and not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "fd48a10bf18c",
+          "ts": "07ad20096085",
+          "lean": "eb670c5dcdad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [
