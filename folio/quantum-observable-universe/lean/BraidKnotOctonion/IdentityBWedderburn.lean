@@ -164,9 +164,11 @@ theorem trace_piMapEndo {ι : Type*} [Fintype ι] {M : ι → Type w}
 
 /-- Trace of left-multiplication by the scalar matrix `c•1` on `Mat_d(F)` (a `d²`-dim free module)
 is `d²·c`. Proof: `mulLeft (c•1) = c • id`, `trace (c • id) = c · finrank = c·d²`. -/
-theorem trace_mulLeft_scalar {F : Type*} [Field F] (d : ℕ) (c : F) :
+theorem trace_mulLeft_scalar {F : Type*} [CommRing F] (d : ℕ) (c : F) :
     LinearMap.trace F (Matrix (Fin d) (Fin d) F)
         (LinearMap.mulLeft F (Matrix.scalar (Fin d) c)) = (d : F) ^ 2 * c := by
+  rcases subsingleton_or_nontrivial F with _ | _
+  · exact Subsingleton.elim _ _
   have hms : Matrix.scalar (Fin d) c = c • (1 : Matrix (Fin d) (Fin d) F) := by
     rw [Matrix.smul_one_eq_diagonal]; ext i j; simp [Matrix.scalar, Matrix.diagonal]
   have hml : LinearMap.mulLeft F (c • (1 : Matrix (Fin d) (Fin d) F)) = c • LinearMap.id := by
@@ -194,7 +196,7 @@ theorem center_pi_componentwise {ι : Type*} [DecidableEq ι] {A : ι → Type*}
 /-! ## The abstract trace identity over a product of matrix algebras -/
 
 /-- **Abstract trace identity (product-of-matrices form).** For a central element `z` of
-`∏ᵢ Mat_{dᵢ}(F)` over a field `F`, the trace of left-multiplication by `z` on the regular
+`∏ᵢ Mat_{dᵢ}(F)` over a commutative ring `F`, the trace of left-multiplication by `z` on the regular
 representation is `∑ᵢ dᵢ²·ωᵢ`, where `z i = Matrix.scalar (ω i)` is the scalar by which `z` acts on
 block `i` (its centrality forces each component to be a scalar matrix — concrete Schur's lemma).
 
@@ -202,7 +204,7 @@ Pure linear algebra: `mulLeft z` is block-diagonal (`mulLeft_pi_eq_piMapEndo`); 
 the block sum (`trace_piMapEndo`); each block trace is `dᵢ²·ωᵢ` (`trace_mulLeft_scalar`). No
 representation theory, no Wedderburn — this is the trace bookkeeping that the abstract decomposition
 feeds into. -/
-theorem trace_mulLeft_pi_matrix {ι : Type*} [Fintype ι] {F : Type*} [Field F]
+theorem trace_mulLeft_pi_matrix {ι : Type*} [Fintype ι] {F : Type*} [CommRing F]
     (d : ι → ℕ) (ω : ι → F) :
     LinearMap.trace F (∀ i, Matrix (Fin (d i)) (Fin (d i)) F)
         (LinearMap.mulLeft F (fun i => Matrix.scalar (Fin (d i)) (ω i)))

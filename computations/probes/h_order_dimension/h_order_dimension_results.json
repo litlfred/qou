@@ -1,0 +1,46 @@
+{
+ "dim4  f f gamma  : V": {
+  "strands": 3,
+  "dim": 4,
+  "connected_order": 1
+ },
+ "dim4  psibar D psi : D = J2-1": {
+  "strands": 3,
+  "dim": 4,
+  "connected_order": 1
+ },
+ "dim4  |DH|^2 : D.D same site": {
+  "strands": 3,
+  "dim": 4,
+  "connected_order": 2
+ },
+ "dim4  |DH|^2 : D.D two sites": {
+  "strands": 4,
+  "dim": 4,
+  "connected_order": 2
+ },
+ "dim4  WWWW (Reading: two cubic V)": {
+  "strands": 4,
+  "dim": 4,
+  "connected_order": 2
+ },
+ "dim6  psi^4 (PR 14068 Reading: V.V)": {
+  "strands": 4,
+  "dim": 6,
+  "connected_order": 2
+ },
+ "dim6  H^6 (PR 14068: s0^8 s1^8)": {
+  "strands": 3,
+  "dim": 6,
+  "connected_order": 2
+ },
+ "dim6  X^3 (PR 14068: V.V.V)": {
+  "strands": 3,
+  "dim": 6,
+  "connected_order": 3
+ },
+ "H1_linear_dim_in_order": false,
+ "H2_monotone_cut_exists": false,
+ "max_order_dim4": 2,
+ "min_order_dim6": 2
+}

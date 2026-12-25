@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-exceptional-algebras-local-modules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exceptional-algebras-local-modules",
+  "kind": "proof",
+  "title": "Proof of the list of modules over the algebras of type $E_6$ and $E_8$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-local-modules",
+    "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-level-k"
+  ],
+  "text": "exceptional-algebras-local-modules-proof.md",
+  "provenance": "authored"
+}

@@ -8,6 +8,7 @@ export default example({
     "def:archimedean-condition",
     "def:motivic-base-ring",
     "prop:euler-char-stability",
+    "thm:qu-to-qou",
     "rem:kummer-tower",
     "conj:motivic-perpetual-obstruction-euler",
     "rem:three-euler-characteristics",
@@ -15,6 +16,12 @@ export default example({
   tags: ["descartes", "chi", "derivation", "example", "motivic-galois"],
   cites: ["reyescarocca2022", "braden-disney-hogg-2022", "kattan2024"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body:
+        "Steps 4 and 5 corrected (bean `qou-1tp7`). Step 4 claimed a nonzero obstruction needs $g \\geq 1$; that is false on the sphere. Step 5 inferred $|\\chi| = 6$ from six branch points read off Bring's curve, which assumes the curve. The genus now comes from the $S_5$ base symmetry, the named choice of the owner ruling of 2026-12-03, with the least-genus bound `QOU.BringsSurface.S5MapLeastGenus.s5_free_hypermap_least_genus_four` (Lean, sorry-free). The Galois-cohomology restatement of the old Step 4 in Step 8 went with it.",
+    },
     {
       kind: "note",
       date: "2026-09-15",

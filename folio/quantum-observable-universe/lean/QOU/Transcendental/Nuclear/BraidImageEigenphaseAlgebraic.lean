@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
+import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion.NoBraidCharacterD
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import QOU.Core.BraidImageEigenphaseAlgebraic
 
@@ -122,6 +123,9 @@ of Geck–Pfeiffer, taken here as the shape of the hypothesis, not proved here.
 The algebra (`sliceX`, `sliceY` and their evaluations) is in `QOU.Core.BraidImageEigenphaseAlgebraic`, over any commutative ring.
 
 Archimedean step: T2 coeffs_zero_of_surjective_nonpos
+
+Archimedean step: T3 `coeffs_zero_of_surjective_nonpos`. The remaining 3 statement(s) of this file are one per module in the `BraidImageEigenphaseAlgebraic/` chain; import `QOU.Transcendental.Nuclear.BraidImageEigenphaseAlgebraic.NoBraidAlgebraicD` for all of them.
+
 -/
 
 namespace QOU.QBeta.BraidImageEigenphase
@@ -201,60 +205,5 @@ theorem coeffs_zero_of_surjective_nonpos
   intro j hj
   exact Polynomial.funext fun x => by simpa using step2 x j hj
 
-/-! ### The Laurent case really is a special case
-
-The module docstring claims this statement **subsumes**
-`no_laurent_of_surjective_nonpos`.  That is a claim about the two theorems, so
-it is checked here rather than asserted: the Laurent relation is the case
-`d = 1`, `p₀ = −P`, `p₁ = X^N`, and re-deriving the predecessor from the new
-statement is a two-line proof. -/
-
-/-- **Subsumption, verified.**  `no_laurent_of_surjective_nonpos` re-derived as
-the `d = 1` case of `coeffs_zero_of_surjective_nonpos`. -/
-theorem no_laurent_of_algebraic
-    (α : ℝ → ℝ)
-    (hsurj : ∀ y : ℝ, y ≤ 0 → ∃ s : ℝ, 1 ≤ s ∧ α s = y)
-    (P : ℝ[X]) (N : ℕ)
-    (heq : ∀ s : ℝ, 1 ≤ s → 2 * Real.cos (α s) = P.eval s / s ^ N) :
-    False := by
-  set p : ℕ → ℝ[X] := fun j => if j = 0 then -P else (X : ℝ[X]) ^ N with hp
-  have hne : p 1 ≠ 0 := by
-    simp only [hp, if_neg (one_ne_zero)]
-    exact pow_ne_zero _ Polynomial.X_ne_zero
-  refine hne (coeffs_zero_of_surjective_nonpos α hsurj p 1 ?_ 1 le_rfl)
-  intro s hs
-  have hs0 : (0 : ℝ) < s := lt_of_lt_of_le zero_lt_one hs
-  have hpow : (s : ℝ) ^ N ≠ 0 := pow_ne_zero _ (ne_of_gt hs0)
-  have hval : 2 * Real.cos (α s) = P.eval s / s ^ N := heq s hs
-  simp only [hp, Finset.sum_range_succ, Finset.sum_range_zero,
-    if_neg (one_ne_zero), Polynomial.eval_pow,
-    Polynomial.eval_X, pow_zero, pow_one, zero_add, mul_one]
-  rw [hval]
-  field_simp
-  simp
-
-/-! ## §3 — the two conventions -/
-
-/-- **Branch 1 is closed for convention C, algebraic case included.** -/
-theorem no_braid_algebraic_C (p : ℕ → ℝ[X]) (d j₀ : ℕ) (hj₀ : j₀ ≤ d)
-    (hne : p j₀ ≠ 0)
-    (heq : ∀ s : ℝ, 1 ≤ s →
-      ∑ j ∈ Finset.range (d + 1),
-        (p j).eval s * (2 * Real.cos (alphaOf zC s)) ^ j = 0) :
-    False :=
-  hne (coeffs_zero_of_surjective_nonpos _ alphaC_surjective_nonpos p d heq j₀ hj₀)
-
-/-- **Branch 1 is closed for convention D — the canonical one — algebraic case
-included.**  `cos` is even, so the negated phase carries the argument. -/
-theorem no_braid_algebraic_D (p : ℕ → ℝ[X]) (d j₀ : ℕ) (hj₀ : j₀ ≤ d)
-    (hne : p j₀ ≠ 0)
-    (heq : ∀ s : ℝ, 1 ≤ s →
-      ∑ j ∈ Finset.range (d + 1),
-        (p j).eval s * (2 * Real.cos (alphaOf zD s)) ^ j = 0) :
-    False := by
-  refine hne (coeffs_zero_of_surjective_nonpos (fun t => -(alphaOf zD t))
-    alphaD_neg_surjective_nonpos p d ?_ j₀ hj₀)
-  intro s hs
-  simpa [Real.cos_neg] using heq s hs
 
 end QOU.QBeta.BraidImageEigenphase

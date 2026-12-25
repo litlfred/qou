@@ -442,6 +442,47 @@ def main() -> int:
         source="NuFIT 6.0 normal-ordering comparison boundary (selected = none)",
     )
 
+    _nufit60_cit = (
+        "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, "
+        "J. P. Pinheiro, and T. Schwetz, NuFIT-6.0: updated global analysis of "
+        "three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380, "
+        "DOI:10.1007/JHEP12(2024)216"
+    )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: NuFIT 6.0 neutrino mass-squared splittings are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "dm31_sq_NO_ev2": {
+                    "value": COMPARISON_BOUNDARY["nufit60_dm31_sq_no_ev2"],
+                    "uncertainty": COMPARISON_BOUNDARY["nufit60_dm31_sq_no_unc_ev2"],
+                    "units": "eV^2",
+                    "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+                    "citation": _nufit60_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "dm21_sq_ev2": {
+                    "value": COMPARISON_BOUNDARY["nufit60_dm21_sq_ev2"],
+                    "uncertainty": COMPARISON_BOUNDARY["nufit60_dm21_sq_unc_ev2"],
+                    "units": "eV^2",
+                    "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+                    "citation": _nufit60_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "dm21_sq_over_dm31_sq_NO": {
+                    "value": _f85(ratio_nufit)[:12],
+                    "uncertainty": _f85(ratio_nufit_unc)[:10],
+                    "units": "dimensionless",
+                    "dataset": "NuFIT 6.0 (2024, Normal Ordering)",
+                    "citation": _nufit60_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"Wrote witness: {out_path}")
     return 0

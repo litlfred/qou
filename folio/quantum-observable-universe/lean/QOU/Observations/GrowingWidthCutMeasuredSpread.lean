@@ -1,4 +1,6 @@
 import QOU.MassTheory.GrowingWidthCutShapeExclusion
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Growing-width cut: the measured spread (comparison layer)
@@ -35,5 +37,6 @@ theorem measured_constant_error_at_least_two {c : ℝ} (hc : 0 < c) :
     (2 : ℝ) ≤ max (measuredRmax / c) (c / measuredRmin) :=
   constant_error_at_least_two_of_four_le (by unfold measuredRmin; norm_num)
     (by unfold measuredRmin measuredRmax; norm_num) hc
+    (div_mul_cancel₀ _ hc.ne') (div_mul_cancel₀ _ (by unfold measuredRmin; norm_num))
 
 end QOU.Observations.GrowingWidthCutMeasuredSpread

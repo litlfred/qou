@@ -106,5 +106,10 @@
       "check": "affine q=1-subtracted: not both positive",
       "pass": true
     }
-  ]
+  ],
+  "engine": "python",
+  "computedAt": "2026-12-23T00:45:35.546149+00:00",
+  "scriptFile": "nonlinear_maps_probe.py",
+  "scriptHash": "76986aea76a6",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
 }

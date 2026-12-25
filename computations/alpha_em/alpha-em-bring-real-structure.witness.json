@@ -6,8 +6,8 @@
   "auditOnly": true,
   "computation": {
     "script": "computations/alpha_em/alpha_em_bring_real_structure_probe.py",
-    "scriptCommitSha": "d69e5449415b7175d3e3141affbd1439ce8e74be",
-    "scriptHash": "abb5668d13e2"
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+    "scriptHash": "d8f077a8fb7e"
   },
   "inputs": {
     "j_tau0": "-121945/32",
@@ -62,5 +62,14 @@
   "verdict": "Concrete grounding of the fibre-level rho-correspondence on Bring period data (scope-(a), exact arithmetic) \u2014 CONVERGES with sibling B1/B2 (bean qou-b5qg), does not duplicate. Using the newly-registered period-matrix literature ([riera-rodriguez-1992], [braden-northover-2012]): Jac(Bring) ~ E_{5\u03c4\u2080}\u00b3 \u00d7 E_\u03c4\u2080 with j(\u03c4\u2080)=\u22125\u00b729\u00b3/2\u2075=\u2212121945/32 and j(5\u03c4\u2080)=\u221225/2, BOTH real rationals. Real j \u21d2 each factor has a model over \u211d \u21d2 admits an anti-holomorphic involution (real structure); so Jac(Bring) carries the explicit involution Braden\u2013Northover 2012 construct (real structure + Hilbert ovals + VRC). That involution is the concrete Hodge-side target of the sibling's fibre parameter-conjugation rho (q\u21a6conj(q) \u2194 \u03c4\u21a6\u2212conj(\u03c4)); its EXISTENCE is witnessed by the reality of the j-invariants \u2014 an arithmetic fact, grounding sibling B2 (\u03c4(rho)=Hodge conjugation) on the actual Bring Jacobian. Consistent with #3949: the channel-swap q\u21a6\u2212q\u207b\u00b9 is \u2102-linear (holo, NOT this involution); rho (anti-holo) is. Does NOT prove the functorial identity (sibling B2) or close the wall. No CODATA read; no fit; no \u03b1_k wired; 1/(8\u03c0) stays a phase-4 id.",
   "scope": "(a) scope-limited \u2014 concrete existence of rho's target on Bring; functorial identity (sibling B2) stays open",
   "antiLaundering": "exact rational arithmetic; registered literature j-values; no CODATA read; functorial identity stated open",
-  "coordinatesWith": "bean qou-b5qg (sibling B1/B2 fibre reality structure); this grounds B2's target concretely"
+  "coordinatesWith": "bean qou-b5qg (sibling B1/B2 fibre reality structure); this grounds B2's target concretely",
+  "scriptFile": "alpha_em_bring_real_structure_probe.py",
+  "scriptHash": "d8f077a8fb7e",
+  "scriptCommitSha": "unknown",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:46:57.338663+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

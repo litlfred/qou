@@ -1,12 +1,31 @@
 In [two-strand spectral completeness](#thm:em-spectral-completeness) the summand
-$V_-$, the image of $e_-$, has endomorphism ring $R$. For the fundamental
-representation $A$ of $U_q(\mathfrak{sl}_2)$ more is expected: the $q$-antisymmetric
-square of $A$ is the trivial representation, $V_- \cong \Lambda^2_q A \cong \mathbf{1}$,
-and $V_+ \cong S^2_q A$ is the three-dimensional representation. Then
-$\dim_q V_- = 1$ and $\dim_q V_+ = [3]_q$, so item 4 of the theorem gives
-$w_+ = [3]_q/[2]_q^{\,2}$ and $w_- = 1/[2]_q^{\,2}$. This paper does not prove the
-identification for the abstract category $\mathbf{C}$; the theorem itself shows
-only that $\mathrm{tr}_q(e_-) = 1$ and $\mathrm{tr}_q(e_+) = [3]_q$ are equivalent.
+$V_-$, the image of $e_-$, has endomorphism ring $R$. It is a copy of the unit object,
+$V_- \cong \mathbf{1}$, and so $\mathrm{tr}_q(e_-) = 1$, once the self-duality pairing of
+$A$ is the volume pairing of condition 5 of the
+[quantum observable universe](#def:quantum-observable-universe). The reason is that the
+singlet idempotent is then the cup–cap divided by the loop.
+
+Write $P = \mathrm{coev}_A \circ \mathrm{ev}_A \in E$ for the cup–cap, and $\lambda_+$,
+$\lambda_-$ for the symmetric and antisymmetric eigenvalues of $c_{A,A}$ in item 3, so that
+$(\lambda_+ - \lambda_-)\, e_- = \lambda_+\,\mathrm{id} - c_{A,A}$. One loop closes in
+$P^2$, so $P^2 = [2]_q P$, and the categorical trace gives $\mathrm{tr}_q(P) =
+\mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q$. Condition 5 says that the braiding acts on the
+antisymmetric quotient $\Lambda^2 V \cong \mathbf{1}$ by the antisymmetric eigenvalue; with
+$\mathrm{ev}_A$ that quotient map, the cap and the cup lie in the antisymmetric channel,
+$c_{A,A} P = P\, c_{A,A} = \lambda_- P$. Then
+$(\lambda_+ - \lambda_-)\, e_- P = (\lambda_+ - \lambda_-) P$, so $e_- P = P = P e_-$: the
+cup–cap sits in the corner $e_- E e_-$. That corner is $R\, e_-$ (item 2 of the theorem), so
+$P = \rho\, e_-$ for some $\rho \in R$, and $P^2 = [2]_q P$ forces $\rho^2 = [2]_q \rho$. As
+$P \neq 0$, $\rho = [2]_q$:
+$$
+  e_- \;=\; \frac{\mathrm{coev}_A \circ \mathrm{ev}_A}{[2]_q} .
+$$
+So $V_-$ is the image of $\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A$, a copy of
+$\mathbf{1}$, and $\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1$. By item 4,
+$\mathrm{tr}_q(e_+) = [3]_q$, $w_+ = [3]_q/[2]_q^{\,2}$ and $w_- = 1/[2]_q^{\,2}$. The channel
+of the cup is the one input that decides this: a cup in the symmetric channel,
+$c_{A,A} P = \lambda_+ P$, would give $e_- P = 0$ and $V_+ \cong \mathbf{1}$ instead, and it is
+condition 5 that names the volume quotient antisymmetric.
 
 The integer-power Iwahori–Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ has
 eigenvalues $q$ and $-q^{-1}$ and the same idempotents built from them. It comes from

@@ -12,6 +12,7 @@ export default table({
   title:
     "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)",
   uses: [
+    "prop:btest-weinberg-unification-scale-free",
     "app:standard-model",
     "prose:sm-params-intro",
     "def:three-calibration-discipline",
@@ -84,6 +85,7 @@ export default table({
     "sec:introduction-named-choices",
   ],
   cites: [
+    "giveon-hall-sarid1991",
     "lam2008-horizontal-symmetry",
     "king2012-tbc",
     "codata2022",

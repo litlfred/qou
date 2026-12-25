@@ -22,7 +22,7 @@
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ConfinementLevel.unique",
+  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.level_unique",
   "text": "confinement-level-unique.md",
   "leanSource": "confinement-level-unique.lean",
   "provenance": "authored"

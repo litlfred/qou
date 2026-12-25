@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b7bf4d071577",
+          "ts": "af35a8980580",
+          "lean": "5aa19caf60ea",
+          "lean_statement": "8c9c82d9bd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:26.484Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Both proofs use the linear normal-form map: it differs from the identity by the ideal and kills the ideal (normalFormBasis_of_isGrobnerShirshovBasis)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:38:26.484Z"
+}

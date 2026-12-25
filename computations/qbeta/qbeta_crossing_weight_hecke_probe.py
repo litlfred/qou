@@ -119,18 +119,20 @@ def main():
     # committed G / z drift) -- unlike the model identity ε=<·,G^-1 1>=net, which
     # holds for any G by construction and is therefore NOT a drift gate.
     try:
-        import numpy as np
         import mpmath as _mp
         from pyhecke import gram
-        hv, zv = gram.h, gram.z
-        v = np.array([hv * hv / 2, -hv / 2, -hv / 2, 0.0, 0.0, 0.0])
-        # (a) Markov trace tr_M(v) = <v, e_γ>_G = h^2/2 - h*z : uses G's Markov
-        # column non-trivially -> genuine G-dependent check.
-        egamma = np.array([1, 0, 0, 0, 0, 0.0])
-        trM_pairing = float(v @ gram.G @ egamma)
-        check("W1_trM_pairing_G_dependent",
-              abs(trM_pairing - float(hv * hv / 2 - hv * zv)) < 1e-12,
-              f"<v,e_γ>_G={trM_pairing:.12g} vs h^2/2-h*z={float(hv*hv/2-hv*zv):.12g}")
+        with _mp.workdps(max(60, _mp.mp.dps)):
+            hv, zv = gram.h_mp(60), gram.z_mp(60)
+            G_mp = gram.gram_matrix_mp(60)
+            v = [hv * hv / 2, -hv / 2, -hv / 2, _mp.mpf(0), _mp.mpf(0), _mp.mpf(0)]
+            # (a) Markov trace tr_M(v) = <v, e_γ>_G = h^2/2 - h*z : uses G's Markov
+            # column non-trivially -> genuine G-dependent check.
+            trM_pairing = _mp.fsum(v[i] * G_mp[i][0] for i in range(6))
+            trM_expected = hv * hv / 2 - hv * zv
+            trM_gap = abs(trM_pairing - trM_expected)
+            trM_ok = trM_gap < _mp.power(10, -50)
+            trM_detail = f"<v,e_γ>_G={_mp.nstr(trM_pairing, 12)} vs h^2/2-h*z={_mp.nstr(trM_expected, 12)}"
+        check("W1_trM_pairing_G_dependent", trM_ok, trM_detail)
         # (b) the cointegral ω = G^-1·1.
         #
         # 🛑 UNDER CONVENTION D THIS OBJECT DOES NOT EXIST, and the previous

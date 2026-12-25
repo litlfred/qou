@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -12,13 +13,14 @@ import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Weighted sums of squares and the Pick kernel `1/(1 - x y)`, algebraically
 
-Over a linearly ordered field, a kernel `K : ι → ι → 𝕜` is a *weighted sum of squares on
+Over a linearly ordered commutative ring, a kernel `K : ι → ι → 𝕜` is a *weighted sum of squares on
 `s`* (`IsWSOS s K`) when `K i j = ∑ₜ wₜ gₜ(i) gₜ(j)` on `s × s` with finitely many
 `wₜ ≥ 0`. Such a kernel gives a nonnegative quadratic form (`IsWSOS.quadForm_nonneg`), and
 the class is closed under sums, Hadamard products and rank-one rescaling.
 
-The main result is `isWSOS_pick`: for points with `|xᵢ| < 1`, the Pick kernel
-`1/(1 - xᵢ xⱼ)` is a weighted sum of squares on every finite set. The proof is one
+The main result is `isWSOS_pick_of_mul_eq_one`: for points with `|xᵢ| < 1`, a kernel `P` with
+`(1 - xᵢ xⱼ)·P i j = 1` is a weighted sum of squares on every finite set, over any linearly
+ordered commutative ring; `isWSOS_pick` is the case `P i j = 1/(1 - xᵢ xⱼ)` over a field. The proof is one
 identity, used once per point (no series, no limits):
 
   `1/(1-xy) = (1-a²) · 1/(1-xa) · 1/(1-ya) + φ(x) φ(y) /(1-xy)`,
@@ -31,7 +33,7 @@ namespace QOU.AlgebraicSubstrate.PickSOS
 
 open Finset
 
-variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {ι : Type*}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {ι : Type*}
 
 /-- `K` is a weighted sum of squares on `s`. -/
 def IsWSOS (s : Finset ι) (K : ι → ι → 𝕜) : Prop :=
@@ -127,39 +129,45 @@ theorem mul_lt_one_of_abs {x y : 𝕜} (hx : |x| < 1) (hy : |y| < 1) : x * y < 1
     exact mul_lt_one_of_nonneg_of_lt_one_left (abs_nonneg x) hx hy.le
   exact lt_of_le_of_lt (le_abs_self _) this
 
-/-- The Pick kernel `1/(1 - xᵢ xⱼ)` is a weighted sum of squares on every finite set of
-points in `(-1, 1)`. -/
-theorem isWSOS_pick (x : ι → 𝕜) (s : Finset ι) (hx : ∀ i ∈ s, |x i| < 1) :
-    IsWSOS s fun i j => 1 / (1 - x i * x j) := by
+/-- **The Pick kernel is a weighted sum of squares.** If `(1 - xᵢ xⱼ)·P i j = 1` on `s × s` and
+`|xᵢ| < 1`, then `P` is a weighted sum of squares on `s`. -/
+theorem isWSOS_pick_of_mul_eq_one (x : ι → 𝕜) (P : ι → ι → 𝕜) (s : Finset ι)
+    (hx : ∀ i ∈ s, |x i| < 1) (hP : ∀ i ∈ s, ∀ j ∈ s, (1 - x i * x j) * P i j = 1) :
+    IsWSOS s P := by
   induction s using Finset.cons_induction with
   | empty => exact ⟨0, Fin.elim0, Fin.elim0, fun t => t.elim0, fun i hi => by simp at hi⟩
   | cons a s ha ih =>
-    obtain ⟨n, w, g, hw, hK⟩ := ih fun i hi => hx i (mem_cons.2 (Or.inr hi))
+    obtain ⟨n, w, g, hw, hK⟩ := ih (fun i hi => hx i (mem_cons.2 (Or.inr hi)))
+      fun i hi j hj => hP i (mem_cons.2 (Or.inr hi)) j (mem_cons.2 (Or.inr hj))
     have hxa := hx a (mem_cons_self a s)
-    let φ : ι → 𝕜 := fun i => (x i - x a) / (1 - x i * x a)
+    let φ : ι → 𝕜 := fun i => (x i - x a) * P i a
     refine ⟨n + 1, Fin.cons (1 - x a ^ 2) w,
-      Fin.cons (fun i => 1 / (1 - x i * x a)) fun t i => φ i * g t i,
+      Fin.cons (fun i => P i a) fun t i => φ i * g t i,
       fun t => Fin.cases (by have := mul_lt_one_of_abs hxa hxa; simp only [Fin.cons_zero]; nlinarith) (fun t => hw t) t,
       fun i hi j hj => ?_⟩
     rw [Fin.sum_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ]
-    have hia : 1 - x i * x a ≠ 0 := (sub_pos.2 (mul_lt_one_of_abs (hx i hi) hxa)).ne'
-    have hja : 1 - x j * x a ≠ 0 := (sub_pos.2 (mul_lt_one_of_abs (hx j hj) hxa)).ne'
-    have hij : 1 - x i * x j ≠ 0 := (sub_pos.2 (mul_lt_one_of_abs (hx i hi) (hx j hj))).ne'
-    have key : 1 / (1 - x i * x j) = (1 - x a ^ 2) * (1 / (1 - x i * x a) * (1 / (1 - x j * x a)))
-        + φ i * φ j * (1 / (1 - x i * x j)) := by
+    have hia := hP i hi a (mem_cons_self a s)
+    have hja := hP j hj a (mem_cons_self a s)
+    have hij := hP i hi j hj
+    have key : P i j = (1 - x a ^ 2) * (P i a * P j a) + φ i * φ j * P i j := by
       simp only [φ]
-      field_simp
-      ring
-    have rest : φ i * φ j * (1 / (1 - x i * x j)) = ∑ t, w t * (φ i * g t i * (φ j * g t j)) := by
+      linear_combination (-P i j * P j a * (1 - x j * x a)) * hia - P i j * hja
+        + P i a * P j a * (1 - x a ^ 2) * hij
+    have rest : φ i * φ j * P i j = ∑ t, w t * (φ i * g t i * (φ j * g t j)) := by
       rcases mem_cons.1 hi with rfl | hi'
       · simp [φ]
       rcases mem_cons.1 hj with rfl | hj'
       · simp [φ]
-      have := hK i hi' j hj'
-      simp only at this
-      rw [this, mul_sum]
+      rw [hK i hi' j hj', mul_sum]
       exact sum_congr rfl fun t _ => by ring
-    rw [key, rest]
+    exact key.trans (congrArg _ rest)
+
+/-- The Pick kernel `1/(1 - xᵢ xⱼ)` over an ordered field. -/
+theorem isWSOS_pick {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    (x : ι → 𝕜) (s : Finset ι) (hx : ∀ i ∈ s, |x i| < 1) :
+    IsWSOS s fun i j => 1 / (1 - x i * x j) :=
+  isWSOS_pick_of_mul_eq_one x _ s hx fun i hi j hj =>
+    mul_one_div_cancel (sub_pos.2 (mul_lt_one_of_abs (hx i hi) (hx j hj))).ne'
 
 end QOU.AlgebraicSubstrate.PickSOS

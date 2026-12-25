@@ -3,7 +3,7 @@ import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Tactic.Abel
 
 /-!
-# Lemma 5.3 of [fothleitner2003]: `κ = Λ^ℓ − Λ^r` is multiplicative
+# Lemma 5.3 and Proposition 5.4 of [fothleitner2003]: `κ = Λ^ℓ − Λ^r` is multiplicative
 
 The paper states Lemma 5.3 without proof (erratum E5.1 of this edition supplies one). The
 argument uses only the formal properties of pushforward along left and right translation,
@@ -37,5 +37,21 @@ theorem lemma_5_3 (L R : G → V →+ V)
     kappa L R Λ (g * h) = L g (kappa L R Λ h) + R h (kappa L R Λ g) := by
   simp only [kappa, map_sub, hL, hR, hLR]
   abel
+
+/-- **Proposition 5.4** [fothleitner2003], in the same abstract model and for the right action
+`Σh · g = Σhg` (erratum E5.1). `W` stands for the multivectors at all points of `Σ\Sp(n)`, `dp` for
+pushforward along `p : h ↦ Σh`, `B g` for pushforward along `β_g : y ↦ y · g`, and
+`O h` for pushforward along the orbit map `β_{p(h)} : g ↦ p(h) · g`. They satisfy
+`β_g ∘ p = p ∘ R_g` and `β_{p(h)} = p ∘ L_h`. With `ℵ(p h) = dp κ(h)` the action is
+multiplicative: `ℵ(p(h) · g) = β_g ℵ(p h) + β_{p(h)} κ(g)`. -/
+theorem prop_5_4 {W X : Type*} [AddCommGroup W] (L R : G → V →+ V)
+    (hL : ∀ g h v, L (g * h) v = L g (L h v))
+    (hR : ∀ g h v, R (g * h) v = R h (R g v))
+    (hLR : ∀ g h v, L g (R h v) = R h (L g v))
+    (p : G → X) (dp : V →+ W) (B : G → W →+ W) (O : G → V →+ W)
+    (hB : ∀ g v, B g (dp v) = dp (R g v)) (hO : ∀ h v, O h v = dp (L h v))
+    (Λ : V) (aleph : X → W) (haleph : ∀ h, aleph (p h) = dp (kappa L R Λ h)) (h g : G) :
+    aleph (p (h * g)) = B g (aleph (p h)) + O h (kappa L R Λ g) := by
+  rw [haleph, haleph, lemma_5_3 L R hL hR hLR, map_add, hB, hO, add_comm]
 
 end FothLeitner2003

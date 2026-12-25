@@ -1765,6 +1765,27 @@ def main() -> int:
     )
     wb.add_data("scored_2542_nuclide_arms", scored_arms)
     wb.add_data("light_regime_benchmark_nuclides", light_benchmarks)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2542_binding_atlas": {
+                    "count": 2542,
+                    "light_regime_A_2_to_16": "A = 2..16 measured binding energies",
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "NUBASE2020_light_nuclide_ground_states": {
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
 
     out_json = wb.save()
 

@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Remark (the source's argument for the converse of Theorem 8)",
   "uses": [
-    "papers/unital-groebner-bases/blocks/conj-buchberger-converse",
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
     "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
   ],
-  "interprets": "papers/unital-groebner-bases/blocks/conj-buchberger-converse",
+  "interprets": "papers/unital-groebner-bases/blocks/thm-buchberger",
   "cites": [
     "references/leitnerpawloski2004"
   ],

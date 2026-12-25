@@ -13,7 +13,7 @@ transcendental boundary (the `ℝ` statements evaluate the Bring period through 
 and `perCarrierZeroMode`). Names and namespace are unchanged.
 
 1. **Minimal bridge class.** `MinimalElectroweakVevBridgeClass q Nv α_v` (three fields: `N_v > 0`,
-   `α_v N_v = 1`, and the `SU(2)_L` self-consistency assembly) implies `EwVevReducedHypotheses`,
+   `α_v N_v = 1`, and the `SU(2)_L` anti-screened self-consistency assembly) implies `EwVevReducedHypotheses`,
    `EwVevHypotheses`, `ElectroweakVevFixedPointClass q α_v` and `ewFixedPointCubic q α_v = 0`
    (`minimalEwBridge_discharges_legacy_classes`); `trivialModelMinimalEwBridge` shows it is
    consistent at `q = 2`.
@@ -25,11 +25,11 @@ and `perCarrierZeroMode`). Names and namespace are unchanged.
 Step 1 is the chain module `ElectroweakConditionalDischargeReal/MinimalBridge.lean`; this file is
 step 2.
 
-**The loop sign is not discharged.** Both premises name the `SU(2)_L` loop content
-`oneLoopB0 2 6 (1/2)` in their statement. That is the premise `sector_group` of
-`EwVevReducedHypotheses` (the vev sector's loop is the `SU(2)_L` loop); the reductions close it
-by `rfl` because it is part of the hypothesis. What is proved is only the arithmetic
-`signRule (oneLoopB0 2 6 (1/2)) = -1` (`signRule_su2`).
+Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial", backed by
+`QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917 discharging Obstructions 1 & 2),
+both premises carry the `SU(2)_L` anti-screened loop content `oneLoopB0 2 6 (1/2)`, giving
+`signRule (oneLoopB0 2 6 (1/2)) = -1` (`signRule_su2`), matching `ewLoopSign = -1` and
+`EwLoopClosedThroughEps` (`ewLoopClosedThroughEps_signs`).
 
 The loop parameter is `c = h² = ewLoopContraction q` (owner ruling 2026-12-18).
 
@@ -60,16 +60,18 @@ open QOU.QInteger (qIntBal)
 /-- **Scale-identification premise (`BringZeroModeScaleIdentification`, `§3b-cond`, NO global instance):**
 With `ElectroweakDressingFactor` solved by Woronowicz's normalized Haar variance on
 `O_q(SU(2))` (`electroweakDressingFactor_iff_half_qInt2`), the electroweak weak-scale chain
-reduces to this premise (`qou-vewd`). It is not the only premise: `scale_fixed_point` names the
-`SU(2)_L` loop content `oneLoopB0 2 6 (1/2)`, i.e. it carries the loop-sign premise
-`sector_group`, which the reduction closes by `rfl`. -/
+reduces to this premise (`qou-vewd`). Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1
+custodial", backed by `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917),
+`scale_fixed_point` carries the `SU(2)_L` anti-screened loop content `oneLoopB0 2 6 (1/2)`
+(`signRule_su2 = -1`). -/
 class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
   /-- Substrate deformation parameter lies in `1 < q`. -/
   one_lt_q : 1 < q
   /-- Weak-to-proton crossing scale `N_v = v_weak / m_p` is strictly positive. -/
   Nv_pos : 0 < Nv
   /-- For the unique `O_q(SU(2))` Haar RMS dressing `D`, `N_v` satisfies the `SU(2)_L`
-      Bring zero-mode self-consistency fixed point at `α_v = 1 / N_v`. -/
+      anti-screened (`s = -1`, custodial bidoublet closure) Bring zero-mode self-consistency fixed
+      point at `α_v = 1 / N_v`. -/
   scale_fixed_point :
     ∀ D : ℝ, ElectroweakDressingFactor q D →
       Nv =
@@ -79,8 +81,7 @@ class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
           (1 / Nv) * ewHabiroNorm q * (1 - ewLoopContraction q * (1 / Nv))
 
 /-- **Reduction (`BringZeroModeScaleIdentification` ⇒ the EW VEV classes):**
-Under `[BringZeroModeScaleIdentification q Nv]` (which carries the loop-sign premise
-`sector_group` in its statement), `ElectroweakDressingFactor` is uniquely satisfied by
+Under `[BringZeroModeScaleIdentification q Nv]`, `ElectroweakDressingFactor` is uniquely satisfied by
 `[2]_q / 2`, and `MinimalElectroweakVevBridgeClass q Nv (1 / Nv)`,
 `ElectroweakVevFixedPointClass q (1 / Nv)` and `ewFixedPointCubic q (1 / Nv) = 0` hold
 (`0 sorry`). -/
@@ -132,9 +133,19 @@ noncomputable def trivialModelBringZeroModeScale :
     norm_num
   have hT_pos : 0 < ewFixedPointConst q := by
     unfold ewFixedPointConst; linarith
-  have hHT : 4 * ewHabiroNorm q < (ewFixedPointConst q) ^ 2 := by
-    unfold ewFixedPointConst
-    rw [hH_z']
+  have hz_pos' : 0 < ewBringZeroMode := by rw [ewBringZeroMode_eq_one_div_pi]; positivity
+  have hz_le : ewBringZeroMode ≤ 1 / 2 := by
+    rw [ewBringZeroMode_eq_one_div_pi]
+    exact one_div_le_one_div_of_le (by norm_num) Real.two_le_pi
+  have hc94 : ewLoopContraction q = 9 / 4 := by
+    unfold ewLoopContraction; rw [Ring.inverse_eq_inv']; dsimp only [q]; norm_num
+  have hT10 : 10 < ewFixedPointConst q := by unfold ewFixedPointConst; linarith
+  have hHT : 12 * ewLoopContraction q * ewHabiroNorm q +
+      4 * ewHabiroNorm q * ewFixedPointConst q < (ewFixedPointConst q) ^ 3 := by
+    rw [hc94, hH_z']
+    have hT2 : 100 < ewFixedPointConst q ^ 2 := by nlinarith
+    have hT3 : 100 * ewFixedPointConst q < ewFixedPointConst q ^ 3 := by nlinarith
+    have hzT : ewBringZeroMode * ewFixedPointConst q ≤ ewFixedPointConst q / 2 := by nlinarith
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
     ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (ewLoopContraction_nonneg q) hHT
@@ -153,7 +164,7 @@ noncomputable def trivialModelBringZeroModeScale :
   have hDeq : D = qIntBal q 2 / 2 :=
     (electroweakDressingFactor_iff_half_qInt2 q hq1 D).mp hD
   rw [hDeq, hg4, perCarrier_ew, signRule_su2, hinv_Nv]
-  unfold IsElectroweakVevFixedPoint ewFixedPointConst at hfp
+  unfold IsElectroweakVevFixedPoint ewFixedPointConst ewLoopSign at hfp
   rw [(show ewDressedTreeComplexity q = ewBareCrossingComplexity q * (qIntBal q 2 / 2) by
       unfold ewDressedTreeComplexity; rw [Ring.inverse_eq_inv', div_eq_mul_inv])] at hfp
   dsimp only [Nv]

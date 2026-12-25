@@ -3,12 +3,12 @@
   "description": "The O(1) residual in \u0394_\u03bb=O(1)\u00b7sgn\u00b7dim is the missing many-body (\u03b1-saturation) term, NOT a categorical constant: n_strands=3A (color already in braid), T/\u00b3He share topology but differ (not topological), residual max at doubly-magic \u2074He (\u03b1-saturation). Deriving it = the known-open operator-valued branching combiner, not a fit. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-11-deltalambda-o1-manybody-residual.md",
   "tier": "measurement (reuses atom-chi-rust \u03c7 + validated y_lambda_at; AME targets)",
-  "computedAt": "2026-11-20T15:06:34.994377+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "computedAt": "2026-12-23T12:15:03.901738+00:00",
+  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "deltalambda_o1_manybody_probe.py",
-  "scriptHash": "ca2bf7615f51",
+  "scriptHash": "b39a80870021",
   "q0": "1.1099785827513808076",
   "q0_source": "qou_substrate.q_at(30)",
   "assertions": [
@@ -35,41 +35,41 @@
         "A": 2,
         "n_strands": 6,
         "n_partitions": 11,
-        "B_dim_MeV": 0.2716370307097099,
-        "B_AME_MeV": 2.22452,
-        "residual": 8.189310544987055,
-        "B_AME_per_A": 1.11226,
-        "B_dim_per_A": 0.13581851535485495
+        "B_dim_MeV": "0.271637030709709931112723224611560943337680725285218643324334",
+        "B_AME_MeV": "2.22452000000000000000000000000000000000000000000000000000000",
+        "residual": "8.18931054498705488444097400893310833037254435785148888948100",
+        "B_AME_per_A": "1.11226000000000000000000000000000000000000000000000000000000",
+        "B_dim_per_A": "0.135818515354854965556361612305780471668840362642609321662167"
       },
       "t": {
         "A": 3,
         "n_strands": 9,
         "n_partitions": 30,
-        "B_dim_MeV": -0.32086228381271054,
-        "B_AME_MeV": 8.4818,
-        "residual": 26.43439390636166,
-        "B_AME_per_A": 2.8272666666666666,
-        "B_dim_per_A": 0.10695409460423684
+        "B_dim_MeV": "-0.320862283812710509077877466018464334802503026059400484952368",
+        "B_AME_MeV": "8.48179620000000000000000000000000000000000000000000000000000",
+        "residual": "26.4343820632744793385300602602191483504746038245800305002967",
+        "B_AME_per_A": "2.82726540000000000000000000000000000000000000000000000000000",
+        "B_dim_per_A": "0.106954094604236836359292488672821444934167675353133494984123"
       },
       "3he": {
         "A": 3,
         "n_strands": 9,
         "n_partitions": 30,
-        "B_dim_MeV": -0.4021968416322394,
-        "B_AME_MeV": 7.71804,
-        "residual": 19.18970812569736,
-        "B_AME_per_A": 2.57268,
-        "B_dim_per_A": 0.13406561387741314
+        "B_dim_MeV": "-0.402196841632239411632844210539124324535027370877193693363667",
+        "B_AME_MeV": "7.71804132000000000000000000000000000000000000000000000000000",
+        "residual": "19.1897114076724141903668363349287281545114683729370577197392",
+        "B_AME_per_A": "2.57268044000000000000000000000000000000000000000000000000000",
+        "B_dim_per_A": "0.134065613877413137210948070179708108178342456959064564454556"
       },
       "4he": {
         "A": 4,
         "n_strands": 12,
         "n_partitions": 77,
-        "B_dim_MeV": -0.9825462990430079,
-        "B_AME_MeV": 28.29567,
-        "residual": 28.798307039128588,
-        "B_AME_per_A": 7.0739175,
-        "B_dim_per_A": 0.24563657476075199
+        "B_dim_MeV": "-0.982546299043007990178695213050795948612158713165075214579173",
+        "B_AME_MeV": "28.2956624000000000000000000000000000000000000000000000000000",
+        "residual": "28.7982993041241337232548102737503096193610439936575528889730",
+        "B_AME_per_A": "7.07391560000000000000000000000000000000000000000000000000000",
+        "B_dim_per_A": "0.245636574760751997544673803262698987153039678291268803644793"
       }
     },
     "verdict": "INCONCLUSIVE \u2014 an assertion failed; re-derive before citing."
@@ -81,7 +81,7 @@
     "concrete_open": "the [1^4] Slater\u2194trace dictionary (\u039b^A(4) nucleon-flavor) closing the b4 deficit \u2014 the operator-valued branching combiner (Subgoal-1)",
     "gate": "\u0394_\u03bb gate \u2014 formalize-first NEGATIVE; no seventh fit-based ansatz; nothing wired"
   },
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

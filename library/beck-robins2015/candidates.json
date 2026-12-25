@@ -718,18 +718,19 @@
    "block_id": "thm-sec-022-02",
    "block_iri": "library/beck-robins2015/blocks/thm-sec-022-02",
    "claim_id": "beck-robins2015#theorem:3.8",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:EhrhartTheorem",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean:EhrhartTheorem",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean:ehrhartTheorem",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:CuboctahedronEhrhart",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "IfP is an integral convex d-polytope,",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F8",
-   "lean_note": "General d: named hypothesis (Mathlib has no Ehrhart theory; none in mathlib4 PRs/issues as of 2026-11-30). Cuboctahedron instance proved directly (cuboctahedronEhrhart_holds).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "Proved for every d (ehrhartTheorem), by a half-open decomposition of the cone over the polytope in a generic direction. The cuboctahedron instance also has a direct proof (cuboctahedronEhrhart_holds).",
+   "lean_updated": "2026-12-22"
   },
   {
    "kind": "lemma",
@@ -1209,16 +1210,17 @@
    "block_id": "thm-sec-033-02",
    "block_iri": "library/beck-robins2015/blocks/thm-sec-033-02",
    "claim_id": "beck-robins2015#theorem:4.1",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:EhrhartMacdonaldReciprocity"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean:EhrhartMacdonaldReciprocity",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean:ehrhartMacdonaldReciprocity"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "now follows like a breeze.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F8",
-   "lean_note": "Named hypothesis.",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "lean_note": "Proved for integral polytopes of full dimension, in every dimension d (ehrhartMacdonaldReciprocity). The source states it for rational polytopes of any dimension, where the count is a quasipolynomial; that generality is not formalised.",
+   "lean_updated": "2026-12-22",
    "linked_claims": [
     {
      "claim": "conway-sloane1997#theorem:2.4",

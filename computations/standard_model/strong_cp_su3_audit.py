@@ -287,14 +287,16 @@ def main() -> int:
     ew_bare_tree = q0 * qbal(4, q0) * qbal(6, q0) * qbal(8, q0)
     t_ew = ew_bare_tree * (q2 / two) + one / pi
     h_hab = q2 / (eight * pi)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     v_weak_gev = ((one / alpha_v) * m_p_pred_mev) / mp.mpf(1000)
 
     t_em = q0 * qbal(9, q0) * qbal(10, q0) + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
 
     # Weak gauge coupling alpha_W(q_0) and M_W(q_0) (sin^2 theta_W = 3/13 tree / 0.23122 running; check both!)
@@ -780,6 +782,109 @@ def main() -> int:
         expected="1",
         tolerance="0",
         source="StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_derived",
+    )
+
+    _pdg24_cit = (
+        "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+        "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+    )
+    _codata22_cit = (
+        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, "
+        "Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+    )
+    _nedm20_cit = (
+        "C. Abel et al. (nEDM Collaboration), Measurement of the Permanent Electric Dipole Moment of the Neutron, "
+        "Phys. Rev. Lett. 124, 081803 (2020), arXiv:2001.11966, DOI:10.1103/PhysRevLett.124.081803"
+    )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 CKM/quark-mass benchmarks, CODATA 2022 lepton mass ratio, and nEDM (Abel et al. 2020) upper bounds are strictly post-derivation comparison targets; zero leakage into QOU zero-fit Strong-CP proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "J_CP_pdg2024": {
+                    "value": "3.08e-5",
+                    "uncertainty": "0.15e-5",
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_edm_upper_bound_e_cm": {
+                    "value": "1.8e-26",
+                    "uncertainty": "90% CL upper bound",
+                    "units": "e cm",
+                    "dataset": "nEDM Collaboration (Abel et al. 2020) / PDG 2024",
+                    "citation": _nedm20_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "theta_bar_qcd_upper_bound": {
+                    "value": "1e-10",
+                    "uncertainty": "inferred upper bound from |d_n| < 1.8e-26 e cm",
+                    "units": "rad",
+                    "dataset": "nEDM Collaboration (Abel et al. 2020) / PDG 2024",
+                    "citation": _nedm20_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "muon_electron_mass_ratio": {
+                    "value": codata("muon-electron mass ratio").value_str,
+                    "uncertainty": "0.0000046",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": _codata22_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_u_2gev_gev": {
+                    "value": "0.00216",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_d_2gev_gev": {
+                    "value": "0.00470",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_s_2gev_gev": {
+                    "value": "0.0935",
+                    "uncertainty": "0.0008",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_c_mc_gev": {
+                    "value": "1.273",
+                    "uncertainty": "0.0046",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_b_mb_gev": {
+                    "value": "4.183",
+                    "uncertainty": "0.007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_t_mt_gev": {
+                    "value": "162.5",
+                    "uncertainty": "1.5",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     )
 
     out_path = wb.save()

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-twist-knots",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-twist-knots"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ab1610e9fc7",
+          "ts": "2aa245ecfb23",
+          "lean": "2438549974c6",
+          "lean_statement": "123a69da48af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7fd47b1723df65baf2a8deebc41110c72cd6fbed",
+        "notes": "Read against value_twistCode, normValue_twistKnot, clasp_sum, rogers_transform, vandermonde, normValue_eq_masbaum, innerS_eq_twistCoeff, cj_twistKnot, eval_cj_twistKnot: same steps, same hypotheses, same statement."
+      }
+    ]
+  }
+}

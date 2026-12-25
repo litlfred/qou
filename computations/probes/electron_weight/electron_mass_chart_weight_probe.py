@@ -17,15 +17,17 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_MU_E_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 30
-q0 = mp.mpf(Q_50_DIGIT_STR)
+set_compute_dps()
+q0 = Q_MP
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 Z41 = mp.expjpi(mp.mpf(1) / 3)
 MU_E = mp.mpf(MASS_RATIO_MU_E_STR)   # comparison only
-ME_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E
 
 checks = []
 
@@ -48,7 +50,38 @@ def w_e(q):
 
 
 def G(z, q):
-    return mp.nsum(lambda m: (m + 1) * z * q ** (-m) / (1 - z * q ** (-m)), [0, mp.inf])
+    """q-volume via exact head + rearranged tail with proved geometric remainder bound."""
+    qi = 1 / q
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    az = abs(z)
+    if az == 0:
+        return mp.mpf(0)
+    M = 0
+    r = az
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= qi
+    head = mp.mpf(0)
+    qm = mp.mpf(1)
+    for m in range(M):
+        w = z * qm
+        head += (m + 1) * w / (1 - w)
+        qm *= qi
+    pref = (M + 1) / ((1 - qi) ** 2 * (1 - r))
+    tail = mp.mpf(0)
+    zk = z
+    qkm = qm
+    qk = qi
+    r_pow = r
+    while True:
+        tail += zk * qkm * (M + 1 - M * qk) / ((1 - qk) ** 2)
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        zk *= z
+        qkm *= qm
+        qk *= qi
+    return head + tail
 
 
 def W_mu(q):
@@ -78,7 +111,7 @@ print("n-p cell, derived chart   ", mp.nstr(2 / we, 12), "m_e")
 
 # comparison: CAL-2 re-solved in the derived chart (NOT adopted)
 f = lambda q: W_mu(q) / w_e(q) - MU_E
-q0p = mp.findroot(f, mp.mpf("1.06"))
+q0p = mp.findroot(f, mp.mpf("1.06"))  # measured-inverse: CAL-2 re-solved from the measured m_mu/m_e, comparison only
 print()
 print("-- comparison boundary (measured values enter only here) --")
 print("m_mu/m_e (CODATA)         ", mp.nstr(MU_E, 12))

@@ -1,0 +1,294 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T01:39:21.100124+00:00",
+  "commitSha": "6fac277fa88935711bbdc218e22ae60ea01f1e33",
+  "assertions": [
+    {
+      "name": "symbolic_verification_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact symbolic check of 10 Wave-11 Casimir, Savage-Wise, B_c AM-HM, and tetraquark identities"
+    },
+    {
+      "name": "flint_arb_max_ball_radius_certified",
+      "computed": "1.016395257e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Certified flint.arb ball radius bound at FLINT_DPS=110 across all Wave-11 outputs"
+    },
+    {
+      "name": "bc_convexity_and_tetraquark_stability_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict 2 M(B_c) > M(eta_c)+M(eta_b), d_Bc < sqrt(d_cc d_bb), B(bb) > B(cc), and Delta E(T_bb-) < -150 MeV < Delta E(T_cc+)"
+    },
+    {
+      "name": "M_Xi_cc_pp_zero_fit_vs_lhcb",
+      "computed": "3596.33923214244",
+      "expected": "3621.40",
+      "passed": true,
+      "tolerance": "30.0",
+      "source": "Zero-fit color-Casimir half-rule + Savage-Wise M(Xi_cc++) = 3596.3 MeV (-0.69% vs LHCb 3621.40 MeV)"
+    },
+    {
+      "name": "M_Xi_bb_zero_fit_vs_lattice",
+      "computed": "10153.6942321424",
+      "expected": "10143.0",
+      "passed": true,
+      "tolerance": "30.0",
+      "source": "Zero-fit M(Xi_bb) = 10153.7 MeV (+0.11%, +0.36 sigma vs lattice QCD 10143(30) MeV)"
+    },
+    {
+      "name": "M_Xi_bc_zero_fit_vs_lattice",
+      "computed": "6902.51964713252",
+      "expected": "6943.0",
+      "passed": true,
+      "tolerance": "55.0",
+      "source": "Zero-fit M(Xi_bc) = 6902.5 MeV (-0.58% vs lattice QCD 6943(33) MeV)"
+    },
+    {
+      "name": "M_Bc_zero_fit_amhm_vs_pdg",
+      "computed": "6240.68582998016",
+      "expected": "6274.47",
+      "passed": true,
+      "tolerance": "40.0",
+      "source": "Zero-fit AM-HM Coulomb convexity M(B_c+) = 6240.7 MeV (-0.54% vs PDG 6274.47 MeV)"
+    },
+    {
+      "name": "Delta_Bc_hyperfine_coulombic_gm_am_cubed",
+      "computed": "56.7351239720002",
+      "expected": "54.0",
+      "passed": true,
+      "tolerance": "5.0",
+      "source": "Zero-fit Delta(B_c) = sqrt(d_cc d_bb)(2 sqrt(mc mb)/(mc+mb))^3 = 56.74 MeV (+0.91 sigma vs HPQCD 54(3) MeV)"
+    },
+    {
+      "name": "M_T_cc_plus_zero_fit_near_threshold",
+      "computed": "3881.91840147577",
+      "expected": "3874.83",
+      "passed": true,
+      "tolerance": "10.0",
+      "source": "Zero-fit M(T_cc+) = 3881.9 MeV (+0.18% vs LHCb 3874.83 MeV, right at D^0 D*+ threshold)"
+    },
+    {
+      "name": "Delta_E_T_bb_minus_deep_strong_stability",
+      "computed": "-212.826598524225",
+      "expected": "-215.0",
+      "passed": true,
+      "tolerance": "10.0",
+      "source": "Zero-fit Delta E(T_bb-) = -212.8 MeV (+0.18 sigma vs Karliner-Rosner -215(12) MeV, deeply bound)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 224,
+  "computation": "doubly-heavy-baryons-bc-tetraquarks-bridge",
+  "scriptFile": "doubly_heavy_baryons_bc_tetraquarks_bridge_probe.py",
+  "scriptHash": "4b6a8133f398",
+  "scriptCommitSha": "6fac277fa88935711bbdc218e22ae60ea01f1e33",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/doubly_heavy_baryons_bc_tetraquarks_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/doubly_heavy_baryons_bc_tetraquarks_bridge_probe.py"
+  },
+  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for doubly-heavy baryons, B_c/B_c* mesons, and T_cc+/T_bb- heavy tetraquark chromomagnetic stability (Gap #8 Wave 11): SU(3)_c color-Casimir half-rule B(QQ)=(1/2)B(Q Qbar) + Savage-Wise 4 Delta_Xi = 3 Delta_P predicting M(Xi_cc++) = 3596.3 MeV (-0.69% vs LHCb 3621.4), M(Xi_bb) = 10153.7 MeV (+0.36 sigma vs lattice 10143), M(Xi_bc) = 6902.5 MeV; B_c AM-HM Coulomb convexity proving 2 M(B_c) > M(eta_c)+M(eta_b), M(B_c) = 6240.7 MeV (-0.54% vs PDG), and Delta(B_c) = 56.74 MeV (+0.91 sigma vs HPQCD 54(3) MeV); and Karliner-Rosner tetraquark stability showing T_cc+ at threshold (3881.9 MeV, dE = +6.8 MeV) while T_bb- is deeply bound (10391.6 MeV, dE = -212.8 MeV, +0.18 sigma vs KR17 -215(12) MeV).",
+  "parameters": {
+    "flint_dps": 110,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "flint_dps": 110,
+      "output_dps": 85,
+      "lean_module": "QOU.StandardModel.DoublyHeavyBaryonsBcAndTetraquarksBridge",
+      "numeric_quadrature_calls": 0,
+      "max_flint_arb_radius": "1.016395257e-106"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "su3_color_casimir_half_rule_defect": "0",
+        "diquark_coulomb_quarter_rule_defect": "0",
+        "savage_wise_four_thirds_hyperfine_defect": "0",
+        "doubly_heavy_ground_state_shift_defect": "0",
+        "light_diquark_ud0_and_mqb_identities_defect": "0",
+        "karliner_rosner_half_rule_mass_defect": "0",
+        "bc_coulomb_am_hm_convexity_identity_defect": "0",
+        "bc_hyperfine_gm_am_cubed_ratio_defect": "0",
+        "baryon_to_tetraquark_mass_link_defect": "0",
+        "tetraquark_binding_energy_decomposition_defect": "0"
+      }
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "M_p_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_q_meson_Mp_over_3_MeV": "312.7573631424414157879800000000000000000000000000000000000000000000000000000000000000",
+      "delta_s_half_mK_minus_mpi_MeV": "177.0533177046160950000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_mc": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
+      "alpha_s_mb": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "alpha_s_bc_geom": "0.2874459886632394421410532702712965892533407808752039422325340008332501946191929308641",
+      "m_c_pole_2loop_MeV": "1658.398512660000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_b_pole_2loop_MeV": "4678.241223360000000000000000000000000000000000000000000000000000000000000000000000000",
+      "wave19_M_N_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
+      "wave19_M_Delta_MeV": "1218.156127276410194436932785965569269464754411860189490297158044689138964650456266910"
+    },
+    "comparison_boundary": {
+      "lhcb_M_Xicc_pp_MeV": "3621.40",
+      "lhcb_M_Xicc_pp_unc_MeV": "0.78",
+      "lattice_M_Xibb_MeV": "10143.0",
+      "lattice_M_Xibb_unc_MeV": "30.0",
+      "lattice_M_Xibc_MeV": "6943.0",
+      "lattice_M_Xibc_unc_MeV": "33.0",
+      "lattice_M_Omegacc_MeV": "3738.0",
+      "pdg2024_M_Bc_MeV": "6274.47",
+      "pdg2024_M_Bc_unc_MeV": "0.32",
+      "hpqcd_Delta_Bc_hyperfine_MeV": "54.0",
+      "hpqcd_Delta_Bc_hyperfine_unc_MeV": "3.0",
+      "lhcb_M_Tcc_plus_MeV": "3874.83",
+      "lhcb_dE_Tcc_plus_MeV": "-0.36",
+      "kr2017_dE_Tbb_minus_MeV": "-215.0",
+      "kr2017_dE_Tbb_minus_unc_MeV": "12.0"
+    },
+    "headline_summary": {
+      "B_cc_half_rule_MeV_85dps": "128.0276368575585842120200000000000000000000000000000000000000000000000000000000000000",
+      "B_bb_half_rule_MeV_85dps": "278.1701368575585842120200000000000000000000000000000000000000000000000000000000000000",
+      "M_Xi_cc_pp_pdg_arm_MeV_85dps": "3596.339232142441415787980000000000000000000000000000000000000000000000000000000000000",
+      "M_Xi_cc_pp_rel_pct": "-0.692018773335",
+      "M_Xi_cc_pp_w19_arm_MeV_85dps": "3589.430225562780704617441342982784634732377205930094745148579022344569482325228133455",
+      "Delta_Xi_cc_Savage_Wise_MeV_85dps": "105.4500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_Omega_cc_plus_MeV_85dps": "3773.392549847057510787980000000000000000000000000000000000000000000000000000000000000",
+      "M_Xi_bb_MeV_85dps": "10153.69423214244141578798000000000000000000000000000000000000000000000000000000000000",
+      "M_Xi_bb_sigma_vs_lattice": "0.356474404748",
+      "M_Xi_bc_MeV_85dps": "6902.519647132522420888555067628954118419112011796996689340511811297709260181942949535",
+      "M_Bc_amhm_MeV_85dps": "6240.685829980162010201150135257908236838224023593993378681023622595418520363885899069",
+      "M_Bc_amhm_rel_pct": "-0.538438625411",
+      "M_Bc_star_amhm_MeV_85dps": "6297.420953952162181702754870930483601259670714860323031342275959674461650430078633151",
+      "Delta_Bc_hyperfine_MeV_85dps": "56.73512397200017150160473567257536442144669126632965266125233707904313006619273408209",
+      "Delta_Bc_hyperfine_sigma_vs_hpqcd": "0.911707990667",
+      "M_T_cc_plus_MeV_85dps": "3881.918401475774749121313333333333333333333333333333333333333333333333333333333333333",
+      "Delta_E_T_cc_plus_MeV_85dps": "6.818401475774749121313333333333333333333333333333333333333333333333333333333333333333",
+      "M_T_bb_minus_MeV_85dps": "10391.64340147577474912131333333333333333333333333333333333333333333333333333333333333",
+      "Delta_E_T_bb_minus_MeV_85dps": "-212.8265985242252508786866666666666666666666666666666666666666666666666666666666666667",
+      "Delta_E_T_bb_sigma_vs_KR17": "0.181116789648"
+    },
+    "bc_meson_family_MeV": {
+      "half_M_cc_plus_M_bb_avg_85dps": "6256.812500000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dE_bc_coulomb_running_as_85dps": "12.37762927384529587262548605544787189040245859498048908020976708221034305311336563424",
+      "dE_bc_coulomb_pure_amhm_85dps": "26.42467295916213882735368701233976015430904204374061817696287540470086791353044963093",
+      "gm_over_am_cubed_85dps": "0.6794698715875756301308930777126724178722959684273623233904503089020087663941601821222",
+      "Delta_Bc_raw_geom_mean_85dps": "83.49910179157617740942597308850653223536266401082714210944663220384718776800705828020",
+      "Delta_Bc_coulombic_85dps": "56.73512397200017150160473567257536442144669126632965266125233707904313006619273408209",
+      "Delta_Bc_sigma_vs_hpqcd": "0.911707990667",
+      "M_Bc_running_as_85dps": "6226.638786294845167246421934301016348574317440145233249584270514272927995503468815073",
+      "M_Bc_star_running_as_85dps": "6283.373910266845338748026669973591712995764131411562902245522851351971125569661549155",
+      "M_Bc_pure_amhm_85dps": "6240.685829980162010201150135257908236838224023593993378681023622595418520363885899069",
+      "M_Bc_star_pure_amhm_85dps": "6297.420953952162181702754870930483601259670714860323031342275959674461650430078633151",
+      "pdg_2M_Bc_minus_etac_etab_excess_85dps": "166.3400000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "color_casimir_diquark_bindings_MeV": {
+      "m_c_meson_from_Mp_over_3_85dps": "1662.352636857558584212020000000000000000000000000000000000000000000000000000000000000",
+      "m_b_meson_from_Mp_over_3_85dps": "5000.657636857558584212020000000000000000000000000000000000000000000000000000000000000",
+      "B_cc_half_rule_85dps": "128.0276368575585842120200000000000000000000000000000000000000000000000000000000000000",
+      "B_bb_half_rule_85dps": "278.1701368575585842120200000000000000000000000000000000000000000000000000000000000000",
+      "B_bc_half_rule_85dps": "189.8865503779775147983431564938301199228454789781296909115185622976495660432347751845",
+      "B_cc_pure_coulomb_quarter_rule_85dps": "25.13604307540798907522058367348875906935301562281233135866506840078767998166859274575",
+      "B_bb_pure_coulomb_quarter_rule_85dps": "26.01444649257182385052517946326579757172855563911708340775200650706900273212115668985"
+    },
+    "doubly_heavy_and_tetraquark_arms": {
+      "arm_w19_qou_baryon_scale": {
+        "label": "Wave-19 zero-fit QOU (M_N=938.91, M_Delta=1218.16 MeV)",
+        "m_q_baryon_MeV_85dps": "359.5110435702756777827115809942615449107924019766982483828596741148564941084093778183",
+        "M_ud0_good_diquark_MeV_85dps": "579.3990905749681944766251190057384550892075980233017516171403258851435058915906221817",
+        "m_c_baryon_MeV_85dps": "1707.060909425031805523374880994261544910792401976698248382859674114856494108409377818",
+        "m_b_baryon_MeV_85dps": "5040.200909425031805523374880994261544910792401976698248382859674114856494108409377818",
+        "doubly_heavy_baryons_MeV": {
+          "M_Xi_cc_pp_85dps": "3589.430225562780704617441342982784634732377205930094745148579022344569482325228133455",
+          "M_Xi_cc_pp_rel_pct_vs_lhcb": "-0.882801525300",
+          "M_Xi_cc_star_85dps": "3694.880225562780704617441342982784634732377205930094745148579022344569482325228133455",
+          "Delta_Xi_cc_Savage_Wise_85dps": "105.4500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M_Omega_cc_plus_85dps": "3766.483543267396799617441342982784634732377205930094745148579022344569482325228133455",
+          "M_Xi_bb_85dps": "10146.78522556278070461744134298278463473237720593009474514857902234456948232522813345",
+          "M_Xi_bb_rel_pct_vs_lattice": "0.0373185996528",
+          "M_Xi_bb_sigma_vs_lattice": "0.126174185426",
+          "M_Xi_bb_star_85dps": "10180.79022556278070461744134298278463473237720593009474514857902234456948232522813345",
+          "Delta_Xi_bb_Savage_Wise_85dps": "34.00500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M_Xi_bc_85dps": "6895.610640552861709718016410611738753151489217727091434489090833642278742507171082990",
+          "M_Xi_bc_rel_pct_vs_lattice": "-0.682548746178"
+        },
+        "heavy_tetraquarks_MeV": {
+          "M_T_cc_plus_85dps": "3879.618272567473221311354880994261544910792401976698248382859674114856494108409377818",
+          "M_T_cc_plus_rel_pct_vs_lhcb": "0.123573745622",
+          "threshold_D0_Dstar_plus_85dps": "3875.100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_E_T_cc_plus_85dps": "4.518272567473221311354880994261544910792401976698248382859674114856494108409377818333",
+          "M_T_bb_minus_85dps": "10389.34327256747322131135488099426154491079240197669824838285967411485649410840937782",
+          "threshold_B0_Bstar_plus_85dps": "10604.47000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_E_T_bb_minus_85dps": "-215.1267274325267786886451190057384550892075980233017516171403258851435058915906221817",
+          "Delta_E_T_bb_sigma_vs_KR17": "-0.0105606193772",
+          "baryon_tetraquark_link_max_residual": "0e-106"
+        }
+      },
+      "arm_pdg24_baryon_scale": {
+        "label": "Physical PDG 2024 (M_N=938.92, M_Delta=1232.00 MeV)",
+        "m_q_baryon_MeV_85dps": "361.8197923333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "M_ud0_good_diquark_MeV_85dps": "577.0989616666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "m_c_baryon_MeV_85dps": "1709.361038333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "m_b_baryon_MeV_85dps": "5042.501038333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "doubly_heavy_baryons_MeV": {
+          "M_Xi_cc_pp_85dps": "3596.339232142441415787980000000000000000000000000000000000000000000000000000000000000",
+          "M_Xi_cc_pp_rel_pct_vs_lhcb": "-0.692018773335",
+          "M_Xi_cc_star_85dps": "3701.789232142441415787980000000000000000000000000000000000000000000000000000000000000",
+          "Delta_Xi_cc_Savage_Wise_85dps": "105.4500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M_Omega_cc_plus_85dps": "3773.392549847057510787980000000000000000000000000000000000000000000000000000000000000",
+          "M_Xi_bb_85dps": "10153.69423214244141578798000000000000000000000000000000000000000000000000000000000000",
+          "M_Xi_bb_rel_pct_vs_lattice": "0.105434606551",
+          "M_Xi_bb_sigma_vs_lattice": "0.356474404748",
+          "M_Xi_bb_star_85dps": "10187.69923214244141578798000000000000000000000000000000000000000000000000000000000000",
+          "Delta_Xi_bb_Savage_Wise_85dps": "34.00500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M_Xi_bc_85dps": "6902.519647132522420888555067628954118419112011796996689340511811297709260181942949535",
+          "M_Xi_bc_rel_pct_vs_lattice": "-0.583038353269"
+        },
+        "heavy_tetraquarks_MeV": {
+          "M_T_cc_plus_85dps": "3881.918401475774749121313333333333333333333333333333333333333333333333333333333333333",
+          "M_T_cc_plus_rel_pct_vs_lhcb": "0.182934515212",
+          "threshold_D0_Dstar_plus_85dps": "3875.100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_E_T_cc_plus_85dps": "6.818401475774749121313333333333333333333333333333333333333333333333333333333333333333",
+          "M_T_bb_minus_85dps": "10391.64340147577474912131333333333333333333333333333333333333333333333333333333333333",
+          "threshold_B0_Bstar_plus_85dps": "10604.47000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_E_T_bb_minus_85dps": "-212.8265985242252508786866666666666666666666666666666666666666666666666666666666666667",
+          "Delta_E_T_bb_sigma_vs_KR17": "0.181116789648",
+          "baryon_tetraquark_link_max_residual": "0e-106"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "novichkov-penedo-petcov-titov2019-gcp",
+  "type": "article-journal",
+  "title": "Generalised CP Symmetry in Modular-Invariant Models of Flavour",
+  "author": [
+    {
+      "family": "Novichkov",
+      "given": "P. P."
+    },
+    {
+      "family": "Penedo",
+      "given": "J. T."
+    },
+    {
+      "family": "Petcov",
+      "given": "S. T."
+    },
+    {
+      "family": "Titov",
+      "given": "A. V."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2019",
+  "issue": "7",
+  "page": "165",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP07(2019)165",
+  "URL": "https://arxiv.org/abs/1905.11970",
+  "note": "Metadata (title, authors, journal reference, DOI) verified 2026-12-19 from the arXiv API record export.arxiv.org/api/query?id_list=1905.11970. Cited by QOU/StandardModel/CkmPhaseSignOrientationField.lean (what fixes the sign of the CKM phase)."
+}

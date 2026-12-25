@@ -235,7 +235,35 @@
    "strand_block": "V"
   }
  ],
+ "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
+ "comparison_boundary_experimental": {
+  "benchmarks": {
+   "NuFIT60_sin2_theta12": {
+    "citation": "NuFIT 6.0 / PDG 2024",
+    "uncertainty": "0.012",
+    "value": "0.307"
+   },
+   "NuFIT60_sin2_theta13": {
+    "citation": "NuFIT 6.0 / Daya Bay / RENO / Double Chooz / PDG 2024",
+    "uncertainty": "0.00058",
+    "value": "0.02195"
+   },
+   "NuFIT60_sin2_theta23": {
+    "citation": "NuFIT 6.0 / PDG 2024",
+    "uncertainty": "0.015",
+    "value": "0.561"
+   }
+  },
+  "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+  "role": "experimental_comparison_target_only"
+ },
+ "computedAt": "2026-12-25T10:51:14.883953+00:00",
+ "engine": "python",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy over the S5 / Bring split; reads no q0",
+ "scriptFile": "pmns_subgroup_from_colour_weak_split_probe.py",
+ "scriptHash": "1caf2e2d5fb7",
  "verdict": {
   "V_strand_forces_klein": false,
   "W_strand_forces_klein": true,

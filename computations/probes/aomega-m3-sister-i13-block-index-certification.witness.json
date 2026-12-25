@@ -4,7 +4,7 @@
   "computation": "aomega-m3-sister-i13-block-index-certification",
   "engine": "python",
   "scriptFile": "aomega_m3_sister_i13_block_index_certification_probe.py",
-  "computedAt": "2026-09-08T03:44:56.183231+00:00",
+  "computedAt": "2026-12-23T11:33:10.733919+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -80,9 +80,9 @@
       "equals_5_2": true
     }
   ],
-  "scriptHash": "6031ee9af06c",
-  "scriptCommitSha": "unknown",
-  "commitSha": "ca096f8263ca1a08a8ba1f02a8f0207337f143de",
+  "scriptHash": "57d09f1268e4",
+  "scriptCommitSha": "16b5e57939dda6801008b07e2d47ad6658b8eb1d",
+  "commitSha": "16b5e57939dda6801008b07e2d47ad6658b8eb1d",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

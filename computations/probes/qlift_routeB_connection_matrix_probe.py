@@ -73,19 +73,19 @@ from datetime import datetime, timezone
 
 from mpmath import mp, mpf, log
 
-mp.dps = 60
 
 M_MAX = 80                       # m = 0..80 (spec window 0..40 contained)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
 TAIL_SPEC = (28, 38)             # window named in the task spec (reported)
 TAIL_ASYM = (60, 78)             # asymptotic window (classifier)
-TOL_SANITY = mpf("1e-45")        # relative residual for the by-construction check
-GAMMA_THETA = mpf("0.15")        # |gamma_est| >= this  => theta class
-GAMMA_FLAT = mpf("0.05")         # |gamma_est| <  this  => no-curvature class
-DEG_RATIONAL = mpf("2.5")        # |d_est| <= this (with flat gamma) => rational plausible
+with mp.workdps(max(60, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+    TOL_SANITY = mpf("1e-45")        # relative residual for the by-construction check
+    GAMMA_THETA = mpf("0.15")        # |gamma_est| >= this  => theta class
+    GAMMA_FLAT = mpf("0.05")         # |gamma_est| <  this  => no-curvature class
+    DEG_RATIONAL = mpf("2.5")        # |d_est| <= this (with flat gamma) => rational plausible
 
-# generic constant M in GL_2 for the gauge-robustness re-run (A = B M Y^{-1})
-M_GENERIC = [[mpf(2), mpf(1)], [mpf(1), mpf(1)]]        # det = 1
+    # generic constant M in GL_2 for the gauge-robustness re-run (A = B M Y^{-1})
+    M_GENERIC = [[mpf(2), mpf(1)], [mpf(1), mpf(1)]]        # det = 1
 
 
 def qint(k, q):
@@ -216,6 +216,11 @@ def run_q(q):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     print("== Route B: A_m = B_m M Y_m^{-1} connection matrix, C1 <-> GGM eq 49 ==")
     print(f"   dps = {mp.dps}, m = 0..{M_MAX}, windows spec{TAIL_SPEC} / "
           f"asym{TAIL_ASYM}; criterion: |gamma| >= 0.15 theta, "

@@ -218,7 +218,10 @@ def main() -> int:
                   "1/(8π) stays phase-4; the (5,5,5,1) isogeny type is not read as a "
                   "Hodge Gram (that would contradict Schur on irreducible std).")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Hodge-side normalization of Bring period matrix B2; no q0 dependence",
+    })
     print(f"\nwitness → {out.name}")
     return 0 if sign_consistent else 1
 
