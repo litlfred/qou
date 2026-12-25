@@ -12576,6 +12576,7 @@ import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
 import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.DoubleBetaPhaseSpaceBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
+import QOU.StandardModel.N28SelectionEliminationBridge
 import QOU.StandardModel.NTableWave7BringN70AndN47Variational
 import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
 import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
