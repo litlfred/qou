@@ -137,6 +137,8 @@ export default chapter({
         "global-gluing",
         "global-gluing-proof",
         "global-gluing-twisted-quantization-remark",
+        "twisted-deformation-gluing",
+        "twisted-deformation-gluing-proof",
         "ordering-jet-compatibility",
         "ordering-jet-compatibility-proof",
         "jet-stratified-reduction",
