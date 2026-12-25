@@ -1,6 +1,5 @@
 import QOU.Core.EuclideanSqrt
 import QOU.MassTheory.YoungTL6
-import QOU.Algebra.KernelOperator
 
 /-!
 # Young's form of `(4,2)` is Hoefsmit's orthogonal form

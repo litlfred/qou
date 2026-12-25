@@ -1,6 +1,6 @@
 import QOU.MassTheory.BondCubicTL6
 import QOU.MassTheory.PairOddFails
-import QOU.Algebra.KernelOperator
+import QOU.MassTheory.YoungTL6
 
 /-!
 # The `(4,2)` pair characters as traces, and odd pairs failing unconditionally
