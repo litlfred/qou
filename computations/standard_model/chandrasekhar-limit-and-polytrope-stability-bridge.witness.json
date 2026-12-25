@@ -1,0 +1,253 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T03:05:15.189740+00:00",
+  "commitSha": "6055fdad33be6945ace7c21d8f64e71672d69272",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge (SymPy exact checks)"
+    },
+    {
+      "name": "lane_emden_n1_exact_analytic_pi_validation_below_1e_minus_95",
+      "computed": "2.3e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Taylor Lane-Emden solver validated against exact n=1 (xi_1 = omega_1^0 = pi)"
+    },
+    {
+      "name": "lane_emden_n3_order_66_vs_80_convergence_below_1e_minus_85",
+      "computed": "1.6350521071730528879e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "High-order Taylor continuation convergence for n = 3 polytrope"
+    },
+    {
+      "name": "lane_emden_n3_xi1_and_omega3_bracketed_to_9_digits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Canonical Chandrasekhar n = 3 Lane-Emden constants xi_1^(3) and omega_3^0"
+    },
+    {
+      "name": "lane_emden_n3_half_order_66_vs_80_convergence_below_1e_minus_85",
+      "computed": "3.1636880582603518056e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "High-order Taylor continuation convergence for n = 3/2 polytrope"
+    },
+    {
+      "name": "lane_emden_n3_half_xi1_and_omega32_bracketed_to_9_digits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Canonical n = 3/2 Lane-Emden constants xi_1^(3/2) and omega_{3/2}^0"
+    },
+    {
+      "name": "lane_emden_radius_and_mass_ordering_n1_n32_n3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Monotonicity of Lane-Emden xi_1 (increasing) and omega_n^0 (decreasing) with polytropic index n"
+    },
+    {
+      "name": "chandrasekhar_CO_mass_in_classic_1p43_to_1p47_Msun_band",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit Chandrasekhar limit M_Ch(C/O, Y_e=1/2) at QOU G_N, M_Pl"
+    },
+    {
+      "name": "chandrasekhar_Fe_to_CO_exact_169_over_196_ratio",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.chandrasekhar_iron_to_carbon_exact_ratio"
+    },
+    {
+      "name": "chandrasekhar_Fe_strictly_below_CO_around_1p256_Msun",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.chandrasekhar_ye_quadratic_scaling"
+    },
+    {
+      "name": "chandrasekhar_micro_macro_planck_cube_nucleon_law_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.chandrasekhar_micro_macro_planck_cube_identity"
+    },
+    {
+      "name": "chandrasekhar_nucleon_count_order_1e57",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Micro-macro Chandrasekhar nucleon count N_Ch ~ (M_Pl / m_u)^3"
+    },
+    {
+      "name": "nonrel_white_dwarf_inverted_mass_radius_law_R1p018_lt_R0p6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.polytrope_mass_radius_nonrel_cube_law"
+    },
+    {
+      "name": "ov_tov_rk4_step_halving_convergence_below_1e_minus_6",
+      "computed": "4.3464547238538606692e-7",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-6",
+      "source": "RK4 step-halving convergence (dr=0.005 vs dr=0.0025) of exact GR Oppenheimer-Volkoff TOV"
+    },
+    {
+      "name": "ov_free_fermi_max_mass_in_0p70_to_0p72_Msun_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact GR Oppenheimer-Volkoff (1939) free-neutron Fermi gas limit"
+    },
+    {
+      "name": "ov_free_fermi_radius_in_8p5_to_10p0_km_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact GR Oppenheimer-Volkoff (1939) critical neutron star radius"
+    },
+    {
+      "name": "ov_compactness_strictly_below_buchdahl_8_over_9_limit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.buchdahl_compactness_strict_bound"
+    },
+    {
+      "name": "ideal_fermi_eos_central_sound_speed_strictly_below_one_third",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.fermi_eos_sound_speed_strictly_causal"
+    },
+    {
+      "name": "compact_object_hierarchy_M_OV_lt_M_Ch_Fe_lt_M_Ch_CO_lt_M_RMF",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit compact-object mass hierarchy M_OV < M_Ch(Fe) < M_Ch(C/O) < M_RMF"
+    },
+    {
+      "name": "qou_rmf_repulsive_vector_meson_lift_exceeds_2p8x_over_OV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChandrasekharLimitAndPolytropeStabilityBridge.free_fermi_ov_below_rmf_lift_ordering"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 69,
+  "computation": "chandrasekhar-limit-and-polytrope-stability-bridge",
+  "scriptFile": "chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
+  "scriptHash": "8230d022c85f",
+  "scriptCommitSha": "6055fdad33be6945ace7c21d8f64e71672d69272",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py"
+  },
+  "description": "Wave-18 zero-fit Chandrasekhar Mass Limit, >85-dps Lane-Emden n=3 & n=3/2 Polytropes, Oppenheimer-Volkoff Free-Fermi TOV Limit vs QOU RMF Lift & Gamma_1 > 4/3 Stability Bridge (110/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge",
+    "sympy_stage_t2_defects": {
+      "virial_total_energy_defect": 0,
+      "polytrope_index_conversion_defect": 0,
+      "iron_carbon_ye_ratio_defect": 0,
+      "analytic_lane_emden_n0_n5_defect": 0,
+      "fermi_eos_trace_enthalpy_cs2_defect": 0
+    },
+    "pillar1_lane_emden_85dps": {
+      "n1_validation_err_xi1": "3e-110",
+      "n1_validation_err_omega1": "2.3e-109",
+      "n3_xi1_85dps": "6.896848619376960375454528187123121276972189114184943529563510118684484825312554196017",
+      "n3_minus_theta_prime_85dps": "0.04242975760445295167160002222784186064930402956241641899286977601552597656994417459286",
+      "n3_omega3_0_85dps": "2.018235950966228402812813170057969585302183202862202577717886005970707684353269150167",
+      "n3_order_66_vs_80_diff": "1.6350521071730528879e-100",
+      "n3_half_xi1_85dps": "3.653753736219122424609094280459265817024670389249320696565999634402741397141273940694",
+      "n3_half_minus_theta_prime_85dps": "0.2033012826385463549398710936125145293901093876798515314701654967518232159969028361650",
+      "n3_half_omega32_0_85dps": "2.714055120108645719024533278803231148479459311782922475514579402693523737124833330828",
+      "n3_half_order_66_vs_80_diff": "3.1636880582603518056e-101"
+    },
+    "pillar2_chandrasekhar_and_wd_85dps": {
+      "M_Ch_CO_mu_Msun": "1.456297548230553024300796285167827253237771767040104806902582388559338856657938968825",
+      "M_Ch_CO_mp_Msun": "1.435333242960203027005785602849780435584383226163467137765708129770013690519830319506",
+      "M_Ch_Fe_mu_Msun": "1.255685130872262556667523327517157172434609329743763838604777671768001361097916763936",
+      "M_Ch_Fe_over_CO_ratio": "0.8622448979591836734693877551020408163265306122448979591836734693877551020408163265306",
+      "N_Ch_CO_nucleon_count": "1743841186138637930110077883431044126975127036749144991018.386155616686210054804706564",
+      "M_Pl_over_m_u_cubed": "2251590543049412555637565551424634319447540269864643121741.811738198120821249445745335",
+      "R_WD_NR_0p6_Msun_km": "10526.79861141611456849232884458642148065970701585470086144588061468018007697737810832",
+      "R_WD_NR_1p018_Msun_SiriusB_km": "8826.004380069127155789233053157385921153332587466064164594514980945925254909766715685"
+    },
+    "pillar3_ov_free_fermi_vs_qou_rmf_85dps": {
+      "x_c_peak_dimensionless": "0.8340882653010827422117159",
+      "M_OV_free_fermi_Msun": "0.710180295863513544542996441048",
+      "R_OV_free_fermi_km": "9.15950631580982609896247125798",
+      "OV_compactness_2GM_over_Rc2": "0.228979591310908485629430380266",
+      "OV_central_cs2": "0.136758056133731502008865627394",
+      "OV_rk4_step_halving_rel_err": "4.3464547238538606692e-7",
+      "QOU_RMF_qmc_bag_M_max_Msun_from_18975": "2.06351782775302160020000000000",
+      "QOU_RMF_exp_nl_M_max_Msun_from_18975": "2.03588313109523031760000000000",
+      "QOU_RMF_qmc_mass_lift_over_OV": "2.905625289482264228924290",
+      "QOU_RMF_exp_mass_lift_over_OV": "2.866713062800179156693876"
+    },
+    "comparison_boundary_observational": {
+      "note": "External astrophysical compact-object measurements strictly isolated from assertions.",
+      "Sirius_B_mass_Msun": "1.018 +/- 0.011 (Bond et al. ApJ 840 70 2017)",
+      "ZTF_J1901_plus_1458_mass_Msun": "1.327 - 1.365 (Caiazzo et al. Nature 595 39 2021)",
+      "Type_Ia_GR_neutronization_threshold_Msun": "~1.38 - 1.40",
+      "PSR_J0740_plus_6620_mass_Msun": "2.08 +/- 0.07 (Fonseca et al. ApJL 915 L12 2021)",
+      "OV_free_fermi_pull_vs_PSR_J0740_sigma": "-19.568852916235520792",
+      "QOU_RMF_qmc_pull_vs_PSR_J0740_sigma": "-0.23545960352826285429"
+    }
+  }
+}
