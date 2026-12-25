@@ -306,7 +306,6 @@ export default chapter({
       blocks: [
         "mass-endomorphism-zadachi-intro",
         "mass-identity-su2",
-        "topological-mass-su2",
       ],
     }),
 

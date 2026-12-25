@@ -1,19 +1,19 @@
-Continuing the [jet prolongation for SU(2)](#ex:jet-prolongation-su2), one constructs the explicit :refterm[brane]{#brane} tower for $G = \mathrm{SU}(2)$.
+Continuing the [jet prolongation for SU(2)](#ex:jet-prolongation-su2), one constructs the [recursive brane tower](#def:recursive-brane-tower) for $G = \mathrm{SU}(2)$.
 
-**Level 0.** $A_0 = \mathcal{O}(\mathrm{SU}(2))$, the coordinate ring of polynomial functions on $\mathrm{SU}(2)$. As an $\mathrm{SU}(2)$ representation, it decomposes via Peter–Weyl as $A_0 \cong \bigoplus_{j \geq 0} V_j \otimes V_j^*$, where $V_j$ denotes the spin-$j$ representation of dimension $2j + 1$.
+**Level 0.** $A_0 = \mathcal{O}(\mathrm{SU}(2))$, the coordinate ring of polynomial functions on $\mathrm{SU}(2)$. As a representation of $\mathrm{SU}(2) \times \mathrm{SU}(2)$ it decomposes by Peter–Weyl as $A_0 \cong \bigoplus_{j} V_j \otimes V_j^*$, where $V_j$ is the spin-$j$ representation of dimension $2j + 1$.
 
-**Level 1.** $A_1 = J^1(A_0) = A_0 \otimes \Omega^1(A_0)$. Because $\Omega^1(A_0) \cong A_0 \otimes \mathfrak{su}(2)^*$ and $\mathfrak{su}(2)^* \cong V_1$, one obtains:
+**Level 1.** $A_1 = T(A_0) = \mathrm{Sym}_{A_0}(\Omega^1_{A_0}) = A_0[\omega_1, \omega_2, \omega_3] = \mathcal{O}(T\,\mathrm{SU}(2))$, the coordinate ring of the tangent group $T\,\mathrm{SU}(2) \cong \mathrm{SU}(2) \ltimes \mathfrak{su}(2)$. The forms $\omega_a$ span a copy of $\mathfrak{su}(2)^* \cong V_1$, so $A_1 \cong A_0 \otimes \mathrm{Sym}(V_1)$ as an $A_0$-module.
+
+**Level $n$.** By [the definition](#def:recursive-brane-tower), $A_n = \mathcal{O}(T^n G)$, the coordinate ring of the $n$-fold iterated tangent group. The tangent group of a group of dimension $d$ has dimension $2d$, so $\dim T^n\,\mathrm{SU}(2) = 3 \cdot 2^n$. Concretely, $T^n\,\mathrm{SU}(2) \cong \mathrm{SU}(2) \ltimes \mathfrak{n}_n$ with $\mathfrak{n}_n = \mathfrak{su}(2) \otimes \mathfrak{m}_n$, where $\mathfrak{m}_n$ is the maximal ideal of $\mathbb{R}[\varepsilon_1, \dots, \varepsilon_n]/(\varepsilon_1^2, \dots, \varepsilon_n^2)$. Hence
 $$
-  A_1 \cong \Gamma\bigl(F(\mathrm{SU}(2))\bigr),
+  A_n \cong A_0 \otimes \mathrm{Sym}\bigl(V_1^{\oplus (2^n - 1)}\bigr)
 $$
-the sections of the frame bundle. Each Peter–Weyl summand $V_j \otimes V_j^*$ in $A_0$ contributes $(V_j \otimes V_1) \otimes V_j^*$ in $A_1$, a $3$-fold multiplicity increase.
+as an $A_0$-module: $A_{n+1}$ adjoins to $A_n$ one new coordinate for each of the $3 \cdot 2^n$ coordinates of $T^n\,\mathrm{SU}(2)$. These are iterated tangent groups, not first-order jets: the first-order jet $J^1(A_n) = A_n \oplus \Omega^1_{A_n}$ is only the part of $A_{n+1}$ of degree at most $1$ in the new coordinates.
 
-**Level 2.** $A_2 = J^1(A_1) \cong \Gamma(J^2(\mathrm{SU}(2)))$, the sections of the second jet bundle. Each representation factor gains another tensor with $V_1$, yielding summands of the form $(V_j \otimes V_1 \otimes V_1) \otimes V_j^*$. The Clebsch–Gordan decomposition $V_1 \otimes V_1 \cong V_0 \oplus V_1 \oplus V_2$ bounds the spin growth: at level $2$, no irreducible summand exceeds spin $j + 2$.
+**No stabilisation.** The dimension $3 \cdot 2^n$ doubles at each level, so the tower does not stabilise.
 
-**Stabilization.** Because $\dim \mathrm{SU}(2) = 3$, the jet bundle $J^k(\mathrm{SU}(2))$ has a polynomially growing fibre dimension $\binom{k + 3}{3}$. However, the *tower of gerbes* $\mathfrak{G}_0 \to \mathfrak{G}_1 \to \mathfrak{G}_2 \to \cdots$ stabilizes at level $n = 3$: for $n \geq 3$, the obstruction classes $\kappa_n$ repeat the pattern set by $\kappa_0, \kappa_1, \kappa_2$, since $H^2(\mathbb{CP}^1, \mathbb{Z}) \cong \mathbb{Z}$ is cyclic.
-
-**The tower.** The complete brane tower for $\mathrm{SU}(2)$ is:
+**The tower.** The complete brane tower for $\mathrm{SU}(2)$ is
 $$
-  A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots
+  A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots ,
 $$
-where each embedding is the unit section of the jet prolongation, and each $A_n$ has dimension $3^n \cdot \dim A_0$ in $\mathrm{Rep}(\mathrm{SU}(2))$.
+where each embedding $\ell_{n+1}$ is pullback along the projection $T^{n+1} G \to T^n G$, and each augmentation $r_{n+1}$ is pullback along the zero section.

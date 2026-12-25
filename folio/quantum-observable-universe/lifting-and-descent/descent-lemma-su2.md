@@ -1,13 +1,12 @@
 One verifies the [descent lemma](#lem:descent) at the first level for the [brane tower for SU(2)](#ex:recursive-brane-tower-su2).
 
-**The descent map.** The descent $\mathfrak{d}_1 \colon \mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2))) \to \mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))$ sends a jet-level endomorphism to its base-level shadow by averaging over the cotangent fibre directions.
+**The descent map.** The descent $\mathfrak{d}_1 \colon \mathrm{End}_{\mathbf{C}}(A_1) \to \mathrm{End}_{\mathbf{C}}(A_0)$ is the compression $\mathfrak{d}_1(\varphi) = r_1 \circ \varphi \circ \ell_1$. Here $A_0 = \mathcal{O}(\mathrm{SU}(2))$, $A_1 = \mathcal{O}(T\,\mathrm{SU}(2)) = A_0[\omega_1, \omega_2, \omega_3]$, $\ell_1$ includes the polynomials of degree $0$, and $r_1$ sets every $\omega_a$ to $0$ ([jet prolongation for SU(2)](#ex:jet-prolongation-su2)).
 
-**Dimensions.** The domain has $6$ dimensions. Left-invariant vector fields $L_{e_1}, L_{e_2}, L_{e_3}$ span the $3$ base dimensions. The $T^*\mathrm{SU}(2)$ fibre spans the $3$ cotangent dimensions. The codomain $\mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))$ has $3$ dimensions, spanned by the adjoint action of $\mathfrak{su}(2)$.
+**No finite dimension.** Both $\mathrm{End}_{\mathbf{C}}(A_1)$ and $\mathrm{End}_{\mathbf{C}}(A_0)$ are infinite-dimensional, because $A_0$ is. The finite count $6 = 3 + 3$ is the dimension of $\mathrm{Lie}(T\,\mathrm{SU}(2)) = \mathfrak{su}(2) \ltimes \mathfrak{su}(2)_{\mathrm{ab}}$, and on its left-invariant vector fields descent is the Lie algebra map onto $\mathfrak{su}(2)$ ([descent projection for SU(2)](#ex:descent-involution-su2)).
 
-**Surjectivity.** Every base-level endomorphism $\phi \in \mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))$ lifts to $\tilde{\phi} = \phi \otimes \mathrm{id}_{\Omega^1}$ in $\mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2)))$. One computes $\mathfrak{d}_1(\tilde{\phi}) = \phi$. The map $\mathfrak{d}_1$ is surjective.
+**Surjectivity.** Every $\psi \in \mathrm{End}_{\mathbf{C}}(A_0)$ lifts to $\tilde{\psi} = \ell_1 \circ \psi \circ r_1$, and $\mathfrak{d}_1(\tilde{\psi}) = r_1 \ell_1 \psi r_1 \ell_1 = \psi$. So $\mathfrak{d}_1$ is surjective. The lift commutes with $e_1 = \ell_1 r_1$, so it lies in the block-diagonal subalgebra, on which $\mathfrak{d}_1$ is multiplicative.
 
-**Equivariance.** The descent map intertwines the $\mathrm{SU}_q(2)$-actions. At $q = 1$, one has:
+**Equivariance.** Left translation by $g \in \mathrm{SU}(2)$ on $T\,\mathrm{SU}(2)$ commutes with the projection $\pi$ and with the zero section, so $r_1$ and $\ell_1$ are $\mathrm{SU}(2)$-equivariant. Hence
 $$
-  \mathfrak{d}_1(g \cdot \phi \cdot g^{-1}) = g \cdot \mathfrak{d}_1(\phi) \cdot g^{-1}, \qquad g \in \mathrm{SU}(2).
+  \mathfrak{d}_1(g \cdot \varphi \cdot g^{-1}) = g \cdot \mathfrak{d}_1(\varphi) \cdot g^{-1}, \qquad g \in \mathrm{SU}(2).
 $$
-At $q \neq 1$, this identity holds under the action of $\mathrm{SU}_q(2)$.
