@@ -4957,6 +4957,7 @@ import QOU.StandardModel.RankTwoProductFormModel
 import QOU.StandardModel.RankTwoProductFormGlue
 import QOU.StandardModel.RankTwoColourJunction
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
+import QOU.StandardModel.RankTwoColourJunction.DeligneFactorDegenerate
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorInstance
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
