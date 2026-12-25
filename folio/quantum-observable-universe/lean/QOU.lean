@@ -5038,6 +5038,7 @@ import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge
+import QOU.StandardModel.BECFermiGasPauliLandauAndLorenzBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
@@ -12664,3 +12665,5 @@ import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
 import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
+
+import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
