@@ -36,6 +36,12 @@ premise on main supplies `Φ = 0` and builds models that separate the premises.
    generators of both sectors are supported on `ℤ/5` single-step selection rules (any charges,
    any non-zero steps), all four `Im det(I + K)` vanish. The right-handed clause is the one
    input that main does not supply.
+6. `adj_neg_iff`, `per_generation_charge_gives_rh_rule` (standard): if one `ℤ/5` charge labels a
+   whole generation (shared by `Q, u^c` in the `10` and by `d^c, L` in the `5̄` of
+   `1 ⊕ 10 ⊕ 5̄`) and the right-handed generator has the same step, the right-handed fields carry
+   minus the generation charge, which gives the same selection graph, so the right-handed rule
+   follows. This per-generation reading is not stated on main: `conj:ckm-three-plus-one-lines`
+   names only the left-handed quark generations.
 
 Ring-first: no `ℝ`, no `ℂ`, no measured input, no proof holes.
 
@@ -187,5 +193,38 @@ theorem cyclic_selection_gives_real_frames
     selection_supported_im_det_zero sL q1 q2 q3 hsL _ _ _ _ _ _ hdL,
     selection_supported_im_det_zero sR p1 p2 p3 hsR _ _ _ _ _ _ huR,
     selection_supported_im_det_zero sR p1 p2 p3 hsR _ _ _ _ _ _ hdR⟩
+
+/-! ## §5. Inheritance through the matter multiplets -/
+
+/-- Adjacency is invariant under negating all charges: a conjugate field (`u^c`, `d^c`) with
+charge `q` gives the right-handed field charge `-q` and the same selection graph. -/
+theorem adj_neg_iff {G : Type*} [AddCommGroup G] (s a b : G) : Adj s (-a) (-b) ↔ Adj s a b := by
+  have e : -a - -b = -(a - b) := by abel
+  unfold Adj
+  rw [e]
+  constructor
+  · rintro (h | h)
+    · right; rw [← h, neg_neg]
+    · left; exact neg_injective h
+  · rintro (h | h)
+    · right; rw [h]
+    · left; rw [h, neg_neg]
+
+/-- **Per-generation charge ⇒ the right-handed rule (standard).** If the right-handed fields of
+a generation carry minus the charge of its conjugate field, and the conjugate field carries the
+generation charge `q i` (one charge per generation, shared by `Q`, `u^c` in the `10` and by
+`d^c`, `L` in the `5̄`), then a right-handed generator with the same step is supported on
+exactly the left-handed selection graph, so its `det(I + K)` is real. -/
+theorem per_generation_charge_gives_rh_rule (s q1 q2 q3 : ZMod 5) (hs : s ≠ 0)
+    (d1 d2 d3 : R) (z12 z13 z23 : CkmGauss R)
+    (hsel : SelectionSupported s (-q1) (-q2) (-q3) d1 d2 d3 z12 z13 z23) :
+    SelectionSupported s q1 q2 q3 d1 d2 d3 z12 z13 z23 ∧
+    (CkmMat3.det3 (CkmMat3.add CkmMat3.one3 (skewGeneral3 d1 d2 d3 z12 z13 z23))).im = 0 := by
+  obtain ⟨h1, h2, h3, h12, h13, h23⟩ := hsel
+  have hs' : SelectionSupported s q1 q2 q3 d1 d2 d3 z12 z13 z23 :=
+    ⟨fun h => h1 (by rwa [adj_neg_iff]), fun h => h2 (by rwa [adj_neg_iff]),
+      fun h => h3 (by rwa [adj_neg_iff]), fun h => h12 (by rwa [adj_neg_iff]),
+      fun h => h13 (by rwa [adj_neg_iff]), fun h => h23 (by rwa [adj_neg_iff])⟩
+  exact ⟨hs', selection_supported_im_det_zero s q1 q2 q3 hs _ _ _ _ _ _ hs'⟩
 
 end QOU.StandardModel.StrongCPFluxPremise
