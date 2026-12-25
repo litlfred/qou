@@ -1342,8 +1342,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
    "field-class": 2
@@ -1437,8 +1436,7 @@
    "field-class": 5
   },
   "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "field-class": 2,
@@ -1536,8 +1534,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/NeutronOwnIdentity.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/NucleonSectorBurnsideCount.lean": {
    "field-class": 1
