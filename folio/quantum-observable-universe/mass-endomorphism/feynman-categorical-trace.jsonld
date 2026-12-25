@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Feynman transition amplitude as categorical trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
     "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification"
   ],
   "proofs": [

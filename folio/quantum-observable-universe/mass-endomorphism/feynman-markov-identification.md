@@ -7,9 +7,6 @@ $$
   w_\lambda \cdot \mathrm{tr}_{S_\lambda}(x),
 $$
 
-*where $w_\lambda$ is the Ocneanu weight of $\lambda$ at $z$ and $\mathrm{tr}_{S_\lambda}$ is the trace of the seminormal representation $S_\lambda$. This amplitude equals $\mathrm{tr}_M(x)$. The weight $w_\lambda$ vanishes whenever $\lambda$ has three or more rows, so only the partitions with $\ell(\lambda) \leq 2$ contribute, and for those*
+*where $w_\lambda$ is the Ocneanu weight of $\lambda$ at $z$ and $\mathrm{tr}_{S_\lambda}$ is the trace of the seminormal representation $S_\lambda$. This amplitude equals $\mathrm{tr}_M(x)$. The weight $w_\lambda$ vanishes whenever $\lambda$ has three or more rows, so only the partitions with $\ell(\lambda) \leq 2$ contribute.*
 
-$$
-  w_\lambda = \frac{\dim_q(V_\lambda)}{\dim_q(V^{\otimes n})}
-  = \frac{[\lambda_1 - \lambda_2 + 1]_q}{[2]_q^{\,n}}.
-$$
+The closed form of the surviving weights, and their reading as quantum dimensions, is recorded in [the weight and mass readings](#rem:feynman-weight-and-mass-readings).
