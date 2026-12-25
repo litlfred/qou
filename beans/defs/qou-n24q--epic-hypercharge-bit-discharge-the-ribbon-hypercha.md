@@ -9,7 +9,7 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-22T09:31:11Z
+updated_at: 2026-12-25T14:10:00Z
 parent: qou-0uga
 ---
 
@@ -25,3 +25,4 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.
+- 2026-12-25 (S4 thread): PR #15493 (merged) adds `HyperchargeCkmOneOrientationBit.lean`: sign Y and sign J_CKM are one C-odd bit; κ = their product is C-invariant but depends on coupling magnitudes (S7 accepted, #15627). Check A: untwisted ν derived under the twist reading (Călugăreanu); hydrogen neutrality ⇔ common quark/lepton orientation, not derivable from def:antiparticle; with the 5̄⊕Λ²5 pattern + neutral upper lepton both fields of CategoricalRibbonHyperchargeDerivationHypothesis follow (no instance written). Notes: /mnt/project-files/n12-electroweak-attack-2026-12-18/followon-hypercharge-bit-qou-n24q.md.
