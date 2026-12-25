@@ -118,6 +118,9 @@ def _load_upstream_anchors() -> dict[str, Any]:
     met = json.loads((_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json").read_text("utf-8"))
     msw = json.loads((_ROOT / "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json").read_text("utf-8"))
     bc = json.loads((_ROOT / "computations/standard_model/bring-curve-pmns-closure.witness.json").read_text("utf-8"))
+    f25 = json.loads(
+        (_ROOT / "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json").read_text("utf-8")
+    )["data"]
 
     pmns_arms = []
     for a in bc["data"]["f10_pmns3_candidate_arms"]["arms"]:
@@ -142,9 +145,18 @@ def _load_upstream_anchors() -> dict[str, Any]:
             }
         )
 
+    fcc_nmes = {}
+    for iso, row in f25["pillar3_double_beta_fcc_closure_nme_85dps"]["isotopes"].items():
+        fcc_nmes[iso] = {
+            "M_jj_QOU": row["nme_0nu_jj_QOU"],
+            "M_su4_QOU": row["nme_0nu_su4_QOU"],
+        }
+
     return {
         "q0_proton_85dps": hq["data"]["qou_derived_scales_and_couplings"]["q0_proton_85dps"],
         "m_e_kg_18978_85dps": met["data"]["formC_em_vacuum_and_metrology_ladder_85dps"]["m_e_from_Rinf_formC_kg"],
+        "g_A_cloudy_bag_QOU": f25["qou_fcc_nuclear_weak_scales_85dps"]["g_A_cloudy_bag_QOU"],
+        "qou_fcc_nmes": fcc_nmes,
         "mass_anchors": mass_anchors,
         "pmns_arms": pmns_arms,
     }
@@ -181,19 +193,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
         m_e_eV_arb = (m_e_kg_arb * c_arb * c_arb) / e_arb
         m_e_meV_arb = m_e_eV_arb * flint.arb(1000)
 
-        # Canonical Kotila-Iachello (2012) phase-space factors G_0nu [10^-15 yr^-1]
-        # with g_A = 1.27 (exact rational 127/100) and canonical NME brackets [M_min, M_rep, M_max]
-        gA_mp = mp.mpf(127) / mp.mpf(100)
+        # QOU zero-fit Cloudy Bag axial charge g_A (#18924) and Kotila-Iachello (2012) phase-space
+        # factors G_0nu [10^-15 yr^-1]; nuclear matrix elements come exclusively from QOU's own
+        # first-principles FCC closure-approximation witness (zero external NME inputs!).
+        gA_mp = mp.mpf(upstream["g_A_cloudy_bag_QOU"])
         gA4_mp = gA_mp**4
-        gA_arb = flint.arb(127) / flint.arb(100)
+        gA_arb = flint.arb(upstream["g_A_cloudy_bag_QOU"])
         gA4_arb = gA_arb**4
 
         isotopes_spec = [
-            # (name, experiment, G0nu_1e15_num, G0nu_1e15_den, M_min_10, M_rep_10, M_max_10)
-            ("76Ge", "LEGEND-1000", 2363, 1000, 28, 40, 60),
-            ("136Xe", "KamLAND-Zen_800 / nEXO", 14580, 1000, 16, 30, 48),
-            ("130Te", "CUORE", 14220, 1000, 18, 35, 54),
-            ("100Mo", "CUPID", 15920, 1000, 22, 40, 66),
+            # (name, experiment, G0nu_1e15_num, G0nu_1e15_den)
+            ("76Ge", "LEGEND-1000", 2363, 1000),
+            ("136Xe", "KamLAND-Zen_800 / nEXO", 14580, 1000),
+            ("130Te", "CUORE", 14220, 1000),
+            ("100Mo", "CUPID", 15920, 1000),
         ]
 
         cross_pairs: list[tuple[str, mp.mpf, flint.arb]] = [
@@ -309,34 +322,36 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
                 cross_pairs.append((f"mbb_IO_max_{anc_id}_{arm['arm_id']}", mbb_IO_max_mp, mbb_IO_max_arb))
                 cross_pairs.append((f"mb_IO_{anc_id}_{arm['arm_id']}", mb_IO_mp, mb_IO_arb))
 
-                # Half-life windows for all 4 isotopes (using canonical NME bracket [M_min, M_rep, M_max])
+                # Half-life windows for all 4 isotopes using first-principles QOU FCC closure NMEs
+                # [M_jj_QOU (spin-orbit singlet avg P_{S=0}=1/2), M_su4_QOU (Wigner SU(4) P_{S=0}=1)]
                 iso_half_lives: dict[str, Any] = {}
                 ref_prod_NO = None
-                for iso_name, exp_name, G_num, G_den, Mmin10, Mrep10, Mmax10 in isotopes_spec:
+                for iso_name, exp_name, G_num, G_den in isotopes_spec:
                     G_yr_inv_mp = (mp.mpf(G_num) / mp.mpf(G_den)) * (mp.mpf(10) ** (-15))
-                    M_min_mp = mp.mpf(Mmin10) / mp.mpf(10)
-                    M_rep_mp = mp.mpf(Mrep10) / mp.mpf(10)
-                    M_max_mp = mp.mpf(Mmax10) / mp.mpf(10)
+                    nme_rec = upstream["qou_fcc_nmes"][iso_name]
+                    M_jj_mp = mp.mpf(nme_rec["M_jj_QOU"])
+                    M_su4_mp = mp.mpf(nme_rec["M_su4_QOU"])
 
                     G_yr_inv_arb = (flint.arb(G_num) / flint.arb(G_den)) * (flint.arb(10) ** (-15))
-                    M_rep_arb = flint.arb(Mrep10) / flint.arb(10)
+                    M_jj_arb = flint.arb(nme_rec["M_jj_QOU"])
 
                     # T_{1/2} = m_e^2 / (G_0nu * g_A^4 * M^2 * m_bb^2)
                     def _T12_mp(M_v: mp.mpf, mbb_v: mp.mpf) -> mp.mpf:
                         return (m_e_eV_mp**2) / (G_yr_inv_mp * gA4_mp * (M_v**2) * (mbb_v**2))
 
-                    T_NO_rep_maxmbb_mp = _T12_mp(M_rep_mp, mbb_NO_max_mp)
-                    T_NO_rep_minmbb_mp = _T12_mp(M_rep_mp, mbb_NO_min_mp)
-                    T_IO_rep_maxmbb_mp = _T12_mp(M_rep_mp, mbb_IO_max_mp)
-                    T_IO_rep_minmbb_mp = _T12_mp(M_rep_mp, mbb_IO_min_mp)
-                    # Full NME x phase envelope: shortest = (M_max, mbb_max), longest = (M_min, mbb_min)
-                    T_IO_shortest_mp = _T12_mp(M_max_mp, mbb_IO_max_mp)
-                    T_IO_longest_mp = _T12_mp(M_min_mp, mbb_IO_min_mp)
-                    T_NO_shortest_mp = _T12_mp(M_max_mp, mbb_NO_max_mp)
-                    T_NO_longest_mp = _T12_mp(M_min_mp, mbb_NO_min_mp)
+                    T_NO_jj_maxmbb_mp = _T12_mp(M_jj_mp, mbb_NO_max_mp)
+                    T_NO_jj_minmbb_mp = _T12_mp(M_jj_mp, mbb_NO_min_mp)
+                    T_IO_jj_maxmbb_mp = _T12_mp(M_jj_mp, mbb_IO_max_mp)
+                    T_IO_jj_minmbb_mp = _T12_mp(M_jj_mp, mbb_IO_min_mp)
+                    # Full QOU FCC [jj, SU(4)] x Majorana-phase envelope:
+                    # shortest = (M_su4, mbb_max), longest = (M_jj, mbb_min)
+                    T_IO_shortest_mp = _T12_mp(M_su4_mp, mbb_IO_max_mp)
+                    T_IO_longest_mp = T_IO_jj_minmbb_mp
+                    T_NO_shortest_mp = _T12_mp(M_su4_mp, mbb_NO_max_mp)
+                    T_NO_longest_mp = T_NO_jj_minmbb_mp
 
                     # Verify isotope-ratio cancellation: T * G * M^2 is invariant across isotopes!
-                    prod_val = T_NO_rep_maxmbb_mp * G_yr_inv_mp * (M_rep_mp**2)
+                    prod_val = T_NO_jj_maxmbb_mp * G_yr_inv_mp * (M_jj_mp**2)
                     if ref_prod_NO is None:
                         ref_prod_NO = prod_val
                     else:
@@ -345,19 +360,21 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
                             max_iso_ratio_res = ir_res
 
                     if arm["arm_id"] == upstream["pmns_arms"][0]["arm_id"]:
-                        T_IO_rep_min_arb = (m_e_eV_arb**2) / (
-                            G_yr_inv_arb * gA4_arb * (M_rep_arb**2) * (mbb_IO_min_arb**2)
+                        T_IO_jj_min_arb = (m_e_eV_arb**2) / (
+                            G_yr_inv_arb * gA4_arb * (M_jj_arb**2) * (mbb_IO_min_arb**2)
                         )
-                        cross_pairs.append((f"T12_IO_floor_{iso_name}_{anc_id}", T_IO_rep_minmbb_mp, T_IO_rep_min_arb))
+                        cross_pairs.append((f"T12_IO_floor_{iso_name}_{anc_id}", T_IO_jj_minmbb_mp, T_IO_jj_min_arb))
 
                     iso_half_lives[iso_name] = {
                         "experiment": exp_name,
-                        "T12_NO_rep_at_mbb_max_yr": fmt(T_NO_rep_maxmbb_mp, OUT_DPS),
-                        "T12_NO_rep_at_mbb_min_yr": fmt(T_NO_rep_minmbb_mp, OUT_DPS),
-                        "T12_IO_rep_at_mbb_max_yr": fmt(T_IO_rep_maxmbb_mp, OUT_DPS),
-                        "T12_IO_rep_at_mbb_min_yr": fmt(T_IO_rep_minmbb_mp, OUT_DPS),
-                        "T12_NO_full_NME_envelope_yr": [mp.nstr(T_NO_shortest_mp, 8), mp.nstr(T_NO_longest_mp, 8)],
-                        "T12_IO_full_NME_envelope_yr": [mp.nstr(T_IO_shortest_mp, 8), mp.nstr(T_IO_longest_mp, 8)],
+                        "QOU_FCC_nme_jj": fmt(M_jj_mp, OUT_DPS),
+                        "QOU_FCC_nme_su4": fmt(M_su4_mp, OUT_DPS),
+                        "T12_NO_jj_at_mbb_max_yr": fmt(T_NO_jj_maxmbb_mp, OUT_DPS),
+                        "T12_NO_jj_at_mbb_min_yr": fmt(T_NO_jj_minmbb_mp, OUT_DPS),
+                        "T12_IO_jj_at_mbb_max_yr": fmt(T_IO_jj_maxmbb_mp, OUT_DPS),
+                        "T12_IO_jj_at_mbb_min_yr": fmt(T_IO_jj_minmbb_mp, OUT_DPS),
+                        "T12_NO_QOU_FCC_envelope_yr": [mp.nstr(T_NO_shortest_mp, 8), mp.nstr(T_NO_longest_mp, 8)],
+                        "T12_IO_QOU_FCC_envelope_yr": [mp.nstr(T_IO_shortest_mp, 8), mp.nstr(T_IO_longest_mp, 8)],
                     }
 
                 arms_eval.append(
@@ -481,14 +498,22 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
                 "q0_proton": fmt(q0_mp, OUT_DPS),
                 "m_e_from_18978_eV": fmt(m_e_eV_mp, OUT_DPS),
                 "m_e_from_18978_meV": fmt(m_e_meV_mp, OUT_DPS),
-                "g_A_canonical_NME": "1.27",
+                "g_A_cloudy_bag_QOU": upstream["g_A_cloudy_bag_QOU"],
+                "nme_source": "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json (first-principles QOU FCC closure NME, F25 Part 2 drained)",
             },
             "spectra_and_majorana_envelopes_85dps": {
                 "selected": "none",
                 "by_anchor": spectra_by_anchor,
             },
             "comparison_boundary_experimental": {
-                "note": "Published KamLAND-Zen 800 (2024), KATRIN (2024), LEGEND-1000, nEXO, CUORE, CUPID, and Planck/DESI limits recorded strictly for zero-fit comparison; NEVER asserted.",
+                "note": "Published KamLAND-Zen 800 (2024), KATRIN (2024), LEGEND-1000, nEXO, CUORE, CUPID, Planck/DESI limits, and published SM/QRPA/IBM NME literature brackets recorded strictly for post-hoc comparison; NEVER fed into QOU predictions or assertions.",
+                "published_literature_NME_bands_EngelMenendez2017": {
+                    "canonical_g_A_ref": "1.27",
+                    "76Ge": ["2.8", "6.0"],
+                    "136Xe": ["1.6", "4.8"],
+                    "130Te": ["1.8", "5.4"],
+                    "100Mo": ["2.2", "6.6"],
+                },
                 "KamLAND_Zen_800_2024": {
                     "isotope": "136Xe",
                     "T12_limit_yr_90CL": "> 3.8e26",
@@ -541,7 +566,7 @@ def main() -> int:
         print(f"    NO(m1=0): m2={no_m['m2_meV'][:7]}, m3={no_m['m3_meV'][:7]}, Sigma={no_m['Sigma_m_nu_meV'][:7]} meV | A: m_bb=[{a0['NO_m1_zero_meV']['m_bb_min_meV'][:6]}, {a0['NO_m1_zero_meV']['m_bb_max_meV'][:6]}], m_beta={a0['NO_m1_zero_meV']['m_beta_meV'][:6]} meV")
         print(f"    IO(m3=0): m1={io_m['m1_meV'][:7]}, m2={io_m['m2_meV'][:7]}, Sigma={io_m['Sigma_m_nu_meV'][:7]} meV | A: m_bb=[{a0['IO_m3_zero_meV']['m_bb_min_meV'][:6]}, {a0['IO_m3_zero_meV']['m_bb_max_meV'][:6]}], m_beta={a0['IO_m3_zero_meV']['m_beta_meV'][:6]} meV")
         hl = a0["half_lives_yr"]
-        print(f"    IO floor T1/2 (rep M): 76Ge={hl['76Ge']['T12_IO_rep_at_mbb_min_yr'][:9]} yr | 136Xe={hl['136Xe']['T12_IO_rep_at_mbb_min_yr'][:9]} yr | 130Te={hl['130Te']['T12_IO_rep_at_mbb_min_yr'][:9]} yr | 100Mo={hl['100Mo']['T12_IO_rep_at_mbb_min_yr'][:9]} yr")
+        print(f"    IO floor T1/2 (QOU FCC jj): 76Ge={hl['76Ge']['T12_IO_jj_at_mbb_min_yr'][:9]} yr | 136Xe={hl['136Xe']['T12_IO_jj_at_mbb_min_yr'][:9]} yr | 130Te={hl['130Te']['T12_IO_jj_at_mbb_min_yr'][:9]} yr | 100Mo={hl['100Mo']['T12_IO_jj_at_mbb_min_yr'][:9]} yr")
     print(f"max_rel_diff={pc['max_flint_vs_mpmath_rel_diff']}, max_flint_rad={pc['max_flint_rel_radius']} ({pc['n_cross_certified_observables']} obs)")
 
     passed_count = sum(1 for a in assertions if a["passed"])
