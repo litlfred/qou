@@ -40,3 +40,10 @@ relative, so a miss at that level would be expected and must be reported, not hi
 - Spin 1/2 of the electron (j = l +- 1/2).
 "Derived" covers only steps 3 and 4: that the three terms add to a function of j alone, and the n = 2 value alpha^2/16.
 No measured value enters.
+
+## Corpus correction (found after the route was fixed)
+
+`QOU/StandardModel/HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.lean` on main already has `16 dE_FS = alpha^2 Ry`
+and the 2S1/2 = 2P1/2 degeneracy, but both take the order-alpha^4 values as hypotheses (`hFS`, `hS`, `hP`). The Dec 19
+narrowing missed this file. The new Lean here derives those hypotheses from the three Pauli terms; the route and target
+above are unchanged.

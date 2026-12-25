@@ -24,6 +24,10 @@ This file proves, over any commutative ring and with every denominator cleared (
 3. `fs_splitting_n2`: hence `64 Δ = 4 R α²` for `Δ = E(2P₃/₂) - E(2P₁/₂)`, i.e. `Δ/R = α²/16` where `4` cancels.
 
 No measured value enters. Spin `1/2` (`j = l ± 1/2`) is an input.
+
+Relation to main: `QOU.StandardModel.HydrogenFineStructureLambShiftAnd21cmHyperfineBridge` takes the `n = 2`
+fine-structure value (`hFS` in `dirac_2p_fine_structure_rydberg_bridge`) and the equal `2S₁/₂`, `2P₁/₂` brackets
+(`hS`, `hP` in `dirac_exact_2s_2p_half_degeneracy`) as hypotheses. This file derives both from the three Pauli terms.
 -/
 
 namespace QOU.Core.HydrogenFineStructureJOnly
