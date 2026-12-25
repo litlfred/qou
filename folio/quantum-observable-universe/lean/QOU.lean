@@ -12754,3 +12754,4 @@ import QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge
 import QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge
 import QOU.Nuclear.N47BruecknerSRCAndNuclearEOSBridge
 import QOU.StandardModel.N34OctonionBraidingAndChannelReconciliationBridge
+import QOU.StandardModel.N40KaonPionGMORAndProtonTwelveBridge
