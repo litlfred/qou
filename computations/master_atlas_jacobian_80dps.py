@@ -203,10 +203,12 @@ def _n_v_ew_at(q: mpf) -> mpf:
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
     1/alpha_v = T_EW(q) + sigma * alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
     skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded).
-    Loop sign sigma = +1, the electromagnetic sign (owner ruling 2026-12-19; Lean `ewLoopSign`).
-    Newton from 1/T_EW converges to the root in the window (0, 2/T_EW), which is unique there;
-    with sigma = +1 the cubic has a second positive root far outside it."""
-    sigma: mpf = mpf(1)
+    Loop sign sigma = -1, custodial SU(2)_L x SU(2)_R bidoublet closure (owner ruling
+    2026-12-24 22:35Z, "promote the σ = -1 custodial"; Lean `ewLoopSign` and
+    `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917).
+    With sigma = -1 the characteristic cubic is strictly increasing globally and Newton from
+    1/T_EW converges to the globally unique positive root."""
+    sigma: mpf = mpf(-1)
     h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
