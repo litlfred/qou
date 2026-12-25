@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntireLe
 import Mathlib.Analysis.Complex.JensenFormula
 import Mathlib.Analysis.Complex.ValueDistribution.CountingFunction
-import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
+import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 
 /-!
 # `JensenZeroCounting`, step 5 of 5: `zero_count_le`

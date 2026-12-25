@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.Adjoin.Polynomial
+import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import QOU.LiftingDescent.UqSl2Center
 
 /-!

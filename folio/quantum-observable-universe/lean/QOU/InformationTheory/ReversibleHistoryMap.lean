@@ -2,7 +2,7 @@ import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Algebra.Group.Pi.Basic
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Computability.PostTuringMachine
+import Mathlib.Computability.TuringMachine.PostTuringMachine
 
 /-!
 # A Turing machine as a permutation of a sequence space

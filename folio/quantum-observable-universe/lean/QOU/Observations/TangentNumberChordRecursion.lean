@@ -5,7 +5,7 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.List.GetD
-import Mathlib.Data.List.Scan
+import Batteries.Data.List.Scan
 
 /-!
 # Tangent numbers from a recursion on chords of a circle

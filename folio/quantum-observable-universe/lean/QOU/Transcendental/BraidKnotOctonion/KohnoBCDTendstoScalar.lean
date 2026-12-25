@@ -1,4 +1,5 @@
-import Mathlib.Analysis.NormedSpace.HahnBanach.SeparatingDual
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Complex.Basic
 
 /-!

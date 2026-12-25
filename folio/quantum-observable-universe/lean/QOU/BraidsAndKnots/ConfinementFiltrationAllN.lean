@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import BraidKnotOctonion.TwoFiltrationBridge
 

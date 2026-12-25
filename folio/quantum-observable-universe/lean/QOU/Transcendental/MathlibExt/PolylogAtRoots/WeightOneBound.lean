@@ -1,4 +1,4 @@
-import Mathlib.NumberTheory.Cyclotomic.Embeddings
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 import QOU.Transcendental.MathlibExt.PolylogAtRoots.ArgOneSub
 import QOU.Transcendental.MathlibExt.PolylogAtRoots.LogNormOneSub
 import QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneValue

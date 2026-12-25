@@ -1,7 +1,11 @@
 import QOU.Transcendental.BringsSurface.ChartStep
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.OpenPartialHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Topology.Algebra.ConstMulAction
 
 /-!

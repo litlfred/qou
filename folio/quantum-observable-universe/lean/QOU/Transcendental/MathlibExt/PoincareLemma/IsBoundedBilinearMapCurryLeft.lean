@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Convex.Star
-import Mathlib.Analysis.NormedSpace.Alternating.Curry
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import QOU.Transcendental.MathlibExt.ParametricIntegralSmooth
 

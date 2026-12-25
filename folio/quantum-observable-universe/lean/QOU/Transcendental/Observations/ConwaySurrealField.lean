@@ -2,7 +2,7 @@ import QOU.Transcendental.MathlibExt.SurrealNumbers.RealNumbers
 import MathlibExt.SurrealNumbers.Omega
 import QOU.Observations.GonshorSurreal
 import QOU.Observations.ConwayBirthday
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 
 /-!
 # Conway's surreal numbers are a `SurrealField`
