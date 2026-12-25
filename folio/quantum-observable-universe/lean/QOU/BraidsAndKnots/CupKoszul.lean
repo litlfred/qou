@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.GrobnerShirshov.SplayIntegration
+import UGB.GrobnerShirshov.AlgOps
 
 /-!
 # The cup algebra is Koszul at every rank
@@ -145,10 +146,12 @@ theorem infix_append_single {a b i : Fin n} :
 
 variable (hu : (u : k) = E a b) (hab : a ≠ b)
 
+omit [DecidableEq k] in
 theorem normal_iff (m : Monomial (Fin n)) :
     NormalFormMonomial ord (cupData ord E a b u hlead).sys m ↔ ¬ [a, b] <:+: m :=
   normalFormMonomial_iff ord E a b u hlead m
 
+omit [DecidableEq k] in
 /-- Appending `i` to a normal word `v` keeps it normal unless `v` ends in `a` and `i = b`. -/
 theorem normal_append (v : NW ord E a b u hlead) (i : Fin n)
     (h : i ≠ b ∨ v.1.getLast? ≠ some a) :
@@ -205,6 +208,7 @@ theorem B_mul_x (v : NW ord E a b u hlead) (i : Fin n) (h : i ≠ b ∨ v.1.getL
       B ord E a b u hlead hab (app ord E a b u hlead v i h) := by
   rw [B_apply, B_apply, app, word_append_single]
 
+omit [DecidableEq k] in
 theorem app_inj {v w : NW ord E a b u hlead} {i : Fin n} {h h'} :
     app ord E a b u hlead v i h = app ord E a b u hlead w i h' ↔ v = w := by
   constructor
@@ -214,6 +218,7 @@ theorem app_inj {v w : NW ord E a b u hlead} {i : Fin n} {h h'} :
     simpa [app] using this
   · rintro rfl; rfl
 
+omit [DecidableEq k] in
 theorem app_last (v : NW ord E a b u hlead) (i : Fin n) (h) :
     (app ord E a b u hlead v i h).1.getLast? = some i := by
   simp [app]
@@ -361,6 +366,7 @@ theorem P_add_D (y : Alg ord E a b u hlead) :
 /-! ## The relation -/
 
 omit [DecidableEq k] in
+omit [Nontrivial k] in
 include hu in
 /-- **The cup vanishes**: `Σ E_ij x_i x_j = 0`, so the ring model is the vacuum algebra. -/
 theorem cup_eq_zero :
@@ -381,7 +387,7 @@ theorem cup_eq_zero :
 /-- `ℓ_j = Σ_i E_ij x_i`, so that the relation reads `Σ_j ℓ_j x_j = 0`. -/
 noncomputable def ell (j : Fin n) : Alg ord E a b u hlead := ∑ i, E i j • x ord E a b u hlead i
 
-omit [DecidableEq k] in
+omit [Nontrivial k] [DecidableEq k] in
 include hu in
 theorem ell_rel : ∑ j, ell ord E a b u hlead j * x ord E a b u hlead j = 0 := by
   rw [← cup_eq_zero ord E a b u hlead hu, Finset.sum_comm]
@@ -489,7 +495,7 @@ theorem psi_injective {c : Fin n} (hcb : c ≠ b) (γ : Fin n → k)
       simp only [← Finset.sum_smul, mul_comm (γ _), hγ, ite_smul, one_smul, zero_smul,
         Finset.sum_ite_eq', Finset.mem_univ, if_true]
     rw [e, Finset.mul_sum]
-    simp [mul_smul_comm, h0]
+    simp [h0]
   apply ext_coord ord E a b u hlead hab
   intro w
   rw [map_zero, ← coord_mul_x_app ord E a b u hlead hab hcb w h, hx, map_zero]
@@ -591,19 +597,83 @@ theorem aug_surjective : Function.Surjective (aug ord E a b u hlead) :=
 
 /-! ## The Koszul complex is a resolution -/
 
+/-- Exactness of `0 → A --ψ--> Aⁿ --φ--> A --ε--> k → 0` at every term. -/
+def KoszulExact : Prop :=
+  (∀ h : Alg ord E a b u hlead, (∀ j, h * ell ord E a b u hlead j = 0) → h = 0) ∧
+    (∀ f : Fin n → Alg ord E a b u hlead, ∑ j, f j * x ord E a b u hlead j = 0 ↔
+      ∃ h, ∀ j, f j = h * ell ord E a b u hlead j) ∧
+    (∀ y : Alg ord E a b u hlead, aug ord E a b u hlead y = 0 ↔
+      ∃ f : Fin n → Alg ord E a b u hlead, y = ∑ j, f j * x ord E a b u hlead j) ∧
+    Function.Surjective (aug ord E a b u hlead)
+
 include hu hab in
 /-- **The cup algebra is Koszul.** With `x_a x_b` the leading word (`E_ab` a unit, `a ≠ b`),
 `E_bb = 0`, and `x_c` (`c ≠ b`) a combination of the `ℓ_j`, the complex
 `0 → A --ψ--> Aⁿ --φ--> A --ε--> k → 0` is exact at every term. -/
 theorem koszul (hbb : E b b = 0) {c : Fin n} (hcb : c ≠ b) (γ : Fin n → k)
     (hγ : ∀ i, ∑ j, E i j * γ j = if i = c then 1 else 0) :
-    (∀ h : Alg ord E a b u hlead, (∀ j, h * ell ord E a b u hlead j = 0) → h = 0) ∧
-    (∀ f : Fin n → Alg ord E a b u hlead, ∑ j, f j * x ord E a b u hlead j = 0 ↔
-      ∃ h, ∀ j, f j = h * ell ord E a b u hlead j) ∧
-    (∀ y : Alg ord E a b u hlead, aug ord E a b u hlead y = 0 ↔
-      ∃ f : Fin n → Alg ord E a b u hlead, y = ∑ j, f j * x ord E a b u hlead j) ∧
-    Function.Surjective (aug ord E a b u hlead) :=
+    KoszulExact ord E a b u hlead :=
   ⟨psi_injective ord E a b u hlead hab hcb γ hγ, exact_mid ord E a b u hlead hu hab hbb,
     exact_low ord E a b u hlead hab, aug_surjective ord E a b u hlead⟩
+
+/-! ## Instances: an isotropic pair, and the quantum plane
+
+The paper's cup is `E = τ(coev)`, any invertible `E`. The hypotheses of `koszul` hold as soon as
+two generators `x_a, x_b` are isotropic (`E_aa = E_bb = 0`) and pair to a unit `E_ab`: put `a`
+on top and `b` second in a degree-lexicographic order. The condition on `x_a` is then column `a`
+of a right inverse of `E`, so it holds for every invertible `E`; only that column is needed. -/
+
+/-- Generator ranks with `a` on top and `b` second. -/
+def pairRank (a b : Fin n) (i : Fin n) : ℕ :=
+  if i = a then n + 1 else if i = b then n else i.val
+
+theorem pairRank_injective (a b : Fin n) : Function.Injective (pairRank a b) := by
+  intro i j h
+  have := i.isLt; have := j.isLt
+  unfold pairRank at h
+  split_ifs at h <;> first | (subst_vars; rfl) | omega
+
+/-- Degree-lexicographic order with `a` on top and `b` second. -/
+noncomputable def pairOrder (a b : Fin n) : AdmissibleOrder (Fin n) :=
+  mkDegLexOrder (pairRank a b) (pairRank_injective a b)
+
+omit [Nontrivial k] [DecidableEq k] in
+theorem pair_hlead (haa : E a a = 0) (hab : a ≠ b) :
+    ∀ i j, E i j ≠ 0 → (i, j) ≠ (a, b) → (pairOrder a b).lt [i, j] [a, b] := by
+  intro i j hij hne
+  right
+  refine ⟨rfl, ?_⟩
+  by_cases hi : i = a
+  · have hja : j ≠ a := fun h => hij (by rw [hi, h]; exact haa)
+    have hjb : j ≠ b := fun h => hne (by rw [hi, h])
+    rw [hi]
+    refine List.Lex.cons (List.Lex.rel ?_)
+    have := j.isLt
+    simp only [pairRank, if_neg hja, if_neg hjb, if_neg (Ne.symm hab), if_true]
+    omega
+  · refine List.Lex.rel ?_
+    have := i.isLt
+    simp only [pairRank, if_neg hi, if_true]
+    split_ifs <;> omega
+
+/-- **Koszul for an isotropic pair.** If `E_aa = E_bb = 0`, `E_ab` is a unit (`a ≠ b`), and
+`x_a` is a combination of the `ℓ_j` (column `a` of a right inverse of `E`), the cup algebra is
+Koszul, over any commutative ring. -/
+theorem koszul_isotropic (hab : a ≠ b) (haa : E a a = 0) (hbb : E b b = 0)
+    (hu : (u : k) = E a b) (γ : Fin n → k)
+    (hγ : ∀ i, ∑ j, E i j * γ j = if i = a then 1 else 0) :
+    KoszulExact (pairOrder a b) E a b u (pair_hlead E a b haa hab) :=
+  koszul (pairOrder a b) E a b u _ hu hab hbb hab γ hγ
+
+/-- The quantum plane's cup, `x₀x₁ − q x₁x₀`. -/
+def qPlane (q : k) : Fin 2 → Fin 2 → k := ![![0, 1], ![-q, 0]]
+
+/-- **The quantum plane is Koszul**, for every `q` (unit or not) over every nontrivial
+commutative ring. -/
+theorem koszul_quantumPlane (q : k) :
+    KoszulExact (pairOrder 0 1) (qPlane q) 0 1 1
+      (pair_hlead (qPlane q) 0 1 (by simp [qPlane]) (by decide)) :=
+  koszul_isotropic (qPlane q) 0 1 1 (by decide) (by simp [qPlane]) (by simp [qPlane])
+    (by simp [qPlane]) ![0, 1] (fun i => by fin_cases i <;> simp [qPlane, Fin.sum_univ_two])
 
 end QOU.BraidsAndKnots.CupKoszul
