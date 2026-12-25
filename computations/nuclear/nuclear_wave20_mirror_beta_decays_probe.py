@@ -553,6 +553,88 @@ def main() -> int:
         "max_flint_vs_95dps_mpmath_diff": _fmt_short(mp_diff, 8),
         "max_stage_t2_cleared_identity_resid": _fmt_short(max_t2_resid, 8),
     })
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "policy": (
+                "Experimental T = 1/2 mirror beta-decay Ft/Ft0 values, correlation-measured mixing ratios, "
+                "superallowed 0+ -> 0+ 2Ft world average, PDG 2024 g_A, and literature |V_ud| extractions "
+                "strictly isolated at the post-prediction comparison boundary; never fitted into QOU derivations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "g_A_pdg2024": {
+                    "value": GA_PDG2024_STR,
+                    "uncertainty": GA_PDG2024_SIG_STR,
+                    "unit": "dimensionless",
+                    "citation": "PDG 2024 world average for free-neutron axial coupling |g_A/g_V|",
+                    "role": "experimental_comparison_target_only",
+                },
+                "two_Ft_superallowed_HT2020": {
+                    "value": HT2020_TWO_FT_S,
+                    "uncertainty": HT2020_TWO_FT_SIG_S,
+                    "unit": "s",
+                    "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501 (2 * 3072.24 s)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "Ft0_mirror_5transition_world_avg": {
+                    "value": SEV2023_FT0_MIRROR_S,
+                    "uncertainty": SEV2023_FT0_MIRROR_SIG_S,
+                    "unit": "s",
+                    "citation": "Severijns et al. (2023), Phys. Rev. C 107, 015502 (5-mirror world average)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "V_ud_mirror_Sev2023": {
+                    "value": SEV2023_VUD_MIRROR,
+                    "uncertainty": SEV2023_VUD_MIRROR_SIG,
+                    "unit": "dimensionless",
+                    "citation": "Severijns et al. (2023), Phys. Rev. C 107, 015502",
+                    "role": "experimental_comparison_target_only",
+                },
+                "V_ud_neutron_Sev2023": {
+                    "value": SEV2023_VUD_NEUTRON,
+                    "uncertainty": SEV2023_VUD_NEUTRON_SIG,
+                    "unit": "dimensionless",
+                    "citation": "Falkowski, Gonzalez-Alonso, Naviliat-Cuncic & Severijns (2023) Table 1",
+                    "role": "experimental_comparison_target_only",
+                },
+                "V_ud_superallowed_HT2020": {
+                    "value": HT2020_VUD_FERMI,
+                    "uncertainty": HT2020_VUD_FERMI_SIG,
+                    "unit": "dimensionless",
+                    "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501",
+                    "role": "experimental_comparison_target_only",
+                },
+                "closed_shell_mirror_Ft_exp_6": {
+                    row[0]: {
+                        "daughter": row[1],
+                        "A": row[2],
+                        "value": row[10],
+                        "uncertainty": row[11],
+                        "unit": "s",
+                        "citation": "Severijns et al. (2008), Phys. Rev. C 78, 055501; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for row in CLOSED_SHELL_MIRRORS_6
+                },
+                "correlation_measured_mirror_Ft0_5": {
+                    row[0]: {
+                        "daughter": row[1],
+                        "A": row[2],
+                        "value": row[6],
+                        "uncertainty": row[7],
+                        "rho_SM": row[8],
+                        "sigma_rho_SM": row[9],
+                        "observables": row[10],
+                        "unit": "s",
+                        "citation": "Hayen & Severijns (2019), arXiv:1906.09870 Table I; Vanlangendonck et al. (2022), arXiv:2203.16936 Table I; Severijns et al. (2023), Phys. Rev. C 107, 015502",
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for row in CORR_MIRRORS_5
+                },
+            },
+        },
+    )
 
     checks = [
         (
