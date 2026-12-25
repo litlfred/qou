@@ -125,19 +125,20 @@ Over ANY `[CommRing R]` with `q * qi = 1`:
 2. Monic degree-1 normalization (`a = 1`) with `f(1) = 0` uniquely locks `(a, b) = (1, -2)`,
    `f(q) = |Q|`, unit quadratic log-dilation curvature `∂_{ln q}² |Q||_{q=1} = 2` (Taylor coeff `1`),
    and exact `N32` deck invariance `bulkGap qi q = bulkGap q qi`;
-3. Exact half-step square factorization: whenever `s² = q`, `si² = qi`, and `s · si = 1`,
-   `|Q| = (s - si)²`, and unconditionally `q · |Q| = (q - 1)²`;
+3. Exact half-step square factorization, stated over the half-step ring with `q := s²`,
+   `qi := si²`: for every `s, si` with `s · si = 1`, `|Q|(s², si²) = (s - si)²`; and
+   unconditionally `q · |Q| = (q - 1)²`;
 4. Universal generator shift `q + qi = |Q| + 2` expressing `ℤ[q + q⁻¹] = ℤ[|Q|]`. -/
 theorem n64_bulk_gap_laurent_uniqueness_commRing
-    (a b q qi s si : R)
-    (hq : q * qi = 1) (hs : s ^ 2 = q) (hsi : si ^ 2 = qi) (hss : s * si = 1) :
+    (a b q qi : R)
+    (hq : q * qi = 1) :
     (evenDeg1Eval a b 1 1 = 0 ↔ b = -(2 * a)) ∧
     (evenDeg1Eval a b 1 1 = 0 → evenDeg1Eval a b q qi = a * bulkGap q qi) ∧
     ((a = 1 ∧ evenDeg1Eval a b 1 1 = 0) ↔ (a = 1 ∧ b = -2)) ∧
     (evenDeg1Eval 1 (-2) q qi = bulkGap q qi ∧
      eulerLogDeriv2EvenDeg1 (1 : R) 1 1 = 2 ∧
      bulkGap qi q = bulkGap q qi) ∧
-    (bulkGap q qi = (s - si) ^ 2 ∧
+    ((∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2) ∧
      q * bulkGap q qi = (q - 1) ^ 2 ∧
      qTwo q qi = bulkGap q qi + 2) := by
   have hvan : evenDeg1Eval a b 1 1 = 0 ↔ b = -(2 * a) := by
@@ -163,9 +164,10 @@ theorem n64_bulk_gap_laurent_uniqueness_commRing
     · rintro ⟨rfl, rfl⟩
       refine ⟨rfl, ?_⟩
       unfold evenDeg1Eval; ring
-  have hhalf : bulkGap q qi = (s - si) ^ 2 := by
+  have hhalf : ∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2 := by
+    intro s si hss
     unfold bulkGap
-    calc q + qi - 2 = s ^ 2 + si ^ 2 - 2 * 1 := by rw [hs, hsi]; ring
+    calc s ^ 2 + si ^ 2 - 2 = s ^ 2 + si ^ 2 - 2 * 1 := by ring
       _ = s ^ 2 + si ^ 2 - 2 * (s * si) := by rw [hss]
       _ = (s - si) ^ 2 := by ring
   have hqmul : q * bulkGap q qi = (q - 1) ^ 2 := by
