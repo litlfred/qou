@@ -12670,6 +12670,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
 
 import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
+import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
