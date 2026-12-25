@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:57:43.519187+00:00",
-  "commitSha": "f0f7aa6d717e6ae07765015c46f99047190779a5",
+  "computedAt": "2026-12-25T12:54:45.323760+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "arm_1p_B_langer_collapses_8_emitter_median_below_0p45_dex_and_gt_5x_over_l0",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 45,
   "computation": "nuclear-wave18-proton-and-two-proton-radioactivity",
   "scriptFile": "nuclear_wave18_proton_and_two_proton_radioactivity_probe.py",
-  "scriptHash": "9a63a4e504e0",
-  "scriptCommitSha": "f0f7aa6d717e6ae07765015c46f99047190779a5",
+  "scriptHash": "ca341b464a60",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -96,7 +96,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge",
-      "elapsed_seconds": "1320225169/500000000"
+      "elapsed_seconds": "419096899/1000000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -411,6 +411,28 @@
         "dex_err_arm_B": "-1.17400667938",
         "dex_err_arm_C": "-0.515387225200"
       }
-    ]
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: Experimental 1p-emitter Q_p and partial half-lives (8 emitters: 147Tm, 161Re, 167Ir isomer pairs, etc.) and 2p-emitter Q_2p and half-lives (45Fe, 48Ni, 54Zn) from ENSDF / NUBASE2020 / AME2020 / Blank & Borge (2008) enter strictly at the post-derivation comparison boundary; all Langer centrifugal WKB, BCS u_j^2, and Talmi-Moshinsky/Poenaru predictions use zero fitted parameters.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "proton_and_two_proton_half_lives": {
+          "dataset": "ENSDF / NUBASE2020 / Blank & Borge (2008)",
+          "citation": "F. G. Kondev et al., NUBASE2020, Chin. Phys. C 45, 030001 (2021); B. Blank and M. J. G. Borge, Prog. Part. Nucl. Phys. 60, 403 (2008); NNDC ENSDF Evaluated Nuclear Structure Data File",
+          "role": "experimental_comparison_target_only"
+        },
+        "proton_separation_energies": {
+          "dataset": "AME2020",
+          "citation": "M. Wang et al., The AME 2020 atomic mass evaluation (II), Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "fundamental_constants": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
   }
 }
