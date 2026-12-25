@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The undeformed limit of $\\nabla_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
   "tags": [

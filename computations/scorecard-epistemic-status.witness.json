@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-21T18:25:17.060137+00:00",
-  "commitSha": "ad328e7b302b46a4287eaa42c6a156777dfb4def",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:32:22.083509+00:00",
+  "commitSha": "a1ba31a0da4a6f4f937804d12f41dee59c523c1e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 37,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f0616def1664",
-  "scriptCommitSha": "ad328e7b302b46a4287eaa42c6a156777dfb4def",
+  "scriptHash": "85c2e74c3f03",
+  "scriptCommitSha": "a1ba31a0da4a6f4f937804d12f41dee59c523c1e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,12 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -181,7 +182,7 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
+        "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
         "conjectures": [],
@@ -252,7 +253,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -304,7 +305,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -433,7 +434,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -458,7 +459,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -536,7 +537,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -593,7 +594,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -657,7 +658,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -674,6 +675,423 @@
           "A18"
         ],
         "name": "binding with projector bond share"
+      },
+      "binding_two_ended_projector_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TwoEndedProjectorShare.lean",
+        "basis_excerpt": "class BondEnergyCountsBothEnds",
+        "gloss": "bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with the bond share 1/2 replaced by 2 tr P0 = 2/[2]^2 on every edge"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A18",
+          "A19"
+        ],
+        "name": "binding with two-ended projector share"
+      },
+      "binding_quartet_cell_law_h": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+        "basis_excerpt": "class QuartetCellTerm",
+        "gloss": "production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-cell-term",
+            "md": "folio/quantum-observable-universe/observations/quartet-cell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
+            "title": "Each complete quartet carries half its bond energy as a cell term"
+          },
+          {
+            "label": "conj:coulomb-radius-law-h",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-h.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
+            "title": "Coulomb radius law H: one density, read by its second moment"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
+          },
+          {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding plus n_q quartet cells w4, Coulomb at law H"
+          }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A10",
+          "A17",
+          "A8",
+          "A9",
+          "A15",
+          "A20",
+          "A21"
+        ],
+        "name": "binding with quartet cell, Coulomb law H"
+      },
+      "binding_quartet_loop_law_h": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+        "basis_excerpt": "class QuartetBondsCloseLoop",
+        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commit 38992a6721); production unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-bonds-close-loop",
+            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
+            "title": "A complete quartet closes its bonds' cup–caps into loops"
+          },
+          {
+            "label": "conj:closes-only-on-zero-weight",
+            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
+            "title": "Bond loops close only on a spin–isospin singlet"
+          },
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:coulomb-radius-law-h",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-h.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
+            "title": "Coulomb radius law H: one density, read by its second moment"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law H"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A8",
+          "A9",
+          "A15",
+          "A18",
+          "A19",
+          "A21",
+          "A22"
+        ],
+        "name": "binding with closed-loop quartet cell, Coulomb law H"
+      },
+      "binding_quartet_loop_law_l2": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+        "basis_excerpt": "class QuartetBondsCloseLoop",
+        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-bonds-close-loop",
+            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
+            "title": "A complete quartet closes its bonds' cup–caps into loops"
+          },
+          {
+            "label": "conj:closes-only-on-zero-weight",
+            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
+            "title": "Bond loops close only on a spin–isospin singlet"
+          },
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:coulomb-radius-law-l2",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-l2.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
+            "title": "Coulomb radius law L2: a linear skin"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law L2"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A8",
+          "A9",
+          "A15",
+          "A18",
+          "A19",
+          "A21",
+          "A22"
+        ],
+        "name": "binding with closed-loop quartet cell, Coulomb law L2"
+      },
+      "binding_quartet_cell_law_l2": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+        "basis_excerpt": "class QuartetCellTerm",
+        "gloss": "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-cell-term",
+            "md": "folio/quantum-observable-universe/observations/quartet-cell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
+            "title": "Each complete quartet carries half its bond energy as a cell term"
+          },
+          {
+            "label": "conj:coulomb-radius-law-l2",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-l2.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
+            "title": "Coulomb radius law L2: a linear skin"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
+          },
+          {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding plus n_q quartet cells w4, Coulomb at law L2"
+          }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A10",
+          "A17",
+          "A8",
+          "A9",
+          "A15",
+          "A20",
+          "A21"
+        ],
+        "name": "binding with quartet cell, Coulomb law L2"
       },
       "binding_turnback_bulk_share": {
         "status": "Selected",
@@ -785,7 +1203,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -842,7 +1260,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -872,7 +1290,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
         "basis_excerpt": "theorem rank_two_fermi_hop_sylvester",
-        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
         "conjectures": [
           {
             "label": "conj:annular-blob-coulomb-and-sylvester-decay",
@@ -941,7 +1359,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -991,7 +1409,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1068,7 +1486,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1132,7 +1550,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1173,11 +1591,11 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/u1-hypercharge-assignment.witness.json",
-        "basis_excerpt": "c is NOT a free knob",
-        "gloss": "Q = writhe/2 with the fixed coupling c = 1/2; conditional: the basis witness reports match_Q false (the writhe matches I_3, not Q); the hypercharge route (CartanMaxwellContinuumLimit) rests on N34, N46, N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ChargeFromStrandLabels.lean",
+        "basis_excerpt": "The unit `e` stays free. Neutrality of `udd` is a hypothesis.",
+        "gloss": "charge read from the strand labels, not from the writhe; conditional on charges adding over strands and under stacking and on a neutral udd, which the stabiliser route (NucleonChargeFromStabiliser) takes from N12, N34, N46, with sign convention N37 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]",
         "conjectures": [],
-        "conjecture_missing": "the charge reading Q = writhe/2 (the writhe matches I_3, not Q) and named choices N34, N46, N37"
+        "conjecture_missing": "charges that add over strands and under stacking, a neutral udd (named choices N12, N34, N46), and the sign convention N37"
       },
       "alpha_form_b": {
         "status": "Conditional",
@@ -1318,7 +1736,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
         "basis_excerpt": "class FccDiscretePoissonCoulombClass",
-        "gloss": "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, lattice Green function s (G(0) - 1) with Watson's origin value; conditional on FccDiscretePoissonCoulombClass",
+        "gloss": "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), lattice Green function s (G(0) - 1) with Watson's origin value; conditional on FccDiscretePoissonCoulombClass",
         "conjectures": [
           {
             "label": "conj:fcc-discrete-poisson-coulomb",
@@ -1411,7 +1829,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1448,7 +1866,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1488,7 +1906,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1532,7 +1950,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1590,13 +2008,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
         "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
-        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)",
+        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)",
         "conjectures": [
           {
             "label": "conj:beta-transfer-matrix-per-quark-scale",
             "md": "folio/quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
-            "title": "Per-quark Habiro step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift"
+            "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word"
           }
         ]
       },
@@ -1638,7 +2056,7 @@
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1682,44 +2100,6 @@
         ],
         "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
       },
-      "m_n_em_insertion": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
-        "basis_excerpt": "class EMInsertionAddsToQ",
-        "gloss": "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
-            "title": "C3: the nucleon mass-split scale"
-          },
-          {
-            "label": "conj:em-insertion-adds-to-qbeta",
-            "md": "folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.md",
-            "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
-            "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
-          },
-          {
-            "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
-            "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "rests_on": [
-          "D1",
-          "D4"
-        ]
-      },
       "q_beta_nine_strand": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1762,7 +2142,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
         "basis_excerpt": "Selected, not Conditional",
-        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04",
+        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on the production derived Coulomb, owner card 2026-12-04",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -1862,17 +2242,11 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
-        "basis_excerpt": "class SharedSpinIsospinElement",
-        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows",
-        "conjectures": [
-          {
-            "label": "conj:shared-spin-isospin-element",
-            "md": "folio/quantum-observable-universe/eightfold-way/shared-spin-isospin-element.md",
-            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement",
-            "title": "One spin-isospin element for the magnetic and axial channels"
-          }
-        ],
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonTwoSectorState.lean",
+        "basis_excerpt": "theorem twoSector_reads_one_G",
+        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on reading the magnetic current as the undeformed one-body operator sum_i e_i sigma_z (def:constituent-magnetic-moment), whose neutron element is -G; not on conj:shared-spin-isospin-element, whose neutron element is -q^2 G [owner 2026-12-23]; both_close_iff shows one G cannot close this row and the axial row",
+        "conjectures": [],
+        "conjecture_missing": "reading the magnetic current as the undeformed one-body operator of def:constituent-magnetic-moment",
         "depends_on": [
           {
             "row": "g_a_zero",
@@ -2013,7 +2387,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
         "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
@@ -2050,7 +2424,7 @@
           {
             "row": "tau_n_outer",
             "verified": true,
-            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"
           }
         ],
         "name": "neutron lifetime with inner box, 5/3 arm"
@@ -2061,7 +2435,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
         "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
@@ -2098,7 +2472,7 @@
           {
             "row": "tau_n_outer",
             "verified": true,
-            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"
           },
           {
             "row": "g_a_shared_g",
@@ -2251,7 +2625,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
         "basis_excerpt": "class FccGamowTellerSelectionClass",
-        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs 9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs 9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
@@ -2472,13 +2846,14 @@
       "Calibration": 3,
       "Derived": 0,
       "Selected": 13,
-      "Conditional": 70,
+      "Conditional": 74,
       "Identification": 1,
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [
       "m_tau_over_m_e",
       "charge_Q",
+      "mu_p_mu_n",
       "bbn_mass5_gap",
       "bbn_mass8_gap",
       "fusion_li6_sign",
@@ -2542,7 +2917,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the production strong part rests on it."
+          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",
@@ -2583,6 +2958,26 @@
           "item": "`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
           "where": "`QOU/Nuclear/ProjectorBondShare.lean`",
           "status": "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."
+        },
+        "A19": {
+          "item": "`BondEnergyCountsBothEnds`: a bond's share is the sum of its two ends' occupancies",
+          "where": "`QOU/Nuclear/TwoEndedProjectorShare.lean`",
+          "status": "Open (Reading). Proved under it: the P1 + P2 end budget 3 is the bond budget 6 (W6); with A18 the share 2/[2]^2 <= 1/2, equality only at q^2 = 1."
+        },
+        "A20": {
+          "item": "`QuartetCellTerm`: each complete spin-isospin quartet carries a cell energy of half its 6 bonds' pair energy, 2 w4 = (4 + 2 w_like) b_pair",
+          "where": "`QOU/Nuclear/QuartetK4Share.lean`",
+          "status": "Open (Reading, not blind). Proved: it cannot be a port share (w4_breaks_bulk_budget, quartet_reallocation_lt_w4); why the cell is exactly half the bond energy is not derived."
+        },
+        "A21": {
+          "item": "`CoulombRadiusLawH` / `CoulombRadiusLawL2`: the Coulomb radius coefficient runs from q0^2 (light) to c_fcc (heavy)",
+          "where": "`QOU/Nuclear/QuartetK4Share.lean`; `computations/probes/one_radius_law/`",
+          "status": "Open; choosing H or L2 for production changes the Coulomb cell and is not made here. Neither is wired into production."
+        },
+        "A22": {
+          "item": "`QuartetBondsCloseLoop`: inside a complete quartet a bond end sees the closed cup-cap e (tr e = 1/[2]), elsewhere P0 (tr P0 = 1/[2]^2)",
+          "where": "`QOU/Nuclear/QuartetLoopHalf.lean`; `QOU/Nuclear/QuartetSingletClosure.lean`",
+          "status": "Open (Reading). Proved: the increment is 1/2 exactly at q = 1; only a complete quartet reaches the vacuum ring (centre Schur step); routing through the cell's object is the remaining premise."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2641,13 +3036,13 @@
         },
         "D3": {
           "item": "One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`",
-          "where": "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-          "status": "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 (`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); kept as a candidate rate factor (tau_n) only."
+          "where": "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+          "status": "Refuted on Q under D1: `one_sided_exponent_zero` forces vertex count 0; the conjecture is retired. A factor on the decay rate (tau_n) is a different statement, not made by any block."
         },
         "D4": {
           "item": "`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β",
-          "where": "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
-          "status": "Open (labelled comparison column)."
+          "where": "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+          "status": "Refuted under D1 for 1 < q, q² ≤ 2: `em_insertion_excluded`; the conjecture and its comparison row are retired."
         },
         "D5": {
           "item": "n above p: the u/d split of the nucleon word",
@@ -2681,7 +3076,6 @@
         "delta_m_np_borromean_quadrupole",
         "q_beta_borromean_quadrupole",
         "q_beta_free_neutron",
-        "m_n_em_insertion",
         "kashaev_hbar_readout",
         "deuteron_counit_skein",
         "ruled_trace_2h",
@@ -2693,6 +3087,11 @@
         "binding_light_full_bond_share",
         "binding_turnback_bulk_share",
         "binding_projector_bond_share",
+        "binding_two_ended_projector_share",
+        "binding_quartet_loop_law_h",
+        "binding_quartet_loop_law_l2",
+        "binding_quartet_cell_law_h",
+        "binding_quartet_cell_law_l2",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",

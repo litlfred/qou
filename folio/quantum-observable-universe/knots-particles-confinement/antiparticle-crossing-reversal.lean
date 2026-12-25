@@ -8,8 +8,7 @@ import Mathlib.Tactic.Ring
 
 The mirror operation σ on a knot composite reverses all crossings.  The crossing
 energy changes sign under the bar-involution `q ↦ q⁻¹`, the Coulomb charge
-reverses, and the bare mass (total crossing count, hence hyperbolic volume) is
-preserved.
+reverses, and the total crossing count is preserved.
 
 LaTeX label: `prop:antiparticle-crossing-reversal`
 
@@ -76,19 +75,19 @@ theorem coulomb_reversal (H : KnotComposite R) :
   simp only [KnotComposite.coulombCharge, KnotComposite.mirror]
   ring
 
-/-- **Bare-mass invariance** (narrative claim 4): the mirror preserves the total
-    crossing count (hence the knot type and its hyperbolic volume), so a particle
-    and its antiparticle have equal bare mass. -/
-theorem bare_mass_invariance {S : Type*} [CommRing S] (H : KnotComposite S) :
+/-- **Crossing-count invariance**: the mirror swaps `n₊` and `n₋`, so it preserves
+    the total number of crossings. No statement about volume or mass is proved here;
+    for the volume see `mirror_volume_eq` in `MirrorVolumeInvariance`. -/
+theorem crossing_count_mirror {S : Type*} [CommRing S] (H : KnotComposite S) :
     H.mirror.pos_crossings + H.mirror.neg_crossings
       = H.pos_crossings + H.neg_crossings := by
   simp only [KnotComposite.mirror]
   omega
 
-/-- **Crossing reversal agrees with time reversal on traces** (narrative claims 2–4 bundled).
+/-- **Crossing reversal agrees with time reversal on traces** (narrative claims 2 and 3, with the crossing count).
     The mirror operation σ on a knot composite reverses the crossing energy under
     the bar-involution `q ↦ q⁻¹`, reverses the Coulomb charge, and preserves the
-    bare mass.  (Claim 1 — that σ *defines* the antiparticle — is the definition
+    total number of crossings.  (Claim 1 — that σ *defines* the antiparticle — is the definition
     of `KnotComposite.mirror` itself.) -/
 -- Ref: [leitner2026] Ch. 6, §chirality-trefoil-electron-positron
 theorem antiparticle_crossing_reversal (H : KnotComposite R) :
@@ -96,6 +95,6 @@ theorem antiparticle_crossing_reversal (H : KnotComposite R) :
     ∧ H.mirror.coulombCharge = - H.coulombCharge
     ∧ H.mirror.pos_crossings + H.mirror.neg_crossings
         = H.pos_crossings + H.neg_crossings :=
-  ⟨crossing_energy_bar_reversal H, coulomb_reversal H, bare_mass_invariance H⟩
+  ⟨crossing_energy_bar_reversal H, coulomb_reversal H, crossing_count_mirror H⟩
 
 end QOU.Torsion

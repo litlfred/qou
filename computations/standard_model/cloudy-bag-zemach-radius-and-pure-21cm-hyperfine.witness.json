@@ -1,0 +1,146 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T07:24:53.047596+00:00",
+  "commitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "assertions": [
+    {
+      "name": "sympy_all_four_residue_and_stage_t2_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CloudyBagZemachRadiusAndPure21cmHyperfine (SymPy contour residues & SOS identity)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "3.301480007e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for r_Z and <r^3>_(2)"
+    },
+    {
+      "name": "dipole_zemach_strictly_exceeds_arithmetic_mean_both_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CloudyBagZemachRadiusAndPure21cmHyperfine.dipoleZemach_arithMean_excess_pos"
+    },
+    {
+      "name": "friar_third_moment_eq_three_rZ_rE2_below_1e_minus_84",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "CloudyBagZemachRadiusAndPure21cmHyperfine.friar_third_zemach_eq_three_rZ_rE2_cleared"
+    },
+    {
+      "name": "zemach_suppression_strictly_lowers_21cm_frequency_all_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CloudyBagZemachRadiusAndPure21cmHyperfine.zemach_suppression_strictly_lowers_hfs"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 56,
+  "computation": "cloudy-bag-zemach-radius-and-pure-21cm-hyperfine",
+  "scriptFile": "cloudy_bag_zemach_radius_and_pure_21cm_hyperfine_probe.py",
+  "scriptHash": "9664948bf73e",
+  "scriptCommitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cloudy_bag_zemach_radius_and_pure_21cm_hyperfine_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cloudy_bag_zemach_radius_and_pure_21cm_hyperfine_probe.py"
+  },
+  "description": "Strangler Drain F28 — Pure QOU Cloudy-Bag proton Zemach radius r_Z^QOU, Friar third moment <r^3>_(2)^QOU, and zero-external-input 21-cm hydrogen hyperfine closure (110/85-dps)",
+  "data": {
+    "protocol": {
+      "strangler_gap_retired": "F28",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "external_zemach_or_codata_mu_p_inputs": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/CloudyBagZemachRadiusAndPure21cmHyperfine.lean"
+    },
+    "symbolic_verification": {
+      "dipole_residue_formula_defect": 0,
+      "dipole_arith_mean_sos_defect": 0,
+      "friar_third_moment_residue_defect": 0,
+      "monopole_residue_formula_defect": 0
+    },
+    "qou_cloudy_bag_inputs_85dps": {
+      "rE_p_borromean_KSRF_hbar_q_fm": "0.8452842326879767592266951293116386582527397932032076612293834617404695617321723663263",
+      "rE_p_borromean_KSRF_GT_fm": "0.8375824145273821554865219197421796057779876190830250198675380845330232349467010805816",
+      "rE_p_borromean_KSRF_mid_fm": "0.8414333236076794573566085245269091320153637061431163405484607731367463983394367234540",
+      "rM_p_borromean_KSRF_fm": "0.8498294985311660961962018548997427819306002974554815055255345737855661157689095238928",
+      "mu_p_two_body_Z2_hbar_q_nm": "2.815810393127287583669401740561645314592713730807646369372891551987888916628480552932",
+      "mu_p_two_body_Z2_GT_nm": "2.811493876960873241320075419421925009556591160732853012754009056168586476340416854310",
+      "mu_p_two_body_Z2_mid_nm": "2.813652135044080412494738579991785162074652445770249691063450304078237696484448703621"
+    },
+    "derived_qou_zemach_and_friar_85dps": {
+      "rZ_qou_hbar_q_fm": "1.070428169606932484536849175589766295797496943268941565453096085828579856324129630336",
+      "rZ_qou_GT_fm": "1.065584023458769857548835749571599732466213346891369535556088581319168870999094156050",
+      "rZ_qou_mid_fm": "1.068003859709209993345946806097019190700530335481753381800824812344480523739683855159",
+      "r3_friar_qou_hbar_q_fm3": "2.288321247790505318591923158911994217911483943080934315955980903164236238145812894305",
+      "r3_friar_qou_GT_fm3": "2.226339238362073229787152635284069070436799001095539530018209211809298666318387444588",
+      "r3_friar_qou_mid_fm3": "2.257188410437993151782471639412924660574320061069245407621874463937557239986768486669",
+      "delta_Z_qou_hbar_q_ppm": "-40.4343003511",
+      "delta_Z_qou_GT_ppm": "-40.2513178159",
+      "delta_Z_qou_mid_ppm": "-40.3427245898"
+    },
+    "pure_qou_21cm_hyperfine_arms_85dps": {
+      "borromean_hbar_q": {
+        "nu_21_pure_qou_MHz": "1432.083531761606995182255190839536652137285136128615705572846656613211112066754303237",
+        "lambda_21_pure_qou_cm": "20.93400638657055703463561328557346819124685027040996258930894260970222701352775341773",
+        "delta_Z_ppm": "-40.4343003511"
+      },
+      "borromean_GT": {
+        "nu_21_pure_qou_MHz": "1429.888470986101209547161293399698011074316626402773647344545381481652284810993335439",
+        "lambda_21_pure_qou_cm": "20.96614275050784994034238350412547953152899181465342329269608054257581239315697010015",
+        "delta_Z_ppm": "-40.2513178159"
+      },
+      "borromean_midpoint": {
+        "nu_21_pure_qou_MHz": "1430.986001595198708762301180917440651145736471842758997160664411122561526398508861233",
+        "lambda_21_pure_qou_cm": "20.95006224140591715364052455163082202711603628770839102408099069617354399806052242637",
+        "delta_Z_ppm": "-40.3427245898"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed experimental targets strictly for comparison; NEVER fed into predictions.",
+      "crema2013_muonic_H_rZ_fm": "1.082 ± 0.037 (Antognini et al., Science 339, 417, 2013)",
+      "qou_mid_rZ_pull_vs_crema2013_sigma": "-0.378274",
+      "mainz2011_ep_rZ_fm": "1.086 ± 0.012 (Distler, Bernauer & Walcher, PLB 696, 343, 2011)",
+      "qou_mid_rZ_pull_vs_mainz2011_sigma": "-1.49968",
+      "friar_sick2004_ep_rZ_fm": "1.045 ± 0.016 (Friar & Sick, PLB 579, 285, 2004)",
+      "qou_mid_rZ_pull_vs_friar2004_sigma": "1.43774",
+      "crema2013_friar_r3_fm3": "2.27 ± 0.16 (Antognini et al., Science 339, 417, 2013)",
+      "qou_mid_r3_pull_vs_crema2013_sigma": "-0.0800724",
+      "h_maser_21cm_MHz": "1420.405751768(2) (Essen et al., Nature 229, 110, 1971; Karshenboim 2005)",
+      "pure_qou_GT_nu21_rel_pct_vs_hmaser": "0.667606",
+      "pure_qou_hbar_q_nu21_rel_pct_vs_hmaser": "0.822144"
+    }
+  }
+}

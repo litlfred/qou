@@ -51,7 +51,6 @@ import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 
 q = sp.Symbol("q", positive=True)
@@ -218,6 +217,11 @@ def load_net_symbolic(side):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" 9fnm — c_k^even via EXACT Q(sqrt3)[[s]] series (net-route ladder)")

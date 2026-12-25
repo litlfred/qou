@@ -39,7 +39,7 @@ $c_{i}(\mathrm{Ad}(A)) := c_{i}(\tau(\mathrm{Ad}(A)))$ vanish,
 verifying axiom~(3) of
 [quantum observable universe](#def:quantum-observable-universe).
 For $c_{2}(\mathrm{Ad}(P)) \neq 0$ the construction is replaced by
-the modular tensor category $\mathbf{Rep}_{k}(\widehat{\mathfrak{g}})$
+the modular tensor category $\mathrm{Rep}_{k}(\widehat{\mathfrak{g}})$
 at level $k = \langle c_{2}, [M] \rangle$, with the level absorbed
 into the ribbon twist.
 

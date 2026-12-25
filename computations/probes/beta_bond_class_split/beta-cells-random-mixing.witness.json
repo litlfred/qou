@@ -1,0 +1,21 @@
+{
+  "description": "Diagnostic: committed cells Z-step vs a random-mixing (charge-independent) form cref*4p(1-p); model untouched.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 508,
+    "mean_obs_cells_step": "6.97127",
+    "mean_randommix_cells_step": "4.44377",
+    "spearman": "0.18314",
+    "slope": "1.4988"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:29.224072+00:00",
+  "scriptFile": "beta_cells_random_mixing_probe.py",
+  "scriptHash": "795bb924de05",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+}

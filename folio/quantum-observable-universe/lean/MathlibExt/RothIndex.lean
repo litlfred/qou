@@ -130,18 +130,15 @@ needed in the statement, and via `coeff_X'` rather than `degreeOf_X` so that no 
 is needed either — over the trivial ring `X i = 0` and the bound is merely slack. -/
 theorem degreeOf_X_le (i j : σ) :
     degreeOf j (X i : MvPolynomial σ R) ≤ (Finsupp.single i 1 : σ →₀ ℕ) j := by
-  classical
   rw [degreeOf_le_iff]
   intro m hm
-  rw [mem_support_iff, coeff_X'] at hm
-  by_cases h : (Finsupp.single i 1 : σ →₀ ℕ) = m
-  · subst h; exact le_rfl
-  · simp [h] at hm
+  have hm' : m ∈ ({Finsupp.single i 1} : Finset (σ →₀ ℕ)) :=
+    support_monomial_subset (by simpa [X] using hm)
+  rw [Finset.mem_singleton.mp hm']
 
 /-- Translation does not raise the `j`-degree of a monomial. -/
 theorem degreeOf_translate_monomial (α : σ → R) (j : σ) (v : σ →₀ ℕ) (a : R) :
     degreeOf j (translate α (monomial v a)) ≤ v j := by
-  classical
   rw [translate, aeval_monomial, algebraMap_eq]
   refine (degreeOf_C_mul_le _ j a).trans ?_
   rw [Finsupp.prod]
@@ -154,17 +151,16 @@ theorem degreeOf_translate_monomial (α : σ → R) (j : σ) (v : σ →₀ ℕ)
     rw [degreeOf_C]
     simpa using degreeOf_X_le n j (R := R)
   refine (Finset.sum_le_sum h1).trans ?_
-  have h2 : ∀ n : σ, v n * (Finsupp.single n 1 : σ →₀ ℕ) j = if n = j then v n else 0 := by
-    intro n
-    by_cases h : n = j <;> simp [h]
-  simp only [h2]
-  rw [Finset.sum_ite_eq' v.support j (fun n => v n)]
-  split_ifs <;> simp
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro n _ hnj
+    simp [Finsupp.single_eq_of_ne hnj.symm]
+  · intro hj
+    simp [Finsupp.notMem_support_iff.mp hj]
 
 /-- **Translation does not raise the `j`-degree.** -/
 theorem degreeOf_translate (α : σ → R) (j : σ) (P : MvPolynomial σ R) :
     degreeOf j (translate α P) ≤ degreeOf j P := by
-  classical
   have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (coeff v P)) := by
     conv_lhs => rw [P.as_sum]
     simp only [translate, map_sum]
@@ -256,14 +252,13 @@ Vanishing to order `a` and to order `b` gives vanishing to order `min a b`; canc
 only *raise* the index, never lower it, which is why this is an inequality. -/
 theorem index_add_ge (d : σ → ℕ) (α : σ → R) (P Q : MvPolynomial σ R) :
     min (index d α P) (index d α Q) ≤ index d α (P + Q) := by
-  classical
   rw [le_index_iff]
   intro i hi
-  rw [translate_add] at hi
-  -- a multi-index of the sum occurs in one of the summands
-  rcases Finset.mem_union.mp (support_add hi) with h | h
-  · exact le_trans (min_le_left _ _) (Finset.inf_le h)
-  · exact le_trans (min_le_right _ _) (Finset.inf_le h)
+  rw [translate_add, mem_support_iff, coeff_add] at hi
+  by_cases hP : coeff i (translate α P) = 0
+  · rw [hP, zero_add] at hi
+    exact le_trans (min_le_right _ _) (Finset.inf_le (mem_support_iff.mpr hi))
+  · exact le_trans (min_le_left _ _) (Finset.inf_le (mem_support_iff.mpr hP))
 
 /-- **The index of a product is at least the sum of the indices.**
 
@@ -276,13 +271,24 @@ additive — so the weight of any monomial of the product is a sum of two weight
 bounded below by its factor's index. -/
 theorem index_mul_ge (d : σ → ℕ) (α : σ → R) (P Q : MvPolynomial σ R) :
     index d α P + index d α Q ≤ index d α (P * Q) := by
-  classical
   rw [le_index_iff]
   intro m hm
   rw [translate_mul] at hm
   -- `m` splits as `i + k` with `i` from `P`'s support and `k` from `Q`'s
-  obtain ⟨i, hi, k, hk, rfl⟩ := Finset.mem_add.mp (support_mul _ _ hm)
-  rw [idxWeight_add]
+  have hprod : translate α P * translate α Q =
+      ∑ i ∈ (translate α P).support, ∑ k ∈ (translate α Q).support,
+        monomial (i + k) (coeff i (translate α P) * coeff k (translate α Q)) := by
+    conv_lhs => rw [(translate α P).as_sum, (translate α Q).as_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => monomial_mul
+  rw [mem_support_iff, hprod, coeff_sum] at hm
+  obtain ⟨i, hi, hne1⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
+  rw [coeff_sum] at hne1
+  obtain ⟨k, hk, hne2⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne1
+  have hm_eq : m = i + k :=
+    Finset.mem_singleton.mp (support_monomial_subset (mem_support_iff.mpr hne2))
+  rw [hm_eq, idxWeight_add]
   push_cast
   exact add_le_add (Finset.inf_le hi) (Finset.inf_le hk)
 
@@ -350,7 +356,6 @@ index-under-differentiation estimate can even be stated in terms of the definiti
 here. -/
 theorem translate_pderiv [DecidableEq σ] (α : σ → R) (i : σ) (P : MvPolynomial σ R) :
     translate α (pderiv i P) = pderiv i (translate α P) := by
-  classical
   induction P using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp [hp, hq]
@@ -389,7 +394,6 @@ theorem idxWeight_le_card [Fintype σ] (d : σ → ℕ) (i : σ →₀ ℕ)
 theorem index_le_card [Fintype σ] (d : σ → ℕ) (α : σ → R) (P : MvPolynomial σ R)
     (hd : ∀ j, d j ≠ 0) (hP : P ≠ 0) (hdeg : ∀ j, degreeOf j P ≤ d j) :
     index d α P ≤ (((Fintype.card σ : ℚ)) : WithTop ℚ) := by
-  classical
   obtain ⟨i, hi⟩ := support_nonempty.mpr ((translate_eq_zero_iff α).not.mpr hP)
   refine le_trans (Finset.inf_le hi) ?_
   rw [WithTop.coe_le_coe]
@@ -400,7 +404,6 @@ theorem index_le_card [Fintype σ] (d : σ → ℕ) (α : σ → R) (P : MvPolyn
 /-- The support of a derivative sits inside the shift of the support by `-eⱼ`. -/
 theorem support_pderiv_subset [DecidableEq σ] (i : σ) (P : MvPolynomial σ R) :
     (pderiv i P).support ⊆ P.support.image (fun s => s - Finsupp.single i 1) := by
-  classical
   have hP : P = ∑ v ∈ P.support, monomial v (coeff v P) :=
     (support_sum_monomial_coeff P).symm
   intro t ht
@@ -458,7 +461,6 @@ chosen for at the top of this file. -/
 theorem index_le_index_pderiv_add [DecidableEq σ] (d : σ → ℕ) (α : σ → R) (j : σ)
     (P : MvPolynomial σ R) :
     index d α P ≤ index d α (pderiv j P) + ((1 / (d j : ℚ) : ℚ) : WithTop ℚ) := by
-  classical
   have htr : translate α (pderiv j P) = pderiv j (translate α P) := translate_pderiv α j P
   by_cases hemp : (pderiv j (translate α P)).support = ∅
   · have htop : index d α (pderiv j P) = ⊤ := by
@@ -513,7 +515,6 @@ is what that construction buys. -/
 /-- A single term is at most the whole weight, since every term is non-negative. -/
 theorem le_idxWeight (d : σ → ℕ) (i : σ →₀ ℕ) (j : σ) :
     (i j : ℚ) / (d j : ℚ) ≤ idxWeight d i := by
-  classical
   by_cases hj : i j = 0
   · rw [hj]
     simpa using idxWeight_nonneg d i
@@ -596,7 +597,6 @@ theorem translate_rename_of_injective {τ : Type*} (f : σ → τ) (α : τ → 
 theorem idxWeight_mapDomain_of_injective {τ : Type*} [DecidableEq τ] (f : σ → τ)
     (hf : Function.Injective f) (d : τ → ℕ) (i : σ →₀ ℕ) :
     idxWeight d (Finsupp.mapDomain f i) = idxWeight (d ∘ f) i := by
-  classical
   unfold idxWeight
   rw [Finsupp.mapDomain_support_of_injective hf, Finset.sum_image (fun a _ b _ h => hf h)]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -608,7 +608,6 @@ transported. -/
 theorem index_rename_of_injective {τ : Type*} [DecidableEq τ] (f : σ → τ)
     (hf : Function.Injective f) (d : τ → ℕ) (α : τ → R) (P : MvPolynomial σ R) :
     index d α (rename f P) = index (d ∘ f) (α ∘ f) P := by
-  classical
   unfold index
   rw [translate_rename_of_injective, support_rename_of_injective hf, Finset.inf_image]
   refine congrArg (Finset.inf (translate (α ∘ f) P).support) ?_
@@ -625,7 +624,6 @@ already matches coefficients across a renaming. -/
 theorem index_rename_equiv {τ : Type*} [DecidableEq τ] (e : σ ≃ τ) (d : τ → ℕ) (α : τ → R)
     (P : MvPolynomial τ R) :
     index d α P = index (d ∘ e) (α ∘ e) (rename e.symm P) := by
-  classical
   have h := index_rename_of_injective (e : σ → τ) e.injective d α (rename e.symm P)
   rwa [rename_rename, Equiv.self_comp_symm, rename_id_apply] at h
 
@@ -699,11 +697,10 @@ with no side condition. -/
 theorem index_sum_ge {ι : Type*} (d : σ → ℕ) (α : σ → R) (s : Finset ι)
     (F : ι → MvPolynomial σ R) :
     s.inf (fun i => index d α (F i)) ≤ index d α (∑ i ∈ s, F i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.inf_insert]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, Finset.inf_cons]
       exact le_trans (min_le_min le_rfl ih) (index_add_ge d α _ _)
 
 /-- **The index of a finite product is at least the sum of the indices.**  The `Finset` form
@@ -760,7 +757,6 @@ theorem index_det_ge {ι : Type*} [Fintype ι] [DecidableEq ι] (d : σ → ℕ)
     (Finset.univ : Finset (Equiv.Perm ι)).inf
         (fun p => ∑ i : ι, index d α (M (p i) i))
       ≤ index d α M.det := by
-  classical
   rw [Matrix.det_apply]
   refine le_trans ?_ (index_sum_ge d α Finset.univ _)
   refine Finset.le_inf ?_

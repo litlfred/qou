@@ -103,5 +103,14 @@
     "structure": "the branch relation is a null direction of the flattening correction, so flattenings form a torsor modulo it. 'Is eps the flattening' is the wrong question -- only its class can be.",
     "next": "Neumann's parity/geometric conditions are still NOT imposed. Getting them in is what would pick the class out, and it is now clearly the blocking step rather than a formality.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route44_flattening_torsor_probe.py",
+  "scriptHash": "b48b5870f249",
+  "scriptCommitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
+  "commitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:25:33.925825+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

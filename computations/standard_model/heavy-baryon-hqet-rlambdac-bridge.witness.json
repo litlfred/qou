@@ -1,0 +1,311 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T01:23:48.591379+00:00",
+  "commitSha": "d4026909957407ea941a16d68e05f7e9c4cfd067",
+  "assertions": [
+    {
+      "name": "symbolic_verification_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact symbolic check of 10 Wave-10 HQET, Savage, diquark, and meson-sum=L*baryon identities"
+    },
+    {
+      "name": "flint_arb_max_ball_radius_certified",
+      "computed": "8.120697909e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Certified flint.arb ball radius bound at FLINT_DPS=120 across all Wave-10 outputs"
+    },
+    {
+      "name": "partial_fraction_exact_reconstruction_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact linear-pole partial-fraction reconstruction across all 19 closed-form baryon & meson integrals"
+    },
+    {
+      "name": "heavy_baryon_and_sum_rule_strict_orderings",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict R(Lambda_c) rise in rho_Lambda^2, R(D*)<R_sum<R(D)<R(Lambda_c), and 0<dSigma_b<dSigma_c"
+    },
+    {
+      "name": "hqet_b_minus_c_mass_difference_universality",
+      "computed": "3333.14000000000",
+      "expected": "3338.30500000000",
+      "passed": true,
+      "tolerance": "10.0",
+      "source": "HQET universality M(Lambda_b)-M(Lambda_c)=3333.14 MeV vs M_avg(B)-M_avg(D)=3338.31 MeV (-0.15%)"
+    },
+    {
+      "name": "eichten_hill_baryon_hyperfine_scaling_qou",
+      "computed": "0.295951538486591",
+      "expected": "0.30082",
+      "passed": true,
+      "tolerance": "0.010",
+      "source": "Zero-fit QOU (m_c/m_b)(alpha_s(m_b)/alpha_s(m_c))^{9/25} = 0.2959 vs PDG (Sigma_b*-Sigma_b)/(Sigma_c*-Sigma_c) = 0.3008 (-1.62%)"
+    },
+    {
+      "name": "savage_sextet_hyperfine_sum_rule_charm",
+      "computed": "135.290000000000",
+      "expected": "134.360000000000",
+      "passed": true,
+      "tolerance": "2.0",
+      "source": "Savage (1995) sextet hyperfine sum rule (Sigma_c*-Sigma_c)+(Omega_c*-Omega_c)=135.29 vs 2(Xi_c'*-Xi_c')=134.36 MeV (+0.69%)"
+    },
+    {
+      "name": "isgur_wise_diquark_R_Lambda_c_vs_SM",
+      "computed": "0.321742073300840",
+      "expected": "0.324",
+      "passed": true,
+      "tolerance": "0.005",
+      "source": "Zero-fit exact closed-form diquark-factorized zeta(w)=xi(w)^2 R(Lambda_c) = 0.3217 (-0.70%, -0.56 sigma vs SM 0.324(4))"
+    },
+    {
+      "name": "isgur_wise_diquark_R_Lambda_c_vs_mu_SM",
+      "computed": "0.322806555900301",
+      "expected": "0.324",
+      "passed": true,
+      "tolerance": "0.004",
+      "source": "Zero-fit exact closed-form diquark-factorized R(Lambda_c) vs mu = 0.3228 (-0.37%, -0.30 sigma vs SM 0.324(4))"
+    },
+    {
+      "name": "blrs_heavy_quark_sum_rule_consistency",
+      "computed": "0.993031090434690",
+      "expected": "0.970982596648668",
+      "passed": true,
+      "tolerance": "0.04",
+      "source": "BLRS (2018) heavy-quark sum rule R(Lc)/R(Lc)_SM vs 0.262 R(D)/R(D)_SM + 0.738 R(D*)/R(D*)_SM"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 99,
+  "computation": "heavy-baryon-hqet-rlambdac-bridge",
+  "scriptFile": "heavy_baryon_hqet_rlambdac_bridge_probe.py",
+  "scriptHash": "e01468663007",
+  "scriptCommitSha": "d4026909957407ea941a16d68e05f7e9c4cfd067",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/heavy_baryon_hqet_rlambdac_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/heavy_baryon_hqet_rlambdac_bridge_probe.py"
+  },
+  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for heavy-baryon HQET spectroscopy and exact zero-quadrature Isgur-Wise R(Lambda_c) (Gap #8 Wave 10): HQET b-c mass universality M(Lambda_b)-M(Lambda_c) = 3333.14 vs M_avg(B)-M_avg(D) = 3338.31 MeV (-0.15%); Eichten-Hill baryon hyperfine scaling (m_c/m_b)(alpha_s(m_b)/alpha_s(m_c))^{9/25} = 0.2959 (-1.62% vs PDG 0.3008) predicting unmeasured M(Omega_b^*) = 6067.0 MeV; Savage sextet equal-spacing (-0.14%) and hyperfine sum rule (+0.69%); exact point-by-point meson-sum = L(t)*baryon Isgur-Wise identity; and exact zero-quadrature two-quark diquark-factorized zeta(w) = xi(w)^2 = (2/(w+1))^4 giving R(Lambda_c) = 0.3217 (-0.56 sigma vs SM 0.324(4)) vs e and 0.3228 (-0.30 sigma vs SM) vs mu.",
+  "parameters": {
+    "flint_dps": 120,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "flint_dps": 120,
+      "output_dps": 85,
+      "lean_module": "QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge",
+      "numeric_quadrature_calls": 0,
+      "max_flint_arb_radius": "8.120697909e-105",
+      "max_partial_fraction_residual": "0"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "hqet_heavy_quark_mass_difference_universality_defect": "0",
+        "eichten_hill_nf4_exponent_9_over_25_defect": "0",
+        "savage_sextet_equal_spacing_defect": "0",
+        "savage_sextet_hyperfine_sum_rule_defect": "0",
+        "diquark_two_thirds_delta_n_identity_defect": "0",
+        "meson_sum_equals_L_times_baryon_Hvec_defect": "0",
+        "meson_sum_equals_L_times_baryon_Hsca_defect": "0",
+        "lambdab_va_hadronic_trace_identity_defect": "0",
+        "lambdab_zero_recoil_isotropy_and_scalar_survival_defect": "0",
+        "diquark_factorization_double_slope_defect": "0"
+      }
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_s_mb": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "alpha_s_mc": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
+      "m_b_msbar_MeV": "4096.561420265805688663721031125776403384336497653154383922071556468788807506561061140",
+      "m_c_msbar_MeV": "1275.709391048190985487589194599639502390056457640078334524527054666857487970600940504",
+      "m_b_pole_2loop_MeV": "4678.241223360000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_c_pole_2loop_MeV": "1658.398512660000000000000000000000000000000000000000000000000000000000000000000000000",
+      "wave19_M_N_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
+      "wave19_M_Delta_MeV": "1218.156127276410194436932785965569269464754411860189490297158044689138964650456266910",
+      "m_tau_Koide_QOU_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764"
+    },
+    "comparison_boundary": {
+      "pdg2024_Lambda_b_minus_Lambda_c_MeV": "3333.14",
+      "pdg2024_Mavg_B_minus_Mavg_D_MeV": "3338.31",
+      "pdg2024_hyperfine_ratio_Sigmab_over_Sigmac": "0.30082",
+      "pdg2024_hyperfine_ratio_B_over_D": "0.32248",
+      "pdg2024_diquark_Sigmac_bar_minus_Lambdac_MeV": "210.14",
+      "pdg2024_diquark_Sigmab_bar_minus_Lambdab_MeV": "206.45",
+      "sm_blrs_dlm_R_Lambda_c": "0.324",
+      "sm_blrs_dlm_R_Lambda_c_unc": "0.004",
+      "lhcb2022_R_Lambda_c_exp": "0.242",
+      "lhcb2022_R_Lambda_c_exp_unc": "0.076",
+      "hflav2024_R_D_SM": "0.298",
+      "hflav2024_R_Dstar_SM": "0.254",
+      "blrs2018_sum_rule_cD": "0.262",
+      "blrs2018_sum_rule_cDstar": "0.738"
+    },
+    "headline_summary": {
+      "M_Lambda_b_minus_Lambda_c_MeV_85dps": "3333.140000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_avg_B_minus_D_MeV_85dps": "3338.305000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hqet_b_minus_c_diff_rel_pct": "-0.154719236259",
+      "eichten_hill_qou_pole2_ratio_85dps": "0.2959515384865912627735646417058235009046330221919164470310193351372750992180863902188",
+      "eichten_hill_qou_pole2_rel_pct": "-1.61858018091",
+      "savage_equal_spacing_rel_pct": "-0.143715587995",
+      "savage_hyperfine_sum_rule_rel_pct": "0.692170288776",
+      "M_Omega_b_star_qou_prediction_MeV_85dps": "6067.023773771002002278091020168601721513957554668968492805093066994205349514718707788",
+      "diquark_splitting_qou_w19_MeV_85dps": "186.1639954207775481183973906437128463098362745734596601981053631260926431003041779400",
+      "diquark_hqet_b_vs_c_invar_pct": "-1.75438596491",
+      "R_Lambda_c_n4_vs_massless_85dps": "0.3217420733008395937322527892765637919624770743026383344330734094395198637861963483454",
+      "R_Lambda_c_n4_vs_massless_rel_pct_vs_SM": "-0.696890956531",
+      "R_Lambda_c_n4_vs_massless_sigma_vs_SM": "-0.564481674790",
+      "R_Lambda_c_n4_vs_mu_85dps": "0.3228065559003011124033306976104893039323948542290554491277205621011463442808491981935",
+      "R_Lambda_c_n4_vs_mu_sigma_vs_SM": "-0.298361024925",
+      "R_sum_meson_dipole_85dps": "0.2576320282135974596761092833559474466502929147936605368735983157158476590343127604939",
+      "w_D_meson_sum_weight_85dps": "0.2563479861915671295946911174482801826748293338987539910186487094381508848555595861676",
+      "w_Dstar_meson_sum_weight_85dps": "0.7436520138084328704053088825517198173251706661012460089813512905618491151444404138324",
+      "blrs_sum_rule_rel_diff_pct": "2.27074036776"
+    },
+    "heavy_baryon_hqet_spectroscopy": {
+      "heavy_quark_mass_differences_MeV": {
+        "Lambda_b_minus_Lambda_c_85dps": "3333.140000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_avg_B_minus_D_85dps": "3338.305000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Sigma_b_bar_minus_Sigma_c_bar_85dps": "3329.453333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "Xi_b_minus_Xi_c_85dps": "3326.820000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Omega_b_minus_Omega_c_85dps": "3350.900000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "eichten_hill_hyperfine_scaling": {
+        "C_EH_as_ratio_9_25_85dps": "0.8348612694086741886225011950511452360580582820932046046600562164546747922086898801787",
+        "ratio_qou_pole2_85dps": "0.2959515384865912627735646417058235009046330221919164470310193351372750992180863902188",
+        "ratio_qou_pole2_rel_pct_vs_pdg": "-1.61858018091",
+        "ratio_qou_pole1_85dps": "0.2747100205756749275538954559485894776240895078691651618737188487463791744268888686704",
+        "ratio_qou_msbar_85dps": "0.2599839846995274013269054431746228553558245590299803843344690483351408550572963391761",
+        "pdg_baryon_ratio_85dps": "0.3008205604582752748103421582288279919492181452237188419259947360272488001238581823812",
+        "pdg_meson_ratio_85dps": "0.3224751066856330014224751066856330014224751066856330014224751066856330014224751066856",
+        "baryon_to_meson_double_ratio_85dps": "0.9328489369306021975812551267528278709320703841741259191617745894448871040453123167797",
+        "delta_Omega_b_star_pred_MeV_85dps": "20.92377377100200227809102016860172151395755466896849280509306699420534951471870778847",
+        "M_Omega_b_star_pred_MeV_85dps": "6067.023773771002002278091020168601721513957554668968492805093066994205349514718707788"
+      },
+      "savage_sextet_sum_rules_charm_MeV": {
+        "Sigma_c_bar_plus_Omega_c_bar_85dps": "5238.933333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "two_Xi_c_prime_bar_85dps": "5246.473333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "equal_spacing_rel_pct": "-0.143715587995",
+        "hyperfine_lhs_Sigma_plus_Omega_85dps": "135.2900000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "hyperfine_rhs_two_Xi_prime_85dps": "134.3600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "hyperfine_sum_rule_rel_pct": "0.692170288776"
+      },
+      "scalar_vs_axial_diquark_splitting_MeV": {
+        "two_thirds_Delta_minus_N_W19_85dps": "186.1639954207775481183973906437128463098362745734596601981053631260926431003041779400",
+        "two_thirds_Delta_minus_N_PDG_85dps": "195.3874973333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "Sigma_c_bar_minus_Lambda_c_PDG_85dps": "210.1400000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Sigma_b_bar_minus_Lambda_b_PDG_85dps": "206.4533333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "bottom_vs_charm_invariance_pct": "-1.75438596491"
+      }
+    },
+    "isgur_wise_R_Lambda_c_exact_arms": {
+      "n0_pointlike_rho2_0": {
+        "label": "Constant zeta(w) = 1 (rho_Lambda^2 = 0, exact heavy-quark phase space)",
+        "n_iw": 0,
+        "slope_rho_Lambda_sq": "0",
+        "R_Lambda_c_vs_massless_85dps": "0.2252850632868113160105126027435203829647349039404441245402159074812686850943606562496",
+        "R_Lambda_c_vs_massless_rel_pct_vs_SM": "-30.4675730596",
+        "R_Lambda_c_vs_massless_sigma_vs_SM": "-24.6787341783",
+        "R_Lambda_c_vs_massless_sigma_vs_LHCb": "-0.219933377805",
+        "R_Lambda_c_vs_mu_85dps": "0.2265066628538929058674563264384673165283466077714495414826281628906130667040767262516",
+        "R_Lambda_c_vs_mu_rel_pct_vs_SM": "-30.0905361562",
+        "R_Lambda_c_vs_mu_sigma_vs_SM": "-24.3733342865"
+      },
+      "n1_monopole_rho2_0p5": {
+        "label": "Monopole zeta(w) = 2/(w+1) (rho_Lambda^2 = 0.5)",
+        "n_iw": 1,
+        "slope_rho_Lambda_sq": "0.500000000000",
+        "R_Lambda_c_vs_massless_85dps": "0.2486228976543350448208649168959788605983533806448925231279876368161297914677539434246",
+        "R_Lambda_c_vs_massless_rel_pct_vs_SM": "-23.2645377610",
+        "R_Lambda_c_vs_massless_sigma_vs_SM": "-18.8442755864",
+        "R_Lambda_c_vs_massless_sigma_vs_LHCb": "0.0871433901886",
+        "R_Lambda_c_vs_mu_85dps": "0.2498186557116436358280525428755984377480180814895812023642736251468436010004178349095",
+        "R_Lambda_c_vs_mu_rel_pct_vs_SM": "-22.8954766322",
+        "R_Lambda_c_vs_mu_sigma_vs_SM": "-18.5453360721"
+      },
+      "n2_meson_dipole_rho2_1p0": {
+        "label": "Meson dipole zeta(w) = (2/(w+1))^2 (rho_Lambda^2 = 1.0)",
+        "n_iw": 2,
+        "slope_rho_Lambda_sq": "1.00000000000",
+        "R_Lambda_c_vs_massless_85dps": "0.2726893202653508226837048889934111494590730163859108666931923043282310113125729204093",
+        "R_Lambda_c_vs_massless_rel_pct_vs_SM": "-15.8366295477",
+        "R_Lambda_c_vs_massless_sigma_vs_SM": "-12.8276699337",
+        "R_Lambda_c_vs_massless_sigma_vs_LHCb": "0.403806845597",
+        "R_Lambda_c_vs_mu_85dps": "0.2738488545250204740236455906580635517030065390506909350837010316719022484050902752493",
+        "R_Lambda_c_vs_mu_rel_pct_vs_SM": "-15.4787486034",
+        "R_Lambda_c_vs_mu_sigma_vs_SM": "-12.5377863687"
+      },
+      "n3_tripole_rho2_1p5": {
+        "label": "Tripole zeta(w) = (2/(w+1))^3 (rho_Lambda^2 = 1.5)",
+        "n_iw": 3,
+        "slope_rho_Lambda_sq": "1.50000000000",
+        "R_Lambda_c_vs_massless_85dps": "0.2971733886034123095225551894226135757516685774950849221624010873501832764570253830602",
+        "R_Lambda_c_vs_massless_rel_pct_vs_SM": "-8.27981833228",
+        "R_Lambda_c_vs_massless_sigma_vs_SM": "-6.70665284915",
+        "R_Lambda_c_vs_massless_sigma_vs_LHCb": "0.725965639519",
+        "R_Lambda_c_vs_mu_85dps": "0.2982883419400763356097265162848934159975887336527445599002385609441556211878982752220",
+        "R_Lambda_c_vs_mu_rel_pct_vs_SM": "-7.93569693208",
+        "R_Lambda_c_vs_mu_sigma_vs_SM": "-6.42791451498"
+      },
+      "n4_diquark_factorized_rho2_2p0": {
+        "label": "Two-quark diquark factorization zeta(w) = xi(w)^2 = (2/(w+1))^4 (rho_Lambda^2 = 2.0)",
+        "n_iw": 4,
+        "slope_rho_Lambda_sq": "2.00000000000",
+        "R_Lambda_c_vs_massless_85dps": "0.3217420733008395937322527892765637919624770743026383344330734094395198637861963483454",
+        "R_Lambda_c_vs_massless_rel_pct_vs_SM": "-0.696890956531",
+        "R_Lambda_c_vs_massless_sigma_vs_SM": "-0.564481674790",
+        "R_Lambda_c_vs_massless_sigma_vs_LHCb": "1.04923780659",
+        "R_Lambda_c_vs_mu_85dps": "0.3228065559003011124033306976104893039323948542290554491277205621011463442808491981935",
+        "R_Lambda_c_vs_mu_rel_pct_vs_SM": "-0.368346944352",
+        "R_Lambda_c_vs_mu_sigma_vs_SM": "-0.298361024925"
+      }
+    },
+    "heavy_quark_meson_baryon_sum_rule": {
+      "R_D_dipole_85dps": "0.2909629649943392284465678119069194595355871623284244841189310501394571208830743276755",
+      "R_Dstar_dipole_85dps": "0.2461423551367184779599477984587194146966779301071251966017247045903710916128551808975",
+      "w_D_exact_weight_85dps": "0.2563479861915671295946911174482801826748293338987539910186487094381508848555595861676",
+      "w_Dstar_exact_weight_85dps": "0.7436520138084328704053088825517198173251706661012460089813512905618491151444404138324",
+      "R_sum_meson_convex_85dps": "0.2576320282135974596761092833559474466502929147936605368735983157158476590343127604939",
+      "blrs_lhs_R_Lc_over_SM_85dps": "0.9930310904346901041118913249276660245755465256254269581267697822207403203277665072389",
+      "blrs_rhs_weighted_RD_RDs_85dps": "0.9709825966486677789135675418144200807341126087236616063333552747584072878559476980637",
+      "blrs_rel_diff_pct": "2.27074036776"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

@@ -120,6 +120,23 @@
         "reviewed_at": "2026-12-14T21:14:31.219Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (proof lines 7-11): Lean names closureComponents_even, isSeifertGenus_iff, isSeifertGenus_strictMono, ew_enumeration, electroweak_triplet_bring_embedding removed from prose (now in .ts). Proof steps (two components from the permutation of sigma_1^(2k), g = k - 1 from the Euler characteristic, strict monotonicity, enumeration k in {2,3,4}) unchanged and map one-to-one onto those lemmas in electroweak-triplet-bring-embedding.lean. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "3c885714c021",
+          "ts": "65b85cc6c9e5",
+          "lean": "33a03ec220c6",
+          "lean_statement": "baf41667d2ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "675f8a8b2c233dedd9dc860743879e4e54e00357",
+        "evidence": "Statement and proof unchanged since the verdict of agreement-rereview-14397; only the sentence on minimality after the proof changed: it now refers to prop:positive-braid-genus (Lean: braidSurface_minimal_of_positive) in place of a citation.",
+        "notes": "Diff read against the Lean theorem."
       }
     ],
     "milnor-amalgamated-flow": [

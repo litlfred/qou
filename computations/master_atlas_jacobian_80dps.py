@@ -71,6 +71,7 @@ from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 import qbeta_e0  # noqa: E402
 import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR routine)
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 
 def _ame2020_qbeta_mev_strs(z: int, a: int) -> tuple[str, str]:
@@ -202,10 +203,12 @@ def _n_v_ew_at(q: mpf) -> mpf:
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
     1/alpha_v = T_EW(q) + sigma * alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
     skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded).
-    Loop sign sigma = +1, the electromagnetic sign (owner ruling 2026-12-19; Lean `ewLoopSign`).
-    Newton from 1/T_EW converges to the root in the window (0, 2/T_EW), which is unique there;
-    with sigma = +1 the cubic has a second positive root far outside it."""
-    sigma: mpf = mpf(1)
+    Loop sign sigma = -1, custodial SU(2)_L x SU(2)_R bidoublet closure (owner ruling
+    2026-12-24 22:35Z, "promote the σ = -1 custodial"; Lean `ewLoopSign` and
+    `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917).
+    With sigma = -1 the characteristic cubic is strictly increasing globally and Newton from
+    1/T_EW converges to the globally unique positive root."""
+    sigma: mpf = mpf(-1)
     h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
@@ -466,7 +469,7 @@ def compute_master_atlas() -> dict[str, Any]:
         sigma_qmu: mpf = abs(dq_drmu) * sigma_rmu
         dq_mu_minus_p: mpf = q_mu - q_p
 
-        trunc_floor: mpf = mpf("1e-80")
+        precision_floor: mpf = mpf("1e-80")
 
         def eval_obs(
             key: str,
@@ -489,7 +492,7 @@ def compute_master_atlas() -> dict[str, Any]:
                 (d_me * sigma_me) ** 2
                 + (d_q * sigma_qp) ** 2
                 + (d_mpi * sigma_mpi_pm) ** 2
-                + trunc_floor ** 2
+                + precision_floor ** 2
             )
             delta: mpf = mpf(0) if is_calibration_pin else (o_pred - o_exp)
             roundtrip_delta: mpf = o_pred - o_exp
@@ -981,7 +984,7 @@ def save_witness(res: dict[str, Any]) -> Path:
         from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
         p_rt_resid = abs(
             mpf(res["observables"]["m_p_MeV"]["pred"])
-            - +_CODATA_M_E * mpf("1836.152673426")
+            - +_CODATA_M_E * mpf(_codata_value("proton-electron mass ratio"))
         )
         w.add_assertion(
             "proton_pin_roundtrip_80dps",
@@ -1127,7 +1130,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             ),
             (
                 "$\\tau^-$ (tau lepton, $\\mathcal{L}_1$)",
-                "$\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1} \\in B_3$, Whitehead closure $5^2_1$ (alt. $T(2,7)$)",
+                "$\\sigma_0^6\\sigma_1^{-1} \\in B_3$, closure the torus link $T(2,6) = 6^2_1$ ($\\mathrm{lk} = 3$; alt. $T(2,7)$)",
                 # Koide row: static text ported from the hand-edited table
                 # (prop:koide-fibre-generation-weight); not produced by this compute.
                 "Koide $Q = 2/3$ resolvent $m_\\tau/m_e$; *[Derived (post-$\\tau$ module trace $\\operatorname{tr}_R$, $\\dim\\tau(V) = 2$)](#prop:koide-fibre-generation-weight)*",

@@ -4,7 +4,7 @@ export default example({
   interprets: "thm:qu-to-qou",
   label: "ex:qu-to-qou-su2",
   title:
-    "From quantum universe to QOU: $\\mathrm{SU}(2)$ verification",
+    "Structural properties of a QOU: $\\mathrm{SU}(2)$ verification",
   tags: ["su2", "main-theorem", "qou", "descent"],
   uses: ["thm:qu-to-qou", "rem:qu-to-qou-terminal-fibre", "ex:yekutieli-lifting-su2"],
   authorNotes: [

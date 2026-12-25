@@ -40,9 +40,6 @@ from hecke_characters import standard_young_tableaux  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from y_lambda_su_n import partitions_of, y_lambda_su_n  # noqa: E402
 
-mp.mp.dps = 60
-
-
 def dec_to_q(s: str) -> fmpq:
     s = s.strip()
     neg = s.startswith("-")
@@ -57,7 +54,8 @@ X = H * H
 
 
 def show(v: fmpq, n: int = 20) -> str:
-    return mp.nstr(mp.mpf(int(v.p)) / mp.mpf(int(v.q)), n)
+    with mp.workdps(max(60, mp.mp.dps)):
+        return mp.nstr(mp.mpf(int(v.p)) / mp.mpf(int(v.q)), n)
 
 
 def seminormal_exact(shape):
@@ -114,7 +112,22 @@ def chi21(k):
     return 2 * A + B * (-(1 + X)) + C * ((1 + X) ** 2 - 2)
 
 
+def _tr_prod(entries_A, mat_B_T) -> fmpq:
+    """Exact trace tr(A * B) = sum_{(i,j,a)} a * B[j,i] using pre-extracted entries."""
+    tot = fmpq(0)
+    for i, j, aij in entries_A:
+        bji = mat_B_T[i][j]
+        if bji:
+            tot += aij * bji
+    return tot
+
+
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.time()
     ylam = {tuple(k): v for k, v in y_lambda_su_n(9, mp.mpf(Q_50_DIGIT_STR), 2).items()}
     blocks = [lam for lam in map(tuple, partitions_of(9)) if ylam[lam] > mp.mpf("1e-40")]
@@ -134,27 +147,85 @@ def main() -> int:
             M = M * (s[g] - H * I if inv else s[g])
         return M
 
-    def tr(M):
-        return sum((M[i, i] for i in range(M.nrows())), fmpq(0))
-
     MS = range(1, 4)
-    Pw = {abc: Vw(0) * abc[0] + Vw(3) * abc[1] + Vw(6) * abc[2] for abc in product(range(3), repeat=3)}
-    Bw = {m: bondw(0) * m[0] + bondw(1) * m[1] for m in product(MS, repeat=2)}
     BT = {}
     for lam in blocks:
-        rP = {k: rho(w, lam) for k, w in Pw.items()}
-        rB = {k: rho(w, lam) for k, w in Bw.items()}
-        for kp in rP:
-            for kb in rB:
-                BT[(lam,) + kp + kb] = tr(rP[kp] * rB[kb])
+        _, d = rep[lam]
+        I = eye(d)
+        v_pows = []
+        for g in (0, 3, 6):
+            vg = rho(Vw(g), lam)
+            v_pows.append((I, vg, vg * vg))
+        b0 = rho(bondw(0), lam)
+        b1 = rho(bondw(1), lam)
+        b0_pows = {1: b0, 2: b0 * b0}
+        b0_pows[3] = b0_pows[2] * b0
+        b1_pows = {1: b1, 2: b1 * b1}
+        b1_pows[3] = b1_pows[2] * b1
+        rP_nz = {}
+        for a in range(3):
+            ma = v_pows[0][a]
+            for b in range(3):
+                mab = ma * v_pows[1][b]
+                for c in range(3):
+                    mat = mab * v_pows[2][c]
+                    rP_nz[(a, b, c)] = [
+                        (i, j, mat[i, j])
+                        for i in range(d)
+                        for j in range(d)
+                        if mat[i, j]
+                    ]
+        rB_T = {}
+        for m0 in MS:
+            for m1 in MS:
+                mat = b0_pows[m0] * b1_pows[m1]
+                rB_T[(m0, m1)] = [[mat[j, i] for j in range(d)] for i in range(d)]
+        for kp, entries_p in rP_nz.items():
+            for kb, mat_b_t in rB_T.items():
+                BT[(lam,) + kp + kb] = _tr_prod(entries_p, mat_b_t)
     print(f"{len(BT)} exact basis traces, wall {time.time() - t0:.0f} s", flush=True)
     CO = {k: coeffs(k) for k in range(13)}
 
+    # Factor the 3D contraction sum_{i,j,l} a0[i]*a1[j]*a2[l]*BT[(lam,i,j,l)+m]
+    # over k0, k1, k2 in 0..6 once so both LP (1..6) and mirror scan (0..6) reuse it.
+    ks_all = range(7)
+    _T3 = {}
+    for m in product(MS, repeat=2):
+        for bi, lam in enumerate(blocks):
+            t1 = {}
+            for i in range(3):
+                for j in range(3):
+                    b0 = BT[(lam, i, j, 0) + m]
+                    b1 = BT[(lam, i, j, 1) + m]
+                    b2 = BT[(lam, i, j, 2) + m]
+                    for k2 in ks_all:
+                        c2 = CO[k2]
+                        t1[(i, j, k2)] = c2[0] * b0 + c2[1] * b1 + c2[2] * b2
+            t2 = {}
+            for i in range(3):
+                for k2 in ks_all:
+                    v0 = t1[(i, 0, k2)]
+                    v1 = t1[(i, 1, k2)]
+                    v2 = t1[(i, 2, k2)]
+                    for k1 in ks_all:
+                        c1 = CO[k1]
+                        t2[(i, k1, k2)] = c1[0] * v0 + c1[1] * v1 + c1[2] * v2
+            for k1 in ks_all:
+                for k2 in ks_all:
+                    w0 = t2[(0, k1, k2)]
+                    w1 = t2[(1, k1, k2)]
+                    w2 = t2[(2, k1, k2)]
+                    for k0 in ks_all:
+                        c0 = CO[k0]
+                        key = (k0, k1, k2) + m
+                        val = c0[0] * w0 + c0[1] * w1 + c0[2] * w2
+                        if bi == 0:
+                            _T3[key] = [val]
+                        else:
+                            _T3[key].append(val)
+
     def group_chars(s):
-        a = [CO[k] for k in s[:3]]
-        m = s[3:]
-        return [sum((a[0][i] * a[1][j] * a[2][l] * BT[(lam, i, j, l) + m]
-                     for i in range(3) for j in range(3) for l in range(3)), fmpq(0)) for lam in blocks]
+        return _T3[s]
 
     # ---- reading-3 LP, k in 1..6 (collision round 2) ----
     states = [(k0, k1, k2, m0, m1) for k0, k1, k2 in product(range(1, 7), repeat=3)
@@ -289,6 +360,10 @@ def main() -> int:
     wb.add_parameter("arithmetic", "exact rationals (python-flint fmpq)")
     wb.add_data("reading3_lp_k1_6", lp)
     wb.add_data("mirror_threshold_k0_6", thr)
+    # Record the checks this probe already asserts (qou-srvu): the exact Hecke
+    # relations in every seminormal block, and LP dual feasibility with zero gap.
+    wb.add_assertion("hecke_relations_exact_in_every_seminormal_block", True, True)
+    wb.add_assertion("lp_dual_feasible_and_primal_equals_dual", bool(dual_ok and primal == g_star), True)
     print(f"witness -> {wb.save()}")
     return 0
 

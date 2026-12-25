@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:45:52.821770+00:00",
-  "commitSha": "b09143502a07819efcb9c5d3d7e0d9573728d17f",
+  "computedAt": "2026-12-25T10:14:49.240385+00:00",
+  "commitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "assertions": [
     {
       "name": "ffz_z_boson_linking_midpoint_and_writhe_cancellation_qou_faa1",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 85,
   "computation": "sm-ffz-vertex-row34-mirror",
   "scriptFile": "sm_ffz_vertex_row34_mirror_probe.py",
-  "scriptHash": "2e2689cc0186",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "00e2a8361ad2",
+  "scriptCommitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -106,8 +106,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -1507,6 +1507,42 @@
           "alpha2_inv_at_sweedler_k18_uv_85dps": "0.8214370944624484358545610769460207060257325737355284948136543104546155095804402978637"
         }
       ]
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published PDG 2024 & LEP/SLD Z-pole neutral-current benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+      "benchmarks": {
+        "sin2_theta_eff_lept": {
+          "value": "0.23153",
+          "uncertainty": "0.00016",
+          "unit": "dimensionless",
+          "citation": "LEP/SLD Electroweak Working Group & PDG 2024"
+        },
+        "A_l_SLD_LEP": {
+          "value": "0.1499",
+          "uncertainty": "0.0018",
+          "unit": "dimensionless",
+          "citation": "LEP/SLD & PDG 2024"
+        },
+        "A_b_LEP_SLD": {
+          "value": "0.923",
+          "uncertainty": "0.020",
+          "unit": "dimensionless",
+          "citation": "LEP/SLD & PDG 2024"
+        },
+        "A_c_LEP_SLD": {
+          "value": "0.670",
+          "uncertainty": "0.027",
+          "unit": "dimensionless",
+          "citation": "LEP/SLD & PDG 2024"
+        },
+        "N_nu_invisible_Z": {
+          "value": "2.9840",
+          "uncertainty": "0.0082",
+          "unit": "generations",
+          "citation": "LEP-1 & PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

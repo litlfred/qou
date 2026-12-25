@@ -16,11 +16,11 @@ open Set
 namespace KZHolonomy
 open QOU.MathlibExt.Braid
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-variable (ρ : Equiv.Perm (Fin (m + 1)) →* A) (κ c : ℂ)
 
 omit [CompleteSpace A] in
-lemma kz_isFlatOn_region :
-    IsFlatOn (kzForm ρ κ c) (kzForm' ρ κ c) (kzRegion (m + 1)) :=
-  (kzForm_isFlatOn ρ κ c).mono (kzRegion_subset_injective _)
+/-- The KZ form with any 4T residues is flat on the star-shaped region `kzRegion`. -/
+lemma kz_isFlatOn_region {Ω : Fin (m + 1) → Fin (m + 1) → A} (hΩ : General.FourT Ω) (κ : ℂ) :
+    IsFlatOn (kzFormOf Ω κ) (kzForm'Of Ω κ) (kzRegion (m + 1)) :=
+  (kzFormOf_isFlatOn hΩ κ).mono (kzRegion_subset_injective _)
 
 end KZHolonomy

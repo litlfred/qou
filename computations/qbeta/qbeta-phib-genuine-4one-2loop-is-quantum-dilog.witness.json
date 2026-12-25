@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T09:20:44.463982+00:00",
-  "commitSha": "1667e5767bc1dfc0efeebdd3d64a86dad2e6c66b",
+  "computedAt": "2026-12-23T07:04:51.488721+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "genuine_2loop_is_quantum_dilog_not_classical_potential",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 18,
   "computation": "qbeta-phib-genuine-4one-2loop-is-quantum-dilog",
   "scriptFile": "qbeta_phib_genuine_4one_2loop_is_quantum_dilog.py",
-  "scriptHash": "b80f7199e15f",
-  "scriptCommitSha": "1667e5767bc1dfc0efeebdd3d64a86dad2e6c66b",
+  "scriptHash": "fdbe66071f16",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,27 +26,36 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_phib_genuine_4one_2loop_is_quantum_dilog.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_phib_genuine_4one_2loop_is_quantum_dilog.py"
   },
   "description": "Constructive completion of the #3874 correction: the genuine 4₁ 2-loop invariant is the quantum dilogarithm / Kashaev sum, NOT any classical potential. (A) First-principles (no fit): the dimensionless 2-loop of ⟨4₁⟩_N=Σ|(q)_k|², extracted by 70-dps Richardson to N=3200, is 0.08820589 vs 11/(72√3)=0.08820629 (rel err 4.5e-6); so κ₁=2π·11/(72√3)=11√3π/108 (coeff 1/N) — CONVENTION RESOLVED. (B) The naive saddle 2-loop of V=Li2(z)-Li2(1/z) is coordinate-dependent (z:1/3+17√3/108 i; t,w:-0.016038 i; s:-1/3+17√3/108 i) — 4 coords, ≥3 distinct values, none=0.08819 — so it is not the knot invariant. CORRECTS the pre-#3874 't-coord gives real 0.1008≈κ₁' claim: the true t-value is -0.016038 i (real part 0 to 65 dps). (C) The coordinate-invariant 2-loop is the naive Feynman 2-loop PLUS the ℏ¹ quantum-content (Dimofte-Garoufalidis) of Φ_b, = κ₁, already in the corpus via the Kashaev fit. Scope-(a): #3874's number stands as the z-coord naive 2-loop; only 'the state integral' identification was wrong. No c_k wired; L2 2/7.",
   "data": {
-    "a1_phys_kashaev": 0.08820715897573024,
-    "dg_dimensionless_2loop": 0.08820629112619283,
-    "ohtsuki_kappa1": 0.5542164724048999,
-    "kashaev_rel_err": 9.838862130239357e-06,
+    "a1_phys_kashaev": "0.0882071589757302354997222881698696343818500641900117060811659",
+    "dg_dimensionless_2loop": "0.0882062911261928251333421747989101668350502675551582727250642",
+    "ohtsuki_kappa1": "0.554216472404899898792635023168436473753464686917226286979687",
+    "kashaev_rel_err": "0.00000983886213023935641734457889163712234583605543291306863184226",
     "naive_2loop_z": [
-      0.3333333333333333,
-      0.27263762711732326
+      "0.333333333333333333333333333333333333333333333333333333333333",
+      "0.272637627117323277684875813014813242944700826988671024786562"
     ],
     "naive_2loop_t": [
-      0.0,
-      -0.016037507477489603
+      "0.0",
+      "-0.0160375074774896045696985772361654848791000486463924132227390"
     ],
     "naive_2loop_s": [
-      -0.3333333333333333,
-      0.27263762711732326
+      "-0.333333333333333333333333333333333333333333333333333333333333",
+      "0.272637627117323277684875813014813242944700826988671024786562"
     ],
     "naive_2loop_distinct_of_4": 4,
     "t_coord_is_pure_imaginary": true,

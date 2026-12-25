@@ -3,6 +3,7 @@ import QOU.Transcendental.Observations.QCltEsseenSharpFourier.IntegralDMulExp
 import QOU.Transcendental.Observations.QCltEsseenSharpKernel.IntegralIocKernGe
 import QOU.Transcendental.Observations.QCltEsseenSharpFourier
 import QOU.Transcendental.Observations.QCltEsseenSmoothing
+import QOU.Transcendental.Observations.QCltEsseenSmoothing.AbsFdSubPhiLeOfCharFun
 import QOU.Transcendental.Observations.QCltEsseenCharFun
 import QOU.Transcendental.Observations.QCltEsseenCharFun.NormCharFunSubLe
 import QOU.Transcendental.Observations.QCltEsseenKolmogorov
@@ -31,8 +32,8 @@ the triangle `(1 − |t|/T)₊`, supported on `[−T, T]`.
   (rate `n^{−1/2}`).
 * `C0_eq_fmn`, **`fmn_sharp`**: in the normalisation of
   `QCltBerryEsseenCited.FMNCorollary30`, `15·C₀ = 120e³·(A/σ̃)³·√(D/N)`. The proved constant is
-  `120e³ ≈ 2410`, not the cited `76.36`: `FMNCorollary30` itself is **not** proved here (it also
-  assumes only a finite mgf near `0`).
+  `120e³ ≈ 2410`, not the cited `76.36`. `FMNCorollary30` itself, which also assumes only a
+  finite mgf near `0`, is proved from `esseen` in `QCltFMN`.
 
 No `sorry`, no axiom, no empirical input.
 -/

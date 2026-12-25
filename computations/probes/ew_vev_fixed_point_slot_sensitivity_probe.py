@@ -32,11 +32,14 @@ import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
-
-mp.mp.dps = 60
-
+from exact_algebraic import schwinger_branch  # noqa: E402
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP  # proton pin
     qi = 1 / q
     h = q - qi
@@ -55,8 +58,8 @@ def main() -> int:
     H = b(2) / (8 * pi)
 
     def solve(T: mpf, s: int, c: mpf) -> mpf:
-        f = lambda a: 1 / a - (T + s * a * H * (1 - c * a))  # noqa: E731
-        return 1 / mp.findroot(f, 1 / T)
+        # certified root of 1/a = T + s a H (1 - c a), branch continuing 1/T (exact_algebraic, sdx8)
+        return 1 / schwinger_branch(T, H, c, s)
 
     bare = q * b(4) * b(6) * b(8)
     tree = bare * b(2) / 2

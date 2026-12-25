@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-25T16:56:58.615398+00:00",
-  "commitSha": "d9700467f1c3e2583e4e9dc0da6073773f79bdc2",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:04:38.630235+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "Sustainment EMERGES as eps -> 0 on the fixed 30-turnover horizon: eps>=1e-3 decays, eps=1e-4 sustains (Om_end/Om_max ~ 0.71)",
@@ -13,20 +13,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 925,
+  "durationMs": 2851,
   "computation": "qns-self-sustainment-probe",
   "scriptFile": "qns_self_sustainment_probe.py",
   "scriptHash": "a9a8679f581e",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qns_self_sustainment_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qns_self_sustainment_probe.py"
   },
   "description": "SF1 (epic qou-a3n3): tests whether the QOU's finite low-mode core can act as its own forcing. Unforced Desnyansky-Novikov shell model with q-integer wavenumbers k_n=[n]_q and nu_q=(q-1)/(2q), N=12, Kolmogorov initial load, 30 eddy turnovers, RK2. Verdict per eps ladder: does enstrophy sustain (Om_end/Om_max > 0.5 or blow-up) or decay? Decay everywhere = the finite core cannot self-sustain its cascade — in-model evidence AGAINST the sustained-forcing blow-up channel at finite q; the channel would then require genuinely infinite-dimensional sustainment (the q->1 limit escaping every finite truncation). Scope (a); exploratory tier.",
   "data": {
@@ -36,11 +51,11 @@
     "eps_1e-2_omega_end_over_max": 3.3060437101240075e-05,
     "eps_1e-2_omega_max_over_0": 1.3171687954570375,
     "eps_1e-2_blowup": false,
-    "eps_1e-3_omega_end_over_max": 0.021239961184638237,
-    "eps_1e-3_omega_max_over_0": 3.0464381272888374,
+    "eps_1e-3_omega_end_over_max": 0.021239961184638233,
+    "eps_1e-3_omega_max_over_0": 3.046438127288838,
     "eps_1e-3_blowup": false,
     "eps_1e-4_omega_end_over_max": 0.7139351700095681,
-    "eps_1e-4_omega_max_over_0": 3.8578165208724013,
+    "eps_1e-4_omega_max_over_0": 3.8578165208724022,
     "eps_1e-4_blowup": false,
     "tier": "exploratory",
     "n_shells": 12

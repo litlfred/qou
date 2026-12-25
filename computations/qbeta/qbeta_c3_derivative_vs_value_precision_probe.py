@@ -73,21 +73,21 @@ import mpmath as mp
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-mp.mp.dps = 50
 
 from qou_substrate import constants as C  # noqa: E402
 from qou_substrate.constants import (M_E_MEV, Q_NEUTRON_MEV,  # noqa: E402
                                      Q_NEUTRON_MEV_ERR, q_at)
 
-ME = mp.mpf(str(M_E_MEV))
-R = mp.mpf(str(Q_NEUTRON_MEV))
-SR = mp.mpf(str(Q_NEUTRON_MEV_ERR))
-# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
-# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
-# is the same 70-digit string as q-pinning-50-digit.witness.json:
-# derived_50_digit.q, so no number moves.
-from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
+with mp.workdps(max(70, mp.mp.dps)):
+    ME = mp.mpf(str(M_E_MEV))
+    R = mp.mpf(str(Q_NEUTRON_MEV))
+    SR = mp.mpf(str(Q_NEUTRON_MEV_ERR))
+    # The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+    # direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+    # is the same 70-digit string as q-pinning-50-digit.witness.json:
+    # derived_50_digit.q, so no number moves.
+    from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+    Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 
 def QN2(q):
@@ -111,6 +111,11 @@ def c3_of(q):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     q_p = q_at(50)

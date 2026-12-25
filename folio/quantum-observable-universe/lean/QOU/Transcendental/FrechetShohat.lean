@@ -18,12 +18,9 @@ theorem (`docs/audits/2026-07-25-kernel-convergence-mathlib-gap.md`): the
 Stieltjes-moment predicate, moment-sequence determinacy, the Carleman
 condition, the unit Schwinger measure `e^{−s}·ds` with its factorial
 moments (PROVED), uniqueness of weak limits of probability measures
-(PROVED), and the two classical theorems Mathlib does not yet have —
-**Fréchet–Shohat** (moment convergence + determinate limit ⇒ weak
-convergence) and **Carleman–Stieltjes determinacy** — stated as
-content-bearing hypothesis classes (Mathlib-gap markers, §3b-tax; NO
-instance in this repo: an instance requires the genuine formalization,
-which would itself be an upstream Mathlib contribution).
+(PROVED). The **Fréchet–Shohat** theorem (moment convergence + determinate
+limit ⇒ weak convergence) is proved from these in
+`QOU.Transcendental.MassTheory.BalancedKernelTightness.TendstoOfHasStieltjesMoments`.
 
 ## Mathlib-gap map (survey 2026-07-25, pin `leanprover/lean4:v4.24.0`)
 
@@ -44,24 +41,16 @@ EXISTS upstream (imported and used here):
 - the Gamma integral: `Real.Gamma_eq_integral`,
   `Real.Gamma_nat_eq_factorial`.
 
-MISSING upstream (the gap this module scaffolds around):
-- the Hamburger/Stieltjes moment problem as such (determinacy from
-  moment-growth conditions);
-- **Carleman's determinacy criterion** (`Σ M_k^{−1/(2k)} = ∞ ⇒`
-  determinate) — class `CarlemanDeterminacyStieltjes` below;
-- **Fréchet–Shohat / method of moments** — class
-  `FrechetShohatStieltjes` below;
-- Prokhorov's compactness theorem (tight ⇒ relatively compact) did not
-  surface in the pinned olean survey; only the tightness *definitions*
-  are present.
+MISSING upstream, PROVED in this library:
+- Prokhorov selection on the line, moment passage to weak limits, and
+  determinacy from `∫ |s|^k ≤ k!`
+  (`QOU.Transcendental.MathlibExt.ProkhorovSelection` and its submodules);
+- **Fréchet–Shohat / method of moments**, `tendsto_of_hasStieltjesMoments`.
 
-The mgf-route determinacy that Mathlib DOES have
-(`ext_of_complexMGF_eq`) requires exponential integrability in a
-neighbourhood of `0` — strictly stronger than Carleman, and NOT
-satisfied uniformly by the q-Borel fibre kernels (the fibre problem is
-indeterminate, log-normal/Krein regime; see the audit §3.1), so it
-cannot replace the Carleman/Fréchet–Shohat package for the q→1 limit
-statement.
+MISSING upstream and not proved here:
+- **Carleman's determinacy criterion** (`Σ M_k^{−1/(2k)} = ∞ ⇒`
+  determinate) for a general sequence. No result here uses it: the one
+  sequence needed is `{k!}`, which the moment generating function settles.
 
 References (classical): M. Fréchet, J. Shohat, *A proof of the
 generalized second-limit theorem in the theory of probability*, Trans.
@@ -73,7 +62,7 @@ Di Vizio–Zhang, Ann. Inst. Fourier 59 (2009) 347–392
 (`divizio-zhang2009`).
 
 TODO upstream: `Mathlib.Probability.MomentProblem` (new file) — the
-predicates and both classical theorems; the Schwinger-measure moment
+predicates and the classical theorems; the Schwinger-measure moment
 lemmas belong beside `Mathlib.Probability.Distributions.Exponential`
 (`schwingerMeasure` here coincides with `ProbabilityTheory.expMeasure 1`).
 

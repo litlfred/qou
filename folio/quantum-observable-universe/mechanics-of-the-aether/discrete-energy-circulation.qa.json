@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a9ffac5e880",
+          "ts": "cb46311c280b",
+          "lean": "428cd6a15c13",
+          "lean_statement": "3a77ec67a19c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:11:29.077Z",
+        "reviewed_sha": "d7ffc998db9ae81804b57264d5e79e16ba6c2061",
+        "evidence": "Second independent reader compared all four parts, hypotheses and signs with Complex2.discrete_energy_circulation, and the ordered sentence with energy_nonincreasing; match, proof correct and explanatory. First round failed on an energy-monotonicity sentence, since narrowed to <v, vdot> <= 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:11:29.077Z"
+}

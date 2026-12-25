@@ -140,10 +140,23 @@ def main() -> int:
 
     # ---- poissonized Plancherel: determinantal, and the depoissonization obstruction ----
     THETA = 4.0
-    NTRUNC = 22
-    print(f"\nθ-poissonized Plancherel (θ={THETA}, |λ|≤{NTRUNC}): occupations are DETERMINANTAL")
+    # Proved Poisson tail bound: sum_{n > N} e^{-theta} theta^n / n!
+    #   <= e^{-theta} * theta^{N+1} / (N+1)! / (1 - theta / (N+2)) for N+2 > theta.
+    TAIL_TOL = 1e-10
+    n_cutoff = int(THETA)
+    while True:
+        tail_bound = (
+            math.exp(-THETA)
+            * (THETA ** (n_cutoff + 1))
+            / math.factorial(n_cutoff + 1)
+            / (1.0 - THETA / (n_cutoff + 2))
+        )
+        if tail_bound < TAIL_TOL:
+            break
+        n_cutoff += 1
+    print(f"\nθ-poissonized Plancherel (θ={THETA}, |λ|≤{n_cutoff}, proved tail < {tail_bound:.2e}): occupations are DETERMINANTAL")
     print("  (Borodin–Okounkov–Olshanski, discrete-Bessel kernel). Compute Cov_θ(N_v, Σh²):")
-    allL = [l for nn in range(0, NTRUNC + 1) for l in partitions_of(nn)]
+    allL = [l for nn in range(0, n_cutoff + 1) for l in partitions_of(nn)]
     wt = [math.exp(-THETA) * THETA ** sum(l) * (dim(l) / math.factorial(sum(l))) ** 2 for l in allL]
     wtot = sum(wt)
     hookcounts = [hooks_mult(l) for l in allL]
@@ -205,7 +218,10 @@ def main() -> int:
                     "n<=10); occupations determinantal (BOO); poissonized Cov_theta(N_v,Sum h^2) all "
                     "positive (|lambda|-comovement dominates) ⇒ depoissonization is the real obstruction. "
                     "Structural bridge + obstruction, not a proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact determinantal point process Maya diagram representation on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

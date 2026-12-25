@@ -787,7 +787,7 @@ if __name__ == "__main__":
     ]
 
     # Q_beta(n) = M_N - M_P - M_E is a difference of three quoted decimals, so
-    # it IS a short exact decimal (0.78233340931). `_Q_BETA_N` is that value as a
+    # it IS a short exact decimal (0.78233355931). `_Q_BETA_N` is that value as a
     # 60-dps mpf; print it at 30 significant digits with zeros stripped, which
     # recovers the decimal text exactly, and assert that it does (a binary tail
     # surviving here would mean the value was NOT a short decimal after all).

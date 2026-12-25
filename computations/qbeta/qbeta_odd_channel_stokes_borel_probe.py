@@ -86,7 +86,11 @@ import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import qbeta_dladder_generating_function_structure_probe as P  # noqa: E402
 
-from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 set_compute_dps()  # package default; was 60 (bean qou-q5pf)
 R3 = sp.sqrt(3)
 
@@ -117,8 +121,7 @@ def poles_at(seq, s, mrange=(4, 14)):
         except Exception:
             continue
         try:
-            rts = mp.polyroots([complex(z) for z in reversed(qd)],
-                               maxsteps=250, extraprec=100)
+            rts = poly_roots(list(reversed(qd)))
         except Exception:
             continue
         rp = sorted([mp.re(r) for r in rts
@@ -129,6 +132,7 @@ def poles_at(seq, s, mrange=(4, 14)):
 
 
 def main() -> int:
+    set_compute_dps()
     t0 = time.monotonic()
     print("=" * 78)
     print(f" odd-channel Stokes/Borel probe (ORD {P.ORD})")
@@ -137,7 +141,13 @@ def main() -> int:
     dk, KMAX, valid_top, odd_ok = P.build_d_ladder()
     print(f"  built d₁…d_{KMAX} (valid s^{valid_top}, odd-order over-det zero: "
           f"{odd_ok}) in {time.monotonic() - t0:.1f}s", flush=True)
-    df = {k: mp.mpf(str(sp.N(dk[k], 55))) for k in dk}
+    s3 = mp.sqrt(3)
+    df = {}
+    for k in dk:
+        e = sp.expand(dk[k])
+        bb = sp.Rational(e.coeff(R3, 1))
+        aa = sp.Rational(e - bb * R3)
+        df[k] = mp.mpf(int(aa.p)) / int(aa.q) + (mp.mpf(int(bb.p)) / int(bb.q)) * s3
 
     # (1) drift of the effective Gevrey order C
     Cs = {}
@@ -145,16 +155,16 @@ def main() -> int:
         if KMAX - lo < 4:
             continue
         _, C, ssr, root = P.growth_diagnostic(dk, lo=lo)
-        Cs[lo] = float(C)
-        print(f"  C(lo={lo}) = {float(C):.5f}  ssr(superexp)/ssr(geom) = {float(ssr):.2e}",
+        Cs[lo] = C
+        print(f"  C(lo={lo}) = {mp.nstr(C, 6)}  ssr(superexp)/ssr(geom) = {mp.nstr(ssr, 3)}",
               flush=True)
     rk = sorted(root)
     root_rising = bool(root[rk[-1]] > root[rk[-4]] > root[rk[-8]])
     print(f"  root test |d_k|^(1/k) tail: "
-          f"{[f'{k}:{float(root[k]):.3f}' for k in rk[-5:]]}  (rising={root_rising})",
+          f"{[f'{k}:{mp.nstr(root[k], 4)}' for k in rk[-5:]]}  (rising={root_rising})",
           flush=True)
     drift_down = len(Cs) >= 2 and all(
-        Cs[b] < Cs[a] + 1e-9 for a, b in zip(sorted(Cs), sorted(Cs)[1:]))
+        Cs[b] < Cs[a] + mp.mpf("1e-9") for a, b in zip(sorted(Cs), sorted(Cs)[1:]))
 
     # (2) fine Leroy-order scan → stability-optimal pole + band
     print("\n  Leroy-order scan (median pole ± spread across Padé orders):", flush=True)
@@ -164,29 +174,30 @@ def main() -> int:
         ps = poles_at(df, s)
         if len(ps) < 4:
             continue
-        pf = sorted(float(p) for p in ps)
+        pf = sorted(ps)
         med = pf[len(pf) // 2]
         spread = pf[-1] - pf[0]
-        scan[float(s)] = (med, spread, spread / med if med else 9.0)
-        print(f"    s={float(s):.2f}: median={med:.5f} spread={spread:.4f} "
-              f"rel={spread / med if med else 9:.3f} n={len(pf)}", flush=True)
-    best_s = min(scan, key=lambda s: scan[s][2]) if scan else None
-    band_lo = min(v[0] for v in scan.values()) if scan else 0.0
-    band_hi = max(v[0] for v in scan.values()) if scan else 0.0
+        rel = spread / med if med else mp.mpf(9)
+        scan[si] = (s, med, spread, rel)
+        print(f"    s={si / 100:.2f}: median={mp.nstr(med, 6)} spread={mp.nstr(spread, 5)} "
+              f"rel={mp.nstr(rel, 4)} n={len(pf)}", flush=True)
+    best_si = min(scan, key=lambda k: scan[k][3]) if scan else None
+    best_s = scan[best_si][0] if best_si is not None else None
+    band_lo = min(v[1] for v in scan.values()) if scan else mp.mpf(0)
+    band_hi = max(v[1] for v in scan.values()) if scan else mp.mpf(0)
     # restrict "band" to the reasonably-stable low-s window s ≤ 0.12
-    stable = {s: v for s, v in scan.items() if s <= 0.12}
+    stable = {si: v for si, v in scan.items() if si <= 12}
     if stable:
-        band_lo = min(v[0] for v in stable.values())
-        band_hi = max(v[0] for v in stable.values())
+        band_lo = min(v[1] for v in stable.values())
+        band_hi = max(v[1] for v in stable.values())
 
-    print(f"\n  most-stable Leroy order s*={best_s}; stable-window band "
-          f"[{band_lo:.4f}, {band_hi:.4f}]", flush=True)
+    print(f"\n  most-stable Leroy order s*={mp.nstr(best_s, 4) if best_s is not None else None}; "
+          f"stable-window band [{mp.nstr(band_lo, 5)}, {mp.nstr(band_hi, 5)}]", flush=True)
     print("  candidate positions in/near the band:", flush=True)
     brackets = []
     for name, val in CANDIDATES.items():
-        v = float(val)
-        inb = band_lo <= v <= band_hi
-        print(f"    {name:>16} = {v:.5f}  {'IN BAND' if inb else ''}", flush=True)
+        inb = bool(band_lo <= val <= band_hi)
+        print(f"    {name:>16} = {mp.nstr(val, 6)}  {'IN BAND' if inb else ''}", flush=True)
         if inb:
             brackets.append(name)
 
@@ -219,24 +230,24 @@ def main() -> int:
     wb.set_content_block("conj:faddeev-phi-b-quasiperiod")
     wb.add_data("ORD", int(P.ORD))
     wb.add_data("KMAX", int(KMAX))
-    wb.add_data("gevrey_C_by_tail", Cs)
+    wb.add_data("gevrey_C_by_tail", {str(lo): fmt(v) for lo, v in Cs.items()})
     wb.add_data("gevrey_order_drifts_down", bool(drift_down))
     wb.add_data("root_test_rising", root_rising)
-    wb.add_data("leroy_scan", {f"{s:.2f}": {"median": v[0], "spread": v[1]}
-                               for s, v in scan.items()})
-    wb.add_data("stable_band", [band_lo, band_hi])
-    wb.add_data("best_leroy_order", best_s)
+    wb.add_data("leroy_scan", {f"{si / 100:.2f}": {"median": fmt(v[1]), "spread": fmt(v[2])}
+                               for si, v in scan.items()})
+    wb.add_data("stable_band", [fmt(band_lo), fmt(band_hi)])
+    wb.add_data("best_leroy_order", fmt(best_s) if best_s is not None else None)
     wb.add_data("candidates_in_band", brackets)
-    wb.add_data("candidate_values", {k: float(v) for k, v in CANDIDATES.items()})
+    wb.add_data("candidate_values", {k: fmt(v) for k, v in CANDIDATES.items()})
     wb.add_assertion("odd_over_determination_zero",
-                     computed=float(odd_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if odd_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="odd-order valid residuals of G−model vanish (exact ℚ(√3))")
     wb.add_assertion("gevrey_order_drifts_not_constant",
-                     computed=float(drift_down), expected=1.0, tolerance=0.5,
-                     source=f"C by tail {Cs}: monotone-decreasing ⇒ not fixed-Gevrey-s")
+                     computed=1.0 if drift_down else 0.0, expected=1.0, tolerance=0.5,
+                     source=f"C by tail {{{', '.join(f'{k}: {mp.nstr(v, 5)}' for k, v in Cs.items())}}}: monotone-decreasing ⇒ not fixed-Gevrey-s")
     wb.add_assertion("no_fixed_order_clean_action",
-                     computed=float(len(brackets) >= 1), expected=1.0, tolerance=0.5,
-                     source=f"stable band [{band_lo:.4f},{band_hi:.4f}] brackets "
+                     computed=1.0 if len(brackets) >= 1 else 0.0, expected=1.0, tolerance=0.5,
+                     source=f"stable band [{mp.nstr(band_lo, 5)},{mp.nstr(band_hi, 5)}] brackets "
                             f"{brackets} — s-dependent, consistent-not-identified")
     wb.save()
 

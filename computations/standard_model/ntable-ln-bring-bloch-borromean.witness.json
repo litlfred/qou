@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T16:23:34.233050+00:00",
-  "commitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:46:29.057211+00:00",
+  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "assertions": [
     {
       "name": "n52_hbar_omega_cancellation_and_sixth_power_pairing_ratio_law",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 218,
+  "durationMs": 14492,
   "computation": "ntable-ln-bring-bloch-borromean",
   "scriptFile": "ntable_ln_bring_bloch_borromean_probe.py",
-  "scriptHash": "cfda533dddf1",
-  "scriptCommitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
+  "scriptHash": "f5fc31c9cfc5",
+  "scriptCommitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -74,15 +74,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -157,6 +154,20 @@
         "sublink_13_reduced_b2": []
       },
       "scope_conclusion": "Proves over [CommRing R] that parameterising FixedSubjectBorromeanCalibration on bareMass makes fun _ => 0 provably false (gap q_0^2*V_Bor > 0, unlike the self-inhabited free-data classes audited in qou-7yj0), and proves on beta_p = (sigma_0*sigma_1^-1)^3 that E_cross(beta_p) = 3(q - q^-1) > 0 for all q > 1 (failing def:hadron's E_cross < 0 torus-Hopf criterion) while every proper 2-component sublink is trivial in B_2 and the 3-component closure is provably non-split with positive-definite Brunnian 2D Hecke trace deficit 2 - tr_2D(beta_p) = (q - q^-1)^4 ((q - q^-1)^2 + 3) > 0 (qou-aivs)."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_p_over_m_e": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "nuclear_pairing_and_alpha_eval": {
+          "citation": "AME2020 / NUBASE2020 / ENSDF"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

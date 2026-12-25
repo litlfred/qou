@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1322",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "decides": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "statement": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄.",
+  "topics": [
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: Up quarks (3, sign -i)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1296",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1296",
+      "quote": "B: Prove matching, then identify … B: Prove what -i is, then choose … A: Up quarks (3, sign -i)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQCAV8MmnzrXo16N3rg8vmN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14194",
+      "url": "https://github.com/litlfred/qou/pull/14194"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4wf"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14194, bean `qou-z4wf`, `rem:sm-colour-triplet-identification`"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1296"
+    }
+  ],
+  "summary": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14194",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

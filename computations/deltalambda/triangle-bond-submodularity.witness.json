@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T17:20:32.019212+00:00",
-  "commitSha": "2b5738b503ca087047dde242c80085640c77ba59",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T16:29:11.268710+00:00",
+  "commitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
   "assertions": [
     {
       "name": "baseline_reproduces_4404_c3",
@@ -18,29 +18,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 134,
   "computation": "triangle-bond-submodularity",
   "scriptFile": "triangle_bond_submodularity_probe.py",
-  "scriptHash": "d1ab530785ce",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "292fa0512109",
+  "scriptCommitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
   "precisionMetadata": {
-    "compute_dps": 30,
-    "output_dps": 30,
-    "guard_digits": 0,
-    "truncation_bound": "1e-30",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -56,18 +52,18 @@
       "flavour_derivation": "adjacent templates pin T=(p,n,n), ³He=(p,p,n) ⇒ 0↔2 is p–n",
       "results": {
         "T": {
-          "a·b (adjacent, #4404)": 0.07358940298715627,
-          "a·c (0↔1 × 0↔2 band)": 0.08470903056914206,
-          "b·c (1↔2 × 0↔2 band)": 0.052530457958065366,
-          "triple_ursell": -0.08464563348215882,
-          "c3_adjacent_MeV": -0.308043869440203
+          "a·b (adjacent, #4404)": "0.0735894029871559018537065764951945633310020641096791528544120",
+          "a·c (0↔1 × 0↔2 band)": "0.0847090305691416356241553304509096503332542603467998992452469",
+          "b·c (1↔2 × 0↔2 band)": "0.0525304579580651206989604865003581249627560705167563763646146",
+          "triple_ursell": "-0.0846456334821585019300555389670678439447138243382812828131225",
+          "c3_adjacent_MeV": "-0.308043869440201438985367252418304784850002502814625546898081"
         },
         "3He": {
-          "a·b (adjacent, #4404)": 0.06958181149164307,
-          "a·c (0↔1 × 0↔2 band)": 0.07653531973663213,
-          "b·c (1↔2 × 0↔2 band)": 0.05252783549545187,
-          "triple_ursell": -0.05710209723281069,
-          "c3_adjacent_MeV": -0.29126816612828726
+          "a·b (adjacent, #4404)": "0.0695818114916427476088645789853812909760035560922346422214495",
+          "a·c (0↔1 × 0↔2 band)": "0.0765353197366318209838971691718831431373750064893007004237092",
+          "b·c (1↔2 × 0↔2 band)": "0.0525278354954516517246649034354131165027003519086856754902477",
+          "triple_ursell": "-0.0571020972328106263902579356490863778668944513484443471230587",
+          "c3_adjacent_MeV": "-0.291268166128285938094883672816324062049272359474642769289643"
         }
       },
       "all_pairs_supermodular": "True",

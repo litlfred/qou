@@ -323,10 +323,13 @@ def main() -> int:
         },
         "all_pass": all_pass,
     }
-    WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "tl-gs-reduction", witness, script_path=__file__,
         output_dir=WITNESS.parent, start_time=_t0,
-    ).save({
+    )
+    for name, res in witness["checks"].items():
+        wb.add_assertion(name, res["pass"], True)
+    wb.save({
         "q0Anchor": "independent",
         "q0AnchorReason": (
             "Pure Temperley-Lieb combinatorics: normal-form words, planar "

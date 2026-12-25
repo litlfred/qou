@@ -255,7 +255,9 @@ theorem tildeIndex_eq_normalIdx {G : Set A} (hG : IsGroebnerBasis b G) :
 /-- **Theorem 2 of Leitner–Pawloski, unital case, any commutative ring `R`, any `A` free on a
 well-ordered monomial basis.** If `𝒢` is unital (Def. 5.2) and a Gröbner basis (Def. 5.1) then
 (2) `A = (𝒢) ⊕ Õ((𝒢))` and (1) `A / (𝒢) ≅ Õ((𝒢))`, a free `R`-module
-(`remainderModuleTilde_free`). -/
+(`remainderModuleTilde_free`).
+
+Cited result: arxiv-math-0409565v2#theorem:2 -/
 theorem theorem2_unital [Nontrivial R] {G : Set A} (hU : IsUnital b G)
     (hG : IsGroebnerBasis b G) :
     IsCompl (idealOf b G) (remainderModuleTilde b (idealOf b G : Set A)) ∧

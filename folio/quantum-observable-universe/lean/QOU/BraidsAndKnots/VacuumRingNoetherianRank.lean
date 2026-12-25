@@ -3,7 +3,7 @@ import QOU.BraidsAndKnots.FibreGrowthWeakPremises
 import QOU.BraidsAndKnots.VacuumRingCupHilbert
 
 /-!
-# Noetherian vacuum ring ⇒ fibre rank two: the cited chain, formalised step by step
+# Noetherian vacuum ring ⇒ fibre rank two: the growth argument, step by step
 
 Condition 3(b) of the quantum observable universe says the transcribed vacuum ring
 `A_E = R⟨x₁,…,xₙ⟩/(Σ E_ij x_i x_j)` is Noetherian. The literature proof that this forces `n = 2` has
@@ -11,19 +11,21 @@ three steps:
 
 1. **Koszul Hilbert identity** (Zhang 1998, Thm 0.1; Dubois-Violette–Launer): for invertible `E`,
    `A_E` is Koszul, Artin–Schelter regular of global dimension two, and its Hilbert series is
-   `1/(1 − n t + t²)`. Here: the named hypothesis `CupHilbert`, with an instance
-   `CupAlgebraHilbertInstance.cupHilbert` for an off-diagonal unit leading term.
+   `1/(1 − n t + t²)`. Here: the hypothesis `CupHilbert`. The identity is proved for an off-diagonal
+   unit leading term (`CupAlgebraHilbertInstance.cupHilbert`) and for every nondegenerate cup over
+   an algebraically closed field (`CupChangeOfGenerators.cupHilbert_hilb`).
 2. **Stephenson–Zhang** (Proc. AMS 125 (1997) 1593–1605, Thm 0.1): a connected graded Noetherian
-   algebra, finitely generated in degree one, has subexponential growth. Here: the named hypothesis
-   `NoetherianSubexp` (no instance yet).
+   algebra, finitely generated in degree one, has subexponential growth. Here: `NoetherianSubexp`,
+   proved for every graded algebra with free pieces of finite rank over a nontrivial commutative
+   ring (`MathlibExt.StephensonZhang.finrank_growth`, which is the field `subexp`).
 3. **The count**, proved here: subexponential growth plus the Hilbert identity force `n = 2`
    (`eq_two_of_noetherian`). Only "some degree `k` has rank below `2^k`" is used, through
    `FibreGrowthWeakPremises.exists_lt_two_pow_iff_eq_two`.
 
 The converse (`n = 2` gives ranks `k + 1`, hence subexponential growth) is `subexp_of_two`.
 
-What is still cited rather than proved here: steps 1 and 2. Step 1 at `n = 2` now has an instance,
-the PBW basis of the quantum plane (`QOU.BraidsAndKnots.QuantumPlaneCupHilbert.cupHilbert`). Over
+At `n = 2` step 1 is the PBW basis of the quantum plane
+(`QOU.BraidsAndKnots.QuantumPlaneCupHilbert.cupHilbert`). Over
 every nontrivial commutative ring the conclusion itself is proved with neither step:
 `CupAlgebra.le_two_of_isNoetherianRing` (`MathlibExt.CupAlgebraNotNoetherianAll`) shows that a
 left Noetherian cup algebra has `n ≤ 2`, by a module witness rather than growth. Ring-first: ranks
@@ -40,9 +42,9 @@ open QOU.BraidsAndKnots.VacuumRingCupHilbert
 def SubexpGrowth (a : ℕ → ℤ) : Prop :=
   ∀ b : ℕ, 2 ≤ b → ∃ K : ℕ, ∀ k, K ≤ k → a k < (b : ℤ) ^ k
 
-/-- **Named hypothesis (Stephenson–Zhang).** A Noetherian connected graded algebra generated in
-degree one, with graded ranks `a`, has subexponential growth. `Noeth` is the Noetherian property of
-the algebra in question. -/
+/-- **Stephenson–Zhang, for one algebra**: if the algebra is Noetherian (`Noeth`), its graded ranks
+`a` have subexponential growth. Proved in
+`MathlibExt.StephensonZhang.finrank_growth`. -/
 structure NoetherianSubexp (Noeth : Prop) (a : ℕ → ℤ) : Prop where
   subexp : Noeth → SubexpGrowth a
 
@@ -51,7 +53,7 @@ theorem exists_lt_two_pow_of_subexp {a : ℕ → ℤ} (h : SubexpGrowth a) : ∃
   obtain ⟨K, hK⟩ := h 2 le_rfl
   exact ⟨K, by exact_mod_cast hK K le_rfl⟩
 
-/-- **Noetherian vacuum ring ⇒ `n = 2`**, given the two cited steps as named hypotheses. -/
+/-- **Noetherian vacuum ring ⇒ `n = 2`**, given steps 1 and 2. -/
 theorem eq_two_of_noetherian {Noeth : Prop} {n : ℤ} {a : ℕ → ℤ}
     (hH : CupHilbert n a) (ha : ∀ k, 0 ≤ a k) (hSZ : NoetherianSubexp Noeth a) (hN : Noeth) :
     n = 2 :=

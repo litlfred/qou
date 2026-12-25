@@ -440,34 +440,153 @@ noncomputable def qFactReal (q : ℝ) (k : ℕ) : ℝ :=
 
     The bound follows from |∏(1+aₘ) - 1| ≤ exp(Σ|aₘ|) - 1 ≤ 2·Σ|aₘ|
     for small aₘ. -/
--- Mathlib gap; restriction k ≤ 4 (where qInt_ratio_bound_small covers
--- each factor) or a looser RHS constant would discharge this.
--- Ref: [mathas1999] §3.3
 
-/-- **q-factorial ratio bound — typeclass (Pattern 4).** -/
-class QFactRatioBound (q : ℝ) (_hq : q > 1) (_hq2 : q < 2) (k : ℕ) : Prop where
-  /-- Polynomial bound on the factorial perturbation. -/
-  bound : |qFactReal q k / (k.factorial : ℝ) - 1| ≤
-    (q - q⁻¹) ^ 2 * k * (k + 1) * (2 * k + 1) / 36
+/-- `m / (1 - t (m² - 1))` grows at least as fast as the recurrence `x_{m+1} = (2 + 6t) x_m - x_{m-1}`. -/
+theorem supersolution {t m : ℝ} (ht : 0 ≤ t) (hm : 1 ≤ m) (hD : 0 < 1 - t * ((m + 1) ^ 2 - 1)) :
+    (2 + 6 * t) * (m / (1 - t * (m ^ 2 - 1))) ≤
+      (m + 1) / (1 - t * ((m + 1) ^ 2 - 1)) + (m - 1) / (1 - t * ((m - 1) ^ 2 - 1)) := by
+  have hA : 0 < 1 - t * (m ^ 2 - 1) := by nlinarith
+  have hB : 0 < 1 - t * ((m - 1) ^ 2 - 1) := by nlinarith
+  rw [div_add_div _ _ hD.ne' hB.ne', ← mul_div_assoc, div_le_div_iff₀ hA (mul_pos hD hB)]
+  have key : ((m + 1) * (1 - t * ((m - 1) ^ 2 - 1)) + (1 - t * ((m + 1) ^ 2 - 1)) * (m - 1)) * (1 - t * (m ^ 2 - 1))
+      - (2 + 6 * t) * m * ((1 - t * ((m + 1) ^ 2 - 1)) * (1 - t * ((m - 1) ^ 2 - 1)))
+      = 2 * t * m * ((t * (m ^ 2 - 1)) * (4 + 3 * (1 - t * (m ^ 2 - 1))) + 15 * t - 6 * t * (1 - t * (m ^ 2 - 1)) + 9 * t ^ 2) := by
+    ring
+  have h1 : 0 ≤ t * (m ^ 2 - 1) := mul_nonneg ht (by nlinarith)
+  have h2 : 0 ≤ (t * (m ^ 2 - 1)) * (4 + 3 * (1 - t * (m ^ 2 - 1))) := mul_nonneg h1 (by linarith)
+  have h3 : 0 ≤ t * (t * (m ^ 2 - 1)) := mul_nonneg ht h1
+  have h4 : 0 ≤ (t * (m ^ 2 - 1)) * (4 + 3 * (1 - t * (m ^ 2 - 1))) + 15 * t - 6 * t * (1 - t * (m ^ 2 - 1)) + 9 * t ^ 2 := by
+    nlinarith [sq_nonneg t]
+  have h5 := mul_nonneg (mul_nonneg (mul_nonneg zero_le_two ht) (zero_le_one.trans hm)) h4
+  linarith
 
-/-- **Default instance for `k = 0`** — proved directly.
+/-- comparison of recurrences -/
+theorem recurrence_le {t : ℝ} (ht : 0 ≤ t) {u : ℕ → ℝ} (h0 : u 0 = 0) (h1 : u 1 = 1)
+    (hrec : ∀ m, u (m + 2) = (2 + 6 * t) * u (m + 1) - u m) (m : ℕ)
+    (hD : 0 < 1 - t * (((m : ℝ) + 1) ^ 2 - 1)) :
+    u (m + 1) ≤ (m + 1) / (1 - t * (((m : ℝ) + 1) ^ 2 - 1)) ∧
+      m / (1 - t * ((m : ℝ) ^ 2 - 1)) - u m ≤ (m + 1) / (1 - t * (((m : ℝ) + 1) ^ 2 - 1)) - u (m + 1) := by
+  induction m with
+  | zero => simp [h0, h1]
+  | succ m ih =>
+    push_cast at hD ⊢
+    have hm : (1:ℝ) ≤ (m:ℝ) + 1 := by have := m.cast_nonneg (α := ℝ); linarith
+    have hD' : 0 < 1 - t * (((m : ℝ) + 1) ^ 2 - 1) := by nlinarith
+    obtain ⟨i1, i2⟩ := ih hD'
+    have hs := supersolution ht hm hD
+    rw [add_sub_cancel_right] at hs
+    have hr := hrec m
+    have h6 : 0 ≤ 6 * t * ((m + 1) / (1 - t * (((m : ℝ) + 1) ^ 2 - 1)) - u (m + 1)) :=
+      mul_nonneg (by linarith) (by linarith)
+    constructor <;> linarith
+
+/-- `[m]_q / m` lies between `1` and `1 / (1 - h² (m² - 1) / 24)`, `h = q - 1/q`, as long as the
+denominator is positive. The recurrence `[m+2] = (q + 1/q) [m+1] - [m]` is compared with
+`supersolution`, for `6t = q + 1/q - 2 ≤ h²/4`. -/
+theorem qInt_mul_le (q : ℝ) (hq : q > 1) (m : ℕ)
+    (hm : (q - q⁻¹) ^ 2 * (((m : ℝ) + 1) ^ 2 - 1) < 24) :
+    qIntReal q (m + 1) * (1 - (q - q⁻¹) ^ 2 / 24 * (((m : ℝ) + 1) ^ 2 - 1)) ≤ m + 1 := by
+  have hq0 : 0 < q := by linarith
+  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hi : 0 < q⁻¹ := inv_pos.2 hq0
+  have hlt : q⁻¹ < 1 := (inv_lt_one₀ hq0).2 hq
+  have hd : q - q⁻¹ ≠ 0 := by linarith
+  have hs : 0 ≤ q + q⁻¹ - 2 := by nlinarith [sq_nonneg (q - 1)]
+  have hm0 : (0 : ℝ) ≤ m := m.cast_nonneg
+  have hM : 0 ≤ ((m : ℝ) + 1) ^ 2 - 1 := by nlinarith
+  have ht : (q + q⁻¹ - 2) / 6 ≤ (q - q⁻¹) ^ 2 / 24 := by nlinarith
+  have hle := mul_le_mul_of_nonneg_right ht hM
+  have hD : 0 < 1 - (q + q⁻¹ - 2) / 6 * (((m : ℝ) + 1) ^ 2 - 1) := by linarith
+  have hu : ∀ k, qIntReal q k = (q ^ k - q⁻¹ ^ k) / (q - q⁻¹) := fun k => by
+    unfold qIntReal; rw [dif_neg hq.ne']
+  have hrec : ∀ k, qIntReal q (k + 2) = (2 + 6 * ((q + q⁻¹ - 2) / 6)) * qIntReal q (k + 1) - qIntReal q k := fun k => by
+    rw [hu, hu, hu, ← mul_div_assoc, ← sub_div]; congr 1
+    linear_combination (q⁻¹ ^ k - q ^ k) * hqq
+  have h := (recurrence_le (div_nonneg hs (by norm_num)) (by rw [hu]; simp) (by rw [hu]; simp [hd]) hrec m hD).1
+  rw [le_div_iff₀ hD] at h
+  have hp := qInt_pos q hq (m + 1) (by omega)
+  nlinarith [mul_le_mul_of_nonneg_left hle hp.le]
+
+/-- `1 ≤ [k]_q!/k!` and `[k]_q!/k! · (1 - h² k(k+1)(2k+1)/144) ≤ 1`. -/
+theorem qFact_ratio_mul_le (q : ℝ) (hq : q > 1) (k : ℕ)
+    (hk : (q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) < 144) :
+    1 ≤ qFactReal q k / (k.factorial : ℝ) ∧
+      qFactReal q k / (k.factorial : ℝ) * (1 - (q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) / 144) ≤ 1 := by
+  have hh := sq_nonneg (q - q⁻¹)
+  generalize hH : (q - q⁻¹) ^ 2 = H at *
+  induction k with
+  | zero => simp [qFactReal]
+  | succ k ih =>
+    have hk0 : (0 : ℝ) ≤ k := k.cast_nonneg
+    push_cast at hk ⊢
+    have hk' : H * (k * (k + 1) * (2 * k + 1)) < 144 := by
+      refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left ?_ hh) hk; nlinarith [mul_nonneg hk0 hk0]
+    obtain ⟨i1, i2⟩ := ih hk'
+    have hm : H * (((k : ℝ) + 1) ^ 2 - 1) < 24 := by
+      by_contra hc; push_neg at hc
+      nlinarith [mul_nonneg hh hk0, mul_nonneg hh (mul_nonneg hk0 hk0), mul_nonneg hh (mul_nonneg hk0 (mul_nonneg hk0 hk0))]
+    have hr := qInt_mul_le q hq k (by rw [hH]; exact hm)
+    have hr1 := qInt_ratio_upper q hq (k + 1) (by omega)
+    rw [hH] at hr
+    push_cast at hr1
+    have hfac : qFactReal q (k + 1) / (((k + 1).factorial : ℕ) : ℝ) =
+        qFactReal q k / (k.factorial : ℝ) * (qIntReal q (k + 1) / (k + 1)) := by
+      unfold qFactReal; rw [Finset.prod_range_succ, Nat.factorial_succ]; push_cast
+      rw [mul_comm ((k : ℝ) + 1), mul_div_mul_comm]
+    rw [hfac]
+    have hr2 : qIntReal q (k + 1) / (k + 1) * (1 - H / 24 * (((k : ℝ) + 1) ^ 2 - 1)) ≤ 1 := by
+      rw [div_mul_eq_mul_div, div_le_one (by linarith)]; exact hr
+    generalize qFactReal q k / (k.factorial : ℝ) = F at *
+    generalize qIntReal q (k + 1) / ((k : ℝ) + 1) = r at *
+    refine ⟨one_le_mul_of_one_le_of_one_le i1 hr1, ?_⟩
+    set S := H * (k * (k + 1) * (2 * k + 1)) / 144 with hS
+    set y := H / 24 * (((k : ℝ) + 1) ^ 2 - 1) with hy
+    have hS0 : 0 ≤ S := by positivity
+    have hy0 : 0 ≤ y := mul_nonneg (by linarith) (by nlinarith)
+    have hle : 1 - H * ((k + 1) * (k + 1 + 1) * (2 * (k + 1) + 1)) / 144 ≤ (1 - S) * (1 - y) := by
+      have : 1 - H * ((k + 1) * (k + 1 + 1) * (2 * ((k:ℝ) + 1) + 1)) / 144 = 1 - S - y - H / 24 := by
+        rw [hS, hy]; ring
+      rw [this]; nlinarith [mul_nonneg hS0 hy0]
+    have hy1 : 0 ≤ 1 - y := by rw [hy]; linarith
+    calc F * r * _ ≤ F * r * ((1 - S) * (1 - y)) := mul_le_mul_of_nonneg_left hle (by nlinarith)
+      _ = (F * (1 - S)) * (r * (1 - y)) := by ring
+      _ ≤ 1 * 1 := mul_le_mul i2 hr2 (mul_nonneg (by linarith) hy1) zero_le_one
+      _ = 1 := one_mul 1
+
+/-- **q-factorial ratio bound for every `k`**, in the range `h² k(k+1)(2k+1) ≤ 108`, `h = q - 1/q`.
+Some such range is needed: at a fixed `q > 1` the ratio `[k]_q!/k!` outgrows every polynomial in `k`. -/
+theorem qFact_ratio_bound_of_small (q : ℝ) (hq : q > 1) (k : ℕ)
+    (hk : (q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) ≤ 108) :
+    |qFactReal q k / (k.factorial : ℝ) - 1| ≤ (q - q⁻¹) ^ 2 * k * (k + 1) * (2 * k + 1) / 36 := by
+  obtain ⟨h1, h2⟩ := qFact_ratio_mul_le q hq k (by linarith)
+  have h0 : 0 ≤ (q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) := by positivity
+  rw [abs_of_nonneg (by linarith), show (q - q⁻¹) ^ 2 * k * (k + 1) * (2 * k + 1) / 36
+    = 4 * ((q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) / 144) by ring]
+  generalize (q - q⁻¹) ^ 2 * (k * (k + 1) * (2 * k + 1)) = P at *
+  generalize qFactReal q k / (k.factorial : ℝ) = F at *
+  have hy : 0 < 1 - P / 144 := by linarith
+  have h3 : F ≤ 1 / (1 - P / 144) := (le_div_iff₀ hy).2 h2
+  have h4 : 1 / (1 - P / 144) ≤ 1 + 4 * (P / 144) := by rw [div_le_iff₀ hy]; nlinarith
+  linarith
+
+/-- **The case `k = 0`.**
     `qFactReal q 0` is the empty product `1`, and `0! = 1`, so
     `|1/1 - 1| = 0`. The RHS at `k = 0` is also `0` (the `* k`
     factor vanishes), so the bound `0 ≤ 0` holds by `le_refl`. -/
-instance qFactRatioBound_zero (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
-    QFactRatioBound q hq hq2 0 := by
-  refine ⟨?_⟩
+theorem qFactRatioBound_zero (q : ℝ) (_hq : q > 1) (_hq2 : q < 2) :
+    |qFactReal q 0 / ((0 : ℕ).factorial : ℝ) - 1| ≤
+      (q - q⁻¹) ^ 2 * (0 : ℕ) * ((0 : ℕ) + 1) * (2 * (0 : ℕ) + 1) / 36 := by
   unfold qFactReal
   simp
 
-/-- **Default instance for `k = 1`** — proved directly.
+/-- **The case `k = 1`.**
     `qFactReal q 1 = [1]_q = 1` (the q-factorial of 1 has only the
     `[1]_q = 1` factor), and `1! = 1`, so `|1/1 - 1| = 0`. The RHS
     is `(q-q⁻¹)² · 1 · 2 · 3 / 36 = (q-q⁻¹)²/6`, which is non-
     negative; bound holds. -/
-instance qFactRatioBound_one (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
-    QFactRatioBound q hq hq2 1 := by
-  refine ⟨?_⟩
+theorem qFactRatioBound_one (q : ℝ) (hq : q > 1) (_hq2 : q < 2) :
+    |qFactReal q 1 / ((1 : ℕ).factorial : ℝ) - 1| ≤
+      (q - q⁻¹) ^ 2 * (1 : ℕ) * ((1 : ℕ) + 1) * (2 * (1 : ℕ) + 1) / 36 := by
   have hq_ne_one : q ≠ 1 := ne_of_gt hq
   have hq_pos : q > 0 := by linarith
   have hq_inv_lt : q⁻¹ < 1 := by rwa [inv_lt_one₀ hq_pos]
@@ -485,16 +604,16 @@ instance qFactRatioBound_one (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
   -- Goal: 0 ≤ (q - q⁻¹)² * 1 * (1 + 1) * (2 * 1 + 1) / 36
   positivity
 
-/-- **Default instance for `k = 2`** — proved via `qInt_ratio_bound_m2`.
+/-- **The case `k = 2`**, for `1 < q < 2` — proved via `qInt_ratio_bound_m2`.
     `qFactReal q 2 = [1]_q · [2]_q = 1 · (q + q⁻¹) = q + q⁻¹`.
     Then `(q + q⁻¹)/2 - 1 = (q-1)²/(2q) ≥ 0`, and the RHS at
     `k = 2` is `(q-q⁻¹)² · 2 · 3 · 5 / 36 = 5(q-q⁻¹)²/6`. The
     inequality `(q-1)²/(2q) ≤ 5(q-q⁻¹)²/6` reduces (after cross-
     multiplication and the factorisation `(q-q⁻¹)² = (q-1)²(q+1)²/q²`)
     to `3q ≤ 5(q+1)²`, which holds for all `q > 0` by `nlinarith`. -/
-instance qFactRatioBound_two (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
-    QFactRatioBound q hq hq2 2 := by
-  refine ⟨?_⟩
+theorem qFactRatioBound_two (q : ℝ) (hq : q > 1) (_hq2 : q < 2) :
+    |qFactReal q 2 / ((2 : ℕ).factorial : ℝ) - 1| ≤
+      (q - q⁻¹) ^ 2 * (2 : ℕ) * ((2 : ℕ) + 1) * (2 * (2 : ℕ) + 1) / 36 := by
   have hq_ne_one : q ≠ 1 := ne_of_gt hq
   have hq_pos : q > 0 := by linarith
   have hq_ne : q ≠ 0 := ne_of_gt hq_pos
@@ -532,7 +651,7 @@ instance qFactRatioBound_two (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [sq_nonneg (q - 1), sq_nonneg (q + 1), hq_pos, sq_nonneg q]
 
-/-- **Default instance for `k = 3`** — proved via direct nlinarith.
+/-- **The case `k = 3`**, for `1 < q < 2` — proved via direct nlinarith.
 
     Setting `s := q + q⁻¹`, the q-factorial expansion gives:
     - `qFactReal q 3 = q³ + 2q + 2q⁻¹ + q⁻³ = s³ - s` (using
@@ -550,9 +669,9 @@ instance qFactRatioBound_two (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
 
     The bracket `s ≤ 13/6` follows from
     `(q - 3/2)(q - 2/3) ≤ 0 ⟹ 6q² - 13q + 6 ≤ 0 ⟹ q + 1/q ≤ 13/6`. -/
-instance qFactRatioBound_three (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
-    QFactRatioBound q hq hq2 3 := by
-  refine ⟨?_⟩
+theorem qFactRatioBound_three (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
+    |qFactReal q 3 / ((3 : ℕ).factorial : ℝ) - 1| ≤
+      (q - q⁻¹) ^ 2 * (3 : ℕ) * ((3 : ℕ) + 1) * (2 * (3 : ℕ) + 1) / 36 := by
   have hq_ne_one : q ≠ 1 := ne_of_gt hq
   have hq_pos : q > 0 := by linarith
   have hq_ne : q ≠ 0 := ne_of_gt hq_pos
@@ -615,18 +734,17 @@ instance qFactRatioBound_three (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
              hq_pos, hq_inv_pos]
 
 /-- **Unconditional q-factorial ratio bound for `k ≤ 3`.**
-    Discharges all four low-degree cases `k = 0, 1, 2, 3` directly from the
-    proved instances `qFactRatioBound_zero` through `qFactRatioBound_three`,
-    without assuming a self-projecting `[QFactRatioBound]` hypothesis. -/
+    The four cases `qFactRatioBound_zero` through `qFactRatioBound_three`, on the whole range
+    `1 < q < 2`; `qFact_ratio_bound_of_small` covers every `k` closer to `q = 1`. -/
 theorem qFact_ratio_bound (q : ℝ) (hq : q > 1) (hq2 : q < 2)
     (k : ℕ) (hk : k ≤ 3) :
     |qFactReal q k / (k.factorial : ℝ) - 1| ≤
     (q - q⁻¹) ^ 2 * k * (k + 1) * (2 * k + 1) / 36 := by
   interval_cases k
-  · exact (qFactRatioBound_zero q hq hq2).bound
-  · exact (qFactRatioBound_one q hq hq2).bound
-  · exact (qFactRatioBound_two q hq hq2).bound
-  · exact (qFactRatioBound_three q hq hq2).bound
+  · exact qFactRatioBound_zero q hq hq2
+  · exact qFactRatioBound_one q hq hq2
+  · exact qFactRatioBound_two q hq hq2
+  · exact qFactRatioBound_three q hq hq2
 
 /-! ## §3  q-hook formula perturbation -/
 
@@ -682,54 +800,31 @@ theorem qDim_geq_dim (q : ℝ) (_hq : q > 1)
 
     This means the q-Plancherel measure approximates the classical
     Plancherel measure within O(h²·k). -/
--- Real argument: w_q / w_cl = (d_q/dim)² × (k!/[k]!), bounded via
--- triangle inequality from qDim_ratio_bound and qFact_ratio_bound;
--- the latter requires `q < 2` for h²·k < 1 to hold throughout the
--- relevant range. Pattern 4 typeclass form: per-instance witness
--- with explicit semantic-link hypotheses (`h_link`, `h_dq`, `h_fact`).
 -- Ref: [mathas1999] §3.3
 
-/-- **Wedderburn-weight perturbation — typeclass (Pattern 1 + 4).**
-    Tight per-instance bound with the semantic link
-    `w_q / w_cl = (d_q/dim)² × (k!/[k]!)` made explicit. -/
-class WedderburnWeightPerturbation
-    (q : ℝ) (_hq : q > 1) (_hq2 : q < 2)
-    (k : ℕ) (h_sq : ℝ) (_hh : h_sq = (q - q⁻¹) ^ 2)
-    (w_q w_cl : ℝ) (_hw : w_cl > 0)
-    (dq_ratio fact_ratio : ℝ)
-    (_h_link : w_q / w_cl = dq_ratio ^ 2 * fact_ratio)
-    (_h_dq : |dq_ratio - 1| ≤ h_sq * k / 6)
-    (_h_fact : |fact_ratio - 1| ≤ h_sq * k / 6) : Prop where
-  /-- Triangle-inequality bound on the weight ratio. -/
-  bound : |w_q / w_cl - 1| ≤ 3 * h_sq * k / 3
-
-/-- **Default instance for `k = 0`** — proved directly.
-    At `k = 0`, the perturbation hypotheses force
-    `dq_ratio = fact_ratio = 1` (since `|x - 1| ≤ 0` forces `x = 1`).
-    Then `h_link` gives `w_q / w_cl = 1² · 1 = 1`, so the LHS
-    `|1 - 1| = 0` and the RHS `3 * h_sq * 0 / 3 = 0` agree. -/
-instance wedderburnWeightPerturbation_zero
-    (q : ℝ) (hq : q > 1) (hq2 : q < 2)
-    (h_sq : ℝ) (hh : h_sq = (q - q⁻¹) ^ 2)
-    (w_q w_cl : ℝ) (hw : w_cl > 0)
-    (dq_ratio fact_ratio : ℝ)
-    (h_link : w_q / w_cl = dq_ratio ^ 2 * fact_ratio)
-    (h_dq : |dq_ratio - 1| ≤ h_sq * ((0 : ℕ) : ℝ) / 6)
-    (h_fact : |fact_ratio - 1| ≤ h_sq * ((0 : ℕ) : ℝ) / 6) :
-    WedderburnWeightPerturbation q hq hq2 0 h_sq hh
-      w_q w_cl hw dq_ratio fact_ratio h_link h_dq h_fact := by
-  refine ⟨?_⟩
-  -- |dq_ratio - 1| ≤ 0 forces dq_ratio = 1 (over ℝ)
-  have h_dq_eq : dq_ratio = 1 := by
-    have hbound : |dq_ratio - 1| ≤ 0 := by simpa using h_dq
-    have h_eq : dq_ratio - 1 = 0 := abs_eq_zero.mp (le_antisymm hbound (abs_nonneg _))
-    linarith
-  have h_fact_eq : fact_ratio = 1 := by
-    have hbound : |fact_ratio - 1| ≤ 0 := by simpa using h_fact
-    have h_eq : fact_ratio - 1 = 0 := abs_eq_zero.mp (le_antisymm hbound (abs_nonneg _))
-    linarith
-  rw [h_link, h_dq_eq, h_fact_eq]
-  simp
+/-- **Wedderburn-weight perturbation.** If `w_q / w_cl = (d_q/dim)² · (k!/[k]_q!)` and both factors are
+within `h² k / 6` of `1`, then the weight ratio is within `h² k` of `1`, as long as `h² k ≤ 4`. Some such
+range is needed, because the left side can grow like `(h² k)³`. -/
+theorem wedderburn_weight_perturbation (k : ℕ) (h_sq : ℝ) (hk : h_sq * k ≤ 4)
+    (w_q w_cl dq_ratio fact_ratio : ℝ) (h_link : w_q / w_cl = dq_ratio ^ 2 * fact_ratio)
+    (h_dq : |dq_ratio - 1| ≤ h_sq * k / 6) (h_fact : |fact_ratio - 1| ≤ h_sq * k / 6) :
+    |w_q / w_cl - 1| ≤ h_sq * k := by
+  rw [h_link]
+  have hx0 := (abs_nonneg _).trans h_dq
+  generalize h_sq * k = x at *
+  have hd : |dq_ratio| ≤ 1 + x / 6 := by
+    calc |dq_ratio| = |1 + (dq_ratio - 1)| := by rw [add_sub_cancel]
+      _ ≤ |(1:ℝ)| + |dq_ratio - 1| := abs_add_le _ _
+      _ ≤ 1 + x / 6 := by rw [abs_one]; linarith
+  have h1 : |dq_ratio ^ 2 * (fact_ratio - 1)| ≤ (1 + x / 6) ^ 2 * (x / 6) := by
+    rw [abs_mul, abs_pow]; gcongr
+  have h2 : |(dq_ratio + 1) * (dq_ratio - 1)| ≤ (1 + x / 6 + 1) * (x / 6) := by
+    rw [abs_mul]; gcongr
+    exact (abs_add_le _ _).trans (by rw [abs_one]; linarith)
+  calc |dq_ratio ^ 2 * fact_ratio - 1|
+      = |dq_ratio ^ 2 * (fact_ratio - 1) + (dq_ratio + 1) * (dq_ratio - 1)| := by congr 1; ring
+    _ ≤ (1 + x / 6) ^ 2 * (x / 6) + (1 + x / 6 + 1) * (x / 6) := (abs_add_le _ _).trans (add_le_add h1 h2)
+    _ ≤ x := by nlinarith [mul_nonneg hx0 (sub_nonneg.2 hk), mul_nonneg hx0 (mul_nonneg hx0 (sub_nonneg.2 hk))]
 
 /-! ## §5  Convergence rate -/
 
@@ -766,7 +861,8 @@ theorem convergence_constant_H3 (q : ℝ) (hq : q > 1) :
 /-! ### Removed 2026-08-30 — self-assuming projections
 
 - `wedderburn_weight_perturbation` — body was `hi.bound`: the conclusion was the projected
-  field verbatim, so the declaration restated its own hypothesis.
+  field verbatim, so the declaration restated its own hypothesis. (Proved since, with the range
+  `h² k ≤ 4` it needs, under the same name in §4; the class is gone.)
 - `convergence_rate` — body was `hi.bound`: the conclusion was the projected
   field verbatim, so the declaration restated its own hypothesis.
 

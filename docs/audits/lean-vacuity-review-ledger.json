@@ -206,7 +206,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/MetallicLPIdentities.lean::delta_silver_hecke_scalar::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BringsSurface/MetallicLPIdentities.lean::delta_silver_hecke_scalar::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 110,
@@ -217,7 +217,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/PvsNPQou.lean::QOU.AlgebraicSubstrate.PvsNPQou::proof-carrier-inhabited-by-probe": {
+    "folio/quantum-observable-universe/lean/QOU/BringsSurface/PvsNPQou.lean::QOU.AlgebraicSubstrate.PvsNPQou::proof-carrier-inhabited-by-probe": {
       "category": "proof-carrier-inhabited-by-probe",
       "pattern": "lean-inhabited-no-hypotheses",
       "line": 52,
@@ -226,7 +226,7 @@
       "agent_note": "Lean inhabits this carrier with no hypotheses, so it asserts nothing, and unlike the @marker cases it does not say so. Evidence per-carrier in docs/audits/vacuous-prop-carrier-baseline.json; the five in AlgebraicSubstrate/ConditionalClasses.lean are beaned individually under qou-rq9n. Fix is AUTHORIAL: encode the real statement. Demoting the instance alone leaves a carrier that still asserts nothing.",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/AlphaEM/FormLadderAnchorDominance.lean::writheTorus_not_symm::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/FormLadderAnchorDominance.lean::writheTorus_not_symm::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 175,
@@ -237,7 +237,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/AppendixSurreals/B1TorusKnotRowsTheorem.lean::B1TorusKnotRowsContext::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/Observations/B1TorusKnotRowsTheorem.lean::B1TorusKnotRowsContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 18,
@@ -252,7 +252,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/AppendixSurreals/ClassicalLimitStpart.lean::classical_limit_eq_stpart::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Observations/ClassicalLimitStpart.lean::classical_limit_eq_stpart::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 65,
@@ -305,7 +305,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/ConfinedKnotBinding.lean::dq_sym_sq_eq_dq_alt_sq::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/ConfinedKnotBinding.lean::dq_sym_sq_eq_dq_alt_sq::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 91,
@@ -316,7 +316,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/DilogarithmArchimedeanLimit.lean::faddeev_limit_at_zero::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean::faddeev_limit_at_zero::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 98,
@@ -327,7 +327,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/EHartreeTraceRatio.lean::em_channel_forced_to_two_two::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/EHartreeTraceRatio.lean::em_channel_forced_to_two_two::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 240,
@@ -337,7 +337,7 @@
       "evidence": "Genuine finite verification: filters the three partitions of 4 induced from the covalent pair by self-conjugacy and gets [[2,2]]. Decidable enumeration, legitimately discharged by decide, and the docstring is careful (\"does not close the conjecture\").",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/EmSpectralCompleteness.lean::hecke_minimal_polynomial_splits::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/EmSpectralCompleteness.lean::hecke_minimal_polynomial_splits::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 87,
@@ -348,7 +348,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/HodgeWeilRealStructure.lean::c_ne_F_on_witness::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/HodgeWeilRealStructure.lean::c_ne_F_on_witness::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 138,
@@ -359,7 +359,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicIsometryReflection.lean::dH_verticalReflection::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicIsometryReflection.lean::dH_verticalReflection::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 87,
@@ -387,7 +387,7 @@
       "evidence": "`def jetPivots : N -> Q x Q x Q := fun _ => (1/4, 2, 1/8)` DISCARDS its argument, so `jetPivots 3` is the same hand-entered triple as `jetPivots n` for every n. The docstring calls it \"the actual elimination determinant of the canonical Markov-trace jet-Jacobian\" and the theorem `eliminationDet (jetPivots 3) != 0` then verifies (1/4)*2*(1/8) != 0 by norm_num. Nothing connects the pivots to a Jacobian; the order-3 rank claim is not what is proved.",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/MassTowerOpenProblemsClasses.lean::brane_tower_finite::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/MassTowerOpenProblemsClasses.lean::brane_tower_finite::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 205,
@@ -404,7 +404,7 @@
       "disposition": "restate-to-derive-or-demote",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/MassTowerOpenProblemsClasses.lean::term7_structural::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/MassTowerOpenProblemsClasses.lean::term7_structural::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 71,
@@ -433,7 +433,7 @@
       "disposition": "restate-to-derive-or-demote",
       "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PerLoopMeasureShadowAssembly.lean::kl_eigenvalue_at_one_eq_pairCount::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/PerLoopMeasureShadowAssembly.lean::kl_eigenvalue_at_one_eq_pairCount::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 70,
@@ -444,7 +444,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/QHookBound.lean::qFact_ratio_bound::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHookBound.lean::qFact_ratio_bound::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 608,
@@ -456,7 +456,7 @@
       "disposition": "accessor-idiom-legit",
       "stale_prev_verdict": "needs-agent"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/QHookBound.lean::qInt_ratio_bound_small::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHookBound.lean::qInt_ratio_bound_small::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 415,
@@ -517,7 +517,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/metallic_character_knot.lean::metallic_character_knot::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/metallic_character_knot.lean::metallic_character_knot::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 43,
@@ -535,7 +535,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/noble_gas_characterization.lean::noble_gas_characterization::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/noble_gas_characterization.lean::noble_gas_characterization::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 60,
@@ -553,7 +553,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/ArchimedeanUniverse/s5_bring_hodge_depth.lean::multiplicity_W_in_H1::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/s5_bring_hodge_depth.lean::multiplicity_W_in_H1::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 85,
@@ -564,7 +564,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/BraidLinkTypes.lean::closure2_jones_at_one_sigma_sq_eq_neg_two::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BraidLinkTypes.lean::closure2_jones_at_one_sigma_sq_eq_neg_two::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 185,
@@ -575,7 +575,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/BraidLinkTypes.lean::jonesAtOne_doubleHopf_eq_four::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BraidLinkTypes.lean::jonesAtOne_doubleHopf_eq_four::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 175,
@@ -617,7 +617,7 @@
       "agent_note": "Lean inhabits this carrier with no hypotheses, so it asserts nothing, and unlike the @marker cases it does not say so. Evidence per-carrier in docs/audits/vacuous-prop-carrier-baseline.json; the five in AlgebraicSubstrate/ConditionalClasses.lean are beaned individually under qou-rq9n. Fix is AUTHORIAL: encode the real statement. Demoting the instance alone leaves a carrier that still asserts nothing.",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/CrystalRMatrixSubLemma.lean::axkia_pole_T_2_9::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CrystalRMatrixSubLemma.lean::axkia_pole_T_2_9::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "kernel-defeq",
       "line": 0,
@@ -635,7 +635,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/CrystalRMatrixSubLemma.lean::axkia_pole_product::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CrystalRMatrixSubLemma.lean::axkia_pole_product::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "kernel-defeq",
       "line": 0,
@@ -653,7 +653,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/CrystalRMatrixSubLemma.lean::inter_nucleon_interface_pole::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CrystalRMatrixSubLemma.lean::inter_nucleon_interface_pole::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "kernel-defeq",
       "line": 0,
@@ -671,7 +671,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/DeltaLambdaSignRule.lean::habiroLeadingCoeff_eq::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaSignRule.lean::habiroLeadingCoeff_eq::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 420,
@@ -682,7 +682,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/DepthStratifiedFrobeniusReciprocity.lean::chirality_ideal_4_1_value::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/DepthStratifiedFrobeniusReciprocity.lean::chirality_ideal_4_1_value::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 148,
@@ -713,7 +713,7 @@
       "stale_prev_verdict": "genuine",
       "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean::gb_residue_spectral_sum::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean::gb_residue_spectral_sum::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 114,
@@ -749,7 +749,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/IdentityIContentDecomposition.lean::idB_verified_le12::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/IdentityIContentDecomposition.lean::idB_verified_le12::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 988,
@@ -759,7 +759,7 @@
       "evidence": "Genuine kernel verification of the Plancherel content-square identity Sum_{lam|-n} dim(lam)^2 * Sum_c c^2 = n! * C(n,2) for all n <= 12. Real decidable computation; the docstring is explicit that the general-n case awaits a Lean hook-length formula.",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/JHopfQOneProvenance.lean::jonesHopf_atOne::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JHopfQOneProvenance.lean::jonesHopf_atOne::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 98,
@@ -777,7 +777,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/JHopfQOneProvenance.lean::jonesHopf_provenance::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JHopfQOneProvenance.lean::jonesHopf_provenance::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 118,
@@ -806,7 +806,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/LevelSufficiency.lean::LevelSufficiency::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LevelSufficiency.lean::LevelSufficiency::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 112,
@@ -835,7 +835,7 @@
       "evidence": "Self-assuming projection. The structure `OperatorSelectionLP` carries field `duality_gap` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim. A projection like this is the legitimate Mathlib accessor idiom ONLY when something builds the bundle; `OperatorSelectionLP` is never inhabited anywhere in the corpus (no def/abbrev/instance/example produces one), so the declaration is a restatement presented as a result, quantified over a hypothesis nobody has exhibited. Fix: construct a witness instance and prove the property there, or drop the pseudo-theorem and project the field at use sites. Detected by the type-match pass; the name gate missed it because `duality_gap` is outside CONCLUSION_FIELD.",
       "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovConventionSeparation.lean::markovZC_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HeckeTemperleyLieb/MarkovConventionSeparation.lean::markovZC_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 120,
@@ -868,7 +868,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovParameterRecursion.lean::markovParamCoeff_four::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovParameterRecursion.lean::markovParamCoeff_four::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 81,
@@ -879,7 +879,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovParameterRecursion.lean::markovParamCoeff_three::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovParameterRecursion.lean::markovParamCoeff_three::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 77,
@@ -890,7 +890,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovParameterRecursion.lean::markovParamCoeff_two::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovParameterRecursion.lean::markovParamCoeff_two::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 73,
@@ -901,7 +901,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/QBetaWenzlDecomposition.lean::q_beta_c3_wenzl_decomposition_exact::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaWenzlDecomposition.lean::q_beta_c3_wenzl_decomposition_exact::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 35,
@@ -912,7 +912,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/QRogersPentagonArchimedean.lean::rogersAlphaBeta_at_zero::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/QRogersPentagonArchimedean.lean::rogersAlphaBeta_at_zero::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 163,
@@ -948,7 +948,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/ShellClosureStability.lean::shell_closure_monotone::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ShellClosureStability.lean::shell_closure_monotone::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 135,
@@ -966,7 +966,7 @@
       "disposition": "restate-to-derive-or-demote",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/Sigma1CubedSeifertTessellation.lean::seifertEuler_eq_neg_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Sigma1CubedSeifertTessellation.lean::seifertEuler_eq_neg_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 49,
@@ -977,7 +977,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/Sigma1CubedSeifertTessellation.lean::seifert_euler_relation::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Sigma1CubedSeifertTessellation.lean::seifert_euler_relation::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 64,
@@ -987,7 +987,7 @@
       "evidence": "`seifertDisks := 2`, `seifertBands := 3`, `boundaryComponents := 1`, `seifertGenus := 1` are all hand-entered Int literals, so `seifertEuler = 2 - 2*seifertGenus - boundaryComponents` is `-1 = -1` by decide and CANNOT fail. The docstring asserts the opposite: \"This is the genuine check (had the cell count been wrong, this would fail).\" Nothing derives the cell counts from sigma_1^3.",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/Sigma1CubedSeifertTessellation.lean::symmetrizedSeifertDet_eq_three::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Sigma1CubedSeifertTessellation.lean::symmetrizedSeifertDet_eq_three::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 113,
@@ -998,7 +998,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/WLambdaDefectClosedForm.lean::twoM_content_decomposition::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/WLambdaDefectClosedForm.lean::twoM_content_decomposition::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 69,
@@ -1016,7 +1016,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/e_infinity_identifications.lean::e_infinity_identifications::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/e_infinity_identifications.lean::e_infinity_identifications::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 97,
@@ -1034,7 +1034,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/geom_universality.lean::geom_universality::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/geom_universality.lean::geom_universality::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 68,
@@ -1052,7 +1052,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/three_parameters_wedderburn.lean::three_parameters_wedderburn::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/three_parameters_wedderburn.lean::three_parameters_wedderburn::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 33,
@@ -1063,7 +1063,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/volume_perturbation.lean::qIntSym_zero::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/volume_perturbation.lean::qIntSym_zero::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 46,
@@ -1074,7 +1074,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/volume_perturbation.lean::volume_perturbation::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/volume_perturbation.lean::volume_perturbation::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 73,
@@ -1092,7 +1092,7 @@
       "source": "agent adjudication, bean qou-metc item 3 (corpus-wide ledger seeding)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Braiding/HeckeGenPolyReduction.lean::heckeAB_cons::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeGenPolyReduction.lean::heckeAB_cons::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 56,
@@ -1103,7 +1103,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Braiding/non_self_intersection.lean::non_self_intersection::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/non_self_intersection.lean::non_self_intersection::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 44,
@@ -1121,7 +1121,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BorromeanTraceConventionSplit.lean::conventionD_ne_conventionC::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BorromeanTraceConventionSplit.lean::conventionD_ne_conventionC::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 151,
@@ -1186,7 +1186,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QIntegerAlexanderTorus.lean::alexanderTorus2_succ::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QCalculus/QIntegerAlexanderTorus.lean::alexanderTorus2_succ::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 99,
@@ -1197,7 +1197,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QIntegerAlexanderTorus.lean::framedQInt_sub_eq_zero_iff_alexander_root::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QCalculus/QIntegerAlexanderTorus.lean::framedQInt_sub_eq_zero_iff_alexander_root::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 175,
@@ -1274,7 +1274,7 @@
       "tier": "major",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/lagrange_resolvent_transform.lean::lagrange_resolvent_transform_equivariance::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/lagrange_resolvent_transform.lean::lagrange_resolvent_transform_equivariance::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 72,
@@ -1292,7 +1292,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Eightfold/DecupletEqualSpacing.lean::decuplet_casimir_is_affine_in_hypercharge::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/EightfoldWay/DecupletEqualSpacing.lean::decuplet_casimir_is_affine_in_hypercharge::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 208,
@@ -1303,7 +1303,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Eightfold/FlavourColourDiscriminator.lean::colour_eq_flavour_data::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/EightfoldWay/FlavourColourDiscriminator.lean::colour_eq_flavour_data::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 88,
@@ -1530,7 +1530,7 @@
       "evidence": "SHARPEST CATCH OF THE AUDIT. `def eigenspace_dim (twice_j : N) : N := (twice_j + 1)^2`, and `theorem quantum_peter_weyl_completeness : forall twice_j, eigenspace_dim twice_j = (twice_j + 1)^2 := by intro twice_j; rfl` unfolds that definition -- it is literally x = x. Kernel-confirmed defeq_collapse=true, value_is_rfl=true, local_only=true. The docstring states the REAL Peter-Weyl content ('The matrix coefficients {D^j_{mn}} form a complete orthonormal basis of L^2(A)'), attributes it to Tannaka-Krein reconstruction, and cites [woronowicz1987] 10.1007/BF01219077 -- none of which appears in the statement. It also says verbatim 'This is an axiom of the formalization' while being declared a THEOREM. That is the AGENTS.md 1a audit-dodge shape by its own words: a docstring saying 'stated as an opaque axiom' beside a `theorem ... := by rfl` is STRICTLY WORSE than an `axiom`, because an axiom is visible to `#print axioms` and this is not. Same shape bean qou-wcff documented for genus-filtration-ideal. Honest dispositions per AGENTS.md 1a: prove the real completeness statement, state it with `sorry` + `-- Ref: [woronowicz1987]`, or declare it an `axiom` so the axiom audit can see it.",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Hecke/ClosedFormInterfaceFactors.lean::heckeH_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ClosedFormInterfaceFactors.lean::heckeH_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 415,
@@ -1541,7 +1541,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Hecke/H3Wedderburn.lean::wedderburn_dim_three::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/H3Wedderburn.lean::wedderburn_dim_three::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 81,
@@ -1552,7 +1552,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Hecke/H3Wedderburn.lean::wedderburn_dim_three_eq_factorial::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/H3Wedderburn.lean::wedderburn_dim_three_eq_factorial::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 86,
@@ -1579,7 +1579,7 @@
       },
       "source": "agent:W8-session_01VQDpPeHYJSSw93f8BpmnnY 2026-11-20T09:00:00Z PR #8533"
     },
-    "folio/quantum-observable-universe/lean/QOU/Infra/Polylogarithm.lean::beta3_via_class::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/MathlibExt/Polylogarithm.lean::beta3_via_class::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 157,
@@ -1627,7 +1627,7 @@
       "stale_prev_verdict": "legit",
       "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
-    "folio/quantum-observable-universe/lean/QOU/Interactions/GramMatrixH3Symbolic.lean::gramEntryD_zero_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/GramMatrixH3Symbolic.lean::gramEntryD_zero_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 644,
@@ -1638,7 +1638,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Interactions/TrefoilVanishing.lean::b3_nf_wedderburn_uniqueness::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/TrefoilVanishing.lean::b3_nf_wedderburn_uniqueness::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 131,
@@ -1648,7 +1648,7 @@
       "evidence": "Statement is `b3_nf_coefficients 5 = 0`, reading off entry 5 of a hand-entered 6-element table whose fifth line is literally `| 5 => 0  -- e- = 0 EXACTLY`. The name claims uniqueness of the H3(q) normal form under Wedderburn-Artin; the proof is a table lookup.",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Interactions/TrefoilVanishing.lean::unit2_nf_hecke_reduction::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/TrefoilVanishing.lean::unit2_nf_hecke_reduction::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 264,
@@ -1703,7 +1703,7 @@
         "agent_model": "claude-opus-5"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::borromean_crossing_minimal::proof-no-decide-masking": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::borromean_crossing_minimal::proof-no-decide-masking": {
       "category": "proof-no-decide-masking",
       "pattern": "native_decide",
       "line": 267,
@@ -1720,7 +1720,7 @@
         "agent_date": "2026-08-21"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::delta_mul_jonesFigureEight::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::delta_mul_jonesFigureEight::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 300,
@@ -1731,7 +1731,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::delta_mul_jonesTorus819::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::delta_mul_jonesTorus819::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 497,
@@ -1742,7 +1742,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::delta_mul_jonesTrefoil::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::delta_mul_jonesTrefoil::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 363,
@@ -1753,7 +1753,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::delta_sq_mul_jonesHopf::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::delta_sq_mul_jonesHopf::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 433,
@@ -1764,7 +1764,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::figure_eight_knot_nontrivial::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::figure_eight_knot_nontrivial::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 329,
@@ -1775,7 +1775,7 @@
       "tier": "CRITICAL",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::hopf_link_nontrivial::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::hopf_link_nontrivial::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 461,
@@ -1786,7 +1786,7 @@
       "tier": "CRITICAL",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::jones_figureEight_value::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::jones_figureEight_value::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 307,
@@ -1797,7 +1797,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::jones_hopf_value::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::jones_hopf_value::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 439,
@@ -1808,7 +1808,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::jones_torus819_value::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::jones_torus819_value::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 505,
@@ -1819,7 +1819,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::jones_trefoil_value::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::jones_trefoil_value::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 370,
@@ -1830,7 +1830,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::torus819_knot_nontrivial::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::torus819_knot_nontrivial::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 522,
@@ -1841,7 +1841,7 @@
       "tier": "CRITICAL",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Knots/KauffmanTL3.lean::trefoil_knot_nontrivial::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean::trefoil_knot_nontrivial::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 390,
@@ -1921,7 +1921,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Machinery/HeckeTowerBasicConstruction.lean::smul_jonesIdempotent::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeTowerBasicConstruction.lean::smul_jonesIdempotent::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 70,
@@ -1932,7 +1932,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mass/BindingEigenfunctionTwoTier.lean::D4_habiro_factor::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/BindingEigenfunctionTwoTier.lean::D4_habiro_factor::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 138,
@@ -1960,7 +1960,7 @@
       },
       "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mass/HeckeTowerMackey.lean::level2_gram::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeTowerMackey.lean::level2_gram::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 104,
@@ -1971,7 +1971,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mass/HeckeTowerMackey.lean::mackey_level2::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeTowerMackey.lean::mackey_level2::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 93,
@@ -1982,7 +1982,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/MassEndomorphism/ZHabiroCauchy.lean::truncSection_zHabiroLimit::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/ZHabiroCauchy.lean::truncSection_zHabiroLimit::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 792,
@@ -2054,7 +2054,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mathlib/PermutationEnumeration.lean::lengthFn4_for_h3_to_h4_at_six::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/MathlibExt/PermutationEnumeration.lean::lengthFn4_for_h3_to_h4_at_six::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 520,
@@ -2065,7 +2065,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mathlib/WenzlBridgeConcrete.lean::dim_q_squares_sum_two::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean::dim_q_squares_sum_two::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 92,
@@ -2080,7 +2080,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Mathlib/WenzlBridgeConcrete.lean::dimqPartition31_eq_dimqPartition211::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean::dimqPartition31_eq_dimqPartition211::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 315,
@@ -2091,7 +2091,7 @@
       "tier": "kernel-cluster",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/Mathlib/WenzlBridgeConcrete.lean::dimqPartition4_eq_dimqPartition1111::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean::dimqPartition4_eq_dimqPartition1111::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 319,
@@ -2102,7 +2102,7 @@
       "tier": "kernel-cluster",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/QIntegerFactorial.lean::qFactorial_succ::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QIntegerFactorial.lean::qFactorial_succ::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 84,
@@ -2117,7 +2117,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/QIntegerFactorial.lean::qInt_eq_canonical::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QIntegerFactorial.lean::qInt_eq_canonical::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 45,
@@ -2128,7 +2128,7 @@
       "tier": "cross-detector",
       "source": "scripts/lean/BorrowedNameKernel.lean + scripts/lean-definition-collapsed-audit.py (beans qou-0avp, qou-k9yt)"
     },
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/QPartitionCombinatorics.lean::qSchur_H2_content_bridge::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QPartitionCombinatorics.lean::qSchur_H2_content_bridge::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 829,
@@ -2157,7 +2157,7 @@
       "stale_prev_verdict": "genuine",
       "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
-    "folio/quantum-observable-universe/lean/QOU/Molecular/shell_filling_rule.lean::shell_filling_rule::proof-docstring-sorry-mismatch": {
+    "folio/quantum-observable-universe/lean/QOU/Observations/shell_filling_rule.lean::shell_filling_rule::proof-docstring-sorry-mismatch": {
       "category": "proof-docstring-sorry-mismatch",
       "pattern": "doc-claims-sorry-body-has-none",
       "line": 171,
@@ -2175,7 +2175,7 @@
       },
       "stale_prev_verdict": "advisory"
     },
-    "folio/quantum-observable-universe/lean/QOU/Optimization/AngleStructureFeasibility.lean::exists_angleStructure_of_expansion::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Observations/AngleStructureFeasibility.lean::exists_angleStructure_of_expansion::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 173,
@@ -2192,7 +2192,7 @@
       },
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)"
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/FrobeniusPositivityPredicate.lean::frobPos_zero::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/FrobeniusPositivityPredicate.lean::frobPos_zero::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 104,
@@ -2207,7 +2207,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/MesonOperatorSelectionT3.lean::selectionInput_injective::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/MesonOperatorSelectionT3.lean::selectionInput_injective::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 127,
@@ -2222,7 +2222,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean::confinement_frobenius_reciprocity::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/confinement_frobenius_reciprocity.lean::confinement_frobenius_reciprocity::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 111,
@@ -2240,7 +2240,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/four_term_pair_nucleon.lean::four_term_pair_nucleon::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/four_term_pair_nucleon.lean::four_term_pair_nucleon::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 118,
@@ -2258,7 +2258,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/lp_dual_stability.lean::lp_dual_stability::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/lp_dual_stability.lean::lp_dual_stability::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 92,
@@ -2276,7 +2276,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/parity_regime_selection.lean::parity_regime_selection::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Confinement/parity_regime_selection.lean::parity_regime_selection::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 70,
@@ -2294,7 +2294,7 @@
       },
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/ProofHygiene/SelfAssumingContexts.lean::decoy_premise_irrelevant::proof-no-trivial-true": {
+    "folio/quantum-observable-universe/lean/QOU/Core/SelfAssumingContexts.lean::decoy_premise_irrelevant::proof-no-trivial-true": {
       "category": "proof-no-trivial-true",
       "pattern": "exists-true-tautology",
       "line": 214,
@@ -2312,7 +2312,7 @@
       "source": "agent adjudication, bean qou-metc item 3 (corpus-wide ledger seeding)",
       "stale_prev_verdict": "legit"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/AdjointIndexSetM3.lean::adjoint_palindromic::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/AdjointIndexSetM3.lean::adjoint_palindromic::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 105,
@@ -2327,7 +2327,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/AdjointIndexSetM3.lean::min_max_pair_reconstructs_datum::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/AdjointIndexSetM3.lean::min_max_pair_reconstructs_datum::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 205,
@@ -2342,7 +2342,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/ChiralityGradedCount.lean::dtSplit41_amphichiral::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ChiralityGradedCount.lean::dtSplit41_amphichiral::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 157,
@@ -2357,7 +2357,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/ChiralityGradedCount.lean::dtSplit41_eq::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ChiralityGradedCount.lean::dtSplit41_eq::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 161,
@@ -2372,7 +2372,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/ChiralityGradedCount.lean::dtSplit52_chiral_grading::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ChiralityGradedCount.lean::dtSplit52_chiral_grading::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 152,
@@ -2387,7 +2387,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/ConventionDAdmissibleRoots.lean::wtNumer_eq_zero_iff::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ConventionDAdmissibleRoots.lean::wtNumer_eq_zero_iff::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 79,
@@ -2402,7 +2402,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/DTBehrendParityObstruction.lean::dtCount_single::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/DTBehrendParityObstruction.lean::dtCount_single::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 145,
@@ -2417,7 +2417,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/Driver14CharacterVarietyDTMenu.lean::dtDatum_fiveTwo_two_distinct::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/Driver14CharacterVarietyDTMenu.lean::dtDatum_fiveTwo_two_distinct::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 152,
@@ -2432,7 +2432,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/Driver14CharacterVarietyDTMenu.lean::dtVector_eq::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/Driver14CharacterVarietyDTMenu.lean::dtVector_eq::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 127,
@@ -2447,7 +2447,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/Driver14CharacterVarietyDTMenu.lean::no_menu_invariant_hits_dt_vector::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/Driver14CharacterVarietyDTMenu.lean::no_menu_invariant_hits_dt_vector::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 136,
@@ -2462,7 +2462,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/EigenphaseCarrierVacuity.lean::TransferMatrixEigenphase::proof-claims-unencoded": {
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseCarrierVacuity.lean::TransferMatrixEigenphase::proof-claims-unencoded": {
       "category": "proof-claims-unencoded",
       "pattern": "tautological-field",
       "line": 97,
@@ -2479,7 +2479,7 @@
       },
       "source": "agent:W8-session_01VQDpPeHYJSSw93f8BpmnnY 2026-11-20T09:00:00Z PR #8533"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FMapC3ParityExclusion.lean::barOdd_ne_hopf_value_at_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FMapC3ParityExclusion.lean::barOdd_ne_hopf_value_at_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 47,
@@ -2490,7 +2490,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::Splus0::name-overload": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::Splus0::name-overload": {
       "category": "proof-borrowed-name",
       "pattern": "name-overload",
       "line": 90,
@@ -2501,7 +2501,7 @@
       "evidence": "`Splus0` is declared in at least TWO modules with DIFFERENT values and DIFFERENT types: here `Fin 3 -> Fin 3 -> Int` with entry (0,1) = 4, and in QOU/QBeta/StokesQZeroDTCount.lean as `M2 := ![![1, 3], ![0, 1]]` with entry (0,1) = 3. Both carry Stokes-matrix docstrings. A string-keyed reader will conflate them and read one module's constant as the other's; resolve to the DECLARATION. This is the hazard a sibling agent flagged on PR #5856 for hookDim/wenzlSchurElement, now confirmed independently in the Stokes modules.",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::chirality_sum_seven::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::chirality_sum_seven::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "kernel-defeq",
       "line": 0,
@@ -2512,7 +2512,7 @@
       "tier": "major",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::dtPair52_chiral::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::dtPair52_chiral::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 245,
@@ -2523,7 +2523,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::dtPair52_grading::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::dtPair52_grading::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 240,
@@ -2538,7 +2538,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::dt_spectrum_two_element::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::dt_spectrum_two_element::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 127,
@@ -2549,7 +2549,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::sminus0_carries_three::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::sminus0_carries_three::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 116,
@@ -2560,7 +2560,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoDTSpectrumSplit.lean::splus0_carries_four::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/FiveTwoDTSpectrumSplit.lean::splus0_carries_four::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "kernel-defeq",
       "line": 0,
@@ -2571,7 +2571,7 @@
       "tier": "major",
       "source": "scripts/lean/BorrowedNameKernel.lean (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/GZThirdKnotRankGrading.lean::trace_field_alone_fails_on_pretzel237::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/GZThirdKnotRankGrading.lean::trace_field_alone_fails_on_pretzel237::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 425,
@@ -2589,7 +2589,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZClassicalCoincidence.lean::zCsub_eq_zDsub_one::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovZClassicalCoincidence.lean::zCsub_eq_zDsub_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 92,
@@ -2600,7 +2600,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/RouteANewtonPolygonDT.lean::a41_full_L_degree_eq_three::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean::a41_full_L_degree_eq_three::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 153,
@@ -2611,7 +2611,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/RouteANewtonPolygonDT.lean::c1_slope_ne_a41_slope::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean::c1_slope_ne_a41_slope::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 178,
@@ -2622,7 +2622,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/RouteANewtonPolygonDT.lean::r1_connection_reading_survives::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean::r1_connection_reading_survives::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 207,
@@ -2633,7 +2633,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/RouteANewtonPolygonDT.lean::r2_slope_reading_refuted::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean::r2_slope_reading_refuted::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 201,
@@ -2644,7 +2644,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesDTCountExceedsRecursionOrder.lean::dtOffDiagMax_fiveTwo::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTCountExceedsRecursionOrder.lean::dtOffDiagMax_fiveTwo::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 158,
@@ -2659,7 +2659,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesDTCountExceedsRecursionOrder.lean::dtOffDiagMax_fourOne::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTCountExceedsRecursionOrder.lean::dtOffDiagMax_fourOne::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 157,
@@ -2674,7 +2674,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesDTCountExceedsRecursionOrder.lean::euler_machinery_misses_dt_count::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTCountExceedsRecursionOrder.lean::euler_machinery_misses_dt_count::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 128,
@@ -2685,7 +2685,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesMatrixProvenance.lean::chirality_split_from_reconstruction::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesMatrixProvenance.lean::chirality_split_from_reconstruction::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 145,
@@ -2700,7 +2700,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesMatrixProvenance.lean::dt_spectrum_three_four::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesMatrixProvenance.lean::dt_spectrum_three_four::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 85,
@@ -2715,7 +2715,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesMatrixProvenance.lean::minus_nine_is_derived::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesMatrixProvenance.lean::minus_nine_is_derived::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 122,
@@ -2730,7 +2730,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesQZeroDTCount.lean::ggm_sandwich_qzero::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesQZeroDTCount.lean::ggm_sandwich_qzero::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 94,
@@ -2745,7 +2745,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesQZeroDTCount.lean::stokes_qzero_offdiagonal::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/StokesQZeroDTCount.lean::stokes_qzero_offdiagonal::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 100,
@@ -2756,7 +2756,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/YekutieliTrefoilDiscretization.lean::surface2Form_trefoil::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/YekutieliTrefoilDiscretization.lean::surface2Form_trefoil::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 94,
@@ -2771,7 +2771,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QGeometricLanglands.lean::langlands_eigenvalue_swap::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/InformationTheory/QGeometricLanglands.lean::langlands_eigenvalue_swap::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 226,
@@ -2786,7 +2786,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QGeometricLanglands.lean::langlands_involution_involutive::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/InformationTheory/QGeometricLanglands.lean::langlands_involution_involutive::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 522,
@@ -2801,7 +2801,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Instanton.lean::categorical_dq_squared_nonvanishing::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Core/Instanton.lean::categorical_dq_squared_nonvanishing::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 355,
@@ -2857,7 +2857,7 @@
       "stale_prev_verdict": "legit",
       "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
-    "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/QSchurWeyl.lean::markov_add::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QSchurWeyl.lean::markov_add::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 92,
@@ -2959,7 +2959,7 @@
       "stale_prev_verdict": "legit",
       "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
-    "folio/quantum-observable-universe/lean/QOU/Torsion/KnotParticleGeneration.lean::KnotParticleGenerationContext::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/KnotParticleGeneration.lean::KnotParticleGenerationContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 17,
@@ -2974,7 +2974,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Torsion/MassGap.lean::HasYangMillsMassGap::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/MassGap.lean::HasYangMillsMassGap::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 223,
@@ -3023,7 +3023,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Torsion/brane_boundary_structure.lean::BraneBoundaryContext::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/brane_boundary_structure.lean::BraneBoundaryContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 33,
@@ -3038,7 +3038,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Torsion/mass_decomposition_categorical.lean::MassDecompositionCategoricalContext::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/mass_decomposition_categorical.lean::MassDecompositionCategoricalContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 18,
@@ -3053,7 +3053,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/Torsion/weak_equiv_invariance.lean::WeakEquivInvarianceContext::proof-decoy-hypothesis": {
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/weak_equiv_invariance.lean::WeakEquivInvarianceContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
       "pattern": "decoy-hypothesis",
       "line": 18,
@@ -3068,7 +3068,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/TransferMatrices/GSNormalForm.lean::heckeStep_eq_transferMatrix_fst::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GSNormalForm.lean::heckeStep_eq_transferMatrix_fst::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 104,
@@ -3083,7 +3083,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/TransferMatrices/GSNormalForm.lean::heckeStep_eq_transferMatrix_snd::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GSNormalForm.lean::heckeStep_eq_transferMatrix_snd::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 110,
@@ -3098,7 +3098,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/emergence_to_quantum_flat.lean::emergence_to_quantum_flat::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Core/emergence_to_quantum_flat.lean::emergence_to_quantum_flat::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 50,
@@ -3116,7 +3116,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/frobenius_relation.lean::frobenius_relation::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_relation.lean::frobenius_relation::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 63,
@@ -3152,7 +3152,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/lean/QOU/volume_from_rigidity.lean::volume_from_rigidity::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Core/volume_from_rigidity.lean::volume_from_rigidity::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 51,
@@ -3260,7 +3260,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/mass-endomorphism/multi-link-jones-q1-extension.lean::jonesBorromeanFlipped_eq_eight::proof-borrowed-name": {
+    "folio/quantum-observable-universe/mass-theory/multi-link-jones-q1-extension.lean::jonesBorromeanFlipped_eq_eight::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 73,
@@ -3271,7 +3271,7 @@
       "tier": "major",
       "source": "scripts/lean-borrowed-name-audit.py (bean qou-0avp)"
     },
-    "folio/quantum-observable-universe/mass-endomorphism/multi-link-jones-q1-extension.lean::jonesDoubleHopfValue_eq_four::proof-borrowed-name": {
+    "folio/quantum-observable-universe/mass-theory/multi-link-jones-q1-extension.lean::jonesDoubleHopfValue_eq_four::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 80,
@@ -3744,7 +3744,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/mass-theory/mass-side-kernel-formalize-first-gates.lean::mass_anchor_stable_forward::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.lean::mass_anchor_stable_forward::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 95,
@@ -3762,7 +3762,7 @@
       "evidence": "RE-VERIFIED 2026-09-07. The declaration is BYTE-IDENTICAL to its text at 34c110866, the revision whose file_sha this entry recorded; only the rest of the file moved, and `file_sha` is a whole-file hash, so the expiry was never about this declaration. The prior reading applies unchanged, so the verdict `genuine` is restored rather than re-decided. Evidence: scripts/lean-vacuity-ledger-reverify.py, 14/14 IDENTICAL.\n\n--- prior evidence, unchanged ---\nSelf-assuming projection. The conditional class `MassAnchorStableGateClass` carries field `swing_within_tolerance` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim — so the theorem derives nothing. This is the AGENTS.md §3b-cond item-5 failure directly (\"the class axiomatises hypotheses, not the conclusion; the theorem must DERIVE its conclusion from them\"). The class is never inhabited, which for an open conjecture is expected and is NOT itself the defect — carrying the conclusion is. Fix: restate so the class carries the genuine sub-hypotheses and the theorem composes them (exemplar: QOU/FluidDynamics/q_bkm_criterion.lean); if no honest derivation exists, demote to conjecture — a claim change needing owner sign-off. Detected by the type-match pass; the name gate missed it because `swing_within_tolerance` is outside CONCLUSION_FIELD.",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/mass-theory/mass-side-kernel-formalize-first-gates.lean::mass_direction_sanity_forward::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.lean::mass_direction_sanity_forward::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 177,
@@ -3780,7 +3780,7 @@
       "evidence": "RE-VERIFIED 2026-09-07. The declaration is BYTE-IDENTICAL to its text at 34c110866, the revision whose file_sha this entry recorded; only the rest of the file moved, and `file_sha` is a whole-file hash, so the expiry was never about this declaration. The prior reading applies unchanged, so the verdict `genuine` is restored rather than re-decided. Evidence: scripts/lean-vacuity-ledger-reverify.py, 14/14 IDENTICAL.\n\n--- prior evidence, unchanged ---\nSelf-assuming projection. The conditional class `MassDirectionSanityGateClass` carries field `magnitude_within_threshold` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim — so the theorem derives nothing. This is the AGENTS.md §3b-cond item-5 failure directly (\"the class axiomatises hypotheses, not the conclusion; the theorem must DERIVE its conclusion from them\"). The class is never inhabited, which for an open conjecture is expected and is NOT itself the defect — carrying the conclusion is. Fix: restate so the class carries the genuine sub-hypotheses and the theorem composes them (exemplar: QOU/FluidDynamics/q_bkm_criterion.lean); if no honest derivation exists, demote to conjecture — a claim change needing owner sign-off. Detected by the type-match pass; the name gate missed it because `magnitude_within_threshold` is outside CONCLUSION_FIELD.",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/mass-theory/mass-side-kernel-formalize-first-gates.lean::mass_q_one_shadow_forward::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.lean::mass_q_one_shadow_forward::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 137,
@@ -3798,7 +3798,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "advisory"
     },
-    "folio/quantum-observable-universe/mass-theory/mass-side-kernel-formalize-first-gates.lean::mass_side_kernel_implies_q_one_shadow::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.lean::mass_side_kernel_implies_q_one_shadow::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "applied-field-projection",
       "line": 247,
@@ -3816,7 +3816,7 @@
       "source": "agent adjudication, bean qou-metc (PR follow-up to #7332 / issue #7329)",
       "stale_prev_verdict": "advisory"
     },
-    "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_direction_sanity::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_direction_sanity::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 137,
@@ -3834,7 +3834,7 @@
       "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at f9e9aabd6, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `genuine` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\nRE-VERIFIED 2026-09-07. The declaration is BYTE-IDENTICAL to its text at 34c110866, the revision whose file_sha this entry recorded; only the rest of the file moved, and `file_sha` is a whole-file hash, so the expiry was never about this declaration. The prior reading applies unchanged, so the verdict `genuine` is restored rather than re-decided. Evidence: scripts/lean-vacuity-ledger-reverify.py, 14/14 IDENTICAL.\n\n--- prior evidence, unchanged ---\nSelf-assuming projection. The conditional class `BarEvenKernel` carries field `direction_match` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim — so the theorem derives nothing. This is the AGENTS.md §3b-cond item-5 failure directly (\"the class axiomatises hypotheses, not the conclusion; the theorem must DERIVE its conclusion from them\"). The class is never inhabited, which for an open conjecture is expected and is NOT itself the defect — carrying the conclusion is. Fix: restate so the class carries the genuine sub-hypotheses and the theorem composes them (exemplar: QOU/FluidDynamics/q_bkm_criterion.lean); if no honest derivation exists, demote to conjecture — a claim change needing owner sign-off. Detected by the type-match pass; the name gate missed it because `direction_match` is outside CONCLUSION_FIELD.",
       "stale_prev_verdict": "genuine"
     },
-    "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_q_one_shadow::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_q_one_shadow::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "tuple-projection",
       "line": 127,
@@ -3853,7 +3853,7 @@
       "source": "bean qou-vh1o (adjudicated 2026-09-13; second exemption arm migrated to `triage pending`)",
       "stale_prev_verdict": "advisory"
     },
-    "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_radius_of_convergence::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.lean::bar_even_kernel_implies_radius_of_convergence::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 110,
@@ -4179,7 +4179,7 @@
       "reviewer": "claude-session-01CSQEiZ",
       "reviewed_at": "2026-09-04"
     },
-    "folio/unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.lean::spoly_count_decomposition_su2::proof-borrowed-name": {
+    "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.lean::spoly_count_decomposition_su2::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 62,
@@ -4194,7 +4194,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/lean/QOU/QBeta/LetterSumBlindness.lean::crossingCount_perm_blind::proof-no-self-assuming-projection": {
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/LetterSumBlindness.lean::crossingCount_perm_blind::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
       "pattern": "field-projection",
       "line": 135,
@@ -4284,7 +4284,7 @@
       "reviewed_at": "2026-12-15T08:20:00Z",
       "resolution": "retired by #14575 (merged 2026-12-15, owner card \"Fix all 30 in batches now\"); the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
-    "folio/quantum-observable-universe/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-self-assuming-projection-py": {
+    "folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 102,

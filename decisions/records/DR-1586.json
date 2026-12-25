@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1586",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "decides": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "statement": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A Canonical + bridges (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1467",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1467",
+      "quote": "A Canonical + bridges (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "coordinator session, relayed to the vacuum-strangler worker"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1467"
+    }
+  ],
+  "summary": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "createdAt": "2026-12-17",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1467",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

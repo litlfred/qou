@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from mpmath import mp, mpf, zeta
 
@@ -105,7 +106,8 @@ def main():
                          "rel_error_third_pct": mp.nstr(100 * (ip3 - obs) / obs, 5),
                          "Z2_times_residual": mp.nstr(Z * Z * (obs - ip3), 5)})
     out["comparison"] = rows
-    json.dump(out, sys.stdout, indent=1, sort_keys=True)
+    json.dump(q0_stamped(out, "independent",
+        reason="reads no value of q0: third-order 1/Z sodium-like Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True)
     print()
 
 

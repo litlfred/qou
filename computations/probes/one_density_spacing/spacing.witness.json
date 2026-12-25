@@ -15,5 +15,10 @@
  },
  "verdict": "reduction",
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy tests of the site spacing d = 3a in symbols; no q pin is read"
+ "q0AnchorReason": "exact sympy tests of the site spacing d = 3a in symbols; no q pin is read",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:59:01.322287+00:00",
+ "scriptFile": "spacing_probe.py",
+ "scriptHash": "aac93178dd5e",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

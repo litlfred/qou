@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bjorkendrell1964",
+  "type": "book",
+  "title": "Relativistic Quantum Mechanics",
+  "author": [
+    {
+      "family": "Bjorken",
+      "given": "James D."
+    },
+    {
+      "family": "Drell",
+      "given": "Sidney D."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "publisher": "McGraw-Hill",
+  "publisher-place": "New York"
+}

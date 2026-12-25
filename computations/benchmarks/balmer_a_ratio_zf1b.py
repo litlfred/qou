@@ -17,6 +17,7 @@ import sys
 from fractions import Fraction as F
 from math import comb, factorial
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 
@@ -73,5 +74,6 @@ if all(NIST_A.values()):
     rel = O2 / O2_nist - 1
     out.update(NIST_Aki_3_2=NIST_A[3], NIST_Aki_4_2=NIST_A[4], O2_nist=dec(O2_nist), rel=dec(rel, 6),
                bar="0.05", passed=abs(rel) <= F(5, 100))
-(HERE / "balmer-a-ratio-zf1b.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "balmer-a-ratio-zf1b.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: exact Coulomb dipole radial integrals in closed form, rationals only"), indent=2) + "\n")
 print(json.dumps(out, indent=1))

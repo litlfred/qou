@@ -1662,6 +1662,92 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 quark, lepton, and alpha_s(M_Z) benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "m_t_pole_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mt_pole_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC+Tevatron",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_t_msbar_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mt_msbar_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mt_msbar_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_b_msbar_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mb_msbar_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_c_msbar_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mc_msbar_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mc_msbar_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_s_2gev_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_ms_2gev_mev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_ms_2gev_unc_mev"],
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_d_2gev_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_md_2gev_mev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_md_2gev_unc_mev"],
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_s_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_tau_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mtau_mev"],
+                        "uncertainty": "0.12",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_mu_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mmu_mev"],
+                        "uncertainty": "0.0000023",
+                        "units": "MeV",
+                        "dataset": "PDG 2024 / CODATA 2022",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         out_md = out_dir / "heavy-quark-unification-rg.md"
         _write_markdown_report(out_md, data)

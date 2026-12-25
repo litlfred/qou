@@ -24,6 +24,7 @@ import json
 import sys
 from functools import lru_cache
 
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sympy as sp
 from sympy import Rational as Q, S
 from sympy.physics.wigner import wigner_3j
@@ -87,6 +88,10 @@ def lowest_power(e):
     return 99
 
 
+def poly_x(expr, deg=10):
+    return sp.expand(sp.series(expr, x, 0, deg).removeO())
+
+
 def orbital(n, kappa):
     """Hydrogenic Dirac orbital (charge 1, c = 1/x) in the form
     P = e^{-lam r} sum a_i r^{gamma+i}, Q = e^{-lam r} sum b_i r^{gamma+i}, with
@@ -94,25 +99,27 @@ def orbital(n, kappa):
     V = -1/r. Rescaled so that P is an even series in x, then normalised and
     expanded to order x^2."""
     nr = n - abs(kappa)
-    G = sp.sqrt(kappa ** 2 - x ** 2)
-    Np = sp.sqrt(nr ** 2 + 2 * nr * G + kappa ** 2)
-    lam = 1 / Np
+    G = poly_x(sp.sqrt(kappa ** 2 - x ** 2), 10)
+    Np = poly_x(sp.sqrt(nr ** 2 + 2 * nr * G + kappa ** 2), 10)
+    lam = poly_x(1 / Np, 10)
     c = 1 / x
-    rt = Np / (nr + G)
-    u = x / (nr + G)
-    W = -c ** 2 * u ** 2 / (rt * (1 + rt))  # E - c^2
-    a, b = [x], [G + kappa]
+    rt = poly_x(Np / (nr + G), 10)
+    u = poly_x(x / (nr + G), 10)
+    Wx = poly_x(-c * u ** 2 / (rt * (1 + rt)), 10)  # W * x
+    two_c_plus_Wx = 2 * c + Wx
+    a, b = [x], [sp.expand(G + kappa)]
     for i in range(1, nr + 1):
-        rhs = sp.Matrix([lam * a[i - 1] + (2 * c + W * x) * b[i - 1], lam * b[i - 1] - W * x * a[i - 1]])
-        sol = sp.Matrix([[G + i + kappa, -x], [x, G + i - kappa]]).LUsolve(rhs)
-        a.append(sp.simplify(sol[0]))
-        b.append(sp.simplify(sol[1]))
+        rhs0 = poly_x(lam * a[i - 1] + two_c_plus_Wx * b[i - 1], 10)
+        rhs1 = poly_x(lam * b[i - 1] - Wx * a[i - 1], 10)
+        inv_det = poly_x(1 / (i * (2 * G + i)), 10)
+        a.append(poly_x(inv_det * ((G + i - kappa) * rhs0 + x * rhs1), 10))
+        b.append(poly_x(inv_det * (-x * rhs0 + (G + i + kappa) * rhs1), 10))
     # the recursion must close at i = nr + 1 (this is the energy condition)
-    for t in (lam * a[nr] + (2 * c + W * x) * b[nr], lam * b[nr] - W * x * a[nr]):
-        assert sp.expand(sp.series(t, x, 0, 6).removeO()) == 0
+    for t in (lam * a[nr] + two_c_plus_Wx * b[nr], lam * b[nr] - Wx * a[nr]):
+        assert poly_x(t, 6) == 0
     p = min(lowest_power(t) for t in a)
-    a = [sp.simplify(t * x ** (-p)) for t in a]
-    b = [sp.simplify(t * x ** (-p)) for t in b]
+    a = [poly_x(t * x ** (-p), 4) for t in a]
+    b = [poly_x(t * x ** (-p), 4) for t in b]
     Gd, lamd = to_dual(G), to_dual(lam)
     norm = D(0)
     for m, v in raw_density(a, b, a, b).items():
@@ -129,10 +136,16 @@ def raw_density(a1, b1, a2, b2):
     return out
 
 
+_DENS = {}
+
+
 def density(o1, o2):
     """Unnormalised P1P2 + Q1Q2 = e^{-(l1+l2) r} sum_m c_m r^{g1+g2+m}."""
-    cs = {m: to_dual(v) for m, v in raw_density(o1["a"], o1["b"], o2["a"], o2["b"]).items()}
-    return o1["G"] + o2["G"], o1["lam"] + o2["lam"], cs
+    key = (id(o1), id(o2))
+    if key not in _DENS:
+        cs = {m: to_dual(v) for m, v in raw_density(o1["a"], o1["b"], o2["a"], o2["b"]).items()}
+        _DENS[key] = (o1["G"] + o2["G"], o1["lam"] + o2["lam"], cs)
+    return _DENS[key]
 
 
 def logx(v):
@@ -173,8 +186,9 @@ def integrals(S0, N0, c0, d0):
         if k == 1:
             Ilns += cf * sp.polylog(2, -d0 / c0) / d0
         else:
-            Fs = ((c0 + d0 * s) ** (1 - k) - c0 ** (1 - k)) / (d0 * (1 - k))
-            Ilns += -cf * sp.integrate(sp.cancel(Fs / s), (s, 0, 1))
+            # Exact geometric-sum closed form for int_0^1 [((c0+d0*s)^(-m) - c0^(-m)) / (d0*(-m)*s)] ds
+            m = k - 1
+            Ilns += -cf * sum(c0 ** j * upow(-j, c0, c0 + d0, False) for j in range(1, m + 1)) / (m * d0 * c0 ** (m + 1))
     return I0, sp.expand(sp.expand_log(Ilns, force=True)), Ilnc, Ic, Ids
 
 
@@ -268,4 +282,12 @@ if __name__ == "__main__":
            "arithmetic": "exact (sympy); R1_coulomb is a closed form in 1, ln 2, ln 3, ln 5; the display string is for reading only",
            "lithium_like": run("1s2", [(2, 0), (2, 1)]),
            "sodium_like": run("ne", [(3, 0), (3, 1), (3, 2)])}
-    json.dump(res, sys.stdout, indent=1)
+    json.dump(
+        q0_stamped(
+            res,
+            "independent",
+            reason="reads no value of q0: exact symbolic Dirac-Coulomb alpha^2 Z^3 centroid coefficients",
+        ),
+        sys.stdout,
+        indent=1,
+    )

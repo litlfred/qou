@@ -1,4 +1,4 @@
-The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is an inner product on the span of the two-row classes.
+The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is non-degenerate on the span of the classes with at most two rows.
 
 **Statement**
 
@@ -12,7 +12,7 @@ $$
   d_\lambda(q) \cdot \delta_{\lambda\mu},
 $$
 
-*where $d_\lambda(q) = \prod_{\Box \in \lambda} \frac{[2 + c(\Box)]_q}{[h(\Box)]_q}$ is the $U_q(\mathfrak{sl}_2)$ quantum dimension of $V_\lambda$. Here $c(\Box)$ is the content and $h(\Box)$ the hook length (arm $+$ leg $+ 1$) of cell $\Box$ in the Young diagram $\lambda$, and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. The Markov block weights are $w_\lambda = \mathrm{tr}_M(p_\lambda) = d_\lambda(q)/[2]_q^{\,r}$ for a minimal idempotent $p_\lambda$. Because $d_\lambda = 0$ whenever $\lambda$ has more than two rows, the form is degenerate: its radical is spanned by the classes $[\lambda]$ with more than two rows, and it is non-degenerate on the span of the two-row classes.*
+*where $d_\lambda(q) = \prod_{\Box \in \lambda} \frac{[2 + c(\Box)]_q}{[h(\Box)]_q}$ is the $U_q(\mathfrak{sl}_2)$ quantum dimension of $V_\lambda$. Here $c(\Box)$ is the content and $h(\Box)$ the hook length (arm $+$ leg $+ 1$) of cell $\Box$ in the Young diagram $\lambda$, and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. The Markov block weights are $w_\lambda = \mathrm{tr}_M(p_\lambda) = d_\lambda(q)/[2]_q^{\,r}$ for a minimal idempotent $p_\lambda$. Because $d_\lambda = 0$ whenever $\lambda$ has more than two rows, the form is degenerate: its radical is spanned by the classes $[\lambda]$ with more than two rows, and it is non-degenerate on the span of the classes with at most two rows.*
 
 **(ii)** *The form is the one induced by the Markov trace on minimal idempotents:*
 
@@ -24,9 +24,9 @@ $$
   d_\lambda(q) \cdot \delta_{\lambda\mu},
 $$
 
-*which does not depend on the choice of minimal idempotents, since conjugate idempotents have equal trace and $p_\lambda p_\mu = 0$ for $\lambda \neq \mu$. Equivalently $[2]_q^{\,r}\,\mathrm{tr}_M(x) = \sum_{\lambda \vdash r} d_\lambda(q)\, \chi_\lambda(x)$ for $x \in H_r(q)$. The Markov trace with $\mathrm{tr}_M(1) = 1$ is unique for a given $z$, so the form is determined by $z$ alone. Diagonality in the irrep basis does not by itself determine the form: a diagonal form has one free entry for each two-row class, and the normalisation $\mathrm{tr}_M(1) = 1$ fixes only one combination of them.*
+*which does not depend on the choice of minimal idempotents, since conjugate idempotents have equal trace and $p_\lambda p_\mu = 0$ for $\lambda \neq \mu$. Equivalently $[2]_q^{\,r}\,\mathrm{tr}_M(x) = \sum_{\lambda \vdash r} d_\lambda(q)\, \chi_\lambda(x)$ for $x \in H_r(q)$. The Markov trace with $\mathrm{tr}_M(1) = 1$ is unique for a given $z$, so the form is determined by $z$ alone. Diagonality in the irrep basis does not by itself determine the form: a diagonal form that vanishes on the classes with more than two rows still has one free entry for each class with at most two rows, and the normalisation $\mathrm{tr}_M(1) = 1$ fixes only one combination of them.*
 
-**(iii)** *Let $\gamma = \sigma_1 \cdots \sigma_{r-1}$, so that $\gamma^r = \Delta^2$ is the full twist, which acts on $V_\lambda$ by $\theta_\lambda = q^{2 c_\lambda}$, where $c_\lambda$ is the content sum of $\lambda$. For $\gcd(r,s) = 1$ the torus knot $\tau(r,s)$ is the closure of $\gamma^s$, and its trace is given by the Rosso–Jones formula:*
+**(iii)** *Let $\gamma = \sigma_1 \cdots \sigma_{r-1}$, so that $\gamma^r = \Delta^2$ is the full twist, which acts on $V_\lambda$ by $\theta_\lambda = q^{2 c_\lambda}$, where $c_\lambda$ is the content sum of $\lambda$. For $s \geq 1$ with $\gcd(r,s) = 1$ the torus knot $\tau(r,s)$ is the closure of $\gamma^s$, and its trace is given by the Rosso–Jones formula:*
 
 $$
   [2]_q^{\,r} \, \mathrm{tr}_M\!\bigl(\gamma^{s}\bigr)

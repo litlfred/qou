@@ -82,9 +82,11 @@ The `ℝ`-valued reductions that used to follow (the minimal bridge class
 `MinimalElectroweakVevBridgeClass` and the premise `BringZeroModeScaleIdentification`) evaluate the Bring period `π` through `ewHabiroNorm` and
 `perCarrierZeroMode`, so they live behind the transcendental boundary in
 `QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal` (names unchanged). In
-those reductions the electroweak loop sign is **not** discharged: the `SU(2)_L` content of the
-loop is the premise `sector_group` of `EwVevReducedHypotheses`, which they build into their
-statement and close by `rfl`.
+those reductions the electroweak loop sign is carried as the premise `sector_group` of
+`EwVevReducedHypotheses` (owner ruling 2026-12-24 22:35Z: custodial `SU(2)_L × SU(2)_R` / `SU(2)_L`
+anti-screened sign `σ = -1`, backed by `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917
+discharging Obstructions 1 & 2, and named ε-closure premise `EwLoopClosedThroughEps` in
+`QOU.StandardModel.EwLoopClosedThroughEps` giving `σ = -1` via `ewLoopClosedThroughEps_signs`).
 
 -- Ref: [leitner2026] QOU Standard Model electroweak VEV conditional discharge, bean qou-vhm1
 -- Ref: [edge1978] Edge, Bring's curve, J. London Math. Soc. 1978

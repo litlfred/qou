@@ -30,42 +30,44 @@ theorem tauFn_cob_on_face (f : Fin nF) (x : S.Surf)
   have hba0 : x.1 (S.oppPos (S.fB f) (S.fA f)) = 0 := hout _ hopp_ba
   have hcb0 : x.1 (S.oppPos (S.fC f) (S.fB f)) = 0 := hout _ hopp_cb
   have hac0 : x.1 (S.oppPos (S.fA f) (S.fC f)) = 0 := hout _ hopp_ac
-  have hgb := congrArg (fun z : ℤ => (z : ℝ) / 90) (hS.face_gauss_bonnet_90 f)
+  have hgb := congrArg (fun z : ℤ => (z : ℝ) / S.scale) (hS.face_gauss_bonnet f)
+  have hs : (S.scale : ℝ) ≠ 0 := Int.cast_ne_zero.2 hS.scale_ne_zero
   push_cast at hgb
+  rw [mul_div_cancel_left₀ _ hs] at hgb
   have hgb' :
-      ((S.edgeBase90 (S.fA f) (S.fB f) : ℝ) / 90 + (S.edgeBase90 (S.fB f) (S.fC f) : ℝ) / 90 -
-        (S.edgeBase90 (S.fA f) (S.fC f) : ℝ) / 90) +
-      (S.coneDefect90 (S.fA f) : ℝ) / 90 + (S.coneDefect90 (S.fB f) : ℝ) / 90 +
-        (S.coneDefect90 (S.fC f) : ℝ) / 90 = (S.faceChernInt f : ℝ) := by
-    linarith [hgb]
+      ((S.scaledEdgeBase (S.fA f) (S.fB f) : ℝ) / S.scale + (S.scaledEdgeBase (S.fB f) (S.fC f) : ℝ) / S.scale -
+        (S.scaledEdgeBase (S.fA f) (S.fC f) : ℝ) / S.scale) +
+      (S.scaledConeDefect (S.fA f) : ℝ) / S.scale + (S.scaledConeDefect (S.fB f) : ℝ) / S.scale +
+        (S.scaledConeDefect (S.fC f) : ℝ) / S.scale = (S.faceChernInt f : ℝ) := by
+    rw [← hgb]; ring
   unfold TriSurface.tauFn
   rw [if_pos hadj_ab, if_pos hadj_bc, if_pos hadj_ac,
     hopp_ab, hba0, hopp_bc, hcb0, hac0, hopp_ca]
   have hbc_sum : x.1 (S.fC f) + x.1 (S.fB f) = 1 - x.1 (S.fA f) := by linarith [hsum]
   have hca_sum : x.1 (S.fC f) + x.1 (S.fA f) = 1 - x.1 (S.fB f) := by linarith [hsum]
   have hab_sum : x.1 (S.fA f) + x.1 (S.fB f) = 1 - x.1 (S.fC f) := by linarith [hsum]
-  calc ((S.edgeBase90 (S.fA f) (S.fB f) : ℝ) / 90 +
+  calc ((S.scaledEdgeBase (S.fA f) (S.fB f) : ℝ) / S.scale +
           (x.1 (S.fC f) - 0) *
-            (((S.coneDefect90 (S.fA f) : ℝ) / 90) / (1 - x.1 (S.fA f)) +
-              ((S.coneDefect90 (S.fB f) : ℝ) / 90) / (1 - x.1 (S.fB f)))) +
-        ((S.edgeBase90 (S.fB f) (S.fC f) : ℝ) / 90 +
+            (((S.scaledConeDefect (S.fA f) : ℝ) / S.scale) / (1 - x.1 (S.fA f)) +
+              ((S.scaledConeDefect (S.fB f) : ℝ) / S.scale) / (1 - x.1 (S.fB f)))) +
+        ((S.scaledEdgeBase (S.fB f) (S.fC f) : ℝ) / S.scale +
           (x.1 (S.fA f) - 0) *
-            (((S.coneDefect90 (S.fB f) : ℝ) / 90) / (1 - x.1 (S.fB f)) +
-              ((S.coneDefect90 (S.fC f) : ℝ) / 90) / (1 - x.1 (S.fC f)))) -
-        ((S.edgeBase90 (S.fA f) (S.fC f) : ℝ) / 90 +
+            (((S.scaledConeDefect (S.fB f) : ℝ) / S.scale) / (1 - x.1 (S.fB f)) +
+              ((S.scaledConeDefect (S.fC f) : ℝ) / S.scale) / (1 - x.1 (S.fC f)))) -
+        ((S.scaledEdgeBase (S.fA f) (S.fC f) : ℝ) / S.scale +
           (0 - x.1 (S.fB f)) *
-            (((S.coneDefect90 (S.fA f) : ℝ) / 90) / (1 - x.1 (S.fA f)) +
-              ((S.coneDefect90 (S.fC f) : ℝ) / 90) / (1 - x.1 (S.fC f))))
-      = ((S.edgeBase90 (S.fA f) (S.fB f) : ℝ) / 90 + (S.edgeBase90 (S.fB f) (S.fC f) : ℝ) / 90 -
-          (S.edgeBase90 (S.fA f) (S.fC f) : ℝ) / 90) +
-        ((S.coneDefect90 (S.fA f) : ℝ) / 90) * ((x.1 (S.fC f) + x.1 (S.fB f)) / (1 - x.1 (S.fA f))) +
-        ((S.coneDefect90 (S.fB f) : ℝ) / 90) * ((x.1 (S.fC f) + x.1 (S.fA f)) / (1 - x.1 (S.fB f))) +
-        ((S.coneDefect90 (S.fC f) : ℝ) / 90) * ((x.1 (S.fA f) + x.1 (S.fB f)) / (1 - x.1 (S.fC f))) := by
+            (((S.scaledConeDefect (S.fA f) : ℝ) / S.scale) / (1 - x.1 (S.fA f)) +
+              ((S.scaledConeDefect (S.fC f) : ℝ) / S.scale) / (1 - x.1 (S.fC f))))
+      = ((S.scaledEdgeBase (S.fA f) (S.fB f) : ℝ) / S.scale + (S.scaledEdgeBase (S.fB f) (S.fC f) : ℝ) / S.scale -
+          (S.scaledEdgeBase (S.fA f) (S.fC f) : ℝ) / S.scale) +
+        ((S.scaledConeDefect (S.fA f) : ℝ) / S.scale) * ((x.1 (S.fC f) + x.1 (S.fB f)) / (1 - x.1 (S.fA f))) +
+        ((S.scaledConeDefect (S.fB f) : ℝ) / S.scale) * ((x.1 (S.fC f) + x.1 (S.fA f)) / (1 - x.1 (S.fB f))) +
+        ((S.scaledConeDefect (S.fC f) : ℝ) / S.scale) * ((x.1 (S.fA f) + x.1 (S.fB f)) / (1 - x.1 (S.fC f))) := by
           ring
-    _ = ((S.edgeBase90 (S.fA f) (S.fB f) : ℝ) / 90 + (S.edgeBase90 (S.fB f) (S.fC f) : ℝ) / 90 -
-          (S.edgeBase90 (S.fA f) (S.fC f) : ℝ) / 90) +
-        (S.coneDefect90 (S.fA f) : ℝ) / 90 + (S.coneDefect90 (S.fB f) : ℝ) / 90 +
-          (S.coneDefect90 (S.fC f) : ℝ) / 90 := by
+    _ = ((S.scaledEdgeBase (S.fA f) (S.fB f) : ℝ) / S.scale + (S.scaledEdgeBase (S.fB f) (S.fC f) : ℝ) / S.scale -
+          (S.scaledEdgeBase (S.fA f) (S.fC f) : ℝ) / S.scale) +
+        (S.scaledConeDefect (S.fA f) : ℝ) / S.scale + (S.scaledConeDefect (S.fB f) : ℝ) / S.scale +
+          (S.scaledConeDefect (S.fC f) : ℝ) / S.scale := by
           rw [hbc_sum, div_self hna, mul_one, hca_sum, div_self hnb, mul_one,
             hab_sum, div_self hnc, mul_one]
     _ = (S.faceChernInt f : ℝ) := hgb'

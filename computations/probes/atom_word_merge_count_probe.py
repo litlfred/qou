@@ -64,8 +64,6 @@ import mpmath as mp  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
-
 
 # ── permutations as tuples, composed left-to-right ────────────────────────────
 def _apply_transposition(perm: list[int], g: int) -> None:
@@ -117,6 +115,11 @@ def _g_sequence(Z: int, N: int, *, include_inter: bool) -> list[int]:
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("atom-word-merge-count-probe")
     w.set_description(
         "Re-derives ClassicalTraceFloor's two stated step-2 hypotheses from the live producer "

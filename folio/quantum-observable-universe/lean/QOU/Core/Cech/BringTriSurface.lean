@@ -19,6 +19,9 @@ link ranks start at the smallest neighbour) and every fact is re-checked here by
   Gauss–Bonnet identity scaled by `90` (link degrees are `10` and `5`, both dividing `90`).
 * `bring_sum_faceChernInt`: `Σ_f faceChernInt f = −6 = 24 − 90 + 60`.
 * `bring_sum_coneDefect90_eq_euler`: the cone defects sum to `90 · (24 − 90 + 60)`.
+* `bring_face_count`: the alternating count of the nonempty vertex sets lying in a triangle is
+  `−6`; with `MathlibExt.BringSurfaceEuler.bring_euler` this is the Euler characteristic of the
+  realised surface in singular homology.
 
 So the combinatorial half of `deg c₁(T) = χ = −6` holds on this triangulation of Bring's
 surface.
@@ -176,6 +179,7 @@ def bring : TriSurface 24 90 60 where
     ![false, false, false, false, true, true, true, false, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false],
     ![false, false, false, true, false, true, false, true, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false]]
   faceChernInt := ![0, 1, 1, 0, 0, 1, -1, 0, 1, 0, 0, 1, -1, 0, 1, 0, -1, 0, 0, 0, 1, -1, 0, 1, -1, -1, 0, 0, 0, 1, -1, 0, 1, 0, -1, 0, 0, 0, 1, 0, -1, 0, -1, -1, 0, -1, 0, 1, -1, -1, 0, 0, -1, 0, -1, -1, 0, 0, -1, 0]
+  scale := 90
 
 theorem bring_faces_eq : ∀ f : Fin 60,
     QOU.Brings.LiftedTriangulation.triangles.getD f.val [] =
@@ -210,10 +214,10 @@ theorem bring_isAdj_ne : ∀ u v : Fin 24, bring.isAdj u v = true → u ≠ v :=
 theorem bring_isAdj_symm : ∀ u v : Fin 24, bring.isAdj v u = bring.isAdj u v := by
   decide +kernel
 
-theorem bring_edgeBase90_self : ∀ u : Fin 24, bring.edgeBase90 u u = 0 := by
+theorem bring_edgeBase90_self : ∀ u : Fin 24, bring.scaledEdgeBase u u = 0 := by
   decide +kernel
 
-theorem bring_edgeBase90_antisymm : ∀ u v : Fin 24, bring.edgeBase90 v u = - bring.edgeBase90 u v := by
+theorem bring_edgeBase90_antisymm : ∀ u v : Fin 24, bring.scaledEdgeBase v u = - bring.scaledEdgeBase u v := by
   decide +kernel
 
 theorem bring_face_opp_props : ∀ f : Fin 60,
@@ -231,15 +235,15 @@ theorem bring_face_unique_of_subset : ∀ f g : Fin 60, bring.face f ⊆ bring.f
   decide +kernel
 
 theorem bring_face_gauss_bonnet_90 : ∀ f : Fin 60,
-    (bring.edgeBase90 (bring.fA f) (bring.fB f) + bring.edgeBase90 (bring.fB f) (bring.fC f) -
-        bring.edgeBase90 (bring.fA f) (bring.fC f)) +
-      bring.coneDefect90 (bring.fA f) + bring.coneDefect90 (bring.fB f) +
-      bring.coneDefect90 (bring.fC f) = 90 * bring.faceChernInt f := by
+    (bring.scaledEdgeBase (bring.fA f) (bring.fB f) + bring.scaledEdgeBase (bring.fB f) (bring.fC f) -
+        bring.scaledEdgeBase (bring.fA f) (bring.fC f)) +
+      bring.scaledConeDefect (bring.fA f) + bring.scaledConeDefect (bring.fB f) +
+      bring.scaledConeDefect (bring.fC f) = 90 * bring.faceChernInt f := by
   decide +kernel
 
 /-- `bring` satisfies every condition of `TriSurface.Valid`. -/
 instance bring_valid : bring.Valid :=
-  ⟨bring_cert, bring_colD, bring_edge_ne, bring_side_sq, bring_face_distinct, bring_face0_unique,
+  ⟨by decide, bring_cert, bring_colD, bring_edge_ne, bring_side_sq, bring_face_distinct, bring_face0_unique,
     bring_isAdj_ne, bring_isAdj_symm, bring_edgeBase90_self, bring_edgeBase90_antisymm,
     bring_face_opp_props, bring_face_unique_of_subset, bring_face_gauss_bonnet_90⟩
 
@@ -248,8 +252,15 @@ theorem bring_sum_faceChernInt : (∑ f : Fin 60, bring.faceChernInt f) = (24 : 
   decide +kernel
 
 theorem bring_sum_coneDefect90_eq_euler :
-    (∑ f : Fin 60, (bring.coneDefect90 (bring.fA f) + bring.coneDefect90 (bring.fB f) +
-      bring.coneDefect90 (bring.fC f))) = 90 * ((24 : ℤ) - 90 + 60) := by
+    (∑ f : Fin 60, (bring.scaledConeDefect (bring.fA f) + bring.scaledConeDefect (bring.fB f) +
+      bring.scaledConeDefect (bring.fC f))) = 90 * ((24 : ℤ) - 90 + 60) := by
+  decide +kernel
+
+/-- **The face count.** Over the nonempty vertex sets that lie in a triangle (the 24 vertices,
+the 90 edges and the 60 triangles), `Σ (-1)^{|T|+1} = 24 − 90 + 60 = −6`. -/
+theorem bring_face_count :
+    ∑ T ∈ ((Finset.univ.image bring.face).biUnion Finset.powerset).filter Finset.Nonempty,
+      ((-1 : ℤ) ^ (T.card + 1)) = -6 := by
   decide +kernel
 
 end CentralExtension.Cech.Bring

@@ -28,7 +28,7 @@
     "symmetry-energy",
     "bond-network"
   ],
-  "leanRef": "qou:QOU.Nuclear.WignerCoefficientFromChannelSplit.contact_energy",
+  "leanRef": "qou:QOU.Nuclear.NucleonPairSums.contact_energy_of_state",
   "text": "wigner-coefficient-from-channel-split.md",
   "leanSource": "wigner-coefficient-from-channel-split.lean",
   "provenance": "authored"

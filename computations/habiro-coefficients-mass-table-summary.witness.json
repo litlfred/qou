@@ -1,8 +1,8 @@
 {
   "engine": "sympy Poly + sequential cyclotomic division",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T10:58:27.923806+00:00",
-  "commitSha": "36501d7b0186c3304624f31b2568220ce138e648",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T12:59:25.192340+00:00",
+  "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "assertions": [
     {
       "name": "no_atom_extraction_failed",
@@ -16,8 +16,8 @@
   "durationMs": 0,
   "computation": "habiro-coefficients-mass-table-summary",
   "scriptFile": "_habiro_coefficient_extract.py",
-  "scriptHash": "cfd762ca9f3d",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "c4fcecc25a1a",
+  "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -51,7 +49,7 @@
     "PR #1642 (Q_β Wenzl-Habiro keystone)",
     "PR #1625 (Φ_8 mechanism — level-2 Wenzl annihilator)"
   ],
-  "timestamp": "2026-09-07T10:58:27.885055+00:00",
+  "timestamp": "2026-12-23T12:59:25.165911+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "pn_convention": "bring_color_weighted (canonical, owner ruling R3)",
@@ -71,7 +69,7 @@
       "n_nonzero": 9,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "6.86590244560719213024194172761e-31",
+      "tr_M_at_q0_rel_err": "1.43894333183246049607695193580640549808760645457970347720551e-71",
       "interface_kinds": []
     },
     {
@@ -87,7 +85,7 @@
       "n_nonzero": 9,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.94442188008450189805948736668e-30",
+      "tr_M_at_q0_rel_err": "3.81184603984043047059314795983814639190613337737540339582028e-71",
       "interface_kinds": []
     },
     {
@@ -103,7 +101,7 @@
       "n_nonzero": 14,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.65203649866014890224296839983e-30",
+      "tr_M_at_q0_rel_err": "4.61816673317653746570424300339615252693167909431601698562519e-70",
       "interface_kinds": [
         "averaged_weighted"
       ]
@@ -121,7 +119,7 @@
       "n_nonzero": 17,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.09390650882918164491122146163e-30",
+      "tr_M_at_q0_rel_err": "7.06891296998637291814805334632445053675722574047011782246028e-69",
       "interface_kinds": [
         "averaged_weighted",
         "negative"
@@ -140,7 +138,7 @@
       "n_nonzero": 17,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.77442245139040901636797363604e-30",
+      "tr_M_at_q0_rel_err": "1.59373141926676864856483685309200162411235951353326586148342e-69",
       "interface_kinds": [
         "positive",
         "averaged_weighted"
@@ -159,7 +157,7 @@
       "n_nonzero": 19,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.23704910415925713382367166227e-30",
+      "tr_M_at_q0_rel_err": "9.03685831073817697092091714875482179915290621009006824472256e-68",
       "interface_kinds": [
         "positive",
         "averaged_weighted",
@@ -179,7 +177,7 @@
       "n_nonzero": 21,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.74033107360303980245551927763e-30",
+      "tr_M_at_q0_rel_err": "3.01323105314121442779983412132656970131870865298396291163088e-66",
       "interface_kinds": [
         "positive",
         "positive",
@@ -200,7 +198,7 @@
       "n_nonzero": 21,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "4.967876354117022511864202593e-30",
+      "tr_M_at_q0_rel_err": "2.06965762565259359360453712465724259041590743455527420415640e-67",
       "interface_kinds": [
         "positive",
         "averaged_weighted",
@@ -221,7 +219,7 @@
       "n_nonzero": 23,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.10054224559819734417825356775e-30",
+      "tr_M_at_q0_rel_err": "8.13535011425628065735575378924964840812047532568809133251783e-65",
       "interface_kinds": [
         "positive",
         "positive",
@@ -243,7 +241,7 @@
       "n_nonzero": 23,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.11144504150998966791839191912e-30",
+      "tr_M_at_q0_rel_err": "3.20445176187242371136027817569186341312250392677427724815498e-65",
       "interface_kinds": [
         "positive",
         "positive",
@@ -265,7 +263,7 @@
       "n_nonzero": 22,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.19689556267065459426328780073e-30",
+      "tr_M_at_q0_rel_err": "1.11585158612115338093381986229658178318024257952202978832089e-64",
       "interface_kinds": [
         "positive",
         "averaged_weighted",
@@ -287,7 +285,7 @@
       "n_nonzero": 24,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "4.72594901564774601961125711005e-30",
+      "tr_M_at_q0_rel_err": "1.73156490579185468966791138187733052376427998708098293657373e-63",
       "interface_kinds": [
         "positive",
         "positive",
@@ -310,7 +308,7 @@
       "n_nonzero": 25,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "3.35837510798027708524416606298e-31",
+      "tr_M_at_q0_rel_err": "3.21058861318892978759173936661923851219590003629881890909148e-64",
       "interface_kinds": [
         "positive",
         "positive",
@@ -333,7 +331,7 @@
       "n_nonzero": 26,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.35205405027369784544124212812e-30",
+      "tr_M_at_q0_rel_err": "1.23025279938135501779744259549680907948493425918114699422378e-62",
       "interface_kinds": [
         "positive",
         "positive",
@@ -357,7 +355,7 @@
       "n_nonzero": 26,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "4.34065879936540581499862284987e-31",
+      "tr_M_at_q0_rel_err": "1.10823088563233426501459105199208746575575590628566119082416e-62",
       "interface_kinds": [
         "positive",
         "positive",
@@ -381,7 +379,7 @@
       "n_nonzero": 26,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.06679533821761728211261655043e-30",
+      "tr_M_at_q0_rel_err": "1.47329085922264411790441223126198278646506735142520019502292e-63",
       "interface_kinds": [
         "positive",
         "positive",
@@ -405,7 +403,7 @@
       "n_nonzero": 27,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.67672689466141222777910444772e-30",
+      "tr_M_at_q0_rel_err": "2.73425437480964268080057705604753009909557428878542182128060e-61",
       "interface_kinds": [
         "positive",
         "positive",
@@ -430,7 +428,7 @@
       "n_nonzero": 28,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "2.51130008799478108170276879756e-30",
+      "tr_M_at_q0_rel_err": "1.07765506724444041780379100234099879331309709058814829348904e-61",
       "interface_kinds": [
         "positive",
         "positive",
@@ -455,7 +453,7 @@
       "n_nonzero": 29,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.13915096268933708687128979117e-30",
+      "tr_M_at_q0_rel_err": "1.09525036359021286925103333442664085798184962771267239153044e-59",
       "interface_kinds": [
         "positive",
         "positive",
@@ -481,7 +479,7 @@
       "n_nonzero": 29,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.55196949832887396543412240436e-30",
+      "tr_M_at_q0_rel_err": "7.76983381094049564163461667367078596392983083861551474907714e-60",
       "interface_kinds": [
         "positive",
         "positive",
@@ -507,7 +505,7 @@
       "n_nonzero": 29,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "6.50456990136050535426518326926e-31",
+      "tr_M_at_q0_rel_err": "1.87141337479580935934375437641672019248684102011147831183605e-60",
       "interface_kinds": [
         "positive",
         "positive",
@@ -533,7 +531,7 @@
       "n_nonzero": 31,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "4.21940054290407524042750859415e-30",
+      "tr_M_at_q0_rel_err": "1.22287600243545805459294284180352209089210331375398075145957e-57",
       "interface_kinds": [
         "positive",
         "positive",
@@ -561,7 +559,7 @@
       "n_nonzero": 32,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "7.46206282805555416977492462065e-31",
+      "tr_M_at_q0_rel_err": "7.66734761977194491594493053370410736392275885248676235318139e-58",
       "interface_kinds": [
         "positive",
         "positive",
@@ -589,7 +587,7 @@
       "n_nonzero": 34,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "1.85116059143007181411453129781e-30",
+      "tr_M_at_q0_rel_err": "7.87892769111553625417148953114724763132346696986420972229373e-55",
       "interface_kinds": [
         "positive",
         "positive",
@@ -619,7 +617,7 @@
       "n_nonzero": 34,
       "all_integral": true,
       "reconstruction_matches": true,
-      "tr_M_at_q0_rel_err": "6.21893430731420539742384398908e-31",
+      "tr_M_at_q0_rel_err": "3.63464971789949616871399606600890615891781333363961029891634e-55",
       "interface_kinds": [
         "positive",
         "positive",

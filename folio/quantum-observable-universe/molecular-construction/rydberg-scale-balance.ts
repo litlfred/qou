@@ -12,10 +12,15 @@ export default proposition({
     ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement",
     validation: "not_checked",
   },
-  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "prop:discrete-quantum-pressure", "rem:discrete-quantum-pressure-madelung-factor"],
-  cites: ["watson1939-triple", "joyce1998"],
+  uses: [
+    "prop:twisted-discrete-quantum-pressure", "prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "prop:discrete-quantum-pressure", "rem:discrete-quantum-pressure-madelung-factor", "prop:lattice-green-function-decay", "def:coulomb-charge"],
   tags: ["hydrogen", "rydberg", "pauli", "runge-lenz", "virial", "scale-balance", "self-square"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-19",
+      body: "Owner card 2026-12-19 (\"Add the paragraph\"): the nuclear-charge paragraph derives the Z^2 scaling of hydrogen-like ions from the PressureGreenCoulomb hypothesis plus def:coulomb-charge (charge additivity, cross term linear in the source, point nucleus). This retires 'kappa proportional to Z' as a separate input of the zf2a benchmark (bean qou-zfm0). No numbers change. Lean twin QOU.Observations.RydbergNuclearCharge (owner card 2026-12-19 \"Open the Lean PR\"): nucleus_threeCharge, kappa_nucleus, min_scale; sorry-free, axioms propext/Classical.choice/Quot.sound only.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

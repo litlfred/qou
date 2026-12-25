@@ -6,4 +6,4 @@ $$
 
 In particular $d_q^2\alpha = 0$ if $q = 1$ or $\pi_V d\alpha = 0$. The case of interest is $M = \Omega^\bullet(A)$ with $d$ the exterior derivative and $\pi_V$ the contact projection $\varTheta_A \wedge \iota_\xi$, where $d_q^2 \colon \Omega^k(A) \to \Omega^{k+2}(A)$.
 
-The description of $\pi_V d\alpha$ on horizontal forms through the Lie derivative along $\xi$ is the [horizontal-form conjecture for $d_q^2$](#conj:categorical-dq-squared-horizontal), and the closed curvature form of $d_q^2$ with its converse is the [curvature conjecture for $d_q^2$](#conj:categorical-dq-squared-curvature).
+On horizontal forms $\pi_V d\alpha$ is [the wedge of $\varTheta_A$ with the Lie derivative along $\xi$](#prop:categorical-dq-squared-horizontal), and the contact calculus splits $d_q^2$ into [a curvature component and a vertical component](#prop:categorical-dq-squared-curvature).
