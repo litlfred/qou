@@ -4261,9 +4261,6 @@
   "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "stage": 4
   },
