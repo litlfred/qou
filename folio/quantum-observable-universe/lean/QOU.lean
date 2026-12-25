@@ -12744,3 +12744,4 @@ import QOU.StandardModel.F18UVDimensionSixMicroscopicMatching
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
 import QOU.StandardModel.F7N70HeatKernelAndSzegoContourBridge
 import QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini
+import QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure
