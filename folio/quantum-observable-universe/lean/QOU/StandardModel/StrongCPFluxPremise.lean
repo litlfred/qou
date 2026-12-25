@@ -49,6 +49,10 @@ premise on main supplies `Φ = 0` and builds models that separate the premises.
    the tri-bimaximal factor of F10 has all three off-diagonal entries non-zero (it is real, so its
    flux is zero anyway), so the single-step rule must be read on the Dirac frames of charged
    fermions only, not on the `A₄` neutrino frame.
+8. `PerGenerationZ5ChargePremise` (`[Conditional]`, zero instances; `conj:per-generation-z5-charge`,
+   owner card 2026-12-25 18:02Z), `per_generation_premise_gives_real_frames`,
+   `perGenerationZ5ChargePremise_consistent_int`: the single named input of the strong-CP
+   identification.
 
 Ring-first: no `ℝ`, no `ℂ`, no measured input, no proof holes.
 
@@ -244,5 +248,57 @@ theorem linking_number_charges_are_three_plus_one :
       (u = 4 * (-u) ∧ 2 * u = 3 * (-u) ∧ 3 * u = 2 * (-u)) ∧
       Adj (-u) u (2 * u) ∧ Adj (-u) (2 * u) (3 * u) ∧ ¬ Adj (-u) u (3 * u) := by
   decide
+
+/-! ## §6. `[Conditional]` the per-generation charge premise (zero instances) -/
+
+/-- **`[Conditional]` `PerGenerationZ5ChargePremise` (zero instances;
+`conj:per-generation-z5-charge`).** One `ℤ/5` charge `q i` labels each whole generation (`Q`,
+`u^c`, `e^c` in the `10` and `d^c`, `L` in the `5̄` of `1 ⊕ 10 ⊕ 5̄`), and every
+charged-fermion frame generator is a spurion of one non-zero step `±s`. Left-handed fields carry
+`q i`, right-handed fields carry `-q i` (they are conjugates of `u^c`, `d^c`). The neutrino frame
+is outside the premise. -/
+class PerGenerationZ5ChargePremise {R : Type*} [CommRing R] (q1 q2 q3 s : ZMod 5)
+    (uL dL uR dR : R × R × R) (zuL zdL zuR zdR : CkmGauss R × CkmGauss R × CkmGauss R) :
+    Prop where
+  step_ne_zero : s ≠ 0
+  up_left : SelectionSupported s q1 q2 q3 uL.1 uL.2.1 uL.2.2 zuL.1 zuL.2.1 zuL.2.2
+  down_left : SelectionSupported s q1 q2 q3 dL.1 dL.2.1 dL.2.2 zdL.1 zdL.2.1 zdL.2.2
+  up_right : SelectionSupported s (-q1) (-q2) (-q3) uR.1 uR.2.1 uR.2.2 zuR.1 zuR.2.1 zuR.2.2
+  down_right : SelectionSupported s (-q1) (-q2) (-q3) dR.1 dR.2.1 dR.2.2 zdR.1 zdR.2.1 zdR.2.2
+
+/-- **If the per-generation premise holds**, all four charged-quark Cayley frames have real
+`det(I + K)`, so all four lie in `SU(3)`. -/
+theorem per_generation_premise_gives_real_frames {R : Type*} [CommRing R] (q1 q2 q3 s : ZMod 5)
+    (uL dL uR dR : R × R × R) (zuL zdL zuR zdR : CkmGauss R × CkmGauss R × CkmGauss R)
+    [h : PerGenerationZ5ChargePremise q1 q2 q3 s uL dL uR dR zuL zdL zuR zdR] :
+    (CkmMat3.det3 (CkmMat3.add CkmMat3.one3
+      (skewGeneral3 uL.1 uL.2.1 uL.2.2 zuL.1 zuL.2.1 zuL.2.2))).im = 0 ∧
+    (CkmMat3.det3 (CkmMat3.add CkmMat3.one3
+      (skewGeneral3 dL.1 dL.2.1 dL.2.2 zdL.1 zdL.2.1 zdL.2.2))).im = 0 ∧
+    (CkmMat3.det3 (CkmMat3.add CkmMat3.one3
+      (skewGeneral3 uR.1 uR.2.1 uR.2.2 zuR.1 zuR.2.1 zuR.2.2))).im = 0 ∧
+    (CkmMat3.det3 (CkmMat3.add CkmMat3.one3
+      (skewGeneral3 dR.1 dR.2.1 dR.2.2 zdR.1 zdR.2.1 zdR.2.2))).im = 0 :=
+  ⟨selection_supported_im_det_zero s q1 q2 q3 h.step_ne_zero _ _ _ _ _ _ h.up_left,
+    selection_supported_im_det_zero s q1 q2 q3 h.step_ne_zero _ _ _ _ _ _ h.down_left,
+    (per_generation_charge_gives_rh_rule s q1 q2 q3 h.step_ne_zero _ _ _ _ _ _ h.up_right).2,
+    (per_generation_charge_gives_rh_rule s q1 q2 q3 h.step_ne_zero _ _ _ _ _ _ h.down_right).2⟩
+
+/-- **Consistency witness (standard).** Linking-number charges `1, 2, 3` (`u = 1`), step `1`,
+and the nearest-neighbour generator `(i, 0, i)` in all four frames satisfy every field of the
+premise over `ℤ`, with non-zero hops. -/
+theorem perGenerationZ5ChargePremise_consistent_int :
+    PerGenerationZ5ChargePremise (R := ℤ) 1 2 3 1 (0, 0, 0) (0, 0, 0) (0, 0, 0) (0, 0, 0)
+      (⟨0, 1⟩, CkmGauss.zero, ⟨0, 1⟩) (⟨0, 1⟩, CkmGauss.zero, ⟨0, 1⟩)
+      (⟨0, 1⟩, CkmGauss.zero, ⟨0, 1⟩) (⟨0, 1⟩, CkmGauss.zero, ⟨0, 1⟩) where
+  step_ne_zero := by decide
+  up_left := ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl,
+    fun h => absurd (by decide) h, fun _ => rfl, fun h => absurd (by decide) h⟩
+  down_left := ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl,
+    fun h => absurd (by decide) h, fun _ => rfl, fun h => absurd (by decide) h⟩
+  up_right := ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl,
+    fun h => absurd (by decide) h, fun _ => rfl, fun h => absurd (by decide) h⟩
+  down_right := ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl,
+    fun h => absurd (by decide) h, fun _ => rfl, fun h => absurd (by decide) h⟩
 
 end QOU.StandardModel.StrongCPFluxPremise
