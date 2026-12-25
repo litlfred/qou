@@ -25,7 +25,7 @@ from q_parameter import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 
 TEST = [(50, 70), (70, 100), (82, 126), (92, 146)]
-CHAMBER = (0.020137, 0.025560)
+CHAMBER = (float(mp.mpf("0.020137")), float(mp.mpf("0.025560")))
 
 q = q_at(mtc.COMPUTE_DPS)
 m_p = mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
@@ -97,10 +97,10 @@ def resonances(a, r0, depth, l, coul, extra=0.0):
     for i in range(1, len(es) - 1):
         if dd[i] > dd[i - 1] and dd[i] >= dd[i + 1] and dd[i] > 0:
             lo, hi = es[i - 1], es[i + 1]
-            fine = np.linspace(lo, hi, 201)
+            fine = lo + (hi - lo) * np.arange(201, dtype=float) / 200
             dfn = phase_shifts(a, r0, depth, l, coul, fine, extra)
             dfd = np.gradient(dfn, fine)
-            j = int(np.argmax(dfd))
+            j = max(range(len(dfd)), key=lambda idx: dfd[idx])
             res.append((float(fine[j]), float(2.0 / dfd[j])))
     return res
 
