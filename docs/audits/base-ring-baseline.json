@@ -1329,8 +1329,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
-   "field-class": 7,
-   "field-tactic": 1
+   "field-class": 5
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 1
