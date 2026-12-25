@@ -22,7 +22,7 @@ open Real
 theorem saddleWindowErr_le {N W : ℕ} (hN : 0 < N) (hNW : (N : ℝ) ≤ ((W : ℝ) + 1) ^ 2) :
     saddleWindowErr N W ≤ 3300 * ((W : ℝ) + 1) ^ 5 / (N : ℝ) ^ 4 + 42 / (N : ℝ) ^ 2 := by
   have hp0 := Real.pi_pos
-  have hp := Real.pi_lt_d2
+  have hp : π < 63 / 20 := by have := Real.pi_lt_d2; norm_num at this ⊢; linarith
   set n : ℝ := (N : ℝ) with hn
   set u : ℝ := (W : ℝ) + 1 with hu
   have hn0 : 0 < n := by rw [hn]; exact_mod_cast hN
@@ -30,9 +30,9 @@ theorem saddleWindowErr_le {N W : ℕ} (hN : 0 < N) (hNW : (N : ℝ) ≤ ((W : �
   have hu0 : 0 < u := by linarith
   unfold saddleWindowErr
   rw [← hn, ← hu]
-  have hπ4 : π ^ 4 ≤ 3.15 ^ 4 := by gcongr
-  have hπ3 : π ^ 3 ≤ 3.15 ^ 3 := by gcongr
-  have hπ2 : π ^ 2 ≤ 3.15 ^ 2 := by gcongr
+  have hπ4 : π ^ 4 ≤ (63 / 20) ^ 4 := by gcongr
+  have hπ3 : π ^ 3 ≤ (63 / 20) ^ 3 := by gcongr
+  have hπ2 : π ^ 2 ≤ (63 / 20) ^ 2 := by gcongr
   -- the three window terms against `u⁵/n⁴`
   have t2 : 2 * n / π * (1536 * (u * π / n) ^ 5 / 120) = 128 / 5 * π ^ 4 * (u ^ 5 / n ^ 4) := by
     field_simp; ring

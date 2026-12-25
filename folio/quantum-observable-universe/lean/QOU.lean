@@ -5558,6 +5558,11 @@ import QOU.Transcendental.BraidKnotOctonion.FourOneWindowMomentPieceLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneWindowModelErrLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneTailLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneBelowLe
+import QOU.Transcendental.BraidKnotOctonion.FourOneWideScaleLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNWide
+import QOU.Transcendental.BraidKnotOctonion.FourOneLogWindowExists
+import QOU.Transcendental.BraidKnotOctonion.FourOneLogRatesLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNLog
 import QOU.Transcendental.BraidKnotOctonion.FourOneD4ConstLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneHalfBound0
 import QOU.Transcendental.BraidKnotOctonion.FourOneHalfBound1
