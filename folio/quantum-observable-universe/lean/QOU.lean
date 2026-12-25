@@ -4791,6 +4791,7 @@ import QOU.StandardModel.ComptonHelicityTrace
 import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.DecupletStrongDecaysAndSU3CGBridge
 import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
 import QOU.StandardModel.DoublyHeavyBaryonsBcAndTetraquarksBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
