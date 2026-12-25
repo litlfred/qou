@@ -202,11 +202,19 @@ def _n_v_ew_at(q: mpf) -> mpf:
 
 
 def _mk_over_mpi_at(q: mpf) -> mpf:
-    """Meson mass ratio m_K / m_pi = sqrt([3]_q*[4]_q + (alpha_em_form_b(q)/pi)*(1 + ln(1+hbar_q)))."""
+    """Meson mass ratio m_K / m_pi = sqrt([3]_q*[4]_q + alpha_em_form_b(q)*([2]_q/(2*pi))*(1 + ln(1+hbar_q))).
+
+    The EM scale is the torus Habiro norm [2]_q/(2*pi): the alpha_EM Form B norm [2]_q/(8*pi) on
+    Bring restricted to the genus-1 meson quotient (b_1 = 2) at the substrate q. Wired by Carl's tap
+    (card cmsg_01CLiYvjTLE97k3bqmy2GDQM64D7oR2rj7eaYjKpzuVJU8, 2026-12-18); Lean
+    QOU.EightfoldWay.MesonSwapAndScaleUniformity (MesonRatioUniformClosure). Was 1/pi, the q -> 1
+    value of the same norm.
+    """
     hbar_q: mpf = mpf(1) - mpf(1) / q
     strong_core: mpf = _q_int(3, q) * _q_int(4, q)
     em_inv: mpf = _alpha_em_inv_form_b_at(q)
-    return mp.sqrt(strong_core + (mpf(1) / em_inv) / mp.pi * (mpf(1) + mp.log(mpf(1) + hbar_q)))
+    torus_habiro: mpf = (q + mpf(1) / q) / (mpf(2) * mp.pi)
+    return mp.sqrt(strong_core + (mpf(1) / em_inv) * torus_habiro * (mpf(1) + mp.log(mpf(1) + hbar_q)))
 
 
 def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
