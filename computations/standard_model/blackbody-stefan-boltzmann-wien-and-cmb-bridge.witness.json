@@ -1,0 +1,226 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T03:46:07.807507+00:00",
+  "commitSha": "6e8123cc2a9df2248df2c4f0a7ed716576df3d25",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_11_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "wien_roots_110dps_newton_residual_and_strict_ordering",
+      "computed": "2.0624493e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Certified flint.arb IVT/Newton roots (x - 3)e^x + 3 = 0 and (x - 5)e^x + 5 = 0 vs mpmath Lambert W_0"
+    },
+    {
+      "name": "exact_thermodynamic_universal_four_thirds_and_comoving_invariance",
+      "computed": "3.4967128e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "c*a_rad = 4*sigma_SB, u+P=Ts, 3*sigma_gamma = 4*eps_gamma, lam_nu/lam_max = x_lam/x_nu, comoving s/n invariance"
+    },
+    {
+      "name": "rayleigh_jeans_strictly_dominates_planck_with_quadratic_gap",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "rayleigh_jeans_dominates_planck_ultraviolet_catastrophe across x in {0.1, 1, x_nu, x_lam, 10}"
+    },
+    {
+      "name": "upstream_witness_cross_certification_q0_18978_19004",
+      "computed": "3.6001612e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Exact 85-dps match with heavy-quark q_0, #18978 sigma_SB, and #19004 n_gamma0 & n_nu0"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_25_observables",
+      "computed": "4.0673705e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 25 observables (max_rad=5.55844e-111)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 74,
+  "computation": "blackbody-stefan-boltzmann-wien-and-cmb-bridge",
+  "scriptFile": "blackbody_stefan_boltzmann_wien_and_cmb_probe.py",
+  "scriptHash": "95dde54e657e",
+  "scriptCommitSha": "6e8123cc2a9df2248df2c4f0a7ed716576df3d25",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py"
+  },
+  "description": "Wave-25 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge: exact SI 2019 Stefan-Boltzmann constant, radiation constant, 110-dps Wien displacement roots (x_nu and x_lambda), Rayleigh-Jeans ultraviolet dominance, COBE/FIRAS CMB photon density, universal 4/3 entropy-per-photon ratio, 43/22 cosmological entropy factor, and #18978/#19004 cross-certification.",
+  "auditOnly": "docs/audits/2026-12-24-wave25-blackbody-stefan-boltzmann-wien-and-cmb-spectrum.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge",
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "max_flint_vs_mpmath_rel_diff": "4.0673705e-110",
+      "max_flint_rel_radius": "5.5584419e-111"
+    },
+    "sympy_stage_t2_defects": {
+      "stefan_boltzmann_c_arad_eq_4sigma": 0,
+      "radiation_euler_u_plus_P_eq_Ts": 0,
+      "planck_integral_15_I3_eq_pi4": 0,
+      "rayleigh_jeans_planck_gap_identity": 0,
+      "wien_jacobian_conversion_identity": 0,
+      "mean_photon_energy_30zeta3_eps_eq_pi4": 0,
+      "entropy_per_photon_45zeta3_sig_eq_2pi4": 0,
+      "universal_four_thirds_3sig_eq_4eps": 0,
+      "relic_neutrino_total_11n_eq_9ng": 0,
+      "cosmological_entropy_495zeta3_sigtot_eq_43pi4": 0,
+      "adiabatic_redshift_comoving_invariance": 0
+    },
+    "proton_q0_anchor_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_upstream_rel_diff": "1.2455842e-85"
+    },
+    "pillar1_stefan_boltzmann_and_radiation_85dps": {
+      "zeta_4_exact": "1.082323233711138191516003696541167902774750951918726907682976215444120616186968846557",
+      "bose_integral_I3_6zeta4": "6.493939402266829149096022179247007416648505711512361446097857292664723697121813079341",
+      "sigma_SB_W_m2_K4": "0.00000005670374419184429453970996731889230875840122970291303682405461737053948160626523326083",
+      "sigma_SB_18978_rel_diff": "7.5505107e-86",
+      "a_rad_J_m3_K4": "0.0000000000000007565733250280004647709979057430765487556225274074511484082046836620483842360735207131",
+      "F_300K_W_m2": "459.3003279539387857716507352830277009430499605935955982748424007013698010107483894127",
+      "F_sun_5772K_W_m2": "62938592.47033595046754847458730262501246409550073981516438349538518034332953742583571"
+    },
+    "pillar2_wien_displacement_and_uv_dominance_85dps": {
+      "x_nu_root": "2.821439372122078893403191330294485195345881744073114092279857693941214304505517391246",
+      "x_nu_flint_residual": "0.0",
+      "x_lambda_root": "4.965114231744276303698759131322893944055584986797250972814446144780463987957452972238",
+      "x_lambda_flint_residual": "1.2689709e-113",
+      "x_lambda_over_x_nu": "1.759780586038211788703569103290750048845077046319487704643841010390973705920297244325",
+      "b_lambda_mK": "0.002897771955185172661478605448092884726801628303071854440630774014015910656760713058546",
+      "b_nu_Hz_per_K": "58789257576.46824946606130795309721691475144258882923082835296039360892652640023861966",
+      "lam_max_sun_5772K_nm": "502.0394932753244389256073194894117683301504336576324394717210696493261706099641473573",
+      "rayleigh_jeans_vs_planck_samples": {
+        "0.1": {
+          "x": "0.1000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_Planck_over_B_RJ": "0.9508331944775049624046077310247356966912854210217800801193165290722775705192391195217",
+          "B_Planck_over_B_RJ_flint_rel_diff": "5.247815e-111"
+        },
+        "1.0": {
+          "x": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_Planck_over_B_RJ": "0.5819767068693264243850020051090115585468693010753961362667870596480438173916697432872",
+          "B_Planck_over_B_RJ_flint_rel_diff": "1.4289795e-111"
+        },
+        "x_nu": {
+          "x": "2.821439372122078893403191330294485195345881744073114092279857693941214304505517391246",
+          "B_Planck_over_B_RJ": "0.1785606278779211065968086697055148046541182559268859077201423060587856954944826087543",
+          "B_Planck_over_B_RJ_flint_rel_diff": "1.1643563e-110"
+        },
+        "x_lambda": {
+          "x": "4.965114231744276303698759131322893944055584986797250972814446144780463987957452972238",
+          "B_Planck_over_B_RJ": "0.03488576825572369630124086867710605594441501320274902718555385521953601204254702776173",
+          "B_Planck_over_B_RJ_flint_rel_diff": "7.4496064e-111"
+        },
+        "10.0": {
+          "x": "10.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_Planck_over_B_RJ": "0.0004540199100968776832896026084380191527371876094537707970432797878621034542014881689110",
+          "B_Planck_over_B_RJ_flint_rel_diff": "2.6831689e-111"
+        }
+      }
+    },
+    "pillar3_cmb_cobe_firas_and_entropy_per_photon_85dps": {
+      "T0_CMB_anchor_K": "2.72548",
+      "zeta_3": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+      "n_gamma0_cm_inv3": "410.7178061233267795913602167900672965834040906748642720534717014698789691169136450981",
+      "n_gamma0_19004_rel_diff": "4.5777501e-86",
+      "n_nu0_per_flavor_cm_inv3": "112.0139471245436671612800591245638081591102065476902560145831913099669915773400850268",
+      "n_nu0_total_3flav_cm_inv3": "336.0418413736310014838401773736914244773306196430707680437495739299009747320202550803",
+      "n_nu0_19004_rel_diff": "3.6001612e-85",
+      "u_gamma0_J_per_m3": "0.00000000000004174678380800375443325836512904894976586942543002382643001954835275158212743513946418",
+      "u_gamma0_eV_per_cm3": "0.2605629299672070640948965751116362227878391679879150355279713082668236074614675691505",
+      "P_gamma0_Pa": "0.00000000000001391559460266791814441945504301631658862314181000794214333984945091719404247837982139",
+      "s_gamma0_J_per_m3K": "0.00000000000002042296344521760298284258925842980552214383053261508746105618012374656066818084127771",
+      "s_gamma0_over_kB_cm_inv3": "1479.229220838721715862799977288203266879839157716051470073579897841273246725332888932",
+      "eps_gamma_mean_E_over_kBT": "2.701178032919063896134726230557145486659470171262422096272103150417889534842580970560",
+      "E_mean_CMB_meV": "0.6344086525651324891162489780301013973367593910195898006171618896660913744217019229788",
+      "sig_gamma_s_over_kBn": "3.601570710558751861512968307409527315545960228349896128362804200557186046456774627413",
+      "sig_tot_cosmo_43pi4_over_495zeta3": "7.039433661546651365684438055391348844021649537229342432709117301089045454438241317216",
+      "s0_tot_over_kB_cm_inv3": "2891.220749821137899186381773790579112537867444626827873325633436689761345872241555640",
+      "nu_max_CMB_GHz": "160.2289457395126845547607736000074027568167617470022920380594264935732570691733223531",
+      "wavenumber_max_CMB_cm_inv": "5.344662331015434836414756424593156468159607996109171366747972909097441573035613936396",
+      "lam_at_nu_max_CMB_mm": "1.871025591639218755738682381247420994000395574444539752866174251075300307693877052480",
+      "lam_max_CMB_mm": "1.063215270405643285395088369055316761378409785825562631400991390146290068817497489817",
+      "nu_at_lam_max_CMB_GHz": "281.9677880337644699990039608563229348287220007470178606193814102028137794186206872859",
+      "recombination_zstar_1089p92": {
+        "T_zstar_K": "2973.280641600000000000000000000000000000000000000000000000000000000000000000000000000",
+        "nu_max_zstar_THz": "174.7969614861491778344796231357200758154665417250397404301597895503689376019025608215",
+        "lam_max_zstar_um": "0.9746042518293213850649803551638220597096118742213568652155899517345818839305333936650",
+        "comoving_s_over_n_rel_res": "0.0"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published CODATA-22, COBE/FIRAS (Fixsen 2009), and Planck 2018 values recorded strictly for zero-fit comparison; NEVER asserted.",
+      "CODATA_2022_exact_SI2019": {
+        "sigma_SB_W_m2_K4": "5.670374419...e-8 (exact under 2019 SI)",
+        "b_lambda_mK": "2.897771955...e-3 (exact under 2019 SI)",
+        "b_nu_Hz_per_K": "5.878925757...e10 (exact under 2019 SI)"
+      },
+      "COBE_FIRAS_Fixsen_2009": {
+        "T_CMB_K": "2.72548 +/- 0.00057",
+        "spectral_distortion_mu_limit": "|mu| < 9e-5 (95% CL)",
+        "compton_y_limit": "|y| < 1.5e-5 (95% CL)",
+        "peak_frequency_GHz": "160.23 GHz (5.345 cm^-1)",
+        "peak_wavelength_mm": "1.063 mm (vs c/nu_max = 1.871 mm)"
+      },
+      "PDG_2024_Astrophysical_Constants": {
+        "n_gamma0_cm_inv3": "410.7 +/- 0.3",
+        "s0_over_kB_cm_inv3": "2891.2 +/- 1.8",
+        "s0_over_n_gamma0": "7.0394 (textbook 7.04 factor in eta_B = 7.04 Y_B)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}
