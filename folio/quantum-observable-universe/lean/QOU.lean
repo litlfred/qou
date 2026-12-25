@@ -3070,6 +3070,7 @@ import QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine
 import QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin
 import QOU.EightfoldWay.CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank
 import QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator
+import QOU.EightfoldWay.GmoEpsilonFromRungLaw
 import QOU.EightfoldWay.DecupletEqualSpacing
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.EightfoldWay.DualityIntertwinerIsHermitianForm
