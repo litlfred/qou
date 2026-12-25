@@ -12642,3 +12642,4 @@ import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
 import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
 import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
+import QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge
