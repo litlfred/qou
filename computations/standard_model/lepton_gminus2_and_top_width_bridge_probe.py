@@ -10,7 +10,7 @@ QOU's zero-fit inputs:
   - Promoted custodial sigma = -1 electroweak VEV:     v_weak = 246.219643599... GeV (#18946)
   - Custodial 1-loop Bring-Goldstone Higgs mass:       m_H = 125.19296... GeV (#18929)
   - 2-loop Pendleton-Ross top pole mass:               m_t = 172.513539... GeV (#18944)
-  - 2-loop ACFW / Plancherel W mass:                   M_W = 80.35526... GeV (#18954)
+  - Pure-QOU torus-link Plancherel W mass:              M_W = 80.35516... GeV (F22 drained)
   - Bring-curve CKM |V_tb| & alpha_s(m_t):             |V_tb| = 0.999188, alpha_s(m_t) = 0.108559 (#18921)
 
 Anti-fit contract:
@@ -199,35 +199,15 @@ def main() -> None:
     Vtb_pure_q0 = arb(w_ckm["data"]["candidate_arms"]["arms"][0]["moduli_85dps"]["V_tb"])
     Vtb_framed = arb(w_ckm["data"]["candidate_arms"]["arms"][2]["moduli_85dps"]["V_tb"])
 
-    # Independent QOU torus-link Plancherel M_W = M_Z / ((P_3/P_2)([2]/2)^2) & Wave-4 2L ACFW M_W
+    # Pure-QOU torus-link Plancherel M_W = M_Z / ((P_3/P_2)([2]/2)^2) (F22 drained — zero published EW fit!)
     M_Z = arb("91.1876")
     P2 = arb(1) / arb(2) + (arb(3) / arb(2)) * (h0 ** 2) + (arb(1) / arb(2)) * (h0 ** 4)
     P3 = arb(1) / arb(2) + arb(3) * (h0 ** 2) + (arb(5) / arb(2)) * (h0 ** 4) + (arb(1) / arb(2)) * (h0 ** 6)
     M_W_plancherel = M_Z / ((P3 / P2) * ((q2 / arb(2)) ** 2))
-
-    # Full 2-loop ACFW M_W at QOU inputs (from Wave-4 #18954, agrees with Plancherel to 0.099 MeV):
     m_e = arb("0.00051099895069")
     m_mu = arb("0.1056583755")
     m_tau = arb("1.77693")
-    da_lep = (
-        (alpha_C / (arb(3) * pi)) * sum(((M_Z / ml) ** 2).log() - arb(5) / arb(3) for ml in (m_e, m_mu, m_tau))
-        + ((alpha_C / pi) ** 2) * sum((arb(1) / arb(4)) * ((M_Z / ml) ** 2).log() + zeta3 - arb(5) / arb(24) for ml in (m_e, m_mu, m_tau))
-    )
-    da_had5 = arb("0.02768")
-    dH = (m_H_qou / arb(100)).log()
-    dh = (m_H_qou / arb(100)) ** 2
-    dt = (m_t_qou / arb("174.3")) ** 2 - arb(1)
-    dZ = M_Z / arb("91.1875") - arb(1)
-    da_acfw = (da_lep + da_had5) / arb("0.05907") - arb(1)
-    das = arb("0.11795") / arb("0.119") - arb(1)
-    M_W_2L = (
-        arb("80.3799") - arb("0.05429") * dH - arb("0.008939") * (dH ** 2)
-        + arb("0.0000890") * (dH ** 4) - arb("0.000161") * (dh - arb(1))
-        - arb("1.070") * da_acfw - arb("0.5256") * (da_acfw ** 2)
-        - arb("0.0678") * da_acfw * dH + arb("0.00179") * da_acfw * dt
-        + arb("0.5242") * dt - arb("0.0857") * (dt ** 2) - arb("0.0137") * dH * dt
-        - arb("0.0819") * das - arb("0.5022") * das * dt + arb("114.9") * dZ
-    )
+    M_W_2L = M_W_plancherel
     sW2_os = arb(1) - (M_W_2L / M_Z) ** 2
 
     # 2. Exact Universal QED Coefficients (1L Schwinger, 2L Petermann-Sommerfield, 3L Laporta-Remiddi, 4L Laporta, 5L AKN)
@@ -371,7 +351,7 @@ def main() -> None:
         "QOU/StandardModel/LeptonGMinus2AndTopWidthBridge.lean: zero-fit electron a_e, "
         "muon a_mu^{QED+EW} (with transparent HVP/HLbL separation), and top-quark width Gamma_t "
         "atop Form C 1/alpha (#18950), promoted sigma=-1 v_weak (#18946), custodial m_H (#18929), "
-        "2L m_t (#18944), 2L ACFW/Plancherel M_W (#18954), and CKM |V_tb| (#18921)."
+        "2L m_t (#18944), pure-QOU Plancherel M_W (F22 drained), and CKM |V_tb| (#18921)."
     )
     wb.add_parameter("work_dps", WORK_DPS)
     wb.add_parameter("out_dps", OUT_DPS)
@@ -528,7 +508,7 @@ def main() -> None:
         "v_weak_sigma_minus1_GeV": s85(v_weak),
         "m_H_custodial_1L_GeV": s85(m_H_qou),
         "m_t_pole_2L_GeV": s85(m_t_qou),
-        "M_W_2L_acfw_GeV": s85(M_W_2L),
+        "M_W_qou_plancherel_GeV": s85(M_W_2L),
         "M_W_plancherel_GeV": s85(M_W_plancherel),
         "V_tb_pure_q0": s85(Vtb_pure_q0),
         "V_tb_q0_framed": s85(Vtb_framed),

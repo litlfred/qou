@@ -2873,14 +2873,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"agreement {_ag(None, _m(_bccp_tb['m_t_pole_pull_sigma_vs_pdg24']))} |"
         ),
         (
-            f"| Precision $M_W$ (2-loop ACFW vs Plancherel) & $Z$-boson widths ($\\Gamma_Z, \\Gamma_{{\\ell\\ell}}, R_\\ell$) | "
-            f"`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_2L_acfw_at_qou_GeV']), 4)} GeV` ($M_W$); `{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']), 4)} GeV` ($\\Gamma_Z$) | "
+            f"| Precision $M_W$ (QOU Plancherel vs Analytical Sirlin) & $Z$-boson widths ($\\Gamma_Z, \\Gamma_{{\\ell\\ell}}, R_\\ell$) | "
+            f"`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)} GeV` ($M_W$); `{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']), 4)} GeV` ($\\Gamma_Z$) | "
             f"`80.3692 ± 0.0133 GeV` ($M_W$); `2.4955 ± 0.0023 GeV` ($\\Gamma_Z$) | `—` | "
             f"**`{_fmt_rel_human((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}`** ($\\Gamma_Z$) | "
             f"`{_fmt_ppq((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}` | "
             f"**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`** ($\\Gamma_Z$); **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`** ($\\Gamma_{{\\ell\\ell}}$) | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
-            f"2-loop ACFW $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_2L_acfw_at_qou_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_2L_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_acfw_minus_plancherel_MeV'])), 4)} MeV` (`1.2 ppm`)**; "
+            f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (F22 retired); "
             f"2L EW + 3L QCD yields $\\Gamma_Z$ **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`**, "
             f"$\\Gamma_{{\\ell\\ell}} = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_MeV']), 3)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`**), "
             f"$R_\\ell = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['R_l']), 3)}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['R_l_pull_sigma']), 2, signed=True)}σ`**); "
@@ -3415,15 +3415,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"KSRF-1 $\\Gamma(\\rho\\to\\pi\\pi) = {_fmt_fixed(_m(vmlr['headline_summary']['KSRF1_Gamma_rho_pipi_MeV']), 2)}\\;\\mathrm{{MeV}}$, Sakurai $\\Gamma(\\rho^0\\to e^+e^-) = {_fmt_fixed(_m(vmlr['headline_summary']['Sakurai_Gamma_rho0_ee_keV']), 2)}\\;\\mathrm{{keV}}$, exact `4:1` heavy-quarkonium charge ratio, and GMO $\\delta_V = {_fmt_fixed(_m(vmlr['headline_summary']['GMO_omega_phi_mixing_delta_V_deg']), 2)}°$ |"
         ),
         (
-            f"| 2-loop LEP/SLD $Z$-pole effective weak angle $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ & $Zb\\bar b$ vertex shift | "
-            f"`sin²θ_eff^l = {_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_theta_eff_l']), 6)}`; `sin²θ_eff^b = {_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_theta_eff_b']), 6)}` | "
+            f"| Pure-QOU LEP/SLD $Z$-pole effective weak angle $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ & $Zb\\bar b$ vertex shift | "
+            f"`sin²θ_eff^l = {_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_l']), 6)}`; `sin²θ_eff^b = {_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_b']), 6)}` | "
             f"`0.23153 ± 0.00016` (LEP/SLD world avg.) | `—` | "
-            f"**`{_fmt_rel_human((_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}`** | "
-            f"`{_fmt_ppq((_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}` | "
-            f"**`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** | No | "
+            f"**`{_fmt_rel_human((_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}`** | "
+            f"`{_fmt_ppq((_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}` | "
+            f"**`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge`, [witness](computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json)): "
-            f"zero-fit 2-loop DFGRU electroweak closure hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
-            f"agreement {_ag(None, _m(zpas['zpole_arms_85dps']['Arm1_QOU_DFGRU_2L']['sin2_eff_l_pull_world_sigma']))} |"
+            f"zero-fit QOU DGG $\\overline{{\\mathrm{{MS}}}}$ + Gambino–Sirlin closure (F22 retired) hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
+            f"agreement {_ag(None, _m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']))} |"
         ),
         (
             f"| Weinberg-locked Type-I seesaw $\\sqrt{{\\Delta m_{{31}}^2}}$ & Bring-$A_4$ PMNS | `{_fmt_fixed(dm31_sqrt, 5)} eV` | "
@@ -6494,17 +6494,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # continuum effective-theory formulas INSIDE the prediction are tagged here.
     # Pure QOU derivations compared against cited experimental data stay untagged.
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
-        # F22: 2L EW ACFW Eq. 9 polynomial fit & external KNT19/PDG Delta_alpha_had^(5)
-        "electroweak-precision-mw-and-zwidth-bridge.witness.json": ("F22", "F29"),
-        "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F22", "F29"),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22", "F29"),
-        "weak-running-and-tau-lifetime-bridge.witness.json": ("F22", "F29"),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22", "F29"),
-        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22", "F29"),
-        "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F22", "F29"),
-        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22", "F29"),
-        "top-helicity-and-w-boson-decays-bridge.witness.json": ("F22", "F29"),
-        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22", "F29"),
+        # F22 RETIRED (14 -> 0): EW probes now use pure-QOU SVZ-VMD dispersion, analytical Sirlin, Plancherel M_W & DGG+GS (F29 continuum formulas remain tagged honestly)
+        "electroweak-precision-mw-and-zwidth-bridge.witness.json": ("F29",),
+        "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F29",),
+        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F29",),
+        "weak-running-and-tau-lifetime-bridge.witness.json": ("F29",),
+        "lepton-gminus2-and-top-width-bridge.witness.json": ("F29",),
+        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F29",),
+        "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F29",),
+        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
+        "top-helicity-and-w-boson-decays-bridge.witness.json": ("F29",),
+        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F29",),
         # F23: Non-perturbative lattice/PDF/CLN/Buras/Misiak inputs
         "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F23", "F29"),
         "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F23", "F29"),
@@ -6518,12 +6518,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24: External BPS/NV NS crust & NR universal fits
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative (SGPR Delta_R^V, Hardy-Towner delta_NS/delta_C, 0nu2beta NMEs)
+        # F25: External nuclear weak radiative (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V)
         "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
-        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F25", "F29"),
-        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F25", "F29"),
+        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
+        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
         "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": ("F25",),
-        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F25", "F29"),
+        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
         "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26", "F29"),
@@ -6568,7 +6568,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # F30: Hybrid measured Q_alpha / AME kinematic input arm
         "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
     }
-    _FIT_F_IDS = {"F22", "F24", "F27"}
+    _FIT_F_IDS = {"F23", "F24"}
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
 
     def _annotate_external_f_tags(doc: str) -> str:
@@ -7090,8 +7090,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "nucleon_r2En_cloudy_bag_midpoint_fm2": _hv(_m(ncbr["headline_summary"]["r2E_n_borromean_bracket_midpoint_fm2_85dps"])),
         "alpha_em_inv_f7_formC_collapse_vs_formB": _hv(_m(ewf67["f7_formC_bloch_b3_85dps"]["Form_C_vs_Form_B_collapse_factor"])),
         "alpha_em_inv_f7_formC_sigma": _hv(abs(_m(ewf67["f7_formC_bloch_b3_85dps"]["Form_C_err_codata2022_sigma"]))),
-        "mw_2loop_acfw_pred_GeV": _hv(_m(ewmw["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])),
-        "mw_plancherel_vs_acfw_diff_MeV": _hv(abs(_m(ewmw["sirlin_mw_bridge_85dps"]["M_W_acfw_minus_plancherel_MeV"]))),
+        "mw_plancherel_pred_GeV": _hv(_m(ewmw["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])),
+        "mw_plancherel_vs_sirlin1L_diff_MeV": _hv(abs(_m(ewmw["sirlin_mw_bridge_85dps"]["M_W_plancherel_minus_sirlin1L_MeV"]))),
         "gamma_Z_2loop_pred_GeV": _hv(_m(ewmw["z_boson_widths_bridge_85dps"]["arm_B_full_2L_EW_rho_plus_3L_QCD"]["Gamma_Z_GeV"])),
         "gamma_Z_2loop_sigma": _hv(abs(_m(ewmw["z_boson_widths_bridge_85dps"]["arm_B_full_2L_EW_rho_plus_3L_QCD"]["Gamma_Z_pull_sigma"]))),
         "gamma_ll_2loop_sigma": _hv(abs(_m(ewmw["z_boson_widths_bridge_85dps"]["arm_B_full_2L_EW_rho_plus_3L_QCD"]["Gamma_ll_pull_sigma"]))),
@@ -7254,7 +7254,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "rare_Kp_pinunu_NA62_sigma": _hv(abs(_m(rkgn["golden_kaon_arms"]["stage3_wave15_ribbon_framed_ad"]["BR_Kp_pull_vs_NA62_2024_sigma"]))),
         "stellar_fusion_Borexino_pp_sigma": _hv(abs(_m(stfg["comparison_boundary_observational"]["Phi_pp_sumrule_pull_vs_Borexino_sigma"]))),
         "top_helicity_F0_ATLAS_CMS_sigma": _hv(abs(_m(thwb["top_quark_w_helicity_arms_85dps"]["ArmA4_Full_NNLO_QCD_mb_EW"]["pull_F0_ATLAS_CMS_comb_sigma"]))),
-        "zpole_sin2_theta_eff_l_world_sigma": _hv(abs(_m(zpas["zpole_arms_85dps"]["Arm1_QOU_DFGRU_2L"]["sin2_eff_l_pull_world_sigma"]))),
+        "zpole_sin2_theta_eff_l_world_sigma": _hv(abs(_m(zpas["zpole_arms_85dps"]["Arm2_QOU_DGG_GambinoSirlin"]["sin2_eff_l_pull_world_sigma"]))),
     })
 
     return rendered, dashboard, errors
