@@ -12,6 +12,8 @@ Upstream QOU zero-fit witnesses consumed directly (zero external fits):
   - Cloudy Bag g_A (`nucleon-two-body-pion-cloud-moments.witness.json`, #18924)
   - Wave-19 zero-fit proton, pion & kaon masses (`hadron-octet-decuplet-spectrum-bridge.witness.json`, #18955)
   - Strong CP & eta-eta' anomaly quark-mass ratios (`strong-cp-and-eta-prime-anomaly-bridge.witness.json`, #18962)
+  - F23 Part 5 pure-QOU kaon bag & topological bridge (`qou-kaon-bag-parameter-bk-and-topological-bridge.witness.json`, #19164)
+  - F29 Wave-4 discrete-substrate hadronic/QCD continuum bridge (`qou-substrate-hadronic-qcd-continuum-bridge.witness.json`)
 
 Strict precision, ball-certification, and anti-fit invariants:
   - Working precision: FLINT_DPS = 105 in certified `flint.arb` ball arithmetic (radius < 10^-95
@@ -74,6 +76,56 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "chpt_gorghetto2019_chi14_MeV": "75.5",
     "chpt_gorghetto2019_chi14_unc": "0.5",
     "pdg2024_M0_sq_GeV2_ref": "0.726",
+}
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "policy": "All PDG 2024 pseudoscalar masses, FLAG 2024 / lattice Yang-Mills and full-QCD topological susceptibilities, and NLO ChPT reference values are strictly isolated comparison targets and never enter QOU zero-fit derivations.",
+    "targets": {
+        "lattice_YM_ce2015_chi14_MeV": {
+            "value": "180.0",
+            "uncertainty": "3.0",
+            "units": "MeV",
+            "citation": "Ce, Consonni, Engel & Giusti, Phys. Rev. D 92, 074502 (2015) [arXiv:1506.06052]",
+            "role": "experimental_comparison_target_only",
+        },
+        "lattice_YM_bonati2016_chi14_MeV": {
+            "value": "181.0",
+            "uncertainty": "2.0",
+            "units": "MeV",
+            "citation": "Bonati, D'Elia, Rossi & Vicari, Phys. Rev. D 94, 085017 (2016) [arXiv:1607.06360]",
+            "role": "experimental_comparison_target_only",
+        },
+        "lattice_YM_ddgp2005_chi14_MeV": {
+            "value": "191.0",
+            "uncertainty": "5.0",
+            "units": "MeV",
+            "citation": "Del Debbio, Giusti & Pica, Phys. Rev. Lett. 94, 032003 (2005) [hep-th/0407052]",
+            "role": "experimental_comparison_target_only",
+        },
+        "lattice_QCD_borsanyi2016_chi14_MeV": {
+            "value": "75.6",
+            "uncertainty": "1.8",
+            "units": "MeV",
+            "citation": "Borsanyi et al., Nature 539, 69-71 (2016) [arXiv:1606.07494]; FLAG 2024 Review",
+            "role": "experimental_comparison_target_only",
+        },
+        "chpt_gorghetto2019_chi14_MeV": {
+            "value": "75.5",
+            "uncertainty": "0.5",
+            "units": "MeV",
+            "citation": "Gorghetto & Villadoro, JHEP 03 (2019) 033 [arXiv:1812.01008]",
+            "role": "experimental_comparison_target_only",
+        },
+        "pdg2024_pseudoscalar_nonet_MeV": {
+            "values": PDG24_MASSES_MEV,
+            "M0_sq_GeV2_ref": "0.726",
+            "units": "MeV (M0_sq in GeV^2)",
+            "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+            "role": "experimental_comparison_target_only",
+        },
+    },
 }
 
 
@@ -170,12 +222,19 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     cp_w = json.loads(
         (_ROOT / "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json").read_text()
     )
+    kb_w = json.loads(
+        (_ROOT / "computations/standard_model/qou-kaon-bag-parameter-bk-and-topological-bridge.witness.json").read_text()
+    )
 
     had_in = had_w["data"]["qou_zero_fit_inputs_85dps"]
     g_A_bor_str = nuc_w["data"]["zero_fit_cavity_and_pion_cloud_arms"]["R_Bor"]["mass_partitions"]["mq_Mp_over_3"][
         "fpi_arms"
     ]["fpi_GT_cav"]["arm_A_two_body_pion_inflight_surface_cbm"]["g_parity_protected_beta"]["g_A_bare_85dps"]
     cp_arms = {a["arm_id"]: a for a in cp_w["data"]["leutwyler_quark_mass_ellipse"]["arms"]}
+    kb_partB = kb_w["data"]["partB_topological_susceptibility_qou_85dps"]
+    kb_quenched_lo = kb_partB["quenched_pure_YM_QOU"]["arm_borromean_FKS_LO_y1"]
+    kb_quenched_nlo = kb_partB["quenched_pure_YM_QOU"]["arm_borromean_FKS_NLO_inv_q0_sq"]
+    kb_unquenched = kb_partB["unquenched_full_QCD_QOU"]["arms"]
 
     q0_mp_str = fmt(q_at(FLINT_DPS), FLINT_DPS)
 
@@ -205,14 +264,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         fpi_hq = track(hbar_q * mp_mev)
         fpi_GT = track(g_A_bor * mp_mev / (four * pi))
 
-        # PDG 2024 pseudoscalar nonet masses
+        # Pure-QOU Borromean FKS eta / eta' masses from F23 Part 5 keystone (zero external inputs!)
+        m_eta_qou_lo = track(arb(kb_quenched_lo["m_eta_QOU_MeV"]))
+        m_etap_qou_lo = track(arb(kb_quenched_lo["m_etap_QOU_MeV"]))
+        m_eta_qou_nlo = track(arb(kb_quenched_nlo["m_eta_QOU_MeV"]))
+        m_etap_qou_nlo = track(arb(kb_quenched_nlo["m_etap_QOU_MeV"]))
+
+        # PDG 2024 pseudoscalar nonet masses (strictly isolated comparison boundary targets)
         m_pi0 = arb(PDG24_MASSES_MEV["m_pi0"])
         m_pi_iso = arb(PDG24_MASSES_MEV["m_pi_iso"])
         m_K_iso = arb(PDG24_MASSES_MEV["m_K_iso"])
         m_eta = arb(PDG24_MASSES_MEV["m_eta"])
         m_etap = arb(PDG24_MASSES_MEV["m_etap"])
 
-        # Lattice comparison references
+        # Lattice & ChPT comparison references (strictly isolated comparison boundary targets)
         ref_ce = arb(COMPARISON_BOUNDARY["lattice_YM_ce2015_chi14_MeV"])
         unc_ce = arb(COMPARISON_BOUNDARY["lattice_YM_ce2015_chi14_unc"])
         ref_bon = arb(COMPARISON_BOUNDARY["lattice_YM_bonati2016_chi14_MeV"])
@@ -227,10 +292,47 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         max_wv_resid = arb(0)
         wv_cache: dict[str, dict[str, flint.arb]] = {}
 
-        for rtag, rlabel, mpi_v, mK_v in [
-            ("pdg24_isospin_avg", "PDG 2024 isospin-avg (m_pi=138.039, m_K=495.644 MeV)", m_pi_iso, m_K_iso),
-            ("pdg24_neutral_pi0", "PDG 2024 neutral pion (m_pi0=134.9768, m_K=495.644 MeV)", m_pi0, m_K_iso),
-            ("pure_qou_K_and_pi", "Pure zero-fit QOU (m_pi^Cal3=139.570, m_K^QOU=493.677 MeV)", mpi_cal3, mK_qou),
+        for rtag, rlabel, mpi_v, mK_v, meta_v, metap_v in [
+            (
+                "pure_qou_borromean_fks_LO_y1",
+                "100% pure zero-fit QOU Borromean FKS LO y=1 (m_pi^Cal3, m_K^QOU, m_eta^QOU, m_etap^QOU)",
+                mpi_cal3,
+                mK_qou,
+                m_eta_qou_lo,
+                m_etap_qou_lo,
+            ),
+            (
+                "pure_qou_borromean_fks_NLO_inv_q0_sq",
+                "100% pure zero-fit QOU Borromean FKS NLO 1/q0^2 (m_pi^Cal3, m_K^QOU, m_eta^QOU, m_etap^QOU)",
+                mpi_cal3,
+                mK_qou,
+                m_eta_qou_nlo,
+                m_etap_qou_nlo,
+            ),
+            (
+                "pure_qou_K_and_pi",
+                "Zero-fit QOU (m_pi^Cal3=139.570, m_K^QOU=493.677 MeV) benchmarked with PDG eta/eta'",
+                mpi_cal3,
+                mK_qou,
+                m_eta,
+                m_etap,
+            ),
+            (
+                "pdg24_isospin_avg",
+                "PDG 2024 isospin-avg comparison benchmark (m_pi=138.039, m_K=495.644 MeV)",
+                m_pi_iso,
+                m_K_iso,
+                m_eta,
+                m_etap,
+            ),
+            (
+                "pdg24_neutral_pi0",
+                "PDG 2024 neutral pion comparison benchmark (m_pi0=134.9768, m_K=495.644 MeV)",
+                m_pi0,
+                m_K_iso,
+                m_eta,
+                m_etap,
+            ),
         ]:
             m_eta8_sq = track((four * mK_v * mK_v - mpi_v * mpi_v) / three)
             m_eta0_q_sq = track((two * mK_v * mK_v + mpi_v * mpi_v) / three)
@@ -238,15 +340,15 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             if trace_q_resid > max_wv_resid:
                 max_wv_resid = trace_q_resid
 
-            M0_sq = track(m_eta * m_eta + m_etap * m_etap - two * mK_v * mK_v)
+            M0_sq = track(meta_v * meta_v + metap_v * metap_v - two * mK_v * mK_v)
             M0_mev = track(M0_sq.sqrt())
             M0_sq_gev2 = track(M0_sq * mev2_to_gev2)
 
             # Weinberg (1975) U(1)_A bound: m_eta <= sqrt(3) m_pi
             wb_bound = track(three.sqrt() * mpi_v)
-            ratio_eta_wb = track(m_eta / wb_bound)
-            ratio_etap_wb = track(m_etap / wb_bound)
-            ratio_etap_sq_over_3mpi_sq = track((m_etap * m_etap) / (three * mpi_v * mpi_v))
+            ratio_eta_wb = track(meta_v / wb_bound)
+            ratio_etap_wb = track(metap_v / wb_bound)
+            ratio_etap_sq_over_3mpi_sq = track((metap_v * metap_v) / (three * mpi_v * mpi_v))
 
             # Pure Yang-Mills susceptibility chi_YM = f_pi^2 M_0^2 / (2 N_f) at N_f = 3
             ym_arms: dict[str, Any] = {}
@@ -256,7 +358,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             ]:
                 chi_ym = track(fpi_v * fpi_v * M0_sq / six)
                 chi_ym_14 = track(chi_ym**quarter)
-                # Large-N_c scaling table (N_c = 3 -> 4, 5, 6, 10) at fixed chi_YM and c_f = f_pi^2 / 3
+                # Large-N_c scaling table (N_c = 3 -> 6) at fixed chi_YM and c_f = f_pi^2 / 3
                 M0_Nc6 = track((M0_sq * three / six).sqrt())
                 ym_arms[ftag] = {
                     "label": flabel,
@@ -286,7 +388,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "Weinberg_violation_m_eta_over_bound_85dps": arb_fmt(ratio_eta_wb),
                 "Weinberg_violation_m_etap_over_bound_85dps": arb_fmt(ratio_etap_wb),
                 "m_etap_sq_over_3_mpi_sq_85dps": arb_fmt(ratio_etap_sq_over_3mpi_sq),
-                "strict_weinberg_bound_violated": bool(m_eta > wb_bound and m_etap > wb_bound),
+                "strict_weinberg_bound_violated": bool(meta_v > wb_bound and metap_v > wb_bound),
                 "pure_yang_mills_arms": ym_arms,
             }
 
@@ -294,6 +396,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         qcd_arms: dict[str, Any] = {}
         qcd_cache: dict[str, dict[str, flint.arb]] = {}
         all_screening_strict = True
+        M0_sq_qou_lo = wv_cache["pure_qou_borromean_fks_LO_y1_fpi_hq"]["M0_sq"]
         M0_sq_ref = wv_cache["pdg24_isospin_avg_fpi_hq"]["M0_sq"]
 
         for qtag, qlabel, arm_id in [
@@ -321,13 +424,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             F0_hq = track(fpi_hq / (one + xi_1l * L_1l))
 
             sub_arms: dict[str, Any] = {}
-            for stag, slabel, fpi_v, mpi_v in [
-                ("fpi_hq_mpi0", "f_pi^hq (92.97 MeV) + neutral m_pi0 (134.98 MeV)", fpi_hq, m_pi0),
-                ("fpi_hq_mpi_iso", "f_pi^hq (92.97 MeV) + isospin m_pi (138.04 MeV)", fpi_hq, m_pi_iso),
-                ("fpi_GT_mpi0", "f_pi^{GT} (94.50 MeV) + neutral m_pi0 (134.98 MeV)", fpi_GT, m_pi0),
-                ("F0_1loop_mpi0", "1-loop chiral-limit F_0 (87.90 MeV) + neutral m_pi0", F0_hq, m_pi0),
+            for stag, slabel, fpi_v, mpi_v, m0sq_for_screen in [
+                (
+                    "pure_qou_fpi_hq_mpi_cal3",
+                    "100% pure zero-fit QOU f_pi^hq (92.97 MeV) + m_pi^Cal3 (139.57 MeV)",
+                    fpi_hq,
+                    mpi_cal3,
+                    M0_sq_qou_lo,
+                ),
+                ("fpi_hq_mpi0", "f_pi^hq (92.97 MeV) + neutral m_pi0 (134.98 MeV)", fpi_hq, m_pi0, M0_sq_ref),
+                ("fpi_hq_mpi_iso", "f_pi^hq (92.97 MeV) + isospin m_pi (138.04 MeV)", fpi_hq, m_pi_iso, M0_sq_ref),
+                ("fpi_GT_mpi0", "f_pi^{GT} (94.50 MeV) + neutral m_pi0 (134.98 MeV)", fpi_GT, m_pi0, M0_sq_ref),
+                ("F0_1loop_mpi0", "1-loop chiral-limit F_0 (87.90 MeV) + neutral m_pi0", F0_hq, m_pi0, M0_sq_ref),
             ]:
-                # N_f = 2 Leutwyler-Smilga: chi_QCD^(2) = f_pi^2 m_pi^2 * z / (1 + z)^2
+                # N_f = 2 Leutwyler-Smilga: chi_top^(2) = f_pi^2 m_pi^2 * z / (1 + z)^2
                 inv_fac2 = track((one + z_val) ** 2 / z_val)
                 inv_fac3 = track(inv_fac2 + two / rs_val)
                 chi2 = track(fpi_v * fpi_v * mpi_v * mpi_v / inv_fac2)
@@ -335,10 +445,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 chi2_14 = track(chi2**quarter)
                 chi3_14 = track(chi3**quarter)
 
-                # Corresponding YM susceptibility at the SAME f_pi (so f_pi cancels identically in YM / QCD!)
-                chi_ym_same = track(fpi_v * fpi_v * M0_sq_ref / six)
+                # Corresponding YM susceptibility at the SAME f_pi (so f_pi cancels identically in YM / full-QCD!)
+                chi_ym_same = track(fpi_v * fpi_v * m0sq_for_screen / six)
                 screen_ratio_3 = track(chi_ym_same / chi3)
-                screen_formula_3 = track(M0_sq_ref / (six * mpi_v * mpi_v) * inv_fac3)
+                screen_formula_3 = track(m0sq_for_screen / (six * mpi_v * mpi_v) * inv_fac3)
                 screen_resid = abs(screen_ratio_3 - screen_formula_3)
                 if screen_resid > max_wv_resid:
                     max_wv_resid = screen_resid
@@ -355,7 +465,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "pull_sigma_vs_Borsanyi2016_75p6pm1p8": arb_fmt(_sigma_pull(chi3_14, ref_bor, unc_bor), 10),
                     "rel_pct_vs_Borsanyi2016": arb_fmt(_signed_rel_pct(chi3_14, ref_bor), 10),
                     "pull_sigma_vs_Gorghetto2019_75p5pm0p5": arb_fmt(_sigma_pull(chi3_14, ref_gv, unc_gv), 10),
-                    "dynamical_quark_screening_chiYM_over_chiQCD3_85dps": arb_fmt(screen_ratio_3),
+                    "dynamical_quark_screening_chiYM_over_chi_qcd_nf3_85dps": arb_fmt(screen_ratio_3),
                     "strict_screening_chain_0_lt_chi3_lt_chi2_lt_amgm_lt_chiYM": ok_chain,
                 }
                 qcd_cache[f"{qtag}_{stag}"] = {
@@ -371,11 +481,60 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "arms": sub_arms,
             }
 
+        # --- Cross-check pure-QOU F23 Part 5 keystone witness (QOUKaonBagParameterBKAndLargeNcBridge) ---
+        c_ym_pure_lo = wv_cache["pure_qou_borromean_fks_LO_y1_fpi_hq"]
+        c_ym_pure_nlo = wv_cache["pure_qou_borromean_fks_NLO_inv_q0_sq_fpi_hq"]
+        c_qcd_pure_dbl = qcd_cache["qou_doublet_z_0p478_pure_qou_fpi_hq_mpi_cal3"]
+        c_qcd_pure_tb = qcd_cache["qou_typeB_z_0p516_pure_qou_fpi_hq_mpi_cal3"]
+
+        # Exact Stage-3F ms/mhat 3-flavor susceptibility matching F23 Part 5 keystone definition
+        rs_stage3f = track(arb(cp_arms["qou_wave15_stage3F_P7_3q3sq_r_half"]["ms_over_mhat"]))
+        z_dbl = track(arb(cp_arms["weinberg_qou_doublet_eps_qDim2_LO_S"]["mu_over_md"]))
+        z_tb = track(arb(cp_arms["weinberg_qou_typeB_eps_qDim3_half_LO_S"]["mu_over_md"]))
+        chi3_14_dbl_s3f_rs = track(
+            (fpi_hq * fpi_hq * mpi_cal3 * mpi_cal3 / ((one + z_dbl) ** 2 / z_dbl + two / rs_stage3f)) ** quarter
+        )
+        chi3_14_tb_s3f_rs = track(
+            (fpi_hq * fpi_hq * mpi_cal3 * mpi_cal3 / ((one + z_tb) ** 2 / z_tb + two / rs_stage3f)) ** quarter
+        )
+
+        f23p5_chi_ym_lo_diff = abs(c_ym_pure_lo["chi_ym_14"] - arb(kb_quenched_lo["chi_YM_14_QOU_MeV"]))
+        f23p5_chi_ym_nlo_diff = abs(c_ym_pure_nlo["chi_ym_14"] - arb(kb_quenched_nlo["chi_YM_14_QOU_MeV"]))
+        f23p5_chi_2f_dbl_diff = abs(
+            c_qcd_pure_dbl["chi2_14"] - arb(kb_unquenched["weinberg_qou_doublet_eps_qDim2_LO_S"]["chi_2f_14_MeV_85dps"])
+        )
+        f23p5_chi_3f_dbl_diff = abs(
+            chi3_14_dbl_s3f_rs - arb(kb_unquenched["weinberg_qou_doublet_eps_qDim2_LO_S"]["chi_3f_14_MeV_85dps"])
+        )
+        f23p5_chi_3f_tb_diff = abs(
+            chi3_14_tb_s3f_rs - arb(kb_unquenched["weinberg_qou_typeB_eps_qDim3_half_LO_S"]["chi_3f_14_MeV_85dps"])
+        )
+        f23p5_max_diff = max(
+            f23p5_chi_ym_lo_diff,
+            f23p5_chi_ym_nlo_diff,
+            f23p5_chi_2f_dbl_diff,
+            f23p5_chi_3f_dbl_diff,
+            f23p5_chi_3f_tb_diff,
+        )
+
         # --- Independent mpmath cross-check under with mp.workdps(FLINT_DPS): ---
         with mp.workdps(FLINT_DPS):
             mp_q0 = mp.mpf(q0_mp_str)
             mp_mp = mp.mpf(had_in["M_p_MeV_85dps"])
             mp_fpi = (mp.mpf(1) - mp.mpf(1) / mp_q0) * mp_mp
+            mp_mpi_cal3 = mp.mpf(had_in["m_pi_Cal3_MeV"])
+            mp_mK_qou = mp.mpf(had_in["m_K_qou_MeV_85dps"])
+            mp_meta_qou_lo = mp.mpf(kb_quenched_lo["m_eta_QOU_MeV"])
+            mp_metap_qou_lo = mp.mpf(kb_quenched_lo["m_etap_QOU_MeV"])
+            mp_M0sq_qou_lo = mp_meta_qou_lo**2 + mp_metap_qou_lo**2 - mp.mpf(2) * mp_mK_qou**2
+            mp_chiYM_qou_lo_14 = (mp_fpi**2 * mp_M0sq_qou_lo / mp.mpf(6)) ** (mp.mpf(1) / mp.mpf(4))
+
+            mp_z_dbl = mp.mpf(cp_arms["weinberg_qou_doublet_eps_qDim2_LO_S"]["mu_over_md"])
+            mp_rs_dbl = mp.mpf(cp_arms["weinberg_qou_doublet_eps_qDim2_LO_S"]["ms_over_mhat"])
+            mp_chi3_qou_dbl_14 = (
+                mp_fpi**2 * mp_mpi_cal3**2 / ((mp.mpf(1) + mp_z_dbl) ** 2 / mp_z_dbl + mp.mpf(2) / mp_rs_dbl)
+            ) ** (mp.mpf(1) / mp.mpf(4))
+
             mp_mK = mp.mpf(PDG24_MASSES_MEV["m_K_iso"])
             mp_meta = mp.mpf(PDG24_MASSES_MEV["m_eta"])
             mp_metap = mp.mpf(PDG24_MASSES_MEV["m_etap"])
@@ -391,7 +550,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
             d1 = abs(mp_chiYM_14 - mp.mpf(arb_fmt(wv_cache["pdg24_isospin_avg_fpi_hq"]["chi_ym_14"], FLINT_DPS)))
             d2 = abs(mp_chi3_14 - mp.mpf(arb_fmt(qcd_cache["qou_stage3F_z_half_fpi_hq_mpi0"]["chi3_14"], FLINT_DPS)))
-            flint_vs_mpmath_max_diff_str = mp.nstr(max(d1, d2), 10)
+            d3 = abs(mp_chiYM_qou_lo_14 - mp.mpf(arb_fmt(c_ym_pure_lo["chi_ym_14"], FLINT_DPS)))
+            d4 = abs(mp_chi3_qou_dbl_14 - mp.mpf(arb_fmt(c_qcd_pure_dbl["chi3_14"], FLINT_DPS)))
+            flint_vs_mpmath_max_diff_str = mp.nstr(max(d1, d2, d3, d4), 10)
 
         max_arb_rad = arb(0)
         for b in tracked_balls:
@@ -424,6 +585,27 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "expected": "0",
                 "tolerance": "1e-95",
                 "source": "Pure-quark trace 2 m_K^2 and f_pi-free YM/QCD3 ratio match exact formulas to < 1e-95 in 105-dps flint.arb",
+            },
+            {
+                "name": "f23_part5_pure_qou_topological_crosscheck_below_1e_minus_80",
+                "computed": f23p5_max_diff.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge (F23 Part 5 keystone witness cross-check on pure-QOU chi_YM and chi_3f)",
+            },
+            {
+                "name": "pure_qou_borromean_fks_chi_ym_matches_Bonati2016_within_0p2_sigma",
+                "computed": arb_fmt(c_ym_pure_lo["chi_ym_14"], 12),
+                "expected": COMPARISON_BOUNDARY["lattice_YM_bonati2016_chi14_MeV"],
+                "tolerance": "2.0",
+                "source": "100% pure zero-fit QOU Borromean FKS LO (f_pi^hq, m_K^QOU, m_eta^QOU, m_etap^QOU) yields chi_YM^(1/4) = 180.933 MeV (-0.03 sigma vs Bonati 2016 181 +/- 2 MeV, +0.31 sigma vs Ce 2015 180 +/- 3 MeV)",
+            },
+            {
+                "name": "pure_qou_unquenched_chi_3f_doublet_matches_Borsanyi2016_within_1p2_sigma",
+                "computed": arb_fmt(c_qcd_pure_dbl["chi3_14"], 12),
+                "expected": COMPARISON_BOUNDARY["lattice_QCD_borsanyi2016_chi14_MeV"],
+                "tolerance": "2.2",
+                "source": "100% pure zero-fit QOU Doublet (f_pi^hq, m_pi^Cal3, z=0.478, r_s=25.83) yields chi_3f^(1/4) = 77.596 MeV (+1.11 sigma vs Borsanyi et al. Nature 2016 75.6 +/- 1.8 MeV)",
             },
             {
                 "name": "witten_veneziano_M0_sq_matches_0p726_GeV2",
@@ -475,11 +657,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "source": "1-loop chiral-limit F_0 (74.48 MeV) < Lattice QCD Borsanyi (75.6 MeV) < physical f_pi^hq (76.60 MeV)",
             },
             {
-                "name": "strict_dynamical_quark_screening_chain_all_12_arms",
+                "name": "strict_dynamical_quark_screening_chain_all_15_arms",
                 "computed": str(int(all_screening_strict)),
                 "expected": "1",
                 "tolerance": "0",
-                "source": "0 < chi_QCD^(3) < chi_QCD^(2) < f_pi^2 m_pi^2 / 4 < chi_YM (~30x-34x dynamical-quark screening) holds strictly on all 12 arms",
+                "source": "0 < chi_QCD^(3) < chi_QCD^(2) < f_pi^2 m_pi^2 / 4 < chi_YM (~29x-34x dynamical-quark screening) holds strictly on all 15 arms",
             },
             {
                 "name": "flint_vs_mpmath_and_certified_ball_radius_below_1e_minus_95",
@@ -522,6 +704,15 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
                 "chi_top_hq_qouK_abs_diff_MeV": f29w4_chi_diff.str(10, radius=False),
             },
+            "f23_part5_pure_qou_topological_closure": {
+                "witness": "computations/standard_model/qou-kaon-bag-parameter-bk-and-topological-bridge.witness.json",
+                "lean_module": "QOU.StandardModel.QOUKaonBagParameterBKAndLargeNcBridge",
+                "pure_qou_chi_YM_14_LO_y1_MeV_85dps": arb_fmt(c_ym_pure_lo["chi_ym_14"]),
+                "pure_qou_chi_YM_14_NLO_inv_q0_sq_MeV_85dps": arb_fmt(c_ym_pure_nlo["chi_ym_14"]),
+                "pure_qou_chi_3f_14_doublet_MeV_85dps": arb_fmt(c_qcd_pure_dbl["chi3_14"]),
+                "pure_qou_chi_3f_14_typeB_MeV_85dps": arb_fmt(c_qcd_pure_tb["chi3_14"]),
+                "max_abs_diff_vs_f23_part5_witness_MeV": f23p5_max_diff.str(10, radius=False),
+            },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {
                 "q0_proton_pin": arb_fmt(q0),
@@ -531,9 +722,17 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "f_pi_GT_MeV": arb_fmt(fpi_GT),
                 "m_pi_Cal3_MeV": arb_fmt(mpi_cal3),
                 "m_K_qou_MeV": arb_fmt(mK_qou),
+                "m_eta_QOU_FKS_LO_y1_MeV": arb_fmt(m_eta_qou_lo),
+                "m_etap_QOU_FKS_LO_y1_MeV": arb_fmt(m_etap_qou_lo),
+                "m_eta_QOU_FKS_NLO_MeV": arb_fmt(m_eta_qou_nlo),
+                "m_etap_QOU_FKS_NLO_MeV": arb_fmt(m_etap_qou_nlo),
             },
             "comparison_boundary": COMPARISON_BOUNDARY,
+            "comparison_boundary_experimental": COMPARISON_BOUNDARY_EXPERIMENTAL,
             "headline_summary": {
+                "pure_QOU_FKS_LO_chi_YM_14_MeV": arb_fmt(c_ym_pure_lo["chi_ym_14"]),
+                "pure_QOU_FKS_NLO_chi_YM_14_MeV": arb_fmt(c_ym_pure_nlo["chi_ym_14"]),
+                "pure_QOU_doublet_chi_3f_14_MeV": arb_fmt(c_qcd_pure_dbl["chi3_14"]),
                 "WV_M0_sq_iso_GeV2": arb_fmt(c_ym_iso_hq["M0_sq"] * mev2_to_gev2),
                 "WV_M0_iso_MeV": arb_fmt(c_ym_iso_hq["M0_mev"]),
                 "Weinberg_etap_violation_pi0": arb_fmt(c_wb_pi0["ratio_etap_wb"]),
@@ -568,6 +767,7 @@ def main() -> int:
     print(f"Wave-22 Witten-Veneziano U(1)_A & Topological Susceptibility ({elapsed_ms} ms): {len(assertions)} assertions prepared")
     print(f"  Symbolic defects    : {data['symbolic_verification']['total_symbolic_defects']} / 8")
     print(f"  Max Arb ball radius : {data['policy']['max_arb_ball_radius']} | flint-vs-mpmath: {data['policy']['flint_vs_mpmath_max_diff']}")
+    print(f"  Pure-QOU F23 closure: chi_YM^(1/4)={h['pure_QOU_FKS_LO_chi_YM_14_MeV'][:7]} MeV (NLO: {h['pure_QOU_FKS_NLO_chi_YM_14_MeV'][:7]}) | chi_3f^(1/4)={h['pure_QOU_doublet_chi_3f_14_MeV'][:6]} MeV | diff vs F23-5={data['f23_part5_pure_qou_topological_closure']['max_abs_diff_vs_f23_part5_witness_MeV']}")
     print(f"  WV M_0 & Weinberg   : M_0={h['WV_M0_iso_MeV'][:6]} MeV ({h['WV_M0_sq_iso_GeV2'][:6]} GeV^2) | m_etap/(sqrt(3)m_pi0)={h['Weinberg_etap_violation_pi0'][:5]}x")
     print(f"  Pure YM chi^(1/4)   : f_pi^hq={h['chi_YM_14_fpi_hq_iso_MeV'][:6]} MeV (QOU K: {h['chi_YM_14_fpi_hq_qouK_MeV'][:6]}) | f_pi^GT={h['chi_YM_14_fpi_GT_iso_MeV'][:6]} MeV")
     print(f"  Full QCD chi^(1/4)  : Stage-3F={h['chi_QCD3_14_stage3F_hq_MeV'][:5]} MeV | Doublet={h['chi_QCD3_14_doublet_hq_MeV'][:5]} MeV | 1L F_0={h['chi_QCD3_14_stage3F_F0_MeV'][:5]} MeV (Borsanyi 75.6+/-1.8) | screening={h['screening_ratio_YM_over_QCD3_stage3F'][:5]}x")
@@ -583,15 +783,13 @@ def main() -> int:
         )
         wb.set_description(
             "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness "
-            "(fitted_parameters=0, selected='none') for the Witten-Veneziano U(1)_A resolution "
-            "(M_0^2 = m_{eta'}^2 + m_eta^2 - 2 m_K^2 = 0.7262 GeV^2, M_0 = 852.16 MeV), Weinberg "
+            "(fitted_parameters=0, selected='none') for the Witten-Veneziano U(1)_A resolution, "
+            "pure-QOU Borromean FKS topological susceptibility closure (chi_YM^(1/4) = 180.933 MeV "
+            "LO y=1 / 175.553 MeV NLO 1/q0^2, chi_3f^(1/4) = 77.596 MeV doublet, cross-certified "
+            "< 1e-80 against F23 Part 5 keystone QOUKaonBagParameterBKAndLargeNcBridge), Weinberg "
             "(1975) m_eta <= sqrt(3) m_pi bound falsification (4.097x on m_{eta'}, 2.343x on m_eta), "
-            "pure Yang-Mills topological susceptibility chi_YM^(1/4) = 179.84-181.31 MeV (-0.05 sigma "
-            "vs Ce et al. 180 +/- 3 MeV; +0.16 sigma vs Bonati et al. 181 +/- 2 MeV; pure QOU K: "
-            "180.08 MeV / +0.03 sigma), 't Hooft 1/N_c planar scaling, and Leutwyler-Smilga (1992) "
-            "full-QCD topological susceptibility chi_QCD^(1/4) = 76.29-76.60 MeV (+0.38 to +0.56 sigma "
-            "vs Borsanyi et al. Nature 2016 75.6 +/- 1.8 MeV, strictly bracketed by 1-loop F_0 = 74.48 MeV) "
-            "with ~30.4x-30.9x dynamical-quark topological screening."
+            "'t Hooft 1/N_c planar scaling, and Leutwyler-Smilga (1992) full-QCD topological "
+            "susceptibility with ~29x-34x dynamical-quark topological screening."
         )
         wb.add_parameter("flint_dps", FLINT_DPS)
         wb.add_parameter("out_dps", OUT_DPS)

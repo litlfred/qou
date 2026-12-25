@@ -1,0 +1,266 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:33:17.391436+00:00",
+  "commitSha": "ba50d7d3d05498b99ad4bc36b633ecc33ca0d631",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching exact SymPy ring checks"
+    },
+    {
+      "name": "dual_mpmath_flint_all_matching_coeffs_rel_diff_below_1e_minus_100",
+      "computed": "4.3905015747347113232e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "110-dps mpmath vs 115-dps flint.arb across H_2, X_mu, N_R & UV scales"
+    },
+    {
+      "name": "all_cleared_matching_identities_residuals_below_1e_minus_100",
+      "computed": "5.4501885952104329215e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "H_2 1-loop, X_mu Fierz, N_R seesaw lock & M_4C^2 = M_Z M_R residuals"
+    },
+    {
+      "name": "upstream_qou_scale_cross_check_below_1e_minus_80",
+      "computed": "1.3602397561240892146e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-check M_4C^{(7)} & M_R^{(14)} against heavy-quark-unification-rg.witness.json"
+    },
+    {
+      "name": "pillar1_h2_tree_positive_cH_and_1loop_custodial_dichotomy_and_negative_cHBox",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching.f18_h2_one_loop_custodial_dichotomy_and_signs"
+    },
+    {
+      "name": "pillar2_pati_salam_x_mu_fierz_signs_ratios_and_delta_B_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching.f18_pati_salam_x_mu_fierz_and_baryon_protection"
+    },
+    {
+      "name": "pillar2_e871_k7_vs_k6_rate_suppression_exceeds_256x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching.f18_pati_salam_seesaw_signs_and_e871_gap"
+    },
+    {
+      "name": "pillar3_seesaw_nr_custodial_zll_cancellation_and_dim5_dim6_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching.f18_seesaw_nr_dim5_dim6_commRing"
+    },
+    {
+      "name": "pillar4_strict_uv_threshold_hierarchy_and_quadratic_decoupling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18UVDimensionSixMicroscopicMatching.f18_uv_scale_hierarchy_and_honest_residual_boundary"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 183,
+  "computation": "f18-uv-d6-microscopic-matching",
+  "scriptFile": "f18_uv_d6_microscopic_matching_probe.py",
+  "scriptHash": "1afec7f793e6",
+  "scriptCommitSha": "ba50d7d3d05498b99ad4bc36b633ecc33ca0d631",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 60,
+    "guard_digits": 50,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_uv_d6_microscopic_matching_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_uv_d6_microscopic_matching_probe.py"
+  },
+  "description": "Zero-fit 110-dps mpmath + 115-dps python-flint (85-dps output) & exact SymPy witness certifying F18UVDimensionSixMicroscopicMatching.lean: exact tree-level & 1-loop Warsaw d=5/d=6 matching for QOU's UV spectrum (heavy doublet H_2, Pati-Salam SU(4)_C vector leptoquark X_mu with exact -1:-1:-2:+4 Fierz ratios & Delta B = 0, seesaw N_R with c_Hl1 + c_Hl3 = 0 & M_R eta = m_nu), N32-even curved-q(x) gradient suppression, and strict UV scale hierarchy M_Z < M_{H_2} < M_{4C} < M_R.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.F18UVDimensionSixMicroscopicMatching",
+    "upstream_qou_witness": "computations/standard_model/heavy-quark-unification-rg.witness.json",
+    "anti_fit_contract": {
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "sympy_defects": {
+        "pillar1_h2_tree_and_1loop_matching_defect": 0,
+        "pillar2_pati_salam_x_mu_fierz_ratios_defect": 0,
+        "pillar3_seesaw_nr_dim5_dim6_lock_defect": 0,
+        "pillar4_curved_q_n32_even_gradient_defect": 0
+      },
+      "working_dps_mpmath": 110,
+      "working_dps_flint": 115,
+      "output_dps": 85,
+      "global_max_cleared_residual": "5.4501885952104329215e-107",
+      "global_max_mpmath_vs_flint_rel_diff": "4.3905015747347113232e-108",
+      "upstream_scale_cross_check_rel_diff": "1.3602397561240892146e-85"
+    },
+    "qou_uv_threshold_spectrum_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "s0_q0_sq_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "M_Z_GeV": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
+      "v_EW_GeV": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+      "M_H2_k2_GeV": "1690.981361870734895433579305412034951395151475888195318403747119464702753584670419207",
+      "M_4C_k6_GeV": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
+      "M_4C_k7_GeV": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+      "M_R_k14_GeV": "69359320647.393243477646898838011061424106986651053134449897233316807980670536156634",
+      "v2_over_MH2_sq": "0.02120155696389442524294020470436323558637880340645515815388330972140320962054939982761",
+      "v2_over_M4C7_sq": "0.000000009599075630871701649337372370439257141623090164548045335607848105754571700175379022256",
+      "v2_over_MR14_sq": "0.00000000000000001260189147533198659225748352107305999653987159868407878341678932602290515145040655981",
+      "e871_k7_vs_k6_rate_ratio_s0_m4": "344.8699361559053637273846106579139099721698713041829337566565825986694257587157358373"
+    },
+    "pillar1_h2_warsaw_matching_85dps": {
+      "H2_exact_SO4_custodial": {
+        "description": "lam3=1, lam4=0, lam5=0, lam6=1 (Delta T_1L = Delta S_1L = 0)",
+        "cH_tree_GeV_m2": "0.0000003497215208908295131388859427806643088052503118752062827243383387698363715964041983016",
+        "cHD_tree": "0",
+        "cHBox_tree": "0",
+        "cHWB_tree": "0",
+        "cHD_1L_GeV_m2": "0.0",
+        "cHWB_1L_GeV_m2": "0.0",
+        "cHBox_1L_GeV_m2": "-0.000000000369106233769347942474224289595472728855270048832485146764242702867534891364365930333",
+        "DeltaT_1L": "0.0",
+        "DeltaS_1L": "0.0",
+        "DeltaKappaV_1L": "-0.00002237673798585658650050179430342201266737270352117245058887230308125023927154954902285",
+        "cleared_resid": "0.0",
+        "dual_diff": "6.3160687071898759722e-109"
+      },
+      "H2_twisted_custodial": {
+        "description": "lam3=1, lam4=1, lam5=1, lam6=1 (Delta T_1L = 0, Delta S_1L != 0)",
+        "cH_tree_GeV_m2": "0.0000003497215208908295131388859427806643088052503118752062827243383387698363715964041983016",
+        "cHD_tree": "0",
+        "cHBox_tree": "0",
+        "cHWB_tree": "0",
+        "cHD_1L_GeV_m2": "0.0",
+        "cHWB_1L_GeV_m2": "0.00000000002140513350118071641070856235958684865669321286739457895767216376246727030968119220385",
+        "cHBox_1L_GeV_m2": "-0.000000001107318701308043827422672868786418186565810146497455440292728108602604674093097790999",
+        "DeltaT_1L": "0.0",
+        "DeltaS_1L": "0.0002811943826706828752981752876849661991148471918658633207363114077946249222751703309167",
+        "DeltaKappaV_1L": "-0.00006713021395756975950150538291026603800211811056351735176661690924375071781464864706854",
+        "cleared_resid": "6.8127357440130411519e-108",
+        "dual_diff": "6.3973296948683444731e-109"
+      },
+      "H2_O1_custodial_breaking": {
+        "description": "lam3=1, lam4=1, lam5=0, lam6=1 (generic O(1) portal benchmark)",
+        "cH_tree_GeV_m2": "0.0000003497215208908295131388859427806643088052503118752062827243383387698363715964041983016",
+        "cHD_tree": "0",
+        "cHBox_tree": "0",
+        "cHWB_tree": "0",
+        "cHD_1L_GeV_m2": "-0.000000000369106233769347942474224289595472728855270048832485146764242702867534891364365930333",
+        "cHWB_1L_GeV_m2": "0.00000000002140513350118071641070856235958684865669321286739457895767216376246727030968119220385",
+        "cHBox_1L_GeV_m2": "-0.0000000009227655844233698561855607239886818221381751220812128669106067571688372284109148258326",
+        "DeltaT_1L": "0.001437763312547629490028550395625269513266691394713224212260107486961737639005436439366",
+        "DeltaS_1L": "0.0002811943826706828752981752876849661991148471918658633207363114077946249222751703309167",
+        "DeltaKappaV_1L": "-0.00005594184496464146625125448575855503166843175880293112647218075770312559817887387255712",
+        "cleared_resid": "5.4501885952104329215e-107",
+        "dual_diff": "6.3973296948683444731e-109"
+      }
+    },
+    "pillar2_pati_salam_x_mu_warsaw_matching_85dps": {
+      "alpha_s_at_M4C_1loop": "0.05040759159638892894743844998042519670333512902321821477709379347868477809495200659865",
+      "g4_at_M4C_1loop": "0.7958897397111488261720510725597549908070646756083367178951276782029185160905526770855",
+      "g_U_two_stage_reference": "0.5386731927943312053595724607621968065080320955843911104332061265682241418836324448452",
+      "c_lq1_GeV_m2": "-0.00000000000002507435887964312287989513108249692603921247406334844432580769672013628470864248377925",
+      "c_lq3_GeV_m2": "-0.00000000000002507435887964312287989513108249692603921247406334844432580769672013628470864248377925",
+      "c_ed_GeV_m2": "-0.0000000000000501487177592862457597902621649938520784249481266968886516153934402725694172849675585",
+      "c_ledq_GeV_m2": "0.000000000000100297435518572491519580524329987704156849896253393777303230786880545138834569935117",
+      "exact_ratio_pattern": "c_lq1 : c_lq3 : c_ed : c_ledq = -1 : -1 : -2 : +4",
+      "c_lq1_minus_c_lq3_K_to_pi_nunu_tree": "0",
+      "delta_B_1_operators_c_duq_c_qqu_c_qqq_c_duu": "0",
+      "e871_k7_vs_k6_rate_suppression": "344.86993615590536373"
+    },
+    "pillar3_seesaw_nr_warsaw_matching_85dps": {
+      "y_nu_1_benchmark": {
+        "c5_Weinberg_GeV_m1": "0.00000000001441767293373256767844598463012300147015398964832292685841573613421399189757794478074",
+        "c_Hl1_GeV_m2": "0.00000000000000000000005196732320602116621694482390300514226198536554056096056209544652176086442434032351636",
+        "c_Hl3_GeV_m2": "-0.00000000000000000000005196732320602116621694482390300514226198536554056096056209544652176086442434032351636",
+        "c_Hl1_plus_c_Hl3_Zll_tree": "0",
+        "non_unitarity_eta": "0.000000000000000006300945737665993296128741760536529998269935799342039391708394663011452575725203279906",
+        "seesaw_m_nu_GeV": "0.0000004370293158006013802282900031062077132847482251571664348832846458296940828555409812941"
+      },
+      "m_nu_0p05_eV_seesaw_locked": {
+        "m_nu_GeV": "5.0e-11",
+        "y_nu_sq_implied": "0.0001144088009482937227003464319937024044697190120042565482089332583715832611418213821983",
+        "c_Hl1_GeV_m2": "0.00000000000000000000000000594551913649332078329111087920185674181168363170746689137409669353780572007763123687",
+        "c_Hl3_GeV_m2": "-0.00000000000000000000000000594551913649332078329111087920185674181168363170746689137409669353780572007763123687",
+        "non_unitarity_eta_exact_mnu_over_MR": "0.0000000000000000000007208836466866283839222992315061500735076994824161463429207868067106995948788972390369"
+      }
+    },
+    "honest_derivation_status": {
+      "F18_microscopically_closed": "All tree-level d = 5 and d = 6 Warsaw-basis Wilson coefficients generated by QOU's UV spectrum (heavy doublet H_2, Pati-Salam vector leptoquark X_mu at M_4C^{(7)}, and right-handed seesaw neutrino N_R at M_R^{(14)}), plus exact 1-loop finite universal H_2 matching for (c_HD, c_HWB, c_HBox) and N32-even curved-q(x) linear-gradient forbidding, are derived and formally verified in Stage-T2 Lean 4 and dual 110/115-dps.",
+      "F18_honest_remaining_open_frontier": "Non-perturbative curved-q(x) curvature-squared (R^2, R_{mu nu}^2) and (nabla q)^2 microscopic O(1) coefficients, multi-loop finite matching threshold constants, and heavy-doublet Yukawa portal couplings (y_{u2}, y_{d2}, y_{e2}) above M_{H_2} stay explicitly open (zero fake retirements)."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published experimental bounds strictly isolated from all probe assertions and derivation inputs.",
+      "sources": {
+        "PDG_2024_EWPO_STU": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10 Electroweak Model",
+          "Delta_S_U0": {
+            "value": "-0.04",
+            "uncertainty": "0.10"
+          },
+          "Delta_T_U0": {
+            "value": "0.01",
+            "uncertainty": "0.12"
+          },
+          "Delta_U": {
+            "value": "-0.01",
+            "uncertainty": "0.09"
+          }
+        },
+        "BNL_E871_1998_KL_mu_e": {
+          "citation": "D. Ambrose et al. (BNL E871 Collaboration), Phys. Rev. Lett. 81, 5734 (1998)",
+          "BR_KL_to_mu_e_90CL": "< 4.7e-12",
+          "implied_PatiSalam_M4C_lower_bound_GeV": "> 1.5e6 (order of magnitude, flavor-alignment dependent)"
+        },
+        "LHC_Run2_ATLAS_CMS_Higgs_couplings": {
+          "citation": "ATLAS Collaboration, Nature 607, 52 (2022); CMS Collaboration, Nature 607, 60 (2022); PDG 2024 Sec. 11",
+          "kappa_W": {
+            "value": "1.02",
+            "uncertainty": "0.03"
+          },
+          "kappa_Z": {
+            "value": "0.99",
+            "uncertainty": "0.03"
+          }
+        },
+        "PMNS_non_unitarity_global_bounds": {
+          "citation": "M. Blennow, E. Fernandez-Martinez, J. Hernandez-Garcia, J. Lopez-Pavon, X. Marcano & D. Naredo-Tuero, JHEP 08 (2023) 030 (arXiv:2306.01040)",
+          "abs_eta_ee_95CL": "< 1.3e-3",
+          "abs_eta_mumu_95CL": "< 2.2e-4",
+          "abs_eta_tautau_95CL": "< 2.8e-3"
+        }
+      }
+    }
+  }
+}
