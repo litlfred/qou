@@ -12752,3 +12752,4 @@ import QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge
 import QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure
 import QOU.StandardModel.F26N28PalatiniFeffermanHierarchyBridge
 import QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge
+import QOU.Nuclear.N47BruecknerSRCAndNuclearEOSBridge
