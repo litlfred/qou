@@ -12554,3 +12554,4 @@ import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
+import QOU.Nuclear.NeutronStarRMFEosAndCausality
