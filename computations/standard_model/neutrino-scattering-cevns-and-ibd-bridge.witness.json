@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T01:15:13.732928+00:00",
-  "commitSha": "6755c2b1a9d057743c7048ca37af53388e8098ff",
+  "computedAt": "2026-12-25T08:28:03.135660+00:00",
+  "commitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -33,7 +33,7 @@
     },
     {
       "name": "ibd_sigma0_CloudyBag_gA_matches_VogelBeacom_9p52e_44_within_0p1pct",
-      "computed": "9.5168063",
+      "computed": "9.5188649",
       "expected": "9.52",
       "passed": true,
       "tolerance": "0.01",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 116,
   "computation": "neutrino-scattering-cevns-and-ibd-bridge",
   "scriptFile": "neutrino_scattering_cevns_and_ibd_bridge_probe.py",
-  "scriptHash": "e1ccd0086542",
-  "scriptCommitSha": "6755c2b1a9d057743c7048ca37af53388e8098ff",
+  "scriptHash": "f6fdbd404745",
+  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -177,7 +177,7 @@
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
         "computations/standard_model/bring-curve-ckm-closure.witness.json",
-        "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+        "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
         "computations/standard_model/np-two-sector-pathway-a.witness.json",
         "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
         "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
@@ -211,76 +211,76 @@
       "E_th_err_Pathway_A1_eV": "35.441342",
       "E_th_err_R2_eV": "-17276.075",
       "E_th_collapse_factor_A1_vs_R2": "487.45544",
-      "sigma0_PDG_gA_1e44_cm2_MeV2": "9.639012633",
-      "sigma0_CloudyBag_gA_1e44_cm2_MeV2": "9.5168063",
+      "sigma0_PDG_gA_1e44_cm2_MeV2": "9.641097649",
+      "sigma0_CloudyBag_gA_1e44_cm2_MeV2": "9.518864882",
       "energy_grid_2_to_8_MeV": [
         {
           "E_nu_MeV": 2,
           "p_e_E_e_Pathway_A1_MeV2": "0.3448835453",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "3.3243368",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "3.2821899",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "3.5779536",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "3.3250559",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "3.2828999",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "3.5787276",
           "kinematic_err_pct_Pathway_A1": "-0.015497",
           "kinematic_err_pct_R2": "7.61241"
         },
         {
           "E_nu_MeV": 3,
           "p_e_E_e_Pathway_A1_MeV2": "2.77896796",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "26.786507",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "26.4469",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "27.358471",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "26.792301",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "26.452621",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "27.364389",
           "kinematic_err_pct_Pathway_A1": "-0.00434937",
           "kinematic_err_pct_R2": "2.13083"
         },
         {
           "E_nu_MeV": 4,
           "p_e_E_e_Pathway_A1_MeV2": "7.194112837",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "69.344145",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "68.464978",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "70.248733",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "69.359144",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "68.479788",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "70.263929",
           "kinematic_err_pct_Pathway_A1": "-0.00266208",
           "kinematic_err_pct_R2": "1.30179"
         },
         {
           "E_nu_MeV": 5,
           "p_e_E_e_Pathway_A1_MeV2": "13.60793538",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "131.16706",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "129.50409",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "132.40465",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "131.19543",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "129.5321",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "132.43329",
           "kinematic_err_pct_Pathway_A1": "-0.00192711",
           "kinematic_err_pct_R2": "0.941578"
         },
         {
           "E_nu_MeV": 6,
           "p_e_E_e_Pathway_A1_MeV2": "22.02143889",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "212.26493",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "209.57377",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "213.83559",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "212.31084",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "209.6191",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "213.88184",
           "kinematic_err_pct_Pathway_A1": "-0.00151207",
           "kinematic_err_pct_R2": "0.738428"
         },
         {
           "E_nu_MeV": 7,
           "p_e_E_e_Pathway_A1_MeV2": "32.43482738",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "312.63971",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "308.67597",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "314.54345",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "312.70734",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "308.74274",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "314.61149",
           "kinematic_err_pct_Pathway_A1": "-0.00124473",
           "kinematic_err_pct_R2": "0.607672"
         },
         {
           "E_nu_MeV": 8,
           "p_e_E_e_Pathway_A1_MeV2": "44.84816434",
-          "sigma_IBD_A1_PDG_gA_1e44_cm2": "432.29202",
-          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "426.81129",
-          "sigma_IBD_R2_PDG_gA_1e44_cm2": "434.52885",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "432.38553",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "426.90362",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "434.62284",
           "kinematic_err_pct_Pathway_A1": "-0.00105795",
           "kinematic_err_pct_R2": "0.516371"
         }
       ],
       "tau_n_times_sigma_IBD_4MeV_cm2_s": "6.0915401700405158996e-40",
-      "tau_n_sigma_IBD_cancel_resid_armA": "[+/- 8.74e-115]",
-      "tau_n_sigma_IBD_cancel_resid_armB": "[+/- 8.81e-115]",
+      "tau_n_sigma_IBD_cancel_resid_armA": "[+/- 8.89e-115]",
+      "tau_n_sigma_IBD_cancel_resid_armB": "[+/- 8.96e-115]",
       "tau_n_sigma_IBD_cross_arm_invariance": "[+/- 1.28e-114]"
     },
     "cevns_coherent_targets": {

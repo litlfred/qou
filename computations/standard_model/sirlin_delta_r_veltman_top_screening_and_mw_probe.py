@@ -282,7 +282,7 @@ def main() -> None:
 
         zp_w = json.loads((HERE / "zpole-asymmetries-sin2theta-eff-bridge.witness.json").read_text())
         zp_d = zp_w.get("data", zp_w)
-        s2_eff_str = zp_d["zpole_arms_85dps"]["Arm1_QOU_DFGRU_2L"]["sin2_theta_eff_l"]
+        s2_eff_str = zp_d["zpole_arms_85dps"]["Arm2_QOU_DGG_GambinoSirlin"]["sin2_theta_eff_l"]
         s2_eff_w29 = flint.arb(s2_eff_str)
 
         M_Z = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])

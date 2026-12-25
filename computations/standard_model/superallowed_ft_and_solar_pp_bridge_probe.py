@@ -225,6 +225,9 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
+        ir_w = load_json(
+            "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json"
+        )["data"]
         f3_w = load_json(
             "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"
         )["data"]
@@ -309,10 +312,19 @@ def main() -> None:
             },
         }
 
-        # Radiative correction Delta_R^V arms (QOU retired-F8 c_{gamma W}=4 + external)
+        # Pure-QOU inner radiative correction arms (ZERO external dispersion/lattice arms in predictions!)
+        ir_d = ir_w["inner_radiative_delta_rv_qou_85dps"]
         f3_arms = f3_w["low_q2_f3_arms"]
         f3_comp = f3_w["comparison_boundary"]
         delta_rv_arms = {
+            "qou_first_principles_3L_GLS": {
+                "val": mp.mpf(ir_d["delta_rv_QOU_total"]),
+                "origin": "QOU first-principles universal EW + QED RG + Sakurai-VMD (rho,a1) + 3L running-QCD GLS (#19125)",
+            },
+            "qou_first_principles_2L_GLS": {
+                "val": mp.mpf(ir_d["delta_rv_QOU_2L_GLS"]),
+                "origin": "QOU first-principles universal EW + QED RG + Sakurai-VMD (rho,a1) + 2L running-QCD GLS (#19125)",
+            },
             "qou_arm0_sector5_sharp": {
                 "val": mp.mpf(
                     f3_arms["arm0_baseline_sharp_mp_sector5"]["Delta_R_V_shared_g"]
@@ -337,25 +349,9 @@ def main() -> None:
                 ),
                 "origin": "QOU zero-fit retired-F8 c_{gamma W}=4 VMD monopole k=1",
             },
-            "ext_seng2018_dispersion": {
-                "val": mp.mpf(f3_comp["seng2018_delta_rv"]),
-                "origin": "External benchmark: Seng-Gorchtein-Patel-Ramsey-Musolf (2018) 0.02467(22)",
-            },
-            "ext_ma2024_lattice": {
-                "val": mp.mpf(f3_comp["ma2024_lattice_delta_rv"]),
-                "origin": "External benchmark: Ma et al. (2024) lattice QCD 0.02439(19)",
-            },
-            "ext_cirigliano2023": {
-                "val": mp.mpf(f3_comp["cirigliano2023_delta_rv"]),
-                "origin": "External benchmark: Cirigliano et al. (2023) 0.02426(32)",
-            },
-            "ext_marciano_sirlin2006": {
-                "val": mp.mpf(f3_comp["marciano_sirlin2006_delta_rv"]),
-                "origin": "External benchmark: Marciano-Sirlin (2006) 0.02361(38)",
-            },
         }
 
-        # External experimental comparison benchmarks
+        # External experimental comparison benchmarks (strictly for comparison; never fed into predictions)
         ft_ht2020_comb = mp.mpf("3072.24")
         ft_ht2020_comb_unc = mp.mpf("1.85")
         ft_ht2020_stat = mp.mpf(f3_comp["hardy_towner2020_ft_s"])
@@ -435,11 +431,16 @@ def main() -> None:
                         "z_score_HT2020_stat_0p72s": fmt_short(z_stat, 6),
                     }
 
-        # Stage 0 -> Stage 3A collapse factor on Ft (at QOU Weinberg ln 3 & custodial G_F)
+        # Stage 0 -> Stage 3A collapse factor on Ft (at QOU first-principles & Weinberg ln 3 & custodial G_F)
         Ft_stage0_wein = eval_Ft(
             G_F_cust,
             ckm_arms["stage0_baseline_2x2"]["V_ud"],
             delta_rv_arms["qou_arm1_weinberg_ln3"]["val"],
+        )
+        Ft_stage3A_qou_ir = eval_Ft(
+            G_F_cust,
+            ckm_arms["stage3A_ribbon_framed"]["V_ud"],
+            delta_rv_arms["qou_first_principles_3L_GLS"]["val"],
         )
         Ft_stage3A_wein = eval_Ft(
             G_F_cust,
@@ -455,11 +456,6 @@ def main() -> None:
             G_F_cust,
             ckm_arms["stage3B_asym_iwahori"]["V_ud"],
             delta_rv_arms["qou_arm1_weinberg_ln3"]["val"],
-        )
-        Ft_stage3A_ms = eval_Ft(
-            G_F_cust,
-            ckm_arms["stage3A_ribbon_framed"]["V_ud"],
-            delta_rv_arms["ext_marciano_sirlin2006"]["val"],
         )
         ft_collapse_factor_stage0_to_3A_wein = abs(Ft_stage0_wein - ft_ht2020_comb) / abs(
             Ft_stage3A_wein - ft_ht2020_comb
@@ -481,17 +477,15 @@ def main() -> None:
                 "abs_Delta_CKM_lt_1e_84": bool(abs(delta_ckm) < mp.mpf("1e-84")),
             }
 
-        # Experimental |V_ud| extracted from Hardy-Towner 2020 Ft = 3072.24(1.85) s
-        # under each Delta_R^V arm (using QOU custodial G_F) -> Cabibbo Angle Anomaly
+        # Experimental |V_ud| extracted from Hardy & Towner (2020) Ft = 3072.24(1.85) s
+        # under each pure-QOU Delta_R^V arm (using QOU custodial G_F) -> Cabibbo Angle Anomaly
         caa_extractions = {}
         for drv_key in [
+            "qou_first_principles_3L_GLS",
+            "qou_first_principles_2L_GLS",
             "qou_arm0_sector5_sharp",
             "qou_arm1_weinberg_ln3",
             "qou_arm2_reeb_dipole_k2",
-            "ext_seng2018_dispersion",
-            "ext_ma2024_lattice",
-            "ext_cirigliano2023",
-            "ext_marciano_sirlin2006",
         ]:
             dRV_val = delta_rv_arms[drv_key]["val"]
             Vud_sq_ext = K_GeV_inv4_s / (
@@ -586,7 +580,7 @@ def main() -> None:
         # Evaluate S_11(0) across transparent matrix of QOU & benchmark arms
         V_ud_3A = ckm_arms["stage3A_ribbon_framed"]["V_ud"]
         V_ud_3B = ckm_arms["stage3B_asym_iwahori"]["V_ud"]
-        dRV_wein = delta_rv_arms["qou_arm1_weinberg_ln3"]["val"]
+        dRV_wein = delta_rv_arms["qou_first_principles_3L_GLS"]["val"]
         dRV_sec5 = delta_rv_arms["qou_arm0_sector5_sharp"]["val"]
 
         # QOU zero-fit deuteron B_d arms (Coupled Tensor #18947)
@@ -871,6 +865,14 @@ def main() -> None:
             "Hardy & Towner (2020) Phys. Rev. C 102, 045501",
         )
         wb.add_assertion(
+            "superallowed_Ft_Stage3A_QOU_first_principles_within_2sigma_HT2020",
+            fmt_short(Ft_stage3A_qou_ir, 10),
+            "3072.24",
+            "3.70",
+            "s",
+            "Hardy & Towner (2020) 3072.24 +- 1.85 s (2 sigma band, QOU #19125 delta_rv^QOU)",
+        )
+        wb.add_assertion(
             "superallowed_Ft_Stage3A_Weinberg_within_2sigma_HT2020",
             fmt_short(Ft_stage3A_wein, 10),
             "3072.24",
@@ -1001,17 +1003,23 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
+                    "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
                     "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
                     "computations/standard_model/np-two-sector-pathway-a.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
                     "computations/nuclear/deuteron-triton-coupled-tensor.witness.json",
                 ],
                 "external_comparison_boundary": {
+                    "provenance_note": "Published experimental/literature benchmarks strictly for comparison; NEVER fed into QOU predictions.",
                     "SI_2019_exact_h_J_s": "6.62607015e-34",
                     "SI_2019_exact_e_C": "1.602176634e-19",
                     "SI_2019_exact_c_m_s": "299792458",
-                    "Hardy_Towner_2020_Ft_comb_s": "3072.24 +- 1.85",
-                    "Hardy_Towner_2020_Ft_stat_s": "3072.27 +- 0.72",
+                    "Hardy_Towner_2020_Ft_comb_s": "3072.24 +- 1.85 (PRC 102, 045501)",
+                    "Hardy_Towner_2020_Ft_stat_s": "3072.27 +- 0.72 (PRC 102, 045501)",
+                    "Seng_Gorchtein_Patel_Ramsey_Musolf_2018_delta_rv": "0.02467 +- 0.00022 (PRL 121, 241804)",
+                    "Ma_et_al_2024_lattice_delta_rv": "0.02439 +- 0.00019 (PRL 132, 041901)",
+                    "Cirigliano_et_al_2023_delta_rv": "0.02426 +- 0.00032 (PLB 838, 137748)",
+                    "Marciano_and_Sirlin_2006_delta_rv": "0.02361 +- 0.00038 (PRL 96, 032002)",
                     "PDG_2024_G_F_GeV_inv2": "1.1663788e-5",
                     "PDG_2024_V_us": "0.22431 +- 0.00085",
                     "PDG_2024_V_ub": "0.00382 +- 0.00020",
@@ -1041,10 +1049,10 @@ def main() -> None:
                     ft_collapse_factor_stage0_to_3A_sec5, 6
                 ),
                 "headline_custodial_stage3A_arms": {
+                    "qou_first_principles_3L_GLS_s": fmt_short(Ft_stage3A_qou_ir, 9),
                     "qou_sector5_sharp_s": fmt_short(Ft_stage3A_sec5, 9),
                     "qou_weinberg_ln3_s": fmt_short(Ft_stage3A_wein, 9),
                     "qou_stage3B_weinberg_ln3_s": fmt_short(Ft_stage3B_wein, 9),
-                    "marciano_sirlin_2006_s": fmt_short(Ft_stage3A_ms, 9),
                     "stage0_legacy_2x2_weinberg_ln3_s": fmt_short(Ft_stage0_wein, 9),
                 },
                 "full_matrix": ft_matrix,
@@ -1123,9 +1131,9 @@ def main() -> None:
         print(f"Wrote witness: {out_path}")
         print(f"K/(hbar c)^6 = {fmt_short(K_GeV_inv4_s * mp.mpf('1e10'), 10)}e-10 GeV^-4 s")
         print(
-            f"Ft (custodial, Stage 3A): Sector-5 = {fmt_short(Ft_stage3A_sec5, 8)} s, "
-            f"Weinberg ln3 = {fmt_short(Ft_stage3A_wein, 8)} s, "
-            f"MS = {fmt_short(Ft_stage3A_ms, 8)} s (Stage 0 = {fmt_short(Ft_stage0_wein, 8)} s)"
+            f"Ft (custodial, Stage 3A): QOU 1st-princ 3L-GLS = {fmt_short(Ft_stage3A_qou_ir, 8)} s, "
+            f"Sector-5 = {fmt_short(Ft_stage3A_sec5, 8)} s, "
+            f"Weinberg ln3 = {fmt_short(Ft_stage3A_wein, 8)} s (Stage 0 = {fmt_short(Ft_stage0_wein, 8)} s)"
         )
         print(
             f"f_pp collapse: R2 = {fmt_short(fpp_err_pct_R2, 6)}% -> "

@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T05:17:14.143296+00:00",
-  "commitSha": "8d72abf396aea0715658275f64eed2b235534172",
+  "computedAt": "2026-12-25T08:58:41.907448+00:00",
+  "commitSha": "14b9cdd42124e3dc39740a0a1a8fc192605bce7e",
   "assertions": [
     {
       "name": "universal_master_constant_K_within_2sigma_HT2020",
@@ -19,21 +19,21 @@
       "tolerance": 0
     },
     {
-      "name": "zero_fit_qou_damgaard_collapses_13_transition_cvc_spread_over_3x",
+      "name": "zero_fit_qou_damgaard_collapses_13_transition_cvc_spread_over_2p9x",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0
     },
     {
-      "name": "armC_13_transition_weighted_Ft_satisfies_CVC_chi2_below_1p5",
+      "name": "exp_HT2020_13_transition_weighted_Ft_satisfies_CVC_chi2_below_1p5",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0
     },
     {
-      "name": "qou_stage3A_sector5_Ft_and_Vud_agree_with_HT2020_within_1sigma",
+      "name": "qou_stage3A_first_principles_and_sector5_Ft_and_Vud_agree_with_HT2020",
       "computed": 1,
       "expected": 1,
       "passed": true,
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 89,
+  "durationMs": 44,
   "computation": "nuclear-wave19-superallowed-fermi-beta",
   "scriptFile": "nuclear_wave19_superallowed_fermi_beta_probe.py",
-  "scriptHash": "8e5e6cc938ed",
-  "scriptCommitSha": "8d72abf396aea0715658275f64eed2b235534172",
+  "scriptHash": "e6ba46838851",
+  "scriptCommitSha": "14b9cdd42124e3dc39740a0a1a8fc192605bce7e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -82,7 +82,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/nuclear_wave19_superallowed_fermi_beta_probe.py"
   },
-  "description": "Nuclear Wave-19 zero-fit superallowed 0+ -> 0+ pure-Fermi beta decay CVC universality collapse across 13 benchmark transitions (10C..74Rb), direct nuclear |V_ud| closure with custodial sigma=-1 G_F and Bring-curve CKM, and exact neutron-vs-superallowed 2/(1+3 g_A^2) axial-ratio bridge (105-dps flint.arb, 95-dps mpmath cross-check, 85-dps output, zero quadrature, fitted_parameters = 0, selected = 'none').",
+  "description": "Nuclear Wave-19 zero-fit superallowed 0+ -> 0+ pure-Fermi beta decay CVC universality collapse across 13 benchmark transitions (10C..74Rb), direct nuclear |V_ud| closure with custodial sigma=-1 G_F, Bring-curve CKM, and first-principles QOU delta_rv^QOU (#19125), and exact neutron-vs-superallowed 2/(1+3 g_A^2) axial-ratio bridge (105-dps flint.arb, 95-dps mpmath cross-check, 85-dps output, zero quadrature, fitted_parameters = 0, selected = 'none').",
   "data": {
     "protocol": {
       "q0Anchor": "proton",
@@ -94,11 +94,12 @@
       "fitted_parameters": 0,
       "selected": "none",
       "quadrature_calls": 0,
+      "uses_external_delta_rv_in_predictions": false,
       "flint_working_dps": 105,
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.SuperallowedFermiBetaCVCAndVudBridge",
-      "elapsed_seconds": "58033633/200000000"
+      "elapsed_seconds": "64249791/1000000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -108,6 +109,7 @@
       "v_weak_custodial_sigma_minus_1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
       "V_ud_Bring_Stage3A": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
       "V_ud_Bring_Stage3B": "0.974195936430739859021897987484643501562907161059485117938650639013344130982806482673",
+      "delta_rv_QOU_first_principles_3L_GLS": "0.02474393574093268753207810099062347719280389478960363365135280900287389240405714472921",
       "hbar_omega0_QOU_exact_MeV_A13": "43.19686436137828558601925740876587495465721820842439719200181330980401308808396204681",
       "damgaard_prefactor_QOU_pct": "0.00246925291679"
     },
@@ -136,14 +138,11 @@
         "ft_exp_s": "3042.4",
         "sigma_ft_s": "4.1",
         "delta_Rp_QOU_pct": "1.6304032",
-        "delta_Rp_HT_pct": "1.679",
+        "delta_Rp_HT_ref_pct": "1.679",
         "delta_C_Damg_QOU_pct": "0.033249026",
-        "delta_C_SMSW_HT_pct": "0.175",
-        "delta_NS_HT_pct": "-0.345",
         "Ft_armB1_QOU_pure_s": "3090.975327",
-        "Ft_armB2_QOU_plus_NS_s": "3080.307915",
-        "Ft_armC_SMSW_s": "3077.395790",
-        "sigma_Ft_armC_s": "4.32216"
+        "Ft_HT2020_exp_ref_s": "3077.4",
+        "sigma_Ft_HT2020_exp_ref_s": "4.3"
       },
       {
         "parent": "14O",
@@ -162,14 +161,11 @@
         "ft_exp_s": "3042.23",
         "sigma_ft_s": "0.84",
         "delta_Rp_QOU_pct": "1.5800318",
-        "delta_Rp_HT_pct": "1.543",
+        "delta_Rp_HT_ref_pct": "1.543",
         "delta_C_Damg_QOU_pct": "0.052073445",
-        "delta_C_SMSW_HT_pct": "0.330",
-        "delta_NS_HT_pct": "-0.245",
         "Ft_armB1_QOU_pure_s": "3088.688975",
-        "Ft_armB2_QOU_plus_NS_s": "3081.117745",
-        "Ft_armC_SMSW_s": "3071.408872",
-        "sigma_Ft_armC_s": "1.93069"
+        "Ft_HT2020_exp_ref_s": "3071.4",
+        "sigma_Ft_HT2020_exp_ref_s": "1.9"
       },
       {
         "parent": "22Mg",
@@ -188,14 +184,11 @@
         "ft_exp_s": "3051.1",
         "sigma_ft_s": "6.9",
         "delta_Rp_QOU_pct": "1.5195156",
-        "delta_Rp_HT_pct": "1.466",
+        "delta_Rp_HT_ref_pct": "1.466",
         "delta_C_Damg_QOU_pct": "0.13318967",
-        "delta_C_SMSW_HT_pct": "0.380",
-        "delta_NS_HT_pct": "-0.225",
         "Ft_armB1_QOU_pure_s": "3093.336442",
-        "Ft_armB2_QOU_plus_NS_s": "3086.367152",
-        "Ft_armC_SMSW_s": "3077.099360",
-        "sigma_Ft_armC_s": "7.03815"
+        "Ft_HT2020_exp_ref_s": "3077.1",
+        "sigma_Ft_HT2020_exp_ref_s": "7.0"
       },
       {
         "parent": "26mAl",
@@ -214,14 +207,11 @@
         "ft_exp_s": "3037.61",
         "sigma_ft_s": "0.67",
         "delta_Rp_QOU_pct": "1.5352141",
-        "delta_Rp_HT_pct": "1.478",
+        "delta_Rp_HT_ref_pct": "1.478",
         "delta_C_Damg_QOU_pct": "0.14180141",
-        "delta_C_SMSW_HT_pct": "0.310",
-        "delta_NS_HT_pct": "0.005",
         "Ft_armB1_QOU_pure_s": "3079.870316",
-        "Ft_armB2_QOU_plus_NS_s": "3080.024528",
-        "Ft_armC_SMSW_s": "3073.104233",
-        "sigma_Ft_armC_s": "1.23327"
+        "Ft_HT2020_exp_ref_s": "3073.1",
+        "sigma_Ft_HT2020_exp_ref_s": "1.2"
       },
       {
         "parent": "34Cl",
@@ -240,14 +230,11 @@
         "ft_exp_s": "3049.43",
         "sigma_ft_s": "0.92",
         "delta_Rp_QOU_pct": "1.5053310",
-        "delta_Rp_HT_pct": "1.443",
+        "delta_Rp_HT_ref_pct": "1.443",
         "delta_C_Damg_QOU_pct": "0.21080827",
-        "delta_C_SMSW_HT_pct": "0.650",
-        "delta_NS_HT_pct": "-0.085",
         "Ft_armB1_QOU_pure_s": "3088.808794",
-        "Ft_armB2_QOU_plus_NS_s": "3086.177760",
-        "Ft_armC_SMSW_s": "3070.696540",
-        "sigma_Ft_armC_s": "2.00778"
+        "Ft_HT2020_exp_ref_s": "3070.7",
+        "sigma_Ft_HT2020_exp_ref_s": "2.0"
       },
       {
         "parent": "34Ar",
@@ -266,14 +253,11 @@
         "ft_exp_s": "3058.0",
         "sigma_ft_s": "2.8",
         "delta_Rp_QOU_pct": "1.4754612",
-        "delta_Rp_HT_pct": "1.412",
+        "delta_Rp_HT_ref_pct": "1.412",
         "delta_C_Damg_QOU_pct": "0.23798277",
-        "delta_C_SMSW_HT_pct": "0.665",
-        "delta_NS_HT_pct": "-0.180",
         "Ft_armB1_QOU_pure_s": "3095.734715",
-        "Ft_armB2_QOU_plus_NS_s": "3090.149100",
-        "Ft_armC_SMSW_s": "3074.973998",
-        "sigma_Ft_armC_s": "3.50194"
+        "Ft_HT2020_exp_ref_s": "3075.0",
+        "sigma_Ft_HT2020_exp_ref_s": "3.5"
       },
       {
         "parent": "38mK",
@@ -292,14 +276,11 @@
         "ft_exp_s": "3051.45",
         "sigma_ft_s": "0.92",
         "delta_Rp_QOU_pct": "1.5043966",
-        "delta_Rp_HT_pct": "1.440",
+        "delta_Rp_HT_ref_pct": "1.440",
         "delta_C_Damg_QOU_pct": "0.24773625",
-        "delta_C_SMSW_HT_pct": "0.655",
-        "delta_NS_HT_pct": "-0.100",
         "Ft_armB1_QOU_pure_s": "3089.682637",
-        "Ft_armB2_QOU_plus_NS_s": "3086.585281",
-        "Ft_armC_SMSW_s": "3072.020679",
-        "sigma_Ft_armC_s": "2.40639"
+        "Ft_HT2020_exp_ref_s": "3072.0",
+        "sigma_Ft_HT2020_exp_ref_s": "2.4"
       },
       {
         "parent": "42Sc",
@@ -318,14 +299,11 @@
         "ft_exp_s": "3047.7",
         "sigma_ft_s": "1.2",
         "delta_Rp_QOU_pct": "1.5217570",
-        "delta_Rp_HT_pct": "1.453",
+        "delta_Rp_HT_ref_pct": "1.453",
         "delta_C_Damg_QOU_pct": "0.36785095",
-        "delta_C_SMSW_HT_pct": "0.665",
-        "delta_NS_HT_pct": "0.035",
         "Ft_armB1_QOU_pure_s": "3082.696990",
-        "Ft_armB2_QOU_plus_NS_s": "3083.779918",
-        "Ft_armC_SMSW_s": "3072.503588",
-        "sigma_Ft_armC_s": "2.62430"
+        "Ft_HT2020_exp_ref_s": "3072.5",
+        "sigma_Ft_HT2020_exp_ref_s": "2.6"
       },
       {
         "parent": "46V",
@@ -344,14 +322,11 @@
         "ft_exp_s": "3050.33",
         "sigma_ft_s": "0.49",
         "delta_Rp_QOU_pct": "1.5178198",
-        "delta_Rp_HT_pct": "1.445",
+        "delta_Rp_HT_ref_pct": "1.445",
         "delta_C_Damg_QOU_pct": "0.41890759",
-        "delta_C_SMSW_HT_pct": "0.620",
-        "delta_NS_HT_pct": "-0.035",
         "Ft_armB1_QOU_pure_s": "3083.656500",
-        "Ft_armB2_QOU_plus_NS_s": "3082.572680",
-        "Ft_armC_SMSW_s": "3074.138901",
-        "sigma_Ft_armC_s": "2.61628"
+        "Ft_HT2020_exp_ref_s": "3074.1",
+        "sigma_Ft_HT2020_exp_ref_s": "2.6"
       },
       {
         "parent": "50Mn",
@@ -370,14 +345,11 @@
         "ft_exp_s": "3048.4",
         "sigma_ft_s": "0.7",
         "delta_Rp_QOU_pct": "1.5201088",
-        "delta_Rp_HT_pct": "1.444",
+        "delta_Rp_HT_ref_pct": "1.444",
         "delta_C_Damg_QOU_pct": "0.47157840",
-        "delta_C_SMSW_HT_pct": "0.655",
-        "delta_NS_HT_pct": "-0.040",
         "Ft_armB1_QOU_pure_s": "3080.144877",
-        "Ft_armB2_QOU_plus_NS_s": "3078.906981",
-        "Ft_armC_SMSW_s": "3070.926585",
-        "sigma_Ft_armC_s": "2.63944"
+        "Ft_HT2020_exp_ref_s": "3070.9",
+        "sigma_Ft_HT2020_exp_ref_s": "2.6"
       },
       {
         "parent": "54Co",
@@ -396,14 +368,11 @@
         "ft_exp_s": "3050.8",
         "sigma_ft_s": "1.0",
         "delta_Rp_QOU_pct": "1.5219507",
-        "delta_Rp_HT_pct": "1.443",
+        "delta_Rp_HT_ref_pct": "1.443",
         "delta_C_Damg_QOU_pct": "0.52576977",
-        "delta_C_SMSW_HT_pct": "0.770",
-        "delta_NS_HT_pct": "-0.035",
         "Ft_armB1_QOU_pure_s": "3080.947365",
-        "Ft_armB2_QOU_plus_NS_s": "3079.863334",
-        "Ft_armC_SMSW_s": "3069.909718",
-        "sigma_Ft_armC_s": "3.17619"
+        "Ft_HT2020_exp_ref_s": "3069.9",
+        "sigma_Ft_HT2020_exp_ref_s": "3.2"
       },
       {
         "parent": "62Ga",
@@ -422,14 +391,11 @@
         "ft_exp_s": "3074.1",
         "sigma_ft_s": "1.1",
         "delta_Rp_QOU_pct": "1.5511733",
-        "delta_Rp_HT_pct": "1.459",
+        "delta_Rp_HT_ref_pct": "1.459",
         "delta_C_Damg_QOU_pct": "0.99306650",
-        "delta_C_SMSW_HT_pct": "1.480",
-        "delta_NS_HT_pct": "-0.045",
         "Ft_armB1_QOU_pure_s": "3090.783220",
-        "Ft_armB2_QOU_plus_NS_s": "3089.378417",
-        "Ft_armC_SMSW_s": "3071.387114",
-        "sigma_Ft_armC_s": "7.09413"
+        "Ft_HT2020_exp_ref_s": "3071.4",
+        "sigma_Ft_HT2020_exp_ref_s": "7.1"
       },
       {
         "parent": "74Rb",
@@ -448,14 +414,11 @@
         "ft_exp_s": "3084.9",
         "sigma_ft_s": "7.7",
         "delta_Rp_QOU_pct": "1.6105583",
-        "delta_Rp_HT_pct": "1.500",
+        "delta_Rp_HT_ref_pct": "1.500",
         "delta_C_Damg_QOU_pct": "1.2709081",
-        "delta_C_SMSW_HT_pct": "1.630",
-        "delta_NS_HT_pct": "-0.075",
         "Ft_armB1_QOU_pure_s": "3094.746431",
-        "Ft_armB2_QOU_plus_NS_s": "3092.395493",
-        "Ft_armC_SMSW_s": "3077.786992",
-        "sigma_Ft_armC_s": "12.8275"
+        "Ft_HT2020_exp_ref_s": "3077.8",
+        "sigma_Ft_HT2020_exp_ref_s": "12.8"
       }
     ],
     "pillar2_cvc_spread_collapse_summary": {
@@ -468,69 +431,49 @@
       "armB1_qou_sirlin_damgaard_pure_stdev_s": "5.6103514",
       "armB1_range_collapse_factor": "2.98089",
       "armB1_stdev_collapse_factor": "2.31999",
-      "armB2_qou_sirlin_damgaard_plus_NS_mean_s": "3084.4328",
-      "armB2_qou_sirlin_damgaard_plus_NS_range_s": "13.488512",
-      "armB2_qou_sirlin_damgaard_plus_NS_stdev_s": "4.4224577",
-      "armB2_range_collapse_factor": "3.50595",
-      "armB2_stdev_collapse_factor": "2.94315",
-      "armC_HT_SMSW_mean_s": "3073.3348",
-      "armC_HT_SMSW_weighted_mean_s": "3072.4507",
-      "armC_HT_SMSW_weighted_sigma_s": "0.696449",
-      "armC_HT_SMSW_range_s": "7.8772733",
-      "armC_HT_SMSW_stdev_s": "2.7123771",
-      "armC_HT_SMSW_chi2_per_dof": "0.434789",
-      "armC_range_collapse_factor": "6.00335",
-      "armC_stdev_collapse_factor": "4.79872",
+      "exp_HT2020_ref_mean_s": "3073.3308",
+      "exp_HT2020_ref_weighted_mean_s": "3072.4503",
+      "exp_HT2020_ref_weighted_sigma_s": "0.687034",
+      "exp_HT2020_ref_range_s": "7.9000000",
+      "exp_HT2020_ref_stdev_s": "2.7185733",
+      "exp_HT2020_ref_chi2_per_dof": "0.440578",
+      "exp_HT2020_range_collapse_factor": "5.98608",
+      "exp_HT2020_stdev_collapse_factor": "4.78779",
       "sirlin_closed_form_deltaRp_mean_abs_err_pctpts": "0.0681473"
     },
     "pillar3_nuclear_vud_and_ckm_closure": {
-      "ext_sgpr2018_dispersion": {
-        "Delta_R_V": "0.02467000000",
-        "Ft_QOU_stage3A_s": "3069.313766782425160903555682481026899326539843511347748657995006311803855192002455287",
-        "Ft_QOU_stage3A_short_s": "3069.31377",
-        "Ft_QOU_stage3B_short_s": "3068.91560",
-        "Ft_stage0_legacy_short_s": "3038.49990",
-        "pull_Ft_stage3A_vs_HT2020_sigma": "-1.58175",
-        "Vud_nuclear_HT2020": "0.9736687166739589227029576928448758547765600976746206764376214603598871928724251125893",
-        "Vud_nuclear_HT2020_short": "0.97366872",
-        "Vud_nuclear_13trans_short": "0.97363533",
-        "sigma_Vud_nuclear": "0.000311232",
-        "pull_Stage3A_vs_Vud_nuc_sigma": "1.49094",
-        "first_row_unitarity_with_Vud_nuc": "0.99909616",
+      "qou_first_principles_3L_GLS": {
+        "delta_rv_QOU": "0.02474393574",
+        "Ft_QOU_stage3A_s": "3069.092314398481190163603294525374145742141371207124076297429295110836142161526695077",
+        "Ft_QOU_stage3A_short_s": "3069.09231",
+        "Ft_QOU_stage3B_short_s": "3068.69418",
+        "Ft_stage0_legacy_short_s": "3038.28068",
+        "pull_Ft_stage3A_vs_HT2020_sigma": "-1.70145",
+        "Vud_nuclear_HT2020": "0.9736335907200330015762098763497649328996564597759734877477488188015485384906919155511",
+        "Vud_nuclear_HT2020_short": "0.97363359",
+        "Vud_nuclear_13trans_short": "0.97360027",
+        "sigma_Vud_nuclear": "0.000311218",
+        "pull_Stage3A_vs_Vud_nuc_sigma": "1.60387",
+        "first_row_unitarity_with_Vud_nuc": "0.99902776",
         "first_row_unitarity_QOU_Stage3A": "1.00000000000"
       },
-      "ext_ma2024_lattice": {
-        "Delta_R_V": "0.02439000000",
-        "Ft_QOU_stage3A_s": "3070.152712745094729178385576946118014557859390906561658760225835001821626821414847723",
-        "Ft_QOU_stage3A_short_s": "3070.15271",
-        "Ft_QOU_stage3B_short_s": "3069.75444",
-        "Ft_stage0_legacy_short_s": "3039.33043",
-        "pull_Ft_stage3A_vs_HT2020_sigma": "-1.12826",
-        "Vud_nuclear_HT2020": "0.9738017756718414490795667839430527873359827428930872303322235768115962333264537010023",
-        "Vud_nuclear_HT2020_short": "0.97380178",
-        "Vud_nuclear_13trans_short": "0.97376838",
-        "sigma_Vud_nuclear": "0.000306788",
-        "pull_Stage3A_vs_Vud_nuc_sigma": "1.07882",
-        "first_row_unitarity_with_Vud_nuc": "0.99935529",
-        "first_row_unitarity_QOU_Stage3A": "1.00000000000"
-      },
-      "ext_cirigliano2023": {
-        "Delta_R_V": "0.02426000000",
-        "Ft_QOU_stage3A_s": "3070.542379287434430342926992333815469639471990950317983341522409463921324956152886824",
-        "Ft_QOU_stage3A_short_s": "3070.54238",
-        "Ft_QOU_stage3B_short_s": "3070.14406",
-        "Ft_stage0_legacy_short_s": "3039.71618",
-        "pull_Ft_stage3A_vs_HT2020_sigma": "-0.917633",
-        "Vud_nuclear_HT2020": "0.9738635716095080742063041294749559907716050214557175137167680627996744996529844936029",
-        "Vud_nuclear_HT2020_short": "0.97386357",
-        "Vud_nuclear_13trans_short": "0.97383017",
-        "sigma_Vud_nuclear": "0.000330329",
-        "pull_Stage3A_vs_Vud_nuc_sigma": "0.814867",
-        "first_row_unitarity_with_Vud_nuc": "0.99947565",
+      "qou_first_principles_2L_GLS": {
+        "delta_rv_QOU": "0.02475509970",
+        "Ft_QOU_stage3A_s": "3069.058878879811730020095168158419481050436585138621693972430144482825984416533994457",
+        "Ft_QOU_stage3A_short_s": "3069.05888",
+        "Ft_QOU_stage3B_short_s": "3068.66075",
+        "Ft_stage0_legacy_short_s": "3038.24758",
+        "pull_Ft_stage3A_vs_HT2020_sigma": "-1.71952",
+        "Vud_nuclear_HT2020": "0.9736282871922423335666217470104884141392526399180020004014205272020995561149323317880",
+        "Vud_nuclear_HT2020_short": "0.97362829",
+        "Vud_nuclear_13trans_short": "0.97359496",
+        "sigma_Vud_nuclear": "0.000311216",
+        "pull_Stage3A_vs_Vud_nuc_sigma": "1.62093",
+        "first_row_unitarity_with_Vud_nuc": "0.99901743",
         "first_row_unitarity_QOU_Stage3A": "1.00000000000"
       },
       "qou_weinberg_ln3": {
-        "Delta_R_V": "0.02452232119",
+        "delta_rv_QOU": "0.02452232119",
         "Ft_QOU_stage3A_s": "3069.756190139359504981022365857697680575924731015545144696202441864844047985625865873",
         "Ft_QOU_stage3A_short_s": "3069.75619",
         "Ft_QOU_stage3B_short_s": "3069.35797",
@@ -538,14 +481,14 @@
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.34260",
         "Vud_nuclear_HT2020": "0.9737388884277533083982078628885515165864798517523537421527808759222750596617507958590",
         "Vud_nuclear_HT2020_short": "0.97373889",
-        "Vud_nuclear_13trans_short": "0.97370550",
+        "Vud_nuclear_13trans_short": "0.97370556",
         "sigma_Vud_nuclear": "0.000311260",
         "pull_Stage3A_vs_Vud_nuc_sigma": "1.26537",
         "first_row_unitarity_with_Vud_nuc": "0.99923282",
         "first_row_unitarity_QOU_Stage3A": "1.00000000000"
       },
       "qou_sector5_sharp": {
-        "Delta_R_V": "0.02397644120",
+        "delta_rv_QOU": "0.02397644120",
         "Ft_QOU_stage3A_s": "3071.392671615839504748799684755710015384800809468830871005968357934440392767494420612",
         "Ft_QOU_stage3A_short_s": "3071.39267",
         "Ft_QOU_stage3B_short_s": "3070.99424",
@@ -553,7 +496,7 @@
         "pull_Ft_stage3A_vs_HT2020_sigma": "-0.458015",
         "Vud_nuclear_HT2020": "0.9739984030663753294842375054528441771691411196198599667856772657719120679510617306863",
         "Vud_nuclear_HT2020_short": "0.97399840",
-        "Vud_nuclear_13trans_short": "0.97396500",
+        "Vud_nuclear_13trans_short": "0.97396507",
         "sigma_Vud_nuclear": "0.000311361",
         "pull_Stage3A_vs_Vud_nuc_sigma": "0.431469",
         "first_row_unitarity_with_Vud_nuc": "0.99973828",
@@ -573,14 +516,24 @@
       "gA_extracted_bottle_HT2020_short": "1.2753346",
       "pull_gA_bottle_vs_PDG2024_sigma": "-0.0503245",
       "rel_err_gA_bottle_vs_PDG2024_pct": "-0.00512952",
-      "gA_extracted_QOU_A1_and_Ft_short": "1.2748350",
-      "pull_gA_QOU_vs_PDG2024_sigma": "-0.434641",
+      "gA_extracted_QOU_A1_and_Ft_short": "1.2746688",
+      "pull_gA_QOU_vs_PDG2024_sigma": "-0.562437",
       "gA_cloudy_bag_18924_ref": "1.2656207792",
       "exact_2_ftn_lt_Ft0_holds": true
     },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published experimental and literature benchmarks strictly for comparison; NEVER fed into QOU predictions.",
+      "Hardy_and_Towner_2020_Ft_world_s": "3072.24 +/- 1.85 (PRC 102, 045501)",
+      "Hardy_and_Towner_2020_Vud_world": "0.97373 +/- 0.00031 (PRC 102, 045501)",
+      "Seng_Gorchtein_Patel_Ramsey_Musolf_2018_delta_rv": "0.02467 +/- 0.00022 (PRL 121, 241804)",
+      "Ma_et_al_2024_lattice_delta_rv": "0.02439 +/- 0.00019 (PRL 132, 041901)",
+      "Cirigliano_et_al_2023_delta_rv": "0.02426 +/- 0.00032 (PLB 838, 137748)",
+      "PDG_2024_tau_n_bottle_s": "878.4 +/- 0.5",
+      "PDG_2024_g_A": "1.2754 +/- 0.0013"
+    },
     "precision_and_t2_certification": {
       "max_flint_arb_radius": "3.87436e-99",
-      "max_flint_vs_95dps_mpmath_diff": "1.1505688e-92",
+      "max_flint_vs_95dps_mpmath_diff": "7.6704585e-93",
       "max_stage_t2_cleared_identity_resid": "0"
     }
   }

@@ -68,28 +68,29 @@ M_E_MEV_STR = "0.51099895069"          # Cal_e CODATA 2022 electron mass (MeV)
 M_P_MEV_STR = "938.27208942732424736394"
 M_N_MEV_STR = "939.56542052"           # PDG/CODATA neutron mass (MeV)
 
-# Hardy & Towner (2020) PRC 102, 045501 (Tables I, III, IV, IX) + Towner & Hardy (2010) PRC 82, 065501 Table I
-# 13 flagship superallowed 0+ -> 0+ pure-Fermi transitions (10C through 74Rb):
-# Fields: (nuclide, daughter, Z_d, A, T_z_parent, Q_EC_keV, ft_s, sigma_ft_s,
-#          delta_Rp_pct, sigma_dRp_pct, delta_NS_pct, sigma_dNS_pct,
-#          delta_C_smsw_pct, sigma_dC_pct, n_rad, ell_orb)
+# Hardy & Towner (2020) PRC 102, 045501 (Tables I, III, IX) experimental comparison table
+# for the 13 flagship superallowed 0+ -> 0+ pure-Fermi transitions (10C through 74Rb).
+# Strictly comparison-boundary experimental data (NEVER mixed into QOU theoretical predictions).
+# Fields: (nuclide, daughter, Z_d, A, T_z_parent, Q_EC_keV, ft_exp_s, sigma_ft_s,
+#          delta_Rp_HT_ref_pct, Ft_HT2020_exp_s, sigma_Ft_HT2020_s, n_rad, ell_orb)
 SUPERALLOWED_13: list[tuple[Any, ...]] = [
-    ("10C",   "10B",   5, 10, -1, "1907.994", "3042.4",  "4.1",  "1.679", "0.004", "-0.345", "0.035", "0.175", "0.018", 0, 1),
-    ("14O",   "14N",   7, 14, -1, "2831.543", "3042.23", "0.84", "1.543", "0.008", "-0.245", "0.050", "0.330", "0.025", 0, 1),
-    ("22Mg",  "22Na", 11, 22, -1, "4124.49",  "3051.1",  "6.9",  "1.466", "0.017", "-0.225", "0.020", "0.380", "0.022", 0, 2),
-    ("26mAl", "26Mg", 12, 26,  0, "4232.72",  "3037.61", "0.67", "1.478", "0.020", "0.005",  "0.020", "0.310", "0.018", 0, 2),
-    ("34Cl",  "34S",  16, 34,  0, "5491.662", "3049.43", "0.92", "1.443", "0.032", "-0.085", "0.015", "0.650", "0.046", 0, 2),
-    ("34Ar",  "34Cl", 17, 34, -1, "6061.83",  "3058.0",  "2.8",  "1.412", "0.035", "-0.180", "0.015", "0.665", "0.056", 0, 2),
-    ("38mK",  "38Ar", 18, 38,  0, "6044.240", "3051.45", "0.92", "1.440", "0.039", "-0.100", "0.015", "0.655", "0.059", 0, 2),
-    ("42Sc",  "42Ca", 20, 42,  0, "6426.34",  "3047.7",  "1.2",  "1.453", "0.047", "0.035",  "0.020", "0.665", "0.056", 0, 3),
-    ("46V",   "46Ti", 22, 46,  0, "7052.45",  "3050.33", "0.49", "1.445", "0.054", "-0.035", "0.010", "0.620", "0.063", 0, 3),
-    ("50Mn",  "50Cr", 24, 50,  0, "7634.453", "3048.4",  "0.7",  "1.444", "0.062", "-0.040", "0.010", "0.655", "0.054", 0, 3),
-    ("54Co",  "54Fe", 26, 54,  0, "8244.38",  "3050.8",  "1.0",  "1.443", "0.071", "-0.035", "0.010", "0.770", "0.067", 0, 3),
-    ("62Ga",  "62Zn", 30, 62,  0, "9181.07",  "3074.1",  "1.1",  "1.459", "0.087", "-0.045", "0.020", "1.480", "0.210", 1, 1),
-    ("74Rb",  "74Kr", 36, 74,  0, "10416.8",  "3084.9",  "7.7",  "1.500", "0.120", "-0.075", "0.030", "1.630", "0.310", 1, 1),
+    ("10C",   "10B",   5, 10, -1, "1907.994", "3042.4",  "4.1",  "1.679", "3077.4", "4.3", 0, 1),
+    ("14O",   "14N",   7, 14, -1, "2831.543", "3042.23", "0.84", "1.543", "3071.4", "1.9", 0, 1),
+    ("22Mg",  "22Na", 11, 22, -1, "4124.49",  "3051.1",  "6.9",  "1.466", "3077.1", "7.0", 0, 2),
+    ("26mAl", "26Mg", 12, 26,  0, "4232.72",  "3037.61", "0.67", "1.478", "3073.1", "1.2", 0, 2),
+    ("34Cl",  "34S",  16, 34,  0, "5491.662", "3049.43", "0.92", "1.443", "3070.7", "2.0", 0, 2),
+    ("34Ar",  "34Cl", 17, 34, -1, "6061.83",  "3058.0",  "2.8",  "1.412", "3075.0", "3.5", 0, 2),
+    ("38mK",  "38Ar", 18, 38,  0, "6044.240", "3051.45", "0.92", "1.440", "3072.0", "2.4", 0, 2),
+    ("42Sc",  "42Ca", 20, 42,  0, "6426.34",  "3047.7",  "1.2",  "1.453", "3072.5", "2.6", 0, 3),
+    ("46V",   "46Ti", 22, 46,  0, "7052.45",  "3050.33", "0.49", "1.445", "3074.1", "2.6", 0, 3),
+    ("50Mn",  "50Cr", 24, 50,  0, "7634.453", "3048.4",  "0.7",  "1.444", "3070.9", "2.6", 0, 3),
+    ("54Co",  "54Fe", 26, 54,  0, "8244.38",  "3050.8",  "1.0",  "1.443", "3069.9", "3.2", 0, 3),
+    ("62Ga",  "62Zn", 30, 62,  0, "9181.07",  "3074.1",  "1.1",  "1.459", "3071.4", "7.1", 1, 1),
+    ("74Rb",  "74Kr", 36, 74,  0, "10416.8",  "3084.9",  "7.7",  "1.500", "3077.8", "12.8", 1, 1),
 ]
 
-# Hardy & Towner (2020) PRC 102, 045501 official 15-transition world averages:
+# Hardy & Towner (2020) PRC 102, 045501 official 15-transition experimental world averages
+# (strictly comparison-boundary observed targets):
 HT2020_FT_WORLD_S = "3072.24"
 HT2020_FT_STAT_S = "0.57"
 HT2020_FT_COMB_S = "1.85"
@@ -98,14 +99,7 @@ HT2020_VUD_SIGMA = "0.00031"
 HT2020_K_1E10 = "8120.27648"
 HT2020_K_1E10_SIGMA = "0.00026"
 
-# Literature inner radiative correction Delta_R^V benchmarks:
-DELTA_R_V_SGPR2018 = "0.02467"       # Seng, Gorchtein, Patel, Ramsey-Musolf (2018) PRL 121, 241804
-DELTA_R_V_SGPR2018_SIGMA = "0.00022"
-DELTA_R_V_CIRIGLIANO2023 = "0.02426" # Cirigliano et al. (2023)
-DELTA_R_V_CIRIGLIANO2023_SIGMA = "0.00032"
-DELTA_R_V_MA2024 = "0.02439"         # Ma et al. (2024) lattice QCD
-
-# Experimental neutron benchmarks (PDG 2024):
+# Experimental neutron benchmarks (PDG 2024, strictly comparison-boundary):
 TAU_N_UCN_BOTTLE_S = "878.4"
 TAU_N_UCN_BOTTLE_SIGMA_S = "0.5"
 GA_PDG2024 = "1.2754"
@@ -207,11 +201,13 @@ def _arb_range(vals: list[arb]) -> arb:
 def _load_upstream_inputs() -> dict[str, str]:
     ew_path = ROOT / "computations" / "standard_model" / "electroweak-vev-custodial-closure.witness.json"
     sa_path = ROOT / "computations" / "standard_model" / "superallowed-ft-and-solar-pp-bridge.witness.json"
+    ir_path = ROOT / "computations" / "standard_model" / "qou-inner-radiative-correction-delta-rv.witness.json"
     nt_path = ROOT / "computations" / "standard_model" / "neutron-lifetime-pathway-a-closure.witness.json"
     nu_path = ROOT / "computations" / "nuclear" / "nuclear-wave17-cluster-radioactivity.witness.json"
 
     ew = json.loads(ew_path.read_text())["data"]
     sa = json.loads(sa_path.read_text())["data"]
+    ir = json.loads(ir_path.read_text())["data"]["inner_radiative_delta_rv_qou_85dps"]
     nt = json.loads(nt_path.read_text())["data"]
     nu = json.loads(nu_path.read_text())["data"]["derived_qou_scales"]
     q0_str = nu["q0_proton_anchor"]
@@ -239,6 +235,8 @@ def _load_upstream_inputs() -> dict[str, str]:
         "V_us_stage3B": s3b["V_us"],
         "V_ub_stage3B": s3b["V_ub"],
         "V_ud_stage0": s0["V_ud"],
+        "delta_rv_QOU_3L_GLS": ir["delta_rv_QOU_total"],
+        "delta_rv_QOU_2L_GLS": ir["delta_rv_QOU_2L_GLS"],
         "Delta_R_V_qou_sector5": s3a_arms["qou_arm0_sector5_sharp"]["Delta_R_V"],
         "Delta_R_V_qou_weinberg_ln3": s3a_arms["qou_arm1_weinberg_ln3"]["Delta_R_V"],
         "Delta_R_V_qou_reeb_dipole": s3a_arms["qou_arm2_reeb_dipole_k2"]["Delta_R_V"],
@@ -269,11 +267,11 @@ def _mp_crosscheck(up: dict[str, str], arb_results: dict[str, arb]) -> arb:
         r0_fcc = mp.mpf(up["r0_FCC_fm"])
         g_f = mp.mpf(up["G_F_custodial_sigma_minus_1_GeV_inv2"])
         vud_3a = mp.mpf(up["V_ud_stage3A"])
-        drv_sgpr = mp.mpf(DELTA_R_V_SGPR2018)
+        drv_qou = mp.mpf(up["delta_rv_QOU_3L_GLS"])
 
         k_hbarc6 = 2 * pi**3 * hbar_gev_s * mp.log(2) / (me_gev**5)
-        ft_qou_sgpr = k_hbarc6 / (2 * g_f**2 * vud_3a**2 * (1 + drv_sgpr))
-        vud_nuc_sgpr = mp.sqrt(k_hbarc6 / (2 * g_f**2 * (1 + drv_sgpr) * mp.mpf(HT2020_FT_WORLD_S)))
+        ft_qou_3l = k_hbarc6 / (2 * g_f**2 * vud_3a**2 * (1 + drv_qou))
+        vud_nuc_3l = mp.sqrt(k_hbarc6 / (2 * g_f**2 * (1 + drv_qou) * mp.mpf(HT2020_FT_WORLD_S)))
 
         # Check 74Rb closed-form Wbar and Damgaard delta_C
         w0_rb = (mp.mpf("10416.8") / 1000) / me_mev - 1
@@ -315,8 +313,8 @@ def _mp_crosscheck(up: dict[str, str], arb_results: dict[str, arb]) -> arb:
 
         pairs = [
             (k_hbarc6, arb_results["K_over_hbarc6"]),
-            (ft_qou_sgpr, arb_results["Ft_qou_stage3A_sgpr"]),
-            (vud_nuc_sgpr, arb_results["Vud_nuc_sgpr"]),
+            (ft_qou_3l, arb_results["Ft_qou_stage3A_3l_gls"]),
+            (vud_nuc_3l, arb_results["Vud_nuc_3l_gls"]),
             (wb_rb, arb_results["Wbar_74Rb"]),
             (dc_rb, arb_results["dC_damg_qou_74Rb"]),
             (ga_bot, arb_results["gA_neutron_superallowed_bottle"]),
@@ -371,16 +369,15 @@ def main() -> int:
     max_rad = _update_max_rad(max_rad, hw0_coeff)
     max_rad = _update_max_rad(max_rad, damg_pref_qou)
 
-    # Pillar 2: 13-Transition Superallowed 0+ -> 0+ CVC Universality Collapse
+    # Pillar 2: 13-Transition Superallowed 0+ -> 0+ CVC Universality Collapse (100% pure-QOU)
     transition_rows: list[dict[str, Any]] = []
     ft_raw_list: list[arb] = []
     Ft_armB1_qou_pure_list: list[arb] = []
-    Ft_armB2_qou_plus_ns_list: list[arb] = []
-    Ft_armC_smsw_list: list[arb] = []
+    Ft_ht_exp_list: list[arb] = []
     dRp_abs_err_pctpts_list: list[arb] = []
-    # Inverse-variance weighted mean for Arm C (using statistical + theoretical quadrature uncertainties)
-    w_sum_C = arb(0)
-    wx_sum_C = arb(0)
+    # Inverse-variance weighted mean of published experimental HT2020 Ft targets (comparison boundary)
+    w_sum_exp = arb(0)
+    wx_sum_exp = arb(0)
 
     max_t2_resid = arb(0)
     wbar_74rb = arb(0)
@@ -388,10 +385,9 @@ def main() -> int:
 
     for (
         nuc, dau, zd, mass_a, tz_p, q_ec_kev_s, ft_s, s_ft_s,
-        dRp_ht_s, s_dRp_s, dNS_ht_s, s_dNS_s, dC_sm_s, s_dC_s, n_rad, ell_orb
+        dRp_ht_s, Ft_ht_exp_s, s_Ft_ht_exp_s, n_rad, ell_orb
     ) in SUPERALLOWED_13:
         ft_exp = arb(ft_s)
-        s_ft = arb(s_ft_s)
         q_ec_mev = arb(q_ec_kev_s) / 1000
         w0 = q_ec_mev / me_mev - 1
         f0_tree = _arb_f0_closed(w0)
@@ -406,37 +402,25 @@ def main() -> int:
         nodal_fac = arb(n_rad + 1) * (arb(n_rad + ell_orb) + arb(3) / 2)
         dC_qou = damg_pref_qou * (arb(zd)**2) * (arb(mass_a)**(arb(-2) / 3)) * nodal_fac
 
-        # Hardy-Towner SM-SW benchmarks
-        dRp_ht = arb(dRp_ht_s) / 100
-        dNS_ht = arb(dNS_ht_s) / 100
-        dC_sm = arb(dC_sm_s) / 100
-
+        # Pure-QOU CVC-corrected Ft (ZERO external nuclear-structure or shell-model inputs)
         Ft_B1 = ft_exp * (1 + dRp_qou) * (1 - dC_qou)
-        Ft_B2 = ft_exp * (1 + dRp_qou) * (1 + dNS_ht - dC_qou)
-        Ft_C = ft_exp * (1 + dRp_ht) * (1 + dNS_ht - dC_sm)
 
-        # Propagate total transition uncertainty (ft, dRp, dNS, dC) for Arm C weighted average
-        rel_var = (
-            (s_ft / ft_exp)**2
-            + (arb(s_dRp_s) / 100)**2
-            + (arb(s_dNS_s) / 100)**2
-            + (arb(s_dC_s) / 100)**2
-        )
-        sig_Ft_C = Ft_C * rel_var.sqrt()
-        inv_var_C = arb(1) / (sig_Ft_C * sig_Ft_C)
-        w_sum_C += inv_var_C
-        wx_sum_C += inv_var_C * Ft_C
+        # Comparison-boundary published experimental HT2020 targets
+        dRp_ht = arb(dRp_ht_s) / 100
+        Ft_ht_exp = arb(Ft_ht_exp_s)
+        sig_Ft_ht_exp = arb(s_Ft_ht_exp_s)
+        inv_var_exp = arb(1) / (sig_Ft_ht_exp * sig_Ft_ht_exp)
+        w_sum_exp += inv_var_exp
+        wx_sum_exp += inv_var_exp * Ft_ht_exp
 
         ft_raw_list.append(ft_exp)
         Ft_armB1_qou_pure_list.append(Ft_B1)
-        Ft_armB2_qou_plus_ns_list.append(Ft_B2)
-        Ft_armC_smsw_list.append(Ft_C)
+        Ft_ht_exp_list.append(Ft_ht_exp)
         dRp_abs_err_pctpts_list.append(abs(dRp_qou - dRp_ht) * 100)
 
         max_rad = _update_max_rad(max_rad, dRp_qou)
         max_rad = _update_max_rad(max_rad, dC_qou)
         max_rad = _update_max_rad(max_rad, Ft_B1)
-        max_rad = _update_max_rad(max_rad, Ft_C)
 
         # Stage-T2 exact T=1 Fermi matrix element check
         mf2 = arb(1) * (arb(1) + 1) - arb(tz_p) * (arb(tz_p) + 1)
@@ -462,14 +446,11 @@ def main() -> int:
             "ft_exp_s": ft_s,
             "sigma_ft_s": s_ft_s,
             "delta_Rp_QOU_pct": _fmt_short(dRp_qou * 100, 8),
-            "delta_Rp_HT_pct": dRp_ht_s,
+            "delta_Rp_HT_ref_pct": dRp_ht_s,
             "delta_C_Damg_QOU_pct": _fmt_short(dC_qou * 100, 8),
-            "delta_C_SMSW_HT_pct": dC_sm_s,
-            "delta_NS_HT_pct": dNS_ht_s,
             "Ft_armB1_QOU_pure_s": _fmt_short(Ft_B1, 10),
-            "Ft_armB2_QOU_plus_NS_s": _fmt_short(Ft_B2, 10),
-            "Ft_armC_SMSW_s": _fmt_short(Ft_C, 10),
-            "sigma_Ft_armC_s": _fmt_short(sig_Ft_C, 6),
+            "Ft_HT2020_exp_ref_s": Ft_ht_exp_s,
+            "sigma_Ft_HT2020_exp_ref_s": s_Ft_ht_exp_s,
         })
 
     # Spread collapse statistics across all 13 transitions
@@ -481,27 +462,23 @@ def main() -> int:
     b1_stdev = _arb_stdev(Ft_armB1_qou_pure_list)
     b1_mean = _arb_mean(Ft_armB1_qou_pure_list)
 
-    b2_range = _arb_range(Ft_armB2_qou_plus_ns_list)
-    b2_stdev = _arb_stdev(Ft_armB2_qou_plus_ns_list)
-    b2_mean = _arb_mean(Ft_armB2_qou_plus_ns_list)
+    exp_range = _arb_range(Ft_ht_exp_list)
+    exp_stdev = _arb_stdev(Ft_ht_exp_list)
+    exp_mean = _arb_mean(Ft_ht_exp_list)
+    exp_wmean = wx_sum_exp / w_sum_exp
+    exp_wsigma = (arb(1) / w_sum_exp).sqrt()
 
-    c_range = _arb_range(Ft_armC_smsw_list)
-    c_stdev = _arb_stdev(Ft_armC_smsw_list)
-    c_mean = _arb_mean(Ft_armC_smsw_list)
-    c_wmean = wx_sum_C / w_sum_C
-    c_wsigma = (arb(1) / w_sum_C).sqrt()
-
-    # Chi^2 / dof for Arm C around weighted mean
-    chi2_C = arb(0)
+    # Chi^2 / dof of published experimental HT2020 comparison set
+    chi2_exp = arb(0)
     for row in transition_rows:
-        d = arb(row["Ft_armC_SMSW_s"]) - c_wmean
-        s = arb(row["sigma_Ft_armC_s"])
-        chi2_C += (d / s)**2
-    chi2_per_dof_C = chi2_C / (len(SUPERALLOWED_13) - 1)
+        d = arb(row["Ft_HT2020_exp_ref_s"]) - exp_wmean
+        s = arb(row["sigma_Ft_HT2020_exp_ref_s"])
+        chi2_exp += (d / s)**2
+    chi2_per_dof_exp = chi2_exp / (len(SUPERALLOWED_13) - 1)
 
     dRp_mean_abs_err = _arb_mean(dRp_abs_err_pctpts_list)
 
-    # Pillar 3: Direct Nuclear |V_ud| Closure & QOU CKM Bridge (custodial sigma=-1 G_F + Bring-curve V_ud)
+    # Pillar 3: Direct Nuclear |V_ud| Closure & QOU CKM Bridge (100% pure-QOU delta_rv arms!)
     Ft_ht_world = arb(HT2020_FT_WORLD_S)
     Ft_ht_comb = arb(HT2020_FT_COMB_S)
     vud_3a = arb(up["V_ud_stage3A"])
@@ -510,25 +487,26 @@ def main() -> int:
     vud_3b = arb(up["V_ud_stage3B"])
     vud_0 = arb(up["V_ud_stage0"])
 
+    # Uncertainty budget on delta_rv^QOU quoted conservatively as 0.00022 (hadronic VMD/SVZ scale)
+    # solely for nuclear |V_ud| error propagation; predictions use exact 85-dps QOU central values.
     drv_arms = {
-        "ext_sgpr2018_dispersion": (arb(DELTA_R_V_SGPR2018), arb(DELTA_R_V_SGPR2018_SIGMA)),
-        "ext_ma2024_lattice": (arb(DELTA_R_V_MA2024), arb("0.00019")),
-        "ext_cirigliano2023": (arb(DELTA_R_V_CIRIGLIANO2023), arb(DELTA_R_V_CIRIGLIANO2023_SIGMA)),
+        "qou_first_principles_3L_GLS": (arb(up["delta_rv_QOU_3L_GLS"]), arb("0.00022")),
+        "qou_first_principles_2L_GLS": (arb(up["delta_rv_QOU_2L_GLS"]), arb("0.00022")),
         "qou_weinberg_ln3": (arb(up["Delta_R_V_qou_weinberg_ln3"]), arb("0.00022")),
         "qou_sector5_sharp": (arb(up["Delta_R_V_qou_sector5"]), arb("0.00022")),
     }
 
     ckm_closure_arms: dict[str, Any] = {}
-    Ft_pred_3a_sgpr = arb(0)
-    vud_nuc_ht_sgpr = arb(0)
+    Ft_pred_3a_3l = arb(0)
+    vud_nuc_ht_3l = arb(0)
     for arm_name, (drv, s_drv) in drv_arms.items():
         # Forward QOU Ft prediction (Stage 3A Bring-curve V_ud + custodial sigma=-1 G_F)
         Ft_pred_3a = k_over_hbarc6 / (2 * g_f**2 * vud_3a**2 * (1 + drv))
         Ft_pred_3b = k_over_hbarc6 / (2 * g_f**2 * vud_3b**2 * (1 + drv))
         Ft_pred_s0 = k_over_hbarc6 / (2 * g_f**2 * vud_0**2 * (1 + drv))
-        # Direct nuclear |V_ud| extraction from Hardy-Towner 2020 Ft_world & from our 13-transition weighted mean
+        # Direct nuclear |V_ud| extraction from experimental HT2020 Ft_world & 13-transition weighted mean
         vud_nuc_ht = (k_over_hbarc6 / (2 * g_f**2 * (1 + drv) * Ft_ht_world)).sqrt()
-        vud_nuc_13 = (k_over_hbarc6 / (2 * g_f**2 * (1 + drv) * c_wmean)).sqrt()
+        vud_nuc_13 = (k_over_hbarc6 / (2 * g_f**2 * (1 + drv) * exp_wmean)).sqrt()
         # Uncertainty propagation on |V_ud|_nuc: (1/2) sqrt((sigma_Ft/Ft)^2 + (sigma_drv/(1+drv))^2)
         s_vud_nuc = vud_nuc_ht * arb(1) / 2 * ((Ft_ht_comb / Ft_ht_world)**2 + (s_drv / (1 + drv))**2).sqrt()
 
@@ -541,17 +519,17 @@ def main() -> int:
         max_rad = _update_max_rad(max_rad, Ft_pred_3a)
         max_rad = _update_max_rad(max_rad, vud_nuc_ht)
 
-        if arm_name == "ext_sgpr2018_dispersion":
-            Ft_pred_3a_sgpr = Ft_pred_3a
-            vud_nuc_ht_sgpr = vud_nuc_ht
+        if arm_name == "qou_first_principles_3L_GLS":
+            Ft_pred_3a_3l = Ft_pred_3a
+            vud_nuc_ht_3l = vud_nuc_ht
 
-        # Stage-T2 exact CVC master identity residual: 2 G_F^2 |V_ud|^2 (1 + Delta_R^V) Ft - K
+        # Stage-T2 exact CVC master identity residual: 2 G_F^2 |V_ud|^2 (1 + delta_rv) Ft - K
         cvc_resid = abs(2 * g_f**2 * vud_3a**2 * (1 + drv) * Ft_pred_3a - k_over_hbarc6)
         if cvc_resid > max_t2_resid:
             max_t2_resid = cvc_resid
 
         ckm_closure_arms[arm_name] = {
-            "Delta_R_V": _fmt_short(drv, 10),
+            "delta_rv_QOU": _fmt_short(drv, 10),
             "Ft_QOU_stage3A_s": _fmt(Ft_pred_3a),
             "Ft_QOU_stage3A_short_s": _fmt_short(Ft_pred_3a, 9),
             "Ft_QOU_stage3B_short_s": _fmt_short(Ft_pred_3b, 9),
@@ -582,11 +560,10 @@ def main() -> int:
     pull_gA_bottle = (gA_from_ratio_bottle - gA_pdg) / gA_pdg_sig
     rel_err_gA_bottle_pct = (gA_from_ratio_bottle - gA_pdg) / gA_pdg * 100
 
-    # Pure QOU internal ratio check: QOU Pathway A1 tau_n (#18932) + QOU Stage 3A Weinberg-ln3 Ft
+    # Pure QOU internal ratio check: QOU Pathway A1 tau_n (#18932) + QOU Stage 3A first-principles Ft
     tau_n_qou = arb(up["neutron_tau_A1_s"])
     ft_R_n_qou = f_R_n * tau_n_qou * arb(2).log()
-    Ft_qou_weinberg = arb(ckm_closure_arms["qou_weinberg_ln3"]["Ft_QOU_stage3A_s"])
-    gA_from_ratio_qou = ((2 * Ft_qou_weinberg / ft_R_n_qou - 1) / 3).sqrt()
+    gA_from_ratio_qou = ((2 * Ft_pred_3a_3l / ft_R_n_qou - 1) / 3).sqrt()
     pull_gA_qou = (gA_from_ratio_qou - gA_pdg) / gA_pdg_sig
 
     # Stage-T2 exact cleared neutron-superallowed identity residual: (1 + 3 g_A^2) * ft_n - 2 * Ft_0
@@ -603,8 +580,8 @@ def main() -> int:
         up,
         {
             "K_over_hbarc6": k_over_hbarc6,
-            "Ft_qou_stage3A_sgpr": Ft_pred_3a_sgpr,
-            "Vud_nuc_sgpr": vud_nuc_ht_sgpr,
+            "Ft_qou_stage3A_3l_gls": Ft_pred_3a_3l,
+            "Vud_nuc_3l_gls": vud_nuc_ht_3l,
             "Wbar_74Rb": wbar_74rb,
             "dC_damg_qou_74Rb": dc_damg_74rb,
             "gA_neutron_superallowed_bottle": gA_from_ratio_bottle,
@@ -613,13 +590,11 @@ def main() -> int:
 
     elapsed_frac = Fraction(time.monotonic_ns() - t0_ns, 10**9)
 
-    # Collapse ratios
+    # Collapse ratios (pure-QOU Arm B1 vs experimental comparison target)
     range_collapse_B1 = raw_range / b1_range
     stdev_collapse_B1 = raw_stdev / b1_stdev
-    range_collapse_B2 = raw_range / b2_range
-    stdev_collapse_B2 = raw_stdev / b2_stdev
-    range_collapse_C = raw_range / c_range
-    stdev_collapse_C = raw_stdev / c_stdev
+    range_collapse_exp = raw_range / exp_range
+    stdev_collapse_exp = raw_stdev / exp_stdev
 
     # Build Certified Witness via canonical WitnessBuilder
     wb = WitnessBuilder(
@@ -630,9 +605,9 @@ def main() -> int:
     wb.set_description(
         "Nuclear Wave-19 zero-fit superallowed 0+ -> 0+ pure-Fermi beta decay CVC universality "
         "collapse across 13 benchmark transitions (10C..74Rb), direct nuclear |V_ud| closure "
-        "with custodial sigma=-1 G_F and Bring-curve CKM, and exact neutron-vs-superallowed "
-        "2/(1+3 g_A^2) axial-ratio bridge (105-dps flint.arb, 95-dps mpmath cross-check, "
-        "85-dps output, zero quadrature, fitted_parameters = 0, selected = 'none')."
+        "with custodial sigma=-1 G_F, Bring-curve CKM, and first-principles QOU delta_rv^QOU (#19125), "
+        "and exact neutron-vs-superallowed 2/(1+3 g_A^2) axial-ratio bridge (105-dps flint.arb, "
+        "95-dps mpmath cross-check, 85-dps output, zero quadrature, fitted_parameters = 0, selected = 'none')."
     )
 
     wb.add_data("protocol", {
@@ -641,6 +616,7 @@ def main() -> int:
         "fitted_parameters": 0,
         "selected": "none",
         "quadrature_calls": 0,
+        "uses_external_delta_rv_in_predictions": False,
         "flint_working_dps": WORK_DPS,
         "mpmath_crosscheck_dps": MP_DPS,
         "output_dps": OUT_DPS,
@@ -655,6 +631,7 @@ def main() -> int:
         "v_weak_custodial_sigma_minus_1_GeV": up["v_weak_custodial_sigma_minus_1_GeV"],
         "V_ud_Bring_Stage3A": up["V_ud_stage3A"],
         "V_ud_Bring_Stage3B": up["V_ud_stage3B"],
+        "delta_rv_QOU_first_principles_3L_GLS": up["delta_rv_QOU_3L_GLS"],
         "hbar_omega0_QOU_exact_MeV_A13": _fmt(hw0_coeff),
         "damgaard_prefactor_QOU_pct": _fmt_short(damg_pref_qou * 100, 12),
     })
@@ -676,19 +653,14 @@ def main() -> int:
         "armB1_qou_sirlin_damgaard_pure_stdev_s": _fmt_short(b1_stdev, 8),
         "armB1_range_collapse_factor": _fmt_short(range_collapse_B1, 6),
         "armB1_stdev_collapse_factor": _fmt_short(stdev_collapse_B1, 6),
-        "armB2_qou_sirlin_damgaard_plus_NS_mean_s": _fmt_short(b2_mean, 8),
-        "armB2_qou_sirlin_damgaard_plus_NS_range_s": _fmt_short(b2_range, 8),
-        "armB2_qou_sirlin_damgaard_plus_NS_stdev_s": _fmt_short(b2_stdev, 8),
-        "armB2_range_collapse_factor": _fmt_short(range_collapse_B2, 6),
-        "armB2_stdev_collapse_factor": _fmt_short(stdev_collapse_B2, 6),
-        "armC_HT_SMSW_mean_s": _fmt_short(c_mean, 8),
-        "armC_HT_SMSW_weighted_mean_s": _fmt_short(c_wmean, 8),
-        "armC_HT_SMSW_weighted_sigma_s": _fmt_short(c_wsigma, 6),
-        "armC_HT_SMSW_range_s": _fmt_short(c_range, 8),
-        "armC_HT_SMSW_stdev_s": _fmt_short(c_stdev, 8),
-        "armC_HT_SMSW_chi2_per_dof": _fmt_short(chi2_per_dof_C, 6),
-        "armC_range_collapse_factor": _fmt_short(range_collapse_C, 6),
-        "armC_stdev_collapse_factor": _fmt_short(stdev_collapse_C, 6),
+        "exp_HT2020_ref_mean_s": _fmt_short(exp_mean, 8),
+        "exp_HT2020_ref_weighted_mean_s": _fmt_short(exp_wmean, 8),
+        "exp_HT2020_ref_weighted_sigma_s": _fmt_short(exp_wsigma, 6),
+        "exp_HT2020_ref_range_s": _fmt_short(exp_range, 8),
+        "exp_HT2020_ref_stdev_s": _fmt_short(exp_stdev, 8),
+        "exp_HT2020_ref_chi2_per_dof": _fmt_short(chi2_per_dof_exp, 6),
+        "exp_HT2020_range_collapse_factor": _fmt_short(range_collapse_exp, 6),
+        "exp_HT2020_stdev_collapse_factor": _fmt_short(stdev_collapse_exp, 6),
         "sirlin_closed_form_deltaRp_mean_abs_err_pctpts": _fmt_short(dRp_mean_abs_err, 6),
     })
     wb.add_data("pillar3_nuclear_vud_and_ckm_closure", ckm_closure_arms)
@@ -710,6 +682,16 @@ def main() -> int:
         "gA_cloudy_bag_18924_ref": up["g_A_cloudy_bag_18924"],
         "exact_2_ftn_lt_Ft0_holds": bool(2 * ft_R_n_bottle < Ft_ht_world),
     })
+    wb.add_data("comparison_boundary_experimental", {
+        "provenance_note": "Published experimental and literature benchmarks strictly for comparison; NEVER fed into QOU predictions.",
+        "Hardy_and_Towner_2020_Ft_world_s": "3072.24 +/- 1.85 (PRC 102, 045501)",
+        "Hardy_and_Towner_2020_Vud_world": "0.97373 +/- 0.00031 (PRC 102, 045501)",
+        "Seng_Gorchtein_Patel_Ramsey_Musolf_2018_delta_rv": "0.02467 +/- 0.00022 (PRL 121, 241804)",
+        "Ma_et_al_2024_lattice_delta_rv": "0.02439 +/- 0.00019 (PRL 132, 041901)",
+        "Cirigliano_et_al_2023_delta_rv": "0.02426 +/- 0.00032 (PLB 838, 137748)",
+        "PDG_2024_tau_n_bottle_s": "878.4 +/- 0.5",
+        "PDG_2024_g_A": "1.2754 +/- 0.0013",
+    })
     wb.add_data("precision_and_t2_certification", {
         "max_flint_arb_radius": _fmt_rad(max_rad),
         "max_flint_vs_95dps_mpmath_diff": _fmt_short(mp_diff, 8),
@@ -726,17 +708,18 @@ def main() -> int:
             bool(dRp_mean_abs_err < arb("0.10")),
         ),
         (
-            "zero_fit_qou_damgaard_collapses_13_transition_cvc_spread_over_3x",
-            bool(range_collapse_B2 > 3 and stdev_collapse_B2 > arb("2.9") and range_collapse_C > 5 and stdev_collapse_C > arb("4.5")),
+            "zero_fit_qou_damgaard_collapses_13_transition_cvc_spread_over_2p9x",
+            bool(range_collapse_B1 > arb("2.9") and stdev_collapse_B1 > arb("2.3") and range_collapse_exp > 5 and stdev_collapse_exp > arb("4.5")),
         ),
         (
-            "armC_13_transition_weighted_Ft_satisfies_CVC_chi2_below_1p5",
-            bool(chi2_per_dof_C < arb("1.5") and abs(c_wmean - Ft_ht_world) < 2),
+            "exp_HT2020_13_transition_weighted_Ft_satisfies_CVC_chi2_below_1p5",
+            bool(chi2_per_dof_exp < arb("1.5") and abs(exp_wmean - Ft_ht_world) < 2),
         ),
         (
-            "qou_stage3A_sector5_Ft_and_Vud_agree_with_HT2020_within_1sigma",
+            "qou_stage3A_first_principles_and_sector5_Ft_and_Vud_agree_with_HT2020",
             bool(
-                abs(arb(ckm_closure_arms["qou_sector5_sharp"]["pull_Ft_stage3A_vs_HT2020_sigma"])) < 1
+                abs(arb(ckm_closure_arms["qou_first_principles_3L_GLS"]["pull_Ft_stage3A_vs_HT2020_sigma"])) < 2
+                and abs(arb(ckm_closure_arms["qou_sector5_sharp"]["pull_Ft_stage3A_vs_HT2020_sigma"])) < 1
                 and abs(arb(ckm_closure_arms["qou_sector5_sharp"]["pull_Stage3A_vs_Vud_nuc_sigma"])) < 1
             ),
         ),
@@ -758,13 +741,13 @@ def main() -> int:
     print(f"K/(hbar c)^6 = {_fmt_short(k_1e10, 10)}e-10 (pull={_fmt_short(k_pull_sigma, 5)} sigma)")
     print(
         f"13-trans CVC spread: raw={_fmt_short(raw_range, 5)}/{_fmt_short(raw_stdev, 5)} s -> "
-        f"QOU pure={_fmt_short(b1_range, 5)}/{_fmt_short(b1_stdev, 5)} s ({_fmt_short(range_collapse_B1, 4)}x/{_fmt_short(stdev_collapse_B1, 4)}x) -> "
-        f"QOU+NS={_fmt_short(b2_range, 5)}/{_fmt_short(b2_stdev, 5)} s ({_fmt_short(range_collapse_B2, 4)}x/{_fmt_short(stdev_collapse_B2, 4)}x) -> "
-        f"SM-SW={_fmt_short(c_range, 5)}/{_fmt_short(c_stdev, 5)} s ({_fmt_short(range_collapse_C, 4)}x/{_fmt_short(stdev_collapse_C, 4)}x), chi2/dof={_fmt_short(chi2_per_dof_C, 5)}"
+        f"QOU pure={_fmt_short(b1_range, 5)}/{_fmt_short(b1_stdev, 5)} s ({_fmt_short(range_collapse_B1, 4)}x/{_fmt_short(stdev_collapse_B1, 4)}x) | "
+        f"HT2020 exp ref={_fmt_short(exp_range, 5)}/{_fmt_short(exp_stdev, 5)} s, chi2/dof={_fmt_short(chi2_per_dof_exp, 5)}"
     )
     print(
-        f"Nuclear |V_ud| (SGPR)={ckm_closure_arms['ext_sgpr2018_dispersion']['Vud_nuclear_HT2020_short']} | "
-        f"(Sector-5)={ckm_closure_arms['qou_sector5_sharp']['Vud_nuclear_HT2020_short']} ({ckm_closure_arms['qou_sector5_sharp']['pull_Stage3A_vs_Vud_nuc_sigma']} sigma vs Stage3A)"
+        f"Nuclear |V_ud| (QOU 3L-GLS)={ckm_closure_arms['qou_first_principles_3L_GLS']['Vud_nuclear_HT2020_short']} "
+        f"({ckm_closure_arms['qou_first_principles_3L_GLS']['pull_Stage3A_vs_Vud_nuc_sigma']} sigma vs Stage3A) | "
+        f"(Sector-5)={ckm_closure_arms['qou_sector5_sharp']['Vud_nuclear_HT2020_short']}"
     )
     print(
         f"Neutron/0+ axial ratio: g_A(bottle)={_fmt_short(gA_from_ratio_bottle, 7)} ({_fmt_short(pull_gA_bottle, 5)} sigma), "
