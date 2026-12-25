@@ -333,6 +333,8 @@ theorem haarState_compPolyAG_compPolyDB (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n'
 /-- The Haar state is an invariant functional in the sense of `QuantumPlaneSchurOrthogonality`. -/
 theorem haarState_isInvariant :
     QOU.QuantumGroup.QuantumPlaneSchurOrthogonality.IsInvariant q (haarState q) where
+  add x y := map_add _ x y
+  smul r x := by rw [map_smul, smul_eq_mul]
   plus := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit)
   minus := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit)
   torus u v x := zeroWeightFunctional_torus q (haarMoment q) u v x

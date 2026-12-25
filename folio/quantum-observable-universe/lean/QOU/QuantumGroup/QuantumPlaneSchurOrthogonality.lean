@@ -86,10 +86,15 @@ theorem torus_of_InW (u v : Rˣ) {e₁ e₂ : ℤ} {x : OqSU2 R q} (hx : InW q e
 
 /-- A functional killed by both off-diagonal fields and invariant under the torus. The Haar state
 is one (`haarState_isInvariant`). -/
-structure IsInvariant (h : OqSU2 R q →ₗ[R] R) : Prop where
+structure IsInvariant (h : OqSU2 R q → R) : Prop where
+  add : ∀ x y, h (x + y) = h x + h y
+  smul : ∀ (r : R) x, h (r • x) = r * h x
   plus : ∀ x, h (fieldPlus q x) = 0
   minus : ∀ x, h (fieldMinus q x) = 0
   torus : ∀ u v x, h (torusScaleAlgHom q u v x) = h x
+
+theorem IsInvariant.map_zero {h : OqSU2 R q → R} (hh : IsInvariant q h) : h 0 = 0 := by
+  simpa using hh.smul 0 0
 
 theorem K_fieldMinus (y : OqSU2 R q) :
     K q (fieldMinus q y) = ((q : R) * q) • fieldMinus q (K q y) := by
@@ -97,13 +102,13 @@ theorem K_fieldMinus (y : OqSU2 R q) :
   simpa using this
 
 /-- **`X₊X₋` moved across an invariant functional**: `h(x · X₊X₋ y) = q² h(X₋X₊ x · K² y)`. -/
-theorem IsInvariant.transpose {h : OqSU2 R q →ₗ[R] R} (hh : IsInvariant q h) (x y : OqSU2 R q) :
+theorem IsInvariant.transpose {h : OqSU2 R q → R} (hh : IsInvariant q h) (x y : OqSU2 R q) :
     h (x * fieldPlus q (fieldMinus q y)) =
       (q : R) * q * h (fieldMinus q (fieldPlus q x) * K q (K q y)) := by
   have e1 := hh.plus (x * fieldMinus q y)
-  rw [fieldPlus_mul, map_add, K_fieldMinus, mul_smul_comm, map_smul, smul_eq_mul] at e1
+  rw [fieldPlus_mul, hh.add, K_fieldMinus, mul_smul_comm, hh.smul] at e1
   have e2 := hh.minus (fieldPlus q x * K q y)
-  rw [fieldMinus_mul, map_add] at e2
+  rw [fieldMinus_mul, hh.add] at e2
   linear_combination e1 - (q : R) * q * e2
 
 /-! ## The ladder of a row, read as eigenvalues -/
@@ -242,14 +247,14 @@ variable {q}
 /-- **Weights must cancel.** If `x`, `y` have torus weights whose sum is not zero, every
 torus-invariant functional kills `x y`. -/
 theorem IsInvariant.eq_zero_of_weight [IsDomain R] (hq : ∀ n : ℕ, 0 < n → (q : R) ^ n ≠ 1)
-    {h : OqSU2 R q →ₗ[R] R} (hh : IsInvariant q h) {e₁ e₂ f₁ f₂ : ℤ} {x y : OqSU2 R q}
+    {h : OqSU2 R q → R} (hh : IsInvariant q h) {e₁ e₂ f₁ f₂ : ℤ} {x y : OqSU2 R q}
     (hx : InW q e₁ e₂ x) (hy : InW q f₁ f₂ y) (hw : e₁ + f₁ ≠ 0 ∨ e₂ + f₂ ≠ 0) :
     h (x * y) = 0 := by
   have step : ∀ u v : Rˣ, ((u ^ (e₁ + f₁) * v ^ (e₂ + f₂) : Rˣ) : R) * h (x * y) = h (x * y) := by
     intro u v
     have e := hh.torus u v (x * y)
-    rw [map_mul, torus_of_InW q u v hx, torus_of_InW q u v hy, smul_mul_smul_comm, map_smul,
-      smul_eq_mul, ← Units.val_mul] at e
+    rw [map_mul, torus_of_InW q u v hx, torus_of_InW q u v hy, smul_mul_smul_comm, hh.smul,
+      ← Units.val_mul] at e
     rw [zpow_add, zpow_add, mul_mul_mul_comm (u ^ e₁)]; exact e
   rcases hw with hw | hw
   · have := step q 1
@@ -265,14 +270,14 @@ theorem IsInvariant.eq_zero_of_weight [IsDomain R] (hq : ∀ n : ℕ, 0 < n → 
 every functional killed by `X₊`, `X₋` and invariant under the torus (the Haar state is one) kills
 `t_{ab,j} · t_{a'b',j'}` whenever the degrees `a + b` and `a' + b'` differ. -/
 theorem mc_mul_eq_zero [IsDomain R] (hq : ∀ n : ℕ, 0 < n → (q : R) ^ n ≠ 1)
-    {h : OqSU2 R q →ₗ[R] R} (hh : IsInvariant q h) {a b a' b' : ℕ} (hk : a + b ≠ a' + b')
+    {h : OqSU2 R q → R} (hh : IsInvariant q h) {a b a' b' : ℕ} (hk : a + b ≠ a' + b')
     (j j' : ℕ) : h (mc (q := q) a b j * mc (q := q) a' b' j') = 0 := by
   have rx := mc_isRow (q := q) a b
   have ry := mc_isRow (q := q) a' b'
   rcases Nat.lt_or_ge (a + b) j with hj | hj
-  · rw [rx.vanish j hj, zero_mul, map_zero]
+  · rw [rx.vanish j hj, zero_mul, hh.map_zero]
   rcases Nat.lt_or_ge (a' + b') j' with hj' | hj'
-  · rw [ry.vanish j' hj', mul_zero, map_zero]
+  · rw [ry.vanish j' hj', mul_zero, hh.map_zero]
   by_cases hw : ((a : ℤ) - j) + ((a' : ℤ) - j') ≠ 0 ∨ ((j : ℤ) - b) + ((j' : ℤ) - b') ≠ 0
   · exact hh.eq_zero_of_weight hq (mc_mem_W q a b j) (mc_mem_W q a' b' j') hw
   push_neg at hw
@@ -280,7 +285,7 @@ theorem mc_mul_eq_zero [IsDomain R] (hq : ∀ n : ℕ, 0 < n → (q : R) ^ n ≠
   obtain ⟨n', hn'⟩ : ∃ n', a' + b' = j' + n' := ⟨a' + b' - j', by omega⟩
   have T := IsInvariant.transpose q hh (mc (q := q) a b j) (mc (q := q) a' b' j')
   rw [IsRow.lapPM ry j', IsRow.lapMP rx hj, IsRow.K_eq ry hj', map_smul, IsRow.K_eq ry hj', smul_smul,
-    mul_smul_comm, smul_mul_smul_comm, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
+    mul_smul_comm, smul_mul_smul_comm, hh.smul, hh.smul,
     show a' + b' - j' = n' by omega, show a + b + 1 - j = n + 1 by omega] at T
   have hne := eig_ne q hq (j := j) (n := n) (j' := j') (n' := n') (by omega) (by omega)
   have h0 : (sym (q : R) qi (j' + 1) * ((q : R) ^ (j' + 1) * qi ^ n' * sym (q : R) qi n') -
