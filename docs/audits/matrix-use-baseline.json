@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 25329,
-  "literal": 1863
+  "type": 25142,
+  "literal": 1803
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -207,10 +207,6 @@
   },
   "lean/BraidKnotOctonion/Hoefsmit.lean": {
    "type": 5
-  },
-  "lean/BraidKnotOctonion/HydrogenCaptureWeightSpace.lean": {
-   "type": 112,
-   "literal": 13
   },
   "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
    "type": 16
@@ -1169,10 +1165,6 @@
    "type": 60,
    "literal": 5
   },
-  "lean/QOU/BraidsAndKnots/CapturePlacement.lean": {
-   "type": 13,
-   "literal": 3
-  },
   "lean/QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
    "type": 2
   },
@@ -1256,10 +1248,6 @@
   "lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
    "type": 15,
    "literal": 2
-  },
-  "lean/QOU/BraidsAndKnots/HydrogenCaptureFactorisation.lean": {
-   "type": 62,
-   "literal": 44
   },
   "lean/QOU/BraidsAndKnots/IsospinMurphyOctet.lean": {
    "type": 2
