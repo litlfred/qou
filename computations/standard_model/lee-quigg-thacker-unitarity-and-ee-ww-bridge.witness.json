@@ -1,0 +1,347 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T03:23:05.103429+00:00",
+  "commitSha": "ebb4cf882932504c4b819af5c9d5d5fe9105755a",
+  "assertions": [
+    {
+      "name": "sympy_all_6_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeeQuiggThackerUnitarityAndEEWWBridge (all 6 SymPy identities incl. ABB pole cancellation)"
+    },
+    {
+      "name": "qou_custodial_tree_lqt_identity_100dps",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "LeeQuiggThackerUnitarityAndEEWWBridge.lqt_unitarity_bounds_and_qou_perturbative_margin"
+    },
+    {
+      "name": "qou_higgs_deeply_perturbative_over_30x_below_lqt_half_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU m_H = 125.193 GeV -> |a0^max| = 0.01543 (32.4x below 1/2)"
+    },
+    {
+      "name": "lqt_coupled_ceiling_strictly_below_single_channel_by_sqrt_2_3",
+      "computed": "0e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "LeeQuiggThackerUnitarityAndEEWWBridge.lqt_unitarity_bounds_and_qou_perturbative_margin"
+    },
+    {
+      "name": "ee_ww_unitarity_turnover_206_below_199_and_500_below_8pb",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Yang-Mills triple-gauge unitarity turnover vs divergent nu-only"
+    },
+    {
+      "name": "lep2_206gev_excludes_nu_gamma_only_no_WWZ_over_45sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LEP-2 EWWG 206.6 GeV (17.13 +/- 0.24 pb) vs nu+gamma only (g_WWZ = 0)"
+    },
+    {
+      "name": "lep2_206gev_excludes_nu_only_no_TGC_over_85sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LEP-2 EWWG 206.6 GeV (17.13 +/- 0.24 pb) vs nu-only (no WWgamma/WWZ)"
+    },
+    {
+      "name": "flint_120dps_vs_mpmath_105dps_crosscheck",
+      "computed": "3.54058203627673461287936e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 120-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 107,
+  "computation": "lee-quigg-thacker-unitarity-and-ee-ww-bridge",
+  "scriptFile": "lee_quigg_thacker_unitarity_and_ee_ww_probe.py",
+  "scriptHash": "98eb1d8ea0d5",
+  "scriptCommitSha": "ebb4cf882932504c4b819af5c9d5d5fe9105755a",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge",
+  "precision": {
+    "flint_dps": 120,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_diff": "3.54058203627673461287936e-100",
+    "elapsed_ms": 1209
+  },
+  "sympy_stage_t2_defects": {
+    "ym_s2_cancellation_defect": "0",
+    "higgs_s1_cancellation_defect": "0",
+    "lqt_4x4_charpoly_defect": "0",
+    "lqt_4x4_trace_defect": "0",
+    "ee_ww_CL_cancellation_defect": "0",
+    "abb_exact_rational_pole_cancellation_to_minus20_defect": "0"
+  },
+  "upstream_qou_zero_fit_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "v_weak_sigma_neg1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "G_F_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+    "m_H_tree_GeV": "124.9033763143389650273011690892112902729368439634445604127210931448851850860055951496",
+    "m_H_1L_Bring_Goldstone_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+    "M_W_2L_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+    "sW2_onshell": "0.2234721160099511157221804224862564096294741374554450625833186158596097304293030973588",
+    "sW2_QOU_MSbar": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000"
+  },
+  "lee_quigg_thacker_unitarity_85dps": {
+    "a0_max_coupled_QOU": "0.01543000309037831257594807299564393607421152406237306441098518807789100275119554956114",
+    "a0_single_WLWL_QOU": "0.01028666872691887505063204866376262404947434937491537627399012538526066850079703304076",
+    "a0_max_tree_custodial_q3sq_over_192pi": "0.01535869651654761865682004041938060877337594085260821832121863517126161516063288664059",
+    "safety_margin_below_half": "32.4044005092769561960783",
+    "safety_margin_below_one": "64.8088010185539123921565",
+    "mH_LQT_coupled_half_GeV": "712.6593720215428049085085237061244176395512909196622748033624913070576271152921965416",
+    "mH_LQT_coupled_one_GeV": "1007.852549265158874048491276001229529911820727567994522881118572603750962266642623289",
+    "mH_LQT_single_half_GeV": "872.8259109325350576398007655506490248141788946314121653479310140414748151512296437909",
+    "sqrt_sc_higgsless_half_GeV": "1234.362240831442171389410536704186079020736957187850042267545033112054423803309580455",
+    "sqrt_sc_higgsless_one_GeV": "1745.651821865070115279601531101298049628357789262824330695862028082949630302459287582"
+  },
+  "lep2_ee_ww_cross_sections_85dps": {
+    "Arm1_OnShell_sW2": {
+      "161.3": {
+        "beta": "0.0854151413846317188353721801638",
+        "CL": "-1.25977993827900814864740599728",
+        "CR": "0.209937499490046226005346706025",
+        "sigma_SM_Born_pb": "4.605150006857518389721952282256681180665725331101542576242389226258910233376450249891",
+        "sigma_nu_gamma_only_Born_pb": "4.645332800996857544739170565197434016107365148966481067522501160230987424017286521310",
+        "sigma_nu_only_Born_pb": "4.678028342140603526894058844925001112188140695574505661898103376518958367213001314065",
+        "ratio_nugam_over_SM": "1.008725621115382",
+        "ratio_nu_over_SM": "1.015825398776275"
+      },
+      "182.7": {
+        "beta": "0.475637098879315516148652563705",
+        "CL": "-1.18347976759357945298178069227",
+        "CR": "0.148276590836050277975813291589",
+        "sigma_SM_Born_pb": "18.88650842213202664573744745999144926998081967202217225071548614254736324297335772430",
+        "sigma_nu_gamma_only_Born_pb": "25.18836638182476963928471737503383716925181507624697739894933834611585008247326121852",
+        "sigma_nu_only_Born_pb": "30.49741257901286980861355255922176415787112491102406772061854862202002421851845409070",
+        "ratio_nugam_over_SM": "1.333669824979823",
+        "ratio_nu_over_SM": "1.614772402466656",
+        "sigma_SM_ISR_approx_pb": "15.48693690614826",
+        "pull_SM_ISR_sigma": "0.384657291358",
+        "pull_nugam_ISR_sigma": "16.0438194942",
+        "pull_nu_only_ISR_sigma": "29.2359948933"
+      },
+      "188.6": {
+        "beta": "0.523340501372038926523216656611",
+        "CL": "-1.16873213070984814301930738685",
+        "CR": "0.136358495731136968048625474771",
+        "sigma_SM_Born_pb": "19.34982793828942862520843382886203680863290352896619232912248703694357259861992200351",
+        "sigma_nu_gamma_only_Born_pb": "27.57565762035758990634065277466408975333770705143820569772721490088907638919962962004",
+        "sigma_nu_only_Born_pb": "34.56334272051463852450121674901129905672148622389477645289105164715705014292065829121",
+        "ratio_nugam_over_SM": "1.425111257231952",
+        "ratio_nu_over_SM": "1.786235145384457",
+        "sigma_SM_ISR_approx_pb": "16.25385546816312",
+        "pull_SM_ISR_sigma": "0.970740324586",
+        "pull_nugam_ISR_sigma": "33.8740590529",
+        "pull_nu_only_ISR_sigma": "61.8247994535"
+      },
+      "199.5": {
+        "beta": "0.592505342128239434952695166973",
+        "CL": "-1.14606151861319028179182963859",
+        "CR": "0.118037559761210548566889914668",
+        "sigma_SM_Born_pb": "19.42692833690737013905758720285803907783087336022836298644976712696565030672034218669",
+        "sigma_nu_gamma_only_Born_pb": "30.99633323695176846158767422518235744108716162100589688317520379494222849555589233111",
+        "sigma_nu_only_Born_pb": "40.96123129289072527761383901497641379874540526387709021961596223881115868949669433999",
+        "ratio_nugam_over_SM": "1.595534440617912",
+        "ratio_nu_over_SM": "2.108476985271644",
+        "sigma_SM_ISR_approx_pb": "17.09569693647849",
+        "pull_SM_ISR_sigma": "0.0886101257879",
+        "pull_nugam_ISR_sigma": "35.1957698225",
+        "pull_nu_only_ISR_sigma": "65.4340811646"
+      },
+      "206.6": {
+        "beta": "0.628409773315201194566413036306",
+        "CL": "-1.13380779534924309499074471728",
+        "CR": "0.108134885834507427303659647137",
+        "sigma_SM_Born_pb": "19.18733308654646033418338178264556709999473420999695698524074785622070159127461255356",
+        "sigma_nu_gamma_only_Born_pb": "32.76453719074010383257491164480068770852607616163345973364601496326033798330360159480",
+        "sigma_nu_only_Born_pb": "44.55317176184186834684095787098082605617489706552146180745401180240482630971440312252",
+        "ratio_nugam_over_SM": "1.707612884133102",
+        "ratio_nu_over_SM": "2.322009607113201",
+        "sigma_SM_ISR_approx_pb": "17.13428844628599",
+        "pull_SM_ISR_sigma": "0.0178685261916",
+        "pull_nugam_ISR_sigma": "50.5363821305",
+        "pull_nu_only_ISR_sigma": "94.3999265972"
+      },
+      "500.0": {
+        "beta": "0.946936383222389643955761349000",
+        "CL": "-1.01902791140084453874386363162",
+        "CR": "0.0153771386908295363625060344659",
+        "sigma_SM_Born_pb": "7.177662374832619955377530923087977533687522542385603187423935540304662592604887994137",
+        "sigma_nu_gamma_only_Born_pb": "71.47974291767824536460958638808943995525368816159547804643278655054439094997522979840",
+        "sigma_nu_only_Born_pb": "133.0633400661648274198398836962545686571936938536635742349789661936060427784977768415",
+        "ratio_nugam_over_SM": "9.958638228556289",
+        "ratio_nu_over_SM": "18.53853429115462"
+      }
+    },
+    "Arm2_QOU_MSbar_sW2": {
+      "161.3": {
+        "beta": "0.0854151413846317188353721801638",
+        "CL": "-1.25247579280020820166327747679",
+        "CR": "0.217241644968846172989475226512",
+        "sigma_SM_Born_pb": "4.605352185109326840375933788980454133844745502468377917289674495834944902105705478869",
+        "sigma_nu_gamma_only_Born_pb": "4.644744353294349080230992779168179640434265003771812362473664621625646236360519256993",
+        "sigma_nu_only_Born_pb": "4.678028342140603526894058844925001112188140695574505661898103376518958367213001314065",
+        "ratio_nugam_over_SM": "1.008553562594494",
+        "ratio_nu_over_SM": "1.015780803315382"
+      },
+      "182.7": {
+        "beta": "0.475637098879315516148652563705",
+        "CL": "-1.17832092844765375709224214279",
+        "CR": "0.153435429981975973865351841067",
+        "sigma_SM_Born_pb": "18.90742063944208407968934580709353047840924506045312716928001600728350322728830810593",
+        "sigma_nu_gamma_only_Born_pb": "25.10016429884265831348112035316726333898871931389261034837401061393280693939875872515",
+        "sigma_nu_only_Born_pb": "30.49741257901286980861355255922176415787112491102406772061854862202002421851845409070",
+        "ratio_nugam_over_SM": "1.327529797823513",
+        "ratio_nu_over_SM": "1.612986412085915",
+        "sigma_SM_ISR_approx_pb": "15.50408492434251",
+        "pull_SM_ISR_sigma": "0.436620982856",
+        "pull_nugam_ISR_sigma": "15.8246506820",
+        "pull_nu_only_ISR_sigma": "29.2359948933"
+      },
+      "188.6": {
+        "beta": "0.523340501372038926523216656611",
+        "CL": "-1.16398794592861629596907290273",
+        "CR": "0.141102680512368815098859958888",
+        "sigma_SM_Born_pb": "19.37440351054568579973822313388677328386899331993924031590298533010498632673247126602",
+        "sigma_nu_gamma_only_Born_pb": "27.46201816151422396561162480318911922996526373884810677697989236925639584756604803240",
+        "sigma_nu_only_Born_pb": "34.56334272051463852450121674901129905672148622389477645289105164715705014292065829121",
+        "ratio_nugam_over_SM": "1.417438123788759",
+        "ratio_nu_over_SM": "1.783969385261407",
+        "sigma_SM_ISR_approx_pb": "16.27449894885838",
+        "pull_SM_ISR_sigma": "1.06904261361",
+        "pull_nugam_ISR_sigma": "33.4195012175",
+        "pull_nu_only_ISR_sigma": "61.8247994535"
+      },
+      "199.5": {
+        "beta": "0.592505342128239434952695166973",
+        "CL": "-1.14195475583592236274337875293",
+        "CR": "0.122144322538478467615340800330",
+        "sigma_SM_Born_pb": "19.45563847963125543013319537229526905405378741901008511097679539209185002452147891365",
+        "sigma_nu_gamma_only_Born_pb": "30.84040350408178892272231557845691266400932832858200270900240815743237433600817980039",
+        "sigma_nu_only_Born_pb": "40.96123129289072527761383901497641379874540526387709021961596223881115868949669433999",
+        "ratio_nugam_over_SM": "1.585165325536328",
+        "ratio_nu_over_SM": "2.105365564629214",
+        "sigma_SM_ISR_approx_pb": "17.12096186207550",
+        "pull_SM_ISR_sigma": "0.175730558881",
+        "pull_nugam_ISR_sigma": "34.7226037365",
+        "pull_nu_only_ISR_sigma": "65.4340811646"
+      },
+      "206.6": {
+        "beta": "0.628409773315201194566413036306",
+        "CL": "-1.13004556640306993056308044597",
+        "CR": "0.111897114780680591731323918444",
+        "sigma_SM_Born_pb": "19.21734324192659989029911077605386123305069296244533592821789919562661967474888060216",
+        "sigma_nu_gamma_only_Born_pb": "32.58453109283150598700877851722163692040640763262046276114301863343309647452584683971",
+        "sigma_nu_only_Born_pb": "44.55317176184186834684095787098082605617489706552146180745401180240482630971440312252",
+        "ratio_nugam_over_SM": "1.695579387984372",
+        "ratio_nu_over_SM": "2.318383514358006",
+        "sigma_SM_ISR_approx_pb": "17.16108751504045",
+        "pull_SM_ISR_sigma": "0.129531312669",
+        "pull_nugam_ISR_sigma": "49.8666094412",
+        "pull_nu_only_ISR_sigma": "94.3999265972"
+      },
+      "500.0": {
+        "beta": "0.946936383222389643955761349000",
+        "CL": "-1.01849290999176646416708191520",
+        "CR": "0.0159121400999076109392877508798",
+        "sigma_SM_Born_pb": "7.183723822682465200639494317008696746636972362825830379694947523193514486734937512705",
+        "sigma_nu_gamma_only_Born_pb": "70.97235241111993844834333103788274251607342671524065434234249506819894551152613523044",
+        "sigma_nu_only_Born_pb": "133.0633400661648274198398836962545686571936938536635742349789661936060427784977768415",
+        "ratio_nugam_over_SM": "9.879604807053710",
+        "ratio_nu_over_SM": "18.52289193607638"
+      }
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "LEP Electroweak Working Group (ALEPH, DELPHI, L3, OPAL), Phys. Rept. 532 (2013) 119 [arXiv:1302.3415]; PDG 2024 (PRD 110, 030001); Lee-Quigg-Thacker (PRD 16 (1977) 1519)",
+    "m_p_GeV": "0.93827208943",
+    "M_Z_GeV": "91.1876",
+    "hbar_c_sq_GeV2_pb": "389379372.1",
+    "m_H_PDG_GeV": {
+      "val": "125.20",
+      "unc": "0.11"
+    },
+    "LEP2_WW_pb": {
+      "182.7": {
+        "val": "15.36",
+        "unc": "0.33",
+        "YFSWW3_SM": "15.48",
+        "approx_ISR_factor": "0.820"
+      },
+      "188.6": {
+        "val": "16.05",
+        "unc": "0.21",
+        "YFSWW3_SM": "16.26",
+        "approx_ISR_factor": "0.840"
+      },
+      "199.5": {
+        "val": "17.07",
+        "unc": "0.29",
+        "YFSWW3_SM": "17.09",
+        "approx_ISR_factor": "0.880"
+      },
+      "206.6": {
+        "val": "17.13",
+        "unc": "0.24",
+        "YFSWW3_SM": "17.13",
+        "approx_ISR_factor": "0.893"
+      }
+    },
+    "LEP2_TGC_g1Z": {
+      "val": "0.984",
+      "unc": "0.019"
+    },
+    "LEP2_TGC_kappa_gamma": {
+      "val": "0.982",
+      "unc": "0.042"
+    },
+    "LEP2_TGC_lambda_gamma": {
+      "val": "-0.022",
+      "unc": "0.019"
+    },
+    "note": "All LEP-2 / PDG values isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
