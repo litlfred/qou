@@ -5056,9 +5056,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"cuts 6-emitter ground-to-ground median error from `88.47%` (1D TM) to **`{_fmt_fixed(cb_med * HUNDRED, 2)}%`** (FNS + Sirlin half-life median `{_fmt_fixed(_m(cbhq['composite_beta_halflives_6_emitters']['summary']['median_abs_dex_surf_fns_plus_rad']), 3)} dex`) |"
         ),
     ])
-    # Owner card 2026-12-25 17:27Z ("One structural arm each"): not picked. Two structural grounds
-    # conflict (A3 is the module's "Full" arm, a superset of A1's terms; the conjecture carrier names the
-    # equilateral K_3 coupling of A1/A2), so the arm is left unchanged and labelled as picked by match.
+    # Owner card 2026-12-25 17:27Z ("One structural arm each") left this arm open because two structural
+    # grounds conflicted; owner tap 2026-12-25 18:11Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM7jv8PVhvbwrkGQGieNEwBD,
+    # "Conjecture's equilateral K3 arm") fixes arm A1, the equilateral K_3 coupling the conjecture names.
     tr_a = tamh["part_A_triton_halflife_closure"]
     tr_hp = tr_a["zero_fit_few_body_and_axial_mec_arms"]["fcc_k3_hall_post_triplet_hbar_q"]
     tr_q9 = tr_a["zero_fit_few_body_and_axial_mec_arms"]["fcc_k3_hall_post_triplet_nine_q_bare"]
@@ -5073,7 +5073,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$K_3$ Hall–Post $P_D={_fmt_fixed(_m(tr_hp['P_S_percent']) * mpf(0) + _m(tr_hp['P_D_percent']), 2)}\\%$ + Chemtob–Rho $\\Delta(1232)$ MEC + Sirlin outer RC | "
         f"`{_fmt_sci(tr_t_pred, 4)} s` | `{_fmt_sci(tr_t_exp, 4)} ± {_fmt_sci(tr_t_unc, 1)} s` | "
         f"**`{_fmt_rel_human(tr_t_rel)}`** | `{_fmt_ppq(tr_t_rel)}` | `{_fmt_fixed(tr_t_pull, 1, signed=True)}σ` | "
-        f"**[Selected]({gl_rel})** (picked by match; no structural ground yet: the arm shown was the closest of the three computed, and two structural grounds disagree, the module's full Sturm–Liouville + $S'$ + Dirac + inner-box arm against the equilateral $K_3$ coupling the conjecture names; the endpoint is the measured one, `F30` AME $Q_\\beta$); stated as conditional on [`conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
+        f"**[Conditional]({gl_rel})** (arm A1, the equilateral $K_3$ coupling the conjecture names, fixed on 2026-12-25 as the arm the conjecture states, whatever its miss; the endpoint is the measured one, `F30` AME $Q_\\beta$) on [`conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
         f"[`thm:triton-axial-mec-and-zerofit-h2o-lvap`](folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.md) (`9.2x` closer than bare $S$-wave `-3.00%`; $[9]_{{q_0}}$ arm `{_fmt_fixed(_m(tr_q9['rel_err_pct']), 2, signed=True)}%`, Reeb Sturm–Liouville + inner-box `{_fmt_fixed(_m(tr_sl_arm['rel_err_pct']), 2, signed=True)}%` at measured $Q_{{\\beta^-}}^{{\\mathrm{{AME}}}} = 18.592\\;\\mathrm{{keV}}$); agreement {_ag(None, tr_t_pull)} |"
     )
     mm_d2 = mmcs["target_d2_miyazawa_isovector_magnetic_mec"]
