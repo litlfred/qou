@@ -28,9 +28,11 @@ rank-one operator `[[q, −1], [−1, q']]` on `|01⟩, |10⟩`, so a crossing `
 * `secTr_flip`: for every `x` and `k ≤ n + 1`, with `q` a unit,
   `S_k(ρ x) = q'^{2(n+1)} q^{4(n+1−k)} S_{n+1−k}(ρ x)`. In the weight `w = #0 − #1` this is
   `S_w = q^{2w} S_{−w}`.
-* `secTr_product_nonneg`, `det_sector_nonneg`: over an ordered commutative ring the factor is
-  a square, so `S_k · S_{n+1−k} ≥ 0`, and the conjugate-sector mass products of any family of
-  generation words have `∏ S_k · ∏ S_{n+1−k} ≥ 0`.
+* `secTr_product_sq`, `det_sector_sq`: over any commutative ring the factor is a square, so
+  `S_k · S_{n+1−k}` is a square, and so is `∏ S_k · ∏ S_{n+1−k}` for any family of generation
+  words. No order is used.
+* `secTr_product_nonneg`, `det_sector_nonneg`: the order corollary. Over an ordered commutative
+  ring both products are `≥ 0`, because squares are.
 
 ## Proof
 
@@ -485,6 +487,28 @@ theorem secTr_flip (x : TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
   rw [secTr_Jop_eq (hq_of hq hδ) hk, Jop_rep hq hδ,
     secTr_conj _ _ _ _ _ _ (Pop_comm_rep (hq_of hq hδ) hδ _ _) (rep_Di_D hq hδ)]
 
+/-- **The conjugate-sector product is a square, over any commutative ring.**
+`S_k · S_{n+1−k} = (q⁻ⁿ⁻¹ q^{2(n+1−k)} S_{n+1−k})²`. No order is used. -/
+theorem secTr_product_sq (x : TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
+    secTr q (Ring.inverse q) k (rep hq hδ x) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x) =
+    ((Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x)) ^ 2 := by
+  rw [secTr_flip hq hδ x hk]
+  have : ((Ring.inverse q) ^ 2) ^ (n + 1) * (q ^ 4) ^ (n + 1 - k) =
+      ((Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k)) ^ 2 := by
+    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]; ring_nf
+  rw [this]; ring
+
+/-- **The determinant-shaped product is a square, over any commutative ring.** -/
+theorem det_sector_sq {m : ℕ} (x : Fin m → TLFin K δ n) {k : ℕ} (hk : k ≤ n + 1) :
+    (∏ j, secTr q (Ring.inverse q) k (rep hq hδ (x j))) *
+      ∏ j, secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j)) =
+    (∏ j, (Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k) *
+      secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j))) ^ 2 := by
+  rw [← Finset.prod_mul_distrib, ← Finset.prod_pow]
+  exact Finset.prod_congr rfl fun j _ => secTr_product_sq hq hδ (x j) hk
+
 end HalfTwist
 
 section Ordered
@@ -493,24 +517,19 @@ variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 variable {δ q : F} (hq : IsUnit q) (hδ : δ = q + Ring.inverse q)
 include hq hδ
 
-/-- **The conjugate-sector product is a square.** -/
+/-- **Order corollary.** In an ordered ring the conjugate-sector product is `≥ 0`,
+because it is a square (`secTr_product_sq`). -/
 theorem secTr_product_nonneg (x : TLFin F δ n) {k : ℕ} (hk : k ≤ n + 1) :
     0 ≤ secTr q (Ring.inverse q) k (rep hq hδ x) *
       secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ x) := by
-  rw [secTr_flip hq hδ x hk]
-  have : ((Ring.inverse q) ^ 2) ^ (n + 1) * (q ^ 4) ^ (n + 1 - k) =
-      ((Ring.inverse q) ^ (n + 1) * (q ^ 2) ^ (n + 1 - k)) ^ 2 := by
-    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]; ring_nf
-  rw [this, mul_assoc, ← sq]
-  exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
+  rw [secTr_product_sq hq hδ x hk]; exact sq_nonneg _
 
-/-- **`∏ S_k · ∏ S_{n+1−k} ≥ 0` for every strand count**, reading each generation's flavour
-    masses as the conjugate sector masses of its word. -/
+/-- **Order corollary.** `det M_u · det M_d ≥ 0` in an ordered ring
+(`det_sector_sq`). -/
 theorem det_sector_nonneg {m : ℕ} (x : Fin m → TLFin F δ n) {k : ℕ} (hk : k ≤ n + 1) :
     0 ≤ (∏ j, secTr q (Ring.inverse q) k (rep hq hδ (x j))) *
       ∏ j, secTr q (Ring.inverse q) (n + 1 - k) (rep hq hδ (x j)) := by
-  rw [← Finset.prod_mul_distrib]
-  exact Finset.prod_nonneg fun j _ => secTr_product_nonneg hq hδ (x j) hk
+  rw [det_sector_sq hq hδ x hk]; exact sq_nonneg _
 
 end Ordered
 
