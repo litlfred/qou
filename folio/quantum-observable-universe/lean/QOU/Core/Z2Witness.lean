@@ -669,7 +669,7 @@ lemma coform_snake_right_lin :
 /-- the coform as a morphism `𝟙 ⟶ V ⊗ V` (the action on `V` is trivial) -/
 noncomputable def coformA : 𝟙_ (Cat R) ⟶ Vf ⊗ Vf :=
   homMk (fh (X := (𝟙_ (Cat R)).V) (Y := (Vf ⊗ Vf).V) coformL) (by
-    change _ = _ ≫ (Vf.ρ g0 ⊗ₘ Vf.ρ g0)
+    change _ = _ ≫ ((Vf.ρ g0).asHom ⊗ₘ (Vf.ρ g0).asHom)
     rw [one_ρ_g0, Vf_ρ_g0, fh_tensorHom, fh_comp, Category.id_comp]
     exact fh_inj (by rw [TensorProduct.map_id]; rfl))
 

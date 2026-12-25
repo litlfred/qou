@@ -1,5 +1,6 @@
 import Mathlib.Topology.Algebra.Group.Basic
 import HeckeTemperleyLieb.BraidGroup
+import Mathlib.Topology.Algebra.Group.Subgroup
 
 /-!
 # `prop:flw-jones-wenzl-density` — the density predicate, and two strands
@@ -35,7 +36,7 @@ def BraidDense {m : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologic
 `σ 0`, with no relations. -/
 theorem braidGroup_one_comm (x y : BraidGroup 1) : x * y = y * x := by
   have htop : Subgroup.zpowers (σ (0 : Fin 1)) = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of]
+    erw [eq_top_iff, ← PresentedGroup.closure_range_of]
     refine (Subgroup.closure_le _).2 ?_
     rintro _ ⟨j, rfl⟩
     rw [Subsingleton.elim j 0]

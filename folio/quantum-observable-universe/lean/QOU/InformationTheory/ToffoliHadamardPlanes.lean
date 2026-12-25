@@ -2,6 +2,9 @@ import QOU.InformationTheory.ToffoliHadamardUniversality
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Toffoli and Hadamard conjugations move Aharonov's plane to every coordinate plane
 

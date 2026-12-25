@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Finite.Prod
 import Mathlib.Computability.TuringMachine.StackTuringMachine
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A universal Turing machine with finitely many states
 
@@ -37,8 +40,8 @@ theorem exists_universal_toPartrec :
     Nat.Partrec'.part_iff₁.2 hp
   obtain ⟨U, hU⟩ := ToPartrec.Code.exists_code hv
   refine ⟨U, fun n => ?_⟩
-  have := hU (n ::ᵥ List.Vector.nil)
-  have h2 : U.eval [n] = pure <$> Code.eval (Denumerable.ofNat Code n) 0 := by simpa using this
+  have := hU ⟨[n], rfl⟩
+  have h2 : U.eval [n] = pure <$> Code.eval (Denumerable.ofNat Code n) 0 := this
   rw [h2]; rfl
 
 /-- The input word of `n` on the tape of the compiled machine. -/
@@ -52,14 +55,15 @@ theorem exists_TM0 (U : ToPartrec.Code) :
   letI : Inhabited Λ' := ⟨trNormal U Cont'.halt⟩
   refine ⟨_, inferInstance, TM1to0.tr (TM2to1.tr tr), _,
     TM1to0.tr_supports _ (TM2to1.tr_supports _ (tr_supports U Cont'.halt)), fun n => ?_⟩
-  rw [TM1to0.tr_eval, inputWord, TM2to1.tr_eval_dom]
+  rw [TM1to0.tr_eval, inputWord]
+  erw [TM2to1.tr_eval_dom]
   have h := PartrecToTM2.tr_eval U [n]
   have hi : (TM2.init K'.main (trList [n]) : Cfg') = PartrecToTM2.init U [n] := by
     unfold TM2.init PartrecToTM2.init
     congr 1
     funext k; cases k <;> rfl
   unfold TM2.eval
-  change (Turing.eval (TM2.step tr) _).Dom ↔ _
+  change (StateTransition.eval (TM2.step tr) _).Dom ↔ _
   rw [hi, h]; rfl
 
 
@@ -127,7 +131,9 @@ theorem inputWord_map {β : Type} (f : TM2to1.Γ' K' (fun _ => Γ') → β) (n :
     (inputWord n).map f =
       f (true, Function.update (fun _ => none) K'.main (some Γ'.cons)) ::
         ((trNat n).map fun a => f (false, Function.update (fun _ => none) K'.main (some a))).reverse := by
-  simp [inputWord, TM2to1.trInit, Function.comp_def]
+  simp only [inputWord, TM2to1.trInit, trList, List.reverse_append, List.reverse_cons,
+    List.reverse_nil, List.nil_append, List.singleton_append, List.map_cons, List.headI_cons,
+    List.tail_cons, List.map_reverse, List.map_map, Function.comp_def, List.append_nil]
 
 instance : Finite K' :=
   Finite.of_injective (fun k : K' => match k with
@@ -180,7 +186,7 @@ theorem exists_universal_machine :
         simp only [Equiv.symm_apply_apply] at this
         change ((s.symm (g₁ q) : S) : Λ) = q
         rw [this, Equiv.symm_apply_apply])
-    have := Turing.tr_eval_dom hr (a₁ := TM0.init (inputWord n)) ⟨hS.1, rfl⟩
+    have := StateTransition.tr_eval_dom hr (a₁ := TM0.init (inputWord n)) ⟨hS.1, rfl⟩
     rw [TM0.map_init f₁ g₁'] at this
     exact this
 

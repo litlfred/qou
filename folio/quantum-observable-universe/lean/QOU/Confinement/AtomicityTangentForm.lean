@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Lie.SkewAdjoint
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Atomicity T6: the Lie algebra of a form-preserving group is skew for the form
@@ -35,6 +36,8 @@ Tier: proved (from the definitions above).
 -/
 
 namespace QOU.Atomicity.TangentForm
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 

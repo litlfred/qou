@@ -12,6 +12,9 @@ import QOU.PreTranscription.T2BraidedPreFibre
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import MathlibExt.CategoryTheory.OddDirac
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The square of a Dolbeault–Dirac operator is block-diagonal
 

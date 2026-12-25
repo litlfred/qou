@@ -84,7 +84,7 @@ theorem subsingleton_fin_iff_le_one {n : ℕ} : Subsingleton (Fin n) ↔ n ≤ 1
 /-- **On the free tower, the chain axiom is the rank bound.** For the fundamental objects
 `Fin r`, the tensor-generation order on `Fin r → ℕ` is total iff `r ≤ 1`. -/
 theorem freeTower_total_iff_rank_le_one {r : ℕ} :
-    Std.Total (Fin r → ℕ) (· ≤ ·) ↔ r ≤ 1 := by
+    Std.Total (fun a b : Fin r → ℕ => a ≤ b) ↔ r ≤ 1 := by
   rw [← subsingleton_fin_iff_le_one]
   constructor
   · intro h
@@ -117,7 +117,7 @@ theorem fundamentals_subsingleton_of_selfDual (hRank : groupRank G ≤ 1) :
 on the free tower `Fin (rank G) → ℕ` is total. In `rankOne_of_chain_of_bridge` this was an
 input; here it is an output. -/
 theorem freeTower_total_of_selfDual (hRank : groupRank G ≤ 1) :
-    Std.Total (Fin (groupRank G) → ℕ) (· ≤ ·) :=
+    Std.Total (fun a b : Fin (groupRank G) → ℕ => a ≤ b) :=
   freeTower_total_iff_rank_le_one.mpr hRank
 
 /-- **Both premises of the bridge route hold on the free tower.** Given the self-duality
@@ -125,7 +125,7 @@ bound, the free tower `Fin (rank G) → ℕ` carries `TensorGenerationFree` (by 
 is a chain. So everything `rankOne_of_chain_of_bridge` assumed is available. -/
 theorem bridge_premises_of_selfDual (hRank : groupRank G ≤ 1) :
     Nonempty (TensorGenerationFree (Fin (groupRank G) → ℕ) (Fin (groupRank G))) ∧
-      Std.Total (Fin (groupRank G) → ℕ) (· ≤ ·) :=
+      Std.Total (fun a b : Fin (groupRank G) → ℕ => a ≤ b) :=
   ⟨⟨freeTower_tensorGenerationFree _⟩, freeTower_total_of_selfDual hRank⟩
 
 /-- **The two routes agree.** Feeding the derived premises into the order-separation
@@ -146,7 +146,7 @@ the rank bound comes from `𝔰𝔭(2) = 𝔰𝔩(2)`. -/
 /-- The rank-two free tower carries the bridge but is not a chain. -/
 theorem bridge_does_not_force_rankOne :
     Nonempty (TensorGenerationFree (Fin 2 → ℕ) (Fin 2)) ∧
-      ¬ Std.Total (Fin 2 → ℕ) (· ≤ ·) :=
+      ¬ Std.Total (fun a b : Fin 2 → ℕ => a ≤ b) :=
   ⟨⟨freeTower_tensorGenerationFree _⟩, fun h => by
     have := freeTower_total_iff_rank_le_one.mp h
     omega⟩

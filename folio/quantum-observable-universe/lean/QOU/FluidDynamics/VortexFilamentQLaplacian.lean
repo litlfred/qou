@@ -92,11 +92,11 @@ structure IsQEuler (q : Rˣ) (E : R[T;T⁻¹] → R[T;T⁻¹]) : Prop where
 /-- The `q`-Euler operator built mode by mode: `a zⁿ ↦ (signed [n]_q) a zⁿ`, extended
 additively. -/
 noncomputable def qEuler (q : Rˣ) (f : R[T;T⁻¹]) : R[T;T⁻¹] :=
-  Finsupp.sum f fun n a => C (qIntSigned q n * a) * T n
+  Finsupp.sum f.coeff fun n a => C (qIntSigned q n * a) * T n
 
 theorem qEuler_C_mul_T (q : Rˣ) (n : ℤ) (a : R) :
     qEuler q (C a * T n) = C (qIntSigned q n * a) * T n := by
-  rw [← single_eq_C_mul_T, qEuler, Finsupp.sum_single_index]
+  rw [← single_eq_C_mul_T, qEuler, AddMonoidAlgebra.coeff_single, Finsupp.sum_single_index]
   simp
 
 theorem qEuler_add (q : Rˣ) (f g : R[T;T⁻¹]) : qEuler q (f + g) = qEuler q f + qEuler q g := by
@@ -157,9 +157,9 @@ theorem qEuler_isQEuler (q : Rˣ) : IsQEuler q (qEuler q) where
 theorem C_mul_cancel {r : R} (hreg : ∀ x : R, r * x = 0 → x = 0) {f g : R[T;T⁻¹]}
     (h : C r * f = C r * g) : f = g := by
   rw [← smul_eq_C_mul, ← smul_eq_C_mul] at h
-  refine Finsupp.ext fun n => ?_
-  have hn : r * f n = r * g n := by
-    have := congrArg (fun p : R[T;T⁻¹] => (p : ℤ →₀ R) n) h
+  refine AddMonoidAlgebra.ext (Finsupp.ext fun n => ?_)
+  have hn : r * f.coeff n = r * g.coeff n := by
+    have := congrArg (fun p : R[T;T⁻¹] => p.coeff n) h
     simpa using this
   exact sub_eq_zero.1 (hreg _ (by rw [mul_sub, hn, sub_self]))
 
