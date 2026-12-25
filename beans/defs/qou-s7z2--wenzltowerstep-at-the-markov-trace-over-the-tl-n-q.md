@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-08-26T17:57:00Z
-updated_at: 2026-12-25T14:20:00Z
+updated_at: 2026-12-25T16:40:00Z
 parent: qou-59vq
 ---
 
@@ -687,3 +687,11 @@ Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; rever
 ## 2026-12-23, backlog lane 2 (evening)
 
 PR 17711 is on main (2026-12-23T00:58:58Z). It adds what a tower step can use: `hecke_centre_and_separability` (separability and centre of H_n(R,q) when q and [1]..[n] are units) and the Gram determinant of the Markov trace. The tower step itself is not proved; this bean stays open.
+
+## 2026-12-25 — resolved in PR litlfred/qou#19348 (owner tap "Open PR, follow-up bean")
+
+- Generic q: holds for every trace (ambient route, quotient of semisimple H_{n+1}).
+- Trace route: finite algebra + tracial nondegenerate trace killing nilpotents ⇒ semisimple.
+- q² = −1: FALSE unless z = q. H₂ = K[ε], g = q + ε; Markov trace nondegenerate for z ≠ q,
+  τ ε = z − q ≠ 0, H₂ not semisimple (MarkovTraceRootOfUnityCounterexample.lean).
+- Follow-up audit: bean qou-s7z9. Close this bean when #19348 merges.
