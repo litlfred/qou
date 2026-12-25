@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -91,8 +91,19 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
 OUT_DPS = 85
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_and_beta_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_derived_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
+    ),
+}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 MASTER_ATLAS_WITNESS = COMP / "master-atlas-80dps.witness.json"
@@ -358,7 +369,6 @@ def main() -> int:
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
     hbar_mev_s = h_planck_j_s / (two * mp.pi * e_charge_c * (mp.mpf(10) ** 6))
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
     dm_np_codata = codata("neutron-proton mass difference energy equivalent in mev").value
@@ -751,7 +761,6 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     nuclides_2542: list[tuple[int, int, int, mp.mpf]] = []
     beta_1009: list[tuple[int, int, int, mp.mpf]] = []
@@ -1282,18 +1291,16 @@ def main() -> int:
             zd, nd, ad = zp - 2, np_ - 2, ap - 4
             ep_ame = ame_by_zn[(zp, np_)]
             ed_ame = ame_by_zn[(zd, nd)]
-            q_ame = (
+            q_exp = (
                 mp.mpf(str(ep_ame["mass_excess_keV"]))
                 - mp.mpf(str(ed_ame["mass_excess_keV"]))
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = q_alpha_peel(zp, np_)
-            m_d_nuc = (
-                mp.mpf(ad) * u_mev
-                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-                - mp.mpf(zd) * m_e_codata
-            )
-            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - bmap[(2, 2)]
+                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
+                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -1318,9 +1325,10 @@ def main() -> int:
                 "Z": zp,
                 "N": np_,
                 "A": ap,
-                "Q_alpha_AME_MeV": fmt(q_ame),
+                "Q_alpha_exp_MeV": fmt(q_exp),
                 "Q_alpha_derived_MeV": fmt(q_der),
-                "Q_alpha_rel_err_pct": fmt((q_der - q_ame) / q_ame * hundred),
+                "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "B_oct_parent_MeV": fmt(octupole_binding_zn(zp, np_)[0] if use_oct_y30 else zero),
                 "B_oct_daughter_MeV": fmt(octupole_binding_zn(zd, nd)[0] if use_oct_y30 else zero),
                 "T_half_exp_s": fmt(t_exp_s),
@@ -1641,6 +1649,7 @@ def main() -> int:
         "max_gm_asymmetry_narrowing_resid": fmt(max_gm_asymmetry_narrowing_resid),
     })
     wb.add_data("ablation_arms", clean_arms_out)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     wb.add_data("table_34a_6_emitter_3d_benchmarks", {
         "legacy_1D_vs_branch_median_pct": fmt(_median(rels_1d_br)),
         "legacy_1D_vs_gs_median_pct": fmt(_median(rels_1d_gs)),
