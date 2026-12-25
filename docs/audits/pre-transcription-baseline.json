@@ -4354,6 +4354,9 @@
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
    "stage": 3
   },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "stage": 4
+  },
   "QOU/StandardModel/RankTwoProductFormGlue.lean": {
    "stage": 3
   },
