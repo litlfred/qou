@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:10:35.471878+00:00",
-  "commitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "computedAt": "2026-12-25T10:03:15.511105+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -138,14 +138,23 @@
       "tolerance": "0",
       "unit": "flag",
       "source": "QOU 1L/2L QCD RG at M_W^Planch: C_+(m_c)=0.753594, C_-(m_c)=1.76086, C_-/C_+=2.33662 (> 2)"
+    },
+    {
+      "name": "f29_wave18_substrate_rare_kaon_bridge_cross_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Cross-certification of f_K/f_pi and delta_EM_K_pi against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness (max rel diff [+/- 1.30e-116])"
     }
   ],
   "allPassed": true,
-  "durationMs": 121,
+  "durationMs": 89,
   "computation": "kaon-epsprime-delta-i-half-and-vus-bridge",
   "scriptFile": "kaon_epsprime_delta_i_half_and_vus_bridge_probe.py",
-  "scriptHash": "ea40b42ccdda",
-  "scriptCommitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "scriptHash": "ab669663216a",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -179,12 +188,17 @@
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
+      "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade + F29 Wave 18 Substrate Bridge)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
       "arb_dps": 115,
       "output_dps": 85,
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+      "f29_wave18_substrate_bridge": {
+        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+        "max_rel_diff_vs_wave18_substrate": "0e-115"
+      },
       "upstream_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
@@ -402,7 +416,7 @@
         "Re_eps_prime_over_eps_noIB_PDG_eK_e4_short": "22.6207",
         "pull_Re_eps_prime_vs_NA48_KTeV_sigma": "0.33298",
         "Re_eps_prime_over_eps_IB_QOU_eK_e4_short": "17.7495",
-        "pull_Re_eps_prime_QOU_eK_vs_NA48_KTeV_sigma": "0.49977",
+        "pull_Re_eps_prime_QOU_eK_vs_NA48_KTeV_sigma": "0.49978",
         "wu_yang_R_CP_exact_short": "1.010483162",
         "wu_yang_R_CP_minus_1_plus_6u": "6.36460e-5",
         "marciano_GammaK_over_Gammapi_QOU_fK_85dps": "1.279891500872466301823103134271899907049821481884238856612787158508202956185414628443",
@@ -427,7 +441,7 @@
         "Re_eps_prime_over_eps_IB_PDG_eK_e4_short": "15.6440",
         "Re_eps_prime_over_eps_noIB_PDG_eK_e4_short": "20.3777",
         "pull_Re_eps_prime_vs_NA48_KTeV_sigma": "-0.41567",
-        "Re_eps_prime_over_eps_IB_QOU_eK_e4_short": "19.1899",
+        "Re_eps_prime_over_eps_IB_QOU_eK_e4_short": "19.1900",
         "pull_Re_eps_prime_QOU_eK_vs_NA48_KTeV_sigma": "1.1261",
         "wu_yang_R_CP_exact_short": "1.009437997",
         "wu_yang_R_CP_minus_1_plus_6u": "5.16246e-5",
