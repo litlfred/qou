@@ -12805,3 +12805,4 @@ import QOU.StandardModel.F4SpectralActionPlancherelQuartic
 import QOU.StandardModel.DownSectorLRRunningAndGJBridge
 import QOU.StandardModel.F11BraidedRMatrixLegSwapBridge
 import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
+import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
