@@ -1,0 +1,253 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy",
+    "path": "folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0add7d3c72f9",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches isComm_hol_of_genusLe_one: any group G, finite E, GenusLe 1 = (exists g<=1, c(s)+c(t)+c(st)+2g=|E|+2k, numCycles counts fixed points), Unbr = all local monodromies of s, t, st trivial, hol = sheets h with (1,e0)->(h,e0) under closure of lifts. Proof follows isComm_step: restrict to component, tau=1/genus 0 via good list, peel at a, b=tau^-1 a, merge/handle/join cases as in isComm_handle/isComm_join/hol_le_peel_hol.",
+        "notes": "Minor: the voltage on a step of sigma*tau (nu1(e)*nu0(tau e)) is not stated; worth one clause."
+      },
+      {
+        "field_hash": {
+          "md": "6844105b3a32",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches isComm_hol_of_genusLe_one: Sys (sigma,tau,nu0,nu1), vol M = nu1(e) nu0(tau e), GenusLe 1 as total Euler equation, Unbr = all mon trivial, hol = sheets reachable under closure{lift P, lift T}. Proof follows isComm_step/handle/join/merge route. One context overclaim.",
+        "notes": "(1) Context: 'Topologically the statement is the classical fact that an unbranched regular cover of a torus has deck group a quotient of pi_1(T^2) = Z^2.' The Lean proves only commutativity (not 2-generation), and also covers genus 0 and disconnected bases, so the lemma is a consequence of, not the same as, that fact. Fix: 'Topologically this is the combinatorial form of the consequence, abelian deck group, of the classical fact that ... [@hatcher2002, Prop. 1.39]; the lemma does not record the bound of two generators.' (2) Minor: the proof's 'the base may be taken connected' differs from Lean, which keeps E and makes off-component darts trivial fixed points (restr, hcomp); say so or phrase as 'all darts moved by tau lie in the component of e0'. (3) Handle case names the conjugator 'g', clashing with the genus g; rename to v (Lean's v), and the sheet over b to v' (Lean's v')."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches Sys.isComm_hol_of_genusLe_one: vol M = nu1 e * nu0 (tau e), GenusLe 1 formula with numCycles incl. fixed points and numComp, Unbr = all mon trivial, hol definition. Proof follows isComm_step: restrict, tau=1/G0 base, peel, merge/handle/join as in hol_le_peel_hol, isComm_handle, isComm_join",
+        "notes": "Minor: statement does not give the lift formula (g,e) -> (g nu(e), pi e); the sigma-tau voltage convention implies it but saying it would pin the holonomy down. Handle case says the peeled system is 'connected'; after the reduction it has isolated fixed darts, so say 'of genus zero' (G0 is the global count)."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement = isComm_hol_of_genusLe_one (GenusLe 1 total Euler count, Unbr = all mon=1 for P/T/M, hol = orbit sheets; vol M = nu1(e) nu0(tau e)); no overclaim (abelian only, 2-generator bound disclaimed). Narrative follows Lean: restrict (hol_restr/unbr_restr/genusLe_restr), tau=1/genus-0 via good_base/good_of_G0+hol_bot_of_good, isComm_of_reach, peel, merge/handle/join = hol_le_peel_hol+reach_c_b, isComm_handle (prod_two_exc, V=A^-1, peel_rel, isComm_closure), isComm_join (genus_restr_add, mon_one_of_side, unbr_peel_of, hol_le_join).",
+        "notes": "Side note (not this criterion): proof .md cites [@farkas-kra1992] but neither .ts lists it in cites."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement = isComm_hol_of_genusLe_one: arbitrary group G, finite E, vol M = nu1(e) nu0(tau e), Unbr = every mon trivial, GenusLe 1 = total Euler formula with numComp, hol = H-orbit sheets over e0 for H = <lift P, lift T>, conclusion IsComm at every e0. Narrative follows the Lean: restrict to component, tau=1 / G0 base via good_base/good_of_G0, measure card E - numCycles tau, peel at a, b = tau^-1 a, three cases merge/handle/join = isComm_step + hol_le_peel_hol/reach_c_b, isComm_handle, isComm_join/hol_le_join.",
+        "notes": "Non-blocking: (1) genus-zero paragraph says the list entries 'generate the holonomy group'; Good only records hol <= closure (the reverse inclusion is true and easy, and only <= is used). (2) Lean module docstring of VoltageTorus.lean says 'genus at most 1 on every component', but GenusLe 1 is the total genus; the block statement correctly gives the total formula. (3) VoltageTorusPeel.olean.srcsha does not match the current source, so the build is stale for that file; no Lean toolchain in this container to re-check."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches Sys.GenusLe 1 (global Euler count, g<=1), Unbr (all P/T/M local monodromies 1), vol M = nu1(e) nu0(tau e), hol = orbit sheets; narrative follows isComm_hol_of_genusLe_one: restrict to component, tau=1/G0 base via good_of_G0+hol_bot_of_good, move base to a (isComm_of_reach), peel, genus_peel trichotomy, merge (unbr_peel_merge, reach_c_b, hol_le_peel_hol), handle (prod_two_exc, V=A^-1, peel_rel, z=c v'^-1, isComm_closure), join (genus_restr_add, mon_one_of_side, unbr_peel_of, hol_le_join).",
+        "notes": "Minor order difference only (Lean checks tau=1 and picks a before the genus split); no overclaim."
+      },
+      {
+        "field_hash": {
+          "md": "fa9ae6d6c1b1",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches isComm_hol_of_genusLe_one: GenusLe 1 Euler equation, Unbr = all mon trivial, vol M = nu1(e) nu0(tau e), hol via closure of the two liftPerms. Narrative follows isComm_step: restrict, tau=1/G0 base case, peel, merge (reach_c_b, hol_le_peel_hol), handle (isComm_handle), join (isComm_join, hol_le_join); good_of_G0 cited as an ingredient.",
+        "notes": "none"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0add7d3c72f9",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Handle case relation z A^-1 z^-1 A = c B c^-1 A with B=v^-1 A^-1 v checks; merge and join case structure matches Lean.",
+        "notes": "(1) Genus-zero paragraph: 'each conjugate to the voltage product around that cycle' is wrong for sigma*tau cycles: the entry value there is conjugate to the INVERSE of the voltage product (val M = ymon^-1). Fix: '...each conjugate to the voltage product around that cycle, inverted for the cycles of sigma tau'. (2) Handle case: 'So the peeled holonomy lies in the cyclic group generated by A' skips why the entry value V equals A^-1 rather than a conjugate g A^-1 g^-1: the conjugator lies in the peeled holonomy, which is inside <V>, so it commutes with A. Add that sentence. (3) Join case: 'On that side the product-one list forces the voltage product round the new cell to be 1, so the peeled system is still unbranched' omits the second new sigma*tau cell; it is trivial because the old cell gives c B c^-1 A = 1 (unbr_peel_of). Fix: '...forces the voltage product round the new cell on that side to be 1; the relation cBc^-1A=1 from the old cell then makes the other new cell trivial too, so the peeled system is unbranched.' (4) Join: 'Every element of the old holonomy at a is a product of ...' overstates hol_le_join, which gives 'lies in the group generated by the holonomy at a and the c-conjugate of the holonomy at b'; use that wording."
+      },
+      {
+        "field_hash": {
+          "md": "6844105b3a32",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked: peel fixes a and lowers |E|-c(tau) by 1; genus bookkeeping of merge/handle/join; V_b = V^{-1}; V = vA^{-1}v^{-1} = A^{-1}; c B c^{-1} A = z A^{-1} z^{-1} A with z = c v'^{-1}, B = v'^{-1}A^{-1}v'; join triviality via cBc^{-1}A=1. All correct. Several load-bearing steps asserted, not justified.",
+        "notes": "(1) Base case 'A connected planar voltage hypermap has a product-one presentation of its holonomy ...' is the whole genus-0 theorem (Lean good_of_G0, VoltageGenusZero.lean), stated with no proof, no block reference and no citation. Fix: cite it (a block for good_of_G0, or the classical product-one presentation for regular covers of the sphere, e.g. Jones-Singerman) and say it is proved by the same peel induction. (2) 'keeps the system unbranched on the cells away from a and b' is too weak for what is used later: handle ('at most two non-trivial entries'), merge ('the peeled system is unbranched') and join all need the tau_1-cells through a and b to be trivial too. Fix: add 'Every cell of tau_1 stays unbranched: a is a fixed point with voltage 1 (the correction makes nu_1(a) = 1), and the tau_1-cycle through b has the same voltage product as the old tau-cycle through a and b (Lean peel_mon_T, peel_nu1_a, ymonT_b).' (3) Merge: 'the peeled system is unbranched of genus at most one, and the old holonomy at a is contained in the new one' is asserted. Fix: 'the merged cycle of sigma tau_1 has voltage product conjugate to the old one through a, hence 1 (unbr_peel_merge); the old lifted tau is the new one times the lifted swap t, which sends (u,a) to (uc,b), and (c,b) is reachable from (1,a) by going once round the merged cycle (reach_c_b), so t adds no new holonomy (hol_le_peel_hol).' (4) Handle: 'The old holonomy at a lies in the group generated by the peeled holonomy and one extra element z = c v^{-1}' is asserted, and 'v is the sheet reached over b' is vague. Fix: 'choose v' with (v',b) reachable from (1,a) in the peeled lift; the old group is generated by the peeled group and t, and t carries (1,a) to (c,b), which the peeled group carries to (cv'^{-1}, a); hence the old holonomy lies in <peeled holonomy, cv'^{-1}> (hol_le_closure_of_edge).'"
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "All algebra checks (peel voltages, t(u,a)=(uc,b), V = vA^-1v^-1 = A^-1, z A^-1 z^-1 A = c B c^-1 A, join split), but one claim in the handle case is false as stated",
+        "notes": "Handle case: 'The old lifted group is generated by the peeled one and the lifted transposition t' is false in general (sigma=1, tau=(a b c): H=<(abc)> does not contain t=(a c)); only containment holds, which is what Lean proves (H_le_closure_peel) and what the argument needs. Fix: 'Since T = T_1 t, the old lifted group is contained in the group generated by the peeled one and t'. Also add a clause why B is conjugate to A^-1 by v': the entry over b is v' B^-1 v'^-1 (up to a holonomy element of <A>), which equals V^-1 = A; and say A is in the peeled holonomy (going once round the cycle through a)."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "97b3359b0d52",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked peel voltages (nu1'(a)=1, b-cycle product kept), Euler counts, handle algebra (V=vA^-1v^-1=A^-1; cBc^-1A=1 verified from cycle splitting; B=v'^-1A^-1v' gives zA^-1z^-1A=1 with z=cv'^-1) and join (unbr_peel_of, hol_le_join): all correct. Two justification sentences are wrong or unsupported.",
+        "notes": "(1) Merge: 'The sheet (c, b) is already reachable from (1, a) by going once round the merged cycle' is false as worded: once round the merged cycle returns (1,a) to (1,a). Fix: 'by walking along the merged cycle from a to b: these steps retrace the old cycle through b from (c,b), whose voltage product is 1, so they end at (c,b)' (reach_c_b / pow_period_peel). (2) Handle: 'Choose v' with (v', b) reachable from (1, a) in the peeled lift' followed by 'The product-one entry over b is v'B^{-1}v'^{-1}' only holds for the specific conjugator of that entry, not an arbitrary v'. Fix: 'Let v' be the conjugator of the product-one entry over b, so that (v', b) is reachable from (1, a) in the peeled lift and that entry is v'B^{-1}v'^{-1}' (as Lean does via ymon_of_reach); or note that any other choice differs by a left factor in the peeled holonomy <A>, which commutes with A."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked every case by hand: peel lowers |E|-c(tau) by 1; Euler bookkeeping (merge g'=g, handle g'=g-1=0, join g1+g2=1); merge reachability of (c,b) and t-invariance of the orbit; handle V=A^-1, z=c v'^-1, cBc^-1A=1 gives zA^-1z^-1A=1; join A=1 from genus-0 side, then B=1, unbranched, hol_le_join. All correct except one false intermediate claim in the merge case.",
+        "notes": "Merge case: 'The peel joins them into one cycle, whose voltage product is conjugate to the product of the two old ones, hence 1' is false for nonabelian G. The new product round the merged cycle at a is c B c^-1 A (B, A the old products at b and a, c = nu1(b)^-1), a product of conjugates of the old ones, not a conjugate of their product. Fix: 'whose voltage product at a is c B c^-1 A, where A and B are the old products round the cycles through a and b; both are 1, so it is 1.' Conclusion and Lean (peel_mon_M_merge) unaffected."
+      },
+      {
+        "field_hash": {
+          "md": "cf97b2b21e0a",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Verified by hand: peel voltages nu1'(a)=1, nu1'(b)=nu1(b)nu1(a) keep tau-cycle product; merged M1 cycle product at a = c B c^-1 A (vol M1(a)=c volM(b), vol M1(b)=c^-1 volM(a)); old split cycle gives c B1 c^-1 A1 = 1; (c,b) reached by M1-walk from (1,a); gamma^-1(c,b)=(c v'^-1,a) by equivariance; v'B^-1v'^-1=A => B=v'^-1A^-1v' => zA^-1z^-1A=1; join: genus-0 side entry forces A=1 (or B=1), relation gives the other.",
+        "notes": "No error. The 'old holonomy lies in <peeled holonomy, z>' (and join analogue) steps are stated without the orbit-saturation argument (hol_le_closure_of_edge / hol_le_join); standard and acceptable, could optionally add one sentence."
+      },
+      {
+        "field_hash": {
+          "md": "fa9ae6d6c1b1",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Rechecked the lifted walk: merged product c B c^-1 A (old A,B) and split relation c B c^-1 A = 1 (new A,B) with t:(u,a)->(uc,b), pw(b)=c^-1; V = A^-1 from v,A in <V>; B = v'^-1 A^-1 v' gives z A^-1 z^-1 A = 1 with z = c v'^-1; join: one side genus 0 forces its cell trivial, relation gives the other.",
+        "notes": "Minor, not a fail: the induction is on all systems and base darts, and the restriction step does not raise |E|-c(tau) (numCycles_tau_le_restr). The text says reduce then induct; saying the reduction is redone at each step would be tidier."
+      }
+    ]
+  }
+}
