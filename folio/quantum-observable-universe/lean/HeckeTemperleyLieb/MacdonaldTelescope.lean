@@ -10,7 +10,7 @@ The **Macdonald hook telescope** is
 with `f_λ` the number of standard Young tableaux of shape `λ` and `s_λ` the
 Wenzl Schur element (`WenzlSchurElement.schurElement`). It is the identity the
 `y_λ` closed form reduces to, and it is currently carried in the corpus as an
-`axiom` (`mass-theory/macdonald-hook-telescope.lean`).
+`axiom` (`mass-archimedean-realisation/macdonald-hook-telescope.lean`).
 
 ## Why it is true, and why the general case is not proved here
 
@@ -403,7 +403,7 @@ first at which the standard channel `(2,1)` carries multiplicity `f = 2`, so the
 identity genuinely exercises all three Wedderburn blocks — it is the M1 axiom
 `tr_M(𝟙) = 1` of the Markov trace, instantiated at the nucleon rank `H₃` on the
 real weights rather than on an abstract trace functional. -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 theorem jonesMarkov_normalisation_three (Q X : ℝ)
     (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q ≠ -1) (hX : X ≠ 1) :
     WenzlSchurElement.jonesMarkovCoeff Q X [3]
@@ -441,7 +441,7 @@ general telescope as an explicit hypothesis rather than assuming it — instanti
 `htel` with a proved telescope (as `telescope_three` does at `n = 3`) and the
 normalisation follows unconditionally. Nonzero denominator needs only `Q ≠ 1`,
 `X ≠ 1`. -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 theorem jonesMarkov_normalisation_of_telescope
     (n : ℕ) (Q X : ℝ) (hQ1 : Q ≠ 1) (hX : X ≠ 1)
     (parts : List (ℕ × Partition))
@@ -507,7 +507,7 @@ theorem markov_peel_two_one (Q X : ℝ) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : 
 
 /-- **M1 normalisation at rank `1`.** The single partition `(1)` has `f = 1` and
 `y₍₁₎ = 1`, since `s₍₁₎ = Z₁`. -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 theorem jonesMarkov_normalisation_one (Q X : ℝ) (hQ1 : Q ≠ 1) (hX : X ≠ 1) :
     WenzlSchurElement.jonesMarkovCoeff Q X [1] = 1 := by
   have htel := telescope_one Q X
@@ -520,7 +520,7 @@ theorem jonesMarkov_normalisation_one (Q X : ℝ) (hQ1 : Q ≠ 1) (hX : X ≠ 1)
 
 /-- **M1 normalisation at rank `2`.** Both partitions of `2` carry `f = 1`, and
 `y₍₂₎ + y₍₁,₁₎ = 1` follows from `telescope_two` divided by `Z₂`. -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 theorem jonesMarkov_normalisation_two (Q X : ℝ)
     (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q ≠ -1) (hX : X ≠ 1) :
     WenzlSchurElement.jonesMarkovCoeff Q X [2]

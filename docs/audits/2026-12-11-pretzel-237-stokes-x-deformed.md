@@ -90,7 +90,7 @@ Odd powers of Q carry odd polynomials in σ, and even powers carry even ones. Th
 The entries that were also pinned ray by ray agree: c ← −1.80 = Qσ, c ← 0.755 = −1, −0.445 ← c = Qσ (up to orientation sign), and 1.247 ← c = −Qσ.
 
 **Open**
-- Region IV (arg τ < 0, where |q̃| > 1) is not identified on its own block branch. The order-70 segment scans (−10°→15° at r = 0.25 and 0.28, 12°→28°, 152°→168°) show no jump above the fit residual (relative size ~1e-9). So at leading order S⁺ = S_{I→II} up to the 0° and 180° rays themselves, where the scans find no constant. A full check of S⁺ still needs the |q̃| > 1 blocks.
+- Region IV: done, in the section below (2026-12-18). The segment scans (−10°→15° at r = 0.25 and 0.28, 12°→28°, 152°→168°) show no jump above the fit residual (relative size ~1e-9), so at leading order S⁺ = S_{I→II} away from the 0° and 180° rays themselves.
 - c ← −0.445: resolved below. GZ's entry is the principal-lift large-order constant.
 
 ## GZ's matrix M at x ≠ 1 (large-order check)
@@ -111,7 +111,30 @@ The matrix is antisymmetric, as GZ's remark 4 predicts. GZ allow a sign ε_σ pe
 
 This resolves the 2σ question. GZ's entry is the principal-lift constant σ. The 2Qσ entry of S_{I→II} sits at a different lift, with weight Q¹ rather than Q⁻¹.
 
-The 1.247 singularities lie at |A| ≳ 5.7, which is beyond what order 70 resolves, so they are not checked here.
+**The 1.247 row (2026-12-18, order 110 at 420 digits).** The 1.247 series has no live singularity near the origin: the ratio n·|a_{n−1}/a_n| stays at 13–17 up to n = 110, while the complex saddles' series sit at 3.45. Fitting n = 70..110 (K₀ = 16):
+
+| σ ← σ′ | lifts (b, c) | constants | sum |
+|---|---|---|---|
+| 1.247 ← 0.755, −1.80, c± | all lifts with \|A\| < 7.5 | 0 (below 1e-3) | 0 |
+| 1.247 ← −0.445 | \|A\| = 8.46, 11.28 | 0 | 0 |
+| 1.247 ← c± | (±1, +1), \|A\| = 14.8–14.9 | −1, −1 (to 1e-7) | −(X + X⁻¹) → −2 |
+
+The other rows reproduce at order 110 to 1e-14 or better. So GZ's matrix at x ≠ 1, between the complex saddles and the real ones, is complete. Every entry is 0, ±1 or ±σ, and at x = 1 the 1.247 row is GZ's (0, −2, −2, 0, 0, 0) with ε(1.247) = +1. Entries between two real saddles, and between c₊ and c₋, are not resolved by this fit (their constants drift between the n-windows); GZ's M has 0 there.
+
+## Region IV (arg τ < 0)
+
+For Im τ < 0 both |q| and |q̃| exceed 1, so the residue sums of region I diverge. The Faddeev quantum dilogarithm Φ_b is symmetric under b ↔ 1/b, and the state integral depends on (b, u) only through Φ_b. Replacing b by b′ = 1/b sends τ to 1/τ, which lies in the upper half plane. In that frame, the q-side blocks are series in q̃⁻¹ and the q̃-side blocks are series in q⁻¹. The ħ-series descendants k are then the insertions on the q⁻¹ side, because e^{2πlx/b′} = e^{2πlbx}. So in region IV the Borel sums decompose as Φ_σ = Σ_a C^{IV}_{σa} g_a B′^a_k, with C^{IV} built from the q̃⁻¹ blocks A′^a_ℓ. Here the family-3 labels (e, d) of the b′ frame are the labels (d, e) of the original frame.
+
+At arg τ = −30°, r = 0.25, v = 0.05, with order-70 series and descendants k = −5..5, every coefficient is an integer Laurent polynomial in X = x̃^{1/2} times one block. The blocks are numbered 0–5 as in region I, ℓ is the descendant label, and the agreement is 1e-11 or better, except the c₋ row, which agrees to 2e-6 (its Borel sums are stable only to 1e-9):
+
+- −1.80: A′_1 on blocks 0–3; 0 on 4 and 5.
+- c₋: (A′_0, A′_0, (σ−1)A′_0, (−σ−1)A′_0, 0, 0).
+- c₊: A′_0 on all six blocks.
+- −0.445: A′_{−1} on all six blocks.
+- 0.755: A′_0 on blocks 0–3, then −A′^4_{−1} and A′^5_{−1}.
+- 1.247: A′_1 on blocks 0–3, then A′^4_{−1} and A′^5_{−1}.
+
+The c₋ row repeats the σ − 1, −σ − 1 pattern of region I's c₋ row. The residual it leaves when σ is not used is x̃^{1/2} − 2 + x̃^{−1/2}, exactly as in region I. These blocks are q̃⁻¹-series, not q̃-series, so a transition matrix from region IV to region I cannot be read off by comparing coefficients. That needs the two families of blocks related across |q̃| = 1, which is not done here.
 
 ## Relation to the 2026-09-13 ring verdict
 
@@ -139,22 +162,26 @@ with an odd power of σ̃. Two qualifications:
 
 ## Not done
 
-- Region IV on its own block branch (see above).
+- The transition matrix between regions IV and I, which needs the q̃- and q̃⁻¹-blocks related across |q̃| = 1.
+- GZ's entries between two real saddles and between c₊ and c₋ (not resolved at order 110).
 - No entry-by-entry check against GZ at x = 1 has been made; the moduli match, the signs are open.
 - Thimble orientations are not fixed canonically.
 - No Lean is written. Any formal statement would be a named hypothesis about Borel summability, recorded under QOU/Transcendental/.
 
 ## Reproduce
 
-- **Exact checks (in the repo):** `python3 computations/probes/aomega_m3_pretzel_stokes_x_exact_probe.py`. This is sympy only, with no floats. It checks four things about the S_{I→II} table and the region data:
+- **Exact checks (in the repo):** `python3 computations/probes/aomega_m3_pretzel_stokes_x_exact_probe.py`. This is sympy only, with no floats. It checks five things about the S_{I→II} table, the region data and GZ's matrix:
   - G1: the diagonal is the unit diagonal, and det S = 1 mod Q².
   - G2: every entry has the form Q^c·p(σ) with p in ℤ[σ].
   - G3: the level-2 parity holds.
-  - G4: the region data lie in ℤ[x̃^{±1/2}].
+  - G4: the region I, II and IV data lie in ℤ[x̃^{±1/2}].
+  - G5: the recorded complex ↔ real block of GZ's matrix at x ≠ 1 is antisymmetric with entries in {0, ±1, ±σ}, and at σ = 2 its moduli are GZ's.
 - **What that does not show:** the entries are recorded at leading order only, so the Q² terms of the determinant need the next order in q̃.
 - **Numerical producers (outside the repo):** the Borel–Padé producers are mpmath, so they sit outside the strangler boundary and live in the project files folder `pretzel-237-stokes-2026-12-11/producers/`.
   - Thimble series: `DPS=300 python3 series.py 70 0.05 k` for k = −5..5, about 15 minutes per value of k.
   - Segment Stokes matrices: `stokes.py`, run as in `k70.sh` and `b3.sh`.
   - Region decompositions: `region.py`, run as in `reg5.sh` with KMAX=5, then `decomp.py` and `dec2.py`.
   - The S_{I→II} product: `exactS.py`.
+  - Region IV: `regIV.py` (region.py with b → 1/b and the block roles swapped), run as `DPS=90 KMAX=5 python3 regIV.py 0.05 0.25 -30 70 IVsw`, then `decomp.py reg_IVsw.pkl -5,...,5`.
+  - Order-110 large-order fit: `DPS=420 python3 series.py 110 0.05 0` (66 minutes), then `K0=16 python3 lo3.py 3,0,1,2,4 7.5` and `K0=16 python3 lo4.py 3 15.5 8`.
 - **Witnesses:** `aomega-m3-pretzel-stokes-x-deformed.witness.json` (numerical) and `aomega-m3-pretzel-stokes-x-exact.witness.json` (exact checks).

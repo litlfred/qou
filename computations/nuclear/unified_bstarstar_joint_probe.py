@@ -1378,6 +1378,37 @@ def main() -> int:
     )
     wb.add_data("coulomb_three_scale_budget_208pb", coulomb_scale_budget_208pb)
     wb.add_data("joint_zero_fit_arms", joint_arms)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Owner Ruling #23: All 2,548 measured nuclear binding energies, 37 mirror-doublet "
+                "Coulomb displacement energies, 1,009 Q_beta^- and 1,051 Q_alpha values from AME2020 "
+                "enter strictly at the post-derivation comparison boundary; the unified B**(Z, N) "
+                "functional and Yukawa Coulomb laws use zero fitted parameters (CAL-1/2/3 only)."
+            ),
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "nuclear_masses_and_qvalues": {
+                    "dataset": "AME2020",
+                    "citation": (
+                        "M. Wang et al., The AME 2020 atomic mass evaluation (II), "
+                        "Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+                "fundamental_constants": {
+                    "dataset": "CODATA 2022",
+                    "citation": (
+                        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                        "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                    ),
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     out_path = wb.save()
 

@@ -1,0 +1,369 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:29:01.207606+00:00",
+  "commitSha": "8061a9a65762237d22bb34207bd65be50ec229dd",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F26GravitationalCouplingFeffermanBridge.lean (exact SymPy ring verification)"
+    },
+    {
+      "name": "max_aether_planck_triple_identity_residual",
+      "computed": "1.557260914239224014377249992053199785755655760799704686779213331300186461225624562214e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_aether_scell_gq_planck_identities"
+    },
+    {
+      "name": "max_flint_400bit_vs_mpmath_115dps_rel_diff",
+      "computed": "9.052231221983781598151464417232337882110287146608294260544639091312218211913434407138e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent python-flint arb (400-bit) vs mpmath (115-dps) cross-certification"
+    },
+    {
+      "name": "q0_in_proton_patch_and_aether_gravity_bounds_hold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_aether_gravity_bounds_proton_patch"
+    },
+    {
+      "name": "aether_Gq_separated_from_physical_alpha_G_by_gt_40_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Order-one aether G_q vs 38-decade dimensionless gravitational hierarchy alpha_G"
+    },
+    {
+      "name": "strict_sub_planckian_mass_hierarchy_mp_to_MPl",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_high_scale_hierarchy_and_k27_beyond_n70"
+    },
+    {
+      "name": "diagnostic_sweedler_k27_strictly_beyond_n70_ceiling_D27_neg",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_high_scale_hierarchy_and_k27_beyond_n70"
+    },
+    {
+      "name": "exact_twelve_f26_probes_audited_with_clean_tier_partition",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Complete 12-probe F26 sensitivity & drainability partition (3 Tier-A + 9 Tier-B)"
+    },
+    {
+      "name": "orbital_mu_sun_invariance_zero_shift_for_gr_lensing",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_cleared_power_law_propagation_and_invariance"
+    },
+    {
+      "name": "chandrasekhar_solar_exponent_is_half_of_three_halves",
+      "computed": "0.000000000000003962300698082783247856250283069305671837512670795268292205362373178436340779205939369",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-10",
+      "source": "F26GravitationalCouplingFeffermanBridge.f26_cleared_power_law_propagation_and_invariance"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 174,
+  "computation": "f26-gravitational-coupling-fefferman-bridge",
+  "scriptFile": "f26_gravitational_coupling_fefferman_bridge_probe.py",
+  "scriptHash": "1cd676d1dbbf",
+  "scriptCommitSha": "8061a9a65762237d22bb34207bd65be50ec229dd",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f26_gravitational_coupling_fefferman_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f26_gravitational_coupling_fefferman_bridge_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) algebraic & hierarchy analysis of open strangler frontier F26 (conj:gravitational-coupling-fefferman): certifies F14/N64 aether-unit Planck-triple algebra (S_cell = 0.0088445, G_q = 8421.64, m_{P,q}^2 = 1.070e-4), Fefferman null-fibre obstruction & Route-1 dim-3 weight lock, 38-decade alpha_G = 5.906e-39 hierarchy gap (certifying diagnostic k = 27 is 12 rungs beyond N70's ceiling with D_27 = -2.498 < 0 and NOT derived), and exact cleared power-law sensitivity & drainability matrix across all 12 F26 probes.",
+  "data": {
+    "metadata": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 115,
+      "output_dps": 85,
+      "flint_prec_bits": 400,
+      "elapsed_ms": 206,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F26GravitationalCouplingFeffermanBridge.lean"
+    },
+    "sympy_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "aether_planck_triple_defects": 0,
+      "proton_patch_integer_cert_defects": 0,
+      "power_law_propagation_defects": 0
+    },
+    "f14_n64_aether_unit_gravity_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "bulk_gap_Q": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "S_cell": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "horizon_cells_per_nat_4_over_S_cell": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+      "c_q": "9.092679456150245391103970355657382563715146368667902264799905300849357266974862637551",
+      "hbar_q": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "reeb_ops_per_planck_n_R": "10.09267945615024539110397035565738256371514636866790226479990530084935726697486263755",
+      "G_q_aether_units": "8421.640973956808727855428087525933589884126586149608598384121542860427805166759280986",
+      "m_P_sq_q_aether_units": "0.0001069765722312020690998830254304230528085396803608140739278375168649471506220964232427",
+      "m_P_q_aether_units": "0.01034294794684774912697623794306844514044593914401894935696584176605522954079380418569",
+      "ell_P_sq_q_aether_units": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "t_P_sq_q_aether_units": "0.01342551136923813301878409844885751088623379681234700971214786195106044871992776995664",
+      "max_aether_identity_residual": "1.55726091424e-116",
+      "max_flint_vs_mpmath_rel_diff": "9.05223122198e-111"
+    },
+    "planck_hierarchy_and_non_derived_diagnostics_85dps": {
+      "M_Pl_ref_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "alpha_G_proton_ref": "5.906149429787480479586419324102995315359629799799994179033661233704132581255629298564e-39",
+      "alpha_G_electron_ref": "1.751809398778750964549462294323467425115881608089763505464225204720705743586695918748e-45",
+      "codata2022_newton_G_rel_unc_ppm": "22.4742669643",
+      "M_4C_k7_GeV": "2516706.811955273474400747222087000477639045726221237021651292380856254422403338001375",
+      "M_R_k14_GeV": "69459149899.13185828661503061298951317402009096062541125981342242086487960209929895655",
+      "M_U_1110_GeV": "30303737992151890.25351748865757662066524590477077673020300654734235015565362284223846",
+      "M_Pl_over_M_U_1110": "402.8843335763012191635578671502327531986710043154942825251701176429155463494046585535",
+      "strict_sub_planckian_hierarchy_holds": true,
+      "non_derived_sweedler_k27_diagnostic": {
+        "status": "DIAGNOSTIC_ONLY_NOT_DERIVED_BEYOND_N70_CEILING",
+        "D_27_at_q0_85dps": "-2.497564576424496249038275691690607448780785942325218081482622147011204370482666817272",
+        "beyond_n70_ceiling_certified": true,
+        "M_Z_s_inv_27_GeV_85dps": "12277482048830290190.88091754622626745343590488888468408923851982506966345294982233133",
+        "ratio_M_k27_over_M_Pl_12dps": "1.00561727558",
+        "implied_G_ratio_over_codata_12dps": "0.988859406164",
+        "implied_G_rel_shift_pct": "-1.11405938358"
+      }
+    },
+    "f26_twelve_probe_sensitivity_and_drain_matrix": {
+      "total_probes": 12,
+      "tier_a_count": 3,
+      "tier_b_count": 9,
+      "probes": [
+        {
+          "probe_file": "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py",
+          "drain_tier": "TIER_A_ORBITAL_MU_SUN_ONLY",
+          "observables": "Solar lensing, Shapiro delay, Mercury perihelion (all use orbital mu_sun = G*M_sun)",
+          "exponent_p_fixed_mu_sun": "0",
+          "exponent_p_fixed_mass_M": "1",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "0.0",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "22.4742669643",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "0.0",
+          "diagnostic_k27_shift_fixed_M_pct": "-1.11405938358",
+          "drain_assessment_note": "Separable from conj:gravitational-coupling-fefferman: all solar-system observables have p = 0 wrt G at fixed IAU 2015 mu_sun."
+        },
+        {
+          "probe_file": "computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py",
+          "drain_tier": "TIER_A_CORE_G_FREE_BH_SATURATION_TOUCHES_G",
+          "observables": "Viscosity-to-entropy, erasure, quantum-speed, and entropy-to-energy bounds (p=0); 1 M_sun BH saturation S_BH (p=-1 at fixed mu_sun)",
+          "exponent_p_fixed_mu_sun": "-1",
+          "exponent_p_fixed_mass_M": "1",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "22.4742669643",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "22.4742669643",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "1.1266104935",
+          "diagnostic_k27_shift_fixed_M_pct": "-1.11405938358",
+          "drain_assessment_note": "Core quantum-information bounds are 100% G-free; only the 1 M_sun BH saturation check uses M_sun = mu_sun / G."
+        },
+        {
+          "probe_file": "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py",
+          "drain_tier": "TIER_A_ORBITAL_PULSAR_PLUS_N28_PLANCK",
+          "observables": "PPN/Shapiro/Double-Pulsar timing (p=0 at fixed mu_sun); N28 Planck-length bound ell_P (p=+1/2)",
+          "exponent_p_fixed_mu_sun": "1/2",
+          "exponent_p_fixed_mass_M": "1/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "11.2371334822",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "-0.558589804641",
+          "diagnostic_k27_shift_fixed_M_pct": "-0.558589804641",
+          "drain_assessment_note": "Orbital pulsar GR tests depend solely on mu_sun; G enters only for the Planck-length ell_P in the N28 bound."
+        },
+        {
+          "probe_file": "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "r_s(1 M_sun), T_H(1 M_sun) (p=0 at fixed mu_sun); S_BH & N_cells = 4 S_BH/S_cell (p=-1 at fixed mu_sun, p=+1 at fixed M)",
+          "exponent_p_fixed_mu_sun": "-1",
+          "exponent_p_fixed_mass_M": "1",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "22.4742669643",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "22.4742669643",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "1.1266104935",
+          "diagnostic_k27_shift_fixed_M_pct": "-1.11405938358",
+          "drain_assessment_note": "Dimensionless 4/S_cell = 452.26 cells/nat & Smarr 2TS=M are G-free; absolute S_BH and PBH M_* require G."
+        },
+        {
+          "probe_file": "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "White-dwarf polytrope critical mass M_Ch (p=-3/2 in kg, p=-1/2 in M_sun at fixed mu_sun)",
+          "exponent_p_fixed_mu_sun": "-1/2",
+          "exponent_p_fixed_mass_M": "-3/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "33.7114004465",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "0.561727557507",
+          "diagnostic_k27_shift_fixed_M_pct": "1.69466653262",
+          "drain_assessment_note": "Dimensionless n=3 polytrope critical constant is G-free; physical M_Ch requires G."
+        },
+        {
+          "probe_file": "computations/standard_model/eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "L_Edd(1 M_sun) (p=0 at fixed mu_sun); M_Edd upper stellar mass bound (p=-1/2 in M_sun, p=-3/2 in kg)",
+          "exponent_p_fixed_mu_sun": "-1/2",
+          "exponent_p_fixed_mass_M": "-3/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "33.7114004465",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "0.561727557507",
+          "diagnostic_k27_shift_fixed_M_pct": "1.69466653262",
+          "drain_assessment_note": "M_Edd / M_Ch = 960/pi^4 and L_Edd(1 M_sun) at fixed mu_sun are G-free; absolute M_Edd requires G."
+        },
+        {
+          "probe_file": "computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "Buchdahl C<4/9 & I-Love-Q (p=0); NS radius R_NS & M_max in M_sun (p=-1/2 at fixed mu_sun)",
+          "exponent_p_fixed_mu_sun": "-1/2",
+          "exponent_p_fixed_mass_M": "-3/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "33.7114004465",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "0.561727557507",
+          "diagnostic_k27_shift_fixed_M_pct": "1.69466653262",
+          "drain_assessment_note": "Dimensionless Buchdahl 4/9 and I-Love-Q relations are G-free; dimensional (M_max, R_NS) from RMF EOS require G."
+        },
+        {
+          "probe_file": "computations/nuclear/neutron_star_rmf_eos_tov_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "TOV M_max (p=-3/2 in kg, p=-1/2 in M_sun) and R_1.4 (p=-1/2)",
+          "exponent_p_fixed_mu_sun": "-1/2",
+          "exponent_p_fixed_mass_M": "-3/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "33.7114004465",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "0.561727557507",
+          "diagnostic_k27_shift_fixed_M_pct": "1.69466653262",
+          "drain_assessment_note": "RMF EOS P(eps) is pure QOU; TOV macroscopic mass-radius conversion requires G."
+        },
+        {
+          "probe_file": "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "Critical density rho_c (p=-1) and Friedmann/BBN expansion H(T) (p=+1/2)",
+          "exponent_p_fixed_mu_sun": "-1",
+          "exponent_p_fixed_mass_M": "-1",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "22.4742669643",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "22.4742669643",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "1.1266104935",
+          "diagnostic_k27_shift_fixed_M_pct": "1.1266104935",
+          "drain_assessment_note": "Relic T_nu/T_gamma = (4/11)^(1/3) is G-free; Friedmann critical density rho_c and BBN freezeout require G."
+        },
+        {
+          "probe_file": "computations/standard_model/inflation_starobinsky_higgs_and_bicep_keck_bridge_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "R^2/Higgs attractor n_s, r (p=0); inflaton scale M_inf / M_Pl & A_s normalization (p=+1)",
+          "exponent_p_fixed_mu_sun": "1",
+          "exponent_p_fixed_mass_M": "1",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "22.4742669643",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "22.4742669643",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "-1.11405938358",
+          "diagnostic_k27_shift_fixed_M_pct": "-1.11405938358",
+          "drain_assessment_note": "Attractor predictions (n_s, r) are 100% G-free; dimensional M_inf and Hubble scale H_inf require M_Pl (G)."
+        },
+        {
+          "probe_file": "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "Jeans mass M_J (p=-3/2 at fixed rho, p=-1 at fixed H_0); spherical top-hat delta_c=1.686 (p=0)",
+          "exponent_p_fixed_mu_sun": "-1",
+          "exponent_p_fixed_mass_M": "-3/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "22.4742669643",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "33.7114004465",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "1.1266104935",
+          "diagnostic_k27_shift_fixed_M_pct": "1.69466653262",
+          "drain_assessment_note": "Dimensionless spherical top-hat delta_c and Delta_vir=18 pi^2 are G-free; physical Jeans mass requires G."
+        },
+        {
+          "probe_file": "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py",
+          "drain_tier": "TIER_B_GENUINELY_BLOCKED_ON_CONJ_FEFFERMAN",
+          "observables": "Saha ionization z_* (weak log G); three-level recombination H(z) & Silk damping scale (p=+1/2 / -1/2)",
+          "exponent_p_fixed_mu_sun": "1/2",
+          "exponent_p_fixed_mass_M": "1/2",
+          "codata2022_22p5ppm_impact_fixed_mu_sun_ppm": "11.2371334822",
+          "codata2022_22p5ppm_impact_fixed_M_ppm": "11.2371334822",
+          "diagnostic_k27_shift_fixed_mu_sun_pct": "-0.558589804641",
+          "diagnostic_k27_shift_fixed_M_pct": "-0.558589804641",
+          "drain_assessment_note": "Atomic hydrogen Saha binding is pure QOU; cosmological expansion rate H(z) and rho_c require G."
+        }
+      ]
+    },
+    "honest_f26_verdict": {
+      "f26_status_recommendation": "KEEP_F26_HONESTLY_OPEN_PENDING_CONJ_FEFFERMAN_AND_38_DECADE_HIERARCHY",
+      "what_is_proved_unconditionally": [
+        "Complete F14/N64 aether-unit Planck-triple algebra: q^2 S_cell = |Q|, S_cell = q^-1 hbar_q^2 = c_q hbar_q^3, G_q S_cell = c_q^3 hbar_q, G_q hbar_q^2 = c_q^2, hbar_q G_q = q c_q^3, G_q m_{P,q}^2 = hbar_q c_q.",
+        "Strict proton-patch aether-unit bounds: 0.007 < S_cell < 0.01 (0.0088445 at q_0), 7000 < G_q < 13000 (8421.64 at q_0), 7e-5 < m_{P,q}^2 < 2e-4 (1.07e-4 at q_0), proving rigorously that aether-unit G_q and Route-3 Casimir 1/(4 s_*) ~ 0.191 are O(10^-4 .. 10^4), NOT the 38-decade hierarchy alpha_G = 5.906e-39.",
+        "Matrix-free Fefferman null-fibre obstruction: 2 G_KK = 1, g_KK = 0, T_KK = 0 forbids EVERY (kappa, Lambda) for pulled-back M^3 matter; adding fibre-coupled T_fib_KK fixes only the product 2 kappa T_fib_KK = 1, leaving kappa unfixed until T_fib_KK is independently normalized; Route 1 pseudo-conformal weight vanishes iff n = 1 (dim 3).",
+        "Diagnostic Sweedler rung k = 27 (where M_Z (q_0^2 - 1)^-27 = 1.00562 M_Pl, within 0.56% of M_Pl / -1.11% on G) satisfies D_27(q_0) = -2.498 < 0 (12 rungs beyond N70's Bring ceiling n_max = 15), formally certifying it as DIAGNOSTIC_ONLY, NOT derived.",
+        "Exact cleared power-law sensitivity propagation across ALL 12 F26 probes separating exact p = 0 orbital-mu_sun / dimensionless invariants from genuine G-dependent scales."
+      ],
+      "actionable_12_probe_drain_summary": {
+        "total_f26_probes_audited": 12,
+        "tier_a_orbital_mu_sun_or_core_g_free_count": 3,
+        "tier_b_genuinely_blocked_on_conj_fefferman_count": 9,
+        "recommendation": "Do NOT fake-retire F26. Keep F26 honestly open pending both (i) solving conj:gravitational-coupling-fefferman with a normalized fibre source T_fib and (ii) deriving the 38-decade dimensionless hierarchy alpha_G = (m_p/M_Pl)^2. Optional clean hygiene: gr_lensing_einstein_ring_shapiro_and_mercury_probe.py depends strictly on IAU 2015 orbital mu_sun (p = 0 wrt G), and the core bounds of bekenstein_kss_landauer and gr_precision_pulsar are likewise G-free; the other 9 astrophysical/cosmological probes genuinely require a derived G."
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, IAU 2015, PDG 2024, LIGO/Virgo, NICER, and Double-Pulsar measurements isolated strictly for post-derivation comparison and sensitivity analysis.",
+      "datasets": {
+        "codata_2022_gravitation": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002 (SI 2019 exact h, c, e; measured Newton G)",
+          "codata2022_newton_G_m3_kg_s2": "6.67430e-11",
+          "codata2022_newton_G_unc_m3_kg_s2": "0.00015e-11",
+          "si2019_h_J_s": "6.62607015e-34",
+          "si2019_c_m_s": "299792458",
+          "si2019_e_C": "1.602176634e-19",
+          "codata2022_m_p_GeV": "0.93827208943",
+          "codata2022_m_e_GeV": "0.00051099895069"
+        },
+        "iau_2015_solar_grav": {
+          "citation": "IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties (Prsa et al., Astron. J. 152 (2016) 41)",
+          "iau2015_solar_gm_m3_s2": "1.3271244e20"
+        },
+        "pdg_2024_electroweak": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+          "M_Z_GeV": "91.1876"
+        },
+        "ligo_virgo_nicer_double_pulsar": {
+          "citation": "B. P. Abbott et al. (LIGO/Virgo), Phys. Rev. Lett. 116 (2016) 061102 & Phys. Rev. Lett. 119 (2017) 161101 (GW150914, GW170817); M. C. Miller et al. (NICER), Astrophys. J. Lett. 918 (2021) L28 (PSR J0740+6620, 2.08 +/- 0.07 M_sun, R = 12.39 +/- 1.30 km); M. Kramer et al. (Double Pulsar PSR J0737-3039A/B), Phys. Rev. X 11 (2021) 041050",
+          "nicer_j0740_mass_Msun": "2.08",
+          "nicer_j0740_radius_km": "12.39",
+          "double_pulsar_gr_precision_rel": "1.3e-4",
+          "ligo_gw150914_chirp_mass_Msun": "28.3"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

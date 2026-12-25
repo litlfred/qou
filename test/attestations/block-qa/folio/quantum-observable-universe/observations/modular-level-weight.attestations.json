@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/modular-level-weight",
+    "path": "folio/quantum-observable-universe/observations/modular-level-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6365b5ad2c0f",
+          "ts": "5435f17cd8bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-main-health-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
+        "evidence": "Independent review of QOU.Nuclear.ModularLevelWeight vs narrative statement and proof. estd_mul_inv (E*E^-1 = 1), modular_operator_std (E^-1*E^T = diag(-q, -q^-1)), and modular_ratio ((-q^-1)*q^2 = -q) prove the modular operator and eigenvalue ratio q^2. kms_density (rho*(1+t) = t for w1 = t*w0, w0 != 0) proves the stationary density at t = q^2. equidistant_levels (t^(k+1) = t*t^k) proves constant level step factor t; the narrative explicitly notes the logarithm label and unfixed energy unit. Non-vacuous, no sorry or axiom."
+      }
+    ]
+  }
+}

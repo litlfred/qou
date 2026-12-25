@@ -57,7 +57,6 @@ no c_k wired, no axiomatization, nothing wired to any dashboard / Q_β ladder.
 from __future__ import annotations
 
 import importlib.util
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -69,9 +68,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 sys.path.insert(0, str(_HERE.parent / 'substrate'))
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()  # raise dps BEFORE Q0 and the constants below are built
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from exact_algebraic import real_roots_mp  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "qbeta_g3_5two_stokes_sandwich",
@@ -94,11 +94,15 @@ INV_Q0 = mp.mpf(1) / Q0
 
 # Bar-odd Q_β correction coefficient (KNOWN near-match, NOT to be fitted here):
 # c_3 = −2 = J_Hopf(q=1), the cross-anchor-swinging near-match (CLAUDE.md).
-C3_QBETA = -2.0
+C3_QBETA = Fr(-2)
 
 
 def _coeff(series, k):
     return series[k] if k < len(series) else Fr(0)
+
+
+def _frac_to_mpf(c: Fr) -> mp.mpf:
+    return mp.mpf(c.numerator) / mp.mpf(c.denominator)
 
 
 def build_offset_series():
@@ -113,34 +117,25 @@ def build_offset_series():
     return c_plus, c_minus, o
 
 
-def poly_eval(coeffs, q, order):
-    return sum(float(_coeff(coeffs, k)) * q ** k for k in range(order + 1))
+def poly_eval(coeffs, q: mp.mpf, order: int) -> mp.mpf:
+    acc = mp.mpf(0)
+    for k in range(order, -1, -1):
+        acc = acc * q + _frac_to_mpf(_coeff(coeffs, k))
+    return acc
 
 
-def smallest_pos_root(coeffs, order, lo=1e-4, hi=0.15):
-    """Bisect for the smallest positive real root of the order-N truncation in
-    (lo, hi). Returns None if no sign change (root outside the window)."""
-    f = lambda q: poly_eval(coeffs, q, order)
-    N = 4000
-    prev_q, prev_f = lo, f(lo)
-    for i in range(1, N + 1):
-        q = lo + (hi - lo) * i / N
-        fq = f(q)
-        if prev_f == 0:
-            return prev_q
-        if prev_f * fq < 0:
-            a, b = prev_q, q
-            for _ in range(100):
-                m = 0.5 * (a + b)
-                fm = f(m)
-                if prev_f * fm <= 0:
-                    b = m
-                else:
-                    a, prev_f2 = m, fm
-                    prev_f = fm
-            return 0.5 * (a + b)
-        prev_q, prev_f = q, fq
-    return None
+def smallest_pos_root(coeffs, order, lo=None, hi=None):
+    """Exact algebraic smallest positive real root of the order-N truncation
+    o_N(q) ∈ Q[q] in (lo, hi), isolated via SymPy CRootOf and evaluated at
+    live mpmath working precision."""
+    lo_mp = mp.mpf("1e-4") if lo is None else mp.mpf(str(lo))
+    hi_mp = mp.mpf("0.15") if hi is None else mp.mpf(str(hi))
+    coeffs_desc = [_coeff(coeffs, k) for k in range(order, -1, -1)]
+    roots_in_win = [
+        r for r in real_roots_mp(coeffs_desc, dps=mp.mp.dps)
+        if lo_mp <= r <= hi_mp
+    ]
+    return min(roots_in_win) if roots_in_win else None
 
 
 def main() -> int:
@@ -159,28 +154,32 @@ def main() -> int:
         r = smallest_pos_root(o, N)
         roots[N] = r
         if r is not None:
-            print(f"     N={N:>2}:  q*(N) = {r:.6f}")
+            print(f"     N={N:>2}:  q*(N) = {mp.nstr(r, 7)}")
         else:
             print(f"     N={N:>2}:  (no root in (0,0.15))")
     # quadratic-balance prediction 1 − 9q − 28q² = 0
-    q_quad = (-9.0 + math.sqrt(81.0 + 4.0 * 28.0)) / (2.0 * 28.0)
+    q_quad = (mp.mpf(-9) + mp.sqrt(mp.mpf(193))) / mp.mpf(56)
     r18 = roots[ORD]
-    stable = (r18 is not None and abs(r18 - q_quad) < 0.01)
+    diff_quad = abs(r18 - q_quad)
+    stable = (r18 is not None and diff_quad < mp.mpf("0.01"))
     # spread across N>=3 (where the quadratic term is present)
     vals = [roots[N] for N in range(3, ORD + 1) if roots[N] is not None]
-    spread = (max(vals) - min(vals)) if vals else float("nan")
+    spread = (max(vals) - min(vals)) if vals else mp.nan
     print(f"\n     quadratic balance 1−9q−28q²=0  →  q_quad = (−9+√193)/56 = "
-          f"{q_quad:.6f}")
-    print(f"     q*({ORD}) = {r18:.6f}   |q*−q_quad| = {abs(r18-q_quad):.2e}   "
-          f"spread(N≥3) = {spread:.2e}")
+          f"{mp.nstr(q_quad, 7)}")
+    print(f"     q*({ORD}) = {mp.nstr(r18, 7)}   |q*−q_quad| = {mp.nstr(diff_quad, 3)}   "
+          f"spread(N≥3) = {mp.nstr(spread, 3)}")
     print(f"     E1 (truncation-stable ~q_quad)?  {stable}")
 
     # radius-of-convergence estimate (root test |a_n|^(−1/n))
-    tail = [abs(float(_coeff(o, k))) for k in range(1, ORD + 1)]
-    root_test = [t ** (-1.0 / k) for k, t in enumerate(tail, start=1) if t > 0]
-    R_est = root_test[-1] if root_test else float("nan")
+    tail = [abs(_frac_to_mpf(_coeff(o, k))) for k in range(1, ORD + 1)]
+    root_test = [
+        mp.power(t, -mp.mpf(1) / k)
+        for k, t in enumerate(tail, start=1) if t > 0
+    ]
+    R_est = root_test[-1] if root_test else mp.nan
     print(f"     radius-of-convergence estimate (root test, last term): "
-          f"R ≈ {R_est:.4f}")
+          f"R ≈ {mp.nstr(R_est, 5)}")
 
     # ===== Q1b. Is q* a substrate quantity? ================================
     print("\n[Q1b] substrate-candidate comparison (derive-then-check, "
@@ -195,9 +194,13 @@ def main() -> int:
     }
     matches = {}
     for name, val in cands.items():
-        rel = abs(r18 - val) / abs(val) if val != 0 else float("inf")
-        hit = rel < 0.01
-        matches[name] = {"value": val, "rel_err_vs_qstar": rel, "match_1pct": hit}
+        rel = abs(r18 - val) / abs(val) if val != 0 else mp.inf
+        hit = bool(rel < mp.mpf("0.01"))
+        matches[name] = {
+            "value": fmt(val),
+            "rel_err_vs_qstar": fmt(rel),
+            "match_1pct": hit,
+        }
         print(f"     q* vs {name:<20} = {mp.nstr(val, 7):>10}   rel.err = {mp.nstr(100 * rel, 4)}%"
               f"   {'*** MATCH' if hit else ''}")
     any_substrate_match = any(m["match_1pct"] for m in matches.values())
@@ -214,21 +217,24 @@ def main() -> int:
     # partial sums are reported in the witness and were float64-accurate only.
     s = mp.mpf(0)
     for k in range(ORD + 1):
-        s += mp.mpf(str(_coeff(o, k))) * Q0 ** k
+        s += _frac_to_mpf(_coeff(o, k)) * (Q0 ** k)
         if k in (2, 5, 10, 14, ORD):
             partials.append((k, s))
-            print(f"     partial sum o_{k}(q₀) = {s:+.4e}")
+            print(f"     partial sum o_{k}(q₀) = {mp.nstr(s, 6)}")
     # divergence check: does |partial| grow with order past the radius?
     last_two = [p for _, p in partials][-2:]
-    diverges = len(last_two) == 2 and abs(last_two[-1]) > 10 * abs(last_two[-2]) + 1
-    print(f"     |o_N(q₀)| growing without bound (q₀≈{Q0:.4f} ≫ R≈{R_est:.3f}, "
+    diverges = bool(
+        len(last_two) == 2 and abs(last_two[-1]) > 10 * abs(last_two[-2]) + 1
+    )
+    print(f"     |o_N(q₀)| growing without bound (q₀≈{mp.nstr(Q0, 5)} ≫ R≈{mp.nstr(R_est, 4)}, "
           f"q₀>1)?  {diverges}")
     print(f"     ⇒ the offset series CANNOT be evaluated at q₀ — c_3 hook via "
           f"direct q₀ evaluation is INACCESSIBLE.")
     # honest c_3 note (NO fit): the only q→0 offset datum is o(0)=1; c_3=−2.
-    o0 = float(_coeff(o, 0))
+    o0 = _coeff(o, 0)
+    o0_over_c3 = o0 / C3_QBETA
     print(f"     [honest, no fit] q→0 offset datum o(0) = {o0}; Q_β c_3 = "
-          f"{C3_QBETA}.  o(0)/c_3 = {o0/C3_QBETA:+.4f} — no clean/derived "
+          f"{C3_QBETA}.  o(0)/c_3 = {mp.nstr(_frac_to_mpf(o0_over_c3), 5)} — no clean/derived "
           f"relation; NOT wired.")
     e3_negative = diverges
 
@@ -244,38 +250,38 @@ def main() -> int:
     # Φ side; hence no direct Borel-level offset↔c_3 identity.
     print("\n[Q3-refined] Borel structure — geometric (convergent, resummed "
           "side) vs factorial (divergent Φ / c_3 side):")
-    an = [abs(float(_coeff(o, k))) for k in range(1, ORD + 1)]
+    an = [abs(_frac_to_mpf(_coeff(o, k))) for k in range(1, ORD + 1)]
     # geometric model: log|a_n| ≈ α + β n  → slope β = −log R (finite radius R)
     # factorial model: log|a_n| ≈ α + n log n  (Gevrey-1, Borel domain, R=0)
-    import statistics
-    ns = list(range(1, ORD + 1))
-    logs = [math.log(a) if a > 0 else 0.0 for a in an]
+    ns = [mp.mpf(k) for k in range(1, ORD + 1)]
+    logs = [mp.log(a) if a > 0 else mp.mpf(0) for a in an]
     nz = [(n, l) for n, l, a in zip(ns, logs, an) if a > 0]
     n_v = [n for n, _ in nz]
     l_v = [l for _, l in nz]
 
     def linfit(xs, ys):
-        n = len(xs)
-        mx, my = sum(xs) / n, sum(ys) / n
-        sxx = sum((x - mx) ** 2 for x in xs)
-        sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+        n = mp.mpf(len(xs))
+        mx = mp.fsum(xs) / n
+        my = mp.fsum(ys) / n
+        sxx = mp.fsum((x - mx) ** 2 for x in xs)
+        sxy = mp.fsum((x - mx) * (y - my) for x, y in zip(xs, ys))
         b = sxy / sxx
         a = my - b * mx
         yhat = [a + b * x for x in xs]
-        ss_res = sum((y - yh) ** 2 for y, yh in zip(ys, yhat))
-        ss_tot = sum((y - my) ** 2 for y in ys)
-        r2 = 1 - ss_res / ss_tot if ss_tot > 0 else 0.0
+        ss_res = mp.fsum((y - yh) ** 2 for y, yh in zip(ys, yhat))
+        ss_tot = mp.fsum((y - my) ** 2 for y in ys)
+        r2 = mp.mpf(1) - ss_res / ss_tot if ss_tot > 0 else mp.mpf(0)
         return a, b, r2
 
     a_geo, b_geo, r2_geo = linfit(n_v, l_v)            # log|a| ~ a + b n
-    xfac = [n * math.log(n) if n > 1 else 0.0 for n in n_v]
+    xfac = [n * mp.log(n) if n > 1 else mp.mpf(0) for n in n_v]
     a_fac, b_fac, r2_fac = linfit(xfac, l_v)           # log|a| ~ a + b (n ln n)
-    R_geo = math.exp(-b_geo) if b_geo != 0 else float("inf")
-    geometric_wins = r2_geo >= r2_fac
-    print(f"     geometric fit  log|a_n| ~ {a_geo:.2f} + {b_geo:.3f}·n     "
-          f"R²={r2_geo:.4f}  ⇒ radius R≈{R_geo:.3f}")
-    print(f"     factorial fit  log|a_n| ~ {a_fac:.2f} + {b_fac:.3f}·(n ln n) "
-          f"R²={r2_fac:.4f}")
+    R_geo = mp.exp(-b_geo) if b_geo != 0 else mp.inf
+    geometric_wins = bool(r2_geo >= r2_fac)
+    print(f"     geometric fit  log|a_n| ~ {mp.nstr(a_geo, 4)} + {mp.nstr(b_geo, 4)}·n     "
+          f"R²={mp.nstr(r2_geo, 5)}  ⇒ radius R≈{mp.nstr(R_geo, 4)}")
+    print(f"     factorial fit  log|a_n| ~ {mp.nstr(a_fac, 4)} + {mp.nstr(b_fac, 4)}·(n ln n) "
+          f"R²={mp.nstr(r2_fac, 5)}")
     print(f"     GEOMETRIC (convergent, finite radius) wins?  {geometric_wins}")
     print("     ⇒ the offset is on the RESUMMED (convergent Stokes-constant "
           "Z[q^±]) side of the Borel transform; c_3 is a coefficient of the "
@@ -294,7 +300,7 @@ def main() -> int:
     # A power series with o(0)=1≠0 cannot satisfy g(1/q)=−g(q) (that relation
     # sends the q^0 coefficient to minus the q^0 coefficient ⇒ o(0)=0). So the
     # test is decidable from o(0) alone.
-    is_bar_covariant = (o0 == 0.0)
+    is_bar_covariant = (o0 == 0)
     print(f"     o(0) = {o0}  ⇒  o(1/q) = −o(q) would force o(0) = −o(0) = 0.")
     print(f"     o is bar-covariant (f(q)−f(q⁻¹))?  {is_bar_covariant}")
     print("     ⇒ the certified offset is a CROSS-CHIRALITY difference at the "
@@ -331,14 +337,14 @@ def main() -> int:
     verdict = (
         "OFFSET-ZERO LOCATION [scope-(a), honest negative on the substrate "
         "reading]. (Q1) The zero-crossing q* is truncation-STABLE at "
-        f"q* = {r18:.5f} (spread over N>=3 = {spread:.1e}), pinned by the "
-        f"quadratic balance 1-9q-28q^2=0 => q_quad=(-9+sqrt(193))/56={q_quad:.5f}. "
+        f"q* = {mp.nstr(r18, 5)} (spread over N>=3 = {mp.nstr(spread, 2)}), pinned by the "
+        f"quadratic balance 1-9q-28q^2=0 => q_quad=(-9+sqrt(193))/56={mp.nstr(q_quad, 5)}. "
         "But it is NOT a substrate quantity: it misses q0-1, hbar_q, hbar_q^2, "
         "1/q0 and the series radius all by >>1% (closest is hbar_q at ~9.9%) — "
         "q* is set by the DT expansion's own low-order Stokes coefficients "
         "{9,28} (which encode the {3,4} datum), carrying NO independent "
         f"substrate meaning. (Q3) The offset series CANNOT be evaluated at q0 "
-        f"(q0~1.110 >> radius R~{R_est:.2f}, and q0>1): the partial sums "
+        f"(q0~1.110 >> radius R~{mp.nstr(R_est, 2)}, and q0>1): the partial sums "
         "diverge, so the c_3-odd hook via direct q0 evaluation is inaccessible; "
         "the q->0 datum o(0)=1 has no clean/derived relation to Q_beta c_3=-2, "
         "and nothing is wired. (Q2) The certified o(q)=c+ - c- has o(0)=1!=0, "
@@ -353,7 +359,7 @@ def main() -> int:
         "'DT saddle-offset vanishes AT q=1' claim is REFUTED as an independent "
         "reading (scope-(a): a narrowing of the picture, invoking no proved "
         "invariant to exclude an ingredient). (Q3-refined, post-steering) The "
-        f"offset coeffs grow GEOMETRICALLY (finite radius ~{R_geo:.2f}, "
+        f"offset coeffs grow GEOMETRICALLY (finite radius ~{mp.nstr(R_geo, 2)}, "
         "geometric R^2 >= factorial R^2): the offset is on the RESUMMED "
         "(convergent "
         "Stokes-constant Z[q^±]) side of the Borel transform, whereas c_3 is a "
@@ -387,13 +393,16 @@ def main() -> int:
     wb.set_content_block("conj:im-q-physical-role")
     wb.add_data("Q1_zero_location", {
         "offset_series": [str(_coeff(o, k)) for k in range(ORD + 1)],
-        "qstar_by_order": {str(N): roots[N] for N in roots},
-        "qstar_final": r18,
-        "q_quad_prediction": q_quad,
+        "qstar_by_order": {
+            str(N): (fmt(roots[N]) if roots[N] is not None else None)
+            for N in roots
+        },
+        "qstar_final": fmt(r18),
+        "q_quad_prediction": fmt(q_quad),
         "q_quad_closed_form": "(-9 + sqrt(193)) / 56",
-        "spread_over_N_ge_3": spread,
+        "spread_over_N_ge_3": fmt(spread),
         "truncation_stable": stable,
-        "radius_estimate_root_test": R_est})
+        "radius_estimate_root_test": fmt(R_est)})
     wb.add_data("Q1_substrate_candidates", matches)
     wb.add_data("Q1_verdict", {
         "truncation_stable": stable,
@@ -401,29 +410,39 @@ def main() -> int:
         "reading": "q* is the DT expansion's own root (set by low-order Stokes "
                    "coeffs {9,28}), NOT a substrate quantity"})
     wb.add_data("Q3_c3_hook", {
-        "q0": Q0,
-        "offset_at_q0_partial_sums": {str(k): v for k, v in partials},
+        "q0": fmt(Q0),
+        "offset_at_q0_partial_sums": {str(k): fmt(v) for k, v in partials},
         "diverges_at_q0": diverges,
         "offset_q0_inaccessible": True,
-        "o0_datum": o0,
-        "c3_qbeta": C3_QBETA,
-        "o0_over_c3": o0 / C3_QBETA,
+        "o0_datum": str(o0),
+        "c3_qbeta": str(C3_QBETA),
+        "o0_over_c3": fmt(_frac_to_mpf(o0_over_c3)),
         "wired": False,
-        "note": f"offset series is q->0-anchored (R~{R_est:.2f}); q0>1 far "
+        "note": f"offset series is q->0-anchored (R~{mp.nstr(R_est, 2)}); q0>1 far "
                 "outside domain — no direct evaluation, no derived c_3 "
                 "relation, nothing wired"})
     wb.add_data("Q3_borel_structure", {
-        "geometric_fit": {"intercept": a_geo, "slope": b_geo, "r2": r2_geo,
-                          "implied_radius": R_geo},
-        "factorial_fit": {"intercept": a_fac, "slope": b_fac, "r2": r2_fac},
+        "geometric_fit": {
+            "intercept": fmt(a_geo),
+            "slope": fmt(b_geo),
+            "r2": fmt(r2_geo),
+            "implied_radius": fmt(R_geo),
+        },
+        "factorial_fit": {
+            "intercept": fmt(a_fac),
+            "slope": fmt(b_fac),
+            "r2": fmt(r2_fac),
+        },
         "geometric_wins": geometric_wins,
         "borel_c3_connection_possible": borel_c3_connection,
-        "reading": "offset coeffs grow GEOMETRICALLY (finite radius ~%.2f), so "
-                   "the offset is on the RESUMMED (convergent Stokes-constant "
-                   "Z[q^±]) side of the Borel transform; c_3 is a coefficient "
-                   "of the DIVERGENT perturbative Phi_5_2 (factorial growth, "
-                   "Fantini-Wheeler Borel domain). Opposite sides — no direct "
-                   "Borel-level offset<->c_3 identity" % R_geo,
+        "reading": (
+            f"offset coeffs grow GEOMETRICALLY (finite radius ~{mp.nstr(R_geo, 2)}), so "
+            "the offset is on the RESUMMED (convergent Stokes-constant "
+            "Z[q^±]) side of the Borel transform; c_3 is a coefficient "
+            "of the DIVERGENT perturbative Phi_5_2 (factorial growth, "
+            "Fantini-Wheeler Borel domain). Opposite sides — no direct "
+            "Borel-level offset<->c_3 identity"
+        ),
         "refs": ["docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-"
                  "reframe.md", "arXiv:2410.20973"]})
     wb.add_data("Q2_fibre_vs_archimedean", {
@@ -440,7 +459,7 @@ def main() -> int:
                 "distinction). Lean barAntisym_const_zero is the archimedean-"
                 "coefficient obstruction (o(0)=1!=0)."})
     wb.add_data("Q2_bar_covariance", {
-        "o0": o0,
+        "o0": str(o0),
         "is_bar_covariant_f_of_q_minus_f_of_qinv": is_bar_covariant,
         "reasoning": "g(1/q)=−g(q) forces g(0)=0; o(0)=1≠0 ⇒ not bar-covariant",
         "q1_vanishing_delivered_by_fixed_point_argument": is_bar_covariant,
@@ -462,22 +481,22 @@ def main() -> int:
     wb.add_data("verdict", verdict)
     wb.add_assertion(
         "qstar_truncation_stable_at_quadratic_balance",
-        computed=abs(r18 - q_quad), expected=0.0, tolerance=0.01,
+        computed=fmt(diff_quad), expected="0", tolerance="0.01",
         source="q*(18) matches the 1−9q−28q²=0 root (−9+√193)/56 within 0.01; "
                "spread over N≥3 is O(1e-3)")
     wb.add_assertion(
         "qstar_is_not_a_substrate_quantity",
-        computed=0.0 if any_substrate_match else 1.0, expected=1.0, tolerance=0.5,
+        computed=0 if any_substrate_match else 1, expected=1,
         source="q* misses q₀−1, ℏ_q, ℏ_q², 1/q₀, radius all by ≫1% "
                "(locked before compute)")
     wb.add_assertion(
         "offset_inaccessible_at_q0_no_c3_relation",
-        computed=1.0 if diverges else 0.0, expected=1.0, tolerance=0.5,
+        computed=1 if diverges else 0, expected=1,
         source="partial sums o_N(q₀) diverge (q₀≫R, q₀>1); c_3 hook via q₀ "
                "evaluation impossible; no derived o↔c_3 relation; not wired")
     wb.add_assertion(
         "offset_not_bar_covariant_q1_vanishing_only_trivial",
-        computed=1.0 if e4_confirmed else 0.0, expected=1.0, tolerance=0.5,
+        computed=1 if e4_confirmed else 0, expected=1,
         source="o(0)=1≠0 ⇒ o is not f(q)−f(q⁻¹); its q=1 vanishing is not "
                "delivered by the bar-fixed-point argument (that gives the "
                "trivial vanishing of a genuine bar-odd object, a different "

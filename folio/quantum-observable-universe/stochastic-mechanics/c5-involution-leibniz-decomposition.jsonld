@@ -13,9 +13,6 @@
   "label": "prop:c5-involution-leibniz-decomposition",
   "kind": "proposition",
   "title": "Decomposition quantity $c_5^{\\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-silver-ratio-beta-decay-null"
-  ],
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974",

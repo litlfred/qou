@@ -1,4 +1,5 @@
-import BraidKnotOctonion.QuantumSl2RMatrix
+import BraidKnotOctonion.QuantumSl2QArith
+import Mathlib.Tactic.Module
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Nilpotent.Basic
 

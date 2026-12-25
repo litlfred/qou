@@ -33,7 +33,6 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 70
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 WITNESS = HERE / "qbeta-network-dispersal-threshold.witness.json"
@@ -138,12 +137,20 @@ def weak_link_test(q0, Lam_MeV, hbar_MeV_s, tau_n_s):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import q_at  # proton pin (default)
     from qou_substrate import codata
 
     q0 = mp.mpf(str(q_at()))
-    me = mp.mpf(str(codata.M_E_MEV)) if hasattr(codata, "M_E_MEV") else mp.mpf("0.51099895069")
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = mp.mpf(str(codata.M_E_MEV)) if hasattr(codata, "M_E_MEV") else +_CODATA_M_E
     G = mp.catalan
     Lam_MeV = 8 * G * me
     hbar_MeV_s = mp.mpf("6.582119569e-22")          # exact SI-derived, CODATA 2018/2022

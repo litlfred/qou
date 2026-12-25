@@ -138,7 +138,10 @@ def main() -> int:
                         "its own Brunnian-n sub-link. Chain undercount = missing M_3."
                         % (chn["M2_max_pairwise"], bor["M2_max_pairwise"], bor["M3_triple"],
                            chn["M3_triple"], chn["tower_rank"], bor["tower_rank"])))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "combinatorial Milnor-invariant coordination graph selection rule on links; no q0 dependence",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

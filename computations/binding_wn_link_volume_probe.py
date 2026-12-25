@@ -154,7 +154,10 @@ def main() -> int:
                 computed=str(int(not any_close)), expected="1", tolerance=0,
                 source=("1 = link-volume route does not supply w_n (n=2 non-hyperbolic, "
                         "scope-(b)); 0 = volumes reproduce w_n → promote."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "hyperbolic link-volume comparison for jet-filtration weights w_n(K); no q0 dependence",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness emit skipped: {e})")

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-aether-line-bundle-ns-euler-class-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:aether-line-bundle-ns-euler-class-intro",
+  "kind": "prose",
+  "title": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+  "text": "aether-line-bundle-ns-euler-class-intro.md",
+  "provenance": "authored"
+}

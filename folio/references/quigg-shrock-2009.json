@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "quigg-shrock-2009",
+  "type": "article-journal",
+  "title": "Gedanken worlds without Higgs: QCD-induced electroweak symmetry breaking",
+  "author": [
+    {
+      "family": "Quigg",
+      "given": "Chris"
+    },
+    {
+      "family": "Shrock",
+      "given": "Robert"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "79",
+  "page": "096002",
+  "DOI": "10.1103/PhysRevD.79.096002",
+  "URL": "https://arxiv.org/abs/0901.3958",
+  "note": "arXiv:0901.3958; authors, title, DOI VERIFIED from arXiv listing. Ingest: ingest/quigg-shrock-2009.md."
+}

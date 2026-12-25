@@ -197,6 +197,22 @@
         "reviewed_at": "2026-12-11T19:52:20.456Z",
         "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
         "evidence": "r2 at 3d9f1eaab854: hypotheses (R),(N),(L) and the kernel reductions in mobius-energy.md:23-27 map to hRconst/hR, hN, hlim, hFH of QOU.BraidsAndKnots.mobius_energy (lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:54); conclusion lim E_cat = E/4 + c with c independent of curve matches. Proof cites (L) at the integration step (mobius-energy-proof.md:54,74). Compiles; axioms [propext, Classical.choice, Quot.sound]."
+      },
+      {
+        "field_hash": {
+          "md": "7455789fdfcf",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.mobius_energy has hypotheses hlim = (L), hFH = the two kernel reductions, hR and hRconst = (R), hN = (N), and concludes E_cat tends to E/4 + c with one c for every curve, as stated. The narrative uses the same hypotheses in the same order; q is still introduced as the aether parameter after the deletion.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1031,6 +1047,24 @@
         "reviewed_at": "2026-08-15T21:19:25.908Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no non-speakable-syntax construction present in context."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7455789fdfcf",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.mobius_energy has hypotheses hlim = (L), hFH = the two kernel reductions, hR and hRconst = (R), hN = (N), and concludes E_cat tends to E/4 + c with one c for every curve, as stated. The narrative uses the same hypotheses in the same order; q is still introduced as the aether parameter after the deletion.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

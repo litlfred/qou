@@ -1,5 +1,5 @@
 **Mass splitting.**
-The up and down quarks possess the same knot type and environment. The two have the same crossings, so the mass difference $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$ cannot come from crossing orientation. It has to come from the strand weight, which the trace reads through $K = \mathrm{diag}(q, q^{-1})$: the up strand carries $q$, the down strand $q^{-1}$.
+The up and down quarks possess the same knot type and environment. The two have the same crossings, so the mass difference $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$ cannot come from crossing orientation. It has to come from the strand weight, which the trace reads through $K = \mathrm{diag}(q, q^{-1})$: by the dictionary $K = q^{-2T_3}$ the up strand sits on the $q^{-1}$ line and the down strand on the $q$ line.
 
 **Isolation.**
 Like the :refterm[up quark]{#up-quark}, the down quark cannot be isolated. It labels a Borromean component rather than a free particle.

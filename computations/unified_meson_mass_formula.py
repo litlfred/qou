@@ -157,7 +157,11 @@ def main():
                      computed=1 if abs(float((m_K_pred - pdg["K±"])/pdg["K±"])) < 5e-4 else 0,
                      expected=1, tolerance=0,
                      source="Kaon mass prediction within 500 ppm of PDG")
-    print(f"\n  Witness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates unified meson mass formula at canonical proton anchor q_parameter.Q_MP",
+    })
+    print(f"\n  Witness: {_w_out}")
 
 
 if __name__ == "__main__":

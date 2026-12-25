@@ -8,7 +8,7 @@
       "ref": "sim:affine-causal-cone",
       "title": "Causal cone of the $f_q$ iteration",
       "page": "simulators/affine_causal_cone.html",
-      "block": "folio/quantum-observable-universe/information-theory/affine-causal-cone-sim.ts",
+      "block": "folio/quantum-observable-universe/mechanics-of-the-aether/affine-causal-cone-sim.ts",
       "uses": [
         "def:information-speed-of-light",
         "ex:q-connection"

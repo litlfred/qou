@@ -1,19 +1,25 @@
 import sys, json, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 import mpmath as mp
-q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4")
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
+q0 = q_at(); bottle = mp.mpf("878.4")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
 def g(arm, b):
     r = qn(3, b)/qn(2, b)**2
     return mp.mpf(5)/3*r if arm == "5/3" else (3 - 4/qn(3, b))*r
 def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
-a2pi = 1/(mp.mpf("137.0359992713411341151215889253484585354435573925")*2*mp.pi)
-dR0 = mp.mpf("0.0231377159009270723055562557134234898454203026226671163180")
-tauR1 = {"5/3": mp.mpf("890.80350475767220857404794369604861246067695857988052336745"),
-         "sharedG": mp.mpf("874.20414207017066490549775178914068874743284299870871236502")}
-dRCw = {"5/3": mp.mpf("0.0030733210095537893460630194704787423271512804576337038444"),
-        "sharedG": mp.mpf("0.0030134532873549730171180763845673279016513503317503057449")}
+# Inputs read from the producing witness (PR 13760), not copied as literals (qou-rlqb).
+_UP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inner-gamma-w-radiative-box-beta-probe.witness.json")))["data"]
+_IG, _TM = _UP["inner_gamma_w_radiative_box"], _UP["free_neutron_lifetime_matrix"]
+a2pi = 1/(mp.mpf(_UP["calibration_and_electroweak_scales"]["alpha_em_inv_form_b"])*2*mp.pi)
+dR0 = mp.mpf(_IG["Delta_R_V_qou_pred"])
+tauR1 = {"5/3": mp.mpf(_TM["sym3_5_over_3_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"]),
+         "sharedG": mp.mpf(_TM["shared_g_qcg_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"])}
+dRCw = {"5/3": mp.mpf(_IG["delta_RC_lambda_born_sym3"]),
+        "sharedG": mp.mpf(_IG["delta_RC_lambda_born_shared_g"])}
 dR = lambda arm, b: dR0 + a2pi*mp.mpf(3)/2*(g(arm, b) - g(arm, q0))
 dRC = lambda arm, b: a2pi*mp.mpf(3)/4*(6/g(arm, b) - g(arm, b))
 lam = lambda arm, b: g(arm, b)*(1 + dRC(arm, b))
@@ -47,4 +53,4 @@ for arm in tauR1:
         ft = Ft0*V2(q0)*(1+dR0)/(V2(b)*(1+dR(arm, b))); out["H2"][f"{arm}_{bn}"] = {"Ft": mp.nstr(ft, 8), "rel": mp.nstr((ft-Ftx)/Ftx, 4), "passes_0.3pct": bool(abs((ft-Ftx)/Ftx) <= mp.mpf("0.003"))}
 for bn, b in (("q0", q0), ("bV", bV)):
     vus = mp.sqrt(1-V2(b)); out["H3"][bn] = {"V_us": mp.nstr(vus, 6), "rel_vs_0.2243": mp.nstr((vus-mp.mpf("0.2243"))/mp.mpf("0.2243"), 4)}
-print(json.dumps(out, indent=1)); json.dump(out, open("heldout.witness.json", "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("heldout.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

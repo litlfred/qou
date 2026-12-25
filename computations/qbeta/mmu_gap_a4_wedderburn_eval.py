@@ -18,10 +18,12 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
               _Path_qp(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 def main():
-    mp.mp.dps = 60
+    set_compute_dps(max(60, mp.mp.dps))
     
     q_val = Q_MP
     
@@ -69,7 +71,7 @@ def main():
     print(f"chi_21 / 2: {chi_21_eval / 2}")
     
     # What is the exact 209.75 ppb factor?
-    target_factor = 1.0 - 209.75e-9
+    target_factor = 1.0 - (839 / 4) * 1e-9
     print(f"Target factor: {target_factor}")
 
 if __name__ == "__main__":

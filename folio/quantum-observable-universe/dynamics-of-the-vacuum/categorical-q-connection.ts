@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.CategoricalQConnection",
     validation: "not_checked",
   },
-  uses: ["def:categorical-q-ext-deriv", "def:q-step", 
+  uses: ["def:q-step", 
     "def:categorical-connection",
   ],
 });

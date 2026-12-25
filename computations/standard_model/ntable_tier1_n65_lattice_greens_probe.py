@@ -416,6 +416,48 @@ def main() -> None:
     )
     wb.add_data("symbolic_ring_certificates", sym_res["certificates"])
     wb.add_data("five_patch_greens_and_correlation_length_evaluation", num_res["payload"])
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: CODATA 2022 SI defining constants and PDG 2024 charged pion mass (Cal_pi physical length scale benchmark) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit algebraic proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "pi_pm_mass_mev": {
+                    "value": str(pdg_ds["pi-pm-mass"]["value"]),
+                    "uncertainty": "0.00018",
+                    "units": "MeV",
+                    "dataset": "PDG 2024",
+                    "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+                    "role": "experimental_comparison_target_only",
+                },
+                "planck_constant_J_s": {
+                    "value": codata("Planck constant").value_str,
+                    "uncertainty": "0 (exact SI 2019)",
+                    "units": "J s",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+                "speed_of_light_m_s": {
+                    "value": codata("speed of light in vacuum").value_str,
+                    "uncertainty": "0 (exact SI 2019)",
+                    "units": "m s^-1",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+                "elementary_charge_C": {
+                    "value": codata("elementary charge").value_str,
+                    "uncertainty": "0 (exact SI 2019)",
+                    "units": "C",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     out_path = wb.save(
         {

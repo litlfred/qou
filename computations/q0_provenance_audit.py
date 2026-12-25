@@ -133,7 +133,7 @@ CANONICAL_FIELDS = ("q0Anchor", "q0Value")
 # Distance thresholds in ppb from the proton pin.
 PROTON_PPB = 1.0
 MUON_PPB_LO, MUON_PPB_HI = 5.0, 30.0
-TRUNC_PPB_LO, TRUNC_PPB_HI = 1000.0, 1600.0
+FIVE_DIGIT_PPB_LO, FIVE_DIGIT_PPB_HI = 1000.0, 1600.0
 
 
 def classify(value) -> tuple[str, float] | None:
@@ -151,7 +151,7 @@ def classify(value) -> tuple[str, float] | None:
         return "proton", ppb
     if MUON_PPB_LO <= ppb <= MUON_PPB_HI:
         return "muon", ppb
-    if TRUNC_PPB_LO <= ppb <= TRUNC_PPB_HI:
+    if FIVE_DIGIT_PPB_LO <= ppb <= FIVE_DIGIT_PPB_HI:
         return "truncated-5-digit", ppb
     return "other", ppb
 
@@ -298,7 +298,7 @@ def main() -> int:
     ap.add_argument("--root", default=".")
     ap.add_argument("--list-other", action="store_true",
                     help="print every file in the 'other' bucket")
-    ap.add_argument("--list-truncated", action="store_true",
+    ap.add_argument("--list-truncated", dest="list_five_digit", action="store_true",
                     help="print every file on the 5-digit truncated anchor")
     ap.add_argument("--json", action="store_true",
                     help="emit the census as JSON and nothing else")
@@ -448,7 +448,7 @@ def main() -> int:
         print("\n  'other' bucket (neither pin):")
         for f in per_bucket_files["other"]:
             print(f"    {f}")
-    if args.list_truncated:
+    if args.list_five_digit:
         print("\n  5-digit truncated anchor:")
         for f in per_bucket_files["truncated-5-digit"]:
             print(f"    {f}")

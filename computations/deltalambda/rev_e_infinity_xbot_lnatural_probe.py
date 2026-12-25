@@ -117,12 +117,14 @@ if _MARK not in _TEXT:
 _NS: dict = {"__name__": "_xbot_relaxation_defs", "__file__": _SRC}
 exec(_TEXT[:_TEXT.index(_MARK)], _NS)  # noqa: S102 — deliberate, and the split is asserted
 
+from substrate._precision import set_compute_dps  # noqa: E402
+
 mp = _NS["mp"]
 # The relaxation probe's working precision, restated here because a prelude run
 # through exec() is invisible to the import-time / never-raises dps audits. The
 # assert keeps the two in step: change the relaxation probe and this fails.
-assert mp.dps == 25, f"relaxation probe dps moved to {mp.dps}; update this probe"
-mp.dps = 25
+assert 25 == mp.dps, f"relaxation probe dps moved to {mp.dps}; update this probe"
+set_compute_dps(25)
 G, R, W, epsx = _NS["G"], _NS["R"], _NS["W"], _NS["epsx"]
 b0_of, lin_w = _NS["b0_of"], _NS["lin_w"]
 LNQ, LNQ_HALF, TOL = _NS["LNQ"], _NS["LNQ_HALF"], _NS["TOL"]
@@ -205,47 +207,127 @@ def G_split(u, pe: int) -> mp.mpf:
 # The best +-chi_S move as an s-t minimum cut, in mpf throughout
 # --------------------------------------------------------------------------------------------
 def _maxflow(cap, s: int, t: int):
-    """Edmonds-Karp on a dense capacity matrix of mpf (and +inf).  Returns (flow, source side)."""
+    """Exact Dinic max-flow on a capacity matrix of mpf (and +inf).
+
+    Converts finite mpf capacities to exact dyadic integers (at `mp.prec + 64`
+    guard bits beyond the largest exponent, preserving every significant mantissa
+    bit), runs sparse-adjacency Dinic's algorithm, and evaluates the returned
+    minimum-cut capacity directly in original `mpf` from `cap`.
+    Returns (flow, source_side).
+    """
     n = len(cap)
-    res = [row[:] for row in cap]
-    flow = mp.mpf(0)
+    # Quick BFS on +inf edges to detect unbounded s-t paths immediately.
+    inf_seen = [False] * n
+    inf_seen[s] = True
+    iq = [s]
+    for u in iq:
+        row_u = cap[u]
+        for v in range(n):
+            if not inf_seen[v] and row_u[v] == mp.inf:
+                if v == t:
+                    raise ValueError(
+                        "an infinite-capacity s-t path: the move problem is unbounded"
+                    )
+                inf_seen[v] = True
+                iq.append(v)
+
+    max_exp = None
+    for u in range(n):
+        row_u = cap[u]
+        for v in range(n):
+            c = row_u[v]
+            if c > 0 and c != mp.inf:
+                e = c._mpf_[2]
+                if max_exp is None or e > max_exp:
+                    max_exp = e
+
+    if max_exp is None:
+        return mp.mpf(0), [v for v in range(n) if inf_seen[v]]
+
+    base_exp = max_exp - (mp.prec + 64)
+    total_fin = 0
+    edges = []
+    for u in range(n):
+        row_u = cap[u]
+        for v in range(n):
+            c = row_u[v]
+            if c > 0:
+                if c == mp.inf:
+                    edges.append((u, v, None))
+                else:
+                    _, man, exp, _ = c._mpf_
+                    shift = exp - base_exp
+                    w = (man << shift) if shift >= 0 else (man >> (-shift))
+                    if w > 0:
+                        edges.append((u, v, w))
+                        total_fin += w
+
+    inf_int = total_fin + 1
+    adj: list[list[list[int]]] = [[] for _ in range(n)]
+    for u, v, w in edges:
+        cap_w = inf_int if w is None else w
+        fwd = [v, cap_w, len(adj[v])]
+        rev = [u, 0, len(adj[u])]
+        adj[u].append(fwd)
+        adj[v].append(rev)
+
+    flow_int = 0
     while True:
-        par = [-1] * n
-        par[s] = s
+        level = [-1] * n
+        level[s] = 0
         q = [s]
-        for v in q:
-            for w in range(n):
-                if par[w] < 0 and res[v][w] > 0:
-                    par[w] = v
-                    q.append(w)
-        if par[t] < 0:
-            return flow, [v for v in range(n) if par[v] >= 0]
-        f = mp.inf
-        w = t
-        while w != s:
-            f = min(f, res[par[w]][w])
-            w = par[w]
-        if f == mp.inf:
-            raise ValueError("an infinite-capacity s-t path: the move problem is unbounded")
-        w = t
-        while w != s:
-            res[par[w]][w] -= f
-            res[w][par[w]] += f
-            w = par[w]
-        flow += f
+        for u in q:
+            lu = level[u] + 1
+            for e in adj[u]:
+                v = e[0]
+                if level[v] < 0 and e[1] > 0:
+                    level[v] = lu
+                    q.append(v)
+        if level[t] < 0:
+            break
+        it = [0] * n
+
+        def _dfs(u: int, pushed: int) -> int:
+            if u == t:
+                return pushed
+            au = adj[u]
+            nu = len(au)
+            lu = level[u] + 1
+            while it[u] < nu:
+                e = au[it[u]]
+                v = e[0]
+                if e[1] > 0 and level[v] == lu:
+                    tr = _dfs(v, pushed if pushed < e[1] else e[1])
+                    if tr > 0:
+                        e[1] -= tr
+                        adj[v][e[2]][1] += tr
+                        return tr
+                it[u] += 1
+            return 0
+
+        while True:
+            pushed = _dfs(s, inf_int)
+            if pushed == 0:
+                break
+            flow_int += pushed
+            if flow_int >= inf_int:
+                raise ValueError(
+                    "an infinite-capacity s-t path: the move problem is unbounded"
+                )
+
+    src_side = [v for v in range(n) if level[v] >= 0]
+    src_mask = [level[v] >= 0 for v in range(n)]
+    flow = mp.fsum(
+        cap[u][v]
+        for u in src_side
+        for v in range(n)
+        if not src_mask[v] and cap[u][v] > 0
+    )
+    return flow, src_side
 
 
-def best_move(u, pe: int, sign: int, force: int | None = None):
-    """max over S of G(u + sign chi_S) - G(u), and an S attaining it.  With `force = v` the max
-    is over S containing v only (an infinite cost on x_v = 0), which is how M5 measures the best
-    NON-EMPTY move: the plain min cut always has the empty set at gain 0 to fall back on.
-
-    Minimise the cost E(x) = -gain over x in {0,1}^n (x_j = 1 iff j in S).  Node j on the SINK
-    side means x_j = 1.  A unary cost c x_j is an edge s->j of capacity c (c >= 0) or the
-    constant c plus an edge j->t of capacity -c (c < 0).  A pair term with E(0,0) = E(1,1) = 0,
-    E(0,1) = A, E(1,0) = B is the edge j->j' (A) plus j'->j (B) when both are >= 0; otherwise it
-    is reparametrised through the unaries, which needs exactly A + B >= 0 — i.e. concavity of
-    `psi` at the integers involved (M3)."""
+def _build_move_network(u, pe: int, sign: int):
+    """Build the unforced (cap, const) s-t min-cut network for G(u + sign chi_S) - G(u)."""
     n = len(u)
     unary = [mp.mpf(0)] * n
     pair = []
@@ -278,8 +360,6 @@ def best_move(u, pe: int, sign: int, force: int | None = None):
 
     for j in range(n):
         add_unary(j, unary[j])
-    if force is not None:
-        cap[force][t] = mp.inf
     for j, jp, A, B in pair:
         if A >= 0 and B >= 0:
             cap[j][jp] += A
@@ -292,6 +372,25 @@ def best_move(u, pe: int, sign: int, force: int | None = None):
             add_unary(j, B)
             add_unary(jp, -B)
             cap[j][jp] += A + B
+    return cap, const
+
+
+def best_move(u, pe: int, sign: int, force: int | None = None):
+    """max over S of G(u + sign chi_S) - G(u), and an S attaining it.  With `force = v` the max
+    is over S containing v only (an infinite cost on x_v = 0), which is how M5 measures the best
+    NON-EMPTY move: the plain min cut always has the empty set at gain 0 to fall back on.
+
+    Minimise the cost E(x) = -gain over x in {0,1}^n (x_j = 1 iff j in S).  Node j on the SINK
+    side means x_j = 1.  A unary cost c x_j is an edge s->j of capacity c (c >= 0) or the
+    constant c plus an edge j->t of capacity -c (c < 0).  A pair term with E(0,0) = E(1,1) = 0,
+    E(0,1) = A, E(1,0) = B is the edge j->j' (A) plus j'->j (B) when both are >= 0; otherwise it
+    is reparametrised through the unaries, which needs exactly A + B >= 0 — i.e. concavity of
+    `psi` at the integers involved (M3)."""
+    n = len(u)
+    s, t = n, n + 1
+    cap, const = _build_move_network(u, pe, sign)
+    if force is not None:
+        cap[force][t] = mp.inf
     try:
         flow, src_side = _maxflow(cap, s, t)
     except ValueError:
@@ -309,11 +408,25 @@ def apply_move(u, S, sign):
 def steepest_ascent(pe: int, n: int, max_steps: int = 200):
     u = [0] * n
     steps = 0
+    s, t = n, n + 1
     while True:
         gp, Sp = best_move(u, pe, +1)
         gm, Sm = best_move(u, pe, -1)
         if max(gp, gm) <= GAIN_TOL:
-            margin = max(best_move(u, pe, sg, force=v)[0] for sg in (+1, -1) for v in range(n))
+            margin = NEG_INF
+            for sg in (+1, -1):
+                cap, const = _build_move_network(u, pe, sg)
+                for v in range(n):
+                    saved = cap[v][t]
+                    cap[v][t] = mp.inf
+                    try:
+                        flow, _ = _maxflow(cap, s, t)
+                        g = -(flow + const)
+                    except ValueError:
+                        g = NEG_INF
+                    cap[v][t] = saved
+                    if g > margin:
+                        margin = g
             return u, steps, gp, gm, margin
         u = apply_move(u, Sp, +1) if gp >= gm else apply_move(u, Sm, -1)
         steps += 1
@@ -323,7 +436,7 @@ def steepest_ascent(pe: int, n: int, max_steps: int = 200):
 
 # --------------------------------------------------------------------------------------------
 print("the bottom edge's INTEGER program is L-natural-concave — exact maximum by min cut")
-print(f"  q0 = {mp.nstr(mp.mpf(Q_50_DIGIT_STR), 20)} (proton pin);  mp.dps = {mp.dps}")
+print(f"  q0 = {mp.nstr(mp.mpf(Q_50_DIGIT_STR), 20)} (proton pin);  dps = {mp.dps}")
 print(f"  frames pe = 0..{PEMAX}, N = {NROWS} rows")
 print(flush=True)
 
@@ -427,7 +540,7 @@ check("M5 every frame reaches a point no +-chi_S move improves",
           for r in _m5) and MARGIN < -GAIN_TOL and _top_supp < NROWS,
       f"pe = 0..{PEMAX} at N = {NROWS} rows: max over frames {mp.nstr(B_INT, 22)}.  The best "
       f"NON-EMPTY move at any optimum gains {mp.nstr(MARGIN, 6)}, so the certificate does not rest "
-      f"on rounding (the gains are evaluated at mp.dps = {mp.dps}).  The deepest "
+      f"on rounding (the gains are evaluated at dps = {mp.dps}).  The deepest "
       f"support is {_top_supp} rows, well inside N.  By Murota's L-natural optimality theorem "
       f"each is the exact integer maximum for its (pe, N)"
       + (f"; the BMAX = 10 enumeration recorded {mp.nstr(INT_SUP_ENUM, 22)}"
@@ -520,12 +633,41 @@ LEMMAS_OK = all(o for n, o, _ in CHECKS if n.startswith(("M7", "M8", "M9")))
 
 print("M6  the G1-free cut with the certified integer maximum")
 _XR: dict[int, mp.mpf] = {}
+_AP_G = _ap_value.__globals__
+_AP_D1 = _AP_G["_DOWN"][-1] + _AP_G["_UP"][-1]
+_AP_EPSI = _AP_G["epsi"]
+_AP_LNQ_I = _AP_G["LNQ_I"]
+_XR_STATE = [0, 0, 0]  # [last_ell, tot_before_quad, cum_C]
 
 
 def xrun(ell: int) -> mp.mpf:
+    """Exact value of `_sc(_ap_value([-1] * ell, False))` via O(1)-per-step recurrence.
+
+    For `u = [-1] * ell` (`bounded_above=False`), the `S-S` pair term vanishes identically
+    (`u[i] - u[j] == 0`) and each separation `k = |b - a| in 1..ell-1` enters with multiplicity
+    `ell - k` in both directions:
+      ap_value([-1]*ell, False) = ell * (_DOWN[-1] + _UP[-1])
+                                  - sum_{k=1}^{ell-1} (ell - k) * C(k)
+                                  - (LNQ_I * ell) // 2,
+    where C(k) = 2*epsi(2*k) - epsi(2*k - 1) - epsi(2*k + 1).
+    """
     if ell not in _XR:
-        _XR[ell] = _sc(_ap_value([-1] * ell, False))
+        last_ell, tot, cum_c = _XR_STATE
+        for m in range(last_ell + 1, ell + 1):
+            if m > 1:
+                k = m - 1
+                cum_c += 2 * _AP_EPSI(2 * k) - _AP_EPSI(2 * k - 1) - _AP_EPSI(2 * k + 1)
+            tot += _AP_D1 - cum_c
+            _XR[m] = _sc(tot - (_AP_LNQ_I * m) // 2)
+        _XR_STATE[:] = [ell, tot, cum_c]
     return _XR[ell]
+
+
+# Self-certify exact integer identity against direct _ap_value on ell = 1..20.
+for _el in range(1, min(21, ELLMAX)):
+    assert xrun(_el) == _sc(_ap_value([-1] * _el, False)), (
+        f"xrun recurrence mismatch at ell={_el}"
+    )
 
 
 def cut_for(b_top, b_bot) -> int:

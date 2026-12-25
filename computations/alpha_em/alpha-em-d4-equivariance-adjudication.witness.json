@@ -3,12 +3,12 @@
   "description": "Adjudicates D4 of the conjugation-doubling dictionary: the tau identification must carry the 2-strand CHANNEL transpose to conjugation; the 5-letter partition transpose is excluded (isotype std->std(x)sign vs conjugation isotype-preserving, chi_std real). Exact geometry: bar/transpose = the two reflection axes of the fibre circle (fixed pts q=+-1 classical / q=+-i democratic); at q=+-i the Hecke relation degenerates to (sigma-+i)^2 \u2014 channels merge at spec(J). Derives no clause; nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-conjugation-doubling-dictionary.md",
   "tier": "symbolic-exact (sympy; S5 characters over all 7 classes + circle geometry + degenerate Hecke relation)",
-  "computedAt": "2026-07-18T14:22:31.273903+00:00",
-  "commitSha": "b1360b82d9ade6c1181a9fc44b2f7c67c3b740ad",
+  "computedAt": "2026-12-20T21:33:08.269705+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_d4_equivariance_adjudication_probe.py",
-  "scriptHash": "e330bc191aa5",
+  "scriptHash": "bb8b91f19250",
   "assertions": [
     {
       "name": "partition_transpose_excluded_isotype_mismatch",
@@ -43,5 +43,9 @@
     "attacks": "D4 of brick 1 (the corrected dictionary, this PR); the correspondence wall's unification route now has a UNIQUE target",
     "partition_transpose_role": "not lost \u2014 it is the flavor-side fermion-boson/spin-flip doubling (cf. the merged SU(4)/Schur-Weyl flavor work), a different doubling from the photon channel pair",
     "scope_guard": "necessary conditions + one exclusion; derives NO clause; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

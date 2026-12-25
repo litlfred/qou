@@ -13,11 +13,11 @@
   "label": "lem:nucleon-borromean-topology",
   "kind": "lemma",
   "title": "Nucleon Borromean topology and Hopf-link binding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-nucleon-borromean-topology"
-  ],
-  "cites": [
-    "references/thurston1978"
   ],
   "tags": [
     "nucleon",
@@ -25,7 +25,7 @@
     "hopf-link",
     "color-exchange"
   ],
-  "leanRef": "qou:QOU.MassTheory.nucleon_borromean_topology",
+  "leanRef": "qou:QOU.LinkCarrier.hopf_binding",
   "text": "nucleon-borromean-topology.md",
   "leanSource": "nucleon-borromean-topology.lean",
   "provenance": "authored"

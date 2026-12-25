@@ -25,10 +25,11 @@ theorem qIntBal_incr (hq : 1 < q) (k : ℕ) :
   have hq1 : q - q⁻¹ ≠ 0 := by linarith
   have hm : 0 ≤ q + q⁻¹ - 2 := unknot_series_nonneg (by linarith)
   induction k with
-  | zero => simp [qIntBal, hq1]
+  | zero => simp [qIntBal_eq_div, hq1]
   | succ k ih =>
     obtain ⟨h1, h2⟩ := ih
-    have t := qIntBal_three_term q hq0 hq1 k
+    have t := qIntBal_three_term q hq0.isUnit k
+    rw [Ring.inverse_eq_inv'] at t
     have h3 : 0 ≤ qIntBal q (k + 1) := by linarith
     refine ⟨?_, h3⟩
     show 1 ≤ qIntBal q (k + 2) - qIntBal q (k + 1)

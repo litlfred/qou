@@ -244,6 +244,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref QOU.LiftingDescent.skein_generation is a Context-class theorem about an older statement (generation by torus knots + Hopf link); nothing formalises the HOMFLYPT skein module of S^3, link isotopy, or HOMFLYPT existence, which the claim (Sk(S^3) free of rank one on the unknot) needs. Not provable in this pass; classical theorem to be cited."
+      },
+      {
+        "field_hash": {
+          "md": "a5006cec55db",
+          "ts": "6d7e92eeb3cb",
+          "lean": "4cf6e614003b",
+          "lean_statement": "0c866936e984"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "9afaeb7776dbce7ca777cdfcb02a974b59fe6850",
+        "evidence": "QOU.MathlibExt.PL.GeomBraid.link_skein_module_free_on_unknot, SkeinTriple.exists_word, SkeinTriple.of_word",
+        "notes": "Statement: free of rank one on the unknot, [L] = P_L [U], uniqueness, over a commutative ring with a, q, q - q^-1 invertible, for polygonal links in R^3 up to Delta-equivalence. The proof narrative follows the Lean: skein triples of links are those of closed braids, then spanning and freeness by the Hecke algebra."
       }
     ],
     "proof-rater-strategy-clarity": [

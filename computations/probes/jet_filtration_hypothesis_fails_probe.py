@@ -38,7 +38,7 @@ false in the data -- conditional on one identification I have NOT established.
 
 WHY THIS EXISTS
 ---------------
-`content/.../mass-theory/jet-filtration-binding-extensive.md` proves that
+`content/.../mass-habiro-plancherel/jet-filtration-binding-extensive.md` proves that
 
     B(A) = sum_{n=2}^{A} m_e * a_D^(n) * w_n
 

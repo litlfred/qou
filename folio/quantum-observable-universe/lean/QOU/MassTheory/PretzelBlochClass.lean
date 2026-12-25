@@ -18,12 +18,15 @@ file proves, over every commutative ring and with no analysis:
   `1 − ε² = ε³` and `1 + ε = ε⁻²`, so both shapes are powers of `ε` up to sign.
 * `6 · (2[−ε] + [ε²] + 6[ε]) = 0` in `P(F)` (`six_smul_pretzelClass_add`): eleven
   five-term relations, each among shapes of the form `±ε^k`, combine to it.
+* Exactly, `2[−ε] + [ε²] + 6[ε] = −([ε] + [1 − ε])` in `P(F)`
+  (`pretzelClass_add_eq_neg_refl`), again from eleven five-term relations among `±ε^k`.
 
-So, up to the `6`-torsion of `P(F)`, the pretzel class is minus the `5₂` class
-`3[y] = 6[ε]` (`six_smul_pretzelClass_add_fiveTwo`). Any regulator into a torsion-free
-group (the Bloch–Wigner function is one) gives them opposite values; that step lives in
-`QOU/Transcendental/` and is not taken here. Whether the factor `6` can be removed with
-relations among shapes outside `±ε^k` is not decided here.
+So the pretzel class is minus the `5₂` class `3[y] = 6[ε]`, minus the reflection element
+`[ε] + [1 − ε]` (`pretzelClass_add_fiveTwo_eq_neg_refl`). Six times that element is a
+combination of the same five-term relations, which is where the factor `6` of the first
+statement comes from. Any regulator into a torsion-free group (the Bloch–Wigner function
+is one) gives the two classes opposite values; that step lives in `QOU/Transcendental/` and
+is not taken here.
 
 ## Scope
 
@@ -186,6 +189,95 @@ theorem six_smul_pretzelClass_add :
   rw [key, sub_eq_zero.mpr r0, sub_eq_zero.mpr r1, sub_eq_zero.mpr r2, sub_eq_zero.mpr r3, sub_eq_zero.mpr r4, sub_eq_zero.mpr r5, sub_eq_zero.mpr r6, sub_eq_zero.mpr r7, sub_eq_zero.mpr r8, sub_eq_zero.mpr r9, sub_eq_zero.mpr r10]
   simp
 
+set_option maxHeartbeats 1000000 in
+/-- **Exact form: `2[−ε] + [ε²] + 6[ε] = −([ε] + [1 − ε])` in `P(F)`.** Here
+`1 − ε = ε⁵`, so `[ε] + [ε⁵]` is the reflection element `[x] + [1 − x]` at `x = ε`.
+Eleven five-term relations among shapes `±ε^k`. -/
+theorem pretzelClass_add_eq_neg_refl :
+    pretzelClass ε + (6 : ℕ) • cls ε + (cls ε + cls (ε ^ 5)) = 0 := by
+  have r0 : cls (-(ε + ε ^ 2) ^ 4) + cls (ε ^ 3) + cls ((ε + ε ^ 2) ^ 2) = cls (-(ε + ε ^ 2)) + cls (ε) :=
+    five_term_of (x' := -ε ^ 4) (y' := -ε) (w := ε ^ 3) (w' := ε ^ 2)
+      (by linear_combination (ε ^ 9 + 3*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (1) * h)
+      (by linear_combination (ε ^ 2 + 1) * h) (by linear_combination (1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 5) (by linear_combination (ε ^ 10 + 3*ε ^ 9 + 3*ε ^ 8 + 2*ε ^ 7 + 2*ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (-ε ^ 2) (by linear_combination (ε ^ 7 + 3*ε ^ 6 + 3*ε ^ 5 + 2*ε ^ 4 + 2*ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 3) * h) (by linear_combination (ε ^ 8 + 3*ε ^ 7 + 3*ε ^ 6 + 2*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2) * h) (by linear_combination (ε ^ 3 - ε ^ 2 + ε) * h)
+  have r1 : cls (-(ε + ε ^ 2)) + cls (ε ^ 2) + cls ((ε + ε ^ 2)) = cls (-ε) + cls (ε) :=
+    five_term_of (x' := -ε) (y' := -(ε + ε ^ 2)) (w := ε ^ 2) (w' := ε ^ 3)
+      (by linear_combination (1) * h) (by linear_combination (1) * h)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 2 + 1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 3) (by linear_combination (ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (-(ε + ε ^ 2) ^ 2) (by linear_combination (ε ^ 3 + ε ^ 2 + 1) * h))
+      (by ring) (by linear_combination (ε) * h) (by linear_combination (ε) * h)
+  have r2 : cls (-(ε + ε ^ 2)) + cls (-(ε + ε ^ 2) ^ 4) + cls (-ε) = cls ((ε + ε ^ 2) ^ 5) + cls ((ε + ε ^ 2) ^ 3) :=
+    five_term_of (x' := -ε) (y' := ε ^ 5) (w := -ε ^ 4) (w' := (ε + ε ^ 2))
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 12 + 4*ε ^ 11 + 6*ε ^ 10 + 5*ε ^ 9 + 4*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 11 + 4*ε ^ 10 + 6*ε ^ 9 + 5*ε ^ 8 + 4*ε ^ 7 + 3*ε ^ 6 + 2*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (-ε ^ 4 - ε + 1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 3) (by linear_combination (ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (-ε ^ 6) (by linear_combination (ε ^ 13 + 4*ε ^ 12 + 6*ε ^ 11 + 5*ε ^ 10 + 4*ε ^ 9 + 3*ε ^ 8 + 2*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (-ε ^ 8 - 4*ε ^ 7 - 6*ε ^ 6 - 4*ε ^ 5 - ε ^ 4) * h) (by linear_combination (-ε ^ 3 - ε) * h) (by linear_combination (-ε ^ 3 - 2*ε ^ 2 - ε) * h)
+  have r3 : cls (-(ε + ε ^ 2)) + cls (-ε ^ 4) + cls ((ε + ε ^ 2) ^ 5) = cls (ε ^ 3) + cls (-(ε + ε ^ 2)) :=
+    five_term_of (x' := -ε) (y' := (ε + ε ^ 2) ^ 3) (w := (ε + ε ^ 2) ^ 2) (w' := -ε)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (-ε ^ 4 - ε ^ 3 + 1) * h) (by linear_combination (ε ^ 4 + 2*ε ^ 3 + ε ^ 2 + ε + 1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 3) (by linear_combination (ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (-ε ^ 2) (by linear_combination (ε ^ 2 + 1) * h))
+      (by ring) (by linear_combination (-ε ^ 7 - 4*ε ^ 6 - 6*ε ^ 5 - 5*ε ^ 4 - 3*ε ^ 3 - ε ^ 2) * h) (by ring)
+  have r4 : cls (-ε) + cls ((ε + ε ^ 2) ^ 5) + cls (ε ^ 3) = cls (-(ε + ε ^ 2) ^ 4) + cls ((ε + ε ^ 2) ^ 2) :=
+    five_term_of (x' := -(ε + ε ^ 2)) (y' := -ε ^ 4) (w := ε ^ 5) (w' := ε)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 9 + 3*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 10 + 3*ε ^ 9 + 3*ε ^ 8 + 2*ε ^ 7 + 2*ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (ε ^ 2 - ε + 1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 2) (by linear_combination (1) * h))
+      (isUnit_of_mul_eq_one _ (ε ^ 3) (by linear_combination (ε ^ 8 + 3*ε ^ 7 + 3*ε ^ 6 + 2*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by ring) (by linear_combination (ε ^ 3) * h) (by linear_combination (-ε) * h)
+  have r5 : cls (-ε) + cls (ε ^ 3) + cls ((ε + ε ^ 2)) = cls (-ε ^ 4) + cls (ε ^ 2) :=
+    five_term_of (x' := -(ε + ε ^ 2)) (y' := -(ε + ε ^ 2) ^ 4) (w := ε) (w' := ε ^ 5)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 9 + 3*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 2 - ε + 1) * h) (by linear_combination (ε ^ 10 + 3*ε ^ 9 + 3*ε ^ 8 + 2*ε ^ 7 + 2*ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (isUnit_of_mul_eq_one _ (ε ^ 2) (by linear_combination (1) * h))
+      (isUnit_of_mul_eq_one _ (-(ε + ε ^ 2) ^ 3) (by linear_combination (-ε ^ 7 - 2*ε ^ 6 - ε ^ 5 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 3) * h) (by ring) (by linear_combination (ε ^ 4 + ε ^ 2) * h)
+  have r6 : cls ((ε + ε ^ 2) ^ 5) + cls (ε ^ 2) + cls ((ε + ε ^ 2) ^ 3) = cls ((ε + ε ^ 2) ^ 3) + cls ((ε + ε ^ 2)) :=
+    five_term_of (x' := ε ^ 5) (y' := ε ^ 3) (w := -ε) (w' := (ε + ε ^ 2) ^ 2)
+      (by linear_combination (ε ^ 12 + 4*ε ^ 11 + 6*ε ^ 10 + 5*ε ^ 9 + 4*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 4 + 2*ε ^ 3 + ε ^ 2 + ε + 1) * h) (by linear_combination (-ε ^ 4 - ε ^ 3 + 1) * h)
+      (isUnit_of_mul_eq_one _ (-ε ^ 4) (by linear_combination (ε ^ 11 + 4*ε ^ 10 + 6*ε ^ 9 + 5*ε ^ 8 + 4*ε ^ 7 + 3*ε ^ 6 + 2*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (ε ^ 2) (by linear_combination (ε ^ 9 + 4*ε ^ 8 + 6*ε ^ 7 + 5*ε ^ 6 + 3*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 8 + 2*ε ^ 7 + ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 2) * h) (by linear_combination (ε ^ 8 + 4*ε ^ 7 + 6*ε ^ 6 + 5*ε ^ 5 + 4*ε ^ 4 + 2*ε ^ 3 + ε) * h) (by linear_combination (-ε ^ 6 - ε ^ 5 - ε ^ 3 + ε) * h)
+  have r7 : cls ((ε + ε ^ 2) ^ 3) + cls (ε) + cls ((ε + ε ^ 2) ^ 2) = cls ((ε + ε ^ 2) ^ 2) + cls ((ε + ε ^ 2)) :=
+    five_term_of (x' := ε ^ 3) (y' := ε ^ 2) (w := -(ε + ε ^ 2)) (w' := (ε + ε ^ 2) ^ 3)
+      (by linear_combination (ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 3 + 2*ε ^ 2 + ε + 1) * h) (by linear_combination (-ε ^ 5 - 2*ε ^ 4 + ε ^ 2 + 1) * h)
+      (isUnit_of_mul_eq_one _ (-ε) (by linear_combination (ε ^ 4 + 2*ε ^ 3 + ε ^ 2 + ε + 1) * h))
+      (isUnit_of_mul_eq_one _ ((ε + ε ^ 2) ^ 2) (by linear_combination (ε ^ 7 + 4*ε ^ 6 + 5*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 4 + ε ^ 3 + ε) * h) (by linear_combination (ε ^ 5 + 3*ε ^ 4 + 3*ε ^ 3 + 2*ε ^ 2 + ε) * h) (by linear_combination (-ε ^ 6 - 2*ε ^ 5 - ε ^ 4 + ε ^ 2 + ε) * h)
+  have r8 : cls ((ε + ε ^ 2)) + cls ((ε + ε ^ 2)) + cls (ε ^ 3) = cls ((ε + ε ^ 2) ^ 2) + cls (ε ^ 2) :=
+    five_term_of (x' := ε) (y' := ε ^ 2) (w := -(ε + ε ^ 2)) (w' := (ε + ε ^ 2) ^ 3)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (ε ^ 3 + 2*ε ^ 2 + ε + 1) * h) (by linear_combination (-ε ^ 5 - 2*ε ^ 4 + ε ^ 2 + 1) * h)
+      (isUnit_of_mul_eq_one _ (-(ε + ε ^ 2) ^ 4) (by linear_combination (ε ^ 7 + 4*ε ^ 6 + 5*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ (-(ε + ε ^ 2) ^ 3) (by linear_combination (ε ^ 7 + 4*ε ^ 6 + 5*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 2 + ε) * h) (by linear_combination (ε) * h) (by linear_combination (-ε ^ 4 - ε ^ 3 + ε ^ 2) * h)
+  have r9 : cls (ε) + cls (ε ^ 2) + cls (ε ^ 3) = cls (ε ^ 3) + cls (ε ^ 5) :=
+    five_term_of (x' := (ε + ε ^ 2)) (y' := (ε + ε ^ 2) ^ 3) (w := (ε + ε ^ 2) ^ 2) (w' := -ε)
+      (by linear_combination (1) * h) (by linear_combination (ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (-ε ^ 4 - ε ^ 3 + 1) * h) (by linear_combination (ε ^ 4 + 2*ε ^ 3 + ε ^ 2 + ε + 1) * h)
+      (isUnit_of_mul_eq_one _ ((ε + ε ^ 2) ^ 5) (by linear_combination (-ε ^ 8 - 3*ε ^ 7 - 2*ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ ((ε + ε ^ 2) ^ 4) (by linear_combination (-ε ^ 8 - 3*ε ^ 7 - 2*ε ^ 6 + ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 2) * h) (by linear_combination (-ε ^ 2) * h) (by linear_combination (-ε ^ 2 + ε) * h)
+  have r10 : cls (ε ^ 2) + cls (ε ^ 3) + cls (ε ^ 2) = cls (ε ^ 5) + cls (ε ^ 5) :=
+    five_term_of (x' := (ε + ε ^ 2) ^ 2) (y' := (ε + ε ^ 2) ^ 5) (w := (ε + ε ^ 2)) (w' := -ε ^ 4)
+      (by linear_combination (ε ^ 3 + ε ^ 2 + 1) * h) (by linear_combination (ε ^ 12 + 4*ε ^ 11 + 6*ε ^ 10 + 5*ε ^ 9 + 4*ε ^ 8 + 3*ε ^ 7 + 2*ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (by linear_combination (-ε ^ 4 - ε + 1) * h) (by linear_combination (ε ^ 11 + 4*ε ^ 10 + 6*ε ^ 9 + 5*ε ^ 8 + 4*ε ^ 7 + 3*ε ^ 6 + 2*ε ^ 5 + 2*ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h)
+      (isUnit_of_mul_eq_one _ ((ε + ε ^ 2) ^ 3) (by linear_combination (-ε ^ 5 - 2*ε ^ 4 + ε ^ 2 + 1) * h))
+      (isUnit_of_mul_eq_one _ ((ε + ε ^ 2) ^ 4) (by linear_combination (-ε ^ 10 - 3*ε ^ 9 - 3*ε ^ 8 - ε ^ 7 + ε ^ 6 + 2*ε ^ 5 + ε ^ 4 + ε ^ 3 + ε ^ 2 + 1) * h))
+      (by linear_combination (ε ^ 6 + ε ^ 5 + ε ^ 3) * h) (by linear_combination (-ε) * h) (by linear_combination (ε ^ 5 + ε ^ 4) * h)
+  have key : pretzelClass ε + (6 : ℕ) • cls ε + (cls ε + cls (ε ^ 5)) =
+      (3 : ℤ) • ((cls (-(ε + ε ^ 2) ^ 4) + cls (ε ^ 3) + cls ((ε + ε ^ 2) ^ 2)) - (cls (-(ε + ε ^ 2)) + cls (ε))) + (2 : ℤ) • ((cls (-(ε + ε ^ 2)) + cls (ε ^ 2) + cls ((ε + ε ^ 2))) - (cls (-ε) + cls (ε))) + (1 : ℤ) • ((cls (-(ε + ε ^ 2)) + cls (-(ε + ε ^ 2) ^ 4) + cls (-ε)) - (cls ((ε + ε ^ 2) ^ 5) + cls ((ε + ε ^ 2) ^ 3))) + (-1 : ℤ) • ((cls (-(ε + ε ^ 2)) + cls (-ε ^ 4) + cls ((ε + ε ^ 2) ^ 5)) - (cls (ε ^ 3) + cls (-(ε + ε ^ 2)))) + (4 : ℤ) • ((cls (-ε) + cls ((ε + ε ^ 2) ^ 5) + cls (ε ^ 3)) - (cls (-(ε + ε ^ 2) ^ 4) + cls ((ε + ε ^ 2) ^ 2))) + (-1 : ℤ) • ((cls (-ε) + cls (ε ^ 3) + cls ((ε + ε ^ 2))) - (cls (-ε ^ 4) + cls (ε ^ 2))) + (-2 : ℤ) • ((cls ((ε + ε ^ 2) ^ 5) + cls (ε ^ 2) + cls ((ε + ε ^ 2) ^ 3)) - (cls ((ε + ε ^ 2) ^ 3) + cls ((ε + ε ^ 2)))) + (1 : ℤ) • ((cls ((ε + ε ^ 2) ^ 3) + cls (ε) + cls ((ε + ε ^ 2) ^ 2)) - (cls ((ε + ε ^ 2) ^ 2) + cls ((ε + ε ^ 2)))) + (-1 : ℤ) • ((cls ((ε + ε ^ 2)) + cls ((ε + ε ^ 2)) + cls (ε ^ 3)) - (cls ((ε + ε ^ 2) ^ 2) + cls (ε ^ 2))) + (11 : ℤ) • ((cls (ε) + cls (ε ^ 2) + cls (ε ^ 3)) - (cls (ε ^ 3) + cls (ε ^ 5))) + (-6 : ℤ) • ((cls (ε ^ 2) + cls (ε ^ 3) + cls (ε ^ 2)) - (cls (ε ^ 5) + cls (ε ^ 5))) := by
+    simp only [pretzelClass]; abel
+  rw [key, sub_eq_zero.mpr r0, sub_eq_zero.mpr r1, sub_eq_zero.mpr r2, sub_eq_zero.mpr r3, sub_eq_zero.mpr r4, sub_eq_zero.mpr r5, sub_eq_zero.mpr r6, sub_eq_zero.mpr r7, sub_eq_zero.mpr r8, sub_eq_zero.mpr r9, sub_eq_zero.mpr r10]
+  simp
+
 end Eps
 
 /-- **The pretzel class against the `5₂` class.** For a root `y` of
@@ -195,18 +287,30 @@ theorem six_smul_pretzelClass_add_fiveTwo {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * 
   rw [fiveTwoClass_eq_six_smul hy]
   exact six_smul_pretzelClass_add (eps_cubic hy)
 
+/-- **Exact form against the `5₂` class.** For a root `y` of `y³ − 2y² + 3y − 1` and
+`ε = y² − y + 1`: `2[−ε] + [ε²] + 3[y] + ([ε] + [1 − ε]) = 0` in `P(F)`. -/
+theorem pretzelClass_add_fiveTwo_eq_neg_refl {y : F}
+    (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
+    pretzelClass (y ^ 2 - y + 1) + fiveTwoClass y +
+      (cls (y ^ 2 - y + 1) + cls (1 - (y ^ 2 - y + 1))) = 0 := by
+  have h := eps_cubic hy
+  rw [fiveTwoClass_eq_six_smul hy, one_sub_eps h]
+  exact pretzelClass_add_eq_neg_refl h
+
 /-- **Bundled statement of `prop:pre-archimedean-pretzel-237-bloch-class`.** For `ε` a root
 of `w³ + w² − 1` in a commutative ring: (1) the saddle equation `w = (1 + w)²(1 − w)` of
 the pretzel potential is that cubic, and the other sign gives `w³ + w² − 2w − 1`; (2) the pretzel class `2[−ε] + [ε²]` lies in `B(F)`;
-(3) `6 · (2[−ε] + [ε²] + 6[ε]) = 0` in `P(F)`. -/
+(3) `6 · (2[−ε] + [ε²] + 6[ε]) = 0` in `P(F)`; (4) exactly,
+`2[−ε] + [ε²] + 6[ε] + ([ε] + [1 − ε]) = 0` in `P(F)`. -/
 theorem pretzel_bloch_class_statement {ε : F} (h : ε ^ 3 + ε ^ 2 - 1 = 0) :
     (∀ w : F, w = (1 + w) ^ 2 * (1 - w) → w ^ 3 + w ^ 2 - 1 = 0) ∧
     (∀ w : F, w = -((1 + w) ^ 2 * (1 - w)) → w ^ 3 + w ^ 2 - 2 * w - 1 = 0) ∧
     pretzelClass ε ∈ BlochGroup F ∧
-    (6 : ℕ) • (pretzelClass ε + (6 : ℕ) • cls ε) = 0 :=
+    (6 : ℕ) • (pretzelClass ε + (6 : ℕ) • cls ε) = 0 ∧
+    pretzelClass ε + (6 : ℕ) • cls ε + (cls ε + cls (1 - ε)) = 0 :=
   ⟨fun _ hw => pretzel_saddle_cubic hw, fun _ hw => pretzel_saddle_cubic_neg hw,
     pretzelClass_mem_blochGroup h,
-    six_smul_pretzelClass_add h⟩
+    six_smul_pretzelClass_add h, by rw [one_sub_eps h]; exact pretzelClass_add_eq_neg_refl h⟩
 
 end
 
@@ -214,3 +318,4 @@ end QOU.Archimedean.PretzelBloch
 
 #print axioms QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement
 #print axioms QOU.Archimedean.PretzelBloch.six_smul_pretzelClass_add_fiveTwo
+#print axioms QOU.Archimedean.PretzelBloch.pretzelClass_add_fiveTwo_eq_neg_refl

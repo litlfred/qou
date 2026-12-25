@@ -8,11 +8,11 @@ repo_root = next((_a for _a in Path(__file__).resolve().parents
 sys.path.insert(0, str(repo_root / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate.constants import q_at, vol_4_1_at, MASS_RATIO_P_E_STR, MASS_RATIO_MU_E_STR, M_P_MEV, M_N_MEV, M_E_MEV
+from qou_substrate.precision import set_compute_dps
 
-# `mp` is the mpmath MODULE here, so a bare `mp.dps = ...` sets a stray
-# attribute and leaves the working context at the default 15. Precision
-# lives on the context: `mp.mp.dps`.
-mp.mp.dps = 50
+# Precision lives on the mpmath context via set_compute_dps() (not a bare
+# attribute on the mpmath module).
+set_compute_dps()
 q0 = q_at(50)
 vol_4_1 = vol_4_1_at(50)
 
@@ -69,7 +69,7 @@ logs = [mp.log(abs(v)) for v in basis_vals]
 try:
     rel = mp.pslq(logs, tol=1e-15, maxcoeff=100)
     if rel:
-        print("Found relation!")
+        print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel}")
         a0 = rel[0]
         if a0 != 0:
@@ -89,7 +89,7 @@ print("\nRunning Additive PSLQ search...")
 try:
     rel2 = mp.pslq(basis_vals, tol=1e-15, maxcoeff=100)
     if rel2:
-        print("Found relation!")
+        print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel2}")
         a0 = rel2[0]
         if a0 != 0:

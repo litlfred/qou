@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-16T10:51:33.548151+00:00",
-  "commitSha": "7859043ba743d0c34bc31cd233ba03d1dbc11960",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:03:38.976287+00:00",
+  "commitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "assertions": [
     {
       "name": "writhe_pp_eq_+2",
@@ -71,25 +71,30 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 477,
+  "durationMs": 984,
   "computation": "inter-nucleon-linked-channel",
   "scriptFile": "inter_nucleon_linked_channel.py",
-  "scriptHash": "7ab4f5bd0065",
-  "scriptCommitSha": "b827a8bf9e1d083d89539601f6aecb5971c0ad41",
+  "scriptHash": "9758cb0a246a",
+  "scriptCommitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/inter_nucleon_linked_channel.py"
+    ],
+    "reproduce": "python3 -u computations/inter_nucleon_linked_channel.py"
   },
   "description": "EXPLORATORY test of the knot-operator census DERIVED lead (PR #1677): the inter-nucleon LINKED channel = Hopf link T(2,+-2). Braid word (provenance: fermion-boson-knot-link.md 2-component link sector + inter-nucleon-channel-color-tube.md), Markov trace (symbolic + 60 dps, Wedderburn blocks), writhe (pp=+2/nn=-2) + linking number (+-1), Markov destabilizability of the 5<->3 bridge, U(1)_framing q^{w.c}. RAW; no fit.",
   "auditOnly": "docs/audits/2026-06-01-inter-nucleon-linked-channel.md",

@@ -20,14 +20,15 @@ moves the braiding and the modular data onto that quotient.
      with cups, and none of these is zero in the quotient;
   2. the `S`-matrix on those `k + 1` simples, computed from braiding and quotient traces, is
      `S_{ij} = [(i+1)(j+1)]`;
-  3. it is invertible. Together with 1, this is the modularity condition for the quotient:
+  3. its determinant is not a zero divisor. Together with 1, this is the modularity condition for the quotient:
      the `S`-matrix on the **complete** list of simples is nondegenerate.
 
 Not proved here: a monoidal structure on the quotient category (the tensor product of objects on
 different strand counts) and a braiding as a natural isomorphism in Mathlib's
 `BraidedCategory`. The braiding here is the action of the crossings on each `Q N`.
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring; the list of
+simple objects is over a local ring, see `TLCupCap.exists_simple_not_mvn_std`.
 
 -- Ref: [jones1983] Index for subfactors, §4.
 -- Ref: [leitner2026] the Temperley–Lieb chapter (bean `hkmt`).
@@ -126,22 +127,23 @@ end Braiding
 
 section Modular
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsLocalRing K]
 
 /-- **Modular data of the semisimplified Temperley–Lieb category at a root of unity.**
-With `ζ = ω²` a primitive `2(k+2)`-th root and `δ = ζ + ζ⁻¹`: the simples of every quotient
+Over a local ring, with `ζ = ω²` a root of level `k` (over a field: a primitive `2(k+2)`-th root)
+and `δ = ζ + ζ⁻¹`: the simples of every quotient
 `Q N` are the vacuum and `p_0, …, p_{k−1}` with cups, none of them zero; the braid `S`-matrix on
-these `k + 1` simples is `[(i+1)(j+1)]`; and it is invertible. -/
-theorem modular_data_quotient (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2)))
+these `k + 1` simples is `[(i+1)(j+1)]`; and its determinant is not a zero divisor. -/
+theorem modular_data_quotient (ω : Kˣ) (k : ℕ) (hζ : LevelRoot (ω ^ 2) k)
     {ε : K} (T : MarkovTower (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
     (∀ N (φ : Q T N), IsSimpleIdem K φ →
       ∃ s, StdLt (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) k N s ∧
         MvN φ (s : Q T N) ∧ (s : Q T N) ≠ 0) ∧
     braidS (ω : K) T k = sMatrix (ω ^ 2) k ∧
-    (braidS (ω : K) T k).det ≠ 0 :=
+    (braidS (ω : K) T k).det ∈ nonZeroDivisors K :=
   ⟨fun N φ hφ => simple_mvn_stdLt_root k hζ T hε N φ hφ,
-    braidS_eq_sMatrix ω k hζ T hε, braidS_det_ne_zero ω k hζ T hε⟩
+    braidS_eq_sMatrix ω k hζ T hε, braidS_det_regular ω k hζ T hε⟩
 
 end Modular
 

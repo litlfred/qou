@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-21T02:38:25.876095+00:00",
-  "commitSha": "4e795bb7926d15857986aeb18b56b2764adbba30",
+  "computedAt": "2026-12-20T21:54:08.359578+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "helium-3_full_tr_M_u_pole_eq_shift_NF",
@@ -18,16 +18,18 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 295,
+  "durationMs": 196,
   "computation": "per-irrep-pole-helium-3-h9",
   "scriptFile": "per_irrep_pole_atom.py",
-  "scriptHash": "0e7b8f60d9a2",
-  "scriptCommitSha": "928351a9f34d7ebe2dde64b891c5a7e8857259ad",
+  "scriptHash": "f3497093ca9d",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
@@ -38,7 +40,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
