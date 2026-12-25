@@ -590,3 +590,106 @@ Requested by Carl's tap "Derive C_K against J_q²" (card cmsg_01CLiYvjTLE97k3bqm
 | full q-sphere | **empty** for every (C, D) scanned |
 
 Reading: the full q-sphere Nilsson spectrum has no magic chamber at any spin-orbit strength, so C_K cannot be re-derived to rescue it; the obstruction is the q orbit-orbit term. The q-l·s alone has a window containing the bare Dirac C_D but needs D below D_Thomas; no derived D is in that window (not searched, and not to be chosen by fit). Production keeps the classical (log-twist) reading.
+
+## Stage 19: c1bP scored on Q_β⁻ (2026-12-25), VOID by the convergence certificate
+
+Preregistration `PREREGISTRATION_dn2m_stage19_c1bp_qbeta.md` (2f4de1f00a). Probe `dn2m_stage19_c1bp_qbeta_probe.py`. Witness `dn2m-stage19-c1bp-qbeta.witness.json`. Tables rebuilt with D_Thomas for the extended domain: 982 bulk Q_β⁻ pairs were added, so the domain grows from 1,190 to 2,134 nuclides, with particle numbers from 5 to 160.
+
+- **Checks.** arm_4 reproduces main's witness (assertion passed), including both two-mass Q_β medians. c1bP's Q_α 1051 is unchanged at 20.10 %.
+- **Certificate: 1.714 keV, above the 1 keV rule, so the run is VOID.** The extension reaches light particle numbers that stage 8's domain (A ≥ 100) never certified.
+
+What the run gave anyway, recorded only:
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 982) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 11.97 % |
+| c1bP (D_Thomas) | 14.63 % | 14.61 % | 14.61 % |
+
+- The c1bP/arm_4 ratio is 1.22, inside reading (a)'s 1.25, but the run is void so no reading is taken.
+- On the extended domain c1bP's binding median is 0.708 % (arm_4 0.557 %). Stage 8 gave 0.528 % on the Q_α domain. Applying c1bP to the extra, lighter bulk nuclei costs binding accuracy.
+- Main's headline Q_β (9.63 %) is the separate Hellmann–Feynman form and is not comparable.
+
+Next, which needs an amendment because the run is void: certify at N_max 28 against 27, or restrict the domain to the particle numbers that stage 8 already certified, decided by the certificate alone.
+
+### Stage 19, amendment A1: certified domain Z, N ≥ 49 (2026-12-25), reading (a)
+
+Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. **Certificate 0.949 keV** (< 1 keV, valid). arm_4 still reproduces main.
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 452) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 13.93 % |
+| c1bP (D_Thomas) | **11.81 %** | **11.75 %** | **13.50 %** |
+
+- **Reading (a): c1bP is better than arm_4 on Q_β⁻** (ratio 0.98, inside the 1.25 scale). B 2548 is 0.564 % (arm_4 0.557 %, on scale) and Q_α 1051 is 20.10 % (unchanged from stage 8).
+- **qou-dn2m's done criterion is met.** A preregistered arm with a converged (< 1 keV) shell correction has now been scored on Q_α 1051, B 2548 and Q_β⁻ 1009 against arm_4.
+- Nothing new is wired. The existing Selected rows (binding/q_alpha_deformed_level_pairing) stand. A Q_β row would need its own card.
+
+### Stage 19 checks (2026-12-25, after the A1 run; diagnostics, not preregistered)
+
+1. **Same set.** Both arms are scored on main's 1,013/1,009 lists. A transition uses c1bP's B only when both nuclei are in the domain; every other transition is arm_4's on both sides, so the two arms differ only on the domain transitions.
+
+   | domain | n (1009) | arm_4 median | c1bP median |
+   |---|---|---|---|
+   | run 1 (all bulk, **void**: certificate 1.714 keV) | 982 | 11.97 % | 14.61 % |
+   | A1 (Z, N ≥ 49; certificate 0.949 keV) | 452 | 13.93 % | 13.50 % |
+
+   The A1 cut was decided by the certificate, but it was set after run 1 had been seen. In the void run c1bP was worse, through the light particle numbers. That is the region A1 removes, so the A1 result holds only for Z, N ≥ 49.
+2. **Paired comparison on the A1 domain (n = 452).**
+   - c1bP is closer on 257 transitions and arm_4 on 195.
+   - The median of the per-transition differences (c1bP − arm_4) is **−1.23 points**, 95 % bootstrap interval **[−2.42, −0.48]** (4,000 resamples, seed fixed). This difference is more than noise.
+   - The difference of the two medians is −0.43 points, interval [−2.52, +1.33]. That is not resolved.
+   - By band (median, arm_4 → c1bP):
+
+     | A | n | arm_4 → c1bP | c1bP closer on |
+     |---|---|---|---|
+     | 98–150 | 153 | 10.83 → 11.29 % | 85 |
+     | 150–200 | 159 | 12.75 → 11.95 % | 84 |
+     | ≥ 200 | 140 | 20.19 → 15.95 % | 88 |
+
+     The gain is in the heavy region.
+   - On the whole 1,009 list the gap is 0.23 points, because 557 transitions are identical in the two arms.
+
+   Script and per-transition dumps: `/mnt/project-files/dn2m-stage19-2026-12-25/` (the bootstrap is random, so it is kept out of compute).
+3. **Physical faithfulness.** arm_4's shell term is an interpolated table between magic-number amplitudes, with a selected skew k = 4 and a separate exp(−θ²) deformation damping. c1bP computes the shell and pairing energies from the single-particle levels of the model's own deformed Hamiltonian (C_K, D_Thomas, ΔN ≤ 2), minimised over shape. That removes the selected skew and table. It still inherits production's pairing gap 3w_tet/√A and the LN window, which is why its rows are labelled Selected, not Conditional.
+
+## Stage 20: the LN pairing tables at their fixed point (qou-11j1)
+
+Preregistered in `PREREGISTRATION_dn2m_stage20_ln_fixed_point.md` (commit 001907c2a7, before any stage-20 number).
+Probe `dn2m_stage20_ln_fixed_point_probe.py` (the stage-19 scorer with `DN2M_LN_FP`, `DN2M_LN_MW`), c1bP tables
+from `dn2m_stage20_ln_tables.py` (pairing only, shell corrections kept from stage 19). Witnesses
+`dn2m-stage20-ln-{p10,fp,fp-mw8,fp-mw12,fp-mw14,fp-mw16}.witness.json`. Scored on the stage-19 A1 sets.
+
+**Neither arm's LN table is at its fixed point on main.** After the fixed 10 damped outer steps, the last step still
+moves Δ or λ₂ by up to 0.071 Δ̄ in production arm_4 and 0.068 Δ̄ in c1bP. P10 (the code on main) reproduces the
+stage-19 witness to 5e-84. Iterated to a change below 1e-40 Δ̄, every arm_4 entry converges (at most 1710 steps at
+mw = 10; 5993 at mw = 16).
+
+c1bP: 48 entries in the scored domain (40 to 72 across windows) stop at the 20 000-step cap with a change of at
+most 1e-6 Δ̄. They sit at the N = 82 closure, with Δ/Δ̄ between 0.016 and 2e-5. There the gap equation has only the
+collapsed solution, and the damped map creeps towards it. This is the slow approach to a zero gap, not a cycle.
+Outcome (c) applies to these entries.
+
+Medians (%), fixed point at windows ±8 to ±16 (mw = 10 is main's window):
+
+| arm | observable | P10 (main) | FP mw 10 | FP 8 | FP 12 | FP 14 | FP 16 | FP spread 8–16 |
+|---|---|---|---|---|---|---|---|---|
+| arm_4 | B 2548 | 0.557 | 0.557 | 0.557 | 0.557 | 0.557 | 0.558 | 0.001 |
+| arm_4 | Q_α 1051 | 17.931 | 17.934 | 17.837 | 18.005 | 18.051 | 18.072 | 0.235 |
+| arm_4 | Q_α A < 150 | 31.584 | 31.611 | 31.684 | 31.265 | 30.983 | 30.855 | 0.829 |
+| arm_4 | Q_β 1009 two-mass | 11.983 | 11.966 | 11.895 | 11.979 | 11.972 | 12.005 | 0.110 |
+| arm_4 | Q_β, 452 domain | 13.927 | 13.927 | 13.771 | 14.099 | 14.222 | 14.263 | 0.493 |
+| c1bP | B 2548 | 0.564 | 0.559 | 0.559 | 0.560 | 0.561 | 0.561 | 0.002 |
+| c1bP | Q_α 1051 | 20.102 | 20.068 | 19.959 | 19.763 | 19.751 | 19.904 | 0.317 |
+| c1bP | Q_α A < 150 | 29.303 | 29.084 | 28.376 | 30.683 | 29.842 | 29.829 | 2.307 |
+| c1bP | Q_β 1009 two-mass | 11.748 | 11.746 | 11.736 | 11.937 | 11.830 | 11.758 | 0.202 |
+| c1bP | Q_β, 452 domain | 13.497 | 13.475 | 13.534 | 13.396 | 13.475 | 13.419 | 0.138 |
+
+**Reading.** This is outcome (b): production's Q_β 1009 moves by −0.016 points and its Q_α for A < 150 by +0.027;
+c1bP's Q_α for A < 150 moves by −0.22. Moving production to the fixed point changes numbers of record, so it goes to
+Carl on a card. The FP numbers solve the stated LN equations; P10 does not.
+
+The window is the larger systematic. Across ±8 to ±16, production's Q_α median spans 0.24 points and its Q_β domain
+median 0.49; c1bP's Q_α for A < 150 spans 2.3. G is renormalised in the same window, but that does not make the
+results window-independent. The window stays at ±10 here, and none was chosen by its score. Deriving the window, or
+removing it, is the next premise on this line. It sits next to the pairing strength 3w_tet/√A (qou-r6r0) and to the
+⁴He double-count question (issue #18788).

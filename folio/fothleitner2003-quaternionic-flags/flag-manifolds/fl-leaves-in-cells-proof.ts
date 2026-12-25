@@ -5,9 +5,7 @@ export default proof({
   sketch: true,
   title: "Proof of Proposition 5.6",
   of: "prop:fl-leaves-in-cells",
-  uses: ["prop:fl-leaves-in-cells", "def:fl-tetraplectic-leaf", "prop:fl-bruhat-quatrisson-flag", "rem:erratum-e5-4-lean"],
+  uses: ["prop:fl-leaves-in-cells", "def:fl-tetraplectic-leaf", "prop:fl-bruhat-quatrisson-flag", "rem:erratum-e5-4-lean", "thm:fl-leaves-are-cells-corrected", "lem:fl-embeddings-respect"],
   cites: ["fothleitner2003", "lu1999", "soibelman1991"],
-  authorNotes: [
-    { kind: "status", date: "2026-12-25", body: "The last claim (the leaves through sigma P_w are the sigma-translates of the leaves through P_w) is now proved for every n from Ad_sigma Lambda = Lambda alone, without Lemma 5.5 (bean qou-skf0). The block stays a sketch: the first claim (each leaf in one Z_w) is unwritten, and the factorisation F_w rests on Lemma 5.5, false for n >= 3 (erratum E5.2)." },
-  ],
+  // status 2026-12-25: first claim proved for n=3 and at Sigma P_w Sigma for all n; F_w vacuous for n>=3 and not a tetraplectomorphism for aleph+; last claim (Sigma-translates) proved for every n from Ad_sigma Lambda = Lambda, without Lemma 5.5
 });

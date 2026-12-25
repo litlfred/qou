@@ -12,7 +12,9 @@ Bean `qou-rat8`. `Φ₉ = 1 + Φ₂ + Φ₄ + Φ₆ + Φ₈` (`phiDeg2`, …, `p
   `N ≤ 10`, over every commutative `ℚ`-algebra, with no analysis, so `KZAssociatorExists K` reduces
   to its levels `N ≥ 11`.
 * `steps_expHalfTrunc_le_nine`, `rationalTower_iff_steps_ten`: the lifting step of
-  `GeneralStep.lean` is proved in degrees `3 ≤ d ≤ 9`, so the rational tower rests on `d ≥ 10`.
+  `GeneralStep.lean` is proved in degrees `3 ≤ d ≤ 9` by this one explicit element. In every degree
+  it follows from Drinfeld's theorem (`AllLevels.lean`, `AllLevelsTower.lean`), whose proof goes
+  through the KZ associator over `ℂ`.
 * `naturalAssociatorsAPS_ten`: the statement of Alekseev, Podkopaeva and Ševera (arXiv:1002.2331,
   Thm 4.2) at level `10`: the degree-`n` part of `Φ₉` has denominators dividing `D(n)`.
 

@@ -1,6 +1,6 @@
 Let $R$ be a commutative ring and $q, q^{-1} \in R$. Put $[3]_q = q^2 + 1 + q^{-2}$, $[4]_q = q^3 + q + q^{-1} + q^{-3}$ and $r = [3]_q[4]_q$, the kaon--pion core of [the strange fusion-pair theorem](#thm:strange-fusion-pair-selection-and-dashen-shift). Let $B, m_u, m_d, m_s \in R$, and write $M^2_{\pi^0}, M^2_{\pi^+}, M^2_{K^+}, M^2_{K^0} \in R$ for the squared meson masses with the electromagnetic shifts removed. Assume:
 
-- *(GMOR at leading order.)* $M^2_{\pi^0} = M^2_{\pi^+} = B(m_u + m_d)$, $M^2_{K^+} = B(m_u + m_s)$ and $M^2_{K^0} = B(m_d + m_s)$ \cite{gellmannoakesrenner1968}. This is external physics, not a result of the paper.
+- *(GMOR at leading order.)* $M^2_{\pi^0} = M^2_{\pi^+} = B(m_u + m_d)$, $M^2_{K^+} = B(m_u + m_s)$ and $M^2_{K^0} = B(m_d + m_s)$ \cite{gellmannoakesrenner1968,weinberg1977-quark-masses}. This is external physics, not a result of the paper.
 - *(The core is the QCD mass ratio.)* The bare core $m^2_{K,0}/m^2_{\pi,0} = r$ of [the strange fusion-pair theorem](#thm:strange-fusion-pair-selection-and-dashen-shift), whose (3,4) pair is the Selected row :refterm[N40]{#named-choice-n40}, is the ratio of these electromagnetism-free masses. This identification is named here; no other block states it.
 
 Then:

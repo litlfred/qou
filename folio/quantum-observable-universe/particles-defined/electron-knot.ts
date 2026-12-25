@@ -10,6 +10,7 @@ export default definition({
   },
   uses: ["def:up-quark", "rem:knot-particle-dictionary"],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Owner ruling 2026-12-25 17:24Z (Carl's tap on card cmsg_01CLiYvjTLE97k3bqmy2GDQMLmHqCkSpMQ3k3G4TEhKPWY): the electron is the generation-1 lepton from which both up and down descend (Table 4 of rem:knot-particle-dictionary), not the partner of the up quark alone." },
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.electronWord` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.Electron` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },
     {
       kind: "note",

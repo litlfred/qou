@@ -1,18 +1,14 @@
-*Let $K$ be an atom-word ([atom](#def:atom-word)) with normal form $T_w \in H_{n(K)}(q)$. Let $\mathrm{G}(q)$ be the Frobenius Gram matrix of the primitive Wedderburn-block operators $\{e_\lambda\}_{\lambda \vdash k,\;k \leq k_{\max}}$. Decompose the normal form in the primitive basis:*
+*Let $K$ be an atom word ([atom](#def:atom-word)) and let $T_K \in H_{n(K)}(q)$ be its element. Write it in the normal-form basis,*
 
 $$
-  T_w
-  \;=\;
-  \sum_\lambda x_\lambda \cdot e_\lambda,
-  \qquad
-  x_\lambda \in \mathbb{Z}_{\geq 0}.
+  T_K \;=\; \sum_{w \in S_{n(K)}} x_w \, T_w ,
 $$
 
-*The coefficient vector $x(K, q) := (x_\lambda)_\lambda$ is determined by $T_w$. The atom $K$ is **:defterm[stable at $q$]{#stable-atom}** if and only if this vector is an integer point of the positivity cone:*
+*and let $\mathrm{G}(q)$ be the Gram matrix $\mathrm{G}_{vw} = \mathrm{tr}_M(T_v T_w)$ of the Markov trace. The coefficient vector $x(K, q) = (x_w)_w$ is determined by $T_K$. The atom $K$ is **:defterm[stable at $q$]{#stable-atom}** if and only if*
 
 $$
-  x(K, q) \in \mathbb{Z}_{\geq 0}^N
-  \quad\text{and}\quad
   \mathrm{G}(q) \, x(K, q) \;\geq\; 0
-  \;\text{coordinatewise.}
+  \quad\text{coordinatewise,}
 $$
+
+*that is, if and only if $T_K$ is :refterm[LP-stable]{#lp-stable} ([LP-stable](#def:lp-stable)), with the definition read on $H_{n(K)}(q)$ in place of $H_3(q)$. This is the test that the [categorical proton](#prop:categorical-proton-exists) satisfies for $1 < q \le q^*$.*

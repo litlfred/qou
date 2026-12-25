@@ -19,7 +19,7 @@
     "papers/unital-groebner-bases/blocks/thm-buchberger",
     "papers/unital-groebner-bases/blocks/def-division-algorithm"
   ],
-  "leanRef": "ugb:UGB.Adic.hAdicNormalEquiv",
+  "leanRef": "ugb:UGB.Adic.hAdic_groebner_basis_theorem",
   "leanVerified": true,
   "text": "hadic-groebner-proof.md",
   "provenance": "authored"

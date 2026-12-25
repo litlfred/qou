@@ -17,7 +17,7 @@ export default proposition({
     "prop:zeeman-lande-spin-half",
     "prop:dirac-coulomb-first-order",
   ],
-  cites: ["reshetikhin-turaev1990", "wenzl1988", "foldy-wouthuysen1950"],
+  cites: ["kauffman-lins1994", "reshetikhin-turaev1990", "wenzl1988", "foldy-wouthuysen1950"],
   tags: ["spin-orbit", "ribbon-twist", "jones-wenzl", "fine-structure"],
   authorNotes: [
     { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.RibbonSpinOrbit` (sorry-free): `twist_balance_plus`, `twist_balance_minus`, with `ZeemanLande.spinOrbit_Qplus` and `spinOrbit_Qminus`, bundled in `ribbon_spin_orbit_statement`. Answers audit item 7 of the Dirac-twist audit (2026-12-15): the ribbon route and the Dirac route are two factors of one spin-orbit term." },

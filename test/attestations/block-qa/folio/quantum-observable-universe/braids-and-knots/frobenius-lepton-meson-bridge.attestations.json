@@ -175,6 +175,23 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. frobenius_lepton_meson_bridge: any nontrivial commutative ring, [2]_q not a zero divisor; the splitting itself needs only the Hoefsmit parameters."
+      },
+      {
+        "field_hash": {
+          "md": "7442d7736ada",
+          "ts": "242c952039b5",
+          "lean": "7200d97d690d",
+          "lean_statement": "fe9465732265"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:16.148Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
       }
     ],
     "proof-statement-integrity": [

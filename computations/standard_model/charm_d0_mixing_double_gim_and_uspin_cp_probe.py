@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-17: Zero-Fit Neutral Charm D0 - D0bar Mixing, Exact Double-GIM
+Gap #9 Wave-17: Neutral Charm D0 - D0bar Mixing, Exact Double-GIM
 (m_s^2 - m_d^2)^2 Quartic Suppression & U-Spin Delta A_CP(K+ K- / pi+ pi-) Bridge.
+
+Measured inputs (tier-1 remedy #27, owner ruling 2026-12-25): the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit.
 
 Unites 5 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
@@ -555,9 +557,10 @@ def main() -> None:
                 output_dir=REPO_ROOT / "computations" / "standard_model",
             )
             wb.set_description(
-                "Zero-fit neutral charm D0 - D0bar mixing (pure-QOU Cloudy-Bag f_D & 1L HQET B_D), "
+                "Neutral charm D0 - D0bar mixing (Cloudy-Bag f_D & 1L HQET B_D), "
                 "exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) "
                 "bridge certified at 115/85-dps."
+                " Measured inputs (tier-1 remedy #27): the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit."
             )
             wb.set_output_dps(OUT_DPS)
             wb.add_parameter("q0_proton_80dps", fmt(q0_proton, 80))
@@ -570,15 +573,10 @@ def main() -> None:
             wb.add_parameter("B_D_QOU_1L_HQET", arb_fmt(B_D_qou, 25))
             wb.add_parameter("fitted_parameters", 0)
             wb.add_parameter("selected", "none")
+            wb.add_parameter("measured_inputs", "the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit.")
 
-            wb.add_assertion(
-                "zero_fitted_parameters_and_no_arm_selection",
-                "0",
-                "0",
-                "0",
-                "fitted_parameters",
-                "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
-            )
+            # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
+            # a literal "0" == "0" assertion checked nothing (qou-tz14).
             wb.add_assertion(
                 "stage_t2_sympy_identities_exact",
                 "0" if all(v == "0" for v in sym_checks.values()) else "1",
@@ -593,7 +591,7 @@ def main() -> None:
                 "0",
                 "0",
                 "flag",
-                f"Pure-QOU Cloudy-Bag f_D={arb_short(f_D_qou*arb(1000), 6)} MeV ({arb_short(f_D_rel_pct_vs_flag, 4)}% vs FLAG 212.0 MeV), "
+                f"Cloudy-Bag f_D (PDG-mass normalised)={arb_short(f_D_qou*arb(1000), 6)} MeV ({arb_short(f_D_rel_pct_vs_flag, 4)}% vs FLAG 212.0 MeV), "
                 f"B_D^QOU(m_c)={arb_short(B_D_qou, 6)}",
             )
             wb.add_assertion(
@@ -699,7 +697,7 @@ def main() -> None:
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Pure-QOU Cloudy-Bag f_D & B_D Upgrade)",
+                    "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Cloudy-Bag f_D & B_D Upgrade; f_D HQET-normalised with PDG M_D0, F23 External input)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
