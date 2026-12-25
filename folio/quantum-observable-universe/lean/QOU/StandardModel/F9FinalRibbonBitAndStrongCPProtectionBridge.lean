@@ -40,7 +40,7 @@ two coupled questions on Bring's `H_5(q)` flavor and Strong-CP sector:
        `D_full = 1 + |z_12|² + |z_23|² + |z_13|² ≥ 1` and `P_nnn = Im(z_12 z_23 z_13*)`.
      * Cleared Cayley determinant phase product:
        `det(I - K) · conj(det(I + K)) = (D_full² - 4 P_nnn², 4 D_full P_nnn)`.
-     * **Tridiagonal Necessity & Sufficiency:** Bring's nearest-neighbor condition `z_13 = 0` forces
+     * **Tridiagonal sufficiency:** Bring's nearest-neighbor condition `z_13 = 0` forces
        `P_nnn = 0`, `det(I - K) = det(I + K) = (D_nn, 0)`, and `det U = +1` identically for ALL four
        quark chiral rotations `U_{u,L}, U_{u,R}, U_{d,L}, U_{d,R}` on BOTH `(0,0,1,0)` and `(1,1,1,0)`.
      * Combined with `N32`-odd Pontryagin density (`2 θ_QCD = 0 ⇒ θ_QCD = 0`) and `F11` Premise B
@@ -48,6 +48,10 @@ two coupled questions on Bring's `H_5(q)` flavor and Strong-CP sector:
        `Re(det_cl(M_u M_d)) > 0`, `Im(det_cl(M_u M_d)) = 0`, and `θ_QCD = 0` (exact tree-level
        `θ̄_QCD = 0` without any axion!), whereas any `P_nnn ≠ 0` injects a nonzero CP phase
        `4 D_full P_nnn ≠ 0`.
+     * `z_13 = 0` is sufficient, not necessary: the condition is `P_nnn = 0`, and `z_13 ≠ 0` with
+       `P_nnn = 0` also gives a real determinant (`skewGen3_flux_zero_with_z13_ne_zero` in
+       `QOU.StandardModel.StrongCPTextureAndRadiativeShape`). Here `θ_QCD` is a ring element; for
+       the physical angle, `θ ≡ −θ` also allows `π`, which only N34 (`Λ³W ≅ 𝟙`) excludes.
 
 3. **Pillar 3 (Strong-CP Radiative Stability — CDVW Reduced Quark Mass AM–HM Bound & Ellis–Gaillard–Khriplovich Suppression Hierarchy):**
    - Proves for ANY `0 < m_u < m_d` that the CDVW reduced mass `(m_u + m_d) m_* = m_u m_d` satisfies

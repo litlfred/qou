@@ -49,7 +49,7 @@ by `(1, −1)`, `(−1, 1)` and `(0, 0)` (`IsWeight.fieldPlus`, `.fieldMinus`, `
 
 ## References
 
-- [woronowicz1987] S. L. Woronowicz, *Twisted SU(2) group. An example of a non-commutative
+- [woronowicz1987-twisted-su2] S. L. Woronowicz, *Twisted SU(2) group. An example of a non-commutative
   differential calculus*, Publ. RIMS 23 (1987) 117–181 (Haar state, modular property).
 - [leitner2026] fluid-dynamics/q-navier-stokes.md (`def:q-navier-stokes`).
 -/

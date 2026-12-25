@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:11:51.783607+00:00",
-  "commitSha": "c82d89741c97d4909ad268d85b3d3ed2a37f4d25",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:02:24.804085+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_identities_zero_defects",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 141,
+  "durationMs": 15,
   "computation": "ye-tau-patisalam-closure",
   "scriptFile": "ye_tau_patisalam_closure_probe.py",
-  "scriptHash": "ae1c402757bf",
+  "scriptHash": "515be3a12ace",
   "scriptCommitSha": "c82d89741c97d4909ad268d85b3d3ed2a37f4d25",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -110,7 +110,7 @@
       "rk4_steps": 200,
       "rk4_step_halving_conv_ytau_MU20": "1.4741600738e-11",
       "max_flint_mpmath_diff": "1.03434327168e-110",
-      "duration_ms": 33184
+      "duration_ms": 4946
     },
     "sympy_stage_t2_verification": {
       "defects": {
@@ -446,6 +446,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG reference couplings for the RK4 scales; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

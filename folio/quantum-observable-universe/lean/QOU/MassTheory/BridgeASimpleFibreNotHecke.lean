@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.LinearAlgebra.Pi
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -26,7 +26,8 @@ element `J` in `SL₂`. On functions on `n` strands with two colours, the crossi
 while every endomorphism of the one-strand fibre commuting with `N` is a scalar
 (`scalar_of_commute`, over a domain with `q² ≠ 1`).
 
-Scope: these are the fibre operators. The category of `N`-modules carrying them is described in the
+The operators are plain functions on coordinate arrays (composition `∘`); additivity is assumed
+only where it is used, in `scalar_of_commute`. Scope: these are the fibre operators. The category of `N`-modules carrying them is described in the
 audit and is not built here. No measured value.
 -/
 
@@ -45,87 +46,62 @@ abbrev V3 (K : Type*) := Fin 2 → Fin 2 → Fin 2 → K
 def wt (a b : Fin 2) : K := if a = b then (q : K) else ↑q⁻¹
 
 /-- The crossing on two strands. -/
-def cross : V2 K →ₗ[K] V2 K where
-  toFun f a b := wt q a b * f b a
-  map_add' f g := by funext a b; simp [mul_add]
-  map_smul' r f := by funext a b; simp [mul_left_comm]
+def cross (f : V2 K) : V2 K := fun a b => wt q a b * f b a
 
 /-- The crossing of the first two of three strands. -/
-def cross₁ : V3 K →ₗ[K] V3 K where
-  toFun f a b c := wt q a b * f b a c
-  map_add' f g := by funext a b c; simp [mul_add]
-  map_smul' r f := by funext a b c; simp [mul_left_comm]
+def cross₁ (f : V3 K) : V3 K := fun a b c => wt q a b * f b a c
 
 /-- The crossing of the last two of three strands. -/
-def cross₂ : V3 K →ₗ[K] V3 K where
-  toFun f a b c := wt q b c * f a c b
-  map_add' f g := by funext a b c; simp [mul_add]
-  map_smul' r f := by funext a b c; simp [mul_left_comm]
+def cross₂ (f : V3 K) : V3 K := fun a b c => wt q b c * f a c b
 
 theorem wt_symm (a b : Fin 2) : (wt q a b : K) = wt q b a := by
   simp only [wt, eq_comm]
 
 /-- **The braid relation.** -/
-theorem braid : cross₁ q ∘ₗ cross₂ q ∘ₗ cross₁ q = cross₂ q ∘ₗ cross₁ q ∘ₗ cross₂ (K := K) q := by
-  refine LinearMap.ext fun f => ?_
-  funext a b c
-  simp only [LinearMap.comp_apply, cross₁, cross₂, LinearMap.coe_mk, AddHom.coe_mk]
+theorem braid : cross₁ q ∘ cross₂ q ∘ cross₁ q = cross₂ q ∘ cross₁ q ∘ cross₂ (K := K) q := by
+  funext f a b c
+  simp only [Function.comp_apply, cross₁, cross₂]
   ring
 
 /-- The diagonal element `(t, t⁻¹)` on one strand. -/
-def diag (t : Kˣ) : V1 K →ₗ[K] V1 K where
-  toFun f a := (if a = 0 then (t : K) else ↑t⁻¹) * f a
-  map_add' f g := by funext a; simp [mul_add]
-  map_smul' r f := by funext a; simp [mul_left_comm]
+def diag (t : Kˣ) (f : V1 K) : V1 K := fun a => (if a = 0 then (t : K) else ↑t⁻¹) * f a
 
 /-- The Weyl element: `(J f)(0) = f(1)`, `(J f)(1) = -f(0)`. -/
-def weyl : V1 K →ₗ[K] V1 K where
-  toFun f a := if a = 0 then f 1 else -f 0
-  map_add' f g := by funext a; fin_cases a <;> simp [add_comm]
-  map_smul' r f := by funext a; fin_cases a <;> simp
+def weyl (f : V1 K) : V1 K := fun a => if a = 0 then f 1 else -f 0
 
 /-- `g ⊗ g` on two strands: `g` in each variable. -/
-def both (g : V1 K →ₗ[K] V1 K) : V2 K →ₗ[K] V2 K where
-  toFun f a b := g (fun a' => g (f a') b) a
-  map_add' f h := by
-    funext a b
-    have : (fun a' => g ((f + h) a') b) = (fun a' => g (f a') b) + fun a' => g (h a') b := by
-      funext a'; simp
-    rw [this, map_add]; rfl
-  map_smul' r f := by
-    funext a b
-    have : (fun a' => g ((r • f) a') b) = r • fun a' => g (f a') b := by funext a'; simp
-    rw [this, map_smul]; rfl
+def both (g : V1 K → V1 K) (f : V2 K) : V2 K := fun a b => g (fun a' => g (f a') b) a
 
 /-- The crossing commutes with the diagonal elements. -/
-theorem cross_diag (t : Kˣ) : cross q ∘ₗ both (diag t) = both (diag t) ∘ₗ cross (K := K) q := by
-  refine LinearMap.ext fun f => ?_
-  funext a b
-  simp only [LinearMap.comp_apply, cross, both, diag, LinearMap.coe_mk, AddHom.coe_mk]
+theorem cross_diag (t : Kˣ) : cross q ∘ both (diag t) = both (diag t) ∘ cross (K := K) q := by
+  funext f a b
+  simp only [Function.comp_apply, cross, both, diag]
   rw [wt_symm q a b]; ring
 
 /-- The crossing commutes with the Weyl element. -/
-theorem cross_weyl : cross q ∘ₗ both weyl = both weyl ∘ₗ cross (K := K) q := by
-  refine LinearMap.ext fun f => ?_
-  funext a b
+theorem cross_weyl : cross q ∘ both weyl = both weyl ∘ cross (K := K) q := by
+  funext f a b
   fin_cases a <;> fin_cases b <;> simp [cross, both, weyl, wt]
 
-/-- **The one-strand fibre is simple**: over a domain with `q² ≠ 1`, an endomorphism commuting
-with the diagonal element `(q, q⁻¹)` and with the Weyl element is a scalar. -/
-theorem scalar_of_commute [IsDomain K] (h2 : (q : K) ^ 2 ≠ 1) (T : V1 K →ₗ[K] V1 K)
-    (hd : T ∘ₗ diag q = diag q ∘ₗ T) (hw : T ∘ₗ weyl = weyl ∘ₗ T) :
-    ∃ c : K, T = c • LinearMap.id := by
+/-- **The one-strand fibre is simple**: over a domain with `q² ≠ 1`, an additive, homogeneous map
+commuting with the diagonal element `(q, q⁻¹)` and with the Weyl element is a scalar. -/
+theorem scalar_of_commute [IsDomain K] (h2 : (q : K) ^ 2 ≠ 1) (T : V1 K → V1 K)
+    (hadd : ∀ f g, T (f + g) = T f + T g) (hsmul : ∀ (r : K) f, T (r • f) = r • T f)
+    (hd : T ∘ diag q = diag q ∘ T) (hw : T ∘ weyl = weyl ∘ T) :
+    ∃ c : K, ∀ f, T f = c • f := by
   have hu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have hne : (q : K) - ↑q⁻¹ ≠ 0 := fun h => h2 (by linear_combination (q : K) * h + hu)
   let e0 : V1 K := ![1, 0]
   let e1 : V1 K := ![0, 1]
+  have hneg : ∀ f, T (-f) = -T f := fun f => by
+    have := hsmul (-1) f; rwa [neg_one_smul, neg_one_smul] at this
   have d0 : diag q e0 = (q : K) • e0 := by funext a; fin_cases a <;> simp [diag, e0]
   have d1 : diag q e1 = (↑q⁻¹ : K) • e1 := by funext a; fin_cases a <;> simp [diag, e1]
   have w0 : weyl e0 = -e1 := by funext a; fin_cases a <;> simp [weyl, e0, e1]
-  have h0 := congrFun (LinearMap.congr_fun hd e0) 1
-  have h1 := congrFun (LinearMap.congr_fun hd e1) 0
-  have hj := congrFun (LinearMap.congr_fun hw e0) 1
-  simp only [LinearMap.comp_apply, d0, d1, w0, map_smul, map_neg] at h0 h1 hj
+  have h0 := congrFun (congrFun hd e0) 1
+  have h1 := congrFun (congrFun hd e1) 0
+  have hj := congrFun (congrFun hw e0) 1
+  simp only [Function.comp_apply, d0, d1, w0, hsmul, hneg] at h0 h1 hj
   simp [diag] at h0 h1
   simp [weyl] at hj
   have t01 : T e0 1 = 0 := by
@@ -134,29 +110,25 @@ theorem scalar_of_commute [IsDomain K] (h2 : (q : K) ^ 2 ≠ 1) (T : V1 K →ₗ
   have t10 : T e1 0 = 0 := by
     refine (mul_eq_zero.mp (?_ : ((q : K) - ↑q⁻¹) * T e1 0 = 0)).resolve_left hne
     linear_combination -h1
-  refine ⟨T e0 0, LinearMap.ext fun f => ?_⟩
+  refine ⟨T e0 0, fun f => ?_⟩
   have hf : f = f 0 • e0 + f 1 • e1 := by funext a; fin_cases a <;> simp [e0, e1]
-  rw [hf, map_add, map_smul, map_smul]
+  rw [hf, hadd, hsmul, hsmul]
   funext a
   fin_cases a
   · simp [e0, e1, t10, mul_comm]
   · simp [e0, e1, t01, hj, mul_comm]
 
 /-- The volume form `x₀y₁ - x₁y₀`. -/
-def cap : V2 K →ₗ[K] K where
-  toFun f := f 0 1 - f 1 0
-  map_add' f g := by simp; ring
-  map_smul' r f := by simp [mul_sub]
+def cap (f : V2 K) : K := f 0 1 - f 1 0
 
 /-- The volume form is an eigenvector of the crossing, of eigenvalue `-q⁻¹`. -/
-theorem cap_cross : cap ∘ₗ cross q = (-(↑q⁻¹ : K)) • cap := by
-  refine LinearMap.ext fun f => ?_
+theorem cap_cross (f : V2 K) : cap (cross q f) = -(↑q⁻¹ : K) * cap f := by
   simp [cap, cross, wt]; ring
 
 /-- The volume form is invariant under the Weyl element and the diagonal elements. -/
-theorem cap_invariant (t : Kˣ) :
-    cap ∘ₗ both (weyl (K := K)) = cap ∧ cap ∘ₗ both (diag t) = cap := by
-  constructor <;> refine LinearMap.ext fun f => ?_
+theorem cap_invariant (t : Kˣ) (f : V2 K) :
+    cap (both (weyl (K := K)) f) = cap f ∧ cap (both (diag t) f) = cap f := by
+  constructor
   · simp [cap, both, weyl]; ring
   · simp [cap, both, diag]
 
@@ -187,13 +159,13 @@ theorem loop_value : cap (cup : V2 K) = -2 := by
 
 /-- **No quadratic relation** when `q⁴ ≠ 1`. -/
 theorem cross_sq_ne (h4 : (q : K) ^ 4 ≠ 1) (a b : K) :
-    cross q ∘ₗ cross q ≠ a • cross q + b • LinearMap.id := by
+    ¬ ∀ f : V2 K, cross q (cross q f) = a • cross q f + b • f := by
   intro h
   have hu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
-  have h00 := congrFun (congrFun (LinearMap.congr_fun h fun _ _ => 1) 0) 0
+  have h00 := congrFun (congrFun (h fun _ _ => 1) 0) 0
   let f : V2 K := fun x y => if x = 0 ∧ y = 1 then 1 else 0
-  have h01 := congrFun (congrFun (LinearMap.congr_fun h f) 0) 1
-  have h10 := congrFun (congrFun (LinearMap.congr_fun h f) 1) 0
+  have h01 := congrFun (congrFun (h f) 0) 1
+  have h10 := congrFun (congrFun (h f) 1) 0
   simp [cross, wt] at h00
   simp [cross, wt, f] at h01 h10
   apply h4
@@ -205,8 +177,11 @@ theorem cross_sq_ne (h4 : (q : K) ^ 4 ≠ 1) (a b : K) :
     _ = 1 := by rw [hu, one_mul]
 
 /-- The crossing is not its own inverse when `q⁴ ≠ 1`. -/
-theorem cross_sq_ne_one (h4 : (q : K) ^ 4 ≠ 1) : cross q ∘ₗ cross q ≠ LinearMap.id := by
-  have := cross_sq_ne q h4 0 1
-  rwa [zero_smul, zero_add, one_smul] at this
+theorem cross_sq_ne_one (h4 : (q : K) ^ 4 ≠ 1) : cross q ∘ cross q ≠ id := by
+  intro h
+  refine cross_sq_ne q h4 0 1 fun f => ?_
+  have := congrFun h f
+  simp only [Function.comp_apply, id] at this
+  rw [this, zero_smul, zero_add, one_smul]
 
 end QOU.MassTheory.BridgeASimpleFibreNotHecke

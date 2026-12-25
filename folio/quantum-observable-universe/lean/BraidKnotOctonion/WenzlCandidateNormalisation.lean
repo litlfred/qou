@@ -99,6 +99,6 @@ theorem sum_dim_candidateWeight_eq_one (n : ℕ) (Q : ℝ) (hQ : 1 < Q)
     _ = (1 - Q) ^ n * ((1 - (0 : ℝ)) / (1 - Q)) ^ n := by rw [h]
     _ = 1 := by
         rw [sub_zero, div_pow, one_pow]
-        field_simp
+        exact mul_one_div_cancel (pow_ne_zero n hne)
 
 end QOU.MathlibExt.WenzlCandidateNormalisation
