@@ -12602,4 +12602,5 @@ import QOU.StandardModel.HadronicTauDecayRTauBridge
 import QOU.StandardModel.N12PartitionUniquenessAndParityAttack
 import QOU.StandardModel.N18N26N5TraceExtensivityAndFGOrderingAttack
 import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
+import QOU.StandardModel.N32N34RibbonDualityAndSUq5UnimodularityAttack
 import QOU.StandardModel.N70BringReebResolventAndF7Attack
