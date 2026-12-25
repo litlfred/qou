@@ -304,8 +304,7 @@ object `M` with a derivation `δ : A ⟶ M` whose forms `a·δb` span `M`: the s
 form of the bimodule `Ω¹(A)` of `def:higher-forms`, which fixes no particular calculus. (The
 curvature of `def:categorical-connection` is formalised separately, in
 `QOU.LeibnizConnection.curvature`, for free `A`-valued forms `A ⊗ Ω¹`; the section *Free
-one-forms* below shows these are a first-order calculus exactly when they are spanned by
-`a·∇b`.) `FirstOrderCalculus.quotient_of_universal` shows that exactly one bimodule morphism
+one-forms* below shows these are a first-order calculus when they are spanned by `a·∇b`.) `FirstOrderCalculus.quotient_of_universal` shows that exactly one bimodule morphism
 `Ω¹_u(A) ⟶ M` carries `d` to `δ`, and that it is an epimorphism (a quotient map when `C` is
 abelian). `universalFirstOrder` shows `(Ω¹_u(A), d)` is one. -/
 
@@ -386,8 +385,13 @@ This section connects that model to `FirstOrderCalculus`:
 * `FirstOrderCalculus.ofFree`: a derivation `d : A ⟶ A ⊗ Ω` whose forms `a·db` span `A ⊗ Ω`
   is a first-order calculus, so `quotient_of_universal` applies to it.
 * `LeibnizConnection.toFirstOrderCalculus`: the same for a Leibniz connection on a
-  Frobenius–Hopf object, whose curvature (`QOU.LeibnizConnection.curvature`) is then the
-  curvature of a connection valued in a first-order calculus. -/
+  Frobenius–Hopf object, given the spanning hypothesis (no instance supplies it yet).
+
+Scope: free forms capture only calculi with a basis of constant forms that braided-commute
+with `A` (`(1 ⊗ ω)·b = b·(1 ⊗ ω)` through the braiding). Classical de Rham forms on a
+parallelizable space are of this kind (`A = k[x]`, `d p = p′ ⊗ dx`); the universal calculus
+`ker μ` is not, for `A ≠ 𝟙`, and neither are bicovariant calculi in `Vect`. Curvature is not
+yet defined for a general `FirstOrderCalculus`. -/
 
 section FreeForms
 
@@ -468,7 +472,8 @@ def toUnitalAlgebra : MathlibExt.ModuleConnection.UnitalAlgebra C :=
   ⟨A.X, μ[A.X], η[A.X], MonObj.one_mul _, MonObj.mul_one _⟩
 
 omit [MonoidalPreadditive C] [HasKernel μ[A.X]] in
-/-- **The braided Leibniz rule is the bimodule Leibniz rule into free one-forms.** -/
+/-- **The braided Leibniz rule is the bimodule Leibniz rule into free one-forms.** This is an
+identification by unfolding: the braided term `d(a)·b` is `(d ▷ A) ≫ freeActR`. -/
 theorem isDerivation_free_iff (d : A.X ⟶ A.X ⊗ Ω) :
     MathlibExt.ModuleConnection.IsDerivation (A := toUnitalAlgebra A) d ↔
       IsDerivation A (freeBimod A Ω) d := by
