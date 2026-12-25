@@ -1,0 +1,324 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:46:12.803314+00:00",
+  "commitSha": "a0deabdc20e9eb43214b52e36902aff7c9690905",
+  "assertions": [
+    {
+      "name": "sympy_exact_5_stage_t2_resurgent_and_modular_checks_zero_defects",
+      "computed": "5",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Resurgent41StateIntegralAndPochhammerTest (exact SymPy ring verification)"
+    },
+    {
+      "name": "gk_blocks_G0_G1_cleared_step_recursion_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Resurgent41StateIntegralAndPochhammerTest.gk_G0_G1_cleared_step_recursion"
+    },
+    {
+      "name": "gk_blocks_G0_G1_flint_vs_mpmath_diff_below_1e_95",
+      "computed": "1.00231914332e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Dual-engine 115-dps FLINT arb vs mpmath on Garoufalidis-Kashaev (G_0, G_1)"
+    },
+    {
+      "name": "test1_all_two_tetrahedron_combinations_miss_211ppb_by_gt_5x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Hostile Test 1: P_1*|I_AK| (30.4x), P_1*G_1 (60.8x), and P_1*G_0^2 (0.194x) all miss 211.2 ppb"
+    },
+    {
+      "name": "test2_saddle_envelope_sqrt2pi_and_sqrttau_cancellation_exact_to_1e_105",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Resurgent41StateIntegralAndPochhammerTest.saddle_envelope_sqrt2pi_and_sqrttau_cancellation"
+    },
+    {
+      "name": "test2_2loop_dglz_saddle_formula_matches_G0_at_lnq0_within_0p05pct",
+      "computed": "0.0001983334313",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "5e-4",
+      "source": "Exact 2-loop DGLZ saddle-point law with S_2(4_1)=11/(72 sqrt(3)) matches G_0(q_0^{-1}) to 0.020%"
+    },
+    {
+      "name": "test2_all_11_zeros_on_0p05_to_0p30_bracket_lnq0_strictly",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact bisection of all 11 sign-flip zeros of G_0(e^{-tau}) on [0.05, 0.30]"
+    },
+    {
+      "name": "test3_pOdd_exact_dedekind_modular_inversion_below_1e_105",
+      "computed": "4e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Resurgent41StateIntegralAndPochhammerTest.pOdd_dedekind_eta_modular_inversion_cleared"
+    },
+    {
+      "name": "test3_pOdd_leading_modular_error_matches_exp_neg_2pi2_over_lnq_to_1e_8",
+      "computed": "0e-29",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "Leading P_odd modular approximation error equals exp(-2 pi^2 / ln q_0) = 6.9189e-83"
+    },
+    {
+      "name": "test3_pOdd_flint_vs_mpmath_rel_diff_below_1e_100",
+      "computed": "8.34635488554e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs mpmath on P_odd = (q_0^{-1}; q_0^{-2})_inf"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_90",
+      "computed": "3.671194614e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "python-flint 115-dps rigorous interval radius across all certified quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 655,
+  "computation": "resurgent-41-state-integral-test",
+  "scriptFile": "resurgent_41_state_integral_test_probe.py",
+  "scriptHash": "02da2abed3b3",
+  "scriptCommitSha": "a0deabdc20e9eb43214b52e36902aff7c9690905",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/resurgent_41_state_integral_test_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/resurgent_41_state_integral_test_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb) + mpmath + exact SymPy hostile resurgent-asymptotics stress test of #19247: full 2-tetrahedron Andersen-Kashaev state integral vs single block G_0, exact saddle-point + 2-loop DGLZ phase law, all 11 zeros on [0.05, 0.30], look-elsewhere phase probability, and exact P_odd Dedekind modular inversion.",
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.MassTheory.Resurgent41StateIntegralAndPochhammerTest",
+    "honest_hostile_stress_test_verdict": {
+      "muon_211ppb_retired": false,
+      "ye_suppression_retired": false,
+      "fake_retirements": 0,
+      "classification_of_eta1_times_IDelta": "STRUCTURAL_216p3PPB_ENVELOPE_PLUS_OSCILLATORY_CREST_NEAR_HIT",
+      "executive_verdict": "HOSTILE STRESS TEST COMPLETE — SHARP, MIXED, HONEST VERDICT: (1) WHAT SURVIVES: Exact saddle-point analysis of G_0(e^{-tau}) proves its regular ideal-tetrahedron saddle u = exp(+- i pi/3) (Hessian H = -i sqrt(3)) cancels BOTH sqrt(2 pi) and sqrt(tau) against Dedekind eta modular inversion, isolating a SMOOTH, NON-OSCILLATORY, zero-parameter envelope E(ln q_0) = (2 / 3^{1/4}) * exp(-pi^2 / (6 ln q_0)) = 216.315 ppb (+2.42% from the 211.206 ppb muon-proton gap!). (2) WHAT FAILS (EXPOSES OSCILLATORY COINCIDENCE): The 0.053 sigma bullseye of eta_1 * G_0 = 212.389 ppb relies on theta(ln q_0) = Vol(4_1)/ln q_0 - pi/4 = 6 pi - 0.1806 rad sitting 10.35 deg from an oscillatory cosine crest (11 zeros on [0.05, 0.30], 50% wrong sign across random phases, 2.94% within +-1% and 12.19% within +-5% of gap). Moreover, ALL true two-tetrahedron 4_1 invariants miss 211.2 ppb decisively: Andersen-Kashaev state integral P_1 * |I_AK| = 6417 ppb (30.4x too large, dominated by -G_1/2 since q_tilde = 4.79e-165), P_1 * G_1 = 12835 ppb (60.8x), and P_1 * G_0^2 = 41.0 ppb (5.15x too small, losing sqrt(tau) cancellation). (3) P_odd MODULAR INVERSION: Certified to 4e-112 (leading term exact to exp(-2 pi^2/ln q_0) = 6.919e-83), with (-q_0^{-1}; q_0^{-1})_inf = 1882.37 vs m_p/m_e = 1836.15 (+2.517% / +46.22 open O(1) factor)."
+    },
+    "sympy_stage_t2_checks": {
+      "tetrahedron_saddle_cyclotomic_and_hessian_lock": true,
+      "saddle_envelope_sqrt2pi_and_sqrttau_cancellation": true,
+      "gk_G0_G1_cleared_step_recursion": true,
+      "ak_state_integral_antisymmetry_and_small_qtilde_dominance": true,
+      "pOdd_dedekind_eta_modular_inversion_cleared": true
+    },
+    "test1_two_tetrahedron_state_integral_audit_85dps": {
+      "G_0_q0_inv": "0.1922789823530699386455031776808023877691542094501932074937120354609780917207741697406",
+      "G_1_q0_inv": "11.56894395752143541119811706897208865105280267347922704234825263839678840782517145464",
+      "q_tilde_modular_dual": "4.7871716657579474605e-165",
+      "I_AK_bilinear_val": "-5.78447197876071770559905853449",
+      "muon_gap_ppb_target": "211.205864458677",
+      "single_block_P1_G0_ppb": "213.314101988023",
+      "single_block_eta1_G0_ppb": "212.388725535863",
+      "two_tet_P1_abs_I_AK_ppb": "6417.28716536721",
+      "two_tet_P1_abs_I_AK_ratio_to_gap": "30.38403873",
+      "second_block_P1_G1_ppb": "12834.5743307344",
+      "second_block_P1_G1_ratio_to_gap": "60.76807746",
+      "squared_block_P1_G0sq_ppb": "41.0158184518160",
+      "squared_block_P1_G0sq_ratio_to_gap": "0.1941982935"
+    },
+    "test2_saddle_asymptotics_zeros_and_look_elsewhere_85dps": {
+      "A_saddle_2_over_3_1_4_sqrt2pi": "0.606261162328464981097531601737",
+      "S2_dglz_11_over_72_sqrt3": "0.0882062911261928251333421747989",
+      "smooth_envelope_2_over_3_1_4_exp_neg_pi2_over_6lnq_ppb": "216.314836198637",
+      "smooth_envelope_rel_diff_vs_gap_pct": "2.418953542",
+      "theta_1L_at_lnq0_rad": "18.668974075966586362",
+      "crest_offset_from_6pi_rad": "0.180581845572173",
+      "crest_offset_from_6pi_deg": "10.34657761",
+      "cos_theta_1L_at_lnq0": "0.983739358692096",
+      "bracketing_zero_left_tau": "0.095685202237349496630",
+      "bracketing_zero_right_tau": "0.11230926716390521888",
+      "num_zeros_on_0p05_to_0p30": 11,
+      "all_11_zeros_on_0p05_to_0p30": [
+        {
+          "tau_zero": "0.050671358971610512277",
+          "phase_1L_over_pi": "12.5014222542",
+          "phase_2L_dglz_over_pi": "12.4999995577"
+        },
+        {
+          "tau_zero": "0.054982727328154924248",
+          "phase_1L_over_pi": "11.5015431816",
+          "phase_2L_dglz_over_pi": "11.4999994352"
+        },
+        {
+          "tau_zero": "0.060095864049278195320",
+          "phase_1L_over_pi": "10.5016865705",
+          "phase_2L_dglz_over_pi": "10.4999992628"
+        },
+        {
+          "tau_zero": "0.066257302694209211558",
+          "phase_1L_over_pi": "9.50185931460",
+          "phase_2L_dglz_over_pi": "9.49999901265"
+        },
+        {
+          "tau_zero": "0.073826167701375831011",
+          "phase_1L_over_pi": "8.50207144779",
+          "phase_2L_dglz_over_pi": "8.49999863531"
+        },
+        {
+          "tau_zero": "0.083346711817861259267",
+          "phase_1L_over_pi": "7.50233815883",
+          "phase_2L_dglz_over_pi": "7.49999803867"
+        },
+        {
+          "tau_zero": "0.095685202237349496630",
+          "phase_1L_over_pi": "6.50268358462",
+          "phase_2L_dglz_over_pi": "6.49999703746"
+        },
+        {
+          "tau_zero": "0.11230926716390521888",
+          "phase_1L_over_pi": "5.50314852243",
+          "phase_2L_dglz_over_pi": "5.49999522249"
+        },
+        {
+          "tau_zero": "0.13591881033880354763",
+          "phase_1L_over_pi": "4.50380775353",
+          "phase_2L_dglz_over_pi": "4.49999156999"
+        },
+        {
+          "tau_zero": "0.17208090773530474580",
+          "phase_1L_over_pi": "3.50481454010",
+          "phase_2L_dglz_over_pi": "3.49998303573"
+        },
+        {
+          "tau_zero": "0.23439968195262403170",
+          "phase_1L_over_pi": "2.50653912606",
+          "phase_2L_dglz_over_pi": "2.49995790155"
+        }
+      ],
+      "random_phase_prob_within_1pct_of_gap": "0.02943070636",
+      "random_phase_prob_within_5pct_of_gap": "0.1218999155",
+      "random_phase_prob_wrong_sign": "0.5",
+      "asymptotic_validation_grid": {
+        "tau_0p020": {
+          "tau": "0.020000000000000000000",
+          "G0_exact": "0.084412657187625372699",
+          "G0_1L_saddle": "0.084386663995626058799",
+          "G0_2L_dglz_saddle": "0.084413283640521309405",
+          "rel_err_1L_pct": "0.030793003",
+          "rel_err_2L_pct": "0.00074213147"
+        },
+        "tau_0p030": {
+          "tau": "0.030000000000000000000",
+          "G0_exact": "-0.065166964351129754269",
+          "G0_1L_saddle": "-0.064949961538248460420",
+          "G0_2L_dglz_saddle": "-0.065168073807219834254",
+          "rel_err_1L_pct": "0.33299512",
+          "rel_err_2L_pct": "0.0017024824"
+        },
+        "tau_0p050": {
+          "tau": "0.050000000000000000000",
+          "G0_exact": "-0.069456547722569004177",
+          "G0_1L_saddle": "-0.069972364152398019476",
+          "G0_2L_dglz_saddle": "-0.069459604324283785619",
+          "rel_err_1L_pct": "0.74264623",
+          "rel_err_2L_pct": "0.0044007395"
+        },
+        "tau_0p080": {
+          "tau": "0.080000000000000000000",
+          "G0_exact": "0.14602259600724280352",
+          "G0_1L_saddle": "0.14666989414555099086",
+          "G0_2L_dglz_saddle": "0.14603936366808484441",
+          "rel_err_1L_pct": "0.44328628",
+          "rel_err_2L_pct": "0.011482922"
+        },
+        "tau_lnq0": {
+          "tau": "0.10434072031951951232",
+          "G0_exact": "0.19227898235306993865",
+          "G0_1L_saddle": "0.19264897853150786913",
+          "G0_2L_dglz_saddle": "0.19231711770340968400",
+          "rel_err_1L_pct": "0.19242674",
+          "rel_err_2L_pct": "0.019833343"
+        }
+      }
+    },
+    "test3_pOdd_exact_modular_inversion_85dps": {
+      "P_odd_direct": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581843",
+      "P_odd_leading_modular": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581476",
+      "P_odd_exact_modular_dual": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581843",
+      "leading_rel_err": "6.91893898351326e-83",
+      "exp_neg_2pi2_over_lnq0": "6.91893898351326e-83",
+      "exact_dual_rel_err": "4e-112",
+      "P_plus_distinct_parts": "1882.369155748141053266155",
+      "P_plus_minus_mp_over_me_abs": "46.2164823221411",
+      "P_plus_vs_mp_over_me_rel_pct": "2.517028295"
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "gk_step_recursion_max_err": "0",
+      "flint_vs_mpmath_gk_diff": "1.00231914332e-105",
+      "flint_vs_mpmath_pOdd_rel_diff": "8.34635488554e-113",
+      "envelope_cancellation_rel_err": "0e-112",
+      "pOdd_exact_dual_rel_err": "4e-112",
+      "max_arb_rel_radius": "3.671194614e-106"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "All published CODATA 2022 lepton-proton mass ratios and mathematical-physics literature references are strictly isolated here for post-hoc comparison and NEVER enter any algebraic proof, model selection, or parameter fit.",
+      "datasets": {
+        "codata_2022_lepton_proton_ratios": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, CODATA 2022 Recommended Values, Rev. Mod. Phys. 97, 025002 (2025)",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032"
+        },
+        "literature_resurgent_41_and_3d_index": {
+          "dglz_2009": "T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363 [arXiv:0903.2472]",
+          "dimofte_gaiotto_gukov_2013": "T. Dimofte, D. Gaiotto, S. Gukov, Adv. Theor. Math. Phys. 17 (2013) 975-1076 [arXiv:1112.5179]",
+          "garoufalidis_kashaev_2015": "S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11 [arXiv:1304.2705]",
+          "garoufalidis_gu_marino_2021": "S. Garoufalidis, J. Gu, M. Marino, Commun. Math. Phys. 386 (2021) 469-493 [arXiv:2007.10190]"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

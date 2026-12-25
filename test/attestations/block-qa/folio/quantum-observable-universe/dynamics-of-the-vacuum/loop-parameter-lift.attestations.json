@@ -22,6 +22,39 @@
         "reviewed_at": "2026-12-11T00:31:01.298Z",
         "reviewed_sha": "8fec1fea7777c2abbd4efc9c187b6f9998585c7f",
         "notes": "Items 1-4 match loop_parameter_lift over CommRing S with q*q + d*q + 1 = 0: q*(-(q+d)) = 1; (2q+d)^2 = d^2-4; IsUnit(d^2-4) → ∀δ ∃! η, IsLoopRoot (d+δε) (q+ηε) in DualNumber S; 2q+d = 0 → any lift forces δ = 0. isLoopRoot_iff gives the coordinatewise Newton condition (2q+d)η + qδ = 0, as in the proof. Compiled v4.24.0; axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "3a59d65731c9",
+          "ts": "c5634911dced",
+          "lean": "e3ca9a698a7f",
+          "lean_statement": "30152622beba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-loop-lift",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:55:43.087Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "Claims 1-4 match loop_parameter_lift exactly: hypothesis q*q - d*q + 1 = 0 over CommRing S, q*(d-q)=1, (2q-d)^2=d^2-4, IsUnit(d^2-4) gives a unique dual-number lift for every delta, and 2q-d=0 with any lift forces delta=0. The proof narrative's epsilon-coefficient (2q-d)eta - q delta, eta = q delta (2q-d)^{-1}, and the d = q + q^{-1} / branch d=2 convention all agree with the Lean; the closing interpretive sentences do not contradict it.",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "672fcdb4f8de",
+          "ts": "c5634911dced"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-substantive": [

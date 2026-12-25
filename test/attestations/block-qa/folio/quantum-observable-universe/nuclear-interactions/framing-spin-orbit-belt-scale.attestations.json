@@ -56,6 +56,22 @@
         "reviewed_at": "2026-12-14T21:12:09.952Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (framing-spin-orbit-belt-scale.md:18): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the placement is an evaluation of the closed forms and not part of the proposition; the proof block (framing-spin-orbit-belt-scale-proof.md:7) also keeps it outside the proof. Items 1-3 unchanged and still match framing_spinOrbit_belt_scale_package (lean/QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean:224), as in the earlier agent pass (reviewer-nuclear-r2). Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "727c757292d9",
+          "ts": "e749633210d1",
+          "lean": "2a763d80293c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }
