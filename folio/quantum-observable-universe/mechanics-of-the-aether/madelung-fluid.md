@@ -12,7 +12,7 @@ $$
   Q_q =  -\frac{\hbar_q^2}{2}\frac{\Delta_q\sqrt{\rho}}{\sqrt{\rho}},
 $$
 
-where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum pressure term in Madelung hydrodynamics. It is a scalar potential in the Euler equation, not the thermodynamic :refterm[quantum pressure]{#quantum-pressure} $P_q = -\partial F_q/\partial V_q$ of the information-theory chapter. Its discrete form is the discrete quantum pressure.
+where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum pressure term in Madelung hydrodynamics. It is a scalar potential in the Euler equation, not the thermodynamic :refterm[quantum pressure]{#quantum-pressure} $P_q = -\partial F_q/\partial V_q$ of [the first section](#sec:aether-quantum-pressure). Its discrete form is the discrete quantum pressure.
 
 **Chart.** The [$q$-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) is written in the Reeb phase $s$, with kinetic term $-\tfrac12\hbar_q\Delta_q$. In a fluid time $t = c\,s$ its Madelung split has quantum-potential prefactor $\hbar_q/(2c)$ and effective mass $m = \hbar_q c$. The prefactor $\hbar_q^2/2$ above, and a unit coefficient on the kinetic term $\tfrac12\lVert\nabla_A S\rVert^2$ of the phase equation, are this split in the chart $c = t_P = 1/\hbar_q$, that is, in units with $c_q = 1$, where $m = 1$. In Reeb time ($c = 1$) the same split has $m = \hbar_q$. The mass is fixed by the chart, not by a separate constant.
 

@@ -41,7 +41,7 @@ The conjecture is stated as a precise hypothesis with **no
 proof** — it is open. For the concrete surreals the
 evaluation exists model-theoretically: Robinson's ultrapower supplies
 one \cite{robinson1966}, and the Berarducci–Mantova identification of
-surreals with transseries/germs \cite{berarducci-mantova2018} supplies the
+surreals with transseries/germs \cite{berarducci-mantova2019} supplies the
 canonical one for the definable-germ class (evaluation of the germ at
 $\omega$). Neither construction is available from the axiomatised
 surreal-field interface alone, which is exactly why the block is a

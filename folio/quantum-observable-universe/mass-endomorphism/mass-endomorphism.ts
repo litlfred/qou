@@ -66,6 +66,7 @@ export default chapter({
         "habiro-ring",
         "quantum-dilogarithm-disambiguation",
         "quantum-bloch-group",
+        "quantum-bloch-group-literature",
         "quantum-bloch-group-framework-connection",
         "phi-q-piece",
         "rogers-dilogarithm-reflection",

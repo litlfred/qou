@@ -2265,3 +2265,15 @@ remaining open input is step 5 in the horizontal (and Lie) setting: Conjecture 1
   of `FurushoGroupStep`: Furusho 2010, Thm 10, via the unheld `[F06]`.
 - Difference 2 (corrections primitive and homogeneous in `F2`) was not separately addressed: it
   is subsumed by the Lie version of Conjecture 1.
+
+### 17s addendum (2026-12-25): the tower no longer rests on Conjecture 1
+
+`RationalAssociator/AllLevels.lean` (#18138) proves `rationalTower`, `pentagonLiftVanishes_expHalfTrunc` and
+`furushoGroupStep_expHalfTrunc` for every `d ≥ 3`, by descending the KZ associator over `ℂ`. So every
+statement of `GeneralStep.lean` that took the two steps at `d ≥ 6` as hypotheses now holds for
+`expHalfTrunc`. `AllLevelsTower.lean` adds the tower and `KZAssociatorExists K` over every commutative
+`ℚ`-algebra. Nothing outside `RationalAssociator/` carried the hypothesis. The lemmas for an arbitrary
+family `E` stay conditional on a tower for that `E`. That is by design, not a gap.
+
+What stays open is Conjecture 1 itself: an algebraic proof of the degree step (the horizontal and Lie
+`H⁴` statements above), without the archimedean step.

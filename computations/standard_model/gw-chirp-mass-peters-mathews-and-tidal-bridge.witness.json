@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:53:19.729592+00:00",
-  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:43.026478+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_six_stage_t2_polynomial_defects_zero",
@@ -174,10 +174,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 442,
+  "durationMs": 16,
   "computation": "gw-chirp-mass-peters-mathews-and-tidal-bridge",
   "scriptFile": "gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py",
-  "scriptHash": "5dae8013472a",
+  "scriptHash": "1c90e2041ef0",
   "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -188,9 +188,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -337,5 +336,8 @@
       "LIGO_GW170817_M_c_det_Msun": "1.1977 +/- 0.0001 (Abbott et al. PRL 119 161101 2017)",
       "LIGO_GW150914_M_c_det_Msun": "30.5^{+1.8}_{-1.7} (Abbott et al. PRL 116 061102 2016)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -107,8 +107,10 @@ export default chapter({
         "tannaka-dual",
         "simple-objects-V",
         "hochschild-homology",
+        "hochschild-homology-low-degrees",
         "grothendieck-group-of-a-qou",
         "chern-character",
+        "chern-character-dimension-factorisation",
       ],
     }),
 
