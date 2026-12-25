@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T23:32:44.208198+00:00",
-  "commitSha": "272d9560232ad1f6a8fdae7366a2e4cdb43c27c9",
+  "computedAt": "2026-12-25T12:31:20.484289+00:00",
+  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "assertions": [
     {
       "name": "stage_t2_identities_and_s2n_s2p_sum_rule_below_1e_90",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 115,
+  "durationMs": 67,
   "computation": "wave2-cm-recoil-bohr-wheeler-2548-binding",
   "scriptFile": "wave2_cm_recoil_bohr_wheeler_2548_probe.py",
-  "scriptHash": "941ea2b483e8",
-  "scriptCommitSha": "272d9560232ad1f6a8fdae7366a2e4cdb43c27c9",
+  "scriptHash": "6ec71e0f9897",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -77,7 +77,7 @@
     "work_dps": 95,
     "flint_dps": 105,
     "output_dps": 85,
-    "duration_ms": 450428
+    "duration_ms": 227943
   },
   "data": {
     "anti_fit_protocol": {
@@ -115,7 +115,7 @@
       "tfsd_min_qbeta_shift_MeV_Z1_to_118": "0.00005848866870106462824744585245116564161795366987224443858964918600215649007229851605188",
       "tfsd_max_qalpha_shift_MeV_Z3_to_118": "-0.0001037982484003058396469291510159502010011006829695771728799776808491477490195237011848",
       "collapse_factor_binding_wave1_to_arm3": "3.791472403691161843425192000268677803776329609914421748696694845951242457213253914613",
-      "elapsed_seconds_str": "450.43"
+      "elapsed_seconds_str": "227.94"
     },
     "arms": {
       "arm_0_wave1_baseline": {
@@ -942,6 +942,26 @@
             "rel_err_pct": "-0.09814675340253558308923965776981609123258786794608784031263392721612675082613489282140",
             "alpha_2_pn3": "0.1336150114875103864929853306300937381070754465107267134824011040871053450243360131091"
           }
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_2548_binding_and_separation_atlas": {
+          "count": 2548,
+          "qbeta_pairs": 1009,
+          "qalpha_emitters": 1051,
+          "mirror_doublets": 37,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "nuclear_charge_radii_and_NUBASE2020": {
+          "citation": "Angeli & Marinova (ADNDT 99, 2013) & NUBASE2020 (Kondev et al. 2021)"
+        },
+        "fundamental_mass_anchor": {
+          "citation": "CODATA 2022 / PDG 2024"
         }
       }
     }
