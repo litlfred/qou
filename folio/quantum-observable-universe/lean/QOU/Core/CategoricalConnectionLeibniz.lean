@@ -8,9 +8,10 @@ import MathlibExt.CategoryTheory.ModuleConnection
 `μ ≫ ∇ = leibniz_rhs` as a free field: in a monoidal category with no addition on hom-sets
 the sum `∇(a)·b + a·∇(b)` cannot be written down, so the field constrains nothing.
 
-Once hom-sets are abelian groups and `⊗` is additive in each variable
-(`[Preadditive C]`), the sum exists. This file names it and states
-the real Leibniz rule.
+Once hom-sets are abelian groups (`[Preadditive C]`), the sum exists. Additivity of `⊗` in
+each variable (`[MonoidalPreadditive C]`) is not needed to state the rule, so it is not
+assumed: the structure below covers the prose's biadditive setting and more. This file names
+the sum and states the real Leibniz rule.
 
 * `CategoricalConnection.leibnizSum`: the morphism `A ⊗ A ⟶ A ⊗ Ω¹` sending `a ⊗ b` to
   `∇(a)·b + a·∇(b)`, where `∇(a)·b` moves `b` past `Ω¹` with the braiding.
@@ -18,8 +19,8 @@ the real Leibniz rule.
 * `isLeibniz_iff_isDerivation`: this is exactly the two-sided Leibniz rule
   `MathlibExt.ModuleConnection.IsDerivation` of `∇` on the regular module of `A`.
 * `QOU.LeibnizConnection`: a categorical connection together with `IsLeibniz`, the Lean
-  counterpart of `def:categorical-connection`, whose prose already asks for a preadditive
-  category with biadditive `⊗`.
+  counterpart of `def:categorical-connection` (stated without the biadditivity of `⊗` that
+  the prose assumes, which the rule does not use).
 * `leibnizSum_mk_unit`: when `Ω¹ = 𝟙` and `∇ = f ≫ ρ⁻¹`, the sum is
   `(f ▷ A ≫ μ + A ◁ f ≫ μ) ≫ ρ⁻¹`, the familiar `f(a)b + a f(b)`.
 
@@ -104,7 +105,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
 /-- **Categorical connection with its Leibniz rule.** A morphism `∇ : A ⟶ A ⊗ Ω¹` with
 `∇(ab) = ∇(a)·b + a·∇(b)`, the sum being taken in the preadditive category.
-LaTeX: `\label{def:categorical-connection}` -/
+The Lean reference of `def:categorical-connection`. -/
 structure LeibnizConnection (fh : FrobeniusHopfData C) extends CategoricalConnection C fh where
   /-- The right side of the Leibniz field is the Leibniz sum. -/
   isLeibniz : toCategoricalConnection.IsLeibniz

@@ -2281,7 +2281,6 @@ import QOU.Core.Cech.OrientedTriangulationFaceCount
 import QOU.Core.Cech.Contraction
 import QOU.Core.Cech.SplitExtension
 import QOU.Core.Cech.TwistedGluing
-import QOU.LiftingDescent.ChenMatConnectionLeibniz
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.TwistedEquivalence
