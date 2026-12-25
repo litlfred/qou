@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.LaplaceTest.IntegrableMulExp
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 /-!
 # Products of transforms

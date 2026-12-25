@@ -42,7 +42,7 @@ theorem exists_unit_extension (hd : Module.finrank ℝ E < Module.finrank ℝ F)
   obtain ⟨G, hG⟩ := ContinuousMap.exists_restrict_eq hA ⟨A.restrict g, hg.restrict⟩
   have hGA : ∀ x ∈ A, G x = g x := fun x hx => DFunLike.congr_fun hG ⟨x, hx⟩
   -- a smooth approximation
-  obtain ⟨f, hf⟩ := exists_smooth_forall_mem_convex_of_local_const (I := modelWithCornersSelf ℝ E)
+  obtain ⟨f, hf⟩ := exists_contMDiffMap_forall_mem_convex_of_local_const (n := (⊤ : ℕ∞)) (I := modelWithCornersSelf ℝ E)
     (t := fun x => ball (G x) (1 / 8)) (fun x => convex_ball _ _) fun x =>
       ⟨G x, ((G.continuous.tendsto x).eventually
         (ball_mem_nhds (G x) (show (0 : ℝ) < 1 / 8 by norm_num))).mono

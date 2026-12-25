@@ -50,7 +50,7 @@ theorem hasSum_exp (f g : C(UnitAddTorus ι, ℂ)) (t : ℂ) :
   simp only [integral_const_mul] at h
   convert h using 1
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  have h1 := (NormedSpace.expSeries_div_hasSum_exp ℂ (t * f x)).mul_left (g x)
+  have h1 := (NormedSpace.expSeries_div_hasSum_exp (t * f x)).mul_left (g x)
   rw [← Complex.exp_eq_exp_ℂ] at h1
   change g x * Complex.exp (t * f x) = _
   rw [← h1.tsum_eq]

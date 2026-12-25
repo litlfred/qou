@@ -50,7 +50,7 @@ theorem exists_power_form {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f 
   have ha : AnalyticAt ℂ a z₀ := (analyticAt_id.sub analyticAt_const).mul hh
   have ha1 : HasDerivAt a (h z₀) z₀ := by
     have := ((hasDerivAt_id z₀).sub_const z₀).mul hh.differentiableAt.hasDerivAt
-    simpa using this
+    simpa [Pi.mul_def] using this
   have ha2 : HasStrictDerivAt a (h z₀) z₀ := by
     have : HasStrictDerivAt a (deriv a z₀) z₀ := ha.hasStrictFDerivAt.hasStrictDerivAt
     rwa [ha1.deriv] at this

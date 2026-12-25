@@ -25,7 +25,7 @@ theorem IsLaplace.id_mul {F : ℂ → ℂ} (hF : IsLaplace F) : IsLaplace fun z 
     simpa [mul_comm] using this
   have := integral_mul_deriv_eq_deriv_mul_of_integrable (u := φ) (u' := deriv φ)
     (v := fun u : ℝ => cexp (z * u)) (v' := fun u : ℝ => z * cexp (z * u))
-    (fun u => (h1.differentiable (by simp) u).hasDerivAt) hv
+    (fun u _ => (h1.differentiable (by simp) u).hasDerivAt) (fun u _ => hv u)
     (((integrable_mul_exp h1.continuous h2 z).const_mul z).congr
       (Eventually.of_forall fun u => by simp only [Pi.mul_apply]; ring))
     (integrable_mul_exp hd.continuous h2.deriv z) (integrable_mul_exp h1.continuous h2 z)

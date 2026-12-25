@@ -25,7 +25,7 @@ open scoped Nat
 theorem hasSum_schlafli (r ν : ℝ) (w : ℂ) :
     HasSum (fun k : ℕ => (((-(r / 2)) ^ k / k ! : ℝ) : ℂ) * hankel (r / 2) (ν + k) w)
       (schlafli r ν w) := by
-  have h := (NormedSpace.expSeries_div_hasSum_exp (𝕂 := ℂ) (-(r / 2) * cexp (-w))).mul_right
+  have h := (NormedSpace.expSeries_div_hasSum_exp (-(r / 2) * cexp (-w))).mul_right
     (hankel (r / 2) ν w)
   rw [← Complex.exp_eq_exp_ℂ, hankel, ← Complex.exp_add] at h
   have e : -(r / 2 : ℂ) * cexp (-w) + (((r / 2 : ℝ) : ℂ) * cexp w - ν * w) =

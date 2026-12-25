@@ -43,7 +43,7 @@ theorem isBigO_exp_shift {E : Type*} [NormedAddCommGroup E] {f : ℂ → E} {ε 
   have h1 : (fun w => f (w + (ε : ℂ))) =O[cobounded ℂ ⊓ 𝓟 S]
       fun w => Real.exp (B * ‖w + (ε : ℂ)‖ ^ c) := by
     have := hO.comp_tendsto (tendsto_addRight_shifted ε)
-    simpa [Function.comp] using this
+    simpa [Function.comp_def, S] using this
   refine ⟨c', max_lt hc (by norm_num), max B 0 * 2 ^ c', h1.trans (IsBigO.of_bound 1 ?_)⟩
   -- ∀ᶠ w, ‖exp(B‖w+ε‖^c)‖ ≤ 1 * ‖exp(B'‖w‖^c')‖
   filter_upwards [hnorm.eventually_ge_atTop (max 1 (‖(ε : ℂ)‖ + 1))] with w hw

@@ -154,7 +154,7 @@ theorem sum_exp_neg_sq {M : ℕ} (hM : 0 < M) :
   have hε : ∀ c : ℝ, 0 < c → Tendsto (fun T : ℝ => ((1 / (c * T) : ℝ) : ℂ)) atTop (𝓝 0) := by
     intro c hc
     have h1 : Tendsto (fun T : ℝ => 1 / (c * T)) atTop (𝓝 0) := by
-      simpa only [one_div] using (tendsto_id.const_mul_atTop hc).inv_tendsto_atTop
+      simpa only [one_div, Pi.inv_def, id] using (tendsto_id.const_mul_atTop hc).inv_tendsto_atTop
     exact_mod_cast (continuous_ofReal.tendsto (0 : ℝ)).comp h1
   have hslit : (I / L : ℂ) ∈ slitPlane := by
     refine mem_slitPlane_iff.mpr (Or.inr ?_)

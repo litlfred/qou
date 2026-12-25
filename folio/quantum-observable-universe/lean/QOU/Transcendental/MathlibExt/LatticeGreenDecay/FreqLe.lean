@@ -34,7 +34,7 @@ theorem freq_le (S : Finset (ι → ℤ)) : ∃ R, 0 < R ∧ ∀ e ∈ S, ∀ k 
     have h3 := dot_sq_le e η
     have hk := sq_nonneg' k
     have hη := sq_nonneg' η
-    simp only at h1
+    try simp only at h1
     have h4 : dot e k ^ 2 + dot e η ^ 2
         ≤ (1 + ∑ e ∈ S, sq fun i => (e i : ℝ)) * (sq k + sq η) := by nlinarith
     calc ‖freq e k η‖ ^ 2 = 4 * π ^ 2 * (dot e k ^ 2 + dot e η ^ 2) := norm_freq_sq e k η

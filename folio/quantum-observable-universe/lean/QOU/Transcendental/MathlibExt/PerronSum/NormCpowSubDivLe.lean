@@ -37,7 +37,7 @@ theorem norm_cpow_sub_div_le {a δ x : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) (hδ1 
   have hN2 : N ≤ (‖s + 1‖ * (x + 1) ^ a) ^ (1 - δ) * (2 * (x + 1) ^ (a + 1)) ^ δ := by
     calc N = N ^ (1 - δ) * N ^ δ := by
           rw [← Real.rpow_add_of_nonneg hN (by linarith) hδ]; simp
-      _ ≤ _ := by gcongr; linarith
+      _ ≤ _ := by gcongr; try linarith
   have h2δ : (2 : ℝ) ^ δ ≤ 2 := by
     simpa using Real.rpow_le_rpow_of_exponent_le one_le_two hδ1
   have e : (‖s + 1‖ * (x + 1) ^ a) ^ (1 - δ) * (2 * (x + 1) ^ (a + 1)) ^ δ

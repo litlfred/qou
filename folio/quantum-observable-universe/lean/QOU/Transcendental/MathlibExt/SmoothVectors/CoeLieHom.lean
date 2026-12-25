@@ -18,6 +18,8 @@ variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [N
 
 variable {π}
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 variable (π) in
 /-- **The representation of the Lie algebra on the smooth vectors.** -/
 noncomputable def lieHom : A →ₗ⁅ℝ⁆ Module.End ℝ (smoothVectors π) where

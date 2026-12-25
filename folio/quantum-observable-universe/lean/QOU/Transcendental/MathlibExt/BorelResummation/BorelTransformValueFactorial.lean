@@ -17,7 +17,7 @@ open Filter
 
 /-- The factorial series `Σ n! zⁿ` has a convergent Borel transform on the unit
     disc — a nonvacuous instance of the conditional class. -/
-instance instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
+theorem instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
     BorelTransformConverges (fun k => (k ! : ℝ)) z where
   converges := ⟨(1 - z)⁻¹, borelTransform_factorial_tendsto hz⟩
 

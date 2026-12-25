@@ -55,11 +55,11 @@ theorem integral_cpow_mul_exp_neg_mul_of_re_pos {a r : ℂ} (ha : 0 < a.re) (hr 
     intro r hr
     have hr : 0 < r.re := hr
     have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (𝕜 := ℂ)
-      (μ := volume.restrict (Ioi (0 : ℝ))) (x₀ := r) (ε := r.re / 2)
+      (μ := volume.restrict (Ioi (0 : ℝ))) (x₀ := r) (s := Metric.ball r (r.re / 2))
       (F := fun r (t : ℝ) => (t : ℂ) ^ (a - 1) * exp (-(r * t)))
       (F' := fun r (t : ℝ) => -((t : ℂ) ^ (a + 1 - 1) * exp (-(r * t))))
       (bound := fun t : ℝ => t ^ (a.re + 1 - 1) * Real.exp (-(r.re / 2 * t)))
-      (by positivity) (Eventually.of_forall fun x => hmeas a x)
+      (Metric.ball_mem_nhds r (by positivity)) (Eventually.of_forall fun x => hmeas a x)
       ((hmaj ha hr).mono' (hmeas a r) ((ae_restrict_iff' measurableSet_Ioi).2
         (ae_of_all _ fun t ht => (hnorm a r ht).le))) (hmeas (a + 1) r).neg
       ?_ (hmaj (by linarith) (by positivity)) ?_

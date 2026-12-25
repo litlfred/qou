@@ -58,7 +58,7 @@ theorem realPolylog_exp_neg_eq_jet (n : ℕ) :
         ring)
     intro x hx
     have := e x hx
-    simp only at this
+    try simp only at this
     linarith
   | succ n ih =>
     have e := QOU.Archimedean.BlochDefectJetAssembly.eq_zero_of_deriv_zero
@@ -74,7 +74,7 @@ theorem realPolylog_exp_neg_eq_jet (n : ℕ) :
         rwa [sub_self] at h)
     intro x hx
     have := e x hx
-    simp only at this
+    try simp only at this
     linarith
 
 end BernoulliJet

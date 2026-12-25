@@ -31,7 +31,7 @@ noncomputable def polylogSum : List (ℕ × ℂ) → ℕ → ℂ
   | a :: l, K => ∑ k ∈ Finset.range K, a.2 ^ (k + 1) / ((k + 1 : ℕ) : ℂ) ^ a.1 * polylogSum l k
 
 /-- **The span of the multiple polylogarithm values** of weight `w` at the `N`-th roots of unity. -/
-def polylogSpan (w N : ℕ) : Submodule ℚ ℂ :=
+noncomputable def polylogSpan (w N : ℕ) : Submodule ℚ ℂ :=
   Submodule.span ℚ {v | ∃ l : List (ℕ × ℂ), IsPolylogWord N w l ∧ Tendsto (polylogSum l) atTop (𝓝 v)}
 
 /-- **The bound of Deligne and Goncharov**: the values of weight `w` at the `N`-th roots of unity span a rational space

@@ -30,14 +30,14 @@ theorem exists_finset_forall_mul_mem {G Γ : Type*} [Group G] [TopologicalSpace 
     ∃ s : Finset G, ∀ g ∈ T, ∃ γ, ∃ h ∈ s, ∃ v ∈ V, ∃ v' ∈ V, φ γ * g * v = h * v' := by
   by_contra! H
   let D : G → Set G := fun g => ⋃ γ : Γ, {x | (φ γ * g)⁻¹ * x ∈ V}
-  have hDo : ∀ g, IsOpen (D g) := fun g => isOpen_iUnion fun γ => hV.preimage (continuous_mul_left _)
+  have hDo : ∀ g, IsOpen (D g) := fun g => isOpen_iUnion fun γ => hV.preimage (continuous_const_mul _)
   have hDmem : ∀ {g x}, x ∈ D g → ∃ γ, ∃ v ∈ V, x = φ γ * g * v := fun {g x} hx => by
     obtain ⟨γ, hγ⟩ := mem_iUnion.1 hx
     exact ⟨γ, _, hγ, (mul_inv_cancel_left _ _).symm⟩
   have hle : ∀ g ∈ T, μ V ≤ μ (D g ∩ F) := fun g hg => by
     let A : Γ → Set G := fun γ => {x | (φ γ * g)⁻¹ * x ∈ V} ∩ F
     have hA : ∀ γ, MeasurableSet (A γ) := fun γ =>
-      (hV.preimage (continuous_mul_left _)).measurableSet.inter hF
+      (hV.preimage (continuous_const_mul _)).measurableSet.inter hF
     have hd : Pairwise (Function.onFun Disjoint A) := fun γ γ' hne => by
       refine Set.disjoint_left.2 fun x hx hx' => hne ?_
       have := hinj g hg (γ'⁻¹ * γ) _ hx.1 _ hx'.1 (by rw [map_mul, map_inv]; group)

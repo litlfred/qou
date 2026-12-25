@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import QOU.Transcendental.MathlibExt.SchlafliBessel.ContinuousSchlafli
 import QOU.Transcendental.MathlibExt.SchlafliBessel.NormSchlafliLine
 import QOU.Transcendental.MathlibExt.SchlafliBessel.RayLenPos
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # `norm_tail_le`

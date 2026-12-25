@@ -42,7 +42,7 @@ theorem exists_coordinate {u : ℂ → ℂ} (hu : AnalyticAt ℂ u 0) {c : ℂ} 
   have hσ0 : σ 0 = 0 := by simp [hσ]
   have hσd : HasDerivAt σ c⁻¹ 0 := by
     have := ((hasDerivAt_id (0 : ℂ)).const_mul c⁻¹).mul hsan.differentiableAt.hasDerivAt
-    simpa [hs0] using this
+    simpa [hs0, Pi.mul_def] using this
   have hstrict : HasStrictDerivAt σ c⁻¹ 0 := by
     have := hσan.hasStrictFDerivAt.hasStrictDerivAt
     rwa [this.hasDerivAt.unique hσd] at this

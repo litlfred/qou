@@ -90,12 +90,12 @@ theorem exists_measure [l.IsOpenPosMeasure] (hΛ : IsClosed (Λ : Set G)) (hD : 
       rw [mem_preimage, mem_singleton_iff, eq_comm, QuotientGroup.eq]
       rfl
     rw [h₁]
-    exact hΛ.preimage (continuous_mul_left _)⟩
+    exact hΛ.preimage (continuous_const_mul _)⟩
   have hBm : Measurable B :=
     (hm.measurable_comp_iff_of_surjective QuotientGroup.mk_surjective).1
       (hW.ennreal_toReal.sqrt)
-  refine ⟨B, ⟨hBm.aestronglyMeasurable, ?_⟩, fun x hx => ?_⟩
-  · rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top two_ne_zero ENNReal.ofNat_ne_top,
+  refine ⟨B, ?_, fun x hx => ?_⟩
+  · rw [MeasureTheory.memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top two_ne_zero ENNReal.ofNat_ne_top,
       quotientMeasure, lintegral_map (hBm.enorm.pow_const _) hm]
     refine lt_of_eq_of_lt ?_ hhD
     rw [← lintegral_indicator hD]
@@ -104,6 +104,7 @@ theorem exists_measure [l.IsOpenPosMeasure] (hΛ : IsClosed (Λ : Set G)) (hD : 
     rw [ENNReal.toReal_ofNat, ENNReal.rpow_two, Real.enorm_eq_ofReal (Real.sqrt_nonneg _),
       ← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt ENNReal.toReal_nonneg,
       ENNReal.ofReal_toReal (hWt x)]
+    all_goals exact hBm.aestronglyMeasurable
   · rw [hB]
     refine Real.le_sqrt_of_sq_le ?_
     have h₁ : w x ≤ W x := by

@@ -74,9 +74,11 @@ theorem isPrincipalBundle [LieGroup I n G]
         ((hUo.preimage continuous_fst).mem_nhds h1)] with w hw hw1
       have := FreeActionSection.coord_smul hπ.free hπ.proj_smul hκ hw1 (τ w)
       rw [hτ w hw] at this
+      simp only [Pi.mul_apply, Pi.inv_apply]
       rw [this, mul_inv_cancel_right]
     · have := FreeActionSection.coord_smul hπ.free hπ.proj_smul hκ h1 (τ z)
       rw [hτ z hz] at this
+      simp only [Pi.mul_apply, Pi.inv_apply]
       rw [this, mul_inv_cancel_right]
   local_section := fun x => by
     obtain ⟨U, hU, hx, σ, κ, sσ, hσ, -, -⟩ := hπ.local_triv x

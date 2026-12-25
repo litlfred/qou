@@ -58,7 +58,7 @@ theorem borel_caratheodory {f : ℂ → ℂ} {c z : ℂ} {R ρ A : ℝ} (hf : Di
       mul_im, zero_mul, add_zero, zero_sub]
     nlinarith
   have hzb : z ∈ ball c R := mem_ball.2 (hz.trans_lt hρ)
-  have hs := dist_le_div_mul_dist_of_mapsTo_ball hg hmaps hzb
+  have hs := dist_le_div_mul_dist_of_mapsTo_ball hg (hmaps.mono_right Metric.ball_subset_closedBall) hzb
   have h0 : F c = 0 := by simp [F]
   simp only [h0, zero_div, dist_zero_right] at hs
   set g := F z / (4 * B - F z)

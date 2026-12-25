@@ -29,7 +29,7 @@ theorem mem_span_log_units {K : Type*} [Field K] [NumberField K] (φ : K →+* �
         all_goals simp [NumberField.RingOfIntegers.coe_eq_zero_iff] }
   have hL : ∀ v : (𝓞 K)ˣ, Real.log ‖φ (v : 𝓞 K)‖ = Multiplicative.toAdd (L v) := fun _ => rfl
   have hz0 : Real.log ‖φ (z : 𝓞 K)‖ = 0 := by
-    obtain ⟨n, hn, h⟩ := isOfFinOrder_iff_pow_eq_one.1 ((CommGroup.mem_torsion _ _).1 hz)
+    obtain ⟨n, hn, h⟩ := isOfFinOrder_iff_pow_eq_one.1 ((CommGroup.mem_torsion _).1 hz)
     have h1 : ‖φ (z : 𝓞 K)‖ ^ n = 1 := by
       have := congrArg (fun v : (𝓞 K)ˣ => ‖φ (v : 𝓞 K)‖) h
       simpa using this

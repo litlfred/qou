@@ -1,8 +1,5 @@
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.MomentIntegrable
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # The Coulomb dipole resolvent: `moment_hasDerivAt`
 

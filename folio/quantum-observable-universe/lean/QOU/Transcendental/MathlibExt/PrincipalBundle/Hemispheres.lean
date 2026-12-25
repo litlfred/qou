@@ -60,7 +60,8 @@ theorem exists_hemispheres :
       have h : (c z * z.1) ^ 2 + (c z * z.2) ^ 2 +
           (ε * √(1 - ((c z * z.1) ^ 2 + (c z * z.2) ^ 2))) ^ 2 = 1 := by
         rw [mul_pow ε, hε, Real.sq_sqrt (sub_nonneg.2 (hcle z)), one_mul, add_sub_cancel]
-      simpa only [Real.norm_eq_abs, sq_abs] using h
+      simpa only [Real.norm_eq_abs, sq_abs, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] using h
     · refine Continuous.subtype_mk ?_ _
       refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
       fin_cases i <;> simp <;> fun_prop

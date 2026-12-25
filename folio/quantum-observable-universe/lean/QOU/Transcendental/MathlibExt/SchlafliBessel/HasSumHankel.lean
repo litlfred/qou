@@ -23,7 +23,7 @@ open scoped Nat
 
 theorem hasSum_hankel (a s : ℝ) (w : ℂ) :
     HasSum (fun k : ℕ => (a ^ k / k ! : ℝ) * cexp ((k - s) * w)) (hankel a s w) := by
-  have h := (NormedSpace.expSeries_div_hasSum_exp (𝕂 := ℂ) (a * cexp w)).mul_right (cexp (-(s * w)))
+  have h := (NormedSpace.expSeries_div_hasSum_exp (a * cexp w)).mul_right (cexp (-(s * w)))
   rw [← Complex.exp_eq_exp_ℂ, ← Complex.exp_add, ← sub_eq_add_neg] at h
   refine hasSum_of_eq h fun k => ?_
   rw [mul_pow, ← Complex.exp_nat_mul]
