@@ -30,7 +30,7 @@
     "trace",
     "centre"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedCenterTraceEquiv",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedCenterTrace_bijective",
   "text": "twisted-centre-symmetric-traces.md",
   "provenance": "authored"
 }

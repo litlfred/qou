@@ -25,7 +25,7 @@
     "square-zero-extension",
     "jet-bundle"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Sweedler.instHopfAlgebra",
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.antipode_laws",
   "text": "sweedler-hopf-algebra.md",
   "provenance": "authored"
 }

@@ -25,7 +25,7 @@
     "universal-differentials",
     "jet-bundle"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Sweedler.jetEquiv",
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.jetMap_bijective",
   "text": "sweedler-noncommutative-jet.md",
   "provenance": "authored"
 }

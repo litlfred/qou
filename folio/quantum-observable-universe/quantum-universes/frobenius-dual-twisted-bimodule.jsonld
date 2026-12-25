@@ -29,7 +29,7 @@
     "duality",
     "bimodule"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.frobDualEquiv",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.frobLinearMap_bijective",
   "text": "frobenius-dual-twisted-bimodule.md",
   "provenance": "authored"
 }

@@ -29,7 +29,7 @@
     "adjunction",
     "induction"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedAmbidextrousEquiv",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedAmbidextrous_bijective",
   "text": "twisted-induction-coinduction.md",
   "provenance": "authored"
 }
