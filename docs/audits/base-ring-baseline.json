@@ -1439,8 +1439,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
    "field-tactic": 3
@@ -1471,7 +1470,7 @@
   },
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/MassTheory/H4GPMTCumulantRatio.lean": {
    "field-class": 2,
@@ -1586,8 +1585,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/TauS5EquivarianceReduction.lean": {
    "field-class": 1
