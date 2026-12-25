@@ -21,7 +21,7 @@ the presentation `S →₀ S ↠ Ω` (Mathlib's `KaehlerDifferential.kerTotal`).
 * `charTwo_counterexample`: the unit hypothesis is needed. Over `𝔽₂[X]`, `dX ⊗ dX` is in the
   alternating relations but not in the prolongation relations, since the pairing
   `ω ⊗ η ↦ (ω/dX)(η/dX)` kills `da ⊗ db + db ⊗ da = 2a′b′ (dX ⊗ dX)` but not `dX ⊗ dX`.
-  So `Ω²_max(𝔽₂[X]) ≠ 0 = ∧²`.
+  So the canonical surjection `Ω²_max(𝔽₂[X]) ↠ ∧²` is not injective.
 * `d1`, `d1_smul`: the second differential `d : Ω → Ω²_max` with `d(c ω) = dc ∧ ω + c dω`
   and `d(db) = 0`.
 * `extend`, `curvature`, `curvature_smul`: for a connection `∇ : E → Ω ⊗_S E`
