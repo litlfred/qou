@@ -1,0 +1,283 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T02:51:33.840710+00:00",
+  "commitSha": "ddcca8a473486fcb67f5505279df0c98da10e0bc",
+  "assertions": [
+    {
+      "name": "sympy_fermion_bottom_tau_ratio_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.fermion_bottom_tau_ratio_defect"
+    },
+    {
+      "name": "sympy_fermion_charm_bottom_ratio_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.fermion_charm_bottom_ratio_defect"
+    },
+    {
+      "name": "sympy_diphoton_interference_diff_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.diphoton_interference_diff_defect"
+    },
+    {
+      "name": "sympy_diphoton_2x_boost_identity_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.diphoton_2x_boost_identity_defect"
+    },
+    {
+      "name": "sympy_diphoton_low_energy_limit_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.diphoton_low_energy_limit_defect"
+    },
+    {
+      "name": "sympy_branching_self_increase_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.branching_self_increase_defect"
+    },
+    {
+      "name": "sympy_branching_spectator_dilution_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.branching_spectator_dilution_defect"
+    },
+    {
+      "name": "higgs_diphoton_destructive_interference_and_20sigma_flip_exclusion",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.higgs_diphoton_destructive_interference_and_sign_flip_boost"
+    },
+    {
+      "name": "higgs_fermion_bottom_over_3tau_dominance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.higgs_fermion_width_mass_squared_and_color_scaling"
+    },
+    {
+      "name": "higgs_branching_ratio_simplex_sum_85dps",
+      "computed": "0e-89",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.higgs_branching_ratio_simplex_and_monotonicity"
+    },
+    {
+      "name": "higgs_4L_rk4_alphas_mH_convergence_85dps",
+      "computed": "5.591214109162812815200448e-20",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-18",
+      "source": "4-loop QCD RK4 step-doubling (N=120 vs N=240) for alpha_s(m_H)"
+    },
+    {
+      "name": "higgs_flint_vs_mpmath_KM_and_loop_formfactors_85dps",
+      "computed": "2.9735008133222794883e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "HiggsBranchingRatiosAndLoopInterferenceBridge.wave30_higgs_branching_ratios_capstone_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 50,
+  "computation": "higgs-branching-ratios-and-loop-interference-bridge",
+  "scriptFile": "higgs_branching_ratios_and_loop_interference_probe.py",
+  "scriptHash": "b445880d3fa0",
+  "scriptCommitSha": "ddcca8a473486fcb67f5505279df0c98da10e0bc",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/higgs_branching_ratios_and_loop_interference_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/higgs_branching_ratios_and_loop_interference_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge",
+  "precision": {
+    "work_dps": 105,
+    "output_dps": 85,
+    "flint_dps": 110,
+    "max_flint_mp_diff": "2.97350081332227949e-100",
+    "rk4_alphas_mH_step_doubling": "5.59121410916281282e-20",
+    "q0_flint_radius": "4.64544875451293200e-112"
+  },
+  "upstream_qou_zero_fit_inputs": {
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "m_H_GeV": "125.1929880714718048869777",
+    "v_weak_GeV": "246.2196435993589877135803",
+    "M_W_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+    "m_t_GeV": "172.513538918820",
+    "alpha_s_MZ": "0.11795",
+    "alpha_s_mH_4L": "0.1125653361590024614905066",
+    "m_b_mH_3L_GeV": "2.791512566933668121957529",
+    "m_c_mH_3L_GeV": "0.6192965393852772333352748",
+    "m_tau_GeV": "1.776969",
+    "alpha_em_inv_0": "137.0359991736957606848708"
+  },
+  "total_width_and_branching_ratios_85dps": {
+    "Gamma_H_total_MeV": "4.043894728445717774465893",
+    "lhchwg_SM_Gamma_H_MeV": "4.07",
+    "rel_diff_Gamma_H_percent": "-0.641407163496",
+    "simplex_sum_residual": "0e-89",
+    "channels": {
+      "bb": {
+        "partial_width_MeV": "2.404602479625697607900226",
+        "BR_percent": "59.46253899022522978179959",
+        "lhchwg_SM_BR_percent": "58.24",
+        "rel_diff_vs_lhchwg_percent": "2.09913974970"
+      },
+      "WW": {
+        "partial_width_MeV": "0.7977383911412040840291929",
+        "BR_percent": "19.72698214742640101269223",
+        "lhchwg_SM_BR_percent": "21.37",
+        "rel_diff_vs_lhchwg_percent": "-7.68843169197"
+      },
+      "gg": {
+        "partial_width_MeV": "0.3609847785079713558674066",
+        "BR_percent": "8.926661121238357829568872",
+        "lhchwg_SM_BR_percent": "8.19",
+        "rel_diff_vs_lhchwg_percent": "8.99464128496"
+      },
+      "tautau": {
+        "partial_width_MeV": "0.2591369059581742756974307",
+        "BR_percent": "6.408102172772787998932479",
+        "lhchwg_SM_BR_percent": "6.27",
+        "rel_diff_vs_lhchwg_percent": "2.20258648760"
+      },
+      "cc": {
+        "partial_width_MeV": "0.1190882909885350461644248",
+        "BR_percent": "2.944890977275933273010356",
+        "lhchwg_SM_BR_percent": "2.89",
+        "rel_diff_vs_lhchwg_percent": "1.89934177425"
+      },
+      "ZZ": {
+        "partial_width_MeV": "0.08603318623006496297759047",
+        "BR_percent": "2.127483329990938172291165",
+        "lhchwg_SM_BR_percent": "2.62",
+        "rel_diff_vs_lhchwg_percent": "-18.7983461836"
+      },
+      "gamgam": {
+        "partial_width_MeV": "0.009164077709027764057173627",
+        "BR_percent": "0.2266151402153340154309545",
+        "lhchwg_SM_BR_percent": "0.227",
+        "rel_diff_vs_lhchwg_percent": "-0.169541755359"
+      },
+      "Zgam": {
+        "partial_width_MeV": "0.006229336843284951709814737",
+        "BR_percent": "0.1540430021450932950431933",
+        "lhchwg_SM_BR_percent": "0.153",
+        "rel_diff_vs_lhchwg_percent": "0.681700748427"
+      },
+      "mumu": {
+        "partial_width_MeV": "0.0009172814417577260626338805",
+        "BR_percent": "0.02268311870992462123115258",
+        "lhchwg_SM_BR_percent": "0.0218",
+        "rel_diff_vs_lhchwg_percent": "4.05100325653"
+      }
+    }
+  },
+  "diphoton_interference_and_sign_flip_85dps": {
+    "tau_t": "0.1316599392553899145503779",
+    "tau_W": "0.6068360779395653771044931",
+    "A_half_tau_t": "1.376659049468406864328506",
+    "A_one_tau_W": "-8.332001896859865852930413",
+    "A_t_NcQt2": "1.835545399291209152438008",
+    "abs_AW_over_At_ratio": "4.5392513310088901376",
+    "amp_SM_AW_plus_At": "-6.496456497568656700492405",
+    "amp_flipped_AW_minus_At": "-10.16754729615107500536842",
+    "yt_sign_flip_boost_factor": "2.4495106573495656371",
+    "yt_sign_flip_exclusion_vs_LHC_Run2_sigma": "22.491844289159"
+  },
+  "comparison_boundary_experimental": {
+    "source": "LHCHWG CERN-2017-002-M (m_H=125.09-125.25 GeV), PDG 2024 (PRD 110, 030001), ATLAS & CMS Run-2",
+    "m_p_GeV": "0.93827208943",
+    "M_Z_GeV": "91.1876",
+    "m_mu_GeV": "0.1056583755",
+    "m_b_mb_MSbar_GeV": "4.183",
+    "lhchwg_Gamma_H_MeV": "4.07",
+    "pdg2024_Gamma_H_direct_MeV": {
+      "val": "3.2",
+      "unc_plus": "2.4",
+      "unc_minus": "1.7"
+    },
+    "lhchwg_BR_percent": {
+      "bb": "58.24",
+      "WW": "21.37",
+      "gg": "8.19",
+      "tautau": "6.27",
+      "cc": "2.89",
+      "ZZ": "2.62",
+      "gamgam": "0.227",
+      "Zgam": "0.153",
+      "mumu": "0.0218"
+    },
+    "lhc_run2_mu_gamgam": {
+      "val": "1.10",
+      "unc": "0.06"
+    },
+    "lhc_run2_mu_ZZ": {
+      "val": "1.02",
+      "unc": "0.08"
+    },
+    "lhc_run2_mu_WW": {
+      "val": "1.00",
+      "unc": "0.08"
+    },
+    "lhc_run2_mu_tautau": {
+      "val": "0.91",
+      "unc": "0.09"
+    },
+    "lhc_run2_mu_bb": {
+      "val": "0.99",
+      "unc": "0.12"
+    },
+    "lhc_run2_mu_Zgam": {
+      "val": "2.2",
+      "unc": "0.7"
+    },
+    "lhc_run2_mu_mumu": {
+      "val": "1.21",
+      "unc": "0.35"
+    },
+    "note": "All LHCHWG/PDG/LHC benchmarks isolated strictly at comparison boundary; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

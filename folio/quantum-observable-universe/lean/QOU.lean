@@ -4745,6 +4745,7 @@ import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BBNPrimordialHeliumBridge
 import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BarEvenVertexConjugateMass
+import QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge
 import QOU.StandardModel.BondWordFermiChannel
 import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
@@ -4932,6 +4933,7 @@ import QOU.StandardModel.PhotonWaveInvariant
 import QOU.StandardModel.PhotonWeightsForced
 import QOU.StandardModel.PostLandingSmClassDischarges
 import QOU.StandardModel.ProtonQCGSpinFlavourState
+import QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
@@ -5030,6 +5032,7 @@ import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
+import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -12620,4 +12623,7 @@ import QOU.StandardModel.F9F10SkewCayleyCKMAndBringA4PMNSAttack
 import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
+import QOU.StandardModel.RadiativePionDecayAndMichelParametersBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
+import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
+import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
