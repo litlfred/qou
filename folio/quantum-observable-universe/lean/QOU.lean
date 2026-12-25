@@ -12598,3 +12598,4 @@ import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
 import QOU.StandardModel.HadronicTauDecayRTauBridge
 import QOU.StandardModel.N12PartitionUniquenessAndParityAttack
+import QOU.Nuclear.LambdaHypernucleiAndHyperonPuzzle
