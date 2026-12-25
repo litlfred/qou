@@ -231,7 +231,7 @@ instance exactPairingDualSummand : ExactPairing P (dualSummand P X') where
   coevaluation' := ⟨η_ P.X X' ≫ (P.p ⊗ₘ mateIdem P X'), by
     simp [tensorHom_comp_tensorHom, mateIdem_idem]⟩
   evaluation' := ⟨(mateIdem P X' ⊗ₘ P.p) ≫ ε_ P.X X', by
-    simp [tensorHom_comp_tensorHom_assoc, mateIdem_idem]⟩
+    simp [tensorHom_comp_tensorHom_assoc, mateIdem_idem]; erw [mateIdem_idem]⟩
   coevaluation_evaluation' := by
     have hη : η_ P.X X' ≫ (P.p ⊗ₘ mateIdem P X') = η_ P.X X' ≫ P.X ◁ mateIdem P X' := by
       rw [tensorHom_def, ← reassoc_of% coev_mateIdem P X', ← whiskerLeft_comp, mateIdem_idem]

@@ -359,6 +359,7 @@ theorem constant_of_contact [IsDomain K] (h30 : (30 : K) ≠ 0) {p x₁ x₂ x�
       | 3 => ∑ j, p j * (l j * w j)
       | _ => ∑ j, l j * w j, fun k => ?_⟩
     have := kernel hp hQ (fun k => l k * w k) k
+    simp only [mul_assoc] at this ⊢
     linear_combination this - l k * hw k
   have s5 : ∑ k, p k ^ 5 = -5 * f := by
     have : ∑ k, (p k ^ 5 + e * p k + f) = 0 := sum_eq_zero fun k _ => hQ k
@@ -762,6 +763,7 @@ theorem hyperflexes [IsDomain K] (h30 : (30 : K) ≠ 0) {α β γ : K} (h : IsRo
       rintro rfl; rw [zero_mul] at a; exact one_ne_zero (a : (1 : K) = 0)
     have s := slot_pair _ _ (τ.injective.ne (τ'⁻¹.injective.ne (by decide : (0 : Fin 5) ≠ 1)))
       (hv (mul_left_cancel₀ c0 (a.symm.trans b)))
+    simp only [Perm.inv_def] at s
     rw [s] at a
     have a' : (1 : K) = c * 1 := a
     rw [a', mul_one]

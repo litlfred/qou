@@ -235,7 +235,7 @@ theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tabl
 over any commutative ring in which the order of the column stabiliser is not a zero divisor. -/
 theorem signVec_specht_self {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
     (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    signVec (spechtRepAt (k := k) hν) (colFn hν t) =
+    signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t) =
       Submodule.span k {(⟨polytabloid t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) ν)} := by
   have he := polytabloid_mem_signVec (k := k) hν t
   subst hν
@@ -279,7 +279,7 @@ lemma smul_polytabloid_eq_zero {ν : YoungDiagram} (t : Tableau ν) {a : k}
 /-- **The sign vectors of `S^ν` for the columns of `ν` form a free line.** -/
 theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
     (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    Nonempty (signVec (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
+    Nonempty (signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
   rw [signVec_specht_self hν t hc]
   let e := LinearEquiv.ofInjective (LinearMap.toSpanSingleton k (SpechtSubmodule (k := k) ν)
     ⟨polytabloid t, polytabloid_mem_specht t⟩) ((injective_iff_map_eq_zero _).2 fun a ha =>
@@ -289,7 +289,7 @@ theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tab
 
 theorem finrank_signVec_specht_self [Nontrivial k] {ν : YoungDiagram} (hν : nOf ν = n)
     (t : Tableau ν) (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+    Module.finrank k (signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
   obtain ⟨e⟩ := signVec_specht_self_free hν t hc
   rw [e.finrank_eq, Module.finrank_self]
 
