@@ -2,14 +2,14 @@
 # qou-ehd8
 $schema: bean/1.0.0
 title: 'Attestation store conflict blocks two fresh narrative-proof verdicts'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - qa
     - attestations
 created_at: 2026-12-25T17:49:45Z
-updated_at: 2026-12-25T19:30:00Z
+updated_at: 2026-12-25T20:05:00Z
 ---
 
 Two fresh `proof-narrative-lean-equiv` verdicts from the 2026-12-25 referee pass (PR #19427) could not be recorded.
@@ -29,3 +29,7 @@ Two fresh `proof-narrative-lean-equiv` verdicts from the 2026-12-25 referee pass
 Owner: whoever owns the attestation store; the strangler-closing thread if it does. Not part of the result-completeness fixes.
 
 **Progress 2026-12-25 (attmig).** PR #19500 (branch `claude/attestation-migrate-illustrations-2026-12-25`): scoped block-qa migration of the 40 store files whose legacy `.qa.json` held an illustrations-thread-2026-12-22 judgement (59 verbatim entries added, none changed), then both verdicts recorded with `qa-agent-entry` (reviewer `fresh-referee-2026-12-25`: relational-quantum-pressure-gradient pass, jones-mobius-diagonal fail). KG check PASS; result-completeness ratchet unchanged from main (53). Store-wide migrate backlog (304 judgements in other files) left alone. Close when #19500 merges.
+
+## Closed 2026-12-25
+
+#19500 (merged 19:00Z) migrated the 40 attestation files holding the illustrations-thread 2026-12-22 judgements, with no entry lost, and recorded both verdicts (relational-quantum-pressure-gradient pass, jones-mobius-diagonal fail). The store-wide backlog (304 judgements; migrate:check exits 1 on main) is a separate wide change and is not this bean.
