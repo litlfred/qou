@@ -12623,3 +12623,4 @@ import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
 import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
+import QOU.StandardModel.MuoniumPositroniumHFSAndHydrogen1S2SBridge
