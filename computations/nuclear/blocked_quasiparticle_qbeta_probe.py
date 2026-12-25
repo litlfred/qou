@@ -1081,6 +1081,7 @@ def main() -> int:
                             hi_m = lam
                     lam = flint.arb(lam.mid())
                     first = False
+                converged_nw = False
                 inv_sum = z0
                 for _nw in range(4):
                     nn = z0
@@ -1096,10 +1097,18 @@ def main() -> int:
                         step = (target - nn) / dn
                         lam = flint.arb((lam + step).mid())
                         if abs(step) < tol_nw * (a1 + abs(lam)):
+                            converged_nw = True
                             break
                     else:
                         break
+                if not converged_nw:
+                    inv_sum = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        inv_sum += a1 / (de * de + d2).sqrt()
                 d_new = g_a * (ah * d_cur * inv_sum)
+                if (not d_new.is_finite()) or d_new < tol_col:
+                    return e_sharp
                 if abs(d_new - d_cur) < tol * (a1 + d_cur):
                     d_cur = d_new
                     break
@@ -1109,17 +1118,39 @@ def main() -> int:
                     den_a = d_new - a2 * d_cur + d_prev2
                     d_next = d_new - ((d_new - d_cur) ** 2) / den_a if abs(den_a) > tol_den else d_new
                     d_prev2 = None
-                    d_cur = d_next if d_next > z0 else d_new
+                    d_cur = d_next if (d_next.is_finite() and d_next > z0) else d_new
+                    if d_cur < tol_col:
+                        return e_sharp
                     continue
                 d_prev2 = d_cur
                 d_cur = d_new
-                if d_cur < tol_col:
-                    return e_sharp
+            if (not d_cur.is_finite()) or d_cur < tol_col:
+                return e_sharp
             d2 = d_cur * d_cur
             s_ev = z0
+            nn_chk = z0
             for e_k in lv_a:
                 de = e_k - lam
-                s_ev += e_k * ah * (a1 - de / (de * de + d2).sqrt())
+                v2 = ah * (a1 - de / (de * de + d2).sqrt())
+                nn_chk += a2 * v2
+                s_ev += e_k * v2
+            if abs(nn_chk - target) > flint.arb(10) ** (-8):
+                lo_m = lv_a[0] - a50 * (d_cur + g_a)
+                hi_m = lv_a[-1] + a50 * (d_cur + g_a)
+                for _b in range(60):
+                    lam = ah * (lo_m + hi_m)
+                    nn = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        nn += a1 - de / (de * de + d2).sqrt()
+                    if nn < target:
+                        lo_m = lam
+                    else:
+                        hi_m = lam
+                s_ev = z0
+                for e_k in lv_a:
+                    de = e_k - lam
+                    s_ev += e_k * ah * (a1 - de / (de * de + d2).sqrt())
             e_bcs = a2 * s_ev - (d_cur * d_cur) / g_a
             res_a = e_bcs if (e_bcs.is_finite() and e_bcs < e_sharp_a) else e_sharp_a
             return mp.mpf(res_a.mid().str(35, radius=False))
