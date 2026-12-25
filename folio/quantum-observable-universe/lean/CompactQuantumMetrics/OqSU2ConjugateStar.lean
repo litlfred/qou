@@ -23,7 +23,7 @@ involution of `O_q(SU(2))` over `K` that is conjugate-linear:
 
 For `K = ℂ` and real `q` this is Woronowicz's `∗`-algebra of `SU_q(2)`.
 
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -- Ref: [klimyk-schmudgen1997] §4.1.4
 -/
 

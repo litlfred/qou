@@ -15,7 +15,11 @@ export default identification({
   ],
   cites: [
     "ellis-gaillard1979",
-    "vafa-witten1984",
+    "nelson1984-naturally-weak-cp",
+    "barr1984-strong-cp-without-pq",
+    "branco-lavoura-mota1989-nni",
+    "teranishi1986-invariants-matrices",
+    "khriplovich-vainshtein1994-theta-jarlskog",
     "jarlskog1985",
   ],
   tags: [
