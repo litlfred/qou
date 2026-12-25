@@ -1617,9 +1617,6 @@
   "QOU/Observations/CasimirZetaPrefactor.lean": {
    "field-class": 2
   },
-  "QOU/Observations/Conjectures.lean": {
-   "field-tactic": 3
-  },
   "QOU/Observations/DyadicBirthdayHyperreal.lean": {
    "field-tactic": 1
   },
@@ -1627,15 +1624,13 @@
    "field-class": 1
   },
   "QOU/Observations/FiniteJetNormPoleOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/Observations/GonshorConvergence.lean": {
    "field-tactic": 1
   },
   "QOU/Observations/H2RuledElectronBond.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
    "field-class": 8
@@ -1647,8 +1642,7 @@
    "field-class": 2
   },
   "QOU/Observations/SubstrateParameterLocality.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/Observations/benzene_threading_emergence.lean": {
    "field-class": 2
