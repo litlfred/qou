@@ -1,0 +1,224 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T08:34:32.755526+00:00",
+  "commitSha": "0603682866d0566fd23c09087f112fada45b436a",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_stage_t2_substrate_derivation_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (10 exact SymPy checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "1.701440322e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent flint.arb vs mpmath (workdps=110) cross-check across all 3 pillars"
+    },
+    {
+      "name": "certified_flint_arb_ball_radius_below_1e_minus_95",
+      "computed": "1.4596065559668476760e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous interval ball radius across all tracked 110-dps flint.arb quantities"
+    },
+    {
+      "name": "discrete_holonomy_metrology_triangle_and_Z0_residuals_below_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge Theorems 1-3 (Phi_N=2 Phi_0, h K_J=2e, e^2 R_K=h, Z_0=2 alpha R_K)"
+    },
+    {
+      "name": "bloch_formC_vacuum_impedance_strictly_bounded_0_lt_Z0_lt_RK",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.bloch_formC_derives_vacuum_impedance"
+    },
+    {
+      "name": "jain_composite_fermion_sequence_strictly_monotone_below_half",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.jain_composite_fermion_strict_monotonicity"
+    },
+    {
+      "name": "q0_substrate_fpi_strictly_bounded_0_lt_fpi_lt_Mp",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.q0_substrate_fpi_strict_bounds"
+    },
+    {
+      "name": "m_rho_QOU_matches_upstream_F22_witness_to_1e_minus_80",
+      "computed": "4.5126581817624784424e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness lock: m_rho^QOU = 2 sqrt(2) pi f_pi^hq matches qou-hadronic-dispersion-and-analytical-sirlin-mw"
+    },
+    {
+      "name": "chiral_sum_rules_casimir_and_nlsm_residuals_below_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge Theorems 7-10 (WSR-1/2 -> mass lock, a0+=0, 7:-2 lock, piN<->pipi)"
+    },
+    {
+      "name": "casimir_piN_strict_ordering_a32_lt_0_lt_a0m_lt_a12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.casimir_derives_weinberg_tomozawa_piN_exact"
+    },
+    {
+      "name": "nlsm_pipi_strict_sign_split_a02_lt_0_lt_a00",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.nlsm_derives_weinberg_pipi_and_universal_bridge"
+    },
+    {
+      "name": "chiral_log_1loop_asymmetry_enhances_a00_and_suppresses_abs_a02",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge.chiral_log_one_loop_asymmetry_cleared (+9/2 vs -3/2)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 141,
+  "computation": "qou-substrate-metrology-and-chiral-continuum-bridge",
+  "scriptFile": "qou_substrate_metrology_and_chiral_continuum_bridge_probe.py",
+  "scriptHash": "0f4ad28117d8",
+  "scriptCommitSha": "0603682866d0566fd23c09087f112fada45b436a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_metrology_and_chiral_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_metrology_and_chiral_continuum_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 Wave 1: First-principles QOU discrete-substrate derivation of core metrological laws (R_K, K_J, Phi_0, G_0, Z_0 from discrete q_0-aether U(1) holonomy & Bloch B_3 Form-C alpha(0)) and chiral continuum laws (vector-meson sum-rule mass lock m_rho^2 = 2 g_rho^2 f_pi^2, m_a1 = 4 pi f_pi, SU(2) Casimir pi N & NLSM pi pi scattering lengths from QOU f_pi = hbar_{q0} M_p) at 110/85-dps certified flint.arb + mpmath",
+  "data": {
+    "policy": {
+      "f_gap_drained": "F29 Wave 1 (core metrological & chiral continuum formulas derived from QOU discrete substrate)",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "output_dps": 85,
+      "uses_external_continuum_axioms": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateMetrologicalAndChiralContinuumBridge.lean",
+      "max_arb_ball_radius": "1.45960655597e-96",
+      "flint_vs_mpmath_max_rel_err": "1.701440322e-100"
+    },
+    "symbolic_verification": {
+      "discrete_holonomy_and_kj_derivation_defect": 0,
+      "discrete_cylinder_rk_and_triangle_defect": 0,
+      "bloch_formC_vacuum_impedance_derivation_defect": 0,
+      "laughlin_jain_discrete_flux_attachment_defect": 0,
+      "chiral_sum_rules_derive_vmd_mass_lock_defect": 0,
+      "chiral_nda_scale_two_pi_coupling_defect": 0,
+      "substrate_vmd_decay_elimination_and_product_defect": 0,
+      "su2_casimir_piN_scattering_derivation_defect": 0,
+      "chiral_nlsm_pipi_and_adler_zero_defect": 0,
+      "universal_pin_pipi_and_chiral_log_asymmetry_defect": 0
+    },
+    "upstream_qou_substrate_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "alpha_formC": "0.007297352564507416530162889062847127064479233703692831394950340674101376924556301799442",
+      "M_p_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "M_N_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
+      "m_pi_Cal3_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "g_A_Bor": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+      "f_pi_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "f_pi_GT_MeV": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152"
+    },
+    "pillar1_discrete_holonomy_metrology_85dps": {
+      "Phi_N_h_over_e_Wb": "4.135667696923858646162230824294994680343091309868647104486483230038168188639305795793e-15",
+      "Phi_0_h_over_2e_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "K_J_Hz_per_V": "483597848416983.6324476582850545281353533511866004014460969749920320417978068040828092",
+      "K_J_GHz_per_V": "483597.8484169836324476582850545281353533511866004014460969749920320417978068040828092",
+      "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "G_0_S": "7.748091729863650646680823323308763943587286047673370919563838303160735477574139476927e-5",
+      "Z_0_ohm": "376.7303134205838250544025213823473293886706489034365473248241742616213506399059238945",
+      "mu_0_N_per_A2": "1.256637061298532817174481825631341697690976098216041670150435119557348406142711982082e-6",
+      "eps_0_F_per_m": "8.854187818588392474973907382120769500273114579739213027272460786373803517327195855290e-12",
+      "max_metrology_identity_residual": "0e-110"
+    },
+    "pillar2_chiral_sum_rules_and_vmd_85dps": {
+      "F_A_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "F_V_hq_MeV": "131.4732247099823269093849254245593459694712989330036204672827678665228529453510342881",
+      "g_rho_single_winding_2pi": "6.283185307179586476925286766559005768394338798750211641949889184615632812572417997256",
+      "m_rho_QOU_2sqrt2_pi_fpi_MeV": "826.0706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "m_a1_QOU_4pi_fpi_MeV": "1168.240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+      "m_a1_GT_gA_Mp_MeV": "1187.496652993503943231386913156575408303922750655238239280225486505722815027605205778",
+      "Gamma_rho_pipi_pure_QOU_MeV": "180.3016686379639319795658434154984362537668385483877093396831742749271124781857388160",
+      "Gamma_rho_ee_pure_QOU_keV": "4.667418193207212249282717817111990554394724926193277887807985315873401461331974204143",
+      "g_rho_kinematic_mrho_arm": "5.896713963699842782689525185619842239760420885436157633230707335569706854149347223106",
+      "Gamma_rho_pipi_kinematic_arm_MeV": "145.1516294808392179002042413330855397454375481664414095728537195657233230892128374524",
+      "Gamma_rho_ee_kinematic_arm_keV": "4.973321343811925603540779671596768239798622422735765783033261420436855401773149366468",
+      "err_m_rho_vs_F22_witness": "4.51265818176e-86"
+    },
+    "pillar3_casimir_and_nlsm_chiral_scattering_85dps": {
+      "a0_plus_inv_mpi": "0e-110",
+      "a0_minus_inv_mpi": "0.07807532658069207688114566731161638792686955657327899937590942805966711505549794507901",
+      "a_half_inv_mpi": "0.1561506531613841537622913346232327758537391131465579987518188561193342301109958901580",
+      "a_three_half_inv_mpi": "-0.07807532658069207688114566731161638792686955657327899937590942805966711505549794507901",
+      "f2_gmo_piNN": "0.07182560405196228098039541601386071491865564361805183013813119816517914667586646543856",
+      "a00_LO_pipi": "0.1569423453053579244387460282740552622123487644695371867714764625418128523472749294005",
+      "a02_LO_pipi": "-0.04484067008724512126821315093544436063209964699129633907756470358337510067064997982873",
+      "a00_minus_a02_LO": "0.2017830153926030457069591792094996228444484114608335258490411661251879530179249092293",
+      "a00_1loop_Lambda_chi": "0.2053775905006123266080977321670005169821970924354853728004730067768505380296510644489",
+      "a02_1loop_Lambda_chi": "-0.04044112997058170157436392733131860131937301358744616423753353192336588711388831801587",
+      "a00_minus_a02_1loop_Lambda_chi": "0.2458187204711940281824616594983191183015701060229315370380065387002164251435393824648",
+      "max_chiral_identity_residual": "0e-109"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed experimental targets strictly for comparison; NEVER fed into predictions or assertions.",
+      "Z_0_CODATA2022_ohm": "376.730313412 +/- 0.000000059 (CODATA 2022)",
+      "Z_0_QOU_pull_vs_CODATA2022_sigma": "0.14548856",
+      "m_a1_PDG2024_MeV": "1230 +/- 40 (PDG 2024, PRD 110, 030001)",
+      "m_a1_GT_pull_vs_PDG2024_sigma": "-1.0625837",
+      "Gamma_rho_pipi_PDG2024_MeV": "149.1 +/- 0.8 (PDG 2024)",
+      "Gamma_rho_pipi_kinematic_arm_rel_pct": "-2.6481358",
+      "a0_minus_PSI_inv_mpi": "0.0853 +/- 0.0009 (Baru et al., PLB 694, 473, 2011)",
+      "a0_minus_QOU_rel_pct": "-8.4697226",
+      "a02_NA48_pipi": "-0.0445 +/- 0.0011 (NA48/2 & E865, EPJC 70, 635, 2010)",
+      "a02_LO_QOU_pull_vs_NA48_sigma": "-0.30970008"
+    }
+  }
+}

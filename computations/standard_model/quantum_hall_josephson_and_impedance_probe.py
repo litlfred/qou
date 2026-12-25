@@ -134,13 +134,13 @@ def main() -> None:
     parser.add_argument("--no-write-witness", action="store_true", help="Dry-run assertions without writing witness")
     args = parser.parse_args()
 
-    # Load upstream certified 85-dps QOU witnesses (#18978 and #18974)
+    # Load upstream certified 85-dps QOU witnesses (#18978 and F29 Wave-1 discrete-substrate bridge)
     w_met = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
-    w_gr = json.loads(
-        (REPO_ROOT / "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json")
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-metrology-and-chiral-continuum-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
 
@@ -159,7 +159,11 @@ def main() -> None:
     m_e_kg = arb(w_met["formC_em_vacuum_and_metrology_ladder_85dps"]["m_e_from_Rinf_formC_kg"])
     m_p_kg = m_e_kg * m_p_over_m_e
     Z_0_from_18978 = arb(w_met["formC_em_vacuum_and_metrology_ladder_85dps"]["Z_0_ohm"])
-    G_N_from_18974 = arb(w_gr["qou_and_fundamental_inputs_85dps"]["G_N_CODATA2022_SI"])
+    sub_p1 = w_sub["pillar1_discrete_holonomy_metrology_85dps"]
+    R_K_sub = arb(sub_p1["R_K_ohm"])
+    K_J_sub = arb(sub_p1["K_J_Hz_per_V"])
+    Phi_0_sub = arb(sub_p1["Phi_0_h_over_2e_Wb"])
+    Z_0_sub = arb(sub_p1["Z_0_ohm"])
 
     # =========================================================================
     # PILLAR 1: Exact SI-2019 Quantum Metrology Triangle
@@ -458,6 +462,12 @@ def main() -> None:
         tolerance="0",
         source="QuantumHallJosephsonAndImpedanceBridge.laughlin_fractional_hall_resistance_exceeds_rk",
     )
+    err_sub_metrology = max(
+        abs(R_K / R_K_sub - arb(1)),
+        abs(K_J / K_J_sub - arb(1)),
+        abs(Phi_0 / Phi_0_sub - arb(1)),
+        abs(Z_0_qou / Z_0_sub - arb(1)),
+    )
     wb.add_assertion(
         name="jain_s1_sequence_strictly_increasing_below_half_filling",
         computed=_flag(jain_strictly_increasing_below_half and bool(R_xy_2_9 > R_laughlin_list[0])),
@@ -465,12 +475,25 @@ def main() -> None:
         tolerance="0",
         source="QuantumHallJosephsonAndImpedanceBridge.jain_sequence_strictly_monotone_in_p",
     )
+    wb.add_assertion(
+        name="qou_discrete_substrate_holonomy_derivation_matches_to_1e_minus_80",
+        computed=fmt_arb(err_sub_metrology, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 discrete U(1) holonomy & Form-C bridge)",
+    )
 
     data = {
         "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+        "f29_wave1_substrate_bridge": {
+            "witness": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+            "status": "derived_from_qou_discrete_substrate",
+            "max_rel_err_vs_substrate_bridge": fmt_arb(err_sub_metrology, 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
         "upstream_qou_inputs_85dps": {
@@ -478,7 +501,6 @@ def main() -> None:
             "alpha_formC": fmt_arb(alpha_formC),
             "m_p_over_m_e_from_18978": fmt_arb(m_p_over_m_e),
             "m_e_kg_from_18978": fmt_arb(m_e_kg),
-            "G_N_SI_from_18974": fmt_arb(G_N_from_18974),
         },
         "pillar1_si2019_metrology_triangle_85dps": {
             "R_K_ohm": fmt_arb(R_K),

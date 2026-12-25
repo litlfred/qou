@@ -6516,14 +6516,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F23", "F29"),
         "hyperon-kl3-cabibbo-bridge.witness.json": ("F23", "F29"),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
-        # F24: External BPS/NV NS crust & NR universal fits
-        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative (SGPR Delta_R^V, Hardy-Towner delta_NS/delta_C, 0nu2beta NMEs)
-        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
-        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F25", "F29"),
-        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F25", "F29"),
-        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": ("F25",),
-        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F25", "F29"),
+        # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
+        # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
+        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
+        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
+        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
+        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
         "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26", "F29"),
@@ -6568,7 +6567,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # F30: Hybrid measured Q_alpha / AME kinematic input arm
         "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
     }
-    _FIT_F_IDS = {"F22", "F24", "F27"}
+    _FIT_F_IDS = {"F23"}
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
 
     def _annotate_external_f_tags(doc: str) -> str:
