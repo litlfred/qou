@@ -3167,6 +3167,7 @@ import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
 import QOU.StandardModel.ColourStringTensionValuation
+import QOU.StandardModel.CubicalMinimalSurface
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
