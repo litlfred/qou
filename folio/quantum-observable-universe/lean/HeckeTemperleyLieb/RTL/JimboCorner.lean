@@ -148,7 +148,7 @@ theorem eq_pBlocks {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
   let ι : {c : ColorConfig n 2 // Sorted (inBlockGens n k) c} ↪ Fin r :=
     (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb hrank)
   let j : LinearMap.range P →ₗ[R] (Fin r → R) :=
-    (Function.ExtendByZero.linearMap R ι) ∘ₗ resSorted P
+    (Function.ExtendByZero.linearMap R R ι) ∘ₗ resSorted P
   have hj : Function.Injective j := fun a b hab => by
     refine resSorted_injective P hcup (funext fun c => ?_)
     have := congrFun hab (ι c)

@@ -362,10 +362,10 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
     [NoZeroSMulDivisors ℕ R] {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R)
     (h : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) :
     ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
-  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * coeff n (f j) = 0 by
+  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * (f j).coeff n = 0 by
     obtain ⟨μ, hμ, hrel⟩ := H
     exact ⟨μ, hμ, by ext n; simpa [coeff_sum] using hrel n⟩
-  refine MathlibExt.exists_dependence_of_field (fun j n => coeff n (f j))
+  refine MathlibExt.exists_dependence_of_field (fun j n => (f j).coeff n)
     (fun j => (f j).support.finite_toSet.subset fun n hn => mem_support_iff.mpr hn) ?_
   intro K _ _ S φ C' hC'
   -- the family lives over `S`, and its Wronskians vanish there
@@ -375,9 +375,9 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
       refine Eq.trans (Finset.sum_congr rfl fun n _ => ?_) (support_sum_monomial_coeff (f j))
       rw [map_monomial]; exact congrArg _ (hC' j n)⟩
   choose g hg using hlift
-  have hgR : ∀ j n, ((coeff n (g j) : S) : R) = coeff n (f j) := fun j n => by
+  have hgR : ∀ j n, (((g j).coeff n : S) : R) = (f j).coeff n := fun j n => by
     rw [← hg j, coeff_map]; rfl
-  have hgC : ∀ j n, coeff n (g j) = C' j n := fun j n =>
+  have hgC : ∀ j n, (g j).coeff n = C' j n := fun j n =>
     Subtype.ext ((hgR j n).trans (hC' j n).symm)
   have hgW : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D g = 0 := by
     intro D hD
@@ -386,7 +386,7 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
   obtain ⟨lam, hlam, hsum⟩ := exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero_of_field
     hm (fun j => map φ (g j)) fun D hD => by rw [← map_mvGenWronskian, hgW D hD, map_zero]
   refine ⟨lam, hlam, fun n => ?_⟩
-  have := congrArg (coeff n) hsum
+  have := congrArg (fun p : MvPolynomial σ K => p.coeff n) hsum
   simpa [coeff_sum, coeff_map, hgC] using this
 
 /-- **An independent family has a non-zero generalized Wronskian of BOUNDED ORDER**, over any

@@ -126,15 +126,15 @@ def eventually : RingCon (FreeAlgebra R ℕ) where
 theorem eventually_isFamily : IsFamily P Set.univ
     (fun i => ((FreeAlgebra.ι R i : FreeAlgebra R ℕ) : (eventually P).Quotient)) where
   quad i _ := (RingCon.eq (eventually P)).2 ⟨i + 1, fun m hm => by
-    simpa only [map_mul, map_add, map_smul, map_one] using (gen_isFamily P {i | i < m}).quad i hm⟩
+    simpa only [map_mul, map_add, map_smul, map_one, gen] using (gen_isFamily P {i | i < m}).quad i hm⟩
   braid i _ _ := (RingCon.eq (eventually P)).2 ⟨i + 3, fun m hm => by
-    simpa only [map_mul] using (gen_isFamily P {i | i < m}).braid i
+    simpa only [map_mul, gen] using (gen_isFamily P {i | i < m}).braid i
       (by change i + 1 < m; omega) (by change i + 2 < m; omega)⟩
   braid0 _ _ := (RingCon.eq (eventually P)).2 ⟨2, fun m hm => by
-    simpa only [map_mul] using (gen_isFamily P {i | i < m}).braid0
+    simpa only [map_mul, gen] using (gen_isFamily P {i | i < m}).braid0
       (by change 0 < m; omega) (by change 1 < m; omega)⟩
   comm i j h _ _ := (RingCon.eq (eventually P)).2 ⟨j + 1, fun m hm => by
-    simpa only [map_mul] using (gen_isFamily P {i | i < m}).comm i j h
+    simpa only [map_mul, gen] using (gen_isFamily P {i | i < m}).comm i j h
       (by change i < m; omega) (by change j < m; omega)⟩
 
 /-- **Words that are equal in the union are equal in `H_m` for all large `m`.** -/

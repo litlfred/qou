@@ -20,7 +20,7 @@ noncomputable def topFormLinear : BringRing k →ₗ[k] Param k where
   toFun := topForm k
   map_add' := map_add _
   map_smul' c r := by
-    rw [Algebra.smul_def, ← (param k).commutes, topForm_param_mul, RingHom.id_apply,
+    rw [RingHom.id_apply, Algebra.smul_def c r, ← (param k).commutes, topForm_param_mul,
       Algebra.smul_def]
 
 theorem topFormLinear_surjective : Function.Surjective (topFormLinear k) := fun a => by

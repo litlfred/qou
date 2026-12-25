@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import HeckeTemperleyLieb.TLGluedHopfLink
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -118,14 +121,15 @@ variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ 
 /-- Every endomorphism of `[n]` comes from `TL_{n+1}`. -/
 theorem exists_glE (n : ℕ) (f : (GObj.mk n : GObj T hε) ⟶ GObj.mk n) :
     ∃ x : TLFin K δ n, f = glE T hε n x := by
-  obtain ⟨φ, hφ⟩ := (endEquiv T hε n).surjective f
+  obtain ⟨φ, hφ⟩ := (endEquiv T hε n).surjective (End.of f)
   obtain ⟨x, rfl⟩ := coe_surj T φ
-  exact ⟨x, hφ.symm⟩
+  exact ⟨x, (congrArg End.asHom hφ).symm⟩
 
 /-- Two elements of `TL_{n+1}` with the same morphism differ by a negligible element. -/
 theorem glE_eq_iff (n : ℕ) (x y : TLFin K δ n) :
     glE T hε n x = glE T hε n y ↔ (x : Q T n) = (y : Q T n) :=
-  (endEquiv T hε n).injective.eq_iff (a := (x : Q T n)) (b := (y : Q T n))
+  ⟨fun h => (endEquiv T hε n).injective (End.ext h),
+    fun h => congrArg End.asHom (congrArg (endEquiv T hε n) h)⟩
 
 /-- **`p_n` has only scalar endomorphisms.** -/
 theorem end_jw (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) (f : jwM T hε n hg ⟶ jwM T hε n hg) :

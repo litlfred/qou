@@ -3,6 +3,8 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Pi
 
+open scoped commutatorElement
+
 /-!
 # `K₁` of a Euclidean domain is its group of units
 

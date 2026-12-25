@@ -188,6 +188,11 @@ theorem mE_stable (ν : Fin (n + 1) → ℕ) (a b : Fin (m + 1)) : ∀ f ∈ row
     · rw [h, Nat.cast_zero, zero_smul]; exact Submodule.zero_mem _
     · exact Submodule.smul_mem _ _ (mon_mem_rows fun l => (sum_inc_dec h l).trans (hM l))
 
+/-- The additive group of `rows ν`, named so that `Module.End` on it finds its ring. -/
+noncomputable instance rowsAddCommGroup (R : Type*) [CommRing R] (m : ℕ) (ν : Fin (n + 1) → ℕ) :
+    AddCommGroup (rows R m ν) :=
+  Submodule.addCommGroup _
+
 /-- The action of `𝔤𝔩_{m+1}` on `rows ν`. -/
 noncomputable def rE (R : Type*) [CommRing R] (m : ℕ) (ν : Fin (n + 1) → ℕ) (a b : Fin (m + 1)) : Module.End R (rows R m ν) :=
   (mE R m n a b).restrict (mE_stable ν a b)

@@ -158,7 +158,7 @@ theorem mono_span : Submodule.span R (Set.range (mono q c)) = ⊤ := by
     | mul a b ha hb => intro y hy; rw [map_mul, mul_assoc]; exact ha _ (hb _ hy)
     | add a b ha hb => intro y hy; rw [map_add, add_mul]; exact add_mem (ha _ hy) (hb _ hy)
   have h1 : (1 : Uq q c) ∈ W q c := by simpa [Kz] using mono_mem q c 0 0 0
-  simpa using hx 1 h1
+  simpa [W] using hx 1 h1
 
 /-! ### Representations of the algebra -/
 

@@ -73,7 +73,7 @@ theorem kirillovOstrik_list {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : Level
       exact finrank_congr_right K ((free A).mapIso (whiskerRightIso hL.unit (L 1) ≪≫ λ_ (L 1))))
     (fun M j hj => by
       rw [hR, ((hL.step j (by omega)).map (free A)).finrank_to K]
-      simp)
+      rfl)
     (fun M => by
       have : Subsingleton (M ⟶ (free A).obj (L (k + 1))) := subsingleton_of_forall_eq 0 fun f => by
         rw [← Category.comp_id f, ← (free A).map_id, hL.top, (free A).map_zero, Limits.comp_zero]
