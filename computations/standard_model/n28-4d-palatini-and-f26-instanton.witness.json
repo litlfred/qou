@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T13:02:49.255316+00:00",
-  "commitSha": "e72631250c95b7e313ef69ac9aa82a72892b9faa",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:19.762610+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_14_identities_zero_defect",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 316,
+  "durationMs": 16,
   "computation": "n28-4d-palatini-and-f26-instanton",
   "scriptFile": "n28_4d_palatini_and_f26_instanton_probe.py",
-  "scriptHash": "887539c5d59d",
+  "scriptHash": "5ff67c9a8344",
   "scriptCommitSha": "e72631250c95b7e313ef69ac9aa82a72892b9faa",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -111,11 +111,14 @@
     ],
     "reproduce": "python3 -u computations/standard_model/n28_4d_palatini_and_f26_instanton_probe.py"
   },
+  "caveats": [
+    "Measured inputs: uses PDG alpha_s(M_Z) in the custodial LR (1,1,1,0) solve; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "fitted_parameters": 0,
   "selected": "none",
-  "durationMs_internal": 289,
+  "durationMs_internal": 85,
   "lean_module": "QOU.StandardModel.N28FourDPalatiniAndF26InstantonBridge",
   "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/N28FourDPalatiniAndF26InstantonBridge.lean",
   "honest_scientific_verdict": {

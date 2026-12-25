@@ -288,6 +288,7 @@ export default chapter({
         "two-filtration-bridge",
         "two-filtration-bridge-general",
         "hq-bi-filtration",
+        "hq-bi-filtration-axes-grid",
         "bring-trilog-depth-3-witness",
         "joint-galois-braid-action",
         "archimedean-realization-functor",
