@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-25T14:01:00Z
+updated_at: 2026-12-25T14:33:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 ---
 
@@ -45,7 +45,7 @@ The "Prepare swarm handover" thread folds that file into section 3 below about e
 
 ## 3. Thread status (folded from the status file)
 
-_Folded 2026-12-25T14:01:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
+_Folded 2026-12-25T14:33:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
 
 ### QOU beans/PRs merge management (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPmdG3X45XPNUfYKNR3AYpZ)
 _Updated 2026-12-19 01:50Z_
@@ -124,11 +124,11 @@ _Updated 2026-12-19 02:35Z_
 - **Files**: /mnt/project-files/sm-conditionals-s2-2026-12-18/{A-vud-ga.md,B-ckm.md (§6i new),C-pmns.md}
 
 ### Upgrade Lean to 4.35 with Verso (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R)
-_Updated 2026-12-19 02:02Z_
-- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head bd1e093cee13038eb7677ddbbddabe838ca4d7f1, pushed. No PR yet (opens once the 17-lib build is clean apart from failures already on main).
-- State: rounds 48k-48o pushed this session; every non-chapter-block failure fixed; about 25 chapter-block .lean files left. Build pass 12 just finished; pass 13 next.
-- Next: remaining chapter blocks, pass 13, Verso blueprint pilot, strangler/transcendental/KG gates, PR, hand to merge thread, close #9400.
-- Blockers: none. Some chapter blocks are already broken on main (library API changed after the block); listing them, not changing their statements.
+_Updated 2026-12-25 14:25Z_
+- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head f65f3103449 (round 48q), pushed. No PR yet.
+- State: all pass-12 library failures fixed through 48q. Main moved ~12,000 commits / 17,000 Lean files since Dec 19 (still on v4.24); merging main now, which reopens porting.
+- Next: Carl picks the target on card cmsg_01CLiYvjTLE97k3bqmy2GDQMXMfTxnKoBZnUee3cosvcV4 (recommended: keep v4.35); meanwhile merge main, rebuild, fix, gates, PR ready for review (Anti-gravity merges).
+- Blockers: target choice; disk 7 GB free.
 
 ### Derive confinement (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCPiJP336ThR5SKDrfsHxRG)
 _Updated 2026-12-19 01:50Z_
@@ -179,15 +179,15 @@ _Updated 2026-12-19 02:37Z_
 - Files: /mnt/project-files/quantum-plane-noetherian-2026-12-18/VacuumAlgebraQuantumPlane.lean; memory /channel_private/quantum-plane-noetherian.md.
 
 ### Fix the muon anomaly sign and size (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBChvYbSSrjWgxNA7Db5wYw)
-_Updated 2026-12-19 02:25Z_
-- Goal: fix the sign and size of the one-cup muon/electron anomaly (gap item 2), ring-first in Lean. Thread idle, waiting on one card.
-- Merged: 15646 (vacuum-ring vertex, trace weight: size = spin-½ block, sign no-go for positive traces, per-cup readout kept as candidate per Carl's tap).
-- Open PRs: 15653 (branch claude/muon-g2-word-artefacts; braid-preserving deformations give g_e = 2 to all orders, cup-line coefficients are word artefacts), opened on Carl's tap, subscribed; ready for the merge thread.
-- In progress: branch claude/muon-g2-class-function-nogo (pushed, head on origin, no PR): ElectronVertexClassFunctionNoGo.lean (eV conjugate to e in any group, so every class function gives zero electron response) + per-cup dressing probes.
-- Next step: open its PR if Carl taps "Open the PR". Then the only routes left are a non-class-function (open/framed) readout, a photon off B₃, or a principled braid-breaking deformation.
-- Convention fixed: δ = q + q⁻¹ (Carl tap 23:21Z). Per-cup candidate gives −[2] there: refuted. V6: every readout tested is negative; sign = −sign(r(e)/r(tree)); a fix needs a graded readout counting a cup as −1 (no rule derived). Files V6-positive-loop/
-- Blockers / owner cards: PR card cmsg_01CLiYvjTLE97k3bqmy2GDQMUBVyJfycQB8ECzz5xgaCsZ (in thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBChvYbSSrjWgxNA7Db5wYw).
-- Files: /mnt/project-files/muon-g2-2026-12-18/V2-sign-and-size/, V4-word-artefacts/, V5-percup-and-class-functions/; memory /channel_private/muon-g2-attack.md.
+_Updated 2026-12-25 14:27Z_
+- Goal: fix the sign and size of the one-cup lepton anomaly (gap item 2). Restarted Dec 25.
+- Merged: 15646 (sign/size), 15653 (word artefacts; merged Dec 19).
+- Open PRs: none yet.
+- Done for now (waiting on Carl's PR card). Branches pushed: claude/muon-g2-classfn-delta (8f3898c6e61) and stacked claude/muon-g2-graded-cup-nogo (6534625f5ea): class-function no-go, δ alignment (per-cup refuted), V7 graded-cup no-go (bean qou-g2gc), V8 extra-strand no-go (bean qou-g2xs). Lean checks, no sorry.
+- Review Dec 19–25: the landed g−2 files (QOUSubstrateWeakCurrentAndG2Bridge, PseudoscalarHLbLAndMuonG2Bridge, LandauLevels…Bridge) take 2πa = α as input; nothing derives or simplifies the one-loop sign.
+- Next step: on Carl's tap open ONE PR from claude/muon-g2-graded-cup-nogo (contains both) and mark ready. Remaining: principled braid-breaking deformation, or a coupling-sign definition (owner).
+- Blockers / owner cards: PR card (updated card, see thread).
+- Files: /mnt/project-files/muon-g2-2026-12-18/ (V2, V4, V5, V6); memory /channel_private/muon-g2-attack.md.
 
 ### Drain the base-ring growth (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2k9CQVEm9FXhmmtNfxXD3r)
 _Updated 2026-12-19 02:40Z_
