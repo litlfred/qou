@@ -12657,4 +12657,6 @@ import QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
 import QOU.StandardModel.RareBsMuMuAndBToXsGammaFCNCBridge
 import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
+
+import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
