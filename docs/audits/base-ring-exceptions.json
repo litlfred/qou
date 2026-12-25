@@ -1050,7 +1050,7 @@
   "QCalculus/QPartialFractions.lean": {
    "field-class": 1,
    "pr": "qou-gwc1 — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-22: partial fractions. The proof is Lagrange interpolation, which Mathlib states over a field, and the statements divide by the differences 1 - a_i/a_j of the poles and by the finite q-Pochhammer symbols at the residues."
+   "reason": "Core restated over CommRing 2026-12-25 (prod_div_prod_eqR, degree_diff_ltR: unit poles and unit pole differences, few-roots lemma from LagrangeCoeffSum); field forms are corollaries. The remaining [Field K] binder covers the q-Pochhammer residue tail (residue_eq, finite_partialFractions, thetaCoeff with q^(-i)); ring restatement of the tail with Units-valued q is the follow-up (shard A)."
   },
   "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
