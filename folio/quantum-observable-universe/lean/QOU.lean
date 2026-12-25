@@ -12740,3 +12740,4 @@ import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
 import QOU.StandardModel.N28HSvsBMBimoduleAndBianchiSelection
 import QOU.StandardModel.F26GravitationalCouplingFeffermanBridge
 import QOU.StandardModel.F18UVDimensionSixMicroscopicMatching
+import QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
