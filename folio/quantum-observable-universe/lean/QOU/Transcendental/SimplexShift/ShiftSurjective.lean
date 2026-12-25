@@ -42,9 +42,10 @@ theorem shift_surjective [Nonempty ι] (S : ι → ι → ℝ) (hS : ∀ u v, S 
   have hd : ∀ y, HasFDerivAt G (G' y) y := fun y => hasFDerivAt_pi.2 fun v =>
     (hasFDerivAt_apply v y).add (HasFDerivAt.fun_sum fun u _ => (hasFDerivAt_softmax y u).const_mul (S v u))
   have hc : ContDiff ℝ 1 G := by
-    refine contDiff_pi.2 fun v => (contDiff_apply ℝ ℝ v).add (ContDiff.sum fun u _ => contDiff_const.mul ?_)
-    exact (Real.contDiff_exp.comp (contDiff_apply ℝ ℝ u)).div
-      (ContDiff.sum fun w _ => Real.contDiff_exp.comp (contDiff_apply ℝ ℝ w)) fun y => (hZ y).ne'
+    rw [hG]
+    refine contDiff_pi.2 fun v => (contDiff_apply ℝ (fun _ : ι => ℝ) v).add (ContDiff.sum fun u _ => contDiff_const.mul ?_)
+    exact (Real.contDiff_exp.comp (contDiff_apply ℝ (fun _ : ι => ℝ) u)).div
+      (ContDiff.sum fun w _ => Real.contDiff_exp.comp (contDiff_apply ℝ (fun _ : ι => ℝ) w)) fun y => (hZ y).ne'
   have hinj : ∀ y, Function.Injective (G' y) := by
     intro y
     refine (injective_iff_map_eq_zero _).2 fun x hx => ?_
@@ -89,7 +90,7 @@ theorem shift_surjective [Nonempty ι] (S : ι → ι → ℝ) (hS : ∀ u v, S 
     have h1 : ((e y : (ι → ℝ) ≃L[ℝ] (ι → ℝ)) : (ι → ℝ) →L[ℝ] (ι → ℝ)) = G' y :=
       ContinuousLinearMap.ext fun _ => rfl
     rw [h1]
-    exact hc.contDiffAt.hasStrictFDerivAt' (hd y) le_rfl
+    exact hc.contDiffAt.hasStrictFDerivAt' (hd y) one_ne_zero
   have hbd : ∃ C : ℝ, ∀ y, ‖y‖ ≤ ‖G y‖ + C := by
     refine ⟨∑ v, ∑ u, |S v u|, fun y => ?_⟩
     have h0 : 0 ≤ ∑ v, ∑ u, |S v u| := sum_nonneg fun v _ => sum_nonneg fun u _ => abs_nonneg _

@@ -19,8 +19,10 @@ theorem abs_cos_taylor (u d : ℝ) : |Real.cos (u + d) - Real.cos u + d * Real.s
   have h3 : |d - Real.sin d| ≤ 2 * d ^ 2 := by
     rcases le_total |d| 1 with hd | hd
     · have := Real.sin_bound hd
-      have h4 : |d| ^ 4 = d ^ 2 * d ^ 2 := by
-        rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul, sq_abs]; ring
+      have h4 : |d| ^ 5 ≤ d ^ 2 := by
+        have e : |d| ^ 5 = |d| ^ 3 * |d| ^ 2 := by ring
+        rw [e, sq_abs]
+        exact mul_le_of_le_one_left (sq_nonneg d) (pow_le_one₀ (abs_nonneg d) hd)
       have h5 : d ^ 2 ≤ 1 := by rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg d) hd
       have h6 : |d ^ 3| ≤ d ^ 2 := by
         rw [abs_pow, show (3 : ℕ) = 2 + 1 by norm_num, pow_succ, sq_abs]
@@ -29,8 +31,7 @@ theorem abs_cos_taylor (u d : ℝ) : |Real.cos (u + d) - Real.cos u + d * Real.s
       rw [h7]
       refine (abs_sub _ _).trans ?_
       rw [abs_div, show |(6 : ℝ)| = 6 by norm_num]
-      rw [h4] at this
-      nlinarith [sq_nonneg d]
+      nlinarith [sq_nonneg d, h4, h6, this]
     · have h4 : |Real.sin d| ≤ |d| := Real.abs_sin_le_abs
       have h5 := Real.abs_sin_le_one d
       have h6 := sq_abs d

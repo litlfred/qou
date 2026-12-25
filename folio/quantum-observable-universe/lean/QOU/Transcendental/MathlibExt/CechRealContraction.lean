@@ -45,11 +45,11 @@ theorem continuous_bump_mul (T V : Opens X) (r : C(X, ℝ)) (hr : tsupport r ⊆
   · have hO : IsOpen {y : T | y.1 ∈ V} := V.2.preimage continuous_subtype_val
     refine ContinuousOn.continuousAt (s := {y : T | y.1 ∈ V}) ?_ (hO.mem_nhds hx)
     rw [continuousOn_iff_continuous_restrict]
-    have e : ({y : T | y.1 ∈ V}).restrict (fun x : T => r x.1 * realExtend f x) =
+    have e : ({y : T | y.1 ∈ V}).domRestrict (fun x : T => r x.1 * realExtend f x) =
         fun y => r y.1.1 * Multiplicative.toAdd (f ⟨y.1.1, y.1.2, y.2⟩) := by
       funext y
       have hy : y.1.1 ∈ V := y.2
-      simp only [Set.restrict_apply, realExtend, extendZero_of_mem _ _ hy]
+      simp only [Set.domRestrict_apply, realExtend, extendZero_of_mem _ _ hy]
     rw [e]
     exact (r.continuous.comp (continuous_subtype_val.comp continuous_subtype_val)).mul
       (continuous_toAdd.comp (f.continuous.comp (Continuous.subtype_mk
