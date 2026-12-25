@@ -12747,3 +12747,4 @@ import QOU.StandardModel.F7N70HeatKernelAndSzegoContourBridge
 import QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini
 import QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge
 import QOU.StandardModel.F27CosmicEpochSeparationBridge
+import QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge
