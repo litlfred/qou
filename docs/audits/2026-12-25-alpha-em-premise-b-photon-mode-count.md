@@ -116,6 +116,34 @@ photon's two polarisation lines above. Nothing here chooses between the readings
 
 Net effect on the 2026-12-23 list. The one-mode count is proved for any density on the photon's block with ratio `q⁻²`. Under the paper's own (Markov) trace no such density exists, so B′ would be a new definition, not a result. D merges into Φ. A and C stay.
 
+## Premises A and C against the paper's own definitions (2026-12-25)
+
+Asked: can A or C be derived, refuted or shown to be a definition, with no new state adopted?
+Both turn out to be definitions. Neither can be derived from what the paper now states.
+
+**A (the α² term is a thermal free energy).** A free energy of a gauge field needs an action that is
+quadratic in its curvature. The paper's canonical action is `tr(𝒟_∇²)`, and the remark in
+`quantum-observable-universes/dirac-power-expansion-action-terms` states that curvature enters it only
+linearly (`q⁻² tr(∇²)`). The first quadratic term, `q⁻⁴ tr(∇²∇²)`, lies in `tr(𝒟_∇⁴)`, outside the
+action. The same remark lists a Yang–Mills-type term as lying outside `tr(𝒟_∇²)`. In a spectral
+action `tr f(𝒟)` the weight of the fourth-order term is a moment of `f`, a free choice
+(Chamseddine–Connes 1997). So the postulates give the connection no quadratic action, and they do not
+fix its strength. A therefore needs either a new term in the action or a functional outside it, and
+both are definitions. This is the same gap as question 1 of issue #18808. Nothing here picks the term.
+The paper also states the opposite in one place: `photon-ir-zero-mode-bring-mechanism` speaks of a
+"Maxwell sector of the categorical Lagrangian", which the canonical action does not have, as the
+2026-12-23 audit already notes.
+
+**C (the continuum plane).** `Li₃` comes from `∫ d²k e^{−n|k|} = 2π/n²` for every winding `n`. With a
+fixed spacing (N64 keeps it and gives the continuum action an error of order `(a/ξ)²`), the winding
+integral over the Brillouin zone is no longer `2π/n²` at small `n`, so the sum is not `Li₃`. Only the
+large-`n` tail, which small `|k|` dominates, keeps the continuum form. So under N64, C holds only as a
+long-wavelength reading, and as an exact statement it is a definition (take the continuum value).
+This is a hand argument; no Lean was written for the lattice integral.
+
+Net: A, B′ and C are all definitions relative to the paper as it stands, and D is Φ. None can be derived
+without adding something to the paper, and adding any of them is the owner's choice.
+
 ## Gates
 
 - lean-direct on the new file: 0 errors; `#print axioms`: standard only.
