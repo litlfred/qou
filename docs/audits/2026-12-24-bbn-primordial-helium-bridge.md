@@ -21,7 +21,7 @@ Big Bang Nucleosynthesis (BBN) primordial Helium-4 synthesis $Y_p = \frac{2(n/p)
 - **Post-Swarm QOU (`Pathway A1 + unified τ_n + custodial σ = -1 G_F + N_ν = 3`):**
   - At AME2020 $B_d$: **`Y_p = 0.244174`** (**`-0.275σ`** vs PDG 2024 `0.245 ± 0.003`), matching the CODATA/PDG Standard Model benchmark (`0.244192`) to **`-0.000018` (`-74 ppm`)** — a **`583.9×` error collapse** from pre-swarm `R2`!
   - Across QOU's own zero-fit deuteron binding arms (`Reeb-Coester 2.183 MeV` to `Reeb-[9]_q 2.296 MeV`): **`Y_p ∈ [0.24103, 0.24926]`** (`-1.32σ` to `+1.42σ`, midpoint **`0.24514`**, **`+0.05σ`**), strictly enclosing PDG 2024's central value `0.245` with zero fitted parameters!
-- **Light Neutrino Generation Discrimination (`N5`):** $N_\nu = 2$ gives `Y_p = 0.22645` (`-6.18σ`, excluded) and $N_\nu = 4$ gives `Y_p = 0.25367` (`+2.89σ`, excluded), cleanly isolating QOU's derived $N_\nu = 3$.
+- **Light Neutrino Generation Discrimination (`N5`):** At AME $B_d$, $N_\nu = 2$ gives `Y_p = 0.22963` (`-5.12σ`, excluded) and $N_\nu = 4$ gives `Y_p = 0.25678` (`+3.93σ`, excluded), cleanly isolating QOU's derived $N_\nu = 3$.
 
 ---
 
@@ -47,10 +47,11 @@ No scored `ACCURACY.md` row or paper conjecture is altered by this audit, and ev
 | **Post-Swarm QOU (`A1 + σ=-1 + AME B_d`)** | `3` | `1.293368` | `878.261` | `2.2246` | `0.07173` | `252.7` | **`0.244174`** | **`-0.28σ`** (`-74 ppm` vs SM) |
 | **Post-Swarm QOU (`A1 + σ=-1 + Reeb-Coester B_d`)** | `3` | `1.293368` | `878.261` | `2.1830` | `0.07025` | `264.2` | **`0.241026`** | **`-1.32σ`** |
 | **Post-Swarm QOU (`A1 + σ=-1 + Reeb-[9]_q B_d`)** | `3` | `1.293368` | `878.261` | `2.2959` | `0.07434` | `233.9` | **`0.249257`** | **`+1.42σ`** |
+| **Post-Swarm QOU (`A1 + σ=-1 + Bare-[9]_q Coester B_d`)** | `3` | `1.293368` | `878.261` | `2.2971` | `0.07434` | `233.9` | **`0.249339`** | **`+1.45σ`** |
 | **Pre-Swarm QOU (`R2 + AME B_d`)** | `3` | `1.276089` | `959.029` | `2.2246` | `0.07195` | `251.1` | **`0.254812`** | **`+3.27σ`** (`584×` worse vs SM!) |
 | Pre-Swarm QOU (`R2 + Reeb-Coester B_d`) | `3` | `1.276089` | `959.029` | `2.1830` | `0.07025` | `264.2` | `0.251805` | `+2.27σ` |
-| Neutrino Ablation (`A1 + AME B_d`, $N_\nu = 2$) | `2` | `1.293368` | `878.261` | `2.2246` | `0.07152` | `274.2` | `0.2295` | `-5.2σ` (**excluded**) |
-| Neutrino Ablation (`A1 + AME B_d`, $N_\nu = 4$) | `4` | `1.293368` | `878.261` | `2.2246` | `0.07173` | `236.7` | `0.2569` | `+4.0σ` (**excluded**) |
+| Neutrino Ablation (`A1 + AME B_d`, $N_\nu = 2$) | `2` | `1.293368` | `878.261` | `2.2246` | `0.07152` | `274.3` | `0.229634` | `-5.12σ` (**excluded**) |
+| Neutrino Ablation (`A1 + AME B_d`, $N_\nu = 4$) | `4` | `1.293368` | `878.261` | `2.2246` | `0.07173` | `236.6` | `0.256775` | `+3.93σ` (**excluded**) |
 | CODATA / PDG SM Benchmark | `3` | `1.293333` | `878.400` | `2.2246` | `0.07173` | `252.7` | `0.244192` | `-0.27σ` |
 
 ### 3.2 Exact Centered Sensitivity Derivatives Around Post-Swarm QOU (`A1 + σ=-1`)
@@ -59,10 +60,10 @@ No scored `ACCURACY.md` row or paper conjecture is altered by this audit, and ev
 |---|---:|---|
 | $\partial Y_p / \partial \Delta m_{np}$ | **`-0.2759 MeV⁻¹`** | Negative: larger $\Delta m_{np}$ suppresses $(n/p)_f = e^{-\Delta m_{np}/T_f}$ |
 | $\partial Y_p / \partial \tau_n$ | **`+2.052 × 10⁻⁴ s⁻¹`** | Positive: longer $\tau_n$ both slows weak freeze-out and reduces free decay (Pitrou/PDG: `+2.1 × 10⁻⁴ s⁻¹`) |
-| $\partial Y_p / \partial \ln G_F$ | **`-0.3604`** | Negative: stronger $G_F$ lowers $T_f \propto G_F^{-2/3}$ AND shortens $\tau_n \propto G_F^{-2}$ |
+| $\partial Y_p / \partial \ln G_F$ | **`-0.3604`** | Negative: stronger $G_F$ lowers $T_f \propto G_F^{-2/3}$ AND shortens $\tau_n \propto G_F^{-2}$ (custodial $\sigma = -1$ vs $+1$ shift: `-1.675 × 10⁻⁶`) |
 | $\partial Y_p / \partial N_\nu$ | **`+0.01348`** | Positive: extra neutrino species increases $g_*(N_\nu)$ and raises $T_f$ (Pitrou/PDG: `+0.013`) |
-| $\partial Y_p / \partial B_d$ | **`+0.073 MeV⁻¹`** | Positive: tighter deuteron binding breaks the bottleneck earlier (smaller $t_{\mathrm{burn}}$) |
-| $\partial Y_p / \partial \ln \eta_B$ | **`+0.009`** | Positive: higher baryon density shifts Saha $n_d^{\mathrm{NSE}}$ upward (Pitrou/PDG: `+0.009`) |
+| $\partial Y_p / \partial B_d$ | **`+0.07403 MeV⁻¹`** | Positive: tighter deuteron binding breaks the bottleneck earlier (smaller $t_{\mathrm{burn}}$) |
+| $\partial Y_p / \partial \ln \eta_B$ | **`+0.00815`** | Positive: higher baryon density shifts Saha $n_d^{\mathrm{NSE}}$ upward (Pitrou/PDG: `+0.009`) |
 
 ---
 
