@@ -72,3 +72,6 @@ Fixes collected on branch claude/qbd8-citation-corrections-2026-12-25 (436f160e8
 - yekutieli2015: hypothesis is vanishing fake curvature, theorem is Phi(MI)=Hol. mass-identity-C and topological-mass-holonomy say "flatness" / omit Phi; leading-coefficient proof attributes its own assumption to Yekutieli; two decorative cites in tetrahedron-loop-routing. Wording fixes pending (one card at sweep end).
 - gellmannoakesrenner1968: per-flavour M^2=B(m_u+m_d) etc. is Weinberg 1977 (isospin exact in GMOR); add weinberg1977-quark-masses. Others OK.
 - Not-held list with full bib: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md.
+
+## 2026-12-25 round 4: woronowicz1987 key split
+Two papers share one key. CMP 111 "Compact matrix pseudogroups" (not held) vs Publ. RIMS 23 "Twisted SU(2) group" (held, key woronowicz1987-twisted-su2). Seven Lean comments name RIMS (or cite RIMS Thm 1.2) under the CMP key (q_ns_skew_block_coupling, q_ns_haar_triad_weight, F7N70, N28HSvsBM, N28Linearized, ReebLength, OqSU2PBW); one conflates both titles (OqSU2HaarYukawa). Thm 5.7 cites are CMP numbering (RIMS 5.7 is a Remark). Full list: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md round 4. Fixes held for the end-of-sweep card.
