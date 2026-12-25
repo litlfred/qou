@@ -8,7 +8,7 @@ tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-25T15:49:52Z
-updated_at: 2026-12-25T15:49:52Z
+updated_at: 2026-12-25T16:13:28Z
 parent: qou-5vkl
 related:
     - qou-tz14
@@ -26,3 +26,9 @@ Found by thread "Drain work items on epics" (Dec 25 2026) while re-running produ
 
 ## Done when
 For each producer, either the cause is found and the producer is fixed with its witness regenerated, or the assertion is restated with the owner's consent (a model change, not a chore). After that, the two SM files can also drop their templated zero_fitted assertion, which is qou-tz14's remainder.
+
+## 2026-12-25 17:30Z — causes found (thread "Drain work items on epics")
+- **phi_k** (stale reader, the claim holds). Since PR 6771 (qou-oots), fr_pullback_k3_test reports two weight arms, and its top-level rows are the Molien arm. The probe compared its d_q²/D² sweep against those rows. Fix: read weight_family_arms.dimq2_selfnorm. It then agrees to ~1e-50 and 8/8 pass. PR #19353 (ready).
+- **kl_mumu** (stale upstream witness, the claim holds). PR 19185 (commit 179315d5de, 11:58Z) restamped the EW witness with the full-precision q0 pin, which moves M_W etc. at ~1e-15. That came after qou-substrate-rare-kaon-and-recombination-bridge was stamped (10:06Z). Regenerating that substrate witness, then kl_mumu, gives all pass (checked locally, not committed).
+- **radiative_pion** (stale upstream witness plus a broken producer upstream). Same EW restamp. The upstream qou_substrate_chiral_anomaly_and_michel_bridge_probe.py crashes on main with KeyError 'witten_veneziano_and_eta_etap_nonet': PR 19149 (F29 Wave 13) renamed that section of strong-cp-and-eta-prime-anomaly-bridge.witness.json to 'u1a_topological_anomaly_and_eta_etap_nonet', with the same keys. Four more readers still use the old name: abj_anomaly_wzw_two_photon_decays_probe, vector_meson_leptonic_radiative_and_ksrf_probe, thermal_freeze_out_and_strong_cp_cosmology_bridge_probe (2 sites) and qou_kaon_bag_parameter_bk_and_topological_bridge_probe. PR 19190 fixed one reader, pseudoscalar_hlbl. Fix: read the new key, then regenerate in order: substrate chiral, then radiative_pion. These are F29 (the N/F-table swarm), so they are left to them.
+- **heavy_isotope** (the claim no longer holds). The production binding table changed twice: PR 10208 (Nov 28, 3D tetrahedral alpha-simplex) took D from 2.2488 to 2.1023 MeV, and PR 11751 (Dec 5, per-state Q_β reading) took it to 2.2602 MeV. The model's 4He→6Li B/A fall went from 0.21 to 0.48 MeV/A, so the variance ratio exp/model over A=4..16 fell from 5.92 to 2.50, below the probe's threshold of 3. The model now carries part of the p-shell dip. The probe's diagnosis is of the Aug 30 model. Owner card for what to do with it.
