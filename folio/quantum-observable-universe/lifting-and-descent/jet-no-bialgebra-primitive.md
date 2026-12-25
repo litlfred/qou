@@ -1,0 +1,8 @@
+Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, $I = \ker(m \colon S \otimes_k S \to S)$, and $J^1(S) = (S \otimes_k S)/I^2$ the [jet object](#lem:jet-prolongation-categorical-jet), with its two sections $\ell(a) = [a \otimes 1]$ and $\ell'(a) = [1 \otimes a]$. Call $y$ *primitive* for a linear map $\Delta$ if $\Delta y = y \otimes 1 + 1 \otimes y$.
+
+1. Let $B$ be a $k$-algebra that is projective as a $k$-module, where $k$ is reduced and $2$ is not a zero divisor in $k$. Let $\Delta \colon B \to B \otimes_k B$ be $k$-linear and $y \in B$ primitive with $\Delta(y^2) = \Delta(y)^2$ and $y^2 = 0$. Then $y = 0$.
+2. Let $k$ be reduced with $2$ not a zero divisor, and let $J^1(S)$ be projective over $k$. Let $\Delta$ be a $k$-linear, multiplicative map $J^1(S) \to J^1(S) \otimes_k J^1(S)$ and $\Delta_S \colon S \to S \otimes_k S$ a $k$-linear map such that both sections intertwine them: $\Delta \circ \ell = (\ell \otimes \ell) \circ \Delta_S$ and $\Delta \circ \ell' = (\ell' \otimes \ell') \circ \Delta_S$. Then $x \otimes 1 - 1 \otimes x \in I^2$ for every $x \in S$ that is primitive for $\Delta_S$.
+3. If $k$ is nontrivial, then $X \otimes 1 - 1 \otimes X \notin I^2$ in $k[X] \otimes_k k[X]$.
+4. Hence, over a field $k$ of characteristic zero, no multiplicative $\Delta$ on $J^1(k[X])$ is intertwined by both sections with a linear $\Delta_S$ for which $X$ is primitive.
+
+So the commutative jet object of the additive group carries no bialgebra structure compatible with both ways of including the base. Only the multiplicativity of $\Delta$ is used, not coassociativity, a counit or an antipode, which is why the [prolongation](#prop:jet-prolongation) asks only for a Hopf structure on the tangent algebra and not on $J^1$.
