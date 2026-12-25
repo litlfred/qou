@@ -26,7 +26,9 @@ Derived, over any commutative ring:
 
 3. `so_plus`, `so_minus`: the spin–orbit brackets `±` from `r₃`.
 
-So of the three Pauli brackets only the Darwin term's `|ψ(0)|²` remains an input. No measured value enters.
+4. `darwin_bracket`: the Darwin bracket `4n` from the s-wave identity `2π|ψ(0)|² = ⟨r⁻²⟩` (an input).
+
+So all three Pauli brackets follow from Kramers, Hellmann–Feynman and the s-wave identity. No measured value enters.
 -/
 
 namespace QOU.Core.HydrogenRadialMoments
@@ -61,5 +63,12 @@ theorem so_plus {n l h r₃ : R} (hr3 : h * n ^ 3 * l * (l + 1) * r₃ = 2) :
 theorem so_minus {n l h r₃ : R} (hr3 : h * n ^ 3 * l * (l + 1) * r₃ = 2) :
     h * l * (2 * n ^ 4 * (-(l + 1)) * r₃) = -(4 * n) := by
   linear_combination -(2 * n) * hr3
+
+/-- Darwin, `l = 0` (`h = 1`): the shift `(π α²/2) |ψ(0)|²` in units `α²/(8n⁴)` is `B = 2 n⁴ (2π |ψ(0)|²)`. With the
+s-wave identity `2π |ψ(0)|² = ⟨r⁻²⟩` (`hS`, `p` standing for `π`; an input, from the radial equation) and Hellmann–Feynman
+at `l = 0`, `B = 4n`, the Darwin input of `HydrogenFineStructureJOnly.fs_s_wave`. -/
+theorem darwin_bracket {n p ψ₀ r₂ : R} (hS : 2 * p * ψ₀ = r₂) (hHF : 1 * n ^ 3 * r₂ = 2) :
+    2 * n ^ 4 * (2 * p * ψ₀) = 4 * n := by
+  rw [hS]; linear_combination 2 * n * hHF
 
 end QOU.Core.HydrogenRadialMoments

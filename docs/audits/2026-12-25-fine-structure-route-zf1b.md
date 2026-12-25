@@ -52,4 +52,4 @@ above are unchanged.
 
 `QOU/Core/HydrogenRadialMoments.lean` derives the relativistic-kinetic bracket 3 - 4n/(l+1/2) and both spin-orbit brackets
 from two analytic inputs: Kramers' relation (at s = 0 and s = -1) and Hellmann-Feynman in l. The inputs are now: the Pauli
-reduction, Kramers' relation, Hellmann-Feynman, the Darwin term's |psi(0)|^2, and spin 1/2.
+reduction, Kramers' relation, Hellmann-Feynman, the s-wave identity 2 pi |psi(0)|^2 = <r^-2> (which gives the Darwin bracket), and spin 1/2.
