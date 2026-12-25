@@ -29444,8 +29444,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 155247,
-          "size": "151.6 KB"
+          "bytes": 165318,
+          "size": "161.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
@@ -56269,8 +56269,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 777983,
-          "size": "759.7 KB"
+          "bytes": 778724,
+          "size": "760.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",
@@ -78088,6 +78088,11 @@
           "size": "46.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/N47FccTwoPionAndTouchingBagDerivation.lean",
+          "bytes": 18914,
+          "size": "18.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NFCounitGapOrder.lean",
           "bytes": 5505,
           "size": "5.4 KB"
@@ -82873,14 +82878,44 @@
           "size": "31.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F15F16BringH5YukawaAndJucysMurphyUniqueness.lean",
+          "bytes": 43658,
+          "size": "42.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F18SMEFTDim6WarsawAndSTUAttack.lean",
           "bytes": 49095,
           "size": "47.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F18UVDimensionSixMicroscopicMatching.lean",
+          "bytes": 35011,
+          "size": "34.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F1F4CustodialEffectiveActionBridge.lean",
+          "bytes": 18913,
+          "size": "18.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F1F4F2F6CustodialQuarticAndSweedlerLockAttack.lean",
           "bytes": 26903,
           "size": "26.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean",
+          "bytes": 14147,
+          "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F26GravitationalCouplingFeffermanBridge.lean",
+          "bytes": 34983,
+          "size": "34.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean",
+          "bytes": 35779,
+          "size": "34.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F3BringDoubletMeanSelection.lean",
@@ -82891,6 +82926,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F7N70BringTrilogarithmUnification.lean",
           "bytes": 47060,
           "size": "46.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/F7N70HeatKernelAndSzegoContourBridge.lean",
+          "bytes": 32402,
+          "size": "31.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F9F10BringDiscreteBitsAndOrientationLock.lean",
@@ -83593,6 +83633,11 @@
           "size": "16.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N12P2TorusLinkUniquenessAndN5N26Lock.lean",
+          "bytes": 42451,
+          "size": "41.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N12PartitionUniquenessAndParityAttack.lean",
           "bytes": 29140,
           "size": "28.5 KB"
@@ -83606,6 +83651,21 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N18N26N5TraceExtensivityAndFGOrderingAttack.lean",
           "bytes": 35249,
           "size": "34.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N18N32VermaShiftUniquenessAndConvergenceLock.lean",
+          "bytes": 47353,
+          "size": "46.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N28FullBicovariantExhaustionAndPalatini.lean",
+          "bytes": 40232,
+          "size": "39.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N28HSvsBMBimoduleAndBianchiSelection.lean",
+          "bytes": 33290,
+          "size": "32.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N28SelectionEliminationBridge.lean",

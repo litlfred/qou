@@ -188,87 +188,87 @@
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 23,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 10,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 10,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/climax-volume-mass",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/climax-volume-mass"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/climax-volume-mass"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/InformationTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/InformationTheory"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/InformationTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Core/Cech"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/98a577979199095b9025f4d9877ec773effe7993/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/57e73de7512b5ac71da2cbbb67b901dd8aea25b7/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     }
    ]
   }
