@@ -9,7 +9,7 @@ tags:
     - fit-audit-2026-12-25
     - antigravity-swarm
 created_at: 2026-12-25T16:08:12Z
-updated_at: 2026-12-25T16:24:00Z
+updated_at: 2026-12-25T16:47:15Z
 parent: qou-myts
 ---
 Triage of the warn-only measured-literal audit (PR #19316). Full table: /mnt/project-files/ntable-fit-audit-2026-12-25/triage-216.md (project files). Groups: I declared (Cal_e, Cal_q, Cal_pi, F26/F27 External input) 63 files; II comparison only 20; III undeclared measured value inside a predicted number 133 (tier 1: 31, tier 2: 45, tier 3: 57). No number or row changed.
@@ -31,3 +31,10 @@ Before closing an item as comparison-only, check which arm the published row use
 - Confirmed, proposed swap to a QOU value on main: N47 (drop the CODATA-dG-dressed arm), N12 (QOU v and Form-C alpha), N44 (m_p for (m_p+m_n)/2), F4 (QOU m_t 172.5135 GeV), F27 (Reeb-Coester B_d for AME B_d), F25 (Cloudy-Bag g_A).
 - F27 '2 probes' undercounts; Cloudy-Bag rows should read Conditional on F20.
 Owner card posted; NO repo change until Carl taps. Comparison-dict evasion now a warn finding (EVADE) in #19316.
+
+2026-12-25 hand-check of the other 102 files (tiers 2-3; table /mnt/project-files/ntable-fit-audit-2026-12-25/tier23-handcheck.md): 36 confirmed, 11 confirmed-minor (CODATA alpha or small PDG mass), 27 confirmed-declared (declared row input under a zero-fit label), 16 partial, 12 cleared.
+- Paper tables: strong_coupling_upward (PDG m_c, m_b thresholds in alpha_s) and strong_cp_su3 (m_tau 1.77686 in delta-theta-bar under '0 fitted'); 2 partial.
+- One scorecard change would relabel 27+ files: scripts/generate-accuracy-scorecard.py _EXTERNAL_F_TAGS covers only F26/F27; add F22/F23/F25/F30 (now External input).
+- Selection by match flagged only: #38, #61, #71, #75, #85.
+- Owners: F22 lineage (no QOU M_Z on main), F2/F6 PDG couplings, AME S_n, lattice T_c, m_pi0/eta, Gamma_ee.
+No repo change; waiting on the owner's card for the tier-1 set.
