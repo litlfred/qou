@@ -12785,3 +12785,4 @@ import QOU.MassTheory.KuperbergA2FrobeniusProtonTwelveBridge
 import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.StandardModel.N64BulkGapUniversalityAndThermalHubBridge
 import QOU.StandardModel.FNTablePostWave7CrossRowMasterBridge
+import QOU.MassTheory.TopDownProtonMassRatioBridge
