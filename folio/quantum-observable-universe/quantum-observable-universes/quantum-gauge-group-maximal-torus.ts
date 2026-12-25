@@ -6,7 +6,7 @@ export default proposition({
   tags: ["gauge-group", "quantum-group", "maximal-torus", "characters"],
   cites: ["woronowicz1987", "klimyk-schmudgen1997"],
   lean: {
-    ref: "qou:QOU.AlgebraicSubstrate.OqSU2.charEquivUnits",
+    ref: "qou:QOU.AlgebraicSubstrate.OqSU2.characters_eq_maximal_torus",
     validation: "leanok",
   },
   uses: ["def:aether-parameter", "def:quantum-gauge-group", "def:maximal-torus"],

@@ -180,34 +180,34 @@
       "B4_err_pct": "-28.727",
       "D": {
         "8": {
-          "D_model": "4.3866",
+          "D_model": "4.6575",
           "D_AME": "-0.09184",
-          "excess_MeV": "4.4784",
-          "Bnalpha_err_pct": "-20.847"
+          "excess_MeV": "4.7493",
+          "Bnalpha_err_pct": "-20.367"
         },
         "12": {
-          "D_model": "12.882",
+          "D_model": "12.651",
           "D_AME": "7.2747",
-          "excess_MeV": "5.6075",
-          "Bnalpha_err_pct": "-20.375"
+          "excess_MeV": "5.3765",
+          "Bnalpha_err_pct": "-20.625"
         },
         "16": {
-          "D_model": "37.03",
+          "D_model": "35.961",
           "D_AME": "14.437",
-          "excess_MeV": "22.593",
-          "Bnalpha_err_pct": "-7.7731"
+          "excess_MeV": "21.524",
+          "Bnalpha_err_pct": "-8.6109"
         },
         "20": {
-          "D_model": "40.72",
+          "D_model": "37.305",
           "D_AME": "19.167",
-          "excess_MeV": "21.554",
-          "Bnalpha_err_pct": "-11.882"
+          "excess_MeV": "18.138",
+          "Bnalpha_err_pct": "-14.008"
         },
         "24": {
-          "D_model": "49.821",
+          "D_model": "45.057",
           "D_AME": "28.483",
-          "excess_MeV": "21.338",
-          "Bnalpha_err_pct": "-13.836"
+          "excess_MeV": "16.574",
+          "Bnalpha_err_pct": "-16.24"
         }
       }
     },
@@ -215,34 +215,34 @@
       "B4_err_pct": "-23.667",
       "D": {
         "8": {
-          "D_model": "5.5614",
+          "D_model": "5.8324",
           "D_AME": "-0.09184",
-          "excess_MeV": "5.6533",
-          "Bnalpha_err_pct": "-13.7"
+          "excess_MeV": "5.9242",
+          "Bnalpha_err_pct": "-13.22"
         },
         "12": {
-          "D_model": "15.543",
+          "D_model": "15.312",
           "D_AME": "7.2747",
-          "excess_MeV": "8.2684",
-          "Bnalpha_err_pct": "-12.827"
+          "excess_MeV": "8.0374",
+          "Bnalpha_err_pct": "-13.078"
         },
         "16": {
-          "D_model": "42.275",
+          "D_model": "41.213",
           "D_AME": "14.437",
-          "excess_MeV": "27.839",
-          "Bnalpha_err_pct": "0.82401"
+          "excess_MeV": "26.776",
+          "Bnalpha_err_pct": "-0.008668"
         },
         "20": {
-          "D_model": "44.925",
+          "D_model": "41.518",
           "D_AME": "19.167",
-          "excess_MeV": "25.759",
-          "Bnalpha_err_pct": "-4.8089"
+          "excess_MeV": "22.351",
+          "Bnalpha_err_pct": "-6.93"
         },
         "24": {
-          "D_model": "53.695",
+          "D_model": "48.944",
           "D_AME": "28.483",
-          "excess_MeV": "25.212",
-          "Bnalpha_err_pct": "-7.5503"
+          "excess_MeV": "20.461",
+          "Bnalpha_err_pct": "-9.9465"
         }
       }
     },
@@ -250,38 +250,43 @@
       "B4_err_pct": "-23.667",
       "D": {
         "8": {
-          "D_model": "5.5618",
+          "D_model": "5.8327",
           "D_AME": "-0.09184",
-          "excess_MeV": "5.6536",
-          "Bnalpha_err_pct": "-13.699"
+          "excess_MeV": "5.9246",
+          "Bnalpha_err_pct": "-13.219"
         },
         "12": {
-          "D_model": "15.544",
+          "D_model": "15.313",
           "D_AME": "7.2747",
-          "excess_MeV": "8.2694",
-          "Bnalpha_err_pct": "-12.826"
+          "excess_MeV": "8.0384",
+          "Bnalpha_err_pct": "-13.077"
         },
         "16": {
-          "D_model": "42.278",
+          "D_model": "41.215",
           "D_AME": "14.437",
-          "excess_MeV": "27.841",
-          "Bnalpha_err_pct": "0.82577"
+          "excess_MeV": "26.778",
+          "Bnalpha_err_pct": "-0.0069017"
         },
         "20": {
-          "D_model": "44.931",
+          "D_model": "41.524",
           "D_AME": "19.167",
-          "excess_MeV": "25.765",
-          "Bnalpha_err_pct": "-4.8051"
+          "excess_MeV": "22.357",
+          "Bnalpha_err_pct": "-6.9262"
         },
         "24": {
-          "D_model": "53.704",
+          "D_model": "48.954",
           "D_AME": "28.483",
-          "excess_MeV": "25.221",
-          "Bnalpha_err_pct": "-7.5453"
+          "excess_MeV": "20.471",
+          "Bnalpha_err_pct": "-9.9415"
         }
       }
     }
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:09:05.848469+00:00",
+  "scriptFile": "downstream_probe.py",
+  "scriptHash": "ba0cc5761969",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

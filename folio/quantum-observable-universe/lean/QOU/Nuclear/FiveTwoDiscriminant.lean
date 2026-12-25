@@ -77,9 +77,15 @@ noncomputable def Q (u : ℝ) : ℝ := u ^ 4 - 6 * u ^ 3 + 7 * u ^ 2 + 6 * u - 3
 
 /-- **The palindromic reduction:** `disc x = x⁴ · Q(x + 1/x)`. -/
 theorem disc_eq_Q {x : ℂ} (hx : x ≠ 0) : disc x = x ^ 4 * Qc (x + 1 / x) := by
+  have hmul : (x + 1 / x) * x = x ^ 2 + 1 := by rw [add_mul, one_div_mul_cancel hx, sq]
   unfold disc Qc
-  field_simp
-  ring
+  calc x ^ 8 - 6 * x ^ 7 + 11 * x ^ 6 - 12 * x ^ 5 - 11 * x ^ 4 - 12 * x ^ 3 + 11 * x ^ 2 - 6 * x + 1
+      = (x ^ 2 + 1) ^ 4 - 6 * x * (x ^ 2 + 1) ^ 3 + 7 * x ^ 2 * (x ^ 2 + 1) ^ 2
+        + 6 * x ^ 3 * (x ^ 2 + 1) - 31 * x ^ 4 := by ring
+    _ = ((x + 1 / x) * x) ^ 4 - 6 * x * ((x + 1 / x) * x) ^ 3 + 7 * x ^ 2 * ((x + 1 / x) * x) ^ 2
+        + 6 * x ^ 3 * ((x + 1 / x) * x) - 31 * x ^ 4 := by rw [hmul]
+    _ = x ^ 4 * ((x + 1 / x) ^ 4 - 6 * (x + 1 / x) ^ 3 + 7 * (x + 1 / x) ^ 2
+        + 6 * (x + 1 / x) - 31) := by ring
 
 theorem Qc_ofReal (u : ℝ) : Qc (u : ℂ) = (Q u : ℂ) := by
   unfold Qc Q; push_cast; ring

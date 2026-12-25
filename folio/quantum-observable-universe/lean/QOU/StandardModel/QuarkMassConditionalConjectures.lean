@@ -19,7 +19,8 @@ one unproved hypothesis, stated here as a content-bearing class with no instance
   classical locks of `HeavyQuarkGeorgiJarlskogBridgeClass`.
 * `ChiralLightQuarkMassLaws` (`conj:chiral-light-quark-mass-laws`): the leading-order chiral
   meson mass laws (Gell-Mann–Oakes–Renner with Dashen's electromagnetic term) hold for the
-  model's pion and kaon masses, with strange-to-average ratio `m_s / m̂ = 3 [3]_q²`.
+  model's pion and kaon masses. The strange ratio is not part of it
+  (`QOU.StandardModel.StrangeRatioFromKaonPionCore`).
 
 Everything is over a commutative ring `R`, with `q` a unit (`q * qinv = 1`); no field, no
 division, no analysis. Consequences of each class are proved; consistency is shown by a
@@ -83,7 +84,7 @@ theorem heavyQuarkYukawaBoundaryLocks_classical {R : Type*} [CommRing R]
   top_gauge_yukawa_eq := h.top_gauge_yukawa_eq
   bottom_tau_eq := h.bottom_tau_eq
   muon_three_strange_eq := by rw [h.muon_strange_eq, hg]; ring
-  down_three_electron_eq := by rw [h.down_electron_eq, hg]; ring
+  determinant_reciprocity := by rw [h.muon_strange_eq, h.down_electron_eq]; ring
   charm_quadratic_step := by rw [h.charm_lock, hg]; ring
 
 /-- The `q`-Clebsch is `-3` at `q = 1`. -/
@@ -111,13 +112,10 @@ theorem heavyQuarkYukawaBoundaryLocks_consistent :
 masses obey the leading-order chiral laws with condensate scale `B` and Dashen
 electromagnetic shift `d_em` (kaon share `ε_em`):
 `M_{π⁰}² = B(m_u + m_d)`, `M_{π⁺}² = B(m_u + m_d) + d_em`,
-`M_{K⁺}² = B(m_u + m_s) + ε_em d_em`, `M_{K⁰}² = B(m_d + m_s)`,
-and the strange-to-average ratio is `2 m_s = 3 [3]_q² (m_u + m_d)`. No instance is
-registered; the value of `ε_em` is not fixed by the conjecture. -/
+`M_{K⁺}² = B(m_u + m_s) + ε_em d_em`, `M_{K⁰}² = B(m_d + m_s)`. No instance is registered; the
+value of `ε_em` is not fixed by the conjecture. -/
 class ChiralLightQuarkMassLaws (R : Type*) [CommRing R]
-    (q qinv B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : R) : Prop where
-  /-- `q` is a unit with inverse `qinv`. -/
-  q_unit : q * qinv = 1
+    (B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : R) : Prop where
   /-- Neutral pion. -/
   pi0_law : mpi0_sq = B * (m_u + m_d)
   /-- Charged pion, with the electromagnetic shift. -/
@@ -126,35 +124,31 @@ class ChiralLightQuarkMassLaws (R : Type*) [CommRing R]
   kp_law : mkp_sq = B * (m_u + m_s) + eps_em * d_em
   /-- Neutral kaon. -/
   k0_law : mk0_sq = B * (m_d + m_s)
-  /-- Strange-to-average ratio `m_s / m̂ = 3 [3]_q²`, cleared of division. -/
-  strange_ratio : 2 * m_s = 3 * qThree q qinv ^ 2 * (m_u + m_d)
 
 /-- Under the conjecture, `2 B m_u` and `2 B m_d` are read off the meson masses
 (Weinberg–Dashen extraction). -/
 theorem chiralLightQuarkMassLaws_extraction {R : Type*} [CommRing R]
-    (q qinv B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : R)
-    [h : ChiralLightQuarkMassLaws R q qinv B m_u m_d m_s d_em eps_em
+    (B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : R)
+    [h : ChiralLightQuarkMassLaws R B m_u m_d m_s d_em eps_em
       mpi0_sq mpip_sq mkp_sq mk0_sq] :
     mkp_sq - mk0_sq + (1 + eps_em) * mpi0_sq - eps_em * mpip_sq = 2 * B * m_u ∧
       mk0_sq - mkp_sq + (1 - eps_em) * mpi0_sq + eps_em * mpip_sq = 2 * B * m_d := by
   rw [h.pi0_law, h.pip_law, h.kp_law, h.k0_law]
   constructor <;> ring
 
-/-- The conjecture is consistent: a rational model at `q = 1` satisfies it. This is a
+/-- The conjecture is consistent: a rational model satisfies it. This is a
 satisfiability check only, not an instance. -/
 theorem chiralLightQuarkMassLaws_consistent :
-    ∃ (q qinv B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : ℚ),
+    ∃ (B m_u m_d m_s d_em eps_em mpi0_sq mpip_sq mkp_sq mk0_sq : ℚ),
       0 < m_u ∧ m_u < m_d ∧ m_d < m_s ∧
-      ChiralLightQuarkMassLaws ℚ q qinv B m_u m_d m_s d_em eps_em
+      ChiralLightQuarkMassLaws ℚ B m_u m_d m_s d_em eps_em
         mpi0_sq mpip_sq mkp_sq mk0_sq := by
-  refine ⟨1, 1, 1, 1, 2, 81 / 2, 1, 1, 3, 4, 85 / 2, 85 / 2,
+  refine ⟨1, 1, 2, 81 / 2, 1, 1, 3, 4, 85 / 2, 85 / 2,
     by norm_num, by norm_num, by norm_num, ?_⟩
   exact {
-    q_unit := by norm_num
     pi0_law := by norm_num
     pip_law := by norm_num
     kp_law := by norm_num
-    k0_law := by norm_num
-    strange_ratio := by norm_num [qThree] }
+    k0_law := by norm_num }
 
 end QOU.StandardModel.QuarkMassConditionalConjectures

@@ -13,9 +13,6 @@
   "label": "prop:spin-labels",
   "kind": "proposition",
   "title": "Spin labels and the fundamental object",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-spin-labels"
   ],
@@ -26,7 +23,7 @@
     "spin",
     "gauge-group"
   ],
-  "leanRef": "qou:UqSl2Mod.spin_labels",
+  "leanRef": "qou:QOU.SU2.spin_labels",
   "text": "spin-labels.md",
   "leanSource": "spin-labels.lean",
   "provenance": "authored"

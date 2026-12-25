@@ -39,12 +39,13 @@ Results, all over any commutative ring `K` (§7c), with `q : Kˣ` and `/` read a
 
 Prior art: sufficiency of the weight `(1, q²)` at every level, in the Jimbo-`Ř`
 gauge, is `BraidKnotOctonion/TensorMarkovModel.lean` (`trace_markov`). The XXZ
-anisotropy is `QOU/Confinement/TLIsXXZChain.lean` (`xxzAnisotropy_eq`). New here:
+anisotropy is `QOU/Confinement/TLIsXXZChain.lean` (`one_lt_anisotropy`), the chain `BraidKnotOctonion/TemperleyLiebXXZChain.lean`. New here:
 the stochastic (ASEP) gauge, the converse in item 4, and the `ℏ_q²` gap.
 
-The braid relation on three sites, the Markov property on `H_3, H_4`, the blocking
-measure, the `N`-independence of the gap, self-duality and the type-B boundary
-relation are exact sympy checks in the probe (A1–A10). They are not restated here.
+The braid relation on three sites, the forced weights for `m` states and the blocking
+measure are proved in `HeckeASEPMultiState`. The Markov property on `H_3, H_4`, the
+`N`-independence of the gap, self-duality and the type-B boundary relation are exact
+sympy checks in the probe (A1–A10). They are not restated here.
 -/
 
 namespace QOU.BraidsAndKnots.HeckeASEP

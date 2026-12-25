@@ -142,24 +142,24 @@ def main() -> int:
     print("─" * 78)
     results = {}
     any_pass = False
-    best_ppm = float("inf")
+    best_ppm = mp.inf
     best_name = None
     for name, val in candidates.items():
-        ppm = float(abs(val - target) / abs(target) * 1e6)
-        ok = ppm <= 10.0
-        results[name] = {"c3_pred": mp.nstr(val, 24), "miss_ppm": ppm, "passed": ok}
+        ppm = abs(val - target) / abs(target) * mpf("1e6")
+        ok = bool(ppm <= mpf(10))
+        results[name] = {"c3_pred": mp.nstr(val, 24), "miss_ppm": mp.nstr(ppm, 30), "passed": ok}
         if ok:
             any_pass = True
         if ppm < best_ppm:
             best_ppm = ppm
             best_name = name
-        print(f"  {name:<52} {mp.nstr(val, 10):>12} {ppm:>12.1f}")
+        print(f"  {name:<52} {mp.nstr(val, 10):>12} {float(ppm):>12.1f}")
 
     print()
     print("=" * 78)
     print(" VERDICT")
     print("=" * 78)
-    print(f"  Best: {best_name}  ({best_ppm:.1f} ppm)")
+    print(f"  Best: {best_name}  ({float(best_ppm):.1f} ppm)")
     if any_pass:
         print("  ★ POSITIVE — a Wenzl × q-Pochhammer composite closes c_3 ≤ 10 ppm.")
     else:
@@ -193,13 +193,13 @@ def main() -> int:
     })
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_candidate_miss_ppm", best_ppm)
+    wb.add_data("best_candidate_miss_ppm", mp.nstr(best_ppm, 30))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
     wb.add_data("machinery_exercised", "QOU.Machinery.QPochhammer (PR #1791) — "
                 "Python mirror of qPochhammerFinite / qPochhammerDiag")
     wb.add_data("interpretation", (
         f"Composite 4 first probe: 8 Wenzl × truncated-q-Pochhammer composites, "
-        f"best {best_name} at {best_ppm:.1f} ppm — "
+        f"best {best_name} at {float(best_ppm):.1f} ppm — "
         + ("POSITIVE." if any_pass else
            "NEGATIVE. The archimedean (real q₀ > 1) q-Pochhammer truncation does "
            "not supply residue A. The real Composite 4 is a FIBRE-level Habiro-ring "

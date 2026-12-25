@@ -47,7 +47,6 @@ theorem finrank_pi_end {ι : Type} [Fintype ι] (V : ι → Type)
     [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     [∀ i, Module.Free k (V i)] [∀ i, Module.Finite k (V i)] :
     finrank k (∀ i, Module.End k (V i)) = ∑ i, (finrank k (V i)) ^ 2 := by
-  classical
   rw [finrank_pi_fintype k]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [finrank_linearMap, sq]
@@ -69,7 +68,6 @@ omit [CharZero k] in
 `MonoidAlgebra k G` is `G →₀ k`, free on `G`, so its dimension is `|G| = n!`. -/
 theorem finrank_group_algebra (n : ℕ) :
     finrank k (MonoidAlgebra k (Equiv.Perm (Fin n))) = Nat.factorial n := by
-  classical
   have hcard : Fintype.card (Equiv.Perm (Fin n)) = Nat.factorial n := by
     rw [Fintype.card_perm, Fintype.card_fin]
   -- rewrite the ℕ on the right; rewriting the carrier type on the left is not motive-correct

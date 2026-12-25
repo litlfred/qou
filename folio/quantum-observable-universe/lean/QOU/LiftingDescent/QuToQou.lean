@@ -13,12 +13,14 @@ The main theorem of the lifting-and-descent chapter has five items. Their status
   sequence of Krull dimensions that starts at `d₀` and drops strictly while it
   is positive reaches `0` after at most `d₀` steps. Proved here
   (`descent_terminates`).
-* **Item 2 (first obstruction = Euler class)** is cited: the Euler number of the
+* **Item 2 (first obstruction = Euler class)** is proved for triangulated surfaces in
+  `QOU.Transcendental.BraidKnotOctonion.QuToQouSurface` and cited for smooth ones: the Euler number of the
   tangent bundle of a closed oriented surface is its Euler characteristic
   (Milnor–Stasheff, *Characteristic Classes*, Cor. 11.12). Block
   `lem:unit-tangent-euler-number`.
 * **Item 3 (Kummer persistence)**: the cohomological identification of the
-  obstruction group `H²(S, μₙ)` with `ℤ/n` is narrative; the arithmetic that
+  obstruction group `H²(S, μₙ)` with `ℤ/n` is proved for triangulated surfaces in
+  the same module; the arithmetic that
   follows is proved here (`kummer_arithmetic`): the class of `χ` in `ℤ/n`
   vanishes iff `χ` is `n` times an integer iff `n ∣ χ`, and a non-zero `χ` has
   only finitely many such `n`.
@@ -29,7 +31,7 @@ The main theorem of the lifting-and-descent chapter has five items. Their status
 
 The former item 5 (terminal fibre data) is the remark
 `rem:qu-to-qou-terminal-fibre`. `qu_to_qou_items` bundles items 1, 3
-(arithmetic) and 5. Everything is over `ℕ`,
+(arithmetic) and 5; `qu_to_qou` in `QuToQouSurface` bundles items 1, 2, 3 and 5. Everything here is over `ℕ`,
 `ℤ` and `ZMod n` (ring-first: no fractions, no field, no order beyond `ℕ`).
 -/
 
@@ -126,8 +128,7 @@ universe w' w v u
   with a local lift `ξ` on overlaps, `γ` lifts to an `𝓔`-cocycle iff the
   obstruction 2-cocycle of `ξ` is a Čech coboundary.
 
-Items 2 and 4 are cited (Milnor–Stasheff Cor. 11.12; Forster Thm. 17.14) and
-are not encoded here. -/
+Items 2 and 4 are not encoded here; see `qu_to_qou` for item 2. -/
 theorem qu_to_qou_items
     -- item 1
     (d : ℕ → ℕ) (hstrict : ∀ n, 0 < d n → d (n + 1) < d n)

@@ -669,9 +669,32 @@
    "single_value": false
   }
  },
+ "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
+ "comparison_boundary_experimental": {
+  "benchmarks": {
+   "Daya_Bay_sin2_2theta13": {
+    "citation": "Daya Bay (PRL 130, 2023) & PDG 2024",
+    "uncertainty": "0.0024",
+    "value": "0.0851"
+   },
+   "NuFIT60_sin2_theta13": {
+    "citation": "NuFIT 6.0 / Daya Bay / RENO / Double Chooz / PDG 2024",
+    "uncertainty": "0.00058",
+    "value": "0.02195"
+   }
+  },
+  "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+  "role": "experimental_comparison_target_only"
+ },
+ "computedAt": "2026-12-25T10:51:41.187617+00:00",
  "dps": 50,
+ "engine": "python",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P2b",
  "q0": "1.10997858275138080759166909561",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptFile": "pmns_theta13_rmatrix_lift_probe.py",
+ "scriptHash": "c48e2eeec6ce",
  "verdict": {
   "R1_is_zero_on_31": true,
   "every_order3_lift_nilpotent": true,

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-local-modules",
+    "path": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-local-modules"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b50ff233cf58",
+          "ts": "81bd68aa7a81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "c175a5873576763f2d9c8ecf2ccb03e71fa42643",
+        "evidence": "Compared with modules_eight and modules_six (TLExceptionalModules.lean), IsModuleList and IsLocal (LinPresheafLocal.lean)",
+        "notes": "Compared by the author of the text; not an independent review"
+      }
+    ]
+  }
+}

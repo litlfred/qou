@@ -25,12 +25,16 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 40
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     w = json.loads((HERE / "strand-end-merge-ceiling.witness.json").read_text(), parse_float=str)
     q = mp.mpf(w["q0Value"])
     u = q ** -2
@@ -75,7 +79,7 @@ def main() -> int:
         m = sum(rs) / len(rs)
         sd = mp.sqrt(sum((r - m) ** 2 for r in rs) / len(rs))
         stats[name] = {"n": len(rs), "mean_ratio_A_ge_16": mp.nstr(m, 6), "sd": mp.nstr(sd, 4)}
-    out = {"producer": "computations/probes/strand_end_merge_ceiling/compare_ame.py", "scope": "a",
+    out = {"scriptFile": "computations/probes/strand_end_merge_ceiling/compare_ame.py", "scope": "a",
            # q0 is read from the upstream witness, so its pin is inherited from there.
            "q0Anchor": w["q0Anchor"], "q0Value": w["q0Value"],
            "comparisonOnly": True,

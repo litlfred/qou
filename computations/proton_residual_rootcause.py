@@ -54,30 +54,55 @@ sys.path.insert(0, str(Path(__file__).parent))
 import mpmath
 from mpmath import mp, mpf
 
-# Diagnostic-only chain — `proton_mass_tower_derivation` was demoted
-# to `_deprecated/` after PR #623's lean(infra) cleanup.  Resolve the
-# import at runtime via the deprecated path so this audit script still
-# regenerates its witness end-to-end (audit-only; no production
-# consumer depends on this module path).
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fsh-guts" / "deprecated" / "computations"))
-from proton_mass_tower_derivation import (  # noqa: E402  — late path-insert
-    Phi_q as PhiQ_legacy_f64,
-    electron_V_hat,
-    nucleon_V_hat,
-    mass_tower_electron,
-    mass_tower_nucleon,
-)
 from hecke_core import (
     _PROTON_G0, _PROTON_G1,
     z as Z_MARKOV,
 )
 
-# MPFR Phi_q implementations — Branches B, C
+# MPFR Phi_q implementation — Branch B
 from _phi_q_util import phi_q as PhiQ_legacy_mpfr
-from d_phi_q_series import phi_q_series as PhiQ_euler_mpfr
 
-# Per-block reformulation — Branch D
-from per_block_phi_q import mass_per_block, particle_braids
+# Live mass_endomorphism exports — Branches A & D.
+# `proton_mass_tower_derivation`, `d_phi_q_series`, and `per_block_phi_q` were
+# retired to `fsh-guts/deprecated/computations/`.  This diagnostic audits the
+# additive-Wedderburn V_hat^full tower of `mass_endomorphism.py`
+# (`w_sym*sp + w_std*V_std + w_alt*ap`), so source `Phi_q` and
+# `additive_wedderburn_volumes` directly from live `mass_endomorphism` (note:
+# `hecke_core.vertex_volume` now returns `V_std` under Convention D, where
+# `|V_std(g0)| = 1.2824 > q_0` exceeds the Phi_q convergence radius).
+# Bean qou-z8fd.
+from mass_endomorphism import (
+    additive_wedderburn_volumes,
+    additive_wedderburn_volumes_mp,
+    Phi_q as PhiQ_legacy_f64,
+    HA as _ME_HA,
+    z_mark as _ME_Z_MARK,
+)
+_ME_Phi_q = PhiQ_legacy_f64
+
+
+def electron_V_hat():
+    """Electron = trefoil sigma_1^3 on 2 strands, 1 generator (V_hat^full, mp layer)."""
+    return additive_wedderburn_volumes_mp(2, {0: [(1, 0)] * 3})[0]["full"]
+
+
+def nucleon_V_hat(g0_chain, g1_chain):
+    """Per-generator additive Wedderburn volumes (V_hat^full, mp layer) for one nucleon."""
+    vols = additive_wedderburn_volumes_mp(3, {0: g0_chain, 1: g1_chain})
+    return vols[0]["full"], vols[1]["full"]
+
+
+def mass_tower_electron(V_e: float) -> dict:
+    """m_e = |V_e| + Phi_q(|V_e|) — flat tower for 1-generator word."""
+    absV = abs(V_e)
+    phi = PhiQ_legacy_f64(absV)
+    return {
+        "V_hat": V_e,
+        "abs_V": absV,
+        "term_abs_V": absV,
+        "term_Phi_q_V": phi,
+        "m_Hecke_units": absV + phi,
+    }
 
 # 50-dps source. `set_q` does `mp.mpf(str(...))` internally, so a STRING
 # input gives the full 50 digits where the f64 `Q` gave 17. Alias renamed
@@ -90,10 +115,121 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 
 DPS = 50
-mp.dps = DPS
+with mp.workdps(max(70, DPS, mp.dps)):
+    Q0_MP = mpf(str(Q0_STR))
+    Q0_INV_MP = mpf(1) / Q0_MP
 
-Q0_MP = mpf(str(Q0_STR))
-Q0_INV_MP = mpf(1) / Q0_MP
+
+def _phi_q_product_mpfr(v, max_iter: int = 2000):
+    """Product fallback for PhiQ_euler_mpfr when |v| >= 1 (inlined from retired d_phi_q_series.py)."""
+    v_mp = mpf(v) if isinstance(v, (int, float, mpf)) else mpmath.mpc(v)
+    if abs(v_mp) >= Q0_MP:
+        return mpmath.mpc("inf")
+    prod = mpf(1) if abs(v_mp) < 1 else mpmath.mpc(1, 0)
+    coef = Q0_INV_MP
+    for _ in range(1, max_iter + 1):
+        term = mpf(1) - coef * v_mp
+        if abs(term) < mpf("1e-300"):
+            return mpmath.mpc("inf")
+        prod /= term
+        if abs(coef * v_mp) < mpf("1e-60"):
+            break
+        coef *= Q0_INV_MP
+    return prod
+
+
+def PhiQ_euler_mpfr(v, n_max: int = 50):
+    """Euler series Phi_q(v) = sum v^n / (q^{-1}; q^{-1})_n (inlined from retired d_phi_q_series.py)."""
+    if abs(v) >= 1:
+        return _phi_q_product_mpfr(v)
+    total = mpf(0)
+    v_mp = mpf(v) if isinstance(v, (int, float)) else mpmath.mpc(v)
+    a_poch = Q0_INV_MP
+    poch = mpf(1)
+    v_pow = mpf(1)
+    a_factor = mpf(1)
+    for n in range(n_max + 1):
+        if abs(poch) < mpf("1e-200"):
+            break
+        term = v_pow / poch
+        total += term
+        if abs(term) < mpf("1e-60") and n > 5:
+            break
+        poch *= mpf(1) - a_poch * a_factor
+        a_factor *= Q0_INV_MP
+        v_pow *= v_mp
+    return total
+
+
+def _phi_safe_per_block(v, cap_frac: float = 199 / 200) -> float:
+    """Phi_q(|v|) with soft cap to avoid saturation (inlined from retired per_block_phi_q.py)."""
+    a = abs(v)
+    q0_f = float(Q0_MP)
+    if a >= q0_f * cap_frac:
+        return _ME_Phi_q(q0_f * cap_frac)
+    return _ME_Phi_q(a)
+
+
+def mass_per_block(cross: dict, n_strands: int) -> dict:
+    """Per-block tower mass: sym/std/alt independently (inlined from retired per_block_phi_q.py)."""
+    vols = additive_wedderburn_volumes(n_strands, cross)
+    blocks = {
+        "sym": [v["sym"] for v in vols],
+        "std": [v["std"] for v in vols],
+        "alt": [v["alt"] for v in vols],
+    }
+    result = {}
+    for bname, V in blocks.items():
+        n = len(V)
+        desc = 1.0
+        for v in V:
+            desc *= v
+        desc = abs(desc)
+        single = sum(_phi_safe_per_block(v) for v in V)
+        cross_t = 0.0
+        for i in range(n - 1):
+            cross_t += _ME_Z_MARK ** 2 * _phi_safe_per_block(V[i] * V[i + 1])
+        result[bname] = {
+            "V_per_gen": V,
+            "desc": desc,
+            "single": single,
+            "cross": cross_t,
+            "block_mass": desc + single + cross_t,
+        }
+    result["sum_blocks"] = (
+        result["sym"]["block_mass"]
+        + result["std"]["block_mass"]
+        + result["alt"]["block_mass"]
+    )
+    return result
+
+
+def particle_braids() -> dict:
+    """Braid-word crossings per particle (inlined from retired per_block_phi_q.py)."""
+    return {
+        "electron": {"cross": {0: [(1.0, 0.0)] * 3}, "n_strands": 2},
+        "positron": {"cross": {0: [(1.0, -_ME_HA)] * 3}, "n_strands": 2},
+        "proton": {
+            "cross": {
+                0: ([(1.0, 0.0)] * 3 + [(1.0, 0.0)]
+                    + [(1.0, -_ME_HA / 2)] + [(1.0, 0.0)] * 2),
+                1: [(1.0, -_ME_HA)] * 3 + [(1.0, -_ME_HA / 2)],
+            },
+            "n_strands": 3,
+        },
+        "neutron": {
+            "cross": {
+                0: ([(1.0, 0.0)] * 3 + [(1.0, -_ME_HA)]
+                    + [(1.0, -_ME_HA / 2)] + [(1.0, 0.0)] * 2),
+                1: [(1.0, -_ME_HA)] * 3 + [(1.0, -_ME_HA / 2)],
+            },
+            "n_strands": 3,
+        },
+        "gamma_gamma": {
+            "cross": {0: [(_ME_HA, 1.0)]},
+            "n_strands": 2,
+        },
+    }
 
 
 # ── Per-branch m_p computation ──────────────────────────────────────
@@ -158,7 +294,7 @@ def _branch_b_legacy_mpfr(V0: float, V1: float, z: float) -> dict:
     z_mp = mpf(str(z))
     m = a01 + phi0 + phi1 + z_mp * z_mp * phi01
     return {
-        "T1_abs_prod": float(a01),
+        "T1_abs_prod": a01,
         "T2_phi_V0": _re(phi0),
         "T3_phi_V1": _re(phi1),
         "T4_z2_phi_V0V1": _re(z_mp * z_mp * phi01),
@@ -266,6 +402,11 @@ def _trace_phi_q_legacy(z_val: float) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(70, DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 100)
     print("PROTON RESIDUAL ROOT-CAUSE DIAGNOSTIC (Phase 1, 1ppb plan)")
     print("=" * 100)
@@ -423,15 +564,15 @@ def main() -> int:
         "formula structure.  See "
         "docs/audits/2026-05-09-mass-table-1ppb-audit.md for the audit."
     )
-    w.add_parameter("q_0", float(Q0_STR))
-    w.add_parameter("z_markov", float(Z_MARKOV))
+    w.add_parameter("q_0", Q0_STR)
+    w.add_parameter("z_markov", mp.nstr(Z_MARKOV, DPS))
     w.add_parameter("dps_mpfr_branches", DPS)
-    w.add_parameter("V_e", float(V_e))
-    w.add_parameter("V_proton_g0", float(Vp0))
-    w.add_parameter("V_proton_g1", float(Vp1))
-    w.add_parameter("M_P_CODATA_MeV", float(M_P_MEV))
-    w.add_parameter("M_E_CODATA_MeV", float(M_E_MEV))
-    w.add_parameter("m_e_Hecke_legacy_f64", float(m_e_Hecke))
+    w.add_parameter("V_e", mp.nstr(V_e, DPS))
+    w.add_parameter("V_proton_g0", mp.nstr(Vp0, DPS))
+    w.add_parameter("V_proton_g1", mp.nstr(Vp1, DPS))
+    w.add_parameter("M_P_CODATA_MeV", mp.nstr(M_P_MEV, DPS))
+    w.add_parameter("M_E_CODATA_MeV", mp.nstr(M_E_MEV, DPS))
+    w.add_parameter("m_e_Hecke_legacy_f64", mp.nstr(m_e_Hecke, DPS))
 
     w.add_data("branch_a_legacy_f64", {**branch_a,
                                           "m_p_MeV": m_p_a_mev,

@@ -49,9 +49,12 @@ theorem towerAtRank_two_eq_canonical (q : ℝ) (hq : 1 < q) :
   have hs : q ^ 2 + 1 ≠ 0 := by positivity
   have hz := markovParam_two hq
   have htr : heckeCoeff q * markovParam 2 q + 1 = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-    rw [hz, heckeCoeff]
-    field_simp
-    ring
+    rw [hz, heckeCoeff, QStep.stepTwo, eq_div_iff hs, add_mul, one_mul, mul_assoc,
+      div_mul_cancel₀ _ hs]
+    calc (q - q⁻¹) * q ^ 3 + (q ^ 2 + 1)
+        = q ^ 4 - (q⁻¹ * q) * q ^ 2 + q ^ 2 + 1 := by ring
+      _ = q ^ 4 - 1 * q ^ 2 + q ^ 2 + 1 := by rw [inv_mul_cancel₀ h0]
+      _ = q ^ 4 + 1 := by ring
   unfold towerAtRank markovTraceTower_canonical
   congr 1
   funext _
@@ -71,9 +74,12 @@ theorem colourTower_hopf (q : ℝ) (hq : 1 < q) (n : ℕ) :
   have h0 : q ≠ 0 := q_ne_zero hq
   have hs : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
   show heckeCoeff q * markovParam 3 q + 1 = _
-  rw [markovParam_three hq, heckeCoeff]
-  field_simp
-  ring
+  rw [markovParam_three hq, heckeCoeff, QStep.stepTwo, eq_div_iff hs, add_mul, one_mul,
+    mul_assoc, div_mul_cancel₀ _ hs]
+  calc (q - q⁻¹) * q ^ 5 + (q ^ 4 + q ^ 2 + 1)
+      = q ^ 6 - (q⁻¹ * q) * q ^ 4 + q ^ 4 + q ^ 2 + 1 := by ring
+    _ = q ^ 6 - 1 * q ^ 4 + q ^ 4 + q ^ 2 + 1 := by rw [inv_mul_cancel₀ h0]
+    _ = q ^ 6 + q ^ 2 + 1 := by ring
 
 /-- **The colour trace is not the mass trace**: their Markov parameters differ. -/
 theorem colour_ne_mass (q : ℝ) (hq : 1 < q) :

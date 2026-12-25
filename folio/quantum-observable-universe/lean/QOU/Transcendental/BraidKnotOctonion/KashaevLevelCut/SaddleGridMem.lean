@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # `KashaevLevelCut`, step 2 of 6: `saddle_grid_mem`

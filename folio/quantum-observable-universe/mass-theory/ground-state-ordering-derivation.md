@@ -1,7 +1,7 @@
 **Ground-state ordering: the eigenvalue heuristic and what the sweep found**
 
-This remark records the eigenvalue argument that originally motivated
-the interleaving rule, and the exhaustive search that refuted it.
+The eigenvalue argument below suggests the interleaving rule; an exhaustive
+search refutes it.
 
 **Transfer matrix eigenvalues**
 

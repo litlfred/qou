@@ -61,7 +61,7 @@ namespace QOU.Hecke.TwBasis
 open QOU.Hecke.SymmetricCoxeter
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-! ### Bridges -/
 
@@ -253,7 +253,7 @@ theorem tauGram_det :
 
     Not semisimplicity — that fails at roots of unity.  See the module
     docstring. -/
-theorem tauGram_det_ne_zero (hq : q ≠ 0) : (tauGram K q n).det ≠ 0 :=
+theorem tauGram_det_ne_zero [IsDomain K] (hq : q ≠ 0) : (tauGram K q n).det ≠ 0 :=
   tauGram_det_ne_zero_of_structure_constants K q n hq (tau_Tw_mul_Tw K q n)
 
 /-! ### `τ` is a trace

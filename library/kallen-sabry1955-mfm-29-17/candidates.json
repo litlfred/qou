@@ -1,0 +1,64 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "kallen-sabry1955-mfm-29-17",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "file": null,
+    "url": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2020-29/MFM%2029-17.pdf"
+  },
+  "provenance": {
+    "title": "Fourth order vacuum polarization",
+    "authors": "G. Källén, A. Sabry",
+    "doi": null
+  },
+  "reference": "kallen-sabry1955",
+  "disposition": "fair-use profile (owner, 2026-12-04): hand-written result index with short own-words statements for the results relevant to the alpha_EM Form C open steps; no full text, no proofs. Read the source via the reference's URL. The PDF could not be downloaded into the agent container: the session proxy refused the host (HTTP 403 on CONNECT, 2026-12-18). The paper was read through the agent's web-fetch service, so no sha256, no outline and no referenced.json (which needs the bytes) are recorded. Re-run cat-harness-tools/scripts/referenced-source.py on a machine that can fetch the PDF to complete the record.",
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "proposition": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "(49)",
+      "name": "Imaginary part of the e^4 vacuum-polarisation kernel",
+      "statement": "Closed form of the two-loop (e^4) spectral function above the pair threshold, in the variable sqrt(1 + 4m^2/p^2), written with a Spence-type (dilogarithm) integral and elementary functions.",
+      "section_file": null,
+      "section_title": "III",
+      "pages": "9-14",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "none",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "(57)",
+      "name": "Real part by dispersion",
+      "statement": "The subtracted real part follows from a Hilbert transform of (49); its first small-momentum coefficient (59) agrees with Baranger-Dyson-Salpeter. Clausen-type functions appear in the appendix (A.14). No trilogarithm and no zeta(3) appear in this paper.",
+      "section_file": null,
+      "section_title": "IV",
+      "pages": "14-17",
+      "evidence_location": "both",
+      "external_refs": [
+        "Baranger, Dyson, Salpeter (low-energy coefficient)"
+      ],
+      "formalization_candidate": false,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "none",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    }
+  ]
+}

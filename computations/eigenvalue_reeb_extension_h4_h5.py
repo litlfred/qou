@@ -226,7 +226,11 @@ def main():
                            f"multi-dim spectra over {len(level_summaries)} (level, braid) "
                            f"pairs; expected {spectra_expected} = Σ_levels #braids × "
                            f"#{{λ ⊢ n : f^λ > 1}} from the hook-length formula")
-    print(f"\n  Witness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates H_4 and H_5 knot-operator Reeb eigenvalues at canonical proton anchor q_parameter.Q_MP",
+    })
+    print(f"\n  Witness: {_w_out}")
 
 
 if __name__ == "__main__":

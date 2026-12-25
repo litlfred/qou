@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
+import QOU.Transcendental.MassTheory.GeodesicFaceH3.NormHemisphereNormal
 
 /-!
 # `HyperbolicDihedralAngle`, step 1 of 8: `inner2`

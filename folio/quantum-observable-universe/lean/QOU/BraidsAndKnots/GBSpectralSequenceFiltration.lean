@@ -40,7 +40,8 @@ Not formalised here, and cited instead: `d ∘ d = 0` for the Hochschild complex
 ([weibel1994] Thm 5.4.1, §5.4) and its convergence for a bounded filtration ([weibel1994]
 Classical Convergence Theorem 5.5.1). Lean-formalisation bean: see the content block.
 
-The bundle `gb_spectral_sequence_filtration` is the block's `lean.ref`.
+The bundle `gb_spectral_sequence_filtration` is part (1) of the block; the block's `lean.ref` is
+`gb_spectral_sequence_length` (`GBSpectralSequenceDSquared`), which adds part (2).
 -/
 
 namespace QOU.BraidKnot

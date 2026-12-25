@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/projector-share-port-bound",
+    "path": "folio/quantum-observable-universe/observations/projector-share-port-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7c18787db0d9",
+          "ts": "a649c04942df",
+          "lean": "f55d53171fb2",
+          "lean_statement": "7cfbf7af5bc8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:revive-reviewer-session_01Qmmkt5ZMWZazqDu6gwQaua",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T17:35:18.659Z",
+        "reviewed_sha": "f15ef49615ed1e519fe3facebef7b406c563fc38",
+        "evidence": "Independent review (not the PR author). The block states three items; the Lean ref pointed only at projector_share_port_bound (item 2's inequality). Added projector_share_port_bound_package bundling projector_shares_sum_one (item 1), projector_share_port_bound and projector_share_port_eq_iff (item 2) and cupcap_share_breaks_port_bound (item 3), and pointed lean.ref at it; verify-lean-direct EXIT 0. Hypotheses match the statement exactly ((q^2+1)^2 s = q^2, (q^2+1)^2 t = q^4+q^2+1, (q^2+1) u = q, ordered commutative ring). The narrative proof re-derived by hand: (q^2+1)^2(1-4s) = (q^2-1)^2 and (q^2+1)(4u-1) = 4q-(q^2+1) are the key identities the Lean uses; positivity of (q^2+1)^2 lets it cancel. Non-vacuous; no sorry.",
+        "notes": "lean.ref retargeted to the bundled package theorem."
+      }
+    ]
+  }
+}

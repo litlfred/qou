@@ -3,11 +3,12 @@
 
 Companion to `QOU.BringsSurface.EssentialSeparatingLeptonCount`, which treats
 knots (one-boundary Seifert surfaces).  Owner ruling 2026-11-28 makes the
-charged leptons closures of odd 3-braids that are two-component links:
+charged leptons closures of odd 3-braids that are two-component links.  This
+file treats `e`, `μ` and the Whitehead word `C0`:
 
 * `e = σ₀σ₁σ₀` (Hopf link, `lk = 1`),
 * `μ = σ₀⁴σ₁⁻¹` (`T(2,4)`, `lk = 2`),
-* `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (Whitehead link, `lk = 0`).
+* the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (Whitehead link, `lk = 0`).
 
 This file extends the same premise ("the lepton's minimal Seifert surface `F`
 embeds in `Σ_g`, and its boundary is essential there") from one boundary curve
@@ -47,17 +48,21 @@ boundary), so for knots both readings reduce to `IsEssential` of the companion
 file.  The strict reading is therefore the faithful extension; the weak one is
 recorded because it is the only one that keeps the electron.
 
-## Genus of the lepton words, derived twice
+## Genus of the words `e`, `μ`, `C0`, derived twice
 
 * **From the braid word.** The Seifert-algorithm surface of an `s`-strand
   word with `n` crossings has `χ = s - n`, so
   `h = (n + 2 - s - r) / 2` for `r` components (`braidSeifertGenus`).  The
-  three words are *homogeneous* (each generator occurs with one sign only).
-  That this surface is then of minimal genus (Stallings' theorem) is **not
-  proved here**: it is the named hypothesis `StallingsHomogeneous` of §5.
+  three words are *homogeneous* (each generator occurs with one sign only)
+  and contain both generators.  That this surface is then of minimal genus is
+  Stallings' theorem.  It enters here as the class `StallingsHomogeneous` of
+  §5, and `QOU.BringsSurface.HomogeneousThreeBraidGenus` proves it for the
+  links in three-space.  Both generators are needed: the closure of `σ₀³` on
+  three strands is a trefoil and a separate circle, of genus `1`, but
+  `braidSeifertGenus` gives `0`.
 * **From the two-variable Alexander polynomial** (the coloured Burau output on
   `main`, commit `a28cdee0d`: `Δ_e = 1`, `Δ_μ = 1 + t₁t₂`,
-  `Δ_τ = (t₁ - 1)(t₂ - 1)`).  `orientedGenus ε` computes
+  `Δ_{C0} = (t₁ - 1)(t₂ - 1)`).  `orientedGenus ε` computes
   `span Δ(t, t^ε) / 2`.  That this is the minimal genus of the link oriented
   by `ε` on the second component (the alternating-genus theorem combined with
   the Torres specialisation), and that these three polynomials are the
@@ -78,7 +83,9 @@ what `SubsurfaceClassification` supplies.
 
 §1–§4 are unconditional statements about the combinatorial data.  §5 states
 the topological conclusions, each **conditional** on the named hypotheses it
-takes as instance arguments; no instance of any of them is provided.
+takes as instance arguments.  `StallingsHomogeneous` has an instance for the
+links in three-space (`QOU.BringsSurface.HomogeneousThreeBraidGenus`); no
+instance of the other two is provided.
 
 * `weakAdmissible_iff`: `Σ_{h,2}` embeds with essential boundary iff
   `h + 1 ≤ g`; `strictAdmissible_iff`: iff `1 ≤ h ∧ h + 2 ≤ g`.
@@ -90,29 +97,30 @@ takes as instance arguments; no instance of any of them is provided.
   exactly `n ∈ {3, 5, 7, 9}`.
 * `ladder_strict`: under the strict reading the **electron is excluded**
   (its Seifert surface, the Hopf band, is an annulus, so its two boundary
-  curves are parallel on `Σ₄`); `μ` and `τ` pass.  `ladder_weak`: all three
+  curves are parallel on `Σ₄`); `μ` and `C0` pass.  `ladder_weak`: all three
   pass.
-* `filter_blind_mu_tau`: `μ` and `τ` have the same Seifert genus, so **no
+* `filter_blind_mu_c0`: `μ` and `C0` have the same Seifert genus, so **no
   surface-embedding filter of this kind can separate them**: it sees only
   `(g, h, r)`.
 * `orientation_profiles`: the Alexander route gives the genus in both
   orientation classes: `e ↦ (0,0)`, `μ ↦ (1,0)` (the antiparallel `T(2,4)`
-  bounds an annulus), `τ ↦ (1,1)`.  These three profiles are distinct and
+  bounds an annulus), `C0 ↦ (1,1)`.  These three profiles are distinct and
   increase strictly in the product order (`profiles_strict_chain`).
   `strict_orientation_counts`: the number of orientation classes in which the
-  strict filter admits the lepton is `0, 1, 2` for `e, μ, τ`.
+  strict filter admits the lepton is `0, 1, 2` for `e, μ, C0`.
 
 ## What is NOT established
 
-0. The three topological inputs of §5 (`SubsurfaceClassification`,
-   `StallingsHomogeneous`, `AlternatingAlexanderGenus`) are hypotheses, not
-   theorems.  Every topological statement here is conditional on them.
+0. Two topological inputs of §5 (`SubsurfaceClassification`,
+   `AlternatingAlexanderGenus`) are hypotheses, not theorems.  Every
+   topological statement here is conditional on one of them.  The third one,
+   `StallingsHomogeneous`, is proved for the links in three-space.
 1. The essentiality premise, and the choice between its two readings, are
    modelling statements, labelled as such.
 2. **Neither reading produces the number 3.**  Strict admits two ladder members
    at one genus level, and has two levels in total; weak admits all three
    ladder members, but at two genus levels, out of four in total.  The three
-   orientation profiles separate `e, μ, τ`, but they describe the three links
+   orientation profiles separate `e, μ, C0`, but they describe the three links
    that were given; they are not a count that stops at three.
 3. A genus bound does not bound crossing number, so the filter by itself does
    not end the ladder of odd 3-braid closures; which closures of length 7 are
@@ -231,18 +239,23 @@ theorem level_counts :
     (weakLevels 2).length = 2 ∧ (weakLevels 4).length = 4 ∧
     (weakLevels 6).length = 6 := by decide
 
-/-! ## 2. The lepton words and their genus from the braid word -/
+/-! ## 2. The words `e`, `μ`, `C0` and their genus from the braid word -/
 
 /-- A 3-braid word: `±1` is `σ₀^{±1}`, `±2` is `σ₁^{±1}`. -/
 abbrev Word := List Int
 
 def eWord : Word := [1, 2, 1]
 def muWord : Word := [1, 1, 1, 1, -2]
-def tauWord : Word := [1, 1, -2, 1, -2]
+def c0Word : Word := [1, 1, -2, 1, -2]
 
 /-- Homogeneous: each generator occurs with one sign only. -/
 def isHomogeneous (w : Word) : Bool :=
   [1, 2].all fun i => !(w.contains i && w.contains (-i))
+
+/-- The word has the letters `±1, ±2` only, and both generators occur. -/
+def isFull (w : Word) : Bool :=
+  (w.all fun x => x.natAbs == 1 || x.natAbs == 2) &&
+    [1, 2].all fun i => w.contains i || w.contains (-i)
 
 /-- Swap positions `i, i+1` of a three-strand arrangement. -/
 def swapAt : Nat → List Nat → List Nat
@@ -266,21 +279,25 @@ def components (w : Word) : Nat :=
 
 /-- Genus of the Seifert-algorithm surface of the closure of an `s`-strand
 word: `χ = s - n`, `χ = 2 - 2h - r`.  That it is minimal for homogeneous
-words is the hypothesis `StallingsHomogeneous` (§5), not a theorem here. -/
+words with both generators is `StallingsHomogeneous` (§5), proved in
+`QOU.BringsSurface.HomogeneousThreeBraidGenus`. -/
 def braidSeifertGenus (s : Nat) (w : Word) : Nat :=
   (w.length + 2 - s - components w) / 2
 
 theorem ladder_homogeneous :
     isHomogeneous eWord = true ∧ isHomogeneous muWord = true ∧
-    isHomogeneous tauWord = true := by decide
+    isHomogeneous c0Word = true := by decide
+
+theorem ladder_full :
+    isFull eWord = true ∧ isFull muWord = true ∧ isFull c0Word = true := by decide
 
 theorem ladder_two_components :
-    components eWord = 2 ∧ components muWord = 2 ∧ components tauWord = 2 := by
+    components eWord = 2 ∧ components muWord = 2 ∧ components c0Word = 2 := by
   decide
 
 theorem ladder_braid_genus :
     braidSeifertGenus 3 eWord = 0 ∧ braidSeifertGenus 3 muWord = 1 ∧
-    braidSeifertGenus 3 tauWord = 1 := by decide
+    braidSeifertGenus 3 c0Word = 1 := by decide
 
 /-- Twice the linking number, counted on the word: signed crossings between
 strands of different components. -/
@@ -295,7 +312,7 @@ def linkingTwice (w : Word) : Int :=
       (swapAt i acc.1, n)) ([0, 1, 2], 0)).2
 
 theorem ladder_linking :
-    linkingTwice eWord = 2 ∧ linkingTwice muWord = 4 ∧ linkingTwice tauWord = 0 := by
+    linkingTwice eWord = 2 ∧ linkingTwice muWord = 4 ∧ linkingTwice c0Word = 0 := by
   decide
 
 /-- For a homogeneous two-component closure of a 3-braid word of length `n`,
@@ -310,32 +327,32 @@ theorem homogeneous_two_component_strict_bring (n : Nat) (hn : n % 2 = 1) (h3 : 
 /-! ## 3. The ladder under the two readings -/
 
 /-- Strict reading, braid orientation: the electron is excluded (Hopf band is an
-annulus), `μ` and `τ` pass. -/
+annulus), `μ` and `C0` pass. -/
 theorem ladder_strict :
     ¬ StrictAdmissible 4 (braidSeifertGenus 3 eWord) ∧
     StrictAdmissible 4 (braidSeifertGenus 3 muWord) ∧
-    StrictAdmissible 4 (braidSeifertGenus 3 tauWord) := by decide
+    StrictAdmissible 4 (braidSeifertGenus 3 c0Word) := by decide
 
 /-- Weak reading: all three pass. -/
 theorem ladder_weak :
     WeakAdmissible 4 (braidSeifertGenus 3 eWord) ∧
     WeakAdmissible 4 (braidSeifertGenus 3 muWord) ∧
-    WeakAdmissible 4 (braidSeifertGenus 3 tauWord) := by decide
+    WeakAdmissible 4 (braidSeifertGenus 3 c0Word) := by decide
 
-/-- The filter sees only the genus, and `μ`, `τ` have the same genus: any
+/-- The filter sees only the genus, and `μ`, `C0` have the same genus: any
 verdict on one is the verdict on the other. -/
-theorem filter_blind_mu_tau :
+theorem filter_blind_mu_c0 :
     (StrictAdmissible 4 (braidSeifertGenus 3 muWord) ↔
-      StrictAdmissible 4 (braidSeifertGenus 3 tauWord)) ∧
+      StrictAdmissible 4 (braidSeifertGenus 3 c0Word)) ∧
     (WeakAdmissible 4 (braidSeifertGenus 3 muWord) ↔
-      WeakAdmissible 4 (braidSeifertGenus 3 tauWord)) := by
-  have h : braidSeifertGenus 3 muWord = braidSeifertGenus 3 tauWord := by decide
+      WeakAdmissible 4 (braidSeifertGenus 3 c0Word)) := by
+  have h : braidSeifertGenus 3 muWord = braidSeifertGenus 3 c0Word := by decide
   rw [h]
   exact ⟨Iff.rfl, Iff.rfl⟩
 
 /-- Distinct genus levels occupied by the ladder: two (`0` and `1`). -/
 theorem ladder_genus_levels :
-    ([eWord, muWord, tauWord].map (braidSeifertGenus 3)).eraseDups = [0, 1] := by
+    ([eWord, muWord, c0Word].map (braidSeifertGenus 3)).eraseDups = [0, 1] := by
   decide
 
 /-! ## 4. Both orientations, from the two-variable Alexander polynomial -/
@@ -347,8 +364,8 @@ abbrev Poly2 := List ((Int × Int) × Int)
 def deltaE : Poly2 := [((0, 0), 1)]
 /-- `Δ_μ = 1 + t₁t₂` (`T(2,4)`). -/
 def deltaMu : Poly2 := [((0, 0), 1), ((1, 1), 1)]
-/-- `Δ_τ = (t₁ - 1)(t₂ - 1) = t₁t₂ - t₁ - t₂ + 1` (Whitehead link). -/
-def deltaTau : Poly2 := [((1, 1), 1), ((1, 0), -1), ((0, 1), -1), ((0, 0), 1)]
+/-- `Δ_{C0} = (t₁ - 1)(t₂ - 1) = t₁t₂ - t₁ - t₂ + 1` (Whitehead link). -/
+def deltaC0 : Poly2 := [((1, 1), 1), ((1, 0), -1), ((0, 1), -1), ((0, 0), 1)]
 
 /-- `Δ(t, t^ε)` as a list of (exponent, coefficient). -/
 def specialize (ε : Int) (p : Poly2) : List (Int × Int) :=
@@ -380,20 +397,20 @@ def valueAtOne (p : Poly2) : Int := p.foldl (fun s x => s + x.2) 0
 theorem orientation_profiles :
     (orientedGenus 1 deltaE, orientedGenus (-1) deltaE) = (0, 0) ∧
     (orientedGenus 1 deltaMu, orientedGenus (-1) deltaMu) = (1, 0) ∧
-    (orientedGenus 1 deltaTau, orientedGenus (-1) deltaTau) = (1, 1) := by decide
+    (orientedGenus 1 deltaC0, orientedGenus (-1) deltaC0) = (1, 1) := by decide
 
 /-- The braid route and the Alexander route give the same genus in the braid
 orientation. -/
 theorem genus_two_routes_agree :
     orientedGenus 1 deltaE = braidSeifertGenus 3 eWord ∧
     orientedGenus 1 deltaMu = braidSeifertGenus 3 muWord ∧
-    orientedGenus 1 deltaTau = braidSeifertGenus 3 tauWord := by decide
+    orientedGenus 1 deltaC0 = braidSeifertGenus 3 c0Word := by decide
 
 /-- Torres' `Δ(1,1)` equals the linking number counted on the braid word. -/
 theorem linking_two_routes_agree :
     2 * valueAtOne deltaE = linkingTwice eWord ∧
     2 * valueAtOne deltaMu = linkingTwice muWord ∧
-    2 * valueAtOne deltaTau = linkingTwice tauWord := by decide
+    2 * valueAtOne deltaC0 = linkingTwice c0Word := by decide
 
 /-- The three profiles increase strictly in the product order:
 `(0,0) < (1,0) < (1,1)`. -/
@@ -402,10 +419,10 @@ theorem profiles_strict_chain :
     orientedGenus (-1) deltaE ≤ orientedGenus (-1) deltaMu ∧
     (orientedGenus 1 deltaE, orientedGenus (-1) deltaE) ≠
       (orientedGenus 1 deltaMu, orientedGenus (-1) deltaMu) ∧
-    orientedGenus 1 deltaMu ≤ orientedGenus 1 deltaTau ∧
-    orientedGenus (-1) deltaMu ≤ orientedGenus (-1) deltaTau ∧
+    orientedGenus 1 deltaMu ≤ orientedGenus 1 deltaC0 ∧
+    orientedGenus (-1) deltaMu ≤ orientedGenus (-1) deltaC0 ∧
     (orientedGenus 1 deltaMu, orientedGenus (-1) deltaMu) ≠
-      (orientedGenus 1 deltaTau, orientedGenus (-1) deltaTau) := by decide
+      (orientedGenus 1 deltaC0, orientedGenus (-1) deltaC0) := by decide
 
 /-- Number of orientation classes `ε ∈ {1, -1}` in which the strict filter
 admits the link. -/
@@ -414,13 +431,15 @@ def strictOrientationCount (p : Poly2) : Nat :=
 
 theorem strict_orientation_counts :
     strictOrientationCount deltaE = 0 ∧ strictOrientationCount deltaMu = 1 ∧
-    strictOrientationCount deltaTau = 2 := by decide
+    strictOrientationCount deltaC0 = 2 := by decide
 
 /-! ## 5. Topological conclusions, conditional on named hypotheses
 
-None of the three classes below has an instance in this repository.  Each is
-an explicit unproved hypothesis; the theorems derive their conclusions from
-the fields.  `LinkData` is the abstract interface: a type of oriented
+`SubsurfaceClassification` and `AlternatingAlexanderGenus` have no instance in
+this repository.  Each is an explicit unproved hypothesis.
+`StallingsHomogeneous` is proved for the links in three-space in
+`QOU.BringsSurface.HomogeneousThreeBraidGenus`.  The theorems derive their
+conclusions from the fields.  `LinkData` is the abstract interface: a type of oriented
 two-component links with the invariants the hypotheses speak about. -/
 
 /-- Abstract link data: closure of a 3-braid word, minimal Seifert genus of
@@ -444,10 +463,12 @@ class SubsurfaceClassification (T : LinkData) : Prop where
   weak : ∀ g ε L, T.embedsWeak g ε L ↔ WeakAdmissible g (T.genus ε L)
   strict : ∀ g ε L, T.embedsStrict g ε L ↔ StrictAdmissible g (T.genus ε L)
 
-/-- **Unproved hypothesis (homogeneous braids).**  For a homogeneous
-two-component 3-braid word, the Seifert-algorithm surface has minimal genus. -/
+/-- **Homogeneous braids.**  For a homogeneous two-component 3-braid word in
+which both generators occur, the Seifert-algorithm surface has minimal genus.
+For the links in three-space this is a theorem:
+`QOU.BringsSurface.HomogeneousThreeBraidGenus.stallingsHomogeneous`. -/
 class StallingsHomogeneous (T : LinkData) : Prop where
-  genus_eq : ∀ w : Word, isHomogeneous w = true → components w = 2 →
+  genus_eq : ∀ w : Word, isHomogeneous w = true → isFull w = true → components w = 2 →
     T.genus 1 (T.closure w) = braidSeifertGenus 3 w
 
 /-- **Unproved hypothesis (alternating links).**  The three ladder closures are
@@ -457,51 +478,51 @@ two-component link the genus in orientation `ε = ±1` is
 class AlternatingAlexanderGenus (T : LinkData) : Prop where
   alt_e : T.alternating (T.closure eWord)
   alt_mu : T.alternating (T.closure muWord)
-  alt_tau : T.alternating (T.closure tauWord)
+  alt_c0 : T.alternating (T.closure c0Word)
   alex_e : T.alexander (T.closure eWord) = deltaE
   alex_mu : T.alexander (T.closure muWord) = deltaMu
-  alex_tau : T.alexander (T.closure tauWord) = deltaTau
+  alex_c0 : T.alexander (T.closure c0Word) = deltaC0
   genus_eq : ∀ L, T.alternating L → ∀ ε, (ε = 1 ∨ ε = -1) →
     T.genus ε L = orientedGenus ε (T.alexander L)
 
 variable {T : LinkData}
 
 /-- Braid orientation, strict reading: the electron does not embed, `μ` and
-`τ` do.  Conditional on `SubsurfaceClassification` and `StallingsHomogeneous`. -/
+`C0` do.  Conditional on `SubsurfaceClassification` and `StallingsHomogeneous`. -/
 theorem ladder_strict_embeds [SubsurfaceClassification T] [StallingsHomogeneous T] :
     ¬ T.embedsStrict 4 1 (T.closure eWord) ∧
     T.embedsStrict 4 1 (T.closure muWord) ∧
-    T.embedsStrict 4 1 (T.closure tauWord) := by
+    T.embedsStrict 4 1 (T.closure c0Word) := by
   simp only [SubsurfaceClassification.strict]
-  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) tauWord (by decide) (by decide)]
+  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide) (by decide)]
   exact ladder_strict
 
 /-- Braid orientation, weak reading: all three embed.  Same hypotheses. -/
 theorem ladder_weak_embeds [SubsurfaceClassification T] [StallingsHomogeneous T] :
     T.embedsWeak 4 1 (T.closure eWord) ∧
     T.embedsWeak 4 1 (T.closure muWord) ∧
-    T.embedsWeak 4 1 (T.closure tauWord) := by
+    T.embedsWeak 4 1 (T.closure c0Word) := by
   simp only [SubsurfaceClassification.weak]
-  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) tauWord (by decide) (by decide)]
+  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide) (by decide)]
   exact ladder_weak
 
 /-- Both orientations, strict reading: `e` embeds in neither, `μ` only in the
-braid orientation, `τ` in both.  Conditional on `SubsurfaceClassification`
+braid orientation, `C0` in both.  Conditional on `SubsurfaceClassification`
 and `AlternatingAlexanderGenus`. -/
 theorem ladder_strict_both_orientations
     [SubsurfaceClassification T] [h : AlternatingAlexanderGenus T] :
     (¬ T.embedsStrict 4 1 (T.closure eWord) ∧ ¬ T.embedsStrict 4 (-1) (T.closure eWord)) ∧
     (T.embedsStrict 4 1 (T.closure muWord) ∧ ¬ T.embedsStrict 4 (-1) (T.closure muWord)) ∧
-    (T.embedsStrict 4 1 (T.closure tauWord) ∧ T.embedsStrict 4 (-1) (T.closure tauWord)) := by
+    (T.embedsStrict 4 1 (T.closure c0Word) ∧ T.embedsStrict 4 (-1) (T.closure c0Word)) := by
   simp only [SubsurfaceClassification.strict]
   rw [h.genus_eq _ h.alt_e 1 (.inl rfl), h.genus_eq _ h.alt_e (-1) (.inr rfl),
     h.genus_eq _ h.alt_mu 1 (.inl rfl), h.genus_eq _ h.alt_mu (-1) (.inr rfl),
-    h.genus_eq _ h.alt_tau 1 (.inl rfl), h.genus_eq _ h.alt_tau (-1) (.inr rfl),
-    h.alex_e, h.alex_mu, h.alex_tau]
+    h.genus_eq _ h.alt_c0 1 (.inl rfl), h.genus_eq _ h.alt_c0 (-1) (.inr rfl),
+    h.alex_e, h.alex_mu, h.alex_c0]
   decide
 
 end QOU.BringsSurface.EssentialSeparatingLinkCount

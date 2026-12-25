@@ -78,9 +78,9 @@ import qou_substrate.constants as CONST  # noqa: E402
 from hecke_characters import build_seminormal_matrices_mp, partitions_of  # noqa: E402
 from ocneanu_weights import omega_lambda_via_inversion  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
-Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+    Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
 N_FIBRE = 2   # lem:feynman-eigenbasis-decomposition
 
 
@@ -112,6 +112,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" the staircase EW-residual conjecture computes in the TL KERNEL")

@@ -32,7 +32,7 @@ remains stipulated is exactly the deformation `1 ↦ q`.
 The archimedean companion (option C's prune: a unit-modulus KZ eigenvalue is never the real pin
 `q₀`) lives in `QOU/Mass/KZUnitModulusPrune.lean`, split off per §7c.
 
-Base ring §7c: everything here is over a generic field `K` (matrix and polynomial identities).
+Base ring §7c: everything here is over a commutative ring `K` (matrix and polynomial identities).
 
 -- Ref: [leitner2026] computations/probes/colour_cubic_branch_monodromy_probe.py
 -- Ref: [kohno1987] Kohno, *Monodromy representations of braid groups and Yang–Baxter equations*,
@@ -46,13 +46,13 @@ open Matrix
 
 section Shadow
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Hecke quadratic `X² − (q − q⁻¹)X − 1` at `q = 1` is `(X − 1)(X + 1)`: the minimal
 polynomial of a reflection. (The `q ≠ 0` factorisation `stokes_curvature_factors` specialised.) -/
 theorem hecke_quadratic_at_one (X : K) :
-    X ^ 2 - ((1 : K) - (1 : K)⁻¹) * X - 1 = (X - 1) * (X + 1) := by
-  simpa using QOU.Mass.HeckeStokes.stokes_curvature_factors (1 : K) one_ne_zero X
+    X ^ 2 - (((1 : Kˣ) : K) - ((1 : Kˣ)⁻¹ : Kˣ)) * X - 1 = (X - 1) * (X + 1) := by
+  simp only [inv_one, sub_self]; ring
 
 /-- The swap of the two colliding roots at a simple branch point. -/
 def swap : Matrix (Fin 2) (Fin 2) K := !![0, 1; 1, 0]
@@ -63,7 +63,7 @@ theorem swap_sq : (swap : Matrix (Fin 2) (Fin 2) K) * swap = 1 := by
 
 /-- The swap satisfies the Hecke quadratic at `q = 1`: `S² − (1 − 1⁻¹)S − 1 = 0`. -/
 theorem swap_satisfies_hecke_at_one :
-    (swap : Matrix (Fin 2) (Fin 2) K) * swap - ((1 : K) - (1 : K)⁻¹) • swap - 1 = 0 := by
+    (swap : Matrix (Fin 2) (Fin 2) K) * swap - (((1 : Kˣ) : K) - ((1 : Kˣ)⁻¹ : Kˣ)) • swap - 1 = 0 := by
   rw [swap_sq]; simp
 
 /-- Eigenvector for the eigenvalue `+1` (the symmetric channel `L₊` at `q = 1`). -/

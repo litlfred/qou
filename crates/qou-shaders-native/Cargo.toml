@@ -1,0 +1,13 @@
+[package]
+name = "qou-shaders-native"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+description = "Runs the compute shaders of qou-shaders through wgpu, on a GPU or a software Vulkan driver, and compares them with the CPU reference kernels. Excluded from the workspace because wgpu is a large dependency."
+
+[dependencies]
+bytemuck = "1"
+pollster = "0.4"
+qou-shaders = { path = "../qou-shaders" }
+wgpu = { version = "31", default-features = false, features = ["std", "vulkan", "metal", "dx12", "wgsl"] }

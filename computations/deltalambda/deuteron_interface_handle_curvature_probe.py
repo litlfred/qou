@@ -152,9 +152,7 @@ def h4_limit_ratio(shape):
     superficially plausible. dps is raised locally so the cancellation is
     affordable; the ratio is then stable from eps = 1e-15 to 1e-80.
     """
-    _saved = mp.mp.dps
-    try:
-        mp.mp.dps = 400
+    with mp.workdps(max(400, mp.mp.dps)):
         sig1, dim, _ = build_seminormal_matrices_mp(shape, mp.mpf(1))
         if dim == 1:
             return mp.mpf(0)
@@ -162,8 +160,6 @@ def h4_limit_ratio(shape):
         q = 1 + mp.mpf(10) ** -40
         sg, _, _ = build_seminormal_matrices_mp(shape, q)
         return fro2(comm(sg[2], sg[3]) - base) / (q - 1 / q) ** 4
-    finally:
-        mp.mp.dps = _saved
 
 
 def main() -> None:
