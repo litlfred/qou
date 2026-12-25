@@ -98,7 +98,7 @@ S_M_TARGET = _sw.S_M_TARGET   # [[1,0,3],[-4,1,-3],[0,0,1]]
 from q_parameter import q_at  # noqa: E402
 from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
 with mp.workdps(max(60, mp.mp.dps)):
-    Q0 = mp.mpf(str(q_at(mp.mp.dps)))
+    Q0 = q_at(mp.mp.dps)
 
 
 # ------------------------------------------------------------------ helpers
