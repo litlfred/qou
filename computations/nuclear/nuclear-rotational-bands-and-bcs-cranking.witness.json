@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:05:38.376668+00:00",
-  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "computedAt": "2026-12-25T14:46:39.291896+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
   "assertions": [
     {
       "name": "all_6_rotors_strictly_inside_superfluid_sandwich_both_MB_and_exp",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 27,
   "computation": "nuclear-rotational-bands-and-bcs-cranking",
   "scriptFile": "nuclear_rotational_bands_and_bcs_cranking_probe.py",
   "scriptHash": "5fe4696ab988",
@@ -1866,7 +1866,7 @@
       "max_stage_t2_identity_resid": "0",
       "max_flint_vs_mpmath_rel_diff": "1.88806003053e-85",
       "walecka_qhd1_self_consistency_resid": "9.58807317441e-94",
-      "elapsed_seconds_str": "77.07"
+      "elapsed_seconds_str": "175.94"
     },
     "comparison_boundary_experimental": {
       "provenance_note": "Published experimental yrast level energies, B(E2) transition strengths, quadrupole deformations beta_2, and backbending transition energies recorded strictly for zero-fit comparison (Owner Ruling #23).",
