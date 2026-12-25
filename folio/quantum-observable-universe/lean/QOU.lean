@@ -4327,6 +4327,7 @@ import QOU.Nuclear.NPSelfPairingForced
 import QOU.Nuclear.NPBoundElectronVacuumRing
 import QOU.Nuclear.NPBoundElectronMarkovRatios
 import QOU.Nuclear.NPElectronStabilisation
+import QOU.Nuclear.NPCharacterClaspLink
 import QOU.Nuclear.NPPremiseNSuperselection
 import QOU.Nuclear.NPPremiseNTwoStrand
 import QOU.Nuclear.NPChargeSymmetryTheta
