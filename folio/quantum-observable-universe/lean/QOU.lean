@@ -5552,6 +5552,10 @@ import QOU.Transcendental.BraidKnotOctonion.FourOneModelD4Bound
 import QOU.Transcendental.BraidKnotOctonion.FourOneTermErrLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneTermSumLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneTermSumAsymp
+import QOU.Transcendental.BraidKnotOctonion.FourOneWindowEMPieceLe
+import QOU.Transcendental.BraidKnotOctonion.FourOneWindowEndPieceLe
+import QOU.Transcendental.BraidKnotOctonion.FourOneWindowMomentPieceLe
+import QOU.Transcendental.BraidKnotOctonion.FourOneWindowModelErrLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneD4ConstLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneHalfBound0
 import QOU.Transcendental.BraidKnotOctonion.FourOneHalfBound1
