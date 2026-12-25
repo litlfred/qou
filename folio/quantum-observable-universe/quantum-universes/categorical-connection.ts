@@ -4,7 +4,7 @@ export default definition({
   label: "def:categorical-connection",
   defines: ["categorical-connection"],
   title: "Categorical connection and curvature",
-  lean: { ref: "qou:QOU.CategoricalConnection",
+  lean: { ref: "qou:QOU.LeibnizConnection",
     validation: "not_checked",
   },
   uses: ["def:higher-forms"],
