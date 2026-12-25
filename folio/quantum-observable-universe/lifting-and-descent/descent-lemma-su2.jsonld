@@ -15,7 +15,9 @@
   "title": "Descent lemma for $\\mathrm{SU}(2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-descent",
-    "papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2"
+    "papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2",
+    "papers/quantum-observable-universe/blocks/ex-jet-prolongation-su2",
+    "papers/quantum-observable-universe/blocks/ex-descent-involution-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-descent",
   "tags": [

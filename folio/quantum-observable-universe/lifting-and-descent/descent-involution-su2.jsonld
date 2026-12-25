@@ -15,7 +15,8 @@
   "title": "Descent projection for $\\mathrm{SU}(2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-descent-involution",
-    "papers/quantum-observable-universe/blocks/ex-jet-prolongation-su2"
+    "papers/quantum-observable-universe/blocks/ex-jet-prolongation-su2",
+    "papers/quantum-observable-universe/blocks/lem-descent"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-descent-involution",
   "tags": [

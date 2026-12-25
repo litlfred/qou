@@ -2041,7 +2041,6 @@
 | [ex:torus-ns-regular](#ex:torus-ns-regular) | The torus quantum universe: $\chi(A) = 0$ and NS regularity | Ch 12 | — |
 | [ex:universal-temperley-lieb-vacuum-ring](#ex:universal-temperley-lieb-vacuum-ring) | The universal Temperley–Lieb model: vacuum ring ℤ[d] and the four-strand Gram matrix | Ch 2 | [`QOU.PreTranscription.T2TemperleyLiebGram.four_strand_gram`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T2TemperleyLiebGram/QOU.PreTranscription.T2TemperleyLiebGram.four_strand_gram) |
 | [ex:vacuum-algebra-quantum-plane](#ex:vacuum-algebra-quantum-plane) | The vacuum algebra of a rank-two cup is a quantum plane | Ch 2 | [`MathlibExt.VacuumAlgebra.quantumPlane_comm`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.VacuumAlgebra/MathlibExt.VacuumAlgebra.quantumPlane_comm) |
-| [ex:topological-mass-su2](#ex:topological-mass-su2) | Topological mass decomposition for $\mathrm{SU}(2)$ | Ch 10 | — |
 | [ex:topological-mass-trefoil](#ex:topological-mass-trefoil) | Topological mass of the trefoil knot (electron) | Ch 23 | — |
 | [ex:trefoil-operator-algebra](#ex:trefoil-operator-algebra) | Trefoil braid relation and operator algebra | Ch 7 | — |
 | [ex:tritium-decay-knot-equation](#ex:tritium-decay-knot-equation) | Tritium decay as a Skein crossing change: ${}^3_1\mathrm{H} \to {}^3_2\mathrm{He} + e^- + \nu_e^{\sigma}$ | Ch 33 | — |
