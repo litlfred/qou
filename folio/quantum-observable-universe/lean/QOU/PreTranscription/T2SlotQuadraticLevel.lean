@@ -37,7 +37,7 @@ abbrev Level (I : Ideal R) : Type _ := R[X] ⧸ rel I
 noncomputable def psi (I : Ideal R) : Level I := Ideal.Quotient.mk (rel I) X
 
 theorem coeff_mem {I : Ideal R} {f : R[X]} (hf : f ∈ rel I) (n : ℕ) : f.coeff n ∈ I :=
-  Ideal.mem_map_C_iff.1 (Ideal.mul_le_right hf) n
+  Ideal.mem_map_C_iff.1 (Ideal.mul_le_left hf) n
 
 theorem Level.smul_psi_sq {I : Ideal R} {c : R} (hc : c ∈ I) :
     algebraMap R (Level I) c * psi I ^ 2 = 0 := by
