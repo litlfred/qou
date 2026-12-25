@@ -99,3 +99,19 @@ Date: 2026-12-05. Bean `qou-rat8` (child of `qou-3fdg`). Lean:
   unconditional for `n ≤ 9` (`HAdicDrinfeld/TowerBase.lean`).
 * Still open: the step for `d ≥ 10`, so `RationalTower`, `KZAssociatorExists` and
   `NaturalAssociatorsAPS` in all degrees.
+
+## Addendum (2026-12-25): the tower in every degree
+
+* The "still open" line above is closed. `RationalAssociator/AllLevels.lean` (#18138) proves Drinfeld's
+  theorem: `exists_formal_rational_associator`, `rationalTower`, `pentagonLiftVanishes_expHalfTrunc`,
+  `furushoGroupStep_expHalfTrunc` for every `d ≥ 3`. The proof descends the KZ associator over `ℂ`
+  (`KZAssociatorExists ℂ`, the one archimedean step, in `QOU/Transcendental/`).
+* `RationalAssociator/AllLevelsTower.lean` adds the tower and `KZAssociatorExists K` over every commutative
+  `ℚ`-algebra `K`, and the compatible-sequence and quasi-Yang–Baxter corollaries for `exp(t/2)`.
+* The explicit elements stop at `Φ₉` (`KZLevelTen.lean`). Degree 10 (`Φ₁₁ = Φ₉ + phiDeg10`) passes the
+  inversion, hexagon and group-like tests by the trie checker, each within about 4 GB. The degree-10 pentagon
+  test as one kernel check needs more than 15 GB, so it would need a split checker. It was not pursued, because
+  existence is now proved in every degree.
+* What is still not proved: an algebraic proof of the degree step (Bar-Natan's Conjecture 1, audit
+  `2026-11-27-grt-action-pentagon-derivation.md` §17s), and the APŠ denominator bound
+  `NaturalAssociatorsAPS` beyond level 10.

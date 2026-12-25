@@ -1963,6 +1963,7 @@ import QOU.BraidsAndKnots.RationalAssociator.KZLevelTen
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.AllLevels
+import QOU.BraidsAndKnots.RationalAssociator.AllLevelsTower
 import QOU.BraidsAndKnots.RationalAssociator.FormalSeries
 import QOU.BraidsAndKnots.RationalAssociator.NilAssociator
 import QOU.BraidsAndKnots.RationalAssociator.NilOfAssociator
