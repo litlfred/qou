@@ -3190,6 +3190,8 @@ import QOU.StandardModel.ColourHaarDegreeThree
 import QOU.StandardModel.ColourHaarLinkGluing
 import QOU.StandardModel.ColourAreaLawTraceInputs
 import QOU.StandardModel.ColourHaarBalancedAllDegrees
+import QOU.StandardModel.ColourVacuumBubbleOrder
+import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
