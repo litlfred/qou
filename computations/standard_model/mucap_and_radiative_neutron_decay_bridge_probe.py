@@ -524,7 +524,7 @@ def main() -> None:
                 mp.mpf("8.2"),
                 Vud_3A_a,
                 Delta_RC_cms,
-                "Czarnecki-Marciano-Sirlin (2007) reference benchmark (g_A=1.2695, g_P=8.2, Delta_RC=2.80%)",
+                "CMS (2007, PRL 99, 032003) reference benchmark (g_A=1.2695, g_P=8.2, Delta_RC=2.80%)",
             ),
             (
                 "qou_gP_zero_pseudoscalar_ablation",
@@ -711,7 +711,7 @@ def main() -> None:
             "712.7",
             "2.0",
             "s^-1",
-            "Exact relativistic Dirac formula reproduces Czarnecki-Marciano-Sirlin (2007) 712.7 s^-1",
+            "Exact relativistic Dirac formula reproduces CMS (2007, PRL 99, 032003) 712.7 s^-1",
         )
         wb.add_assertion(
             "mucap_VA_hyperfine_suppression_ratio_gt_55",
@@ -816,6 +816,8 @@ def main() -> None:
                 "fitted_parameters": 0,
                 "selected": "none",
                 "q0Anchor": "proton",
+                "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean",
+                "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-weak-current-and-g2-bridge.witness.json",
                 "upstream_qou_witnesses": [
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
