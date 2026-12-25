@@ -75,3 +75,6 @@ Fixes collected on branch claude/qbd8-citation-corrections-2026-12-25 (436f160e8
 
 ## 2026-12-25 round 4: woronowicz1987 key split
 Two papers share one key. CMP 111 "Compact matrix pseudogroups" (not held) vs Publ. RIMS 23 "Twisted SU(2) group" (held, key woronowicz1987-twisted-su2). Seven Lean comments name RIMS (or cite RIMS Thm 1.2) under the CMP key (q_ns_skew_block_coupling, q_ns_haar_triad_weight, F7N70, N28HSvsBM, N28Linearized, ReebLength, OqSU2PBW); one conflates both titles (OqSU2HaarYukawa). Thm 5.7 cites are CMP numbering (RIMS 5.7 is a Remark). Full list: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md round 4. Fixes held for the end-of-sweep card.
+
+## 2026-12-25 rounds 5-6: thurston1978, rolfsen, ram1997, dubois-violette2007, reshetikhin-turaev1990
+Thurston ~45 sites: one wrong source (lepton-connector-monodromy: torus-bundle hyperbolicity and its converse are Guéritaud 2006 Thm 1.1, not the notes), four loose pointers (Borromean octahedra is §3.4 not Ch. 6; 5₂ hyperbolisation; M_V triangulation unsourced; volume-conjecture wording). RT: four misattributions (Euler operator q∂_q x3, non-zero-divisor x1). DV: OK, one notation clash. Rolfsen not held as text; Ram 1997 OCR lost digits (theorem numbers unchecked). Details verdicts.md rounds 5-6.
