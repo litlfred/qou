@@ -35,3 +35,6 @@ For each producer, either the cause is found and the producer is fixed with its 
 
 ## 2026-12-25 16:15Z
 PR #19353 (phi_k) merged. Left: heavy_isotope (owner card) and the F29 pair (for the F-table swarm).
+
+## 2026-12-25 17:55Z
+heavy_isotope: owner card tap 17:30Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM4jT4qiYWDCeTHM8gbq1WWL) chose "Retire it to fsh-guts". Copied to fsh-guts/retired-probes/probes/ (bee33e23de); removal is PR #19429 (ready). Once it merges, only the F29 pair (kl_mumu, radiative_pion) is left, for the F-table swarm.
