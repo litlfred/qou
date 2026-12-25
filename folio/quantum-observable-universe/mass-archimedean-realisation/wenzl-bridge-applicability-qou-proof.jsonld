@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou"
+    "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
+    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-ribbon-trace"
   ],
   "proofSketch": true,
   "text": "wenzl-bridge-applicability-qou-proof.md",
