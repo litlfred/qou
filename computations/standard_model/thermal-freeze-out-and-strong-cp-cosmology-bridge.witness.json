@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:58:02.079544+00:00",
-  "commitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:44.038995+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -174,10 +174,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 697,
+  "durationMs": 12,
   "computation": "thermal-freeze-out-and-strong-cp-cosmology-bridge",
   "scriptFile": "thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
-  "scriptHash": "f510a623c510",
+  "scriptHash": "dab02caaad89",
   "scriptCommitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -188,8 +188,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -344,5 +344,8 @@
       "Grilli_di_Cortona_2016_NLO_sqrt_ma_fa": "75.5 +/- 0.5 MeV (JHEP 01 2016 081)",
       "nEDM_Abel_2020_theta_bar_bound": "|theta_bar| < 1e-10 (PRL 124 081803 2020)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

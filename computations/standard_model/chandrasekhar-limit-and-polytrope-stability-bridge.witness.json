@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:57:03.029000+00:00",
-  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:20.023018+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -174,10 +174,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 72,
+  "durationMs": 9,
   "computation": "chandrasekhar-limit-and-polytrope-stability-bridge",
   "scriptFile": "chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
-  "scriptHash": "17bf1e613324",
+  "scriptHash": "97d16d963f6b",
   "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -188,9 +188,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -261,5 +260,8 @@
       "OV_free_fermi_pull_vs_PSR_J0740_sigma": "-19.568852916235520792",
       "QOU_RMF_qmc_pull_vs_PSR_J0740_sigma": "-0.23545960352826285429"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
