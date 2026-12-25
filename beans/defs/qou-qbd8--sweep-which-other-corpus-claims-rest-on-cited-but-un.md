@@ -50,3 +50,13 @@ conj:dilog-pentagon-is-associator attributed 'the shuffle–associator identific
 
 ## 2026-12-25T15:30Z — claimed by thread "Ingest the H2 binding papers"
 Session https://claude.ai/code/session_01VQDpPfV48dPF9g3vp4BuLE. Working the method above against library/.
+
+## 2026-12-25T15:50Z — first verdicts
+Table: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md (pass-1 list of 305 keys beside it).
+- wenzl1988 (zeta8 level-2 reading): checked-OK.
+- yekutieli2010 (yekutieli-lifting-condition "More generally"): Construction 4.9 / Theorem 4.17 numbering OK, but the
+  site-level, fixed-covering iff is generality Yekutieli does not state (topological space, Ȟ²(X,N)); "only if" can fail on a
+  fixed covering. Group-level proposition unaffected. Fix = restrict the sentence to the source's setting (needs card: content edit).
+- neumann2004: CS sign and mod π²ℤ dropped (R(β̂) = i(vol + i cs)); no downstream effect found.
+- thurston1978/mostow1968 (4₁ amphichirality): OK.
+Still open.
