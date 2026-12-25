@@ -429,6 +429,175 @@ noncomputable def trKE (q : R) {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin
     (hX : WPE X) (hc : X * EmE q n = EmE q n * X) (m : ℕ) : R :=
   LinearMap.trace R (LinearMap.ker (ElE q n m)) ((XlE X m).restrict (ker_ElE_inv q hX hc m))
 
+/-- `E` is injective from weight `m` when `2m < r`. -/
+theorem ElE_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m < n + 1) :
+    Function.Injective (ElE q n m) := by
+  rw [← LinearMap.ker_eq_bot, eq_bot_iff]
+  intro u hu
+  rw [LinearMap.mem_ker] at hu
+  rw [Submodule.mem_bot]
+  set v : (Fin (n + 1) → Fin 2) → R := fun c => if h : ones c = m then u ⟨c, h⟩ else 0 with hv
+  have hsv : Supp m v := fun c hc => by simp only [hv]; rw [dif_neg hc]
+  have hEv : EmE q n v = 0 := by
+    funext a
+    by_cases ha : ones a = m + 1
+    · have h0 := congrFun hu ⟨a, ha⟩
+      simp only [ElE, opR_apply, EmE_apply, Pi.zero_apply] at h0 ⊢
+      rw [← h0, sum_over_weight _ m (fun c hc => by simp [hv, hc])]
+      refine Finset.sum_congr rfl fun c _ => ?_
+      simp only [hv]; rw [dif_pos c.2]
+    · exact supp_EmE q hsv a ha
+  have hv0 := Em_injE hq hqn hm hsv hEv
+  funext y
+  have := congrFun hv0 y.1
+  simp only [hv, y.2, dif_pos, Pi.zero_apply] at this
+  exact this
+
+
+/-- `E^k` from weight `m` to weight `m + k`. -/
+noncomputable def EcE (q : R) (n m : ℕ) : (k : ℕ) → ((St n m → R) →ₗ[R] (St n (m + k) → R))
+  | 0 => LinearMap.id
+  | k + 1 => ElE q n (m + k) ∘ₗ EcE q n m k
+
+theorem EcE_comp_XlE {n : ℕ} (q : R) {X : Module.End R ((Fin (n + 1) → Fin 2) → R)}
+    (hX : WPE X) (hc : X * EmE q n = EmE q n * X) (m : ℕ) :
+    ∀ k, EcE q n m k ∘ₗ XlE X m = XlE X (m + k) ∘ₗ EcE q n m k
+  | 0 => by simp [EcE]
+  | k + 1 => by
+    rw [EcE, LinearMap.comp_assoc, EcE_comp_XlE q hX hc m k, ← LinearMap.comp_assoc,
+      ElE_comp_XlE q hX hc, LinearMap.comp_assoc]
+    rfl
+
+/-- `E^k` on vectors. -/
+noncomputable def EpowE (q : R) (n k : ℕ) (v : (Fin (n + 1) → Fin 2) → R) :
+    (Fin (n + 1) → Fin 2) → R :=
+  (fun u => EmE q n u)^[k] v
+
+theorem EpowE_succ (q : R) (n k : ℕ) (v : (Fin (n + 1) → Fin 2) → R) :
+    EpowE q n (k + 1) v = EmE q n (EpowE q n k v) := Function.iterate_succ_apply' _ _ _
+
+theorem supp_EpowE (q : R) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+    ∀ k, Supp (m + k) (EpowE q n k v)
+  | 0 => hv
+  | k + 1 => by rw [EpowE_succ]; exact supp_EmE q (supp_EpowE q hv k)
+
+theorem DgE_supp' (hq : IsUnit q) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+    DgE q n v = qZ q (2 * (m : ℤ) - ((n : ℤ) + 1)) • v := by
+  by_cases hm : m ≤ n + 1
+  · rw [DgE_supp hq hv, sq_eq_qZ]
+    congr 2
+    push_cast [Nat.cast_sub hm]; ring
+  · have : v = 0 := funext fun b => hv b (by have := ones_le' b; omega)
+    subst this; simp
+
+/-- `E^{j+1} F v = F E^{j+1} v + (Σ_{i ≤ j} [2(m+i) − r]) E^j v` for `v` of weight `m`. -/
+theorem EpowE_FmE (hq : IsUnit q) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+    ∀ j, EpowE q n (j + 1) (FmE q n v)
+      = FmE q n (EpowE q n (j + 1) v)
+        + (∑ i ∈ Finset.range (j + 1), qZ q (2 * (m : ℤ) - ((n : ℤ) + 1) + 2 * i)) • EpowE q n j v
+  | 0 => by
+    rw [EpowE_succ, show EpowE q n 0 (FmE q n v) = FmE q n v from rfl, EmE_FmE_apply hq,
+      DgE_supp' hq hv, EpowE_succ, show EpowE q n 0 v = v from rfl]
+    simp
+  | j + 1 => by
+    rw [EpowE_succ, EpowE_FmE hq hv j, map_add, EmE_FmE_apply hq, map_smul,
+      DgE_supp' hq (supp_EpowE q hv (j + 1)), ← EpowE_succ, ← EpowE_succ, add_assoc, ← add_smul,
+      Finset.sum_range_succ _ (j + 1), add_comm (qZ q _)]
+    congr 3
+    push_cast; ring_nf
+
+/-- **`E^k` is injective on `V_m` when `2m + k ≤ r`.** -/
+theorem EpowE_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) :
+    ∀ m k, 2 * m + k ≤ n + 1 → ∀ v : (Fin (n + 1) → Fin 2) → R, Supp m v →
+      EpowE q n k v = 0 → v = 0 := by
+  intro m
+  induction m with
+  | zero =>
+    intro k
+    induction k with
+    | zero => intro _ v _ h; exact h
+    | succ k ihk =>
+      intro hk v hv h
+      have hF : FmE q n v = 0 := FmE_supp_zero q hv
+      have := EpowE_FmE hq hv k
+      rw [hF, h, map_zero, zero_add, sum_qZ hq] at this
+      have hE : EpowE q n (k + 1) (0 : (Fin (n + 1) → Fin 2) → R) = 0 := by
+        clear this; generalize k + 1 = t; induction t with
+        | zero => rfl
+        | succ t iht => rw [EpowE_succ, iht, map_zero]
+      rw [hE] at this
+      have hc : qn q (k + 1) * qZ q (2 * ((0 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1) ∈
+          nonZeroDivisors R := by
+        rw [show 2 * ((0 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1
+          = -((n + 1 - k : ℕ) : ℤ) by push_cast [Nat.cast_sub (show k ≤ n + 1 by omega)]; ring,
+          qZ_neg_nat]
+        exact mul_mem (hqn _ (by omega) (by omega))
+          (neg_mem_regular (hqn _ (by omega) (by omega)))
+      exact ihk (by omega) v hv (eq_zero_of_smul hc this.symm)
+  | succ m ihm =>
+    intro k
+    induction k with
+    | zero => intro _ v _ h; exact h
+    | succ k ihk =>
+      intro hk v hv h
+      have hFs : Supp m (FmE q n v) := supp_FmE q hv
+      have hF : FmE q n v = 0 := by
+        refine ihm (k + 2) (by omega) _ hFs ?_
+        rw [EpowE_FmE hq hv (k + 1), EpowE_succ q n (k + 1), h, map_zero,
+          map_zero, smul_zero, add_zero]
+      have := EpowE_FmE hq hv k
+      have hE : EpowE q n (k + 1) (0 : (Fin (n + 1) → Fin 2) → R) = 0 := by
+        clear this; generalize k + 1 = t; induction t with
+        | zero => rfl
+        | succ t iht => rw [EpowE_succ, iht, map_zero]
+      rw [hF, h, map_zero, zero_add, sum_qZ hq, hE] at this
+      have hc : qn q (k + 1) * qZ q (2 * ((m + 1 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1)
+          ∈ nonZeroDivisors R := by
+        rw [show 2 * ((m + 1 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1
+          = -((n + 1 - 2 * (m + 1) - k : ℕ) : ℤ) by
+            push_cast [Nat.cast_sub (show k ≤ n + 1 - 2 * (m + 1) by omega),
+              Nat.cast_sub (show 2 * (m + 1) ≤ n + 1 by omega)]; ring,
+          qZ_neg_nat]
+        exact mul_mem (hqn _ (by omega) (by omega))
+          (neg_mem_regular (hqn _ (by omega) (by omega)))
+      exact ihk (by omega) v hv (eq_zero_of_smul hc this.symm)
+
+theorem ext0_ElE (q : R) {n m : ℕ} (u : St n m → R) :
+    ext0 (m + 1) (ElE q n m u) = EmE q n (ext0 m u) := by
+  funext a
+  by_cases ha : ones a = m + 1
+  · simp only [ext0, ha, dif_pos, ElE, opR_apply, EmE_apply]
+    rw [sum_over_weight (fun c => Em q n a c * (if h : ones c = m then u ⟨c, h⟩ else 0)) m
+      (fun c hc => by simp [hc])]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [dif_pos c.2]
+  · rw [supp_EmE q (supp_ext0 u) a ha]
+    simp only [ext0]; rw [dif_neg ha]
+
+theorem ext0_EcE (q : R) {n m : ℕ} (u : St n m → R) :
+    ∀ k, ext0 (m + k) (EcE q n m k u) = EpowE q n k (ext0 m u)
+  | 0 => rfl
+  | k + 1 => by
+    rw [EcE, LinearMap.comp_apply]
+    show ext0 (m + k + 1) (ElE q n (m + k) (EcE q n m k u)) = _
+    rw [ext0_ElE, ext0_EcE q u k, ← EpowE_succ]
+
+theorem EcE_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m k : ℕ)
+    (h : 2 * m + k ≤ n + 1) : Function.Injective (EcE q n m k) := by
+  rw [← LinearMap.ker_eq_bot, eq_bot_iff]
+  intro u hu
+  rw [LinearMap.mem_ker] at hu
+  rw [Submodule.mem_bot]
+  apply ext0_eq_zero
+  refine EpowE_inj hq hqn m k h _ (supp_ext0 u) ?_
+  rw [← ext0_EcE, hu]
+  funext c; simp [ext0]
+
+theorem trace_XlE_empty {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R))
+    (m : ℕ) (hm : n + 1 < m) : LinearMap.trace R _ (XlE X m) = 0 := by
+  rw [XlE, trace_opR]
+  exact Finset.sum_eq_zero fun i _ => absurd i.2 (by have := ones_le' i.1; omega)
+
 section Field
 
 variable {𝕜 : Type*} [Field 𝕜]
@@ -503,4 +672,105 @@ theorem ElE_surj {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 
   rw [← LinearMap.range_eq_top]
   exact Submodule.eq_top_of_finrank_eq hrank
 
+
+/-- **One step of the split**: on the upper half, the weight-`m` trace is the trace on the
+kernel of `E` plus the weight-`(m+1)` trace. -/
+theorem trace_stepE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)} (hX : WPE X)
+    (hc : X * EmE q n = EmE q n * X) (m : ℕ) (hm : n + 1 ≤ 2 * m + 1) :
+    LinearMap.trace _ _ (XlE X m) = trKE q X hX hc m + LinearMap.trace _ _ (XlE X (m + 1)) := by
+  exact trace_eq_trace_ker_add (XlE X m) (XlE X (m + 1)) (ElE q n m) (ElE_surj hq hqn m hm)
+    (ElE_comp_XlE q hX hc m) (ker_ElE_inv q hX hc m)
+
+/-! ## 8. The trace split -/
+
+
+/-- **The split on the upper half.** For `s ≤ r` with `r ≤ 2(r − s) + 1`,
+`T_{r−s}(X) = Σ_{j ≤ s} tr(X | ker E at weight r − j)`. -/
+theorem trace_upperE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)} (hX : WPE X)
+    (hc : X * EmE q n = EmE q n * X) :
+    ∀ s, s ≤ n + 1 → n + 1 ≤ 2 * (n + 1 - s) + 1 →
+      LinearMap.trace _ _ (XlE X (n + 1 - s))
+        = ∑ j ∈ Finset.range (s + 1), trKE q X hX hc (n + 1 - j) := by
+  intro s
+  induction s with
+  | zero =>
+    intro _ _
+    rw [Nat.sub_zero, trace_stepE hq hqn hX hc (n + 1) (by omega),
+      trace_XlE_empty X (n + 1 + 1) (by omega)]
+    simp
+  | succ s ih =>
+    intro hs hm
+    rw [trace_stepE hq hqn hX hc (n + 1 - (s + 1)) hm,
+      show n + 1 - (s + 1) + 1 = n + 1 - s by omega, ih (by omega) (by omega),
+      Finset.sum_range_succ _ (s + 1)]
+    ring
+
+
+/-- `E^{r−2m} : V_m → V_{r−m}` is bijective for `2m ≤ r`. -/
+theorem EcE_bij {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m ≤ n + 1) :
+    Function.Bijective (EcE q n m (n + 1 - 2 * m)) := by
+  have hinj := EcE_inj hq hqn m (n + 1 - 2 * m) (by omega)
+  have hdim : Module.finrank 𝕜 (St n m → 𝕜)
+      = Module.finrank 𝕜 (St n (m + (n + 1 - 2 * m)) → 𝕜) := by
+    rw [Module.finrank_fintype_fun_eq_card, Module.finrank_fintype_fun_eq_card, card_St, card_St,
+      show m + (n + 1 - 2 * m) = n + 1 - m by omega, Nat.choose_symm (by omega)]
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
+
+/-- **The lower half is isomorphic to the upper half**: `T_m(X) = T_{r−m}(X)` for `2m < r`. -/
+theorem trace_lowerE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)} (hX : WPE X)
+    (hc : X * EmE q n = EmE q n * X) (m : ℕ) (hm : 2 * m < n + 1) :
+    LinearMap.trace _ _ (XlE X m) = LinearMap.trace _ _ (XlE X (n + 1 - m)) := by
+  set k := n + 1 - 2 * m with hk
+  have hbij : Function.Bijective (EcE q n m k) := EcE_bij hq hqn m (by omega)
+  set e := LinearEquiv.ofBijective (EcE q n m k) hbij
+  have hconj : e.conj (XlE X m) = XlE X (m + k) := by
+    apply LinearMap.ext; intro y
+    obtain ⟨x, rfl⟩ := e.surjective y
+    rw [LinearEquiv.conj_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    show EcE q n m k (XlE X m x) = XlE X (m + k) (EcE q n m k x)
+    rw [← LinearMap.comp_apply, EcE_comp_XlE q hX hc m k, LinearMap.comp_apply]
+  have h := LinearMap.trace_conj' (XlE X m) e
+  rw [hconj] at h
+  rw [← h, show m + k = n + 1 - m by omega]
+
+/-- **The Schur–Weyl trace split** (`r = n + 1`, `[k]_q ≠ 0` for `1 ≤ k ≤ r`). For every
+weight-preserving `X` commuting with `E`,
+`tr(X | V_m) = Σ_{j ≤ min(m, r − m)} tr(X | W_{r,j})`, `W_{r,j} = ker E ∩ V_{r−j}`. -/
+theorem trace_splitE {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)} (hX : WPE X)
+    (hc : X * EmE q n = EmE q n * X) (m : ℕ) (hm : m ≤ n + 1) :
+    LinearMap.trace _ _ (XlE X m) = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1), trKE q X hX hc (n + 1 - j) := by
+  rcases Nat.lt_or_ge (2 * m) (n + 1) with h | h
+  · rw [trace_lowerE hq hqn hX hc m h, min_eq_left (by omega)]
+    have := trace_upperE hq hqn hX hc m (by omega) (by omega)
+    exact this
+  · rw [min_eq_right (by omega)]
+    have := trace_upperE hq hqn hX hc (n + 1 - m) (by omega) (by omega)
+    rwa [show n + 1 - (n + 1 - m) = m by omega] at this
+
+
 end Field
+
+/-! ## The weight-space trace -/
+
+/-- The trace of `X` on the weight space of states with `m` ones. -/
+noncomputable def TE {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R)) (m : ℕ) : R :=
+  ∑ u ∈ Finset.univ.filter (fun u : Fin (n + 1) → Fin 2 => ones u = m), ent X u u
+
+theorem TE_eq_trace {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R)) (m : ℕ) :
+    TE X m = LinearMap.trace R _ (XlE X m) := by
+  rw [TE, XlE, trace_opR]
+  exact Finset.sum_subtype _ (by simp) (fun u => ent X u u)
+
+/-- On an operator with kernel `M`, `TE` is the weight-space trace `T` of `RossoJonesGeneral`. -/
+theorem TE_opE {n : ℕ} (M : (Fin (n + 1) → Fin 2) → (Fin (n + 1) → Fin 2) → R) (m : ℕ) :
+    TE (opE M) m = T M m := by
+  rw [TE, ent_opE]; rfl
+
+theorem WPE_opE_iff {n : ℕ} (M : (Fin (n + 1) → Fin 2) → (Fin (n + 1) → Fin 2) → R) :
+    WPE (opE M) ↔ WP M := by
+  rw [WPE, ent_opE]; rfl
