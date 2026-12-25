@@ -1,0 +1,6 @@
+G positive definite for q>0: q**2 + 1 + q**(-2) (= delta^2 - 1 > 0), trace q + 1/q
+e0 G*e symmetric: True  eigenvalues of G*e: [(q**4 + 3*q**2 + 1)/q**2, 0]
+e1 G*e symmetric: True  eigenvalues of G*e: [(q**4 + 3*q**2 + 1)/q**2, 0]
+G*first(V) eigenvalues: [-(q**6 + 4*q**4 + 4*q**2 + sqrt(q**6 - 2*q**5 + 4*q**4 - 2*q**3 + 4*q**2 - 2*q + 1)*sqrt(q**6 + 2*q**5 + 4*q**4 + 2*q**3 + 4*q**2 + 2*q + 1) + 1)/(2*q**3), -(q**6 + 4*q**4 + 4*q**2 - sqrt(q**6 - 2*q**5 + 4*q**4 - 2*q**3 + 4*q**2 - 2*q + 1)*sqrt(q**6 + 2*q**5 + 4*q**4 + 2*q**3 + 4*q**2 + 2*q + 1) + 1)/(2*q**3)]
+max over sampled vector states and q of <v|G first(V)|v>: -2 (<= 0 expected)
+twist of spin 1/2 under delta>0: q^(3/2) > 0 (framing factor positive)

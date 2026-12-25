@@ -62,3 +62,14 @@ Probe: `computations/probes/muon_g2_2026_12_18/V6-positive-loop/`. Lean: `per_cu
   (Wave-14) and `LandauLevelsCyclotronDHVAAndAharonovBohmBridge.lean` (Wave-34) all take Schwinger's
   relation 2π a = α, or the QED series, as a hypothesis or input. None derives the one-loop
   coefficient from the braid representation. They do not change or simplify the no-gos here.
+
+## 7. Open and framed readouts: no graded cup sign (V7, 2026-12-25)
+
+Preregistered (`computations/probes/muon_g2_2026_12_18/V7-graded-cup/`). Lean:
+`GradedCupSignNoGo.lean`.
+- No nonzero cup is odd under any ℤ/2-grading (`cup_not_odd`).
+- Every functional that is non-negative on cups gives first(V) = −(q⁻¹e₀ + q e₁) ≤ 0
+  (`firstV_state_nonpos`). At δ ≥ 2 every positive state is non-negative on cups, because e = δ·p
+  with p a projection (Jones 1983).
+- Framing factors are positive. So the open, closed and framed readouts all give a non-positive
+  one-cup term. The open readout route is closed.
