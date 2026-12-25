@@ -583,6 +583,14 @@ def main() -> int:
     print(f"Max Crewther O2 / O3 / O4 residuals    : {fmt12(max_crewther_o2)} / {fmt12(max_crewther_o3)} / {fmt12(max_crewther_o4)}")
     print(f"All passed = {checks_ok}")
 
+    with mp.workdps(WORK_DPS):
+        f29w8_p1 = json.loads(
+            (_HERE / "qou-substrate-qcd-sumrules-and-axion-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar1_dis_sumrules_and_conformal_85dps"]
+        f29w8_K1_diff = abs((-mp.mpf(21) / 8 + 3 * mp.zeta(3)) - mp.mpf(f29w8_p1["K1_conformal_su3"]))
+        f29w8_SBj_diff = abs(dict(gA_arms)["QOU_borromean_Gq_m3_bare"] / 6 - mp.mpf(f29w8_p1["S_Bj_tree_QOU"]))
+        f29w8_max_diff = max(f29w8_K1_diff, f29w8_SBj_diff)
+
     data = {
         "metadata": {
             "wave": "Wave 27",
@@ -595,6 +603,13 @@ def main() -> int:
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/DISSumRulesAndCrewtherBridge.lean",
             "audit_doc": "docs/audits/2026-12-24-wave27-dis-sum-rules-bjorken-gls.md",
+        },
+        "f29_wave8_discrete_substrate_provenance": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+            "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+            "cross_cert_max_abs_diff": fmt12(f29w8_max_diff),
+            "tolerance": "1e-80",
+            "status": "certified_exact_su3_substrate_continuum_law",
         },
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_85dps": fmt85(q0),
@@ -658,6 +673,13 @@ def main() -> int:
             expected=mp.mpf(1),
             tolerance=mp.mpf("1e-12"),
             source="QOU.StandardModel.DISSumRulesAndCrewtherBridge.wave27_dis_sum_rules_and_crewther_package",
+        )
+        wb.add_assertion(
+            "F29 Wave 8 discrete-substrate DIS sum-rule and conformal Crewther K1 cross-certification",
+            computed=f29w8_max_diff,
+            expected=zero,
+            tolerance=mp.mpf("1e-80"),
+            source="QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge (qou-substrate-qcd-sumrules-and-axion-bridge.witness.json)",
         )
 
         for k_name, v_val in data.items():
