@@ -2,6 +2,7 @@ import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Which electric charges the two volume forms allow

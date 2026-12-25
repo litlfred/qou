@@ -279,16 +279,16 @@ theorem commute_rep {c : A} (hS : ∀ j, Commute c (D.S j : A))
   induction b using PresentedGroup.induction_on with
   | _ w =>
     induction w using FreeGroup.induction_on with
-    | one => simp
+    | one => erw [map_one]; exact Commute.one_right c
     | of j =>
       show Commute c (C.rep (σ j) : A)
       rw [rep_σ, Units.val_mul]
       exact (hS j).mul_right (hT j)
     | inv_of j ih =>
-      rw [map_inv, map_inv]
+      erw [map_inv, map_inv]
       exact ih.units_inv_right
     | mul x y hx hy =>
-      rw [map_mul, map_mul, Units.val_mul]
+      erw [map_mul, map_mul, Units.val_mul]
       exact hx.mul_right hy
 
 /-- A family of units whose images under jointly injective ring homomorphisms are cocycles is a
