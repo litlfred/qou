@@ -92,6 +92,15 @@
       "command": "python3 computations/q0_value_drift_audit.py --strict"
     },
     {
+      "id": "q0-declared-producer",
+      "node": "Task_Staleness",
+      "title": "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+      "mode": "strict",
+      "diff": false,
+      "setup": null,
+      "command": "python3 computations/audits/q0_declared_producer_ratchet.py --check"
+    },
+    {
       "id": "accuracy-scorecard",
       "node": "Task_Staleness",
       "title": "Observational accuracy scorecard drift & witness gate",
@@ -99,6 +108,42 @@
       "diff": false,
       "setup": null,
       "command": "python3 scripts/generate-accuracy-scorecard.py --check"
+    },
+    {
+      "id": "external-formula-strangler",
+      "node": "Task_Precision",
+      "title": "External-formula, published-fit & external-input strangler ratchet (F22-F30)",
+      "mode": "strict",
+      "diff": false,
+      "setup": null,
+      "command": "python3 scripts/external-formula-ratchet.py --check"
+    },
+    {
+      "id": "measured-literal",
+      "node": "Task_Precision",
+      "title": "Measured-literal value/data-flow audit (warn)",
+      "mode": "warn",
+      "diff": false,
+      "setup": null,
+      "command": "python3 scripts/measured-literal-audit.py"
+    },
+    {
+      "id": "cell-expansion",
+      "node": "Task_Staleness",
+      "title": "Cell-term expansion complete and current (warn)",
+      "mode": "warn",
+      "diff": false,
+      "setup": null,
+      "command": "python3 computations/cell_expansion/cell_expansion_qa.py"
+    },
+    {
+      "id": "cell-expansion-rerun",
+      "node": "Task_Staleness",
+      "title": "Cell-term producers reproduce their outputs (advisory)",
+      "mode": "advisory",
+      "diff": false,
+      "setup": null,
+      "command": "python3 computations/cell_expansion/cell_expansion_qa.py --rerun"
     },
     {
       "id": "liquid-placeholders",

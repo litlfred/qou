@@ -42,6 +42,39 @@
         "reviewed_sha": "ac88db44d3f18c724e304b4258161c88bfddec9a",
         "evidence": "Re-review after relabel C_SU(4) -> C_kink = |I|(|I|+4) = 4T(T+2) (not the SU(4) Casimir T(T+4) of (T,0,0); checked). Item 2 matches wignerSU4Casimir_decomp_and_alpha_invariance / _isobaric_beta_step / _step_strictly_exceeds_parabola unchanged; items 1,3,4 unchanged. Lean file + sibling compile rc=0, 0 sorry on merged head.",
         "notes": "Minor drift left (not blocking): refterm title of item 2 and the conjecture's last line still say 'Wigner SU(4) alpha-step invariance'; Lean docstrings of wignerSU4Casimir_isobaric_beta_step / _strictly_exceeds still say 'Cleared Wigner SU(4)'."
+      },
+      {
+        "field_hash": {
+          "md": "811738396aa3",
+          "ts": "85e2fbc4159e",
+          "lean": "bfd4707d5cb1",
+          "lean_statement": "0e24a3ef1a04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:26.254Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "548ecf178bf6",
+          "ts": "85e2fbc4159e",
+          "lean": "bfd4707d5cb1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

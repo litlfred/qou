@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tl-loop-weight-cocycle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tl-loop-weight-cocycle",
+  "kind": "proof",
+  "title": "Proof that the loop-weight cochain is a cocycle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-loop-weight-cocycle"
+  ],
+  "cites": [
+    "references/lopatkin2026"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle",
+  "text": "tl-loop-weight-cocycle-proof.md",
+  "provenance": "authored"
+}

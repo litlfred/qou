@@ -286,6 +286,22 @@
         "severity": "info",
         "evidence": "Narrative and Lean follow the same steps: energy of an all-negative word, its sign, the witness of two left-handed trefoils on the negative Hopf link with a two-component closure, and primeness of the trefoil from genus one and the plane-cut inequality g1+g2 <= g (GenusSum.lean, PrimeKnots.lean).",
         "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "96e8554dc98a",
+          "ts": "5854c9953f2b",
+          "lean": "5d06108c686b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

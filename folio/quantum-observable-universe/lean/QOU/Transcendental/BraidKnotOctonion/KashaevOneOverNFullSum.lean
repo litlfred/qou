@@ -25,7 +25,7 @@ Archimedean step: T2 abs_kashaev_sub_oneOverN_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 theorem abs_kashaev_sub_oneOverN_le {N W w : ℕ} (hN : 6 ≤ N) (hW : W ≤ 5 * N / 6)
     (hWN : 5 * N / 6 + W + 1 ≤ N) (hw2 : 2 * N ≤ 3 * w) (hwW : w ≤ 5 * N / 6 - W)

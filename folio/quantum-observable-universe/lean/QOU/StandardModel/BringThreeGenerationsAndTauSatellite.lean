@@ -202,7 +202,8 @@ theorem pure_cable_jsj_volume_and_unit_bend {F : Type*} [Field F]
   unfold satelliteJSJVolume
   rw [add_zero]
   refine ⟨rfl, ?_⟩
-  field_simp
+  rw [← sq]
+  exact div_self (pow_ne_zero 2 hvol)
 
 /-- **Universal Soma–Agol Satellite Forbidden-Gap Exclusion at Pole Order `k = 3`**:
     Over any ordered field `K`, if `202 / 100 < vol41 < 204 / 100`, `91 / 100 < catalanG`,
