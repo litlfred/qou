@@ -98,6 +98,9 @@ GATES = [
     g("half-power", "Half-powers of q only shrink (restate over Z[q^±1] where the elements are Laurent in q)",
       [PY, S + "half-power-audit.py", "--check"], "strict",
       because="owner ruling 2026-12-11: \"where can restate w/o q^½ do so\"; bean qou-ewqp, milestone qou-ifwe"),
+    g("proved-result-axiom", "Proved-here results rest on a sorry-free, axiom-clean Lean theorem (static: ref kind, own sorry, import-cone sorry/axiom/native_decide)",
+      [PY, S + "proved-result-axiom-audit.py", "--check"], "strict",
+      because="owner rulings 2026-11-27 (one non-constructive axiom, Coev, a class), 2026-11-28 (Lean with a human equivalent), 2026-12-07 (issue #13032)"),
     g("mathlibext-namespace", "MathlibExt files carry no QOU namespace",
       [PY, S + "mathlibext-namespace-audit.py", "--check"], "strict",
       because="owner ruling 2026-11-29, issue #10383"),
@@ -162,6 +165,9 @@ GATES = [
       sci("name", "block-copy"), "census", clean=r"^block-copy: 0 strong, 0 medium"),
     g("sibling-hypothesis", "Hypotheses that a sibling block proves (advisory)",
       sci("restatement", "sibling-hypothesis"), "census", clean=r"^sibling-hypothesis: 0 candidates"),
+    g("lean-ref", "Names of Lean declarations outside Lean (block lean.ref, glossary, schema, tags) resolve",
+      [PY, S + "lean-ref-check.py"], "census", clean=r"^block\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+0\s",
+      because="owner 2026-12-03, issue #11069 option A; was only run by site-step.sh"),
     g("dead-lean-pointer", "Content-block .lean pointing at a missing library file",
       [PY, S + "dead-lean-pointer-audit.py"], "census", clean=r"actionable mentions: 0\b"),
     g("root-coverage", "Library modules the QOU root does not import",
@@ -171,6 +177,8 @@ GATES = [
       [PY, S + "lean-duplicate-fqn-audit.py", "--verify", "--check-baseline"], "strict", needs="LEAN_PATH"),
     g("olean-staleness", "Modules whose olean is older than the source",
       [PY, S + "lean-olean-staleness-audit.py", "--strict"], "warn", needs="LEAN_PATH"),
+    g("proved-result-print-axioms", "#print axioms on every proved-here declaration (only propext, Classical.choice, Quot.sound allowed)",
+      [PY, S + "proved-result-axiom-audit.py", "--print-axioms"], "warn", needs="LEAN_PATH"),
 ]
 
 
