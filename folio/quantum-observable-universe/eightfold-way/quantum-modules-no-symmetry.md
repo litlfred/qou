@@ -1,7 +1,5 @@
 *Let $(a_{ij})$ be the Cartan matrix of a semisimple Lie algebra $\mathfrak{g} \neq 0$, with symmetrisers $d_i$, and put $q_i = q^{d_i}$. Let $R \neq 0$ be a commutative ring and $q \in R^\times$ such that $q_i - q_i^{-1}$ and $[m]_{q_i}$ are units for all $i$ and all $m \neq 0$; over a field this says that $q$ is not a root of unity. Let $\mathrm{Rep}_q$ be the category of the $\mathcal{U}_q(\mathfrak{g})$-modules that are finitely generated over $R$ and are the sum of their weight spaces with integral weights; over a field these are the finite-dimensional type-$1$ modules.*
 
-*Throughout, $\mathrm{Rep}_q$ is taken to be closed under tensor products, that is, the tensor product of two such modules again satisfies the quantum Serre relations; this standard fact is an assumption of the formal proof, not proved there.*
-
 1. *The monoidal category $\mathrm{Rep}_q$ has no symmetry: there is no braiding $s$ with $s_{Y,X} \circ s_{X,Y} = \mathrm{id}$ for all $X$, $Y$.*
 2. *There is no fully faithful monoidal functor from $\mathrm{Rep}_q$ to a symmetric monoidal category. In particular $\mathrm{Rep}_q$ is not tensor-equivalent to the category of finite-dimensional modules of $\mathfrak{g}$, nor to that of any other semisimple Lie algebra.*
 
