@@ -58,10 +58,10 @@ E_SI_NUM = 1602176634
 E_SI_DEN = 10**28
 M_E_MEV_STR = "0.51099895069"
 
-# Experimental / PDG / Hardy-Towner 2020 / Severijns 2023 comparison-boundary benchmarks
+# Experimental / PDG / HT2020 (PRC 102, 045501) / Severijns 2023 comparison-boundary benchmarks
 GA_PDG2024_STR = "1.2754"
 GA_PDG2024_SIG_STR = "0.0013"
-HT2020_TWO_FT_S = "6144.48"        # 2 * 3072.24 s (Hardy & Towner 2020 PRC 102, 045501)
+HT2020_TWO_FT_S = "6144.48"        # 2 * 3072.24 s (HT2020 PRC 102, 045501)
 HT2020_TWO_FT_SIG_S = "3.70"
 SEV2023_FT0_MIRROR_S = "6138.7"    # Severijns et al. (2023) PRC 107, 015502 5-mirror world average
 SEV2023_FT0_MIRROR_SIG_S = "11.1"
@@ -142,8 +142,8 @@ def _load_upstream_inputs() -> dict[str, str]:
         "V_us_stage3A": s3a["V_us"],
         "V_ub_stage3A": s3a["V_ub"],
         "V_ud_stage3B": s3b["V_ud"],
-        "Delta_R_V_qou_weinberg_ln3": s3a_arms["qou_arm1_weinberg_ln3"]["Delta_R_V"],
-        "Delta_R_V_qou_sector5": s3a_arms["qou_arm0_sector5_sharp"]["Delta_R_V"],
+        "Ft_pred_qou_weinberg_ln3_s": s3a_arms["qou_arm1_weinberg_ln3"]["Ft_pred_s"],
+        "Ft_pred_qou_sector5_s": s3a_arms["qou_arm0_sector5_sharp"]["Ft_pred_s"],
         "two_Ft_bar_Stage3A_Weinberg_s": tr["superallowed_anchor_2Ftbar"]["two_Ft_bar_Stage3A_Weinberg_s"],
         "Ft_bar_Stage3A_Sector5_s": tr["superallowed_anchor_2Ftbar"]["Ft_bar_Stage3A_Sector5_s"],
         "g_A_cloudy_bag_18924": cb["correlation_arms"]["qou_full_zero_fit_CB_gA_mu_A1"]["g_A_over_g_V"],
@@ -171,8 +171,9 @@ def _mp_crosscheck(up: dict[str, str], arb_vals: dict[str, arb]) -> arb:
         ft_41sc_c = two_ft_qou / (1 + mp.mpf("1.0243") * (q_ll2 * ga_pdg)**2 * (mp.mpf(9) / 7))
 
         gf = mp.mpf(up["G_F_custodial_sigma_minus_1"])
-        drv_w = mp.mpf(up["Delta_R_V_qou_weinberg_ln3"])
-        vud_sev23_w = mp.sqrt(k_val / (gf**2 * (1 + drv_w) * mp.mpf(SEV2023_FT0_MIRROR_S)))
+        vud_3a_m = mp.mpf(up["V_ud_stage3A"])
+        one_plus_rv_w = k_val / (2 * gf**2 * vud_3a_m**2 * mp.mpf(up["Ft_pred_qou_weinberg_ln3_s"]))
+        vud_sev23_w = mp.sqrt(k_val / (gf**2 * one_plus_rv_w * mp.mpf(SEV2023_FT0_MIRROR_S)))
 
         wsum = mp.mpf(0)
         wx = mp.mpf(0)
@@ -419,20 +420,24 @@ def main() -> int:
     pull_sev23_vs_2Ft_ht = (ft0_sev23 - two_ft_ht) / (s_ft0_sev23**2 + arb(HT2020_TWO_FT_SIG_S)**2).sqrt()
     pull_qou_2Ft_vs_sev23 = (two_ft_qou - ft0_sev23) / s_ft0_sev23
 
-    drv_specs = {
-        "ext_sgpr2018_dispersion": (arb("0.02467"), arb("0.00022")),
-        "ext_sev2023_adopted": (arb("0.02454"), arb("0.00019")),
-        "qou_weinberg_ln3": (arb(up["Delta_R_V_qou_weinberg_ln3"]), arb("0.00022")),
-        "qou_sector5_sharp": (arb(up["Delta_R_V_qou_sector5"]), arb("0.00022")),
+    one_plus_rv_w = k_val / (2 * gf**2 * vud_3a**2 * arb(up["Ft_pred_qou_weinberg_ln3_s"]))
+    one_plus_rv_s5 = k_val / (2 * gf**2 * vud_3a**2 * arb(up["Ft_pred_qou_sector5_s"]))
+    rv_w = one_plus_rv_w - 1
+    rv_s5 = one_plus_rv_s5 - 1
+    s_rv_qou_spread = abs(rv_w - rv_s5) / 2
+
+    qou_rad_specs = {
+        "qou_weinberg_ln3": (rv_w, s_rv_qou_spread),
+        "qou_sector5_sharp": (rv_s5, s_rv_qou_spread),
     }
 
     mirror_vud_arms: dict[str, Any] = {}
     vud_sev23_weinberg_save = arb(0)
-    for arm_name, (drv, s_drv) in drv_specs.items():
-        vud_hs19 = (k_val / (gf**2 * (1 + drv) * ft0_hs19_wmean)).sqrt()
-        s_vud_hs19 = vud_hs19 * arb(1) / 2 * ((ft0_hs19_wsigma / ft0_hs19_wmean)**2 + (s_drv / (1 + drv))**2).sqrt()
-        vud_sev23 = (k_val / (gf**2 * (1 + drv) * ft0_sev23)).sqrt()
-        s_vud_sev23 = vud_sev23 * arb(1) / 2 * ((s_ft0_sev23 / ft0_sev23)**2 + (s_drv / (1 + drv))**2).sqrt()
+    for arm_name, (rv_qou, s_rv) in qou_rad_specs.items():
+        vud_hs19 = (k_val / (gf**2 * (1 + rv_qou) * ft0_hs19_wmean)).sqrt()
+        s_vud_hs19 = vud_hs19 * arb(1) / 2 * ((ft0_hs19_wsigma / ft0_hs19_wmean)**2 + (s_rv / (1 + rv_qou))**2).sqrt()
+        vud_sev23 = (k_val / (gf**2 * (1 + rv_qou) * ft0_sev23)).sqrt()
+        s_vud_sev23 = vud_sev23 * arb(1) / 2 * ((s_ft0_sev23 / ft0_sev23)**2 + (s_rv / (1 + rv_qou))**2).sqrt()
         pull_3a = (vud_3a - vud_sev23) / s_vud_sev23
         pull_3b = (vud_3b - vud_sev23) / s_vud_sev23
         pull_fermi = (vud_sev23 - arb(HT2020_VUD_FERMI)) / (s_vud_sev23**2 + arb(HT2020_VUD_FERMI_SIG)**2).sqrt()
@@ -441,7 +446,7 @@ def main() -> int:
         if arm_name == "qou_weinberg_ln3":
             vud_sev23_weinberg_save = vud_sev23
         mirror_vud_arms[arm_name] = {
-            "Delta_R_V": _fmt_short(drv, 10),
+            "qou_rad_corr_rV": _fmt_short(rv_qou, 10),
             "Vud_mirror_HS19_5quintet": _fmt_short(vud_hs19, 8),
             "sigma_Vud_HS19": _fmt_short(s_vud_hs19, 6),
             "Vud_mirror_Sev23": _fmt(vud_sev23),
@@ -540,7 +545,7 @@ def main() -> int:
             "mirror_T_half_Sev2023": f"{SEV2023_VUD_MIRROR}({SEV2023_VUD_MIRROR_SIG.split('.')[-1]})",
             "free_neutron_Sev2023": f"{SEV2023_VUD_NEUTRON}({SEV2023_VUD_NEUTRON_SIG.split('.')[-1]})",
         },
-        "mirror_Vud_by_DeltaRV_arm": mirror_vud_arms,
+        "mirror_Vud_by_qou_rad_corr_arm": mirror_vud_arms,
     })
 
     wb.add_data("precision_and_t2_certification", {
@@ -571,7 +576,7 @@ def main() -> int:
             bool(
                 abs(arb(mirror_vud_arms["qou_weinberg_ln3"]["pull_Bring_Stage3A_vs_mirror_sigma"])) < arb("0.5")
                 and abs(arb(mirror_vud_arms["qou_weinberg_ln3"]["pull_Bring_Stage3B_vs_mirror_sigma"])) < arb("0.5")
-                and abs(arb(mirror_vud_arms["ext_sgpr2018_dispersion"]["pull_Bring_Stage3A_vs_mirror_sigma"])) < arb("0.5")
+                and abs(arb(mirror_vud_arms["qou_sector5_sharp"]["pull_Bring_Stage3A_vs_mirror_sigma"])) < arb("0.5")
             ),
         ),
         (

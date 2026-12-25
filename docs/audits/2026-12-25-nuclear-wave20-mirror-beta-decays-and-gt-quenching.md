@@ -70,14 +70,12 @@ Across all 11 mirror transitions (`n, 3H, 15O, 17F, 19Ne, 21Na, 29P, 35Ar, 37K, 
 
 ### Direct Mirror $|V_{ud}|_{\mathrm{mirror}}$ Closure with Custodial $\sigma = -1$ $G_F$ (`#18946`)
 
-| $\Delta_R^V$ Arm | $\Delta_R^V$ | $|V_{ud}|_{\mathrm{mirror}}$ (Sev23) | Pull vs Bring Stage 3A (`0.974133`) | Pull vs Bring Stage 3B (`0.974196`) | First-Row Unitarity ($|V_{ud}|_{\mathrm{mir}}^2 + |V_{us}|_{\mathrm{3A}}^2 + |V_{ub}|_{\mathrm{3A}}^2$) |
+| Pure-QOU Radiative Arm | $r_V^{\mathrm{QOU}}$ | $|V_{ud}|_{\mathrm{mirror}}$ (Sev23) | Pull vs Bring Stage 3A (`0.974133`) | Pull vs Bring Stage 3B (`0.974196`) | First-Row Unitarity ($|V_{ud}|_{\mathrm{mir}}^2 + |V_{us}|_{\mathrm{3A}}^2 + |V_{ub}|_{\mathrm{3A}}^2$) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| SGPR 2018 (dispersion) | `0.02467` | **`0.974127(887)`** | **`+0.006σ`** | `+0.078σ` | **`0.999989`** |
-| Severijns 2023 adopted | `0.02454` | **`0.974189(885)`** | **`-0.063σ`** | **`+0.008σ`** | `1.000109` |
-| **QOU Weinberg $\ln 3$** | **`0.024522`** | **`0.974197(887)`** | **`-0.073σ`** | **`-0.0014σ`** | `1.000126` |
-| QOU Sector-5 sharp | `0.023976` | `0.974457(887)` | `-0.365σ` | `-0.294σ` | `1.000632` |
+| **QOU Weinberg $\ln 3$** | **`0.024522`** | **`0.974197(890)`** | **`-0.072σ`** | **`-0.0014σ`** | **`1.000126`** |
+| QOU Sector-5 sharp | `0.023976` | `0.974457(891)` | `-0.364σ` | `-0.293σ` | `1.000632` |
 
-All three independent nuclear/hadronic $|V_{ud}|$ sectors — pure Fermi `0.97373(31)`, $T=1/2$ mirrors `0.97419(89)`, and free neutron `0.97434(64)` — converge cleanly around QOU's Bring-curve CKM predictions (`0.974133` / `0.974196`), with the mirror sector hitting Bring-curve Stage 3A/3B within **`0.001σ–0.073σ`** and first-row unitarity `0.999989`!
+All three independent nuclear/hadronic $|V_{ud}|$ sectors — pure Fermi `0.97373(31)`, $T=1/2$ mirrors `0.97419(89)`, and free neutron `0.97434(64)` — converge cleanly around QOU's Bring-curve CKM predictions (`0.974133` / `0.974196`), with the pure-QOU mirror sector hitting Bring-curve Stage 3A/3B within **`0.0014σ–0.072σ`** and first-row unitarity `1.000126` (zero external F25 radiative-correction inputs)!
 
 ---
 
