@@ -342,7 +342,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         m_e_mev, _ = _codata_mpf("electron mass energy equivalent in MeV")
         r_pe, _ = _codata_mpf("proton-electron mass ratio")
         m_p_mev = m_e_mev * r_pe
-        dm_exp_mev, _ = _codata_mpf("neutron-proton mass difference energy equivalent in MeV")
+        dm_exp_mev, dm_exp_unc_mev = _codata_mpf("neutron-proton mass difference energy equivalent in MeV")
         alpha_codata, _ = _codata_mpf("fine-structure constant")
 
         bs = json.loads(
@@ -567,6 +567,51 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "under Type-B q_0 and +0.52 meV under alpha_EM, and sits 50x-5000x below uncomputed "
                     "O(alpha/(2pi)) / OPE / inelastic continuum scales (no ad-hoc tuning)."
                 ),
+            },
+            "comparison_boundary_experimental": {
+                "policy": (
+                    "Experimental free-neutron lifetime (bottle & beam), superallowed 0+ -> 0+ Ft average, "
+                    "CODATA 2022 neutron-proton mass splitting, and Wilkinson recoil/weak-magnetism shift "
+                    "strictly isolated at the post-prediction comparison boundary; never fitted into QOU formulas."
+                ),
+                "role": "experimental_comparison_target_only",
+                "targets": {
+                    "neutron_lifetime_bottle_pdg2024": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_tau_n_bottle_s"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_tau_n_bottle_unc_s"],
+                        "unit": "s",
+                        "citation": "PDG 2024 bottle average (Navas et al., Phys. Rev. D 110, 030001; anchored by UCNtau Collaboration, Gonzalez et al. 2021, Phys. Rev. Lett. 127, 162501: 877.75 +/- 0.28_stat +0.22/-0.16_syst s)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "neutron_lifetime_beam_pdg2024": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_tau_n_beam_s"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_tau_n_beam_unc_s"],
+                        "unit": "s",
+                        "citation": "PDG 2024 cold-neutron beam average (Yue et al. 2013, Phys. Rev. Lett. 111, 222501)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "superallowed_0plus_Ft_HT2020": {
+                        "value": COMPARISON_BOUNDARY["hardy_towner2020_ft_s"],
+                        "uncertainty": COMPARISON_BOUNDARY["hardy_towner2020_ft_unc_s"],
+                        "unit": "s",
+                        "citation": "Hardy & Towner (2020), Phys. Rev. C 102, 045501",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "neutron_proton_mass_splitting_codata2022": {
+                        "value": fmt(dm_exp_mev, 15),
+                        "uncertainty": fmt(dm_exp_unc_mev, 8),
+                        "unit": "MeV",
+                        "citation": "CODATA 2022 (neutron-proton mass difference energy equivalent in MeV)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "wilkinson1982_recoil_weak_magnetism_shift": {
+                        "value": COMPARISON_BOUNDARY["wilkinson1982_recoil_wm_shift"],
+                        "uncertainty": "0.00010",
+                        "unit": "dimensionless",
+                        "citation": "Wilkinson (1982), Nucl. Phys. A 377, 474",
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
             },
         }
 
