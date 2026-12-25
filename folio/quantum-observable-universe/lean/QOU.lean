@@ -12590,3 +12590,4 @@ import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
+import QOU.StandardModel.HadronicTauDecayRTauBridge
