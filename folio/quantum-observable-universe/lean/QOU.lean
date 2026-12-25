@@ -345,6 +345,8 @@ import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Core.HeckeDirectLimitAlgebra
+import QOU.Core.HoneycombGaplessAlgebra
+import QOU.Core.GrapheneUniversalConductance
 import QOU.Core.HydrogenFineStructureJOnly
 import QOU.Core.HydrogenRadialMoments
 import QOU.Nuclear.AlphaHolePair
@@ -5036,6 +5038,7 @@ import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
 import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.StandardModel.StrongCPTextureAndRadiativeShape
+import QOU.StandardModel.StrongCPFluxPremise
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.StandardModel.Su2Generators
 import QOU.StandardModel.Su3StructureConstants
@@ -12814,6 +12817,7 @@ import QOU.StandardModel.F7N70BringTrilogarithmUnification
 import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
 import QOU.StandardModel.N28HSvsBMBimoduleAndBianchiSelection
 import QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge
+import QOU.StandardModel.F10ChargeRuleFreedom
 import QOU.StandardModel.F26GravitationalCouplingFeffermanBridge
 import QOU.StandardModel.F18UVDimensionSixMicroscopicMatching
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
