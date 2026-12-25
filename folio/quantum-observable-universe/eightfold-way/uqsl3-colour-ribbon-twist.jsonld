@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-ribbon-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uqsl3-colour-ribbon-twist",
+  "kind": "proposition",
+  "title": "The quantum group of the colour triple and its ribbon twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "quantum-group",
+    "ribbon-twist"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3.ribbon_twist",
+  "text": "uqsl3-colour-ribbon-twist.md",
+  "provenance": "authored"
+}

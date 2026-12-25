@@ -18,11 +18,10 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-muon-n5-connector-and-frechet",
   "cites": [
+    "references/wenzl1988",
+    "references/jones1987",
     "references/codata2022",
-    "references/rozansky1995",
-    "references/rozansky1997",
-    "references/manin-marcolli2002",
-    "references/ohtsuki2016"
+    "references/manin-marcolli2002"
   ],
   "tags": [
     "muon-mass",
