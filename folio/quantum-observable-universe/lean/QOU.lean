@@ -5012,6 +5012,7 @@ import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
@@ -5030,6 +5031,7 @@ import QOU.StandardModel.GWChirpMassPetersMathewsAndTidalBridge
 import QOU.StandardModel.BlackHoleThermoQNMAndN28RingdownBridge
 import QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge
 import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
+import QOU.StandardModel.BCSSuperconductivityAndAbrikosovBridge
 import QOU.StandardModel.StellarFusionGamowPeakAndHoyleBridge
 import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
@@ -12657,3 +12659,4 @@ import QOU.StandardModel.RareBsMuMuAndBToXsGammaFCNCBridge
 import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
 
 import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
+import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
