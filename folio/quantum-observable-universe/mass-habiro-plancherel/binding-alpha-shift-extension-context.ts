@@ -6,7 +6,7 @@ export default remark({
     "Setting, candidate invariants, and open problems for the $A \\ge 3$ binding extension",
   interprets: "rem:binding-alpha-shift-extension",
   tags: ["binding", "alpha-shift", "torus-knot", "reeb-phase", "open-math"],
-  uses: ["rem:binding-alpha-shift-extension"],
+  uses: ["rem:binding-alpha-shift-extension", "conj:magic-A-binding-formula"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - [`em-coupling-bring-zero-mode`](#conj:em-coupling-bring-zero-mode)\n  for $1/\\alpha_{\\rm EM}$ (genus-4 Bring pair $\\{T(2, 9), T(3, 5)\\}$);" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Lean target: a theorem deriving $(p_A, k_A)$ from a Hecke-\ntrace minimisation principle, analogous to the still-open meson\nforce-carrier derivation at `rem:meson-color-tube-uniqueness`." },

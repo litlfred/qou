@@ -23,6 +23,7 @@ theorem spectralCorrection_eq (q : ℝ) :
     spectralCorrection q =
       let h := q - 1 / q
       let hbar_sq := ((q - 1) / q) ^ 2
-      Real.arccos (1 - 3 * h ^ 4 / 2 - h ^ 6 / 2) / (8 * hbar_sq) := rfl
+      Real.arccos (1 - 3 * h ^ 4 / 2 - h ^ 6 / 2) / (8 * hbar_sq) := by
+  simp only [spectralCorrection, spectralCosArg_eq]
 
 end QOU.BraidKnot.DeltaLambdaSignRule

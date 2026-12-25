@@ -69,7 +69,12 @@ theorem carrier_coeff_product_qInt (hs : HeckeScalars K) (hh : hs.q - hs.qi ≠ 
       (hs.q - hs.qi) ^ 3 * (balQ hs.q hs.qi 4 * balQ hs.q hs.qi 6 * balQ hs.q hs.qi 8) := by
   rw [carrier_coeff_product hs]
   unfold balQ
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(hs.q - hs.qi)^3*(hs.q + hs.qi)^3*(hs.q^2 + hs.qi^2)^2*(hs.q^4
+      + hs.qi^4)*(hs.q^2 - hs.q*hs.qi + hs.qi^2)*(hs.q^2 + hs.q*hs.qi
+      + hs.qi^2)*(hs.q^2*(hs.q - hs.qi)⁻¹^2 - 2*hs.q*hs.qi*(hs.q - hs.qi)⁻¹^2
+      + hs.q*(hs.q - hs.qi)⁻¹ + hs.qi^2*(hs.q - hs.qi)⁻¹^2 - hs.qi*(hs.q - hs.qi)⁻¹
+      + 1)) * (mul_inv_cancel₀ hh)
 
 end CarrierProductField
 
@@ -101,7 +106,7 @@ theorem surfaceRuleP_em {p : K} (hp : p ≠ 0) :
     surfaceRuleZeroModeP p 4 = bringZeroModeValueP p := by
   unfold surfaceRuleZeroModeP firstBettiP gaussBonnetAreaP bringZeroModeValueP
   simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  field_simp [hp]
+  rw [div_eq_div_iff (by norm_num [hp]) (by norm_num [hp])]
   ring
 
 theorem carrierRuleP_em {p : K} (hp : p ≠ 0) :
@@ -110,7 +115,7 @@ theorem carrierRuleP_em {p : K} (hp : p ≠ 0) :
   rw [emCarrier_genera.1, emCarrier_genera.2]
   unfold carrierRuleZeroModeP gaussBonnetAreaP
   push_cast
-  field_simp [hp]
+  rw [div_eq_div_iff (by norm_num [hp]) (by norm_num [hp])]
   ring
 
 theorem carrierRuleP_em_ne {p : K} (hp : p ≠ 0) :
@@ -212,8 +217,8 @@ theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStri
     nlinarith
   have hα : αloop ≠ 0 := hαpos.ne'
   have hinv : 1 / αloop = Nv := by
-    field_simp
-    linarith
+    rw [div_eq_iff hα]
+    linear_combination -hsc
   refine ⟨hαpos, ?_⟩
   unfold IsElectroweakVevFixedPointP ewFixedPointConstP
   rw [Ring.inverse_eq_inv', ← one_div, hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]

@@ -15,7 +15,7 @@ $\Delta^{++}\ (uuu)$, $\Delta^{-}\ (ddd)$ and $\Omega^{-}\ (sss)$.  The
 remaining seven states fill the edges and the centre, with
 $\Sigma^{*0}\ (uds)$ at the centre:
 
-| State | Content | $I_3$ | $Y$ |
+| State | Content | $I_3$ | $Y_s$ |
 |---|---|---|---|
 | $\Delta^{++}$ | $uuu$ | $+3/2$ | $+1$ |
 | $\Delta^{+}$ | $uud$ | $+1/2$ | $+1$ |
