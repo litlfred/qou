@@ -352,9 +352,6 @@
   "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/MmuR9V9Closure.lean": {
-   "stage": 4
-  },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
    "stage": 4
   },
@@ -1456,6 +1453,9 @@
   "QOU/Core/RibbonPantBernKosowerGluonVertex.lean": {
    "stage": 4
   },
+  "QOU/Core/RileyFigureEightCoverEnd.lean": {
+   "stage": 3
+  },
   "QOU/Core/RileyIdealTriangulations.lean": {
    "stage": 4
   },
@@ -2203,6 +2203,9 @@
   "QOU/MassTheory/CouplerChartCancellation.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/CoxeterLengthFiltration.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/CyclotomicJets.lean": {
    "stage": 4
   },
@@ -2569,6 +2572,12 @@
   "QOU/MassTheory/OcneanuCoherentTower.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/OperatorSelectionStrongDuality.lean": {
+   "stage": 3
+  },
+  "QOU/MassTheory/OperatorSelectionWeakDuality.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/OwnSectorFromWeightGrading.lean": {
    "stage": 4
   },
@@ -2667,6 +2676,9 @@
   },
   "QOU/MassTheory/StaticChargeTermNP.lean": {
    "stage": 4
+  },
+  "QOU/MassTheory/TLTraceFormIndefinite.lean": {
+   "stage": 3
   },
   "QOU/MassTheory/TMCorrespondence.lean": {
    "stage": 4
@@ -3649,6 +3661,9 @@
   "QOU/Nuclear/ModularDoubleReciprocity.lean": {
    "stage": 4
   },
+  "QOU/Nuclear/ModularLevelWeight.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/MonodromyTraceInvariance.lean": {
    "stage": 3
   },
@@ -3783,6 +3798,9 @@
   },
   "QOU/Nuclear/QValueNoCurrentInsertion.lean": {
    "stage": 4
+  },
+  "QOU/Nuclear/QuartetSingletClosure.lean": {
+   "stage": 3
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "stage": 4
@@ -4144,6 +4162,12 @@
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
    "stage": 4
   },
+  "QOU/StandardModel/BurauTwoBlockEnd.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/BurauTwoBlockKernelEnd.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/CSGramKappaAlgebraic.lean": {
    "stage": 4
   },
@@ -4226,6 +4250,9 @@
    "stage": 3
   },
   "QOU/StandardModel/GaugeCommutantOperatorTensor.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/GaugeHeckeBraidThreeFaithful.lean": {
    "stage": 3
   },
   "QOU/StandardModel/GaugeHeckeHookExteriorBurau.lean": {
