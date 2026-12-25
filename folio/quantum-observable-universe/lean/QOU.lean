@@ -12583,3 +12583,4 @@ import QOU.Nuclear.FissionBarriersAndFissilityLimit
 import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
+import QOU.StandardModel.FTableMasterFrontierBridge
