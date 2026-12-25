@@ -182,6 +182,30 @@ lemma mem_prev_of_sig_eq_zero (hF : IsFiltration F) {i : ℕ} (a : F i)
     QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at h1
   simpa using h1
 
+/-- Conversely, elements of `F (i - 1)` have zero symbol in degree `i`. -/
+lemma sig_eq_zero_of_mem_prev (hF : IsFiltration F) {i : ℕ} (a : F i) (h : a.1 ∈ prev F i) :
+    sig hF i a = 0 := by
+  refine LinearMap.ext fun x => funext fun k => ?_
+  rw [sig_apply, LinearMap.zero_apply, Pi.zero_apply]
+  split_ifs with hik
+  · induction (x (k - i)) using QuotientAddGroup.induction_on with
+    | H y =>
+      rw [mulMap_mk, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
+      show a.1 * y.1 ∈ prev F k
+      cases i with
+      | zero =>
+        have : a.1 = 0 := (AddSubgroup.mem_bot).1 h
+        simp [this, prev]
+      | succ n =>
+        obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+        have hm := hF.mul_mem (show a.1 ∈ F n from h) y.2
+        exact hF.mono (show n + (k' + 1 - (n + 1)) ≤ k' by omega) hm
+  · rfl
+
+lemma sig_congr (hF : IsFiltration F) {i i' : ℕ} (h : i = i') (a : F i) (a' : F i')
+    (ha : a.1 = a'.1) : sig hF i a = sig hF i' a' := by
+  subst h; rw [Subtype.ext ha]
+
 /-- The set of all symbols. -/
 def symbols (hF : IsFiltration F) : Set (Module.End ℤ (M F)) :=
   {T | ∃ j, ∃ a : F j, sig hF j a = T}
