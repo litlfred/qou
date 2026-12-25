@@ -1,0 +1,16 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:sweedler-frobenius-nakayama",
+  title: "Sweedler's algebra is Frobenius, symmetric only up to its Nakayama automorphism",
+  lean: { ref: "qou:QOU.LiftingDescent.Sweedler.frob_mul_eq_frob_mul_nakayama",
+    validation: "not_checked",
+  },
+  uses: ["prop:sweedler-hopf-algebra", "prop:sweedler-noncommutative-jet"],
+  cites: ["larson-sweedler1969", "taft1971"],
+  proofs: ["prf:sweedler-frobenius-nakayama"],
+  tags: ["frobenius-algebra", "sweedler-algebra", "nakayama-automorphism"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "New block for a TwistedFrobeniusHopf Lean module with no block (bean qou-j1fx, epic qou-qm2d); written in the style of the U_q(sl2) sample (PR 19426). The module has no sorry and no axiom. Module: lean/TwistedFrobeniusHopf/SweedlerFrobenius.lean." },
+  ],
+});
