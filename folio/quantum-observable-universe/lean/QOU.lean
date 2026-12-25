@@ -12670,3 +12670,5 @@ import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
 
 import QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
+
+import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
