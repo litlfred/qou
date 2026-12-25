@@ -159,6 +159,7 @@ export default chapter({
         "su2-level-four-conformal-embedding",
         "su2-level-four-conformal-embedding-proof",
         "flavour-colour-object-gates-blind",
+        "flavour-colour-object-gates-blind-proof",
         "eightfold-open-problems",
       ],
     }),
