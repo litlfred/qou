@@ -189,8 +189,8 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
-        f3_w = load_json(
-            "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"
+        ir_w = load_json(
+            "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json"
         )["data"]
         gA_w = load_json(
             "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json"
@@ -226,7 +226,7 @@ def main() -> None:
         V_ud_3A = mp.mpf(ckm_by_id["stage3_wave15_ribbon_framed_ad"]["V_ud"])
         V_ud_3B = mp.mpf(ckm_by_id["stage3_wave15_asym_iwahori_ad"]["V_ud"])
         dRV_wein = mp.mpf(
-            f3_w["low_q2_f3_arms"]["arm1_weinberg_va_two_pole_ln3"]["Delta_R_V_shared_g"]
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_total"]
         )
 
         # #18963 pion lifetime & charge radius
@@ -453,7 +453,7 @@ def main() -> None:
         wb.add_parameter("alpha_em_inv_form_c_bloch_b3", fmt(alpha_inv_form_c, 80))
         wb.add_parameter("G_F_custodial_sigma_minus_1_GeV_inv2", fmt(G_F_GeV, 85))
         wb.add_parameter("V_ud_Stage3A_ribbon_framed", fmt(V_ud_3A, 85))
-        wb.add_parameter("Delta_R_V_Weinberg_two_pole", fmt(dRV_wein, 20))
+        wb.add_parameter("delta_rv_QOU_inner_radiative", fmt(dRV_wein, 20))
         wb.add_parameter("g_A_cloudy_bag_borromean_m3", fmt(g_A_cb, 15))
         wb.add_parameter("mu_V_cloudy_bag_2body", fmt(mu_V_cb, 15))
         wb.add_parameter("r2_pi_KSRF_ChLog_fm2", fmt(r2_pi_qou_fm2, 15))
@@ -589,7 +589,7 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
-                    "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+                    "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
                     "computations/standard_model/pion-anomaly-decays-scattering.witness.json",
                 ],

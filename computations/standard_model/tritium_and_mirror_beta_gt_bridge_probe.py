@@ -182,6 +182,9 @@ def main() -> None:
         ckm_w = load_json(
             "computations/standard_model/bring-curve-ckm-closure.witness.json"
         )["data"]
+        ir_w = load_json(
+            "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json"
+        )["data"]
         f25_w = load_json(
             "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json"
         )["data"]
@@ -219,7 +222,7 @@ def main() -> None:
         )
         sec_per_julian_year = mp.mpf("31557600")  # 365.25 * 86400 s
 
-        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, and QOU chiral-VMD superallowed anchor
+        # Electroweak inputs: custodial sigma=-1 G_F, Stage 3A/3B V_ud, first-principles QOU delta_rv & FCC delta_C
         G_F_cust = mp.mpf(
             vev_w["fixed_point_solutions_85dps"]["sigma_minus_1_custodial_SU2R"][
                 "G_F_GeV_inv2"
@@ -231,9 +234,12 @@ def main() -> None:
         V_ud_3A = mp.mpf(ckm_by_id["stage3_wave15_ribbon_framed_ad"]["V_ud"])
         V_ud_3B = mp.mpf(ckm_by_id["stage3_wave15_asym_iwahori_ad"]["V_ud"])
 
-        qou_sa_anchor = f25_w["qou_superallowed_anchor_85dps"]
-        dRV_wein = mp.mpf(qou_sa_anchor["qou_chiral_vmd_weinberg_ln3"])
-        dRV_sec5 = mp.mpf(qou_sa_anchor["qou_chiral_vmd_sector5_sharp"])
+        dRV_wein = mp.mpf(
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_total"]
+        )
+        dRV_sec5 = mp.mpf(
+            ir_w["inner_radiative_delta_rv_qou_85dps"]["delta_rv_QOU_2L_GLS"]
+        )
 
         # Per-transition QOU FCC Coulomb isospin-breaking delta_C^QOU(Z, A) for 6-member mirror tower
         mirror_fcc_dC_by_name = {
@@ -789,6 +795,7 @@ def main() -> None:
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                     "computations/standard_model/bring-curve-ckm-closure.witness.json",
+                    "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
                     "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json",
                     "computations/standard_model/np-two-sector-pathway-a.witness.json",
                     "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",

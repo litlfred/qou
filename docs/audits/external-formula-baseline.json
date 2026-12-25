@@ -1,12 +1,12 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 98,
-  "total_tag_hits": 121,
+  "total_files": 96,
+  "total_tag_hits": 117,
   "counts_by_f_id": {
     "F23": 13,
     "F24": 3,
-    "F25": 11,
+    "F25": 7,
     "F26": 13,
     "F27": 2,
     "F29": 64,
@@ -210,14 +210,10 @@
       "F29"
     ],
     "computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py": [
-      "F25",
       "F29"
     ],
     "computations/standard_model/n47_two_yukawa_fcc_equilibrium_attack_probe.py": [
       "F29"
-    ],
-    "computations/standard_model/neutrino_scattering_cevns_and_ibd_bridge_probe.py": [
-      "F25"
     ],
     "computations/standard_model/neutron_lifetime_pathway_a_closure_probe.py": [
       "F25"
@@ -235,7 +231,6 @@
       "F29"
     ],
     "computations/standard_model/pion_beta_cvc_and_weak_magnetism_bridge_probe.py": [
-      "F25",
       "F29"
     ],
     "computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py": [
@@ -307,9 +302,6 @@
     ],
     "computations/standard_model/top_width_goldstone_equivalence_and_no_toponium_probe.py": [
       "F29"
-    ],
-    "computations/standard_model/tritium_and_mirror_beta_gt_bridge_probe.py": [
-      "F25"
     ],
     "computations/standard_model/vector_meson_leptonic_radiative_and_ksrf_probe.py": [
       "F29"
