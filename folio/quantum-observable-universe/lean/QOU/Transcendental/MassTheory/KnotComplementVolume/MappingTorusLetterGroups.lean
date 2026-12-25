@@ -44,7 +44,8 @@ noncomputable def ιC : Eis →+* ℂ where
 /-- **`SQ → SL(2, ℂ)`**: `slMk` of the Riley coordinates of `u` read along `ιC` (the determinant
 is the reduced norm, `rileyEntry_det`). -/
 noncomputable def φC : SQ →* SL2C where
-  toFun u := slMk (rileyEntry ιC u 0 0) (rileyEntry ιC u 0 1) (rileyEntry ιC u 1 0) (rileyEntry ιC u 1 1)
+  toFun u :=
+    slMk (rileyEntry ιC u 0 0) (rileyEntry ιC u 0 1) (rileyEntry ιC u 1 0) (rileyEntry ιC u 1 1)
     (rileyEntry_det ιC u)
   map_one' := by
     have ext : ∀ g h : SL2C, g 0 0 = h 0 0 → g 0 1 = h 0 1 → g 1 0 = h 1 0 → g 1 1 = h 1 1 →

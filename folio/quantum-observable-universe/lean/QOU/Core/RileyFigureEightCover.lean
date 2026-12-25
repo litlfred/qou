@@ -613,8 +613,8 @@ theorem neg_one_not_mem_Γ₀' : (-1 : SQ) ∉ Γ₀' :=
 /-! ## Transfer along an injective ring map `ℤ[ω] → K`
 
 Riley's coordinates of a quaternion `q ∈ ℍ[ℤ[ω], 0, 1, c]`: the four entries
-`[[re + imI, imJ + imK], [c · imJ, re]]` of its image under Riley's pair (`i ↦ e₀₀`, `j ↦ e₀₁ + c e₁₀`),
-read through a ring map `ι : ℤ[ω] → K`. Ring-level: no `Module.End`, no `Matrix`, no field. -/
+`[[re + imI, imJ + imK], [c · imJ, re]]` of its image under Riley's pair
+(`i ↦ e₀₀`, `j ↦ e₀₁ + c e₁₀`), read through a ring map `ι : ℤ[ω] → K`. Ring-level: no `Module.End`, no `Matrix`, no field. -/
 
 section Transfer
 
