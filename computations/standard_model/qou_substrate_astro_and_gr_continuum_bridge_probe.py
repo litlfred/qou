@@ -683,6 +683,41 @@ def main() -> int:
                 )
             for k, v in data.items():
                 wb.add_data(k, v)
+            wb.add_data(
+                "comparison_boundary_experimental",
+                {
+                    "schema": "qou.comparison_boundary_experimental.v1",
+                    "role": "experimental_comparison_target_only",
+                    "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                    "benchmarks": {
+                        "alpha_em_inv_0": {
+                            "value": "137.035999177",
+                            "uncertainty": "0.000000021",
+                            "citation": "CODATA 2022 (NIST)",
+                        },
+                        "m_e_MeV": {
+                            "value": "0.51099895069",
+                            "uncertainty": "0.00000000016",
+                            "unit": "MeV",
+                            "citation": "CODATA 2022 / PDG 2024",
+                        },
+                        "m_p_MeV": {
+                            "value": "938.27208943",
+                            "uncertainty": "0.00000029",
+                            "unit": "MeV",
+                            "citation": "CODATA 2022 / PDG 2024",
+                        },
+                        "PSR_B1913_16_eccentricity": {
+                            "value": "0.6171334",
+                            "citation": "Weisberg & Huang (ApJ 829, 2016) Hulse-Taylor binary pulsar timing",
+                        },
+                        "PSR_J0737_3039_eccentricity": {
+                            "value": "0.087777023",
+                            "citation": "Kramer et al. (PRX 11, 2021) Double Pulsar timing",
+                        },
+                    },
+                },
+            )
             out_path = wb.save(
                 {
                     "q0Anchor": "proton",
