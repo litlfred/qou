@@ -95,7 +95,7 @@ theorem map_raiseEnd {S : Type*} [CommRing S] (φ : K →+* S) (q qi : K) (i j :
     (v : Tensor K d n) (a : Fin n → Fin d) :
     φ (raiseEnd q qi n i j v a) = raiseEnd (φ q) (φ qi) n i j (fun c => φ (v c)) a := by
   rw [raiseEnd, raiseEnd, endOf_apply, endOf_apply, map_sum, ← raiseOp_map φ q qi i j]
-  simp only [map_mul, Matrix.map_apply]
+  exact sum_congr rfl fun c _ => map_mul φ _ _
 
 variable {q qi : K} (hqi : q * qi = 1) (hgen : GenericUnits q)
 
