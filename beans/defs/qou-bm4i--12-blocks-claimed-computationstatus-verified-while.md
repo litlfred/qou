@@ -532,3 +532,16 @@ Survey of main at 267a1924623 (thread "Write proof sketches out as full proofs")
 Open after this survey: (1) the active-set conjecture's figures (card to Carl),
 (2) the probe docstring, (3) whether the Q_β ladder block should say in its
 own text that it is C-frame (tracked in `qou-cds1` / `qou-54g5`).
+
+### 2026-12-25 — the six unresolved convention-C witnesses, classified
+
+| witness | class | why |
+|---|---|---|
+| `consumer-control-arm-audit` | 2, deliberate | an audit that lists C control-arm consumers; z_C appears as data |
+| `qbeta-convention-d-bar-covariant-ladder-probe` | 2, deliberate | evaluates D and checks `bar(z_C) = z_C` side by side |
+| `qbeta-d-frame-eigenphase-window` | 2, deliberate | `zC_is_bar_even` / `zD_even_ne_zC` comparison |
+| `qbeta-d-frame-z-determinations-experimental-budget` | 2, deliberate | prices four determinations of z, both arms |
+| `qbeta-ladder-required-phase` | 2, deliberate | distance of α_C and α_D from the required phase |
+| `qbeta-klr-composite4-preflight-run` | 3, live C by blind spelling | `tr_M(p_2^JW) = −1/[2]_q` in the symmetric convention equals −z_C (witness `tr_M_p2_JW_sym = −0.4993203…`); a June preflight gate, also calls c₂ = −1 "proved", which `qbeta-d-frame-z-determinations` shows is a C-frame empirical statement. No paper block or production number reads it; needs a frame label, not a re-run |
+
+Docstring of `probe_he4_canonical_tr_m_fingerprint.py` corrected in PR #19320 (numbers unchanged).
