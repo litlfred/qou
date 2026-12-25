@@ -161,7 +161,8 @@ theorem closing_coefficient_exists {E0 h : ℝ} (hE : E0 ≠ 0) (hh : h ≠ 0) :
   refine ⟨μ₃ / (E0 * h ^ 4), ?_⟩
   unfold levelMagnitude
   have h4 : h ^ 4 ≠ 0 := pow_ne_zero 4 hh
-  field_simp
+  rw [← mul_assoc]
+  exact mul_div_cancel₀ _ (mul_ne_zero hE h4)
 
 /-- **Closing forces a strictly larger coefficient than the derived width's.**
 If the derived width gives magnitude `0.297` at coefficient `κ₉` and a level with
