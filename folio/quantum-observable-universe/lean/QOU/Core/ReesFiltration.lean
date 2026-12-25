@@ -90,17 +90,17 @@ theorem T_mem_rees (𝓕 : IdealFiltration R) : (T 1 : R[T;T⁻¹]) ∈ rees �
 in it exactly when each of its homogeneous components `f_k T^k` does, and the degree-`k` piece is
 `F (-k) · T^k`. So `Rees 𝓕 = ⨁_k F(-k) T^k` inside `R[T;T⁻¹]`. -/
 theorem mem_rees_iff_components (𝓕 : IdealFiltration R) (f : R[T;T⁻¹]) :
-    f ∈ rees 𝓕 ↔ ∀ k : ℤ, (T k * C (f k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
+    f ∈ rees 𝓕 ↔ ∀ k : ℤ, (T k * C (f.coeff k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
   simp only [monomial_mem_rees]
   rfl
 
 /-- Every element of the Rees algebra is the finite sum of its homogeneous components, each in
 the Rees algebra. -/
 theorem rees_eq_sum_components (𝓕 : IdealFiltration R) {f : R[T;T⁻¹]} (hf : f ∈ rees 𝓕) :
-    f = ∑ k ∈ f.support, (T k * C (f k) : R[T;T⁻¹]) ∧
-      ∀ k, (T k * C (f k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
+    f = ∑ k ∈ f.coeff.support, (T k * C (f.coeff k) : R[T;T⁻¹]) ∧
+      ∀ k, (T k * C (f.coeff k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
   refine ⟨?_, (mem_rees_iff_components 𝓕 f).mp hf⟩
-  conv_lhs => rw [← Finsupp.sum_single f]
+  conv_lhs => rw [← AddMonoidAlgebra.sum_coeff_single f]
   simp only [Finsupp.sum, monomial_eq_single]
 
 /-- The homogeneous piece of degree `k` is `F (-k)`: the map `x ↦ x T^k` identifies `F (-k)` with

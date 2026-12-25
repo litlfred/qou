@@ -6,7 +6,7 @@ import Mathlib.Algebra.MonoidAlgebra.Basic
 The categorical Laplace transform lives on the group algebra `R[G]`
 (`MonoidAlgebra R G`), whose product is the convolution dual to the
 group-like coproduct `Δ g = g ⊗ g`.  A character `χ : G →* R` induces the
-algebra map `MonoidAlgebra.lift R G R χ`, which is multiplicative for
+algebra map `MonoidAlgebra.lift R R G χ`, which is multiplicative for
 convolution and unital ("the Laplace transform is monoidal"), and an
 algebra map `R[G] → R` is determined by its values on group elements
 ("the mate of `Δ` is unique").  Composing a character with a ring
@@ -30,7 +30,7 @@ variable {R : Type*} [CommSemiring R] {G : Type*} [CommMonoid G]
 /-- The Laplace transform attached to a character `χ : G →* R`: the algebra
     map `R[G] → R` sending the basis element `g` to `χ g`. -/
 noncomputable def laplace (χ : G →* R) : MonoidAlgebra R G →ₐ[R] R :=
-  MonoidAlgebra.lift R G R χ
+  MonoidAlgebra.lift R R G χ
 
 /-- On a group element the transform is the character. -/
 theorem laplace_single (χ : G →* R) (g : G) (r : R) :
@@ -52,12 +52,12 @@ theorem laplace_one (χ : G →* R) : laplace χ 1 = 1 :=
 theorem algHom_eq_of_single {F F' : MonoidAlgebra R G →ₐ[R] R}
     (h : ∀ g : G, F (MonoidAlgebra.single g 1) = F' (MonoidAlgebra.single g 1)) :
     F = F' :=
-  MonoidAlgebra.algHom_ext h
+  MonoidAlgebra.algHom_ext h (Subsingleton.elim _ _)
 
 /-- Every algebra map `R[G] → R` is the transform of the character it
     restricts to on group elements. -/
 theorem eq_laplace (F : MonoidAlgebra R G →ₐ[R] R) :
-    F = laplace ((MonoidAlgebra.lift R G R).symm F) := by
+    F = laplace ((MonoidAlgebra.lift R R G).symm F) := by
   simp [laplace]
 
 /-! ### Wick rotation -/

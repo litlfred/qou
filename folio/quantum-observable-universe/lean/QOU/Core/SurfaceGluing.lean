@@ -201,6 +201,7 @@ theorem IsSurf.flip (h : IsSurf E) (hfg : f ≠ g) (hd : E f 2 g 1) : IsSurf (E.
       convert e using 1
       · exact (congrArg (fun x => (down f g s' (σ k)).2 (σ x))
           ((down f g s k).2.symm_apply_apply k)).symm
+      · simp only [mul_inv_rev, inv_inv, mul_assoc]
   unique {s k s' s'' σ τ} e e' := by
     have hns : ∀ {s s' : S} {k : Fin 3}, k = 2 → ((s = f ∧ s' = g) ∨ (s = g ∧ s' = f)) → Diag f g s k :=
       fun h1 h2 => ⟨h2.imp And.left And.left, h1⟩
@@ -235,13 +236,13 @@ theorem IsSurf.flip (h : IsSurf E) (hfg : f ≠ g) (hd : E f 2 g 1) : IsSurf (E.
         · rw [hn, h2] at e'
           obtain ⟨a, b⟩ := h.unique e' hd
           refine this ⟨.inr a, ?_⟩
-          have h3 := Equiv.symm_apply_apply σ₁ ((down f g s k).2 k)
+          have h3 : σ₁⁻¹ (σ₁ ((down f g s k).2 k)) = (down f g s k).2 k := σ₁.symm_apply_apply _
           rw [b, h2] at h3
           exact h3.symm
         · rw [hn, h2] at e'
           obtain ⟨a, b⟩ := h.unique e' hd'
           refine this ⟨.inl a, ?_⟩
-          have h3 := Equiv.symm_apply_apply σ₁ ((down f g s k).2 k)
+          have h3 : σ₁⁻¹ (σ₁ ((down f g s k).2 k)) = (down f g s k).2 k := σ₁.symm_apply_apply _
           rw [b, h2] at h3
           exact h3.symm
       obtain ⟨s', k', h1, h2, h3⟩ := (exists_down hfg).1 _ _ hn

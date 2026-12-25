@@ -23,22 +23,24 @@ universe v u
 variable {C : Type u} [Groupoid.{v} C] {b : C}
 
 /-- **The loop at `b` of an arrow**, inverted. -/
-def loop (r : ∀ x, b ⟶ x) {x y : C} (g : x ⟶ y) : Aut b where
-  hom := r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x)
-  inv := r x ≫ g ≫ Groupoid.inv (r y)
-  hom_inv_id := by simp
-  inv_hom_id := by simp
+def loop (r : ∀ x, b ⟶ x) {x y : C} (g : x ⟶ y) : Aut b :=
+  .of { hom := r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x)
+        inv := r x ≫ g ≫ Groupoid.inv (r y)
+        hom_inv_id := by simp
+        inv_hom_id := by simp }
 
 theorem loop_comp (r : ∀ x, b ⟶ x) {x y z : C} (g : x ⟶ y) (h : y ⟶ z) :
     loop r (g ≫ h) = loop r g * loop r h := by
+  ext1
   apply Iso.ext
   change _ = (r z ≫ Groupoid.inv h ≫ Groupoid.inv (r y)) ≫ r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x)
   simp [loop]
 
 /-- Every automorphism of `b` is a loop. -/
-theorem loop_inv (r : ∀ x, b ⟶ x) (hr : r b = 𝟙 b) (f : Aut b) : loop r f.inv = f := by
+theorem loop_inv (r : ∀ x, b ⟶ x) (hr : r b = 𝟙 b) (f : Aut b) : loop r f.asIso.inv = f := by
+  ext1
   apply Iso.ext
-  change r b ≫ Groupoid.inv f.inv ≫ Groupoid.inv (r b) = f.hom
+  change r b ≫ Groupoid.inv f.asIso.inv ≫ Groupoid.inv (r b) = f.asIso.hom
   rw [hr]
   simp [Groupoid.inv_eq_inv]
 
@@ -47,8 +49,8 @@ variable {Γ : Type*} [Group Γ]
 /-- **The homomorphism of a multiplicative function on arrows.** -/
 def homOf (τ : ∀ {x y : C}, (x ⟶ y) → Γ) (hτ : ∀ {x y z : C} (g : x ⟶ y) (h : y ⟶ z),
     τ (g ≫ h) = τ g * τ h) (b : C) : Aut b →* Γ :=
-  MonoidHom.mk' (fun f => (τ f.hom)⁻¹) fun f g => by
-    change (τ (g.hom ≫ f.hom))⁻¹ = _
+  MonoidHom.mk' (fun f => (τ f.asIso.hom)⁻¹) fun f g => by
+    change (τ (g.asIso.hom ≫ f.asIso.hom))⁻¹ = _
     rw [hτ, mul_inv_rev]
 
 theorem homOf_loop (τ : ∀ {x y : C}, (x ⟶ y) → Γ) (hτ : ∀ {x y z : C} (g : x ⟶ y) (h : y ⟶ z),

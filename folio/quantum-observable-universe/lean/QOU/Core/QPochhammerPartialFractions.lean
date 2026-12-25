@@ -10,6 +10,9 @@ import Mathlib.Data.Finset.Sum
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.QPochhammerThetaTerm
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Partial fractions of `1 / ((c τ; p)_N (τ; p)_N)` over a commutative ring
 

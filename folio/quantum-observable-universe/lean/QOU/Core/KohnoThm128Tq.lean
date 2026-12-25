@@ -93,7 +93,7 @@ theorem kohnoTEnd_one : kohnoTEnd (R := R) (ι := ι) 1 = flipEnd := by
   rw [kohnoTEnd_apply]
   simp only [flipEnd, LinearMap.pi_apply, LinearMap.proj_apply]
   split_ifs with h1 h2
-  · simp only at h1; subst h1; rfl
+  · subst h1; rfl
   · ring
   · simp
 
@@ -137,7 +137,7 @@ def rev2 : Fin d × Fin d ≃ Fin d × Fin d := Equiv.prodCongr Fin.revPerm Fin.
 theorem kohnoT_eq_rCheckN {q : ℂ} (hq : q ≠ 0) :
     kohnoT (d := d) q = q • (rCheckN (d := d) q⁻¹ q).submatrix rev2 rev2 := by
   ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [kohnoT_apply, smul_apply, submatrix_apply, rCheckN_apply, rev2,
+  simp only [kohnoT_apply, smul_apply (r := _) (A := _), submatrix_apply, rCheckN_apply, rev2,
     Equiv.prodCongr_apply, Prod.map, Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj,
     Fin.rev_lt_rev, smul_eq_mul, ne_eq]
   by_cases hab : a1 = b1 ∧ a2 = b2

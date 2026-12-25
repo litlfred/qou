@@ -1,6 +1,7 @@
 import QOU.Core.ReebWeightGrading
 import Mathlib.Tactic.Linarith
 import QOU.MathlibExt.Antipode
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Core.ReebStepReadings

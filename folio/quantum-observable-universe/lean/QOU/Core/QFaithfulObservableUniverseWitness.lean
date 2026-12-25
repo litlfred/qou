@@ -2752,7 +2752,7 @@ lemma piC_apply (u : Rˣ) (x y z : Fin 3 → R) :
 
 lemma piC_epi (u : Rˣ) : Epi (piC (R := R) u) where
   left_cancellation {Z} g h hgh := by
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
+    apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
     have hr : (piC (R := R) u).hom.hom
         (((((show R from r) • eb 0 : Fin 3 → R)) ⊗ₜ[R] eb 1) ⊗ₜ[R] eb 2) = r := by
       rw [piC_apply]; simp [eb]
@@ -2767,7 +2767,7 @@ lemma twist_objW (u : Rˣ) :
       (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtW)).hom.hom (eb i) =
         (((u ^ (2 : ℤ) : Rˣ) : R)) • eb i := by
     refine forall_fin3 ?_ ?_ ?_ <;> (rw [twist_eb]; rfl)
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply LinearMap.ext; intro x
   rw [pi_eq_sum_eb x]
   simp only [map_sum, map_smul, CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul,
@@ -2780,7 +2780,7 @@ lemma braid_whiskerRight_apply (u : Rˣ) (i j k : Fin 3) :
     ((β_ (objW (R := R) u) (objW u)).hom ▷ objW u).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
       (((u ^ lorentzForm (wtW i) (wtW j) : Rˣ) : R)) • ((eb j ⊗ₜ[R] eb i) ⊗ₜ[R] eb k) := by
   rw [CartanCat.whiskerRight_hom, CartanCat.braiding_hom_hom]
-  change ((braidRaw u (objW u) (objW u)).hom.rTensor (Fin 3 → R)) ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
+  change ((braidRaw u (objW u) (objW u)).hom.hom.rTensor (Fin 3 → R)) ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
   rw [LinearMap.rTensor_tmul, braidRaw_eb_tmul]
   exact (TensorProduct.smul_tmul' _ _ _).symm
 
@@ -2805,7 +2805,7 @@ lemma piC_eb (u : Rˣ) (i j k : Fin 3) :
 /-- The crossing scalar `c = -q⁻¹` on `Λ³W`, first crossing. -/
 lemma piC_antisym₁ (u : Rˣ) :
     (β_ (objW (R := R) u) (objW u)).hom ▷ objW u ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
   simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
     LinearMap.comp_apply, LinearMap.smul_apply]
@@ -2829,7 +2829,7 @@ lemma braid2_apply (u : Rˣ) (i j k : Fin 3) :
     CartanCat.whiskerLeft_hom, CartanCat.braiding_hom_hom, ff_hom_comp, LinearMap.comp_apply]
   rw [assoc_hom_eq, assoc_inv_eq]
   change (TensorProduct.assoc R (Fin 3 → R) (Fin 3 → R) (Fin 3 → R)).symm
-      (((braidRaw u (objW u) (objW u)).hom.lTensor (Fin 3 → R))
+      (((braidRaw u (objW u) (objW u)).hom.hom.lTensor (Fin 3 → R))
         (eb i ⊗ₜ[R] (eb j ⊗ₜ[R] eb k))) = _
   rw [LinearMap.lTensor_tmul, braidRaw_eb_tmul, TensorProduct.tmul_smul, LinearEquiv.map_smul]
   rfl
@@ -2838,7 +2838,7 @@ lemma braid2_apply (u : Rˣ) (i j k : Fin 3) :
 lemma piC_antisym₂ (u : Rˣ) :
     (α_ (objW (R := R) u) (objW u) (objW u)).hom ≫ objW u ◁ (β_ (objW u) (objW u)).hom ≫
       (α_ (objW u) (objW u) (objW u)).inv ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
   have h := braid2_apply (R := R) u i j k
   simp only [← Category.assoc]
@@ -2855,7 +2855,7 @@ lemma piC_antisym₂ (u : Rˣ) :
 /-- No two colour weights sum to zero, so the weight-`0` part of `W ⊗ W` vanishes. -/
 lemma tensorWW_proj0 (u : Rˣ) :
     ((objW (R := R) u ⊗ objW u).wtProj 0).hom = 0 := by
-  apply eq_of_eb_tmul; intro i j
+  apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
   erw [tensorProj_eb_tmul]
 
 /-- `Hom(𝟙, W ⊗ W) = 0`: `W` is not self-dual. -/
@@ -2865,8 +2865,8 @@ lemma unit_to_WW_subsingleton (u : Rˣ) :
     intro f
     have h := f.comm 0
     rw [CartanCat.tensorUnit_wtProj, if_pos rfl, Category.id_comp] at h
-    apply ModuleCat.hom_ext
-    rw [h, ff_hom_comp, tensorWW_proj0, LinearMap.zero_comp]
+    apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
+    rw [h, ff_hom_comp, tensorWW_proj0, ModuleCat.hom_zero, LinearMap.zero_comp]
     rfl
   exact ⟨fun f g => CartanCat.Hom.ext (by rw [hz f, hz g])⟩
 

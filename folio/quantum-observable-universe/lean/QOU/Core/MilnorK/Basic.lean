@@ -11,6 +11,9 @@ import Mathlib.Algebra.Group.TypeTags.Hom
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.LinearAlgebra.TensorProduct.Map
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Basic
 
@@ -81,11 +84,11 @@ theorem induction2 {P : MilnorK2 R → Prop} (x : MilnorK2 R) (h0 : P 0) (hs : �
     P x := by
   induction x using QuotientAddGroup.induction_on with | H t => ?_
   induction t using FreeAbelianGroup.induction_on with
-  | C0 => exact h0
-  | C1 p => exact hs p.1 p.2
-  | Cn p _ =>
+  | zero => exact h0
+  | of p => exact hs p.1 p.2
+  | neg p _ =>
     rw [QuotientAddGroup.mk_neg]; change P (-sym2 p.1 p.2); rw [← sym2_inv_left]; exact hs _ _
-  | Cp x y hx hy => rw [QuotientAddGroup.mk_add]; exact ha _ _ hx hy
+  | add x y hx hy => rw [QuotientAddGroup.mk_add]; exact ha _ _ hx hy
 
 theorem hom_ext2 {A : Type*} [AddCommGroup A] {f g : MilnorK2 R →+ A} (h : ∀ a b, f (sym2 a b) = g (sym2 a b)) : f = g :=
   AddMonoidHom.ext fun x => induction2 (P := fun x => f x = g x) x (by beta_reduce; rw [map_zero, map_zero]) h fun x y hx hy => by
