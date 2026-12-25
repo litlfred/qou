@@ -1043,7 +1043,7 @@
   "QCalculus/QPartialFractions.lean": {
    "field-class": 1,
    "pr": "qou-gwc1 — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "Core restated over CommRing 2026-12-25 (prod_div_prod_eqR, degree_diff_ltR: unit poles and unit pole differences, few-roots lemma from LagrangeCoeffSum); field forms are corollaries. The remaining [Field K] binder covers the q-Pochhammer residue tail (residue_eq, finite_partialFractions, thetaCoeff with q^(-i)); ring restatement of the tail with Units-valued q is the follow-up (shard A)."
+   "reason": "Restated over CommRing 2026-12-25: core (prod_div_prod_eqR, degree_diff_ltR via the few-roots lemma of LagrangeCoeffSum) and the q-Pochhammer residue tail (head_prodR, shifted_prodR, shifted_prod_eraseR, residue_eqR, finite_partialFractionsR with unit q, poles, numerators and pole differences; thetaCoeffU for Units-valued q). The one remaining [Field K] binder holds only the field corollaries and the field-valued defs coeffAtInfinity/residueFin/thetaCoeff used by Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection (import boundary, unchanged)."
   },
   "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
