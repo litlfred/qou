@@ -156,3 +156,23 @@ Reading. The "primitivity" hypothesis for flavour is the same as "the rank-3 lev
 *not* condense". This does not derive which object is flavour and which is colour; it shows the
 two existing constructions use the two rank-3 levels and cannot collide. Scope (a). Lean in
 `QOU/EightfoldWay/FlavourEvenPartLevel.lean`, std axioms only.
+
+### Which is colour, which is flavour (Deligne factor test)
+
+PR #19243 ("colour is a Deligne factor", gl2×gl3 Jimbo model over a field, generic q) and #19248
+are about tensor factorisation of the generic-q crossing. They do not apply directly to the
+root-of-unity rank-3 data here, so they do not separate k = 4 from k = 5 as stated. The
+categorical analogue does separate them:
+
+- Monodromy charge of `L_k` against `L_j` is `−j/2` (`top_monodromy_charge`), double braiding `(−1)^j`.
+- `k = 4`: `L₄` is in the integer-spin part and transparent to it (`level_four_top_transparent`), so
+  that part is degenerate. It is not a Deligne factor of `SU(2)₄`; it becomes modular only after
+  condensation, as `SU(3)₁` (colour `W`, #16010).
+- `k = 5`: `L₅` is outside the integer-spin part and centralises it exactly (`level_five_top_splits`).
+  By Müger's decomposition (M. Müger, "On the structure of modular categories", Proc. London
+  Math. Soc. 87 (2003) 291–308) `SU(2)₅ ≅ SO(3)₅ ⊠ ⟨L₅⟩`: flavour is a Deligne factor, with no
+  condensation. The splitting is cited, not formalised.
+
+So "flavour = the rank-3 Deligne factor of SU(2)_k" picks k = 5, and "colour = the rank-3 local
+modules" picks k = 4. This is a reading, not a derivation from the QOU axioms: the axioms still
+postulate W.

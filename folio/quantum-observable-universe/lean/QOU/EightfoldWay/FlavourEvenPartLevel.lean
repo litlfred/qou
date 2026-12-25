@@ -155,4 +155,54 @@ theorem rank_three_split (k : ℕ) (h3 : (evenLabels k).card = 3) :
   · exact Or.inl ⟨rfl, level_four_has_invertible, by decide⟩
   · exact Or.inr ⟨rfl, ((rank_three_no_invertible_iff 5).mpr rfl).2⟩
 
+/-! ## Monodromy of the top simple current: which rank-3 level splits off as a Deligne factor
+
+The monodromy charge of `L_k` against `L_j` is `h_{k-j} − h_k − h_j = −j/2`
+(`top_monodromy_charge`), so the double braiding is `(−1)^j`.
+
+* `k = 4`: `L₄` lies in the integer-spin part and has integer charge against every even `j`
+  (`level_four_top_transparent`). The integer-spin part is degenerate: it is not modular by
+  itself, and becomes modular only after condensing `L₀ ⊕ L₄` (the `SU(3)₁` of colour `W`).
+* `k = 5`: `L₅` is not in the integer-spin part (`top_mem_evenLabels_iff`), and it has
+  half-integer charge against every odd `j`, so it centralises exactly the integer-spin part.
+  This is the Müger splitting `SU(2)₅ ≅ SO(3)₅ ⊠ ⟨L₅⟩` (Müger 2003): flavour is a Deligne factor of
+  `SU(2)₅`, with no condensation. The splitting itself is cited, not proved here. -/
+
+/-- The monodromy charge of the top simple current: `h_{k−j} − h_k − h_j = −j/2`. -/
+theorem top_monodromy_charge (k j : ℕ) (hj : j ≤ k) :
+    confWeight k (k - j) - confWeight k k - confWeight k j = -(j : ℚ) / 2 := by
+  unfold confWeight
+  have hk : ((k : ℚ) + 2) ≠ 0 := by positivity
+  rw [Nat.cast_sub hj]
+  field_simp
+  ring
+
+/-- `L_k` is in the integer-spin part exactly when `k` is even. -/
+theorem top_mem_evenLabels_iff (k : ℕ) : k ∈ evenLabels k ↔ k % 2 = 0 := by
+  simp [evenLabels]
+
+/-- At `k = 4`, `L₄` has integer monodromy charge against every integer-spin simple:
+it is transparent there, so the integer-spin part of `C₄` is degenerate. -/
+theorem level_four_top_transparent :
+    4 ∈ evenLabels 4 ∧ ∀ j ∈ evenLabels 4, ∃ n : ℤ,
+      confWeight 4 (4 - j) - confWeight 4 4 - confWeight 4 j = n := by
+  refine ⟨by decide, fun j hj => ?_⟩
+  have : j = 0 ∨ j = 2 ∨ j = 4 := by simp [evenLabels] at hj; omega
+  rcases this with rfl | rfl | rfl
+  · exact ⟨0, by unfold confWeight; norm_num⟩
+  · exact ⟨-1, by unfold confWeight; norm_num⟩
+  · exact ⟨-2, by unfold confWeight; norm_num⟩
+
+/-- At `k = 5`, `L₅` is outside the integer-spin part and has half-integer charge against
+every odd `j`: it centralises exactly the integer-spin simples. -/
+theorem level_five_top_splits :
+    5 ∉ evenLabels 5 ∧ ∀ j ≤ 5, j % 2 = 1 → ¬ ∃ n : ℤ,
+      confWeight 5 (5 - j) - confWeight 5 5 - confWeight 5 j = n := by
+  refine ⟨by decide, fun j hj hodd => ?_⟩
+  rintro ⟨n, hn⟩
+  rw [top_monodromy_charge 5 j hj] at hn
+  have h : (j : ℚ) = -2 * n := by linarith
+  have h' : (j : ℤ) = -2 * n := by exact_mod_cast h
+  omega
+
 end QOU.EightfoldWay.FlavourEvenPartLevel
