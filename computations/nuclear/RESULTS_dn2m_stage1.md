@@ -342,6 +342,47 @@ The first run was cut off before ²³⁸U, at 23:33Z on Dec 11. ²³⁸U was rer
 
 **Open question this raises.** Can one species-blind D, together with the chamber built from both species' magic numbers, absorb a Coulomb-driven proton l² term? Or should the proton oscillator carry its own D? The second would be a model change, and needs the owner's tap.
 
+## Stage 6''''': finite-size (diffuse) proton Coulomb, F0 / F2 (takeover branch, PR #13734)
+
+The takeover branch's own rerun of stage 6⁗ (`dn2m_stage6fourth_proton_l2_decomposition_probe.py`, result `dn2m-stage6fourth-proton-l2-decomposition.result.json`, audit `dn2m_stage6fourth_decomposition_check.py`) reproduces the stage-6⁗ table above to every printed digit; it is kept as the reference run for this stage.
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_finite_size_proton_coulomb.md`, committed before the probe ran. **Probe:** `dn2m_stage6fifth_finite_size_coulomb_probe.py` (float64 finite-difference solver as in 6'''', declared). **Result:** `dn2m-stage6fifth-finite-size-coulomb.result.json`. Neutron reference reproduced stage 6''' exactly for 120Sn (0.027854, to all digits). Chamber 0.020137-0.025560. `selected = "none"`.
+
+| nuclide | P0 (ball, 6'''') | F0 diffuse at R_C | F2 diffuse at well radius |
+|---|---|---|---|
+| 120Sn | 0.0309 | 0.0308 | 0.0357 |
+| 170Yb | 0.0392 | 0.0391 | 0.0453 |
+| 208Pb | 0.0358 | 0.0357 | 0.0418 |
+| 238U | 0.0380 | 0.0927 (artefact, see below) | 0.0445 |
+
+**Decision rule (fixed in advance): NEGATIVE, scope (a).** 0 of 4 nuclides inside the chamber for F0 and 0 of 4 for F2.
+
+**What it shows.** Giving the proton charge the corpus diffuse edge at the ruled radius changes D_F by less than 0.0002 (3 nuclides), so the sharp ball edge is not what raises the proton D_F. Moving the radius to the well radius raises it by +0.005 to +0.007, as in P2. The Coulomb potential inside the nucleus matters (P1, no Coulomb, is lower), but its shape at the edge and its radius do not bring D_F into the chamber. This completes the preregistered test; the Coulomb radius ruling c = q0^2 is untouched and nothing is wired.
+
+**Caveat on 238U (important for 6'''' as well).** In the 238U proton spectrum the l = 1 and l = 3 "resonances" the detector picks are not physical: Gamma = 6.8e5 MeV (l = 1) in F0 and, in the stage 6'''' P0 run, Gamma = 1.8e31 MeV at E = 0.67 MeV (l = 3). The F0 value 0.0927 comes from an l = 3 resonance at 17.9 MeV that appears only in this run. The 238U numbers (P0, F0, F2 and P1) are therefore not reliable and the 238U row carries no weight in the conclusion above; the negative stands on the three other nuclides. The resonance detector needs a width cut before 238U can be used; not done here.
+
+**Convergence.** The Poisson profile at dr = 0.01 and 0.005 fm agrees in V_C(0) to 3e-6 relative or better (stored per nuclide, V0_F0/V0_F2). The preregistered D_F agreement at the two resolutions was NOT run (cost); only V_C(0) was compared. Plateau against the numerical grid (NGRID_PER_FM) is inherited from 6'''' and not re-checked.
+
+**Process note.** Background jobs were killed between turns and each case takes 10 to 40 minutes, so the run was held in the foreground in four parallel chunks with per-case checkpoints (`dn2m-stage6fifth.checkpoint.*.json`).
+
+### Stage 6''''' amendment B: second-resolution rerun and screened backups
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_amendment_B_backups.md` (committed before the runs). **Result:** `dn2m-stage6fifth-amendmentB.result.json`. 238U excluded throughout (spurious l = 1, 3 resonances).
+
+**B1, D_F at Poisson dr = 0.005 against 0.01.** Preregistered criterion: relative agreement 1e-4. **Not met.** Relative differences: F0 5.4e-4 (120Sn), 2.2e-4 (170Yb), 2.1e-4 (208Pb); F2 1.0e-3, 9.8e-4, 1.2e-3. So by the preregistered rule the F0/F2 values are formally *unconverged*. The absolute shifts are at most 4.5e-5, against a distance of at least 0.005 from the chamber edge, so the NEGATIVE verdict cannot flip on this. Plateau in the radial grid (NGRID_PER_FM) is still inherited and not re-checked.
+
+**B2, screened backups** (ball potential times exp(-r/xi), free matching; xi from earlier preregistered lengths only):
+
+| nuclide | S1 xi = 3 lambda_bar/2 | S2 xi = 2 lambda_bar | chamber |
+|---|---|---|---|
+| 120Sn | 0.0368 | 0.0366 | 0.0201-0.0256 |
+| 170Yb | 0.0479 | 0.0485 | |
+| 208Pb | 0.0421 | 0.0427 | |
+
+**Backup verdict: NEGATIVE (scope (a)).** 0 of 3 inside the chamber for both S1 and S2; screening raises D_F further above the chamber than the uniform ball (P0 0.031-0.039), so it moves the wrong way. These are diagnostic variants with no derivation and the screening lengths were not chosen by outcome. Nothing wired; c = q0^2 untouched; `selected = "none"`.
+
+**Net for 6'''''.** None of P0, F0, F2, S1, S2 puts the proton D_F in the chamber; only removing the Coulomb term (P1, 208Pb) does. The proton l^2 excess is tied to the presence of the interior Coulomb potential, and no corpus-length variant of it tested here removes it.
+
 ## Stages 7 and 7′: the Coulomb l² correction at first order
 
 **Preregistrations:** `PREREGISTRATION_dn2m_stage7_coulomb_l2_first_order.md` and `PREREGISTRATION_dn2m_stage7prime_coulomb_depth_first_order.md`. **Probe:** `dn2m_stage7_coulomb_l2_first_order_probe.py`. **Result:** `dn2m-stage7-coulomb-l2-first-order.result.json`. Carl's tap: card cmsg_01CLiYvjTLE97k3bqmy2GDQM8fvwcyxri4sfhUQMtRhpak.
@@ -549,3 +590,64 @@ Requested by Carl's tap "Derive C_K against J_q²" (card cmsg_01CLiYvjTLE97k3bqm
 | full q-sphere | **empty** for every (C, D) scanned |
 
 Reading: the full q-sphere Nilsson spectrum has no magic chamber at any spin-orbit strength, so C_K cannot be re-derived to rescue it; the obstruction is the q orbit-orbit term. The q-l·s alone has a window containing the bare Dirac C_D but needs D below D_Thomas; no derived D is in that window (not searched, and not to be chosen by fit). Production keeps the classical (log-twist) reading.
+
+## Stage 19: c1bP scored on Q_β⁻ (2026-12-25), VOID by the convergence certificate
+
+Preregistration `PREREGISTRATION_dn2m_stage19_c1bp_qbeta.md` (2f4de1f00a). Probe `dn2m_stage19_c1bp_qbeta_probe.py`. Witness `dn2m-stage19-c1bp-qbeta.witness.json`. Tables rebuilt with D_Thomas for the extended domain: 982 bulk Q_β⁻ pairs were added, so the domain grows from 1,190 to 2,134 nuclides, with particle numbers from 5 to 160.
+
+- **Checks.** arm_4 reproduces main's witness (assertion passed), including both two-mass Q_β medians. c1bP's Q_α 1051 is unchanged at 20.10 %.
+- **Certificate: 1.714 keV, above the 1 keV rule, so the run is VOID.** The extension reaches light particle numbers that stage 8's domain (A ≥ 100) never certified.
+
+What the run gave anyway, recorded only:
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 982) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 11.97 % |
+| c1bP (D_Thomas) | 14.63 % | 14.61 % | 14.61 % |
+
+- The c1bP/arm_4 ratio is 1.22, inside reading (a)'s 1.25, but the run is void so no reading is taken.
+- On the extended domain c1bP's binding median is 0.708 % (arm_4 0.557 %). Stage 8 gave 0.528 % on the Q_α domain. Applying c1bP to the extra, lighter bulk nuclei costs binding accuracy.
+- Main's headline Q_β (9.63 %) is the separate Hellmann–Feynman form and is not comparable.
+
+Next, which needs an amendment because the run is void: certify at N_max 28 against 27, or restrict the domain to the particle numbers that stage 8 already certified, decided by the certificate alone.
+
+### Stage 19, amendment A1: certified domain Z, N ≥ 49 (2026-12-25), reading (a)
+
+Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. **Certificate 0.949 keV** (< 1 keV, valid). arm_4 still reproduces main.
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 452) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 13.93 % |
+| c1bP (D_Thomas) | **11.81 %** | **11.75 %** | **13.50 %** |
+
+- **Reading (a): c1bP is better than arm_4 on Q_β⁻** (ratio 0.98, inside the 1.25 scale). B 2548 is 0.564 % (arm_4 0.557 %, on scale) and Q_α 1051 is 20.10 % (unchanged from stage 8).
+- **qou-dn2m's done criterion is met.** A preregistered arm with a converged (< 1 keV) shell correction has now been scored on Q_α 1051, B 2548 and Q_β⁻ 1009 against arm_4.
+- Nothing new is wired. The existing Selected rows (binding/q_alpha_deformed_level_pairing) stand. A Q_β row would need its own card.
+
+### Stage 19 checks (2026-12-25, after the A1 run; diagnostics, not preregistered)
+
+1. **Same set.** Both arms are scored on main's 1,013/1,009 lists. A transition uses c1bP's B only when both nuclei are in the domain; every other transition is arm_4's on both sides, so the two arms differ only on the domain transitions.
+
+   | domain | n (1009) | arm_4 median | c1bP median |
+   |---|---|---|---|
+   | run 1 (all bulk, **void**: certificate 1.714 keV) | 982 | 11.97 % | 14.61 % |
+   | A1 (Z, N ≥ 49; certificate 0.949 keV) | 452 | 13.93 % | 13.50 % |
+
+   The A1 cut was decided by the certificate, but it was set after run 1 had been seen. In the void run c1bP was worse, through the light particle numbers. That is the region A1 removes, so the A1 result holds only for Z, N ≥ 49.
+2. **Paired comparison on the A1 domain (n = 452).**
+   - c1bP is closer on 257 transitions and arm_4 on 195.
+   - The median of the per-transition differences (c1bP − arm_4) is **−1.23 points**, 95 % bootstrap interval **[−2.42, −0.48]** (4,000 resamples, seed fixed). This difference is more than noise.
+   - The difference of the two medians is −0.43 points, interval [−2.52, +1.33]. That is not resolved.
+   - By band (median, arm_4 → c1bP):
+
+     | A | n | arm_4 → c1bP | c1bP closer on |
+     |---|---|---|---|
+     | 98–150 | 153 | 10.83 → 11.29 % | 85 |
+     | 150–200 | 159 | 12.75 → 11.95 % | 84 |
+     | ≥ 200 | 140 | 20.19 → 15.95 % | 88 |
+
+     The gain is in the heavy region.
+   - On the whole 1,009 list the gap is 0.23 points, because 557 transitions are identical in the two arms.
+
+   Script and per-transition dumps: `/mnt/project-files/dn2m-stage19-2026-12-25/` (the bootstrap is random, so it is kept out of compute).
+3. **Physical faithfulness.** arm_4's shell term is an interpolated table between magic-number amplitudes, with a selected skew k = 4 and a separate exp(−θ²) deformation damping. c1bP computes the shell and pairing energies from the single-particle levels of the model's own deformed Hamiltonian (C_K, D_Thomas, ΔN ≤ 2), minimised over shape. That removes the selected skew and table. It still inherits production's pairing gap 3w_tet/√A and the LN window, which is why its rows are labelled Selected, not Conditional.

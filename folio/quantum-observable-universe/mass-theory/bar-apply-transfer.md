@@ -1,4 +1,4 @@
-Let $P \colon \mathbb{R}_{>0} \to \mathrm{Prop}$ be a bar-invariant property of the :refterm[aether parameter]{#aether-parameter}:
+Let $P \colon \mathbb{R}_{>0} \to \mathrm{Prop}$ be a bar-invariant property of the :refterm[aether deformation parameter]{#aether-parameter}:
 
 $$
   \forall\,q > 0,\quad P(q) \iff P(q^{-1}).

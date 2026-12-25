@@ -5,7 +5,7 @@ export default definition({
   defines: ["aether-parameter", "aether-ring", "aether-algebra"],
   renamedFrom: ["def:substrate-parameter"],
   cites: ["lusztig1993", "turaev1994"],
-  title: "The aether ring, the aether parameter, and aether algebras",
+  title: "The aether ring, the aether deformation parameter, and aether algebras",
   tags: ["substrate", "vacuum-ring", "aether-ring", "deformation", "chirality"],
   lean: {
     ref: "qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt",

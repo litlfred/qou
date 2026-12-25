@@ -7,6 +7,7 @@ import Mathlib.Tactic
 This file attacks — and returns an **honest scope-(a) negative on closure** — the
 question of whether the super-Berezinian even/odd cross-sector mixing term
 `t = B·D⁻¹·C` supplies the **A=3 magnitude factor**
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r* = μ₃/c₃ ≈ 1.585` (the factor by which every *single*-Markov-trace ingredient
 — level / geometric `W_λ` / edge / exact-order `μ̄_A` / Vassiliev-weight — is
 bracketed short; see `docs/coordination/option-e.md`).

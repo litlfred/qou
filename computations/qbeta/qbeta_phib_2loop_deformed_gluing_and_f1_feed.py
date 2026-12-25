@@ -55,7 +55,7 @@ def main() -> int:
     # ---------- (2) exact two-variable deformed gluing ----------
     from qbeta_c3_barodd_gluing_newton_solve import solve_shape, vol_of_m  # noqa
     from qou_substrate.constants import q_at  # noqa
-    q0 = mp.mpf(str(q_at()))
+    q0 = q_at(mp.mp.dps)
     u = 2 * mp.log(q0)                          # meridian holonomy
     z_def = mp.mpc(solve_shape(q0))            # EXACT deformed shape (two-variable gluing)
     A1_3854 = mp.mpc("0.2743277704208", "0.40021146846546")  # #3854 single-constraint approx
