@@ -1,0 +1,681 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:37:07.226998+00:00",
+  "commitSha": "df29271eaaf3f2159a2ee5bf5f8de24685fe84d4",
+  "assertions": [
+    {
+      "name": "sympy_all_12_stage_t2_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "all_zero | exact == 0 across all 12 Lean-4 polynomial-ring identities"
+    },
+    {
+      "name": "dual_flint_vs_mpmath_agreement_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "8.429901759044055e-109 | < 1e-100 across substrate, Option-A RGE, all 4 mechanisms, and 3x3 Bring CKM"
+    },
+    {
+      "name": "rk4_step_halving_convergence_lt_1e-7_gev",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "5.775860031647055e-8 | < 1e-7 GeV (N=80/40 vs N=40/20 on canonical Option-A doublet LR)"
+    },
+    {
+      "name": "mech_a_oneloop_patisalam_threshold_nogo_lt_4pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max|delta_1loop|=1.5666418%, ln(M_X/mu)_req25%=23.37045 | max|delta_1loop| < 4% for M/mu in [1/2, e] AND ln(M_X/mu)_req25% > 15"
+    },
+    {
+      "name": "mech_b_singlet_bidoublet_vev_invariance_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0.0 | |M_d - M_l| < 1e-110 across all 5 QOU bidoublet VEV ratios r_kappa"
+    },
+    {
+      "name": "mech_b_adjoint_15H_x_minus_1_over_13_gives_3_over_4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0.0 | |(1 - 1/13)/(1 + 3/13) - 3/4| < 1e-110"
+    },
+    {
+      "name": "mech_c_five_clebsch_and_qstep_strict_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0.49282023 < 0.65709364 < 0.73123371 < 0.75 < 0.81165375 | 3 q_0^2 < 4 < 3 q_0^3 AND 0 < 3/(2[3]_q) < 2/[3]_q < 1/q^3 < 3/4 < 1/q^2 < 1"
+    },
+    {
+      "name": "mech_d_bring_ckm_row1_unitarity_lt_1e-110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2.537941837315649e-116 | |V_ud|^2 + |V_us|^2 + |V_ub|^2 - 1 < 1e-110 (Stage-2 & Stage-3A Bring CKM)"
+    },
+    {
+      "name": "mech_d_hermitian_repulsion_vs_skew_attraction_sign_dichotomy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "R0=22.76434, Fritzsch=24.50816 (UP), Herm=24.1014 (UP), Skew_ad=18.64579 (DOWN) | Fritzsch & Hermitian strictly > R0 AND all Skew-Cayley (2x2 & 3x3) strictly < R0"
+    },
+    {
+      "name": "mech_d_skew_cayley_ratio_shift_identity_lt_1e-105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1.949139331058419e-113 | |s0*md_s - ms_s*d0 - (s0 - d0)*(md_s - d0)| < 1e-105"
+    },
+    {
+      "name": "mech_d_3x3_skew_cayley_vieta_cubic_and_det_lt_1e-105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "4.875114760560611e-116 | 3x3 Gram det(G) = det(Y_3)^2 and Vieta cubic residual < 1e-105"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 149,
+  "computation": "down-sector-optionA-threshold-ckm",
+  "scriptFile": "down_sector_optionA_threshold_ckm_probe.py",
+  "scriptHash": "2f3a510bd499",
+  "scriptCommitSha": "df29271eaaf3f2159a2ee5bf5f8de24685fe84d4",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/down_sector_optionA_threshold_ckm_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/down_sector_optionA_threshold_ckm_probe.py"
+  },
+  "description": "Dual 420-bit FLINT + 115-dps mpmath + exact SymPy audit of down-sector Option-A (M_{4C} = M_U) 1-loop Pati-Salam thresholds, custodial bidoublet (kappa_1, kappa_2), SU(4)_C Clebsch / q-step candidates, and Bring H_5(q) CKM off-diagonal m_s/m_d textures.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 420,
+    "rk4_steps_sm": 80,
+    "rk4_steps_lr": 40,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_gates": 0
+  },
+  "data": {
+    "lean_module": "QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge",
+    "policy": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "work_dps": 115,
+      "flint_prec_bits": 420
+    },
+    "sympy_stage_t2_certification": {
+      "lean_module": "QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge",
+      "defects": {
+        "su4c_casimir_quark_12_over_24": "0",
+        "su4c_casimir_lepton_36_over_24": "0",
+        "su4c_casimir_diff_minus_1": "0",
+        "zr_bl_charge_sq_split_minus_8_over_36": "0",
+        "bidoublet_singlet_md_eq_ml": "0",
+        "bidoublet_15H_splitting_4Z": "0",
+        "bidoublet_15H_3_over_4_lock_13Z_plus_Y": "0",
+        "bidoublet_mt_mb_y2_zero_lock": "0",
+        "q3_minus_3_eq_q2_minus_1_sq": "0",
+        "hermitian_level_repulsion_disc_identity": "0",
+        "skew_cayley_level_attraction_disc_identity": "0",
+        "skew_cayley_ratio_reduction_identity": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "dual_engine_diagnostics": {
+      "max_flint_vs_mpmath_rel_diff": "8.429901759044055e-109",
+      "rk4_step_halving_conv_gev": "5.775860031647055e-8",
+      "max_skew_shift_identity_err": "1.949139331058419e-113",
+      "max_3x3_vieta_and_det_err": "4.875114760560611e-116"
+    },
+    "qou_optionA_baseline": {
+      "q_0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h_0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q_dim_3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "g_U_85dps": "0.5287222830868936242741051363961219721791163487659669651488477777773403128603089423089",
+      "M_R_k14_gev": "69359320647.39324",
+      "M_U_Lambda_EWB_gev": "2143912667635223.0",
+      "optionA_c2_baseline": {
+        "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+        "vs_pdg_2024_rel_pct": "35.25288134434292",
+        "vs_pdg_2024_pull_sigma": "210.6611466619806"
+      },
+      "optionA_c1_baseline": {
+        "mb_mb_gev_85dps": "5.716124387309688880133947490673386893587992032450086203086268728077772695126297686572",
+        "vs_pdg_2024_rel_pct": "36.65131215179749",
+        "vs_pdg_2024_pull_sigma": "219.0177696156698"
+      },
+      "bring_ckm_stage2_unframed": {
+        "a_d": "0.1039637100524101",
+        "V_us": "0.2157579290259371",
+        "V_cb": "0.04008778042961834",
+        "V_ub": "0.003683730964033331"
+      },
+      "bring_ckm_stage3a_ribbon_framed": {
+        "a_d": "0.1095315084868328",
+        "V_us": "0.2259447496189256",
+        "V_us_vs_pdg_pct": "0.415425811708654",
+        "V_cb": "0.04006775504366609",
+        "V_ub": "0.003789902485457977"
+      }
+    },
+    "mechanism_a_1loop_patisalam_thresholds": {
+      "table_by_M_over_mu": {
+        "half": {
+          "M_over_mu": "0.5",
+          "delta_X_pct": "0.5592024332070618",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "0.106835222101922",
+          "delta_scalar_pct": "0.06288248904331755",
+          "delta_total_pct": "0.7289201443523013",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.698867617012520271579668499315623050620390039952285753450658232716639577519403324776",
+            "vs_pdg_2024_rel_pct": "36.23876684227875",
+            "vs_pdg_2024_pull_sigma": "216.5525167160743"
+          }
+        },
+        "inv_sqrt2": {
+          "M_over_mu": "0.7071067811865475",
+          "delta_X_pct": "0.1910885337263421",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "0.03650732673801706",
+          "delta_scalar_pct": "0.03144124452165877",
+          "delta_total_pct": "0.259037104986018",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.672283382484934391127974111388863308175099939101164002757885792547730552511039296885",
+            "vs_pdg_2024_rel_pct": "35.60323649258748",
+            "vs_pdg_2024_pull_sigma": "212.7547689264192"
+          }
+        },
+        "unity": {
+          "M_over_mu": "1.0",
+          "delta_X_pct": "-0.1770253657543775",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "-0.03382056862588784",
+          "delta_scalar_pct": "0.0",
+          "delta_total_pct": "-0.2108459343802654",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.645699147957348510676279723462103565729809838250042252065113352378821527502675268993",
+            "vs_pdg_2024_rel_pct": "34.96770614289621",
+            "vs_pdg_2024_pull_sigma": "208.9570211367641"
+          }
+        },
+        "sqrt2": {
+          "M_over_mu": "1.414213562373095",
+          "delta_X_pct": "-0.5451392652350972",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "-0.1041484639897927",
+          "delta_scalar_pct": "-0.03144124452165877",
+          "delta_total_pct": "-0.6807289737465487",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.619114913429762630224585335535343823284519737398920501372340912209912502494311241102",
+            "vs_pdg_2024_rel_pct": "34.33217579320494",
+            "vs_pdg_2024_pull_sigma": "205.1592733471089"
+          }
+        },
+        "two": {
+          "M_over_mu": "2.0",
+          "delta_X_pct": "-0.9132531647158169",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "-0.1744763593536976",
+          "delta_scalar_pct": "-0.06288248904331755",
+          "delta_total_pct": "-1.150612013112832",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.592530678902176749772890947608584080839229636547798750679568472041003477485947213211",
+            "vs_pdg_2024_rel_pct": "33.69664544351367",
+            "vs_pdg_2024_pull_sigma": "201.3615255574538"
+          }
+        },
+        "euler_e": {
+          "M_over_mu": "2.718281828459045",
+          "delta_X_pct": "-1.239177560280643",
+          "delta_WR_pct": "0.0",
+          "delta_ZR_pct": "-0.2367439803812149",
+          "delta_scalar_pct": "-0.0907202551015488",
+          "delta_total_pct": "-1.566641795763406",
+          "mb_after_1loop_c2": {
+            "mb_mb_gev_85dps": "5.568993261319793901457498613539651684812933589593684576307834100402471999495776650272",
+            "vs_pdg_2024_rel_pct": "33.13395317522816",
+            "vs_pdg_2024_pull_sigma": "197.9990373313991"
+          }
+        }
+      },
+      "max_abs_1loop_shift_pct": "1.566641795763406",
+      "ln_MX_over_mu_required_for_25pct_shift": "23.37044988671988",
+      "MX_over_mu_required_for_25pct_shift": "14114237642.16838",
+      "verdict": "RULED_OUT_PERTURBATIVELY (1-loop O(g_U^2/(16 pi^2)) ~ 0.2-1.5% is >20x too small for 35% gap)"
+    },
+    "mechanism_b_custodial_bidoublet": {
+      "singlet_bidoublet_by_r_kappa": {
+        "r_k_zero": {
+          "r_kappa_85dps": "0.0",
+          "singlet_yb_over_ytau_defect": "0.0",
+          "pure_Y2_zero_mb_over_mt": "0.0",
+          "mb_singlet_c2": {
+            "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+            "vs_pdg_2024_rel_pct": "35.25288134434292",
+            "vs_pdg_2024_pull_sigma": "210.6611466619806"
+          }
+        },
+        "r_k_h0_sq_over_q3": {
+          "r_kappa_85dps": "0.0143595358875304501085086097144759087768871011997122673782999134142702660622139166512",
+          "singlet_yb_over_ytau_defect": "0.0",
+          "pure_Y2_zero_mb_over_mt": "0.01435953588753045",
+          "mb_singlet_c2": {
+            "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+            "vs_pdg_2024_rel_pct": "35.25288134434292",
+            "vs_pdg_2024_pull_sigma": "210.6611466619806"
+          }
+        },
+        "r_k_h0": {
+          "r_kappa_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "singlet_yb_over_ytau_defect": "0.0",
+          "pure_Y2_zero_mb_over_mt": "0.2090602987956393",
+          "mb_singlet_c2": {
+            "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+            "vs_pdg_2024_rel_pct": "35.25288134434292",
+            "vs_pdg_2024_pull_sigma": "210.6611466619806"
+          }
+        },
+        "r_k_inv_q2": {
+          "r_kappa_85dps": "0.497290545604915555995839231664869631848190730328513976348527555077607815289695433289",
+          "singlet_yb_over_ytau_defect": "0.0",
+          "pure_Y2_zero_mb_over_mt": "0.4972905456049156",
+          "mb_singlet_c2": {
+            "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+            "vs_pdg_2024_rel_pct": "35.25288134434292",
+            "vs_pdg_2024_pull_sigma": "210.6611466619806"
+          }
+        },
+        "r_k_inv_q0": {
+          "r_kappa_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+          "singlet_yb_over_ytau_defect": "0.0",
+          "pure_Y2_zero_mb_over_mt": "0.9009182839557415",
+          "mb_singlet_c2": {
+            "mb_mb_gev_85dps": "5.657628026633864451676868696612931087998138155335927216226228796023586376433476746587",
+            "vs_pdg_2024_rel_pct": "35.25288134434292",
+            "vs_pdg_2024_pull_sigma": "210.6611466619806"
+          }
+        }
+      },
+      "adjoint_15H_mixing_by_x": {
+        "x_minus_1_over_15_dim15": {
+          "x_Z_over_Y": "-0.06666666666666667",
+          "c_btau_uv_85dps": "0.7777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.563608014040061275788746255158021785497155203766545727996525712991353416833848651621",
+            "vs_pdg_2024_rel_pct": "9.098924552714828",
+            "vs_pdg_2024_pull_sigma": "54.37257343429447"
+          }
+        },
+        "x_minus_1_over_13_exact_3over4": {
+          "x_Z_over_Y": "-0.07692307692307692",
+          "c_btau_uv_85dps": "0.75",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.424731880141367398921967225823168346839655776884003741782563337894178893714292206621",
+            "vs_pdg_2024_rel_pct": "5.778911789179235",
+            "vs_pdg_2024_pull_sigma": "34.53312573448106"
+          }
+        },
+        "x_minus_1_over_12_dimSM": {
+          "x_Z_over_Y": "-0.08333333333333333",
+          "c_btau_uv_85dps": "0.7333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.341147501318282314511682932304656937323390678459531518319459034908374772802435933684",
+            "vs_pdg_2024_rel_pct": "3.780719610764578",
+            "vs_pdg_2024_pull_sigma": "22.59250018832604"
+          }
+        },
+        "x_minus_1_over_8_dimO": {
+          "x_Z_over_Y": "-0.125",
+          "c_btau_uv_85dps": "0.6363636363636363636363636363636363636363636363636363636363636363636363636363636363636",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "3.850661312009567030687682538176440517028633729447397582499968711792662385086380682017",
+            "vs_pdg_2024_rel_pct": "-7.94498417380906",
+            "vs_pdg_2024_pull_sigma": "-47.47695542720471"
+          }
+        }
+      },
+      "verdict": "Pure (1,2,2) singlet bidoublet has ZERO leverage on y_b/y_tau for ANY r_kappa = kappa_2/kappa_1 (while r_kappa = h_0^2/[3]_q = 0.01387 naturally sets m_b/m_t); breaking y_b = y_tau requires an adjoint (15,2,2) coupling Z/Y ~ -1/13 (exact 3/4) or -1/15 (7/9)."
+    },
+    "mechanism_c_optionA_clebsch_and_qstep_candidates": {
+      "candidates_in_strict_ascending_order": {
+        "c_3_over_2q3": {
+          "c_btau_uv_85dps": "0.4928202320562347749457456951427620456115564494001438663108500432928648669688930416744",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "3.109112802320164318553629795758806533315029547819425293035650100866056113878068224976",
+            "vs_pdg_2024_rel_pct": "-25.67265593305847",
+            "vs_pdg_2024_pull_sigma": "-153.4124568114051"
+          },
+          "mb_c1": {
+            "mb_mb_gev_85dps": "3.140188842284870268774397041873337201813940242778619985429290119939959251076504363162",
+            "vs_pdg_2024_rel_pct": "-24.92974319185106",
+            "vs_pdg_2024_pull_sigma": "-148.9730225307328"
+          }
+        },
+        "c_2_over_q3": {
+          "c_btau_uv_85dps": "0.6570936427416463665943275935236827274820752658668584884144667243904864892918573888992",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "3.95614972600930569137863510456838571650311837179805059389549807931794070862679892531",
+            "vs_pdg_2024_rel_pct": "-5.42314783625853",
+            "vs_pdg_2024_pull_sigma": "-32.40718199867062"
+          },
+          "mb_c1": {
+            "mb_mb_gev_85dps": "3.996303198747062834968037847966546100082129929819389821933359341324505735770749515644",
+            "vs_pdg_2024_rel_pct": "-4.463227378745808",
+            "vs_pdg_2024_pull_sigma": "-26.67097160756245"
+          }
+        },
+        "c_inv_q0_cube": {
+          "c_btau_uv_85dps": "0.7312337075494336740413527810951064267639898093294822240650599657501525989913197787836",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.330603626920247539263051611683157452128704389517893409643731870712526282324846088725",
+            "vs_pdg_2024_rel_pct": "3.528654719585167",
+            "vs_pdg_2024_pull_sigma": "21.08623241717822"
+          },
+          "mb_c1": {
+            "mb_mb_gev_85dps": "4.374782844479088445686823762427496292764558858712102645497944414232419206263234633951",
+            "vs_pdg_2024_rel_pct": "4.584815789602879",
+            "vs_pdg_2024_pull_sigma": "27.39754921129835"
+          }
+        },
+        "c_3_over_4_su4c_singlet": {
+          "c_btau_uv_85dps": "0.75",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.424731880141367398921967225823168346839655776884003741782563337894178893714292206621",
+            "vs_pdg_2024_rel_pct": "5.778911789179235",
+            "vs_pdg_2024_pull_sigma": "34.53312573448106"
+          },
+          "mb_c1": {
+            "mb_mb_gev_85dps": "4.469924158792323388780385995661834621064700892996863798296485436124485879330933855693",
+            "vs_pdg_2024_rel_pct": "6.859291388771776",
+            "vs_pdg_2024_pull_sigma": "40.98916554176048"
+          }
+        },
+        "c_inv_q0_sq": {
+          "c_btau_uv_85dps": "0.81165375436575805813221482214175212491853253779650630755266387068800625083814485403",
+          "mb_c2": {
+            "mb_mb_gev_85dps": "4.732273056488661276861601367032120853248578960694169370566380238362942337006661416076",
+            "vs_pdg_2024_rel_pct": "13.13107952399381",
+            "vs_pdg_2024_pull_sigma": "78.46757949838018"
+          },
+          "mb_c1": {
+            "mb_mb_gev_85dps": "4.780778114159121221425183149767194029706355681341112153201975306257204036504678349201",
+            "vs_pdg_2024_rel_pct": "14.29065537076551",
+            "vs_pdg_2024_pull_sigma": "85.39687345130303"
+          }
+        }
+      },
+      "verdict": "Under full coupled 2-loop RGE + self-consistent 3-loop Chetyrkin extraction (where alpha_s(m_b) grows as m_b drops), 2/[3]_{q_0} = 0.6571 (3.956 GeV, -5.42% vs PDG) and 1/q_0^3 = 0.7312 (4.331 GeV, +3.53% vs PDG) / SU(4)_C 3/4 = 0.7500 (4.425 GeV, +5.78% vs PDG) bracket PDG 4.183(7) GeV cleanly; no winner selected pending microscopic UV derivation."
+    },
+    "mechanism_d_ckm_off_diagonal_ms_over_md": {
+      "by_gj_arm": {
+        "c_GJ_quantum_q3": {
+          "diagonal_baseline": {
+            "ms_mev": "138.0485674851716",
+            "md_mev": "6.064246738111368",
+            "ms_over_md_85dps": "22.76433882836453308972497242309810124985760104010449220853559607123529292857629921147",
+            "vs_flag_2024_rel_pct": "14.39366245409313",
+            "vs_flag_2024_pull_sigma": "9.547796094548444"
+          },
+          "fritzsch_zero11_UPWARD": {
+            "ms_mev": "143.2384966270917",
+            "md_mev": "5.844522211458065",
+            "sin_theta_d_gst": "0.1979978240753208",
+            "ms_over_md_85dps": "24.50816190693494720698509439116532833327258750535571189351615661547418571417778798925",
+            "vs_flag_2024_rel_pct": "23.15659249716054",
+            "vs_flag_2024_pull_sigma": "15.36053968978316"
+          },
+          "hermitian_A_eq_ad_sqrt_sd_UPWARD": {
+            "ms_mev": "138.1246201409818",
+            "md_mev": "5.988194082301164",
+            "ms_over_md_85dps": "23.06615621381175825933075576408996078985544472860500643267502930433725656118922947651",
+            "vs_flag_2024_rel_pct": "15.9103327327224",
+            "vs_flag_2024_pull_sigma": "10.55385404603919"
+          },
+          "hermitian_A_eq_Vus_sqrt_sd_UPWARD": {
+            "ms_mev": "138.3715874273009",
+            "md_mev": "5.741226795982057",
+            "ms_over_md_85dps": "24.10139720035775984823745094868743915843223852740342559557373452841354421917653289946",
+            "vs_flag_2024_rel_pct": "21.11254874551638",
+            "vs_flag_2024_pull_sigma": "14.00465733452587"
+          },
+          "skew_2x2_A_eq_Vus_sqrt_sd_DOWNWARD": {
+            "ms_mev": "138.3445184233637",
+            "md_mev": "6.360197676303495",
+            "ms_over_md_85dps": "21.75160670537030104999061107609864500728599408904850876495345015446258467124955894439",
+            "vs_flag_2024_rel_pct": "9.304556308393473",
+            "vs_flag_2024_pull_sigma": "6.172022351234337"
+          },
+          "skew_2x2_A_eq_ad_unframed_s0_DOWNWARD": {
+            "ms_mev": "139.4639705709421",
+            "md_mev": "7.479649823881838",
+            "ms_over_md_85dps": "18.64578875412674426873726953377609552871602978174525527926844303288352631149293492415",
+            "vs_flag_2024_rel_pct": "-6.302569074739979",
+            "vs_flag_2024_pull_sigma": "-4.180704152910852"
+          },
+          "skew_2x2_A_eq_ad_ribbon_s0_DOWNWARD": {
+            "ms_mev": "139.6179737938205",
+            "md_mev": "7.633653046760243",
+            "ms_over_md_85dps": "18.28979820520857386117606920036120483788594826200050997331261745586634099140409092482",
+            "vs_flag_2024_rel_pct": "-8.091466305484553",
+            "vs_flag_2024_pull_sigma": "-5.36733931597142"
+          },
+          "skew_2x2_A_eq_half_Vus_s0_DOWNWARD": {
+            "ms_mev": "139.716992480448",
+            "md_mev": "7.732671733387833",
+            "ms_over_md_85dps": "18.0683982584160888550054613906365471265334133615090396373933548298669498933462429994",
+            "vs_flag_2024_rel_pct": "-9.204028852180458",
+            "vs_flag_2024_pull_sigma": "-6.105339138613037"
+          },
+          "skew_3x3_unframed_ad_cd_DOWNWARD": {
+            "md_mev": "7.473303357501616",
+            "ms_mev": "140.1027524228282",
+            "mb_mev": "5658.273154952131",
+            "ms_over_md_85dps": "18.7470982670862200984004380467727671330201523452664734089819957023527864140172369004",
+            "vs_flag_2024_rel_pct": "-5.793476044792864",
+            "vs_flag_2024_pull_sigma": "-3.843005776379266"
+          },
+          "skew_3x3_ribbon_ad_cd_DOWNWARD": {
+            "md_mev": "7.626630484050118",
+            "ms_mev": "140.2560799954082",
+            "mb_mev": "5658.273155398162",
+            "ms_over_md_85dps": "18.39030752686018497027142372142469869807240592829326048661416457029199743096377454412",
+            "vs_flag_2024_rel_pct": "-7.586394337386005",
+            "vs_flag_2024_pull_sigma": "-5.032308243799383"
+          },
+          "perturbative_1_minus_2Vus2_ribbon": {
+            "ms_over_md_85dps": "20.44005294489762439183511664222769227838751128743884392673845532900996236329654146001",
+            "vs_flag_2024_rel_pct": "2.713833893957912",
+            "vs_flag_2024_pull_sigma": "1.800176482992081"
+          },
+          "perturbative_1_minus_2Vus2_unframed": {
+            "ms_over_md_85dps": "20.64491132172890422741247494491592437612990763089996674355167294007882133113842360655",
+            "vs_flag_2024_rel_pct": "3.743272973512082",
+            "vs_flag_2024_pull_sigma": "2.483037739096347"
+          }
+        },
+        "c_GJ_classical_3": {
+          "diagonal_baseline": {
+            "ms_mev": "140.0597606445459",
+            "md_mev": "5.977166969444618",
+            "ms_over_md_85dps": "23.4324658087240657378472380931879938831848157605280726994906524840270644204377591006",
+            "vs_flag_2024_rel_pct": "17.75108446595008",
+            "vs_flag_2024_pull_sigma": "11.77488602908022"
+          },
+          "fritzsch_zero11_UPWARD": {
+            "ms_mev": "145.1626818804996",
+            "md_mev": "5.767050899225352",
+            "sin_theta_d_gst": "0.1954742208190682",
+            "ms_over_md_85dps": "25.17104225662344960607815908589653418018035438161023188365096188450327978508136374998",
+            "vs_flag_2024_rel_pct": "26.4876495307711",
+            "vs_flag_2024_pull_sigma": "17.5701408554115"
+          },
+          "hermitian_A_eq_ad_sqrt_sd_UPWARD": {
+            "ms_mev": "140.1346244822391",
+            "md_mev": "5.902303131751379",
+            "ms_over_md_85dps": "23.74236316809727089590908178617016251318675695141896961168799041441510472940782003116",
+            "vs_flag_2024_rel_pct": "19.3083576286295",
+            "vs_flag_2024_pull_sigma": "12.8078772269909"
+          },
+          "hermitian_A_eq_Vus_sqrt_sd_UPWARD": {
+            "ms_mev": "140.3777496642049",
+            "md_mev": "5.659177949785619",
+            "ms_over_md_85dps": "24.80532524507780346697456250365451947919735984181544472715541126565136502586367653738",
+            "vs_flag_2024_rel_pct": "24.64987560340605",
+            "vs_flag_2024_pull_sigma": "16.35108415025934"
+          },
+          "skew_2x2_A_eq_Vus_sqrt_sd_DOWNWARD": {
+            "ms_mev": "140.3518279109658",
+            "md_mev": "6.269234235864601",
+            "ms_over_md_85dps": "22.38739575370319301539423485019083445360765720257899828677228363894271019154454763861",
+            "vs_flag_2024_rel_pct": "12.49947614926228",
+            "vs_flag_2024_pull_sigma": "8.291319179010643"
+          },
+          "skew_2x2_A_eq_ad_unframed_s0_DOWNWARD": {
+            "ms_mev": "141.4974761104712",
+            "md_mev": "7.414882435369944",
+            "ms_over_md_85dps": "19.08290216922523371455109631380157437012496789761295560867335000488051632566935901393",
+            "vs_flag_2024_rel_pct": "-4.106019250124454",
+            "vs_flag_2024_pull_sigma": "-2.723659435915888"
+          },
+          "skew_2x2_A_eq_ad_ribbon_s0_DOWNWARD": {
+            "ms_mev": "141.6539031059693",
+            "md_mev": "7.57130943086806",
+            "ms_over_md_85dps": "18.70930047165282890009566017814630726309450401380413902744413095281136091530898396648",
+            "vs_flag_2024_rel_pct": "-5.983414715312418",
+            "vs_flag_2024_pull_sigma": "-3.968998427823904"
+          },
+          "skew_2x2_A_eq_half_Vus_s0_DOWNWARD": {
+            "ms_mev": "141.7544797954386",
+            "md_mev": "7.671886120337321",
+            "ms_over_md_85dps": "18.47713555336322389407176579455566058522975763683268974428085505297481733006610448734",
+            "vs_flag_2024_rel_pct": "-7.150072596164704",
+            "vs_flag_2024_pull_sigma": "-4.742881488789254"
+          },
+          "skew_3x3_unframed_ad_cd_DOWNWARD": {
+            "md_mev": "7.408520849859548",
+            "ms_mev": "142.1360192182289",
+            "mb_mev": "5658.272931327133",
+            "ms_over_md_85dps": "19.18547873438508766071255084043722440877250904464123676765960842500843894499002300749",
+            "vs_flag_2024_rel_pct": "-3.590559123693027",
+            "vs_flag_2024_pull_sigma": "-2.381737552049708"
+          },
+          "skew_3x3_ribbon_ad_cd_DOWNWARD": {
+            "md_mev": "7.564270187782877",
+            "ms_mev": "142.2917690149494",
+            "mb_mev": "5658.27293178593",
+            "ms_over_md_85dps": "18.81103734829120358101614836744471461043634296150538313441592266521730751206363370718",
+            "vs_flag_2024_rel_pct": "-5.472174129189932",
+            "vs_flag_2024_pull_sigma": "-3.629875505695988"
+          },
+          "perturbative_1_minus_2Vus2_ribbon": {
+            "ms_over_md_85dps": "21.03996278438073997717595079504849935332184320050457939446005601817929972877176922923",
+            "vs_flag_2024_rel_pct": "5.728456202918291",
+            "vs_flag_2024_pull_sigma": "3.7998759479358"
+          },
+          "perturbative_1_minus_2Vus2_unframed": {
+            "ms_over_md_85dps": "21.25083369729952064813818278565330027178822939666275337747909558639503028184752080897",
+            "vs_flag_2024_rel_pct": "6.788109031655883",
+            "vs_flag_2024_pull_sigma": "4.502778990998402"
+          }
+        }
+      },
+      "verdict": "EXACT SIGN DICHOTOMY: Classic Fritzsch/GJ zero-11 (24.51 / 25.17) and Hermitian perturbations (23.07-24.81) push m_s/m_d STRICTLY UPWARD (worsening FLAG 19.9(3) tension), whereas QOU's Bring skew-Cayley antisymmetric sign pushes m_s/m_d STRICTLY DOWNWARD (22.76 -> 21.75 / 18.65 / 18.29 in 2x2 and 18.75 / 18.39 in full 3x3; c_GJ = 3 + 3x3 unframed gives 19.19, -3.59% vs FLAG; perturbative 1 - 2|V_us|^2 gives 20.44, +2.71% vs FLAG)."
+    },
+    "honest_s3b_cond_premise": {
+      "structure": "QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge.DownSectorOptionAUVTexturePremise",
+      "global_instances": 0,
+      "fake_retirements": 0
+    },
+    "runtime_seconds": "35.353"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "comparison_only_never_fitted_or_fed_into_qou_derivations",
+    "unit_calibration_note": "Only Cal_e (m_e = 0.51099895069 MeV, CODATA 2022) sets the GeV/MeV dimensional unit; every dimensionless mass ratio, gauge coupling, CKM modulus, and UV scale ratio is derived purely from q_0.",
+    "references": {
+      "pdg_2024_quark_masses_and_ckm": {
+        "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), https://doi.org/10.1103/PhysRevD.110.030001",
+        "m_b_msbar_mb_GeV": "4.183",
+        "m_b_msbar_mb_unc_GeV": "0.007",
+        "m_s_msbar_2GeV_MeV": "93.5",
+        "m_s_msbar_2GeV_unc_MeV": "0.8",
+        "m_d_msbar_2GeV_MeV": "4.70",
+        "m_d_msbar_2GeV_unc_MeV": "0.07",
+        "m_s_over_m_d_pdg": "19.89",
+        "V_us_fit": "0.22501",
+        "V_us_fit_unc": "0.00068",
+        "V_cb_fit": "0.04183",
+        "V_cb_fit_unc": "0.00079"
+      },
+      "flag_2024_lattice_quark_masses": {
+        "citation": "Y. Aoki et al. (Flavour Lattice Averaging Group, FLAG 2024), arXiv:2411.04268 [hep-lat] (2024), N_f = 2+1+1 averages",
+        "m_b_msbar_mb_GeV": "4.195",
+        "m_b_msbar_mb_unc_GeV": "0.014",
+        "m_s_msbar_2GeV_MeV": "92.4",
+        "m_s_msbar_2GeV_unc_MeV": "0.6",
+        "m_d_msbar_2GeV_MeV": "4.67",
+        "m_d_msbar_2GeV_unc_MeV": "0.09",
+        "m_s_over_m_d_flag": "19.9",
+        "m_s_over_m_d_flag_unc": "0.3"
+      },
+      "codata_2022_leptons_proton_alpha": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), https://doi.org/10.1103/RevModPhys.97.025002",
+        "m_e_MeV": "0.51099895069",
+        "m_mu_MeV": "105.6583755",
+        "m_p_MeV": "938.27208943",
+        "alpha_em_0_inv": "137.035999177"
+      },
+      "wright_1994_hall_1981_threshold_matching": {
+        "citation": "L. J. Hall, Grand Unification of Effective Gauge Theories, Nucl. Phys. B 178, 75 (1981); B. D. Wright, Yukawa Coupling Thresholds: Application to the MSSM and the Minimal Supersymmetric SU(5) GUT, arXiv:hep-ph/9404217 (1994); S. Weinberg, Phys. Lett. B 91, 51 (1980)",
+        "note": "Exact MS-bar 1-loop heavy vector-boson Yukawa matching formula -(g^2/(16 pi^2))*(C_q - C_l)*(1 + 3 ln(M_V^2/mu^2))."
+      },
+      "georgi_jarlskog_1979_gatto_sartori_tonin_1968": {
+        "citation": "H. Georgi and C. Jarlskog, A New Lepton-Quark Mass Relation in a Unified Theory, Phys. Lett. B 86, 297 (1979); R. Gatto, G. Sartori, and M. Tonin, Weak Self-Masses, Cabibbo Angle, and Broken SU(2) x SU(2), Phys. Lett. B 28, 128 (1968); H. Fritzsch, Weak-Interaction Mixing in the Six-Quark Theory, Phys. Lett. B 73, 317 (1978)",
+        "note": "Exact 2x2 flavor-to-mass texture formulas for comparison with Bring skew-Cayley sign."
+      }
+    }
+  }
+}

@@ -426,7 +426,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F22 QOU Hadronic Dispersion & Analytical Sirlin M_W)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): dis-sum-rules-and-crewther-bridge, electroweak-precision-mw-and-zwidth-bridge, electroweak-vev-custodial-closure, qcd-running-alpha-s-and-r-ratio-bridge, quantum-metrology-and-alpha-recoil-bridge, vector-meson-leptonic-radiative-and-ksrf-bridge'})
         print(f"Wrote {out_path}")
     print(f"  Delta_alpha_had^(5)_QOU(M_Z^2) = {fmt_arb(da_had5_qou, 7)} (vs KNT19 0.02761: {fmt_arb((da_had5_qou - da_knt_exp)/da_knt_unc, 3)} sigma)")
     print(f"  1/alpha(M_Z)^QOU               = {fmt_arb(alpha_inv_MZ_qou, 7)} (vs PDG 128.951 ± 0.014: {fmt_arb((alpha_inv_MZ_qou - ainv_pdg_exp)/ainv_pdg_unc, 3)} sigma)")

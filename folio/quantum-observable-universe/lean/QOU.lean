@@ -344,6 +344,8 @@ import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Core.HeckeDirectLimitAlgebra
+import QOU.Core.HydrogenFineStructureJOnly
+import QOU.Core.HydrogenRadialMoments
 import QOU.Nuclear.AlphaHolePair
 import QOU.StandardModel.ConjugateSectorMass
 import QOU.StandardModel.JointVolumeFormBox
@@ -3112,6 +3114,7 @@ import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
 import QOU.EightfoldWay.MesonOctetTracelessSplit
 import QOU.EightfoldWay.MesonQuotientGenusReading
+import QOU.EightfoldWay.MesonSwapAndScaleUniformity
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
@@ -3166,6 +3169,9 @@ import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
+import QOU.StandardModel.ColourStringTensionValuation
+import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
@@ -4842,6 +4848,8 @@ import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
+import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
+import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
@@ -5000,6 +5008,7 @@ import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
 import QOU.StandardModel.StrongCPNearestNeighborSU3
+import QOU.StandardModel.StrongCPTextureAndRadiativeShape
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.StandardModel.Su2Generators
 import QOU.StandardModel.Su3StructureConstants
@@ -9140,6 +9149,7 @@ import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobIntCastMul
 import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobEqNegIntegral
 import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport.CoreCoordChange
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.IsCoveringMap
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.ExtPt
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.ContinuousMulLeft
@@ -12798,3 +12808,21 @@ import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
+import QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge
+import QOU.StandardModel.F4SpectralActionPlancherelQuartic
+
+import QOU.StandardModel.DownSectorLRRunningAndGJBridge
+import QOU.StandardModel.F11BraidedRMatrixLegSwapBridge
+import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
+import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
+import QOU.StandardModel.N5KoideS3CirculantAndRadiativeStabilityBridge
+import QOU.MassTheory.QTowerSDualityAndSaddleAmplitude
+import QOU.Core.N18N32KmsModularPositivityBridge
+import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
+import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
+import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
+import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
+import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
+import QOU.StandardModel.N12ElectroweakTorusLinkAndMwBridge
+import QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
+import QOU.Nuclear.N47LightClusterA5A8BbnBottleneckBridge

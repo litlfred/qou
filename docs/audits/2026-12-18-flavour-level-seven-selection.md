@@ -138,3 +138,54 @@ the level-`k` `U_q(sl₂)` / Temperley–Lieb category, with three simples.
 (E) is a named hypothesis on the braid side. It replaces "no invertible object" and primitivity
 by "integer spin + three generations + no invertible simple", and the last condition is now a
 statement about the simple current `L_k` and the parity of `k`.
+
+## 2026-12-25: the two rank-3 levels (colour k = 4, flavour k = 5)
+
+PR #16010 (merged 12-21) builds the non-self-dual `W` as a local module of `L₀ ⊕ L₄` in
+`SU(2)₄`, giving the `SU(3)₁` data. Together with the 12-19 result, the two levels whose
+integer-spin part has rank 3 are both used, and they split cleanly:
+
+- `k = 4`: `L₄` is invertible with `h₄ = 1` (`confWeight_level_four_top`), so it condenses
+  (`rank_three_condensable_iff`: rank 3 ∧ condensable simple current ⇔ `k = 4`). Its local modules
+  give `W` (the colour fundamental, per the 12-05 naming note).
+- `k = 5`: no nontrivial invertible simple, nothing condenses; the braid representation is the
+  primitive conductor-7 one (flavour).
+- `rank_three_split`: every rank-3 integer-spin part is exactly one of these.
+
+Reading. The "primitivity" hypothesis for flavour is the same as "the rank-3 level that does
+*not* condense". This does not derive which object is flavour and which is colour; it shows the
+two existing constructions use the two rank-3 levels and cannot collide. Scope (a). Lean in
+`QOU/EightfoldWay/FlavourEvenPartLevel.lean`, std axioms only.
+
+### Which is colour, which is flavour (Deligne factor test)
+
+PR #19243 ("colour is a Deligne factor", gl2×gl3 Jimbo model over a field, generic q) and #19248
+are about tensor factorisation of the generic-q crossing. They do not apply directly to the
+root-of-unity rank-3 data here, so they do not separate k = 4 from k = 5 as stated. The
+categorical analogue does separate them:
+
+- Monodromy charge of `L_k` against `L_j` is `−j/2` (`top_monodromy_charge`), double braiding `(−1)^j`.
+- `k = 4`: `L₄` is in the integer-spin part and transparent to it (`level_four_top_transparent`), so
+  that part is degenerate. It is not a Deligne factor of `SU(2)₄`; it becomes modular only after
+  condensation, as `SU(3)₁` (colour `W`, #16010).
+- `k = 5`: `L₅` is outside the integer-spin part and centralises it exactly (`level_five_top_splits`).
+  By Müger's decomposition (M. Müger, "On the structure of modular categories", Proc. London
+  Math. Soc. 87 (2003) 291–308) `SU(2)₅ ≅ SO(3)₅ ⊠ ⟨L₅⟩`: flavour is a Deligne factor, with no
+  condensation. The splitting is cited, not formalised.
+
+So "flavour = the rank-3 Deligne factor of SU(2)_k" picks k = 5, and "colour = the rank-3 local
+modules" picks k = 4. This is a reading, not a derivation from the QOU axioms: the axioms still
+postulate W.
+
+### Relation to `FlavourColourDiscriminator` and a naming tension
+
+`FlavourColourDiscriminator.no_object_gate_separates` shows no object-level gate (dimension,
+FS type, triality) separates the colour and flavour triples. The monodromy split above is not
+such a gate: it reads the category the triple lives in (degenerate even part that must condense,
+vs a Deligne factor), not the triple's own data. It is a second candidate beside that file's
+Young-channel gate.
+
+Naming (owner ruling 2026-12-25, card cmsg_01CLiYvjTLE97k3bqmy2GDQMCv6KZQqYCswk1xZU7NcuzC): the level-4
+`SU(3)₁` condensate is the **colour** fundamental, as in the 2026-12-05 note in
+`FlavouredQuantumObservableUniverse`; level 5 is flavour, conductor 7. `FlavourLevelFourConformal`
+and `FlavourLocalModuleSU3LevelOne` keep their file names for now; a rename is a separate proposal.
