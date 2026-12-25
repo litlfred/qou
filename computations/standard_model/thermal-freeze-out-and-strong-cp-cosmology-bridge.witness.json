@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:00:22.997316+00:00",
-  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "computedAt": "2026-12-25T11:58:02.079544+00:00",
+  "commitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 697,
   "computation": "thermal-freeze-out-and-strong-cp-cosmology-bridge",
   "scriptFile": "thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
-  "scriptHash": "80e8c44ea7f0",
-  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "scriptHash": "f510a623c510",
+  "scriptCommitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -222,7 +222,7 @@
       "weinberg_wilczek_excess_and_ratio_defect": 0
     },
     "qou_zero_fit_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "G_F_sigma_minus1_GeV_inv2_from_18946": "1.166378768165458190962393494452749864114624860104605163936170357439245120313019899607e-5",
       "M_Pl_GeV_from_18974": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
       "m_conv_Neff_3p044_eV_from_19004": "93.04455152741227835392814377237652839519087579063412252149864795506981254661632841766",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:30:18.490044+00:00",
-  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
+  "computedAt": "2026-12-25T11:57:03.029000+00:00",
+  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 79,
+  "durationMs": 72,
   "computation": "chandrasekhar-limit-and-polytrope-stability-bridge",
   "scriptFile": "chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
-  "scriptHash": "d75eaa346c88",
-  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
+  "scriptHash": "17bf1e613324",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

@@ -161,10 +161,12 @@ def main() -> None:
     zeta5 = arb(5).zeta()
 
     # Exact proton-pinned q_0 at 105 dps
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
+        m_p_gev = arb(_mp.nstr(M_P_MEV_VALIDATION, 50)) / arb(1000)
     h0 = q0 - arb(1) / q0
     q2 = qbal_arb(2, q0)
-    m_p_gev = arb(str(M_P_MEV_VALIDATION)) / arb(1000)
 
     # 1. Exact QOU Zero-Fit Inputs
     alpha_v, N_v = solve_ew_vev_sigma_minus1(q0)
