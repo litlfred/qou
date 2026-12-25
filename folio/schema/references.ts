@@ -4418,6 +4418,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "niu2009" },
   { id: "moller2015" },
   { id: "moller2016epj" },
+  // Owner uploads 2026-12-18, ingested 2026-12-25 (referenced entries).
+  { id: "bergeron2018" },
+  { id: "pain2011" },
+  { id: "kashcheyevs2011" },
+  { id: "heueyama2022" },
+  { id: "hertzog2026" },
   // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
   { id: "milnor-stasheff1974" },
   // 2026-12-12: five entries on disk that ORDER did not list (main failed to load references.ts).

@@ -20,6 +20,8 @@ no magnitude derivation, nothing wired.
 
 Companion probe `computations/deltalambda/mu3_target_frame_robustness_probe.py` measures the
 baseline-class spread of μ₃ (1.73×, across graded / quantum / classical A-scalings) — which *exceeds*
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 the 1.585× gap — while the signs (μ₃>0, μ₄<0) stay robust. The numeric `ℝ` facts below consume that
 probe's reported values; the generic amplification lemma is baseline-independent.
 -/
@@ -75,7 +77,11 @@ theorem mu4_negative_all_baselines :
 /-- **The μ₃ baseline-class spread exceeds the gap it targets.** The magnitude spread
 `μ₃^max / μ₃^min = 0.8128 / 0.4708 ≈ 1.73` exceeds the `1.585×` gap the closure attempts aim to close
 (`0.8128 > 1.585 · 0.4708`). Hence the target's own convention-spread is larger than the gap:
-the "1.6× A=3 magnitude gap" is baseline-CLASS-relative, not absolute. -/
+the "1.6× A=3 magnitude gap" is baseline-CLASS-relative, not absolute.
+
+Scope: `1.585` is the convention-C gap on the `grouped` word. The inequality still holds at the
+convention-D grouped value `1.549` (`0.8128 > 0.7293`) and fails at the canonical `borromean`
+value `2.458` (`0.8128 < 1.1572`). Which gap the paper targets is open (bean qou-mrir). -/
 theorem spread_exceeds_gap : (0.8128 : ℝ) > 1.585 * 0.4708 := by norm_num
 
 /-- **Framing amplification identity.** Over any commutative ring `R`, for invertible units

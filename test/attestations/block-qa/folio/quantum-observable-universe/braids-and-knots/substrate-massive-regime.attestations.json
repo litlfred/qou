@@ -61,6 +61,21 @@
         "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
         "evidence": "Read the restated proposition, its proof and QOU/Confinement/TLIsXXZChain.lean side by side.",
         "notes": "Reviewed by the agent that wrote the change. one_lt_anisotropy over a linearly ordered commutative ring with q*qi = 1, 2 Delta = q + qi, q > 0, q != 1; the proof is mul_two_anisotropy_sub; the two identities are twoMul_eq and twoInv_eq over any commutative ring. Satisfiable: R = Q, q = 2, Delta = 5/4."
+      },
+      {
+        "field_hash": {
+          "md": "b35897171949",
+          "ts": "777ba111269e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

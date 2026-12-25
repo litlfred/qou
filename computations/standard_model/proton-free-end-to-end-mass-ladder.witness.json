@@ -1,0 +1,751 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:53:08.069933+00:00",
+  "commitSha": "a8978b03642133529ac359631605b1d59170783a",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_mass_ladder_and_transport_identities_10_of_10_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge (10/10 exact SymPy ring checks)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_below_1e_95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Dual-engine 115-dps FLINT arb vs mpmath across 4 pins & 12 observables (max rel diff = 7.3921709e-99)"
+    },
+    {
+      "name": "cal_q_switch_core_10_sm_observables_below_0_1_ppb_and_all_17_below_1_1_ppb",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonFreeEndToEndMassLadderBridge.cal_q_switch_preservation_bound"
+    },
+    {
+      "name": "q_alpha_predicts_routeA5_mp_me_within_0_2_combined_sigma_of_codata2022",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-proton-input Form-C q_alpha -> Route A5 m_p/m_e (-0.0741 ppb / -0.1572 combined sigma)"
+    },
+    {
+      "name": "resurgent_eta_IDelta_collapses_muon_anchor_gap_by_over_150x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cross-pin anchor triangle: |q_mu - q_p| / |q_mu^{eta*I_Delta} - q_p| > 150x"
+    },
+    {
+      "name": "proton_free_W7_SM2L_ye_and_RouteB_mp_MZ_within_2_pct_zero_minus12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Proton-free W7 2L SM RGE m_p/m_e (-0.59%) & Route B Split-Levi B2 m_p/M_Z (-1.86%)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 214,
+  "computation": "proton-free-end-to-end-mass-ladder",
+  "scriptFile": "proton_free_end_to_end_mass_ladder_probe.py",
+  "scriptHash": "4c47772cb30d",
+  "scriptCommitSha": "a8978b03642133529ac359631605b1d59170783a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton_free_end_to_end_mass_ladder_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton_free_end_to_end_mass_ladder_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb) + mpmath + exact SymPy global cross-pin consistency audit unifying Route A5/B (#19255), Kuperberg A_2 (#19251), W7 2L SM RGE y_e (#19236), and W2 Dedekind eta*I_Delta muon resurgent shift & P_odd (#19247) across 4 independent q_0 pins (q_p legacy, q_alpha Form-C, q_mu bare, q_mu resurgent).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge",
+    "sympy_stage_t2_checks": {
+      "count": 10,
+      "all_zero": true,
+      "defects": {
+        "kuperberg_frob_sign_eigenvalue": "0",
+        "kuperberg_classical_twelve": "0",
+        "qdim_square_minus_q3": "0",
+        "qdim_square_minus_h2": "0",
+        "routeA5_kuperberg_frob_equivalence": "0",
+        "formC_cubic_reciprocal": "0",
+        "koide_two_thirds_closure": "0",
+        "n12_plancherel_carrier_excess": "0",
+        "hbarQ_exact_transport": "0",
+        "muon_exact_transport": "0"
+      }
+    },
+    "anchor_triangle_115dps": {
+      "q_p_legacy_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q_alpha_formC_85dps": "1.109978582755297461493751419703287494486771237301687824429569333110170471158454672734",
+      "q_mu_bare_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+      "q_mu_resurgent_eta_IDelta_85dps": "1.109978582679179951265769326974033169514517176982412602543987083383664653199449333637",
+      "dq_alpha_minus_qp_over_qp_ppb": "0.0035285851123126",
+      "dq_mu_bare_minus_qp_over_qp_ppb": "11.614060342620",
+      "dq_mu_resurgent_minus_qp_over_qp_ppb": "-0.065047071581265",
+      "muon_anchor_tension_collapse_factor": "178.54855046180",
+      "pin_precision_sigma_q_over_q_ppb": {
+        "q_p_legacy": "0.00083001175422790",
+        "q_alpha_formC": "0.022425823401318",
+        "q_mu_bare": "1.2233536838348",
+        "q_mu_resurgent_eta_IDelta": "1.2233520370850"
+      },
+      "pin_precision_dilution_vs_q_p": {
+        "q_alpha_over_q_p_factor": "27.018681707922",
+        "q_mu_resurgent_over_q_p_factor": "1473.8972440492"
+      }
+    },
+    "cal_q_switch_preservation_audit": {
+      "abs_dq_alpha_over_qp_ppb": "0.0035285851123126",
+      "max_abs_log_sensitivity_core_10": "20.996985402760",
+      "max_abs_drift_core_10_ppb": "0.074089650095622",
+      "lean_bound_0_1_ppb_satisfied_core_10": true,
+      "max_abs_log_sensitivity_all_17_incl_exp_rg": "283.51939119719",
+      "max_abs_drift_all_17_incl_exp_rg_ppb": "1.0004223028303",
+      "per_observable_drift": {
+        "alpha_inv_form_c": {
+          "at_q_p_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "at_q_alpha_85dps": "137.0359991770000000000000000000000000000000000000000000000000000000000000000000000000",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.024112199240004",
+          "abs_shift_ppb": "0.024112199240004",
+          "log_sensitivity_dlnO_dlnq": "6.8333902888915",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "m_p_over_m_e_routeA5": {
+          "at_q_p_85dps": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+          "at_q_alpha_85dps": "1836.152673289960090903726936321443496653199760196403383976339636518120759913492643498",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.074089650095622",
+          "abs_shift_ppb": "0.074089650095622",
+          "log_sensitivity_dlnO_dlnq": "-20.996985402760",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "m_mu_over_m_e_bare": {
+          "at_q_p_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+          "at_q_alpha_85dps": "206.7683263574058590086282376298864708912816434951876609864176421732240223925946660463",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.064168586716690",
+          "abs_shift_ppb": "0.064168586716690",
+          "log_sensitivity_dlnO_dlnq": "-18.185358911361",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "m_mu_over_m_e_resurgent": {
+          "at_q_p_85dps": "206.7682824554125712389071726199996137736695969937489964248637860012185522444048100543",
+          "at_q_alpha_85dps": "206.7682824421445249158598120580649590774036420671635880883007016169300035168897339551",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.064168673093798",
+          "abs_shift_ppb": "0.064168673093798",
+          "log_sensitivity_dlnO_dlnq": "-18.185383390609",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "m_tau_over_m_e_koide_bare": {
+          "at_q_p_85dps": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+          "at_q_alpha_85dps": "3477.442306212273402330363746334972642083770849904047298772463849343693995577143574040",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.058548669475806",
+          "abs_shift_ppb": "0.058548669475806",
+          "log_sensitivity_dlnO_dlnq": "-16.592675991152",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "N_v_custodial_F1": {
+          "at_q_p_85dps": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+          "at_q_alpha_85dps": "262.4181688631373013017748538483946628631056549562260769809449893171370794754569237752",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.017266760773666",
+          "abs_shift_ppb": "0.017266760773666",
+          "log_sensitivity_dlnO_dlnq": "4.8933950079355",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "v_weak_GeV": {
+          "at_q_p_85dps": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+          "at_q_alpha_85dps": "246.2196435846659100490939707463485344473075894804741129773099975330782438315752152195",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.056822889323235",
+          "abs_shift_ppb": "0.056822889323235",
+          "log_sensitivity_dlnO_dlnq": "-16.103590395187",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "m_H_GeV": {
+          "at_q_p_85dps": "125.1929880711147810858626047594006121331202016200513479786644339290203136627175371678",
+          "at_q_alpha_85dps": "125.1929880641426436796025174692662373343571352114741034302925212298847192848865942391",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.055691117479356",
+          "abs_shift_ppb": "0.055691117479356",
+          "log_sensitivity_dlnO_dlnq": "-15.782846582056",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "M_W_Sirlin_GeV": {
+          "at_q_p_85dps": "80.34809218166312635050459762962232415493555752763227458885536302248917568438403800715",
+          "at_q_alpha_85dps": "80.34809218390186568392210478238404560877560265787189190863192027311993663277093091618",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.027863005488118",
+          "abs_shift_ppb": "0.027863005488118",
+          "log_sensitivity_dlnO_dlnq": "7.8963676944886",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "M_W_over_M_Z_N12_tree": {
+          "at_q_p_85dps": "0.8812071136786708718260637782163846593901688258701127291365927635714668485927620643952",
+          "at_q_alpha_85dps": "0.8812071136719048967039761212218650743907284305373713825318821672513235329190047399188",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.0076780759222909",
+          "abs_shift_ppb": "0.0076780759222909",
+          "log_sensitivity_dlnO_dlnq": "-2.1759644950888",
+          "is_core_non_rg_observable": true,
+          "below_0_1_ppb": true
+        },
+        "G_F_GeV_m2": {
+          "at_q_p_85dps": "1.166378768172102414460262820169375733950501394934108329630035129452782332865893682673e-5",
+          "at_q_alpha_85dps": "1.166378768304656437777190701441314220139645673328141760547803388007834557953486032722e-5",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.11364577865616",
+          "abs_shift_ppb": "0.11364577865616",
+          "log_sensitivity_dlnO_dlnq": "32.207180793118",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "m_p_over_m_e_W7_SM2L_ye": {
+          "at_q_p_85dps": "1825.328236269393044788395530012904654234032867475697363148121975469537701916411336491",
+          "at_q_alpha_85dps": "1825.328236020330560599339080044772072614742503073314739657597695929895255145516343447",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.13644805314473",
+          "abs_shift_ppb": "0.13644805314473",
+          "log_sensitivity_dlnO_dlnq": "-38.669338786418",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "y_e_W7_SM2L": {
+          "at_q_p_85dps": "2.952433504751568611477561313714703309810708682945637128716099675015645600571502419756e-6",
+          "at_q_alpha_85dps": "2.952433505103443452262366622395964599613543651770557943058722800395181276909724333414e-6",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.11918129238762",
+          "abs_shift_ppb": "0.11918129238762",
+          "log_sensitivity_dlnO_dlnq": "33.775943783176",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "alpha_s_MZ_2L_k20": {
+          "at_q_p_85dps": "0.1141234566191249308565671185832683039226594214556567711979818925145967853164003930603",
+          "at_q_alpha_85dps": "0.1141234565982436469496861391300770947702828224781548786467849607247535107332532342139",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.18297100811247",
+          "abs_shift_ppb": "0.18297100811247",
+          "log_sensitivity_dlnO_dlnq": "-51.853930765058",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "y_e_W2_Podd": {
+          "at_q_p_85dps": "2.862966716955654996435838339777156150778375460574892288087100428500581595789839173356e-6",
+          "at_q_alpha_85dps": "2.862966717668981234530043005357718547711074163651910598728145093913950498937458272526e-6",
+          "rel_shift_q_alpha_minus_q_p_ppb": "0.24915631532480",
+          "abs_shift_ppb": "0.24915631532480",
+          "log_sensitivity_dlnO_dlnq": "70.610827681440",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "m_p_over_m_e_W2_Podd": {
+          "at_q_p_85dps": "1882.369155748141053266154524590870797783918991746220482812789082566242682135546413369",
+          "at_q_alpha_85dps": "1882.369155246634472564381129043888973258238178289868073449560539440326057286595237853",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-0.26642307603178",
+          "abs_shift_ppb": "0.26642307603178",
+          "log_sensitivity_dlnO_dlnq": "-75.504222670479",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        },
+        "m_p_over_M_Z_RouteB_SplitLevi2": {
+          "at_q_p_85dps": "0.01009841531779881442081633000172177019775800101258909981044931444356831366568389335955",
+          "at_q_alpha_85dps": "0.01009841530769613451364689065316985545776001646361804908624144249220257488774204366492",
+          "rel_shift_q_alpha_minus_q_p_ppb": "-1.0004223028303",
+          "abs_shift_ppb": "1.0004223028303",
+          "log_sensitivity_dlnO_dlnq": "-283.51939119719",
+          "is_core_non_rg_observable": false,
+          "below_0_1_ppb": false
+        }
+      }
+    },
+    "global_four_anchor_scorecard": {
+      "q_p_legacy": {
+        "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "pin_rel_unc_sigma_q_over_q_ppb": "0.00083001175422790",
+        "dq_over_qp_ppb": "0e-96",
+        "alpha_inv_form_c": {
+          "value_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "err_ppb": "-0.024112199239423",
+          "target_only_pull_sigma": "-0.15734472929187",
+          "combined_pin_plus_target_pull_sigma": "-0.15723707087575"
+        },
+        "m_p_over_m_e_routeA5": {
+          "value_85dps": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+          "err_ppb": "0e-95",
+          "target_only_pull_sigma": "0e-93",
+          "combined_pin_plus_target_pull_sigma": "0e-94"
+        },
+        "m_p_over_m_e_W7_SM2L_ye": {
+          "value_85dps": "1825.328236269393044788395530012904654234032867475697363148121975469537701916411336491",
+          "err_pct": "-0.58951727235242"
+        },
+        "m_p_over_m_e_W2_Podd": {
+          "value_85dps": "1882.369155748141053266154524590870797783918991746220482812789082566242682135546413369",
+          "err_pct": "2.5170282945975"
+        },
+        "m_mu_over_m_e_bare": {
+          "value_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+          "err_ppb": "211.20586445868",
+          "target_only_pull_sigma": "9.4936247587586",
+          "combined_pin_plus_target_pull_sigma": "9.4936225736837"
+        },
+        "m_mu_over_m_e_resurgent_eta_IDelta": {
+          "value_85dps": "206.7682824554125712389071726199996137736695969937489964248637860012185522444048100543",
+          "delta_res_ppb": "212.38872553586",
+          "err_ppb": "-1.1829059349299",
+          "target_only_pull_sigma": "-0.053171180165455",
+          "combined_pin_plus_target_pull_sigma": "-0.053171167927452"
+        },
+        "m_tau_over_m_e_koide_bare": {
+          "value_85dps": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+          "err_ppm": "61.552212062047",
+          "pull_sigma": "0.91141386270474"
+        },
+        "m_tau_over_m_e_koide_resurgent": {
+          "value_85dps": "3477.441632530623522427801366793229854884573780610949875969113766247711170990556115554",
+          "err_ppm": "61.358412519382",
+          "pull_sigma": "0.90854424057658"
+        },
+        "y_e_W7_SM2L": {
+          "value_85dps": "2.952433504751568611477561313714703309810708682945637128716099675015645600571502419756e-6",
+          "err_pct": "0.59301612554278"
+        },
+        "y_e_W2_Podd": {
+          "value_85dps": "2.862966716955654996435838339777156150778375460574892288087100428500581595789839173356e-6",
+          "err_pct": "-2.4552266250462"
+        },
+        "v_weak_GeV": {
+          "value_85dps": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+          "err_ppb": "-29.207023709602",
+          "pull_sigma": "-0.11355350036939"
+        },
+        "G_F_GeV_m2": {
+          "value_85dps": "1.166378768172102414460262820169375733950501394934108329630035129452782332865893682673e-5",
+          "err_ppb": "-27.287788140131",
+          "pull_sigma": "-0.053046495975900"
+        },
+        "m_H_GeV": {
+          "value_85dps": "125.1929880711147810858626047594006121331202016200513479786644339290203136627175371678",
+          "err_pct": "-0.0056005821766924",
+          "pull_sigma": "-0.063744808047445"
+        },
+        "M_W_Sirlin_GeV": {
+          "value_85dps": "80.34809218166312635050459762962232415493555752763227458885536302248917568438403800715",
+          "err_ppm": "-262.63566561411",
+          "pull_sigma": "-1.5870540102913"
+        },
+        "M_W_over_M_Z_N12_tree": {
+          "value_85dps": "0.8812071136786708718260637782163846593901688258701127291365927635714668485927620643952",
+          "err_pct_vs_on_shell": "-0.017467140042245"
+        },
+        "alpha_s_MZ_2L_k20": {
+          "value_85dps": "0.1141234566191249308565671185832683039226594214556567711979818925145967853164003930603",
+          "err_pct": "-3.2852062549789",
+          "pull_sigma": "-4.3072704231945"
+        },
+        "m_p_over_M_Z_RouteB_SplitLevi2": {
+          "value_85dps": "0.01009841531779881442081633000172177019775800101258909981044931444356831366568389335955",
+          "err_pct": "-1.8567996419112"
+        }
+      },
+      "q_alpha_formC": {
+        "q0_85dps": "1.109978582755297461493751419703287494486771237301687824429569333110170471158454672734",
+        "pin_rel_unc_sigma_q_over_q_ppb": "0.022425823401318",
+        "dq_over_qp_ppb": "0.0035285851123126",
+        "alpha_inv_form_c": {
+          "value_85dps": "137.0359991770000000000000000000000000000000000000000000000000000000000000000000000000",
+          "err_ppb": "0e-90",
+          "target_only_pull_sigma": "0e-90",
+          "combined_pin_plus_target_pull_sigma": "0e-90"
+        },
+        "m_p_over_m_e_routeA5": {
+          "value_85dps": "1836.152673289960090903726936321443496653199760196403383976339636518120759913492643498",
+          "err_ppb": "-0.074089650095622",
+          "target_only_pull_sigma": "-4.2512471592585",
+          "combined_pin_plus_target_pull_sigma": "-0.15723707087955"
+        },
+        "m_p_over_m_e_W7_SM2L_ye": {
+          "value_85dps": "1825.328236020330560599339080044772072614742503073314739657597695929895255145516343447",
+          "err_pct": "-0.58951728591678"
+        },
+        "m_p_over_m_e_W2_Podd": {
+          "value_85dps": "1882.369155246634472564381129043888973258238178289868073449560539440326057286595237853",
+          "err_pct": "2.5170282672846"
+        },
+        "m_mu_over_m_e_bare": {
+          "value_85dps": "206.7683263574058590086282376298864708912816434951876609864176421732240223925946660463",
+          "err_ppb": "211.14169585841",
+          "target_only_pull_sigma": "9.4907404041323",
+          "combined_pin_plus_target_pull_sigma": "9.4891461652849"
+        },
+        "m_mu_over_m_e_resurgent_eta_IDelta": {
+          "value_85dps": "206.7682824421445249158598120580649590774036420671635880883007016169300035168897339551",
+          "delta_res_ppb": "212.38872562224",
+          "err_ppb": "-1.2470746079478",
+          "target_only_pull_sigma": "-0.056055538061770",
+          "combined_pin_plus_target_pull_sigma": "-0.056046121945367"
+        },
+        "m_tau_over_m_e_koide_bare": {
+          "value_85dps": "3477.442306212273402330363746334972642083770849904047298772463849343693995577143574040",
+          "err_ppm": "61.552153509774",
+          "pull_sigma": "0.91141299571147"
+        },
+        "m_tau_over_m_e_koide_resurgent": {
+          "value_85dps": "3477.441632327023669392354699187575067921893068338929067120295959159067974083785667595",
+          "err_ppm": "61.358353967042",
+          "pull_sigma": "0.90854337358232"
+        },
+        "y_e_W7_SM2L": {
+          "value_85dps": "2.952433505103443452262366622395964599613543651770557943058722800395181276909724333414e-6",
+          "err_pct": "0.59301613753159"
+        },
+        "y_e_W2_Podd": {
+          "value_85dps": "2.862966717668981234530043005357718547711074163651910598728145093913950498937458272526e-6",
+          "err_pct": "-2.4552266007423"
+        },
+        "v_weak_GeV": {
+          "value_85dps": "246.2196435846659100490939707463485344473075894804741129773099975330782438315752152195",
+          "err_ppb": "-29.263846597266",
+          "pull_sigma": "-0.11377442112665"
+        },
+        "G_F_GeV_m2": {
+          "value_85dps": "1.166378768304656437777190701441314220139645673328141760547803388007834557953486032722e-5",
+          "err_ppb": "-27.174142364576",
+          "pull_sigma": "-0.052825572603705"
+        },
+        "m_H_GeV": {
+          "value_85dps": "125.1929880641426436796025174692662373343571352114741034302925212298847192848865942391",
+          "err_pct": "-0.0056005877454923",
+          "pull_sigma": "-0.063744871430512"
+        },
+        "M_W_Sirlin_GeV": {
+          "value_85dps": "80.34809218390186568392210478238404560877560265787189190863192027311993663277093091618",
+          "err_ppm": "-262.63563775842",
+          "pull_sigma": "-1.5870538419650"
+        },
+        "M_W_over_M_Z_N12_tree": {
+          "value_85dps": "0.8812071136719048967039761212218650743907284305373713825318821672513235329190047399188",
+          "err_pct_vs_on_shell": "-0.017467140809919"
+        },
+        "alpha_s_MZ_2L_k20": {
+          "value_85dps": "0.1141234565982436469496861391300770947702828224781548786467849607247535107332532342139",
+          "err_pct": "-3.2852062726749",
+          "pull_sigma": "-4.3072704463959"
+        },
+        "m_p_over_M_Z_RouteB_SplitLevi2": {
+          "value_85dps": "0.01009841530769613451364689065316985545776001646361804908624144249220257488774204366492",
+          "err_pct": "-1.8567997400958"
+        }
+      },
+      "q_mu_bare": {
+        "q0_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+        "pin_rel_unc_sigma_q_over_q_ppb": "1.2233536838348",
+        "dq_over_qp_ppb": "11.614060342620",
+        "alpha_inv_form_c": {
+          "value_85dps": "137.0360100493403826849606044220646097644446220391638866399391663742482962504310580292",
+          "err_ppb": "79.339300971870",
+          "target_only_pull_sigma": "517.73049441357",
+          "combined_pin_plus_target_pull_sigma": "9.4891464934099"
+        },
+        "m_p_over_m_e_routeA5": {
+          "value_85dps": "1836.152225661419898463480768124896950419292990193077780309015418187166588196694253133",
+          "err_ppb": "-243.86021194309",
+          "target_only_pull_sigma": "-13992.643128173",
+          "combined_pin_plus_target_pull_sigma": "-9.4936204872289"
+        },
+        "m_p_over_m_e_W7_SM2L_ye": {
+          "value_85dps": "1825.327416500044658090894788555763713085871724193122198049135422328941134973248741234",
+          "err_pct": "-0.58956191838650"
+        },
+        "m_p_over_m_e_W2_Podd": {
+          "value_85dps": "1882.367505079595506862538600848102079100070917450671889563870628181674739111316852361",
+          "err_pct": "2.5169383963788"
+        },
+        "m_mu_over_m_e_bare": {
+          "value_85dps": "206.7682827000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "err_ppb": "0e-95",
+          "target_only_pull_sigma": "0e-97",
+          "combined_pin_plus_target_pull_sigma": "0e-97"
+        },
+        "m_mu_over_m_e_resurgent_eta_IDelta": {
+          "value_85dps": "206.7682387846891712574285177641914150464050458128726388476729232627483417612204100528",
+          "delta_res_ppb": "212.38900983890",
+          "err_ppb": "-212.38900983890",
+          "target_only_pull_sigma": "-9.5468067019006",
+          "combined_pin_plus_target_pull_sigma": "-6.7506117575911"
+        },
+        "m_tau_over_m_e_koide_bare": {
+          "value_85dps": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+          "err_ppm": "61.359491892034",
+          "pull_sigma": "0.90856022302733"
+        },
+        "m_tau_over_m_e_koide_resurgent": {
+          "value_85dps": "3477.440962397832832920599072772099924474655979579474869003305378831700896729172971842",
+          "err_ppm": "61.165692128994",
+          "pull_sigma": "0.90569059763603"
+        },
+        "y_e_W7_SM2L": {
+          "value_85dps": "2.952434662920080023799543562352097362826554321820602910804683360099417863998218191449e-6",
+          "err_pct": "0.59305558575876"
+        },
+        "y_e_W2_Podd": {
+          "value_85dps": "2.862969064813520775298985338521769181360895683682494516073294609590749300633400132033e-6",
+          "err_pct": "-2.4551466306606"
+        },
+        "v_weak_GeV": {
+          "value_85dps": "246.2195975486801440445236600216175695446286084589922407909527122004747129174077676841",
+          "err_ppb": "-216.23505550889",
+          "pull_sigma": "-0.84069666597119"
+        },
+        "G_F_GeV_m2": {
+          "value_85dps": "1.166379204463288242661414194947887189353083551265602426705492963233268293521390114010e-5",
+          "err_ppb": "346.76838111483",
+          "pull_sigma": "0.67410548040444"
+        },
+        "m_H_GeV": {
+          "value_85dps": "125.1929651228770370544161854736232643623285554206804173228415623644408195812030170760",
+          "err_pct": "-0.0056189114400663",
+          "pull_sigma": "-0.063953428390572"
+        },
+        "M_W_Sirlin_GeV": {
+          "value_85dps": "80.34809955029317190109523555608568612579953555299045394186206639567508695151985475878",
+          "err_ppm": "-262.54398086367",
+          "pull_sigma": "-1.5864999779570"
+        },
+        "M_W_over_M_Z_N12_tree": {
+          "value_85dps": "0.8812070914089956188554357562092706121327267802486928654372421451220054041457167104393",
+          "err_pct_vs_on_shell": "-0.017469666779153"
+        },
+        "alpha_s_MZ_2L_k20": {
+          "value_85dps": "0.1141233878900635316300708133989557436292143695333383988364358874707541845373579737161",
+          "err_pct": "-3.2852644999462",
+          "pull_sigma": "-4.3073467888183"
+        },
+        "m_p_over_M_Z_RouteB_SplitLevi2": {
+          "value_85dps": "0.01009838206567625551517799570688478933970533210687520220847170007185238766379452181076",
+          "err_pct": "-1.8571228084303"
+        }
+      },
+      "q_mu_resurgent_eta_IDelta": {
+        "q0_85dps": "1.109978582679179951265769326974033169514517176982412602543987083383664653199449333637",
+        "pin_rel_unc_sigma_q_over_q_ppb": "1.2233520370850",
+        "dq_over_qp_ppb": "-0.065047071581265",
+        "alpha_inv_form_c": {
+          "value_85dps": "137.0359991127843516312314502157786068618822061352704692405027490678463304393992163416",
+          "err_ppb": "-0.46860422629404",
+          "target_only_pull_sigma": "-3.0578880175604",
+          "combined_pin_plus_target_pull_sigma": "-0.056046121907810"
+        },
+        "m_p_over_m_e_routeA5": {
+          "value_85dps": "1836.152675933803392172031563439038761993401811246567284005974604630223341754950677820",
+          "err_ppb": "1.3657924139243",
+          "target_only_pull_sigma": "78.368856005376",
+          "combined_pin_plus_target_pull_sigma": "0.053171167993005"
+        },
+        "m_p_over_m_e_W7_SM2L_ye": {
+          "value_85dps": "1825.328240860690901614709840417841484994357307325943504090888223377404171505463615916",
+          "err_pct": "-0.58951702230252"
+        },
+        "m_p_over_m_e_W2_Podd": {
+          "value_85dps": "1882.369164993074510185736083727573375049615939302839512497782722734586295963739028752",
+          "err_pct": "2.5170287980923"
+        },
+        "m_mu_over_m_e_bare": {
+          "value_85dps": "206.7683266152610417604222017047478863148941020136586183487600072222486756624109978370",
+          "err_ppb": "212.38876905254",
+          "target_only_pull_sigma": "9.5467958786436",
+          "combined_pin_plus_target_pull_sigma": "6.7506086478702"
+        },
+        "m_mu_over_m_e_resurgent_eta_IDelta": {
+          "value_85dps": "206.7682827000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "delta_res_ppb": "212.38872394356",
+          "err_ppb": "0e-93",
+          "target_only_pull_sigma": "0e-94",
+          "combined_pin_plus_target_pull_sigma": "0e-95"
+        },
+        "m_tau_over_m_e_koide_bare": {
+          "value_85dps": "3477.442310169093835345475499236473431143898846433199664551751276950744336029310328039",
+          "err_ppm": "61.553291433465",
+          "pull_sigma": "0.91142984513722"
+        },
+        "m_tau_over_m_e_koide_resurgent": {
+          "value_85dps": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+          "err_ppm": "61.359491892034",
+          "pull_sigma": "0.90856022302733"
+        },
+        "y_e_W7_SM2L": {
+          "value_85dps": "2.952433498264994755379354007838477819620918365222016678354514713723123974199443762792e-6",
+          "err_pct": "0.59301590453729"
+        },
+        "y_e_W2_Podd": {
+          "value_85dps": "2.862966703805969976548559731853011416944453128816327695235611388346003474667558748545e-6",
+          "err_pct": "-2.4552270730720"
+        },
+        "v_weak_GeV": {
+          "value_85dps": "246.2196438565697803570959743709009366709443530638244205262032849031161467067462854738",
+          "err_ppb": "-28.159532341943",
+          "pull_sigma": "-0.10948097615100"
+        },
+        "G_F_GeV_m2": {
+          "value_85dps": "1.166378765728558964768507309262695633830725696977028693590904471990397346776846230784e-5",
+          "err_ppb": "-29.382770876178",
+          "pull_sigma": "-0.057119068392052"
+        },
+        "m_H_GeV": {
+          "value_85dps": "125.1929881996414020922375920821430713271250268293889099359783572946913450222098095711",
+          "err_pct": "-0.0056004795196469",
+          "pull_sigma": "-0.063743639623617"
+        },
+        "M_W_Sirlin_GeV": {
+          "value_85dps": "80.34809214039348609867104260836369517031620963848449868670613205638119200038212899983",
+          "err_ppm": "-262.63617911481",
+          "pull_sigma": "-1.5870571132717"
+        },
+        "M_W_over_M_Z_N12_tree": {
+          "value_85dps": "0.8812071138033970309054626919385385575817240386075834116766243814137698413996941044399",
+          "err_pct_vs_on_shell": "-0.017467125890706"
+        },
+        "alpha_s_MZ_2L_k20": {
+          "value_85dps": "0.1141234570040572282729108276744978194060419429188087743629032317954631124214509312995",
+          "err_pct": "-3.2852059287651",
+          "pull_sigma": "-4.3072699954920"
+        },
+        "m_p_over_M_Z_RouteB_SplitLevi2": {
+          "value_85dps": "0.01009841550403486327171773235512878757174888399923905511484845481563063949426128977570",
+          "err_pct": "-1.8567978319439"
+        }
+      }
+    },
+    "dual_engine_crosscheck_115dps": {
+      "work_dps": 115,
+      "output_dps": 85,
+      "max_rel_diff_flint_vs_mpmath": "7.3921709e-99",
+      "per_observable_rel_diff": {
+        "q_p_legacy": "7.35515e-109",
+        "q_alpha_formC": "1.53081e-108",
+        "q_mu_bare": "2.66099e-108",
+        "q_mu_resurgent": "1.03292e-108",
+        "m_p_over_m_e_routeA5_at_q_alpha": "3.2599e-109",
+        "m_mu_bare_at_q_alpha": "2.25467e-108",
+        "m_mu_resurgent_at_q_alpha": "2.49164e-108",
+        "m_tau_koide_at_q_alpha": "1.25415e-108",
+        "v_weak_at_q_alpha": "9.19346e-109",
+        "G_F_at_q_alpha": "2.35267e-108",
+        "m_H_at_q_alpha": "3.21754e-108",
+        "M_W_Sirlin_at_q_alpha": "2.26651e-109",
+        "P_odd_at_q_alpha": "4.99089e-109",
+        "alpha_s_MZ_2L_at_q_alpha": "5.21811e-107",
+        "m_p_over_M_Z_SplitLevi2_at_q_alpha": "7.39217e-99",
+        "R_down_SM2L_at_q_alpha": "4.23937e-108"
+      }
+    },
+    "honest_verdict": {
+      "fake_retirements": 0,
+      "cal_q_switch_finding": "Switching Cal_q from legacy q_p to proton-free Form-C q_alpha shifts q_0 by only +3.529e-12 (+0.003529 ppb), changing ALL 10 core SM observables (1/alpha, m_p/m_e A5, m_mu/m_e bare & resurgent, m_tau/m_e, N_v, v_weak, m_H, M_W Sirlin & N12) by strictly < 0.08 ppb (max 0.0741 ppb on m_p/m_e) and all 17 observables including exponential-RG Route B m_p/M_Z by <= 1.000 ppb. It turns m_p/m_e into a zero-fit -0.0741 ppb (-0.1572 combined pin+target sigma) prediction via Route A5, with one honest precision tradeoff: because |S_{p/e}/S_alpha| = 3.07 and CODATA 2022 1/alpha is 8.8x less precise than m_p/m_e, sigma(q_alpha)/q_alpha = 0.0224 ppb is 27.0x wider than sigma(q_p)/q_p = 0.000830 ppb (giving -4.25 sigma if sigma(1/alpha) were ignored, vs -0.1572 sigma once propagated properly).",
+      "four_pillar_synthesis": "All four complementary proton-free mechanisms lock together at q_alpha: (1) Route A5 / Kuperberg A_2 (#19255 + #19251) hits m_p/m_e to -0.0741 ppb (-0.1572 combined sigma); (2) W7 2L SM RGE y_tau(M_U^{(20)}) = hbar_q^2 (#19236) hits y_e to +0.593% and m_p/m_e to -0.590% with ZERO -12; (3) W2 Dedekind eta * I_Delta (#19247) collapses the muon pin gap by 178.5x from +11.61 ppb (+9.49 sigma) to -0.0650 ppb (-0.0532 sigma), while P_odd hits y_e (-2.46%) and m_p/m_e (+2.52%); (4) Route B Stage-4 2L QCD RG (#19255) hits m_p/M_Z to -1.86% with ZERO -12 and ZERO Vol(4_1).",
+      "remaining_open_premises_section3b_cond": [
+        "Route A5 weight-0 boundary coupling -2 (= 2 theta_{A_2}(1) / (-theta_{A_2}(1)) = -12/6) honoring ProtonConstantNoGo",
+        "Form-C two-loop Bloch-B_3 defect c_2 (F7 / Szego contour closure)",
+        "Resurgent 4_1 state-integral derivation of eta(i ln q / 2pi) * I_Delta(0, 0; q^{-1}) sign & prefactor (oscillatory in tau)",
+        "Microscopic UV boundary selection y_tau(M_U^{(20)}) = hbar_q^2 and SM (+0.59%) vs 2-stage LR (+3.80%) RGE branch",
+        "Residual F1 Markov prefactor & F4 one-loop delta_1 = h_0^2 / (6 pi) dynamical origin"
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: CODATA 2022, PDG 2024, and Buttazzo et al. (2013) SM MS-bar couplings at M_t enter strictly as experimental comparison benchmarks (and pin targets only on the single observable pinned by each respective anchor row); zero leakage into QOU algebraic derivations or Stage-T2 Lean proofs.",
+      "authoritative_sources": [
+        "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536"
+      ],
+      "references": {
+        "codata_2022": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., Rev. Mod. Phys. 97 (2025) 025002",
+          "role": "experimental_comparison_target_only",
+          "alpha_inv_0": "137.035999177",
+          "alpha_inv_0_unc": "0.000000021",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "m_e_MeV": "0.51099895069",
+          "m_p_MeV": "938.27208943"
+        },
+        "pdg_2024": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001",
+          "role": "experimental_comparison_target_only",
+          "m_tau_MeV": "1776.86",
+          "m_tau_unc_MeV": "0.12",
+          "m_tau_over_m_e": "3477.22827456",
+          "m_tau_over_m_e_unc": "0.23483414",
+          "G_F_GeV_m2": "1.1663788e-5",
+          "G_F_unc_GeV_m2": "0.0000006e-5",
+          "v_weak_GeV": "246.21965079",
+          "v_weak_unc_GeV": "0.00006333",
+          "m_H_GeV": "125.20",
+          "m_H_unc_GeV": "0.11",
+          "M_W_exCDF_GeV": "80.3692",
+          "M_W_unc_GeV": "0.0133",
+          "M_Z_GeV": "91.1876",
+          "M_Z_unc_GeV": "0.0021",
+          "M_t_pole_GeV": "172.57",
+          "alpha_s_MZ": "0.1180",
+          "alpha_s_MZ_unc": "0.0009",
+          "m_p_over_M_Z": "0.010289470163"
+        },
+        "buttazzo_2013_sm_msbar_at_mt": {
+          "dataset": "Buttazzo et al. 2013 (JHEP 12 (2013) 089)",
+          "citation": "D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536",
+          "role": "experimental_comparison_target_only",
+          "g_Y_mt": "0.35830",
+          "g_2_mt": "0.64779",
+          "g_3_mt": "1.1666",
+          "y_t_mt": "0.93690",
+          "y_b_mt": "0.0156",
+          "y_tau_mt": "0.01003",
+          "lambda_mt": "0.12604"
+        }
+      }
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Global 4-anchor cross-pin scorecard comparing legacy q_p, proton-free Form-C q_alpha, bare q_mu, and resurgent-corrected q_mu^{eta*I_Delta}."
+}

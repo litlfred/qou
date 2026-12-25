@@ -2,12 +2,10 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MathlibExt.QuantumSixJ.SpinHalfHook
+import MathlibExt.QuantumSixJ.SpinHalfHookTrace
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # Root `N18`: the `(2,1)` mixed-cable cut, its forced recoupling weights, and the exact defect
@@ -38,10 +36,12 @@ and the cleared change of basis is `F = [[-1, u₃], [1, 1]]` with `u₃ = δ² 
 8. **Bridges to `SpinHalfHook`** (section `Bridge`): the weights are `IsTLPair.mul_compl_mul`
    (`isTLPair_recoupling_weights`); `F` is `hookF` up to a sign gauge (`recoupling_eq_hookF_gauge`);
    the glued trace and the defect are traces of endomorphisms of the hook module
-   (`trace_piece_mul_eq_gluedTrace`, `mixed_cable_defect_trace`); the cleared coefficient is
+   (`MathlibExt.QuantumSixJ.trace_piece_mul_eq_gluedTrace`,
+   `MathlibExt.QuantumSixJ.mixed_cable_defect_trace`, with `glued_trace_eq`); the cleared coefficient is
    `δ (δ² - 2) = [4]` (`defect_coefficient_qInt_four`).
-9. **Commuting pieces** (`hook_commutant_scalar`, `commuting_piece_no_defect`): a piece commuting
-   with both generators is scalar on the hook and has no defect against any piece.
+9. **Commuting pieces** (`MathlibExt.QuantumSixJ.hook_commutant_scalar`,
+   `MathlibExt.QuantumSixJ.commuting_piece_no_defect`): a piece commuting with both generators is
+   scalar on the hook and has no defect against any piece.
 
 So recoupling forces the transition weights but not extensivity: through a mixed cable the
 normalised trace is multiplicative only on a piece that is scalar on the hook. `0 sorry`, no
@@ -207,102 +207,18 @@ theorem recoupling_eq_hookF_gauge (δ : R) (x : R × R) :
   ext <;> simp
   ring
 
-/-- A piece glued on strands `(12)`, cleared: `a₀ e₁ + a₁ (δ - e₁)`, which is `δ` times
-`a₀ p + a₁ (1 - p)` with `p` the colour-`0` projector of strands `1, 2`. -/
-def piece₁ (δ a₀ a₁ : R) : Module.End R (R × R) :=
-  a₀ • hookE₁ δ + a₁ • (δ • (1 : Module.End R (R × R)) - hookE₁ δ)
-
-/-- A piece glued on strands `(23)`, cleared: `b₀ e₂ + b₁ (δ - e₂)`. -/
-def piece₂ (δ b₀ b₁ : R) : Module.End R (R × R) :=
-  b₀ • hookE₂ δ + b₁ • (δ • (1 : Module.End R (R × R)) - hookE₂ δ)
-
-/-- Trace of an endomorphism of `R × R`, read off the two coordinate summands without matrices. -/
-theorem trace_prod_eq (f : Module.End R (R × R)) :
-    LinearMap.trace R (R × R) f = (f (1, 0)).1 + (f (0, 1)).2 := by
-  have hdt :
-      dualTensorHom R (R × R) (R × R)
-          (TensorProduct.tmul R (LinearMap.fst R R R) (f (1, 0)) +
-           TensorProduct.tmul R (LinearMap.snd R R R) (f (0, 1))) = f := by
-    apply LinearMap.ext; rintro ⟨a, b⟩
-    simp only [map_add, LinearMap.add_apply, dualTensorHom_apply, LinearMap.fst_apply,
-      LinearMap.snd_apply]
-    rw [← map_smul, ← map_smul, ← map_add]
-    congr 1; ext <;> simp
-  have h := LinearMap.congr_fun (LinearMap.trace_eq_contract R (R × R))
-    (TensorProduct.tmul R (LinearMap.fst R R R) (f (1, 0)) +
-      TensorProduct.tmul R (LinearMap.snd R R R) (f (0, 1)))
-  rw [LinearMap.comp_apply, hdt] at h
-  simpa only [map_add, contractLeft_apply, LinearMap.fst_apply, LinearMap.snd_apply] using h
-
-/-- Each cleared piece has trace `δ` times the sum of its two weights. -/
-theorem trace_piece₁ (δ a₀ a₁ : R) :
-    LinearMap.trace R (R × R) (piece₁ δ a₀ a₁) = δ * (a₀ + a₁) := by
-  rw [trace_prod_eq]; simp [piece₁]; ring
-
-theorem trace_piece₂ (δ b₀ b₁ : R) :
-    LinearMap.trace R (R × R) (piece₂ δ b₀ b₁) = δ * (b₀ + b₁) := by
-  rw [trace_prod_eq]; simp [piece₂]; ring
-
-/-- **The glued trace is the trace on the hook module.** The trace of the product of the two cleared
-pieces, as endomorphisms of the hook module, is `gluedTrace (δ² - 1)`. -/
-theorem trace_piece_mul_eq_gluedTrace (δ a₀ a₁ b₀ b₁ : R) :
-    LinearMap.trace R (R × R) (piece₁ δ a₀ a₁ * piece₂ δ b₀ b₁) =
-      gluedTrace (δ ^ 2 - 1) a₀ a₁ b₀ b₁ := by
-  rw [trace_prod_eq, glued_trace_eq]
-  simp [piece₁, piece₂, Module.End.mul_apply]
-  ring
-
-/-- **The defect, as traces of endomorphisms.** On the hook module,
-`2 Tr(A B) - Tr A · Tr B = -(δ² - 2)(a₀ - a₁)(b₀ - b₁)`, where `2 = Tr 1` is the dimension of the
-multiplicity space. -/
-theorem mixed_cable_defect_trace (δ a₀ a₁ b₀ b₁ : R) :
-    LinearMap.trace R (R × R) 1 * LinearMap.trace R (R × R) (piece₁ δ a₀ a₁ * piece₂ δ b₀ b₁) -
-        LinearMap.trace R (R × R) (piece₁ δ a₀ a₁) *
-          LinearMap.trace R (R × R) (piece₂ δ b₀ b₁) =
-      -((δ ^ 2 - 2) * ((a₀ - a₁) * (b₀ - b₁))) := by
-  have h1 : LinearMap.trace R (R × R) 1 = 2 := by
-    rw [trace_prod_eq]; simp; norm_num
-  rw [h1, trace_piece_mul_eq_gluedTrace, trace_piece₁, trace_piece₂, ← mixed_cable_defect]
-  ring
-
 /-- **The defect coefficient is `[4] / [2]`.** Cleared: `δ (δ² - 2) = [4]`. The defect vanishes
 identically exactly where `[4] = [2](δ² - 2)` loses its second factor. -/
 theorem defect_coefficient_qInt_four (δ : R) : δ * (δ ^ 2 - 2) = qInt δ 4 :=
   (qInt_four δ).symm
 
-/-- **Commutant of the hook module.** An endomorphism of the hook module that commutes with both
-generators is a scalar. No hypothesis on `δ`. -/
-theorem hook_commutant_scalar (δ : R) (z : Module.End R (R × R))
-    (h₁ : z * hookE₁ δ = hookE₁ δ * z) (h₂ : z * hookE₂ δ = hookE₂ δ * z) :
-    z = (z (1, 0)).1 • (1 : Module.End R (R × R)) := by
-  have e1 := congrArg (fun f => f (0, 1)) h₁
-  have e2 := congrArg (fun f => f (1, 0)) h₂
-  simp only [Module.End.mul_apply, hookE₁_apply, hookE₂_apply, Prod.ext_iff] at e1 e2
-  simp at e1 e2
-  have hz : ∀ v : R × R, z v = v.1 • z (1, 0) + v.2 • z (0, 1) := by
-    intro v
-    rw [← map_smul, ← map_smul, ← map_add]
-    congr 1
-    ext <;> simp
-  refine LinearMap.ext fun v => ?_
-  rw [hz v]
-  simp only [LinearMap.smul_apply, Module.End.one_apply, Prod.ext_iff, Prod.smul_fst,
-    Prod.smul_snd, Prod.fst_add, Prod.snd_add, smul_eq_mul]
-  constructor
-  · linear_combination v.2 * e2.1
-  · linear_combination v.1 * e1.2 + v.2 * e2.2 + v.2 * δ * e1.2
-
-/-- **A piece commuting with both generators passes through the cable.** For such `z` and every
-endomorphism `Y` of the hook module, `2 Tr(z Y) = Tr z · Tr Y`: no defect. This is the case of any
-natural endomorphism, in particular of the convolution action `act_X` of the frame coaction (see the
-module note below). -/
-theorem commuting_piece_no_defect (δ : R) (z Y : Module.End R (R × R))
-    (h₁ : z * hookE₁ δ = hookE₁ δ * z) (h₂ : z * hookE₂ δ = hookE₂ δ * z) :
-    LinearMap.trace R (R × R) 1 * LinearMap.trace R (R × R) (z * Y) =
-      LinearMap.trace R (R × R) z * LinearMap.trace R (R × R) Y := by
-  rw [hook_commutant_scalar δ z h₁ h₂]
-  simp only [smul_mul_assoc, one_mul, map_smul, smul_eq_mul]
-  ring
+/-! The trace statements on the hook module (`piece₁`, `piece₂`, `trace_prod_eq`, `trace_piece₁`,
+`trace_piece₂`, `trace_piece_mul_eq_gluedTrace`, `mixed_cable_defect_trace`, `hook_commutant_scalar`,
+`commuting_piece_no_defect`) live in `MathlibExt.QuantumSixJ.SpinHalfHookTrace`, under the same
+names in namespace `MathlibExt.QuantumSixJ`: they concern the hook module alone. There
+`trace_piece_mul_eq_gluedTrace` gives the trace of the product of the two pieces as
+`a₀ (b₀ + (δ² - 1) b₁) + a₁ ((δ² - 1) b₀ + b₁)`, which is `gluedTrace (δ² - 1)` by `glued_trace_eq`
+above, so `mixed_cable_defect_trace` there is `mixed_cable_defect` read on the hook module. -/
 
 end Bridge
 

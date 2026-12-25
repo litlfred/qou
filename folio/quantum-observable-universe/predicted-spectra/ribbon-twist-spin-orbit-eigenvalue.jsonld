@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-first-order"
   ],
   "cites": [
+    "references/kauffman-lins1994",
     "references/reshetikhin-turaev1990",
     "references/wenzl1988",
     "references/foldy-wouthuysen1950"

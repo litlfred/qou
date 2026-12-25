@@ -37,6 +37,21 @@
         "reviewed_at": "2026-12-18T16:37:49.193715Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Lean OK (lean-direct exit 0; specht21_odd_winding_det_strictly_increasing_357, distinct_b3_slots_break_shared_word_det_square_lock, bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog, bring_pentagon_gauss_phase_nonzero_jarlskog axioms propext/Classical.choice/Quot.sound only). Old fail fixed: monotone-in-q now stated as 1<q1<q2 => det(q1)<det(q2) on {3,5,7}^2 (ChiralQuarkB3SlotNoncommutativityAndJarlskogCp.lean:549) via s=(q-q^-1)^2, f3=s+1,f5=s^2+3s+1,f7=s^3+5s^2+6s+1, [3]=s+3 (lemma :526, hand-checked); lock blocks named M_u=rho(s0)^3+c_u, M_d=rho(s1^-1)^2+c_d with q>1 (:666), (M_uM_d)_11=q^5 vs q^5-(q-q^-1)f3 checked by hand; proof explains each step. Minor: item 3 states q>1, Lean needs only 0<q (Lean more general)."
+      },
+      {
+        "field_hash": {
+          "md": "1a25d61069ef",
+          "ts": "5200bd3230cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }
