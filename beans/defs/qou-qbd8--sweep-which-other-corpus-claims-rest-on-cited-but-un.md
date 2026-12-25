@@ -60,3 +60,9 @@ Table: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md (pass-1 lis
 - neumann2004: CS sign and mod π²ℤ dropped (R(β̂) = i(vol + i cs)); no downstream effect found.
 - thurston1978/mostow1968 (4₁ amphichirality): OK.
 Still open.
+
+## 2026-12-25T16:20Z — round 2
+Neumann re-checked: convention (corpus CS = −Neumann cs, consistent over 7 blocks), not error; orientation reversal flips both.
+Yekutieli: the site-level iff holds in Lean only with `hLocalComp`; the prose omitted it.
+New: hadfield-krahmer-2005 dimension drop misquoted (3 → 1, Haar modular twist). riera-rodriguez-1992, yekutieli2015-twisted-dq, kohno1987, jones1985 OK.
+Fixes collected on branch claude/qbd8-citation-corrections-2026-12-25 (436f160e8ce); one owner card at end of sweep.
