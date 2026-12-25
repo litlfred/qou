@@ -36,9 +36,7 @@ noncomputable def fourOneTermErr (ε d Eb : ℝ) : ℝ :=
 /-- The window model error of `abs_window_model_sum_sub_le_scaled`. -/
 noncomputable def fourOneWindowModelErr (ε c : ℝ) (k₀ W : ℕ) : ℝ :=
   ((2 * W : ℕ) : ℝ) * fourOneD4Const ε / 720
-    + (gaussHalfConst (Real.sqrt 3 * ε) (fourOneModelPoly ε) / 2
-        + gaussHalfConst (Real.sqrt 3 * ε)
-            (gaussDIter (Real.sqrt 3 * ε) (fourOneModelPoly ε) 1) / 12)
+    + (fourOneM0 ε / 2 + fourOneM1 ε / 12)
       * (Real.exp (-(Real.sqrt 3 * ε) * (((k₀ - W : ℕ) : ℝ) - c) ^ 2 / 2)
         + Real.exp (-(Real.sqrt 3 * ε) * (((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) ^ 2 / 2))
     + ∑ i ∈ Finset.range 7, |fourOneModelCoeff ε i|

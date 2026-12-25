@@ -7,9 +7,11 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe
 /-!
 # Window sum vs integral with any uniform fourth-derivative bound
 
-`abs_sum_sub_integral_gaussPoly_le` with the coefficient-sum constant of `gaussD⁴ p` replaced by any
-`M` with `|(p e^{−a x²})⁗| ≤ M` for all `x`. The coefficient sum needs the degree and coefficients
-of `gaussD⁴ p`; a uniform bound obtained by scaling (as for the 4₁ model) does not.
+`abs_sum_sub_integral_gaussPoly_le` with the coefficient-sum constants replaced by any `M` with
+`|(p e^{−a x²})⁗| ≤ M` and any `M₀`, `M₁` with `|p e^{−a x²}|, |(p e^{−a x²})′| ≤ M₀, M₁ · e^{−a x²/2}`
+for all `x`. The coefficient sums need the degree and coefficients of `gaussD^k p`; bounds obtained
+by scaling or term by term (as for the 4₁ model) do not. `abs_gaussPoly_le_half_decay` gives the
+coefficient-sum choice of `M₀`, `M₁`.
 
 Archimedean step: T3 abs_sum_sub_integral_gaussPoly_le_of
 -/
@@ -18,11 +20,13 @@ namespace MathlibExt
 
 open Real Polynomial
 
-theorem abs_sum_sub_integral_gaussPoly_le_of {a M : ℝ} (ha : 0 < a) (p : ℝ[X]) (α : ℝ) (K : ℕ)
-    (hM : ∀ x, |gaussPoly a (gaussDIter a p 4) x| ≤ M) :
+theorem abs_sum_sub_integral_gaussPoly_le_of {a M M₀ M₁ : ℝ} (p : ℝ[X]) (α : ℝ) (K : ℕ)
+    (hM : ∀ x, |gaussPoly a (gaussDIter a p 4) x| ≤ M)
+    (h₀ : ∀ x, |gaussPoly a p x| ≤ M₀ * Real.exp (-a * x ^ 2 / 2))
+    (h₁ : ∀ x, |gaussPoly a (gaussDIter a p 1) x| ≤ M₁ * Real.exp (-a * x ^ 2 / 2)) :
     |(∑ j ∈ Finset.range (K + 1), gaussPoly a p (α + j)) - ∫ x in α..(α + K), gaussPoly a p x|
       ≤ (K : ℝ) * M / 720
-        + (gaussHalfConst a p / 2 + gaussHalfConst a (gaussDIter a p 1) / 12)
+        + (M₀ / 2 + M₁ / 12)
           * (Real.exp (-a * α ^ 2 / 2) + Real.exp (-a * (α + K) ^ 2 / 2)) := by
   have hEM := abs_integral_sub_composite_le (g := gaussPoly a (gaussDIter a p 0))
     (g₁ := gaussPoly a (gaussDIter a p 1)) (g₂ := gaussPoly a (gaussDIter a p 2))
@@ -35,13 +39,11 @@ theorem abs_sum_sub_integral_gaussPoly_le_of {a M : ℝ} (ha : 0 < a) (p : ℝ[X
     (by unfold gaussPoly; fun_prop : Continuous (gaussPoly a (gaussDIter a p 4))).continuousOn
     (fun x _ => hM x)
   simp only [mul_one, one_pow, one_mul, gaussDIter] at hEM
-  have e0 := abs_gaussPoly_le_half_decay ha p α
-  have e1 := abs_gaussPoly_le_half_decay ha p (α + K)
-  have f0 := abs_gaussPoly_le_half_decay ha (gaussDIter a p 1) α
-  have f1 := abs_gaussPoly_le_half_decay ha (gaussDIter a p 1) (α + K)
+  have e0 := h₀ α
+  have e1 := h₀ (α + K)
+  have f0 := h₁ α
+  have f1 := h₁ (α + K)
   simp only [gaussDIter] at f0 f1
-  unfold gaussHalfConst
-  simp only [gaussDIter]
   set S := ∑ j ∈ Finset.range (K + 1), gaussPoly a p (α + j)
   set I := ∫ x in α..(α + K), gaussPoly a p x
   set A := gaussPoly a p α
