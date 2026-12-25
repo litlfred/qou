@@ -287,7 +287,7 @@ here as a hypothesis, never as a fit. -/
 theorem semf_neutronMatter_neg {aV aA A : K} (hA : 0 < A) (h : aV < aA) :
     aV * A - aA * (A * A / A) < 0 := by
   have hA0 : A ≠ 0 := ne_of_gt hA
-  have : A * A / A = A := by field_simp
+  have : A * A / A = A := mul_div_cancel_right₀ A hA0
   rw [this]
   nlinarith
 

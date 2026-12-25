@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:55:21.992627+00:00",
-  "commitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:42:42.562172+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -29,7 +20,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Certified flint.arb max ball radius = [5.131502056577511587144084945426061142917744651370670652354544361157266618657293407162586732670460175612940131392218e-112 +/- 3.31e-227] (< 1e-95)"
+      "source": "Certified flint.arb max ball radius = [5.014042610621525849186699079736955603337758845584529690369906180942815014802131025679031452879164479846647326760493e-112 +/- 4.35e-227] (< 1e-95)"
     },
     {
       "name": "mpmath_115dps_crosscheck_below_1e_83",
@@ -38,7 +29,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Independent 115-dps mpmath cross-check of c_PI(m_b) & f(z_c) agrees to 3.17818265533e-85 (< 1e-83)"
+      "source": "Independent 115-dps mpmath cross-check of c_PI(m_b) & f(z_c) agrees to 7.12014747405e-85 (< 1e-83)"
     },
     {
       "name": "qcd_destructive_pauli_interference_sign_flip_both_scales",
@@ -132,11 +123,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 143,
+  "durationMs": 13,
   "computation": "hqe-b-and-c-hadron-lifetime-hierarchy-bridge",
   "scriptFile": "hqe_b_and_c_hadron_lifetime_hierarchy_probe.py",
-  "scriptHash": "3d562e7d010b",
-  "scriptCommitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
+  "scriptHash": "be0b6229dd5b",
+  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -146,7 +137,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -159,14 +150,15 @@
     ],
     "reproduce": "python3 -u computations/standard_model/hqe_b_and_c_hadron_lifetime_hierarchy_probe.py"
   },
-  "description": "115/85-dps certified flint.arb proton-pinned zero-fit witness for Gap #9 Wave-20: HQE b- & c-hadron lifetime hierarchy, QCD destructive Pauli-interference sign flip (2 C_+^2 - C_-^2 < 0), cubic (m_b/m_c)^3 amplification to tau(D^+)/tau(D^0), 1/m_b^2 chromomagnetic tau(Lambda_b) < tau(B_d) splitting, and additive 3-channel B_c^+ (bbar c) lifetime collapse.",
+  "description": "115/85-dps certified flint.arb proton-pinned witness for Gap #9 Wave-20: HQE b- & c-hadron lifetime hierarchy, QCD destructive Pauli-interference sign flip (2 C_+^2 - C_-^2 < 0), cubic (m_b/m_c)^3 amplification to tau(D^+)/tau(D^0), 1/m_b^2 chromomagnetic tau(Lambda_b) < tau(B_d) splitting, and additive 3-channel B_c^+ (bbar c) lifetime collapse. Measured inputs (tier-1 remedy #28): the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
     "working_dps": 115,
     "arb_dps": 115,
     "output_dps": 85,
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit."
   },
   "data": {
     "protocol": {
@@ -266,20 +258,20 @@
     "qcd_wilson_coefficients_and_pauli_interference": {
       "alpha_s_mb_qou_85dps": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
       "alpha_s_mc_qou_85dps": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
-      "alpha_s_MW_1L_from_mb_85dps": "0.1259493470835424198698097411249133142860361463524310193041896931893661722570316061642",
+      "alpha_s_MW_1L_from_mb_85dps": "0.1259493470835424505139604680029585364689988320144732841964046584319365908957986491854",
       "C_plus_mb": "0.86082586",
       "C_minus_mb": "1.3494891",
       "C1_mb": "1.1051575",
       "C2_mb": "-0.24433163",
-      "cPI_cleared_mb_85dps": "-0.3390785388490982257034739711623982410126206734568266785862327045178747361750668493198",
+      "cPI_cleared_mb_85dps": "-0.3390785388490975752169890721200540242276330723906676613467619414460170398172070111882",
       "C_plus_mc": "0.76323483",
       "C_minus_mc": "1.7166574",
       "C1_mc": "1.2399461",
       "C2_mc": "-0.47671129",
-      "cPI_cleared_mc_85dps": "-1.781857866562268889978535957596275224157663559562775498408484500258318923016457071035",
+      "cPI_cleared_mc_85dps": "-1.781857866562267993910696487811637537332920539299695669423463021508717519230895274617",
       "qcd_pauli_enhancement_mc_over_mb": "5.25500",
-      "wilson_identity_err_mb": "[+/- 2.21e-114]",
-      "wilson_identity_err_mc": "[+/- 5.02e-114]",
+      "wilson_identity_err_mb": "[+/- 2.08e-114]",
+      "wilson_identity_err_mc": "[+/- 4.95e-114]",
       "mu_G2_Bd_GeV2_85dps": "0.3602749770000000000000000000000000000000000000000000000000000000000000000000000000000",
       "bar_Lambda_QOU_GeV_85dps": "0.6011687766400000000000000000000000000000000000000000000000000000000000000000000000000",
       "fB_over_fD_PW_Wave9": "0.948320",
@@ -299,12 +291,12 @@
         "g_cc_zc": "0.0801802",
         "c3_b": "2.41485",
         "c3_c": "5.95333",
-        "tau_Bp_over_Bd_VSA_85dps": "1.031129110483659345624202796558046544117128611431823414421202890419658391730786011520",
+        "tau_Bp_over_Bd_VSA_85dps": "1.031129110483659287615528491648405655894583538812165234827420397215219300667314752650",
         "tau_Bp_over_Bd_VSA_short": "1.03113",
-        "tau_Bp_over_Bd_KLR_85dps": "1.107505539725841124964307042068192307466778497604981765959806799336881772351017337215",
+        "tau_Bp_over_Bd_KLR_85dps": "1.107505539725841058624046513338843089888797535086765537161989222051291282517958292030",
         "tau_Bp_over_Bd_KLR_short": "1.10751",
         "tau_Bp_over_Bd_KLR_pull_sigma": "7.8764",
-        "tau_Dp_over_D0_VSA_85dps": "1.847395377335359173606116253157070305460647085627983223413164395041552305986042727696",
+        "tau_Dp_over_D0_VSA_85dps": "1.847395377335358830690401952603752590025844892727600851440813419962223807678827521570",
         "tau_Dp_over_D0_VSA_short": "1.84740",
         "Delta_PI_D_over_B_amplification": "27.222",
         "strict_hierarchy_1_lt_BpBd_lt_DpD0": true,
@@ -321,7 +313,7 @@
         "Bc_b_fraction_pct": "18.415",
         "Bc_c_fraction_pct": "76.156",
         "Bc_WA_fraction_pct": "5.4284",
-        "tau_Bc_ps_85dps": "0.3318344017756569090284728674747562879992825118935419681947549138462006319078730918800",
+        "tau_Bc_ps_85dps": "0.3318344017756607898431863690458495487054958548197126847755882541107335975541434325563",
         "tau_Bc_ps_short": "0.331834",
         "tau_Bc_harmonic_ceiling_ps": "0.350882",
         "tau_Bc_pull_vs_PDG_sigma": "-19.796",
@@ -339,12 +331,12 @@
         "g_cc_zc": "0.167064",
         "c3_b": "3.18445",
         "c3_c": "5.84810",
-        "tau_Bp_over_Bd_VSA_85dps": "1.037501978112687812933307688649728957885115567527296091449264612636796910270600007991",
+        "tau_Bp_over_Bd_VSA_85dps": "1.037501978112687743126844554325240081520103712887863214798620091577029945825344740369",
         "tau_Bp_over_Bd_VSA_short": "1.03750",
-        "tau_Bp_over_Bd_KLR_85dps": "1.129514474880595618705945301323977751497049688456471404685728741167595559844918043193",
+        "tau_Bp_over_Bd_KLR_85dps": "1.129514474880595539053508585289276709191575767409982110845529973580642184189217542408",
         "tau_Bp_over_Bd_KLR_short": "1.12951",
         "tau_Bp_over_Bd_KLR_pull_sigma": "13.379",
-        "tau_Dp_over_D0_VSA_85dps": "2.886393727681139447206588025133304157206217192974998712021658380089239799526590561800",
+        "tau_Dp_over_D0_VSA_85dps": "2.886393727681138683839133019700683799472869444166530894446771854180891698014089314173",
         "tau_Dp_over_D0_VSA_short": "2.88639",
         "Delta_PI_D_over_B_amplification": "50.301",
         "strict_hierarchy_1_lt_BpBd_lt_DpD0": true,
@@ -361,7 +353,7 @@
         "Bc_b_fraction_pct": "44.257",
         "Bc_c_fraction_pct": "46.192",
         "Bc_WA_fraction_pct": "9.5509",
-        "tau_Bc_ps_85dps": "0.7995008562403775676555717565801054941229739171785309824595717579537936509200074972029",
+        "tau_Bc_ps_85dps": "0.7995008562403839527255950649892106115660260082366822535114522292082078719050523726167",
         "tau_Bc_ps_short": "0.799501",
         "tau_Bc_harmonic_ceiling_ps": "0.883923",
         "tau_Bc_pull_vs_PDG_sigma": "32.167",
@@ -379,12 +371,12 @@
         "g_cc_zc": "0.116431",
         "c3_b": "2.75575",
         "c3_c": "5.91058",
-        "tau_Bp_over_Bd_VSA_85dps": "1.034127165360208753266268288168926437291034989008864616527666893259072095851175134741",
+        "tau_Bp_over_Bd_VSA_85dps": "1.034127165360208689704263769024076750391615885064753267199810197666854194617699660117",
         "tau_Bp_over_Bd_VSA_short": "1.03413",
-        "tau_Bp_over_Bd_KLR_85dps": "1.117859433641323337503174251902764025039470381319778131741400095022226340036230599683",
+        "tau_Bp_over_Bd_KLR_85dps": "1.117859433641323264889369745146391898090805247529688102608329969001503078211726660210",
         "tau_Bp_over_Bd_KLR_short": "1.11786",
         "tau_Bp_over_Bd_KLR_pull_sigma": "10.465",
-        "tau_Dp_over_D0_VSA_85dps": "2.230651818874141648396202827627676954705581040126601569001587078023051354729146859858",
+        "tau_Dp_over_D0_VSA_85dps": "2.230651818874141150388001683653501335186278783362151805972313663669666708351649997010",
         "tau_Dp_over_D0_VSA_short": "2.23065",
         "Delta_PI_D_over_B_amplification": "36.061",
         "strict_hierarchy_1_lt_BpBd_lt_DpD0": true,
@@ -401,7 +393,7 @@
         "Bc_b_fraction_pct": "29.093",
         "Bc_c_fraction_pct": "63.517",
         "Bc_WA_fraction_pct": "7.3904",
-        "tau_Bc_ps_85dps": "0.5248309996535809674685243915979535366257621133806983718064451199416307761360582791699",
+        "tau_Bc_ps_85dps": "0.5248309996535863010561468312859184507624646572882002959606250209142668841022204848375",
         "tau_Bc_ps_short": "0.524831",
         "tau_Bc_harmonic_ceiling_ps": "0.566714",
         "tau_Bc_pull_vs_PDG_sigma": "1.6479",
@@ -410,10 +402,10 @@
       }
     },
     "certification_residuals": {
-      "max_flint_arb_rad": "[5.131502056577511587144084945426061142917744651370670652354544361157266618657293407162586732670460175612940131392218e-112 +/- 3.31e-227]",
-      "mpmath_115dps_max_diff": "3.17818265533e-85",
-      "wilson_identity_err_mb": "[+/- 2.21e-114]",
-      "wilson_identity_err_mc": "[+/- 5.02e-114]"
+      "max_flint_arb_rad": "[5.014042610621525849186699079736955603337758845584529690369906180942815014802131025679031452879164479846647326760493e-112 +/- 4.35e-227]",
+      "mpmath_115dps_max_diff": "7.12014747405e-85",
+      "wilson_identity_err_mb": "[+/- 2.08e-114]",
+      "wilson_identity_err_mc": "[+/- 4.95e-114]"
     }
   },
   "q0Anchor": "proton",

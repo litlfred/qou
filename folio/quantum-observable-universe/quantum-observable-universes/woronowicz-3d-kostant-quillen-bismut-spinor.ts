@@ -18,7 +18,7 @@ export default theorem({
     "def:gauge-action-groupoid",
   ],
   cites: [
-    "woronowicz1987",
+    "woronowicz1987-twisted-su2",
     "woronowicz1989",
     "podles1987",
     "vaksman-soibelman1988",

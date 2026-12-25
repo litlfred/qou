@@ -1,4 +1,4 @@
-**Conjecture.** The aether parameter $q_0$ is not a universal constant but the local value of a parameter $q$ that may vary slowly in space and in cosmic time. Every dimensionless observable of the model is a function $O_i(q)$ of that one parameter.
+**Conjecture.** The aether deformation parameter $q_0$ is not a universal constant but the local value of a parameter $q$ that may vary slowly in space and in cosmic time. Every dimensionless observable of the model is a function $O_i(q)$ of that one parameter.
 
 If the conjecture holds, a slow change $\delta \ln q$ moves every such observable at once, each by its own logarithmic sensitivity
 $$

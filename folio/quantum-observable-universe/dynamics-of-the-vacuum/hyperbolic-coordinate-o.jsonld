@@ -12,7 +12,7 @@
   ],
   "label": "def:hyperbolic-coordinate-o",
   "kind": "definition",
-  "title": "The hyperbolic coordinate $o$ of the aether parameter",
+  "title": "The hyperbolic coordinate $o$ of the aether deformation parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group"

@@ -111,6 +111,22 @@
         "reviewed_at": "2026-12-07T18:30:15.000Z",
         "reviewed_sha": "c98c400a17d1f4e480c305c266a164ff3bfc04dd",
         "evidence": "phase-boundary-variety.lean: PhaseBoundaryVariety (ι Fintype) (P D : ι → ℝ[X]) (Q) (hD : D l nonzero on Q) : (phaseBoundary P D Q).Finite ∧ volume (phaseBoundary P D Q) = 0; phaseBoundary is the union of {|y_l| = |y_m|, tieDiff ≠ 0} and {u_l = 0, P_l ≠ 0}; proof via Polynomial.finite_setOf_isRoot. Matches the real-realisation statement."
+      },
+      {
+        "field_hash": {
+          "md": "9fee6f4348fe",
+          "ts": "4d5c9e096bb5",
+          "lean": "9564ac0e9b7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-statement-integrity": [

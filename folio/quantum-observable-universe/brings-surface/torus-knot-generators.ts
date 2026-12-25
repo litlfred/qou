@@ -17,7 +17,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "def:knot-particle-generation",
     "prop:euler-char-stability",
     "prop:s5-equivariant-torus-knots",
   ],
