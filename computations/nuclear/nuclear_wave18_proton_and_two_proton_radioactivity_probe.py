@@ -865,7 +865,7 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Saved witness: {out_path}")
     print(f"1p (8 emitters): bare(l=0) med={_fmt_arb(med_1p_A, 5)} / RMS={_fmt_arb(rms_1p_A, 5)} -> Langer(l) med={_fmt_arb(med_1p_B, 5)} / RMS={_fmt_arb(rms_1p_B, 5)} ({_fmt_arb(med_1p_A/med_1p_B, 4)}x collapse) | BCS u_j^2 med={_fmt_arb(med_1p_C, 5)}")
     print(f"h11/2 (4 emitters): bare(l=0) med={_fmt_arb(med_h11_A, 5)} -> Langer(l=5) med={_fmt_arb(med_h11_B, 5)} ({_fmt_arb(h11_halflife_collapse, 5)}x half-life collapse!)")

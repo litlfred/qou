@@ -93,21 +93,22 @@ theorem vacuum_closure_needs_quartet {reaches : ℕ → Prop} [h : CentreGradedV
 
 /-- **Schur step behind the grading (proved).** The generator `i` of the centre `ℤ/4 ⊂ SU(4)` (`i² = −1`) acts on
 `Λ^k V` by `i^k` and on the vacuum `𝟙` by `1`. An intertwiner `f : 𝟙 → Λ^k V` therefore satisfies `i^k • f = f`. For
-`k = 1, 2, 3` this forces `f = 0` (characteristic `0`): no closed diagram passes through a cell of 1, 2 or 3 distinct
-states. -/
-theorem centre_intertwiner_zero {K M : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
-    {i : K} (hi : i ^ 2 = -1) {k : ℕ} (hk1 : 1 ≤ k) (hk3 : k ≤ 3) {f : M} (hf : i ^ k • f = f) : f = 0 := by
-  have hne : i ^ k ≠ 1 := by
-    have h2 : (2 : K) ≠ 0 := two_ne_zero
-    interval_cases k
-    · intro h; rw [pow_one] at h; rw [h] at hi; apply h2; linear_combination hi
-    · intro h; rw [h] at hi; apply h2; linear_combination hi
-    · intro h
-      have hi3 : i ^ 3 = -i := by linear_combination i * hi
-      rw [hi3] at h
-      have : i = -1 := by linear_combination -h
-      rw [this] at hi; apply h2; linear_combination hi
+`k = 1, 2, 3` this forces `f = 0`: no closed diagram passes through a cell of 1, 2 or 3 distinct states.
+
+Ring-first: `M` is a module over any commutative ring `R` on which multiplication by `2` is injective. The proof
+multiplies `i^k − 1` by `−(i + 1)`, `−1`, `i − 1` (for `k = 1, 2, 3`) to get `2`. Over a field of characteristic `0`
+the hypothesis holds, so this contains the characteristic-zero statement. -/
+theorem centre_intertwiner_zero {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (h2 : IsSMulRegular M (2 : R))
+    {i : R} (hi : i ^ 2 = -1) {k : ℕ} (hk1 : 1 ≤ k) (hk3 : k ≤ 3) {f : M} (hf : i ^ k • f = f) : f = 0 := by
   have h0 : (i ^ k - 1) • f = 0 := by rw [sub_smul, one_smul, hf, sub_self]
-  exact (smul_eq_zero.mp h0).resolve_left (sub_ne_zero.mpr hne)
+  obtain ⟨c, hc⟩ : ∃ c : R, c * (i ^ k - 1) = 2 := by
+    interval_cases k
+    · exact ⟨-(i + 1), by linear_combination -hi⟩
+    · exact ⟨-1, by linear_combination -hi⟩
+    · exact ⟨i - 1, by linear_combination (i ^ 2 - i - 1) * hi⟩
+  have h2f : (2 : R) • f = (2 : R) • (0 : M) := by
+    rw [smul_zero, ← hc, mul_smul, h0, smul_zero]
+  exact h2 h2f
 
 end QOU.Nuclear.QuartetSingletClosure

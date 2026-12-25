@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:13:26.953068+00:00",
-  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:40:58.764497+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "derived_poenaru_alpha_overlap_preformation_matches_blendowski_walliser_order_of_magnitude",
@@ -69,10 +69,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 59,
+  "durationMs": 5,
   "computation": "nuclear-wave17-cluster-radioactivity",
   "scriptFile": "nuclear_wave17_cluster_radioactivity_probe.py",
-  "scriptHash": "c928738384a9",
+  "scriptHash": "edb3c4e64710",
   "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 105,
@@ -81,9 +81,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -110,7 +109,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge",
-      "elapsed_seconds": "1390465667/500000000"
+      "elapsed_seconds": "168801841/500000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -674,5 +673,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

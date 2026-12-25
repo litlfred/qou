@@ -397,6 +397,7 @@ def main():
                "helium": {"status": "not run",
                           "reason": "check 1 failed at the preregistered basis (see compare.py, "
                                     "FINDINGS.md); PREREGISTRATION.md says stop"}}
+        wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
         json.dump(wit, open(os.path.join(HERE, "helium-bethe-log.witness.json"), "w"), indent=1)
 
 if __name__ == "__main__":

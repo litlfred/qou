@@ -76,5 +76,13 @@
     "A2_all_S_below_one": true,
     "A3_arms_within_0.15_dex": true,
     "A4_po210_rule_worse_by_0.4_dex": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-25T15:43:19.236989+00:00",
+  "scriptFile": "alpha_assault_speed_probe.py",
+  "scriptHash": "997e85094278",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "q0AnchorReason": "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
 }

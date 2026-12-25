@@ -11,8 +11,7 @@
    "field-tactic": 7
   },
   "BraidKnotOctonion/AJTrefoil.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "BraidKnotOctonion/AJTrefoilAnnihilation.lean": {
    "field-class": 1,
@@ -65,8 +64,7 @@
    "field-tactic": 3
   },
   "BraidKnotOctonion/CoCasimirDimQTraces.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/CoCasimirHeckeBridge.lean": {
    "field-class": 1
@@ -105,11 +103,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/ExplicitCentralIdempotentGeneral.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/HconvConventionBridge.lean": {
-   "field-tactic": 1
+   "field-class": 2
   },
   "BraidKnotOctonion/HeckeCarrierSemisimple.lean": {
    "field-class": 2
@@ -133,8 +127,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "BraidKnotOctonion/HeckeSeminormalWeight.lean": {
    "field-class": 1
@@ -201,9 +194,6 @@
   "BraidKnotOctonion/KeystoneVerlindeSMatrixBridge.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/M1EdgeCalculus.lean": {
-   "field-tactic": 1
-  },
   "BraidKnotOctonion/MajFormula.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -257,9 +247,6 @@
   },
   "BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "field-class": 1
-  },
-  "BraidKnotOctonion/PLBall.lean": {
-   "field-tactic": 1
   },
   "BraidKnotOctonion/PLBarycentric.lean": {
    "field-tactic": 2
@@ -338,9 +325,6 @@
   },
   "BraidKnotOctonion/SYTHookGNW.lean": {
    "field-tactic": 2
-  },
-  "BraidKnotOctonion/SYTHookGNWRatio.lean": {
-   "field-tactic": 1
   },
   "BraidKnotOctonion/SchurPrincipalBetaForm.lean": {
    "field-class": 1,
@@ -437,9 +421,6 @@
   },
   "BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean": {
    "field-class": 2
-  },
-  "BraidKnotOctonion/WenzlCandidateNormalisation.lean": {
-   "field-tactic": 1
   },
   "BraidKnotOctonion/WenzlMarkovCorner.lean": {
    "field-class": 3,

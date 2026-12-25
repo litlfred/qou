@@ -23,18 +23,19 @@ carries the fraction
 
     |Σ_{λ ∈ Λ²(12)} c_λ| / |tr_M(β_⁴He)|.
 
-Cited values (prop:he4-two-row-dominance):
-    tr_M(β_⁴He)(q_0) = 0.160974145442
-    top-5 binding-receptive blocks (all two-row):
-        (9,3) 29.0%, (8,4) 23.6%, (10,2) 13.5%, (7,5) 10.3%, (11,1) 10.2%
-        top-5 cumulative = 91.130%
-    trivial rep (12) = 5.962%; sign rep (1¹²) vanishes
-    formal claim: two-row stratum ratio ≥ 0.80.
+Cited values (prop:he4-two-row-dominance), canonical weights
+(convention D, z = q^3/(q^2+1)); see CITED_PCT below for every block:
+    tr_M(β_⁴He)(q_0) = 0.011237417660 (canonical braid word since the
+    2026-09-06 regeneration below)
+    signed shares of tr_M: (12) +85.398%, (9,3) +64.406%,
+    (11,1) -40.890%, (8,4) -31.659%, (10,2) +11.461%, (6,6) +8.652%,
+    (7,5) +2.633%; every partition with three or more rows contributes 0
+    formal claim: tr_M(β) = Σ_{λ∈Λ²(12)} y_λ χ^λ_q(β) for every β, so the
+    two-row stratum ratio is exactly 1 (Lean he4_trace_eq_two_row_sum).
 
-NOTE on "86.6%": the proposition headline figure 86.6% is the TOP-5
-cumulative (= 91.130% here); the FULL 7-member two-row stratum Λ²(12)
-ratio is ~92.7%. Both satisfy the ≥ 80% claim. This witness records
-both the full-stratum ratio and the top-5 cumulative explicitly.
+The figures 29.0% / 23.6% / 86.6% / ~92.7% and the "≥ 80%" bound that
+this docstring quoted until 2026-12-25 came from the convention-C
+weights (z_C = 1/(q^{1/2}+q^{-1/2})) and are superseded (bean qou-bm4i).
 
 Upstream: `chi-helium-4-h12-at-q0-50dps.witness.json` (must be
 complete — 77/77 partitions, partial=false).
@@ -129,11 +130,10 @@ def main() -> int:
         "y_λ(q_0)·χ^λ_q(β_⁴He) over the full 77 partitions of 12 "
         "(canonical word atom_braid_word_3A(2,2), 50 dps Hoefsmit), "
         "and forms the two-row stratum ratio |Σ_{λ∈Λ²(12)} c_λ| / "
-        "|tr_M|. Reproduces tr_M = 0.160974145442, the top-5 binding-"
-        "receptive blocks (all two-row: (9,3) 29.0%, (8,4) 23.6%, "
-        "(10,2) 15.4%, (11,1) 14.2%, (7,5) 9.4%; top-5 cum 91.1%), "
-        "the trivial-rep 5.96% and vanishing sign rep, and verifies the "
-        "two-row stratum ≥ 80% claim of prop:he4-two-row-dominance."
+        "|tr_M|, which is exactly 1 under the canonical weights "
+        "(every partition with three or more rows contributes 0), as "
+        "prop:he4-two-row-dominance states. Also records the signed "
+        "share of each two-row block and the top-5 cumulative."
     )
     w.set_content_block("prop:he4-two-row-dominance")
 
@@ -218,7 +218,7 @@ def main() -> int:
                 "is_two_row": part in set(TWO_ROW),
             })
 
-        # Top-5 cumulative (the headline "86.6%" figure).
+        # Top-5 cumulative (the superseded convention-C "86.6%" headline was this kind of figure).
         top5 = ranked[:5]
         top5_sum = mp.fsum(abs(v["contribution"]) for _, v in top5)
         top5_cum_pct = top5_sum / abs_tr_M * 100
