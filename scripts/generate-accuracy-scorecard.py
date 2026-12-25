@@ -6516,8 +6516,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
         "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
         "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
-        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
-        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
         "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26", "F29"),

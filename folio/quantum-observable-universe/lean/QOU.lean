@@ -12728,3 +12728,4 @@ import QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge
 import QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge
 import QOU.Nuclear.QOUSubstrateNuclearContinuumBridge
 import QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge
+import QOU.StandardModel.QOUSubstrateWeakCurrentAndG2Bridge
