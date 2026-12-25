@@ -2266,6 +2266,7 @@ import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.Core.CategoricalBraKet
 import QOU.Core.CategoricalConnectionLeibniz
+import QOU.Core.LeibnizConnectionCurvature
 import QOU.Core.CategoricalDiracOddPair
 import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
