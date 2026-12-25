@@ -520,11 +520,34 @@ def main() -> None:
         source="Observable multi-radian 5PN tidal dephasing at f = 1000 Hz for QOU Lambda_1.4 = 294.0",
     )
 
+    # F29 Wave-3 discrete-substrate bridge cross-certification (QOUSubstrateAstroAndGRContinuumBridge)
+    sub_w = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-astro-and-gr-continuum-bridge.witness.json").read_text()
+    )
+    sub_p3 = sub_w["data"]["pillar3_spin2_quadrupole_gw_invariants_85dps"]
+    chirp_ceil_local = arb(2) ** (-arb(6) / arb(5))
+    err_sub_p3 = max(
+        abs(ht_fe / arb(sub_p3["ecc_factor_B1913p16_e0p6171340"]) - arb(1)),
+        abs(dp_fe / arb(sub_p3["ecc_factor_J0737_3039_e0p087777023"]) - arb(1)),
+        abs(chirp_ceil_local / arb(sub_p3["chirp_mass_amgm_ceiling_2_pow_minus6_over_5"]) - arb(1)),
+    )
+    wb.add_assertion(
+        name="qou_discrete_substrate_quadrupole_gw_bridge_matches_to_1e_minus_80",
+        computed=fmt_arb(err_sub_p3, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 spin-2 quadrupole flux, chirp-mass AM-GM ceiling & eccentricity enhancement)",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.GWChirpMassPetersMathewsAndTidalBridge",
+        "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+        "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+        "f29_wave3_substrate_max_rel_err": fmt_arb(err_sub_p3, 12),
+        "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (solar gravitational time T_sun = G M_sun / c^3 kept honestly external; never fake-derived)",
         "sympy_stage_t2_defects": sympy_defects,
         "pillar1_peters_mathews_and_chirp_85dps": {
             "T_sun_s_from_18974": fmt_arb(T_sun_s),

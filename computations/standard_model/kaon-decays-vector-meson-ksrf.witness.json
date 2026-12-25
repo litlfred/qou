@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T00:20:00.701289+00:00",
-  "commitSha": "8e6e838977385ede3a2550b01f33c95e1eedb5ad",
+  "computedAt": "2026-12-25T09:29:56.537413+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "assertions": [
     {
       "name": "all_8_symbolic_stage_t2_kaon_ksrf_sakurai_identities_zero_defect",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "Stage-T2 theorems sakurai_vmd_nine_one_two_width_relations & sakurai_vmd_strict_width_hierarchy (9:1:2)"
+    },
+    {
+      "name": "f29_wave9_substrate_kaon_helicity_match_below_1e_80",
+      "computed": "2.99427094891921e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 464,
+  "durationMs": 96,
   "computation": "kaon-decays-vector-meson-ksrf",
   "scriptFile": "kaon_decays_vector_meson_ksrf_probe.py",
-  "scriptHash": "9100f36d3d38",
-  "scriptCommitSha": "8e6e838977385ede3a2550b01f33c95e1eedb5ad",
+  "scriptHash": "e364917ab31f",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -135,8 +143,19 @@
         "computations/standard_model/alpha-em-tree-curl-s5-period-dyson-resummation.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
         "computations/standard_model/bring-curve-ckm-closure.witness.json",
-        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json"
+        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
       ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "helicity_kaon_pion_cross_factorization",
+        "helicity_ratio_kaon_lt_pion",
+        "vmd_pion_charge_radius_chiral_lock"
+      ],
+      "R_emu_K_tree_e5_abs_diff": "2.99427094892e-85"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

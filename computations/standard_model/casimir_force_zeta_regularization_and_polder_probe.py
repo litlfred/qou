@@ -398,6 +398,26 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        sub_slab = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-thermo-and-qed-vacuum-bridge.witness.json")
+            .read_text(encoding="utf-8")
+        )["data"]["pillar2_euler_maclaurin_b4_slab_85dps"]
+        row_1um = next(r for r in separations if mp.mpf(r["d_um"]) == mp.mpf(1))
+        sub_slab_rel_diff = max(
+            abs(mp.mpf(row_1um["E_Cas_EM_J_per_m2_85dps"]) / mp.mpf(sub_slab["E_EM_1um_J_per_m2"]) - mp.mpf(1)),
+            abs(mp.mpf(row_1um["P_Cas_EM_T0_mPa_85dps"]) / mp.mpf(sub_slab["P_EM_1um_mPa"]) - mp.mpf(1)),
+            abs((mp.mpf(row_1um["P_Boyer_repulsive_T0_mPa_85dps"]) / mp.mpf(1000)) / mp.mpf(sub_slab["P_Boyer_1um_Pa"]) - mp.mpf(1)),
+        )
+        assertions.append(
+            {
+                "name": "qou_euler_maclaurin_b4_slab_substrate_bridge_matches_to_1e_minus_80",
+                "computed": 1 if sub_slab_rel_diff < mp.mpf("1e-80") else 0,
+                "expected": 1,
+                "tolerance": 0,
+                "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 finite-slab Euler-Maclaurin B_4=-1/30 bulk UV cancellation)",
+            }
+        )
+
         data = {
             "calibration_and_precision_scope": {
                 "q0_anchor": "proton",
@@ -408,6 +428,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "flint_dps": FLINT_DPS,
                 "fitted_parameters": 0,
                 "selected": "none",
+                "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+                "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+                "f29_wave2_substrate_max_rel_err": mp.nstr(sub_slab_rel_diff, 8),
                 "upstream_witness_sources": up["upstream_files"],
             },
             "sympy_exact": sympy_res,

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:46:07.296925+00:00",
-  "commitSha": "ea9b1c9b07123602dcb16ba90944580f1130e140",
+  "computedAt": "2026-12-25T09:30:20.951042+00:00",
+  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "EddingtonLuminosityAndStellarMassBoundsBridge.carter_carr_rees_stellar_existence_window"
+    },
+    {
+      "name": "qou_discrete_substrate_formC_thomson_radiation_bridge_matches_to_1e_minus_80",
+      "computed": "4.5096108564805871067e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 QOU Form C Thomson balance & 960 mass-ratio derivation)"
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 101,
   "computation": "eddington-luminosity-and-stellar-mass-bounds-bridge",
   "scriptFile": "eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py",
-  "scriptHash": "708ec56d4116",
-  "scriptCommitSha": "ea9b1c9b07123602dcb16ba90944580f1130e140",
+  "scriptHash": "c5517e8cbe68",
+  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,10 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+    "f29_wave3_substrate_max_rel_err": "4.50961085648e-85",
+    "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
     "sympy_stage_t2_defects": {
       "salpeter_eddington_product_defect": 0,
       "eddington_quartic_anti_mono_defect": 0,

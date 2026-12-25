@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:10:32.311437+00:00",
-  "commitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "computedAt": "2026-12-25T10:03:19.751840+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -129,14 +129,23 @@
       "tolerance": "0",
       "unit": "flag",
       "source": "BR(k=6)/BR(k=7) = 344.86994x (> 256x, rel diff vs s^-4 = [1.461e-25 +/- 2.37e-29])"
+    },
+    {
+      "name": "f29_wave18_substrate_two_photon_unitarity_bridge_cross_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Cross-certification of x_t, Y_0(x_t), beta_mu, L_mu (< 1e-80; diff=[9.610e-86 +/- 2.73e-90]) and R_unit(mu) (< 1e-13 vs 15-digit master-atlas alpha; diff=[9.944e-15 +/- 4.05e-19]) against QOUSubstrateRareKaonAndRecombinationBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 64,
+  "durationMs": 76,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
-  "scriptHash": "47030259cab4",
-  "scriptCommitSha": "00e308131032e311f3a209a4758cfa999403f277",
+  "scriptHash": "d9aa4acb1186",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -173,12 +182,18 @@
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-12 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
+      "wave": "Gap #9 Wave-12 (Strangler F23 Part 3 Pure-QOU RG Upgrade + F29 Wave 18 Substrate Bridge)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
       "arb_dps": 115,
       "output_dps": 85,
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+      "f29_wave18_substrate_bridge": {
+        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+        "max_exact_rel_diff_vs_wave18_substrate": "9.60972731544e-86",
+        "R_unit_mu_rel_diff_vs_wave18_substrate": "9.94359558755e-15"
+      },
       "upstream_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",

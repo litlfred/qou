@@ -995,6 +995,22 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], Fraction]:
             "max_flint_vs_mpmath_rel_diff": mp.nstr(max_flint_vs_mp_diff, 12),
             "walecka_qhd1_self_consistency_resid": mp.nstr(walecka_resid_m, 12),
         },
+        "comparison_boundary_experimental": {
+            "provenance_note": (
+                "Published experimental yrast level energies, B(E2) transition strengths, "
+                "quadrupole deformations beta_2, and backbending transition energies recorded "
+                "strictly for zero-fit comparison (Owner Ruling #23)."
+            ),
+            "yrast_energies_and_backbending": (
+                "ENSDF / NNDC Evaluated Nuclear Structure Data File (152Sm, 158Gd, 166Er, "
+                "172Yb, 232Th, 238U yrast bands J=2..12; 158Er & 162Er Coriolis backbending)"
+            ),
+            "quadrupole_deformations_and_BE2": (
+                "Raman, Nestor & Tikkanen, ADNDT 78 (2001) 1-128 & Pritychenko et al., "
+                "ADNDT 107 (2016) 1-139 (Raman 2001 / NNDC adopted B(E2; 0+ -> 2+) and Alaga ratios)"
+            ),
+            "nuclear_masses": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)",
+        },
     }
 
     elapsed_s = Fraction(time.monotonic_ns() - t0_ns, 10 ** 9)

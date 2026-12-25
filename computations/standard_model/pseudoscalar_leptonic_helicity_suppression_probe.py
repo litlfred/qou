@@ -2,7 +2,7 @@
 """
 Gap #9 Wave-21: Zero-Fit Purely Leptonic Pseudoscalar Meson Decays P^- -> l^- nubar_l
 Across All 6 Flavors (pi^-, K^-, D^-, D_s^-, B^-, B_c^-): Exact Chiral Helicity
-Suppression, Unique Rate Maximum at m_l^2 = M_P^2 / 3, Marciano-Sirlin QED Locks
+Suppression, Unique Rate Maximum at m_l^2 = M_P^2 / 3, 1L+2LL QED Radiative Locks
 on R_{e/mu}(pi) & R_{e/mu}(K), Universal f_P |V_{Qq}|-Free LFU Ladders, and
 Global 6-Flavor Branching-Fraction Closure Across All 6 QOU CKM Arms.
 
@@ -11,9 +11,10 @@ selected = "none"):
   - Master Atlas (master-atlas-80dps.witness.json): q0_proton, m_e, m_mu/m_e, m_pi_pm
   - #18926 Muon-Lepton Radiative Bridge: QOU Koide m_tau/m_e -> m_tau = 1776.96937 MeV
   - #18969 Weak Running & Tau Lifetime Bridge: promoted sigma = -1 G_F, Form C 1/alpha_EM(0)
-  - #18968 Vector Meson & KSRF Bridge: QOU f_pi = 92.9656 MeV -> F_pi = sqrt(2) f_pi = 131.473 MeV
+  - #18968 Vector Meson Bridge: QOU f_pi = 92.9656 MeV -> F_pi = sqrt(2) f_pi = 131.473 MeV
   - Wave-9 Heavy-Meson Leptonic HQET Bridge: R_{tau/mu}(D, D_s, B) 80+-digit cross-check
   - Wave-18 Bring-Curve CKM Bridge: all 6 QOU CKM arms (V_ud, V_us, V_ub, V_cb, V_td, V_ts)
+  - Substrate bridge: `QOU.StandardModel.QOUSubstrateUnitarityAndHelicityClosureBridge`
 
 Computes and certifies at 115/85-dps (python-flint Arb/Acb polylog ball arithmetic +
 mpmath 115-dps cross-check via with mp.workdps(...) + exact SymPy Stage-T2 verification,
@@ -24,7 +25,7 @@ zero float64, zero math stdlib, zero precision-mutation tokens):
        - m_e^2/m_mu^2 < R_{e/mu}(B_c) < R_{e/mu}(B) < R_{e/mu}(D_s) < R_{e/mu}(D) < R_{e/mu}(K) < R_{e/mu}(pi),
        - 1 < R_{tau/mu}(D) < R_{tau/mu}(D_s) < R_{tau/mu}(B) < R_{tau/mu}(B_c) < (m_tau/m_mu)^2,
      with exact enhancement threshold sqrt(m_tau^2 + m_tau m_mu + m_mu^2) = 1832.1 MeV < M_D.
-  3. First-principles Kinoshita (1959) / Marciano-Sirlin (1993) 1-loop QED + 2-loop
+  3. First-principles Kinoshita (1959) / MS93 (PRL 71, 3629) 1-loop QED + 2-loop
      leading-log resummation via flint.acb.polylog(2) at Form C alpha_EM(0):
        - R_{e/mu}^{pt+2LL}(pi) = 1.23361e-4 (+0.40 sigma vs PIENU/PDG 1.2327(23)e-4,
          55x error collapse vs tree level 1.28335e-4!), CR07 arm = 1.23515e-4!
@@ -113,7 +114,7 @@ EXP_BOUNDARY: dict[str, str] = {
     "pdg2024_BR_Ds_taunu_unc_pct": "0.11",
     "pdg2024_BR_B_taunu_e4": "1.09",
     "pdg2024_BR_B_taunu_unc_e4": "0.24",
-    # Inclusive EM radiative correction for pi_mu2 / K_mu2 absolute widths (Marciano-Sirlin / Cirigliano-Neufeld)
+    # Inclusive EM radiative correction for pi_mu2 / K_mu2 absolute widths (MS93 / Cirigliano-Neufeld)
     "delta_EM_pi_mu2": "0.0176",
     "delta_EM_K_mu2": "0.0107",
 }
@@ -174,7 +175,7 @@ def verify_stage_t2_symbolic() -> dict[str, str]:
 
 
 def marciano_sirlin_F_arb(x: flint.arb) -> flint.arb:
-    """Exact Kinoshita (1959) / Marciano-Sirlin (PRL 71, 3629 (1993) Eq.(4))
+    """Exact Kinoshita (1959) / MS93 (PRL 71, 3629 (1993) Eq.(4))
     1-loop QED pointlike radiative function F(x) with x = m_l / M_P and
     Spence function L(z) = int_0^z ln(1-t)/t dt = -Li_2(z)."""
     x2 = x * x
@@ -467,7 +468,7 @@ def main() -> None:
         ("Bc", flint.arb(EXP_BOUNDARY["M_Bc_MeV"]), flint.arb(EXP_BOUNDARY["tau_Bc_s"]), F_Bc_qou),
     ]
 
-    # Exact 2-loop Marciano-Sirlin leading-log resummation for e/mu (universal across P!)
+    # Exact 2-loop MS93 leading-log resummation for e/mu (universal across P!)
     ll_arg_emu = (flint.arb(2) * alpha_0 / (flint.arb(3) * pi_arb)) * (m_mu / m_e).log()
     delta_2LL_emu = track(
         (flint.arb(1) - ll_arg_emu) ** (flint.arb(9) / flint.arb(2))
@@ -493,7 +494,7 @@ def main() -> None:
         R_emu_0 = track(prof_e / prof_mu)
         R_emu_tree_seq.append(R_emu_0)
 
-        # First-principles Kinoshita / Marciano-Sirlin 1-loop QED radiative correction
+        # First-principles Kinoshita / MS93 1-loop QED radiative correction
         d1_emu = track((alpha_0 / pi_arb) * (marciano_sirlin_F_arb(m_e / MP) - marciano_sirlin_F_arb(m_mu / MP)))
         R_emu_pt2ll = track(R_emu_0 * (flint.arb(1) + d1_emu + delta_2LL_emu))
 
@@ -692,7 +693,7 @@ def main() -> None:
         "purely leptonic pseudoscalar meson decays P^- -> l^- nubar across all 6 flavors "
         "(pi, K, D, D_s, B, B_c) using pure-QOU decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, "
         "Laguerre Cornell F_Bc), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, "
-        "first-principles Marciano-Sirlin QED locks, and flavor-monotonic LFU ladders."
+        "first-principles MS93 QED locks, and flavor-monotonic LFU ladders."
     )
     wb.set_output_dps(OUT_DPS)
     wb.add_parameter("q0_proton_80dps", q0_proton_str)
@@ -732,7 +733,7 @@ def main() -> None:
         "0",
         "0",
         "flag",
-        f"Independent 115-dps mpmath cross-check of Marciano-Sirlin R_emu(pi) agrees to {mp_vs_arb_str} (< 1e-85)",
+        f"Independent 115-dps mpmath cross-check of MS93 R_emu(pi) agrees to {mp_vs_arb_str} (< 1e-85)",
     )
     wb.add_assertion(
         "chiral_helicity_ceiling_4_over_27_all_16_open_channels",
@@ -853,6 +854,8 @@ def main() -> None:
             "arb_dps": ARB_DPS,
             "output_dps": OUT_DPS,
             "lean_module": "QOU.StandardModel.PseudoscalarLeptonicHelicitySuppressionBridge",
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateUnitarityAndHelicityClosureBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-unitarity-and-helicity-closure-bridge.witness.json",
             "upstream_witnesses": [
                 "computations/master-atlas-80dps.witness.json",
                 "computations/standard_model/muon-lepton-radiative-bridge.witness.json",

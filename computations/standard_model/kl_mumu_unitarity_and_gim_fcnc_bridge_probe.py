@@ -760,16 +760,44 @@ def main() -> None:
                 f"BR(k=6)/BR(k=7) = {arb_short(rung_drop_6_to_7, 8)}x (> 256x, rel diff vs s^-4 = {rung_drop_resid.str(4)})",
             )
 
+            # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+            w18_sub_d = load_json(
+                "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json"
+            )["data"]
+            w18_p1 = w18_sub_d["pillar1_rare_kaon_isospin_unitarity_85dps"]
+            w18_p2 = w18_sub_d["pillar2_two_photon_absorptive_floor_85dps"]
+            w18_sub_exact_diff = max(
+                abs(x_t / arb(w18_p1["x_t_mt_over_MW_sq"]) - one),
+                abs(Y0_xt_direct / arb(w18_p1["Y0_xt"]) - one),
+                abs(mrs_mu["beta"] / arb(w18_p2["beta_mu"]) - one),
+                abs(mrs_mu["L_log"] / arb(w18_p2["L_mu"]) - one),
+            )
+            w18_sub_runit_diff = abs(mrs_mu["R_unit"] / arb(w18_p2["R_unit_mu"]) - one)
+            wb.add_assertion(
+                "f29_wave18_substrate_two_photon_unitarity_bridge_cross_certified",
+                "0" if (w18_sub_exact_diff < arb("1e-80") and w18_sub_runit_diff < arb("1e-13")) else "1",
+                "0",
+                "0",
+                "flag",
+                f"Cross-certification of x_t, Y_0(x_t), beta_mu, L_mu (< 1e-80; diff={w18_sub_exact_diff.str(4)}) and R_unit(mu) (< 1e-13 vs 15-digit master-atlas alpha; diff={w18_sub_runit_diff.str(4)}) against QOUSubstrateRareKaonAndRecombinationBridge",
+            )
+
             # Data payload
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-12 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
+                    "wave": "Gap #9 Wave-12 (Strangler F23 Part 3 Pure-QOU RG Upgrade + F29 Wave 18 Substrate Bridge)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
                     "arb_dps": ARB_DPS,
                     "output_dps": OUT_DPS,
+                    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+                    "f29_wave18_substrate_bridge": {
+                        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                        "max_exact_rel_diff_vs_wave18_substrate": arb_short(w18_sub_exact_diff, 12),
+                        "R_unit_mu_rel_diff_vs_wave18_substrate": arb_short(w18_sub_runit_diff, 12),
+                    },
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
                         "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",

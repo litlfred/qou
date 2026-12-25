@@ -1,13 +1,12 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 63,
-  "total_tag_hits": 75,
+  "total_files": 16,
+  "total_tag_hits": 18,
   "counts_by_f_id": {
     "F23": 1,
     "F26": 12,
     "F27": 2,
-    "F29": 57,
     "F30": 3
   },
   "files": {
@@ -20,197 +19,46 @@
     "computations/nuclear/c2_qbeta_blocked_nilsson_orbital_probe.py": [
       "F30"
     ],
-    "computations/nuclear/double_lambda_xi_hypernuclei_and_octet_ns_probe.py": [
-      "F29"
-    ],
-    "computations/nuclear/gamow_teller_ikeda_and_solar_capture_probe.py": [
-      "F29"
-    ],
-    "computations/nuclear/isobaric_analog_imme_nolen_schiffer_probe.py": [
-      "F29"
-    ],
-    "computations/nuclear/lambda_hypernuclei_and_hyperon_puzzle_probe.py": [
-      "F29"
-    ],
     "computations/nuclear/neutron_star_rmf_eos_tov_probe.py": [
       "F26"
     ],
     "computations/nuclear/two_sided_blocked_qbeta_probe.py": [
       "F30"
     ],
-    "computations/standard_model/bcs_superconductivity_and_abrikosov_probe.py": [
-      "F29"
-    ],
     "computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py": [
-      "F26",
-      "F29"
+      "F26"
     ],
     "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py": [
-      "F26",
-      "F29"
-    ],
-    "computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/casimir_force_zeta_regularization_and_polder_probe.py": [
-      "F29"
+      "F26"
     ],
     "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py": [
-      "F26",
-      "F29"
+      "F26"
     ],
     "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py": [
-      "F26",
-      "F29"
-    ],
-    "computations/standard_model/debye_phonon_t3_dulong_petit_and_zpe_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/delta_omega_kstar_decays_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/dis_sum_rules_and_crewther_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/drell_yan_color_duality_and_callan_gross_dis_probe.py": [
-      "F29"
+      "F26"
     ],
     "computations/standard_model/eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py": [
-      "F26",
-      "F29"
-    ],
-    "computations/standard_model/euler_heisenberg_schwinger_and_klein_nishina_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/forty_four_decade_scale_spanning_closure_probe.py": [
-      "F29"
+      "F26"
     ],
     "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py": [
       "F26"
     ],
     "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py": [
-      "F26",
-      "F29"
-    ],
-    "computations/standard_model/gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/hadronic_tau_decay_rtau_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/higgs_branching_ratios_and_loop_interference_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/hyperon_kl3_cabibbo_bridge_probe.py": [
-      "F29"
+      "F26"
     ],
     "computations/standard_model/inflation_starobinsky_higgs_and_bicep_keck_bridge_probe.py": [
-      "F26",
-      "F29"
+      "F26"
     ],
     "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py": [
       "F26",
-      "F27",
-      "F29"
-    ],
-    "computations/standard_model/kaon_decays_vector_meson_ksrf_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/kaon_epsprime_delta_i_half_and_vus_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/landau_levels_cyclotron_dhva_and_aharonov_bohm_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/n47_two_yukawa_fcc_equilibrium_attack_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/nucleon_cloudy_bag_radii_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pion_anomaly_decays_scattering_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pion_beta_cvc_and_weak_magnetism_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pseudoscalar_hlbl_and_muon_g2_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pseudoscalar_leptonic_helicity_suppression_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/qcd_casimir_scaling_and_banks_zaks_window_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/qcd_running_alpha_s_and_r_ratio_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/qou_parameter_economy_and_falsification_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/quantum_hall_josephson_and_impedance_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/quantum_metrology_and_alpha_recoil_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/quarkonium_spectroscopy_and_leptonic_width_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/radiative_pion_decay_and_michel_parameters_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/rare_kaon_golden_modes_and_grossman_nir_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/rare_kaon_kpinunu_and_bsgamma_bridge_probe.py": [
-      "F29"
+      "F27"
     ],
     "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py": [
       "F26",
-      "F27",
-      "F29"
-    ],
-    "computations/standard_model/strong_cp_and_eta_prime_anomaly_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/sunyaev_zeldovich_and_cmb_distortions_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/vector_meson_leptonic_radiative_and_ksrf_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/weinberg_sum_rules_and_dgmly_pion_splitting_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/weinberg_tomozawa_pin_and_pipi_scattering_probe.py": [
-      "F29"
+      "F27"
     ],
     "computations/standard_model/witten_veneziano_u1a_and_topological_susceptibility_probe.py": [
-      "F23",
-      "F29"
+      "F23"
     ]
   }
 }

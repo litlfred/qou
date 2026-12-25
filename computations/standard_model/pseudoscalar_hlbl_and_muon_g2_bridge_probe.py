@@ -503,6 +503,13 @@ def main() -> int:
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
 
+    w_sub = json.loads((_HERE / "qou-substrate-chiral-anomaly-and-michel-bridge.witness.json").read_text())
+    sub_p4 = w_sub["data"]["pillar4_vmd_dispersion_and_hlbl_pole_85dps"]
+    sub_fpi0_diff = abs(F_pi0_hq - _arb(sub_p4["F_pi0_gg_0_MeV_inv"]))
+    sub_feta_diff = abs(F_eta_hq - _arb(sub_p4["F_eta_gg_0_MeV_inv"]))
+    sub_fetap_diff = abs(F_etap_hq - _arb(sub_p4["F_etap_gg_0_MeV_inv"]))
+    sub_w9_max_diff = max(sub_fpi0_diff, sub_feta_diff, sub_fetap_diff)
+
     data = {
         "protocol": {
             "wave": "Gap #8 Wave-14 — Pseudoscalar-Pole HLbL a_mu^{HLbL,pi0,eta,etap} & Complete Zero-Fit QOU Muon g-2 Synthesis",
@@ -516,7 +523,20 @@ def main() -> int:
             "upstream_witnesses": [
                 "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
                 "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json",
+                "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
             ],
+        },
+        "f29_wave9_discrete_substrate_provenance": {
+            "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+            "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+            "theorems": [
+                "hlbl_pseudoscalar_pole_weight_hierarchy",
+                "hlbl_three_tier_pole_ordering",
+            ],
+            "F_pi0_gg_0_abs_diff": _arb_mid_str(sub_fpi0_diff, 12),
+            "F_eta_gg_0_abs_diff": _arb_mid_str(sub_feta_diff, 12),
+            "F_etap_gg_0_abs_diff": _arb_mid_str(sub_fetap_diff, 12),
+            "max_cross_check_abs_diff": _arb_mid_str(sub_w9_max_diff, 12),
         },
         "sympy_exact_certificates": {
             "all_zero_defect": sympy_all_zero,
@@ -669,6 +689,13 @@ def main() -> int:
                 tol_rad,
                 "python-flint 125-dps certified ball arithmetic",
             ),
+            (
+                "F29 Wave-9 QOU substrate F_{P gamma gamma}(0,0) anomaly normalizations match across pi0, eta, eta' (< 1e-80)",
+                _arb_to_mpf(sub_w9_max_diff),
+                mp.mpf(0),
+                mp.mpf("1e-80"),
+                "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+            ),
         ]
 
     all_passed = all(abs(c - e) <= t for _, c, e, t, _ in assertions)
@@ -680,7 +707,7 @@ def main() -> int:
     print(f"Large-N_c chiral log (N_c=3): {_arb_short(a_pi0_LL_nc3)} x 10^-11 (full/LL = {_arb_short(subleading_ratio_full_over_LL)}, N_c=1 = {_arb_short(a_pi0_LL_nc1)})")
     print(f"Muon g-2 budget (x10^-11): QED(5L)={_arb_short(a_mu_qed_5L_e11)} | EW={_arb_short(a_mu_ew_tot_e11)} (1L={_arb_short(a_mu_ew_1L_e11)}) | HLbL(PS)={_arb_short(a_ps_hq)}")
     print(f"Total (BMW HVP): {_arb_short(a_mu_tot_bmw_e11)} vs World Avg 116592059(22) | diff={_arb_short(diff_bmw_vs_exp_e11)}")
-    print(f"Max arb radius = {_arb_mid_str(max_arb_rad, 6)} | All 10 assertions passed = {all_passed}")
+    print(f"Max arb radius = {_arb_mid_str(max_arb_rad, 6)} | All {len(assertions)} assertions passed = {all_passed}")
 
     if not args.no_write_witness:
         wb = WitnessBuilder(

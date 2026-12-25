@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T05:28:43.467101+00:00",
-  "commitSha": "cfa92dcfbcbda5d2d5eb009f8a6efaa3575b0798",
+  "computedAt": "2026-12-25T09:19:53.507996+00:00",
+  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -91,14 +91,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Rigorous flint.arb ball radius and flint-vs-mpmath agreement both below 1e-95 at FLINT_DPS=105"
+    },
+    {
+      "name": "f29_wave8_discrete_substrate_axion_mass_and_power_cross_cert",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certified Stage-3F LO m_a f_a (Nf=2) and 9:1 KSVZ/DFSZ power ratio against QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 64,
+  "durationMs": 124,
   "computation": "qcd-axion-mass-theta-potential-and-ksvz-dfsz-bridge",
   "scriptFile": "qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py",
-  "scriptHash": "0acdae5a8f83",
-  "scriptCommitSha": "cfa92dcfbcbda5d2d5eb009f8a6efaa3575b0798",
+  "scriptHash": "c19c4fdfaa93",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -141,6 +149,13 @@
       "numeric_quadrature_calls": 0,
       "max_arb_ball_radius": "5.7812256e-97",
       "flint_vs_mpmath_max_diff": "2.354481473e-104"
+    },
+    "f29_wave8_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+      "cross_cert_max_abs_diff": "0e-105",
+      "tolerance": "1e-80",
+      "status": "certified_exact_chiral_axion_substrate_continuum_law"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

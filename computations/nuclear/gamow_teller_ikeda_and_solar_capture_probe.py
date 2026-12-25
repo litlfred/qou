@@ -16,7 +16,8 @@ ZERO-FREE-PARAMETER CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "no
   * `superheavy-magic-and-charge-radii.witness.json`: `q0`, `hbar_c`, `M_N`, `r0_FCC`, `kappa_SV`, `a_diff`
   * `boguta-bodmer-unified-rmf.witness.json`: `M*/M_N`, `C_SO_RMF`, `J_sym_MeV`
   * `nucleon-two-body-pion-cloud-moments.witness.json`: Cloudy Bag / Borromean GT `g_A`
-  * `kaon-decays-vector-meson-ksrf.witness.json`: KSRF `f_pi(hbar_{q_0})`
+  * `kaon-decays-vector-meson-ksrf.witness.json`: QOU vector-meson `f_pi(hbar_{q_0})`
+  * `qou-substrate-nuclear-continuum-bridge.witness.json` (`QOU.Nuclear.QOUSubstrateNuclearContinuumBridge`): QOU discrete FCC/RMF & SU(3)_F x SU(2)_I x SU(2)_S substrate derivation of Ikeda GT sum rule & Lorentz-Lorenz quenching
   * `hadron-octet-decuplet-spectrum-bridge.witness.json`: zero-fit `m_Delta` (`omega_Delta = m_Delta - M_N`)
   * `bring-curve-ckm-closure.witness.json`: Bring-curve `|V_ud|` (Stage 3A ribbon-framed)
   * `neutrino-msw-and-majorana-bridge.witness.json`: custodial `G_F`, `sin^2 theta_12`, `sin^2 theta_13`, `E_res_3f`
@@ -501,6 +502,8 @@ def run_probe() -> dict[str, Any]:
             "selected": "none",
             "q0_anchor": "proton",
             "calibration_inputs": ["Cal_e (m_e)", "Cal_q (m_p/m_e -> q_0)", "Cal_pi (m_{pi^+-})"],
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
             "comparison_only_boundaries": [
                 "RCNP/IUCF (p,n) GTGR-IAS centroid splittings (Osterfeld 1992; Pham 1995; Wakasa 1997; Sasano 2009)",
                 "RCNP 90Zr(p,n) Ikeda sum-rule quenching 88 +/- 6% up to 50 MeV (Yako et al. 2005)",

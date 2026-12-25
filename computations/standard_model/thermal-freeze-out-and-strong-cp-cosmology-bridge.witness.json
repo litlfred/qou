@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:46:13.663414+00:00",
-  "commitSha": "2ae84819dc97385aa4fd6d61eb9cf635d0f35493",
+  "computedAt": "2026-12-25T10:00:22.997316+00:00",
+  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_axion_mass_inverse_fa_scaling"
+    },
+    {
+      "name": "wave17_substrate_bridge_freezeout_and_gk_ceiling_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.griest_kamionkowski_unitarity_ceiling_law"
     }
   ],
   "allPassed": true,
-  "durationMs": 146,
+  "durationMs": 56,
   "computation": "thermal-freeze-out-and-strong-cp-cosmology-bridge",
   "scriptFile": "thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
-  "scriptHash": "14089a0c0731",
-  "scriptCommitSha": "2ae84819dc97385aa4fd6d61eb9cf635d0f35493",
+  "scriptHash": "80e8c44ea7f0",
+  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,13 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "wimp_100GeV_xf_rel_diff_vs_qou_substrate": "4.8427581414009007021e-12",
+      "griest_kamionkowski_Dirac_m_rel_diff_vs_qou_substrate": "5.2514816646214165316e-11"
+    },
     "sympy_stage_t2_defects": {
       "cowsik_mcclelland_ratio_defect": 0,
       "lw_gk_geometric_mean_defect": 0,

@@ -719,6 +719,57 @@ def main() -> int:
             source="QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge Wave-11 zero-fit verification check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published experimental halo matter/charge radii, separation energies, "
+                "and soft-E1 Coulomb-dissociation strengths isolated for post-prediction comparison "
+                "only (Owner Ruling #23); never fitted."
+            ),
+            "authoritative_datasets": [
+                "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021) for S_n and S_2n",
+                "Tanihata et al., PRL 55, 2676 (1985); PPNP 35, 505 (1995); PPNP 68, 215 (2013)",
+                "Angeli & Marinova, ADNDT 99, 69 (2013); Wang et al., PRL 93, 142501 (2004); Sanchez et al., PRL 96, 033002 (2006); Nortershauser et al., PRL 102, 062503 (2009)",
+                "RIKEN / GSI / ISOLDE / TRIUMF soft-E1 (Aumann et al., PRC 59, 1252, 1999; Fukuda et al., PRC 70, 054606, 2004; Nakamura et al., PRL 96, 252502, 2006)",
+            ],
+            "one_neutron_halo_targets": {
+                row["name"]: {
+                    "A": row["A"],
+                    "Z": row["Z"],
+                    "S_n_AME2020_MeV": row["S_MeV"],
+                    "R_m_exp_fm": row["exp_R_m_fm"],
+                    "R_m_unc_fm": row["exp_R_m_unc_fm"],
+                    "R_ch_exp_fm": row["exp_R_ch_fm"],
+                    "R_ch_unc_fm": row["exp_R_ch_unc_fm"],
+                    "B_E1_exp_e2fm2": row["exp_B_E1_e2fm2"],
+                    "B_E1_unc_e2fm2": row["exp_B_E1_unc_e2fm2"],
+                    "E_peak_exp_MeV": row["exp_E_peak_MeV"],
+                    "role": "experimental_comparison_target_only",
+                }
+                for row in ONE_N_HALOS
+            },
+            "two_neutron_borromean_halo_targets": {
+                row["name"]: {
+                    "A": row["A"],
+                    "Z": row["Z"],
+                    "S_2n_AME2020_MeV": row["S_2n_MeV"],
+                    "S_1n_sub_AME2020_MeV": row["S_1n_sub_MeV"],
+                    "R_m_exp_fm": row["exp_R_m_fm"],
+                    "R_m_unc_fm": row["exp_R_m_unc_fm"],
+                    "R_ch_exp_fm": row["exp_R_ch_fm"],
+                    "R_ch_unc_fm": row["exp_R_ch_unc_fm"],
+                    "B_E1_exp_e2fm2": row["exp_B_E1_e2fm2"],
+                    "B_E1_unc_e2fm2": row["exp_B_E1_unc_e2fm2"],
+                    "E_peak_exp_MeV": row["exp_E_peak_MeV"],
+                    "role": "experimental_comparison_target_only",
+                }
+                for row in TWO_N_BORROMEAN_HALOS
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0)})
     all_ok = all(a.passed for a in wb.assertions)
     print(f"Wrote {out_path} in {elapsed_ms} ms; allPassed={all_ok}")

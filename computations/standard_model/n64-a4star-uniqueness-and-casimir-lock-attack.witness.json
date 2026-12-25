@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:10:36.257779+00:00",
-  "commitSha": "26b59582c5ea7dd5d2cf80263e3a8e050e626c12",
+  "computedAt": "2026-12-25T10:38:36.751304+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "All 10 SymPy exact algebraic N64 attack identities have zero defect",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 1299,
   "computation": "n64-a4star-uniqueness-and-casimir-lock-attack",
   "scriptFile": "n64_a4star_uniqueness_and_casimir_lock_attack_probe.py",
-  "scriptHash": "e6e47ba201a0",
-  "scriptCommitSha": "26b59582c5ea7dd5d2cf80263e3a8e050e626c12",
+  "scriptHash": "aa1bc6841b6d",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -295,7 +295,30 @@
       "max_arb_ball_radius": "8.44703e-107",
       "max_algebraic_residual": "0"
     },
-    "elapsed_ms": 9245
+    "elapsed_ms": 76534,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: N64 4D lattice uniqueness and Casimir alpha=1 locks are pure Stage-T2 algebraic certificates evaluated at the CODATA 2022 proton-pin q_0 local ambient patch; no external experimental parameters enter any derivation.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "proton_electron_mass_ratio_Cal_q_anchor": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "A4star_4d_quantizer_G4_benchmark": {
+          "value": "0.077559",
+          "uncertainty": "exact (19 / (192 * 5^(1/4)) * ...)",
+          "units": "dimensionless",
+          "dataset": "Conway & Sloane (1999) Sphere Packings, Lattices and Groups (3rd ed., Ch. 21)",
+          "citation": "J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren der mathematischen Wissenschaften 290, Springer (1999), DOI:10.1007/978-1-4757-6568-7",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

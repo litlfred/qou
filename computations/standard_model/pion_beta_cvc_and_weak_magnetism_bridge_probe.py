@@ -10,7 +10,8 @@ selected = "none"):
   - #18921 bring-curve-ckm-closure (Stage 3A & 3B |V_ud|)
   - #18907 low-q2-f3-chiral-vmd-probe (Weinberg two-pole Delta_R^V = 0.024522)
   - #18924 nucleon-two-body-pion-cloud-moments (Cloudy Bag g_A = 1.26562, mu_p, mu_n)
-  - #18963 pion-anomaly-decays-scattering (tau_pi+ tree/MS, KSRF+ChLog <r_pi^2>)
+  - #18963 pion-anomaly-decays-scattering (tau_pi+ tree/MS, vector-meson+ChLog <r_pi^2>)
+  - qou-substrate-weak-current-and-g2-bridge.witness.json (`QOU.StandardModel.QOUSubstrateWeakCurrentAndG2Bridge`): QOU CVC & weak-magnetism continuum substrate bridge
 
 Computes and certifies at 110/85-dps (python-flint Arb + flint.acb.integral, zero float64,
 zero math stdlib, zero precision-mutation tokens):
@@ -585,6 +586,8 @@ def main() -> None:
                 "fitted_parameters": 0,
                 "selected": "none",
                 "q0Anchor": "proton",
+                "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean",
+                "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-weak-current-and-g2-bridge.witness.json",
                 "upstream_qou_witnesses": [
                     "computations/master-atlas-80dps.witness.json",
                     "computations/standard_model/electroweak-vev-custodial-closure.witness.json",

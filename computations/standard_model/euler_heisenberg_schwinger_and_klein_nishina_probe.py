@@ -525,6 +525,25 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        sub_qed = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-thermo-and-qed-vacuum-bridge.witness.json")
+            .read_text(encoding="utf-8")
+        )["data"]["pillar3_formC_schwinger_and_quartic_qed_85dps"]
+        sub_qed_rel_diff = max(
+            abs(E_S_V_per_m / mp.mpf(sub_qed["E_S_V_per_m"]) - mp.mpf(1)),
+            abs(B_S_T / mp.mpf(sub_qed["B_S_Tesla"]) - mp.mpf(1)),
+            abs(mp.mpf(biref_points[0]["Delta_n_CM_85dps"]) / mp.mpf(sub_qed["dn_diff_10T"]) - mp.mpf(1)),
+        )
+        assertions.append(
+            {
+                "name": "qou_proper_time_dirac_substrate_bridge_matches_to_1e_minus_80",
+                "computed": 1 if sub_qed_rel_diff < mp.mpf("1e-80") else 0,
+                "expected": 1,
+                "tolerance": 0,
+                "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 Compton threshold & Dirac proper-time Bernoulli 4:7 kernel)",
+            }
+        )
+
         data = {
             "calibration_and_precision_scope": {
                 "q0_anchor": "proton",
@@ -535,6 +554,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "flint_dps": FLINT_DPS,
                 "fitted_parameters": 0,
                 "selected": "none",
+                "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+                "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+                "f29_wave2_substrate_max_rel_err": mp.nstr(sub_qed_rel_diff, 8),
                 "upstream_witness_sources": up["upstream_files"],
             },
             "sympy_exact": sympy_res,

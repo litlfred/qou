@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:51:32.337686+00:00",
-  "commitSha": "2ad57a44b4b9cba06c54964687eacac87e55d0ce",
+  "computedAt": "2026-12-25T09:42:59.034703+00:00",
+  "commitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "assertions": [
     {
       "name": "Stage-T2 exact n_f=3 2-loop FOPT identity |48 g_2 - (769 - 432 zeta_3)|",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 16,
   "computation": "hadronic-tau-decay-rtau-bridge",
   "scriptFile": "hadronic_tau_decay_rtau_bridge_probe.py",
-  "scriptHash": "0d74e133389e",
-  "scriptCommitSha": "2ad57a44b4b9cba06c54964687eacac87e55d0ce",
+  "scriptHash": "390b07feaca4",
+  "scriptCommitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -83,6 +83,16 @@
       "flint_prec_bits": 384,
       "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/HadronicTauDecayRTauBridge.lean",
       "audit_doc": "docs/audits/2026-12-24-wave28-hadronic-tau-decay-rtau-fopt-cipt.md"
+    },
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "SU(3)_c colour multiplicity N_c = 3 uniqueness vs N_c = 1",
+        "Bring-curve Wave-15 CKM unitarity (|V_ud|^2 + |V_us|^2)"
+      ],
+      "fopt_g2_abs_diff_vs_substrate": "2.30470849316e-85",
+      "R_tau_tree_Nc3_from_substrate": "2.999956909917452158336846626612486439700519515800497873725069050965376122109859640590"
     },
     "exact_nf3_fopt_and_adler_coefficients_85dps": {
       "J0_85dps": "1.0",
@@ -505,7 +515,7 @@
       "max_cipt_N256_vs_N160_convergence": "7.09663012069e-97",
       "max_Be_closure_residual": "7.14367119551e-102"
     },
-    "elapsed_ms": 19291
+    "elapsed_ms": 25167
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

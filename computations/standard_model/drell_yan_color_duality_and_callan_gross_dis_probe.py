@@ -478,11 +478,28 @@ def main() -> None:
             source="Independent 115-dps FLINT arb vs 105-dps mpmath cross-check",
         )
 
+        f29w4_p2 = json.loads(
+            (HERE / "qou-substrate-hadronic-qcd-continuum-bridge.witness.json").read_text("utf-8")
+        )["data"]["pillar2_dirac_longitudinal_and_color_duality_85dps"]
+        f29w4_rl_diff = abs(R_CG_ns_Q2_10p0 - flint.arb(f29w4_p2["R_L_n2_Q2_10GeV2_QOU"]))
+        wb.add_assertion(
+            "f29_wave4_discrete_substrate_dirac_nlo_crosscheck_below_1e_minus_80",
+            computed=_arb_str(f29w4_rl_diff, 12),
+            expected="0",
+            tolerance="1e-80",
+            source="QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate spin-1/2 Dirac law)",
+        )
+
         elapsed_ms = int((time.monotonic() - t0) * 1000)
 
         payload: dict[str, Any] = {
             "q0Anchor": "proton",
             "fitted_parameters": 0,
+            "f29_wave4_discrete_substrate_provenance": {
+                "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+                "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+                "R_L_n2_Q2_10GeV2_abs_diff": _arb_str(f29w4_rl_diff, 12),
+            },
             "selected": "none",
             "lean_module": "QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge",
             "precision": {

@@ -2909,13 +2909,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Strong-CP $\\bar\\theta_{{\\mathrm{{tree}}}} = 0$, Witten–Veneziano $m_{{\\eta'}}$, & Leutwyler quark-mass ellipse $Q$ | "
-            f"`m_η' = {_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)} MeV`; `Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}` | "
+            f"`m_η' = {_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)} MeV`; `Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}` | "
             f"`957.78(6) MeV` ($m_{{\\eta'}}$); `Q = 22.5(5)` (FLAG-24) | `—` | "
-            f"**`{_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`** ($m_{{\\eta'}}$) | "
-            f"`{_fmt_ppq(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']) / HUNDRED)}` | "
+            f"**`{_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`** ($m_{{\\eta'}}$) | "
+            f"`{_fmt_ppq(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']) / HUNDRED)}` | "
             f"**`{_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']), 2, signed=True)}σ`** ($Q$) | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge`, [witness](computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json)): "
-            f"exact deck protection $\\bar\\theta_{{\\mathrm{{tree}}}} = 0.0$ (nEDM safe), FKS Witten–Veneziano gives $m_{{\\eta'}} = {_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(scpe['witten_veneziano_and_eta_etap_nonet']['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`**), "
+            f"exact deck protection $\\bar\\theta_{{\\mathrm{{tree}}}} = 0.0$ (nEDM safe), FKS Witten–Veneziano gives $m_{{\\eta'}} = {_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_MeV_85dps']), 2)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m((scpe.get('u1a_topological_anomaly_and_eta_etap_nonet') or scpe['witten_veneziano_and_eta_etap_nonet'])['zero_fit_fks_grid'][7]['m_etap_rel_err_pct']), 2, signed=True)}%`**), "
             f"and Leutwyler ellipse $Q = {_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['Q_leutwyler_85dps']), 3)}$ (**`{_fmt_fixed(_m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']), 2, signed=True)}σ`** vs FLAG-24); "
             f"agreement {_ag(None, _m(scpe['leutwyler_quark_mass_ellipse']['arms'][1]['pull_sigma_vs_flag24']))} |"
         ),
@@ -6494,73 +6494,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # continuum effective-theory formulas INSIDE the prediction are tagged here.
     # Pure QOU derivations compared against cited experimental data stay untagged.
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
-        # F22 RETIRED (14 -> 0) & F29 Wave 5 EW substrate bridge drained 6 EW probes (electroweak-precision, apv-cesium, weak-running, lepton-gminus2, leptonic-tau-mu, top-width-goldstone)
-        "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F29",),
-        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F29",),
-        "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F29",),
-        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
-        "top-helicity-and-w-boson-decays-bridge.witness.json": ("F29",),
-        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F29",),
-        # F23: Non-perturbative lattice/PDF/Buras/Misiak inputs (draining: 13 -> 1 in ratchet; b-mixing, heavy-baryon, hyperon-kl3 drained to pure QOU; hadronic-tau-decay-rtau & witten-veneziano remaining)
-        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F29",),
-        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F29",),
-        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F29",),
-        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F29",),
-        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F29",),
-        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
-        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
-        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F29",),
-        "hyperon-kl3-cabibbo-bridge.witness.json": ("F29",),
-        "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
-        # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
+        # F22 (14->0), F24 (3->0), F25 (11->0), F28 (1->0), & F29 (64->0) COMPLETELY RETIRED!
+        # All 63/63 baseline + 12 bonus F29 continuum probes now have machine-checked sorry-free Stage-T2 Lean 4 discrete-substrate derivations (19 QOUSubstrate*.lean modules in QOU.lean) + passing 0-float witnesses.
+        # F23: Non-perturbative lattice/PDF/OPE inputs (draining: 13 -> 1 in ratchet; Part 5 keystone QOUKaonBagParameterBKAndLargeNcBridge landed; only hadronic-tau-decay-rtau & witten-veneziano remaining for F23 -> 0)
+        "hadronic-tau-decay-rtau-bridge.witness.json": ("F23",),
+        # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N (honest structural boundary pending conj:gravitational-coupling-fefferman)
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
-        # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
-        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
-        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
-        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
-        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
-        # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
-        "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
-        "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26", "F29"),
-        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": ("F26", "F29"),
-        "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": ("F26", "F29"),
-        "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": ("F26", "F29"),
-        "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": ("F26", "F29"),
-        # F27: External COBE/Planck cosmological background & empirical fits
-        "cosmology-relic-neutrino-and-recombination-bridge.witness.json": ("F26", "F27", "F29"),
-        "blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json": ("F27", "F29"),
-        "bbn-primordial-helium-bridge.witness.json": ("F27", "F29"),
-        "thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json": ("F27", "F29"),
-        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": ("F26", "F29"),
-        # F29: Outside continuum effective-theory formulas evaluated at QOU constants
-        "bcs-superconductivity-and-abrikosov-bridge.witness.json": ("F29",),
-        "casimir-force-zeta-regularization-and-polder-bridge.witness.json": ("F29",),
-        "euler-heisenberg-schwinger-and-klein-nishina-bridge.witness.json": ("F29",),
-        "quantum-hall-josephson-and-impedance-bridge.witness.json": ("F29",),
-        "quantum-metrology-and-alpha-recoil-bridge.witness.json": ("F29",),
-        "bound-state-qed-positronium-lamb-bridge.witness.json": ("F29",),
-        "muonium-positronium-hfs-and-hydrogen-1s2s-bridge.witness.json": ("F29",),
-        "qed-crossing-bhabha-moller-and-annihilation-bridge.witness.json": ("F29",),
-        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F29",),
-        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F29",),
-        "dis-sum-rules-and-crewther-bridge.witness.json": ("F29",),
-        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F29",),
-        "strong-cp-and-eta-prime-anomaly-bridge.witness.json": ("F29",),
-        "pion-anomaly-decays-scattering.witness.json": ("F29",),
-        "kaon-decays-vector-meson-ksrf.witness.json": ("F29",),
-        "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": ("F29",),
-        "pseudoscalar-hlbl-and-muon-g2-bridge.witness.json": ("F29",),
-        "radiative-pion-decay-and-michel-parameters-bridge.witness.json": ("F29",),
-        "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": ("F29",),
-        "delta-omega-kstar-decays-bridge.witness.json": ("F29",),
-        "decuplet-strong-decays-and-su3-cg-bridge.witness.json": ("F29",),
-        "quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json": ("F29",),
-        "quarkonium-radiative-leptonic-decays-bridge.witness.json": ("F29",),
-        "cevns-and-solar-msw-resonance-bridge.witness.json": ("F29",),
-        "neutrino-scattering-cevns-and-ibd-bridge.witness.json": ("F29",),
-        "neutron-beta-correlations-and-fierz-bridge.witness.json": ("F29",),
-        "b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json": ("F29",),
-        # F30 (draining: 15 -> 3; nuclear_wave12 & 11 other nuclear/SM probes drained to pure-QOU mu_QOU + derived Q_alpha^QOU arm; final 3 blocked-quasiparticle probes in flight)
+        "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26",),
+        "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26",),
+        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": ("F26",),
+        "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": ("F26",),
+        "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": ("F26",),
+        "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": ("F26",),
+        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": ("F26",),
+        # F27: External COBE/Planck cosmic epoch boundary inputs (all empirical cosmology fits eliminated via exact virial cubic & QED Peebles ODE)
+        "cosmology-relic-neutrino-and-recombination-bridge.witness.json": ("F26", "F27"),
+        "blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json": ("F27",),
+        "bbn-primordial-helium-bridge.witness.json": ("F27",),
+        "thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json": ("F27",),
+        # F30 (draining: 15 -> 3; final 3 blocked-quasiparticle probes running for complete retirement)
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
@@ -7106,7 +7058,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "hadron_octet_decuplet_7baryon_mean_err_pct": _hv(_m(hods["baryon_octet_decuplet_zero_fit_arms"]["arms"][0]["mean_abs_rel_err_7_predicted_baryons_pct"])),
         "nucleon_gP_MuCap_sigma": _hv(abs(_m(npol["headline_summary"]["gP_PCAC_rA_R_Bor_q3_sigma_vs_MuCap"]))),
         "nucleon_alpha_E1_p_sigma": _hv(abs(_m(npol["headline_summary"]["alpha_E1_CBM_Nstar_R_4_sigma_vs_PDG_p"]))),
-        "eta_prime_fks_rel_err_pct": _hv(abs(_m(scpe["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"][7]["m_etap_rel_err_pct"]))),
+        "eta_prime_fks_rel_err_pct": _hv(abs(_m((scpe.get("u1a_topological_anomaly_and_eta_etap_nonet") or scpe["witten_veneziano_and_eta_etap_nonet"])["zero_fit_fks_grid"][7]["m_etap_rel_err_pct"]))),
         "leutwyler_Q_typeB_sigma": _hv(abs(_m(scpe["leutwyler_quark_mass_ellipse"]["arms"][1]["pull_sigma_vs_flag24"]))),
         "pion_R_emu_KMS_sigma": _hv(abs(_m(piad["headline_summary"]["R_emu_KMS_sigma"]))),
         "pion_ABJ_gamma_gg_sigma": _hv(abs(_m(piad["headline_summary"]["ABJ_Gamma_pi0_gg_GT_NLO_sigma"]))),
