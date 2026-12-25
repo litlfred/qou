@@ -1,7 +1,8 @@
 import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import QOU.Observations.QCltMarkovShift
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
-import Mathlib.Analysis.Matrix.Spectrum
+import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LevelOneLawIffJones
+import Mathlib.LinearAlgebra.Matrix.Spectrum
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.QCltMarkovJonesSymmetric
 
@@ -12,7 +13,7 @@ import QOU.Core.QCltMarkovJonesSymmetric
 `δ = q + q⁻¹`, `ε = δ⁻¹`, built from the `U_q(sl₂)` spin chain on `(K²)^{⊗(n+1)}`. Over `ℝ` with
 `q > 0`, in the basis of spin configurations `τ : Fin (n+1) → Fin 2`:
 
-* `toMatrix'_Eq_transpose`: each generator `Eq q i` has a **symmetric** matrix (its block on
+* `toMatrix'_Eq_transpose`: each generator `Eq q q⁻¹ i` has a **symmetric** matrix (its block on
   `span(|01⟩, |10⟩)` at sites `i, i+1` is `[[q, −1], [−1, q⁻¹]]`), so `rep_S_transpose`: the
   matrix `sMat` of `S_n = Σ_i (e_i − δ⁻¹)` is real symmetric.
 * `trM`: the weighted diagonal trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X_{ττ}`, `w(τ) = Π_t g(τ_t) > 0`
@@ -64,7 +65,7 @@ theorem exists_nodal_eq_zero {M : Matrix ι ι ℝ} (hM : Mᵀ = M) :
   set U : Matrix ι ι ℝ := (hH.eigenvectorUnitary : Matrix ι ι ℝ)
   have h1 : U * star U = 1 := Matrix.mem_unitaryGroup_iff.mp hH.eigenvectorUnitary.2
   have h2 : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hH.eigenvectorUnitary.2
-  rw [hs, Unitary.conjStarAlgAut_apply, aeval_conj h1 h2, aeval_diagonal]
+  rw [hs, aeval_conj h1 h2, aeval_diagonal]
   have : (fun i => p.eval ((RCLike.ofReal ∘ hH.eigenvalues) i)) = 0 := by
     funext i
     simp only [Function.comp_apply, RCLike.ofReal_real_eq_id, id, Pi.zero_apply]
@@ -81,14 +82,13 @@ section SpinSymm
 variable {n : ℕ}
 
 theorem toMatrix'_Eq_apply (q : ℝ) (i : Fin n) (a b : Spin n) :
-    LinearMap.toMatrix' (Eq q i) a b =
-      aq q (a i.castSucc) (a i.succ) *
+    LinearMap.toMatrix' (Eq q q⁻¹ i) a b =
+      aq q q⁻¹ (a i.castSucc) (a i.succ) *
         (q * (if put a i 0 1 = b then 1 else 0) - (if put a i 1 0 = b then 1 else 0)) := by
   rw [LinearMap.toMatrix'_apply, Eq_apply]
-  simp only [Pi.single_apply]
 
 theorem toMatrix'_Eq_transpose {q : ℝ} (hq : q ≠ 0) (i : Fin n) :
-    (LinearMap.toMatrix' (Eq q i))ᵀ = LinearMap.toMatrix' (Eq q i) := by
+    (LinearMap.toMatrix' (Eq q q⁻¹ i))ᵀ = LinearMap.toMatrix' (Eq q q⁻¹ i) := by
   ext a b
   rw [transpose_apply, toMatrix'_Eq_apply, toMatrix'_Eq_apply]
   simp only [put_eq_iff b a i 0 1, put_eq_iff b a i 1 0, put_eq_iff a b i 0 1,
@@ -109,10 +109,10 @@ variable {n : ℕ} {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹)
 /-- The spin-chain representation, as real matrices in the configuration basis. -/
 noncomputable def rep (n : ℕ) : TLFin ℝ δ n →ₐ[ℝ] Matrix (Spin n) (Spin n) ℝ :=
   (LinearMap.toMatrixAlgEquiv' : Module.End ℝ (Spin n → ℝ) ≃ₐ[ℝ] _).toAlgHom.comp
-    (spinRepQ q hq.ne' hδ n)
+    (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n)
 
 theorem rep_e (i : Fin n) :
-    rep hq hδ n (e ℝ δ adjFin i) = LinearMap.toMatrix' (Eq q i) := by
+    rep hq hδ n (e ℝ δ adjFin i) = LinearMap.toMatrix' (Eq q q⁻¹ i) := by
   simp only [rep, AlgHom.comp_apply, spinRepQ_e]
   rfl
 
@@ -131,7 +131,7 @@ omit hq hδ in
 variable (q) in
 /-- The normalised weighted diagonal trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X_{ττ}`. -/
 noncomputable def trM (δ : ℝ) (n : ℕ) : Matrix (Spin n) (Spin n) ℝ →ₗ[ℝ] ℝ where
-  toFun X := (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * X τ τ
+  toFun X := (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * X τ τ
   map_add' X Y := by
     simp only [Matrix.add_apply, mul_add, sum_add_distrib]
   map_smul' c X := by
@@ -140,10 +140,11 @@ noncomputable def trM (δ : ℝ) (n : ℕ) : Matrix (Spin n) (Spin n) ℝ →ₗ
 
 theorem trM_rep (x : TLFin ℝ δ n) :
     trM q δ n (rep hq hδ n x) =
-      (spinMarkovTower q hq.ne' hδ
-        (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))).τ n x := by
-  show (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * LinearMap.toMatrix' (spinRepQ q hq.ne' hδ n x) τ τ = _
-  show _ = (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * (spinRepQ q hq.ne' hδ n x) (Pi.single τ 1) τ
+      (spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
+        (mul_inv_cancel₀
+          (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))).τ n x := by
+  show (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * LinearMap.toMatrix' (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x) τ τ = _
+  show _ = (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x) (Pi.single τ 1) τ
   congr 1
 
 /-- **Every Markov tower at `(δ, δ⁻¹)` is the spin-chain weighted matrix trace.** -/
@@ -152,7 +153,7 @@ theorem tau_eq_trM (T : MarkovTower δ δ⁻¹) (x : TLFin ℝ δ n) :
   rw [trM_rep, tau_ext T]
 
 omit hq hδ in
-theorem wt_pos (hq : 0 < q) (τ : Spin n) : 0 < wt q τ :=
+theorem wt_pos (hq : 0 < q) (τ : Spin n) : 0 < wt q q⁻¹ τ :=
   prod_pos fun t _ => by unfold g; split_ifs <;> positivity
 
 
@@ -188,7 +189,7 @@ theorem specWeight_nonneg {Λ : Finset ℝ} (hann : aeval (sMat hq hδ n) (Lagra
       rw [eval_mul, show (Lagrange.basis Λ id l).eval b = 0 from
         Lagrange.eval_basis_of_ne (v := id) (Ne.symm hbl) hb, zero_mul, zero_smul]
     · intro h'; exact absurd hl h'
-  show 0 ≤ (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * P τ τ
+  show 0 ≤ (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * P τ τ
   have hδ0 : 0 ≤ δ⁻¹ := inv_nonneg.2
     (by linarith [two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))])
   exact mul_nonneg (pow_nonneg hδ0 _) (diagWeight_nonneg hPT hPP fun τ => (wt_pos hq τ).le)

@@ -21,8 +21,8 @@ condition, and that is proved only at `n = 3`.
 
 This file supplies the missing ingredient's *definition*: a single closed form
 `ocneanuWeight q z μ`, one formula for every Young diagram.  That it **reproduces
-`markovWeight0/1/2` exactly** at `n = 3` is proved in `OcneanuWeightMarkov3`, which is a separate
-file because those comparisons are `ℝ`-valued (§7c below) while everything here is generic.
+`markovWeight0/1/2` exactly** at `n = 3` is proved in `OcneanuWeightMarkov3`, in a separate
+file, over any commutative ring in which the hook denominators are units.
 
 ## The formula
 
@@ -55,28 +55,19 @@ Numerically validated in exact arithmetic: `Σ_λ d_λ w_λ = 1` and `Σ_λ w_λ
 
 ## What is NOT claimed here
 
-`OcneanuWeightMarkov3`'s `n = 3` specialisations are the only Lean-proved content about this
-formula.  **The Markov property at general `n` is open.**  Nothing in either file instantiates
-`HeckeWedderburnData` with `ocneanuWeight` — doing so would let a downstream consumer read the
-resulting functional as a Markov trace on the strength of a numerical check, which is exactly the
-laundering `HeckeWedderburnDataGeneral`'s docstring warns against.  The general-`n` Markov property
-has to be *proved* before that instantiation is honest.
-
-**Update 2026-11-20 — it is now proved, at every `z` and every `n`**, in
-`OcneanuMarkovTraceEveryZ` (`SeminormalRep.ocneanuMarkovTraceEveryZ`): normalisation, branching and
-the Markov condition for `ocneanuWeight q z` follow by polynomial interpolation in `z` from the
-proved Wenzl-level theorems, because `ocneanuWeight q z_r = wenzlWeight r (q²)` on the infinite
-lattice `z_r = Q^r/(q·[r]_Q)`. The sentences above describe this file, which still proves only the
-definition and the `n = 3` checks.
+This file proves the definition's elementary properties, and `OcneanuWeightMarkov3` the `n = 3`
+case; neither proves the Markov property at general `n`. That is proved, at every `z` and every
+`n`, in `OcneanuMarkovTraceEveryZ` over a field and in `OcneanuRingTransfer` over a commutative
+ring, by polynomial interpolation in `z` from the level-`r` theorems: `ocneanuWeight q z_r` is
+`wenzlWeight r (q²)` on the infinite lattice `z_r = Q^r/(q·[r]_Q)`. `HeckeWedderburnDataGeneral`
+then builds `HeckeWedderburnData` with these weights.
 
 ## Base ring (§7c)
 
 `ocneanuWeight` is stated over a generic `[CommRing R]`, with the hook denominator inverted by
 `Ring.inverse` (owner card 2026-12-04, "Restate with unit hypotheses"; over a field it is the
 displayed quotient, `ocneanuWeight_eq_div`): it is a rational function of `q` and `z` with
-no ordering, no `Real.sqrt`, no archimedean content — this file mentions `ℝ` nowhere.  The
-specialisation to `ℝ` is confined to `OcneanuWeightMarkov3`, and is forced only because
-`markovWeight0/1/2` are `ℝ`-valued.
+no ordering, no `Real.sqrt`, no archimedean content — this file mentions `ℝ` nowhere.
 
 References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]`, Ram (1997) `[ram1997]`.
 

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSOfRealRe
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Transcendental.MassTheory.BlochRigidity.Derivative.GammaNormSqEqMulIm
 import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -7,6 +8,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false

@@ -16,8 +16,8 @@ set_option backward.isDefEq.respectTransparency false
 
 Pure algebraic combinatorics for symmetric integer windows `Finset.Icc (-W) W` and symmetric
 natural-number windows `Finset.Icc (k - W) (k + W)` (`W ≤ k`) over any `AddCommMonoid`, together
-with the exact algebraic completion of the square `-a x² + 2 L x = L²/a - a (x - L/a)²` over any
-`Field`.
+with the exact algebraic completion of the square `-a x² + 2 a m x = a m² - a (x - m)²` over any
+`CommRing` (`m = L/a` gives the form with linear term `2 L x`).
 
 The analytic `ℝ` tilted-Gaussian window bounds (`sum_Icc_tilted_eq`, `abs_sum_Icc_tilted_sub_le`)
 live behind the analytic boundary in `QOU.Transcendental.MathlibExt.GaussianWindowSumReal`.
@@ -69,9 +69,8 @@ theorem sum_Icc_shift_nat_to_int {M : Type*} [AddCommMonoid M] {W k : ℕ}
 
 /-- Algebraic completion of the square for the tilted quadratic exponent `-a x² + 2 L x` over any
 field with `a ≠ 0`. -/
-theorem tilted_quadratic_complete_sq {K : Type*} [Field K] {a L x : K} (ha : a ≠ 0) :
-    -a * x ^ 2 + 2 * L * x = L ^ 2 / a - a * (x - L / a) ^ 2 := by
-  field_simp [ha]
+theorem tilted_quadratic_complete_sq {R : Type*} [CommRing R] (a m x : R) :
+    -a * x ^ 2 + 2 * (a * m) * x = a * m ^ 2 - a * (x - m) ^ 2 := by
   ring
 
 end MathlibExt

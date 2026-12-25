@@ -26,7 +26,7 @@ and `Φ₁₃₂⁻¹`. The theorem holds for arbitrary `P, Q`, so nothing about
 assumed. Applying the leg swap `τ₁₂` gives `τ₁₂ P = Φ₃₂₁`, `τ₁₂ Q = Φ₂₃₁⁻¹`, `τ₁₂ Φ = Φ₂₁₃`;
 those are the definitions of the permuted associators. That a **rational** associator satisfying
 the pentagon and hexagons exists (so that the h-adic KZ data over `ℚ⟦h⟧` is an instance) is
-Drinfeld's theorem and is cited, not proved here.
+Drinfeld's theorem, proved as `RationalAssociator.exists_rational_associator`; it is not used here.
 -/
 
 namespace QOU.HeckeTemperleyLieb.QuasiYangBaxterFromHexagon

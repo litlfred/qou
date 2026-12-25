@@ -1,0 +1,156 @@
+{
+  "bean": "qou-zf1d",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_diatomic_multiplicity_zf1d.md",
+  "route": "MO+H1 (MO order Selected input; Hund 1 Conditional on conj:shell-filling-pairing-gap)",
+  "S1_O2_triplet": true,
+  "C1_count": "15/16",
+  "misses": [
+    "Si2"
+  ],
+  "rows": [
+    {
+      "molecule": "Li2",
+      "predicted_config": "sg2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C14452596, Mask=1000"
+    },
+    {
+      "molecule": "Be2",
+      "predicted_config": "sg2 su2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C14452609, Mask=1000"
+    },
+    {
+      "molecule": "B2",
+      "predicted_config": "sg2 su2 pu2",
+      "predicted_2S1": 3,
+      "nist_term": "X 3Σg-",
+      "nist_2S1": 3,
+      "match": true,
+      "nist_ref": "WebBook ID=C14452610, Mask=1000"
+    },
+    {
+      "molecule": "C2",
+      "predicted_config": "sg2 su2 pu4",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C12070154, Mask=1000"
+    },
+    {
+      "molecule": "N2",
+      "predicted_config": "sg2 su2 pu4 sg'2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C7727379, Mask=1000"
+    },
+    {
+      "molecule": "O2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg2",
+      "predicted_2S1": 3,
+      "nist_term": "X 3Σg-",
+      "nist_2S1": 3,
+      "match": true,
+      "nist_ref": "WebBook ID=C7782447, Mask=1000"
+    },
+    {
+      "molecule": "F2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg4",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C7782414, Mask=1000"
+    },
+    {
+      "molecule": "Ne2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg4 su'2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C12185056, Mask=1000"
+    },
+    {
+      "molecule": "Na2",
+      "predicted_config": "sg2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C25681792, Mask=1000"
+    },
+    {
+      "molecule": "Mg2",
+      "predicted_config": "sg2 su2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C29904798, Mask=1000"
+    },
+    {
+      "molecule": "Al2",
+      "predicted_config": "sg2 su2 pu2",
+      "predicted_2S1": 3,
+      "nist_term": "X 3Σg-",
+      "nist_2S1": 3,
+      "match": true,
+      "nist_ref": "WebBook ID=C32752946, Mask=1000"
+    },
+    {
+      "molecule": "Si2",
+      "predicted_config": "sg2 su2 pu4",
+      "predicted_2S1": 1,
+      "nist_term": "X 3Σg-",
+      "nist_2S1": 3,
+      "match": false,
+      "nist_ref": "WebBook ID=C12597352, Mask=1000"
+    },
+    {
+      "molecule": "P2",
+      "predicted_config": "sg2 su2 pu4 sg'2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C12185090, Mask=1000"
+    },
+    {
+      "molecule": "S2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg2",
+      "predicted_2S1": 3,
+      "nist_term": "X 3Σg-",
+      "nist_2S1": 3,
+      "match": true,
+      "nist_ref": "WebBook ID=C23550450, Mask=1000"
+    },
+    {
+      "molecule": "Cl2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg4",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C7782505, Mask=1000"
+    },
+    {
+      "molecule": "Ar2",
+      "predicted_config": "sg2 su2 sg'2 pu4 pg4 su'2",
+      "predicted_2S1": 1,
+      "nist_term": "X 1Σg+",
+      "nist_2S1": 1,
+      "match": true,
+      "nist_ref": "WebBook ID=C12595594, Mask=1000"
+    }
+  ]
+}

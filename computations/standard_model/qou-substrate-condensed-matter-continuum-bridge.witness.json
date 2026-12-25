@@ -1,0 +1,300 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T09:15:57.275250+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_10_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact check of all 10 QOUSubstrateCondensedMatterContinuumBridge.lean identities"
+    },
+    {
+      "name": "flint_arb_max_rel_ball_radius_below_1e_100",
+      "computed": "1.3036038e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Certified relative flint.arb ball radius bound at WORK_DPS=110 across all outputs"
+    },
+    {
+      "name": "mpmath_110dps_crosscheck_below_1e_95",
+      "computed": "2.1145726e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent mpmath 110-dps (with mp.workdps) cross-check across all 4 pillars"
+    },
+    {
+      "name": "cooper_vs_single_electron_flux_ratio_exact_half",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.cooper_flux_strictly_half_ab_flux"
+    },
+    {
+      "name": "gl_bogomolnyi_critical_2kappa2_equals_1_exact",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.gl_bogomolnyi_critical_factorizations"
+    },
+    {
+      "name": "bcs_sommerfeld_pi_cancellation_and_vortex_gamma_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.bcs_heat_jump_and_london_coherence_lock & fluxoid_triangular_vs_square_area_cleared"
+    },
+    {
+      "name": "cyclotron_ladder_2muB_degeneracy_and_hall_lock_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.landau_ladder_spacing_and_ground_state & landau_degeneracy_and_qhe_lock"
+    },
+    {
+      "name": "onsager_lifshitz_dhva_period_and_flux_equivalence_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.onsager_lifshitz_dhva_period_and_flux"
+    },
+    {
+      "name": "debye_fcc_I4_4I3_polylog_bernoulli_and_photon_lock_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.debye_fcc_normalization_zpe_and_t3 & debye_phonon_photon_polarization_lock"
+    },
+    {
+      "name": "noncircular_qou_metrology_recoil_ladder_closure_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.qou_metrology_recoil_ladder_closure"
+    },
+    {
+      "name": "all_stage_t2_condensed_matter_strict_orderings_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge.qou_substrate_condensed_matter_continuum_bridge_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 103,
+  "computation": "qou-substrate-condensed-matter-continuum-bridge",
+  "scriptFile": "qou_substrate_condensed_matter_continuum_bridge_probe.py",
+  "scriptHash": "06e3aae2266a",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_condensed_matter_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_condensed_matter_continuum_bridge_probe.py"
+  },
+  "description": "110/85-dps certified flint.arb + mpmath proton-pinned zero-fit F29 Wave-6 witness deriving condensed-matter flux holonomy & BCS/GL criticality, cyclotron-ladder & Onsager-Lifshitz dHvA quantization, 3D FCC lattice-phonon Debye T^3 / equipartition / ZPE thermodynamics, and non-circular QOU quantum-metrology recoil closure directly from QOU's discrete q0-substrate (Cal_e, Cal_q, Cal_pi, Form-C alpha_EM, N64, N28, ChargeFromStrandLabels).",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "strangler_gap": "F29 (Wave 6): Condensed-Matter, Hall/Cyclotron, 3D FCC Lattice-Phonon & Metrology-Recoil Substrate Bridges",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "substrate_anchors": [
+        "N64 3D FCC lattice acoustic dispersion",
+        "N28 4D Yang-Mills U(1) gauge holonomy",
+        "ChargeFromStrandLabels electric charge quantization",
+        "Cal_e (m_e_MeV), Cal_q (q0_proton, m_p/m_e), Cal_pi (m_pi_pm_MeV), Form-C alpha_EM"
+      ],
+      "max_flint_arb_rel_radius": "1.3036038e-108",
+      "mpmath_110dps_max_rel_diff": "2.1145726e-100"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "flux_quantum_cooper_vs_single_defect": "0",
+        "gl_bogomolnyi_Hc2_factorization_defect": "0",
+        "gl_bogomolnyi_london_coherence_defect": "0",
+        "bcs_heat_jump_total_Cs_defect": "0",
+        "bcs_london_coherence_flux_lock_defect": "0",
+        "landau_ladder_spacing_and_zpe_defect": "0",
+        "landau_degeneracy_and_hall_filling_lock_defect": "0",
+        "onsager_lifshitz_dhva_period_and_flux_defect": "0",
+        "debye_fcc_zpe_and_t3_law_defect": "0",
+        "qou_metrology_recoil_ladder_closure_defect": "0"
+      }
+    },
+    "upstream_qou_substrate_inputs_85dps": {
+      "q0_proton_Cal_q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000",
+      "m_e_MeV_Cal_e": "0.5109989506900000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_pi_pm_MeV_Cal_pi": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862400000",
+      "alpha_formC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557339290",
+      "a_e_qou_wave5": "0.001159652180516645999444437008744972976878757688605511971254954867753124669474802421539",
+      "m_e_kg_from_Cal_e": "9.109383713868747429561729044296266153208376522066753069409706456161061356220240114839e-31",
+      "m_p_kg_from_Cal_e_Cal_q": "1.672621925948336522605973440817962107400319745825008053122802384919402507806541120131e-27"
+    },
+    "pillar1_flux_holonomy_and_bcs_85dps": {
+      "Phi_0_AB_h_over_e_Wb": "4.135667696923858646162230824294994680343091309868647104486483230038168188639305795793e-15",
+      "Phi_0_BCS_h_over_2e_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "Phi_BCS_over_Phi_AB": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kappa_Bogomolnyi_1_over_sqrt2": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "r_BCS_2Delta0_over_kBTc": "3.527753977724091381385324269086679070172054457933501404626870642242115825180155434648",
+      "Delta0_over_kBTc": "1.763876988862045690692662134543339535086027228966750702313435321121057912590077717324",
+      "bcs_heat_jump_12_over_7zeta3": "1.426126924424069946313930763694052687572096681829248135908006284910499221438310837979",
+      "sommerfeld_condensation_exp2gamma_over_3": "1.057406319375150175909304469689824992374319245924100152838259429473084048038796487888",
+      "vortex_beta_triangular": "1.159595266963928365769992051570020881945165263439782855263105059747973757205286258658",
+      "vortex_beta_square": "1.180340599016096226045337940558488587233716634881447299515864399404304180720715794978",
+      "vortex_triangular_gain_advantage_pct": "1.789014895385321298032656",
+      "a_tri_1T_nm": "48.864392537898487730389994328210734",
+      "a_sq_1T_nm": "45.473441132840709211278528365513809"
+    },
+    "pillar2_cyclotron_landau_and_dhva_85dps": {
+      "ell_B_1T_nm": "25.65564181522081060501238645237352050597205830349164931014712133448462695722131246586",
+      "g_L_degeneracy_1T_1cm2": "24179892420.849181622382914252726407",
+      "f_c_per_B_GHz_per_T": "27.99248983432475792030427623957173291006698488561568209375549744995861721265946810777",
+      "hbar_omega_c_per_B_ueV_per_T": "115.7676359642863970650718176110790217773001694213193946088486040494658170430409009097",
+      "E0_cyclotron_zpe_per_B_J_per_T": "9.274010065769886193085212185419025410958374152553961774666140152578595612403955187189e-24",
+      "f_a_per_B_MHz_per_T": "32.46155187446475223764607770000168710985203675512792562812503169486931877182039834632",
+      "qed_schwinger_lifting_ueV_per_T": "0.13425019147924200848694463092048928",
+      "onsager_period_residual": "0e-109",
+      "onsager_flux_residual": "0e-109"
+    },
+    "pillar3_fcc_debye_phonon_and_zpe_85dps": {
+      "R_molar_gas_constant_J_per_molK": "8.3144626181532400000000000000000000",
+      "C_equipartition_3R_J_per_molK": "24.943387854459720000000000000000000",
+      "I_3_photon_pi4_over_15": "6.493939402266829149096022179247007416648505711512361446097857292664723697121813079341",
+      "I_4_phonon_4pi4_over_15": "25.97575760906731659638408871698802966659402284604944578439142917065889478848725231737",
+      "debye_T3_coeff_12pi4_over_5": "233.7818184816058493674567984528922669993462056144450120595228625359300530963852708563",
+      "zpe_factor_9_over_8": "1.125000000000000000000000",
+      "zpe_over_Ecl_3_over_8": "0.3750000000000000000000000",
+      "D3_polylog_bernoulli_overlap_err_x1p5": "0e-107",
+      "radiation_constant_sigma_W_m2_K4": "5.670374419184429453970996731889230875840122970291303682405461737053948160626523326083e-8"
+    },
+    "pillar4_noncircular_metrology_recoil_ladder_85dps": {
+      "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "K_J_Hz_per_V": "483597848416983.6324476582850545281353533511866004014460969749920320417978068040828092",
+      "G_0_S": "7.748091729863650646680823323308763943587286047673370919563838303160735477574139476927e-5",
+      "Z_0_ohm_qou": "376.7303134205819520274614088468960256122375689602095097824514657476582021110501676458",
+      "mu_0_N_per_A2_qou": "1.256637061298526569429112885978259084864094776394306456443448840022713987391404515072e-6",
+      "eps_0_F_per_m_qou": "8.854187818588436496205369507533169238959052563906395739997721033838430353191641996064e-12",
+      "lambda_C_m_qou": "2.426310235388641326874282090081609620060215366905182034961148219943954098786811267952e-12",
+      "lambda_C_bar_m_qou": "3.861592674365623869866393290356858202793753051029702508688480883980937807416119217705e-13",
+      "a_0_m_qou": "5.291772105335172352944489327176447126173260568542059344776004190353831283954356461681e-11",
+      "r_e_m_qou": "2.817940320536489827366347711845827968278615171439360563544549565337948704023680177083e-15",
+      "sigma_T_m2_qou": "6.652458705409960643389418415898200088965038876074454094646521653907069135869999305585e-29",
+      "R_inf_m_inv_qou": "10973731.56862455967547359340292430573469005836838865387346753620988882011191017570507",
+      "E_h_J_qou": "4.359744722391734266491600117736444592220500135288751309696966568851322760372782801855e-18",
+      "E_h_eV_qou": "27.21138624714042775443197555542708402911648089413312034169240399027890679107721153956",
+      "mu_B_J_per_T_qou": "9.274010065769886193085212185419025410958374152553961774666140152578595612403955187189e-24",
+      "mu_N_J_per_T_qou": "5.050783739276920313125423929291959708995287515790343700324452124815428682619455886822e-27",
+      "h_over_me_m2_per_s_qou": "0.0007273895093377193686640224847709431685942980728538763751984445593593226215144729680013",
+      "h_over_mp_m2_per_s_qou": "3.961487080377221001599973544807645173335171723325416849935233035777530326261438152766e-7",
+      "recoil_closure_residual": "0e-109",
+      "recoil_proton_closure_residual": "0e-109"
+    },
+    "qou_substrate_condensed_matter_export_85dps": {
+      "Phi_0_AB_Wb": "4.135667696923858646162230824294994680343091309868647104486483230038168188639305795793e-15",
+      "Phi_0_BCS_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "K_J_Hz_per_V": "483597848416983.6324476582850545281353533511866004014460969749920320417978068040828092",
+      "G_0_S": "7.748091729863650646680823323308763943587286047673370919563838303160735477574139476927e-5",
+      "Z_0_ohm": "376.7303134205819520274614088468960256122375689602095097824514657476582021110501676458",
+      "mu_0_N_per_A2": "1.256637061298526569429112885978259084864094776394306456443448840022713987391404515072e-6",
+      "eps_0_F_per_m": "8.854187818588436496205369507533169238959052563906395739997721033838430353191641996064e-12",
+      "m_e_kg_Cal_e": "9.109383713868747429561729044296266153208376522066753069409706456161061356220240114839e-31",
+      "m_p_kg_Cal_e_Cal_q": "1.672621925948336522605973440817962107400319745825008053122802384919402507806541120131e-27",
+      "R_inf_m_inv_qou": "10973731.56862455967547359340292430573469005836838865387346753620988882011191017570507",
+      "mu_B_J_per_T_qou": "9.274010065769886193085212185419025410958374152553961774666140152578595612403955187189e-24",
+      "mu_N_J_per_T_qou": "5.050783739276920313125423929291959708995287515790343700324452124815428682619455886822e-27",
+      "ell_B_1T_nm": "25.65564181522081060501238645237352050597205830349164931014712133448462695722131246586",
+      "C_equipartition_3R_J_per_molK": "24.943387854459720000000000000000000",
+      "debye_T3_coeff_12pi4_over_5": "233.7818184816058493674567984528922669993462056144450120595228625359300530963852708563",
+      "r_BCS_2Delta0_over_kBTc": "3.527753977724091381385324269086679070172054457933501404626870642242115825180155434648",
+      "bcs_heat_jump_12_over_7zeta3": "1.426126924424069946313930763694052687572096681829248135908006284910499221438310837979",
+      "vortex_beta_triangular": "1.159595266963928365769992051570020881945165263439782855263105059747973757205286258658",
+      "vortex_beta_square": "1.180340599016096226045337940558488587233716634881447299515864399404304180720715794978"
+    },
+    "comparison_boundary_experimental": {
+      "citation_codata2022": "CODATA 2022 Recommended Values (Mohr, Newell, Taylor & Tiesinga, Rev. Mod. Phys. 97, 025002)",
+      "citation_recoil": "Morel et al. Nature 588 (2020) 61 (Rb-87 recoil); Parker et al. Science 360 (2018) 191 (Cs-133 recoil); Fan et al. PRL 130 (2023) 071801 (electron g-2)",
+      "citation_bcs": "Tinkham, Introduction to Superconductivity (2nd ed., 2004); Essmann & Trauble, Phys. Lett. A 24 (1967) 526",
+      "citation_phonon": "NIST-JANAF Thermochemical Tables (Diamond, Si, Cu, Pb heat capacities at 298.15/300 K)",
+      "citation_dhva": "Shoenberg, Magnetic Oscillations in Metals (Cambridge, 1984); Tonomura et al. PRL 56 (1986) 792",
+      "codata2022_alpha_inv": "137.035999177",
+      "codata2022_alpha_inv_unc": "0.000000021",
+      "codata2022_R_inf_m_inv": "10973731.568157",
+      "codata2022_R_inf_unc_m_inv": "0.000012",
+      "codata2022_m_e_kg": "9.1093837139e-31",
+      "codata2022_m_e_unc_kg": "2.8e-40",
+      "codata2022_a_0_m": "5.29177210544e-11",
+      "codata2022_a_0_unc_m": "8.2e-22",
+      "codata2022_mu_B_J_per_T": "9.2740100657e-24",
+      "codata2022_mu_B_unc_J_per_T": "2.9e-33",
+      "codata2022_mu_N_J_per_T": "5.0507837393e-27",
+      "codata2022_mu_N_unc_J_per_T": "1.6e-36",
+      "codata2022_Z_0_ohm": "376.730313412",
+      "codata2022_Z_0_unc_ohm": "0.000000059",
+      "morel2020_Rb87_alpha_inv": "137.035999206",
+      "morel2020_Rb87_alpha_inv_unc": "0.000000011",
+      "parker2018_Cs133_alpha_inv": "137.035999046",
+      "parker2018_Cs133_alpha_inv_unc": "0.000000027",
+      "fan2023_ae_alpha_inv": "137.035999166",
+      "fan2023_ae_alpha_inv_unc": "0.000000015",
+      "bcs_Al_gap_ratio_exp": "3.53",
+      "bcs_Al_heat_jump_exp": "1.43",
+      "diamond_CV_300K_NIST_J_per_molK": "6.115",
+      "copper_dHvA_111_belly_Shoenberg_kT": "58.15",
+      "pulls_sigma_vs_codata2022_comparison_only": {
+        "alpha_inv_formC_sigma": "-0.157345",
+        "R_inf_qou_sigma": "38.9633",
+        "m_e_from_Cal_e_sigma": "-0.0111616",
+        "a_0_qou_sigma": "-1.27839",
+        "mu_B_qou_sigma": "0.0240987",
+        "mu_N_qou_sigma": "-0.0144248",
+        "Z_0_qou_sigma": "0.145457"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

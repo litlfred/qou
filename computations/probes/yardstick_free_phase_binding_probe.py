@@ -57,7 +57,7 @@ from _precision import set_compute_dps  # noqa: E402 — dps must rise before mo
 import pyhecke_native  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q_MP as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP as Q0  # noqa: E402
 from codata_constants import (
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
@@ -71,7 +71,7 @@ from codata_constants import (
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
 
-q0 = mp.mpf(str(Q0)); q0f = float(Q0)
+q0 = mp.mpf(str(Q0))
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 ATOMS = {  # name: (Z, N, n_strands, B_AME_MeV, sum_abs_dtheta_rad)
@@ -85,20 +85,19 @@ _YCACHE = {}
 def yw(n):
     if n not in _YCACHE:
         _YCACHE[n] = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
-                      for k, v in y_lambda_at(n, q0).items()}
+                      for k, v in y_lambda_at(n, q0, max_rows=2).items() if v != 0}
     return _YCACHE[n]
 
 
 def perblock(word, n):
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(n, factors, q0f)
+    factors = [(mp.nstr(mp.mpmathify(c), 65), mp.nstr(mp.mpmathify(d), 65), int(g) + 1)
+               for (c, d, g) in word]
     Y = yw(n)
-    tot = mp.mpf(0)
-    for s, chi in cp:
-        key = tuple(s)
-        if key in Y:
-            tot += Y[key] * abs(mp.mpf(repr(chi)))
-    return tot
+    return mp.fsum(
+        y * abs(mp.mpf(pyhecke_native.chi_q_atomic_mpfr(
+            list(sh), factors, Q_50_DIGIT_STR, 60)))
+        for sh, y in Y.items()
+    )
 
 
 def main():

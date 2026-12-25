@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicSurfaceLaw
+import QOU.Transcendental.MassTheory.HyperbolicSurfaceLaw.AffineOverAffineNotSurfaceTerm
 import QOU.MassTheory.StokesSingularCountAffine
 import Mathlib.Tactic
 

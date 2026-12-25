@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import BraidKnotOctonion.TensorEmbeddingGL
+import QOU.Core.KZHolonomyBraidRep
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -15,6 +16,7 @@ namespace; the transcendental module imports this one and keeps the base-point m
 KZ side, the continuity in the coupling and the assembly at complex couplings.
 
 * `permRepN`, `permRepN_apply`: the permutation representation of `S_k` on `V^{⊗k}`, `V = R^d`.
+* `permRepN_adjSwap`: at `q = 1` the Jimbo generator is the adjacent transposition.
 * `rCheckN_one_apply`: at `q = 1` Jimbo's `𝔤𝔩_d` `Ř` is the flip.
 * `rCheckN_map`, `embedPairN_map`, `strandBraidN_map`: the Jimbo generator commutes with any
   ring map of coefficients.
@@ -26,7 +28,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.Mass.KohnoAssemblyGL
 
-open QOU.IwahoriHecke.TensorEmbedGL
+open QOU.IwahoriHecke.TensorEmbedGL KZHolonomy
 
 variable {d : ℕ}
 
@@ -34,9 +36,12 @@ section Perm
 
 variable {R : Type*} [CommRing R] {k : ℕ}
 
+/-- The coefficient arrays of the operators on `V^{⊗k}`, `V = R^d`, on the monomial basis. -/
+abbrev MatW (R : Type*) (d k : ℕ) := Matrix (Fin k → Fin d) (Fin k → Fin d) R
+
 /-- The permutation representation of `S_k` on `V^{⊗k}`, `V = R^d`, in the coordinate model
 `(Fin k → Fin d) → R`: `permRepN σ a b = 1` iff `b = a ∘ σ`. -/
-def permRepN : Equiv.Perm (Fin k) →* Matrix (Fin k → Fin d) (Fin k → Fin d) R where
+def permRepN : Equiv.Perm (Fin k) →* MatW R d k where
   toFun σ := Matrix.of fun a b => if b = a ∘ σ then 1 else 0
   map_one' := by
     ext a b
@@ -67,6 +72,34 @@ theorem rCheckN_one_apply (a b : Fin d × Fin d) :
     · have : a ≠ (a.2, a.1) := fun e => h (congrArg Prod.fst e)
       simp [h, this]
   · rw [if_neg hab]
+
+/-- **At `q = 1` the `𝔤𝔩_d` Jimbo generator is the permutation matrix of the adjacent
+transposition**, exactly. This is the base-point match with KZ at coupling `0`. -/
+theorem permRepN_adjSwap {m : ℕ} (j : Fin m) :
+    (permRepN (adjSwap j) : MatW R d (m + 1)) = strandBraid (d := d) (1 : R) 1 j := by
+  ext a b
+  rw [permRepN_apply, strandBraid, braidAt, embedPair_apply, rCheckN_one_apply]
+  simp only [Prod.mk.injEq]
+  by_cases hb : b = a ∘ adjSwap j
+  · subst hb
+    simp only [if_true, adjSwap, Function.comp_apply, Equiv.swap_apply_left,
+      Equiv.swap_apply_right, and_self]
+    rw [if_pos]
+    intro k hk1 hk2
+    rw [Equiv.swap_apply_of_ne_of_ne hk1 hk2]
+  · rw [if_neg hb]
+    symm
+    rw [ite_eq_right_iff, ite_eq_right_iff]
+    intro hagree h
+    exfalso
+    apply hb
+    funext k
+    simp only [adjSwap, Function.comp_apply]
+    by_cases hk1 : k = j.castSucc
+    · subst hk1; rw [Equiv.swap_apply_left]; exact h.2.symm
+    · by_cases hk2 : k = j.succ
+      · subst hk2; rw [Equiv.swap_apply_right]; exact h.1.symm
+      · rw [Equiv.swap_apply_of_ne_of_ne hk1 hk2]; exact (hagree k hk1 hk2).symm
 
 end Perm
 

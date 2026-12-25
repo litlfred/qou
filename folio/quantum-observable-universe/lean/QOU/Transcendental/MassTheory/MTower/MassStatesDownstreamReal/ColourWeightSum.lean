@@ -1,5 +1,5 @@
 import QOU.MassTheory.MTower.MassStatesDownstream
-import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSBounds
 
 /-!
 # `MassStatesDownstreamReal`, step 1 of 2: `colour_weight_sum`

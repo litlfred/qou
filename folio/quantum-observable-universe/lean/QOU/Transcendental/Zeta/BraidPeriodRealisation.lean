@@ -1,6 +1,7 @@
 import MathlibExt.BraidPeriodConjecture
 import QOU.Transcendental.MathlibExt.MultipleZetaReal
-import Mathlib.NumberTheory.Real.Irrational
+import QOU.Transcendental.MathlibExt.MultipleZetaReal.MzvTwoTwo
+import Mathlib.RingTheory.Real.Irrational
 import QOU.Core.BraidPeriodGeneric
 
 /-!

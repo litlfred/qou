@@ -240,7 +240,7 @@ noncomputable def surrealFieldHyperrealDyadic : BirthdayField.{0, 0} ℝ* where
   birthday_one := dyBirthday_one
   birthday_neg := dyBirthday_neg
   birthday_add_le := dyBirthday_add_le
-  birthday_avg_le := dyBirthday_avg_le
+  birthday_avg_le := fun x y _ _ => dyBirthday_avg_le x y
   birthday_ofReal_le_omega := dyBirthday_ofReal_le_omega
 
 /-! ## §4 — faithful, and not simple -/
@@ -280,7 +280,7 @@ theorem not_stdDyadic_omega_add_one : ¬ StdDyadic (Hyperreal.omega + 1) := by
 born on day `ω`; every element born earlier is a standard dyadic, hence below both. -/
 theorem dyBirthday_not_simple :
     ¬ (∀ x z : ℝ*, x ≠ z →
-        (∀ y : ℝ*, dyBirthday y < dyBirthday x → (y < x ↔ y < z)) →
+        (∀ y : ℝ*, dyBirthday y < dyBirthday x → (y < x ↔ y < z) ∧ (x < y ↔ z < y)) →
         dyBirthday x < dyBirthday z) := by
   intro h
   have hne : Hyperreal.omega ≠ Hyperreal.omega + 1 := by
@@ -293,7 +293,8 @@ theorem dyBirthday_not_simple :
     obtain ⟨r, rfl, -⟩ := hstd
     have h1 := coe_lt_omega r
     have h2 : (r : ℝ*) < Hyperreal.omega + 1 := h1.trans (lt_add_one _)
-    exact ⟨fun _ => h2, fun _ => h1⟩)
+    exact ⟨⟨fun _ => h2, fun _ => h1⟩,
+      ⟨fun h => absurd h h1.not_gt, fun h => absurd h h2.not_gt⟩⟩)
   rw [dyBirthday_of_not not_stdDyadic_omega,
     dyBirthday_of_not not_stdDyadic_omega_add_one] at key
   exact lt_irrefl _ key

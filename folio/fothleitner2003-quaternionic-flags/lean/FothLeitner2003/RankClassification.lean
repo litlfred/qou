@@ -4,6 +4,10 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Projection
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 /-!
 # §3 Lemma 3.6 of [fothleitner2003], corrected: the rank classification
@@ -26,7 +30,9 @@ namespace FothLeitner2003.RankClassification
 
 open CliffordAlgebra
 
-variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+section Ring
+
+variable {K : Type*} [CommRing K] {V : Type*} [AddCommGroup V] [Module K V]
 
 local notation "ιE" => ExteriorAlgebra.ι K
 local notation "Λ" => ExteriorAlgebra K V
@@ -241,18 +247,17 @@ lemma Qlist_ιMulti (l : List (Fin m)) (hl : l.Nodup) :
 
 end Proj
 
-/-- **Carrier criterion.** If every covector vanishing on `U` contracts the `k`-vector `x` to
-zero, then `x` is carried by `U`. -/
-lemma carried_of_cl_eq_zero [FiniteDimensional K V] {k : ℕ} (U : Submodule K V) {x : Λ}
+/-- **Carrier criterion.** Let `U` have a complement `C` with a finite basis. If every covector
+vanishing on `U` contracts the `k`-vector `x` to zero, then `x` is carried by `U`. -/
+lemma carried_of_isCompl {k m : ℕ} {U C : Submodule K V} (hUC : IsCompl U C)
+    (bC : Module.Basis (Fin m) K C) {x : Λ}
     (hx : x ∈ ⋀[K]^k V) (h : ∀ δ ∈ U.dualAnnihilator, (δ ⌋ x) = 0) : x ∈ Carried k U := by
-  obtain ⟨C, hUC⟩ := Submodule.exists_isCompl U
-  let bC := Module.finBasis K C
-  let f : Fin (Module.finrank K C) → Module.Dual K V :=
-    fun j => (bC.coord j).comp (C.projectionOnto U hUC.symm)
-  let b : Fin (Module.finrank K C) → V := fun j => (bC j : V)
+  let f : Fin m → Module.Dual K V :=
+    fun j => (bC.coord j).comp (C.linearProjOfIsCompl U hUC.symm)
+  let b : Fin m → V := fun j => (bC j : V)
   have hfb : ∀ i j, f i (b j) = if i = j then 1 else 0 := by
     intro i j
-    simp only [f, b, LinearMap.comp_apply, Submodule.projectionOnto_apply_left,
+    simp only [f, b, LinearMap.comp_apply, Submodule.linearProjOfIsCompl_apply_left,
       Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hij : i = j
     · subst hij; simp
@@ -261,20 +266,20 @@ lemma carried_of_cl_eq_zero [FiniteDimensional K V] {k : ℕ} (U : Submodule K V
     intro j
     rw [Submodule.mem_dualAnnihilator]
     intro u hu
-    simp [f, Submodule.projectionOnto_apply_of_mem_right hUC.symm hu]
+    simp [f, Submodule.linearProjOfIsCompl_apply_right' hUC.symm u hu]
   have hp : ∀ v : V, plist f b (List.finRange _) v ∈ U := by
     intro v
     have hsum : ((List.finRange _).map fun j => f j v • b j).sum =
-        ((C.projectionOnto U hUC.symm v : C) : V) := by
+        ((C.linearProjOfIsCompl U hUC.symm v : C) : V) := by
       rw [← Fin.sum_univ_def]
-      have := congrArg Subtype.val (bC.sum_repr (C.projectionOnto U hUC.symm v))
+      have := congrArg Subtype.val (bC.sum_repr (C.linearProjOfIsCompl U hUC.symm v))
       rw [← this, Submodule.coe_sum]
       simp only [f, b, LinearMap.comp_apply, Module.Basis.coord_apply, Submodule.coe_smul]
-    have hker := Submodule.ker_projectionOnto (p := C) (q := U) hUC.symm
+    have hker := Submodule.linearProjOfIsCompl_ker (p := C) (q := U) hUC.symm
     rw [plist, hsum]
-    have hm : v - ((C.projectionOnto U hUC.symm v : C) : V) ∈
-        LinearMap.ker (C.projectionOnto U hUC.symm) := by
-      rw [LinearMap.mem_ker, map_sub, Submodule.projectionOnto_apply_left, sub_self]
+    have hm : v - ((C.linearProjOfIsCompl U hUC.symm v : C) : V) ∈
+        LinearMap.ker (C.linearProjOfIsCompl U hUC.symm) := by
+      rw [LinearMap.mem_ker, map_sub, Submodule.linearProjOfIsCompl_apply_left, sub_self]
     rwa [hker] at hm
   have hfix : x = Qlist f b (List.finRange _) x :=
     (Qlist_fix hfb _ fun j _ => h _ (hfU j)).symm
@@ -289,10 +294,15 @@ lemma carried_of_cl_eq_zero [FiniteDimensional K V] {k : ℕ} (U : Submodule K V
   · intro _ _ _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
   · intro r _ _ ha; rw [map_smul]; exact Submodule.smul_mem _ _ ha
 
-/-- **Non-degeneracy.** A `(k+1)`-vector that every covector contracts to zero is zero. -/
-lemma eq_zero_of_cl_eq_zero [FiniteDimensional K V] {k : ℕ} {x : Λ} (hx : x ∈ ⋀[K]^(k + 1) V)
-    (h : ∀ δ : Module.Dual K V, (δ ⌋ x) = 0) : x = 0 := by
-  have hc := carried_of_cl_eq_zero (⊥ : Submodule K V) hx (fun δ _ => h δ)
+/-- **Non-degeneracy.** On a finite free module over a commutative ring, a `(k+1)`-vector that
+every covector contracts to zero is zero. -/
+lemma eq_zero_of_cl_eq_zero [Module.Free K V] [Module.Finite K V] {k : ℕ} {x : Λ}
+    (hx : x ∈ ⋀[K]^(k + 1) V) (h : ∀ δ : Module.Dual K V, (δ ⌋ x) = 0) : x = 0 := by
+  cases subsingleton_or_nontrivial K
+  · have := Module.subsingleton K Λ
+    exact Subsingleton.elim _ _
+  have hc := carried_of_isCompl (isCompl_bot_top (α := Submodule K V))
+    ((Module.finBasis K V).map Submodule.topEquiv.symm) hx (fun δ _ => h δ)
   refine Submodule.span_induction (p := fun x _ => x = 0) ?_ ?_ ?_ ?_ hc
   · rintro _ ⟨v, hv, rfl⟩
     rw [ExteriorAlgebra.ιMulti_succ_apply, (Submodule.mem_bot K).1 (hv 0), map_zero, zero_mul]
@@ -314,23 +324,43 @@ lemma ι_mul_carried {k : ℕ} {U : Submodule K V} {w : V} (hw : w ∈ U) {x : �
   · intro _ _ _ _ ha hb; rw [mul_add]; exact Submodule.add_mem _ ha hb
   · intro r _ _ ha; rw [mul_smul_comm]; exact Submodule.smul_mem _ _ ha
 
-/-- A `k`-vector carried by a subspace of dimension less than `k` is zero. -/
-lemma eq_zero_of_carried [FiniteDimensional K V] {k : ℕ} {U : Submodule K V}
-    (hU : Module.finrank K U < k) {x : Λ} (hx : x ∈ Carried k U) : x = 0 := by
-  refine Submodule.span_induction (p := fun x _ => x = 0) ?_ ?_ ?_ ?_ hx
-  · rintro _ ⟨v, hv, rfl⟩
-    refine AlternatingMap.map_linearDependent _ v fun hli => ?_
-    have h1 := finrank_span_eq_card hli
-    have h2 : Submodule.span K (Set.range v) ≤ U := Submodule.span_le.2 (by
-      rintro _ ⟨i, rfl⟩; exact hv i)
-    have h3 := Submodule.finrank_mono h2
-    simp only [Fintype.card_fin] at h1
-    omega
-  · rfl
-  · rintro _ _ _ _ rfl rfl; simp
-  · rintro r _ _ rfl; simp
+/-- Contraction by any covector keeps a carrier. -/
+lemma cl_carried {U : Submodule K V} (δ : Module.Dual K V) :
+    ∀ {k : ℕ} {x : Λ}, x ∈ Carried (k + 1) U → (δ ⌋ x) ∈ Carried k U := by
+  have key : ∀ (k : ℕ) (v : Fin (k + 1) → V), (∀ i, v i ∈ U) →
+      (δ ⌋ ExteriorAlgebra.ιMulti K (k + 1) v) ∈ Carried k U := by
+    intro k
+    induction k with
+    | zero =>
+      intro v _
+      rw [ExteriorAlgebra.ιMulti_succ_apply, ExteriorAlgebra.ιMulti_zero_apply, mul_one, cl_ι,
+        Algebra.algebraMap_eq_smul_one, ← ExteriorAlgebra.ιMulti_zero_apply (R := K) (M := V) ![]]
+      exact Submodule.smul_mem _ _ (ιMulti_mem_carried _ fun i => i.elim0)
+    | succ k ih =>
+      intro v hv
+      rw [ExteriorAlgebra.ιMulti_succ_apply, cl_ι_mul]
+      exact Submodule.sub_mem _ (Submodule.smul_mem _ _ (ιMulti_mem_carried _ fun i => hv _))
+        (ι_mul_carried (hv 0) (ih _ fun i => hv _))
+  intro k x hx
+  refine Submodule.span_induction (p := fun x _ => (δ ⌋ x) ∈ Carried k U) ?_ ?_ ?_ ?_ hx
+  · rintro _ ⟨v, hv, rfl⟩; exact key k v hv
+  · simp
+  · intro _ _ _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
+  · intro r _ _ ha; rw [map_smul]; exact Submodule.smul_mem _ _ ha
 
-/-- In a subspace `U` of dimension `n` with basis `e`, every product of `n` vectors of `U` is
+/-- A `1`-vector carried by `U` is a vector of `U`. -/
+lemma ιInv_mem_of_carried {U : Submodule K V} {x : Λ} (hx : x ∈ Carried 1 U) :
+    ExteriorAlgebra.ιInv x ∈ U := by
+  refine Submodule.span_induction (p := fun x _ => ExteriorAlgebra.ιInv x ∈ U) ?_ ?_ ?_ ?_ hx
+  · rintro _ ⟨v, hv, rfl⟩
+    rw [ExteriorAlgebra.ιMulti_succ_apply, ExteriorAlgebra.ιMulti_zero_apply, mul_one,
+      ExteriorAlgebra.ι_leftInverse]
+    exact hv 0
+  · simp
+  · intro _ _ _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
+  · intro r _ _ ha; rw [map_smul]; exact Submodule.smul_mem _ _ ha
+
+/-- In a submodule `U` with a basis `e` of `n` elements, every product of `n` vectors of `U` is
 a multiple of `e₁ ∧ ⋯ ∧ eₙ`. -/
 lemma ιMulti_eq_det_smul {n : ℕ} {U : Submodule K V} (e : Module.Basis (Fin n) K U)
     (v : Fin n → U) :
@@ -347,7 +377,7 @@ lemma ιMulti_eq_det_smul {n : ℕ} {U : Submodule K V} (e : Module.Basis (Fin n
   have := congrArg (fun F : U [⋀^Fin n]→ₗ[K] Λ => F v) hg
   simpa [g] using this
 
-lemma carried_le_span [FiniteDimensional K V] {n : ℕ} {U : Submodule K V}
+lemma carried_le_span {n : ℕ} {U : Submodule K V}
     (e : Module.Basis (Fin n) K U) :
     Carried n U ≤ K ∙ ExteriorAlgebra.ιMulti K n (fun i => (e i : V)) := by
   rw [Carried, Submodule.span_le]
@@ -386,16 +416,7 @@ lemma algebraMap_dual_contrVec (hξ : ξ ∈ ⋀[K]^4 V) (α β γ δ : Module.D
     algebraMap K Λ (δ (contrVec ξ α β γ)) = (δ ⌋ (γ ⌋ (β ⌋ (α ⌋ ξ)))) := by
   rw [← cl_ι, ι_contrVec hξ]
 
-lemma contrVec_mem (hξ : ξ ∈ ⋀[K]^4 V) (U : Submodule K V)
-    (h : ∀ δ ∈ U.dualAnnihilator, (δ ⌋ ξ) = 0) (α β γ : Module.Dual K V) :
-    contrVec ξ α β γ ∈ U := by
-  rw [← Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff]
-  intro δ hδ
-  apply (ExteriorAlgebra.algebraMap_leftInverse (R := K) V).injective
-  rw [algebraMap_dual_contrVec hξ, cl_swap4, h δ hδ]
-  simp
-
-lemma cl_eq_zero_of_contrVec_mem [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V)
+lemma cl_eq_zero_of_contrVec_mem [Module.Free K V] [Module.Finite K V] (hξ : ξ ∈ ⋀[K]^4 V)
     (U : Submodule K V) (h : ∀ α β γ, contrVec ξ α β γ ∈ U) {δ : Module.Dual K V}
     (hδ : δ ∈ U.dualAnnihilator) : (δ ⌋ ξ) = 0 := by
   have h3 : ∀ α β γ : Module.Dual K V, (γ ⌋ (β ⌋ (α ⌋ (δ ⌋ ξ)))) = 0 := by
@@ -410,18 +431,60 @@ lemma cl_eq_zero_of_contrVec_mem [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 
     eq_zero_of_cl_eq_zero (k := 1) (cl_mem α hη) (fun β => h2 α β)
   exact eq_zero_of_cl_eq_zero (k := 2) hη h1
 
+/-- **`W(ξ)` lies in every carrier**: if `ξ ∈ ⋀⁴ U` then `W(ξ) ⊆ U`, for every submodule `U` of
+every module over a commutative ring. -/
+theorem contrSpan_le_of_carried {U : Submodule K V} (hU : ξ ∈ Carried 4 U) : contrSpan ξ ≤ U :=
+  Submodule.span_le.2 (by
+    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
+    exact ιInv_mem_of_carried (cl_carried γ (cl_carried β (cl_carried α hU))))
+
+/-- The zero 4-vector has rank 0. -/
+theorem rank_zero [Nontrivial K] : rank (0 : ExteriorAlgebra K V) = 0 := by
+  have : contrSpan (0 : ExteriorAlgebra K V) = ⊥ := by
+    rw [contrSpan, Submodule.span_eq_bot]
+    rintro _ ⟨t, rfl⟩
+    simp [contrVec]
+  rw [rank, this, finrank_bot]
+
+end Ring
+
+/-! ### Over a field
+
+The case of a field, to which the case of a domain is reduced below. -/
+
+namespace OverField
+variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] {ξ : ExteriorAlgebra K V}
+
+local notation "ιE" => ExteriorAlgebra.ι K
+local notation "Λ" => ExteriorAlgebra K V
+local notation:70 d " ⌋ " x => contractLeft (Q := (0 : QuadraticForm K V)) d x
+
+lemma carried_of_cl_eq_zero [FiniteDimensional K V] {k : ℕ} (U : Submodule K V) {x : Λ}
+    (hx : x ∈ ⋀[K]^k V) (h : ∀ δ ∈ U.dualAnnihilator, (δ ⌋ x) = 0) : x ∈ Carried k U := by
+  obtain ⟨C, hUC⟩ := Submodule.exists_isCompl U
+  exact carried_of_isCompl hUC (Module.finBasis K C) hx h
+
+/-- A `k`-vector carried by a subspace of dimension less than `k` is zero. -/
+lemma eq_zero_of_carried [FiniteDimensional K V] {k : ℕ} {U : Submodule K V}
+    (hU : Module.finrank K U < k) {x : Λ} (hx : x ∈ Carried k U) : x = 0 := by
+  refine Submodule.span_induction (p := fun x _ => x = 0) ?_ ?_ ?_ ?_ hx
+  · rintro _ ⟨v, hv, rfl⟩
+    refine AlternatingMap.map_linearDependent _ v fun hli => ?_
+    have h1 := finrank_span_eq_card hli
+    have h2 : Submodule.span K (Set.range v) ≤ U := Submodule.span_le.2 (by
+      rintro _ ⟨i, rfl⟩; exact hv i)
+    have h3 := Submodule.finrank_mono h2
+    simp only [Fintype.card_fin] at h1
+    omega
+  · rfl
+  · rintro _ _ _ _ rfl rfl; simp
+  · rintro r _ _ rfl; simp
+
 /-- **`W(ξ)` carries `ξ`**: `ξ ∈ ⋀⁴ W(ξ)`. -/
 theorem carried_contrSpan [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) :
     ξ ∈ Carried 4 (contrSpan ξ) :=
   carried_of_cl_eq_zero _ hξ fun _ hδ => cl_eq_zero_of_contrVec_mem hξ _
     (fun α β γ => Submodule.subset_span (Set.mem_range_self (α, β, γ))) hδ
-
-/-- **`W(ξ)` is the smallest carrier**: if `ξ ∈ ⋀⁴ U` then `W(ξ) ⊆ U`. -/
-theorem contrSpan_le_of_carried (hξ : ξ ∈ ⋀[K]^4 V) {U : Submodule K V}
-    (hU : ξ ∈ Carried 4 U) : contrSpan ξ ≤ U :=
-  Submodule.span_le.2 (by
-    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
-    exact contrVec_mem hξ U (fun _ hδ => cl_eq_zero_of_carried hδ hU) α β γ)
 
 /-- **Rank at least 4.** -/
 theorem four_le_rank [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) (h0 : ξ ≠ 0) : 4 ≤ rank ξ := by
@@ -432,7 +495,7 @@ theorem four_le_rank [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) (h0 : ξ 
 theorem rank_le_four_of_isDecomposable [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V)
     (h : IsDecomposable ξ) : rank ξ ≤ 4 := by
   obtain ⟨v, rfl⟩ := h
-  have hle := contrSpan_le_of_carried hξ
+  have hle := contrSpan_le_of_carried
     (ιMulti_mem_carried (U := Submodule.span K (Set.range v)) v
       fun i => Submodule.subset_span ⟨i, rfl⟩)
   have := (Submodule.finrank_mono hle).trans (finrank_range_le_card (R := K) v)
@@ -467,8 +530,8 @@ lemma exists_dual {n : ℕ} {u : Fin n → V} (hu : LinearIndependent K u) :
   choose g hg using fun i => LinearMap.exists_extend (B.coord i)
   refine ⟨g, fun i j => ?_⟩
   have h := LinearMap.congr_fun (hg i) (B j)
-  rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
-    Module.Basis.repr_self, Finsupp.single_apply, Module.Basis.span_apply] at h
+  rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.span_apply,
+    Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply] at h
   rw [h]
   by_cases hij : i = j
   · subst hij; simp
@@ -535,45 +598,12 @@ theorem rank_ne_five [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) : rank ξ
   have := rank_le_four_of_isDecomposable hξ (isDecomposable_of_ι_mul_eq_zero hξ u f hfu hann)
   omega
 
-/-! ### The corrected Lemma 3.6 -/
-
-/-- The zero 4-vector has rank 0. -/
-theorem rank_zero : rank (0 : ExteriorAlgebra K V) = 0 := by
-  have : contrSpan (0 : ExteriorAlgebra K V) = ⊥ := by
-    rw [contrSpan, Submodule.span_eq_bot]
-    rintro _ ⟨t, rfl⟩
-    simp [contrVec]
-  rw [rank, this, finrank_bot]
-
 /-- **Rank 4 exactly when decomposable.** -/
 theorem rank_eq_four_iff [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) (h0 : ξ ≠ 0) :
     rank ξ = 4 ↔ IsDecomposable ξ :=
   ⟨isDecomposable_of_rank_eq_four hξ, fun h =>
     le_antisymm (rank_le_four_of_isDecomposable hξ h) (four_le_rank hξ h0)⟩
 
-/-- **Otherwise rank at least 6.** -/
-theorem six_le_rank [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) (h0 : ξ ≠ 0)
-    (hnd : ¬ IsDecomposable ξ) : 6 ≤ rank ξ := by
-  have h4 := four_le_rank hξ h0
-  have hne4 : rank ξ ≠ 4 := fun h => hnd ((rank_eq_four_iff hξ h0).1 h)
-  have hne5 := rank_ne_five hξ
-  omega
-
-/-- **Lemma 3.6, corrected.** For a nonzero `ξ ∈ ⋀⁴ V` over any field, `W(ξ)` is the smallest
-subspace `U` with `ξ ∈ ⋀⁴ U`; the rank is `4` exactly when `ξ` is decomposable, and otherwise
-it is at least `6`. -/
-theorem lemma_3_6_corrected [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) (h0 : ξ ≠ 0) :
-    (ξ ∈ Carried 4 (contrSpan ξ) ∧ ∀ U : Submodule K V, ξ ∈ Carried 4 U → contrSpan ξ ≤ U) ∧
-      (rank ξ = 4 ↔ IsDecomposable ξ) ∧ (¬ IsDecomposable ξ → 6 ≤ rank ξ) :=
-  ⟨⟨carried_contrSpan hξ, fun _ hU => contrSpan_le_of_carried hξ hU⟩,
-    rank_eq_four_iff hξ h0, six_le_rank hξ h0⟩
-
-/-- **In particular** the rank of a 4-vector is never `1`, `2`, `3` or `5`. -/
-theorem rank_ne_one_two_three_five [FiniteDimensional K V] (hξ : ξ ∈ ⋀[K]^4 V) :
-    rank ξ ≠ 1 ∧ rank ξ ≠ 2 ∧ rank ξ ≠ 3 ∧ rank ξ ≠ 5 := by
-  by_cases h0 : ξ = 0
-  · subst h0; simp [rank_zero]
-  · have := four_le_rank hξ h0
-    exact ⟨by omega, by omega, by omega, rank_ne_five hξ⟩
+end OverField
 
 end FothLeitner2003.RankClassification

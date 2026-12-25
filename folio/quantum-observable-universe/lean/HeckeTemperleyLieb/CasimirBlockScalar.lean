@@ -45,7 +45,7 @@ So this file supplies the **arithmetic**, and deliberately claims nothing about
 Assembling those blocks into a single element of the product, and identifying
 it with `Σ_w T_w T^∨_w`, both wait on basis-independence; neither is claimed.
 
-Generic over `[Field K]` per §7c; nothing archimedean and nothing Hecke-specific.
+Generic over `[CommRing K]` per §7c; nothing archimedean and nothing Hecke-specific.
 -/
 
 namespace QOU.MathlibExt
@@ -55,18 +55,18 @@ open Matrix
 
 section Casimir
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
 /-- **The dual of the matrix unit `E^{(i)}_{ab}`** under `weightedTrace c`:
     `c_i⁻¹ · E^{(i)}_{ba}` — transposed within the block, and rescaled. -/
-def blockUnitDual (c : ι → K) (i : ι) (a b : J i) : ∀ j, Matrix (J j) (J j) K :=
-  (c i)⁻¹ • blockUnit (K := K) (J := J) i b a
+noncomputable def blockUnitDual (c : ι → K) (i : ι) (a b : J i) : ∀ j, Matrix (J j) (J j) K :=
+  Ring.inverse (c i) • blockUnit (K := K) (J := J) i b a
 
 /-- **The pairing is `δ`.**  As with `TwDual` on the Hecke side, only the
     diagonal case spends the hypothesis `c i ≠ 0`. -/
-theorem weightedTrace_blockUnit_mul_blockUnitDual (c : ι → K) (hc : ∀ i, c i ≠ 0)
+theorem weightedTrace_blockUnit_mul_blockUnitDual (c : ι → K) (hc : ∀ i, IsUnit (c i))
     (i : ι) (a b : J i) (a' b' : J i) :
     weightedTrace c (blockUnit (K := K) (J := J) i a b
         * blockUnitDual (K := K) (J := J) c i a' b')
@@ -78,7 +78,7 @@ theorem weightedTrace_blockUnit_mul_blockUnitDual (c : ι → K) (hc : ∀ i, c 
       Matrix.mul_smul, Matrix.trace_smul, trace_single_mul_single, smul_eq_mul]
     by_cases h : ((a, b) : J i × J i) = (a', b')
     · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. ▸ h
-      simp [hc i]
+      simp [Ring.mul_inverse_cancel _ (hc i)]
     · have hba : ¬ (((b, a) : J i × J i) = (b', a')) := fun hc' =>
         h (by simpa [Prod.ext_iff, and_comm] using hc')
       rw [if_neg h, if_neg hba, mul_zero, mul_zero]
@@ -94,7 +94,7 @@ omit [Fintype ι] in
     what produces the dimension factor below. -/
 theorem blockUnit_mul_blockUnitDual_block (c : ι → K) (i : ι) (a b : J i) :
     (blockUnit (K := K) (J := J) i a b * blockUnitDual (K := K) (J := J) c i a b) i
-      = (c i)⁻¹ • Matrix.single a a (1 : K) := by
+      = Ring.inverse (c i) • Matrix.single a a (1 : K) := by
   rw [blockUnitDual, Pi.mul_apply, Pi.smul_apply, blockUnit_self, blockUnit_self,
     Matrix.mul_smul, Matrix.single_mul_single_same, mul_one]
 
@@ -119,20 +119,20 @@ theorem blockUnit_mul_blockUnitDual_sum_block (c : ι → K) (i : ι) :
     (∑ a : J i, ∑ b : J i,
         (blockUnit (K := K) (J := J) i a b
           * blockUnitDual (K := K) (J := J) c i a b) i)
-      = ((Fintype.card (J i) : K) / c i) • (1 : Matrix (J i) (J i) K) := by
+      = ((Fintype.card (J i) : K) * Ring.inverse (c i)) • (1 : Matrix (J i) (J i) K) := by
   calc (∑ a : J i, ∑ b : J i,
           (blockUnit (K := K) (J := J) i a b
             * blockUnitDual (K := K) (J := J) c i a b) i)
-      = ∑ _a : J i, ∑ _b : J i, (c i)⁻¹ • Matrix.single _a _a (1 : K) := by
+      = ∑ _a : J i, ∑ _b : J i, Ring.inverse (c i) • Matrix.single _a _a (1 : K) := by
         simp only [blockUnit_mul_blockUnitDual_block]
-    _ = ∑ a : J i, ((Fintype.card (J i) : K) * (c i)⁻¹) • Matrix.single a a (1 : K) := by
+    _ = ∑ a : J i, ((Fintype.card (J i) : K) * Ring.inverse (c i)) • Matrix.single a a (1 : K) := by
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [Finset.sum_const, Finset.card_univ, SemigroupAction.mul_smul,
           Nat.cast_smul_eq_nsmul]
-    _ = ((Fintype.card (J i) : K) * (c i)⁻¹) • ∑ a : J i, Matrix.single a a (1 : K) := by
+    _ = ((Fintype.card (J i) : K) * Ring.inverse (c i)) • ∑ a : J i, Matrix.single a a (1 : K) := by
         rw [Finset.smul_sum]
-    _ = ((Fintype.card (J i) : K) / c i) • (1 : Matrix (J i) (J i) K) := by
-        rw [sum_single_diag_eq_one (J := J) i, div_eq_mul_inv]
+    _ = ((Fintype.card (J i) : K) * Ring.inverse (c i)) • (1 : Matrix (J i) (J i) K) := by
+        rw [sum_single_diag_eq_one (J := J) i]
 
 /-! ### The left-expansion on the matrix-unit pair
 
@@ -160,7 +160,7 @@ theorem blockExpand_apply (c : ι → K) (x : ∀ i, Matrix (J i) (J i) K) :
 
 /-- **The left-expansion.**  `Σ_p τ(E_p · x) • E_p^∨ = x`. -/
 theorem sum_weightedTrace_blockUnit_mul_smul_blockUnitDual (c : ι → K)
-    (hc : ∀ i, c i ≠ 0) (x : ∀ i, Matrix (J i) (J i) K) :
+    (hc : ∀ i, IsUnit (c i)) (x : ∀ i, Matrix (J i) (J i) K) :
     (∑ p : (i : ι) × (J i × J i),
         weightedTrace c (blockUnit (K := K) (J := J) p.1 p.2.1 p.2.2 * x)
           • blockUnitDual (K := K) (J := J) c p.1 p.2.1 p.2.2) = x := by
@@ -179,7 +179,7 @@ theorem sum_weightedTrace_blockUnit_mul_smul_blockUnitDual (c : ι → K)
           rw [Pi.mul_apply, blockUnit_of_ne _ _ _ hk, zero_mul, Matrix.trace_zero,
             mul_zero]
         · intro h; exact absurd (Finset.mem_univ j) h
-      rw [h1, blockUnitDual, smul_smul, mul_inv_cancel₀ (hc j), one_smul]
+      rw [h1, blockUnitDual, smul_smul, Ring.mul_inverse_cancel _ (hc j), one_smul]
     · rintro ⟨i, u, v⟩ _ hne
       have hzero : weightedTrace c (blockUnit (K := K) (J := J) i u v
           * blockUnit (K := K) (J := J) j a b) = 0 := by
@@ -212,7 +212,7 @@ theorem sum_blockUnit_mul_blockUnitDual_apply (c : ι → K) (j : ι) :
     (∑ p : (i : ι) × (J i × J i),
         blockUnit (K := K) (J := J) p.1 p.2.1 p.2.2
           * blockUnitDual (K := K) (J := J) c p.1 p.2.1 p.2.2) j
-      = ((Fintype.card (J j) : K) / c j) • (1 : Matrix (J j) (J j) K) := by
+      = ((Fintype.card (J j) : K) * Ring.inverse (c j)) • (1 : Matrix (J j) (J j) K) := by
   classical
   rw [Finset.sum_apply, ← Finset.univ_sigma_univ, Finset.sum_sigma,
     Finset.sum_eq_single j]

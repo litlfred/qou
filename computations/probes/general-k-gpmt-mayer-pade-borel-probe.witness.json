@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-29T03:28:27.370491+00:00",
-  "commitSha": "2f4fb0873ea27c9467c90c3e87d67d8c69f93af5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:34:26.164526+00:00",
+  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "assertions": [
     {
       "name": "qou_xsmr_two_row_ocneanu_sum_eq_one_all_k0_to_k16",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 196,
   "computation": "general-k-gpmt-mayer-pade-borel-probe",
   "scriptFile": "general_k_gpmt_mayer_pade_borel_probe.py",
-  "scriptHash": "7a51579cb5a2",
-  "scriptCommitSha": "2f4fb0873ea27c9467c90c3e87d67d8c69f93af5",
+  "scriptHash": "e8f12540ff0d",
+  "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

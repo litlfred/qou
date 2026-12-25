@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "ruedenberg2022-jcp-5-0124417",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "850f75f648e18ea99beb6a961e25ce6c7f9d4b737e1a40165c7690b2620403b6",
+    "file": "ruedenberg2022-jcp-5-0124417.pdf"
+  },
+  "provenance": {
+    "title": "Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei",
+    "authors": "Klaus Ruedenberg",
+    "document_number": "doi:10.1063/5.0124417",
+    "url": "https://doi.org/10.1063/5.0124417"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "ground",
+    "rationale": "Quasi-atomic (QUAO) energy decomposition of molecular wave functions. Covalent binding is driven by the kinetic part of the interference energy between quasi-atomic orbitals; the potential interference is antibonding. This is the physics behind the ladder thread's quantum-pressure route (R9) and its 'kinetic wall' readings; it is exposition and gives no number to derive."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Energy of formation = intra-atomic promotion + quasi-classical Coulomb + penetration + charge transfer + interference, all from one wave function.",
+      "section_file": null,
+      "section_title": "Secs. 4-5, eqs. (8), (16)-(18)",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Exposition.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Covalent bonding comes from kinetic interference between quasi-atomic orbitals; the potential part of the interference is antibonding (worked for C2).",
+      "section_file": null,
+      "section_title": "Sec. 7, Table 2",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Exposition; numbers are computed.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

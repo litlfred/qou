@@ -33,7 +33,7 @@ namespace QOU.BraidKnot.Hecke
 
 open Finset Matrix
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 variable {V : Type*} [AddCommGroup V] [Module A V] [Module R V] [IsScalarTower R A V]
 
 /-! ## §1  The weight predicate -/
@@ -95,11 +95,11 @@ def HeckeGeneratorsBelow.map {B : Type*} [Ring B] [Algebra R B]
 
 section StdThree
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The `(2,1)` representation of `H₃(q)` as endomorphisms of `Fin 2 → K`, where the module
 structure `IsJMWeightB` needs actually exists. -/
-noncomputable def stdTwoEnd3 (q : K) (hq : q ≠ 0) :
+noncomputable def stdTwoEnd3 (q : K) (hq : IsUnit q) :
     HeckeGeneratorsBelow K (Module.End K (Fin 2 → K)) q 3 :=
   (stdTwoBelow3 q hq).map Matrix.toLinAlgEquiv'
 
@@ -115,9 +115,9 @@ eigenvalues `q^{2c}` for the contents `c = 0, 1, −1` of the standard tableau `
 Every previous witness for this predicate in the corpus was one-dimensional, and necessarily so:
 `stdTwo_no_stable_extension` shows the unbounded presentation admits no irreducible representation
 at all. -/
-theorem stdTwoBelow3_isJMWeight (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_isJMWeight (q : K) (hq : IsUnit q) :
     IsJMWeightB (stdTwoEnd3 q hq) (seminormalE0 K)
-      (fun k => if k = 0 then 1 else if k = 1 then q ^ 2 else (q ^ 2)⁻¹) 3 := by
+      (fun k => if k = 0 then 1 else if k = 1 then q ^ 2 else Ring.inverse q ^ 2) 3 := by
   intro k hk
   have h : k = 0 ∨ k = 1 ∨ k = 2 := by omega
   rcases h with rfl | rfl | rfl
@@ -126,7 +126,7 @@ theorem stdTwoBelow3_isJMWeight (q : K) (hq : q ≠ 0) :
     show _ = q ^ 2 • seminormalE0 K
     exact stdTwo_jm1_smul q
   · rw [stdTwoEnd3, jmRawB_map, stdTwoBelow3_jmRaw_two, toLinAlgEquiv'_smul]
-    show _ = (q ^ 2)⁻¹ • seminormalE0 K
+    show _ = Ring.inverse q ^ 2 • seminormalE0 K
     exact stdTwo_jm2_smul q hq
 
 end StdThree

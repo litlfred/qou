@@ -1,8 +1,5 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.SmulRightSmulEq
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # `KZForm`, step 10 of 13: `continuousOn_kzTerm`
 
@@ -16,10 +13,9 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-set_option synthInstance.maxHeartbeats 100000 in
-lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : Fin n) :
+lemma continuousOn_kzTerm (Ω : Fin n → Fin n → A) (κ : ℂ) (a b : Fin n) :
     ContinuousOn
-      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b))
+      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b))
       (confSet n) := by
   haveI : ContinuousAdd ((Fin n → ℂ) →L[ℝ] (Fin n → ℂ) →L[ℝ] A) :=
     (SeminormedAddCommGroup.toIsTopologicalAddGroup
@@ -34,17 +30,12 @@ lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : F
       · intro z hz
         exact pow_ne_zero 2 (sub_ne_zero.2 fun he => h (hz he))
   have hfun :
-      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b)) =
-      fun z => (kzCoeff' κ z a b).re • (pairDiff a b).smulRight (kzL ρ c a b) +
-        (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzL ρ c a b) :=
+      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b)) =
+      fun z => (kzCoeff' κ z a b).re • (pairDiff a b).smulRight (kzLOf Ω a b) +
+        (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzLOf Ω a b) :=
     funext fun z => smulRight_smul_eq _ _ _
   rw [hfun]
-  have hc1 : ContinuousOn (fun _ : Fin n → ℂ => (pairDiff a b).smulRight (kzL ρ c a b))
-      (confSet n) := continuousOn_const
-  have hc2 : ContinuousOn
-      (fun _ : Fin n → ℂ => (Complex.I • pairDiff a b).smulRight (kzL ρ c a b))
-      (confSet n) := continuousOn_const
-  exact ((Complex.continuous_re.comp_continuousOn hg).smul hc1).add
-    ((Complex.continuous_im.comp_continuousOn hg).smul hc2)
+  exact ((Complex.continuous_re.comp_continuousOn hg).smul continuousOn_const).add
+    ((Complex.continuous_im.comp_continuousOn hg).smul continuousOn_const)
 
 end KZHolonomy

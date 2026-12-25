@@ -1,0 +1,513 @@
+{
+  "schema": "probe-witness/v1",
+  "probe": "q_dirac_curvature_twist_defect_probe.py",
+  "preregistration": "computations/probes/PREREGISTRATION_q_dirac_curvature_twist_defect.md",
+  "arithmetic": "exact (fractions.Fraction, sympy); no float",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "generic rational test values q = 2, 3/2; no substrate pin",
+  "all_pass": true,
+  "verdict": "[c_λ]_q² = (t_λ + t_λ⁻¹ − 2)/(q − q⁻¹)² with t_λ = q^{2c_λ} the full-twist (twist-defect) scalar on the λ block: a function of the twist defect, not the twist defect itself; zero exactly on the blocks where the defect is the identity.",
+  "results": {
+    "H1": [
+      {
+        "n": 2,
+        "q": "2",
+        "dim": 2,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -1,
+            "partitions": [
+              [
+                1,
+                1
+              ]
+            ],
+            "t": "1/4",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": 1,
+            "partitions": [
+              [
+                2
+              ]
+            ],
+            "t": "4",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 3,
+        "q": "2",
+        "dim": 6,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -3,
+            "partitions": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1/64",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                2,
+                1
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 4,
+            "expected": 4
+          },
+          {
+            "content": 3,
+            "partitions": [
+              [
+                3
+              ]
+            ],
+            "t": "64",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 4,
+        "q": "2",
+        "dim": 24,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -6,
+            "partitions": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1/4096",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": -2,
+            "partitions": [
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "t": "1/16",
+            "ker_dim": 9,
+            "expected": 9
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                2,
+                2
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 4,
+            "expected": 4
+          },
+          {
+            "content": 2,
+            "partitions": [
+              [
+                3,
+                1
+              ]
+            ],
+            "t": "16",
+            "ker_dim": 9,
+            "expected": 9
+          },
+          {
+            "content": 6,
+            "partitions": [
+              [
+                4
+              ]
+            ],
+            "t": "4096",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 5,
+        "q": "2",
+        "dim": 120,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -10,
+            "partitions": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1/1048576",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": -5,
+            "partitions": [
+              [
+                2,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1/1024",
+            "ker_dim": 16,
+            "expected": 16
+          },
+          {
+            "content": -2,
+            "partitions": [
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "t": "1/16",
+            "ker_dim": 25,
+            "expected": 25
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 36,
+            "expected": 36
+          },
+          {
+            "content": 2,
+            "partitions": [
+              [
+                3,
+                2
+              ]
+            ],
+            "t": "16",
+            "ker_dim": 25,
+            "expected": 25
+          },
+          {
+            "content": 5,
+            "partitions": [
+              [
+                4,
+                1
+              ]
+            ],
+            "t": "1024",
+            "ker_dim": 16,
+            "expected": 16
+          },
+          {
+            "content": 10,
+            "partitions": [
+              [
+                5
+              ]
+            ],
+            "t": "1048576",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 2,
+        "q": "3/2",
+        "dim": 2,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -1,
+            "partitions": [
+              [
+                1,
+                1
+              ]
+            ],
+            "t": "4/9",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": 1,
+            "partitions": [
+              [
+                2
+              ]
+            ],
+            "t": "9/4",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 3,
+        "q": "3/2",
+        "dim": 6,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -3,
+            "partitions": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "64/729",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                2,
+                1
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 4,
+            "expected": 4
+          },
+          {
+            "content": 3,
+            "partitions": [
+              [
+                3
+              ]
+            ],
+            "t": "729/64",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 4,
+        "q": "3/2",
+        "dim": 24,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -6,
+            "partitions": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "4096/531441",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": -2,
+            "partitions": [
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "t": "16/81",
+            "ker_dim": 9,
+            "expected": 9
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                2,
+                2
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 4,
+            "expected": 4
+          },
+          {
+            "content": 2,
+            "partitions": [
+              [
+                3,
+                1
+              ]
+            ],
+            "t": "81/16",
+            "ker_dim": 9,
+            "expected": 9
+          },
+          {
+            "content": 6,
+            "partitions": [
+              [
+                4
+              ]
+            ],
+            "t": "531441/4096",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      },
+      {
+        "n": 5,
+        "q": "3/2",
+        "dim": 120,
+        "annihilated": true,
+        "blocks": [
+          {
+            "content": -10,
+            "partitions": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1048576/3486784401",
+            "ker_dim": 1,
+            "expected": 1
+          },
+          {
+            "content": -5,
+            "partitions": [
+              [
+                2,
+                1,
+                1,
+                1
+              ]
+            ],
+            "t": "1024/59049",
+            "ker_dim": 16,
+            "expected": 16
+          },
+          {
+            "content": -2,
+            "partitions": [
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "t": "16/81",
+            "ker_dim": 25,
+            "expected": 25
+          },
+          {
+            "content": 0,
+            "partitions": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "t": "1",
+            "ker_dim": 36,
+            "expected": 36
+          },
+          {
+            "content": 2,
+            "partitions": [
+              [
+                3,
+                2
+              ]
+            ],
+            "t": "81/16",
+            "ker_dim": 25,
+            "expected": 25
+          },
+          {
+            "content": 5,
+            "partitions": [
+              [
+                4,
+                1
+              ]
+            ],
+            "t": "59049/1024",
+            "ker_dim": 16,
+            "expected": 16
+          },
+          {
+            "content": 10,
+            "partitions": [
+              [
+                5
+              ]
+            ],
+            "t": "3486784401/1048576",
+            "ker_dim": 1,
+            "expected": 1
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "H2": true,
+    "H3": {
+      "2": true,
+      "3/2": true
+    }
+  }
+}

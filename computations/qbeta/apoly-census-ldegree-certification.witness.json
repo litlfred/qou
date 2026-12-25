@@ -1,8 +1,8 @@
 {
   "engine": "culler-census-apoly",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-19T20:54:24.001980+00:00",
-  "commitSha": "2f5a84825ba8efd96a067c9c437d327940e739a1",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:33:36.382986+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "geom_ldegrees",
@@ -30,22 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 39,
+  "durationMs": 3515,
   "computation": "apoly-census-ldegree-certification",
   "scriptFile": "apoly_census_ldegree_certification_probe.py",
-  "scriptHash": "40c966bb3f64",
-  "scriptCommitSha": "3d001123189016510b1ac9171ae01c5aa4818f28",
+  "scriptHash": "00a537cea10e",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/apoly_census_ldegree_certification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/apoly_census_ldegree_certification_probe.py"
   },
   "description": "Parses Culler's census A-polynomials (library/A_census.tgz, owner-uploaded from homepages.math.uic.edu/~culler/Apolynomials) for 4_1=K2_1, 5_2=K3_2, 6_1=K4_1 (SnapPy identify). Certifies geometric L-degrees 2/3/4 (full 3/4/5 with the abelian (L-1) convention); cross-checks the K2_1 monomial support against the Lean a41Monomials (identical support, global sign differs); Newton reciprocity for all three. Records the 6_1 prediction chain (DT_max = connections = 5) as PREDICTIONS awaiting an independent resurgence count — full-vs-geometric agreement is by construction, not a test. Scope-(a); nothing wired. Beans qou-btvl/qou-rtec.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
@@ -252,5 +263,7 @@
       "dtmax_predicted": 5,
       "status": "PREDICTIONS — the full=geom+1 agreement is by construction; the third-knot TEST needs an independent resurgence DT count or ptolemy connection count for 6_1"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact A-polynomial L-degree certification from Culler-Dunfield knot census; no q0 dependence"
 }

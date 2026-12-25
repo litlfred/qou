@@ -12,7 +12,7 @@ partition `λ ⊢ n` in the Hecke algebra `H_n(R, q)`.
 The BW and LP scalings are definitional for every λ:
 
   β_λ := -½ tilde w_λ                    (BW form, all λ)
-  C_λ := tilde w_λ · h/2,  h = q - q⁻¹   (LP shadow-price, all λ)
+  C_λ := tilde w_λ · h/2,  h = q - q⁻¹   (trace-scaled weight, all λ)
 
 The Markov coefficient `y_λ(q)` is given by Wenzl's hook–content
 closed form [wenzl1988].  This file **no longer asserts any relation**
@@ -108,7 +108,7 @@ structure Partition where
 
     An instance asserts:
       • the BW mass coefficient `β_λ = -½ tilde w_λ` (for all λ);
-      • the LP shadow-price `C_λ = tilde w_λ · h/2` (for all λ).
+      • the trace-scaled weight `C_λ = tilde w_λ · h/2` (for all λ).
 
     It carries the Markov coefficient `y_λ` (Wenzl's hook–content closed
     form [wenzl1988]) as **data only**.  The self-conjugate Wenzl-bridge
@@ -127,7 +127,7 @@ class WedderburnWeightCanonical (R : Type u) [CommRing R]
   kappa : Partition → ℤ
   /-- BW mass coefficient `β_λ = -½ tilde w_λ`. -/
   beta : Partition → R
-  /-- LP shadow-price `C_λ = tilde w_λ · h/2`. -/
+  /-- trace-scaled weight `C_λ = tilde w_λ · h/2`. -/
   C : Partition → R
   /-- Markov coefficient `y_λ(q)` (Wenzl closed form; abstract
       here, supplied per instance).  Data only — no axiom relates it
@@ -135,7 +135,7 @@ class WedderburnWeightCanonical (R : Type u) [CommRing R]
   y : Partition → R
   /-- BW scaling identity (all λ). -/
   beta_eq : ∀ lam, beta lam = -(⅟(2 : R)) * w lam
-  /-- LP shadow-price scaling identity (all λ). -/
+  /-- trace-scaled weight scaling identity (all λ). -/
   C_eq : ∀ lam, C lam = w lam * (⅟(2 : R) * h)
 
 /-- **Cross-ratio, division-free form**: `β · h = -C` for every `λ`.

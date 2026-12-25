@@ -24,11 +24,15 @@ This file proves three things, all algebraic over `ℚ`.
 3. **The descent step** (`exists_rational_lift`). Let `Φ` have constant term `1` and `d ≥ 1`.
    The extensions `Φ + x`, `x ∈ FF d`, that are associators in `U4 (d + 1)` are exactly the
    solutions of an inhomogeneous `ℚ`-linear system `assocLin x = −assocDefect Φ`
-   (`assocU4_add_iff`). If that system is solvable after base change to some field `K ⊇ ℚ`
+   (`assocU4_add_iff`). If that system is solvable after base change to some nontrivial commutative
+   `ℚ`-algebra `K`
    (the named hypothesis `SolvableOver K d E Φ`), it is solvable over `ℚ`; conversely a rational
    solution gives a `K`-solution for every `K` (`solvableOver_of_lift`).
 
-## What is not proved here
+## What is not proved in this file
+
+The two items below are supplied by later files; the induction is complete in
+`exists_formal_rational_associator` (`AllLevels.lean`).
 
 The induction "associator mod degree `d` over `ℚ` ⟹ associator mod degree `d + 1` over `ℚ`"
 needs `SolvableOver K d E Φ` at every step. It holds at the first step when `Φ` is the
@@ -40,8 +44,8 @@ truncation of an associator over `K`; keeping it true from one step to the next 
   coefficients in `K`;
 * the element `y = ψ − Φ_K,d` (rational solution minus the `K`-associator's degree-`d` part)
   satisfies the linearised (5.12), (5.13), (5.15), but `GrtU4` also asks for the linearised
-  (5.14). Drinfeld's Prop. 5.7 proves it, but only for Lie elements `y`; there is no Lie or
-  group-like structure on associators in this repository.
+  (5.14). Drinfeld's Prop. 5.7 proves it, but only for Lie elements `y`; this file has no Lie or
+  group-like structure on associators.
 
 No analysis and no numerical value is used.
 -/

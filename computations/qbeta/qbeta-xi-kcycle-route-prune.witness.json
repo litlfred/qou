@@ -40,8 +40,16 @@
   "verdict": "PRUNED, scope-(a). The Markov property forces tr_M of every standard element to a power of z, so the k-cycle route reaches no Xi beyond Xi_2: 4 z_D^2 = (h + [2]_q Xi_2)^2 exactly, the proved k=2 identity squared, with Xi_3's coefficient free. Single-crossing powers likewise span only {1, Xi_2}. Xi_{k>=3} is a WEIGHT FUNCTIONAL, not a trace value; the Hecke Murnaghan-Nakayama literature supplies general-n per-block characters, not a bridge to it. qou-ximf's anti-fit fence is unchanged and still binds.",
   "witness": {
     "scriptPath": "computations/qbeta/qbeta_xi_kcycle_route_prune_probe.py",
-    "scriptHash": "c80a681b3385",
-    "commitSha": "8f596e17133702514463a98a32f6d68199eace83",
-    "generatedAt": "2026-08-26T03:49:29.273267+00:00"
-  }
+    "scriptHash": "23e4143816be",
+    "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "generatedAt": "2026-12-22T19:01:26.682479+00:00"
+  },
+  "scriptFile": "qbeta_xi_kcycle_route_prune_probe.py",
+  "scriptHash": "23e4143816be",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "computedAt": "2026-12-22T19:01:26.888662+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

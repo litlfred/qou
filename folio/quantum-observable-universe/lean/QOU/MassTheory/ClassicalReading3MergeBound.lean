@@ -21,8 +21,9 @@ so the two-row irreducible characters are `χ_{(n−k,k)}(σ) = a_k − a_{k−1
 (-- Ref: [sagan2001] Thm 2.11.2 and §2.3; [james1984representation]). Reading 3 of the γγ rule asks for
 `χ_λ ≥ 0` on every block with `y_λ > 0`; under convention D those are exactly the two-row
 blocks. At `q = 1` and the top level it therefore says `a_0 ≤ a_1 ≤ … ≤ a_{⌊n/2⌋}`. That is the
-hypothesis `hmono` below. The bridge from characters to `a_k` is the cited step and is not
-formalised here; the theorems are stated on `a_k`.
+hypothesis `hmono` below. The theorems here are stated on `a_k`; the step from characters
+to `a_k` is proved in `BraidKnotOctonion/TwoRowYoungRule.lean` (`spechtRep_trace_eq_subsetSums`),
+which states the bound on characters as `succ_le_two_pow_of_character_nonneg`.
 
 ## What is proved
 
@@ -282,7 +283,7 @@ intersected with `{0,…,m−1}` (the non-empty ones). With `f p` the cycle cont
 the restricted cycle lengths are `restrictLen f m`. A label with no point below `m` gives a
 zero entry, which doubles every `a_k` (`subsetSums_cons_zero`) and so leaves the monotonicity
 unchanged. All-levels classical reading 3 is `AllLevelsMono f n`. The character bridge is the
-same cited step as above (-- Ref: [sagan2001] Thm 2.11.2) and is not formalised. -/
+same step as above, proved in `BraidKnotOctonion/TwoRowYoungRule.lean`. -/
 
 theorem subsetSums_cons_zero (ℓ : Fin c → ℕ) (k : ℕ) :
     subsetSums (Fin.cons 0 ℓ : Fin (c + 1) → ℕ) k = 2 * subsetSums ℓ k := by

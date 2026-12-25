@@ -52,56 +52,6 @@ theorem value_rescale (c : Chart ι) {t : ℝ} (ht : t ≠ 0) (X : ι) :
   unfold value rescale
   field_simp
 
-/-- **Gauge freedom.** Rescaling preserves agreement with the calibration data. -/
-theorem matches_rescale (c : Chart ι) {e mu pi : ι} {d : CalData} {t : ℝ} (ht : t ≠ 0)
-    (h : c.Matches e mu pi d) : (c.rescale t).Matches e mu pi d := by
-  unfold Matches at *
-  simp only [value_rescale c ht]
-  exact h
-
-/-- **The calibrations do not fix the unit.** Any chart with a non-zero unit that matches the
-    data has a second matching chart with a different unit and the same value on every object. -/
-theorem calibration_does_not_fix_unit (c : Chart ι) {e mu pi : ι} {d : CalData}
-    (h : c.Matches e mu pi d) (hu : c.unit ≠ 0) :
-    ∃ c' : Chart ι, c'.Matches e mu pi d ∧ c'.unit ≠ c.unit ∧ ∀ X, c'.value X = c.value X := by
-  refine ⟨c.rescale 2, matches_rescale c two_ne_zero h, ?_, value_rescale c two_ne_zero⟩
-  unfold rescale
-  intro h2
-  apply hu
-  linarith
-
-/-- **Energy chart versus mass chart.** Weights `𝔪 X · κ` with unit `Λ` give the same values as
-    weights `𝔪 X` with unit `Λ · κ`. So whether the weights are categorical energies
-    (`κ = c_q²`) or categorical masses is absorbed in the unit. -/
-theorem energy_chart_value (Λ κ : ℝ) (m : ι → ℝ) (X : ι) :
-    (⟨Λ, fun Y => m Y * κ⟩ : Chart ι).value X = (⟨Λ * κ, m⟩ : Chart ι).value X := by
-  unfold value
-  ring
-
-/-- **CAL-1 fixes the unit once the electron's weight is fixed.** -/
-theorem unit_eq_of_matches (c : Chart ι) {e mu pi : ι} {d : CalData}
-    (h : c.Matches e mu pi d) (hw : c.weight e ≠ 0) : c.unit = d.me / c.weight e := by
-  rw [← h.1]
-  unfold value
-  field_simp
-
-/-- **Every prediction is `m_e` times a categorical ratio to the electron.** -/
-theorem value_eq_electron_ratio (c : Chart ι) {e mu pi : ι} {d : CalData}
-    (h : c.Matches e mu pi d) (hw : c.weight e ≠ 0) (X : ι) :
-    c.value X = d.me * (c.weight X / c.weight e) := by
-  rw [← h.1]
-  unfold value
-  field_simp
-
-/-- **CAL-2 and CAL-3 fix no unit.** A ratio of two values does not depend on the unit. -/
-theorem ratio_unit_free (w : ι → ℝ) {Λ Λ' : ℝ} (hΛ : Λ ≠ 0) (hΛ' : Λ' ≠ 0) (X Y : ι) :
-    (⟨Λ, w⟩ : Chart ι).value X / (⟨Λ, w⟩ : Chart ι).value Y
-      = (⟨Λ', w⟩ : Chart ι).value X / (⟨Λ', w⟩ : Chart ι).value Y := by
-  unfold value
-  by_cases hY : w Y = 0
-  · simp [hY]
-  · field_simp
-
 end Chart
 
 /-- The CAL-1 map: a categorical value `x`, normalised by the electron's categorical value
@@ -130,37 +80,6 @@ theorem mixed_map (me me_cat mX κ : ℝ) :
   unfold calMap
   ring
 
-/-- **A ratio of two functions continuous at `1`, the denominator non-zero there, has a finite
-    limit at `1⁺`.** -/
-theorem ratio_tendsto (f g R : ℝ → ℝ) (hf : ContinuousAt f 1) (hg : ContinuousAt g 1)
-    (hg1 : g 1 ≠ 0) (h : ∀ q : ℝ, 1 < q → f q = R q * g q) :
-    Tendsto R (𝓝[>] 1) (𝓝 (f 1 / g 1)) := by
-  have hfg : Tendsto (fun q => f q / g q) (𝓝[>] 1) (𝓝 (f 1 / g 1)) :=
-    ((hf.div hg hg1).tendsto).mono_left nhdsWithin_le_nhds
-  have hne : ∀ᶠ q in 𝓝[>] (1 : ℝ), g q ≠ 0 :=
-    (hg.eventually_ne hg1).filter_mono nhdsWithin_le_nhds
-  refine hfg.congr' ?_
-  filter_upwards [hne, self_mem_nhdsWithin] with q hq hq1
-  rw [h q hq1]
-  field_simp
-
-/-- **No function with a finite limit at `1⁺` is `(q − 1)^{-k} · u(q)` with `u → c ≠ 0`.** -/
-theorem not_tendsto_of_pole (R u : ℝ → ℝ) (k : ℕ) (hk : 1 ≤ k) (c L : ℝ) (hc : c ≠ 0)
-    (hu : Tendsto u (𝓝[>] 1) (𝓝 c))
-    (h : ∀ q : ℝ, 1 < q → R q * (q - 1) ^ k = u q) :
-    ¬ Tendsto R (𝓝[>] 1) (𝓝 L) := by
-  intro hR
-  have hp : Tendsto (fun q : ℝ => (q - 1) ^ k) (𝓝[>] 1) (𝓝 0) := by
-    have : ContinuousAt (fun q : ℝ => (q - 1) ^ k) 1 :=
-      (continuousAt_id.sub continuousAt_const).pow k
-    have h0 := this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ)))
-    simpa [zero_pow (by omega : k ≠ 0)] using h0
-  have hprod : Tendsto (fun q => R q * (q - 1) ^ k) (𝓝[>] 1) (𝓝 (L * 0)) := hR.mul hp
-  have heq : (fun q => R q * (q - 1) ^ k) =ᶠ[𝓝[>] 1] u :=
-    eventually_nhdsWithin_of_forall fun q hq => h q hq
-  have := tendsto_nhds_unique (hprod.congr' heq) hu
-  exact hc (by simpa using this.symm)
-
 /-- `(V/ℏ_q²) · (q − 1)² = V q²`. -/
 theorem carrier_mul_sq (V q : ℝ) (hq : 1 < q) :
     V / hbarQ q ^ 2 * (q - 1) ^ 2 = V * q ^ 2 := by
@@ -171,70 +90,13 @@ theorem carrier_mul_sq (V q : ℝ) (hq : 1 < q) :
   rw [this]
   field_simp
 
-/-- **`Vol/ℏ_q²` has no finite limit at `1⁺`** (for `Vol ≠ 0`). -/
-theorem carrier_not_tendsto (V L : ℝ) (hV : V ≠ 0) :
-    ¬ Tendsto (fun q => V / hbarQ q ^ 2) (𝓝[>] 1) (𝓝 L) := by
-  refine not_tendsto_of_pole _ (fun q => V * q ^ 2) 2 (by norm_num) V L hV ?_
-    (fun q hq => carrier_mul_sq V q hq)
-  have : ContinuousAt (fun q : ℝ => V * q ^ 2) 1 := continuousAt_const.mul (continuousAt_id.pow 2)
-  simpa using this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ)))
-
 section Traces
 
 open QOU.QBeta.E0WeightAllWords
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
-/-- **A framed trace ratio has a finite limit at `1⁺`.** For braid words `wX` (on `α`-strands)
-    and `we` (on `β`-strands) and framing factors `fX`, `fe` continuous at `1` with
-    `fe 1 ≠ 0`: if `fX · T_{wX} = R · fe · T_{we}` on `q > 1`, then `R` has a finite limit. -/
-theorem trace_ratio_tendsto (wX : List (Letter α)) (we : List (Letter β)) (fX fe R : ℝ → ℝ)
-    (hfX : ContinuousAt fX 1) (hfe : ContinuousAt fe 1) (hfe1 : fe 1 ≠ 0)
-    (h : ∀ q : ℝ, 1 < q → fX q * traceD q wX = R q * (fe q * traceD q we)) :
-    ∃ L, Tendsto R (𝓝[>] 1) (𝓝 L) := by
-  have hT1 : traceD 1 we ≠ 0 := by
-    rw [traceD_one]
-    exact_mod_cast (trClassical_pos (wordPerm we)).ne'
-  exact ⟨_, ratio_tendsto (fun q => fX q * traceD q wX) (fun q => fe q * traceD q we) R
-    (hfX.mul (traceD_continuousAt_one wX)) (hfe.mul (traceD_continuousAt_one we))
-    (mul_ne_zero hfe1 hT1) h⟩
-
-/-- **The muon carrier is not a ratio of framed braid-word traces.** For any words `wμ`, `we`,
-    any framing factors continuous at `1` (the electron's non-zero there) and any `V ≠ 0`,
-    `fμ · T_{wμ} = (V/ℏ_q²) · fe · T_{we}` fails somewhere on `q > 1`. -/
-theorem muon_carrier_not_trace_ratio (wmu : List (Letter α)) (we : List (Letter β))
-    (fmu fe : ℝ → ℝ) (hfmu : ContinuousAt fmu 1) (hfe : ContinuousAt fe 1) (hfe1 : fe 1 ≠ 0)
-    (V : ℝ) (hV : V ≠ 0) :
-    ¬ ∀ q : ℝ, 1 < q → fmu q * traceD q wmu = V / hbarQ q ^ 2 * (fe q * traceD q we) := by
-  intro h
-  obtain ⟨L, hL⟩ := trace_ratio_tendsto wmu we fmu fe (fun q => V / hbarQ q ^ 2) hfmu hfe hfe1 h
-  exact carrier_not_tendsto V L hV hL
-
-/-- **`E₀/m_e = 1/(q(q − 1))` is not a ratio of framed braid-word traces.** -/
-theorem E0_not_trace_ratio (wX : List (Letter α)) (we : List (Letter β))
-    (fX fe : ℝ → ℝ) (hfX : ContinuousAt fX 1) (hfe : ContinuousAt fe 1) (hfe1 : fe 1 ≠ 0) :
-    ¬ ∀ q : ℝ, 1 < q → fX q * traceD q wX = 1 / (q * (q - 1)) * (fe q * traceD q we) := by
-  intro h
-  obtain ⟨L, hL⟩ := trace_ratio_tendsto wX we fX fe (fun q => 1 / (q * (q - 1))) hfX hfe hfe1 h
-  refine not_tendsto_of_pole (fun q => 1 / (q * (q - 1))) (fun q => 1 / q) 1 le_rfl 1 L
-    one_ne_zero ?_ (fun q hq => ?_) hL
-  · have : ContinuousAt (fun q : ℝ => 1 / q) 1 := continuousAt_const.div continuousAt_id one_ne_zero
-    simpa using this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ)))
-  · have hq0 : q ≠ 0 := by positivity
-    have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
-    field_simp
-
 end Traces
-
-/-- **Order of vanishing.** If the carrier holds between two weights continuous at `1`, the
-    electron-side weight vanishes at `1`. -/
-theorem electron_weight_vanishes (wmu we : ℝ → ℝ) (hmu : ContinuousAt wmu 1)
-    (he : ContinuousAt we 1) (V : ℝ) (hV : V ≠ 0)
-    (h : ∀ q : ℝ, 1 < q → wmu q = V / hbarQ q ^ 2 * we q) : we 1 = 0 := by
-  by_contra hne
-  obtain ⟨L, hL⟩ : ∃ L, Tendsto (fun q => V / hbarQ q ^ 2) (𝓝[>] 1) (𝓝 L) :=
-    ⟨_, ratio_tendsto wmu we _ hmu he hne h⟩
-  exact carrier_not_tendsto V L hV hL
 
 /-- **Coefficient field.** If `p(q) = V · r(q)` for every `q > 1`, with `p, r` polynomials over a
     subfield `K ⊆ ℝ` and `r ≠ 0`, then `V ∈ K`. -/

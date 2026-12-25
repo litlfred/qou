@@ -16,11 +16,13 @@ spontaneous symmetry breaking in number theory*, Selecta Math. (N.S.) 1 (1995) 4
 1. *The averaging projection (Prop. 18 (f)).* In the Hecke algebra the isometries `μ_n` act on the
    group ring `ℚ[ℚ/ℤ]` by `μ_n e(γ) μ_n* = (1/n) Σ_{nδ = γ} e(δ)`. Abstractly: let `G` be an
    additive group, `n` a natural number with `x ↦ n x` surjective and finite kernel `K_n`, and
-   `s` any section of `x ↦ n x`. Put `e_n = (1/|K_n|) Σ_{κ ∈ K_n} e(κ)` and
-   `ρ_n(γ) = e(s γ) · e_n = (1/|K_n|) Σ_{nδ = γ} e(δ)`. Then `e_n` is an idempotent
-   (`avgProj_mul_self`, it is `μ_n μ_n*`), `ρ_n(γ)` does not depend on the section
-   (`single_mul_avgProj_of_mem`), and `ρ_n(γ) ρ_n(γ') = ρ_n(γ + γ')` (`rho_mul`). So
-   `x ↦ μ_n x μ_n*` is multiplicative on `ℚ[ℚ/ℤ]`, with unit `e_n`.
+   `s` any section of `x ↦ n x`. Over a commutative ring `R` with an element `c`, put
+   `e_n = c Σ_{κ ∈ K_n} e(κ)` and `ρ_n(γ) = e(s γ) · e_n = c Σ_{nδ = γ} e(δ)`. Then
+   `e_n e_n = c |K_n| e_n` (`avgProj_mul_self'`), `ρ_n(γ)` does not depend on the section
+   (`single_mul_avgProj_of_mem`), and `ρ_n(γ) ρ_n(γ') = c |K_n| ρ_n(γ + γ')` (`rho_mul`). If
+   `c |K_n| = 1`, for instance `c = 1/n` over `ℚ`, then `e_n` is an idempotent
+   (`avgProj_mul_self`; in the Hecke algebra it is `μ_n μ_n*`, relation (f) at `γ = 0`) and `x ↦ μ_n x μ_n*` is multiplicative on `R[ℚ/ℤ]`, with
+   unit `e_n`.
 2. *Galois symmetry (Thm 5, §5).* An automorphism `u` of `G` commuting with `x ↦ n x` (for `ℚ/ℤ`,
    multiplication by a unit of `Ẑ`, i.e. an element of `Gal(ℚ^cycl/ℚ)`) fixes `e_n` and carries
    `ρ_n(γ)` to `ρ_n(u γ)` (`mapDomain_avgProj`, `mapDomain_rho`). This is the symmetry that the
@@ -45,16 +47,16 @@ open AddMonoidAlgebra
 
 section Averaging
 
-variable {G : Type*} [AddCommGroup G]
+variable {R : Type*} [CommRing R] {G : Type*} [AddCommGroup G]
 
-/-- The averaging idempotent `e_K = (1/|K|) Σ_{κ ∈ K} e(κ)` of a finite set `K ⊆ G`. -/
-noncomputable def avgProj (K : Finset G) : AddMonoidAlgebra ℚ G :=
-  ((K.card : ℚ)⁻¹) • ∑ κ ∈ K, single κ (1 : ℚ)
+/-- `e_K = c Σ_{κ ∈ K} e(κ)` for a finite set `K ⊆ G`. It is the averaging idempotent when `c |K| = 1`. -/
+noncomputable def avgProj (c : R) (K : Finset G) : AddMonoidAlgebra R G :=
+  c • ∑ κ ∈ K, single κ (1 : R)
 
 /-- Translating by an element of a finite subgroup permutes it, so `e(κ) e_K = e_K`. -/
-theorem single_mul_avgProj_of_mem (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K)
+theorem single_mul_avgProj_of_mem (c : R) (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K)
     (hneg : ∀ a ∈ K, -a ∈ K) {κ : G} (hκ : κ ∈ K) :
-    single κ (1 : ℚ) * avgProj K = avgProj K := by
+    single κ (1 : R) * avgProj c K = avgProj c K := by
   unfold avgProj
   rw [mul_smul_comm, Finset.mul_sum]
   congr 1
@@ -66,26 +68,29 @@ theorem single_mul_avgProj_of_mem (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ 
   · intro a _; simp
   · intro a _; rfl
 
-/-- `e_K` is an idempotent (for a nonempty finite subgroup): it is `μ_n μ_n*`. -/
-theorem avgProj_mul_self (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K)
-    (hneg : ∀ a ∈ K, -a ∈ K) (hne : K.Nonempty) :
-    avgProj K * avgProj K = avgProj K := by
+/-- `e_K e_K = c |K| e_K` for a finite subgroup `K`. -/
+theorem avgProj_mul_self' (c : R) (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K)
+    (hneg : ∀ a ∈ K, -a ∈ K) : avgProj c K * avgProj c K = (c * K.card) • avgProj c K := by
   nth_rewrite 1 [avgProj]
   rw [smul_mul_assoc, Finset.sum_mul]
-  rw [Finset.sum_congr rfl fun κ hκ => single_mul_avgProj_of_mem K hadd hneg hκ,
-    Finset.sum_const]
-  have hc : (K.card : ℚ) ≠ 0 := by exact_mod_cast hne.card_pos.ne'
-  rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  rw [Finset.sum_congr rfl fun κ hκ => single_mul_avgProj_of_mem c K hadd hneg hκ,
+    Finset.sum_const, ← Nat.cast_smul_eq_nsmul R, smul_smul]
 
-variable (n : ℕ) (s : G → G) (K : Finset G)
+/-- `e_K` is an idempotent if `c |K| = 1`: it is `μ_n μ_n*`. -/
+theorem avgProj_mul_self {c : R} (K : Finset G) (hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K)
+    (hneg : ∀ a ∈ K, -a ∈ K) (hc : c * K.card = 1) :
+    avgProj c K * avgProj c K = avgProj c K := by
+  rw [avgProj_mul_self' c K hadd hneg, hc, one_smul]
 
-/-- `ρ_n(γ) = e(s γ) · e_n = (1/|K_n|) Σ_{nδ = γ} e(δ)`, for a section `s` of `x ↦ n x`. -/
-noncomputable def rho (γ : G) : AddMonoidAlgebra ℚ G := single (s γ) (1 : ℚ) * avgProj K
+variable (c : R) (n : ℕ) (s : G → G) (K : Finset G)
+
+/-- `ρ_n(γ) = e(s γ) · e_n = c Σ_{nδ = γ} e(δ)`, for a section `s` of `x ↦ n x`. -/
+noncomputable def rho (γ : G) : AddMonoidAlgebra R G := single (s γ) (1 : R) * avgProj c K
 
 /-- **Relation (f) is multiplicative.** If `s` is a section of `x ↦ n x` and `K` is the kernel
-`{κ | n κ = 0}`, then `ρ_n(γ) ρ_n(γ') = ρ_n(γ + γ')`. -/
-theorem rho_mul (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ n • κ = 0) (hne : K.Nonempty)
-    (γ γ' : G) : rho s K γ * rho s K γ' = rho s K (γ + γ') := by
+`{κ | n κ = 0}`, then `ρ_n(γ) ρ_n(γ') = c |K| ρ_n(γ + γ')`, which is `ρ_n(γ + γ')` when `c |K| = 1`. -/
+theorem rho_mul (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ n • κ = 0)
+    (γ γ' : G) : rho c s K γ * rho c s K γ' = (c * K.card) • rho c s K (γ + γ') := by
   have hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K := by
     intro a ha b hb; rw [hK] at *; rw [smul_add, ha, hb, add_zero]
   have hneg : ∀ a ∈ K, -a ∈ K := by
@@ -93,26 +98,26 @@ theorem rho_mul (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ n • 
   have hdiff : s γ + s γ' - s (γ + γ') ∈ K := by
     rw [hK, smul_sub, smul_add, hs, hs, hs, sub_self]
   unfold rho
-  calc single (s γ) (1 : ℚ) * avgProj K * (single (s γ') 1 * avgProj K)
-      = single (s γ + s γ') (1 : ℚ) * (avgProj K * avgProj K) := by
-        rw [show single (s γ + s γ') (1 : ℚ) = single (s γ) 1 * single (s γ') 1 by
+  calc single (s γ) (1 : R) * avgProj c K * (single (s γ') 1 * avgProj c K)
+      = single (s γ + s γ') (1 : R) * (avgProj c K * avgProj c K) := by
+        rw [show single (s γ + s γ') (1 : R) = single (s γ) 1 * single (s γ') 1 by
           rw [single_mul_single, one_mul]]
         ring
-    _ = single (s (γ + γ') + (s γ + s γ' - s (γ + γ'))) (1 : ℚ) * avgProj K := by
-        rw [avgProj_mul_self K hadd hneg hne, add_sub_cancel]
-    _ = single (s (γ + γ')) (1 : ℚ) * avgProj K := by
-        rw [show single (s (γ + γ') + (s γ + s γ' - s (γ + γ'))) (1 : ℚ) =
+    _ = (c * K.card) • (single (s (γ + γ') + (s γ + s γ' - s (γ + γ'))) (1 : R) * avgProj c K) := by
+        rw [avgProj_mul_self' c K hadd hneg, add_sub_cancel, mul_smul_comm]
+    _ = (c * K.card) • (single (s (γ + γ')) (1 : R) * avgProj c K) := by
+        rw [show single (s (γ + γ') + (s γ + s γ' - s (γ + γ'))) (1 : R) =
             single (s (γ + γ')) 1 * single (s γ + s γ' - s (γ + γ')) 1 by
               rw [single_mul_single, one_mul],
-          mul_assoc, single_mul_avgProj_of_mem K hadd hneg hdiff]
+          mul_assoc, single_mul_avgProj_of_mem c K hadd hneg hdiff]
 
 /-- **Galois symmetry fixes `e_n`.** An additive automorphism `u` preserving `K` fixes `e_K`. -/
 theorem mapDomain_avgProj (u : G ≃+ G) (hu : ∀ κ, κ ∈ K ↔ u κ ∈ K) :
-    (mapDomainAlgHom ℚ ℚ u) (avgProj K) = avgProj K := by
+    (mapDomainAlgHom R R u) (avgProj c K) = avgProj c K := by
   unfold avgProj
   rw [map_smul, map_sum]
   congr 1
-  simp only [mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
+  simp only [mapDomainAlgHom_apply, Finsupp.mapDomain_single]
   refine Finset.sum_nbij' (fun a => u a) (fun a => u.symm a) ?_ ?_ ?_ ?_ ?_
   · intro a ha; exact (hu a).mp ha
   · intro a ha; rw [hu]; simpa using ha
@@ -123,7 +128,7 @@ theorem mapDomain_avgProj (u : G ≃+ G) (hu : ∀ κ, κ ∈ K ↔ u κ ∈ K) 
 /-- **Galois equivariance of `ρ_n`.** If `u` commutes with `x ↦ n x`, then `u(ρ_n(γ)) = ρ_n(u γ)`. -/
 theorem mapDomain_rho (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ n • κ = 0)
     (u : G ≃+ G) (γ : G) :
-    (mapDomainAlgHom ℚ ℚ u) (rho s K γ) = rho s K (u γ) := by
+    (mapDomainAlgHom R R u) (rho c s K γ) = rho c s K (u γ) := by
   have hadd : ∀ a ∈ K, ∀ b ∈ K, a + b ∈ K := by
     intro a ha b hb; rw [hK] at *; rw [smul_add, ha, hb, add_zero]
   have hneg : ∀ a ∈ K, -a ∈ K := by
@@ -134,12 +139,12 @@ theorem mapDomain_rho (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ 
   have hdiff : u (s γ) - s (u γ) ∈ K := by
     rw [hK, smul_sub, ← map_nsmul, hs, hs, sub_self]
   unfold rho
-  rw [map_mul, mapDomain_avgProj K u hu]
-  simp only [mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
-  change single (u (s γ)) (1 : ℚ) * avgProj K = _
-  rw [show single (u (s γ)) (1 : ℚ) = single (s (u γ)) 1 * single (u (s γ) - s (u γ)) 1 by
+  rw [map_mul, mapDomain_avgProj c K u hu]
+  simp only [mapDomainAlgHom_apply, Finsupp.mapDomain_single]
+  change single (u (s γ)) (1 : R) * avgProj c K = _
+  rw [show single (u (s γ)) (1 : R) = single (s (u γ)) 1 * single (u (s γ) - s (u γ)) 1 by
       rw [single_mul_single, one_mul, add_sub_cancel],
-    mul_assoc, single_mul_avgProj_of_mem K hadd hneg hdiff]
+    mul_assoc, single_mul_avgProj_of_mem c K hadd hneg hdiff]
 
 end Averaging
 

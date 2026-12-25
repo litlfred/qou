@@ -31,7 +31,7 @@
     "maximal-torus",
     "characters"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.charEquivUnits",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.characters_eq_maximal_torus",
   "text": "quantum-gauge-group-maximal-torus.md",
   "provenance": "authored"
 }

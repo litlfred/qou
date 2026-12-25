@@ -234,7 +234,10 @@ def main() -> int:
         source="alg multiplicative integral over 6 Q₈ crossings; "
                "order-6 full product is traceless ⇒ α₆=0",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "empirical h^6 test of tau all-orders bridge on generic small h grid; no q0 evaluation",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-24T16:10:29.500550+00:00",
-  "commitSha": "76810e1fbf48f8646e0cca4bb4ff6cc74be22fe7",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:01:47.300381+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "covariance_epic_phase2_two_routes_eliminated",
@@ -14,21 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 12,
   "computation": "wlambda-covariance-epic-phase2",
   "scriptFile": "wlambda_covariance_epic_phase2.py",
   "scriptHash": "7c3761a3d2e8",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase2.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase2.py"
   },
   "description": "Phase 2 of the covariance-kernel proof epic (qou-x631). FINDING A: the free-cumulant reframing is EXACTLY AFFINE — R₄(λ)=3·(Σc²−C(k,2))−k=3·ω₃(λ)−k, so Cov_Planch(f^λ,R₄)=3·Cov_Planch(f^λ,ω₃) (the −k shift washes out); R₄ is NOT an independent handle. Verified E_Planch[R₄]=−k for k≤8 (Biane Σ̂₃=R₄+R₂, R₂=k). ROUTE 3 (sub-family sign-definiteness): RULED OUT — two-row truncation flips + at k=6, hook truncation at k=4; the sign is a global cancellation (cov⁻≈1.5–2×cov⁺). ROUTE 4 (Murnaghan–Nakayama peeling T₃=Σ_ν f^ν·B(ν), B(ν)=Σ_{λ/ν=BS₃}(−1)^ht(f^λ)²): RULED OUT — B(ν)≤0 through k≤8 but first POSITIVE at k=9, offender the self-conjugate staircase ν=(3,2,1), B=+6174 (peel-sum matches direct T₃ exactly). NET: four local/inductive certificates excluded + R₄ affine; the sign is a genuinely global analytic anti-correlation, leaving Śniady's genus expansion on the (f^λ)³-biased measure as the sole route (obstruction: f^λ is the exponential DIMENSION, not a bounded character ratio). scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {

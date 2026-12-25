@@ -147,7 +147,8 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
           (mem (s := P.v (P.next i)) (subset_convexHull ℝ _ (by simp))
             ((dt (some (some (.inl (P.next i))))).trans_le hηd1)))
         ((convex_convexHull ℝ _).thickening _)
-    exact (hT1.mono hull (seg hηd1 j)).symm
+    exact not_crosses_of_disjoint (fun _ hx => hx.ne'.isUnit)
+      (hT1.mono hull (seg hηd1 j)).symm
   · exact genPos6_of_generalPosition ht (i0 := some (some (.inr j)))
       (i1 := some (some (.inr (Q.next j)))) (i2 := some none)
       (i3 := some (some (.inl (P.prev i)))) (i4 := some (some (.inl i))) (i5 := none)
@@ -161,7 +162,8 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
             ((dt (some (some (.inl i)))).trans_le hηd2))
           (mem (s := z) (subset_convexHull ℝ _ (by simp)) ((dt none).trans_le hηd2)))
         ((convex_convexHull ℝ _).thickening _)
-    exact (hT2.mono hull (seg hηd2 j)).symm
+    exact not_crosses_of_disjoint (fun _ hx => hx.ne'.isUnit)
+      (hT2.mono hull (seg hηd2 j)).symm
 
 end VertexMove
 
@@ -256,7 +258,7 @@ theorem genus_bound_algebraic {g : ℕ} (S : SeifertSystem (2 * g))
       (seifertAlex S.seifertMatrix).natTrailingDegree = 0 ∧
       (seifertAlex S.seifertMatrix).leadingCoeff = S.seifertMatrix.det ∧
       (seifertAlex S.seifertMatrix).trailingCoeff = S.seifertMatrix.det) :=
-  seifert_genus_bound_algebraic g S.seifertMatrix hJ
+  seifert_genus_bound_algebraic g S.seifertMatrix (by rcases hJ with h | h <;> rw [h] <;> decide)
 
 end SeifertSystem
 

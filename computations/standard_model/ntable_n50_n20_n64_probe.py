@@ -527,6 +527,25 @@ def main() -> int:
         source="NilssonThomasChamberAndIsotropicTotality.b4_quartic_anisotropy_witness & N65 4 sinh^2(lambda/2) expansion",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "raychev1998_u_q3_tau_nilsson": {
+                    "value": "0.021948",
+                    "citation": "Raychev et al., Phys. Rev. C 57 (1998) 2180; ENSDF / NNDC nuclear magic numbers (2, 8, 20, 28, 50, 82, 126)",
+                },
+                "m_p_over_m_e": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"Wrote witness: {out_path}")
     return 0

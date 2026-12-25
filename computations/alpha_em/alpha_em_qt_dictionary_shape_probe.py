@@ -23,8 +23,8 @@ relative deviation <= 1% would count as a shape match; O(1) deviation
 kills the shape.
 
 RESULT: BOTH SHAPES KILLED —
-    p = 1:  max rel dev 18.9%
-    p = 2:  max rel dev 31.1%
+    p = 1:  max rel dev 25.7%   (18.9% when first run, convention-C weights)
+    p = 2:  max rel dev 128.2%  (31.1% when first run, convention-C weights)
 (O(1) misses; the two deformation curves have genuinely different shapes.)
 
 SCOPE-(a) CONCLUSION + REORIENTATION: within the canonical-rate reciprocal
@@ -60,10 +60,10 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
-T0 = mp.mpc(-0.5, mp.mpf("0.186676"))
+T0 = mp.mpc(mp.mpf("-0.5"), mp.mpf("0.186676"))
 
 
 def gram(tau):
@@ -78,8 +78,42 @@ def inv2(B):
 
 def theta2(B, t, R=40):
     a, b, d = B[0][0], B[0][1], B[1][1]
-    return mp.fsum(mp.e ** (-mp.pi * t * (a * i * i + 2 * b * i * j + d * j * j))
-                   for i in range(-R, R + 1) for j in range(-R, R + 1))
+    pt = -mp.pi * t
+    qa = mp.exp(pt * a)
+    qd = mp.exp(pt * d)
+    q2b = mp.exp(pt * (2 * b))
+    q2b_inv = 1 / q2b
+    qa2 = qa * qa
+    qd2 = qd * qd
+    # Precompute qa^{i^2} and qd^{j^2} for 0 <= k <= R via k^2 - (k-1)^2 = 2k - 1
+    qa_sq = [mp.mpf(1)] * (R + 1)
+    qd_sq = [mp.mpf(1)] * (R + 1)
+    step_a = qa
+    step_d = qd
+    for k in range(1, R + 1):
+        qa_sq[k] = qa_sq[k - 1] * step_a
+        qd_sq[k] = qd_sq[k - 1] * step_d
+        step_a *= qa2
+        step_d *= qd2
+    # Sum over i in [-R, R], j in [-R, R] using (i,j) <-> (-i,-j) symmetry:
+    # (0,0) -> 1; i=0, j>0 -> 2*qd^{j^2}; i>0, j in [-R, R] -> 2 * qa^{i^2} * sum_j qd^{j^2} * q2b^{i*j}
+    terms = [mp.mpf(1)]
+    for j in range(1, R + 1):
+        terms.append(2 * qd_sq[j])
+    q2b_i = mp.mpf(1)
+    q2b_inv_i = mp.mpf(1)
+    for i in range(1, R + 1):
+        q2b_i *= q2b
+        q2b_inv_i *= q2b_inv
+        row = qd_sq[0]
+        p_pos = mp.mpf(1)
+        p_neg = mp.mpf(1)
+        for j in range(1, R + 1):
+            p_pos *= q2b_i
+            p_neg *= q2b_inv_i
+            row += qd_sq[j] * (p_pos + p_neg)
+        terms.append(2 * qa_sq[i] * row)
+    return mp.fsum(terms)
 
 
 B5, B1 = inv2(gram(5 * T0)), inv2(gram(T0))
@@ -126,23 +160,26 @@ def main():
     ts = t_star(rf(qstar))
     qs = [mp.mpf(x) for x in ("0.65", "0.70", "0.75", "0.85", "0.90", "0.95")]
     results = {}
+    max_devs_mp = {}
     for p in (1, 2):
         c = ts * lam_s ** p
-        devs = [float(abs(r_geo(c / abs(mp.log(qq)) ** p) - rf(qq)) / rf(qq)) for qq in qs]
-        results[p] = {"c": mp.nstr(c, 10), "max_rel_dev": max(devs),
-                      "devs": [f"{d:.3%}" for d in devs]}
-    v2 = results[1]["max_rel_dev"] > 0.01
+        devs_mp = [abs(r_geo(c / abs(mp.log(qq)) ** p) - rf(qq)) / rf(qq) for qq in qs]
+        mdev = max(devs_mp)
+        max_devs_mp[p] = mdev
+        results[p] = {"c": mp.nstr(c, 10), "max_rel_dev": fmt(mdev),
+                      "devs": [f"{float(d):.3%}" for d in devs_mp]}
+    v2 = max_devs_mp[1] > mp.mpf("0.01")
     check("shape_p1_killed", v2,
           f"t = c/|λ| (c = {results[1]['c']} pinned at q*=0.8): max rel dev "
-          f"{results[1]['max_rel_dev']:.2%} over the 6-point grid — O(1) miss vs the "
+          f"{float(max_devs_mp[1]):.2%} over the 6-point grid — O(1) miss vs the "
           "pre-stated 1% pass bar. KILLED (scope-(a): this shape, alone, as-is)")
-    v3 = results[2]["max_rel_dev"] > 0.01
+    v3 = max_devs_mp[2] > mp.mpf("0.01")
     check("shape_p2_killed", v3,
-          f"t = c/λ² (c = {results[2]['c']}): max rel dev {results[2]['max_rel_dev']:.2%} — "
+          f"t = c/λ² (c = {results[2]['c']}): max rel dev {float(max_devs_mp[2]):.2%} — "
           "O(1) miss. KILLED (scope-(a))")
 
     # V4: the curves genuinely differ in shape (not a tolerance artifact)
-    v4 = results[1]["max_rel_dev"] > 0.10 and results[2]["max_rel_dev"] > 0.10
+    v4 = max_devs_mp[1] > mp.mpf("0.10") and max_devs_mp[2] > mp.mpf("0.10")
     check("shape_mismatch_is_O1", v4,
           "both deviations exceed 10% — the heat family and the Markov family have "
           "genuinely different shapes in the canonical rate variable; the mismatch is "
@@ -156,7 +193,7 @@ def main():
         "pre-stated method and tolerance; no fit; nothing wired): with the anchor q=1 ↔ t=∞ "
         "forced by consistency-1 and the canonical rate λ = ln q from the corpus, the "
         "one-constant dictionaries t = c/|λ|^p (p = 1, 2) pinned at a single point miss the "
-        "overdetermined curve test by 18.9% / 31.1% — O(1), structural. Within this class "
+        f"overdetermined curve test by {float(max_devs_mp[1]):.1%} / {float(max_devs_mp[2]):.1%} — O(1), structural. Within this class "
         "the HEAT family does not realize the Markov deformation. NOT a refutation of the "
         "τ-identification: it REDIRECTS the geometric family to the MODULAR direction "
         "(deform τ₀, not proper time) as the next candidate. The identification remains "
@@ -180,7 +217,7 @@ def main():
         "description": "Bean qou-tq20 tranche 6: q<->heat-time dictionary shape adjudication. "
                        "Anchor q=1 <-> t=inf forced (consistency-1); canonical rate lambda = ln q "
                        "(corpus); reciprocal power-law dictionaries t = c/|lambda|^p (p=1,2) pinned "
-                       "at one point FAIL the overdetermined curve test by 18.9%/31.1% (O(1), "
+                       f"at one point FAIL the overdetermined curve test by {float(max_devs_mp[1]):.1%}/{float(max_devs_mp[2]):.1%} (O(1), "
                        "structural). Heat family does not realize the Markov deformation in this "
                        "class; geometric family redirected to the MODULAR direction. Identification "
                        "stays open. Nothing wired.",

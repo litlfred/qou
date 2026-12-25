@@ -1166,7 +1166,7 @@ theorem kms_hecke_alignment_eq_two_of_ne_zero {R : Type*} [CommRing R] [LinearOr
     linarith
 
 /-- **`q = 1` Haar Traciality Theorem (`Option 5`, Part D):**
-At the classical loop value `δ_TL = -2` (`q = qi = 1`), a scalar modular operator `M_E = ε · I_n`
+At the classical Kauffman loop value `δ_TL = -2` (`q = qi = 1`; vacuum loop `d = −δ_TL = 2`), a scalar modular operator `M_E = ε · I_n`
 (`ε ∈ {+1, -1}`, trivial modular automorphism `σ_{-i} = id`) satisfies unimodularity
 `det(ε · I_n) = ε^n = 1` and trace `Tr(ε · I_n) = n · ε = -2` over `ℤ` **if and only if
 `n = 2` and `ε = -1` (`M_E = -I_2`)**; in contrast, at `n = 3` and `q = qi = 1`,

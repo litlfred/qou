@@ -29,7 +29,7 @@ open QOU.MathlibExt.IwahoriHecke
 
 universe u
 
-variable {R : Type u} [Field R]
+variable {R : Type u} [CommRing R]
 
 /-! ## The type-A Coxeter matrix -/
 
@@ -82,7 +82,7 @@ theorem typeAMatrix_symm (i j : ℕ) : typeAMatrix i j = typeAMatrix j i := by
 
 /-- **The type-A Iwahori–Hecke algebra** at corpus parameter `q`, built at the Iwahori
 parameter `Q = q²` so that the rescaled generators land in the corpus convention. -/
-abbrev TypeAHecke (R : Type u) [Field R] (q : R) : Type u :=
+abbrev TypeAHecke (R : Type u) [CommRing R] (q : R) : Type u :=
   HeckeAlgebra R (q * q) typeAMatrix
 
 /-- The Iwahori-normalised generators of the type-A Hecke algebra. -/
@@ -114,36 +114,36 @@ This is what promotes the arc. -/
 `σ i = q⁻¹ · T i` is the convention bridge; the inverse is read straight off the Hecke
 relation, since `σ² = (q − q⁻¹)σ + 1` says exactly that `σ − (q − q⁻¹)` is a two-sided
 inverse of `σ`. -/
-noncomputable def typeAHeckeGenerators (q : R) (hq : q ≠ 0) :
+noncomputable def typeAHeckeGenerators (q : R) (hq : IsUnit q) :
     HeckeGenerators R (TypeAHecke R q) q where
-  σ := fun i => q⁻¹ • typeAT q i
-  σinv := fun i => q⁻¹ • typeAT q i - algebraMap R (TypeAHecke R q) (q - q⁻¹)
+  σ := fun i => (Ring.inverse q) • typeAT q i
+  σinv := fun i => (Ring.inverse q) • typeAT q i - algebraMap R (TypeAHecke R q) (q - Ring.inverse q)
   hecke := fun i => by
     have := hecke_of_iwahori q hq (typeAT q i) (typeAT_quadratic q i)
     simpa only [Algebra.smul_def, mul_one] using this
   mul_σinv := fun i => by
-    have h : (q⁻¹ • typeAT q i) * (q⁻¹ • typeAT q i)
-        = algebraMap R (TypeAHecke R q) (q - q⁻¹) * (q⁻¹ • typeAT q i) + 1 := by
+    have h : (Ring.inverse q • typeAT q i) * (Ring.inverse q • typeAT q i)
+        = algebraMap R (TypeAHecke R q) (q - Ring.inverse q) * (Ring.inverse q • typeAT q i) + 1 := by
       have := hecke_of_iwahori q hq (typeAT q i) (typeAT_quadratic q i)
       simpa only [Algebra.smul_def, mul_one] using this
     rw [mul_sub, h, Algebra.commutes]
     abel
   σinv_mul := fun i => by
-    have h : (q⁻¹ • typeAT q i) * (q⁻¹ • typeAT q i)
-        = algebraMap R (TypeAHecke R q) (q - q⁻¹) * (q⁻¹ • typeAT q i) + 1 := by
+    have h : (Ring.inverse q • typeAT q i) * (Ring.inverse q • typeAT q i)
+        = algebraMap R (TypeAHecke R q) (q - Ring.inverse q) * (Ring.inverse q • typeAT q i) + 1 := by
       have := hecke_of_iwahori q hq (typeAT q i) (typeAT_quadratic q i)
       simpa only [Algebra.smul_def, mul_one] using this
     rw [sub_mul, h]
     abel
-  braid := fun i => braid_of_scaled q⁻¹ (typeAT q i) (typeAT q (i + 1)) (typeAT_braid q i)
-  far := fun i j hij => far_of_scaled q⁻¹ (typeAT q i) (typeAT q j) (typeAT_far q hij)
+  braid := fun i => braid_of_scaled (Ring.inverse q) (typeAT q i) (typeAT q (i + 1)) (typeAT_braid q i)
+  far := fun i j hij => far_of_scaled (Ring.inverse q) (typeAT q i) (typeAT q j) (typeAT_far q hij)
 
 /-- **The type-A Hecke algebra does not collapse.**
 
 Without this the `HeckeGenerators` instance below would be inhabited but vacuous — every
 theorem the arc transports would hold of the zero ring. The witness is the index
 representation `T_i ↦ q²`, which exists because `typeAMatrix` is symmetric. -/
-instance instNontrivialTypeAHecke (q : R) : Nontrivial (TypeAHecke R q) :=
+instance instNontrivialTypeAHecke [Nontrivial R] (q : R) : Nontrivial (TypeAHecke R q) :=
   nontrivial_of_symm R (q * q) typeAMatrix typeAMatrix_symm
 
 /-! ## What this closes
@@ -153,16 +153,16 @@ happens to carry the relations. Two representative consequences; the rest of the
 composes the same way. -/
 
 /-- Jucys–Murphy elements commute **in the type-A Hecke algebra**. -/
-theorem typeA_jmRaw_comm (q : R) (hq : q ≠ 0) (i k : ℕ) :
+theorem typeA_jmRaw_comm (q : R) (hq : IsUnit q) (i k : ℕ) :
     jmRaw (typeAHeckeGenerators q hq) i * jmRaw (typeAHeckeGenerators q hq) k
       = jmRaw (typeAHeckeGenerators q hq) k * jmRaw (typeAHeckeGenerators q hq) i :=
   jmRaw_comm _ i k
 
 /-- The multiplicative Jucys–Murphy recursion `L_{i+1} = σᵢ Lᵢ σᵢ` in the type-A Hecke
 algebra, with `σ` the genuine rescaled generator. -/
-theorem typeA_jmRaw_succ (q : R) (hq : q ≠ 0) (i : ℕ) :
+theorem typeA_jmRaw_succ (q : R) (hq : IsUnit q) (i : ℕ) :
     jmRaw (typeAHeckeGenerators q hq) (i + 1)
-      = (q⁻¹ • typeAT q i) * jmRaw (typeAHeckeGenerators q hq) i * (q⁻¹ • typeAT q i) :=
+      = (Ring.inverse q • typeAT q i) * jmRaw (typeAHeckeGenerators q hq) i * (Ring.inverse q • typeAT q i) :=
   rfl
 
 end QOU.BraidKnot.Hecke

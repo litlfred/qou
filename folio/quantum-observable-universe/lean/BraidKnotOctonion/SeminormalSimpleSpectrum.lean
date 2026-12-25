@@ -8,7 +8,7 @@ import BraidKnotOctonion.SytContentTuple
 
 Two facts combine here, and neither suffices alone:
 
-* **Ram (1997) Thm 4.1** (`SeminormalRep.seminormalRep_qJM`, proved in `QJucysMurphyEigen`):
+* **Ram (1997) Thm 3.22** (`SeminormalRep.seminormalRep_qJM`, proved in `QJucysMurphyEigen`):
   each `L_k` acts *diagonally* on the SYT basis, with entry `q^{2·cellContent (cellOf T k)}`.
   Diagonal is not separating — a diagonal matrix with a repeated entry has a whole plane of
   eigenvectors, and any subspace of that plane would be invariant.

@@ -1,6 +1,6 @@
 import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion.ContinuousAtReCLiTwoExt
 import QOU.Core.DilogArgumentMaps
 
 /-!

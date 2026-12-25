@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
-import Mathlib.Analysis.Normed.Module.Connected
+import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm
+import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!

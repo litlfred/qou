@@ -55,11 +55,11 @@ variable {R L A G : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 /-- **`hbicomm` from the frame coaction.** -/
 theorem hbicomm_of_coaction (ρ : G →* Module.End R (L →ₗ[R] L))
     (δ : (L →ₗ[R] L) →ₗ[R] A ⊗[R] (L →ₗ[R] L)) (φ : L → A →ₗ[R] R)
-    (hinf : ∀ x w, adActL x w = actBy δ (φ x) w)
+    (hinf : ∀ x w, adActLin x w = actBy δ (φ x) w)
     (hcomod : ∀ T : Module.End R (L →ₗ[R] L), (∀ g, ρ g * T = T * ρ g) →
       δ ∘ₗ T = (LinearMap.lTensor A T) ∘ₗ δ) :
     ∀ T : Module.End R (L →ₗ[R] L), (∀ g, ρ g * T = T * ρ g) →
-      ∀ x w, T (adActL x w) = adActL x (T w) := by
+      ∀ x w, T (adActLin x w) = adActLin x (T w) := by
   intro T hT x w
   rw [hinf, hinf]
   exact LinearMap.congr_fun (comodule_map_comm_actBy δ (φ x) T (hcomod T hT)) w
@@ -67,8 +67,10 @@ theorem hbicomm_of_coaction (ρ : G →* Module.End R (L →ₗ[R] L))
 /-- **`H² = 0` from Weyl's averaging and the frame coaction.** The `hbicomm`
 premise of `h2_vanishes_of_weyl` is replaced by the infinitesimal-action and
 equivariance premises. -/
-theorem h2_vanishes_of_weyl_coaction (B : L ≃ₗ[R] Module.Dual R L)
-    (hinv : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) (hsym : ∀ x y, B x y = B y x)
+theorem h2_vanishes_of_weyl_coaction (B : L → L → R) (hB : IsBilinear B)
+    (Binv : (L → R) → L) (hleft' : ∀ x, Binv (B x) = x)
+    (hright : ∀ f, IsLinearFunctional f → B (Binv f) = f)
+    (hinv : IsAdInvariant B) (hsym : ∀ x y, B x y = B y x)
     (hobs : AdObservable L)
     (ρ : G →* Module.End R (L →ₗ[R] L))
     (I : (G → Module.End R (L →ₗ[R] L)) → Module.End R (L →ₗ[R] L))
@@ -78,13 +80,13 @@ theorem h2_vanishes_of_weyl_coaction (B : L ≃ₗ[R] Module.Dual R L)
     (hcomp : ∀ a b F, I (fun g => a * F g * b) = a * I F * b)
     (hstab : ∀ g, p₀ * ρ g * p₀ = ρ g * p₀)
     (hrange : ∀ w, IsInnerDerivation (p₀ w))
-    (hfix : ∀ w, IsInnerDerivation w → p₀ w = w)
+    (hfix : ∀ w : L →ₗ[R] L, IsInnerDerivation w → p₀ w = w)
     (δ : (L →ₗ[R] L) →ₗ[R] A ⊗[R] (L →ₗ[R] L)) (φ : L → A →ₗ[R] R)
-    (hinf : ∀ x w, adActL x w = actBy δ (φ x) w)
+    (hinf : ∀ x w, adActLin x w = actBy δ (φ x) w)
     (hcomod : ∀ T : Module.End R (L →ₗ[R] L), (∀ g, ρ g * T = T * ρ g) →
       δ ∘ₗ T = (LinearMap.lTensor A T) ∘ₗ δ) :
-    ∀ ω : L →ₗ[R] Module.Dual R L, IsAltCocycle2 ω → IsCoboundary2 ω :=
-  h2_vanishes_of_weyl ρ I p₀ B hinv hsym hobs hnorm hleft hcomp hstab hrange hfix
+    ∀ ω : L → L → R, IsBilinear ω → IsAltCocycle2 ω → IsCoboundary2 ω :=
+  h2_vanishes_of_weyl ρ I p₀ B hB Binv hleft' hright hinv hsym hobs hnorm hleft hcomp hstab hrange hfix
     (hbicomm_of_coaction ρ δ φ hinf hcomod)
 
 end Bicomm

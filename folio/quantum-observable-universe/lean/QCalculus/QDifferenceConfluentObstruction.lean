@@ -160,12 +160,28 @@ theorem normalized_classical_kernel_exists (f : ℕ → ℕ)
   ring
 
 /-- q-integer `[k]_q = Σ_{i<k} qⁱ` (polynomial form — no division, generic). -/
-def qint {K : Type*} [Field K] (q : K) (k : ℕ) : K := ∑ i ∈ range k, q ^ i
+def qint {K : Type*} [CommRing K] (q : K) (k : ℕ) : K := ∑ i ∈ range k, q ^ i
 
 /-- q-factorial `[k]_q! = ∏ [j]_q`. -/
-def qfact {K : Type*} [Field K] (q : K) : ℕ → K
+def qfact {K : Type*} [CommRing K] (q : K) : ℕ → K
   | 0 => 1
   | k + 1 => qint q (k + 1) * qfact q k
+
+/-- **The q-lift over a commutative ring.** If every `[k]_q`, `k ≥ 1`, is a unit, a sequence with
+`f(n+2) = f(n+1) + [n+1]_q·f(n)` satisfies `[n+2]_q·b_{n+2} = b_{n+1} + b_n` for
+`b_n = f_n·([n]_q!)⁻¹`. -/
+theorem qlift_normalized_kernel_exists_ring {R : Type*} [CommRing R] (q : R)
+    (f : ℕ → R) (hq : ∀ k, 1 ≤ k → IsUnit (qint q k))
+    (hrec : ∀ n, f (n + 2) = f (n + 1) + qint q (n + 1) * f n) (n : ℕ) :
+    qint q (n + 2) * (f (n + 2) * Ring.inverse (qfact q (n + 2)))
+      = f (n + 1) * Ring.inverse (qfact q (n + 1)) + f n * Ring.inverse (qfact q n) := by
+  have h2 := Ring.mul_inverse_cancel _ (hq (n + 2) (by omega))
+  have h1 := Ring.mul_inverse_cancel _ (hq (n + 1) (by omega))
+  have e2 : qfact q (n + 2) = qint q (n + 2) * qfact q (n + 1) := rfl
+  have e1 : qfact q (n + 1) = qint q (n + 1) * qfact q n := rfl
+  rw [e2, Ring.mul_inverse_rev, e1, Ring.mul_inverse_rev, hrec n]
+  linear_combination (f (n + 1) + qint q (n + 1) * f n) * Ring.inverse (qfact q n) *
+    Ring.inverse (qint q (n + 1)) * h2 + f n * Ring.inverse (qfact q n) * h1
 
 /-- **The q-lift exists (probe `qlift_kernel_candidate_crosscheck` → proved).**
     Over any field with nonvanishing q-integers, any sequence satisfying the
@@ -182,18 +198,8 @@ theorem qlift_normalized_kernel_exists {K : Type*} [Field K] (q : K)
     (hrec : ∀ n, f (n + 2) = f (n + 1) + qint q (n + 1) * f n) (n : ℕ) :
     qint q (n + 2) * (f (n + 2) / qfact q (n + 2))
       = f (n + 1) / qfact q (n + 1) + f n / qfact q n := by
-  have hfz : ∀ m, qfact q m ≠ 0 := by
-    intro m
-    induction m with
-    | zero => simp [qfact]
-    | succ k ih =>
-        exact mul_ne_zero (hq (k + 1) (Nat.succ_le_succ (Nat.zero_le k))) ih
-  have hf2 : qfact q (n + 2) = qint q (n + 2) * qfact q (n + 1) := rfl
-  have hf1 : qfact q (n + 1) = qint q (n + 1) * qfact q n := rfl
-  rw [← mul_div_assoc, div_add_div _ _ (hfz (n + 1)) (hfz n),
-    div_eq_div_iff (hfz (n + 2)) (mul_ne_zero (hfz (n + 1)) (hfz n)),
-    hrec n, hf2, hf1]
-  ring
+  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
+    qlift_normalized_kernel_exists_ring q f (fun k hk => (hq k hk).isUnit) hrec n
 
 /-! ### Keystone bridge: the binding period is the C1 carrier, factorial-stripped
 

@@ -1,9 +1,9 @@
 {
  "schema": "witness/v1",
- "computedAt": "2026-10-13T11:36:02.993783+00:00",
+ "computedAt": "2026-12-23T00:13:12.525319+00:00",
  "engine": "mpmath",
  "scriptFile": "gamma_gamma_bond_is_pair_independent_probe.py",
- "commitSha": "e43d2617f2eb8c43ce6147ff3b80b6fd25343bed",
+ "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
  "q0Anchor": "proton",
  "q0AnchorReason": "seeded from Q_50_DIGIT_STR; convention D (z = q^3/(q^2+1))",
  "description": "Measures whether the gamma-gamma-selected bond G^3 = (sigma_2 sigma_3^-1)^3 gives a PAIR-DEPENDENT bond factor, and evaluates the Lean-proved chain sign condition b3 = -((f01-1)(f12-1)) on both A=3 chains. Decides Option 1 of qou-brng at the qou-ales / qou-q8vl junction: a pair-INDEPENDENT bond word gives three equal bond factors and can never be sign-mixed. Nothing is tuned; the bond word is fixed by the owner's 2026-09-08 ruling.",
@@ -27,18 +27,18 @@
   "nn": "0.225751859124728963348957023631"
  },
  "pair_spread": {
-  "template_s2": "1.55575381946528542678601601345e-61",
+  "template_s2": "7.77876909732642713393008006723e-62",
   "G3": "0.000446561138279064020870551523395"
  },
  "gamma_gamma_pair_dependent": true,
  "order_dependence_by_block_dim": {
-  "one_dim_total_abs_y_dchi": "8.97080516841315100596097039356e-62",
+  "one_dim_total_abs_y_dchi": "1.79416103368263020119219407871e-62",
   "multi_dim_total_abs_y_dchi": "0.00172902373584473397730994076018",
   "reading": "the pn/np gap is carried ENTIRELY by the >=2-dim blocks; the 1-dim blocks are order-blind, which reconciles this probe with qou-99qc/#7295's altChar order-blindness result"
  },
  "one_sidedness": {
   "pair_symmetry_gap_mu_pn_minus_mu_np": "0.000446561138279064020870551523395",
-  "second_nucleon_rule_worst_gap": "1.55575381946528542678601601345e-61",
+  "second_nucleon_rule_worst_gap": "0.0",
   "reading": "MEASURED: mu depends only on the SECOND nucleon. The mechanism is NOT established -- sigma_3 lies inside block 1, but G^3 also carries sigma_2, adjacent to block 0's sigma_1, so far-commutation does not explain it."
  },
  "chain": {
@@ -68,7 +68,7 @@
   }
  },
  "controls": {
-  "template_vs_z_D_worst": "5.44513836813e-61",
+  "template_vs_z_D_worst": "1.01123998265e-60",
   "mu_pp_G3_vs_step3_1p001058": "2.47454840156e-7"
  },
  "assertions": [
@@ -126,5 +126,6 @@
   }
  ],
  "allPassed": true,
- "elapsed_seconds_note": "wall time is not recorded; it is not a result"
+ "elapsed_seconds_note": "wall time is not recorded; it is not a result",
+ "scriptHash": "31f4479e6ee1"
 }

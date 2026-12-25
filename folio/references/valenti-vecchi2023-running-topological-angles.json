@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "valenti-vecchi2023-running-topological-angles",
+  "type": "article-journal",
+  "title": "Perturbative running of the topological angles",
+  "author": [
+    {
+      "family": "Valenti",
+      "given": "Alessandro"
+    },
+    {
+      "family": "Vecchi",
+      "given": "Luca"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "volume": "2023",
+  "issue": "01",
+  "page": "131",
+  "DOI": "10.1007/JHEP01(2023)131",
+  "URL": "https://arxiv.org/abs/2210.09328",
+  "note": "arXiv:2210.09328. ACCESS: arXiv open page; arXiv licence CC BY 4.0 (open licence; a snapshot is allowed if a result is later relied on), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2210.09328 (curl) and the arXiv API: title, authors, year, arXiv number and DOI as shown on the arXiv page (arXiv v1 2022); volume, issue and article number read from the DOI string. Depth: abstract only (v2). Verdict: in renormalisable theories topological angles get an additive beta function no earlier than two loops, fixed by one model-independent coefficient. Bears on loop_shift_jarlskog_suppressed (no one-loop running). Not used by QOU; nothing wired."
+}

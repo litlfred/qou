@@ -20,8 +20,9 @@ such points. So the uniform limit fails for every target `c`
 
 The argument never evaluates `log 0` or `0⁻¹`: it uses only points where `D_n(q) ≠ 0`.
 
-What survives is the limit off the resonances, stated as the conjecture
-`OffResonanceArchimedeanLimit` below (no instance; the class is the conjecture).
+What survives is the limit off the resonances, stated as the class
+`OffResonanceArchimedeanLimit` below and proved in
+`ArchimedeanLimitAboveOne/OffResonanceLimit.lean` (`offResonanceArchimedeanLimit`).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
@@ -193,17 +194,16 @@ theorem no_uniformFaddeevLimit_of_one_lt {x : ℝ} (hx : 1 < x) :
 noncomputable def reLiTwoAboveOne (x : ℝ) : ℝ :=
   Real.pi ^ 2 / 3 - Real.log x ^ 2 / 2 - LiTwo x⁻¹
 
-/-- **Conjecture (off-resonance Faddeev limit above `1`).** For `x > 1` and `η > 0`,
+/-- **Off-resonance Faddeev limit above `1`** (the statement; proved in
+    `offResonanceArchimedeanLimit`). For `x > 1` and `η > 0`,
     the rescaled log partial product tends to `Re Li₂(x)` uniformly over the scaling
     window restricted to `q` whose grid `x qᵏ` keeps a relative distance `η (1 - q)`
     from the resonance `x qᵏ = 1`.
 
     This is what survives `no_uniformFaddeevLimit_of_one_lt`: the uniform limit fails
-    only because of the resonances, and this statement removes them. No instance is
-    given; the class is the conjecture (§3b). Proof route recorded in
-    `docs/audits/2026-12-07-archimedean-limit-above-one.md`: split the product at the
-    resonance index, write `1 - x qᵏ = -x qᵏ (1 - x⁻¹ q⁻ᵏ)`, and reduce both halves
-    to offset forms `∏ (1 - q^(j + θ))` of the proved shifted limit at `x = 1`. -/
+    only because of the resonances, and this statement removes them. The proof splits
+    the product at the resonance index and writes both halves with arguments below `1`;
+    see `docs/audits/2026-12-07-archimedean-limit-above-one.md`. -/
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 class OffResonanceArchimedeanLimit (x η : ℝ) : Prop where
   /-- The off-resonance uniform limit. -/

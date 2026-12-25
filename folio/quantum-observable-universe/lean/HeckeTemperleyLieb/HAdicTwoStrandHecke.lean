@@ -57,13 +57,13 @@ end Generic
 
 section HAdic
 
-variable (A : Type*) [Field A] [CharZero A]
+variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
 /-- `q = e^{h/2}` as a formal power series in `h`. -/
-noncomputable def qh : PowerSeries A := rescale (2⁻¹ : A) (exp A)
+noncomputable def qh : PowerSeries A := rescale (algebraMap ℚ A 2⁻¹) (exp A)
 
 /-- `q⁻¹ = e^{−h/2}` as a formal power series in `h`. -/
-noncomputable def qhInv : PowerSeries A := rescale (2⁻¹ : A) (evalNegHom (exp A))
+noncomputable def qhInv : PowerSeries A := rescale (algebraMap ℚ A 2⁻¹) (evalNegHom (exp A))
 
 /-- `e^{h/2} · e^{−h/2} = 1` in `A⟦h⟧`. -/
 theorem qh_mul_qhInv : qh A * qhInv A = 1 := by
@@ -71,16 +71,24 @@ theorem qh_mul_qhInv : qh A * qhInv A = 1 := by
   rw [← map_mul, exp_mul_exp_neg_eq_one, map_one]
 
 /-- `cosh(h/2)`. -/
-noncomputable def coshH : PowerSeries A := (2⁻¹ : A) • (qh A + qhInv A)
+noncomputable def coshH : PowerSeries A := (algebraMap ℚ A 2⁻¹) • (qh A + qhInv A)
 
 /-- `sinh(h/2)`. -/
-noncomputable def sinhH : PowerSeries A := (2⁻¹ : A) • (qh A - qhInv A)
+noncomputable def sinhH : PowerSeries A := (algebraMap ℚ A 2⁻¹) • (qh A - qhInv A)
 
 theorem coshH_add_sinhH : coshH A + sinhH A = qh A := by
-  unfold coshH sinhH; module
+  have h : algebraMap ℚ A 2⁻¹ + algebraMap ℚ A 2⁻¹ = 1 := by
+    rw [← map_add, show (2⁻¹ : ℚ) + 2⁻¹ = 1 by norm_num, map_one]
+  unfold coshH sinhH
+  rw [← smul_add, show qh A + qhInv A + (qh A - qhInv A) = qh A + qh A by abel, smul_add, ← add_smul, h,
+    one_smul]
 
 theorem coshH_sub_sinhH : coshH A - sinhH A = qhInv A := by
-  unfold coshH sinhH; module
+  have h : algebraMap ℚ A 2⁻¹ + algebraMap ℚ A 2⁻¹ = 1 := by
+    rw [← map_add, show (2⁻¹ : ℚ) + 2⁻¹ = 1 by norm_num, map_one]
+  unfold coshH sinhH
+  rw [← smul_sub, show qh A + qhInv A - (qh A - qhInv A) = qhInv A + qhInv A by abel, smul_add,
+    ← add_smul, h, one_smul]
 
 /-- **The two-strand h-adic Hecke relation.** For an involution `s` in an `A⟦h⟧`-algebra,
 `σ = sinh(h/2) + cosh(h/2) s` satisfies `(σ − q)(σ + q⁻¹) = 0` with `q = e^{h/2}` and

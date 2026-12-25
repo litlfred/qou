@@ -36,6 +36,7 @@ export default conjecture({
     "flavor",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: QOU.StandardModel.CkmCyclicSelectionRuleTexture.cyclic_spurion_bridge_gives_common_texture." },
     {
       kind: "status",
       date: "2026-12-18",

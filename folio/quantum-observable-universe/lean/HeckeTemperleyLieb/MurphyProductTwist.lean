@@ -16,7 +16,7 @@ acts on the seminormal representation `ρ_μ` of every Young diagram `μ` with `
 the **scalar** `q^{2 c(μ)}`, where `c(μ) = Σ_{□ ∈ μ} content(□)` (`seminormalRep_murphyProd`).
 
 Ingredients, both already proved in this library:
-* `seminormalRep_qJM` (Ram 1997, Thm 4.1, proved here): `L_k` is diagonal with entry
+* `seminormalRep_qJM` (Ram 1997, Thm 3.22, proved here): `L_k` is diagonal with entry
   `q^{2·content}` at the cell holding the value `k + 1`;
 * `sum_cellOf_range`: summing over the values sweeps every cell once, so the total is the
   same for every tableau.

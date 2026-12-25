@@ -26,7 +26,7 @@ included, with no identification chosen to match).
    this is Pauli's `4C + 1 = n²` with `C = j(j+1)` read off the Hecke side:
    the content sum is the exponent of the full-twist eigenvalue on the Specht
    module `S^λ` of `H_k(q)`: the full twist `Δ² = L_0 ⋯ L_{k-1}` acts there by the scalar
-   `q^{2c(λ)}` (`murphyProd_twoRow_pauli`, built on Ram's Thm 4.1 as proved in
+   `q^{2c(λ)}` (`murphyProd_twoRow_pauli`, built on Ram's Thm 3.22 as proved in
    `HeckeTemperleyLieb.QJucysMurphyEigen`).  The exponent is an integer, so it
    is **independent of `q`**: no deformation of `n²`.
 2. *Every `n ≥ 1` occurs*, even `n` included: `λ = (n - 1, 0)` gives `n²`.

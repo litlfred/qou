@@ -10,7 +10,8 @@ Bean `qou-3fdg`, audit §17l.
 
 `PentagonObstruction.lean` leaves two named `Prop`s, `PentagonLiftVanishes E d` and
 `FurushoGroupStep E d`. This file proves both of them, and `ObstructionVanishesAt E d`, for every
-`d ≥ 3`, from one input: some field `K ⊇ ℚ` carrying group-like `K`-associators for `E` modulo
+`d ≥ 3`, from one input: some nontrivial commutative `ℚ`-algebra `K` carrying group-like
+`K`-associators for `E` modulo
 every `N ≥ 2` (`GroupLikeKAssociatorTower K E`). Nothing ties those `K`-associators to `Φ`.
 
 * `levelInv_of_assocU4`: for `d ≥ 3`, a rational associator `Φ` modulo degree `d`, group-like
@@ -59,13 +60,13 @@ open TensorProduct
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-! ### 1. The level invariant for an arbitrary associator modulo `d` -/
 
 /-- **The level invariant holds for every rational associator modulo `d ≥ 3`** (for `E d`),
 given the `K`-tower. -/
-theorem levelInv_of_assocU4 {E : ℕ → F2} (hE : ExpFamily E)
+theorem levelInv_of_assocU4 [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {d : ℕ} (hd : 3 ≤ d) {Φ : F2}
     (hA : AssocU4 d (E d) Φ) (hG : GL d Φ) : LevelInv K E d Φ := by
   have key : ∀ j, 3 ≤ j → j ≤ d → LevelInv K E j Φ := by
@@ -86,7 +87,7 @@ for the level-`d` exponential `E d`, group-like modulo `FF2 d`, has a correction
 with `Φ + x` an associator modulo `d + 1` for the level-`(d + 1)` exponential `E (d + 1)`,
 group-like modulo `FF2 (d + 1)`. Conditional on the tower. For `E = expHalfTrunc` (both levels
 use `exp(X/2)` exactly) this is the statement Drinfeld's descent needs at degree `d`. -/
-theorem exists_lift_of_tower {E : ℕ → F2} (hE : ExpFamily E)
+theorem exists_lift_of_tower [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {d : ℕ} (hd : 3 ≤ d) {Φ : F2}
     (hA : AssocU4 d (E d) Φ) (hG : GL d Φ) :
     ∃ x ∈ FF d, AssocU4 (d + 1) (E (d + 1)) (Φ + x) ∧ GL (d + 1) (Φ + x) := by
@@ -102,7 +103,7 @@ the three statements are those for `E d`. -/
 
 /-- **Furusho's group-level step, from any `K`-associator tower**, for every `d ≥ 3`, with the
 exponential `E (d + 1)`. -/
-theorem furushoGroupStep_of_tower {E : ℕ → F2} (hE : ExpFamily E)
+theorem furushoGroupStep_of_tower [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {d : ℕ} (hd : 3 ≤ d) :
     FurushoGroupStep (E (d + 1)) d := by
   intro Φ hA hG hp
@@ -113,7 +114,7 @@ theorem furushoGroupStep_of_tower {E : ℕ → F2} (hE : ExpFamily E)
 /-- **The one-degree lifting obstruction vanishes, from any `K`-associator tower**, for every
 `d ≥ 3` and every rational associator `Φ` modulo `d` (not only the ones built from the tower),
 with the exponential `E (d + 1)`. -/
-theorem obstructionVanishesAt_of_tower {E : ℕ → F2} (hE : ExpFamily E)
+theorem obstructionVanishesAt_of_tower [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {d : ℕ} (hd : 3 ≤ d) :
     ObstructionVanishesAt (E (d + 1)) d := by
   intro Φ hA hG
@@ -122,7 +123,7 @@ theorem obstructionVanishesAt_of_tower {E : ℕ → F2} (hE : ExpFamily E)
   exact (lift_iff_obsLin (by omega) (hE.const (d + 1) (by omega)) hA.const).1 ⟨x, hx, ha, hg⟩
 
 /-- The pentagon part, from any `K`-associator tower, for every `d ≥ 3`. -/
-theorem pentagonLiftVanishes_of_tower {E : ℕ → F2} (hE : ExpFamily E)
+theorem pentagonLiftVanishes_of_tower [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) {d : ℕ} (hd : 3 ≤ d) :
     PentagonLiftVanishes (E (d + 1)) d :=
   ((obstructionVanishesAt_iff (hE.const (d + 1) (by omega)) hd).1
@@ -143,8 +144,8 @@ theorem GLK_one (m : ℕ) : GLK K m (1 : K ⊗[ℚ] F2) := by
   convert zero_mem (FF2K K m)
   exact sub_eq_zero.mpr (one_mul (M := K ⊗[ℚ] (F2 ⊗[ℚ] F2)) 1).symm
 
-/-- **For `E = 1` the `K`-associator tower is inhabited**, by the constant `1`, over any field
-`K ⊇ ℚ` (the constant family `fun _ => 1`). -/
+/-- **For `E = 1` the `K`-associator tower is inhabited**, by the constant `1`, over any commutative
+`ℚ`-algebra `K` (the constant family `fun _ => 1`). -/
 theorem groupLikeKAssociatorTower_one : GroupLikeKAssociatorTower K (fun _ => (1 : F2)) :=
   ⟨fun N _ => ⟨1, assocK_one N, GLK_one N⟩⟩
 

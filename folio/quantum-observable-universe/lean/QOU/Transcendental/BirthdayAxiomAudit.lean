@@ -39,7 +39,7 @@ instance (priority := 100) BirthdayField.toRingBirthday (K : Type u) [BirthdayFi
   birthday_one := BirthdayField.birthday_one
   birthday_neg := BirthdayField.birthday_neg
   birthday_add_le := BirthdayField.birthday_add_le
-  birthday_midpoint_le m x y hm := by
+  birthday_midpoint_le m x y hx hy hm := by
     have h2pos : (0 : K) < 2 := by
       have h01 : (0 : K) < 1 := zero_lt_one
       linarith
@@ -48,7 +48,7 @@ instance (priority := 100) BirthdayField.toRingBirthday (K : Type u) [BirthdayFi
       apply (eq_div_iff h2ne).mpr
       exact hm
     rw [hmeq]
-    exact BirthdayField.birthday_avg_le x y
+    exact BirthdayField.birthday_avg_le x y hx hy
 
 instance (priority := 100) BirthdayFaithful.toNaturalBirthdayFaithful
     (K : Type u) [BirthdayField K] [BirthdayFaithful K] :

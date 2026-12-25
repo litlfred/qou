@@ -627,6 +627,39 @@ def main() -> None:
     wb.add_data("fsc1_torus_selection_and_single_curl_shift", fsc1["payload"])
     wb.add_data("fsc2_s5_hodge_reynolds_and_period_share", fsc2["payload"])
     wb.add_data("fsc3_dyson_all_orders_resummation", fsc3["payload"])
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (2026-12-25): published experimental metrology recorded strictly for zero-fit comparison; NEVER fitted.",
+            "benchmarks": {
+                "alpha_em_inv_0_CODATA2022": {
+                    "value": "137.035999177",
+                    "uncertainty": "0.000000021",
+                    "unit": "dimensionless",
+                    "citation": "CODATA 2022 (Tiesinga et al., NIST)",
+                },
+                "alpha_em_inv_0_Rb2020": {
+                    "value": "137.035999206",
+                    "uncertainty": "0.000000011",
+                    "unit": "dimensionless",
+                    "citation": "Morel et al., Nature 588 (2020) 61 (LKB Rb-87 atom-recoil)",
+                },
+                "alpha_em_inv_0_Cs2018": {
+                    "value": "137.035999046",
+                    "uncertainty": "0.000000027",
+                    "unit": "dimensionless",
+                    "citation": "Parker et al., Science 360 (2018) 191 (Cs-133 atom-recoil)",
+                },
+                "alpha_em_inv_0_Fan2023_ae": {
+                    "value": "137.035999166",
+                    "uncertainty": "0.000000015",
+                    "unit": "dimensionless",
+                    "citation": "Fan et al., PRL 130 (2023) 071801 (Northwestern Penning trap a_e)",
+                },
+            },
+        },
+    )
 
     out_path = wb.save(
         {

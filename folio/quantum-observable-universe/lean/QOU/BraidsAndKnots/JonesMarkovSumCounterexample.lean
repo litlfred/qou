@@ -9,7 +9,7 @@ axiom JonesMarkovCoefficient_sum_eq_one :
     (∑ lam ∈ partitions_as_finset n, JonesMarkovCoefficient lam q) = 1
 ```
 
-cited to Wenzl 1988 Lemma 3.2 (the central-element normalisation). **The
+cited to Wenzl 1988 Theorem 3.6 (the central-element normalisation). **The
 proposition is false**, and this module proves its negation rather than
 deriving `False` from the axiom, so the result survives the axiom's deletion
 and blocks the statement from being restated.
@@ -26,7 +26,7 @@ the sum is `0`, not `1`.
 
 ## What the real normalisation is, and what this does NOT establish
 
-Wenzl's Lemma 3.2 is a statement about a *normalised* trace, where the weights
+Wenzl's Theorem 3.6 is a statement about a *normalised* trace, where the weights
 enter against their dimensions — `Σ_λ y_λ · d_λ`, not the bare `Σ_λ y_λ`. Two
 further mismatches are visible in the formalisation and are worth recording
 because they are independent of the `q = 1` collapse:
@@ -45,7 +45,7 @@ false. It does **not** supply the corrected statement; naming the right
 normalisation is a separate question and is deliberately left open rather than
 guessed at.
 
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6
 -/
 import QOU.BraidsAndKnots.MarkovTrace
 

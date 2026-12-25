@@ -1,7 +1,8 @@
 import QCalculus.QDifferenceConfluentObstruction
+import QOU.Core.RingInverse
 
 /-!
-# Per-`n` balanced moment fibre algebra over a generic field
+# Per-`n` balanced moment fibre algebra over a commutative ring
 
 Purely algebraic fibre half of the balanced q-Borel normalizer
 
@@ -18,12 +19,12 @@ behind the analytic boundary in
 ## Main results
 
 * `pow_mul_qint_inv` / `pow_choose_mul_qfact_inv` — bar transform of `[k+1]_q`
-  and `[m]_q!` over any `[Field K]`.
+  and `[m]_q!` over any commutative ring.
 * `balancedNormalizer_inv` — bar-invariance `N^bal_{v⁻¹}(n) = N^bal_v(n)`.
 * `sq_balancedNormalizer` — polynomial square identity
-  `N^bal(n)² = [n-1]_{v²}! · [n-1]_{(v²)⁻¹}!`.
+  `N^bal(n)² = [n-1]_{v²}! · [n-1]_{v⁻²}!`.
 * `balancedNormalizer_succ` — positive-kernel factorization
-  `N^bal(k+1) = [k]_{(v²)⁻¹}! · v^{C(k,2)}`.
+  `N^bal(k+1) = [k]_{v⁻²}! · v^{C(k,2)}`.
 * `qint_one`, `qfact_one`, `balancedNormalizer_one` — classical Specialization
   at `v = 1`.
 * `sum_c2_closed_form`, `sum_c2_closed_form_of_one_le` — exact rational sum
@@ -41,86 +42,84 @@ namespace QOU.Archimedean.BalancedMomentConfluence
 open Finset
 open QOU.Mass.QDifferenceConfluentObstruction (qint qfact)
 
-/-! ## Fibre algebra (generic field — §7c: no `ℝ`, no ordering) -/
+/-! ## Fibre algebra (any commutative ring, `v` a unit) -/
 
 section Fibre
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Bar transform of the quantum integer.**
-`q^k · [k+1]_{q⁻¹} = [k+1]_q` — the reflection `i ↦ k − i` of the
-geometric sum, exact over any field with `q ≠ 0`. -/
-theorem pow_mul_qint_inv (q : K) (hq : q ≠ 0) (k : ℕ) :
-    q ^ k * qint q⁻¹ (k + 1) = qint q (k + 1) := by
+`q^k · [k+1]_p = [k+1]_q` for `p` inverse to `q`: the reflection `i ↦ k − i` of the
+geometric sum. -/
+theorem pow_mul_qint_inv {q p : K} (h : q * p = 1) (k : ℕ) :
+    q ^ k * qint p (k + 1) = qint q (k + 1) := by
   simp only [qint]
   rw [← Finset.sum_range_reflect (fun j => q ^ j) (k + 1), Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
-  rw [Finset.mem_range, Nat.lt_succ_iff] at hi
-  rw [inv_pow, Nat.add_sub_cancel, pow_sub₀ q hq hi]
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
+  rw [show i + j + 1 - 1 - i = j by omega, pow_add, mul_right_comm, ← mul_pow, h, one_pow, one_mul]
 
 /-- **Bar transform of the q-factorial.**
-`q^{C(m,2)} · [m]_{q⁻¹}! = [m]_q!` (`C(m,2) = m(m−1)/2 = Nat.choose m 2`):
+`q^{C(m,2)} · [m]_p! = [m]_q!` for `p` inverse to `q` (`C(m,2) = m(m−1)/2 = Nat.choose m 2`):
 the probe's exact identity `N_q(n) = q^{(n−1)(n−2)/2}·N_{q⁻¹}(n)` in
 multiplied (division-free) form. -/
-theorem pow_choose_mul_qfact_inv (q : K) (hq : q ≠ 0) (m : ℕ) :
-    q ^ (m.choose 2) * qfact q⁻¹ m = qfact q m := by
+theorem pow_choose_mul_qfact_inv {q p : K} (h : q * p = 1) (m : ℕ) :
+    q ^ (m.choose 2) * qfact p m = qfact q m := by
   induction m with
   | zero => simp [qfact]
   | succ m ih =>
       have hchoose : (m + 1).choose 2 = m + m.choose 2 := by
         rw [Nat.choose_succ_succ, Nat.choose_one_right]
-      calc q ^ ((m + 1).choose 2) * qfact q⁻¹ (m + 1)
-          = (q ^ m * qint q⁻¹ (m + 1)) * (q ^ (m.choose 2) * qfact q⁻¹ m) := by
-            rw [hchoose, pow_add,
-              show qfact q⁻¹ (m + 1) = qint q⁻¹ (m + 1) * qfact q⁻¹ m from rfl]
-            ring
-        _ = qint q (m + 1) * qfact q m := by
-            rw [pow_mul_qint_inv q hq m, ih]
-        _ = qfact q (m + 1) := rfl
+      rw [hchoose, pow_add, show qfact p (m + 1) = qint p (m + 1) * qfact p m from rfl,
+        show qfact q (m + 1) = qint q (m + 1) * qfact q m from rfl, ← ih,
+        ← pow_mul_qint_inv h m]
+      ring
 
 /-- **The balanced q-Borel normalizer in the half-variable** `v = q^{1/2}`:
 `N^bal(n) = v^{−C(n−1,2)} · [n−1]_{v²}!`. For `v² = q` this is the integer-power
 realization of `q^{−(n−1)(n−2)/4}·[n−1]_q!`. -/
-def balancedNormalizer (v : K) (n : ℕ) : K :=
-  (v ^ ((n - 1).choose 2))⁻¹ * qfact (v ^ 2) (n - 1)
+noncomputable def balancedNormalizer (v : K) (n : ℕ) : K :=
+  Ring.inverse v ^ ((n - 1).choose 2) * qfact (v ^ 2) (n - 1)
+
+/-- **The exact positive-kernel split** (probe C4d):
+`N^bal(k+1) = [k]_{v⁻²}! · v^{C(k,2)}`. -/
+theorem balancedNormalizer_succ (v : K) (hv : IsUnit v) (k : ℕ) :
+    balancedNormalizer v (k + 1)
+      = qfact (Ring.inverse v ^ 2) k * v ^ (k.choose 2) := by
+  have h := Ring.mul_inverse_cancel v hv
+  have hb := pow_choose_mul_qfact_inv (q := v ^ 2) (p := Ring.inverse v ^ 2)
+    (by rw [← mul_pow, h, one_pow]) k
+  have hc : v ^ k.choose 2 * Ring.inverse v ^ k.choose 2 = 1 := by rw [← mul_pow, h, one_pow]
+  unfold balancedNormalizer
+  rw [Nat.add_sub_cancel, ← hb, ← pow_mul, two_mul, pow_add]
+  linear_combination v ^ k.choose 2 * qfact (Ring.inverse v ^ 2) k * hc
 
 /-- **Bar-invariance of the balanced normalizer:** `N^bal_{v⁻¹}(n) = N^bal_v(n)`. -/
-theorem balancedNormalizer_inv (v : K) (hv : v ≠ 0) (n : ℕ) :
-    balancedNormalizer v⁻¹ n = balancedNormalizer v n := by
-  have hv2 : (v ^ 2 : K) ≠ 0 := pow_ne_zero _ hv
-  have hb := pow_choose_mul_qfact_inv (v ^ 2) hv2 (n - 1)
-  unfold balancedNormalizer
-  simp only [inv_pow, inv_inv]
-  rw [← hb, ← pow_mul, two_mul, pow_add]
-  field_simp
+theorem balancedNormalizer_inv (v : K) (hv : IsUnit v) (n : ℕ) :
+    balancedNormalizer (Ring.inverse v) n = balancedNormalizer v n := by
+  have h := balancedNormalizer_succ v hv (n - 1)
+  have e : Ring.inverse (Ring.inverse v) = v := QOU.Core.RingInverse.inverse_inverse_of_isUnit hv
+  simp only [balancedNormalizer, Nat.add_sub_cancel] at h ⊢
+  rw [h, e, mul_comm]
 
 /-- **Geometric-mean (squared) factorization** (probe C1b):
 `N^bal(n)² = [n−1]_{q}! · [n−1]_{q⁻¹}!` at `q = v²`. -/
-theorem sq_balancedNormalizer (v : K) (hv : v ≠ 0) (n : ℕ) :
+theorem sq_balancedNormalizer (v : K) (hv : IsUnit v) (n : ℕ) :
     balancedNormalizer v n ^ 2
-      = qfact (v ^ 2) (n - 1) * qfact ((v ^ 2)⁻¹) (n - 1) := by
-  have hv2 : (v ^ 2 : K) ≠ 0 := pow_ne_zero _ hv
-  have hb := pow_choose_mul_qfact_inv (v ^ 2) hv2 (n - 1)
-  unfold balancedNormalizer
-  rw [← hb, ← pow_mul, two_mul, pow_add]
-  field_simp
+      = qfact (v ^ 2) (n - 1) * qfact (Ring.inverse v ^ 2) (n - 1) := by
+  have h := balancedNormalizer_succ v hv (n - 1)
+  have hc : v ^ (n - 1).choose 2 * Ring.inverse v ^ (n - 1).choose 2 = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel v hv, one_pow]
+  simp only [balancedNormalizer, Nat.add_sub_cancel] at h ⊢
+  rw [sq]
+  nth_rewrite 2 [h]
+  linear_combination qfact (v ^ 2) (n - 1) * qfact (Ring.inverse v ^ 2) (n - 1) * hc
 
-/-- **The exact positive-kernel split** (probe C4d):
-`N^bal(k+1) = [k]_{(v²)⁻¹}! · v^{C(k,2)}`. -/
-theorem balancedNormalizer_succ (v : K) (hv : v ≠ 0) (k : ℕ) :
-    balancedNormalizer v (k + 1)
-      = qfact ((v ^ 2)⁻¹) k * v ^ (k.choose 2) := by
-  have hv2 : (v ^ 2 : K) ≠ 0 := pow_ne_zero _ hv
-  have hb := pow_choose_mul_qfact_inv (v ^ 2) hv2 k
-  unfold balancedNormalizer
-  rw [Nat.add_sub_cancel, ← hb, ← pow_mul, two_mul, pow_add]
-  field_simp
-
-/-- Evaluation of `[k]_1` over any field. -/
+/-- Evaluation of `[k]_1` over any commutative ring. -/
 @[simp] theorem qint_one (k : ℕ) : qint (1 : K) k = (k : K) := by
   simp [qint]
 
-/-- Evaluation of `[m]_1!` over any field. -/
+/-- Evaluation of `[m]_1!` over any commutative ring. -/
 @[simp] theorem qfact_one (m : ℕ) : qfact (1 : K) m = (m.factorial : K) := by
   induction m with
   | zero => simp [qfact]

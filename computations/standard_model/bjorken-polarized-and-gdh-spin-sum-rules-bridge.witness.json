@@ -1,0 +1,276 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T04:16:49.271970+00:00",
+  "commitSha": "28ed224ba9111866dc54ee1fb764dcbf3054a117",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_exact_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 7 Stage-T2 Wave-36 identities"
+    },
+    {
+      "name": "gdh_alpha_free_neutron_to_proton_ratio_105dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "BjorkenPolarizedAndGDHSpinSumRulesBridge.gdh_alpha_free_neutron_to_proton_ratio"
+    },
+    {
+      "name": "gdh_proton_sum_rule_both_arms_within_1sigma_MAMI_ELSA",
+      "computed": "0.821015761493",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "GDH proton sum rule vs MAMI/ELSA (212 +/- 6 +/- 16 ub)"
+    },
+    {
+      "name": "bjorken_4loop_all_4_dis_benchmarks_within_0p8sigma",
+      "computed": "0.708255944465",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.8",
+      "source": "4L BCK Bjorken sum rule across JLab EG1b, COMPASS, SLAC E154, and SMC"
+    },
+    {
+      "name": "proton_spin_sign_flip_and_isovector_strict_positivity_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BjorkenPolarizedAndGDHSpinSumRulesBridge.proton_spin_unique_zero_crossing"
+    },
+    {
+      "name": "burkert_ioffe_f0_500_zero_crossing_within_0p5sigma_JLab_CLAS",
+      "computed": "0.203173469423",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Burkert-Ioffe VMD proton zero crossing Q_0^2 vs JLab CLAS (0.21 +/- 0.03 GeV^2)"
+    },
+    {
+      "name": "flint_115dps_vs_mpmath_105dps_crosscheck",
+      "computed": "3.98553902580458284806464e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 115-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 73,
+  "computation": "bjorken-polarized-and-gdh-spin-sum-rules-bridge",
+  "scriptFile": "bjorken_polarized_and_gdh_spin_sum_rules_probe.py",
+  "scriptHash": "c4a7addcf93c",
+  "scriptCommitSha": "28ed224ba9111866dc54ee1fb764dcbf3054a117",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bjorken_polarized_and_gdh_spin_sum_rules_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bjorken_polarized_and_gdh_spin_sum_rules_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.BjorkenPolarizedAndGDHSpinSumRulesBridge",
+  "precision": {
+    "flint_dps": 115,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "3.98553902580458284806464e-103",
+    "max_gdh_ratio_rel_residual": "0",
+    "elapsed_ms": 454
+  },
+  "sympy_stage_t2_defects": {
+    "gdh_alpha_free_ratio_defect": "0",
+    "anomalous_moment_kV_kS_factorization_defect": "0",
+    "bjorken_isovector_projection_defect": "0",
+    "ellis_jaffe_isoscalar_sum_defect": "0",
+    "burkert_ioffe_gdh_slope_defect": "0",
+    "burkert_ioffe_dis_asymptote_defect": "0",
+    "burkert_ioffe_zero_crossing_defect": "0"
+  },
+  "upstream_qou_zero_fit_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha_0_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "gA_borromean_m3_bare": "1.26562077927554498136552948456125251855308742129327518112786393186741717114450695327",
+    "gA_borromean_m3_dressed": "1.269451867011470271477243132896450365810021747476119259002670039968972005496728242754",
+    "mu_p_QOU_2body_pion_cloud_nm": "2.762767412202831191583025762940022648961179226477715627897357205148843655309431047783",
+    "mu_n_QOU_2body_pion_cloud_nm": "-1.879261634119604843987850880050129321330768117869994629901102949332228514925034468639"
+  },
+  "gdh_real_photon_spin_sum_rule_85dps": {
+    "QOU_FormC_alpha_plus_CODATA_kappa": {
+      "kappa_p": "1.792847344630000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kappa_n": "-1.913042730000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kappa_V": "3.70589007463000000000000",
+      "kappa_S": "-0.120195385370000000000000",
+      "I_GDH_p_mag_ub": "204.7844801967701400854362085409610644374246996432860871163925287308214201484657491930",
+      "I_GDH_n_mag_ub": "232.5215991674406232659033278601830798879485225675368366491187982702583839126480407450",
+      "ratio_GDH_n_over_p": "1.135445415316721608173948149727423603775886707850568112251048056757948548553488808602",
+      "alpha_free_ratio_rel_residual": "0e-102",
+      "pull_I_GDH_p_vs_MAMI_ELSA_sigma": "-0.422256542792",
+      "low_Q2_slope_proton_GeV_inv2": "0.4563930710226476562518699041614085731608033586856310567952014739003447345202916531856",
+      "low_Q2_slope_isovector_pn_GeV_inv2": "0.06324595357253367215134910049225208655029359882994078209174115415620716580420765123577"
+    },
+    "QOU_FormC_alpha_plus_QOU_2body_pion_cloud_kappa": {
+      "kappa_p": "1.762767412202831191583025762940022648961179226477715627897357205148843655309431047783",
+      "kappa_n": "-1.879261634119604843987850880050129321330768117869994629901102949332228514925034468639",
+      "kappa_V": "3.64202904632243603557088",
+      "kappa_S": "-0.116494221916773652404825",
+      "I_GDH_p_mag_ub": "197.9704826676083294467308397121309066037466560486513210691276017422444012676049282118",
+      "I_GDH_n_mag_ub": "224.3822275009380300823310962890761488634561117015830289820339316097084358056466795231",
+      "ratio_GDH_n_over_p": "1.133412539472740072587984202000161926871508477058380083898920596009104805627857349614",
+      "alpha_free_ratio_rel_residual": "0e-102",
+      "pull_I_GDH_p_vs_MAMI_ELSA_sigma": "-0.821015761493",
+      "low_Q2_slope_proton_GeV_inv2": "0.4412070507964726230666596120094991576985325251266233366689836447714926779306714699791",
+      "low_Q2_slope_isovector_pn_GeV_inv2": "0.06024211458243288017364709428432367751838296612971217924820556367975546125342489992643"
+    }
+  },
+  "bjorken_4loop_bck_ladder_85dps": {
+    "Q2_1p5": {
+      "Q2_GeV2": "1.5",
+      "alpha_s_nf3": "0.3931978523309751145894866863280704229997653528134961214081228599651702863909262868376",
+      "C_NS_3L": "0.7790757606720133531491171603527665761478443761451812479278304773991074972846116928043",
+      "C_NS_4L": "0.7359497639362496398967314754414760989942711583924625013210973290800335665042202883979",
+      "Gamma1_pn_4L_m3_bare": "0.1552388856234416065957250832688758106643404011402402495642602521787654480887470955162",
+      "Gamma1_pn_4L_m3_dressed": "0.1557088003092538196551575399642422111197227243297573957538764482176727068849957093898"
+    },
+    "Q2_2p5": {
+      "Q2_GeV2": "2.5",
+      "alpha_s_nf3": "0.3351045243169363892121080266777205045621018598540528462650642154541807048855079503211",
+      "C_NS_3L": "0.8280280948028099589117398026303687206284658113943715278127721700101116130092190927228",
+      "C_NS_4L": "0.8052762947138619544954229805500656550803559238351511139360391291522046207267745051722",
+      "Gamma1_pn_4L_m3_bare": "0.1698624019413135650946655843670822281766288875964060569728919111334453681869811573641",
+      "Gamma1_pn_4L_m3_dressed": "0.1703765826307651711048400319041877424357150697805578678407584801052373454661017271742",
+      "benchmark_exp": "JLab EG1b",
+      "pull_4L_m3_bare_sigma": "0.169309267392",
+      "pull_4L_m3_dressed_sigma": "0.216052966433"
+    },
+    "Q2_3p0": {
+      "Q2_GeV2": "3.0",
+      "alpha_s_nf3": "0.3176427268128111540047344175307907451765523013285844563489939478478819811268509392246",
+      "C_NS_3L": "0.8413635831565701411607278987297241937589344880130305833241677683419923748308559015148",
+      "C_NS_4L": "0.8229960742165962559738638483462118889986127866412735273021981708137104521177010146756",
+      "Gamma1_pn_4L_m3_bare": "0.1736001554651204676913401505708644593897427256290468530099592942925144270932262408706",
+      "Gamma1_pn_4L_m3_dressed": "0.1741256504928947779878668436768528512494399547761182403342687934308773612117332351746",
+      "benchmark_exp": "COMPASS",
+      "pull_4L_m3_bare_sigma": "-0.155538281653",
+      "pull_4L_m3_dressed_sigma": "-0.0971499452339"
+    },
+    "Q2_5p0": {
+      "Q2_GeV2": "5.0",
+      "alpha_s_nf3": "0.2780376783455636227204060459450728881671324927628240783772383080183718988713306079052",
+      "C_NS_3L": "0.8694176246830661095066924861145835051259408719379747898194070027767668193551448644930",
+      "C_NS_4L": "0.8586353792998551333366926887886459408119426609582539476615367320275025041672080992767",
+      "Gamma1_pn_4L_m3_bare": "0.1811177963105059663382827989513056154691411328383555116237187276614484087562483928963",
+      "Gamma1_pn_4L_m3_dressed": "0.1816660475557171721240555734101507313667465459909420102273884812820796154120335241985",
+      "benchmark_exp": "SLAC E154/E155",
+      "pull_4L_m3_bare_sigma": "0.639724538813",
+      "pull_4L_m3_dressed_sigma": "0.708255944465"
+    },
+    "Q2_10p0": {
+      "Q2_GeV2": "10.0",
+      "alpha_s_nf3": "0.2388884111322872294326803740273251861458615886143210053234992579695398413389733752127",
+      "C_NS_3L": "0.8943518092530360007384491372231278439862878472538390091244248668474897045038121993976",
+      "C_NS_4L": "0.8884759020928064059237312997209596869932071438391082477300275144405392781373796667374",
+      "Gamma1_pn_4L_m3_bare": "0.1874122605957067416078778936722556155838610152118215359749148935258928599520630794575",
+      "Gamma1_pn_4L_m3_dressed": "0.1879795654510688931779055896135601480502390508212909793105661365535127008196688763076",
+      "benchmark_exp": "SMC",
+      "pull_4L_m3_bare_sigma": "0.458018613979",
+      "pull_4L_m3_dressed_sigma": "0.498540389362"
+    }
+  },
+  "proton_sign_flip_vs_isovector_positivity_85dps": {
+    "f0_500_chiral_sigma_0p50GeV": {
+      "M_GeV": "0.500000000000000000000000",
+      "Q02_zero_crossing_GeV2": "0.2160952040826930190586505228036972410799258327109995534068188796876632265721077903341",
+      "pull_vs_JLab_CLAS_0p21_sigma": "0.203173469423",
+      "Gamma_p_at_half_Q02_negative": "-0.0120205034620558273575673",
+      "Gamma_p_at_Q02_zero_residual": "0e-116",
+      "Gamma_p_at_double_Q02_positive": "0.0264900614789188865544052",
+      "Gamma_pn_at_0p05_strictly_positive": "0.00807313203150681857690908",
+      "Gamma_pn_at_Q02_strictly_positive": "0.0494104394818243480014618",
+      "sign_flip_and_isovector_positivity_verified": true
+    },
+    "half_proton_mass_mp_over_2": {
+      "M_GeV": "0.469136044715000000000000",
+      "Q02_zero_crossing_GeV2": "0.1674789845700117587982913787195049818992701710464015151515151515151515151515151515152",
+      "pull_vs_JLab_CLAS_0p21_sigma": "-1.41736718100",
+      "Gamma_p_at_half_Q02_negative": "-0.0100271761239364204858824",
+      "Gamma_p_at_Q02_zero_residual": "0e-116",
+      "Gamma_p_at_double_Q02_positive": "0.0240361926075930844045466",
+      "Gamma_pn_at_0p05_strictly_positive": "0.00935074396299541840651056",
+      "Gamma_pn_at_Q02_strictly_positive": "0.0429243186406945904077033",
+      "sign_flip_and_isovector_positivity_verified": true
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "MAMI/ELSA GDH Collaboration (Dutz et al., PRL 91 (2003) 192001; Ahrens et al., PRL 87 (2001) 022003); JLab CLAS EG1b (Deur et al., PRD 78 (2008) 032001; PRD 90 (2014) 012009); COMPASS (Alekseev et al., PLB 690 (2010) 466); HERMES (Airapetian et al., PRD 75 (2007) 012007); SLAC E143/E154/E155 (Abe et al., PRD 58 (1998) 112003; Anthony et al., PLB 493 (2000) 19); CODATA 2022 & PDG 2024 (PRD 110, 030001)",
+    "m_p_GeV": "0.93827208943",
+    "m_n_GeV": "0.93956542194",
+    "hbar_c_sq_GeV2_ub": "389.3793721",
+    "kappa_p_CODATA2022": "1.79284734463",
+    "kappa_n_CODATA2022": "-1.91304273",
+    "I_GDH_p_MAMI_ELSA_ub": {
+      "val": "212.0",
+      "stat": "6.0",
+      "syst": "16.0",
+      "tot_unc": "17.088"
+    },
+    "Bjorken_benchmarks": {
+      "Q2_2p5": {
+        "exp": "JLab EG1b",
+        "val": "0.168",
+        "unc": "0.011"
+      },
+      "Q2_3p0": {
+        "exp": "COMPASS",
+        "val": "0.175",
+        "unc": "0.009"
+      },
+      "Q2_5p0": {
+        "exp": "SLAC E154/E155",
+        "val": "0.176",
+        "unc": "0.008"
+      },
+      "Q2_5p0_HERMES": {
+        "exp": "HERMES",
+        "val": "0.179",
+        "unc": "0.014"
+      },
+      "Q2_10p0": {
+        "exp": "SMC",
+        "val": "0.181",
+        "unc": "0.014"
+      }
+    },
+    "JLab_CLAS_proton_zero_crossing_Q02_GeV2": {
+      "val": "0.21",
+      "unc": "0.03"
+    },
+    "Gamma1_p_asymptotic_DIS_exp": {
+      "val": "0.132",
+      "unc": "0.005"
+    },
+    "note": "All MAMI/ELSA, JLab, COMPASS, HERMES, SLAC, and CODATA benchmarks isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1768,6 +1768,23 @@ noncomputable def seminormalRepFinOf (qi : K) (hqi : q * qi = 1)
   (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam))).toAlgHom.comp
     (seminormalRepOf q qi hqi hq2 m hN)
 
+/-- **The seminormal representation on the tableau space**, as endomorphisms of
+`SYT μ → K`: `seminormalRepOf` read in the standard basis of tableaux
+(`LinearMap.toMatrixAlgEquiv'.symm`).  The form importers move to, after which the
+matrix-valued `seminormalRepOf` retires. -/
+noncomputable def seminormalRepEndOf (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    Hecke K q qi n →ₐ[K] Module.End K (StandardYoungTableau μ → K) :=
+  LinearMap.toMatrixAlgEquiv'.symm.toAlgHom.comp (seminormalRepOf q qi hqi hq2 n hN)
+
+/-- `seminormalRepEndOf` sends `σ_i` to the endomorphism with entry table `ρ(σ_{i+1})`. -/
+@[simp] theorem seminormalRepEndOf_σ (qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (i : Fin n) :
+    seminormalRepEndOf q qi hqi hq2 n hN (Hecke.σ K q qi n i)
+      = LinearMap.toMatrixAlgEquiv'.symm (seminormalGen q n hN i) := by
+  simp [seminormalRepEndOf]
+
 end Package
 
 /-! ## Over a field
@@ -1950,6 +1967,21 @@ noncomputable def seminormalRepFin (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRo
     Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K :=
   seminormalRepFinOf q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) lam m hN
+
+/-- **The seminormal representation on the tableau space over a field**: `seminormalRepEndOf`
+at `qi = q⁻¹`. -/
+noncomputable def seminormalRepEnd (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    Hecke K q q⁻¹ n →ₐ[K] Module.End K (StandardYoungTableau μ → K) :=
+  seminormalRepEndOf q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
+
+@[simp] theorem seminormalRepEnd_σ (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (i : Fin n) :
+    seminormalRepEnd q hq0 hq2 n hN (Hecke.σ K q q⁻¹ n i)
+      = LinearMap.toMatrixAlgEquiv'.symm (seminormalGen q n hN i) :=
+  seminormalRepEndOf_σ q q⁻¹ _ _ n hN i
 
 end Field
 

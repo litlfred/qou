@@ -99,7 +99,8 @@ theorem braiding_sq_ne_one
     over `Aut (V^{⊗ n})` with `ρ_n(σ_i) = id^{⊗(i-1)} ⊗ c_{V,V} ⊗
     id^{⊗(n-i-1)}`, and needs the tensor-power construction plus the
     fact that whiskering an automorphism preserves "square ≠ 1"; that
-    is not built here.  The obstruction argument itself is already
+    is `QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff`,
+    not built here.  The obstruction argument itself is already
     general: `not_factorsThrough_of_sq_ne_one` is stated for arbitrary
     groups and consumes only `ρ σ ^ 2 ≠ 1`, so extending to general `n`
     is supplying that hypothesis for the whiskered braiding, not

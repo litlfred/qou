@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.TensorEmbeddingGL
 import BraidKnotOctonion.JimboActionKernel
 import BraidKnotOctonion.WenzlMarkovTraceInstance
+import BraidKnotOctonion.WenzlRingTransfer
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -19,6 +20,9 @@ the `gl_d` action `TensorEmbedGL.heckeActionGL`.
 
 ## Results
 
+* `jimboMarkovOf`, `jimboTraceOf_eq_wenzl` — the next two statements over any commutative ring, with
+  `q·qi = 1`: the first when `[d]_{q²}` is a unit, the second when every `1 − q^m`, `m ≠ 0`, is a
+  unit. The field statements are their case `qi = q⁻¹`.
 * `jimboMarkov` — over any field, with `[d]_{q²} = 1 + q² + ⋯ + q^{2(d−1)} ≠ 0`: the weighted trace
   `x ↦ Tr(K^{⊗(n+1)} ρ(x)) / [d]_{q²}^{n+1}`, `K = diag(1, q², …, q^{2(d−1)})`, is a Markov trace
   family with parameter `z_d = q^{2d−1} / [d]_{q²}` — Wenzl's level-`d` parameter
@@ -49,24 +53,21 @@ namespace QOU.SchurWeyl.JimboGL
 open QOU.IwahoriHecke.TensorEmbedGL QOU.MathlibExt.SkeinRelation
 open QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
 open QOU.IwahoriHecke.Balanced
-open QOU.SchurWeyl.JimboActionKernel (skeinCoxAEquiv skeinCoxAEquiv_σ hqi)
+open QOU.SchurWeyl.JimboActionKernel (skeinCoxAEquiv skeinCoxAEquivOf skeinCoxAEquivOf_σ hqi)
 open QOU.IwahoriHecke.TensorEmbed (tensorIdHom tensorId)
 
-variable {K : Type*} [Field K] {d : ℕ}
+variable {K : Type*} [CommRing K] {d : ℕ}
 
 section Bridge
 
-/-- The `gl_d` Jimbo action on the skein Hecke algebra. -/
-noncomputable def jimbo (d : ℕ) (q : K) (hq : q ≠ 0) (m : ℕ) :
-    Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K :=
-  (heckeActionGL q q⁻¹ (hqi hq)).comp (skeinCoxAEquiv q hq m).toAlgHom
+/-- The `gl_d` Jimbo action on the skein Hecke algebra, over a commutative ring. -/
+noncomputable def jimboOf (d : ℕ) (q qi : K) (hqi : q * qi = 1) (m : ℕ) :
+    Hecke K q qi m →ₐ[K] Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K :=
+  (heckeActionGL q qi hqi).comp (skeinCoxAEquivOf q qi hqi m).toAlgHom
 
-@[simp] theorem jimbo_σ (q : K) (hq : q ≠ 0) (m : ℕ) (i : Fin m) :
-    jimbo d q hq m (Hecke.σ K q q⁻¹ m i) = strandBraid q q⁻¹ i := by
-  simp [jimbo]
-
-theorem jimbo_apply (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    jimbo d q hq m x = heckeActionGL q q⁻¹ (hqi hq) (skeinCoxAEquiv q hq m x) := rfl
+@[simp] theorem jimboOf_σ (q qi : K) (hqi : q * qi = 1) (m : ℕ) (i : Fin m) :
+    jimboOf d q qi hqi m (Hecke.σ K q qi m i) = strandBraid q qi i := by
+  simp [jimboOf]
 
 end Bridge
 
@@ -217,11 +218,10 @@ theorem curl (q qi : K) (hqi : q * qi = 1) (u : Fin d) :
 /-- The partial `K`-trace of `Ř` over the second factor. -/
 theorem sum_wt_diag (q qi : K) (hqi : q * qi = 1) (u v : Fin d) :
     ∑ x : Fin d, wt q x * rCheckN q qi (u, x) (v, x)
-      = q⁻¹ * (q ^ 2) ^ d * (if u = v then 1 else 0) := by
-  have hq0 : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
+      = qi * (q ^ 2) ^ d * (if u = v then 1 else 0) := by
   by_cases huv : u = v
   · subst huv
-    rw [if_pos rfl, mul_one, ← curl q qi hqi u, ← mul_assoc, inv_mul_cancel₀ hq0, one_mul]
+    rw [if_pos rfl, mul_one, ← curl q qi hqi u, ← mul_assoc, mul_comm qi q, hqi, one_mul]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp
   · rw [if_neg huv, mul_zero]
@@ -235,7 +235,7 @@ theorem sum_wt_diag (q qi : K) (hqi : q * qi = 1) (u v : Fin d) :
 theorem partial_last [NeZero d] (q qi : K) (hqi : q * qi = 1) {N : ℕ} (c a : Fin (N + 1) → Fin d) :
     ∑ x : Fin d, wt q x * embedPair (Fin.last N).castSucc (Fin.last (N + 1)) (rCheckN q qi)
         (Fin.snoc (α := fun _ => Fin d) c x) (Fin.snoc (α := fun _ => Fin d) a x)
-      = q⁻¹ * (q ^ 2) ^ d * (if c = a then 1 else 0) := by
+      = qi * (q ^ 2) ^ d * (if c = a then 1 else 0) := by
   have hcond : ∀ x : Fin d,
       (∀ k : Fin (N + 2), k ≠ (Fin.last N).castSucc → k ≠ Fin.last (N + 1) →
           Fin.snoc (α := fun _ => Fin d) c x k = Fin.snoc (α := fun _ => Fin d) a x k)
@@ -272,7 +272,7 @@ theorem qtr_extLast_mul_last [NeZero d] (q qi : K) (hqi : q * qi = 1) {N : ℕ}
     (X : Matrix (Fin (N + 1) → Fin d) (Fin (N + 1) → Fin d) K) :
     qtr q (extLast (N + 1) X
         * embedPair (Fin.last N).castSucc (Fin.last (N + 1)) (rCheckN q qi))
-      = q⁻¹ * (q ^ 2) ^ d * qtr q X := by
+      = qi * (q ^ 2) ^ d * qtr q X := by
   set B := embedPair (Fin.last N).castSucc (Fin.last (N + 1)) (rCheckN q qi) with hB
   have h1 : ∀ (a : Fin (N + 1) → Fin d) (x : Fin d),
       (extLast (N + 1) X * B) (Fin.snoc (α := fun _ => Fin d) a x)
@@ -311,15 +311,15 @@ section Image
 open QOU.SchurWeyl.HeckeInclusion
 open scoped Matrix
 
-/-- Everything in the image of `jimbo` lies in any subalgebra containing the strand
+/-- Everything in the image of `jimboOf` lies in any subalgebra containing the strand
 braidings. -/
-theorem jimbo_mem (q : K) (hq : q ≠ 0) (m : ℕ)
+theorem jimboOf_mem (q qi : K) (hqi : q * qi = 1) (m : ℕ)
     (S : Subalgebra K (Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K))
-    (h : ∀ i, strandBraid q q⁻¹ i ∈ S) (x : Hecke K q q⁻¹ m) : jimbo d q hq m x ∈ S := by
-  have hx : x ∈ Algebra.adjoin K (Set.range (Hecke.σ K q q⁻¹ m)) := by
-    rw [adjoin_range_σ_eq_top K q q⁻¹ m]; trivial
-  have h2 : jimbo d q hq m x
-      ∈ (Algebra.adjoin K (Set.range (Hecke.σ K q q⁻¹ m))).map (jimbo d q hq m) :=
+    (h : ∀ i, strandBraid q qi i ∈ S) (x : Hecke K q qi m) : jimboOf d q qi hqi m x ∈ S := by
+  have hx : x ∈ Algebra.adjoin K (Set.range (Hecke.σ K q qi m)) := by
+    rw [adjoin_range_σ_eq_top K q qi m]; trivial
+  have h2 : jimboOf d q qi hqi m x
+      ∈ (Algebra.adjoin K (Set.range (Hecke.σ K q qi m))).map (jimboOf d q qi hqi m) :=
     Subalgebra.mem_map.mpr ⟨x, hx, rfl⟩
   rw [AlgHom.map_adjoin] at h2
   refine Algebra.adjoin_le ?_ h2
@@ -365,13 +365,13 @@ theorem dMat_commute_embedPair (q qi : K) {n : ℕ} {i j : Fin n} (hij : i ≠ j
   · rw [h, mul_zero, zero_mul]
   · rw [dWeight_eq_of_embedPair_ne_zero q qi hij h, mul_comm]
 
-theorem dMat_commute_jimbo (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    dMat d q (m + 1) * jimbo d q hq m x = jimbo d q hq m x * dMat d q (m + 1) := by
-  have := jimbo_mem q hq m (Subalgebra.centralizer K {dMat d q (m + 1)})
+theorem dMat_commute_jimboOf (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x : Hecke K q qi m) :
+    dMat d q (m + 1) * jimboOf d q qi hqi m x = jimboOf d q qi hqi m x * dMat d q (m + 1) := by
+  have := jimboOf_mem q qi hqi m (Subalgebra.centralizer K {dMat d q (m + 1)})
     (fun i => by
       rw [Subalgebra.mem_centralizer_iff]
       rintro g rfl
-      exact dMat_commute_embedPair q q⁻¹ (by simp [Fin.ext_iff])) x
+      exact dMat_commute_embedPair q qi (by simp [Fin.ext_iff])) x
   rw [Subalgebra.mem_centralizer_iff] at this
   exact this _ rfl
 
@@ -379,10 +379,10 @@ theorem qtr_eq_trace (q : K) {N : ℕ} (X : Matrix (Fin N → Fin d) (Fin N → 
     qtr q X = (dMat d q N * X).trace := by
   simp [qtr, dMat, Matrix.trace, Matrix.diagonal_mul]
 
-theorem qtr_jimbo_comm (q : K) (hq : q ≠ 0) (m : ℕ) (x y : Hecke K q q⁻¹ m) :
-    qtr q (jimbo d q hq m (x * y)) = qtr q (jimbo d q hq m (y * x)) := by
+theorem qtr_jimboOf_comm (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x y : Hecke K q qi m) :
+    qtr q (jimboOf d q qi hqi m (x * y)) = qtr q (jimboOf d q qi hqi m (y * x)) := by
   rw [map_mul, map_mul, qtr_eq_trace, qtr_eq_trace, ← mul_assoc,
-    Matrix.trace_mul_comm, ← mul_assoc, ← dMat_commute_jimbo, mul_assoc]
+    Matrix.trace_mul_comm, ← mul_assoc, ← dMat_commute_jimboOf, mul_assoc]
 
 theorem rCheckN_transpose (q qi : K) : (rCheckN (d := d) q qi)ᵀ = rCheckN q qi := by
   ext a b
@@ -414,13 +414,13 @@ def transposeSub {ι : Type*} [Fintype ι] [DecidableEq ι]
     exact A.smul_mem A.one_mem r
 
 /-- **The image of the Jimbo action is closed under transpose.** -/
-theorem transpose_jimbo_mem_range (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    ∃ y, jimbo d q hq m y = (jimbo d q hq m x)ᵀ := by
-  have := jimbo_mem q hq m (transposeSub (jimbo d q hq m).range)
+theorem transpose_jimboOf_mem_range (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x : Hecke K q qi m) :
+    ∃ y, jimboOf d q qi hqi m y = (jimboOf d q qi hqi m x)ᵀ := by
+  have := jimboOf_mem q qi hqi m (transposeSub (jimboOf d q qi hqi m).range)
     (fun i => by
-      show (strandBraid q q⁻¹ i)ᵀ ∈ (jimbo d q hq m).range
+      show (strandBraid q qi i)ᵀ ∈ (jimboOf d q qi hqi m).range
       rw [strandBraid, braidAt, embedPair_transpose, rCheckN_transpose]
-      exact ⟨Hecke.σ K q q⁻¹ m i, jimbo_σ q hq m i⟩) x
+      exact ⟨Hecke.σ K q qi m i, jimboOf_σ q qi hqi m i⟩) x
   exact this
 
 end Image
@@ -428,27 +428,116 @@ section Trace
 
 variable [NeZero d]
 
-theorem jimbo_heckeIncl (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    jimbo d q hq (m + 1) (heckeIncl K q q⁻¹ m x) = extLast (m + 1) (jimbo d q hq m x) := by
-  have h : (jimbo d q hq (m + 1)).comp (heckeIncl K q q⁻¹ m)
-      = (extLast (m + 1)).comp (jimbo d q hq m) := by
+theorem jimboOf_heckeIncl (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x : Hecke K q qi m) :
+    jimboOf d q qi hqi (m + 1) (heckeIncl K q qi m x) = extLast (m + 1) (jimboOf d q qi hqi m x) := by
+  have h : (jimboOf d q qi hqi (m + 1)).comp (heckeIncl K q qi m)
+      = (extLast (m + 1)).comp (jimboOf d q qi hqi m) := by
     apply Hecke.hom_ext
     intro i
-    simp only [AlgHom.comp_apply, heckeIncl_σ, jimbo_σ, strandBraid, braidAt]
+    simp only [AlgHom.comp_apply, heckeIncl_σ, jimboOf_σ, strandBraid, braidAt]
     rw [Fin.succ_castSucc]
     exact embedPair_castSucc _ _ _
   exact AlgHom.congr_fun h x
 
-theorem jimbo_last (q : K) (hq : q ≠ 0) (m : ℕ) :
-    jimbo d q hq (m + 1) (Hecke.σ K q q⁻¹ (m + 1) (Fin.last m))
-      = embedPair (Fin.last m).castSucc (Fin.last (m + 1)) (rCheckN q q⁻¹) := by
-  rw [jimbo_σ, strandBraid, braidAt, Fin.succ_last]
+theorem jimboOf_last (q qi : K) (hqi : q * qi = 1) (m : ℕ) :
+    jimboOf d q qi hqi (m + 1) (Hecke.σ K q qi (m + 1) (Fin.last m))
+      = embedPair (Fin.last m).castSucc (Fin.last (m + 1)) (rCheckN q qi) := by
+  rw [jimboOf_σ, strandBraid, braidAt, Fin.succ_last]
 
 /-- `qtr` as a linear functional. -/
 def qtrLin (d : ℕ) (q : K) (N : ℕ) : Matrix (Fin N → Fin d) (Fin N → Fin d) K →ₗ[K] K where
   toFun := qtr q
   map_add' := qtr_add q
   map_smul' c X := qtr_smul q c X
+
+/-- **The normalised weighted trace of the `gl_d` Jimbo action**
+`x ↦ Tr(K^{⊗(n+1)} ρ(x)) / [d]_{q²}^{n+1}`, over a commutative ring. -/
+noncomputable def jimboTraceOf (d : ℕ) (q qi : K) (hqi : q * qi = 1) (n : ℕ) :
+    Hecke K q qi n →ₗ[K] K :=
+  Ring.inverse (levelBracket d (q ^ 2)) ^ (n + 1) •
+    ((qtrLin d q (n + 1)).comp (jimboOf d q qi hqi n).toLinearMap)
+
+theorem jimboTraceOf_apply (q qi : K) (hqi : q * qi = 1) (n : ℕ) (x : Hecke K q qi n) :
+    jimboTraceOf d q qi hqi n x
+      = Ring.inverse (levelBracket d (q ^ 2)) ^ (n + 1) * qtr q (jimboOf d q qi hqi n x) := rfl
+
+/-- **The weighted trace of the `gl_d` Jimbo action is a Markov trace** with Wenzl's level-`d`
+parameter `z_d = (q²)^d (q [d]_{q²})⁻¹`, over any commutative ring in which `[d]_{q²}` is a unit. -/
+noncomputable def jimboMarkovOf (q qi : K) (hqi : q * qi = 1)
+    (hL : IsUnit (levelBracket d (q ^ 2))) :
+    HeckeCoset.MarkovTraceFamily K q qi (wenzlZR q d) where
+  tr := jimboTraceOf d q qi hqi
+  tr_one n := by
+    rw [jimboTraceOf_apply, map_one, qtr_one, ← mul_pow, Ring.inverse_mul_cancel _ hL, one_pow]
+  tr_cyclic n x y := by rw [jimboTraceOf_apply, jimboTraceOf_apply, qtr_jimboOf_comm]
+  tr_incl n x := by
+    rw [jimboTraceOf_apply, jimboTraceOf_apply, jimboOf_heckeIncl, qtr_extLast]
+    linear_combination (Ring.inverse (levelBracket d (q ^ 2)) ^ (n + 1)
+      * qtr q (jimboOf d q qi hqi n x)) * Ring.inverse_mul_cancel _ hL
+  tr_markov n x := by
+    have hq : Ring.inverse q = qi := GenericParameter.inverse_eq_of_mul_eq_one hqi
+    rw [jimboTraceOf_apply, jimboTraceOf_apply, map_mul, jimboOf_heckeIncl, jimboOf_last,
+      qtr_extLast_mul_last q qi hqi, wenzlZR, Ring.mul_inverse_rev, hq]
+    ring
+
+/-- **The `gl_d` Jimbo trace is the level-`d` Wenzl trace** over a commutative ring in which every
+`1 − q^m`, `m ≠ 0`, is a unit, by uniqueness of the Markov trace at `z_d`. -/
+theorem jimboTraceOf_eq_wenzl (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (x : Hecke K q qi n) :
+    jimboTraceOf d q qi hqi n x
+      = WenzlRingTransfer.SeminormalRep.wtraceWOf q qi hqi hq2 (wenzlWeightR d (q ^ 2)) n x :=
+  WenzlRingTransfer.SeminormalRep.eq_wenzlWtraceOf_of_markov q qi hqi hq2 (NeZero.ne d)
+    (jimboMarkovOf q qi hqi (WenzlRingTransfer.isUnit_levelBracket hq2 (NeZero.ne d))) n x
+
+end Trace
+
+/-! ## Over a field
+
+The same statements with `qi = q⁻¹` and ordinary division. -/
+
+section FieldCase
+
+variable {K : Type*} [Field K]
+
+/-- The `gl_d` Jimbo action on the skein Hecke algebra. -/
+noncomputable def jimbo (d : ℕ) (q : K) (hq : q ≠ 0) (m : ℕ) :=
+  jimboOf d q q⁻¹ (hqi hq) m
+
+@[simp] theorem jimbo_σ (q : K) (hq : q ≠ 0) (m : ℕ) (i : Fin m) :
+    jimbo d q hq m (Hecke.σ K q q⁻¹ m i) = strandBraid q q⁻¹ i :=
+  jimboOf_σ q q⁻¹ (hqi hq) m i
+
+theorem jimbo_apply (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
+    jimbo d q hq m x = heckeActionGL q q⁻¹ (hqi hq) (skeinCoxAEquiv q hq m x) := rfl
+
+theorem jimbo_mem (q : K) (hq : q ≠ 0) (m : ℕ)
+    (S : Subalgebra K _)
+    (h : ∀ i, strandBraid q q⁻¹ i ∈ S) (x : Hecke K q q⁻¹ m) : jimbo d q hq m x ∈ S :=
+  jimboOf_mem q q⁻¹ (hqi hq) m S h x
+
+theorem dMat_commute_jimbo (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
+    dMat d q (m + 1) * jimbo d q hq m x = jimbo d q hq m x * dMat d q (m + 1) :=
+  dMat_commute_jimboOf q q⁻¹ (hqi hq) m x
+
+theorem qtr_jimbo_comm (q : K) (hq : q ≠ 0) (m : ℕ) (x y : Hecke K q q⁻¹ m) :
+    qtr q (jimbo d q hq m (x * y)) = qtr q (jimbo d q hq m (y * x)) :=
+  qtr_jimboOf_comm q q⁻¹ (hqi hq) m x y
+
+/-- **The image of the Jimbo action is closed under transpose.** -/
+theorem transpose_jimbo_mem_range (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
+    ∃ y, jimbo d q hq m y = (jimbo d q hq m x).transpose :=
+  transpose_jimboOf_mem_range q q⁻¹ (hqi hq) m x
+
+variable [NeZero d]
+
+theorem jimbo_heckeIncl (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
+    jimbo d q hq (m + 1) (heckeIncl K q q⁻¹ m x) = extLast (m + 1) (jimbo d q hq m x) :=
+  jimboOf_heckeIncl q q⁻¹ (hqi hq) m x
+
+theorem jimbo_last (q : K) (hq : q ≠ 0) (m : ℕ) :
+    jimbo d q hq (m + 1) (Hecke.σ K q q⁻¹ (m + 1) (Fin.last m))
+      = embedPair (Fin.last m).castSucc (Fin.last (m + 1)) (rCheckN q q⁻¹) :=
+  jimboOf_last q q⁻¹ (hqi hq) m
 
 /-- **The normalised weighted trace of the `gl_d` Jimbo action**
 `x ↦ Tr(K^{⊗(n+1)} ρ(x)) / [d]_{q²}^{n+1}`. -/
@@ -486,7 +575,7 @@ theorem jimboTrace_eq_wenzl (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
     (jimboMarkov q hq (levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)))
     n x
 
-end Trace
+end FieldCase
 
 /-! From here on the base field carries a linear order: positivity of the weighted trace form. -/
 

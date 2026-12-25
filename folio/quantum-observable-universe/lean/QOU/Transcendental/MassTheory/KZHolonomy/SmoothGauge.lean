@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ODETransport
+import QOU.Transcendental.MassTheory.KZHolonomy.ODETransport.TransportFlatCocycleEq
 
 /-!
 # Smooth Riemann–Hilbert uniqueness from conjugate monodromy on generators

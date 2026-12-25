@@ -176,12 +176,12 @@ variable {R : Type*} [CommRing R]
 /-- **`H^skein_n(q) ≃ₐ HeckeAlgebra R q² (Aₙ n)`** over a commutative ring, for `q * qi = 1`. -/
 noncomputable def skeinCoxeterEquivOf {q qi : R} (hqi : q * qi = 1) (n : ℕ) :
     Hecke R q qi n ≃ₐ[R] HeckeAlgebra R (q ^ 2) (AMat n) :=
-  (QOU.SchurWeyl.carrierEquiv R q qi (q ^ 2) qi q n (by linear_combination q * hqi)
-      (by linear_combination (q * qi) * hqi) hqi).trans (coxeterCarrierEquiv R (q ^ 2) n)
+  (QOU.SchurWeyl.skeinIwahoriEquiv hqi n).trans (coxeterCarrierEquiv R (q ^ 2) n)
 
 @[simp] theorem skeinCoxeterEquivOf_σ {q qi : R} (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
     skeinCoxeterEquivOf hqi n (Hecke.σ R q qi n i) = qi • T R (q ^ 2) (AMat n) i := by
-  simp only [skeinCoxeterEquivOf, AlgEquiv.trans_apply, QOU.SchurWeyl.carrierEquiv,
+  simp only [skeinCoxeterEquivOf, AlgEquiv.trans_apply, QOU.SchurWeyl.skeinIwahoriEquiv,
+    QOU.SchurWeyl.carrierEquiv,
     AlgEquiv.ofAlgHom_apply, QOU.SchurWeyl.toIwahori, QOU.SchurWeyl.Hecke.lift_σ, map_smul,
     coxeterCarrierEquiv_σ]
 

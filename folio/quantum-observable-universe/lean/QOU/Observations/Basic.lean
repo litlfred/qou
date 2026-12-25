@@ -2,7 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.SetTheory.Ordinal.Arithmetic
 import Mathlib.SetTheory.Ordinal.Family
-import MathlibExt.OrdinalNaturalOps
+import Mathlib.SetTheory.Ordinal.NaturalOps
 import Mathlib.Tactic.Abel
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
@@ -22,10 +22,9 @@ base + Conway class"):
 - `SurrealField K` — adds `birthday_natCast` and Conway simplicity: the full
   Conway structure, whose intended model is `𝐍𝐨`.
 
-We **do not construct** `K` here.  Mathlib's surreal-numbers
-development (`SetTheory.Surreal.Basic`) does not yet expose a
-real-closed-field witness; the actual `K = 𝐍𝐨` carrier is
-axiomatised pending that development.
+The model `K = 𝐍𝐨` is constructed in `QOU/Transcendental/Observations/ConwaySurrealField.lean`,
+on the surreal numbers of Mathlib (`MathlibExt/SurrealNumbers/`: field, birthday, simplicity, sign
+expansions).
 
 This module is the foundation for everything else in
 `AppendixSurreals/`.
@@ -46,7 +45,7 @@ LaTeX label: `app:surreals` (umbrella)
 
 namespace QOU.AppendixSurreals
 
-universe u v
+universe u
 
 
 /-- **`SurrealBase K`: the birthday-free base.**  A linearly ordered field extending `ℝ`
@@ -80,7 +79,7 @@ class SurrealBase (K : Type u) extends Field K, LinearOrder K, IsStrictOrderedRi
     `[SurrealField K]`. -/
 class BirthdayField (K : Type u) extends SurrealBase K where
   /-- A birthday function, constrained here only from above. -/
-  birthday : K → Ordinal.{v}
+  birthday : K → Ordinal
   /-- The birthday of zero is zero. -/
   birthday_zero : birthday 0 = 0
   /-- The birthday of one is one. -/
@@ -90,23 +89,20 @@ class BirthdayField (K : Type u) extends SurrealBase K where
   /-- Birthday is bounded under sum by ordinal natural-sum. -/
   birthday_add_le : ∀ x y : K,
     birthday (x + y) ≤ Ordinal.nadd (birthday x) (birthday y)
-  /-- Birthday of a dyadic midpoint is bounded by the natural-sum
-      of its parents' birthdays plus one.
+  /-- The birthday of the midpoint of two numbers **with finite birthdays** is bounded by the
+      natural sum of their birthdays plus one.
 
-      This is exactly Conway's `{L | R}` recipe: the midpoint
-      `(x + y) / 2` is born one day after the deepest of `x, y`.
-      The bound is genuinely independent of `birthday_add_le`: the
-      additive bound gives only upper bounds on `birthday (x + y)`
-      (hence lower bounds on summands), whereas this asks for an
-      upper bound on a *strictly earlier* surreal.
+      The condition is needed: in `𝐍𝐨`, `ω / 2` is born on day `ω · 2`, later than
+      `b(0) ♯ b(ω) + 1 = ω + 1` (`MathlibExt.SurrealNumbers.birthday_omega_half`). For finite
+      birthdays the bound is `QOU.AppendixSurreals.birthday_half_add_le`. It does not follow
+      from `birthday_add_le`, which bounds the birthday of a sum and not of a half.
 
       **Narrow kernel rationale.**  Every caller in the surreals
       appendix that reasons about halving does so in the form
       `(parent₁ + parent₂) / 2` (Gonshor sign-sequence step,
       dyadic refinement).  A standalone `birthday (x / 2)` axiom
-      would assert more than callers need; this combined form is
-      exactly the Conway midpoint recipe and nothing more. -/
-  birthday_avg_le : ∀ x y : K,
+      would assert more than callers need. -/
+  birthday_avg_le : ∀ x y : K, birthday x < Ordinal.omega0 → birthday y < Ordinal.omega0 →
     birthday ((x + y) / 2) ≤ Ordinal.nadd (birthday x) (birthday y) + 1
   /-- Real numbers have birthday at most ω. -/
   birthday_ofReal_le_omega : ∀ r : ℝ, birthday (ofReal r) ≤ Ordinal.omega0
@@ -122,26 +118,28 @@ class BirthdayField (K : Type u) extends SurrealBase K where
       lies on the same side of `z` as of `x`, then `z ≠ x` is born after `x`
       (the dyadic `ℝ*` birthday satisfies the first axiom and fails this one).
 
-    We axiomatise rather than construct: the intended model is `K = 𝐍𝐨`, which mathlib
-    does not yet expose as a `LinearOrderedField`.  Neither `ℝ*` birthday above is a
+    Conway's surreal numbers `𝐍𝐨`, with their birthday, are an instance
+    (`QOU.AppendixSurreals.surrealFieldConway` in
+    `QOU/Transcendental/Observations/ConwaySurrealField.lean`).  Neither `ℝ*` birthday above is a
     model; whether some other birthday on `ℝ*` is one is not addressed here.  Results
     that need only the ordered field, `ofReal` and `ω` are stated over `SurrealBase` and
     apply to `ℝ*`; lower bounds on the birthday are in `ConwayBirthday.lean`.
 
     -- Ref: [conway1976] Ch. 2, Theorem 11 (simplicity)
     -- Ref: [ehrlich2012] §3 (s-hierarchical ordered structures) -/
-class SurrealField (K : Type u) extends BirthdayField.{u, v} K where
+class SurrealField (K : Type u) extends BirthdayField K where
   /-- Conway: the natural number `n` is born on day `n`. -/
   birthday_natCast : ∀ n : ℕ, birthday ((n : ℕ) : K) = (n : Ordinal)
   /-- **Conway simplicity.**  For `x ≠ z`: if every `y` born before `x` lies on the same
-      side of `z` as of `x`, then `z` is born after `x`. -/
+      side of `z` as of `x`, then `z` is born after `x`.  Both sides are needed: at `x = 1/2`,
+      `z = 1` every older `y` satisfies `y < x ↔ y < z`, and `1` is born before `1/2`. -/
   simplicity : ∀ x z : K, x ≠ z →
-    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z)) →
+    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z) ∧ (x < y ↔ z < y)) →
     birthday x < birthday z
 
 /-- Coerce a real into a `SurrealBase` field. -/
 instance (K : Type u) [SurrealBase K] : Coe ℝ K :=
-  ⟨SurrealBase.ofReal (K := K)⟩
+  ⟨SurrealBase.ofReal⟩
 
 /-- Every `SurrealBase K` is canonically an `Algebra ℝ K` via the
     `ofReal` ring homomorphism.  This unlocks Mathlib's
@@ -171,14 +169,14 @@ def IsFinite (x : K) : Prop :=
 /-- A surreal `x` is **infinitesimal** if it is bounded by every
     positive real. -/
 def IsInfinitesimal (x : K) : Prop :=
-  ∀ ε : ℝ, 0 < ε → |x| < (ofReal (K := K) ε : K)
+  ∀ ε : ℝ, 0 < ε → |x| < (ofReal ε : K)
 
 /-- An infinitesimal is finite. -/
 theorem IsInfinitesimal.isFinite {x : K} (hx : IsInfinitesimal x) :
     IsFinite x := by
   refine ⟨1, ?_⟩
-  have h : |x| < ((ofReal (K := K) (1 : ℝ) : K)) := hx 1 one_pos
-  have h2 : (ofReal (K := K) (1 : ℝ) : K) = 1 := by simp [map_one]
+  have h : |x| < ((ofReal (1 : ℝ) : K)) := hx 1 one_pos
+  have h2 : (ofReal (1 : ℝ) : K) = 1 := by simp [map_one]
   rw [h2] at h
   exact_mod_cast h.le
 
@@ -191,7 +189,7 @@ theorem zero_isInfinitesimal : IsInfinitesimal (0 : K) := by
 
 /-- The image of `ofReal` commutes with `abs`. -/
 theorem ofReal_abs (r : ℝ) :
-    |(SurrealField.ofReal (K := K) r : K)| = SurrealField.ofReal (K := K) |r| := by
+    |(SurrealField.ofReal r : K)| = SurrealField.ofReal |r| := by
   rcases le_or_gt 0 r with hr | hr
   · rw [abs_of_nonneg hr, abs_of_nonneg]
     have h := (SurrealField.ofReal_strictMono (K := K)).monotone hr
@@ -202,7 +200,7 @@ theorem ofReal_abs (r : ℝ) :
 
 /-- A real is infinitesimal in `K` iff it is zero. -/
 theorem ofReal_isInfinitesimal_iff_eq_zero (r : ℝ) :
-    IsInfinitesimal (SurrealField.ofReal (K := K) r : K) ↔ r = 0 := by
+    IsInfinitesimal (SurrealField.ofReal r : K) ↔ r = 0 := by
   refine ⟨fun hinf => ?_, ?_⟩
   · -- Forward: contraposition, choose ε = |r|/2 to get contradiction
     by_contra hne
@@ -213,7 +211,7 @@ theorem ofReal_isInfinitesimal_iff_eq_zero (r : ℝ) :
     rw [ofReal_abs] at h
     -- h : ofReal |r| < ofReal (|r|/2)
     have hlt : |r| / 2 < |r| := by linarith
-    have hmono : SurrealField.ofReal (K := K) (|r|/2) < (SurrealField.ofReal (K := K) |r| : K) :=
+    have hmono : SurrealField.ofReal (|r|/2) < (SurrealField.ofReal |r| : K) :=
       SurrealField.ofReal_strictMono hlt
     linarith
   · rintro rfl
@@ -237,10 +235,10 @@ theorem IsInfinitesimal.add {x y : K}
   have hx' := hx (ε/2) hhalf
   have hy' := hy (ε/2) hhalf
   have hsum : |x + y| ≤ |x| + |y| := abs_add_le x y
-  have hlt : |x| + |y| < SurrealField.ofReal (K := K) (ε/2) + SurrealField.ofReal (K := K) (ε/2) := by
+  have hlt : |x| + |y| < SurrealField.ofReal (ε/2) + SurrealField.ofReal (ε/2) := by
     exact add_lt_add hx' hy'
-  have heq : SurrealField.ofReal (K := K) (ε/2) + SurrealField.ofReal (K := K) (ε/2)
-              = (SurrealField.ofReal (K := K) ε : K) := by
+  have heq : SurrealField.ofReal (ε/2) + SurrealField.ofReal (ε/2)
+              = (SurrealField.ofReal ε : K) := by
     rw [← map_add]; congr 1; ring
   rw [heq] at hlt
   exact lt_of_le_of_lt hsum hlt
@@ -286,33 +284,33 @@ theorem IsInfinitesimal.mul_finite {x y : K}
       have habs_eq : |y| = 0 := le_antisymm hy_abs this
       exact abs_eq_zero.mp habs_eq
     rw [hy_zero, mul_zero, abs_zero]
-    have hpos : (0 : K) < SurrealField.ofReal (K := K) ε := by
+    have hpos : (0 : K) < SurrealField.ofReal ε := by
       have := SurrealField.ofReal_strictMono (K := K) hε
       rwa [map_zero] at this
     exact hpos
   · -- n ≥ 1: use |x| < ofReal (ε / n) and |y| ≤ n.
     have hn_pos_real : (0 : ℝ) < n := by exact_mod_cast hn0
     have hdiv_pos : (0 : ℝ) < ε / n := div_pos hε hn_pos_real
-    have hxlt : |x| < SurrealField.ofReal (K := K) (ε / n) := hx (ε / n) hdiv_pos
+    have hxlt : |x| < SurrealField.ofReal (ε / n) := hx (ε / n) hdiv_pos
     -- |x * y| = |x| * |y| < ofReal(ε/n) * ofReal n = ofReal ε
     have habs_mul : |x * y| = |x| * |y| := abs_mul x y
     have hy_nonneg : (0 : K) ≤ |y| := abs_nonneg y
     have hx_nonneg : (0 : K) ≤ |x| := abs_nonneg x
-    have hofReal_nonneg : (0 : K) ≤ SurrealField.ofReal (K := K) (ε / n) := by
+    have hofReal_nonneg : (0 : K) ≤ SurrealField.ofReal (ε / n) := by
       have := (SurrealField.ofReal_strictMono (K := K)).monotone hdiv_pos.le
       rwa [map_zero] at this
     -- |y| ≤ (n : K) = ofReal n
-    have hyn : |y| ≤ SurrealField.ofReal (K := K) (n : ℝ) := by
+    have hyn : |y| ≤ SurrealField.ofReal (n : ℝ) := by
       have := hn
       -- hn : |y| ≤ (n : K); need same as ofReal (n : ℝ)
-      have heq : (n : K) = SurrealField.ofReal (K := K) (n : ℝ) := by
-        rw [← map_natCast (SurrealField.ofReal (K := K)) n]
+      have heq : (n : K) = SurrealField.ofReal (n : ℝ) := by
+        rw [← map_natCast SurrealField.ofReal n]
       rwa [heq] at this
-    have hlt : |x| * |y| ≤ SurrealField.ofReal (K := K) (ε / n) * SurrealField.ofReal (K := K) (n : ℝ) := by
+    have hlt : |x| * |y| ≤ SurrealField.ofReal (ε / n) * SurrealField.ofReal (n : ℝ) := by
       apply mul_le_mul hxlt.le hyn hy_nonneg hofReal_nonneg
-    have heq_mul : SurrealField.ofReal (K := K) (ε / n) * SurrealField.ofReal (K := K) (n : ℝ)
-                    = (SurrealField.ofReal (K := K) ε : K) := by
-      rw [← map_mul]; congr 1; field_simp
+    have heq_mul : SurrealField.ofReal (ε / n) * SurrealField.ofReal (n : ℝ)
+                    = (SurrealField.ofReal ε : K) := by
+      rw [← map_mul]; congr 1; exact div_mul_cancel₀ _ hn_pos_real.ne'
     rw [heq_mul] at hlt
     -- Strict: |x * y| < ofReal ε.  We have |x * y| = |x| * |y| ≤ ofReal ε.
     -- Need to sharpen: since |x| < ofReal (ε / n) strictly and |y| ≤ ofReal n,
@@ -320,29 +318,29 @@ theorem IsInfinitesimal.mul_finite {x y : K}
     -- If |y| = 0 then |x|*|y| = 0 < ofReal ε.  Otherwise |y| > 0 and strict.
     rcases eq_or_lt_of_le hy_nonneg with hy0 | hy_pos
     · rw [habs_mul, ← hy0, mul_zero]
-      have hpos : (0 : K) < SurrealField.ofReal (K := K) ε := by
+      have hpos : (0 : K) < SurrealField.ofReal ε := by
         have := SurrealField.ofReal_strictMono (K := K) hε
         rwa [map_zero] at this
       exact hpos
     · rw [habs_mul]
       calc |x| * |y|
-          < SurrealField.ofReal (K := K) (ε / n) * |y| := by
+          < SurrealField.ofReal (ε / n) * |y| := by
             exact (mul_lt_mul_iff_of_pos_right hy_pos).mpr hxlt
-        _ ≤ SurrealField.ofReal (K := K) (ε / n) * SurrealField.ofReal (K := K) (n : ℝ) := by
+        _ ≤ SurrealField.ofReal (ε / n) * SurrealField.ofReal (n : ℝ) := by
             exact mul_le_mul_of_nonneg_left hyn hofReal_nonneg
-        _ = SurrealField.ofReal (K := K) ε := heq_mul
+        _ = SurrealField.ofReal ε := heq_mul
 
 /-- Uniqueness of the real part of a finite surreal: if two reals
     both differ from `x` by an infinitesimal, they are equal. -/
 theorem standardPart_unique {x : K} {r s : ℝ}
-    (hr : IsInfinitesimal (x - SurrealField.ofReal (K := K) r))
-    (hs : IsInfinitesimal (x - SurrealField.ofReal (K := K) s)) : r = s := by
+    (hr : IsInfinitesimal (x - SurrealField.ofReal r))
+    (hs : IsInfinitesimal (x - SurrealField.ofReal s)) : r = s := by
   -- (ofReal r - ofReal s) = (x - ofReal s) - (x - ofReal r) is inf.
   have hdiff : IsInfinitesimal
-      ((SurrealField.ofReal (K := K) r : K) - SurrealField.ofReal (K := K) s) := by
+      ((SurrealField.ofReal r : K) - SurrealField.ofReal s) := by
     have hrewrite :
-        (SurrealField.ofReal (K := K) r : K) - SurrealField.ofReal (K := K) s
-          = (x - SurrealField.ofReal (K := K) s) - (x - SurrealField.ofReal (K := K) r) := by
+        (SurrealField.ofReal r : K) - SurrealField.ofReal s
+          = (x - SurrealField.ofReal s) - (x - SurrealField.ofReal r) := by
       ring
     rw [hrewrite]
     have hadd := hs.add hr.neg
@@ -350,8 +348,8 @@ theorem standardPart_unique {x : K} {r s : ℝ}
     -- goal : IsInfinitesimal (x - ofReal s - (x - ofReal r))
     rw [sub_eq_add_neg]
     exact hadd
-  have heq : (SurrealField.ofReal (K := K) r : K) - SurrealField.ofReal (K := K) s
-              = SurrealField.ofReal (K := K) (r - s) := by rw [map_sub]
+  have heq : (SurrealField.ofReal r : K) - SurrealField.ofReal s
+              = SurrealField.ofReal (r - s) := by rw [map_sub]
   rw [heq] at hdiff
   have := (ofReal_isInfinitesimal_iff_eq_zero (K := K) (r - s)).mp hdiff
   linarith
@@ -362,7 +360,7 @@ theorem standardPart_unique {x : K} {r s : ℝ}
     uses Dedekind completeness of ℝ. -/
 -- Ref: [robinson1966] §3.2, [alling1987] Theorem 4.7.2
 theorem isFinite_has_standardPart {x : K} (hx : IsFinite x) :
-    ∃ r : ℝ, IsInfinitesimal (x - SurrealField.ofReal (K := K) r) := by
+    ∃ r : ℝ, IsInfinitesimal (x - SurrealField.ofReal r) := by
   obtain ⟨n, hn⟩ := hx
   -- |x| ≤ (n : K), so -(n : K) ≤ x ≤ (n : K).
   have hx_le : x ≤ (n : K) := le_trans (le_abs_self x) hn
@@ -371,12 +369,12 @@ theorem isFinite_has_standardPart {x : K} (hx : IsFinite x) :
     have hnn : -(n : K) ≤ -|x| := neg_le_neg hn
     linarith
   -- S := { q : ℝ | ofReal q ≤ x }
-  set S : Set ℝ := { q : ℝ | (SurrealField.ofReal (K := K) q : K) ≤ x } with hS_def
+  set S : Set ℝ := { q : ℝ | (SurrealField.ofReal q : K) ≤ x } with hS_def
   have hne : S.Nonempty := by
     refine ⟨-(n : ℝ), ?_⟩
-    change (SurrealField.ofReal (K := K) (-(n : ℝ)) : K) ≤ x
+    change (SurrealField.ofReal (-(n : ℝ)) : K) ≤ x
     rw [map_neg]
-    have : SurrealField.ofReal (K := K) ((n : ℝ)) = ((n : K)) := by
+    have : SurrealField.ofReal ((n : ℝ)) = ((n : K)) := by
       rw [map_natCast]
     rw [this]
     exact hneg_le_x
@@ -385,16 +383,16 @@ theorem isFinite_has_standardPart {x : K} (hx : IsFinite x) :
     intro q hq
     by_contra hgt
     push_neg at hgt
-    have h1 : (SurrealField.ofReal (K := K) (n : ℝ) : K) < SurrealField.ofReal (K := K) q :=
+    have h1 : (SurrealField.ofReal (n : ℝ) : K) < SurrealField.ofReal q :=
       SurrealField.ofReal_strictMono hgt
     rw [map_natCast] at h1
-    have : (SurrealField.ofReal (K := K) q : K) > x := lt_of_le_of_lt hx_le h1
+    have : (SurrealField.ofReal q : K) > x := lt_of_le_of_lt hx_le h1
     exact absurd hq (not_le.mpr this)
   set r := sSup S with hr_def
   refine ⟨r, ?_⟩
   intro ε hε
   -- Upper bound: r + ε > r = sup S, so ofReal (r + ε) ∉ S.
-  have hr_plus : x < SurrealField.ofReal (K := K) (r + ε) := by
+  have hr_plus : x < SurrealField.ofReal (r + ε) := by
     by_contra hle
     push_neg at hle
     have h_in_S : r + ε ∈ S := hle
@@ -403,17 +401,17 @@ theorem isFinite_has_standardPart {x : K} (hx : IsFinite x) :
   -- Lower bound: ∃ s ∈ S with r - ε < s.
   have hrε_lt_r : r - ε < r := by linarith
   obtain ⟨s, hs_in, hs_gt⟩ := exists_lt_of_lt_csSup hne hrε_lt_r
-  have hof_s_le : (SurrealField.ofReal (K := K) s : K) ≤ x := hs_in
-  have hr_minus : (SurrealField.ofReal (K := K) (r - ε) : K) < x := by
-    have hlt : (SurrealField.ofReal (K := K) (r - ε) : K) < SurrealField.ofReal (K := K) s :=
+  have hof_s_le : (SurrealField.ofReal s : K) ≤ x := hs_in
+  have hr_minus : (SurrealField.ofReal (r - ε) : K) < x := by
+    have hlt : (SurrealField.ofReal (r - ε) : K) < SurrealField.ofReal s :=
       SurrealField.ofReal_strictMono hs_gt
     linarith
   -- Combine: |x - ofReal r| < ofReal ε.
-  have hmap_add : (SurrealField.ofReal (K := K) (r + ε) : K)
-                    = SurrealField.ofReal (K := K) r + SurrealField.ofReal (K := K) ε := by
+  have hmap_add : (SurrealField.ofReal (r + ε) : K)
+                    = SurrealField.ofReal r + SurrealField.ofReal ε := by
     rw [map_add]
-  have hmap_sub : (SurrealField.ofReal (K := K) (r - ε) : K)
-                    = SurrealField.ofReal (K := K) r - SurrealField.ofReal (K := K) ε := by
+  have hmap_sub : (SurrealField.ofReal (r - ε) : K)
+                    = SurrealField.ofReal r - SurrealField.ofReal ε := by
     rw [map_sub]
   rw [hmap_add] at hr_plus
   rw [hmap_sub] at hr_minus
@@ -426,7 +424,7 @@ theorem isFinite_has_standardPart {x : K} (hx : IsFinite x) :
     The real is unique (= the standard part). -/
 -- Ref: [robinson1966] §3.2, [alling1987] Theorem 4.7.2
 theorem isFinite_decomposition {x : K} (hx : IsFinite x) :
-    ∃! r : ℝ, IsInfinitesimal (x - ofReal (K := K) r) := by
+    ∃! r : ℝ, IsInfinitesimal (x - ofReal r) := by
   obtain ⟨r, hr⟩ := isFinite_has_standardPart hx
   exact ⟨r, hr, fun s hs => standardPart_unique hs hr⟩
 

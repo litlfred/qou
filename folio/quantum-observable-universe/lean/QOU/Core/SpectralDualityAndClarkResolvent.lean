@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -18,7 +19,7 @@ set_option autoImplicit false
 /-!
 # Spectral Duality, Pre-Archimedean Cauchy–Clark Resolvent Tower, and Exact Cleared Critical Polynomials
 
-Self-contained Stage-`T2` (`[CommRing R]`, `[IsDomain R]`, and `[LinearOrder R] [IsStrictOrderedRing R]`,
+Self-contained Stage-`T2` (`[CommRing R]` and `[LinearOrder R] [IsStrictOrderedRing R]`,
 `0` `sorry`, `0` custom axioms, `0` `[Field]` binders, `0` `field_simp`, `0` `ℝ`/`ℂ` imports,
 `0` `Matrix`/`ModuleCat` imports, `0` `classical`) formalization of the five algebraic pillars
 unifying `q`-resolvent duality, `q`-projective chart inversion, exact cleared critical/saddle
@@ -26,7 +27,7 @@ polynomials, and the pre-Archimedean pullbacks of both Cima–Matheson–Ross (2
 Cima–Ross–Wogen (2008) / Cima–Garcia–Ross–Wogen (2010) across the Archimedean functor boundary:
 
 1. **§1. Cleared Rational Cauchy–Clark Resolvent, Cyclic-Quotient Non-Collision, and Formal
-   Derivative Identity (`[CommRing R]` & `[IsDomain R]`):**
+   Derivative Identity (`[CommRing R]`):**
    - For poles `a : Fin n → R` and weights `w : Fin n → R`, defines the monic pole product
      `poleProd a z = ∏ i, (z - a i)`, the `i`-th Lagrange cofactor
      `lagrangeHat a i z = ∏ j ≠ i, (z - a j)`, and the cleared Cauchy–Clark numerator
@@ -35,7 +36,7 @@ Cima–Ross–Wogen (2008) / Cima–Garcia–Ross–Wogen (2010) across the Arch
    - Proves `(z - a i) * lagrangeHat a i z = poleProd a z`, the division-free cleared resolvent
      identity `poleProd a z * (∑ i, w i * inv_i i) = clearedCauchyNumerator a w z`, the cyclic
      evaluation formula `clearedCauchyNumerator a w (a i) = w i * ∏ j ≠ i, (a i - a j)`,
-     pole non-collision `clearedCauchyNumerator a w (a i) ≠ 0` over `[IsDomain R]`, and the
+     pole non-collision `clearedCauchyNumerator a w (a i) ≠ 0` for regular differences of poles, and the
      unit-weight formal derivative identity `derivative (poleProdPoly a) = clearedCauchyPoly a 1`.
 
 2. **§2. Exact Alternating-Sign Interval Root Selector Over `[IsStrictOrderedRing R]`:**
@@ -156,19 +157,16 @@ theorem clearedCauchyNumerator_eval_pole {R : Type*} [CommRing R] {n : ℕ}
     exact False.elim (h_not_mem (Finset.mem_univ i))
 
 /-- **Pole–Critical Non-Collision Theorem:**
-Over any integral domain `[CommRing R] [IsDomain R]`, if the poles `a` are pairwise distinct
-(`Function.Injective a`) and `w_i ≠ 0`, then `S_n(a_i) ≠ 0`: no root of the cleared critical
+Over any commutative ring, if no difference `a_i - a_j` (`j ≠ i`) is a zero divisor and `w_i ≠ 0`, then `S_n(a_i) ≠ 0`: no root of the cleared critical
 polynomial `S_n` ever collides with a pole of `P_n`. -/
-theorem clearedCauchyNumerator_eval_pole_ne_zero {R : Type*} [CommRing R] [IsDomain R]
-    {n : ℕ} (a w : Fin n → R) (h_inj : Function.Injective a)
-    (i : Fin n) (hw : w i ≠ 0) :
+theorem clearedCauchyNumerator_eval_pole_ne_zero {R : Type*} [CommRing R]
+    {n : ℕ} (a w : Fin n → R) (i : Fin n)
+    (h_reg : ∀ j, j ≠ i → a i - a j ∈ nonZeroDivisors R) (hw : w i ≠ 0) :
     clearedCauchyNumerator a w (a i) ≠ 0 := by
   rw [clearedCauchyNumerator_eval_pole]
-  refine mul_ne_zero hw ?_
-  rw [Finset.prod_ne_zero_iff]
-  intro j hj
-  have h_ne : j ≠ i := (Finset.mem_erase.mp hj).1
-  exact sub_ne_zero.mpr fun h_eq => h_ne (h_inj h_eq.symm)
+  have hprod : ∏ j ∈ Finset.univ.erase i, (a i - a j) ∈ nonZeroDivisors R :=
+    prod_mem fun j hj => h_reg j (Finset.mem_erase.mp hj).1
+  exact fun h => hw (mem_nonZeroDivisors_iff_right.1 hprod _ h)
 
 /-- Polynomial evaluation compatibility for `poleProdPoly`, `lagrangeHatPoly`, and
 `clearedCauchyPoly`. -/

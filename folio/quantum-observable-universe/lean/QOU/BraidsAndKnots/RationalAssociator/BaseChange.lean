@@ -3,7 +3,7 @@ import QOU.BraidsAndKnots.RationalAssociator.AssociatorInduction
 namespace QOU.BraidsAndKnots.RationalAssociator
 open TensorProduct
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 section EvalK
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
@@ -230,7 +230,7 @@ theorem evK_split {N : ℕ} {Φ : FreeAlgebra ℚ (Fin 2)} (z : K ⊗[ℚ] FF d)
 /-- **(B0).** Let `d ≥ 1`, `ε(Φ) = ε(E) = 1`, and let `ΦK = 1 ⊗ Φ + z` with `z ∈ K ⊗ FF d` be an
 associator in `K ⊗ U4 (d + 1)`. Then there is a rational `x ∈ FF d` with `Φ + x` an associator
 in `U4 (d + 1)`, and `1 ⊗ x − z` solves the base-changed homogeneous system. -/
-theorem rational_lift_of_assocK (hd : 1 ≤ d) {E Φ : FreeAlgebra ℚ (Fin 2)}
+theorem rational_lift_of_assocK [Nontrivial K] (hd : 1 ≤ d) {E Φ : FreeAlgebra ℚ (Fin 2)}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : FreeAlgebra.algebraMapInv Φ = 1)
     (z : K ⊗[ℚ] FF d)
     (hK : AssocK K (d + 1) E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z)) :
@@ -336,7 +336,7 @@ theorem rational_lift_of_assocK (hd : 1 ≤ d) {E Φ : FreeAlgebra ℚ (Fin 2)}
 
 /-- **(B0), in the form of the named descent hypothesis.** A `K`-associator `1 ⊗ Φ + z`,
 `z ∈ K ⊗ FF d`, in `K ⊗ U4 (d + 1)` gives `SolvableOver K d E Φ`. -/
-theorem solvableOver_of_assocK (hd : 1 ≤ d) {E Φ : FreeAlgebra ℚ (Fin 2)}
+theorem solvableOver_of_assocK [Nontrivial K] (hd : 1 ≤ d) {E Φ : FreeAlgebra ℚ (Fin 2)}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : FreeAlgebra.algebraMapInv Φ = 1)
     (z : K ⊗[ℚ] FF d)
     (hK : AssocK K (d + 1) E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z)) :

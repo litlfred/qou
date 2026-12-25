@@ -64,7 +64,8 @@ functor with these properties is `desc C` (`desc_unique`). Together: `isColimit_
 Not here: the monoidal structure (the thread proving the Hecke category modular owns it) and the
 unit object (labels start at one strand).
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring; the list of
+simple objects is over a local ring, see `TLCupCap.exists_simple_not_mvn_std`.
 
 -- Ref: [jones1983] Index for subfactors, §4.
 -- Ref: [leitner2026] the Temperley–Lieb chapter (bean `hkmt`).
@@ -891,24 +892,25 @@ end Glue
 
 section Modular
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsLocalRing K]
 
 /-- **Modular data of the glued semisimplified Temperley–Lieb category at a root of unity.**
-With `ζ = ω²` a primitive `2(k+2)`-th root and `δ = ζ + ζ⁻¹`:
+Over a local ring, with `ζ = ω²` a root of level `k` (over a field: a primitive `2(k+2)`-th root)
+and `δ = ζ + ζ⁻¹`:
 1. every simple idempotent of every `End [a]` of the glued category is isomorphic to the image of
    the vacuum or some `p_m`, `m < k`, with cups, and that image is nonzero;
 2. the braid `S`-matrix on these `k + 1` simples, whose entries are glued traces (`cH_eq_trG`),
    is `[(i+1)(j+1)]`;
-3. it is invertible. -/
-theorem modular_data_glued (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2)))
+3. its determinant is not a zero divisor. -/
+theorem modular_data_glued (ω : Kˣ) (k : ℕ) (hζ : LevelRoot (ω ^ 2) k)
     {ε : K} (T : MarkovTower (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
     (∀ (a : ℕ) (e : End (GObj.mk a : GObj T hε)), IsSimpleIdem K e →
       ∃ s, StdLt (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) k a s ∧
         MvN e (endEquiv T hε a (s : Q T a)) ∧ endEquiv T hε a (s : Q T a) ≠ 0) ∧
     braidS (ω : K) T k = sMatrix (ω ^ 2) k ∧
-    (braidS (ω : K) T k).det ≠ 0 := by
-  refine ⟨fun a e he => ?_, braidS_eq_sMatrix ω k hζ T hε, braidS_det_ne_zero ω k hζ T hε⟩
+    (braidS (ω : K) T k).det ∈ nonZeroDivisors K := by
+  refine ⟨fun a e he => ?_, braidS_eq_sMatrix ω k hζ T hε, braidS_det_regular ω k hζ T hε⟩
   set E := endEquiv T hε a
   have hφ : IsSimpleIdem K (E.symm e) :=
     isSimpleIdem_of_algEquiv E (by rwa [AlgEquiv.apply_symm_apply])

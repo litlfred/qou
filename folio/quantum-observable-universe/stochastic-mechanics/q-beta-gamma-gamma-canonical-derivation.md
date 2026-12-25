@@ -49,7 +49,7 @@ Categorical-chain reading of the $c_k$ coefficients from [$\mathfrak{Q}_\beta$ c
 
 **Resolving the ambiguity: fitted versus categorical reading**
 
-An end-to-end computation of the categorical-derivation chain shows the following. The N=2 $\to$ N=3 transition reduces the residual against CODATA \cite{codata2022} by 112$\times$. This reduction is observable above CODATA's 0.4 ppm measurement floor. The categorical identification $c_3 = J_{\text{Hopf}}(q{=}1) = -2$ is empirically validated, not just an empirical fit.
+At the auxiliary loop parameter $z_{\mathrm{aux}} > 0$ with $z_{\mathrm{aux}}^2 = q/(q+1)^2$, the extracted $c_3$ is close to the Hopf value $J_{\text{Hopf}}(q{=}1) = -2$. At the canonical parameter $z = q^3/(q^2+1)$, where the ladder is [the D-frame $c_k$ ladder](#def:qbeta-d-frame-ck-ladder), it is not, so the identification is not established there.
 
 The fitted reading, in which $c_2$ is chosen to match the data, provides no structural derivation of the 1.7% deviation. The categorical reading — Kashiwara $c_2 = b^2$ together with Hopf $c_3 = -2$ — provides structural content: each rung's coefficient is derived from aether-only data via the categorical chain.
 
@@ -61,4 +61,4 @@ Can the $c_3 = -2$ Hopf assignment be proved rigorously? A rigorous proof requir
 
 **Open question: higher orders**
 
-Once the structural identification is settled, the construction extends to higher orders where the simple Kashiwara + Jones alternation breaks down. The empirical $c_5, c_6$ remain unidentified pending a refined mathematical framing.
+Once the structural identification is settled, the construction extends to higher orders where the simple Kashiwara + Jones alternation breaks down. No derivation of the empirical $c_5, c_6$ is known.

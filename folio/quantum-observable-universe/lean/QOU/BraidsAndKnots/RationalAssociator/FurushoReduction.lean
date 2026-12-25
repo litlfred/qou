@@ -179,14 +179,14 @@ theorem assocDefect_pent_eq_zero {N : ℕ} {E Φ : F2}
   simp only [assocDefect]
   exact sub_eq_zero.2 hp.symm
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- **The reduction step.** Let `d ≥ 1`, `E` a compatible family of exponentials, and
 `PentagonHexagonLie d`. If `Φ` satisfies the level invariant at degree `d` (some group-like
 `K`-associator for `E N` at every level `N ≥ d + 1` agrees with `1 ⊗ Φ` modulo `FFK d`), and
 `Φ` satisfies the pentagon in `U4 (d + 1)` and is group-like modulo `FF2 (d + 1)`, then `Φ` is
 an associator in `U4 (d + 1)` for `E (d + 1)`. -/
-theorem assocU4_succ_of_pentagon {d : ℕ} (hd : 1 ≤ d) (hFL : PentagonHexagonLie d)
+theorem assocU4_succ_of_pentagon [Nontrivial K] {d : ℕ} (hd : 1 ≤ d) (hFL : PentagonHexagonLie d)
     {E : ℕ → F2} {Φ : F2} (hE : ExpFamily E) (h : LevelInv K E d Φ)
     (hp : Pentagon Φ (t (d + 1) 0) (t (d + 1) 1) (t (d + 1) 3) (t (d + 1) 4) (t (d + 1) 5))
     (hg : GL (d + 1) Φ) : AssocU4 (d + 1) (E (d + 1)) Φ := by
@@ -229,7 +229,7 @@ theorem LevelInv.congr {E : ℕ → F2} {Φ Φ' : F2} {d : ℕ} (h : LevelInv K 
 
 /-- If `Φ` is already an associator one degree up (for `E (d + 1)`), the level invariant moves
 up with it (`realign` with the prescribed correction `0`). -/
-theorem LevelInv.succ_of_assoc {E : ℕ → F2} {Φ : F2} {d : ℕ} (hd : 1 ≤ d)
+theorem LevelInv.succ_of_assoc [Nontrivial K] {E : ℕ → F2} {Φ : F2} {d : ℕ} (hd : 1 ≤ d)
     (hE : ExpFamily E) (h : LevelInv K E d Φ) (ha : AssocU4 (d + 1) (E (d + 1)) Φ)
     (hg : GL (d + 1) Φ) : LevelInv K E (d + 1) Φ := by
   refine ⟨h.1, fun N hN => ?_⟩
@@ -240,7 +240,7 @@ theorem LevelInv.succ_of_assoc {E : ℕ → F2} {Φ : F2} {d : ℕ} (hd : 1 ≤ 
 
 /-- The level invariant at degree 3 for any `Φ` that is an associator modulo degree 3 (for
 `E 3`) and group-like modulo `FF2 3`, given the `K`-tower. -/
-theorem levelInv_three {E : ℕ → F2} {Φ : F2} (hE : ExpFamily E)
+theorem levelInv_three [Nontrivial K] {E : ℕ → F2} {Φ : F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) (h3 : AssocU4 3 (E 3) Φ) (hg : GL 3 Φ) :
     LevelInv K E 3 Φ := by
   have h₀ : LevelInv K E 1 1 := by
@@ -263,7 +263,7 @@ exponentials, `N ≥ 3`, and assume `GroupLikeKAssociatorTower K E` and `Pentago
 all `d ≥ 3`. A rational `Φ`, group-like modulo `FF2 N`, satisfying the pentagon in `U4 N`, and
 an associator modulo degree 3 for `E 3`, is an associator in `U4 N` for `E N`: (5.12) and the
 hexagon hold. -/
-theorem assocU4_of_pentagon {E : ℕ → F2} (hE : ExpFamily E)
+theorem assocU4_of_pentagon [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) (hFL : ∀ d, 3 ≤ d → PentagonHexagonLie d)
     {N : ℕ} (hN : 3 ≤ N) {Φ : F2} (h3 : AssocU4 3 (E 3) Φ)
     (hp : Pentagon Φ (t N 0) (t N 1) (t N 3) (t N 4) (t N 5)) (hg : GL N Φ) :
@@ -284,7 +284,7 @@ theorem assocU4_of_pentagon {E : ℕ → F2} (hE : ExpFamily E)
 /-- **The hexagon is redundant for group-like solutions normalised in degree 2**, under the same
 hypotheses: for `N ≥ 3` and `Φ` group-like modulo `FF2 N`, `Φ` is an associator in `U4 N` for
 `E N` iff it satisfies the pentagon in `U4 N` and is an associator modulo degree 3 for `E 3`. -/
-theorem assocU4_iff_pentagon {E : ℕ → F2} (hE : ExpFamily E)
+theorem assocU4_iff_pentagon [Nontrivial K] {E : ℕ → F2} (hE : ExpFamily E)
     (hT : GroupLikeKAssociatorTower K E) (hFL : ∀ d, 3 ≤ d → PentagonHexagonLie d)
     {N : ℕ} (hN : 3 ≤ N) {Φ : F2} (hg : GL N Φ) :
     AssocU4 N (E N) Φ ↔

@@ -77,7 +77,7 @@ class TwoFiltrationBridge where
 
 /-! ### What `gbDepth` actually grades — bean `wpdb`
 
-`rem:phi-q-categorical-truncation-argument` Step 3 and two sibling blocks use
+Two blocks use
 `Z^(k)(A) = span{eλ : gbDepth λ = k}` as the centre's depth grading, citing
 `prop:curvature-rank-gb-stratification` — which stratifies by the curvature
 rank of **words** and mentions no partition. That bridge is stated nowhere
@@ -184,7 +184,7 @@ theorem gbDepth_p111 : gbDepth p111 = 3 := by
 All three `H₃` blocks have GB-depth `3`, so `Z(H₃) = Z^(3)` and every other
 stratum is zero.
 
-The downstream consequence is the point. `conj:phi-q-categorical-truncation`
+The downstream consequence is the point. `prop:cell-depth-truncation`
 sets `k⋆(T_w) := max {gbDepth λ : λ ∈ supp(T_w)}` and states that the
 truncation depth is *"structurally locked to the NF support of `T_w`"*. At
 `n = 3` that maximum is `3` for **every** `T_w` with nonempty support — it is
@@ -254,7 +254,7 @@ five times in the tree. Worse, the spelling chosen to dodge a shadowing problem
 (`cellContent`, so as not to occupy the bare `QOU.BraidKnot.content` slot that
 `open QOU.BraidKnot` would shadow) collided head-on with
 `QOU.BraidKnot.cellContent` in the standalone sibling
-`mass-theory/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
+`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
 name at an incompatible signature. Shadowing is a readability hazard; a
 duplicate declaration is a hard error the moment anything imports both. The
 rename traded down.
@@ -324,86 +324,33 @@ theorem content_image_eq_range (μ : YoungDiagram) (h : μ.cells.Nonempty) :
 Stated on the image rather than on the extremes, because that is the form the
 algebra side has to match: the JM eigenvalues are a *set*, one per content, and
 what a bridge would have to reproduce is its cardinality. See
-`card_eigen_image` below. -/
+`card_image_content_comp` below. -/
 theorem card_content_image (μ : YoungDiagram) (h : μ.cells.Nonempty) :
     (μ.cells.image content).card = gbDepth μ := by
   rw [content_image_eq_range μ h,
     Finset.card_image_of_injective _ (fun a b hab => by omega), Finset.card_range]
 
-/-! ### The algebraic restatement, conditional on the seminormal eigenvalue GAP -/
+/-! ### The algebraic restatement -/
 
-/-- **The seminormal eigenvalue theorem, carried as a §3b-cond hypothesis.**
-
-The content is: the Jucys–Murphy element `L_k` acts on the seminormal basis of
-the `λ`-block by a scalar depending only on the content of the cell added at
-step `k` — `q^{2c}` in the QOU convention — and that assignment is injective at
-generic `q`. This is **not proved in the corpus**: `QJucysMurphy.lean` records it
-as an open GAP (Ref: [ram1997] Thm 4.1, [murphy1992], [hoefsmit1974]).
-
-Per §3b-cond the class carries the *hypotheses*, never the conclusion. The two
-fields are the eigenvalue assignment and its injectivity; `card_eigen_image`
-below **derives** the count from them rather than asserting it. Discharging this
-class is option A of bean `wpdb` and would make the results downstream of it
-unconditional; it is deliberately left without an instance, which is the honest
-representation of an open statement. -/
-class SeminormalEigenvalue (K : Type*) where
-  /-- The eigenvalue `L_k` acts by, as a function of the added cell's content. -/
-  eigenOfContent : ℤ → K
-  /-- At generic `q` the assignment `c ↦ q^{2c}` separates contents. -/
-  eigenOfContent_injective : Function.Injective eigenOfContent
-
-variable {K : Type*} [SeminormalEigenvalue K] [DecidableEq K]
-
-/-- The Jucys–Murphy eigenvalue attached to a cell. -/
-def eigen (c : ℕ × ℕ) : K := SeminormalEigenvalue.eigenOfContent (content c)
-
-/-- The `λ`-block carries as many distinct JM eigenvalues as `λ` has contents.
-
-Pure consequence of injectivity — the eigenvalue map does not collapse any two
-diagonals — so nothing about `H_n(q)` is smuggled in beyond the class fields. -/
-theorem card_eigen_image (μ : YoungDiagram) :
-    (μ.cells.image (eigen (K := K))).card = (μ.cells.image content).card := by
-  have himg : μ.cells.image (eigen (K := K))
-      = (μ.cells.image content).image SeminormalEigenvalue.eigenOfContent := by
+/-- An injective function of the content takes exactly `gbDepth λ` values on the cells of `λ`. -/
+theorem card_image_content_comp {K : Type*} [DecidableEq K] {f : ℤ → K}
+    (hf : Function.Injective f) (μ : YoungDiagram) (h : μ.cells.Nonempty) :
+    (μ.cells.image fun c => f (content c)).card = gbDepth μ := by
+  have himg : (μ.cells.image fun c => f (content c)) = (μ.cells.image content).image f := by
     rw [Finset.image_image]; rfl
-  rw [himg,
-    Finset.card_image_of_injective _ SeminormalEigenvalue.eigenOfContent_injective]
+  rw [himg, Finset.card_image_of_injective _ hf, card_content_image μ h]
 
-/-- **`gbDepth λ` is the number of distinct JM eigenvalues on the `λ`-block** —
-conditional on `SeminormalEigenvalue`.
+/-! ### The content spread inside the algebra
 
-This is the partition side of bean `wpdb` said entirely inside the algebra: no
-diagram, no hook, no cell. It is *not* the bridge — the word side is still
-unrelated to it — but it is the shape the word side would have to match, and it
-localises the whole remaining partition-side debt in one named open class. -/
-theorem gbDepth_eq_card_eigen (μ : YoungDiagram) (h : μ.cells.Nonempty) :
-    (μ.cells.image (eigen (K := K))).card = gbDepth μ := by
-  rw [card_eigen_image, card_content_image μ h]
+The Jucys–Murphy element `L_k` acts on the seminormal basis by `q^{2c}`, with `c` the content of the
+cell holding `k + 1` (`QOU.SchurWeyl.SeminormalRep.seminormalRepOf_qJM`), and `c ↦ q^{2c}` is
+injective at generic `q`. So
 
-/-! ### Where this stops, and why
+  gbDepth λ  =  #{ distinct eigenvalues of the Jucys–Murphy elements on the λ-block },
 
-The natural next step is to read the content spread back inside the algebra.
-The Jucys–Murphy element `L_k` acts on the seminormal basis with eigenvalue
-`q^{2c(k)}` (QOU convention, `QOU/SchurWeyl/QJucysMurphy.lean`), and `c ↦ q^{2c}`
-is injective at generic `q`, so
-
-  gbDepth λ  =  #{ distinct JM eigenvalues on the λ-block }
-
-would be an *intrinsically algebraic* restatement — no diagram, no hook — and
-that is the shape the word side would have to match.
-
-**It is not provable here, and the obstruction is not this file's.** The
-seminormal eigenvalue statement is itself an open GAP in the corpus:
-`QJucysMurphy.lean` records *"Seminormal eigenvalue — GAP: `L_k` acts with
-eigenvalue `q^{2c(k)}` on the seminormal basis"* (Ref: [ram1997] Thm 4.1,
-[murphy1992], [hoefsmit1974]), and the block-eigenvalue statement is a further
-GAP downstream of it.
-
-So the bridge bottoms out in an already-known gap rather than in a new one.
-Closing it needs the seminormal eigenvalue theorem first — after which the
-identity above should follow from `gbDepth_eq_content_spread` plus injectivity
-of `c ↦ q^{2c}`, and the remaining question becomes the well-definedness of the
-word filtration (bean `wpdb`).
+a statement with no diagram in it. It is `card_qJM_eigenvalues_eq_gbDepth`, proved in
+`BraidKnotOctonion/GbDepthJucysMurphy.lean` over any commutative ring. What remains open is the word
+side of the bridge (bean `wpdb`).
 -/
 
 end QOU.BraidKnot

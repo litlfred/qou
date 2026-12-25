@@ -33,8 +33,42 @@
         "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
         "evidence": "lean.ref QOU.StandardModel.su2_emergence_volume_determinant_of_preserves (StandardModel/su2_emergence_volume_determinant.lean:135; source compiles clean): [CommRing R], c with c*x=0 -> x=0, g : Matrix (Fin 2)(Fin 2) R preserving volForm c => det g = 1 and exists SL(2,R) lift; corollary gauge_group_special_linear_of_preserves gives G subset SL(2,R). Narrative statement (rank-two free fibre, value c non-zero-divisor, preservation => det=1, G subset SL(2,R)) matches exactly; naturality-to-preservation step marked as remark; proof shows epsilon(gv,gw)=det g*epsilon(v,w) and c(det g-1)=0 as in volForm_mulVec/det_eq_one_of_preserves_volForm. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -> rank_quantum_plane (a k = k+1, PolyBounded) -> rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks >= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.",
         "notes": "Header 'conditional on rank-naturality ... through the rank-two setting of its parent theorem' is accurate only as inherited context: the Lean lemma assumes R^2 and uses no RankNaturality; proof says so explicitly. Note: the built .olean for su2_emergence_volume_determinant is stale (lacks _of_preserves); source compiles."
+      },
+      {
+        "field_hash": {
+          "md": "aae50f2c35b2",
+          "ts": "bc42b270e442",
+          "lean": "823b437b852d",
+          "lean_statement": "f6dc36f1b606"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:34.211Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      },
+      {
+        "field_hash": {
+          "md": "dda90919a9a7",
+          "ts": "bc42b270e442",
+          "lean": "823b437b852d",
+          "lean_statement": "f6dc36f1b606"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:30.605Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
       }
     ]
   },
-  "updated_at": "2026-12-18T19:28:51.372Z"
+  "updated_at": "2026-12-22T23:10:30.605Z"
 }

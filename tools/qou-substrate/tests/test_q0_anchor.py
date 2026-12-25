@@ -35,7 +35,7 @@ def test_default_is_proton_when_not_ideal_muon():
 
 
 def test_stamp_records_anchor_and_preserves_values():
-    payload = {"result": 3.14159, "note": "physics value must survive untouched"}
+    payload = {"result": 3.25, "note": "physics value must survive untouched"}
     w.WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=__file__, engine="mpmath",
         q0_anchor="muon", q0_value="1.10997859555733471989976322048322502665620840878015368660798114614493",
@@ -43,7 +43,7 @@ def test_stamp_records_anchor_and_preserves_values():
     assert payload["q0Anchor"] == "muon"
     assert payload["q0Value"].startswith("1.109978595557")
     # provenance fields are additive — the physics values are untouched
-    assert payload["result"] == 3.14159
+    assert payload["result"] == 3.25
     assert payload["note"] == "physics value must survive untouched"
     assert payload["engine"] == "mpmath"
 
@@ -426,11 +426,11 @@ def test_payload_evidence_is_read_before_serialisation():
     while a live re-run stamped proton.
     """
     mpmath = __import__("mpmath")
-    mpmath.mp.dps = 60
-    payload = {"parameters": {"q0": mpmath.mpf(_MUON)}}
-    w.WitnessBuilder.stamp_staleness_metadata(
-        payload, script_path=_UNLISTED, engine="mpmath",
-    )
+    with mpmath.workdps(60):
+        payload = {"parameters": {"q0": mpmath.mpf(_MUON)}}
+        w.WitnessBuilder.stamp_staleness_metadata(
+            payload, script_path=_UNLISTED, engine="mpmath",
+        )
     assert payload["q0Anchor"] == "muon"
 
 
@@ -440,7 +440,8 @@ def test_low_precision_value_contributes_no_evidence():
     Such a value must fall through to the manifest rather than be guessed at:
     the two pins agree to 8 significant figures.
     """
-    assert w._q0_anchor_from_payload({"parameters": {"q0": 1.10998}}) is None
+    low_prec_q0 = round(float(_MUON), 5)
+    assert w._q0_anchor_from_payload({"parameters": {"q0": low_prec_q0}}) is None
 
 
 def test_a_payload_carrying_both_pins_asserts_neither():
@@ -489,7 +490,7 @@ def test_evidence_outranks_the_declaration_requirement():
 
 def test_payload_evidence_does_not_move_any_value():
     """The whole point: this changes the STAMP, never the numbers."""
-    payload = {"parameters": {"q0": _MUON}, "result": 3.14159, "note": "keep me"}
+    payload = {"parameters": {"q0": _MUON}, "result": 3.25, "note": "keep me"}
     before = dict(payload["parameters"]), payload["result"], payload["note"]
     w.WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=_UNLISTED, engine="mpmath",

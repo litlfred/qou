@@ -20,7 +20,7 @@ with Ocneanu conditional expectations, `E k (a sₖ b) = z (a b)` for `a, b ∈ 
   `z₋ = z − h`.
 * `heckeInv_eq_of_markovEquiv`: for every corpus Markov tower and units `λ, μ` with `λ z μ = 1 = λ⁻¹ (z − h) μ`,
   the normalised Hecke invariant is constant on Markov classes, hence a function on `BraidClosure` — a link
-  invariant exactly modulo the (Lean-pending) `MarkovTheorem`.
+  invariant, by Markov's theorem (`GeomBraid.markovTheorem_linkTypes`).
 -/
 
 namespace QOU.LinkCarrier

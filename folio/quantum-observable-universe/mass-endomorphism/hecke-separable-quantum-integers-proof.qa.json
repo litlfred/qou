@@ -1,0 +1,53 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fcc80d97504e",
+          "ts": "51fa17afb771"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:17:42.299Z",
+        "reviewed_sha": "6b13adc42c67bdc65c1af113d9f970aa967a5416",
+        "evidence": "hecke_centre_and_separability has the three parts of the statement; narrative steps match Lean: heckeMap (specialisation), exists_dual_trace_generic/_laurent (part 1), centreEquivTrace (part 2), DualBases.avg_eq_one, jmProd_eq_unit, exists_content_ne, exists_avg_laurent (part 3)."
+      },
+      {
+        "field_hash": {
+          "md": "e6a5bdd62db7",
+          "ts": "51fa17afb771"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:40:05.526Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "Same argument as HeckeSpecialization, SymmetricCasimir and HeckeSeparable; four sentences reworded since the last review."
+      },
+      {
+        "field_hash": {
+          "md": "8d002f11ac89",
+          "ts": "e8dc9b9bed54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:01:27.244Z",
+        "reviewed_sha": "906288290379a586b38053c18d2d2a714b09fd19",
+        "evidence": "Same steps as Lean: (1)-(3) HeckeSpecialization/HeckeSeparable; (4) entries a(d)=q^d/[d] and [d-1][d+1]/[d]^2 with |d|<=n (content_sub_le, exists_entry), diagonal units from JM products, swap chain (exists_unit), specialisation (IsUnitFamily.map), onto + equal rank gives bijective (exists_equiv)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:01:27.244Z"
+}

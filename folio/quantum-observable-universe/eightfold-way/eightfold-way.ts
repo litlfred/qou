@@ -27,7 +27,7 @@ export default chapter({
   sections: [
     // ── §1. The A₂ root system from three-strand braiding ────────
     section({
-      title: "The $A_2$ root system from three-strand braiding",
+      title: "Flavour from braiding",
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
@@ -43,6 +43,8 @@ export default chapter({
       blocks: [
         "q-deformed-flavor-charges-intro",
         "quantum-weight-multiplicities",
+        "quantum-modules-no-symmetry",
+        "quantum-modules-no-symmetry-proof",
         "q-deformation-weight-lattice",
         "flavor-charge-assignments",
       ],
@@ -73,6 +75,7 @@ export default chapter({
         "color-su3-from-g2",
         "color-su3-from-g2-proof",
         "sl-n-color-framing",
+        "sl-n-color-framing-proof",
         "sl-n-color-frame-scope",
         "garside-amphichirality-and-strong-cp-vanishing",
         "garside-amphichirality-and-strong-cp-vanishing-proof",
@@ -92,6 +95,8 @@ export default chapter({
         "flavoured-quantum-observable-universe",
         "schur-weyl-eightfold",
         "schur-weyl-eightfold-proof",
+        "cauchy-decomposition",
+        "cauchy-decomposition-proof",
         "borromean-decuplet-derivation",
         "borromean-decuplet-derivation-proof",
         "delta-quartet-isospin-ladder",

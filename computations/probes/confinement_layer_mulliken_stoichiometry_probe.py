@@ -49,7 +49,7 @@ directly with `QOU.Observations.ConfinementLayerMullikenStoichiometry` (0 sorry,
        identity (`birch_hessian_quad_form_sum_sq_and_pos`).
 
 STRICT ANTI-FIT & PRECISION DISCIPLINE:
-  - mp.dps = 95 compute / 80 output set before all module-level mpf evaluations; zero float64, zero math.
+  - 95-dps compute / 80-dps output set via set_compute_dps(95) before all module-level mpf evaluations; zero float64, zero math.
   - Zero fitted parameters: only (m_e, q_0) enter all QOU energy scales.
   - Evaluates strictly at the physical proton pin q_at(80) (q0Anchor="proton"; muon pin is on hold per 2026-11-28 owner ruling until rederivation).
 """
@@ -78,7 +78,6 @@ _qsp.OUTPUT_DPS = 80
 _qsp.PRECISION_GUARD = 15
 _qsp.COMPUTE_DPS = 95
 set_compute_dps(95)
-mp.dps = max(mp.dps, 95)
 
 import sympy as sp  # noqa: E402
 from codata_constants import ame_binding_mev  # noqa: E402
@@ -449,6 +448,252 @@ def _occ_of(n_elec: int) -> tuple[int, int, int, int]:
     return n1, n2s, n2p, n3s
 
 
+try:
+    import flint as _flint
+    _HAS_FLINT_ARB = hasattr(_flint, "arb")
+except ImportError:
+    _flint = None
+    _HAS_FLINT_ARB = False
+
+_FACT_INT: list[int] = [1]
+for _fk in range(1, 41):
+    _FACT_INT.append(_FACT_INT[-1] * _fk)
+
+_C2_2P_NUM: list[int] = [0, 0, -1, -3, -3, -4, -6]
+
+
+def _mpf_to_arb(x: mpf):
+    sign, man, exp, _bc = x._mpf_
+    if man == 0:
+        return _flint.arb(0)
+    signed_man = -int(man) if sign else int(man)
+    return _flint.arb(signed_man) * (_flint.arb(2) ** int(exp))
+
+
+def _atomic_roothaan_energy_flint(z_nuc: int, n_elec: int, params: list[mpf]) -> mpf | None:
+    """Certified ``flint.arb`` evaluation of ``atomic_roothaan_energy_ha``.
+
+    Uses exact integer factorials and power recurrences (zero ``float64``) at
+    ``mp.dps + 24`` guard digits, falling back to pure ``mpmath`` if any ball
+    radius exceeds ``10^{-(mp.dps + 4)}``.
+    """
+    if not _HAS_FLINT_ARB:
+        return None
+    target_dps = int(mp.dps)
+    guard = max(target_dps + 28, 60)
+    old_dps = _flint.ctx.dps
+    try:
+        _flint.ctx.dps = guard
+        arb = _flint.arb
+        zero = arb(0)
+        one = arb(1)
+        half = one / 2
+        tol_arb = arb(10) ** (-(target_dps + 4))
+        fact_a = [arb(v) for v in _FACT_INT]
+
+        def gamma_a(p: int, rate):
+            return fact_a[p] / (rate ** (p + 1))
+
+        def compress_a(terms):
+            # Merge identical (p_pow, rate_tag) buckets
+            bucket = {}
+            for coeff, p_pow, rate, rtag in terms:
+                key = (p_pow, rtag)
+                prev = bucket.get(key)
+                if prev is None:
+                    bucket[key] = [coeff, p_pow, rate]
+                else:
+                    prev[0] = prev[0] + coeff
+            return [(v[0], v[1], v[2]) for v in bucket.values()]
+
+        def overlap_a(ra, rb):
+            acc = zero
+            for c1, p1, a1, _ in ra:
+                for c2, p2, a2, _ in rb:
+                    acc = acc + c1 * c2 * gamma_a(p1 + p2 + 2, a1 + a2)
+            return acc
+
+        def normalize_a(ra):
+            nrm = overlap_a(ra, ra).sqrt()
+            inv_nrm = one / nrm
+            return [(c * inv_nrm, p, a, tag) for c, p, a, tag in ra]
+
+        def orth_a(raw, basis_list):
+            cur = list(raw)
+            for b_orb in basis_list:
+                ov = overlap_a(b_orb, cur)
+                neg_ov = -ov
+                cur = cur + [(neg_ov * c, p, a, tag) for c, p, a, tag in b_orb]
+            return normalize_a(cur)
+
+        def nuc_a(ra):
+            acc = zero
+            for c1, p1, a1, _ in ra:
+                for c2, p2, a2, _ in ra:
+                    acc = acc + c1 * c2 * gamma_a(p1 + p2 + 1, a1 + a2)
+            return acc
+
+        def kin_a(ra, l_val: int):
+            deriv = []
+            for c, p, a, _ in ra:
+                deriv.append((c * (p + 1), p, a))
+                deriv.append((-c * a, p + 1, a))
+            tot = zero
+            for c1, p1, a1 in deriv:
+                for c2, p2, a2 in deriv:
+                    tot = tot + c1 * c2 * gamma_a(p1 + p2, a1 + a2)
+            if l_val > 0:
+                ll = arb(l_val * (l_val + 1))
+                for c1, p1, a1, _ in ra:
+                    for c2, p2, a2, _ in ra:
+                        tot = tot + ll * c1 * c2 * gamma_a(p1 + p2, a1 + a2)
+            return tot * half
+
+        def dens_a(ra, rb):
+            terms = []
+            for c1, p1, a1, t1 in ra:
+                for c2, p2, a2, t2 in rb:
+                    rtag = (t1, t2) if t1 <= t2 else (t2, t1)
+                    terms.append((c1 * c2, p1 + p2 + 2, a1 + a2, rtag))
+            return compress_a(terms)
+
+        def slater_mono_a(m: int, a, n: int, b, k: int):
+            p1 = n + k
+            p2 = n - k - 1
+            ab = a + b
+            inv_b = one / b
+            inv_ab = one / ab
+            fp1 = fact_a[p1]
+            # t1 = (p1! / b^{p1+1}) * gamma(m-k-1, a) - sum_{j=0}^{p1} (p1! / (j! b^{p1-j+1})) * gamma(m-k-1+j, ab)
+            b_pow = inv_b ** (p1 + 1)
+            t1 = (fp1 * b_pow) * gamma_a(m - k - 1, a)
+            ab_pow = inv_ab ** (m - k)
+            sub1 = zero
+            cur_b = b_pow  # inv_b^{p1 - j + 1}
+            for j in range(p1 + 1):
+                sub1 = sub1 + (fact_a[m - k - 1 + j] / fact_a[j]) * cur_b * ab_pow
+                cur_b = cur_b * b
+                ab_pow = ab_pow * inv_ab
+            t1 = t1 - fp1 * sub1
+            fp2 = fact_a[p2]
+            cur_b2 = inv_b ** (p2 + 1)
+            ab_pow2 = inv_ab ** (m + k + 1)
+            sub2 = zero
+            for j in range(p2 + 1):
+                sub2 = sub2 + (fact_a[m + k + j] / fact_a[j]) * cur_b2 * ab_pow2
+                cur_b2 = cur_b2 * b
+                ab_pow2 = ab_pow2 * inv_ab
+            return t1 + fp2 * sub2
+
+        def slater_dens_a(d1, d2, k: int):
+            acc = zero
+            for c1, p1, a1 in d1:
+                for c2, p2, a2 in d2:
+                    acc = acc + c1 * c2 * slater_mono_a(p1, a1, p2, a2, k)
+            return acc
+
+        n1, n2s, n2p, n3s = _occ_of(n_elec)
+        zf = arb(z_nuc)
+        p_arb = [_mpf_to_arb(v) for v in params]
+        idx = 0
+        tag_seq = 0
+
+        def next_tag():
+            nonlocal tag_seq
+            tag_seq += 1
+            return tag_seq
+
+        def make_dz_a(p_pow: int):
+            nonlocal idx
+            u_lo, du_hi, mix = p_arb[idx], p_arb[idx + 1], p_arb[idx + 2]
+            idx += 3
+            z1 = u_lo.exp()
+            z2 = z1 + du_hi.exp()
+            b1 = normalize_a([(one, p_pow, z1, next_tag())])
+            b2 = normalize_a([(one, p_pow, z2, next_tag())])
+            return list(b1) + [(mix * c, p, a, tag) for c, p, a, tag in b2]
+
+        core_dz = z_nuc <= 5
+        if core_dz:
+            phi1 = normalize_a(make_dz_a(0))
+        else:
+            z1 = p_arb[idx].exp()
+            idx += 1
+            phi1 = normalize_a([(one, 0, z1, next_tag())])
+
+        d11 = dens_a(phi1, phi1)
+        e_tot = arb(n1) * (kin_a(phi1, 0) - zf * nuc_a(phi1))
+        if n1 == 2:
+            e_tot = e_tot + slater_dens_a(d11, d11, 0)
+
+        phi2s = None
+        d22s = None
+        if n2s > 0:
+            if core_dz:
+                phi2s = orth_a(make_dz_a(1), [phi1])
+            else:
+                z2s = p_arb[idx].exp()
+                idx += 1
+                phi2s = orth_a([(one, 1, z2s, next_tag())], [phi1])
+            d22s = dens_a(phi2s, phi2s)
+            d12s = dens_a(phi1, phi2s)
+            e_tot = e_tot + arb(n2s) * (kin_a(phi2s, 0) - zf * nuc_a(phi2s))
+            if n2s == 2:
+                e_tot = e_tot + slater_dens_a(d22s, d22s, 0)
+            e_tot = (
+                e_tot
+                + arb(n1 * n2s) * slater_dens_a(d11, d22s, 0)
+                - (arb(n1 * n2s) * half) * slater_dens_a(d12s, d12s, 0)
+            )
+
+        phi2p = None
+        d22p = None
+        if n2p > 0:
+            phi2p = normalize_a(make_dz_a(1))
+            d22p = dens_a(phi2p, phi2p)
+            d12p = dens_a(phi1, phi2p)
+            e_tot = e_tot + arb(n2p) * (kin_a(phi2p, 1) - zf * nuc_a(phi2p))
+            if n2p >= 2:
+                e_tot = (
+                    e_tot
+                    + arb(n2p * (n2p - 1) // 2) * slater_dens_a(d22p, d22p, 0)
+                    + (arb(_C2_2P_NUM[n2p]) / 5) * slater_dens_a(d22p, d22p, 2)
+                )
+            e_tot = (
+                e_tot
+                + arb(n1 * n2p) * slater_dens_a(d11, d22p, 0)
+                - (arb(n1 * n2p) / 6) * slater_dens_a(d12p, d12p, 1)
+            )
+            if phi2s is not None and d22s is not None:
+                d2sp = dens_a(phi2s, phi2p)
+                e_tot = (
+                    e_tot
+                    + arb(n2s * n2p) * slater_dens_a(d22s, d22p, 0)
+                    - (arb(n2s * n2p) / 6) * slater_dens_a(d2sp, d2sp, 1)
+                )
+
+        if n3s > 0 and phi2s is not None and phi2p is not None and d22s is not None and d22p is not None:
+            z3 = p_arb[idx].exp()
+            idx += 1
+            phi3s = orth_a([(one, 2, z3, next_tag())], [phi1, phi2s])
+            d33 = dens_a(phi3s, phi3s)
+            d13 = dens_a(phi1, phi3s)
+            d23s = dens_a(phi2s, phi3s)
+            d23p = dens_a(phi2p, phi3s)
+            e_tot = e_tot + arb(n3s) * (kin_a(phi3s, 0) - zf * nuc_a(phi3s))
+            e_tot = e_tot + arb(2 * n3s) * slater_dens_a(d11, d33, 0) - arb(n3s) * slater_dens_a(d13, d13, 0)
+            e_tot = e_tot + arb(2 * n3s) * slater_dens_a(d22s, d33, 0) - arb(n3s) * slater_dens_a(d23s, d23s, 0)
+            e_tot = e_tot + arb(6 * n3s) * slater_dens_a(d22p, d33, 0) - arb(n3s) * slater_dens_a(d23p, d23p, 1)
+
+        if not bool(e_tot.rad() < tol_arb):
+            return None
+        with mp.workdps(target_dps + 15):
+            mid = mpf(e_tot.str(target_dps + 10, radius=False))
+        return +mid
+    finally:
+        _flint.ctx.dps = old_dps
+
+
 def atomic_roothaan_energy_ha(z_nuc: int, n_elec: int, params: list[mpf]) -> mpf:
     """Dimensionless Hartree ground-state expectation <Psi|H_Z|Psi> (zero fitted parameters).
 
@@ -461,6 +706,9 @@ def atomic_roothaan_energy_ha(z_nuc: int, n_elec: int, params: list[mpf]) -> mpf
         return mpf(0)
     if n_elec == 1:
         return -mpf(z_nuc ** 2) / mpf(2)
+    fast = _atomic_roothaan_energy_flint(z_nuc, n_elec, params)
+    if fast is not None:
+        return fast
     n1, n2s, n2p, n3s = _occ_of(n_elec)
     zf = mpf(z_nuc)
     idx = 0

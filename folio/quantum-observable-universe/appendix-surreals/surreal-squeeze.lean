@@ -41,7 +41,7 @@
   ## What is proved now
 
   `surreal_squeeze` — the `.md`'s inequality, over an arbitrary
-  `LinearOrderedField`, from the two hypotheses that carry its actual content:
+  ordered commutative ring in which `ε` is a unit, from the two hypotheses that carry its actual content:
   `ε` is a positive infinitesimal (`0 < ε < 1`) and `ε` is dominated by the
   standard-scale deviation (`ε < δ²`). Both are exactly what "ε is the Reeb
   infinitesimal and δ is a standard real" supplies, and the conclusion fails
@@ -54,29 +54,32 @@
   `QOU.Archimedean.SurrealGradingPrune` shows is blind inside `ℝ`.
 -/
 
+import MathlibExt.RingInversePos
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Analysis.Real.Hyperreal
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.AlgebraicSubstrate
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+open MathlibExt.RingInversePos
 
-/-- **Non-Archimedean ordered-field squeeze.**  Given a strictly monotone ring
-embedding `ι : ℝ →+* F` of the standard reals into a linearly ordered field `F`
-and a positive infinitesimal `ε : F` (`0 < ε` and `∀ r : ℝ, 0 < r → ε < ι r`),
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Non-Archimedean squeeze.**  Given a strictly monotone ring
+embedding `ι : ℝ →+* F` of the standard reals into an ordered commutative ring
+`F` and a positive infinitesimal unit `ε : F` (`0 < ε` and `∀ r : ℝ, 0 < r → ε < ι r`),
 for every standard real `δ > 0`, the size domination `ε < (ι δ)²` and `ε < 1`
 are **derived** from infinitesimality (`δ² > 0` in `ℝ`), yielding
-`ε³ < (ι δ)² · ε⁻¹`. -/
+`ε³ < (ι δ)² · ε⁻¹`. The inverse is `Ring.inverse`, which is `ε⁻¹` when `F` is a field. -/
 theorem surreal_squeeze_nonarchimedean
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
     (ι : ℝ →+* F) (hι : StrictMono ι) {ε : F}
-    (hε_pos : 0 < ε) (hε_inf : ∀ r : ℝ, 0 < r → ε < ι r)
+    (hε_pos : 0 < ε) (hu : IsUnit ε) (hε_inf : ∀ r : ℝ, 0 < r → ε < ι r)
     (δ : ℝ) (hδ : 0 < δ) :
-    ε ^ 3 < (ι δ) ^ 2 * ε⁻¹ := by
+    ε ^ 3 < (ι δ) ^ 2 * Ring.inverse ε := by
   have hι_pos : 0 < ι δ := by simpa only [map_zero] using hι hδ
   have hε1 : ε < 1 := by simpa only [map_one] using hε_inf 1 zero_lt_one
   have hεδ : ε < (ι δ) ^ 2 := by
@@ -84,8 +87,8 @@ theorem surreal_squeeze_nonarchimedean
     have h := hε_inf (δ ^ 2) hδ2
     rwa [map_pow] at h
   have _ : 0 < (ι δ) ^ 2 := sq_pos_of_pos hι_pos
-  rw [← div_eq_mul_inv]
-  exact (pow_lt_one₀ hε_pos.le hε1 (by norm_num)).trans ((one_lt_div hε_pos).mpr hεδ)
+  rw [lt_mul_ringInverse_iff hε_pos hu, ← pow_succ]
+  exact (pow_le_of_le_one hε_pos.le hε1.le (by norm_num)).trans_lt hεδ
 
 /-- Canonical ordered-field embedding `ℝ →+* ℝ*` into Mathlib's hyperreals. -/
 noncomputable def hyperrealStandardEmbedding : ℝ →+* ℝ* where
@@ -102,14 +105,14 @@ theorem hyperrealStandardEmbedding_strictMono : StrictMono hyperrealStandardEmbe
 /-- Concrete non-vacuous instantiation on `ℝ*` with `ε = Hyperreal.epsilon`:
 for every standard real `δ > 0`, `Hyperreal.epsilon ^ 3 < (δ : ℝ*) ^ 2 * Hyperreal.epsilon⁻¹`. -/
 theorem surreal_squeeze_hyperreal (δ : ℝ) (hδ : 0 < δ) :
-    Hyperreal.epsilon ^ 3 < (hyperrealStandardEmbedding δ) ^ 2 * Hyperreal.epsilon⁻¹ :=
-  surreal_squeeze_nonarchimedean hyperrealStandardEmbedding
-    hyperrealStandardEmbedding_strictMono Hyperreal.epsilon_pos
-    (fun r hr => Hyperreal.epsilon_lt_of_pos hr) δ hδ
+    Hyperreal.epsilon ^ 3 < (hyperrealStandardEmbedding δ) ^ 2 * Hyperreal.epsilon⁻¹ := by
+  simpa only [Ring.inverse_eq_inv'] using surreal_squeeze_nonarchimedean
+    hyperrealStandardEmbedding hyperrealStandardEmbedding_strictMono Hyperreal.epsilon_pos
+    Hyperreal.epsilon_pos.ne'.isUnit (fun r hr => Hyperreal.epsilon_lt_pos r hr) δ hδ
 
-/-- **Surreal squeeze.**  In any linearly ordered field, if `ε` is a positive
-infinitesimal (`0 < ε < 1`) dominated by the standard-scale deviation
-(`ε < δ²`), then the cost `δ²·ε⁻¹` strictly exceeds the budget `ε³`.
+/-- **Surreal squeeze.**  In any ordered commutative ring, if `ε` is a unit and a
+positive infinitesimal (`0 < ε < 1`) dominated by the standard-scale deviation
+(`ε < δ²`), then the cost `δ²·Ring.inverse ε` strictly exceeds the budget `ε³`.
 
 This is `lem:surreal-squeeze` as stated in the `.md`, and it is the step every
 millennium-bound remark in the appendix invokes. It holds over `ℝ(ε) ⊂ No`,
@@ -119,17 +122,17 @@ Falsifiability check (AGENTS.md §"Strict Lean Discipline" item 8): drop
 `hεδ` and take `δ² = ε/2`; then `δ²·ε⁻¹ = 1/2` while `ε³` can exceed `1/2`.
 The hypothesis is doing work. -/
 theorem surreal_squeeze (ε δ : K)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ := by
-  rw [← div_eq_mul_inv]
-  exact (pow_lt_one₀ hε.le hε1 (by norm_num)).trans ((one_lt_div hε).mpr hεδ)
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε := by
+  rw [lt_mul_ringInverse_iff hε hu, ← pow_succ]
+  exact (pow_le_of_le_one hε.le hε1.le (by norm_num)).trans_lt hεδ
 
 /-- The same statement as the strict positivity of the gap, which is the form
 the millennium-bound remarks consume ("the cost strictly exceeds the budget"). -/
 theorem surreal_squeeze_gap_pos (ε δ : K)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    0 < δ ^ 2 * ε⁻¹ - ε ^ 3 :=
-  sub_pos.mpr (surreal_squeeze ε δ hε hε1 hεδ)
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    0 < δ ^ 2 * Ring.inverse ε - ε ^ 3 :=
+  sub_pos.mpr (surreal_squeeze ε δ hε hu hε1 hεδ)
 
 /-- **The domination hypothesis is load-bearing.**  Drop `ε < δ²` and the lemma
 is false: at `ε = 9/10`, `δ = 1/10` we get `δ²·ε⁻¹ = 1/90 ≈ 0.011` while
@@ -154,18 +157,18 @@ item 4; the Python probe this replaces is
 /-- **The squeeze, exactly.**  Clearing `ε⁻¹` reduces the inequality to a
 comparison of `ε⁴` against `δ²` — no infinitesimality or domination hypothesis
 needed, only `0 < ε` so the multiplication preserves the order. -/
-theorem surreal_squeeze_iff (ε δ : K) (hε : 0 < ε) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ ↔ ε ^ 4 < δ ^ 2 := by
-  rw [← div_eq_mul_inv, lt_div_iff₀ hε, ← pow_succ]
+theorem surreal_squeeze_iff (ε δ : K) (hε : 0 < ε) (hu : IsUnit ε) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε ↔ ε ^ 4 < δ ^ 2 := by
+  rw [lt_mul_ringInverse_iff hε hu, ← pow_succ]
 
 /-- **The threshold is `ε²`.**  The squeeze holds precisely for `|δ| > ε²`.
 
 This is the fact that matters downstream: the millennium-bound remarks read the
 squeeze as certifying a gap, and the gap they assert is `ε³`, which is *below*
 this threshold. See `surreal_squeeze_fails_at_eps_cubed`. -/
-theorem surreal_squeeze_threshold (ε δ : K) (hε : 0 < ε) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ ↔ ε ^ 2 < |δ| := by
-  rw [surreal_squeeze_iff ε δ hε]
+theorem surreal_squeeze_threshold (ε δ : K) (hε : 0 < ε) (hu : IsUnit ε) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε ↔ ε ^ 2 < |δ| := by
+  rw [surreal_squeeze_iff ε δ hε hu]
   have h1 : ε ^ 4 = (ε ^ 2) ^ 2 := by ring
   have h2 : δ ^ 2 = |δ| ^ 2 := (sq_abs δ).symm
   rw [h1, h2]
@@ -178,18 +181,18 @@ theorem surreal_squeeze_threshold (ε δ : K) (hε : 0 < ε) :
 is false there, with no equality anywhere near it. The block's conclusion —
 that the only zero-cost excitation is the trivial one — survives, but by this
 failure rather than by a degeneracy. -/
-theorem surreal_squeeze_fails_at_zero (ε : K) (hε : 0 < ε) :
-    ¬ (ε ^ 3 < (0 : K) ^ 2 * ε⁻¹) := by
-  rw [surreal_squeeze_iff ε 0 hε]
+theorem surreal_squeeze_fails_at_zero (ε : K) (hε : 0 < ε) (hu : IsUnit ε) :
+    ¬ (ε ^ 3 < (0 : K) ^ 2 * Ring.inverse ε) := by
+  rw [surreal_squeeze_iff ε 0 hε hu]
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, not_lt]
   positivity
 
-omit [IsStrictOrderedRing K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **The marginal case is real, and it sits at `δ = ε²`** — an exact equality,
 which is what `δ = 0` was mistakenly credited with. -/
-theorem surreal_squeeze_marginal_at_eps_sq (ε : K) (hε : 0 < ε) :
-    (ε ^ 2) ^ 2 * ε⁻¹ = ε ^ 3 := by
-  field_simp
+theorem surreal_squeeze_marginal_at_eps_sq (ε : K) (hu : IsUnit ε) :
+    (ε ^ 2) ^ 2 * Ring.inverse ε = ε ^ 3 := by
+  linear_combination ε ^ 3 * Ring.mul_inverse_cancel _ hu
 
 /-- **The asserted mass gap `Δ_q ≍ ε³` does not clear the squeeze.**
 
@@ -200,9 +203,10 @@ what the squeeze is invoked to show. So "every non-trivial excitation has
 Scope-(a) (AGENTS.md §"Before declaring refuted"): this refutes the *inference*,
 not the gap. `Δ_q ≍ ε³ > 0` is established in that block by a separate route and
 is untouched here, and nothing excludes a squeeze whose threshold is `ε³`. -/
-theorem surreal_squeeze_fails_at_eps_cubed (ε : K) (hε : 0 < ε) (hε1 : ε < 1) :
-    (ε ^ 3) ^ 2 * ε⁻¹ < ε ^ 3 := by
-  have h : (ε ^ 3) ^ 2 * ε⁻¹ = ε ^ 5 := by field_simp
+theorem surreal_squeeze_fails_at_eps_cubed (ε : K) (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) :
+    (ε ^ 3) ^ 2 * Ring.inverse ε < ε ^ 3 := by
+  have h : (ε ^ 3) ^ 2 * Ring.inverse ε = ε ^ 5 := by
+    linear_combination ε ^ 5 * Ring.mul_inverse_cancel _ hu
   rw [h]
   exact pow_lt_pow_right_of_lt_one₀ hε hε1 (by norm_num)
 

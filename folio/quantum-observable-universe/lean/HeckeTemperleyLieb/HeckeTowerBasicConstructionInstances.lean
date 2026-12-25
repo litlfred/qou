@@ -42,7 +42,7 @@ open QOU.Machinery.HeckeTower QOU.Machinery.HeckeBraidedCategory Matrix
 /-- The **defective two-level** absorption relation that the class carried until
 2026-11-21: `e · y · e = ι (ε y) · e` for every `y` in the algebra containing
 `e = jonesIdempotent q (σn1 n)`. Kept as a plain predicate, not a class. -/
-def SameLevelAbsorption {R : Type*} [Field R] (q : R)
+def SameLevelAbsorption {R : Type*} [CommRing R] (q : Rˣ)
     {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     (σn1 : ℕ → Hn1) (ι : Hn →ₐ[R] Hn1) (ε : Hn1 →ₗ[R] Hn) (n : ℕ) : Prop :=
   ∀ y : Hn1, jonesIdempotent q (σn1 n) * y * jonesIdempotent q (σn1 n) =
@@ -50,26 +50,29 @@ def SameLevelAbsorption {R : Type*} [Field R] (q : R)
 
 /-- **Same-level absorption kills `e` at a scalar conditional expectation.** -/
 theorem sameLevel_forces_e_eq_zero
-    {R : Type*} [Field R] {q : R}
+    {R : Type*} [CommRing R] {q : Rˣ}
     {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     {σn1 : ℕ → Hn1} {ι : Hn →ₐ[R] Hn1} {ε : Hn1 →ₗ[R] Hn} {n : ℕ}
-    (habs : SameLevelAbsorption q σn1 ι ε n)
-    (hq : q ≠ 0) (hd : q + q⁻¹ ≠ 0)
-    (hs : σn1 n * σn1 n = (q - q⁻¹) • σn1 n + 1)
-    (τ : R) (hτ : ε (jonesIdempotent q (σn1 n)) = τ • 1) (hτ1 : τ ≠ 1) :
+    (habs : SameLevelAbsorption q σn1 ι ε n) (hd : IsUnit (q + (↑q⁻¹ : R)))
+    (hs : σn1 n * σn1 n = (q - (↑q⁻¹ : R)) • σn1 n + 1)
+    (τ : R) (hτ : ε (jonesIdempotent q (σn1 n)) = τ • 1) (hτ1 : IsUnit (1 - τ)) :
     jonesIdempotent q (σn1 n) = 0 := by
   set e := jonesIdempotent q (σn1 n) with he
-  have hidem : e * e = e := jonesIdempotent_mul_self q (σn1 n) hq hd hs
+  have hidem : e * e = e := jonesIdempotent_mul_self q (σn1 n) hd hs
   have key := habs e
   rw [hidem, hidem, hτ, map_smul, map_one, smul_mul_assoc, one_mul] at key
   -- key : e = τ • e
   have h1 : (1 - τ) • e = 0 := by
     rw [sub_smul, one_smul, ← key, sub_self]
-  have hne : (1 - τ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hτ1)
-  calc e = (1 - τ)⁻¹ • ((1 - τ) • e) := by rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
+  obtain ⟨u, hu⟩ := hτ1
+  rw [← hu] at h1
+  calc e = (↑u⁻¹ : R) • ((u : R) • e) := by rw [smul_smul, u.inv_mul, one_smul]
     _ = 0 := by rw [h1, smul_zero]
 
 /-! ## Concrete model at `q = 2` over `ℚ` -/
+
+/-- The parameter `q = 2` as a unit of `ℚ`. -/
+def q2 : ℚˣ := Units.mk0 2 two_ne_zero
 
 /-- The diagonal Hecke generator `diag(2, −1/2)`. -/
 def σ2 : Matrix (Fin 2) (Fin 2) ℚ := Matrix.of ![![2, 0], ![0, -(2 : ℚ)⁻¹]]
@@ -78,9 +81,9 @@ def σ2 : Matrix (Fin 2) (Fin 2) ℚ := Matrix.of ![![2, 0], ![0, -(2 : ℚ)⁻�
 Hecke braided presentation: the quadratic is `heckeQuadratic_h2`, and braid /
 far-commutation hold because all generators coincide. -/
 instance presentation_σ2 (rank : ℕ) :
-    HeckeBraidedPresentationOfRank (2 : ℚ) rank (Matrix (Fin 2) (Fin 2) ℚ)
+    HeckeBraidedPresentationOfRank q2 rank (Matrix (Fin 2) (Fin 2) ℚ)
       (fun _ => σ2) where
-  hecke_quadratic _ _ := heckeQuadratic_h2 (2 : ℚ) (by norm_num)
+  hecke_quadratic _ _ := heckeQuadratic_h2 q2
   braid_adjacent _ _ := rfl
   far_commute _ _ _ _ := rfl
 
@@ -102,7 +105,7 @@ theorem ιQ_apply (x : ℚ) : ιQ x = x • (1 : Matrix (Fin 2) (Fin 2) ℚ) := 
   simp [ιQ, Algebra.algebraMap_eq_smul_one]
 
 instance condExp_halfTrace (rank : ℕ) :
-    HeckeConditionalExpectation ℚ 2 rank ℚ (Matrix (Fin 2) (Fin 2) ℚ)
+    HeckeConditionalExpectation ℚ q2 rank ℚ (Matrix (Fin 2) (Fin 2) ℚ)
       (fun _ => σ2) ιQ halfTrace where
   retract x := by
     rw [ιQ_apply]; simp [halfTrace]
@@ -111,7 +114,7 @@ instance condExp_halfTrace (rank : ℕ) :
     simp [halfTrace, Matrix.trace_fin_two]; ring
 
 instance condExp_corner (rank : ℕ) :
-    HeckeConditionalExpectation ℚ 2 rank ℚ (Matrix (Fin 2) (Fin 2) ℚ)
+    HeckeConditionalExpectation ℚ q2 rank ℚ (Matrix (Fin 2) (Fin 2) ℚ)
       (fun _ => σ2) ιQ corner where
   retract x := by
     rw [ιQ_apply]; simp [corner_apply]
@@ -119,15 +122,15 @@ instance condExp_corner (rank : ℕ) :
     rw [ιQ_apply, ιQ_apply]
     simp [corner_apply]; ring
 
-theorem jones_σ2 : jonesIdempotent (2 : ℚ) σ2 = Matrix.of ![![0, 0], ![0, (1 : ℚ)]] :=
-  jonesIdempotent_h2 (2 : ℚ) (by norm_num)
+theorem jones_σ2 : jonesIdempotent q2 σ2 = Matrix.of ![![0, 0], ![0, (1 : ℚ)]] :=
+  jonesIdempotent_h2 q2 (isUnit_iff_ne_zero.mpr (by norm_num [q2]))
 
 /-- **Refutation**: half-trace conditional expectation violates same-level
 absorption. -/
 theorem not_sameLevel_halfTrace (n : ℕ) :
-    ¬ SameLevelAbsorption (2 : ℚ) (fun _ => σ2) ιQ halfTrace n := by
+    ¬ SameLevelAbsorption q2 (fun _ => σ2) ιQ halfTrace n := by
   intro h
-  have key := h (jonesIdempotent (2 : ℚ) σ2)
+  have key := h (jonesIdempotent q2 σ2)
   simp only at key
   rw [jones_σ2, ιQ_apply] at key
   have := congrFun (congrFun key 1) 1
@@ -136,7 +139,7 @@ theorem not_sameLevel_halfTrace (n : ℕ) :
 /-- **Degenerate inhabitant**: the corner compression (`ε(e) = 1`) satisfies
 same-level absorption. -/
 theorem sameLevel_corner (n : ℕ) :
-    SameLevelAbsorption (2 : ℚ) (fun _ => σ2) ιQ corner n := by
+    SameLevelAbsorption q2 (fun _ => σ2) ιQ corner n := by
   intro y
   simp only
   rw [jones_σ2, ιQ_apply]
@@ -148,14 +151,14 @@ theorem sameLevel_corner (n : ℕ) :
 
 /-- One strand carries no generators, so any family presents rank 1. -/
 instance presentation_rank_one (σ : ℕ → ℚ) :
-    HeckeBraidedPresentationOfRank (2 : ℚ) 1 ℚ σ where
+    HeckeBraidedPresentationOfRank q2 1 ℚ σ where
   hecke_quadratic i hi := absurd hi (by omega)
   braid_adjacent i hi := absurd hi (by omega)
   far_commute _ j _ hj := absurd hj (by omega)
 
 /-- The identity is a conditional expectation `ℚ → ℚ`. -/
 instance condExp_id :
-    HeckeConditionalExpectation ℚ 2 1 ℚ ℚ (fun _ => 0) (AlgHom.id ℚ ℚ)
+    HeckeConditionalExpectation ℚ q2 1 ℚ ℚ (fun _ => 0) (AlgHom.id ℚ ℚ)
       LinearMap.id where
   retract _ := rfl
   bimodule _ _ _ := rfl
@@ -163,7 +166,7 @@ instance condExp_id :
 /-- **Non-degenerate inhabitant of the restated class**: `ℚ ⊂ ℚ ⊂ M₂(ℚ)`,
 `ε = id`, top generator `diag(2, −1/2)`, `e = diag(0, 1) ≠ 0`. -/
 theorem jonesBasicConstruction_bottom :
-    JonesBasicConstruction ℚ 2 1 ℚ ℚ (Matrix (Fin 2) (Fin 2) ℚ)
+    JonesBasicConstruction ℚ q2 1 ℚ ℚ (Matrix (Fin 2) (Fin 2) ℚ)
       (fun _ => 0) (fun _ => σ2) (AlgHom.id ℚ ℚ) LinearMap.id ιQ 0 where
   compat i hi := absurd hi (by omega)
   absorb y := by
@@ -174,7 +177,7 @@ theorem jonesBasicConstruction_bottom :
       simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- The Jones projection in that inhabitant is nonzero. -/
-theorem jones_σ2_ne_zero : jonesIdempotent (2 : ℚ) σ2 ≠ 0 := by
+theorem jones_σ2_ne_zero : jonesIdempotent q2 σ2 ≠ 0 := by
   rw [jones_σ2]
   intro h
   have := congrFun (congrFun h 1) 1

@@ -68,7 +68,7 @@ theorem colour_ladder_hyperbolic_right_triangle (l : ℝ) (hl : 0 < l) (k : ℕ)
     rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, he]
     field_simp
   have hc : cosBeta Q k = Real.tanh l / Real.tanh K := by
-    rw [htanh, htanh, hv, ← hu, cosBeta]
+    rw [htanh, htanh, hv, ← hu, cosBeta_eq_div]
     have h1 : (u ^ (k + 1)) ^ 2 = Q ^ (k + 1) := by rw [hQ, ← pow_mul, ← pow_mul, mul_comm]
     rw [h1]
     have : Q ^ (k + 1) - 1 ≠ 0 := by linarith
@@ -79,9 +79,9 @@ theorem colour_ladder_hyperbolic_right_triangle (l : ℝ) (hl : 0 < l) (k : ℕ)
   have hden : 0 < (Q + 1) * (Q ^ (k + 1) - 1) := by
     apply mul_pos <;> linarith
   have hc0 : 0 < cosBeta Q k := by
-    unfold cosBeta; apply div_pos _ hden; apply mul_pos <;> linarith
+    rw [cosBeta_eq_div]; apply div_pos _ hden; apply mul_pos <;> linarith
   have hc1 : cosBeta Q k < 1 := by
-    unfold cosBeta; rw [div_lt_one hden]; nlinarith
+    rw [cosBeta_eq_div]; rw [div_lt_one hden]; nlinarith
   have hc' : cosBeta Q k = Real.sinh l * Real.cosh K / (Real.cosh l * Real.sinh K) := by
     rw [hc, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
     have : Real.cosh K ≠ 0 := (Real.cosh_pos K).ne'

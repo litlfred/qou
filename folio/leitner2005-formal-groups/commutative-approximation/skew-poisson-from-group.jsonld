@@ -28,6 +28,7 @@
     "skew-poisson",
     "commutative-approximation"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistSkewPoisson.skew_poisson_from_group",
   "text": "skew-poisson-from-group.md",
   "provenance": "authored"
 }

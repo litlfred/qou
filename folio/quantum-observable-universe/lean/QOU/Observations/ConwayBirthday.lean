@@ -60,7 +60,8 @@ theorem one_lt_birthday_of_pos {z : K} (hz : 0 < z) (h1 : z ≠ 1) : 1 < birthda
     intro y hy
     rw [birthday_one, Order.lt_one_iff, birthday_eq_zero_iff] at hy
     subst hy
-    exact ⟨fun _ => hz, fun _ => one_pos⟩)
+    exact ⟨⟨fun _ => hz, fun _ => one_pos⟩,
+      ⟨fun h => absurd h one_pos.not_gt, fun h => absurd h hz.not_gt⟩⟩)
   rwa [birthday_one] at h
 
 /-- **Only `±1` are born on day `1`.** -/
@@ -104,7 +105,10 @@ theorem le_natCast_of_birthday_le : ∀ (n : ℕ) {y : K}, birthday y ≤ n → 
         rw [SurrealField.birthday_natCast, Nat.cast_succ, ← Order.succ_eq_add_one,
           Order.lt_succ_iff] at hw
         have hwn := le_natCast_of_birthday_le n hw
-        exact ⟨fun _ => lt_of_le_of_lt hwn (hn.trans hy), fun _ => lt_of_le_of_lt hwn hn⟩)
+        have h₁ := lt_of_le_of_lt hwn hn
+        have h₂ := lt_of_le_of_lt hwn (hn.trans hy)
+        exact ⟨⟨fun _ => h₂, fun _ => h₁⟩,
+          ⟨fun h => absurd h h₁.not_gt, fun h => absurd h h₂.not_gt⟩⟩)
       rw [SurrealField.birthday_natCast] at key
       exact lt_irrefl _ (lt_of_le_of_lt h key)
 
@@ -145,10 +149,9 @@ theorem omega0_le_birthday_omegaSurreal : Ordinal.omega0 ≤ birthday (omegaSurr
 /-- **Distinct numbers born on the same day are separated by an older number.**  The
 contrapositive of simplicity, applied with the two birthdays equal. -/
 theorem exists_older_separating {x z : K} (hxz : x ≠ z) (h : birthday x = birthday z) :
-    ∃ y : K, birthday y < birthday x ∧ ¬ (y < x ↔ y < z) := by
+    ∃ y : K, birthday y < birthday x ∧ ¬ ((y < x ↔ y < z) ∧ (x < y ↔ z < y)) := by
   by_contra hne
-  push_neg at hne
-  have := SurrealField.simplicity x z hxz (fun y hy => (hne y hy))
+  have := SurrealField.simplicity x z hxz fun y hy => by_contra fun h' => hne ⟨y, hy, h'⟩
   rw [h] at this
   exact lt_irrefl _ this
 

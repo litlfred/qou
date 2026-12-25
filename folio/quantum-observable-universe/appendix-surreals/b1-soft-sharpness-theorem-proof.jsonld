@@ -16,10 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem",
     "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
-    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
+    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
   ],
   "cites": [
-    "references/borel1974",
     "references/borel1986",
     "references/suslin1991",
     "references/bloch2000",

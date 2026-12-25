@@ -5,5 +5,6 @@ export default example({
   label: "ex:fundamental-object-su2",
   title: "The fundamental object of $\\mathrm{SU}(2)$",
   uses: ["def:fundamental-object", "ex:quantum-universe-su2"],
-  tags: ["su2", "fundamental-object", "self-dual"],
+  cites: ["hilbert1890"],
+  tags: ["su2", "fundamental-object", "self-dual", "vacuum-algebra"],
 });

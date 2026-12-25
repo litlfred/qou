@@ -543,9 +543,8 @@ section TL
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
-omit [IsDomain R] in
 /-- The vacuum row `S_{0j} = [j+1]` of the level-`k` S-matrix has no zero entry: `[n] ≠ 0` for
 `1 ≤ n ≤ k+1` at a primitive `2(k+2)`-th root of unity, over any commutative ring. -/
 theorem qIntBal_succ_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
@@ -563,9 +562,9 @@ theorem qIntBal_succ_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 *
   exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) h2
 
 /-- **The SU(2)_k / Temperley–Lieb modular data is a `PlumbingDatum`** over every commutative
-domain with a primitive `4(k+2)`-th root of unity in which the vacuum row `[j+1]` is invertible
+ring with a regular root of unity of order `4(k+2)` in which the vacuum row `[j+1]` is invertible
 (the named field-only step `hd`): `tlDatum` together with `S` symmetric. -/
-noncomputable def tlPlumbing (ω : Rˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2)))
+noncomputable def tlPlumbing (ω : Rˣ) (k : ℕ) (hω : MathlibExt.RegularRoot ω (4 * (k + 2)))
     (hd : ∀ j : Fin (k + 1), IsUnit (qIntBal (ω ^ 2) (j.val + 1))) :
     PlumbingDatum (Fin (k + 1)) R where
   toModularSurgeryDatum := tlDatum ω k hω
@@ -585,7 +584,7 @@ noncomputable def tlPlumbing_zmod17 : PlumbingDatum (Fin 1) (ZMod 17) :=
   have hω : IsPrimitiveRoot QOU.HeckeTemperleyLieb.TLRootOfUnity.two17 (4 * (0 + 2)) := by
     rw [← IsPrimitiveRoot.coe_units_iff]
     exact QOU.HeckeTemperleyLieb.TLRootOfUnity.two_isPrimitiveRoot_eight_zmod17
-  tlPlumbing QOU.HeckeTemperleyLieb.TLRootOfUnity.two17 0 hω fun j =>
+  tlPlumbing QOU.HeckeTemperleyLieb.TLRootOfUnity.two17 0 hω.regularRoot fun j =>
     Ne.isUnit (qIntBal_succ_ne_zero 0
       (QOU.HeckeTemperleyLieb.TLRootOfUnity.isPrimitiveRoot_sq 0 hω) j)
 

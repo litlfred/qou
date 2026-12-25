@@ -117,7 +117,7 @@ namespace QOU.BraidKnot.SpechtStandardBasis
 open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 variable {μ : YoungDiagram}
 
 /-! ## 1. SYT → general tableau conversion (sorry-free)
@@ -193,7 +193,7 @@ noncomputable def standardPolytabloid (T : StandardYoungTableau μ) :
     Specht.Mtab (k := k) μ :=
   Specht.polytabloid (k := k) (sytToTableau T)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- Every standard polytabloid lies in the Specht module (it is a polytabloid). -/
 theorem standardPolytabloid_mem (T : StandardYoungTableau μ) :
     standardPolytabloid (k := k) T ∈ Specht.SpechtSubmodule (k := k) μ :=
@@ -267,7 +267,7 @@ theorem sytToTableau_sytOfStrict (t : Specht.Tableau μ)
         Equiv.ext (fun c => by rw [Equiv.ofBijective_apply, key]),
       Equiv.symm_symm]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **SYT recognition:** a tableau strict along rows and down columns has a standard
 polytabloid. -/
 theorem mem_range_standardPolytabloid_of_strict (t : Specht.Tableau μ)
@@ -279,7 +279,7 @@ theorem mem_range_standardPolytabloid_of_strict (t : Specht.Tableau μ)
       = Specht.polytabloid (k := k) t
   rw [sytToTableau_sytOfStrict t hrow hcol]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Descent existence (sorry-free).** A non-standard polytabloid comes from a tableau
 with a row descent (right neighbour `≤`) or a column descent (lower neighbour `≤`) —
 the contrapositive of SYT recognition. This is the entry point of the column-maximal
@@ -372,14 +372,14 @@ theorem Triangular.linearIndependent {ι : Type*} {α : Type*} {R : Type*}
 noncomputable def leadTab (T : StandardYoungTableau μ) : Specht.Tabloid μ :=
   Specht.Tabloid.mk (sytToTableau T)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- `(S^μ).subtype ∘ standardPolytabloidS = standardPolytabloid` (definitional). -/
 theorem subtype_comp_standardPolytabloidS :
     (Specht.SpechtSubmodule (k := k) μ).subtype ∘ standardPolytabloidS (k := k) (μ := μ)
       = standardPolytabloid (k := k) (μ := μ) := by
   funext T; rfl
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Corestriction reflects independence**: independence of `standardPolytabloidS`
 (in `S^μ`) ⟺ independence of `standardPolytabloid` (in `M^μ`), since the `S^μ`
 inclusion has trivial kernel. Sorry-free. -/
@@ -413,7 +413,7 @@ theorem colStab_smul_self (t : Specht.Tableau μ) {σ : Equiv.Perm (Fin (Specht.
   unfold Specht.colStab
   rw [Specht.colPattern_smul, Specht.mem_colStab.mp hσ]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Column-antisymmetry (sorry-free).** A column permutation `σ ∈ C_t` acts on
 the polytabloid by its sign: `e_{σ·t} = sgn(σ)·e_t`. The sum over `C_{σ·t} = C_t`
 is reindexed `ρ ↦ ρσ` (right multiplication by `σ ∈ C_t`), using
@@ -458,7 +458,7 @@ theorem polytabloid_colStab_smul (t : Specht.Tableau μ)
         * ((Equiv.Perm.sign σ : ℤ) * (Equiv.Perm.sign σ : ℤ)) := by ring
     rw [this, hs2, mul_one]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir annihilation — algebraic core (sorry-free).** The sign-reversing
 involution at the heart of every Garnir relation. If `τ` is an involution
 (`τ*τ = 1`) of sign `-1` lying in the *row* stabiliser of `t` (so `τ` fixes the
@@ -516,7 +516,7 @@ theorem mtab_sum_sign_smul_of_eq_zero (t : Specht.Tableau μ)
     intro g _; show (g * τ) * τ = g
     rw [mul_assoc, hτ2, mul_one]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Column-stabiliser conjugation.** `ρ ∈ C_{σ·t} ↔ σ⁻¹ρσ ∈ C_t` — the column
 stabiliser transforms by conjugation under the `Sₙ` action, since
 `colPattern (σ·t) = σ · colPattern t`. -/
@@ -532,7 +532,7 @@ theorem mem_colStab_smul (σ : Equiv.Perm (Fin (Specht.nOf μ))) (t : Specht.Tab
     have hrw : ρ * σ = σ * (σ⁻¹ * ρ * σ) := by group
     rw [hrw, mul_smul, h]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Polytabloid equivariance (sorry-free).** The polytabloid is `Sₙ`-equivariant:
 `e_{σ·t} = σ · e_t`, i.e. acting on the tableau by `σ` equals acting on the
 polytabloid by the module representation `Mtab.rep`. Reindex the column-stabiliser
@@ -581,7 +581,7 @@ theorem polytabloid_rep_smul (σ : Equiv.Perm (Fin (Specht.nOf μ))) (t : Specht
       rw [← mul_smul, ← mul_smul, ← mul_assoc, ← mul_assoc, mul_inv_cancel,
         one_mul, mul_smul]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Polytabloid is a sign-eigenvector of its column stabiliser (sorry-free).**
 For `σ ∈ C_t`, the representation acts on `e_t` by the sign character:
 `σ · e_t = sgn(σ) · e_t`. Immediate from equivariance
@@ -594,7 +594,7 @@ theorem rep_polytabloid_of_mem_colStab (t : Specht.Tableau μ)
       = (Equiv.Perm.sign σ : ℤ) • Specht.polytabloid (k := k) t := by
   rw [← polytabloid_rep_smul, polytabloid_colStab_smul t hσ]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Antisymmetriser eigenvalue (sorry-free).** Summing the signed group action
 over any finite set `H` of column-stabiliser elements collapses to `|H| · e_t`:
 `∑_{ρ∈H} sgn(ρ) · (ρ · e_t) = |H| · e_t`, because each term is
@@ -617,7 +617,7 @@ theorem sum_sign_rep_polytabloid (t : Specht.Tableau μ)
     rw [hs2, one_smul]
   rw [Finset.sum_congr rfl hterm, Finset.sum_const]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Polytabloid-level Garnir annihilation (sorry-free).** The `rep`-level analog
 of `mtab_sum_sign_smul_of_eq_zero`: if a `sign(-1)` involution `τ` *fixes the
 polytabloid* (`τ · e_t = e_t`) and `G` is right-`τ`-closed, the signed group-action
@@ -655,7 +655,7 @@ theorem sum_sign_rep_eq_zero_of_fixed (t : Specht.Tableau μ)
   · intro g hg; exact hGclosed g hg
   · intro g _; show (g * τ) * τ = g; rw [mul_assoc, hτ2, mul_one]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Coset antisymmetriser collapse (sorry-free) — Garnir piece 2, bridge step 1.**
 Factoring the representation of a fixed `π` out of an inner signed sum over a set
 `H ⊆ C_t`: since every `ρ ∈ H` fixes `e_t` up to its sign
@@ -720,14 +720,13 @@ theorem transversal_sum_eq_zero (t : Specht.Tableau μ)
     intro π _
     rw [sum_sign_rep_coset_collapse t H π hH, smul_comm]
   rw [Finset.sum_congr rfl h2, ← Finset.smul_sum, ← hS] at hann
-  -- `|H| • S = 0` with `|H| ≠ 0` in a char-0 field module ⇒ `S = 0`.
+  -- `|H| • S = 0` with `|H| ≠ 0` in a domain of characteristic 0 ⇒ `S = 0`, coefficientwise.
   have hne : (H.card : k) ≠ 0 := Nat.cast_ne_zero.mpr hpos.ne'
-  calc S = (H.card : k)⁻¹ • (H.card : k) • S := by rw [inv_smul_smul₀ hne]
-    _ = (H.card : k)⁻¹ • (H.card • S) := by rw [Nat.cast_smul_eq_nsmul]
-    _ = (H.card : k)⁻¹ • (0 : Specht.Mtab (k := k) μ) := by rw [hann]
-    _ = 0 := smul_zero _
+  refine Finsupp.ext fun d => (mul_eq_zero.1 ?_).resolve_left hne
+  have := DFunLike.congr_fun hann d
+  rwa [← Nat.cast_smul_eq_nsmul k] at this
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Polytabloid annihilation from a tabloid-annihilation family (sorry-free) —
 Garnir piece 2, annihilation reduction.** The rep-level signed sum
 `∑_{σ ∈ G} sgn(σ)·(σ·e_t)` vanishes as soon as, for *every* column-stabiliser element
@@ -1243,7 +1242,7 @@ theorem colWordNum_lt_of_first_diff (u v : Specht.Tableau μ) (c₀ : μ.cells)
     omega
   omega
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **First-difference comparison in geometric (column-major) terms (sorry-free).** The
 `colWordNum_lt_of_first_diff` `hhigh` hypothesis, restated via `before_of_cmajSig_lt` in the
 two geometric conditions the fibre decrease actually supplies: `u` and `v` agree on every
@@ -1523,7 +1522,7 @@ theorem colStandard_of_colMax (t : Specht.Tableau μ)
     exact absurd (hmax ⟨Equiv.swap a b, colStab_swap_mem t hcol⟩)
       (not_le.mpr (domWeight_swap_lt t hab h))
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Pure row-descent existence under column-maximality (sorry-free).** Combines
 `exists_descent_of_not_mem_range` (a non-standard polytabloid has a row *or* column
 descent) with `colStandard_of_colMax` (column-maximality kills column descents): a
@@ -1583,7 +1582,7 @@ theorem colStandard_of_colWordMin (t : Specht.Tableau μ)
     exact absurd (hmax ⟨Equiv.swap a b, colStab_swap_mem t hcol⟩)
       (not_le.mpr (colWordNum_swap_lt t hab hcol h))
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Pure row-descent existence under column-word-minimality (sorry-free) — the
 `colWordNum` analogue of `exists_row_descent_of_colMax`.** A column-word-minimal `t`
 whose polytabloid is non-standard has a **row descent** (column descents are killed by
@@ -1617,7 +1616,7 @@ theorem exists_row_descent_of_colWordMin (t : Specht.Tableau μ)
         show Specht.rowPattern t b = i from by show (t b : ℕ × ℕ).1 = i; rw [htb]] at hrow
     omega
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir assembly (sorry-free) — the `domWeight`-era bookkeeping helper.**
 Given a transversal `T ∋ π₀` for which (i) the signed representation sum vanishes
 (`hann` — the output of `transversal_sum_eq_zero`), and (ii) every *non-distinguished*
@@ -1688,7 +1687,7 @@ theorem garnir_assembly (t : Specht.Tableau μ)
     refine Finset.sum_congr rfl (fun π hπ => ?_)
     rw [(Finset.mem_filter.mp hπ).2]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir assembly, measure-generic (sorry-free).** The `domWeight`-free version of
 `garnir_assembly`: parametric over an arbitrary predicate `P : Tableau → Prop` classifying
 the "good" (further-reducible or terminal) neighbours. Given a transversal `T ∋ π₀` with
@@ -1743,7 +1742,7 @@ theorem garnir_assembly_gen (t : Specht.Tableau μ) (P : Specht.Tableau μ → P
     refine Finset.sum_congr rfl (fun π hπ => ?_)
     rw [(Finset.mem_filter.mp hπ).2]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Reindex a polytabloid combination through per-term reductions (sorry-free).** If
 `e_t = ∑_{t'∈s} c_{t'} e_{t'}` and each `e_{t'}` equals a scalar multiple of some `e_u` with
 `colWordNum u < colWordNum t`, then `e_t` is a combination of *strictly `colWordNum`-smaller*
@@ -1779,7 +1778,7 @@ Foundational cardinalities for the Garnir pigeonhole: the labels sitting in a fi
 column `c` of `t` biject (via `t`) with the cells `μ.col c`, so there are exactly
 `μ.colLen c` of them. -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The labels in column `c` of `t` number exactly `μ.colLen c` (they biject with the
 cells of `μ.col c` under the tableau equivalence `t`). -/
 theorem card_col_labels (t : Specht.Tableau μ) (c : ℕ) :
@@ -1801,7 +1800,7 @@ theorem card_col_labels (t : Specht.Tableau μ) (c : ℕ) :
     · show ((t (t.symm ⟨p, _⟩) : ℕ × ℕ)) = p
       rw [Equiv.apply_symm_apply]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Column-`j` label content of a tableau, as a `Finset ℕ`** — the set of the labels
 sitting in column `j` (the image of the column-`j` label fibre under `Fin.val`). This is
 the order-statistics substrate for the column-word decrease: the Garnir shuffle only
@@ -1810,7 +1809,7 @@ governed by how these `Finset ℕ` contents compare (`orderStat_le_of_count_ge`)
 def colContent (t : Specht.Tableau μ) (j : ℕ) : Finset ℕ :=
   (Finset.univ.filter (fun l => Specht.colPattern t l = j)).image Fin.val
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **`colContent` cardinality (sorry-free).** Column `j` holds exactly `μ.colLen j`
 labels; `Fin.val` is injective, so the image keeps that count. Supplies the
 `s.card = k` hypothesis for `orderEmbOfFin`. -/
@@ -1819,7 +1818,7 @@ theorem colContent_card (t : Specht.Tableau μ) (j : ℕ) :
   rw [colContent, Finset.card_image_of_injOn (fun a _ b _ h => Fin.val_injective h)]
   exact card_col_labels t j
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Cell label = order statistic (sorry-free).** For a column-word-minimal (hence
 column-standard, `colStandard_of_colWordMin`) tableau `t`, the label sitting at cell
 `(r, j)` is the `r`-th smallest label of column `j` — reading a sorted column
@@ -1873,7 +1872,7 @@ theorem labelAt_eq_orderStat (t : Specht.Tableau μ)
         omega
   exact congrFun key r
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Column content under the `S_n`-action (sorry-free).** The action `σ • t = σ.symm.trans
 t` sends the label at cell `c` to `σ` of the old label (`colPattern (σ•t) l = colPattern t
 (σ.symm l)`), so column `j`'s content of `σ•t` is the `σ`-image of column `j`'s labels of
@@ -1893,7 +1892,7 @@ theorem colContent_smul (σ : Equiv.Perm (Fin (Specht.nOf μ))) (t : Specht.Tabl
     · rintro ⟨m, hm, rfl⟩; rwa [Equiv.symm_apply_apply]
   rw [hset, Finset.image_image]; rfl
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **A column permutation preserves every column's content (sorry-free).** If `ρ ∈ C_t`
 (fixes the column pattern) then `colContent (ρ•t) c = colContent t c` for every column `c`.
 The column-sort `ρ` that produces the column-word-minimal image of a fibre `π•t` therefore
@@ -1917,7 +1916,7 @@ theorem colContent_colStab_eq {ρ : Equiv.Perm (Fin (Specht.nOf μ))} (t : Spech
   · rintro ⟨l, hl, rfl⟩
     exact ⟨ρ.symm l, by rw [hcol]; exact hl, by rw [Equiv.apply_symm_apply]⟩
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Equal column content ⇒ equal cell labels (sorry-free).** Two column-word-minimal
 (hence column-standard) tableaux with the *same* column-`c` content have the *same* label at
 every cell `(r, c)` — both are the increasing enumeration of that content
@@ -1936,7 +1935,7 @@ theorem labelAt_eq_of_colContent_eq (u v : Specht.Tableau μ)
   rw [labelAt_eq_orderStat u hmaxu c r, labelAt_eq_orderStat v hmaxv c r]
   simp only [hcc]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Equal cell labels ⇒ equal column content (sorry-free).** Converse of
 `labelAt_eq_of_colContent_eq`: two column-word-minimal tableaux whose column-`c` cell labels
 agree at every row have the *same* column-`c` content — the two increasing enumerations
@@ -1961,7 +1960,7 @@ theorem colContent_eq_of_labelAt_eq (u v : Specht.Tableau μ)
   rw [← Finset.range_orderEmbOfFin (colContent u c) (colContent_card u c),
       ← Finset.range_orderEmbOfFin (colContent v c) (colContent_card v c), hfun]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The labels in column `c` of `t` with row index `< m` number exactly `m`, provided
 `m ≤ μ.colLen c` (they biject with rows `0, …, m-1`, all of which occur in column `c`). -/
 theorem card_col_labels_row_lt_of_le (t : Specht.Tableau μ) (c m : ℕ)
@@ -1990,7 +1989,7 @@ theorem card_col_labels_row_lt_of_le (t : Specht.Tableau μ) (c m : ℕ)
     · show ((t (t.symm ⟨(r, c), _⟩) : ℕ × ℕ)).1 = r
       rw [Equiv.apply_symm_apply]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir pigeonhole (sorry-free) — the row collision for `hfam`.**
 At a row descent `(i,j),(i,j+1) ∈ μ`, for *every* column permutation `ρ ∈ C_t` there
 are two distinct labels — one in `A` (column `j`, row `≥ i`) and one in `B`
@@ -2109,7 +2108,7 @@ def garnirA (t : Specht.Tableau μ) (i j : ℕ) : Finset (Fin (Specht.nOf μ)) :
 def garnirB (t : Specht.Tableau μ) (i j : ℕ) : Finset (Fin (Specht.nOf μ)) :=
   Finset.univ.filter (fun l => Specht.colPattern t l = j + 1 ∧ Specht.rowPattern t l ≤ i)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **`B < A` entirely (sorry-free) — the foundation of the fibre-decrease bound.**
 At a Garnir row descent — `labelAt t hij1 ≤ labelAt t hij`, i.e. in label order the
 col-`j+1` entry at row `i` is `≤` the col-`j` entry at row `i` — of a column-word-minimal
@@ -2172,7 +2171,7 @@ transposition of two labels of `A ∪ B`. -/
 def garnirG (t : Specht.Tableau μ) (i j : ℕ) : Finset (Equiv.Perm (Fin (Specht.nOf μ))) :=
   Finset.univ.filter (fun σ => ∀ l, l ∉ garnirA t i j ∪ garnirB t i j → σ l = l)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir full-set annihilation (sorry-free).** The rep-level signed sum over
 `S_{A∪B}` annihilates `e_t`.  For every `ρ ∈ C_t` the pigeonhole
 (`garnir_row_collision`) supplies a same-row transposition `τ_ρ = swap a b` of
@@ -2215,7 +2214,7 @@ Realised as `garnirG ∩ C_t`. -/
 def garnirH (t : Specht.Tableau μ) (i j : ℕ) : Finset (Equiv.Perm (Fin (Specht.nOf μ))) :=
   garnirG t i j ∩ Finset.univ.filter (· ∈ Specht.colStab t)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- `H ⊆ C_t` — every Garnir-subgroup element preserves columns. -/
 theorem garnirH_subset_colStab (t : Specht.Tableau μ) (i j : ℕ) :
     ∀ ρ ∈ garnirH t i j, ρ ∈ Specht.colStab t := by
@@ -2223,7 +2222,7 @@ theorem garnirH_subset_colStab (t : Specht.Tableau μ) (i j : ℕ) :
   rw [garnirH, Finset.mem_inter, Finset.mem_filter] at hρ
   exact hρ.2.2
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- `0 < |H|` — the identity lies in the Garnir subgroup. -/
 theorem garnirH_card_pos (t : Specht.Tableau μ) (i j : ℕ) : 0 < (garnirH t i j).card := by
   rw [Finset.card_pos]
@@ -2235,7 +2234,7 @@ theorem garnirH_card_pos (t : Specht.Tableau μ) (i j : ℕ) : 0 < (garnirH t i 
   · rw [Finset.mem_filter]
     exact ⟨Finset.mem_univ _, Subgroup.one_mem _⟩
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **The `H`-part of the Garnir sum collapses to `|H|·e_t` (sorry-free).** Every
 `σ ∈ H = S_A × S_B ⊆ C_t` acts on `e_t` by its sign (column antisymmetry
 `polytabloid_colStab_smul` composed with equivariance `polytabloid_rep_smul`), so the
@@ -2264,7 +2263,7 @@ def garnirGSub (t : Specht.Tableau μ) (i j : ℕ) : Subgroup (Equiv.Perm (Fin (
   fixingSubgroup (Equiv.Perm (Fin (Specht.nOf μ)))
     ((↑(garnirA t i j ∪ garnirB t i j) : Set (Fin (Specht.nOf μ)))ᶜ)
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 theorem mem_garnirGSub (t : Specht.Tableau μ) (i j : ℕ)
     (σ : Equiv.Perm (Fin (Specht.nOf μ))) :
     σ ∈ garnirGSub t i j ↔ ∀ l ∉ garnirA t i j ∪ garnirB t i j, σ l = l := by
@@ -2281,13 +2280,13 @@ theorem mem_garnirGSub (t : Specht.Tableau μ) (i j : ℕ)
 def garnirHSub (t : Specht.Tableau μ) (i j : ℕ) : Subgroup (Equiv.Perm (Fin (Specht.nOf μ))) :=
   garnirGSub t i j ⊓ Specht.colStab t
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- `H ≤ G` at the subgroup level — the input to `exists_left_transversal_of_le`
 for the (future) coset-transversal reindexing. -/
 theorem garnirHSub_le (t : Specht.Tableau μ) (i j : ℕ) :
     garnirHSub t i j ≤ garnirGSub t i j := inf_le_left
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The subgroup `garnirGSub`'s carrier equals the `Finset` `garnirG` as sets. -/
 theorem garnirGSub_coe (t : Specht.Tableau μ) (i j : ℕ) :
     (garnirGSub t i j : Set (Equiv.Perm (Fin (Specht.nOf μ)))) = ↑(garnirG t i j) := by
@@ -2295,7 +2294,7 @@ theorem garnirGSub_coe (t : Specht.Tableau μ) (i j : ℕ) :
   rw [SetLike.mem_coe, mem_garnirGSub, Finset.mem_coe, garnirG, Finset.mem_filter]
   exact ⟨fun h => ⟨Finset.mem_univ _, h⟩, fun h => h.2⟩
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The subgroup `garnirHSub`'s carrier equals the `Finset` `garnirH` as sets. -/
 theorem garnirHSub_coe (t : Specht.Tableau μ) (i j : ℕ) :
     (garnirHSub t i j : Set (Equiv.Perm (Fin (Specht.nOf μ)))) = ↑(garnirH t i j) := by
@@ -2305,7 +2304,7 @@ theorem garnirHSub_coe (t : Specht.Tableau μ) (i j : ℕ) :
   exact ⟨fun h => ⟨⟨Finset.mem_univ _, h.1⟩, ⟨Finset.mem_univ _, h.2⟩⟩,
     fun h => ⟨h.1.2, h.2.2⟩⟩
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir transversal existence (sorry-free).** A left transversal `T` of `H` in `G`
 whose product family `{π·ρ}` covers `garnirG` bijectively — the exact hypotheses
 `sum_over_garnirG_reindex` consumes.  Built from Mathlib's `exists_left_transversal_of_le`
@@ -2356,7 +2355,7 @@ theorem garnir_transversal_exists (t : Specht.Tableau μ) (i j : ℕ) :
       rw [← SetLike.coe_sort_coe, Nat.card_coe_set_eq, garnirGSub_coe, Set.ncard_coe_finset]
     rw [← e3, ← hScard, e1, e2]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Garnir transversal with a distinguished `H`-pivot (sorry-free).** Strengthens
 `garnir_transversal_exists`: since `T` is a *transversal* of the subgroup `H = garnirH`, it
 contains exactly one element of `H` — the pivot `π₀` (the `H`-coset representative,
@@ -2404,7 +2403,7 @@ theorem garnir_transversal_with_pivot (t : Specht.Tableau μ) (i j : ℕ) :
     (Finset.mem_coe.mpr (Finset.mem_product.mpr ⟨hπ₀T, hfactor⟩)) hmap
   exact (Prod.ext_iff.mp hpair).1
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Coset reindexing (sorry-free) — Garnir bridge, reindex step.** For any transversal
 `T` whose product family `{π·ρ : π ∈ T, ρ ∈ H}` covers `garnirG` bijectively (encoded by
 the two inclusions + the cardinality match), a sum over `garnirG` reindexes as the double
@@ -2429,7 +2428,7 @@ theorem sum_over_garnirG_reindex {M : Type*} [AddCommMonoid M] (t : Specht.Table
 
 /-! #### Fibre-decrease core — the column-word decrease of each non-identity Garnir term -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **A Garnir element fixes the content of every column left of `j` (sorry-free).** For
 `π ∈ S_{A∪B}` (`garnirG`), a column `c < j` holds only labels *outside* `A∪B` (`A` is in
 column `j`, `B` in `j+1`), so `π` fixes them pointwise and `colContent (π•t) c = colContent t
@@ -2451,7 +2450,7 @@ theorem colContent_garnirG_eq_of_lt {π : Equiv.Perm (Fin (Specht.nOf μ))}
   show ((π l : Fin (Specht.nOf μ)) : ℕ) = ((l : Fin (Specht.nOf μ)) : ℕ)
   rw [hπ l hnotAB]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Fibre column-`j` count-domination (sorry-free) — the order-statistics heart.** At a
 Garnir row descent of a column-word-minimal `t`, the column-`j` content of the raw fibre
 `π•t` count-dominates that of `t`: for every `w`, `colContent t j` has no more elements
@@ -2553,7 +2552,7 @@ theorem fibre_colContent_j_count_dom {π : Equiv.Perm (Fin (Specht.nOf μ))}
   exact filter_le_card_union_mono hPAval hPSval
     (fun w => count_dom_of_top hBA hSvalsub hScard w) w
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- Column `j`'s labels split into the above-descent part (rows `< i`) and `garnirA`
 (rows `≥ i`). -/
 theorem colj_labelset_split (t : Specht.Tableau μ) (i j : ℕ) :
@@ -2568,7 +2567,7 @@ theorem colj_labelset_split (t : Specht.Tableau μ) (i j : ℕ) :
     · exact Or.inr ⟨h, hr⟩
   · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Column-`j` content decomposition (sorry-free).** `colContent t j` is the (disjoint)
 union of the above-descent value set `P` and the `garnirA` value set. -/
 theorem colContent_j_split (t : Specht.Tableau μ) (i j : ℕ) :
@@ -2579,7 +2578,7 @@ theorem colContent_j_split (t : Specht.Tableau μ) (i j : ℕ) :
   unfold colContent
   rw [← Finset.image_union, ← colj_labelset_split]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Fibre column-`j` content decomposition (sorry-free).** For `π ∈ garnirG`, `colContent
 (π•t) j` is `P` (unchanged — `π` fixes it) union the `π`-image of `garnirA`'s value set. -/
 theorem colContent_smul_j_split {π : Equiv.Perm (Fin (Specht.nOf μ))}
@@ -2601,7 +2600,7 @@ theorem colContent_smul_j_split {π : Equiv.Perm (Fin (Specht.nOf μ))}
     rw [hπG l hnotAB]
   · rw [Finset.image_image]; rfl
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **A Garnir element maps `A∪B` onto itself (sorry-free).** `π ∈ garnirG` fixes every label
 outside `A∪B` and is a bijection, so it permutes `A∪B`. -/
 theorem garnirG_image_AB {π : Equiv.Perm (Fin (Specht.nOf μ))}
@@ -2618,7 +2617,7 @@ theorem garnirG_image_AB {π : Equiv.Perm (Fin (Specht.nOf μ))}
     exact hnot hl
   · exact le_of_eq (Finset.card_image_of_injective _ π.injective).symm
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **`garnirA` fixed setwise ⇒ column stabiliser (sorry-free).** If `π ∈ garnirG` maps
 `garnirA` onto itself, then it maps `garnirB` onto itself (card argument on `A∪B`) and fixes
 the complement of `A∪B`, so it preserves the whole column pattern: `π ∈ C_t`. This is the
@@ -2680,7 +2679,7 @@ theorem colStab_of_garnirA_image_eq {π : Equiv.Perm (Fin (Specht.nOf μ))}
       rw [Finset.mem_union]; push_neg; exact ⟨hlA, hlB⟩
     rw [hsymmfix l hlnot]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **A genuine Garnir fibre changes column `j`'s content (sorry-free).** For `π ∈ garnirG`
 with `π ∉ garnirH` (a non-column-preserving coset element), `colContent (π•t) j ≠ colContent
 t j`. Contrapositive of `colStab_of_garnirA_image_eq`: equal column-`j` content forces
@@ -2723,7 +2722,7 @@ theorem fibre_colContent_j_ne {π : Equiv.Perm (Fin (Specht.nOf μ))}
           Finset.card_image_of_injective _ π.injective]
   exact Finset.image_injective Fin.val_injective hSA
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Fibre-decrease capstone (sorry-free).** For a column-word-minimal `t` at a row descent
 `(i,j)/(i,j+1)` and a genuine Garnir fibre `π ∈ garnirG \ garnirH`, the column-sorted image
 `ρ•(π•t)` (from `exists_colWordMin_form`) is strictly `colWordNum`-smaller than `t`. Column

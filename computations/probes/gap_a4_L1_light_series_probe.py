@@ -12,8 +12,8 @@ Empirical anchor (from §3 of the scope doc):
 
 with `Vol(K)` per-knot:
   - p, n:    Vol(𝓑₃) = 8·G  (Borromean)
-  - D, T:    Vol_Phase-4 = 12.776  (SnapPy JSJ, Z=1 atoms)
-  - ³He, ⁴He: Vol_Phase-4 = 12.554  (SnapPy JSJ, Z=2 atoms)
+  - D, T, ³He, ⁴He: mean closure volume (atom_closure_volume.py, bean qou-a3lh);
+    before 2026-12-24, 12.776 (Z=1) and 12.554 (Z=2)
 
 Three candidate substrate-derived forms (no fit, each closed-form):
 
@@ -55,6 +55,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from closed_form_tau_M import (  # noqa: E402
     compute_tau_M_nucleon_H3,
@@ -83,11 +84,9 @@ from codata_constants import (  # noqa: E402
     M_HE4_MEV_VALIDATION as M_HE4_MEV,
 )
 
-# Per-knot hyperbolic volumes.  p/n: Borromean 8·G; D/T: Phase-4 JSJ
-# Z=1 value 12.776; ³He/⁴He: Phase-4 JSJ Z=2 value 12.554.
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")  # 8·G
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+# Per-knot hyperbolic volumes.  p/n: Borromean 8·G; D, T, ³He, ⁴He:
+# mean closure volume (atom_closure_volume.py, bean qou-a3lh).
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -186,10 +185,10 @@ def _verdict(rel_err: mp.mpf) -> str:
 LIGHT_SERIES = [
     ("p",   1, 0, M_P_MEV,    VOL_BORROMEAN_8G),
     ("n",   0, 1, m_n_derived_3input,    VOL_BORROMEAN_8G),
-    ("D",   1, 1, M_D_MEV,    VOL_PHASE4_Z1),
-    ("T",   1, 2, M_T_MEV,    VOL_PHASE4_Z1),
-    ("3He", 2, 1, M_HE3_MEV,  VOL_PHASE4_Z2),
-    ("4He", 2, 2, M_HE4_MEV,  VOL_PHASE4_Z2),
+    ("D",   1, 1, M_D_MEV,    atom_volume(1, 1)),
+    ("T",   1, 2, M_T_MEV,    atom_volume(1, 2)),
+    ("3He", 2, 1, M_HE3_MEV,  atom_volume(2, 1)),
+    ("4He", 2, 2, M_HE4_MEV,  atom_volume(2, 2)),
 ]
 
 
@@ -204,8 +203,8 @@ def main() -> int:
         "{p, n, D, T, ³He, ⁴He}. Three closed-form candidates (L1a "
         "uniform linking-weight, L1b Phase-4 re-expression, L1c "
         "Phase-4 carriers). Per-knot Vol from §3: p/n = 8·G "
-        "(Borromean); D/T = 12.776 (Phase-4 JSJ Z=1); ³He/⁴He = "
-        "12.554 (Z=2). EXPLORATORY — no production code, content, "
+        "(Borromean); D, T, ³He, ⁴He = mean closure volume "
+        "(bean qou-a3lh). EXPLORATORY — no production code, content, "
         "or production witnesses changed."
     )
 

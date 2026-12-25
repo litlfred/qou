@@ -106,7 +106,9 @@ variable (K : Type*) [CommRing K] (q : K)
 
 /-- **Mathas' Lemma 3.12, algebra half.** For the Garnir tableau `g` of the node `(i + 1, j)`,
 `x_λ T_{d(g)}` equals a sum of `T_f x_ν` minus a sum of `x_λ T_{d(t)}` over row-standard
-tableaux `t` that strictly dominate `g`. Every coefficient is `1`. -/
+tableaux `t` that strictly dominate `g`. Every coefficient is `1`.
+
+Cited result: hecke-alg#lemma:3.12 (part; missing: that x_ν lies in the span of the Murphy elements of shapes dominating λ, the Lemma 3.9 step of Theorem 3.14) -/
 theorem lemma_3_12 (h : Specht.nOf μ = n + 1) (hg : (i + 1, j) ∈ μ)
     [DecidablePred (· ∈ youngOfComp (rowComp μ h))]
     [DecidablePred (· ∈ youngOfComp (garnirComposition h i j))] :

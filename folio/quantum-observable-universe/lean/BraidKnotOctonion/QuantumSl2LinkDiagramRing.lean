@@ -21,7 +21,6 @@ proved directly over `R` in the `Module.End` chain:
 
 * R2 parallel: `Ř Ř⁻¹ = 1` (`rCheck_r2par`, `rCheck_r2par'`);
 * R3: the braid relation `Ř₁ Ř₂ Ř₁ = Ř₂ Ř₁ Ř₂`, from Yang–Baxter (`rCheck_r3`);
-* slide: `Ř` commutes with `K ⊗ K` (`rCheck_slide`);
 * R2 antiparallel: crossing symmetry `rot Ř = Ř⁻¹` (`rCheck_r2anti`, `rCheck_r2anti'`);
 * R1: the partial quantum traces of `Ř^{±1}` are intertwiners of the irreducible `V`, hence
   scalars by Schur's lemma, read off at a highest or lowest weight vector
@@ -119,22 +118,6 @@ theorem rModelOf_invariant' (hu : IsUnit (s ^ 2 - si ^ 2))
   r3 a₀ a₂ b₀ b₂ c₀ c₂ := by
     simp only [rModelOf, if_true]
     exact rCheck_r3 hsi d hu hfact a₀ a₂ b₀ b₂ c₀ c₂
-  slide b t a b' c e := by
-    cases b
-    · have h := rCheck_slide hsi d false t (a, c) (e, b')
-      simp only [rModelOf, rCheckInvOf, Bool.false_eq_true, if_false] at h ⊢
-      simp only [kU2, mul_zpow] at h
-      have e : ∀ r, qWtUOf s si hsi d r = kU hsi d r := fun _ => rfl
-      simp only [e]
-      rw [mul_comm (kU hsi d b' ^ t)]
-      exact h
-    · have h := rCheck_slide hsi d true t (c, a) (b', e)
-      simp only [rModelOf, if_true] at h ⊢
-      simp only [kU2, mul_zpow] at h
-      have e : ∀ r, qWtUOf s si hsi d r = kU hsi d r := fun _ => rfl
-      simp only [e]
-      rw [mul_comm (kU hsi d a ^ t)]
-      exact h
 
 include hsi in
 theorem isUnit_qpow_sub (hg : GenericUnits s) (k : ℕ) (hk : 0 < k) :

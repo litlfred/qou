@@ -114,6 +114,11 @@ theorem σ_braid (i : Fin n) (hi : (i : ℕ) + 1 < n) :
   simp only [map_mul] at h
   exact h
 
+/-- **At `q = qi = 1` the generators are involutions:** `σ_i² = 1`, the relation of the
+symmetric group. The quadratic relation `σ_i² = (q - qi)σ_i + q qi` specialises to it. -/
+theorem σ_sq_eq_one_at_one (i : Fin n) : σ K 1 1 n i * σ K 1 1 n i = 1 := by
+  rw [σ_quadratic, sub_self, zero_smul, zero_add, one_mul, one_smul]
+
 /-- **The commutation relation holds in `H` (sorry-free):**
     `σ_i σ_j = σ_j σ_i` for `j + 2 ≤ i`. -/
 theorem σ_commute (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) :

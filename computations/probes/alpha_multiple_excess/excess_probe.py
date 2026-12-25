@@ -56,6 +56,7 @@ out = {"AME": {}, "base": {}}
 f = lambda x: mp.nstr(x, 5)
 for k in (2, 3, 4, 5): out["AME"][str(4 * k)] = f(ame_d[(2 * k, 2 * k)] - k * ame_d[(2, 2)])
 ame4 = ame_d[(2, 2)]
+_identity_checks = []  # excess = err_n_alpha - n_err4 per nucleus (qou-srvu)
 for base in ("S0", "LE"):
     t4 = terms(2, 2, base); b4 = B(t4); r = {"B4": f(b4), "err4_MeV": f(b4 - ame4), "err4_pct": f(100 * (b4 - ame4) / ame4), "A": {}}
     for k in (2, 3, 4, 5):
@@ -72,6 +73,7 @@ for base in ("S0", "LE"):
             "shell_shift_on_D": f(Dt["shell"])}
         # identity check
         assert abs(exc - (errk - carrier)) < mp.mpf(10) ** -20
+        _identity_checks.append((f"{base}:A={a}", bool(abs(exc - (errk - carrier)) < mp.mpf(10) ** -20)))
     out["base"][base] = r
 # structure counts (model complexes)
 cnt = {}
@@ -129,5 +131,7 @@ for base in ("S0", "LE"):
 out["addendum_D_with_AME_4He_in_subtraction"] = Dp
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 wb = WitnessBuilder("alpha-multiple-excess", engine="mpmath", output_dir=HERE)
+for _lbl, _ok in _identity_checks:
+    wb.add_assertion(f"excess_identity:{_lbl}", _ok, True)
 print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
     "description": "PROBE scope (a): per-term decomposition of D(n alpha); corpus coulomb_energy_mev; nothing wired.", "results": out}))

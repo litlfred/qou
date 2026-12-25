@@ -244,7 +244,10 @@ def main() -> int:
         "(Habiro-Kashaev quantum-dilog tower) are the natural next routes."
     ))
 
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Q_beta Family gamma algebraic chain at canonical proton anchor Q_MP",
+    })
     print()
     print(f"✓ Witness: {out.name}  ({len(wb.assertions)} assertions, "
           f"all {'passed' if all(a.passed for a in wb.assertions) else 'FAILED'})")

@@ -1,11 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.Ideal.Span
-import Mathlib.NumberTheory.ArithmeticFunction.Defs
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.NumberTheory.ArithmeticFunction.Zeta
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.Tactic.FieldSimp
+import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -84,19 +80,17 @@ theorem dirichletCoeffs_theta (n : ℕ) :
   · simp [dirichletCoeffs, hn]
   · simp [dirichletCoeffs, theta, hn]
 
-/-- The polar part of a weak FE-pair's completed function: `−f₀/s − ε g₀/(k − s)`. It depends
-only on the residues `f₀, g₀` modulo `(q)`. -/
-def polar {K : Type*} [Field K] (f₀ g₀ ε k s : K) : K := -f₀ / s - ε * g₀ / (k - s)
+/-- The polar part of a weak FE-pair's completed function: `−f₀/s − ε g₀/t` with `t = k − s`,
+for units `s`, `t`. It depends only on the residues `f₀, g₀` modulo `(q)`. -/
+def polar (f₀ g₀ ε : R) (s t : Rˣ) : R := -f₀ * ↑s⁻¹ - ε * g₀ * ↑t⁻¹
 
-/-- **The polar part satisfies the functional equation exactly, as rational functions.** With
-the dual pair `(g, f, ε⁻¹)`: `polar f₀ g₀ ε k (k − s) = ε · polar g₀ f₀ ε⁻¹ k s`. This is the
-algebraic part of Mathlib's `WeakFEPair.functional_equation`; the remaining part is the
-entire `Λ₀`. -/
-theorem polar_functional_equation {K : Type*} [Field K] (f₀ g₀ ε k s : K) (hε : ε ≠ 0) :
-    polar f₀ g₀ ε k (k - s) = ε * polar g₀ f₀ ε⁻¹ k s := by
+/-- **The polar part satisfies the functional equation exactly.** With the dual pair
+`(g, f, ε⁻¹)`, the reflection `s ↦ k − s` exchanges `s` and `t`, and
+`polar f₀ g₀ ε t s = ε · polar g₀ f₀ ε⁻¹ s t`. This is the algebraic part of Mathlib's
+`WeakFEPair.functional_equation`; the remaining part is the entire `Λ₀`. -/
+theorem polar_functional_equation (f₀ g₀ : R) (ε s t : Rˣ) :
+    polar f₀ g₀ ε t s = ε * polar g₀ f₀ (↑ε⁻¹ : R) s t := by
   unfold polar
-  rw [sub_sub_cancel]
-  field_simp
-  ring
+  linear_combination (f₀ * ↑t⁻¹) * ε.mul_inv
 
 end ZetaTwoCusps

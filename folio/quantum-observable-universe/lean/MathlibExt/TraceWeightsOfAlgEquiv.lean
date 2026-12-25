@@ -26,7 +26,7 @@ canonical symmetrizing trace, whose Gram determinant
 `QOU.Hecke.TwBasis.tauGram_det_ne_zero` computes, that is the statement
 `some s_λ = 0 ⟹ the algebra is not split semisimple`.
 
-Nothing here is Hecke-specific and nothing is archimedean: `[Field K]`,
+Nothing here is Hecke-specific and nothing is archimedean: `[CommRing K]`,
 `[Ring A]`, `[Algebra K A]`, per §7c.
 -/
 
@@ -36,7 +36,7 @@ open Matrix
 
 section Transport
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 variable {A : Type*} [Ring A] [Algebra K A]
@@ -79,7 +79,7 @@ theorem eq_weightedTrace_of_algEquiv (E : A ≃ₐ[K] ∀ i, Matrix (J i) (J i) 
     nonzero element `z` with `t (z y) = 0` for *every* `y` — so the form
     `(x, y) ↦ t(x y)` is degenerate.  Contrapositive: a nondegenerate `t` has
     every weight nonzero. -/
-theorem exists_ne_zero_forall_mul_eq_zero_of_traceWeight_eq_zero
+theorem exists_ne_zero_forall_mul_eq_zero_of_traceWeight_eq_zero [Nontrivial K]
     (E : A ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (t : A →ₗ[K] K)
     (ht : ∀ x y : A, t (x * y) = t (y * x)) (a : ∀ i, J i) {i : ι}
     (hc : traceWeight E t a i = 0) :

@@ -15,7 +15,7 @@ cannot: say what the system *is*, and show it is underdetermined.
 below `c` vanishes", and `coeff_translate_eq_sum` shows each of those is linear in `P`'s
 coefficients with matrix `translateMatrix`.
 
-⚠ `translateMatrix` is defined as `(translate α (monomial n 1)).coeff i` rather than by the
+⚠ `translateMatrix` is defined as `coeff i (translate α (monomial n 1))` rather than by the
 closed form `∏_h binom(n_h, i_h)·α_h^{n_h−i_h}`.  The closed form is a multivariate binomial
 theorem and is **not needed for the system** — only for the `house` bound, which is the piece
 still missing.  `RothIndex` records that `coeff_translate` does not exist at this Mathlib pin.
@@ -91,7 +91,7 @@ translate-coefficient of weight below `c` vanishes — a finite set of linear co
 theorem le_index_iff_coeff_eq_zero [DecidableEq σ] (d : σ → ℕ) (α : σ → R)
     (P : MvPolynomial σ R) (c : ℚ) :
     ((c : ℚ) : WithTop ℚ) ≤ index d α P ↔
-      ∀ i, idxWeight d i < c → (translate α P).coeff i = 0 := by
+      ∀ i, idxWeight d i < c → coeff i (translate α P) = 0 := by
   rw [le_index_iff]
   constructor
   · intro h i hi
@@ -108,19 +108,18 @@ theorem le_index_iff_coeff_eq_zero [DecidableEq σ] (d : σ → ℕ) (α : σ �
 translate of the bare monomial `x^n` — Roth's `binom(n,i)·α^{n−i}`, defined without needing the
 closed form. -/
 noncomputable def translateMatrix (α : σ → R) (i n : σ →₀ ℕ) : R :=
-  (translate α (monomial n 1)).coeff i
+  coeff i (translate α (monomial n 1))
 
 /-- **The equations are linear in `P`'s coefficients**, with `translateMatrix` as the matrix.
 This is the input Siegel's lemma takes. -/
 theorem coeff_translate_eq_sum [DecidableEq σ] (α : σ → R) (P : MvPolynomial σ R) (i : σ →₀ ℕ) :
-    (translate α P).coeff i = ∑ n ∈ P.support, P.coeff n * translateMatrix α i n := by
-  classical
-  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (P.coeff v)) := by
+    coeff i (translate α P) = ∑ n ∈ P.support, coeff n P * translateMatrix α i n := by
+  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (coeff v P)) := by
     conv_lhs => rw [P.as_sum]
     simp only [translate, map_sum]
   rw [hP, coeff_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
-  have hmono : (monomial v (P.coeff v) : MvPolynomial σ R) = C (P.coeff v) * monomial v 1 := by
+  have hmono : (monomial v (coeff v P) : MvPolynomial σ R) = C (coeff v P) * monomial v 1 := by
     rw [C_mul_monomial, mul_one]
   rw [hmono, translate, map_mul, aeval_C, ← translate, translateMatrix]
   simp [coeff_C_mul]
@@ -170,7 +169,6 @@ theorem sum_centred_sq {r : ℕ} (hr : r ≠ 0) :
 theorem sum_piFinset_single {m : ℕ} (t : Fin m → Finset ℕ) (g : ℕ → ℚ) (h : Fin m) :
     ∑ x ∈ Fintype.piFinset t, g (x h)
       = (∑ j ∈ t h, g j) * ∏ i ∈ univ.erase h, ((t i).card : ℚ) := by
-  classical
   have key := Finset.prod_univ_sum t (fun i j => if i = h then g j else 1)
   have hin : ∀ x : Fin m → ℕ, (∏ i, if i = h then g (x i) else 1) = g (x h) := by
     intro x; simp
@@ -191,7 +189,6 @@ computation needs: if one factor has zero marginal sum, the pair sum is zero. -/
 theorem sum_piFinset_pair_eq_zero {m : ℕ} (t : Fin m → Finset ℕ) (f g : ℕ → ℚ)
     {h k : Fin m} (hne : h ≠ k) (hf : ∑ j ∈ t h, f j = 0) :
     ∑ x ∈ Fintype.piFinset t, f (x h) * g (x k) = 0 := by
-  classical
   set F : Fin m → ℕ → ℚ := fun i j => if i = h then f j else if i = k then g j else 1 with hF
   have key := Finset.prod_univ_sum t F
   have hin : ∀ x : Fin m → ℕ, (∏ i, F i (x i)) = f (x h) * g (x k) := by
@@ -230,7 +227,6 @@ theorem sum_centredWeight_sq {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 
     ∑ x ∈ idxBox r, (centredWeight r x) ^ 2
       = ∑ h, (∑ j ∈ range (r h + 1), ((j : ℚ) / (r h : ℚ) - 1 / 2) ^ 2)
           * ∏ i ∈ univ.erase h, ((r i : ℚ) + 1) := by
-  classical
   have hexpand : ∀ x : Fin m → ℕ, (centredWeight r x) ^ 2
       = ∑ h, ∑ k, ((x h : ℚ) / (r h : ℚ) - 1 / 2) * ((x k : ℚ) / (r k : ℚ) - 1 / 2) := by
     intro x
@@ -257,7 +253,6 @@ theorem sum_centredWeight_sq {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 
 at `r = 1`; the true asymptote is `1/12`, and `1/4` is the price of allowing `r = 1`. -/
 theorem sum_centredWeight_sq_le {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0) :
     ∑ x ∈ idxBox r, (centredWeight r x) ^ 2 ≤ (m : ℚ) / 4 * ((idxBox r).card : ℚ) := by
-  classical
   rw [sum_centredWeight_sq r hr, card_idxBox]
   have hterm : ∀ h : Fin m,
       (∑ j ∈ range (r h + 1), ((j : ℚ) / (r h : ℚ) - 1 / 2) ^ 2)
@@ -296,7 +291,6 @@ theorem card_centredWeight_le {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠
     {lam : ℚ} (hlam : 0 ≤ lam) :
     ((((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card : ℚ)) * lam ^ 2
       ≤ (m : ℚ) / 4 * ((idxBox r).card : ℚ) := by
-  classical
   set S := (idxBox r).filter (fun x => centredWeight r x ≤ -lam) with hS
   have hlow : ∀ x ∈ S, lam ^ 2 ≤ (centredWeight r x) ^ 2 := by
     intro x hx
@@ -336,7 +330,6 @@ as `m < 4λ²`. -/
 theorem card_lt_card_idxBox {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     {lam : ℚ} (hlam : 0 < lam) (hm : (m : ℚ) < 4 * lam ^ 2) :
     ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card < (idxBox r).card := by
-  classical
   by_contra hcon
   push_neg at hcon
   have hsub : ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card ≤ (idxBox r).card :=
@@ -373,7 +366,6 @@ feed Roth's Lemma, which is stated over `ℤ`.  See the ⚠⚠ in the header. -/
 theorem nsmul_card_lt_card_idxBox {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     (n : ℕ) {lam : ℚ} (hlam : 0 < lam) (hn : (n : ℚ) * (m : ℚ) < 4 * lam ^ 2) :
     n * ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card < (idxBox r).card := by
-  classical
   by_contra hcon
   push_neg at hcon
   have hQpos : (0 : ℚ) < ((idxBox r).card : ℚ) := by
@@ -510,19 +502,19 @@ theorem seminorm_translateMatrix_le [DecidableEq σ] {f : R → ℝ} (hf : Submu
       have htr : translate α (monomial n 1)
           = (X j + C (α j)) * translate α (monomial n' 1) := by
         rw [hmono, translate, map_mul, aeval_X, ← translate]
-      have hT : ∀ k : σ →₀ ℕ, f ((translate α (monomial n' 1)).coeff k) ≤ (2 * B) ^ N :=
+      have hT : ∀ k : σ →₀ ℕ, f (coeff k (translate α (monomial n' 1))) ≤ (2 * B) ^ N :=
         fun k => ih n' hsum' k
-      have h1 : f ((X j * translate α (monomial n' 1)).coeff i) ≤ (2 * B) ^ N := by
+      have h1 : f (coeff i (X j * translate α (monomial n' 1))) ≤ (2 * B) ^ N := by
         rw [coeff_X_mul']
         split_ifs
         · exact hT _
         · rw [hf.map_zero]; positivity
-      have h2 : f ((α j) * (translate α (monomial n' 1)).coeff i) ≤ B * (2 * B) ^ N :=
+      have h2 : f ((α j) * coeff i (translate α (monomial n' 1))) ≤ B * (2 * B) ^ N :=
         le_trans (hf.mul_le _ _) (mul_le_mul (hα j) (hT i) (hf.nonneg _) hB0)
       have hcoeff : translateMatrix α i n
-          = (X j * translate α (monomial n' 1)).coeff i
-            + (α j) * (translate α (monomial n' 1)).coeff i := by
-        rw [translateMatrix, htr, add_mul, MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul]
+          = coeff i (X j * translate α (monomial n' 1))
+            + (α j) * coeff i (translate α (monomial n' 1)) := by
+        rw [translateMatrix, htr, add_mul, coeff_add, coeff_C_mul]
       rw [hcoeff]
       refine le_trans (hf.add_le _ _) (le_trans (add_le_add h1 h2) ?_)
       rw [pow_succ]
@@ -594,7 +586,6 @@ theorem mem_idxBoxF {m : ℕ} (r : Fin m → ℕ) (i : Fin m →₀ ℕ) :
 theorem card_filter_idxBoxF {m : ℕ} (r : Fin m → ℕ) (c : ℚ) :
     ((idxBoxF r).filter (fun i => idxWeight r i ≤ c)).card
       = ((idxBox r).filter (fun x => centredWeight r x ≤ c - (m : ℚ) / 2)).card := by
-  classical
   rw [idxBoxF, Finset.filter_map, Finset.card_map]
   congr 1
   refine Finset.filter_congr fun x _ => ?_
@@ -624,7 +615,6 @@ theorem fintypeCard_idxWeight_lt {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h 
     Fintype.card {i // i ∈ (idxBoxF r).filter
         (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
       < Fintype.card {n // n ∈ idxBoxF r} := by
-  classical
   rw [Fintype.card_coe, Fintype.card_coe]
   exact card_idxWeight_lt r hr hε hm
 
@@ -644,7 +634,6 @@ theorem nsmul_fintypeCard_idxWeight_lt {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h
     n * Fintype.card {i // i ∈ (idxBoxF r).filter
         (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
       < Fintype.card {k // k ∈ idxBoxF r} := by
-  classical
   rw [Fintype.card_coe, Fintype.card_coe]
   exact nsmul_card_idxWeight_lt r hr n hε hm
 

@@ -145,7 +145,10 @@ def main() -> int:
     w.add_assertion("no_documented_ck_satisfies_bar_even_law",
                     float(not any_pass), 1.0,
                     source="c₂=-1, c₃=-2-ℏ², c₃=J_Hopf all violate the (unsigned) law")
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic sympy bar-parity test in expansion variable u = b*hbar_q^2; no numeric q0 evaluation",
+    })
     return 0
 
 

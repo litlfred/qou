@@ -324,18 +324,5 @@ even though it fails the Jacobi identity.  A **left Leibniz algebra** requires:
 This is a strictly weaker condition than the Jacobi identity and is the
 correct algebraic classification for `(𝔛(M), [·,·]_q)` when `q ≠ 1`. -/
 
-/-- Marker structure: a Leibniz algebra is a module with a bilinear bracket
-    satisfying the left Leibniz identity.  We record this as a `Prop`-valued
-    structure witnessing that the q-bracket on horizontal fields forms a
-    Leibniz algebra.
-
-    LaTeX: `\label{prop:q-jacobiator}`, conclusion at line 571. -/
-structure IsLeibnizAlgebra {M : Type*} (sp : ArchimedeanAetherField M)
-    (bracket : (M → ℝ) → (M → ℝ) → (M → ℝ)) : Prop where
-  /-- Left Leibniz identity:
-      `[U, [V, W]] = [[U, V], W] + [V, [U, W]]` pointwise. -/
-  left_leibniz : ∀ (U V W : M → ℝ) (p : M),
-    bracket U (bracket V W) p =
-    bracket (bracket U V) W p + bracket V (bracket U W) p
 
 end QOU.Elaboration

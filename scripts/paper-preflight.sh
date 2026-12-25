@@ -72,6 +72,13 @@ if [ $rc -eq 1 ] && [ -n "$BASE" ] && base_tree; then
   fi
 fi
 [ $rc -eq 1 ] && echo "   fix: bun run scripts/check-references-bib.ts --write, and commit references.bib"
+# Bibliography drift is a QA warning, never a gate (owner, 2026-12-19 01:59Z:
+# "Biblio is not supposed to be merge gate. Only qa").
+[ $rc -eq 1 ] && { echo "::warning::references.bib drifts from folio/references (QA warning, not a gate)"; rc=0; }
+# A bib that cannot be regenerated at all (exit 2, e.g. a folio/references/*.json
+# with no ORDER line in references.ts) is also a warning, not a failure
+# (owner, 2026-12-19 11:55Z: "Missing references should NOT be failure. Only warn").
+[ $rc -eq 2 ] && { echo "::warning::references.bib could not be regenerated (see the line above; QA warning, not a gate)"; rc=0; }
 note $rc
 
 if [ "$BIB_ONLY" = 0 ]; then

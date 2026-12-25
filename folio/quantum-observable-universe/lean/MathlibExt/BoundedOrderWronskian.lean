@@ -34,6 +34,7 @@
   in `MvPolynomial` even though they share no non-unit factor, so the argument must go
   through `UniqueFactorizationMonoid` / `IsRelPrime`.
 -/
+import MathlibExt.TorsionFreeDependence
 import MathlibExt.MvGenWronskian
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
@@ -114,28 +115,6 @@ theorem exists_const_dependence_of_forall_wronskian_eq_zero
     exact hq hqc
   · rw [← hdp, ← hdq, hpc, hqc, map_neg]
     ring
-
-/-- **The `m = 2` bounded-order criterion, in the committed shape.**
-
-The family `(id, ∂ₖ)` has orders `0` and `1`, which is exactly `ord (Δᵢ) ≤ i`. So for two
-polynomials the bounded-order generalized Wronskian criterion holds outright. -/
-theorem exists_bounded_order_mvGenWronskian_two {K : Type*} [Field K] [CharZero K]
-    [DecidableEq σ] {f g : MvPolynomial σ K} (h : LinearIndependent K ![f, g]) :
-    ∃ k : σ, mvGenWronskian ![[], [k]] ![f, g] ≠ 0 := by
-  by_contra hcon
-  push_neg at hcon
-  have hw : ∀ k : σ, f * pderiv k g - g * pderiv k f = 0 := by
-    intro k
-    have hk := hcon k
-    simpa [mvGenWronskian, mvWronskianMatrix, Matrix.det_fin_two] using hk
-  obtain ⟨lam, mu, hne, hsum⟩ := exists_const_dependence_of_forall_wronskian_eq_zero hw
-  have hzero : ∑ j, ![lam, mu] j • (![f, g] : Fin 2 → MvPolynomial σ K) j = 0 := by
-    rw [Fin.sum_univ_two]
-    simpa [smul_eq_C_mul] using hsum
-  have hall := Fintype.linearIndependent_iff.mp h ![lam, mu] hzero
-  rcases hne with hl | hm
-  · exact hl (by simpa using hall 0)
-  · exact hm (by simpa using hall 1)
 
 /-! ### General `m`: the criterion Roth's lemma consumes
 
@@ -259,8 +238,9 @@ theorem exists_constant_dependence_of_bounded_wronskians_vanish {m : ℕ}
     exact (mul_eq_zero.mp hfac).resolve_left hl
 
 open Matrix in
-/-- **Route B: the bounded-order criterion for general `m`.** -/
-theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero :
+/-- **Route B: the bounded-order criterion for general `m`, over a field.** The version over a
+ring is `exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero`. -/
+theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero_of_field :
     ∀ {m : ℕ}, 0 < m → ∀ f : Fin m → MvPolynomial σ K,
       (∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) →
       ∃ lam : Fin m → K, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
@@ -358,11 +338,63 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero :
         exact exists_constant_dependence_of_bounded_wronskians_vanish f c (Fin.last n)
           hclne hw h0
 
-/-- **An independent family has a non-zero generalized Wronskian of BOUNDED ORDER.**
+end GeneralM
+
+/-! ### From fields to rings -/
+
+section TorsionFree
+
+variable {R : Type*} [CommRing R] [DecidableEq σ]
+
+/-- Forming a generalized Wronskian commutes with a map of coefficient rings. -/
+theorem map_mvGenWronskian {S : Type*} [CommRing S] (φ : R →+* S) {m : ℕ} (D : Fin m → List σ)
+    (f : Fin m → MvPolynomial σ R) :
+    map φ (mvGenWronskian D f) = mvGenWronskian D fun j => map φ (f j) := by
+  rw [mvGenWronskian, mvGenWronskian, RingHom.map_det]
+  congr 1
+  exact funext₂ fun i j => map_pderivList φ (D i) (f j)
+
+/-- **The bounded-order criterion over a commutative ring without additive torsion.** If every
+bounded-order generalized Wronskian vanishes, the family is dependent. Zero divisors and
+nilpotents are allowed. The field case above decides it, by
+`MathlibExt.exists_dependence_of_field`. -/
+theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R]
+    [NoZeroSMulDivisors ℕ R] {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R)
+    (h : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) :
+    ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
+  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * coeff n (f j) = 0 by
+    obtain ⟨μ, hμ, hrel⟩ := H
+    exact ⟨μ, hμ, by ext n; simpa [coeff_sum] using hrel n⟩
+  refine MathlibExt.exists_dependence_of_field (fun j n => coeff n (f j))
+    (fun j => (f j).support.finite_toSet.subset fun n hn => mem_support_iff.mpr hn) ?_
+  intro K _ _ S φ C' hC'
+  -- the family lives over `S`, and its Wronskians vanish there
+  have hlift : ∀ j, ∃ g : MvPolynomial σ S, map (algebraMap S R) g = f j := fun j =>
+    ⟨∑ n ∈ (f j).support, monomial n (C' j n), by
+      rw [map_sum]
+      refine Eq.trans (Finset.sum_congr rfl fun n _ => ?_) (support_sum_monomial_coeff (f j))
+      rw [map_monomial]; exact congrArg _ (hC' j n)⟩
+  choose g hg using hlift
+  have hgR : ∀ j n, ((coeff n (g j) : S) : R) = coeff n (f j) := fun j n => by
+    rw [← hg j, coeff_map]; rfl
+  have hgC : ∀ j n, coeff n (g j) = C' j n := fun j n =>
+    Subtype.ext ((hgR j n).trans (hC' j n).symm)
+  have hgW : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D g = 0 := by
+    intro D hD
+    refine map_injective (algebraMap S R) Subtype.val_injective ?_
+    rw [map_mvGenWronskian, _root_.funext hg, h D hD, map_zero]
+  obtain ⟨lam, hlam, hsum⟩ := exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero_of_field
+    hm (fun j => map φ (g j)) fun D hD => by rw [← map_mvGenWronskian, hgW D hD, map_zero]
+  refine ⟨lam, hlam, fun n => ?_⟩
+  have := congrArg (coeff n) hsum
+  simpa [coeff_sum, coeff_map, hgC] using this
+
+/-- **An independent family has a non-zero generalized Wronskian of BOUNDED ORDER**, over any
+nontrivial commutative ring without additive torsion.
 
 `ord (Δᵢ) ≤ i` — the form Roth's lemma consumes. -/
-theorem exists_bounded_order_mvGenWronskian_ne_zero {m : ℕ} (hm : 0 < m)
-    (f : Fin m → MvPolynomial σ K) (hf : LinearIndependent K f) :
+theorem exists_bounded_order_mvGenWronskian_ne_zero [Nontrivial R] [NoZeroSMulDivisors ℕ R]
+    {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R) (hf : LinearIndependent R f) :
     ∃ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) ∧ mvGenWronskian D f ≠ 0 := by
   by_contra hcon
   push_neg at hcon
@@ -373,24 +405,34 @@ theorem exists_bounded_order_mvGenWronskian_ne_zero {m : ℕ} (hm : 0 < m)
   rw [← hsum]
   exact Finset.sum_congr rfl fun j _ => smul_eq_C_mul _ _
 
-/-- **Independence is exactly a non-vanishing bounded-order generalized Wronskian.** -/
-theorem linearIndependent_iff_exists_bounded_order_mvGenWronskian_ne_zero {m : ℕ} (hm : 0 < m)
-    (f : Fin m → MvPolynomial σ K) :
-    LinearIndependent K f
-      ↔ ∃ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) ∧ mvGenWronskian D f ≠ 0 := by
-  refine ⟨exists_bounded_order_mvGenWronskian_ne_zero hm f, ?_⟩
-  rintro ⟨D, _, hDne⟩
-  rw [Fintype.linearIndependent_iff]
-  by_contra hcon
-  push_neg at hcon
-  obtain ⟨lam, hsum, i, hi⟩ := hcon
-  refine hDne (mvGenWronskian_eq_zero_of_dependent D f lam ?_ ?_)
-  · intro h0
-    rw [h0] at hi
-    exact hi rfl
-  · rw [← hsum]
-    exact Finset.sum_congr rfl fun j _ => (smul_eq_C_mul _ _).symm
+/-- **Independence is exactly a non-vanishing bounded-order generalized Wronskian**, over a domain
+of characteristic zero. -/
+theorem linearIndependent_iff_exists_bounded_order_mvGenWronskian_ne_zero [IsDomain R]
+    [CharZero R] {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R) :
+    LinearIndependent R f
+      ↔ ∃ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) ∧ mvGenWronskian D f ≠ 0 :=
+  ⟨exists_bounded_order_mvGenWronskian_ne_zero hm f,
+    fun ⟨D, _, hD⟩ => linearIndependent_of_mvGenWronskian_ne_zero D f hD⟩
 
-end GeneralM
+/-- **The case `m = 2`.** Two independent polynomials have a nonzero Wronskian
+`f ∂ₖg − g ∂ₖf` for some variable `k`. -/
+theorem exists_bounded_order_mvGenWronskian_two [Nontrivial R] [NoZeroSMulDivisors ℕ R]
+    {f g : MvPolynomial σ R} (h : LinearIndependent R ![f, g]) :
+    ∃ k : σ, mvGenWronskian ![[], [k]] ![f, g] ≠ 0 := by
+  obtain ⟨D, hD, hne⟩ := exists_bounded_order_mvGenWronskian_ne_zero two_pos _ h
+  have h0 : D 0 = [] := List.length_eq_zero_iff.mp (Nat.le_zero.mp (hD 0))
+  obtain h1 | ⟨k, h1⟩ : D 1 = [] ∨ ∃ k, D 1 = [k] := by
+    have := hD 1
+    match hl : D 1 with
+    | [] => exact Or.inl rfl
+    | [k] => exact Or.inr ⟨k, rfl⟩
+    | a :: b :: t => rw [hl] at this; simp at this
+  · refine absurd ?_ hne
+    simp [mvGenWronskian, mvWronskianMatrix, Matrix.det_fin_two, h0, h1, mul_comm]
+  · refine ⟨k, ?_⟩
+    have : D = ![[], [k]] := by ext i : 1; fin_cases i <;> simp [h0, h1]
+    rwa [← this]
+
+end TorsionFree
 
 end MvPolynomial

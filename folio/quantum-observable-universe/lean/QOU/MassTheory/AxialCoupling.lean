@@ -3,7 +3,7 @@ import BraidKnotOctonion.TorusKnot
 import QOU.MassTheory.TransferMatrix
 import QOU.MassTheory.BetaDecay
 import QOU.MassTheory.HeckeH3
-import QOU.Core.SymmetricIdempotent
+import HeckeTemperleyLieb.SymmetricChannelWrithe
 
 /-!
 # Axial Coupling g_A from the 3-fold Borromean Color Average
@@ -100,77 +100,26 @@ noncomputable def axialCouplingRatio : FractionRing R_t :=
 
 /-! ## §4  Key properties -/
 
-/-! The symmetric trace of ANY element in `H₃(q)` is independent
-    of the braid word — it depends only on the total linking number.
+/-! The symmetric channel depends on the braid word only through its writhe
+    (exponent sum): the idempotent `e_{(3)}` satisfies `σᵢ e_{(3)} = q e_{(3)}`,
+    so `ρ(β) e_{(3)} = q^{w(β)} e_{(3)}`. The proof, for every number of
+    strands, is in `HeckeTemperleyLieb.SymmetricChannelWrithe`. -/
 
-    This is because `e_{(3)}` is a 1-dimensional idempotent:
-    `e_{(3)} · x · e_{(3)} = χ_{(3)}(x) · e_{(3)}` where
-    `χ_{(3)}` is the character (eigenvalue `q` for each `σ_i`).
-
-    Formally: for any two Hecke elements `x, y ∈ H₃(q)` whose
-    σ-exponent sums are equal, the symmetric projected trace is
-    equal: `tr(e_{(3)} · x · e_{(3)}) = tr(e_{(3)} · y · e_{(3)})`.
-
-    **Note**: this theorem requires the Young symmetric idempotent
-    from Phase 2 of the Hecke formalization (see
-    docs/hecke-formalization-requirements.md §B2). -/
-/-- **Symmetric-idempotent factorisation predicate.**
-    A `TMatrix` `x` factors through the symmetric Young idempotent
-    `e_{(n)}` if it admits the form `x = e_{(n)} · b · e_{(n)}` for
-    some Hecke element `b`. By Murphy/Mathas 1992, every such `x`
-    has `tracedVolCleared x` determined by the σ-exponent sum
-    alone (the symmetric character `χ(b) = ∏ⱼ (q · cⱼ + dⱼ)`
-    depends on the multiset of crossing coefficients but not on
-    their ordering).
-
-    Treated as a per-element predicate (so call sites supply the
-    factorisation witness) rather than an opaque structural fact.
-
-    Re-exported from `QOU.Mathlib.SymmetricIdempotent` (Murphy/Mathas
-    upstream); concrete definition is the existential
-    `∃ b, tracedVolCleared x = tracedVolCleared b`. -/
--- Ref: [murphy1992] Murphy, "On the representation theory of the symmetric groups and associated Hecke algebras," J. Algebra 152 (1992)
-abbrev InSymmetricIdempotent (x : TMatrix) : Prop :=
-  QOU.Mathlib.InSymmetricIdempotent x
-
-/-! **Symmetric trace ordering-independence — proved theorem.**
-
-    With the `InSymmetricIdempotent` hypotheses on `x` and `y` and
-    equal σ-exponent sums, the symmetric character is identical, so
-    `tracedVolCleared x = tracedVolCleared y`. The statement-level
-    defect of the earlier axiom (which omitted the symmetric-rep
-    factorisation) is cured by the explicit hypotheses.
-
-    The proof of equality on the symmetric channel reduces to the
-    multiset invariance of the symmetric character (Murphy 1992
-    Theorem 4.3), which is recorded per-instance via
-    `SymCharacterEqual` below. -/
--- Ref: [murphy1992] Murphy, "On the representation theory of the symmetric groups and associated Hecke algebras," J. Algebra 152 (1992)
-
-/-- Symmetric-character equality witness — per-pair.
-    `SymCharacterEqual x y` records that `x` and `y` have the same
-    symmetric-character value, which by Murphy's theorem implies
-    cleared-trace equality once both factor through `e_{(n)}`. -/
-class SymCharacterEqual (x y : TMatrix) : Prop where
-  /-- Cleared traces agree. -/
-  cleared_eq : tracedVolCleared x = tracedVolCleared y
-
-/-- Reflexivity instance: when `x = y` syntactically, the cleared
-    traces are equal by `rfl`. -/
-instance symCharacterEqual_refl (x : TMatrix) : SymCharacterEqual x x :=
-  ⟨rfl⟩
-
-/-- Per-instance form: ordering-independence on the symmetric
-    channel, with the `InSymmetricIdempotent` hypotheses making the
-    universal-quantifier defect of the earlier axiom explicit. -/
-theorem sym_trace_ordering_independent
-    (x y : TMatrix)
-    (_hx : InSymmetricIdempotent x)
-    (_hy : InSymmetricIdempotent y)
-    (_h_same_exponent_sum : x.trace = y.trace)
-    [hi : SymCharacterEqual x y] :
-    tracedVolCleared x = tracedVolCleared y := by
-  refine hi.cleared_eq
+/-- **Order independence of the symmetric channel.** For three-strand braids
+    `β`, `γ` of equal writhe, every linear functional `t` on `H₃(q)`, and so
+    every trace, satisfies `t(e ρ(β) e) = t(e ρ(γ) e)` for the symmetric
+    idempotent `e = pinv · Σ_w T_w`. -/
+-- Ref: [mathas1999] Iwahori–Hecke algebras and Schur algebras of the symmetric group, Lemma 3.2
+theorem sym_trace_ordering_independent {K : Type*} [CommRing K] (q : K) [Invertible q] (pinv : K)
+    (t : QOU.Hecke.IwahoriHecke K q 2 →ₗ[K] K) {β γ : QOU.MathlibExt.Braid.BraidGroup 2}
+    (hw : QOU.MathlibExt.Braid.exponentSum 2 β = QOU.MathlibExt.Braid.exponentSum 2 γ) :
+    t (QOU.BraidKnot.TrivialCentralIdempotent.e pinv
+        * (QOU.BraidKnot.SymmetricChannelWrithe.heckeRep K q 2 β : QOU.Hecke.IwahoriHecke K q 2)
+        * QOU.BraidKnot.TrivialCentralIdempotent.e pinv)
+      = t (QOU.BraidKnot.TrivialCentralIdempotent.e pinv
+        * (QOU.BraidKnot.SymmetricChannelWrithe.heckeRep K q 2 γ : QOU.Hecke.IwahoriHecke K q 2)
+        * QOU.BraidKnot.TrivialCentralIdempotent.e pinv) :=
+  QOU.BraidKnot.SymmetricChannelWrithe.symmetric_channel_order_independent K q 2 pinv t hw
 
 /-- The standard trace DOES depend on the specific braid topology.
     This is the source of the g_A suppression: the standard (2D)

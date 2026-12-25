@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
+import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimesFrozenDisplacement
 import QOU.Core.ImQAnchorCarrier
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).

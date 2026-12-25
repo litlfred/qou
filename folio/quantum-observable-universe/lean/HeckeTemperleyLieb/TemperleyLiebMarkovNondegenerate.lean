@@ -539,16 +539,6 @@ theorem tau_inclIter_mul {r : ℕ} {p : TLFin K δ r} (hp : ∀ i, p * e K δ ad
     | add a b _ _ ha hb => rw [mul_add, map_add, ha, hb, add_zero]
     | smul r' a _ ha => rw [mul_smul_comm, map_smul, ha, smul_zero]
 
-end MarkovRing
-
-section Markov
-
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
-
-theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
-    (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) :=
-  tau_jw_of_isUnit T hε n (fun k hk => (hg k hk).isUnit) hS
-
 theorem nondegenerate_zero : Nondegenerate T 0 := by
   intro x hx
   have h := mul_eq_aug_smul (p := (1 : TLFin K δ 0)) (fun i => i.elim0) x
@@ -557,10 +547,12 @@ theorem nondegenerate_zero : Nondegenerate T 0 := by
   rw [mul_one, h, map_smul, T.tr_one, smul_eq_mul, mul_one] at h1
   rw [h, h1, zero_smul]
 
-/-- **The inductive step.** -/
-theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
-    (hg : ∀ k ≤ n + 2, qint δ (k + 1) ≠ 0) : Nondegenerate T (n + 1) := by
-  have hε0 : ε ≠ 0 := right_ne_zero_of_mul_eq_one hε
+/-- **The inductive step.** Over a commutative ring: `[1], …, [n+2]` are units and `[n+3]` is not a
+zero divisor. -/
+theorem nondegenerate_succ_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
+    (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) (htop : qint δ (n + 3) ∈ nonZeroDivisors K) :
+    Nondegenerate T (n + 1) := by
+  have hεu : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
   set g := e K δ adjFin (Fin.last n)
   -- R1: the top generator kills the radical
   have R1 : ∀ x : TLFin K δ (n + 1), (∀ y, T.τ (n + 1) (x * y) = 0) → g * x = 0 := by
@@ -572,7 +564,7 @@ theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n
         rw [← T.tr_markov, map_mul (incl δ n), T.tr_comm, ← mul_assoc, ← hz, mul_assoc,
           T.tr_comm, mul_assoc]
         exact hx _
-      exact (mul_eq_zero.mp h).resolve_left hε0
+      exact (hεu.mul_right_eq_zero).1 h
     rw [hz, hn z hzrad, map_zero, mul_zero]
   -- R2: every generator kills the radical
   have R2 : ∀ d, ∀ i : Fin (n + 1), i.val + d = n → ∀ x : TLFin K δ (n + 1),
@@ -594,12 +586,12 @@ theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n
       (∀ y, T.τ (n + 1) (x * y) = 0) → e K δ adjFin i * x = 0 :=
     fun i => R2 (n - i.val) i (by omega)
   -- the projector
-  have hS := jw_spec δ (n + 1) (fun k hk => hg k (by omega))
+  have hS := jw_spec_of_isUnit δ (n + 1) hg
   obtain ⟨hr, -, -, hJ, -⟩ := hS
-  have htau : T.τ (n + 1) (jw δ (n + 1)) ≠ 0 := by
-    rw [tau_jw T hε (n + 1) (fun k hk => hg k (by omega))
-      (fun m hm => jw_spec δ m (fun k hk => hg k (by omega)))]
-    exact mul_ne_zero (hg (n + 2) le_rfl) (pow_ne_zero _ hε0)
+  have htau : T.τ (n + 1) (jw δ (n + 1)) ∈ nonZeroDivisors K := by
+    rw [tau_jw_of_isUnit T hε (n + 1) hg
+      (fun m hm => jw_spec_of_isUnit δ m (fun k hk => hg k (by omega)))]
+    exact mul_mem htop (hεu.pow _).mem_nonZeroDivisors
   intro x hx
   -- R3: the generator ideal kills `x`
   have R3 : ∀ u ∈ genIdeal K δ adjFin, u * x = 0 := by
@@ -616,9 +608,59 @@ theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n
     have hpx := mul_eq_aug_smul hr x
     have h0 : T.τ (n + 1) (jw δ (n + 1) * x) = 0 := by rw [T.tr_comm]; exact hx _
     rw [hpx, map_smul, smul_eq_mul] at h0
-    rw [hpx, (mul_eq_zero.mp h0).resolve_right htau, zero_smul]
+    rw [hpx, mem_nonZeroDivisors_iff_right.1 htau _ h0, zero_smul]
   calc x = (1 - jw δ (n + 1)) * x + jw δ (n + 1) * x := by rw [sub_mul, one_mul, sub_add_cancel]
     _ = 0 := by rw [R3 _ hJ, R4, add_zero]
+
+/-- **Sufficiency over a commutative ring.** The trace form on `TL_{n+1}(δ)` is nondegenerate when
+`[1], …, [n+1]` are units and `[n+2]` is not a zero divisor. -/
+theorem nondegenerate_of_regular (hε : δ * ε = 1) (n : ℕ)
+    (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) (htop : qint δ (n + 2) ∈ nonZeroDivisors K) :
+    Nondegenerate T n := by
+  induction n with
+  | zero => exact nondegenerate_zero T
+  | succ n ih =>
+    exact nondegenerate_succ_of_isUnit T hε n
+      (ih (fun k hk => hg k (by omega)) (hg (n + 1) le_rfl).mem_nonZeroDivisors) hg htop
+
+/-- **The nondegeneracy criterion over a commutative ring.** When `δ ε = 1` and `[1], …, [n+1]` are
+units, the trace form on `TL_{n+1}(δ)` is nondegenerate iff `[n+2]` is not a zero divisor: if
+`c [n+2] = 0` then `c p_n` lies in the radical, and the augmentation of `c p_n` is `c`. -/
+theorem nondegenerate_iff_regular (hε : δ * ε = 1) (n : ℕ)
+    (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) :
+    Nondegenerate T n ↔ qint δ (n + 2) ∈ nonZeroDivisors K := by
+  refine ⟨fun hnd => ?_, nondegenerate_of_regular T hε n hg⟩
+  obtain ⟨hr, -, -, hJ, -⟩ := jw_spec_of_isUnit δ n hg
+  have hτ := tau_jw_of_isUnit T hε n hg
+    (fun m hm => jw_spec_of_isUnit δ m fun k hk => hg k (by omega))
+  rw [mem_nonZeroDivisors_iff_right]
+  intro c hc
+  have h0 : c • jw δ n = 0 := by
+    refine hnd _ fun y => ?_
+    rw [smul_mul_assoc, mul_eq_aug_smul hr y, smul_smul, map_smul, hτ, smul_eq_mul]
+    linear_combination (augmentation K δ adjFin y * ε ^ (n + 1)) * hc
+  have haug : augmentation K δ adjFin (jw δ n) = 1 := by
+    have h1 := aug_eq_zero_of_mem_genIdeal hJ
+    rw [map_sub, map_one, sub_eq_zero] at h1
+    exact h1.symm
+  have := congrArg (augmentation K δ adjFin) h0
+  rwa [map_smul, haug, map_zero, smul_eq_mul, mul_one] at this
+
+end MarkovRing
+
+section Markov
+
+variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+
+theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
+    (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) :=
+  tau_jw_of_isUnit T hε n (fun k hk => (hg k hk).isUnit) hS
+
+/-- The inductive step over a field. -/
+theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
+    (hg : ∀ k ≤ n + 2, qint δ (k + 1) ≠ 0) : Nondegenerate T (n + 1) :=
+  nondegenerate_succ_of_isUnit T hε n hn (fun k hk => (hg k (by omega)).isUnit)
+    (hg (n + 2) le_rfl).isUnit.mem_nonZeroDivisors
 
 /-- **Necessity.** -/
 theorem not_nondegenerate (hε : δ * ε = 1) (n : ℕ)

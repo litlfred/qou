@@ -37,6 +37,8 @@
   which keeps the whole argument inside `K[X]`.  The note is kept because the abandoned
   route is the one a reader is likely to reconstruct.
 -/
+import MathlibExt.TorsionFreeDependence
+import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.RingTheory.Polynomial.Wronskian
@@ -256,7 +258,7 @@ open Matrix
 /-- The kernel condition on the Wronskian matrix, spelled out as derivative equations.
 The transposition of the two factors is the only content: `mulVec` multiplies on the right,
 the derivative systems above are written with the coefficient on the left. -/
-theorem mulVec_wronskianMatrix_eq_zero_iff {K : Type*} [Field K] {m : ℕ} (g v : Fin m → K[X]) :
+theorem mulVec_wronskianMatrix_eq_zero_iff {K : Type*} [CommRing K] {m : ℕ} (g v : Fin m → K[X]) :
     wronskianMatrix g *ᵥ v = 0 ↔ ∀ i : Fin m, ∑ j, v j * derivative^[(i : ℕ)] (g j) = 0 := by
   rw [funext_iff]
   refine forall_congr' fun i => ?_
@@ -267,7 +269,7 @@ theorem mulVec_wronskianMatrix_eq_zero_iff {K : Type*} [Field K] {m : ℕ} (g v 
 
 /-- Peeling the last index off a Wronskian-style sum.  `Fin.init` is definitionally
 precomposition with `castSucc`, which is why this closes by `rfl` after the split. -/
-theorem sum_succ_split {K : Type*} [Field K] {n : ℕ} (v f : Fin (n + 1) → K[X]) (i : ℕ) :
+theorem sum_succ_split {K : Type*} [CommRing K] {n : ℕ} (v f : Fin (n + 1) → K[X]) (i : ℕ) :
     ∑ j, v j * derivative^[i] (f j)
       = (∑ j : Fin n, Fin.init v j * derivative^[i] (Fin.init f j))
         + v (Fin.last n) * derivative^[i] (f (Fin.last n)) := by
@@ -276,7 +278,7 @@ theorem sum_succ_split {K : Type*} [Field K] {n : ℕ} (v f : Fin (n + 1) → K[
 /-- **Step 1.**  A vanishing generalized Wronskian yields a non-zero *polynomial* kernel
 vector — the same `Matrix.exists_mulVec_eq_zero_iff` the forward direction uses, read in the
 other direction. -/
-theorem exists_kernel_of_genWronskian_eq_zero {K : Type*} [Field K] {m : ℕ} (f : Fin m → K[X])
+theorem exists_kernel_of_genWronskian_eq_zero {K : Type*} [CommRing K] [IsDomain K] {m : ℕ} (f : Fin m → K[X])
     (hW : genWronskian f = 0) :
     ∃ c : Fin m → K[X], c ≠ 0 ∧ ∀ i : ℕ, i < m → ∑ j, c j * derivative^[i] (f j) = 0 := by
   obtain ⟨c, hc, hmul⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hW
@@ -317,14 +319,15 @@ theorem exists_constant_dependence_of_wronskians_vanish {K : Type*} [Field K] [C
       exact Finset.sum_congr rfl fun j _ => by rw [hlam j]; ring
     exact (mul_eq_zero.mp hfac).resolve_left hl
 
-/-- **The converse: a vanishing generalized Wronskian forces a constant linear dependence.**
+/-- **The converse, over a field: a vanishing generalized Wronskian forces a constant linear
+dependence.** The version over a ring is `exists_dependence_of_genWronskian_eq_zero`.
 
 Induction on `m`.  Either the leading minor already degenerates — and the inductive
 hypothesis finishes, extending by zero — or it does not, and then the kernel vector's last
 entry is non-zero, `sum_wronskian_combo_eq_zero` produces a kernel vector of the
 non-degenerate minor, which is therefore zero, which is exactly the hypothesis of
 `exists_constant_dependence_of_wronskians_vanish`. -/
-theorem exists_dependence_of_genWronskian_eq_zero {K : Type*} [Field K] [CharZero K] :
+theorem exists_dependence_of_genWronskian_eq_zero_of_field {K : Type*} [Field K] [CharZero K] :
     ∀ {m : ℕ}, 0 < m → ∀ f : Fin m → K[X], genWronskian f = 0 →
       ∃ lam : Fin m → K, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
   classical
@@ -386,14 +389,52 @@ theorem exists_dependence_of_genWronskian_eq_zero {K : Type*} [Field K] [CharZer
         exact exists_constant_dependence_of_wronskians_vanish f c (Fin.last n) hlast hw
           (by simpa using hker 0 (Nat.succ_pos n))
 
-/-- **Linear dependence over the constants is exactly a vanishing generalized Wronskian**,
-in characteristic zero.
+/-- Forming the generalized Wronskian commutes with a map of coefficient rings. -/
+theorem genWronskian_map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {m : ℕ}
+    (f : Fin m → R[X]) :
+    genWronskian (fun j => (f j).map φ) = (genWronskian f).map φ := by
+  rw [genWronskian, genWronskian, ← coe_mapRingHom, RingHom.map_det]
+  congr 1
+  ext i j : 2
+  simp [iterate_derivative_map]
+
+/-- **The converse over a commutative ring without additive torsion.** Zero divisors and
+nilpotents are allowed. The field case above decides it, by
+`MathlibExt.exists_dependence_of_field`. -/
+theorem exists_dependence_of_genWronskian_eq_zero {R : Type*} [CommRing R] [Nontrivial R]
+    [NoZeroSMulDivisors ℕ R] {m : ℕ} (hm : 0 < m) (f : Fin m → R[X]) (hW : genWronskian f = 0) :
+    ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
+  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * (f j).coeff n = 0 by
+    obtain ⟨μ, hμ, hrel⟩ := H
+    exact ⟨μ, hμ, by ext n; simpa [finset_sum_coeff] using hrel n⟩
+  refine MathlibExt.exists_dependence_of_field (fun j n => (f j).coeff n)
+    (fun j => (f j).support.finite_toSet.subset fun n hn => mem_support_iff.mpr hn) ?_
+  intro K _ _ S φ C' hC'
+  -- the family lives over `S`, and its Wronskian vanishes there
+  have hlift : ∀ j, ∃ g : S[X], g.map (algebraMap S R) = f j := fun j =>
+    (mem_lifts _).mp ((lifts_iff_coeff_lifts _).mpr fun n => ⟨C' j n, hC' j n⟩)
+  choose g hg using hlift
+  have hgR : ∀ j n, ((g j).coeff n : R) = (f j).coeff n := fun j n => by
+    rw [← hg j, coeff_map]; rfl
+  have hgC : ∀ j n, (g j).coeff n = C' j n := fun j n =>
+    Subtype.ext ((hgR j n).trans (hC' j n).symm)
+  have hgW : genWronskian g = 0 := by
+    refine map_injective (algebraMap S R) Subtype.val_injective ?_
+    rw [← genWronskian_map, _root_.funext hg, hW, Polynomial.map_zero]
+  obtain ⟨lam, hlam, hsum⟩ := exists_dependence_of_genWronskian_eq_zero_of_field hm
+    (fun j => (g j).map φ) (by rw [genWronskian_map, hgW, Polynomial.map_zero])
+  refine ⟨lam, hlam, fun n => ?_⟩
+  have := congrArg (fun p => coeff p n) hsum
+  simpa [finset_sum_coeff, hgC] using this
+
+/-- **Linear dependence over the constants is exactly a vanishing generalized Wronskian**, over a
+domain of characteristic zero.
 
 This is the form Roth's lemma consumes: a *non-zero* generalized Wronskian is a certificate
 of linear independence. -/
-theorem genWronskian_eq_zero_iff {K : Type*} [Field K] [CharZero K] {m : ℕ}
-    (f : Fin m → K[X]) (hm : 0 < m) :
-    genWronskian f = 0 ↔ ∃ lam : Fin m → K, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
+theorem genWronskian_eq_zero_iff {R : Type*} [CommRing R] [IsDomain R] [CharZero R] {m : ℕ}
+    (f : Fin m → R[X]) (hm : 0 < m) :
+    genWronskian f = 0 ↔ ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
   refine ⟨exists_dependence_of_genWronskian_eq_zero hm f, ?_⟩
   rintro ⟨lam, hne, hsum⟩
   exact genWronskian_eq_zero_of_dependent f lam hne hsum

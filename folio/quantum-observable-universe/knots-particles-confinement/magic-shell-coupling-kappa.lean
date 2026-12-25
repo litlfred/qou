@@ -77,9 +77,9 @@ theorem qBracket_eq_canonical (q : ℝ) (n : ℕ) :
   unfold qBracket
   split_ifs with h
   · subst h
-    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
-      zpow_natCast, inv_pow, div_eq_mul_inv]
+    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
+  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, zpow_neg,
+      zpow_natCast, inv_pow]
 
 /-- **The normaliser is a q-factorial, not a two-channel fusion.**
 

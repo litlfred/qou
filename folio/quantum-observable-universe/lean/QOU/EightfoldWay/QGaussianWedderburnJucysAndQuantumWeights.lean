@@ -31,10 +31,10 @@ discharging four cited-proof beans under Epic `qou-pcit`:
      `q^{n(n-1)/2} ≤ ∏_{k=1}^n [k]_q^{geom} ≤ T_n(q)` for `q ≥ 0`, proves strict positivity of
      all Jacobi coefficients and Flajolet–Viennot Hankel determinant products
      `∏_{k=1}^{n-1} ([k]_q^{geom})^{n-k} > 0` for `q > 0`, and proves super-exponential growth
-     `(q^M)^n ≤ T_n(q)` (`n ≥ 2M + 1`) ruling out any finite moment-generating function for `q > 1`
+     `(q^M)^n ≤ T_n(q)` (`n ≥ 2M + 1`) for `q > 1` (the finite-MGF exclusion uses the quadratic bound and is argued on paper, not here)
      (`q_gaussian_obstruction_and_touchard_hankel_positivity`).
 
-2. **Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (`provedIn wenzl1988`, §2–§3, Thm. 3.4):**
+2. **Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (`provedIn wenzl1988`, §2–§3, Thm. 3.6):**
    - Proves Wenzl's Wedderburn decomposition equivalence `tr_M(1) = 1 ↔ ∑_λ d_λ y_λ = 1`
      together with the Convention-D (`z = q³/(q² + 1)`) hook-content polynomial telescoping
      on two-row shapes `(m, k)`, identical `≥ 3`-row vanishing on `YoungDiagram` (`(2, 0) ∈ μ.cells`),
@@ -298,7 +298,7 @@ Thms. 1–2; Simon 1998):
    `q^{n(n-1)/2} ≤ ∏_{k=1}^n [k]_q^{geom} ≤ T_n(q)` holds unconditionally for all `n ∈ ℕ`;
 4. For `1 < q`, the 2-particle `q`-Fock inner product fails positivity (`qFockTwoParticleNorm q 1 (-1) < 0`),
    and `T_n(q)` dominates every geometric growth rate `(q^M)^n` once `2 M + 1 ≤ n`
-   (precluding any finite moment-generating function). -/
+   (the finite-MGF exclusion is argued on paper from the quadratic bound, not here). -/
 theorem q_gaussian_obstruction_and_touchard_hankel_positivity {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q : R) :
     (touchardEvenMoment q 0 = 1 ∧
@@ -356,7 +356,7 @@ theorem q_gaussian_obstruction_and_touchard_hankel_positivity {R : Type*}
     rw [qHermiteWalk_diag_eq_one q n, mul_one, show n + n = 2 * n by omega] at hdesc
     exact le_trans hpow (le_trans htri hdesc)
 
-/-! ## Section 2: Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (Wenzl 1988, Thm. 3.4) -/
+/-! ## Section 2: Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (Wenzl 1988, Thm. 3.6) -/
 
 /-- Balanced Laurent quantum integer `[n]_q ∈ R` via Chebyshev recurrence (`0` division). -/
 def balQInt {R : Type*} [CommRing R] (q q_inv : R) : ℕ → R
@@ -499,7 +499,7 @@ private theorem twoRow_ballot_weight_sum_step {R : Type*} [CommRing R]
     simp [hzero]
 
 /-- **Theorem (`wedderburn_markov_trace_normalisation_finite_ring`, Bean `qou-hqpv`).**
-Ring-first formalisation of `prop:wedderburn-trace-identity` (Wenzl 1988, §2–§3, Thm. 3.4):
+Ring-first formalisation of `prop:wedderburn-trace-identity` (Wenzl 1988, §2–§3, Thm. 3.6):
 1. **Wedderburn character identity:** For any finite semisimple block decomposition `ι` where
    `tr_M(x) = ∑_λ y_λ χ^λ(x)` and `χ^λ(1) = (d_λ : R)`, `tr_M(1) = 1 ↔ ∑_λ (d_λ : R) y_λ = 1`.
 2. **Finite-`n` unit bridge (`2 ≤ k ≤ n`):** Over any `[CommRing R]` with `q * q_inv = 1`,

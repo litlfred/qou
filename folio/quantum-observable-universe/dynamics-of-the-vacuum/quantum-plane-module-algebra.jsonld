@@ -30,7 +30,7 @@
     "covariance",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep_moduleAlgebra",
   "text": "quantum-plane-module-algebra.md",
   "provenance": "authored"
 }

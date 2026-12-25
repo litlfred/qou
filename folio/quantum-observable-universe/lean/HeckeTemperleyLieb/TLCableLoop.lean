@@ -28,7 +28,7 @@ The local relations are proved once in an abstract section (`TLAbstract`) over a
 holding a Temperley–Lieb pair `a, b` (`a² = δa`, `b² = δb`, `aba = a`, `bab = b`), with the
 positive-loop crossings `σ = A − A⁻¹·e`, `δ = A² + A⁻²`.
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring.
 
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
 -/
@@ -827,21 +827,21 @@ section RootOfUnity
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity QOU.HeckeTemperleyLieb.TLVacuumRow
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Every row of `S` from braiding.** At `A = ω`, `ζ = ω²` a primitive `2(k+2)`-th root of
-unity, for any Markov trace with `δε = 1`, the Hopf link of `p_n` on `n + 1 ≤ k` strands with the
+/-- **Every row of `S` from braiding.** At `A = ω`, `ζ = ω²` a root of level `k`
+(`LevelRoot`), for any Markov trace with `δε = 1`, the Hopf link of `p_n` on `n + 1 ≤ k` strands with the
 cable `p_m` on `m + 1 ≤ k` strands is the `S`-matrix entry `S_{n+1,m+1} = [(n+2)(m+2)]`. -/
-theorem cable_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2)))
+theorem cable_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : LevelRoot (ω ^ 2) k)
     {ε : K} (T : MarkovTower (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ε)
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) (n m : ℕ) (hn : n + 1 ≤ k)
     (hm : m + 1 ≤ k) :
     (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ^ (n + m + 2) * cH (ω : K) T n m =
       sMatrix (ω ^ 2) k ⟨n + 1, by omega⟩ ⟨m + 1, by omega⟩ := by
   have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + Ring.inverse (ω : K) ^ 2 := by
-    rw [Ring.inverse_eq_inv', Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
+    rw [Ring.inverse_unit, ← inv_pow, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
   have hg : ∀ j ≤ k - 1, IsUnit (qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1)) :=
-    fun j hj => by rw [qint_eq_qInt]; exact (qInt_ne_zero k hζ (by omega) (by omega)).isUnit
+    fun j hj => hζ.isUnit_qint (by omega) (by omega)
   rw [cable_trace T ω.isUnit hδ hε n m (fun j hj => hg j (by omega))
     (fun j hj => hg j (by omega)), qint_eq_qInt]
   rfl

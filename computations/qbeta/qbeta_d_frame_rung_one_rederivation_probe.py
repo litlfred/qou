@@ -5,7 +5,7 @@ ladder's convention-dependence is one additive phase in rung 1, and that phase
 is exactly the gap between the inadmissible baseline and the admissible one.
 
 # Ref: .beans/qou-cds1--s1-science-re-derive-the-qbeta-ck-ladder-under-d-n.md
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
 # Ref: folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZFullBarCondition.lean
 # Ref: docs/audits/2026-08-26-qbeta-epsilon-is-inadmissible-under-convention-d.md
 
@@ -120,13 +120,23 @@ import sympy as sp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-from qou_substrate.constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
+from qou_substrate.constants import M_E_MEV  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 set_compute_dps()
 
 ME = mp.mpf(str(M_E_MEV))
 QEXP = mp.mpf(str(Q_NEUTRON_MEV))
-MUON_WITNESS = HERE.parent / "q-pinning-50-digit.witness.json"
+# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+# is the same 70-digit string as q-pinning-50-digit.witness.json:
+# derived_50_digit.q, so no number moves.
+from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 # ---------------------------------------------------------------- H_3 regular
 E = (0, 1, 2)
@@ -254,7 +264,7 @@ def main() -> int:
 
     # ------------------------------------------------- numeric, at both pins
     qP = Q_MP
-    qM = mp.mpf(str(json.loads(MUON_WITNESS.read_text())["derived_50_digit"]["q"]))
+    qM = mp.mpf(Q_MUON_LIVE_STR)
 
     def hi_rungs(qv):
         hbv = (qv - 1) / qv

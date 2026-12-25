@@ -10,7 +10,7 @@ The general algebraic engine behind `prop:binding-period-involution-statistic`'s
 Step 1 (the balanced twist `dim_q^bal(λ) = q^{content(λ)−n(n−1)/2}·f̃^λ(q²)`):
 the balanced quantum integer is the unbalanced one at `q²`, shifted by a monomial.
 
-Working over a field with `q ≠ 0`, write the balanced numerator `q^k − q^{−k}`
+Working over a commutative ring with `q` a unit, write the balanced numerator `q^k − q^{−k}`
 (the balanced integer up to the common factor `q − q⁻¹`, which cancels
 between the `n`-cell numerator and `n`-hook denominator of a quantum
 dimension). The load-bearing, fully general lemmas here are:
@@ -28,58 +28,55 @@ dimension). The load-bearing, fully general lemmas here are:
   `Σ_{c∈λ} h(c)` lemma for a general Young diagram); everything algebraic is
   proved.
 
-Ground ring: generic `Field K` with `q ≠ 0` — the balanced integer carries
-`q⁻¹` (§7c: an *algebraic* inverse, not an archimedean construct), so a field
-is the weakest correct typeclass; no `ℝ`, no ordering.
+Ground ring: any commutative ring `R` with `q : Rˣ` (the balanced integer carries
+`q⁻¹`, §7c). Over a field this is `q ≠ 0`.
 -/
 
 namespace BalancedQuantumTwist
 
 open Finset BigOperators
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
 /-- Unbalanced quantum integer `[k]_x = Σ_{i<k} xⁱ`. -/
-def qintU (x : K) (k : ℕ) : K := ∑ i ∈ Finset.range k, x ^ i
+def qintU (x : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, x ^ i
 
-@[simp] theorem qintU_zero (x : K) : qintU x 0 = 0 := by simp [qintU]
+@[simp] theorem qintU_zero (x : R) : qintU x 0 = 0 := by simp [qintU]
 
 /-- Telescoping: `(x − 1)·[k]_x = xᵏ − 1`. -/
-theorem sub_one_mul_qintU (x : K) (k : ℕ) : (x - 1) * qintU x k = x ^ k - 1 := by
+theorem sub_one_mul_qintU (x : R) (k : ℕ) : (x - 1) * qintU x k = x ^ k - 1 := by
   rw [qintU, mul_comm]
   exact geom_sum_mul x k
 
 /-- **Balanced-numerator factorization** (the load-bearing lemma):
-`q^k − q^{−k} = q^{−k}·(q²−1)·[k]_{q²}`, as an identity of `ℤ`-powers over a
-field with `q ≠ 0`. No `q² ≠ 1` hypothesis — it is a monomial identity. -/
-theorem balancedNum_factor (q : K) (hq : q ≠ 0) (k : ℕ) :
-    q ^ (k : ℤ) - q ^ (-(k : ℤ)) = q ^ (-(k : ℤ)) * (q ^ 2 - 1) * qintU (q ^ 2) k := by
-  have hstep : (q ^ 2 - 1) * qintU (q ^ 2) k = (q ^ 2) ^ k - 1 := by
-    have := sub_one_mul_qintU (q ^ 2) k
-    simpa using this
-  rw [mul_assoc, hstep]
-  have hnp : ((q ^ 2) ^ k : K) = q ^ ((2 * k : ℕ) : ℤ) := by
-    rw [← pow_mul, zpow_natCast]
-  have hexp : (-(k : ℤ)) + ((2 * k : ℕ) : ℤ) = (k : ℤ) := by push_cast; ring
-  rw [hnp, mul_sub, mul_one, ← zpow_add₀ hq, hexp]
+`q^k − q^{−k} = q^{−k}·(q²−1)·[k]_{q²}`, for a unit `q` of a commutative ring.
+No `q² ≠ 1` hypothesis — it is a monomial identity. -/
+theorem balancedNum_factor (q : Rˣ) (k : ℕ) :
+    ((q ^ (k : ℤ) : Rˣ) : R) - ↑(q ^ (-(k : ℤ)))
+      = ↑(q ^ (-(k : ℤ))) * ((q : R) ^ 2 - 1) * qintU ((q : R) ^ 2) k := by
+  have h : ((q ^ (-(k : ℤ)) : Rˣ) : R) * (q : R) ^ k = 1 := by
+    rw [zpow_neg, zpow_natCast, ← Units.val_pow_eq_pow_val, Units.inv_mul]
+  rw [mul_assoc, sub_one_mul_qintU, zpow_natCast, Units.val_pow_eq_pow_val, ← pow_mul,
+    mul_comm 2 k, pow_mul]
+  linear_combination -(q : R) ^ k * h
 
 /-- **Product-level twist.** Over any finite family `s` with a size function
 `sz : ι → ℕ`, the product of balanced numerators factors as a global monomial
 `q^{−Σ sz}` times `(q²−1)^{|s|}` times the product of unbalanced `q²`-integers.
 This is the general engine: apply it to the `n` cells (numerator) and the `n`
 hooks (denominator) of a quantum dimension. -/
-theorem prod_balancedNum_factor (q : K) (hq : q ≠ 0)
+theorem prod_balancedNum_factor (q : Rˣ)
     {ι : Type*} (s : Finset ι) (sz : ι → ℕ) :
-    ∏ i ∈ s, (q ^ (sz i : ℤ) - q ^ (-(sz i : ℤ)))
-      = q ^ (-(∑ i ∈ s, (sz i : ℤ)))
-        * (q ^ 2 - 1) ^ s.card
-        * ∏ i ∈ s, qintU (q ^ 2) (sz i) := by
+    ∏ i ∈ s, (((q ^ (sz i : ℤ) : Rˣ) : R) - ↑(q ^ (-(sz i : ℤ))))
+      = ↑(q ^ (-(∑ i ∈ s, (sz i : ℤ))))
+        * ((q : R) ^ 2 - 1) ^ s.card
+        * ∏ i ∈ s, qintU ((q : R) ^ 2) (sz i) := by
   induction s using Finset.cons_induction with
   | empty => simp
   | cons a t ha ih =>
-    rw [Finset.prod_cons, balancedNum_factor q hq, ih,
+    rw [Finset.prod_cons, balancedNum_factor q, ih,
       Finset.sum_cons, Finset.card_cons, Finset.prod_cons]
-    rw [neg_add, zpow_add₀ hq]
+    rw [neg_add, zpow_add, Units.val_mul]
     ring
 
 /-- **The balanced quantum twist** (division-free form). Let `cells` (the `n`
@@ -98,30 +95,20 @@ With the Gauss sum `Σ cellSz = n(n+1)/2` and the hook identity
 `content(λ) − n(n−1)/2` — Step 1 of `prop:binding-period-involution-statistic`.
 The `(q²−1)ⁿ` factors match precisely because `card cells = card hooks`; no
 `q² ≠ 1` and no division are needed for this form. -/
-theorem balanced_quantum_twist (q : K) (hq : q ≠ 0)
+theorem balanced_quantum_twist (q : Rˣ)
     {ι κ : Type*} (cells : Finset ι) (hooks : Finset κ)
     (cellSz : ι → ℕ) (hookSz : κ → ℕ)
     (hcard : cells.card = hooks.card) :
-    q ^ (∑ c ∈ cells, (cellSz c : ℤ))
-        * (∏ c ∈ cells, (q ^ (cellSz c : ℤ) - q ^ (-(cellSz c : ℤ))))
-        * (∏ c ∈ hooks, qintU (q ^ 2) (hookSz c))
-      = q ^ (∑ c ∈ hooks, (hookSz c : ℤ))
-        * (∏ c ∈ hooks, (q ^ (hookSz c : ℤ) - q ^ (-(hookSz c : ℤ))))
-        * (∏ c ∈ cells, qintU (q ^ 2) (cellSz c)) := by
-  set A : ℤ := ∑ c ∈ cells, (cellSz c : ℤ) with hA
-  set B : ℤ := ∑ c ∈ hooks, (hookSz c : ℤ) with hB
-  set Pc : K := ∏ c ∈ cells, qintU (q ^ 2) (cellSz c) with hPc
-  set Ph : K := ∏ c ∈ hooks, qintU (q ^ 2) (hookSz c) with hPh
-  rw [prod_balancedNum_factor q hq cells, prod_balancedNum_factor q hq hooks,
-    ← hA, ← hB, ← hPc, ← hPh, hcard]
-  have cancelA : q ^ A * q ^ (-A) = 1 := by rw [← zpow_add₀ hq]; simp
-  have cancelB : q ^ B * q ^ (-B) = 1 := by rw [← zpow_add₀ hq]; simp
-  calc
-    q ^ A * (q ^ (-A) * (q ^ 2 - 1) ^ hooks.card * Pc) * Ph
-        = (q ^ A * q ^ (-A)) * (q ^ 2 - 1) ^ hooks.card * (Pc * Ph) := by ring
-    _ = (q ^ 2 - 1) ^ hooks.card * (Pc * Ph) := by rw [cancelA]; ring
-    _ = (q ^ B * q ^ (-B)) * (q ^ 2 - 1) ^ hooks.card * (Ph * Pc) := by
-          rw [cancelB]; ring
-    _ = q ^ B * (q ^ (-B) * (q ^ 2 - 1) ^ hooks.card * Ph) * Pc := by ring
+    ((q ^ (∑ c ∈ cells, (cellSz c : ℤ)) : Rˣ) : R)
+        * (∏ c ∈ cells, (((q ^ (cellSz c : ℤ) : Rˣ) : R) - ↑(q ^ (-(cellSz c : ℤ)))))
+        * (∏ c ∈ hooks, qintU ((q : R) ^ 2) (hookSz c))
+      = ((q ^ (∑ c ∈ hooks, (hookSz c : ℤ)) : Rˣ) : R)
+        * (∏ c ∈ hooks, (((q ^ (hookSz c : ℤ) : Rˣ) : R) - ↑(q ^ (-(hookSz c : ℤ)))))
+        * (∏ c ∈ cells, qintU ((q : R) ^ 2) (cellSz c)) := by
+  have cancel (n : ℤ) : ((q ^ n : Rˣ) : R) * ↑(q ^ (-n)) = 1 := by
+    rw [zpow_neg, Units.mul_inv]
+  rw [prod_balancedNum_factor q cells, prod_balancedNum_factor q hooks, hcard]
+  simp only [← mul_assoc, cancel, one_mul]
+  ring
 
 end BalancedQuantumTwist

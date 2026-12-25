@@ -66,7 +66,7 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
     obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
-    faceStep_of_conditions D hC i k hp
+    faceStep_of_conditions D hC.toEdgeConditions i k hp
   -- every vertex vector is nonzero
   have hv0 : ∀ i m, D.vtx (i, m) ≠ 0 := by
     intro i m h0
@@ -100,7 +100,7 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
         (hC.α_pos _) (hC.β_pos _) (hC.γ_pos _) (hC.angle_sum _) κ hκ m μ hμ hm
     refine ⟨hor, fun p => chimney_iff (fun k => pullSL (D.stdForms i k) (H * D.g i)⁻¹)
       (fun x => shadow (linSL H (D.vtx (i, x)))) m hor (fun k hk => ?_) p⟩
-    exact placed_vertical_face D hC i H (Ne.symm hk) hμ hm
+    exact placed_vertical_face D hC.toEdgeConditions i H (Ne.symm hk) hμ hm
   have hlin0 : ∀ (H : SL2C) i m, linSL H (D.vtx (i, m)) ≠ 0 := by
     intro H i m h0
     obtain ⟨m', hm'⟩ : ∃ m', m' ≠ m := ⟨m + 1, by simp⟩
@@ -115,7 +115,7 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
   obtain ⟨hn₁, hn₂, hn₃⟩ := linkCorners_ne 0
   set s : Fin 4 → ℂ := fun x => shadow (linSL (G 0 * h) (D.vtx (i, x))) with hs
   set B := pullSL (D.stdForms i 0) (G 0 * h * D.g i)⁻¹ with hB
-  obtain ⟨hβB, hAB, hqB⟩ := placed_bottom_face D hC i (G 0 * h) hG0 B rfl
+  obtain ⟨hβB, hAB, hqB⟩ := placed_bottom_face D hC.toEdgeConditions i (G 0 * h) hG0 B rfl
   -- the finite vertices
   have hfin : ∀ v, v ≠ 0 → (linSL (G 0 * h) (D.vtx (i, v))).2 ≠ 0 := by
     intro v hv h0
@@ -219,9 +219,7 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
         D.devTile ⟨(i, h), hr⟩ ∩ ⋂ v, {y | poincareExt (G v : SL2C) y.1 2 ≤ T v} := by
       ext y; simp
     rw [e]
-    -- `placed_tet_connected` takes a topology on the index type; its first clause does not use it.
-    letI : TopologicalSpace (TetIdx D.toGluing D.pair 0) := ⊥
-    exact ((placed_tet_connected D hC).1 ⟨(i, h), hr⟩).1.inter
+    exact ((placed_tet_connected D hC.toEdgeConditions).1 ⟨(i, h), hr⟩).1.inter
       (isClosed_iInter fun v => isClosed_le (hAc (G v)) continuous_const)
   · rintro y ⟨hy, hT⟩
     have hyu : y.1 ∈ upperHalf := y.2
@@ -238,8 +236,9 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
     have hTM : ∀ v, v ≠ 0 → poincareExt (M v : SL2C) q 2 ≤ T v := by
       intro v _
       have e : poincareExt (G v : SL2C) y.1 = poincareExt (M v : SL2C) q := by
-        rw [hq, ← poincareExt_mul_SL _ _ hyu]
-        simp only [hM, inv_mul_cancel_right]
+        rw [hq, ← poincareExt_mul_SL _ _ hyu, hM]
+        congr 2
+        group
       rw [← e]
       exact hT v
     have hδq := hlow q hqu hz (hall 0) hTM

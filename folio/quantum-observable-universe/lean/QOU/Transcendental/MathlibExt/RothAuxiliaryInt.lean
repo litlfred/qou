@@ -89,8 +89,7 @@ theorem exists_auxiliary_polynomial_int (r : Fin m → ℕ) (α : Fin m → 𝓞
     ∃ P : MvPolynomial (Fin m) ℤ, P ≠ 0 ∧ (∀ h, degreeOf h P ≤ r h) ∧
       ((μ : ℚ) : WithTop ℚ)
         ≤ index r (fun h => (algebraMap (𝓞 K) K) (α h)) (map (algebraMap ℤ K) P) ∧
-      ∀ n, |((P.coeff n : ℤ) : ℝ)| ≤ siegelHeight r α μ := by
-  classical
+      ∀ n, |((coeff n P : ℤ) : ℝ)| ≤ siegelHeight r α μ := by
   obtain ⟨t, ht0, hteq, htnorm⟩ :=
     Int.Matrix.exists_ne_zero_int_vec_norm_le (auxMatrixInt r α μ) hcount hpos
   set c : (Fin m →₀ ℕ) → ℤ := fun n => if h : n ∈ idxBoxF r then t ⟨n, h⟩ else 0 with hc
@@ -124,8 +123,8 @@ theorem exists_auxiliary_polynomial_int (r : Fin m → ℕ) (α : Fin m → 𝓞
   refine ⟨ofBox r c, ?_, degreeOf_ofBox_le r c, ?_, ?_⟩
   · intro hzero
     apply hcne
-    have := congrArg (fun P => AddMonoidAlgebra.coeff P (n₀ : Fin m →₀ ℕ)) hzero
-    rwa [coeff_ofBox, if_pos n₀.2, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    have := congrArg (coeff (n₀ : Fin m →₀ ℕ)) hzero
+    rwa [coeff_ofBox, if_pos n₀.2, coeff_zero] at this
   · rw [map_ofBox]
     refine le_index_ofBox r _ _ μ (fun i hi hlt => ?_)
     have h := hvanish i hi hlt

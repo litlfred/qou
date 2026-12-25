@@ -1,5 +1,5 @@
 /-
-# Which weight passes over: convention D and the over/under rule fix `u = T³ = +½`
+# Which weight passes over: convention D and the over/under rule
 
 Bean `qou-q1a4` / `qou-0whz` (epic `qou-qs0e`). Owner decision 2026-11-15:
 "Probe C4 + Lean, one PR".
@@ -25,18 +25,20 @@ position `i + 1` passes over.
    the image has an extra `± h` component on the input vector itself: the two strands
    exchange labels.
 
-## Reading (a definition plus these lemmas, not a new assumption)
+## Reading
 
-`def:down-quark` defines: at every crossing `u` passes over and `d` passes under, and each
-strand keeps its flavour. By 3, at `h ≠ 0` that is consistent with `Ř` only if `u = e₁`;
-by 2, `e₁` is the `K = q` vector forced by convention D, i.e. `T³ = +½` under
-`K = q^{2T³}`. The identification of the corpus flavour with the `gl₂` weight space is the
-standard Schur–Weyl reading at level 2; it is stated here, not derived.
+The flavour labels follow the owner ruling of 2026-12-05 (`docs/coordination/owner-rulings.md`):
+`d` and `e⁻` sit on the `K = q` line `e₁`, and `u` and `ν` on `K = q⁻¹`, so the dictionary is
+`K = q^{−2T³}` (`QOU.Nuclear.NPSplittingSign.rulingLabel`). `def:down-quark` says the up and
+down quarks differ by the strand weight, not by crossing orientation. The basis names in this
+file keep denoting the `(2,1)` weight space and line `0`; under the ruling that space is the
+neutron and line `0` is `d`/`e⁻`, so `m_n − m_p = −ε_flavour(V³) > 0` and `β⁻` is the positive
+crossing.
 
-**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
-(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
-weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
-so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
+What 3 says in these labels: a crossing is a pure swap of the two strands exactly when the over
+strand is `d` (`K = q`). It does not fix which quark is `u`; that is the ruling. The
+identification of flavour with the `gl₂` weight spaces is the standard Schur–Weyl reading at
+level 2 (owner ruling 2026-12-05, flavour is the two weights of `V`).
 -/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic

@@ -89,14 +89,15 @@ def wedderburn (lp lm : R)
       ext <;> simp [Algebra.algebraMap_eq_smul_one]
     ext <;> simp [hmap]
 
-/-- **Semisimplicity of H₂(q) over a field, given generic roots
-    (sorry-free).**  Transfer `IsSemisimpleRing (K × K)` along the
-    Wedderburn isomorphism. -/
-theorem isSemisimpleRing_of_roots {K : Type*} [Field K] {h : K}
+/-- **Semisimplicity of H₂(q) over a semisimple commutative ring, given two
+    roots with invertible difference.**  Transfer `IsSemisimpleRing (K × K)`
+    along the Wedderburn isomorphism. `K` itself must be semisimple, because
+    it is a quotient of `H₂(q)`. -/
+theorem isSemisimpleRing_of_roots {K : Type*} [CommRing K] [IsSemisimpleRing K] {h : K}
     (lp lm : K) (hp : lp * lp = h * lp + 1) (hm : lm * lm = h * lm + 1)
-    (hne : lp ≠ lm) : IsSemisimpleRing (H2A K h) :=
-  ((wedderburn lp lm hp hm (lp - lm)⁻¹
-      (inv_mul_cancel₀ (sub_ne_zero.mpr hne))).symm.toRingEquiv).isSemisimpleRing
+    (hne : IsUnit (lp - lm)) : IsSemisimpleRing (H2A K h) :=
+  ((wedderburn lp lm hp hm (Ring.inverse (lp - lm))
+      (Ring.inverse_mul_cancel _ hne)).symm.toRingEquiv).isSemisimpleRing
 
 end H2A
 end QOU.Machinery.H3

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-examples",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-examples"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T05:20:00.000Z",
+        "reviewed_sha": "2fc722e0620cb9e56ad3b8e4dac568fc48112ea8",
+        "field_hash": {
+          "md": "ae3933362367",
+          "ts": "00323281df98",
+          "proof_md": "033ea99e5a3c"
+        },
+        "result": "pass",
+        "evidence": "Pass at 2fc722e062, by reading; I did not compile it or print axioms (the author reports propext, Classical.choice and Quot.sound). The first reading, at 9ac38e39a5, failed because def:rigid-dualizing-complex was stated only for the Frobenius-Hopf aether algebra, which is finite-dimensional over a field and has a Frobenius form, so it covered neither example. The definition is now stated for an algebra over a field k; the diff changes that sentence only, and the statement, proof and Lean are byte for byte the ones I read. Remark, not a defect: the last sentence of the statement, on finite products of fields, reads the definition with k a commutative ring over which every module is projective; the definition itself says field. Checked, no defect. Hypotheses: a commutative semisimple ring is a finite product of fields, and the last sentence of the statement says this; q is a unit; B is finite over R. Degrees: with W in degree -d, W[d] (x) W[d] is in degree -2d, so RHom has Ext^i in degree i - 2d and Ext^d lands in degree -d; rigid_vanish for all i != d together with rigid is therefore condition 2, and groups in negative i vanish. W (x) W is the derived tensor product because every k-module is projective. Actions: outer is xu (x) vy; innerMap x y is u (x) v -> uy (x) xv; rigid says Psi(x.z.y) = x.Psi(z).y, so Psi is an isomorphism of bimodules, and it is k-linear by taking x = r.1. Condition 3: dual_left is a bijection y -> (m -> m.y) from A to End of the left module W, dual_right is x -> (m -> x.m) for the right module, each with vanishing of the higher groups. Since Ext^0 = Hom and the canonical maps are maps of bimodules, this is equivalent to their being isomorphisms in the derived category; it is not weaker than the text. Condition 1: vanishing of Ext^i(M, W) for i >= n and all M is injective dimension less than n, for modules in the universe of A, which is enough by Baer. For a complex with one term this is finite injective dimension of the complex. Item 1: recomputed the free right module map x -> nu^-1(x), the element nu(f(1)) on the left and f(1) on the right; all correct, and Canon has the actions of the text. Item 2: (x.f.y)(b) = f(ybx) is a bimodule action, the dual of B^op is B^* with sides exchanged, and thm:dual-rigid-bimodule items 1 and 2 give what is used, since over k every M is projective. The proof and the Lean follow the same steps. Remark, not a defect: 'unique up to unique isomorphism' in condition 2 of the definition holds for a pair of a complex and its rigidifying isomorphism, and it needs condition 3 too, so it would read better after the list."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "1372012b830289398b1a1cacc15092c0a26142f9",
+        "field_hash": {
+          "md": "19b86b04f064",
+          "ts": "1b24bcf5dc34",
+          "proof_md": "73452665d71b"
+        },
+        "result": "pass",
+        "evidence": "Hash update after a wording change in the statement: item 3 and the last remark now say 'satisfy these conditions', as items 1 and 2 do. The meaning is unchanged and agrees with QOU.QuantumObservableUniverses.rigid_dualizing_examples. Proof text, .ts and Lean are unchanged since 118bde52ac, where every step was checked and the whole import closure compiled with default options (axioms propext, Classical.choice, Quot.sound)."
+      }
+    ]
+  }
+}

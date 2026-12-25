@@ -18,7 +18,7 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 # The formal-group definitions (formal group laws, Dist(G), Poisson structures on splays)
-# live in the qou package, under QOU.FormalGroups; this package re-exports them.
+# live in the qou package, under the namespace FormalGroups; this package re-exports them.
 [[require]]
 name = "qou"
 path = "../../quantum-observable-universe/lean"

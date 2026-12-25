@@ -86,7 +86,11 @@ def qbinom(n, k, q):
 
 
 def main():
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        _main()
+
+
+def _main():
     q = mp.mpf(q_at(DPS))
     q2, q4, q6 = q**2, q**4, q**6
     me = mp.mpf(codata("electron mass energy equivalent in MeV").value_str)

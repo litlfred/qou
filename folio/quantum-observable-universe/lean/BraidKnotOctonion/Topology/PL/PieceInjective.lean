@@ -5,9 +5,6 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLPolygonalLink
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 set_option autoImplicit false
 
 /-!
@@ -41,14 +38,15 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [NoZeroSMulDivisors 𝕜 E]
 
 namespace Polygon
 
-variable (P : Polygon ℝ E)
+variable (P : Polygon 𝕜 E)
 
 /-- The point at parameter `u` on edge `i`. -/
-noncomputable def seg (i : Fin (P.n + 1)) (u : ℝ) : E := (1 - u) • P.v i + u • P.v (P.next i)
+def seg (i : Fin (P.n + 1)) (u : 𝕜) : E := (1 - u) • P.v i + u • P.v (P.next i)
 
 @[simp] lemma seg_zero (i : Fin (P.n + 1)) : P.seg i 0 = P.v i := by simp [seg]
 
@@ -57,16 +55,17 @@ noncomputable def seg (i : Fin (P.n + 1)) (u : ℝ) : E := (1 - u) • P.v i + u
 lemma edge_eq_image_seg (i : Fin (P.n + 1)) : P.edge i = P.seg i '' Icc 0 1 := by
   rw [edge, segment_eq_image]; rfl
 
-lemma mem_edge_iff {i : Fin (P.n + 1)} {z : E} :
-    z ∈ P.edge i ↔ ∃ u ∈ Icc (0 : ℝ) 1, P.seg i u = z := by
+lemma mem_edge_iff_seg {i : Fin (P.n + 1)} {z : E} :
+    z ∈ P.edge i ↔ ∃ u ∈ Icc (0 : 𝕜) 1, P.seg i u = z := by
   rw [edge_eq_image_seg]; rfl
 
 /-- **Injective half-open pieces**: each point is `seg i u` for at most one `(i, u)` with
 `u ∈ [0, 1)`. -/
 def PieceInjective : Prop :=
-  ∀ (i j : Fin (P.n + 1)) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 →
+  ∀ (i j : Fin (P.n + 1)) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
     P.seg i u = P.seg j u' → i = j ∧ u = u'
 
+omit [NoZeroSMulDivisors 𝕜 E] in
 lemma next_val (i : Fin (P.n + 1)) :
     (P.next i).val = if i.val = P.n then 0 else i.val + 1 := by
   simp only [next, coe_finRotate, Fin.ext_iff, Fin.val_last]
@@ -80,7 +79,7 @@ lemma next_next_ne (i : Fin (P.n + 1)) : P.next (P.next i) ≠ i := by
   split_ifs at this <;> omega
 
 /-- Normal form of a closed-piece parameter: `(i, 1)` is the same point as `(next i, 0)`. -/
-private lemma normalize (i : Fin (P.n + 1)) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
+private lemma normalize (i : Fin (P.n + 1)) {u : 𝕜} (hu : u ∈ Icc (0 : 𝕜) 1) :
     (u < 1 ∧ P.seg i u = P.seg i u) ∨ (u = 1 ∧ P.seg i u = P.seg (P.next i) 0) := by
   rcases hu.2.lt_or_eq with h | h
   · exact Or.inl ⟨h, rfl⟩
@@ -88,15 +87,15 @@ private lemma normalize (i : Fin (P.n + 1)) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 
 
 /-- **Injective pieces give a simple polygon.** -/
 theorem isSimple_of_pieceInjective (h : P.PieceInjective) : P.IsSimple := by
-  have h01 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, one_pos⟩
+  have h01 : (0 : 𝕜) ∈ Ico (0 : 𝕜) 1 := ⟨le_rfl, one_pos⟩
   refine P.isSimple_of (fun i j hij => ?_) (fun i => ?_) (fun i j hij hj hi => ?_)
   · exact (h i j 0 0 h01 h01 (by simpa using hij)).1
   · ext z
     simp only [mem_inter_iff, mem_singleton_iff]
     constructor
     · rintro ⟨hz1, hz2⟩
-      obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff).1 hz1
-      obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff).1 hz2
+      obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff_seg).1 hz1
+      obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff_seg).1 hz2
       rcases hu.2.lt_or_eq with hu1 | rfl
       · exfalso
         rcases hu'.2.lt_or_eq with hu'1 | rfl
@@ -105,12 +104,12 @@ theorem isSimple_of_pieceInjective (h : P.PieceInjective) : P.IsSimple := by
           exact P.next_next_ne i (h _ _ _ _ h01 ⟨hu.1, hu1⟩ hu'z).1
       · simp
     · rintro rfl
-      exact ⟨(P.mem_edge_iff).2 ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩,
-        (P.mem_edge_iff).2 ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩⟩
+      exact ⟨(P.mem_edge_iff_seg).2 ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩,
+        (P.mem_edge_iff_seg).2 ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩⟩
   · rw [Set.disjoint_left]
     intro z hz1 hz2
-    obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff).1 hz1
-    obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff).1 hz2
+    obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff_seg).1 hz1
+    obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff_seg).1 hz2
     rcases hu.2.lt_or_eq with hu1 | rfl <;> rcases hu'.2.lt_or_eq with hu'1 | rfl
     · exact hij (h _ _ _ _ ⟨hu.1, hu1⟩ ⟨hu'.1, hu'1⟩ hu'z.symm).1
     · rw [seg_one, ← seg_zero] at hu'z
@@ -125,10 +124,10 @@ end Polygon
 /-- **A polygonal link from jointly injective pieces.** If no two half-open pieces of the
 components (in the same or in different components) share a point, the components form a
 polygonal link. -/
-def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon ℝ E)
-    (h : ∀ (a b : Fin k) (i : Fin ((C a).n + 1)) (j : Fin ((C b).n + 1)) (u u' : ℝ),
-      u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 → (C a).seg i u = (C b).seg j u' → a = b) :
-    (hC : ∀ a, (C a).PieceInjective) → PolygonalLink ℝ E := fun hC =>
+def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon 𝕜 E)
+    (h : ∀ (a b : Fin k) (i : Fin ((C a).n + 1)) (j : Fin ((C b).n + 1)) (u u' : 𝕜),
+      u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 → (C a).seg i u = (C b).seg j u' → a = b) :
+    (hC : ∀ a, (C a).PieceInjective) → PolygonalLink 𝕜 E := fun hC =>
   { k := k
     comp := C
     simple := fun a => (C a).isSimple_of_pieceInjective (hC a)
@@ -138,9 +137,9 @@ def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon ℝ E)
       intro z hz1 hz2
       obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hz1
       obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hz2
-      obtain ⟨u, hu, rfl⟩ := ((C a).mem_edge_iff).1 hi
-      obtain ⟨u', hu', hu'z⟩ := ((C b).mem_edge_iff).1 hj
-      have h01 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, one_pos⟩
+      obtain ⟨u, hu, rfl⟩ := ((C a).mem_edge_iff_seg).1 hi
+      obtain ⟨u', hu', hu'z⟩ := ((C b).mem_edge_iff_seg).1 hj
+      have h01 : (0 : 𝕜) ∈ Ico (0 : 𝕜) 1 := ⟨le_rfl, one_pos⟩
       rcases hu.2.lt_or_eq with hu1 | rfl <;> rcases hu'.2.lt_or_eq with hu'1 | rfl
       · exact hab (h a b i j u u' ⟨hu.1, hu1⟩ ⟨hu'.1, hu'1⟩ hu'z.symm)
       · rw [Polygon.seg_one, ← Polygon.seg_zero] at hu'z

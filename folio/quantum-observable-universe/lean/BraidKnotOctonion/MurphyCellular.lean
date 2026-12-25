@@ -374,7 +374,9 @@ noncomputable def cellBasis (p : Nat.Partition (n + 1)) :
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
-/-- The basis vector at `S` is the cell vector `m_{s t^λ} + H^{>λ}`. -/
+/-- The basis vector at `S` is the cell vector `m_{s t^λ} + H^{>λ}`.
+
+Cited result: hecke-alg#proposition:3.20 (left cell module, basis m_{s t^λ}; Mathas uses the right module, basis m_{t^λ t}, its image under the anti-involution *) -/
 theorem cellBasis_apply (p : Nat.Partition (n + 1))
     (S : QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape p)) :
     ((cellBasis K q p S : cellModule K q p) :

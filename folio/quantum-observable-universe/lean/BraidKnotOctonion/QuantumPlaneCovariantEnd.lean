@@ -468,4 +468,21 @@ theorem iSup_Q : ⨆ k, Q (q := q) k = (⊤ : Submodule R P) := by
       hx ▸ Submodule.subset_span ⟨(a, b), rfl⟩) (Submodule.span_le.2 fun x ⟨⟨a, b⟩, hx⟩ =>
       hx ▸ Submodule.mem_iSup_of_mem (a + b) (Submodule.subset_span ⟨a, b, rfl, rfl⟩))
 
+/-- **The quantum plane is a `U_q(sl₂)`-module algebra.** The covariant operators satisfy the
+relations of `U_q(sl₂)` (`planeRep`), `K^{±1}` act by algebra automorphisms, and `E`, `F` obey
+the twisted Leibniz rules, so multiplication is a map of `U_q(sl₂)`-modules. -/
+theorem planeRep_moduleAlgebra :
+    (planeRep hqi).Kp * (planeRep hqi).Km = 1 ∧ (planeRep hqi).Km * (planeRep hqi).Kp = 1 ∧
+    (planeRep hqi).Kp * (planeRep hqi).E * (planeRep hqi).Km = q ^ 2 • (planeRep hqi).E ∧
+    (planeRep hqi).Kp * (planeRep hqi).F * (planeRep hqi).Km = qi ^ 2 • (planeRep hqi).F ∧
+    (q - qi) • ((planeRep hqi).E * (planeRep hqi).F - (planeRep hqi).F * (planeRep hqi).E)
+      = (planeRep hqi).Kp - (planeRep hqi).Km ∧
+    (∀ x y : P, Kp hqi (x * y) = Kp hqi x * Kp hqi y) ∧
+    (∀ x y : P, Km hqi (x * y) = Km hqi x * Km hqi y) ∧
+    (∀ x y : P, E hqi (x * y) = x * E hqi y + E hqi x * Kp hqi y) ∧
+    (∀ x y : P, F hqi (x * y) = Km hqi x * F hqi y + F hqi x * y) :=
+  ⟨(planeRep hqi).Kp_Km, (planeRep hqi).Km_Kp, (planeRep hqi).KE, (planeRep hqi).KF,
+    (planeRep hqi).EF, fun x y => map_mul _ x y, fun x y => map_mul _ x y,
+    E_mul hqi, F_mul hqi⟩
+
 end QOU.QuantumGroup.QuantumPlaneCovariant
