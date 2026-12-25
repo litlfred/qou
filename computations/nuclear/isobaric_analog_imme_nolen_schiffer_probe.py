@@ -16,8 +16,9 @@ ZERO-FREE-PARAMETER CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "no
   * `superheavy-magic-and-charge-radii.witness.json`: `r0_FCC`, `a_diff = r_pi/2`, `kappa_SV`
   * `nucleon-cloudy-bag-radii.witness.json`: Cloudy Bag `r_E^p` & `<r_E^2>_n`
   * `nucleon-two-body-pion-cloud-moments.witness.json`: Borromean GT `mu_p`, `mu_n`
-  * `kaon-decays-vector-meson-ksrf.witness.json`: KSRF `m_rho(hbar_{q_0})`
+  * `kaon-decays-vector-meson-ksrf.witness.json`: QOU vector-meson `m_rho(hbar_{q_0})`
   * `boguta-bodmer-unified-rmf.witness.json`: unified RMF `M*/M_N`, `C_v^2`, `C_rho_eff^2`
+  * `qou-substrate-nuclear-continuum-bridge.witness.json` (`QOU.Nuclear.QOUSubstrateNuclearContinuumBridge`): QOU discrete FCC/RMF substrate derivation of IMME quartet & uniform-sphere isotensor Coulomb law
 - All AME2020 mass excesses, ENSDF IAS excitation energies, and experimental `theta_{rho-omega}`
   values enter strictly at the comparison boundary (never fitted).
 - Reports 3 unselected zero-fit arms (`selected = "none"`):
@@ -26,7 +27,7 @@ ZERO-FREE-PARAMETER CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "no
     for heavy IAS & IMME; EM spin-orbit from `#18924` `mu_p, mu_n`; Cloudy Bag `#18949` FPS;
     1-loop QED Uehling vacuum polarization). Reproduces the systematic Nolen-Schiffer Anomaly.
   * `arm_CSB_rho_omega_bulk`: Adds zero-fit QOU Class-III `rho0-omega` CSB mixing
-    (`theta_{rho-omega}^QOU = -2 m_rho^KSRF Delta m_np^strong`, RMF `C_v^2, C_rho_eff^2`)
+    (`theta_{rho-omega}^QOU = -2 m_rho^QOU Delta m_np^strong`, RMF `C_v^2, C_rho_eff^2`)
     at exact Pauli-filtered 3D-HO contact overlap (closed-shell mirrors) and exact closed-form
     Helm density overlap `<rho_B>_Helm` (heavy IAS, 37-mirror atlas, and IMME).
   * `arm_CSB_rho_omega_surface_half`: Same with valence Fermi-surface half-density
@@ -231,7 +232,7 @@ def run_probe() -> dict[str, Any]:
     e2 = alpha * hbar_c
     lambda_e = hbar_c / m_e
 
-    # QOU Cloudy Bag nucleon EM radii (#18949, midpoint of Borromean KSRF GT / hbar_q bracket)
+    # QOU Cloudy Bag nucleon EM radii (#18949, midpoint of Borromean vector-meson GT / hbar_q bracket)
     r_p_cb = (
         _arb(ncbr["rE_p_borromean_KSRF_GT_fm_85dps"])
         + _arb(ncbr["rE_p_borromean_KSRF_hbar_q_fm_85dps"])
@@ -250,7 +251,7 @@ def run_probe() -> dict[str, Any]:
     dm_nH_qou = dm_np_qou - m_e
     dm_nH_ame_keV = _arb(ame[(0, 1)]["mass_excess_keV"]) - _arb(ame[(1, 0)]["mass_excess_keV"])
 
-    # QOU KSRF vector meson mass (#18968) & Boguta-Bodmer RMF couplings (#18975)
+    # QOU vector-meson mass (#18968) & Boguta-Bodmer RMF couplings (#18975)
     m_rho_ksrf = _arb(kdvm["m_rho_KSRF_MeV_85dps"])
     mstar_over_mn = _arb(bbrm["M_star_over_M_N"])
     C_v_sq = _arb(bbrm["C_v_sq"])
@@ -260,7 +261,7 @@ def run_probe() -> dict[str, Any]:
     rho0_fcc = flint.arb(3) / (flint.arb(4) * pi * (r0_fcc ** 3))
 
     # Zero-fit QOU rho0-omega mixing matrix element (Coon-Barrett / QCD strong CSB)
-    # theta_{rho-omega}^QOU = -2 m_rho^KSRF Delta m_np^strong
+    # theta_{rho-omega}^QOU = -2 m_rho^QOU Delta m_np^strong
     theta_rw_qou = -flint.arb(2) * m_rho_ksrf * dm_strong_qou
     theta_rw_exp = _arb("-4520")
     theta_rw_unc = _arb("600")
@@ -686,6 +687,8 @@ def run_probe() -> dict[str, Any]:
             "selected": "none",
             "q0_anchor": "proton",
             "calibration_inputs": ["Cal_e (m_e)", "Cal_q (m_p/m_e -> q_0)", "Cal_pi (m_{pi^+-})"],
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
             "comparison_only_boundaries": [
                 "AME2020 atomic mass excesses (Wang et al. 2021)",
                 "ENSDF / Antony-Pape-Britz (1997) IAS excitation energies",
@@ -775,7 +778,7 @@ def main() -> int:
     wb.set_description(
         "Wave-9 zero-fit Isobaric Analog States (IAS), Coulomb Displacement Energies (CDE), "
         "Nolen-Schiffer Anomaly (NSA) resolution via QOU Class-III rho0-omega CSB mixing "
-        "(theta_{rho-omega} = -2 m_rho^KSRF Delta m_np^strong), 37 AME2020 T=1/2 mirror doublets, "
+        "(theta_{rho-omega} = -2 m_rho^QOU Delta m_np^strong), 37 AME2020 T=1/2 mirror doublets, "
         "and Isobaric Multiplet Mass Equation (IMME a, b, c, d, e) across A = 8, 9, 20, 32, 36 "
         "(105-dps flint.arb working / 85-dps output, 95-dps mpmath cross-checked, 0 fitted parameters, selected = none)"
     )

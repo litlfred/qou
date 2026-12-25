@@ -12725,3 +12725,4 @@ import QOU.StandardModel.QOUProtonGluonMomentumAndStrangeSigmaBridge
 import QOU.StandardModel.QOUHeavyLightDecayConstantsAndBagFactors
 import QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge
 import QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge
+import QOU.Nuclear.QOUSubstrateNuclearContinuumBridge
