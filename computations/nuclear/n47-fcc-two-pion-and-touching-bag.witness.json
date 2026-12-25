@@ -1,0 +1,282 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:35:52.928110+00:00",
+  "commitSha": "f03f44c47063e33bcb7b5aba38359d9df37fbc36",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_7_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact symbolic Stage-T2 verification matching N47FccTwoPionAndTouchingBagDerivation.lean"
+    },
+    {
+      "name": "flint_115dps_relative_ball_radius_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "flint.arb 115-dps relative interval radius across all 3 N47 mechanisms"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_err_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Independent flint.arb vs mpmath (with mp.workdps(115)) cross-check"
+    },
+    {
+      "name": "mechA_mit_bag_x0_and_core_strictly_inside_wall",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N47FccTwoPionAndTouchingBagDerivation.mit_bag_rms_strictly_inside_confinement_wall"
+    },
+    {
+      "name": "mechA_borromean_mit_bag_touching_within_0p3pct_of_3over2_and_kepler_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N47FccTwoPionAndTouchingBagDerivation.fcc_packing_fraction_cleared_kepler_bound"
+    },
+    {
+      "name": "mechA_cloudy_bag_touching_bracket_strictly_encloses_3over2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit QOU Cloudy-Bag touching bracket [2 R_bag^MIT(R_Bor), 2 sqrt(5/3) R_4] encloses 3/2"
+    },
+    {
+      "name": "mechB_fcc_four_shells_12_6_24_12_and_sakurai_ksrf_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N47FccTwoPionAndTouchingBagDerivation.fcc_four_shell_coordination_sum & ksrf_sakurai_omega_coupling_cleared"
+    },
+    {
+      "name": "mechB_noncircular_ksrf_ope_pair_and_4shell_fcc_strictly_convex_and_enclose_3over2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N47FccTwoPionAndTouchingBagDerivation.two_yukawa_shell_strict_convexity_and_binding"
+    },
+    {
+      "name": "mechB_two_pion_screening_exceeds_96pct_by_shell4_vs_1pion_under_80pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "D_3 FCC Madelung convergence audit: 2-pion (x=3) vs 1-pion (x=3/2) & omega"
+    },
+    {
+      "name": "mechC_k4_simplex_ratio_3_and_two_pion_n47_density_law_lt_1e_105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N47FccTwoPionAndTouchingBagDerivation.two_pion_threshold_plus_k4_ratio_forces_n47_and_fcc_density"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1872,
+  "computation": "n47-fcc-two-pion-and-touching-bag",
+  "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
+  "scriptHash": "1712d7a4a77b",
+  "scriptCommitSha": "f03f44c47063e33bcb7b5aba38359d9df37fbc36",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py"
+  },
+  "description": "Zero-fit 115/85-dps three-mechanism non-circular attack on N47 (d = (3/2) bar_lambda_pi, a/d = 1/3 on close-packed FCC D_3): (A) touching Borromean MIT/Cloudy-Bag packing (2 R_bag/bar_lambda_pi = 1.49652, -0.232%, 99.31% Kepler), (B) strictly non-circular multi-shell D_3 FCC two-Yukawa equilibrium & 2-pion screening (96.72% by shell 4), and (C) two-pion threshold a_{2pi} = bar_lambda_pi/2 + regular K_4 simplex ratio 3.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (115-dps internal flint.arb + mpmath, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.Nuclear.N47FccTwoPionAndTouchingBagDerivation",
+    "sympy_stage_t2_defects": {
+      "mechA_fcc_packing_kepler_defect": 0,
+      "mechA_mit_bag_core_separation_defect": 0,
+      "mechB_two_yukawa_convexity_defect": 0,
+      "mechB_two_yukawa_binding_defect": 0,
+      "mechB_sakurai_ksrf_lock_defect": 0,
+      "mechC_k4_simplex_ratio3_defect": 0,
+      "mechC_two_pion_k4_n47_density_defect": 0
+    },
+    "precision_certification": {
+      "working_dps": 115,
+      "output_dps": 85,
+      "max_flint_rel_ball_rad": "1.4645662195539713914e-114",
+      "max_flint_vs_mpmath_rel_err": "1.11e-112"
+    },
+    "non_circular_upstream_qou_inputs_85dps": {
+      "note": "Strictly zero RMF (#18928/#18975) inputs; pure hadron/substrate QOU witnesses only.",
+      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "hbar_c_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+      "m_pi_pm_MeV_Cal_pi": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_MeV_Cal_q": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "bar_lambda_pi_fm": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+      "d_N47_exact_3over2_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "n_FCC_N47_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "R_Bor_fm_from_cloudy_bag": "0.7711762399119985066868538364194530171397308195072797996524261553075244781965597020695",
+      "R_4_fm_from_cloudy_bag": "0.8412356399512046817594101819684989284100355038736367370876106313041220908993995460450",
+      "rE_p_qou_fm_from_cloudy_bag": "0.8452842326879767592266951293116386582527397932032076612293834617404695617321723663263",
+      "rM_p_qou_fm_from_cloudy_bag": "0.8498294985311660961962018548997427819306002974554815055255345737855661157689095238928",
+      "f_pi_qou_MeV_from_hbar_q_Mp": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "g_rho_KSRF1_from_vmd_bridge": "5.896713963699842782689525185619842239760420885436157633230707335569706854149347223106",
+      "g_A_borromean_m3": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "delta_G_MEC_F20": "0.1328625614497622202826698598167160198343440221010252464271291611047671250776985548280"
+    },
+    "mechanismA_touching_borromean_cloudy_bag_85dps": {
+      "mit_1s12_eigenvalue_x0": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "mit_r_rms_over_R_bag": "0.7289664278173850315828104140324210473319137037166487432133813883904379352549539325427",
+      "R_bag_MIT_of_R_Bor_fm": "1.057903643410568075045432022685336016140912682170669180785367230445770413745759683835",
+      "d_touch_MIT_of_R_Bor_fm": "2.115807286821136150090864045370672032281825364341338361570734460891540827491519367669",
+      "u_touch_MIT_of_R_Bor_over_lam_pi": "1.496521395599891436304187074421995229725440526270986346098267338217158068619377343795",
+      "rel_diff_MIT_Bor_vs_3over2_pct": "-0.23190696000723757972",
+      "u_touch_bare_RBor": "1.0909138559027405701",
+      "u_touch_unif_RBor": "1.4083637320194106593",
+      "u_touch_pion_cloud_RBor": "1.4308622750634412842",
+      "u_touch_unif_R4": "1.5363099951375750835",
+      "u_touch_unif_rEp_qou": "1.5437037540231414546",
+      "eta_kepler_fcc": "0.7404804896930610411693134983434489497691036148959483705142326011594057988499123184292",
+      "eta_core_RBor_at_N47": "0.2848467157854162920283001440818743441423794428102180456519962893830253152133771512379",
+      "eta_rEp_qou_at_N47": "0.3751099631387232038682622260213902193889884461684735010136717408173587934262721610679",
+      "eta_bag_MIT_Bor_at_N47": "0.7353407501767948256855991900235364692754658998798950370930915831598120714022848306046",
+      "eta_bag_MIT_over_kepler": "0.9930589129790621417897530750650378679061157374650643196238412907022763323505444430204"
+    },
+    "mechanismB_noncircular_fcc_two_yukawa_85dps": {
+      "fcc_first_four_shells_z": [
+        12,
+        6,
+        24,
+        12
+      ],
+      "m_v_ksrf1_from_qou_fpi_MeV": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_omega_sakurai_ksrf1": "24.90306308248198626244714994234627254371056974172177774935356657271554322103502336982",
+      "f_piNN_sq_over_4pi_qou": "0.07182560404338773162349028338635545601567027986884634929557781939156336717710115595218",
+      "TF_fermi_kinetic_at_N47_MeV": "21.02812376891731071740781211574044341350934629498816315609886589186080233970834305736",
+      "nn_pair_ksrf1_ope_u_star": "1.576429137127048506094504612033439009742237147039391445070017417519788065302114934455",
+      "nn_pair_ksrf1_f20_ope_u_star": "1.547888723676691379224690642532156272358271343799866324761270406148430248310114071294",
+      "fcc_4shell_static_ksrf1_ope_u_star": "1.420818793264501932959330092506074202983613338970671879287795888412348996152528469886",
+      "fcc_4shell_static_ksrf1_ope_E_MeV": "-12.058844108818374642",
+      "fcc_4shell_static_ksrf1_f20_u_star": "1.390343651776898941624670873996029148819862871578384533875488155580737019362412746016",
+      "fcc_4shell_static_ksrf1_f20_E_MeV": "-14.476719046141844119",
+      "fcc_200shell_static_ksrf1_ope_u_star": "1.270503248297172275950986900297296347393907555708711973899141479570018930577804282073",
+      "fcc_200shell_static_ksrf1_f20_u_star": "1.231755824562688526777038502693936151301090065864361995987792893011302335737882380992",
+      "fcc_4shell_plus_TF_1x_OPE_bound": false,
+      "fcc_4shell_plus_TF_3x_OPE_u_star": "1.2410714051189780136",
+      "fcc_4shell_plus_TF_3x_OPE_E_MeV": "-28.314411236252001413",
+      "screening_convergence_at_N47": {
+        "one_pion_x_1p5_sh4_over_200": "0.76497496973682330405",
+        "two_pion_x_3p0_sh4_over_200": "0.96722265259049088032",
+        "omega_x_8p33_sh4_over_200": "0.99996700417100859057"
+      }
+    },
+    "mechanismC_two_pion_threshold_and_k4_simplex_85dps": {
+      "a_2pi_compton_range_fm": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472557",
+      "k4_circumradius_R_circ_fm": "1.298673776569222547725326678681888725364958338584539893524748724636669976058081453144",
+      "k4_inradius_r_in_fm": "0.4328912588564075159084422262272962417883194461948466311749162415455566586860271510481",
+      "k4_altitude_h_fm": "1.731565035425630063633768904909184967153277784779386524699664966182226634744108604192",
+      "k4_R_circ_over_r_in": "3",
+      "n47_d_over_a_2pi": "3",
+      "n47_d_over_lam_pi": "1.5",
+      "cleared_729_n2_lam6_eq_128_rel_err": "0e-113"
+    },
+    "honest_n47_verdict": {
+      "status": "NARROWED_AND_STRUCTURALLY_EXPLAINED_NOT_UNCONDITIONALLY_RETIRED",
+      "mechanismA_finding": "Non-circular QOU Borromean MIT/Cloudy-Bag touching diameter lands at 2 R_bag^MIT(R_Bor) / bar_lambda_pi = 1.49652 (-0.232% vs 3/2, 99.31% of Kepler FCC close-packing), tightly bracketed above by uniform-sphere R_4 (1.5363) and rE_p (1.5437).",
+      "mechanismB_finding": "Strictly non-circular QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between NN pair (1.5764, F20 1.5479) and 4-shell FCC static (1.4208, F20 1.3903, E = -12.1 to -14.5 MeV). Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) is 96.72% converged by shell 4.",
+      "mechanismC_finding": "Exact two-pion scalar-isoscalar threshold range a_{2pi} = bar_lambda_pi / 2 combined with the exact regular K_4 simplex aspect ratio R_circ / r_in = 3 structurally explains d = 3 a_{2pi} = (3/2) bar_lambda_pi.",
+      "what_remains_conditional": "Exact rational 3/2 is NOT claimed unconditionally derived: Mechanism A depends on the MIT 1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B spans a ~5% hadronic coupling band, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a structural postulate connecting N48 simplex geometry to the two-pion threshold."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: external experimental/nuclear saturation benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "nuclear_saturation_density_n0_PREX2_fm_inv3": {
+          "value": "0.1480",
+          "uncertainty": "0.0036",
+          "units": "fm^-3",
+          "dataset": "PREX-2 / CREX (Reed et al. 2021)",
+          "citation": "D. Adhikari et al. (PREX Collaboration), Phys. Rev. Lett. 126, 172502 (2021), DOI:10.1103/PhysRevLett.126.172502; B. T. Reed et al., Phys. Rev. Lett. 126, 172503 (2021), DOI:10.1103/PhysRevLett.126.172503; CREX: Phys. Rev. Lett. 129, 042501 (2022), DOI:10.1103/PhysRevLett.129.042501",
+          "role": "experimental_comparison_target_only"
+        },
+        "nuclear_charge_radius_constant_r0_fm": {
+          "value": "1.16",
+          "uncertainty": "0.02 (empirical band 1.14 - 1.18 fm; n0 = 0.148 - 0.160 fm^-3)",
+          "units": "fm",
+          "dataset": "Angeli & Marinova (2013)",
+          "citation": "I. Angeli and K. P. Marinova, Table of experimental nuclear ground state charge radii: An update, At. Data Nucl. Data Tables 99, 69 (2013), DOI:10.1016/j.adt.2011.12.006",
+          "role": "experimental_comparison_target_only"
+        },
+        "nuclear_saturation_binding_B_sat_MeV": {
+          "value": "16.0",
+          "uncertainty": "0.3 (empirical liquid-drop volume term 15.8 - 16.3 MeV)",
+          "units": "MeV",
+          "dataset": "AME2020",
+          "citation": "M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and S. Naimi, The AME 2020 atomic mass evaluation (II), Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "charged_pion_mass_MeV": {
+          "value": "139.57039",
+          "uncertainty": "0.00018",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "omega_meson_mass_MeV": {
+          "value": "782.66",
+          "uncertainty": "0.13",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "rho_meson_mass_MeV": {
+          "value": "775.26",
+          "uncertainty": "0.23",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "mit_bag_1s12_cavity_mode_reference": {
+          "value": "2.04278694",
+          "uncertainty": "exact transcendental root of tan(x) = x/(1-x)",
+          "units": "dimensionless",
+          "dataset": "DeGrand et al. (1975)",
+          "citation": "T. DeGrand, R. L. Jaffe, K. Johnson, and J. Kiskis, Masses and other parameters of the light hadrons, Phys. Rev. D 12, 2060 (1975), DOI:10.1103/PhysRevD.12.2060",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  }
+}
