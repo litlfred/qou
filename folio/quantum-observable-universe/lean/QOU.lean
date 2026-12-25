@@ -3112,6 +3112,7 @@ import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
 import QOU.EightfoldWay.MesonOctetTracelessSplit
 import QOU.EightfoldWay.MesonQuotientGenusReading
+import QOU.EightfoldWay.MesonSwapAndScaleUniformity
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
@@ -12808,4 +12809,8 @@ import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
 import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
 import QOU.StandardModel.N5KoideS3CirculantAndRadiativeStabilityBridge
 import QOU.MassTheory.QTowerSDualityAndSaddleAmplitude
+import QOU.Core.N18N32KmsModularPositivityBridge
+import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
+import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
+import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
 import QOU.StandardModel.F1F5RibbonElectroweakUnificationBridge
