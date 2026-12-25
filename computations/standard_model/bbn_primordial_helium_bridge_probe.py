@@ -204,6 +204,20 @@ def certify_flint_arb_scaling(inp: dict) -> dict:
     y_test = flint.arb(2) * r_test / (flint.arb(1) + r_test)
     logsens_resid = abs(((flint.arb(1) + r_test) ** 2) * y_test * (flint.arb(2) - y_test) - flint.arb(4) * r_test)
 
+    # Cross-certify against F29 Wave-15 pure-QOU substrate bridge witness
+    sub_path = REPO_ROOT / "computations" / "standard_model" / "qou-substrate-gr-inflation-cosmology-bridge.witness.json"
+    w_sub = json.loads(sub_path.read_text(encoding="utf-8"))["data"]
+    sub_rT = flint.arb(w_sub["pillar3_relic_neutrino_entropy_85dps"]["T_gamma_over_T_nu"])
+    sub_y_can = flint.arb(w_sub["pillar4_bbn_helium4_ceiling_85dps"]["bbn_canonical_freezeout_0p1391"]["Y_p_exact"])
+    sub_y_qtr = flint.arb(w_sub["pillar4_bbn_helium4_ceiling_85dps"]["bbn_quarter_landmark_1_over_7"]["Y_p_exact"])
+    sub_dm_a1 = flint.arb(w_sub["qou_pure_substrate_constants_85dps"]["dm_np_pathway_A1_MeV"])
+    sub_max_rel_err = max(
+        _arb_upper(abs(rT_a - sub_rT) / rT_a),
+        _arb_upper(abs(y_test - sub_y_can) / y_test),
+        _arb_upper(abs(flint.arb(1) / flint.arb(4) - sub_y_qtr) * flint.arb(4)),
+        _arb_upper(abs(dm_a1 - sub_dm_a1) / dm_a1),
+    )
+
     max_resid = max(
         _arb_upper(gf_m1_resid),
         _arb_upper(gf_p1_resid),
@@ -221,6 +235,7 @@ def certify_flint_arb_scaling(inp: dict) -> dict:
         "Yp_log_sensitivity_resid_upper": _s(_arb_upper(logsens_resid), 12),
         "asymptotic_sextic_freezeout_A1": tf_by_Nnu,
         "max_flint_arb_resid_upper": _s(max_resid, 12),
+        "f29_wave15_substrate_max_rel_err": _s(sub_max_rel_err, 20),
     }
 
 
@@ -759,6 +774,13 @@ def main() -> int:
         tolerance="1e-4",
         source="A-stable exponential-integrator 2-ODE grid doubling (120/300 -> 240/600)",
     )
+    wb.add_assertion(
+        "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+        computed=arb_cert["f29_wave15_substrate_max_rel_err"],
+        expected="0",
+        tolerance="1e-80",
+        source="QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)",
+    )
 
     wb.add_data(
         "anti_fit_and_boundary_declaration",
@@ -766,12 +788,18 @@ def main() -> int:
             "fitted_parameters": 0,
             "selected": "none",
             "q0Anchor": "proton",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+            "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+            "f29_wave15_substrate_max_rel_err": arb_cert["f29_wave15_substrate_max_rel_err"],
+            "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (Planck mass M_Pl from Newton constant); NEVER fake-derived",
+            "f27_cosmic_epoch_boundary_status": "OPEN external cosmic-epoch input (baryon-to-photon ratio eta_B); NEVER fake-derived",
             "qou_zero_fit_upstream_witnesses": [
                 "computations/master-atlas-80dps.witness.json",
                 "computations/standard_model/np-two-sector-pathway-a.witness.json",
                 "computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json",
                 "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
                 "computations/nuclear/deuteron-triton-coupled-tensor.witness.json",
+                "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
             ],
             "external_non_qou_boundary_inputs": {
                 "M_Pl_MeV": _s(inp["M_Pl_MeV"], 10),
