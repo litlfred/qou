@@ -9025,10 +9025,12 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowGaussPolySubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowMomentSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.CompositeGaussPoly
+import QOU.Transcendental.MathlibExt.GaussPoly.GaussDIterScale
 import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
 import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
 import QOU.Transcendental.MathlibExt.GaussPoly.PowTwoMulMulExpLe
+import QOU.Transcendental.MathlibExt.GaussPoly.SumIccShiftedGaussLe
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral.IntegralCexpNegPiMulDivTwo
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral.IntegralVdvStep4
