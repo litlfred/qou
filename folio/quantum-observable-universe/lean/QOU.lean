@@ -12596,3 +12596,4 @@ import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.FTableMasterFrontierBridge
 import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
+import QOU.StandardModel.HadronicTauDecayRTauBridge
