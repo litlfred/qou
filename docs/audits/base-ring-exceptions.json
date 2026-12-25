@@ -1247,7 +1247,6 @@
   },
   "QOU/Core/MilnorK/CentralExtension.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3) — needs owner card (audit 2026-12-25, PR 19301)",
    "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the Matsumoto central extension of SL2(k) by K2(k) is a statement about a field (the cocycle uses the tame symbol of nonzero vectors of k^2)."
   },
@@ -1263,13 +1262,11 @@
   },
   "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
    "field-class": 1,
-   "field-tactic": 8,
    "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3) — needs owner card (audit 2026-12-25, PR 19301)",
    "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the tame symbol of the plane, {det(u,v)/det(u,w), ...} for nonzero vectors, divides by determinants; the Plücker identity T4 = 0 is in K2 of a field."
   },
   "QOU/Core/MilnorK/RationalResidue.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3) — needs owner card (audit 2026-12-25, PR 19301)",
    "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: residues (tame symbols) of K(t) at monic irreducible polynomials and at infinity; K a field, E = K(t) its fraction field."
   },
