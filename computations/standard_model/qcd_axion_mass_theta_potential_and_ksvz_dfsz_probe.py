@@ -474,6 +474,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        f29w8_p4 = json.loads(
+            (_ROOT / "computations" / "standard_model" / "qou-substrate-qcd-sumrules-and-axion-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar4_axion_mass_and_ksvz_dfsz_85dps"]
+        f29w8_mafa_nf2 = arb(arms_report["qou_stage3F_z_half"]["arms"]["fpi_hq"]["ma_fa_Nf2_ueV_1e12GeV_85dps"])
+        f29w8_mafa_diff = abs(f29w8_mafa_nf2 - arb(f29w8_p4["ma_fa_stage3F_hq_ueV_1e12GeV"]))
+        f29w8_pow_diff = abs(c_s3f_hq["pow_lo"] - arb(f29w8_p4["stage3F_LO_power_ratio"]))
+        f29w8_max_diff = max(f29w8_mafa_diff, f29w8_pow_diff)
+        assertions.append(
+            {
+                "name": "f29_wave8_discrete_substrate_axion_mass_and_power_cross_cert",
+                "computed": f29w8_max_diff.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "Cross-certified Stage-3F LO m_a f_a (Nf=2) and 9:1 KSVZ/DFSZ power ratio against QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge witness",
+            }
+        )
+
         data = {
             "policy": {
                 "fitted_parameters": 0,
@@ -486,6 +503,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "numeric_quadrature_calls": 0,
                 "max_arb_ball_radius": max_arb_rad.str(8, radius=False),
                 "flint_vs_mpmath_max_diff": flint_vs_mpmath_max_diff_str,
+            },
+            "f29_wave8_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+                "cross_cert_max_abs_diff": f29w8_max_diff.str(10, radius=False),
+                "tolerance": "1e-80",
+                "status": "certified_exact_chiral_axion_substrate_continuum_law",
             },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {
