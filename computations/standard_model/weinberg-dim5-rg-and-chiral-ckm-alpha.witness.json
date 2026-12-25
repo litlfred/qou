@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T12:01:30.019647+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-25T09:49:55.587013+00:00",
+  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "assertions": [
     {
       "name": "stage_t2_symbolic_commring_identities_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 88,
   "computation": "weinberg-dim5-rg-and-chiral-ckm-alpha",
   "scriptFile": "weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py",
-  "scriptHash": "8c47f9922298",
-  "scriptCommitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "scriptHash": "dcab45edd335",
+  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -58,8 +58,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -894,6 +894,16 @@
             "J_CP_pull_sigma": "-6.2352982533624669081"
           }
         }
+      ]
+    },
+    "substrate_continuum_provenance": {
+      "wave": "Strangler F29 Wave 13",
+      "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+      "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+      "laws_certified": [
+        "weinberg_dim5_two_gen_vev_cancellation",
+        "weinberg_dim5_seesaw_m_nu_pos",
+        "kaplan_manohar_cleared_ratio_identity"
       ]
     }
   },

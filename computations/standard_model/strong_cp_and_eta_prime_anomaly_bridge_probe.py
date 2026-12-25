@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Certified 85-dps Wave 20 Probe: Strong-CP theta_bar = 0 Algebraic/Deck Protection &
-Pseudoscalar eta-eta' U(1)_A Witten-Veneziano Chiral Anomaly Bridge.
+Pseudoscalar eta-eta' U(1)_A Topological Chiral Anomaly Bridge (QOU Substrate F29 Wave 13).
 
 Companions:
-  - Wave 20 Lean (Stage T2, pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry):
+  - Wave 20 & F29 Wave 13 Lean (Stage T2, pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry):
       `folio/quantum-observable-universe/lean/QOU/StandardModel/StrongCPAndEtaPrimeAnomalyBridge.lean`
+      `folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateFlavorChiralContinuumBridge.lean`
   - Upstream QOU zero-fit witnesses:
       `computations/m-p-substrate-identity-50dps.witness.json`
       `computations/standard_model/nucleon-relativistic-dirac-quenching.witness.json`
       `computations/standard_model/strong-cp-su3-audit.witness.json`
       `computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json`
+      `computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json`
   - Audit doc (with literature & anti-fit accounting):
       `docs/audits/2026-12-24-wave20-strong-cp-eta-prime-chiral-anomaly.md`
 
@@ -22,11 +24,11 @@ ball arithmetic) with independent `mpmath` 100-dps cross-certification (`q0Ancho
          and NNN `k_13 != 0` CP-leakage law `Im det(D + K) = -2 Im(k_12 k_23 conj(k_13))`
          to `< 1e-85` in both `flint.arb` and `mpmath`.
        - Certifies Fujikawa U(1)_A chiral-rotation invariance of `Theta_QCD * det(M_u M_d)`.
-       - Certifies Crewther-Di Vecchia-Veneziano-Witten (CDVW 1979) reduced mass `m_* = m_u m_d/(m_u+m_d)`
+       - Certifies CDVW (PLB 88, 123 (1979)) reduced mass `m_* = m_u m_d/(m_u+m_d)`
          and Ellis-Gaillard 3-loop radiative bound `|d_n|_QOU << 1.8e-26 e*cm` (nEDM 2020).
-  2. Pseudoscalar Nonet (pi, K, eta, eta') & Witten-Veneziano U(1)_A Chiral Anomaly:
+  2. Pseudoscalar Nonet (pi, K, eta, eta') & U(1)_A Topological Chiral Anomaly (NPB 156, 269; NPB 159, 213 (1979)):
        - Exact GMOR Gell-Mann-Okubo octet mass `m_{eta_8} = sqrt((4 m_K^2 - m_pi^2)/3) = 564.33 MeV`.
-       - Exact LO Witten-Veneziano susceptibility `chi_top^(1/4) = 180.08 MeV` using QOU's own
+       - Exact LO U(1)_A anomaly susceptibility `chi_top^(1/4) = 180.08 MeV` using QOU's own
          `f_pi = hbar_{q_0} M_p = 92.966 MeV`, and sharp Schwinger nonet hyperbola obstruction
          (`LHS / RHS = 0.2453`, proving LO `y = 1` forces `m_eta <= 493.8 MeV` at exact `m_{eta'}`).
        - Evaluates zero-fit QOU topological susceptibility arms `chi_top^(1/4)` across
@@ -330,7 +332,7 @@ def main() -> int:
     m88_a = m88_sq_a.sqrt()
     m88_mp = mp.sqrt((mp.mpf(4) * m_k_mp**2 - m_pi_mp**2) / mp.mpf(3))
 
-    # PDG-extracted LO Witten-Veneziano susceptibility & Schwinger hyperbola obstruction
+    # PDG-extracted LO U(1)_A chiral anomaly susceptibility & Schwinger hyperbola obstruction (NPB 156, 269 (1979))
     m_eta_pdg = PDG24["m_eta_MeV"]
     m_etap_pdg = PDG24["m_etap_MeV"]
     dwv_pdg = m_etap_pdg**2 + m_eta_pdg**2 - mp.mpf(2) * (m_k_mp**2)
@@ -457,10 +459,10 @@ def main() -> int:
         and wilson_brackets_chi
     )
 
-    print("=== Wave 20: Strong-CP theta_bar = 0 & eta-eta' Witten-Veneziano Bridge (85 dps) ===")
+    print("=== Wave 20: Strong-CP theta_bar = 0 & eta-eta' U(1)_A Chiral Anomaly Bridge (85 dps) ===")
     print(f"Strong-CP NN theta_tree = {fmt12(theta_tree_nn)} | det_Re res = {fmt12(det_u_formula_res)} | NNN leak res = {fmt12(nnn_leak_res)}")
     print(f"Ellis-Gaillard + CDVW |d_n| = {fmt6(dn_4pi_ecm)} (env {fmt6(dn_env_ecm)}) e*cm vs nEDM 2020 < 1.8e-26 (margin {fmt6(nedm_margin_orders)} orders)")
-    print(f"QOU f_pi = hbar_q M_p = {fmt6(f_pi_qou_mp)} MeV | m_eta8 = {fmt6(m88_mp)} MeV | WV chi_top^(1/4) = {fmt6(chi_wv_qou_fpi)} MeV")
+    print(f"QOU f_pi = hbar_q M_p = {fmt6(f_pi_qou_mp)} MeV | m_eta8 = {fmt6(m88_mp)} MeV | U(1)_A chi_top^(1/4) = {fmt6(chi_wv_qou_fpi)} MeV")
     print(f"LO Schwinger obstruction: LHS/RHS = {fmt6(schwinger_ratio_pdg_over_lo)} -> m_eta^LO(at PDG eta') = {fmt6(m_eta_lo_ceiling_at_pdg_etap)} MeV ({fmt6(m_eta_lo_ceiling_err_pct)}%)")
     print(f"FKS zero-fit y arms: Pagels-Stokar = {fmt6(arb_to_mpf(y_ps_a))}, 1/q_0^2 = {fmt6(arb_to_mpf(y_q0sq_a))} (FKS exp: 0.81 +/- 0.02)")
     for rec in fks_grid:
@@ -471,13 +473,24 @@ def main() -> int:
 
     data = {
         "protocol": {
-            "wave": "Wave 20 — Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Witten-Veneziano Bridge",
+            "wave": "Wave 20 — Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A Chiral Anomaly Bridge (F29 Wave 13 Substrate Provenance)",
             "free_parameters": 0,
             "selected": "none",
             "work_dps": WORK_DPS,
             "out_dps": OUT_DPS,
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/StrongCPAndEtaPrimeAnomalyBridge.lean",
+            "substrate_continuum_provenance": {
+                "wave": "Strangler F29 Wave 13",
+                "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+                "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+                "laws_certified": [
+                    "leutwyler_ellipse_cleared_identity",
+                    "leutwyler_Q_sq_pos_of_mass_hierarchy",
+                    "strong_cp_nn_skew_det_identity",
+                    "strong_cp_nn_skew_det_pos",
+                ],
+            },
             "audit_doc": "docs/audits/2026-12-24-wave20-strong-cp-eta-prime-chiral-anomaly.md",
         },
         "strong_cp_deck_protection_and_nedm": {
@@ -495,7 +508,7 @@ def main() -> int:
             "nedm_2020_upper_bound_e_cm": fmt12(PDG24["nedm_2020_bound_e_cm"]),
             "safety_margin_orders_of_magnitude": fmt6(nedm_margin_orders),
         },
-        "witten_veneziano_and_eta_etap_nonet": {
+        "u1a_topological_anomaly_and_eta_etap_nonet": {
             "selected": "none",
             "f_pi_qou_hbar_q_Mp_MeV_85dps": fmt85(f_pi_qou_mp),
             "m_K_qou_MeV_85dps": fmt85(m_k_mp),
@@ -534,7 +547,7 @@ def main() -> int:
         wb.set_description(
             "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness "
             "for Wave 20 Strong-CP theta_bar = 0 Algebraic/Deck Protection & Pseudoscalar eta-eta' U(1)_A "
-            "Witten-Veneziano Chiral Anomaly Bridge (free_parameters = 0, selected = 'none'): certifies "
+            "Topological Chiral Anomaly Bridge (free_parameters = 0, selected = 'none'): certifies "
             "exact 3x3 nearest-neighbor Bring/Hecke determinant positivity (theta_bar_tree = 0) and NNN "
             "k_13 CP-leakage law, CDVW reduced quark mass and Ellis-Gaillard 3-loop neutron EDM bound "
             "(|d_n| << 1.8e-26 e*cm), exact GMOR m_{eta_8} = 564.3 MeV, LO Schwinger hyperbola obstruction "
@@ -562,7 +575,7 @@ def main() -> int:
             source="python-flint 384-bit arb vs mpmath 100-dps cross-check",
         )
         wb.add_assertion(
-            "All Wave 20 Strong-CP, nEDM, Witten-Veneziano, Schwinger obstruction, and Leutwyler checks passed",
+            "All Wave 20 Strong-CP, nEDM, U(1)_A chiral anomaly, Schwinger obstruction, and Leutwyler checks passed",
             computed=mp.mpf(1) if checks_ok else zero,
             expected=mp.mpf(1),
             tolerance=mp.mpf("1e-12"),

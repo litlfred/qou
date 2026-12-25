@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:27:51.228679+00:00",
-  "commitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "computedAt": "2026-12-25T09:54:14.663423+00:00",
+  "commitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 126,
   "computation": "pion-beta-cvc-and-weak-magnetism-bridge",
   "scriptFile": "pion_beta_cvc_and_weak_magnetism_bridge_probe.py",
-  "scriptHash": "b3c7fe048e0e",
-  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "scriptHash": "3e60279cec52",
+  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -175,6 +175,8 @@
       "fitted_parameters": 0,
       "selected": "none",
       "q0Anchor": "proton",
+      "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean",
+      "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-weak-current-and-g2-bridge.witness.json",
       "upstream_qou_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
