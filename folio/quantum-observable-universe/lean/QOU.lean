@@ -12844,3 +12844,4 @@ import QOU.StandardModel.F10OctantLeptogenesisSymmetryBridge
 import QOU.BraidsAndKnots.N26BorromeanMilnorTrialityBridge
 import QOU.StandardModel.OptionASevenObservableUnifiedClosureBridge
 import QOU.StandardModel.F1F5RibbonElectroweakUnificationBridge
+import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
