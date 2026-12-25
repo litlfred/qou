@@ -1,0 +1,201 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T00:49:12.138196+00:00",
+  "commitSha": "e6d5c760006674ba38e56c5569250ff3cb77ce79",
+  "assertions": [
+    {
+      "name": "Stage-T2 Grossman-Nir exact deficit identity residual across all CKM arms",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge.grossman_nir_inequality_and_cp_characterization"
+    },
+    {
+      "name": "Independent 384-bit python-flint vs 100-dps mpmath cross-certification max diff",
+      "computed": "4.02700504078244714004683500250530997708318432029150028992151e-90",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
+      "source": "python-flint 384-bit arb vs mpmath 100-dps cross-check"
+    },
+    {
+      "name": "All Wave 23 Inami-Lim sandwich, Grossman-Nir, KOTO, and B -> X_s gamma checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge.wave23_rare_kaon_and_bsgamma_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 24,
+  "computation": "rare-kaon-kpinunu-and-bsgamma-bridge",
+  "scriptFile": "rare_kaon_kpinunu_and_bsgamma_bridge_probe.py",
+  "scriptHash": "4706553fa14e",
+  "scriptCommitSha": "e6d5c760006674ba38e56c5569250ff3cb77ce79",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/rare_kaon_kpinunu_and_bsgamma_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/rare_kaon_kpinunu_and_bsgamma_bridge_probe.py"
+  },
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 23 Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, Grossman-Nir bound) & Radiative Penguin B -> X_s gamma (free_parameters = 0, selected = 'none'): certifies exact Inami-Lim X_0(x_t) = 1.4898, D_0'(x_t) = 0.3755, E_0'(x_t) = 0.1898 with Stage-T2 rational sandwiches, golden kaon rates across all 6 Bring-curve CKM arms (Stage 3D BR(K+) = 8.56e-11 = -1.48 sigma NA62 2024; BR(K_L) = 3.09e-11 << KOTO), exact Grossman-Nir bound, and radiative B -> X_s gamma (LO 3.27e-4 = -1.16 sigma, NLO-est 3.44e-4 = -0.26 sigma HFLAV 2024).",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "free_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Wave 23 — Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, Grossman-Nir) & B -> X_s gamma",
+      "free_parameters": 0,
+      "selected": "none",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/RareKaonKPiNuNuAndBSGammaBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md"
+    },
+    "qou_zero_fit_loop_and_rg_inputs_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "G_F_sigma_minus1_GeV_inv2_85dps": "0.00001166378768165458190962393494452749864114624860104605163936170357439245120313019899607",
+      "M_W_2L_acfw_GeV_85dps": "80.3552604569621583738183768336207470827946963607904957762673104853111324279637355709",
+      "alpha_em_inv_form_c_85dps": "137.035999173755134075588982038351173996486152140171493508957705383780596421269843484",
+      "m_t_msbar_GeV_85dps": "163.4125378739320745536184921851378327726412798859666863612147546022009519612575769394",
+      "m_b_msbar_GeV_85dps": "4.09656142026580568866372103112577640338433649765315438392207155646878880750656106114",
+      "m_c_msbar_GeV_85dps": "1.275709391048190985487589194599639502390056457640078334524527054666857487970600940504",
+      "x_t_85dps": "4.135634250909897482345629183384895032214780207258134133741107636025232024028639034925",
+      "alpha_s_MW_85dps": "0.1199587775564167931669194548936248403633662443456953929947316652819699014026047744775",
+      "alpha_s_mb_85dps": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "eta_qcd_MW_over_mb_85dps": "0.5362221967600656819972769219275089374570164796788707391689445778029513010468426193023",
+      "inami_lim_X0_xt_85dps": "1.48976750559617127577955610090348831998164637799529331695742751245290346132348247537",
+      "inami_lim_D0p_xt_85dps": "0.375504260243350098844264069249020187687506601261052430377860380360960193157578526459",
+      "inami_lim_E0p_xt_85dps": "0.1897983438861559179516960554632969479572109653010934055514283910973617951807011591904",
+      "stage_t2_rational_sandwiches_certified": true
+    },
+    "rare_kaon_kpinunu_arms": {
+      "selected": "none",
+      "N_nu_active": 3,
+      "grossman_nir_kappa_GN": "4.32576",
+      "all_arms_satisfy_grossman_nir": true,
+      "all_arms_below_koto_bound": true,
+      "max_grossman_nir_deficit_residual": "0.0",
+      "arms": [
+        {
+          "arm_id": "stage2_wave14_jm_h5_unframed",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.00000000006640237741559200601113189443590361988039689924182834512091039702931323143965707640713",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-2.11992",
+          "BR_KL_to_pi0_nunubar_85dps": "0.00000000002613424665295005363764628222611527096432982335538413462685974025347246208740607880503",
+          "grossman_nir_saturation_ratio": "0.0909839",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "1.75213377922e-101"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_framed_ad",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.00000000007413110263003778886558418160092651995554512390571008482741103515262340711665151254225",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-1.8623",
+          "BR_KL_to_pi0_nunubar_85dps": "0.00000000002509299875679565783328913982682090556653083757133514054529603643499865403521221471037",
+          "grossman_nir_saturation_ratio": "0.078251",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "4.43988996112e-101"
+        },
+        {
+          "arm_id": "stage3_wave15_asym_iwahori_ad",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.00000000007390457502170682535750335270493903340960270270907428490413837605090957985880719334798",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-1.86985",
+          "BR_KL_to_pi0_nunubar_85dps": "0.0000000000251198221567052749262293509636087147489378910519482401293087753828990365164980346062",
+          "grossman_nir_saturation_ratio": "0.0785748",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "3.30884354786e-101"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_down_sector",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.00000000007627169500232950927329385973473996907824417718921380810450085371278351192498827436718",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-1.79094",
+          "BR_KL_to_pi0_nunubar_85dps": "0.00000000002743416710167747114049436803125126648912271109033615930819349490104515460567142875393",
+          "grossman_nir_saturation_ratio": "0.0831508",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "3.77155999245e-101"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_down_and_cu",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.0000000000856164264928742287912540776098682945206280632964787782647861379679023854340858859071",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-1.47945",
+          "BR_KL_to_pi0_nunubar_85dps": "0.00000000003091819380882015997834696443295019396525651696185744135740418507287075282898795160646",
+          "grossman_nir_saturation_ratio": "0.0834824",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "9.89467089251e-102"
+        },
+        {
+          "arm_id": "stage3_wave15_p7_chiral_non_n40",
+          "BR_Kplus_to_piplus_nunubar_85dps": "0.00000000007410685427261833038706548843313381395419808830423125794352744461525857593201750859976",
+          "BR_Kplus_pull_sigma_vs_na62_2024": "-1.8631",
+          "BR_KL_to_pi0_nunubar_85dps": "0.00000000002509586090810510288349269601629730447465466814060997736369903716708859285693411690528",
+          "grossman_nir_saturation_ratio": "0.0782856",
+          "grossman_nir_deficit_res": "0.0",
+          "flint_vs_mpmath_max_diff": "1.32718533231e-101"
+        }
+      ]
+    },
+    "radiative_b_to_xs_gamma": {
+      "selected": "none",
+      "C7_0_MW_85dps": "-0.1877521301216750494221320346245100938437533006305262151889301901804800965787892632295",
+      "C8_0_MW_85dps": "-0.09489917194307795897584802773164847397860548265054670277571419554868089759035057959518",
+      "C7_eff_LO_mb_85dps": "-0.3160754603425864393278459473673404224930807162643428999623828949464440636981442377413",
+      "qcd_rg_constructive_enhancement": true,
+      "z_mc_over_mb_sq_85dps": "0.09697606634495770616370192585259980180541822925746591566941101163923841891498900298468",
+      "semileptonic_f_z_85dps": "0.4947162469022905263242435771460735369081416683730507278187790439426461807847839627912",
+      "semileptonic_kappa_z_85dps": "0.8855902188830441029336957019601540686436130571882350741649029723387020407024391432971",
+      "ckm_Vts_Vtb_over_Vcb_sq_stage3A_85dps": "0.9659106731444534874302748198013337629300310416290781914611124211040860865009356317095",
+      "BR_B_to_Xs_gamma_LO_85dps": "0.0003269232845417419371883396638945401680840159630028991974492332319018490810396481637664",
+      "BR_B_to_Xs_gamma_LO_pull_sigma_hflav24": "-1.16193",
+      "BR_B_to_Xs_gamma_NLO_est_85dps": "0.0003443832945437187461960721327848565561489915377354894609092988725304812654548488152225",
+      "BR_B_to_Xs_gamma_NLO_pull_sigma_hflav24": "-0.242984",
+      "A_CP_SM_scale_pct": "0.534335"
+    },
+    "comparison_boundary_experimental": {
+      "N_nu_active": "3.0",
+      "lambda_ref_ms07": "0.225",
+      "kappa_plus_0_ms07": "5.173e-11",
+      "kappa_L_0_ms07": "2.231e-10",
+      "delta_EM_kp": "-0.003",
+      "eta_X_bgs11": "0.994",
+      "P_c_nnlo_plus_ld": "0.404",
+      "br_kp_na62_2024": "1.3e-10",
+      "br_kp_na62_err_hi": "3.3e-11",
+      "br_kp_na62_err_lo": "3.0e-11",
+      "br_kl_koto_upper_90cl": "2.0e-9",
+      "br_sl_pdg24": "0.1065",
+      "cabibbo_maiani_g_z": "2.41",
+      "br_bsg_hflav24": "0.000349",
+      "br_bsg_hflav24_err": "1.9e-5",
+      "acp_bsg_hflav24_pct": "1.5",
+      "acp_bsg_hflav24_err_pct": "1.1"
+    },
+    "flint_384bit_vs_mpmath_crosscheck": {
+      "flint_prec_bits": 384,
+      "max_abs_diff_overall": "4.02700504078e-90"
+    },
+    "elapsed_ms": 25
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
