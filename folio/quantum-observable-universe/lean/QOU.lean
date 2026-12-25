@@ -11086,8 +11086,6 @@ import QOU.Transcendental.Representations.SU2Group.ClebschGordan
 import QOU.Transcendental.Representations.SU2Group.ExistsIsoSpinRep
 import QOU.Transcendental.Representations.SU2Group.SpinLabels
 import QOU.Transcendental.Representations.SU2Group.SpinRepContinuous
-import QOU.Transcendental.Representations.SU2Group.SpinRepIrreducible
-import QOU.Transcendental.Representations.SU2Group.Sym2Adjoint
 import QOU.Transcendental.Representations.SU2Irreducibles
 import QOU.Transcendental.Representations.SU2Irreducibles.Alg
 import QOU.Transcendental.Representations.SU2Irreducibles.Coeff
