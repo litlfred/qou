@@ -49,7 +49,7 @@ theorem zeroMode_iff (q : Rˣ) (φ : ℕ → R) :
     | succ n ih =>
       have e : φ (n + 1) = ((q⁻¹ : Rˣ) : R) ^ 2 * φ n := by
         have := congrArg (fun t => ((q⁻¹ : Rˣ) : R) * t) (h n)
-        simp only at this
+        (try simp only at this)
         rw [← mul_assoc, hq, one_mul] at this
         rw [this]; ring
       rw [e, ih]; ring

@@ -240,13 +240,13 @@ section TypeA
 
 open QOU.Hecke.SymmetricCoxeter (permCoxeterSystem An_val)
 
-/-- Far commutation and the braid relation of neighbours are the braid relations of type `Aₙ`. -/
+/-- Far commutation and the braid relation of neighbours are the braid relations of type `CoxeterMatrix.A`. -/
 theorem isBraidFamily_typeA {A : Type*} [Monoid A] {n : ℕ} {a : Fin n → A}
     (hcomm : ∀ i j : Fin n, (i : ℕ) + 2 ≤ j → a i * a j = a j * a i)
     (hbraid : ∀ i j : Fin n, (i : ℕ) + 1 = j → a i * a j * a i = a j * a i * a j) :
-    IsBraidFamily (CoxeterMatrix.Aₙ n) a := by
+    IsBraidFamily (CoxeterMatrix.A n) a := by
   intro i j
-  rw [(CoxeterMatrix.Aₙ n).symmetric j i, An_val]
+  rw [(CoxeterMatrix.A n).symmetric j i, An_val]
   split_ifs with h1 h2
   · rw [Fin.ext h1]
   · simp only [altProd, mul_one, ← mul_assoc]
@@ -264,7 +264,7 @@ variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 Hecke relation `g² = z g + 1`, congruent to each other and of square `1` modulo `I`, are conjugate by
 a unit congruent to `1`, when `(n + 1)!` is a unit. -/
 theorem exists_conj_of_congr_typeA {n : ℕ} {z : K} {a b : Fin n → A}
-    (hA : IsBraidFamily (CoxeterMatrix.Aₙ n) a) (hB : IsBraidFamily (CoxeterMatrix.Aₙ n) b)
+    (hA : IsBraidFamily (CoxeterMatrix.A n) a) (hB : IsBraidFamily (CoxeterMatrix.A n) b)
     (ha : ∀ i, a i * a i = z • a i + 1) (hb : ∀ i, b i * b i = z • b i + 1)
     (I : Ideal A) [I.IsTwoSided] (hI : ∀ x ∈ I, IsUnit (1 + x)) (hab : ∀ i, a i - b i ∈ I)
     (hsq : ∀ i, a i * a i - 1 ∈ I) (hn : IsUnit ((n + 1).factorial : K)) :

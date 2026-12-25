@@ -152,7 +152,7 @@ theorem u_zpow_not_mem (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (algebraMa
       Units.val_one]
   rw [← map_one (algebraMap O K)] at h1
   have h2 := hinj h1
-  exact hϖ ((isUnit_pow_iff (by omega)).1 (isUnit_of_mul_eq_one_right _ _ h2))
+  exact hϖ ((isUnit_pow_iff (by omega)).1 (IsUnit.of_mul_eq_one_right (b := _) _ h2))
 
 omit [IsLocalRing O] in
 theorem std_mono (hN : 0 < N) {a b : ℤ} (hab : a ≤ b) : std K N ϖ a ≤ std K N ϖ b := by

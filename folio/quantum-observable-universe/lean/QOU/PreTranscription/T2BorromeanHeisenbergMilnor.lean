@@ -94,7 +94,7 @@ theorem f2ToHeis_xy (w : FreeGroup (Fin 2)) :
     (f2ToHeis w).x = Multiplicative.toAdd (expSum 0 w) ∧
     (f2ToHeis w).y = Multiplicative.toAdd (expSum 1 w) := by
   induction w using FreeGroup.induction_on with
-  | C1 => simp
+  | one => simp
   | of i =>
     match i with
     | 0 => simp [f2ToHeis, expSum, genHeis]

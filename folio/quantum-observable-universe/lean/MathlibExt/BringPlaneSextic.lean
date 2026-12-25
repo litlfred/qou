@@ -236,7 +236,7 @@ include hz
 theorem ell_rot (x y : Fin 5) (v : Fin 3 → K) :
     ell z (finRotate 5 x) (finRotate 5 y) (rotFun z v) = ell z x y v := by
   have h5 := pow_five hz
-  fin_cases x <;> fin_cases y <;> simp [ell, twist, rotFun, finRotate_succ_apply] <;> grind
+  fin_cases x <;> fin_cases y <;> simp [ell, twist, rotFun, finRotate_apply] <;> grind
 
 theorem ell_flip (x y : Fin 5) (v : Fin 3 → K) :
     ell z (flipPerm x) (flipPerm y) (flipFun z v) = (1 + 2 * (z + z ^ 4)) * ell z x y v := by
@@ -250,7 +250,7 @@ theorem ell_flip (x y : Fin 5) (v : Fin 3 → K) :
 theorem toBring_rot (k : Fin 5) (v : Fin 3 → K) :
     toBring z (rotFun z v) (finRotate 5 k) = toBring z v k := by
   have h5 := pow_five hz
-  fin_cases k <;> simp [toBring, ofCubics, cubics, rotFun, finRotate_succ_apply] <;> grind
+  fin_cases k <;> simp [toBring, ofCubics, cubics, rotFun, finRotate_apply] <;> grind
 
 theorem toBring_flip (k : Fin 5) (v : Fin 3 → K) :
     toBring z (flipFun z v) (flipPerm k) = 5 * (1 + 2 * (z + z ^ 4)) * toBring z v k := by

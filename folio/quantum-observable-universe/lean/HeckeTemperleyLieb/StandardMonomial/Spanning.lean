@@ -64,7 +64,7 @@ theorem good_univ [CharZero K] {ks : List ℕ} (hk : ∀ k ∈ ks, 0 < k ∧ k �
   -- the shape with sorted column lengths
   let ls := ks.insertionSort (· ≥ ·)
   have hperm : ks.Perm ls := (List.perm_insertionSort _ _).symm
-  have hsort : ls.Pairwise (· ≥ ·) := List.sorted_insertionSort _ _
+  have hsort : ls.Pairwise (· ≥ ·) := List.pairwise_insertionSort _ _
   obtain ⟨μ, hμ⟩ := exists_cols hsort fun k h => (hk k (hperm.mem_iff.2 h)).1
   have hμn : μ.colLen 0 ≤ n + 1 := by
     rcases Nat.eq_zero_or_pos (μ.rowLen 0) with h0 | h0

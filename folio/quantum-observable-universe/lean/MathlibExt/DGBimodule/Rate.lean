@@ -2,6 +2,7 @@ import Mathlib.Data.ENat.Basic
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Ring.WithTop
 
 /-!
 # Polynomial growth, without logarithms

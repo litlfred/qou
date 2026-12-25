@@ -44,7 +44,7 @@ theorem castSucc_ne_succ' (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_l
 
 /-- The two sides of a braid move give the same operator. -/
 theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
-    demWord (altWord i j ((Aₙ n) i j)) f = demWord (altWord j i ((Aₙ n) j i)) f := by
+    demWord (altWord i j ((CoxeterMatrix.A n) i j)) f = demWord (altWord j i ((CoxeterMatrix.A n) j i)) f := by
   have key : ∀ {i j : Fin n}, (i : ℕ) + 1 = j → ∀ f : MvPolynomial (Fin (n + 1)) ℤ,
       dem i.castSucc i.succ (dem j.castSucc j.succ (dem i.castSucc i.succ f)) =
         dem j.castSucc j.succ (dem i.castSucc i.succ (dem j.castSucc j.succ f)) := by
@@ -56,17 +56,17 @@ theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     have h2 : i.castSucc ≠ j.succ := fun h => by
       have := congrArg Fin.val h; simp only [Fin.val_succ, Fin.coe_castSucc] at this; omega
     exact dem_braid (castSucc_ne_succ' i) h2 h1 f
-  rw [(Aₙ n).symmetric j i]
+  rw [(CoxeterMatrix.A n).symmetric j i]
   by_cases hij : i = j
   · rw [hij]
   by_cases hadj : (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j
-  · have h3 : (Aₙ n) i j = 3 := by simp [Aₙ, hij, hadj]
+  · have h3 : (CoxeterMatrix.A n) i j = 3 := by simp [CoxeterMatrix.A, hij, hadj]
     rw [h3]
     simp only [altWord_succ, altWord_zero, demWord]
     rcases hadj with h | h
     · exact (key h f).symm
     · exact key h f
-  · have h2 : (Aₙ n) i j = 2 := by simp [Aₙ, hij, hadj]
+  · have h2 : (CoxeterMatrix.A n) i j = 2 := by simp [CoxeterMatrix.A, hij, hadj]
     rw [h2]
     simp only [altWord_succ, altWord_zero, demWord]
     push_neg at hadj
@@ -78,7 +78,7 @@ theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
         omega
 
 theorem demWord_eq_of_braidEquiv {u v : List (Fin n)}
-    (h : BraidEquiv (fun a b => (Aₙ n) a b) u v) (f : MvPolynomial (Fin (n + 1)) ℤ) :
+    (h : BraidEquiv (fun a b => (CoxeterMatrix.A n) a b) u v) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     demWord u f = demWord v f := by
   induction h with
   | refl => rfl

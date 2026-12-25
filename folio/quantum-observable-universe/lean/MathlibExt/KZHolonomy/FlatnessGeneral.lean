@@ -181,7 +181,7 @@ theorem diag_sum_zero (hΩ : FourT Ω) (hw : Arnold x y) (h6 : IsSMulRegular R (
   have h3 : T + T + T = 0 := by
     have e1 := sum_cyc (fun a b d => coefW x y a b d • K Ω a b d)
     have e2 := sum_cyc (fun a b d => coefW x y b d a • K Ω b d a)
-    simp only at e1 e2
+    (try simp only at e1 e2)
     calc T + T + T
         = ∑ a, ∑ b, ∑ d, coefW x y a b d • K Ω a b d +
             ∑ a, ∑ b, ∑ d, coefW x y b d a • K Ω b d a +

@@ -237,7 +237,7 @@ theorem exists_Tw :
   QOU.IwahoriHecke.TwMatsumoto.exists_Tw_of_matsumoto cs q
     (fun _ _ hu hv huv => matsumoto' cs hu hv huv)
 
-/-! ## Type `Aₙ`: a concrete instantiation
+/-! ## Type `CoxeterMatrix.A`: a concrete instantiation
 
 Nothing above is conditional any more, so this section is no longer discharging a hypothesis — it
 names the type-`A` specialisation the rest of the corpus cites, and exhibits a group carrying it.

@@ -255,31 +255,31 @@ include h
 /-- The two sides of a braid relation differ by an element of `pol`, and by nothing if they are
 one letter long. -/
 theorem altWord_sub_mem (i j : Fin N) :
-    ψw ψ (altWord i j (CoxeterMatrix.Aₙ N i j)) - ψw ψ (altWord j i (CoxeterMatrix.Aₙ N j i)) ∈
-      pol k (N + 1) e y ∧ (CoxeterMatrix.Aₙ N i j ≤ 1 →
-        ψw ψ (altWord i j (CoxeterMatrix.Aₙ N i j)) =
-          ψw ψ (altWord j i (CoxeterMatrix.Aₙ N j i))) := by
+    ψw ψ (altWord i j (CoxeterMatrix.A N i j)) - ψw ψ (altWord j i (CoxeterMatrix.A N j i)) ∈
+      pol k (N + 1) e y ∧ (CoxeterMatrix.A N i j ≤ 1 →
+        ψw ψ (altWord i j (CoxeterMatrix.A N i j)) =
+          ψw ψ (altWord j i (CoxeterMatrix.A N j i))) := by
   have hj := j.2
   have hi := i.2
   by_cases hij : i = j
   · subst hij; exact ⟨by rw [sub_self]; exact Subalgebra.zero_mem _, fun _ => rfl⟩
   by_cases h1 : (j : ℕ) + 1 = i
-  · have e1 : CoxeterMatrix.Aₙ N i j = 3 := by simp [CoxeterMatrix.Aₙ, hij, h1]
-    have e2 : CoxeterMatrix.Aₙ N j i = 3 := by simp [CoxeterMatrix.Aₙ, Ne.symm hij, h1]
+  · have e1 : CoxeterMatrix.A N i j = 3 := by simp [CoxeterMatrix.A, hij, h1]
+    have e2 : CoxeterMatrix.A N j i = 3 := by simp [CoxeterMatrix.A, Ne.symm hij, h1]
     rw [e1, e2]
     refine ⟨?_, by omega⟩
     have h2 := ψ_braid_mem h (r := j) (by omega)
     simpa [ψw, altWord, ← h1, mul_assoc] using h2
   by_cases h2 : (i : ℕ) + 1 = j
-  · have e1 : CoxeterMatrix.Aₙ N i j = 3 := by simp [CoxeterMatrix.Aₙ, hij, h2]
-    have e2 : CoxeterMatrix.Aₙ N j i = 3 := by simp [CoxeterMatrix.Aₙ, Ne.symm hij, h2]
+  · have e1 : CoxeterMatrix.A N i j = 3 := by simp [CoxeterMatrix.A, hij, h2]
+    have e2 : CoxeterMatrix.A N j i = 3 := by simp [CoxeterMatrix.A, Ne.symm hij, h2]
     rw [e1, e2]
     refine ⟨?_, by omega⟩
     have h3 := Subalgebra.neg_mem _ (ψ_braid_mem h (r := i) (by omega))
     simpa [ψw, altWord, ← h2, mul_assoc] using h3
   · have hne : (i : ℕ) ≠ j := fun he => hij (Fin.ext he)
-    have e1 : CoxeterMatrix.Aₙ N i j = 2 := by simp [CoxeterMatrix.Aₙ, hij, h1, h2]
-    have e2 : CoxeterMatrix.Aₙ N j i = 2 := by simp [CoxeterMatrix.Aₙ, Ne.symm hij, h1, h2]
+    have e1 : CoxeterMatrix.A N i j = 2 := by simp [CoxeterMatrix.A, hij, h1, h2]
+    have e2 : CoxeterMatrix.A N j i = 2 := by simp [CoxeterMatrix.A, Ne.symm hij, h1, h2]
     rw [e1, e2]
     have h3 : ψ i * ψ j = ψ j * ψ i := by
       rcases lt_or_gt_of_ne hne with h4 | h4
@@ -290,20 +290,20 @@ theorem altWord_sub_mem (i j : Fin N) :
 
 /-- **Braid moves** change a product of crossings by terms with fewer crossings. -/
 theorem braidEquiv_sub_mem {L L' : List (Fin N)}
-    (hL : BraidEquiv (fun a b => CoxeterMatrix.Aₙ N a b) L L') {m : ℕ} (hm : L.length ≤ m + 1) :
+    (hL : BraidEquiv (fun a b => CoxeterMatrix.A N a b) L L') {m : ℕ} (hm : L.length ≤ m + 1) :
     ψw ψ L - ψw ψ L' ∈ filt k (N + 1) e y ψ m := by
-  have hsymm : ∀ i j, CoxeterMatrix.Aₙ N i j = CoxeterMatrix.Aₙ N j i := fun i j =>
-    (CoxeterMatrix.Aₙ N).symmetric i j
+  have hsymm : ∀ i j, CoxeterMatrix.A N i j = CoxeterMatrix.A N j i := fun i j =>
+    (CoxeterMatrix.A N).symmetric i j
   induction hL with
   | refl => rw [sub_self]; exact Submodule.zero_mem _
   | tail h1 h2 ih =>
-    have hlen := braidEquiv_length_eq (M := fun a b => CoxeterMatrix.Aₙ N a b) hsymm h1
+    have hlen := braidEquiv_length_eq (M := fun a b => CoxeterMatrix.A N a b) hsymm h1
     rw [← sub_add_sub_cancel]
     refine Submodule.add_mem _ ih ?_
     obtain ⟨l₁, l₂, i, j⟩ := h2
     obtain ⟨h3, h4⟩ := altWord_sub_mem h i j
     rw [ψw_append, ψw_append, ψw_append, ψw_append, ← sub_mul, ← mul_sub, mul_assoc]
-    by_cases hM : CoxeterMatrix.Aₙ N i j ≤ 1
+    by_cases hM : CoxeterMatrix.A N i j ≤ 1
     · rw [h4 hM, sub_self, zero_mul, mul_zero]; exact Submodule.zero_mem _
     · refine filt_mono ?_ (word_mul_filt (val_lt l₁) (pol_mul_word h (val_lt l₂) h3))
       rw [hlen] at hm

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 set_option linter.unusedSimpArgs false
 
 /-!
-# QOU.Hecke.SymmetricCoxeter — `S_{n+1}` and the type-`Aₙ` Coxeter group
+# QOU.Hecke.SymmetricCoxeter — `S_{n+1}` and the type-`CoxeterMatrix.A` Coxeter group
 
 The first brick of the `T_w` basis programme (beans `qou-lrz1` / `qou-twwf`).
 The `T_w` basis of `H_n(q)` is what `det(Gram)` must be stated against, and it is
@@ -36,14 +36,14 @@ surjective half of that bridge.
 * `swap_braid_pow_three` / `swap_disjoint_pow_two` — the two transposition
   identities, over any `DecidableEq` type.
 * `s n i` — the `i`-th adjacent transposition of `S_{n+1}`.
-* `s_rel` — **the adjacent transpositions satisfy every type-`Aₙ` Coxeter
+* `s_rel` — **the adjacent transpositions satisfy every type-`CoxeterMatrix.A` Coxeter
   relation**, all three cases (`i = j`, adjacent, distant) against the actual
   `CoxeterMatrix.A` entries.
-* `toPerm : (Aₙ n).Group →* Equiv.Perm (Fin (n+1))` — the induced map, with
+* `toPerm : (CoxeterMatrix.A n).Group →* Equiv.Perm (Fin (n+1))` — the induced map, with
   `toPerm_simple`.
 * `toPerm_surjective` — surjective, via Mathlib's
   `Equiv.Perm.mclosure_swap_castSucc_succ`.
-* `incl` — the parabolic inclusion `W(Aₙ) →* W(A_{n+1})`.
+* `incl` — the parabolic inclusion `W(CoxeterMatrix.A) →* W(A_{n+1})`.
 * An **`ℕ`-indexed generator layer** (`gen`) with all three relation families
   restated arithmetically: `gen_mul_self`, `gen_comm`, `gen_braid`.  These are
   the working form for the order-bound induction, whose index side conditions
@@ -51,22 +51,22 @@ surjective half of that bridge.
 
 ## The bridge is COMPLETE
 
-`permCoxeterSystem n : CoxeterSystem (Aₙ n) (Equiv.Perm (Fin (n+1)))`, together
+`permCoxeterSystem n : CoxeterSystem (CoxeterMatrix.A n) (Equiv.Perm (Fin (n+1)))`, together
 with the `IsCoxeterGroup (Equiv.Perm (Fin (n+1)))` instance.  **`S_{n+1}` is the
-Coxeter group of type `Aₙ`, formalized.**
+Coxeter group of type `CoxeterMatrix.A`, formalized.**
 
 The route, in order:
 
-1. `s_rel` — the adjacent transpositions satisfy every type-`Aₙ` relation, so
-   `toPerm : (Aₙ n).Group →* S_{n+1}` exists.
+1. `s_rel` — the adjacent transpositions satisfy every type-`CoxeterMatrix.A` relation, so
+   `toPerm : (CoxeterMatrix.A n).Group →* S_{n+1}` exists.
 2. `toPerm_surjective` — via `Equiv.Perm.mclosure_swap_castSucc_succ`.
-3. `inCosets_all` — every element of `W(Aₙ (n+1))` lies in one of `n+2`
+3. `inCosets_all` — every element of `W(CoxeterMatrix.A (n+1))` lies in one of `n+2`
    parabolic cosets `H · t_k`, by `simple_induction_right` over the four closure
    cases.
 4. `cover_surjective`, `finiteAn`, `card_An_le` — the cover becomes a surjection
-   `W(Aₙ n) × Fin (n+2) ↠ W(Aₙ (n+1))`, giving finiteness from the trivial
-   `W(Aₙ 0)` and the bound `|W(Aₙ n)| ≤ (n+1)!`.
-5. `toPerm_bijective` — `(n+1)! ≥ |W(Aₙ n)| ≥ |S_{n+1}| = (n+1)!` squeezes, so
+   `W(CoxeterMatrix.A n) × Fin (n+2) ↠ W(CoxeterMatrix.A (n+1))`, giving finiteness from the trivial
+   `W(CoxeterMatrix.A 0)` and the bound `|W(CoxeterMatrix.A n)| ≤ (n+1)!`.
+5. `toPerm_bijective` — `(n+1)! ≥ |W(CoxeterMatrix.A n)| ≥ |S_{n+1}| = (n+1)!` squeezes, so
    the surjection is a bijection.
 
 **Mathlib does not have this.**  Measured before starting: the only
@@ -89,7 +89,7 @@ namespace QOU.Hecke.SymmetricCoxeter
 open CoxeterMatrix
 
 /-- Mathlib renamed `CoxeterMatrix.A` to `CoxeterMatrix.A`; keep the old spelling locally. -/
-local notation "Aₙ" => CoxeterMatrix.A
+local notation "CoxeterMatrix.A" => CoxeterMatrix.A
 
 variable {α : Type*} [DecidableEq α]
 
@@ -147,12 +147,12 @@ theorem pow_three_swap {G : Type*} [Group G] (x y : G) (h : (y * x) ^ 3 = 1) :
 theorem s_mul_self (n : ℕ) (i : Fin n) : s n i * s n i = 1 := by
   simp [s, Equiv.swap_mul_self]
 
-/-- **The adjacent transpositions satisfy the type-`Aₙ` Coxeter relations.** -/
-theorem s_rel (n : ℕ) (i j : Fin n) : (s n i * s n j) ^ (Aₙ n i j) = 1 := by
+/-- **The adjacent transpositions satisfy the type-`CoxeterMatrix.A` Coxeter relations.** -/
+theorem s_rel (n : ℕ) (i j : Fin n) : (s n i * s n j) ^ (CoxeterMatrix.A n i j) = 1 := by
   by_cases hij : i = j
   · subst hij
     simp [CoxeterMatrix.A, s_mul_self]
-  · have hAd : Aₙ n i j = if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2 := by
+  · have hAd : CoxeterMatrix.A n i j = if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2 := by
       simp [CoxeterMatrix.A, hij]
     by_cases hadj : (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j
     · rw [hAd, if_pos hadj]
@@ -177,14 +177,14 @@ theorem s_rel (n : ℕ) (i j : Fin n) : (s n i * s n j) ^ (Aₙ n i j) = 1 := by
         (by simp [Fin.ext_iff]; try omega) (by simp [Fin.ext_iff]; try omega)
 
 
-/-- **The canonical map from the type-`Aₙ` Coxeter group to `S_{n+1}`.** -/
-def toPerm (n : ℕ) : (Aₙ n).Group →* Equiv.Perm (Fin (n + 1)) :=
+/-- **The canonical map from the type-`CoxeterMatrix.A` Coxeter group to `S_{n+1}`.** -/
+def toPerm (n : ℕ) : (CoxeterMatrix.A n).Group →* Equiv.Perm (Fin (n + 1)) :=
   PresentedGroup.toGroup (f := s n) (by
     rintro r ⟨⟨i, j⟩, rfl⟩
     simpa [CoxeterMatrix.relation] using s_rel n i j)
 
 @[simp] theorem toPerm_simple (n : ℕ) (i : Fin n) :
-    toPerm n (CoxeterMatrix.simple (Aₙ n) i) = s n i := by
+    toPerm n (CoxeterMatrix.simple (CoxeterMatrix.A n) i) = s n i := by
   exact PresentedGroup.toGroup.of _
 
 
@@ -196,7 +196,7 @@ theorem toPerm_surjective (n : ℕ) : Function.Surjective (toPerm n) := by
     rw [Equiv.Perm.mclosure_swap_castSucc_succ]; exact Submonoid.mem_top g
   induction hg using Submonoid.closure_induction with
   | mem x hx => obtain ⟨i, rfl⟩ := hx
-                exact ⟨CoxeterMatrix.simple (Aₙ n) i, toPerm_simple n i⟩
+                exact ⟨CoxeterMatrix.simple (CoxeterMatrix.A n) i, toPerm_simple n i⟩
   | one => exact ⟨1, map_one _⟩
   | mul x y _ _ hx hy =>
       obtain ⟨a, rfl⟩ := hx; obtain ⟨b, rfl⟩ := hy
@@ -204,33 +204,33 @@ theorem toPerm_surjective (n : ℕ) : Function.Surjective (toPerm n) := by
 
 /-! ### The parabolic inclusion
 
-The order-bound route to injectivity (`|W(Aₙ)| ≤ (n+1)!` by induction) needs the
+The order-bound route to injectivity (`|W(CoxeterMatrix.A)| ≤ (n+1)!` by induction) needs the
 smaller presented group to sit inside the larger one.  That map is built here;
 the induction itself is not done — see the header. -/
 
-/-- The `Aₙ` matrix entries depend only on the underlying naturals, so the
+/-- The `CoxeterMatrix.A` matrix entries depend only on the underlying naturals, so the
     inclusion `Fin n ↪ Fin (n+1)` preserves them. -/
 theorem An_castSucc (n : ℕ) (i j : Fin n) :
-    Aₙ (n + 1) i.castSucc j.castSucc = Aₙ n i j := by
+    CoxeterMatrix.A (n + 1) i.castSucc j.castSucc = CoxeterMatrix.A n i j := by
   simp only [CoxeterMatrix.A, Matrix.of_apply]
   by_cases h : i = j
   · subst h; simp
   · have h' : i.castSucc ≠ j.castSucc := by simpa [Fin.ext_iff] using h
     simp [h, h']
 
-/-- The parabolic inclusion `W(Aₙ) →* W(A_{n+1})`. -/
-def incl (n : ℕ) : (Aₙ n).Group →* (Aₙ (n + 1)).Group :=
-  PresentedGroup.toGroup (f := fun i : Fin n => CoxeterMatrix.simple (Aₙ (n+1)) i.castSucc) (by
+/-- The parabolic inclusion `W(CoxeterMatrix.A) →* W(A_{n+1})`. -/
+def incl (n : ℕ) : (CoxeterMatrix.A n).Group →* (CoxeterMatrix.A (n + 1)).Group :=
+  PresentedGroup.toGroup (f := fun i : Fin n => CoxeterMatrix.simple (CoxeterMatrix.A (n+1)) i.castSucc) (by
     rintro r ⟨⟨i, j⟩, rfl⟩
     show (FreeGroup.lift fun i : Fin n =>
-      CoxeterMatrix.simple (Aₙ (n+1)) i.castSucc) (CoxeterMatrix.relation (Aₙ n) i j) = 1
+      CoxeterMatrix.simple (CoxeterMatrix.A (n+1)) i.castSucc) (CoxeterMatrix.relation (CoxeterMatrix.A n) i j) = 1
     have h : ((FreeGroup.lift fun i : Fin n =>
-        CoxeterMatrix.simple (Aₙ (n+1)) i.castSucc) (CoxeterMatrix.relation (Aₙ n) i j))
-        = (CoxeterMatrix.simple (Aₙ (n+1)) i.castSucc *
-           CoxeterMatrix.simple (Aₙ (n+1)) j.castSucc) ^ (Aₙ n i j) := by
+        CoxeterMatrix.simple (CoxeterMatrix.A (n+1)) i.castSucc) (CoxeterMatrix.relation (CoxeterMatrix.A n) i j))
+        = (CoxeterMatrix.simple (CoxeterMatrix.A (n+1)) i.castSucc *
+           CoxeterMatrix.simple (CoxeterMatrix.A (n+1)) j.castSucc) ^ (CoxeterMatrix.A n i j) := by
       simp [CoxeterMatrix.relation]
     rw [h, ← An_castSucc n i j]
-    exact (Aₙ (n+1)).toCoxeterSystem.simple_mul_simple_pow _ _)
+    exact (CoxeterMatrix.A (n+1)).toCoxeterSystem.simple_mul_simple_pow _ _)
 
 
 /-! ### An `ℕ`-indexed generator layer
@@ -244,17 +244,17 @@ Coxeter relation families in that form.  `comm_of_sq_one` and
 variable (N : ℕ)
 
 /-- `σ_j` as an `ℕ`-indexed generator, with junk value `1` out of range. -/
-noncomputable def gen (N : ℕ) (j : ℕ) : (Aₙ N).Group :=
-  if h : j < N then CoxeterMatrix.simple (Aₙ N) ⟨j, h⟩ else 1
+noncomputable def gen (N : ℕ) (j : ℕ) : (CoxeterMatrix.A N).Group :=
+  if h : j < N then CoxeterMatrix.simple (CoxeterMatrix.A N) ⟨j, h⟩ else 1
 
 theorem gen_mul_self (j : ℕ) : gen N j * gen N j = 1 := by
   unfold gen
   split
-  · exact (Aₙ N).toCoxeterSystem.simple_mul_simple_self _
+  · exact (CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_self _
   · simp
 
 theorem An_val (i j : Fin N) :
-    Aₙ N i j = if (i:ℕ) = j then 1 else (if (j:ℕ) + 1 = i ∨ (i:ℕ) + 1 = j then 3 else 2) := by
+    CoxeterMatrix.A N i j = if (i:ℕ) = j then 1 else (if (j:ℕ) + 1 = i ∨ (i:ℕ) + 1 = j then 3 else 2) := by
   simp only [CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff]
 
 /-- Two elements of order ≤ 2 whose product squares to 1 commute. -/
@@ -270,9 +270,9 @@ theorem gen_comm {i j : ℕ} (hij : i + 1 < j) : gen N i * gen N j = gen N j * g
   · by_cases hj : j < N
     · simp only [gen, dif_pos hi, dif_pos hj]
       refine comm_of_sq_one
-        ((Aₙ N).toCoxeterSystem.simple_mul_simple_self _)
-        ((Aₙ N).toCoxeterSystem.simple_mul_simple_self _) ?_
-      have hpow := (Aₙ N).toCoxeterSystem.simple_mul_simple_pow
+        ((CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_self _)
+        ((CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_self _) ?_
+      have hpow := (CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_pow
         (⟨i, hi⟩ : Fin N) (⟨j, hj⟩ : Fin N)
       rw [An_val] at hpow
       simp only [Fin.val_mk] at hpow
@@ -306,9 +306,9 @@ theorem gen_braid {j : ℕ} (hj : j + 1 < N) :
   have hj0 : j < N := by omega
   simp only [gen, dif_pos hj0, dif_pos hj]
   refine braid_of_pow_three
-    ((Aₙ N).toCoxeterSystem.simple_mul_simple_self _)
-    ((Aₙ N).toCoxeterSystem.simple_mul_simple_self _) ?_
-  have hpow := (Aₙ N).toCoxeterSystem.simple_mul_simple_pow
+    ((CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_self _)
+    ((CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_self _) ?_
+  have hpow := (CoxeterMatrix.A N).toCoxeterSystem.simple_mul_simple_pow
     (⟨j, hj0⟩ : Fin N) (⟨j + 1, hj⟩ : Fin N)
   rw [An_val] at hpow
   simp only [Fin.val_mk] at hpow
@@ -319,7 +319,7 @@ theorem gen_braid {j : ℕ} (hj : j + 1 < N) :
 
 /-! ### Descending runs and the four coset-closure cases
 
-The order bound is `|W(Aₙ N)| ≤ (N+1)·|W(Aₙ (N-1))|`, obtained by showing that
+The order bound is `|W(CoxeterMatrix.A N)| ≤ (N+1)·|W(CoxeterMatrix.A (N-1))|`, obtained by showing that
 the union of the `N+1` cosets `H · t_k` — where `H` is the parabolic `incl`
 image and `t_k = σ_{N-1} ⋯ σ_k` — is closed under right multiplication by every
 generator, hence is all of `W`.
@@ -339,7 +339,7 @@ run twice and combines the braid relation with `t_comm`, and the step case
 commutes `σ_k` past `σ_i` and applies the inductive hypothesis one rung up. -/
 
 /-- The descending run `t N k = σ_{N-1} σ_{N-2} ⋯ σ_k`, empty (`= 1`) when `k ≥ N`. -/
-noncomputable def t (N k : ℕ) : (Aₙ N).Group :=
+noncomputable def t (N k : ℕ) : (CoxeterMatrix.A N).Group :=
   (((List.range' k (N - k)).reverse).map (gen N)).prod
 
 @[simp] theorem t_self (N : ℕ) : t N N = 1 := by
@@ -430,32 +430,32 @@ theorem t_push {N : ℕ} (d : ℕ) : ∀ (k i : ℕ), i = k + 1 + d → i < N �
 /-! ### The parabolic coset cover
 
 `inCosets_all` is the structural heart of the order bound: **every** element of
-`W(Aₙ (n+1))` lies in one of the `n+2` cosets `H · t_k`, where `H` is the
+`W(CoxeterMatrix.A (n+1))` lies in one of the `n+2` cosets `H · t_k`, where `H` is the
 `incl`-image parabolic.  It is proved by `CoxeterSystem.simple_induction_right`,
 whose inductive step is exactly `inCosets_mul_gen` — which in turn is where the
 four closure cases above are consumed, one per branch of a trichotomy on `i` vs
 `k`.
 
 What this does **not** yet do is turn the cover into a cardinality statement.
-That needs the surjection `(Aₙ n).Group × Fin (n+2) → (Aₙ (n+1)).Group`, a
-finiteness induction anchored at the trivial `W(Aₙ 0)`, and then the comparison
+That needs the surjection `(CoxeterMatrix.A n).Group × Fin (n+2) → (CoxeterMatrix.A (n+1)).Group`, a
+finiteness induction anchored at the trivial `W(CoxeterMatrix.A 0)`, and then the comparison
 against `|S_{n+1}| = (n+1)!`. -/
 
 theorem incl_simple (n : ℕ) (i : Fin n) :
-    incl n (CoxeterMatrix.simple (Aₙ n) i) =
-      CoxeterMatrix.simple (Aₙ (n + 1)) i.castSucc :=
+    incl n (CoxeterMatrix.simple (CoxeterMatrix.A n) i) =
+      CoxeterMatrix.simple (CoxeterMatrix.A (n + 1)) i.castSucc :=
   PresentedGroup.toGroup.of _
 
 /-- The parabolic contains every generator of index `< n`. -/
 theorem gen_mem_incl_range {n i : ℕ} (hi : i < n) :
     gen (n + 1) i ∈ (incl n).range := by
-  refine ⟨CoxeterMatrix.simple (Aₙ n) ⟨i, hi⟩, ?_⟩
+  refine ⟨CoxeterMatrix.simple (CoxeterMatrix.A n) ⟨i, hi⟩, ?_⟩
   rw [incl_simple]
   simp only [gen, dif_pos (show i < n + 1 by omega)]
   rfl
 
 /-- Membership in the union of the `n+2` parabolic cosets `H · t_k`. -/
-def InCosets (n : ℕ) (x : (Aₙ (n + 1)).Group) : Prop :=
+def InCosets (n : ℕ) (x : (CoxeterMatrix.A (n + 1)).Group) : Prop :=
   ∃ k, k ≤ n + 1 ∧ ∃ h ∈ (incl n).range, x = h * t (n + 1) k
 
 theorem inCosets_one (n : ℕ) : InCosets n 1 :=
@@ -464,7 +464,7 @@ theorem inCosets_one (n : ℕ) : InCosets n 1 :=
 
 /-- **The coset union is closed under right multiplication by a generator.**
     This is where the four cases of the closure argument are consumed. -/
-theorem inCosets_mul_gen {n : ℕ} {x : (Aₙ (n + 1)).Group} (hx : InCosets n x)
+theorem inCosets_mul_gen {n : ℕ} {x : (CoxeterMatrix.A (n + 1)).Group} (hx : InCosets n x)
     {i : ℕ} (hi : i < n + 1) : InCosets n (x * gen (n + 1) i) := by
   obtain ⟨k, hkN, h, hh, rfl⟩ := hx
   rcases lt_trichotomy i k with hik | hik | hik
@@ -484,10 +484,10 @@ theorem inCosets_mul_gen {n : ℕ} {x : (Aₙ (n + 1)).Group} (hx : InCosets n x
         rw [mul_assoc, t_push (i - k - 1) k i (by omega) hi, ← mul_assoc]⟩
 
 /-- **Every element lies in one of the `n+2` parabolic cosets.** -/
-theorem inCosets_all (n : ℕ) (x : (Aₙ (n + 1)).Group) : InCosets n x := by
-  refine (Aₙ (n + 1)).toCoxeterSystem.simple_induction_right x (inCosets_one n) ?_
+theorem inCosets_all (n : ℕ) (x : (CoxeterMatrix.A (n + 1)).Group) : InCosets n x := by
+  refine (CoxeterMatrix.A (n + 1)).toCoxeterSystem.simple_induction_right x (inCosets_one n) ?_
   intro w j hw
-  have : (Aₙ (n + 1)).toCoxeterSystem.simple j = gen (n + 1) j := by
+  have : (CoxeterMatrix.A (n + 1)).toCoxeterSystem.simple j = gen (n + 1) j := by
     simp only [gen, dif_pos j.isLt]
     rfl
   rw [this]
@@ -497,30 +497,30 @@ theorem inCosets_all (n : ℕ) (x : (Aₙ (n + 1)).Group) : InCosets n x := by
 /-! ### The order bound, and the Coxeter system
 
 `cover_surjective` turns the coset cover into a surjection
-`W(Aₙ n) × Fin (n+2) ↠ W(Aₙ (n+1))`.  That gives finiteness by induction from
-the trivial `W(Aₙ 0)`, and the bound `|W(Aₙ n)| ≤ (n+1)!`.  Since `toPerm` is
+`W(CoxeterMatrix.A n) × Fin (n+2) ↠ W(CoxeterMatrix.A (n+1))`.  That gives finiteness by induction from
+the trivial `W(CoxeterMatrix.A 0)`, and the bound `|W(CoxeterMatrix.A n)| ≤ (n+1)!`.  Since `toPerm` is
 surjective onto `S_{n+1}`, whose order is exactly `(n+1)!`, the two cardinalities
 squeeze together and `toPerm` is **bijective**. -/
 
-/-- The coset cover, as a surjection from `W(Aₙ n) × Fin (n+2)`. -/
+/-- The coset cover, as a surjection from `W(CoxeterMatrix.A n) × Fin (n+2)`. -/
 theorem cover_surjective (n : ℕ) :
-    Function.Surjective (fun p : (Aₙ n).Group × Fin (n + 2) =>
+    Function.Surjective (fun p : (CoxeterMatrix.A n).Group × Fin (n + 2) =>
       incl n p.1 * t (n + 1) (p.2 : ℕ)) := by
   intro x
   obtain ⟨k, hk, h, ⟨a, rfl⟩, rfl⟩ := inCosets_all n x
   exact ⟨(a, ⟨k, by omega⟩), rfl⟩
 
 /-- `W(A₀)` is trivial: there are no generators. -/
-theorem eq_one_of_A0 (x : (Aₙ 0).Group) : x = 1 := by
-  refine (Aₙ 0).toCoxeterSystem.simple_induction (p := fun w => w = 1) x
+theorem eq_one_of_A0 (x : (CoxeterMatrix.A 0).Group) : x = 1 := by
+  refine (CoxeterMatrix.A 0).toCoxeterSystem.simple_induction (p := fun w => w = 1) x
     (fun i => i.elim0) rfl ?_
   intro w w' hw hw'
   rw [hw, hw', one_mul]
 
-instance : Subsingleton ((Aₙ 0).Group) :=
+instance : Subsingleton ((CoxeterMatrix.A 0).Group) :=
   ⟨fun a b => (eq_one_of_A0 a).trans (eq_one_of_A0 b).symm⟩
 
-instance finiteAn : ∀ n : ℕ, Finite ((Aₙ n).Group)
+instance finiteAn : ∀ n : ℕ, Finite ((CoxeterMatrix.A n).Group)
   | 0 => Finite.of_subsingleton
   | (n + 1) => by
       have := finiteAn n
@@ -528,10 +528,10 @@ instance finiteAn : ∀ n : ℕ, Finite ((Aₙ n).Group)
 
 open Nat
 
-/-- **The order bound: `|W(Aₙ n)| ≤ (n+1)!`.** -/
-theorem card_An_le : ∀ n : ℕ, Nat.card ((Aₙ n).Group) ≤ (n + 1)!
+/-- **The order bound: `|W(CoxeterMatrix.A n)| ≤ (n+1)!`.** -/
+theorem card_An_le : ∀ n : ℕ, Nat.card ((CoxeterMatrix.A n).Group) ≤ (n + 1)!
   | 0 => by
-      have h1 : Nat.card ((Aₙ 0).Group) = 1 :=
+      have h1 : Nat.card ((CoxeterMatrix.A 0).Group) = 1 :=
         Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
       rw [h1]
       norm_num [Nat.factorial]
@@ -539,8 +539,8 @@ theorem card_An_le : ∀ n : ℕ, Nat.card ((Aₙ n).Group) ≤ (n + 1)!
       have ih := card_An_le n
       have hs := Nat.card_le_card_of_surjective _ (cover_surjective n)
       simp only [Nat.card_prod, Nat.card_fin] at hs
-      calc Nat.card ((Aₙ (n + 1)).Group)
-          ≤ Nat.card ((Aₙ n).Group) * (n + 2) := hs
+      calc Nat.card ((CoxeterMatrix.A (n + 1)).Group)
+          ≤ Nat.card ((CoxeterMatrix.A n).Group) * (n + 2) := hs
         _ ≤ (n + 1)! * (n + 2) := Nat.mul_le_mul_right _ ih
         _ = (n + 1 + 1)! := by rw [Nat.factorial_succ (n + 1)]; ring
 
@@ -550,19 +550,19 @@ theorem card_perm_fin (n : ℕ) : Nat.card (Equiv.Perm (Fin (n + 1))) = (n + 1)!
 /-- **`toPerm` is bijective.** -/
 theorem toPerm_bijective (n : ℕ) : Function.Bijective (toPerm n) := by
   refine (Nat.bijective_iff_surjective_and_card _).mpr ⟨toPerm_surjective n, ?_⟩
-  have hle : Nat.card ((Aₙ n).Group) ≤ Nat.card (Equiv.Perm (Fin (n + 1))) := by
+  have hle : Nat.card ((CoxeterMatrix.A n).Group) ≤ Nat.card (Equiv.Perm (Fin (n + 1))) := by
     rw [card_perm_fin]; exact card_An_le n
-  have hge : Nat.card (Equiv.Perm (Fin (n + 1))) ≤ Nat.card ((Aₙ n).Group) :=
+  have hge : Nat.card (Equiv.Perm (Fin (n + 1))) ≤ Nat.card ((CoxeterMatrix.A n).Group) :=
     Nat.card_le_card_of_surjective _ (toPerm_surjective n)
   omega
 
-/-- **`S_{n+1}` is the Coxeter group of type `Aₙ`.** -/
+/-- **`S_{n+1}` is the Coxeter group of type `CoxeterMatrix.A`.** -/
 noncomputable def permCoxeterSystem (n : ℕ) :
-    CoxeterSystem (Aₙ n) (Equiv.Perm (Fin (n + 1))) :=
+    CoxeterSystem (CoxeterMatrix.A n) (Equiv.Perm (Fin (n + 1))) :=
   ⟨(MulEquiv.ofBijective (toPerm n) (toPerm_bijective n)).symm⟩
 
 instance (n : ℕ) : IsCoxeterGroup (Equiv.Perm (Fin (n + 1))) :=
-  ⟨_, Aₙ n, ⟨permCoxeterSystem n⟩⟩
+  ⟨_, CoxeterMatrix.A n, ⟨permCoxeterSystem n⟩⟩
 
 
 end QOU.Hecke.SymmetricCoxeter

@@ -153,7 +153,7 @@ theorem signature_of_list {g h n e : ℕ} (hg : 3 ≤ g) (hn : n = e * (g ^ 3 - 
     apply mul_left_cancel₀ h1
     linear_combination -hRH
   obtain ⟨h1, h2⟩ := WeierstrassSignature.signature_table hg he
-    (List.sorted_insertionSort (· ≤ ·) _)
+    (List.pairwise_insertionSort (· ≤ ·) _)
     (fun a ha => by simpa using (List.mem_filter.1 (hp.mem_iff.1 ha)).2)
     (by
       rcases hmem with h | h

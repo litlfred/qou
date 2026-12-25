@@ -153,7 +153,7 @@ theorem wordW_mulVec_cons (q : R) (idx : Fin d → Fin 64) (l : Letter) (w : Lis
 /-- Words commute with ring homomorphisms, for a unit `q`. -/
 theorem word64_map {S : Type*} [CommRing S] (f : R →+* S) {q : R} (hq : IsUnit q)
     (w : List Letter) (s t : Fin 64) : f (word64 q w s t) = word64 (f q) w s t := by
-  have hi := map_ringInverse f hq
+  have hi := map_ringInverse_of_isUnit f hq
   induction w generalizing s t with
   | nil => simp only [word64, one_apply, apply_ite f, map_one, map_zero]
   | cons l w ih =>

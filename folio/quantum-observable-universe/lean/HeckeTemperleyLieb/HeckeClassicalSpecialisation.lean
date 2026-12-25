@@ -33,10 +33,10 @@ noncomputable def gen (i : Fin n) : MonoidAlgebra R (Equiv.Perm (Fin (n + 1))) :
   MonoidAlgebra.of R _ ((cs).simple i)
 
 theorem An_adj (i : Fin n) (hi : (i : ℕ) + 1 < n) :
-    CoxeterMatrix.Aₙ n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
+    CoxeterMatrix.A n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
   rw [An_val]; simp
 
-theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.Aₙ n i j = 2 := by
+theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.A n i j = 2 := by
   rw [An_val]
   have h1 : (i : ℕ) ≠ j := by omega
   have h2 : ¬((j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j) := by omega

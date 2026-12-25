@@ -3,6 +3,9 @@ import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Group cohomology with dual coefficients is dual to group homology
 

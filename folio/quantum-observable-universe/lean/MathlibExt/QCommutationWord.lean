@@ -78,7 +78,7 @@ theorem prod_eq_sortFactor_smul (hx : ∀ a p, p.1 < a.1 → x a * x p = c p a �
       ((List.perm_insertionSort _ l).map _).prod_eq
     rw [show (a :: l).insertionSort idxLe = (l.insertionSort idxLe).orderedInsert idxLe a from rfl,
       List.map_cons, List.prod_cons, ih, mul_smul_comm,
-      mul_prod_orderedInsert hx a _ (List.sorted_insertionSort _ l), hp, smul_smul,
+      mul_prod_orderedInsert hx a _ (List.pairwise_insertionSort _ l), hp, smul_smul,
       sortFactor, mul_comm (sortFactor c l)]
 
 theorem filter_orderedInsert (j : ℕ) (a : ℕ × σ) (l : List (ℕ × σ)) :
@@ -212,7 +212,7 @@ theorem map_prod_eq {φ : A →ₗ[R] R} (hx : ∀ a p, p.1 < a.1 → x a * x p 
     φ (l.map x).prod = sortFactor c l *
       ((List.range M).map fun j => φ ((l.filter fun p => p.1 = j).map x).prod).prod := by
   rw [prod_eq_sortFactor_smul hx, map_smul, smul_eq_mul,
-    map_prod_sorted h1 hφ M _ (List.sorted_insertionSort _ l)
+    map_prod_sorted h1 hφ M _ (List.pairwise_insertionSort _ l)
       fun p hp => hM p ((List.mem_insertionSort _).1 hp)]
   simp only [filter_insertionSort]
 

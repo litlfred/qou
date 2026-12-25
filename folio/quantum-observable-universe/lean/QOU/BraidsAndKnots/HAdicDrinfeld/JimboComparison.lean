@@ -91,7 +91,7 @@ theorem jimboAdj_sub_mem {c : R} {q : Rˣ} (hq : (q : R) - 1 ∈ multiples R c)
   · linear_combination f v * hr - f v * hr'
 
 theorem isBraidFamily_jimboAdj (q : Rˣ) :
-    IsBraidFamily (A := Module.End R (TensorSpace R d (n + 1))) (CoxeterMatrix.Aₙ n)
+    IsBraidFamily (A := Module.End R (TensorSpace R d (n + 1))) (CoxeterMatrix.A n)
       fun i => jimboAdj R q d (n + 1) i := by
   refine isBraidFamily_typeA (fun i j h => (jimboAdj_commute R q d (n + 1) j i h).symm)
     fun i j h => ?_

@@ -6,6 +6,9 @@ import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.UnitInterval
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Seifert–van Kampen theorem
 
@@ -1246,7 +1249,7 @@ def baseUV : Path (⟨C.x₀, C.x₀U, C.x₀V⟩ : (C.U ∩ C.V : Set X)) ⟨C.
 
 theorem fV_baseV : F.fV (ofLoop (baseV C)) = F.fU (ofLoop (baseU C)) := by
   have e := congrArg (fun g => g (ofLoop (baseUV C))) F.agree
-  simp only [MonoidHom.comp_apply] at e
+  (try simp only [MonoidHom.comp_apply] at e)
   erw [piMap_ofLoop, piMap_ofLoop] at e
   exact e.symm
 
@@ -1283,7 +1286,7 @@ theorem vanKampen : ∃! f : FundamentalGroup X C.x₀ →* K,
     rw [conjVal_loop] at e
     have hB : f' (ofLoop (C.base C.x₀)) = k := by
       have := congrArg (fun g => g (ofLoop (baseU C))) hU
-      simp only [MonoidHom.comp_apply] at this
+      (try simp only [MonoidHom.comp_apply] at this)
       erw [piMap_ofLoop] at this
       exact this
     have hL : (Groupoid.isoEquivHom _ _).symm (hq ℓ) = ofLoop ℓ := rfl

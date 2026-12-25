@@ -127,6 +127,6 @@ theorem SmoothAction.IsProperlyDiscontinuous.nonempty_cutoff [FiniteDimensional 
     have hfin : (Function.support fun k => b k (A.act g x)).Finite :=
       (finite_lt_nat (n + 2)).subset fun k hk =>
         hbK (SetAction.subset_saturation (hKU _) hg) hk
-    exact (finsum_pos' (fun k => hb₀ k _) ⟨n, (hb₀ n _).lt_of_ne' hgO⟩ hfin).ne'
+    exact (finsum_pos (fun k => hb₀ k _) ⟨n, (hb₀ n _).lt_of_ne' hgO⟩ hfin).ne'
 
 end MathlibExt.SmoothForms

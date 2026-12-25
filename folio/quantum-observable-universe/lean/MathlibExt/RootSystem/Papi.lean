@@ -415,7 +415,7 @@ theorem exists_shorter {l : List b.support} (h : ¬PosWord l) :
         · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
           exact pos_reflection i.2 (hl y hy) fun e => hn (e ▸ hy)
       obtain ⟨l₁, j, l₂, rfl, e⟩ := mem_roots b hi
-      refine ⟨l₁ ++ l₂, ?_, by simp; omega⟩
+      refine ⟨l₁ ++ l₂, ?_, by simp; (try omega)⟩
       have hc := reflection_act_mul (elt b l₁) j
       rw [← e] at hc
       have hs : Equiv.reflection P (j : ι) * Equiv.reflection P j = 1 := by

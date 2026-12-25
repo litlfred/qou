@@ -36,13 +36,13 @@ theorem permOf_eq (l : List (Fin 3)) : permOf l = ⇑(wperm l) := by
     rw [permOf, ih]; simp only [wperm, List.map_cons, List.prod_cons, Equiv.Perm.coe_mul]; rfl
 
 /-- The Coxeter word of a list. -/
-def cw (l : List (Fin 3)) : (Aₙ 3).Group := (l.map (CoxeterMatrix.simple (Aₙ 3))).prod
+def cw (l : List (Fin 3)) : (CoxeterMatrix.A 3).Group := (l.map (CoxeterMatrix.simple (CoxeterMatrix.A 3))).prod
 
 theorem toPerm_cw (l : List (Fin 3)) : toPerm 3 (cw l) = wperm l := by
   induction l with
   | nil => simp [cw, wperm]
   | cons i l ih =>
-    have e : cw (i :: l) = CoxeterMatrix.simple (Aₙ 3) i * cw l := by
+    have e : cw (i :: l) = CoxeterMatrix.simple (CoxeterMatrix.A 3) i * cw l := by
       simp only [cw, List.map_cons, List.prod_cons]
     rw [e, map_mul, toPerm_simple, ih]
     simp only [wperm, List.map_cons, List.prod_cons]
@@ -90,7 +90,7 @@ theorem mk_wordProd (l : List (Fin 3)) :
   induction l with
   | nil => simp [wordProd, cw]
   | cons i l ih =>
-    have e : cw (i :: l) = CoxeterMatrix.simple (Aₙ 3) i * cw l := by
+    have e : cw (i :: l) = CoxeterMatrix.simple (CoxeterMatrix.A 3) i * cw l := by
       simp only [cw, List.map_cons, List.prod_cons]
     rw [wordProd, map_mul, ih, e, map_mul, Units.val_mul, phi_simple,
       uu_val _ _ _ _ _ i.2, sig_fin]

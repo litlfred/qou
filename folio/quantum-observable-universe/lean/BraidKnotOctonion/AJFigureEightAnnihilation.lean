@@ -478,17 +478,17 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 theorem map_feCoeff (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) (j : ℕ) :
     f (feCoeff j q m) = feCoeff j (f q) (f m) := by
   match j with
-  | 0 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+  | 0 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse_of_isUnit f (hm.pow 6)]
   | 1 =>
       simp only [feCoeff, map_mul, map_neg, map_sub, map_add, map_pow, map_one,
-        map_ringInverse f ((hm.pow 8).mul (hq.pow 2))]
-  | 2 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+        map_ringInverse_of_isUnit f ((hm.pow 8).mul (hq.pow 2))]
+  | 2 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse_of_isUnit f (hm.pow 6)]
   | _ + 3 => simp only [feCoeff, map_zero]
 
 theorem map_feRhs (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) :
     f (feRhs q m) = feRhs (f q) (f m) := by
   simp only [feRhs, map_mul, map_sub, map_add, map_pow, map_one,
-    map_ringInverse f ((hm.pow 7).mul hq)]
+    map_ringInverse_of_isUnit f ((hm.pow 7).mul hq)]
 
 theorem map_figureEight_sum (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
     f (∑ j ∈ range (2 + 1), feCoeff j q (q ^ N) * coloredJones41 q (N + j))

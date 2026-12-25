@@ -68,7 +68,7 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           change (transition P s').ev j j' a b = x.c.ev (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')
           apply torsorQuot_eq P
           dsimp only [s']
-          rw [← FunctorToTypes.map_comp_apply, ← FunctorToTypes.map_comp_apply,
+          rw [← Functor.map_comp_apply, ← Functor.map_comp_apply,
             ← op_comp, ← op_comp]
           exact (contTorsor_transition x.adm x.c (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')).symm
         simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒱 s'

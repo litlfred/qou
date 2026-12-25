@@ -172,7 +172,7 @@ theorem eq_zero_of_zpow_eq (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (algeb
         ← zpow_add, ← hm, add_neg_cancel, zpow_zero, Units.val_one]
     rw [h, ← map_mul, ← map_one (algebraMap O K)] at h1
     have h2 := hinj h1
-    exact absurd ((isUnit_pow_iff (by omega)).1 (isUnit_of_mul_eq_one_right _ _ h2)) hϖ
+    exact absurd ((isUnit_pow_iff (by omega)).1 (IsUnit.of_mul_eq_one_right (b := _) _ h2)) hϖ
   · exact hd
   · obtain ⟨m, hm⟩ : ∃ m : ℕ, d = (m + 1 : ℕ) := ⟨(d - 1).toNat, by omega⟩
     rw [hm, zpow_natCast, Units.val_pow_eq_pow_val, coe_u, ← map_pow] at h

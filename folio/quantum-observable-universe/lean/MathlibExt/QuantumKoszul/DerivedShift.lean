@@ -5,6 +5,9 @@ import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 import Mathlib.CategoryTheory.Abelian.LeftDerived
 import MathlibExt.QuantumKoszul.ExtClassNaturality
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Ext groups below the top one are derived functors of the top one
 
@@ -201,7 +204,7 @@ theorem topHom_injective (n : ℕ) : Function.Injective (topHom P M d n) := by
       rw [topHom, ConcreteCategory.comp_apply]
       erw [← hx]
       rw [← ConcreteCategory.comp_apply, HomologicalComplex.p_descOpcycles]
-      rfl
+      (try rfl)
     exact this.trans hz
   obtain ⟨y, hy⟩ := top_map_ker h P (n + 1) x h1
   have h2 : K.pOpcycles (n + 1) x = 0 := by

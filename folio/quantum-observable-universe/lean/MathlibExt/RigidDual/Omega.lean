@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.RingTheory.TensorProduct.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The dual of an algebra as a bimodule, and its rigidifying isomorphism
 
@@ -224,7 +227,7 @@ theorem exists_coact (W : Type*) [AddCommGroup W] [Module R W] [Module Aᵐᵒ�
   have : ∀ i, (show Omega R A from e' i) a • op (e i) • w = op (e' i a • e i) • w := fun i => by
     rw [op_smul, smul_assoc]
     try rfl
-  simp only [this, ← Finset.sum_smul, ← Finset.op_sum, he]
+  (try simp only [this, ← Finset.sum_smul, ← Finset.op_sum, he])
 
 /-- **The dual of a finite projective algebra is rigid.** The form `f` goes to the element of
 `Omega ⊗ Omega` whose value at `(a, b)` is `f (a b)`. -/

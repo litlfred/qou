@@ -144,7 +144,7 @@ lemma dig_idxM {m : ι × ℕ →₀ ℕ} (hm : ∀ x, m x < p) : dig p (idxM p 
     simp
   have hs : w.Pairwise lexLe := by
     rw [List.pairwise_map]
-    exact Multiset.sort_sorted (· ≤ ·) _
+    exact Multiset.pairwise_sort _ (· ≤ ·)
   have h := word_idx hp.out.one_lt hs fun x => by rw [← cnt_apply, hw]; exact hm x
   rw [← hw, idxM_cnt, dig, h]
 

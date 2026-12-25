@@ -279,7 +279,7 @@ theorem eq_sortDesc_iff {σ : Fin m → ℕ} {π : Equiv.Perm (Fin m)} : π = so
       have h1 := h ⟨j, by omega⟩ ⟨j + 1, hj⟩ rfl
       have hle : i ≤ ⟨j, by omega⟩ := Nat.lt_succ_iff.1 hij
       have h2 := le_of_step (a := fun i => σ (π i)) h hle
-      simp only at h2
+      (try simp only at h2)
       have hd : descent π j = 0 := by simp only at h1; omega
       have hstep : π ⟨j, by omega⟩ < π ⟨j + 1, hj⟩ := by
         refine lt_of_le_of_ne (not_lt.1 fun hlt => ?_) fun e => by

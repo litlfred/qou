@@ -471,7 +471,7 @@ theorem burauNegI_natural (g : BraidGroup 2) (v : Fin 2 → ℤ) :
     induction g using QuotientGroup.induction_on with
     | H x =>
       induction x using FreeGroup.induction_on with
-      | C1 => intro v; simp
+      | one => intro v; simp
       | of i => exact hgen i
       | inv_of i hi => exact hinv _ hi
       | mul x y hx hy => exact hmul _ _ hx hy

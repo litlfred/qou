@@ -533,7 +533,7 @@ lemma exists_char_of_one (h : ∃ n, b 1 * b n ≠ b n * b 1) :
   have hχ0 : χ 0 = 1 := by
     have h2 := congrArg (fun z => b.repr z 1) (hr (b 0))
     rw [act_basis] at h2
-    simp only [h0, one_mul, Finset.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
+    simp only [h0, one_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
       mul_one, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same,
       smul_eq_mul] at h2
     exact h2.symm
@@ -583,7 +583,7 @@ lemma exists_char_of_min {m : ℕ} (hm : 2 ≤ m) (hc : ∀ i < m, ∀ x, b i * 
   have hθ0 : θ 0 = 0 := by
     have h2 := congrArg (fun z => b.repr z 1) (hθ' (b 0))
     rw [act_basis] at h2
-    simp only [h0, one_mul, Finset.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
+    simp only [h0, one_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
       mul_one, sub_self, map_zero, map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
       Finsupp.single_eq_same, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] at h2
     exact h2.symm

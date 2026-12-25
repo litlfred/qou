@@ -168,7 +168,7 @@ lemma unit_unit_leibnizD (A : UnitalAlgebra C) (d : A.obj ⟶ A.obj ⊗ Ω) :
 theorem unit_comp_eq_zero_of_isDerivation {d : A.obj ⟶ A.obj ⊗ Ω} (h : IsDerivation d) :
     A.one ≫ d = 0 := by
   have key := congrArg (fun f => (λ_ (𝟙_ C)).inv ≫ (A.one ⊗ₘ A.one) ≫ f) h
-  simp only [Preadditive.comp_add] at key
+  (try simp only [Preadditive.comp_add] at key)
   rw [unit_unit_leibnizD, unit_unit_leibnizN] at key
   have lhs : (λ_ (𝟙_ C)).inv ≫ (A.one ⊗ₘ A.one) ≫ A.regular.act ≫ d = A.one ≫ d := by
     simp only [UnitalAlgebra.regular, ← Category.assoc]

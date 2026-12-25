@@ -170,7 +170,7 @@ theorem commute_cartanK (p : R[T;T⁻¹]) : Commute (cartanK q c p) (F q c * E q
       (commute_K_FE q c) n) a
 
 /-- `R[K^{±1}][X] → U`, `X ↦ F E`. -/
-def cartan : Cartan R →ₐ[R] Uq q c := eval₂AlgHom' (cartanK q c) (F q c * E q c) (commute_cartanK q c)
+def cartan : Cartan R →ₐ[R] Uq q c := eval₂AlgHom (cartanK q c) (F q c * E q c) (commute_cartanK q c)
 
 theorem cartan_C (p : R[T;T⁻¹]) : cartan q c (C p) = cartanK q c p := eval₂_C _ _
 

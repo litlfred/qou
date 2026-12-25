@@ -150,7 +150,7 @@ theorem mul_det_hessenberg {m : ℕ} (H : (Fin (m + 1) → A) →ₗ[A] Fin (m +
       | succ j => exact Pi.single_eq_of_ne hij.ne _
   have h1 : famDet (fun j => H (C j)) = LinearMap.det H * v 0 := by rw [famDet_map, hC]
   have hs : ∀ j : Fin m, H (C (finRotate (m + 1) j.castSucc)) = H (Pi.single j.succ 1) := fun j => by
-    rw [finRotate_succ_apply, Fin.coeSucc_eq_succ]; rfl
+    rw [finRotate_apply, Fin.coeSucc_eq_succ]; rfl
   have hl : H (C (finRotate (m + 1) (Fin.last m))) = Pi.single (Fin.last m) r := by
     rw [finRotate_last, ← hv]; rfl
   have h2 := famDet_perm (finRotate (m + 1)) fun j => H (C j)

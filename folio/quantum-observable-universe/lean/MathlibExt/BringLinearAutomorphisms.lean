@@ -290,7 +290,7 @@ theorem T_rot (l : Fin 4 → K) :
   have h5 := pow_five hz
   have e : ∀ k, ofCubics z l (finRotate 5 k) =
       ofCubics z ![z * l 0, z ^ 4 * l 1, z ^ 2 * l 2, z ^ 3 * l 3] k := by
-    intro k; fin_cases k <;> simp [ofCubics, finRotate_succ_apply] <;> grind
+    intro k; fin_cases k <;> simp [ofCubics, finRotate_apply] <;> grind
   rw [← toL_toX hz hu ![z * l 0, z ^ 4 * l 1, z ^ 2 * l 2, z ^ 3 * l 3]]
   exact congrArg (toL z u) (funext e)
 

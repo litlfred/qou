@@ -105,17 +105,17 @@ section Evaluation
 variable {K : Type*} [CommRing K] (φ : F →+* K) {q : F}
 
 theorem map_hQ (hq : IsUnit q) : φ (hQ q) = hQ (φ q) := by
-  simp only [hQ, QStep.stepTwo, map_sub, map_ringInverse φ hq]
+  simp only [hQ, QStep.stepTwo, map_sub, map_ringInverse_of_isUnit φ hq]
 
 theorem map_hbarQ (hq : IsUnit q) : φ (hbarQ q) = hbarQ (φ q) := by
-  simp only [hbarQ, QStep.stepBwd, map_sub, map_one, map_ringInverse φ hq]
+  simp only [hbarQ, QStep.stepBwd, map_sub, map_one, map_ringInverse_of_isUnit φ hq]
 
 theorem map_qFact3 (hq : IsUnit q) : φ (qFact3 q) = qFact3 (φ q) := by
-  simp only [qFact3, map_mul, map_add, map_pow, map_one, map_ringInverse φ hq]
+  simp only [qFact3, map_mul, map_add, map_pow, map_one, map_ringInverse_of_isUnit φ hq]
 
 theorem map_trBor (hq : IsUnit q) (hd : IsUnit (hQ q ^ 2 + 4)) :
     φ (trBor q) = trBor (φ q) := by
-  simp only [trBor, map_mul, map_ringInverse φ hd, map_sub, map_add, map_pow, map_ofNat,
+  simp only [trBor, map_mul, map_ringInverse_of_isUnit φ hd, map_sub, map_add, map_pow, map_ofNat,
     map_hQ φ hq]
 
 /-- **Evaluation is a ring hom.** Any `φ : F →+* K` sends the ring-valued mass to the mass
@@ -123,13 +123,13 @@ computed from `φ q` and `φ v`, when `q`, `ℏ_q` and `h² + 4` are units. -/
 theorem map_massProton (hq : IsUnit q) (hh : IsUnit (hbarQ q)) (hd : IsUnit (hQ q ^ 2 + 4))
     (v : F) : φ (massProton q v) = massProton (φ q) (φ v) := by
   simp only [massProton, massMuon, fBor, map_mul, map_sub, map_ofNat, map_pow,
-    map_ringInverse φ (hh.pow 2), map_ringInverse φ (hq.pow 3), map_trBor φ hq hd,
+    map_ringInverse_of_isUnit φ (hh.pow 2), map_ringInverse_of_isUnit φ (hq.pow 3), map_trBor φ hq hd,
     map_qFact3 φ hq, map_hbarQ φ hq]
 
 theorem map_protonSlope (hq : IsUnit q) (hh : IsUnit (hbarQ q)) (hd : IsUnit (hQ q ^ 2 + 4)) :
     φ (protonSlope q) = protonSlope (φ q) := by
   simp only [protonSlope, map_mul, map_ofNat, map_pow,
-    map_ringInverse φ ((hq.pow 3).mul (hh.pow 2)), map_trBor φ hq hd,
+    map_ringInverse_of_isUnit φ ((hq.pow 3).mul (hh.pow 2)), map_trBor φ hq hd,
     map_qFact3 φ hq, map_hbarQ φ hq]
 
 end Evaluation

@@ -48,7 +48,7 @@ section Eval
 
 /-- Evaluation at a point `s` of `R`. -/
 def evalAt (s : R) : Φ.Rees →ₐ[R] A :=
-  (eval₂AlgHom' (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm).comp Φ.poly
+  (eval₂AlgHom (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm).comp Φ.poly
 
 theorem evalAt_eq_sum (s : R) (x : Φ.Rees) {d : ℕ} (hd : (Φ.poly x).natDegree < d) :
     Φ.evalAt s x = ∑ n ∈ Finset.range d, s ^ n • Φ.cf x n := by
@@ -59,7 +59,7 @@ theorem evalAt_eq_sum (s : R) (x : Φ.Rees) {d : ℕ} (hd : (Φ.poly x).natDegre
   rfl
 
 theorem evalAt_smul (s : R) (p : R[X]) (x : Φ.Rees) : Φ.evalAt s (p • x) = eval s p • Φ.evalAt s x := by
-  let E := eval₂AlgHom' (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm
+  let E := eval₂AlgHom (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm
   change E (Φ.poly (p • x)) = eval s p • E (Φ.poly x)
   rw [poly_smul, map_mul, Algebra.smul_def]
   congr 1

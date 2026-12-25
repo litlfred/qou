@@ -237,7 +237,7 @@ theorem common_factor {A B C D : E} (h1 : tp A * D - tp C * B = 1)
     have h := hmix p.1 p.2 q.1 q.2
     have a1 := hA p; have a2 := hA q; have b1 := hB p; have b2 := hB q
     have c1 := hC p; have c2 := hC q; have d1 := hD p; have d2 := hD q
-    simp only at a1 a2 b1 b2 c1 c2 d1 d2
+    (try simp only at a1 a2 b1 b2 c1 c2 d1 d2)
     rw [a1, a2, b1, b2, c1, c2, d1, d2] at h
     exact mul_left_cancel₀ hne (by linear_combination -h)
   obtain ⟨c, hc⟩ := multiple_of_parallel hu hpar

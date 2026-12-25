@@ -38,7 +38,7 @@ theorem det_comb (P : Fin 4 → Fin 4 → R) : LinearMap.det (comb P) =
     P 0 2 * (P 1 0 * (P 2 1 * P 3 3 - P 2 3 * P 3 1) - P 1 1 * (P 2 0 * P 3 3 - P 2 3 * P 3 0) + P 1 3 * (P 2 0 * P 3 1 - P 2 1 * P 3 0)) -
     P 0 3 * (P 1 0 * (P 2 1 * P 3 2 - P 2 2 * P 3 1) - P 1 1 * (P 2 0 * P 3 2 - P 2 2 * P 3 0) + P 1 2 * (P 2 0 * P 3 1 - P 2 1 * P 3 0)) := by
   have e : ∀ i j, LinearMap.toMatrix' (comb P) i j = P j i := fun i j => by
-    rw [LinearMap.toMatrix'_apply, comb_apply]; simp
+    rw [LinearMap.toMatrix'_apply, comb_apply]; (try simp)
   rw [← LinearMap.det_toMatrix', (LinearMap.toMatrix' (comb P)).det_fin_four]
   simp only [e]; ring
 

@@ -63,7 +63,7 @@ theorem lin_lin {m n p : ℕ} (u : Fin (n + 1) → Δ p) (v : Fin (m + 1) → Δ
 theorem lin_comp_vert {m n p : ℕ} (w : Fin (n + 1) → Δ p) (g : Fin (m + 1) → Fin (n + 1))
     (t : Δ m) : lin w (lin (fun l => vert n (g l)) t) = lin (w ∘ g) t := by
   rw [lin_lin]
-  simp only [lin_vert_apply]
+  (try simp only [lin_vert_apply])
   rfl
 
 /-- The maps of the simplex category are linear. -/

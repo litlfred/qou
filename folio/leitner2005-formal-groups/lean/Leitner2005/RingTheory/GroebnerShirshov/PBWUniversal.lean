@@ -106,7 +106,7 @@ theorem sorted_eq_sort (w : Sorted A) : (w.1 : Multiset A).sort (· ≤ ·) = w.
 noncomputable def sortedEquivFinsupp : Sorted A ≃ (A →₀ ℕ) where
   toFun w := Multiset.toFinsupp (w.1 : Multiset A)
   invFun s := ⟨(Multiset.toFinsupp.symm s).sort (· ≤ ·),
-    List.isChain_iff_pairwise.mpr (by simpa using Multiset.sort_sorted (· ≤ ·) _)⟩
+    List.isChain_iff_pairwise.mpr (by simpa using Multiset.pairwise_sort _ (· ≤ ·))⟩
   left_inv w := Subtype.ext (by
     show Multiset.sort _ (Multiset.toFinsupp.symm (Multiset.toFinsupp _)) = _
     rw [AddEquiv.symm_apply_apply]; exact sorted_eq_sort w)

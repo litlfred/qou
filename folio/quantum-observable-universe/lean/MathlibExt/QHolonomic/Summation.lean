@@ -5,6 +5,9 @@ import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Algebra.BigOperators.Finprod
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Summation of recurrences over variables of finite support
 

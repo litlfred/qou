@@ -27,8 +27,8 @@ theorem IsNormalForm.map {x : K _⦋n⦌} {t : simplex.{u} l} {α : ⦋l⦌ ⟶ 
     Limits.image.ι (θ ≫ α), inferInstance, inferInstance, Limits.image.fac _⟩
   obtain ⟨m₂, σ₂, hσ₂, y₂, hy₂⟩ := K.exists_nonDegenerate (K.map ι.op x)
   have key : K.map θ.op (K.map α.op x) = K.map (ε ≫ σ₂).op y₂ := by
-    rw [op_comp, FunctorToTypes.map_comp_apply, ← hy₂, ← FunctorToTypes.map_comp_apply,
-      ← FunctorToTypes.map_comp_apply, ← op_comp, ← op_comp, hf]
+    rw [op_comp, Functor.map_comp_apply, ← hy₂, ← Functor.map_comp_apply,
+      ← Functor.map_comp_apply, ← op_comp, ← op_comp, hf]
   have : Epi (ε ≫ σ₂) := epi_comp _ _
   obtain rfl := K.unique_nonDegenerate_dim _ σ ⟨y, d⟩ f (ε ≫ σ₂) y₂ key
   obtain rfl := congrArg Subtype.val

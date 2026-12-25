@@ -1,5 +1,8 @@
 import MathlibExt.DGBimodule.Regular
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The complex `F ⊗ F` and its two bimodule structures
 
@@ -138,7 +141,7 @@ def sq (hL : IsInternal 𝓛) : Bi 𝓛 where
   d_mem {p g z} hz := by
     refine Submodule.span_induction (p := fun z _ => sqD F z ∈ tensorGr F.gr F.gr (p + 1, g)) ?_
       (by simp only [map_zero]; exact zero_mem _) (fun x y _ _ hx hy => by simp only [map_add]; exact add_mem hx hy)
-      (fun r x _ hx => by simp only [map_smul]; exact Submodule.smul_mem _ r hx) hz
+      (fun r x _ hx => by (try simp only [map_smul]); exact Submodule.smul_mem _ r hx) hz
     rintro _ ⟨i, j, hij, x, hx, y, hy, rfl⟩
     rw [Prod.ext_iff] at hij
     refine add_mem (tmul_mem (a := (i.1 + 1, i.2)) (b := j) ?_ (F.d_mem hx) hy)
@@ -220,7 +223,7 @@ theorem outerL_mem {g h : G} {p : ℤ} {a : L} (ha : a ∈ 𝓛 g) {z : SqX F}
     (hz : z ∈ sqGr F (p, h)) : outerL F a z ∈ sqGr F (p, g + h) := by
   refine Submodule.span_induction (p := fun z _ => outerL F a z ∈ tensorGr F.gr F.gr (p, g + h)) ?_
     (by simp only [map_zero]; exact zero_mem _) (fun x y _ _ hx hy => by simp only [map_add]; exact add_mem hx hy)
-    (fun r x _ hx => by simp only [map_smul]; exact Submodule.smul_mem _ r hx) hz
+    (fun r x _ hx => by (try simp only [map_smul]); exact Submodule.smul_mem _ r hx) hz
   rintro _ ⟨i, j, hij, x, hx, y, hy, rfl⟩
   refine tmul_mem (a := (i.1, g + i.2)) (b := j) ?_ (F.left_mem ha hx) hy
   rw [Prod.ext_iff] at hij
@@ -230,7 +233,7 @@ theorem outerR_mem {g h : G} {p : ℤ} {a : Lᵐᵒᵖ} (ha : a ∈ opGr 𝓛 g)
     (hz : z ∈ sqGr F (p, h)) : outerR F a z ∈ sqGr F (p, g + h) := by
   refine Submodule.span_induction (p := fun z _ => outerR F a z ∈ tensorGr F.gr F.gr (p, g + h)) ?_
     (by simp only [map_zero]; exact zero_mem _) (fun x y _ _ hx hy => by simp only [map_add]; exact add_mem hx hy)
-    (fun r x _ hx => by simp only [map_smul]; exact Submodule.smul_mem _ r hx) hz
+    (fun r x _ hx => by (try simp only [map_smul]); exact Submodule.smul_mem _ r hx) hz
   rintro _ ⟨i, j, hij, x, hx, y, hy, rfl⟩
   refine tmul_mem (a := i) (b := (j.1, g + j.2)) ?_ hx (F.right_mem ha hy)
   rw [Prod.ext_iff] at hij

@@ -142,7 +142,7 @@ theorem large_signature_of_list {n h : ℕ} (hn : 120 ≤ n) {l : List ℕ} (hl 
       ((n = 120 ∧ m = [2, 4, 5]) ∨ (n = 144 ∧ m = [2, 3, 8]) ∨ (n = 252 ∧ m = [2, 3, 7])) := by
   let m := (l.filter (2 ≤ ·)).insertionSort (· ≤ ·)
   have hp : m.Perm (l.filter (2 ≤ ·)) := List.perm_insertionSort _ _
-  refine ⟨m, hp, large_signature (h := h) hn (List.sorted_insertionSort (· ≤ ·) _)
+  refine ⟨m, hp, large_signature (h := h) hn (List.pairwise_insertionSort (· ≤ ·) _)
     (fun a ha => by simpa using (List.mem_filter.1 (hp.mem_iff.1 ha)).2) ?_⟩
   have hN : (n : ℚ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
   rw [(hp.map _).sum_eq, sum_filter_two_le l hl, ← div_eq_mul_inv, eq_div_iff hN, mul_comm]

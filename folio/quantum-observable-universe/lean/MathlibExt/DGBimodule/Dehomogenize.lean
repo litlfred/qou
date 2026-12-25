@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.RingTheory.Ideal.Maps
 import MathlibExt.DGBimodule.Regular
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Setting `t = 1` in a complex of graded bimodules
 

@@ -114,7 +114,7 @@ theorem IsFreeSeries.unique {p q : ℕ → ℕ} {φ : PowerSeries ℤ} {N : ℕ}
         c * ∏ i ∈ Icc 1 N with Even i, (1 - X ^ i) ^ q i, ?_⟩
       linear_combination (∏ i ∈ Icc 1 N with Even i, (1 - X ^ i) ^ p i) * hd -
         (∏ i ∈ Icc 1 N with Even i, (1 - X ^ i) ^ q i) * hc) i (mem_Icc.mpr ⟨h1, hi⟩)
-  dsimp only at h
+  (try dsimp only at h)
   split_ifs at h
   · exact h.symm
   · exact h

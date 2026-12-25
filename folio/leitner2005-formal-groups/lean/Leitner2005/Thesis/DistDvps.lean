@@ -51,7 +51,7 @@ lemma eps_comul (w : U) : LinearMap.mul' R R (TensorProduct.map (eps b) (eps b) 
     simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, eps_basis]
     split_ifs with h
     · subst h
-      rw [Finset.antidiagonal_zero, Finset.sum_singleton]; simp
+      rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]; simp
     · refine Finset.sum_eq_zero fun q hq => ?_
       rw [Finset.mem_antidiagonal] at hq
       by_cases h1 : q.1 = 0
@@ -190,7 +190,7 @@ theorem comul_orderedMono (l : List ι) (hl : l.Nodup) (J : ι →₀ ℕ)
   | nil =>
     have hJ0 : J = 0 := by ext x; exact hJ x (List.not_mem_nil)
     subst hJ0
-    rw [Finset.antidiagonal_zero, Finset.sum_singleton]
+    rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]
     exact map_one Δ
   | cons j l ih =>
     have hjl : j ∉ l := (List.nodup_cons.1 hl).1

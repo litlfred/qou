@@ -40,7 +40,7 @@ universe u
 def partitionEquiv (n : ℕ) : Partition n ≃ Nat.Partition n where
   toFun l := ⟨l.parts, fun h => l.positive _ h, by simpa using l.sum_eq⟩
   invFun p := ⟨p.parts.sort (· ≥ ·), by rw [← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum],
-    fun _ h => p.parts_pos ((Multiset.mem_sort _).1 h), Multiset.sort_sorted _ _⟩
+    fun _ h => p.parts_pos ((Multiset.mem_sort _).1 h), Multiset.pairwise_sort _⟩ _
   left_inv l := Partition.ext (by
     show (Multiset.sort (· ≥ ·) (l.parts : Multiset ℕ)) = l.parts
     rw [Multiset.coe_sort]

@@ -1,6 +1,9 @@
 import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The homology of a free group vanishes above degree 1
 
@@ -177,7 +180,7 @@ theorem foxHom_of (x : X) : foxHom A (of x) = foxAut A x := FreeGroup.lift_apply
 theorem foxHom_inl (g : FreeGroup X) (v : (X × FreeGroup X) →₀ A) :
     foxHom A g (v, 0) = (tr A X g v, 0) := by
   induction g using FreeGroup.induction_on generalizing v with
-  | C1 => rw [map_one, tr_one]; rfl
+  | one => rw [map_one, tr_one]; rfl
   | of x => rw [foxHom_of]; simp [foxAut]
   | inv_of x _ =>
     rw [map_inv, foxHom_of]
@@ -188,7 +191,7 @@ theorem foxHom_inl (g : FreeGroup X) (v : (X × FreeGroup X) →₀ A) :
 theorem foxHom_snd (g : FreeGroup X) (p : ((X × FreeGroup X) →₀ A) × A) :
     (foxHom A g p).2 = A.ρ g p.2 := by
   induction g using FreeGroup.induction_on generalizing p with
-  | C1 => simp
+  | one => simp
   | of x => rw [foxHom_of]; simp [foxAut]
   | inv_of x _ =>
     rw [map_inv, foxHom_of]
@@ -227,7 +230,7 @@ theorem foxE_foxD (v : (X × FreeGroup X) →₀ A) : foxE A (foxD A v) = 0 := b
 theorem single_sub_mem (g h : FreeGroup X) (a : A) :
     single (PUnit.unit, h * g) a - single (PUnit.unit, h) (A.ρ g a) ∈ LinearMap.range (foxD A) := by
   induction g using FreeGroup.induction_on generalizing h a with
-  | C1 => simp
+  | one => simp
   | of x => exact ⟨single (x, h) (A.ρ (of x) a), by rw [foxD_single]; simp⟩
   | inv_of x _ =>
     refine ⟨-single (x, h * (of x)⁻¹) a, ?_⟩

@@ -13,6 +13,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # Siegel sets and the reduction theorem of Hermite and Minkowski

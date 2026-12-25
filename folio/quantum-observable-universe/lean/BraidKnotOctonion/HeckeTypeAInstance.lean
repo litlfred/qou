@@ -62,10 +62,10 @@ theorem typeAMatrix_of_gt {i j : ℕ} (h : i + 1 < j) : typeAMatrix j i = 2 := b
 /-- **Agreement with Mathlib's `CoxeterMatrix.A`.** On the common range the ℕ-indexed
 matrix above *is* Mathlib's type-A Coxeter matrix.
 
-Mathlib does have `Aₙ : (n : ℕ) → CoxeterMatrix (Fin n)`; the reason this file does not
-simply use it is the indexing. `Aₙ N` is `Fin N`-indexed, which pins one `n`, whereas
+Mathlib does have `CoxeterMatrix.A : (n : ℕ) → CoxeterMatrix (Fin n)`; the reason this file does not
+simply use it is the indexing. `CoxeterMatrix.A N` is `Fin N`-indexed, which pins one `n`, whereas
 the `HeckeGenerators` class is ℕ-indexed and unbounded. Stating the agreement keeps the
-two from being merely parallel: anything proved about `Aₙ` transfers here on the nose. -/
+two from being merely parallel: anything proved about `CoxeterMatrix.A` transfers here on the nose. -/
 theorem typeAMatrix_eq_An (N : ℕ) (i j : Fin N) :
     typeAMatrix i j = CoxeterMatrix.A N i j := by
   have hiff : ((j : ℕ) = (i : ℕ) + 1 ∨ (i : ℕ) = (j : ℕ) + 1)

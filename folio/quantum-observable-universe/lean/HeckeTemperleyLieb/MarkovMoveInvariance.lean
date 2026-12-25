@@ -25,6 +25,9 @@ import HeckeTemperleyLieb.BraidGroup
 import HeckeTemperleyLieb.HeckeSandwichReduces
 import HeckeTemperleyLieb.OcneanuChainFactorisation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.MathlibExt.MarkovMoveInvariance
 
 open QOU.MathlibExt.Braid QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces

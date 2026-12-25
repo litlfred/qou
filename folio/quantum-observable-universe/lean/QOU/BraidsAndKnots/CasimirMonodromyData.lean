@@ -279,7 +279,7 @@ theorem commute_rep {c : A} (hS : ∀ j, Commute c (D.S j : A))
   induction b using PresentedGroup.induction_on with
   | _ w =>
     induction w using FreeGroup.induction_on with
-    | C1 => simp
+    | one => simp
     | of j =>
       show Commute c (C.rep (σ j) : A)
       rw [rep_σ, Units.val_mul]

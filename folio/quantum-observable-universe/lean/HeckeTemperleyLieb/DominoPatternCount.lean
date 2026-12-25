@@ -261,7 +261,7 @@ theorem sum_partition {n : ℕ} (F : List ℕ → ℕ)
       rw [← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum]
     have hpos : ∀ a ∈ p.parts.sort (· ≥ ·), 0 < a := fun a ha =>
       p.parts_pos ((Multiset.mem_sort _).mp ha)
-    refine List.mem_toFinset.mpr (mem_lists _ _ _ _ (Multiset.sort_sorted _ _)
+    refine List.mem_toFinset.mpr (mem_lists _ _ _ _ (Multiset.pairwise_sort _ _)
       (fun a ha => ⟨hpos a ha, hsum ▸ List.single_le_sum (fun _ _ => Nat.zero_le _) a ha⟩)
       hsum ?_)
     conv_rhs => rw [← hsum]
@@ -273,7 +273,7 @@ theorem sum_partition {n : ℕ} (F : List ℕ → ℕ)
     refine ⟨⟨w, fun {a} ha => h2 a (Multiset.mem_coe.mp ha), by rw [Multiset.sum_coe, h3]⟩,
       Finset.mem_univ _, ?_⟩
     exact List.eq_of_perm_of_sorted (Multiset.coe_eq_coe.mp (Multiset.sort_eq _ _))
-      (Multiset.sort_sorted _ _) h1
+      (Multiset.pairwise_sort _ _) h1
 
 /-- The number of tableaux with a given pattern, over all shapes with `n = 2m` cells. -/
 theorem sum_card (l : List ℤ) {n : ℕ} (hn : n = 2 * l.length)

@@ -38,7 +38,7 @@ theorem braid_mul_eq_writhe_smul (ρ : BraidGroup n →* Aˣ) (u : Kˣ) (e : A)
     rw [Units.inv_mul_eq_iff_eq_mul, mul_smul_comm, h, smul_smul, Units.inv_mul, one_smul]
   obtain ⟨w, rfl⟩ := QuotientGroup.mk_surjective β
   induction w using FreeGroup.induction_on with
-  | C1 =>
+  | one =>
       change ((ρ 1 : Aˣ) : A) * e = ((u ^ (exponentSum n 1).toAdd : Kˣ) : K) • e
       simp
   | of i =>

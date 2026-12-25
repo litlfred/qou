@@ -207,7 +207,7 @@ theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
         (orderOf_eq_prime (by decide) (by decide))
     · obtain ⟨j, rfl⟩ := τ.surjective k
       rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, h, h]
-      fin_cases j <;> simp [faceCentre, finRotate_succ_apply]
+      fin_cases j <;> simp [faceCentre, finRotate_apply]
       · ring
       · ring
       · ring

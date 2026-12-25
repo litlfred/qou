@@ -61,7 +61,7 @@ theorem exists_listing_of_cycle (π : Perm V) (R : V → Prop) (hR : ∀ v, ∃ 
     rw [← hu, iterate_succ_apply', iterate_mod_minimalPeriod_eq, ← iterate_succ_apply' π, Nat.succ_eq_add_one,
       add_assoc, iterate_add_apply, hend, hm]
   · intro i i' j j' hj hj' h
-    simp only at h hj hj'
+    (try simp only at h hj hj')
     have hi : i = i' := by
       rw [← hl i, ← hl i']
       exact congrArg e (Quotient.sound ((hsc _ _).trans (h ▸ (hsc (l i') _).symm)))

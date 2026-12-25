@@ -64,7 +64,7 @@ theorem eq_single (hq : Function.Injective q) (hext : ∀ i, q i ∈ (hull q).ex
       exact hji (hq hcomb)
     · have hmem : comb q (fun k => if k = j then 0 else (1 - a j)⁻¹ * a k) ∈ hull q := by
         refine mem_hull_iff.2 ⟨_, fun k => ?_, ?_, rfl⟩
-        · dsimp only; split_ifs
+        · (try dsimp only); split_ifs
           · exact le_rfl
           · exact mul_nonneg (inv_nonneg.2 hle) (h0 k)
         · rw [← add_sum_erase univ _ (mem_univ j), if_pos rfl, zero_add,

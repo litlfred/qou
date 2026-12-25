@@ -162,7 +162,7 @@ theorem weightBraidAction_comm (h : Good A q a d) (D : DualSystem (bichar q a d)
     induction b using PresentedGroup.induction_on with
     | _ w =>
       induction w using FreeGroup.induction_on with
-      | C1 => rw [map_one, map_one]; exact Commute.one_left X
+      | one => rw [map_one, map_one]; exact Commute.one_left X
       | of i => exact hX i
       | inv_of i ih => rw [map_inv, map_inv]; exact ih.units_inv_left
       | mul x y hx hy => rw [map_mul, map_mul]; exact hx.mul_left hy

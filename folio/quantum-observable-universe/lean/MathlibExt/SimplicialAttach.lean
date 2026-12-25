@@ -54,7 +54,7 @@ theorem map_epi_notMem {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) [Epi τ] (a : F _⦋
   intro e
   have := isSplitEpi_of_epi τ
   refine h.disjoint (F.map (section_ τ).op a) ?_
-  rw [FunctorToTypes.naturality, e, ← FunctorToTypes.map_comp_apply, ← op_comp, IsSplitEpi.id]
+  rw [FunctorToTypes.naturality, e, ← Functor.map_comp_apply, ← op_comp, IsSplitEpi.id]
   simp
 
 include h' h w hq in
@@ -179,7 +179,7 @@ theorem IsAttach.exists_app_boundary {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m�
 def remove (y : K _⦋m⦌) : K.Subcomplex where
   obj n := {x | ∀ θ : ⦋m⦌ ⟶ n.unop, K.map θ.op x ≠ y}
   map φ x hx θ e := hx (θ ≫ φ.unop) (by
-    rw [op_comp, FunctorToTypes.map_comp_apply]; exact e)
+    rw [op_comp, Functor.map_comp_apply]; exact e)
 
 theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
     (hm : ∀ n, m < n → K.nonDegenerate n = ∅) : IsAttach (SSet.remove y).ι y where
@@ -192,7 +192,7 @@ theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
       obtain ⟨θ, hθ⟩ := h
       obtain ⟨l, τ, hτ, z, rfl⟩ := K.exists_nonDegenerate x
       have e : K.map (θ ≫ τ).op z = y := by
-        rw [op_comp, FunctorToTypes.map_comp_apply]; exact hθ
+        rw [op_comp, Functor.map_comp_apply]; exact hθ
       have : Mono (θ ≫ τ) := K.mono_of_nonDegenerate ⟨y, hy⟩ _ _ e
       have le : m ≤ l := SimplexCategory.len_le_of_mono (θ ≫ τ)
       have ge : l ≤ m := by
@@ -203,7 +203,7 @@ theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
       exact Or.inr ⟨τ, hτ, by rw [← e]; simp⟩
   boundary l θ h := by
     refine ⟨⟨K.map θ.op y, fun θ' e => ?_⟩, rfl⟩
-    rw [← FunctorToTypes.map_comp_apply, ← op_comp] at e
+    rw [← Functor.map_comp_apply, ← op_comp] at e
     have : Mono (θ' ≫ θ) := K.mono_of_nonDegenerate ⟨y, hy⟩ _ _ e
     have i := SimplexCategory.eq_id_of_mono (θ' ≫ θ)
     exact h (SplitEpi.epi ⟨θ', i⟩)
@@ -324,7 +324,7 @@ def closure (T : Set (Σ n, K _⦋n⦌)) : K.Subcomplex where
   obj n := {x | ∃ t ∈ T, ∃ θ : n.unop ⟶ ⦋t.1⦌, K.map θ.op t.2 = x}
   map φ := by
     rintro _ ⟨t, ht, θ, rfl⟩
-    exact ⟨t, ht, φ.unop ≫ θ, by rw [op_comp, FunctorToTypes.map_comp_apply]; rfl⟩
+    exact ⟨t, ht, φ.unop ≫ θ, by rw [op_comp, Functor.map_comp_apply]; rfl⟩
 
 theorem closure_mono {T T' : Set (Σ n, K _⦋n⦌)} (h : T ⊆ T') : closure T ≤ closure T' := by
   rintro n _ ⟨t, ht, θ, rfl⟩

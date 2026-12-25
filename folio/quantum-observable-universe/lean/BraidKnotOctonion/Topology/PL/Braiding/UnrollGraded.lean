@@ -334,7 +334,7 @@ lemma finRotate_pow_val {m : ℕ} (q : Fin m) (t : ℕ) :
     rw [pow_succ', Equiv.Perm.mul_apply]
     rcases m with _ | m
     · exact q.elim0
-    · rw [finRotate_succ_apply, Fin.val_add, ih]
+    · rw [finRotate_apply, Fin.val_add, ih]
       simp only [Fin.val_one', Nat.add_mod_mod, Nat.mod_add_mod, ← Nat.add_assoc]
 
 lemma sig_pow (i : Fin L.k) (q : Fin (w hL hk i)) (t : ℕ) :

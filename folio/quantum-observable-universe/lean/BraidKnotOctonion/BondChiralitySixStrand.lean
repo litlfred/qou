@@ -74,33 +74,33 @@ theorem four_values {R : Type*} [CommRing R] (q : R) (hq : IsUnit q) :
       = -((3 * q ^ 2 + 1) * q ^ 3 * (q - Ring.inverse q) ^ 4) := by
   obtain ⟨u, rfl⟩ := hq
   have ha : algebraMap ℤ[T;T⁻¹] GenericField (Ring.inverse (T 1)) = genericQ⁻¹ := by
-    rw [map_ringInverse _ isUnit_T_one, Ring.inverse_eq_inv']; rfl
+    rw [map_ringInverse_of_isUnit _ isUnit_T_one, Ring.inverse_eq_inv']; rfl
   have hq0 := genericQ_ne_zero
   refine ⟨?_, ?_, ?_, ?_⟩
   · refine (sum_eq_of_generic _ _ (-(4 * T 1 * (T 1 - Ring.inverse (T 1)) ^ 4)) ?_ u).trans ?_
     · rw [S_GL _ hq0]
       simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, ha]; rfl
-    · simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, map_ringInverse _ isUnit_T_one,
+    · simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, map_ringInverse_of_isUnit _ isUnit_T_one,
         atUnit_T]
   · refine (sum_eq_of_generic _ _
       ((3 * T 1 ^ 2 + 1) * (T 1 - Ring.inverse (T 1)) ^ 4 * Ring.inverse (T 1)) ?_ u).trans ?_
     · rw [S_GR _ hq0]
       simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha, div_eq_mul_inv]; rfl
     · simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
   · refine (sum_eq_of_generic _ _
       ((T 1 ^ 2 + 1) * (3 * T 1 ^ 4 - 2 * T 1 ^ 2 + 1) * (T 1 - Ring.inverse (T 1)) ^ 4 *
         Ring.inverse (T 1)) ?_ u).trans ?_
     · rw [S_GpL _ hq0]
       simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha, div_eq_mul_inv]; rfl
     · simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
   · refine (sum_eq_of_generic _ _
       (-((3 * T 1 ^ 2 + 1) * T 1 ^ 3 * (T 1 - Ring.inverse (T 1)) ^ 4)) ?_ u).trans ?_
     · rw [S_GpR _ hq0]
       simp only [map_neg, map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha]; rfl
     · simp only [map_neg, map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
 
 /-- **`q = 1`:** in all four configurations `F(O₊) = 6` and `F(O₋) = −6`. The integers are
 checked in `ℚ` and mapped to `R`. -/

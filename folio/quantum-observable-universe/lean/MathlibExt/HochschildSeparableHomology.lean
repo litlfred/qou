@@ -1,6 +1,9 @@
 import MathlibExt.HochschildChainComplexAndHKR
 import MathlibExt.HochschildSeparableVanishing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hochschild homology of a separable algebra vanishes in positive degree
 
@@ -211,11 +214,11 @@ noncomputable def slotPair {n : ℕ} (f : Fin (n + 2) → A) :
   LinearMap.mk₂ R
     (fun p q => PiTensorProduct.tprod R (Function.update (Function.update f 0 (f 0 * p)) 1 q))
     (fun p p' q => by
-      dsimp only
+      (try dsimp only)
       simp only [Function.update_comm (show (0 : Fin (n + 2)) ≠ 1 by simp), mul_add,
         (PiTensorProduct.tprod R).map_update_add])
     (fun c p q => by
-      dsimp only
+      (try dsimp only)
       simp only [Function.update_comm (show (0 : Fin (n + 2)) ≠ 1 by simp), mul_smul_comm,
         (PiTensorProduct.tprod R).map_update_smul])
     (fun p q q' => by

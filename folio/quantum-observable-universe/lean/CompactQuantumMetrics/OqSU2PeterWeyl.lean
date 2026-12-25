@@ -366,7 +366,7 @@ theorem haar_ne {m n : ℕ} (hmn : m ≠ n) (a k : Fin (m + 1)) (l b : Fin (n + 
   have hT := haar_isCoMap q hq k l
   have h1 := coMap_eq q hq hT a b
   have h0 := coMap_zero_zero q hq hT hmn
-  simp only at h1 h0
+  (try simp only at h1 h0)
   rw [h1, h0, ite_self]
 
 /-- Torus invariance removes the terms with `k ≠ l`. -/

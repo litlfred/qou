@@ -60,7 +60,7 @@ noncomputable def quantize (g : Λ → R) (X : Λ → A) : AddMonoidAlgebra R Λ
 omit [AddCommGroup Λ] in
 @[simp] theorem quantize_single (g : Λ → R) (X : Λ → A) (v : Λ) (r : R) :
     quantize g X (single v r) = r • g v • X v :=
-  (Finsupp.lsum_single R _ v r).trans (by simp)
+  (Finsupp.lsum_single R _ v r).trans (by (try simp))
 
 /-- The elements of `R[Λ]` whose monomials `x^v` all have `h v = n`. -/
 def Homog (h : Λ →+ ℤ) (n : ℤ) (f : AddMonoidAlgebra R Λ) : Prop := ∀ v, f v ≠ 0 → h v = n

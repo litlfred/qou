@@ -128,7 +128,7 @@ theorem monodromyN_total (f : X ⟶ X) (n : ℕ) (g : BraidGroup (n + 1)) :
   induction g using PresentedGroup.induction_on with
   | _ w =>
   induction w using FreeGroup.induction_on with
-  | C1 =>
+  | one =>
       rw [map_one, map_one]
       exact (Category.id_comp _).trans (Category.comp_id _).symm
   | of i =>

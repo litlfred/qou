@@ -2,6 +2,9 @@ import BraidKnotOctonion.QuantumSl2CovariantLaplacianEnd
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `V^{⊗n}` over a commutative ring: every adjacent `Ř` intertwines `Δ⁽ⁿ⁾`
 

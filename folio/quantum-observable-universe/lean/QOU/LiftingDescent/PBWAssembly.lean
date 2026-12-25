@@ -134,7 +134,7 @@ theorem comul_orderedMono (l : List ι) (hl : l.Nodup) (J : ι →₀ ℕ)
   | nil =>
     have hJ0 : J = 0 := by ext x; exact hJ x (List.not_mem_nil)
     subst hJ0
-    rw [Finset.antidiagonal_zero, Finset.sum_singleton]
+    rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]
     show Coalgebra.comul (R := R) (1 : U) = (1 : U) ⊗ₜ[R] (1 : U)
     rw [Bialgebra.comul_one]; rfl
   | cons j l ih =>

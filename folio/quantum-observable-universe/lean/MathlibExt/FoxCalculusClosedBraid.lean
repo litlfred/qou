@@ -195,7 +195,7 @@ theorem fox_inv (c : ι → Rˣ) (g : FreeGroup ι) : fox c g⁻¹ = -((char c g
 theorem fox_sum [Fintype ι] (c : ι → Rˣ) (g : FreeGroup ι) :
     ∑ j, fox c g j * ((c j : R) - 1) = (char c g : R) - 1 := by
   induction g using FreeGroup.induction_on with
-  | C1 => simp [fox_one]
+  | one => simp [fox_one]
   | of i => simp [fox_of, char, Pi.single_apply]
   | inv_of i h =>
     rw [fox_inv, map_inv]

@@ -99,7 +99,7 @@ theorem top_comm_incl_incl (m : ℕ) (a : Hecke K q qi m) :
       obtain ⟨i, rfl⟩ := hy
       rw [heckeIncl_σ, heckeIncl_σ]
       exact (σ_commute K q qi (m + 2) (Fin.last (m + 1)) (i.castSucc.castSucc)
-        (by simp [Fin.coe_castSucc]; omega)).symm
+        (by simp [Fin.coe_castSucc]; (try omega))).symm
   | algebraMap r => simp [Algebra.algebraMap_eq_smul_one]
   | add x y _ _ hx hy => rw [map_add, map_add, add_mul, mul_add, hx, hy]
   | mul x y _ _ hx hy =>

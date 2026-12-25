@@ -127,7 +127,7 @@ theorem of_mul_nf (i : Fin 2) (h : Heis) :
 /-- Left multiplication on normal forms follows `F₂ → Heis`. -/
 theorem mk_mul_nf (w : F₂) : ∀ h : Heis, (w : Q) * nf h = nf (f2ToHeis w * h) := by
   induction w using FreeGroup.induction_on with
-  | C1 => intro h; simp
+  | one => intro h; simp
   | of i => intro h; simpa [f2ToHeis] using of_mul_nf i h
   | inv_of i ih =>
     intro h

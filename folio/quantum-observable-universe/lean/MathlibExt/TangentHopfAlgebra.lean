@@ -8,6 +8,9 @@ import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib.RingTheory.Bialgebra.Hom
 import MathlibExt.HopfAntipodeAntimul
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The tangent algebra of a commutative Hopf algebra is a Hopf algebra
 

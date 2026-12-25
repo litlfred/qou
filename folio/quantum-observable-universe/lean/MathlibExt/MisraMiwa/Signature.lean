@@ -162,8 +162,8 @@ theorem exists_isLow {w : ℤ → ℤ} (hw : ∀ x, w x ≤ 1) {m n : ℤ} (hm :
   have key : ∀ a b, part w' a b = -part w (1 - b) (1 - a) := fun a b => by
     rw [part, part, ← sum_neg_distrib]
     refine sum_nbij' (fun x => -x) (fun x => -x) ?_ ?_ ?_ ?_ ?_
-    · intro x hx; rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega)
-    · intro x hx; rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega)
+    · intro x hx; rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega)
+    · intro x hx; rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega)
     · intro x _; exact neg_neg x
     · intro x _; exact neg_neg x
     · intro x _; rfl

@@ -2,6 +2,9 @@ import Mathlib.Algebra.FreeAlgebra
 import Mathlib.RingTheory.Congruence.Basic
 import Mathlib.Algebra.RingQuot
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `O_q(M_n)`: generators and FRT relations (base for `O_q(SL_3)`)
 

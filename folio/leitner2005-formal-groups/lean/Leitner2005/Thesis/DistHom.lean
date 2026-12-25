@@ -267,7 +267,7 @@ def comul (G : FormalGroupLaw R ι) : DistConvAlg G →ₐ[R] DistConvAlg G ⊗[
     (by
       classical
       change comulLin R ι (Finsupp.single 0 1) = _
-      rw [comulLin_single, Finset.antidiagonal_zero, Finset.sum_singleton]
+      rw [comulLin_single, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]
       rfl)
     (by
       classical

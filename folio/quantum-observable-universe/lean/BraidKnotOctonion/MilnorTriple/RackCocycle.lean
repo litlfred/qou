@@ -168,7 +168,7 @@ theorem braid_induction {P : Braid m → Prop} (h1 : P 1) (hσ : ∀ i, P (σ i)
     (hmul : ∀ a b, P a → P b → P (a * b)) (hinv : ∀ a, P a → P a⁻¹) (b : Braid m) : P b := by
   refine QuotientGroup.induction_on b fun x => ?_
   induction x using FreeGroup.induction_on with
-  | C1 => exact h1
+  | one => exact h1
   | of i => exact hσ i
   | inv_of i h => exact hinv _ h
   | mul x y hx hy => exact hmul _ _ hx hy

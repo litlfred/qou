@@ -159,7 +159,7 @@ theorem deformedCross_hecke (F : AdmFamily Ψ I) {X : C} {s z : K}
 omit [MonoidalLinear K C] in
 /-- The scaled crossings satisfy the braid relations. -/
 theorem isBraidFamily_deformedCross (F : AdmFamily Ψ I) (X : C) (s : K) (n : ℕ) :
-    IsBraidFamily (A := End (strandPow X (n + 1))) (CoxeterMatrix.Aₙ n)
+    IsBraidFamily (A := End (strandPow X (n + 1))) (CoxeterMatrix.A n)
       fun i => s • (deformedCross F X n i).hom := by
   refine isBraidFamily_typeA (fun i j h => ?_) (fun i j h => ?_)
   · have := deformedCross_comm F X n i j h
@@ -216,7 +216,7 @@ theorem exists_conj_cross (F : AdmFamily Ψ I) {h : K} (hh : IsNilpotent h)
     (hecke : (s • (AdmFamily.braid F X X).hom) ≫ (s • (AdmFamily.braid F X X).hom) =
       z • (s • (AdmFamily.braid F X X).hom) + 𝟙 _)
     {n : ℕ} (ρ : End (strandPow X (n + 1)) →ₐ[K] A) {J : Fin n → A}
-    (hJ : IsBraidFamily (CoxeterMatrix.Aₙ n) J) (hJz : ∀ i, J i * J i = z • J i + 1)
+    (hJ : IsBraidFamily (CoxeterMatrix.A n) J) (hJz : ∀ i, J i * J i = z • J i + 1)
     (hJ1 : ∀ i, J i - ρ (cross X n i).hom ∈ multiples A h) :
     ∃ U : Aˣ, (U : A) - 1 ∈ multiples A h ∧
       ∀ i, (s • ρ (deformedCross F X n i).hom) * U = U * J i := by
@@ -347,7 +347,7 @@ variable {A : Type*} [Ring A] [Algebra K A]
 theorem exists_conj_drinfeld {X : C} {l m : K}
     (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • (β_ X X).hom + m • 𝟙 _) {n : ℕ}
     (ρ : End (strandPow X (n + 1)) →ₐ[K] A) {J : Fin n → A}
-    (hJ : IsBraidFamily (CoxeterMatrix.Aₙ n) J)
+    (hJ : IsBraidFamily (CoxeterMatrix.A n) J)
     (hJz : ∀ i, J i * J i = (eval (h * l) 0 E - eval (-(h * l)) 0 E) • J i + 1)
     (hJ1 : ∀ i, J i - ρ (cross X n i).hom ∈ multiples A h) :
     ∃ U : Aˣ, (U : A) - 1 ∈ multiples A h ∧ ∀ i,

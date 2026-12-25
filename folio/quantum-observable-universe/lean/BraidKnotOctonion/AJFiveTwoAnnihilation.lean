@@ -463,7 +463,7 @@ theorem map_masbaumH (f : A →+* B) (q : A) (n : ℕ) : f (masbaumH q n) = masb
 theorem map_coloredJones52 (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
     f (coloredJones52 q N) = coloredJones52 (f q) N := by
   simp only [coloredJones52, colourQ, map_sum, map_mul, map_prod, map_sub, map_one, map_pow,
-    map_masbaumH, map_ringInverse f (hq.pow N)]
+    map_masbaumH, map_ringInverse_of_isUnit f (hq.pow N)]
 
 theorem map_fiveTwoCoeff (f : A →+* B) (q m : A) (j : ℕ) :
     f (fiveTwoCoeff j q m) = fiveTwoCoeff j (f q) (f m) := by

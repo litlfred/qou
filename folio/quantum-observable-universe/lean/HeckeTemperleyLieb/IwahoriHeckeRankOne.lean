@@ -43,7 +43,7 @@ inherits `CommRing` solely from a `CommRing` base, and Mathlib has no
 and the conclusion drawn from them was **wrong**.
 
 `AdjoinRoot.liftHom` is not the only way out of an `AdjoinRoot`.  Mathlib carries
-`Polynomial.eval₂AlgHom'`, which evaluates into a **noncommutative** algebra given
+`Polynomial.eval₂AlgHom`, which evaluates into a **noncommutative** algebra given
 only that the scalars commute with the chosen element — supplied here by
 `Algebra.commutes` — and `Ideal.Quotient.liftₐ`, which descends it through the
 quotient.  Composing the two builds the inverse with no commutativity hypothesis
@@ -111,7 +111,7 @@ theorem toAdjoinRoot_σ :
 
 /-! ### The inverse, and the identification
 
-Built with `Polynomial.eval₂AlgHom'` (noncommutative target) and descended via
+Built with `Polynomial.eval₂AlgHom` (noncommutative target) and descended via
 `Ideal.Quotient.liftₐ`. -/
 
 /-- Evaluation `K[X] →ₐ[K] H` at the Hecke generator.  Uses the

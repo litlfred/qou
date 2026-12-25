@@ -4,6 +4,9 @@ import Mathlib.CategoryTheory.Sites.Sheaf
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.WellFounded
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The finite-join topology of a locally distributive order, its sheaves and its points
 
@@ -146,7 +149,7 @@ def res {x y : α} (h : x ≤ y) : P.obj (op y) → P.obj (op x) := P.map (homOf
 omit [OrderBot α] [LocallyDistributive α] in
 theorem res_res {x y z : α} (h : x ≤ y) (h' : y ≤ z) (a : P.obj (op z)) :
     res P h (res P h' a) = res P (h.trans h') a := by
-  simp only [res, ← FunctorToTypes.map_comp_apply, ← op_comp, homOfLE_comp]
+  simp only [res, ← Functor.map_comp_apply, ← op_comp, homOfLE_comp]
 
 /-- `P` has a unique section over `⊥`. -/
 def UniqueInitial : Prop := ∃ a : P.obj (op ⊥), ∀ b, b = a
@@ -250,9 +253,9 @@ theorem isSheaf_iff : Presieve.IsSheaf (causalTopology α) P ↔ UniqueInitial P
       obtain ⟨c, hc, hu⟩ := hP S hS f hf
       refine ⟨c, ⟨?_, ?_⟩, fun d hd => hu d fun z g hz => ?_⟩
       · refine (hc (homOfLE (h.1 (.inl rfl))) (.inl le_rfl)).trans ?_
-        rw [hfx x (homOfLE (h.1 (.inl rfl))) (.inl le_rfl) le_rfl]; exact FunctorToTypes.map_id_apply P a
+        rw [hfx x (homOfLE (h.1 (.inl rfl))) (.inl le_rfl) le_rfl]; exact Functor.map_id_apply P a
       · refine (hc (homOfLE (h.1 (.inr rfl))) (.inr le_rfl)).trans ?_
-        rw [hfy y (homOfLE (h.1 (.inr rfl))) (.inr le_rfl) le_rfl]; exact FunctorToTypes.map_id_apply P b
+        rw [hfy y (homOfLE (h.1 (.inr rfl))) (.inr le_rfl) le_rfl]; exact Functor.map_id_apply P b
       · rcases hz with h' | h'
         · rw [hfx z g (.inl h') h', ← hd.1, res_res]; rfl
         · rw [hfy z g (.inr h') h', ← hd.2, res_res]; rfl

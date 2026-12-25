@@ -85,7 +85,7 @@ theorem chiral_brocard_weights (q r : Kˣ) :
     (x + y) * (y + z) = c * (q ^ 2 + 1) ∧ (z + x) * (z + y) = c * (q ^ 2 + q) ∧
       (x + y) * (x + z) = c * (q ^ 3 + q) := by
   have h := q.mul_inv
-  refine ⟨?_, ?_, ?_⟩ <;> dsimp only
+  refine ⟨?_, ?_, ?_⟩ <;> (try dsimp only)
   · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 2 * ↑q⁻¹ + q * ↑q⁻¹ + ↑q⁻¹ + q) * h
   · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 2 * ↑q⁻¹ + 2 * q * ↑q⁻¹ + ↑q⁻¹ + q + 1) * h
   · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 3 * ↑q⁻¹ + q ^ 2 * ↑q⁻¹ + q * ↑q⁻¹ + q ^ 2 + ↑q⁻¹ + q) * h

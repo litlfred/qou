@@ -10,6 +10,9 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.Module.Opposite
 import Mathlib.Tactic.NoncommRing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Cellular algebras: the form on a cell module, and its simple head
 

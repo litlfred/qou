@@ -516,7 +516,7 @@ theorem loops_last (w : F n) : ∃ l : F (n + 1),
     artinRep (n + 1) (loops n w) (y (n + 1) (n + 1)) = l * y (n + 1) (n + 1) * l⁻¹ ∧
     kill n l = w⁻¹ := by
   induction w using FreeGroup.induction_on with
-  | C1 => exact ⟨1, by rw [_root_.map_one, _root_.map_one]; simp, by simp⟩
+  | one => exact ⟨1, by rw [_root_.map_one, _root_.map_one]; simp, by simp⟩
   | of j =>
     have hj : (j : ℕ) ≤ n := by omega
     have hA := A_last (n := n) (d := n - j) (by omega)

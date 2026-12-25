@@ -188,7 +188,7 @@ theorem normalClosure_fixRels (φ : MulAut (F n)) :
     set N := Subgroup.normalClosure (fixRels φ)
     have hN : N.Normal := Subgroup.normalClosure_normal
     induction w using FreeGroup.induction_on with
-    | C1 => simp
+    | one => simp
     | of i => exact Subgroup.subset_normalClosure ⟨i, rfl⟩
     | inv_of i h =>
       show φ (x i)⁻¹ * ((x i)⁻¹)⁻¹ ∈ N

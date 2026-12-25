@@ -86,7 +86,7 @@ theorem det_smul_eq_sum (v : Fin r → Fin r → R) (d : Fin r → R) :
   have h : coordWedge φ a = 0 := Basis.ext_alternating (Pi.basisFun R (Fin r)) fun w hw =>
     absurd (Fintype.card_le_of_injective w hw) (by simp)
   have h1 := congrArg (fun ω => ω (Fin.cons d v)) h
-  dsimp only at h1
+  (try dsimp only at h1)
   rw [coordWedge_apply, Fin.sum_univ_succ] at h1
   simp only [Fin.val_zero, pow_zero, one_mul, Fin.removeNth_zero, Fin.tail_cons, Fin.cons_zero,
     Fin.cons_succ, AlternatingMap.zero_apply] at h1

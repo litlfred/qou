@@ -207,7 +207,7 @@ lemma eV_pow_vn (n i : ℕ) (hi : i ≤ n) : ∀ k, k ≤ i →
     rw [h1, ← Nat.cast_mul]
     congr 1
     have h2 := Nat.add_one_mul_choose_eq (n - i + k) k
-    simp only [Nat.succ_eq_add_one] at h2
+    (try simp only [Nat.succ_eq_add_one] at h2)
     rw [Nat.factorial_succ, mul_assoc, mul_comm ((n - i + k).choose k), h2, ← add_assoc]
     ring
 
@@ -221,7 +221,7 @@ lemma fV_pow_vn (n i : ℕ) : ∀ k,
     rw [show ((i + k : ℕ) : K) + 1 = ((i + k + 1 : ℕ) : K) by push_cast; ring, ← Nat.cast_mul]
     congr 1
     have h2 := Nat.add_one_mul_choose_eq (i + k) k
-    simp only [Nat.succ_eq_add_one] at h2
+    (try simp only [Nat.succ_eq_add_one] at h2)
     rw [Nat.factorial_succ, mul_assoc, mul_comm ((i + k).choose k), h2]
     ring
 

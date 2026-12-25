@@ -97,7 +97,7 @@ theorem mem_span_six {φ : Braid 2 →* Aˣ} (hφ : Quadratic R φ) (β : Braid 
     induction β using PresentedGroup.induction_on with
     | _ y =>
       induction y using FreeGroup.induction_on with
-      | C1 => intro x hx; rw [map_one, map_one, Units.val_one, mul_one]; exact hx
+      | one => intro x hx; rw [map_one, map_one, Units.val_one, mul_one]; exact hx
       | of i =>
         intro x hx
         fin_cases i

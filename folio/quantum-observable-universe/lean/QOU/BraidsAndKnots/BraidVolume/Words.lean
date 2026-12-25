@@ -91,7 +91,7 @@ theorem exists_spell {m : ℕ} (b : Braid m) : ∃ w, Valid m w ∧ spell m w = 
   induction b using PresentedGroup.induction_on with
   | _ x =>
     induction x using FreeGroup.induction_on with
-    | C1 => exact ⟨[], fun _ h => absurd h List.not_mem_nil, rfl⟩
+    | one => exact ⟨[], fun _ h => absurd h List.not_mem_nil, rfl⟩
     | of i => exact ⟨[(i, true)], h1 _ i.2, by
         rw [spell, List.map_singleton, List.prod_singleton, letter, dif_pos i.2, if_pos rfl]; rfl⟩
     | inv_of i _ => exact ⟨[(i, false)], h1 _ i.2, by

@@ -127,7 +127,7 @@ lemma seg_sVerts (m e A : ℝ) (j : Fin 6) (u : ℝ) :
     (polyOf ℝ (sVerts m e A)).seg j u = ![(sPt m e A j u).1, (sPt m e A j u).2, 0] := by
   funext i
   fin_cases j <;> fin_cases i <;>
-    simp [Polygon.seg, polyOf, Polygon.next, sVerts, sRect, sPt, finRotate_succ_apply] <;> ring
+    simp [Polygon.seg, polyOf, Polygon.next, sVerts, sRect, sPt, finRotate_apply] <;> ring
 
 lemma sPt_eq_of_seg {m e A A' : ℝ} {j j' : Fin 6} {u u' : ℝ}
     (h : (polyOf ℝ (sVerts m e A)).seg j u = (polyOf ℝ (sVerts m e A')).seg j' u') :

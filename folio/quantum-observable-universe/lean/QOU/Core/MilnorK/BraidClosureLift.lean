@@ -34,7 +34,7 @@ abbrev group := PresentedGroup β.rels
 
 theorem mk_phi (u : FreeGroup (Fin n)) : (PresentedGroup.mk β.rels (β.φ u)) = PresentedGroup.mk β.rels u := by
   induction u using FreeGroup.induction_on with
-  | C1 => rw [map_one, map_one]
+  | one => rw [map_one, map_one]
   | of i => exact (PresentedGroup.mk_eq_mk_of_inv_mul_mem (rels := β.rels) ⟨i, rfl⟩).symm
   | inv_of i h => rw [map_inv, map_inv, h, map_inv]
   | mul u v hu hv => rw [map_mul, map_mul, hu, hv, map_mul]
@@ -73,7 +73,7 @@ include hc
 theorem lift_central (y c : Fin n → E) (hcz : ∀ i, p (c i) = 1) (u : FreeGroup (Fin n)) :
     ∃ z, p z = 1 ∧ FreeGroup.lift (fun i => c i * y i) u = z * FreeGroup.lift y u := by
   induction u using FreeGroup.induction_on with
-  | C1 => exact ⟨1, map_one p, by simp⟩
+  | one => exact ⟨1, map_one p, by simp⟩
   | of i => exact ⟨c i, hcz i, by simp⟩
   | inv_of i _ => exact ⟨(c i)⁻¹, by rw [map_inv, hcz i, inv_one], by
       simp only [map_inv, FreeGroup.lift_apply_of, mul_inv_rev]; exact (hc _ (by rw [map_inv, hcz i, inv_one]) _).symm⟩

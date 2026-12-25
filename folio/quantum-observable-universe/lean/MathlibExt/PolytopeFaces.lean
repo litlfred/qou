@@ -111,7 +111,7 @@ theorem Rep.adjoin {s : Finset V} {a : V → ℚ} {p x : V} (h : Rep s a p) (hx 
     Rep (insert x s) (fun v => if v = x then c else (1 - c) * a v) (c • x + (1 - c) • p) := by
   have hne : ∀ v ∈ s, v ≠ x := fun v hv h => hx (h ▸ hv)
   refine ⟨fun v hv => ?_, ?_, ?_⟩
-  · dsimp only
+  · (try dsimp only)
     split_ifs with hvx
     · exact h0
     · exact mul_pos (sub_pos.2 h1) (h.pos v ((mem_insert.1 hv).resolve_left hvx))

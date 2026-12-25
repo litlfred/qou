@@ -227,7 +227,7 @@ def form (hr : Ranked s r) (hr' : Ranked t r') : cycles s t →+ cycles s t →+
     fun m m' => by
       obtain ⟨k, hk⟩ := even_star_sub_star hr hr' n m
       obtain ⟨k', hk'⟩ := even_star_sub_star hr hr' n m'
-      dsimp only
+      (try dsimp only)
       rw [AddSubgroup.coe_add, star_add_right, star_add_right]
       omega) fun n n' => by
     refine AddMonoidHom.ext fun m => ?_
