@@ -2,14 +2,14 @@
 # qou-huev
 $schema: bean/1.0.0
 title: 'SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-25T14:20:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -46,3 +46,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a derivation of the covariance and grading premises behind the Jucys-Murphy covariant derivative, and any proof of rho = 1 from the vertex words.
+
+## 2026-12-25T14:20Z claimed (thread "Derive electroweak hypercharge and Higgs", S4)
+Owner thread: https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD . Working: rho = 1 from the covariant-derivative / Higgs-gauge vertex words (HWW, HZZ, HHWW, HHZZ) on main, using the custodial bidoublet closure of the 2026-12-24 ruling (sigma = -1). Branch claude/huev-rho-custodial-2026-12-25. Math PR only on an owner card.
