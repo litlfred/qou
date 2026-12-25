@@ -1,4 +1,4 @@
-The **:defterm[gravitational constant]{#gravitational-constant}** at :refterm[aether parameter]{#aether-parameter} $q$ is
+The **:defterm[gravitational constant]{#gravitational-constant}** at :refterm[aether deformation parameter]{#aether-parameter} $q$ is
 
 $$
   G_q := \frac{c_q^3 \cdot \hbar_q}{S_{\mathrm{cell}}(q)}

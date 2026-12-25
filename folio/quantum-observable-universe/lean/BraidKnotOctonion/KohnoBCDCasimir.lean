@@ -386,7 +386,7 @@ omit hsym in
 theorem eS_add_eA_add_e0 (h2 : (2 : K) ≠ 0) : eS B hB ε + eA B hB ε + e0 B hB = 1 := by
   rw [eS, eA]
   have : (2 : K)⁻¹ * (1 + ε) + (2 : K)⁻¹ * (1 - ε) = 1 := by
-    rw [← mul_add]; field_simp; ring
+    rw [← mul_add]; linear_combination mul_inv_cancel₀ h2
   calc (2 : K)⁻¹ • (1 + flipOp) - ((2 : K)⁻¹ * (1 + ε)) • e0 B hB
         + ((2 : K)⁻¹ • (1 - flipOp) - ((2 : K)⁻¹ * (1 - ε)) • e0 B hB) + e0 B hB
       = ((2 : K)⁻¹ + (2 : K)⁻¹) • (1 : Module.End K (W ⊗[K] W))
@@ -395,29 +395,29 @@ theorem eS_add_eA_add_e0 (h2 : (2 : K) ≠ 0) : eS B hB ε + eA B hB ε + e0 B h
     _ = 1 := by
         rw [this, sub_self, zero_smul, add_zero, ← two_mul, mul_inv_cancel₀ h2, one_smul]
 
-theorem flipOp_mul_eS (h2 : (2 : K) ≠ 0) : flipOp * eS B hB ε = eS B hB ε + ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
+theorem flipOp_mul_eS (_h2 : (2 : K) ≠ 0) : flipOp * eS B hB ε = eS B hB ε + ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
   rw [eS]
   simp only [mul_sub, mul_smul_comm, mul_add, mul_one, flipOp_sq, flipOp_mul_e0 B hB hsym,
     smul_smul]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> ring1
 
-theorem flipOp_mul_eA (h2 : (2 : K) ≠ 0) : flipOp * eA B hB ε = -eA B hB ε - ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
+theorem flipOp_mul_eA (_h2 : (2 : K) ≠ 0) : flipOp * eA B hB ε = -eA B hB ε - ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
   rw [eA]
   simp only [mul_sub, mul_smul_comm, mul_one, flipOp_sq, flipOp_mul_e0 B hB hsym, smul_smul]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> ring1
 
-theorem e0_mul_eS (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
+theorem e0_mul_eS (_h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
     e0 B hB * eS B hB ε = 0 := by
   rw [eS]
   simp only [mul_sub, mul_smul_comm, mul_add, mul_one, e0_mul_flipOp B hB hsym,
     e0_mul_e0 B hB hN]
-  match_scalars <;> field_simp <;> ring
+  match_scalars; ring1
 
-theorem e0_mul_eA (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
+theorem e0_mul_eA (_h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
     e0 B hB * eA B hB ε = 0 := by
   rw [eA]
   simp only [mul_sub, mul_smul_comm, mul_one, e0_mul_flipOp B hB hsym, e0_mul_e0 B hB hN]
-  match_scalars <;> field_simp <;> ring
+  match_scalars; ring1
 
 /-- **`Ω` in the spectral idempotents.** -/
 theorem casimirOp_eq_spectral (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) {r : ℕ}
@@ -431,7 +431,9 @@ theorem casimirOp_eq_spectral (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K
     rw [e0, smul_smul, mul_inv_cancel₀ hN, one_smul]
   rw [hK]
   unfold flipOp
-  match_scalars <;> field_simp <;> ring
+  have i2 := mul_inv_cancel₀ h2
+  match_scalars <;> first | ring1 | linear_combination ((2 : K)⁻¹ * ε) * i2 |
+    linear_combination (-(2 : K)⁻¹) * i2
 
 end Form
 

@@ -8,7 +8,7 @@ $$
   \;=\;
   \underbrace{T_{\mathrm{reg}}(\varrho)}_{\text{regularized two-point}}
   \;-\;
-  \underbrace{C(\varrho)}_{\text{diagonal contact}} ,
+  \underbrace{C(\varrho)}_{\text{diagonal contact}} .
 $$
 *Assume the contact hypothesis: the contact coefficient $C(\varrho)$ is the fundamental ($N=2$) Markov trace of a braid $\beta_K$ whose closure is the knot $K$ of $\varrho$,*
 $$

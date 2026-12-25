@@ -16,7 +16,6 @@ export default theorem({
   cites: [
     "drinfeld1985",
     "jimbo1986",
-    "reshetikhin-turaev1990",
     "gasper-rahman-2004",
   ],
   computation: {

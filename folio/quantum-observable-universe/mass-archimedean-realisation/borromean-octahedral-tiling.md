@@ -20,4 +20,4 @@ $$
 
 *where $D$ is the Bloch--Wigner function and $G$ is Catalan's constant.*
 
-The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[Ch.~6]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. That $\mathbb{H}^3/\Gamma$ is homeomorphic to the complement of the rings is part of Thurston's result and is cited; items 1 to 3 do not use it.
+The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[§3.4]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. That $\mathbb{H}^3/\Gamma$ is homeomorphic to the complement of the rings is part of Thurston's result and is cited; items 1 to 3 do not use it.

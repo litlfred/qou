@@ -3,7 +3,7 @@ Weak duality and complementary slackness for the operator-selection LP
 (bean qou-skf0; sketch `prf:frobenius-self-duality-forces-lp-dual-extraction`,
 Steps 3–4).
 
-The primal, on a vector space `V` over an ordered field (the sketch takes
+The primal, on a module `V` over an ordered commutative ring (the sketch takes
 `V = TL_n(q)` and the functionals `x ↦ τ(a · x)`):
   minimise `cost x` subject to `one x = n` and `g i x ≥ 0` for each block `i`.
 A dual point is `(u₀, u)` with `u ≥ 0` and
@@ -20,14 +20,14 @@ space, not finite-dimensional LP strong duality.
 import Mathlib.Algebra.Module.Submodule.LinearMap
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 namespace QOU.MassTheory.OperatorSelectionWeakDuality
 
 open Finset
 
-variable {K V ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K V ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup V] [Module K V] [Fintype ι]
 
 /-- Primal feasibility. -/

@@ -1,4 +1,5 @@
 /-
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 # A=4 (⁴He) binding precision is a NEGATIVE leading-order 4-body channel — the mirror of A=3
 
 Companion to `A3PrecisionOrderSeparation`. Physical ratio `ρ_strong(4) = B(⁴He)/B(²H) = 13.0316`. The

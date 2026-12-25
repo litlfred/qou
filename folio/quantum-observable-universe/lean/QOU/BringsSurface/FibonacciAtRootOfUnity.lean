@@ -48,8 +48,8 @@ constraint of `U_q 𝔰𝔩₂`-modules at `q = e^{πiħ}` (Drinfeld 1989/90; Ka
 at `k ∈ ℕ` the level-`k` fusion category is the semisimplified quotient (Finkelberg 1996). At
 `k = 3` its integer-spin part is the Fibonacci category. This step needs convergence of the KZ
 holonomy at a numerical `ħ`, so it belongs in `QOU/Transcendental/` and is not claimed here. The
-degree-≥ 6 pentagon (Bar-Natan's Conjecture 1, a named hypothesis in the tower) plays no role:
-§2 does not use the tower at all.
+degree-≥ 6 pentagon of the tower (once a named hypothesis, Bar-Natan's Conjecture 1; the tower is
+now proved in `RationalAssociator/AllLevels.lean`) plays no role: §2 does not use the tower at all.
 -/
 
 namespace QOU.BringsSurface.FibonacciAtRootOfUnity

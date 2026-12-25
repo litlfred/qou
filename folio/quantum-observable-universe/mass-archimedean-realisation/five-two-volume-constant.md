@@ -50,5 +50,5 @@ cycles and its cusp condition are proved. By Poincaré's polyhedron theorem \cit
 $\mathbb{H}^3/\Gamma$ is then $\mathrm{V}_{5_2}$, and $\Gamma$ is isomorphic to the knot group, since
 [the representation is injective](#prop:ideal-gluing-presentation). That $\Gamma$ is the holonomy of the
 complete hyperbolic structure on $S^3 \setminus 5_2$, so that $\mathrm{V}_{5_2}$ is its hyperbolic
-volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978}, with the
+volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978,mostow1968}, with the
 volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.

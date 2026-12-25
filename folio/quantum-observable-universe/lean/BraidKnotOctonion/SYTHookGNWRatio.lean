@@ -224,7 +224,7 @@ theorem betaProdGap_ratio (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : �
   intro j hj
   rw [Finset.mem_range] at hi; rw [Finset.mem_Ioo] at hj
   have hne := betaNat_ne l hl hj.1 hj.2
-  field_simp
+  exact (mul_div_cancel₀ _ hne).symm
 
 /-- `betaFactProd` is a positive natural number (product of factorials). -/
 theorem betaFactProd_pos (l : List ℕ) : 0 < QOU.Mathlib.SYTEnum.betaFactProd l := by

@@ -4,7 +4,7 @@ export default definition({
   label: "def:aether-parameter-planck",
   defines: ["aether-parameter-planck"],
   renamedFrom: ["def:substrate-parameter-planck"],
-  title: "Aether parameter and quantum Planck constant",
+  title: "Aether deformation parameter and quantum Planck constant",
   lean: { ref: "qou:QOU.AlgebraicSubstrate.AetherParameterPlanck",
     validation: "not_checked",
   },

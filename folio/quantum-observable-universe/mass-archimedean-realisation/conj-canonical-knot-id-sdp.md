@@ -1,4 +1,4 @@
-*Let $\mathfrak{E}_0$ be the hadronic energy scale and $q_0$ the :refterm[aether parameter]{#aether-parameter}. For $^2\mathrm{H}$, $^3\mathrm{H}$, and $^3\mathrm{He}$, the joint mass-tower confinement SDP uniquely selects the canonical knot.*
+*Let $\mathfrak{E}_0$ be the hadronic energy scale and $q_0$ the :refterm[aether deformation parameter]{#aether-parameter}. For $^2\mathrm{H}$, $^3\mathrm{H}$, and $^3\mathrm{He}$, the joint mass-tower confinement SDP uniquely selects the canonical knot.*
 
 *The SDP minimises the Frobenius residual over Gröbner–Shirshov normal forms. The unique global minimizers are $6_2$ for $^2\mathrm{H}$, $8_{11}$ for $^3\mathrm{H}$, and $L_{6a4}$ for $^3\mathrm{He}$. The residuals match AME \cite{ame2020} binding energies to within 0.5%.*
 

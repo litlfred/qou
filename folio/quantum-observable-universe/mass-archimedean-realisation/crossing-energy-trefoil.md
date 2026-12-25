@@ -19,7 +19,7 @@ $$
   =  3q.
 $$
 
-At the :refterm[aether parameter]{#aether-parameter} $q \approx 1.110$:
+At the :refterm[aether deformation parameter]{#aether-parameter} $q \approx 1.110$:
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\tau(2,3))
