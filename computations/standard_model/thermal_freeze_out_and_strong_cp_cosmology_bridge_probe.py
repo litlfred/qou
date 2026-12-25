@@ -174,7 +174,7 @@ def main() -> None:
     pi = arb.pi()
     q0 = arb(str(q_at(105)))
 
-    # Load upstream QOU zero-fit witnesses (#19004 cosmology, #18962 Strong-CP, #18950 F6 cells)
+    # Load upstream QOU zero-fit witnesses (#19004 cosmology, #18962 Strong-CP, #18950 F6 cells, Wave-17 substrate bridge)
     w_cosmo = json.loads(
         (REPO_ROOT / "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json").read_text()
     )["data"]
@@ -183,6 +183,9 @@ def main() -> None:
     )["data"]
     w_f67 = json.loads(
         (REPO_ROOT / "computations/standard_model/electroweak-f6-f7-running-bridge.witness.json").read_text()
+    )["data"]
+    w_sub_w17 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json").read_text()
     )["data"]
 
     G_F_qou = arb(w_cosmo["qou_zero_fit_inputs_85dps"]["G_F_sigma_minus1_GeV_inv2"])
@@ -521,11 +524,31 @@ def main() -> None:
         source="ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_axion_mass_inverse_fa_scaling",
     )
 
+    sub_p2 = w_sub_w17["pillar2_thermal_relic_freezeout_85dps"]
+    sub_xf_100 = arb(sub_p2["wimp_100GeV_x_f"])
+    sub_m_GK_TeV = arb(sub_p2["griest_kamionkowski_Dirac_m_TeV"])
+    err_sub_xf = abs(sub_xf_100 - xf_100) / xf_100
+    err_sub_mGK = abs(sub_m_GK_TeV - m_GK_Dirac_TeV) / m_GK_Dirac_TeV
+    wb.add_assertion(
+        name="wave17_substrate_bridge_freezeout_and_gk_ceiling_cross_certified",
+        computed=_flag(bool(err_sub_xf < arb("1e-7")) and bool(err_sub_mGK < arb("1e-7"))),
+        expected="1",
+        tolerance="0",
+        source="QOUSubstrateStellarFreezeOutAndAtomicBridge.griest_kamionkowski_unitarity_ceiling_law",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge",
+        "qou_substrate_continuum_bridge_provenance": {
+            "wave": "F29 Wave 17",
+            "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+            "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+            "wimp_100GeV_xf_rel_diff_vs_qou_substrate": fmt_arb(err_sub_xf, 20),
+            "griest_kamionkowski_Dirac_m_rel_diff_vs_qou_substrate": fmt_arb(err_sub_mGK, 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),

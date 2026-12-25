@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:25:40.624809+00:00",
-  "commitSha": "f4ed5f68df04a0e251224bee7aff78b704abdbca",
+  "computedAt": "2026-12-25T10:00:20.549081+00:00",
+  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "StellarFusionGamowPeakAndHoyleBridge.stellar_burning_energy_ladder"
+    },
+    {
+      "name": "wave17_substrate_bridge_gamow_and_hoyle_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.gamow_saddle_stationarity_cleared"
     }
   ],
   "allPassed": true,
-  "durationMs": 155,
+  "durationMs": 66,
   "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
   "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
-  "scriptHash": "8f2c236ce9a1",
-  "scriptCommitSha": "f4ed5f68df04a0e251224bee7aff78b704abdbca",
+  "scriptHash": "6956a2f5aa2b",
+  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,13 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.StellarFusionGamowPeakAndHoyleBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "pp_E0_rel_diff_vs_qou_substrate": "3.9248735212413677715e-12",
+      "hoyle_nu_T8_1_rel_diff_vs_qou_substrate": "1.8079302261360837741e-11"
+    },
     "sympy_stage_t2_defects": {
       "gamow_peak_variational_identities_defect": 0,
       "pp_positron_annihilation_4me_defect": 0,
@@ -207,7 +222,7 @@
     "qou_zero_fit_inputs_85dps": {
       "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
       "alpha_inv_FormC_from_18950": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
-      "S11_0_qou_1e25_MeV_b_from_18972": "3.94714034656298367382272516724"
+      "S11_0_qou_1e25_MeV_b_from_18972": "3.94799415297843537340194354441"
     },
     "pillar1_gamow_peaks_and_solar_rate_85dps": {
       "T_sun_core_K": "1.57e7",
@@ -218,8 +233,8 @@
         "Delta_E_0_keV": "6.627906148131949963779401585023823856976061346908266649226974695150307442839650406982",
         "tau": "13.49988734463320636539619574425915509479040977400378687848482291582392048926237834360",
         "nu_exponent": "3.833295781544402121798731914753051698263469924667928959494940971941306829754126114534",
-        "sigma_v_core_cm3_per_s": "1.41094416048379438749666816387e-43",
-        "tau_p_core_Gyr_at_np_3e25": "7.486260784684660467386692"
+        "sigma_v_core_cm3_per_s": "1.41124936198926255727995058244e-43",
+        "tau_p_core_Gyr_at_np_3e25": "7.484641780897411659139117"
       },
       "cno_14N_p_gamma": {
         "E_G_MeV": "45.08269134201513827990405455511704248650968021107350706894515356989324811277487196284",

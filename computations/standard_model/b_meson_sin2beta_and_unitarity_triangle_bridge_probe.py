@@ -377,11 +377,12 @@ def main() -> None:
             # 1. Exact SymPy Stage-T2 checks
             sym_checks = verify_stage_t2_symbolic()
 
-            # 2. Load 4 merged upstream QOU witnesses
+            # 2. Load 4 merged upstream QOU witnesses + Wave-17 substrate continuum bridge
             atlas = load_json("computations/master-atlas-80dps.witness.json")
             w18 = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
             bm_w = load_json("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json")
             f9_w = load_json("computations/standard_model/f9-f10-skew-cayley-ckm-and-bring-a4-pmns-attack.witness.json")
+            w_sub_w17 = load_json("computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json")["data"]
 
             q0_proton = mp.mpf(atlas["data"]["anchors"]["q0_proton_80dps"])
             bm_by_id = {
@@ -627,6 +628,18 @@ def main() -> None:
                 f"ds={rib_j['six_triangles']['ds']['aspect_ratio_max_over_min']} — all equal area (1/2)|J_CP|",
             )
 
+            sub_p4 = w_sub_w17["pillar4_unitarity_triangle_sin2beta_85dps"]
+            sub_s2b = arb(sub_p4["sin_2beta_apex"])
+            err_sub_s2b = abs(sub_s2b - rib["_sin2b"]) / abs(rib["_sin2b"])
+            wb.add_assertion(
+                "wave17_substrate_bridge_sin2beta_cross_certified_below_1e_80",
+                "0" if err_sub_s2b < arb("1e-80") else "1",
+                "0",
+                "0",
+                "flag",
+                f"Stage-3A sin(2beta) matches Wave-17 QOU substrate bridge to {err_sub_s2b.str(4)}",
+            )
+
             wb.add_data(
                 "protocol",
                 {
@@ -641,7 +654,17 @@ def main() -> None:
                         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
                         "computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json",
                         "computations/standard_model/f9-f10-skew-cayley-ckm-and-bring-a4-pmns-attack.witness.json",
+                        "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
                     ],
+                },
+            )
+            wb.add_data(
+                "qou_substrate_continuum_bridge_provenance",
+                {
+                    "wave": "F29 Wave 17",
+                    "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+                    "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+                    "stage3_sin2beta_rel_diff_vs_qou_substrate": err_sub_s2b.str(20, radius=False),
                 },
             )
             wb.add_data("comparison_boundary", EXP_BOUNDARY)
