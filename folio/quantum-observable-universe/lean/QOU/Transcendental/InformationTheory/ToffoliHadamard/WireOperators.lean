@@ -73,7 +73,7 @@ noncomputable def gateU {k : ℕ} {s : ℝ} (hs : 2 * s ^ 2 = 1) (g : THGate k) 
   have h3 : star (gateOp s g) = gateOp s g := by
     calc star (gateOp s g) = star (gateOp s g) * (gateOp s g * gateOp s g) := by rw [h2, mul_one]
       _ = _ := by rw [← mul_assoc, h1, one_mul]
-  exact unitary.mem_iff.2 ⟨h1, by rw [h3, h2]⟩⟩
+  exact Unitary.mem_iff.2 ⟨h1, by rw [h3, h2]⟩⟩
 
 /-- The product of the gates of a circuit, in reverse order, acts on states as the circuit. -/
 theorem prod_gateU_apply {k : ℕ} {s : ℝ} (hs : 2 * s ^ 2 = 1) (C : THCircuit k) (v : WireSpace k) :

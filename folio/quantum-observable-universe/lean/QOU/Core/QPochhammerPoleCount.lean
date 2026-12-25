@@ -110,7 +110,7 @@ theorem qDenom_roots_eq_image (q : Kˣ) (n : ℕ) :
 theorem qDenom_roots_ncard (q : Kˣ) (n : ℕ)
     (hq1 : ∀ d, 0 < d → d < n → (q : K) ^ d ≠ 1) :
     {x : K | qDenom (q : K) x n = 0}.ncard = n := by
-  rw [qDenom_roots_eq_image, Set.ncard_image_of_injOn (pole_injOn q n hq1),
+  rw [qDenom_roots_eq_image, Set.InjOn.ncard_image (pole_injOn q n hq1),
     Set.ncard_eq_toFinset_card', Set.toFinset_Iio, Nat.card_Iio]
 
 /-- **The count fails at small roots of unity.** If `q^d = 1` for some

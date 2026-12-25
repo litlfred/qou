@@ -35,7 +35,7 @@ theorem cLiTwo_hasFPowerSeriesOnBall :
   refine (((FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).hasFPowerSeriesOnBall
     hrad).mono (by norm_num) cLiTwo_radius_ge_one).congr ?_
   intro z hz
-  rw [mem_emetric_ball_zero_iff] at hz
+  rw [mem_eball_zero_iff] at hz
   have hz' : ‖z‖ < 1 := by
     rw [show (1 : ENNReal) = ((1 : NNReal) : ENNReal) by simp, enorm_lt_coe] at hz
     exact_mod_cast hz

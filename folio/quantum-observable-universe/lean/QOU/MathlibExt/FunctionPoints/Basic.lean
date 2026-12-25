@@ -175,25 +175,25 @@ theorem finrank_space_le (D : X →₀ ℕ) : Module.Finite k (h.space D) ∧ Mo
     obtain ⟨p, hp⟩ : ∃ p, D p ≠ 0 := by
       by_contra hne
       push_neg at hne
-      rw [(Finsupp.ext hne : D = 0), Finsupp.degree_zero] at hn
+      rw [(Finsupp.ext hne : D = 0), map_zero] at hn
       exact absurd hn (Nat.succ_ne_zero n).symm
     have hD : D - Finsupp.single p 1 + Finsupp.single p 1 = D :=
       tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hp))
     have hd : (D - Finsupp.single p 1).degree = n := by
       have := congrArg Finsupp.degree hD
-      rw [Finsupp.degree_add, Finsupp.degree_single, hn] at this
+      rw [map_add, Finsupp.degree_single, hn] at this
       omega
     obtain ⟨h1, h2⟩ := ih _ hd
     rw [← hD]
     by_cases hle : h.space (D - Finsupp.single p 1 + Finsupp.single p 1) ≤ h.space (D - Finsupp.single p 1)
     · refine ⟨Submodule.finiteDimensional_of_le hle, (Submodule.finrank_mono hle).trans (h2.trans ?_)⟩
-      rw [Finsupp.degree_add, Finsupp.degree_single]
+      rw [map_add, Finsupp.degree_single]
       omega
     · obtain ⟨f₀, h3, h4⟩ := Set.not_subset.1 hle
       have h5 := h.space_step _ p h3 h4
       refine ⟨Submodule.finiteDimensional_of_le h5, (Submodule.finrank_mono h5).trans ((Submodule.finrank_add_le_finrank_add_finrank _ _).trans ?_)⟩
       have h6 : Module.finrank k (k ∙ f₀) ≤ 1 := (finrank_span_le_card _).trans (by simp)
-      rw [Finsupp.degree_add, Finsupp.degree_single]
+      rw [map_add, Finsupp.degree_single]
       omega
 
 end IsCurveOn

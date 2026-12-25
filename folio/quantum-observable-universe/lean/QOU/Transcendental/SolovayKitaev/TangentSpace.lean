@@ -78,7 +78,7 @@ theorem conj_mem_tangentSpace {K : Subgroup (unitary 𝓡)} {X : 𝓡} (hX : X �
   refine ⟨h * g * h⁻¹, K.mul_mem (K.mul_mem hh hg) (K.inv_mem hh), ?_⟩
   have e : ((h * g * h⁻¹ : unitary 𝓡) : 𝓡) - 1 - t • ((h : 𝓡) * X * star (h : 𝓡)) =
       (h : 𝓡) * ((g : 𝓡) - 1 - t • X) * star (h : 𝓡) := by
-    have h1 : (h : 𝓡) * star (h : 𝓡) = 1 := unitary.mul_star_self_of_mem h.2
+    have h1 : (h : 𝓡) * star (h : 𝓡) = 1 := Unitary.mul_star_self_of_mem h.2
     rw [mul_sub, mul_sub, sub_mul, sub_mul, mul_one, h1, mul_smul_comm, smul_mul_assoc]
     rfl
   rw [e]

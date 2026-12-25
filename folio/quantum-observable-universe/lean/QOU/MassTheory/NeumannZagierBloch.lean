@@ -99,8 +99,8 @@ theorem adjugate_combination (s : NZSolution F ι A B) (i : ι) :
   simpa [hCB] using h
 
 /-- `adj B · A` is symmetric when `A Bᵀ` is and `det B ≠ 0`. -/
-theorem adjugate_mul_isSymm (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0) :
-    (B.adjugate * A).IsSymm := by
+theorem adjugate_mul_isSymm (hS : (A * Bᵀ).Std.Symm) (hd : B.det ≠ 0) :
+    (B.adjugate * A).Std.Symm := by
   have key : B.adjugate * (A * Bᵀ) * (B.adjugate)ᵀ = B.det • (B.adjugate * A) := by
     have : Bᵀ * (B.adjugate)ᵀ = B.det • (1 : Matrix ι ι ℤ) := by
       rw [← transpose_mul, adjugate_mul, transpose_smul, transpose_one]
@@ -108,17 +108,17 @@ theorem adjugate_mul_isSymm (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0) :
         = B.adjugate * (A * (Bᵀ * (B.adjugate)ᵀ)) := by simp only [Matrix.mul_assoc]
       _ = B.det • (B.adjugate * A) := by
         rw [this, Matrix.mul_smul, Matrix.mul_one, Matrix.mul_smul]
-  have hsym : (B.adjugate * (A * Bᵀ) * (B.adjugate)ᵀ).IsSymm := by
-    unfold Matrix.IsSymm at hS ⊢
+  have hsym : (B.adjugate * (A * Bᵀ) * (B.adjugate)ᵀ).Std.Symm := by
+    unfold Matrix.Std.Symm at hS ⊢
     rw [transpose_mul, transpose_mul, transpose_transpose, hS]
     simp only [Matrix.mul_assoc]
   rw [key] at hsym
-  unfold Matrix.IsSymm at hsym ⊢
+  unfold Matrix.Std.Symm at hsym ⊢
   rw [transpose_smul] at hsym
   exact smul_right_injective _ hd hsym
 
 /-- **Neumann–Zagier rows give a Bloch class, up to `det B`.** -/
-theorem det_smul_nzClass_mem_blochGroup (hS : (A * Bᵀ).IsSymm) (s : NZSolution F ι A B) :
+theorem det_smul_nzClass_mem_blochGroup (hS : (A * Bᵀ).Std.Symm) (s : NZSolution F ι A B) :
     B.det • nzClass s ∈ BlochGroup F := by
   by_cases hd : B.det = 0
   · simp [hd]
@@ -168,14 +168,14 @@ def raB (a : ℕ) : Matrix (Fin (a + 1)) (Fin (a + 1)) ℤ := Matrix.of fun k j 
   else ind (k.val - 3) j - 2 * ind (k.val - 2) j + ind (k.val - 1) j
 
 /-- **The symplectic property for `a = 3, …, 8`**, by computation. -/
-theorem ra_isSymm_3 : (raA 3 * (raB 3)ᵀ).IsSymm := by decide
-theorem ra_isSymm_4 : (raA 4 * (raB 4)ᵀ).IsSymm := by decide
-theorem ra_isSymm_5 : (raA 5 * (raB 5)ᵀ).IsSymm := by decide
-theorem ra_isSymm_6 : (raA 6 * (raB 6)ᵀ).IsSymm := by decide
-theorem ra_isSymm_7 : (raA 7 * (raB 7)ᵀ).IsSymm := by decide
-theorem ra_isSymm_8 : (raA 8 * (raB 8)ᵀ).IsSymm := by decide
+theorem ra_isSymm_3 : (raA 3 * (raB 3)ᵀ).Std.Symm := by decide
+theorem ra_isSymm_4 : (raA 4 * (raB 4)ᵀ).Std.Symm := by decide
+theorem ra_isSymm_5 : (raA 5 * (raB 5)ᵀ).Std.Symm := by decide
+theorem ra_isSymm_6 : (raA 6 * (raB 6)ᵀ).Std.Symm := by decide
+theorem ra_isSymm_7 : (raA 7 * (raB 7)ᵀ).Std.Symm := by decide
+theorem ra_isSymm_8 : (raA 8 * (raB 8)ᵀ).Std.Symm := by decide
 
-theorem ra_isSymm {a : ℕ} (h3 : 3 ≤ a) (h8 : a ≤ 8) : (raA a * (raB a)ᵀ).IsSymm := by
+theorem ra_isSymm {a : ℕ} (h3 : 3 ≤ a) (h8 : a ≤ 8) : (raA a * (raB a)ᵀ).Std.Symm := by
   interval_cases a
   exacts [ra_isSymm_3, ra_isSymm_4, ra_isSymm_5, ra_isSymm_6, ra_isSymm_7,
     ra_isSymm_8]

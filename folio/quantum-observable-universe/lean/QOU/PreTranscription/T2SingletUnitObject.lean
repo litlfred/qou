@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.NoZeroSMulDivisors.Defs
 
 /-!
 # QOU.PreTranscription.T2SingletUnitObject — the singlet idempotent factors through the unit object

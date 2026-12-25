@@ -256,7 +256,7 @@ theorem birthday_dyadicElem_one_le [RingBirthday R] (u2 : Rˣ) (hu2 : (u2 : R) =
       have ih := birthday_dyadicElem_one_le u2 hu2 k
       have hstep := RingBirthday.birthday_midpoint_le (dyadicElem u2 1 (k + 1)) 0
         (dyadicElem u2 1 k) (by rw [RingBirthday.birthday_zero]; exact Ordinal.omega0_pos)
-        (ih.trans_lt (Ordinal.nat_lt_omega0 _)) hmid
+        (ih.trans_lt (Ordinal.natCast_lt_omega0 _)) hmid
       rw [RingBirthday.birthday_zero, Ordinal.zero_nadd] at hstep
       have hadd : RingBirthday.birthday (dyadicElem u2 1 k) + 1 ≤ ((k + 1 : ℕ) : Ordinal) + 1 :=
         add_le_add_left ih 1

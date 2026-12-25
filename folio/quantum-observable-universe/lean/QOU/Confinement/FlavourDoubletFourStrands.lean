@@ -299,7 +299,7 @@ theorem J4_no_mix (h2 : q ^ 2 ≠ 1) {w : Matrix (Fin 3) (Fin 3) K} (hw : Commut
     · exact h2 (sub_eq_zero.mp h)
     · exact hD h
   have : ((q ^ 2)⁻¹ - q ^ 4) • (Ja q * w * Jb q) = 0 := by rw [sub_smul, key, sub_self]
-  exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left hne
+  exact (smul_eq_zero.mp this).resolve_left hne
 
 /-- **Every three-strand word keeps the `J₄` flavour**: any product of `σ₁^{±1}`,
 `σ₂^{±1}` has no `Ja ← Jb` component. -/

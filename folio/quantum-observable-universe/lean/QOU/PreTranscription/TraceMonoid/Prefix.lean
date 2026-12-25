@@ -124,10 +124,10 @@ theorem eq_one_of_mul_eq_one {u v : Trace I} (h : u * v = 1) : u = 1 ∧ v = 1 :
 
 /-! ## Projections onto dependent pairs -/
 
-variable [DecidableEq E] [IsSymm E I] [IsIrrefl E I]
+variable [DecidableEq E] [Std.Symm E I] [IsIrrefl E I]
 
 omit [DecidableEq E] [IsIrrefl E I] in
-theorem symmI : Symmetric I := fun _ _ h => IsSymm.symm _ _ h
+theorem symmI : Symmetric I := fun _ _ h => Std.Symm.symm _ _ h
 
 /-- The projection of a trace onto a pair of dependent letters. -/
 noncomputable def pr {s t : E} (h : ¬ I s t) : Trace I → List E :=

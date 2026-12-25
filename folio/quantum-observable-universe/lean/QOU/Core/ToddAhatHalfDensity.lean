@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Exp
 
 /-!
 # The half-density twist turns the Todd series into the `Â` series
