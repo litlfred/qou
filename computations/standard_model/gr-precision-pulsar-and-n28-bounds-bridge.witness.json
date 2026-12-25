@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:42:52.259221+00:00",
-  "commitSha": "1a37fc5b80016566e4526cc7972701078058567a",
+  "computedAt": "2026-12-25T10:02:52.458242+00:00",
+  "commitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -155,14 +155,22 @@
       "passed": true,
       "tolerance": "1e-85",
       "source": "Exact Planck-unit identity ell_P * M_Pl * c = hbar"
+    },
+    {
+      "name": "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+      "computed": "3.2454811008035027138e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)"
     }
   ],
   "allPassed": true,
-  "durationMs": 143,
+  "durationMs": 61,
   "computation": "gr-precision-pulsar-and-n28-bounds-bridge",
   "scriptFile": "gr_precision_pulsar_and_n28_bounds_bridge_probe.py",
-  "scriptHash": "17b8372ec947",
-  "scriptCommitSha": "1a37fc5b80016566e4526cc7972701078058567a",
+  "scriptHash": "fc8a8a3aa145",
+  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -191,6 +199,10 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+    "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+    "f29_wave15_substrate_max_rel_err": "3.2454811008035027138e-85",
+    "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (G_N, (GM)_sun per conj:gravitational-coupling-fefferman); NEVER fake-derived",
     "gravity_coupling_scope_note": "PPN gamma=beta=1 follows from QOU Palatini trace-reversal -1/2; G_N & (GM)_sun use CODATA 2022 / IAU 2015 anchors (QOU kappa open per conj:gravitational-coupling-fefferman); N28 O(h^2) discriminant comes directly from #18957.",
     "sympy_stage_t2_defects": {
       "palatini_trace_reversal_defect": 0,
@@ -199,9 +211,9 @@
       "kerr_discriminant_defect": 0
     },
     "qou_and_fundamental_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
-      "h0_proton_pin": "0.2090602987956378523543669015570030138726578378575978268655981551630758026406387933455",
-      "h0_squared": "0.04370620853252137765960748418075677300922653121853619884299543696084965172392668324670",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_proton_pin": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "h0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
       "n28_l2_HS_minus_BM_q0": "0.05079123872166346744540217316243590517094099026371094795638609385914546307237847101045",
       "n28_l3_HS_minus_BM_q0": "0.01937179533106462462067318302467552812538445109557389698481197533736786166672542729900",
       "n28_l5_HS_minus_BM_Oh3_q0": "0.003648604921800958987878065367549017448315250961215617080532954831900702377938690966215",
@@ -233,7 +245,7 @@
       "delta_N28_hulse_taylor_orbit": "3.492463711658057398924493097331325443974811884997745465272396520931088085671611292589e-90",
       "delta_N28_solar_limb": "2.741350545242221203852886599929353069252717907671392641132788523411681195124627185014e-89",
       "delta_N28_gw150914_horizon": "3.820756972124933155880882217502502324866544306549425468991283750528240931656605263919e-82",
-      "delta_h0sq_gw150914_horizon": "3.287787523570525146717413570196771716450125012884327381842764946718999400786389350772e-82",
+      "delta_h0sq_gw150914_horizon": "3.287787523570571164872198781515029848895043642496916557824805554977609854331143070846e-82",
       "delta_N28_neutron_star_12km": "9.213955030957720464658189559076673556910978442423010100731816214031828797234131384444e-80",
       "delta_N28_1Msun_bh_horizon": "1.521276416778235510278687944603013828171188147640025794159038529394074937589325608487e-78",
       "delta_N28_planck_horizon": "0.05079123872166346744540217316243590517094099026371094795638609385914546307237847101045"

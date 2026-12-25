@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T00:11:02.158053+00:00",
-  "commitSha": "5ef64f074ad6608ec27d0e3cf89487e3a03dfc8d",
+  "computedAt": "2026-12-25T10:09:20.775985+00:00",
+  "commitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "assertions": [
     {
       "name": "stage_t2_sympy_algebraic_defects_zero",
@@ -67,14 +67,22 @@
       "passed": true,
       "tolerance": "1e-4",
       "source": "A-stable exponential-integrator 2-ODE grid doubling (120/300 -> 240/600)"
+    },
+    {
+      "name": "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+      "computed": "2.3331225179491089644e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)"
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 213,
   "computation": "bbn-primordial-helium-bridge",
   "scriptFile": "bbn_primordial_helium_bridge_probe.py",
-  "scriptHash": "7cc1ef066fd6",
-  "scriptCommitSha": "5ef64f074ad6608ec27d0e3cf89487e3a03dfc8d",
+  "scriptHash": "d8b8056b99e3",
+  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -108,12 +116,18 @@
       "fitted_parameters": 0,
       "selected": "none",
       "q0Anchor": "proton",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+      "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+      "f29_wave15_substrate_max_rel_err": "2.3331225179491089644e-85",
+      "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (Planck mass M_Pl from Newton constant); NEVER fake-derived",
+      "f27_cosmic_epoch_boundary_status": "OPEN external cosmic-epoch input (baryon-to-photon ratio eta_B); NEVER fake-derived",
       "qou_zero_fit_upstream_witnesses": [
         "computations/master-atlas-80dps.witness.json",
         "computations/standard_model/np-two-sector-pathway-a.witness.json",
         "computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json",
         "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
-        "computations/nuclear/deuteron-triton-coupled-tensor.witness.json"
+        "computations/nuclear/deuteron-triton-coupled-tensor.witness.json",
+        "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json"
       ],
       "external_non_qou_boundary_inputs": {
         "M_Pl_MeV": "1.22089e+22",
@@ -171,7 +185,8 @@
           "sextic_law_rel_resid_upper": "9.57006293518e-115"
         }
       },
-      "max_flint_arb_resid_upper": "1.24890563228e-85"
+      "max_flint_arb_resid_upper": "1.24890563228e-85",
+      "f29_wave15_substrate_max_rel_err": "2.3331225179491089644e-85"
     },
     "bbn_2ode_arms": {
       "post_swarm_A1_AME_Bd_N3": {
