@@ -4932,6 +4932,7 @@ import QOU.StandardModel.PhotonWaveInvariant
 import QOU.StandardModel.PhotonWeightsForced
 import QOU.StandardModel.PostLandingSmClassDischarges
 import QOU.StandardModel.ProtonQCGSpinFlavourState
+import QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
