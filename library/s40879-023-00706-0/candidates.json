@@ -39,10 +39,10 @@
    "in-paper": 13
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 21,
-   "proved-here": 5
+   "doc-cited-in-lean-unlinked-claim": 25,
+   "stated": 1
   },
-  "needs_lean_proof": 21
+  "needs_lean_proof": 26
  },
  "candidates": [
   {
@@ -149,15 +149,14 @@
    "block_id": "prop-sec-004-03",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-004-03",
    "claim_id": "s40879-023-00706-0#proposition:2.8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:IsBring.theta",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:model_divisors"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of Bring's curve: a + 2b + 3c is a canonical divisor (it satisfies Riemann-Roch for every divisor, with genus 4). Not proved: that a, b, c are the points with these names in the source, and that the meromorphic functions on the Riemann surface are this function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -183,15 +182,14 @@
    "block_id": "prop-sec-004-04",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-004-04",
    "claim_id": "s40879-023-00706-0#proposition:2.9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:plane_model",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:toBring_toPlane"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "The two rational maps between the plane sextic and the power-sum curve are inverse to each other outside finite sets, over every domain in which 30 is a unit and which has a primitive fifth root of unity.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -251,15 +249,13 @@
    "block_id": "prop-sec-006-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-006-01",
    "claim_id": "s40879-023-00706-0#proposition:2.11",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean:card_le_of_genus_four"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for function fields of genus 4: a finite group of automorphisms has at most 120 elements, and if it has 120 elements the curve is Bring's curve. That the automorphism group of Bring's curve is S5 is autEquivPerm'. Not proved: that the automorphism group of each curve of genus 4 is finite, and the link from Riemann surfaces to function fields.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -288,9 +284,11 @@
    "claim_id": "s40879-023-00706-0#theorem:2.12",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:exists_collineations"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "An injective homomorphism from A_5 to the invertible 3 x 3 matrices, injective modulo scalars, that preserves the sextic and induces the permutation action on the curve.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -316,15 +314,17 @@
    "block_id": "prop-sec-006-03",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-006-03",
    "claim_id": "s40879-023-00706-0#proposition:2.13",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:quarter_turn",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:toBring_turn",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:turnFun_turnFun",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:turn_exceptional",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:closure_eq_top",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean:IsBring.autEquivPerm'"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved. U is given by polynomial coordinates and maps the plane sextic to itself; it induces the 4-cycle k -> 2k of the coordinates of Bring's curve; its square exchanges Y and Z; with R and S it generates S5. That S5 is the whole automorphism group is autEquivPerm'.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -352,15 +352,13 @@
    "block_id": "prop-sec-007-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-007-01",
    "claim_id": "s40879-023-00706-0#proposition:3.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean:IsBring.orbits",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean:IsTransitiveType.orbits"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved for the automorphism group of the function field acting on its places: the orbits of size less than 120 have 24, 30 and 60 points, one of each.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -388,11 +386,17 @@
    "block_id": "prop-sec-008-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-008-01",
    "claim_id": "s40879-023-00706-0#proposition:3.3",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringWeierstrassPoints.lean:hyperflexes",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringWeierstrassPoints.lean:isHyperflex_iff",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassPoints.lean:IsBring.weierstrass_points",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean:IsBring.weierstrass_transitive",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/AutomorphismGroup.lean:IsBring.autEquivPerm"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of the curve over an algebraically closed field in which 30 is not zero: exactly 60 Weierstrass points, defined by pole orders at the valuations; they are the listed points; the automorphism group is S_5 and permutes them transitively. Not proved: that the meromorphic functions on the Riemann surface are this function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -417,12 +421,24 @@
    "block_id": "thm-sec-008-02",
    "block_iri": "library/s40879-023-00706-0/blocks/thm-sec-008-02",
    "claim_id": "s40879-023-00706-0#theorem:3.4",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible",
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/WeierstrassTransitivityNotForced.lean:weight_constant_of_transitive"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean:transitive_aut",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean:transitive_curves",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean:Order60.exists_isBring",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean:transitive_cases",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean:exists_isKlein",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean:IsTransitiveType.exists_isBringModel",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean:transitive_weierstrass",
+    "folio/quantum-observable-universe/lean/MathlibExt/TransitiveWeierstrassSignatures.lean:signature_table",
+    "folio/quantum-observable-universe/lean/MathlibExt/TriangleGroupsOrder60And72.lean:no_two_three_nine",
+    "folio/quantum-observable-universe/lean/MathlibExt/TriangleGroupsOrder60And72.lean:no_two_three_fifteen",
+    "folio/quantum-observable-universe/lean/MathlibExt/TriangleGroupOrder420.lean:no_two_three_seven",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean:IsBring.weierstrass_transitive"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by the automorphism group, that group is finite, and either g = 3 and it is isomorphic to S_4, or g = 3 and the curve is Klein's quartic, or g = 4 and the curve is Bring's curve (for groups of order 120 and of order 60). The same holds for any finite subgroup that acts transitively. Bring's curve satisfies the hypotheses. Not proved: the link from Riemann surfaces to function fields. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -467,15 +483,14 @@
    "block_id": "prop-sec-008-04",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-008-04",
    "claim_id": "s40879-023-00706-0#proposition:3.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringOsculatingPlane.lean:BringOsculatingPlane.onCurve_P345",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringOsculatingPlane.lean:BringOsculatingPlane.cube_on_plane"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved over any commutative ring in which alpha is a root of x^3+2x^2+3x+4 and beta a second root: the osculating plane at W345 meets Bring's curve in 4 W345 + P345 + P'345, with P345 on the curve and the plane. The source's third coordinate has two wrong signs: it is (-43a^2-113a-92)b/112 - (13a^2+27a+20)/28. Not proved: the differential and the meromorphic function as divisors on the function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -522,15 +537,14 @@
    "block_id": "prop-sec-009-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-009-01",
    "claim_id": "s40879-023-00706-0#proposition:3.8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean:fixed_order_five_iff",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/Automorphisms.lean:IsBring.automorphism"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the points of the canonical curve fixed by a permutation of order 5 are the permutations of [1 : z : z^2 : z^3 : z^4]. Every automorphism of the function field is a permutation. Not proved: that these are the face centres of the tessellation, and their coordinates on the plane sextic.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -553,11 +567,14 @@
    "block_id": "prop-sec-009-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-009-02",
    "claim_id": "s40879-023-00706-0#proposition:3.9",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean:fixed_order_four_iff",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/Automorphisms.lean:IsBring.automorphism"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the points of the canonical curve fixed by a permutation of order 4 are the permutations of [1 : i : -1 : -i : 0]. Every automorphism of the function field is a permutation. Not proved: that these are the vertices of the tessellation.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -580,15 +597,14 @@
    "block_id": "prop-sec-011-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-011-01",
    "claim_id": "s40879-023-00706-0#proposition:4.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:IsBring.quotient_table",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:fixCount_table",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:IsTransitiveType.sum_fixCount"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved: the number of fixed points and the genus of the quotient for every cyclic subgroup. The table of the paper gives genus 0 for the class of (123)(45); the proved value is 1.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -696,11 +712,13 @@
    "block_id": "prop-sec-016-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-016-02",
    "claim_id": "s40879-023-00706-0#proposition:4.6",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringJacobianProduct.lean:bring_jacobian_product"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the torus of the period matrix tau P is the product of three copies of the torus of 5 tau and one of the torus of tau. Not proved: that the Jacobian of Bring's curve is the torus of that period matrix.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",
@@ -815,15 +833,15 @@
    "block_id": "prop-sec-019-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-019-01",
    "claim_id": "s40879-023-00706-0#proposition:5.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean:tritangent_planes",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentPlanes.lean:isTritangent_planeOne",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentPlanes.lean:isTritangent_planeTwo"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: both families of planes are tritangent, with their points of contact; all three are Weierstrass points for the first family and exactly one for the second; there are 60 planes in each family, all different. Not proved: that there are no other tritangent planes.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -846,15 +864,13 @@
    "block_id": "cor-sec-019-02",
    "block_iri": "library/s40879-023-00706-0/blocks/cor-sec-019-02",
    "claim_id": "s40879-023-00706-0#corollary:5.7",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean:tritangent_planes"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: S5 has orbits of 20, 20, 20 and 60 elements on the 120 tritangent planes of Proposition 5.6. Not proved: that the odd theta characteristics correspond to these planes.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -933,15 +949,13 @@
    "block_id": "cor-sec-020-02",
    "block_iri": "library/s40879-023-00706-0/blocks/cor-sec-020-02",
    "claim_id": "s40879-023-00706-0#corollary:5.10",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:IsBring.unique_theta"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of Bring's curve: exactly one class of theta characteristics is invariant under all automorphisms, and it is also the only one invariant under a subgroup of index 2, which is A5. Not proved: that the meromorphic functions on the Riemann surface are this function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -964,15 +978,14 @@
    "block_id": "thm-sec-020-03",
    "block_iri": "library/s40879-023-00706-0/blocks/thm-sec-020-03",
    "claim_id": "s40879-023-00706-0#theorem:5.11",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:IsBring.theta",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean:mem_principal_of_two"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of Bring's curve: 3a + b - c is a theta characteristic, all automorphisms leave its class invariant, and it is the only theta characteristic that an automorphism of order 5 leaves invariant. Not proved: that a, b, c are the points with these names in the source, and that the meromorphic functions on the Riemann surface are this function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -997,15 +1010,13 @@
    "block_id": "prop-sec-020-04",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-020-04",
    "claim_id": "s40879-023-00706-0#proposition:5.12",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:IsBring.theta"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of Bring's curve, with L' = 2b + c and L = a + 2c, the poles of the two maps of degree 3: all three equivalences. Not proved: that a, b, c are the points with these names in the source, and that the meromorphic functions on the Riemann surface are this function field. Also not proved: that 2d + b, which is L in the source, is equivalent to a + 2c.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -1065,15 +1076,14 @@
    "block_id": "prop-sec-021-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-021-01",
    "claim_id": "s40879-023-00706-0#proposition:2.9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:plane_model",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:toBring_toPlane"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "The two rational maps between the plane sextic and the power-sum curve are inverse to each other outside finite sets, over every domain in which 30 is a unit and which has a primitive fifth root of unity.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

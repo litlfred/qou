@@ -70,6 +70,8 @@ def main():
         },
         "rows": rows,
     }
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(w, script_path=__file__, engine=w.get("engine") or "python")
     OUT.write_text(json.dumps(w, indent=1, sort_keys=False) + "\n")
     print("wrote", OUT, f"{time.time()-t0:.0f}s")
 

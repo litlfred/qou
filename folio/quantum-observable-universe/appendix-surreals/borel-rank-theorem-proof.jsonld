@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borel-rank-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borel-rank-theorem",
+  "kind": "proof",
+  "title": "Proof of Borel's rank theorem for orders in number fields",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
+  ],
+  "text": "borel-rank-theorem-proof.md",
+  "provenance": "authored"
+}

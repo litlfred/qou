@@ -14,8 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python")]
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(70)  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 import tetrahedral_3d_simplicial_binding as T  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -24,6 +25,16 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 T0 = time.time()
 MAGIC = {2, 8, 20, 28, 50, 82, 126}
+_COULOMB_CACHE: dict[tuple[int, int], mp.mpf] = {}
+
+
+def _coulomb_cached(Z: int, A: int) -> mp.mpf:
+    key = (Z, A)
+    val = _COULOMB_CACHE.get(key)
+    if val is None:
+        val = mp.mpf(coulomb_energy_mev(Z, A, cell="one"))
+        _COULOMB_CACHE[key] = val
+    return val
 
 
 def run(layers: bool, rows, mp_pred):
@@ -34,7 +45,7 @@ def run(layers: bool, rows, mp_pred):
     out = {}
     for i, (Z, N, Bame) in enumerate(rows):
         r = ev.evaluate(Z, N)
-        out[(Z, N)] = r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, Z + N, cell="one"))
+        out[(Z, N)] = r["b_strong_MeV"] - _coulomb_cached(Z, Z + N)
         if i % 500 == 0:
             print(f"[{time.time()-T0:6.1f}s] layers={layers} {i}/{len(rows)}", flush=True)
     return out

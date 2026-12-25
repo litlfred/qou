@@ -1,0 +1,250 @@
+{
+ "premises": "P1-P5 of PREREGISTRATION.md",
+ "n_classes": 18,
+ "classes": [
+  {
+   "class": "",
+   "conj": "",
+   "self_conj": true,
+   "count": 1,
+   "dim": "0",
+   "rows": [
+    "EXTRA constant"
+   ]
+  },
+  {
+   "class": "FL_B FL_B",
+   "conj": "FR_B FR_B",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 1",
+    "EXTRA theta_B"
+   ]
+  },
+  {
+   "class": "FL_G FL_G",
+   "conj": "FR_G FR_G",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 3",
+    "row 4"
+   ]
+  },
+  {
+   "class": "FL_Wb FL_Wb",
+   "conj": "FR_Wb FR_Wb",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 2",
+    "EXTRA theta_Wb"
+   ]
+  },
+  {
+   "class": "H H H+ H+",
+   "conj": "H H H+ H+",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 23"
+   ]
+  },
+  {
+   "class": "H H+",
+   "conj": "H H+",
+   "self_conj": true,
+   "count": 1,
+   "dim": "2",
+   "rows": [
+    "row 22"
+   ]
+  },
+  {
+   "class": "H H+ D^2",
+   "conj": "H H+ D^2",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 21"
+   ]
+  },
+  {
+   "class": "H L nuc",
+   "conj": "H+ L+ nuc+",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 27"
+   ]
+  },
+  {
+   "class": "H L+ ec+",
+   "conj": "H+ L ec",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 26"
+   ]
+  },
+  {
+   "class": "H Q uc",
+   "conj": "H+ Q+ uc+",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 24"
+   ]
+  },
+  {
+   "class": "H Q+ dc+",
+   "conj": "H+ Q dc",
+   "self_conj": false,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 25"
+   ]
+  },
+  {
+   "class": "L L+ D^1",
+   "conj": "L L+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 8"
+   ]
+  },
+  {
+   "class": "Q Q+ D^1",
+   "conj": "Q Q+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 5"
+   ]
+  },
+  {
+   "class": "dc dc+ D^1",
+   "conj": "dc dc+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 7"
+   ]
+  },
+  {
+   "class": "ec ec+ D^1",
+   "conj": "ec ec+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 9"
+   ]
+  },
+  {
+   "class": "nuc nuc",
+   "conj": "nuc+ nuc+",
+   "self_conj": false,
+   "count": 1,
+   "dim": "3",
+   "rows": [
+    "row 27"
+   ]
+  },
+  {
+   "class": "nuc nuc+ D^1",
+   "conj": "nuc nuc+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 10"
+   ]
+  },
+  {
+   "class": "uc uc+ D^1",
+   "conj": "uc uc+ D^1",
+   "self_conj": true,
+   "count": 1,
+   "dim": "4",
+   "rows": [
+    "row 6"
+   ]
+  }
+ ],
+ "current_rows": [
+  {
+   "row": 11,
+   "field": "Q",
+   "group": "G"
+  },
+  {
+   "row": 12,
+   "field": "uc",
+   "group": "G"
+  },
+  {
+   "row": 13,
+   "field": "dc",
+   "group": "G"
+  },
+  {
+   "row": 14,
+   "field": "Q",
+   "group": "Wb"
+  },
+  {
+   "row": 15,
+   "field": "L",
+   "group": "Wb"
+  },
+  {
+   "row": 16,
+   "field": "Q",
+   "group": "B"
+  },
+  {
+   "row": 17,
+   "field": "uc",
+   "group": "B"
+  },
+  {
+   "row": 18,
+   "field": "dc",
+   "group": "B"
+  },
+  {
+   "row": 19,
+   "field": "L",
+   "group": "B"
+  },
+  {
+   "row": 20,
+   "field": "ec",
+   "group": "B"
+  }
+ ],
+ "n_current_rows": 10,
+ "misses": [],
+ "extras": [
+  "EXTRA constant",
+  "EXTRA theta_B",
+  "EXTRA theta_Wb"
+ ],
+ "unmapped": [],
+ "pass": true
+}

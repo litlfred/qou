@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:08:19.820387+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T17:30:57.522760+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "two_loop_not_resummation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 1833,
   "computation": "alpha-em-two-loop-structure",
   "scriptFile": "alpha_em_two_loop_structure_probe.py",
-  "scriptHash": "0e3ad84b61af",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "35a1ee92651e",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -34,15 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -54,15 +52,15 @@
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
     "resummation_test": {
-      "f=1 (no Schwinger)": "1.67232704569642452875772108579920573628539589939430971579143",
-      "f=1-h2*a (linear, derived)": "0.313427951102430775170368346974613104107414468870540405673477",
-      "f=exp(-h2*a) (resummed)": "0.313644631442113400885824827498181285357497250743494463272749",
-      "f=1/(1+h2*a) (resummed)": "0.313861219668473901794444360890934992166252163084569057193289"
+      "f=1 (no Schwinger)": "0.993673256078670915800697350152378658607524256881173164578743",
+      "f=1-h2*a (linear, derived)": "-0.365225837593100819074564109857341041090469883999131563857889",
+      "f=exp(-h2*a) (resummed)": "-0.365009157253565244292522988142686524778270483866272969394460",
+      "f=1/(1+h2*a) (resummed)": "-0.364792569027351731804263783820090786899330387795753562712214"
     },
-    "resummation_shift_ppb": "0.000216680339682625715456480523568181250082781872954057599272192",
+    "resummation_shift_ppb": "0.000216680339535574782041121714654516312199400132858594463429833",
     "c2": {
-      "value": "0.000806569388401494811696021475001745122243748929478139354107462",
-      "sig_figs_known": "0.173918428950222132538326984311343035853218048569726279094831",
+      "value": "-0.000939865061873622472790352722579666633700852521745380276139106",
+      "sig_figs_known": "0.240342199011106355103827675238501040971432700590333019092526",
       "pslq": "entropy-blocked (~1 sig fig)"
     },
     "remaining_conjecture": {
@@ -70,5 +68,8 @@
       "coupling": "heat-kernel/conformal-anomaly a1 ~ Gauss-Bonnet 4pi(g-1) => dim H1/Area",
       "status": "research-frontier; value + anchor settled, coupling + 2-loop open"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates two-loop alpha_EM structure at canonical proton anchor q_at(85)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

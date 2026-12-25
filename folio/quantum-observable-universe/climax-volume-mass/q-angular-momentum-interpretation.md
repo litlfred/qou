@@ -29,7 +29,7 @@ $$
 
 **Building block values.**
 
-| Knot | $n$ (strands) | $j$ | $J_q^2$ at the :refterm[aether parameter]{#aether-parameter} $q$ | Classical $j(j+1)$ |
+| Knot | $n$ (strands) | $j$ | $J_q^2$ at the :refterm[aether deformation parameter]{#aether-parameter} $q$ | Classical $j(j+1)$ |
 |------|:---:|:---:|:---:|:---:|
 | $0_1$ (unknot) | $1$ | $0$ | $0$ | $0$ |
 | $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q = 0.7507$ | $0.75$ |
@@ -37,14 +37,14 @@ $$
 | $5_1$ (cinquefoil) | $2$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
 | $\mathcal{B}_3$ (Borromean) | $3$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
 
-All single-component knots in $B_2$ carry spin $j = \tfrac{1}{2}$. The nuclear spin depends on coupling: $A$ nucleons (each $j = 1/2$) couple to total $J$ via $q$-Clebsch--Gordan coefficients.
+All single-component knots in $B_2$ carry spin $j = \tfrac{1}{2}$. The total spin of a link of $A$ blocks depends on coupling: the $A$ blocks (each $j = 1/2$) couple to total $J$ via $q$-Clebsch--Gordan coefficients.
 
-**Nuclear $q$-angular momentum.**
+**$q$-angular momentum of a block link.**
 
-For a :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ with $A = Z + N$:
+For a link $\mathcal{N}$ of $A$ blocks:
 
 $$
   J_q^2(\mathcal{N}) =  [J]_q  [J+1]_q
 $$
 
-Here $J$ is the ground-state spin fixed by the nuclear link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$.
+Here $J$ is the spin fixed by the link's embedding in the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$.

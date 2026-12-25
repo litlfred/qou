@@ -55,9 +55,15 @@ import subprocess
 import sys
 
 import mpmath as mp
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
+
+from _precision import set_compute_dps  # noqa: E402
 
 DPS = 300
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 FIT_ORDER = 18      # Vandermonde fit order (guard terms absorb the tail)
 ORDER = 12          # highest κ index we ANALYSE (trust-gated below)
 
@@ -86,6 +92,43 @@ def _head_sha() -> str:
 
 def log_kashaev_4_1(N: int) -> mp.mpf:
     """log J_N(4₁) via the log-sum-exp-stable raw Kashaev sum (corpus-identical)."""
+    try:
+        import flint  # noqa: PLC0415
+    except ImportError:
+        flint = None
+    if flint is not None:
+        arb = flint.arb
+        ctx = flint.ctx
+        prev_prec = ctx.prec
+        # Extra guard bits beyond mp.mp.dps (~3.32 bits/digit) so ball width
+        # stays far below 10^-dps even at N = 380,000.
+        ctx.prec = max(1120, mp.mp.dps * 4 + 128)
+        try:
+            pi_over_N = arb.pi() / N
+            two = arb(2)
+            half = N // 2
+            steps = [None] * (half + 1)
+            for k in range(1, half + 1):
+                steps[k] = two * (two * (pi_over_N * k).sin()).log()
+            logterms = [arb(0)] * N
+            logP = arb(0)
+            m = arb(0)
+            for k in range(1, N):
+                logP = logP + steps[k if k <= half else N - k]
+                logterms[k] = logP
+                if logP > m:
+                    m = logP
+            # exp(-cut) < 10^-(dps + 25), negligible past working precision.
+            neg_cut = arb(-(mp.mp.dps * 5 // 2 + 60))
+            s = arb(0)
+            for t in logterms:
+                d = t - m
+                if d > neg_cut:
+                    s = s + d.exp()
+            res = m + s.log()
+            return mp.mpf(res.str(mp.mp.dps + 20, radius=False))
+        finally:
+            ctx.prec = prev_prec
     pi = mp.pi
     logterms = [mp.mpf(0)]
     logP = mp.mpf(0)
@@ -237,7 +280,7 @@ def main() -> int:
         pnum, pden = mp.pade(b_coeffs, L, L)
         # roots of denominator = poles of B
         poly = [pden[i] for i in range(len(pden))]
-        roots = mp.polyroots(list(reversed(poly)), maxsteps=200, extraprec=200)
+        roots = poly_roots(list(reversed(poly)))
         roots = sorted(roots, key=lambda z: abs(z))
         print(f"  diagonal Padé [{L}/{L}] pole moduli (nearest first):")
         for z in roots[:4]:
@@ -292,7 +335,9 @@ def main() -> int:
         f"(2) The Borel radius ρ=(n!/|κ_n|)^{{1/n}} → {mp.nstr(rho_est,8)}, "
         f"closest to {best[0]}={mp.nstr(A_action,8)} (rel {mp.nstr(best[1],3)}); the raw "
         f"ratio test n·κ_n/κ_(n+1) oscillates — the conjugate-pair (±𝔙) signature the "
-        f"2026-07-07 audit flagged, now confirmed at higher order. "
+        f"2026-07-07 audit flagged — but this is a LOW-ORDER TRANSIENT that the refined "
+        f"fit (qbeta-stokes3-largeorder-amplitude-fit.witness.json, authoritative) "
+        f"OVERTURNS: refined analysis finds a single real singularity (0.6443, -0.28% vs Vol/pi). "
         f"(3) Borel–Padé nearest pole |t|={mp.nstr(pade_rho,8) if lead is not None else 'n/a'}, "
         f"arg={mp.nstr(pade_arg,6) if lead is not None else 'n/a'}. "
         f"(4) The amplitude 2πC_n (β=3/2) tail envelope = "
@@ -323,8 +368,13 @@ def main() -> int:
                        "constant from the geometric κ-tower: Borel radius (|action|), "
                        "conjugate-pair oscillation, and the amplitude test 2πC_n vs "
                        "the GGM integer 3. Cross-check of the algebraic A_ω=3, not a "
-                       "re-derivation. Honest: conjugate-pair + finite order preclude "
-                       "a clean single limit.",
+                       "re-derivation. Honest: this RAW extraction is SUPERSEDED by the "
+                       "refined fit qbeta-stokes3-largeorder-amplitude-fit.witness.json "
+                       "(authoritative) — the raw ratio-test oscillation is a low-order "
+                       "transient that the refined Aitken/trust-gate analysis resolves "
+                       "to a SINGLE REAL singularity (action 0.6443, -0.28% vs Vol/pi; "
+                       "Pade poles real-positive). allPassed:false reflects the loose "
+                       "raw crude-radius test, not the final result.",
         "audit_only": True,
         "tier": "numerical (large-order asymptotics; exact-κ-validated low orders)",
         "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),

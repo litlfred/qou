@@ -1,0 +1,406 @@
+{
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014",
+ "comparison": [
+  {
+   "IP_obs": "0.1888575948",
+   "IP_third_order": "0.04658679768",
+   "Z": 11,
+   "Z2_times_residual": "17.215",
+   "level": "3s",
+   "rel_error_second_pct": "-139.01",
+   "rel_error_third_pct": "-75.332",
+   "spectrum": "Na I"
+  },
+  {
+   "IP_obs": "0.1115473649",
+   "IP_third_order": "-0.05562879978",
+   "Z": 11,
+   "Z2_times_residual": "20.228",
+   "level": "3p",
+   "rel_error_second_pct": "-289.79",
+   "rel_error_third_pct": "-149.87",
+   "spectrum": "Na I"
+  },
+  {
+   "IP_obs": "0.05593627803",
+   "IP_third_order": "-0.2220810104",
+   "Z": 11,
+   "Z2_times_residual": "33.64",
+   "level": "3d",
+   "rel_error_second_pct": "-1008.7",
+   "rel_error_third_pct": "-497.03",
+   "spectrum": "Na I"
+  },
+  {
+   "IP_obs": "0.5525360232",
+   "IP_third_order": "0.4492710328",
+   "Z": 12,
+   "Z2_times_residual": "14.87",
+   "level": "3s",
+   "rel_error_second_pct": "-38.642",
+   "rel_error_third_pct": "-18.689",
+   "spectrum": "Mg II"
+  },
+  {
+   "IP_obs": "0.3897365395",
+   "IP_third_order": "0.2696027581",
+   "Z": 12,
+   "Z2_times_residual": "17.299",
+   "level": "3p",
+   "rel_error_second_pct": "-67.534",
+   "rel_error_third_pct": "-30.824",
+   "spectrum": "Mg II"
+  },
+  {
+   "IP_obs": "0.2268011646",
+   "IP_third_order": "-0.007232219026",
+   "Z": 12,
+   "Z2_times_residual": "33.701",
+   "level": "3d",
+   "rel_error_second_pct": "-218.86",
+   "rel_error_third_pct": "-103.19",
+   "spectrum": "Mg II"
+  },
+  {
+   "IP_obs": "1.045431577",
+   "IP_third_order": "0.9646082764",
+   "Z": 13,
+   "Z2_times_residual": "13.659",
+   "level": "3s",
+   "rel_error_second_pct": "-17.465",
+   "rel_error_third_pct": "-7.7311",
+   "spectrum": "Al III"
+  },
+  {
+   "IP_obs": "0.8001243648",
+   "IP_third_order": "0.70794643",
+   "Z": 13,
+   "Z2_times_residual": "15.578",
+   "level": "3p",
+   "rel_error_second_pct": "-28.026",
+   "rel_error_third_pct": "-11.52",
+   "spectrum": "Al III"
+  },
+  {
+   "IP_obs": "0.5170920361",
+   "IP_third_order": "0.3223967418",
+   "Z": 13,
+   "Z2_times_residual": "32.904",
+   "level": "3d",
+   "rel_error_second_pct": "-84.483",
+   "rel_error_third_pct": "-37.652",
+   "spectrum": "Al III"
+  },
+  {
+   "IP_obs": "1.658930227",
+   "IP_third_order": "1.592268122",
+   "Z": 14,
+   "Z2_times_residual": "13.066",
+   "level": "3s",
+   "rel_error_second_pct": "-9.7146",
+   "rel_error_third_pct": "-4.0184",
+   "spectrum": "Si IV"
+  },
+  {
+   "IP_obs": "1.332719678",
+   "IP_third_order": "1.25897343",
+   "Z": 14,
+   "Z2_times_residual": "14.454",
+   "level": "3p",
+   "rel_error_second_pct": "-14.735",
+   "rel_error_third_pct": "-5.5335",
+   "spectrum": "Si IV"
+  },
+  {
+   "IP_obs": "0.9282084801",
+   "IP_third_order": "0.7660196454",
+   "Z": 14,
+   "Z2_times_residual": "31.789",
+   "level": "3d",
+   "rel_error_second_pct": "-41.699",
+   "rel_error_third_pct": "-17.473",
+   "spectrum": "Si IV"
+  },
+  {
+   "IP_obs": "2.3896288",
+   "IP_third_order": "2.332008271",
+   "Z": 15,
+   "Z2_times_residual": "12.965",
+   "level": "3s",
+   "rel_error_second_pct": "-6.1021",
+   "rel_error_third_pct": "-2.4113",
+   "spectrum": "P V"
+  },
+  {
+   "IP_obs": "1.983285148",
+   "IP_third_order": "1.922369314",
+   "Z": 15,
+   "Z2_times_residual": "13.706",
+   "level": "3p",
+   "rel_error_second_pct": "-8.8426",
+   "rel_error_third_pct": "-3.0715",
+   "spectrum": "P V"
+  },
+  {
+   "IP_obs": "1.45921047",
+   "IP_third_order": "1.323059926",
+   "Z": 15,
+   "Z2_times_residual": "30.634",
+   "level": "3d",
+   "rel_error_second_pct": "-23.713",
+   "rel_error_third_pct": "-9.3304",
+   "spectrum": "P V"
+  },
+  {
+   "IP_obs": "3.235885148",
+   "IP_third_order": "3.183647001",
+   "Z": 16,
+   "Z2_times_residual": "13.373",
+   "level": "3s",
+   "rel_error_second_pct": "-4.1696",
+   "rel_error_third_pct": "-1.6143",
+   "spectrum": "S VI"
+  },
+  {
+   "IP_obs": "2.749649756",
+   "IP_third_order": "2.69789825",
+   "Z": 16,
+   "Z2_times_residual": "13.248",
+   "level": "3p",
+   "rel_error_second_pct": "-5.7846",
+   "rel_error_third_pct": "-1.8821",
+   "spectrum": "S VI"
+  },
+  {
+   "IP_obs": "2.10845644",
+   "IP_third_order": "1.993085157",
+   "Z": 16,
+   "Z2_times_residual": "29.535",
+   "level": "3d",
+   "rel_error_second_pct": "-14.803",
+   "rel_error_third_pct": "-5.4718",
+   "spectrum": "S VI"
+  },
+  {
+   "IP_obs": "4.196822176",
+   "IP_third_order": "4.147045345",
+   "Z": 17,
+   "Z2_times_residual": "14.386",
+   "level": "3s",
+   "rel_error_second_pct": "-3.0403",
+   "rel_error_third_pct": "-1.1861",
+   "spectrum": "Cl VII"
+  },
+  {
+   "IP_obs": "3.630610951",
+   "IP_third_order": "3.585379895",
+   "Z": 17,
+   "Z2_times_residual": "13.072",
+   "level": "3p",
+   "rel_error_second_pct": "-4.0275",
+   "rel_error_third_pct": "-1.2458",
+   "spectrum": "Cl VII"
+  },
+  {
+   "IP_obs": "2.87449076",
+   "IP_third_order": "2.775764662",
+   "Z": 17,
+   "Z2_times_residual": "28.532",
+   "level": "3d",
+   "rel_error_second_pct": "-9.8767",
+   "rel_error_third_pct": "-3.4346",
+   "spectrum": "Cl VII"
+  },
+  {
+   "IP_obs": "5.271935042",
+   "IP_third_order": "5.222095221",
+   "Z": 18,
+   "Z2_times_residual": "16.148",
+   "level": "3s",
+   "rel_error_second_pct": "-2.3395",
+   "rel_error_third_pct": "-0.94538",
+   "spectrum": "Ar VIII"
+  },
+  {
+   "IP_obs": "4.625373756",
+   "IP_third_order": "4.584673985",
+   "Z": 18,
+   "Z2_times_residual": "13.187",
+   "level": "3p",
+   "rel_error_second_pct": "-2.9421",
+   "rel_error_third_pct": "-0.87992",
+   "spectrum": "Ar VIII"
+  },
+  {
+   "IP_obs": "3.756060529",
+   "IP_third_order": "3.670841248",
+   "Z": 18,
+   "Z2_times_residual": "27.611",
+   "level": "3d",
+   "rel_error_second_pct": "-6.9251",
+   "rel_error_third_pct": "-2.2688",
+   "spectrum": "Ar VIII"
+  },
+  {
+   "IP_obs": "6.461170438",
+   "IP_third_order": "6.408711298",
+   "Z": 19,
+   "Z2_times_residual": "18.938",
+   "level": "3s",
+   "rel_error_second_pct": "-1.8896",
+   "rel_error_third_pct": "-0.81191",
+   "spectrum": "K IX"
+  },
+  {
+   "IP_obs": "5.733706863",
+   "IP_third_order": "5.695669779",
+   "Z": 19,
+   "Z2_times_residual": "13.731",
+   "level": "3p",
+   "rel_error_second_pct": "-2.2394",
+   "rel_error_third_pct": "-0.66339",
+   "spectrum": "K IX"
+  },
+  {
+   "IP_obs": "4.752453591",
+   "IP_third_order": "4.678111866",
+   "Z": 19,
+   "Z2_times_residual": "26.837",
+   "level": "3d",
+   "rel_error_second_pct": "-5.0506",
+   "rel_error_third_pct": "-1.5643",
+   "spectrum": "K IX"
+  },
+  {
+   "IP_obs": "7.764218531",
+   "IP_third_order": "7.706825313",
+   "Z": 20,
+   "Z2_times_residual": "22.957",
+   "level": "3s",
+   "rel_error_second_pct": "-1.5912",
+   "rel_error_third_pct": "-0.7392",
+   "spectrum": "Ca X"
+  },
+  {
+   "IP_obs": "6.955033135",
+   "IP_third_order": "6.918278692",
+   "Z": 20,
+   "Z2_times_residual": "14.702",
+   "level": "3p",
+   "rel_error_second_pct": "-1.7627",
+   "rel_error_third_pct": "-0.52846",
+   "spectrum": "Ca X"
+  },
+  {
+   "IP_obs": "5.862595563",
+   "IP_third_order": "5.797414078",
+   "Z": 20,
+   "Z2_times_residual": "26.073",
+   "level": "3d",
+   "rel_error_second_pct": "-3.7967",
+   "rel_error_third_pct": "-1.1118",
+   "spectrum": "Ca X"
+  }
+ ],
+ "computedAt": "2026-12-22T18:57:37.899445+00:00",
+ "core_E3": {
+  "N4": {
+   "Lmax": 5,
+   "extrapolated": "-5.04532334374",
+   "tail": "0.0323807",
+   "truncated": "-5.07770408556"
+  },
+  "N5": {
+   "Lmax": 3,
+   "extrapolated": "-5.13248581105",
+   "tail": "0.0",
+   "truncated": "-5.13248581105"
+  }
+ },
+ "delta_E3": {
+  "3d": {
+   "N4": {
+    "Lmax": 5,
+    "extrapolated": "-3.14805209609",
+    "tail": "0.0207763",
+    "truncated": "-3.16882844275"
+   },
+   "N5": {
+    "Lmax": 3,
+    "extrapolated": "-3.23416498262",
+    "tail": "0.0",
+    "truncated": "-3.23416498262"
+   },
+   "from": "N4",
+   "spread": "single setting",
+   "value": "-3.1480521"
+  },
+  "3p": {
+   "N4": {
+    "Lmax": 5,
+    "extrapolated": "-1.71686062264",
+    "tail": "0.00498607",
+    "truncated": "-1.72184668816"
+   },
+   "N5": {
+    "Lmax": 3,
+    "extrapolated": "-1.73921233916",
+    "tail": "0.0",
+    "truncated": "-1.73921233916"
+   },
+   "from": "N4",
+   "spread": "single setting",
+   "value": "-1.7168606"
+  },
+  "3s": {
+   "N4": {
+    "Lmax": 5,
+    "extrapolated": "-1.32294797987",
+    "tail": "0.00275026",
+    "truncated": "-1.32569824431"
+   },
+   "N5": {
+    "Lmax": 3,
+    "extrapolated": "-1.33400773699",
+    "tail": "0.0",
+    "truncated": "-1.33400773699"
+   },
+   "from": "N4",
+   "spread": "single setting",
+   "value": "-1.322948"
+  }
+ },
+ "engine": "python",
+ "measured_inputs_in_model": "none",
+ "preregistration": "computations/probes/sodium_like_third_order/PREREGISTRATION.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: third-order 1/Z sodium-like Coulomb perturbation coefficients scored against NIST ASD",
+ "raw_E3": {
+  "3d_N4_L2": "-8.6636788233162079705",
+  "3d_N4_L3": "-8.3675581066050145952",
+  "3d_N4_L4": "-8.2842146232141963723",
+  "3d_N4_L5": "-8.2465325283144290405",
+  "3d_N5_L2": "-8.6631422481049028753",
+  "3d_N5_L3": "-8.3666507936683563383",
+  "3p_N4_L2": "-6.9936749459754292539",
+  "3p_N4_L3": "-6.8726192600019458076",
+  "3p_N4_L4": "-6.8235316491135636298",
+  "3p_N4_L5": "-6.7995507737166644311",
+  "3p_N5_L2": "-6.9931252681107851851",
+  "3p_N5_L3": "-6.871698150206022941",
+  "3s_N4_L2": "-6.5686184462231896631",
+  "3s_N4_L3": "-6.4674258558794923687",
+  "3s_N4_L4": "-6.4249722990239270852",
+  "3s_N4_L5": "-6.4034023298721414166",
+  "3s_N5_L2": "-6.5680579563204739984",
+  "3s_N5_L3": "-6.4664935480392664051",
+  "he_N4_L2": "-5.2138531491165634719",
+  "he_N4_L3": "-5.1333276103208743847",
+  "he_N4_L4": "-5.0968778142167015909",
+  "he_N4_L5": "-5.0777040855604270997",
+  "he_N5_L2": "-5.213349820007566848",
+  "he_N5_L3": "-5.1324858110502275795"
+ },
+ "scriptFile": "score_sodium_third_order.py",
+ "scriptHash": "e0580f2d8d22"
+}

@@ -55,10 +55,26 @@ definitions at `K := ℝ`. Verified `lean`-direct, sorry-free.
 
 namespace QOU.Braiding.WeakVertexT35
 
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `twoQ`: `[2]_q = q + q⁻¹`. -/
+noncomputable def twoQR (q : R) : R := q + Ring.inverse q
+
+/-- `s² = [2]_q − [2]_1` over a commutative ring. -/
+theorem sSqR_eq_twoQR_sub_two (q : R) (hq : IsUnit q) : sSqR q = twoQR q - 2 := by
+  rw [sSqR_eq q hq, twoQR]
+
+end RingForms
+
 variable {K : Type*} [Field K]
 
 /-- The `SU_q(2)` fundamental quantum dimension `[2]_q = q + q⁻¹`. -/
 noncomputable def twoQ (q : K) : K := q + q⁻¹
+
+theorem twoQ_eq_R (q : K) : twoQ q = twoQR q := by
+  simp only [twoQ, twoQR, Ring.inverse_eq_inv']
 
 /-- `[2]_1 = 2`: the classical value of the fundamental dimension. -/
 @[simp] theorem twoQ_one : twoQ (1 : K) = 2 := by
@@ -68,9 +84,7 @@ noncomputable def twoQ (q : K) : K := q + q⁻¹
 `s² = (q^{1/2} − q^{-1/2})² = [2]_q − [2]_1`.  This is an identity, not a
 normalisation choice, and it is why the decay rate vanishes at `q = 1`. -/
 theorem sSq_eq_twoQ_sub_two (q : K) (hq : q ≠ 0) : sSq q = twoQ q - 2 := by
-  unfold sSq twoQ
-  field_simp
-  ring
+  rw [sSq_eq_R, twoQ_eq_R, sSqR_eq_twoQR_sub_two q hq.isUnit]
 
 /-- `s²(1) = 0`. -/
 @[simp] theorem sSq_one : sSq (1 : K) = 0 := by

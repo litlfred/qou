@@ -141,7 +141,7 @@ def main() -> int:
     wb.add_assertion("bar_odd_frozen_bar_even_maximal",
                      computed=str(bool(im_frozen and re_maximal)), expected="True")
     wb.add_assertion("bar_even_phase_stationary", computed=str(bool(re_stationary)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={"auditOnly": True, "q0Anchor": "independent", "q0AnchorReason": "Neumann-Zagier bar-even volume face quadrature check at illustrative |u|; no q0 anchor dependence"})
 
     print("=== The arg(u) wall is a QUADRATURE effect (bar-even Volume face) ===")
     print(f"A. real ray φ=0:  nzIm (CS, c₃) = {mp.nstr(nz_im(r,phi0),4)} (FROZEN)   "

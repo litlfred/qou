@@ -63,6 +63,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)   # complete shape e^{iπ/3}
@@ -77,7 +81,12 @@ def gluing_residual(z, m):
 
 
 def solve_shape(m, seed=Z0):
-    return mp.findroot(lambda z: gluing_residual(z, m), seed)
+    """The geometric-branch shape: the root of the gluing quartic
+    m^4 z^4 - (m^4 + m^2) z^3 + m^2 z^2 - 1 nearest the complete shape ``seed``,
+    from the certified roots of the quartic (certified_roots.poly_roots)."""
+    m2 = m * m
+    return min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]),
+               key=lambda r: abs(r - seed))
 
 
 def bloch_wigner(z):
@@ -167,7 +176,10 @@ def main() -> int:
     wb.add_assertion("newton_recovers_vol_4_1",
                      computed=float(err), expected=0.0, tolerance=1e-10,
                      source="gluing Newton solve at m=1 gives Vol(4₁)=D(z)+D(w)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Neumann-Zagier gluing-equation Newton solve for 4_1 meridian holonomy; no q0 evaluation",
+    })
 
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}  (𝔙 Newton solver validated; m(q₀) map open)")
     return 0 if ok else 1

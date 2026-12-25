@@ -83,14 +83,22 @@ impl L {
         }
         let mut r = L { min_deg: lo, c }; r.trim(); r
     }
-    fn eval_f64(&self, t: f64) -> f64 {
+    fn eval_mpfr(&self, t: &rug::Float) -> rug::Float {
+        use rug::ops::Pow;
+        let prec = t.prec();
         let hp = P / 2;
-        self.c.iter().enumerate().map(|(i, &v)| {
-            if v == 0 { return 0.0; }
+        let mut sum = rug::Float::with_val(prec, 0);
+        for (i, &v) in self.c.iter().enumerate() {
+            if v == 0 { continue; }
             let deg = self.min_deg + i as i32;
-            let c = if v > hp { -((P-v) as f64) } else { v as f64 };
-            c * t.powi(deg)
-        }).sum()
+            let c = if v > hp {
+                -rug::Float::with_val(prec, P - v)
+            } else {
+                rug::Float::with_val(prec, v)
+            };
+            sum += c * rug::Float::with_val(prec, t.pow(deg));
+        }
+        sum
     }
     fn scale_sign(&self, neg: bool) -> L {
         if !neg { return self.clone(); }
@@ -320,14 +328,23 @@ fn main() {
     let acc_net = tn.add(&rn);
 
     let elapsed = t0.elapsed().as_secs_f64();
-    let t_val = 1.10998_f64.sqrt();
-    let div = 2.0_f64.powi(pn as i32);
-    let alt_f = acc_alt.eval_f64(t_val) / div;
-    let net_f = acc_net.eval_f64(t_val) / div;
-    let fp = if net_f.abs() > 1e-30 { (alt_f / net_f).abs() } else { 0.0 };
+    use rug::ops::Pow;
+    use rug::Float;
+    const PREC: u32 = 256;
+    let q0 = qou_constants::q0::proton(PREC);
+    let t_val = q0.sqrt();
+    let div = Float::with_val(PREC, 2u32).pow(pn);
+    let alt_f = acc_alt.eval_mpfr(&t_val) / &div;
+    let net_f = acc_net.eval_mpfr(&t_val) / &div;
+    let eps = Float::with_val(PREC, 10u32).pow(-30i32);
+    let fp = if net_f.clone().abs() > eps {
+        Float::with_val(PREC, &alt_f / &net_f).abs()
+    } else {
+        Float::with_val(PREC, 0)
+    };
 
-    println!("f_pauli = {:.10}", fp);
-    println!("  tr_alt = {:.10e}, net = {:.10e}", alt_f, net_f);
+    println!("f_pauli = {:.10}", fp.to_f64());
+    println!("  tr_alt = {:.10e}, net = {:.10e}", alt_f.to_f64(), net_f.to_f64());
     println!("  {} NF words, pn_dbl={}, {:.2}s", terms.len(), pn, elapsed);
 
     if terms.len() <= 50 {

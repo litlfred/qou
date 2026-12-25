@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f07114f1786",
+          "ts": "d8e63e40f5f2",
+          "lean": "975fea4b60d5",
+          "lean_statement": "4db2ca9ff1e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:06:49.189Z",
+        "reviewed_sha": "e72006cfac52d188baa7b4fa05d4f66245f998b2",
+        "evidence": "gb_spectral_sequence_full = gb_spectral_sequence_converges plus hecke_split_abutment: vanishing by the matrix-unit separability family as in the narrative; centre rank by centreEquiv (Lean proves it over any ring with q a unit, narrative counts simple factors)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:06:49.189Z"
+}

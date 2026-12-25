@@ -17,5 +17,14 @@
   "pipeline_validated": true,
   "min_window": "r3_W4_H",
   "note": "Fast 2-bridge KNOT tower removes the O(N^9) N-reach wall. Whitehead is the even-p (link) analogue \u2014 the remaining Takata Theorem-1 adaptation.",
-  "timestamp": "2026-07-26T19:22:35+00:00"
+  "timestamp": "2026-12-19T17:40:16+00:00",
+  "scriptFile": "takata_fig8_recurrence_hunt.py",
+  "scriptHash": "3f1aa8f60019",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "f266f67ba170937942178c6a4e979bf53882edac",
+  "engine": "python",
+  "computedAt": "2026-12-19T17:40:16.497719+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

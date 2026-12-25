@@ -243,8 +243,13 @@
     ]
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
     "producer": "computations/qbeta/qbeta_tower_log_z_and_roast_probe.py",
-    "elapsed_sec": 2.683
-  }
+    "elapsed_sec": 4.244
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T00:07:55.542148+00:00",
+  "scriptFile": "qbeta_tower_log_z_and_roast_probe.py",
+  "scriptHash": "7f8ac89ec221",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
 }

@@ -1209,6 +1209,32 @@ def main() -> int:
         source="be8_alpha_resonance_and_a5_drip_instability & isobaric_qbeta_regime_conservation_and_triton_restoration",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_nuclide_atlas": {
+                    "count": 2548,
+                    "beta_minus_pairs": 1013,
+                    "alpha_emitters": 1119,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "NUBASE2020_alpha_half_lives_and_drip_resonances": {
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF (8Be, 5He, 5Li, 4H, 4Li, 3H)",
+                },
+                "nuclear_charge_radii": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013)",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"witness -> {out_path} ({duration_ms} ms)")
     print(

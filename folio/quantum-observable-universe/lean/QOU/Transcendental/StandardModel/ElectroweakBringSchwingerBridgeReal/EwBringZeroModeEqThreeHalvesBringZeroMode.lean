@@ -6,7 +6,7 @@ import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal.EwBr
 Split from `QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `ElectroweakBringSchwingerBridgeReal.lean`.
 
-Archimedean step: T1 ewBringZeroMode_eq_three_halves_bringZeroMode
+Archimedean step: T3 ewBringZeroMode_eq_three_halves_bringZeroMode (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 
 set_option autoImplicit false

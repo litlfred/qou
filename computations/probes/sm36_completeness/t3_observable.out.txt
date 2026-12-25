@@ -1,0 +1,2 @@
+no-derivative d=6: 45 kept 37
+full d=6 (Warsaw 84): 84 kept 76 (assumes all 8 B-violating sit in psi^4, as in T2)

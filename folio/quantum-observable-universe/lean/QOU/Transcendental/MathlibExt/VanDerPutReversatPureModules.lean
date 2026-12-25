@@ -22,8 +22,9 @@ import QOU.Core.VanDerPutReversatAlgebra
   with invertible parameters in `Kˣ` and re-exported here.
 * **Post-transcription / archimedean surface.** `finrank_resE` records `dim_{K̂} E = n`,
   `phi_fixed_eq_C` proves `K̂^φ = ℂ` for `0 < ‖q‖ < 1` (the archimedean ingredient behind
-  `End = ℂ` in Prop. 1.3 (2)), and `Prop1_3_part2` / `Prop1_3_part3` record parts (2) and (3)
-  as named hypotheses.
+  `End = ℂ` in Prop. 1.3 (2)), and `Prop1_3_part2` / `Prop1_3_part3` state parts (2) and (3).
+  They are proved in the `VanDerPutReversatPureModules/` chain (`prop1_3_part2`,
+  `prop1_3_part3`), over the algebra of `QCalculus.VanDerPutReversat*`.
 
 Archimedean step: T2 phi_fixed_eq_C
 
@@ -83,7 +84,7 @@ theorem phi_fixed_eq_C (q : ℂ) (hq : q ≠ 0) (hq1 : ‖q‖ < 1) (a : Khat)
     · exact absurd (sub_eq_zero.mp h0) hqm
     · simp [h0, hm]
 
-/-! ### Parts (2) and (3), as named hypotheses -/
+/-! ### Parts (2) and (3): the statements -/
 
 /-- `M` is *irreducible*: nonzero, and its only `R`-submodules stable under `Φ` and `Φ⁻¹`
 are `⊥` and `⊤`. -/
@@ -100,7 +101,7 @@ def HasCyclicSlope {M : Type*} [AddCommGroup M] [Module Khat M]
     Submodule.span Khat (Set.range fun k : Fin n => (⇑D.Φ)^[k] e) = ⊤ ∧
     ∃ a : ℂ, a ≠ 0 ∧ (⇑D.Φ)^[n] e = mono t a • e
 
-/-- **Prop. 1.3 (2)** (named hypothesis): for `0 < |q| < 1`, `gcd(t, n) = 1`, `pⁿ = q` and
+/-- **Prop. 1.3 (2)**, proved in `prop1_3_part2`: for `0 < |q| < 1`, `gcd(t, n) = 1`, `pⁿ = q` and
 `c ≠ 0`, the module `E = Res(E(c z^{t/n}))` is irreducible, of dimension `n` (proved separately
 as `finrank_resE`) and slope `t/n`, and every `K̂`-linear endomorphism of `E` commuting with `Φ`
 is multiplication by a scalar in `ℂ`.
@@ -114,7 +115,7 @@ def Prop1_3_part2 : Prop :=
     ∀ f : DiffHom (resE q hq n hn t p c hp hc) (resE q hq n hn t p c hp hc),
       ∃ a : ℂ, ∀ v, f.toAddHom v = (C a : Khat) • v
 
-/-- **Prop. 1.3 (3)** (named hypothesis): fix `0 < |q| < 1` and `n`-th roots `p n` of `q`
+/-- **Prop. 1.3 (3)**, proved in `prop1_3_part3`: fix `0 < |q| < 1` and `n`-th roots `p n` of `q`
 (the source's `e^{2πiτ/n}`). Every irreducible difference module `M` over `K̂` is isomorphic to
 `Res(E(c z^{t/n}))` for some `t`, `n ≥ 1`, `c` with `gcd(t, n) = 1` and `|q| < |cⁿ| ≤ 1`, and
 `(t, n, cⁿ)` is unique.

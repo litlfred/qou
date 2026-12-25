@@ -80,7 +80,13 @@ theorem null_polar (tr : A →ₗ[ℝ] ℝ) (hpos : ∀ a : A, 0 ≤ tr (star a 
   have h1 := key (-c / (d + 1))
   have hd1 : 0 < d + 1 := by linarith
   have e2 : -c / (d + 1) * c + (-c / (d + 1)) ^ 2 * d = -(c ^ 2 / (d + 1) ^ 2) := by
-    field_simp
+    have hd1ne : d + 1 ≠ 0 := ne_of_gt hd1
+    have hd1sq : (d + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hd1ne
+    apply mul_right_cancel₀ hd1sq
+    rw [add_mul, neg_mul, div_mul_cancel₀ _ hd1sq, div_pow,
+      mul_right_comm ((-c) ^ 2 / (d + 1) ^ 2) d ((d + 1) ^ 2), div_mul_cancel₀ _ hd1sq,
+      sq (d + 1), mul_right_comm (-c / (d + 1)) c ((d + 1) * (d + 1)),
+      ← mul_assoc (-c / (d + 1)) (d + 1) (d + 1), div_mul_cancel₀ _ hd1ne]
     ring
   rw [e2] at h1
   have hq : 0 ≤ c ^ 2 / (d + 1) ^ 2 := by positivity

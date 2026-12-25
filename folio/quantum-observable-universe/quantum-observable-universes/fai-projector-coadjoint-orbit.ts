@@ -10,7 +10,7 @@ export default lemma({
   uses: ["def:involutive-structure"],
   proofs: ["prf:fai-projector-coadjoint-orbit"],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-08", body: "The Lean declaration `fai_projector_involution_and_orbit` proves both items: an idempotent $\\rho$ in any ring satisfies $(2\\rho - 1)^2 = 1$; and for a Hermitian idempotent $\\rho$ of trace $1$ on $\\mathbb{C}^2$, $2\\rho - 1$ is traceless and equals $u\\,\\mathrm{diag}(1,-1)\\,u^{*}$ for some $u \\in \\mathrm{U}(2)$. The identification $\\mathbb{P}(V) \\cong G/T$ with the whole orbit, a closed coadjoint orbit in $\\mathrm{Ad}(A)$, is not formalised; it is the projector orbit conjecture." },
+    { kind: "caveat", date: "2026-12-08", body: "The Lean declaration `fai_projector_involution_and_orbit` proves both items: an idempotent $\\rho$ in any ring satisfies $(2\\rho - 1)^2 = 1$; and for a Hermitian idempotent $\\rho$ of trace $1$ on $\\mathbb{C}^2$, $2\\rho - 1$ is traceless and equals $u\\,\\mathrm{diag}(1,-1)\\,u^{*}$ for some $u \\in \\mathrm{U}(2)$. The identification $\\mathbb{P}(V) \\cong G/T$ with the whole orbit, a closed coadjoint orbit in $\\mathrm{Ad}(A)$, is `thm:fai-projector-coadjoint-orbit-full`, `QOU.ProjectorOrbit.projector_coadjoint_orbit`." },
     {
       kind: "note",
       date: "2026-08-08",

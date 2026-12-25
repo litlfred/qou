@@ -274,6 +274,8 @@ theorem selfTranspose_selfTranspose (h : μ.transpose = μ) (T : StandardYoungTa
   exact selfTranspose_involutive h T c.1.1 c.1.2
 
 section Closure
+
+variable {R : Type*} [CommRing R]
 open scoped Classical
 
 /-- `SYT(μ)` is a `Fintype` (the `encode` injection into a finite function space,
@@ -345,45 +347,33 @@ theorem card_rowClass_eq_colClass (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.c
 For the single generator `σ₁`, values `1, 2` are always adjacent (`1` at the
 corner), so the **off-diagonal class is empty** — the σ₁ character is purely
 diagonal, `|R_row|·q + |R_col|·(h − q)`. Instantiating
-`SeminormalWeight.fullCharacter_two_mul` at `Soff = ∅` with the class-count
+`sigmaOneCharacter_eq_card_mul`, from the class-count
 identity `card_rowClass_eq_colClass` collapses it to an integer multiple of `h`.
 This is the concrete, sorry-free realization of `prop:symbolic-character-table`'s
 "self-conjugate ⇒ integer coefficient" — `c_λ = |R_row| ∈ ℤ` — for `σ₁`. -/
 
 /-- The **concrete σ₁ seminormal character** on `S^λ`: purely diagonal (the
     off-diagonal class is empty for `σ₁`), `|R_row|·q + |R_col|·(h − q)`. -/
-noncomputable def sigmaOneCharacter (μ : YoungDiagram) {R : Type*} [Field R] (q hh : R) : R :=
-  ((rowClass μ).card : R) * q + ((colClass μ).card : R) * (hh - q)
-
-/-- **`2·χ_λ(σ₁) = 2·|R_row|·h`** — fully general over any `[Field R]`. The σ₁
-    character is an integer multiple of `h`; `fullCharacter_two_mul` at `Soff = ∅`
-    plus `card_rowClass_eq_colClass`. -/
-theorem two_mul_sigmaOneCharacter (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) :
-    (2 : R) * sigmaOneCharacter μ q hh = ((2 * (rowClass μ).card : ℕ) : R) * hh := by
-  have key := SeminormalWeight.fullCharacter_two_mul (ι := StandardYoungTableau μ)
-    q hh (rowClass μ) (colClass μ) ∅ (fun _ => (0 : ℤ)) id
-    (card_rowClass_eq_colClass h hn)
-    (by intro t ht; exact absurd ht (Finset.notMem_empty t))
-    (by intro t ht; exact absurd ht (Finset.notMem_empty t))
-    (by intro t ht; exact absurd ht (Finset.notMem_empty t))
-    hq
-    (by intro t ht; exact absurd ht (Finset.notMem_empty t))
-  rw [sigmaOneCharacter]
-  simpa using key
+noncomputable def sigmaOneCharacter (μ : YoungDiagram) {S : Type*} [CommRing S] (q hh : S) : S :=
+  ((rowClass μ).card : S) * q + ((colClass μ).card : S) * (hh - q)
 
 /-- **`χ_λ(σ₁) = |R_row|·h`** (`c_λ = |R_row| ∈ ℤ`) — the proposition's factorisation
-    for `σ₁`, over any field with `2 ≠ 0` (in particular `ℝ`). The remaining step to
+    for `σ₁`, over any commutative ring and for any `q`, from
+    `card_rowClass_eq_colClass`. The remaining step to
     the tabulated `c_λ ∈ {1, 3, 8, 10}` is the per-shape count `|R_row|` for each
     self-conjugate `μ`. -/
 theorem sigmaOneCharacter_eq_card_mul (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) :
-    sigmaOneCharacter μ q hh = ((rowClass μ).card : R) * hh := by
-  have key := two_mul_sigmaOneCharacter h hn q hh hq
-  have hcast : ((2 * (rowClass μ).card : ℕ) : R) = 2 * ((rowClass μ).card : R) := by
-    push_cast; ring
-  rw [hcast, mul_assoc] at key
-  exact mul_left_cancel₀ h2 key
+    (q hh : R) : sigmaOneCharacter μ q hh = ((rowClass μ).card : R) * hh := by
+  rw [sigmaOneCharacter, ← card_rowClass_eq_colClass h hn]
+  ring
+
+/-- **`2·χ_λ(σ₁) = 2·|R_row|·h`**, the integer-coefficient form. -/
+theorem two_mul_sigmaOneCharacter (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
+    (q hh : R) :
+    (2 : R) * sigmaOneCharacter μ q hh = ((2 * (rowClass μ).card : ℕ) : R) * hh := by
+  rw [sigmaOneCharacter_eq_card_mul h hn]
+  push_cast
+  ring
 
 /-! ### The per-shape count `c_λ = #SYT(μ)/2` (self-conjugate μ)
 
@@ -526,12 +516,12 @@ theorem two_mul_card_rowClass_eq_card (h : μ.transpose = μ) (hn : 2 ≤ μ.cel
 /-- **`2·χ_λ(σ₁) = #SYT(μ)·h`** — the σ₁ seminormal character in closed form with the
     per-shape coefficient made explicit: `c_λ = #SYT(μ)/2`. Combines the character
     factorisation `2·χ = 2·|R_row|·h` with the count `2·|R_row| = #SYT(μ)`. Fully
-    general over any `[Field R]`. -/
+    general over any `[CommRing R]`. -/
 theorem two_mul_sigmaOneCharacter_eq_card (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) :
+    (q hh : R) :
     (2 : R) * sigmaOneCharacter μ q hh
       = ((Fintype.card (StandardYoungTableau μ) : ℕ) : R) * hh := by
-  rw [two_mul_sigmaOneCharacter h hn q hh hq, two_mul_card_rowClass_eq_card h hn]
+  rw [two_mul_sigmaOneCharacter h hn q hh, two_mul_card_rowClass_eq_card h hn]
 
 /-! ### General generator `σ_i`: the diagonal class-count `|R_row^i| = |R_col^i|`
 
@@ -807,13 +797,13 @@ theorem tauGen_involutive (i : ℕ) (hi : 1 ≤ i) (hi2 : i + 1 ≤ μ.cells.car
     for a self-conjugate shape and any generator `σ_i`. The diagonal counts are
     equal (`card_rowClassGen_eq_colClassGen`); the off-diagonal class is paired by
     the total swap involution `τ` (`tauGen`), which negates `ρ`. The hypothesis
-    `hnd` (`q^{2ρ} ≠ 1` on the off-diagonal class — no box on the diagonal) is passed
+    `hnd` (`q^{2ρ} − 1` is a unit on the off-diagonal class — no box on the diagonal) is passed
     through, exactly as in `SeminormalWeight.fullCharacter_two_mul`. Fully general
-    over any `[Field R]`. -/
+    over any `[CommRing R]`. -/
 theorem fullCharacterGen_two_mul (h : μ.transpose = μ) (i : ℕ)
     (hi : 1 ≤ i) (hi2 : i + 1 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0)
-    (hnd : ∀ T ∈ offClassGen μ i, q ^ (2 * generatorRho T i) ≠ 1) :
+    (q : Rˣ) (hh : R)
+    (hnd : ∀ T ∈ offClassGen μ i, IsUnit (((q ^ (2 * generatorRho T i) : Rˣ) : R) - 1)) :
     (2 : R) * (((rowClassGen μ i).card : R) * q + ((colClassGen μ i).card : R) * (hh - q)
         + ∑ T ∈ offClassGen μ i,
             SeminormalWeight.seminormalWeight q hh (generatorRho T i))
@@ -826,7 +816,7 @@ theorem fullCharacterGen_two_mul (h : μ.transpose = μ) (i : ℕ)
     (fun T hT => by
       rw [tauGen_of_off i hi hi2 T (mem_offClassGen.mp hT)]
       exact generatorRho_swapSuccSYT T i _ _ hi hi2)
-    hq hnd
+    hnd
 
 end Closure
 

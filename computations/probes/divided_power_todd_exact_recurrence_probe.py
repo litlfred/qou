@@ -40,7 +40,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 def main() -> int:
     set_compute_dps(90)
-    assert mp.mp.dps >= 80, f"mp.mp.dps={mp.mp.dps} < 80"
+    assert mp.mp.dps >= 80, f"working precision ({mp.mp.dps} dps) < 80"
 
     builder = WitnessBuilder(
         "divided-power-todd-exact-recurrence-probe",
@@ -143,7 +143,7 @@ def main() -> int:
         )
         .add_assertion(
             name="hurwitz_moment_cumulant_exact_through_40",
-            computed=0,
+            computed=moment_mismatches,
             expected=0,
             tolerance="0",
             unit="mismatch count",
@@ -151,7 +151,7 @@ def main() -> int:
         )
         .add_assertion(
             name="dyadic_todd_int_and_istoddseq_exact_through_60",
-            computed=0,
+            computed=is_todd_mismatches + euler_maclaurin_mismatches,
             expected=0,
             tolerance="0",
             unit="mismatch count",

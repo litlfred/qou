@@ -1,4 +1,8 @@
-import HeckeTemperleyLieb.SeminormalParam
+import QOU.Core.RingInverse
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # `QOU.SchurWeyl.Orbit3Braid` — the size-`3` `S₃`-orbit braid identity (bean `qou-gjg6`)
@@ -76,12 +80,12 @@ open Matrix
 
 namespace Orbit3
 
-variable (c sc a₁ a₂ : ℝ)
+variable {R : Type*} [CommRing R] (c sc a₁ a₂ : R)
 
 /-- `ρ(σ_k)` on a size-`3` orbit: the scalar `sc` on filling `0`, a `2 × 2` block on
 `{1,2}` with parameter `a₁`.  Defined by a match on the index values rather than as a
 `!![…]` literal — see the performance note in `Orbit6Braid`. -/
-noncomputable def genA : Matrix (Fin 3) (Fin 3) ℝ :=
+def genA : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of fun i j =>
     match (i : ℕ), (j : ℕ) with
     | 0, 0 => sc
@@ -94,7 +98,7 @@ noncomputable def genA : Matrix (Fin 3) (Fin 3) ℝ :=
 /-- `ρ(σ_{k+1})` on the same orbit: a `2 × 2` block on `{0,1}` with parameter `a₂`, and the
 scalar `sc` on filling `2`.  The block sits on a **different** summand from `genA`'s — that
 is what makes the orbit irreducible to the `2 × 2` case. -/
-noncomputable def genB : Matrix (Fin 3) (Fin 3) ℝ :=
+def genB : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of fun i j =>
     match (i : ℕ), (j : ℕ) with
     | 0, 0 => a₂
@@ -109,35 +113,39 @@ noncomputable def genB : Matrix (Fin 3) (Fin 3) ℝ :=
 `ρ(σ_k) ρ(σ_{k+1}) ρ(σ_k) = ρ(σ_{k+1}) ρ(σ_k) ρ(σ_{k+1})` on a size-`3` orbit — a single
 comparable pair (an adjacent domino for `{k, k+1, k+2}`) plus a disjoint cell — given that
 the scalar satisfies the Hecke quadratic and that the two
-block parameters satisfy the relation forced by their shared axial distance. -/
-theorem genA_genB_braid (hsc : sc * sc = c * sc + 1) (hs : sc * (sc - a₁) ≠ 0)
+block parameters satisfy the relation forced by their shared axial distance.
+
+It holds over every commutative ring, with no nonvanishing hypothesis.  Put `u = sc - c`,
+`s = sc - a₁` and `b = a₂ + u`.  The two hypotheses say exactly that `sc * u = 1` and
+`s * b = 1`, so both matrices are Laurent polynomials in the two units `sc` and `s`, and the
+braid identity is an identity of such polynomials. -/
+theorem genA_genB_braid (hsc : sc * sc = c * sc + 1)
     (hrel : a₂ * (sc * (sc - a₁)) = a₁) :
     genA c sc a₁ * genB c sc a₂ * genA c sc a₁
       = genB c sc a₂ * genA c sc a₁ * genB c sc a₂ := by
-  have hsc0 : sc ≠ 0 := fun h => hs (by rw [h]; ring)
-  have hd : sc - a₁ ≠ 0 := fun h => hs (by rw [h]; ring)
-  have hc : c = (sc * sc - 1) / sc := by field_simp; linarith [hsc]
-  have ha₂ : a₂ = a₁ / (sc * (sc - a₁)) := by
-    field_simp; linear_combination hrel
-  subst hc
-  subst ha₂
+  obtain ⟨u, rfl⟩ : ∃ u, c = sc - u := ⟨sc - c, by ring⟩
+  obtain ⟨s, rfl⟩ : ∃ s, a₁ = sc - s := ⟨sc - a₁, by ring⟩
+  obtain ⟨b, rfl⟩ : ∃ b, a₂ = b - u := ⟨a₂ + u, by ring⟩
+  have hu : sc * u = 1 := by linear_combination hsc
+  have hb : s * b = 1 := by
+    linear_combination u * hrel + (s * u - s * b + 1) * hu
+  clear hsc hrel
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [genA, genB, Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply] <;>
-    norm_num <;> field_simp <;> ring
+    simp [genA, genB, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
 /-- **The Hecke quadratic relation on the orbit** for `ρ(σ_k)`.  The `2 × 2` block gives it
 by Cayley–Hamilton (trace `c`, determinant `-1`); the scalar entry needs `hsc`, which is
 precisely the statement that `sc` is an eigenvalue of a Hecke generator. -/
 theorem genA_quadratic (hsc : sc * sc = c * sc + 1) :
     genA c sc a₁ * genA c sc a₁
-      = c • genA c sc a₁ + (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+      = c • genA c sc a₁ + (1 : Matrix (Fin 3) (Fin 3) R) := by
   have hsc' : sc ^ 2 - c * sc - 1 = 0 := by linear_combination hsc
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [genA, Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply, Matrix.smul_apply,
       Matrix.one_apply, Matrix.add_apply, smul_eq_mul] <;>
-    norm_num <;> linarith [hsc']
+    norm_num <;> first | (ring1) | (linear_combination (exp := 1) hsc')
 
 /-! ## The hypotheses, derived from `seminormalParam`
 
@@ -147,40 +155,53 @@ matrices rather than about abstract arrays — the same role `seminormalParam_mu
 for `Orbit6Braid`.
 
 Multiplicative coordinates: `x = q^{-2d}` for the axial distance `d` of the `2 × 2` block,
-so `a₁ = a(d) = (q - q⁻¹)/(1 - x)`.  The domino shifts the second generator's distance by
+so `a₁ = a(d) = (q - q⁻¹)/(1 - x)` (`Ring.inverse` for the inverses).  The domino shifts the second generator's distance by
 one, giving `a₂ = a(d-1)` at `q²x` for a row-domino and `a₂ = a(d+1)` at `x/q²` for a
 column one.
 -/
 
 /-- The **row-domino scalar** `q` satisfies the Hecke quadratic `sc² = c·sc + 1`. -/
-theorem hsc_row (q : ℝ) (hq : q ≠ 0) : q * q = (q - q⁻¹) * q + 1 := by
-  field_simp
-  ring
+theorem hsc_row (q : R) (hq : IsUnit q) : q * q = (q - Ring.inverse q) * q + 1 := by
+  linear_combination Ring.mul_inverse_cancel q hq
 
 /-- The **column-domino scalar** `-q⁻¹` satisfies the same quadratic. -/
-theorem hsc_col (q : ℝ) (hq : q ≠ 0) : (-q⁻¹) * (-q⁻¹) = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  field_simp
-  ring
+theorem hsc_col (q : R) (hq : IsUnit q) :
+    (-Ring.inverse q) * (-Ring.inverse q)
+      = (q - Ring.inverse q) * (-Ring.inverse q) + 1 := by
+  linear_combination Ring.mul_inverse_cancel q hq
 
 /-- **The parameter relation, row-domino.**  With `a₁ = a(d)` at `x` and `a₂ = a(d-1)` at
 `q²x`, the relation `a₂ · sc · (sc - a₁) = a₁` of `genA_genB_braid` holds identically for
-`sc = q`. -/
-theorem hrel_row (q x : ℝ) (hq : q ≠ 0) (hx : 1 - x ≠ 0) (hx' : 1 - q ^ 2 * x ≠ 0) :
-    ((q - q⁻¹) / (1 - q ^ 2 * x)) * (q * (q - (q - q⁻¹) / (1 - x)))
-      = (q - q⁻¹) / (1 - x) := by
-  field_simp
-  ring
+`sc = q`, over any commutative ring in which `q`, `1 - x` and `1 - q²x` are units. -/
+theorem hrel_row (q x : R) (hq : IsUnit q) (hx : IsUnit (1 - x))
+    (hx' : IsUnit (1 - q ^ 2 * x)) :
+    ((q - Ring.inverse q) * Ring.inverse (1 - q ^ 2 * x))
+        * (q * (q - (q - Ring.inverse q) * Ring.inverse (1 - x)))
+      = (q - Ring.inverse q) * Ring.inverse (1 - x) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hx
+  have e2 := Ring.mul_inverse_cancel _ hx'
+  generalize Ring.inverse q = u at *
+  generalize Ring.inverse (1 - x) = v at *
+  generalize Ring.inverse (1 - q ^ 2 * x) = w at *
+  linear_combination (q - u) * (w * v * e - q ^ 2 * w * e1 + v * e2)
 
-/-- **The parameter relation, column-domino.**  With `a₂ = a(d+1)` at `x/q²` and
+/-- **The parameter relation, column-domino.**  With `a₂ = a(d+1)` at `q⁻²x` and
 `sc = -q⁻¹`, the same relation holds — which is why `genA_genB_braid` is stated through
-`sc` rather than through `q`: the `q`-only form covers the row case only. -/
-theorem hrel_col (q x : ℝ) (hq : q ≠ 0) (hx : 1 - x ≠ 0) (hx' : 1 - x / q ^ 2 ≠ 0) :
-    ((q - q⁻¹) / (1 - x / q ^ 2)) * ((-q⁻¹) * ((-q⁻¹) - (q - q⁻¹) / (1 - x)))
-      = (q - q⁻¹) / (1 - x) := by
-  have h2 : q ^ 2 - x ≠ 0 := fun h => hx' (by field_simp; linarith)
-  field_simp
-  ring
-
+`sc` rather than through `q`: the `q`-only form covers the row case only.  It is `hrel_row`
+at the unit `-q⁻¹`, whose inverse is `-q`. -/
+theorem hrel_col (q x : R) (hq : IsUnit q) (hx : IsUnit (1 - x))
+    (hx' : IsUnit (1 - Ring.inverse q ^ 2 * x)) :
+    ((q - Ring.inverse q) * Ring.inverse (1 - Ring.inverse q ^ 2 * x))
+        * ((-Ring.inverse q)
+          * ((-Ring.inverse q) - (q - Ring.inverse q) * Ring.inverse (1 - x)))
+      = (q - Ring.inverse q) * Ring.inverse (1 - x) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have h : (-Ring.inverse q) * (-q) = 1 := by linear_combination e
+  have hi := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one h
+  have key := hrel_row (-Ring.inverse q) x (isUnit_of_mul_eq_one _ _ h) hx (by rwa [neg_sq])
+  rw [hi, neg_sq] at key
+  linear_combination key
 
 end Orbit3
 

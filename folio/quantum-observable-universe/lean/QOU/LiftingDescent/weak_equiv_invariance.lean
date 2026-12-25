@@ -23,7 +23,7 @@ class WeakEquivInvarianceContext where
   /-- Vacuum-state evaluation `τ : 𝒜_∞ → ℝ`. -/
   τ_value : ℕ → ℝ
   /-- Predicate: levels `n` and `m` are connected by a weak
-      equivalence (zigzag of coface/codegeneracy maps). -/
+      equivalence (zigzag of prolongation and descent maps). -/
   weak_equiv : ℕ → ℕ → Prop
   /-- Proposition: the weak equivalence invariance holds. -/
   weak_equiv_invariant : Prop
@@ -43,7 +43,7 @@ crossed groupoid structure
 ([cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid)); let $q$ denote the substrate parameter.  Let
 $\tau \colon \mathcal{A}_\infty \to \mathbb{C}$ be the
 ([vacuum state](#prop:vacuum-state)).  A *weak equivalence* between
-brane levels $n$ and $m$ is a zigzag of coface and codegeneracy maps
+brane levels $n$ and $m$ is a zigzag of prolongation and descent maps
 
     The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/weak-equiv-invariance.ts
@@ -74,7 +74,7 @@ theorem vacuum_level_const (τ : ∀ n, X n → K) (d : ∀ n, X (n + 1) → X n
   | zero => rfl
   | succ k ih => rw [← vacuum_step τ d hτ a ha k, ih]
 
-/-- The end level of a zigzag of unit steps (`true` = coface up, `false` = codegeneracy down). -/
+/-- The end level of a zigzag of unit steps (`true` = prolongation up, `false` = descent down). -/
 -- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md
 def zigzagEnd : ℕ → List Bool → ℕ
   | n, [] => n
@@ -82,7 +82,7 @@ def zigzagEnd : ℕ → List Bool → ℕ
   | n, false :: s => zigzagEnd (n - 1) s
 
 /-- **Weak-equivalence invariance** ([`prop:weak-equiv-invariance`]): along
-    any zigzag of cofaces and codegeneracies, `τ(ιₙ(a|ₙ)) = τ(ιₘ(a|ₘ))`, derived
+    any zigzag of prolongations and descents, `τ(ιₙ(a|ₙ)) = τ(ιₘ(a|ₘ))`, derived
     from descent compatibility of the vacuum. Replaces `weak_equiv_invariance`,
     whose conclusion was a context-class field. -/
 -- Ref: [leitner2026] lifting-and-descent/weak-equiv-invariance-proof.md

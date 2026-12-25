@@ -199,11 +199,12 @@ def _verify_option1_f1_sp8_vev_tree(q0: mp.mpf) -> dict[str, Any]:
 
     h_hab = delta0 / (eight * mp.pi)
     t_ew = nv_tree_q0 + one / mp.pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_cardano_viete(
-        (hb**2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     cubic_fixed_point_res = abs(
-        (hb**2) * h_hab * (alpha_v**3) - h_hab * (alpha_v**2) + t_ew * alpha_v - one
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab * (alpha_v**3) - h_hab * (alpha_v**2) + t_ew * alpha_v - one
     )
     nv_full = one / alpha_v
     v_weak_gev = (nv_full * mp_mev) / thousand
@@ -607,6 +608,21 @@ def main() -> None:
     wb.add_data("option1_f1_sp8_electroweak_vev_tree", opt1["payload"])
     wb.add_data("option2_eightfold_exclusions_and_f18_h3_idempotents", opt2["payload"])
     wb.add_data("option3_f4_higgs_v1_bridge_and_f11_georgi_jarlskog", opt3["payload"])
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (2026-12-25): published CODATA 2022 & PDG 2024 electroweak, Higgs & fermion-mass benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+            "benchmarks": {
+                "G_F_GeV_inv2": {"value": "1.1663788e-5", "uncertainty": "0.0000006e-5", "unit": "GeV^-2", "citation": "CODATA 2022 / PDG 2024 (MuLan)"},
+                "v_EW_GeV": {"value": "246.21965", "uncertainty": "0.00006", "unit": "GeV", "citation": "CODATA 2022 / PDG 2024 (v = (sqrt(2) G_F)^(-1/2))"},
+                "m_H_GeV": {"value": "125.20", "uncertainty": "0.11", "unit": "GeV", "citation": "PDG 2024 (ATLAS/CMS combined)"},
+                "M_Z_GeV": {"value": "91.1880", "uncertainty": "0.0020", "unit": "GeV", "citation": "PDG 2024 / LEP-1"},
+                "M_W_GeV": {"value": "80.3692", "uncertainty": "0.0133", "unit": "GeV", "citation": "PDG 2024"},
+                "m_tau_MeV": {"value": "1776.93", "uncertainty": "0.09", "unit": "MeV", "citation": "PDG 2024"},
+            },
+        },
+    )
 
     out_path = wb.save(
         {

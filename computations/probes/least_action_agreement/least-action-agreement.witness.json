@@ -1,0 +1,752 @@
+{
+ "preregistration": "computations/probes/least_action_agreement/PREREGISTRATION.md",
+ "claims": {
+  "G1": true,
+  "B1": true,
+  "B2": false
+ },
+ "shift_invariance_checked": true,
+ "gluon_count": 84,
+ "bond": {
+  "nucleon=V^3,atom2=pe": {
+   "feasible_cut_crossing": 30,
+   "min_deg": -2,
+   "argmin_deg": [
+    "V5.V4"
+   ],
+   "fewest_crossings_positive": 2,
+   "argmin_crossings": [
+    "s5.s5"
+   ],
+   "agree": false,
+   "rows": [
+    {
+     "K": "V5.V4",
+     "deg": -2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V4.s4",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "s5.V5",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.s5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V5.s4",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s4.s5",
+     "deg": 0,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4",
+     "deg": 1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V4",
+     "deg": 1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.s5",
+     "deg": 2,
+     "crossings": 2,
+     "positive": true
+    },
+    {
+     "K": "V4.s5.s4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V5.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s4.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s6.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V4",
+     "deg": 2,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "s4.s5.s4",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s4.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s6",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s6.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "V5.V5.s5",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V4",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.V4",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V5",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    }
+   ]
+  },
+  "nucleon=V^3,atom2=ep": {
+   "feasible_cut_crossing": 25,
+   "min_deg": -1,
+   "argmin_deg": [
+    "V4.V5.s4",
+    "V5.s6.V5",
+    "s4.V4.V5",
+    "s5.V5"
+   ],
+   "fewest_crossings_positive": 2,
+   "argmin_crossings": [
+    "s5.s5"
+   ],
+   "agree": false,
+   "rows": [
+    {
+     "K": "s5.V5",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V4.V5.s4",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.V4",
+     "deg": 1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V4",
+     "deg": 1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.s5",
+     "deg": 2,
+     "crossings": 2,
+     "positive": true
+    },
+    {
+     "K": "V4.s5.s4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V5.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s4.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s6.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V4",
+     "deg": 2,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "s4.s5.s4",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s4.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s6",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s6.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "V5.V5.s5",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V4",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.V4",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V5",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    }
+   ]
+  },
+  "nucleon=V^6,atom2=pe": {
+   "feasible_cut_crossing": 30,
+   "min_deg": -2,
+   "argmin_deg": [
+    "V5.V4"
+   ],
+   "fewest_crossings_positive": 2,
+   "argmin_crossings": [
+    "s5.s5"
+   ],
+   "agree": false,
+   "rows": [
+    {
+     "K": "V5.V4",
+     "deg": -2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V4.s4",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "s5.V5",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.s5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V5.s4",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s4.s5",
+     "deg": 0,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4",
+     "deg": 1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V4",
+     "deg": 1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.s5",
+     "deg": 2,
+     "crossings": 2,
+     "positive": true
+    },
+    {
+     "K": "V4.s5.s4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V5.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s4.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s6.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V4",
+     "deg": 2,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "s4.s5.s4",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s4.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s6",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s6.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "V5.V5.s5",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V4",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.V4",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V5",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    }
+   ]
+  },
+  "nucleon=V^6,atom2=ep": {
+   "feasible_cut_crossing": 25,
+   "min_deg": -1,
+   "argmin_deg": [
+    "V4.V5.s4",
+    "V5.s6.V5",
+    "s4.V4.V5",
+    "s5.V5"
+   ],
+   "fewest_crossings_positive": 2,
+   "argmin_crossings": [
+    "s5.s5"
+   ],
+   "agree": false,
+   "rows": [
+    {
+     "K": "s5.V5",
+     "deg": -1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V4.V5.s4",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V5",
+     "deg": -1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.V4",
+     "deg": 1,
+     "crossings": 3,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.V4",
+     "deg": 1,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s5.s5",
+     "deg": 2,
+     "crossings": 2,
+     "positive": true
+    },
+    {
+     "K": "V4.s5.s4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.s6.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.s5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V4.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.V5.s6",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s4.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s5.s6.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V4",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "s6.s5.V5",
+     "deg": 2,
+     "crossings": 4,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V4",
+     "deg": 2,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "s4.s5.s4",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s4.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s5.s5.s6",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "s6.s5.s5",
+     "deg": 3,
+     "crossings": 3,
+     "positive": true
+    },
+    {
+     "K": "V5.V5.s5",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "s4.V4.V4",
+     "deg": 3,
+     "crossings": 5,
+     "positive": false
+    },
+    {
+     "K": "V4.V4.V4",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    },
+    {
+     "K": "V5.V5.V5",
+     "deg": 4,
+     "crossings": 6,
+     "positive": false
+    }
+   ]
+  }
+ },
+ "B3_offsets": {
+  "positive": [
+   0
+  ],
+  "with_V": [
+   -10,
+   -6,
+   -4,
+   -2
+  ]
+ },
+ "calibration_cut_counts": {
+  "nucleon=V^3,atom2=pe": 30,
+  "nucleon=V^3,atom2=ep": 25,
+  "nucleon=V^6,atom2=pe": 30,
+  "nucleon=V^6,atom2=ep": 25
+ },
+ "allPassed": false
+}

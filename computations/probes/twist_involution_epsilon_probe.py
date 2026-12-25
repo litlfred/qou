@@ -71,7 +71,7 @@ def main():
                                   "Q_vs_codata_pct_display": str(sp.N((Qv / QB_CODATA - 1) * 100, 5))})
                     rows.append(r)
                     print(wn, cn, dn, xn, r.get("eps_at_q0"), r.get("Q_vs_codata_pct_display"), flush=True)
-    res = {"producer": "computations/probes/twist_involution_epsilon_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/twist_involution_epsilon_probe.py", "bean": "qou-99qc",
            "preregistration": "ε-TW1", "arithmetic": "exact (sympy over Q(q)); q0 only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

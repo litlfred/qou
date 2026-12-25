@@ -12,18 +12,13 @@
   ],
   "label": "prop:wedderburn-as-noncomm-fourier",
   "kind": "proposition",
-  "title": "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
+  "title": "The Markov trace is an inverse non-commutative Fourier transform on $H_n(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
-    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wedderburn-as-noncomm-fourier"
-  ],
-  "cites": [
-    "references/jones1987",
-    "references/kassel1995",
-    "references/fulton1997"
   ],
   "tags": [
     "wedderburn-artin",
@@ -32,7 +27,7 @@
     "hecke-algebra",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.trace_inverse_fourier",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.hecke_inverse_fourier",
   "text": "wedderburn-as-noncomm-fourier.md",
   "leanSource": "wedderburn-as-noncomm-fourier.lean",
   "provenance": "authored"

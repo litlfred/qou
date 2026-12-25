@@ -7,7 +7,7 @@ import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 
 `QOU.StandardModel.EwVevDecomposition.EwVevHypotheses` splits the electroweak vev fixed point
 
-  `N_v = q·([2]_q/2)·[4]_q[6]_q[8]_q + 1/π − α·H·(1 − ℏ_q²·α)`,  `α = 1/N_v`,
+  `N_v = q·([2]_q/2)·[4]_q[6]_q[8]_q + 1/π − α·H·(1 − h²·α)`, `h = q − q⁻¹`,  `α = 1/N_v`,
 
 into named hypotheses. This module attempts each open slot and records what follows.
 Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
@@ -40,9 +40,12 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
 4. **Loop sign (proved arithmetic, reduction).** With the one-loop coefficient
    `b₀ = −(11/3)C_A + (2/3)ΣT(Weyl) + (1/3)ΣT(complex scalar)`, the SM `SU(2)_L` content
    gives `b₀ = −19/6` (`b0_su2_sm`), and any abelian group with a charged fermion gives
-   `b₀ > 0` (`b0_abelian_pos`). The rule `s = −sgn b₀` gives `s = −1` for `SU(2)_L` and
-   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). This reduces the sign to
-   the hypothesis that the vev sector's loop is the `SU(2)_L` loop.
+   `b₀ > 0` (`b0_abelian_pos`). The rule `s = sgn b₀` (`signRule`, in this `b₀` convention) gives `s = −1` for `SU(2)_L` and
+   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). Following the custodial
+   `SU(2)_L × SU(2)_R` bidoublet closure (`QOU.StandardModel.ElectroweakVevCustodialClosure`,
+   PR #18917) and owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial"), the production
+   vev loop sign is `ewLoopSign = -1` (`signRule_su2`); `signRule_ew_abelian` is retained for
+   backward compatibility.
 
 5. **Loop coupling (proved identity + incompatibility).** For a loop coupling `κ` not tied to
    `N_v`, `N(κ) − N(κ') = −H(κ − κ')(1 − c(κ + κ'))` (`loopShift_identity`), so the
@@ -109,38 +112,48 @@ theorem ewTreeF_bar_invariant_imp (q : K) (hq : q ≠ 0) (hT : ewTreeF q ≠ 0)
 
 end BarParity
 
-/-! ## Section 2: the dressing exponent -/
+/-! ## Section 2: the dressing exponent
 
-/-- The tree family `T_k(q) = q·([2]_q/2)^k·[4]_q[6]_q[8]_q` on `ℝ`; `k = 1` is the
-published tree (`treeK_one`). -/
-noncomputable def treeK (q : ℝ) (k : ℕ) : ℝ := ewBareCrossingComplexity q * (qIntBal q 2 / 2) ^ k
+Ring-first (qou-3wo3): the inverse `q⁻¹` is a unit partner `qi` with `q * qi = 1`, and the
+halving is `Ring.inverse 2`, exactly as in `ewDressedTreeComplexity`. -/
 
-theorem treeK_one (q : ℝ) : treeK q 1 = ewDressedTreeComplexity q := by
+section Dressing
+
+variable {K : Type*} [CommRing K]
+
+/-- The tree family `T_k(q) = q·([2]_q/2)^k·[4]_q[6]_q[8]_q` over a commutative ring; `k = 1` is
+the published tree (`treeK_one`). -/
+noncomputable def treeK (q : K) (k : ℕ) : K :=
+  ewBareCrossingComplexity q * (qIntBal q 2 * Ring.inverse 2) ^ k
+
+theorem treeK_one (q : K) : treeK q 1 = ewDressedTreeComplexity q := by
   unfold treeK ewDressedTreeComplexity
-  rw [pow_one, Ring.inverse_eq_inv', ← div_eq_mul_inv]
+  rw [pow_one]
 
-/-- For `q > 1`, `([2]_q/2) > 1`, written with `[2]_q = q + q⁻¹`. -/
-theorem dressing_gt_one (q : ℝ) (hq : 1 < q) : 1 < (q + q⁻¹) / 2 := by
-  have hq0 : 0 < q := by linarith
-  have h : 2 < q + q⁻¹ := by
-    have hinv : q⁻¹ = 1 / q := by rw [one_div]
-    rw [hinv, ← sub_pos]
-    have : q + 1 / q - 2 = (q - 1) ^ 2 / q := by field_simp; ring
-    rw [this]
-    exact div_pos (by nlinarith) hq0
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- For `q > 1` with unit partner `qi` (`q·qi = 1`), `[2]_q = q + qi > 2`: the dressing ratio
+`[2]_q/2` exceeds `1`. Ring-first form of the old `ℝ` statement `1 < (q + q⁻¹)/2`. -/
+theorem dressing_gt_one (q qi : K) (hq : 1 < q) (hqi : q * qi = 1) : 2 < q + qi := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have key : q * (q + qi - 2) = (q - 1) ^ 2 := by linear_combination hqi
+  have hpos : 0 < q * (q + qi - 2) := by rw [key]; exact pow_pos (sub_pos.mpr hq) 2
+  have := (pos_iff_pos_of_mul_pos hpos).mp hq0
   linarith
 
-/-- **The exponent is not inert.** With `D = [2]_q/2 > 1` and a positive bare product `B`,
+/-- **The exponent is not inert.** With `D > 1` and a positive bare product `B`,
 `k ↦ B·D^k` is strictly increasing; in particular `T_0 < T_1 < T_3`. -/
-theorem treeK_strictMono_of (B D : ℝ) (hB : 0 < B) (hD : 1 < D) :
+theorem treeK_strictMono_of (B D : K) (hB : 0 < B) (hD : 1 < D) :
     StrictMono (fun k : ℕ => B * D ^ k) := by
   intro m n hmn
   exact mul_lt_mul_of_pos_left (pow_lt_pow_right₀ hD hmn) hB
 
-theorem treeK_strictMono (q : ℝ) (hB : 0 < ewBareCrossingComplexity q)
-    (hD : 1 < qIntBal q 2 / 2) : treeK q 0 < treeK q 1 ∧ treeK q 1 < treeK q 3 := by
+theorem treeK_strictMono (q : K) (hB : 0 < ewBareCrossingComplexity q)
+    (hD : 1 < qIntBal q 2 * Ring.inverse 2) : treeK q 0 < treeK q 1 ∧ treeK q 1 < treeK q 3 := by
   have hm := treeK_strictMono_of _ _ hB hD
   exact ⟨hm (by norm_num), hm (by norm_num)⟩
+
+end Dressing
 
 /-! ## Section 3: a uniform zero-mode counting rule -/
 
@@ -201,6 +214,14 @@ theorem signRule_abelian (weylT scalarT : K) (hw : 0 < weylT) (hs : 0 ≤ scalar
     signRule (oneLoopB0 (0 : K) weylT scalarT) = 1 := by
   unfold signRule; rw [if_neg (not_lt.mpr (b0_abelian_pos weylT scalarT hw hs).le)]
 
+/-- **Abelian reading of the electroweak loop (interim 2026-12-19 ruling, `σ = +1`; superseded).**
+With the SM vev-sector matter content (`ΣT(Weyl) = 6`, `ΣT(scalar) = 1/2`) and no non-abelian gauge
+self-coupling (`C_A = 0`), `s = sgn b₀ = +1`. Retained for backward compatibility; following
+`QOU.StandardModel.ElectroweakVevCustodialClosure` (PR #18917) and owner ruling 2026-12-24 22:35Z
+("promote the σ = -1 custodial"), production `ewLoopSign` is `-1` (`signRule_su2`). -/
+theorem signRule_ew_abelian : signRule (oneLoopB0 (0 : K) (12 * (1 / 2)) (1 / 2)) = 1 :=
+  signRule_abelian _ _ (by norm_num) (by norm_num)
+
 end LoopSign
 
 /-! ## Section 5: the loop coupling -/
@@ -214,9 +235,10 @@ theorem loopShift_identity {R : Type*} [CommRing R] (T H c κ κ' : R) :
 
 /-- **The `SU(2)_L` reading and the self-consistency are incompatible.** If the loop coupling
 is a gauge coupling `α₂ > 1/30` and also satisfies `α₂·N_v = 1` with `N_v > 100`, there is a
-contradiction. (`1/30 < α₂` and `100 < N_v` are physical inputs: `α₂ ≈ 0.0339` from `G_F` and
+contradiction. (`1 < 30·α₂`, i.e. `α₂ > 1/30`, and `100 < N_v` are physical inputs: `α₂ ≈ 0.0339` from `G_F` and
 `m_W`; `N_v = v/m_p ≈ 262.4`.) -/
-theorem su2_coupling_not_selfConsistent (α₂ Nv : ℝ) (h2 : 1 / 30 < α₂) (hN : 100 < Nv)
+theorem su2_coupling_not_selfConsistent {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (α₂ Nv : K) (h2 : 1 < 30 * α₂) (hN : 100 < Nv)
     (hsc : α₂ * Nv = 1) : False := by
   nlinarith
 

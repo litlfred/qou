@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "leutwyler2009-light-quark-masses",
+  "type": "paper-conference",
+  "title": "Light quark masses",
+  "author": [
+    {
+      "family": "Leutwyler",
+      "given": "H."
+    }
+  ],
+  "container-title": "Proceedings of the 6th International Workshop on Chiral Dynamics (CD09), PoS CD09:005",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0911.1416",
+  "note": "arXiv:0911.1416. Title, author, date and journal reference (PoS CD09:005, 2009) read from the arXiv abstract page 2026-12-18. Added for prop:strange-ratio-from-kaon-pion-core (scheme and order dependence of m_s/m-hat from meson masses)."
+}

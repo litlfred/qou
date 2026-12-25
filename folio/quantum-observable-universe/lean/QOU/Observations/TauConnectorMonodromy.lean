@@ -8,7 +8,7 @@ import QOU.Observations.LayeredTriangulation
 /-!
 # The connector monodromies of the ruled lepton words
 
-`QOU.Observations.ConnectorVol41Chain` uses the older tau word `σ₀²σ₁⁻¹σ₀σ₁⁻¹`. The ruled tau word
+`QOU.Observations.ConnectorVol41Chain` treats the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`. The tau word
 is `σ₀⁶σ₁⁻¹` (owner ruling 2026-12-04), so the muon and tau words are both of the form
 `σ₀ⁿσ₁⁻¹` (`n = 4, 6`). This file computes their connectors to the electron `e = σ₀σ₁σ₀` with
 the same `B₃ → SL(2, ℤ)` map `ρ` (`σ₀ ↦ R`, `σ₁ ↦ L⁻¹`).

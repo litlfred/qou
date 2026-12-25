@@ -1,0 +1,29 @@
+{
+ "100-150": {
+  "n": 216,
+  "dEC_ball": "23.2171071831901",
+  "dEC_site_minus_ball": "2.85620245883919",
+  "Zstep_site_minus_ball": "2.20222450891706",
+  "Astep_site_minus_ball": "0.611565963288592",
+  "f_site_over_f_ball": "1.08230201721953",
+  "r_alpha_WXLT_he4_at_ame": "0.55753985690617"
+ },
+ "151-208": {
+  "n": 557,
+  "dEC_ball": "27.7025032473824",
+  "dEC_site_minus_ball": "3.81857458742084",
+  "Zstep_site_minus_ball": "3.24363641778709",
+  "Astep_site_minus_ball": "0.613499829226148",
+  "f_site_over_f_ball": "1.10107708669854",
+  "r_alpha_WXLT_he4_at_ame": "0.53910093097576"
+ },
+ ">208": {
+  "n": 345,
+  "dEC_ball": "30.9431726573799",
+  "dEC_site_minus_ball": "4.25319117096787",
+  "Zstep_site_minus_ball": "3.99758704945936",
+  "Astep_site_minus_ball": "0.248725066828133",
+  "f_site_over_f_ball": "1.11276717004731",
+  "r_alpha_WXLT_he4_at_ame": "1.63246237269396"
+ }
+}

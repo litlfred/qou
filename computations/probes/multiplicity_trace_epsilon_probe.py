@@ -78,7 +78,7 @@ def main():
                 r["ratio_q0"] = str(sp.N(rat.subs(q, Q0), 10))
             rows.append(r)
             print(json.dumps(r, ensure_ascii=False), flush=True)
-    res = {"producer": "computations/probes/multiplicity_trace_epsilon_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/multiplicity_trace_epsilon_probe.py", "bean": "qou-99qc",
            "preregistration": "ε-TR1", "arithmetic": "exact (sympy over Q(q)); q0 only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

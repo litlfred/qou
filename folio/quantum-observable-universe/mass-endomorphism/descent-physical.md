@@ -11,4 +11,4 @@ At dimension $1$, the physical content simplifies drastically.
    $$
 
    Mass thereby represents the fundamental holonomy resistance of the $1$-dimensional flow against the $\mathrm{SU}(2)$ rotation.
-3. **Lepton generations.** Because the Euler characteristic and vertical degree bound the number of lepton generations ([Betti numbers on branes](#rem:betti-numbers-brane)), a $1$-dimensional base supports only the most fundamental fermionic state. It leaves no room for higher-degree vertical harmonic forms.
+3. **Generations.** Because the Euler characteristic and vertical degree bound the number of generations ([Betti numbers on branes](#rem:betti-numbers-brane)), a $1$-dimensional base supports only the most fundamental fermionic state. It leaves no room for higher-degree vertical harmonic forms.

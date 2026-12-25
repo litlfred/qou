@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-type-b-folded-crystal-combinatorics"
   ],
   "leanRef": "qou:QOU.Archimedean.TypeBCrystal.PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero",
+  "leanVerified": true,
   "text": "type-b-folded-crystal-combinatorics-proof.md",
   "provenance": "authored"
 }

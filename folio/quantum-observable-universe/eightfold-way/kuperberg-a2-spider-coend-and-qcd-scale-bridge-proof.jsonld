@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
   ],
   "leanRef": "qou:QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.kuperberg_end_v_vstar_and_v_v_projector_idempotents",
+  "leanVerified": true,
   "text": "kuperberg-a2-spider-coend-and-qcd-scale-bridge-proof.md",
   "provenance": "authored"
 }

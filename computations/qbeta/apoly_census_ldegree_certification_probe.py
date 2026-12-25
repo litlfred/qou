@@ -184,7 +184,10 @@ def main() -> int:
                      computed=str(all(results[k]["reciprocal_symmetric"] for k in results)),
                      expected="True", tolerance="exact",
                      source="CCGLS reciprocity on parsed supports")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact A-polynomial L-degree certification from Culler-Dunfield knot census; no q0 dependence",
+    })
 
     print(f"\n  RESULT: {'CERTIFIED' if ok_all else 'FAILURE — see above'}")
     return 0 if ok_all else 1

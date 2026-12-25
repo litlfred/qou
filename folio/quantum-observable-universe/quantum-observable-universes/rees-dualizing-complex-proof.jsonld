@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-rees-dualizing-complex",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rees-dualizing-complex",
+  "kind": "proof",
+  "title": "Proof that the dualizing complex of the Rees algebra gives that of the filtered algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-rees-dualizing-complex",
+    "papers/quantum-observable-universe/blocks/def-graded-dualizing-complexes",
+    "papers/quantum-observable-universe/blocks/thm-balanced-dualizing-rigid"
+  ],
+  "text": "rees-dualizing-complex-proof.md",
+  "provenance": "authored"
+}

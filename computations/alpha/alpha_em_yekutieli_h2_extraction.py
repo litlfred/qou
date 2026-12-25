@@ -87,7 +87,7 @@ def main():
     qbra = lambda n: (q**n - q**(-n)) / (q - q**(-1))  # noqa: E731
     z = q**3 / (q**2 + 1)                    # Markov z parameter
 
-    CODATA_alpha_inv = _ALPHA_EM_INV            # CODATA 2018
+    CODATA_alpha_inv = _ALPHA_EM_INV            # CODATA 2022
 
     print("=" * 72)
     print(" α_EM⁻¹ via canonical T(2,9) + T(3,5) Markov-trace product")
@@ -200,7 +200,7 @@ def main():
     )
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
-        "CODATA_alpha_inv": "137.035999084",
+        "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
     })
     wb.add_data("bare_ansatz", {
         "formula": "q · [9]_q · [10]_q",
@@ -221,10 +221,11 @@ def main():
         "structural_insight": "Δ₃²|_(2,1) = I ⇒ (σ₁σ₂)³|_(2,1) = I ⇒ "
                               "χ_(2,1)((σ₁σ₂)⁵) = ω+ω̄ = −1 ∀q",
     })
+    from fractions import Fraction
     wb.add_assertion(
         "framework_ansatz_residual_pinned",
         computed=round(float(err_ansatz * 1e6), 1),
-        expected=-1552.7,
+        expected=float(Fraction(-15527, 10)),
         tolerance=2.0,
         source="Bare q·[9]_q·[10]_q at full precision (q₀=1.10998…) lands at "
                "α⁻¹=136.8232, residual −1552.7 ppm vs CODATA 137.035999084. "

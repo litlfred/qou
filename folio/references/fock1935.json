@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fock1935",
+  "type": "article-journal",
+  "title": "Zur Theorie des Wasserstoffatoms",
+  "author": [
+    {
+      "family": "Fock",
+      "given": "V."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "98",
+  "issue": "3-4",
+  "page": "145-154",
+  "issued": {
+    "date-parts": [
+      [
+        1935
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01336904",
+  "URL": "https://doi.org/10.1007/BF01336904"
+}

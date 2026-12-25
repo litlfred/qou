@@ -125,8 +125,8 @@ def main() -> int:
     wb.add_data("P1_fates", {"proton": fates["proton"], "muon": fates["muon"],
                              "identical_across_anchors": bool(same)})
     wb.add_assertion("p1_fates_anchor_identical",
-                     computed=float(1.0 if same else 0.0), expected=1.0,
-                     tolerance=0.1,
+                     computed="1" if same else "0", expected="1",
+                     tolerance="0.1",
                      source="seed fates identical across anchors => seeding map "
                             "locally constant at the anchor separation")
 
@@ -155,22 +155,22 @@ def main() -> int:
     # anchor-induced shift of seed k: |d(q^-(2k+1))/dq|·Δq, max over k
     shift_max = max(mp.fabs((2 * k + 1) * q_p ** (-(2 * k + 2)) * dq)
                     for k in range(NSEEDS))
-    amp = float(shift_max / min_bd) if min_bd != mp.inf else 0.0
+    amp = (shift_max / min_bd) if min_bd != mp.inf else mp.mpf(0)
     print(f"\n[P2] basin boundaries found between seed indices: "
           f"{[b[0] for b in boundaries] or 'none'}")
     if min_bd != mp.inf:
         print(f"     min seed→boundary distance = {mp.nstr(min_bd, 6)}")
     print(f"     max anchor-induced seed shift = {mp.nstr(shift_max, 6)}")
-    print(f"     amplification (shift/distance) = {amp:.3e}"
+    print(f"     amplification (shift/distance) = {float(amp):.3e}"
           f"   (lever class needs ~1; smooth-blind is ≪ 1)")
     wb.add_data("P2_boundary", {
         "n_boundaries": len(boundaries),
         "min_seed_to_boundary": mp.nstr(min_bd, 12) if min_bd != mp.inf else None,
         "max_anchor_seed_shift": mp.nstr(shift_max, 12),
-        "amplification": amp})
+        "amplification": mp.nstr(amp, 50)})
     wb.add_assertion("p2_seeding_stage_is_anchor_blind",
-                     computed=float(1.0 if amp < 1e-3 else 0.0), expected=1.0,
-                     tolerance=0.1,
+                     computed="1" if amp < mp.mpf("1e-3") else "0", expected="1",
+                     tolerance="0.1",
                      source="amplification << 1 => the complete-structure "
                             "pole-seeding stage CANNOT carry the u^3-lever "
                             "anchor swing; scope-(a): the S anchor-dependence "
@@ -178,12 +178,12 @@ def main() -> int:
 
     # ---- P3: Jacobian conditioning at the geometric root ----
     dg_geom = 2 * Z_GEOM * (Z_GEOM - 1) * (2 * Z_GEOM - 1)
-    cond = float(1 / mp.fabs(dg_geom))
-    print(f"\n[P3] |g'(z_geom)|⁻¹ = {cond:.4f}  (O(1) ⇒ Newton at the complete "
+    cond = 1 / mp.fabs(dg_geom)
+    print(f"\n[P3] |g'(z_geom)|⁻¹ = {float(cond):.4f}  (O(1) ⇒ Newton at the complete "
           f"structure is well-conditioned; no amplification here)")
-    wb.add_data("P3_jacobian", {"inv_abs_dg_at_geom_root": cond})
+    wb.add_data("P3_jacobian", {"inv_abs_dg_at_geom_root": mp.nstr(cond, 50)})
     wb.add_assertion("p3_newton_well_conditioned",
-                     computed=cond, expected=0.5, tolerance=0.5,
+                     computed=mp.nstr(cond, 50), expected="0.5", tolerance="0.5",
                      source="|g'(e^{i pi/3})|^-1 = O(1): no near-singular Newton "
                             "step at the complete structure")
 

@@ -22,6 +22,38 @@
         "reviewed_at": "2026-12-18T14:33:01.321717Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "QOU/EightfoldWay/YukawaResolventFormFactorHierarchyAndA3CoulombShape.lean. (a) lean.ref yukawa_resolvent_shape_sq_strict_descent_all_k (:359) takes the central-binomial recurrence k(2k+1)B_{k+1}=2(4k-1)(4k+1)B_k as a hypothesis h_rec on arbitrary B_k,B_next in R; it is never proved for yukawaWallisBinom (:309), so 'f_(k+1)^2 < f_(k)^2 for all k>=1' for the defined sequence is not proved (narrative also asserts the recurrence without proof). (b) Item 2: latticeYukawaSecondMoment (:184) is defined as 6*k*lamInvSq, so a_q-independence is rfl; the extraction of M2/M4 from the Taylor expansion evalClearedLatticeYukawa2 is not formalised (definitional laundering). (c) Item 3: the jets (1,0,0),(1,1,0) for k=2,3 are definitions (radialJetK2/K3 :249-:257), not derived from the resolvent; 'k=3 is the smallest' (k=1 has a 1/r pole) is not formalised. (d) Same module: complete_shape_square_hierarchy_and_3he_target_proximity (:446) carries a measured 3He target window (27187/100000 < f_req_sq < 27190/100000) as hypotheses - measured value in Lean. Items 1 and the k=1..5 values agree."
+      },
+      {
+        "field_hash": {
+          "md": "c6395fca04f1",
+          "ts": "9dfe9ef4ef9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.731098Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Re-review at b0733af8223, folio/quantum-observable-universe/lean/QOU/EightfoldWay/YukawaResolventFormFactorHierarchyAndA3CoulombShape.lean. (a) recurrence now proved for the defined sequence: yukawaWallisBinom_recurrence :518 (Nat.succ_mul_centralBinom_succ via pascalBinom_eq_choose), instantiated in yukawaWallisBinom_shape_sq_strict_descent :532 (lean.ref) and yukawa_shape_sq_strict_descent_nat :552; proof md gives the same two-instance argument. (b) M2/M4 extracted, not defined: yukawaJet2_mul_resolvent_pow :224 (J_k D^k = 2 + u^3 Q_k by induction) and lattice_yukawa_moments_from_taylor_jet :248 (any M2,M4 matching 60J = 120-20M2u+M4u^2 for all u are forced; u=±1 extraction as in proof md). (c) item 3: step-down and polynomial ansatz are stated hypotheses in the md and match radial_envelope_jets_from_helmholtz_stepdown :698 (D F = c F_{k-1}, F(0)=0 => 2F=cF2, 4F=cF3, 6F=cF4; 2S1=-c; S1=0, 4S2=-c, c>0 => S2<0; F1(0)≠0); the Lean works in Poly5 (degree <=5) while md/proof say 'polynomial' - harmless since D lowers degree by exactly one, but worth a one-word note. (d) 3He window retired: complete_shape_square_hierarchy_and_3he_target_proximity is in fsh-guts deprecated/lean-declarations/2026-12-18-fix14-f5/ (verified with RETIRED.md row), replaced by shape_square_rational_hierarchy :577 (pure rationals); md no longer mentions 3He. Compiled exit 0; axioms propext/Classical.choice/Quot.sound, no sorryAx; no measured values."
+      },
+      {
+        "field_hash": {
+          "md": "54aa5aa40b82",
+          "ts": "8fcc40ea15ff"
+        },
+        "result": "pass",
+        "evidence": "Re-review after merging main. lean -DautoImplicit=false exit 0, sorry-free; #print axioms of the bundle = propext, Classical.choice, Quot.sound. Bundle states every .md claim: Item 1 a_q > 0, 1-q < 0, 1-q^2 < 0, 0 < Lam^(2k) <= (Lam^2+Delta)^k; Item 2 the explicit jet identity J_k (1 + Lam^-2 Delta_lat)^k = 2 + u^3 Q_k (added to the bundle in this commit from yukawaJet2_mul_resolvent_pow, with L = Lam^-2, e = c_lat a_q^2 Lam^-2), M2 = 6k Lam^-2 independent of (c_lat, l0, q^-1), M4 shift 120 k c_lat l0^2 hbar^2 Lam^-2, 3k M4cont = 5(k+1) M2^2; Item 3 the step-down ladder F2, F3 and (added here) F4 = 3s+3s^2+s^3 with uniqueness, k = 1 not origin-finite, k = 2 slope -1 (2 S1 = -c2 at c2 = 2), k = 3 slope 0 and curvature -1, k = 3 the only finite cusp-free order in 1..3; Item 4 the five shape squares, 189 sqrt2/512 squared, descent for every k >= 1, the cleared chain and the P2/P4/P6 Helmholtz ladder.",
+        "reviewed_at": "2026-12-19T04:25:44.000Z",
+        "reviewed_sha": "2b7f80821065fef2596169fae7bd06ccff8918a1",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:adopt-stalled-swarm-2026-12-19",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-19"
+        }
       }
     ]
   }

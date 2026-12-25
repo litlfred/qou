@@ -28,7 +28,6 @@ import itertools, json, os, sys, time
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 70
 A, t = sp.symbols("A t", positive=True)
 d = -A**2 - A**-2
 
@@ -82,6 +81,11 @@ def restrict(word, n, keep):
     return out, len(keep)
 
 def main():
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     V3 = [(0, 1), (1, -1)] * 3
     checks = []
     t0 = time.time()
@@ -119,7 +123,7 @@ def main():
         print(("PASS " if ok else "FAIL ") + name)
     out = {
         "description": "Exact Jones cumulants of the Borromean braid (s0 s1^-1)^3; GHZ-level connected part.",
-        "producer": "computations/probes/gg_twist_reading3/borromean_jones_cumulant_probe.py",
+        "scriptFile": "computations/probes/gg_twist_reading3/borromean_jones_cumulant_probe.py",
         "q0Value": mp.nstr(q0, 50), "q0Anchor": "proton",
         "jones": {",".join(map(str, T)): str(J[T]) for T in J},
         "ratio_symbolic": str(ratio),

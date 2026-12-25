@@ -44,5 +44,10 @@
   "29.38"
  ],
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-25T13:00:31.654165+00:00",
+ "scriptFile": "rep_probe.py",
+ "scriptHash": "0bb342f39bec",
+ "commitSha": "0571ddcc4f82b8ebc88da4a1ed348123af99fb85"
 }

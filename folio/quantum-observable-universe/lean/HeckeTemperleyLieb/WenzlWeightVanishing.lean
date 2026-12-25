@@ -159,10 +159,11 @@ theorem wenzlLevel_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     q * (q ^ 3 / (q ^ 2 + 1)) / (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)))
       = (q ^ 2) ^ 2 := by
   have hden : 1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)) = 1 / (q ^ 2 + 1) := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
   rw [hden]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4) * (mul_inv_cancel₀ hq2)
 
 /-! ## The vanishing criterion -/
 
@@ -282,8 +283,8 @@ discriminates, checking that it returns *different* answers on the two sides.
 particular at the substrate `Q = q₀²` (`q₀ ≈ 1.10998`, so `Q ≈ 1.232`). This
 is the archimedean instantiation: it lives after the substrate→archimedean
 wall and is not used by any statement above it. -/
-theorem not_root_of_unity_of_pos_ne_one {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {Q : K} (hpos : 0 < Q) (hne : Q ≠ 1) :
+theorem not_root_of_unity_of_pos_ne_one [LinearOrder R]
+    [IsStrictOrderedRing R] {Q : R} (hpos : 0 < Q) (hne : Q ≠ 1) :
     ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1 := by
   intro k hk hcon
   exact hk ((zpow_eq_one_iff_right₀ hpos.le hne).mp hcon)
@@ -391,8 +392,8 @@ theorem level_eq_two_of_conventionD {q z : R} {r : ℕ} (hq0 : q ≠ 0)
     (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 := by
   subst hz
   refine level_unique_of_markovParameter (pow_ne_zero 2 hq0) hQ h ?_
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^4*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
 
 /-! ### Conjugate-pair survival at level 2: `n = 2` vs `n = 6` (`qou-8zjc`)
 
@@ -540,8 +541,8 @@ In any strict ordered field, whenever `0 < Q` and `1 + Q < Q²` (e.g. `Q = 2`),
 `Q^r (1 + Q - Q²) ≤ 0 < Q` for every `r : ℕ`, so `z_W = Q/(Q+1)` satisfies
 Wenzl's parameter relation at **no** integer level `r`. -/
 theorem inv_two_bracket_no_wenzl_level_of_sq_gt_add_one
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {Q z : K} (hQpos : 0 < Q) (hgt : 1 + Q < Q ^ 2) (hz : z * (Q + 1) = Q)
+    [LinearOrder R] [IsStrictOrderedRing R]
+    {Q z : R} (hQpos : 0 < Q) (hgt : 1 + Q < Q ^ 2) (hz : z * (Q + 1) = Q)
     (r : ℕ) :
     z * (1 - Q ^ r) ≠ Q ^ r * (1 - Q) := by
   intro h

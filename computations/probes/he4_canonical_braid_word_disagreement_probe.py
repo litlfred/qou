@@ -117,7 +117,8 @@ def he4_braid_LOCAL_PRE_FIX() -> list:
     word.extend([(c, d, g + 9) for (c, d, g) in _neutron_body()])
     return word
 
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.dps))
 Q0 = Q_MP
 
 TARGETS = [(12,), (11, 1), (10, 2), (10, 1, 1),

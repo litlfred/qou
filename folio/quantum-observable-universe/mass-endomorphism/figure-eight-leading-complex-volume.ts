@@ -12,7 +12,7 @@ export default proposition({
     "deformed-volume",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FigureEightComplexVolume.imV₄₁",
+    ref: "qou:QOU.Knot.FigureEightComplexVolume.leading_complex_volume",
     validation: "leanok",
   },
   uses: ["prop:figure-eight-kashaev-habiro-reading"],

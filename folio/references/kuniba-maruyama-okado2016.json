@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuniba-maruyama-okado2016",
+  "library": {
+    "docId": "arxiv-1509.09018v1",
+    "dir": "library/arxiv-1509.09018v1",
+    "pdf": "library/arxiv-1509.09018v1/arxiv-1509.09018v1.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 18,
+    "arxiv": "1509.09018v1"
+  },
+  "type": "article-journal",
+  "title": "Multispecies TASEP and the tetrahedron equation",
+  "author": [
+    {
+      "family": "Kuniba",
+      "given": "Atsuo"
+    },
+    {
+      "family": "Maruyama",
+      "given": "Shouya"
+    },
+    {
+      "family": "Okado",
+      "given": "Masato"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "49",
+  "issue": "11",
+  "page": "114001",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1509.09018",
+  "DOI": "10.1088/1751-8113/49/11/114001",
+  "URL": "https://arxiv.org/abs/1509.09018",
+  "note": "PDF library/arxiv-1509.09018v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

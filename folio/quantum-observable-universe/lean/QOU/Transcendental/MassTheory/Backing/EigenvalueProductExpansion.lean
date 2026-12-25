@@ -17,7 +17,7 @@ archimedean input is `Real.log` turning the product into the sum of the symbols 
 Archimedean step: T2 `eigenvalue_product_expansion` (`Real.log` of the positive crossing
 product, the logarithm tower summed at a point).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/eigenvalue-product-expansion.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/eigenvalue-product-expansion.md
 -/
 
 namespace QOU.Transcendental.MassTheory.Backing.EigenvalueProductExpansion

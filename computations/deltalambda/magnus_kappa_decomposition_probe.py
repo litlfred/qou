@@ -102,87 +102,87 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    with mp.workdps(args.dps):
 
-    q = base.Q0
-    A = args.A
-    n = 3 * A
-    Z, N = A // 2, A - A // 2
-    gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-    ngen = max(gens) + 1
+        q = base.Q0
+        A = args.A
+        n = 3 * A
+        Z, N = A // 2, A - A // 2
+        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+        ngen = max(gens) + 1
 
-    print(f"[kappa] n={n}: |tr| = κ·Σ|eig|, κ = |Σeig|/Σ|eig| — does the CANCELLATION decay with b?")
-    print(f"[kappa] #6754: actual |tr|/dim falls 189×, the derived bound only 12.2×. This says")
-    print(f"[kappa] where the missing ~15× lives.  (mp.dps = {args.dps}; eig is ~dim³)\n")
-    print("     b   λ                        dim       κ        Σ|eig|/dim   √(F/dim)   |tr|/dim"
-          "     eig s")
+        print(f"[kappa] n={n}: |tr| = κ·Σ|eig|, κ = |Σeig|/Σ|eig| — does the CANCELLATION decay with b?")
+        print(f"[kappa] #6754: actual |tr|/dim falls 189×, the derived bound only 12.2×. This says")
+        print(f"[kappa] where the missing ~15× lives.  (dps={args.dps}; eig is ~dim³)\n")
+        print("     b   λ                        dim       κ        Σ|eig|/dim   √(F/dim)   |tr|/dim"
+              "     eig s")
 
-    rows, skipped = [], []
-    for lam in base.partitions(n):
-        lam = tuple(lam)
-        _pg, d = base.block_structure(lam)
-        if d > args.max_dim:
-            skipped.append((lam, d))
-            continue
-        if d == 1:
-            continue                                    # exact-zero endpoints
-        M, dim = build_X_dense(lam, gens, q, ngen)
-        t0 = time.time()
-        E, _ = mp.eig(M)
-        el = time.time() - t0
-        tr = mp.re(sum(M[i, i] for i in range(dim)))
-        s_abs = sum(abs(x) for x in E)
-        frob = sum(abs(M[i, j]) ** 2 for i in range(dim) for j in range(dim))
-        kappa = abs(tr) / s_abs if s_abs > 0 else mp.mpf(0)
-        b = sum(lam) - lam[0]
-        rows.append((b, lam, dim, kappa, s_abs / dim, mp.sqrt(frob / dim), abs(tr) / dim))
-        print(f"    {b:>2}   {str(lam):<24} {dim:>4}  {mp.nstr(kappa,7):>10}  "
-              f"{mp.nstr(s_abs/dim,7):>11}  {mp.nstr(mp.sqrt(frob/dim),7):>10}  "
-              f"{mp.nstr(abs(tr)/dim,7):>10}  {el:>7.0f}", flush=True)
+        rows, skipped = [], []
+        for lam in base.partitions(n):
+            lam = tuple(lam)
+            _pg, d = base.block_structure(lam)
+            if d > args.max_dim:
+                skipped.append((lam, d))
+                continue
+            if d == 1:
+                continue                                    # exact-zero endpoints
+            M, dim = build_X_dense(lam, gens, q, ngen)
+            t0 = time.time()
+            E, _ = mp.eig(M)
+            el = time.time() - t0
+            tr = mp.re(sum(M[i, i] for i in range(dim)))
+            s_abs = sum(abs(x) for x in E)
+            frob = sum(abs(M[i, j]) ** 2 for i in range(dim) for j in range(dim))
+            kappa = abs(tr) / s_abs if s_abs > 0 else mp.mpf(0)
+            b = sum(lam) - lam[0]
+            rows.append((b, lam, dim, kappa, s_abs / dim, mp.sqrt(frob / dim), abs(tr) / dim))
+            print(f"    {b:>2}   {str(lam):<24} {dim:>4}  {mp.nstr(kappa,7):>10}  "
+                  f"{mp.nstr(s_abs/dim,7):>11}  {mp.nstr(mp.sqrt(frob/dim),7):>10}  "
+                  f"{mp.nstr(abs(tr)/dim,7):>10}  {el:>7.0f}", flush=True)
 
-    # --- envelopes, per factor, over the levels present ---
-    def env(idx, hi=True):
-        e = {}
-        for r in rows:
-            b = r[0]
-            e[b] = max(e.get(b, mp.mpf(0)), r[idx]) if hi else min(e.get(b, mp.mpf("inf")), r[idx])
-        return e
+        # --- envelopes, per factor, over the levels present ---
+        def env(idx, hi=True):
+            e = {}
+            for r in rows:
+                b = r[0]
+                e[b] = max(e.get(b, mp.mpf(0)), r[idx]) if hi else min(e.get(b, mp.mpf("inf")), r[idx])
+            return e
 
-    ek, es, ef, et = env(3), env(4), env(5), env(6)
-    bs = sorted(et)
-    print(f"\n     b   κ envelope   Σ|eig|/dim env   √(F/dim) env   |tr|/dim env")
-    for b in bs:
-        print(f"    {b:>2}  {mp.nstr(ek[b],7):>11}  {mp.nstr(es[b],7):>14}  "
-              f"{mp.nstr(ef[b],7):>13}  {mp.nstr(et[b],7):>13}")
+        ek, es, ef, et = env(3), env(4), env(5), env(6)
+        bs = sorted(et)
+        print(f"\n     b   κ envelope   Σ|eig|/dim env   √(F/dim) env   |tr|/dim env")
+        for b in bs:
+            print(f"    {b:>2}  {mp.nstr(ek[b],7):>11}  {mp.nstr(es[b],7):>14}  "
+                  f"{mp.nstr(ef[b],7):>13}  {mp.nstr(et[b],7):>13}")
 
-    def fall(e):
-        return e[bs[0]] / e[bs[-1]] if e[bs[-1]] > 0 else mp.mpf("inf")
+        def fall(e):
+            return e[bs[0]] / e[bs[-1]] if e[bs[-1]] > 0 else mp.mpf("inf")
 
-    mono_k = all(ek[bs[i + 1]] < ek[bs[i]] for i in range(len(bs) - 1))
-    print(f"\n  κ envelope strictly decreasing in b?  {'YES ✓' if mono_k else 'NO'}")
-    print(f"  falls across b={bs[0]}..{bs[-1]}:   κ {mp.nstr(fall(ek),5)}×   "
-          f"Σ|eig|/dim {mp.nstr(fall(es),5)}×   √(F/dim) {mp.nstr(fall(ef),5)}×   "
-          f"|tr|/dim {mp.nstr(fall(et),5)}×")
+        mono_k = all(ek[bs[i + 1]] < ek[bs[i]] for i in range(len(bs) - 1))
+        print(f"\n  κ envelope strictly decreasing in b?  {'YES ✓' if mono_k else 'NO'}")
+        print(f"  falls across b={bs[0]}..{bs[-1]}:   κ {mp.nstr(fall(ek),5)}×   "
+              f"Σ|eig|/dim {mp.nstr(fall(es),5)}×   √(F/dim) {mp.nstr(fall(ef),5)}×   "
+              f"|tr|/dim {mp.nstr(fall(et),5)}×")
 
-    # DOES THE DECOMPOSITION RECOMPOSE? A split that does not multiply back is a bookkeeping
-    # error, and checking it is what separates a real localisation from a plausible story.
-    prod = fall(ek) * fall(es)
-    print(f"\n  RECOMPOSITION CHECK: κ-fall × Σ|eig|-fall = {mp.nstr(prod,6)}  vs  |tr|-fall "
-          f"{mp.nstr(fall(et),6)}")
-    print("    (these are envelopes of a product, not a product of envelopes, so they need NOT")
-    print("     agree exactly — a large discrepancy would mean the extremes are attained on")
-    print("     different shapes, which is itself worth knowing.)")
+        # DOES THE DECOMPOSITION RECOMPOSE? A split that does not multiply back is a bookkeeping
+        # error, and checking it is what separates a real localisation from a plausible story.
+        prod = fall(ek) * fall(es)
+        print(f"\n  RECOMPOSITION CHECK: κ-fall × Σ|eig|-fall = {mp.nstr(prod,6)}  vs  |tr|-fall "
+              f"{mp.nstr(fall(et),6)}")
+        print("    (these are envelopes of a product, not a product of envelopes, so they need NOT")
+        print("     agree exactly — a large discrepancy would mean the extremes are attained on")
+        print("     different shapes, which is itself worth knowing.)")
 
-    if mono_k:
-        print(f"\n  ⇒ κ DOES decay with b. The missing factor is localised: 'keep the sign")
-        print("    information' becomes the sharp sub-problem 'bound κ(λ)', a scalar in [0,1].")
-    else:
-        print(f"\n  ⇒ κ does NOT decay monotonically. The phase-cancellation story is wrong as")
-        print("    stated, and the missing factor is in the Cauchy–Schwarz step instead. Report")
-        print("    that; do not keep looking for a κ bound that the data says is not there.")
-    if skipped:
-        print(f"\n  SKIPPED {len(skipped)} shape(s) over --max-dim (NOT evidence — just not run): "
-              + ", ".join(f"{l}({d})" for l, d in skipped[:5]))
+        if mono_k:
+            print(f"\n  ⇒ κ DOES decay with b. The missing factor is localised: 'keep the sign")
+            print("    information' becomes the sharp sub-problem 'bound κ(λ)', a scalar in [0,1].")
+        else:
+            print(f"\n  ⇒ κ does NOT decay monotonically. The phase-cancellation story is wrong as")
+            print("    stated, and the missing factor is in the Cauchy–Schwarz step instead. Report")
+            print("    that; do not keep looking for a κ bound that the data says is not there.")
+        if skipped:
+            print(f"\n  SKIPPED {len(skipped)} shape(s) over --max-dim (NOT evidence — just not run): "
+                  + ", ".join(f"{l}({d})" for l, d in skipped[:5]))
 
 
 if __name__ == "__main__":

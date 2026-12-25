@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weinberg1972",
+  "type": "article-journal",
+  "title": "Mixing angle in renormalizable theories of weak and electromagnetic interactions",
+  "author": [
+    {
+      "family": "Weinberg",
+      "given": "Steven"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "volume": "5",
+  "page": "1962-1967",
+  "DOI": "10.1103/PhysRevD.5.1962",
+  "URL": "https://doi.org/10.1103/PhysRevD.5.1962",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

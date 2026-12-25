@@ -10,6 +10,7 @@ import Mathlib.Tactic
 `E` to the GLOBAL `0↔∞` Birkhoff connection matrix `P = (X^∞)⁻¹ X^0` of the DM q-cubic
 carrier C1:
 
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 * `QOU.QBeta.A3AntiSelfAdjointLift` (#4611) bracketed the A=3 lift `r* = μ₃/c₃ ≈ 1.585` to
   **one** free real DOF — the anti-self-adjoint amplitude `E := C + σ B` — and proved
   `E ↦ factor` is an affine **bijection** (`amplitude_surjective`/`amplitude_injective`),

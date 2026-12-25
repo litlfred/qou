@@ -1,0 +1,250 @@
+{
+  "$schema": "folio-library-source/v1",
+  "title": "NIST Atomic Spectra Database (ver. 5.12): energy levels and line lists",
+  "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12). National Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.18434/T4W30F",
+  "levels": [
+    {
+      "spectrum": "Al III",
+      "file": "levels/Al_III.csv",
+      "sha256": "9abb99866cef7a820ea3d87d61481ab557d8dc5d9a4603ea90946a1d08ea0c09",
+      "rows": 84,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Al+III&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Ar VIII",
+      "file": "levels/Ar_VIII.csv",
+      "sha256": "614af615c3c22cbe3f98f0ebb81a735a6e6cd72aa43c29c871c4cc94d5d604aa",
+      "rows": 72,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ar+VIII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "B III",
+      "file": "levels/B_III.csv",
+      "sha256": "73a780136984ccd9113a547f8e2bf7ca46a6b2cf89a7eaf13abfd59a81f2e84d",
+      "rows": 150,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=B+III&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Be II",
+      "file": "levels/Be_II.csv",
+      "sha256": "503b57ea2f5e062c869939963388bf92b818f0c985d5c441ba415cd45a90f1a2",
+      "rows": 258,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Be+II&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "C IV",
+      "file": "levels/C_IV.csv",
+      "sha256": "956ac0871e9712167cd116a254a52ca53cab8035ffc3732a6e99587d04f06fc0",
+      "rows": 107,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=C+IV&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Ca II",
+      "file": "levels/Ca_II.csv",
+      "sha256": "0c24ef6c0ad667c6098591b541a06b30cb2172af364d740d6c67221e0f5fd3ab",
+      "rows": 72,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ca+II&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Ca X",
+      "file": "levels/Ca_X.csv",
+      "sha256": "3ae97e30cdbab37e4cc067eac4f1344295a4828c9111c24bd0c3187d94e6361c",
+      "rows": 52,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ca+X&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Cl VII",
+      "file": "levels/Cl_VII.csv",
+      "sha256": "00dc86c9f9c06c739daf99b26dd4178e910f92b93952015d75d5f83b915d71be",
+      "rows": 47,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Cl+VII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "F VII",
+      "file": "levels/F_VII.csv",
+      "sha256": "83807efe8720b8ef2b3b7c1654684e94cc03cfac53cad62c1cb29fb41e148ecd",
+      "rows": 77,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=F+VII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "K I",
+      "file": "levels/K_I.csv",
+      "sha256": "9b746d93733d60866620550f3db51977f8429cb3ff9135f05b9d23b24224b1a7",
+      "rows": 299,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=K+I&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "K IX",
+      "file": "levels/K_IX.csv",
+      "sha256": "e7c98e7f06dd9a9f3050212e7bba5496b206f3834a27e666c3492b87ace6d81e",
+      "rows": 42,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=K+IX&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Li I",
+      "file": "levels/Li_I.csv",
+      "sha256": "0f2dca5fb4512d6dbaf7a153f1f69d8e8c22fa0f66b8caf99ac3357c1bc1a664",
+      "rows": 182,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Li+I&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Mg II",
+      "file": "levels/Mg_II.csv",
+      "sha256": "b2b297b74416738a5f65f3a26030a3148d61de66e959cca0f0c5d6e7bf33bfb3",
+      "rows": 149,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Mg+II&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "N V",
+      "file": "levels/N_V.csv",
+      "sha256": "2326da6c5d78e22e02b16fc5c74bf073130ce1d41e8a8f15cc883779cd521190",
+      "rows": 151,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=N+V&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Na I",
+      "file": "levels/Na_I.csv",
+      "sha256": "d0cd91b8672e66e69643fe3aa41075c7a64b608a6f2e75a0b9bce3da92387453",
+      "rows": 430,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Na+I&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Ne VIII",
+      "file": "levels/Ne_VIII.csv",
+      "sha256": "38e277ac960f1d5be1903ac847771c31196446cbd5631cfa19a39f8de2f86e50",
+      "rows": 178,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ne+VIII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "O VI",
+      "file": "levels/O_VI.csv",
+      "sha256": "eea14b3b740b0bf6cd925de381645d6d94ad28744e6b14222e46e8c8b507caa5",
+      "rows": 148,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+VI&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "P V",
+      "file": "levels/P_V.csv",
+      "sha256": "90b8419722fbd5cdb10771f8dcf6750a2f3255c1aca91fa5d246dcb887e44eef",
+      "rows": 68,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=P+V&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "S VI",
+      "file": "levels/S_VI.csv",
+      "sha256": "4a777f1e82f6022e24c777c4e45a2436ba7012bbfec8ffb578b5eb1a2660579b",
+      "rows": 88,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=S+VI&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Si IV",
+      "file": "levels/Si_IV.csv",
+      "sha256": "3313aef6163a9833ccefbcf5afde4ba65eb04479e0c38f353c591c746db85c74",
+      "rows": 55,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Si+IV&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    }
+  ],
+  "ownerLineFiles": [
+    {
+      "ownerFile": "Ca NIST ASD Output_ Lines.pdf",
+      "ownerFileSha256": "bbabc497c1def6f3a7786b1fd27e8e9eeb6d4edb1f2fbaf86328e012039f9414",
+      "extract": "lines/O-all-spectra.from-owner-file-Ca.raw.txt",
+      "extractSha256": "af1dae5b1542a7807349a0164fc666faffc674fb2e9446a869f75136d3645317",
+      "contains": "O (all spectra): 5870 lines. Named Ca but holds oxygen.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "O NIST ASD Output_ Lines.pdf",
+      "ownerFileSha256": "3005182b60f32e33a134a2285a73916cdf939449d4d97c45530b79f6d2c3996b",
+      "extract": "lines/O-all-spectra.from-owner-file-O.raw.txt",
+      "extractSha256": "601415738ea3761e5b4dc81df697fcb5c72bd44b90ea9ece7c452d7d0a7d6ead",
+      "contains": "O (all spectra): 5884 lines.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "CO NIST ASD Output_ Lines.pdf",
+      "ownerFileSha256": "c1ac98eeffe0ec6243d362d80386719ca6629964dc5158e40c497a8213c7a24b",
+      "extract": "lines/Co-all-spectra.from-owner-file-CO.raw.txt",
+      "extractSha256": "9cdb8258baf8f4a4eeebc1ef3b18d6d8a219a4882989402780b3a8a28bc4ade4",
+      "contains": "Co (all spectra, cobalt): 5182 lines. Not carbon monoxide.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_C_O_lines.pdf",
+      "ownerFileSha256": "1e39e395f26aa6f2c14dfbea14af65dfb214efade8516480376aa170f77fdda0",
+      "extract": "lines/NIST_ASD_C_O_lines.raw.txt",
+      "extractSha256": "181ffbe826279f33d6527c5113f0feaa1d2ceb1a4713f10f26bfd40f030d96e7",
+      "contains": "C I and O I lines.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_D_I_lines.pdf",
+      "ownerFileSha256": "12e92d7070938b1056ca537fd6f04d299dc42ea60b09d76159282f5397dbbd0e",
+      "extract": "lines/NIST_ASD_D_I_lines.raw.txt",
+      "extractSha256": "3649a25e852d893be9290e643ad5454faad827367228f30e784c462c6ff8629e",
+      "contains": "D (all spectra): 186 lines.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_H_Cl_lines.pdf",
+      "ownerFileSha256": "ccc70177eb7bc171ad550eccdbc44d9d37e814e2f5f86d3393a84eceb88a44bc",
+      "extract": "lines/NIST_ASD_H_Cl_lines.raw.txt",
+      "extractSha256": "158ed979eaa90216ae4317c9773e1e13cd604b01a8714ec4a2900a78f93e1992",
+      "contains": "H (all spectra) and Cl (all spectra): 925 lines (atoms, not the HCl molecule).",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_H_I_lines.pdf",
+      "ownerFileSha256": "2231bba126c5223fcee11443612ba73d4e2b30129ce87b1ad03da10d03cbdc80",
+      "extract": "lines/NIST_ASD_H_I_lines.raw.txt",
+      "extractSha256": "22c3ccd352ff4381573bd5c71f3b5b0313b915077bde1bd164d4c8cc776734f8",
+      "contains": "H I: 269 lines.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_N2_lines.pdf",
+      "ownerFileSha256": "a2a763c35d75d864bd9218ed84ffb43127daf7d4108deeb607dd15b505dcd24a",
+      "extract": "lines/N-III.from-owner-file-N2.raw.txt",
+      "extractSha256": "cee92b95fa5a8faade9020736ad55abe7e36480fa46b14362955dc27e7a3580f",
+      "contains": "N III: 890 lines. Named N2 but holds the ion N III, not the N2 molecule.",
+      "extraction": "pdftotext -raw (poppler); the PDF print truncates the upper-level configuration, term and J columns, so only Ei, Ek and the lower configuration are recoverable",
+      "retrievedByOwner": "2026-12-12"
+    },
+    {
+      "ownerFile": "hydrogen-lines/NIST_ASD_N_lines.txt",
+      "ownerFileSha256": "4705609f71c0e9c47c8e17baa220bcb989c7f583c86b9a29a82be271045c9534",
+      "extract": "lines/NIST_ASD_N_lines.txt",
+      "extractSha256": "4705609f71c0e9c47c8e17baa220bcb989c7f583c86b9a29a82be271045c9534",
+      "contains": "N (all spectra): 2389 lines, 90-1000 nm.",
+      "extraction": "copied verbatim (text export; upper-level columns also truncated)",
+      "retrievedByOwner": "2026-12-12"
+    }
+  ]
+}
