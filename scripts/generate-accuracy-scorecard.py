@@ -2774,6 +2774,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$y_t(\\Lambda_{{\\mathrm{{EWB}}}})=g_U$ `{_fmt_fixed(_m(top_arms_all['yt_Lambda_EWB_eq_gU']['mt_pole_1loop_yuk_gbgs2_gev']), 2)}`, "
         f"two-stage from $\\Lambda_{{\\mathrm{{EWB}}}}$ `{_fmt_fixed(_m(top_arms_all['yt_MR_eq_two_stage_from_gU_Lambda_EWB']['mt_pole_1loop_yuk_gbgs2_gev']), 2)} GeV`"
     )
+    # Left-right stage family (owner card 2026-12-25, "Producer PR, k_R free, no arm picked"): implements P2 as
+    # restated in PR #15476 (b-tau at M_U = Lambda_EWB, G_3221 running to M_R(k_R), SM below); k_R free (F2)
+    # over {12..16}; GJ arms and Yukawa conventions listed, selected = none. Values only, no PDG comparison.
+    lr_fam = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]["Y_SM"]
+
+    def _lr_br(br: Any, places: int) -> str:
+        if br is None:
+            return "no converged result"
+        return f"[{_fmt_fixed(_m(br[0]), places)},\\;{_fmt_fixed(_m(br[1]), places)}]"
+
+    _lr_gj = lr_fam["gj_arms"]
+    lr_clause = (
+        "left–right stage implementing the restated P2 ($y_b = y_\\tau$, Georgi–Jarlskog and the premise-B charm lock at "
+        "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$ with $b_{B-L} = 7$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2; "
+        "left–right Yukawa convention $Y_{\\mathrm{SM}}$, $Y_{\\mathrm{BD}}$ in the witness; `selected = none`): "
+        f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_br(lr_fam['mb_msbar_mb_gev'], 3)}\\;\\mathrm{{GeV}}$; "
+        f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_br(_lr_gj['GJ_classical_3']['mc_msbar_mc_gev'], 3)}$, "
+        f"norm $[3]_q$: ${_lr_br(_lr_gj['GJ_norm_qdim3']['mc_msbar_mc_gev'], 3)}$, "
+        f"$-q^{{-4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['mc_msbar_mc_gev'], 3)}$, "
+        f"$-q^{{+4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['mc_msbar_mc_gev'], 3)}\\;\\mathrm{{GeV}}$; "
+        f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_br(_lr_gj['GJ_classical_3']['ms_msbar_2gev_mev'], 1)}$, "
+        f"${_lr_br(_lr_gj['GJ_norm_qdim3']['ms_msbar_2gev_mev'], 1)}$, ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['ms_msbar_2gev_mev'], 1)}$, "
+        f"${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['ms_msbar_2gev_mev'], 1)}\\;\\mathrm{{MeV}}$; "
+        "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage)"
+    )
     mc_arm = gj_k7["charm_arms"]["c10_eq_qDim3_sq"]
     mc_pred = _m(mc_arm["mc_msbar_mc_gev"])
     mc_rel = _m(mc_arm["mc_rel_pct_vs_pdg"]) / HUNDRED
@@ -2855,7 +2880,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\overline{{m}}_d(2\\;\\mathrm{{GeV}}) \\in [{_fmt_fixed(_m(gj_k6['md_msbar_2gev_mev']), 3)},\\;{_fmt_fixed(_m(gj_k8['md_msbar_2gev_mev']), 3)}]\\;\\mathrm{{MeV}}$; "
             f"at $k = 7$ with the $[3]_{{q_0}}^2$ $\\mathbf{{10}}\\times\\mathbf{{10}}$ lock: $\\overline{{m}}_c = {_fmt_fixed(mc_pred, 4)}\\;\\mathrm{{GeV}}$, **`+0.59σ`**; "
             f"$\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(mb_pred, 4)}\\;\\mathrm{{GeV}}$, `{_fmt_fixed(mb_rel_pct, 2, signed=True)}%` vs `4.183 GeV`; "
-            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) = {_fmt_fixed(ms_pred, 2)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(ms_rel_pct, 2, signed=True)}%`); "
+            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) = {_fmt_fixed(ms_pred, 2)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(ms_rel_pct, 2, signed=True)}%`; "
+            f"{lr_clause}); "
             f"agreement {_ag(None, mc_pull)} |"
         ),
         (
