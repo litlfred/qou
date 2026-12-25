@@ -593,6 +593,8 @@ export default chapter({
         "demazure-fiber-share",
         "wenzl-bridge-jimbo-model",
         "wenzl-bridge-jimbo-model-proof",
+        "wenzl-bridge-ribbon-trace",
+        "wenzl-bridge-ribbon-trace-proof",
         "wenzl-bridge-applicability-qou",
         "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",
