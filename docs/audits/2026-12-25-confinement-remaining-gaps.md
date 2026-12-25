@@ -66,3 +66,31 @@ Added after PR #19365 merged. `character_expansion_order` is proved, and these a
 * **Derived for planar surfaces.** The full twist Δ² is central in H_n(R, q). On block λ it acts by θ_λ θ_V^{-n}, by the balancing argument of `T0FullTwist.full_twist_on_hom`. `twistExp3_content` proves twistExp3(λ₁−λ₂, λ₂−λ₃) + n² = 3·2c(λ) + 9n, where c(λ) is the content sum, the Jucys–Murphy exponent of the full twist. So within one strand number n, the twist order of channels *is* the content order (`twist_order_eq_content_order`). Take the plaquette weight to be the inverse full twist, a central element of the paper's Hecke algebra, and glue by multiplication in the centre (#15670). Then the Markov trace in Wedderburn form gives ∑_λ y_λ d_λ s^{A(twistExp3 λ − 8n)}, which is the twist-weighted single-channel disc sum up to the common factor s^{−8nA}. For a flat disc, the surface sum follows from the paper's trace, with one choice: the plaquette is the inverse full twist.
 * **Missing identification for non-planar surfaces (dimension ≥ 3).** Coloured surfaces with different channels on different plaquettes arise where three or more plaquettes share a link. Gluing them needs a link functional on tensor products of several blocks: the quantum Haar state on O_q(SL₃) with its Peter–Weyl decomposition, giving 6j / Clebsch–Gordan couplings at such links. The Markov trace on a single H_n does not supply it. The exact statement still needed is a Haar state h on O_q(SL₃) whose restriction to matrix coefficients of V^{⊗n} is the normalised Markov trace through rank-three Schur–Weyl (Jimbo; for the Markov-trace and quantum-trace match see Turaev 1988, Invent. Math. 92, 527). This is a cited-result escalation, not a modelling choice.
 * **[k]_q!-type dependence again.** The full-twist exponent depends on (channel, n) and not on the channel alone. Adding a column of three boxes shifts it by −24 (`fullTwist_exponent_column`). This is the same kind of dependence as identification (I2).
+
+### Premise 2a: the plaquette is the inverse full twist (named premise, not forced by the core)
+
+The core fixes the scalar of the full twist on each block: the Jucys–Murphy elements act on the seminormal basis by q^{2c_T(m)} (`braids-and-knots/feynman-eigenbasis.md`, citing Hoefsmit 1974 and Okounkov–Vershik 1996). The core does **not** say that a lattice plaquette carries that element. `brings-surface/lattice-qcd-from-qou.md` states that the state-sum / lattice-gauge correspondence "is a structural observation, not a theorem" and "remains open". So "plaquette = (Δ²)⁻¹" is a premise of the derivation, named here and not adopted. Changing the core to force it would be a core-definition change and needs Carl's own tap.
+
+### Premise 2b: the link integral, as a named hypothesis (`ColourHaarLinkGluing.lean`)
+
+`QuantumHaarGluing R Λ` (over a commutative ring, no matrices) lists exactly what the gluing uses:
+* a count `inv` of couplings at a link: 1 for an empty link, 0 for one non-trivial channel, and 1 for a pair exactly when it is dual;
+* reduction by fusion for three or more channels (`inv_fuse`);
+* quantum dimensions that are units;
+* `markov_compat`: y_λ · d_V^{|λ|} = d_λ, which ties the Haar state to the paper's Markov trace.
+
+Proved from it: `free_edge_trivial` (open surfaces do not contribute), `two_link_eq` and `chain_constant` (on a planar disc the channel is constant, so the coloured sum reduces to the single-channel sum derived from the trace, consistent with 2a).
+
+**Library check:**
+* The library has the Haar state and Peter–Weyl basis for O_q(SU(2)) over a commutative ring (`CompactQuantumMetrics/OqSU2PeterWeylPerfect.lean`, `OqSU2HaarDiagonal.lean`; FluidDynamics `q_ns_peter_weyl_haar_complete.lean` over a field).
+* It has no O_q(SL₃) / SU_q(3) Haar state, and no Ocneanu-trace or KMS result that gives one. The SU_q(3) files found (`KuperbergA2SpiderCoendAndQcdScaleBridge.lean`) count coend dimensions only, and their premise has zero instances.
+* **No instance exists in the library.**
+
+**Cited theorems that would fill it, with their hypotheses:**
+* S. L. Woronowicz, "Compact matrix pseudogroups", Comm. Math. Phys. 111 (1987) 613–665, doi:10.1007/BF01219077. A compact matrix quantum group (a unital C*-algebra over ℂ) has a unique Haar state. This applies to SU_q(3) for real 0 < q ≤ 1. Hypotheses: C*-algebra over ℂ, and q real.
+* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Texts and Monographs in Physics, Springer, Berlin 1997, doi:10.1007/978-3-642-60896-4, Ch. 11. A cosemisimple Hopf algebra has a unique normalised Haar functional, and O_q(SL_N) is cosemisimple. Hypotheses: a field of characteristic 0, with q not a root of unity.
+* M. Jimbo, "A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter equation", Lett. Math. Phys. 11 (1986) 247–252, doi:10.1007/BF00400222. Quantum Schur–Weyl duality between U_q(gl_N) and H_n on V^{⊗n}. Hypotheses: a field, with q generic.
+* V. F. R. Jones, "Hecke algebra representations of braid groups and link polynomials", Ann. of Math. 126 (1987) 335–388, doi:10.2307/1971403, and H. Wenzl, "Hecke algebras of type A_n and subfactors", Invent. Math. 92 (1988) 349–383, doi:10.1007/BF01404457. At the Ocneanu parameter for N, the Markov weights of the blocks are the normalised U_q(sl_N) quantum dimensions, which is `markov_compat`. Hypotheses: a field, with q generic or at the stated roots of unity.
+* V. G. Turaev, "The Yang–Baxter equation and invariants of links", Invent. Math. 92 (1988) 527–553, doi:10.1007/BF01393746. The Markov trace equals the quantum trace on V^{⊗n}.
+
+**What remains over a commutative ring:** all of these theorems need a field, with q not a root of unity. Over a domain one can pass to the fraction field. Over a general commutative ring, an instance needs the d_λ to be units (`qdim_unit`), and no cited theorem supplies one as stated. This is a cited-result escalation, and the instance stays open.

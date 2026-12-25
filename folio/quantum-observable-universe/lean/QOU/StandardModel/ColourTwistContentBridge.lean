@@ -27,8 +27,8 @@ and `n = |λ|`. Consequences:
 * `twist_order_eq_content_order`: among partitions of the same `n` with at most three rows, ordering
   channels by twist is the same as ordering by content sum. The content sum is the exponent of the
   Jucys–Murphy product, which equals the full twist in `H_n` (A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*, AMS University Lecture Series 15, 1999, Ch. 3).
-* So for a **planar** disc the coloured-surface sum is derived from the paper's trace: take the
-  plaquette weight to be the inverse full twist `Z = (Δ²)⁻¹`, which is central with Wedderburn form
+* So for a **planar** disc the coloured-surface sum is derived from the paper's trace, under one
+  named premise that the core does not force: take the plaquette weight to be the inverse full twist `Z = (Δ²)⁻¹`, which is central with Wedderburn form
   `Z = ∑_λ s^{twistExp3 λ − 8n} e_λ`. Gluing is multiplication in the centre (derived in #15670), and
   the Markov trace `tr_M = ∑ y_λ χ^λ` gives `∑_λ y_λ d_λ s^{A (twistExp3 λ − 8 n)}`. Within one `n`,
   that is the twist weight up to the common factor `s^{-8nA}`.
