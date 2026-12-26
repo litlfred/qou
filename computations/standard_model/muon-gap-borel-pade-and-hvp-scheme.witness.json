@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:58:42.579603+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-26T17:12:00.554352+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_7_scheme_catalan_and_pade_identities_zero_defects",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 15,
   "computation": "muon-gap-borel-pade-and-hvp-scheme",
   "scriptFile": "muon_gap_borel_pade_and_hvp_scheme_probe.py",
   "scriptHash": "13ebf128cf5b",
-  "scriptCommitSha": "4946ad03e303672a3a2e38f22559befc6a36826b",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -109,7 +109,7 @@
       "max_flint_mpmath_diff": "6.65955938112e-112",
       "hvp_acb_integral_max_rad": "[9.2995532e-102 +/- 1.50e-111]",
       "borel_laplace_max_rad": "[1.5973317e-98 +/- 4.93e-106]",
-      "duration_ms": 1648
+      "duration_ms": 2363
     },
     "sympy_stage_t2_verification": {
       "defects": {

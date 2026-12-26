@@ -8,6 +8,7 @@ export default remark({
     "prop:module-connection-twist",
     "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
+    "prop:dolbeault-reading-square",
   ],
   cites: ["huybrechts2005-complex-geometry"],
   tags: ["lichnerowicz", "dolbeault", "brings-surface", "categorical-dirac", "clifford"],

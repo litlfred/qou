@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:58:44.028871+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-26T17:11:59.176467+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -99,22 +99,14 @@
       "passed": true,
       "tolerance": "1e-100",
       "source": "Rigorous python-flint Arb ball radii across all derived quantities"
-    },
-    {
-      "name": "honest_section_3b_cond_zero_fake_retirements",
-      "computed": "1",
-      "expected": "1",
-      "passed": true,
-      "tolerance": "0",
-      "source": "N5 remains honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 24,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
-  "scriptHash": "be2767f38983",
-  "scriptCommitSha": "654d86aa33b84266b53e0155bc433ae54ab53334",
+  "scriptHash": "bc5ba9a582f6",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,

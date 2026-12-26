@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:58:40.157646+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-26T17:11:57.386317+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_7_defects_zero",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 15,
   "computation": "n47-fcc-two-pion-and-touching-bag",
   "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
   "scriptHash": "47ad3ed2896b",
-  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

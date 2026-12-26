@@ -597,19 +597,18 @@ theorem alpha_relation (sPP sPN sNN : ℝ) :
   push_cast
   ring
 
-/-- **Parameter-free refutation.** If a pairwise-additive chain model matches the
-AME bindings of `2H`, `3H` and `3He`, its `4He` binding is forced to
-`13.975275` MeV and therefore cannot be the AME value `28.295661`.
+/-- **The fourth binding is forced, with no free parameter.** Let `D`, `T`, `H` be the bindings of
+`2H`, `3H`, `3He` in a pairwise-additive chain model. Then the model reaches a value `F` for `4He`
+if and only if `F + D = T + H`, whatever the per-bond values `sPP, sPN, sNN` are.
 
-No per-bond value appears in the conclusion: the hypotheses pin three numbers and
-`alpha_relation` determines the fourth, whatever `sPP, sPN, sNN` are. -/
-theorem chain_additive_cannot_match_alpha {sPP sPN sNN : ℝ}
-    (h2H : chainBinding sPP sPN sNN 0 0 = 2.224566)
-    (h3H : chainBinding sPP sPN sNN 0 1 = 8.481798)
-    (h3He : chainBinding sPP sPN sNN 1 0 = 7.718043) :
-    chainBinding sPP sPN sNN 1 1 ≠ 28.295661 := by
+Whether nature satisfies `F + D = T + H` is a comparison with data, and is made in prose. -/
+theorem chain_additive_alpha_iff {sPP sPN sNN D T H F : ℝ}
+    (h2H : chainBinding sPP sPN sNN 0 0 = D)
+    (h3H : chainBinding sPP sPN sNN 0 1 = T)
+    (h3He : chainBinding sPP sPN sNN 1 0 = H) :
+    chainBinding sPP sPN sNN 1 1 = F ↔ F + D = T + H := by
   rw [alpha_relation, h2H, h3H, h3He]
-  norm_num
+  constructor <;> intro h <;> linarith
 
 /-! ### 10. NO bond topology works — the exclusion is not about the chain
 
@@ -633,7 +632,7 @@ and the maximum is attained at the **complete** graph on `4He`, `(1,4,1)`, with
 `sPP = 5.493477`, `sPN = 2.224566`, `sNN = 6.257232`. There is nothing left to
 add: every edge the nucleon multiset permits is already in.
 
-`pairwise_additive_cannot_reach_alpha` below is that bound, stated so it needs
+`pairwise_additive_alpha_le` below is that bound, stated so it needs
 no enumeration: `sPN` is forced by `2H`, connectivity bounds `sPP` and `sNN` by
 their calibrating nuclei, and the edge caps are the multiset's.
 
@@ -660,37 +659,37 @@ many-body contribution exists is the open question**, and it is now the only one
 left standing between this channel and the binding table.
 -/
 
-/-- **No additive pairwise model on any topology reaches the alpha binding.**
+/-- **The best any additive pairwise model can do, on any topology.**
 
-`sPN` is fixed by `2H`; connectivity of the calibrating nuclei bounds `sPP` and
-`sNN`; the edge counts are capped by what the `4He` nucleon multiset permits
-(one pp, four pn, one nn). The conclusion is strict, so no boundary case
-escapes.
+Write `D`, `T`, `H` for the bindings of `2H`, `3H`, `3He`. The value `sPN = D` is fixed by `2H`;
+connectivity of the calibrating nuclei bounds `sPP` by `H - D` and `sNN` by `T - D`; the edge counts
+are capped by what the `4He` nucleon multiset permits (one pp, four pn, one nn). Then the binding of
+`4He` is at most `T + H + 2D`.
 
-Hypotheses are stated as bounds rather than equations precisely so that the
-theorem covers *every* graph at once rather than one enumeration.
-
-Note `0 ≤ sPP` and `0 ≤ sNN` are **not** needed and are deliberately absent:
-the compiler flagged them unused, and dropping them strengthens the result to
-cover negative bond values too. Physically the bond values are positive, so the
-extra generality is free rather than useful — but an unused hypothesis is worth
-removing, not silencing. This is the second time in this file the linter has
-found a hypothesis the proof does not use. -/
-theorem pairwise_additive_cannot_reach_alpha
-    {sPP sPN sNN : ℝ} {a b c : ℕ}
-    (hPN : sPN = 2.224566)
-    (hPP : sPP ≤ 7.718043 - 2.224566)
-    (hNN : sNN ≤ 8.481798 - 2.224566)
+The hypotheses are bounds rather than equations, so the statement covers every graph at once. The
+bound is attained by the complete graph: see `pairwise_additive_alpha_le_sharp`. -/
+theorem pairwise_additive_alpha_le {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {sPP sPN sNN D T H : R} {a b c : ℕ}
+    (hD : 0 ≤ D) (hDH : D ≤ H) (hDT : D ≤ T)
+    (hPN : sPN = D) (hPP : sPP ≤ H - D) (hNN : sNN ≤ T - D)
     (ha : a ≤ 1) (hb : b ≤ 4) (hc : c ≤ 1) :
-    (a : ℝ) * sPP + (b : ℝ) * sPN + (c : ℝ) * sNN < 28.295661 := by
-  have ha' : (a : ℝ) ≤ 1 := by exact_mod_cast ha
-  have hb' : (b : ℝ) ≤ 4 := by exact_mod_cast hb
-  have hc' : (c : ℝ) ≤ 1 := by exact_mod_cast hc
-  have ha0 : (0 : ℝ) ≤ (a : ℝ) := Nat.cast_nonneg a
-  have hb0 : (0 : ℝ) ≤ (b : ℝ) := Nat.cast_nonneg b
-  have hc0 : (0 : ℝ) ≤ (c : ℝ) := Nat.cast_nonneg c
-  subst hPN
-  nlinarith [mul_le_mul_of_nonneg_left hPP ha0,
-             mul_le_mul_of_nonneg_left hNN hc0]
+    (a : R) * sPP + (b : R) * sPN + (c : R) * sNN ≤ T + H + 2 * D := by
+  have ha' : (a : R) ≤ 1 := by exact_mod_cast ha
+  have hb' : (b : R) ≤ 4 := by exact_mod_cast hb
+  have hc' : (c : R) ≤ 1 := by exact_mod_cast hc
+  have h1 : (a : R) * sPP ≤ H - D :=
+    (mul_le_mul_of_nonneg_left hPP (Nat.cast_nonneg a)).trans
+      (mul_le_of_le_one_left (sub_nonneg.mpr hDH) ha')
+  have h2 : (b : R) * sPN ≤ 4 * D := by
+    rw [hPN]; exact mul_le_mul_of_nonneg_right hb' hD
+  have h3 : (c : R) * sNN ≤ T - D :=
+    (mul_le_mul_of_nonneg_left hNN (Nat.cast_nonneg c)).trans
+      (mul_le_of_le_one_left (sub_nonneg.mpr hDT) hc')
+  linarith
+
+/-- The complete graph on `4He` attains the bound of `pairwise_additive_alpha_le`. -/
+theorem pairwise_additive_alpha_le_sharp {R : Type*} [CommRing R] (D T H : R) :
+    1 * (H - D) + 4 * D + 1 * (T - D) = T + H + 2 * D := by
+  ring
 
 end QOU.MassTheory.MarginalRatio

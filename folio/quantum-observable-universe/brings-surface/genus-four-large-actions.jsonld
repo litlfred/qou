@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:genus-four-large-actions",
+  "kind": "proposition",
+  "title": "Branching data of order at least 120 in genus four",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect",
+    "papers/quantum-observable-universe/blocks/prop-hurwitz-bound-combinatorial-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-genus-four-large-actions"
+  ],
+  "cites": [
+    "references/kimura2003",
+    "references/macbeath1961"
+  ],
+  "tags": [
+    "brings-surface",
+    "hurwitz-bound",
+    "riemann-hurwitz",
+    "triangle-group",
+    "symmetric-group",
+    "signature"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.HurwitzTriangleStatements.genus_four_large_action_statement",
+  "text": "genus-four-large-actions.md",
+  "provenance": "authored"
+}

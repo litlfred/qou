@@ -75,6 +75,21 @@
         },
         "reviewed_tree": "a2e91f41484d592e8538bda666194421d7a4f535",
         "evidence": "Independent re-review 2026-12-25 on head 5d7d111b8d (S1 thread, not an author). The statement now ends at 'The odd part carries the opposite charges (item 2)', which item 2 proves (y_{S^c} = -y_S). The antiparticle rule and the Majorana conclusion moved to Scope as a labelled third input ('not proved here; under the adopted reading (owner ruling 2026-12-25)'), so nothing in the statement goes beyond the proof and OddExterior.evenExterior_cubic. Items 1-3, proof and Lean agree. Supersedes my earlier fail on the old text."
+      },
+      {
+        "field_hash": {
+          "md": "4be916e7a0a7",
+          "ts": "38f41728de00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:03:16.000Z",
+        "reviewed_sha": "566f53f888129b01ad91401e18b56c3795a0f29d",
+        "notes": "Independent re-review of PR 19898 (Scope edit only; statement, proof and lean.ref unchanged). First pass at 2bb328aa93 FAILED: the premise 'every conserved charge is a grading' was refuted by dirac_not_excluded + three_mul_charge_W (B-L conserved, 3w=-6≠0). At 566f53f888 the premise reads 'the only charges that restrict mass terms are gradings', labelled a choice; B-L not a grading is threeBL_not_grading; joint volume form and id_1≠0 named (majorana_of_volume_form, majorana_of_flavoured). Charges = constant + strand sum (conserved_iff); pair = inverse determinant (majorana_pair, majorana_iff_det); complement negates charges (strandCharge_compl). Text claims only that the mass term is allowed; size not determined. Pass."
       }
     ]
   }
