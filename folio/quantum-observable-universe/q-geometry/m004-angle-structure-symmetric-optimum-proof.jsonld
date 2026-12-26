@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-m004-angle-structure-symmetric-optimum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:m004-angle-structure-symmetric-optimum",
+  "kind": "proof",
+  "title": "Proof: the figure-eight angle-structure polytope, its fixed line and the regular point",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-m004-angle-structure-symmetric-optimum"
+  ],
+  "text": "m004-angle-structure-symmetric-optimum-proof.md",
+  "provenance": "authored"
+}
