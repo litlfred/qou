@@ -8,14 +8,16 @@ import QOU.MassTheory.BringSchwingerNormalizationDerivation
 
 Algebraic and ordered-field decomposition of the electroweak VEV fixed point (`epic qou-dk7p`
 boundary strangler, `0` analytic tokens, `0` `QOU.Transcendental` imports):
-1. **Carrier product (`[CommRing R]` / `[Field K]`):** `carrier_coeff_product`,
-   `carrier_coeff_product_qInt`.
+1. **Carrier product (`[CommRing R]`, `q − qi` a unit for the quantum-integer form):**
+   `carrier_coeff_product`, `carrier_coeff_product_qInt`.
 2. **Zero-mode counting rules (symbolic period `p ≠ 0` over `[Field K] [CharZero K]`):**
    `no_single_zero_mode_ruleP`.
 3. **Loop-sign binary datum (`[Field K] [CharZero K]`):** `loop_sign_both_impP`.
-4. **Ordered-field strict monotonicity on `[0, 2/T]`:** `ewShapeCubic`, `ewShapeCubic_strictMonoOn`,
-   `ewFixedPointCubicP_eq_shape`.
-5. **Symbolic hypothesis decomposition:** `EwVevHypothesesP`, `ewVevHypothesesP_imp_class`.
+4. **Strict monotonicity on `[0, 2/T]`:** `ewShapeCubic`, `ewFixedPointCubicP_eq_shape` and
+   `ewShapeCubic_strictMonoOn_ring` over an ordered commutative ring; the `Set.Icc 0 (2 / T)`
+   form `ewShapeCubic_strictMonoOn` over an ordered field.
+5. **Symbolic hypothesis decomposition (ordered field):** `EwVevHypothesesP`,
+   `ewVevHypothesesP_imp_class`.
 
 The `ℝ` (`p = Real.pi`) specialization and the IVT root-existence theorem
 (`ewShapeCubic_existsUnique_root`, `ew_vev_unique_in_window`) live in
@@ -57,26 +59,28 @@ theorem carrier_coeff_product (h : HeckeScalars R) :
 
 end CarrierProduct
 
-section CarrierProductField
+section CarrierProductRing
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Balanced quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` with explicit inverse `qi`. -/
-def balQ (q qi : K) (n : ℕ) : K := (q ^ n - qi ^ n) / (q - qi)
+/-- Balanced quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` with explicit inverse `qi`
+(division by `q − qi` written with `Ring.inverse`; over a field it is the usual quotient). -/
+noncomputable def balQ (q qi : K) (n : ℕ) : K := (q ^ n - qi ^ n) * Ring.inverse (q - qi)
 
-theorem carrier_coeff_product_qInt (hs : HeckeScalars K) (hh : hs.q - hs.qi ≠ 0) :
+theorem carrier_coeff_product_qInt (hs : HeckeScalars K) (hh : IsUnit (hs.q - hs.qi)) :
     (heckeCoeff hs 4).1 * (heckeCoeff hs 6).1 * (heckeCoeff hs 8).1 * (hs.q + hs.qi) ^ 3 =
       (hs.q - hs.qi) ^ 3 * (balQ hs.q hs.qi 4 * balQ hs.q hs.qi 6 * balQ hs.q hs.qi 8) := by
   rw [carrier_coeff_product hs]
   unfold balQ
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(hs.q - hs.qi)^3*(hs.q + hs.qi)^3*(hs.q^2 + hs.qi^2)^2*(hs.q^4
+  have e := Ring.mul_inverse_cancel _ hh
+  generalize Ring.inverse (hs.q - hs.qi) = D at e ⊢
+  linear_combination (-(hs.q - hs.qi)^3*(hs.q + hs.qi)^3*(hs.q^2 + hs.qi^2)^2*(hs.q^4
       + hs.qi^4)*(hs.q^2 - hs.q*hs.qi + hs.qi^2)*(hs.q^2 + hs.q*hs.qi
-      + hs.qi^2)*(hs.q^2*(hs.q - hs.qi)⁻¹^2 - 2*hs.q*hs.qi*(hs.q - hs.qi)⁻¹^2
-      + hs.q*(hs.q - hs.qi)⁻¹ + hs.qi^2*(hs.q - hs.qi)⁻¹^2 - hs.qi*(hs.q - hs.qi)⁻¹
-      + 1)) * (mul_inv_cancel₀ hh)
+      + hs.qi^2)*(hs.q^2*D^2 - 2*hs.q*hs.qi*D^2
+      + hs.q*D + hs.qi^2*D^2 - hs.qi*D
+      + 1)) * e
 
-end CarrierProductField
+end CarrierProductRing
 
 /-! ## Section 2: Zero-mode counting rules over a symbolic period `p ≠ 0` -/
 
@@ -85,6 +89,38 @@ def torusKnotSeifertGenus (p r : ℕ) : ℕ := (p - 1) * (r - 1) / 2
 
 theorem emCarrier_genera :
     torusKnotSeifertGenus 2 9 = 4 ∧ torusKnotSeifertGenus 3 5 = 4 := by decide
+
+
+/-! ## Section 4: Cubic shape and strict monotonicity over ordered rings -/
+
+/-- The cubic shape `P(α) = −σ·c·H·α³ + σ·H·α² + T·α − 1`, with `σ = ewLoopSign`. -/
+def ewShapeCubic {R : Type*} [CommRing R] (T H c α : R) : R :=
+  -(ewLoopSign * (c * H)) * α ^ 3 + ewLoopSign * H * α ^ 2 + T * α - 1
+
+theorem ewFixedPointCubicP_eq_shape {K : Type*} [CommRing K] (p q α : K) :
+    ewFixedPointCubicP p q α =
+      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) α := by
+  unfold ewFixedPointCubicP ewShapeCubic
+  ring
+
+/-- `ewShapeCubic T H c` is strictly increasing on `{a | 0 ≤ a ∧ a·T ≤ 2}` (that is, `[0, 2/T]`)
+over any strictly ordered commutative ring when `T > 0`, `H ≥ 0`, `c ≥ 0`, and
+`12·c·H + 4·H·T < T³`. The bound covers both loop signs. -/
+theorem ewShapeCubic_strictMonoOn_ring
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {T H c : K} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c) (hHT : 12 * c * H + 4 * H * T < T ^ 3) :
+    StrictMonoOn (ewShapeCubic T H c) {a | 0 ≤ a ∧ a * T ≤ 2} := by
+  intro a ha b hb hab
+  have hK := ewShape_factor_pos hT hH hc hHT ha.1 hb.1 ha.2 hb.2
+  have hd : ewShapeCubic T H c b - ewShapeCubic T H c a =
+      (b - a) * (ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T) := by
+    unfold ewShapeCubic; ring
+  have := mul_pos (sub_pos.mpr hab) hK
+  linarith
+
+/-! ## Field forms: zero-mode rule comparisons, loop-sign datum, `[0, 2/T]` monotonicity, and the
+symbolic decomposition of `ElectroweakVevFixedPointClassP` (one `[Field K]` section, kept so the
+`ℝ` specialisations still unfold these definitions) -/
 
 section SymbolicCountingRules
 
@@ -101,6 +137,7 @@ theorem carrierRuleP_ew (p : K) :
     carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := by
   unfold carrierRuleZeroModeP ewBringZeroModeP
   rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
 
 theorem surfaceRuleP_em {p : K} (hp : p ≠ 0) :
     surfaceRuleZeroModeP p 4 = bringZeroModeValueP p := by
@@ -163,39 +200,19 @@ theorem loop_sign_both_impP {p T G q c α : K} (hα : α ≠ 0) (hH : habiroNorm
   · exact absurd h h2
   · linear_combination -h
 
-end SymbolicCountingRules
 
-/-! ## Section 4: Cubic shape and strict monotonicity over ordered fields -/
-
-/-- The cubic shape `P(α) = −σ·c·H·α³ + σ·H·α² + T·α − 1`, with `σ = ewLoopSign`. -/
-def ewShapeCubic {R : Type*} [CommRing R] (T H c α : R) : R :=
-  -(ewLoopSign * (c * H)) * α ^ 3 + ewLoopSign * H * α ^ 2 + T * α - 1
-
-theorem ewFixedPointCubicP_eq_shape {K : Type*} [Field K] [CharZero K] (p q α : K) :
-    ewFixedPointCubicP p q α =
-      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) α := by
-  unfold ewFixedPointCubicP ewShapeCubic
-  ring
-
+omit [CharZero K] in
 /-- `ewShapeCubic T H c` is strictly increasing on `[0, 2/T]` over any strict ordered field when
-`T > 0`, `H ≥ 0`, `c ≥ 0`, and `12·c·H + 4·H·T < T³`. The bound covers both loop signs. -/
-theorem ewShapeCubic_strictMonoOn
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+`T > 0`, `H ≥ 0`, `c ≥ 0`, and `12·c·H + 4·H·T < T³` (field form of
+`ewShapeCubic_strictMonoOn_ring`). The bound covers both loop signs. -/
+theorem ewShapeCubic_strictMonoOn [LinearOrder K] [IsStrictOrderedRing K]
     {T H c : K} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c) (hHT : 12 * c * H + 4 * H * T < T ^ 3) :
-    StrictMonoOn (ewShapeCubic T H c) (Set.Icc 0 (2 / T)) := by
-  intro a ha b hb hab
-  have haT : a * T ≤ 2 := (le_div_iff₀ hT).mp ha.2
-  have hbT : b * T ≤ 2 := (le_div_iff₀ hT).mp hb.2
-  have hK := ewShape_factor_pos hT hH hc hHT ha.1 hb.1 haT hbT
-  have hd : ewShapeCubic T H c b - ewShapeCubic T H c a =
-      (b - a) * (ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T) := by
-    unfold ewShapeCubic; ring
-  have := mul_pos (sub_pos.mpr hab) hK
-  linarith
+    StrictMonoOn (ewShapeCubic T H c) (Set.Icc 0 (2 / T)) := fun _ ha _ hb hab =>
+  ewShapeCubic_strictMonoOn_ring hT hH hc hHT ⟨ha.1, (le_div_iff₀ hT).mp ha.2⟩
+    ⟨hb.1, (le_div_iff₀ hT).mp hb.2⟩ hab
 
-/-! ## Section 5: Symbolic decomposition of `ElectroweakVevFixedPointClassP` -/
-
-class EwVevHypothesesP {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+omit [CharZero K] in
+class EwVevHypothesesP [LinearOrder K] [IsStrictOrderedRing K]
     (p q Nv treeTerm zeroMode s c αloop : K) : Prop where
   Nv_pos : 0 < Nv
   assembly : Nv = treeTerm + zeroMode + s * αloop * ewHabiroNormP p q * (1 - c * αloop)
@@ -205,7 +222,8 @@ class EwVevHypothesesP {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
   c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 
-theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+omit [CharZero K] in
+theorem ewVevHypothesesP_imp_class [LinearOrder K] [IsStrictOrderedRing K]
     (p q Nv treeTerm zeroMode s c αloop : K)
     [hyp : EwVevHypothesesP p q Nv treeTerm zeroMode s c αloop] :
     ElectroweakVevFixedPointClassP p q αloop := by
@@ -215,13 +233,14 @@ theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStri
     by_contra hcon
     push_neg at hcon
     nlinarith
-  have hα : αloop ≠ 0 := hαpos.ne'
-  have hinv : 1 / αloop = Nv := by
-    rw [div_eq_iff hα]
-    linear_combination -hsc
+  have hinv : Ring.inverse αloop = Nv := by
+    have e := Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hsc)
+    linear_combination (-Ring.inverse αloop) * hsc + Nv * e
   refine ⟨hαpos, ?_⟩
   unfold IsElectroweakVevFixedPointP ewFixedPointConstP
-  rw [Ring.inverse_eq_inv', ← one_div, hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
+  rw [hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
   ring
+
+end SymbolicCountingRules
 
 end QOU.StandardModel.EwVevDecomposition
