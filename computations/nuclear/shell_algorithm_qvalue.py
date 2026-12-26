@@ -23,6 +23,7 @@ from flint import arb, ctx, fmpq, fmpq_poly
 from mpmath import mpf, nstr, workdps
 from qou_substrate.constants import M_E_MEV_STR
 from qou_substrate.exact import q_muon_ball
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 # Exact arithmetic (strangler nonexact-compute, milestone qou-sdx0).  q0 is the muon-pin
 # closed form q = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))), held as a closed-form cut: the
@@ -250,7 +251,7 @@ def main() -> None:
         "hbar_q_me_over_3_MeV": conv.show(8), "tau_log_q": taus, "rows": rows,
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=2))
 
 

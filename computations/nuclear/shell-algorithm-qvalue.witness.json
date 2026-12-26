@@ -118,5 +118,10 @@
       "Q_AME2020_MeV": "1.1611549",
       "rel_error_percent": "-67.34"
     }
-  ]
+  ],
+  "engine": "python",
+  "computedAt": "2026-12-26T15:38:05.281060+00:00",
+  "scriptFile": "shell_algorithm_qvalue.py",
+  "scriptHash": "e03e3f39f32e",
+  "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from braid_word_per_chiral_fermion_probe import cycles, half_twist, perm_of_word  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 YV, YW = F(1, 2), F(-1, 3)
 
@@ -105,8 +106,8 @@ def main():
     if worst:
         res["S6counterexample"] = worst
     res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact Fraction and integer-permutation arithmetic; no q, no q_0 is read'})
-    Path(__file__).with_name("braid-word-split-and-vacuum-neutrino.witness.json").write_text(
-        json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    atomic_write_json(Path(__file__).with_name("braid-word-split-and-vacuum-neutrino.witness.json"),
+        res, indent=1, ensure_ascii=False)
     print(json.dumps({"claims": res["claims"], "allPassed": res["allPassed"],
                       "splitWords": {k: (v["word"], v["Y"], v["T3"]) for k, v in words.items()}}, indent=1))
 
