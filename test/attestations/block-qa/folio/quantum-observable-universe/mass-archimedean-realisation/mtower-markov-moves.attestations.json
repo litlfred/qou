@@ -87,6 +87,21 @@
         "reviewed_at": "2026-12-26T13:38:38.198632Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Lean folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/MtowerMarkovMoves.lean mtower_markov_moves agrees with items (1)-(3) (move/move_neg, convD_appended, convD_closed_forms, two_slot_cumulant, ursell_regrouping); compiled exit 0, axioms propext/Classical.choice/Quot.sound. FAIL on the narrative proof (mtower-markov-moves-proof.md): (a) item (2) is justified by 'Bilinearity of tau and tau(t_1)=z' which omits the step that carries the content, tau(t0 t1) = z tau(t0) = z^2 by the Markov property; (b) item (3) proof covers only the regrouping identity ('expanding u_ij, counting each i in N-1 pairs') and says nothing about identity-slot invariance (towerConn_cons_one), shift-independence of the binding for equal-length towers (binding_vacuum_blind) or the Mobius pair coefficient; (c) the Lean hypotheses tower property E_k o E_n = E_k and N(x) != 0 are used but not listed among the proof's premises (the proof uses E_k = E_k E_n silently)."
+      },
+      {
+        "field_hash": {
+          "md": "657a75c7b05d",
+          "ts": "6672e12e41d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix7-review-y1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T16:41:04.053819Z",
+        "reviewed_sha": "c2b4f24805f5b3766d81b9d5c0246add51a725e6",
+        "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:7"
       }
     ],
     "proof-substantive": [
