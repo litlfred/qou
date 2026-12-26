@@ -6,6 +6,8 @@ import TwistedFrobeniusHopf.SweedlerJet
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Data.ZMod.Defs
 import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Module
 
 /-!
 # Sweedler's algebra is the noncommutative jet of `k[ℤ/2]`
@@ -55,7 +57,7 @@ theorem g2_mul_g2 : g2 k * g2 k = 1 := by
 abbrev T2 : Type _ := KZ2 k ⊗[k] KZ2 k
 
 /-- The kernel of multiplication `A ⊗ A → A`. -/
-def omegaIdeal : Ideal (T2 k) :=
+noncomputable def omegaIdeal : Ideal (T2 k) :=
   RingHom.ker (Algebra.TensorProduct.lmul' k : T2 k →ₐ[k] KZ2 k)
 
 /-- Universal differentials `Ω¹ᵤ(k[ℤ/2])`. -/
@@ -106,18 +108,18 @@ instance : IsScalarTower k (KZ2 k)ᵐᵒᵖ (OmegaU k) where
 
 /-- The coefficient of `m` in an element of `k[ℤ/2]`. -/
 def coef (m : Z2) : KZ2 k →ₗ[k] k where
-  toFun x := x m
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
+  toFun x := x.coeff m
+  map_add' _ _ := by simp
+  map_smul' _ _ := by simp
 
-@[simp] theorem coef_one_one : coef k 1 (1 : KZ2 k) = 1 :=
-  Finsupp.single_eq_same
-@[simp] theorem coef_g_one : coef k gZ (1 : KZ2 k) = 0 :=
-  Finsupp.single_eq_of_ne gZ_ne_one
-@[simp] theorem coef_one_g : coef k 1 (g2 k) = 0 :=
-  Finsupp.single_eq_of_ne gZ_ne_one.symm
-@[simp] theorem coef_g_g : coef k gZ (g2 k) = 1 :=
-  Finsupp.single_eq_same
+@[simp] theorem coef_one_one : coef k 1 (1 : KZ2 k) = 1 := by
+  simp [coef, MonoidAlgebra.one_def]
+@[simp] theorem coef_g_one : coef k gZ (1 : KZ2 k) = 0 := by
+  simp [coef, MonoidAlgebra.one_def, Finsupp.single_apply, gZ_ne_one]
+@[simp] theorem coef_one_g : coef k 1 (g2 k) = 0 := by
+  simp [coef, g2, Finsupp.single_apply, gZ_ne_one]
+@[simp] theorem coef_g_g : coef k gZ (g2 k) = 1 := by
+  simp [coef, g2]
 
 /-- Every element of `k[ℤ/2]` is `x₁ · 1 + x_g · g`. -/
 theorem kz2_decomp (x : KZ2 k) : x = coef k 1 x • (1 : KZ2 k) + coef k gZ x • g2 k := by

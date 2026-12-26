@@ -120,7 +120,7 @@ theorem poch_of_mul_eq_one {A : Type*} [CommRing A] {a b : A} (hab : a * b = 1) 
 /-- `(q⁻¹;q⁻¹)_n = (-1)^n q^{-n(n+1)/2} (q;q)_n` in `R̂[q]`. -/
 theorem poch_qInv (n : ℕ) :
     poch (qInv : Habiro R) n = (-1) ^ n * qInv ^ (n * (n + 1) / 2) * poch q n :=
-  poch_of_mul_eq_one q_mul_qInv n
+  poch_of_mul_eq_one (A := Habiro R) (a := q) (b := qInv) q_mul_qInv n
 
 /-- **Non-vacuity**: `K_(1,-1)` is the figure-eight element. -/
 theorem doubleTwistNeg_zero_zero : (doubleTwistNeg 0 0 : Habiro R) = figureEight := by
