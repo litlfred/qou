@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:35:35Z
+updated_at: 2026-12-26T11:34:29Z
 parent: qou-pcit
 ---
 
@@ -43,3 +43,7 @@ Lane 2: proved in Lean over any field with q not a root of unity (BraidKnotOcton
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of cor:lr-tensor-character-bridge is `QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.
+
+## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
+
+The work is already on main: 870a17d1fa: BraidKnotOctonion/HeckeParabolicCharacter.lean and MathlibExt/SplitRestriction.lean, no sorry; the block is proved from matrix units, no longer cited. The bean was left todo after the merge.

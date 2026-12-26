@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:35:34Z
+updated_at: 2026-12-26T11:34:29Z
 parent: qou-pcit
 ---
 
@@ -36,3 +36,7 @@ Claimed; proved on local branch lane2-markov-weights at cac2fec56a, waiting for 
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.ref` of lem:piece-a-specht-character-trace is `QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular`, validation leanok: sorry-free, axioms propext, Classical.choice, Quot.sound. Closed.
+
+## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
+
+The work is already on main: cac2fec56a: BraidKnotOctonion/PieceASpechtCharacter.lean, no sorry; the trace theorem is about the Specht modules themselves. The bean was left todo after the merge.

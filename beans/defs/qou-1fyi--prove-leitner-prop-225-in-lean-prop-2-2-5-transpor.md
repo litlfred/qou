@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-12T02:50:02Z
-updated_at: 2026-12-22T18:35:36Z
+updated_at: 2026-12-26T11:34:29Z
 parent: qou-rtxm
 ---
 
@@ -26,3 +26,7 @@ Proved in Lean: Leitner2005/Thesis/Transport.lean, prop_2_2_5 (every order n up 
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). `Leitner2005.Thesis.prop_2_2_5` is proved on main (Transport.lean) and is the block's lean.ref, leanok. Closed.
+
+## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
+
+The work is already on main: 2a05c3a45d: Leitner2005/Thesis/Transport.lean proves Prop 2.2.5 sorry-free; Pending.lean now says none pending. The bean was left todo after the merge.
