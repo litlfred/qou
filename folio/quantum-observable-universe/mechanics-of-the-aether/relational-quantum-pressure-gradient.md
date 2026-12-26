@@ -7,7 +7,7 @@ $$
 $$
 is the **discrete quantum-pressure gradient** (the negative of the discrete quantum force $1$-cochain). Unlike the first-order osmotic velocity $1$-cochain $\Phi_B - \Phi_A$, the second-order cochain $(\nabla_{\mathrm{rel}} Q)_{AB}$ depends on the graph weights $\kappa$; on the bulk of the $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ fusion half-line, the ratios $d_{n+1}/d_n$ vary with $n$ whereas $(\nabla_{\mathrm{rel}} Q)_{n,\,n+1} = 0$ for all $n \geq 1$.
 
-On the three-strand braid group $B_3$, the two-dimensional reduced Burau representation acts on the $(2, 1)$ two-row irreducible summand of the Hecke algebra $H_3$ (projecting out the one-dimensional $[3]$ and $[1^3]$ summands) with quadratic Burau skein parameter $t \in K^{\times}$ satisfying $(B_i + t\,I_2)(B_i - I_2) = 0$; under the symmetric Hecke relation $(T_i - q^{1/2})(T_i + q^{-1/2}) = 0$ this parameter is $t = (q^{1/2})^2 = q$, whereas under the asymmetric relation $(T_i - q)(T_i + 1) = 0$ it is $t = q$.
+On the three-strand braid group $B_3$, the two-dimensional reduced Burau representation acts on the $(2, 1)$ two-row irreducible summand of the Hecke algebra $H_3$ (projecting out the one-dimensional $[3]$ and $[1^3]$ summands) with quadratic Burau skein parameter $t \in K^{\times}$ satisfying $(B_i + t\,I_2)(B_i - I_2) = 0$; under the symmetric Hecke relation $(T_i - s)(T_i + s^{-1}) = 0$, with $s^2 = q$, this parameter is $t = s^2 = q$, whereas under the asymmetric relation $(T_i - q)(T_i + 1) = 0$ it is $t = q$.
 
 **Proposition.**
 
