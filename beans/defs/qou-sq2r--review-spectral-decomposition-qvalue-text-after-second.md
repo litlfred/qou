@@ -54,3 +54,5 @@ Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep
 
 ## 2026-12-19 claimed (thread "Finish Δm_np and β-decay readout PRs")
 Stale sites on main: `predicted-spectra/spectral-decomposition-qvalue.md` item (i) states the retired first-column readout `z·M[0][0]+M[1][0]`; `-interpretation.md` table (rows for ³H…²¹⁰Bi) and its two summary sentences carry the old Q_bare values (¹⁴C −8.1 %, ⁶⁰Co combined −1.0 %). Second-row values from PR 13596's witness: ³H 0.0455 (+145 %), ¹⁴C 0.3017 (+93 %), ⁶⁰Co 0.1608 / combined 0.5925 (+86 %), ⁹⁰Sr 0.0893 / combined −40 %, ¹³⁷Cs 0.2973 / combined 0 (Pauli), ²¹⁰Bi 0.4465 / combined +41 %. Wording put to the owner on a card; no content edit until answered.
+
+2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18663 merged (4384d8006c); #13572 and #13596 are closed as replaced by it. Left: the "bare skein baseline" notes in ACCURACY.md rows [5]-[11] and scripts/generate-accuracy-scorecard.py still print the retired readout. The owner ruling of 2026-12-26 (PR #19976) moves that route to fsh-guts, so close this bean when that text is gone.
