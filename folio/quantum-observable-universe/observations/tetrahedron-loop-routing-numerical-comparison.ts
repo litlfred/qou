@@ -16,16 +16,12 @@ export default remark({
     "non-abelian-stokes",
     "loop-current",
   ],
-  lean: {
-    ref: "qou:QOU.Nuclear.TetrahedronPlaquetteAndSpectralBinding.k4_plaquette_and_hinge_enclosures",
-    validation: "leanok",
-  },
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-01",
       body:
-        "Empirical comparison boundary (`AGENTS.md`, `calibration-and-fitting.md`, zero fitted parameters) backed by 85-dps witness `computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json` and 90-dps witness `computations/probes/symmetry_energy/whole-nucleus-weight-state.witness.json`, with ordered-field interval enclosures proved in `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` (`k4_plaquette_and_hinge_enclosures`, `k2_colour_tower_shape_dichotomy`).",
+        "Empirical comparison boundary (`AGENTS.md`, `calibration-and-fitting.md`, zero fitted parameters) backed by 85-dps witness `computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json` and 90-dps witness `computations/probes/symmetry_energy/whole-nucleus-weight-state.witness.json`. A comparison with measured ratios carries no Lean: the former interval enclosures are in fsh-guts under `retired-lean/q0-windows-main-2026-12-26/` (owner ruling 2026-12-11).",
     },
   ],
 });
