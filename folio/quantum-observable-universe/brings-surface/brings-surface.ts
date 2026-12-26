@@ -193,6 +193,8 @@ export default chapter({
         "bring-spanning-tree-counts-proof",
         "bring-face-laplacian-spectrum",
         "bring-face-laplacian-spectrum-proof",
+        "ihara-bass-formula",
+        "ihara-bass-formula-proof",
         "bring-vertex-graph-ramanujan",
         "bring-vertex-graph-ramanujan-proof",
         "bring-h1-mod-two",

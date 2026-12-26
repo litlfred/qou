@@ -252,6 +252,27 @@ theorem ihara_bass_free (hfix : ∀ e, G.rev e ≠ e) :
           (Polynomial.X ^ 2 : Polynomial R) • G.deg (Polynomial R)) := by
   rw [G.ihara_bass_polynomial, (G.det_one_add_smul_flip hfix Polynomial.X).2]
 
+/-- The Ihara–Bass results collected for the paper (`prop:ihara-bass-formula`). -/
+theorem ihara_bass_statement :
+    (∀ u : R, IsRegular (1 - u ^ 2) →
+      (1 - u ^ 2) ^ Fintype.card V * LinearMap.det (1 - u • G.hashimoto R) =
+        LinearMap.det (1 + u • G.flip R) *
+          LinearMap.det ((1 - u ^ 2) • (1 : Module.End R (V → R)) - u • G.adj R +
+            u ^ 2 • G.deg R)) ∧
+    ((∀ e, G.rev e ≠ e) →
+      2 * (Fintype.card E / 2) = Fintype.card E ∧
+      (∀ u : R, LinearMap.det (1 + u • G.flip R) = (1 - u ^ 2) ^ (Fintype.card E / 2)) ∧
+      (1 - Polynomial.X ^ 2 : Polynomial R) ^ Fintype.card V *
+          LinearMap.det (1 - (Polynomial.X : Polynomial R) • G.hashimoto (Polynomial R)) =
+        (1 - Polynomial.X ^ 2 : Polynomial R) ^ (Fintype.card E / 2) *
+          LinearMap.det ((1 - Polynomial.X ^ 2 : Polynomial R) •
+              (1 : Module.End (Polynomial R) (V → Polynomial R)) -
+            (Polynomial.X : Polynomial R) • G.adj (Polynomial R) +
+            (Polynomial.X ^ 2 : Polynomial R) • G.deg (Polynomial R))) :=
+  ⟨fun u hc => G.ihara_bass u hc, fun hfix =>
+    ⟨(G.det_one_add_smul_flip (R := R) hfix 0).1, fun u => (G.det_one_add_smul_flip hfix u).2,
+      G.ihara_bass_free hfix⟩⟩
+
 end Graph
 
 end IharaBass
