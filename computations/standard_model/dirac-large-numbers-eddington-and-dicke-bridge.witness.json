@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:03:01.256226+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-26T15:22:23.047532+00:00",
+  "commitSha": "7f88dabb2a7b22fb4ff8ace9e0490c78032aa2dd",
   "assertions": [
     {
       "name": "all_6_upstream_witnesses_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 15,
   "computation": "dirac-large-numbers-eddington-and-dicke-bridge",
   "scriptFile": "dirac_large_numbers_eddington_and_dicke_probe.py",
   "scriptHash": "95239e2d3618",
-  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -102,7 +102,7 @@
     "flint_dps": 115,
     "output_dps": 85,
     "upstream_witnesses_verified": 6,
-    "upstream_certified_assertions_total": 109,
+    "upstream_certified_assertions_total": 108,
     "sympy_exact_checks": {
       "dirac_n1_alpha_G_identity": true,
       "dirac_n1_n2_product_lock": true,
@@ -179,8 +179,8 @@
       {
         "path": "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json",
         "allPassed": true,
-        "assertions_passed": 21,
-        "assertions_total": 21,
+        "assertions_passed": 20,
+        "assertions_total": 20,
         "sha_present": true,
         "ok": true
       },
