@@ -162,8 +162,8 @@ theorem card_std_longest (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n + 1) :
 
 theorem exists_cols {ks : List ℕ} (hs : ks.Pairwise (· ≥ ·)) (hp : ∀ k ∈ ks, 0 < k) :
     ∃ μ : YoungDiagram, cols μ = ks := by
-  refine ⟨(YoungDiagram.ofRowLens ks hs).transpose, ?_⟩
-  have h := YoungDiagram.rowLens_ofRowLens_eq_self (hw := hs) hp
+  refine ⟨(YoungDiagram.ofRowLens ks hs.sortedGE).transpose, ?_⟩
+  have h := YoungDiagram.rowLens_ofRowLens_eq_self (hw := hs.sortedGE) hp
   conv_rhs => rw [← h]
   rw [cols, YoungDiagram.rowLens, YoungDiagram.rowLen_transpose]
   exact List.map_congr_left fun j _ => YoungDiagram.colLen_transpose _ j

@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal.SwitchNone
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `LinkingWellDefinedReal`, step 15 of 20: `switch_inl`
 

@@ -2,6 +2,9 @@ import BraidKnotOctonion.CentralIdempotentSignTwist
 import BraidKnotOctonion.HashBlockIdempotent
 import HeckeTemperleyLieb.SytRowSuperstandard
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Murphy–Lagrange idempotents are the primitive idempotents of the centre
 

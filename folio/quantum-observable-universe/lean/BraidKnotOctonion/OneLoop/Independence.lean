@@ -126,7 +126,7 @@ theorem vec_edge_sum : ∑ I, vec x q (edgeRow T I) = 0 := by
   funext i
   have h : ∀ c, ∑ I, (edgeRow T I (i, c) : R) = 2 := fun c => by
     exact_mod_cast congrArg (Int.cast : ℤ → R) (sum_edgeRow T (i, c))
-  rw [sum_apply]
+  rw [Finset.sum_apply]
   simp only [vec, entry]
   push_cast
   rw [sum_add_distrib, ← sum_mul, ← sum_mul, sum_sub_distrib, sum_sub_distrib, h, h, h]

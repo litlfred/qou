@@ -54,7 +54,7 @@ def KeepsContent (X : MatW R d (m + 1)) : Prop := ∀ a b, content a ≠ content
 theorem KeepsContent.wres {X : MatW R d (m + 1)} (hX : KeepsContent X) (μ : Fin d → ℕ) (φ : Tensor R d (m + 1)) :
     wres μ (endOf R d (m + 1) X φ) = wres μ (endOf R d (m + 1) X (wext μ (Cabling.wres μ φ))) := funext fun a => by
   change endOf R d (m + 1) X φ a = endOf R d (m + 1) X (wext μ (Cabling.wres μ φ)) a
-  rw [endOf_apply, endOf_apply]
+  erw [endOf_apply, endOf_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
   by_cases h : content b = μ
   · refine congrArg (X a b * ·) ?_
@@ -144,15 +144,16 @@ theorem onContent_wres (μ : Fin d → ℕ) (X : contentAlg R d m) (φ : Tensor 
 theorem onContent_entry (μ : Fin d → ℕ) (X : contentAlg R d m) (a b : {a : Fin (m + 1) → Fin d // content a = μ}) :
     LinearMap.toMatrixAlgEquiv' (onContent μ X) a b = (X : MatW R d (m + 1)) a b := by
   rw [LinearMap.toMatrixAlgEquiv'_apply]
-  change endOf R d (m + 1) (X : MatW R d (m + 1)) (wext μ fun b' => if b' = b then 1 else 0) a = _
-  rw [endOf_apply, Finset.sum_eq_single (b : Fin (m + 1) → Fin d)]
+  change endOf R d (m + 1) (X : MatW R d (m + 1)) (wext μ (Pi.single b 1)) a = _
+  erw [endOf_apply]
+  rw [Finset.sum_eq_single (b : Fin (m + 1) → Fin d)]
   · change _ * dite _ _ _ = _
     rw [dif_pos b.2]
     exact (congrArg _ (if_pos rfl)).trans (mul_one _)
   · intro b' _ hb
     change _ * dite _ _ _ = _
     split_ifs with h1
-    · exact (congrArg _ (if_neg fun h2 => hb (congrArg Subtype.val h2))).trans (mul_zero _)
+    · rw [Pi.single_eq_of_ne (fun h2 => hb (congrArg Subtype.val h2)), mul_zero]
     · exact mul_zero _
   · intro h; exact absurd (Finset.mem_univ _) h
 
@@ -178,7 +179,8 @@ theorem wtW_eq_content {d n : ℕ} (w : Fin d → ℤ) (a : Fin n → Fin d) : w
 theorem commute_pw {d r : ℕ} {X : MatW R d (r + 1)} (hX : X ∈ contentAlg R d r) (w : Fin d → ℤ) (μ : ℤ) :
     Commute (endOf R d (r + 1) X) (pw w μ) := LinearMap.ext fun ψ => funext fun c => by
   change endOf R d (r + 1) X (pw w μ ψ) c = pw w μ (endOf R d (r + 1) X ψ) c
-  rw [pw_apply, endOf_apply, endOf_apply]
+  rw [pw_apply]
+  erw [endOf_apply, endOf_apply]
   have h : ∀ b, X c b * pw w μ ψ b = if wtW w c = μ then X c b * ψ b else 0 := fun b => by
     rw [pw_apply]
     by_cases hb : content c = content b

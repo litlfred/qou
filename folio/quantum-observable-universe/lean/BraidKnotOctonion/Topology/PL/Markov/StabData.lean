@@ -107,7 +107,8 @@ theorem eventually_good (h : AngData M σ d D) : ∀ᶠ x in 𝓝 (coords M D),
   simp only
   rw [hf p k hk]
   have := (hx p ⟨k, hk⟩).2 0 ⟨le_rfl, zero_le_one⟩
-  simpa [dirAt, datAt] using this
+  simp only [dirAt, datAt, sub_zero, one_smul, zero_smul, add_zero] at this
+  exact this
 
 /-- **Cutting the sectors.** -/
 theorem parts (h : AngData M σ d D) {N : ℕ} (hN : 1 ≤ N) :

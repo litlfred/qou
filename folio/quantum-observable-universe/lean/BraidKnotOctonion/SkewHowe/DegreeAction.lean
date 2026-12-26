@@ -34,9 +34,11 @@ theorem moveEnd_ket (μ : Move n) {K : ℕ} (x : Fin K → Fin n) :
     rcases μ.ends with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [if_pos h1]
       funext a
-      rw [raiseEnd, endOf_apply, Finset.sum_eq_single x]
+      rw [raiseEnd]
+      erw [endOf_apply]
+      rw [Finset.sum_eq_single x]
       · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.raiseOp, QuantumGL.siteOp,
-          Finset.sum_apply, Finset.sum_apply]
+          Matrix.sum_apply]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp only [QuantumGL.siteTerm, QuantumGL.single_apply', h1, h2]
         rfl
@@ -44,9 +46,11 @@ theorem moveEnd_ket (μ : Move n) {K : ℕ} (x : Fin K → Fin n) :
       · intro h; exact absurd (Finset.mem_univ _) h
     · rw [if_neg (by rw [h1]; exact hne)]
       funext a
-      rw [lowerEnd, endOf_apply, Finset.sum_eq_single x]
+      rw [lowerEnd]
+      erw [endOf_apply]
+      rw [Finset.sum_eq_single x]
       · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.lowerOp, QuantumGL.siteOp,
-          Finset.sum_apply, Finset.sum_apply]
+          Matrix.sum_apply]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp only [QuantumGL.siteTerm, QuantumGL.single_apply', h1, h2]
         rfl
@@ -211,7 +215,6 @@ theorem comm_map {C F : Type*} [AddCommGroup C] [Module R C] [AddCommGroup F] [M
     (X : Module.End R F) (w : C ⊗[R] F) : TensorProduct.comm R C F (TensorProduct.map 1 X w)
       = TensorProduct.map X 1 (TensorProduct.comm R C F w) := by
   induction w with
-  | zero => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   | tmul x y => rfl
 

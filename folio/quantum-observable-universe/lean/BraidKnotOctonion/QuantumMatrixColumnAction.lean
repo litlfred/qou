@@ -701,14 +701,12 @@ noncomputable abbrev rowFlip (R : Type u) [CommRing R] (n : ℕ) :
 lemma flip_colActE (p : ℕ) (w : Fock R n ⊗[R] Fock R n) :
     rowFlip R n (colActEop q qi n p w) = colActE q qi n p (rowFlip R n w) := by
   induction w with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y => exact (map_add (rowFlip R n) _ _).trans rfl
 
 lemma flip_colActF (p : ℕ) (w : Fock R n ⊗[R] Fock R n) :
     rowFlip R n (colActFop q qi n p w) = colActF q qi n p (rowFlip R n w) := by
   induction w with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y => exact (map_add (rowFlip R n) _ _).trans rfl
 

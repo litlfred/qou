@@ -115,6 +115,10 @@ theorem q_add_mul_factor (hz : z * ((q : R) + ((q⁻¹ : Rˣ) : R)) = (q : R) ^ 
   rw [add_comm c 2, e1, e2, e3]
   linear_combination (q : R) * qz q c * hz - ((q : R) + (q : R) ^ 3 * qz q c) * hq
 
+private theorem map_val_finRange' (n : ℕ) :
+    (List.finRange n).map (fun i : Fin n => (i : ℕ)) = List.range n :=
+  List.ext_getElem (by simp) fun i _ _ => by simp
+
 /-- `∏_k (1 + z L̃_k)` is diagonal in the basis `v_T`. -/
 theorem rep_jmFactor (h : QIntUnits q (n + 1)) (μ : YoungDiagram)
     (f : SeminormalGeneral.SYT μ (n + 1) → R) (T : SeminormalGeneral.SYT μ (n + 1)) :
@@ -137,9 +141,9 @@ theorem rep_jmFactor (h : QIntUnits q (n + 1)) (μ : YoungDiagram)
       ring
   rw [jmFactor, key _ fun k hk => List.mem_range.1 hk]
   congr 1
-  rw [← List.prod_ofFn, List.ofFn_eq_map, ← List.map_coe_finRange, List.map_map]
+  rw [← List.prod_ofFn, List.ofFn_eq_map, ← map_val_finRange', List.map_map]
   congr 1
-  exact List.map_congr_left fun k _ => by simp
+  exact List.map_congr_left fun k _ => by simp [show ¬ n < (k : ℕ) by omega]
 
 theorem cont_mem_range {μ : YoungDiagram} (hN : μ.cells.card = n + 1) (h2 : μ.rowLen 2 = 0)
     (c : μ.cells) : -1 ≤ cont c.1 ∧ cont c.1 ≤ n := by

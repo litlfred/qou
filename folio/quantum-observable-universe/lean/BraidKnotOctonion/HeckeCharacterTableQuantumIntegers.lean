@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.OrzechProperty
 import Mathlib.LinearAlgebra.Trace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hecke character table over a commutative ring
 
