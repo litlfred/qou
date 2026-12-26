@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T21:47:27.998024+00:00",
-  "commitSha": "2eb8fccee205f588eb4b4931de1f1a49b0b4727d",
+  "computedAt": "2026-12-26T22:55:20.669106+00:00",
+  "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
   "assertions": [
     {
       "name": "three_stage_symbolic_gqw_and_triangle_identities_exact",
@@ -43,14 +43,46 @@
       "passed": true,
       "tolerance": "1e-6 relative",
       "source": "Preregistration C5; computations/standard_model/f18-sm-completeness-and-neutral-knot-kernel.witness.json M_H2_k2_GeV (same Sweedler rung)"
+    },
+    {
+      "name": "kH_scan_kH0_endpoint_reproduces_two_stage_NH2_rows",
+      "computed": "4.88251949421530e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Preregistration Amendment 1 S1; k_H = 0 gives the two-stage N_H = 2-to-M_Z row of each pair"
+    },
+    {
+      "name": "kH_scan_kR_endpoint_reproduces_two_stage_NH1_rows",
+      "computed": "4.90031580050637e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Preregistration Amendment 1 S2; k_H = k_R (M_H2 = M_R) gives the two-stage N_H = 1 row"
+    },
+    {
+      "name": "kH_scan_display_row_matches_three_stage_table",
+      "computed": "4.92185053790245e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Preregistration Amendment 1 S3; scan point k_H = 2 equals the 48-row table row"
+    },
+    {
+      "name": "kH_scan_gqw_and_triangle_laws_hold_to_85dps",
+      "computed": "3.06818341581108e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Preregistration Amendment 1 S4; every scan point"
     }
   ],
   "allPassed": true,
   "durationMs": 10,
   "computation": "weinberg-three-stage-chiral-threshold",
   "scriptFile": "weinberg_two_stage_chiral_threshold_probe.py",
-  "scriptHash": "0b409d2ac752",
-  "scriptCommitSha": "2eb8fccee205f588eb4b4931de1f1a49b0b4727d",
+  "scriptHash": "bd878c7a4974",
+  "scriptCommitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -67,18 +99,18 @@
   "invocation": {
     "argv": [
       "computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py",
-      "--stages",
-      "3"
+      "--kH-scan"
     ],
-    "reproduce": "python3 -u computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py --stages 3"
+    "reproduce": "python3 -u computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py --kH-scan"
   },
-  "description": "85-dps proton-pinned zero-fit three-stage Weinberg running (owner tap 2026-12-26): Left-Right model on [M_R, M_U], SM with N_H = 2 on [M_H2, M_R], SM with N_H = 1 on [M_Z, M_H2], M_H2 = M_Z (q_0^2-1)^{-2} at the selected rung k_H = 2. Preregistered in PREREGISTRATION_weinberg_three_stage_kH2.md.",
+  "description": "85-dps proton-pinned zero-fit three-stage Weinberg running (owner tap 2026-12-26): Left-Right model on [M_R, M_U], SM with N_H = 2 on [M_H2, M_R], SM with N_H = 1 on [M_Z, M_H2], M_H2 = M_Z (q_0^2-1)^{-k_H} with k_H a free named integer (owner tap 2026-12-26 22:48Z): the k_H = 1..k_R scan (with --kH-scan) is the result; the 48-row table is at the display row k_H = 2 (not selected). Preregistered in PREREGISTRATION_weinberg_three_stage_kH2.md (Amendment 1).",
   "contentBlock": "ident:two-stage-weinberg-chiral-threshold-rg",
   "parameters": {
     "work_dps": 95,
     "out_dps": 85,
     "stages": 3,
-    "k_H": 2,
+    "k_H_display_row": 2,
+    "kH_scan": true,
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "zero_fitting": true
   },
@@ -88,9 +120,10 @@
       "preregistration": "computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md",
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/TwoStageWeinbergThreeStageRG.lean",
       "anti_fit_policy": "NO FITTING, EXCEPT CAL-1/2/3 — zero fitted parameters; no assertion compares to data",
-      "selected": "none (M_R, M_U menu); k_H = 2 is a SELECTED rung, not derived",
+      "selected": "none (M_R, M_U menu; k_H is a free named integer, scanned over 1..k_R)",
+      "owner_tap_kH": "Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe: \"Free integer, scan 1 to k_R\"",
       "k_H": 2,
-      "k_H_status": "selected (chosen elsewhere against the m_b comparison; audit 2026-12-26-h2-second-doublet Q1)",
+      "k_H_status": "display row (k_H = 2, not selected); k_H is a free named integer scanned over 1..k_R (preregistration Amendment 1); the 48-row table and the headline keys are at this display row",
       "two_stage_witness": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       "two_stage_witness_label": "k_H = 0 configuration: M_H2 = M_Z, N_H = 2 down to M_Z (scan configuration outside the one-doublet electroweak sector)"
     },
@@ -104,6 +137,7 @@
       "MZ_qou_onshell_GeV_85dps": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
       "u0_sweedler_single_passage_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
       "M_H2_kH2_GeV_85dps": "1690.981361870734895433579305412034951395151475888195318403747119464702753584670419207",
+      "M_H2_kH2_label": "display row (k_H = 2, not selected)",
       "M_H2_f18_witness_GeV": "1690.981361870734895433579",
       "M_H2_f18_rel_diff": "1.80612301139450e-25",
       "inv_alpha_EM_MZ_qou_internal_85dps": "128.5051747449856544461800816992938526914482284645330490676700748407788410870435710799"
@@ -140,12 +174,14 @@
           "max": "0.136887467214931778282649314713"
         }
       },
+      "display_row_label": "display row (k_H = 2, not selected)",
       "headline_pre_existing_scale_pairs": {
         "triplet_seesaw_three_stage_kH2": {
           "lr_model": "LR_Triplet_Seesaw_DParity",
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -189,6 +225,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -232,6 +269,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "298895010166.745905412024487175",
@@ -277,6 +315,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -320,6 +359,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -363,6 +403,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -406,6 +447,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -449,6 +491,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -492,6 +535,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -535,6 +579,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -578,6 +623,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -621,6 +667,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -664,6 +711,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -707,6 +755,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -750,6 +799,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -793,6 +843,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "298895010166.745905412024487175",
@@ -836,6 +887,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "298895010166.745905412024487175",
@@ -879,6 +931,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "298895010166.745905412024487175",
@@ -922,6 +975,7 @@
           "lr_description": "SU(2)_L x SU(2)_R x U(1)_{B-L} + 1 complex bidoublet Phi(1,2,2,0)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "298895010166.745905412024487175",
@@ -965,6 +1019,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1008,6 +1063,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1051,6 +1107,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1094,6 +1151,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1137,6 +1195,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1180,6 +1239,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1223,6 +1283,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1266,6 +1327,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1309,6 +1371,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -1352,6 +1415,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -1395,6 +1459,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -1438,6 +1503,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -1481,6 +1547,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "298895010166.745905412024487175",
@@ -1524,6 +1591,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "298895010166.745905412024487175",
@@ -1567,6 +1635,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "298895010166.745905412024487175",
@@ -1610,6 +1679,7 @@
           "lr_description": "Senjanovic-Mohapatra (1975) D-parity LR: Phi(1,2,2,0) + chi_L(1,2,1,1) + chi_R(1,1,2,1)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "298895010166.745905412024487175",
@@ -1653,6 +1723,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1696,6 +1767,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1739,6 +1811,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1782,6 +1855,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_TypeB_Markov_sq",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "2684543296.30846242424812764076",
@@ -1825,6 +1899,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1868,6 +1943,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1911,6 +1987,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1954,6 +2031,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k12_neutrino",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "3734884383.37582445597757722083",
@@ -1997,6 +2075,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -2040,6 +2119,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -2083,6 +2163,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -2126,6 +2207,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k14_7hop",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "69359320647.3932434776468988380",
@@ -2169,6 +2251,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k20_lcm45",
           "MR_GeV": "298895010166.745905412024487175",
@@ -2212,6 +2295,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Sweedler_k21",
           "MR_GeV": "298895010166.745905412024487175",
@@ -2255,6 +2339,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Lambda_EWB_cubic",
           "MR_GeV": "298895010166.745905412024487175",
@@ -2298,6 +2383,7 @@
           "lr_description": "Mohapatra-Senjanovic (1980) D-parity seesaw LR: Phi(1,2,2,0) + Delta_L(1,3,1,2) + Delta_R(1,1,3,2)",
           "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
           "k_H": 2,
+          "k_H_label": "display row (k_H = 2, not selected)",
           "mr_scale_id": "MR_Sweedler_k15_color_bring",
           "mu_scale_id": "MU_Seesaw_Sweedler12",
           "MR_GeV": "298895010166.745905412024487175",
@@ -2334,6 +2420,918 @@
             "alpha_s_MZ_1loop": "-0.000962340428323035083183811278453",
             "sin2_thetaW_MZ_2loop_ll": "-0.000161629165741822377171437196940",
             "alpha_s_MZ_2loop_ll": "-0.00105124462373381863591174003697"
+          }
+        }
+      },
+      "kH_scan": {
+        "owner_tap": "Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe: \"Free integer, scan 1 to k_R\"",
+        "preregistration": "computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md (Amendment 1)",
+        "M_H2_formula": "M_Z(q_0) (q_0^2 - 1)^{-k_H}",
+        "selected": "none",
+        "comparison_to_data": "none (no PDG residual in this section; no assertion reads a measured value)",
+        "display_row": "display row (k_H = 2, not selected)",
+        "max_kH0_endpoint_residual": "4.8825194942153001272e-86",
+        "max_kR_endpoint_residual": "4.9003158005063686037e-86",
+        "max_display_row_residual": "4.9218505379024541765e-86",
+        "max_identity_residual": "3.0681834158110790957e-92",
+        "pairs": {
+          "triplet_seesaw_three_stage_kH_scan": {
+            "lr_model": "LR_Triplet_Seesaw_DParity",
+            "mr_scale_id": "MR_Sweedler_k14_7hop",
+            "mu_scale_id": "MU_Lambda_EWB_cubic",
+            "k_R": 14,
+            "k_H_range": "1..14",
+            "selected": "none (k_H free named integer; the table and its range are the result)",
+            "range_over_kH": {
+              "sin2_thetaW_MZ_1loop": {
+                "min": "0.230086924234719125247334409568",
+                "max": "0.231066910432615945313430689491"
+              },
+              "alpha_s_MZ_1loop": {
+                "min": "0.106254343992980215170602497773",
+                "max": "0.110698083864633250644157982999"
+              },
+              "sin2_thetaW_MZ_2loop_ll": {
+                "min": "0.231307637019227973711576845684",
+                "max": "0.232377619646199427338555182362"
+              },
+              "alpha_s_MZ_2loop_ll": {
+                "min": "0.110805181184313894624028601462",
+                "max": "0.115790782468185215015292395626"
+              }
+            },
+            "per_kH": {
+              "1": {
+                "k_H": 1,
+                "label": "scan row",
+                "M_H2_GeV": "392.396374972360762878327140583",
+                "L_mid": "3.02239914260171893509072469388",
+                "L_IR": "0.232492241738593764237748053376",
+                "inv_alpha_U_1loop": "43.33616498307647558885454002301777092930261047952646848129592100092375609650843481479",
+                "sin2_thetaW_MZ_1loop": "0.2310669104326159453134306894912146390891636907836858185109615364256505269597530295811",
+                "alpha_s_MZ_1loop": "0.1106980838646332506441579829985275254646227930332387680407351478173975794957736402217",
+                "sin2_thetaW_MZ_2loop_ll": "0.2323776196461994273385551823616261157373480510699562523954072719073407408671399693565",
+                "alpha_s_MZ_2loop_ll": "0.1157907824681852150152923956259477474210263962265890670010839866691375027803915574940",
+                "sm1_triangle_shift_1loop": "-1100.52656415778041681663253098",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-132.985562274475633143991886531"
+              },
+              "2": {
+                "k_H": 2,
+                "label": "display row (k_H = 2, not selected)",
+                "M_H2_GeV": "1690.98136187073489543357930541",
+                "L_mid": "2.78990690086312517085297664051",
+                "L_IR": "0.464984483477187528475496106751",
+                "inv_alpha_U_1loop": "43.36522651329379980938425852968973155103908039087181833111077343843494357741342226593",
+                "sin2_thetaW_MZ_1loop": "0.2309915268789315745391155910355885811116351368137180435937836888799116084485868293784",
+                "alpha_s_MZ_1loop": "0.1103431039520898077957412341728855660123653443599912880582616084489753610416426025336",
+                "sin2_thetaW_MZ_2loop_ll": "0.2322958640388768619453753132069065718622301134019599098765920293915257966675147534122",
+                "alpha_s_MZ_2loop_ll": "0.1154027435408079831434137545384989144411830255799071178315944392995555526659211832160",
+                "sm1_triangle_shift_1loop": "-1090.29690552128229119017161664",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-122.755903637977507517530972182"
+              },
+              "3": {
+                "k_H": 3,
+                "label": "scan row",
+                "M_H2_GeV": "7287.06519369760793959630653344",
+                "L_mid": "2.55741465912453140661522858713",
+                "L_IR": "0.697476725215781292713244160127",
+                "inv_alpha_U_1loop": "43.39428804351112402991397703636169217277555030221716818092562587594613105831840971707",
+                "sin2_thetaW_MZ_1loop": "0.2309161433252472037648004925799625231341065828437502686766058413341726899374206291757",
+                "alpha_s_MZ_1loop": "0.1099903934184184721696035906787838442888426104230837221671391256081878555806084616945",
+                "sin2_thetaW_MZ_2loop_ll": "0.2322135528008035732611773622295615688679644211867452463165447663448782454785790416387",
+                "alpha_s_MZ_2loop_ll": "0.1150115669456997046861747273371978504189804012713267485302628188322678328297198434030",
+                "sm1_triangle_shift_1loop": "-1080.06724688478416556371070229",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-112.526245001479381891070057834"
+              },
+              "4": {
+                "k_H": 4,
+                "label": "scan row",
+                "M_H2_GeV": "31402.6637635160552021075991977",
+                "L_mid": "2.32492241738593764237748053376",
+                "L_IR": "0.929968966954375056950992213503",
+                "inv_alpha_U_1loop": "43.42334957372844825044369554303365279451202021356251803074047831345731853922339716821",
+                "sin2_thetaW_MZ_1loop": "0.2308407597715628329904853941243364651565780288737824937594279937884337714262544289730",
+                "alpha_s_MZ_1loop": "0.1096399305708252532661598112284963594242014192375497497669509097898110004550881603900",
+                "sin2_thetaW_MZ_2loop_ll": "0.2321309870348565812897973784079259404166284550500629100637486302814612070420273745509",
+                "alpha_s_MZ_2loop_ll": "0.1146197435174967220319172696189691384181252372127481090918424875946944063067556974150",
+                "sm1_triangle_shift_1loop": "-1069.83758824828603993724978794",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-102.296586364981256264609143485"
+              },
+              "5": {
+                "k_H": 5,
+                "label": "scan row",
+                "M_H2_GeV": "135325.712784526757628132960896",
+                "L_mid": "2.09243017564734387813973248038",
+                "L_IR": "1.16246120869296882118874026688",
+                "inv_alpha_U_1loop": "43.45241110394577247097341404970561341624849012490786788055533075096850602012838461935",
+                "sin2_thetaW_MZ_1loop": "0.2307653762178784622161702956687104071790494749038147188422501462426948529150882287704",
+                "alpha_s_MZ_1loop": "0.1092916939921173698363769658568701140337463983707285403699171661232580404381081837612",
+                "sin2_thetaW_MZ_2loop_ll": "0.2320483288346958125423881779398059468147854065308672237693514071933537408291801782152",
+                "alpha_s_MZ_2loop_ll": "0.1142286295373756008691630120134408015108628608950581395835722406778176439373808358139",
+                "sm1_triangle_shift_1loop": "-1059.60792961178791431078887359",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-92.0669277284831306381482291368"
+              },
+              "6": {
+                "k_H": 6,
+                "label": "scan row",
+                "M_H2_GeV": "583168.634309186247939830289792",
+                "L_mid": "1.85993793390875011390198442701",
+                "L_IR": "1.39495345043156258542648832025",
+                "inv_alpha_U_1loop": "43.48147263416309669150313255637757403798496003625321773037018318847969350103337207049",
+                "sin2_thetaW_MZ_1loop": "0.2306899926641940914418551972130843492015209209338469439250722986969559344039220285677",
+                "alpha_s_MZ_1loop": "0.1089456625363403068177861571438112902822274537884476458757295510717975227700956577921",
+                "sin2_thetaW_MZ_2loop_ll": "0.2319656692999616500855693544817955652154322534332218546639122202391920377791430775976",
+                "alpha_s_MZ_2loop_ll": "0.1138389998246397856815839862558863756196526982079999599194653696185323053648604592826",
+                "sm1_triangle_shift_1loop": "-1049.37827097528978868432795924",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-81.8372690919850050116873147882"
+              },
+              "7": {
+                "k_H": 7,
+                "label": "scan row",
+                "M_H2_GeV": "2513089.70811441420301026005683",
+                "L_mid": "1.62744569217015634966423637363",
+                "L_IR": "1.62744569217015634966423637363",
+                "inv_alpha_U_1loop": "43.51053416438042091203285106304953465972142994759856758018503562599088098193835952163",
+                "sin2_thetaW_MZ_1loop": "0.2306146091105097206675400987574582912239923669638791690078944511512170158927558283650",
+                "alpha_s_MZ_1loop": "0.1086018153244974924927071766825822426080044277493147746132018460870950691512833233785",
+                "sin2_thetaW_MZ_2loop_ll": "0.2318830609103165501316729301114815873157233758703296872953971073490932772805553625482",
+                "alpha_s_MZ_2loop_ll": "0.1134513113843755426927316920932186992531931498370196709410588145193966186116255645776",
+                "sm1_triangle_shift_1loop": "-1039.14861233879166305786704489",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-71.6076104554868793852264004397"
+              },
+              "8": {
+                "k_H": 8,
+                "label": "scan row",
+                "M_H2_GeV": "10829834.6472491448085830458983",
+                "L_mid": "1.39495345043156258542648832025",
+                "L_IR": "1.85993793390875011390198442701",
+                "inv_alpha_U_1loop": "43.53959569459774513256256956972149528145789985894391742999988806350206846284334697276",
+                "sin2_thetaW_MZ_1loop": "0.2305392255568253498932250003018322332464638129939113940907166036054780973815896281623",
+                "alpha_s_MZ_1loop": "0.1082601317403507762875405096097464859115001040968588664037131823515031475994981558659",
+                "sin2_thetaW_MZ_2loop_ll": "0.2318005340892087867388240948226441437468485847341560624598277213431561813646589503305",
+                "alpha_s_MZ_2loop_ll": "0.1130658385226077838781792799163710953348444110657326266335226369768023570232993302653",
+                "sm1_triangle_shift_1loop": "-1028.91895370229353743140613054",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-61.3779518189887537587654860912"
+              },
+              "9": {
+                "k_H": 9,
+                "label": "scan row",
+                "M_H2_GeV": "46669769.9282521291668409518608",
+                "L_mid": "1.16246120869296882118874026688",
+                "L_IR": "2.09243017564734387813973248038",
+                "inv_alpha_U_1loop": "43.56865722481506935309228807639345590319436977028926727981474050101325594374833442390",
+                "sin2_thetaW_MZ_1loop": "0.2304638420031409791189099018462061752689352590239436191735387560597391788704234279596",
+                "alpha_s_MZ_1loop": "0.1079205914262999332865461689291406112610811037881518608931085717476822797709297238373",
+                "sin2_thetaW_MZ_2loop_ll": "0.2317181061786100349296622757664322969119737954690825515894266117319304565430463469367",
+                "alpha_s_MZ_2loop_ll": "0.1126827462093346554880421982845271014951050226704822324095604882465979366889621094324",
+                "sm1_triangle_shift_1loop": "-1018.68929506579541180494521620",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-51.1482931824906281323045717427"
+              },
+              "10": {
+                "k_H": 10,
+                "label": "scan row",
+                "M_H2_GeV": "201117329.682335583585465230126",
+                "L_mid": "0.929968966954375056950992213503",
+                "L_IR": "2.32492241738593764237748053376",
+                "inv_alpha_U_1loop": "43.59771875503239357362200658306541652493083968163461712962959293852444342465332187504",
+                "sin2_thetaW_MZ_1loop": "0.2303884584494566083445948033905801172914067050539758442563609085140002603592572277569",
+                "alpha_s_MZ_1loop": "0.1075831742793394659034299180864111109230861137371536231124390513368293111422748770318",
+                "sin2_thetaW_MZ_2loop_ll": "0.2316357865326238701347775197338329552220956101303906622702462123924976424635001175627",
+                "alpha_s_MZ_2loop_ll": "0.1123021318329623668153915257663861174231728695100443698634863986057967185571131709878",
+                "sm1_triangle_shift_1loop": "-1008.45963642929728617848430185",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-40.9186345459925025058436573941"
+              },
+              "11": {
+                "k_H": 11,
+                "label": "scan row",
+                "M_H2_GeV": "866689087.191480871892763963881",
+                "L_mid": "0.697476725215781292713244160127",
+                "L_IR": "2.55741465912453140661522858713",
+                "inv_alpha_U_1loop": "43.62678028524971779415172508973737714666730959297996697944444537603563090555830932618",
+                "sin2_thetaW_MZ_1loop": "0.2303130748957722375702797049349540593138781510840080693391830609682613418480910275542",
+                "alpha_s_MZ_1loop": "0.1072478604470910162793347642770505102690627631898108562965155682399171083382068885059",
+                "sin2_thetaW_MZ_2loop_ll": "0.2315535795202406109337646862175981917534420071216271310122450112863141546873682915267",
+                "alpha_s_MZ_2loop_ll": "0.1119240499100516476948821824837186989228413578635126153155758469669155545774355456296",
+                "sm1_triangle_shift_1loop": "-998.229977792799160552023387498",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-30.6889759094943768793827430456"
+              },
+              "12": {
+                "k_H": 12,
+                "label": "scan row",
+                "M_H2_GeV": "3734884383.37582445597757722083",
+                "L_mid": "0.464984483477187528475496106751",
+                "L_IR": "2.78990690086312517085297664051",
+                "inv_alpha_U_1loop": "43.65584181546704201468144359640933776840377950432531682925929781354681838646329677732",
+                "sin2_thetaW_MZ_1loop": "0.2302376913420878667959646064793280013363495971140402944220052134225224233369248273515",
+                "alpha_s_MZ_1loop": "0.1069146303239097448951609152691021496482242843857092358096842507720415159336153575843",
+                "sin2_thetaW_MZ_2loop_ll": "0.2314714863517300497924611057118331059824019049242097196133407381872799568216028302116",
+                "alpha_s_MZ_2loop_ll": "0.1115485271943004276463162855428036962082101183938324416243015240785000388423156848827",
+                "sm1_triangle_shift_1loop": "-988.000319156301034925562473150",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-20.4593172729962512529218286971"
+              },
+              "13": {
+                "k_H": 13,
+                "label": "scan row",
+                "M_H2_GeV": "16095000575.5671038333696769725",
+                "L_mid": "0.232492241738593764237748053376",
+                "L_IR": "3.02239914260171893509072469388",
+                "inv_alpha_U_1loop": "43.68490334568436623521116210308129839014024941567066667907415025105800586736828422846",
+                "sin2_thetaW_MZ_1loop": "0.2301623077884034960216495080237019433588210431440725195048273658767835048257586271488",
+                "alpha_s_MZ_1loop": "0.1065834645470630716368647943490420396040466908987448935793299486410204351797897794531",
+                "sin2_thetaW_MZ_2loop_ll": "0.2313895062184561148057741538612242226392491662032593946605913281874425319454490991717",
+                "alpha_s_MZ_2loop_ll": "0.1111755721740416367809595409958888189060416284875039133679831882147575205562043612364",
+                "sm1_triangle_shift_1loop": "-977.770660519802909299101558801",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-10.2296586364981256264609143485"
+              },
+              "14": {
+                "k_H": 14,
+                "label": "scan row",
+                "M_H2_GeV": "69359320647.3932434776468988380",
+                "L_mid": "0.0",
+                "L_IR": "3.25489138434031269932847274726",
+                "inv_alpha_U_1loop": "43.71396487590169045574088060975325901187671932701601652888900268856919334827327167960",
+                "sin2_thetaW_MZ_1loop": "0.2300869242347191252473344095680758853812924891741047445876495183310445863145924269461",
+                "alpha_s_MZ_1loop": "0.1062543439929802151706024977730568496934300320633953098404287841443253023012288903638",
+                "sin2_thetaW_MZ_2loop_ll": "0.2313076370192279737115768456836051089214648759193146998837915400310408900612767597116",
+                "alpha_s_MZ_2loop_ll": "0.1108051811843138946240286014615137625549616972118433759008020821064342760213559254133",
+                "sm1_triangle_shift_1loop": "-967.541001883304783672640644453",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "0.0"
+              }
+            }
+          },
+          "triplet_seesaw_three_stage_kH_scan_k14_to_Sweedler_k21": {
+            "lr_model": "LR_Triplet_Seesaw_DParity",
+            "mr_scale_id": "MR_Sweedler_k14_7hop",
+            "mu_scale_id": "MU_Sweedler_k21",
+            "k_R": 14,
+            "k_H_range": "1..14",
+            "selected": "none (k_H free named integer; the table and its range are the result)",
+            "range_over_kH": {
+              "sin2_thetaW_MZ_1loop": {
+                "min": "0.230414344033376854863641162109",
+                "max": "0.231394330231273674929737442032"
+              },
+              "alpha_s_MZ_1loop": {
+                "min": "0.104848121128648748560871286720",
+                "max": "0.109172624433042194713781623185"
+              },
+              "sin2_thetaW_MZ_2loop_ll": {
+                "min": "0.231622555903314932833157650344",
+                "max": "0.232692023471012088363300020111"
+              },
+              "alpha_s_MZ_2loop_ll": {
+                "min": "0.109233776520322681498324993763",
+                "max": "0.114073082500362208461256684619"
+              }
+            },
+            "per_kH": {
+              "1": {
+                "k_H": 1,
+                "label": "scan row",
+                "M_H2_GeV": "392.396374972360762878327140583",
+                "L_mid": "3.02239914260171893509072469388",
+                "L_IR": "0.232492241738593764237748053376",
+                "inv_alpha_U_1loop": "43.33616498307647558885454002301777092930261047952646848129592100092375609650843481479",
+                "sin2_thetaW_MZ_1loop": "0.2313943302312736749297374420323595528081046872113887827762004253673602362283886138759",
+                "alpha_s_MZ_1loop": "0.1091726244330421947137816231849288913076204628703331780359731876890877681096278898389",
+                "sin2_thetaW_MZ_2loop_ll": "0.2326920234710120883633000201107437222177368557796447697184844194028754057762867238125",
+                "alpha_s_MZ_2loop_ll": "0.1140730825003622084612566846192991464511901591073743500024184871266966009100220731716",
+                "sm1_triangle_shift_1loop": "-1089.92362927052756674656287423",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-132.985562274475633143991886531"
+              },
+              "2": {
+                "k_H": 2,
+                "label": "display row (k_H = 2, not selected)",
+                "M_H2_GeV": "1690.98136187073489543357930541",
+                "L_mid": "2.78990690086312517085297664051",
+                "L_IR": "0.464984483477187528475496106751",
+                "inv_alpha_U_1loop": "43.36522651329379980938425852968973155103908039087181833111077343843494357741342226593",
+                "sin2_thetaW_MZ_1loop": "0.2313189466775893041554223435767334948305761332414210078590225778216213177172224136732",
+                "alpha_s_MZ_1loop": "0.1088273453543964722554843413530174509714764124549907217729456724511294460889284436232",
+                "sin2_thetaW_MZ_2loop_ll": "0.2326102696641804563760357450874182708674010423151655049562059236780004224523394696119",
+                "alpha_s_MZ_2loop_ll": "0.1136963702444820260555573858681603840374633068689288111201094155648528870251300552424",
+                "sm1_triangle_shift_1loop": "-1079.69397063402944112010195988",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-122.755903637977507517530972182"
+              },
+              "3": {
+                "k_H": 3,
+                "label": "scan row",
+                "M_H2_GeV": "7287.06519369760793959630653344",
+                "L_mid": "2.55741465912453140661522858713",
+                "L_IR": "0.697476725215781292713244160127",
+                "inv_alpha_U_1loop": "43.39428804351112402991397703636169217277555030221716818092562587594613105831840971707",
+                "sin2_thetaW_MZ_1loop": "0.2312435631239049333811072451211074368530475792714532329418447302758823992060562134705",
+                "alpha_s_MZ_1loop": "0.1084842434109647692274709779426120003779169752204526970965808875300319218983441161505",
+                "sin2_thetaW_MZ_2loop_ll": "0.2325279854352203200360155584560970507070800929997239293521208196662513365265595025589",
+                "alpha_s_MZ_2loop_ll": "0.1133167628442222407312923417429466477006300209836178879871641611798020122371870658304",
+                "sm1_triangle_shift_1loop": "-1069.46431199753131549364104553",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-112.526245001479381891070057834"
+              },
+              "4": {
+                "k_H": 4,
+                "label": "scan row",
+                "M_H2_GeV": "31402.6637635160552021075991977",
+                "L_mid": "2.32492241738593764237748053376",
+                "L_IR": "0.929968966954375056950992213503",
+                "inv_alpha_U_1loop": "43.42334957372844825044369554303365279451202021356251803074047831345731853922339716821",
+                "sin2_thetaW_MZ_1loop": "0.2311681795702205626067921466654813788755190253014854580246668827301434806948900132678",
+                "alpha_s_MZ_1loop": "0.1081432980757819169565645965009432803926014866616463386411799396489017383570500984645",
+                "sin2_thetaW_MZ_2loop_ll": "0.2324454585622144175974823231190997971079232307215892418536266977319619781322352188324",
+                "alpha_s_MZ_2loop_ll": "0.1129365772279489270261027975197869460028163275213523106503897181267832197068222736043",
+                "sm1_triangle_shift_1loop": "-1059.23465336103318986718013118",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-102.296586364981256264609143485"
+              },
+              "5": {
+                "k_H": 5,
+                "label": "scan row",
+                "M_H2_GeV": "135325.712784526757628132960896",
+                "L_mid": "2.09243017564734387813973248038",
+                "L_IR": "1.16246120869296882118874026688",
+                "inv_alpha_U_1loop": "43.45241110394577247097341404970561341624849012490786788055533075096850602012838461935",
+                "sin2_thetaW_MZ_1loop": "0.2310927960165361918324770482098553208979904713315176831074890351844045621837238130651",
+                "alpha_s_MZ_1loop": "0.1078044890791236705062909865094142307281595321077094158412234571388992019610426070063",
+                "sin2_thetaW_MZ_2loop_ll": "0.2323628447826218592160604760976705289709710574019574646458002547012884677513047555666",
+                "alpha_s_MZ_2loop_ll": "0.1125570825379179138645068922356082347592558218191979025920993095863567428217237260378",
+                "sm1_triangle_shift_1loop": "-1049.00499472453506424071921683",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-92.0669277284831306381482291368"
+              },
+              "6": {
+                "k_H": 6,
+                "label": "scan row",
+                "M_H2_GeV": "583168.634309186247939830289792",
+                "L_mid": "1.85993793390875011390198442701",
+                "L_IR": "1.39495345043156258542648832025",
+                "inv_alpha_U_1loop": "43.48147263416309669150313255637757403798496003625321773037018318847969350103337207049",
+                "sin2_thetaW_MZ_1loop": "0.2310174124628518210581619497542292629204619173615499081903111876386656436725576128624",
+                "alpha_s_MZ_1loop": "0.1074677964044896619203811315303381929122203597345693535684483272076121463865975017360",
+                "sin2_thetaW_MZ_2loop_ll": "0.2322802319836315127667645208541534932120983675744809574747981578736865625845447855677",
+                "alpha_s_MZ_2loop_ll": "0.1121790075274510585769876554170820616155930451599994432615528494438006738992665652299",
+                "sm1_triangle_shift_1loop": "-1038.77533608803693861425830248",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-81.8372690919850050116873147882"
+              },
+              "7": {
+                "k_H": 7,
+                "label": "scan row",
+                "M_H2_GeV": "2513089.70811441420301026005683",
+                "L_mid": "1.62744569217015634966423637363",
+                "L_IR": "1.62744569217015634966423637363",
+                "inv_alpha_U_1loop": "43.51053416438042091203285106304953465972142994759856758018503562599088098193835952163",
+                "sin2_thetaW_MZ_1loop": "0.2309420289091674502838468512986032049429333633915821332731333400929267251613914126598",
+                "alpha_s_MZ_1loop": "0.1071332002846613948257987516827121412125626830268141872525370289806060432337266098995",
+                "sin2_thetaW_MZ_2loop_ll": "0.2321976709595566173438801432357214327103866779368370936493642368170414309417640686599",
+                "alpha_s_MZ_2loop_ll": "0.1118027840538732420638955844350507424793372767297267701909807634656328829808649964663",
+                "sm1_triangle_shift_1loop": "-1028.54567745153881298779738813",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-71.6076104554868793852264004397"
+              },
+              "8": {
+                "k_H": 8,
+                "label": "scan row",
+                "M_H2_GeV": "10829834.6472491448085830458983",
+                "L_mid": "1.39495345043156258542648832025",
+                "L_IR": "1.85993793390875011390198442701",
+                "inv_alpha_U_1loop": "43.53959569459774513256256956972149528145789985894391742999988806350206846284334697276",
+                "sin2_thetaW_MZ_1loop": "0.2308666453554830795095317528429771469654048094216143583559554925471878066502252124571",
+                "alpha_s_MZ_1loop": "0.1068006811978336500063010764374980423755577039969588157973932568309378420104492397652",
+                "sin2_thetaW_MZ_2loop_ll": "0.2321151912331891727007750480544510038041924419266323735644909756862574841173817496225",
+                "alpha_s_MZ_2loop_ll": "0.1114286725467182681579813118089778769911620023971881330819477922320241758925520130096",
+                "sm1_triangle_shift_1loop": "-1018.31601881504068736133647379",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-61.3779518189887537587654860912"
+              },
+              "9": {
+                "k_H": 9,
+                "label": "scan row",
+                "M_H2_GeV": "46669769.9282521291668409518608",
+                "L_mid": "1.16246120869296882118874026688",
+                "L_IR": "2.09243017564734387813973248038",
+                "inv_alpha_U_1loop": "43.56865722481506935309228807639345590319436977028926727981474050101325594374833442390",
+                "sin2_thetaW_MZ_1loop": "0.2307912618017987087352166543873510889878762554516465834387776450014488881390590122544",
+                "alpha_s_MZ_1loop": "0.1064702198638177119153750674704447900609213022399696122997792508887372355688505046650",
+                "sin2_thetaW_MZ_2loop_ll": "0.2320328096666281744487094633025945072027298699624740739601992576750954049242311558645",
+                "alpha_s_MZ_2loop_ll": "0.1110568304450346536429619532857235266545660009464724554088899642228913604584820408567",
+                "sm1_triangle_shift_1loop": "-1008.08636017854256173487555944",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-51.1482931824906281323045717427"
+              },
+              "10": {
+                "k_H": 10,
+                "label": "scan row",
+                "M_H2_GeV": "201117329.682335583585465230126",
+                "L_mid": "0.929968966954375056950992213503",
+                "L_IR": "2.32492241738593764237748053376",
+                "inv_alpha_U_1loop": "43.59771875503239357362200658306541652493083968163461712962959293852444342465332187504",
+                "sin2_thetaW_MZ_1loop": "0.2307158782481143379609015559317250310103477014816788085215997974557099696278928120517",
+                "alpha_s_MZ_1loop": "0.1061417972403148653348197646295481035500907898271442542964303038321636015461856608582",
+                "sin2_thetaW_MZ_2loop_ll": "0.2319505353669644132506939935437087598934629331318825079520604422894700863276218228478",
+                "alpha_s_MZ_2loop_ll": "0.1106873513021415493519541355161927369633941455326164405741284410421016613151084848852",
+                "sm1_triangle_shift_1loop": "-997.856701542044436108414645088",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-40.9186345459925025058436573941"
+              },
+              "11": {
+                "k_H": 11,
+                "label": "scan row",
+                "M_H2_GeV": "866689087.191480871892763963881",
+                "L_mid": "0.697476725215781292713244160127",
+                "L_IR": "2.55741465912453140661522858713",
+                "inv_alpha_U_1loop": "43.62678028524971779415172508973737714666730959297996697944444537603563090555830932618",
+                "sin2_thetaW_MZ_1loop": "0.2306404946944299671865864574760989730328191475117110336044219499099710511167266118490",
+                "alpha_s_MZ_1loop": "0.1058153945192586495367225057185886340221152327312869632558971961449386939093770122590",
+                "sin2_thetaW_MZ_2loop_ll": "0.2318683725878268797280921205289935088423176020646930673605445818406766564055987136936",
+                "alpha_s_MZ_2loop_ll": "0.1103202880079449371436980264184812186975084737819196270234430247198838623658399068450",
+                "sm1_triangle_shift_1loop": "-987.627042905546310481953730740",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-30.6889759094943768793827430456"
+              },
+              "12": {
+                "k_H": 12,
+                "label": "scan row",
+                "M_H2_GeV": "3734884383.37582445597757722083",
+                "L_mid": "0.464984483477187528475496106751",
+                "L_IR": "2.78990690086312517085297664051",
+                "inv_alpha_U_1loop": "43.65584181546704201468144359640933776840377950432531682925929781354681838646329677732",
+                "sin2_thetaW_MZ_1loop": "0.2305651111407455964122713590204729150552905935417432586872441023642321326055604116463",
+                "alpha_s_MZ_1loop": "0.1054909931232243944053948064489999893237817313614347297695621318912029579227764621882",
+                "sin2_thetaW_MZ_2loop_ll": "0.2317863224993924768025345824189741764315717768865473424306117993613044480691482826438",
+                "alpha_s_MZ_2loop_ll": "0.1099556670330390034868643303216261949655998866542266249288116431844304258406042553969",
+                "sm1_triangle_shift_1loop": "-977.397384269048184855492816391",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-20.4593172729962512529218286971"
+              },
+              "13": {
+                "k_H": 13,
+                "label": "scan row",
+                "M_H2_GeV": "16095000575.5671038333696769725",
+                "L_mid": "0.232492241738593764237748053376",
+                "L_IR": "3.02239914260171893509072469388",
+                "inv_alpha_U_1loop": "43.68490334568436623521116210308129839014024941567066667907415025105800586736828422846",
+                "sin2_thetaW_MZ_1loop": "0.2304897275870612256379562605648468570777620395717754837700662548184932140943942114436",
+                "alpha_s_MZ_1loop": "0.1051685747019045990541657274297329769489280263089795414267237663134706396346738975985",
+                "sin2_thetaW_MZ_2loop_ll": "0.2317043842959332167402099352086041154469580563748473210196258562408928881148967189937",
+                "alpha_s_MZ_2loop_ll": "0.1095934974084634670494594024072010714099179830694345628039720478880829910400605262041",
+                "sm1_triangle_shift_1loop": "-967.167725632550059229031902043",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-10.2296586364981256264609143485"
+              },
+              "14": {
+                "k_H": 14,
+                "label": "scan row",
+                "M_H2_GeV": "69359320647.3932434776468988380",
+                "L_mid": "0.0",
+                "L_IR": "3.25489138434031269932847274726",
+                "inv_alpha_U_1loop": "43.71396487590169045574088060975325901187671932701601652888900268856919334827327167960",
+                "sin2_thetaW_MZ_1loop": "0.2304143440333768548636411621092207991002334856018077088528884072727542955832280112409",
+                "alpha_s_MZ_1loop": "0.1048481211286487485608712867203377261133306638979209963968053174629751654278220924576",
+                "sin2_thetaW_MZ_2loop_ll": "0.2316225559033149328331576503435619665594977496193742103764716213858789302810211037721",
+                "alpha_s_MZ_2loop_ll": "0.1092337765203226814983249937626847511932898085245818216060439275032591387817890898429",
+                "sm1_triangle_shift_1loop": "-956.938066996051933602570987694",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "0.0"
+              }
+            }
+          },
+          "doublet_lr_three_stage_kH_scan_k15_to_Seesaw_k12": {
+            "lr_model": "LR_Doublet_DParity",
+            "mr_scale_id": "MR_Sweedler_k15_color_bring",
+            "mu_scale_id": "MU_Seesaw_Sweedler12",
+            "k_R": 15,
+            "k_H_range": "1..15",
+            "selected": "none (k_H free named integer; the table and its range are the result)",
+            "range_over_kH": {
+              "sin2_thetaW_MZ_1loop": {
+                "min": "0.229728196929139634112567405474",
+                "max": "0.230783566680720824952978783853"
+              },
+              "alpha_s_MZ_1loop": {
+                "min": "0.102860043785171314394963302932",
+                "max": "0.107352732426334496663421311284"
+              },
+              "sin2_thetaW_MZ_2loop_ll": {
+                "min": "0.230846587667618491429720087668",
+                "max": "0.231999143885513337804176965713"
+              },
+              "alpha_s_MZ_2loop_ll": {
+                "min": "0.107097961132661206220225370882",
+                "max": "0.112116844783064822190684166358"
+              }
+            },
+            "per_kH": {
+              "1": {
+                "k_H": 1,
+                "label": "scan row",
+                "M_H2_GeV": "392.396374972360762878327140583",
+                "L_mid": "3.25489138434031269932847274726",
+                "L_IR": "0.232492241738593764237748053376",
+                "inv_alpha_U_1loop": "44.53086905903132389305779439171181046742564084138736283820975607161165409860457580168",
+                "sin2_thetaW_MZ_1loop": "0.2307835666807208249529787838526309647403026836968891846700229936152298704512588749995",
+                "alpha_s_MZ_1loop": "0.1073527324263344966634213112836153905431209559029778012208583063601615770389593993423",
+                "sin2_thetaW_MZ_2loop_ll": "0.2319991438855133378041769657131544565389317161192008686124427322750389731646281438197",
+                "alpha_s_MZ_2loop_ll": "0.1121168447830648221906841663579658831545741796658277137445785992144052525926784374834",
+                "sm1_triangle_shift_1loop": "-1024.52085333029769954014225312",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-143.215220910973758770452800879"
+              },
+              "2": {
+                "k_H": 2,
+                "label": "display row (k_H = 2, not selected)",
+                "M_H2_GeV": "1690.98136187073489543357930541",
+                "L_mid": "3.02239914260171893509072469388",
+                "L_IR": "0.464984483477187528475496106751",
+                "inv_alpha_U_1loop": "44.55993058924864811358751289838377108916211075273271268802460850912284157950956325282",
+                "sin2_thetaW_MZ_1loop": "0.2307081831270364541786636853970049067627741297269214097528451460694909519400926747968",
+                "alpha_s_MZ_1loop": "0.1070188513029126911238387079451000529914324531177965705680349362282522113948129753864",
+                "sin2_thetaW_MZ_2loop_ll": "0.2319172854285238575438303121636995605867869064379131501505366640929518689390885018719",
+                "alpha_s_MZ_2loop_ll": "0.1117533195852960818022583632507039909917450834657207112492298579596278040486208764948",
+                "sm1_triangle_shift_1loop": "-1014.29119469379957391368133877",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-132.985562274475633143991886531"
+              },
+              "3": {
+                "k_H": 3,
+                "label": "scan row",
+                "M_H2_GeV": "7287.06519369760793959630653344",
+                "L_mid": "2.78990690086312517085297664051",
+                "L_IR": "0.697476725215781292713244160127",
+                "inv_alpha_U_1loop": "44.58899211946597233411723140505573171089858066407806253783946094663402906041455070396",
+                "sin2_thetaW_MZ_1loop": "0.2306327995733520834043485869413788487852455757569536348356672985237520334289264745942",
+                "alpha_s_MZ_1loop": "0.1066870405687603169140208018714275109947673930061184114989061993080794780589536468599",
+                "sin2_thetaW_MZ_2loop_ll": "0.2318349072731945072150952524806132330321103017314910725196759609784068948643214231669",
+                "alpha_s_MZ_2loop_ll": "0.1113870316715027560922600705274774524767685208493899001991680129434802160652097321759",
+                "sm1_triangle_shift_1loop": "-1004.06153605730144828722042442",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-122.755903637977507517530972182"
+              },
+              "4": {
+                "k_H": 4,
+                "label": "scan row",
+                "M_H2_GeV": "31402.6637635160552021075991977",
+                "L_mid": "2.55741465912453140661522858713",
+                "L_IR": "0.929968966954375056950992213503",
+                "inv_alpha_U_1loop": "44.61805364968329655464694991172769233263505057542341238765431338414521654131953815510",
+                "sin2_thetaW_MZ_1loop": "0.2305574160196677126300334884857527908077170217869858599184894509780131149177602743915",
+                "alpha_s_MZ_1loop": "0.1063572810257456503372692376021670897955085904004246090151108879906854423088728713458",
+                "sin2_thetaW_MZ_2loop_ll": "0.2317522891824561953183452459394285858206952698316372664364198160730653641315179499920",
+                "alpha_s_MZ_2loop_ll": "0.1110201502807559612734439662898919434168883331281280199748874695210581583972766165946",
+                "sm1_triangle_shift_1loop": "-993.831877420803322660759510074",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-112.526245001479381891070057834"
+              },
+              "5": {
+                "k_H": 5,
+                "label": "scan row",
+                "M_H2_GeV": "135325.712784526757628132960896",
+                "L_mid": "2.32492241738593764237748053376",
+                "L_IR": "1.16246120869296882118874026688",
+                "inv_alpha_U_1loop": "44.64711517990062077517666841839965295437152048676876223746916582165640402222452560624",
+                "sin2_thetaW_MZ_1loop": "0.2304820324659833418557183900301267328301884678170180850013116034322741964065940741888",
+                "alpha_s_MZ_1loop": "0.1060295537123640070899286412390649407722467153409398606591627395852789901111420671180",
+                "sin2_thetaW_MZ_2loop_ll": "0.2316695838347277436298123221546512871514059522517110134303652742743073027927027327125",
+                "alpha_s_MZ_2loop_ll": "0.1106538749603882199867767194359065913464995638521937437488281741607061458318602182405",
+                "sm1_triangle_shift_1loop": "-983.602218784305197034298595726",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-102.296586364981256264609143485"
+              },
+              "6": {
+                "k_H": 6,
+                "label": "scan row",
+                "M_H2_GeV": "583168.634309186247939830289792",
+                "L_mid": "2.09243017564734387813973248038",
+                "L_IR": "1.39495345043156258542648832025",
+                "inv_alpha_U_1loop": "44.67617671011794499570638692507161357610799039811411208728401825916759150312951305738",
+                "sin2_thetaW_MZ_1loop": "0.2304066489122989710814032915745006748526599138470503100841337558865352778954278739861",
+                "alpha_s_MZ_1loop": "0.1057038399001032511036776005906384045070520137663843172084936617259266398377346006568",
+                "sin2_thetaW_MZ_2loop_ll": "0.2315868780385618325624436246226225952392914332243165072895287237257368489470953594697",
+                "alpha_s_MZ_2loop_ll": "0.1102889006602882533565378599248473232115052177126160914148671480851766327806593616238",
+                "sm1_triangle_shift_1loop": "-973.372560147807071407837681377",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-92.0669277284831306381482291368"
+              },
+              "7": {
+                "k_H": 7,
+                "label": "scan row",
+                "M_H2_GeV": "2513089.70811441420301026005683",
+                "L_mid": "1.85993793390875011390198442701",
+                "L_IR": "1.62744569217015634966423637363",
+                "inv_alpha_U_1loop": "44.70523824033526921623610543174357419784446030945946193709887069667877898403450050851",
+                "sin2_thetaW_MZ_1loop": "0.2303312653586146003070881931188746168751313598770825351669559083407963593842616737834",
+                "alpha_s_MZ_1loop": "0.1053801210898760873279943803529765039970788840849717036251477087898791643326273705270",
+                "sin2_thetaW_MZ_2loop_ll": "0.2315042223278143917894460080056285453377062358929883601388479801721259187048729557130",
+                "alpha_s_MZ_2loop_ll": "0.1099256429585078320065113930674406867673388476773697230502927319823046970518524317784",
+                "sm1_triangle_shift_1loop": "-963.142901511308945781376767029",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-81.8372690919850050116873147882"
+              },
+              "8": {
+                "k_H": 8,
+                "label": "scan row",
+                "M_H2_GeV": "10829834.6472491448085830458983",
+                "L_mid": "1.62744569217015634966423637363",
+                "L_IR": "1.85993793390875011390198442701",
+                "inv_alpha_U_1loop": "44.73429977055259343676582393841553481958093022080481178691372313418996646493948795965",
+                "sin2_thetaW_MZ_1loop": "0.2302558818049302295327730946632485588976028059071147602497780607950574408730954735807",
+                "alpha_s_MZ_1loop": "0.1050583790085177111396966059461523151157980814385112461969519756236435335776570312610",
+                "sin2_thetaW_MZ_2loop_ll": "0.2314216462992334025248232431715019572868698640888663268900834146985115591200461079267",
+                "alpha_s_MZ_2loop_ll": "0.1095643550048507743958915575961814208457271111847843007277901822026744937616673828753",
+                "sm1_triangle_shift_1loop": "-952.913242874810820154915852680",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-71.6076104554868793852264004397"
+              },
+              "9": {
+                "k_H": 9,
+                "label": "scan row",
+                "M_H2_GeV": "46669769.9282521291668409518608",
+                "L_mid": "1.39495345043156258542648832025",
+                "L_IR": "2.09243017564734387813973248038",
+                "inv_alpha_U_1loop": "44.76336130076991765729554244508749544131740013215016163672857557170115394584447541079",
+                "sin2_thetaW_MZ_1loop": "0.2301804982512458587584579962076225009200742519371469853326002132493185223619292733780",
+                "alpha_s_MZ_1loop": "0.1047385956053474218228282768606199448964972916786681813891032329089580730456913396870",
+                "sin2_thetaW_MZ_2loop_ll": "0.2313391670139047592372458866691194435449607822172130755958925940137855724032167983201",
+                "alpha_s_MZ_2loop_ll": "0.1092051917330243554078568878019655195020000989172135270446383560119839342205978203270",
+                "sm1_triangle_shift_1loop": "-942.683584238312694528454938332",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-61.3779518189887537587654860912"
+              },
+              "10": {
+                "k_H": 10,
+                "label": "scan row",
+                "M_H2_GeV": "201117329.682335583585465230126",
+                "L_mid": "1.16246120869296882118874026688",
+                "L_IR": "2.32492241738593764237748053376",
+                "inv_alpha_U_1loop": "44.79242283098724187782526095175945606305387004349551148654342800921234142674946286193",
+                "sin2_thetaW_MZ_1loop": "0.2301051146975614879841428977519964429425456979671792104154223657035796038507630731753",
+                "alpha_s_MZ_1loop": "0.1044207530487928413692879561168887152355333411974672725289339656499751469322666431048",
+                "sin2_thetaW_MZ_2loop_ll": "0.2312567938110611470330118420159763563028055485746119241339567878468738724766643707043",
+                "alpha_s_MZ_2loop_ll": "0.1088482467700646262493586571541313110169135390278592652053262601241002106686268629396",
+                "sm1_triangle_shift_1loop": "-932.453925601814568901994023983",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-51.1482931824906281323045717427"
+              },
+              "11": {
+                "k_H": 11,
+                "label": "scan row",
+                "M_H2_GeV": "866689087.191480871892763963881",
+                "L_mid": "0.929968966954375056950992213503",
+                "L_IR": "2.55741465912453140661522858713",
+                "inv_alpha_U_1loop": "44.82148436120456609835497945843141668479033995484086133635828044672352890765445031307",
+                "sin2_thetaW_MZ_1loop": "0.2300297311438771172098277992963703849650171439972114354982445181578406853395968729726",
+                "alpha_s_MZ_1loop": "0.1041048337230754127371779808571632812704739089491700974792936597263116151890164827736",
+                "sin2_thetaW_MZ_2loop_ll": "0.2311745311701246969246427222824133233089289843041531241646449572720352345435095759913",
+                "alpha_s_MZ_2loop_ll": "0.1084935744753305425340382684016670988366670315213569407238167354828188036937011716147",
+                "sm1_triangle_shift_1loop": "-922.224266965316443275533109635",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-40.9186345459925025058436573941"
+              },
+              "12": {
+                "k_H": 12,
+                "label": "scan row",
+                "M_H2_GeV": "3734884383.37582445597757722083",
+                "L_mid": "0.697476725215781292713244160127",
+                "L_IR": "2.78990690086312517085297664051",
+                "inv_alpha_U_1loop": "44.85054589142189031888469796510337730652680986618621118617313288423471638855943776421",
+                "sin2_thetaW_MZ_1loop": "0.2299543475901927464355127008407443269874885900272436605810666706121017668284306727699",
+                "alpha_s_MZ_1loop": "0.1037908202249558836976723165540461591968295616266337121119857802695777876694544405387",
+                "sin2_thetaW_MZ_2loop_ll": "0.2310923804651021668004788077926130814698708372793235681917783347827170939439359716704",
+                "alpha_s_MZ_2loop_ll": "0.1081412035288086742221413547928658565453609606362426746414712945614303587010115934847",
+                "sm1_triangle_shift_1loop": "-911.994608328818317649072195286",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-30.6889759094943768793827430456"
+              },
+              "13": {
+                "k_H": 13,
+                "label": "scan row",
+                "M_H2_GeV": "16095000575.5671038333696769725",
+                "L_mid": "0.464984483477187528475496106751",
+                "L_IR": "3.02239914260171893509072469388",
+                "inv_alpha_U_1loop": "44.87960742163921453941441647177533792826327977753156103598798532174590386946442521535",
+                "sin2_thetaW_MZ_1loop": "0.2298789640365083756611976023851182690099600360572758856638888230663628483172644725673",
+                "alpha_s_MZ_1loop": "0.1034786953605385135290979993074681810394382100101605806712181795509740107816062175344",
+                "sin2_thetaW_MZ_2loop_ll": "0.2310103410674565850767557688451440690723412586100155345955541507427597784840161967708",
+                "alpha_s_MZ_2loop_ll": "0.1077911455402689149164910972595863911239464510695819433455713767791452421969982766183",
+                "sm1_triangle_shift_1loop": "-901.764949692320192022611280938",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-20.4593172729962512529218286971"
+              },
+              "14": {
+                "k_H": 14,
+                "label": "scan row",
+                "M_H2_GeV": "69359320647.3932434776468988380",
+                "L_mid": "0.232492241738593764237748053376",
+                "L_IR": "3.25489138434031269932847274726",
+                "inv_alpha_U_1loop": "44.90866895185653875994413497844729854999974968887691088580283775925709135036941266649",
+                "sin2_thetaW_MZ_1loop": "0.2298035804828240048868825039294922110324314820873081107467109755206239298060982723646",
+                "alpha_s_MZ_1loop": "0.1031684421421327701048642883143674525372396427323232581113034802753171707722385382807",
+                "sin2_thetaW_MZ_2loop_ll": "0.2309284110538205932032759318603625097088553007476218744856596348182085719156231278661",
+                "alpha_s_MZ_2loop_ll": "0.1074434006321209835495298980319533099161318978953910377032734910418650628897907413820",
+                "sm1_triangle_shift_1loop": "-891.535291055822066396150366589",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "-10.2296586364981256264609143485"
+              },
+              "15": {
+                "k_H": 15,
+                "label": "scan row",
+                "M_H2_GeV": "298895010166.745905412024487175",
+                "L_mid": "0.0",
+                "L_IR": "3.48738362607890646356622080064",
+                "inv_alpha_U_1loop": "44.93773048207386298047385348511925917173621960022226073561769019676827883127440011762",
+                "sin2_thetaW_MZ_1loop": "0.2297281969291396341125674054738661530549029281173403358295331279748850112949320721619",
+                "alpha_s_MZ_1loop": "0.1028600437851713143949633029316470310648217562888187337758366850013872523284518933450",
+                "sin2_thetaW_MZ_2loop_ll": "0.2308465876676184914297200876679487354109407779457753649697315871402629560401062727147",
+                "alpha_s_MZ_2loop_ll": "0.1070979611326612062202253708818226217401578590273679251463371223093055779966903733357",
+                "sm1_triangle_shift_1loop": "-881.305632419323940769689452241",
+                "sm1_triangle_higgs_term_minus1320_t_mid": "0.0"
+              }
+            }
+          }
+        },
+        "triplet_seesaw_span_by_kH": {
+          "1": {
+            "k_H": 1,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224778195917926056803275160331",
+              "max": "0.244341786909398015916543722576"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0890277832858135787954564218848",
+              "max": "0.136371484535501058551036847803"
+            }
+          },
+          "2": {
+            "k_H": 2,
+            "label": "display row (k_H = 2, not selected)",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224702812364241686028960061876",
+              "max": "0.244266403355713645142228624120"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0887970101614014530811902675161",
+              "max": "0.135836222591197959646737574676"
+            }
+          },
+          "3": {
+            "k_H": 3,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224627428810557315254644963420",
+              "max": "0.244191019802029274367913525664"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0885657173063437564591952551347",
+              "max": "0.135293468105139252282337702149"
+            }
+          },
+          "4": {
+            "k_H": 4,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224552045256872944480329864965",
+              "max": "0.244115636248344903593598427209"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0883345508652540932400988944376",
+              "max": "0.134748737093748953310109712385"
+            }
+          },
+          "5": {
+            "k_H": 5,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224476661703188573706014766509",
+              "max": "0.244040252694660532819283328753"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0881038973618224711864612231083",
+              "max": "0.134204845232088758986534588894"
+            }
+          },
+          "6": {
+            "k_H": 6,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224401278149504202931699668053",
+              "max": "0.243964869140976162044968230298"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0878739958471169972053457566500",
+              "max": "0.133663316335967193735714570156"
+            }
+          },
+          "7": {
+            "k_H": 7,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224325894595819832157384569598",
+              "max": "0.243889485587291791270653131842"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0876449976349878208308810151417",
+              "max": "0.133125006255597740252366398223"
+            }
+          },
+          "8": {
+            "k_H": 8,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224250511042135461383069471142",
+              "max": "0.243814102033607420496338033386"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0874169998352501383049761228025",
+              "max": "0.132590404371294228541374324698"
+            }
+          },
+          "9": {
+            "k_H": 9,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224175127488451090608754372686",
+              "max": "0.243738718479923049722022934931"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0871900650125852762869047710114",
+              "max": "0.132059789516949048839260387312"
+            }
+          },
+          "10": {
+            "k_H": 10,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224099743934766719834439274231",
+              "max": "0.243663334926238678947707836475"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0869642331388735127062063842072",
+              "max": "0.131533315112249565968203553975"
+            }
+          },
+          "11": {
+            "k_H": 11,
+            "label": "scan row",
+            "rows_used": 16,
+            "not_applicable_rows": 0,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.224024360381082349060124175775",
+              "max": "0.243587951372554308173392738019"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0867395290882250313597804341549",
+              "max": "0.131011057742802437551979817189"
+            }
+          },
+          "12": {
+            "k_H": 12,
+            "label": "scan row",
+            "rows_used": 12,
+            "not_applicable_rows": 4,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.223948976827397978285809077320",
+              "max": "0.242626479730244920302687111921"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0871232814616818423935216855796",
+              "max": "0.130493045911090132715336291192"
+            }
+          },
+          "13": {
+            "k_H": 13,
+            "label": "scan row",
+            "rows_used": 8,
+            "not_applicable_rows": 8,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.223873593273713607511493978864",
+              "max": "0.234711206593385988999601774080"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0926401133028524850890374287649",
+              "max": "0.129979277575955005582534503966"
+            }
+          },
+          "14": {
+            "k_H": 14,
+            "label": "scan row",
+            "rows_used": 8,
+            "not_applicable_rows": 8,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.223798209720029236737178880408",
+              "max": "0.234635823039701618225286675624"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0923846342511263183146952735788",
+              "max": "0.129469731126958593985889751284"
+            }
+          },
+          "15": {
+            "k_H": 15,
+            "label": "scan row",
+            "rows_used": 4,
+            "not_applicable_rows": 12,
+            "sin2_thetaW_MZ_1loop": {
+              "min": "0.223722826166344865962863781953",
+              "max": "0.230640494694429967186586457476"
+            },
+            "alpha_s_MZ_2loop_ll": {
+              "min": "0.0952635442376342934227227365739",
+              "max": "0.128964372397423199599654028428"
+            }
           }
         }
       }
