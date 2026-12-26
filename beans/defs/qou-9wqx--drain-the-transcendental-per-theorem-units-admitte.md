@@ -1,7 +1,7 @@
 ---
 # qou-9wqx
 title: Drain the transcendental per-theorem units admitted from origin/main
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -77,3 +77,7 @@ Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyr
 
 ## 2026-12-24 07:30Z
 On main, 37 of 38 files are already at 0. The last one, PLSampleGeom (2), is at 0 in litlfred/qou#18765, which is with the merge steward. Close when it merges.
+
+## 2026-12-26
+
+PR #18765 merged on 2026-12-24. On main `python3 scripts/transcendental-per-theorem-audit.py --check` reports debt 2820 against the baseline 2820, grew 0. Completed.

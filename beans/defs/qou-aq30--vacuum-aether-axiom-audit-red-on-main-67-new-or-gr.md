@@ -28,3 +28,7 @@ First half landed: PR #18559 merged 2026-12-24 (restatements in ExactJetRemainde
 ## 2026-12-24 (thread 'Prove cited formal-group results in Lean')
 
 PR #18579 merged 07:31Z. On main a63cb6210b `--check` still reports 8 findings, all from pull requests merged since the count: Fig8WadaKitano.lean, GaugeTheory.lean, and six .md blocks. I take these; the bean closes when they have landed.
+
+## 2026-12-26 (thread 'Prove cited formal-group results in Lean')
+
+The 8 findings above landed with PR #18819. Since then 95 new findings came in with other pull requests. 30 or more of them were fields that `docs/audits/base-ring-exceptions.json` already reviews; PR #20085 makes the audit read that list, which leaves 65: wording such as "over a field" in text blocks (many are credits to prior work) and `gratuitous_post_tau_fibre`, `chiral_q_on_bar_even`, `overbundled_qou_axiom`. These 65 need a reading one by one; text changes and new exceptions need an owner card.

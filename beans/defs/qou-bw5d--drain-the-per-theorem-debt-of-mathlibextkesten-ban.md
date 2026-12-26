@@ -20,3 +20,7 @@ transcendental-per-theorem-audit.py --check shows the Kesten files at 0, with th
 LatticeGreen is claimed by "Prove all temporarily approved results", PrincipalBundle by "Prove so(N) and sp(N) braid relations", and Tauberian by "Prove Halverson's Frobenius formula and theorems" (2026-12-24 07:40Z).
 
 Tauberian: 25 -> 0 in litlfred/qou#18844 (with the merge steward, 08:23Z).
+
+## 2026-12-26
+
+Done on a local branch: the seven files are at 0 and their entries (122 units) leave the baseline. The algebra is over (ordered) commutative rings without division, in `MathlibExt/CompactQuantum`, `MathlibExt/WeightedGraph` and `CompactQuantumMetrics/OqSU2CompactQuantumGroup.lean`. Waiting for the owner's card before the pull request.
