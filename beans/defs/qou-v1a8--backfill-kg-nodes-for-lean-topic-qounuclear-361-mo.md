@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T22:45:00Z
+updated_at: 2026-12-26T22:55:00Z
 parent: qou-qm2d
 ---
 
@@ -64,3 +64,8 @@ Merged: 20144 (level filling), 20145 (FCC cells and shells). Open: 20146 (isospi
 ## 2026-12-26T22:45Z — q-Hankel transform drafted
 PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it merges after 20146 (ledger conflict).
 - Branch claude/nuclear-kg-backfill-qhankel-2026-12-26, stacked on the branch of 20195: 3 results in a new section of nuclear-interactions (sec:q-hankel-lattice-transform), from QHankelGreenIdentity and QOU.Core.QHankelInversionCut; 23 modules labelled, 14 of them in QOU.Core (topic bean qou-whlc). PR waits for the owner card.
+
+## 2026-12-26T22:55Z — Todd cluster added to the q-Hankel branch
+20146 merged (2d9e018ffc). 20195 has main merged in (head 35b126a2c0) and waits in the merge queue.
+- The q-Hankel branch (head daaa236968) now also has 2 results in appendix-surreals from ToddDilogExpansion (Todd expansion of the q-Pochhammer logarithm, integer recursion for Bernoulli numbers). One owner card covers all 5 results; the PR opens on the tap.
+- Trap: the completeness gate cannot resolve a lean.ref that ends in a prime; pick or name a theorem without one.
