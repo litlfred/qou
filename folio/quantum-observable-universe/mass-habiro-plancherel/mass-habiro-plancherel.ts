@@ -313,6 +313,8 @@ export default chapter({
         "per-nucleon-shift-additive-linearity-proof",
         "confinement-nf-structure-forcing",
         "lp-duality-hypothesis-class",
+        "lp-duality-hypothesis-iff-bounded",
+        "lp-duality-hypothesis-iff-bounded-proof",
         "confinement-nf-partial-proof",
         "confinement-nf-partial-proof-proof",
         "confinement-categorical",

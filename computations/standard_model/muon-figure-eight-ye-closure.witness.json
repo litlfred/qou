@@ -1,0 +1,167 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:16:22.874385+00:00",
+  "commitSha": "16011542764f8a37f02c708b045327fa72146b78",
+  "assertions": [
+    {
+      "name": "sympy_all_six_muon_fig8_ye_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring certification matching MuonFigureEightAndYeClosureBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.6109867467049033165e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Dual 105-dps python-flint (flint.arb) vs 95-dps mpmath cross-check across all Pillar 1-3 quantities"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e88",
+      "computed": "4.8709606043958835201e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "Rigorous python-flint Arb ball error radii across all muon-gap, A-polynomial, and y_e quantities"
+    },
+    {
+      "name": "pillar1_elasticity_jacobian_and_vev_cancellation_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MuonFigureEightAndYeClosureBridge Theorems 1-2 (VEV cancellation & E_p < E_mu < 0 < E_Nv < -E_p)"
+    },
+    {
+      "name": "pillar2_fig8_apolynomial_real_root_nogo_and_dglz_instanton_exclusions",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MuonFigureEightAndYeClosureBridge Theorems 3-5 (Delta_L < 0, V_41 lock, S_2/S_4/S_6 & instanton exclusions)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 291,
+  "computation": "muon-figure-eight-ye-closure",
+  "scriptFile": "muon_figure_eight_ye_closure_probe.py",
+  "scriptHash": "1f33e52b2088",
+  "scriptCommitSha": "16011542764f8a37f02c708b045327fa72146b78",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_figure_eight_ye_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_figure_eight_ye_closure_probe.py"
+  },
+  "description": "Dual 105-dps FLINT + 95-dps mpmath + exact SymPy certification of MuonFigureEightAndYeClosureBridge.lean: (q_p, q_mu, q_alpha) elasticity Jacobian, custodial y_e(q) VEV-cancellation no-go, figure-eight A_{4_1}(M, L) real-root obstruction & V_{4_1} lock, and exhaustive zero-fit mechanism exclusion around +211.206 ppb.",
+  "data": {
+    "lean_companion": "QOU.MassTheory.MuonFigureEightAndYeClosureBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "working_dps_mpmath": 105,
+      "working_dps_flint": 115,
+      "output_dps": 85,
+      "sympy_defects": {
+        "ye_vev_cancellation_and_jacobian": 0,
+        "fig8_a_polynomial_cusp_and_jones_v41_lock": 0,
+        "fig8_a_polynomial_discriminant_and_square_completion": 0,
+        "q_window_bulk_gap_Q_lower_bound": 0,
+        "dglz_s2_s4_s6_exact_rational_squares": 0,
+        "nv_tree_classical_96_and_elasticity_one": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "1.6109867467049033165e-99",
+      "global_max_flint_arb_radius": "4.8709606043958835201e-103"
+    },
+    "pillar1_elasticity_jacobian_and_ye_scaling": {
+      "verdict": "VEV_RESCALING_EXACTLY_CANCELS_IN_MMU_OVER_ME_SINGLE_Q_SHIFT_OVERDETERMINED",
+      "delta_mu_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "delta_q_mu_minus_p_ppb_85dps": "11.61406034261978578800469246710268908675002436695433872904412444666828911644296950558",
+      "E_mu_85dps": "-18.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+      "E_p_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "E_alpha_tree_85dps": "6.844046446703979097701540051921022399557243098741691244364414983415256901946327080887",
+      "N_v_tree_85dps": "131.0500819103334765889687041406414360536322618401668095057356507084111869166694437144",
+      "E_Nv_tree_85dps": "4.899326570279360401505814061320246293309218772643624724823156174067787112713092801717",
+      "E_ye_tree_85dps": "16.09765883361954923307808056942600211324398866137766553956577450102048085410061754796",
+      "E_ymu_tree_85dps": "-2.087700078680941549129860141888763014186304075958138990034036100678233679849107727136",
+      "y_e_tree_85dps": "0.000005877178914056025900354198103562955613782725370275254895307336571606840968121909769871",
+      "y_mu_tree_85dps": "0.001215214447840379117630090501927896562399963723857237229158717987799583527275942857877",
+      "P_odd_verma_reciprocal_85dps": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581843",
+      "y_e_odd_verma_tree_85dps": "0.000005732880685116137090584911950840862889751821499087919926712081177669260131803960888429",
+      "vev_rescaling_invariance_err": "1.349576412271778e-106"
+    },
+    "pillar2_fig8_apolynomial_torsion_and_instantons": {
+      "verdict": "NO_REAL_LONGITUDE_ON_A41_AT_Q0_CUSP_AND_ALL_PERTURBATIVE_CHANNELS_EXCLUDED",
+      "A41_discriminant_Delta_L_85dps": "-0.1975781829985127281878099267225482663841994093780934605929018046822080493194492865485",
+      "jones_V41_85dps": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+      "A41_cusp_departure_V41_minus_1_85dps": "0.03280934182539968964952735758552549387897321222937319227201837095066825213822176245639",
+      "A41_unit_circle_longitude_angle_deg_85dps": "169.6075752128424099600602879122313833354422738648402718670280436100446000744691890551",
+      "cusp_departure_over_delta_mu_ratio_85dps": "155342.948972986142823681887134460772490537189631360149854164219617700421358445761334",
+      "DGLZ_S2_shift_ppb_85dps": "426594.7917383887612573107988087505528861605157354997871254607757117510636498260183024",
+      "DGLZ_S4_shift_ppb_85dps": "1524.304855354477180183810544578036119686073030073172504560651879960835221908955089543",
+      "DGLZ_S6_shift_ppb_85dps": "20.14408268644120900467160925827503958596669665610985072397181368304836727614537114011",
+      "instanton_exp_minus_Vol_over_hb_ppb_85dps": "1.266560851823597394708338640482558889960852278241304122801700131425175951159817200178",
+      "instanton_exp_minus_Vol_over_lnq_ppb_85dps": "3.55691500513481602124349635887017231198255169146333460336777007182752356438512542324",
+      "instanton_dedekind_Sdual_ppb_85dps": "142.3431672685508019892578856863858546895027158959501310075598701099431208428788108745"
+    },
+    "pillar3_honest_mechanism_ledger": {
+      "verdict": "ZERO_FIT_PERTURBATIVE_AND_CUSP_CHANNELS_EXCLUDED_GAP_REMAINS_OPEN_LOCALIZED_TO_MUON_READOUT",
+      "excluded_mechanisms": [
+        "Single-parameter q shift (q_p -> q_mu): opposite-sign break of m_p/m_e (-243.9 ppb, >13,980 sigma) and alpha^-1 (+79.4 ppb, >517 sigma).",
+        "Universal sigma = -1 custodial VEV / N_v(-1) shift: cancels identically in m_mu/m_e = y_mu/y_e.",
+        "Figure-eight A_{4_1}(M, L) cusp deformation at M^2 = q_0: Delta_L < 0 (no real longitude) and cusp departure |Q|(|Q|+3) = V_{4_1}(q_0) - 1 = 3.281% (>155,000x gap).",
+        "DGLZ figure-eight loop series: S_2 = 426,595 ppb (2,020x too large), S_4 = +1,524.3 ppb (7.22x wrong sign), S_6 = -20.14 ppb (10.5x too small), odd S_{2k+1} killed by amphichirality.",
+        "Pure hyperbolic instantons: exp(-Vol/hb) = 1.27 ppb (166x too small), exp(-Vol/ln q_0) = 3.56 ppb (59x too small).",
+        "Pure Dedekind S-dual instanton: exp(-pi^2/(6 ln q_0)) = 142.34 ppb (1.48x short of 211.21 ppb).",
+        "QED/EW + HVP on-shell budget: bare scalar-QED pi+pi- net -13.7 ppb (15x too small), vector-meson dominance (rho-resonance) HVP net -350.5 ppb (1.66x too large), PDG GS net -414.0 ppb (1.96x too large)."
+      ],
+      "open_nonperturbative_frontier": "Only the oscillatory modular/3D-index product eta_1 * I_Delta(0,0; q_0^-1) = 212.39 ppb lands near 211.21 ppb, and P_odd(q_0) = 5.3125e-4 sits -2.455% from m_e/m_p; neither has a first-principles derivation yet (selected = 'none', fake_retirements = 0)."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure Stage-T2 algebraic and dual-engine derivation audit with zero measured literals in any derivation or pass/fail assertion; substrate anchors q_p and q_mu are loaded via qou_substrate.constants strictly for diagnostic evaluation.",
+      "sources": {
+        "CODATA_2022_NIST_mass_ratios": {
+          "citation": "CODATA 2022 (E. Tiesinga et al., NIST / Rev. Mod. Phys. 97, 025002, 2025): m_p/m_e and m_mu/m_e underlying qou_substrate.constants (q_at, q_muon_at)",
+          "role": "Substrate anchors q_p and q_mu for diagnostic dual-anchor audit; zero measured literals enter any derivation or pass/fail assertion"
+        },
+        "PDG_2024_electroweak": {
+          "citation": "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (2024): G_F, alpha(0), and QED/HVP radiative benchmarks",
+          "role": "Experimental comparison context only (not imported into any derivation or assertion)"
+        },
+        "CCGLS_1994_and_DGLZ_2009": {
+          "citation": "D. Cooper, M. Culler, H. Gillet, D. D. Long, P. B. Shalen, Invent. Math. 118 (1994) 47 (A-polynomial); T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363 (figure-eight 4_1 loop invariants S_2, S_4, S_6)",
+          "role": "Exact mathematical definitions of A_{4_1}(M, L) and DGLZ perturbative invariants"
+        },
+        "Bekavac_2007_and_Garoufalidis_Kashaev_2015": {
+          "citation": "S. Bekavac, A. Grozin, D. Seidel, M. Steinhauser, JHEP 10 (2007) 006; S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11",
+          "role": "Exact 2-loop QED pole-mass relation and ideal-tetrahedron 3D-index reference context"
+        }
+      }
+    }
+  }
+}

@@ -127,8 +127,8 @@ export const meqouVolumes: MeqouVolume[] = [
     // may cite it.
     number: "III",
     title: "Empirics",
-    chapters: ["predicted-spectra", "observations"],
-    comparison: ["predicted-spectra", "observations"],
+    chapters: ["predicted-spectra", "observations", "predictions-and-falsifiers"],
+    comparison: ["predicted-spectra", "observations", "predictions-and-falsifiers"],
   },
 ];
 
