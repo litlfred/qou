@@ -63,12 +63,12 @@ theorem length_upTo_le (n : ℕ) : Module.length R (upTo C.gr n) ≤ (n + 1 : �
   | succ n ih =>
     refine (length_sup_le _ _).trans ?_
     rw [Nat.cast_succ (n + 1), add_mul, one_mul]
-    exact add_le_add_right (ih.trans (mul_le_mul_right (lengthGr_mono hS hs (Nat.le_succ n)) _)) _
+    exact add_le_add_left (ih.trans (mul_le_mul_right (lengthGr_mono hS hs (Nat.le_succ n)) _)) _
 
 include hS hs in
 theorem le_length_upTo (n j : ℕ) : (j : ℕ∞) * Module.length R (C.gr n) ≤ Module.length R (upTo C.gr (n + j)) := by
   induction j with
-  | zero => rw [Nat.cast_zero, zero_mul]; exact zero_le _
+  | zero => rw [Nat.cast_zero, zero_mul]; exact by simp
   | succ j ih =>
     rw [Nat.cast_succ, add_mul, one_mul]
     exact (add_le_add ih (lengthGr_mono hS hs (by omega : n ≤ n + j + 1))).trans (le_length_sup (upTo_inf C.internal (n + j)))
@@ -84,7 +84,7 @@ theorem length_upTo_coker (n : ℕ) :
   induction n with
   | zero => exact length_map_le _ _
   | succ n ih =>
-    refine (length_sup_le _ _).trans ((add_le_add_right ih _).trans ?_)
+    refine (length_sup_le _ _).trans ((add_le_add_left ih _).trans ?_)
     let p : C.X →ₗ[R] C.X ⧸ LinearMap.range (C.mulS hS) := (LinearMap.range (C.mulS hS)).mkQ.restrictScalars R
     exact length_add_le (g := p.submoduleMap (C.gr (n + 1 : ℕ))) (GrMod.mulGr_injective hS hs n)
       (p.submoduleMap_surjective _) fun x => Subtype.ext ((Submodule.Quotient.mk_eq_zero _).2 ⟨x.1, rfl⟩)
@@ -114,8 +114,8 @@ theorem rates_of_hasGKdim [IsNoetherianRing S] [Module.Finite S C.X] [Nontrivial
       exact_mod_cast Nat.le_mul_of_pos_left ((N + 1) ^ m) (Nat.succ_pos N)
     · rw [pow_zero, Nat.cast_one, one_mul, one_mul]
       refine le_trans ?_ (h2 n)
-      refine le_mul_of_one_le_right (zero_le _) (Order.one_le_iff_pos.2 (pos_iff_ne_zero.2 fun e => hn₀ ?_))
-      exact le_antisymm (e ▸ lengthGr_mono hS hs hn) (zero_le _)
+      refine le_mul_of_one_le_right (zero_le) (Order.one_le_iff_pos.2 (pos_iff_ne_zero.2 fun e => hn₀ ?_))
+      exact le_antisymm (e ▸ lengthGr_mono hS hs hn) (zero_le)
   obtain ⟨d, rfl⟩ : ∃ d, D = d + 1 := ⟨D - 1, by have := le_of_rates hu h3; omega⟩
   refine ⟨d, rfl, hu.of_le 1 1 2 (by omega) 0 fun n _ => ?_, hl.of_le 1 2 1 (by omega) 1 fun n hn => ?_⟩
   · rw [pow_one, Nat.cast_one, one_mul]; exact h2 n
