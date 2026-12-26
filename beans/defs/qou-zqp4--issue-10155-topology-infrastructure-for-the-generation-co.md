@@ -1,6 +1,5 @@
 ---
 # qou-zqp4
-$schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-24T07:48:17Z
+updated_at: 2026-12-26T18:39:54Z
 parent: qou-5vkl
 ---
 
@@ -75,3 +74,8 @@ Stage D (classification of annuli) and S-equivalence of the Seifert matrices of 
 
 ## 2026-12-24 07:46Z
 The stage D claim by 'Prove volume additivity over blocks' is withdrawn before it started: places are kept free for the first-principles chain. Stage D is open.
+
+
+
+## 2026-12-26 18:40Z
+Stage D (classification of annuli, issue 20066) is proved in Lean without hypotheses by 'Clear stalled milestone items, part 1', and waits on the owner's card in that thread.
