@@ -19,7 +19,8 @@ symmetric idempotent has a nonnegative weighted diagonal. This module specialise
 `ℝ` with `q > 0`:
 
 * `rep`, `trM`, `sMat`: the representation, the weighted trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X(τ, τ)`
-  and the operator of `S_n`, on `Spin n → ℝ`. `tau_eq_trM`, `mom_eq_trM`, `trM_one`.
+  and the operator of `S_n`, on `Spin n → ℝ`. The trace identities are the Core
+  statements `tau_eq_trS`, `mom_eq_trS`, `trS_one` at these parameters.
 * `exists_ann`: `sMat` is annihilated by `Π_{λ∈Λ}(X − λ)` for `Λ` its eigenvalues, from the
   spectral theorem for its real symmetric matrix (`exists_nodal_eq_zero`).
 * `specWeight_nonneg`: every spectral weight `trM(P_λ)` of `sMat` is `≥ 0`, since `P_λ` is a
@@ -99,26 +100,12 @@ variable (q) in
 noncomputable abbrev trM (δ : ℝ) (n : ℕ) : Module.End ℝ (Spin n → ℝ) →ₗ[ℝ] ℝ :=
   trS q q⁻¹ δ⁻¹ n
 
-/-- **Every Markov tower at `(δ, δ⁻¹)` is the spin-chain weighted trace.** -/
-theorem tau_eq_trM (T : MarkovTower δ δ⁻¹) (x : TLFin ℝ δ n) :
-    T.τ n x = trM q δ n (rep hq hδ n x) :=
-  tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
-    (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T x
-
 /-! ## The law of `S_n` -/
 
 open QOU.Observations.QCltMarkovCumulantsGeneral
 
 /-- The operator `S_n = Σ_i (e_i − δ⁻¹)` in the spin chain. -/
 noncomputable def sMat (n : ℕ) : Module.End ℝ (Spin n → ℝ) := rep hq hδ n (S (δ := δ) δ⁻¹ n)
-
-theorem mom_eq_trM (T : MarkovTower δ δ⁻¹) (k : ℕ) :
-    mom T n k = trM q δ n (sMat hq hδ n ^ k) := by
-  rw [mom, tau_eq_trM hq hδ T, map_pow, sMat]
-
-include hq hδ in
-theorem trM_one : trM q δ n 1 = 1 := trS_one (mul_inv_cancel₀ hq.ne') hδ
-  (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))
 
 /-- `S_n` is annihilated by `Π_{λ∈Λ}(X − λ)` for `Λ` its eigenvalues: the spectral theorem for
 the real symmetric matrix of `S_n` in the configuration basis. -/

@@ -72,7 +72,8 @@ variable {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹) (T : MarkovTo
 /-- `τ_n(P_λ) = trM(P_λ(sMat))`, for every `Λ` and `λ`. -/
 theorem wS_eq_specWeight_jones (n : ℕ) (Λ : Finset ℝ) (l : ℝ) :
     wS T n Λ l = specWeight (trM q δ n) (sMat hq hδ n) Λ l :=
-  specWeight_algHom (T.τ n) (rep hq hδ n) (trM q δ n) (tau_eq_trM hq hδ T) _ Λ l
+  specWeight_algHom (T.τ n) (rep hq hδ n) (trM q δ n) (QOU.Core.SpinChainSymmetric.tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T) _ Λ l
 
 variable {n : ℕ} {Λ : Finset ℝ}
 

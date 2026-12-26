@@ -107,10 +107,12 @@ theorem jones_kolmogorov_proved_sharp {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : �
   have hpos : ∀ l ∈ Λ, 0 ≤ w l := fun l hl => specWeight_nonneg hq hδ hann hl
   have hmom : ∀ k : ℕ, ∫ x, x ^ k ∂(atomic Λ w) = mom T n k := fun k => by
     have := specMeasure_moment (trM q δ n) hann hpos k
-    rw [mom_eq_trM hq hδ T]
+    rw [QOU.Core.SpinChainSymmetric.mom_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T]
     exact this
   have hP : IsProbabilityMeasure (atomic Λ w) :=
-    specMeasure_isProb _ hann (trM_one hq hδ) hpos
+    specMeasure_isProb _ hann (QOU.Core.SpinChainSymmetric.trS_one (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))) hpos
   exact ⟨atomic Λ w, hP, fun t => integrable_atomic Λ w _, hmom,
     fun a => kolmogorov_of_moments_atomic_sharp (n := n) T hpos hmom hn
       (QOU.Observations.QCltMarkovJonesPositivity.jones_variance_pos (two_le_delta hq hq.ne'.isUnit
