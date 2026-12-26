@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.TypeThree.BostConnes
+import MathlibExt.BostConnes.Elementary
 import QOU.Transcendental.MathlibExt.TypeThree.Unique
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5Final
 
@@ -24,18 +25,8 @@ section eigen
 
 variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A] {f : A →⋆ₐ[ℂ] A} {x y : A} {c d : ℂ}
 
-omit [StarModule ℂ A] in
-theorem eigen_mul (hx : f x = c • x) (hy : f y = d • y) : f (x * y) = (c * d) • (x * y) := by
-  rw [map_mul, hx, hy, smul_mul_smul_comm]
-
 theorem eigen_star (hx : f x = c • x) : f (star x) = star c • star x := by
   rw [map_star, hx, star_smul]
-
-omit [StarModule ℂ A] in
-/-- An eigenvector between fixed elements. -/
-theorem eigen_corner {E Q : A} (hE : f E = E) (hQ : f Q = Q) (hx : f x = c • x) :
-    f (E * (x * Q) * E) = c • (E * (x * Q) * E) := by
-  rw [map_mul, map_mul, map_mul, hE, hQ, hx, smul_mul_assoc, mul_smul_comm, smul_mul_assoc]
 
 /-- The elements that a family of endomorphisms fixes. -/
 def fixedAlg {I : Type*} (α : I → A →⋆ₐ[ℂ] A) : Subalgebra ℂ A where
@@ -136,9 +127,6 @@ theorem corner_flow (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) {α : �
   rw [star_phase, phase_mul, show -(β * Real.log q) * t + -(-(β * Real.log p) * t) =
     (-(β * Real.log q) + β * Real.log p) * t by ring] at h2
   exact eigen_corner (hE t) (hQ t) h2
-
-theorem corner_idem {A : Type*} [Ring A] {E : A} (h : E * E = E) (x : A) : E * (E * x * E) * E = E * x * E := by
-  rw [mul_assoc E x E, ← mul_assoc E E, h, mul_assoc, mul_assoc x, h]
 
 /-- An approximation of an operator at `ω` by a tame element. -/
 theorem exists_tame (B : HeckeBasis μ e) {X : K →L[ℂ] K} (hX : X ∈ gen π) (ω : K) {δ : ℝ} (hδ : 0 < δ) :

@@ -42,9 +42,9 @@ of the QOU architecture with strict scientific honesty (`fake_retirements = 0`):
    - `Dbar_{2m+1}(q, qi) = 1 + h qi^(2m+1) = u_m(+1, h, qi)` (`N70` deck dual IS `N20` exterior slot!);
    - `D_{2m+1}(q, qi) = 1 - h q^(2m+1) = u_m(-1, h, q)` (primal `N70` is bosonic on the mirror side!);
    - `D_{2m+1} * Dbar_{2m+1} = 1 - h * W_FG(2m+1) - |Q| * (|Q| + 4)` identically for all `m : ℕ`;
-   - While `Dbar_{2m+1} > 1` holds globally for all `m : ℕ` (`N20` totality), on the proton-pin
-     bracket `1109978 ≤ 1000000 q ≤ 1109979`, primal `N70` satisfies `D_15 > 0` and `D_17 < 0`
-     (exact bosonic pole wall at `m = 8, 2m + 1 = 17`!).
+   - While `Dbar_{2m+1} > 1` holds globally for all `m : ℕ` (`N20` totality), on the exact
+     window `W15|17` (`q^14 (q^2 - 1) < 1 < q^16 (q^2 - 1)`, i.e. `r₁₇ < q < r₁₅`), primal `N70`
+     satisfies `D_15 > 0` and `D_17 < 0` (bosonic pole wall crossed by `2m + 1 = 17`).
 
 ## Pillar II — `F5` Custodial Weinberg Period, Single-Desert `α_s` Obstruction, Hoefsmit No-Go & Exact `571`-Cleared Two-Stage LR Inversion
 4. **`f5_n34_single_desert_exact_gqw_and_strong_obstruction`:**
@@ -61,8 +61,8 @@ of the QOU architecture with strict scientific honesty (`fake_retirements = 0`):
 6. **`f5_hoefsmit_single_generator_collapse_no_go`:**
    Proves the exact algebraic no-go for `conj:weinberg-angle-categorical`: the collapsed
    single-generator Hoefsmit ratio `cot θ_W = q⁻⁴` (cleared `(q⁸ + 1) s_Hecke = q⁸`) strictly
-   enforces `s_Hecke > 1/2 > 3/8` for EVERY `q > 1` (opposite direction of RG flow from `3/8`!),
-   with proton-pin bracket `696 < 1000 s_Hecke < 698` (`> 3×` PDG 2024!).
+   enforces `s_Hecke > 1/2 > 3/8` for EVERY `q > 1` (opposite direction of RG flow from `3/8`!).
+   Its numerical value at a particular `q`, and any comparison with measurement, is in the probe.
 7. **`f5_two_stage_lr_exact_period_inversion`:**
    On two-stage minimal SM (`N_H = 1`, period `L_IR = 30 τ_IR`) + Left–Right doublet `(1, 1, 0)`
    (period `L_UV = 30 τ_UV`), proves the exact `2 × 2` system
@@ -73,10 +73,10 @@ of the QOU architecture with strict scientific honesty (`fake_retirements = 0`):
    - `571 (L_IR + L_UV) = 6 u_EM + 114 u₂ - 130 u₃`,
    and the exact effective-period separation `109(3 u_EM - 8 u₃) - 67(9 u_EM - 24 u₂) = 2284 L_UV`,
    proving that EVERY active LR threshold `L_UV > 0` resolves the single-desert `α_s` obstruction!
-8. **`proton_pin_f5_periods_and_hoefsmit_brackets` & `n20_f5_conditional_capstone`:**
-   Constructive proton-pin rational brackets (`4043 < 1000 t_F < 4044`, `4109 < 1000 t_Q < 4110`,
-   `230 < 100 q⁸ < 231`, `696 < 1000 s_Hecke < 698`) and an honest `§3b-cond` capstone
-   (`N20F5PeriodAndKoszulReadingPremise`, zero global instances, `fake_retirements = 0`).
+8. **`n20_f5_conditional_capstone`:**
+   An honest `§3b-cond` capstone (`N20F5PeriodAndKoszulReadingPremise`, zero global instances,
+   `fake_retirements = 0`). (Numerical brackets of `t_F`, `t_Q`, `q⁸`, `s_Hecke` at a particular
+   `q` are probe facts, not Lean theorems.)
 
 -- Ref: [georgi-quinn-weinberg1974] Phys. Rev. Lett. 33 (1974) 451–454.
 -- Ref: [mohapatra-senjanovic1975] Phys. Rev. Lett. 34 (1975) 962–965.
@@ -478,15 +478,16 @@ theorem n20_koszul_symmetric_product_duality
       linarith
 
 /-- **Theorem 4 (`n20_totality_vs_n70_proton_pin_ceiling`):**
-Global pole-free `N20` exterior totality versus the exact `N70` bosonic pole wall at `n_max(q₀) = 15`:
+Global pole-free `N20` exterior totality versus the exact `N70` bosonic pole wall:
 1. For EVERY `q > 1` and EVERY `m : ℕ`, `Dbar_{2m+1}(q, qi) > 1` (never vanishes or flips sign);
-2. On the proton-pin bracket `1109978 ≤ 1000000 q ≤ 1109979`:
+2. On the exact window `W15|17`, `q^14 (q^2 - 1) < 1 < q^16 (q^2 - 1)` (`r₁₇ < q < r₁₅`, `r_n` the
+   root `> 1` of `q^(n-1)(q^2 - 1) = 1`):
    `0 < D_15(q, qi)` (`m = 7`, inside the contraction disk) AND `D_17(q, qi) < 0` (`m = 8`, bosonic
    pole wall crossed!) while `1 < Dbar_17(q, qi)` remains strictly pole-free. -/
 theorem n20_totality_vs_n70_proton_pin_ceiling
     {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) :
     (∀ m : ℕ, 1 < bringDenBar q qi (2 * m + 1)) ∧
-    (1109978 ≤ 1000000 * q → 1000000 * q ≤ 1109979 →
+    (q ^ 14 * (q ^ 2 - 1) < 1 → 1 < q ^ 16 * (q ^ 2 - 1) →
       0 < bringDen q qi 15 ∧ bringDen q qi 17 < 0 ∧ 1 < bringDenBar q qi 17) := by
   have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
   have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
@@ -499,74 +500,13 @@ theorem n20_totality_vs_n70_proton_pin_ceiling
     have hmul : 0 < hParam q qi * qi ^ (2 * m + 1) := mul_pos hhpos hpow
     linarith
   refine ⟨hall, ?_⟩
-  intro hlo hhi
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hq2pos : 0 ≤ q ^ 2 - 1 := by
-    have : 1 < q ^ 2 := by nlinarith
-    linarith
-  -- Upper bound on q^14 * (q^2 - 1) from 1000000 * q <= 1109979
+  intro hw15 hw17
   have hD15_eq : bringDen q qi 15 = 1 - q ^ 14 * (q ^ 2 - 1) := by
     simpa using (n20_n70_n32_deck_dual_lock hinv 7).2.2.1
   have hD17_eq : bringDen q qi 17 = 1 - q ^ 16 * (q ^ 2 - 1) := by
     simpa using (n20_n70_n32_deck_dual_lock hinv 8).2.2.1
-  have h15_pos : 0 < bringDen q qi 15 := by
-    rw [hD15_eq]
-    have h1m_nonneg : (0 : R) ≤ 1000000 * q := by linarith
-    have hpow14 : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 :=
-      pow_le_pow_of_le_nonneg h1m_nonneg hhi 14
-    have hpow2 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤ (1109979 : R) ^ 2 - (1000000 : R) ^ 2 := by
-      have hsq : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-        pow_le_pow_of_le_nonneg h1m_nonneg hhi 2
-      linarith
-    have hnonneg2 : (0 : R) ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      have h1 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 = (1000000 : R) ^ 2 * (q ^ 2 - 1) := by ring
-      rw [h1]
-      exact mul_nonneg (by norm_num) hq2pos
-    have hnonneg14 : (0 : R) ≤ (1109979 : R) ^ 14 := by norm_num
-    have hprod_le :
-        (1000000 * q) ^ 14 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) ≤
-          (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) :=
-      le_trans (mul_le_mul_of_nonneg_right hpow14 hnonneg2)
-        (mul_le_mul_of_nonneg_left hpow2 hnonneg14)
-    have hnum : ((1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2)) < (1000000 : R) ^ 16 := by
-      norm_num
-    have hscale :
-        (1000000 : R) ^ 16 * (q ^ 14 * (q ^ 2 - 1)) =
-          (1000000 * q) ^ 14 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) := by ring
-    have hlt : (1000000 : R) ^ 16 * (q ^ 14 * (q ^ 2 - 1)) < (1000000 : R) ^ 16 * 1 := by
-      linarith
-    rcases lt_or_ge (q ^ 14 * (q ^ 2 - 1)) 1 with hok | hge
-    · linarith
-    · have hbad : (1000000 : R) ^ 16 * 1 ≤ (1000000 : R) ^ 16 * (q ^ 14 * (q ^ 2 - 1)) :=
-        mul_le_mul_of_nonneg_left hge (by norm_num)
-      linarith
-  have h17_neg : bringDen q qi 17 < 0 := by
-    rw [hD17_eq]
-    have hpow16 : (1109978 : R) ^ 16 ≤ (1000000 * q) ^ 16 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hlo 16
-    have hpow2 : (1109978 : R) ^ 2 - (1000000 : R) ^ 2 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      have hsq : (1109978 : R) ^ 2 ≤ (1000000 * q) ^ 2 :=
-        pow_le_pow_of_le_nonneg (by norm_num) hlo 2
-      linarith
-    have hnonneg16 : (0 : R) ≤ (1000000 * q) ^ 16 :=
-      le_of_lt (pow_pos_of_pos (by linarith) 16)
-    have hprod_ge :
-        (1109978 : R) ^ 16 * ((1109978 : R) ^ 2 - (1000000 : R) ^ 2) ≤
-          (1000000 * q) ^ 16 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) :=
-      le_trans (mul_le_mul_of_nonneg_right hpow16 (by norm_num))
-        (mul_le_mul_of_nonneg_left hpow2 hnonneg16)
-    have hnum : (1000000 : R) ^ 18 < (1109978 : R) ^ 16 * ((1109978 : R) ^ 2 - (1000000 : R) ^ 2) := by
-      norm_num
-    have hscale :
-        (1000000 : R) ^ 18 * (q ^ 16 * (q ^ 2 - 1)) =
-          (1000000 * q) ^ 16 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) := by ring
-    have hgt : (1000000 : R) ^ 18 * 1 < (1000000 : R) ^ 18 * (q ^ 16 * (q ^ 2 - 1)) := by
-      linarith
-    rcases lt_or_ge 1 (q ^ 16 * (q ^ 2 - 1)) with hok | hle
-    · linarith
-    · have hbad : (1000000 : R) ^ 18 * (q ^ 16 * (q ^ 2 - 1)) ≤ (1000000 : R) ^ 18 * 1 :=
-        mul_le_mul_of_nonneg_left hle (by norm_num)
-      linarith
+  have h15_pos : 0 < bringDen q qi 15 := by rw [hD15_eq]; linarith
+  have h17_neg : bringDen q qi 17 < 0 := by rw [hD17_eq]; linarith
   exact ⟨h15_pos, h17_neg, hall 8⟩
 
 end PillarOneN20
@@ -770,115 +710,6 @@ theorem f5_hoefsmit_single_generator_collapse_no_go
         mul_le_mul_of_nonneg_left hge (le_of_lt hden_pos)
       linarith
   exact ⟨hd1, hd2, hhalf, h38, hlt1⟩
-
-/-- **Theorem 9 (`proton_pin_f5_periods_and_hoefsmit_brackets`):**
-Constructive rational brackets at the proton pin `1109978 ≤ 1000000 q ≤ 1109979`:
-1. `4043 < 1000 * t_F < 4044` (`t_F = [2]_q² = 4 + h² ∈ (4.043, 4.044)`);
-2. `4109 < 1000 * t_Q < 4110` (`t_Q = [4]_q ∈ (4.109, 4.110)`);
-3. `230 < 100 * q⁸ < 231`;
-4. `696 < 1000 * s_Hecke < 698` (`> 3×` PDG 2024 `sin²θ_W(M_Z) = 0.23122(4)`!). -/
-theorem proton_pin_f5_periods_and_hoefsmit_brackets
-    {q qi sHecke : R} (hinv : q * qi = 1) (hq1 : 1 < q)
-    (hlo : 1109978 ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hcoll : (q ^ 8 + 1) * sHecke = q ^ 8) :
-    4043 < 1000 * periodF q qi ∧ 1000 * periodF q qi < 4044 ∧
-    4109 < 1000 * periodQ q qi ∧ 1000 * periodQ q qi < 4110 ∧
-    230 < 100 * q ^ 8 ∧ 100 * q ^ 8 < 231 ∧
-    696 < 1000 * sHecke ∧ 1000 * sHecke < 698 := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  -- Tight rational bracket for qi: 900917 <= 1000000 * qi <= 900920
-  have hqi_lo : 900917 ≤ 1000000 * qi := by
-    have h2 : (1000000 * q) * qi ≤ 1109979 * qi := mul_le_mul_of_nonneg_right hhi (le_of_lt hqipos)
-    rw [mul_assoc, hinv, mul_one] at h2
-    linarith
-  have hqi_hi : 1000000 * qi ≤ 900920 := by
-    have h2 : 1109978 * qi ≤ (1000000 * q) * qi := mul_le_mul_of_nonneg_right hlo (le_of_lt hqipos)
-    rw [mul_assoc, hinv, mul_one] at h2
-    linarith
-  -- s = q + qi bracket: 2010895 <= 1000000 * s <= 2010899
-  have hs_lo : 2010895 ≤ 1000000 * qDim2 q qi := by unfold qDim2; linarith
-  have hs_hi : 1000000 * qDim2 q qi ≤ 2010899 := by unfold qDim2; linarith
-  have hs_nonneg : 0 ≤ 1000000 * qDim2 q qi := by linarith
-  -- t_F = s^2 bracket
-  have htF_lo : 4043 < 1000 * periodF q qi := by
-    unfold periodF
-    have hsq : (2010895 : R) ^ 2 ≤ (1000000 * qDim2 q qi) ^ 2 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hs_lo 2
-    nlinarith
-  have htF_hi : 1000 * periodF q qi < 4044 := by
-    unfold periodF
-    have hsq : (1000000 * qDim2 q qi) ^ 2 ≤ (2010899 : R) ^ 2 :=
-      pow_le_pow_of_le_nonneg hs_nonneg hs_hi 2
-    nlinarith
-  -- t_Q = q^3 + q + qi + qi^3 = s^3 - 2 s bracket
-  have htQ_eq : periodQ q qi = qDim2 q qi ^ 3 - 2 * qDim2 q qi := by
-    unfold periodQ qDim4 qDim2
-    linear_combination -3 * (q + qi) * hinv
-  have htQ_lo : 4109 < 1000 * periodQ q qi := by
-    rw [htQ_eq]
-    have hcb : (2010895 : R) ^ 3 ≤ (1000000 * qDim2 q qi) ^ 3 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hs_lo 3
-    have h1 : (1000000 : R) ^ 3 * (qDim2 q qi ^ 3 - 2 * qDim2 q qi) =
-        (1000000 * qDim2 q qi) ^ 3 - 2 * (1000000 : R) ^ 2 * (1000000 * qDim2 q qi) := by ring
-    nlinarith
-  have htQ_hi : 1000 * periodQ q qi < 4110 := by
-    rw [htQ_eq]
-    have hcb : (1000000 * qDim2 q qi) ^ 3 ≤ (2010899 : R) ^ 3 :=
-      pow_le_pow_of_le_nonneg hs_nonneg hs_hi 3
-    have h1 : (1000000 : R) ^ 3 * (qDim2 q qi ^ 3 - 2 * qDim2 q qi) =
-        (1000000 * qDim2 q qi) ^ 3 - 2 * (1000000 : R) ^ 2 * (1000000 * qDim2 q qi) := by ring
-    nlinarith
-  -- q^8 bracket
-  have hq8_lo : 230 < 100 * q ^ 8 := by
-    have hp8 : (1109978 : R) ^ 8 ≤ (1000000 * q) ^ 8 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hlo 8
-    have hnum : (230 : R) * (1000000 : R) ^ 8 < 100 * (1109978 : R) ^ 8 := by norm_num
-    have hsc : (1000000 : R) ^ 8 * (100 * q ^ 8) = 100 * (1000000 * q) ^ 8 := by ring
-    rcases lt_or_ge 230 (100 * q ^ 8) with hok | hle
-    · exact hok
-    · have hbad : (1000000 : R) ^ 8 * (100 * q ^ 8) ≤ (1000000 : R) ^ 8 * 230 :=
-        mul_le_mul_of_nonneg_left hle (by norm_num)
-      linarith
-  have hq8_hi : 100 * q ^ 8 < 231 := by
-    have hp8 : (1000000 * q) ^ 8 ≤ (1109979 : R) ^ 8 :=
-      pow_le_pow_of_le_nonneg (by linarith) hhi 8
-    have hnum : 100 * (1109979 : R) ^ 8 < (231 : R) * (1000000 : R) ^ 8 := by norm_num
-    have hsc : (1000000 : R) ^ 8 * (100 * q ^ 8) = 100 * (1000000 * q) ^ 8 := by ring
-    rcases lt_or_ge (100 * q ^ 8) 231 with hok | hge
-    · exact hok
-    · have hbad : (1000000 : R) ^ 8 * 231 ≤ (1000000 : R) ^ 8 * (100 * q ^ 8) :=
-        mul_le_mul_of_nonneg_left hge (by norm_num)
-      linarith
-  -- Hoefsmit collapsed s_Hecke = q^8 / (q^8 + 1) bracket: 696 < 1000 * sHecke < 698
-  have hden_pos : 0 < q ^ 8 + 1 := by
-    have : 0 < q ^ 8 := pow_pos_of_pos hqpos 8
-    linarith
-  have hsH_lo : 696 < 1000 * sHecke := by
-    -- (q^8 + 1) * (1000 * sHecke - 696) = 304 * q^8 - 696 > 0 since 100 q^8 > 230
-    have hpos : 0 < (q ^ 8 + 1) * (1000 * sHecke - 696) := by
-      have hid : (q ^ 8 + 1) * (1000 * sHecke - 696) = 304 * q ^ 8 - 696 := by
-        linear_combination 1000 * hcoll
-      rw [hid]
-      linarith
-    rcases lt_or_ge 696 (1000 * sHecke) with hok | hle
-    · exact hok
-    · have hbad : (q ^ 8 + 1) * (1000 * sHecke - 696) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (le_of_lt hden_pos) (by linarith)
-      linarith
-  have hsH_hi : 1000 * sHecke < 698 := by
-    -- (q^8 + 1) * (698 - 1000 * sHecke) = 698 - 302 * q^8 > 0 since 100 q^8 < 231 (302*231 = 69762 < 69800)
-    have hpos : 0 < (q ^ 8 + 1) * (698 - 1000 * sHecke) := by
-      have hid : (q ^ 8 + 1) * (698 - 1000 * sHecke) = 698 - 302 * q ^ 8 := by
-        linear_combination -1000 * hcoll
-      rw [hid]
-      linarith
-    rcases lt_or_ge (1000 * sHecke) 698 with hok | hge
-    · exact hok
-    · have hbad : (q ^ 8 + 1) * (698 - 1000 * sHecke) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (le_of_lt hden_pos) (by linarith)
-      linarith
-  exact ⟨htF_lo, htF_hi, htQ_lo, htQ_hi, hq8_lo, hq8_hi, hsH_lo, hsH_hi⟩
 
 end PillarTwoF5Ordered
 

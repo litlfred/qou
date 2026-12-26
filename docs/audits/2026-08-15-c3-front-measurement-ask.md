@@ -3,6 +3,21 @@
 **Date:** 2026-08-15 · **Bean:** `qou-dvlt` (option D) · **PR:** #5100
 **Probe:** [`qbeta_c3_measurement_proposal_budget.py`](../../computations/qbeta/qbeta_c3_measurement_proposal_budget.py)
 
+> **Update 2026-12-25 (bean `qou-gq09`, owner card "Record false, fix stale
+> prose").** This note was written on the AME-2020 direct value
+> `Q_β = 0.78233341(61)` MeV. The CAL-2 proxy `Q_β` is now CODATA 2022,
+> `0.78233355931(38)` MeV (#8572; owner rulings 2026-11-20 and 2026-12-22).
+> With it `σ(Q_β) = 0.38 eV`, `σ(c₃) = ±0.786` against `|c₃| ≈ 1.76`
+> (proton): c₃ is **45 %** uncertain, not 61 %, so the probe's assertion
+> "σ(c₃) exceeds half of |c₃|" is now recorded **false** (the witness is in the
+> failed-assertion baseline). The direct route is now smaller than the
+> mass-difference lower bound (0.38 against 0.561 eV), and the improvement
+> factors below fall to 15.9× (zero-location), 2.92× (c₃ ≈ −Vol(4₁), proton) and
+> 2.47× (muon); the `m_n`/`m_p` columns become 20.1×/12.1×, 3.69×/2.23× and
+> 3.11×/1.88×. The lever table gives both figures; the rest of this note keeps
+> its 2026-08-15 numbers as the record of what was argued then. Current numbers:
+> [`qbeta-c3-measurement-proposal-budget.witness.json`](../../computations/qbeta/qbeta-c3-measurement-proposal-budget.witness.json).
+
 After roughly sixty probes the c₃ front has produced no decidable test, and
 today's work established why: it is **precision-blocked, not idea-blocked**.
 This note states the resulting ask in the form a nuclear-physics reader can act
@@ -21,17 +36,18 @@ At `u(q₀) = 0.0085172` the inversion carries `1/u³ = 1.618 × 10⁶`. So the
 experimental uncertainty on the neutron β-decay Q-value arrives at c₃ multiplied
 by two million:
 
-| | |
-|---|---|
-| `Q_β` (CAL-3) | `0.78233341(61)` MeV |
-| `σ(Q_β)` | **0.61 eV** |
-| `σ(c₃) = σ(Q_β) · 2.07e6` | **±1.262** |
-| `\|c₃\|` | ≈ 2.02 |
-| relative | **61 %** |
+| | 2026-12-25 (CODATA 2022) | 2026-08-15 (AME 2020, as written) |
+|---|---|---|
+| `Q_β` (CAL-2 proxy) | `0.78233355931(38)` MeV | `0.78233341(61)` MeV |
+| `σ(Q_β)` | **0.38 eV** | 0.61 eV |
+| `σ(c₃) = σ(Q_β) · 2.07e6` | **±0.786** | ±1.262 |
+| `\|c₃\|` | ≈ 1.76 | ≈ 2.02 |
+| relative | **45 %** | 61 % |
 
 That is the whole situation. The corpus's headline — *"c₃ agrees with −Vol(4₁)
-to ≈0.48 %"* — is a comparison of central values on a 61 %-uncertain quantity,
-and in σ it is worth **0.03 σ**. Not weak evidence: no evidence.
+to ≈0.48 %"* — is a comparison of central values on a 61 %-uncertain quantity
+(45 % on the CODATA-2022 value, update above),
+and in σ it was worth **0.03 σ** on 2026-08-15. Not weak evidence: no evidence.
 
 ## Which number
 

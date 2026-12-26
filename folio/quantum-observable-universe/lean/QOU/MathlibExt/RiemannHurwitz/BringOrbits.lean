@@ -88,8 +88,8 @@ theorem exists_isRoots : ∃ α β γ : k, BringWeierstrassPoints.IsRoots 1 α �
     ((2 + α) ^ 2 - 4 * (α ^ 2 + 2 * α + 3)) (show 0 < 2 by norm_num)
   refine ⟨α, (-(2 + α) + d) / 2, (-(2 + α) - d) / 2, ?_, ?_, ?_⟩
   · ring
-  · field_simp; linear_combination -hd
-  · field_simp; linear_combination 4 * hα - α * hd
+  · linear_combination (-1 / 4) * hd
+  · linear_combination hα - α / 4 * hd
 
 section bring
 
