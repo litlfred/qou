@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-26T17:22:29Z
+updated_at: 2026-12-26T21:37:56Z
 parent: qou-swrm
 ---
 
@@ -791,3 +791,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-26 17:35Z, lane R5-N4: site publish on main fails since 12-25 14:16Z at check:l1-complete. Fix ready: cat-harness-tools branch claude/project-thread-8unp5j (183a511390) and lane-R5-N4-pending/l1fix.bundle for qou (two referenced.json records, private-store.json); then re-pin tools. Card open: cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXJDoZMqrDPUxkQMXyigm1.
 
 2026-12-26 18:00Z, lane R5-N4: paper PDF fails since 13:47Z because splitLongMath (cat-harness-tools pipeline/render-latex.ts) misprints unbraced fractions before a bracket; fix in lane-R5-N4-pending/frac-latex.patch, full paper build passes with it. Card for site and PDF repairs together: cmsg_01H9cBvdoT3vcjHkS7QAyTqgQRZJGza3U3QssME98RvKzD.
+
+2026-12-26: brick 3 step 1 on PR #20162 (issue #20161): MurphyBlockCount.lean, H^{>λ} acts by zero on S(μ) when μ' ≤lex λ. Next: dimension count.

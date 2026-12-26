@@ -307,3 +307,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-26 21:38Z claimed
 Claimed by 'Complete the Standard Model and isotope results' (notes-only map).
+
+2026-12-26: brick 3 step 1 on PR #20162 (issue #20161): seminormal S(μ) kills the Murphy ideal above λ when μ' ≤lex λ. Next: dimension count, then H^{>λ} = sum of blocks above λ.
