@@ -59,6 +59,8 @@ export default chapter({
         "intro-pair-production-knot-operators",
         "q-value-transition-properties",
         "gamma-gamma-generates-particles",
+        "pure-gamma-gamma-level-characters-near-one",
+        "pure-gamma-gamma-level-characters-near-one-proof",
         "breit-wheeler-pair-production-table-data",
         "knot-operator-selection-postulate",
         "knot-operator-selection-multichannel",

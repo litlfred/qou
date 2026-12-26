@@ -154,6 +154,8 @@ export default chapter({
         "borromean-markov-trace-closed-form-proof",
         "h3-markov-wenzl-weights",
         "h3-markov-wenzl-weights-proof",
+        "positive-markov-trace-chirality-dichotomy",
+        "positive-markov-trace-chirality-dichotomy-proof",
         "h3-markov-wenzl-weights-context",
         "corrected-markov-trace",
         "corrected-markov-trace-proof",

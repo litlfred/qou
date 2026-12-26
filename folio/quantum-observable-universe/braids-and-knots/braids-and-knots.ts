@@ -104,6 +104,8 @@ export default chapter({
           blocks: [
             "markov-trace-borromean-intro",
             "markov-trace-inductive-limit",
+            "pimsner-popa-tl6-tl9",
+            "pimsner-popa-tl6-tl9-proof",
             "trm-hopf-sigma1-sq-closed-form",
             "trm-hopf-sigma1-sq-closed-form-table1-data",
             "trm-hopf-sigma1-sq-closed-form-proof",

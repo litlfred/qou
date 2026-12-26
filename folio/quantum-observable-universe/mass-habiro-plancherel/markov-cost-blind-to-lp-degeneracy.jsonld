@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-cost-blind-to-lp-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-cost-blind-to-lp-degeneracy",
+  "kind": "proposition",
+  "title": "A trace cost with an inserted element cannot move the dual variable off zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/rem-operator-selection-lp-degeneracy",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-cost-blind-to-lp-degeneracy"
+  ],
+  "tags": [
+    "linear-programming",
+    "lp-dual",
+    "degeneracy",
+    "trace-form-radical",
+    "operator-selection"
+  ],
+  "leanRef": "qou:QOU.Confinement.MarkovCostBlindToSignBlock.y_0_eq_zero_of_braidCost_left",
+  "text": "markov-cost-blind-to-lp-degeneracy.md",
+  "provenance": "authored"
+}

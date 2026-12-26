@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-h2-writhe-index-character",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:h2-writhe-index-character",
+  "kind": "proof",
+  "title": "Proof: normal form of powers of the Hecke generator in $H_2(q)$, and the writhe character",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-h2-writhe-index-character"
+  ],
+  "text": "h2-writhe-index-character-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sp2-lie-subalgebra-rank-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sp2-lie-subalgebra-rank-one",
+  "kind": "proposition",
+  "title": "Every Lie subalgebra of $\\mathfrak{sp}_2 = \\mathfrak{sl}_2$ has Lie rank at most one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-tannaka-dual",
+    "papers/quantum-observable-universe/blocks/def-maximal-torus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sp2-lie-subalgebra-rank-one"
+  ],
+  "cites": [
+    "references/fulton-harris1991",
+    "references/demazuregabriel1980"
+  ],
+  "tags": [
+    "lie-rank",
+    "sl2",
+    "symplectic-lie-algebra",
+    "cartan-subalgebra",
+    "atomicity"
+  ],
+  "leanRef": "qou:QOU.Atomicity.LieChain.rank_le_one_of_le_sl",
+  "text": "sp2-lie-subalgebra-rank-one.md",
+  "provenance": "authored"
+}

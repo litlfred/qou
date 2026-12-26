@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-three-strand-ladder-character",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:three-strand-ladder-character",
+  "kind": "proof",
+  "title": "Proof: the two-dimensional character of the three-strand ladder",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-three-strand-ladder-character"
+  ],
+  "text": "three-strand-ladder-character-proof.md",
+  "provenance": "authored"
+}

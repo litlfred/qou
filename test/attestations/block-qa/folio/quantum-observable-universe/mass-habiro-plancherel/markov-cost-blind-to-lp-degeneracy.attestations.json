@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/markov-cost-blind-to-lp-degeneracy",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/markov-cost-blind-to-lp-degeneracy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "823564b61354",
+          "ts": "57948cc579d0",
+          "lean": "2519c10cde4e",
+          "lean_statement": "4d6979a05f47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd8db36cc89236fa0c56f5031166cbf8abff2ec2",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-luez) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      }
+    ]
+  }
+}

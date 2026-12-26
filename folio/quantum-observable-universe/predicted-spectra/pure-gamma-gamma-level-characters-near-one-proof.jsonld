@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pure-gamma-gamma-level-characters-near-one",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pure-gamma-gamma-level-characters-near-one",
+  "kind": "proof",
+  "title": "Proof: level characters of pure $\\gamma\\gamma$ words near $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pure-gamma-gamma-level-characters-near-one"
+  ],
+  "text": "pure-gamma-gamma-level-characters-near-one-proof.md",
+  "provenance": "authored"
+}
