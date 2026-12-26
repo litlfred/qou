@@ -128,6 +128,11 @@
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] exists_hwEnd_eq / eq_zero_of_hwEnd: density theorem, every family in End_K(hw μ) is hit by the commutant; plus the finrank dimension count moved here from HighestWeight (PR 19524). Statements about vector spaces."
   },
+  "BraidKnotOctonion/MixedTensor/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS, Carl, 2026-12-26: field-bound by statement] TwoHecke.chi is LinearMap.trace on the highest-weight submodule; trace_act_eq, frobenius and chi_std_eq_tableaux are statements about traces of endomorphisms of subspaces over a field (over a ring the trace on a non-free submodule is not the character). The HighestWeight existence lemmas are over CommRing (PR 19524)."
+  },
   "BraidKnotOctonion/MixedTensor/Simple.lean": {
    "field-class": 1,
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
@@ -1055,8 +1060,8 @@
   },
   "QCalculus/QPartialFractions.lean": {
    "field-class": 1,
-   "pr": "qou-gwc1 — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "Restated over CommRing 2026-12-25: core (prod_div_prod_eqR, degree_diff_ltR via the few-roots lemma of LagrangeCoeffSum) and the q-Pochhammer residue tail (head_prodR, shifted_prodR, shifted_prod_eraseR, residue_eqR, finite_partialFractionsR with unit q, poles, numerators and pole differences; thetaCoeffU for Units-valued q). The one remaining [Field K] binder holds only the field corollaries and the field-valued defs coeffAtInfinity/residueFin/thetaCoeff used by Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection (import boundary, unchanged)."
+   "pr": "qou-gwc1 — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS, Carl, 2026-12-26: Transcendental import boundary] Restated over CommRing 2026-12-25: core (prod_div_prod_eqR, degree_diff_ltR via the few-roots lemma of LagrangeCoeffSum) and the q-Pochhammer residue tail (head_prodR, shifted_prodR, shifted_prod_eraseR, residue_eqR, finite_partialFractionsR with unit q, poles, numerators and pole differences; thetaCoeffU for Units-valued q). The one remaining [Field K] binder holds only the field corollaries and the field-valued defs coeffAtInfinity/residueFin/thetaCoeff used by Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection (import boundary, unchanged)."
   },
   "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
