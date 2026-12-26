@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T15:45:41.821305+00:00",
-  "commitSha": "740a99bd6058f78f9afa99c782c3057755a3d148",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:29:15.024659+00:00",
+  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "assertions": [
     {
       "name": "c_2/c_0 = (N-Z)^2/2 + (5-A)/8 on the bare product, for every A = 3..10 and every Z",
@@ -42,27 +42,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 73,
   "computation": "the_asymmetry_term_lives_at_vassiliev_type_two_probe",
   "scriptFile": "the_asymmetry_term_lives_at_vassiliev_type_two_probe.py",
-  "scriptHash": "0c7e3f60c86d",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "a70debb270e0",
+  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

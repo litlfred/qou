@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.Nuclear.PhotonVertexEigenphase
+import HeckeTemperleyLieb.BaxterisedMonodromy
 
 /-!
 # Transfer matrices, the Lie algebra and the photon vertex
@@ -40,11 +41,11 @@ matrix and the photon vertex relative to a Lie algebra.
 * **E, `baxter_ybe`.** Jones's Baxterisation of a Hecke generator,
   `R(u) = (u − u⁻¹)σ + u⁻¹h`, which equals `uσ − u⁻¹σ⁻¹` because `σ⁻¹ = σ − h`
   (`baxter_eq`), satisfies the Yang–Baxter equation with spectral parameter:
-  `R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`.
+  `R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`, for units `u, v` of any commutative ring. The
+  commuting transfer matrices it gives are in `HeckeTemperleyLieb.BaxterisedChain`.
 
 No measured value enters any statement. R1 and R2 are group theory over any group; R4 and E
-hold in any algebra over a commutative ring or field with the Hecke quadratic; only R3 uses an
-order.
+hold in any algebra over a commutative ring with the Hecke quadratic; only R3 uses an order.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987)
 Standard reference, not yet in the bibliography (bib verification pending: Crossref is
@@ -238,16 +239,20 @@ end R4
 
 section Baxter
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- The Baxterised Hecke generator `R(u) = (u − u⁻¹)σ + u⁻¹h`. -/
-def baxter (h u : K) (σ : A) : A := (u - u⁻¹) • σ + (u⁻¹ * h) • (1 : A)
+/-- The Baxterised Hecke generator `R(u) = (u − u⁻¹)σ + u⁻¹h`, for a unit `u`. -/
+def baxter (h : K) (u : Kˣ) (σ : A) : A :=
+  ((u : K) - (u⁻¹ : Kˣ)) • σ + (h * (u⁻¹ : Kˣ)) • (1 : A)
 
 /-- `R(u) = uσ − u⁻¹σ'` where `σ' = σ − h` is the inverse of `σ` when `σ² = hσ + 1`. -/
-theorem baxter_eq (h u : K) (σ : A) :
-    baxter h u σ = u • σ - u⁻¹ • (σ - h • (1 : A)) := by
+theorem baxter_eq (h : K) (u : Kˣ) (σ : A) :
+    baxter h u σ = (u : K) • σ - ((u⁻¹ : Kˣ) : K) • (σ - h • (1 : A)) := by
   unfold baxter
   module
+
+/-- `R(1) = h`. -/
+theorem baxter_one (h : K) (σ : A) : baxter h 1 σ = h • (1 : A) := by simp [baxter]
 
 /-- `σ − h` is a two-sided inverse of `σ` under the Hecke quadratic. -/
 theorem sigma_mul_sub {h : K} {σ : A} (H : σ * σ = h • σ + 1) :
@@ -257,18 +262,14 @@ theorem sigma_mul_sub {h : K} {σ : A} (H : σ * σ = h • σ + 1) :
   · rw [sub_mul, H, smul_mul_assoc, one_mul]; abel
 
 /-- **E.** The spectral Yang–Baxter equation for the Baxterised generators:
-`R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`, in any algebra over a field in which `σ₀, σ₁`
-satisfy the braid relation and the Hecke quadratic, for all nonzero `u, v`. -/
-theorem baxter_ybe {h u v : K} (hu : u ≠ 0) (hv : v ≠ 0) {σ₀ σ₁ : A}
+`R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`, in any algebra over a commutative ring in which
+`σ₀, σ₁` satisfy the braid relation and the Hecke quadratic, for all units `u, v`. -/
+theorem baxter_ybe {h : K} (u v : Kˣ) {σ₀ σ₁ : A}
     (H0 : σ₀ * σ₀ = h • σ₀ + 1) (H1 : σ₁ * σ₁ = h • σ₁ + 1)
     (Hb : σ₀ * σ₁ * σ₀ = σ₁ * σ₀ * σ₁) :
     baxter h u σ₀ * baxter h (u * v) σ₁ * baxter h v σ₀
       = baxter h v σ₁ * baxter h (u * v) σ₀ * baxter h u σ₁ := by
-  unfold baxter
-  have Hb' : σ₀ * (σ₁ * σ₀) = σ₁ * (σ₀ * σ₁) := by simpa only [mul_assoc] using Hb
-  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_add,
-    smul_smul, mul_assoc, H0, H1, Hb']
-  match_scalars <;> field_simp <;> ring
+  exact QOU.BaxterisedTransfer.baxter_units u v H0 H1 Hb
 
 end Baxter
 

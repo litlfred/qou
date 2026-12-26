@@ -181,7 +181,7 @@ statement remains open, exactly as for the classical volume
 conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
-rather than a conjectural limit. The aether parameter $q_0$ is pinned
+rather than a conjectural limit. The aether deformation parameter $q_0$ is pinned
 by the proton anchor ($\mathrm{Cal}_q$); the earlier muon anchor
 $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
 is superseded and is not used here.
@@ -227,16 +227,22 @@ $$
 $$
 
 since $(2\pi/N)\cdot\tfrac{3}{2}\log N = 3\pi \log N / N$ and
-$(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)$. **The two
-named terms are derived; the order of $r_N$ is not.** A relative
-correction $1 + O(1/N)$ in the asymptotic above would give
-$r_N = O(1/N^2)$, and check 1 of the probe below measures exactly
-that — the residual after subtracting the two terms falls by a factor
+$(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)$. Both
+named terms are proved: the quotient of $\langle 4_1 \rangle_N$ by
+$N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}$ tends to $3^{-1/4}$, which says
+$N r_N \to 0$. The next term is known too. With
+$\omega_1 = \tfrac{11\sqrt3\,\pi}{108}$,
+
+$$
+  r_N = \frac{2\pi}{N} \log\Bigl(1 + \frac{\omega_1}{N} + E_N\Bigr),
+$$
+
+and there is a proved bound for $|E_N|$ at each level $N$, a closed form in $N$ and two cut
+points of the sum, which one may choose within stated inequalities. The predicted
+leading term is therefore $r_N \approx \tfrac{11\sqrt3\,\pi^2}{54}\,N^{-2}$. That the bound for $E_N$ is of smaller order than $1/N$ along
+a good choice of cut points was checked numerically and is not proved. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
 $0.4928, 0.4966, 0.4983, 0.4992, 0.4996$ on successive doublings, against
-$1/2$ for a clean $1/N$ relative tail. That rate is measured here, not
-derived; the proposition cited above states the leading asymptotic and
-records the step from its two proved analytic inputs to the saddle
-hypotheses as still assumed.
+$1/2$ for a clean $1/N$ relative tail.
 
 At $N = \omega$ the leading monomial of $\delta$ is therefore
 $(\log \omega)/\omega$, which in the Berarducci--Mantova hierarchy
@@ -287,10 +293,8 @@ so the reduction is not the truncation of a convergent tail. The surreal
 form relocates the analysis into $\mathrm{st}$ faithfully; it does not
 make it small.
 
-**Scope.** This is an asymptotic statement about $4_1$ alone, resting on a
-cited expansion that is not re-derived here. What is established is that
-this corpus's own computed Kashaev sum reproduces that expansion, and that
-the three consequences hold. It does not bear on the volume conjecture for
+**Scope.** This is a statement about $4_1$ alone. The two named terms of $\delta_N$
+are proved, and the computed Kashaev sum reproduces them and the three consequences. It does not bear on the volume conjecture for
 any other knot, does not alter $\mathrm{st}$, and does not weaken the
 figure-eight discharge.
 
@@ -337,7 +341,7 @@ geometry.
 
 **Verification on known cases (provable now)**:
 
-4. The figure-eight knot $4_1$ \cite{andersen-hansen2006, murakami2008-acta-vietnam} and the trefoil $3_1$ \cite{murakami2004a, murakami2008-acta-vietnam} have the volume
+4. The figure-eight knot $4_1$ \cite{andersen-hansen2006, murakami2008-acta-vietnam} and the trefoil $3_1$ \cite{kashaev-tirkkonen2014, murakami2008-acta-vietnam} have the volume
  conjecture \cite[Conjecture~5.1]{murakami-murakami2001} proved. Compute $J_K(\zeta_\omega, \omega)$
  directly, take $\mathrm{st}$, and verify equality with the
  known volume.

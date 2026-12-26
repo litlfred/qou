@@ -81,8 +81,7 @@ theorem binet_recurrence (s lp lm : ℝ)
         = s * (lp ^ (n + 1) - lm ^ (n + 1)) + (lp ^ n - lm ^ n) := by
     rw [elp, elm, pow_succ, pow_succ]; ring
   unfold binet
-  field_simp
-  linarith [hnum]
+  rw [← mul_div_assoc, ← add_div, hnum]
 
 /-- **Shell structure eigenvalues** (manuscript claims (i)–(iii)).
 

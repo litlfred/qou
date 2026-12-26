@@ -4,8 +4,8 @@
   "computation": "qbeta-g3-aomega-route-a-newton-polygon",
   "engine": "python",
   "scriptFile": "computations/probes/qbeta_g3_aomega_route_a_newton_polygon.py",
-  "scriptCommitSha": "69e278d40612569c7f470ecbe15167965864a746",
-  "computedAt": "2026-09-07T09:36:12.241850+00:00",
+  "scriptCommitSha": "unknown",
+  "computedAt": "2026-12-22T16:37:48.511103+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-08-11-aomega-internal-derivation-attack-options.md",
@@ -258,8 +258,8 @@
       "note": "4_1 #connections=3∈{3,4}; 5_2 #connections=4∈{3,4} (derived). The L-degree/#connections reading of the 3↔4 is CONSISTENT across both knots (both land in {3,4}) — survives where R2 fails."
     }
   ],
-  "scriptHash": "b511b364a316",
-  "commitSha": "a548eb6f15a0bc1257dd10e524397903de11a685",
+  "scriptHash": "935907231566",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

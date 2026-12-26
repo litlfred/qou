@@ -127,7 +127,6 @@ theorem vacProj_apply (hi : i * i = -1) (x : Fin 8 → K) :
   simp only [vacProj, LinearMap.smul_apply, LinearMap.comp_apply, lmul_apply, h, smul_smul,
     phi_apply]
   congr 1
-  field_simp
   ring
 
 theorem vacProj_idem (hi : i * i = -1) : vacProj i ∘ₗ vacProj i = vacProj i := by
@@ -201,7 +200,7 @@ theorem Su_minimal (hi : i * i = -1) {X Y : Module.End K (Fin 8 → K)} (hX : X 
     smul_eq_mul, smul_smul]
   congr 1
   have hm' : X (vac i) m ≠ 0 := hm
-  field_simp
+  rw [inv_mul_cancel₀ hm', mul_one]
 
 /-- **Furey's eight states are a basis** of `𝕆_K` (hence, via `SuEquiv`, of `S_u`). -/
 theorem fock_linearIndependent (hi : i * i = -1) : LinearIndependent K (fock i) := by
@@ -668,10 +667,14 @@ theorem forced_chirality_embedding (hi : i * i = -1) {M : Type*} [AddCommGroup M
     rw [hG] at e0; simp [eOne] at e0
     refine ⟨-(x 1) / 8, ?_⟩
     rw [hx]; funext k; fin_cases k <;> simp [fock, eOne]
-    all_goals first | ring1 | (field_simp; ring1) | linear_combination e0 |
-      linear_combination -e0 | (field_simp; linear_combination e0) |
-      (field_simp; linear_combination -e0) | (field_simp; linear_combination 8 * e0) |
-      (field_simp; linear_combination -8 * e0)
+    all_goals first
+      | ring1
+      | linear_combination e0
+      | linear_combination -e0
+      | linear_combination (norm := ring1) e0 - x 1 * i * mul_inv_cancel₀ (by norm_num : (8 : K) ≠ 0)
+      | linear_combination (norm := ring1) -e0 - x 1 * i * mul_inv_cancel₀ (by norm_num : (8 : K) ≠ 0)
+      | linear_combination (norm := ring1) e0 + x 1 * i * mul_inv_cancel₀ (by norm_num : (8 : K) ≠ 0)
+      | linear_combination (norm := ring1) -e0 + x 1 * i * mul_inv_cancel₀ (by norm_num : (8 : K) ≠ 0)
 
 /-- **Flavour obstruction.** No chirality-blind (`G`-commuting) operator carries the `S_u`
 vacuum onto a nonzero multiple of the `S_d` vacuum: Furey's `S_u ↔ S_d` exchange is `G`-odd,

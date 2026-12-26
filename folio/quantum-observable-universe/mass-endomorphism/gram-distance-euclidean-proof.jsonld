@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gram-distance-euclidean",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gram-distance-euclidean",
+  "kind": "proof",
+  "title": "Proof: the distance read off a Gram matrix is the Euclidean distance of the realising vectors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean"
+  ],
+  "text": "gram-distance-euclidean-proof.md",
+  "provenance": "authored"
+}

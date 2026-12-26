@@ -1,0 +1,312 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:07.369653+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_five_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of entropy (11/4), number (3/11), g_dec (43/4), E_I^H, and c_s^2 identities"
+    },
+    {
+      "name": "epem_reheating_temperature_cube_11_4_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact comoving entropy transfer (T_gamma / T_nu)^3 = 11/4"
+    },
+    {
+      "name": "relic_neutrino_photon_ratio_3_11_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact cancellation of zeta(3) and pi^2: n_{nu,0}/n_{gamma,0} = 3/11"
+    },
+    {
+      "name": "relic_neutrino_number_density_112_cm3_per_flavor",
+      "computed": "112.0139471245436671612801",
+      "expected": "112.014",
+      "passed": true,
+      "tolerance": "0.01",
+      "source": "Exact SI 2019 relic neutrino density n_{nu,0} = 112.014 cm^-3 per flavor at T_{gamma,0} = 2.72548 K"
+    },
+    {
+      "name": "neutrino_decoupling_above_electron_mass_adiabatic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU G_F (#18946) & M_Pl (#18974) give T_dec(nu_e) = 1.361 MeV > m_e = 0.511 MeV"
+    },
+    {
+      "name": "radiation_dof_increases_with_neff_3p044",
+      "computed": "3.382629349915534809152440",
+      "expected": "3.38263",
+      "passed": true,
+      "tolerance": "0.0001",
+      "source": "g_*^rad(N_eff = 3.044) = 3.38263 > g_*^rad(3) = 3.36264"
+    },
+    {
+      "name": "neutrino_mass_conversion_scale_93p04_eV",
+      "computed": "93.04455152741227835392814",
+      "expected": "93.0446",
+      "passed": true,
+      "tolerance": "0.01",
+      "source": "First-principles rho_c/h^2 / (n_{nu,0} (N_eff/3)^(3/4)) = 93.045 eV (vs Mangano 2005 93.14 eV)"
+    },
+    {
+      "name": "qou_omega_nu_h2_NO_vs_IO_desi_planck_discrimination",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "#18987 pure QOU Sum(m_nu)_NO = 59.27 meV clears DESI 2024 (<72 meV) & Planck (<120 meV); IO (100.3 meV) fails DESI"
+    },
+    {
+      "name": "qou_omega_nu_h2_NO_value",
+      "computed": "0.0006370195229432467246814264",
+      "expected": "0.0006370",
+      "passed": true,
+      "tolerance": "0.000005",
+      "source": "Pure QOU NO neutrino density Omega_nu h^2 = 0.0006370 (f_nu = 0.445%, Delta P/P = -3.56%)"
+    },
+    {
+      "name": "qou_hydrogen_ionization_energy_13p5983_eV",
+      "computed": "13.59828726428329045705625",
+      "expected": "13.598287",
+      "passed": true,
+      "tolerance": "1e-5",
+      "source": "QOU Form C alpha & m_p/m_e give E_I^H = 13.598287 eV (lambda_Lya = 121.568 nm)"
+    },
+    {
+      "name": "saha_half_ionization_entropy_suppression",
+      "computed": "1369.018835386732012201728",
+      "expected": "1369.02",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Exact Saha X_e = 1/2 at QOU E_I^H & Y_p: z_Saha = 1369.02 (E_I^H / k_B T = 42.26)"
+    },
+    {
+      "name": "peebles_bottleneck_delays_recombination_below_saha",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Peebles 3-level inhibition factor 0 < C_P(z_*) < 1 delays last scattering from z_Saha = 1369 to z_* = 1089.9"
+    },
+    {
+      "name": "peebles_ode_step_convergence",
+      "computed": "0.020395205949165162690",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Peebles implicit backward-Euler convergence between dz=4 and dz=2"
+    },
+    {
+      "name": "peebles_last_scattering_redshift_zstar_matches_planck",
+      "computed": "1090.4285763464064358",
+      "expected": "1089.92",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Converged 2nd-order Crank-Nicolson 3-level Peebles tau(z_*)=1 yields z_* = 1090.43 (+0.047% vs Planck/HyRec 1089.92)"
+    },
+    {
+      "name": "peebles_baryon_drag_epoch_zd_lags_zstar_and_matches_planck",
+      "computed": "1060.4523640216020242",
+      "expected": "1059.94",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Converged Crank-Nicolson 3-level Peebles tau_d(z_d)=1 yields z_d = 1060.45 < z_* (+0.048% vs Planck 1059.94)"
+    },
+    {
+      "name": "baryon_photon_sound_speed_and_Rb_bounds_at_zstar",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At z_*, R_b = 0.623 < 1 (explaining z_d < z_*) and c_s = 0.453 c < c/sqrt(3)"
+    },
+    {
+      "name": "gauss_legendre_horizon_quadrature_convergence",
+      "computed": "9.856024475490525434777849e-11",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "Pure 105-dps 4-point composite Gauss-Legendre convergence (64 vs 128 & 128 vs 256 panels)"
+    },
+    {
+      "name": "cmb_comoving_sound_horizon_rs_zstar_matches_planck",
+      "computed": "144.40176974903576649",
+      "expected": "144.43",
+      "passed": true,
+      "tolerance": "0.26",
+      "source": "105-dps sound horizon r_s(z_*) = 144.402 Mpc (-0.11 sigma vs Planck 2018)"
+    },
+    {
+      "name": "bao_comoving_drag_horizon_rs_zd_matches_planck",
+      "computed": "147.05982027161507745",
+      "expected": "147.09",
+      "passed": true,
+      "tolerance": "0.26",
+      "source": "105-dps BAO drag horizon r_s(z_d) = 147.060 Mpc > r_s(z_*) (-0.12 sigma vs Planck 2018)"
+    },
+    {
+      "name": "cmb_acoustic_angle_100_theta_star_matches_planck",
+      "computed": "1.0407604358917278693",
+      "expected": "1.04109",
+      "passed": true,
+      "tolerance": "0.00050",
+      "source": "105-dps 100 theta_* = 1.040760 (-0.032% / -1.10 sigma vs Planck 2018 1.04109 +/- 0.00030)"
+    },
+    {
+      "name": "f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+      "computed": "2.2221228285550550873e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "cosmology-relic-neutrino-and-recombination-bridge",
+  "scriptFile": "cosmology_relic_neutrino_and_recombination_bridge_probe.py",
+  "scriptHash": "996aa00476cf",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py"
+  },
+  "description": "Wave-13 Zero-Fit Primordial Cosmology: e^+e^- entropy transfer (11/4, 3/11), N_eff = 3.044, neutrino decoupling T_dec, #18987 Omega_nu h^2 (NO vs IO), exact Saha & Peebles 3-level recombination (z_*, z_d), and 105-dps Gauss-Legendre CMB/BAO acoustic scale (r_s, 100 theta_*).",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge",
+    "f29_wave15_substrate_bridge": "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+    "f29_wave15_substrate_max_rel_err": "2.2221228285550550873e-85",
+    "f26_gravity_scale_boundary_status": "OPEN external gravity-scale input (Newton constant G_N & M_Pl); NEVER fake-derived",
+    "f27_cosmic_epoch_boundary_status": "OPEN external cosmic-epoch inputs (CMB monopole temperature, Hubble parameter, baryon & CDM densities); NEVER fake-derived",
+    "sympy_stage_t2_defects": {
+      "epem_entropy_11_4_defect": 0,
+      "relic_number_3_11_defect": 0,
+      "neutrino_decoupling_43_4_defect": 0,
+      "hydrogen_reduced_mass_defect": 0,
+      "baryon_photon_sound_speed_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "m_e_kg": "9.109383713480622345000839656268107340694590128079431745902288950494861820072425018752e-31",
+      "m_p_over_m_e": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sigma_T_m2": "6.652458705364313991363790659560659658590011073084384572965031897218076604612032239265e-29",
+      "G_F_sigma_minus1_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "G_N_SI": "6.674300000000000000000000000000000000000000000000000000000000000000000000000000000000e-11",
+      "M_Pl_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "Y_p_BBN_18964": "0.2451414456000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sum_mnu_NO_pure_QOU_eV_18987": "0.05927119582646050793163409315201947654850690533238340895453746549179962790472295113779",
+      "sum_mnu_IO_pure_QOU_eV_18987": "0.1003033750854357193838666176604054468488748680352629817306070123654390882360148261081"
+    },
+    "pillar1_entropy_decoupling_neff_85dps": {
+      "g_S_before_exact": "11/2",
+      "g_S_after_exact": "2/1",
+      "T_gamma_over_T_nu_cubed_exact": "11/4",
+      "n_nu_over_n_gamma_per_flavor_exact": "3/11",
+      "g_dec_exact": "43/4",
+      "T_nu0_K": "1.945354563857973997002849989549297977083764174522971470617202400271489675670126116365",
+      "n_gamma0_cm_inv3": "410.7178061233267795913602167900672965834040906748642720534717014698789691169136450981",
+      "n_nu0_per_flavor_cm_inv3": "112.0139471245436671612800591245638081591102065476902560145831913099669915773400850268",
+      "n_nu0_total_3flav_cm_inv3": "336.0418413736310014838401773736914244773306196430707680437495739299009747320202550803",
+      "g_star_rad_Neff_3": "3.362643905961433780373627257001444199946066136306345400475287435797840553492917625975",
+      "g_star_rad_Neff_3p044": "3.382629349915534809152440456770798714878608439638838466348924984856208881610813751156",
+      "delta_g_star_rad_QED_and_decoupling": "0.01998544395410102877881319976935451493254230333249306587363754905836832811789612518097",
+      "T_dec_scale_GF2_MPl_MeV": "0.8443996972158909456917098881494650040067044654079426551226119354994668091390515992055",
+      "T_dec_nue_MeV": "1.360978333732564262664414431010104324947144730787411759336212329336225179885383425982",
+      "m_e_MeV": "0.5109989506682277794879659565297022114890580193192566766559177711654386128244020589687"
+    },
+    "pillar2_relic_neutrino_density_85dps": {
+      "m_conv_Neff_3_eV": "94.06617656892830978731872847427412122266845848379307811158500800483220341621199520200",
+      "m_conv_Neff_3p044_eV": "93.04455152741227835392814377237652839519087579063412252149864795506981254661632841766",
+      "Omega_nu_h2_NO_pure_QOU": "0.0006370195229432467246814263854062923794846753501104359825385788781516518209446543689102",
+      "Omega_nu_h2_NO_at_mangano_93p14": "0.0006363667149072418717160628425168507252362777038048465638236790368456047659944486916233",
+      "Omega_nu_h2_IO_pure_QOU": "0.001078014493475041212049476462454743556332967749975705306243406952752608479440626817387",
+      "Omega_gamma_h2": "2.472902741721362227233130237045844164850734842693739520885996038348329043541674578936e-5",
+      "Omega_rad_h2_Neff_3p044": "4.182456696816637594896603763199031479374794453413832168151927107934040368848002042463e-5",
+      "f_nu_NO": "0.004454463319830582677855962282387161829054638501610765999464551012847737076489316711678",
+      "f_nu_IO": "0.007515018575067669539214679572821457591231652141298849638393090851401115636398827233507",
+      "matter_power_suppression_8fnu_NO": "-0.03563570655864466142284769825909729463243710801288612799571640810278189661191453369343",
+      "matter_power_suppression_8fnu_IO": "-0.06012014860054135631371743658257166072985321713039079710714472681120892509119061786806"
+    },
+    "pillar3_recombination_and_cmb_bao_85dps": {
+      "E_I_H_eV": "13.59828726428329045705625374611153454757097123423226227318886016651264870452861989949",
+      "lambda_Lya_nm": "121.5684456172674303037018051879765838737032991680039112042459011446842770999054103790",
+      "z_Saha_half_ionization": "1369.018835386732012201727952014984768913890520207130019336716486577643081545829772949",
+      "T_Saha_K": "3733.958935469830364615565498657800687979430335014128725101834049837634665891528129578",
+      "E_I_H_over_kT_Saha": "42.26119614798697519357192566816664910641808691111157306996023718921951761581827072758",
+      "z_star_peebles_tau1": "1090.428576346406435841385428374964866069665776594040991297895270991364004628439950553",
+      "z_star_pull_sigma_vs_planck18": "2.03430538562574",
+      "z_d_peebles_taud1": "1060.452364021602024157801488676411970917934676730310117698844105389795769239085984227",
+      "z_d_pull_sigma_vs_planck18": "1.70788007200675",
+      "C_P_peebles_at_zstar": "0.02161188399532879768409038102051503625853447303117618006586808728902686149332420115897",
+      "X_e_at_zstar": "0.1326794781145169223279729579549705757251238203774220261162453401438859731044745896546",
+      "peebles_zstar_dz4_vs_dz2_diff": "0.020395205949165162690",
+      "peebles_zd_dz4_vs_dz2_diff": "0.015833283267252129375",
+      "R_b_at_zstar": "0.6216198738918936338411650530044962339123677056083329229170092235988839036576449404749",
+      "c_s_over_c_at_zstar": "0.4533825946115708910313730200597571391797743002952461651801052653460673267686048714926",
+      "r_s_zstar_Mpc": "144.4017697490357664913800512442307501140338573821491410609881710980132159448987031432",
+      "r_s_zstar_pull_sigma_vs_planck18": "-0.108577888323975",
+      "r_s_zd_Mpc": "147.0598202716150774513930999290124750249252986352301243925559203521769424475791455285",
+      "r_s_zd_pull_sigma_vs_planck18": "-0.116075878403548",
+      "D_M_zstar_Mpc": "13874.64057713836226828572320835896491631715131498354165185178312651226935584812564680",
+      "100_theta_star": "1.040760435891727869332754366103052685972121065732278272463641362740720028497877014476",
+      "100_theta_star_pull_sigma_vs_planck18": "-1.09854702757377",
+      "gl4_rs_convergence_Mpc": "5.3736030714876487012e-17",
+      "gl4_DM_convergence_Mpc": "9.8560191018874539471e-11"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Read-only cosmological background & Planck 2018 / DESI 2024 observational benchmarks (zero fitted parameters).",
+      "fixsen_2009_T_gamma0_K": "2.72548",
+      "planck_2018_omega_b_h2": "0.02237",
+      "planck_2018_omega_c_h2": "0.1200",
+      "planck_2018_h": "0.6736",
+      "planck_2018_eta_B": "6.12e-10",
+      "planck_2018_z_star": "1089.92 +/- 0.25",
+      "planck_2018_z_d": "1059.94 +/- 0.30",
+      "planck_2018_r_s_zstar_Mpc": "144.43 +/- 0.26",
+      "planck_2018_r_s_zd_Mpc": "147.09 +/- 0.26",
+      "planck_2018_100_theta_star": "1.04109 +/- 0.00030",
+      "planck_2018_sum_mnu_95CL_eV": "< 0.120",
+      "desi_2024_sum_mnu_95CL_eV": "< 0.072",
+      "froustey_bennett_Neff_SM": "3.0440 +/- 0.0002",
+      "mangano_2005_m_conv_eV": "93.14"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

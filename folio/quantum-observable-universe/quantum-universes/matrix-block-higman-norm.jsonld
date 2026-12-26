@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:matrix-block-higman-norm",
+  "kind": "lemma",
+  "title": "The Higman norm on a matrix block is the trace times the identity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-higman-norm-map"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-matrix-block-higman-norm"
+  ],
+  "cites": [
+    "references/higman1955",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "higman-norm",
+    "matrix-units",
+    "trace",
+    "schur-element"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.schurWeightedNorm_eq_trace_smul_one",
+  "text": "matrix-block-higman-norm.md",
+  "provenance": "authored"
+}

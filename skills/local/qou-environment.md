@@ -93,6 +93,18 @@ The `lean_build` tool warns if the local clone is >7 days stale and
 offers `update_local_mathlib: true` to fetch the latest commits.
 Shell scripts use `scripts/lib/lean-env.sh` for the same logic.
 
+### Remote VM Cold-Pickup Clone & Swarm Bootstrap
+
+On a fresh remote VM, **never** run a bare `gh repo clone litlfred/qou` (which fetches `7+ GB` of historical `cat/folio-assistant-sci/lake-cache/*` orphan branches). Clone `main` single-branch and run the idempotent bootstrap script once on `main`:
+
+```bash
+gh repo clone litlfred/qou /home/antigravity/litlfred/qou -- --single-branch --branch main
+cd /home/antigravity/litlfred/qou
+bash scripts/swarm-vm-bootstrap.sh --workers 10 --wt-root /home/antigravity/wt
+```
+
+`scripts/swarm-vm-bootstrap.sh` mounts `cat-harness`/`folio-assistant` via `.github/mount-from-lock.sh`, installs `bun` dependencies, restores the base Mathlib + QOU oleans (`scripts/lean-cache-restore.sh`), excludes the 6 platform mounts in `.git/info/exclude`, seeds worker worktrees with `0`-byte symlinked caches + `cp -aln` hardlinked QOU oleans, and pre-warms `/tmp/strangler-ratchet-base-*` once on `main`.
+
 #### Manual fallback when auto-detection fails (cache 403 / LSP timeout)
 
 In sandboxed cloud environments the auto-detection sometimes does not
@@ -524,12 +536,21 @@ To extract the deploy infrastructure for another repo, copy `deploy/`,
 ### Session-start hook
 
 `SessionStart` hooks in `.claude/settings.json` run, in order:
-`setup-elan-symlinks.sh` + `setup-lean-toolchain.sh` (Lean toolchain setup —
-output redirected to `${TMPDIR:-/tmp}/qou-setup-lean.log`), `lean-build-bg.sh`
-(background build; output to `${TMPDIR:-/tmp}/qou-lean-build-bg.log`, status to
-`/tmp/qou-lean-build-status.json`), and `session-start-coord-sweep.sh` (surfaces
-the active bean work-plan + sibling-PR coordination). The Lean scripts source
-`scripts/lib/lean-env.sh` for shared environment detection and exit quietly when
+`mount-fsh-guts.sh` (platform and beans mount; first, because the Lean
+scripts load the platform's `lean-env.sh`), `setup-lean-toolchain.sh` (Lean
+toolchain setup and olean cache restore — output redirected to
+`${TMPDIR:-/tmp}/qou-setup-lean.log`), the background `build-pyhecke-native.sh`
+and `fix-python-pdf-deps.sh`, the platform's
+`cat-harness-tools/scripts/setup-elan-symlinks.sh` (puts elan/lake/lean on
+every shell's PATH), `lean-build-bg.sh` (background build; output to
+`${TMPDIR:-/tmp}/qou-lean-build-bg.log`, status to
+`/tmp/qou-lean-build-status.json`), and `session-start-coord-sweep.sh`
+(surfaces the active bean work-plan + sibling-PR coordination). qou keeps no
+copy of the platform's scripts (T11 / bean qou-aq9i). The Lean scripts source
+`scripts/lib/lean-env.sh`, which sets qou's paths and loads
+`cat-harness-tools/scripts/lib/lean-env.sh` (it stops with a message when the
+platform is not mounted; a CI job runs `.github/mount-from-lock.sh` first).
+They exit quietly when
 `release.lean-lang.org` is firewalled, so a sandbox without Lean does not flood
 the session transcript. If Lean is unavailable and the request requires it, the
 editor skill suggests the `lean_setup` MCP tool rather than silently failing.

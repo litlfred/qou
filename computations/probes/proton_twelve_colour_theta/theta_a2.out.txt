@@ -1,0 +1,5 @@
+theta_A2(q)          = -q**3 - 2*q - 2/q - 1/q**3
+theta = -[3]!        : True
+Laurent constant term: 0
+theta_A2(1)          = -6
+2 * theta_A2(1)      = -12

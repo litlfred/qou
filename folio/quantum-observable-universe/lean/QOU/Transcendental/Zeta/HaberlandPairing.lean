@@ -18,10 +18,9 @@ Haberland's formula (Haberland 1983; Kohnen–Zagier 1984, §1.4; Paşol–Popa 
 expresses the Petersson product as the invariant pairing of `MathlibExt.PeriodPolynomialPairing`
 applied to periods:
 
-  `c_k · (f, g) = ⟨r_f | (T - T⁻¹), conj r_g⟩`
+  `6 (-2i)^{k-1} · (f, g) = ⟨r_f | (T - T⁻¹), conj r_g⟩`   (`k ≥ 1`).
 
-for a nonzero constant `c_k` depending only on `k` (Kohnen–Zagier normalise it as a rational
-multiple of `(2i)^{k-1}`). This is the period side of the duality in
+It is proved here (`haberland_formula`). This is the period side of the duality in
 `rem:rh-fibre-functor-polarisation`: the Petersson form, whose positivity is a theorem at each
 weight, is written entirely through periods and an `SL₂(ℤ)`-invariant algebraic pairing.
 
@@ -33,21 +32,32 @@ In this file:
 * `petersson k f g = ∫_F f(z) conj(g(z)) y^{k-2} dx dy` over the standard fundamental domain
   `F = {|Re z| ≤ 1/2, |z| ≥ 1, Im z > 0}`;
 * `petersson_conj_symm`: `(g, f) = conj (f, g)`, proved;
-* `HaberlandFormula k` (cited class, §3b-cond): the identity, with one universal nonzero
-  constant. Archimedean step: T3 natDegree_periodPolynomial_le (the marker formerly named `HaberlandFormula`, now in the chain) (an integral identity on `ℍ` obtained by
-  Stokes' theorem on the fundamental domain);
-* `haberland_constant_re_eq_zero`: under the cited class, for even `k`, if some Petersson
-  product is nonzero then the constant is purely imaginary. The proof is algebraic: the
+* `haberland_formula`: the identity, for every weight `k ≥ 1`. The Eichler integral
+  `E_f(z) = ∫_z^{i∞} f(τ)(X - τ)^w dτ` satisfies `E_f(z + 1) = E_f(z) | T⁻¹` and
+  `E_f(-1/z) | S = E_f(z) - r_f`. Green's formula above the unit circle (`UpperPrimitive.green`)
+  turns the Petersson product into an integral along the arc `|z| = 1`; the two vertical sides
+  cancel by the first relation. The reflection `z ↦ -1/z` of the arc and the second relation leave
+  only the period polynomial of `f`, and the fundamental theorem of calculus gives a pairing with
+  `E_g` at the elliptic point `ρ`. The rest is algebra
+  (`PeriodPolynomial.six_mul_pairing_sub`);
+* `haberland_constant_re_eq_zero`: any constant relating the two sides is purely imaginary in
+  even weight as soon as one Petersson product is nonzero. The proof is algebraic: the
   Petersson form is Hermitian and the Haberland form is antisymmetric
-  (`PeriodPolynomial.haberlandForm_swap`). This matches the `(2i)^{k-1}` of
-  Kohnen–Zagier, `k - 1` odd;
-* `petersson_eq_zero_of_periods_zero`: under the cited class, a cusp form with zero period
-  polynomial has `(f, f) = 0`. With positivity of the Petersson norm (a theorem of analysis,
-  not used here) this is the injectivity half of Eichler–Shimura.
+  (`PeriodPolynomial.haberlandForm_swap`);
+* `petersson_eq_zero_of_periods_zero` and `eq_zero_of_periodPolynomial_eq_zero`: a cusp form
+  with zero period polynomial has `(f, f) = 0`, and therefore vanishes on the upper half-plane,
+  because the Petersson product is definite (`eq_zero_of_petersson_self`). This is the
+  injectivity half of Eichler–Shimura.
+
+Refs: K. Haberland, *Perioden von Modulformen einer Variabler und Gruppencohomologie I*,
+Math. Nachr. 112 (1983) 245–282; W. Kohnen, D. Zagier, *Modular forms with rational periods*,
+in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249, §1.4; V. Paşol, A. A. Popa,
+*Modular forms and period polynomials*, Proc. London Math. Soc. 107 (2013) 713–743, Thm 4.1.
 
 Base ring: `ℂ`, behind the transcendental boundary.
 
-The other archimedean statements of this file are one per module in the `HaberlandPairing/` chain; import `QOU.Transcendental.Zeta.HaberlandPairing.PeterssonEqZeroOfPeriodsZero` for all of them.
+The other archimedean statements of this file are one per module in the `HaberlandPairing/` chain; import
+`QOU.Transcendental.Zeta.HaberlandPairing.EqZeroOfPeriodPolynomialEqZero` for the main results.
 -/
 
 namespace QOU.Transcendental.Zeta.Haberland
@@ -81,19 +91,5 @@ def fundamentalDomain : Set ℂ := {z | 0 < z.im ∧ |z.re| ≤ 1 / 2 ∧ 1 ≤ 
 /-- The Petersson product `(f, g) = ∫_F f(z) conj(g(z)) y^{k-2} dx dy`. -/
 noncomputable def petersson (k : ℕ) (f g : ℂ → ℂ) : ℂ :=
   ∫ z in fundamentalDomain, f z * conj (g z) * ((z.im ^ (k - 2) : ℝ) : ℂ)
-
-/-- **Haberland's formula (cited, not formalised).** There is a nonzero constant `c_k` such
-that for all level-one cusp forms `f, g` of weight `k`,
-`c_k (f, g) = ⟨r_f | (T - T⁻¹), conj r_g⟩`.
-Refs: K. Haberland, *Perioden von Modulformen einer Variabler und Gruppencohomologie I*,
-Math. Nachr. 112 (1983) 245–282; W. Kohnen, D. Zagier, *Modular forms with rational periods*,
-in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249, §1.4; V. Paşol, A. A. Popa,
-*Modular forms and period polynomials*, Proc. London Math. Soc. 107 (2013) 713–743, Thm 4.1.
-Archimedean step: T3 `HaberlandFormula`. -/
-class HaberlandFormula (k : ℕ) : Prop where
-  /-- one universal nonzero constant relates the Petersson product and the Haberland form -/
-  identity : ∃ c : ℂ, c ≠ 0 ∧ ∀ f g : ℂ → ℂ, IsLevelOneCuspForm k f → IsLevelOneCuspForm k g →
-    c * petersson k f g =
-      haberlandForm (k - 2) (periodPolynomial k f) (conjPoly (periodPolynomial k g))
 
 end QOU.Transcendental.Zeta.Haberland

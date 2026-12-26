@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "creignou-diet2008",
+  "library": {
+    "docId": "arxiv-0803.1227v1",
+    "dir": "library/arxiv-0803.1227v1",
+    "pdf": "library/arxiv-0803.1227v1/0803.1227v1.pdf",
+    "stage": "candidates",
+    "pages": 11,
+    "sections": 7,
+    "arxiv": "0803.1227v1"
+  },
+  "type": "article",
+  "title": "Linear programming bounds for unitary space time codes",
+  "author": [
+    {
+      "family": "Creignou",
+      "given": "Jean"
+    },
+    {
+      "family": "Diet",
+      "given": "Hervé"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "number": "arXiv:0803.1227",
+  "URL": "https://arxiv.org/abs/0803.1227",
+  "note": "PDF library/arxiv-0803.1227v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

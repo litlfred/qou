@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T15:06:26.026631+00:00",
-  "commitSha": "78ffb9359d28d494459514bea7ad618d88047278",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:01:02.217330+00:00",
+  "commitSha": "1a5029d0b24e4a25b51bb71ff798f7e010b23af8",
   "assertions": [
     {
       "name": "at_least_one_word_identifies_as_4G",
@@ -18,31 +18,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 91576,
+  "durationMs": 36503,
   "computation": "whitehead-volume-identification",
   "scriptFile": "whitehead_volume_search.py",
-  "scriptHash": "65c1ae9e0095",
-  "scriptCommitSha": "9d52483f519dfa887dbf3eacd70314e37ae2ee13",
+  "scriptHash": "c833849c7ec6",
+  "scriptCommitSha": "unknown",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
-      "computations/whitehead_volume_search.py"
+      "whitehead_volume_search.py"
     ],
-    "reproduce": "python3 -u computations/whitehead_volume_search.py"
+    "reproduce": "python3 -u whitehead_volume_search.py"
   },
   "description": "Whitehead link (L5a1) braid word identified FORMULA-FREE by the Kashaev/colored-Jones volume test: Vol -> 4G (regular ideal octahedron). No colored-Jones form is assumed; the volume is read off the near-root growth rate. Discriminants: torus/split Vol 0, Whitehead 4G = 3.66386, Borromean 2Vol(oct) = 7.32772. PRODUCER ADDED 2026-08-30 (bean qou-nro6): this script computed these numbers and only PRINTED them, so the committed witness was a hand-transcription with no provenance -- the qou-bake pattern. It now emits. Verified before wiring: the Richardson values for the recorded word [1,-2,1,-2,1] reproduce the committed witness exactly where they overlap (N8 -> 3.399, N10 -> 3.681).",
   "data": {

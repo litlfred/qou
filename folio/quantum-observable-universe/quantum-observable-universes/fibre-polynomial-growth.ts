@@ -3,11 +3,16 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:fibre-polynomial-growth",
   title: "Polynomial growth of the fibre (named choice N46)",
-  lean: { ref: "qou:QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth" },
   uses: ["def:quantum-observable-universe", "conj:fibre-rank-naturality"],
   cites: ["bichon2003", "bichon-derijdt-vaes2006", "woronowicz1987", "walton-wang2016", "chirvasitu-walton-wang2019"],
   tags: ["fibre-functor", "growth", "named-choice", "conditional"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-19",
+      body: "**Carrier class.** Owner card answer 2026-12-19 12:25Z, verbatim \"Yes, add the carrier class\" on \"Give named choice N46 a Lean carrier class like rank-naturality?\". lean.ref now names the class `FibrePolynomialGrowth n d` (fields: the Clebsch–Gordan rank recurrence, nonnegativity, polynomial boundedness) in QOU/BraidsAndKnots/FibreRankGrowth.lean, mirroring `RankNaturality`. The class carries the hypotheses, not the conclusion: `FibrePolynomialGrowth.eq_two` derives `n = 2` from `eq_two_of_polyBounded`, and `FibrePolynomialGrowth.rankNaturality` derives rank-naturality. `fibrePolynomialGrowth_two` shows the class is inhabited at n = 2. No instance is asserted for the framework. Sorry-free, axioms propext/Classical.choice/Quot.sound, lean-direct.",
+    },
     {
       kind: "status",
       date: "2026-12-17",

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-dune-hyperk-octant-binary-pair",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:dune-hyperk-octant-binary-pair",
+  "kind": "prose",
+  "title": "Anti-correlated octant and CP-phase binary pair for DUNE and Hyper-Kamiokande",
+  "text": "dune-hyperk-octant-binary-pair.md",
+  "provenance": "authored"
+}

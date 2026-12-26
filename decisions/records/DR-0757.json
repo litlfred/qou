@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L65",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L65",
+      "ref": "docs/coordination/owner-rulings.md#L259",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L259",
       "quote": "Not proved here\" lines are fixed by three rules. Owner card tap (13:39:23Z, same thread, card `cmsg_01H9cBvdoT3vcjHkS7QAyTqg1mc69KLwN6A7XFT63b2idR`), verbatim option: *\"Use all three rules"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 65"
+      "note": "from owner-rulings.md line 259"
     }
   ],
   "summary": "\"Not proved here\" lines are fixed by three rules",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L65",
+  "targetLabel": "docs/coordination/owner-rulings.md#L259",
   "tags": {
     "roles": [
       "adjudicator",

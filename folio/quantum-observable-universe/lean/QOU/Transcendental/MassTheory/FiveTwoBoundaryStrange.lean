@@ -1,22 +1,23 @@
 import QOU.Transcendental.MassTheory.FiveTwoBoundaryStrange.Identities
+import QOU.Transcendental.MassTheory.FiveTwoBoundaryStrange.KontsevichZagier
 
 /-!
-# 5₂ boundary lemma, reduced to two strange-sum growth statements
+# 5₂ boundary lemma, reduced to one strange-sum growth statement
 
 The horn law for the inner sum `F(y) = Σ_j y^j/(ζ;ζ)_j²` (`horn_law_const_loss`,
 `horn_law_mirror_const_loss`) bounds `F` on the circle from `F(1)` and `F(ζ)`. By
 `innerF_boundary_strange` these are strange sums divided by `N²`:
 
 * `F(ζ) = K_N/N²` with `K_N = Σ_{n<N} (ζ;ζ)_n`, Kontsevich's strange function. Its
-  polynomial growth (`KontsevichZagierPolyGrowth`) is a **cited** result: Zagier,
+  polynomial growth is proved (`kontsevichZagier_polyGrowth`: `|K_N| ≤ 4 N²`). Zagier,
   *Vassiliev invariants and a strange identity related to the Dedekind eta-function*,
-  Topology 40 (2001), gives `K_N ~ e^{πi/4} N^{3/2}`.
+  Topology 40 (2001), gives the sharper `K_N ~ e^{πi/4} N^{3/2}`, which is not used.
 * `|F(1)| = |S_N|/N²` with `S_N = Σ_{n<N} (ζ;ζ)_n²`. Its polynomial growth
   (`SquareStrangePolyGrowth`) is a **conjecture**, tracked by bean `qou-sq52`. Measured:
   `S_N = K_N²/N + ½·conj K_N + O(√N)`, `|S_N| ≈ N²`. The finite identity
   `S_N = Σ_n Ψ_n (ζ⁻¹;ζ⁻¹)_n` (`fine_root_of_unity`) is proved; its growth is open.
 
-Both are named hypotheses here, never assumed silently.
+The conjecture is a named hypothesis here, never assumed silently.
 
 Archimedean step: T1 innerF_boundary_poly
 -/
@@ -24,22 +25,19 @@ Archimedean step: T1 innerF_boundary_poly
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
 
-/-- **Cited (Zagier 2001).** Kontsevich's strange function at `e^{2πi/N}` grows polynomially. -/
-def KontsevichZagierPolyGrowth : Prop :=
-  ∃ C : ℝ, ∃ k : ℕ, ∀ N : ℕ, 1 ≤ N → ‖∑ n ∈ Finset.range N, qPochZ N n‖ ≤ C * (N : ℝ) ^ k
-
 /-- **Conjecture (bean `qou-sq52`).** The square strange sum `Σ_{n<N} (ζ;ζ)_n²` at
 `e^{2πi/N}` grows polynomially. -/
 def SquareStrangePolyGrowth : Prop :=
   ∃ C : ℝ, ∃ k : ℕ, ∀ N : ℕ, 1 ≤ N → ‖∑ n ∈ Finset.range N, qPochZ N n ^ 2‖ ≤ C * (N : ℝ) ^ k
 
-/-- **Boundary lemma, conditional.** Under the cited Zagier growth and the square-sum
-conjecture, both boundary values of the 5₂ inner sum grow at most polynomially; in
+/-- **Boundary lemma, conditional.** Under the square-sum conjecture, both boundary values of the 5₂ inner sum grow at most polynomially; in
 particular `|F(1)|, |F(ζ)| ≤ e^{o(N)}`. -/
-theorem innerF_boundary_poly (hK : KontsevichZagierPolyGrowth) (hS : SquareStrangePolyGrowth) :
+theorem innerF_boundary_poly (hS : SquareStrangePolyGrowth) :
     ∃ C : ℝ, ∃ k : ℕ, ∀ N : ℕ, 1 ≤ N →
       ‖innerF N 1‖ ≤ C * (N : ℝ) ^ k ∧ ‖innerF N (zetaN N)‖ ≤ C * (N : ℝ) ^ k := by
-  obtain ⟨C₁, k₁, h₁⟩ := hK
+  obtain ⟨C₁, k₁, h₁⟩ : ∃ C : ℝ, ∃ k : ℕ, ∀ N : ℕ, 1 ≤ N →
+      ‖∑ n ∈ Finset.range N, qPochZ N n‖ ≤ C * (N : ℝ) ^ k :=
+    ⟨4, 2, kontsevichZagier_polyGrowth⟩
   obtain ⟨C₂, k₂, h₂⟩ := hS
   refine ⟨max C₁ C₂, k₁ + k₂, fun N hN => ?_⟩
   have hN0 : N ≠ 0 := by omega

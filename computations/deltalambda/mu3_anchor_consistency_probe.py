@@ -49,6 +49,13 @@ what a naive "the package constant is more precise" reading would suggest.
 THE QUESTION this probe answers: does the mixing change any conclusion, or is it below the
 noise of every claim that was made?
 
+TRACE OBJECT AND CONVENTION.  `Δ²g` is the second difference of the **signed cyclic Markov
+trace** `tr_M = Σ_λ y_λ χ_λ` (bare character) with **convention-D** weights,
+`z = z_D = q³/(q²+1)` (owner ruling 2026-12-22, "Signed cyclic, rerun under D", bean
+qou-8jq2; preregistered in `mu3-signed-trace-rerun.prereg.md`).  Until 2026-12-22 it used
+`Σ_λ y_λ |χ_λ|`.  The pure-proton and pure-muon legs are gated against the production
+signed tr_M (`tr_M_via_wenzl_bridge_mpfr`) on every word, at their own pin.
+
 WHAT IS CHECKED.  `Δ²g` is recomputed three ways on identical braid words:
   * `mixed`        — y_λ from cache (muon), χ at proton q₀   [what #4657 actually did]
   * `pure_proton`  — both at the proton q₀ (cache bypassed via the live closed form)
@@ -82,6 +89,7 @@ from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import _mu3_signed_trace as ST  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]
                        / "tools" / "qou-substrate" / "python"))
@@ -112,13 +120,21 @@ def chis(word, q_mp):
             for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(9, f, q_s, dps)}
 
 
-def d2_under(word, ga, gb, ymap, q_mp):
-    def g_of(sub):
-        return chis([x for x in word if x[2] % 3 != 2 or x[2] in sub], q_mp)
-    ce, ca, cb, cab = g_of(set()), g_of({ga}), g_of({gb}), g_of({ga, gb})
+def d2_under(word, ga, gb, ymap, q_mp, gate=False):
+    """Δ²g of the signed cyclic tr_M; with gate=True also checks each word against the
+    production signed tr_M at q_mp. Returns (d2, prod_ok, max |Δ|)."""
+    subs = (set(), {ga}, {gb}, {ga, gb})
+    words = [[x for x in word if x[2] % 3 != 2 or x[2] in sub] for sub in subs]
+    ce, ca, cb, cab = (chis(w_, q_mp) for w_ in words)
     blocks = sorted(set(ce) & set(ca) & set(cb) & set(cab) & set(ymap))
-    return sum(ymap[l] * (abs(cab[l]) - abs(ca[l]) - abs(cb[l]) + abs(ce[l]))
-               for l in blocks)
+    sg = ST.signed
+    d2 = sum(ymap[l] * (sg(cab[l]) - sg(ca[l]) - sg(cb[l]) + sg(ce[l])) for l in blocks)
+    ok, dmax = True, mp.mpf(0)
+    if gate:
+        for w_, ch in zip(words, (ce, ca, cb, cab)):
+            _o, _p, dif, ok1 = ST.check_production(w_, ymap, ch, q_mp)
+            ok, dmax = ok and ok1, max(dmax, dif)
+    return d2, ok, dmax
 
 
 def main() -> int:
@@ -148,24 +164,29 @@ def main() -> int:
 
     E0p = mp.mpf(str(M_E_MEV)) / (Q_PROTON * (Q_PROTON - 1))
     E0m = mp.mpf(str(M_E_MEV)) / (Q_MUON * (Q_MUON - 1))
-    results, verdicts = {}, []
+    results, verdicts, prod_all_ok = {}, [], True
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():
         full = atom_braid_word_3A(Z, N, include_inter=True)
         ga, gb = sorted({x[2] for x in full if x[2] % 3 == 2})
         row = {}
         print(f"\n── {name} ──")
-        for label, ymap, q_mp, E0 in (
-            ("mixed (what #4657 did)", y_cached, Q_PROTON, E0p),
-            ("pure proton", y_proton, Q_PROTON, E0p),
-            ("pure muon  ", y_muon, Q_MUON, E0m),
+        for label, ymap, q_mp, E0, gate in (
+            ("mixed (what #4657 did)", y_cached, Q_PROTON, E0p, False),
+            ("pure proton", y_proton, Q_PROTON, E0p, True),
+            ("pure muon  ", y_muon, Q_MUON, E0m, True),
         ):
-            d2 = d2_under(full, ga, gb, ymap, q_mp)
+            d2, pok, pdiff = d2_under(full, ga, gb, ymap, q_mp, gate=gate)
+            prod_all_ok = prod_all_ok and pok
             c3 = -E0 * d2
             door = "OPEN" if d2 < 0 else "CLOSED"
+            pr = f"   production {'OK' if pok else 'FAIL'} ({mp.nstr(pdiff, 3)})" if gate else ""
             print(f"   {label:<24} Δ²g = {float(d2):+.9f}   c₃ = {float(c3):+.6f} MeV"  # float64-ok: display-only print
-                  f"   door {door}")
+                  f"   door {door}{pr}")
             row[label.strip()] = {"d2": mp.nstr(d2, 20), "c3_MeV": mp.nstr(c3, 20),
                                   "submodular": bool(d2 < 0)}
+            if gate:
+                row[label.strip()]["production_ok"] = bool(pok)
+                row[label.strip()]["production_max_abs_diff"] = mp.nstr(pdiff, 5)
             verdicts.append(bool(d2 < 0))
         base = mp.mpf(row["mixed (what #4657 did)"]["d2"])
         for k in ("pure proton", "pure muon"):
@@ -181,7 +202,7 @@ def main() -> int:
     print(f"    bug. y_λ came from the IDEAL 3-CAL layer (muon, CAL-2 via m_μ/m_e) while χ")
     print(f"    was evaluated at the EXPERIMENTAL layer (proton). The {float(rel_q)*1e9:.2f} ppb gap IS")  # float64-ok: display-only print
     print(f"    the μ–p substrate tension.")
-    print(f"  * Its SIZE is ~1e-7 relative on Δ²g — far below the 5–8% |χ| effect and")
+    print(f"  * Its SIZE is ~1e-7 relative on Δ²g — far below the 43–48% |χ|-vs-signed effect and")
     print(f"    utterly below any sign question. Every conclusion is unchanged:"
           f" door {'CLOSED under all three readings' if same else 'VERDICT FLIPS — serious'}.")
     print(f"  * The #4662 sign rule is anchor-INDEPENDENT: all 30 signs agree.")
@@ -193,6 +214,10 @@ def main() -> int:
                        output_dir=Path(__file__).resolve().parent)
     w.add_assertion("verdict_unchanged_across_anchors", 1 if same else 0, 1)
     w.add_assertion("sign_rule_anchor_independent", 1 if signs_agree else 0, 1)
+    w.add_assertion("production_signed_tr_M_both_pins", 1 if prod_all_ok else 0, 1)
+    for _k, _v in ST.stamp(Q_PROTON).items():
+        w.add_parameter(_k, _v)
+    w.add_parameter("z_D_muon", mp.nstr(ST.z_D(Q_MUON), 30))
     w.add_parameter("q0_proton", mp.nstr(Q_PROTON, 30))
     w.add_parameter("q0_muon", mp.nstr(Q_MUON, 30))
     # Was `float(rel_q) * 1e9` -- a raw float64 field entering the witness, and
@@ -230,7 +255,8 @@ def main() -> int:
         "Recurring class flagged as bean tnjb."
     )
     w.set_description(
-        "Quantifies the q0 anchor mixing in the mu3 Frechet probe. Recomputes Delta^2 g "
+        "Quantifies the q0 anchor mixing in the mu3 Frechet probe, on the signed cyclic "
+        "Markov trace tr_M = sum y_lambda chi_lambda (convention D, z = z_D). Recomputes Delta^2 g "
         "three ways -- mixed (as merged), pure proton, pure muon -- on identical braid "
         "words. Door CLOSED under all three; the #4662 sign rule is anchor-independent "
         "(all 30 signs agree). Correct convention is pure muon per the AGENTS.md q0-anchor "
@@ -254,7 +280,7 @@ def main() -> int:
     # the anchor audit compares these against the canonical value character for
     # character.
     w.save(q0_comparison(muon=Q_MUON_STR, proton=Q_PROTON_STR, reason=_reason))
-    return 0 if same else 1
+    return 0 if (same and prod_all_ok) else 1
 
 
 if __name__ == "__main__":

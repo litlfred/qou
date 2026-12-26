@@ -12,7 +12,7 @@
   ],
   "label": "prose:intro-physics-notation-translation",
   "kind": "prose",
-  "title": "Physics notation and partially applied slot operators",
+  "title": "Physics notation and bra–ket slot operators",
   "cites": [
     "references/dirac1939",
     "references/abramsky-coecke2004",

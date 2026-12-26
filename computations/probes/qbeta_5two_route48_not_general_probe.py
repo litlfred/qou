@@ -45,7 +45,7 @@ kind that has been overlooked.
 import json
 import pathlib
 
-from mpmath import arg, fabs, im, log, mp, mpf, nstr, pi, polylog, polyroots, re
+from mpmath import arg, fabs, im, log, mp, mpf, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -53,6 +53,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import all_roots_mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 CASES = {
@@ -73,7 +74,7 @@ def rogersL(z):
 
 def galois_L(coeffs):
     """(Galois sum of Rogers L, arg of the upper complex root)."""
-    rs = polyroots(coeffs, maxsteps=900, extraprec=3500)
+    rs = all_roots_mp(coeffs)
     up = [r for r in rs if im(r) > mpf(10) ** -35]
     if not up:
         return None, None
@@ -150,7 +151,7 @@ def main() -> int:
 
     # ---- G4: target unmoved -------------------------------------------------
     A = re(sum(polylog(2, z) for z in
-               polyroots([1, -2, 3, -1], maxsteps=900, extraprec=3500)))
+               all_roots_mp([1, -2, 3, -1])))
     _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
     _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({

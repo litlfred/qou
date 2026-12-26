@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Coulomb shape factor of concentric charged shells is scale-free
@@ -120,7 +121,15 @@ theorem shapeFactorSq_single_shell (P r : K) (hP : P ≠ 0) (hr : 0 < r) :
   unfold shapeFactorSq shellEnergy shellMoment shellCharge
   simp only [Finset.sum_singleton, max_self]
   have hr0 : r ≠ 0 := hr.ne'
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eqn2K : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  all_goals try have eqn4K : (4 : K) * 4⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination ((4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2
+      + 4⁻¹)*(P^4*P⁻¹^4 + P^3*P⁻¹^3 + P^2*P⁻¹^2 + P*P⁻¹ + 1)) * (mul_inv_cancel₀ hP)
+      + (P^5*P⁻¹^5*(r*r⁻¹ + 1)*(4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2
+      + 4⁻¹)) * (mul_inv_cancel₀ hr0) + (P^5*r^2*P⁻¹^5*r⁻¹^2*(2*2⁻¹
+      + 1)*(4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2 + 4⁻¹)) * eqn2K
+      + (-4*P^10*r^4*P⁻¹^10*r⁻¹^4*2⁻¹^4) * eqn4K
 
 end QOU.Nuclear.CoulombShell

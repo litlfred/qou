@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-13T14:47:09.166696+00:00",
-  "commitSha": "1660c49f2ffe48802c11fb6d79993b6b460c27ab",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T23:07:44.295029+00:00",
+  "commitSha": "1f19ad09f4e6aa1da2c3b892e3be88c2dcf38521",
   "assertions": [
     {
       "name": "closed_form_exact_identity_D",
@@ -22,7 +22,7 @@
     },
     {
       "name": "closed_form_matches_transfer_D",
-      "computed": 1.978609698966818e-50,
+      "computed": 7.012323704481437e-50,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-18",
@@ -30,7 +30,7 @@
     },
     {
       "name": "closed_form_matches_transfer_T",
-      "computed": 7.054777616928169e-51,
+      "computed": 4.683696521359376e-50,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-18",
@@ -38,7 +38,7 @@
     },
     {
       "name": "closed_form_matches_transfer_3He",
-      "computed": 5.3262514295381345e-51,
+      "computed": 3.6914024636560737e-50,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-18",
@@ -46,7 +46,7 @@
     },
     {
       "name": "closed_form_matches_transfer_4He",
-      "computed": 1.8683349827724795e-51,
+      "computed": 5.172259903595943e-50,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-18",
@@ -54,7 +54,7 @@
     },
     {
       "name": "residual_law_reproduced_D",
-      "computed": 13.388163329300998,
+      "computed": 13.388161491724151,
       "expected": -0.01,
       "passed": false,
       "tolerance": "0.02",
@@ -62,7 +62,7 @@
     },
     {
       "name": "residual_law_reproduced_T",
-      "computed": 18.74515728634711,
+      "computed": 18.745155448770262,
       "expected": -0.07,
       "passed": false,
       "tolerance": "0.02",
@@ -70,7 +70,7 @@
     },
     {
       "name": "residual_law_reproduced_3He",
-      "computed": 16.52236315042289,
+      "computed": 16.522361312846044,
       "expected": -1.4,
       "passed": false,
       "tolerance": "0.02",
@@ -78,7 +78,7 @@
     },
     {
       "name": "residual_law_reproduced_4He",
-      "computed": 23.81710734313176,
+      "computed": 23.817105505554913,
       "expected": 0.27,
       "passed": false,
       "tolerance": "0.02",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 437656,
+  "durationMs": 865799,
   "computation": "probe-9b-laurent-degree-10a5",
   "scriptFile": "probe_9b_laurent_degree_10a5.py",
-  "scriptHash": "49ecf3394d0a",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "1e2de8418167",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -106,14 +106,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -126,7 +127,7 @@
   "parameters": {
     "compute_dps": 85,
     "q0": "1.1099785827513808075916690956107688798744991218736",
-    "Q_beta_n_MeV": 0.78233340931,
+    "Q_beta_n_MeV": 0.78233355931,
     "pn_convention": "bring_color_weighted (proven leading δ)"
   },
   "data": {
@@ -204,7 +205,7 @@
           "3/2",
           "7/5"
         ],
-        "wall_sec": 4.8
+        "wall_sec": 7.99
       },
       {
         "atom": "T",
@@ -213,7 +214,7 @@
           "3/2",
           "7/5"
         ],
-        "wall_sec": 79.7
+        "wall_sec": 148.63
       }
     ],
     "per_nucleon_increments": [
@@ -284,14 +285,14 @@
         "tr_atom_closed": "0.15196833920423160759266569775106614127124096465526",
         "prod_f": "0.50822978937673896257799579765589360389830839091657",
         "one_minus_prod_f": "0.49177021062326103742200420234410639610169160908343",
-        "rel_diff_vs_transfer_atom": 1.978609698966818e-50,
-        "rel_diff_vs_transfer_free": 6.703922603764526e-51,
-        "B_pred_MeV": "0.11503952891212265563965671204",
+        "rel_diff_vs_transfer_atom": 7.012323704481437e-50,
+        "rel_diff_vs_transfer_free": 3.7853165994669828e-50,
+        "B_pred_MeV": "0.11503955096912436008609919747",
         "B_AME_MeV": 2.2245662,
-        "Delta_lambda": "19.3374070724795820430073736593",
-        "log_q0_Delta_lambda": 28.388163329300998,
+        "Delta_lambda": "19.3374033648397558780688047828",
+        "log_q0_Delta_lambda": 28.38816149172415,
         "law_10A_minus_5": 15,
-        "dev_from_law": 13.388163329300998,
+        "dev_from_law": 13.388161491724151,
         "degrees_one_minus_prod_f": {
           "leading_deg_s": 6,
           "lowest_deg_s": -10,
@@ -318,11 +319,11 @@
         },
         "writhe_diff_atom_minus_free": 0,
         "log_decomposition": {
-          "log_q0_BAME_over_Qbeta": 10.015612330461668,
+          "log_q0_BAME_over_Qbeta": 10.015610492884822,
           "minus_log_q0_tr_free": 11.570377111236288,
           "minus_log_q0_one_minus_prod_f": 6.802173887603041,
           "trace_side_total": 18.37255099883933,
-          "total": 28.388163329300998
+          "total": 28.38816149172415
         }
       },
       {
@@ -338,14 +339,14 @@
         "tr_atom_closed": "0.029144042360972065357254218791869844065838803564738",
         "prod_f": "0.20513564044864976892685000166038351176091031419587",
         "one_minus_prod_f": "0.79486435955135023107314999833961648823908968580413",
-        "rel_diff_vs_transfer_atom": 1.4329497630402714e-51,
-        "rel_diff_vs_transfer_free": 7.054777616928169e-51,
-        "B_pred_MeV": "0.088347358540585078576081782578",
+        "rel_diff_vs_transfer_atom": 4.683696521359376e-50,
+        "rel_diff_vs_transfer_free": 1.069596009649167e-50,
+        "B_pred_MeV": "0.0883473754797872496976112180713",
         "B_AME_MeV": 8.4817962,
-        "Delta_lambda": "96.0050910418971477948683548336",
-        "log_q0_Delta_lambda": 43.74515728634711,
+        "Delta_lambda": "96.0050726344499793423160124645",
+        "log_q0_Delta_lambda": 43.74515544877026,
         "law_10A_minus_5": 25,
-        "dev_from_law": 18.74515728634711,
+        "dev_from_law": 18.745155448770262,
         "degrees_one_minus_prod_f": {
           "leading_deg_s": 0,
           "lowest_deg_s": -12,
@@ -372,11 +373,11 @@
         },
         "writhe_diff_atom_minus_free": -1,
         "log_decomposition": {
-          "log_q0_BAME_over_Qbeta": 22.84243879855204,
+          "log_q0_BAME_over_Qbeta": 22.842436960975192,
           "minus_log_q0_tr_free": 18.70239060911051,
           "minus_log_q0_one_minus_prod_f": 2.2003278786845626,
           "trace_side_total": 20.90271848779507,
-          "total": 43.74515728634711
+          "total": 43.74515544877026
         }
       },
       {
@@ -392,14 +393,14 @@
         "tr_atom_closed": "0.058596253654436380218956715452130256830877107284183",
         "prod_f": "0.31138631207259565241288839663309982228956162859607",
         "one_minus_prod_f": "0.68861368792740434758711160336690017771043837140393",
-        "rel_diff_vs_transfer_atom": 1.425413605500314e-51,
-        "rel_diff_vs_transfer_free": 5.3262514295381345e-51,
-        "B_pred_MeV": "0.101376632442850654817038143115",
+        "rel_diff_vs_transfer_atom": 3.6914024636560737e-50,
+        "rel_diff_vs_transfer_free": 9.508021033085294e-51,
+        "B_pred_MeV": "0.101376651880209063082955591089",
         "B_AME_MeV": 7.71804132,
-        "Delta_lambda": "76.1323505626497702209148845074",
-        "log_q0_Delta_lambda": 41.52236315042289,
+        "Delta_lambda": "76.1323359654840826168587120457",
+        "log_q0_Delta_lambda": 41.522361312846044,
         "law_10A_minus_5": 25,
-        "dev_from_law": 16.52236315042289,
+        "dev_from_law": 16.522361312846044,
         "degrees_one_minus_prod_f": {
           "leading_deg_s": 8,
           "lowest_deg_s": -4,
@@ -426,11 +427,11 @@
         },
         "writhe_diff_atom_minus_free": 1,
         "log_decomposition": {
-          "log_q0_BAME_over_Qbeta": 21.938078292863928,
+          "log_q0_BAME_over_Qbeta": 21.938076455287085,
           "minus_log_q0_tr_free": 16.008740724598354,
           "minus_log_q0_one_minus_prod_f": 3.5755441329606032,
           "trace_side_total": 19.58428485755896,
-          "total": 41.52236315042289
+          "total": 41.522361312846044
         }
       },
       {
@@ -447,14 +448,14 @@
         "tr_atom_closed": "0.011237417659767421564199549374410607269662696081261",
         "prod_f": "0.12568415289526626941387850586668409901893672284696",
         "one_minus_prod_f": "0.87431584710473373058612149413331590098106327715304",
-        "rel_diff_vs_transfer_atom": 1.8581648319750578e-51,
-        "rel_diff_vs_transfer_free": 1.8683349827724795e-51,
-        "B_pred_MeV": "0.0611570076028097391738287051307",
+        "rel_diff_vs_transfer_atom": 5.172259903595943e-50,
+        "rel_diff_vs_transfer_free": 7.967741520223644e-51,
+        "B_pred_MeV": "0.0611570193286941694243910368604",
         "B_AME_MeV": 28.2956624,
-        "Delta_lambda": "462.672447673846146440944941255",
-        "log_q0_Delta_lambda": 58.81710734313176,
+        "Delta_lambda": "462.672358963773123977460212088",
+        "log_q0_Delta_lambda": 58.81710550555491,
         "law_10A_minus_5": 35,
-        "dev_from_law": 23.81710734313176,
+        "dev_from_law": 23.817105505554913,
         "degrees_one_minus_prod_f": {
           "leading_deg_s": 2,
           "lowest_deg_s": -6,
@@ -481,11 +482,11 @@
         },
         "writhe_diff_atom_minus_free": 0,
         "log_decomposition": {
-          "log_q0_BAME_over_Qbeta": 34.38909358218723,
+          "log_q0_BAME_over_Qbeta": 34.38909174461038,
           "minus_log_q0_tr_free": 23.140754222472577,
           "minus_log_q0_one_minus_prod_f": 1.2872595384719538,
           "trace_side_total": 24.42801376094453,
-          "total": 58.81710734313176
+          "total": 58.81710550555491
         }
       }
     ],

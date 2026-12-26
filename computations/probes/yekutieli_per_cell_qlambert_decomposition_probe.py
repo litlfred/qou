@@ -216,7 +216,7 @@ def main() -> int:
     builder.add_data("correction_54ppb_value", str(correction_54ppb))
     builder.add_data("qlambert_kernel_at_n_cells", str(q_lambert_kernel_n_cells))
     builder.add_data("qlambert_kernel_alpha_em_ratio",
-                     float(q_lambert_kernel_n_cells / alpha_em))
+                     fmt(q_lambert_kernel_n_cells / alpha_em))
     builder.add_data("per_cell_hypotheses", [
         {"name": name, "value": fmt(val)}
         for name, val in hypotheses

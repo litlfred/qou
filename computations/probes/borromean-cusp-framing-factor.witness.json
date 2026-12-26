@@ -1,11 +1,11 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:20:55.302991+00:00",
-  "commitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "computedAt": "2026-12-22T16:36:38.867998+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "scriptFile": "computations/probes/borromean_cusp_framing_factor.py",
-  "scriptHash": "fcfe820c6d79",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "cf6a7bac8ab1",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "description": "The c\u2080\u2194NZ-torsion factor on the Borromean rings is 2^(c\u22121), not a framing artifact: all 2^c peripheral framings give |det|\u226564 (min=64, all-meridian), none 16. Audit-only; no fit; nothing wired.",
   "auditOnly": true,
   "parameters": {
@@ -30,5 +30,8 @@
     "c0_borromean": "-1.38281 (\u2248 -ln4)",
     "whitehead_prediction_factor": 2,
     "note": "meridian framing 64 is the unique minimum; no framing yields 16, so the factor 4 is the reduced-Habiro-vs-Kashaev normalization 2^(c-1), not a framing choice. Whitehead (c=2 -> factor 2) is the decisive confirmation; the per-cusp-2 mechanism is the multi-cusp saddle Gaussian, recorded not proved."
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

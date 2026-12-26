@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "flavour-residual-symmetry-bring.witness.json"
@@ -250,7 +251,33 @@ def main():
         r["n_distinct_ckm_patterns"] = len(r["ckm_patterns"])
         w["T2_T3_S4_" + ("3prime_std_x_sign" if tw else "3_standard")] = r
     w["T4_georgi_jarlskog"] = t4()
-    OUT.write_text(json.dumps(w, indent=1, sort_keys=True) + "\n")
+    w["comparison_boundary_experimental"] = {
+        "role": "experimental_comparison_target_only",
+        "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+        "benchmarks": {
+            "NuFIT60_PMNS_sin2_theta12": {
+                "value": "0.307",
+                "uncertainty": "0.012",
+                "citation": "NuFIT 6.0 / PDG 2024",
+            },
+            "NuFIT60_PMNS_sin2_theta23": {
+                "value": "0.561",
+                "uncertainty": "0.015",
+                "citation": "NuFIT 6.0 / PDG 2024",
+            },
+            "NuFIT60_PMNS_sin2_theta13": {
+                "value": "0.02195",
+                "uncertainty": "0.00058",
+                "citation": "NuFIT 6.0 / Daya Bay / RENO / PDG 2024",
+            },
+            "PDG2024_CKM_Vus": {
+                "value": "0.22431",
+                "uncertainty": "0.00085",
+                "citation": "PDG 2024",
+            },
+        },
+    }
+    OUT.write_text(json.dumps(q0_stamped(w, "independent", 'exact sympy over Q(zeta) on the Bring curve; reads no q0'), indent=1, sort_keys=True) + "\n")
     print(json.dumps(w, indent=1, sort_keys=True))
 
 

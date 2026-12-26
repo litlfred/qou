@@ -4,11 +4,12 @@ export default proposition({
   label: "prop:no-free-scale",
   title: "No free scale: one residual unit, rigid generator scalings, and thermal time from the Reeb pressure",
   lean: {
-    ref: "qou:QOU.FluidDynamics.CalibrationLengths.no_free_scale_statement",
+    ref: "qou:QOU.FluidDynamics.ThermalTimeCausalStep.no_free_scale_causal_statement",
   },
   proofs: ["prf:no-free-scale"],
   uses: [
     "prop:calibration-lengths",
+    "prop:first-step-causal-glide-and-spiroid-opening",
     "rem:energy-scale-planck",
   ],
   tags: [

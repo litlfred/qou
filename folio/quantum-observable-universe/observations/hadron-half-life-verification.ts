@@ -24,5 +24,11 @@ export default example({
   lean: { ref: "qou:QOU.Archimedean.HalfLifeVerification.all_six_agree",
     validation: "not_checked",
   },
-  uses: ["rem:hadron-half-life-regimes"],
+  uses: ["rem:hadron-half-life-regimes", "conj:n-v-leading-order-derivation", "conj:deuteron-counit-skein-binding", "rem:qvalue-observation"],
+  computation: {
+    engine: "python",
+    script: "computations/t35-weak-vertex.py",
+    witness: "computations/t35-weak-vertex.witness.json",
+    status: "experimental",
+  },
 });

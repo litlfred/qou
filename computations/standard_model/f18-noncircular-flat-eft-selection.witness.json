@@ -1,0 +1,279 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:28:55.557653+00:00",
+  "commitSha": "879c7d2aca482dceb0043e4a3308c2c462562cbc",
+  "assertions": [
+    {
+      "name": "sympy_all_28_stage_t2_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of Theorems 1-7 incl. 2b/4b/6b (28/28)"
+    },
+    {
+      "name": "dual_flint_vs_mpmath_max_relative_diff",
+      "computed": "5.04548598814e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "400-bit python-flint (arb) vs 115-dps mpmath across pure-q_0 constants and all 6 UV ladder rungs"
+    },
+    {
+      "name": "sweedler_step_4s0_strictly_between_0_and_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: 0 < 4 * s_0 < 1 guaranteeing >4x/rung at d=5 and >16x/rung at d=6"
+    },
+    {
+      "name": "uv_ladder_strict_monotonic_hierarchy_k2_to_k20",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: 1 < M_{H2}/M_Z < M_{4C}^{(6)}/M_Z < M_{4C}^{(7)}/M_Z < M_R^{(14)}/M_Z < Lam_15/M_Z < M_U^{(20)}/M_Z"
+    },
+    {
+      "name": "nonminimal_xi_ordering_and_conformal_rg_fixed_point",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 5: 0 = xi_min < xi_SA = 1/12 < xi_conf = 1/6, beta_xi(1/6) = 0, beta_xi(0), beta_xi(1/12) != 0"
+    },
+    {
+      "name": "seesaw_d5_d6_unitarity_lock_MR_eta_eq_mnu",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Theorem 6: exact dimensionless M_R * eta = m_nu lock at k_R = 14"
+    },
+    {
+      "name": "option_a_kl_mue_rate_suppression_exceeds_4_pow_52",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6: (M_U^{(20)} / M_{4C}^{(7)})^4 = s_0^(-52) > 4^52 (> 10^33x rate decoupling)"
+    },
+    {
+      "name": "k7_vs_k6_e871_rate_suppression_exceeds_256",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3/6: (M_{4C}^{(7)} / M_{4C}^{(6)})^4 = s_0^(-4) > 256 (344.87x)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 402,
+  "computation": "f18-noncircular-flat-eft-selection",
+  "scriptFile": "f18_noncircular_flat_eft_selection_probe.py",
+  "scriptHash": "388f0a6cc08d",
+  "scriptCommitSha": "879c7d2aca482dceb0043e4a3308c2c462562cbc",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_noncircular_flat_eft_selection_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_noncircular_flat_eft_selection_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 + 115-dps FLINT/mpmath + SymPy non-circular F18 flat EFT selection, xi R |H|^2 obstruction, and pure-q_0 Warsaw d=4,5,6 decoupling audit (zero measurement-based pass/fail gates, zero measured literals in model).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0,
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F18NonCircularFlatEftSelectionBridge.lean",
+    "lean_sha256": "aa557ee965f2e7c4a588430f76410fa9f9f6441bad96cd73ac64c791ab406351",
+    "precision_config": {
+      "mpmath_work_dps": 115,
+      "flint_prec_bits": 400,
+      "output_dps": 85
+    },
+    "sympy_stage_t2_verification": {
+      "checks": {
+        "thm1_w1_at_n0_1_eq_115": true,
+        "thm1_w2_at_n0_1_eq_neg333": true,
+        "thm1_w3_at_n0_1_eq_218": true,
+        "thm1_weights_kill_1_1_1": true,
+        "thm1_parametric_triangle_eq_neg1320_nh_minus_n0": true,
+        "thm2_lambda5_unique_pos_hypercharge_doublet": true,
+        "thm2_lambda5_unique_neg_hypercharge_doublet": true,
+        "thm2_lambda5_conjugate_hypercharge_sum_zero": true,
+        "thm2b_flat_d4_scalar_ops_at_nh1_eq_2": true,
+        "thm2b_flat_d4_scalar_ops_at_nh2_eq_14": true,
+        "thm2b_flat_d4_scalar_ops_jump_factorization": true,
+        "thm3_4s_lt_1_at_q_upper_1110_1000": "True",
+        "thm4_n32_even_linear_gradient_identity": true,
+        "thm4b_n32_even_cubic_gradient_identity": true,
+        "thm4b_curved_q_hyperbolic_gradient_sq_separation": true,
+        "thm5_weyl_conformal_xi_eq_1_6": true,
+        "thm5_spectral_action_lichnerowicz_1_12": true,
+        "thm5_ordering_0_lt_1_12_lt_1_6": "True",
+        "thm5_beta_xi_fixed_point_at_1_6": true,
+        "thm5_beta_xi_nonzero_coeff_at_0": true,
+        "thm5_beta_xi_nonzero_coeff_at_1_12": true,
+        "thm5_flat_space_xi_degeneracy": true,
+        "thm6_seesaw_unitarity_lock_MR_eta_eq_mnu": true,
+        "thm6_lfv_quartic_lock": true,
+        "thm6_option_a_k4c_to_kU_rate_ratio_s52": true,
+        "thm6b_weinberg_d5_count_ng3_eq_6_complex": true,
+        "thm6b_warsaw_d6_baryon_conserving_ng3_eq_2499": true,
+        "thm6b_h2_1loop_custodial_cHBox_sos_identity": true
+      },
+      "all_zero_defects": true,
+      "count_passed": 28,
+      "count_total": 28
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "5.04548598813763e-114",
+      "seesaw_unitarity_lock_rel_res": "0.0"
+    },
+    "pure_qou_constants": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "s0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "four_s0": "0.928209816667055725079218054143",
+      "N_v_tree": "262.100163820666953177937408281"
+    },
+    "uv_ladder_dimensionless_eft_grading": {
+      "H2_k2": {
+        "k": 2,
+        "Mk_over_MZ": "18.5706740899705997647870989664",
+        "d5_suppression_MZ_over_Mk": "0.0538483414848180750075011557050",
+        "d6_suppression_MZ_over_Mk_sq": "0.00289964388066557928698356543457",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "0.0211384038900520730021101920180"
+      },
+      "M4C_k6_excluded": {
+        "k": 6,
+        "Mk_over_MZ": "6404.46718778028668142332543242",
+        "d5_suppression_MZ_over_Mk": "0.000156141013870443184839594441830",
+        "d6_suppression_MZ_over_Mk_sq": "2.43800162124899310372723753467e-8",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "1.77730318189051597261715616277e-7"
+      },
+      "M4C_k7": {
+        "k": 7,
+        "Mk_over_MZ": "27599.2219551262833367776673812",
+        "d5_suppression_MZ_over_Mk": "3.62329054647230684150916670977e-5",
+        "d6_suppression_MZ_over_Mk_sq": "1.31282343841555879435256419762e-9",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "9.57048286604942361083019300066e-9"
+      },
+      "MR_k14": {
+        "k": 14,
+        "Mk_over_MZ": "761717052.528324665706905660561",
+        "d5_suppression_MZ_over_Mk": "1.31282343841555879435256419762e-9",
+        "d6_suppression_MZ_over_Mk_sq": "1.72350538045325049435882573964e-18",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "1.25643542235041961038758396419e-17"
+      },
+      "Lam_k15": {
+        "k": 15,
+        "Mk_over_MZ": "3282520994.07196340298042427345",
+        "d5_suppression_MZ_over_Mk": "3.04643900771979887664114548518e-10",
+        "d6_suppression_MZ_over_Mk_sq": "9.28079062775679279950684391726e-20",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "6.76569636763470195084048921568e-19"
+      },
+      "MU_k20": {
+        "k": 20,
+        "Mk_over_MZ": "4878391869290.36838070350477491",
+        "d5_suppression_MZ_over_Mk": "2.04985582707086679977774227057e-13",
+        "d6_suppression_MZ_over_Mk_sq": "4.20190891177638737393551669978e-26",
+        "d6_suppression_v_over_Mk_sq_at_v_over_MZ_2p7": "3.06319159668498639559899167414e-25"
+      }
+    },
+    "warsaw_d5_d6_pure_qou_estimates": {
+      "H2_1loop_custodial_delta_kappa_V_at_lam3_0p1": "2.231008440051951265409216e-7",
+      "Xmu_k7_vs_k6_KL_mue_rate_suppression": "344.8699361559053637273846",
+      "Xmu_OptionA_MU_vs_k7_KL_mue_rate_suppression": "9.761563332417412164055758e+32",
+      "NR_k14_nonunitarity_eta_unsupp_ynu_0p5": "1.570544277938024512984480e-18",
+      "NR_k14_nonunitarity_eta_supp_h02_over_q3": "3.238403734024382779758112e-22",
+      "NR_k14_BR_mu_e_gamma_unsupp": "5.372806579122030072463622e-40",
+      "NR_k14_BR_mu_e_gamma_supp": "2.284350915161131322948397e-47"
+    },
+    "nonminimal_higgs_curvature_xi": {
+      "xi_minimal": "0",
+      "xi_spectral_action_chamseddine_connes": "1/12",
+      "xi_conformal_weyl_fixed_point": "1/6",
+      "beta_xi_cleared_at_xi_conf": "0e-119",
+      "beta_xi_cleared_at_xi_SA": "-5.12500000000",
+      "beta_xi_cleared_at_xi_min": "-10.2500000000",
+      "flat_space_observability": "degenerate (xi * R * |H|^2 = 0 identically at R = 0)"
+    },
+    "honest_f18_structural_verdict": {
+      "old_triangle_retirement_refuted": "Theorem 1 formally confirms owner ruling #19344 (qou-2laq): the old T(B) = -1320(N_H - 1) proof was tautological because W(N_0) = -(1,1,1) x B(3, N_0) satisfies T_{N_0}(B(N_g, N_H)) = -1320(N_H - N_0) for ANY hardcoded target N_0.",
+      "noncircular_algebraic_progress": "Without invoking ANY 1-loop beta slope: (1) N34's Lambda(W+V) exterior algebra contains uniquely ONE positive-hypercharge colour-singlet weak doublet (0,1) (Y=+1/2) and its conjugate (3,1) (Y=-1/2), while F21's real-q>1 hyperbolic lock blocks splitting the 4D custodial bidoublet; (2) QOU's discrete q-ladder s_0 < 1/4 forces >4x/rung (d=5) and >16x/rung (d=6) geometric decoupling across M_{H2} < M_{4C}^{(7)} < M_R^{(14)} < M_U; (3) N32 bar-evenness kills every linear curved-q(x) gradient operator (2 c_1 grad(h) = 0); (4) all d=5,6 Warsaw shifts (LHC delta_kappa_V ~ 2e-7, EWPO Delta_T_tree=Delta_S_tree=0, Option-A K_L->mu e suppressed >10^33x vs M_{4C}^{(7)}, MEG II BR(mu->e gamma) < 10^-48) sit orders of magnitude below current experimental limits.",
+      "honest_open_core_retained": [
+        "Dynamical decoupling of the heavy (2,1)-hook doublet H_2 (why M_{H2} ~ 1.7 TeV >> v while H stays light)",
+        "Non-minimal Higgs-curvature coupling xi R |H|^2 (flat-space degenerate: 0 vs 1/12 vs 1/6 vs Higgs-inflation xi requires curved-q(x) spectral-action matching)",
+        "Non-perturbative curved-q(x) curvature-squared matching and multi-loop finite UV thresholds",
+        "Status remains honestly OPEN (fake_retirements = 0) until these dynamical UV/curved premises are derived."
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "All published experimental limits below are strictly diagnostic comparison targets; zero measured values enter any model calculation and zero measurement-based pass/fail assertions appear in this witness (#19239 Section 4).",
+      "references": {
+        "PDG_2024_EWPO": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "S_oblique": "-0.04",
+          "S_unc": "0.10",
+          "T_oblique": "0.01",
+          "T_unc": "0.12"
+        },
+        "LHC_Run2_Higgs": {
+          "citation": "ATLAS Collaboration, Nature 607, 52 (2022); CMS Collaboration, Nature 607, 60 (2022)",
+          "kappa_V_precision_approx": "0.03"
+        },
+        "E871_BNL_1998": {
+          "citation": "D. Ambrose et al. (BNL E871), Phys. Rev. Lett. 81, 5734 (1998)",
+          "BR_KL_to_mu_e_upper_90CL": "4.7e-12",
+          "M_4C_lower_bound_GeV": "1.5e6"
+        },
+        "MEG_II_2024": {
+          "citation": "K. Afanaciev et al. (MEG II Collaboration), Eur. Phys. J. C 84, 216 (2024)",
+          "BR_mu_to_e_gamma_upper_90CL": "3.1e-13"
+        },
+        "Super_Kamiokande_2020": {
+          "citation": "A. Takenaka et al. (Super-Kamiokande Collaboration), Phys. Rev. D 102, 112011 (2020)",
+          "tau_p_to_e_pi0_lower_90CL_yr": "2.4e34"
+        },
+        "KamLAND_Zen_800_2024": {
+          "citation": "S. Abe et al. (KamLAND-Zen Collaboration), arXiv:2406.11438 (2024)",
+          "m_bb_upper_90CL_meV_range": "28-122"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

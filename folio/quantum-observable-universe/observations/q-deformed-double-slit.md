@@ -1,4 +1,4 @@
-The [aether parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the :refterm[brane boundary]{#brane-boundary}.
+The [aether deformation parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the :refterm[brane boundary]{#brane-boundary}.
 
 Wave propagation obeys the categorical Dirac equation ([categorical Dirac operator](#def:categorical-dirac-operator)):
 

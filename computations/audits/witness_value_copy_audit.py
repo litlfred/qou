@@ -223,6 +223,7 @@ REPORT_WITNESSES = frozenset({
     "witness-value-copy-audit.witness.json",       # this audit
     "cal4-disguise-hunt.witness.json",             # hunts hardcoded literals
     "codata-truncation-audit.witness.json",        # the sibling gate
+    "q0-consistency-audit.witness.json",           # tabulates q0 literals with file/line (qou-rlqb)
 })
 
 

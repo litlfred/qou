@@ -15,9 +15,9 @@ The words used by the mass formula, Borromean `(σ₀σ₁⁻¹)³` and figure-e
 
 namespace QOU.AlphaEM.ElectronWord
 
-open Matrix QOU.AlphaEM.IotaOdd
+open QOU.AlphaEM.IotaOdd
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `σ₀σ₁σ₀`. -/
 def electron : List Letter := [(0, true), (1, true), (0, true)]
@@ -29,38 +29,38 @@ def borromean : List Letter :=
 /-- `(σ₀σ₁⁻¹)²`, the figure-eight knot. -/
 def figureEight : List Letter := [(0, true), (1, false), (0, true), (1, false)]
 
-theorem electron_hook_trace (q : K) (hq : q ≠ 0) :
+theorem electron_hook_trace (q : K) (hq : IsUnit q) :
     (hookWord q electron).trace = 0 := by
   simp [hookWord, electron, hookLetter, hookGen, Matrix.trace, Fin.sum_univ_two]
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel q hq
+  · linear_combination (-q + Ring.inverse q) * e
 
 /-- **The electron's block trace is `w₃ q³ + w₁₁₁ (−q⁻¹)³`, whatever `w₂₁` is.** -/
-theorem electron_block_trace (q : K) (hq : q ≠ 0) (w3 w21 w111 : K) :
+theorem electron_block_trace (q : K) (hq : IsUnit q) (w3 w21 w111 : K) :
     w3 * symWord q electron + w21 * (hookWord q electron).trace
-      + w111 * altWord q electron = w3 * q ^ 3 + w111 * (-q⁻¹) ^ 3 := by
+      + w111 * altWord q electron = w3 * q ^ 3 + w111 * (-Ring.inverse q) ^ 3 := by
   rw [electron_hook_trace q hq]
   simp [symWord, altWord, electron, symLetter, altLetter]
   ring
 
 /-- **α_em functional on the electron:** `τ(σ₀σ₁σ₀) = q³ + q⁻³`. -/
 theorem electron_tau (q : K) :
-    symWord q electron - altWord q electron = q ^ 3 + q⁻¹ ^ 3 := by
+    symWord q electron - altWord q electron = q ^ 3 + Ring.inverse q ^ 3 := by
   simp [symWord, altWord, electron, symLetter, altLetter]
   ring
 
 /-- **τ vanishes on the Borromean core** (exponent sum `0`). -/
-theorem borromean_tau (q : K) (hq : q ≠ 0) :
+theorem borromean_tau (q : K) (hq : IsUnit q) :
     symWord q borromean - altWord q borromean = 0 := by
   simp [symWord, altWord, borromean, symLetter, altLetter]
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel q hq
+  · ring
 
 /-- **τ vanishes on the figure-eight word** (exponent sum `0`). -/
-theorem figureEight_tau (q : K) (hq : q ≠ 0) :
+theorem figureEight_tau (q : K) (hq : IsUnit q) :
     symWord q figureEight - altWord q figureEight = 0 := by
   simp [symWord, altWord, figureEight, symLetter, altLetter]
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel q hq
+  · ring
 
 end QOU.AlphaEM.ElectronWord

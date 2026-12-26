@@ -50,11 +50,8 @@ DATA SOURCES
 
   - computations/habiro-coefficients-atomic.witness.json
     (p, n, D; on main)
-  - /tmp/he3.json, /tmp/he4.json — ³He, ⁴He, extracted from
-    PR #1618 branch (claude/qbeta-habiro-followup-2026-06-01) since
-    those witnesses are not yet on main. The probe falls back to
-    looking for sibling-branch witnesses in `computations/`
-    if /tmp copies are missing.
+  - computations/habiro-coefficients-helium-3.witness.json and
+    …-helium-4.witness.json (³He, ⁴He)
 
 USAGE
 -----
@@ -138,29 +135,12 @@ def load_atomic(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
 
 
 def load_helium(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
-    """Helium witnesses live on PR #1618 branch (not on main yet).
-    We try /tmp first (extracted via `git show`), then a sibling-branch
-    fallback inside computations."""
-
-    def _try(p: Path) -> dict | None:
-        if p.exists():
-            log(f"Loading helium witness: {p}")
-            return json.loads(p.read_text())
-        return None
-
+    """The committed ³He and ⁴He coefficient witnesses."""
     out: dict[str, dict[int, sp.Poly]] = {}
     for label, fname in (("He3", "habiro-coefficients-helium-3.witness.json"),
                          ("He4", "habiro-coefficients-helium-4.witness.json")):
-        d = _try(Path(f"/tmp/{ 'he3.json' if label == 'He3' else 'he4.json'}"))
-        if d is None:
-            d = _try(HERE / fname)
-        if d is None:
-            raise FileNotFoundError(
-                f"Cannot find helium witness for {label}: expected /tmp/"
-                + ("he3.json" if label == "He3" else "he4.json")
-                + " or "
-                + str(HERE / fname)
-            )
+        path = _pb.witness_path(fname, HERE)
+        d = record_upstream(path, _UPSTREAM_RECORDS)
         out[label] = parse_coeffs(d["habiro_coefficients"], u)
     return out
 
@@ -365,7 +345,6 @@ def main() -> int:
         engine="python+sympy",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Δa_m partial-sum cyclotomic scan: for each atomic-step pair "
         "(D−n), (³He−D), (⁴He−³He), compute S_M = Σ_{m=0..M} Δa_m·(u;u)_m "
@@ -464,6 +443,7 @@ def main() -> int:
         tolerance=0,
         source="PR #1618 mechanism doc Test 3 prefix-sum table.",
     )
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log("\n  ✓ Witness saved: qbeta-habiro-delta-am-partial-sum-scan.witness.json")
     return 0

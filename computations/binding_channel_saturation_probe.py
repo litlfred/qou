@@ -87,7 +87,7 @@ from closed_form_tau_M import (  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 
 def bond_factors(q: mp.mpf) -> dict[str, mp.mpf]:
@@ -120,6 +120,11 @@ def fmt(x, n=10):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q_at()
     F = bond_factors(q)
     tau_p = compute_tau_M_nucleon_H3("p", q)

@@ -58,6 +58,7 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
+from fractions import Fraction  # noqa: E402
 import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
@@ -68,27 +69,161 @@ import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 ORD = 43
 core.ORD = ORD
 from qbeta_ck_sseries_exact_rational import (  # noqa: E402
-    q, simp, ser_add, ser_mul, ser_scale, ser_inv, ser_sqrt,
-    ser_log1, ser_cos0, rat_series, load_net_symbolic, ser_div,
+    q, load_net_symbolic,
 )
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 R3 = sp.sqrt(3)
 
+# Exact Q(sqrt(3)) arithmetic represented as pairs (a, b) = a + b*sqrt(3)
+_Q3_ZERO = (Fraction(0), Fraction(0))
+_Q3_ONE = (Fraction(1), Fraction(0))
 
-def ser_compose(a, phi):
-    out = [sp.Integer(0)] * (ORD + 1)
-    out[0] = a[ORD]
-    for n in range(ORD - 1, -1, -1):
-        out = ser_mul(out, phi)
-        out[0] = simp(out[0] + a[n])
+
+def _q3_add(u, v):
+    return (u[0] + v[0], u[1] + v[1])
+
+
+def _q3_sub(u, v):
+    return (u[0] - v[0], u[1] - v[1])
+
+
+def _q3_mul(u, v):
+    return (u[0] * v[0] + 3 * u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+
+def _q3_inv(u):
+    den = u[0] * u[0] - 3 * u[1] * u[1]
+    return (u[0] / den, -u[1] / den)
+
+
+def _q3_div(u, v):
+    return _q3_mul(u, _q3_inv(v))
+
+
+def _q3_scale_rat(c, u):
+    return (c * u[0], c * u[1])
+
+
+def _ser_add(a, b):
+    return [_q3_add(x, y) for x, y in zip(a, b)]
+
+
+def _ser_scale(c, a):
+    return [_q3_mul(c, x) for x in a]
+
+
+def _ser_mul(a, b):
+    out = [_Q3_ZERO] * (ORD + 1)
+    for i, ai in enumerate(a):
+        if ai == _Q3_ZERO:
+            continue
+        for j in range(ORD + 1 - i):
+            bj = b[j]
+            if bj == _Q3_ZERO:
+                continue
+            out[i + j] = _q3_add(out[i + j], _q3_mul(ai, bj))
     return out
 
 
+def _ser_inv(a):
+    inv0 = _q3_inv(a[0])
+    neg_inv0 = (-inv0[0], -inv0[1])
+    out = [_Q3_ZERO] * (ORD + 1)
+    out[0] = inv0
+    for n in range(1, ORD + 1):
+        s = _Q3_ZERO
+        for k in range(1, n + 1):
+            if a[k] != _Q3_ZERO and out[n - k] != _Q3_ZERO:
+                s = _q3_add(s, _q3_mul(a[k], out[n - k]))
+        out[n] = _q3_mul(neg_inv0, s)
+    return out
+
+
+def _ser_sqrt(a):
+    if a[0] == _Q3_ONE:
+        r0 = _Q3_ONE
+    elif a[0] == (Fraction(3), Fraction(0)):
+        r0 = (Fraction(0), Fraction(1))
+    else:
+        raise ValueError(f"Unexpected constant term for sqrt in Q(sqrt(3)): {a[0]}")
+    two_r0_inv = _q3_inv((2 * r0[0], 2 * r0[1]))
+    out = [_Q3_ZERO] * (ORD + 1)
+    out[0] = r0
+    for n in range(1, ORD + 1):
+        s = _Q3_ZERO
+        for k in range(1, n):
+            if out[k] != _Q3_ZERO and out[n - k] != _Q3_ZERO:
+                s = _q3_add(s, _q3_mul(out[k], out[n - k]))
+        out[n] = _q3_mul(_q3_sub(a[n], s), two_r0_inv)
+    return out
+
+
+def _ser_log1(a):
+    ap = [_q3_scale_rat(Fraction(n + 1), a[n + 1]) for n in range(ORD)] + [_Q3_ZERO]
+    qser = _ser_mul(ap, _ser_inv(a))
+    return [_Q3_ZERO] + [_q3_scale_rat(Fraction(1, n), qser[n - 1]) for n in range(1, ORD + 1)]
+
+
+def _ser_cos0(a):
+    a2 = _ser_mul(a, a)
+    out = [_Q3_ZERO] * (ORD + 1)
+    out[0] = _Q3_ONE
+    term = [_Q3_ZERO] * (ORD + 1)
+    term[0] = _Q3_ONE
+    k = 0
+    while 2 * k + 2 <= ORD:
+        k += 1
+        c = Fraction(-1, (2 * k - 1) * (2 * k))
+        term = [_q3_scale_rat(c, x) for x in _ser_mul(term, a2)]
+        out = _ser_add(out, term)
+        if all(x == _Q3_ZERO for x in term):
+            break
+    return out
+
+
+def _ser_div(a, b):
+    b_shift = b[1:] + [_Q3_ZERO]
+    a_shift = a[1:] + [_Q3_ZERO]
+    inv0 = _q3_inv(b_shift[0])
+    neg_inv0 = (-inv0[0], -inv0[1])
+    inv = [_Q3_ZERO] * (ORD + 1)
+    inv[0] = inv0
+    for n in range(1, ORD):
+        s = _Q3_ZERO
+        for k in range(1, n + 1):
+            if b_shift[k] != _Q3_ZERO and inv[n - k] != _Q3_ZERO:
+                s = _q3_add(s, _q3_mul(b_shift[k], inv[n - k]))
+        inv[n] = _q3_mul(neg_inv0, s)
+    return _ser_mul(a_shift, inv), ORD - 1
+
+
+def ser_compose(a, phi):
+    out = [_Q3_ZERO] * (ORD + 1)
+    out[0] = a[ORD]
+    for n in range(ORD - 1, -1, -1):
+        out = _ser_mul(out, phi)
+        out[0] = _q3_add(out[0], a[n])
+    return out
+
+
+def _rat_series_q3(expr):
+    eps = sp.Symbol("eps")
+    num, den = sp.fraction(sp.together(expr.subs(q, 1 + eps)))
+    pnum = sp.Poly(sp.expand(num), eps)
+    pden = sp.Poly(sp.expand(den), eps)
+    nser = [(Fraction(int(pnum.nth(k))), Fraction(0)) for k in range(ORD + 1)]
+    dser = [(Fraction(int(pden.nth(k))), Fraction(0)) for k in range(ORD + 1)]
+    return _ser_mul(nser, _ser_inv(dser))
+
+
 def build_d_ladder():
-    """Exact d_k of O/h = Σ d_k ũ^k (identical construction to the canonical
-    qbeta_dladder_generating_function_structure_probe.build_d_ladder)."""
+    """Exact d_k of O/h = Σ d_k ũ^k in exact Q(sqrt(3)) arithmetic (identical
+    construction to qbeta_dladder_generating_function_structure_probe.build_d_ladder)."""
     dnet = sp.simplify(load_net_symbolic("neutron") - load_net_symbolic("proton"))
     dnet_reg = sp.cancel(dnet / (q - 1))
     # q₀ from q_parameter (proton pin, AGENTS.md 2026-08-07 directive).
@@ -96,34 +231,58 @@ def build_d_ladder():
     # MUON anchor’s definition and bypasses the manifest entirely.
     q0 = Q_MP
     sgn = int(mp.sign(sp.lambdify(q, dnet, "mpmath")(q0)))
-    Qb = rat_series(sp.Integer(sgn) * dnet_reg / q)
-    QA = rat_series((2 * q + 1 - q**2) * (q + 1) / (2 * q**3))
-    hbar2 = rat_series(((q - 1) / q) ** 2)
-    b_ser = ser_mul(ser_sqrt(rat_series(q**4 + q**2 + 1)),
-                    ser_inv(rat_series(q**2 + 1)))
-    u_ser = ser_mul(rat_series(q), ser_mul(b_ser, hbar2))    # ũ = q·b·hbar²
-    sqrt_q = ser_sqrt(rat_series(q))
-    z_ser = ser_mul(sqrt_q, ser_inv(rat_series(q + 1)))
-    h_ser = rat_series(q - 1 / q)
-    zm1 = list(z_ser); zm1[0] = simp(zm1[0] - 1)
-    alpha = ser_add(ser_scale(sp.Rational(1, 2), ser_mul(zm1, h_ser)),
-                    ser_scale(sp.Rational(-1, 2), u_ser))
-    R = ser_mul(Qb, ser_inv(ser_mul(QA, ser_cos0(alpha))))
-    logR = ser_log1(R)
-    phi = [sp.Integer(0)] + [sp.Integer(-1) ** n for n in range(1, ORD + 1)]
-    O = [simp((x - y) / 2) for x, y in zip(logR, ser_compose(logR, phi))]
-    G, valid_top = ser_div(O, h_ser)
+    Qb = _rat_series_q3(sp.Integer(sgn) * dnet_reg / q)
+    QA = _rat_series_q3((2 * q + 1 - q**2) * (q + 1) / (2 * q**3))
+    hbar2 = _rat_series_q3(((q - 1) / q) ** 2)
+    b_ser = _ser_mul(_ser_sqrt(_rat_series_q3(q**4 + q**2 + 1)),
+                     _ser_inv(_rat_series_q3(q**2 + 1)))
+    u_ser = _ser_mul(_rat_series_q3(q), _ser_mul(b_ser, hbar2))    # ũ = q·b·hbar²
+    sqrt_q = _ser_sqrt(_rat_series_q3(q))
+    z_ser = _ser_mul(sqrt_q, _ser_inv(_rat_series_q3(q + 1)))
+    h_ser = _rat_series_q3(q - 1 / q)
+    zm1 = list(z_ser)
+    zm1[0] = _q3_sub(zm1[0], _Q3_ONE)
+    alpha = _ser_add([_q3_scale_rat(Fraction(1, 2), x) for x in _ser_mul(zm1, h_ser)],
+                     [_q3_scale_rat(Fraction(-1, 2), x) for x in u_ser])
+    R = _ser_mul(Qb, _ser_inv(_ser_mul(QA, _ser_cos0(alpha))))
+    logR = _ser_log1(R)
+    phi = [_Q3_ZERO] + [(Fraction((-1) ** n), Fraction(0)) for n in range(1, ORD + 1)]
+    O = [_q3_scale_rat(Fraction(1, 2), _q3_sub(x, y)) for x, y in zip(logR, ser_compose(logR, phi))]
+    G, valid_top = _ser_div(O, h_ser)
     KMAX = valid_top // 2
     upow = [None, list(u_ser)]
     for k in range(2, KMAX + 1):
-        upow.append(ser_mul(upow[k - 1], u_ser))
-    dk, model = {}, [sp.Integer(0)] * (ORD + 1)
+        upow.append(_ser_mul(upow[k - 1], u_ser))
+    dk, model = {}, [_Q3_ZERO] * (ORD + 1)
     for k in range(1, KMAX + 1):
-        ek = simp((G[2 * k] - model[2 * k]) / upow[k][2 * k])
+        ek = _q3_div(_q3_sub(G[2 * k], model[2 * k]), upow[k][2 * k])
         dk[k] = ek
-        model = ser_add(model, ser_scale(ek, upow[k]))
-    odd_ok = all(sp.simplify(G[n] - model[n]) == 0 for n in range(1, valid_top + 1, 2))
+        model = _ser_add(model, _ser_scale(ek, upow[k]))
+    odd_ok = all(G[n] == model[n] for n in range(1, valid_top + 1, 2))
     return dk, KMAX, valid_top, odd_ok, u_ser, h_ser, q0
+
+
+def _pade_laplace_exact(pnum, pden, u0, roots):
+    """Exact Borel-Laplace integral ∫_0^∞ (P(u0 s) / Q(u0 s)) e^{-s} ds on [0, ∞).
+
+    Via partial fractions P(z)/Q(z) = c_inf + Σ_j res_j / (z - r_j):
+      - poles off ℝ⁺: +(res_j / u0) exp(-s_j) E_1(-s_j),  s_j = r_j / u0;
+      - positive real (Froissart) poles: Cauchy principal value -(res_j / u0) exp(-s_j) Ei(s_j).
+    """
+    m_deg = len(pden) - 1
+    c_inf = pnum[m_deg] / pden[m_deg] if len(pnum) > m_deg else mp.mpf(0)
+    pn_desc = pnum[::-1]
+    qprime_desc = [pden[k] * k for k in range(m_deg, 0, -1)]
+    val = mp.mpc(c_inf)
+    for r in roots:
+        res = mp.polyval(pn_desc, r) / mp.polyval(qprime_desc, r)
+        s0 = r / u0
+        if abs(mp.im(s0)) < mp.mpf("1e-30") and mp.re(s0) > 0:
+            sr = mp.re(s0)
+            val -= (res / u0) * mp.exp(-sr) * mp.ei(sr)
+        else:
+            val += (res / u0) * mp.exp(-s0) * mp.e1(-s0)
+    return mp.re(val)
 
 
 def substrate_u_h(q0):
@@ -139,6 +298,11 @@ def substrate_u_h(q0):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" W9 — bar-odd D-ladder: Borel–Padé + Laplace resummation to a VALUE")
@@ -148,8 +312,13 @@ def main() -> int:
     K = KMAX
     print(f"  built d₁…d_{K} (exact ℚ(√3), odd over-det zero: {odd_ok}); q₀={mp.nstr(q0,12)}")
 
-    # numeric exact d_k
-    d = {k: mp.mpf(str(sp.N(dk[k], 55))) for k in dk}
+    # numeric exact d_k at working precision
+    rt3 = mp.sqrt(3)
+    d = {
+        k: (mp.mpf(dk[k][0].numerator) / dk[k][0].denominator
+            + rt3 * mp.mpf(dk[k][1].numerator) / dk[k][1].denominator)
+        for k in dk
+    }
 
     # substrate ũ₀ and h₀ (real), from the analytic closed forms at q₀
     u0, h0 = substrate_u_h(q0)
@@ -183,21 +352,18 @@ def main() -> int:
             results_B[m] = {"error": str(e)}
             continue
 
-        def Bpade(z, pn=pnum, pd=pden):
-            return mp.polyval(pn[::-1], z) / mp.polyval(pd[::-1], z)
-
-        # Laplace back-sum along ℝ⁺ (substrate ũ₀ real > 0): V = ∫₀^∞ B(ũ₀ s) e^{-s} ds
+        # Padé poles = Borel-plane singularities (roots of denominator)
         try:
-            V = mp.quad(lambda s: mp.e ** (-s) * Bpade(u0 * s), [0, 1, 5, 20, 60])
+            all_roots = poly_roots(pden[::-1]) if len(pden) > 1 else []
+        except Exception:
+            all_roots = []
+        # Exact analytical Laplace back-sum on [0, ∞) via partial fractions + E_1 / Ei
+        try:
+            V = _pade_laplace_exact(pnum, pden, u0, all_roots)
             vlerr = None
         except Exception as e:
             V = mp.mpf("nan"); vlerr = str(e)
-        # Padé poles = Borel-plane singularities (roots of denominator)
-        try:
-            pd_roots = mp.polyroots(pden[::-1], maxsteps=200, extraprec=200) if len(pden) > 1 else []
-        except Exception:
-            pd_roots = []
-        pd_roots = [r for r in pd_roots if abs(r) > mp.mpf("1e-9")]
+        pd_roots = [r for r in all_roots if abs(r) > mp.mpf("1e-9")]
         pd_roots.sort(key=lambda r: abs(r))
         nearest = pd_roots[0] if pd_roots else None
         resid = abs(V - S_opt) / abs(S_opt) if not mp.isnan(V) else mp.mpf("nan")

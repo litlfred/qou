@@ -1,0 +1,422 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:40:12.666386+00:00",
+  "commitSha": "aaa03ce0237836ccccf1dcb1958080944e173c10",
+  "assertions": [
+    {
+      "name": "sympy_all_28_stage_t2_identities_exact",
+      "computed": "28",
+      "expected": "28",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification over Q[symbols] of all 10 Stage-T2 Lean theorems"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_certification_105_95_85dps",
+      "computed": "3.89855873693e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Dual 384-bit FLINT arb vs 105-dps mpmath cross-certification across all invariants"
+    },
+    {
+      "name": "bring_hankel_discriminant_identities_exact",
+      "computed": "2.0438207232e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 1: Bring all-rung & even-rung Hankel/Casorati discriminant identities at q_0"
+    },
+    {
+      "name": "markov_sq_cleared_collapse_and_n32_bar_scaling_exact",
+      "computed": "2.20682394421e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 2: Exact Markov^2 cleared polynomial collapse & N32 bar-scaling tr(qi)^2 = qi^8 tr(q)^2"
+    },
+    {
+      "name": "markov_sq_strictly_trapped_below_k12_and_25x_below_k14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 2: M(11) < M_Markov < M(12) < M(14) and M(14)/M_Markov = 25.84 > 25"
+    },
+    {
+      "name": "bring_ceiling_d14_d15_pos_d16_neg_and_hankel_concave",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 1 & 3: D_14 > 0, D_15 > 0 > D_16 and strict negative Hankel discriminants"
+    },
+    {
+      "name": "f6_global_1loop_cleared_shift_identities_exact",
+      "computed": "2.65224674238e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 6: Exact global infinite-lattice 1-loop RG shift laws (88,21,17) and (42,23,73)"
+    },
+    {
+      "name": "f6_1110_strictly_dominates_all_rival_cells_at_1loop",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6: (1,1,1,0) uniquely maximizes t_UV, L_tot, u_U, and tau_p over all rival cells at 1-loop"
+    },
+    {
+      "name": "f6_2loop_rk4_step_doubling_and_matching_convergence",
+      "computed": "4.45581366864e-11",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "2-loop Machacek-Vaughn RK4 step-doubling (120 vs 240 steps) and coupling-intersection residual"
+    },
+    {
+      "name": "f6_1110_strictly_dominates_all_rival_cells_at_2loop",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 7: (1,1,1,0) uniquely maximizes L_tot, u_U, and tau_p over all rival cells at full 2-loop"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 268,
+  "computation": "f2-f6-seesaw-ceiling-multiplet-uniqueness",
+  "scriptFile": "f2_f6_seesaw_ceiling_multiplet_uniqueness_probe.py",
+  "scriptHash": "3ee64c2479da",
+  "scriptCommitSha": "aaa03ce0237836ccccf1dcb1958080944e173c10",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f2_f6_seesaw_ceiling_multiplet_uniqueness_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f2_f6_seesaw_ceiling_multiplet_uniqueness_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 + 105/95/85-dps dual FLINT/mpmath + SymPy certification of F2 Bring Sweedler tower ceiling, Markov^2 algebraic retirement below k_R = 12, and F6 global infinite-lattice (N_H, N_Phi, N_chi, N_Delta) = (1, 1, 1, 0) multiplet uniqueness (fitted_parameters = 0, selected = 'none', fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 105,
+    "cross_cert_dps": 95,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "rk4_steps": 120,
+    "rk4_steps_fine": 240,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6SeesawCeilingAndMultipletUniquenessBridge.lean",
+    "lean_sha256": "e8512be61ac17d8a1a6aea15c759e3577775edec3e91ad983c86647f49ecebbd",
+    "precision_config": {
+      "mpmath_work_dps": 105,
+      "cross_cert_dps": 95,
+      "output_dps": 85,
+      "flint_prec_bits": 384,
+      "rk4_steps": 120,
+      "rk4_steps_fine": 240
+    },
+    "sympy_stage_t2_verification": {
+      "count_passed": 28,
+      "count_total": 28,
+      "all_passed": true,
+      "checks": {
+        "thm1_bring_recurrence_2nd_order": true,
+        "thm1_bring_even_decimation_recurrence": true,
+        "thm1_bring_first_difference": true,
+        "thm1_bring_second_difference_concavity": true,
+        "thm1_bring_hankel_discriminant_all_rungs": true,
+        "thm1_bring_hankel_discriminant_even_rungs": true,
+        "thm2_markov_core_collapse": true,
+        "thm2_markov_sq_cleared_identity": true,
+        "thm2_markov_n32_bar_scaling_qi8": true,
+        "thm4_g3221_grav_anomaly_zero": true,
+        "thm4_g3221_bl3_anomaly_zero": true,
+        "thm4_chiral_bl3_obstruction_neg48": true,
+        "thm5_custodial_rho_defect_neg2_vDel2": true,
+        "thm5_qdim_gap_q3_minus_q2": true,
+        "thm6_lr_tri_det_ng_invariant": true,
+        "thm6_global_1loop_tUV_shift_88_21_17": true,
+        "thm6_global_1loop_ttot_shift_42_23_73": true,
+        "thm7_twoloop_mv_BL_BL_shift": true,
+        "thm7_twoloop_mv_BL_2_shift": true,
+        "thm7_twoloop_mv_2_BL_shift": true,
+        "thm7_twoloop_mv_2_2_eff_shift": true,
+        "thm10_int_cert_markov_gt_w12": true,
+        "thm10_int_cert_markov_lt_w11": true,
+        "thm10_int_cert_markov_gt_25_w14": true,
+        "thm10_int_cert_D14_wide_1114": true,
+        "thm10_int_cert_D15_pos_1109979": true,
+        "thm10_int_cert_D15_neg_1109980": true,
+        "thm10_int_cert_D16_neg_1109978": true
+      }
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "3.89855873693167e-92",
+      "max_rk4_step_doubling_rel_diff": "4.45581366863623e-11",
+      "max_2loop_matching_residual": "1.48958375211176e-82",
+      "max_1loop_shift_rel_residual": "2.65224674237861e-105"
+    },
+    "f2_bring_sweedler_tower_and_markov_retirement": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "w0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "qInt2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "z2": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "bring_denominators": {
+        "D_10": "0.4065043263126227514566288054770658187341191116602503736017365169774619311093010980491",
+        "D_11": "0.3412325132514090317653840447803150309603231545215304477439355656714325404268326439857",
+        "D_12": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+        "D_13": "0.1883639012261273606613814847548350948942301284884725752543613083489060731232060843403",
+        "D_14": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+        "D_15": "2.175261531219702737975709525863530379502659344039224234770192948473181675906059419134e-5",
+        "D_16": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+        "D_17": "-0.2320256538036839933944449168941740733861106823979230470607807026259640339043820548927"
+      },
+      "bring_hankel_discriminants": {
+        "H_14_eq_D14_D16_minus_D15sq": "-0.01089662967177271143395383051441654703657732918379351074379149372462905914881342685594",
+        "H_even_6_eq_D12_D16_minus_D14sq": "-0.03937486586438972231972684400407212414186180971794626051042170942143668952123876937334"
+      },
+      "bring_critical_roots": {
+        "k_13": {
+          "q_crit": "1.120456545822659979878216507248406496060358991347155082097074792599969899287647778677",
+          "delta_ppm_above_q0": "9439.7885095284625706"
+        },
+        "k_14": {
+          "q_crit": "1.114935722614829722265916276854011759749537912889067802459448429540355108702346945282",
+          "delta_ppm_above_q0": "4465.9779391069949165"
+        },
+        "k_15": {
+          "q_crit": "1.109979563518433566268820721643076361118178573117356327250688260144041137699769862730",
+          "delta_ppm_above_q0": "0.88359097013167759926"
+        },
+        "k_16": {
+          "q_crit": "1.105501085690987018804786133487479140773406432851904821744205284458151811720488250001",
+          "delta_ppm_above_q0": "-4033.8589680668492194"
+        }
+      },
+      "markov_sq_retirement": {
+        "tr_M4_P1": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+        "tr_M4_P1_sq": "3.391882036087503568781587699703975543588145019255509698985765741252888757766910746997e-8",
+        "M_Markov_over_MZ": "29482157.37931406232841335717527906902934629177475060088385690050645731286245582811748",
+        "k_eff_markov": "11.77395393666597568553548887645144918497483483480953258969101286276379905427630227415",
+        "M14_over_M_Markov": "25.83654387052345775284979059426879025609306753091179271288934884425645158519929264760",
+        "M12_over_M_Markov": "1.391255037127430465728585214231132330273613024392240064790977140551095212909948629693",
+        "n32_bar_scaling_ratio_trbar2_over_tr2_eq_qi8": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258"
+      },
+      "sweedler_M_over_MZ_ladder": {
+        "k_11": "9518141.913617062943779162826724770657561812152011264022335126352024368596725769236083",
+        "k_12": "41017199.95935433386486646768193928849613626691197279893087781144795689284494289967830",
+        "k_13": "176758311.4198715733808887121864627668639427684332161657172047577282903935275738352659",
+        "k_14": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+        "k_15": "3282520994.071963402980424273453008699388702831867610599975875262470543841721204825293",
+        "k_16": "14145599131.27653320004113404755442476150338914593665472831310025997868716523831890990"
+      }
+    },
+    "f6_global_multiplet_lattice_1loop_and_2loop": {
+      "pure_rational_benchmark_u_MZ": [
+        "59",
+        "30",
+        "17/2"
+      ],
+      "benchmark_sm1_deficit_T": "1352",
+      "cells": {
+        "cell_1110_doublet": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 1,
+          "N_Delta": 0,
+          "D_tri": "17130",
+          "lr2L_BL_BL_x12": "69",
+          "lr2L_2_2_eff_x12": "158",
+          "lrB2_x30_Ng3": "-85",
+          "L_IR_1L": "3.035026269702276707530647985989492119089316987740805604203152364273204903677758318739",
+          "L_UV_1L": "2.367775831873905429071803852889667250437828371278458844133099824868651488616462346760",
+          "L_tot_1L": "5.402802101576182136602451838879159369527145359019264448336252189141856392294220665499",
+          "uU_1L": "46.31961471103327495621716287215411558669001751313485113835376532399299474605954465849",
+          "dex_MR_over_MZ_1L": "8.281836151341194589116858",
+          "dex_MU_over_MZ_1L": "14.74291086375509827318264",
+          "tau_p_1110_over_cell_1L": "1.000000000000000000000000",
+          "L_IR_2L": "3.168549719353197813086230592102956902936277274751370615565572997629263720513409136013",
+          "L_UV_2L": "2.062007980451980842075036462066915363491675274328494821258273226474607099452749614505",
+          "L_tot_2L": "5.230557699805178655161267054169872266427952549079865436823846224103870819966158750518",
+          "uU_2L": "45.54564354996825222085483200803962678275886641770768343301973692751751162982158078871",
+          "dex_MR_over_MZ_2L": "8.646188626115411432844329",
+          "dex_MU_over_MZ_2L": "14.27289848603911641229701",
+          "tau_p_1110_over_cell_2L": "1.000000000000000000000000"
+        },
+        "cell_1101_triplet": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 1,
+          "D_tri": "17640",
+          "lr2L_BL_BL_x12": "690",
+          "lr2L_2_2_eff_x12": "356",
+          "lrB2_x30_Ng3": "-70",
+          "L_IR_1L": "2.809523809523809523809523809523809523809523809523809523809523809523809523809523809524",
+          "L_UV_1L": "2.299319727891156462585034013605442176870748299319727891156462585034013605442176870748",
+          "L_tot_1L": "5.108843537414965986394557823129251700680272108843537414965986394557823129251700680272",
+          "uU_1L": "44.26190476190476190476190476190476190476190476190476190476190476190476190476190476190",
+          "dex_MR_over_MZ_1L": "7.666495702539870428729641",
+          "dex_MU_over_MZ_1L": "13.94077063585337213553501",
+          "tau_p_1110_over_cell_1L": "1770.233639630364253276874",
+          "L_IR_2L": "2.968425187928453478478945268174517424548153677412535883131290864510510192885496138971",
+          "L_UV_2L": "1.988550238968784253708363037221579833811015775651624069858367868807866382812267745833",
+          "L_tot_2L": "4.956975426897237732187308305396097258359169453064159952989658733318376575697763884804",
+          "uU_2L": "43.62024345812900163888932198803380889214896269726045319721123914616381382190179367297",
+          "dex_MR_over_MZ_2L": "8.100098269116212084027394",
+          "dex_MU_over_MZ_2L": "13.52636011806731639129760",
+          "tau_p_1110_over_cell_2L": "1056.017189126512051308228"
+        },
+        "cell_1120_two_doublets": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 2,
+          "N_Delta": 0,
+          "D_tri": "17760",
+          "lr2L_BL_BL_x12": "96",
+          "lr2L_2_2_eff_x12": "184",
+          "lrB2_x30_Ng3": "-80",
+          "L_IR_1L": "3.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "L_UV_1L": "2.283783783783783783783783783783783783783783783783783783783783783783783783783783783784",
+          "L_tot_1L": "5.310810810810810810810810810810810810810810810810810810810810810810810810810810810811",
+          "uU_1L": "45.67567567567567567567567567567567567567567567567567567567567567567567567567567567568",
+          "dex_MR_over_MZ_1L": "8.260008196231688157751771",
+          "dex_MU_over_MZ_1L": "14.49188937999577431248413",
+          "tau_p_1110_over_cell_1L": "10.38115918180838138555308",
+          "L_IR_2L": "3.161608176120380986424764223717469749574733044596608957589452792298740330212903597110",
+          "L_UV_2L": "1.987942713874417813771153581155796786098864970021487795009994644459475588382907809842",
+          "L_tot_2L": "5.149550889994798800195917804873266535673598014618096752599447436758215918595811406952",
+          "uU_2L": "44.97552939707207545138117566606718952273654508214347068692331542361926024783010852715",
+          "dex_MR_over_MZ_2L": "8.627246871223359172872029",
+          "dex_MU_over_MZ_2L": "14.05185093442822527231984",
+          "tau_p_1110_over_cell_2L": "7.854731142119109322105759"
+        },
+        "cell_1210_two_bidoublets": {
+          "N_H": 1,
+          "N_Phi": 2,
+          "N_chi": 1,
+          "N_Delta": 0,
+          "D_tri": "19770",
+          "lr2L_BL_BL_x12": "69",
+          "lr2L_2_2_eff_x12": "246",
+          "lrB2_x30_Ng3": "-75",
+          "L_IR_1L": "3.200303490136570561456752655538694992412746585735963581183611532625189681335356600910",
+          "L_UV_1L": "2.051593323216995447647951441578148710166919575113808801213960546282245827010622154780",
+          "L_tot_1L": "5.251896813353566009104704097116843702579666160849772382397572078907435508345978755690",
+          "uU_1L": "45.26327769347496206373292867981790591805766312594840667678300455235204855842185128983",
+          "dex_MR_over_MZ_1L": "8.732836814119706834135107",
+          "dex_MU_over_MZ_1L": "14.33112764991384796251380",
+          "tau_p_1110_over_cell_1L": "46.46979240754156802783097",
+          "L_IR_2L": "3.315587955929792545419062958044286793927875765546090368047261875269900282718904431516",
+          "L_UV_2L": "1.781590882548255414576232661802946706263742747562367455814050811692072370749210775524",
+          "L_tot_2L": "5.097178838478047959995295619847233500191618513108457823861312686961972653468115207039",
+          "uU_2L": "44.60673164448355212296484824914208448545177211504535584412341858852137797326734050571",
+          "dex_MR_over_MZ_2L": "9.047419612306828219386039",
+          "dex_MU_over_MZ_2L": "13.90894055704494209595571",
+          "tau_p_1110_over_cell_2L": "29.77999324816678852756451"
+        },
+        "cell_1111_doublet_plus_triplet": {
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 1,
+          "N_Delta": 1,
+          "D_tri": "18270",
+          "lr2L_BL_BL_x12": "717",
+          "lr2L_2_2_eff_x12": "382",
+          "lrB2_x30_Ng3": "-65",
+          "L_IR_1L": "2.809523809523809523809523809523809523809523809523809523809523809523809523809523809524",
+          "L_UV_1L": "2.220032840722495894909688013136288998357963875205254515599343185550082101806239737274",
+          "L_tot_1L": "5.029556650246305418719211822660098522167487684729064039408866995073891625615763546798",
+          "uU_1L": "43.70689655172413793103448275862068965517241379310344827586206896551724137931034482759",
+          "dex_MR_over_MZ_1L": "7.666495702539870428729641",
+          "dex_MU_over_MZ_1L": "13.72441632780807897323138",
+          "tau_p_1110_over_cell_1L": "13317.05152496627970863371",
+          "L_IR_2L": "2.968656457388814841181282433910612836262913006559647164215950335505550552147304061319",
+          "L_UV_2L": "1.919483563292225764983572304903986890365054519364893437863946085543866534418854259185",
+          "L_tot_2L": "4.888140020681040606164854738814599726627967525924540602079896421049417086566158320505",
+          "uU_2L": "43.13565974716617620974543331431908679251449891576806197622713119326952797270438899224",
+          "dex_MR_over_MZ_2L": "8.100729346282377696627530",
+          "dex_MU_over_MZ_2L": "13.33852531697036228038685",
+          "tau_p_1110_over_cell_2L": "6091.348854863029079129343"
+        }
+      }
+    },
+    "honest_f2_f6_narrowing_summary": {
+      "f2_closed_algebraically": "Genus-4 Bring tower recurrence & strict negative Hankel/Casorati discriminants (all-rung and even-rung); exact algebraic collapse & N32 bar-weight (-8) defect of Markov^2 trapping M(11) < M_Markov < M(12) < M(14) with M(14)/M_Markov = 25.84 > 25; unique maximal even pole-safe rung k_R = 14 (k_4C = 7 under legacy F19, or m = 7 under gauge-consistent Option-A Majorana bilinear doubling without Structural Conflict X).",
+      "f2_open_conditional_atoms": [
+        "Structural bridge identifying Sweedler exponent k_R with N70 Bring index n",
+        "First-principles even-parity (Majorana bilinear doubling) & maximal-rung termination principle"
+      ],
+      "f6_closed_algebraically": "Full G_{3221} gauge + gravitational + Witten SU(2) anomaly cancellation (forcing nu_R via chiral [U(1)_{B-L}]^3 = -48 y_Q^3 != 0 and Q_{B-L}(Phi) = 0); Veltman custodial rho_tree = 1 obstruction (-2 v_Delta^2 < 0) excluding D-parity triplet VEVs; Goldstone-plus-one-radial minimality (4 = 3 + 1 vs 6 = 3 + 3); and global infinite-lattice 1-loop RG (88,21,17 / 42,23,73) + 2-loop Machacek-Vaughn dominance proving (N_H, N_Phi, N_chi, N_Delta) = (1, 1, 1, 0) uniquely maximizes M_U, alpha_U^{-1}, and proton lifetime tau_p over all infinitely many valid breaking tuples.",
+      "f6_open_conditional_atoms": [
+        "UV unified gauge coupling alpha_U^{-1} at M_U",
+        "Dynamical UV completion of the d = 5 chi_R Majorana operator (c_5, Lambda_med)"
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "note": "All published experimental benchmarks below are strictly isolated read-only comparison context. Zero experimental numbers enter any algebraic theorem, numerical RG evolution, or pass/fail gate in this witness (fitted_parameters = 0, selected = 'none', fake_retirements = 0).",
+    "references": {
+      "PDG_2024": {
+        "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+        "M_Z_GeV": "91.1880",
+        "alpha_em_inv_MZ": "127.951",
+        "sin2_thetaW_MSbar_MZ": "0.23122",
+        "alpha_s_MZ": "0.1180",
+        "rho_0_custodial": "1.00031",
+        "rho_0_custodial_unc": "0.00019"
+      },
+      "Super_Kamiokande_2020": {
+        "citation": "A. Takenaka et al. (Super-Kamiokande Collaboration), Search for proton decay via p -> e+ pi0 and p -> mu+ pi0, Phys. Rev. D 102, 112011 (2020)",
+        "tau_p_e_pi0_lower_90cl_yr": "2.4e34"
+      },
+      "BNL_E871_1998": {
+        "citation": "D. Ambrose et al. (BNL E871 Collaboration), New Limit on Muon and Electron Lepton Number Violation from K_L^0 -> mu+- e-+ Decay, Phys. Rev. Lett. 81, 5734 (1998)",
+        "BR_KL_mu_e_upper_90cl": "4.7e-12",
+        "M_4C_leptoquark_lower_GeV": "1.5e6"
+      },
+      "NuFIT_6_0_2024": {
+        "citation": "I. Esteban et al., NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216 [arXiv:2410.05380]",
+        "dm2_31_NO_eV2": "0.002513",
+        "dm2_21_eV2": "0.0000749"
+      },
+      "Planck_2018_DESI_2024": {
+        "citation": "Planck Collaboration, Astron. Astrophys. 641, A6 (2020); DESI Collaboration, JCAP 02 (2025) 021 [arXiv:2404.03002]",
+        "sum_m_nu_Planck_upper_eV": "0.12",
+        "sum_m_nu_DESI_upper_eV": "0.072"
+      }
+    }
+  }
+}

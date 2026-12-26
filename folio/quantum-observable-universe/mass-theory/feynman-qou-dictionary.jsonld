@@ -21,6 +21,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",
   "cites": [
+    "references/reshetikhin-turaev1990",
     "references/yekutieli2015",
     "references/ram2006",
     "references/okounkov-vershik1996",
@@ -32,7 +33,7 @@
     "dictionary",
     "categorical-trace"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.FeynmanQOUDictionary",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.FeynmanQOUDictionary",
   "text": "feynman-qou-dictionary.md",
   "provenance": "authored"
 }

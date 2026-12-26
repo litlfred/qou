@@ -75,6 +75,36 @@
         "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
         "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 2 link(s) whose anchor is #ident:borromean-diquark-quadrupole-split. No other word, statement, proof or Lean change; prior pass stands.",
         "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
+      },
+      {
+        "field_hash": {
+          "md": "18f62a096d03",
+          "ts": "8f36e43fbf17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "18f95a7b802a",
+          "ts": "f00383468e25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:15.086270Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause 5a316b76e34: item 4 citation rozansky1995,kashaev1997 -> jones1987,wenzl1988 only; statement math unchanged. Re-checked .md items 1-5 against PostLandingSmClassDischarges.lean:906 post_landing_sm_class_discharges_package: hypotheses match (ordered domain, q_half^2=q, 1<q_half, c>0, choose nRank 2 = 1, balance hbal; reducedBurauStep def :329 = B_r incl. [1<=r],[r+1<m]; Wigner E via casimir4 and SU4ExtensionOfIsospinEdgeClasses.restrictsToIsoEdge; item 3 under BorromeanDiquarkQuadrupoleSplitClass instance = the stated identification, hbind B_max<=m_p; item 4 hz, hcyc, htot, hSens dEta*dM=-2dk0; item 5 three refutations). Conclusions match conjunct by conjunct. Proof md explains each item's mechanism. lean-direct compiles (overlay built MuonN5ConnectorAndFrechet, BorromeanDiquarkQuadrupoleSplit, JucysMurphyFourRowWigner); #print axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

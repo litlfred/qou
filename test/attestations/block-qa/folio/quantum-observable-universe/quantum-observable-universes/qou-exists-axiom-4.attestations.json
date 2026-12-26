@@ -323,6 +323,23 @@
         "reviewed_at": "2026-12-14T21:13:47.557Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the closing sentence of the 'Remark (not part of the proved statement)' at .md:7: 'This q-case is cited; its Lean statement is pending' became 'cited and used as an input, not reproved'; old wording kept verbatim as a .ts authorNote. The q-case stays marked as outside the proved statement. Statement, proof, lean.ref and qou-exists-axiom-4.lean (exists_axiom_4_volume_statement) are unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "71a62c9765cd",
+          "ts": "87ba62059b04",
+          "lean": "a2de57d15227"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:34:34.000Z",
+        "reviewed_sha": "3fbbb60411f00c0dd8706b0658cf681c11a6a6ec",
+        "evidence": "Read the statement, the narrative proof and qou-exists-axiom-4.lean side by side.",
+        "notes": "Only the remark changed: its q-case is now prop:quantum-volume-form instead of a citation. The proved statement (alternating, normalised, SL2(R)-invariant over any commutative ring) is exists_axiom_4_volume_statement, conjunct by conjunct, and the proof is unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

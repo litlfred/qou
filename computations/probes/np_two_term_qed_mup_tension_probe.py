@@ -49,10 +49,10 @@ import _path_bridge  # noqa: E402,F401
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from substrate.q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import q0_comparison  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 # Ensure 50-dps working precision (+30 guard digits during internal solves)
 DPS = 50
-mp.mp.dps = DPS + 30
 
 
 # =============================================================================
@@ -571,9 +571,15 @@ def mmu_over_me_model(q: mp.mpf, vol: mp.mpf) -> mp.mpf:
 
 
 def alpha_em_inv_qou(q: mp.mpf) -> mp.mpf:
-    """QOU derived fine-structure constant inverse:
+    """RULED-OUT legacy form of the fine-structure constant inverse, NOT derived:
     alpha_EM^{-1}(q) = 45 * [3]_q * (1 + delta_CS + 8 * q * delta_CS^2)
-    where delta_CS = hbar_q^4 * [5]_q."""
+    where delta_CS = hbar_q^4 * [5]_q.
+
+    This is a single-point PSLQ fit, ruled out in
+    docs/audits/2026-06-10-alpha-em-legacy-empirical-forms.md (DERIVATION-STATUS.md
+    ALPHA-2). It is kept only as this probe's historical comparison arm; see
+    docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md and bean qou-q0pl. The
+    corpus's alpha_EM is form B, prop:em-coupling-bring-zero-mode."""
     hbar_q = (q - 1) / q
     d_cs = (hbar_q**4) * q_int(q, 5)
     return 45 * q_int(q, 3) * (1 + d_cs + 8 * q * (d_cs**2))
@@ -598,12 +604,17 @@ def solve_q_for_mp_target(target_mp_over_me: mp.mpf, vol: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS + 30, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     # 1. Run exact SymPy verification first
     sym_res = run_symbolic_charge_operator_checks()
 
     # 2. CODATA 2022 inputs (from qou_substrate/data/allascii.txt & codata_constants.py)
     vol = vol_4_1()
-    mp_me_exp = mp.mpf("1836.152673426")
+    mp_me_exp = mp.mpf(_codata_value("proton-electron mass ratio"))
     mp_me_err = mp.mpf("0.000000032")
     mmu_me_exp = mp.mpf("206.7682827")
     mmu_me_err = mp.mpf("0.0000046")
@@ -977,7 +988,6 @@ def main() -> int:
         })
 
     # Print comprehensive report
-    mp.mp.dps = DPS
     print("=" * 88)
     print("PRE-REGISTERED 50-DPS PROBE: TWO-TERM QED SPLITTING & 211 PPB MU-P TENSION (qou-eas4)")
     print("=" * 88)

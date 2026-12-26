@@ -59,7 +59,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "qbeta_g3_5two_deformed_bilinear",
@@ -88,6 +88,24 @@ def laurent_coeffs(f, u0, r, K=24, orders=(-2, -1, 0)):
     return out
 
 
+def laurent_coeffs_vec(f_vec, n_comp, u0, r, K=24, orders=(-2, -1, 0)):
+    """Laurent coefficients c_w of a vector-valued f_vec around u0 in one pass."""
+    samples = []
+    for j in range(K):
+        z = r * mp.e ** (2 * mp.pi * mp.mpc(0, 1) * j / K)
+        samples.append((z, f_vec(u0 + z)))
+    outs = [{} for _ in range(n_comp)]
+    for w in orders:
+        accs = [mp.mpc(0) for _ in range(n_comp)]
+        for z, fvs in samples:
+            zw = z ** (-w)
+            for i in range(n_comp):
+                accs[i] += fvs[i] * zw
+        for i in range(n_comp):
+            outs[i][w] = accs[i] / K
+    return outs
+
+
 def main() -> int:
     print("=" * 78)
     print(" 5₂ substrate bar-pair, block level — pole-family swap + "
@@ -100,17 +118,18 @@ def main() -> int:
     qh = mp.e ** (-t / 2)
     qb, qbh = 1 / q, 1 / qh
 
-    log10_qt = float(-4 * mp.pi ** 2 / t / mp.log(10))
+    log10_qt = -4 * mp.pi ** 2 / t / mp.log(10)
     print(f"\n[tilde side] x̃ = e^(−4πi) = 1 exactly; |q̃| = "
-          f"10^{log10_qt:.1f} → trivial on both bar sides (recorded)")
+          f"10^{float(log10_qt):.1f} → trivial on both bar sides (recorded)")
 
     r_ring = mp.mpf("1e-3")
     C = {}
     for side, (qq, qqh) in (("q", (q, qh)), ("qbar", (qb, qbh))):
+        outs = laurent_coeffs_vec(
+            lambda u, qq=qq, qqh=qqh: _db.blocks_m(0, mp.e ** u, qq, qqh),
+            3, u_sub, r_ring)
         for iT, nm in enumerate(("A", "B", "C")):
-            f = lambda u, iT=iT, qq=qq, qqh=qqh: \
-                _db.blocks_m(0, mp.e ** u, qq, qqh)[iT]
-            C[(side, nm)] = laurent_coeffs(f, u_sub, r_ring)
+            C[(side, nm)] = outs[iT]
 
     def lead(c):
         for w in (-2, -1, 0):
@@ -211,7 +230,7 @@ def main() -> int:
     wb.set_content_block("conj:im-q-physical-role")
     wb.add_data("inputs", {"t": mp.nstr(t, 25), "u_sub": "2t",
                            "x_tilde": "1 (exact)",
-                           "log10_qtilde": log10_qt,
+                           "log10_qtilde": fmt(log10_qt),
                            "ring": {"radius": mp.nstr(r_ring, 4),
                                     "K": 24}})
     wb.add_data("f1_pole_swap", {nm: {"q_side": orders[nm][0],
@@ -229,18 +248,18 @@ def main() -> int:
                                     for k, v in rows.items()})
     wb.add_data("verdict", verdict)
     wb.add_assertion("pole_family_swap_derived",
-                     computed=1.0 if ok1 else 0.0, expected=1.0,
-                     tolerance=0.5,
+                     computed=1 if ok1 else 0, expected=1,
+                     tolerance=0,
                      source="leading Laurent orders: A (0|-2), "
                             "B (-2|0), C (-2|0) across the bar")
     wb.add_assertion("onray_reality_null",
-                     computed=1.0 if ok2 else 0.0, expected=1.0,
-                     tolerance=0.5,
+                     computed=1 if ok2 else 0, expected=1,
+                     tolerance=0,
                      source="all significant block Laurent coefficients "
                             "real to < 1e-35 on both bar sides")
     wb.add_assertion("cross_family_ratios_recorded",
-                     computed=1.0 if ok3 else 0.0, expected=1.0,
-                     tolerance=0.5,
+                     computed=1 if ok3 else 0, expected=1,
+                     tolerance=0,
                      source="matched-order swap-covariant ratios with "
                             "B/C degeneracy check < 1e-40")
     wb.save()

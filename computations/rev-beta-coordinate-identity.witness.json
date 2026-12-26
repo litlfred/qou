@@ -183,7 +183,7 @@
   ],
   "checks_passed": 7,
   "checks_total": 7,
-  "computedAt": "2026-11-20T15:09:16.093232+00:00",
+  "computedAt": "2026-12-22T19:02:01.366620+00:00",
   "dps": 50,
   "identity": "R_lambda = sum_i F(beta_i) - sum_{i<j} eps_(beta_i-beta_j) - F(n); H = sum_i beta_i(beta_i+1)/2 - sum_{i<j}(beta_i-beta_j); n = sum_i beta_i - l(l-1)/2",
   "pair_deficit_C_minus_A": "2.568027994359277855909882",
@@ -235,5 +235,9 @@
       "pair_over_k": "2.51597745504"
     }
   ],
-  "status": "identity exact and new; sharpness of the 3/4 exponent remains OPEN"
+  "status": "identity exact and new; sharpness of the 3/4 exponent remains OPEN",
+  "engine": "python",
+  "scriptFile": "rev_beta_coordinate_identity_probe.py",
+  "scriptHash": "e3bc57d6b0b6",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

@@ -165,7 +165,8 @@ theorem epochs_of_regularity (E Ωp tail : ℕ → K) (δ q lam : K)
     have h4 : (0 : K) < 4 / δ := by positivity
     calc ∑ i ∈ Finset.range n, tail i
         = 4 / δ * (δ / 4 * ∑ i ∈ Finset.range n, tail i) := by
-          field_simp
+          simp only [div_eq_mul_inv]
+          linear_combination (-∑ i ∈ Finset.range n, tail i) * mul_inv_cancel₀ (ne_of_gt hδ)
       _ ≤ 4 / δ * E 0 :=
           mul_le_mul_of_nonneg_left hler (le_of_lt h4)
   calc ((bad.card : K)) * lam = ∑ _i ∈ bad, lam := hcard
@@ -223,7 +224,8 @@ theorem exists_small_step (E Ωp : ℕ → K) (δ q θ : K) (m : ℕ)
   have htot : ∑ i ∈ Finset.range m, Ωp i ≤ 4 / δ * E 0 := by
     calc ∑ i ∈ Finset.range m, Ωp i
         = 4 / δ * (δ / 4 * ∑ i ∈ Finset.range m, Ωp i) := by
-          field_simp
+          simp only [div_eq_mul_inv]
+          linear_combination (-∑ i ∈ Finset.range m, Ωp i) * mul_inv_cancel₀ (ne_of_gt hδ)
       _ ≤ 4 / δ * E 0 :=
           mul_le_mul_of_nonneg_left hler (le_of_lt h4)
   linarith
@@ -635,7 +637,7 @@ theorem tail_damped_forced_bound (Ωt : ℕ → K) (δ Φ D : K)
           have h1 := hstep p
           have hDp : D * Ωt p ≤ D * (Φ / D) :=
             mul_le_mul_of_nonneg_left hlow (le_of_lt hD)
-          have hDeq : D * (Φ / D) = Φ := by field_simp
+          have hDeq : D * (Φ / D) = Φ := mul_div_cancel₀ Φ (ne_of_gt hD)
           -- Ωt(p+1) ≤ (1 − δD)·Ωt p + δΦ ≤ (1 − δD)·(Φ/D) + δΦ = Φ/D
           have hfac : (0 : K) ≤ 1 - δ * D := by linarith
           have h2 : Ωt p + δ * (Φ - D * Ωt p)
@@ -643,8 +645,8 @@ theorem tail_damped_forced_bound (Ωt : ℕ → K) (δ Φ D : K)
           have h3 : (1 - δ * D) * Ωt p ≤ (1 - δ * D) * (Φ / D) :=
             mul_le_mul_of_nonneg_left hlow hfac
           have h4 : (1 - δ * D) * (Φ / D) + δ * Φ = Φ / D := by
-            field_simp
-            ring
+            try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+            · linear_combination (-δ*Φ) * (mul_inv_cancel₀ hD.ne')
           linarith [h1, h3]
         exact le_trans key (le_max_right _ _)
       · -- above equilibrium: the drift is downward
@@ -654,7 +656,7 @@ theorem tail_damped_forced_bound (Ωt : ℕ → K) (δ Φ D : K)
             have : Φ / D < Ωt p := hhigh
             have hmul : Φ / D * D < Ωt p * D :=
               mul_lt_mul_of_pos_right this hD
-            have heq : Φ / D * D = Φ := by field_simp
+            have heq : Φ / D * D = Φ := div_mul_cancel₀ Φ (ne_of_gt hD)
             nlinarith
           have : δ * (Φ - D * Ωt p) ≤ 0 :=
             mul_nonpos_of_nonneg_of_nonpos hδ hneg
@@ -748,7 +750,7 @@ theorem boundary_flux_tail_bound (Ωt a : ℕ → K) (δ F D kB2 : K)
   have hbound := tail_damped_forced_bound Ωt δ (F ^ 2 / (2 * D * kB2))
     (D / 2) hδ (by positivity) hδD habs
   have heq : F ^ 2 / (2 * D * kB2) / (D / 2) = F ^ 2 / (D ^ 2 * kB2) := by
-    field_simp
+    rw [div_div, div_eq_div_iff (by positivity) (by positivity)]; ring
   intro n
   have := hbound n
   rwa [heq] at this
@@ -805,7 +807,9 @@ theorem rung_equilibrium (u : ℕ → K) (δ P ν kn : K)
     hδ (by positivity) hδD hstep
   intro t
   have heq : kn * P ^ 2 / (ν * kn ^ 2) = P ^ 2 / (ν * kn) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-P^2*ν⁻¹*kn⁻¹*(kn*kn⁻¹ - 1)) * (mul_inv_cancel₀ hν.ne')
+        + (ν*P^2*ν⁻¹^2*kn⁻¹) * (mul_inv_cancel₀ hkn.ne')
   have := hbound t
   rw [h0, heq] at this
   have hmax : max (0 : K) (P ^ 2 / (ν * kn)) = P ^ 2 / (ν * kn) :=
@@ -979,7 +983,9 @@ theorem rung_equilibrium_two_source (u : ℕ → K) (δ P₁ P₂ γ ν kn : K)
   intro t
   have heq : kn * (P₁ ^ 2 + γ * P₂ ^ 2) / (ν * kn ^ 2)
       = (P₁ ^ 2 + γ * P₂ ^ 2) / (ν * kn) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-ν⁻¹*kn⁻¹*(P₁^2 + γ*P₂^2)*(kn*kn⁻¹ - 1)) * (mul_inv_cancel₀ hν.ne')
+        + (ν*ν⁻¹^2*kn⁻¹*(P₁^2 + γ*P₂^2)) * (mul_inv_cancel₀ hkn.ne')
   have := hbound t
   rw [h0, heq] at this
   have hmax : max (0 : K) ((P₁ ^ 2 + γ * P₂ ^ 2) / (ν * kn))
@@ -1139,7 +1145,9 @@ theorem rung_equilibrium_forced (u : ℕ → K) (δ F ν kn : K)
     hδ (by positivity) hδD hstep
   intro t
   have heq : kn * F / (ν * kn ^ 2) = F / (ν * kn) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-F*ν⁻¹*kn⁻¹*(kn*kn⁻¹ - 1)) * (mul_inv_cancel₀ hν.ne')
+        + (ν*F*ν⁻¹^2*kn⁻¹) * (mul_inv_cancel₀ hkn.ne')
   have := hbound t
   rw [h0, heq] at this
   have hmax : max (0 : K) (F / (ν * kn)) = F / (ν * kn) :=

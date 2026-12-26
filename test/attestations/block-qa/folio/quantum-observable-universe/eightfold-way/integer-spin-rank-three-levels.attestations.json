@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/integer-spin-rank-three-levels",
+    "path": "folio/quantum-observable-universe/eightfold-way/integer-spin-rank-three-levels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8946b4324ccd",
+          "ts": "3fdf028d4a06",
+          "lean": "2330baca22b2",
+          "lean_statement": "18a1142f635a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches rank_three_no_invertible_iff, but the narrative proof is a list of Lean names, not an explanation.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "8946b4324ccd",
+          "ts": "5f26755d5f16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:11.623935Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Statement = QOU/EightfoldWay/FlavourEvenPartLevel.lean:203 integer_spin_rank_three_levels (bundle of evenLabels_card_eq_three_iff, invertible_iff, rank_three_no_invertible_iff, confWeight_level_five, level_five_conductor). Fuses = truncated Clebsch-Gordan (KirillovOstrikADE.lean:103) and confWeight = j(j+2)/(4(k+2)) (:89) match the md; IsInvertible = L_j (x) L_j has only L_0. The md text explains each step: count floor(k/2)+1 = 3 iff k in {4,5}; CG rule gives invertible iff j in {0,k}, so k=4 has L_4 and k=5 none; weights 0,2/7,6/7 so twists are 7th roots and h_2 not integral (conductor 7). The earlier 'list of Lean names' objection does not apply to the current md, which names no Lean declarations. Hypothesis (integer-spin part of SU(2)_k) is stated in the Scope paragraph. Compiled exit 0; #print axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

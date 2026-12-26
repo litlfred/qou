@@ -22,7 +22,6 @@ open Polylogarithm
 theorem orbit_sum_identity (zeta3 : ℝ) :
     cl3OrbitSumPredicted 5 zeta3 = -(24 / 25) * zeta3 := by
   unfold cl3OrbitSumPredicted
-  field_simp
   ring
 
 /-- Adding the scaled constant to the predicted value at five cancels to zero (`qou-fjcd`). -/

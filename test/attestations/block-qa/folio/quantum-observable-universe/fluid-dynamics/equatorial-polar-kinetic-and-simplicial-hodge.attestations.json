@@ -71,6 +71,39 @@
         "reviewed_at": "2026-12-18T17:18:34.269669Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
         "evidence": "EquatorialPolarKineticAndSimplicialHodge.lean:295-302 and :546-552 docstrings now state only the linear face-count identities and defer the Tr(Delta2^filled) reading to rem:equatorial-polar-simplicial-hodge-trace-reading (exists, fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading.ts); no other Tr(Delta claim left. Compiled in overlay; package and simplicial_hodge2_glued_tetrahedral_trace standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "6652ea0b18fc",
+          "ts": "c6fbd1045ef9",
+          "lean": "f182d3828f1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
+        "evidence": "Read statement, narrative proof and QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. pionSphere_vs_fccPauli_kinetic_cube_ratio: 2, 3, m_p, m_pi regular, as in the text; the other items are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "59b162f73234",
+          "ts": "d951f92de230",
+          "lean": "f182d3828f1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:12:06.296626Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause 7f4f32dad77: cite key woronowicz1987 -> woronowicz1987-twisted-su2 in .md and Lean comments only. Re-checked all four items against lean/QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean: package :553 (kinetic cancellation, lock excess, jet, glued trace, one-cell jump, K4 gap 4); remaining parts in the same file: polar_twisted_leibniz_factorization :180, stationary_envelope_dirichlet_eq_laplacian :221 (r*=r, ω_U=0), simplicial_hodge_general_face_grading :285, simplicial_surface_fraction_danielewicz_cleared :334, pionSphere_vs_fccPauli_kinetic_cube_ratio :356 (2,3,m_p,m_pi nonZeroDivisors as stated), oneCellEdgeShare_disjoint_split_and_excess_cleared :395 (conj OneCellEdgeShareRule as explicit hypothesis, as stated), threeStrandPortCap_interior_deg_six_le_half :434 (ThreeStrandPortCap class = 'any port cap'), garland/k3/k4 :460-502. No hidden hypothesis. Proof md explains each item. Compiled lean-direct; #print axioms of package, cube ratio, port cap, stationary: standard only."
       }
     ]
   }

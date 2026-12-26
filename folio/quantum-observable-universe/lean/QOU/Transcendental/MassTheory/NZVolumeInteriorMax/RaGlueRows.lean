@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -29,7 +30,7 @@ noncomputable section
 
 /-- Explicit scalar forms of the gluing rows `k = 0, 1, 2` and `3 ≤ k ≤ a` of `RᵃL`. -/
 theorem ra_glue_rows {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
-    (hg : Glue (raA a) (raB a) α β) :
+    (hg : Glue (raAE a) (raBE a) α β) :
     ((α ⟨0, by omega⟩ + β ⟨0, by omega⟩) + α ⟨a, by omega⟩ =
         (α ⟨a - 1, by omega⟩ + β ⟨a - 1, by omega⟩) + β ⟨a, by omega⟩) ∧
     (2 * β ⟨a - 1, by omega⟩ + 2 * β ⟨a, by omega⟩ =
@@ -46,11 +47,11 @@ theorem ra_glue_rows {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Row `k = 0`
     have h0 := hg ⟨0, by omega⟩
-    simp only [Finset.sum_sub_distrib, raA_apply h2, raB_apply h2, rowA, rowB, reduceIte] at h0
+    simp only [Finset.sum_sub_distrib, ent_raAE, ent_raBE, raA_apply h2, raB_apply h2, rowA, rowB, reduceIte] at h0
     simp (disch := omega) only [Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_mul,
       Int.cast_ofNat, add_mul, sub_mul, neg_mul, mul_assoc, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum,
-      sum_iz_mul_real a] at h0
+      sum_iz_mul_cast a] at h0
     have e0 : ((0 : ℤ)).toNat = 0 := rfl
     have ea1 : ((a : ℤ) - 1).toNat = a - 1 := by omega
     have ea : ((a : ℤ)).toNat = a := by omega
@@ -58,12 +59,12 @@ theorem ra_glue_rows {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
     linarith
   · -- Row `k = 1`
     have h1 := hg ⟨1, by omega⟩
-    simp only [Finset.sum_sub_distrib, raA_apply h2, raB_apply h2, rowA, rowB,
+    simp only [Finset.sum_sub_distrib, ent_raAE, ent_raBE, raA_apply h2, raB_apply h2, rowA, rowB,
       Nat.one_ne_zero, reduceIte] at h1
     simp (disch := omega) only [Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_mul,
       Int.cast_ofNat, add_mul, sub_mul, neg_mul, mul_assoc, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum,
-      sum_iz_mul_real a] at h1
+      sum_iz_mul_cast a] at h1
     have e0 : ((0 : ℤ)).toNat = 0 := rfl
     have ea2 : ((a : ℤ) - 2).toNat = a - 2 := by omega
     have ea1 : ((a : ℤ) - 1).toNat = a - 1 := by omega
@@ -72,12 +73,12 @@ theorem ra_glue_rows {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
     linarith
   · -- Row `k = 2`
     have h2r := hg ⟨2, by omega⟩
-    simp only [Finset.sum_sub_distrib, raA_apply h2, raB_apply h2, rowA, rowB,
+    simp only [Finset.sum_sub_distrib, ent_raAE, ent_raBE, raA_apply h2, raB_apply h2, rowA, rowB,
       OfNat.ofNat_ne_zero, Nat.reduceEqDiff, reduceIte] at h2r
     simp (disch := omega) only [Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_mul,
       Int.cast_ofNat, add_mul, sub_mul, neg_mul, mul_assoc, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum,
-      sum_iz_mul_real a] at h2r
+      sum_iz_mul_cast a] at h2r
     have e0 : ((0 : ℤ)).toNat = 0 := rfl
     have e1 : ((1 : ℤ)).toNat = 1 := rfl
     have ea : ((a : ℤ)).toNat = a := by omega
@@ -89,12 +90,12 @@ theorem ra_glue_rows {a : ℕ} (h3 : 3 ≤ a) {α β : Fin (a + 1) → ℝ}
     have hk0 : m + 2 ≠ 0 := by omega
     have hk1 : m + 2 ≠ 1 := by omega
     have hk2 : m + 2 ≠ 2 := by omega
-    simp only [Finset.sum_sub_distrib, raA_apply h2, raB_apply h2, rowA, rowB,
+    simp only [Finset.sum_sub_distrib, ent_raAE, ent_raBE, raA_apply h2, raB_apply h2, rowA, rowB,
       hk0, hk1, hk2, reduceIte] at hm
     simp (disch := omega) only [Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_mul,
       Int.cast_ofNat, add_mul, sub_mul, neg_mul, mul_assoc, Finset.sum_add_distrib,
       Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum,
-      sum_iz_mul_real a] at hm
+      sum_iz_mul_cast a] at hm
     have em1 : (((m + 2 : ℕ) : ℤ) - 3).toNat = m - 1 := by omega
     have em0 : (((m + 2 : ℕ) : ℤ) - 2).toNat = m := by omega
     have emp : (((m + 2 : ℕ) : ℤ) - 1).toNat = m + 1 := by omega

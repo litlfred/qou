@@ -1,0 +1,351 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:44.038995+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge (SymPy exact polynomial checks)"
+    },
+    {
+      "name": "cowsik_mcclelland_ratio_identity_exact",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.cowsik_mcclelland_closure_ratio_exact"
+    },
+    {
+      "name": "active_neutrinos_NO_and_IO_strictly_below_closure_limit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.active_neutrinos_subdominant_to_cdm"
+    },
+    {
+      "name": "active_neutrino_NO_deficit_exceeds_180x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cowsik-McClelland active-neutrino CDM shortfall at QOU #18987/#19004"
+    },
+    {
+      "name": "kolb_turner_exact_analytic_kappa_f_matches_0p0382",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact analytic Kolb-Turner prefactor 3 sqrt(5) / (4 sqrt(2) pi^3)"
+    },
+    {
+      "name": "all_seven_transcendental_freezeout_roots_converged_below_1e_minus_95",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "105-dps Newton solver for Kolb-Turner freeze-out equation"
+    },
+    {
+      "name": "wimp_miracle_100GeV_canonical_cross_section_in_1p8e26_to_3e26_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Canonical analytic Kolb-Turner thermal relic WIMP cross section at m=100 GeV, g*=86.25"
+    },
+    {
+      "name": "neutral_current_all_four_fermion_channels_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.neutral_current_annihilation_channel_positivity"
+    },
+    {
+      "name": "lee_weinberg_1977_closure_brackets_classic_2GeV_scale",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lee-Weinberg (1977) Dirac neutrino closure bound (Omega h^2 = 1) at QOU G_F"
+    },
+    {
+      "name": "lee_weinberg_planck_bound_strictly_exceeds_1977_closure_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.lee_weinberg_closure_vs_planck_scaling"
+    },
+    {
+      "name": "lee_weinberg_overclosure_monotonicity_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.lee_weinberg_lower_mass_bound_monotonicity"
+    },
+    {
+      "name": "griest_kamionkowski_dirac_and_majorana_in_90_to_150_TeV_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Griest-Kamionkowski (1990) s-wave partial-wave unitarity ceiling at g*=106.75"
+    },
+    {
+      "name": "griest_kamionkowski_exact_fixed_xf_sqrt2_splitting",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.griest_kamionkowski_dirac_below_majorana"
+    },
+    {
+      "name": "griest_kamionkowski_overclosure_above_ceiling_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.griest_kamionkowski_upper_mass_bound_overclosure"
+    },
+    {
+      "name": "lw_gk_omega_independent_geometric_mean_identity_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.thermal_wimp_window_nonempty_sandwich"
+    },
+    {
+      "name": "thermal_wimp_window_nonempty_spanning_four_orders_of_magnitude",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Thermal WIMP mass window [m_LW, m_GK] sandwich spanning > 10^4"
+    },
+    {
+      "name": "strong_cp_qou_tree_zero_and_3loop_rad_below_nedm_by_4e5x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.strong_cp_tree_zero_preserves_nedm_clearance"
+    },
+    {
+      "name": "weinberg_wilczek_am_gm_excess_identity_all_five_arms_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_strict_half_bound"
+    },
+    {
+      "name": "weinberg_wilczek_strictly_below_half_fpi_mpi_all_five_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_strict_half_bound"
+    },
+    {
+      "name": "weinberg_wilczek_inverse_fa_scaling_MR_vs_1e12_GeV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_axion_mass_inverse_fa_scaling"
+    },
+    {
+      "name": "wave17_substrate_bridge_freezeout_and_gk_ceiling_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.griest_kamionkowski_unitarity_ceiling_law"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "thermal-freeze-out-and-strong-cp-cosmology-bridge",
+  "scriptFile": "thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
+  "scriptHash": "dab02caaad89",
+  "scriptCommitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py"
+  },
+  "description": "Wave-16 zero-fit Cosmological Thermal Freeze-Out (Cowsik-McClelland, Lee-Weinberg, Griest-Kamionkowski Unitarity Ceiling) & QOU Strong-CP theta_bar=0 vs Weinberg-Wilczek Axion Benchmark (105/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "wimp_100GeV_xf_rel_diff_vs_qou_substrate": "4.8427581414009007021e-12",
+      "griest_kamionkowski_Dirac_m_rel_diff_vs_qou_substrate": "5.2514816646214165316e-11"
+    },
+    "sympy_stage_t2_defects": {
+      "cowsik_mcclelland_ratio_defect": 0,
+      "lw_gk_geometric_mean_defect": 0,
+      "gk_majorana_dirac_factor2_defect": 0,
+      "weinberg_wilczek_am_gm_defect": 0,
+      "weinberg_wilczek_excess_and_ratio_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "G_F_sigma_minus1_GeV_inv2_from_18946": "1.166378768165458190962393494452749864114624860104605163936170357439245120313019899607e-5",
+      "M_Pl_GeV_from_18974": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "m_conv_Neff_3p044_eV_from_19004": "93.04455152741227835392814377237652839519087579063412252149864795506981254661632841766",
+      "Sigma_mnu_NO_eV_from_18987": "0.05927119582646050793163409315201947654850690533238340895453746549179962790472295113779",
+      "Sigma_mnu_IO_eV_from_18987": "0.1003033750854357193838666176604054468488748680352629817306070123654390882360148261081",
+      "f_pi_qou_MeV_from_18962": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "theta_bar_tree_from_18962": "0",
+      "theta_bar_EG_3loop_from_18962": "2.24581339315000000000000000000e-16",
+      "M_R_1110_GeV_from_18950": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
+      "kolb_turner_kappa_f_exact": "0.03824561506659674954816659535631566867960436176663707416893696299166979633990991697549",
+      "kolb_turner_C_pref_GeV_inv2": "8.506098300685297590979878424187258626162545945041208706059558518688819427087476434969e-11"
+    },
+    "pillar1_cowsik_mcclelland_85dps": {
+      "Sigma_mnu_closure_Omega_c_0p12_eV": "11.16534618328947340247137725268518340742290509487609470257983775460837750559395941012",
+      "Omega_nu_NO_over_Omega_c": "0.005308496024527056039011886545052436495705627917586966521154823984597098507872119740918",
+      "Omega_nu_IO_over_Omega_c": "0.008983454112292010100412303853789529636108064583130877552028391272938403995338556811558",
+      "closure_over_Sigma_mnu_NO_deficit": "188.3772720898085052672314334606708499487631773388984152183114561968678884376045648365",
+      "closure_over_Sigma_mnu_IO_deficit": "111.3157575582988267016740885375130762738597748213496506944553697533675103971294446268"
+    },
+    "pillar2_thermal_freezeout_lw_gk_85dps": {
+      "wimp_miracle_100GeV_gstar86p25": {
+        "x_f": "22.00426698052558500756095723261323048932177160254501582416690187816699774687323301820",
+        "sigma_v_GeV_inv2": "1.679486452857620358307895920587652666697392853705793773408598789924225389783926782359e-9",
+        "sigma_v_cm3_per_s": "1.960514904349333642587390376309262813674472801767606099530331186359999905805141104679e-26"
+      },
+      "neutral_current_NA_below_c_tau": "5.080763014400000000000000000000000000000000000000000000000000000000000000000000000000",
+      "neutral_current_NA_with_c_tau": "6.192428106133333333333333333333333333333333333333333333333333333333333333333333333333",
+      "lee_weinberg_1977_closure_g10p75": {
+        "m_LW_GeV": "3.000007288852710709608696064650487385295198591974296722355520275206954180054559820476",
+        "x_f": "19.08168577188252414019896577628268854056139794415873624830480704210553614729081217857",
+        "sigma_v_cm3_per_s": "1.155757030348896538071472107156779272695242153177261419285772381024432988160304509501e-26"
+      },
+      "lee_weinberg_1977_closure_g61p75": {
+        "m_LW_GeV": "1.640224307115376550797041368082983173822366797009297855495863913755571152948773236551",
+        "x_f": "16.66191409109022857389208994576837681534459217345113107309083729719045423861267489473",
+        "sigma_v_cm3_per_s": "4.210759587258130922047010383647851698615383971807378291430672355215884971865987510281e-27"
+      },
+      "lee_weinberg_Planck_0p12_g61p75": {
+        "m_LW_GeV": "5.190984574069053422984786037993169084373507741183076943616766993163241758569764682727",
+        "x_f": "20.02622661930489719773819083743723713582401475266092316227866084784532622486309728744",
+        "sigma_v_cm3_per_s": "4.217483921356823822384176199764928708534100224030949013877975833555272910770344035620e-26"
+      },
+      "lee_weinberg_Planck_0p12_g10p75": {
+        "m_LW_GeV": "9.388033442169465548324678494917388063704657161207171420233974477345782373295449328188",
+        "x_f": "22.42345978383222589432378634708335134456190590973671134059241520741079835091827806426",
+        "sigma_v_cm3_per_s": "1.131803884264163781791783983159225911521898607412862690932482769482798827041854454037e-25"
+      },
+      "griest_kamionkowski_Dirac_g106p75": {
+        "m_GK_TeV": "97.52457072356174811980161610137803254404068799192448411142153701301235061934268381124",
+        "x_f": "29.51367263501550485322948705174461492250199270436351524396034508576159193973876400574",
+        "sigma_v_cm3_per_s": "4.727288462658079765042837115803884995644933590072030528951470574055088772196161602482e-26"
+      },
+      "griest_kamionkowski_Majorana_g106p75": {
+        "m_GK_TeV": "138.3319943817879623220947041324084902995443353298088673404952089567352410962426197590",
+        "x_f": "29.16412043634396882619359425885047084277147828752772400390625965669139998347979580387",
+        "sigma_v_cm3_per_s": "2.335649848923438446947740256195141229356671839156034942496888431899548469341964506907e-26"
+      },
+      "lw_gk_omega_independent_geometric_mean_GeV": "732.1019438014162602140276655362221102336739410896994212119931316788843897218954748150",
+      "window_span_mGK_Dirac_over_mLW_Planck_g61p75": "18787.29734831695551273802268524196183510672490124837453136596648158381302534522685019"
+    },
+    "pillar3_strong_cp_and_weinberg_wilczek_85dps": {
+      "qou_structural_verdict": "theta_bar_tree = 0 derived in #18962; 3-loop Ellis-Gaillard floor 2.25e-16 clears nEDM < 1e-10 by 4.45e5x without requiring a PQ axion.",
+      "nEDM_headroom_factor": "445272.970163113215736145099051",
+      "am_gm_half_pion_ceiling_sqrt_MeV": "79.20921782645510090319591445990593817118363483706948099851748727188398608070874214914",
+      "weinberg_wilczek_arms": [
+        {
+          "arm_id": "weinberg_1977_LO_dashen_eps_1",
+          "z_mu_over_md": "0.558514291382000000000000000000",
+          "ww_factor_sqrtz_over_1pz": "0.479519592074506466607627992208",
+          "ma_fa_MeV2": "6017.107926219696488299884876064143363493549093068116276842784140027340646177364753613",
+          "sqrt_ma_fa_MeV": "77.57001950637692400128389626320767358904158869049392698133119481246322171069928142236",
+          "m_a_at_fa_1e12_GeV_ueV": "6.01710792621969648829988487606",
+          "m_a_at_fa_MR_1110_ueV": "129.997401900572768828569507092"
+        },
+        {
+          "arm_id": "weinberg_qou_typeB_eps_qDim3_half_LO_S",
+          "z_mu_over_md": "0.515843145440000000000000000000",
+          "ww_factor_sqrtz_over_1pz": "0.473810376688956552771212334429",
+          "ma_fa_MeV2": "5945.467547564323100543035289934448473434746147266710689523984144690463910011817429072",
+          "sqrt_ma_fa_MeV": "77.10685798010656263640833633627830893846676367088933440841762040034070343907090595822",
+          "m_a_at_fa_1e12_GeV_ueV": "5.94546754756432310054303528993",
+          "m_a_at_fa_MR_1110_ueV": "128.449637889927407680248183499"
+        },
+        {
+          "arm_id": "weinberg_qou_doublet_eps_qDim2_LO_S",
+          "z_mu_over_md": "0.477922592796000000000000000000",
+          "ww_factor_sqrtz_over_1pz": "0.467764320821280947928157106170",
+          "ma_fa_MeV2": "5869.600427044030792531305924434796035772944196712988570653979261665442371657374595248",
+          "sqrt_ma_fa_MeV": "76.61331755670179038596137604575923827793659345704466274155321818714223727013035952648",
+          "m_a_at_fa_1e12_GeV_ueV": "5.86960042704403079253130592443",
+          "m_a_at_fa_MR_1110_ueV": "126.810556677117609359649788317"
+        },
+        {
+          "arm_id": "kaplan_manohar_NLO_ellipse_typeB_Q_and_gmor_n40_S",
+          "z_mu_over_md": "0.568176378708000000000000000000",
+          "ww_factor_sqrtz_over_1pz": "0.480669625898877645518725804400",
+          "ma_fa_MeV2": "6031.538781088644948237176229551709455502982793451808258033219378182512140203529071156",
+          "sqrt_ma_fa_MeV": "77.66298205122338043634058196622961494161546524190746125641923328372792962033388886032",
+          "m_a_at_fa_1e12_GeV_ueV": "6.03153878108864494823717622955",
+          "m_a_at_fa_MR_1110_ueV": "130.309175208143492102957676881"
+        },
+        {
+          "arm_id": "qou_wave15_stage3F_P7_3q3sq_r_half",
+          "z_mu_over_md": "0.500000000000000000000000000000",
+          "ww_factor_sqrtz_over_1pz": "0.471404520791031682933896241403",
+          "ma_fa_MeV2": "5915.278385678114180927555734015220643017377873940081026362777567255360605811352494966",
+          "sqrt_ma_fa_MeV": "76.91084699623398492096552300639535009295105857466417245212877094805922238567998461961",
+          "m_a_at_fa_1e12_GeV_ueV": "5.91527838567811418092755573402",
+          "m_a_at_fa_MR_1110_ueV": "127.797412159745339029913072380"
+        }
+      ]
+    },
+    "comparison_boundary_observational": {
+      "note": "External Planck 2018, Steigman-Dasgupta-Beacom 2012, Grilli di Cortona 2016, and nEDM benchmarks strictly isolated from assertions.",
+      "Planck_2018_Omega_c_h2": "0.1200 +/- 0.0012 (A&A 641 A6 2020)",
+      "SDB_2012_canonical_sigma_v_cm3s": "2.2e-26 cm^3/s (PRD 86 023506 2012)",
+      "Lee_Weinberg_1977_closure_bound": "~2 GeV (PRL 39 165 1977)",
+      "Griest_Kamionkowski_1990_unitarity_ceiling": "~110-120 TeV at Omega_c h^2 = 0.12 (PRL 64 615 1990)",
+      "Grilli_di_Cortona_2016_NLO_sqrt_ma_fa": "75.5 +/- 0.5 MeV (JHEP 01 2016 081)",
+      "nEDM_Abel_2020_theta_bar_bound": "|theta_bar| < 1e-10 (PRL 124 081803 2020)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

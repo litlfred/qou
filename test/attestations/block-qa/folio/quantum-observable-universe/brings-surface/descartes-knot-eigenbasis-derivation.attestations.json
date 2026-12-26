@@ -179,6 +179,23 @@
         "reviewed_sha": "d4ce06fd0061165588c4dcba2e9a2f33d938d30f",
         "evidence": "full-text read; sentences parse aloud; noun chains within normal mathematical register"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f69ec6dc022e",
+          "ts": "8dff39e26191"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:03.614Z",
+        "reviewed_sha": "48da8eb332ba366ee509e835b50cb9e621785977",
+        "evidence": "R11 at 48da8eb332. Remark step 2 now states the hypothesis on q as the corollary does (real, q>0, q!=1) and points the general-field version to conj:descartes-knot-eigenbasis-general-q; no claim beyond the corollary and its uses. Links resolve (label grep: conj label defined in descartes-knot-eigenbasis-general-q.ts, indexed in definition-index.md)."
+      }
     ]
   }
 }

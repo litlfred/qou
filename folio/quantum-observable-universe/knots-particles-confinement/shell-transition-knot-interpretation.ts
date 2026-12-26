@@ -8,7 +8,7 @@ export default remark({
     "nuclear-shell",
     "borromean",
     "shell-transition",
-    "crossing-number",
+    "strand-count",
     "spin-orbit",
   ],
   uses: ["conj:shell-transition-knot", "def:borromean-baryon"],

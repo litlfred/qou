@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Frederick Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.Positivity
@@ -261,7 +261,7 @@ theorem two_mul_fcc_sub_k4_external_bonds_eq (aMass : R) :
   constructor <;> ring
 
 /-- Balanced Laurent quantum integer `[j]_q` over any commutative ring `R` with invertible
-aether parameter `q : Rˣ` (`§7c`, `qou-8318`). -/
+aether deformation parameter `q : Rˣ` (`§7c`, `qou-8318`). -/
 def qIntUnit (q : Rˣ) : Nat → R
   | 0 => 0
   | 1 => 1

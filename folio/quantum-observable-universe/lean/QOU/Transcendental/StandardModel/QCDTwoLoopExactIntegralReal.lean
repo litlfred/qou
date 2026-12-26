@@ -6,6 +6,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Exact Non-Truncated Two-Loop QCD RGE Potential Derivative (`Φ'(u) = u / (u + r)`)
@@ -19,6 +23,24 @@ truncation. All algebraic beta-cascade, threshold-suppression, and error-compres
 in Stage-`T2` `QOU.StandardModel.StrongCouplingBetaCascade`.
 
 Archimedean step: T3 qcdTwoLoopExactPotential_hasDerivAt
+
+The integrated identity and the Lambert-`W₋₁` inversion (both cited to
+Gardi–Grunberg–Karliner 1998 in the block) are proved in the chain of modules under
+`QCDTwoLoopExactIntegralReal/`, one archimedean statement each (bean `qou-nm1o`):
+
+* `qcdTwoLoopExactPotential_integrated`: if `u(t)` solves the two-loop equation
+  `du/dt = β₀ (u + r)/u` in `t = ln μ²`, then `Φ(u(t₂)) − Φ(u(t₁)) = β₀ (t₂ − t₁)`;
+  `qcdTwoLoopExactPotential_integrated_mu` restates it as `2 β₀ ln(μ₂/μ₁)`.
+* `qcdTwoLoop_lambert`: `Φ(u) = C` with `y = 1 + u/r` is the equation
+  `y − ln y = 1 + C/r`, equivalently `w e^w = −e^(−1−C/r)` for `w = −y`, with
+  `u = −r(1 + w)`; `u > 0` gives `w < −1`, the `W₋₁` branch.
+* `qcdTwoLoop_branch_unique`: `y ↦ y − ln y` is strictly increasing on `[1, ∞)`, so
+  that branch has at most one solution. Mathlib has no Lambert `W`, so the inversion
+  is stated as the implicit equation plus the branch condition.
+
+The `MS`-bar decoupling coefficient `11/72` (item 2, cited to
+Chetyrkin–Kniehl–Steinhauser 1997) is a three-loop matching computation and stays a
+cited hypothesis.
 -/
 
 set_option autoImplicit false
@@ -46,5 +68,8 @@ theorem qcdTwoLoopExactPotential_hasDerivAt {r u : ℝ} (hr : 0 < r) (hu : 0 < u
   have h1_ne : 1 + u / r ≠ 0 := ne_of_gt hpos
   field_simp
   ring
+
+/-- The two-loop inverse-coupling potential `Φ(u) = u − r ln(1 + u/r)`. -/
+noncomputable def qcdTwoLoopPotential (r u : ℝ) : ℝ := u - r * Real.log (1 + u / r)
 
 end QOU.Transcendental.StandardModel
