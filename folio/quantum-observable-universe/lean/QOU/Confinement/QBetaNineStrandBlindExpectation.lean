@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import QOU.Confinement.QBetaChiralityReduction
 
 /-!
@@ -46,14 +47,18 @@ def V (q : K) : Blk K := S1 q * (S2 q - sc (hh q))
 def Vm (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q ^ 2, q; -q, 1 - q⁻¹ ^ 2]
 
 theorem V_eq (hq : q ≠ 0) : V q = (1, Vm q, 1) := by
+  have e := mul_inv_cancel₀ hq
   unfold V S1 S2 sc hh Vm
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp; field_simp
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.vecMul, dotProduct] <;>
-      field_simp <;> ring
-  · simp; field_simp; ring
+  on_goal 2 => ext i j; fin_cases i <;> fin_cases j
+  all_goals try simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.vecMul, dotProduct]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (1) * e
+  · ring
+  · ring
+  · ring
+  · linear_combination (1) * e
 
 /-- `V³` is `1` on the trivial and sign blocks. -/
 theorem V3_eq (hq : q ≠ 0) : V q * V q * V q = (1, Vm q * Vm q * Vm q, 1) := by
@@ -65,10 +70,13 @@ def c21 (q : K) : K := trace (Vm q * Vm q * Vm q)
 
 theorem c21_eq (hq : q ≠ 0) :
     c21 q = -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) / q ^ 6 := by
+  have e := mul_inv_cancel₀ hq
   unfold c21 Vm
   simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp
-  ring
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination ((q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 4*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 - 3*q^4
+      + 3*q^2*q⁻¹^4 - 4*q^2*q⁻¹^2 + 3*q^2 - 3*q⁻¹^4 + 3*q⁻¹^2 - 1)) * e
 
 /-- The standard block of `Δ_S·V³` has zero trace. -/
 theorem chi21_deltaS_V3 (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) :
@@ -76,8 +84,11 @@ theorem chi21_deltaS_V3 (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) :
   rw [deltaS_eq h2 hq]
   simp [sc, S1, S2, hh, Vm, Matrix.trace_fin_two, Matrix.mul_apply,
     Fin.sum_univ_two]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 /-- **For every block-weighted trace, `τ(Δ_S·V³) = τ(Δ_S)`.** -/
 theorem tau_deltaS_mul_V3 (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (y3 y21 y111 : K) :
@@ -106,7 +117,9 @@ theorem blind_y3 (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (y3 y21 y111 yeff : K)
     linear_combination -hphi
   rcases mul_eq_zero.mp h' with h0 | h0
   · exact absurd (by
-      rw [show hh q * b2 q = 2 * (hh q * b2 q / 2) by field_simp, h0, mul_zero]) hnz
+      rw [show hh q * b2 q = 2 * (hh q * b2 q / 2) by
+        rw [div_eq_mul_inv]; linear_combination (-(hh q * b2 q)) * mul_inv_cancel₀ h2,
+        h0, mul_zero]) hnz
   · linear_combination h0
 
 end QOU.QuarkState.QBetaNineStrandBlindExpectation
