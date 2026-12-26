@@ -160,7 +160,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       rw [show (aeval r : k[X] →ₐ[k] RatFunc k) p = aeval r p from rfl] at h0
       rw [h0, map_zero] at h1
       exact Rebase.aeval_ne_zero h (nonZeroDivisors.ne_zero hp)
-        (σ'.injective (by rw [← h1, map_zero]))
+        (σ'.injective (by rw [← h1, map_zero]; (try rfl)))
     refine ⟨RatFunc.liftAlgHom (aeval r) hne, fun u => ?_⟩
     let σR' : Rebase k F h ≃ₐ[k] Rebase k F h :=
       (Rebase.equiv h).symm.trans (σ'.trans (Rebase.equiv h))
@@ -177,20 +177,20 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     (algebraMap (RatFunc k) (Rebase k F h)).injective
   let τ : RatFunc k ≃ₐ[k] RatFunc k := AlgEquiv.ofAlgHom ρ ρ'
     (AlgHom.ext fun u => hinjL (by
-      rw [AlgHom.comp_apply, ← hρσ, ← hρσ', AlgEquiv.apply_symm_apply, AlgHom.id_apply]))
+      rw [AlgHom.comp_apply, ← hρσ, ← hρσ']; erw [AlgEquiv.apply_symm_apply]; rw [AlgHom.id_apply]))
     (AlgHom.ext fun u => hinjL (by
-      rw [AlgHom.comp_apply, ← hρσ', ← hρσ, AlgEquiv.symm_apply_apply, AlgHom.id_apply]))
+      rw [AlgHom.comp_apply, ← hρσ', ← hρσ]; erw [AlgEquiv.symm_apply_apply]; rw [AlgHom.id_apply]))
   let σR : Rebase k F h ≃ₐ[k] Rebase k F h :=
     (Rebase.equiv h).symm.trans (σ.trans (Rebase.equiv h))
   have hpow : ∀ (n : ℕ) (z : F), (σR ^ n) z = (σ ^ n) z := by
     intro n
     induction n with
     | zero => intro z; rfl
-    | succ n ih => intro z; rw [pow_succ, pow_succ, AlgEquiv.mul_apply, AlgEquiv.mul_apply, ih]; rfl
+    | succ n ih => intro z; rw [pow_succ, pow_succ]; erw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ih]; (try rfl)
   have hτ : ∀ u, σR (algebraMap (RatFunc k) (Rebase k F h) u) =
       algebraMap (RatFunc k) (Rebase k F h) (τ u) := fun u => hρσ u
   have hσ5 : σR ^ 5 = 1 := by
-    ext z; rw [hpow, h5]; rfl
+    ext z; erw [hpow, h5]; rfl
   have hσ1 : σR ≠ 1 := by
     intro he
     apply h1

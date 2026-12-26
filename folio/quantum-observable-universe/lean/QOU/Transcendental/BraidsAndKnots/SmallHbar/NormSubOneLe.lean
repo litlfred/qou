@@ -37,12 +37,14 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
   set TB' := NormedSpace.exp ((-Real.log (1 / 2)) • B)
   have hG' : S₀ * TA = S₁ * TB * Φ A B hA hB := by
     have e : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-    simpa only [G₀, G₁, tpow, e] using hG
+    simp only [G₀, G₁, tpow, e] at hG
+    exact hG
   have hlog : |Real.log (1 / 2)| = Real.log 2 := by
     rw [one_div, Real.log_inv, abs_neg, abs_of_nonneg (Real.log_nonneg one_le_two)]
   have hlog' : |-Real.log (1 / 2)| = Real.log 2 := by rw [abs_neg, hlog]
   have hTB : TB' * TB = 1 := by
-    rw [← NormedSpace.exp_add_of_commute ((Commute.refl B).smul_left _ |>.smul_right _), neg_smul,
+    rw [← NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℝ) ((Commute.refl B).smul_left _ |>.smul_right _)
+      (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _) (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _), neg_smul,
       neg_add_cancel, NormedSpace.exp_zero]
   -- the four bounds
   have b₀ : ‖S₀ - 1‖ ≤ a / (1 - 3 * a) :=
@@ -58,7 +60,7 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
     have hd4 : 0 < 1 - 4 * a := by linarith
     calc ‖S₁ - 1‖ / (1 - ‖S₁ - 1‖) ≤ (a / (1 - 3 * a)) / (1 - a / (1 - 3 * a)) := by
           gcongr
-          · linarith
+          all_goals linarith
     _ = a / (1 - 4 * a) := by
           rw [show (1 : ℝ) - a / (1 - 3 * a) = (1 - 4 * a) / (1 - 3 * a) by
             rw [eq_div_iff hd3.ne', sub_mul, div_mul_cancel₀ _ hd3.ne']; ring,

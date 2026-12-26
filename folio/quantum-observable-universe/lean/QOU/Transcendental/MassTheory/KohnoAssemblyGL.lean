@@ -159,9 +159,11 @@ theorem continuous_kzHeckeN_σ (c : ℂ) (j : Fin m) :
 theorem continuous_jimboRepN_σ (j : Fin m) :
     Continuous (fun κ => jimboRepN (d := d) (qC κ) (qC_ne_zero κ) m
       (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j)) := by
-  simp only [jimboRepN_σ, qC]
+  have e : (fun κ => jimboRepN (d := d) (qC κ) (qC_ne_zero κ) m (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j)) =
+      fun κ => strandBraid (qC κ) (qC κ)⁻¹ j := funext fun κ => jimboRepN_σ _ _ _ _
+  rw [e]; simp only [qC]
   exact (continuous_strandBraidN_exp j).comp
-    ((continuous_const.mul continuous_id).mul continuous_const)
+    ((continuous_const.fun_mul continuous_id).fun_mul continuous_const)
 
 theorem kzHeckeN_zero_σ (c : ℂ) (j : Fin m) :
     kzHeckeN (d := d) m c 0 (Hecke.σ ℂ (qC 0) (qC 0)⁻¹ m j) =
