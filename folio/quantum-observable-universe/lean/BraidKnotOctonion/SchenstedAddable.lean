@@ -320,7 +320,7 @@ theorem isAddable_newRowIndex {T : List (List ℕ)} (hc : ColStrict T) (x : ℕ)
   · refine Or.inr ?_
     -- the inserted tableau is column-strict, so its shape is weakly decreasing
     have hsorted : (tableauShape (insert T x)).Sorted (· ≥ ·) :=
-      tableauShape_sorted (insert_colStrict hc x)
+      (tableauShape_sorted (insert_colStrict hc x)).pairwise
     rw [tableauShape_insert] at hsorted
     have hstep := getD_succ_le_of_sorted _ hsorted (newRowIndex T x - 1)
     have hidx : newRowIndex T x - 1 + 1 = newRowIndex T x := by omega
