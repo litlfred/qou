@@ -30,8 +30,8 @@ Epic `qou-8lxd`:
      length `a + b + 1 ≥ 7`.
    - Proves the symmetric channel product `Λ_sym` (`prop:eigenvalue-product-expansion`) yields
      quadratic asymmetry-to-volume ratio `4 : 1` under `(N - Z)² / (4A)` (or `1 : 1` under
-     `(N - Z)² / A`), neither equal to `3 : 2`, documents the factor-of-2 valley-of-stability
-     ratio dichotomy `c'(q) = 2 c(q)`, proves strict monotonicity across locally varying
+     `(N - Z)² / A`), neither equal to `3 : 2`, derives the valley-of-stability ratio
+     from stationarity, so the two denominators give `c'(q) = 4 c(q)`, proves strict monotonicity across locally varying
      cosmic patches `1 < q₁ ≤ q₂`, and isolates the zero-instance premise carrier
      `CoulombAsymmetryQIntegerPremise` (`selected = "none"`).
 
@@ -353,6 +353,27 @@ theorem hook_product_obstruction_for_coulomb_and_asymmetry :
     intro hcast
     exact hne (Int.ofNat.inj (by simpa using hcast))
 
+/-- **Theorem (`valley_ratio_from_stationarity`, Bean `qou-nxvg`).**
+Fix `A` and write the Coulomb-plus-asymmetry energy `lam Z² / A^(1/3) + a (N - Z)² / (d A)` with
+`N = A - Z`, multiplied by `d A`; `s` stands for `A^(2/3)`. Then:
+1. the increment from `Z` to `Z + h` is `h` times a slope plus a multiple of `h²`;
+2. on the line `A = Z (2 + c s)` the slope is `2 s Z (d lam - 2 a c)`, so it vanishes as soon as
+   `2 a c = d lam`.
+The ratio for the denominator `4 A` is therefore four times the one for `A`. -/
+theorem valley_ratio_from_stationarity {R : Type*} [CommRing R] (lam a d s Z A c h : R) :
+    let energy := fun z : R => d * lam * s * z ^ 2 + a * (A - 2 * z) ^ 2
+    let slope := 2 * d * lam * s * Z - 4 * a * (A - 2 * Z)
+    energy (Z + h) - energy Z = h * slope + h ^ 2 * (d * lam * s + 4 * a) ∧
+      (A = Z * (2 + c * s) → slope = 2 * s * Z * (d * lam - 2 * a * c)) ∧
+      (A = Z * (2 + c * s) → 2 * a * c = d * lam → slope = 0) := by
+  intro energy slope
+  have hline : A = Z * (2 + c * s) → slope = 2 * s * Z * (d * lam - 2 * a * c) := by
+    intro hA
+    simp only [slope, hA]
+    ring
+  refine ⟨by simp only [energy, slope]; ring, hline, fun hA hc => ?_⟩
+  rw [hline hA, hc, sub_self, mul_zero]
+
 /-- **Theorem (`channel_product_ratio_obstruction_and_dual_normalisation`, Bean `qou-nxvg`).**
 1. In the symmetric channel product `Λ_sym` (`prop:eigenvalue-product-expansion`),
    `4 Z N = (Z + N)² - (N - Z)²`, so dividing `ℓ₂ · Z · N` by `A = Z + N` yields coefficient
@@ -360,17 +381,18 @@ theorem hook_product_obstruction_for_coulomb_and_asymmetry :
    the stated `2 r_asym = 3 r_vol` ratio `3 : 2`.
 2. Between the two corpus asymmetry normalisations using the same `a_asym = 3[2]_q[7]_q m_e`
    — `prop:beta-stability` (`a_asym (N - Z)² / A`, valley ratio `2 a_asym c = λ_C`) versus
-   `binding_energy_bw` (`a_asym (N - Z)² / (4A)`, valley ratio `a_asym c' = λ_C`) — the
-   cleared stability parameter doubles: `ã_asym · (c' - 2 c) = 0`. -/
+   `binding_energy_bw` (`a_asym (N - Z)² / (4A)`, valley ratio `2 a_asym c' = 4 λ_C`, both from
+   `valley_ratio_from_stationarity`) — the valley ratio is multiplied by four:
+   `2 ã_asym · (c' - 4 c) = 0`. -/
 theorem channel_product_ratio_obstruction_and_dual_normalisation {R : Type*} [CommRing R]
     (q q_inv ell2 Z N c c_prime : R)
     (hc : 2 * asymQFactor q q_inv * c = coulombQFactor q q_inv)
-    (hc_prime : asymQFactor q q_inv * c_prime = coulombQFactor q q_inv) :
+    (hc_prime : 2 * asymQFactor q q_inv * c_prime = 4 * coulombQFactor q q_inv) :
     4 * ell2 * (Z * N) = ell2 * (Z + N) ^ 2 - ell2 * (N - Z) ^ 2 ∧
       ((2 : ℤ) * 4 ≠ 3 * 1 ∧ (2 : ℤ) * 1 ≠ 3 * 1) ∧
-      asymQFactor q q_inv * (c_prime - 2 * c) = 0 := by
+      2 * asymQFactor q q_inv * (c_prime - 4 * c) = 0 := by
   refine ⟨by ring, ⟨by decide, by decide⟩, ?_⟩
-  linear_combination hc_prime - hc
+  linear_combination hc_prime - 4 * hc
 
 /-- Zero-instance premise carrier for Bean `qou-nxvg` (`selected = "none"`): isolates any
 future categorical derivation of the Coulomb `(q - q⁻¹)[6]_q` and asymmetry `3[2]_q[7]_q`

@@ -176,13 +176,13 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
     a_asym_0 = mp.mpf(3) * q2_0 * q7_0
     lam_v_0 = mp.mpf(2) * q2_0 * q7_0
     c_ratio_0 = lam_c_0 / (mp.mpf(2) * a_asym_0)
-    c_prime_0 = lam_c_0 / a_asym_0
+    c_prime_0 = mp.mpf(4) * lam_c_0 / (mp.mpf(2) * a_asym_0)
 
     telescoping_res = abs(lam_c_0 - lam_c_pow_0)
     cheb_27_res = abs(q2_0 * q7_0 - (q8_0 + q6_0))
-    c_double_res = abs(c_prime_0 - mp.mpf(2) * c_ratio_0)
+    c_quad_res = abs(c_prime_0 - mp.mpf(4) * c_ratio_0)
 
-    # Diagnostic valley-of-stability Z*(A) under (N-Z)^2/A (c) vs (N-Z)^2/(4A) (c' = 2c)
+    # Diagnostic valley-of-stability Z*(A) under (N-Z)^2/A (c) vs (N-Z)^2/(4A) (c' = 4c)
     valley_table: dict[str, dict[str, str]] = {}
     for a_num in (56, 64, 120, 125, 208, 216, 238):
         a_mp = mp.mpf(a_num)
@@ -231,7 +231,7 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
         and min_seven_divisible_hook_prod == 252
         and telescoping_res < mp.mpf("1e-85")
         and cheb_27_res < mp.mpf("1e-85")
-        and c_double_res < mp.mpf("1e-85")
+        and c_quad_res < mp.mpf("1e-85")
         and coul_monotone
         and asym_monotone
     )
@@ -266,7 +266,7 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
             "valley_cprime_norm4_at_q0": fmt(c_prime_0, OUT_DPS),
             "telescoping_residual": fmt(telescoping_res, OUT_DPS),
             "chebyshev_27_residual": fmt(cheb_27_res, OUT_DPS),
-            "cprime_minus_2c_residual": fmt(c_double_res, OUT_DPS),
+            "cprime_minus_4c_residual": fmt(c_quad_res, OUT_DPS),
         },
         "valley_of_stability_dual_normalisation_diagnostic": valley_table,
         "cosmic_patch_monotonicity_85dps": patch_records,
@@ -499,8 +499,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "passed": bool(nxvg["all_exact"]),
         },
         {
-            "name": "qou_nxvg_cprime_equals_2c_dual_normalisation_exact",
-            "computed": nxvg["local_ambient_patch_q0_85dps"]["cprime_minus_2c_residual"],
+            "name": "qou_nxvg_cprime_equals_4c_dual_normalisation_exact",
+            "computed": nxvg["local_ambient_patch_q0_85dps"]["cprime_minus_4c_residual"],
             "expected": fmt(mp.mpf(0), OUT_DPS),
             "tolerance": "1e-85",
             "source": "CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank.channel_product_ratio_obstruction_and_dual_normalisation",
