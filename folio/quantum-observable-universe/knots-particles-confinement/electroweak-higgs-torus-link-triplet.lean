@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
+import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 
 /-!
 # QOU.ParticleInteractions.EWHiggsTorusLinkTriplet — the electroweak identification conjecture lattice
@@ -182,5 +183,70 @@ class EWHiggsTorusLinkTriplet
     EWSectorAssignment.isSinglet 2 = false ∧
     EWSectorAssignment.isSinglet 3 = false ∧
     EWSectorAssignment.isSinglet 4 = true
+
+/-! ## Constructors from explicit premises (bean qou-odi6, 2026-12-26)
+
+No unconditional instance is declared. The definitions below build each class of the
+lattice from the premise structures of
+`QOU.StandardModel.EWTripletReduction`, so every field is *derived* from named
+premises rather than set by hand:
+
+* `selectionOfPremises`: C1 from the restated N12 selection premises (three carriers of
+  genus `1 ≤ g ≤ 3`, total `6 = -χ(Σ₄)`, maximising the total even-twist trace). The
+  carrier predicate is "`k - 1` is one of the three genera", not a hand-picked set;
+  the window and `k = 2` follow from `SelectionPremises.genera`.
+* `enumerationOfPremises`: C2 with both inclusions.
+* `sectorOfPremises`: C_sector from the slot premises (tree masses, `g′ ≠ 0`, the
+  quartic inequality `g² + g′² < 8λ`, and the mass map increasing with the twist). The
+  singlet is the slot of the scalar `H` (spin `0` gives `A₊`), the charged member the slot of `W`; the values at
+  `k = 2, 3, 4` follow from `SlotPremises.slots_forced`, so the former free label
+  `t3Label 2 = 1` is derived.
+* `tripletOfPremises`: the top node, with crossings `2 · slot b` derived, not fixed. -/
+
+section FromPremises
+
+open QOU.StandardModel.EWTripletReduction
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- C1 built from the restated N12 selection premises. -/
+def selectionOfPremises (S : SelectionPremises R) : EWSelectionPrinciple where
+  isCarrier := S.IsCarrier
+  subSaturating := S.window
+  carrier_realised := S.carrier_two
+
+/-- C2 (both inclusions) from the same premises. -/
+def enumerationOfPremises (S : SelectionPremises R) :
+    @EWSectorEnumeration (selectionOfPremises S) :=
+  @EWSectorEnumeration.mk (selectionOfPremises S) S.carrier_iff
+
+/-- C_sector built from the slot premises. -/
+def sectorOfPremises (P : SlotPremises R) : EWSectorAssignment where
+  isSinglet k := decide (P.slot .H = k)
+  higgs_singlet := by simp [P.slots_forced.2.2]
+  w_doublet := by simp [P.slots_forced.2.2]
+  z_doublet := by simp [P.slots_forced.2.2]
+  t3Label k := if P.slot .W = k then 1 else 0
+  w_charged := by simp [P.slots_forced.1]
+  z_neutral := by simp [P.slots_forced.1]
+  higgs_neutral := by simp [P.slots_forced.1]
+
+/-- The boson in crossing slot `i` (`0 ↦ W`, `1 ↦ Z`, `2 ↦ H`). -/
+def bosonOfIndex : Fin 3 → Boson
+  | 0 => .W
+  | 1 => .Z
+  | 2 => .H
+
+/-- The top node built from both premise sets; crossings are `2 · slot`. -/
+def tripletOfPremises (S : SelectionPremises R) (P : SlotPremises R) :
+    @EWHiggsTorusLinkTriplet (selectionOfPremises S) (sectorOfPremises P) :=
+  @EWHiggsTorusLinkTriplet.mk (selectionOfPremises S) (sectorOfPremises P)
+    (fun i => 2 * P.slot (bosonOfIndex i))
+    (by
+      obtain ⟨hW, hZ, hH⟩ := P.slots_forced
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        simp [bosonOfIndex, sectorOfPremises, hW, hZ, hH])
+
+end FromPremises
 
 end QOU.ParticleInteractions
