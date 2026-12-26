@@ -47,3 +47,8 @@ Read at c15edd1fb5c2df560af14c7eed016a2a9a5ff891. It changes `EndBlockModules.le
 - **`sep_of_injective`** closes remark 1 above: `Sep` holds for parameters algebraically independent over ℤ in every ring whose nonzero elements are units, which includes ℂ(u, q).
 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
+
+## Head 7901ed06d1, read 2026-12-26: statements agreed, not signed, one import missing
+The statements of `EndBlockModules.lean` at 7901ed06d13faad3eb1658577ce0c8db732814f7 are right: finite rank and decidable equality of the index replace the classical choices, and nothing about the Ariki-Koike algebra changes. But the file does not compile from its own imports with the pinned Mathlib: `Module.finBasis` fails with "failed to synthesize StrongRankCondition R" (first at line 151). With `import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition` added, it, `SimpleModules.lean` and `Basis.lean` compile, and 495 theorems use the three standard axioms only. Patch: `/mnt/project-files/milestone-drain-2026-12-22/round5/ariki-koike/second-reading/strong-rank-import.patch`. The signature carries over to a head that differs from 7901ed06d1 by this import only.
+
+Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
