@@ -72,19 +72,33 @@ theorem T_mix_midpoint (h2 : (2 : K) ≠ 0) (q : K) :
     (2 : K) • T_mix q = T_pp q + T_nn q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [T_pp, T_nn, T_mix, betaT] <;> field_simp <;> ring
+    simp [T_pp, T_nn, T_mix, betaT]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
+  · ring
+  · ring
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
 
 theorem Delta_beta_eq_scalar (h2 : (2 : K) ≠ 0) (q : K) :
     Delta_beta q = !![hq q / 2, 0; 0, hq q / 2] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Delta_beta, T_mix, T_nn, betaT] <;> field_simp <;> ring
+    simp [Delta_beta, T_mix, T_nn, betaT]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
 
 theorem Delta_beta_universal (h2 : (2 : K) ≠ 0) (q : K) :
     T_mix q - T_nn q = T_pp q - T_mix q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [T_pp, T_nn, T_mix, betaT] <;> field_simp <;> ring
+    simp [T_pp, T_nn, T_mix, betaT]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
+  · linear_combination (-(hq q)) * (mul_inv_cancel₀ h2)
 
 /-! ## §2 The determinants — no hypothesis on `q`, over any field -/
 
@@ -99,8 +113,10 @@ theorem det_T_mix (h2 : (2 : K) ≠ 0) (q : K) : (T_mix q).det = -(1 + hq q ^ 2 
     have e : (4 : K) = 2 * 2 := by norm_num
     rw [e]; exact mul_ne_zero h2 h2
   simp only [T_mix, betaT, Matrix.det_fin_two_of]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination ((hq q)^2*(8*2⁻¹^3*4⁻¹ - 2*2⁻¹^3 - 4*2⁻¹^2*4⁻¹ + 2⁻¹^2 - 2*2⁻¹*4⁻¹
+      + 2⁻¹ - 4⁻¹)) * (mul_inv_cancel₀ h2) + (-4*(hq q)^2*2⁻¹^3*(2⁻¹ - 1)) * (mul_inv_cancel₀ h4)
 
 theorem det_Delta_beta (h2 : (2 : K) ≠ 0) (q : K) : (Delta_beta q).det = hq q ^ 2 / 4 := by
   have h4 : (4 : K) ≠ 0 := by
@@ -108,8 +124,10 @@ theorem det_Delta_beta (h2 : (2 : K) ≠ 0) (q : K) : (Delta_beta q).det = hq q 
     rw [e]; exact mul_ne_zero h2 h2
   rw [Delta_beta_eq_scalar h2]
   simp only [Matrix.det_fin_two_of]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination ((hq q)^2*(2*2⁻¹ + 1)*(4*2⁻¹^2*4⁻¹ - 2⁻¹^2 + 4⁻¹)) * (mul_inv_cancel₀ h2)
+      + (-4*(hq q)^2*2⁻¹^4) * (mul_inv_cancel₀ h4)
 
 theorem Delta_beta_central (h2 : (2 : K) ≠ 0) (q : K) (M : Matrix (Fin 2) (Fin 2) K) :
     Delta_beta q * M = M * Delta_beta q := by
@@ -175,8 +193,18 @@ theorem trace_sigma1_mul_sigma2inv {q : K} (b : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 
   rw [sigma1_mul_sigma2inv_eq, Matrix.trace_fin_two_of,
     Seminormal.d1, Seminormal.d2, hq]
   simp only [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q^5*T*q⁻¹ + q^4*T - q^3*q⁻¹ - q^2 + q*q⁻¹ - 1) * (mul_inv_cancel₀ hq0)
+      + (-q⁻¹^2*(q^4 - q^2 + 1)) * eq2
 
 theorem hq_one_eq_zero : hq (1 : ℝ) = 0 := by simp [hq]
 

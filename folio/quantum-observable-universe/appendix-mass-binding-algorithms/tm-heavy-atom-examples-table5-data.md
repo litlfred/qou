@@ -11,7 +11,7 @@ shell, and neutron occupancy $n = 4$).
 
 | Occupancy $n$ | $\tau(n)$ | $\log_q \tau(n)$ |
 |:---:|:---:|:---:|
-| $7$ (parent proton) | $\approx 1.299$ | $+2.51$ |
-| $5$ (parent neutron) | $\approx 0.993$ | $-0.07$ |
-| $8$ (daughter proton, closed shell) | $\approx 1.736$ | $+5.29$ |
-| $4$ (daughter neutron) | $\approx 1.257$ | $+2.19$ |
+| $7$ (parent proton) | $\approx 1.443$ | $+3.52$ |
+| $5$ (parent neutron) | $\approx 1.121$ | $+1.10$ |
+| $8$ (daughter proton, closed shell) | $\approx 1.842$ | $+5.85$ |
+| $4$ (daughter neutron) | $\approx 1.305$ | $+2.55$ |

@@ -208,29 +208,39 @@ something about a *coordinate*, not about the physics: `g` can be set to zero by
 reparametrisation, on both multiplets, losing nothing. -/
 
 section Absorption
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 variable (a b c e f g : R)
 
 /-- **On the octet, `g` is a disguised `b`.** Shifting `b ↦ b + g/2` reproduces
 every meson-octet mass with `g = 0`. Exact, all four states. -/
-theorem meson_octet_g_absorbed :
-    pion a b c e f g = pion a (b + g / 2) c e f 0
-      ∧ eta a b c e f g = eta a (b + g / 2) c e f 0
-      ∧ kaonPlus a b c e f g = kaonPlus a (b + g / 2) c e f 0
-      ∧ kaonMinus a b c e f g = kaonMinus a (b + g / 2) c e f 0 := by
+theorem meson_octet_g_absorbedR :
+    pion a b c e f g = pion a (b + g * ⅟2) c e f 0
+      ∧ eta a b c e f g = eta a (b + g * ⅟2) c e f 0
+      ∧ kaonPlus a b c e f g = kaonPlus a (b + g * ⅟2) c e f 0
+      ∧ kaonMinus a b c e f g = kaonMinus a (b + g * ⅟2) c e f 0 := by
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [pion, eta, kaonPlus, kaonMinus, m16] <;> ring
+    simp only [pion, eta, kaonPlus, kaonMinus, m16] <;>
+    first
+      | ring1
+      | linear_combination (norm := ring1) (-8 * g) * e2
+      | linear_combination (norm := ring1) (8 * g) * e2
 
 /-- **On the decuplet, `g` is a disguised `b` and `e`.** Shifting
 `b ↦ b + 2g` and `e ↦ e + 3g/2` reproduces every decuplet mass with `g = 0`.
 The shift in `e` is exactly the `6g` visible in `decuplet_second_order`. -/
-theorem decuplet_g_absorbed :
-    delta a b c e f g = delta a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ sigmaStar a b c e f g = sigmaStar a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ xiStar a b c e f g = xiStar a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ omega a b c e f g = omega a (b + 2 * g) c (e + 3 * g / 2) f 0 := by
+theorem decuplet_g_absorbedR :
+    delta a b c e f g = delta a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ sigmaStar a b c e f g = sigmaStar a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ xiStar a b c e f g = xiStar a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ omega a b c e f g = omega a (b + 2 * g) c (e + 3 * g * ⅟2) f 0 := by
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [delta, sigmaStar, xiStar, omega, m16] <;> ring
+    simp only [delta, sigmaStar, xiStar, omega, m16] <;>
+    first
+      | ring1
+      | linear_combination (norm := ring1) (-24 * g) * e2
+      | linear_combination (norm := ring1) (-96 * g) * e2
 
 end Absorption
 
@@ -254,7 +264,7 @@ therefore not a weak prediction — it is not a prediction at all. This is a
 statement about **this ansatz**, not about `SU(3)` breaking in general. -/
 
 section Surjectivity
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
 /-- **Any three meson-octet masses are attainable at second order.** Given
 targets `p, h, k` for pion, eta and kaon, explicit coefficients reproduce all
@@ -264,22 +274,31 @@ Hence the Gell-Mann–Okubo relation, which is an identity at first order
 (`GellMannOkuboIdentity`), is **vacuous** at second order: its combination can
 take any value at all, so matching the observed ≈ 6 % deviation constrains
 nothing. -/
-theorem meson_octet_second_order_surjective (p h k : R) :
+theorem meson_octet_second_order_surjectiveR (p h k : R) :
     ∃ a e f : R,
       pion a 0 0 e f 0 = p
         ∧ eta a 0 0 e f 0 = h
         ∧ kaonPlus a 0 0 e f 0 = k
         ∧ kaonMinus a 0 0 e f 0 = k := by
-  refine ⟨h / 16, (k - h) / 16 - (p - h) / 256, (p - h) / 64, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [pion, eta, kaonPlus, kaonMinus, m16] <;> ring
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  set w : R := ⅟2
+  refine ⟨h * w ^ 4, (k - h) * w ^ 4 - (p - h) * w ^ 8, (p - h) * w ^ 6, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [pion, eta, kaonPlus, kaonMinus, m16]
+  · linear_combination (2 * w + 1) * (-16 * h * w ^ 4 + 16 * p * w ^ 4 + 4 * p * w ^ 2 + p) * e2
+  · linear_combination h * (2 * w + 1) * (4 * w ^ 2 + 1) * e2
+  · linear_combination -(2 * w + 1) * (-4 * h * w ^ 6 - 4 * k * w ^ 2 - k + 4 * p * w ^ 6) * e2
+  · linear_combination -(2 * w + 1) * (-4 * h * w ^ 6 - 4 * k * w ^ 2 - k + 4 * p * w ^ 6) * e2
 
 /-- **The GMO combination takes every value.** Immediate from surjectivity, and
 worth stating on its own: there is no value of the deviation that would count as
 evidence for or against a second-order term. -/
-theorem gmo_combination_surjective (t : R) :
+theorem gmo_combination_surjectiveR (t : R) :
     ∃ a b c e f g : R, gmoCombination a b c e f g = t := by
-  refine ⟨0, 0, 0, t / 64, 0, 0, ?_⟩
-  rw [gmo_second_order]; ring
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  set w : R := ⅟2
+  refine ⟨0, 0, 0, t * w ^ 6, 0, 0, ?_⟩
+  rw [gmo_second_order]
+  linear_combination t * (2 * w + 1) * (4 * w ^ 2 - 2 * w + 1) * (4 * w ^ 2 + 2 * w + 1) * e2
 
 end Surjectivity
 
@@ -367,13 +386,18 @@ theorem gmo_baryon_second_order : gmoBaryon a b c e f g = 16 * (4 * e - 3 * f) :
 
 /-- **On the baryon octet too, `g` is a disguised `b`** — the same `Y·fourD = 2Y`
 collapse, since hypercharge `±1` forces `I = 1/2` in either octet. -/
-theorem baryon_octet_g_absorbed {R : Type*} [Field R] [CharZero R] (a b c e f g : R) :
-    nucleon a b c e f g = nucleon a (b + g / 2) c e f 0
-      ∧ lambdaB a b c e f g = lambdaB a (b + g / 2) c e f 0
-      ∧ sigmaB a b c e f g = sigmaB a (b + g / 2) c e f 0
-      ∧ xiB a b c e f g = xiB a (b + g / 2) c e f 0 := by
+theorem baryon_octet_g_absorbedR [Invertible (2 : R)] :
+    nucleon a b c e f g = nucleon a (b + g * ⅟2) c e f 0
+      ∧ lambdaB a b c e f g = lambdaB a (b + g * ⅟2) c e f 0
+      ∧ sigmaB a b c e f g = sigmaB a (b + g * ⅟2) c e f 0
+      ∧ xiB a b c e f g = xiB a (b + g * ⅟2) c e f 0 := by
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [nucleon, lambdaB, sigmaB, xiB, m16] <;> ring
+    simp only [nucleon, lambdaB, sigmaB, xiB, m16] <;>
+    first
+      | ring1
+      | linear_combination (norm := ring1) (-8 * g) * e2
+      | linear_combination (norm := ring1) (8 * g) * e2
 
 /-- **Any four baryon-octet masses are attainable at second order.** This is the
 retraction made precise: the baryon octet is surjective just as the meson octet
@@ -383,24 +407,104 @@ Note the witness needs `b ≠ 0` where the meson one did not — the baryon octe
 has four independent masses rather than three, because `N` and `Ξ` are not
 charge-conjugate partners. That extra mass is exactly matched by the extra
 structure, which is why the rank still saturates. -/
-theorem baryon_octet_second_order_surjective {R : Type*} [Field R] [CharZero R]
+theorem baryon_octet_second_order_surjectiveR [Invertible (2 : R)]
     (n l s x : R) :
     ∃ a b e f : R,
       nucleon a b 0 e f 0 = n
         ∧ lambdaB a b 0 e f 0 = l
         ∧ sigmaB a b 0 e f 0 = s
         ∧ xiB a b 0 e f 0 = x := by
-  refine ⟨l / 16, (n - x) / 32, (n + x) / 32 - l / 16 - (s - l) / 256,
-    (s - l) / 64, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [nucleon, lambdaB, sigmaB, xiB, m16] <;> ring
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  set w : R := ⅟2
+  refine ⟨l * w ^ 4, (n - x) * w ^ 5, (n + x) * w ^ 5 - l * w ^ 4 - (s - l) * w ^ 8,
+    (s - l) * w ^ 6, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [nucleon, lambdaB, sigmaB, xiB, m16]
+  · linear_combination (8 * l * w ^ 7 + 4 * l * w ^ 6 + 16 * n * w ^ 4 + 8 * n * w ^ 3
+      + 4 * n * w ^ 2 + 2 * n * w + n - 8 * s * w ^ 7 - 4 * s * w ^ 6) * e2
+  · linear_combination l * (2 * w + 1) * (4 * w ^ 2 + 1) * e2
+  · linear_combination (2 * w + 1) * (-16 * l * w ^ 4 + 16 * s * w ^ 4 + 4 * s * w ^ 2 + s) * e2
+  · linear_combination (8 * l * w ^ 7 + 4 * l * w ^ 6 - 8 * s * w ^ 7 - 4 * s * w ^ 6
+      + 16 * w ^ 4 * x + 8 * w ^ 3 * x + 4 * w ^ 2 * x + 2 * w * x + x) * e2
 
 /-- **So the baryon GMO combination also takes every value.** Immediate from
 surjectivity; stated because it is the claim the retraction is about. -/
-theorem gmo_baryon_surjective {R : Type*} [Field R] [CharZero R] (t : R) :
+theorem gmo_baryon_surjectiveR [Invertible (2 : R)] (t : R) :
     ∃ a b c e f g : R, gmoBaryon a b c e f g = t := by
-  refine ⟨0, 0, 0, t / 64, 0, 0, ?_⟩
-  rw [gmo_baryon_second_order]; ring
+  have e2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  set w : R := ⅟2
+  refine ⟨0, 0, 0, t * w ^ 6, 0, 0, ?_⟩
+  rw [gmo_baryon_second_order]
+  linear_combination t * (2 * w + 1) * (4 * w ^ 2 - 2 * w + 1) * (4 * w ^ 2 + 2 * w + 1) * e2
 
 end BaryonOctet
+
+/-! ## The same statements over a field of characteristic zero -/
+
+section FieldForms
+variable {R : Type*} [Field R] [CharZero R]
+variable (a b c e f g : R)
+
+/-- **On the octet, `g` is a disguised `b`** (field form of
+`meson_octet_g_absorbedR`). -/
+theorem meson_octet_g_absorbed :
+    pion a b c e f g = pion a (b + g / 2) c e f 0
+      ∧ eta a b c e f g = eta a (b + g / 2) c e f 0
+      ∧ kaonPlus a b c e f g = kaonPlus a (b + g / 2) c e f 0
+      ∧ kaonMinus a b c e f g = kaonMinus a (b + g / 2) c e f 0 := by
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using meson_octet_g_absorbedR a b c e f g
+
+/-- **On the decuplet, `g` is a disguised `b` and `e`** (field form of
+`decuplet_g_absorbedR`). -/
+theorem decuplet_g_absorbed :
+    delta a b c e f g = delta a (b + 2 * g) c (e + 3 * g / 2) f 0
+      ∧ sigmaStar a b c e f g = sigmaStar a (b + 2 * g) c (e + 3 * g / 2) f 0
+      ∧ xiStar a b c e f g = xiStar a (b + 2 * g) c (e + 3 * g / 2) f 0
+      ∧ omega a b c e f g = omega a (b + 2 * g) c (e + 3 * g / 2) f 0 := by
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using decuplet_g_absorbedR a b c e f g
+
+/-- **Any three meson-octet masses are attainable at second order** (field form). -/
+theorem meson_octet_second_order_surjective (p h k : R) :
+    ∃ a e f : R,
+      pion a 0 0 e f 0 = p
+        ∧ eta a 0 0 e f 0 = h
+        ∧ kaonPlus a 0 0 e f 0 = k
+        ∧ kaonMinus a 0 0 e f 0 = k :=
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  meson_octet_second_order_surjectiveR p h k
+
+/-- **The GMO combination takes every value** (field form). -/
+theorem gmo_combination_surjective (t : R) :
+    ∃ a b c e f g : R, gmoCombination a b c e f g = t :=
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  gmo_combination_surjectiveR t
+
+/-- **On the baryon octet too, `g` is a disguised `b`** (field form). -/
+theorem baryon_octet_g_absorbed :
+    nucleon a b c e f g = nucleon a (b + g / 2) c e f 0
+      ∧ lambdaB a b c e f g = lambdaB a (b + g / 2) c e f 0
+      ∧ sigmaB a b c e f g = sigmaB a (b + g / 2) c e f 0
+      ∧ xiB a b c e f g = xiB a (b + g / 2) c e f 0 := by
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using baryon_octet_g_absorbedR a b c e f g
+
+/-- **Any four baryon-octet masses are attainable at second order** (field form). -/
+theorem baryon_octet_second_order_surjective (n l s x : R) :
+    ∃ a b e f : R,
+      nucleon a b 0 e f 0 = n
+        ∧ lambdaB a b 0 e f 0 = l
+        ∧ sigmaB a b 0 e f 0 = s
+        ∧ xiB a b 0 e f 0 = x :=
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  baryon_octet_second_order_surjectiveR n l s x
+
+/-- **So the baryon GMO combination also takes every value** (field form). -/
+theorem gmo_baryon_surjective (t : R) :
+    ∃ a b c e f g : R, gmoBaryon a b c e f g = t :=
+  letI := invertibleOfNonzero (two_ne_zero' R)
+  gmo_baryon_surjectiveR t
+
+end FieldForms
 
 end QOU.Eightfold.GellMannOkuboSecondOrder

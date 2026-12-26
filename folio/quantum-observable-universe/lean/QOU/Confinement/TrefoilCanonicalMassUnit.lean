@@ -271,8 +271,7 @@ theorem trefoil_cat_mass_normalised [ctx : TrefoilElectronMassConj T rho] :
   have h := ctx.trefoil_mass_eq_m_e
   unfold categoricalMassMeV at h
   have hne : m_e_MeV_codata ≠ 0 := m_e_ne_zero
-  field_simp at h
-  exact h
+  exact mul_right_cancel₀ hne (h.trans (one_mul _).symm)
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**  With the cat-unit
     scale fixed at `1`, the conjecture is exactly `ρ · |tr_M T| = 1` — a
