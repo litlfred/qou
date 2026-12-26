@@ -16,6 +16,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 variable {ι₁ ι₂ : Type} (V : ι₁ → Type u) (W : ι₂ → Type u)
@@ -34,9 +36,9 @@ noncomputable def placesTrace : PlacesLie V W →ₗ[ℝ] ℝ :=
 /-- The weighted trace is a trace form for the pair of the infinite places. -/
 theorem isTraceForm_places : IsTraceForm (placesK V W)
     (placesConj V W) (placesTrace V W) :=
-  (IsTraceForm.pi fun v => isTraceForm_orthogonal (B := bilinFormOfRealInner (F := V v))
+  (IsTraceForm.pi fun v => isTraceForm_orthogonal (B := innerₗ (V v))
     (b := (stdOrthonormalBasis ℝ (V v)).toBasis) (fun i j => by
-      rw [OrthonormalBasis.coe_toBasis, bilinFormOfRealInner_apply_apply]
+      rw [OrthonormalBasis.coe_toBasis, innerₗ_apply_apply]
       exact orthonormal_iff_ite.mp (stdOrthonormalBasis ℝ (V v)).orthonormal i j)
     (isUnit_iff_ne_zero.mpr two_ne_zero)).prod
   ((IsTraceForm.pi fun w => isTraceForm_unitary (W w)).smul 2)
