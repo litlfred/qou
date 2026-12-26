@@ -824,6 +824,33 @@ def _certifies_optimality(t_str, G_str, n_str, m_str, res) -> tuple[bool, str]:
     return True, "ok"
 
 
+def _lp_input_str(x, dps: int) -> str:
+    """Decimal string for one LP input entry, without passing through float64.
+
+    A str passes unchanged. A float (incl. np.floating) is written by its
+    repr, the only value it has. An int is written exactly. Anything else
+    (mpmath mpf, Fraction, sympy Rational) is read exactly by
+    `exact_simplex.to_fraction` and written to `dps` significant digits.
+    With QOU_LP_REJECT_FLOAT64=1 a float entry raises instead (bean qou-lpf6).
+    """
+    import os as _os
+    if isinstance(x, str):
+        return x
+    if isinstance(x, (bool, int, np.integer)):
+        return str(int(x))
+    if isinstance(x, (float, np.floating)):
+        if _os.environ.get("QOU_LP_REJECT_FLOAT64") == "1":
+            raise TypeError(
+                f"float64 LP input {x!r}: pass an mpf, Fraction or decimal "
+                "string (QOU_LP_REJECT_FLOAT64=1, bean qou-lpf6)")
+        return repr(float(x))
+    from .exact_simplex import to_fraction
+    import mpmath as _mp
+    fr = to_fraction(x)
+    with _mp.workdps(dps + 10):
+        return _mp.nstr(_mp.mpf(fr.numerator) / fr.denominator, dps)
+
+
 def _solve_operator_selection_lp_clarabel(
     t: np.ndarray,
     G: np.ndarray,
@@ -872,25 +899,20 @@ def _solve_operator_selection_lp_clarabel(
     # mpmath mpf) for `t`, `G` and `n_target` — e.g. from
     # `gram.gram_matrix_mp_strings()` / `gram.tr_m_mp_strings()`, which exist
     # for precisely this boundary — and they now reach the MPFR solver intact.
-    # Passing np.ndarray still works and still enters as f64, as before.
-    def _s(x) -> str:
-        return x if isinstance(x, str) else repr(float(x))
+    # Every entry is read by its own type (bean qou-lpf6). An mpf, Fraction,
+    # int or sympy rational, alone or inside an object-dtype np.ndarray,
+    # reaches the solver at the solver's precision. Only a float (float64)
+    # enters as float64, by its repr. Before, any np.ndarray or any
+    # non-string list was cast to float64 whole, so `np.diag(mpf list)` and
+    # lists of mpf lost everything past 1e-16.
+    d = len(t)
+    assert len(G) == d and all(len(G[i]) == d for i in range(d)), \
+        f"Gram matrix shape ≠ ({d},{d})"
+    _in_dps = max(50, (prec_bits * 30103) // 100000 - 6) + 10
+    t_str = [_lp_input_str(x, _in_dps) for x in t]
+    G_str = [[_lp_input_str(G[i][j], _in_dps) for j in range(d)] for i in range(d)]
 
-    if isinstance(t, np.ndarray) or not isinstance(t[0], str):
-        t = np.asarray(t, dtype=float)
-        G = np.asarray(G, dtype=float)
-        d = len(t)
-        assert G.shape == (d, d), f"Gram matrix shape {G.shape} ≠ ({d},{d})"
-        t_str = [repr(float(x)) for x in t]
-        G_str = [[repr(float(G[i, j])) for j in range(d)] for i in range(d)]
-    else:
-        d = len(t)
-        assert len(G) == d and all(len(r) == d for r in G), \
-            f"Gram matrix shape ≠ ({d},{d})"
-        t_str = [_s(x) for x in t]
-        G_str = [[_s(G[i][j]) for j in range(d)] for i in range(d)]
-
-    n_str = _s(n_target)
+    n_str = _lp_input_str(n_target, _in_dps)
     m_str = repr(float(M_bound))
     dt_str = repr(float(dual_tol))
 
@@ -1916,19 +1938,16 @@ def solve_operator_selection_lp_batch(
     if backend not in ("auto", "exact", "scipy", "clarabel"):
         raise ValueError(f"unknown backend {backend!r}; use 'auto', 'exact', or 'clarabel'")
 
-    def _s(x) -> str:
-        return x if isinstance(x, str) else repr(float(x))
+    _in_dps = max(50, (prec_bits * 30103) // 100000 - 6) + 10
 
-    if isinstance(t, np.ndarray) or not isinstance(t[0], str):
-        t_arr = np.asarray(t, dtype=float)
-        G_arr = np.asarray(G, dtype=float)
-        d = len(t_arr)
-        t_str = [repr(float(x)) for x in t_arr]
-        G_str = [[repr(float(G_arr[i, j])) for j in range(d)] for i in range(d)]
-    else:
-        d = len(t)
-        t_str = [_s(x) for x in t]
-        G_str = [[_s(G[i][j]) for j in range(d)] for i in range(d)]
+    def _s(x) -> str:
+        # Each entry by its own type, never a whole-array float64 cast
+        # (bean qou-lpf6; see `_lp_input_str`).
+        return _lp_input_str(x, _in_dps)
+
+    d = len(t)
+    t_str = [_s(x) for x in t]
+    G_str = [[_s(G[i][j]) for j in range(d)] for i in range(d)]
 
     m_str = _s(M_bound)
     dt_str = _s(dual_tol)

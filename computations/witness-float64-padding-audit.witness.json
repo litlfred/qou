@@ -3,19 +3,332 @@
   "name": "witness-float64-padding-audit",
   "description": "Values serialized at high precision that are really float64 expansions — fake precision. Honest zero-padding of exact short values is not flagged.",
   "data": {
-    "occurrences": 0,
-    "distinct_values": 0,
-    "files": 0,
-    "live_files": 0,
-    "new_not_baselined": 0,
-    "rows": []
+    "occurrences": 52,
+    "distinct_values": 45,
+    "files": 5,
+    "live_files": 5,
+    "new_not_baselined": 52,
+    "rows": [
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.best_relative_error_beyond_hydrogen",
+        "value": "0.999985859218982753304771904367953538894653320312500000000000",
+        "real_value": "0.9999858592189828"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[0].M_derived_MeV",
+        "value": "1510.86214600383368633629288524389266967773437500000000000000",
+        "real_value": "1510.8621460038337"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[0].delta_MeV",
+        "value": "572.079146003833670874882955104112625122070312500000000000000",
+        "real_value": "572.0791460038337"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[0].delta_pct",
+        "value": "60.9383793702946903181327797938138246536254882812500000000000",
+        "real_value": "60.93837937029469"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[1].M_derived_MeV",
+        "value": "-119.208474454222624672183883376419544219970703125000000000000",
+        "real_value": "-119.20847445422262"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[1].delta_MeV",
+        "value": "-3847.60980520680232075392268598079681396484375000000000000000",
+        "real_value": "-3847.6098052068023"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[1].delta_pct",
+        "value": "-103.197308011639393043878953903913497924804687500000000000000",
+        "real_value": "-103.1973080116394"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[2].M_derived_MeV",
+        "value": "-122.124680923859799008823756594210863113403320312500000000000",
+        "real_value": "-122.1246809238598"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[2].delta_MeV",
+        "value": "-6657.49168092386025818996131420135498046875000000000000000000",
+        "real_value": "-6657.49168092386"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[2].delta_pct",
+        "value": "-101.868673647920005009837041143327951431274414062500000000000",
+        "real_value": "-101.86867364792"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[3].M_derived_MeV",
+        "value": "-5.52197196901028064530692063271999359130859375000000000000000",
+        "real_value": "-5.521971969010281"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[3].delta_MeV",
+        "value": "-8400.31597196901020652148872613906860351562500000000000000000",
+        "real_value": "-8400.31597196901"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[3].delta_pct",
+        "value": "-100.065778528561992288814508356153964996337890625000000000000",
+        "real_value": "-100.06577852856199"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[4].M_derived_MeV",
+        "value": "-0.252672302277154148253401899637538008391857147216796875000000",
+        "real_value": "-0.25267230227715415"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[4].delta_MeV",
+        "value": "-10255.3556723022757068974897265434265136718750000000000000000",
+        "real_value": "-10255.355672302276"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[4].delta_pct",
+        "value": "-100.002463868985771000552631448954343795776367187500000000000",
+        "real_value": "-100.00246386898577"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[5].M_derived_MeV",
+        "value": "0.158064660355704600380732927078497596085071563720703125000000",
+        "real_value": "0.1580646603557046"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[5].delta_MeV",
+        "value": "-11177.7719353396441874792799353599548339843750000000000000000",
+        "real_value": "-11177.771935339644"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[5].delta_pct",
+        "value": "-99.9985859218982682250498328357934951782226562500000000000000",
+        "real_value": "-99.99858592189827"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[6].M_derived_MeV",
+        "value": "0.0254157674199940869508296259482449386268854141235351562500000",
+        "real_value": "0.025415767419994087"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[6].delta_MeV",
+        "value": "-13043.7555842325800767866894602775573730468750000000000000000",
+        "real_value": "-13043.75558423258"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[6].delta_pct",
+        "value": "-99.9998051503055620514714973978698253631591796875000000000000",
+        "real_value": "-99.99980515030556"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[7].M_derived_MeV",
+        "value": "0.00844958280430282981932066377339651808142662048339843750000000",
+        "real_value": "0.00844958280430283"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[7].delta_MeV",
+        "value": "-14899.1605504171948268776759505271911621093750000000000000000",
+        "real_value": "-14899.160550417195"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[7].delta_pct",
+        "value": "-99.9999432882276551026734523475170135498046875000000000000000",
+        "real_value": "-99.99994328822766"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[8].M_derived_MeV",
+        "value": "-0.000518600857200940466677774320913840711000375449657440185546875",
+        "real_value": "-0.0005186008572009405"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[8].delta_MeV",
+        "value": "-17696.9015186008582531940191984176635742187500000000000000000",
+        "real_value": "-17696.90151860086"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[8].delta_pct",
+        "value": "-100.000002930461434402786835562437772750854492187500000000000",
+        "real_value": "-100.00000293046143"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[9].M_derived_MeV",
+        "value": "0.000438989782610026677868442224195177914225496351718902587890625",
+        "real_value": "0.0004389897826100267"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[9].delta_MeV",
+        "value": "-18622.8345610102151113096624612808227539062500000000000000000",
+        "real_value": "-18622.834561010215"
+      },
+      {
+        "file": "computations/atom-mass-derived.witness.json",
+        "field": "data.results[9].delta_pct",
+        "value": "-99.9999976427338594930915860459208488464355468750000000000000",
+        "real_value": "-99.99999764273386"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.T.admixed_d_values[0]",
+        "value": "-0.209060298795999993659577853577502537518739700317382812500000",
+        "real_value": "-0.209060298796"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.T.admixed_d_values[1]",
+        "value": "-0.104530149397999996829788926788751268759369850158691406250000",
+        "real_value": "-0.104530149398"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.T.admixed_d_values[2]",
+        "value": "-0.104458247769999998388890105616155778989195823669433593750000",
+        "real_value": "-0.10445824777"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.3He.admixed_d_values[0]",
+        "value": "-0.209060298795999993659577853577502537518739700317382812500000",
+        "real_value": "-0.209060298796"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.3He.admixed_d_values[1]",
+        "value": "-0.104530149397999996829788926788751268759369850158691406250000",
+        "real_value": "-0.104530149398"
+      },
+      {
+        "file": "computations/deltalambda/brunnian-route-feasibility.witness.json",
+        "field": "data.results.3He.admixed_d_values[2]",
+        "value": "-0.104458247769999998388890105616155778989195823669433593750000",
+        "real_value": "-0.10445824777"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_proton.2",
+        "value": "3.99707786530363229360318655381",
+        "real_value": "3.9970778653036323"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_proton.3",
+        "value": "9.03179624222461718829890742199",
+        "real_value": "9.031796242224617"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_proton.5",
+        "value": "25.4488698065992657859624159755",
+        "real_value": "25.448869806599266"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_proton.6",
+        "value": "37.0102854273097392479030531831",
+        "real_value": "37.01028542730974"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_neutron.2",
+        "value": "3.99707786530363229360318655381",
+        "real_value": "3.9970778653036323"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_neutron.3",
+        "value": "9.03179624222461718829890742199",
+        "real_value": "9.031796242224617"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_neutron.5",
+        "value": "25.4488698065992657859624159755",
+        "real_value": "25.448869806599266"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_neutron.6",
+        "value": "37.0102854273097392479030531831",
+        "real_value": "37.01028542730974"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_figure-eight.2",
+        "value": "1.59493681631138328746999377472",
+        "real_value": "1.5949368163113833"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_figure-eight.3",
+        "value": "3.17312105712505765353625974967",
+        "real_value": "3.1731210571250577"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_figure-eight.4",
+        "value": "5.30784923897321281316408203566",
+        "real_value": "5.307849238973213"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_figure-eight.5",
+        "value": "8.04122487303201793906737293582",
+        "real_value": "8.041224873032018"
+      },
+      {
+        "file": "computations/homflypt-su-n-mass-tower.witness.json",
+        "field": "data.su_n_family_figure-eight.6",
+        "value": "11.4131730622937563879304434522",
+        "real_value": "11.413173062293756"
+      },
+      {
+        "file": "computations/proton-error-anatomy-1ppb.witness.json",
+        "field": "assertions[0].computed",
+        "value": "0.24386306372991614632717016775131924077868461608887",
+        "real_value": "0.24386306372991615"
+      },
+      {
+        "file": "computations/standard_model/yukawa-generation-splitting-bridge.witness.json",
+        "field": "data.five_patch_q_sweep[3].f11_georgi_jarlskog_and_defect.g_bar_clebsch_85dps",
+        "value": "-1.800601959228515625000000000000000000000000000000000000000000000000000000000000000000",
+        "real_value": "-1.8006019592285156"
+      }
+    ]
   },
   "scriptFile": "witness_float64_padding_audit.py",
   "scriptHash": "495568234818",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "scriptCommitSha": "229bb63c7703645b1412368d376d1360c909ded3",
+  "commitSha": "777763c19efcd0f933e28bf76a571c63e9c9a0b3",
   "engine": "python",
-  "computedAt": "2026-12-19T16:19:07.115079+00:00",
+  "computedAt": "2026-12-26T22:26:05.173270+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T16:17:38.096753+00:00",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "computedAt": "2026-12-26T22:23:54.352917+00:00",
+  "commitSha": "777763c19efcd0f933e28bf76a571c63e9c9a0b3",
   "assertions": [
     {
       "name": "provenance_pairing_beats_stem_pairing",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "scriptFile pairs 50 of 62 named readers; filename-stem pairs 19. The one CONFIRMED member of this class (qbeta_ladder_convention_fee_probe -> qbeta-ladder-convention-fee, no '-probe' suffix) is invisible to stem pairing"
+      "source": "scriptFile pairs 44 of 51 named readers; filename-stem pairs 18. The one CONFIRMED member of this class (qbeta_ladder_convention_fee_probe -> qbeta-ladder-convention-fee, no '-probe' suffix) is invisible to stem pairing"
     },
     {
       "name": "the_invisible_class_is_non_empty",
@@ -48,16 +48,18 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21648,
+  "durationMs": 29390,
   "computation": "muon-anchor-reader-invisible-staleness",
   "scriptFile": "muon_anchor_reader_invisible_staleness_audit.py",
   "scriptHash": "25bf5a1e5f04",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
+  "scriptCommitSha": "229bb63c7703645b1412368d376d1360c909ded3",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
@@ -76,10 +78,10 @@
   },
   "description": "Witnesses that CONSUME the muon anchor but RECORD only derived numbers carry no q0 literal or stamp, so neither the anchor-flip gate nor the value-drift gate can see them -- while the 2026-08-22 re-pin moves their numbers by up to percent through residual amplification (measured 3.588e8x on the one confirmed member). Scope-(a); nothing refreshed, nothing wired.",
   "data": {
-    "producers_reading_anchor": 62,
-    "paired_by_provenance": 50,
-    "paired_by_stem": 19,
-    "visible_to_a_q0_gate": 51,
+    "producers_reading_anchor": 51,
+    "paired_by_provenance": 44,
+    "paired_by_stem": 18,
+    "visible_to_a_q0_gate": 45,
     "computed_after_repin": 0,
     "at_risk": 0,
     "at_risk_witnesses": [],

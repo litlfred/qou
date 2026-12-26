@@ -122,8 +122,14 @@ def main() -> int:
     from lp_dual_solver import solve_operator_selection_lp
 
     def solve(tv, Gm, target):
-        r = solve_operator_selection_lp(np.asarray(tv, float),
-                                        np.asarray(Gm, float), float(target))
+        # This probe's data is float64 by construction (numpy windows, a
+        # random PSD draw), and its claim is the active-set SIZE, not digits.
+        # Each value enters as the exact rational it is (qou-lpf6), so the
+        # float64 origin is explicit rather than a cast inside the solver.
+        from fractions import Fraction
+        r = solve_operator_selection_lp([Fraction(float(v)) for v in tv],
+                                        [[Fraction(float(v)) for v in row] for row in Gm],
+                                        Fraction(float(target)))
         dd = r.to_dict()
         x = np.asarray(dd.get("x_star", dd.get("primal_x")), float)
         act = sorted(dd.get("active_set") or [])

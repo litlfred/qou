@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from pyhecke.gram import G as GRAM, TR_M, NF_NAMES, nf_of_word  # noqa: E402
+from pyhecke.gram import _nf_of_word_mp, gram_matrix_mp, h_mp, tr_m_mp  # noqa: E402
 from lp_dual_solver import provenance, solve_operator_selection_lp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -65,7 +66,12 @@ def main() -> int:
     # the Rust binary happened to be built; pinning `clarabel` answers it, and
     # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
     # changed answer. Bean `qou/ftuv`.
-    r = solve_operator_selection_lp(t, G, n_target, backend="clarabel")
+    # The solve takes the 50-digit mpf inputs; the float64 arrays above
+    # stay for the printed diagnostics only (qou-lpf6).
+    t_mp = tr_m_mp()
+    beta_mp = _nf_of_word_mp([0, -2, 0, -2], h_mp())
+    n_target_mp = abs(sum(b * x for b, x in zip(beta_mp, t_mp)))
+    r = solve_operator_selection_lp(t_mp, gram_matrix_mp(), n_target_mp, backend="clarabel")
     d = r.to_dict() if hasattr(r, "to_dict") else vars(r)
     active = list(d.get("active_set", []))
     y_star = [float(x) for x in d.get("y_star", [])]

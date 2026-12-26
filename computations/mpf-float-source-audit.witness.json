@@ -132,7 +132,7 @@
       },
       {
         "file": "computations/hyperbolic_volume_literal_audit.py",
-        "line": 349,
+        "line": 368,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "and mp.mpf(lit) == mp.mpf(float(lit)))",
@@ -148,7 +148,7 @@
       },
       {
         "file": "computations/probes/can_the_substrate_carry_a_fractional_twist_probe.py",
-        "line": 318,
+        "line": 323,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "need_virt = B_DEUT / mp.mpf(float(r_close))",
@@ -156,7 +156,7 @@
       },
       {
         "file": "computations/probes/cluster_point_group_coulomb/cluster_point_group_coulomb_probe.py",
-        "line": 207,
+        "line": 278,
         "class": "benign",
         "arg": "1.5",
         "source": "BALL = (mp.mpf(3) / 5) ** mp.mpf(1.5)",
@@ -188,7 +188,7 @@
       },
       {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
-        "line": 90,
+        "line": 94,
         "class": "benign",
         "arg": "1.5",
         "source": "P = {2: -mp.mpf(1) / mp.mpf(2) ** mp.mpf(1.5), 3: mp.mpf(0), 4: mp.mpf(1) / 8}",
@@ -196,7 +196,7 @@
       },
       {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
-        "line": 117,
+        "line": 121,
         "class": "benign",
         "arg": "1.5",
         "source": "e2 = d / mp.mpf(2) ** mp.mpf(1.5)",
@@ -204,7 +204,7 @@
       },
       {
         "file": "computations/probes/pairing_parity_b3_sign_probe.py",
-        "line": 82,
+        "line": 86,
         "class": "benign",
         "arg": "1.5",
         "source": "P = {2: -mp.mpf(1) / mp.mpf(2) ** mp.mpf(1.5), 3: mp.mpf(0), 4: mp.mpf(1) / 8}",
@@ -228,7 +228,7 @@
       },
       {
         "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-        "line": 427,
+        "line": 435,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "wf64 = max(wf64, float(abs(mp.mpf(str(v)) - mp.mpf(float(f64[g][i, j])))))",
@@ -252,7 +252,7 @@
       },
       {
         "file": "tools/pyhecke/python/pyhecke/regime_scanner.py",
-        "line": 92,
+        "line": 106,
         "class": "benign",
         "arg": "1.0",
         "source": "qi = mp.mpf(1.0) / q",
@@ -260,7 +260,7 @@
       },
       {
         "file": "tools/pyhecke/python/pyhecke/regime_scanner.py",
-        "line": 104,
+        "line": 118,
         "class": "benign",
         "arg": "0.0",
         "source": "ai, bi = mp.mpf(0.0), mp.mpf(1.0)",
@@ -268,7 +268,7 @@
       },
       {
         "file": "tools/pyhecke/python/pyhecke/regime_scanner.py",
-        "line": 104,
+        "line": 118,
         "class": "benign",
         "arg": "1.0",
         "source": "ai, bi = mp.mpf(0.0), mp.mpf(1.0)",
@@ -276,7 +276,7 @@
       },
       {
         "file": "tools/pyhecke/python/pyhecke/regime_scanner.py",
-        "line": 111,
+        "line": 125,
         "class": "benign",
         "arg": "1.0",
         "source": "qi = mp.mpf(1.0) / q",
@@ -284,7 +284,7 @@
       },
       {
         "file": "tools/pyhecke/tests/test_gram_values.py",
-        "line": 241,
+        "line": 242,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "worst = max(abs(mp.mpf(float(pyhecke_gram.G_PINV[i, j])) - P[i, j])",
@@ -308,15 +308,15 @@
       },
       {
         "file": "tools/qou-substrate/tests/test_precision_true.py",
-        "line": 26,
+        "line": 27,
         "class": "advisory-cast",
         "arg": "float(...)",
-        "source": "v = mpf(float(1.5597586581034242))          # numpy trace -> mpf",
+        "source": "v = mpf(float(expected))          # numpy trace -> mpf",
         "fix": null
       },
       {
         "file": "tools/qou-substrate/tests/test_precision_true.py",
-        "line": 41,
+        "line": 42,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "for v in (mpf(float(0.1)), mpf(1) / mpf(7), mpf(\"0.5\"), mpf(0), mpf(-2)):",
@@ -326,10 +326,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "a095bb87977e",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "scriptCommitSha": "229bb63c7703645b1412368d376d1360c909ded3",
+  "commitSha": "777763c19efcd0f933e28bf76a571c63e9c9a0b3",
   "engine": "python",
-  "computedAt": "2026-12-19T16:17:59.286922+00:00",
+  "computedAt": "2026-12-26T22:24:26.350707+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
