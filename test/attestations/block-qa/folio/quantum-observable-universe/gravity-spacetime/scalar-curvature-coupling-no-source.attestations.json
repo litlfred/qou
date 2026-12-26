@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/gravity-spacetime/scalar-curvature-coupling-no-source",
+    "path": "folio/quantum-observable-universe/gravity-spacetime/scalar-curvature-coupling-no-source"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6829b2b08f26",
+          "ts": "83d7f7ed0680",
+          "lean": "f88b4c82742c",
+          "lean_statement": "ba68390616bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "951608bdf44f88756d035ac47c8740345fc253ab",
+        "evidence": "Independent review agent, 2026-12-26 (third round, after sign and scope fixes): variation formula, sign of the subtracted term, Hessian on the null Killing fibre and both directions rederived; fieldEquation_iff proves the pointwise algebra, compiles, axioms propext and Quot.sound; the rest is stated as outside Lean."
+      }
+    ]
+  }
+}

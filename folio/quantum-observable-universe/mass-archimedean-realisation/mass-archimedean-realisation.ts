@@ -53,6 +53,8 @@ export default chapter({
         "geom-bridge-status",
         "tau-all-orders-bridge",
         "z-eq-n-rho-correction",
+        "dimensional-anomaly-sign-and-underdetermination",
+        "dimensional-anomaly-sign-and-underdetermination-proof",
       ],
     }),
     section({
@@ -257,6 +259,7 @@ export default chapter({
         "phi-q-lepton-mass-tower-intro",
         "koide-fibre-generation-weight",
         "koide-fibre-generation-weight-layers",
+        "lepton-equipartition",
         "lepton-mass-tower-canonical",
         "h3-character-sum-of-sigma-power",
         "h3-character-sum-of-sigma-power-proof",
