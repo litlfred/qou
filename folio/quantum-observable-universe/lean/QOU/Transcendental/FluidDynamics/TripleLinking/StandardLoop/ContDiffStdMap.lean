@@ -24,7 +24,8 @@ namespace QOU.TripleLinking
 
 lemma contDiff_stdMap (j : Fin 3) : ContDiff ℝ 1 (stdMap j) :=
   contDiff_iff_contDiffAt.2 fun x => by
-    have hs : ContDiff ℝ 1 fun x : E3 => x 2 := contDiff_apply ℝ ℝ (2 : Fin 3)
+    have hs : ContDiff ℝ 1 fun x : E3 => x 2 := by
+      first | exact contDiff_apply ℝ ℝ (2 : Fin 3) | fun_prop
     rcases eventually_fract hs.continuous x (δ := 1 / 6) (by norm_num) (by norm_num) with ⟨-, h⟩ | h
     · refine ContDiffAt.congr_of_eventuallyEq (f := fun y => stdPre j (y 2 - ⌊x 2⌋, y)) ?_ (h.mono fun y hy => by
         show stdPre j (Int.fract (y 2), y) = _

@@ -85,7 +85,7 @@ theorem IsBring.finrank_L_eq_one' {k : Type*} [Field k] {F : Type*} [Field F] [A
   set M := Rebase K L' (algebraMap F L' f)
   have hr' : Module.rank (RatFunc K) M ≤ (2 : ℕ) := rank_baseChange_le hL f 2 hr
   haveI : FiniteDimensional (RatFunc K) M :=
-    Module.rank_lt_aleph0_iff.1 (hr'.trans_lt (Cardinal.nat_lt_aleph0 2))
+    Module.rank_lt_aleph0_iff.1 (hr'.trans_lt Cardinal.natCast_lt_aleph0)
   have hfr : Module.finrank (RatFunc K) M ≤ 2 := by
     have := Module.finrank_eq_rank (R := RatFunc K) (M := M)
     exact_mod_cast this ▸ hr'
