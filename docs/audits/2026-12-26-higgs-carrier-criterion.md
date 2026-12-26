@@ -100,4 +100,108 @@ exchange: expected none.
 
 ## Results
 
-(Filled in after the preregistration commit.)
+Preregistration commit `ec725118e33`. Probe `computations/probes/higgs_carrier_criterion/`
+(`higgs_carrier_criterion_probe.py`, output `higgs_carrier_criterion_probe.out.txt`, witness
+`higgs-carrier-criterion.witness.json`): **21 / 21 assertions as preregistered**. Lean
+`QOU/StandardModel/HiggsCarrierCriterion.lean` (single-file `lean` v4.24.0, exit 0, no `sorry`, axioms ⊆
+propext / Classical.choice / Quot.sound; imported in `QOU.lean`).
+
+### Verdict table
+
+| Criterion | 4₁ | T(2,8) | L10n36 | Basis |
+|---|---|---|---|---|
+| K1-h (carrier word = h, CP-fixed) | pass | **fail** | pass | `scalar_cp_fixed_expSum`, `t28_not_scalar` (exp. sums 0 / 8, 9 / 0, `expSum_candidates`); conjugacy to the mirror for 4₁, L10n36 on main (`fig8_conj_mirror_artin`, `belted_conj_mirror_artin`) |
+| K1-h, trace level (bar parity) | pass (V = t² − t + 1 − t⁻¹ + t⁻²) | **fail** (V not bar-symmetric) | pass (V bar-symmetric) | probe P2, Kauffman bracket from the words |
+| K1-H (carrier = doublet H, y on weights) | pass | pass | pass | `doublet_never_cp_fixed`: H ≠ H̃ for every word; **silent** |
+| K1-Hw (hypercharge read from the word) | fail | pass | fail | exponent sum ≠ 0 only for T(2,8) |
+| K1-A₊ (h = bar-even projection) | pass | pass | pass | `HiggsCPReadings.aplus_fixed`; **vacuous** |
+| K2 two components | **fail** | pass | pass | probe P1; `fig8_one_orbit`, `data_comps_computed` |
+| K3 −χ = 6 (genus budget, H/W = D⁴, parity) | **fail** (−χ = 1, odd) | pass (−χ = 6: braid surface ≤ 6, Alexander span 7 ⇒ ≥ 6) | **fail** (−χ = 4; ≤ 4 in the other orientation) | probe P3; `negChi_fig8`, `genus_budget_forces_three`, `sewing_ratio_forces_negChi`, `negChi_six_iff`, `l10n36_fails_budget` |
+| K4-mirror (custodial swap = mirror) | pass | **fail** | pass | same as K1-h |
+| K4-exchange (custodial swap = component exchange) | **fail** (one component) | pass (σ₀·σ₀⁸·σ₀⁻¹ = σ₀⁸ and σ₀ swaps the strands; both components unknots) | **fail** (components have Seifert genus 2 and 0: square knot and unknot) | probe P4; `t28_exchange` |
+| Corpus fixes the custodial realisation? | — | — | — | **No** (probe P5 grep: no hits; also checked by hand) |
+
+Joint statements (Lean, §4 of the file, on the cited `−χ` and component-type data):
+- `no_candidate_h_two_comp_budget`: **no candidate passes K1-h ∧ K2 ∧ K3.**
+- `survivors`: K1-h ∧ K2 = {L10n36}; K2 ∧ K3 = {T(2,8)}.
+- `t28_unique_K2_K3_K4x`: K2 ∧ K3 ∧ K4-exchange = {T(2,8)}.
+
+### Hits and misses against the preregistration
+
+Every preregistered verdict hit, including the overall verdict (K1-h ∩ K2 ∩ K3 empty; T(2,8) the
+unique survivor under K1-H / K1-A₊ with K4-exchange; corpus silent on the custodial realisation).
+K4-exchange for L10n36 was not blind (disclosed above); it is now re-derived from knot Floer homology
+of each component in this probe.
+
+Deviations, recorded and not edited into the preregistration:
+1. Probe code, first run: the Alexander routine multiplied the Burau minor by (1 − t)/(1 − tⁿ), which
+   is the formula for the *reduced* Burau matrix; the minor of the unreduced matrix is already Δ. The
+   lower bounds happened to come out right because only the numerator span was read. Fixed before the
+   recorded run.
+2. Probe code: SnapPy's `alexander_polynomial` needs Sage; replaced by `knot_floer_homology` Seifert
+   genus per component (crossingless component ⇒ unknot). Same preregistered question (are the
+   components isotopic?), different invariant.
+3. Not preregistered, extra output: the single-variable Alexander polynomial of L10n36 is 0 (as the
+   multivariable one, Knot Atlas), so it gives no lower bound; the `−χ` value stays the cited witness.
+
+### Is any criterion decisive?
+
+No criterion that rests only on current rulings decides alone, and the three that are fully
+determined by rulings already on main (K2, K3, and K1 *once its object is fixed*) are **mutually
+inconsistent under one reading and decisive under the other**:
+
+- If **the carrier word represents the real scalar h** (K1-h), the rulings on main are inconsistent:
+  K1-h keeps {4₁, L10n36}, the N12 two-component rule removes 4₁, and the genus/sewing budget removes
+  L10n36. Some ruling would have to give: the budget (then L10n36), or the two-component rule (then
+  4₁, which main already calls "the Higgs mass mechanism, not the 125 GeV boson",
+  `electroweak-higgs-torus-link-triplet.md`).
+- If **the carrier represents the doublet H (or the bidoublet Φ = V_L ⊗ V_R) and h is a channel of it**
+  (the A₊ part, or the singlet V₀), K1 is silent or vacuous, and **T(2,8) is the unique survivor** of
+  K2 and K3; K4-exchange agrees.
+
+So the choice is **not independent of the rulings once one premise is fixed**. The minimal deciding
+premise is:
+
+> *Does the carrier word represent the real scalar h (so it must be its own CP image), or the doublet
+> H / bidoublet Φ, whose singlet or bar-even channel is h?*
+
+Physically the second is the standard reading (the Higgs field is a complex doublet; h is its real
+neutral component, and only h is CP-self-conjugate). It is also the reading main already uses (H is
+the A₊ part of σ₅⁸). Under it, the strict self-conjugacy argument against T(2,8) of the 2026-12-18
+follow-on (R1, R2, R8) is applied to the wrong object.
+
+### Literature
+
+- Higgs doublet, its conjugate H̃ = iσ₂H*, h as the real neutral component: Weinberg, *The Quantum
+  Theory of Fields* II, §21.3; Peskin–Schroeder ch. 20.
+- Custodial symmetry, Φ = (H̃, H) as an SU(2)_L × SU(2)_R bidoublet, singlet h: Sikivie, Susskind,
+  Voloshin, Zakharov, Nucl. Phys. B173 (1980) 189.
+- Seifert surfaces of closed braids and torus links: Burde–Zieschang, *Knots*, ch. 7; Rolfsen ch. 5;
+  Alexander-degree bound: Crowell (1963), Murasugi (1996) ch. 7. Jones and the mirror: Jones, Ann. Math.
+  126 (1987); Kauffman, Topology 26 (1987) (bracket state sum).
+- Knot Floer homology detects genus: Ozsváth–Szabó, Geom. Topol. 8 (2004) 311.
+- Link symmetries and component exchange: Kawauchi, *A Survey of Knot Theory* (1996); Henry–Weeks,
+  J. Knot Theory Ramif. 1 (1992); LinkInfo (Cha–Livingston, linkinfo.sitehost.iu.edu) for L10n36
+  data (not re-fetched this session; components recomputed).
+- Prior corpus work: `docs/audits/2026-12-12-n12-carrier-reduces-to-two-components.md`;
+  `docs/audits/2026-12-15-n12-higgs-slot-swap-test.md`; the 2026-12-18 follow-on note
+  (project file `n12-electroweak-attack-2026-12-18/followon-higgs-qou-4tee.md`) and
+  `HiggsCPReadings.lean`, `HiggsCPSymmetryTypes.lean`; probe `n12_l10n36_genus`.
+
+### Confidence and limits
+
+- Exponent sums, components, Jones polynomials, T(2,8) −χ: **high** (Lean `decide` / exact).
+- L10n36 −χ ≤ 4 in both orientations and its component genera: **high** (HFK, Friedl–Kim lower bounds;
+  cited inputs, not formalised).
+- K3 assumes N12's W = T(2,4), Z = T(2,6) and the genus-6 budget; if those move, K3 moves.
+- The K4 realisations are readings, not corpus statements: nothing on main says how the custodial swap
+  acts on a carrier.
+
+### Options for an owner card (no content change applied)
+
+1. *The carrier represents the doublet/bidoublet; h is its singlet (A₊) channel* → T(2,8) stays the
+   Higgs carrier; 4₁ stays the mass mechanism; the "Higgs is its own antiparticle" test is applied to
+   the A₊ channel, not the word.
+2. *The carrier word represents h* → main is inconsistent; choose which ruling gives way: the genus
+   budget (L10n36 at −χ = 4, Z's weight) or the two-component rule (4₁).
+3. *Keep open* and record the deciding premise above in the N12 row.
