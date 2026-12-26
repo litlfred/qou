@@ -87,11 +87,11 @@ variable {K : Type*} [Field K]
 /-- The two one-dimensional representations send every `σᵢ` to an eigenvalue
     `x ∈ {q, −q⁻¹}` of the corpus Hecke quadratic `x² = (q − q⁻¹)x + 1`. -/
 theorem heckeQuadratic_trivial (q : K) (hq : q ≠ 0) : q ^ 2 = (q - q⁻¹) * q + 1 := by
-  field_simp; ring
+  linear_combination mul_inv_cancel₀ hq
 
 theorem heckeQuadratic_sign (q : K) (hq : q ≠ 0) :
     (-q⁻¹) ^ 2 = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  field_simp; ring
+  linear_combination mul_inv_cancel₀ hq
 
 /-- Full twist `(σ₁σ₂)³` on the trivial module `(3)`: `q⁶ = q^{2·3}`. -/
 theorem fullTwist_3 (q : K) : (q * q) ^ 3 = q ^ 6 := by ring
@@ -114,20 +114,24 @@ include hq hq2
 omit hq2 in
 theorem sig1_quadratic : sig1 q * sig1 q = (q - q⁻¹) • sig1 q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 theorem sig2_quadratic : sig2 q * sig2 q = (q - q⁻¹) • sig2 q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 - q*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q*q⁻¹*(q ^ 2 + 1)⁻¹ + q*q⁻¹ - q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q⁻¹^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + 1) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*(q^2*(q ^ 2 + 1)⁻¹ - q*q⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (-(q ^ 2 + 1)⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹*(q ^ 2 + 1)⁻¹ - q - q⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹)) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (-q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹ + q + q⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (-q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 + q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 + 1)⁻¹^2 + 1) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q^4*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hq2))
 
 theorem sig_braid : sig1 q * sig2 q * sig1 q = sig2 q * sig1 q * sig2 q := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig1, sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q⁻¹*(q ^ 2 + 1)⁻¹*(q^5*q⁻¹*(q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹ + q^2*(q ^ 2 + 1)⁻¹ - q^2 + (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (-q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (-q*q⁻¹*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (q*(q ^ 2 + 1)⁻¹*(q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (-q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq2))
 
 /-- **Full twist on `(2,1)` is the identity**, `q^{2·0}`: content sum `0`. -/
 theorem fullTwist_21 : (sig1 q * sig2 q) ^ 3 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, sig2, pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig1, sig2, pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - 3*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - 2*q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 + q^2*q⁻¹^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^3*(q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hq2)) | (linear_combination (norm := ring1) (q^2*q⁻¹*(q ^ 2 + 1)⁻¹^4*(q^2 - q + 1)^2*(q^2 + q + 1)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-2*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - 3*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 - q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^3 + q^2*q⁻¹^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^3*(q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hq2))
 
 end Specht21
 
@@ -142,7 +146,7 @@ Hecke full twist. It is not chosen: the next theorem determines it. -/
 theorem normalisation_eq (q ν : K) (hq : q ≠ 0) (hsinglet : ν * (q ^ 6)⁻¹ = 1) :
     ν = q ^ 6 := by
   have h6 : q ^ 6 ≠ 0 := pow_ne_zero 6 hq
-  field_simp at hsinglet; exact hsinglet
+  rw [← inv_mul_cancel_right₀ h6 ν, hsinglet, one_mul]
 
 /-- **Framing phases of the three three-strand colour channels.** Under the
     singlet equation: decuplet `(3)` gets `q¹²`, octet `(2,1)` gets `q⁶` (as the
@@ -244,8 +248,10 @@ theorem singlet_pair_forces_su3_normalisation (q κ t : K) (hq : q ≠ 0) (hκ :
     (hJM6 : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1) :
     κ ^ 18 = (q ^ 6)⁻¹ ∧ t ^ 9 = q ^ 24 := by
   have hq6 : q ^ 6 ≠ 0 := pow_ne_zero 6 hq
-  have e3 : κ ^ 6 * t ^ 3 = q ^ 6 := by field_simp at h3; exact h3
-  have e6 : κ ^ 30 * t ^ 6 = q ^ 6 := by field_simp at hJM6; exact hJM6
+  have e3 : κ ^ 6 * t ^ 3 = q ^ 6 := by
+    rw [← inv_mul_cancel_right₀ hq6 (κ ^ 6 * t ^ 3), h3, one_mul]
+  have e6 : κ ^ 30 * t ^ 6 = q ^ 6 := by
+    rw [← inv_mul_cancel_right₀ hq6 (κ ^ 30 * t ^ 6), hJM6, one_mul]
   have hk18 : κ ^ 18 * q ^ 6 = 1 := by
     have h12 : κ ^ 12 * t ^ 6 = q ^ 12 := by
       calc κ ^ 12 * t ^ 6 = (κ ^ 6 * t ^ 3) ^ 2 := by ring
@@ -266,7 +272,11 @@ theorem singlet_pair_forces_su3_normalisation (q κ t : K) (hq : q ≠ 0) (hκ :
 theorem su3_normalisation_solves (s : K) (hs : s ≠ 0) :
     (s⁻¹) ^ 6 * (s ^ 8) ^ 3 * ((s ^ 3) ^ 6)⁻¹ = 1 ∧
     (s⁻¹) ^ 30 * (s ^ 8) ^ 6 * ((s ^ 3) ^ 6)⁻¹ = 1 := by
-  constructor <;> field_simp
+  have e : ∀ k : ℕ, s ^ k * s⁻¹ ^ k = 1 := fun k => by rw [← mul_pow, mul_inv_cancel₀ hs, one_pow]
+  have e18 : s ^ 18 * (s ^ 18)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hs)
+  constructor
+  · linear_combination (s ^ 18 * (s ^ 18)⁻¹) * e 6 + e18
+  · linear_combination (s ^ 18 * (s ^ 18)⁻¹) * e 30 + e18
 
 /-! ## 5. Discharging `hJM6`: the full twist on `S^{(2,2,2)}` is `q⁻⁶`
 
@@ -367,105 +377,124 @@ set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_1`. -/
 theorem sc0_quadratic : sc0 q * sc0 q = (q - q⁻¹) • sc0 q + 1 := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_2`. -/
 theorem sc1_quadratic : sc1 q * sc1 q = (q - q⁻¹) • sc1 q + 1 := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_3`. -/
 theorem sc2_quadratic : sc2 q * sc2 q = (q - q⁻¹) • sc2 q + 1 := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_4`. -/
 theorem sc3_quadratic : sc3 q * sc3 q = (q - q⁻¹) • sc3 q + 1 := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_5`. -/
 theorem sc4_quadratic : sc4 q * sc4 q = (q - q⁻¹) • sc4 q + 1 := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_1, σ'_2`. -/
 theorem sc_braid0 : sc0 q * sc1 q * sc0 q = sc1 q * sc0 q * sc1 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q - q⁻¹) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q + q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_2, σ'_3`. -/
 theorem sc_braid1 : sc1 q * sc2 q * sc1 q = sc2 q * sc1 q * sc2 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc1, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q + q⁻¹) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q - q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_3, σ'_4`. -/
 theorem sc_braid2 : sc2 q * sc3 q * sc2 q = sc3 q * sc2 q * sc3 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc2, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q - q⁻¹) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q + q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_4, σ'_5`. -/
 theorem sc_braid3 : sc3 q * sc4 q * sc3 q = sc4 q * sc3 q * sc4 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc3, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc3, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q + q⁻¹) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q - q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm02 : sc0 q * sc2 q = sc2 q * sc0 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm03 : sc0 q * sc3 q = sc3 q * sc0 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm04 : sc0 q * sc4 q = sc4 q * sc0 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm13 : sc1 q * sc3 q = sc3 q * sc1 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc1, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm14 : sc1 q * sc4 q = sc4 q * sc1 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc1, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm24 : sc2 q * sc4 q = sc4 q * sc2 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc2, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1
 
 set_option maxHeartbeats 1000000 in
 theorem scPre1_eq : sc0 q * sc1 q = scPre1 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc1, scPre1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [sc0, sc1, scPre1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem scPre2_eq : scPre1 q * sc2 q = scPre2 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre1, sc2, scPre2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [scPre1, sc2, scPre2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem scPre3_eq : scPre2 q * sc3 q = scPre3 q := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre2, sc3, scPre3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [scPre2, sc3, scPre3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q⁻¹) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem scPre4_eq : scPre3 q * sc4 q = q⁻¹ • (rotP : Matrix (Fin 5) (Fin 5) K) := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre3, sc4, rotP, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+    simp [scPre3, sc4, rotP, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q⁻¹) * (mul_inv_cancel₀ hq))
 
 /-- `σ'_1 ⋯ σ'_5 = q⁻¹ · P`. -/
 theorem sc_product :
@@ -562,47 +591,56 @@ include hq
 set_option maxHeartbeats 1000000 in
 theorem detSq_step1 : sc2 q *ᵥ detSqVec q = detSqStep1 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqVec, detSqStep1, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqVec, detSqStep1, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^2 + 1) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step2 : sc3 q *ᵥ detSqStep1 q = detSqStep2 q := by
   ext i; fin_cases i <;>
-    simp [sc3, detSqStep1, detSqStep2, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc3, detSqStep1, detSqStep2, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^4) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step3 : sc4 q *ᵥ detSqStep2 q = detSqStep3 q := by
   ext i; fin_cases i <;>
-    simp [sc4, detSqStep2, detSqStep3, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc4, detSqStep2, detSqStep3, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q^3) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q^2*(q^2 + 1)) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step4 : sc1 q *ᵥ detSqStep3 q = detSqStep4 q := by
   ext i; fin_cases i <;>
-    simp [sc1, detSqStep3, detSqStep4, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc1, detSqStep3, detSqStep4, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q*(q^2 + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^2) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step5 : sc2 q *ᵥ detSqStep4 q = detSqStep5 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqStep4, detSqStep5, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqStep4, detSqStep5, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^5) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^2*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step6 : sc3 q *ᵥ detSqStep5 q = detSqStep6 q := by
   ext i; fin_cases i <;>
-    simp [sc3, detSqStep5, detSqStep6, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc3, detSqStep5, detSqStep6, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^3*(q^2 + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^4) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step7 : sc0 q *ᵥ detSqStep6 q = detSqStep7 q := by
   ext i; fin_cases i <;>
-    simp [sc0, detSqStep6, detSqStep7, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc0, detSqStep6, detSqStep7, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q^3) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^2*(q^2 + 1)) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step8 : sc1 q *ᵥ detSqStep7 q = detSqStep8 q := by
   ext i; fin_cases i <;>
-    simp [sc1, detSqStep7, detSqStep8, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc1, detSqStep7, detSqStep8, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q^3*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^6) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q^2) * (mul_inv_cancel₀ hq))
 
 set_option maxHeartbeats 1000000 in
 theorem detSq_step9 : sc2 q *ᵥ detSqStep8 q = detSqStep9 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqStep8, detSqStep9, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqStep8, detSqStep9, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (q^5) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q^4*(q^2 + 1)) * (mul_inv_cancel₀ hq))
 
 /-- `detSqVec` is a common `−q⁻¹`-eigenvector of `σ'₁, σ'₂, σ'₄, σ'₅`, so it spans
     the `(1³) ⊗ (1³)` line (`Λ³W ⊗ Λ³W`) in `S^{(2,2,2)}`. -/
@@ -610,8 +648,8 @@ theorem detSq_antisym :
     sc0 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc1 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧
     sc3 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc4 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i <;> fin_cases i <;>
-    simp [sc0, sc1, sc3, sc4, detSqVec, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;>
-    field_simp <;> ring
+    simp [sc0, sc1, sc3, sc4, detSqVec, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^2 - 1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q) * (mul_inv_cancel₀ hq))
 
 /-- **The block braid acts on `Λ³W ⊗ Λ³W` by `q³`.** -/
 theorem blockBraid_detSq :
@@ -633,12 +671,18 @@ theorem boson_iff (q κ t : K) (hq : q ≠ 0) (hκ : κ ≠ 0)
   have hJM6 : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1 := by
     have : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ =
         (κ ^ 6 * t ^ 3 * (q ^ 6)⁻¹) ^ 2 * (κ ^ 9 * q ^ 3) ^ 2 := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-κ^30*t^6*q⁻¹^6*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 - q*q⁻¹ + 1)*(q^2*q⁻¹^2
+          + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
     rw [this, htw, hbr]; ring
   exact singlet_pair_forces_su3_normalisation q κ t hq hκ htw hJM6
 
 theorem su3_is_boson (s : K) (hs : s ≠ 0) :
     (s⁻¹) ^ 6 * (s ^ 8) ^ 3 * ((s ^ 3) ^ 6)⁻¹ = 1 ∧ (s⁻¹) ^ 9 * (s ^ 3) ^ 3 = 1 := by
-  constructor <;> field_simp
+  have e : ∀ k : ℕ, s ^ k * s⁻¹ ^ k = 1 := fun k => by rw [← mul_pow, mul_inv_cancel₀ hs, one_pow]
+  have e18 : s ^ 18 * (s ^ 18)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hs)
+  constructor
+  · linear_combination (s ^ 18 * (s ^ 18)⁻¹) * e 6 + e18
+  · linear_combination e 9
 
 end QOU.StandardModel.ColourSingletFraming
