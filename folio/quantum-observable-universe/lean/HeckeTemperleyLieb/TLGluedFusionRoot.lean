@@ -137,7 +137,7 @@ theorem free_hom_obj (h0 : qint δ (k + 2) = 0) (l a : ℕ) (hl : l ≤ k + 1) (
           obtain ⟨e₁⟩ := ih (0 + d) 0 (by omega) (by omega) (by omega)
           obtain ⟨e₂⟩ := ih (0 + d + 1) 1 (by omega) (by omega) (by omega)
           exact Module.nonempty_equiv_fin_of_prod_equiv (b := 0) (fusionN_le_one _ _ _ _)
-            (fusionN_le_one _ _ _ _) (by simp only [fusionN_zero]; split_ifs <;> omega)
+            (fusionN_le_one _ _ _ _) (by simp only [fusionN_zero]; split_ifs <;> (first | omega | simp_all | (simp_all; omega)))
             (LinearEquiv.prodCongr (LinearEquiv.refl K _) e₁.symm ≪≫ₗ e ≪≫ₗ e₂ ≪≫ₗ
               LinearEquiv.prodUnique.symm)
         | succ b ihb =>

@@ -266,7 +266,8 @@ lemma measure_preimage_le (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     have hc : LipschitzWith 1 ((↑) : ℝ≥0 → ℝ) :=
       LipschitzWith.of_dist_le_mul fun a b => by rw [NNReal.coe_one, one_mul]; exact le_rfl
     have := hc.comp (lipschitzWith_thickenedIndicator hr0 A)
-    simpa using this
+    rw [one_mul] at this
+    exact this
   have hz : ∀ x ∉ Metric.thickening r A, φ x = 0 := fun x hx => by
     simp only [φ]; rw [thickenedIndicator_zero hr0 A hx]; rfl
   have hφs : HasCompactSupport φ :=
@@ -293,7 +294,7 @@ lemma measure_preimage_le (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
         · rw [indicator_of_mem hx]
           simp only [φ]
           rw [thickenedIndicator_one hr0 A hx]; simp
-        · rw [indicator_of_notMem hx]; exact zero_le _
+        · rw [indicator_of_notMem hx]; exact zero_le
     _ = ∫⁻ x, ENNReal.ofReal (φ x) := hl
     _ ≤ ∫⁻ x, (Metric.thickening r A).indicator 1 x := by
         refine lintegral_mono fun x => ?_

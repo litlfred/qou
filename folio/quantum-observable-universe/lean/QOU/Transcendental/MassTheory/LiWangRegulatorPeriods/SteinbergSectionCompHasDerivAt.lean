@@ -26,7 +26,7 @@ theorem steinbergSection_comp_hasDerivAt {F B : ℂ → ℂ} {w F' : ℂ} (h0 : 
   have hb := branch_eq hB (continuousAt_const.sub hF.continuousAt) h
   have hl : ContinuousAt (fun z => B w + log ((1 - z) / (1 - F w))) (F w) :=
     continuousAt_const.add (((continuousAt_const.sub continuousAt_id).div_const _).clog
-      (by simp only [id]; rw [div_self h1]; exact one_mem_slitPlane))
+      (by (try simp only [Pi.sub_apply, id]); rw [div_self h1]; exact one_mem_slitPlane))
   have hv : B w + log ((1 - F w) / (1 - F w)) = B w := by rw [div_self h1, log_one, add_zero]
   have he : ∀ᶠ z in 𝓝 (F w), exp (B w + log ((1 - z) / (1 - F w))) = 1 - z := by
     filter_upwards [isOpen_ne.mem_nhds (sub_ne_zero.1 h1).symm] with z hz
@@ -36,7 +36,7 @@ theorem steinbergSection_comp_hasDerivAt {F B : ℂ → ℂ} {w F' : ℂ} (h0 : 
   rw [hv] at d
   refine (d.congr_of_eventuallyEq ?_).congr_deriv ?_
   · filter_upwards [hb] with x hx
-    simp only [Function.comp]; rw [hx]
+    simp only [Function.comp, Pi.sub_apply] at hx ⊢; rw [hx]
   · have := two_pi_I_ne; field_simp
 
 end QOU.MassTheory.LiWangRegulatorPeriods

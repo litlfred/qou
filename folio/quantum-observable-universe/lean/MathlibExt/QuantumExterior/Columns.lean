@@ -164,8 +164,9 @@ theorem rowK_colEquiv (c : Fin n → R) (w : ⨂[R] _ : Fin m, QExt q n 1) :
 /-- Every element is the sum of its homogeneous components. -/
 theorem sum_comp {G : Type*} [AddCommMonoid G] (d : Fin m → G) (a : QExt q n m) :
     ∃ A : Finset G, a = ∑ g ∈ A, comp d g a := by
-  refine ⟨(degHom d a : G →₀ QExt q n m).support, ?_⟩
-  let S : AddMonoidAlgebra (QExt q n m) G →ₗ[R] QExt q n m := Finsupp.lsum R fun _ => LinearMap.id
+  refine ⟨(degHom d a).coeff.support, ?_⟩
+  let S : AddMonoidAlgebra (QExt q n m) G →ₗ[R] QExt q n m :=
+    (Finsupp.lsum R fun _ => LinearMap.id) ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv (R := R)).toLinearMap
   have h : S ∘ₗ (degHom d).toLinearMap = LinearMap.id := by
     refine LinearMap.ext fun a => ?_
     have ha : a ∈ Submodule.span R {a : QExt q n m | ∃ (K : ℕ) (g : Fin K → _), a = letters q g} := by

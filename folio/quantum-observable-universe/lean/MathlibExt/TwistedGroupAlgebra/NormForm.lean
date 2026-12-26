@@ -1,6 +1,9 @@
 import MathlibExt.TwistedGroupAlgebra.Alternative
 import MathlibExt.TwistedGroupAlgebra.Simple
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # When a twisted group algebra is a composition algebra
 
@@ -47,7 +50,7 @@ theorem diagForm_add_right (a b b' : TwistedGroupAlgebra F) :
   Finsupp.sum_zero_index
 
 @[simp] theorem diagForm_zero_right (a : TwistedGroupAlgebra F) : diagForm F w a 0 = 0 :=
-  (Finsupp.sum_congr fun x _ => by simp).trans Finsupp.sum_zero
+  Finset.sum_eq_zero fun x _ => by simp
 
 theorem diagForm_of_left (x : G) (r : R) (b : TwistedGroupAlgebra F) :
     diagForm F w (of F x r) b = w x * r * b x := Finsupp.sum_single_index (by simp)

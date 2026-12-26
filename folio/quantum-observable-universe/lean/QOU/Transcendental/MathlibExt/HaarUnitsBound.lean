@@ -36,7 +36,7 @@ theorem setLIntegral_le (hd : ∀ g : Aˣ, |LinearMap.det (LinearMap.mulRight �
     by_cases hg : g⁻¹ ∈ S
     swap
     · rw [indicator_of_notMem hg]
-      exact zero_le _
+      exact zero_le
     have hg₁ : modulus ℝ g⁻¹ = (modulus ℝ g)⁻¹ := by
       refine eq_inv_of_mul_eq_one_left ?_
       rw [← modulus_mul, inv_mul_cancel, modulus, Units.val_one, LinearMap.mulLeft_one,
@@ -50,7 +50,7 @@ theorem setLIntegral_le (hd : ∀ g : Aˣ, |LinearMap.det (LinearMap.mulRight �
     · rw [indicator_of_mem hg]
       exact mul_le_mul_left (ENNReal.ofReal_le_ofReal hg) _
     · rw [indicator_of_notMem hg, mul_zero]
-      exact zero_le _
+      exact zero_le
   rw [← lintegral_indicator hS, ← lintegral_inv_eq_self]
   refine (lintegral_mono h₁).trans ((lintegral_withDensity_le_lintegral_mul _ hmod _).trans
     ((lintegral_mono h₃).trans ?_))

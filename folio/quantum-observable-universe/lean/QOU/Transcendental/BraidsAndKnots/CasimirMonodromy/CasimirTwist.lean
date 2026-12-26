@@ -45,7 +45,7 @@ with `σ_j` multiplied by `exp(−2πi κ (x_jj + x_{j+1,j+1}))`. -/
 theorem casimir_twist (hx : GLRelations x) (κ : ℂ) :
     ∃ G : Aˣ, ∀ j : Fin m,
       (((casimirBraided hx).addWeights (titsResidues_weights hx _)).monodromyRep κ (σ j) : A) =
-        G * ((casimirBraided hx).monodromyRep κ (σ j) * NormedSpace.exp ℂ ((2 * Real.pi * I * κ) •
+        G * ((casimirBraided hx).monodromyRep κ (σ j) * NormedSpace.exp ((2 * Real.pi * I * κ) •
           (-x j.castSucc j.castSucc + -x j.succ j.succ))) * ↑G⁻¹ :=
   ((casimirBraided hx).monodromyRep_addWeights_σ κ (titsResidues_weights hx _)).imp fun _ h => h.2
 

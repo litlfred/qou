@@ -55,7 +55,7 @@ lemma rkF_lt {x : Pr m} (h : SW A B x) : rkF A B x < m := by
     refine ⟨fun e => ?_, fun e => ?_⟩
     · rw [pq_snd x r (Or.inr e)] at hr; exact lt_irrefl _ hr
     · rw [pq_snd x r (Or.inl e)] at hr; exact lt_irrefl _ hr
-  have := card_le_card hsub
+  have := Finset.card_le_card hsub
   rw [card_erase_of_mem (by simp [Ne.symm h.ne]), card_erase_of_mem (Finset.mem_univ _), card_univ,
     Fintype.card_fin] at this
   have : 1 ≤ m := by

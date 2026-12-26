@@ -28,6 +28,8 @@ open ExpBraid MvPolynomial
 
 noncomputable section
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {k : Type*} [CommRing k] {N m : ℕ}
 
 /-! ## The stabilizer -/

@@ -17,6 +17,6 @@ open scoped InnerProductSpace
 variable {𝕜 : Type*} [RCLike 𝕜] {N : ℕ}
 
 theorem norm_stdVec {k : ℕ} (hk : k < N) : ‖stdVec 𝕜 N k‖ = 1 := by
-  rw [stdVec, dif_pos hk, EuclideanSpace.norm_single, norm_one]
+  rw [stdVec, dif_pos hk, PiLp.norm_single, norm_one]
 
 end MathlibExt.GramCoordinates

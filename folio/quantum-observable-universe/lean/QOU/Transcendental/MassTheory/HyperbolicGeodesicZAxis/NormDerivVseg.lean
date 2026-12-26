@@ -17,7 +17,7 @@ open scoped ENNReal
 /-- The Euclidean norm of the segment's velocity: `‖γ'(t)‖ = f(t)·|log b − log a|`. -/
 theorem norm_deriv_vseg (a b t : ℝ) :
     ‖deriv (vseg a b) t‖ = heightProfile a b t * |Real.log b - Real.log a| := by
-  rw [deriv_vseg, EuclideanSpace.norm_single, Real.norm_eq_abs, abs_mul,
+  rw [deriv_vseg, PiLp.norm_single, Real.norm_eq_abs, abs_mul,
     abs_of_pos (heightProfile_pos a b t), mul_comm]
 
 end QOU.Archimedean

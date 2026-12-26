@@ -38,7 +38,7 @@ theorem theta_split (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {s : ℂ} (hs : s ≠ 0) 
     unfold pochInf
     symm
     have e := (HasProd.even_mul_odd (f := fun n : ℕ => 1 - y * (r ^ 2) ^ n)
-      (m1.hasProd.congr_fun fun n => by dsimp only; ring) (m2.hasProd.congr_fun fun n => by dsimp only; ring)).tprod_eq
+      (m1.hasProd.congr_fun fun n => by (try dsimp only); ring) (m2.hasProd.congr_fun fun n => by (try dsimp only); ring)).tprod_eq
     exact e.symm
   have hs' : s * (r ^ 2)⁻¹ ≠ 0 := mul_ne_zero hs (inv_ne_zero (pow_ne_zero 2 hr0))
   rw [theta_product (pow_ne_zero 2 hr0) hp hs, theta_product (pow_ne_zero 4 hr0) hq hs, theta_product (pow_ne_zero 4 hr0) hq hs', h2 (r ^ 2 * s), h2 s⁻¹,

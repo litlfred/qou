@@ -424,7 +424,7 @@ def dprj (q c : R) : Tensor R d (d - 1) →ₗ[R] (Fin d → R) where
 
 theorem dinc_eq (q : R) (v : Fin d → R) : dinc q v = ∑ x, v x • coanti q x := by
   funext c
-  rw [sum_apply]; rfl
+  rw [Finset.sum_apply]; rfl
 
 /-- **`V* ⊗ det` is a summand of `V^{⊗(d−1)}`** if `[d−1]!` in `q²` is a unit. -/
 noncomputable def dletterSummand {q qi : R} (hqi : q * qi = 1) {c : R} (hc : c * qfac q (d - 1) = 1) :

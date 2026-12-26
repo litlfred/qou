@@ -98,7 +98,7 @@ theorem gammaTateType_of_isBalanced {m : Monomial} (hl : IsLevel N m) (hb : IsBa
       (fun r => algebraMap ℚ ℂ (OddDistribution.bernoulliOne r))
       ((N / χ.conductor : ℕ) : ZMod N) ≠ 0 := by
     intro χ ho
-    haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero (NeZero.ne N)⟩
+    haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
     rw [OddDistribution.component_bernoulliOne]
     refine mul_ne_zero (Nat.cast_ne_zero.mpr (card_ne_zero_of_mem (a := 1) (by simp))) fun h => ?_
     have hψ := OddDistribution.isPrimitive_inv χ.primitiveCharacter_isPrimitive

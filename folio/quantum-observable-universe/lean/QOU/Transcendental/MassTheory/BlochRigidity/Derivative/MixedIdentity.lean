@@ -40,13 +40,13 @@ theorem mixed_identity {φ : ℂ → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) �
   obtain ⟨a0, a1, b0, b1, c0, c1⟩ := args_ne hx0 hx1 hy0 hy1 hxy
   -- holomorphic derivatives in `x`
   have g1 : HasDerivAt (fun x => y / x) (-y / x ^ 2) x := by
-    convert (hasDerivAt_const x y).div (hasDerivAt_id x) hx0 using 1
+    convert (hasDerivAt_const x y).fun_div (hasDerivAt_id' x) hx0 using 1
     simp
   have g5 : HasDerivAt (fun x => (1 - x) / (1 - y)) (-1 / (1 - y)) x := by
-    convert ((hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_id x)).div_const (1 - y) using 1
+    convert ((hasDerivAt_const x (1 : ℂ)).fun_sub (hasDerivAt_id' x)).div_const (1 - y) using 1
     simp
   have g4 : HasDerivAt (fun x => y / x * ((1 - x) / (1 - y))) (-y / (x ^ 2 * (1 - y))) x := by
-    convert g1.mul g5 using 1
+    convert g1.fun_mul g5 using 1
     field_simp
     ring
   have k1 : HasDerivAt (fun x : ℂ => 1 / x) _ x := (hasDerivAt_const x (1 : ℂ)).div

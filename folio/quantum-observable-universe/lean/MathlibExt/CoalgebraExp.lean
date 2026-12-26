@@ -198,14 +198,12 @@ theorem injective_of_primitive [Module.Flat k D] {F : ℕ → Submodule k C}
     have hLt : L (ι t) ∈ F n := by
       have : ∀ t, L (ι t) ∈ F n := fun t => by
         induction t with
-        | zero => rw [map_zero, map_zero]; exact zero_mem _
         | add s t hs ht => rw [map_add, map_add]; exact add_mem hs ht
         | tmul a b => simpa [L, ι] using (F n).smul_mem _ b.2
       exact this t
     have hRt : R (ι t) ∈ F n := by
       have : ∀ t, R (ι t) ∈ F n := fun t => by
         induction t with
-        | zero => rw [map_zero, map_zero]; exact zero_mem _
         | add s t hs ht => rw [map_add, map_add]; exact add_mem hs ht
         | tmul a b => simpa [R, ι] using (F n).smul_mem _ a.2
       exact this t

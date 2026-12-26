@@ -42,7 +42,7 @@ theorem den_four (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {x : ℂ} (hx : x ≠ 0) :
     have m2 := MathlibExt.QPochhammerTheta.qPochInf_multipliable (r ^ 4 * y) hq8
     unfold pochInf
     exact (HasProd.even_mul_odd (f := fun n : ℕ => 1 - y * (r ^ 4) ^ n)
-      (m1.hasProd.congr_fun fun n => by dsimp only; ring) (m2.hasProd.congr_fun fun n => by dsimp only; ring)).tprod_eq
+      (m1.hasProd.congr_fun fun n => by (try dsimp only); ring) (m2.hasProd.congr_fun fun n => by (try dsimp only); ring)).tprod_eq
   have k := mul_inv_cancel₀ hr0
   have ki := mul_inv_cancel₀ hx
   have p1 : pochInf (r ^ 4) (r ^ 4 * (x * r)) * pochInf (r ^ 4) (r ^ 4 * -(x * r)) *

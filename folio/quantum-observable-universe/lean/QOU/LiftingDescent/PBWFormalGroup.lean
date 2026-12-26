@@ -74,7 +74,7 @@ variable {R : Type*} [CommRing R] {I : Type*} [DecidableEq I] [LinearOrder I] [F
   (hshort : ∀ i (x y o : ℕ+), (b i).repr (b i (some x) * b i (some y)) (some o) ≠ 0 →
     wtL i o ≤ wtL i x + wtL i y)
   (hmono : ∀ a c : Σ _ : I, ℕ+, c.1 < a.1 → rank c < rank a)
-  (hπwt : ∀ a c : Σ _ : I, ℕ+, c.1 < a.1 → ∀ p ∈ (π a c).support,
+  (hπwt : ∀ a c : Σ _ : I, ℕ+, c.1 < a.1 → ∀ p ∈ (π a c).coeff.support,
     wsum (splayWt wtL) (FreeMonoid.toList p) < splayWt wtL a + splayWt wtL c)
   (hb1 : ∀ i, b i none = 1)
   (hcomul : ∀ i n, Coalgebra.comul (R := R) (b i (optOf n)) =

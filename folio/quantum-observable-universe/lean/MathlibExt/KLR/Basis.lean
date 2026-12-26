@@ -10,6 +10,9 @@ import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.SetTheory.Cardinal.Order
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The basis theorem for the Khovanov–Lauda–Rouquier algebras
 
@@ -534,7 +537,7 @@ theorem exists_isRed (w : Perm (Fin n)) : ∃ L, IsRed n L ∧ wordPerm n L = w 
   obtain _ | N := n
   · exact ⟨[], ⟨by simp, by simp⟩, Subsingleton.elim _ _⟩
   · obtain ⟨L, hL, h⟩ :=
-      (QOU.Hecke.SymmetricCoxeter.permCoxeterSystem N).exists_reduced_word' w
+      (QOU.Hecke.SymmetricCoxeter.permCoxeterSystem N).exists_isReduced w
     exact ⟨L.map Fin.val, (isRed_map_val L).2 hL, by rw [wordPerm_map_val, h]⟩
 
 end BasisTheorem

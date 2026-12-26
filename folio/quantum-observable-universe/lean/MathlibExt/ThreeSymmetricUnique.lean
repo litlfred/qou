@@ -28,6 +28,8 @@ is Schur's lemma, because the three parts are irreducible and inequivalent for t
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {s : M →ₗ[R] M} {b : M →ₗ[R] M →ₗ[R] M} {g g' : LinearMap.BilinForm R M}
 
