@@ -25,7 +25,7 @@
     "matrix-coefficients",
     "quantum-group"
   ],
-  "leanRef": "qou:Coproduct.oqSU2_coprod_unique",
+  "leanRef": "qou:Coproduct.matrix_coefficient_coproducts",
   "text": "matrix-coefficient-coproducts.md",
   "provenance": "authored"
 }

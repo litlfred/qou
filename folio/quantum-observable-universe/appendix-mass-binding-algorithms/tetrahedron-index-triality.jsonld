@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-triality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetrahedron-index-triality",
+  "kind": "proposition",
+  "title": "The threefold symmetry of the tetrahedron index",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedron-index-triality"
+  ],
+  "cites": [
+    "references/garoufalidis2012",
+    "references/dimofte-gaiotto-gukov2013"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "q-series",
+    "triality",
+    "stokes"
+  ],
+  "leanRef": "qou:QOU.QBeta.TetIndexTriality.triality_holds",
+  "text": "tetrahedron-index-triality.md",
+  "provenance": "authored"
+}
