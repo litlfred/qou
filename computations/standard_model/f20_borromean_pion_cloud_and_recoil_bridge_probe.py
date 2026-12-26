@@ -2,18 +2,22 @@
 """
 f20_borromean_pion_cloud_and_recoil_bridge_probe.py — Derivation Attack on Free Factor F20 (delta G_MEC)
 
-Status (tier-1 remedy #1, owner ruling 2026-12-25): F20 is Selected. R_Bor is chosen over the
-classical R_4 arms by comparison with the CODATA-required delta G (mu_p/mu_n): the R_4 arms
-fall -10.9% to -15.8% below it. There is no structural argument for the choice, so the output
-is not "zero-fit": the radius choice was made against measurement.
+Status (owner card 2026-12-26, "Relabel as conditional on N47"; supersedes the 2026-12-25
+"Selected" label): F20 is Conditional. The classical R_4 arms are excluded by the FCC packing
+ceiling eta_bag <= pi/(3 sqrt 2), conditional on named choice N47 (d = 3/2 lbar_pi, through its
+R_Bor-free mechanisms B/C) and the MIT 1s_{1/2} bag profile: R_4 bags overpack at every spacing in
+the R_Bor-free N47 bracket [1.4208, 1.5764] (audit docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md,
+Lean QOU.Nuclear.F20MicroscopicAxialChargeAndBorromeanRadiusBridge). R_Bor is the remaining arm; it is
+not derived. The R_4 arms also fall -10.9% to -15.8% below the CODATA-required delta G, but that
+comparison no longer decides the choice.
 
 Certified 110-dps working / 85-dps output python-flint (`flint.arb` + certified `flint.acb.integral`)
 + independent 110-dps `mpmath` (`with mp.workdps(110):`, zero global precision mutation, zero library quadrature)
 + exact 64-dimensional 3-quark SU(6) SymPy verification backing pure Stage-T2 Lean 4 module:
   `folio/quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean`
 
-Derivation (no tuned continuous parameter; the R_Bor-vs-R_4 radius choice is a selection
-against the CODATA-required delta G, see the status note above):
+Derivation (no tuned continuous parameter; R_4 is excluded by the FCC packing ceiling,
+conditional on N47 and the MIT 1s profile, see the status note above):
   1. Exact 3-quark SU(6) 2-body (i != j) intermediate-state decomposition into N(939), Delta(1232),
      and mixed-symmetry N*(70-plet):
        - Pion-in-flight 2-body weights (normalized to N-only 100/9): +2/3 (N) + 16/75 (Delta) - 4/25 (70-plet) = 18/25.
@@ -35,8 +39,7 @@ against the CODATA-required delta G, see the status note above):
      magnetic moments, and Coleman-Glashow octet breaking.
 
 The CODATA 2022 and PDG 2024 values are stored in `comparison_boundary_experimental`; no
-number is computed from them, but the CODATA-required delta G decides which cavity radius
-(R_Bor) the canonical arm uses (selection by measurement, F20 Selected).
+number is computed from them, and they no longer decide the cavity radius (F20 Conditional on N47).
 """
 from __future__ import annotations
 
@@ -67,6 +70,14 @@ import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 FLINT_DPS = 110
+
+# Owner card 2026-12-26 ("Relabel as conditional on N47"): why R_4 is dropped.
+F20_RADIUS_STATUS = (
+    "conditional on named choice N47 (spacing d = 3/2 lbar_pi via its R_Bor-free mechanisms B/C) and "
+    "the MIT 1s_{1/2} bag profile, R_4 is excluded by the FCC packing ceiling (its bags overpack at "
+    "every d in the R_Bor-free N47 bracket [1.4208, 1.5764]; "
+    "docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md); R_Bor is the remaining arm, not derived"
+)
 OUT_DPS = 85
 flint.ctx.dps = FLINT_DPS
 
@@ -633,8 +644,8 @@ def main() -> None:
         engine="python-flint",
         output_dir=THIS.parent,
     ).set_description(
-        "Derivation attack on Free Factor F20 (delta G_MEC), F20 Selected: R_Bor chosen over R_4 against the "
-        "CODATA-required delta G (tier-1 remedy #1, 2026-12-25). Exact 3-quark "
+        "Derivation attack on Free Factor F20 (delta G_MEC), F20 Conditional on N47: R_4 excluded by the FCC "
+        "packing ceiling, R_Bor the remaining arm (owner card 2026-12-26). Exact 3-quark "
         "SU(6) 3-channel (N + Delta(1232) + 70-plet) 2-body pion-in-flight + Peierls-Yoccoz CM-recoil "
         "on QOU's Borromean cavity (110/85-dps FLINT + independent Euler-Maclaurin mpmath cross-check)"
     )
@@ -687,11 +698,10 @@ def main() -> None:
             "work_dps": FLINT_DPS,
             "out_dps": OUT_DPS,
             "fitted_parameters": 0,
-            "selected": "R_Bor chosen over R_4 against the CODATA delta G",
+            "selected": "R_4 excluded by the FCC packing ceiling (conditional on N47 and the MIT 1s profile); R_Bor is the remaining arm",
             "selection_status": (
-                "F20 Selected (owner ruling 2026-12-25): no continuous parameter is tuned, but the cavity radius "
-                "R_Bor is chosen over the R_4 arms because the R_4 arms fall -10.9% to -15.8% below the "
-                "CODATA-required delta G; there is no structural argument for the choice."
+                "F20 Conditional (owner card 2026-12-26, supersedes the 2026-12-25 Selected label): no continuous "
+                "parameter is tuned; " + F20_RADIUS_STATUS + "."
             ),
             "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean",
             "upstream_qou_witnesses": [
@@ -715,9 +725,7 @@ def main() -> None:
         "canonical_borromean_derivation_85dps": {
             "arm_id": "R_Bor_mq_Mp_over_3_fpi_hbar_q",
             "selection_rationale": (
-                "R_Bor = 4 G_q(q_0) bar_lambda_p is chosen over classical q->1 R_4 against the CODATA-required "
-                "delta G (all 4 R_4 arms fall -10.9% to -15.8% low once Delta(1232) + CM recoil are included): "
-                "a selection by measurement (F20 Selected), not a structural argument; "
+                "R_Bor = 4 G_q(q_0) bar_lambda_p is the remaining arm: " + F20_RADIUS_STATUS + "; "
                 "m_q = M_p/3 enforces exact 3-strand partition 3 m_q = M_p and 4 mu_S = 1 + Q_A; "
                 "f_pi = hbar_{q_0} M_p is QOU's canonical chiral decay constant."
             ),
