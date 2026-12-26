@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-26T01:10:19Z
+updated_at: 2026-12-26T02:09:21Z
 parent: qou-ncxf
 ---
 
@@ -124,3 +124,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-22 (illustrations thread): pass 21 claimed, offset 420.
 - 2026-12-22 pass 21 done: PR #17287 (issue #17286), cumulative 425/881, Lean G11 A2 T5 W2. Verified: P08 t=0 specialisation, P04 conjugate-pair choice, P07 depth vs weight, P16 one-line proof. Next: pass 22 from offset 470.
 - 2026-12-26 (proof-sketches thread): pass 22 claimed, offset 470.
+- 2026-12-26 pass 22 done (proof-sketches thread): 20 blocks via --unaudited (population 1,099; offset 470 had only 4 fresh), cumulative 445/1099. Lean G20. Verified: P01 exceptional-algebras uses 6,30 invertible without hypothesis; P08 Čech "contractible" must be augmented; P15 figure-eight δ/2 vs ±δ∏ζ^f; P16 Borromean 8G consistent. PR #19597. Next: pass 23 with --unaudited.
