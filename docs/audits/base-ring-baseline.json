@@ -921,9 +921,6 @@
   "QOU/Confinement/OneSidedWeakVertex.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
-   "field-class": 2
-  },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1
   },
