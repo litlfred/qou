@@ -39,6 +39,10 @@ Strict anti-fit & honesty contract:
   - `fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`.
   - `N28` remains honestly OPEN (continuum central-metric soldering premise isolated in `§3b-cond`).
   - All external measurements strictly isolated in `comparison_boundary_experimental`.
+
+Measured inputs: the physical suppression factors use the measured pion mass (CAL-3), the
+CODATA Planck length, the Planck 2018 Hubble radius and the observing frequencies of
+GW170817, LISA and PTA. The dimensionless dispersion coefficients use none of these.
 """
 from __future__ import annotations
 
@@ -695,6 +699,11 @@ def main() -> None:
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     if not args.no_write_witness:
+        wb.add_caveat(
+            "Measured inputs: the physical suppression factors use the measured pion mass (CAL-3), "
+            "the CODATA Planck length, the Planck 2018 Hubble radius and the observing frequencies of "
+            "GW170817, LISA and PTA. The dimensionless dispersion coefficients use none of these."
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(fl["q0"], OUT_DPS)})
         print(f"Wrote witness: {out_path}")
 

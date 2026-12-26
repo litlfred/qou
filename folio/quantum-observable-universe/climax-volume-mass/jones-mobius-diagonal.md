@@ -14,7 +14,7 @@ $$
 $$
   C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)).
 $$
-*A raw Markov trace depends on the braid, not only on its closure. With the writhe $e$ and strand count $n$ of $\beta_K$, the normalisation of [the Markov pair](#prop:markov-pair-z2) turns $C(\varrho)$ into the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
+*A raw Markov trace depends on the braid, not only on its closure. Let the values lie in a commutative ring $R$ in which $q$ and $[2]_q = q + q^{-1}$ are units and $q - q^{-1}$ is not a zero divisor, the hypotheses of the [Jones–Markov trace](#thm:jones-markov-trace). With the writhe $e$ (the exponent sum) and strand count $n$ of $\beta_K$, the normalisation of [the Markov pair](#prop:markov-pair-z2) turns $C(\varrho)$ into the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
 $$
   q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) \;=\; J_K(q).
 $$
