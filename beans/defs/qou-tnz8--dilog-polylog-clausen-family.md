@@ -32,3 +32,6 @@ PR #17722 merged 2026-12-22 23:52Z (slices 1-2, debt 2054 -> 2012). Remaining sl
 
 ## 2026-12-26 21:35Z claimed
 Claimed by 'Work the backlog, lane 1 of 3' (restart after litlfred 21:15Z).
+
+## 2026-12-26 — claimed by lane 1
+Thread "Work the backlog, lane 1 of 3 (evening)", session session_01Qmmkt4qaJYpd5vfkXzZ8Sg. Scope: the dilogarithm and Clausen modules (DilogarithmArchimedeanLimit 9, DilogReflection 4, ComplexDilogarithm 4, ClausenFunctionMathlibFiller 4, DilogPartB*, ComplexDilogarithmSlit, ComplexRogersDilog). Bloch–Wigner modules left to c6tz and eao2.
