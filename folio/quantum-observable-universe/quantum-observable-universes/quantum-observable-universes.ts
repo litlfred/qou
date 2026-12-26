@@ -640,6 +640,8 @@ export default chapter({
         "q-dilogarithm-exists-proof",
         "five-term-not-rank-one",
         "five-term-not-rank-one-proof",
+        "formal-q-exponential-psi",
+        "formal-q-exponential-psi-proof",
         "dilog-pentagon-is-associator",
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",

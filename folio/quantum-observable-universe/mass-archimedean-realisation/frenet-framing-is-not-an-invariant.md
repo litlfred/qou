@@ -44,7 +44,7 @@ families. The factorisation is exact, and the algebra (the cross product of
 velocity and acceleration, the inflection criterion, the three inflection
 radii, the inflection parameters and their injectivity) is proved.
 
-**What this closes**
+**Questions closed**
 
 Even the integer half of Călugăreanu is a property of the *curve*: the Frenet
 framing is a framing of the embedding, discontinuous across an inflection, not
