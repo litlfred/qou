@@ -365,6 +365,13 @@ def main() -> int:
     m3_seesaw_eV = mp.mpf(seesaw_by_id["LR_k14_ribbon_q0_mtau_tree_no_RG"]["m3_meV"]) / mp.mpf("1000")
     dm31_seesaw_eV2 = m3_seesaw_eV ** 2
 
+    # The same seesaw scale with the Standard Model running from M_R to M_Z included (preregistered headline arm R1:
+    # one loop, quartic coupling running, Dirac Yukawa fixed at M_R). The splitting ratio F3 runs by less than 1e-4.
+    run_w = json.loads((_ROOT / "computations/probes/neutrino_scale_running/out.json").read_text("utf-8"))
+    run_row = run_w["variants"]["one_loop_lambda_running"]
+    dm31_run_eV2 = (mp.mpf(run_row["R1"]["m3_meV"]) / 1000) ** 2
+    dm21_run_eV2 = f3_markov_mp * mp.mpf(run_row["dm21_over_dm31_factor"]) * dm31_run_eV2
+
     mass_anchors = [
         {
             "anchor_id": "QOU_F3_markov_x_NuFIT60_dm31",
@@ -377,6 +384,12 @@ def main() -> int:
             "dm31_NO_eV2": dm31_seesaw_eV2,
             "dm32_IO_abs_eV2": dm31_seesaw_eV2,
             "dm21_eV2": f3_markov_mp * dm31_seesaw_eV2,
+        },
+        {
+            "anchor_id": "QOU_seesaw_LR_k14_SM_running_x_F3_markov",
+            "dm31_NO_eV2": dm31_run_eV2,
+            "dm32_IO_abs_eV2": dm31_run_eV2,
+            "dm21_eV2": dm21_run_eV2,
         },
     ]
 

@@ -1,0 +1,13 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:pair-approach-riccati-law",
+  title: "The approach phase of a vortex pair is an exact Riccati flow",
+  lean: { ref: "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form" },
+  proofs: ["prf:pair-approach-riccati-law"],
+  uses: ["rem:townsend-biot-savart-strain", "prop:enstrophy-step-bounds", "rem:crow-approach-amplification"],
+  tags: ["vortex-pair", "riccati", "biot-savart"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-r6wy). Lean, sorry-free: `pair_phase1_riccati` (`d2_mul_Om_invariant`, `Om_closed_form`, `one_div_Om_sub`, `Om_mono`, `discrete_riccati_lower`, `Om_hits_every_level`, `overlap_at_small_separation`), `surreal_enstrophy_finite_modes.overlap_race_strict`. Lean states (d) for W = V^2 with the time rescaled so that r = 1, which also covers a circulation that varies in time." },
+  ],
+});
