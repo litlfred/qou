@@ -31,3 +31,7 @@ Library modules in topic `QOU.EightfoldWay` with no block in the paper: 59 need 
 - Group 15 (one remark on PivotSplitOrder) waits on an owner card.
 - The pass over modules the paper cites is finished. DressedMassFromSubstrateSplit needs no block (flavor-dressed-mass-from-substrate-split states it).
 - Next: sorting the ~80 modules the paper never mentions.
+
+## 2026-12-26T14:02Z (thread "Write paper blocks for the physics clusters")
+
+Physics clusters 8 to 11 are merged: PRs #19761, #19762, #19795, #19797. The Lean fixes found on the way are merged as #19794. The other clusters are with the thread "Derive why flavour picks conductor 7".
