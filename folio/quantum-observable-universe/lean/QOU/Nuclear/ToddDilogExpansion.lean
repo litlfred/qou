@@ -36,7 +36,7 @@ import Mathlib.Tactic
    field this is the former `[Field A] [CharZero A]` statement):**
    Retains the normalized series `hbarLogPochCoeff A m = m⁻² · Todd(mħ)` (with `m⁻¹` the image of
    `(m : ℚ)⁻¹`) and double-series expansion
-   `ħ · log (x; e^{−ħ})_∞ = Σ_{n ≥ 0} (B'_n / n!) · ħⁿ · Li_{2−n}(x)` (`hbarLogPoch_eq_todd_expansion`).
+   `−ħ · log (x; e^{−ħ})_∞ = Σ_{n ≥ 0} (B'_n / n!) · ħⁿ · Li_{2−n}(x)` (`hbarLogPoch_eq_todd_expansion`).
 
 Audit: `/mnt/project-files/qou-categorify-audit/analytic-steps-ranked-2026-11-15.md`, item 11; bean `qou-vipn`.
 -/
@@ -67,7 +67,7 @@ theorem isToddSeq_zero {R : Type*} [CommRing R] {b : ℕ → R} (hb : IsToddSeq 
 
 variable {R : Type*} [CommRing R] {I : Ideal R} (hI : DividedPowers I)
 
-/-- **`m²`-cleared divided-power `xᵐ` coefficient** of `ħ · log (x; e^{−ħ})_∞` over `[CommRing R]`:
+/-- **`m²`-cleared divided-power `xᵐ` coefficient** of `−ħ · log (x; e^{−ħ})_∞` over `[CommRing R]`:
 `toddPochClearedDP hI b ħ m = ∑_{n ≥ 0} b_n γ_n(m ħ) Xⁿ`, with zero `1/n!` and zero `1/m²`. -/
 noncomputable def toddPochClearedDP (b : ℕ → R) (ħ : R) (m : ℕ) : PowerSeries R :=
   DividedPowers.dpSeries hI b ((m : R) * ħ)
@@ -159,7 +159,7 @@ theorem todd_mul_one_sub_exp_neg : todd A * (1 - evalNegHom (exp A)) = X := by
 /-- `1 − e^{−mħ}`, i.e. `1 − qᵐ` at `q = e^{−ħ}`. -/
 noncomputable def oneSubQPow (m : ℕ) : PowerSeries A := 1 - rescale (m : A) (evalNegHom (exp A))
 
-/-- **The `xᵐ` coefficient of `ħ · log (x; e^{−ħ})_∞`**, i.e. `ħ/(m(1 − e^{−mħ}))`, as
+/-- **The `xᵐ` coefficient of `−ħ · log (x; e^{−ħ})_∞`**, i.e. `ħ/(m(1 − e^{−mħ}))`, as
 `m⁻² · Todd(mħ)` (`m⁻¹ := algebraMap ℚ A (m⁻¹)`). -/
 noncomputable def hbarLogPochCoeff (m : ℕ) : PowerSeries A :=
   C (algebraMap ℚ A ((m : ℚ)⁻¹) ^ 2) * rescale (m : A) (todd A)
@@ -234,11 +234,11 @@ theorem coeff_hbarLogPochCoeff (m n : ℕ) :
   congr 1
   ring
 
-/-- `ħ · log (x; e^{−ħ})_∞` as a power series in `x` with coefficients in `A⟦ħ⟧`. -/
+/-- `−ħ · log (x; e^{−ħ})_∞` as a power series in `x` with coefficients in `A⟦ħ⟧`. -/
 noncomputable def hbarLogPoch : PowerSeries (PowerSeries A) := mk (hbarLogPochCoeff A)
 
 /-- **The Todd expansion**, coefficient by coefficient:
-`ħ · log (x; e^{−ħ})_∞ = Σ_n (B'_n/n!) ħⁿ Li_{2−n}(x)`. -/
+`−ħ · log (x; e^{−ħ})_∞ = Σ_n (B'_n/n!) ħⁿ Li_{2−n}(x)`. -/
 theorem hbarLogPoch_eq_todd_expansion :
     hbarLogPoch A = mk fun m => mk fun n =>
       algebraMap ℚ A (bernoulli' n / n.factorial) * coeff m (polylogNeg A n) := by
