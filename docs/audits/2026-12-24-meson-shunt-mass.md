@@ -120,6 +120,43 @@ Neither column is constant. This holds for any label that acts on its own strand
 two readings the generation has to be seen through the crossings of the quark with the other constituents, or the mass has to be read
 by another operator. The paper does not yet give either one, and none is added here.
 
+## 0e. The generation seen through the quark's crossings (2026-12-26)
+
+Here the partner of the quark is another constituent, and not a closed extra strand. This is a study: for the meson it changes the
+kaon's word, against the ruling of 2026-12-14. The operator is read by closing the braid, `<P> = tr_q(β P) / tr_q(β)`, a candidate
+of the first-principles thread that is not adopted (`chain.md`, section 5c).
+
+**Meson.** The only other constituent is the antiquark, so the word is `σ_0^(2g)`. Lean:
+`QOU/EightfoldWay/GenerationCrossingClosure.lean`, sorry-free. Let the operator be `f(2)` on spin 1 and `f(0)` on spin 0, with `q` and
+`-q⁻¹` the values of `σ_0`.
+
+| Result | Lean |
+|---|---|
+| `<P>_g = f(0) + w_g (f(2) - f(0))`, `w_g = [3] / ([3] + q^(-4g))` | `closure`, `value_eq` (for `f(0) = 0`) |
+| For `P`: `f(0) = 0`, `f(2) = [2] h²`. As `q → 1`, `w_g → 3/4` for every `g`, so all generations agree there. As `g` grows, `w_g → 1` for `q > 1` and `w_g → 0` for `0 < q < 1` | by hand |
+| Kaon to pion, two twists to one: `([3] + q⁻⁴) / ([3] + q⁻⁸)`, above 1 and below `4/3` for every `q > 1`, for every braid-commuting operator with `f(0) = 0` | `one_lt_two`, `two_to_one_lt` |
+| `1/w_g - 1` is geometric in `g` | `quotient_geometric` |
+
+The value depends only on the number of twists. It cannot tell which strand carries the generation.
+
+**Baryon.** The word of the first generation is `V³`, `V = σ_0 σ_1⁻¹`, with pairwise linking zero, so the label can add only `g - 1` twists.
+There are at least two places for them, and they differ. Exact computer algebra, not Lean, with `<P> = f(1) + w (f(3) - f(1))`:
+
+| Word | `w` at `g = 2` | `<P>` over the `g = 1` value, at `q₀` |
+|---|---|---|
+| `σ_0^(2(g-1)) V³` | `-q⁸ / (q¹² - 3q¹⁰ + 2q⁸ - 3q⁶ + 3q⁴ - 3q² + 1)` | 1.063 |
+| `σ_1^(2(g-1)) V³` | `q² / (q² + 1)` | 1.061 |
+
+All have `w = 1/2` at `q = 1`, so here too the ratios tend to 1.
+
+**What this settles.** If the word enters linearly and only `g` changes, three generations satisfy `M_3 + M_1 = (q² + q⁻²) M_2` for any
+operator (tau thread, `NaturalOperatorGeneration.lean`, branch `claude/project-thread-oa7gqf`). The closure value escapes this relation, being a
+quotient, but at `q₀` its kaon-to-pion ratio is 1.065 against the measured 3.54, and the bound `4/3` holds for every `q > 1`.
+
+**Not given by the paper:** how the labels `a`, `b` of the two strands combine into one number of twists (`a + b - 1`, `max(a, b)` and `a b`
+all give 1 for the pion and 2 for the kaon), which partner a strange quark twists with in a baryon, and that the energy is the closure
+value. None is chosen here.
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.
