@@ -33,9 +33,9 @@ transcendental boundary (zero `Real.*` imports, matching
    (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`):**
    Strict instability `0 < s²` holds iff `aMut` and `bMut` have the same strict
    sign; the modal plane slope satisfies `(s / aMut)² = bMut / aMut`; and under
-   the circulation-free strain-race scaling `(d²_strain)³ = d₀² · V₁,₀²`,
-   `(d₀² / d²_strain)³ = (d₀² / V₁,₀)²`, converting half-integer `d₀² / d²_ov`
-   powers into one-third `d₀² / V₁,₀` powers without transcendental logarithms.
+   the circulation-free strain-race scaling `(d²_strain)² = d₀² · V₁,₀`,
+   `(d₀² / d²_strain)² = d₀² / V₁,₀`, converting half-integer `d₀² / d²_ov`
+   powers into one-quarter `d₀² / V₁,₀` powers without transcendental logarithms.
 3. **Uniform viscous engagement cap (`PairViscousRace` bridge):**
    Taking the earlier engagement `d²_eng = max d²_strain d²_visc` caps the
    separation-shrinkage ratio `d₀² / d²_eng ≤ (r + 4ν) / (4ν)` uniformly across
@@ -131,35 +131,35 @@ theorem crow_inclination_tan_sq (aMut bMut s : K)
   rw [div_pow, hs]
   field_simp
 
-/-- Circulation-free strain-race cube-square conversion: when the strain-race
-engagement separation `d2Strain` satisfies `d2Strain³ = d0sq · v10²`, the
-cubed separation-shrinkage ratio `(d0sq / d2Strain)³` equals `(d0sq / v10)²`.
-This is the pure-field identity underlying `(d0sq / d2Strain)^{s*/2} = (d0sq / v10)^{s*/3}`. -/
+/-- Circulation-free strain-race conversion. The squared core radius, stretched at
+the Townsend rate `2α` with `α = Γ/(2πd²)`, keeps `V₁ · d²` constant, so it meets the
+squared separation at `d2Strain² = d0sq · v10`. There the squared
+separation-shrinkage ratio `(d0sq / d2Strain)²` equals `d0sq / v10`.
+This is the pure-field identity underlying `(d0sq / d2Strain)^{s*/2} = (d0sq / v10)^{s*/4}`. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
-theorem strain_overlap_ratio_cubed_eq_core_ratio_sq
+theorem strain_overlap_ratio_sq_eq_core_ratio
     (d0sq d2Strain v10 : K)
     (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 3 = d0sq * v10 ^ 2) :
-    (d0sq / d2Strain) ^ 3 = (d0sq / v10) ^ 2 := by
-  rw [div_pow, div_pow, div_eq_div_iff (pow_ne_zero 3 hd2) (pow_ne_zero 2 hv), hrace]
+    (hrace : d2Strain ^ 2 = d0sq * v10) :
+    (d0sq / d2Strain) ^ 2 = d0sq / v10 := by
+  rw [div_pow, div_eq_div_iff (pow_ne_zero 2 hd2) hv, hrace]
   ring
 
-/-- Polynomial sixth-power law for rational growth rates: if `aLin² = (d0sq / d2Strain)^p`
-along the strain-race overlap `d2Strain³ = d0sq · v10²`, then `aLin⁶ = (d0sq / v10)^(2p)`. -/
+/-- Polynomial fourth-power law for rational growth rates: if `aLin² = (d0sq / d2Strain)^p`
+along the strain-race overlap `d2Strain² = d0sq · v10`, then `aLin⁴ = (d0sq / v10)^p`. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
-theorem crow_strain_power_law_sixth_pow
+theorem crow_strain_power_law_fourth_pow
     (d0sq d2Strain v10 aLin : K) (p : ℕ)
     (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 3 = d0sq * v10 ^ 2)
+    (hrace : d2Strain ^ 2 = d0sq * v10)
     (ha : aLin ^ 2 = (d0sq / d2Strain) ^ p) :
-    aLin ^ 6 = (d0sq / v10) ^ (2 * p) := by
-  have hcube := strain_overlap_ratio_cubed_eq_core_ratio_sq d0sq d2Strain v10 hd2 hv hrace
+    aLin ^ 4 = (d0sq / v10) ^ p := by
+  have hsq := strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hd2 hv hrace
   calc
-    aLin ^ 6 = (aLin ^ 2) ^ 3 := by ring
-    _ = ((d0sq / d2Strain) ^ p) ^ 3 := by rw [ha]
-    _ = ((d0sq / d2Strain) ^ 3) ^ p := by ring
-    _ = ((d0sq / v10) ^ 2) ^ p := by rw [hcube]
-    _ = (d0sq / v10) ^ (2 * p) := by rw [← pow_mul]
+    aLin ^ 4 = (aLin ^ 2) ^ 2 := by ring
+    _ = ((d0sq / d2Strain) ^ p) ^ 2 := by rw [ha]
+    _ = ((d0sq / d2Strain) ^ 2) ^ p := by ring
+    _ = (d0sq / v10) ^ p := by rw [hsq]
 
 end FieldIdentities
 
@@ -233,21 +233,21 @@ theorem shrinkRatio_viscous_cap (d0sq d2Strain a0sq r ν : K)
 
 /-- **Headline Crow dispersion and approach-engagement summary** for
 `rem:crow-approach-amplification`: combines the instability-band sign criterion,
-the strain-race cube-square exponent identity, positivity of the earlier
+the strain-race exponent identity, positivity of the earlier
 engagement separation, and the core-ratio-independent viscous shrinkage cap. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
 -- Ref: [crow1970] Eqs. (26)–(29); [saffman1992] §11.3
 theorem crow_band_and_engage_summary
     (aMut bMut d0sq d2Strain v10 a0sq r ν : K)
     (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 3 = d0sq * v10 ^ 2)
+    (hrace : d2Strain ^ 2 = d0sq * v10)
     (hr : 0 < r) (hν : 0 < ν) (ha0 : 0 ≤ a0sq) (hlt : a0sq < d0sq) :
     (0 < crowGrowthSq aMut bMut ↔ (0 < aMut ∧ 0 < bMut) ∨ (aMut < 0 ∧ bMut < 0)) ∧
-    (d0sq / d2Strain) ^ 3 = (d0sq / v10) ^ 2 ∧
+    (d0sq / d2Strain) ^ 2 = d0sq / v10 ∧
     0 < d2Engage d0sq d2Strain a0sq r ν ∧
     d0sq / d2Engage d0sq d2Strain a0sq r ν ≤ (r + 4 * ν) / (4 * ν) :=
   ⟨crow_unstable_iff_same_sign aMut bMut,
-   strain_overlap_ratio_cubed_eq_core_ratio_sq d0sq d2Strain v10 hd2 hv hrace,
+   strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hd2 hv hrace,
    d2Engage_pos d0sq d2Strain a0sq r ν hr hν ha0 hlt,
    shrinkRatio_viscous_cap d0sq d2Strain a0sq r ν hr hν ha0 hlt⟩
 

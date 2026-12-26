@@ -155,7 +155,7 @@ export default conjecture({
         "Lean footing. (2) The \"$\\Gamma$ growth during collision\" caveat on " +
         "the lock's uniformity is **closed in-model**: reparametrizing by " +
         "consumed circulation eliminates $\\Gamma(t)$ from the phase-plane " +
-        "race, so the overlap cutoff engages at $d^2 = (V_{1,0} d_0)^{2/3} > 0$ " +
+        "race, so the overlap cutoff engages at $d^2 = (V_{1,0} d_0^2)^{1/2} > 0$ " +
         "for every positive circulation history " +
         "(`overlap_at_small_separation`, `pair_phase1_riccati.lean`, PR #5019). " +
         "The surviving lock-uniformity caveat is model-to-PDE fidelity (bean " +

@@ -794,6 +794,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "freedman1994" },
 
   // ── Birman 1974 ───────────────────────────────────────────────
+  { id: "bellingeri2004" },
   { id: "birman1974" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
@@ -1656,6 +1657,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "townsend1951" },
 
   { id: "saffman1992" },
+  { id: "temam1977" },
 
   { id: "crow1970" },
 
