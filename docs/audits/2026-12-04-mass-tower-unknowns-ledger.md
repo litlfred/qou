@@ -1076,3 +1076,14 @@ production keeps it is left to the derived-terms work and the owner's card.
 Also checked: issue 18668 (pair term split into its disconnected and connected parts) was done by PR 18669,
 which reached main through PR 18632. The disconnected (M − 1)Σg part carries the A² growth, and the
 heavy-nucleus gap sits in the bond term and its scale. The issue is now closed.
+
+## N18 and N20 share one premise (2026-12-26)
+
+PR 19844 (`computations/probes/n18_braided_fock_levels/`, preregistered) and the note
+`docs/audits/2026-12-26-n18-n20-one-level-premise.md`. The joint factor ∏(1 + xK_m) that N18's slot clause
+uses, and the product of exterior factors that route 2 of reopened N20 needs, both require that
+distinct levels of a slot exchange by a scalar flip. With the slot module's own braiding the braided
+exclusion algebra of the Verma slot M(−1) allows at most two occupied levels (exact to depth 12), and
+that model is positive too, so the premise is not supplied. With a scalar flip the subset basis and the
+joint factor follow over any commutative ring (Lean on branch `claude/n18-skew-exterior-levels-lean`,
+waiting on the owner's card). No count change: N18 and N20 stay open, now with one shared premise named.
