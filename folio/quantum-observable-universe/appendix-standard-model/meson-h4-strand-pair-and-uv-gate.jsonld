@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-h4-strand-pair-and-uv-gate",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-h4-strand-pair-and-uv-gate",
+  "kind": "proposition",
+  "title": "Stiefel and Schur ratios do not give [3]_q[4]_q; minimal-degree twelve-dimensional channel; endpoint gap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/quantum-observable-universe/blocks/prop-meson-twelve-dim-channels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-meson-h4-strand-pair-and-uv-gate"
+  ],
+  "tags": [
+    "standard-model",
+    "meson",
+    "kaon",
+    "quantum-dimension",
+    "schur-functor",
+    "exclusion",
+    "uv-endpoint"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonH4StrandPairAndUvGate.no_schur3_v4_over_v3_eq_3x4",
+  "text": "meson-h4-strand-pair-and-uv-gate.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-meson-h4-strand-pair-and-uv-gate",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:meson-h4-strand-pair-and-uv-gate",
+  "kind": "proof",
+  "title": "Proof of the Stiefel and Schur exclusions, the minimal-degree channel and the endpoint gap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-h4-strand-pair-and-uv-gate",
+    "papers/quantum-observable-universe/blocks/prop-meson-twelve-dim-channels"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonH4StrandPairAndUvGate.schur3_v4_over_v3_classical_twelve_iff",
+  "text": "meson-h4-strand-pair-and-uv-gate-proof.md",
+  "provenance": "authored"
+}

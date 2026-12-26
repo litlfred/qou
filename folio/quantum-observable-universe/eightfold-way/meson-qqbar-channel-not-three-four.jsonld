@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-qqbar-channel-not-three-four",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-qqbar-channel-not-three-four",
+  "kind": "remark",
+  "title": "No spin channel of a quark–antiquark state has quantum dimension [3]_q[4]_q",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon",
+    "quantum-dimension",
+    "exclusion",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonQQbarChannelNotThreeFour.octet_channel_ne_three_four",
+  "text": "meson-qqbar-channel-not-three-four.md",
+  "provenance": "authored"
+}

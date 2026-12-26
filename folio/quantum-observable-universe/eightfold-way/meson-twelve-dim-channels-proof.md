@@ -1,0 +1,5 @@
+*Item 1.* Since $n \ge 1$, the product $(a+1)(b+1)(a+b+2)$ is at most $24$. It is at least $(a+1)(a+2)$ and at least $(b+1)(b+2)$, so $a \le 3$ and $b \le 3$. A check of the sixteen pairs $(a, b)$ leaves only the five triples listed (`classical_dim_twelve_channels`). No $\mathfrak{sl}_3$ irrep has classical dimension $2$, $4$ or $12$, which is why $n = 1, 3, 6$ do not occur.
+
+*Item 2.* The hypotheses make $[2]_q = q + q^{-1}$ a unit and give $[1]_q = 1$. In each coloured case the product is a rearrangement of $[3]_q[4]_q$ times $[2]_q[2]_q^{-1}$. For $(2, 0, 2)$ and $(2, 2, 0)$ it is $[2]_q \cdot [1]_q[3]_q[4]_q/[2]_q$. For $(4, 1, 0)$ and $(4, 0, 1)$ it is $[4]_q \cdot [2]_q[1]_q[3]_q/[2]_q$. Each equals $[3]_q[4]_q$ (`twelve_channel_qdimR`). The field form follows, since $q - q^{-1} \neq 0$ and $q + q^{-1} \neq 0$ make both units (`twelve_channel_qdim`).
+
+*Item 3.* $\dim_q W_{(0,0)} = [1]_q[1]_q[2]_q/[2]_q = 1$, so the product is $[12]_q$ (`colourless_channel_qdimR`, `colourless_channel_qdim`). The inequality at $q = 2$ is a direct evaluation of the balanced quantum integers in $\mathbb Q$ (`qInt12_ne_qInt34_at_two`). $\square$
