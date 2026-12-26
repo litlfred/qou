@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:11:39.162847Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Statement and Lean agree on content (UqSl3CasimirFundamental.lean casC_fundamental: casX*fundM = m(q^2+qi^2+qi^4); casX_fundamental diag; parts 1-2 in UqSl3QuantumCasimir casX_E1..casX_K2i, casC_comm_*); I checked the part-3 product by hand (m q^2(1+q^-4+q^-6) = m(q^2+q^-2+q^-4)) and the q^{-2/3} rewrite. Fail on req-narrative-proof-exposition: uqsl3-colour-casimir-proof.md is a list of Lean declaration names ('written as an explicit two-sided combination of relators ... multipliers are in the Lean source') with no human argument for why X is twisted-central or why XM is central. Lean compile pending (overlay)."
+      },
+      {
+        "field_hash": {
+          "md": "3b7b964f30ab",
+          "ts": "d6953428ccb7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.612993Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "uqsl3-colour-casimir.ts:7 lean.ref names casC_fundamental (UqSl3CasimirFundamental.lean:80), which states only part 3; parts 1 (casX_E1..casX_K2i) and 2 (casC_comm_E1..casC_comm_K2i, UqSl3QuantumCasimir.lean:1764) are proved but not in the referenced declaration. Change needed: add a bundle theorem (e.g. UqSl3Casimir.colour_casimir: for UqSl3Rel r, the 8 twisted-centrality identities, and for TwistCompanion M the 8 centrality identities, and casC_fundamental) and repoint lean.ref. The rewritten proof is explanatory and correct (checked parts 1 E1-group and part 3 diagonal by hand); all cited decls compile with propext/Classical.choice/Quot.sound. r3 exposition fail resolved."
       }
     ]
   }

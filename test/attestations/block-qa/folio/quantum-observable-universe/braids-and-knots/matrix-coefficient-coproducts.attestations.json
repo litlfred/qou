@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:13:48.765339Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Mathematics checked against QOU/LiftingDescent/MatrixCoefficientCoproducts.lean (OqSU2Rel relations match the md's seven relations; IsMatrixCoproduct.unique in MathlibExt/MatrixCoefficientBialgebra.lean:159 is the general uniqueness; three cases oqSU2_coprod_unique, sweedler_comul_unique + sweedler_isMatrixCounit, addComul_unique). Proof explains uniqueness and the entry-by-entry checks. But lean.ref names only oqSU2_coprod_unique (case 1); the general uniqueness claim and cases 2-3 are not stated by the referenced declaration. Needs a bundle theorem. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "87c8d3bd2377",
+          "ts": "83ad6382ebe2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.484756Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "MatrixCoefficientCoproducts.lean:183 matrix_coefficient_coproducts bundles general uniqueness (IsMatrixCoproduct.unique), the three cases (surjective present + IsMatrixCoproduct + uniqueness) and the Sweedler counit; OqSU2Rel (OqSU2ModularNakayama.lean:70) and SweedlerRel (SweedlerJet.lean:44) match the stated relations; compiled (overlay /tmp/v3/ov), #print axioms propext/Classical.choice/Quot.sound; proof explains generation->uniqueness. r2 fail (lean.ref named one item) resolved."
       }
     ]
   }
