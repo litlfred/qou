@@ -1,6 +1,5 @@
 ---
 # qou-h9rd
-$schema: bean/1.0.0
 title: 'qbeta-habiro-residual: σ_theory moved 602433.15 → 602242.19 ppb on a fresh run (import-cone drift, unexplained)'
 status: completed
 type: bug
@@ -8,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-12-15T12:21:26Z
-updated_at: 2026-12-19T16:41:28Z
+updated_at: 2026-12-26T01:06:45Z
 parent: qou-trd0
 ---
 
@@ -27,3 +26,6 @@ Fix (commit 20e31af6c6): witness regenerated; residual_N2 602433.153 -> 602242.1
 Still stale, not changed (content, owner's call): the producer's hard-coded description and verdict text still say "~1248 ppb", "sigma_CAL ~ 0.29 ppb" and "779.7 ppb sigma_exp floor". The computed residual on the ruled z_D base is 602242 ppb (60 %), so "1248 ppb" describes the retired convention-C base. The verdict needs rewriting from the computed numbers.
 
 2026-12-19 16:41Z: fixed in PR #15771 (merged). Producer fixed and witness regenerated; before/after values are in the PR body.
+
+
+2026-12-26: verdict-text fix merged in PR #16038 (2026-12-21).
