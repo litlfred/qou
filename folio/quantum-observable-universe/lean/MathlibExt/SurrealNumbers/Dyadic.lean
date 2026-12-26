@@ -1,5 +1,4 @@
 import MathlibExt.SurrealNumbers.Field
-import Mathlib.SetTheory.Surreal.Dyadic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
@@ -7,7 +6,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Dyadic rationals are born on finite days
 
-`2⁻ⁿ` is the class of the game `powHalf n`, so it is born by day `n + 1`; sums and negatives of
+`2⁻ⁿ⁻¹` is the cut `{0 | 2⁻ⁿ}`, so `2⁻ⁿ` is born by day `n + 1`; sums and negatives of
 numbers with a finite birthday have a finite birthday. The exact birthday of a dyadic rational is
 in `MathlibExt.SurrealNumbers.SignExpansion`.
 
@@ -16,30 +15,11 @@ in `MathlibExt.SurrealNumbers.SignExpansion`.
 
 set_option autoImplicit false
 
-open Ordinal SetTheory
+open Ordinal
 
 universe u
 
 namespace MathlibExt.SurrealNumbers
-
-theorem powHalf_eq (n : ℕ) : Surreal.powHalf n = ((2 : Surreal.{u}) ^ n)⁻¹ := by
-  have h := Surreal.nsmul_pow_two_powHalf n
-  exact eq_inv_of_mul_eq_one_right h
-
-theorem birthday_inv_two_pow_le (n : ℕ) :
-    birthday ((2 : Surreal.{u}) ^ n)⁻¹ ≤ (n + 1 : ℕ) := by
-  have key : ∀ n : ℕ, (PGame.powHalf.{u} n).birthday ≤ (n + 1 : ℕ) := fun n => by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      refine not_lt.1 fun h => ?_
-      rcases PGame.lt_birthday_iff.1 h with ⟨i, hi⟩ | ⟨i, hi⟩
-      · rw [PGame.powHalf_moveLeft, PGame.birthday_zero] at hi
-        exact absurd hi (not_le.2 (by exact_mod_cast Nat.succ_pos (n + 1)))
-      · rw [PGame.powHalf_succ_moveRight] at hi
-        exact absurd (hi.trans ih) (by rw [not_le]; exact_mod_cast Nat.lt_succ_self (n + 1))
-  rw [← powHalf_eq]
-  exact (birthday_mk_le _ _).trans (key n)
 
 theorem birthday_add_lt_omega0 {x y : Surreal.{u}} (hx : birthday x < ω) (hy : birthday y < ω) :
     birthday (x + y) < ω := by
@@ -47,7 +27,7 @@ theorem birthday_add_lt_omega0 {x y : Surreal.{u}} (hx : birthday x < ω) (hy : 
   obtain ⟨n, hn⟩ := lt_omega0.1 hy
   refine (birthday_add_le x y).trans_lt ?_
   rw [hm, hn, nadd_nat]
-  exact_mod_cast nat_lt_omega0 (m + n)
+  exact_mod_cast natCast_lt_omega0 (m + n)
 
 theorem birthday_intCast_mul_lt_omega0 {x : Surreal.{u}} (hx : birthday x < ω) (m : ℤ) :
     birthday (m * x) < ω := by
@@ -62,13 +42,6 @@ theorem birthday_intCast_mul_lt_omega0 {x : Surreal.{u}} (hx : birthday x < ω) 
   · have := key n
     rw [← birthday_neg] at this
     simpa using this
-
-/-- **Dyadic rationals are born on finite days.** -/
-theorem birthday_dyadic_lt_omega0 (m : ℤ) (n : ℕ) :
-    birthday ((m : Surreal.{u}) / 2 ^ n) < ω := by
-  rw [div_eq_mul_inv]
-  exact birthday_intCast_mul_lt_omega0
-    ((birthday_inv_two_pow_le n).trans_lt (nat_lt_omega0 _)) m
 
 /-- `(2a + 1) / 2ᵏ⁺¹ = {a / 2ᵏ | (a + 1) / 2ᵏ}`: the simplest number between two neighbours of
 level `k` is their midpoint. -/
@@ -129,5 +102,27 @@ theorem isCut_midpoint (k : ℕ) (a : ℤ) : IsCut ((2 * a + 1) / 2 ^ (k + 1) : 
       have := e₂ (2 * a + 1); linarith
     rw [this]
     exact hz
+
+theorem birthday_inv_two_pow_le (n : ℕ) :
+    birthday ((2 : Surreal.{u}) ^ n)⁻¹ ≤ (n + 1 : ℕ) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hc := isCut_midpoint.{u} n 0
+    have e1 : (2 * ((0 : ℤ) : Surreal.{u}) + 1) / 2 ^ (n + 1) = ((2 : Surreal.{u}) ^ (n + 1))⁻¹ := by
+      simp
+    have e2 : ((0 : ℤ) : Surreal.{u}) / 2 ^ n = 0 := by simp
+    have e3 : (((0 : ℤ) : Surreal.{u}) + 1) / 2 ^ n = ((2 : Surreal.{u}) ^ n)⁻¹ := by simp
+    rw [e1, e2, e3] at hc
+    refine hc.birthday_le_of_lt (fun _ => ?_) (fun _ => ?_)
+    · rw [birthday_zero]; exact_mod_cast Nat.succ_pos _
+    · exact ih.trans_lt (by exact_mod_cast Nat.lt_succ_self _)
+
+/-- **Dyadic rationals are born on finite days.** -/
+theorem birthday_dyadic_lt_omega0 (m : ℤ) (n : ℕ) :
+    birthday ((m : Surreal.{u}) / 2 ^ n) < ω := by
+  rw [div_eq_mul_inv]
+  exact birthday_intCast_mul_lt_omega0
+    ((birthday_inv_two_pow_le n).trans_lt (natCast_lt_omega0 _)) m
 
 end MathlibExt.SurrealNumbers

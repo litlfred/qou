@@ -164,10 +164,10 @@ theorem not_simplicity_one_sided : ¬ ∀ x z : Surreal.{u}, x ≠ z →
   have key := h (1 / 2) 1 (by norm_num) fun y hy => by
     rw [hb] at hy
     have h1 : SurrealField.birthday y ≤ 1 := by
-      rw [← one_add_one_eq_two, add_one_eq_succ, Order.lt_succ_iff] at hy
+      rw [← one_add_one_eq_two, ← Order.succ_eq_add_one, Order.lt_succ_iff] at hy
       exact hy
     rcases h1.lt_or_eq with h0 | h1
-    · have : y = 0 := SurrealField.birthday_eq_zero_iff.1 (lt_one_iff_zero.1 h0)
+    · have : y = 0 := SurrealField.birthday_eq_zero_iff.1 (Order.lt_one_iff.1 h0)
       subst this; norm_num
     · rcases SurrealField.birthday_eq_one_iff.1 h1 with rfl | rfl <;> norm_num
   rw [hb, SurrealNumbers.birthday_one] at key

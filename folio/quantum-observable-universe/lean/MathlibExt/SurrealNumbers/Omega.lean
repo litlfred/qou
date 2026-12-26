@@ -26,10 +26,10 @@ theorem birthday_omega : birthday omega.{u} = ω := birthday_toSurreal ω
 
 theorem natCast_lt_omega (n : ℕ) : (n : Surreal.{u}) < omega := by
   rw [← toSurreal_natCast]
-  exact toSurreal.lt_iff_lt.2 (nat_lt_omega0 n)
+  exact toSurreal.lt_iff_lt.2 (natCast_lt_omega0 n)
 
 /-- The natural numbers, as left options. -/
-abbrev natOpt (i : ULift.{u} ℕ) : Surreal.{u} := (i.down : Surreal.{u})
+noncomputable abbrev natOpt (i : ULift.{u} ℕ) : Surreal.{u} := (i.down : Surreal.{u})
 
 theorem isCut_omega : IsCut omega.{u} natOpt (PEmpty.elim : PEmpty.{u + 1} → _) := by
   obtain ⟨z, hz⟩ := exists_isCut natOpt.{u} (PEmpty.elim : PEmpty.{u + 1} → _) fun _ j => j.elim
@@ -92,7 +92,7 @@ theorem omega_sub_le (n : ℕ) {z : Surreal.{u}} (hz : ∀ m : ℕ, (m : Surreal
     by_contra h
     rw [not_le] at h
     have hsucc : (ω : Ordinal.{u}) + (n + 1 : ℕ) = Order.succ (ω + n) := by
-      rw [← add_one_eq_succ, add_assoc, Nat.cast_succ]
+      rw [Order.succ_eq_add_one, add_assoc, Nat.cast_succ]
     have hne := (isCut_omega_sub.{u} n).birthday_lt_of_ne (fun i => hz _)
       (fun _ => h.trans ((isCut_omega_sub n).lt_right ⟨⟩)) h.ne
     have h₁ : birthday (omega.{u} - (n + 1 : ℕ)) ≤ ω + n := by
@@ -123,10 +123,10 @@ theorem isCut_omega_half : IsCut (omega.{u} / 2) natOpt
 theorem birthday_omega_half : birthday (omega.{u} / 2) = ω * 2 := by
   have two : (ω : Ordinal.{u}) * 2 = ω + ω := by rw [← one_add_one_eq_two, mul_add, mul_one]
   have lt2 : ∀ n : ℕ, (ω : Ordinal.{u}) + n < ω * 2 := fun n => by
-    rw [two]; exact add_lt_add_left (nat_lt_omega0 n) _
+    rw [two]; exact add_lt_add_right (natCast_lt_omega0 n) _
   refine le_antisymm (isCut_omega_half.birthday_le_of_lt (fun i => ?_) fun j => ?_) ?_
   · rw [birthday_natCast]
-    exact (nat_lt_omega0 _).trans ((Ordinal.le_add_right _ _).trans_lt (lt2 0))
+    exact (natCast_lt_omega0 _).trans ((le_self_add).trans_lt (lt2 0))
   · have := birthday_add_le omega.{u} (-(j.down : Surreal.{u}))
     rw [birthday_neg, birthday_natCast, birthday_omega, nadd_nat, ← sub_eq_add_neg] at this
     exact this.trans_lt (lt2 _)

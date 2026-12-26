@@ -211,11 +211,11 @@ theorem realCut_add (r s : ℝ) : realCut.{u} (r + s) = realCut r + realCut s :=
   refine (eq_realCut ((isCut_realCut r).add (isCut_realCut s))
     ((near_realCut r).add (near_realCut s)) ?_ ?_).symm
   · rintro (p | p)
-    · exact ⟨_, add_lt_add_right p.down.2 s, (near_ratCast _).add (near_realCut s)⟩
-    · exact ⟨_, add_lt_add_left p.down.2 r, (near_realCut r).add (near_ratCast _)⟩
+    · exact ⟨_, add_lt_add_left p.down.2 s, (near_ratCast _).add (near_realCut s)⟩
+    · exact ⟨_, add_lt_add_right p.down.2 r, (near_realCut r).add (near_ratCast _)⟩
   · rintro (p | p)
-    · exact ⟨_, add_lt_add_right p.down.2 s, (near_ratCast _).add (near_realCut s)⟩
-    · exact ⟨_, add_lt_add_left p.down.2 r, (near_realCut r).add (near_ratCast _)⟩
+    · exact ⟨_, add_lt_add_left p.down.2 s, (near_ratCast _).add (near_realCut s)⟩
+    · exact ⟨_, add_lt_add_right p.down.2 r, (near_realCut r).add (near_ratCast _)⟩
 
 theorem realCut_mul (r s : ℝ) : realCut.{u} (r * s) = realCut r * realCut s := by
   have key : ∀ a b : ℚ, Near ((a : Surreal.{u}) * realCut s + realCut r * b - a * b)

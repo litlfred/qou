@@ -70,6 +70,14 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
+# Surreal numbers and combinatorial games (Mathlib dropped SetTheory.PGame/Surreal in v4.35;
+# owner ruling 2026-12-26: use this package). Rev pinned to the last commit before the
+# Set-structure refactor, which our Mathlib predates.
+[[require]]
+name = "CombinatorialGames"
+git = "https://github.com/vihdzp/combinatorial-games"
+rev = "dc11058704f15d954193ec8d778d0bc67b6c839d"
+
 ################################################################################
 # Paper packages (one `[[require]]` per paper with Lean formalization)
 #

@@ -53,7 +53,7 @@ noncomputable def wv (w : List Sign) (n : ℕ) : Surreal.{u} := value (wordSign 
 theorem wv_append (w : List Sign) (s : Sign) {n : ℕ} (h : n ≤ w.length) :
     wv.{u} (w ++ [s]) n = wv w n := by
   refine value_congr fun β hβ => ?_
-  obtain ⟨m, rfl⟩ := lt_omega0.1 (hβ.trans (nat_lt_omega0 n))
+  obtain ⟨m, rfl⟩ := lt_omega0.1 (hβ.trans (natCast_lt_omega0 n))
   exact wordSign_append w s ((Nat.cast_lt.1 hβ).trans_le h)
 
 /-- The current value is the simplest number on the right side of all earlier values. -/
@@ -63,8 +63,8 @@ theorem wv_eq {ι κ : Type u} {w : List Sign} {n : ℕ} {x : Surreal.{u}} {L : 
     (h₂ : ∀ j, ∃ k < n, wordSign w (k : Ordinal.{u}) = false ∧ wv w k ≤ R j)
     (h₃ : ∀ k < n, wordSign w (k : Ordinal.{u}) = true → wv w k < x)
     (h₄ : ∀ k < n, wordSign w (k : Ordinal.{u}) = false → x < wv w k) : wv w n = x := by
-  have nat : ∀ i : (n : Ordinal.{u}).toType, ∃ k < n, ix i = (k : Ordinal.{u}) := fun i => by
-    obtain ⟨k, hk⟩ := lt_omega0.1 ((ix_lt i).trans (nat_lt_omega0 n))
+  have nat : ∀ i : (n : Ordinal.{u}).ToType, ∃ k < n, ix i = (k : Ordinal.{u}) := fun i => by
+    obtain ⟨k, hk⟩ := lt_omega0.1 ((ix_lt i).trans (natCast_lt_omega0 n))
     exact ⟨k, Nat.cast_lt.1 (hk ▸ ix_lt i), hk⟩
   refine (isCut_value (wordSign w) n).eq_of h (fun i => ?_) (fun i => ?_) (fun i => ?_) fun j => ?_
   · obtain ⟨k, hk, e⟩ := nat i.1
@@ -333,7 +333,7 @@ theorem exists_gonshor_eq {x : Surreal.{u}} (hx : birthday x < ω) :
   refine ⟨List.ofFn fun i : Fin n => if s (i : ℕ) = true then Sign.plus else Sign.minus, ?_⟩
   rw [gonshor_eq_value, List.length_ofFn, ← hs, hn]
   refine value_congr fun β hβ => ?_
-  obtain ⟨m, rfl⟩ := lt_omega0.1 (hβ.trans (nat_lt_omega0 n))
+  obtain ⟨m, rfl⟩ := lt_omega0.1 (hβ.trans (natCast_lt_omega0 n))
   have hm : m < n := Nat.cast_lt.1 hβ
   rw [Bool.eq_iff_iff, wordSign_natCast, List.getElem?_ofFn]
   simp [hm]
@@ -419,13 +419,13 @@ theorem birthday_half_le {x : Surreal.{u}} (hx : birthday x < ω) :
       · have e' : (a : Surreal.{u}) / 2 ^ (k + 1) = st.lo / 2 := by
           rw [hl, pow_succ]; push_cast; ring
         rw [e']
-        refine (ih _ (by rw [bi, hb]; exact_mod_cast hi) (by rw [bi]; exact nat_lt_omega0 i)).trans_lt
+        refine (ih _ (by rw [bi, hb]; exact_mod_cast hi) (by rw [bi]; exact natCast_lt_omega0 i)).trans_lt
           ?_
         rw [bi]; exact_mod_cast Nat.succ_lt_succ hi
       · have e' : ((a : Surreal.{u}) + 1) / 2 ^ (k + 1) = st.hi / 2 := by
           rw [hh, pow_succ]; push_cast; ring
         rw [e']
-        refine (ih _ (by rw [bj, hb]; exact_mod_cast hj) (by rw [bj]; exact nat_lt_omega0 j)).trans_lt
+        refine (ih _ (by rw [bj, hb]; exact_mod_cast hj) (by rw [bj]; exact natCast_lt_omega0 j)).trans_lt
           ?_
         rw [bj]; exact_mod_cast Nat.succ_lt_succ hj
     · obtain ⟨N, hv, -⟩ := h.noLo (by simpa using hlo)
@@ -444,7 +444,7 @@ theorem birthday_half_le {x : Surreal.{u}} (hx : birthday x < ω) :
 theorem birthday_half_add_le {x y : Surreal.{u}} (hx : birthday x < ω) (hy : birthday y < ω) :
     birthday ((x + y) / 2) ≤ Ordinal.nadd (birthday x) (birthday y) + 1 :=
   (birthday_half_le (birthday_add_lt_omega0 hx hy)).trans
-    (add_le_add_right (birthday_add_le x y) 1)
+    (add_le_add_left (birthday_add_le x y) 1)
 
 /-! ## Tableaux -/
 

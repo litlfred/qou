@@ -1,4 +1,5 @@
 import MathlibExt.SurrealNumbers.Cut
+import CombinatorialGames.Surreal.Division
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -73,7 +74,18 @@ end Opt
 
 theorem isCut_one : IsCut (1 : Surreal.{u}) (fun _ : PUnit.{u + 1} => 0)
     (PEmpty.elim : PEmpty.{u + 1} → _) :=
-  ⟨_, _, SetTheory.PGame.numeric_one, rfl, fun _ => rfl, fun i => i.elim⟩
+  by
+  have e : cutGame (fun _ : PUnit.{u + 1} => (0 : IGame.{u}))
+      (PEmpty.elim : PEmpty.{u + 1} → IGame.{u}) = 1 := by
+    refine IGame.ext fun p => ?_
+    cases p <;> simp [cutGame] <;> infer_instance
+  have hn : IGame.Numeric (cutGame (fun _ : PUnit.{u + 1} => (0 : IGame.{u}))
+      (PEmpty.elim : PEmpty.{u + 1} → IGame.{u})) := by
+    rw [e]; infer_instance
+  refine ⟨_, PEmpty.elim, fun _ => inferInstance, fun i => i.elim, hn, ?_, fun _ => rfl,
+    fun i => i.elim⟩
+  change _ = Surreal.mk 1
+  exact Surreal.mk_eq_mk'.2 (by rw [e])
 
 /-- **Every positive surreal number has an inverse.** -/
 theorem exists_mul_eq_one (x : Surreal.{u}) : 0 < x → ∃ y, x * y = 1 := by
@@ -142,14 +154,39 @@ theorem exists_inv (x : Surreal.{u}) : ∃ y, (x ≠ 0 → x * y = 1) ∧ (x = 0
   · obtain ⟨y, hy⟩ := exists_mul_eq_one x h
     exact ⟨y, fun _ => hy, fun h' => absurd h' h.ne'⟩
 
-/-- **The surreal numbers are a field** (linearly ordered, by the instances of Mathlib). -/
-noncomputable instance : Field Surreal.{u} where
-  inv x := (exists_inv x).choose
-  mul_inv_cancel x hx := (exists_inv x).choose_spec.1 hx
-  inv_zero := (exists_inv 0).choose_spec.2 rfl
-  nnqsmul := _
-  nnqsmul_def := fun _ _ => rfl
-  qsmul := _
-  qsmul_def := fun _ _ => rfl
+/-- **The surreal numbers are a field**, with Conway's inverse built from cuts above.
+`CombinatorialGames` already registers a `Field` instance on `Surreal`; this one is kept as a
+definition (not an instance) so the two do not form a diamond. Inverses are unique in a field, so
+the two inverses agree (`fieldOfCuts_inv`). -/
+noncomputable def fieldOfCuts : Field Surreal.{u} :=
+  let inv' : Surreal.{u} → Surreal.{u} := fun x => (exists_inv x).choose
+  { (inferInstance : CommRing Surreal.{u}), (inferInstance : Nontrivial Surreal.{u}) with
+    inv := inv'
+    div := fun a b => a * inv' b
+    div_eq_mul_inv := fun _ _ => rfl
+    zpow := fun n a => match n with
+      | Int.ofNat k => a ^ k
+      | Int.negSucc k => inv' (a ^ (k + 1))
+    zpow_zero' := fun a => pow_zero a
+    zpow_succ' := fun n a => pow_succ a n
+    zpow_neg' := fun _ _ => rfl
+    mul_inv_cancel := fun x hx => (exists_inv x).choose_spec.1 hx
+    inv_zero := (exists_inv 0).choose_spec.2 rfl
+    nnratCast := fun q => (q.num : Surreal.{u}) * inv' q.den
+    nnratCast_def := fun _ => rfl
+    ratCast := fun q => (q.num : Surreal.{u}) * inv' q.den
+    ratCast_def := fun _ => rfl
+    nnqsmul := fun q x => ((q.num : Surreal.{u}) * inv' q.den) * x
+    nnqsmul_def := fun _ _ => rfl
+    qsmul := fun q x => ((q.num : Surreal.{u}) * inv' q.den) * x
+    qsmul_def := fun _ _ => rfl }
+
+/-- The inverse of `fieldOfCuts` is the inverse of the registered field structure. -/
+theorem fieldOfCuts_inv (x : Surreal.{u}) :
+    (fieldOfCuts.{u}.inv x : Surreal.{u}) = x⁻¹ := by
+  show (exists_inv x).choose = x⁻¹
+  rcases eq_or_ne x 0 with rfl | hx
+  · rw [inv_zero]; exact (exists_inv 0).choose_spec.2 rfl
+  · exact eq_inv_of_mul_eq_one_right ((exists_inv x).choose_spec.1 hx)
 
 end MathlibExt.SurrealNumbers
