@@ -1098,6 +1098,7 @@ import MathlibExt.EquivariantFormD
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.EulerCharFinite
 import MathlibExt.ExistsMinOfFinite
+import MathlibExt.ExteriorPairing
 import MathlibExt.FaceCount
 import MathlibExt.FaddeevNotPole
 import MathlibExt.FibreCoend
@@ -3265,7 +3266,7 @@ import QOU.GrobnerShirshov.FilteredSplayPBW
 import QOU.GrobnerShirshov.FlagPanelQuadratic
 import QOU.GrobnerShirshov.Flatness
 import QOU.GrobnerShirshov.HeckeCommRing
-import QOU.GrobnerShirshov.HomogeneousGrading
+import MathlibExt.GrobnerShirshov.HomogeneousGrading
 import QOU.GrobnerShirshov.LiePBW
 import QOU.GrobnerShirshov.LocalConfluenceRefutation
 import QOU.GrobnerShirshov.LocalConfluenceSupportRefutation
@@ -3738,7 +3739,10 @@ import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
+import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.MuonPoleFromVacuumRing
+import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge
@@ -3746,6 +3750,7 @@ import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
 import QOU.MassTheory.MuonSeriesCollapse
+import QOU.MassTheory.MuonTransseriesNoRescue
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
@@ -4602,6 +4607,7 @@ import QOU.Nuclear.WeightSpaceWordIsospin
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.WignerContactLaneCoefficient
 import QOU.Nuclear.WignerContentOrdering
+import QOU.Nuclear.WignerRangeFromPairStrength
 import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
@@ -5158,6 +5164,7 @@ import QOU.StandardModel.N28HSvsBMBimoduleAndBianchiSelection
 import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
 import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
 import QOU.StandardModel.N28SelectionEliminationBridge
+import QOU.StandardModel.N28StrongFieldShadowQnmAndEchoBridge
 import QOU.StandardModel.N32N34RibbonDualityAndSUq5UnimodularityAttack
 import QOU.StandardModel.N32N37N45ConventionCollapseAndParityLedgerBridge
 import QOU.StandardModel.N34OctonionBraidingAndChannelReconciliationBridge
@@ -11945,7 +11952,7 @@ import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
-import QOU.Transcendental.Realisation.BoseFromQSymmetric
+import MathlibExt.BoseFromQSymmetric
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
