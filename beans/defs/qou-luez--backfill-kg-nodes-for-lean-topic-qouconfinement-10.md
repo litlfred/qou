@@ -16,3 +16,6 @@ Thread "Drain work items on epics". Triage first (helpers vs blocks), then the b
 
 ## 2026-12-26 12:15Z
 Triage: /mnt/project-files/kg-backfill-2026-12-25/confinement-triage.md (134 modules: B31 H23 W20->11 blocks, I60; D16 R22 N14 E5). Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMTKzYbRoTAtxYsfLqsr9rv4 (rec 10 blocks: W2+W3 merged, W9 waits for MassTheory LinearLayoutNoBulk). Later cards: 22 retire candidates, relinks list, interpretive modules. Split with sibling: FluidDynamics (qou-r6wy) taken by another thread; Observations (qou-qzlg) next for this thread.
+
+## 2026-12-26 13:00Z
+Owner tapped "Write 10 blocks" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMTKzYbRoTAtxYsfLqsr9rv4); 9 blocks after the photon-vertex merge. PR litlfred/qou#19864 (draft until strangler clean). Follow-ups: (1) def:chebyshev-torus-coefficients is inconsistent (recursion c_{n+1}=c_n h + c_n + d_n gives h+1 not h; formula gives c_3 = h^2-1, power gives h^2+1); (2) AtomicityGroupRank.lean docstring calls rank G = rank Lie G standard/open with no reductivity (false for G_a); (3) W9 gamma-gamma linear layout waits for MassTheory LinearLayoutNoBulk block; (4) 22 retire candidates + relinks in the triage file need owner cards; (5) W5 overlap with prop:hecke-1d-irrep-closed-form-character (block re-centred on nf_pow).
