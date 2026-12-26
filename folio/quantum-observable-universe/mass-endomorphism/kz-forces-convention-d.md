@@ -8,7 +8,7 @@ $$
 $$
 The value $q$ is the trivial-character trace. It sees no braiding, so the only nontrivial option is the two-row Temperley--Lieb Markov parameter $z = q^{3}/(q^{2} + 1)$.
 
-**Why.** By the Drinfeld--Kohno theorem, the monodromy on $V^{\otimes n}$ is conjugate to Jimbo's $R$-matrix representation. On $V \otimes V$ the image of the generator satisfies the Temperley--Lieb relation $e_0 e_1 e_0 = e_0$ for the idempotents $e_i$ of the quadratic relation. A Markov trace that respects this relation has only two possible parameters, and they are the two values above. Constructing the monodromy tower directly confirms that the hypothesis is non-vacuous.
+**Reason.** By the Drinfeld--Kohno theorem, the monodromy on $V^{\otimes n}$ is conjugate to Jimbo's $R$-matrix representation. On $V \otimes V$ the image of the generator satisfies the Temperley--Lieb relation $e_0 e_1 e_0 = e_0$ for the idempotents $e_i$ of the quadratic relation. A Markov trace that respects this relation has only two possible parameters, and they are the two values above. Constructing the monodromy tower directly confirms that the hypothesis is non-vacuous.
 
 **Over a family of couplings.** Let $\kappa$ vary. The tower is then defined over the ring $\mathbb{Z}[q, q^{-1}, (q^2+1)^{-1}]$, and specialising at $q = 1$ gives a shadow on the permutation tower. Under that shadow each generator maps to the flip of two tensor factors, which is a nontrivial involution. On the geometric side, every branch point of the colour cubic is Morse. At each branch point the deck involution $s \mapsto -s$ of the square-root model swaps the two sheets that meet there and fixes the third; that this involution coincides with the loop monodromy is classical Puiseux theory.
 

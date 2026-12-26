@@ -81,12 +81,12 @@ namespace QOU.Observations
 open QOU.Core.CutLimit
 
 /-- **Inputs** for the q-Plancherel asymptotic skeleton, over an Archimedean
-    ordered field `K`. The variance majorant is an *assumption* (its
+    ordered commutative ring `K`. The variance majorant is an *assumption* (its
     `1/√(n − 3)` form is unsourced, see the module docstring), carried
     squared: `char_variance n ^ 2 * (n − 3) ≤ 1`. The theorem
     `QPlancherelAsymptoticSkeleton` **derives** the vanishing of the
     fluctuations from it, rather than re-emitting it. -/
-class QPlancherelAsymptoticSkeletonContext (K : Type*) [Field K] [LinearOrder K]
+class QPlancherelAsymptoticSkeletonContext (K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] where
   /-- Variance of the character fluctuations `χ_λ − 𝔼_q[χ]` at strand
       count `n`, measured under the pushforward measure `μ_n^{(q)}`. -/
@@ -103,7 +103,9 @@ class QPlancherelAsymptoticSkeletonContext (K : Type*) [Field K] [LinearOrder K]
     ([`prop:q-plancherel-asymptotic-skeleton`]).
 
     The character fluctuations vanish in the large-`n` limit: the sequence
-    `char_variance` converges to `0` as a located cut.
+    `char_variance` converges to `0` as a located cut. Stated over an Archimedean,
+    densely ordered commutative ring (the dense order is what `ConvergesTo` needs to be read
+    off the `ε`-bound); the ordered-field form is `QPlancherelAsymptoticSkeleton` below.
 
     **Derived** from the squared majorant and non-negativity, using only the
     Archimedean property of `K`: for `ε > 0` pick `N ≥ 4` with
@@ -111,29 +113,38 @@ class QPlancherelAsymptoticSkeletonContext (K : Type*) [Field K] [LinearOrder K]
     `v_n² (n − 3) ≥ ε² (n − 3) > 1`. -/
 -- Ref: [feray-meliot2012] https://doi.org/10.1007/s00440-010-0331-6
 -- Ref: [leitner2026] quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton.md
-theorem QPlancherelAsymptoticSkeleton {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] [Archimedean K]
+theorem QPlancherelAsymptoticSkeleton_ring {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Archimedean K] [DenselyOrdered K]
     [ctx : QPlancherelAsymptoticSkeletonContext K] :
     ConvergesTo ctx.char_variance 0 := by
   apply convergesTo_of_tendstoEps
   intro ε hε
-  obtain ⟨M, hM⟩ := exists_nat_gt (1 / ε ^ 2)
+  have hε2 : 0 < ε ^ 2 := by positivity
+  obtain ⟨M, hM⟩ := Archimedean.arch (1 : K) hε2
+  rw [nsmul_eq_mul] at hM
   refine ⟨M + 4, fun n hn => ?_⟩
   have hv := ctx.variance_nonneg n
   have hsq := ctx.variance_majorant_sq n (by omega)
   rw [sub_zero, abs_of_nonneg hv]
   by_contra hge
   push_neg at hge
-  have hε2 : 0 < ε ^ 2 := by positivity
   have hn : (M : K) + 4 ≤ n := by exact_mod_cast hn
   have h1 : 1 < ε ^ 2 * ((n : K) - 3) := by
-    have : 1 / ε ^ 2 < (n : K) - 3 := by linarith
-    rw [div_lt_iff₀ hε2] at this
-    linarith
+    have hle : (M : K) + 1 ≤ (n : K) - 3 := by linarith
+    nlinarith [mul_le_mul_of_nonneg_left hle hε2.le]
   have h2 : ε ^ 2 ≤ ctx.char_variance n ^ 2 := by
     exact pow_le_pow_left₀ hε.le hge 2
   have h3 : ε ^ 2 * ((n : K) - 3) ≤ ctx.char_variance n ^ 2 * ((n : K) - 3) :=
     mul_le_mul_of_nonneg_right h2 (by linarith)
   linarith
+
+/-- **q-Plancherel asymptotic skeleton**, Archimedean ordered field form
+    ([`prop:q-plancherel-asymptotic-skeleton`]): the ring statement
+    `QPlancherelAsymptoticSkeleton_ring`, since an ordered field is densely ordered. -/
+theorem QPlancherelAsymptoticSkeleton {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Archimedean K]
+    [ctx : QPlancherelAsymptoticSkeletonContext K] :
+    ConvergesTo ctx.char_variance 0 :=
+  QPlancherelAsymptoticSkeleton_ring
 
 end QOU.Observations
