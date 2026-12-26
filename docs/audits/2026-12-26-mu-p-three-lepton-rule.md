@@ -59,8 +59,8 @@ None is near 16.8. The value 215 comes from a z where the trace of a single cros
 
 ## Literature
 
-- Kojima and McShane, *Normalized entropy versus volume for pseudo-Anosovs*, Geom. Topol. 22 (2018), [arXiv:1411.6350](https://arxiv.org/abs/1411.6350): compares the two lengths used in class D. Found by search, abstract level only.
-- Asselmeyer-Maluga, *Braids, 3-manifolds, elementary particles*, [arXiv:1910.09966](https://arxiv.org/abs/1910.09966): particles from braids and 3-manifolds. Not read for a mass law.
+- Kojima and McShane, *Normalized entropy versus volume for pseudo-Anosovs*, Geom. Topol. 22 (2018), [arXiv:1411.6350](https://arxiv.org/abs/1411.6350): by its title it compares two of the lengths used in class D. Found by search, not read.
+- Asselmeyer-Maluga, *Braids, 3-manifolds, elementary particles*, [arXiv:1910.09966](https://arxiv.org/abs/1910.09966): found by search, not read.
 - One search for a lepton mass law from hyperbolic volumes returned that paper and several unrefereed records that I did not open.
 - Ocneanu trace: Jones 1987. Layered bundles: Guéritaud and Futer 2006. Both cited from memory.
 
