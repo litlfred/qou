@@ -80,6 +80,9 @@ KDVM_WITNESS = COMP / "standard_model" / "kaon-decays-vector-meson-ksrf.witness.
 HODS_WITNESS = COMP / "standard_model" / "hadron-octet-decuplet-spectrum-bridge.witness.json"
 BCCK_WITNESS = COMP / "standard_model" / "bring-curve-ckm-closure.witness.json"
 NMSW_WITNESS = COMP / "standard_model" / "neutrino-msw-and-majorana-bridge.witness.json"
+# The paper's own neutrino mass scale (Selected inputs F2, F3; no oscillation data). The witness also
+# carries the same arm on the measured NuFIT 6.0 Delta m^2_31, kept there for comparison only.
+NU_ANCHOR = "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov"
 
 
 def _arb(val: Any) -> flint.arb:
@@ -208,7 +211,7 @@ def run_probe() -> dict[str, Any]:
     G_F_qou = _arb(nmsw["qou_zero_fit_solar_and_scale_inputs_85dps"]["G_F_sigma_minus1_GeV_inv2_85dps"])
     s12_sq = _arb(nmsw_arm0["pmns_inputs_12dps"]["sin2_theta12"])
     s13_sq = _arb(nmsw_arm0["pmns_inputs_12dps"]["sin2_theta13"])
-    E_res_3f = _arb(nmsw_arm0["solar_msw_by_anchor"]["QOU_F3_markov_x_NuFIT60_dm31"]["E_res_3f_MeV_85dps"])
+    E_res_3f = _arb(nmsw_arm0["solar_msw_by_anchor"][NU_ANCHOR]["E_res_3f_MeV_85dps"])
 
     # PDG2024 comparison-boundary weak couplings (used ONLY to map Bahcall SSM SNU rates to QOU couplings)
     G_F_pdg = _arb("1.1663788e-5")
@@ -476,7 +479,7 @@ def run_probe() -> dict[str, Any]:
         mp_c13 = 1 - mp_s13
         mp_c2t12 = mp_c12 - mp_s12
         mp_s2t12_2 = 4 * mp_s12 * mp_c12
-        mp_Eres = mp.mpf(nmsw_arm0["solar_msw_by_anchor"]["QOU_F3_markov_x_NuFIT60_dm31"]["E_res_3f_MeV_85dps"])
+        mp_Eres = mp.mpf(nmsw_arm0["solar_msw_by_anchor"][NU_ANCHOR]["E_res_3f_MeV_85dps"])
         mp_beta_8B = (mp.mpf("9.30") / mp_Eres) * mp.mpf("0.94")
         mp_diff = mp_c2t12 * (1 - mp_beta_8B)
         mp_p2f = (1 + mp_c2t12 * mp_diff / mp.sqrt(mp_diff ** 2 + mp_s2t12_2)) / 2
@@ -507,11 +510,15 @@ def run_probe() -> dict[str, Any]:
     return {
         "anti_fit_protocol": {
             "fitted_parameters": 0,
-            "selected": "none",
+            "selected": "F2, F3, F10 (solar-capture pillar only; see selected_inputs)",
             "external_inputs": [
                 "arm_A_NGK: Nakayama-Galeao-Krmpotic (1982) empirical law 26 A^(-1/3) - 18.5 (N-Z)/A MeV (literature fit, not a QOU arm)",
                 "solar SNU: GS98 / AGSS09 standard-solar-model rates x (QOU/PDG)^2 x P_ee",
-                "E_res: measured NuFIT 6.0 Delta m^2_31 (QOU_F3_markov_x_NuFIT60_dm31; F3/F10)",
+                ],
+            "selected_inputs": [
+                "neutrino mass scale: seesaw exponent k=14, sqrt(q0) framing on m_tau, tree level (F2; Selected, not derived)",
+                "Delta m^2_21 / Delta m^2_31 = (16 h^2/[2]^2)^2 (F3; Selected state normalisation)",
+                "PMNS arm A (F10; Selected)",
             ],
             "q0_anchor": "proton",
             "calibration_inputs": ["Cal_e (m_e)", "Cal_q (m_p/m_e -> q_0)", "Cal_pi (m_{pi^+-})"],
