@@ -27,6 +27,7 @@ forms = json.loads((HERE / "s1-channel-ratios.result.json").read_text())
 r0, r1 = sp.sympify(forms["0"]), sp.sympify(forms["1"])
 F = Fraction(5, 4)
 from codata_constants import M_E_MEV  # noqa: E402  (production arm_4 uses the same m_e)
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  AME2020 (reference-literal ratchet)
 m_e = mp.mpf(str(M_E_MEV))
 
 
@@ -65,7 +66,7 @@ gap14N = U0 * mp.mpf(F.numerator) / F.denominator * dw0
 deut = U0 * mp.mpf("0.0079585")  # S3 table channel weight (impact map), probe input
 out["S4b"] = {"q0": mp.nstr(q0, 20), "U_MeV": mp.nstr(U0, 12), "dw_q0": mp.nstr(dw0, 15),
               "gap_14N_MeV": mp.nstr(gap14N, 10), "deuteron_channel_MeV": mp.nstr(deut, 10)}
-cmp14, cmpd = mp.mpf("2.313"), mp.mpf("2.224566")  # comparison only
+cmp14, cmpd = mp.mpf("2.313"), AME_B_DEUTERON_MEV_VALIDATION  # comparison only
 out["S4b_comparison_only"] = {"14N_ratio_pred_over_meas": mp.nstr(gap14N / cmp14, 6),
                               "deuteron_ratio_pred_over_meas": mp.nstr(deut / cmpd, 6),
                               "within_5x_14N": bool(mp.mpf(1) / 5 < gap14N / cmp14 < 5)}
