@@ -217,7 +217,7 @@ lemma count_word_lt (hp : 1 < p) (J : ι →₀ ℕ) (η : ι × ℕ) : (word p 
 lemma pairwise_word (J : ι →₀ ℕ) : (word p J).Pairwise lexLe := by
   rw [word, List.pairwise_flatMap]
   refine ⟨fun i _ => pairwise_digitWord i _ 0, ?_⟩
-  have hs : (coords : List ι).Pairwise (· < ·) := Finset.pairwise_sort_lt _
+  have hs : (coords : List ι).Pairwise (· < ·) := List.sortedLT_iff_pairwise.mp (Finset.sortedLT_sort _)
   refine hs.imp fun {i i'} hii' x hx y hy => ?_
   rw [lexLe, Prod.Lex.toLex_le_toLex, (mem_digitWord hx).1, (mem_digitWord hy).1]
   exact Or.inl hii'
@@ -295,7 +295,7 @@ lemma word_idx (hp : 1 < p) {m : List (ι × ℕ)} (hs : m.Pairwise lexLe)
     · exact key j s hs
     · rw [List.count_eq_zero_of_not_mem fun h => hs (hN' _ h),
         List.count_eq_zero_of_not_mem fun h => hs (hN _ h)]
-  haveI : IsAntisymm (ι × ℕ) lexLe := ⟨lexLe_antisymm⟩
+  haveI : Std.Antisymm (lexLe (ι := ι)) := ⟨lexLe_antisymm⟩
   exact hperm.eq_of_pairwise' (pairwise_word _) hs
 
 end WordOf
@@ -356,7 +356,7 @@ lemma wsum_eq_degree (m : List (ι × ℕ)) :
   induction m with
   | nil => simp [wsum]
   | cons x m ih =>
-    rw [wsum, List.map_cons, List.sum_cons, ← wsum, ih, idx_cons, Finsupp.degree_add,
+    rw [wsum, List.map_cons, List.sum_cons, ← wsum, ih, idx_cons, map_add,
       Finsupp.degree_single]
 
 end Eval
@@ -389,12 +389,14 @@ lemma evalMA_toMA (μ : Dist R ι) :
   simp only [mbasis_apply]
   rfl
 
-lemma support_toMA {μ : Dist R ι} {w : FreeMonoid (ι × ℕ)} (hw : w ∈ (toMA G p μ).support) :
+lemma support_toMA {μ : Dist R ι} {w : FreeMonoid (ι × ℕ)} (hw : w ∈ (toMA G p μ).coeff.support) :
     ∃ J ∈ ((mbasis G p).repr μ).support, w = FreeMonoid.ofList (word p J) := by
   classical
-  have h := Finsupp.support_sum hw
+  rw [toMA, Finsupp.sum, MonoidAlgebra.coeff_sum] at hw
+  have h := Finsupp.support_finset_sum hw
   rw [Finset.mem_biUnion] at h
   obtain ⟨J, hJ, hw⟩ := h
+  rw [MonoidAlgebra.coeff_smul] at hw
   have := Finsupp.support_single_subset (Finsupp.support_smul hw)
   exact ⟨J, hJ, Finset.mem_singleton.mp this⟩
 
@@ -425,7 +427,7 @@ lemma filtLt_le_span (n : ℕ) :
     rwa [smul_smul, Units.inv_mul, one_smul] at this
 
 lemma toMA_wt {μ : Dist R ι} {n : ℕ} (h : μ ∈ filtLt n) :
-    ∀ w ∈ (toMA G p μ).support, wsum (fun x : ι × ℕ => p ^ x.2) (FreeMonoid.toList w) < n := by
+    ∀ w ∈ (toMA G p μ).coeff.support, wsum (fun x : ι × ℕ => p ^ x.2) (FreeMonoid.toList w) < n := by
   intro w hw
   obtain ⟨J, hJ, rfl⟩ := support_toMA G p hw
   rw [FreeMonoid.toList_ofList, wsum_eq_degree, idx_word]
@@ -467,7 +469,7 @@ lemma commutator_mem_filtLt (η ζ : ι × ℕ) :
   have h2 := hasLead_conv_single_single G e d
   rw [add_comm e d, binomC_comm e d] at h2
   have := sub_mem h1 h2
-  rw [sub_sub_sub_cancel_right, Finsupp.degree_add, Finsupp.degree_single,
+  rw [sub_sub_sub_cancel_right, map_add, Finsupp.degree_single,
     Finsupp.degree_single] at this
   exact this
 
@@ -506,7 +508,7 @@ lemma presData_hcomm (η ζ : ι × ℕ) :
       DistPresentationData.evalMA R (gen G p) (ofW [ζ, η] + (presData G p).πtilde η ζ) := by
   rw [map_add, evalMA_ofW, evalMA_ofW]
   change _ = _ + DistPresentationData.evalMA R (gen G p) (toMA G p _)
-  rw [evalMA_toMA]
+  erw [evalMA_toMA]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   exact (add_sub_cancel _ _).symm
 
