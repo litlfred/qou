@@ -1519,7 +1519,7 @@
    "field-class": 12
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
-   "field-class": 6
+   "field-class": 1
   },
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
    "field-class": 3
@@ -1557,9 +1557,6 @@
   "ToricConicOpt/ConfinementLayerTower.lean": {
    "field-class": 3,
    "field-tactic": 1
-  },
-  "ToricConicOpt/NuclearChamberGS.lean": {
-   "field-class": 6
   },
   "ToricConicOpt/SymmetryReducedDualCertificate.lean": {
    "field-class": 5

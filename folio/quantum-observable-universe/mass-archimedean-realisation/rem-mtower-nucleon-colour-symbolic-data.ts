@@ -14,6 +14,7 @@ export default remark({
   },
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "computation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Bean qou-faxu: the colour-one polynomials are now proved as Ocneanu traces of the closures in item (3) of prop:mtower-nucleon-colour-recurrence-and-jtp; the first paragraph says so. The higher-colour data and degree laws remain computed." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): recorded output of the probe: `computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json`" },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal-check names: \"(Lean: `symbolic_j1_nucleon_identities_and_link_separation`)\"" },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"the arithmetic of the order bounds is checked in Lean (`garoufalidis_le_and_annihilator_bounds`), but\"" },

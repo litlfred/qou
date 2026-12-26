@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/haar-energy-budget-q-laplacian",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/haar-energy-budget-q-laplacian"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9518464b11ea",
+          "ts": "0f826ac15e50",
+          "lean": "945a23a6c0a6",
+          "lean_statement": "f02896f887ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_haar_budget_full` (`haarState_ibp_plus`, `haarState_ibp_minus`, `haarState_ibp_zero`, `lap_torus`, `haarState_budget_full`, `haarState_lap_mul`, `energy_rate_full`, `energy_rate_full_of_fixed`, `energy_rate_full_dissipates`), `q_ns_block_viscous_dissipation` (`block_viscous_energy_rate`, `haarState_block_lap_nonneg`, `block_eigenmode_energy_rate`), `q_ns_block_haar_ibp` (`haarState_block_ibp`, the block form over weaker hypotheses). The commutator identity in the discussion is `q_ns_spin_chain.comm_rel`; the Lean theorem of (d) also assumes a square root of q^{-1}, which the proof in the text does not need; the comparison with the Casimir of prop:quantum-peter-weyl-casimir is computed in the text, not in Lean."
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ that is $p_m(c) = (-1)^m \, 5 \, z^m$. The three shift laws and this transport a
 
 The Bring's surface constraints take the following form in color tube coordinates.
 
-**Spacetime recovery.**
+**Weak-ratio recovery.**
 Substituting into $z = S/D$ (equation [$z = S/D$](#eq:z-from-SD)) yields $z(\chi_\zeta(c) - z) = p_1(c) + 4z$, which rearranges to
 
 ```tex
@@ -26,7 +26,7 @@ Substituting into $z = S/D$ (equation [$z = S/D$](#eq:z-from-SD)) yields $z(\chi
 \end{equation}
 ```
 
-Thus the shifted data $(p_1(c), \chi_\zeta(c))$ determines the spacetime coordinate $z$ implicitly.
+Thus the shifted data $(p_1(c), \chi_\zeta(c))$ determines the weak ratio $z$ implicitly.
 
 **Shifted quadric.**
 Substituting $w_k = c_k + z$ into the quadric gives
@@ -64,11 +64,11 @@ Transported to the resolvents $w_k$ via $c_k = w_k - z$ (with $(\sigma, c_r, c_g
 
 | tube-chart equation | spectral form |
 |---|---|
-| [spacetime recovery](#eq:spacetime-recovery) | $S - zD = 0$, i.e. $z = S/D$ |
+| [weak-ratio recovery](#eq:spacetime-recovery) | $S - zD = 0$, i.e. $z = S/D$ |
 | [shifted quadric](#eq:shifted-quadric) | $H_2(w) = w_1w_4 + w_2w_3 = 0$ |
 | [shifted cubic](#eq:shifted-cubic) | $H_3(w) = w_1^2w_3 + w_2^2w_1 + w_4^2w_2 + w_3^2w_4 = 0$ |
 
-Here $H_2$ and $H_3$ are the spectral Hermitian quadric and cubic — the unshifted counterparts of $h_2$ and $h_3$ of [aggregate color quantities](#rem:aggregate-color-quantities), with $H_2$ pairing conjugate resolvents $w_k \leftrightarrow w_{5-k}$ exactly as $h_2$ does. The spacetime-recovery row reproduces [$z = S/D$](#eq:z-from-SD) identically, so that equation carries no content beyond the definition of $z$.
+Here $H_2$ and $H_3$ are the spectral Hermitian quadric and cubic — the unshifted counterparts of $h_2$ and $h_3$ of [aggregate color quantities](#rem:aggregate-color-quantities), with $H_2$ pairing conjugate resolvents $w_k \leftrightarrow w_{5-k}$ exactly as $h_2$ does. The weak-ratio recovery row reproduces [$z = S/D$](#eq:z-from-SD) identically, so that equation carries no content beyond the definition of $z$.
 
 Each identity is proved. The $z$-dependence visible in the tube chart is therefore a shift artifact throughout, not structure of the constraints.
 

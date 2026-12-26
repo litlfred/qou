@@ -17,8 +17,8 @@ two coupled high-scale F-table frontiers (`intro-named-choices.md`):
 ## Part 1 — `F2` (`(k_{4C}, k_R) = (7, 14)`) via the `N70` Bring Contraction-Disk Ceiling + `F19` Evenness
 1. **Unconditional `N70` + `F19` Even-Rung Ceiling (`f2_n70_even_rung_ceiling_k4c_le_7`):**
    Retired `F19` forces `k_R = 2 k_{4C}` (even integer) from the Pati–Salam geometric mean
-   `M_{4C}² = M_Z M_R`. On the proton-pinned bracket `1106/1000 ≤ q ≤ 111/100` (strictly
-   enclosing `q₀ = 1.10997858...`), the `N70` Bring resolvent denominator
+   `M_{4C}² = M_Z M_R`. On the exact window `W14|16`, `q^13 (q^2 - 1) < 1 < q^15 (q^2 - 1)`
+   (`r₁₆ < q < r₁₄`), the `N70` Bring resolvent denominator
    `D_n(q) = 1 - (q - q⁻¹) qⁿ` obeys the exact even-rung equivalence
    `0 < D_{2 k}(q) ↔ k ≤ 7`: every `k_{4C} ≥ 8` (`k_R ≥ 16`) crosses the Bring spectral pole
    (`D_{2 k}(q) < 0`), making **`(k_{4C}, k_R) = (7, 14)` the UNIQUE MAXIMAL even pole-safe rung
@@ -200,80 +200,36 @@ section F2BringEvenCeiling
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Theorem 1 (`F2` Unconditional `N70` + `F19` Even-Rung Ceiling `k_{4C} ≤ 7`, `k_R ≤ 14`):**
-Over ANY strictly ordered commutative ring `R` with `q * qi = 1` on the proton-pinned bracket
-`1106 / 1000 ≤ q ≤ 111 / 100` (strictly enclosing `q₀ = 1.10997858275...`):
+/-- **Theorem 1 (`F2` `N70` + `F19` Even-Rung Ceiling `k_{4C} ≤ 7`, `k_R ≤ 14`, on the Exact Window):**
+Over ANY strictly ordered commutative ring `R` with `q * qi = 1`, `1 < q`, on the exact window
+`W14|16`: `q^13 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently `r₁₆ < q < r₁₄`, `r_n` the root `> 1`
+of `q^(n-1)(q^2 - 1) = 1`):
 1. `0 < bringDenom q qi 14` (`D_{14}(q) > 0`, pole-safe at `k_{4C} = 7, k_R = 14`);
 2. `bringDenom q qi 16 < 0` (`D_{16}(q) < 0`, crosses the Bring pole at `k_{4C} = 8, k_R = 16`);
 3. Exact even-rung equivalence: `∀ k : ℕ, 0 < bringDenom q qi (2 * k) ↔ k ≤ 7`;
-4. Unconditional upper-rung exclusion: `∀ k : ℕ, 8 ≤ k → bringDenom q qi (2 * k) < 0`;
+4. Upper-rung exclusion: `∀ k : ℕ, 8 ≤ k → bringDenom q qi (2 * k) < 0`;
 5. Unique maximal even pole-safe rung:
-   `(0 < bringDenom q qi (2 * k) ∧ ∀ j : ℕ, 0 < bringDenom q qi (2 * j) → j ≤ k) ↔ k = 7`. -/
+   `(0 < bringDenom q qi (2 * k) ∧ ∀ j : ℕ, 0 < bringDenom q qi (2 * j) → j ≤ k) ↔ k = 7`.
+The window is an iff in `q`: the conclusion holds on all of `W14|16` and fails outside it. -/
 theorem f2_n70_even_rung_ceiling_k4c_le_7
-    (q qi : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q)
-    (hqhi : 100 * q ≤ (111 : R)) :
+    (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw14 : q ^ 13 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     0 < bringDenom q qi 14 ∧
     bringDenom q qi 16 < 0 ∧
     (∀ k : ℕ, 0 < bringDenom q qi (2 * k) ↔ k ≤ 7) ∧
     (∀ k : ℕ, 8 ≤ k → bringDenom q qi (2 * k) < 0) ∧
     (∀ k : ℕ, (0 < bringDenom q qi (2 * k) ∧
       ∀ j : ℕ, 0 < bringDenom q qi (2 * j) → j ≤ k) ↔ k = 7) := by
-  have hq1 : 1 < q := by linarith
-  -- Step 1: Prove D_14(q) > 0 via cleared scale M = 100 (100 * q ≤ 111)
   have hD14_pos : 0 < bringDenom q qi 14 := by
     rw [bringDenom_succ_eq q qi hq 13]
-    have h100_15 : (0 : R) < (100 : R) ^ 15 := pow_pos_of_pos (100 : R) (by norm_num) 15
-    have hscale :
-        (100 : R) ^ 15 * (q ^ 15 - q ^ 13) =
-          (100 * q) ^ 13 * ((100 * q) ^ 2 - (100 : R) ^ 2) := by ring
-    have ha0 : (0 : R) ≤ 100 * q := by linarith
-    have hb0 : (0 : R) ≤ (111 : R) := by norm_num
-    have hp1 : (100 * q) ^ 13 ≤ (111 : R) ^ 13 := pow_le_pow_of_nonneg (100 * q) 111 ha0 hqhi 13
-    have hp2 : (100 * q) ^ 2 - (100 : R) ^ 2 ≤ (111 : R) ^ 2 - (100 : R) ^ 2 := by nlinarith
-    have hp2a : (0 : R) ≤ (100 * q) ^ 2 - (100 : R) ^ 2 := by nlinarith
-    have hprod :
-        (100 * q) ^ 13 * ((100 * q) ^ 2 - (100 : R) ^ 2) ≤
-          (111 : R) ^ 13 * ((111 : R) ^ 2 - (100 : R) ^ 2) :=
-      mul_le_mul hp1 hp2 hp2a (pow_nonneg_of_nonneg (111 : R) hb0 13)
-    have hcert : (111 : R) ^ 13 * ((111 : R) ^ 2 - (100 : R) ^ 2) < (100 : R) ^ 15 := by norm_num
-    have hmul_lt : (100 : R) ^ 15 * (q ^ 15 - q ^ 13) < (100 : R) ^ 15 * 1 := by linarith
-    have hlt : q ^ 15 - q ^ 13 < 1 := by
-      by_contra hge
-      have hge' : 1 ≤ q ^ 15 - q ^ 13 := not_lt.mp hge
-      have : (100 : R) ^ 15 * 1 ≤ (100 : R) ^ 15 * (q ^ 15 - q ^ 13) :=
-        mul_le_mul_of_nonneg_left hge' (le_of_lt h100_15)
-      linarith
+    have e : q ^ 15 - q ^ 13 = q ^ 13 * (q ^ 2 - 1) := by ring
     change 0 < 1 - (q ^ 15 - q ^ 13)
-    linarith
-  -- Step 2: Prove D_16(q) < 0 via cleared scale M = 1000 (1106 ≤ 1000 * q)
+    rw [e]; linarith
   have hD16_neg : bringDenom q qi 16 < 0 := by
     rw [bringDenom_succ_eq q qi hq 15]
-    have h1000_17 : (0 : R) < (1000 : R) ^ 17 := pow_pos_of_pos (1000 : R) (by norm_num) 17
-    have hscale :
-        (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) =
-          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
-    have ha0 : (0 : R) ≤ (1106 : R) := by norm_num
-    have hb0 : (0 : R) ≤ 1000 * q := by linarith
-    have hp1 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 :=
-      pow_le_pow_of_nonneg (1106 : R) (1000 * q) ha0 hqlo 15
-    have hp2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by nlinarith
-    have hp2a : (0 : R) ≤ (1106 : R) ^ 2 - (1000 : R) ^ 2 := by norm_num
-    have hprod :
-        (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
-          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) :=
-      mul_le_mul hp1 hp2 hp2a (pow_nonneg_of_nonneg (1000 * q) hb0 15)
-    have hcert : (1000 : R) ^ 17 < (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by
-      norm_num
-    have hmul_gt : (1000 : R) ^ 17 * 1 < (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) := by linarith
-    have hgt : 1 < q ^ 17 - q ^ 15 := by
-      by_contra hle
-      have hle' : q ^ 17 - q ^ 15 ≤ 1 := not_lt.mp hle
-      have : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (1000 : R) ^ 17 * 1 :=
-        mul_le_mul_of_nonneg_left hle' (le_of_lt h1000_17)
-      linarith
+    have e : q ^ 17 - q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
     change 1 - (q ^ 17 - q ^ 15) < 0
-    linarith
+    rw [e]; linarith
   have hge8 : ∀ k : ℕ, 8 ≤ k → bringDenom q qi (2 * k) < 0 := by
     intro k hk
     have hle : bringDenom q qi (2 * k) ≤ bringDenom q qi 16 :=
@@ -380,15 +336,14 @@ structure F2BringEvenCeilingMaximalPremise (R : Type*) [CommRing R] [LinearOrder
   maximal_even : ∀ j : ℕ, 0 < bringDenom q qi (2 * j) → j ≤ k4C
 
 /-- **Theorem 3 (`F2` Pure-Substrate Maximal-Even-Rung Uniqueness):**
-On the proton-pinned bracket `1106 / 1000 ≤ q ≤ 111 / 100`, `F2BringEvenCeilingMaximalPremise`
-holds **if and only if `(k4C, kR) = (7, 14)`** (zero phenomenological inputs!). -/
+On the exact window `W14|16` (`q^13 (q^2 - 1) < 1 < q^15 (q^2 - 1)`, i.e. `r₁₆ < q < r₁₄`),
+`F2BringEvenCeilingMaximalPremise` holds **if and only if `(k4C, kR) = (7, 14)`**. -/
 theorem f2_maximal_even_pole_safe_selects_7_14
-    (q qi : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q)
-    (hqhi : 100 * q ≤ (111 : R))
+    (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw14 : q ^ 13 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1))
     (k4C kR : ℕ) :
     F2BringEvenCeilingMaximalPremise R q qi k4C kR ↔ k4C = 7 ∧ kR = 14 := by
-  have hmax := (f2_n70_even_rung_ceiling_k4c_le_7 q qi hq hqlo hqhi).2.2.2.2
+  have hmax := (f2_n70_even_rung_ceiling_k4c_le_7 q qi hq hq1 hw14 hw16).2.2.2.2
   constructor
   · intro hp
     have hps : 0 < bringDenom q qi (2 * k4C) := by rw [← hp.even_lock]; exact hp.pole_safe
@@ -648,29 +603,29 @@ section MasterPackageAndNonVacuity
 
 /-- **Master `F2` + `F6` Algebraic Selection Package:**
 Unifies (1) the `N70`+`F19` pure-substrate maximal even pole-safe rung theorem
-`(k_{4C}, k_R) = (7, 14)` on `1106/1000 ≤ q ≤ 111/100`, (2) `N46` fundamental rank-2 minimality
+`(k_{4C}, k_R) = (7, 14)` on the exact window `W14|16` (`q^13 (q^2 - 1) < 1 < q^15 (q^2 - 1)`), (2) `N46` fundamental rank-2 minimality
 of `(1,1,1,0)` over `(1,1,0,1)`, and (3) exact coupling-independent RG scale & proton-lifetime
 dominance of `(1,1,1,0)` over `(1,1,0,1)`. -/
 theorem master_f2_f6_bring_ceiling_and_doublet_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q) (hqhi : 100 * q ≤ (111 : R)) :
+    (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw14 : q ^ 13 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     (∀ k4C kR : ℕ, F2BringEvenCeilingMaximalPremise R q qi k4C kR ↔ k4C = 7 ∧ kR = 14) ∧
     (∀ k : ℕ, 8 ≤ k → bringDenom q qi (2 * k) < 0) ∧
     (q2 q qi < q3 q qi ∧
      custodialTriDet (1 : R) 0 < custodialTriDet 0 1 ∧
      custodialDetGap (0 : R) 1 < custodialDetGap 1 0) ∧
     (∀ Nchi NDel : ℕ, F6MinimalFundamentalBreakingPremise Nchi NDel ↔ Nchi = 1 ∧ NDel = 0) := by
-  have hq1 : 1 < q := by linarith
-  have hceil := f2_n70_even_rung_ceiling_k4c_le_7 q qi hq hqlo hqhi
+  have hceil := f2_n70_even_rung_ceiling_k4c_le_7 q qi hq hq1 hw14 hw16
   have hrep := f6_doublet_vs_triplet_rep_minimality q qi hq hq1
-  exact ⟨f2_maximal_even_pole_safe_selects_7_14 q qi hq hqlo hqhi,
+  exact ⟨f2_maximal_even_pole_safe_selects_7_14 q qi hq hq1 hw14 hw16,
          hceil.2.2.2.1,
          ⟨hrep.1.2.2, hrep.2.2.1.2.1, hrep.2.2.2.1.2.2.1⟩,
          f6_minimal_fundamental_selects_1110⟩
 
 /-- Concrete `ℤ` non-vacuity witness certifying:
-1. Both `N70` integer pole certificates (`D_{14}(111/100) > 0` and `D_{16}(1106/1000) < 0`);
+1. Both `N70` integer pole certificates (`D_{14}(111/100) > 0` and `D_{16}(1106/1000) < 0`),
+   i.e. the root isolation `r₁₆ < 1106/1000 < 111/100 < r₁₄` (the window `W14|16` is non-empty);
 2. `F6MinimalFundamentalBreakingPremise 1 0` holds while `(0,1)` and `(0,0)` fail;
 3. Exact 4-cell custodial determinant chain `16500 < 17130 < 17640 < 18270` and
    exact cleared shift weights `588 * 17130 = 571 * 17640 = 10072440`, `588 - 571 = 17`,
