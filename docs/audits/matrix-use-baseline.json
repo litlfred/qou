@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 21875,
-  "literal": 1590
+  "type": 21759,
+  "literal": 1596
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -402,9 +402,6 @@
   },
   "lean/BraidKnotOctonion/SeminormalRangeTop.lean": {
    "type": 9
-  },
-  "lean/BraidKnotOctonion/SeminormalSimpleSpectrum.lean": {
-   "type": 1
   },
   "lean/BraidKnotOctonion/SkeinFromHecke.lean": {
    "type": 7,
@@ -2640,10 +2637,6 @@
    "type": 16,
    "literal": 6
   },
-  "lean/QOU/Nuclear/TermCompletenessClebschGordan.lean": {
-   "type": 199,
-   "literal": 10
-  },
   "lean/QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
    "type": 48
   },
@@ -2817,6 +2810,10 @@
   "lean/QOU/StandardModel/ColourObstruction.lean": {
    "type": 10,
    "literal": 2
+  },
+  "lean/QOU/StandardModel/ColourSingletFramingPhase.lean": {
+   "type": 83,
+   "literal": 16
   },
   "lean/QOU/StandardModel/ColourTripletCommutant.lean": {
    "type": 107,
