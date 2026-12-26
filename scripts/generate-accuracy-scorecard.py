@@ -240,7 +240,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
     ("computations/standard_model/nucleon-cloudy-bag-radii.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag nucleon axial & EM radii: r_A 0.66611 fm +0.008 sigma, M_A 1026.19 MeV +0.009 sigma, r_M^p 0.84983 fm -0.045 sigma, r_E^p & <r_E^2>_n enclosing CODATA/PDG, selected = none, conditional)"),
     ("computations/standard_model/electroweak-f6-f7-running-bridge.witness.json", "§3.3a, §4 (zero-fit two-stage custodial LR running F6 across 4 scalar cells & Bloch-B_3 Form C 1/alpha F7 15.15x collapse -2.383 sigma -> -0.157 sigma, selected = none, conditional)"),
-    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses measured PDG M_Z and m_tau (F22 External input), 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
+    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses the paper's two-stage M_Z (conditional on conj:wz-carrier-fibre-surface-mass) and QOU m_tau; running m_b, m_c typed in, 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
     ("computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json", "§3.3a, §4 (zero-fit 5-loop QED + 1L EW electron g-2 a_e -0.564 sigma / -0.063 ppb vs Fan 2023, muon a_mu^EW -0.007 sigma, & NNLO top width Gamma_t -0.18 sigma, selected = none, conditional)"),
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
@@ -2884,7 +2884,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_rel_human((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}`** ($\\Gamma_Z$) | "
             f"`{_fmt_ppq((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}` | "
             f"**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`** ($\\Gamma_Z$); **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`** ($\\Gamma_{{\\ell\\ell}}$) | No | "
-            f"**[Conditional]({gl_rel})** (uses measured PDG $M_Z$ and $m_\\tau$ (row F22, External input), `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (uses the paper's two-stage $M_Z$, conditional on `conj:wz-carrier-fibre-surface-mass`, and QOU $m_\\tau$; running $m_b$, $m_c$ typed in, `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
             f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (both anchored on the measured PDG $M_Z$, F22 External input); "
             f"2L EW + 3L QCD yields $\\Gamma_Z$ **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`**, "
             f"$\\Gamma_{{\\ell\\ell}} = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_MeV']), 3)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`**), "
@@ -6548,14 +6548,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4). Source:
         # tier-2/3 hand check of the measured-literal triage, 2026-12-25 (#39 ... #128).
         # F22: PDG M_Z as the scale of the QOU alpha_s run / on-shell s^2 / Z propagator.
-        "dis-sum-rules-and-crewther-bridge.witness.json": ("F22",),
-        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F22",),
+        # Owner tap 2026-12-26 12:56Z ("Swap and cascade", decision
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQMYLLuhL6bd6uvPFKSzk6UfP): the EW precision probe, the qcd-running
+        # anchor and their readers now use the paper's two-stage M_Z/M_W, so dis-sum-rules, qcd-running,
+        # sphaleron, APV, Higgs-BR and hadronic-tau lost their F22 tag. These still type PDG M_Z:
         "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
-        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22",),
         "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22",),
         "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
-        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22",),
         # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
         "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
@@ -6574,7 +6573,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
         # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
         # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
-        "hadronic-tau-decay-rtau-bridge.witness.json": ("F22",),
         "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).

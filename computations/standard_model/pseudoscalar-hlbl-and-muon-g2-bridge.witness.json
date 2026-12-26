@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:12:14.182008+00:00",
-  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:16:29.834349+00:00",
+  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
   "assertions": [
     {
       "name": "All 7 SymPy exact HLbL, ABJ-proportionality, FKS sum-rule, and Jacobian identities have zero defect",
@@ -94,7 +94,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 132,
+  "durationMs": 18,
   "computation": "pseudoscalar-hlbl-and-muon-g2-bridge",
   "scriptFile": "pseudoscalar_hlbl_and_muon_g2_bridge_probe.py",
   "scriptHash": "b1932a02a4c8",
@@ -108,7 +108,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -238,7 +238,7 @@
       "out_dps": 85,
       "max_arb_ball_radius": "1.20780e-104"
     },
-    "elapsed_ms": 19585,
+    "elapsed_ms": 3904,
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "role": "experimental_comparison_target_only",

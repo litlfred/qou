@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:07:52.572520+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T13:13:52.167144+00:00",
+  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_and_gls_antiderivative_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 16,
   "computation": "qou-inner-radiative-correction-delta-rv",
   "scriptFile": "qou_inner_radiative_correction_delta_rv_probe.py",
-  "scriptHash": "090ad41ccb6e",
-  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "scriptHash": "0c36736c51bf",
+  "scriptCommitSha": "5f6ace0bba4a36011e3fefe8ddd876e07624b49d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -81,7 +81,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
   },
-  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv without external dispersion inputs (110/85-dps); uses measured PDG M_Z (M_Z_anchor of the qcd-running witness; row F25 External input, tier-1 remedy #10)",
+  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv without external dispersion inputs (110/85-dps); M_Z is the paper's two-stage value (M_Z_anchor of the qcd-running witness; owner tap 2026-12-26)",
   "data": {
     "protocol": {
       "strangler_gap_addressed": "F25",
@@ -91,7 +91,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "uses_external_dispersive_delta_rv": false,
-      "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness)",
+      "measured_inputs": "none for M_Z: two-stage on-shell M_Z (M_Z_anchor_GeV_85dps of the qcd-running witness, owner tap 2026-12-26)",
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUInnerRadiativeDeltaRV.lean"
     },
     "symbolic_verification": {
@@ -107,7 +107,7 @@
       "M_W_plancherel_QOU_GeV": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
       "M_Z_QOU_GeV": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
       "M_Z_anchor_measured_GeV": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
-      "M_Z_key_note": "M_Z_QOU_GeV is a legacy alias: the value is the measured PDG M_Z anchor, not a QOU prediction (tier-1 remedy #10, 2026-12-25); read M_Z_anchor_measured_GeV.",
+      "M_Z_key_note": "Both keys hold the paper's two-stage on-shell M_Z (owner tap 2026-12-26 12:56Z); M_Z_anchor_measured_GeV keeps its old name only for existing consumers.",
       "m_p_QOU_GeV": "0.9382720894273242473639400000000000000000000000000000000000000000000000000000000000000",
       "m_rho_ksrf_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
       "m_a1_weinberg_QOU_GeV": "1.168240293777282799375280093534020205208660442961223738912034888956503529263802435543",

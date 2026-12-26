@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:29:48.768674+00:00",
-  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:16:11.350002+00:00",
+  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -70,10 +70,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 170,
+  "durationMs": 11,
   "computation": "qou-substrate-chiral-anomaly-and-michel-bridge",
   "scriptFile": "qou_substrate_chiral_anomaly_and_michel_bridge_probe.py",
-  "scriptHash": "e43f5b899c38",
+  "scriptHash": "03519cc22de5",
   "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -84,7 +84,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -102,7 +102,7 @@
     "flint_dps": 115,
     "mpmath_dps": 110,
     "output_dps": 85,
-    "duration_ms": 995,
+    "duration_ms": 126,
     "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
   },
   "data": {
@@ -208,10 +208,10 @@
       "delta_VA": "0.75",
       "xi_delta_over_rho_VA": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "endpoint_norm_3_minus_2rho": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "M_W_plancherel_qou_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
-      "M_R_custodial_1110_GeV": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
-      "defect_1_minus_Pmu_xi_custodial": "1.816655595052219724988410778268315229567551114657223864035507193702987894412100917478e-35",
-      "Pmu_xi_custodial": "0.9999999999999999999999999999999999818334440494778027501158922173168477043244888534278"
+      "M_W_plancherel_qou_GeV": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
+      "M_R_custodial_1110_GeV": "46219846158.20004722403106972920137117134307991285305751788793991169220497511602191640",
+      "defect_1_minus_Pmu_xi_custodial": "1.816655595052208207205607273365586720893206507210543520322980759839024855445884694802e-35",
+      "Pmu_xi_custodial": "0.9999999999999999999999999999999999818334440494779179279439272663441327910679349278946"
     },
     "pillar4_vmd_dispersion_and_hlbl_pole_85dps": {
       "r2_pi_VMD_qou_fm2": "0.3423653651327969293425036520621906838908752356077134260348312130298242779366315141614",

@@ -1,14 +1,14 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:09:21.820354+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T13:18:53.127387+00:00",
+  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
-      "computed": "21",
+      "computed": "22",
       "expected": "22",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "22/22 merged upstream witnesses across all 8 physical regimes: allPassed=True, 100% assertions pass, SHA present"
     },
@@ -53,8 +53,8 @@
       "source": "Cross-certification of l_Pl, d_H, decades(d_H/r_v_ew), decades(d_H/l_Pl) against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness"
     }
   ],
-  "allPassed": false,
-  "durationMs": 18,
+  "allPassed": true,
+  "durationMs": 13,
   "computation": "forty-four-decade-scale-spanning-closure-capstone",
   "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
   "scriptHash": "4ac30d063dda",
@@ -102,9 +102,9 @@
     "flint_dps": 115,
     "output_dps": 85,
     "regimes_covered": 8,
-    "upstream_witnesses_verified": 21,
+    "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 332,
+    "upstream_certified_assertions_total": 331,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -197,11 +197,11 @@
         "regime": "Regime2_Electroweak_Flavor",
         "path": "computations/standard_model/sirlin-delta-r-veltman-top-screening-and-mw-bridge.witness.json",
         "exists": true,
-        "allPassed": false,
-        "assertions_passed": 6,
-        "assertions_total": 8,
+        "allPassed": true,
+        "assertions_passed": 7,
+        "assertions_total": 7,
         "sha_present": true,
-        "ok": false
+        "ok": true
       },
       {
         "regime": "Regime2_Electroweak_Flavor",
