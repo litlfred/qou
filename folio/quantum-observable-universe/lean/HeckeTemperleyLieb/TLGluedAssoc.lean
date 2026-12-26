@@ -25,6 +25,10 @@ open QOU.HeckeTemperleyLieb.TLRectHom QOU.HeckeTemperleyLieb.TLQuotientModular
 open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLSlideIso
 open QOU.HeckeTemperleyLieb.TLZigzag QOU.HeckeTemperleyLieb.TLGluedTensor
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 /-! ## Slide words one level up -/
 
 section Words
@@ -291,10 +295,10 @@ noncomputable def gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (
 theorem pre_gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (hb : b ≤ N)
     (pb : b % 2 = N % 2) (φ : Q T N) (hφ : φ ∈ HomSp T N a b) :
     pre (X := GObj.mk a) (Y := GObj.mk b) N ha pa hb pb (gl T hε N ha pa hb pb φ hφ) =
-      lmk φ hφ := by
+      lmk (X := lo (GObj.mk a) N ha pa) (Y := lo (GObj.mk b) N hb pb) φ hφ := by
   apply (leg T hε N).map_injective
-  rw [leg_pre]
-  rfl
+  change _ = gl T hε N ha pa hb pb φ hφ
+  exact leg_pre N ha pa hb pb _
 
 theorem gl_pre (N : ℕ) {X Y : GObj T hε} (hX : X.a ≤ N) (pX : X.a % 2 = N % 2) (hY : Y.a ≤ N)
     (pY : Y.a % 2 = N % 2) (f : X ⟶ Y) :

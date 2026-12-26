@@ -62,6 +62,10 @@ namespace QOU.HeckeTemperleyLieb.TLRectFibre
 open CategoryTheory RTL RTL.Assoc QOU.HeckeTemperleyLieb.TLRect
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 universe u
 
 variable {K : Type u} [CommRing K]
@@ -130,7 +134,6 @@ theorem rho_eq_Wt (q : K) {n m : ℕ} (d : TLDiagram n m) (x : Fin m → Fin 2)
       omega
   · intro e he
     have he' := List.mem_toFinset.mp he
-    simp only
     rw [partner_fst d.w he']
   · intro p _; rfl
   · intro e he

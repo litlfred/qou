@@ -512,7 +512,6 @@ theorem compPartner_tens {p : ℕ} (hp : p < n + n' + (k + k')) :
     rw [tensPi_tsh, compPartner_def, ptOf_tsh hq]
     obtain ⟨hD, hout⟩ := outer_ptOf n m k hq
     have := endOf_emb (embL d1 e1 d2 e2) (walkHyp d1 e1) (walkHyp _ _) hD hout
-    simp only at this
     rw [this]
     obtain ⟨hyD, hyout, -, -⟩ := endOf_spec (walkHyp d1 e1) hD hout
     rw [posOf_tensL (old_of_DG hyD) hyout]
@@ -1030,6 +1029,10 @@ end Kauffman
 section Examples
 
 open CategoryTheory MonoidalCategory
+
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
 
 /-- Stacking `U ⊗ U` on itself closes two loops, one in each half. -/
 example : (tensD (U 2 0 (by omega)) (U 2 0 (by omega))).comp (tensD (U 2 0 (by omega))
