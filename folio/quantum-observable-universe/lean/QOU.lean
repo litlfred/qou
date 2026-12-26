@@ -1518,6 +1518,7 @@ import MathlibExt.SimplexLift
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SimplicialModuleHomology
 import MathlibExt.SimplyConnectedCocycle
+import MathlibExt.SingleLinkHolonomy
 import MathlibExt.SingularHomotopyInvariance
 import MathlibExt.SingularNaturality
 import MathlibExt.SingularPairs
@@ -1626,6 +1627,7 @@ import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
 import MathlibExt.TwistedGroupAlgebra.Simple
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UnitModulus
+import MathlibExt.UnitarySumNorm
 import MathlibExt.UnitsExtend
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.UqSl2Classification
@@ -6725,11 +6727,17 @@ import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Transcendental.Confinement.ColourWeightAreaLaw
 import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
+import QOU.Transcendental.Confinement.ExpQuadraticBounds
+import QOU.Transcendental.Confinement.ExponentialTilt
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.KKTMap
 import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.OperatorPositiveTrace
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
+import QOU.Transcendental.Confinement.SU3Coupling
+import QOU.Transcendental.Confinement.SU3OneLink
+import QOU.Transcendental.Confinement.SU3OneNeighbour
+import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.CrossingEnergyEqOneIff
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.HoefsmitBSquaredAtSilverRatio

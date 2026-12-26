@@ -7,8 +7,8 @@ set_option linter.unusedSectionVars false
 # A change far away has little effect
 
 The set of links may be infinite. The weight of a finite set `Λ` of plaquettes is
-`W = ∏ p ∈ Λ, f (hol p U)`, with `f > 0` on a compact group and `r f a ≤ f b`. A plaquette has at
-most `s + 1` links and a link lies in at most `m` plaquettes. Put `α = m s (1 - r) / (1 + r)`.
+`W = ∏ p ∈ Λ, w p`, where the weights `w` form a `Coupling` with constant `c`. A plaquette has at
+most `s + 1` links and a link lies in at most `m` plaquettes. Put `α = m s c`.
 
 Let `F` depend only on a finite set `S₀` of links, and by at most `D` on each. Multiply the weight
 by a positive factor `H` that ignores all links within `n` steps of `S₀`. Then
@@ -79,24 +79,21 @@ noncomputable def tilted (M : LinkAverage E G) (W H : C(E → G, ℝ)) (hW : ∀
 /-- **The effect of a far factor decays geometrically, uniformly in the volume.** -/
 theorem tilt_decay (M : LinkAverage E G) {edges : P → Finset E} {star : E → Finset P}
     (hstar : ∀ k p, k ∈ edges p → p ∈ star k) {m s : ℕ} (hm : ∀ k, (star k).card ≤ m)
-    (hs : ∀ p, (edges p).card ≤ s + 1) {hol : P → (E → G) → G}
-    (hhol : ∀ p U U', (∀ j ∈ edges p, U j = U' j) → hol p U = hol p U') {f : G → ℝ} {r : ℝ}
-    (hf : ∀ a, 0 < f a) (hr0 : 0 < r) (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b)
-    (hα : (1 - r) / (1 + r) * (m * s) < 1) {w : P → C(E → G, ℝ)}
-    (hw : ∀ p U, w p U = f (hol p U)) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
+    (hs : ∀ p, (edges p).card ≤ s + 1) {w : P → C(E → G, ℝ)} {c : ℝ} (B : Coupling M edges w c)
+    (hα : c * (m * s) < 1) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
     (hF0 : ∀ U U', (∀ j ∈ S₀, U j = U' j) → F U = F U')
     (hF : ∀ k U U', (∀ j, j ≠ k → U j = U' j) → |F U - F U'| ≤ D) (n : ℕ) (Λ : Finset P)
     {H : C(E → G, ℝ)} (hHpos : ∀ U, 0 < H U)
     (hH : ∀ l ∈ grow star edges S₀ n, ∀ U U', (∀ j, j ≠ l → U j = U' j) → H U = H U') :
     |M.I.mean ((∏ p ∈ Λ, w p) * F) / M.I.mean (∏ p ∈ Λ, w p) -
         M.I.mean ((∏ p ∈ Λ, w p) * H * F) / M.I.mean ((∏ p ∈ Λ, w p) * H)| ≤
-      S₀.card * D * (((1 - r) / (1 + r) * (m * s)) ^ n / (1 - (1 - r) / (1 + r) * (m * s))) := by
+      S₀.card * D * ((c * (m * s)) ^ n / (1 - c * (m * s))) := by
   have hWpos : ∀ U, 0 < (∏ p ∈ Λ, w p) U := fun U => by
     rw [ContinuousMap.coe_prod, Finset.prod_apply]
-    exact prod_pos fun p _ => by rw [hw]; exact hf _
+    exact prod_pos fun p _ => B.pos p U
   obtain ⟨ν, h1, h2⟩ := tilted M _ H hWpos hHpos
   rw [← h1]
-  exact state_decay M hstar hm hs hhol hf hr0 hr1 hr hα hw hD hF0 hF n Λ ν
+  exact state_decay M hstar hm hs B hα hD hF0 hF n Λ ν
     fun l hl => h2 l (hH l hl)
 
 end QOU.Transcendental.Confinement.HeatBath

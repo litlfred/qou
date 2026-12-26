@@ -13,9 +13,13 @@ with weight `W`, also when `W` is multiplied by a factor that ignores `l` (`proj
 at most the dependence of `K` on `l` (`dist`); and it changes the dependence on another link `k`
 by at most `J k l` times the dependence on `l` (`infl`).
 
-`bath` constructs it for `W = ∏ p, f (hol p U)`, with `f > 0` on a compact group and `r f a ≤ f b`.
-Then `J k l = n (1 - r) / (1 + r)`, where `n` counts the plaquettes through both links. The set of
-links may be infinite; the set of plaquettes is finite.
+`bathOf` constructs it for a positive weight `W`, from a bound `J` for the effect of a change of `W`
+on the means over one link. `bath` is the case `W = ∏ p, f (hol p U)`, with `f > 0` on a compact
+group and `r f a ≤ f b`. Then `J k l = n (1 - r) / (1 + r)`, where `n` counts the plaquettes through
+both links. The set of links may be infinite; the set of plaquettes is finite.
+
+A `Coupling` is a family of plaquette weights with a heat bath for every finite set of plaquettes,
+in which `J k l = n c` for one constant `c`.
 
 This file has only definitions and no theorem.
 -/
@@ -42,13 +46,14 @@ structure Bath (M : LinkAverage E G) (W : C(E → G, ℝ)) (J : E → E → ℝ)
     (∀ k U U', (∀ j, j ≠ k → U j = U' j) → |K U - K U'| ≤ d k) → ∀ k l, k ≠ l →
     ∀ U U', (∀ j, j ≠ k → U j = U' j) → |Q l K U - Q l K U'| ≤ d k + J k l * d l
 
-/-- The heat bath of a product weight whose factors vary little. -/
-noncomputable def bath [CompactSpace G] (M : LinkAverage E G) {N : E → P → ℕ}
-    {hol : P → (E → G) → G} (hN : Uses N hol) {f : G → ℝ} {r : ℝ} (hf : ∀ a, 0 < f a) (hr0 : 0 < r)
-    (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b) (W : C(E → G, ℝ))
-    (hW : ∀ U, W U = ∏ p, f (hol p U)) :
-    Bath M W fun k l => common N k l * ((1 - r) / (1 + r)) :=
-  have hWpos : ∀ U, 0 < W U := fun U => by rw [hW]; exact prod_pos fun p _ => hf _
+/-- The heat bath of a positive weight. The influence `J k l` has to bound how much the mean over
+the link `l` of a function of that link moves when the weight changes through the link `k`. -/
+noncomputable def bathOf (M : LinkAverage E G) {J : E → E → ℝ} (W : C(E → G, ℝ))
+    (hWpos : ∀ U, 0 < W U)
+    (hJ : ∀ k l, k ≠ l → ∀ U U', (∀ j, j ≠ k → U j = U' j) → ∀ (u : C(G, ℝ)) (D : ℝ),
+      (∀ g g', u g - u g' ≤ D) → |M.m (slice l U W * u) / M.m (slice l U W) -
+        M.m (slice l U' W * u) / M.m (slice l U' W)| ≤ J k l * D) :
+    Bath M W J :=
   -- monotonicity of the one-link mean
   have monom : ∀ a b : C(G, ℝ), (∀ g, a g ≤ b g) → M.m a ≤ M.m b := fun a b h => by
     have := M.m_nonneg (b - a) fun U => sub_nonneg.2 (h U)
@@ -106,27 +111,14 @@ noncomputable def bath [CompactSpace G] (M : LinkAverage E G) {N : E → P → �
   -- the influence of the link `k` on the average over the link `l`
   have infl : ∀ (K : C(E → G, ℝ)) (d : E → ℝ), (∀ k, 0 ≤ d k) →
       (∀ k U U', (∀ j, j ≠ k → U j = U' j) → |K U - K U'| ≤ d k) → ∀ k l, k ≠ l →
-      ∀ U U', (∀ j, j ≠ k → U j = U' j) →
-        |Q l K U - Q l K U'| ≤ d k + common N k l * ((1 - r) / (1 + r)) * d l := by
+      ∀ U U', (∀ j, j ≠ k → U j = U' j) → |Q l K U - Q l K U'| ≤ d k + J k l * d l := by
     intro K d hd h k l hkl U U' hU
-    obtain ⟨κ, hκ, hw⟩ := weight_ratio (N := N) (hol := hol) hN hf hr0 hr1 hr (l := l) hU
-    set R := r ^ common N k l with hR
-    have hR0 : 0 < R := pow_pos hr0 _
-    have hR1 : R ≤ 1 := pow_le_one₀ hr0.le hr1
     let w := slice l U W
     let w' := slice l U' W
     let u := slice l U K
     let u' := slice l U' K
-    have hw1 : ∀ g, R * (κ * w g) ≤ w' g := fun g => by
-      change R * (κ * W (upd l g U)) ≤ W (upd l g U')
-      rw [hW, hW]; exact (hw g).1
-    have hw2 : ∀ g, R * w' g ≤ κ * w g := fun g => by
-      change R * W (upd l g U') ≤ κ * W (upd l g U)
-      rw [hW, hW]; exact (hw g).2
     have wpos : ∀ g, 0 < w g := fun g => hWpos _
-    have wpos' : ∀ g, 0 < w' g := fun g => hWpos _
     have z0 : 0 < M.m w := M.m_pos _ wpos
-    have z0' : 0 < M.m w' := M.m_pos _ wpos'
     have eQ : Q l K U = M.m (w * u) / M.m w := by
       change M.A l (W * K) U / M.A l W U = _; rw [M.A_apply, M.A_apply]; rfl
     have eQ' : Q l K U' = M.m (w' * u') / M.m w' := by
@@ -148,20 +140,60 @@ noncomputable def bath [CompactSpace G] (M : LinkAverage E G) {N : E → P → �
       rw [← sub_div, abs_div, abs_of_pos z0, div_le_iff₀ z0]
       exact abs_le.2 ⟨by linarith, b1⟩
     -- then change the weight
-    have a2 : |M.m (w * u') / M.m w - M.m (w' * u') / M.m w'| ≤ (1 - R) / (1 + R) * d l := by
+    have a2 := hJ k l hkl U U' hU u' (d l) fun g g' =>
+      (abs_le.1 (h l (upd l g U') (upd l g' U') fun j hj => by rw [upd_ne hj, upd_ne hj])).2
+    rw [eQ, eQ']
+    exact (abs_sub_le _ (M.m (w * u') / M.m w) _).trans (add_le_add a1 a2)
+  { Q := Q
+    Q_apply := fun l K U => by
+      change M.A l (W * K) U / M.A l W U = _
+      rw [M.A_apply, M.A_apply]
+    ind := Qind
+    proj := proj
+    dist := dist
+    infl := infl }
+
+/-- The heat bath of a product weight whose factors vary little. -/
+noncomputable def bath [CompactSpace G] (M : LinkAverage E G) {N : E → P → ℕ}
+    {hol : P → (E → G) → G} (hN : Uses N hol) {f : G → ℝ} {r : ℝ} (hf : ∀ a, 0 < f a) (hr0 : 0 < r)
+    (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b) (W : C(E → G, ℝ))
+    (hW : ∀ U, W U = ∏ p, f (hol p U)) :
+    Bath M W fun k l => common N k l * ((1 - r) / (1 + r)) :=
+  have hWpos : ∀ U, 0 < W U := fun U => by rw [hW]; exact prod_pos fun p _ => hf _
+  bathOf M W hWpos fun k l _ U U' hU u' d hu => by
+    have monom : ∀ a b : C(G, ℝ), (∀ g, a g ≤ b g) → M.m a ≤ M.m b := fun a b h => by
+      have := M.m_nonneg (b - a) fun U => sub_nonneg.2 (h U)
+      rw [map_sub] at this; linarith
+    have hd : 0 ≤ d := by have := hu 1 1; rwa [sub_self] at this
+    obtain ⟨κ, hκ, hw⟩ := weight_ratio (N := N) (hol := hol) hN hf hr0 hr1 hr (l := l) hU
+    set R := r ^ common N k l with hR
+    have hR0 : 0 < R := pow_pos hr0 _
+    have hR1 : R ≤ 1 := pow_le_one₀ hr0.le hr1
+    let w := slice l U W
+    let w' := slice l U' W
+    have hw1 : ∀ g, R * (κ * w g) ≤ w' g := fun g => by
+      change R * (κ * W (upd l g U)) ≤ W (upd l g U')
+      rw [hW, hW]; exact (hw g).1
+    have hw2 : ∀ g, R * w' g ≤ κ * w g := fun g => by
+      change R * W (upd l g U') ≤ κ * W (upd l g U)
+      rw [hW, hW]; exact (hw g).2
+    have wpos : ∀ g, 0 < w g := fun g => hWpos _
+    have wpos' : ∀ g, 0 < w' g := fun g => hWpos _
+    have z0 : 0 < M.m w := M.m_pos _ wpos
+    have z0' : 0 < M.m w' := M.m_pos _ wpos'
+    -- then change the weight
+    have a2 : |M.m (w * u') / M.m w - M.m (w' * u') / M.m w'| ≤ (1 - R) / (1 + R) * d := by
       obtain ⟨g₀, -, h₀⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty u'.continuous.continuousOn
       have c1 : ∀ g, 0 ≤ u' g - u' g₀ := fun g => sub_nonneg.2 (h₀ (Set.mem_univ g))
-      have c2 : ∀ g, 0 ≤ u' g₀ + d l - u' g := fun g => by
-        have := (abs_le.1 (h l (upd l g U') (upd l g₀ U') fun j hj => by
-          rw [upd_ne hj, upd_ne hj])).2
-        change u' g - u' g₀ ≤ d l at this
+      have c2 : ∀ g, 0 ≤ u' g₀ + d - u' g := fun g => by
+        have := hu g g₀
         linarith
       -- integrals against the distances to the two ends
       let up : C(G, ℝ) := u' - algebraMap ℝ C(G, ℝ) (u' g₀)
-      let dn : C(G, ℝ) := algebraMap ℝ C(G, ℝ) (u' g₀ + d l) - u'
+      let dn : C(G, ℝ) := algebraMap ℝ C(G, ℝ) (u' g₀ + d) - u'
       have eup : ∀ v : C(G, ℝ), M.m (v * up) = M.m (v * u') - u' g₀ * M.m v := fun v => by
         rw [← M.m_smul, ← map_sub]; congr 1; ring
-      have edn : ∀ v : C(G, ℝ), M.m (v * dn) = (u' g₀ + d l) * M.m v - M.m (v * u') := fun v => by
+      have edn : ∀ v : C(G, ℝ), M.m (v * dn) = (u' g₀ + d) * M.m v - M.m (v * u') := fun v => by
         rw [← M.m_smul, ← map_sub]; congr 1; ring
       have low : ∀ x : C(G, ℝ), (∀ g, 0 ≤ x g) → R * (κ * M.m (w * x)) ≤ M.m (w' * x) :=
         fun x hx => by
@@ -177,23 +209,41 @@ noncomputable def bath [CompactSpace G] (M : LinkAverage E G) {N : E → P → �
           change R * (w' g * x g) ≤ κ * (w g * x g)
           have := mul_le_mul_of_nonneg_right (hw2 g) (hx g)
           linarith
-      exact abs_avg_sub_avg hR0 hR1 hκ (hd l) z0 z0'
+      exact abs_avg_sub_avg hR0 hR1 hκ hd z0 z0'
         (M.m_nonneg (w * up) fun g => mul_nonneg (wpos g).le (c1 g))
         (M.m_nonneg (w * dn) fun g => mul_nonneg (wpos g).le (c2 g))
         (M.m_nonneg (w' * up) fun g => mul_nonneg (wpos' g).le (c1 g))
         (M.m_nonneg (w' * dn) fun g => mul_nonneg (wpos' g).le (c2 g))
         (eup w) (edn w) (eup w') (edn w') (low up c1) (high up c1) (low dn c2) (high dn c2)
-    have a3 : (1 - R) / (1 + R) * d l ≤ common N k l * ((1 - r) / (1 + r)) * d l :=
-      mul_le_mul_of_nonneg_right (influence_pow hr0 hr1 _) (hd l)
-    rw [eQ, eQ']
-    exact (abs_sub_le _ (M.m (w * u') / M.m w) _).trans (add_le_add a1 (a2.trans a3))
-  { Q := Q
-    Q_apply := fun l K U => by
-      change M.A l (W * K) U / M.A l W U = _
-      rw [M.A_apply, M.A_apply]
-    ind := Qind
-    proj := proj
-    dist := dist
-    infl := infl }
+    exact a2.trans (mul_le_mul_of_nonneg_right (influence_pow hr0 hr1 _) hd)
+
+/-- The number of plaquettes of `Λ` through both links. -/
+def shared {P : Type*} (edges : P → Finset E) (Λ : Finset P) (k l : E) : ℕ :=
+  common (fun k (p : Λ) => if k ∈ edges p.1 then 1 else 0) k l
+
+/-- A family of plaquette weights in which each common plaquette carries an influence of at most `c`
+from one link to another. The weight `w p` is positive and depends only on the links in `edges p`. -/
+structure Coupling {P : Type*} (M : LinkAverage E G) (edges : P → Finset E) (w : P → C(E → G, ℝ))
+    (c : ℝ) where
+  pos : ∀ p U, 0 < w p U
+  loc : ∀ p U U', (∀ j ∈ edges p, U j = U' j) → w p U = w p U'
+  nonneg : 0 ≤ c
+  bath : ∀ Λ : Finset P, Bath M (∏ p ∈ Λ, w p) fun k l => shared edges Λ k l * c
+
+/-- Plaquette weights `f (hol p U)` on any compact group, with `r f a ≤ f b`, form a coupling with
+constant `(1 - r) / (1 + r)`. -/
+noncomputable def Coupling.ofRatio [CompactSpace G] {P : Type*} (M : LinkAverage E G)
+    {edges : P → Finset E} {hol : P → (E → G) → G}
+    (hhol : ∀ p U U', (∀ j ∈ edges p, U j = U' j) → hol p U = hol p U') {f : G → ℝ} {r : ℝ}
+    (hf : ∀ a, 0 < f a) (hr0 : 0 < r) (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b)
+    {w : P → C(E → G, ℝ)} (hw : ∀ p U, w p U = f (hol p U)) :
+    Coupling M edges w ((1 - r) / (1 + r)) where
+  pos p U := by rw [hw]; exact hf _
+  loc p U U' h := by rw [hw, hw, hhol p U U' h]
+  nonneg := div_nonneg (by linarith) (by linarith)
+  bath Λ := HeatBath.bath M (hol := fun p : Λ => hol p.1) (fun k p h U U' hU =>
+      hhol _ _ _ fun j hj => hU j fun e => by subst e; simp [hj] at h) hf hr0 hr1 hr _ fun U => by
+    rw [ContinuousMap.coe_prod, Finset.prod_apply, ← prod_coe_sort Λ fun p => w p U]
+    exact prod_congr rfl fun p _ => hw _ _
 
 end QOU.Transcendental.Confinement.HeatBath

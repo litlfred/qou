@@ -11,7 +11,8 @@ set_option linter.unusedSectionVars false
 `Cell T D` is the type of plaquettes of `(ℤ × ℤ) × T`, each listed once: a transverse plaquette has
 its two directions in increasing order. A plaquette has at most `4` links (`card_links_le`), a link
 lies in at most `2 #D + 2` plaquettes (`card_around_le`), and a holonomy depends only on the links
-of its word (`hol_congr`). When `T` is countable, so is the set of links.
+of its word (`hol_congr`). The four links of a plaquette are different if no transverse shift is `0`
+(`nodup_pword`). When `T` is countable, so is the set of links.
 -/
 
 namespace QOU.StandardModel.CubicalAreaLawVolumeUniform
@@ -91,6 +92,18 @@ theorem mem_around (ε : D → T) (e : Edge T D) (p : Cell T D) (h : e ∈ links
     · exact ⟨k, hkl.ne, by simp [hkl.not_gt]⟩
     · exact ⟨l, hkl.ne', by simp [hkl]⟩
     · exact ⟨k, hkl.ne, by simp [hkl.not_gt]⟩
+
+/-- If no transverse shift is `0`, the four links of a cell are different. -/
+theorem nodup_pword {ε : D → T} (hε : ∀ k, ε k ≠ 0) (p : Cell T D) :
+    ((pword ε p.1).map Prod.fst).Nodup := by
+  have hu : ∀ a, u a ≠ 0 := by intro a; cases a <;> simp [u]
+  obtain ⟨p, hp⟩ := p
+  cases p with
+  | par x t => simp [pword, hu]
+  | mix x t a k => simp [pword, hu, hε, eq_comm]
+  | trans x t k l =>
+    have hkl : k < l := hp
+    simp [pword, hε, hkl.ne, hkl.ne', eq_comm]
 
 /-- A holonomy depends only on the links of its word. -/
 theorem hol_congr {E G : Type*} [DecidableEq E] [Group G] {w : List (E × Bool)} {U U' : E → G}
