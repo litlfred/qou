@@ -15,7 +15,7 @@
 
   Three ingredients:
 
-  1. `DirectionSanityGateClass (m_candidate : ℝ)` (§3b-cond conditional
+  1. `DirectionSanityGateClass (target m_candidate : ℝ)` (§3b-cond conditional
      class PARAMETRIC over the candidate magnitude per Gemini review
      on PR #1890) — axiomatises the property
      `|m_candidate - target| ≤ threshold · |target|` (order-of-
@@ -27,6 +27,9 @@
 
   3. `direction_sanity_threshold_positive` — trivial positivity check
      on the threshold constant.
+
+  The target is an argument. Its value at the substrate, ≈ 0.998, is computed
+  from the measured Q_β, so it is applied in prose and in the probes, not here.
 
   Sorry-free. Composes with PR #1839's `QOU.QBeta.recurrence_step` via
   the Track C unified typeclass.
@@ -45,15 +48,6 @@ namespace QOU.QBeta.DirectionSanityGate
 
 universe u
 
-/-- **The substrate target magnitude.**
-
-    `Q_β^CODATA / (Q_A(q_0) · cos(α_eff(q_0))) ≈ 0.99824` at the
-    proton-pinned q_0; the precision-ladder product
-    `∏_k(1 + c_k u^k)` collectively contributes only ~0.18% of the
-    bare `Q_A · cos` value. -/
--- Ref: [leitner2026] rem:q-beta-direction-sanity-gate
-noncomputable def qBetaTargetMagnitudeAtQ0 : ℝ := 0.99824
-
 /-- **The 10× order-of-magnitude direction-sanity threshold.**
 
     Set deliberately loose: catches order-of-magnitude direction
@@ -65,7 +59,8 @@ noncomputable def directionSanityThreshold : ℝ := 10
 
 /-- **Direction-sanity gate class (§3b-cond, PARAMETRIC).**
 
-    Parametric over the candidate's substrate magnitude `m_candidate`
+    Parametric over the target magnitude `target` and the candidate's magnitude
+    `m_candidate`
     (per Gemini high-priority review on PR #1890): allows multiple
     candidates to be checked in the same environment by instantiating
     the class with each candidate's predicted F(q_0) magnitude.
@@ -74,20 +69,20 @@ noncomputable def directionSanityThreshold : ℝ := 10
     magnitude at q_0 is within the 10× threshold of the target. -/
 -- Ref: [leitner2026] rem:q-beta-direction-sanity-gate
 -- Ref: [pr1850] https://github.com/litlfred/qou/pull/1850
-class DirectionSanityGateClass (m_candidate : ℝ) : Prop where
+class DirectionSanityGateClass (target m_candidate : ℝ) : Prop where
   /-- Structural identity: the candidate's magnitude at q_0 matches
       the target within the 10× threshold. -/
   magnitude_match :
-    |m_candidate - qBetaTargetMagnitudeAtQ0|
-      ≤ directionSanityThreshold * qBetaTargetMagnitudeAtQ0
+    |m_candidate - target|
+      ≤ directionSanityThreshold * target
 
 /-- **The gate theorem (forward direction): under the class, the
     candidate's magnitude matches the target within threshold.** -/
 -- Ref: [leitner2026] rem:q-beta-direction-sanity-gate
 theorem qbeta_direction_sanity_magnitude_match
-    (m_candidate : ℝ) [hC : DirectionSanityGateClass m_candidate] :
-    |m_candidate - qBetaTargetMagnitudeAtQ0|
-      ≤ directionSanityThreshold * qBetaTargetMagnitudeAtQ0 :=
+    (target m_candidate : ℝ) [hC : DirectionSanityGateClass target m_candidate] :
+    |m_candidate - target|
+      ≤ directionSanityThreshold * target :=
   hC.magnitude_match
 
 /-- **The gate theorem (refute direction): rejection lemma.**
@@ -98,11 +93,11 @@ theorem qbeta_direction_sanity_magnitude_match
     REFUTED. -/
 -- Ref: [leitner2026] rem:q-beta-direction-sanity-gate
 theorem direction_sanity_gate_reject
-    (m_candidate : ℝ)
+    (target m_candidate : ℝ)
     (h_mismatch :
-      |m_candidate - qBetaTargetMagnitudeAtQ0|
-        > directionSanityThreshold * qBetaTargetMagnitudeAtQ0) :
-    ¬ DirectionSanityGateClass m_candidate := by
+      |m_candidate - target|
+        > directionSanityThreshold * target) :
+    ¬ DirectionSanityGateClass target m_candidate := by
   intro hC
   exact absurd hC.magnitude_match (not_le.mpr h_mismatch)
 
