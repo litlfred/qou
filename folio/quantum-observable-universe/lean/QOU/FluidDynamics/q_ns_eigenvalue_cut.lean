@@ -130,7 +130,11 @@ theorem lamz_strictMono {P w w' : K} (hP : 1 < P) (hw : 1 ≤ w) (hww : w < w') 
   -- lamz P w = P/(P−1)² · f w with f w = P w − (P+1) + 1/w
   have hf : ∀ v : K, 0 < v → lamz P v = P / (P - 1) ^ 2 * (P * v - (P + 1) + 1 / v) := by
     intro v hv
-    rw [lamz]; field_simp; ring
+    rw [lamz]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-P*(P - 1)⁻¹^2*(v*v⁻¹ - 1)*(P*v - P - 1)*(P*(P - 1)⁻¹ - (P - 1)⁻¹
+        + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hd.ne'))
+        + (P*(P - 1)⁻¹^4*(P - 1)^2*(P*v - P - 1)) * (mul_inv_cancel₀ hv.ne')
   rw [hf w hw0, hf w' hw'0]
   have hc : 0 < P / (P - 1) ^ 2 := div_pos (by linarith) hd
   apply mul_lt_mul_of_pos_left _ hc
@@ -138,7 +142,9 @@ theorem lamz_strictMono {P w w' : K} (hP : 1 < P) (hw : 1 ≤ w) (hww : w < w') 
   have h1 : 1 / w' < 1 := by rw [div_lt_one hw'0]; linarith
   have h2 : 1 / w ≤ 1 := by rw [div_le_one hw0]; exact hw
   have key : P * w' - (P + 1) + 1 / w' - (P * w - (P + 1) + 1 / w)
-      = (w' - w) * (P - 1 / (w * w')) := by field_simp; ring
+      = (w' - w) * (P - 1 / (w * w')) := by
+    simp only [one_div, mul_inv]
+    linear_combination w⁻¹ * mul_inv_cancel₀ hw'0.ne' - w'⁻¹ * mul_inv_cancel₀ hw0.ne'
   have h3 : 1 / (w * w') < 1 := by
     rw [div_lt_one (by positivity)]; nlinarith
   have : 0 < (w' - w) * (P - 1 / (w * w')) := mul_pos (by linarith) (by linarith)

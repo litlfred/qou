@@ -2,7 +2,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity
@@ -65,15 +65,15 @@ theorem sigma1_braid_one (hq : q ≠ 0) :
     s1one q * s2one q * s1one q = s2one q * s1one q * s2one q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [s1one, s2one, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    first | (field_simp; done) | (field_simp; ring)
+    simp [s1one, s2one, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> ring1
 
 theorem sigma1_braid_two (hq : q ≠ 0) :
     s1two q * s2two q * s1two q = s2two q * s1two q * s2two q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [s1two, s2two, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    first | (field_simp; done) | (field_simp; ring)
+    simp [s1two, s2two, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> ring1
 
 /-- The stochastic bond block `T` (basis `10`, `01`; column = from). -/
 noncomputable def bondT (q : K) : Matrix (Fin 2) (Fin 2) K :=
@@ -86,11 +86,15 @@ theorem bondT_col_sums (q : K) :
 /-- `σ = q·T` on the bond block satisfies `σ² = (q − q⁻¹)σ + 1`. -/
 theorem bond_quadratic (hq : q ≠ 0) :
     (q • bondT q) * (q • bondT q) = (q - q⁻¹) • (q • bondT q) + 1 := by
+  have e1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have e2 : q ^ 2 * (q ^ 2)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero 2 hq)
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [bondT, Matrix.mul_apply, Fin.sum_univ_succ]
-  all_goals first
-    | (field_simp; done) | (field_simp; ring1) | (left; field_simp)
+  · linear_combination e2
+  · linear_combination (q ^ 2)⁻¹ * e1 - (q ^ 2)⁻¹ * e2
+  · left; linear_combination (-q⁻¹) * e2 + q * (q ^ 2)⁻¹ * e1
+  · linear_combination (1 - (q ^ 2)⁻¹) * e1 + (q ^ 2)⁻¹ * e2
 
 theorem bond_det (q : K) : (bondT q).det = -(q⁻¹ ^ 2) := by
   simp [bondT, Matrix.det_fin_two]
@@ -109,8 +113,11 @@ theorem bond_det_neg (hq : q ≠ 0) : (bondT q).det < 0 := by
 theorem bgk_R2 (hq : q ≠ 0) :
     1 / (1 - (-(q⁻¹ ^ 2))) - 1 / 2 = (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [show (1 : K) - -(q⁻¹ ^ 2) = (q ^ 2 + 1) / q ^ 2 by field_simp; ring]
-  field_simp
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  have e : (1 : K) - -(q⁻¹ ^ 2) = (q ^ 2 + 1) / q ^ 2 := by
+    rw [eq_div_iff (pow_ne_zero 2 hq)]; linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
+  rw [e, one_div_div, div_sub_div _ _ h1 h2,
+    div_eq_div_iff (mul_ne_zero h1 h2) (mul_ne_zero h2 h1)]
   ring
 
 /-- Gap of the R2/BGK transport number to `ℏ_q/2 = (q−1)/(2q)`. -/
@@ -118,14 +125,19 @@ theorem gap_bgk_R2 (hq : q ≠ 0) :
     (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) - (q - 1) / (2 * q)
       = (q - 1) ^ 2 / (2 * q * (q ^ 2 + 1)) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  rw [div_sub_div _ _ (mul_ne_zero h2 h1) (mul_ne_zero h2 hq),
+    div_eq_div_iff (mul_ne_zero (mul_ne_zero h2 h1) (mul_ne_zero h2 hq))
+      (mul_ne_zero (mul_ne_zero h2 hq) h1)]
   ring
 
 /-- Gap of the R1/Poisson transport number `1/(q²+1)` to `1/(2q)`. -/
 theorem gap_poisson_R1 (hq : q ≠ 0) :
     1 / (q ^ 2 + 1) - 1 / (2 * q) = -((q - 1) ^ 2 / (2 * q * (q ^ 2 + 1))) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  rw [neg_div', div_sub_div _ _ h1 (mul_ne_zero h2 hq),
+    div_eq_div_iff (mul_ne_zero h1 (mul_ne_zero h2 hq)) (mul_ne_zero (mul_ne_zero h2 hq) h1)]
   ring
 
 /-- The gap is non-zero away from the classical point. -/

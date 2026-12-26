@@ -273,8 +273,16 @@ theorem lam_succ_sub (m : ℕ) :
   simp only [pow_succ]
   generalize PP ^ m = z at hz ⊢
   generalize (q : K) * q = P at hz h1 hP ⊢
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-z⁻¹*(P - 1)⁻¹*(z*P - 1)*(z*P^3*(P - 1)⁻¹*P⁻¹ - z*P*(P - 1)⁻¹ - z*P
+      - P*(P - 1)⁻¹*P⁻¹ + P*(P - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hz)
+      + (-z*z⁻¹^2*(P - 1)⁻¹*(z*P - 1)*(z*P^3*(P - 1)⁻¹^2*P⁻¹
+      + z*P^3*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹^2*P⁻¹ - z*P^2*(P - 1)⁻¹^2 - z*P^2*(P - 1)⁻¹
+      + z*P*(P - 1)⁻¹^2 - z*P - P^3*(P - 1)⁻¹^2*P⁻¹ + P^2*(P - 1)⁻¹^2*P⁻¹
+      + P^2*(P - 1)⁻¹^2 - P*(P - 1)⁻¹^2 - P*(P - 1)⁻¹*P⁻¹
+      + (P - 1)⁻¹ - 1)) * (mul_inv_cancel₀ h1)
+      + (z*z⁻¹^2*(P - 1)⁻¹^3*(P - 1)^2*(z*P - 1)*(z*P*(P - 1)⁻¹ + z*P - P*(P - 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ hP)
 
 theorem lam_add_two_sub (m : ℕ) :
     lam q (m + 2) - lam q m =
@@ -286,8 +294,22 @@ theorem lam_add_two_sub (m : ℕ) :
   simp only [pow_succ]
   generalize PP ^ m = z at hz ⊢
   generalize (q : K) * q = P at hz h1 hP ⊢
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-z⁻¹*(P - 1)⁻¹*(z^2*P^6*(P - 1)⁻¹*P⁻¹^2 - z^2*P^4*P⁻¹ - z^2*P^3*P⁻¹
+      - z^2*P^2*(P - 1)⁻¹ - z*P^4*(P - 1)⁻¹*P⁻¹^2 - z*P^3*(P - 1)⁻¹*P⁻¹^2 + z*P^2*(P - 1)⁻¹
+      + z*P*(P - 1)⁻¹ + P*(P - 1)⁻¹*P⁻¹^2 - P*(P - 1)⁻¹ + P*P⁻¹ + P⁻¹)) * (mul_inv_cancel₀ hz)
+      + (-z*z⁻¹^2*(P - 1)⁻¹*(z^2*P^6*(P - 1)⁻¹*P⁻¹^2
+      + z^2*P^5*(P - 1)⁻¹^2*P⁻¹^2 - z^2*P^5*(P - 1)⁻¹*P⁻¹ - z^2*P^4*(P - 1)⁻¹^2*P⁻¹^2
+      - z^2*P^4*P⁻¹ - z^2*P^3*(P - 1)⁻¹^2 + z^2*P^3*(P - 1)⁻¹*P⁻¹ - z^2*P^3*P⁻¹
+      + z^2*P^2*(P - 1)⁻¹^2 - z^2*P^2*(P - 1)⁻¹ - z*P^5*(P - 1)⁻¹^2*P⁻¹^2 - z*P^4*(P - 1)⁻¹*P⁻¹^2
+      + z*P^3*(P - 1)⁻¹^2*P⁻¹^2 + z*P^3*(P - 1)⁻¹^2 - z*P^3*(P - 1)⁻¹*P⁻¹^2
+      + z*P^2*(P - 1)⁻¹ - z*P*(P - 1)⁻¹^2 + z*P*(P - 1)⁻¹
+      + P^4*(P - 1)⁻¹^2*P⁻¹^2 - P^3*(P - 1)⁻¹^2*P⁻¹^2 - P^2*(P - 1)⁻¹^2 + P^2*(P - 1)⁻¹*P⁻¹
+      + P*(P - 1)⁻¹^2 + P*(P - 1)⁻¹*P⁻¹^2 - P*(P - 1)⁻¹ + P*P⁻¹ - (P - 1)⁻¹*P⁻¹
+      + P⁻¹)) * (mul_inv_cancel₀ h1) + (z*z⁻¹^2*(P - 1)⁻¹^3*(P - 1)^2*(z^2*P^4*P⁻¹
+      + z^2*P^3*(P - 1)⁻¹*P⁻¹ + z^2*P^3*P⁻¹
+      + z^2*P^2*(P - 1)⁻¹ - z*P^3*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹ - z*P*(P
+      - 1)⁻¹ + P^2*(P - 1)⁻¹*P⁻¹ + P*(P - 1)⁻¹ - P*P⁻¹ - P⁻¹)) * (mul_inv_cancel₀ hP)
 
 omit hp in
 theorem dx_mul (P z : K) :
@@ -306,7 +328,10 @@ theorem D_eq (m : ℕ) : (mp q (m + 1)).coeff m = q * dx PP (PP ^ m) := by
   rw [eq_div_of_mul_eq hden ((mul_comm _ _).trans r), subd_eq q m h1, dx, pow_succ PP m]
   generalize PP ^ m = z at hz a2 ⊢
   generalize (q : K) * q = P at hz h1 hP a2 ⊢
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q : K)*(P - 1)⁻¹*(P ^ 2 * z ^ 2 - 1)⁻¹*(z*P
+      - 1)^2) * (mul_inv_cancel₀ hz)
+      + (z*(q : K)*z⁻¹*(P - 1)⁻¹*(P ^ 2 * z ^ 2 - 1)⁻¹*(z*P - 1)^2) * (mul_inv_cancel₀ h1)
 
 theorem E_eq (m : ℕ) : (mp q (m + 2)).coeff m = q * q * ex PP (PP ^ m) := by
   have h1 := hp1 q hp
@@ -330,8 +355,53 @@ theorem E_eq (m : ℕ) : (mp q (m + 2)).coeff m = q * q * ex PP (PP ^ m) := by
   congr 1
   generalize PP ^ m = z at hz a3 a4 ⊢
   generalize (q : K) * q = P at hz h1 hP a3 a4 h2 hP1 ⊢
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (P*(P - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*(z*P
+      - 1)^2*(z*P^2 - 1)^2*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
+      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
+      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ hz)
+      + (z*P*(P - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(z*P - 1)^2*(z*P^2
+      - 1)^2*(z*P^5*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - 3*z*P^4*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹
+      + z*P^4*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 2*z*P^3*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P^3*(P - 1)⁻¹^4*(P + 1)⁻¹*z⁻¹ - 2*z*P^3*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ + z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹
+      + 2*z*P^2*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 3*z*P^2*(P - 1)⁻¹^4*(P
+      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^3*(P + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - 3*z*P*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - 3*z*P*(P - 1)⁻¹^4*(P
+      + 1)⁻¹*z⁻¹ + 2*z*P*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 2*z*P*(P - 1)⁻¹^3*(P
+      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
+      + z*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^4*(P
+      + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^3*(P + 1)⁻¹*z⁻¹
+      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
+      + 1)⁻¹*z⁻¹ - P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ + P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹ + P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹ + P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹ - 2*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹
+      + P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹
+      + (P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 2 - 1)⁻¹
+      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(P - 1)^3*(z*P
+      - 1)^2*(z*P^2 - 1)^2*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
+      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
+      + 1)⁻¹*z⁻¹ - P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ - (P ^ 2 - 1)⁻¹*(P + 1)⁻¹
+      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ a3)
+      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(P - 1)^3*(z*P
+      - 1)^2*(z*P^2 - 1)^2*(z^2*P^3 - 1)*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
+      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
+      + 1)⁻¹*z⁻¹ - P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ - (P ^ 2 - 1)⁻¹*(P + 1)⁻¹
+      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ a4)
+      + (-z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z⁻¹*(P - 1)^3*(z*P
+      - 1)^2*(z*P^2 - 1)^3*(z*P^2 + 1)*(z^2*P^3 - 1)*(z*P*(P - 1)⁻¹^2*(P
+      + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹ + P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ + (P ^ 2 - 1)⁻¹*(P
+      + 1)⁻¹ - (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ h2)
+      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹^2*(P ^ 2 - 1)⁻¹^2*z⁻¹*(P
+      - 1)^4*(P + 1)*(z*P - 1)^2*(z*P^2 - 1)^3*(z*P^2 + 1)*(z^2*P^3 - 1)) * (mul_inv_cancel₀ hP1)
 
 /-! ## The rational identities -/
 

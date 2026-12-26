@@ -86,8 +86,8 @@ theorem block_viscous_energy_rate (hq : ∀ n, qSqNum q n ≠ 0) (ν : K) (P : P
   simp only [qi_eq_inv] at hb
   have h0 : (q : K) ≠ 0 := q.ne_zero
   rw [smul_mul_assoc, mul_smul_comm, hcomm, map_smul, smul_eq_mul, hb]
-  field_simp
-  ring
+  linear_combination (2 * ν * haarState q (ev q P * lap q (ev q P)) * ((q : K) * (q : K)⁻¹ + 1)) *
+    mul_inv_cancel₀ h0
 
 /-- On an eigenpolynomial `L u = λ u` the energy rate of `u̇ = −νLu` is `−2νλ h(u·u)`. -/
 theorem block_eigenmode_energy_rate (ν l : K) (P : Polynomial K)

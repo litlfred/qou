@@ -100,7 +100,8 @@ theorem fieldPlus_betaDelta_pow (r : ℕ) :
     have hq0 : (q : K) ≠ 0 := q.ne_zero
     have h : ((q : K) * q) ^ (r + 1) * (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) ^ (r + 1)
         = ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) := by
-      rw [← mul_pow]; congr 1; field_simp
+      rw [← mul_pow]; congr 1
+      linear_combination ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * (q : K)⁻¹ + 1)) * mul_inv_cancel₀ hq0
     match_scalars <;> first | ring1 | linear_combination (-((q : K) * q + 1)) * h
 
 /-- `X₊(ζ^k) βδ = q⁻¹[k]_{q²} (q² ζ^k + q³ ζ^{k+1})`, including `k = 0`. -/
@@ -211,8 +212,9 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
       smul_zero, zero_add, smul_smul, smul_mul_assoc, one_mul, pow_zero, one_mul, smul_smul]
     congr 1
     simp only [qi_eq_inv, jk_zero, jk_one, mul_zero, zero_mul, zero_add]
-    field_simp
-    ring
+    linear_combination (-(((q : K) * q) ^ r * ((q : K) * q) ^ r) *
+      jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) *
+        ((q : K) * q + 1 + (q : K) * (q : K)⁻¹)) * mul_inv_cancel₀ hq0
   | succ k =>
     rw [fieldPlus_zeta_pow_betaDelta_pow, map_add, map_smul, map_smul,
       fieldMinus_zeta_pow_betaDelta_pow q k r, fieldMinus_zeta_pow_betaDelta_pow q (k + 1) r, blapX,
@@ -283,7 +285,8 @@ theorem haarState_mul_lap_block (a : OqSU2 K q) (r : ℕ) (Q : K[X]) :
   have key : (q : K) * q * (((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) * ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1))
       = ((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) := by
     rw [← pow_add, show r + 1 + (r + 1) = 2 * r + 1 + 1 by ring, pow_succ]
-    field_simp
+    linear_combination (((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) * ((q : K) * (q : K)⁻¹ + 1)) *
+      mul_inv_cancel₀ hq0
   linear_combination
     (haarState q (fieldMinus q (fieldPlus q a) * ((α q * γ q) ^ (r + 1) * ev q Q))) * key
 
@@ -298,7 +301,8 @@ theorem lap_block_self_adjoint (r : ℕ) (P Q : K[X]) :
     fieldMinus_fieldPlus_ev_betaDelta_pow, smul_mul_assoc, map_smul, smul_eq_mul, ← mul_assoc]
   have key : (qi * qi) ^ (2 * r + 1) * (((q : K) * q) ^ (2 * r + 1)) = 1 := by
     rw [← mul_pow, Units.val_inv_eq_inv_val,
-      show (q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * q) = 1 by field_simp, one_pow]
+      show (q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * q) = 1 by
+        linear_combination ((q : K) * (q : K)⁻¹ + 1) * mul_inv_cancel₀ hq0, one_pow]
   linear_combination
     (-haarState q (ev q (Lb q r P) * (β q * δ q) ^ (r + 1) * (α q * γ q) ^ (r + 1) * ev q Q)) * key
 

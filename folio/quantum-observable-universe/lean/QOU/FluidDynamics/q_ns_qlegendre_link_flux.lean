@@ -155,10 +155,13 @@ theorem nuq_comparable {q : K} (hq : 1 < q) (hq2 : q * q ≤ 2) :
     q * q - 1 ≤ 12 * ((1 - q⁻¹) / 2) ∧ (1 - q⁻¹) / 2 ≤ q * q - 1 := by
   have hq0 : 0 < q := by linarith
   have hq2' : q ≤ 2 := by nlinarith
-  have hnu : (1 - q⁻¹) / 2 = (q - 1) / (2 * q) := by field_simp
+  have hnu : (1 - q⁻¹) / 2 = (q - 1) / (2 * q) := by
+    rw [div_eq_div_iff two_ne_zero (by positivity)]
+    linear_combination (-2 : K) * mul_inv_cancel₀ hq0.ne'
   rw [hnu]
   constructor
-  · rw [show 12 * ((q - 1) / (2 * q)) = 6 * (q - 1) / q by field_simp; ring,
+  · rw [show 12 * ((q - 1) / (2 * q)) = 6 * (q - 1) / q by
+        rw [← mul_div_assoc, div_eq_div_iff (by positivity) hq0.ne']; ring,
       le_div_iff₀ hq0]
     nlinarith
   · rw [div_le_iff₀ (by positivity)]
@@ -235,7 +238,23 @@ theorem rhoz_eq {δ u ν : K} (hδ : 0 < δ) (hu0 : 0 < u) (hν : 0 < ν)
   have hz : (0 : K) < 1 + u := by linarith
   generalize 1 + δ = P at *
   generalize 1 + u = z at *
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (δ^2*E^2*P^2*z^2*u^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(δ*δ⁻¹
+      + 1)) * (mul_inv_cancel₀ hδ.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(ν*ν⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hν.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹*B⁻¹^2*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹
+      + 1)) * (mul_inv_cancel₀ hA.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^2*(B*B⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hB.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*P*E⁻¹*P⁻¹
+      - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hC.ne')
+      + (-δ^4*C*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(D*D⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hD.ne')
+      + (δ^4*C*D^2*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*E⁻¹
+      + 1)) * (mul_inv_cancel₀ hE.ne')
+      + (δ^4*C*D^2*E^4*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*E⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(P*P⁻¹
+      + 1)) * (mul_inv_cancel₀ hP.ne')
 /-- **Two-sided estimate of the link ratio**, multiplied out. With `P = 1 + δ`, `0 < δ ≤ 1`,
 `ν > 0`, `z = 1 + u`, `u ≥ δ`, `W = u(u+2)`: `δ² ≤ 254016·(νW)²·ρ` and `(νW)²·ρ ≤ 36·δ²`. -/
 theorem rhoz_bounds {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u) (hν : 0 < ν) :

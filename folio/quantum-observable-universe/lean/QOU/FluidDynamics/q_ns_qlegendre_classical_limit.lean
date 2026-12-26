@@ -88,7 +88,10 @@ theorem nf_eq_nfc {P : K} (hP : ∀ m : ℕ, P ^ (m + 1) ≠ 1) (k : ℕ) :
   rw [e1, e2, e3, e4]
   have : P ^ (2 * k + 2) = P ^ 2 * (P ^ k) ^ 2 := by ring
   rw [this]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (P^2*P^(2*k)*(jk P (k + 1))^4*(jk P (2 * k + 1))⁻¹*(jk P (2 * k
+      + 2))⁻¹^2*(jk P (2 * k + 3))⁻¹*(P*(P - 1)⁻¹ - (P - 1)⁻¹
+      + 1)*(P^2*(P - 1)⁻¹^2 - 2*P*(P - 1)⁻¹^2 + (P - 1)⁻¹^2 + 1)) * (mul_inv_cancel₀ h1)
 
 variable (q : Kˣ)
 

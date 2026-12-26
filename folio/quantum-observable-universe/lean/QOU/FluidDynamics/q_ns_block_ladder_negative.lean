@@ -122,8 +122,8 @@ theorem haarState_fieldPlus_betaDelta (hq : ∀ n, qSqNum q n ≠ 0) :
   have := hq 0
   have := hq 1
   simp [qSqNum, Finset.sum_range_succ] at *
-  field_simp
-  ring
+  simp only [div_eq_mul_inv]
+  linear_combination (-(q : K)) * mul_inv_cancel₀ this
 
 end Haar
 

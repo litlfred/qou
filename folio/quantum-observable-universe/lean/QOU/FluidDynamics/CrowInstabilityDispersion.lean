@@ -129,7 +129,8 @@ theorem crow_inclination_tan_sq (aMut bMut s : K)
     (s / aMut) ^ 2 = bMut / aMut := by
   unfold crowGrowthSq at hs
   rw [div_pow, hs]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (bMut*aMut⁻¹) * (mul_inv_cancel₀ ha)
 
 /-- Circulation-free strain-race cube-square conversion: when the strain-race
 engagement separation `d2Strain` satisfies `d2Strain³ = d0sq · v10²`, the
@@ -190,8 +191,8 @@ theorem d2_viscous_eq_explicit (d0sq a0sq r ν : K) (hr : 0 < r) (hν : 0 < ν) 
       (4 * ν * d0sq + r * a0sq) / (r + 4 * ν) := by
   unfold PairViscousRace.sepSq PairViscousRace.tOverlap
   have hden : r + 4 * ν ≠ 0 := by linarith
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-d0sq) * (mul_inv_cancel₀ hden)
 
 /-- The earlier-engagement separation squared is strictly positive for all
 `d2Strain : K` whenever `0 < r`, `0 < ν`, and `0 ≤ a0sq < d0sq`. -/

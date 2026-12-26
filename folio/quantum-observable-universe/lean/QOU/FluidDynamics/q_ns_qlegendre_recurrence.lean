@@ -200,8 +200,15 @@ theorem bco_eq (n : ℕ) (h1 : PP ^ n + 1 ≠ 0) (h2 : PP ^ (n + 1) + 1 ≠ 0) :
   rw [pow_succ] at h2
   generalize PP ^ n = z at h1 h2 ⊢
   generalize (q : K) * q = P at hP1 h1 h2 ⊢
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q : K)*(z^2*P*(z + 1)⁻¹*(P - 1)⁻¹*(z * P + 1)⁻¹ + z*P*(z
+      + 1)⁻¹*(P - 1)⁻¹*(z * P + 1)⁻¹ + z*P*(P - 1)⁻¹*(z * P + 1)⁻¹ - z*(z + 1)⁻¹*(P - 1)⁻¹*(z * P
+      + 1)⁻¹ - z*(z + 1)⁻¹*(P - 1)⁻¹ - 2*z*(z + 1)⁻¹*(z * P + 1)⁻¹ - (z + 1)⁻¹*(P - 1)⁻¹*(z * P
+      + 1)⁻¹ + (z + 1)⁻¹*(P - 1)⁻¹ - (P - 1)⁻¹*(z * P + 1)⁻¹)) * (mul_inv_cancel₀ h1)
+      + ((q : K)*(z + 1)⁻¹^2*(z + 1)*(z^2*P*(P - 1)⁻¹*(z * P + 1)⁻¹ - z*P*(P - 1)⁻¹*(z * P + 1)⁻¹
+      + z*(P - 1)⁻¹*(z * P + 1)⁻¹ - z*(P - 1)⁻¹ - 2*z*(z * P + 1)⁻¹ - (P - 1)⁻¹*(z * P + 1)⁻¹
+      + (P - 1)⁻¹)) * (mul_inv_cancel₀ hP1) + (-(q : K)*(z + 1)⁻¹^2*(P - 1)⁻¹^2*(z - 1)*(z
+      + 1)*(P - 1)) * (mul_inv_cancel₀ h2)
 
 /-! ## The `m = 1` row -/
 
@@ -266,8 +273,27 @@ theorem bco_sub_bco_zero (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (n : ℕ)
   rw [pow_succ] at d2
   generalize PP ^ n = z at d1 d2 ⊢
   generalize (q : K) * q = P at h1 d0 d1 d2 ⊢
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q : K)*(2*z^2*P*(z + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + z^2*P*(z
+      + 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ - z*P*(z + 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹
+      + z*P*(P - 1)⁻¹*(z * P + 1)⁻¹ - z*(z + 1)⁻¹*(P - 1)⁻¹ - z*(z + 1)⁻¹*(P + 1)⁻¹*(z * P
+      + 1)⁻¹ - 2*P*(z + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ - P*(P - 1)⁻¹*(P + 1)⁻¹ + (z
+      + 1)⁻¹*(P - 1)⁻¹ + (z + 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + (P - 1)⁻¹*(P
+      + 1)⁻¹ - (P - 1)⁻¹*(z * P + 1)⁻¹)) * (mul_inv_cancel₀ d1) + ((q : K)*(z + 1)⁻¹*(z
+      + 1)*(z^2*P^2*(z + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + z^2*P*(z + 1)⁻¹*(P - 1)⁻¹*(P
+      + 1)⁻¹*(z * P + 1)⁻¹ + z^2*P*(z + 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ - z*P^2*(z
+      + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ - z*P*(z + 1)⁻¹*(P + 1)⁻¹*(z * P
+      + 1)⁻¹ - 2*z*P*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + z*P*(P - 1)⁻¹*(z * P + 1)⁻¹ + z*(z
+      + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ - z*(z + 1)⁻¹*(P - 1)⁻¹ - z*(z + 1)⁻¹*(P
+      + 1)⁻¹*(z * P + 1)⁻¹ - P*(z + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + 2*P*(P - 1)⁻¹*(P
+      + 1)⁻¹*(z * P + 1)⁻¹ - P*(P - 1)⁻¹*(P + 1)⁻¹ - (z + 1)⁻¹*(P - 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹
+      + (z + 1)⁻¹*(P - 1)⁻¹ + (z + 1)⁻¹*(P + 1)⁻¹*(z * P + 1)⁻¹ + (P - 1)⁻¹*(P
+      + 1)⁻¹ - (P - 1)⁻¹*(z * P + 1)⁻¹)) * (mul_inv_cancel₀ h1) + ((q : K)*(z
+      + 1)⁻¹*(P - 1)⁻¹^2*(z + 1)*(P - 1)*(z*P^2*(P + 1)⁻¹*(z * P + 1)⁻¹ - z*P*(P + 1)⁻¹*(z * P
+      + 1)⁻¹ + z*P*(z * P + 1)⁻¹ - z*(z + 1)⁻¹ + P*(P + 1)⁻¹*(z * P + 1)⁻¹ - P*(P + 1)⁻¹ + (z
+      + 1)⁻¹ - (P + 1)⁻¹*(z * P + 1)⁻¹ + (P + 1)⁻¹ - (z * P + 1)⁻¹)) * (mul_inv_cancel₀ d0)
+      + (-(q : K)*(z + 1)⁻¹*(P - 1)⁻¹^2*(P + 1)⁻¹*(z + 1)*(P - 1)*(P + 1)*(z*(z + 1)⁻¹ + P*(P
+      + 1)⁻¹ - (z + 1)⁻¹ - (P + 1)⁻¹)) * (mul_inv_cancel₀ d2)
 
 theorem bco_sub_bco_zero_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (n : ℕ) :
     0 ≤ bco q n - bco q 0 := by
