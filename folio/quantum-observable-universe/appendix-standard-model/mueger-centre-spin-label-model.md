@@ -1,0 +1,8 @@
+*In the spin-label model of $\mathcal C_V = \langle V \rangle$, with twist $\theta_j = \epsilon^j x^{j(j+2)}$ ($x = q^{1/4}$), the monodromy on a channel $V_l \subseteq V_j \otimes V_k$ is $x^{m(j,k,l)}$ (the sign $\epsilon^{l-j-k}$ is $1$ since $l \equiv j + k \pmod 2$), where $m(j,k,l) = l(l+2) - j(j+2) - k(k+2)$ (balancing).*
+
+1. *The channels $V_{j+1}$ and $V_{j-1}$ of $V_j \otimes V_1$ have $m(j,1,j+1) - m(j,1,j-1) = 4(j+1)$.*
+2. *(Generic $q$.) Let $x$ lie in a commutative group with $x^n \ne 1$ for every $n \ne 0$. For $j \ge 1$ the two channels of $V_j \otimes V_1$ do not both have trivial monodromy $x^m$.*
+3. *(Level $k$.) For $k \ge 0$, $4(k+2)$ divides $k(k+2)$ if and only if $4 \mid k$. So if $x$ has order exactly $4(k+2)$, the simple current $V_k$ has $x^{k(k+2)} = 1$ exactly when $k \equiv 0 \pmod 4$.*
+4. *(At $x = 1$.) Every monodromy $x^m$ is trivial.*
+
+Under the balancing hypothesis these say: at generic $q$ no $V_j$ with $j \ge 1$ is transparent, so the Müger centre $Z_2(\mathcal C_V)$ is $\mathrm{Vec}$; at level $k$ the symmetric subcategory $\langle V_0, V_k\rangle$ is Tannakian exactly when $4 \mid k$; at $x = 1$, $Z_2(\mathcal C_V) = \mathcal C_V$. No category $\mathcal C_V$ is formalised; the Lean proves the exponent arithmetic. This is the computable side of the reading of freeze-out as de-equivariantisation by the Müger centre (Müger 2000; Deligne 2002): at generic $q$ the de-equivariantisation is trivial, at $q = 1$ it is the whole category, and at a root of unity it depends on $k \bmod 4$. Identifying the monodromy with $x^{m}$ is the balancing axiom of a ribbon category, which is the hypothesis of the model and is not proved here. That freeze-out *is* this de-equivariantisation is a conjecture with no instance.

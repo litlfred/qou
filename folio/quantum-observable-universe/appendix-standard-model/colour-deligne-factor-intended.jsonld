@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-deligne-factor-intended",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-deligne-factor-intended",
+  "kind": "proposition",
+  "title": "Every braided crossing on two quark strands that commutes with the flavour and colour gauge generators is a product crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-crossing-product-form",
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-deligne-factor-intended"
+  ],
+  "tags": [
+    "quark-strand",
+    "gauge-commutant",
+    "deligne-product",
+    "colour",
+    "flavour"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RankTwoColourJunction.deligneFactor_intended",
+  "text": "colour-deligne-factor-intended.md",
+  "provenance": "authored"
+}

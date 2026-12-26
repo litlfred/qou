@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-charged-vector-slot-from-mixing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:charged-vector-slot-from-mixing",
+  "kind": "proposition",
+  "title": "If the charged vector boson is lighter than the neutral one and the mass map increases with twist, the charged boson sits on the four-crossing slot, at either root of the loop equation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-charged-vector-slot-from-mixing"
+  ],
+  "tags": [
+    "w-boson",
+    "z-boson",
+    "weinberg-mixing",
+    "carrier-mass"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WZSlotFromMixing.charged_slot_forced",
+  "text": "charged-vector-slot-from-mixing.md",
+  "provenance": "authored"
+}

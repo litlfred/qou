@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-conjugate-sector-mass-determinant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:conjugate-sector-mass-determinant",
+  "kind": "proposition",
+  "title": "On every three-strand braid the sector masses of opposite weight differ by a power of q, so the conjugate-sector mass determinants have nonnegative product",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
+    "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-conjugate-sector-mass-determinant"
+  ],
+  "tags": [
+    "strong-cp",
+    "sector-mass",
+    "quark-mass-determinant",
+    "weight-sector"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ConjugateSectorMass.det_sector_nonneg",
+  "text": "conjugate-sector-mass-determinant.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-polarization-line-real-structures",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:polarization-line-real-structures",
+  "kind": "proposition",
+  "title": "On the cone the Reeb j is a quaternionic structure with no real circle, while every unit cj plus dk gives a real structure, and the dictionaries for different phases differ by a rotation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization",
+    "papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-polarization-line-real-structures"
+  ],
+  "tags": [
+    "polarization",
+    "real-structure",
+    "hopf-map",
+    "quaternion"
+  ],
+  "leanRef": "qou:QOU.Tetraplectic.realStr_involutive",
+  "text": "polarization-line-real-structures.md",
+  "provenance": "authored"
+}

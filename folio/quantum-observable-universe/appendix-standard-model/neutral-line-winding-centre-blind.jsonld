@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutral-line-winding-centre-blind",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-line-winding-centre-blind",
+  "kind": "proposition",
+  "title": "The level-one hypercharge glue holds at winding w exactly when w is plus or minus one mod six, so winding five glues without a neutral line",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutral-line-winding-centre-blind"
+  ],
+  "tags": [
+    "hypercharge",
+    "witt-class",
+    "neutral-line",
+    "centre"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutralLineWindingCentreBlind.five_glues_without_neutral_line",
+  "text": "neutral-line-winding-centre-blind.md",
+  "provenance": "authored"
+}

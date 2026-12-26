@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gauge-crossing-product-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gauge-crossing-product-form",
+  "kind": "proposition",
+  "title": "On three quark strands a gauge crossing that satisfies the braid relation is a product of a flavour crossing and a colour crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gauge-crossing-product-form"
+  ],
+  "tags": [
+    "quark-strand",
+    "braid-relation",
+    "hecke-algebra",
+    "product-crossing",
+    "colour",
+    "flavour"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RankTwoProductFormModel.product_form_model",
+  "text": "gauge-crossing-product-form.md",
+  "provenance": "authored"
+}

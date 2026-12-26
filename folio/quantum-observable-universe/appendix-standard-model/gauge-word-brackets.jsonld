@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gauge-word-brackets",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gauge-word-brackets",
+  "kind": "proposition",
+  "title": "Brackets of single-pair gauge words are scalar multiples of the generator bracket, and a cyclic trace kills the triple vertex when the outer word commutes with an inner one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-hecke-image-of-braid-words"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gauge-word-brackets"
+  ],
+  "tags": [
+    "gauge-self-coupling",
+    "hecke-algebra",
+    "lie-bracket",
+    "cyclic-trace"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeSelfCouplingBracket.bracket_pow",
+  "text": "gauge-word-brackets.md",
+  "provenance": "authored"
+}

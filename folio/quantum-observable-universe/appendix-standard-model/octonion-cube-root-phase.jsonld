@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octonion-cube-root-phase",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octonion-cube-root-phase",
+  "kind": "proposition",
+  "title": "A complex structure gives a central cube root of unity once the square root of three is adjoined, and none over the rationals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-octonion-cube-root-phase"
+  ],
+  "tags": [
+    "octonion",
+    "colour",
+    "central-phase",
+    "cube-root-of-unity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OctonionCubeRootPhase.cubeRootPhase_cube",
+  "text": "octonion-cube-root-phase.md",
+  "provenance": "authored"
+}

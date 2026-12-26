@@ -1,0 +1,5 @@
+*Part 1* (`trace_mirror_bar`). Let $J$ reverse every weight line (index $i \mapsto 7 - i$ on the eight states). Entry by entry, $J\rho_q(\sigma_i^{-1})J = \rho_{q^{-1}}(\sigma_i)$ (`cj_gen_mirror`) and $JK_qJ = K_{q^{-1}}$ (`cj_Kp`); conjugation by $J$ preserves the trace (`trace_cj`).
+
+*Part 2* (`trace_cp_bar`, `massCP_eq_bar`, `massCP_eq_iff`). The dual weights give the same trace as $K$ (`trace_dual_weight`, using $qq^{-1} = 1$), so the CP trace is the mirror trace, which by part 1 is the bar image. The mirror exchanges $p$ and $n$ (`npos_mirror`, `nneg_mirror`), so the framing factor is also barred.
+
+*Parts 3 and 4* (`electron_cp_ratio`, `electron_cp_ne`, `muon_cp_values`). Direct computation of $\rho$ on the two words, using the Hecke relation $\sigma_0^2 = (q - q^{-1})\sigma_0 + 1$ (`g0_sq`). For the electron, $m_q = q^{-6}(q^6 + q^4 + q^2 + 1)$ and its bar image is $q^6$ times it; if the two were equal then $(q^6 - 1)m_q = 0$, impossible in a domain with both factors nonzero. $\square$

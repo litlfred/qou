@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jucys-murphy-departure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jucys-murphy-departure",
+  "kind": "proposition",
+  "title": "The multiplicative Jucys–Murphy element departs from the identity by a multiple of h, and its leading symbol is the additive Jucys–Murphy element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-hecke-image-of-braid-words",
+    "papers/quantum-observable-universe/blocks/prop-gauge-word-brackets"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jucys-murphy-departure"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "hecke-algebra",
+    "h-order",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.JucysMurphyDeparture.jm_departure",
+  "text": "jucys-murphy-departure.md",
+  "provenance": "authored"
+}

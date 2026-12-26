@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-euler-weight-forced-by-sewing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:euler-weight-forced-by-sewing",
+  "kind": "proposition",
+  "title": "A surface amplitude that is one on the cylinder and D on the pair of pants is D to the minus Euler characteristic on every surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-euler-weight-forced-by-sewing"
+  ],
+  "tags": [
+    "euler-characteristic",
+    "fibre-surface",
+    "sewing",
+    "carrier-mass"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EulerWeightSewing.amp_eq",
+  "text": "euler-weight-forced-by-sewing.md",
+  "provenance": "authored"
+}

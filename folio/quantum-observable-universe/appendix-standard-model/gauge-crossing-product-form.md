@@ -1,0 +1,7 @@
+*Let $R$ be a commutative domain and $q, q^{-1}, p, p^{-1} \in R$ with $q q^{-1} = 1$, $p p^{-1} = 1$, $q \ne q^{-1}$ and $p \ne p^{-1}$. Let $V = R^2$ and $W = R^3$ and let $U = V \otimes W$ be one quark strand. On $U^{\otimes 3}$ let $g, h$ be the Jimbo crossings with parameter $q$ of the flavour factors on strands one-two and two-three, and $g', h'$ those with parameter $p$ of the colour factors. A gauge crossing is $S = a + b\,g + c\,g' + d\,g g'$ with $a, b, c, d \in R$; its translate one strand along is $T = a + b\,h + c\,h' + d\,h h'$. If $STS = TST$, then*
+$$
+a d = b c ,
+$$
+*Over a field (or after passing to the fraction field of $R$) this says $S = (\alpha + \beta g)(\gamma + \delta g')$ is the product of a flavour crossing and a colour crossing.*
+
+Here the Jimbo crossing with parameter $q$ on a rank-$n$ factor acts on functions $f$ of index pairs by $(cf)(a, a) = q^{-1} f(a, a)$, $(cf)(a, b) = -(q - q^{-1}) f(a, b) + f(b, a)$ for $a < b$, and $(cf)(a, b) = f(b, a)$ for $a > b$. It satisfies the Hecke relation $x^2 = (q^{-1} - q)x + 1$ (eigenvalues $q^{-1}$ and $-q$) and the braid relation, and on the rank-two flavour factor also the Temperley--Lieb relation $ghg = q^{-1}(gh + hg) - q^{-2}(g + h) + q^{-3}$. Together with [the cubic relation of the product crossing](#prop:sm-colour-product-crossing-not-hecke), this says every braided crossing in the span of the two Hecke crossings is factorised. The converse fails: only special factors braid.

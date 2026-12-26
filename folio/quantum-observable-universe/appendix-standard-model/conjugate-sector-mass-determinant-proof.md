@@ -1,0 +1,5 @@
+*The flip.* Let $J$ flip every weight and reverse the strand order. It exchanges the two crossings, $J t_1 J = t_2$ and $J t_2 J = t_1$ (`t1_flip`, `t2_flip`), sends sector $w$ to $-w$ and $K$ to $K^{-1}$. The half twist $\Delta = t_1 t_2 t_1$ undoes the exchange, $\Delta \rho(\beta) = \rho(\beta^{\mathrm{refl}}) \Delta$ (`dd_rho`), and commutes with every sector weight (`dd_comm`).
+
+*Part 1* (`sect_conj`, `sect_one`, `sect_three`). Trace cyclicity, applied to $J$ and $\Delta$, gives $S_w(\beta) = \operatorname{tr}(P_{-w} K^{-1}\rho(\beta))$ up to the common scaling, and on sector $-w$ the weight $K^{-1}$ is $q^{2w}$ times $K$. Every product of $8 \times 8$ kernels used is proved entrywise, with only associativity and trace cyclicity of kernel composition (`kmul_assoc`, proved over any commutative ring).
+
+*Part 2* (`sect_product_nonneg`, `det_sector_nonneg`). By part 1, $q^6 S_1 S_{-1} = q^8 S_{-1}^2$, so $S_1 S_{-1} = (q S_{-1})^2 \ge 0$ after cancelling $q^6 \ne 0$ in an ordered ring. The product over $k$ is a product of such nonnegative terms. $\square$

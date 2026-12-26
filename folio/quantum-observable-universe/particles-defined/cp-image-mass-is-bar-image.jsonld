@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cp-image-mass-is-bar-image",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cp-image-mass-is-bar-image",
+  "kind": "proposition",
+  "title": "The CP image of a three-strand particle word has the bar image of the particle's mass, so it has the particle's mass only if that mass is bar invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cp-image-mass-is-bar-image"
+  ],
+  "tags": [
+    "antiparticle",
+    "cp-image",
+    "bar-involution",
+    "mass-identity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar",
+  "text": "cp-image-mass-is-bar-image.md",
+  "provenance": "authored"
+}

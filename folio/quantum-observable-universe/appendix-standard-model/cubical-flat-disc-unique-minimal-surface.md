@@ -1,0 +1,10 @@
+*Split a point of the cubic lattice as $(x, t)$, with $x \in \mathbb Z^2$ in the plane of a rectangle and $t \in T$ transverse, where $T$ is any commutative additive group with one step $\varepsilon_k$ for each transverse direction $k$ ($T = \mathbb Z^{n-2}$ for $\mathbb Z^n$). Plaquettes are parallel to the plane, mixed (one plane and one transverse direction) or transverse (two transverse directions). Let $R$ be a commutative ring with $0 \ne 1$. A surface is a finitely supported chain $S$ of oriented plaquettes with coefficients in $R$, and $\partial$ is the boundary map to oriented edges. Say $S$ spans the $R_t \times R_x$ rectangle if $\partial S$ equals the boundary of the flat disc $F_{R_t, R_x}$, the $R_t R_x$ parallel plaquettes filling the rectangle at height $t = 0$. Write $|S|$ for the number of plaquettes in the support of $S$.*
+
+1. *(Lower bound.) If $S$ spans the rectangle, then $S$ has at least $R_t R_x$ parallel plaquettes, so $|S| \ge R_t R_x$.*
+2. *(Uniqueness.) If $S$ spans the rectangle and $|S| = R_t R_x$, then $S = F_{R_t, R_x}$.*
+3. *(String tension as an order.) For every family of finite sets of spanning surfaces that contains the flat disc of each rectangle, with area $|S|$, and every nonzero $d$ in a commutative ring $K$, the strong-coupling sums $W(R_t, R_x) = \sum_S d\,u^{|S|} \in K[u]$ satisfy, for every $n$,*
+$$
+\operatorname{ord}_u W(n{+}1, n{+}1) + \operatorname{ord}_u W(n, n) \;=\; 1 + \operatorname{ord}_u W(n{+}1, n) + \operatorname{ord}_u W(n, n{+}1).
+$$
+
+Taking $R = \mathbb Z$ allows oriented sheets that meet along an edge, $R = \mathbb Z/3$ allows the triality junctions of SU(3) colour sheets, and $R = \mathbb Z/2$ unoriented surfaces. Part 3 says the cleared Creutz combination gains exactly one order of the plaquette weight $u$ per plaquette, in every dimension, with no geometric hypothesis left: the planar minimality input of the [plaquette area law](#prop:plaquette-loop-area-law) holds on the cubic lattice. A plaquette with any nonzero multiplicity counts once in $|S|$, which only strengthens part 1. The projection argument is classical (Wilson 1974; Drouffe and Zuber 1983).

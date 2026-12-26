@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-euler-weight-forced-by-sewing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:euler-weight-forced-by-sewing",
+  "kind": "proof",
+  "title": "Proof of a surface amplitude that is one on the cylinder and D on the pair of pants is D to the minus Euler characteristic on every surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-euler-weight-forced-by-sewing"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EulerWeightSewing.conditions_iff",
+  "text": "euler-weight-forced-by-sewing-proof.md",
+  "provenance": "authored"
+}

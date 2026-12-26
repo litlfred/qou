@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-closed-plaquette-surface-six-faces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-plaquette-surface-six-faces",
+  "kind": "proposition",
+  "title": "Every nonempty closed surface of unit plaquettes in the cubic lattice of any dimension has at least six faces, so vacuum bubbles enter at six times the least plaquette order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cubical-flat-disc-unique-minimal-surface",
+    "papers/quantum-observable-universe/blocks/prop-plaquette-loop-area-law"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-plaquette-surface-six-faces"
+  ],
+  "tags": [
+    "vacuum-bubble",
+    "lattice-surface",
+    "wilson-loop",
+    "strong-coupling"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CubicalClosedSurfaceAnyDim.six_le_card",
+  "text": "closed-plaquette-surface-six-faces.md",
+  "provenance": "authored"
+}

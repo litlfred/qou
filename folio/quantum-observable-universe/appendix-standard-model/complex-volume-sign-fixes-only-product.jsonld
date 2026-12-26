@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-complex-volume-sign-fixes-only-product",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:complex-volume-sign-fixes-only-product",
+  "kind": "proposition",
+  "title": "The sign of the Chern–Simons term fixes only the product of the mirror bit and the square-root-of-minus-one bit, not either bit alone",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-complex-volume-sign-placement"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-complex-volume-sign-fixes-only-product"
+  ],
+  "tags": [
+    "complex-volume",
+    "chern-simons",
+    "mirror",
+    "sign-bit"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexVolumeSign.no_readout_recovers_conj",
+  "text": "complex-volume-sign-fixes-only-product.md",
+  "provenance": "authored"
+}

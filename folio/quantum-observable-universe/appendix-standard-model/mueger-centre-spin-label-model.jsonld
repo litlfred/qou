@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mueger-centre-spin-label-model",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mueger-centre-spin-label-model",
+  "kind": "proposition",
+  "title": "In the spin-label model the Müger centre is trivial at generic q, everything at q equal to one, and at level k the simple current is Tannakian exactly when four divides k",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mueger-centre-spin-label-model"
+  ],
+  "tags": [
+    "mueger-centre",
+    "ribbon-twist",
+    "freeze-out",
+    "de-equivariantisation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FreezeOut.not_both_trivial_of_generic",
+  "text": "mueger-centre-spin-label-model.md",
+  "provenance": "authored"
+}
