@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-group-law",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-group-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "703def5584ee",
+          "ts": "d3b86ae6a981"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:23:12.408170Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. FormalGroupLaw structure (lean/QOU/LiftingDescent/FormalGroupLaw.lean:151) = the stated definition. Item 1 = Pt monoid instance (FormalGroupPoints.lean:57-135, identity 0) and Pt.mul_comm' for IsComm; item 2 = multiplicative (MultiplicativeFormalGroup.lean:43, F = X+Y+XY), multiplicative_isComm, one_add_mul_one_add; item 3 = multiplicativePt_iso :183 (MulEquiv to onePlusMax, a ↦ 1+a). Proof md explains each part. Compiled lean-direct; #print axioms standard. Nit (not a fail): the closing coordinate remark (ħ_q coordinate gives s+t-st) has no Lean; it is elementary and reads as commentary."
+      }
+    ]
+  }
+}

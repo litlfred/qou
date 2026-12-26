@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Every three-strand core has the same trace on the charge-1 and charge-2 sectors
@@ -43,11 +44,13 @@ def B0 (q : K) : Matrix (Fin 3) (Fin 3) K := !![-(q - q⁻¹), 1, 0; 1, 0, 0; 0,
 def B1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q⁻¹, 0, 0; 0, -(q - q⁻¹), 1; 0, 1, 0]
 
 theorem A0_B0 (q : K) (hq : q ≠ 0) : A0 q * B0 q = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [A0, B0, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp
+  have e := mul_inv_cancel₀ hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [A0, B0, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (1) * e
 theorem A1_B1 (q : K) (hq : q ≠ 0) : A1 q * B1 q = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [A1, B1, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp
+  have e := mul_inv_cancel₀ hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [A1, B1, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (1) * e
 
 /-- A braid letter: generator index and whether it is inverted. -/
 abbrev Letter := Bool × Bool
@@ -87,8 +90,9 @@ theorem intertwine (q : K) (hq : q ≠ 0) (w : List Letter) :
     rw [Matrix.mul_assoc, ih, ← Matrix.mul_assoc, letter_intertwine q hq, Matrix.mul_assoc]
 
 theorem det_Δ (q : K) (hq : q ≠ 0) : (Δ q).det = -q ^ 3 := by
+  have e := mul_inv_cancel₀ hq
   simp [Δ, A0, A1, Matrix.det_fin_three]
-  field_simp
+  · ring
 
 /-- The proton-sector and neutron-sector traces of any three-strand core agree. -/
 theorem sectorTrace_eq (q : K) (hq : q ≠ 0) (w : List Letter) :
@@ -115,12 +119,28 @@ def G (q : K) : Matrix (Fin 3) (Fin 3) K :=
      (q ^ 2 - 1) ^ 2 * q⁻¹ ^ 2, (q ^ 2 - 1) ^ 2 * q⁻¹, (q ^ 6 - q ^ 4 + q ^ 2 + 1) * q⁻¹ ^ 2]
 
 theorem G_comm_A0 (q : K) (hq : q ≠ 0) : A0 q * G q = G q * A0 q := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [A0, G, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    (try field_simp) <;> (try ring_nf)
+  have e := mul_inv_cancel₀ hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [A0, G, Matrix.mul_apply, Fin.sum_univ_three, ← inv_pow]
+  · linear_combination (-q⁻¹^2*(q^5*q⁻¹ + 2*q^4 - 2*q^2 + q*q⁻¹ + 2)) * e
+  · linear_combination (-q⁻¹*(q - 1)^2*(q + 1)^2) * e
+  · linear_combination (q⁻¹^2*(q^5*q⁻¹ + 2*q^4 - 2*q^2 + q*q⁻¹ + 2)) * e
+  · ring
+  · ring
+  · linear_combination (q⁻¹*(q - 1)^2*(q + 1)^2) * e
+  · ring
+  · ring
 
 theorem G_comm_A1 (q : K) (hq : q ≠ 0) : A1 q * G q = G q * A1 q := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [A1, G, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    (try field_simp) <;> (try ring_nf)
+  have e := mul_inv_cancel₀ hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [A1, G, Matrix.mul_apply, Fin.sum_univ_three, ← inv_pow]
+  · ring
+  · linear_combination (q⁻¹^2*(q - 1)^2*(q + 1)^2) * e
+  · ring
+  · linear_combination (-q⁻¹^2*(q - 1)^2*(q + 1)^2) * e
+  · linear_combination (q*q⁻¹*(q - 1)^2*(q + 1)^2) * e
+  · ring
+  · linear_combination (-q*q⁻¹*(q - 1)^2*(q + 1)^2) * e
+  · ring
 
 theorem G_comm_Δ (q : K) (hq : q ≠ 0) : Δ q * G q = G q * Δ q := by
   simp only [Δ, Matrix.mul_assoc]

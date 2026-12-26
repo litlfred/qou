@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-dense-matter-and-palatini-gravity-falsifiers",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:dense-matter-and-palatini-gravity-falsifiers",
+  "kind": "prose",
+  "title": "Dense nuclear matter causality, neutron skins, and central-metric Palatini gravity",
+  "text": "dense-matter-and-palatini-gravity-falsifiers.md",
+  "provenance": "authored"
+}

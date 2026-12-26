@@ -867,7 +867,10 @@ theorem capL_S (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
 theorem capL_S_h (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     FplusL (wordB q capL) + FminusL (wordA q capL)
       = -((q - q⁻¹) ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2)) / q ^ 2 := by
-  rw [capL_S q hq h3]; field_simp
+  rw [capL_S q hq h3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^2*(q^7*q⁻¹^3 + q^6*q⁻¹^2 - q^5*q⁻¹^3 + q^5*q⁻¹ - q^4*q⁻¹^2
+      + q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹^3 - 2*q*q⁻¹ + q⁻¹^2)) * (mul_inv_cancel₀ hq)
 
 /-- **`F(O₊; W_L) = −P(q)/q¹⁰`**, `P = q¹² − 3q¹⁰ + 3q⁸ − 5q⁶ + 3q⁴ − 3q² + 1`. -/
 theorem capL_Fplus (q : R) (hq : q ≠ 0) :
