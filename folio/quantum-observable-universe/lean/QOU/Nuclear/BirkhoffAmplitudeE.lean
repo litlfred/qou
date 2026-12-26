@@ -248,6 +248,61 @@ theorem lift_reachable_by_crossRatioR (A B D Csa r : K)
 
 end RingForm
 
+/-! ### Part 4 — the OPEN successor, as an honest §3b dependent conjecture (no instance).
+
+Corrects `StokesAmplitudeE.GlobalBirkhoffSuppliesAmplitude` (whose `multislope` necessary
+condition is C1-inapplicable — C1's `∞` is single-slope, `rszIsoformalDim = 0`) and aligns
+with `BirkhoffAmplitudeWellPosed.AmplitudeIsGaugeInvariantCrossRatio`: `E` is the frame-free
+cross-ratio `χ(P)`, its value the open datum. -/
+
+/-- **§3b dependent conjecture — the A=3 amplitude `E` is the frame-free, bar-odd cross-ratio
+    of the GLOBAL Birkhoff connection matrix, and drives the lift.**
+
+    `@conjecture: dependent` (its content depends on the OPEN value of `χ(P)` — the analytic
+    theta closed form of the `0↔∞` cross-ratio, whose `∞`-input is C1's slope-`½` wild
+    normalization; beans `qou-wgnx`, `qou-vkg5`).
+
+    **Content-bearing, not self-assuming.**  `zero_exponent` carries the DETERMINED `0`-side
+    Fuchsian datum (a root of C1's indicial equation — a real INPUT).  `infinity_exponent_open`
+    records the single missing INPUT (a nonzero `∞`-exponent distinct from `c₀`, non-resonant so
+    the entries are genuine theta amplitudes by `offBlock_multiplier`).  `amplitude_is_crossRatio`
+    is the well-posed frame-free identity `E = χ(P)` (from the sibling: `E` frame-free
+    (`amplitude_injective`) ⇒ `E` is the unique gauge invariant).  `bar_odd` is the consistency
+    clause `σ E = −E` under the bar involution (matching `DTIndexAmplitudeE.amplitude_barOdd`).
+    `gives_lift` carries the physical lift as a hypothesis.
+
+    **No instance is supplied.**  Deriving `χ(P)`'s value from the analytic construction is the
+    open successor; discharging this by *choosing* `E = χ(P)` to hit `κ`
+    (`lift_reachable_by_crossRatio`) is the forbidden fit and is not done.
+
+    **Base ring (Carl's card, Dec 26).**  Stated over a strictly ordered commutative ring
+    with the ring forms (`evenFaceCorrectionR`, `crossTermR`, `crossRatioR`); over a field this is a
+    STRONGER conjecture than the old field statement, which is recovered exactly by
+    `birkhoffCrossRatioSuppliesAmplitude_iff_fieldForm`. -/
+class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (σ : K →+* K)
+    (q A B D Csa : K) (P00 P01 P10 P11 E κ : K) : Prop where
+  /-- The DETERMINED `0`-side Fuchsian exponent: a root of C1's indicial equation
+      `c₀² + (q−1)c₀ + (q−1) = 0` (`C1FuchsianExponents`, `C1ZeroSideExponents`). -/
+  zero_exponent : ∃ c0 : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0
+  /-- The single OPEN datum: a nonzero `∞`-side exponent distinct from the `0`-exponent
+      (non-resonant ⇒ genuine theta entries), supplied by the slope-`½` wild construction that
+      is not yet built (bean `qou-vkg5`). -/
+  infinity_exponent_open :
+    ∃ c0 cinf : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0 ∧ cinf ≠ 0 ∧ cinf ≠ c0
+  /-- **Well-posed frame-free identity:** `E` is the cross-ratio of the connection matrix, the
+      unique gauge invariant (`crossRatio_gauge_invariant` + `entry_gauge_movable`), never an
+      entry (from `amplitude_injective`; sibling `AmplitudeIsGaugeInvariantCrossRatio`). -/
+  amplitude_is_crossRatio : E = crossRatioR P00 P01 P10 P11
+  /-- **Bar-odd consistency:** the cross-ratio is bar-odd under the involution `σ`
+      (`σ E = −E`), matching `DTIndexAmplitudeE.amplitude_barOdd`. -/
+  bar_odd : σ E = -E
+  /-- `E` is nonzero (forced by the strict lift via `amplitude_nonzero`)... -/
+  amplitude_nonzero : E ≠ 0
+  /-- ...and drives the even-face correction to the physical lift `κ > 1` (unreachable by the
+      self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
+  gives_lift : evenFaceCorrectionR A (crossTermR B (Csa + E) D) = κ ∧ 1 < κ
+
 /-! #### Field forms (corollaries of the ring forms). -/
 
 section FieldForm
@@ -335,56 +390,22 @@ theorem lift_reachable_by_crossRatio (A B D Csa r : K)
     (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD)
   exact ⟨χval, by rw [crossTerm_eq_R, evenFaceCorrection_eq_R]; exact h⟩
 
+
+/-- **Field form of `BirkhoffCrossRatioSuppliesAmplitude`**: over an ordered field the
+    ring-form conjecture is exactly the original field statement. -/
+theorem birkhoffCrossRatioSuppliesAmplitude_iff_fieldForm [LinearOrder K]
+    [IsStrictOrderedRing K] (σ : K →+* K) (q A B D Csa : K) (P00 P01 P10 P11 E κ : K) :
+    BirkhoffCrossRatioSuppliesAmplitude σ q A B D Csa P00 P01 P10 P11 E κ ↔
+      ((∃ c0 : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0) ∧
+        (∃ c0 cinf : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0 ∧ cinf ≠ 0 ∧ cinf ≠ c0) ∧
+        E = crossRatio P00 P01 P10 P11 ∧ σ E = -E ∧ E ≠ 0 ∧
+        (evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ)) := by
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R, crossRatio_eq_R]
+  exact ⟨fun h => ⟨h.zero_exponent, h.infinity_exponent_open, h.amplitude_is_crossRatio,
+      h.bar_odd, h.amplitude_nonzero, h.gives_lift⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩⟩
+
 end FieldForm
 
-/-! ### Part 4 — the OPEN successor, as an honest §3b dependent conjecture (no instance).
-
-Corrects `StokesAmplitudeE.GlobalBirkhoffSuppliesAmplitude` (whose `multislope` necessary
-condition is C1-inapplicable — C1's `∞` is single-slope, `rszIsoformalDim = 0`) and aligns
-with `BirkhoffAmplitudeWellPosed.AmplitudeIsGaugeInvariantCrossRatio`: `E` is the frame-free
-cross-ratio `χ(P)`, its value the open datum. -/
-
-/-- **§3b dependent conjecture — the A=3 amplitude `E` is the frame-free, bar-odd cross-ratio
-    of the GLOBAL Birkhoff connection matrix, and drives the lift.**
-
-    `@conjecture: dependent` (its content depends on the OPEN value of `χ(P)` — the analytic
-    theta closed form of the `0↔∞` cross-ratio, whose `∞`-input is C1's slope-`½` wild
-    normalization; beans `qou-wgnx`, `qou-vkg5`).
-
-    **Content-bearing, not self-assuming.**  `zero_exponent` carries the DETERMINED `0`-side
-    Fuchsian datum (a root of C1's indicial equation — a real INPUT).  `infinity_exponent_open`
-    records the single missing INPUT (a nonzero `∞`-exponent distinct from `c₀`, non-resonant so
-    the entries are genuine theta amplitudes by `offBlock_multiplier`).  `amplitude_is_crossRatio`
-    is the well-posed frame-free identity `E = χ(P)` (from the sibling: `E` frame-free
-    (`amplitude_injective`) ⇒ `E` is the unique gauge invariant).  `bar_odd` is the consistency
-    clause `σ E = −E` under the bar involution (matching `DTIndexAmplitudeE.amplitude_barOdd`).
-    `gives_lift` carries the physical lift as a hypothesis.
-
-    **No instance is supplied.**  Deriving `χ(P)`'s value from the analytic construction is the
-    open successor; discharging this by *choosing* `E = χ(P)` to hit `κ`
-    (`lift_reachable_by_crossRatio`) is the forbidden fit and is not done. -/
-class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] (σ : K →+* K)
-    (q A B D Csa : K) (P00 P01 P10 P11 E κ : K) : Prop where
-  /-- The DETERMINED `0`-side Fuchsian exponent: a root of C1's indicial equation
-      `c₀² + (q−1)c₀ + (q−1) = 0` (`C1FuchsianExponents`, `C1ZeroSideExponents`). -/
-  zero_exponent : ∃ c0 : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0
-  /-- The single OPEN datum: a nonzero `∞`-side exponent distinct from the `0`-exponent
-      (non-resonant ⇒ genuine theta entries), supplied by the slope-`½` wild construction that
-      is not yet built (bean `qou-vkg5`). -/
-  infinity_exponent_open :
-    ∃ c0 cinf : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0 ∧ cinf ≠ 0 ∧ cinf ≠ c0
-  /-- **Well-posed frame-free identity:** `E` is the cross-ratio of the connection matrix, the
-      unique gauge invariant (`crossRatio_gauge_invariant` + `entry_gauge_movable`), never an
-      entry (from `amplitude_injective`; sibling `AmplitudeIsGaugeInvariantCrossRatio`). -/
-  amplitude_is_crossRatio : E = crossRatio P00 P01 P10 P11
-  /-- **Bar-odd consistency:** the cross-ratio is bar-odd under the involution `σ`
-      (`σ E = −E`), matching `DTIndexAmplitudeE.amplitude_barOdd`. -/
-  bar_odd : σ E = -E
-  /-- `E` is nonzero (forced by the strict lift via `amplitude_nonzero`)... -/
-  amplitude_nonzero : E ≠ 0
-  /-- ...and drives the even-face correction to the physical lift `κ > 1` (unreachable by the
-      self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
-  gives_lift : evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ
 
 end QOU.QBeta.BirkhoffAmplitudeE

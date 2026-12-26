@@ -746,3 +746,95 @@ reference sums therefore do not cancel, and the mismatch grows with the window. 
 uniform ladder. Möller–Nix eq. (24) instead integrates the Strutinsky-smoothed density over the window for both G and
 the smooth reference. Whether that version has a window limit is the next preregistered question. The ±10 window stays
 in production; nothing here is adopted.
+
+## Stage 22: a density-following reference (outcome P)
+
+Preregistered in `PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md` (commit 303fde6f3c, before any number). The
+reference levels are the quantiles e_j of the smoothed doublet-counting function, Ñ(e_j) = j + ½. Ñ uses the same
+Gaussian and width as g̃. G is renormalised on them by 1/G = ½ Σ_j 1/√((e_j − λ̃)² + Δ̄²). On a flat spectrum this is
+exactly the uniform ladder (checked: |e_j − ε_j| < 4e-14 on a 400-level ladder, δP ≈ 1e-13). The switch is
+DN2M_LN_REF=quantile. LN at its fixed point, stage-21 clipping. Witnesses `dn2m-stage20-ln-fp[-mwXX]-q.witness.json`.
+
+Medians (%):
+
+| arm | observable | mw 10 | mw 16 | mw 24 | mw 32 | mw 40 | mw 48 | mw 98 |
+|---|---|---|---|---|---|---|---|---|
+| production | B 2548 | 0.557 | 0.558 | 0.558 | 0.559 | 0.558 | 0.558 | 0.558 |
+| production | Q_α 1051 | 17.933 | 18.031 | 18.179 | 18.292 | 18.337 | 18.323 | 18.289 |
+| production | Q_α A < 150 | 31.684 | 30.753 | 30.675 | 30.754 | 30.796 | 30.821 | 30.854 |
+| production | Q_β 1009 two-mass | 11.953 | 11.987 | 11.972 | 11.976 | 11.991 | 12.003 | 11.981 |
+| production | Q_β, 452 domain | 13.882 | 14.262 | 14.352 | 14.329 | 14.304 | 14.292 | 14.293 |
+| c1bP | B 2548 | 0.571 | 0.576 | 0.578 | 0.579 | 0.579 | 0.580 | 0.581 |
+| c1bP | Q_α 1051 | 19.900 | 19.793 | 19.760 | 19.656 | 19.618 | 19.569 | 19.600 |
+| c1bP | Q_α A < 150 | 26.535 | 26.821 | 25.950 | 25.666 | 25.966 | 25.905 | 25.556 |
+| c1bP | Q_β 1009 two-mass | 11.520 | 11.482 | 11.328 | 11.320 | 11.347 | 11.319 | 11.222 |
+| c1bP | Q_β, 452 domain | 13.163 | 13.048 | 12.512 | 12.581 | 12.618 | 12.324 | 12.353 |
+
+Median change of c1bP's δP between successive windows (M ≥ 48, Δ̄ units), against stage 21's uniform ladder:
+
+| step | stage 21 (uniform) | stage 22 (quantile) | 95th pct (22) | max (22) |
+|---|---|---|---|---|
+| 10 → 16 | 0.039 | 0.045 | 0.241 | 0.728 |
+| 16 → 24 | 0.037 | 0.019 | 0.079 | 0.310 |
+| 24 → 32 | 0.034 | 0.012 | 0.058 | 0.193 |
+| 32 → 40 | 0.035 | 0.009 | 0.039 | 0.087 |
+| 40 → 48 | 0.040 | 0.006 | 0.016 | 0.076 |
+| 48 → 98 | 0.154 | 0.016 | 0.061 | 0.107 |
+
+**Reading: outcome (P), partial.** For every step from mw 16 on, the δP change is at most half of stage 21's at the
+same step. It is a quarter to a tenth from 24 on, and the 48 → 98 jump falls from 0.154 to 0.016 Δ̄. The first step
+(10 → 16) does not shrink. So the density-variation diagnosis is supported: a reference that follows the smoothed
+density removes most of the drift. (L) is not met. The 48 → 98 median δP change is 0.016 Δ̄ (> 0.01), and medians
+still move by more than 0.01 points between 40, 48 and 98 (c1bP Q_β domain 12.62, 12.32, 12.35; production Q_α
+18.34, 18.32, 18.29). Production's Q_α median rises from 17.93 to 18.34 % over mw 10–40, about as much as in stage 21,
+before levelling. Nothing is adopted. The ±10 window stays the named constant in production. The quantile reference
+also changes c1bP at mw 10 (B 0.559 → 0.571 %, Q_β domain 13.48 → 13.16 %). These are reported only: by the
+preregistration, the miss against data plays no part in choosing between the references.
+
+## Stage 23: the 1/mw tail law fails narrowly (outcome X)
+
+Preregistered in `PREREGISTRATION_dn2m_stage23_ln_tail_law.md` (commit 6f8cab35a8, before any number). The derivation
+there predicted δP(mw) = δP∞ + c/mw, from the shell oscillation of the levels about the smoothed counting function
+in the gap equation. New c1bP tables at mw = 56, 64, 80 and 128 (quantile reference, LN at its fixed point). Tests are
+on per-entry δP/Δ̄, M ≥ 48. The script is `dn2m_stage23_tail_law_tests.py`.
+
+| pair (a, b) | median abs step (Δ̄) | s(a, b) = step / (1/a − 1/b) | vs median s |
+|---|---|---|---|
+| (40, 48) | 0.0055 | 1.3231 | -19.7% |
+| (48, 56) | 0.0045 | 1.5002 | -8.9% |
+| (56, 64) | 0.0036 | 1.5992 | -2.9% |
+| (64, 80) | 0.0053 | 1.6941 | +2.9% |
+| (80, 98) | 0.0044 | 1.9340 | +17.5% |
+| (98, 128) | 0.0053 | 2.2216 | +34.9% |
+
+- **T1 (tail law): FAIL.** s must stay within ±30 % of its median. It rises steadily from 1.32 to 2.22, and the last
+  pair is at +34.9 %. The log-divergence alternative predicts a factor of about 3.2 over this range. The observed
+  factor is 1.68, roughly s ∝ mw^0.45. So the drift falls off faster than the uniform ladder's log mw, but slower than
+  the derived 1/mw.
+- **T2 (limit): PASS.** The median |δP∞(64, 98) − δP∞(98, 128)| is 0.0062 Δ̄ (95th percentile 0.027, max 0.064).
+  The raw 98 → 128 step is 0.0053 Δ̄.
+
+**Reading: outcome (X).** The preregistered rule puts T1 first, so the 1/mw derivation is not confirmed. T2's pass
+does not rescue it, because the extrapolation assumes that law. Step 2 of the derivation needs the offsets δ_j to be
+bounded and to have a stable mean. The steady growth of s suggests they are not, at these j. Two candidate reasons,
+neither tested here, are: (i) above the Fermi surface the spectrum leaves the shell regime, as the N_max = 26 basis
+thins out; (ii) from mw ≈ jf the window is clipped at the bottom, so only the upper side grows. The window limit is
+recorded as it stands. With the density-following reference, the drift per step is ≈ 0.005 Δ̄ at mw 40–128, against
+0.035–0.04 Δ̄ with the uniform ladder. Nothing is adopted; production keeps ±10.
+
+## Stage 24: a smooth cutoff one shell period wide (outcome X)
+
+Preregistered in `PREREGISTRATION_dn2m_stage24_ln_smooth_cutoff.md`, on the owner's card of 2026-12-26 16:10Z, *"Try deriving the window again"*.
+
+The method weights each level's gap by f = ½ erfc((|ξ| − mw·d̃)/γ), with γ the width of g̃, on both sides of δP. The run uses the quantile reference and LN at its fixed point. Builder: `DN2M_LN_CUT=smooth`. Tables /tmp/s24-mw{24,32,40,48,64,80,98,128}, built for M ≥ 48 only (`DN2M_S24_MMIN=48`, the tested domain). Script: `dn2m_stage24_smooth_cutoff_tests.py`.
+
+| pair | 24→32 | 32→40 | 40→48 | 48→64 | 64→80 | 80→98 | 98→128 |
+|---|---|---|---|---|---|---|---|
+| s(a, b) | 1.53 | 1.70 | 1.91 | 2.26 | 2.72 | 3.57 | 5.14 |
+| median raw step (Δ̄) | 0.016 | 0.011 | 0.008 | 0.012 | 0.009 | 0.008 | 0.012 |
+
+- **T1 fails.** s runs from −32 % to +128 % of its median. Unlike stage 23, s now rises steadily, without the shell oscillation. The smooth edge did remove the oscillation, which is what the derivation predicted it would do. What it exposes underneath is not a 1/mw tail: the step per window ratio stays near constant, about 0.01 Δ̄, which is the shape of a slow logarithmic drift.
+- **T2 fails**, at a median of 0.018 Δ̄ against the 0.01 limit.
+- For information, the median |smooth − sharp| is 0.038 Δ̄ at mw 40 and 0.050 Δ̄ at mw 98.
+
+**Outcome X.** The cutoff smoothing does not derive the window away. The leftover drift is smooth and roughly logarithmic, which points at a residual density mismatch between the discrete spectrum and the quantile reference far from λ, not at the edge. The window stays a named constant (±10) in production, and nothing is adopted.
