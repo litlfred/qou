@@ -4340,6 +4340,7 @@ import QOU.Nuclear.LoweringBijectiveEveryN
 import QOU.Nuclear.LoweringIntertwinerChargeSymmetry
 import QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge
 import QOU.Nuclear.MBetaV21Spectrum
+import QOU.Nuclear.ManyBodyCouplerPremise
 import QOU.Nuclear.McPhailSnyderBridgeExclusion
 import QOU.Nuclear.MeridianLinearBarOdd
 import QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge
