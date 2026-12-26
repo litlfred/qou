@@ -67,7 +67,7 @@ theorem Rch_hecke (q : K) (hq : q ≠ 0) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Rch, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination mul_inv_cancel₀ hq
 
 theorem Rch_mul_Rinv (q : K) (hq : q ≠ 0) : Rch q * Rinv q = 1 := by
   rw [Rinv, Matrix.mul_sub, Rch_hecke q hq, Matrix.mul_smul, Matrix.mul_one]
@@ -81,20 +81,21 @@ def ptr (d₁ d₂ : K) (M : Matrix (Fin 4) (Fin 4) K) : Matrix (Fin 2) (Fin 2) 
 /-- **Markov at convention D**: `K = diag(q, q⁻¹)` gives `q² · 1`. -/
 theorem ptr_markov (q : K) (hq : q ≠ 0) : ptr q q⁻¹ (Rch q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ptr, Rch] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [ptr, Rch] <;> first | ring1 | linear_combination mul_inv_cancel₀ hq
 
 /-- The resulting Markov parameter is `z_D = q³/(q² + 1)`. -/
 theorem markov_z_eq_zD (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     q ^ 2 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) := by
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
-  rw [this]; field_simp; try ring
+  have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
+  rw [this, div_div_eq_mul_div]; ring
 
 /-- The same `K` is Markov for the negative crossing too (`q⁻² · 1`). -/
 theorem ptr_markov_inv (q : K) (hq : q ≠ 0) :
     ptr q q⁻¹ (Rinv q) = (q⁻¹ ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ptr, Rinv, Rch, Matrix.one_apply] <;> field_simp <;> ring
+    simp [ptr, Rinv, Rch, Matrix.one_apply] <;> first | ring1 | linear_combination mul_inv_cancel₀ hq
 
 /-- **The other orientation is not a Markov trace**: `K = diag(q⁻¹, q)` gives a non-scalar. -/
 theorem ptr_other_not_scalar (q : K) (hq : q ≠ 0) (h4 : q ^ 4 ≠ 1) :
@@ -105,8 +106,7 @@ theorem ptr_other_not_scalar (q : K) (hq : q ≠ 0) (h4 : q ^ 4 ≠ 1) :
   simp [ptr, Rch] at h00 h11
   apply h4
   have e : q⁻¹ * (q - q⁻¹) + q * q = q⁻¹ * q := by rw [h11, ← h00]
-  field_simp at e
-  linear_combination e
+  linear_combination q ^ 2 * e + (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
 
 /-- Positive crossing, over strand (position `i`) carries `e₁`: pure transposition. -/
 theorem Rch_e12 (q : K) : Rch q *ᵥ b 1 = b 2 := by

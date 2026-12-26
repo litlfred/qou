@@ -96,7 +96,8 @@ theorem molien_cell (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (h : ℕ) :
     have ea : q ^ h - (q ^ h)⁻¹ = ((q ^ h) ^ 2 - 1) / q ^ h := by
       field_simp
     have eq' : q - q⁻¹ = (q ^ 2 - 1) / q := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-q) * (mul_inv_cancel₀ hq)
     rw [ea, eq']
     field_simp
     ring
