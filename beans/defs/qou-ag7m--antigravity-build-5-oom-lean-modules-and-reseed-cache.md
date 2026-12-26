@@ -8,7 +8,7 @@ priority: normal
 owner: Antigravity
 parent: qou-ahxm
 created_at: 2026-11-21T05:45:00Z
-updated_at: 2026-12-19T08:30:00Z
+updated_at: 2026-12-26T01:10:00Z
 ---
 
 Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
@@ -110,3 +110,18 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - Container note: a detached background build does not survive between turns here (the
   container restarted twice); keep the build inside one turn.
 - Reseed NOT done.
+
+## 2026-12-19 (later) and 2026-12-26, same thread
+- At main c8987eabca, every module that ran out of memory (15 so far) builds green when built
+  alone, one at a time. Memory hogs: BringDiscreteSunset, LengthSpectralSequenceH4Table/H4Survival,
+  FourOneEpsJet, BondCubicY2111/Y221/Y311Poly, YoungTL6, BringDualLaplacianSpectrum, MTower.H4Blocks
+  (~17 min), ElectroweakCarrierBarParts, Nuclear.V23GapOrder (~46 min alone), ComptonHelicityTrace
+  (10.8 GB alone), CableH4Cert31. Four builds in parallel do not fit in 15 GB for these.
+- Disk trap: the shared quota filled mid-build ("resource exhausted"), which left zero-byte and
+  truncated oleans. Lean then segfaulted (exit 139) on their dependents. Fix: move every module whose
+  olean was written in the full-disk window to a scratch folder (/tmp/ag7m-quarantine, nothing
+  deleted), so Lake rebuilds them. Watch `df` during long builds.
+- The library build reached 11124/11563 with no source errors before the session stopped.
+- Reseed NOT done, and the c8987eabca tree is now stale: by 2026-12-26 main had moved about 17k
+  commits, with about 17k changed .lean files under folio/quantum-observable-universe/lean. A seed
+  needs a fresh build of the current main.
