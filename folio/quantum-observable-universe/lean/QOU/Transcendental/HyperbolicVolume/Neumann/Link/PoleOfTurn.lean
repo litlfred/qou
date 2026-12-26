@@ -1,4 +1,3 @@
-import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
 import QOU.BraidsAndKnots.NeumannFrames.Stabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnBound
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnChart
@@ -23,14 +22,6 @@ attribute [local instance] mobiusAction
 
 theorem isUnitary_inv_mul {g h : SL2C} {p : Fin 3 → ℝ} (hg : g • origin = p) (hh : h • origin = p) : IsUnitary (g⁻¹ * h) :=
   isUnitary_of_smul_origin (by rw [mul_smul, hh, ← hg, inv_smul_smul])
-
-theorem neg_smul_origin (g : SL2C) : (-g) • origin = g • origin := by
-  have h : (g⁻¹ * -g) • origin = origin := by
-    rw [mul_neg, inv_mul_cancel, smul_origin]
-    funext i
-    fin_cases i <;> simp [rowNorm, originNum, origin]
-  calc (-g) • origin = g • ((g⁻¹ * -g) • origin) := by rw [← mul_smul, mul_inv_cancel_left]
-    _ = _ := by rw [h]
 
 theorem logDeriv_mul_left (k : SL2C) {g : (Fin 3 → ℝ) → SL2C} {y : Fin 3 → ℝ} (hg : ∀ i j, DifferentiableAt ℝ (fun q => g q i j) y)
     (hkg : ∀ i j, DifferentiableAt ℝ (fun q => (k * g q) i j) y) (m i : Fin 3) : logDeriv (fun q => k * g q) y m i = logDeriv g y m i := by
