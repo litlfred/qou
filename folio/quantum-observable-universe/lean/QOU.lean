@@ -3089,6 +3089,7 @@ import QOU.EightfoldWay.FlavourFundamentalMultiplets
 import QOU.EightfoldWay.FlavourLevelFourConformal
 import QOU.EightfoldWay.FlavourLevelSelection
 import QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne
+import QOU.EightfoldWay.FlavourOddConductorPremise
 import QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan
 import QOU.EightfoldWay.GaloisOrbitTransport
 import QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow
