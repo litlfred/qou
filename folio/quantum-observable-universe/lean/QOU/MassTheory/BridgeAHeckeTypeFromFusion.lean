@@ -97,8 +97,8 @@ noncomputable def whiskerLeftAlg (X Y : C) : End Y →ₐ[K] End (X ⊗ Y) where
   map_add' f g := MonoidalPreadditive.whiskerLeft_add f g
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
-    rw [MonoidalLinear.whiskerLeft_smul]
-    exact congrArg (r • ·) (MonoidalCategory.whiskerLeft_id X Y)
+    exact (MonoidalLinear.whiskerLeft_smul X r (𝟙 Y)).trans
+      (congrArg (r • ·) (MonoidalCategory.whiskerLeft_id X Y))
 
 /-- `f ↦ α⁻¹ ≫ (f ▷ X) ≫ α` as a `K`-algebra map `End (X ⊗ X) → End (X ⊗ (X ⊗ X))`. -/
 noncomputable def conjWhiskerRightAlg (X : C) : End (X ⊗ X) →ₐ[K] End (X ⊗ (X ⊗ X)) where
@@ -113,14 +113,15 @@ noncomputable def conjWhiskerRightAlg (X : C) : End (X ⊗ X) →ₐ[K] End (X �
     show (α_ X X X).inv ≫ ((0 : X ⊗ X ⟶ X ⊗ X) ▷ X) ≫ (α_ X X X).hom = 0
     simp
   map_add' f g := by
-    show (α_ X X X).inv ≫ ((f + g) ▷ X) ≫ (α_ X X X).hom =
+    show (α_ X X X).inv ≫ (((f : X ⊗ X ⟶ X ⊗ X) + g) ▷ X) ≫ (α_ X X X).hom =
       (α_ X X X).inv ≫ (f ▷ X) ≫ (α_ X X X).hom + (α_ X X X).inv ≫ (g ▷ X) ≫ (α_ X X X).hom
-    rw [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
+    erw [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
     show (α_ X X X).inv ≫ ((r • 𝟙 (X ⊗ X)) ▷ X) ≫ (α_ X X X).hom = r • 𝟙 _
     rw [MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
     simp
+    rfl
 
 /-- The two-body braiding as an element of the two-strand algebra. -/
 abbrev braidEnd (X : C) : End (X ⊗ X) := (β_ X X).hom

@@ -37,13 +37,16 @@ local notation "A" => OqSU2 R q
 
 /-- **Coassociativity** of the matrix coproduct, as algebra maps `A → A ⊗ (A ⊗ A)`. -/
 theorem coprod_coassoc :
-    (Algebra.TensorProduct.assoc R R A A A).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R A A A).toAlgHom.comp
         ((Algebra.TensorProduct.map (coprod q) (AlgHom.id R A)).comp (coprod q)) =
       (Algebra.TensorProduct.map (AlgHom.id R A) (coprod q)).comp (coprod q) := by
+  have hA : ∀ a b c : A, (Algebra.TensorProduct.assoc R R R A A A) ((a ⊗ₜ[R] b) ⊗ₜ[R] c) =
+      a ⊗ₜ[R] (b ⊗ₜ[R] c) := fun _ _ _ => rfl
   refine algHom_ext (B := A ⊗[R] (A ⊗[R] A)) (q := q) ?_ ?_ ?_ ?_ <;>
     simp only [AlgHom.comp_apply, coprod_alpha, coprod_beta, coprod_gamma, coprod_delta,
       map_add, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.toAlgHom_eq_coe,
-      AlgHom.coe_coe, add_tmul, tmul_add, Algebra.TensorProduct.assoc_tmul] <;>
+      AlgHom.coe_coe, add_tmul, tmul_add] <;>
+    (repeat erw [hA]) <;>
     abel
 
 /-- Coassociativity in linear form. -/
@@ -52,7 +55,7 @@ theorem coprod_coassoc_apply (x : A) :
       (coprod q).toLinearMap.lTensor A (coprod q x) := by
   have h := AlgHom.congr_fun (coprod_coassoc q) x
   simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
-  have e1 : ∀ t : A ⊗[R] A, (Algebra.TensorProduct.assoc R R A A A)
+  have e1 : ∀ t : A ⊗[R] A, (Algebra.TensorProduct.assoc R R R A A A)
       (Algebra.TensorProduct.map (coprod q) (AlgHom.id R A) t) =
       TensorProduct.assoc R A A A ((coprod q).toLinearMap.rTensor A t) := by
     intro t
@@ -73,7 +76,8 @@ theorem coprod_coassoc_apply (x : A) :
     | zero => simp
     | tmul y z => simp
     | add s₁ s₂ h₁ h₂ => simp only [map_add, h₁, h₂]
-  rw [← e1, ← e2, h]
+  rw [← e1, ← e2]
+  exact h
 
 /-! ## The left-leg convolution and its commutation with left-invariant operators -/
 
@@ -182,7 +186,8 @@ theorem coprod_transpose :
     simp only [AlgHom.comp_apply, transpose_alpha, transpose_beta, transpose_gamma,
       transpose_delta, coprod_alpha, coprod_beta, coprod_gamma, coprod_delta, map_add,
       Algebra.TensorProduct.map_tmul, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
-      Algebra.TensorProduct.comm_tmul]
+      Algebra.TensorProduct.comm_tmul] <;>
+    rfl
 
 /-- Linear form of `coprod_transpose`. -/
 theorem coprod_transpose_apply (x : A) :

@@ -272,7 +272,7 @@ theorem updatePair_self (k : Fin n) (c : ColorConfig n d) :
   eq_updatePair_of_agreeOffPair k (fun _ _ _ => rfl)
 
 theorem swapAt_swapAt (k : Fin n) (c : ColorConfig n d) : swapAt k (swapAt k c) = c := by
-  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ k).ne'
+  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ (i := k)).ne'
   ext m
   simp only [swapAt, updatePair]
   by_cases h1 : m = k.castSucc
