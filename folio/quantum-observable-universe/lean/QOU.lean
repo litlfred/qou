@@ -3733,6 +3733,7 @@ import QOU.MassTheory.MuonConditional.ParkFig8
 import QOU.MassTheory.MuonConditional.ReadoutRealQ
 import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
+import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonLevelRatio
@@ -5014,6 +5015,7 @@ import QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge
 import QOU.StandardModel.F9F10SkewCayleyCKMAndBringA4PMNSAttack
 import QOU.StandardModel.F9FinalRibbonBitAndStrongCPProtectionBridge
 import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
+import QOU.StandardModel.FNTableMasterCrossRowDependencyBridge
 import QOU.StandardModel.FNTablePostWave7CrossRowMasterBridge
 import QOU.StandardModel.FTableMasterFrontierBridge
 import QOU.StandardModel.FewNucleonPionMECAndF20
@@ -12943,4 +12945,3 @@ import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
 
-import QOU.StandardModel.FNTableMasterCrossRowDependencyBridge
