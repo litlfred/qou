@@ -164,6 +164,7 @@ import BraidKnotOctonion.MortonMurphyPowerSums
 import BraidKnotOctonion.MurphyBranching
 import BraidKnotOctonion.MurphyCrystal
 import BraidKnotOctonion.MurphyLemma314
+import BraidKnotOctonion.MurphyLemma312
 import BraidKnotOctonion.MurphyLemma39
 import BraidKnotOctonion.MurphySimpleAnyRing
 import BraidKnotOctonion.NeumannZagierParity
