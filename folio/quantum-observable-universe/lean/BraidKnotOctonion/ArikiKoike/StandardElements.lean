@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Finsupp.Supported
 # The standard elements and their diagonal coefficients
 
 `Gens.elt a i k` is the standard element (2.10) on the strands from `k` on: the product of the elements
-(2.9), `R = (x k)^{i 0} g_{k + a 0 - 1} ⋯ g_{k + 1} g_k`, for consecutive blocks of `a j + 1` strands.
+(2.9), `R = (x k)^{i 0} g_k g_{k + 1} ⋯ g_{k + a 0 - 1}`, for consecutive blocks of `a j + 1` strands.
 
 `elt_coeff` is Proposition 2.12: the coefficient of `v_L` in `T v_L`, for a standard element `T`, is the
 product over the blocks of the scalars (2.11). In a standard element each `g_i` occurs at most once. The
@@ -26,16 +26,16 @@ namespace Gens
 
 variable {q : Rˣ} {f : R[X]} {n : ℕ} {A : Type*} [Ring A] [Algebra R A] (G : Gens q f n A)
 
-/-- `g_{k + d - 1} ⋯ g_{k + 1} g_k`. -/
-def down (k : ℕ) : ℕ → A
-  | 0 => 1
-  | d + 1 => G.g (k + d) * down k d
+/-- `g_k g_{k + 1} ⋯ g_{k + d - 1}`. -/
+def up : ℕ → ℕ → A
+  | _, 0 => 1
+  | k, d + 1 => G.g k * up (k + 1) d
 
 /-- **The standard elements** (2.10): blocks of `a j + 1` strands, with exponents `i j`, from the strand
 `k` on. The factors are the elements (2.9). -/
 def elt : {m : ℕ} → (Fin m → ℕ) → (Fin m → ℕ) → ℕ → A
   | 0, _, _, _ => 1
-  | _ + 1, a, i, k => G.x k ^ i 0 * G.down k (a 0) *
+  | _ + 1, a, i, k => G.x k ^ i 0 * G.up k (a 0) *
       elt (fun j => a j.succ) (fun j => i j.succ) (k + (a 0 + 1))
 
 end Gens
@@ -43,11 +43,11 @@ end Gens
 theorem Alg.lift_elt {q : Rˣ} {f : R[X]} {n : ℕ} {A : Type*} [Ring A] [Algebra R A] (G : Gens q f n A)
     {m : ℕ} (a i : Fin m → ℕ) (k : ℕ) (h : k + ∑ j, (a j + 1) ≤ n + 1) :
     lift G ((gens q f n).elt a i k) = G.elt a i k := by
-  have hd : ∀ (k d : ℕ), k + d ≤ n → lift G ((gens q f n).down k d) = G.down k d := by
+  have hd : ∀ (k d : ℕ), k + d ≤ n → lift G ((gens q f n).up k d) = G.up k d := by
     intro k d h
-    induction d with
+    induction d generalizing k with
     | zero => exact map_one _
-    | succ d ih => rw [Gens.down, map_mul, lift_g G (by omega), ih (by omega)]; rfl
+    | succ d ih => rw [Gens.up, map_mul, lift_g G (by omega), ih _ (by omega)]; rfl
   induction m generalizing k with
   | zero => exact map_one _
   | succ m ih =>
@@ -61,15 +61,6 @@ variable {ι : Type*}
 noncomputable def adj (q : Rˣ) (u : ι → Rˣ) : List (Box ι) → R
   | x :: y :: l => aa q u x y * adj q u (y :: l)
   | _ => 1
-
-theorem adj_snoc (q : Rˣ) (u : ι → Rˣ) (l : List (Box ι)) (x y : Box ι) :
-    adj q u (l ++ [x, y]) = adj q u (l ++ [x]) * aa q u x y := by
-  induction l with
-  | nil => simp [adj]
-  | cons a l ih =>
-    cases l with
-    | nil => simp [adj]
-    | cons b l => simp only [List.cons_append, adj] at ih ⊢; rw [ih, mul_assoc]
 
 /-- **The scalar (2.11)** of a list of boxes: the content of the first box to the power `i`, times the
 scalars (2.2) of the consecutive boxes. -/
@@ -195,37 +186,37 @@ theorem coeff_g (i : Fin n) (L : Tab s n) {v : Tab s n →₀ R} (hv : v ∈ sam
     Finsupp.smul_apply, h1 M ((Finsupp.mem_supported R v).1 hv hM), smul_eq_mul, smul_eq_mul]
   ring
 
-theorem keeps_down {i k d : ℕ} (hd : k + d ≤ n) (h : i < k ∨ k + d ≤ i) :
-    Keeps i ((seminormalGens (s := s) S).down k d) := by
-  induction d with
+theorem keeps_up {i k d : ℕ} (hd : k + d ≤ n) (h : i < k ∨ k + d ≤ i) :
+    Keeps i ((seminormalGens (s := s) S).up k d) := by
+  induction d generalizing k with
   | zero => exact Keeps.one i
   | succ d ih => exact (keeps_g S (by omega) (by omega)).mul (ih (by omega) (by omega))
 
-/-- The coefficient of `v_L` after `g_{k + d - 1} ⋯ g_k`. -/
-theorem coeff_down {k d : ℕ} (hd : k + d ≤ n) (L : Tab s n) {v : Tab s n →₀ R}
+/-- The coefficient of `v_L` after `g_k g_{k + 1} ⋯ g_{k + d - 1}`. -/
+theorem coeff_up {k d : ℕ} (hd : k + d ≤ n) (L : Tab s n) {v : Tab s n →₀ R}
     (hv : ∀ i, k ≤ i → i < k + d → v ∈ same R L i) :
-    (seminormalGens (s := s) S).down k d v L =
+    (seminormalGens (s := s) S).up k d v L =
       adj q u (((List.ofFn L.wd).drop k).take (d + 1)) * v L := by
-  induction d with
+  induction d generalizing k with
   | zero =>
     have : adj q u (((List.ofFn L.wd).drop k).take (0 + 1)) = (1 : R) := by
       rcases (List.ofFn L.wd).drop k with _ | ⟨b, l⟩ <;> simp [adj]
     rw [this, one_mul]; rfl
   | succ d ih =>
-    have h1 := coeff_g S ⟨k + d, by omega⟩ L ((keeps_down S (i := k + d) (by omega) (by omega)).apply
-      (hv (k + d) (by omega) (by omega)) : (seminormalGens (s := s) S).down k d v ∈ _)
-    rw [Gens.down, Module.End.mul_apply]
+    have h1 := coeff_g S ⟨k, by omega⟩ L ((keeps_up S (i := k) (by omega) (by omega)).apply
+      (hv k le_rfl (by omega)) : (seminormalGens (s := s) S).up (k + 1) d v ∈ _)
+    rw [Gens.up, Module.End.mul_apply]
     refine h1.trans ?_
-    rw [ih (by omega) fun i h h' => hv i h (by omega), ← mul_assoc]
+    rw [ih (by omega) fun i h h' => hv i (by omega) (by omega), ← mul_assoc]
     congr 1
-    have hl : ((List.ofFn L.wd).drop k).length = n + 1 - k := by simp
-    have e1 : ((List.ofFn L.wd).drop k).take (d + 1) = ((List.ofFn L.wd).drop k).take d ++
-        [L.wd (Fin.castSucc ⟨k + d, by omega⟩)] := by
-      rw [List.take_succ_eq_append_getElem (by omega)]; simp [-List.ofFn_succ]
-    have e2 : ((List.ofFn L.wd).drop k).take (d + 1 + 1) = ((List.ofFn L.wd).drop k).take d ++
-        [L.wd (Fin.castSucc ⟨k + d, by omega⟩), L.wd (Fin.succ ⟨k + d, by omega⟩)] := by
-      rw [List.take_succ_eq_append_getElem (by omega), e1, List.append_assoc]; simp [-List.ofFn_succ]; rfl
-    rw [e1, e2, adj_snoc, mul_comm]
+    have e1 : (List.ofFn L.wd).drop k =
+        L.wd (Fin.castSucc ⟨k, by omega⟩) :: (List.ofFn L.wd).drop (k + 1) := by
+      rw [List.drop_eq_getElem_cons (by simp; omega)]; simp [-List.ofFn_succ]
+    have e2 : (List.ofFn L.wd).drop (k + 1) =
+        L.wd (Fin.succ ⟨k, by omega⟩) :: (List.ofFn L.wd).drop (k + 1 + 1) := by
+      rw [List.drop_eq_getElem_cons (by simp; omega)]; simp [-List.ofFn_succ]
+    rw [e1, e2]
+    rfl
 
 theorem keeps_elt {m : ℕ} (a e : Fin m → ℕ) {i k : ℕ} (h : k + ∑ j, (a j + 1) ≤ n + 1) (hi : i < k) :
     Keeps i ((seminormalGens (s := s) S).elt a e k) := by
@@ -233,7 +224,7 @@ theorem keeps_elt {m : ℕ} (a e : Fin m → ℕ) {i k : ℕ} (h : k + ∑ j, (a
   | zero => exact Keeps.one i
   | succ m ih =>
     rw [Fin.sum_univ_succ] at h
-    exact ((keeps_x S i k (by omega) _).mul (keeps_down S (by omega) (Or.inl hi))).mul
+    exact ((keeps_x S i k (by omega) _).mul (keeps_up S (by omega) (Or.inl hi))).mul
       (ih _ _ (by omega) (by omega))
 
 /-- **Halverson–Ram, Proposition 2.12**: the coefficient of `v_L` in `T v_L` for a standard element `T` is
@@ -248,7 +239,7 @@ theorem elt_coeff {m : ℕ} (a e : Fin m → ℕ) (L : Tab s n) {k : ℕ} (h : k
     rw [Fin.sum_univ_succ] at h
     rw [Gens.elt, Module.End.mul_apply, Module.End.mul_apply]
     refine (coeff_x S ⟨k, by omega⟩ _ _ _).trans ?_
-    rw [coeff_down S (by omega) L fun i _ h' => keeps_elt S _ _ (by omega) (by omega) L,
+    rw [coeff_up S (by omega) L fun i _ h' => keeps_elt S _ _ (by omega) (by omega) L,
       ih _ _ (by omega), cutProd, delta, List.drop_drop, ← mul_assoc]
     congr 3
     rw [List.head?_take, if_neg (Nat.succ_ne_zero _), List.head?_drop]
