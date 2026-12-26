@@ -20,7 +20,9 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-complexified-cartan-modular-double-hitchin",
   "cites": [
     "references/verlinde1988",
-    "references/riera-rodriguez-1992"
+    "references/riera-rodriguez-1992",
+    "references/atiyah1971",
+    "references/johnson1980"
   ],
   "tags": [
     "brings-surface",

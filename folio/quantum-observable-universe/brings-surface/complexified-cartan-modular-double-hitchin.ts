@@ -37,6 +37,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-26",
+      body: "Bean qou-kfjr: item 4 now also states that $2^{g-1}(2^g \\pm 1)$ are the Arf-invariant counts of quadratic refinements of the standard symplectic form on $\\mathbb{F}_2^{2g}$ ($136$ and $120$ on $\\mathbb{F}_2^8$), proved in `QOU.BringsSurface.ThetaArfCount` (`card_arf_refinements_closed`, `bring_theta_arf_counts`; product decomposition over the $g$ hyperbolic planes, no exhaustive search) and joined into `complexified_cartan_statement` through `spinCounts_eq_arf_counts`. The identification of theta characteristics with these refinements (Atiyah 1971, Johnson 1980), the Gysin sequence with $H_1(B) = \\mathbb{Z}^8$, and the Goldman and Verlinde readings stay cited in `rem:complexified-cartan-hitchin-context`.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): kept items 1 and 3, the $A_5$ obstruction of item 2 and the algebraic Milnor--Wood bound of item 4 with the Fuchsian datum and the parity counts, all in the new bundle `complexified_cartan_statement` (lean.ref; the old ref `gysin_split_exact_bring_g4` proved exactness on a model type defined as $\\mathbb{Z}^8 \\oplus \\mathbb{Z}/6$). The uniformisation index, $H_1(T^1B)$, the Goldman and $w_2$ readings, the Verlinde match (a definition in Lean) and the $2/(3\\pi)$ density move to `rem:complexified-cartan-hitchin-context`. Title changed from \"... and the Fuchsian zero-mode ratio on Bring's surface\".",
     },
