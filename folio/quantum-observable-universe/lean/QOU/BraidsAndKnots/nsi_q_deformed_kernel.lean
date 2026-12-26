@@ -28,37 +28,48 @@ The `Filter.Tendsto ... Filter.atTop` specialisation over `ℝ` lives in
 
 namespace QOU.BraidsAndKnots
 
-/-- Substrate `q`-Planck constant `ℏ_q = 1 − q⁻¹` over a field `K`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+/-- Substrate `q`-Planck constant `ℏ_q = 1 − q⁻¹` over a commutative ring `K`
+(`q⁻¹` is `Ring.inverse q`; over a field this is the usual inverse). -/
+noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
 
-/-- The `q`-integer `[2]_q = q + q⁻¹` over a field `K`. -/
-def qInt2 {K : Type*} [Field K] (q : K) : K := q + q⁻¹
+/-- The `q`-integer `[2]_q = q + q⁻¹` over a commutative ring `K`. -/
+noncomputable def qInt2 {K : Type*} [CommRing K] (q : K) : K := q + Ring.inverse q
 
 /-- **Bridge to the canonical bracket.** -/
 theorem qInt2_eq_canonical {K : Type*} [Field K] (q : K) (h : q - q⁻¹ ≠ 0) :
-    qInt2 q = QOU.QInteger.qIntBal q 2 := (QOU.QInteger.qIntBal_two q h).symm
+    qInt2 q = QOU.QInteger.qIntBal q 2 := by
+  rw [qInt2, Ring.inverse_eq_inv']
+  exact (QOU.QInteger.qIntBal_two q h).symm
 
-/-- The `q`-deformed Möbius kernel `[2]_q / (r² − ℏ_q²)` over a field `K`. -/
-def qDeformedKernel {K : Type*} [Field K] (q r : K) : K :=
-  qInt2 q / (r ^ 2 - hbarQ q ^ 2)
+/-- The `q`-deformed Möbius kernel `[2]_q / (r² − ℏ_q²)` over a commutative ring `K`. -/
+noncomputable def qDeformedKernel {K : Type*} [CommRing K] (q r : K) : K :=
+  qInt2 q * Ring.inverse (r ^ 2 - hbarQ q ^ 2)
 
-/-- For `q ≠ 1`, `ℏ_q = 1 − q⁻¹` is nonzero over any field `K`. -/
-theorem hbarQ_ne_zero {K : Type*} [Field K] {q : K} (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
-  unfold hbarQ
+/-- For `q ≠ 1`, `ℏ_q = 1 − q⁻¹` is nonzero over any nontrivial commutative ring `K`. -/
+theorem hbarQ_ne_zero {K : Type*} [CommRing K] [Nontrivial K] {q : K} (hq1 : q ≠ 1) :
+    hbarQ q ≠ 0 := by
+  unfold hbarQ QStep.stepBwd
   rw [sub_ne_zero]
   intro h
-  exact hq1 (inv_eq_one.mp h.symm)
+  by_cases hu : IsUnit q
+  · apply hq1
+    have e := Ring.mul_inverse_cancel q hu
+    rwa [← h, mul_one] at e
+  · rw [Ring.inverse_non_unit q hu] at h
+    exact one_ne_zero h
 
-/-- Over any strict ordered field `K`, `[2]_q = q + q⁻¹ ≠ 0` for `q ≠ 0`
-since `q · (q + q⁻¹) = q² + 1 > 0`. -/
-theorem qInt2_ne_zero {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Over any strict ordered commutative ring `K`, `[2]_q = q + q⁻¹ ≠ 0` for `q ≠ 0`:
+for a unit `q`, `q · (q + q⁻¹) = q² + 1 > 0`; otherwise `q⁻¹ = 0`. -/
+theorem qInt2_ne_zero {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq0 : q ≠ 0) : qInt2 q ≠ 0 := by
   unfold qInt2
-  intro h
-  have hc : q * (q + q⁻¹) = q ^ 2 + 1 := by
-    rw [mul_add, mul_inv_cancel₀ hq0]; ring
-  have h2 : q ^ 2 + 1 = 0 := by rw [← hc, h, mul_zero]
-  linarith [sq_nonneg q]
+  by_cases hu : IsUnit q
+  · intro h
+    have hc : q * (q + Ring.inverse q) = q ^ 2 + 1 := by
+      rw [mul_add, Ring.mul_inverse_cancel q hu]; ring
+    have h2 : q ^ 2 + 1 = 0 := by rw [← hc, h, mul_zero]
+    linarith [sq_nonneg q]
+  · rwa [Ring.inverse_non_unit q hu, add_zero]
 
 /-- **Hard singularity at `r = ℏ_q`** — derived sorry-free over any strict ordered field `K`.
 For `q ≠ 0`, `q ≠ 1`, and every threshold `M > 0`, there exists `δ > 0` such that
@@ -109,7 +120,8 @@ theorem nsi_q_kernel_hard_singularity
           have hbne : (3 : K) * |b| ≠ 0 := ne_of_gt (by positivity)
           field_simp
   have hker : |qDeformedKernel q r| = |a| / |r ^ 2 - b ^ 2| := by
-    show |a / (r ^ 2 - b ^ 2)| = |a| / |r ^ 2 - b ^ 2|
+    show |a * Ring.inverse (r ^ 2 - b ^ 2)| = |a| / |r ^ 2 - b ^ 2|
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     exact abs_div a (r ^ 2 - b ^ 2)
   rw [hker, lt_div_iff₀ hprod_pos]
   have hlt1 : (M + 1) * |r ^ 2 - b ^ 2| < |a| := (lt_div_iff₀' hM1).mp hprod_lt
@@ -117,7 +129,7 @@ theorem nsi_q_kernel_hard_singularity
 
 /-- Ordered-field data of the NSI `q`-deformed-kernel claim ([`lem:nsi-q-deformed-kernel`]). -/
 class NsiQDeformedKernelContext
-    (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (E : Type*) [AddCommGroup E] where
   /-- Substrate deformation parameter `q`. -/
   q : K
@@ -221,22 +233,28 @@ theorem non_self_intersection_of_divergent_bound (h B₀ : K) (m g : K → K)
 end OrderedField
 
 /-- At `q = 1`, `ℏ_1 = 0`. -/
-theorem hbarQ_one {K : Type*} [Field K] : hbarQ (1 : K) = 0 := by
-  unfold hbarQ; simp
+theorem hbarQ_one {K : Type*} [CommRing K] : hbarQ (1 : K) = 0 := by
+  unfold hbarQ QStep.stepBwd; rw [Ring.inverse_one, sub_self]
 
 /-- At `q = 1`, `[2]_1 = 2`. -/
-theorem qInt2_one {K : Type*} [Field K] : qInt2 (1 : K) = 2 := by
-  unfold qInt2; norm_num
+theorem qInt2_one {K : Type*} [CommRing K] : qInt2 (1 : K) = 2 := by
+  unfold qInt2; rw [Ring.inverse_one]; norm_num
+
+/-- **Classical inverse-square recovery at `q = 1`** over a commutative ring:
+`qDeformedKernel 1 r = 2 · (r²)⁻¹`. -/
+theorem qDeformedKernel_one_ring {K : Type*} [CommRing K] (r : K) :
+    qDeformedKernel 1 r = 2 * Ring.inverse (r ^ 2) := by
+  unfold qDeformedKernel
+  rw [qInt2_one, hbarQ_one]
+  ring_nf
 
 /-- **Classical inverse-square recovery at `q = 1`**: `qDeformedKernel 1 r = 2 / r²`. -/
 theorem qDeformedKernel_one {K : Type*} [Field K] (r : K) :
     qDeformedKernel 1 r = 2 / r ^ 2 := by
-  unfold qDeformedKernel
-  rw [qInt2_one, hbarQ_one]
-  ring
+  rw [qDeformedKernel_one_ring, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- Concrete inhabited witness over `ℚ` at `q = 2`. -/
-def canonicalNsiQDeformedKernelContext :
+noncomputable def canonicalNsiQDeformedKernelContext :
     NsiQDeformedKernelContext ℚ ℚ where
   q := 2
   ϱ := id

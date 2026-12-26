@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -35,9 +36,9 @@ genus-4 surface `Σ₄`):
      **Selberg-zeta logarithmic-derivative identity** for `Z_n(t) = det(I_4 - t L_n) = (1 - t λ_n)^4`:
      `-Z'_n(t) = 4 λ_n Z_n(t) F_t` and at `t = 1`: **`4 Z_n(1) F_n = 4 Z_n(1) - Z'_n(1)`**
      (`F_n(q) = 1 - Z'_n(1) / (4 Z_n(1))`).
-   - Exact analytic spectral convergence disk on the proton-pinned bracket `1106/1000 ≤ q ≤ 1109979/1000000`:
-     `0 < 1 - h_q q^n ↔ n ≤ 15` (`0 < D_14`, `0 < D_15`, `D_16 < 0`), matching `F2`'s maximal even
-     rung `n = 14 = 2 * 7`!
+   - Exact analytic spectral convergence disk for any `q > 1` and any cutoff `N` with
+     `D_N > 0 > D_{N+1}`: `0 < 1 - h_q q^n ↔ n ≤ N`. On the exact window `W15`
+     (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`) this gives `N = 15` (`0 < D_14`, `0 < D_15`, `D_16 < 0`).
 
 3. **Pillar 3 — Unified Mellin–Selberg Bridge (`F7` ↔ `N70`) & Honest Residual Boundary:**
    - Brand-new exact cleared identity linking the `F7` Schwinger Bose–Einstein propagator difference
@@ -433,101 +434,45 @@ theorem f7_heat_kernel_propagator_positivity_and_schur_normalization
   exact ⟨hP_pos, ⟨by linarith, by linarith, hmono, mode_bernoulli_le qi hqipos hqilt1 k⟩,
          ⟨by linarith, by linarith⟩, ⟨hschur1, hschur2, hc2_pos⟩⟩
 
-/-- **Theorem 5 (`N70` Analytic Spectral Convergence Disk `n ≤ 15` & `F2` Even Ceiling `14 = 2 * 7`):**
-Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1`,
-`1000 * q ≥ 1106`, and `1000000 * q ≤ 1109979` (enclosing proton-pinned `q₀ ≈ 1.10997858`):
-1. Sharp convergence disk: **`0 < 1 - (q - qi) * q^n ↔ n ≤ 15`** (`D_14 > 0`, `D_15 > 0`, `D_16 < 0`),
-   directly matching `F2`'s maximal even rung `n = 14 = 2 * 7`;
-2. For every `n ≤ 15`, Bring's Selberg determinant `Z_n(1) > 0`, its derivative `Z'_n(1) < 0`,
-   and any resolvent `(1 - h_q q^n) F_n = 1` satisfies strict Reeb enhancement `1 < F_n`! -/
+/-- **Theorem 5 (`N70` Analytic Spectral Convergence Disk at Any Cutoff `N`):**
+Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1` and `1 < q`,
+let `D_n = 1 - (q - qi) * q^n`. For every cutoff `N : ℕ` with `0 < D_N` and `D_{N+1} < 0`:
+1. Sharp convergence disk: **`0 < D_n ↔ n ≤ N`**;
+2. For every `n ≤ N`, Bring's Selberg determinant `Z_n(1) > 0`, its derivative `Z'_n(1) < 0`,
+   and any resolvent `D_n F_n = 1` satisfies strict Reeb enhancement `1 < F_n`.
+No value of `q` beyond `1 < q` is assumed; the cutoff `N` is whatever rung the two sign
+conditions single out. -/
 theorem n70_analytic_convergence_radius_and_f2_even_ceiling_lock
-    (q qi : R) (hinv : q * qi = 1)
-    (hq_lo : (1106 : R) ≤ 1000 * q)
-    (hq_hi : 1000000 * q ≤ (1109979 : R)) :
-    (∀ n : ℕ, 0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15) ∧
-    (0 < 1 - (q - qi) * q ^ 14 ∧ 0 < 1 - (q - qi) * q ^ 15 ∧ 1 - (q - qi) * q ^ 16 < 0) ∧
-    (∀ n : ℕ, ∀ F_n : R, n ≤ 15 → (1 - (q - qi) * q ^ n) * F_n = 1 →
+    (q qi : R) (hinv : q * qi = 1) (hq1 : 1 < q) (N : ℕ)
+    (hDN : 0 < 1 - (q - qi) * q ^ N)
+    (hDN1 : 1 - (q - qi) * q ^ (N + 1) < 0) :
+    (∀ n : ℕ, 0 < 1 - (q - qi) * q ^ n ↔ n ≤ N) ∧
+    (∀ n : ℕ, ∀ F_n : R, n ≤ N → (1 - (q - qi) * q ^ n) * F_n = 1 →
       0 < bringSelbergDet ((q - qi) * q ^ n) 1 ∧
       bringSelbergDetDeriv ((q - qi) * q ^ n) 1 < 0 ∧
       1 < F_n) := by
-  have hq1 : 1 < q := by linarith
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
   have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
   have hhpos : 0 < q - qi := by linarith
-  have hq2m1 : 0 < q ^ 2 - 1 := by
-    have : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
-    rw [this]; exact mul_pos (by linarith) (by linarith)
-  have hident : ∀ n : ℕ, 1 ≤ n → (q - qi) * q ^ n = q ^ (n - 1) * (q ^ 2 - 1) := by
-    intro n hn
-    have hpow : q ^ n = q ^ (n - 1) * q := by
-      have : n = (n - 1) + 1 := by omega
-      conv_lhs => rw [this, pow_succ]
-    calc (q - qi) * q ^ n = (q - qi) * (q ^ (n - 1) * q) := by rw [hpow]
-      _ = q ^ (n - 1) * (q ^ 2 - q * qi) := by ring
-      _ = q ^ (n - 1) * (q ^ 2 - 1) := by rw [hinv]
-  -- Prove (q - qi) * q^15 < 1 from 1000000 * q ≤ 1109979
-  have h15_lt : (q - qi) * q ^ 15 < 1 := by
-    rw [hident 15 (by decide)]
-    change q ^ 14 * (q ^ 2 - 1) < 1
-    have hq14 : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 :=
-      pow_le_pow_left₀ (by linarith) hq_hi 14
-    have hq2 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤ (1109979 : R) ^ 2 - (1000000 : R) ^ 2 := by
-      have h2 := pow_le_pow_left₀ (by linarith) hq_hi 2
-      linarith
-    have hq2_nn : 0 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      have : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 = (1000000 : R) ^ 2 * (q ^ 2 - 1) := by ring
-      rw [this]; exact mul_nonneg (by norm_num) (le_of_lt hq2m1)
-    have hprod : ((1000000 * q) ^ 14) * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) ≤
-        ((1109979 : R) ^ 14) * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) :=
-      mul_le_mul hq14 hq2 hq2_nn (by norm_num)
-    have hnum : ((1109979 : R) ^ 14) * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) <
-        (1000000 : R) ^ 16 := by norm_num
-    have hscale : (1000000 : R) ^ 16 * (q ^ 14 * (q ^ 2 - 1)) =
-        ((1000000 * q) ^ 14) * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) := by ring
-    have hlt : (1000000 : R) ^ 16 * (q ^ 14 * (q ^ 2 - 1)) < (1000000 : R) ^ 16 * 1 := by
-      linarith
-    have hdiff : 0 < (1000000 : R) ^ 16 * (1 - q ^ 14 * (q ^ 2 - 1)) := by linarith
-    have hpos := pos_of_mul_pos_left (by norm_num : (0 : R) < (1000000 : R) ^ 16) hdiff
-    linarith
-  -- Prove 1 < (q - qi) * q^16 from 1106 ≤ 1000 * q
-  have h16_gt : 1 < (q - qi) * q ^ 16 := by
-    rw [hident 16 (by decide)]
-    change 1 < q ^ 15 * (q ^ 2 - 1)
-    have hq15 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 :=
-      pow_le_pow_left₀ (by norm_num) hq_lo 15
-    have hq2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-      have h2 := pow_le_pow_left₀ (by norm_num) hq_lo 2
-      linarith
-    have hprod : ((1106 : R) ^ 15) * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
-        ((1000 * q) ^ 15) * ((1000 * q) ^ 2 - (1000 : R) ^ 2) :=
-      mul_le_mul hq15 hq2 (by norm_num) (pow_nonneg (by linarith) 15)
-    have hnum : (1000 : R) ^ 17 < ((1106 : R) ^ 15) * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by
-      norm_num
-    have hscale : (1000 : R) ^ 17 * (q ^ 15 * (q ^ 2 - 1)) =
-        ((1000 * q) ^ 15) * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
-    have hdiff : 0 < (1000 : R) ^ 17 * (q ^ 15 * (q ^ 2 - 1) - 1) := by linarith
-    have hpos := pos_of_mul_pos_left (by norm_num : (0 : R) < (1000 : R) ^ 17) hdiff
-    linarith
   have hpow_mono : ∀ {a b : ℕ}, a ≤ b → q ^ a ≤ q ^ b := fun {a b} hab =>
     pow_le_pow_right₀ (le_of_lt hq1) hab
-  have hiff : ∀ n : ℕ, 0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15 := by
+  have hiff : ∀ n : ℕ, 0 < 1 - (q - qi) * q ^ n ↔ n ≤ N := by
     intro n
     constructor
     · intro hpos
-      rcases le_or_gt n 15 with hle | hgt
+      rcases le_or_gt n N with hle | hgt
       · exact hle
-      · have h16le : 16 ≤ n := by omega
-        have hqle : q ^ 16 ≤ q ^ n := hpow_mono h16le
-        have hmul : (q - qi) * q ^ 16 ≤ (q - qi) * q ^ n :=
+      · have hN1le : N + 1 ≤ n := by omega
+        have hqle : q ^ (N + 1) ≤ q ^ n := hpow_mono hN1le
+        have hmul : (q - qi) * q ^ (N + 1) ≤ (q - qi) * q ^ n :=
           mul_le_mul_of_nonneg_left hqle (le_of_lt hhpos)
         linarith
     · intro hle
-      have hqle : q ^ n ≤ q ^ 15 := hpow_mono hle
-      have hmul : (q - qi) * q ^ n ≤ (q - qi) * q ^ 15 :=
+      have hqle : q ^ n ≤ q ^ N := hpow_mono hle
+      have hmul : (q - qi) * q ^ n ≤ (q - qi) * q ^ N :=
         mul_le_mul_of_nonneg_left hqle (le_of_lt hhpos)
       linarith
-  refine ⟨hiff, ⟨(hiff 14).mpr (by decide), (hiff 15).mpr (by decide), by linarith⟩, ?_⟩
+  refine ⟨hiff, ?_⟩
   intro n F_n hn hFn
   have hDn : 0 < 1 - (q - qi) * q ^ n := (hiff n).mpr hn
   have hlam_pos : 0 < (q - qi) * q ^ n := mul_pos hhpos (pow_pos hqpos n)
@@ -549,6 +494,32 @@ theorem n70_analytic_convergence_radius_and_f2_even_ceiling_lock
     have hpos := pos_of_mul_pos_left hDn (by rw [hdiff]; exact hlam_pos)
     linarith
   exact ⟨hZ, hZp, hFn_gt1⟩
+
+/-- **Theorem 5′ (`N70` Convergence Disk `n ≤ 15` on the Exact Window `W15`):**
+On the exact window `W15`, i.e. `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently
+`r₁₆ < q < r₁₅`, `r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`), Theorem 5 applies with `N = 15`:
+`0 < D_n ↔ n ≤ 15`, with `D_14 > 0`, `D_15 > 0`, `D_16 < 0`. The window is an iff in `q`, so the
+conclusion holds on all of `W15` and fails just outside it. Whether a given numerical `q` lies in
+`W15` is not part of this theorem. -/
+theorem n70_analytic_convergence_radius_w15
+    (q qi : R) (hinv : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
+    (∀ n : ℕ, 0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15) ∧
+    (0 < 1 - (q - qi) * q ^ 14 ∧ 0 < 1 - (q - qi) * q ^ 15 ∧ 1 - (q - qi) * q ^ 16 < 0) ∧
+    (∀ n : ℕ, ∀ F_n : R, n ≤ 15 → (1 - (q - qi) * q ^ n) * F_n = 1 →
+      0 < bringSelbergDet ((q - qi) * q ^ n) 1 ∧
+      bringSelbergDetDeriv ((q - qi) * q ^ n) 1 < 0 ∧
+      1 < F_n) := by
+  have e15 : (q - qi) * q ^ 15 = q ^ 14 * (q ^ 2 - 1) := by
+    linear_combination (-(q ^ 14)) * hinv
+  have e16 : (q - qi) * q ^ 16 = q ^ 15 * (q ^ 2 - 1) := by
+    linear_combination (-(q ^ 15)) * hinv
+  have hD15 : 0 < 1 - (q - qi) * q ^ 15 := by rw [e15]; linarith
+  have hD16 : 1 - (q - qi) * q ^ (15 + 1) < 0 := by
+    show 1 - (q - qi) * q ^ 16 < 0
+    rw [e16]; linarith
+  have h := n70_analytic_convergence_radius_and_f2_even_ceiling_lock q qi hinv hq1 15 hD15 hD16
+  exact ⟨h.1, ⟨(h.1 14).mpr (by decide), hD15, hD16⟩, h.2⟩
 
 /-- **Theorem 6 (`F7` & `N70` Brutally Honest Analytic Residual Boundary):**
 Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
@@ -578,12 +549,12 @@ Single pure Stage-`T2` capstone theorem combining:
 1. `F7` Schwinger Bose–Einstein propagator positivity & Bring Schur-handle 2-loop normalization,
 2. `N70` Bring Selberg-zeta logarithmic-derivative lock `4 Z_n(1) F_n = 4 Z_n(1) - Z'_n(1)`,
 3. Exact `n = -1` Mellin–Selberg unified bridge linking `P_1 - P_q` directly to `-Z'_{-1}(1)`,
-4. Exact proton-patch convergence radius `n ≤ 15` (`D_14 > 0`, `D_15 > 0`, `D_16 < 0`, `1 < F_14`). -/
+4. Convergence radius `n ≤ 15` on the exact window `W15` (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`):
+   `D_14 > 0`, `D_15 > 0`, `D_16 < 0`, `1 < F_14`. -/
 theorem f7_n70_heat_kernel_and_szego_master_certificate
     (q qi x P1 Pq r pi_R H_1L Delta_B3 c_2 F_14 : R)
-    (hinv : q * qi = 1)
-    (hq_lo : (1106 : R) ≤ 1000 * q)
-    (hq_hi : 1000000 * q ≤ (1109979 : R))
+    (hinv : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1))
     (hx0 : 0 < x) (hx1 : x < 1)
     (hP1_x : (1 - x) * P1 = x)
     (hPq_x : (1 - qi ^ 2 * x) * Pq = qi ^ 2 * x)
@@ -598,11 +569,10 @@ theorem f7_n70_heat_kernel_and_szego_master_certificate
       0 < bringSelbergDet ((q - qi) * q ^ 14) 1 ∧
       bringSelbergDetDeriv ((q - qi) * q ^ 14) 1 < 0 ∧
       1 < F_14) := by
-  have hq1 : 1 < q := by linarith
   have p1 := f7_heat_kernel_propagator_positivity_and_schur_normalization
     q qi x P1 Pq r pi_R H_1L Delta_B3 c_2 1 hinv hq1 hx0 hx1 hP1_x hPq_x (by decide) hr hpi hDelta hH1L hc2
   have p2 := f7_n70_mellin_to_selberg_unified_bridge q qi x P1 Pq hinv hP1_x hPq_x
-  have p3 := n70_analytic_convergence_radius_and_f2_even_ceiling_lock q qi hinv hq_lo hq_hi
+  have p3 := n70_analytic_convergence_radius_w15 q qi hinv hq1 hw15 hw16
   have p3_14 := p3.2.2 14 F_14 (by decide) hF14
   exact ⟨⟨p1.1, p1.2.2.2.1, p1.2.2.2.2.2⟩,
          p2.2.2.2,
