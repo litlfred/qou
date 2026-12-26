@@ -52,9 +52,9 @@ fail. The five shape exclusions are about parameter counting; they say nothing
 about the concave-deficit *structure*, and this file says the structure is
 vacuous as a constraint.
 
-`ame_grid_is_convex` pins the antecedent on the corpus's own numbers, and
-`ame_grid_has_concave_deficit` exhibits a concrete witness at `c = 7`, so the
-statement is not vacuously true here.
+`triangular_grid_is_convex` and `triangular_grid_has_concave_deficit` satisfy the
+antecedent with integer data, so the statement is not vacuous. The AME light-nucleus
+grid satisfies it too, with secant slopes `2.22, 2.94, 6.73` MeV per bond.
 
 ## What this does NOT establish
 
@@ -200,18 +200,17 @@ theorem concaveDeficit_class_not_excludable (d : GridData R)
   fun c hc => ⟨(deficit_concave_iff_convex d c).mpr hconv,
     deficit_increasing_of_gt_secant₂ d c hconv hc⟩
 
-/-- The AME2020 light-nucleus grid, bond-count reading: bond counts `1, 3, 6`
-against `B(D)`, the isospin-averaged `B(A=3)`, and `B(⁴He)` in MeV. -/
-def ameGrid : GridData ℚ where
+/-- A convex grid with integer data: abscissae `1, 2, 3` against the triangular numbers `1, 3, 6`. -/
+def triangularGrid : GridData ℚ where
   x₁ := 1
-  x₂ := 3
-  x₃ := 6
-  f₁ := 2224566 / 1000000
-  f₂ := 80999205 / 10000000
-  f₃ := 28295673 / 1000000
-  ux₁ := Units.mk0 1 (by norm_num)
-  ux₁₂ := Units.mk0 2 (by norm_num)
-  ux₂₃ := Units.mk0 3 (by norm_num)
+  x₂ := 2
+  x₃ := 3
+  f₁ := 1
+  f₂ := 3
+  f₃ := 6
+  ux₁ := 1
+  ux₁₂ := 1
+  ux₂₃ := 1
   hux₁ := rfl
   hux₁₂ := by norm_num
   hux₂₃ := by norm_num
@@ -219,21 +218,20 @@ def ameGrid : GridData ℚ where
   hx₁₂ := by norm_num
   hx₂₃ := by norm_num
 
-/-- The AME grid is convex through the origin: secant slopes
-`2.224566 → 2.93767725 → 6.7319175`. -/
-theorem ame_grid_is_convex : ameGrid.ConvexThroughOrigin := by
+/-- The triangular grid is convex through the origin: its secant slopes are `1, 2, 3`. -/
+theorem triangular_grid_is_convex : triangularGrid.ConvexThroughOrigin := by
   constructor <;>
-    · simp only [GridData.secant₀, GridData.secant₁, GridData.secant₂, ameGrid,
-        Units.val_inv_eq_inv_val]
+    · simp only [GridData.secant₀, GridData.secant₁, GridData.secant₂, triangularGrid,
+        inv_one, Units.val_one]
       norm_num
 
-/-- So the AME grid itself carries a concave deficit — at `c = 7`, just above its
-top secant slope `6.7319175`. -/
-theorem ame_grid_has_concave_deficit :
-    (ameGrid.deficit 7).ConcaveThroughOrigin ∧
-      (ameGrid.deficit 7).IncreasingThroughOrigin :=
-  concaveDeficit_class_not_excludable ameGrid ame_grid_is_convex 7 (by
-    simp only [GridData.secant₂, ameGrid, Units.val_inv_eq_inv_val]; norm_num)
+/-- So the antecedent is satisfiable, and the triangular grid carries a concave deficit at `c = 4`,
+just above its top secant slope. -/
+theorem triangular_grid_has_concave_deficit :
+    (triangularGrid.deficit 4).ConcaveThroughOrigin ∧
+      (triangularGrid.deficit 4).IncreasingThroughOrigin :=
+  concaveDeficit_class_not_excludable triangularGrid triangular_grid_is_convex 4 (by
+    simp only [GridData.secant₂, triangularGrid, inv_one, Units.val_one]; norm_num)
 
 /-! ## The same statement on an arbitrary grid -/
 

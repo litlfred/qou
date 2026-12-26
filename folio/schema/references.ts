@@ -4805,6 +4805,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
   { id: "sneden2008-rprocess" },
+  { id: "kimura2003" },
   { id: "schur1911" },
   { id: "atlas1985" },
   { id: "ree1958" },

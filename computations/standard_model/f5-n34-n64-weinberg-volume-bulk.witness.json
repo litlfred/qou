@@ -1,0 +1,409 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:29:22.138818+00:00",
+  "commitSha": "7ab06801918d4e133fadbebba8fa8fd85853e7a9",
+  "assertions": [
+    {
+      "name": "sympy_all_63_unification_and_independence_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification over Q(q) of all 63 identities across Lean Theorems 1-8"
+    },
+    {
+      "name": "f5_4d_bosonic_deformed_partition_unique_3_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 4: among all 5 four-dimensional Rep(U_q(sl_2)) partitions, only (3,1) is SO(3)_V bosonic and q-deformed"
+    },
+    {
+      "name": "dual_engine_flint_105dps_vs_mpmath_95dps_lt_1e_90",
+      "computed": "1.34006e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Independent 105-dps flint.arb vs 95-dps mpmath cross-check across all 20 proton-anchor quantities"
+    },
+    {
+      "name": "flint_105dps_5row_master_lock_residuals_lt_1e_100",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "105-dps FLINT arb direct verification of 4(w_1 - a_5) = a_e^2, q^2 S_cell = |Q|, r_inv = 64(w_1 - a_5), and theta_L^5 = q^6"
+    },
+    {
+      "name": "proton_pin_all_10_constructive_brackets_and_strict_orders_hold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 9: all 6 proton-pin rational brackets plus strict 4D partition, bulk-gap cascade, and Hoefsmit orders"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 85,
+  "computation": "f5-n34-n64-weinberg-volume-bulk",
+  "scriptFile": "f5_n34_n64_weinberg_volume_bulk_probe.py",
+  "scriptHash": "85794938e4d2",
+  "scriptCommitSha": "7ab06801918d4e133fadbebba8fa8fd85853e7a9",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f5_n34_n64_weinberg_volume_bulk_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f5_n34_n64_weinberg_volume_bulk_probe.py"
+  },
+  "description": "Wave 2 non-circular F5 (Weinberg period a_e = h/[2]_q & custodial triplet weight w_1) + N34/F8 (5D joint volume a_5 = 3/4 <-> s = +1 <-> theta_L^5 = q^6) + N64/F14 (A_4* bulk gap |Q|(|Q|+4) & q^2 S_cell = |Q|) structural unification, exact 5-row lock 4(w_1 - a_5) = a_e^2, 4D partition uniqueness, 3 honest no-gos, and 3 structural independence countermodels (105/95/85-dps dual FLINT vs mpmath, fitted_parameters = 0, fake_retirements = 0).",
+  "data": {
+    "metadata": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F5N34N64WeinbergVolumeBulkBridge.lean",
+      "lean_theorems": 12,
+      "rows_addressed": [
+        "F5",
+        "F3",
+        "N34",
+        "F8",
+        "N64",
+        "F14"
+      ],
+      "elapsed_sec_str": "3.318"
+    },
+    "sympy_exact_unification_audit": {
+      "identities_checked": 63,
+      "total_symbolic_defects": 0,
+      "defect_map": {
+        "tF_eq_1_plus_q3": 0,
+        "tF_eq_4_plus_h2": 0,
+        "h2_eq_Q_Q_plus_4": 0,
+        "tF_eq_4_plus_Q_Q_plus_4": 0,
+        "w0_plus_w1_eq_1": 0,
+        "w1_minus_3w0_eq_ae2": 0,
+        "1_minus_4w0_eq_ae2": 0,
+        "4w1_minus_3_eq_ae2": 0,
+        "rinv_eq_16_w1_minus_3w0": 0,
+        "rinv_eq_16_ae2": 0,
+        "ae_in_q2_form": 0,
+        "deck_parity_tF": 0,
+        "deck_parity_Q": 0,
+        "deck_parity_h_odd": 0,
+        "rg_24u2_eq_9uEM_minus_109L": 0,
+        "rg_8u3_eq_3uEM_minus_67L": 0,
+        "f18_triangle_zero": 0,
+        "rg_L_eq_tF_shift": 0,
+        "rg_w0_factorization": 0,
+        "lr_24u2_shift": 0,
+        "lr_8u3_shift": 0,
+        "lr_571_inversion_LUV": 0,
+        "lr_571_inversion_LIR": 0,
+        "part_p211_Q": 0,
+        "part_p22_Q": 0,
+        "part_p31_Q": 0,
+        "part_p4_Q": 0,
+        "gap_p211_p1111": 0,
+        "gap_p22_p211": 0,
+        "gap_p31_p22": 0,
+        "gap_p4_p31": 0,
+        "hecke_chiral_asym": 0,
+        "q3_factorial_minus_tF": 0,
+        "n34_qd18_eq_6": 0,
+        "n34_tr5_Q2_324": 0,
+        "n34_tr5_T3_324": 0,
+        "n34_a5_eq_3_over_4": 0,
+        "n34_sw2_eq_3_over_8": 0,
+        "f8_s_plus_1_gives_3_4": 0,
+        "f8_s_minus_1_gives_3_2": 0,
+        "branch2_V_vol": 0,
+        "branch2_W_vol": 0,
+        "branch2_match": 0,
+        "branch2_thetaL5_eq_q6": 0,
+        "fermi_quark_diff": 0,
+        "fermi_quark_s_plus_1": 0,
+        "n64_Q_eq_half_root_sq": 0,
+        "n64_qQ_eq_q_minus_1_sq": 0,
+        "n64_f14_q2_Scell_eq_Q": 0,
+        "n64_f14_q3_Scell_eq_q_m1_sq": 0,
+        "n64_f14_Scell_hbar": 0,
+        "n64_deck_asym_Scell": 0,
+        "n64_a4star_s5_isotropy": 0,
+        "lock_4_w1_minus_a5_eq_ae2": 0,
+        "lock_4_w1_minus_a5_eq_w1_m_3w0": 0,
+        "lock_4tF_w1_minus_a5_eq_Q_Qp4": 0,
+        "lock_4tF_w1_minus_a5_eq_Scell": 0,
+        "lock_rinv_eq_64_w1_minus_a5": 0,
+        "lock_classical_coalescence_q1": 0,
+        "indep_classical_Q_zero": 0,
+        "indep_classical_Scell_zero": 0,
+        "indep_a2a2_3L_defect_1": 0,
+        "indep_a2a2_3C3L_defect_3_2": 0
+      },
+      "four_dim_partitions_catalog": [
+        {
+          "partition": "(1,1,1,1)",
+          "rep": "4 V_0",
+          "so3v_bosonic": true,
+          "non_trivial_q": false,
+          "formula_Q": "4"
+        },
+        {
+          "partition": "(2,1,1)",
+          "rep": "V_{1/2} + 2 V_0",
+          "so3v_bosonic": false,
+          "non_trivial_q": true,
+          "formula_Q": "4 + |Q|"
+        },
+        {
+          "partition": "(2,2)",
+          "rep": "2 V_{1/2}",
+          "so3v_bosonic": false,
+          "non_trivial_q": true,
+          "formula_Q": "4 + 2|Q|"
+        },
+        {
+          "partition": "(3,1)",
+          "rep": "V_1 + V_0 = V_{1/2} x V_{1/2}",
+          "so3v_bosonic": true,
+          "non_trivial_q": true,
+          "formula_Q": "4 + |Q|(|Q|+4)"
+        },
+        {
+          "partition": "(4)",
+          "rep": "V_{3/2}",
+          "so3v_bosonic": false,
+          "non_trivial_q": true,
+          "formula_Q": "4 + |Q|(10 + 6|Q| + |Q|^2)"
+        }
+      ],
+      "bosonic_deformed_4d_matches": [
+        "(3,1)"
+      ],
+      "unique_bosonic_deformed_4d_partition": true
+    },
+    "dual_engine_proton_anchor_audit": {
+      "flint_dps": 105,
+      "mpmath_work_dps": 95,
+      "output_dps": 85,
+      "max_flint_vs_mpmath_rel_err": "1.34006e-94",
+      "max_flint_lock_residual": "0.0",
+      "quantities": {
+        "q0": {
+          "short": "1.109978582751381",
+          "flint_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "mpmath_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flint_vs_mpmath_rel_err": "2.36197e-95"
+        },
+        "q0_inv": {
+          "short": "0.9009182839557415",
+          "flint_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+          "mpmath_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+          "flint_vs_mpmath_rel_err": "2.07862e-96"
+        },
+        "qTwo": {
+          "short": "2.010896866707122",
+          "flint_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "mpmath_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "flint_vs_mpmath_rel_err": "3.72505e-96"
+        },
+        "qThree": {
+          "short": "3.043706208532522",
+          "flint_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "mpmath_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "flint_vs_mpmath_rel_err": "2.46104e-96"
+        },
+        "qFour_p4": {
+          "short": "4.109682411207941",
+          "flint_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+          "mpmath_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+          "flint_vs_mpmath_rel_err": "1.82269e-96"
+        },
+        "h_skein": {
+          "short": "0.2090602987956393",
+          "flint_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "mpmath_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "flint_vs_mpmath_rel_err": "1.4556e-95"
+        },
+        "bulk_gap_Q": {
+          "short": "0.01089686670712230",
+          "flint_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "mpmath_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "flint_vs_mpmath_rel_err": "7.9214e-95"
+        },
+        "gravity_cell_S_cell": {
+          "short": "0.008844482773659050",
+          "flint_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+          "mpmath_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+          "flint_vs_mpmath_rel_err": "3.30833e-96"
+        },
+        "t_F_p31": {
+          "short": "4.043706208532522",
+          "flint_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "mpmath_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "flint_vs_mpmath_rel_err": "1.85243e-96"
+        },
+        "a_e_weinberg_step": {
+          "short": "0.1039637100524101",
+          "flint_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "mpmath_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "flint_vs_mpmath_rel_err": "4.27802e-95"
+        },
+        "w_0_singlet": {
+          "short": "0.2472978867480346",
+          "flint_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+          "mpmath_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+          "flint_vs_mpmath_rel_err": "5.6794e-96"
+        },
+        "w_1_triplet": {
+          "short": "0.7527021132519654",
+          "flint_85dps": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+          "mpmath_85dps": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+          "flint_vs_mpmath_rel_err": "2.48793e-96"
+        },
+        "a_5_N34_cartan": {
+          "short": "0.7500000000000000",
+          "flint_85dps": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath_85dps": "0.75",
+          "flint_vs_mpmath_rel_err": "0.0"
+        },
+        "w_1_minus_a_5": {
+          "short": "0.002702113251965402",
+          "flint_85dps": "0.002702113251965401593779351620236137830175598874904681326028157102324796990481206531625",
+          "mpmath_85dps": "0.002702113251965401593779351620236137830175598874904681326028157102324796990481206531625",
+          "flint_vs_mpmath_rel_err": "1.34006e-94"
+        },
+        "r_inv_F3": {
+          "short": "0.1729352481257857",
+          "flint_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "mpmath_85dps": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "flint_vs_mpmath_rel_err": "9.47515e-96"
+        },
+        "theta_L_branch2": {
+          "short": "1.133385152137946",
+          "flint_85dps": "1.133385152137945602334771962486730114008833244320200293690713489534726628142642015477",
+          "mpmath_85dps": "1.133385152137945602334771962486730114008833244320200293690713489534726628142642015477",
+          "flint_vs_mpmath_rel_err": "1.65228e-96"
+        },
+        "s_Hecke_hoefsmit": {
+          "short": "0.6973532392501022",
+          "flint_85dps": "0.6973532392501022366265694208257526148279944041316859511389287532325672253245668645753",
+          "mpmath_85dps": "0.6973532392501022366265694208257526148279944041316859511389287532325672253245668645753",
+          "flint_vs_mpmath_rel_err": "5.37079e-96"
+        },
+        "partition_p1111": {
+          "short": "4.000000000000000",
+          "flint_85dps": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath_85dps": "4.0",
+          "flint_vs_mpmath_rel_err": "0.0"
+        },
+        "partition_p211": {
+          "short": "4.010896866707122",
+          "flint_85dps": "4.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "mpmath_85dps": "4.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "flint_vs_mpmath_rel_err": "1.86758e-96"
+        },
+        "partition_p22": {
+          "short": "4.021793733414245",
+          "flint_85dps": "4.021793733414244599504983956183725631778481496968265833527864851809244056461432279815",
+          "mpmath_85dps": "4.021793733414244599504983956183725631778481496968265833527864851809244056461432279815",
+          "flint_vs_mpmath_rel_err": "3.72505e-96"
+        }
+      },
+      "lock_residuals": {
+        "4_w1_minus_a5_minus_ae2": "0e-104",
+        "w1_minus_3w0_minus_ae2": "0e-104",
+        "rinv_minus_64_w1_minus_a5": "0e-103",
+        "q2_Scell_minus_Q": "0e-105",
+        "h2_minus_Q_Qp4": "0e-104",
+        "4tF_w1_minus_a5_minus_Q_Qp4": "0e-103",
+        "thetaL5_minus_q6": "0e-104"
+      },
+      "proton_pin_brackets": {
+        "q0_in_1109978_1109979_e_6": true,
+        "Q_in_1089_1090_e_5": true,
+        "Scell_in_884_885_e_5": true,
+        "tF_in_4043_4044_e_3": true,
+        "ae_in_1039_1040_e_4": true,
+        "w1_minus_a5_in_270_271_e_5": true,
+        "rinv_in_1729_1730_e_4": true,
+        "strict_4d_partition_order": true,
+        "strict_bulk_cascade_0_Scell_Q_h2": true,
+        "strict_sHecke_gt_half_gt_3_8": true
+      },
+      "all_brackets_hold": true
+    },
+    "honest_scientific_verdict": {
+      "exact_unifications_proved": [
+        "F5 <-> F3: w_0 + w_1 = 1, w_1 - 3 w_0 = a_e^2 = 4 w_1 - 3 = 1 - 4 w_0, r_inv = 16(w_1 - 3 w_0) = 16 a_e^2.",
+        "F5 4D partition uniqueness: among all 5 four-dimensional Rep(U_q(sl_2)) decompositions, custodial SO(3)_V bosonic parity + non-trivial q-deformation uniquely selects (3,1) -> t_F = [2]_q^2 (c = 1).",
+        "N34/F8 3-way lock: 5D volume form Lambda^5(V + W*) = 1 -> a_5 = 3/4 = 2 sin^2(theta_W)^bare <-> s = +1 <-> Split-Levi Branch-2 theta_L^5 = q^6 <-> Fermi mixed quark-crossing degeneracy lambda_{+-} = lambda_{-+} = -1.",
+        "N64/F14 thermal-step & isotropy lock: h^2 = |Q|(|Q|+4), q^2 S_cell = |Q|, 0 < S_cell < |Q| < h^2, and exact A_4* minimal-shell S_5 isotropy.",
+        "Crown-jewel 5-row cross-sector lock: 4(w_1 - a_5) = a_e^2 = |Q|(|Q|+4)/[2]_q^2 = q^2 S_cell (q^2 S_cell + 4)/[2]_q^2 and r_inv = 64(w_1 - a_5); at q = 1, w_1(1) = a_5 = 3/4 identically."
+      ],
+      "honest_nogos_and_remaining_independent_premises": [
+        "No-Go A (Continuous c-family): without Rep(U_q(sl_2)) quantization, t_c = 4 + c h^2 (c > 0) preserves N32 bar-evenness and t_c(1) = 4.",
+        "No-Go B (Bring/Hecke/Hoefsmit exclusions): [3]_q < t_F, t_F + 2 < [3]!, chiral 1+q^2 breaks N32 bar-evenness, Hoefsmit s_Hecke > 1/2 > 3/8.",
+        "No-Go C (RG scale-identification freedom): replacing L = t_F by L = kappa t_F (kappa != 1) shifts 24 u_2 by -109 (kappa - 1) t_F != 0.",
+        "3-Way Structural Independence (Theorem 8, fake_retirements = 0): N34 !|- N64 (q = 1 / rescaled c|Q|), N34+N64 !|- F5 (t_G = 4 or t_Q = [4]_q), and N64+F5 !|- N34 (A_2+A_2 Cartan a' = 1/2 or a'' = 3/8 break 4(w_1 - a) = a_e^2 by exact O(1) defects 1 and 3/2)."
+      ],
+      "fake_retirements": 0
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Post-hoc observational diagnostics ONLY. Zero experimental values enter any derivation, parameter, model selection, or pass/fail assertion.",
+      "citations": [
+        "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (sin^2 theta_W^MSbar(M_Z) = 0.23122 +/- 0.00004, alpha_EM^-1(M_Z) = 127.951 +/- 0.009, M_Z = 91.1876 GeV)",
+        "CODATA 2022, Rev. Mod. Phys. 97, 025002 (alpha_EM^-1(0) = 137.035999177(21))",
+        "Georgi, Quinn & Weinberg, Phys. Rev. Lett. 33 (1974) 451 (1-loop GUT gauge running)"
+      ],
+      "pdg_2024_and_codata_2022_reference": {
+        "sin2_thetaW_MSbar_MZ": "0.23122",
+        "sin2_thetaW_MSbar_MZ_unc": "0.00004",
+        "inv_alpha_EM_MSbar_MZ": "127.951",
+        "inv_alpha_EM_MSbar_MZ_unc": "0.009",
+        "M_Z_GeV": "91.1876",
+        "inv_alpha_EM_0_CODATA2022": "137.035999177"
+      },
+      "post_hoc_1loop_bare38_shift_diagnostics": {
+        "classical_t_G_eq_4": {
+          "model_1loop_shift_109_over_24_L": "18.16666667",
+          "pdg2024_inferred_shift_target": "18.39679478",
+          "delta_model_minus_pdg2024": "-0.23012811"
+        },
+        "F5_custodial_t_F_eq_q2_sq": {
+          "model_1loop_shift_109_over_24_L": "18.3651657",
+          "pdg2024_inferred_shift_target": "18.39679478",
+          "delta_model_minus_pdg2024": "-0.031629083"
+        },
+        "fermionic_t_Q_eq_q4": {
+          "model_1loop_shift_109_over_24_L": "18.66480762",
+          "pdg2024_inferred_shift_target": "18.39679478",
+          "delta_model_minus_pdg2024": "0.26801284"
+        }
+      },
+      "diagnostic_note": "Pure q_0 model 1-loop shift (109/24)*L compared strictly by post-hoc subtraction against the PDG 2024 observational shift (3/8 - sin^2 theta_W(M_Z)) * alpha_EM^-1(M_Z), with zero fitted parameters, zero model-observation mixing, and zero measurement-based assertions. Full 2-loop G_3221(1,1,1,0)+SM running is tracked in f1-f5-ribbon-electroweak-unification.witness.json."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

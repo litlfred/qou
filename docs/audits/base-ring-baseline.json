@@ -1258,20 +1258,16 @@
    "field-class": 7
   },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/BlockSectorRestriction.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/C1DeterminantRelation.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/C1RamifiedLeadingBlocks.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
    "field-class": 5
@@ -1298,8 +1294,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/DecayLadderConventionDPositivity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/DeltaLambdaBindingAssembly.lean": {
    "field-class": 5
@@ -1323,8 +1318,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/FlavourWeightSplitPivotalSkewHowe.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Nuclear/GammaGammaSdpQBetaBase.lean": {
    "field-class": 2
@@ -1336,15 +1330,13 @@
    "field-class": 2
   },
   "QOU/Nuclear/GramSignature.lean": {
-   "field-class": 6,
-   "field-tactic": 2
+   "field-class": 6
   },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
   },
   "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/HydrogenCaptureFactor.lean": {
    "field-class": 2
@@ -1352,9 +1344,6 @@
   "QOU/Nuclear/HydrogenFlavourSplit.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/ImQCannotSupplyEllipticGenerator.lean": {
-   "field-tactic": 1
   },
   "QOU/Nuclear/InterfaceScalar.lean": {
    "field-class": 8
@@ -1366,8 +1355,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/LadderPhaseMirrorCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
    "field-class": 1
@@ -1379,8 +1367,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/MeridianHolonomyAnchorCarrier.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/ModularDoubleReciprocity.lean": {
    "field-class": 4
