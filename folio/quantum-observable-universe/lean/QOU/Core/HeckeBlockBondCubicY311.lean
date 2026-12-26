@@ -90,7 +90,7 @@ theorem young_eq_1 (q : K) (hq : 1 < q) : young 0 q = (q * dY q)⁻¹ • QP_1 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   rw [young_0, QP_1, smul_smul]
-  congr 1; field_simp
+  congr 1; linear_combination (-(dY q)⁻¹) * mul_inv_cancel₀ hq0
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -105,7 +105,7 @@ theorem youngInv_eq_1 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    linear_combination (q⁻¹ * (q ^ 2 - 1)) * mul_inv_cancel₀ hY + q * mul_inv_cancel₀ hq0
     all_goals ring
   rw [youngInv, young_eq_1 q hq, QI_1, QP_1, smul_sub, smul_smul, smul_smul, e]
 
@@ -120,7 +120,7 @@ theorem young_eq_2 (q : K) (hq : 1 < q) : young 1 q = (q * dY q)⁻¹ • QP_2 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   rw [young_1, QP_2, smul_smul]
-  congr 1; field_simp
+  congr 1; linear_combination (-(dY q)⁻¹) * mul_inv_cancel₀ hq0
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -135,7 +135,7 @@ theorem youngInv_eq_2 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    linear_combination (q⁻¹ * (q ^ 2 - 1)) * mul_inv_cancel₀ hY + q * mul_inv_cancel₀ hq0
     all_goals ring
   rw [youngInv, young_eq_2 q hq, QI_2, QP_2, smul_sub, smul_smul, smul_smul, e]
 
@@ -150,7 +150,7 @@ theorem young_eq_3 (q : K) (hq : 1 < q) : young 2 q = (q * dY q)⁻¹ • QP_3 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   rw [young_2, QP_3, smul_smul]
-  congr 1; field_simp
+  congr 1; linear_combination (-(dY q)⁻¹) * mul_inv_cancel₀ hq0
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -165,7 +165,7 @@ theorem youngInv_eq_3 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    linear_combination (q⁻¹ * (q ^ 2 - 1)) * mul_inv_cancel₀ hY + q * mul_inv_cancel₀ hq0
     all_goals ring
   rw [youngInv, young_eq_3 q hq, QI_3, QP_3, smul_sub, smul_smul, smul_smul, e]
 
@@ -180,7 +180,7 @@ theorem young_eq_4 (q : K) (hq : 1 < q) : young 3 q = (q * dY q)⁻¹ • QP_4 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   rw [young_3, QP_4, smul_smul]
-  congr 1; field_simp
+  congr 1; linear_combination (-(dY q)⁻¹) * mul_inv_cancel₀ hq0
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -195,7 +195,7 @@ theorem youngInv_eq_4 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    linear_combination (q⁻¹ * (q ^ 2 - 1)) * mul_inv_cancel₀ hY + q * mul_inv_cancel₀ hq0
     all_goals ring
   rw [youngInv, young_eq_4 q hq, QI_4, QP_4, smul_sub, smul_smul, smul_smul, e]
 
@@ -215,7 +215,7 @@ theorem youngBond0_eq (q : K) (hq : 1 < q) : youngBond0 q = (dB q)⁻¹ • bond
   rw [bondProdP, smul_smul]
   congr 1
   rw [show gB q = (q * dY q) ^ 4 * (dB q)⁻¹ by rw [← gB_mul_dB q, mul_inv_cancel_right₀ hdB]]
-  field_simp
+  linear_combination (dB q)⁻¹ * (1 + (q * dY q)⁻¹ * (q * dY q) + ((q * dY q)⁻¹ * (q * dY q)) ^ 2 + ((q * dY q)⁻¹ * (q * dY q)) ^ 3) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
   all_goals ring
 
 set_option maxHeartbeats 8000000 in
@@ -306,7 +306,7 @@ theorem young_quad_1 (q : K) (hq : 1 < q) : young 0 q * youngInv 0 q = 1 := by
   rw [young_eq_1 q hq, youngInv_eq_1 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP_1, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -321,7 +321,7 @@ theorem young_quad'_1 (q : K) (hq : 1 < q) : youngInv 0 q * young 0 q = 1 := by
   rw [young_eq_1 q hq, youngInv_eq_1 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP'_1, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -336,7 +336,7 @@ theorem young_quad_2 (q : K) (hq : 1 < q) : young 1 q * youngInv 1 q = 1 := by
   rw [young_eq_2 q hq, youngInv_eq_2 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP_2, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -351,7 +351,7 @@ theorem young_quad'_2 (q : K) (hq : 1 < q) : youngInv 1 q * young 1 q = 1 := by
   rw [young_eq_2 q hq, youngInv_eq_2 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP'_2, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -366,7 +366,7 @@ theorem young_quad_3 (q : K) (hq : 1 < q) : young 2 q * youngInv 2 q = 1 := by
   rw [young_eq_3 q hq, youngInv_eq_3 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP_3, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -381,7 +381,7 @@ theorem young_quad'_3 (q : K) (hq : 1 < q) : youngInv 2 q * young 2 q = 1 := by
   rw [young_eq_3 q hq, youngInv_eq_3 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP'_3, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -396,7 +396,7 @@ theorem young_quad_4 (q : K) (hq : 1 < q) : young 3 q * youngInv 3 q = 1 := by
   rw [young_eq_4 q hq, youngInv_eq_4 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP_4, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -411,7 +411,7 @@ theorem young_quad'_4 (q : K) (hq : 1 < q) : youngInv 3 q * young 3 q = 1 := by
   rw [young_eq_4 q hq, youngInv_eq_4 q hq, smul_mul_assoc, mul_smul_comm, smul_smul,
     quadP'_4, smul_smul]
   convert one_smul K (1 : Module.End K (Fin 6 → K)) using 2
-  field_simp
+  linear_combination ((q * dY q)⁻¹ * (q * dY q) + 1) * mul_inv_cancel₀ (mul_ne_zero hq0 hY)
 
 omit [QOU.Core.EuclideanSqrt K] in
 /-- The shift `c = σ₁σ₂σ₃σ₄`. -/
@@ -481,7 +481,7 @@ theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, kop_diag_mul, ← kop_diag_one]
   congr 1; funext i j; split_ifs
-  · fin_cases i <;> simp <;> field_simp
+  · fin_cases i <;> simp <;> first | ring1 | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 2 * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1 + (hB (-3) q * (hB (-3) q)⁻¹) ^ 1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 1 * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1) * 1) * mul_inv_cancel₀ bm3) | (linear_combination ((1) * 1) * mul_inv_cancel₀ bm3)
   · rfl
 
 theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
@@ -490,7 +490,7 @@ theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, kop_diag_mul, ← kop_diag_one]
   congr 1; funext i j; split_ifs
-  · fin_cases i <;> simp <;> field_simp
+  · fin_cases i <;> simp <;> first | ring1 | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 2 * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1 + (hB (-3) q * (hB (-3) q)⁻¹) ^ 1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 1 * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-2) q * (hB (-2) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm3 + ((1) * 1) * mul_inv_cancel₀ bm2) | (linear_combination ((1) * (hB (-3) q * (hB (-3) q)⁻¹) ^ 1) * mul_inv_cancel₀ bm4 + ((1) * 1) * mul_inv_cancel₀ bm3) | (linear_combination ((1) * 1) * mul_inv_cancel₀ bm3)
   · rfl
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(3,1,1)`, exactly as in `hoefsmit_mpmath.py`. -/

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:11:15.458542+00:00",
-  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "computedAt": "2026-12-26T17:11:57.329107+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_exact_all_stage_t2_triad_no_io_katrin_and_majorana_identities",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 16,
   "computation": "f3-f6-neutrino-mass-scale-triad",
   "scriptFile": "f3_f6_neutrino_mass_scale_triad_probe.py",
-  "scriptHash": "9e64b8434540",
-  "scriptCommitSha": "3082d5f2b8c61b24e1499fcb46e8316e2f071d0a",
+  "scriptHash": "30dcffd31495",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -762,6 +762,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the arm nufit60_dm31_anchored_f3_bring_pmns takes the NuFIT 6.0 splitting Delta m^2_31 as its mass scale and is not a prediction. The arm qou_zero_fit_f6_optiona_d5_seesaw reads m_3 from the F6 Option A witness and inherits the inputs listed there."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

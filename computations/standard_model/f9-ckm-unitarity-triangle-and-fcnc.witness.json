@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:48:23.570055+00:00",
-  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+  "computedAt": "2026-12-26T17:11:57.406000+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -89,8 +89,8 @@
   "durationMs": 20,
   "computation": "f9-ckm-unitarity-triangle-and-fcnc",
   "scriptFile": "f9_ckm_unitarity_triangle_and_fcnc_probe.py",
-  "scriptHash": "06d8dca75839",
-  "scriptCommitSha": "6bd35d84bdf15cc262e08aadee5bc8f6ba65a483",
+  "scriptHash": "dbe6874c8cbe",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,
@@ -102,11 +102,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -920,5 +917,8 @@
         }
       }
     }
-  }
+  },
+  "caveats": [
+    "Measured inputs: epsilon_K uses the PDG K0 mass, the measured Delta m_K and kappa_epsilon = 0.94, and Delta m_s, Delta m_d use the PDG B_s and B_d masses. Those numbers are not predictions from q_0 alone; the CKM angles use none of these."
+  ]
 }
