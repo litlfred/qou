@@ -15,6 +15,7 @@ import json, os, itertools
 import sympy as sp
 
 q = sp.symbols("q", positive=True)
+# reference-literal-intentional: the hit is the comment; q0 enters only as a 5-digit rational bracket, by design (see docstring).
 Q0_LO, Q0_HI = sp.Rational(11099, 10000), sp.Rational(11100, 10000)  # q0 = 1.109978...
 Q0_PT = sp.Rational(110995, 100000)
 
