@@ -10,8 +10,8 @@ The genera of $L_+$ and $L_-$ themselves can differ by more than one. The knot $
 
 This spectral filter acts directly at the level of the Skein resolution:
 $$
-  q  [L_+] - q^{-1} [L_-]
-  = (q^{1/2} - q^{-1/2}) [L_0].
+  [L_+] - [L_-]
+  = (q - q^{-1}) [L_0].
 $$
 Terms with $g > 4$ lie in the kernel of the mass functional $\mathfrak{m}$. The physical mass receives contributions only from embeddable terms. Every knot in the standard dictionary has $g(K) \leq 4$. Skein descendants like $4_1$ typically exhibit lower genus than their parent generators.
 

@@ -3,16 +3,16 @@ A Turing machine computation of $N$ gates encodes as a braid $\beta$ on $n$ stra
 **The Skein decomposition is the discrete path integral.**
 At each crossing of $L$, the Skein relation resolves the link into three branches:
 $$
-  q L_+ - q^{-1} L_- = s L_0
+  L_+ - L_- = h_1 L_0
 $$
-where $s = q^{1/2} - q^{-1/2}$. Each resolution replaces one crossing with a positive ($L_+$), negative ($L_-$), or smoothed ($L_0$) outcome. Iterating over all $c$ crossings constructs a resolution tree with $3^c$ leaves, each representing one discrete history. 
+where $h_1 = q - q^{-1}$. Each resolution replaces one crossing with a positive ($L_+$), negative ($L_-$), or smoothed ($L_0$) outcome. Iterating over all $c$ crossings constructs a resolution tree with $3^c$ leaves, each representing one discrete history. 
 
 This constitutes the path integral at Planck resolution. Each resolution is exactly one Planck step. Each tree path is one discrete history. The Skein polynomial sums over all $3^c$ histories, weighted by their crossing signs, yielding the partition function of the computation.
 
 | Path integral | Skein decomposition |
 | ------------- | ------------------- |
 | History | Resolution path through the tree |
-| Action weight $e^{iS/\hbar}$ | Skein weight $q^{\pm 1}$ or $s$ per crossing |
+| Action weight $e^{iS/\hbar}$ | Skein weight $1$ or $\pm h_1$ per crossing |
 | Partition function $Z$ | Skein polynomial $P_L(q) = \sum_{\text{paths}}(\text{weights})$ |
 | Path integral measure | Markov trace $\mathrm{tr}_M$ |
 | :refterm[Planck time]{#planck-time} step | One crossing resolution |

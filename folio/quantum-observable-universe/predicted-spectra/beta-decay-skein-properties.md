@@ -29,7 +29,7 @@ $$
 
 Because the denominator $(q^2 + 1)^2$ is not a monomial in $q$, $\mathcal{W}(q)$ does not lie in $\mathbb{Z}[q^{\pm 1/2}]$.
 
-The single-crossing Skein amplitude $s = q^{1/2} - q^{-1/2}$ appears as the coupling at each crossing of the $T_{3,5}$ braid. The full vertex factor is the Markov trace $\mathcal{W}(q)$ of all $10$ crossings, not $s^2$.
+The single-crossing Skein amplitude is the Hecke bridge $h_1 = q - q^{-1}$, the coefficient of $L_0$ in the Skein relation below; it appears as the coupling at each crossing of the $T_{3,5}$ braid. Its square is $h_1^2 = [2]_q^2 - 4 = s^2([2]_q + 2)$ with $s^2 = [2]_q - 2 = q - 2 + q^{-1}$, so a rate carrying the single-crossing factor $s^2$, as in [the Fermi-theory comparison](#rem:hadron-half-life-fermi), carries the extra factor $[2]_q + 2$ when written with $h_1^2$. The full vertex factor is the Markov trace $\mathcal{W}(q)$ of all $10$ crossings, not $h_1^2$.
 
 **The $10$-crossing budget**
 
@@ -50,8 +50,8 @@ Gröbner–Shirshov reduction partitions the $10$ crossings of $T_{3,5}$. The el
 The Skein relation acts at each of the $10$ crossings:
 
 $$
-  q  [L_+] -  q^{-1} [L_-]
-  =  (q^{1/2} - q^{-1/2})  [L_0]
+  [L_+] - [L_-]
+  =  (q - q^{-1})  [L_0]
 $$
 
 The transition amplitude depends on the accumulated effect of $10$ such relations, not $1$.
@@ -63,7 +63,7 @@ The involution $q \mapsto q^{-1}$ on the Iwahori–Hecke algebra relates $\beta^
 | $\beta^-$ | $\beta^+$ |
 |:---:|:---:|
 | $\mathfrak{d} \to \mathfrak{u}$ via $T_{3,5}$ | $\mathfrak{u} \to \mathfrak{d}$ via $T_{3,5}^{\sigma}$ |
-| $q  [L_+]$ | $q^{-1} [L_+]$ |
+| $[L_+] - [L_-] = (q - q^{-1}) [L_0]$ | $[L_-] - [L_+] = (q - q^{-1}) [L_0]$: the bridge $q - q^{-1}$ changes sign, so $L_+$ and $L_-$ trade places |
 | electron $e^- = \sigma_0\sigma_1\sigma_0$ | positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual weights ([antiparticle](#def:antiparticle)); the involution sends the electron's word to the positron's, and the dual weights complete $C$ |
 | antineutrino $K_{0_1}^{\sigma}$ | neutrino $K_{0_1}$ |
 | $\mathcal{S}_{ab}(q)$ | $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ |
@@ -135,7 +135,7 @@ $$
 
 **Insufficiency of the single-crossing approximation**
 
-The previous single-crossing approximation captured only $1$ of the $10$ crossings in the weak vertex. This explains:
+The single-crossing approximation captures only $1$ of the $10$ crossings in the weak vertex. This explains:
 
 1. **Systematic overshoot.** Predictions for heavy-nucleus half-lives overshoot by $10$–$17\%$. The missing $9$ crossings contribute phase space. Including them shortens the half-life.
 2. **Tritium accuracy.** The error for $A = 3$ is $< 2\%$. The nuclear braid is short. The $7$ re-reduction crossings have limited room to propagate. The single-crossing approximation succeeds accidentally.

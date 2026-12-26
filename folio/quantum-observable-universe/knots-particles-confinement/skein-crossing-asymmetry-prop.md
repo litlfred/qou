@@ -1,9 +1,11 @@
-The Skein relation assigns positive crossings a weight of $q$ and negative crossings a weight of $q^{-1}$:
+In the Skein relation
 
 $$
-  q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0.
+  L_+ - L_-
+  =  (q - q^{-1}) L_0,
 $$
+
+the positive crossing is $L_+ = \sigma_i$ and the negative crossing is $L_- = \sigma_i^{-1}$. On the symmetric channel they act by their eigenvalues $q$ and $q^{-1}$, which are the crossing weights: a positive crossing carries $q$ and a negative crossing $q^{-1}$, and the relation, read on that channel, says that they differ by the bridge $q - q^{-1}$.
 
 For $q > 1$, the per-crossing repulsive Coulomb correction relative to a mixed-charge baseline evaluates to:
 

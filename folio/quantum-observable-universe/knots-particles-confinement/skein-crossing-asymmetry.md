@@ -1,11 +1,11 @@
-The $R$-matrix braiding ([R-matrix](#rem:r-matrix-braiding)) enforces a fundamental asymmetry between positive and negative crossings. The Skein relation
+The $R$-matrix braiding ([R-matrix](#rem:r-matrix-braiding)) enforces a fundamental asymmetry between positive and negative crossings. In the Skein relation
 
 $$
-  q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0
+  L_+ - L_-
+  =  (q - q^{-1}) L_0
 $$
 
-weights positive crossings by $q$ and negative crossings by $q^{-1}$. Because $q > 1$, positive crossings contribute *more* to the Skein polynomial than negative ones. This asymmetry constitutes the topological origin of electromagnetic repulsion.
+the positive crossing is $L_+ = \sigma_i$ and the negative crossing is $L_- = \sigma_i^{-1}$. The relation gives the two crossings the coefficients $1$ and $-1$; the asymmetry comes from the braiding. On the symmetric channel $\sigma_i$ acts by its eigenvalue $q$ and $\sigma_i^{-1}$ by $q^{-1}$, so a positive crossing carries the weight $q$ and a negative crossing the weight $q^{-1}$, and the relation, read on that channel, says that the two weights differ by the bridge $q - q^{-1}$. Because $q > 1$, a positive crossing carries the larger weight. This asymmetry constitutes the topological origin of electromagnetic repulsion.
 
 **Emergent Coulomb repulsion.**
 For a :refterm[hadron]{#hadron} $\mathfrak{H}$ with Coulomb charge $Q(\mathfrak{H})$ ([Coulomb charge](#def:coulomb-charge)), the crossing energy ([crossing energy](#def:crossing-energy)) decomposes into a symmetric (strong) baseline and an antisymmetric (Coulomb) correction. The per-crossing repulsive correction between composites of the same charge relative to a mixed-charge baseline is

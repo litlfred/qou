@@ -1,7 +1,7 @@
 | Symbol | Name | Definition |
 |--------|------|------------|
 | $q$ | :refterm[Aether deformation parameter]{#aether-parameter} | A real number $q > 1$ (the single free parameter of the theory) |
-| $s$ | Skein amplitude | $s = q^{1/2} - q^{-1/2}$ |
+| $h_1$ | Skein bridge | $h_1 = q - q^{-1}$, the coefficient of $L_0$ in the Skein relation $L_+ - L_- = h_1 L_0$ with $L_+ = \sigma_i$, $L_- = \sigma_i^{-1}$ |
 | $z$ | Markov parameter | $z(q) = \dfrac{q^3}{q^2+1} = \dfrac{q^2}{[2]_q}$, satisfying $\mathrm{tr}_M(e_i) = q - z(q) = 1/[2]_q$ on the Temperley--Lieb generator $e_i = q - \sigma_i$ |
 | $\sigma_i$ | Braid / Hecke generator | Generator of the :refterm[braid group]{#braid-group} $B_n$ and its image in $H_n(q)$ (same symbol); in the latter satisfies the Hecke relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ |
 | $J_K(q)$ | Jones polynomial | Knot invariant of knot $K$, polynomial in $q^{\pm 1}$ |

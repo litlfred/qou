@@ -1,5 +1,9 @@
-Everything in the proposition follows from the two crossing weights the skein
-relation assigns, $q$ to a positive crossing and $q^{-1}$ to a negative one.
+Everything in the proposition follows from the two crossing weights that the
+braiding gives on the symmetric channel: there the positive crossing
+$L_+ = \sigma_i$ acts by its eigenvalue $q$ and the negative crossing
+$L_- = \sigma_i^{-1}$ by $q^{-1}$, and the skein relation
+$L_+ - L_- = (q - q^{-1})L_0$, read on that channel, says that their
+difference is the bridge $q - q^{-1}$.
 Their mean is the symmetric (strong) weight and half their difference is the
 antisymmetric (Coulomb) weight; the claims are statements about these two
 numbers.

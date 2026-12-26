@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-proton",
     "papers/quantum-observable-universe/blocks/def-categorical-neutron",
     "papers/quantum-observable-universe/blocks/rem-force-knot-identification",
-    "papers/quantum-observable-universe/blocks/def-Q-value-transition"
+    "papers/quantum-observable-universe/blocks/def-Q-value-transition",
+    "papers/quantum-observable-universe/blocks/rem-hadron-half-life-fermi"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
   "tags": [

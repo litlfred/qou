@@ -23,6 +23,7 @@ export default remark({
     "def:categorical-neutron",
     "rem:force-knot-identification",
     "def:Q-value-transition",
+    "rem:hadron-half-life-fermi",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-24", body: "Corrected the stale Convention-C membership claim W(q) in Z[q^{+-1/2}] to the exact Convention-D rational form factor z_D(T_{3,5}) = q^2(q^{12} + q^8 - 1)/(q^2 + 1)^2 in Z[q^{+-1}, (q^2 + 1)^{-1}], formally proved in QOU/Confinement/T35WeakVertexTrace.lean (QOU.QuarkState.T35WeakVertexTrace.trace_T35_Wm, zD_T35; bean qou-99qc). Part of owner ruling 2026-12-24 (Option 4)." },
