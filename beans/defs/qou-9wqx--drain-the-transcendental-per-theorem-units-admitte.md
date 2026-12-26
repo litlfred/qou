@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-11T20:19:06Z
-updated_at: 2026-12-24T07:31:15Z
+updated_at: 2026-12-26T17:01:00Z
 parent: qou-tnz0
 ---
 
@@ -81,3 +81,8 @@ On main, 37 of 38 files are already at 0. The last one, PLSampleGeom (2), is at 
 ## 2026-12-26
 
 PR #18765 merged on 2026-12-24. On main `python3 scripts/transcendental-per-theorem-audit.py --check` reports debt 2820 against the baseline 2820, grew 0. Completed.
+
+
+
+## 2026-12-26 17:01Z closed
+litlfred/qou#18765 merged on 12-24. On today's main the per-theorem debt check reports no growth above the baseline.
