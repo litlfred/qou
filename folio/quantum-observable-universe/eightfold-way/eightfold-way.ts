@@ -72,6 +72,8 @@ export default chapter({
         "gmo-epsilon-from-rung-law-proof",
         "decuplet-q-casimir-curvature",
         "vector-meson-nonet",
+        "chiral-sum-rules-leave-rho-mass-free",
+        "chiral-sum-rules-leave-rho-mass-free-proof",
         "strange-fusion-pair-selection-and-dashen-shift",
         "meson-fusion-reading-not-selected",
         "strange-down-ratio-no-word",

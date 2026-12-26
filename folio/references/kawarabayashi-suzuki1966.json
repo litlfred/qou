@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kawarabayashi-suzuki1966",
+  "type": "article-journal",
+  "title": "Partially Conserved Axial-Vector Current and the Decays of Vector Mesons",
+  "author": [
+    {
+      "family": "Kawarabayashi",
+      "given": "K."
+    },
+    {
+      "family": "Suzuki",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "volume": "16",
+  "page": "255",
+  "DOI": "10.1103/PhysRevLett.16.255",
+  "URL": "https://doi.org/10.1103/PhysRevLett.16.255"
+}

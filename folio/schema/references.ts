@@ -3010,6 +3010,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "antusch-drees-kersten-lindner-ratz2001" },
   { id: "weinberg1977-quark-masses" },
   { id: "gasser-leutwyler1982" },
+  { id: "weinberg1967-sum-rules" },
+  { id: "kawarabayashi-suzuki1966" },
+  { id: "riazuddin-fayyazuddin1966" },
+  { id: "golterman-peris2000" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
