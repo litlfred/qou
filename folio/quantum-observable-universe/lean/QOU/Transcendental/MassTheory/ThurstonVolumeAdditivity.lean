@@ -57,14 +57,15 @@ theorem thurston_volume_additivity :
           ∑ k, QOU.Archimedean.FiveTermProof.blochD (S.shape k)) ∧
     (∀ z : ℂ, 0 < z.im → QOU.Archimedean.FiveTermProof.blochD z = BlochWigner_lob z) ∧
     (∀ z : ℂ, QOU.Archimedean.FiveTermProof.blochD ((starRingEnd ℂ) z) =
-        -QOU.Archimedean.FiveTermProof.blochD z) := by
+        -QOU.Archimedean.FiveTermProof.blochD z) ∧
+    (∀ x : ℝ, QOU.Archimedean.FiveTermProof.blochD (x : ℂ) = 0) := by
   refine ⟨fun Γ _ ι _ T => quotientVolume_eq_sum_D Γ T, ?_,
     fun z hz => QOU.Knot.KummerRadial.kummer hz, QOU.Knot.FlatTet.BlochWigner_lob_ofReal,
     fun z hz hne => blochWigner_lob_lt_regular hz hne,
     ⟨figureEightTiling, fun _ => rfl⟩, quotientVolume_figureEight_eq_two_D,
     fun Γ _ ι _ T => quotientVolume_eq_signed_sum_D Γ T, ?_,
     fun z hz => QOU.Archimedean.FiveTermProof.blochD_eq_lob hz,
-    QOU.Archimedean.FiveTermProof.blochD_conj⟩
+    QOU.Archimedean.FiveTermProof.blochD_conj, QOU.Archimedean.FiveTermProof.blochD_ofReal⟩
   swap
   · intro Γ _ ι κ _ _ T S
     have hT := quotientVolume_eq_signed_sum_D Γ T

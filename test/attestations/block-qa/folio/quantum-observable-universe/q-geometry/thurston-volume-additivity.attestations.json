@@ -236,6 +236,23 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-26"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e4aba41de341",
+          "ts": "3397939dcfa9"
+        },
+        "result": "pass",
+        "notes": "Lean conjuncts 8-11 (ThurstonVolumeAdditivity.lean:51-61; SignedTiling.lean:57-68 degree_one = signed indicator sum =ae indicator of a fundamental domain, negative shapes occupying upperShape = conj) match the signed hypothesis and conclusion Vol = sum D(z_i), two-tiling invariance and D(conj z) = -D(z); Kummer, strict max at e^{i pi/3} and 2D(e^{i pi/3}) for Riley's group cover the rest, and the general countable Gamma is the statement's own 'complement = H^3/Gamma' frame. Minor: the exported real-axis conjunct (line 47) is for BlochWigner_lob, not blochD (blochD_ofReal is used inside the proof only), and V(4_1) is proved for rileyGroup41 with the identification H^3/rileyGroup41 = S^3 minus 4_1 taken from the frame rather than proved or cited.",
+        "reviewed_at": "2026-12-26T14:42:00.000Z",
+        "reviewed_sha": "bf8775e7b1ecaa66af9bea5d24c2f83afce6060f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-reviewer-signed-tiling-2026-12-26b",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-26"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
