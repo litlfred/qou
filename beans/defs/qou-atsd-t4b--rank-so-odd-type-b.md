@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-atomicity
 created_at: 2026-12-25T18:30:00Z
-updated_at: 2026-12-26T16:30:00Z
+updated_at: 2026-12-26T17:30:00Z
 parent: qou-atsd
 ---
 
@@ -42,4 +42,8 @@ change (MathlibExt/LieRankBaseChange, ring-level), so every K-form has its split
 every form of SL2 = SL1 of quaternion algebra (a,b) (infinite field, 2!=0, a!=0), incl. compact SU(2)
 over Q; this is all the paper needs (atomicity uses subgroups of SL2; gauge group SU(2) is non-split).
 Out of reach: group side for higher-rank non-split forms (maximal K-tori have absolute rank: needs
-Grothendieck's theory of tori, absent from Mathlib). One field binder needs an owner card.
+Grothendieck's theory of tori, absent from Mathlib). Owner card accepted -> PR #20019.
+Compact SU (branch claude/t4-compact-su): L⊗su(V)≅sl(V) for quadratic L/K, rank su(V)=dim V-1, T4 for compact
+SU(V); rational compact SU(3) over Q(i) (colour group). Lie side of maximal tori: regular Engel subalgebras are
+Cartan, abelian under IsKilling (MathlibExt/LieRegularCartanAbelian). Still open: Cartan's criterion
+(semisimple char 0 => Killing non-degenerate), group side of maximal K-tori, compact Sp/SO forms.
