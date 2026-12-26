@@ -27,3 +27,7 @@ Branch claude/nuclear-kg-backfill-np-2026-12-26: 8 results in a new section of n
 PR 19980 (branch claude/nuclear-kg-backfill-beta-2026-12-26): 2 results, 11 exploratory Neutron* modules labelled as working notes, 3 helper labels. PRs open so far: 19958 (alpha), 19973 (neutron-proton split), 19980.
 - Owner card 2026-12-26 14:27Z, "Write only the real results": a small exploratory Lean file gets no result in the paper. Label it `internal` with a reason. This applies to every nuclear cluster.
 - A second text on the old quark label: def:decay-functional-weight-trace (proton on K = q). An owner card is open for it and for prop:colour-factor-nucleon-blind.
+
+## 2026-12-26T15:10Z — spin-isospin cluster drafted
+Branch claude/nuclear-kg-backfill-su4-2026-12-26: 7 results after prop:uqsu4-casimir-from-full-twist in nuclear-interactions, 9 modules labelled as helpers or working notes. PR waits for the owner card. It conflicts with PR 19973 in docs/audits/lean-kg-coverage.json only (resolve line by line).
+Next candidates: the five-two / four-one Stokes and saddle modules (FiveTwo*, FourOne*, Stokes*), and the bond-network modules (Bond*, PortCap*, EdgeShare*).
