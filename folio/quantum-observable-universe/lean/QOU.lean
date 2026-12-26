@@ -4661,6 +4661,7 @@ import QOU.Observations.CoulombFormAlgebra
 import QOU.Observations.CoulombGreenChirality
 import QOU.Observations.CoulombSturmian
 import QOU.Observations.CoulombSturmianMatrix
+import QOU.Observations.CouplingNotFixedByAxioms
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
 import QOU.Observations.DiophantineBirthday
@@ -11332,6 +11333,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidStandard
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.UqSu2RepCStar
+import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
