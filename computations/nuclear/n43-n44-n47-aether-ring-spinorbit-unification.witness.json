@@ -1,0 +1,441 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
+  "computedAt": "2026-12-26T08:50:16.258186+00:00",
+  "commitSha": "ac909fb2354b4e707b6b5aef71268199d7cdb943",
+  "assertions": [
+    {
+      "name": "sympy_all_14_stage_t2_identities_zero_defects",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent SymPy verification of all 14 N43+N44+N47 Stage-T2 identities"
+    },
+    {
+      "name": "n44_laurent_unit_monomiality_and_z3_projector_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge.laurent_unit_forced_monomial & color_cube_root_center_invariance"
+    },
+    {
+      "name": "n44_unique_amgm_extremum_and_k2_degeneracy_at_aether_split_3_3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge.n44_continuous_amgm_and_k2_degeneracy_iff"
+    },
+    {
+      "name": "n43_dirac_conservation_cubic_bridge_and_thermal_hub_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge.dirac_rmf_kenyon_reeb_exact_bridge & n43_n44_n50_n64_thermal_step_unification"
+    },
+    {
+      "name": "n43_universal_soft_scalar_nogo_and_kr_mstar_inversion_verified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge.universal_soft_scalar_law_magic_chamber_no_go & kenyon_reeb_pins_dirac_effective_mass_below_three_fifths"
+    },
+    {
+      "name": "n47_all_12_cleared_k4_touching_bag_and_saturation_locks_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge.n47_k4_simplex_touching_bag_fermi_wigner_seitz_unification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_and_arb_rel_radius_below_1e95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "115-dps python-flint arb relative ball radius and 105-dps mpmath cross-check both < 1e-95"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 301,
+  "computation": "n43-n44-n47-aether-ring-spinorbit-unification",
+  "scriptFile": "n43_n44_n47_aether_ring_spinorbit_unification_probe.py",
+  "scriptHash": "7a6ecb6d6e7b",
+  "scriptCommitSha": "ac909fb2354b4e707b6b5aef71268199d7cdb943",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n43_n44_n47_aether_ring_spinorbit_unification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n43_n44_n47_aether_ring_spinorbit_unification_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 115-dps python-flint arb/acb + 105-dps mpmath + exact SymPy witness backing QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge: certifies N44 Laurent-unit monomiality & Z/3 color-center exclusion of q^(1/3), N43 Dirac-RMF <-> Kenyon-Reeb exact algebraic bridges & universal D-independent M*/M_N >= 3/5 soft-scalar no-go, and N47 K4/touching-bag D3 FCC saturation-scale unification.",
+  "contentBlock": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge",
+  "parameters": {
+    "flint_working_dps": 115,
+    "mpmath_working_dps": 105,
+    "output_dps": 85,
+    "flint_version": "0.9.0",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "duration_ms": 2265
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge",
+    "precision_certification": {
+      "work_dps_flint": 115,
+      "work_dps_mpmath": 105,
+      "output_dps": 85,
+      "max_rel_arb_ball_radius": "2.858160975020695e-115",
+      "max_rel_flint_vs_mpmath": "9.158489861949618e-106"
+    },
+    "sympy_stage_t2_audit": {
+      "total_symbolic_defects": 0,
+      "soft_scalar_nogo_integer_gap": 2559794336,
+      "identities": {
+        "z3_cube_root_galois_c1": "0",
+        "z3_cube_root_galois_c2": "0",
+        "n44_amgm_square_gap": "0",
+        "dirac_universal_conservation": "0",
+        "dirac_ratio_monotonicity": "0",
+        "dirac_c1_ck_cubic_bridge": "0",
+        "dirac_c2_ck_linear_bridge": "0",
+        "dirac_kenyon_reeb_mstar_inversion": "0",
+        "thermal_step_n44_z2_s4_tau": "0",
+        "thermal_step_n64_n50_lock": "0",
+        "thermal_step_ck_s4_rho_dth": "0",
+        "n47_density_cleared_law": "0",
+        "n47_wigner_seitz_lam6_lock": "0",
+        "n47_fermi_lam6_and_kfr0_lock": "0",
+        "soft_scalar_nogo_integer_gap_positive": "0"
+      }
+    },
+    "part1_n44_aether_ring_and_z3_exclusion": {
+      "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "s0_aether_half_step": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "w_T_eq_w_O_eq_s0_inv": "0.9491671528006758263373515393209125799502221119202272485702352662868576960973936067567",
+      "z2_lone_edge_share": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878480",
+      "tau_e_bulk_edge_share": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+      "laurent_unit_monomiality_integer_audit": {
+        "laurent_support_cases_tested": 100,
+        "non_monomial_spread_cases_rejected": 72,
+        "monomial_iff_single_term_product_all_pass": true,
+        "z_units_in_minus20_to_20": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "z_units_exact_plus_minus_one": true
+      },
+      "z3_cube_root_projector_complex_resid": "0e-113",
+      "five_class_edge_shares_85dps": {
+        "class_k0": {
+          "s_k": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878480",
+          "cleared_2q_sk_minus_s_4mk_abs": "0e-114"
+        },
+        "class_k1": {
+          "s_k": "0.5815433597733451301534332877947340855396083526161575443335825229143862493591984496363",
+          "cleared_2q_sk_minus_s_4mk_abs": "0e-114"
+        },
+        "class_k2": {
+          "s_k": "0.5519818550262050728383264292681950677830993020808955179235442833280691271334681456292",
+          "cleared_2q_sk_minus_s_4mk_abs": "0e-114"
+        },
+        "class_k3": {
+          "s_k": "0.5239230457328584822502377801253424227138594453457460175626579318840372053759473236550",
+          "cleared_2q_sk_minus_s_4mk_abs": "0e-114"
+        },
+        "class_k4": {
+          "s_k": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+          "cleared_2q_sk_minus_s_4mk_abs": "0e-114"
+        }
+      },
+      "max_five_class_cleared_resid": "0",
+      "sixth_root_splits_amgm_and_k2_degeneracy": {
+        "split_1_5": {
+          "a": 1,
+          "b": 5,
+          "in_aether_subring_Z_s_sinv": false,
+          "color_triality_mod3": 1,
+          "w_T": "0.9827602153726922297898769839603133727280457796985619551095552367138993046936255721649",
+          "w_O": "0.9167223803561138096413672017273966473055118627666380103760970612330599945419804996013",
+          "amgm_excess_wT_plus_wO_times_s_minus_2": "0.001209787047588157067324675554546130159198349792617780493548182521922003631181386163734",
+          "k2_tet_minus_oct_relative_split": "0.1392331807528986406247293186136167313576882532536849367117903580296395599807639214090",
+          "bulk_thermal_closure_resid": "0e-114"
+        },
+        "split_2_4": {
+          "a": 2,
+          "b": 4,
+          "in_aether_subring_Z_s_sinv": false,
+          "color_triality_mod3": 2,
+          "w_T": "0.9658176409193804168931573173065287124990173406040902983805420460120914220336423435122",
+          "w_O": "0.9328037155110772498571910156660811840712495883274144710213195789808269723874096689245",
+          "amgm_excess_wT_plus_wO_times_s_minus_2": "0.0003024238968436937355537224586250593465332205210501104799742849978201091916018058471313",
+          "k2_tet_minus_oct_relative_split": "0.06957450520882732328101004094148870516116366858443718373246409049773915956389669913937",
+          "bulk_thermal_closure_resid": "0e-114"
+        },
+        "split_3_3": {
+          "a": 3,
+          "b": 3,
+          "in_aether_subring_Z_s_sinv": true,
+          "color_triality_mod3": 0,
+          "w_T": "0.9491671528006758263373515393209125799502221119202272485702352662868576960973936067567",
+          "w_O": "0.9491671528006758263373515393209125799502221119202272485702352662868576960973936067567",
+          "amgm_excess_wT_plus_wO_times_s_minus_2": "0e-114",
+          "k2_tet_minus_oct_relative_split": "0e-114",
+          "bulk_thermal_closure_resid": "0e-114"
+        },
+        "split_4_2": {
+          "a": 4,
+          "b": 2,
+          "in_aether_subring_Z_s_sinv": false,
+          "color_triality_mod3": 1,
+          "w_T": "0.9328037155110772498571910156660811840712495883274144710213195789808269723874096689245",
+          "w_O": "0.9658176409193804168931573173065287124990173406040902983805420460120914220336423435122",
+          "amgm_excess_wT_plus_wO_times_s_minus_2": "0.0003024238968436937355537224586250593465332205210501104799742849978201091916018058471313",
+          "k2_tet_minus_oct_relative_split": "-0.06957450520882732328101004094148870516116366858443718373246409049773915956389669913937",
+          "bulk_thermal_closure_resid": "0e-114"
+        },
+        "split_5_1": {
+          "a": 5,
+          "b": 1,
+          "in_aether_subring_Z_s_sinv": false,
+          "color_triality_mod3": 2,
+          "w_T": "0.9167223803561138096413672017273966473055118627666380103760970612330599945419804996013",
+          "w_O": "0.9827602153726922297898769839603133727280457796985619551095552367138993046936255721649",
+          "amgm_excess_wT_plus_wO_times_s_minus_2": "0.001209787047588157067324675554546130159198349792617780493548182521922003631181386163734",
+          "k2_tet_minus_oct_relative_split": "-0.1392331807528986406247293186136167313576882532536849367117903580296395599807639214090",
+          "bulk_thermal_closure_resid": "0e-114"
+        }
+      }
+    },
+    "part2_n43_dirac_rmf_kenyon_reeb_bridge": {
+      "kenyon_reeb_rho_q0": "1.220371714060093647035206192241378733027349814785481208309459472436701890639539561308",
+      "kenyon_reeb_C_K_q0": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734832",
+      "n50_D_Thomas_q0": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618508",
+      "kenyon_reeb_in_seven_magic_chamber": true,
+      "kenyon_reeb_six_chamber_facets": {
+        "facet_1_12C_5D_lt_1": "0.0831308287593060305003812",
+        "facet_2_8C_18D_lt_1": "0.0614506106762647622286912",
+        "facet_3_neg3C_47D_lt_1": "0.152463904630998319404820",
+        "facet_4_1_lt_14C_6D": "0.0734000551803922741674139",
+        "facet_5_1_lt_8C_23D": "0.0501300513112145303070688",
+        "facet_6_1_lt_5C_33D": "0.0719692479728694461376243"
+      },
+      "thermal_step_hub_residuals": {
+        "n44_z2_eq_s4_tau_resid": "0e-114",
+        "n64_n50_bulk_gap_resid": "0e-115",
+        "f14_q2_Scell_eq_Q_resid": "0e-114",
+        "n43_CK_eq_2s4_rho_DTh_resid": "0e-115"
+      },
+      "rmf_scalar_vector_arms_and_soft_nogo": {
+        "walecka_qhd1_zero_fit_qou": {
+          "M_star_MeV": "501.4730648812279981992389620863943759224125942875125526123021485812166926356040385975",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "U_S_MeV": "-437.4370692640158740600977879136056240775874057124874473876978514187833073643959614025",
+          "U_V_MeV": "359.0426405796870156665834852980689668077828032528623991768972921487122117414972012023",
+          "U_cent_MeV": "-78.39442868432885839351430261553665726980460245962504821080055927007109562289876020020",
+          "W_SO_MeV": "796.4797098437028897266812732116745908853702089653498465645951435674955191058931626048",
+          "W_SO_over_M_star": "1.588280140294964997591461567015041950156591524104805400579469533962315182646013142793",
+          "C1_scale_invariant": "0.06937452515451547452445255991986371950269903894386586644440963210165683984045015330576",
+          "C2_canted_probe": "0.06840781340987484702529007643210181519907655236520303427828426329643409940307265550625",
+          "C1_rel_diff_vs_CK_pct": "3.378390761616646",
+          "C2_rel_diff_vs_CK_pct": "1.937846062121889",
+          "six_seven_six_times_C1": "46.8971790044524607785299",
+          "in_seven_magic_chamber_with_D_Thomas": true,
+          "satisfies_soft_scalar_nogo_Mstar_ge_3_5": false,
+          "universal_D_independent_nogo_676C_lt_41": false,
+          "kenyon_reeb_inverted_M_star_over_M_N": "0.5419404505048491288755481102886039015568058824690410423477491526973866774681810500280",
+          "dirac_conservation_rel_resid": "0e-115",
+          "cubic_bridge_rel_resid": "2.283320766958347e-85"
+        },
+        "soft_rmf_exponential_falsified": {
+          "M_star_MeV": "751.7409504804336811519596988351857125626988460704782113195733862991613717501521200961",
+          "M_star_over_M_N": "0.8006527175945294250211693268053961793807744544695782776274700125286891931407047810479",
+          "U_S_MeV": "-187.1691836648101911073770511648142874373011539295217886804266137008386282498478799039",
+          "U_V_MeV": "128.0047846722815629793041422561524817062993798413787168553436727945600177532599460921",
+          "U_cent_MeV": "-59.16439899252862812807290890866180573100177408814307182508294090627861049658793381180",
+          "W_SO_MeV": "315.1739683370917540866811934209667691436005337709005055357702864953986460031078259960",
+          "W_SO_over_M_star": "0.4192587461620465551502736569505081766976618659409492917007485051535411489728094887808",
+          "C1_scale_invariant": "0.01831281251584992947375240985937840890927556143673172087809978195378521064854197238222",
+          "C2_canted_probe": "0.01204592450232219470623775718680617730520571694810942362624702801444015441821396021514",
+          "C1_rel_diff_vs_CK_pct": "-72.71117771269479",
+          "C2_rel_diff_vs_CK_pct": "-82.04977565594274",
+          "six_seven_six_times_C1": "12.3794612607145523242566",
+          "in_seven_magic_chamber_with_D_Thomas": false,
+          "satisfies_soft_scalar_nogo_Mstar_ge_3_5": true,
+          "universal_D_independent_nogo_676C_lt_41": true,
+          "kenyon_reeb_inverted_M_star_over_M_N": "0.5477320373127149127957267231823918230113495063635728818508594374926211654646337101511",
+          "dirac_conservation_rel_resid": "0e-115",
+          "cubic_bridge_rel_resid": "3.477423511392095e-85"
+        },
+        "soft_rmf_guichon_qmc_falsified": {
+          "M_star_MeV": "754.9446187176677414483401488021670244416467708434301808859974815465222290002248538318",
+          "M_star_over_M_N": "0.8040648314068386142131682871242550408424554855322103230344509263471559692116098337929",
+          "U_S_MeV": "-183.9655154275761308109966011978329755583532291565698191140025184534777709997751461682",
+          "U_V_MeV": "124.9720252973240276652764000846004730175366406548830958964758688757793454094718762752",
+          "U_cent_MeV": "-58.99349013025210314572020111323250254081658850168672321752664957769842559030326989300",
+          "W_SO_MeV": "308.9375407249001584762730012824334485758898698114529150104783873292571164092470224434",
+          "W_SO_over_M_star": "0.4092188129635981022630680075961078174257876612734203110308701267368688377459005577111",
+          "C1_scale_invariant": "0.01787427804037882972312168540073328680376178018427147220484111729042980900993046603003",
+          "C2_canted_probe": "0.01170756861951649335363153929215697780299573738662125504611449877602704938947776010940",
+          "C1_rel_diff_vs_CK_pct": "-73.36465949533357",
+          "C2_rel_diff_vs_CK_pct": "-82.55397639232649",
+          "six_seven_six_times_C1": "12.0830119552960888928303",
+          "in_seven_magic_chamber_with_D_Thomas": false,
+          "satisfies_soft_scalar_nogo_Mstar_ge_3_5": true,
+          "universal_D_independent_nogo_676C_lt_41": true,
+          "kenyon_reeb_inverted_M_star_over_M_N": "0.5477835106348039650870488673541802081241853251596807999902917148449557052693182959157",
+          "dirac_conservation_rel_resid": "0e-115",
+          "cubic_bridge_rel_resid": "3.023569419271100e-85"
+        },
+        "soft_rmf_zm1_falsified": {
+          "M_star_MeV": "796.9485776679227330676845586119573224511147101994121094644891471820158599696255637065",
+          "M_star_over_M_N": "0.8488017635398527694990268635329281128402432139916802441020313754719520136588129961877",
+          "U_S_MeV": "-141.9615564773211391916521913880426775488852898005878905355108528179841400303744362935",
+          "U_V_MeV": "85.09110514547115615220056981088992537072479887696443257737769847223583775682211971066",
+          "U_cent_MeV": "-56.87045133184998303945162157715275217816049092362345795813315434574830227355231658284",
+          "W_SO_MeV": "227.0526616227922953438527611989326029196100886775523231128885512902199777871965560042",
+          "W_SO_over_M_star": "0.2849025244353995785666330277189470938672457808838696821967691588735970644448424667479",
+          "C1_scale_invariant": "0.01244426398504105542000632636691782407819955611041402977250039704635492440432069915725",
+          "C2_canted_probe": "0.007721331741048396502410338099730213833896346651969986830072049941700161932126264745486",
+          "C1_rel_diff_vs_CK_pct": "-81.45619040820847",
+          "C2_rel_diff_vs_CK_pct": "-88.49406395001148",
+          "six_seven_six_times_C1": "8.41232245388775346392428",
+          "in_seven_magic_chamber_with_D_Thomas": false,
+          "satisfies_soft_scalar_nogo_Mstar_ge_3_5": true,
+          "universal_D_independent_nogo_676C_lt_41": true,
+          "kenyon_reeb_inverted_M_star_over_M_N": "0.5484229149256177183436976569330452261283488091611588083862606474650357577068641021489",
+          "dirac_conservation_rel_resid": "0e-115",
+          "cubic_bridge_rel_resid": "2.963848151222774e-85"
+        }
+      },
+      "max_dirac_conservation_rel_resid": "0",
+      "max_cubic_bridge_rel_resid": "3.477423511392095e-85"
+    },
+    "part3_n47_k4_touching_bag_d3_fcc_saturation_unification": {
+      "hbar_c_exact_SI_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+      "lam_pi_fm": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+      "a_2pi_fm": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472557",
+      "d_fcc_3over2_lam_pi_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "a_grid_d3_fm": "1.499579308983497085560009980316795569875904658875736493375246729116322356828918799363",
+      "k4_R_circ_fm": "1.298673776569222547725326678681888725364958338584539893524748724636669976058081453144",
+      "k4_r_in_fm": "0.4328912588564075159084422262272962417883194461948466311749162415455566586860271510481",
+      "k4_altitude_h_fm": "1.731565035425630063633768904909184967153277784779386524699664966182226634744108604192",
+      "R_bag_touching_d_over_2_fm": "1.060362698309267814026820489217238898561897890141578743508566362000770462247644120884",
+      "eta_kepler_fcc": "0.7404804896930610411693134983434489497691036148959483705142326011594057988499123184292",
+      "mit_1s12_eigenvalue_x0": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "mit_r_rms_at_touching_bag_fm": "0.7729688083773104970239867571768571110610768853881088023620808087991309778161800411098",
+      "core_separation_margin_d_minus_2r_rms_fm": "0.5747877798639146340056674640807635750016420095069398822929711064032789688629281595476",
+      "mit_touching_diameter_from_QOU_R_Bor_over_lam_pi": "1.496521395599891436304187074421995229725440526270986346098267338217158068619377343796",
+      "n_fcc_saturation_fm_neg3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "r0_wigner_seitz_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "k_F_saturation_fm_neg1": "1.299623523200948990480715618064159003540365632844376674294448423006534876934212972574",
+      "k_F_times_r0_dimensionless": "1.523236946344888900859079002237189234227690378761801793303263038225282017560294901741",
+      "cleared_polynomial_lock_rel_residuals": {
+        "k4_Rcirc_eq_3_rin_rel": "0e-114",
+        "k4_h_eq_4_rin_rel": "0e-114",
+        "n47_2d_eq_3lam_rel": "0e-114",
+        "n47_8agrid2_eq_9lam2_rel": "0e-114",
+        "n47_4Rbag_eq_3lam_rel": "0e-114",
+        "n47_729_n2_lam6_eq_128_rel": "0e-113",
+        "n47_32pi2_r06_eq_9d6_rel": "0e-113",
+        "n47_2048pi2_r06_eq_6561lam6_rel": "0e-113",
+        "n47_2kF6_d6_eq_9pi4_rel": "0e-113",
+        "n47_81kF6_lam6_eq_32pi4_rel": "0e-113",
+        "n47_128kF6_Rbag6_eq_9pi4_rel": "0e-113",
+        "n47_8_kFr0_3_eq_9pi_rel": "0e-113"
+      },
+      "max_n47_lock_rel_resid": "0e-114"
+    },
+    "honest_closure_status": {
+      "N44": "Monomiality of units in Z[s, s^-1] is now proved constructively via Cauchy-product support collapse (laurent_unit_forced_monomial), discharging the reopening monomial premise; Z/3 colour-center invariance excludes arbitrary fractional q^(1/3) terms (color_cube_root_center_invariance); and continuous AM-GM / k=2 dihedral degeneracy uniquely locks w_T = w_O = s^-1 without any sixth-root premise. Remaining boundary: whether nuclear cell factors must lie in the aether ring or preserve k=2 tet-oct degeneracy.",
+      "N43": "Exact cleared algebraic bridges C1 <-> C_K and C2 <-> C_K proved, together with the universal zero-parameter Dirac conservation law W_SO + 2 M* = 2 M_N + U_cent, closed-form Kenyon-Reeb effective-mass inversion M*/M_N < 3/5, and universal D-independent no-go excluding every soft scalar law with M*/M_N >= 3/5 (Thomas, ZM1, Exp, QMC) from the 6-facet 7/7 magic chamber. Honestly retains the open continuum omega-vector / discrete simplicial-to-Nilsson lift boundary (fake_retirements = 0).",
+      "N47": "Unified K4 simplex (R_circ = 3 r_in), two-pion threshold (2 a_2pi = lam_pi), touching Borromean bag (d = 2 R_bag, eta = eta_K, 2 r_rms < d), D3 FCC step (8 a_grid^2 = 9 lam_pi^2), and N43 saturation inputs (729 n^2 lam^6 = 128, 81 k_F^6 lam^6 = 32 pi^4, 8 (k_F r0)^3 = 9 pi) into one cleared polynomial system, while honestly keeping the exact rational 3/2 structural identification d = 3 a_2pi conditional."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "All empirical nuclear saturation density, Fermi momentum, magic closure, and binding benchmarks reside strictly on the comparison-only target side. Zero empirical parameters enter any QOU N43/N44/N47 derivation, and zero pass/fail assertions depend on measurements.",
+      "targets": {
+        "nuclear_magic_closures_observed": {
+          "value": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "units": "nucleon_count",
+          "citation": "M. Goeppert Mayer, Phys. Rev. 75 (1949) 1969; O. Haxel, J. H. D. Jensen, H. E. Suess, Phys. Rev. 75 (1949) 1766",
+          "role": "experimental_comparison_target_only"
+        },
+        "rho_sat_PREX2_fm_neg3": {
+          "value": "0.1480",
+          "uncertainty": "0.0036",
+          "units": "fm^-3",
+          "citation": "PREX-2 Collaboration (D. Adhikari et al.), Phys. Rev. Lett. 126 (2021) 172502, DOI:10.1103/PhysRevLett.126.172502",
+          "role": "experimental_comparison_target_only"
+        },
+        "rho_sat_nuclear_matter_review_fm_neg3": {
+          "value": "0.155",
+          "uncertainty": "0.005",
+          "units": "fm^-3",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "B_sat_nuclear_matter_MeV": {
+          "value": "15.8",
+          "uncertainty": "0.5",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "r0_empirical_charge_fm": {
+          "value": "1.18",
+          "uncertainty": "0.02",
+          "units": "fm",
+          "citation": "A. Bohr & B. R. Mottelson, Nuclear Structure, Vol. I (1969), World Scientific; I. Angeli & K. P. Marinova, At. Data Nucl. Data Tables 99 (2013) 69",
+          "role": "experimental_comparison_target_only"
+        },
+        "B_4He_AME2020_MeV": {
+          "value": "28.2956624",
+          "uncertainty": "0.0000008",
+          "units": "MeV",
+          "citation": "AME2020: M. Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

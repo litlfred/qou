@@ -72,6 +72,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "368b9882c6e2",
+          "ts": "6d023b48dbf5",
+          "lean": "2a763d80293c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:42.042599Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Only change since the last pass: citation reshetikhin-turaev1990 -> kauffman-lins1994 for theta_n (6d815b5b32c); Lean unchanged. framing_spinOrbit_belt_scale_package (lean/QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean:224) matches items 1-3: dressed ratio = (A^4)^(2l+1); degeneracies = belt lengths, difference 2, Casimir identity, [8,10,12,14], closures [2,...,126]; V0 homogeneity and cone/chamber invariance; 41/676 < C/w < 4/53 and 1/53 < D/w < 11/430 (rechecked 47(14C+6D) - 6(-3C+47D) = 676C). The q_0 paragraph is labelled an evaluation outside the proposition, with no Lean, per owner cards 2026-12-07/11. lean-direct exit 0 (3 missing oleans built in overlay); axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
