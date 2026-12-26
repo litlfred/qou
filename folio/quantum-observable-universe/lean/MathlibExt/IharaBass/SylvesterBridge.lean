@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.Trace
 
 /-!
 # The Weinstein–Aronszajn identity for linear maps between coordinate spaces
@@ -60,5 +61,15 @@ theorem det_one_add_smul_funLeft_swap {O E : Type*} [Fintype O] [DecidableEq O] 
   rw [hM, Matrix.det_mul, Matrix.det_fromBlocks_zero₁₂, Matrix.det_fromBlocks_zero₂₁,
     Matrix.det_smul, Matrix.det_one]
   simp
+
+/-- The trace of an endomorphism of `R^ι` is the sum of its diagonal entries. -/
+theorem trace_eq_sum_diag (f : Module.End R (ι → R)) :
+    LinearMap.trace R (ι → R) f = ∑ i, f (Pi.single i 1) i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι), LinearMap.toMatrix_eq_toMatrix',
+    Matrix.trace]
+  simp only [Matrix.diag_apply, LinearMap.toMatrix'_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show (Pi.single i (1 : R) : ι → R) = fun j' => if j' = i then 1 else 0 from
+    funext fun j => Pi.single_apply i 1 j]
 
 end IharaBass
