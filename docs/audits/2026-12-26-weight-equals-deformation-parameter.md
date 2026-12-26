@@ -30,7 +30,7 @@ field equations must contain charged matter. The solutions on S³ pass both test
 
 ## 3. The answer depends on the weight function
 
-`rem:c-aether-via-levi` says that replacing 1 + x by exp(x) "does not change the structural theory". It changes the coupling. For a weight W(|f|) with derivative D at x = |f|, the trace equation is R = κD|f|³, and on the S³
+`rem:c-aether-via-levi` says that replacing 1 + x by exp(x) "does not change the structural theory" (a sentence on the coupling is now added there). It changes the coupling. For a weight W(|f|) with derivative D at x = |f|, the trace equation is R = κD|f|³, and on the S³
 solutions κTDx² = 2 (`coupling_of_general_weight`); T is the same: W enters the equation of ψ only through ħ = 1 − 1/W,
 which is constant here and divides out. The amplitude and N do change. With W equal to q:
 
