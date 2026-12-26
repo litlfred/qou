@@ -3599,6 +3599,7 @@ import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
+import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
@@ -12957,5 +12958,3 @@ import TwistedFrobeniusHopf.frobenius_relation
 
 
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
-import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
-import QOU.StandardModel.AlphaIndexNineAndPrefactorQSelectionBridge
