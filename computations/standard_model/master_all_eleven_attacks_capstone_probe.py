@@ -146,6 +146,29 @@ def _find_key(obj: Any, target: str) -> Any:
     return None
 
 
+def _script_hash_current(witness_path, data) -> bool:
+    """Provenance gate: the witness was produced by the producer script as it stands now.
+
+    Compares the witness's recorded ``scriptHash`` with the content hash of its
+    ``scriptFile`` (resolved next to the witness).  This replaces the older test
+    ``commitSha == scriptCommitSha``, which fails for every witness that was
+    correctly regenerated after an upstream change in a later commit than the one
+    that last touched its script (the substrate keeps ``scriptCommitSha`` at the
+    script's last commit by design), and passes a witness whose script changed after
+    it was written.  The hash test catches the second case and not the first.
+    """
+    from qou_substrate._witness_provenance import file_content_hash
+
+    script = data.get("scriptFile")
+    recorded = data.get("scriptHash")
+    if not script or not recorded:
+        return False
+    path = Path(witness_path).parent / script
+    if not path.is_file():
+        return False
+    return file_content_hash(str(path)) == recorded
+
+
 def _is_hex40(val: Any) -> bool:
     if not isinstance(val, str) or len(val) != 40:
         return False
@@ -170,7 +193,7 @@ def audit_all_eleven_witnesses() -> tuple[list[dict[str, Any]], int, int]:
         all_passed_flag = data.get("allPassed") is True
         c_sha = data.get("commitSha")
         s_sha = data.get("scriptCommitSha")
-        sha_ok = _is_hex40(c_sha) and (c_sha == s_sha)
+        sha_ok = _is_hex40(c_sha) and _is_hex40(s_sha) and _script_hash_current(path, data)
         engine = str(data.get("engine", ""))
         engine_ok = engine in VALID_HIGH_PRECISION_ENGINES
         q0_anchor = str(_find_key(data, "q0Anchor") or "")
@@ -431,7 +454,7 @@ def main() -> int:
         computed=str(passed_witnesses),
         expected=str(len(ALL_ELEVEN_ATTACK_WITNESSES)),
         tolerance="0",
-        source="11/11 merged attack witnesses: exists, allPassed=True, 100% assertions pass, SHA match, proton anchor, 0 fitted, selected=none, high-precision engine",
+        source="11/11 merged attack witnesses: exists, allPassed=True, 100% assertions pass, script hash current, proton anchor, 0 fitted, selected=none, high-precision engine",
     )
     wb.add_assertion(
         "sympy_exact_10_cross_root_identities",

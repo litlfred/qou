@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:12:13.407074Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Lean QOU/LiftingDescent/GmFormalExp.lean covers part 1 (constantCoeff_gmExpDP:45, gmExpDP_add:55, derivative_gmExpDP:75, gmExpDPUnit; no 1/n!), part 2 existence and inverse (derivative_gmExp:163, formalLog_gmExp:169, gmExp_formalLog:176 = lean.ref, formalLog_injective:119, gmExp_add:180) and part 3 (gmExp_C_mul_X_eq_dpow_exp:221, for any DP structure, stronger). Hypothesis 'every positive integer a unit' = [Algebra Q K]. Gap: part 2 asserts that exp h is the UNIQUE series with constant term 1 and E' = h'E; no theorem in the module states uniqueness (expCoeff only constructs one solution), and the proof of part 3 rests on that uniqueness while the Lean proves part 3 by formalLog_rescale_exp + gmExp_formalLog instead. Small fix: add the uniqueness lemma (from formalLog_injective and derivative.ext) or drop 'unique' and route part 3 through log, as the Lean does."
+      },
+      {
+        "field_hash": {
+          "md": "b9152a61dafe",
+          "ts": "7c5247fd52fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:13.356303Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/GmFormalExp.lean:260 gm_formal_exponential bundles part 1 (constant term, additivity, E'=aE for gmExpDP), part 2 (constant term, E'=h'E, uniqueness via eq_gmExp_of_derivative :182, log(exp h)=h, exp(log f)=f) and part 3 for every DP structure on K containing a (over a Q-algebra the DP structure is forced to a^n/n!, so this is the md's part 3), proved through the uniqueness exactly as the narrative proof does. Original fail ('unique' had no Lean; part 3 routed differently) resolved. Compiled exit 0 (/tmp/v1/exp.out); axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

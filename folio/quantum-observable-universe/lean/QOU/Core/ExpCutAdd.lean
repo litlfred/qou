@@ -38,7 +38,7 @@ theorem E_add (m : ℕ) (x y : ℚ) :
     E m (x + y) = ∑ p ∈ (range m ×ˢ range m).filter (fun p => p.1 + p.2 < m),
       γ.dpow p.1 x * γ.dpow p.2 y := by
   have h : ∀ n, γ.dpow n (x + y) = ∑ p ∈ antidiagonal n, γ.dpow p.1 x * γ.dpow p.2 y :=
-    fun n => γ.dpow_add Submodule.mem_top Submodule.mem_top
+    fun n => γ.dpow_add trivial trivial
   rw [E, sum_congr rfl (fun n _ => h n), sum_sigma']
   refine sum_bij' (fun p _ => p.2) (fun p _ => ⟨p.1 + p.2, p⟩) ?_ ?_ ?_ ?_ ?_
   · rintro ⟨n, i, j⟩ hp
