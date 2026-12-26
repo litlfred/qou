@@ -381,7 +381,7 @@ export const PARTICLES = Object.freeze([
  {
   "id": "higgs-field",
   "label": "def:higgs-field",
-  "symbol": "Φ",
+  "symbol": "𝔎_H",
   "kind": "scalar-boson",
   "leanRef": "qou:QOU.StandardModel.Particles.higgsFieldWord",
   "leanData": [
@@ -893,7 +893,7 @@ export const FAMILIES = Object.freeze([
  {
   "label": "def:borromean-quark",
   "kind": "quark",
-  "leanRef": "qou:QOU.ParticleInteractions.BorromeanQuark"
+  "leanRef": "qou:QOU.Archimedean.BorromeanBaryon"
  },
  {
   "label": "def:hadron",
@@ -938,7 +938,7 @@ export const FAMILIES = Object.freeze([
  {
   "label": "def:isotope-word",
   "kind": "nucleus",
-  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeWord"
+  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope"
  },
  {
   "label": "def:atom-word",
