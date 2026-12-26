@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-integral-shuffle-character-trivial",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:integral-shuffle-character-trivial",
+  "kind": "proof",
+  "title": "Proof that integer shuffle characters vanish on nonempty words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial"
+  ],
+  "text": "integral-shuffle-character-trivial-proof.md",
+  "provenance": "authored"
+}

@@ -24,12 +24,13 @@ namespace QOU.Interactions.WedderburnCatalanBridge
 
 
 /-- **Certified Lean agreement between `QOU.Interactions.catalan_G`, `8 * catalan_G` (`vol_B3`), and
-`alpha_bind` against the exact Dirichlet series (`qou-zsw6`).** -/
-theorem wedderburn_catalan_and_alpha_bind_error_bounds :
+`alpha_bind` against the exact Dirichlet series (`qou-zsw6`).** The last bound is relative to the
+electron mass, for every positive value of it. -/
+theorem wedderburn_catalan_and_alpha_bind_error_bounds {m_e : ℝ} (hme : 0 < m_e) :
     |QOU.Interactions.catalan_G - catalanDirichletSeries| < 9 / 10000 ∧
       |8 * QOU.Interactions.catalan_G - 8 * catalanDirichletSeries| < 8 / 1000 ∧
-      |QOU.Interactions.alpha_bind - QOU.Interactions.m_e * (8 * catalanDirichletSeries)| <
-        4 / 1000 := by
+      |QOU.Interactions.alpha_bind m_e - m_e * (8 * catalanDirichletSeries)| <
+        8 / 1000 * m_e := by
   obtain ⟨hGs_lo, hGs_hi⟩ := catalanDirichletSeries_leibniz_12_13
   have hG_lo :
       QOU.Interactions.catalan_G - (102476291858462752 / 111983464450883025 : ℝ) <
@@ -47,16 +48,11 @@ theorem wedderburn_catalan_and_alpha_bind_error_bounds :
         8 * (QOU.Interactions.catalan_G - catalanDirichletSeries) := by ring
     rw [h8, abs_mul, show |(8 : ℝ)| = 8 by norm_num]
     linarith
-  · have hbind : QOU.Interactions.alpha_bind -
-        QOU.Interactions.m_e * (8 * catalanDirichletSeries) =
-        (8 * QOU.Interactions.m_e) * (QOU.Interactions.catalan_G - catalanDirichletSeries) := by
+  · have hbind : QOU.Interactions.alpha_bind m_e - m_e * (8 * catalanDirichletSeries) =
+        (8 * m_e) * (QOU.Interactions.catalan_G - catalanDirichletSeries) := by
       unfold QOU.Interactions.alpha_bind; ring
-    have hme_pos : 0 < 8 * QOU.Interactions.m_e := by
-      unfold QOU.Interactions.m_e; norm_num
-    have hme_hi : 8 * QOU.Interactions.m_e < 41 / 10 := by
-      unfold QOU.Interactions.m_e; norm_num
-    rw [hbind, abs_mul, abs_of_pos hme_pos]
-    nlinarith [abs_nonneg (QOU.Interactions.catalan_G - catalanDirichletSeries)]
+    rw [hbind, abs_mul, abs_of_pos (by positivity : 0 < 8 * m_e)]
+    nlinarith [mul_lt_mul_of_pos_left habsG hme]
 
 
 end QOU.Interactions.WedderburnCatalanBridge

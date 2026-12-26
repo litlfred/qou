@@ -49,6 +49,7 @@ Archimedean (ℝ): `‖·‖`, inner product, ordering `0 < s` — §7c.
   -- Ref: [leitner2026] beans qou-ztp3 (T2 WALL-1), qou-473l (T2), qou-idvt (T2)
 -/
 
+import QOU.MassTheory.HyperbolicElementaryAlgebra
 import QOU.Transcendental.MassTheory.HyperbolicMetric
 import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 import Mathlib.Analysis.Calculus.FDeriv.Add
@@ -99,9 +100,6 @@ noncomputable def heightFixingLinearIsom (L : E ≃ₗᵢ[ℝ] E)
     show (L p) 2 = 1 * (p 2)
     rw [one_mul]; exact hL p
 
-/-- The opposite of a horizontal vector is horizontal: `(-b)_z = 0`. -/
-theorem horiz_neg {b : E} (hb : b 2 = 0) : (-b) 2 = 0 := by
-  rw [PiLp.neg_apply, hb, neg_zero]
 
 
 end QOU.Archimedean

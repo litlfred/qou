@@ -264,13 +264,14 @@ end Reflection
 
 section Independence
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- **`1, V, V²` are independent** in any `K`-algebra with a representation on
-`K × M₂(K)` sending the vertex to `(1, reflV q)`, when `h² + 3 ≠ 0`. -/
-theorem independent_of_rep {q : K} (hq : q ≠ 0) (h3 : (q - q⁻¹) ^ 2 + 3 ≠ 0) {V : A}
-    (ρ : A →ₐ[K] K × Matrix (Fin 2) (Fin 2) K) (hV : ρ V = (1, reflV q)) :
+`K × M₂(K)` sending the vertex to `(1, reflV q)`, when `q` and `h² + 3` are units. -/
+theorem independent_of_rep {q : K} (hq : IsUnit q) (h3 : IsUnit ((q - Ring.inverse q) ^ 2 + 3))
+    {V : A} (ρ : A →ₐ[K] K × Matrix (Fin 2) (Fin 2) K) (hV : ρ V = (1, reflV q)) :
     LinearIndependent K ![(1 : A), V, V * V] := by
+  have e := Ring.mul_inverse_cancel q hq
   apply LinearIndependent.of_comp ρ.toLinearMap
   rw [Fintype.linearIndependent_iff]
   intro c hc
@@ -282,28 +283,26 @@ theorem independent_of_rep {q : K} (hq : q ≠ 0) (h3 : (q - q⁻¹) ^ 2 + 3 ≠
   simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_one, Prod.fst_mul, smul_eq_mul, mul_one,
     Prod.fst_zero] at h1
   simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_one, Prod.snd_mul, Prod.snd_zero] at h2
-  rw [reflV_eq (isUnit_iff_ne_zero.mpr hq), Ring.inverse_eq_inv'] at h2
+  rw [reflV_eq hq] at h2
   have e01 := congrFun (congrFun h2 0) 1
   have e00 := congrFun (congrFun h2 0) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e00
+  simp at e01 e00
   have k1 : c 1 * q ^ 2 = c 2 * (q ^ 4 - q ^ 2 + 1) := by
-    field_simp at e01
-    linear_combination e01
+    linear_combination q ^ 3 * e01 + (-c 1 * q ^ 2 + c 2 * Ring.inverse q ^ 2 * q ^ 2
+      + c 2 * Ring.inverse q * q + c 2 * q ^ 4 - c 2 * q ^ 2 + c 2) * e
   have k0' : q ^ 2 * (c 0 - c 2) = 0 := by
-    field_simp at e00
-    linear_combination e00 - (1 - q ^ 2) * k1
-  have k0 : c 0 = c 2 := by
-    rcases mul_eq_zero.mp k0' with h | h
-    · exact absurd h (pow_ne_zero 2 hq)
-    · exact sub_eq_zero.mp h
-  have h3' : q ^ 4 + q ^ 2 + 1 ≠ 0 := by
-    intro h; apply h3; field_simp; linear_combination h
+    linear_combination q ^ 2 * e00 - (1 - q ^ 2) * k1 + c 2 * (Ring.inverse q * q + 1) * e
+  have k0 : c 0 = c 2 := sub_eq_zero.mp ((hq.pow 2).mul_right_eq_zero.mp k0')
+  have h3' : IsUnit (q ^ 4 + q ^ 2 + 1) := by
+    have : q ^ 4 + q ^ 2 + 1 = q ^ 2 * ((q - Ring.inverse q) ^ 2 + 3) := by
+      linear_combination (-Ring.inverse q * q + 2 * q ^ 2 - 1) * e
+    rw [this]; exact (hq.pow 2).mul h3
   have k2 : c 2 = 0 := by
     have : c 2 * (q ^ 4 + q ^ 2 + 1) = 0 := by linear_combination q ^ 2 * h1 - k1 - q ^ 2 * k0
-    exact (mul_eq_zero.mp this).resolve_right h3'
+    exact h3'.mul_left_eq_zero.mp this
   have k1' : c 1 = 0 := by
     rw [k2, zero_mul] at k1
-    exact (mul_eq_zero.mp k1).resolve_right (pow_ne_zero 2 hq)
+    exact (hq.pow 2).mul_left_eq_zero.mp k1
   intro i; fin_cases i
   · simpa [k2] using k0
   · simpa using k1'
@@ -312,8 +311,9 @@ theorem independent_of_rep {q : K} (hq : q ≠ 0) (h3 : (q - q⁻¹) ^ 2 + 3 ≠
 open QOU.PhotonTangent in
 /-- **The Borromean photon weights are forced** in every algebra satisfying the `H₃(q)`
 relations that carries the trivial character plus the reflection block. -/
-theorem borromean_weights_forced_of_rep {q q' : K} (hq : q ≠ 0) (hqq : q * q' = 1)
-    (h3 : (q - q⁻¹) ^ 2 + 3 ≠ 0) {a b : A} (H : HeckeH3Rel (q - q') a b)
+theorem borromean_weights_forced_of_rep [IsDomain K] {q q' : K} (hq : IsUnit q)
+    (hqq : q * q' = 1)
+    (h3 : IsUnit ((q - Ring.inverse q) ^ 2 + 3)) {a b : A} (H : HeckeH3Rel (q - q') a b)
     (ρ : A →ₐ[K] K × Matrix (Fin 2) (Fin 2) K)
     (hV : ρ (vertex (q - q') a b) = (1, reflV q)) {x y : K}
     (hxy : (1 + x • vertex (q - q') a b) * (1 + y • vertex (q - q') a b)

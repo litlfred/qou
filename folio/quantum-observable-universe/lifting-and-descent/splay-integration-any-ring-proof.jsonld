@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-splay-integration-any-ring",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:splay-integration-any-ring",
+  "kind": "proof",
+  "title": "Proof of splay integration over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-splay-integration-any-ring"
+  ],
+  "text": "splay-integration-any-ring-proof.md",
+  "provenance": "authored"
+}

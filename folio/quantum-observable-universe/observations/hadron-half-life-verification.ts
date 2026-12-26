@@ -4,6 +4,11 @@ export default example({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-26",
+      body: "**Comparison is prose, Lean states only the model part (owner card 2026-12-26, \"Clean all, keep comparisons as prose\").** The Lean that held the measured half-lives, the predicted half-lives as typed decimals and the ratio bounds (`all_six_agree`, `all_six_corrected_agree`) is retired to fsh-guts retired-lean/q0-windows-main-2026-12-26/. The Lean reference is now `sensitivity_large`, the exact threshold for the sensitivity quoted in item 4.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "**Closed forms in q (owner card 2026-12-11).** `E_cross q = (q − q⁻¹)/2` and `sensitivity q = (q²−1)/(q²+1) + 5(q²+1)/(q²−1)` replace the decimals 0.10452 and 48.2 (now prose). `sensitivity_large` proves 40 < sensitivity q for 1 < q, q² < 9/7, an exact threshold. Old copies in fsh-guts retired-lean/q0-measured-comparisons-2026-12-11/.",
     },
@@ -21,10 +26,10 @@ export default example({
     "cobalt-60",
     "carbon-14",
   ],
-  lean: { ref: "qou:QOU.Archimedean.HalfLifeVerification.all_six_agree",
+  lean: { ref: "qou:QOU.Archimedean.HalfLifeVerification.sensitivity_large",
     validation: "not_checked",
   },
-  uses: ["rem:hadron-half-life-regimes"],
+  uses: ["rem:hadron-half-life-regimes", "conj:n-v-leading-order-derivation", "conj:deuteron-counit-skein-binding", "rem:qvalue-observation"],
   computation: {
     engine: "python",
     script: "computations/t35-weak-vertex.py",

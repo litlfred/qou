@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sweedler-hopf-algebra",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sweedler-hopf-algebra",
+  "kind": "proof",
+  "title": "Proof: Sweedler's algebra is a Hopf algebra with maps into square-zero extensions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sweedler-hopf-algebra"
+  ],
+  "text": "sweedler-hopf-algebra-proof.md",
+  "provenance": "authored"
+}

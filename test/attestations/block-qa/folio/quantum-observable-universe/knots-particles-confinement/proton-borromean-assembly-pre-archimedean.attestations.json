@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/proton-borromean-assembly-pre-archimedean",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/proton-borromean-assembly-pre-archimedean"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b2f3d563da1",
+          "ts": "817fba533206"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:12:59.684795Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause dab7d2a6cc4: thurston1978 citation narrowed to §4.2 in the remark paragraph; items unchanged. Checked items 1-4 against lean/QOU/MassTheory/ProtonBlochRelation.lean: class ProtonBlochRelation (hbar unit, ζ²-ζ+1=0, relation) = the stated identity under the preamble hypotheses; item 1 = ProtonBlochRelation.toProtonIdentity (reg additive, K-linear, reg 1 = 1, Ring.inverse = ħ⁻²); item 2 = of_protonIdentity + toProtonIdentity with reg = id; item 3 = protonBlochRelation_of_muon and eq_two_pin (both directions); item 4 = protonBlochRelation_of_isUnit. Not vacuous: the block says explicitly it does not prove the identity and lists what stays hypothesis (class has no instance, 12 fitted, F parameter). Proof md explains the mechanism (linear in π, unit ħ², unital readout). Compiled lean-direct (overlay built MuonBlochRelation); #print axioms standard for all four."
+      }
+    ]
+  }
+}

@@ -22,6 +22,8 @@ labelled as one.
 | 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
 | 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 | 2026-12-25 | table A −1 | N20 retired into the cited exclusion premise (PR 18966). Active mass-tower choices: N18 only (register: 10 active in all) |
+| 2026-12-25 (evening) | table A +1 | N20 reopened in the register (15:55Z), so the morning's −1 is undone. Active mass-tower choices: N18, N20 (register: 16 active in all). Also U-bond and U-mb annotated from PRs 19233 and 19489, and issue 18668 closed as done by PR 18669 (section below) |
+| 2026-12-26 | table B −1 | U-mes ruled: keep the mass identity, record the labelled trace as the separator (owner card 07:43Z) |
 
 ## A. Named choices of the mass tower
 
@@ -36,7 +38,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
 | N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice; narrowed by PRs 19011, 19182, 19215 (section 2026-12-25): what is left is additivity over the levels of a slot (with the logarithmic readout) | keep; held by the other swarm's workers W2, W5 | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
-| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | **retired** into the cited exclusion premise (former N36), PR 18966, after PR 18345 narrowed it to two requirements (section 2026-12-25) | — | exclusion premise (cited) |
+| N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | **reopened** (register, 2026-12-25 15:55Z): the PR 18966 closure into the exclusion premise (former N36) used totality as an unnamed input, dropped the second requirement (a one-generator quadratic level algebra), and nothing proved carries the cited premise to slot levels. The closure is kept in the register as a record, not accepted | choice again; see the section below | exclusion premise (cited), not yet carried to slot levels |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
 | N23 | Fixed presentations | **closed: derived** (centre projection E_Z, owner 2026-12-04; register, checked 2026-12-19) | — (§4, route 3) | — |
 | N24 | Vacuum form (sign of the subtraction) | **closed: merged** into N18 (passivity above the unknot vacuum fixes λ > 0; register, checked 2026-12-19) | — | N18 |
@@ -49,7 +51,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
-| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **separated, not adopted (2026-12-19).** The labelled trace def:labelled-mass-trace (named conditional N30) separates all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). What stays open is core-definition class: no row uses the labelled mass, and making it the mass identity needs the owner's tap (§5, qou-wp3y follow-on) | this thread |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **ruled (owner card 2026-12-26 07:43Z, "Keep mass identity, record separator"): closed as a recorded limit.** `def:mass-identity` is unchanged. The labelled trace def:labelled-mass-trace stays a named conditional beside it and is the recorded separator of all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). No row uses the labelled mass | this thread |
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
@@ -1037,5 +1039,52 @@ PR 18679 (the Euler characteristic doubles at each brane level; closes issue 186
 tower evaluation modulo primes, with rational lifting), PR 17083 (μ₀ = E₀; no free energy unit),
 PR 17239 (fitted-E₀ producers moved to the bin).
 
-Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). Every other
+Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). (Superseded the same evening: N20 was reopened, see the evening section.) Every other
 row is closed, derived, cited or owned by another thread.
+
+## N20 reopened, and two binding results that touch table B (2026-12-25, evening)
+
+**N20 is a choice again.** The register reopened it at 15:55Z, after this ledger's morning refresh. The
+PR 18966 closure read each slot level on the exterior side through the cited exclusion premise, but it
+used totality itself as an unnamed input, it dropped the second requirement of the PR 18345 narrowing (a
+one-generator quadratic level algebra), and nothing proved carries the cited premise to slot levels. The
+morning section's q* check still stands: the sign change of t(q, q⁻¹) = 3 − h⁴[3]_q uses no measured
+input. What it supports is the need for an exterior reading somewhere on (1, 2), not the closure.
+
+Neither binding result below changes a count. Both are preregistered probes, and nothing in production changed.
+
+**U-bond (bond selection): least action and fewest crossings are different rules on bonds.**
+PR 19233 (`computations/probes/least_action_agreement/`, issue 16232) tests `conj:least-action-principle`
+against the fewest-crossings rule. On positive words the two agree exactly: on all 84 gluon words and on
+the covalent bonds built from σ₄, σ₅, σ₆, the dequantised action deg_q tr_M(T_w) equals the crossing
+count, as prop:positive-word-degree says, and both pick σ₅². On the full photon alphabet, with the letters
+V_s = σ_sσ_{s+1}⁻¹, they disagree. Least action picks V₅V₄ (degree −2) in order pe and a four-way tie at
+degree −1 in order ep, while fewest crossings picks σ₅². This does not refute the conjecture, which is
+stated on positive feasible sets. It does mean least action does not settle the bond under the full
+photon alphabet (rem:ilp-covalent-bond) without restricting to positive bonds, so it cannot replace the
+bond choice N11 on its own. The evidence note is on the conjecture (PR 19483).
+
+**U-mb (missing strong binding): the helium-4 pairing term stands in for it.**
+PR 19489 (`computations/probes/he4_pairing_double_count/`, issue 18788). On a level with one pair slot,
+the pairing energy is the pair's own interaction: the Ω = 1 case of `pairingEnergy` in
+`QOU/Nuclear/QuasiSpinSeniorityStaggering.lean` gives −G. The production helium-4 tetrahedron already
+holds 2·b_like = 3.5910 MeV in its two like bonds and adds 3/4·w_tet = 2.5448 MeV of pairing on top.
+If the like bond is that pair's interaction, 71 % of the added term is counted twice. Removing it moves
+every Q_α by exactly −2.5448 MeV and raises the Q_α median error from 17.93 % to 68.03 %. The term is
+therefore doing the work of binding the bond network does not supply, which is the U-mb datum. Whether
+production keeps it is left to the derived-terms work and the owner's card.
+
+Also checked: issue 18668 (pair term split into its disconnected and connected parts) was done by PR 18669,
+which reached main through PR 18632. The disconnected (M − 1)Σg part carries the A² growth, and the
+heavy-nucleus gap sits in the bond term and its scale. The issue is now closed.
+
+## N18 and N20 share one premise (2026-12-26)
+
+PR 19844 (`computations/probes/n18_braided_fock_levels/`, preregistered) and the note
+`docs/audits/2026-12-26-n18-n20-one-level-premise.md`. The joint factor ∏(1 + xK_m) that N18's slot clause
+uses, and the product of exterior factors that route 2 of reopened N20 needs, both require that
+distinct levels of a slot exchange by a scalar flip. With the slot module's own braiding the braided
+exclusion algebra of the Verma slot M(−1) allows at most two occupied levels (exact to depth 12), and
+that model is positive too, so the premise is not supplied. With a scalar flip the subset basis and the
+joint factor follow over any commutative ring (Lean on branch `claude/n18-skew-exterior-levels-lean`,
+waiting on the owner's card). No count change: N18 and N20 stay open, now with one shared premise named.

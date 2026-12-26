@@ -46,9 +46,11 @@ theorem mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (isUnit_iff_ne_zero.mpr hq421), hmu3]
   unfold dMod111
   simp only [Ring.inverse_eq_inv']
-  have h' : 1 + q ^ 2 + q ^ 4 ≠ 0 := fun h => hq421 (by linear_combination h)
-  field_simp
-  linear_combination (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)) * mul_inv_cancel₀ h'
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
+  have eb : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq421
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_neg, neg_neg, inv_inv]
+  linear_combination (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q^2*q⁻¹^2 - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q*q⁻¹ - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹) * ev + (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + 1)⁻¹*q^3*q⁻¹^3) * ea + (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*q^5*q⁻¹^3 - (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*q^3*q⁻¹^3) * eb
 
 /-- Alias matching the producer source reference
 `dMod211_eq_neg_qInt3_div_qInt2_sq_mul_qInt4` in `two_term_qed_isotope_and_nucleon_compute.py`. -/

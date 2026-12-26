@@ -2,9 +2,9 @@
 
 | Atom | $\mathfrak{m}_{\text{pred}}^{\mathrm{LO}}$ (MeV) | $\mathfrak{m}_{\text{CODATA}}$ (MeV) | $\Delta$ (MeV) | rel err | binding (CODATA \cite{codata2022}) |
 |---|---:|---:|---:|---:|---:|
-| $p$ † | 938.272089 | 938.272089 | 0.0000 | 0.000 % | (anchor) |
-| $n$ † | 939.565422 | 939.565422 | 0.0000 | 0.000 % | (anchor) |
-| $D$ | 1877.837511 | 1875.612945 | $+2.2246$ | $+0.119$ % | 2.225 MeV |
-| $T$ | 2817.402933 | 2808.921137 | $+8.4818$ | $+0.302$ % | 8.482 MeV |
-| $^{3}\mathrm{He}$ | 2816.109601 | 2808.391611 | $+7.7180$ | $+0.275$ % | 7.718 MeV |
-| $^{4}\mathrm{He}$ | 3755.675023 | 3727.379412 | $+28.2956$ | $+0.759$ % | 28.296 MeV |
+| $p$ † | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.0.m_lo_MeV | precision: 9 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.0.m_codata_MeV | precision: 9 }} | 0.0000 | 0.000 % | (anchor) |
+| $n$ † | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.1.m_lo_MeV | precision: 9 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.1.m_codata_MeV | precision: 9 }} | 0.0000 | 0.000 % | (anchor) |
+| $D$ | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.2.m_lo_MeV | precision: 10 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.2.m_codata_MeV | precision: 10 }} | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.2.delta_MeV | precision: 5 }}$ | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.2.rel_err_pct | precision: 3 }}$ % | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.2.delta_MeV | precision: 4 }} MeV |
+| $T$ | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.3.m_lo_MeV | precision: 10 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.3.m_codata_MeV | precision: 10 }} | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.3.delta_MeV | precision: 5 }}$ | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.3.rel_err_pct | precision: 3 }}$ % | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.3.delta_MeV | precision: 4 }} MeV |
+| $^{3}\mathrm{He}$ | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.4.m_lo_MeV | precision: 10 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.4.m_codata_MeV | precision: 10 }} | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.4.delta_MeV | precision: 5 }}$ | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.4.rel_err_pct | precision: 3 }}$ % | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.4.delta_MeV | precision: 4 }} MeV |
+| $^{4}\mathrm{He}$ | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.5.m_lo_MeV | precision: 10 }} | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.5.m_codata_MeV | precision: 10 }} | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.5.delta_MeV | precision: 6 }}$ | $+{{ qou.computations.low-isotope-lo-constituent-table.data.rows.5.rel_err_pct | precision: 3 }}$ % | {{ qou.computations.low-isotope-lo-constituent-table.data.rows.5.delta_MeV | precision: 5 }} MeV |

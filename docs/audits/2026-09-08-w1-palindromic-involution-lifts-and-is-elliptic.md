@@ -121,10 +121,19 @@ Fixed before the argument was run:
 - `D_q` is **not constructed.** No fit, nothing wired.
 
 **Not formalised, prose only** — as in #6769 and #7114: the covering-space step
-(an automorphism of Σ covering a base automorphism permutes the branch locus), and
-the finiteness of `Stab(B)`, whose elementary proof is stated above and measured
-in T9a but which would need Möbius machinery Mathlib does not carry in usable
-form.
+(an automorphism of Σ covering a base automorphism permutes the branch locus).
+
+**Formalised 2026-12-19** (bean `qou-ei4q`): the finiteness of `Stab(B)`. This line
+used to say it "would need Möbius machinery Mathlib does not carry in usable form";
+Mathlib now carries the `GL (Fin 2) K` action on `OnePoint K` and the fixed-point
+polynomial (`Mathlib.Topology.Compactification.OnePoint.ProjectiveLine`).
+[`QOU/MassTheory/BranchStabiliserFiniteOrder.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BranchStabiliserFiniteOrder.lean),
+sorry-free, axioms `propext / Classical.choice / Quot.sound`, over any field `K`:
+`isScalar_of_three_fixed` (three fixed finite points force a scalar matrix),
+`exists_pow_eq_id_of_mapsTo` (a Möbius map preserving a finite set with three
+finite points has finite order), and `no_finite_invariant_set_of_one_lt` (for
+`q > 1`, `z ↦ q·z` preserves no such set). The bound "order ≤ 6" is not
+formalised; finiteness is, and finiteness is what the prune uses.
 
 ## One error worth recording
 

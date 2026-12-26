@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-flavor-split-pivot-order",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:flavor-split-pivot-order",
+  "kind": "remark",
+  "title": "Why a pivot power cannot give the per-quark split ansatz",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass",
+    "papers/quantum-observable-universe/blocks/prop-flavor-split-aether"
+  ],
+  "tags": [
+    "flavor-split",
+    "u-d-splitting",
+    "fitted-ansatz",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.FlavorDressing.PivotSplitOrder.ansatz_ne_pivotSplit",
+  "text": "flavor-split-pivot-order.md",
+  "provenance": "authored"
+}

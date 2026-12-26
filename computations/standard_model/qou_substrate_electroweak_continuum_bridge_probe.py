@@ -566,6 +566,11 @@ def main() -> None:
     })
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) in the S_EW resummation; the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
     out_path = wb.save({"q0Anchor": "proton", "q0Value": q0.str(50, radius=False)})
     print(f"Wrote {out_path}")
     print(f"  G_F_qou        = {s15(G_F_qou)} GeV^-2 ({pull(G_F_qou, 'G_F_PDG2024_GeV_m2')} sigma)")

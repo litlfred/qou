@@ -24,9 +24,10 @@ antisymmetric (bar-odd) basis element `e⁻` is zero at every q
 (`TrefoilVanishing`), making it the **unique** positive-topological-mass
 knot in the n=2 Hecke sector.  Its CAL-1 role asserts:
 
-  m_topological(trefoil) = m_e_MeV_codata
+  m_topological(trefoil) = m
 
-where `m_e_MeV_codata = 0.51099895069 MeV` is the CODATA value.
+for the electron mass `m > 0` in whatever unit is chosen. The value of `m` is an argument: the
+statement is about the trace of the trefoil element, and no measured number enters it.
 
 ## Lean encoding (§3b-cond)
 
@@ -48,9 +49,9 @@ their values:
 
     trefoil_strand_count : ℕ ; trefoil_strand_eq : trefoil_strand_count = 2
     trefoil_crossing_count : ℕ ; trefoil_crossing_eq : … = 3
-    trefoil_topological_mass : ℝ ; trefoil_mass_eq_m_e : … = m_e_MeV_codata
+    trefoil_topological_mass : ℝ ; trefoil_mass_eq_m_e : … = m
 
-so `⟨2, 3, rfl, rfl, m_e_MeV_codata, rfl⟩` discharged it — verified to
+so `⟨2, 3, rfl, rfl, m, rfl⟩` discharged it — verified to
 elaborate.  Every "conditional on `TrefoilElectronMassConj`" theorem in
 this file was therefore unconditional, and the "open physical
 identification `trefoil ↔ electron`" the docstring claimed to encode
@@ -68,8 +69,8 @@ is now stated about given data.
 **Restated again 2026-11-20 (bean `qou-dx7g`) — the cat-unit scale is no
 longer free.**  The class was still dischargeable by solving for a free
 `m_e_cat`.  That scale is fixed by the corpus's own unit convention:
-`categoricalMassMeV` converts cat units to MeV by multiplying by
-`m_e_MeV_codata`, so one cat unit **is** `m_e` and the electron's cat-unit
+`categoricalMassMeV` converts cat units by multiplying by
+the electron mass `m`, so one cat unit **is** `m_e` and the electron's cat-unit
 mass is `1` (`m_e_cat_unit`).  The class now takes only `T` and `ρ`.  The
 remaining freedom is `T` itself: `HeckeElement 2` carries no braid
 generators, so `T` cannot yet be pinned to the image of `σ₀³`, and the
@@ -77,7 +78,6 @@ Markov trace is the opaque `markovTraceWeight` pairing.
 
 ## Already-proved algebraic facts (sorry-free, no class needed)
 
-- `trefoil_mass_unit_pos`: m_e_MeV_codata > 0 (from `norm_num`)
 - `trefoil_coloring_flat_deviation`: the coloring deviation is a
   bar-even square (import from `TrefoilColoringBarEven`)
 - `trefoil_nf_coeff_zero_implies_no_mass_pole`:
@@ -87,7 +87,7 @@ Markov trace is the opaque `markovTraceWeight` pairing.
 ## Base ring (§7c)
 
 The proved lemmas are generic `{R : Type*} [CommRing R]` where
-possible, with archimedean `ℝ` only for the MeV calibration constant.
+possible, with archimedean `ℝ` only for the electron mass `m`.
 
 ## References
 
@@ -105,20 +105,6 @@ open QOU.HeckeAlgebra
 
 /-! ## §1  Already-proved algebraic facts (no sorry, no class) -/
 
-/-- The CODATA electron mass is strictly positive. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_mass_unit_pos : (0 : ℝ) < m_e_MeV_codata := m_e_MeV_codata_pos
-
-/-- Any positive mass is a valid QOU mass unit (trivially: if m > 0 then m > 0).
-    This is the structural check that `m_e_MeV_codata` satisfies the positivity
-    requirement for a mass calibration anchor. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem m_e_is_valid_mass_anchor : 0 < m_e_MeV_codata := trefoil_mass_unit_pos
-
-/-- `m_e_MeV_codata ≠ 0`. Required for the mass formula to be nondegenerate. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem m_e_ne_zero : m_e_MeV_codata ≠ (0 : ℝ) := ne_of_gt trefoil_mass_unit_pos
-
 /-- The trefoil e⁻ NF coefficient of B₃ is exactly zero (pulled from
     `TrefoilVanishing`).  This is the algebraic reason the trefoil
     does NOT couple to the antisymmetric (β-decay) channel itself —
@@ -134,8 +120,8 @@ theorem trefoil_b3_nf_coeff_zero :
 /-! ## §2  Primary conjecture class (§3b-tax: primary, no upstream class) -/
 
 /-- **The electron mass in cat units is `1`.**  Fixed by the unit convention
-    of `categoricalMassMeV`, which converts a cat-unit mass to MeV by
-    multiplying by `m_e_MeV_codata`: one cat unit is `m_e`.  Not a fitted
+    of `categoricalMassMeV`, which converts a cat-unit mass by
+    multiplying by the electron mass: one cat unit is `m_e`.  Not a fitted
     value — it is the definition of the unit (bean `qou-dx7g`). -/
 def m_e_cat_unit : ℝ := 1
 
@@ -149,9 +135,9 @@ def m_e_cat_unit : ℝ := 1
     Stated for **given** data — a Hecke element `T` of the `n = 2` sector and a
     multiplicity `ρ`, both *parameters*, so an instance must be supplied against
     a specific element rather than manufactured alongside one.  The single field
-    is the CAL-1 identification: the trefoil's categorical mass in MeV is the
-    CODATA electron mass, i.e. the trefoil is the mass **unit**.  Since
-    `m_e_cat_unit = 1` and `m_e_MeV_codata > 0`, the field is equivalent to
+    is the CAL-1 identification: the trefoil's categorical mass, converted with the
+    electron mass `m`, is `m`, i.e. the trefoil is the mass **unit**.  Since
+    `m_e_cat_unit = 1` and `m > 0`, the field is equivalent to
     `ρ · |tr_M T| = 1` (see `trefoil_cat_mass_normalised`): a falsifiable
     statement about the trace of `T`, with no scale left to choose.
 
@@ -160,7 +146,7 @@ def m_e_cat_unit : ℝ := 1
     AGENTS.md §3b-tax.
 
     **History (beans `qou-lo1t`, `qou-dx7g`).**  The class first carried the
-    values as fields (`⟨2, 3, rfl, rfl, m_e_MeV_codata, rfl⟩` discharged it);
+    values as fields (`⟨2, 3, rfl, rfl, m, rfl⟩` discharged it);
     then it took a free cat-unit scale `m_e_cat` as a third parameter, and
     `ρ := 1, m_e_cat := 1 / |tr_M T|` discharged it for any `T` with nonzero
     trace — fitting the calibration by choosing a constant.  The scale is now
@@ -194,11 +180,11 @@ def m_e_cat_unit : ℝ := 1
 -- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/
 --      binding-knots-visual-inventory.md §"Trefoil = electron"
 class TrefoilElectronMassConj
-    (T : HeckeElement 2) (rho : ℕ) : Prop where
-  /-- The topological mass of the trefoil equals the CODATA electron mass.
+    (m : ℝ) (T : HeckeElement 2) (rho : ℕ) : Prop where
+  /-- The topological mass of the trefoil equals the electron mass `m`.
       This is the CAL-1 calibration identification: m_e is the trefoil's
       topological mass in the QOU framework. -/
-  trefoil_mass_eq_m_e : categoricalMassMeV rho m_e_cat_unit T = m_e_MeV_codata
+  trefoil_mass_eq_m_e : categoricalMassMeV m rho m_e_cat_unit T = m
 
 /-! ## §2a  Structural integers of the trefoil — computed, not assumed
 
@@ -240,46 +226,44 @@ theorem trefoil_strand_times_crossing_eq_six :
     `trefoil_topological_mass_ne_zero` restated positivity in `↔` and `≠`
     form.  None had a reference outside this file. -/
 
-variable (T : HeckeElement 2) (rho : ℕ)
+variable {m : ℝ} (hm : 0 < m) (T : HeckeElement 2) (rho : ℕ)
+include hm
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**
 
     The trefoil's categorical MeV mass is strictly positive.
 
-    Proof: the conjecture identifies it with `m_e_MeV_codata`, which is
-    positive by `norm_num`. The hypothesis is used substantively — without
+    Proof: the conjecture identifies it with the electron mass `m`, which is
+    positive. The hypothesis is used substantively — without
     it, positivity of an arbitrary `categoricalMassMeV` would need `ρ > 0`,
     `m_e_cat_unit > 0` (true: it is `1`) and `tr_M T ≠ 0` as separate assumptions. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_topological_mass_pos [ctx : TrefoilElectronMassConj T rho] :
-    0 < categoricalMassMeV rho m_e_cat_unit T := by
+theorem trefoil_topological_mass_pos [ctx : TrefoilElectronMassConj m T rho] :
+    0 < categoricalMassMeV m rho m_e_cat_unit T := by
   rw [ctx.trefoil_mass_eq_m_e]
-  exact trefoil_mass_unit_pos
+  exact hm
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**
 
     The trefoil's cat-unit mass is normalised to one — this is the precise
     sense in which the trefoil is the canonical mass *unit*.
 
-    Proof: the conjecture says `categoricalMass · m_e_MeV_codata =
-    m_e_MeV_codata`; cancel the nonzero factor. This is a genuine
+    Proof: the conjecture says `categoricalMass · m = m`; cancel the nonzero factor. This is a genuine
     consequence, and it is what makes the conjecture a constraint on `T`
     rather than a definition of a free quantity. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_cat_mass_normalised [ctx : TrefoilElectronMassConj T rho] :
+theorem trefoil_cat_mass_normalised [ctx : TrefoilElectronMassConj m T rho] :
     categoricalMass rho m_e_cat_unit T = 1 := by
   have h := ctx.trefoil_mass_eq_m_e
   unfold categoricalMassMeV at h
-  have hne : m_e_MeV_codata ≠ 0 := m_e_ne_zero
-  field_simp at h
-  exact h
+  exact mul_right_cancel₀ hm.ne' (h.trans (one_mul _).symm)
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**  With the cat-unit
     scale fixed at `1`, the conjecture is exactly `ρ · |tr_M T| = 1` — a
     constraint on the Hecke element and its multiplicity alone. -/
-theorem trefoil_rho_absTrace_eq_one [TrefoilElectronMassConj T rho] :
+theorem trefoil_rho_absTrace_eq_one [TrefoilElectronMassConj m T rho] :
     (rho : ℝ) * absMarkovTrace 2 T = 1 := by
-  have h := trefoil_cat_mass_normalised T rho
+  have h := trefoil_cat_mass_normalised hm T rho
   unfold categoricalMass m_e_cat_unit at h
   simpa using h
 
@@ -288,38 +272,38 @@ theorem trefoil_rho_absTrace_eq_one [TrefoilElectronMassConj T rho] :
     Any positive real multiple of the trefoil mass is positive: every
     particle mass `n · m_e` (for `n > 0`) is positive. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_mass_multiple_pos [TrefoilElectronMassConj T rho]
+theorem trefoil_mass_multiple_pos [TrefoilElectronMassConj m T rho]
     (n : ℝ) (hn : 0 < n) :
-    0 < n * categoricalMassMeV rho m_e_cat_unit T :=
-  mul_pos hn (trefoil_topological_mass_pos T rho)
+    0 < n * categoricalMassMeV m rho m_e_cat_unit T :=
+  mul_pos hn (trefoil_topological_mass_pos hm T rho)
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**
 
-    Any ratio of a positive mass `m` to the trefoil mass is positive —
-    the normalisation `m / m_e > 0`. -/
+    Any ratio of a positive mass `M` to the trefoil mass is positive —
+    the normalisation `M / m_e > 0`. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem mass_ratio_pos [TrefoilElectronMassConj T rho]
-    (m : ℝ) (hm : 0 < m) :
-    0 < m / categoricalMassMeV rho m_e_cat_unit T :=
-  div_pos hm (trefoil_topological_mass_pos T rho)
+theorem mass_ratio_pos [TrefoilElectronMassConj m T rho]
+    (M : ℝ) (hM : 0 < M) :
+    0 < M / categoricalMassMeV m rho m_e_cat_unit T :=
+  div_pos hM (trefoil_topological_mass_pos hm T rho)
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**
 
     The square of the trefoil mass is positive. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_topological_mass_sq_pos [TrefoilElectronMassConj T rho] :
-    0 < categoricalMassMeV rho m_e_cat_unit T ^ 2 :=
-  pow_pos (trefoil_topological_mass_pos T rho) 2
+theorem trefoil_topological_mass_sq_pos [TrefoilElectronMassConj m T rho] :
+    0 < categoricalMassMeV m rho m_e_cat_unit T ^ 2 :=
+  pow_pos (trefoil_topological_mass_pos hm T rho) 2
 
 /-- **Theorem (conditional on `TrefoilElectronMassConj`).**
 
     The trefoil mass times its crossing count is positive, combining the
     conditional mass positivity with the unconditional crossing count. -/
 -- Ref: [leitner2026] quantum-observable-universe/observations/three-calibration-inputs-context.ts
-theorem trefoil_mass_times_crossings_pos [TrefoilElectronMassConj T rho] :
-    0 < categoricalMassMeV rho m_e_cat_unit T
+theorem trefoil_mass_times_crossings_pos [TrefoilElectronMassConj m T rho] :
+    0 < categoricalMassMeV m rho m_e_cat_unit T
         * (QOU.KnotTheory.trefoil.crossingCount : ℝ) := by
-  apply mul_pos (trefoil_topological_mass_pos T rho)
+  apply mul_pos (trefoil_topological_mass_pos hm T rho)
   exact_mod_cast trefoil_crossing_count_pos
 
 end QOU.Interactions.TrefoilCanonicalMassUnit

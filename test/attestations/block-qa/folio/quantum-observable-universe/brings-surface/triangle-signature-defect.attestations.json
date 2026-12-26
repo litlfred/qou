@@ -1,0 +1,80 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/triangle-signature-defect",
+    "path": "folio/quantum-observable-universe/brings-surface/triangle-signature-defect"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68ca2b90e218",
+          "ts": "d3d512945e43",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Statement (i)-(v) match triangle_defect_statement exactly; proof follows the Lean case split. Context paragraph misattributes a genus-4 table to broughton1991.",
+        "notes": "Sentence 'The triple (2,4,5) is the signature of Bring's surface in Broughton's table of genus-4 actions [@broughton1991]' is miscited: Broughton 1991 (JPAA 69) classifies actions in genus 2 and 3 only. Fix: cite Kimura 2003 (J. Algebra, DOI 10.1016/S0021-8693(03)00138-8) or Bogopolski 1997 for the genus-4 table, adding the reference JSON; or drop the table claim and say (2,4,5) is the signature of S5 on Bring's surface per prop:genus-four-large-actions (ii)."
+      },
+      {
+        "field_hash": {
+          "md": "a5f0e8e734dd",
+          "ts": "771d08026406",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "(i)-(v) match triangle_defect_statement clause by clause (defectNum over Z, same iff/equality forms); context cites hurwitz1892/farkas-kra §V.1; proof follows Lean split (p=2 closed forms, p>=3 shift, (iii)/(iv) via (v))"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "68ca2b90e218",
+          "ts": "d3d512945e43",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Verified with sympy: delta(2,q,r)=(q-2)(r-2)-4; shifted p>=3 expansion; 20d-8r=32c; 20d-2qr=18bc+50b+50c+50; 20d-pqr=19abc+...+24; 42d-6r=36(r-7); 24d-6r=18(r-8). Case logic of (i),(ii) and (iii)-(v) complete."
+      },
+      {
+        "field_hash": {
+          "md": "a5f0e8e734dd",
+          "ts": "771d08026406",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Checked all identities by hand: delta(2,q,r)=(q-2)(r-2)-4, delta(2,3,r)=r-6, 32c, 18bc+50b+50c+50, 36(r-7), 18(r-8); p>=3 expansions match Lean ring identities"
+      }
+    ]
+  }
+}

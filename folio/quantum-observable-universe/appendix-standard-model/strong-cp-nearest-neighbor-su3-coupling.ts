@@ -9,13 +9,18 @@ export default identification({
   },
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3",
+    "conj:per-generation-z5-charge",
     "def:gauge-action-groupoid",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",
   ],
   cites: [
     "ellis-gaillard1979",
-    "vafa-witten1984",
+    "nelson1984-naturally-weak-cp",
+    "barr1984-strong-cp-without-pq",
+    "branco-lavoura-mota1989-nni",
+    "teranishi1986-invariants-matrices",
+    "khriplovich-vainshtein1994-theta-jarlskog",
     "jarlskog1985",
   ],
   tags: [

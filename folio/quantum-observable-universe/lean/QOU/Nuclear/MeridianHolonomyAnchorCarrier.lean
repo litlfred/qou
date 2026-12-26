@@ -97,8 +97,8 @@ theorem sensitivity_sq {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
   have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq.isUnit
   have hodd2 : (barOdd q) ^ 2 ≠ 0 := pow_ne_zero 2 hodd
-  field_simp
-  linear_combination hhyp
+  rw [div_pow, div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination ((barOdd q) ^ 2)⁻¹ * hhyp + mul_inv_cancel₀ hodd2
 
 /-- **A large deformation-magnitude amplification forces the compact locus.**
 Over `ℝ`: if the amplification `ρ = |barEven q / barOdd q|` reaches a threshold

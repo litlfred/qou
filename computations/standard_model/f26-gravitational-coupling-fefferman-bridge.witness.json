@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:29:01.207606+00:00",
-  "commitSha": "8061a9a65762237d22bb34207bd65be50ec229dd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:00:46.977878+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 174,
+  "durationMs": 16,
   "computation": "f26-gravitational-coupling-fefferman-bridge",
   "scriptFile": "f26_gravitational_coupling_fefferman_bridge_probe.py",
-  "scriptHash": "1cd676d1dbbf",
+  "scriptHash": "a64b779bc221",
   "scriptCommitSha": "8061a9a65762237d22bb34207bd65be50ec229dd",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -120,7 +120,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 400,
-      "elapsed_ms": 206,
+      "elapsed_ms": 35,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F26GravitationalCouplingFeffermanBridge.lean"
     },
     "sympy_stage_t2_verification": {
@@ -364,6 +364,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) in the M_4C(k=7), M_R(k=14) hierarchy chain; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

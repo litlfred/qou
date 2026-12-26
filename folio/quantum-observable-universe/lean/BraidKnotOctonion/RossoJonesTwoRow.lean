@@ -4,8 +4,8 @@ import BraidKnotOctonion.RossoJonesMiddle
 /-!
 # Part (i) of the Rosso–Jones inner product: the two-row split of the quantum trace
 
-On `V^{⊗r}`, `V = R²`, `r = n + 1`, the quantum trace `tr(W X)` of every weight-preserving `X`
-that commutes with the raising operator `E` splits over the standard modules
+On `V^{⊗r}`, `V = R²`, `r = n + 1`, the quantum trace `tr(W X)` (`qtrE q X`) of every
+weight-preserving operator `X` that commutes with the raising operator `E` splits over the standard modules
 `W_{r,j} = ker E ∩ V_{r−j}`, `2j ≤ r`, with weight `q^r [r − 2j + 1]_q`:
 
 `tr(W X) = Σ_{2j ≤ r} q^r [r − 2j + 1]_q · tr(X | W_{r,j})`.
@@ -40,33 +40,16 @@ theorem sum_Icc_sq_pow (hq : IsUnit q) (j : ℕ) :
     ring
 
 
-/-- **The two-row split of the quantum trace** (`r = n + 1`). For every weight-preserving `X`
-commuting with `E`, `tr(W X) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(X | W_{r,j})`. -/
-theorem trace_W_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
-    (hc : X * Em q n = Em q n * X) :
-    Matrix.trace (W q (n + 1) * X)
-      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
-          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) * trK q X hX hc (n + 1 - j) := by
-  rw [trace_W_eq_sum_T]
-  rw [Finset.sum_congr rfl fun m hm => by
-    rw [T_eq_trace_blk, trace_split hq hqn hX hc m (by simpa [Nat.lt_succ_iff] using hm),
-      Finset.mul_sum]]
-  simp only [Finset.sum_mul]
-  refine Finset.sum_comm' fun m j => ?_
-  simp only [Finset.mem_range, Finset.mem_Icc, Nat.lt_succ_iff, le_min_iff]
-  omega
-
 /-- **Part (i) in the tensor model.** The weight of the standard module `W_{r,j}` in the quantum
 trace is `q^r [r − 2j + 1]_q`, the quantum dimension of the two-row class `(r − j, j)` up to the
 factor `q^r`; classes with more than two rows do not occur. -/
-theorem trace_W_split_qdim {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
-    {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜} (hX : WP X)
-    (hc : X * Em q n = Em q n * X) :
-    Matrix.trace (W q (n + 1) * X)
+theorem qtrE_split_qdim {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    {X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)} (hX : WPE X)
+    (hc : X * EmE q n = EmE q n * X) :
+    qtrE q X
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
-          q ^ (n + 1) * qn q (n + 1 - 2 * j + 1) * trK q X hX hc (n + 1 - j) := by
-  rw [trace_W_split hq hqn hX hc]
+          q ^ (n + 1) * qn q (n + 1 - 2 * j + 1) * trKE q X hX hc (n + 1 - j) := by
+  rw [qtrE_split hq hqn hX hc]
   refine Finset.sum_congr rfl fun j hj => ?_
   have hj' : 2 * j ≤ n + 1 := by
     have := Finset.mem_range.mp hj; omega
@@ -75,21 +58,22 @@ theorem trace_W_split_qdim {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegul
     ← hk]
 
 /-- **`prop:rj-canonical-inner-product` for general `r = n + 1`, in the tensor model.**
-(i) The quantum trace splits over the two-row standard modules `W_{r,j}` with weight
-`q^r [r − 2j + 1]_q`. (iii) For `gcd(r, s) = 1`, the Rosso–Jones formula for the torus knot
-`T(r, s)`. The Markov form of (iii), for every Markov trace with `z = q^2/[2]_q`, is
+(i) The quantum trace `qtrE q X = tr(W X)` splits over the two-row standard modules `W_{r,j}`
+with weight `q^r [r − 2j + 1]_q`. (iii) For `gcd(r, s) = 1`, the Rosso–Jones formula for the
+torus knot `T(r, s)`. The Markov form of (iii), for every Markov trace with `z = q^2/[2]_q`, is
 `QOU.Archimedean.RossoJonesGeneral.markov_rossoJones`. -/
-theorem rj_canonical_inner_product_general {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) :
-    (∀ (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) 𝕜) (hX : WP X)
-        (hc : X * Em q n = Em q n * X),
-        Matrix.trace (W q (n + 1) * X)
+theorem rj_canonical_inner_product_general {q : 𝕜} (hq : IsUnit q) {n : ℕ}
+    (hqn : QIntRegular q (n + 1)) :
+    (∀ (X : Module.End 𝕜 ((Fin (n + 1) → Fin 2) → 𝕜)) (hX : WPE X)
+        (hc : X * EmE q n = EmE q n * X),
+        qtrE q X
           = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
-              q ^ (n + 1) * qn q (n + 1 - 2 * j + 1) * trK q X hX hc (n + 1 - j)) ∧
+              q ^ (n + 1) * qn q (n + 1 - 2 * j + 1) * trKE q X hX hc (n + 1 - j)) ∧
     (∀ p : ℕ, Nat.Coprime (n + 1) p →
-        q ^ (2 * p) * Matrix.trace (W q (n + 1) * gam q n ^ p)
+        q ^ (2 * p) * qtrE q (gamE q n ^ p)
           = (∑ m ∈ Finset.range (n + 2), (q ^ 2) ^ m) * q ^ (p * (n + 2))
             - (∑ m ∈ Finset.Ioo 0 (n + 1), (q ^ 2) ^ m) * q ^ (p * n)) :=
-  ⟨fun _ hX hc => trace_W_split_qdim hq hqn hX hc,
-    fun p hcop => rossoJones_of_coprime hq n p hcop⟩
+  ⟨fun _ hX hc => qtrE_split_qdim hq hqn hX hc,
+    fun p hcop => by rw [qtrE_gamE_pow]; exact rossoJones_of_coprime hq n p hcop⟩
 
 end QOU.Archimedean.SchurWeylTrace

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:38:41.973743+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-25T17:34:33.627881+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_7_defects_zero",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 15,
   "computation": "n47-fcc-two-pion-and-touching-bag",
   "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
-  "scriptHash": "faacd23eb222",
-  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "scriptHash": "ea6e6313f0f5",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -101,7 +101,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -148,8 +149,7 @@
       "rM_p_qou_fm_from_cloudy_bag": "0.8498294985311660961962018548997427819306002974554815055255345737855661157689095238928",
       "f_pi_qou_MeV_from_hbar_q_Mp": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
       "g_rho_KSRF1_from_vmd_bridge": "5.896713963699842782689525185619842239760420885436157633230707335569706854149347223106",
-      "g_A_borromean_m3": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000",
-      "delta_G_MEC_F20": "0.1328625614497622202826698598167160198343440221010252464271291611047671250776985548280"
+      "g_A_borromean_m3": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000"
     },
     "mechanismA_touching_borromean_cloudy_bag_85dps": {
       "mit_1s12_eigenvalue_x0": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
@@ -181,13 +181,9 @@
       "f_piNN_sq_over_4pi_qou": "0.07182560404338773162349028338635545601567027986884634929557781939156336717710115595218",
       "TF_fermi_kinetic_at_N47_MeV": "21.02812376891731071740781211574044341350934629498816315609886589186080233970834305736",
       "nn_pair_ksrf1_ope_u_star": "1.576429137127048506094504612033439009742237147039391445070017417519788065302114934455",
-      "nn_pair_ksrf1_f20_ope_u_star": "1.547888723676691379224690642532156272358271343799866324761270406148430248310114071294",
       "fcc_4shell_static_ksrf1_ope_u_star": "1.420818793264501932959330092506074202983613338970671879287795888412348996152528469886",
       "fcc_4shell_static_ksrf1_ope_E_MeV": "-12.058844108818374642",
-      "fcc_4shell_static_ksrf1_f20_u_star": "1.390343651776898941624670873996029148819862871578384533875488155580737019362412746016",
-      "fcc_4shell_static_ksrf1_f20_E_MeV": "-14.476719046141844119",
       "fcc_200shell_static_ksrf1_ope_u_star": "1.270503248297172275950986900297296347393907555708711973899141479570018930577804282073",
-      "fcc_200shell_static_ksrf1_f20_u_star": "1.231755824562688526777038502693936151301090065864361995987792893011302335737882380992",
       "fcc_4shell_plus_TF_1x_OPE_bound": false,
       "fcc_4shell_plus_TF_3x_OPE_u_star": "1.2410714051189780136",
       "fcc_4shell_plus_TF_3x_OPE_E_MeV": "-28.314411236252001413",
@@ -210,7 +206,7 @@
     "honest_n47_verdict": {
       "status": "NARROWED_AND_STRUCTURALLY_EXPLAINED_NOT_UNCONDITIONALLY_RETIRED",
       "mechanismA_finding": "Non-circular QOU Borromean MIT/Cloudy-Bag touching diameter lands at 2 R_bag^MIT(R_Bor) / bar_lambda_pi = 1.49652 (-0.232% vs 3/2, 99.31% of Kepler FCC close-packing), tightly bracketed above by uniform-sphere R_4 (1.5363) and rE_p (1.5437).",
-      "mechanismB_finding": "Strictly non-circular QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between NN pair (1.5764, F20 1.5479) and 4-shell FCC static (1.4208, F20 1.3903, E = -12.1 to -14.5 MeV). Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) is 96.72% converged by shell 4.",
+      "mechanismB_finding": "Strictly non-circular QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between NN pair (1.5764) and 4-shell FCC static (1.4208, E = -12.1 MeV) pure-OPE arms. The former F20-dressed arms (CODATA-required delta_G) were removed by tier-1 remedy #2 (2026-12-25). Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) is 96.72% converged by shell 4.",
       "mechanismC_finding": "Exact two-pion scalar-isoscalar threshold range a_{2pi} = bar_lambda_pi / 2 combined with the exact regular K_4 simplex aspect ratio R_circ / r_in = 3 structurally explains d = 3 a_{2pi} = (3/2) bar_lambda_pi.",
       "what_remains_conditional": "Exact rational 3/2 is NOT claimed unconditionally derived: Mechanism A depends on the MIT 1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B spans a ~5% hadronic coupling band, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a structural postulate connecting N48 simplex geometry to the two-pion threshold."
     },

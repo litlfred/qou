@@ -79,34 +79,43 @@ theorem deltaS_eq (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) :
     deltaS q = sc (hh q ^ 2 / 2) - (hh q / 2) • (S1 q + S2 q) := by
   unfold deltaS Bn Bp sc S1 S2
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp; field_simp; ring
+  · simp; simp only [div_eq_mul_inv, hh, QStep.stepTwo, b2]
+    linear_combination q * (q - q⁻¹) * mul_inv_cancel₀ h2
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.vecMul, dotProduct] <;>
-      field_simp <;> ring
-  · simp; field_simp; ring
+      (try simp only [div_eq_mul_inv, hh, QStep.stepTwo]) <;>
+      first | ring1 |
+        linear_combination (q ^ 2 - q * q⁻¹) * mul_inv_cancel₀ h2 |
+        linear_combination (q - q⁻¹) * mul_inv_cancel₀ h2 |
+        linear_combination (q⁻¹ ^ 2 - q * q⁻¹) * mul_inv_cancel₀ h2 |
+        linear_combination (q * q⁻¹ - q ^ 2) * mul_inv_cancel₀ h2 |
+        linear_combination (q⁻¹ - q) * mul_inv_cancel₀ h2 |
+        linear_combination (q * q⁻¹ - q⁻¹ ^ 2) * mul_inv_cancel₀ h2
+  · simp; simp only [div_eq_mul_inv, hh, QStep.stepTwo, b2]
+    linear_combination -q⁻¹ * (q - q⁻¹) * mul_inv_cancel₀ h2
 
 /-- The trivial-block value is `−h[2]/2`. -/
 theorem deltaS_trivial (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) :
     (deltaS q).1 = -(hh q * b2 q / 2) := by
   rw [deltaS_eq h2 hq]
   simp [sc, S1, S2, hh, b2]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, hh, QStep.stepTwo, b2]
+  ring1
 
 /-- The sign block sees minus the trivial block. -/
 theorem deltaS_sign (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) : (deltaS q).2.2 = -(deltaS q).1 := by
   rw [deltaS_eq h2 hq]
   simp [sc, S1, S2, hh]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, hh, QStep.stepTwo, b2]
+  ring1
 
 /-- The standard block does not see `Δ_S`: `χ₍₂,₁₎(Δ_S) = 0`. -/
 theorem chi21_deltaS (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) : trace (deltaS q).2.1 = 0 := by
   rw [deltaS_eq h2 hq]
   simp [sc, S1, S2, hh, trace_fin_two]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, hh, QStep.stepTwo, b2]
+  ring1
 
 /-- **Every block-weighted trace on `Δ_S`.** -/
 theorem tau_deltaS (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (y3 y21 y111 : K) :
@@ -117,21 +126,13 @@ theorem tau_deltaS (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (y3 y21 y111 : K) :
 
 theorem tau_J1 (hq : q ≠ 0) (hq2 : b2 q ≠ 0) (y3 y21 y111 : K) :
     tau y3 y21 y111 (J1 q) = y3 - y111 := by
-  have hb : 1 + q ^ 2 ≠ 0 := by
-    intro h; apply hq2; unfold b2; field_simp; linear_combination h
   simp [tau, J1, sc, S1, hh, b2, trace_fin_two]
-  field_simp
-  have hx : (1 + q ^ 2)⁻¹ * (1 + q ^ 2) = 1 := inv_mul_cancel₀ hb
-  linear_combination (y3 - y111) * hx
+  linear_combination (y3 - y111) * (mul_inv_cancel₀ hq2 : (q + q⁻¹) * (q + q⁻¹)⁻¹ = 1)
 
 theorem tau_J2 (hq : q ≠ 0) (hq2 : b2 q ≠ 0) (y3 y21 y111 : K) :
     tau y3 y21 y111 (J2 q) = y3 - y111 := by
-  have hb : 1 + q ^ 2 ≠ 0 := by
-    intro h; apply hq2; unfold b2; field_simp; linear_combination h
   simp [tau, J2, sc, S2, hh, b2, trace_fin_two]
-  field_simp
-  have hx : (1 + q ^ 2)⁻¹ * (1 + q ^ 2) = 1 := inv_mul_cancel₀ hb
-  linear_combination (y3 - y111) * hx
+  linear_combination (y3 - y111) * (mul_inv_cancel₀ hq2 : (q + q⁻¹) * (q + q⁻¹)⁻¹ = 1)
 
 /-- **The reduction.** On `Δ_S` a trace enters only through its chirality expectation
 `τ(J) = τ(P_L) − τ(P_R)`. -/
@@ -154,7 +155,8 @@ theorem tau_deltaS_conventionD (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) :
 /-- The convention-D weights are normalised: `y₃ + 2y₂₁ = 1`. -/
 theorem conventionD_normalised (hq2' : q ^ 2 + 1 ≠ 0) :
     (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 + 2 * (q ^ 2 / (q ^ 2 + 1) ^ 2) = 1 := by
-  field_simp; ring
+  simp only [div_eq_mul_inv]
+  linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq2')
 
 end Field
 

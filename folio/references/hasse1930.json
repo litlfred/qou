@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hasse1930",
+  "type": "article-journal",
+  "title": "Ein Summierungsverfahren für die Riemannsche ζ-Reihe",
+  "author": [
+    {
+      "family": "Hasse",
+      "given": "Helmut"
+    }
+  ],
+  "container-title": "Mathematische Zeitschrift",
+  "issued": {
+    "date-parts": [
+      [
+        1930
+      ]
+    ]
+  },
+  "volume": "32",
+  "page": "456-464",
+  "DOI": "10.1007/BF01194645"
+}
