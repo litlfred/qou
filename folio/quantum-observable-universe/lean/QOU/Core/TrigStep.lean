@@ -170,7 +170,7 @@ theorem abs_T_sub_le (e : ℕ) {x y X : ℚ} (hx : |x| ≤ X) (hy : |y| ≤ X) (
     |T e n y - T e n x| ≤ expRate X 0 * |y - x| := by
   have hX : 0 ≤ X := (abs_nonneg x).trans hx
   set Δ : ℕ → ℚ := fun j => |γ.dpow j y - γ.dpow j x|
-  have hΔ0 : Δ 0 = 0 := by simp [Δ, γ.dpow_zero Submodule.mem_top]
+  have hΔ0 : Δ 0 = 0 := by simp [Δ, γ.dpow_zero trivial]
   rw [T, T, ← sum_sub_distrib]
   calc |∑ k ∈ range n, ((-1) ^ k * γ.dpow (2 * k + e) y - (-1) ^ k * γ.dpow (2 * k + e) x)|
       ≤ ∑ k ∈ range n, Δ (2 * k + e) := by
@@ -289,7 +289,7 @@ theorem dpow_neg (k : ℕ) (y : ℚ) : γ.dpow k (-y) = (-1) ^ k * γ.dpow k y :
 theorem cos_stage_anti {a b X : ℚ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ X) (hX : X ^ 2 ≤ 6)
     (n : ℕ) : T 0 (2 * n + 1) b ≤ T 0 (2 * n + 1) a := by
   induction n with
-  | zero => simp [T, γ.dpow_zero Submodule.mem_top]
+  | zero => simp [T, γ.dpow_zero trivial]
   | succ n ih =>
     have e : ∀ y, T 0 (2 * (n + 1) + 1) y
         = T 0 (2 * n + 1) y - (γ.dpow (4 * n + 2) y - γ.dpow (4 * n + 2 + 2) y) := fun y => by
