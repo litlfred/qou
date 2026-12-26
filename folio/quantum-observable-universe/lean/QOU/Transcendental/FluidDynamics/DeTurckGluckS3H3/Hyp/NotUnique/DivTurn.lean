@@ -36,7 +36,7 @@ lemma div_turn (x : H3) : div turnField x = 0 := by
     have h5 : HasDerivAt (fun s => (!₂[-hy (x * flow a s) 1, hy (x * flow a s) 0, 0] : T3)) !₂[-dhy x (bas a) 1, dhy x (bas a) 0, 0] 0 := by
       refine hasDerivAt_coords fun i => ?_
       fin_cases i
-      · simpa using (h2 1).neg
+      · first | simpa using (h2 1).fun_neg | simpa using (h2 1).neg
       · simpa using h2 0
       · simpa using hasDerivAt_const (0 : ℝ) (0 : ℝ)
     have h6 := h4.smul h5

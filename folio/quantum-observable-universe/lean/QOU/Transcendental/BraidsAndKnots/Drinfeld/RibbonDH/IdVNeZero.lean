@@ -29,8 +29,12 @@ omit hc in
 theorem id_V_ne_zero : 𝟙 (Vd Ψ c) ≠ 0 := by
   intro h
   have := congrArg Subtype.val h
-  rw [id_val, zero_val] at this
-  exact one_ne_zero this
+  erw [id_val, zero_val] at this
+  have h2 := congrFun (congrFun this default) default
+  first
+    | (simp only [Matrix.one_apply, if_pos rfl, Matrix.zero_apply] at h2; exact one_ne_zero h2)
+    | (unfold Vd at h2; erw [Matrix.one_apply_eq] at h2; exact one_ne_zero h2)
+    | (simp at h2)
 end Dimension
 end QOU.KZ.Drinfeld
 end
