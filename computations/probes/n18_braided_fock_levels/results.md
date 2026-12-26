@@ -36,11 +36,28 @@ the sense that distinct levels exchange by a scalar flip: a diagonal braiding be
 the subset basis. This is what "the cost of a set of levels is one function of their joint factor" uses.
 The premise is not supplied by the braiding of the module the levels belong to.
 
+## The Verma case (addendum, preregistered in commit 1d8602980f before it ran)
+
+The paper's slot levels are the weights K_m = q^{−(2m+1)} of the Verma module M(−1), which is simple and
+infinite. `n18_verma_fock_probe.py` computes Λ_σ(M(−1)) by degree k and depth d (the sum of the level
+indices), exactly for every depth up to N = 12; output in `n18-verma-fock.raw.json`, 13 s.
+
+| k | braided dim by depth d = 0..12 | classical (k-sets of distinct levels) |
+|---|---|---|
+| 2 | 0 1 1 2 2 3 3 4 4 5 5 6 6 | the same |
+| 3 | all 0 | 0 0 0 1 1 2 3 4 5 7 8 10 12 |
+| 4 | all 0 | 0 0 0 0 0 0 1 1 2 3 5 6 9 |
+
+The same at q = 2 and q = 3. **P5 holds; P6 holds and is stronger than predicted:** up to depth 12,
+Λ³_σ and Λ⁴_σ of the Verma slot vanish. With the module's own braiding, the braided exclusion algebra
+of the slot allows at most two occupied levels, while the joint factor ∏ (1 + x K_m) counts every set.
+So on the paper's own slot the factorisation needs a diagonal braiding between levels. The module
+braiding does not give it.
+
 ## Scope
 
-- Simple finite modules V_ℓ only. The slot levels of the paper are the weights K_m = q^{−(2m+1)} of a
-  Verma module, which is infinite. The probe does not decide the Verma case; it shows that the
-  factorisation cannot come from the module braiding in general.
+- Finite simple modules V_ℓ for ℓ ≤ 4, and the Verma module M(−1) to depth 12. That Λ³_σ(M(−1))
+  vanishes at every depth is observed to depth 12, not proved.
 - Λ_σ is the quadratic exclusion algebra of Berenstein and Zwicknagl. Its vanishing in degree ≥ 4 for
   ℓ ≥ 3 is their Main Theorem 2.34 (arXiv:math/0504155). The degree-3 dimensions (0 and 3) are new
   here as computed numbers, not claimed as new mathematics.
