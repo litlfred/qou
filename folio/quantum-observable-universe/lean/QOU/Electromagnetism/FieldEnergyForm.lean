@@ -213,9 +213,10 @@ theorem quartic_excluded (a b d : R)
     (h : ∀ k : Fin 5 → R, ∑ i, k i = 0 →
       a * (dot k k * dot k k) + b * dot k k ^ 2 + d * ∑ i, k i ^ 2 * k i ^ 2 = 0) :
     4 * d = 0 ∧ 8 * (a + b) = 0 := by
-  have h1 := h ![1, -1, 0, 0, 0] (by simp [Fin.sum_univ_five])
-  have h2 := h ![1, -1, 1, -1, 0] (by simp [Fin.sum_univ_five])
-  simp only [dot, Fin.sum_univ_five, Matrix.cons_val] at h1 h2
+  have h1 := h (fun i => if i = 0 then 1 else if i = 1 then -1 else 0) (by simp [Fin.sum_univ_five])
+  have h2 := h (fun i => if i = 4 then 0 else if i = 0 ∨ i = 2 then 1 else -1)
+    (by simp [Fin.sum_univ_five])
+  simp [dot, Fin.sum_univ_five] at h1 h2
   constructor
   · linear_combination 4 * h1 - h2
   · linear_combination h2 - 2 * h1
