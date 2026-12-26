@@ -2215,6 +2215,7 @@ import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
+import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
 import QOU.Confinement.ConfinementLPHomogeneity
