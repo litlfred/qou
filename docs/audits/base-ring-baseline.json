@@ -1358,7 +1358,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/StokesAmplitudeE.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "QOU/Nuclear/StokesSymmetryConstant.lean": {
    "field-class": 1
