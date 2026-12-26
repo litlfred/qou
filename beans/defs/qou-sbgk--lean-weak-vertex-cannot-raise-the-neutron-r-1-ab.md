@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-22T22:28:45Z
+updated_at: 2026-12-26T12:00:00Z
 parent: qou-10v9
 ---
 
@@ -34,3 +34,10 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22 slice merged, claim released
 PR #17502 is on main: the counting bound for weak-vertex weight blocks.
 Still open: the per-word values and W* invariance.
+
+## 2026-12-26 — word recompute on main (thread "Finish mixing and electroweak PRs")
+Preregistered (7d8c1d9241), then exact probe `computations/probes/neutron_weak_vertex/` on branch
+`claude/sbgk-weak-vertex-count-bound-2026-12-19`, 6/6: control V³ matches main's fV3/rClosed;
+T(3,5)V³ → R(1) = 0 (agrees); V³ ⊗ spectator electron → 3/4, identical to V³ (bean's 3/32 NOT
+reproduced under main's functional; scope a). e⁻V³ and W* loop: no definition on main, still open.
+Counting lemma already on main via #17502; this branch now adds only the probe folder. PR waits on owner card.
