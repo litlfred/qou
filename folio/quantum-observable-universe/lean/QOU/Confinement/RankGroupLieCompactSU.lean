@@ -268,17 +268,13 @@ noncomputable def baseChangeEquiv (hω0 : ω ≠ 0) (h2 : (2 : L) ≠ 0) :
 omit hσ in
 include hspan in
 theorem finite_of_span : Module.Finite K L := by
-  classical
-  refine ⟨⟨{1, ω}, ?_⟩⟩
-  rw [eq_top_iff]
-  intro z _
+  let f : (Fin 2 → K) →ₗ[K] L :=
+    (LinearMap.proj 0).smulRight (1 : L) + (LinearMap.proj 1).smulRight ω
+  refine Module.Finite.of_surjective f fun z => ?_
   obtain ⟨p, q, rfl⟩ := hspan z
-  rw [Finset.coe_insert, Finset.coe_singleton]
-  refine add_mem ?_ ?_
-  · rw [Algebra.algebraMap_eq_smul_one]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
-  · rw [← Algebra.smul_def]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
+  refine ⟨fun i => if i = 0 then p else q, ?_⟩
+  change p • (1 : L) + q • ω = _
+  rw [Algebra.smul_def, Algebra.smul_def, mul_one]
 
 include hω hspan in
 /-- **`rank 𝔰𝔲(V) = dim V − 1`** over an infinite field `K` with `2 ≠ 0`. -/
