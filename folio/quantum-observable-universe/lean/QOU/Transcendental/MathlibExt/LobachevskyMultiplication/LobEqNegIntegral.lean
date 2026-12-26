@@ -19,7 +19,7 @@ theorem Lob_eq_neg_integral (θ : ℝ) : Lob θ = -∫ u in (0 : ℝ)..θ, Real.
   let f : ℝ → ℝ := fun u => Real.log |2 * Real.sin u|
   have hf : Function.Periodic f Real.pi := fun u => by simp [f, Real.sin_add_pi, abs_mul]
   have hint : ∀ a b, IntervalIntegrable f MeasureTheory.volume a b := fun a b => by
-    refine intervalIntegrable_log_norm_meromorphicOn (f := fun u => 2 * Real.sin u)
+    refine MeromorphicOn.intervalIntegrable_log_norm (f := fun u => 2 * Real.sin u)
       fun u _ => ?_
     exact ((analyticAt_const).mul Real.analyticAt_sin).meromorphicAt
   have hbase : ∀ x, 0 ≤ x → x ≤ Real.pi → Lob x = -∫ u in (0 : ℝ)..x, f u := fun x h0 h1 => by

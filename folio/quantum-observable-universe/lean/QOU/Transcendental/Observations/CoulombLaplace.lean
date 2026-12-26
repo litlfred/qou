@@ -63,12 +63,12 @@ theorem eq_zero_of_laplace (hb : 0 ≤ b) (hΛ : 0 ≤ Λ)
       refine extend (fun z hz => ?_) fun q hq => h1 q hq
       have hz' : z + ω * Complex.I ∈ H := by
         show 0 < (z + ω * Complex.I).re
-        simpa using hz
+        simpa using (show 0 < z.re from hz)
       exact (analytic_F u ℓ _ hz').comp_of_eq (by fun_prop) rfl
     intro z hz
     have := h2 (z - ω * Complex.I) (by
       show 0 < (z - ω * Complex.I).re
-      simpa using hz)
+      simpa using (show 0 < z.re from hz))
     simpa using this
 
 end QOU.Transcendental.Observations.CoulombLaplace

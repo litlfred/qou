@@ -237,7 +237,7 @@ noncomputable def surface {L : PolygonalLink ℝ (Fin 3 → ℝ)}
   fan v i j hi hj := by
     have e : ∀ {t} {v : {x // x ∈ Q.vts}}, (∃ k, Q.tri t k = v) ↔ ∃ k, Q.P t k = v.1 := fun {t v} =>
       exists_congr fun k => ⟨congrArg Subtype.val, fun h => Subtype.ext h⟩
-    refine Relation.ReflTransGen.mono (fun a b h => ?_) (hfan v.1 i j (e.1 hi) (e.1 hj))
+    refine Relation.ReflTransGen.mono (fun a b h => ?_) _ _ (hfan v.1 i j (e.1 hi) (e.1 hj))
     obtain ⟨w, h1, h2, ⟨k, rfl⟩, h4, h5⟩ := h
     exact ⟨Q.tri a k, fun h => h1 (congrArg Subtype.val h), e.2 h2, ⟨k, rfl⟩, e.2 h4, e.2 h5⟩
   boundary := by

@@ -55,7 +55,7 @@ theorem exists_places_frob (hA : ¬ (⊥ : Ideal A).IsMaximal) (Ps : Finset (Ide
         haveI := hQ
         have h := (under_of_isFrobAt (A := A) ((isFrobAt_iff_on (Fintype.card k) σ ⊥).2 hF)).1
         have hinjAB : Function.Injective (algebraMap A B) :=
-          NoZeroSMulDivisors.iff_algebraMap_injective.1 inferInstance
+          (faithfulSMul_iff_algebraMap_injective A B).1 inferInstance
         rw [Ideal.under, Ideal.comap_bot_of_injective _ hinjAB] at h
         exact hA h
       exact ⟨⟨Q, hQ.isPrime, hne⟩, hF, rfl⟩

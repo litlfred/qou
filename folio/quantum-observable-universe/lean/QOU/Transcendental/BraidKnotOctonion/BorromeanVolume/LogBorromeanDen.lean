@@ -68,7 +68,7 @@ theorem log_borromeanDen {N l : ℕ} (hN : 1 ≤ N) (hsurv : N ≤ 2 * l + 1)
       intro h
       exact hsin (by linarith [h] : Real.sin (π * j / N) = 0))
   unfold borromeanDen
-  rw [Real.log_prod _ _ hfac]
+  rw [Real.log_prod hfac]
   -- split the erased window at N and mirror the upper half
   have hset : (Finset.Icc (l + 1) (2 * l + 1)).erase N
       = Finset.Icc (l + 1) (N - 1) ∪ Finset.Icc (N + 1) (2 * l + 1) := by

@@ -58,7 +58,7 @@ variable [IsDomain K]
 /-- **The standard products span on the whole group.** -/
 theorem good_univ [CharZero K] {ks : List ℕ} (hk : ∀ k ∈ ks, 0 < k ∧ k ≤ n + 1) :
     Good K ks (Set.univ : Set (Perm (Fin (n + 1)))) := by
-  haveI : Infinite K := CharZero.infinite K
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
   intro T hT
   have hk' : ∀ k ∈ ks, k ≤ n + 1 := fun k h => (hk k h).2
   -- the shape with sorted column lengths
@@ -232,7 +232,7 @@ theorem good_cell [CharZero K] {ks : List ℕ} (hk : ∀ k ∈ ks, 0 < k ∧ k �
     (w : Perm (Fin (n + 1))) {T : List (Finset (Fin (n + 1)))} (hT : HasShape ks T) :
     ∃ m : K, m ≠ 0 ∧ ∃ c : List (Finset (Fin (n + 1))) → K,
       Vanish (fun g => m * seqMinor T g - ∑ U ∈ std w ks, c U * seqMinor U g) w := by
-  haveI : Infinite K := CharZero.infinite K
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
   let hs := (List.range (n + 1)).map Nat.succ
   have hhs : ∀ h ∈ hs, 0 < h ∧ h ≤ n + 1 := fun h hh => by
     obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hh
