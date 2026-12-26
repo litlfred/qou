@@ -75,7 +75,7 @@ theorem expPoly_succ (m : ℕ) (p : ℚ[X]) :
 domain `ℚ[X]`. -/
 theorem derivative_dpow_succ (r : ℕ) (p : ℚ[X]) :
     derivative (dpQ.dpow (r + 1) p) = dpQ.dpow r p * derivative p := by
-  have hm : p ∈ (⊤ : Ideal ℚ[X]) := Submodule.mem_top
+  have hm : p ∈ (⊤ : Ideal ℚ[X]) := trivial
   have h1 := dpQ.factorial_mul_dpow_eq_pow (n := r + 1) hm
   have h0 := dpQ.factorial_mul_dpow_eq_pow (n := r) hm
   have hne : (((r + 1).factorial : ℕ) : ℚ[X]) ≠ 0 := by
@@ -88,7 +88,7 @@ theorem derivative_dpow_succ (r : ℕ) (p : ℚ[X]) :
 
 theorem derivative_expPoly_succ (m : ℕ) (p : ℚ[X]) :
     derivative (expPoly (m + 1) p) = derivative p * expPoly m p := by
-  have hm : p ∈ (⊤ : Ideal ℚ[X]) := Submodule.mem_top
+  have hm : p ∈ (⊤ : Ideal ℚ[X]) := trivial
   rw [expPoly_eq, sum_range_succ', derivative_add, derivative_sum, expPoly_eq, mul_sum,
     dpQ.dpow_zero hm, derivative_one, add_zero]
   refine sum_congr rfl fun r _ => ?_
@@ -117,7 +117,7 @@ theorem X_pow_dvd_expPoly_logPoly (M : ℕ) :
         derivative_X, zero_add]
     obtain ⟨g, hg⟩ : ∃ g, ℓ = X * g := ⟨_, logPoly_eq_X_mul _⟩
     have hdp : dpQ.dpow m ℓ = X ^ m * dpQ.dpow m g := by
-      rw [hg, dpQ.dpow_mul Submodule.mem_top]
+      rw [hg, dpQ.dpow_mul trivial]
     refine ⟨-(dpQ.dpow m g) - (-1) ^ (m + 1) * X * expPoly m ℓ, ?_⟩
     rw [hd', hd, expPoly_succ, mul_sub, ← mul_assoc, one_add_X_mul_derivative_logPoly, hdp]
     ring
