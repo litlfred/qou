@@ -195,6 +195,20 @@ does not fit the laws as they stand:
 **So the subtraction at `q = 1` is not derived.** What a derivation has to explain is now more precise: why the 12 units of
 the proton each lose one electron mass, while the single unit of the muon does not.
 
+### The commutator does not supply muon-minus-electron units
+
+With the handle at `q = 1` the law reads `12 (m_μ − m_e)`. One could hope that the differences come from the
+commutator `V³ = X Y X⁻¹ Y⁻¹`, `X = σ₀²`, `Y = σ₁²`. They do not, for reasons that need no computation.
+
+- *The words are wrong.* The Fox derivatives are `1 − XYX⁻¹` and `X − XYX⁻¹Y⁻¹`, which is two differences. The
+  second-order difference `(X − 1)(Y − 1)` is one, with terms `XY, X, Y, 1`. The closures of `X` and `Y` are a Hopf link and a
+  circle, `XY` closes to a connected sum of two Hopf links, and `XYX⁻¹` is conjugate to `Y`. All have volume zero. The only
+  hyperbolic term is `V³` itself, and the figure-eight never appears. So no term is a muon reading.
+- *The differences vanish where they are needed.* `V³ − 1 = ((X−1)(Y−1) − (Y−1)(X−1)) X⁻¹Y⁻¹`, which every trace sends to order
+  `h⁴` (result 3). At `q = 1` it is 0.
+- *The contrast with the muon is not there.* The muon relation is read on `V²`, which is not a full twist: its permutation is
+  a 3-cycle.
+
 ## The scored candidates
 
 Preregistered: 14 constant-free formulas, no free parameter, pass at 1 ppm, at the q₀ from the fine-structure
