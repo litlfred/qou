@@ -1,8 +1,7 @@
 ---
 # qou-m3ad
-$schema: bean/1.0.0
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-22T20:04:28Z
+updated_at: 2026-12-26T01:20:53Z
 parent: b9cj
 ---
 
@@ -263,3 +262,7 @@ Coordinator assignment (backup qou-r8nu). Session https://claude.ai/code/session
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22 (thread "Clear stalled milestone items, part 1"): read again, no change. Open research; missing input is still the region matrices M_R(x;q) for the six certified (-2,3,7) blocks.
+
+
+## 2026-12-26 — re-claimed (thread 'Build the q-Clifford spin lift on SU_q(2)', session https://claude.ai/code/session_0151ZZK1AQgPjHBPvrXKF3Ma)
+The 12-19 claim was reset on 12-22 after this session went quiet. Checked: git log origin/main since 2026-12-15 has no commit naming m3ad or x3iv. Next: the region matrices M_R(x;q) for the (-2,3,7) blocks, starting from GGM 2012.00062.
