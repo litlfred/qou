@@ -42,7 +42,7 @@ both multiplicities equal to $2$). On a Brunnian carrier $n_+ = n_-$ instead, co
 multiplicity to $0$ while the unsigned one is the full crossing count. So the two invariants agree
 for a Hopf-bonded pair and diverge from $A \geq 3$, where only the unsigned count is non-vanishing.
 
-**Bar-parity forces the assignment**
+**Why the assignment is forced — bar-parity**
 
 Under the bar-involution $q \mapsto q^{-1}$ the count (binding) channel is bar-odd, while the mass
 self-trace $\mathrm{lw} = \tfrac{1}{c+1}\sum_{\lambda \vdash c+1} \dim_q \lambda$ is bar-even —

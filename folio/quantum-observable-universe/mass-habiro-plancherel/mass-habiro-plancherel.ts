@@ -195,7 +195,6 @@ export default chapter({
       blocks: [
         "complex-volume-ladder-intro",
         "phi-b-unitary-bar-odd",
-        "phi-b-unitary-bar-odd-interpretation",
         "phi-b-unitary-bar-odd-proof",
         "q-beta-categorical-precision-ladder",
         "qbeta-toroidal-harmonics-basis",
@@ -337,7 +336,6 @@ export default chapter({
         "lp-duality-hypothesis-iff-bounded",
         "lp-duality-hypothesis-iff-bounded-proof",
         "confinement-nf-partial-proof",
-        "confinement-nf-pppnnn-atom-word",
         "confinement-nf-partial-proof-proof",
         "confinement-categorical",
         "eigenbasis-structural-lemmas",
