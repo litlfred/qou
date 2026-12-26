@@ -35,6 +35,7 @@ export default remark({
     "deconfinement",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\" on \"How should the paper treat the heavy second doublet H₂?\". Basis: docs/audits/2026-12-26-h2-second-doublet.md (H₂ = the H₃(q) (2,1)-hook idempotent, Lean QOU.StandardModel.Sm36HookIdempotent row28_hook; no carrier word; k_H = 2 selected against data, as in docs/audits/2026-12-17-stage-t2-fit-audit.md). Wording only: no number, statement, label or Lean changed. The k_H = 0 endpoint is now labelled a scan point with two doublets at M_Z, outside the one-doublet electroweak sector, not claimed; the k_H = 2 rung is labelled selected against this comparison, not derived. This qualifies the \"selected = 'none'\" of the note below. Former wording: \"the pure two-doublet endpoint ($k_H = 0$: $\\overline{m}_b\" and \"$M_{H_2} \\approx 1.691\\;\\mathrm{TeV}$ at $k_H = 2$)\"." },
     {
       kind: "status",
       date: "2026-12-09",

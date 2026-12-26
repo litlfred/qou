@@ -25,6 +25,7 @@ export default conjecture({
     "deconfinement",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\" on \"How should the paper treat the heavy second doublet H₂?\". Basis: docs/audits/2026-12-26-h2-second-doublet.md (H₂ = the H₃(q) (2,1)-hook idempotent, Lean QOU.StandardModel.Sm36HookIdempotent row28_hook; no carrier word; k_H = 2 selected against data, as in docs/audits/2026-12-17-stage-t2-fit-audit.md). Wording only: no number, statement, label or Lean changed. Item 2 now names the second doublet H₂ as a non-carrier Hecke (2,1)-hook state of H₃(q) in the ultraviolet threshold sector rather than an electroweak torus-link carrier. Former wording: \"the second Higgs doublet decouples at an integer Sweedler rung\". The conjecture's statement of k_H as a conditional hypothesis is unchanged." },
     {
       kind: "status",
       date: "2026-12-09",

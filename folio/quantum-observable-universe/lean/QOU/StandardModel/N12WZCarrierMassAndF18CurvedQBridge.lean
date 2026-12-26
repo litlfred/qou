@@ -53,8 +53,11 @@ open structural frontiers on `N12` and `F18(d > 4)`:
    - Exact Glashow–Weinberg Type-II NFC tree-level `ΔF = 2` vanishing (`C_2^{ij} = C_4^{ij} = 0`),
      `tan β`-independence of `(-ζ_u ζ_d) = 1` in `b → sγ`, and strict Sweedler-rung separation
      `16 (M_{H_2}^{(1)})² < (M_{H_2}^{(2)})²` and `256 (M_{H_2}^{(1)})⁴ < (M_{H_2}^{(2)})⁴`
-     for all `0 < q² - 1 ≤ 1/4` (explaining why `k_H = 2` [`~1.691 TeV`] clears Type-II `b → sγ`
-     while `k_H = 1` [`~392 GeV`] is excluded).
+     for all `0 < q² - 1 ≤ 1/4`. The theorem proves only this separation. Reading it as
+     `k_H = 2` [`~1.691 TeV`] clearing Type-II `b → sγ` while `k_H = 1` [`~392 GeV`] is excluded
+     uses a measured bound: the rung `k_H = 2` is selected against data, not derived, and enters
+     here only as the hypothesis `s_0^2 * M_H2 = M_Z`. `H_2` is a non-carrier Hecke `(2,1)`-hook
+     state of `H_3(q)` in the ultraviolet threshold sector, not an electroweak torus-link carrier.
 -/
 
 set_option autoImplicit false
@@ -691,7 +694,10 @@ Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
 2. For QOU's Sweedler rungs `s_0 * M_H2_1 = M_Z` and `s_0^2 * M_H2_2 = M_Z` across `0 < s_0 ≤ 1/4`
    (`4 * s_0 ≤ 1`, containing `s_0 = q_0² - 1 ≈ 0.23205`):
    - `16 * M_H2_1² ≤ M_H2_2²` (strict `<` when `4 * s_0 < 1`, actual `18.57×`),
-   - `256 * M_H2_1⁴ ≤ M_H2_2⁴` (strict `<` when `4 * s_0 < 1`, actual `344.87×` rate separation!). -/
+   - `256 * M_H2_1⁴ ≤ M_H2_2⁴` (strict `<` when `4 * s_0 < 1`, actual `344.87×` rate separation!).
+The rungs enter only as hypotheses; which rung `H_2` sits on is not decided here. The rung
+`k_H = 2` is selected against measured data (the Type-II `b → sγ` bound and the `m̄_b`
+comparison), not derived. -/
 theorem f18_h2_nfc_delta_f2_and_sweedler_rung_separation {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (M2 MZ s0 MH1 MH2 Gij Gji C2 C4 zu zd : R)

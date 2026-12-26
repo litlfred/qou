@@ -51,5 +51,11 @@ export default identification({
       body:
         "Bean qou-mr0u: the four single-period candidates are excluded at one loop if colour joins at M_U. Proved over an ordered commutative ring in `QOU/StandardModel/ThresholdPeriodBound.lean` (`colour_period_identity`, `period_lower_bound`, `period_excluded`; slopes `sm_colour_slope`, `lr_colour_slope`); numbers in `computations/standard_model/unification-period-lower-bound.witness.json`. Owner card 2026-12-26 \"Yes, also update the paper\". Audit `docs/audits/2026-12-26-unification-period-lower-bound.md`.",
     },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Follow-up to bean qou-mr0u: the bound also covers a Pati-Salam stage for the listed contents (slopes `ps_colour_slope_reduction`, `ps_colour_slope` in `QOU/StandardModel/ThresholdPeriodBound.lean`; `patiSalam_scale_fixed` for direct breaking). Owner card 2026-12-26 \"Yes, Lean, audit and paper remark\". Audit `docs/audits/2026-12-26-pati-salam-stage.md`.",
+    },
   ],
 });

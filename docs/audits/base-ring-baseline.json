@@ -1147,10 +1147,10 @@
    "field-class": 1
   },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
    "field-class": 1
@@ -1330,7 +1330,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/StokesAmplitudeE.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/StokesSymmetryConstant.lean": {
    "field-class": 1
