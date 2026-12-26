@@ -164,20 +164,59 @@ theorem unitMod_s2_mul_s2inv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     unitModS2 q * unitModS2inv q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [unitModS2, unitModS2inv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-    field_simp <;> ring
+    (simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (first
+      | ring1
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq + (q⁻¹^2*(q ^ 2 + 1)⁻¹ - q⁻¹*(q ^ 2 + 1)⁻¹*q + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹ + q) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q⁻¹*(q - 1)*(q + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q*((q ^ 2 + 1)⁻¹*q^2 - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q^6 - (q ^ 2 + 1)⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2*q^2 - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^4 + 1) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹^2) * mul_inv_cancel₀ hq + (q⁻¹*(q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*q) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*(q ^ 2 + 1)⁻¹^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ hq + (-q⁻¹^2*(q ^ 2 + 1)⁻¹*q^3) * mul_inv_cancel₀ hq2
+      | linear_combination (-(q ^ 2 + 1)⁻¹*(q^2 + 1)) * mul_inv_cancel₀ hq + (-1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq + (q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2)
 
 /-- The braid relation `σ₁σ₂σ₁ = σ₂σ₁σ₂` holds in the model. -/
 theorem unitMod_braid (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     unitModS1 q * unitModS2 q * unitModS1 q = unitModS2 q * unitModS1 q * unitModS2 q := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [unitModS1, unitModS2, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    (simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (first
+      | ring1
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq + (q⁻¹^2*(q ^ 2 + 1)⁻¹ - q⁻¹*(q ^ 2 + 1)⁻¹*q + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹ + q) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q⁻¹*(q - 1)*(q + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q*((q ^ 2 + 1)⁻¹*q^2 - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q^6 - (q ^ 2 + 1)⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2*q^2 - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^4 + 1) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹^2) * mul_inv_cancel₀ hq + (q⁻¹*(q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*q) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*(q ^ 2 + 1)⁻¹^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ hq + (-q⁻¹^2*(q ^ 2 + 1)⁻¹*q^3) * mul_inv_cancel₀ hq2
+      | linear_combination (-(q ^ 2 + 1)⁻¹*(q^2 + 1)) * mul_inv_cancel₀ hq + (-1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq + (q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2)
 
 /-- `χ_{(2,1)}(σ₁σ₂) = −1` for every `q`. -/
 theorem unitMod_trace_s1s2 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     Matrix.trace (unitModS1 q * unitModS2 q) = -1 := by
   simp [unitModS1, unitModS2, Matrix.trace, Fin.sum_univ_two]
-  field_simp; ring
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  first
+    | ring1
+    | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq + (q⁻¹^2*(q ^ 2 + 1)⁻¹ - q⁻¹*(q ^ 2 + 1)⁻¹*q + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+    | linear_combination ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹ + q) * mul_inv_cancel₀ hq2
+    | linear_combination ((q ^ 2 + 1)⁻¹^2*q⁻¹*(q - 1)*(q + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q*((q ^ 2 + 1)⁻¹*q^2 - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq
+    | linear_combination (q⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q^6 - (q ^ 2 + 1)⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2*q^2 - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^4 + 1) * mul_inv_cancel₀ hq
+    | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹^2) * mul_inv_cancel₀ hq + (q⁻¹*(q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq2
+    | linear_combination (q⁻¹*q) * mul_inv_cancel₀ hq2
+    | linear_combination (q⁻¹*(q ^ 2 + 1)⁻¹^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2
+    | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ hq + (-q⁻¹^2*(q ^ 2 + 1)⁻¹*q^3) * mul_inv_cancel₀ hq2
+    | linear_combination (-(q ^ 2 + 1)⁻¹*(q^2 + 1)) * mul_inv_cancel₀ hq + (-1) * mul_inv_cancel₀ hq2
+    | linear_combination ((q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq + (q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2
+    | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2
 
 /-- `σ₁σ₂⁻¹` in the model. -/
 def unitModBor (q : R) : Matrix (Fin 2) (Fin 2) R :=
@@ -189,7 +228,20 @@ theorem unitMod_s1_mul_s2inv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [unitModS1, unitModS2, unitModS2inv, unitModBor, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.one_apply] <;>
-    field_simp <;> ring
+    (simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (first
+      | ring1
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq + (q⁻¹^2*(q ^ 2 + 1)⁻¹ - q⁻¹*(q ^ 2 + 1)⁻¹*q + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹ + q) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q⁻¹*(q - 1)*(q + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q*((q ^ 2 + 1)⁻¹*q^2 - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹^2*q^6 - (q ^ 2 + 1)⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2*q^2 - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^4 + 1) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹^2) * mul_inv_cancel₀ hq + (q⁻¹*(q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*q) * mul_inv_cancel₀ hq2
+      | linear_combination (q⁻¹*(q ^ 2 + 1)⁻¹^2*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ hq + (-q⁻¹^2*(q ^ 2 + 1)⁻¹*q^3) * mul_inv_cancel₀ hq2
+      | linear_combination (-(q ^ 2 + 1)⁻¹*(q^2 + 1)) * mul_inv_cancel₀ hq + (-1) * mul_inv_cancel₀ hq2
+      | linear_combination ((q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hq + (q*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2
+      | linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (-q⁻¹*(-q⁻¹ + q)) * mul_inv_cancel₀ hq2)
 
 /-- **Borromean trace on `V_{(2,1)}`.**
     `χ_{(2,1)}((σ₁σ₂⁻¹)³) = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶`.

@@ -208,6 +208,8 @@ export default chapter({
         "q-hecke-seminormal-character-closure",
         "q-hecke-seminormal-character-closure-proof",
         "categorical-neutrality-saturated-shells",
+        "full-twist-block-support",
+        "full-twist-block-support-proof",
       ],
     }),
     // ═══ THE COMPLEX VOLUME $\mathfrak{V}$ ═══════════════════════════════════
@@ -285,6 +287,8 @@ export default chapter({
         "frobenius-self-pairing-chirality",
         "chirality-self-pairing-values",
         "chirality-self-pairing-values-proof",
+        "mirror-self-pairing",
+        "mirror-self-pairing-proof",
         "chirality-writhe-ribbon-derivation",
         "chirality-writhe-ribbon-derivation-proof",
         "chirality-writhe-ribbon-derivation-remarks",

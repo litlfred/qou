@@ -286,6 +286,8 @@ export default chapter({
         "core-levi-interpretation",
         "townsend-biot-savart-strain",
         "leray-profile",
+        "discrete-self-similarity-factors",
+        "discrete-self-similarity-factors-proof",
       ],
     }),
     section({

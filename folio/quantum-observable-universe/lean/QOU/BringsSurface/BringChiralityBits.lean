@@ -59,13 +59,15 @@ theorem two_sq : (2 : ZMod 5) ^ 2 = -1 := by decide
 theorem hecke_mirror {K : Type*} [Field K] {q s : K} (hq : q ≠ 0) (hs : s ≠ 0)
     (h : (s - q) * (s + q⁻¹) = 0) : (s⁻¹ - q⁻¹) * (s⁻¹ + q) = 0 := by
   have : (s⁻¹ - q⁻¹) * (s⁻¹ + q) = -(s - q) * (s + q⁻¹) * (s⁻¹ * s⁻¹) := by
-    field_simp; ring
+    linear_combination (q * s * s⁻¹ * q⁻¹ - q * s⁻¹ + q * q⁻¹ + s⁻¹ * q⁻¹) * mul_inv_cancel₀ hs
+      + (-s ^ 2 * s⁻¹ ^ 2 - s⁻¹ ^ 2) * mul_inv_cancel₀ hq
   rw [this, neg_mul, h]; simp
 
 theorem hecke_signtwist {K : Type*} [Field K] {q s : K} (hq : q ≠ 0) (hs : s ≠ 0)
     (h : (s - q) * (s + q⁻¹) = 0) : (-s⁻¹ - q) * (-s⁻¹ + q⁻¹) = 0 := by
   have : (-s⁻¹ - q) * (-s⁻¹ + q⁻¹) = -(s - q) * (s + q⁻¹) * (s⁻¹ * s⁻¹) := by
-    field_simp; ring
+    linear_combination (q * s * s⁻¹ * q⁻¹ - q * s⁻¹ + q * q⁻¹ + s⁻¹ * q⁻¹) * mul_inv_cancel₀ hs
+      + (-s ^ 2 * s⁻¹ ^ 2 - s⁻¹ ^ 2) * mul_inv_cancel₀ hq
   rw [this, neg_mul, h]; simp
 
 theorem cubic_sgn_twist (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
