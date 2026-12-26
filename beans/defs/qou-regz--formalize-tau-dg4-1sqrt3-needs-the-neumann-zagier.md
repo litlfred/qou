@@ -1,13 +1,13 @@
 ---
 # qou-regz
-title: 'Formalize tau_DG(4_1)=sqrt(3): needs the Neumann-Zagier gluing-equation determinant in Lean'
-status: in-progress
+title: 'Formalise the Dimofte–Garoufalidis one-loop invariant of 4_1: twice the invariant squares to −3 (|2τ| = √3)'
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T02:14:00Z
-updated_at: 2026-12-26T21:17:13Z
+updated_at: 2026-12-26T21:33:42Z
 parent: b9cj
 ---
 
@@ -84,3 +84,8 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-26 21:20Z claimed
 Claimed by 'Prove volume additivity over blocks' (restart after litlfred 21:15Z: "Restart your siblings").
+
+
+
+## 2026-12-26 21:35Z closed (title corrected)
+On main since 12-24 (commit b65d217ddf). BraidKnotOctonion/OneLoop defines the Dimofte–Garoufalidis invariant from the gluing equations over any commutative ring and proves Theorem 1.3, that it does not depend on the choices. OneLoop/FigureEight.lean evaluates it for 4₁: twice the invariant is 1 − 2w with w² − w + 1 = 0, and its square is −3. With the ½ in the source's definition the value is √−3/2 up to sign, and √3 is |2τ|. Checked by 'Prove volume additivity over blocks'.

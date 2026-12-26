@@ -1,6 +1,5 @@
 ---
 # f3lk
-$schema: bean/1.0.0
 title: 'Lean: the witness of prop:hadron-exists (closure of sigma_1^{-2}) is non-split'
 status: in-progress
 type: task
@@ -10,7 +9,7 @@ tags:
     - hadron
     - fix22-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-26T17:40:00Z
+updated_at: 2026-12-26T21:33:42Z
 ---
 
 Tracks the Lean formalisation of rem:hadron-exists-non-split
@@ -45,3 +44,8 @@ Still open (narrative only, cited):
 ## 2026-12-26 21:35Z — claimed by the knot-theory Lean layer thread
 
 Working item 2 first (each component of the B4 hadron closure is Δ-equivalent to the closure of σ₁⁻³ on two strands, the left trefoil), with the GenBraid isotopy tools. Item 1 (sphere form of split) needs the 3-dimensional PL Schönflies theorem (alexander1924) and PL isotopy ⇒ Δ (the converse of DeltaEquiv.plAmbientIsotopic, #8902, claimed under qou-bxeb); assessed after item 2.
+
+
+
+## 2026-12-26 21:35Z claimed
+Claimed by 'Build knot-theory Lean layer'.
