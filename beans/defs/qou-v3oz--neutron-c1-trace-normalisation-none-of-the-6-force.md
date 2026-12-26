@@ -2,11 +2,11 @@
 # qou-v3oz
 $schema: bean/1.0.0
 title: 'Neutron C1 trace normalisation: none of the 6 forced candidates works; open step is the β-decay reduction'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-15T12:19:51Z
+updated_at: 2026-12-26T12:35:00Z
 parent: qou-myts
 ---
 
@@ -27,3 +27,6 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 
 ## 2026-12-15: q = 1 trace definition settled (owner tap 12:17Z, card T1a option A)
 The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.236 Q_β gap is not in the trace definition. The open item is now reading step D1 (Q_β = |ε_flavour(V³)|·E₀). Audit §4e, issue #14612. Rejected alternatives at q₀: per-state ÷3 gives Q_β 1.296910 MeV (+65.78 %); g(1) = 1/2 gives 0.699758 MeV (−10.55 %).
+
+## 2026-12-26 — claimed (thread "Derive the 12 in the proton mass formula", after the owner's stop on the 12)
+Working the open reading step D1 (Q_β = |ε_flavour(V³)|·E₀): literature first, then a preregistered exact probe. No trace-definition change (owner tap 2026-12-15 T1a holds), and nothing adopted without an owner card.
