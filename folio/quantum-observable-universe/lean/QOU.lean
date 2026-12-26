@@ -9550,7 +9550,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges
 import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.CellBound
 import QOU.Transcendental.MathlibExt.KhesinClosed.CellCrossings
+import QOU.Transcendental.MathlibExt.KhesinClosed.CellMean
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartMeasure
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
@@ -9570,6 +9573,11 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Families
 import QOU.Transcendental.MathlibExt.KhesinClosed.Fill
 import QOU.Transcendental.MathlibExt.KhesinClosed.FiniteCrossings
 import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop
+import QOU.Transcendental.MathlibExt.KhesinClosed.FlatFlux
+import QOU.Transcendental.MathlibExt.KhesinClosed.FlatOrbit
+import QOU.Transcendental.MathlibExt.KhesinClosed.FlatPotential
+import QOU.Transcendental.MathlibExt.KhesinClosed.FlatTurn
+import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral
 import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge
 import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling
