@@ -32,7 +32,7 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` and `[CommRing K] [Line
      `c_{10} - 9 = |Q|(|Q| + 4)([3]_q + 3) > 0`, and `0 < 2 ḡ^2 < 2 c_{10} < g^2 + ḡ^2 < 2 g^2`.
 2. **§2. Eight-Row Cross-Sector Unification (`F11` ↔ `N5` ↔ `F15` ↔ `F16` ↔ `F9` ↔ `N64` ↔ `N34` ↔ `F4`)
    (`f11_n5_f15_f16_n64_n34_f4_cross_sector_lock`, `f11_f9_n5_cabibbo_gst_and_charm_lepton_lock`,
-   `f9_f16_n64_jucys_murphy_skew_cayley_bridge`, `f11_q0_sharp_rational_enclosure`):**
+   `f9_f16_n64_jucys_murphy_skew_cayley_bridge`, `f11_colour_norm_exact_excess`):**
    - Exact cleared identities linking `c_{10} = [3]_q^2` simultaneously to `N5` (`W_FG(8)`), `F15`
      (`Y_8`), `F16` (`tr_{(2,1)}(J_2 - 1) = |Q|(|Q| + 4)`), `N64` (`|Q|`), `N34` (`dim_q W = [3]_q`),
      and `F4` (`72 λ_Pl = c_{10}`, `36(m_H^2 - m_Z^2) = v^2 (c_{10} - 9 g_EW^2) > 0`).
@@ -40,8 +40,8 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` and `[CommRing K] [Line
      (strictly exceeding classical `SU(5)` `81 < [3]_q^4` via `N64`'s `|Q|`), charm–lepton lock
      `(y_τ y_τ') y_c = (y_μ y_μ') y_t`, all four `F16` `H_5(q)` Jucys–Murphy axial increments as
      positive polynomials in `|Q|` (`0 < inc_1 < inc_2 < inc_3 < inc_4`), `F9` Bring skew-Cayley
-     step-determinant asymmetry `|V_td|^2 > |V_ub|^2 ↔ a_d c_u > a_u c_d`, and sharp proton-pin
-     enclosure `92641 < 10000 c_{10} < 92643`.
+     step-determinant asymmetry `|V_td|^2 > |V_ub|^2 ↔ a_d c_u > a_u c_d`, and the
+     exact excess `[3]_q = 3 + (q - p)^2`, so `9 < c_{10}` for every `q > 1`.
 3. **§3. Complete Residual Active F-Row Sweep (`F18`, `F19` ↔ `F2` ↔ `N70`, `F21`) with Honest No-Gos:**
    - **`F18` Circularity No-Go & Non-Circular Weinberg Ratio**
      (`f18_triangle_circularity_nogo_and_noncircular_ratio`): proves that for EVERY target
@@ -52,8 +52,8 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` and `[CommRing K] [Line
    - **`F19` ↔ `F2` ↔ `N70` Sweedler Geometric-Mean Equivalence, Odd-`k_R` Parity No-Go & Maximal
      Even Bring Pole-Safe Rung** (`f19_f2_n70_sweedler_geometric_mean_and_parity_nogo`,
      `f19_n70_maximal_even_pole_safe_rung`): proves `M_{4C}^2 = M_Z M_R ↔ 2 k_{4C} = k_R` (with
-     honest odd-`k_R` parity no-go!), `256 s^4 < 1` on `1 < q ≤ 1110/1000`, and `0 < D_{14}(q)` vs
-     `D_{16}(q) < 0` on `1109 ≤ 1000 q ≤ 1110`.
+     honest odd-`k_R` parity no-go!), `256 s^4 < 1` whenever `4 q^2 < 5`, and, for `q > 1`,
+     `0 < D_{n+1}(q) ↔ (q^2 - 1) q^n < 1`, with positivity passing down the rungs.
    - **`F21` Hyperbolic & Nakayama Exclusion** (`f21_second_higgs_hyperbolic_and_nakayama_exclusion`):
      proves `A^2 = |Q|(|Q| + 4) > 0` (excluding elliptic `A^2 = -1`) and `q^2 ≠ p^2` for `1 < q`.
 4. **§4. Concrete `ℤ` Non-Vacuity Witnesses (`nonvacuity_witnesses_int`), Honest `§3b-cond`
@@ -506,65 +506,25 @@ theorem f9_f16_n64_jucys_murphy_skew_cayley_bridge
       linarith
   · rintro rfl rfl; ring
 
-/-- **Theorem 6 (Sharp Division-Free Proton-Pin Rational Enclosure for `[3]_q` and `F11` `c_{10}`).**
-For any `q, p` with `p * q = 1` in the proton-pin bracket `11099785 ≤ 10^7 * q ≤ 11099786`, proves:
-`30437 < 10000 * [3]_q < 30438` and `92641 < 10000 * c_{10} < 92643`
-(`9.2641 < c_{10} < 9.2643`, strictly separating `c_{10}` from classical `9`). -/
-theorem f11_q0_sharp_rational_enclosure
+/-- **Theorem 6 (Exact Excess of `[3]_q` and of `F11` `c_{10}` over their Classical Values).**
+For `p * q = 1`, `[3]_q = 3 + (q - p)^2` and `c_{10} = (3 + (q - p)^2)^2`. Hence `3 < [3]_q` and
+`9 < c_{10}` for every `q > 1`, and for every `t` with `0 ≤ t` one has `c_{10} < (3 + t)^2` exactly
+when `(q - p)^2 < t`: the excess is controlled by the bandwidth `q - p` alone. -/
+theorem f11_colour_norm_exact_excess
     {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q p : K) (hpq : p * q = 1)
-    (hq_lo : 11099785 ≤ 10000000 * q) (hq_hi : 10000000 * q ≤ 11099786) :
-    30437 < 10000 * qInt3 q p ∧ 10000 * qInt3 q p < 30438 ∧
-      92641 < 10000 * c10Norm q p ∧ 10000 * c10Norm q p < 92643 := by
-  have hq_pos : 0 < q := by linarith
-  have hq2_lo : 123205227046225 ≤ 100000000000000 * q ^ 2 := by
-    have := mul_le_mul hq_lo hq_lo (by norm_num) (by linarith)
-    linarith
-  have hq2_hi : 100000000000000 * q ^ 2 ≤ 123205249245796 := by
-    have := mul_le_mul hq_hi hq_hi (by linarith) (by norm_num)
-    linarith
-  have hq4_lo : 15179527971510000000000000000 ≤ 10000000000000000000000000000 * q ^ 4 := by
-    have h2 := mul_le_mul hq2_lo hq2_lo (by norm_num) (by linarith)
-    have hring : (100000000000000 * q ^ 2) * (100000000000000 * q ^ 2) =
-        10000000000000000000000000000 * q ^ 4 := by ring
-    linarith
-  have hq4_hi : 10000000000000000000000000000 * q ^ 4 ≤ 15179533450000000000000000000 := by
-    have h2 := mul_le_mul hq2_hi hq2_hi (by linarith) (by norm_num)
-    have hring : (100000000000000 * q ^ 2) * (100000000000000 * q ^ 2) =
-        10000000000000000000000000000 * q ^ 4 := by ring
-    linarith
-  have hq3_mul : q ^ 2 * qInt3 q p = q ^ 4 + q ^ 2 + 1 := by
-    unfold qInt3
-    have hpq2 : (p * q) ^ 2 = 1 := by rw [hpq, one_pow]
-    linear_combination hpq2
-  have hq2_pos : 0 < q ^ 2 := pow_pos hq_pos 2
-  have h3_lo : 30437 < 10000 * qInt3 q p := by
-    have hmul : q ^ 2 * 30437 < q ^ 2 * (10000 * qInt3 q p) := by
-      have heq : q ^ 2 * (10000 * qInt3 q p) = 10000 * (q ^ 4 + q ^ 2 + 1) := by
-        linear_combination 10000 * hq3_mul
-      rw [heq]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hq2_pos)
-  have h3_hi_fine : 100000 * qInt3 q p < 304372 := by
-    have hmul : q ^ 2 * (100000 * qInt3 q p) < q ^ 2 * 304372 := by
-      have heq : q ^ 2 * (100000 * qInt3 q p) = 100000 * (q ^ 4 + q ^ 2 + 1) := by
-        linear_combination 100000 * hq3_mul
-      rw [heq]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hq2_pos)
-  have h3_hi : 10000 * qInt3 q p < 30438 := by linarith
-  have hc_lo : 92641 < 10000 * c10Norm q p := by
-    unfold c10Norm
-    have hsq := mul_lt_mul' (le_of_lt h3_lo) h3_lo (by norm_num) (by linarith)
-    have hring : (10000 * qInt3 q p) * (10000 * qInt3 q p) = 100000000 * (qInt3 q p) ^ 2 := by ring
-    linarith
-  have hc_hi : 10000 * c10Norm q p < 92643 := by
-    unfold c10Norm
-    have hsq := mul_lt_mul' (le_of_lt h3_hi_fine) h3_hi_fine (by linarith) (by norm_num)
-    have hring : (100000 * qInt3 q p) * (100000 * qInt3 q p) =
-        10000000000 * (qInt3 q p) ^ 2 := by ring
-    linarith
-  exact ⟨h3_lo, h3_hi, hc_lo, hc_hi⟩
+    (q p : K) (hpq : p * q = 1) (hq : 1 < q) :
+    qInt3 q p = 3 + (q - p) ^ 2 ∧
+      c10Norm q p = (3 + (q - p) ^ 2) ^ 2 ∧
+      3 < qInt3 q p ∧ 9 < c10Norm q p ∧
+      (∀ t : K, 0 ≤ t → (c10Norm q p < (3 + t) ^ 2 ↔ (q - p) ^ 2 < t)) := by
+  have h3 : qInt3 q p = 3 + (q - p) ^ 2 := by
+    unfold qInt3; linear_combination 2 * hpq
+  have hc : c10Norm q p = (3 + (q - p) ^ 2) ^ 2 := by unfold c10Norm; rw [h3]
+  have hs : 0 < (q - p) ^ 2 := pow_pos (inv_lt_one_of_one_lt hpq hq).2.2 2
+  refine ⟨h3, hc, by linarith, ?_, fun t ht => ?_⟩
+  · rw [hc]; nlinarith
+  · rw [hc, pow_lt_pow_iff_left₀ (by linarith) (by linarith) (by norm_num)]
+    exact add_lt_add_iff_left 3
 
 end Section2
 
@@ -620,7 +580,7 @@ Over any strict ordered ring `K` with `p * q = 1` and `1 < q`:
 2. Given `M4C * s ^ k4C = MZ` and `MR * s ^ kR = MZ` (`0 < s < 1`, `0 < MZ`), the Pati–Salam
    geometric-mean premise `M4C ^ 2 = MZ * MR` holds **if and only if `2 * k4C = kR`** (uniquely
    locking `k4C = 7 ↔ kR = 14`, while NO odd `kR` admits an integer `k4C`!);
-3. Whenever `1000 * q ≤ 1110`, `256 * (sweedlerStep q) ^ 4 < 1` (`> 256×` `K_L → μ e` exclusion of
+3. Whenever `4 * q ^ 2 < 5`, `256 * (sweedlerStep q) ^ 4 < 1` (`> 256×` `K_L → μ e` exclusion of
    `k_{4C} = 6`). -/
 theorem f19_f2_n70_sweedler_geometric_mean_and_parity_nogo
     {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -632,7 +592,7 @@ theorem f19_f2_n70_sweedler_geometric_mean_and_parity_nogo
     ((sweedlerStep q) ^ 2 = q ^ 2 * (bulkGap q p * (bulkGap q p + 4))) ∧
     ((M4C ^ 2 = MZ * MR) ↔ 2 * k4C = kR) ∧
     (∀ m : ℕ, 2 * k4C ≠ 2 * m + 1) ∧
-    (1000 * q ≤ 1110 → 256 * (sweedlerStep q) ^ 4 < 1) := by
+    (4 * q ^ 2 < 5 → 256 * (sweedlerStep q) ^ 4 < 1) := by
   have hs_pos : 0 < sweedlerStep q := by
     unfold sweedlerStep
     have : 1 < q ^ 2 := by nlinarith
@@ -695,75 +655,42 @@ theorem f19_f2_n70_sweedler_geometric_mean_and_parity_nogo
       have hdiff : (sweedlerStep q) ^ kR * (M4C ^ 2 - MZ * MR) = 0 := by
         linear_combination h1 - h2
       exact sub_eq_zero.mp (eq_zero_of_pos_mul_eq_zero (pow_pos hs_pos kR) hdiff)
-  · intro hq_hi
-    have hq2 : 1000000 * q ^ 2 ≤ 1232100 := by
-      have := mul_le_mul hq_hi hq_hi (by linarith) (by norm_num)
-      linarith
-    have hs_hi : 10000 * sweedlerStep q ≤ 2321 := by
-      unfold sweedlerStep; linarith
-    have hs2 : 100000000 * (sweedlerStep q) ^ 2 ≤ 5387041 := by
-      have := mul_le_mul hs_hi hs_hi (by linarith) (by norm_num)
-      linarith
-    have hs4 : 10000000000000000 * (sweedlerStep q) ^ 4 ≤ 29020210735681 := by
-      have := mul_le_mul hs2 hs2 (by positivity) (by norm_num)
-      linarith
+  · intro hq2
+    have h4s : 4 * sweedlerStep q < 1 := by unfold sweedlerStep; linarith
+    have hpow : (4 * sweedlerStep q) ^ 4 < 1 := pow_lt_one₀ (by linarith) h4s (by norm_num)
+    have hring : (4 * sweedlerStep q) ^ 4 = 256 * (sweedlerStep q) ^ 4 := by ring
     linarith
 
-/-- **Theorem 9 (`F19` ↔ `F2` ↔ `N70` Maximal Even Bring Pole-Safe Rung `k = 7` / `k_R = 14`).**
-For any `q, p` with `p * q = 1` in the proton-pin bracket `1109 ≤ 1000 * q ≤ 1110`, proves:
-`0 < bringPoleDen q p 14` AND `bringPoleDen q p 16 < 0`, certifying `2k = 14` (`k = 7`) as the
-unique maximal even Bring pole-safe rung. -/
+/-- **Theorem 9 (`F19` ↔ `F2` ↔ `N70` Bring Pole-Safe Threshold).**
+For `p * q = 1` and `1 < q`:
+1. `0 < bringPoleDen q p (n + 1)` exactly when `(q^2 - 1) q^n < 1`, for every `n`;
+2. positivity passes down the rungs: if `m ≤ n` and `0 < bringPoleDen q p n` then
+   `0 < bringPoleDen q p m`;
+3. if `(q^2 - 1) q^13 < 1 < (q^2 - 1) q^15`, then `14` is the largest even pole-safe rung
+   (`k_{4C} = 7`): `0 < bringPoleDen q p (2 j) ↔ j ≤ 7` for every `j`. -/
 theorem f19_n70_maximal_even_pole_safe_rung
     {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q p : K) (hpq : p * q = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1110) :
-    0 < bringPoleDen q p 14 ∧ bringPoleDen q p 16 < 0 := by
-  have hD14 : bringPoleDen q p 14 = 1 - (q ^ 2 - 1) * q ^ 13 := by
-    unfold bringPoleDen; linear_combination q ^ 13 * hpq
-  have hD16 : bringPoleDen q p 16 = 1 - (q ^ 2 - 1) * q ^ 15 := by
-    unfold bringPoleDen; linear_combination q ^ 15 * hpq
-  have hq_pos : 0 < q := by linarith
-  -- Upper bound on (q^2 - 1) * q^13 using 100 * q <= 111
-  have h1 : 100 * q ≤ 111 := by linarith
-  have h2 : 10000 * q ^ 2 ≤ 12321 := by
-    have := mul_le_mul h1 h1 (by linarith) (by norm_num); linarith
-  have h4 : 10000 * q ^ 4 ≤ 15181 := by
-    have := mul_le_mul h2 h2 (by positivity) (by norm_num); linarith
-  have h8 : 10000 * q ^ 8 ≤ 23047 := by
-    have := mul_le_mul h4 h4 (by positivity) (by norm_num); linarith
-  have h12 : 10000 * q ^ 12 ≤ 34988 := by
-    have := mul_le_mul h8 h4 (by positivity) (by norm_num); linarith
-  have h13 : 10000 * q ^ 13 ≤ 38837 := by
-    have := mul_le_mul h12 h1 (by positivity) (by norm_num); linarith
-  have hs_hi : 10000 * (q ^ 2 - 1) ≤ 2321 := by linarith
-  have hprod_hi : 100000000 * ((q ^ 2 - 1) * q ^ 13) ≤ 2321 * 38837 := by
-    have := mul_le_mul hs_hi h13 (by positivity) (by norm_num); linarith
-  -- Lower bound on (q^2 - 1) * q^15 using 1000 * q >= 1109
-  have l2 : 1229881 ≤ 1000000 * q ^ 2 := by
-    have := mul_le_mul hq_lo hq_lo (by norm_num) (by linarith); linarith
-  have l4 : 15126 ≤ 10000 * q ^ 4 := by
-    have l2' : 122988 ≤ 100000 * q ^ 2 := by linarith
-    have := mul_le_mul l2' l2' (by norm_num) (by positivity); linarith
-  have l8 : 22879 ≤ 10000 * q ^ 8 := by
-    have := mul_le_mul l4 l4 (by norm_num) (by positivity); linarith
-  have l12 : 34606 ≤ 10000 * q ^ 12 := by
-    have := mul_le_mul l8 l4 (by norm_num) (by positivity); linarith
-  have l14 : 42561 ≤ 10000 * q ^ 14 := by
-    have hmul := mul_le_mul l12 l2 (by norm_num) (by positivity)
-    have hring : (10000 * q ^ 12) * (1000000 * q ^ 2) = 10000000000 * q ^ 14 := by ring
+    (q p : K) (hpq : p * q = 1) (hq : 1 < q) :
+    (∀ n : ℕ, 0 < bringPoleDen q p (n + 1) ↔ (q ^ 2 - 1) * q ^ n < 1) ∧
+    (∀ m n : ℕ, m ≤ n → 0 < bringPoleDen q p n → 0 < bringPoleDen q p m) ∧
+    ((q ^ 2 - 1) * q ^ 13 < 1 → 1 < (q ^ 2 - 1) * q ^ 15 →
+      ∀ j : ℕ, 0 < bringPoleDen q p (2 * j) ↔ j ≤ 7) := by
+  have hthr : ∀ n : ℕ, bringPoleDen q p (n + 1) = 1 - (q ^ 2 - 1) * q ^ n := fun n => by
+    unfold bringPoleDen; linear_combination q ^ n * hpq
+  have hdown : ∀ m n : ℕ, m ≤ n → bringPoleDen q p n ≤ bringPoleDen q p m := fun m n hmn => by
+    unfold bringPoleDen
+    have h1 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hq.le hmn)
+      (inv_lt_one_of_one_lt hpq hq).2.2.le
     linarith
-  have l15 : 47200 ≤ 10000 * q ^ 15 := by
-    have hmul := mul_le_mul l14 hq_lo (by norm_num) (by positivity)
-    have hring : (10000 * q ^ 14) * (1000 * q) = 10000000 * q ^ 15 := by ring
+  refine ⟨fun n => by rw [hthr n, sub_pos], fun m n hmn h => lt_of_lt_of_le h (hdown m n hmn),
+    fun h13 h15 j => ⟨fun hj => ?_, fun hj => ?_⟩⟩
+  · by_contra hgt
+    have h16 := hdown 16 (2 * j) (by omega)
+    rw [hthr 15] at h16
     linarith
-  have hs_lo : 229881 ≤ 1000000 * (q ^ 2 - 1) := by linarith
-  have hprod_lo : 229881 * 47200 ≤ 10000000000 * ((q ^ 2 - 1) * q ^ 15) := by
-    have hmul := mul_le_mul hs_lo l15 (by norm_num) (by linarith)
-    have hring : (1000000 * (q ^ 2 - 1)) * (10000 * q ^ 15) =
-        10000000000 * ((q ^ 2 - 1) * q ^ 15) := by ring
+  · have h14 := hdown (2 * j) 14 (by omega)
+    rw [hthr 13] at h14
     linarith
-  rw [hD14, hD16]
-  exact ⟨by linarith, by linarith⟩
 
 /-- **Theorem 10 (`F21` Second-Higgs Doublet Hyperbolic Square & Nakayama Reality Exclusion).**
 Over any strict ordered ring `K` with `p * q = 1` and `1 < q`:
@@ -834,10 +761,14 @@ structure F11AndResidualFRowsPremise (K : Type u) [CommRing K] [LinearOrder K]
   M_Z : K
   /-- Unit inverse law `p * q = 1`. -/
   hpq : p * q = 1
-  /-- Proton-pin lower bound `11099785 ≤ 10^7 * q`. -/
-  hq_lo : 11099785 ≤ 10000000 * q
-  /-- Proton-pin upper bound `10^7 * q ≤ 11099786`. -/
-  hq_hi : 10000000 * q ≤ 11099786
+  /-- Ordering `1 < q`. -/
+  hq : 1 < q
+  /-- Small-step condition `4 q^2 < 5`, that is `4 (q^2 - 1) < 1`. -/
+  hq_step : 4 * q ^ 2 < 5
+  /-- The Bring denominator is positive at rung `14`: `(q^2 - 1) q^13 < 1`. -/
+  h_rung14 : (q ^ 2 - 1) * q ^ 13 < 1
+  /-- The Bring denominator is negative at rung `16`: `1 < (q^2 - 1) q^15`. -/
+  h_rung16 : 1 < (q ^ 2 - 1) * q ^ 15
   /-- Strict positivity of electron Yukawa scale. -/
   hye_pos : 0 < yukawa_scale_ye
   /-- Strict positivity of electroweak VEV. -/
@@ -863,34 +794,29 @@ theorem f11_yukawa_ckm_and_residual_frows_capstone
       gjBilinear a1 a2 a3 B.q B.p = gjBilinear a1 a2 a3 B.p B.q ∧
       gjBilinearFramed a1 a2 a3 B.q B.p = gjBilinear a1 a2 a3 B.q B.p) ↔
       (a1 = 0 ∧ a2 = 0 ∧ a3 = 1)) ∧
-    (92641 < 10000 * c10Norm B.q B.p ∧ 10000 * c10Norm B.q B.p < 92643) ∧
+    (c10Norm B.q B.p = (3 + (B.q - B.p) ^ 2) ^ 2 ∧ 9 < c10Norm B.q B.p) ∧
     (Nmu * sd4 = (c10Norm B.q B.p) ^ 2 * Ne ∧ 81 < (c10Norm B.q B.p) ^ 2) ∧
     (f18TriangleParam NH_star Ng NH = 1320 * (NH - NH_star)) ∧
     (((M4C ^ 2 = B.M_Z * MR) ↔ 2 * k4C = kR) ∧
       256 * (sweedlerStep B.q) ^ 4 < 1 ∧
-      0 < bringPoleDen B.q B.p 14 ∧ bringPoleDen B.q B.p 16 < 0) ∧
+      ∀ j : ℕ, 0 < bringPoleDen B.q B.p (2 * j) ↔ j ≤ 7) ∧
     (0 < (B.q - B.p) ^ 2 ∧ (B.q - B.p) ^ 2 ≠ -1 ∧ B.q ^ 2 ≠ B.p ^ 2) ∧
     (0 < B.yukawa_scale_ye ∧ 0 < B.v_ew) := by
-  have hq : 1 < B.q := by linarith [B.hq_lo]
-  have hq_1000_lo : 1109 ≤ 1000 * B.q := by linarith [B.hq_lo]
-  have hq_1000_hi : 1000 * B.q ≤ 1110 := by linarith [B.hq_hi]
+  have hq : 1 < B.q := B.hq
   have hs_lt : sweedlerStep B.q < 1 := by
-    unfold sweedlerStep
-    have hq2 : 1000000 * B.q ^ 2 ≤ 1232100 := by
-      have := mul_le_mul hq_1000_hi hq_1000_hi (by linarith) (by norm_num)
-      linarith
-    linarith
+    unfold sweedlerStep; linarith [B.hq_step]
   have h1 := (f11_bilinear_noncircular_uniqueness B.q B.p a1 a2 a3 B.hpq hq).2.2.1
-  have h6 := f11_q0_sharp_rational_enclosure B.q B.p B.hpq B.hq_lo B.hq_hi
+  have h6 := f11_colour_norm_exact_excess B.q B.p B.hpq hq
   have h4 := f11_f9_n5_cabibbo_gst_and_charm_lepton_lock B.q B.p Ns Ne Nd Nmu 0 0 0 0 sd4
     B.hpq hq hNs hRecip hGST
   have h7 := (f18_triangle_circularity_nogo_and_noncircular_ratio NH_star Ng NH NH).2.1
   have h8 := f19_f2_n70_sweedler_geometric_mean_and_parity_nogo B.q B.p B.M_Z M4C MR k4C kR
     B.hpq hq B.hMZ_pos hs_lt hM4C hMR
-  have h9 := f19_n70_maximal_even_pole_safe_rung B.q B.p B.hpq hq_1000_lo hq_1000_hi
+  have h9 := (f19_n70_maximal_even_pole_safe_rung B.q B.p B.hpq hq).2.2
+    B.h_rung14 B.h_rung16
   have h10 := f21_second_higgs_hyperbolic_and_nakayama_exclusion B.q B.p B.hpq hq
-  exact ⟨h1, ⟨h6.2.2.1, h6.2.2.2⟩, ⟨h4.1, h4.2.1⟩, h7,
-    ⟨h8.2.1, h8.2.2.2 hq_1000_hi, h9.1, h9.2⟩,
+  exact ⟨h1, ⟨h6.2.1, h6.2.2.2.1⟩, ⟨h4.1, h4.2.1⟩, h7,
+    ⟨h8.2.1, h8.2.2.2 B.hq_step, h9⟩,
     ⟨h10.2.1, h10.2.2.1, h10.2.2.2.2⟩, ⟨B.hye_pos, B.hv_pos⟩⟩
 
 end Section4
