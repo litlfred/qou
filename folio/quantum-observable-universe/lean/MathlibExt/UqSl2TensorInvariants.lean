@@ -16,6 +16,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `dim Hom_{U_q(sl₂)}(𝟙, V^{⊗2k}) = catalan k`
 
@@ -146,12 +149,12 @@ noncomputable def tensorV (ht : 0 < t) (ρ : HRep t s) : HRep t s where
   he x := by
     obtain ⟨a, b⟩ := x
     ext
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul,
         ρ.h_hi, ρ.hi_h, Prod.smul_fst]
       rw [ρ.he a]
       linear_combination (norm := module) hts • ((-t) • b)
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul, ρ.h_hi,
         ρ.hi_h,
         Prod.smul_snd]
@@ -160,12 +163,12 @@ noncomputable def tensorV (ht : 0 < t) (ρ : HRep t s) : HRep t s where
   hf x := by
     obtain ⟨a, b⟩ := x
     ext
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul,
         ρ.h_hi, ρ.hi_h, Prod.smul_fst]
       rw [← ρ.hf a]
       module
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul, ρ.h_hi,
         Prod.smul_snd, ρ.hi_h]
       rw [← ρ.hf b]
@@ -173,13 +176,13 @@ noncomputable def tensorV (ht : 0 < t) (ρ : HRep t s) : HRep t s where
   ef x := by
     obtain ⟨a, b⟩ := x
     ext
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul,
         Prod.smul_fst, Prod.fst_sub]
       rw [ρ.hi_f b]
       linear_combination (norm := module) (t * t) • ρ.ef a
         + hts • (((t * t - s * s) * t) • ρ.f (ρ.hi b))
-    · simp only [LinearMap.prod_apply, Pi.prod, LinearMap.add_apply, LinearMap.comp_apply,
+    · simp only [LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.add_apply, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_add, map_smul,
         Prod.smul_snd, Prod.snd_sub]
       rw [ρ.e_hi a]
@@ -201,7 +204,7 @@ noncomputable def tensorV (ht : 0 < t) (ρ : HRep t s) : HRep t s where
   B_e x y := by
     obtain ⟨a, b⟩ := x
     obtain ⟨a', b'⟩ := y
-    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod,
+    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod, Function.prod,
         LinearMap.add_apply,
       LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply,
       map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, ρ.B_e, ρ.B_hi]
@@ -209,13 +212,13 @@ noncomputable def tensorV (ht : 0 < t) (ρ : HRep t s) : HRep t s where
   B_h x y := by
     obtain ⟨a, b⟩ := x
     obtain ⟨a', b'⟩ := y
-    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod,
+    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod, Function.prod,
         LinearMap.comp_apply,
       LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_smul,
       LinearMap.smul_apply, smul_eq_mul, ρ.B_h]
   B_h_nonneg x := by
     obtain ⟨a, b⟩ := x
-    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod,
+    simp only [LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.prod_apply, Pi.prod, Function.prod,
         LinearMap.comp_apply,
       LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply, map_smul,
       LinearMap.smul_apply, smul_eq_mul]
@@ -433,7 +436,7 @@ noncomputable def eigenspaceTensorEquiv (hts : t * s = 1) (ht : 0 < t) (ρ : HRe
       have := x.2
       rw [Module.End.mem_eigenspace_iff] at this ⊢
       have h1 := congrArg Prod.fst this
-      simp only [tensorV, LinearMap.prod_apply, Pi.prod, LinearMap.comp_apply,
+      simp only [tensorV, LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.fst_apply, Prod.smul_fst] at h1
       have h2 := congrArg (fun y => s • y) h1
       simp only [smul_smul, mul_comm s t, hts, one_smul] at h2
@@ -442,7 +445,7 @@ noncomputable def eigenspaceTensorEquiv (hts : t * s = 1) (ht : 0 < t) (ρ : HRe
       have := x.2
       rw [Module.End.mem_eigenspace_iff] at this ⊢
       have h1 := congrArg Prod.snd this
-      simp only [tensorV, LinearMap.prod_apply, Pi.prod, LinearMap.comp_apply,
+      simp only [tensorV, LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.comp_apply,
         LinearMap.smul_apply, LinearMap.snd_apply, Prod.smul_snd] at h1
       have h2 := congrArg (fun y => t • y) h1
       simp only [smul_smul, hts, one_smul] at h2
@@ -453,10 +456,10 @@ noncomputable def eigenspaceTensorEquiv (hts : t * s = 1) (ht : 0 < t) (ρ : HRe
       have h2 := p.2.2
       rw [Module.End.mem_eigenspace_iff] at h1 h2
       apply Prod.ext
-      · simp only [tensorV, LinearMap.prod_apply, Pi.prod, LinearMap.comp_apply,
+      · simp only [tensorV, LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.comp_apply,
           LinearMap.smul_apply, LinearMap.fst_apply, Prod.smul_fst, h1, smul_smul]
         rw [show t * (c * s) = c by linear_combination c * hts]
-      · simp only [tensorV, LinearMap.prod_apply, Pi.prod, LinearMap.comp_apply,
+      · simp only [tensorV, LinearMap.prod_apply, Pi.prod, Function.prod, LinearMap.comp_apply,
           LinearMap.smul_apply, LinearMap.snd_apply, Prod.smul_snd, h2, smul_smul]
         rw [show s * (c * t) = c by linear_combination c * hts]⟩
   map_add' _ _ := rfl

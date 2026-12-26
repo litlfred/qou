@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.Module.Pi
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Matrices over a 3-cocycle, and representations of quasialgebras
 
@@ -244,7 +247,10 @@ theorem mem_homogeneous {g : G} {α : QuasiMatrix φ deg} :
 
 theorem sum_apply {κ : Type*} (s : Finset κ) (f : κ → QuasiMatrix φ deg) (i j : ι) :
     (∑ k ∈ s, f k) i j = ∑ k ∈ s, f k i j := by
-  rw [Finset.sum_apply, Finset.sum_apply]
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s h ih => rw [Finset.sum_insert h, Finset.sum_insert h, add_apply, ih]
 
 variable [Fintype ι]
 
@@ -269,7 +275,7 @@ theorem one_apply (i j : ι) :
     (1 : QuasiMatrix φ deg) i j = if i = j then (unitFactor φ (deg i) : R) else 0 := rfl
 
 instance : NonAssocRing (QuasiMatrix φ deg) where
-  __ := inferInstanceAs (AddCommGroup (QuasiMatrix φ deg))
+  __ := (inferInstance : AddCommGroup (QuasiMatrix φ deg))
   left_distrib a b c := by
     ext i j
     simp only [mul_apply', add_apply, mul_add, add_mul, Finset.sum_add_distrib]

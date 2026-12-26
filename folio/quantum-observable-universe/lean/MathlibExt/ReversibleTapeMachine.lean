@@ -2,6 +2,9 @@ import Mathlib.Computability.TuringMachine.ToPartrec
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Data.Fintype.Prod
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -25,7 +28,7 @@ is needed to undo the step; walk back to the mark; remove it and move the head.
 * `eval_dom_iff`: the reversible machine halts exactly when `M` halts.
 -/
 
-open Turing
+open Turing StateTransition
 
 namespace MathlibExt.ReversibleTape
 
@@ -220,7 +223,7 @@ theorem reaches_seek (r : Record Γ Λ) (T : ℤ → Cell Γ Λ) (e : ℤ) (n : 
     (hm : ∀ i, e ≤ i → i ≤ e + n → (T i).2.2 = false) (hh : ∀ i, (T i).2.1 = none ↔ i ≤ e) :
     Reaches (step M) (.seek r, view T (e + n)) (.seek r, view T e) := by
   induction n with
-  | zero => simpa using Relation.ReflTransGen.refl
+  | zero => simpa [Reaches] using Relation.ReflTransGen.refl
   | succ n ih =>
     refine Relation.ReflTransGen.head ?_ (ih fun i h1 h2 => hm i h1 (by push_cast; linarith))
     have h1 := hm (e + (n + 1 : ℕ)) (by push_cast; linarith) le_rfl
@@ -243,7 +246,7 @@ theorem reaches_back (q : Λ) (d : Move) (T : ℤ → Cell Γ Λ) (p : ℤ) (n :
     (hh : ∀ i, p - 1 ≤ i → i < p + n → (T i).2.1 ≠ none) :
     Reaches (step M) (.back q d, view T p) (.back q d, view T (p + n)) := by
   induction n generalizing p with
-  | zero => simpa using Relation.ReflTransGen.refl
+  | zero => simpa [Reaches] using Relation.ReflTransGen.refl
   | succ n ih =>
     have := ih (p + 1) (fun i h1 h2 => hm i (by linarith) (by push_cast; linarith))
       (fun i h1 h2 => hh i (by linarith) (by push_cast; linarith))
@@ -429,7 +432,7 @@ theorem simulates_start (l : List Γ) : Simulates (TM0.init l : TM0.Cfg Γ Λ) (
 
 /-- **The reversible machine halts exactly when `M` does.** -/
 theorem eval_dom_iff (l : List Γ) :
-    (Turing.eval (step M) (start l)).Dom ↔ (TM0.eval M l).Dom := by
+    (StateTransition.eval (step M) (start l)).Dom ↔ (TM0.eval M l).Dom := by
   rw [tr_eval_dom (step_respects M) (simulates_start l)]; rfl
 
 end MathlibExt.ReversibleTape

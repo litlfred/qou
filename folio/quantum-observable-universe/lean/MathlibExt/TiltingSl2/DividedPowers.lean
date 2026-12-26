@@ -274,17 +274,17 @@ noncomputable def DP.univ : DP q (U q) where
   F_zero := by first | exact (U.rel q .F_zero).trans (map_one _) | simpa only [map_one] using U.rel q .F_zero
   E_neg k h := by first | exact (U.rel q (.E_neg k h)).trans (map_zero _) | simpa only [map_zero] using U.rel q (.E_neg k h)
   F_neg k h := by first | exact (U.rel q (.F_neg k h)).trans (map_zero _) | simpa only [map_zero] using U.rel q (.F_neg k h)
-  E_mul a b := by simpa only [map_mul, map_smul] using U.rel q (.E_mul a b)
-  F_mul a b := by simpa only [map_mul, map_smul] using U.rel q (.F_mul a b)
-  E_P k μ := by simpa only [map_mul] using U.rel q (.E_P k μ)
-  F_P k μ := by simpa only [map_mul] using U.rel q (.F_P k μ)
-  K_Ki := by simpa only [map_mul, map_one] using U.rel q .K_Ki
-  Ki_K := by simpa only [map_mul, map_one] using U.rel q .Ki_K
-  K_P μ := by simpa only [map_mul, map_smul] using U.rel q (.K_P μ)
-  P_K μ := by simpa only [map_mul, map_smul] using U.rel q (.P_K μ)
-  K_E k := by simpa only [map_mul, map_smul] using U.rel q (.K_E k)
-  K_F k := by simpa only [map_mul, map_smul] using U.rel q (.K_F k)
-  EF a b μ := by simpa only [map_mul, map_smul, map_sum] using U.rel q (.EF a b μ)
+  E_mul a b := by have h := U.rel q (.E_mul a b); simp only [map_mul, map_smul] at h; exact h
+  F_mul a b := by have h := U.rel q (.F_mul a b); simp only [map_mul, map_smul] at h; exact h
+  E_P k μ := by have h := U.rel q (.E_P k μ); simp only [map_mul] at h; exact h
+  F_P k μ := by have h := U.rel q (.F_P k μ); simp only [map_mul] at h; exact h
+  K_Ki := by have h := U.rel q .K_Ki; simp only [map_mul, map_one] at h; exact h
+  Ki_K := by have h := U.rel q .Ki_K; simp only [map_mul, map_one] at h; exact h
+  K_P μ := by have h := U.rel q (.K_P μ); simp only [map_mul, map_smul] at h; exact h
+  P_K μ := by have h := U.rel q (.P_K μ); simp only [map_mul, map_smul] at h; exact h
+  K_E k := by have h := U.rel q (.K_E k); simp only [map_mul, map_smul] at h; exact h
+  K_F k := by have h := U.rel q (.K_F k); simp only [map_mul, map_smul] at h; exact h
+  EF a b μ := by have h := U.rel q (.EF a b μ); simp only [map_mul, map_smul, map_sum] at h; exact h
 
 variable {q} {𝓔 : Type*} [Ring 𝓔] [Algebra A 𝓔] (ρ : DP q 𝓔)
 

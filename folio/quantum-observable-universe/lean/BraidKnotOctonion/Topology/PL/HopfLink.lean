@@ -135,6 +135,20 @@ private lemma hopfP_next_vlast : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨(hopfP �
     first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
   rw [this]; rfl
 
+private lemma hopfQ_next_v0 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩) = ![1, 1, 2] := by
+  have : (hopfQ 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩ = ⟨1, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_v1 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩) = ![-3, -1, 1] := by
+  have : (hopfQ 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩ = ⟨2, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_v2 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩) = ![1, 1, -2] := by
+  have : (hopfQ 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_vlast : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨(hopfQ 𝕜).n, Nat.lt_succ_self _⟩) = ![1, 1, -2] := by
+  have : (hopfQ 𝕜).next ⟨(hopfQ 𝕜).n, Nat.lt_succ_self _⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by
+    first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+
 theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
@@ -179,7 +193,8 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfQ, finRotate_apply] <;>
+      simp only [Polygon.edge, hopfQ_next_v0, hopfQ_next_v1, hopfQ_next_v2, hopfQ_next_vlast] <;>
+      simp [hopfQ] <;>
       (constructor
        · rintro ⟨h1, h2⟩
          try simp only [finRotate_three_add] at h1 h2
@@ -205,7 +220,9 @@ theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
   have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
   fin_cases i <;> fin_cases j <;>
-    simp [hopfP, hopfQ, Polygon.next, finRotate_apply] at a0 a1 a2 b0 b1 b2 <;> linarith
+    simp only [hopfP_next_v0, hopfP_next_v1, hopfP_next_v2, hopfP_next_vlast, hopfQ_next_v0,
+      hopfQ_next_v1, hopfQ_next_v2, hopfQ_next_vlast] at a0 a1 a2 b0 b1 b2 <;>
+    simp [hopfP, hopfQ] at a0 a1 a2 b0 b1 b2 <;> linarith
 
 /-- **The polygonal Hopf link**: components `hopfP` and `hopfQ`. -/
 def hopfLink : PolygonalLink 𝕜 (Fin 3 → 𝕜) where

@@ -110,6 +110,8 @@ import HeckeTemperleyLieb.OcneanuWeightWenzl
 import BraidKnotOctonion.SpinSectorMeasure
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+
 namespace QOU.BraidsAndKnots
 
 universe u
@@ -488,7 +490,7 @@ private theorem cellHook_eq_hookLength (lam : List ℕ) (i j : ℕ) (hj : j < (l
 open QOU.MathlibExt.WenzlSchurElementBridge in
 private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
     (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
-    cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j) := by
+    cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl.sortedGE) (i, j) := by
   rw [hook_ofRowLens_eq_hookLength lam hl hpos i j hj, cellHook_eq_hookLength lam i j hj]
 
 /-- Cell numerator `Q^i − Q^{2+j}`, `Q = q²`, of the cell in row `i`, column `j`. -/
@@ -552,10 +554,10 @@ open QOU.MathlibExt.WenzlSchurElementBridge in
 theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
     (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     schurPrincipal lam q
-      = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl) := by
+      = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl.sortedGE) := by
   have hQ : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, prod_cells_ofRowLens,
-    nPart_ofRowLens_eq_nLambda, ← nPartition_eq_nLambda]
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, prod_cells_ofRowLens lam hl,
+    nPart_ofRowLens_eq_nLambda lam hl, ← nPartition_eq_nLambda]
   unfold schurPrincipal
   simp only []
   rw [dfold lam (fun i j => (1 - universalX q * (q ^ 2) ^ cellContent i j) /
@@ -575,21 +577,21 @@ theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
 open QOU.MathlibExt.WenzlSchurElementBridge in
 /-- The list `hookDim` is the number of standard Young tableaux of the diagram. -/
 theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
-    hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl) := by
-  set D := YoungDiagram.ofRowLens lam hl
+    hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl.sortedGE) := by
+  set D := YoungDiagram.ofRowLens lam hl.sortedGE
   have hprod : (lam.zip (List.range lam.length)).foldr
       (fun (p : ℕ × ℕ) acc =>
         acc * (List.range p.1).foldr (fun j inner => inner * cellHook lam p.2 j) 1) 1
       = D.hookLengthProduct := by
     rw [dfold lam (fun i j => cellHook lam i j), YoungDiagram.hookLengthProduct,
-      prod_cells_ofRowLens]
+      prod_cells_ofRowLens lam hl]
     apply Finset.prod_congr rfl
     intro i _
     apply Finset.prod_congr rfl
     intro j hj
     rw [Finset.mem_range] at hj
     have hmem : (i, j) ∈ D := by
-      rw [YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD]; exact hj
+      rw [YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD lam hl]; exact hj
     rw [cellHook_eq_hook lam hl hpos i j hj, D.hookLength_eq_of_mem hmem]
     rfl
   have hn : lam.foldr (· + ·) 0 = D.cells.card := by
@@ -608,18 +610,18 @@ private theorem partitionFunctionZ_eq_wenzl {R : Type u} [Field R] (q : R) (hq :
           * QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) ν.1 := by
   rw [partitionFunctionZ_eq_sum, ← List.sum_toFinset _ (partitionsOf_nodup n)]
   refine Finset.sum_bij'
-    (fun μ h => ⟨YoungDiagram.ofRowLens μ (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1, by
+    (fun μ h => ⟨YoungDiagram.ofRowLens μ (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1.sortedGE, by
       rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens,
         (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.2]⟩)
     (fun ν _ => ν.1.rowLens) (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_ ?_
   · intro ν _
     rw [List.mem_toFinset, mem_partitionsOf]
-    refine ⟨ν.1.rowLens_sorted, fun a ha => ν.1.pos_of_mem_rowLens a ha, ?_⟩
+    refine ⟨ν.1.rowLens_sorted.pairwise, fun a ha => ν.1.pos_of_mem_rowLens a ha, ?_⟩
     rw [← QOU.Mathlib.SYTEnum.card_cells_ofRowLens ν.1.rowLens ν.1.rowLens_sorted,
       YoungDiagram.ofRowLens_to_rowLens_eq_self, ν.2]
   · intro μ h
     exact YoungDiagram.rowLens_ofRowLens_eq_self
-      (hw := (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1)
+      (hw := (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1.sortedGE)
       (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.1
   · intro ν _
     exact Subtype.ext YoungDiagram.ofRowLens_to_rowLens_eq_self
@@ -747,9 +749,9 @@ private theorem poly_identity (n : ℕ) :
 private theorem cellHook_le (n : ℕ) (μ : List ℕ) (hμ : μ ∈ partitionsOf n) (i j : ℕ)
     (hj : j < (μ[i]?).getD 0) : cellHook μ i j ≤ n := by
   obtain ⟨hs, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hμ
-  have hmem : (i, j) ∈ (YoungDiagram.ofRowLens μ hs).cells := by
+  have hmem : (i, j) ∈ (YoungDiagram.ofRowLens μ hs.sortedGE).cells := by
     rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
-      QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD]
+      QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD μ hs]
     exact hj
   have hb := (QOU.Hecke.SchurElementQFactorialProduct.hook_bounds_of_mem_cells hmem).2
   rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum] at hb
@@ -897,7 +899,7 @@ theorem yLambdaRecipe_eq_ocneanuWeight {R : Type u} [Field R] (q : R) (hq : q �
     (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n)
     (hs : lam.Pairwise (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
     yLambdaRecipe lam q
-      = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs) := by
+      = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs.sortedGE) := by
   obtain ⟨_, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
   have hn : lam.foldr (· + ·) 0 = n := by rw [← hsum]; rfl
   unfold yLambdaRecipe
@@ -915,7 +917,7 @@ noncomputable def yLambdaTwoRowNum (m k : ℕ) : Polynomial ℤ :=
 /-- A partition into positive parts with at most two parts, as a pair `k ≤ m`. -/
 private theorem two_rows (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hl : lam.length ≤ 2) :
     ∃ (m k : ℕ) (h : k ≤ m),
-      YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
+      YoungDiagram.ofRowLens lam hs.sortedGE = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
         (∀ a, lam = [a] → m = a ∧ k = 0) ∧ (∀ a b, lam = [a, b] → m = a ∧ k = b) := by
   match lam, hs, hl with
   | [], hs, _ => exact ⟨0, 0, le_rfl, by
@@ -938,7 +940,7 @@ private theorem two_rows (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hl : 
 
 /-- `[m,k]`: numerator over hook denominator, as an identity in `ℤ[X]`. -/
 private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
-    {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h)
+    {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs.sortedGE = QOU.SchurWeyl.twoRow m k h)
     (hsum : lam.sum = m + k) :
     yLambdaNum lam Polynomial.X
       = yLambdaTwoRowNum m k * yLambdaHookDen lam (Polynomial.X : Polynomial ℤ) := by

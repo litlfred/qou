@@ -24,26 +24,26 @@ abbrev CSpace (m : ℕ) : Type := EuclideanSpace ℂ (BitVec m)
 def toC (z : ℝ × ℝ) : ℂ := ⟨z.1, z.2⟩
 
 /-- A state given by real and imaginary parts, as a vector. -/
-def cvec {m : ℕ} (ψ : ComplexQState ℝ m) : CSpace m := (fun x => toC (ψ x) : BitVec m → ℂ)
+def cvec {m : ℕ} (ψ : ComplexQState ℝ m) : CSpace m := WithLp.toLp 2 (fun x => toC (ψ x) : BitVec m → ℂ)
 
 /-- Real states on `m + 1` wires are complex states on `m` wires: the last wire selects the real or the
 imaginary part. This is an isometry over the reals. -/
 noncomputable def realify (m : ℕ) : WireSpace (m + 1) ≃ₗᵢ[ℝ] CSpace m where
-  toFun Φ := (fun x => toC (Φ (snocBits x false), Φ (snocBits x true)) : BitVec m → ℂ)
-  invFun ψ := (encodeReal fun x => ((ψ x).re, (ψ x).im) : BitVec (m + 1) → ℝ)
-  map_add' Φ Ψ := by funext x; apply Complex.ext <;> rfl
+  toFun Φ := WithLp.toLp 2 (fun x => toC (Φ (snocBits x false), Φ (snocBits x true)) : BitVec m → ℂ)
+  invFun ψ := WithLp.toLp 2 (encodeReal fun x => ((ψ x).re, (ψ x).im) : BitVec (m + 1) → ℝ)
+  map_add' Φ Ψ := by ext x; apply Complex.ext <;> rfl
   map_smul' c Φ := by
-    funext x
+    ext x
     change toC (c * Φ _, c * Φ _) = (c : ℝ) • toC (Φ _, Φ _)
     apply Complex.ext <;> simp [toC]
   left_inv Φ := by
-    funext z
+    ext z
     change encodeReal (fun x => (Φ (snocBits x false), Φ (snocBits x true))) z = Φ z
     unfold encodeReal
     conv_rhs => rw [← snocBits_initBits z]
     cases z (Fin.last m) <;> rfl
   right_inv ψ := by
-    funext x
+    ext x
     apply Complex.ext
     · have h : ∀ φ : ComplexQState ℝ m, encodeReal φ (snocBits x false) = (φ x).1 := by
         simp [encodeReal]
@@ -64,14 +64,14 @@ noncomputable def realify (m : ℕ) : WireSpace (m + 1) ≃ₗᵢ[ℝ] CSpace m 
 /-- The complex-linear operator of a complex gate. -/
 noncomputable def complexOp {m : ℕ} (V : ComplexGate ℝ m) : CSpace m →L[ℂ] CSpace m :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun v => (fun x => ∑ y, toC (V x y) * v y : BitVec m → ℂ)
+    { toFun := fun v => WithLp.toLp 2 (fun x => ∑ y, toC (V x y) * v y : BitVec m → ℂ)
       map_add' := fun v w => by
-        funext x
+        ext x
         change ∑ y, toC (V x y) * (v y + w y) = ∑ y, toC (V x y) * v y + ∑ y, toC (V x y) * w y
         rw [← Finset.sum_add_distrib]
         exact Finset.sum_congr rfl fun y _ => mul_add _ _ _
       map_smul' := fun c v => by
-        funext x
+        ext x
         change ∑ y, toC (V x y) * (c * v y) = c * ∑ y, toC (V x y) * v y
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun y _ => mul_left_comm _ _ _ }
@@ -133,15 +133,15 @@ theorem exists_near_one_list {m : ℕ} {V : ComplexGate ℝ m} (hV : V.IsUnitary
     let f : ℝ × ℝ →+ ℂ := { toFun := toC, map_zero' := rfl, map_add' := fun _ _ => rfl }
     change _ = f _
     rw [map_sum]
-    exact Finset.sum_congr rfl fun y _ => by apply Complex.ext <;> simp [toC, complexMul, f]
+    exact Finset.sum_congr rfl fun y _ => by apply Complex.ext <;> simp [toC, complexMul, f] <;> rfl
   have realify_kernelOp : ∀ Φ : WireSpace (m + 1),
       realify m (kernelOp (encodeRealGate V) Φ) = complexOp V (realify m Φ) := by
     intro Φ
     have h := encodeReal_simulates_gate V fun x => (Φ (snocBits x false), Φ (snocBits x true))
     have h1 : encodeReal (fun x => (Φ (snocBits x false), Φ (snocBits x true))) = (Φ : BitVec (m+1) → ℝ) :=
-      (realify m).left_inv Φ
+      congrArg WithLp.ofLp ((realify m).left_inv Φ)
     rw [h1] at h
-    funext x
+    ext x
     refine Eq.trans ?_ (complexOp_apply (fun x => (Φ (snocBits x false), Φ (snocBits x true))) x).symm
     change toC (applyRealOp (encodeRealGate V) Φ _, applyRealOp (encodeRealGate V) Φ _) = _
     rw [h]
@@ -152,12 +152,12 @@ theorem exists_near_one_list {m : ℕ} {V : ComplexGate ℝ m} (hV : V.IsUnitary
       refine (ContinuousLinearMap.norm_map_iff_adjoint_comp_self (complexOp V)).1 fun v => ?_
       refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
       have h2 : complexOp V v = cvec (applyComplexGate V fun y => ((v y).re, (v y).im)) := by
-        funext x; exact complexOp_apply (fun y => ((v y).re, (v y).im)) x
+        ext x; exact complexOp_apply (fun y => ((v y).re, (v y).im)) x
       rw [h2, norm_sq_cvec, hV, ← norm_sq_cvec]; rfl
     refine Unitary.mem_iff.2 ⟨h1, ?_⟩
     have h2 : (star (complexOp V)).toLinearMap * (complexOp V).toLinearMap = 1 :=
       congrArg ContinuousLinearMap.toLinearMap h1
-    have h3 := LinearMap.mul_eq_one_comm.1 h2
+    have h3 := mul_eq_one_comm.1 h2
     ext1 v
     exact LinearMap.congr_fun h3 v
   have norm_transport_sub_one_le : ∀ A : CSpace m →L[ℂ] CSpace m,

@@ -7,6 +7,9 @@ import Mathlib.RingTheory.FiniteType
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-!
@@ -302,7 +305,7 @@ theorem nonempty_equiv_gl2_iff :
   refine ⟨fun ⟨e⟩ => ?_, fun hu => ⟨equivGl2 hu⟩⟩
   by_contra hu
   let S := R ⧸ Ideal.span {(2 : R)}
-  have hS : Nontrivial S := Ideal.Quotient.nontrivial
+  have hS : Nontrivial S := Ideal.Quotient.nontrivial_iff.mpr
     fun h => hu (Ideal.span_singleton_eq_top.mp h)
   have h2 : (2 : S) = 0 :=
     (Ideal.Quotient.eq_zero_iff_mem (a := (2 : R))).mpr (Ideal.mem_span_singleton_self 2)
