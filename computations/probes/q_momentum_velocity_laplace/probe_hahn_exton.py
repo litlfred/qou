@@ -9,9 +9,10 @@ if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
 from mpmath import mp, mpf, nstr
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 
 set_compute_dps()
-q0 = mpf("1.1099785827513808"); q = 1 / q0
+q0 = q_at(mp.dps); q = 1 / q0
 
 
 def poch(a, n):
