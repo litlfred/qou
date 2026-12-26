@@ -54,6 +54,37 @@
         "reviewed_at": "2026-12-18T14:53:12.647142Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Items 1-4 vs lean/QOU/Core/CausalGlideAndSpiroidOpening.lean: universal_first_step_causal_glide_and_spiroid_opening (ordered L) plus the general-ring/domain lemmas one_sub_formalGlide, formalGlide_sub_left, formalGlide_zero_*, first_step_q_sub_one(_ne_zero) [IsDomain], one_sub_iteratedFormalGlide, chiralBurauStep_cubed_sub_one, _entry10, chiralBurauStep_cubed_eq_one_iff [IsDomain, q^2+1 != 0], causalConeForm_factor/_eq_hbar/_at_one, causalCone_branches_distinct_first_step, formalGlide_strict_irreversible, elliptic_spiroid_unlocked_window. chiralBurauStep = burauS1 * burauS2Inv (RelationalQuantumPressureGradient.lean:381) = V of the md; checked B2^-1 and V by hand. Narrative proof explains via Cayley-Hamilton with tau = Q_bulk - 1. Compiled clean 2026-12-18 (overlay), no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "3085c57e539f",
+          "ts": "012774bd0987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
+        "evidence": "Read statement, narrative proof and QOU/Core/CausalGlideAndSpiroidOpening.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. universal_first_step_causal_glide_and_spiroid_opening: items 1 to 3 over any commutative ring, item 4 over an ordered one; the reduced case is chiralBurauStep_cubed_eq_one_iff. The dual-number example is in the text only."
+      },
+      {
+        "field_hash": {
+          "md": "fb45625413d5",
+          "ts": "012774bd0987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

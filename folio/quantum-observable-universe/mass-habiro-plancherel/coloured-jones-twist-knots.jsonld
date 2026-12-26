@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:coloured-jones-twist-knots",
+  "kind": "theorem",
+  "title": "The coloured Jones polynomial of every twist knot",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic"
+  ],
+  "cites": [
+    "references/masbaum2003"
+  ],
+  "tags": [
+    "coloured-jones",
+    "twist-knot",
+    "cyclotomic",
+    "habiro",
+    "classical",
+    "knot-invariant"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot",
+  "text": "coloured-jones-twist-knots.md",
+  "provenance": "authored"
+}

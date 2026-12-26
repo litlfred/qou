@@ -111,6 +111,39 @@
         "reviewed_at": "2026-12-07T18:04:52.000Z",
         "reviewed_sha": "79b2482ff37955e88b6c184ae4be81117e537b8a",
         "evidence": "qMomentumP now sums [ε]_q = (q^ε − q^{-ε})/(q − q⁻¹), so ε = −1 gives −1 and qMomentumP_eq_expSum proves p_q = exponent sum on ±1 signs. All four items are encoded on crossing-sign lists: additivity (qMomentumP_additive), Markov I (qMomentumP_conj), Markov II (qMomentumP_stabilise, shift [±1]_q), parity p_q(β^σ) = −p_{q⁻¹}(β) (qMomentumP_mirror). The statement no longer claims parity violation or trace linearity. Compiles with lean-direct, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "7b030975bb4c",
+          "ts": "0b05b672e16d",
+          "lean": "6698f7397c87",
+          "lean_statement": "2101adfe0d04"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lean proves sign-word identities only: no well-definedness on B_n, conjugation only by one letter, qMomentumP not linked to qMomentum.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "7b030975bb4c",
+          "ts": "35ef8c7f154d",
+          "lean": "7c4a5b91f5c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:21.980474Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Read .md, prf .md, q-momentum-properties.lean:167 qMomentumP_properties (5 conjuncts). The 2026-12-25 fail is addressed: qMomentumP_conj_word (conjugation by a whole word), qMomentumP_braid_invariant (EqvGen BraidStep: braid, far, cancel = well-defined on B_n), qMomentumP_eq_foldl links to def:q-momentum's qMomentum (same summand qBracketZ). Items 1-4 match statement; Markov II shift qIntZ q ε with ε=±1 is ±[1]_q via qIntZ_neg; parity = qMomentumP_mirror. Proof narrative explains each step and names the Lean. lean-direct compiles, #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-statement-integrity": [

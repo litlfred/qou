@@ -1,0 +1,13 @@
+{
+ "A": "(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2",
+ "B": "q**2/(q**2 + 1)**2",
+ "t0t2_minus_t1sq": "(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2",
+ "equals_lean_AB_q_plus_qinv_sq": true,
+ "B_numerator_positive_real_zeros": [],
+ "at_q0": {
+  "A": "0.752702113251965401593779351620",
+  "B": "0.247297886748034598406220648380",
+  "disc": "0.752702113251965401593779351620"
+ },
+ "q0_source": "qou_substrate.constants.Q_50_DIGIT_STR (proton pin)"
+}

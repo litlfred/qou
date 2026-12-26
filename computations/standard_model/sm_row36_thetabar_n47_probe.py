@@ -668,6 +668,37 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Owner Ruling #23: CODATA 2022 metrology anchors, PDG 2024 charged-pion mass "
+                    "and strong-CP nEDM upper bound (Abel et al. 2020) enter strictly at the "
+                    "post-derivation comparison boundary; Row-36 IR dichotomy, Jarlskog cubic "
+                    "trace vanishing, and N47 pion-Compton range proofs use zero fitted parameters."
+                ),
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "fundamental_constants": {
+                        "dataset": "CODATA 2022 / NIST",
+                        "citation": (
+                            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                            "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "pion_mass_and_strong_cp_bound": {
+                        "dataset": "PDG 2024 / PSI nEDM (Abel et al. 2020)",
+                        "citation": (
+                            "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024); "
+                            "C. Abel et al., Phys. Rev. Lett. 124, 081803 (2020)"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

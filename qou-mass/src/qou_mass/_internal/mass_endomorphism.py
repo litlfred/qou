@@ -66,6 +66,9 @@ agreement the corpus forbids.
 Usage:
     python3 computations/mass_endomorphism.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import math
 import sys
 from functools import lru_cache
@@ -134,7 +137,11 @@ def qdim(part, n):
 # pre-convention-D W_sym/W_std/W_alt (q-Plancherel) mixture. The 11-18 ruling
 # moved pyhecke.atom to the convention-D Markov trace z*a+b, but here that puts
 # the proton V-hat (1.2824) past the Phi_q pole at q0 and m_p/m_e = inf
-# (qou-2tuv). Kept, labelled, until the pole is resolved. No number moves.
+# (qou-2tuv). (inf came from the former |z| >= q cutoff; since 2026-12-23,
+# qou-mece, Phi_q is evaluated off its poles z = q^k and is finite there.) Kept, labelled, until the pole is resolved. No number moves.
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "
@@ -154,8 +161,12 @@ w_alt /= wt
 @lru_cache(maxsize=4096)
 def Phi_q(z_val, max_k=2000):
     """Non-perturbative quantum dilogarithm Φ_q(z) = ∏ (1-q⁻ᵏz)⁻¹."""
-    if abs(z_val) >= q0:
-        return float("inf")
+    # Defined for every z off the poles z = q^k (k >= 1): the factors tend to 1
+    # because q > 1, so the product converges everywhere else. The former
+    # |z| >= q cutoff returned inf on a region where the product is finite
+    # (owner card 2026-12-23 07:12:00Z, "Extend to all z off the poles";
+    # work item qou-mece). Between q^k and q^(k+1) exactly k factors are
+    # negative, so the sign is (-1)^k.
     product = 1.0
     qi_pow = qi0
     for _ in range(max_k):
@@ -296,8 +307,12 @@ def Phi_q_mp(z_val, max_k=2000):
     arithmetic's floor.
     """
     z_val = mp.mpf(z_val)
-    if abs(z_val) >= q0_mp:
-        return mp.inf
+    # Defined for every z off the poles z = q^k (k >= 1): the factors tend to 1
+    # because q > 1, so the product converges everywhere else. The former
+    # |z| >= q cutoff returned inf on a region where the product is finite
+    # (owner card 2026-12-23 07:12:00Z, "Extend to all z off the poles";
+    # work item qou-mece). Between q^k and q^(k+1) exactly k factors are
+    # negative, so the sign is (-1)^k.
     product = mp.mpf(1)
     qi_pow = qi0_mp
     tiny = mp.mpf(10) ** (-(mp.dps + 5))
@@ -486,19 +501,13 @@ if __name__ == "__main__":
     print(f"  Cross:     {n_cross:.4f}")
     print(f"  Total:     {n_total:.4f}")
     print()
-    # CODATA comparison values come from the CODATA-2022 table (qou_substrate.codata),
-    # never typed in (bean qou-sdx6). Display-only: they enter no prediction.
+    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - _NI.M_P_OVER_M_E_CODATA2022)/_NI.M_P_OVER_M_E_CODATA2022*100:.2f}%)")
+    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - _NI.M_N_OVER_M_E_CODATA2022)/_NI.M_N_OVER_M_E_CODATA2022*100:.2f}%)")
     from qou_substrate.codata import codata as _codata
-    _pe = float(_codata("proton-electron mass ratio").value_str)  # float64-ok: display-only % error in a report line
-    _ne = float(_codata("neutron-electron mass ratio").value_str)  # float64-ok: display-only
     _np = float(_codata("neutron-proton mass ratio").value_str)  # float64-ok: display-only % error in a report line
-    _me = float(_codata("electron mass energy equivalent in MeV").value_str)  # float64-ok: display-only unit
-    _dm = float(_codata("neutron-proton mass difference energy equivalent in MeV").value_str)  # float64-ok: display-only
-    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: {_pe:.3f}, error {abs(p_total/e_total - _pe)/_pe*100:.2f}%)")
-    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: {_ne:.3f}, error {abs(n_total/e_total - _ne)/_ne*100:.2f}%)")
     print(f"m_n/m_p = {n_total / p_total:.6f}  (CODATA: {_np:.6f}, error {abs(n_total/p_total - _np)/_np*100:.4f}%)")
-    print(f"m_n - m_p (units of m_e) = {(n_total - p_total)/e_total:.4f}  (CODATA: {_dm / _me:.3f})")
-    print(f"Δm (MeV) = {(n_total - p_total)/e_total * _me:.4f}  (CODATA: {_dm:.3f} MeV)")
+    print(f"m_n - m_p (units of m_e) = {(n_total - p_total)/e_total:.4f}  (CODATA: 2.531)")
+    print(f"Δm (MeV) = {(n_total - p_total)/e_total * 0.51100:.4f}  (CODATA: 1.293 MeV)")
 
     # === Atomic Markov trace via recursive ascent (#508) ===
     print()
@@ -524,8 +533,8 @@ if __name__ == "__main__":
     w = WitnessBuilder("mass-endomorphism", engine="python")
     w.set_description(
         "Mass endomorphism via Φ_q tower with z²-weighted cross-term. "
-        f"m_p/m_e = {p_total / e_total:.4f} (CODATA: {_pe:.3f}, "
-        f"error {abs(p_total / e_total - _pe) / _pe * 100:.2f}%). "
+        f"m_p/m_e = {p_total / e_total:.4f} (CODATA: 1836.152, "
+        f"error {abs(p_total / e_total - _NI.M_P_OVER_M_E_CODATA2022) / _NI.M_P_OVER_M_E_CODATA2022 * 100:.2f}%). "
         "Cross-term weight z² = tr_M(σ₀σ₁) derived from Hecke algebra."
     )
     w.add_parameter("q0", fmt(q0_mp))

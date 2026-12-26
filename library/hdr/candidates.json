@@ -16,16 +16,16 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 78,
+  "candidates": 79,
   "by_kind": {
    "example": 14,
    "proposition": 18,
-   "theorem": 16,
+   "theorem": 17,
    "remark": 28,
    "conjecture": 1,
    "corollary": 1
   },
-  "formalization_candidates": 35,
+  "formalization_candidates": 36,
   "by_domain": {
    "math": 78
   },
@@ -1369,6 +1369,25 @@
    "block_id": "rem-sec-026-07",
    "block_iri": "library/hdr/blocks/rem-sec-026-07",
    "claim_id": "hdr#remark:6.13"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "6.20",
+   "name": "The Markov trace on the Yokonuma-Hecke algebras",
+   "statement": "For indeterminates z, x_1, ..., x_{d-1} there is a unique linear Markov trace tr_d on the union of the algebras Y_{d,n}(q), with values in R[z, x_1, ..., x_{d-1}], such that tr(ab) = tr(ba), tr(1) = 1, tr(a g_n) = z tr(a) and tr(a t_{n+1}^k) = x_k tr(a) for a in Y_{d,n}(q) and 1 <= k <= d-1. For d = 1 it is the Ocneanu trace.",
+   "section_file": "sections/sec-028-knot-invariants.md",
+   "section_title": "Knot invariants",
+   "pages": "57-68",
+   "evidence_location": "in-paper",
+   "external_refs": [
+    "Juyumaya, Theorem 12"
+   ],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
   },
   {
    "kind": "remark",

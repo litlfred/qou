@@ -1,0 +1,81 @@
+{
+  "description": "Comparison columns: Coulomb references swapped into B_pred; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "C0 committed": {
+      "mean_Z_step_all": "9.0527",
+      "mean_Z_step_by_band": {
+        "A 0-39": "3.1839",
+        "A 40-90": "6.5012",
+        "A 91-150": "9.5658",
+        "A 151-max": "13.065"
+      },
+      "beta_median": "1.2208",
+      "beta_mean": "3.8148",
+      "parent_err_all": "0.058385",
+      "parent_err_A_ge_91": "0.040224"
+    },
+    "C1 cell one": {
+      "mean_Z_step_all": "11.153",
+      "mean_Z_step_by_band": {
+        "A 0-39": "3.9227",
+        "A 40-90": "8.0098",
+        "A 91-150": "11.786",
+        "A 151-max": "16.097"
+      },
+      "beta_median": "1.5734",
+      "beta_mean": "5.5761",
+      "parent_err_all": "0.10719",
+      "parent_err_A_ge_91": "0.10172"
+    },
+    "C2 liquid drop": {
+      "mean_Z_step_all": "12.971",
+      "mean_Z_step_by_band": {
+        "A 0-39": "4.5155",
+        "A 40-90": "9.3192",
+        "A 91-150": "13.712",
+        "A 151-max": "18.728"
+      },
+      "beta_median": "2.0105",
+      "beta_mean": "7.5107",
+      "parent_err_all": "0.14987",
+      "parent_err_A_ge_91": "0.15543"
+    },
+    "C3 exchange (A>=17)": {
+      "mean_Z_step_all": "8.7959",
+      "mean_Z_step_by_band": {
+        "A 0-39": "3.0207",
+        "A 40-90": "6.2496",
+        "A 91-150": "9.2944",
+        "A 151-max": "12.781"
+      },
+      "beta_median": "1.1935",
+      "beta_mean": "3.667",
+      "parent_err_all": "0.051402",
+      "parent_err_A_ge_91": "0.032586"
+    },
+    "ratio_corpus_over_LD": {
+      "A_ge_17": [
+        982,
+        "0.697608",
+        "9.947e-9"
+      ],
+      "A_5_16": [
+        22,
+        "0.768093",
+        "0.003259"
+      ]
+    },
+    "P62": false,
+    "P63": true,
+    "P64": true,
+    "C3_E_C_reduction_range": [
+      "0.02584",
+      "0.07751"
+    ],
+    "P65": false
+  }
+}

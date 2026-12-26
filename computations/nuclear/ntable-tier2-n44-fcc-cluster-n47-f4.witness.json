@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T04:13:01.036830+00:00",
-  "commitSha": "7f22f3d1ececa106510906e18fe84e14ee339c8c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T17:33:00.071655+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "n44_closed_tetrahedral_layers_closed_form_edge_dihedral_histogram_exact",
@@ -30,7 +30,7 @@
     },
     {
       "name": "n44_zero_fit_ame2020_alpha_conjugate_and_magic_binding_benchmark",
-      "computed": "1.31859427437",
+      "computed": "1.31898616238",
       "expected": "1.15",
       "passed": true,
       "tolerance": "0.35",
@@ -62,7 +62,7 @@
     },
     {
       "name": "f4_higgs_mass_ratios_85dps_across_q_integer_conventions_selected_none",
-      "computed": "124.9033762952413703667008804503589224438559188377500612944179213600382048178799249667",
+      "computed": "124.9033763139827671373810719773994824563037100132116264364521666682644273714562651926",
       "expected": "125.20",
       "passed": true,
       "tolerance": "0.50",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "ntable-tier2-n44-fcc-cluster-n47-f4",
   "scriptFile": "ntable_tier2_n44_fcc_cluster_n47_f4_probe.py",
-  "scriptHash": "8e025caf5119",
-  "scriptCommitSha": "7f22f3d1ececa106510906e18fe84e14ee339c8c",
+  "scriptHash": "652a1b28aa82",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -82,15 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -651,12 +648,12 @@
           "alpha_dihedral_85dps": "0.4843462246777163904235727440147329650092081031307550644567219152854511970534069981584",
           "alpha_continuum_A13_85dps": "0.5192501432308638725594538964066301372027102488335498074845279351527708010566675533817",
           "B_AME2020_MeV": "416.001196800",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "398.9823018582980228098463547183330126509578007923824517833875227276766495991057721797",
-          "rel_err_topological_splice_pct": "-4.091068745",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "398.9823018582980228098463547183330126509578007923824517833875227276766495991057721797",
-          "rel_err_unspliced_halftwist_pct": "-4.091068745",
-          "B_unspliced_uniform_z2_MeV_85dps": "426.6821853778521102032494720527906020542765359799187639706452011217817657032097693480",
-          "rel_err_unspliced_uniform_z2_pct": "2.567537945",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "398.9749290593900306588811464592553163868485981546727510998265327094451135774009291745",
+          "rel_err_topological_splice_pct": "-4.092841047",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "398.9749290593900306588811464592553163868485981546727510998265327094451135774009291745",
+          "rel_err_unspliced_halftwist_pct": "-4.092841047",
+          "B_unspliced_uniform_z2_MeV_85dps": "426.6748125789441180522842637937129057901673333422090632870842111035502296815049263428",
+          "rel_err_unspliced_uniform_z2_pct": "2.565765642",
           "B_port_capped_simplicial_MeV_85dps": "356.6170828246196338662119352175106965875168529365979036633584166274442087682871476863",
           "rel_err_port_capped_pct": "-14.27498633"
         },
@@ -678,12 +675,12 @@
           "alpha_dihedral_85dps": "0.5225225225225225225225225225225225225225225225225225225225225225225225225225225225225",
           "alpha_continuum_A13_85dps": "0.5433288596037057765034900070925823669219525701375309789814696044396931605830750038542",
           "B_AME2020_MeV": "492.259952800",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "480.8448318199298423099867958028997281521265713438521417918482029367657828720179773232",
-          "rel_err_topological_splice_pct": "-2.318921317",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "480.8448318199298423099867958028997281521265713438521417918482029367657828720179773232",
-          "rel_err_unspliced_halftwist_pct": "-2.318921317",
-          "B_unspliced_uniform_z2_MeV_85dps": "516.3911100712246701702869977074945782532005181032909772716282851590342571706565299517",
-          "rel_err_unspliced_uniform_z2_pct": "4.902116683",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "480.8432519344495582776371083188116503812460279214857773596565622185733108673669395364",
+          "rel_err_topological_splice_pct": "-2.319242262",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "480.8432519344495582776371083188116503812460279214857773596565622185733108673669395364",
+          "rel_err_unspliced_halftwist_pct": "-2.319242262",
+          "B_unspliced_uniform_z2_MeV_85dps": "516.3895301857443861379373102234065004823199746809246128394366444408417851660054921648",
+          "rel_err_unspliced_uniform_z2_pct": "4.901795738",
           "B_port_capped_simplicial_MeV_85dps": "434.7566853712360203236313380407221704752358250307950133104875221963034302099594707597",
           "rel_err_port_capped_pct": "-11.68148396"
         },
@@ -732,12 +729,12 @@
           "alpha_dihedral_85dps": "0.5350877192982456140350877192982456140350877192982456140350877192982456140350877192982",
           "alpha_continuum_A13_85dps": "0.6101309682382845245990950186482769628626001819865293278103235319903252588542376910579",
           "B_AME2020_MeV": "783.897291000",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "774.4560225099822388257687524510520747731465509480284705308104875242421937125843038199",
-          "rel_err_topological_splice_pct": "-1.204401214",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "774.4560225099822388257687524510520747731465509480284705308104875242421937125843038199",
-          "rel_err_unspliced_halftwist_pct": "-1.204401214",
-          "B_unspliced_uniform_z2_MeV_85dps": "836.2078339692092843464599490980655899563587637052642116655132783656381313580996926317",
-          "rel_err_unspliced_uniform_z2_pct": "6.673137357",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "774.4498785108922453666310789018206612197222154166037199611763291757159136944969346490",
+          "rel_err_topological_splice_pct": "-1.205184990",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "774.4498785108922453666310789018206612197222154166037199611763291757159136944969346490",
+          "rel_err_unspliced_halftwist_pct": "-1.205184990",
+          "B_unspliced_uniform_z2_MeV_85dps": "836.2016899701192908873222755488341764029344281738394610958791200171118513400123234608",
+          "rel_err_unspliced_uniform_z2_pct": "6.672353581",
           "B_port_capped_simplicial_MeV_85dps": "727.4696942563350450488607243612132612594794034330273701764894284524928048889082563293",
           "rel_err_port_capped_pct": "-7.198340572"
         },
@@ -786,12 +783,12 @@
           "alpha_dihedral_85dps": "0.6253132832080200501253132832080200501253132832080200501253132832080200501253132832080",
           "alpha_continuum_A13_85dps": "0.6457804769391296446507525926115123164221882947904222508094513158124453250892977105768",
           "B_AME2020_MeV": "1020.53856000",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1009.291681222836528935541328119872857718550202482856772878567533958617026104655344246",
-          "rel_err_topological_splice_pct": "-1.102053290",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "1009.291681222836528935541328119872857718550202482856772878567533958617026104655344246",
-          "rel_err_unspliced_halftwist_pct": "-1.102053290",
-          "B_unspliced_uniform_z2_MeV_85dps": "1103.704522298951485161395948762930501264761381469679331626278106989152138689907320686",
-          "rel_err_unspliced_uniform_z2_pct": "8.149222926",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1009.273249225566548558128307472178617058277195888582521169665058913038186050393236733",
+          "rel_err_topological_splice_pct": "-1.103859395",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "1009.273249225566548558128307472178617058277195888582521169665058913038186050393236733",
+          "rel_err_unspliced_halftwist_pct": "-1.103859395",
+          "B_unspliced_uniform_z2_MeV_85dps": "1103.686090301681504783982928115236260604488374875405079917375631943573298635645213173",
+          "rel_err_unspliced_uniform_z2_pct": "8.147416821",
           "B_port_capped_simplicial_MeV_85dps": "937.4811763436042123860138618162264073052985233859358812316854635470502159500223975919",
           "rel_err_port_capped_pct": "-8.138583578"
         },
@@ -813,12 +810,12 @@
           "alpha_dihedral_85dps": "0.6412859560067681895093062605752961082910321489001692047377326565143824027072758037225",
           "alpha_continuum_A13_85dps": "0.6568571671999404584677270662774564418702484826002890037128243062162787135422835862285",
           "B_AME2020_MeV": "1102.84318320",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1113.374775865207869595271541985239724707421197299178730394178365060370629563032569989",
-          "rel_err_topological_splice_pct": "0.9549492462",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "1113.374775865207869595271541985239724707421197299178730394178365060370629563032569989",
-          "rel_err_unspliced_halftwist_pct": "0.9549492462",
-          "B_unspliced_uniform_z2_MeV_85dps": "1219.814139586439004144171885266415957602383696524502385847216175280852676022315526367",
-          "rel_err_unspliced_uniform_z2_pct": "10.60630905",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1113.331879580652278898746693932424037352604018316140471871641695863387147254931665232",
+          "rel_err_topological_splice_pct": "0.9510596375",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "1113.331879580652278898746693932424037352604018316140471871641695863387147254931665232",
+          "rel_err_unspliced_halftwist_pct": "0.9510596375",
+          "B_unspliced_uniform_z2_MeV_85dps": "1219.771243301883413447647037213600270247566517541464127324679506083869193714214621610",
+          "rel_err_unspliced_uniform_z2_pct": "10.60241944",
           "B_port_capped_simplicial_MeV_85dps": "1022.655459710361742199016774706382560878451271025804644500250264728102949001672024544",
           "rel_err_port_capped_pct": "-7.270999605"
         },
@@ -840,20 +837,20 @@
           "alpha_dihedral_85dps": "0.6635449184876864377384668747832119320152618799861255636489767603191120360735345126604",
           "alpha_continuum_A13_85dps": "0.7051201268915326353973827301609161973858508394955777280515132030331722335293455867687",
           "B_AME2020_MeV": "1636.43022400",
-          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1631.303834459792462823732823582876405451143791274228720991246652651139438387245234360",
-          "rel_err_topological_splice_pct": "-0.3132666132",
-          "B_unspliced_halftwist_dihedral_MeV_85dps": "1631.303834459792462823732823582876405451143791274228720991246652651139438387245234360",
-          "rel_err_unspliced_halftwist_pct": "-0.3132666132",
-          "B_unspliced_uniform_z2_MeV_85dps": "1808.252197863781413760323945375501284417056216822688534007855198215231544080300548039",
-          "rel_err_unspliced_uniform_z2_pct": "10.49980447",
+          "B_topological_ikeda_dihedral_splice_MeV_85dps": "1631.252366652030902231418004389699410376689165168678310450234356946946215774190272613",
+          "rel_err_topological_splice_pct": "-0.3164117401",
+          "B_unspliced_halftwist_dihedral_MeV_85dps": "1631.252366652030902231418004389699410376689165168678310450234356946946215774190272613",
+          "rel_err_unspliced_halftwist_pct": "-0.3164117401",
+          "B_unspliced_uniform_z2_MeV_85dps": "1808.200730056019853168009126182324289342601590717138123466842902511038321467245586292",
+          "rel_err_unspliced_uniform_z2_pct": "10.49665935",
           "B_port_capped_simplicial_MeV_85dps": "1584.746209054206314800335309569156817047150503135211934203668500149404557459380446921",
           "rel_err_port_capped_pct": "-3.158339059"
         }
       ],
       "median_abs_rel_err_pct_by_arm": {
-        "topological_ikeda_plus_halftwist_dihedral_splice": "1.31859427437",
+        "topological_ikeda_plus_halftwist_dihedral_splice": "1.31898616238",
         "unspliced_halftwist_dihedral_sk": "1.71767257783",
-        "unspliced_uniform_bulk_z2": "4.59555587014",
+        "unspliced_uniform_bulk_z2": "4.59539539746",
         "port_capped_simplicial_baseline": "7.62878678075"
       }
     },
@@ -883,8 +880,8 @@
       "f4_weyl_fold_higgs_ratios": {
         "s3_weyl_group_order": 6,
         "s3_braid_relation_verified": true,
-        "v_weak_bring_schwinger_proton_pin_gev_85dps": "246.2196435617122635841685566247716251747384371388162340698085217280305528841457478503",
-        "v_weak_bring_schwinger_muon_pin_gev_85dps": "246.2195975117355908010464773275573884215107284040917724466043930789619507675851598413",
+        "v_weak_bring_schwinger_proton_pin_gev_85dps": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
+        "v_weak_bring_schwinger_muon_pin_gev_85dps": "246.2195975486801440445236600216175695446286084589922407909527122004747129174077676841",
         "v_fermi_codata_gev_85dps": "246.2196507941373780475765689724198068246696453323195924183232551551736196184491743345",
         "pdg2024_m_h_gev": "125.20",
         "pdg2024_m_h_unc_gev": "0.11",
@@ -893,32 +890,86 @@
           "ratio_proton_pin_85dps": "0.5018161444511870499587486630153104693148734580806888194606554043174370047051193566513",
           "ratio_muon_pin_85dps": "0.5018161448558602244554649995430139365699989921386906667073920440486737451736101925661",
           "quartic_lambda_proton_pin_85dps": "0.1259097214159273137348194901647376936325929924678023880911641062314518657893106969747",
-          "m_H_at_v_weak_proton_pin_gev_85dps": "123.5569922202839887698226441980376550074165460399472792014157208775674437930277628879",
+          "m_H_at_v_weak_proton_pin_gev_85dps": "123.5569922388233644350456339888406009302995341313446316700578003057919408090785929363",
           "m_H_at_v_fermi_proton_pin_gev_85dps": "123.5569958496316747417852334953490414158337450186281046761168980000323969575344459764",
-          "m_H_at_v_weak_muon_pin_gev_85dps": "123.5569692113007089150712886572179773743582629832562297264766044493846941573469892715",
-          "rel_diff_vs_pdg_pct": "-1.31230653332",
-          "z_score_sigma_vs_pdg": "-14.93643436"
+          "m_H_at_v_weak_muon_pin_gev_85dps": "123.5569692298400821971350752601040482150873259592065385728933855985058011301929386798",
+          "rel_diff_vs_pdg_pct": "-1.31230651851",
+          "z_score_sigma_vs_pdg": "-14.93643419"
         },
         "arm_f4_bal_uq_su2_spin1_plancherel": {
           "formula": "(q^2 + 1 + q^{-2}) / 6 = (3 + h_A^2) / 6",
           "ratio_proton_pin_85dps": "0.5072843680887536649003365559462313849613689934522510181726584661425483800614896503940",
           "ratio_muon_pin_85dps": "0.5072843697162657031546416933153698919550276390570670912863287953597089236361397205864",
           "quartic_lambda_plancherel_proton_pin_85dps": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
-          "m_H_at_v_weak_proton_pin_gev_85dps": "124.9033762952413703667008804503589224438559188377500612944179213600382048178799249667",
+          "m_H_at_v_weak_proton_pin_gev_85dps": "124.9033763139827671373810719773994824563037100132116264364521666682644273714562651926",
           "m_H_at_v_fermi_proton_pin_gev_85dps": "124.9033799641375743065027081461354002763145630186140538248274117870473410903309825793",
-          "m_H_at_v_weak_muon_pin_gev_85dps": "124.9033533355334124165472259726582713097059287943578866696318039935546272222063611558",
-          "rel_diff_vs_pdg_pct": "-0.236919891980",
-          "z_score_sigma_vs_pdg": "-2.696579134"
+          "m_H_at_v_weak_muon_pin_gev_85dps": "124.9033533542748068231135683681855930379440959504850465010065385386725438200494966457",
+          "rel_diff_vs_pdg_pct": "-0.236919877011",
+          "z_score_sigma_vs_pdg": "-2.696578964"
         },
         "arm_f4_h3_single_sheet_mean": {
           "formula": "([3]_q^(bal) + 3) / 12 = 1/2 + h_A^2 / 12",
           "ratio_proton_pin_85dps": "0.5036421840443768324501682779731156924806844967261255090863292330712741900307448251970",
           "quartic_lambda_proton_pin_85dps": "0.1268277247744949728151894743150542347903123125945058799897391923625931866945929567221",
-          "m_H_at_v_weak_proton_pin_gev_85dps": "124.0065990380487510793925793813723675156125687035790891646610911120267406299763994459",
-          "rel_diff_vs_pdg_pct": "-0.953195656511",
-          "z_score_sigma_vs_pdg": "-10.84909965"
+          "m_H_at_v_weak_proton_pin_gev_85dps": "124.0065990566555889703172561606213362942140019064960396710400472229098847392222693851",
+          "rel_diff_vs_pdg_pct": "-0.953195641649",
+          "z_score_sigma_vs_pdg": "-10.84909948"
         },
         "plancherel_algebraic_identity_max_residual_95dps": "1.123602325126127598517403859326082376779605601310603995920917308926491986401759915877e-95"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Evaluated AME2020 binding energies for the 18 alpha-conjugate & magic benchmark nuclides, PDG 2024 Higgs mass, and CODATA 2022 electroweak Fermi scale strictly isolated at the post-prediction comparison boundary; never fitted into QOU N44/N47/F4 derivations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "higgs_boson_mass_m_H_pdg2024": {
+          "value": "125.20",
+          "uncertainty": "0.11",
+          "unit": "GeV",
+          "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+          "role": "experimental_comparison_target_only"
+        },
+        "charged_pion_mass_m_pi_pm_pdg2024": {
+          "value": "139.57039",
+          "uncertainty": "0.00018",
+          "unit": "MeV",
+          "citation": "PDG 2024 (Cal_pi calibration anchor reference)",
+          "role": "experimental_comparison_target_only"
+        },
+        "electron_mass_m_e_codata2022": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 (Cal_e calibration anchor reference)",
+          "role": "experimental_comparison_target_only"
+        },
+        "ame2020_18_alpha_conjugate_and_magic_nuclides": {
+          "value": [
+            "4He",
+            "8Be",
+            "12C",
+            "16O",
+            "20Ne",
+            "24Mg",
+            "28Si",
+            "32S",
+            "36Ar",
+            "40Ca",
+            "48Ca",
+            "56Fe",
+            "56Ni",
+            "90Zr",
+            "100Sn",
+            "120Sn",
+            "132Sn",
+            "208Pb"
+          ],
+          "uncertainty": null,
+          "unit": "MeV",
+          "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; computations/data/ame2020.json)",
+          "role": "experimental_comparison_target_only"
+        }
       }
     }
   },

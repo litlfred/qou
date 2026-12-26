@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2190",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open one pull request that removes the proofs repeated in eight Lean files, and move the removed proofs to fsh-guts",
+  "decides": "Open one pull request that removes these repeated proofs?",
+  "statement": "Open one pull request that removes the proofs repeated in eight Lean files, and move the removed proofs to fsh-guts: KZHolonomy/BraidRep and seven QOU/Core/HeckeBlock files use the general theorems already on main instead.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMhXj48z3e7E6FMmVUWsP5Z"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1815",
+      "quote": "Remove both sets"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open one pull request that removes the proofs repeated in eight Lean files, and move the removed proofs to fsh-guts",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1815",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Remove both sets",
+      "chosen": true
+    },
+    {
+      "label": "Both, then small repeats",
+      "chosen": false
+    },
+    {
+      "label": "Braid file only",
+      "chosen": false
+    },
+    {
+      "label": "Leave them",
+      "chosen": false
+    }
+  ]
+}

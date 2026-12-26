@@ -6,6 +6,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # One window term of the Kashaev sum against the model polynomial
@@ -26,7 +27,7 @@ Archimedean step: T2 abs_kashaevProd_sub_model_term_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 /-- First-order part of the exponent, `R₁ = −√3εd − (4/3)ε²d³`. -/
 noncomputable def fourOneR1 (ε d : ℝ) : ℝ := -(Real.sqrt 3 * ε * d) - 4 / 3 * ε ^ 2 * d ^ 3

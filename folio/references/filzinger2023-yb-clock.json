@@ -1,0 +1,57 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "filzinger2023-yb-clock",
+  "type": "article-journal",
+  "title": "Improved Limits on the Coupling of Ultralight Bosonic Dark Matter to Photons from Optical Atomic Clock Comparisons",
+  "author": [
+    {
+      "family": "Filzinger",
+      "given": "M."
+    },
+    {
+      "family": "Dörscher",
+      "given": "S."
+    },
+    {
+      "family": "Lange",
+      "given": "R."
+    },
+    {
+      "family": "Klose",
+      "given": "J."
+    },
+    {
+      "family": "Steinel",
+      "given": "M."
+    },
+    {
+      "family": "Benkler",
+      "given": "E."
+    },
+    {
+      "family": "Peik",
+      "given": "E."
+    },
+    {
+      "family": "Lisdat",
+      "given": "C."
+    },
+    {
+      "family": "Huntemann",
+      "given": "N."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "volume": "130",
+  "issue": "25",
+  "page": "253001",
+  "DOI": "10.1103/PhysRevLett.130.253001",
+  "URL": "https://doi.org/10.1103/PhysRevLett.130.253001"
+}

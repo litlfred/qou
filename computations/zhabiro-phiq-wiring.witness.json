@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T13:59:48.986229+00:00",
-  "commitSha": "bce13f80469461c5a1bc42b8ac75e80530c4cbf6",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T13:20:46.751440+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "eulerCoeff_closed_form_matches_recurrence",
-      "computed": "5.09789e-57",
+      "computed": "2.54895e-57",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-45",
@@ -14,7 +14,7 @@
     },
     {
       "name": "eulerTrunc_eq_cyclotomic_partial_sum",
-      "computed": "1.31059e-51",
+      "computed": "4.40279e-52",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
@@ -22,26 +22,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 143,
+  "durationMs": 1134,
   "computation": "zhabiro-phiq-wiring",
   "scriptFile": "zhabiro_phiq_wiring.py",
-  "scriptHash": "4d8901b82c71",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "9c443690c666",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,8 +54,8 @@
   "q0_source": "qou_substrate.constants.q_at (proton pin)",
   "depth_N": 12,
   "result": {
-    "eulerCoeff_recurrence_max_abs_err": "5.09789e-57",
-    "eulerTrunc_eq_cyclotomic_max_abs_err": "1.31059e-51",
+    "eulerCoeff_recurrence_max_abs_err": "2.54895e-57",
+    "eulerTrunc_eq_cyclotomic_max_abs_err": "4.40279e-52",
     "brane_z_hbar_q_squared": "0.00981718645427507381056905717956",
     "phi_q_convergent": "1.09359786547291912939309464666",
     "n0_to_phi_correction": "0.093597865472919129393094646663",

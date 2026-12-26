@@ -1,0 +1,191 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:01.260959+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_nuclear_continuum_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateNuclearContinuumBridge (SymPy exact algebraic verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.209265379e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (with mp.workdps(110)) across all 4 pillars"
+    },
+    {
+      "name": "ikeda_sum_rule_and_lorentz_lorenz_strict_quenching",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateNuclearContinuumBridge.ikeda_neutron_rich_lower_bound & lorentz_lorenz_strict_quenching"
+    },
+    {
+      "name": "imme_quartet_third_diff_mirror_and_fcc_c_positivity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateNuclearContinuumBridge.imme_quartet_third_diff_zero & imme_uniform_sphere_c_pos"
+    },
+    {
+      "name": "su3_hyperon_rmf_coupling_and_optical_potential_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateNuclearContinuumBridge.su3_omega_coupling_strict_hierarchy & hyperon_optical_potential_hierarchy"
+    },
+    {
+      "name": "double_lambda_attractive_bond_and_shell_scaling_monotone",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateNuclearContinuumBridge.double_lambda_attractive_bond_bound & hypernuclear_shell_scaling_monotone"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "qou-substrate-nuclear-continuum-bridge",
+  "scriptFile": "qou_substrate_nuclear_continuum_bridge_probe.py",
+  "scriptHash": "523c81dd8fc0",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/qou_substrate_nuclear_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/qou_substrate_nuclear_continuum_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 (Wave 7) — QOU discrete FCC/RMF and SU(3)_F x SU(2)_I x SU(2)_S substrate derivation of Ikeda GT sum rule, IMME/Nolen-Schiffer, SU(3) hyperon RMF coupling hierarchy, and double-Lambda bond energy & A^{-2/3} shell scaling (110/85-dps)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29",
+      "wave": "F29-Wave7-Nuclear-Hypernuclear-Collective-Continuum",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean"
+    },
+    "symbolic_verification": {
+      "ikeda_sum_rule_defect": 0,
+      "imme_quartet_and_mirror_defect": 0,
+      "su3_quark_counting_defect": 0,
+      "double_lambda_and_shell_scaling_defect": 0
+    },
+    "upstream_qou_rmf_fcc_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "M_N_avg_MeV": "938.9101341452438722593367500000000000000000000000000000000000000000000000000000000000",
+      "r0_FCC_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "rho0_FCC_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "S_N0_RMF_MeV": "437.4370692640158740600977879136056240775874057124874473876978514187833073643959614025",
+      "V_N0_RMF_MeV": "359.0426405796870156665834852980689668077828032528623991768972921487122117414972012023",
+      "z_m_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "g_A_cloudy_bag": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f_pi_QOU_MeV": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+      "m_omega_QOU_MeV": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+      "m_phi_GMO_MeV": "1063.422265758348346763668328737007263059172492990172372092806747189419282466335711216",
+      "m_Delta_QOU_MeV": "1218.156127276410194436932785965569269464754411860189490297158044689138964650456266910",
+      "m_Lambda_QOU_MeV": "1115.963451849859967259336700000000000000000000000000000000000000000000000000000000000",
+      "m_Sigma_QOU_MeV": "1177.393087146694603185395192976760490807647217827956816110977791531027162360245586705",
+      "m_Xi_QOU_MeV": "1328.799162278531427885356045516166951611198047531763457378844172009178983227371152974"
+    },
+    "pillar1_ikeda_gt_sum_rule_and_quenching_85dps": {
+      "ikeda_exact_3_N_minus_Z": {
+        "12C_self_conjugate": 0,
+        "48Ca": 24,
+        "71Ga": 27,
+        "90Zr": 30,
+        "208Pb": 132
+      },
+      "chi_Delta_bulk_rho0": "0.4839234624701599774271499289407995339050724730250786541144147007337926321619722869406",
+      "q_amp_bulk": "0.8610981361435965207631090557625873720353089140874826040998871493000946941815090284382",
+      "Q_GT_bulk": "0.7414900000699758887510169717390380993518084808371298602606960432763622683235520175651",
+      "Q_GT_half_density_surface": "0.8563015720997895384742487920781728390942045488623372028636568636609795394876750096537"
+    },
+    "pillar2_imme_and_nolen_schiffer_fcc_85dps": {
+      "c_Coul_FCC_MeV": {
+        "A_9": "0.3543825361665788319950822036698532857006322402690309194141180781012427623948954534466",
+        "A_13": "0.3135008318899728377471360522123580277446021929107135043349262583186814733136013476497",
+        "A_17": "0.2866840346581804779988589860266648356324271449548503880410861443947357489052536832571",
+        "A_21": "0.2671858063236519117928886494386459237916766774944419175552527121391099169797135722503",
+        "A_37": "0.2212173779150069222020359967402352163244689854287687425216238341201547547807071902338"
+      },
+      "quartet_A9_third_diff_resid": "0e-105",
+      "quartet_A9_mirror_diff_resid": "0e-106"
+    },
+    "pillar3_su3_hyperon_rmf_hierarchy_85dps": {
+      "V_omega_Lambda_MeV": "239.3617603864580104443889901987126445385218688352415994512648614324748078276648008016",
+      "V_omega_Sigma_MeV": "239.3617603864580104443889901987126445385218688352415994512648614324748078276648008016",
+      "V_omega_Xi_MeV": "119.6808801932290052221944950993563222692609344176207997256324307162374039138324004008",
+      "S_sigma_Lambda_MeV": "268.0124593424722510218170734314974509462860905146412455012159111589721845445271483983",
+      "S_sigma_Xi_MeV": "134.0062296712361255109085367157487254731430452573206227506079555794860922722635741992",
+      "S_sigma_Sigma_SU3_MeV": "178.6749728949815006812113822876649672975240603430941636674772741059814563630180989322",
+      "U_Lambda_rho0_MeV": "-28.65069895601424057742808323278480640776422167939964604995104972649737671686234759677",
+      "U_Xi_rho0_MeV": "-14.32534947800712028871404161639240320388211083969982302497552486324868835843117379838",
+      "U_Sigma_rho0_SU3_MeV": "60.68678749147650976317760791104767724099780849214743578378758732649335146464670186934",
+      "m_omega_over_m_phi_sq_QOU": "0.6034244019057475455450566689663498084642892953515740685055455238246398599232790979840"
+    },
+    "pillar4_double_lambda_bond_and_shell_scaling_85dps": {
+      "B_Lambda_5He_QOU_MeV": "7.217701272936888912857039328937174881210026738307307637446679585261155694463933356643",
+      "Delta_B_LL_6LLHe_QOU_MeV": "0.4907201357045634382593707603644905621816153031805511406392435231656997333063269090253",
+      "B_LL_6LLHe_QOU_MeV": "14.92612268157834126397344941823884032460166877979516641553260269368801112223419362231",
+      "K_Lambda_FCC_1s_MeV": "125.3409308167868731641646475822693307605082010572461379575794326273380591668608726601",
+      "K_Lambda_eff_shell_MeV": "62.67046540839343658208232379113466538025410052862306897878971631366902958343043633005",
+      "B_Lambda_1s_shell_scaling_MeV": {
+        "A_5": "7.217701272936888912857039328937174881210026738307307637446679585261155694463933356643",
+        "A_12": "16.69406989927526076481823701835743278980933561801060848689832559157447569168361857739",
+        "A_16": "18.78071913417131685984618716144629004518902479852784596077081875535070487492173452235",
+        "A_40": "23.29244953524490266128532225682289852612567294412656144682495719118832146126274403674",
+        "A_89": "25.50679274174317301174186632866576863645615440841858211350338106212498258788784878143",
+        "A_139": "26.31516392131334346132326569146321489876726173730570460375556147593444543564677840704",
+        "A_208": "26.86549696199860914047018875333583328246527242609005701249851543140467596546208424350"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed experimental values strictly for comparison; NEVER fed into predictions.",
+      "RCNP_90Zr_Q_GT_50MeV": "0.88 +/- 0.06 (Yako et al. 2005, PLB 615, 193)",
+      "qou_Q_GT_surf_pull_vs_RCNP_sigma": "-0.394974",
+      "AME2020_IMME_A9_c_keV": "264.6 +/- 0.8 (AME2020 / MacCormick & Audi 2014)",
+      "qou_c_FCC_A9_keV": "354.383",
+      "hypernuclear_U_Lambda_exp_MeV": "-28.5 +/- 1.5 (Gal, Hungerford & Millener 2016, RMP 88, 035004)",
+      "qou_U_Lambda_pull_sigma": "-0.100466",
+      "hypernuclear_U_Xi_exp_MeV": "-14.0 +/- 2.0 (KEK/J-PARC E05/E07)",
+      "qou_U_Xi_pull_sigma": "-0.162675",
+      "nagara_6LLHe_Delta_B_LL_MeV": "0.67 +/- 0.17 (Takahashi et al. 2001 / Ahn et al. 2013)",
+      "qou_Delta_B_LL_pull_vs_nagara_sigma": "-1.05459",
+      "B_Lambda_208Pb_1s_exp_MeV": "26.3 +/- 0.8 (Gal et al. 2016)",
+      "qou_B_Lambda_208Pb_1s_MeV": "26.8655",
+      "qou_B_Lambda_208Pb_pull_sigma": "0.706871"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): boguta-bodmer-unified-rmf, hadron-octet-decuplet-spectrum-bridge, kaon-decays-vector-meson-ksrf, nucleon-two-body-pion-cloud-moments, quantum-metrology-and-alpha-recoil-bridge, superheavy-magic-and-charge-radii",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

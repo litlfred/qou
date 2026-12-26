@@ -1,15 +1,15 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:43:04.283794+00:00",
-  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:52:45.652636+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "nine_strand_cabled_atom_trace_factorization_rel_err",
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-100",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-100",
       "source": "Direct 9-strand Coxeter/Hecke Markov trace matches (2z-h)(z-h)*Pp*Pn*Pe to < 1e-105"
     },
     {
@@ -17,7 +17,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-100",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-100",
       "source": "Non-sequential star-interleaved 9-strand tree matches tr_treeBondExpr to < 1e-105"
     },
     {
@@ -25,7 +25,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-105",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-105",
       "source": "6-strand pp-bonded word vanishes identically at z = 0 (tr_cabledAtomTree_eq_zero_of_bare_bond)"
     },
     {
@@ -33,7 +33,7 @@
       "computed": "1.30211667843e-111",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-100",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-100",
       "source": "(q^2+1)^2 * tr_z(W_atom) matches CommRing cleared Convention-D formula to < 1e-105"
     },
     {
@@ -59,19 +59,19 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 53,
   "computation": "atomic-trace-and-ribbon-hypercharge-probe",
   "scriptFile": "atomic_trace_and_ribbon_hypercharge_probe.py",
-  "scriptHash": "cac80ce5dd59",
-  "scriptCommitSha": "bc6733ae2f97b1ea51d16a5d21598b724f6b40a6",
+  "scriptHash": "1383f05cb4b8",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 110,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 50,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

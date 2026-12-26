@@ -11,7 +11,7 @@ $$
 3. *$[K]_M$ is the **Markov-equivalence class** of a closed braid $K$. It is represented canonically by the Gröbner--Shirshov normal form $\mathrm{GS}(P)$ of its associated Hecke element $T_w \in H_{n_0}(q)$.*
 4. *$n_0$ is the **coarse strand count** at level $\ell$: the minimal number of strands needed to express $K$ as a closed braid at its own level.*
 
-*The class $[K]_M$ is not intrinsically confined at every value of the :refterm[aether parameter]{#aether-parameter} $q$. Confinement is a two-layer $q$-indexed predicate $\mathrm{confined}(P, q)$ requiring both topological-algebraic indecomposability and active Wedderburn block-character positivity:*
+*The class $[K]_M$ is not intrinsically confined at every value of the :refterm[aether deformation parameter]{#aether-parameter} $q$. Confinement is a two-layer $q$-indexed predicate $\mathrm{confined}(P, q)$ requiring both topological-algebraic indecomposability and active Wedderburn block-character positivity:*
 
 1. ***Topological and algebraic layer ($q$-independent).** The closed braid $[K]_M$ is a **Brunnian link** of $c \ge 3$ components — nontrivial in $S^3$, with every proper sublink unlinked ([Brunnian property](#prop:brunnian-property-of-borromean); \cite{kawauchi1996}) — together with the explicit **$c = 2$ Hopf-closure fallback** for valence-$2$ two-component closures (mesons $\sigma_0^{\pm 2} \in B_2$ and the primary three-strand lepton closures, whose proper one-component sublinks are unknots); and its canonical normal form $\mathrm{GS}(P)$ under the completed Bokut--Shiao / Kang--Lee--Lee--Oh Gröbner--Shirshov rewriting system for $H_{n_0}(q)$ \cite{bokut2001,kangleeleeoh2002} is **bridge-indecomposable** across strand windows (it does not factor into commuting words on disjoint sub-registers).*
 2. ***Quantum-regime block-character layer ($q$-dependent).** Across every active Wedderburn block $\lambda \vdash n_0$ carrying positive Markov weight $y_\lambda(q) > 0$, the irreducible block character is non-negative,*
@@ -37,5 +37,3 @@ Consequently $\mathrm{confined}(\mathcal{B}_3, q)$ holds for $q > 1$ if and only
 
 **Canonical representative.**
 *Among all closed-braid words in $[K]_M$, one chooses the one with the shortlex-minimal Gröbner--Shirshov normal form as the canonical representative $\mathrm{GS}(P)$. One computes the witness data $k_{\max}(P, q)$ on this representative. Two particles are equal if and only if their names are equal, which occurs if and only if $\mathrm{GS}(P_1) = \mathrm{GS}(P_2)$.*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

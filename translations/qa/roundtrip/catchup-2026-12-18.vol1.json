@@ -1,0 +1,653 @@
+{
+ "ar6752b5": {
+  "locale": "ar",
+  "source": "For each $s$ the value is a scalar, because the Markov trace $\\mathrm{tr}_M$ takes $\\mathrm{End}_{\\mathbf{C}}(A)$ to $\\mathrm{End}(\\mathbf{1})$.",
+  "back": "For every $s$ the value is a scalar, because the Markov trace $\\mathrm{tr}_M$ takes $\\mathrm{End}_{\\mathbf{C}}(A)$ to $\\mathrm{End}(\\mathbf{1})$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "arfc53bd": {
+  "locale": "ar",
+  "source": "At parameter one the conjecture fails exactly for the binary dihedral groups. Their quantum analogue collapses to the torus as soon as the square of the parameter is not one.",
+  "back": "At parameter one the conjecture fails exactly for the binary dihedral groups (binary dihedral). And its quantum analogue collapses to the torus as soon as the square of the parameter is not one.",
+  "grade": "minor",
+  "note": "\"Their quantum analogue\" (of the binary dihedral groups) became \"its quantum analogue\", shifting the referent toward the conjecture"
+ },
+ "arcb2b41": {
+  "locale": "ar",
+  "source": "For statement (2), naturality of the frame coaction $\\delta \\colon \\mathrm{Id}_{\\mathbf{C}} \\Rightarrow A \\otimes \\mathrm{Id}_{\\mathbf{C}}$ gives $(\\mathrm{id}_A \\otimes f) \\circ \\delta_X = \\delta_Y \\circ f$ for every morphism $f \\colon X \\to Y$ in $\\mathbf{C}$. Tensoring on the left with $\\mathrm{id}_A$, applying naturality of $\\alpha_{A,A,-}^{-1}$, exchanging $(\\mathrm{ev}_A \\otimes \\mathrm{id})$ past $f$, and applying naturality of the left unitor $\\lambda$ yields $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$. Applying $\\tau$ and using naturality of the monoidal coherence map $\\mu_{A,-} \\colon \\tau(A) \\otimes_R \\tau(-) \\to \\tau(A \\otimes -)$ gives",
+  "back": "As for statement (2), the naturality of the coaction of the frame $\\delta \\colon \\mathrm{Id}_{\\mathbf{C}} \\Rightarrow A \\otimes \\mathrm{Id}_{\\mathbf{C}}$ gives the relation $(\\mathrm{id}_A \\otimes f) \\circ \\delta_X = \\delta_Y \\circ f$ for every morphism $f \\colon X \\to Y$ in $\\mathbf{C}$. Tensoring on the left with $\\mathrm{id}_A$, applying the naturality of $\\alpha_{A,A,-}^{-1}$, commuting $(\\mathrm{ev}_A \\otimes \\mathrm{id})$ past $f$, and applying the naturality of the left unitor $\\lambda$ give $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$. Applying $\\tau$ and using the naturality of the monoidal coherence map $\\mu_{A,-} \\colon \\tau(A) \\otimes_R \\tau(-) \\to \\tau(A \\otimes -)$ give",
+  "grade": "ok",
+  "note": ""
+ },
+ "are16efc": {
+  "locale": "ar",
+  "source": "Weight multiplicity-freeness and tomographically dark states. For any abelian weight assignment $w \\colon \\{1, \\dots, n\\} \\to W$ on $\\tau(V)$, commutativity $w(a) + w(b) = w(b) + w(a)$ bounds the number of distinct two-strand weights on $\\tau(V \\otimes V)$ by $\\frac{n(n+1)}{2}$, tightened to $\\lfloor n^2/2 \\rfloor + 1$ when weights pair into opposite self-dual characters $(-\\chi, +\\chi)$ (plus $0$ for odd $n$) under $U^{\\mathsf{T}} E U = E$. Thus $\\tau(V_2)$ is weight multiplicity-free ($n^2 - 1 \\le \\frac{n(n+1)}{2}$) if and only if $n = 2$, where every simple sector $\\tau(V_k)$ splits into $k + 1$ distinct weights $\\{k, k - 2, \\dots, -k\\}$ of multiplicity one and $\\sum_k (k + 1)\\operatorname{rank}_R \\mathrm{Mult}_k(m) = 2^m$ resolves every $m$-strand fibre alongside its Gelfand–Tsetlin fusion history with zero tomographically dark multiplicity (whereas $\\tau(V_2)$ carries at least $8 - 5 = 3$ self-dual dark states at $n = 3$ and $15 - 9 = 6$ at $n = 4$).",
+  "back": "Weight multiplicity-freeness and tomographically dark states (tomographically). For any commutative weight assignment $w \\colon \\{1, \\dots, n\\} \\to W$ on $\\tau(V)$, commutativity $w(a) + w(b) = w(b) + w(a)$ bounds the number of distinct two-strand weights on $\\tau(V \\otimes V)$ by $\\frac{n(n+1)}{2}$, and the bound is sharpened to $\\lfloor n^2/2 \\rfloor + 1$ when the weights pair into opposite self-dual characters $(-\\chi, +\\chi)$ (with $0$ for $n$ odd) under $U^{\\mathsf{T}} E U = E$. Thus $\\tau(V_2)$ is free of weight multiplicity ($n^2 - 1 \\le \\frac{n(n+1)}{2}$) if and only if $n = 2$, where each simple sector $\\tau(V_k)$ splits into $k + 1$ distinct weights $\\{k, k - 2, \\dots, -k\\}$ of multiplicity one, and $\\sum_k (k + 1)\\operatorname{rank}_R \\mathrm{Mult}_k(m) = 2^m$ resolves every $m$-strand fiber with its Gelfand–Tsetlin fusion history with zero tomographically dark multiplicity (whereas $\\tau(V_2)$ carries at least $8 - 5 = 3$ self-dual dark states at $n = 3$ and $15 - 9 = 6$ at $n = 4$).",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar5742bc": {
+  "locale": "ar",
+  "source": "The next chapter imposes rigidity, non-degenerate Haar integration, observability, measurability, and the two-strand volume constraint to define a :refterm[Quantum Observable Universe]{#quantum-observable-universe}, derives categorical $\\mathrm{SU}(2)$ emergence and the quadratic extension of the vacuum ring carrying the chiral braiding parameter, and constructs the Reeb derivation controlling one-parameter flow. The following chapters trace the algebraic and geometric consequences of that structure.",
+  "back": "The next chapter imposes rigidity, a nondegenerate Haar integral, observability, measurability, and the two-strand size constraint to define the :refterm[quantum observable universe]{#quantum-observable-universe}, derives the categorical emergence of $\\mathrm{SU}(2)$ and the quadratic extension of the vacuum ring carrying the chiral braiding parameter, and builds the Reeb derivation controlling the one-parameter flow. The subsequent chapters trace the algebraic and geometric consequences of that structure.",
+  "grade": "minor",
+  "note": "\"two-strand volume constraint\" became \"two-strand size constraint\""
+ },
+ "ar71723e": {
+  "locale": "ar",
+  "source": "The defining identity $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ must hold for every $\\alpha \\in \\Omega^k(A)$, so it fixes how $\\star\\beta$ pairs with all $k$-forms, and non-degeneracy says that this pairing determines an $(n-k)$-form. Concretely, let $\\star_1$ and $\\star_2$ both satisfy the identity and fix $\\beta$. For every $\\alpha$, linearity of the wedge pairing in its second argument gives $\\alpha \\wedge (\\star_1 \\beta - \\star_2 \\beta) = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} - \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} = 0$. By the non-degeneracy hypothesis, $\\star_1 \\beta - \\star_2 \\beta = 0$. As $\\beta$ was arbitrary, $\\star_1 = \\star_2$. $\\square$",
+  "back": "The defining identity $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ must hold for every $\\alpha \\in \\Omega^k(A)$, and so it fixes how $\\star\\beta$ pairs with all forms of degree $k$, and nondegeneracy says that this pairing determines a form of degree $(n-k)$. Concretely, let each of $\\star_1$ and $\\star_2$ satisfy the identity, and fix $\\beta$. For every $\\alpha$, the linearity of the wedge pairing in its second argument gives $\\alpha \\wedge (\\star_1 \\beta - \\star_2 \\beta) = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} - \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} = 0$. By the nondegeneracy hypothesis, $\\star_1 \\beta - \\star_2 \\beta = 0$. Since $\\beta$ is arbitrary, $\\star_1 = \\star_2$. $\\square$",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar60205f": {
+  "locale": "ar",
+  "source": "Let $V$ be a module over a commutative ring $R$ and $\\Delta_q \\colon V \\to V$ an $R$-linear operator, and read solutions as in <a0>existence of a formal solution of the $q$-heat equation</a0>: divided-power series $u(t) = \\sum_{n \\geq 0} u_n\\, t^{[n]}$ with $\\partial_t u = -\\Delta_q u$.",
+  "back": "Let $V$ be a module over a commutative ring $R$ and $\\Delta_q \\colon V \\to V$ an $R$-linear operator, and let us read the solutions as in <a0>existence of a formal solution to the $q$-deformed heat equation</a0>: divided power series $u(t) = \\sum_{n \\geq 0} u_n\\, t^{[n]}$ with $\\partial_t u = -\\Delta_q u$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar0fc7ee": {
+  "locale": "ar",
+  "source": "In particular every endomorphism of $V_0 \\otimes V_0$, the braiding included, is a combination $a \\cdot \\mathrm{id} + b \\cdot e$ and satisfies a quadratic equation whose two roots are its values on the two summands.",
+  "back": "In particular every endomorphism of $V_0 \\otimes V_0$, including the braiding, is a combination $a \\cdot \\mathrm{id} + b \\cdot e$ and satisfies a quadratic equation whose two roots are its values on the direct summands.",
+  "grade": "minor",
+  "note": "\"the two summands\" became \"the direct summands\" (drops \"two\")"
+ },
+ "ar101555": {
+  "locale": "ar",
+  "source": "whose first term is a derivation. The second term is $\\delta$ followed by the map $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$. Suppose $A$ is commutative, the target $A \\otimes \\Omega^1(A)$ of the connections is a symmetric $A$-module (for instance with $\\otimes = \\otimes_A$, so that it is $\\Omega^1(A)$), $\\iota_\\xi$ is an $A$-module map from it to $A$, $\\varTheta_A$ is a fixed element of that target, independent of $\\nabla$, and morphisms are read as $R$-linear maps of modules. Then $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$ is $A$-linear, so the second term is a derivation and the conjecture holds. What remains open is the Leibniz rule for the second term without these commutativity and symmetry hypotheses, where $\\varTheta_A$ need not commute with the elements of $A$ and $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$ need not be a bimodule map.",
+  "back": "whose first term is a derivation. The second term is $\\delta$ followed by the map $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$. Suppose that $A$ is commutative, that the target of connections $A \\otimes \\Omega^1(A)$ is a symmetric $A$-module (for example with $\\otimes = \\otimes_A$, so that it is $\\Omega^1(A)$), that $\\iota_\\xi$ is a map of $A$-modules from it to $A$, that $\\varTheta_A$ is a fixed element of that target, independent of $\\nabla$, and that morphisms are read as $R$-linear maps between modules. Then $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$ is $A$-linear, so the second term is a derivation and the conjecture holds. What remains open is the Leibniz rule for the second term without these commutativity and symmetry hypotheses, where $\\varTheta_A$ need not commute with the elements of $A$ nor need $\\omega \\mapsto \\iota_\\xi(\\omega)\\,\\varTheta_A$ be a map of bimodules.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar2bf647": {
+  "locale": "ar",
+  "source": "Algebraic stage. The representation of the $n$-strand :refterm[braid group]{#braid-group} $B_n$ on $A^{\\otimes n}$, its factorization through the :refterm[Iwahori–Hecke quotient]{#hecke-algebra} $H_n(q)$ generated by $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$, and its closure under the :refterm[Jones–Markov trace]{#markov-trace} $\\mathrm{tr}_M$.",
+  "back": "The algebraic stage. The representation of the $n$-strand :refterm[braid group]{#braid-group} $B_n$ on $A^{\\otimes n}$, its factorization through the :refterm[Iwahori–Hecke quotient]{#hecke-algebra} $H_n(q)$ generated by $(\\sigma_i - q)(\\sigma_i + q^{-1}) = 0$, and its closure under the :refterm[Jones–Markov trace]{#markov-trace} $\\mathrm{tr}_M$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "arb03dff": {
+  "locale": "ar",
+  "source": "Let $\\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}, and assume that the pairing $(x, y) \\mapsto \\int_A (x^* \\cdot y)$ is non-degenerate and that, through the <a0>positive definite dagger</a0>, the variations $(\\delta\\psi)^*$ range over all covectors. Two of the variational equations of $\\mathfrak{S}_q$ are then the following.",
+  "back": "Let $\\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}, and suppose that the pairing $(x, y) \\mapsto \\int_A (x^* \\cdot y)$ is nondegenerate, and that the variations $(\\delta\\psi)^*$, via <a0>the positive-definite dagger</a0>, range over all conjugate vectors. Then two of the variational equations of $\\mathfrak{S}_q$ are the following.",
+  "grade": "major",
+  "note": "\"range over all covectors\" became \"range over all conjugate vectors\" (a different object in the hypothesis)"
+ },
+ "ar45ff09": {
+  "locale": "ar",
+  "source": "Braiding and the quadratic skein relation. The two crossings are $\\sigma$ and $\\sigma^{-1}$. For a quadratic crossing with invertible symmetric eigenvalue $\\lambda$ and antisymmetric eigenvalue $-\\lambda^{-1}$, the skein relation is $\\sigma-\\sigma^{-1}=h\\cdot\\mathrm{id}$, with $h=\\lambda-\\lambda^{-1}$.",
+  "back": "Braiding and the quadratic skein relation (skein). The two crossings are $\\sigma$ and $\\sigma^{-1}$. For a quadratic crossing with an invertible symmetric eigenvalue $\\lambda$ and an antisymmetric eigenvalue $-\\lambda^{-1}$, the skein relation is $\\sigma-\\sigma^{-1}=h\\cdot\\mathrm{id}$, with $h=\\lambda-\\lambda^{-1}$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "arc3e913": {
+  "locale": "ar",
+  "source": "Substituting the unit coaction gives $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. Naturality of the left unitor turns $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ into $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, and the interchange law combines $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ with $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ into $\\eta_A \\otimes f$. Nothing about the Hopf structure of $A$, its Haar integral or a ground ring is used; only the two hypotheses and monoidal coherence enter. The argument rewrites only with the naturality square, the hypothesis on $\\delta_{\\mathbf{1}}$ and the naturality of the inverse left unitor, so it holds in any monoidal category. $\\blacksquare$",
+  "back": "Substituting the coaction of the unit gives $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. The naturality of the left unitor converts $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ into $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, and the interchange law combines $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ with $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ into $\\eta_A \\otimes f$. Nothing is used about the Hopf structure of $A$, nor about its Haar integral, nor about a base ring; only the two hypotheses and monoidal coherence enter. The argument rewrites only by the naturality square, the hypothesis on $\\delta_{\\mathbf{1}}$, and the naturality of the inverse of the left unitor, and so it holds in any monoidal category. $\\blacksquare$",
+  "grade": "ok",
+  "note": ""
+ },
+ "ara35226": {
+  "locale": "ar",
+  "source": "Start from the closed loop. Its value $d$ lies in $E_0$, and by the <a0>loop-lift proposition</a0> the parameter $q$ is a root of",
+  "back": "Let us start from the closed loop. Its value $d$ lies in $E_0$, and by <a0>the loop lifting proposition</a0> the parameter $q$ is a root of",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar4e6606": {
+  "locale": "ar",
+  "source": "Why a twisted deformation can fail to be a sheaf. A twisted $R$-deformation of $\\mathcal{O}_M$ assigns a deformation to each small open set and gauge transformations on overlaps, but the gauge transformations need not satisfy the cocycle condition on triple overlaps; the defect is measured by its gauge gerbe $\\mathcal{G}$. The twisted deformation comes from a single global sheaf of deformation algebras exactly when $\\mathcal{G}$ has an object over all of $M$, and two such sheaves generate the same twisted deformation exactly when their objects are connected in $\\mathcal{G}(M)$. So items 1 and 2 say that the groupoid $\\mathcal{G}(M)$ is nonempty and connected.",
+  "back": "Why a twisted deformation may fail to be a sheaf (sheaf). A twisted deformation over $R$ of $\\mathcal{O}_M$ assigns a deformation to each small open set and gauge transformations on the overlaps, but the gauge transformations need not satisfy the cocycle condition on triple overlaps; the defect is measured by its gauge gerbe $\\mathcal{G}$. The twisted deformation comes from a single global sheaf of deformation algebras exactly when $\\mathcal{G}$ has an object over all of $M$, and two sheaves of this kind generate the same twisted deformation exactly when their two objects are connected in $\\mathcal{G}(M)$. So items 1 and 2 say that the groupoid $\\mathcal{G}(M)$ is nonempty and connected.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ar628c1e": {
+  "locale": "ar",
+  "source": "Comparison with characteristic zero proceeds through reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, finite-group representation theory, and Betti-number matching. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at a root of unity yields the Jones polynomial $J_K(q)$ via the :refterm[Markov trace]{#markov-trace}. This recovers the knot-theoretic output of the archimedean models.",
+  "back": "The comparison with characteristic zero proceeds via reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, the representation theory of finite groups, and matching of Betti numbers. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at a root of unity gives the Jones polynomial $J_K(q)$ via the :refterm[Markov trace]{#markov-trace}. This recovers the knot-theoretic outputs in the Archimedean models.",
+  "grade": "ok",
+  "note": ""
+ },
+ "are6984d": {
+  "locale": "ar",
+  "source": "For the ordinary series, $\\partial_t \\sum c_n t^n = \\sum (n+1)\\, c_{n+1}\\, t^n$, so the equation reads $(n+1)\\, c_{n+1} = -\\Delta_q c_n$. When every $n!$ is a unit, so is every $n + 1$, because it divides $(n+1)!$. The recursion $c_0 = u_0$, $c_{n+1} = (n+1)^{-1}(-\\Delta_q c_n)$ then defines a solution. Multiplying out, $n!\\, c_n = (-\\Delta_q)^n u_0$: this holds at $n = 0$, and $(n+1)!\\, c_{n+1} = n!\\,(n+1)\\,c_{n+1} = n!\\,(-\\Delta_q c_n) = -\\Delta_q (n!\\, c_n)$. So $c_n = (-1)^n \\Delta_q^{\\,n} u_0/n!$, which is the displayed series, the image of the divided-power solution under $t^{[n]} \\mapsto t^n/n!$.",
+  "back": "For the ordinary series, $\\partial_t \\sum c_n t^n = \\sum (n+1)\\, c_{n+1}\\, t^n$, so the equation becomes $(n+1)\\, c_{n+1} = -\\Delta_q c_n$. When every $n!$ is a unit, so is every $n + 1$, because it divides $(n+1)!$. Then the recursion $c_0 = u_0$, $c_{n+1} = (n+1)^{-1}(-\\Delta_q c_n)$ defines a solution. Multiplying, we get $n!\\, c_n = (-\\Delta_q)^n u_0$: this holds at $n = 0$, and $(n+1)!\\, c_{n+1} = n!\\,(n+1)\\,c_{n+1} = n!\\,(-\\Delta_q c_n) = -\\Delta_q (n!\\, c_n)$. Hence $c_n = (-1)^n \\Delta_q^{\\,n} u_0/n!$, which is the displayed series, that is, the image of the divided power solution under $t^{[n]} \\mapsto t^n/n!$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es1d9dd0": {
+  "locale": "es",
+  "source": "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero. The same bracket argument is step (3) of the proof of the <a0>fibre-adjoint involution</a0>.",
+  "back": "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$, the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so that the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. For generic $q$, the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ remains simple \\cite{kassel1995}, so that, by Schur's lemma, $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ also holds there; this quantum statement is cited and used as an input, not proved again. Neither of the two statements refers to the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so that the invariants of that coaction are the class functions and are not zero. The same bracket argument is step (3) of the proof of the <a0>adjoint involution of the fiber</a0>.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es455920": {
+  "locale": "es",
+  "source": "Horizontal--vertical characterisation. $d_q$ is the unique morphism $D \\colon X \\to Y$ satisfying $\\pi_H \\circ D = q^{-1}\\,(\\pi_H \\circ d)$ and $\\pi_V \\circ D = \\pi_V \\circ d$.",
+  "back": "Horizontal--vertical characterization. $d_q$ is the unique morphism $D \\colon X \\to Y$ that satisfies $\\pi_H \\circ D = q^{-1}\\,(\\pi_H \\circ d)$ and $\\pi_V \\circ D = \\pi_V \\circ d$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es334c8f": {
+  "locale": "es",
+  "source": "Maximal sieve. All of $\\downarrow w$ contains $w$, and the one-element family $\\{w\\}$ has join $w$.",
+  "back": "Maximal sieve. Every $\\downarrow w$ contains $w$, and the one-element family $\\{w\\}$ has supremum $w$.",
+  "grade": "minor",
+  "note": "\"All of $\\downarrow w$ contains w\" became \"Every $\\downarrow w$ contains w\" (whole down-set read as a quantifier over down-sets)"
+ },
+ "es45931b": {
+  "locale": "es",
+  "source": "The defect from $\\tfrac14 r$. To compare the entry $q^2/s$ with $\\tfrac14 r$, clear the denominators $q^7$ and $s$. Writing $r = (q + q^{-1})(q^6 + q^{-6})/s$, the product $q^7 s\\,(r - 4q^2/s)$ is $q^7 (q + q^{-1})(q^6 + q^{-6}) - 4q^9$. Expanding the first product gives $q^{14} + q^{12} + q^2 + 1$, so the whole is the polynomial $P(q) = q^{14} + q^{12} - 4q^9 + q^2 + 1$. It is not the zero polynomial, its value at $q = 2$ is not zero, and its coefficients add up to $0$, so $P(1) = 0$: at $q = 1$ the entry and $\\tfrac14 r$ agree.",
+  "back": "The defect with respect to $\\tfrac14 r$. To compare the entry $q^2/s$ with $\\tfrac14 r$, the denominators $q^7$ and $s$ are cleared. Writing $r = (q + q^{-1})(q^6 + q^{-6})/s$, the product $q^7 s\\,(r - 4q^2/s)$ is $q^7 (q + q^{-1})(q^6 + q^{-6}) - 4q^9$. Expanding the first product gives $q^{14} + q^{12} + q^2 + 1$, so that the total is the polynomial $P(q) = q^{14} + q^{12} - 4q^9 + q^2 + 1$. It is not the zero polynomial, its value at $q = 2$ is not zero, and its coefficients sum to $0$, so that $P(1) = 0$: at $q = 1$ the entry and $\\tfrac14 r$ coincide.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es61125d": {
+  "locale": "es",
+  "source": "$q^n + q^{-n} = s_n$, $q^n - q^{-n} = h\\,u_n$ and $[n]_q = u_n$; so every q-integer and every $q^n + q^{-n}$ lies in $k$.",
+  "back": "$q^n + q^{-n} = s_n$, $q^n - q^{-n} = h\\,u_n$ and $[n]_q = u_n$; thus, every q-integer and every $q^n + q^{-n}$ is in $k$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es366aec": {
+  "locale": "es",
+  "source": "Proof. Everything lives among the units $\\pm\\varepsilon^k$, because $\\varepsilon^3 + \\varepsilon^2 = 1$ makes $1 - (\\pm\\varepsilon^k)$ again of that form for twelve of them: for instance $1 - \\varepsilon = \\varepsilon^5$, $1 - \\varepsilon^2 = \\varepsilon^3$ and $1 - \\theta = \\varepsilon^{-3}$. A five-term relation at a pair of these units therefore has all five arguments of the same form, and the relations become integer vectors on twelve symbols. Row reduction over $\\mathbb{Z}$ shows that $6[y] - 6[\\theta]$ is a combination of seven of them, at the pairs",
+  "back": "Proof. Everything takes place among the units $\\pm\\varepsilon^k$, because $\\varepsilon^3 + \\varepsilon^2 = 1$ makes $1 - (\\pm\\varepsilon^k)$ again of that form for twelve of them: for example, $1 - \\varepsilon = \\varepsilon^5$, $1 - \\varepsilon^2 = \\varepsilon^3$ and $1 - \\theta = \\varepsilon^{-3}$. A five-term relation in a pair of these units therefore has its five arguments of the same form, and the relations become integer vectors over twelve symbols. Row reduction over $\\mathbb{Z}$ shows that $6[y] - 6[\\theta]$ is a combination of seven of them, in the pairs",
+  "grade": "ok",
+  "note": ""
+ },
+ "es5d0c57": {
+  "locale": "es",
+  "source": "The action. Placing $s$ beside the source strand of $f$ and then applying $f$ defines $s \\cdot f$. Placing nothing ($s = \\mathrm{id}_{\\mathbf{1}}$) changes nothing, and placing $t$ and then $s$ beside the same strand is placing their composite, because tensoring with $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$.",
+  "back": "The action. Placing $s$ next to the source strand of $f$ and then applying $f$ defines $s \\cdot f$. Placing nothing ($s = \\mathrm{id}_{\\mathbf{1}}$) changes nothing, and placing $t$ and then $s$ next to the same strand is equivalent to placing their composition, because tensoring with $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es57a1e0": {
+  "locale": "es",
+  "source": "The rotation law. By hypothesis the undeformed Reeb flow acts on the chart by phase rotations of $Z$, $Z \\mapsto e^{-it}Z$. It is assumed here rather than derived. A phase rotation at real rate $\\lambda$ has infinitesimal generator $J\\lambda$, so the second hypothesis, that the <a0>$q$-deformed Reeb flow</a0> rotates at rate $\\lambda = \\hbar_q$, is the identity $\\mathcal{L}_\\xi Z = J\\hbar_q Z$. Since the <a1>quantum Planck constant</a1> $\\hbar_q = 1 - q^{-1}$ tends to $0$ as $q \\to 1$, the generator $J\\hbar_q$ tends to zero and the rotation stops at the classical end of the chart, which is the end where $Z \\to \\infty$.",
+  "back": "The rotation law. By hypothesis, the undeformed Reeb flow acts on the chart by phase rotations of $Z$, $Z \\mapsto e^{-it}Z$. Here it is assumed instead of being derived. A phase rotation at real speed $\\lambda$ has infinitesimal generator $J\\lambda$, so the second hypothesis, that the <a0>$q$-deformed Reeb flow</a0> rotates at speed $\\lambda = \\hbar_q$, is the identity $\\mathcal{L}_\\xi Z = J\\hbar_q Z$. Since the <a1>quantum Planck constant</a1> $\\hbar_q = 1 - q^{-1}$ tends to $0$ as $q \\to 1$, the generator $J\\hbar_q$ tends to zero and the rotation stops at the classical end of the chart, which is the end where $Z \\to \\infty$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es4b6495": {
+  "locale": "es",
+  "source": "Everything rests on one property of the $q$-exponential: its Jackson derivative is itself, so differentiating $\\exp_q(-sX)$ in $s$ brings down a factor $-X$. Pairing with $f$ under the trace turns this into the $q$-difference equation of item 2, the $q$-analogue of the classical rule $\\frac{d}{ds}\\mathcal{L}[f] = -\\mathcal{L}[x f]$. The equation lowers the power of $s$ by one while raising the power of $X$ by one, so it reads as a recursion on coefficients, and a recursion with a given starting value has exactly one solution. That gives item 3.",
+  "back": "Everything rests on a property of the $q$-exponential: its Jackson derivative is itself, so that differentiating $\\exp_q(-sX)$ with respect to $s$ brings out a factor $-X$. The pairing with $f$ under the trace turns this into the $q$-difference equation of item 2, the $q$-analogue of the classical rule $\\frac{d}{ds}\\mathcal{L}[f] = -\\mathcal{L}[x f]$. The equation lowers the power of $s$ by one while raising the power of $X$ by one, so that it reads as a recursion on the coefficients, and a recursion with a given initial value has exactly one solution. That gives item 3.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es844178": {
+  "locale": "es",
+  "source": "The lemma assumes that $\\tau(V)$ is free of rank $2$, so $\\Lambda^2 \\tau(V)$ is free of rank $1$, generated by $e_0 \\wedge e_1$. (That rank two is forced by $\\Lambda^2 V \\cong \\mathbf{1}$ would use the count $\\mathrm{rank}(\\Lambda^2 V) = \\binom{r}{2}$, which holds only under <a0>the rank-naturality conjecture</a0>; that step belongs to the <a1>parent theorem</a1> and is not used here.) The induced operator $\\Lambda^2 g_V$ acts on this rank-$1$ module as scalar multiplication by $\\det(g_V)$. Following diagram <a2>above</a2> from the top-left to the bottom-right:",
+  "back": "The lemma assumes that $\\tau(V)$ is free of rank $2$, so that $\\Lambda^2 \\tau(V)$ is free of rank $1$, generated by $e_0 \\wedge e_1$. (That rank two be imposed by $\\Lambda^2 V \\cong \\mathbf{1}$ would use the count $\\mathrm{rank}(\\Lambda^2 V) = \\binom{r}{2}$, which only holds under <a0>the rank naturality conjecture</a0>; that step belongs to the <a1>main theorem</a1> and is not used here). The induced operator $\\Lambda^2 g_V$ acts on this rank-$1$ module as scalar multiplication by $\\det(g_V)$. Following the diagram <a2>above</a2> from the upper-left corner to the lower-right:",
+  "grade": "minor",
+  "note": "\"parent theorem\" became \"main theorem\""
+ },
+ "es02c485": {
+  "locale": "es",
+  "source": "Specialising to $u = v = q^{-1}$ yields $(q^{-2}\\alpha, \\beta, \\gamma, q^2\\delta)$, which agrees with $\\sigma$ on all four generators $(\\alpha, \\beta, \\gamma, \\delta)$. By universal uniqueness of $R$-algebra homomorphisms out of $\\mathcal{O}_q(\\mathrm{SU}(2))$, $\\sigma = L_{\\chi_{q^{-1}}} \\circ R_{\\chi_{q^{-1}}}$.",
+  "back": "Specializing to $u = v = q^{-1}$ yields $(q^{-2}\\alpha, \\beta, \\gamma, q^2\\delta)$, which coincides with $\\sigma$ on the four generators $(\\alpha, \\beta, \\gamma, \\delta)$. By the universal uniqueness of $R$-algebra homomorphisms with source $\\mathcal{O}_q(\\mathrm{SU}(2))$, $\\sigma = L_{\\chi_{q^{-1}}} \\circ R_{\\chi_{q^{-1}}}$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es689cee": {
+  "locale": "es",
+  "source": "Let $(\\mathbf{C}, A, \\tau)$ be a model of a <a0>quantum observable universe</a0> with distinguished <a1>fundamental object</a1> $V_0 \\in \\mathbf{C}$, whose transcribed image is $V = \\tau(V_0)$.",
+  "back": "Let $(\\mathbf{C}, A, \\tau)$ be a model of a <a0>quantum observable universe</a0> with distinguished <a1>fundamental object</a1> $V_0 \\in \\mathbf{C}$, whose transcribed image is $V = \\tau(V_0)$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es322bbf": {
+  "locale": "es",
+  "source": "The Hodge star is obtained by turning a pairing of $k$-forms with $k$-forms into a map from $k$-forms to $(n-k)$-forms. That conversion is possible exactly when $(n-k)$-forms are dual to $k$-forms through the wedge product, which is hypothesis 2, with top forms identified with the unit through $\\mathrm{vol}$ by hypothesis 1. Neither hypothesis follows from the axioms of a <a0>quantum universe</a0> or from the non-degeneracy of the <a1>Frobenius pairing</a1>, which concerns $A$ rather than $\\Omega^\\bullet(A)$; this is why the statement assumes them.",
+  "back": "The Hodge star is obtained by converting a pairing of $k$-forms with $k$-forms into a map from $k$-forms to $(n-k)$-forms. That conversion is possible exactly when the $(n-k)$-forms are dual to the $k$-forms via the exterior product, which is hypothesis 2, with the top-degree forms identified with the unit via $\\mathrm{vol}$ by hypothesis 1. Neither of the two hypotheses follows from the axioms of a <a0>quantum universe</a0> nor from the nondegeneracy of the <a1>Frobenius pairing</a1>, which concerns $A$ and not $\\Omega^\\bullet(A)$; that is why the statement assumes them.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es7d7f19": {
+  "locale": "es",
+  "source": "Let $\\mathbf{C}$ be a braided monoidal category with braiding $\\beta$, let $X, Y$ be objects, and suppose $Y$ has a split vacuum: morphisms $\\eta \\colon \\mathbb{1} \\to Y$ and $\\varepsilon \\colon Y \\to \\mathbb{1}$ with $\\varepsilon \\circ \\eta = \\mathrm{id}_{\\mathbb{1}}$. Write $\\iota = (\\mathrm{id}_X \\otimes \\eta) \\circ \\rho_X^{-1} \\colon X \\to X \\otimes Y$ and $\\pi = \\rho_X \\circ (\\mathrm{id}_X \\otimes \\varepsilon) \\colon X \\otimes Y \\to X$, and define the vacuum restriction",
+  "back": "Let $\\mathbf{C}$ be a braided monoidal category with braiding $\\beta$, let $X, Y$ be objects, and suppose that $Y$ has a split vacuum: morphisms $\\eta \\colon \\mathbb{1} \\to Y$ and $\\varepsilon \\colon Y \\to \\mathbb{1}$ with $\\varepsilon \\circ \\eta = \\mathrm{id}_{\\mathbb{1}}$. Write $\\iota = (\\mathrm{id}_X \\otimes \\eta) \\circ \\rho_X^{-1} \\colon X \\to X \\otimes Y$ and $\\pi = \\rho_X \\circ (\\mathrm{id}_X \\otimes \\varepsilon) \\colon X \\otimes Y \\to X$, and define the vacuum restriction",
+  "grade": "ok",
+  "note": ""
+ },
+ "es8f5079": {
+  "locale": "es",
+  "source": "The condition is stated inside $\\mathbf{C}$ and mentions neither the aether parameter nor any quantum group. The definition of a fundamental object asks only for the volume form $\\epsilon$ and the coform $\\eta$, so the definition alone does not imply this: $V_0 \\oplus V_0$ with the block-diagonal volume form satisfies the definition and has a matrix algebra of endomorphisms. So the definition of a fundamental object does not give it.",
+  "back": "The condition is stated within $\\mathbf{C}$ and mentions neither the aether parameter nor any quantum group. The definition of fundamental object only asks for the volume form $\\epsilon$ and the coform $\\eta$, so that the definition by itself does not imply this: $V_0 \\oplus V_0$ with the block-diagonal volume form satisfies the definition and has a matrix algebra as endomorphisms. Thus, the definition of fundamental object does not provide it.",
+  "grade": "ok",
+  "note": ""
+ },
+ "esd42fb3": {
+  "locale": "es",
+  "source": "Remark (not part of the proved statement). Under the Tannaka--Krein dictionary identifying characters of the coend $\\mathcal{O}_q(\\mathrm{SU}(2))$ with $R$-points of $\\mathrm{Aut}^{\\otimes}(\\tau)$, clause (1) says that for $q^2 - 1 \\in R^{\\times}$ the group of points $\\mathrm{Aut}^{\\otimes}(\\tau)(R) \\cong R^{\\times}$ is only the <a0>maximal torus</a0> — the full quantum gauge group $G_q$ exists as the coordinate Hopf algebra rather than as a group of points — whereas at $q = 1$ non-diagonal matrix points reappear. Furthermore, whenever $\\sum_{j=0}^{k} q^{2j} \\in R^{\\times}$ for all $k \\in \\mathbb{N}$ (so the normalised Haar functional $h$ on $\\mathcal{O}_q(\\mathrm{SU}(2))$ is defined) and $q^2 - 1 \\in R^{\\times}$, clause (1) implies that $h$ is invariant under left and right convolution translation by every character $\\chi$.",
+  "back": "Remark (not part of the proved statement). Under the Tannaka--Krein dictionary that identifies the characters of the coend $\\mathcal{O}_q(\\mathrm{SU}(2))$ with the $R$-points of $\\mathrm{Aut}^{\\otimes}(\\tau)$, clause (1) says that, for $q^2 - 1 \\in R^{\\times}$, the group of points $\\mathrm{Aut}^{\\otimes}(\\tau)(R) \\cong R^{\\times}$ is only the <a0>maximal torus</a0> —the full quantum gauge group $G_q$ exists as a Hopf algebra of coordinates and not as a group of points—, while at $q = 1$ non-diagonal matrix points reappear. Moreover, whenever $\\sum_{j=0}^{k} q^{2j} \\in R^{\\times}$ for all $k \\in \\mathbb{N}$ (so that the normalized Haar functional $h$ on $\\mathcal{O}_q(\\mathrm{SU}(2))$ is defined) and $q^2 - 1 \\in R^{\\times}$, clause (1) implies that $h$ is invariant under left and right convolution translation by every character $\\chi$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "es2d7b2e": {
+  "locale": "es",
+  "source": "Item (1). The matter term $\\int_A(\\psi^* \\cdot D_\\nabla \\psi)$ is linear in $\\psi^*$, and no other term of the action contains $\\psi^*$. As for any complex field, $\\psi$ and $\\psi^*$ are varied independently. Because the term is linear in $\\psi^*$, replacing $\\psi^*$ by $\\psi^* + (\\delta\\psi)^*$ changes it by exactly $\\int_A\\bigl((\\delta\\psi)^* \\cdot D_\\nabla \\psi\\bigr)$, with no higher-order part. If this change is zero for every $\\delta\\psi$, then $D_\\nabla\\psi$ pairs to zero with every $(\\delta\\psi)^*$. These range over all covectors by the positive definite dagger, so non-degeneracy of the pairing gives $D_\\nabla \\psi = 0$.",
+  "back": "Item (1). The matter term $\\int_A(\\psi^* \\cdot D_\\nabla \\psi)$ is linear in $\\psi^*$, and no other term of the action contains $\\psi^*$. As for any complex field, $\\psi$ and $\\psi^*$ are varied independently. Since the term is linear in $\\psi^*$, replacing $\\psi^*$ by $\\psi^* + (\\delta\\psi)^*$ changes it by exactly $\\int_A\\bigl((\\delta\\psi)^* \\cdot D_\\nabla \\psi\\bigr)$, with no higher-order part. If this change is zero for every $\\delta\\psi$, then $D_\\nabla\\psi$ pairs to zero with every $(\\delta\\psi)^*$. These range over all covectors thanks to the positive-definite dagger, so that the nondegeneracy of the pairing gives $D_\\nabla \\psi = 0$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr33dd09": {
+  "locale": "fr",
+  "source": "What is deliberately absent. Global finite semisimplicity, rigidity, and Hilbert-space unitarity are all omitted from a <a0>quantum universe</a0> and its $R$-models. Rigidity and chirality enter in <a1>Quantum Observable Universes</a1> on models of a :refterm[quantum observable universe]{#quantum-observable-universe}; with named choice :refterm[N46]{#named-choice-n46} the fibre has rank two, and positive-definite unitarity then follows algebraically.",
+  "back": "What is deliberately absent. Global finite semisimplicity, rigidity and Hilbertian unitarity are all omitted from a <a0>quantum universe</a0> and from its $R$-models. Rigidity and chirality enter in <a1>Quantum observable universes</a1> on the models of a :refterm[quantum observable universe]{#quantum-observable-universe}; with the named choice :refterm[N46]{#named-choice-n46}, the fiber has rank two, and positive-definite unitarity then follows algebraically.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr5de1b5": {
+  "locale": "fr",
+  "source": "A zero in $H$ is needed: over a carrier with an addition but no distinguished element the structure can be empty, since it must supply a level-1 element $\\log_q \\in H$. The structure places no condition on this element; in particular it does not ask for the defining relation $\\mathcal{E}_q(\\log_q) = \\exp_q$ of the <a0>$q$-logarithm</a0>.",
+  "back": "A zero in $H$ is necessary: on a carrier equipped with an addition but without a distinguished element, the structure can be empty, since it must provide a level-1 element $\\log_q \\in H$. The structure imposes no condition on this element; in particular, it does not require the defining relation $\\mathcal{E}_q(\\log_q) = \\exp_q$ of the <a0>$q$-logarithm</a0>.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr785d39": {
+  "locale": "fr",
+  "source": "Axioms 1–2 with an unspecified stabilisation parameter admit a one-parameter family; axiom 3 selects one member of it, and which member is not free.",
+  "back": "Axioms 1–2 with an unspecified stabilization parameter admit a one-parameter family; axiom 3 selects one member of it, and the choice of this member is not free.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr71eb44": {
+  "locale": "fr",
+  "source": "The canonical action $\\mathfrak{S}_q$ depends on the Frobenius form $\\int_A$ (the functional behind the :refterm[Frobenius pairing]{#frobenius-pairing}), the connection $\\nabla$, and the state $\\psi$. Varying the state yields the :refterm[categorical transport equation]{#categorical-transport}, and varying the connection in the abelian finite case yields the discrete Ampère law. That varying the Frobenius form and the connection in general yields the categorical Einstein and Yang--Mills equations is <a0>a conjecture</a0>. The transport equation governs the spatial propagation of states, combining parallel transport and Reeb diffraction. Tracing this propagation through a double-slit geometry predicts a material-dependent torsion phase shift.",
+  "back": "The canonical action $\\mathfrak{S}_q$ depends on the Frobenius form $\\int_A$ (the functional underlying the :refterm[Frobenius pairing]{#frobenius-pairing}), on the connection $\\nabla$ and on the state $\\psi$. Varying the state yields the :refterm[categorical transport equation]{#categorical-transport}, and varying the connection in the finite abelian case yields the discrete Ampère law. That varying the Frobenius form and the connection yields in general the categorical Einstein and Yang--Mills equations is <a0>a conjecture</a0>. The transport equation governs the spatial propagation of states, combining parallel transport and Reeb diffraction. Following this propagation through a double-slit geometry predicts a material-dependent torsion phase shift.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr269998": {
+  "locale": "fr",
+  "source": "The categorical jet object $J^1(A)$ (<a0>categorical jet</a0>) exactly encodes the first-order deformations of the :refterm[Frobenius–Hopf]{#frobenius-hopf-aether} object. This section develops the lifting programme: formally promoting a :refterm[quantum observable universe]{#quantum-observable-universe} on $A$ to one on $J^1(A)$, and recursively iterating to construct the :refterm[brane]{#brane} tower.",
+  "back": "The categorical jet object $J^1(A)$ (<a0>categorical jet</a0>) encodes exactly the first-order deformations of the :refterm[Frobenius–Hopf]{#frobenius-hopf-aether} object. This section develops the lifting program: formally promote a :refterm[quantum observable universe]{#quantum-observable-universe} over $A$ to a universe over $J^1(A)$, and iterate recursively to build the tower of :refterm[branes]{#brane}.",
+  "grade": "ok",
+  "note": ""
+ },
+ "frcecba6": {
+  "locale": "fr",
+  "source": "If moreover $\\tau$ is faithful on morphisms $A \\to \\mathbf{1}$ (as it is on the observable quotient $\\mathbf{C}_\\tau$), then $\\int_A^{(2)} = c \\int_A^{(1)}$ with $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1}) \\cong R^{\\times}$, and the induced <a0>Frobenius pairings</a0> $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ differ by the same scalar.",
+  "back": "If moreover $\\tau$ is faithful on morphisms $A \\to \\mathbf{1}$ (as it is on the observable quotient $\\mathbf{C}_\\tau$), then $\\int_A^{(2)} = c \\int_A^{(1)}$ with $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1}) \\cong R^{\\times}$, and the induced <a0>Frobenius pairings</a0> $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ differ by the same scalar.",
+  "grade": "ok",
+  "note": ""
+ },
+ "frab2dc0": {
+  "locale": "fr",
+  "source": "The curvature term is an endomorphism, not a scalar. On the Podleś sphere, where the $q$-deformed Weitzenböck formula is proved \\cite{mesland-rennie2024}, $c(R^{S})$ keeps the classical trace $1$ but is a multiple of the identity only at $q = 1$ (<a0>Podleś spinor curvature</a0>). So a scalar $\\tfrac14$ of a $q$-scalar curvature cannot be the curvature term for $q \\neq 1$.",
+  "back": "The curvature term is an endomorphism, not a scalar. On the Podleś sphere, where the $q$-deformed Weitzenböck formula is proved \\cite{mesland-rennie2024}, $c(R^{S})$ preserves the classical trace $1$ but is a multiple of the identity only at $q = 1$ (<a0>Podleś spinor curvature</a0>). A scalar $\\tfrac14$ of a $q$-scalar curvature therefore cannot be the curvature term for $q \\neq 1$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr4daa31": {
+  "locale": "fr",
+  "source": "So the Euler characteristic of the total space doubles at every level, while that of the base stays fixed; the categorical trace of part (1) is a third quantity. $\\square$",
+  "back": "Thus the Euler characteristic of the total space doubles at each level, while that of the base stays fixed; the categorical trace of part (1) is a third quantity. $\\square$",
+  "grade": "ok",
+  "note": ""
+ },
+ "frd56e7f": {
+  "locale": "fr",
+  "source": "The idea is to detect that $F_p$ is not a unit after mapping it to the integers, where units are easy to recognise. A ring homomorphism carries units to units, so if the image of $F_p$ in $\\mathbb{Z}$ is not a unit, $F_p$ cannot have been one. The trace-growth hypothesis says exactly that the image is not a unit once $p$ is large.",
+  "back": "The idea is to detect that $F_p$ is not a unit after sending it into the integers, where units are easy to recognize. A ring homomorphism sends units to units, so if the image of $F_p$ in $\\mathbb{Z}$ is not a unit, $F_p$ could not have been one. The trace growth hypothesis says exactly that the image is not a unit as soon as $p$ is large.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr22d3a0": {
+  "locale": "fr",
+  "source": "The classical model is the Lichnerowicz formula $D^2 = \\nabla^*\\nabla + \\tfrac14 R$ on a spin manifold \\cite{lichnerowicz1963}. In the categorical setting the Reeb contraction $\\iota_\\xi$ squares to zero rather than to $-1$, so the Clifford step of the classical proof is not available, and neither the $q$-Weitzenböck identity nor the Clifford image of the curvature is derived.",
+  "back": "The classical model is the Lichnerowicz formula $D^2 = \\nabla^*\\nabla + \\tfrac14 R$ on a spin manifold \\cite{lichnerowicz1963}. In the categorical setting, the Reeb contraction $\\iota_\\xi$ squares to zero and not to $-1$; the Clifford step of the classical proof is therefore not available, and neither the $q$-Weitzenböck identity nor the Clifford image of the curvature is derived.",
+  "grade": "ok",
+  "note": ""
+ },
+ "frc6fad3": {
+  "locale": "fr",
+  "source": "which inherits naturality in $X$: $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$ for every $f \\colon X \\to Y$.",
+  "back": "which inherits naturality in $X$: $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$ for every $f \\colon X \\to Y$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr893e88": {
+  "locale": "fr",
+  "source": "$q^n + q^{-n} = s_n$, $q^n - q^{-n} = h\\,u_n$ and $[n]_q = u_n$; so every q-integer and every $q^n + q^{-n}$ lies in $k$.",
+  "back": "$q^n + q^{-n} = s_n$, $q^n - q^{-n} = h\\,u_n$ and $[n]_q = u_n$; thus every q-integer and every $q^n + q^{-n}$ belongs to $k$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr311ddd": {
+  "locale": "fr",
+  "source": "Substituting the unit coaction gives $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. Naturality of the left unitor turns $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ into $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, and the interchange law combines $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ with $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ into $\\eta_A \\otimes f$. Nothing about the Hopf structure of $A$, its Haar integral or a ground ring is used; only the two hypotheses and monoidal coherence enter. The argument rewrites only with the naturality square, the hypothesis on $\\delta_{\\mathbf{1}}$ and the naturality of the inverse left unitor, so it holds in any monoidal category. $\\blacksquare$",
+  "back": "Substituting the unit coaction gives $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. Naturality of the left unitor turns $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ into $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, and the interchange law combines $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ and $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ into $\\eta_A \\otimes f$. Nothing is used of the Hopf structure of $A$, of its Haar integral or of a base ring; only the two hypotheses and monoidal coherence enter. The argument rewrites only using the naturality square, the hypothesis on $\\delta_{\\mathbf{1}}$ and the naturality of the inverse of the left unitor; it is therefore valid in any monoidal category. $\\blacksquare$",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr0be376": {
+  "locale": "fr",
+  "source": "One proceeds in three stages. First, one proposes a cosimplicial crossed groupoid structure on the :refterm[brane]{#brane} tower; that it satisfies the :refterm[cosimplicial identities]{#ccg-cosimplicial-identities} is <a0>conjectured</a0>, not yet proved. Second, assuming these identities, one translates them into the Yekutieli cocycle conditions, providing the obstruction theory for lifting morphisms from $A_n$ to $A_{n+1}$. Third, one assembles the cocycle data into the central-extension class governing the tower. This class reappears in fluid dynamics as the obstruction class $\\kappa_n$ controlling the $q$-Navier–Stokes degeneration.",
+  "back": "We proceed in three steps. First, we propose a cosimplicial crossed groupoid structure on the tower of :refterm[branes]{#brane}; that it satisfies the :refterm[cosimplicial identities]{#ccg-cosimplicial-identities} is <a0>conjectured</a0>, and not yet proved. Second, assuming these identities, we translate them into Yekutieli cocycle conditions, which provides the obstruction theory for lifting morphisms from $A_n$ to $A_{n+1}$. Third, we assemble the cocycle data into the central extension class that governs the tower. This class reappears in fluid dynamics as the obstruction class $\\kappa_n$ that controls the degeneration of $q$-Navier–Stokes.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fra1e60f": {
+  "locale": "fr",
+  "source": "Weight multiplicity-freeness and tomographically dark states. For any abelian weight assignment $w \\colon \\{1, \\dots, n\\} \\to W$ on $\\tau(V)$, commutativity $w(a) + w(b) = w(b) + w(a)$ bounds the number of distinct two-strand weights on $\\tau(V \\otimes V)$ by $\\frac{n(n+1)}{2}$, tightened to $\\lfloor n^2/2 \\rfloor + 1$ when weights pair into opposite self-dual characters $(-\\chi, +\\chi)$ (plus $0$ for odd $n$) under $U^{\\mathsf{T}} E U = E$. Thus $\\tau(V_2)$ is weight multiplicity-free ($n^2 - 1 \\le \\frac{n(n+1)}{2}$) if and only if $n = 2$, where every simple sector $\\tau(V_k)$ splits into $k + 1$ distinct weights $\\{k, k - 2, \\dots, -k\\}$ of multiplicity one and $\\sum_k (k + 1)\\operatorname{rank}_R \\mathrm{Mult}_k(m) = 2^m$ resolves every $m$-strand fibre alongside its Gelfand–Tsetlin fusion history with zero tomographically dark multiplicity (whereas $\\tau(V_2)$ carries at least $8 - 5 = 3$ self-dual dark states at $n = 3$ and $15 - 9 = 6$ at $n = 4$).",
+  "back": "Absence of weight multiplicity and tomographically dark states. For any abelian weight assignment $w \\colon \\{1, \\dots, n\\} \\to W$ on $\\tau(V)$, commutativity $w(a) + w(b) = w(b) + w(a)$ bounds the number of distinct two-strand weights on $\\tau(V \\otimes V)$ by $\\frac{n(n+1)}{2}$, a bound tightened to $\\lfloor n^2/2 \\rfloor + 1$ when the weights pair into opposite self-dual characters $(-\\chi, +\\chi)$ (plus $0$ for $n$ odd) under $U^{\\mathsf{T}} E U = E$. Thus $\\tau(V_2)$ is weight-multiplicity-free ($n^2 - 1 \\le \\frac{n(n+1)}{2}$) if and only if $n = 2$, in which case each simple sector $\\tau(V_k)$ splits into $k + 1$ distinct weights $\\{k, k - 2, \\dots, -k\\}$ of multiplicity one and $\\sum_k (k + 1)\\operatorname{rank}_R \\mathrm{Mult}_k(m) = 2^m$ resolves each $m$-strand fiber together with its Gelfand–Tsetlin fusion history, with zero tomographically dark multiplicity (whereas $\\tau(V_2)$ carries at least $8 - 5 = 3$ self-dual dark states for $n = 3$ and $15 - 9 = 6$ for $n = 4$).",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr938ecb": {
+  "locale": "fr",
+  "source": "For (4), naturality of the braiding moves $\\mathrm{id}_X \\otimes \\eta$ through both crossings, and the braiding with the unit is the unitor ($\\beta_{X,\\mathbb{1}}$ and $\\beta_{\\mathbb{1},X}$ are composites of unitors). So $\\beta_{Y,X} \\circ \\beta_{X,Y} \\circ \\iota = \\iota$: the double braiding fixes the vacuum sector pointwise. Hence $r(\\beta_{Y,X} \\circ \\beta_{X,Y}) = \\pi \\circ \\iota = \\mathrm{id}_X$. The monodromy is invisible to the vacuum expectation, whether or not $X$ and $Y$ are transparent.",
+  "back": "For (4), naturality of the braiding moves $\\mathrm{id}_X \\otimes \\eta$ through both crossings, and braiding with the unit is the unitor ($\\beta_{X,\\mathbb{1}}$ and $\\beta_{\\mathbb{1},X}$ are composites of unitors). Thus $\\beta_{Y,X} \\circ \\beta_{X,Y} \\circ \\iota = \\iota$: the double braiding fixes the vacuum sector pointwise. Consequently $r(\\beta_{Y,X} \\circ \\beta_{X,Y}) = \\pi \\circ \\iota = \\mathrm{id}_X$. The monodromy is invisible to the vacuum expectation, whether or not $X$ and $Y$ are transparent.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr776724": {
+  "locale": "fr",
+  "source": "The element $v := q^{1/2}$ constitutes post-Archimedean naming. A ribbon structure on $\\mathbf{C}$ demands a natural twist $\\varTheta_V \\colon V \\xrightarrow{\\sim} V$. On the defining $\\mathrm{SU}_q(2)$ representation, with the corpus Hecke normalisation $\\sigma^2=(q-q^{-1})\\sigma+1$ (eigenvalues $q$ and $-q^{-1}$ on $V\\otimes V$), the twist axiom forces $\\varTheta_V = q^{2}\\mathrm{id}_V$, conditional on $V\\otimes V=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$; for the standard $\\mathrm{SU}_q(2)$ R-matrix $q^{-1/2}\\sigma$ the same twist is $q^{3/2}\\mathrm{id}_V$. The binary sign choice on $v$ dictates the spin structure on the realized worldline.",
+  "back": "The element $v := q^{1/2}$ falls under a post-Archimedean denomination. A ribbon structure on $\\mathbf{C}$ requires a natural twist $\\varTheta_V \\colon V \\xrightarrow{\\sim} V$. On the defining representation of $\\mathrm{SU}_q(2)$, with the corpus's Hecke normalization $\\sigma^2=(q-q^{-1})\\sigma+1$ (eigenvalues $q$ and $-q^{-1}$ on $V\\otimes V$), the twist axiom forces $\\varTheta_V = q^{2}\\mathrm{id}_V$, under the condition $V\\otimes V=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$; for the standard R-matrix of $\\mathrm{SU}_q(2)$, $q^{-1/2}\\sigma$, the same twist equals $q^{3/2}\\mathrm{id}_V$. The binary choice of the sign of $v$ determines the spin structure on the realized world line.",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr830be4": {
+  "locale": "fr",
+  "source": "The Frobenius non-degeneracy directly provides the isomorphism $A \\xrightarrow{ \\sim } A^{\\vee}$, which makes the categorical Haar measure precise.",
+  "back": "Frobenius nondegeneracy directly provides the isomorphism $A \\xrightarrow{ \\sim } A^{\\vee}$, which makes the categorical Haar measure precise.",
+  "grade": "ok",
+  "note": ""
+ },
+ "frbc5b1d": {
+  "locale": "fr",
+  "source": "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with connection $\\nabla$ (<a1>categorical connection</a1>), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The :defterm[jet object]{#categorical-jet} is the first-jet module",
+  "back": "A jet object bundles an element of $A$ and its infinitesimal variation. Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with $\\otimes$ biadditive, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, equipped with a connection $\\nabla$ (<a1>categorical connection</a1>), and suppose $A$ commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The :defterm[jet object]{#categorical-jet} is the module of first jets",
+  "grade": "ok",
+  "note": ""
+ },
+ "fr8777b6": {
+  "locale": "fr",
+  "source": "Diagonal character classification and maximal-torus points of $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+  "back": "Classification of diagonal characters and points of the maximal torus of $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru59e5bd": {
+  "locale": "ru",
+  "source": "$r$ is an $\\mathrm{End}(X)$-bimodule map: $r\\bigl((g \\otimes \\mathrm{id}_Y) \\circ F \\circ (f \\otimes \\mathrm{id}_Y)\\bigr) = g \\circ r(F) \\circ f$.",
+  "back": "$r$ is a map of $\\mathrm{End}(X)$-bimodules: $r\\bigl((g \\otimes \\mathrm{id}_Y) \\circ F \\circ (f \\otimes \\mathrm{id}_Y)\\bigr) = g \\circ r(F) \\circ f$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru9e12fb": {
+  "locale": "ru",
+  "source": "The action. Placing $s$ beside the source strand of $f$ and then applying $f$ defines $s \\cdot f$. Placing nothing ($s = \\mathrm{id}_{\\mathbf{1}}$) changes nothing, and placing $t$ and then $s$ beside the same strand is placing their composite, because tensoring with $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$.",
+  "back": "Action. Placing $s$ next to the original strand $f$ and then applying $f$ defines $s \\cdot f$. If nothing is placed ($s = \\mathrm{id}_{\\mathbf{1}}$), nothing changes, and placing $t$ and then $s$ next to one and the same strand is placing their composite, since tensor multiplication by $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$.",
+  "grade": "minor",
+  "note": "\"beside the source strand of f\" became \"next to the original strand f\""
+ },
+ "ru8382a8": {
+  "locale": "ru",
+  "source": "A $q$-dilogarithm structure on $H$ consists of free data (the level-2 element $\\mathrm{Li}_2^q \\in H \\times H$, the primitive $\\log_q \\in H$, an evaluation map $H \\to H$, and the operations $\\mathrm{mul}$, $\\mathrm{compl}$ and $\\mathrm{div}$ that build the arguments of the pentagon) together with one condition, the five-term relation",
+  "back": "A $q$-dilogarithm structure on $H$ consists of free data (a level-2 element $\\mathrm{Li}_2^q \\in H \\times H$, a primitive $\\log_q \\in H$, an evaluation map $H \\to H$, and operations $\\mathrm{mul}$, $\\mathrm{compl}$ and $\\mathrm{div}$ that build the pentagon arguments) together with one condition — the five-term relation",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru88584e": {
+  "locale": "ru",
+  "source": "First take $q$ not a root of unity. By hypothesis $\\mathbf{C} \\simeq \\mathrm{Rep}(\\mathrm{SU}_q(2))$ is the category of finite-dimensional type-$1$ modules of $U_q(\\mathfrak{sl}_2)$, which is semisimple for such $q$. For such $q$ the simple type-$1$ modules are, up to isomorphism, the highest-weight modules $V_j$, $j \\in \\tfrac12\\mathbb{Z}_{\\ge 0}$, with $V_j$ of dimension $2j+1$ and weights $q^{2j}, q^{2j-2}, \\ldots, q^{-2j}$ \\cite[Ch.~VI]{kassel1995}; under $\\tau$ this dimension is $\\dim \\tau(V_j) = 2j + 1$, while the quantum dimension is $[2j+1]_q$. At $q = 1$ the hypothesis is $\\mathbf{C} \\simeq \\mathrm{Rep}(\\mathrm{SU}(2))$, and the same classification is that of the irreducible representations of $\\mathrm{SU}(2)$, equivalently the finite-dimensional simple $U(\\mathfrak{sl}_2)$-modules \\cite[Ch.~V]{kassel1995}.",
+  "back": "First take $q$ not a root of unity. By hypothesis $\\mathbf{C} \\simeq \\mathrm{Rep}(\\mathrm{SU}_q(2))$ is the category of finite-dimensional type-$1$ modules over $U_q(\\mathfrak{sl}_2)$, which is semisimple for such $q$. For such $q$ the simple type-$1$ modules are, up to isomorphism, the highest-weight modules $V_j$, $j \\in \\tfrac12\\mathbb{Z}_{\\ge 0}$, where $V_j$ has dimension $2j+1$ and weights $q^{2j}, q^{2j-2}, \\ldots, q^{-2j}$ \\cite[Ch.~VI]{kassel1995}; under $\\tau$ this dimension equals $\\dim \\tau(V_j) = 2j + 1$, whereas the quantum dimension equals $[2j+1]_q$. At $q = 1$ the hypothesis takes the form $\\mathbf{C} \\simeq \\mathrm{Rep}(\\mathrm{SU}(2))$, and the same classification is the classification of irreducible representations of $\\mathrm{SU}(2)$, or, equivalently, of finite-dimensional simple $U(\\mathfrak{sl}_2)$-modules \\cite[Ch.~V]{kassel1995}.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru89da60": {
+  "locale": "ru",
+  "source": "satisfies $\\det E = 1$, $\\operatorname{Tr}(E^{-1}E^{\\mathsf{T}}) = -(u + u^{-1})$, unit-surjective evaluation, both planar snake identities, the Temperley–Lieb projector relations $e^2 = -(u + u^{-1})e$ and $e_1 e_2 e_1 = e_1$, $e_2 e_1 e_2 = e_2$, and the chiral quadratic braiding $\\beta_E = u\\,\\mathrm{id} + e$ ($(\\beta_E - u\\,\\mathrm{id})(\\beta_E + u^{-1}\\mathrm{id}) = 0$, $\\beta_E - \\beta_E^{-1} = (u - u^{-1})\\,\\mathrm{id}$, $\\beta_1 \\beta_2 \\beta_1 = \\beta_2 \\beta_1 \\beta_2$), meeting all five axioms of a <a0>quantum observable universe</a0> at $n = 3$ with Fibonacci simple-object ranks $d_k = F_{2k+2}$ ($1, 3, 8, 21, 55, \\dots$) \\cite{bichon2003} \\cite{bichon-derijdt-vaes2006}. It violates N46 already at two strands: $\\operatorname{rank} \\tau(V_2) = 8$ exceeds the five self-dual two-strand weights by three tomographically dark states (growing as $F_{2k+2} - \\binom{k+2}{2}$ for $k \\ge 2$), while $M_E = E^{-1}E^{\\mathsf{T}}$ has characteristic polynomial $(x - 1)(x^2 + (u + u^{-1} + 1)x + 1)$ and fixes the neutral vector $(1, 1, 1)^{\\mathsf{T}}$ ($U_*(1, 1, 1)^{\\mathsf{T}} = (1, 1, 1)^{\\mathsf{T}}$).",
+  "back": "satisfies $\\det E = 1$, $\\operatorname{Tr}(E^{-1}E^{\\mathsf{T}}) = -(u + u^{-1})$, surjectivity of evaluation onto the unit, both planar snake identities, the Temperley–Lieb projector relations $e^2 = -(u + u^{-1})e$ and $e_1 e_2 e_1 = e_1$, $e_2 e_1 e_2 = e_2$, and the chiral quadratic braiding $\\beta_E = u\\,\\mathrm{id} + e$ ($(\\beta_E - u\\,\\mathrm{id})(\\beta_E + u^{-1}\\mathrm{id}) = 0$, $\\beta_E - \\beta_E^{-1} = (u - u^{-1})\\,\\mathrm{id}$, $\\beta_1 \\beta_2 \\beta_1 = \\beta_2 \\beta_1 \\beta_2$), fulfilling all five axioms of a <a0>quantum observable universe</a0> at $n = 3$ with Fibonacci ranks of simple objects $d_k = F_{2k+2}$ ($1, 3, 8, 21, 55, \\dots$) \\cite{bichon2003} \\cite{bichon-derijdt-vaes2006}. It violates N46 already on two strands: $\\operatorname{rank} \\tau(V_2) = 8$ exceeds the five self-dual two-strand weights by three tomographically dark states (whose number grows as $F_{2k+2} - \\binom{k+2}{2}$ for $k \\ge 2$), whereas $M_E = E^{-1}E^{\\mathsf{T}}$ has characteristic polynomial $(x - 1)(x^2 + (u + u^{-1} + 1)x + 1)$ and fixes the neutral vector $(1, 1, 1)^{\\mathsf{T}}$ ($U_*(1, 1, 1)^{\\mathsf{T}} = (1, 1, 1)^{\\mathsf{T}}$).",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru5f3968": {
+  "locale": "ru",
+  "source": "and the <a0>categorical dimension</a0> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X)$ on $K_0(\\mathbf{C})$ factors as the composite",
+  "back": "and the <a0>categorical dimension</a0> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X)$ on $K_0(\\mathbf{C})$ factors as the composite",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru476796": {
+  "locale": "ru",
+  "source": "Proof. The whole proposition rests on one observation: the shape and its complement are powers of a single unit. Reducing modulo the cubic, $(y^2-y+1)^3 - y$ and $(y^2-y+1)^2 - (1-y)$ are multiples of $y^3 - 2y^2 + 3y - 1$, so $\\varepsilon^3 = y$ and $\\varepsilon^2 = 1-y$. In particular $\\varepsilon^3 + \\varepsilon^2 = 1$, so $\\varepsilon(\\varepsilon + \\varepsilon^2) = 1$ and $\\varepsilon$ is a unit, and with it $y$ and $1-y$.",
+  "back": "Proof. The whole proposition rests on one observation: the form and its complement are powers of a single unit. Upon reduction modulo the cubic polynomial, $(y^2-y+1)^3 - y$ and $(y^2-y+1)^2 - (1-y)$ are multiples of $y^3 - 2y^2 + 3y - 1$, so that $\\varepsilon^3 = y$ and $\\varepsilon^2 = 1-y$. In particular, $\\varepsilon^3 + \\varepsilon^2 = 1$, so that $\\varepsilon(\\varepsilon + \\varepsilon^2) = 1$ and $\\varepsilon$ is a unit, and together with it so are $y$ and $1-y$.",
+  "grade": "minor",
+  "note": "technical term \"shape\" became \"form\""
+ },
+ "ru057851": {
+  "locale": "ru",
+  "source": "where the isomorphism is the splitting of the jet sequence $0 \\to T^*M \\otimes \\mathcal{S} \\to J^1\\mathcal{S} \\to \\mathcal{S} \\to 0$ given by $j^1_x s \\mapsto (s(x), \\nabla^A s(x))$. The connection $\\nabla'$ preserves the metric $g \\oplus (g_M^{-1} \\otimes g)$. Granting that a connection on a vector bundle which preserves a fibre metric is the same thing as a connection on its bundle of orthonormal frames \\cite{kobayashi1963}, $\\nabla'$ therefore reduces to a connection $A'$ on $\\mathcal{S}'$. That $(\\mathbf{C}, \\tilde\\varTheta, G, \\mathcal{S}')$ satisfies the analytic conditions of an archimedean quantum observable universe is not asserted.",
+  "back": "where the isomorphism is the splitting of the jet sequence $0 \\to T^*M \\otimes \\mathcal{S} \\to J^1\\mathcal{S} \\to \\mathcal{S} \\to 0$ given by $j^1_x s \\mapsto (s(x), \\nabla^A s(x))$. The connection $\\nabla'$ preserves the metric $g \\oplus (g_M^{-1} \\otimes g)$. If one accepts that a connection on a vector bundle preserving a fibrewise metric is the same thing as a connection on its orthonormal frame bundle \\cite{kobayashi1963}, then $\\nabla'$ consequently reduces to a connection $A'$ on $\\mathcal{S}'$. That $(\\mathbf{C}, \\tilde\\varTheta, G, \\mathcal{S}')$ satisfies the analytic conditions of an archimedean quantum observable universe is not claimed.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ruda98ab": {
+  "locale": "ru",
+  "source": "Why the hypotheses are not derived. For the second hypothesis to have content, the spinor curvature $R^q_\\nabla$ and its Clifford image must be defined independently of it, with classical limit $\\tfrac14 R$; no such definition is used here. The curvature term must be allowed to be an endomorphism rather than a scalar: on the Podleś sphere, the $q$-deformed case where the Weitzenböck formula is proved \\cite{mesland-rennie2024}, it is $\\operatorname{diag}(q^2, q^{-2})/(q^2 + q^{-2})$, which is a multiple of the identity only at $q = 1$ (<a0>Podleś spinor curvature</a0>). On the <a1>Bring background</a1> the Reeb generator $\\xi = e_3$ is parallel, so the Reeb-direction curvature $\\iota_\\xi F_\\nabla$ vanishes, but deciding whether $c(R^q_\\nabla)$ vanishes needs the same missing definition, so the reduction states the case $c(R^q_\\nabla) = 0$ as a hypothesis.",
+  "back": "Why the conjectures are not derived. For the second conjecture to have content, the spinor curvature $R^q_\\nabla$ and its Clifford image must be defined independently of it, with classical limit $\\tfrac14 R$; no such definition is used here. The curvature term must be allowed to be an endomorphism rather than a scalar: on the Podleś sphere, in the $q$-deformed case where the Weitzenböck formula is proved \\cite{mesland-rennie2024}, it equals $\\operatorname{diag}(q^2, q^{-2})/(q^2 + q^{-2})$, which is a multiple of the identity only at $q = 1$ (<a0>Podleś spinor curvature</a0>). On the <a1>Bring background</a1> the Reeb generator $\\xi = e_3$ is parallel, so the curvature in the Reeb direction $\\iota_\\xi F_\\nabla$ vanishes, but deciding whether $c(R^q_\\nabla)$ vanishes requires the same missing definition, so the reduction formulates the case $c(R^q_\\nabla) = 0$ as a conjecture.",
+  "grade": "major",
+  "note": "status changed: \"Why the hypotheses are not derived\", \"the second hypothesis\", \"states the case ... as a hypothesis\" all became \"conjecture(s)\""
+ },
+ "ru5e1182": {
+  "locale": "ru",
+  "source": "Finite fields provide an independent check on the axioms. They reproduce the knot-theoretic structure and the :refterm[Frobenius pairing]{#frobenius-pairing} of the archimedean models in characteristic $p$.",
+  "back": "Finite fields give an independent check of the axioms. They reproduce the knot-theoretic structure and the :refterm[Frobenius pairing]{#frobenius-pairing} of the archimedean models in characteristic $p$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru3cd68c": {
+  "locale": "ru",
+  "source": "The splitting $j^1 \\circ \\ell = \\mathrm{id}_A$, with $j^1$ induced by $m$, is the <a0>jet object splitting</a0>. The substance is the negative statement, and the idea behind it is that $J^1(A)$ is too small to carry a Hopf structure: it contains a nonzero element of square zero, $dX$, which a compatible comultiplication would force to be primitive, and in characteristic zero a primitive element of square zero must vanish.",
+  "back": "The splitting $j^1 \\circ \\ell = \\mathrm{id}_A$, where $j^1$ is induced by $m$, is the <a0>jet object splitting</a0>. The substance is the negative statement, and the idea behind it is that $J^1(A)$ is too small to carry a Hopf structure: it contains a nonzero element with zero square, $dX$, which a compatible comultiplication would force to be primitive, and in characteristic zero a primitive element with zero square must vanish.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru78fe33": {
+  "locale": "ru",
+  "source": "Let $\\mathbf{C}$ be a braided monoidal category with braiding $\\beta$, let $X, Y$ be objects, and suppose $Y$ has a split vacuum: morphisms $\\eta \\colon \\mathbb{1} \\to Y$ and $\\varepsilon \\colon Y \\to \\mathbb{1}$ with $\\varepsilon \\circ \\eta = \\mathrm{id}_{\\mathbb{1}}$. Write $\\iota = (\\mathrm{id}_X \\otimes \\eta) \\circ \\rho_X^{-1} \\colon X \\to X \\otimes Y$ and $\\pi = \\rho_X \\circ (\\mathrm{id}_X \\otimes \\varepsilon) \\colon X \\otimes Y \\to X$, and define the vacuum restriction",
+  "back": "Let $\\mathbf{C}$ be a braided monoidal category with braiding $\\beta$, let $X, Y$ be objects, and suppose that $Y$ has a split vacuum: morphisms $\\eta \\colon \\mathbb{1} \\to Y$ and $\\varepsilon \\colon Y \\to \\mathbb{1}$ with $\\varepsilon \\circ \\eta = \\mathrm{id}_{\\mathbb{1}}$. Set $\\iota = (\\mathrm{id}_X \\otimes \\eta) \\circ \\rho_X^{-1} \\colon X \\to X \\otimes Y$ and $\\pi = \\rho_X \\circ (\\mathrm{id}_X \\otimes \\varepsilon) \\colon X \\otimes Y \\to X$ and define the vacuum restriction",
+  "grade": "ok",
+  "note": ""
+ },
+ "ruc7f84f": {
+  "locale": "ru",
+  "source": "The classical model is the Lichnerowicz formula $D^2 = \\nabla^*\\nabla + \\tfrac14 R$ on a spin manifold \\cite{lichnerowicz1963}. In the categorical setting the Reeb contraction $\\iota_\\xi$ squares to zero rather than to $-1$, so the Clifford step of the classical proof is not available, and neither the $q$-Weitzenböck identity nor the Clifford image of the curvature is derived.",
+  "back": "The classical model is the Lichnerowicz formula $D^2 = \\nabla^*\\nabla + \\tfrac14 R$ on a spin manifold \\cite{lichnerowicz1963}. In the categorical setting the square of the Reeb contraction $\\iota_\\xi$ equals zero, not $-1$, so the Clifford step of the classical proof is unavailable, and neither the $q$-Weitzenböck identity nor the Clifford image of the curvature is derived.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru5ca210": {
+  "locale": "ru",
+  "source": "Let $z, w \\in F$ be shapes ($z$, $1-z$, $w$, $1-w$ units) that satisfy the two gluing rows",
+  "back": "Let $z, w \\in F$ be forms ($z$, $1-z$, $w$, $1-w$ are units) satisfying the two gluing rows",
+  "grade": "minor",
+  "note": "\"shapes\" became \"forms\""
+ },
+ "ru33448b": {
+  "locale": "ru",
+  "source": "Item (2). Expand $S(A + t\\,a)$. The field term $\\lVert d_1(A + t a)\\rVert^2$ is $\\lVert d_1 A\\rVert^2 + 2t\\langle d_1 A, d_1 a\\rangle + t^2 \\lVert d_1 a\\rVert^2$, using symmetry of the pairing, and the source term changes by $-2t\\langle a, J\\rangle$. The adjointness $\\langle d_1 A, d_1 a\\rangle = \\langle d_1^{\\mathsf T} d_1 A, a\\rangle$ moves $d_1$ off the variation $a$; this is the discrete form of the Stokes property, integration by parts on the complex. Collecting terms gives the displayed expansion. The first variation is the pairing $\\langle d_1^{\\mathsf T} d_1 A - J, a\\rangle$, the coefficient of $2t$. Taking $a$ to be each basis cochain in turn shows that it vanishes for every $a$ exactly when every component of $d_1^{\\mathsf T} d_1 A - J$ is zero, which is the discrete Ampère law. Reading the first variation as the coefficient of $2t$ rather than of $t$ means no division by $2$ is needed, so the argument holds over a field of any characteristic; in characteristic $2$ the coefficient of $t$ itself vanishes identically. $\\square$",
+  "back": "Item (2). Expand $S(A + t\\,a)$. The field term $\\lVert d_1(A + t a)\\rVert^2$ equals $\\lVert d_1 A\\rVert^2 + 2t\\langle d_1 A, d_1 a\\rangle + t^2 \\lVert d_1 a\\rVert^2$ by the symmetry of the pairing, and the source term changes by $-2t\\langle a, J\\rangle$. The adjointness $\\langle d_1 A, d_1 a\\rangle = \\langle d_1^{\\mathsf T} d_1 A, a\\rangle$ removes $d_1$ from the variation $a$; this is the discrete form of the Stokes property — integration by parts on the complex. Collecting terms, we obtain the displayed expansion. The first variation is the pairing $\\langle d_1^{\\mathsf T} d_1 A - J, a\\rangle$ — the coefficient of $2t$. Taking each basis cochain in turn as $a$, we obtain that it vanishes for every $a$ exactly when every component of $d_1^{\\mathsf T} d_1 A - J$ equals zero, and this is the discrete Ampère law. Since the first variation is understood as the coefficient of $2t$ rather than of $t$, no division by $2$ is required, so the argument is valid over a field of any characteristic; in characteristic $2$ the coefficient of $t$ itself is identically zero. $\\square$",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru3ba223": {
+  "locale": "ru",
+  "source": "Remark (not part of the proved statement). The truncated set is the Verlinde / ADE quantum-dimension data of the truncated representation category. The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field $\\mathbb{Q}(\\zeta_r)$. By Kazhdan–Lusztig \\cite{kazhdan-lusztig1993-tensor-i}, the semisimplified truncated category is the modular tensor category of level-$(r-2)$ $\\mathrm{SU}(2)$ Wess–Zumino–Witten representations. These identifications are cited and used as inputs, not reproved. That equivalence concerns representation categories only; no conformal field theory is constructed here, and the real :refterm[aether]{#aether} value $q_0$ is not a root of unity, so it lies outside this truncation.",
+  "back": "Remark (not part of the proved statement). The truncated set is the Verlinde / ADE quantum dimension data of the truncated representation category. The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field $\\mathbb{Q}(\\zeta_r)$. By Kazhdan–Lusztig \\cite{kazhdan-lusztig1993-tensor-i} the semisimple truncated quotient category is the modular tensor category of representations of Wess–Zumino–Witten $\\mathrm{SU}(2)$ at level $(r-2)$. These identifications are cited and used as input, not re-proved. The said equivalence concerns only representation categories; no conformal field theory is constructed here, and the real value of the :refterm[aether]{#aether} $q_0$ is not a root of unity, so it lies outside this truncation.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru85b681": {
+  "locale": "ru",
+  "source": "The lemma transports a classical fact through the fibre functor. Categorical Chern classes are defined by applying $\\tau$ and taking the Chern classes of the resulting vector bundle, $c_i(X) := c_i(\\tau(X))$, so any statement about $c_i(\\mathrm{Ad}(A))$ is a statement about the bundle $\\tau(\\mathrm{Ad}(A))$.",
+  "back": "The lemma transfers a classical fact through the fibre functor. Categorical Chern classes are defined by applying $\\tau$ and taking the Chern classes of the resulting vector bundle, $c_i(X) := c_i(\\tau(X))$, so any statement about $c_i(\\mathrm{Ad}(A))$ is a statement about the bundle $\\tau(\\mathrm{Ad}(A))$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru3b9096": {
+  "locale": "ru",
+  "source": "So $\\mathrm{tr}_{\\mathrm{Ad}}$ is the spin-$1$ channel of $\\mathrm{tr}_M$. It is linear on $H_n(q)$, and it is zero when $n$ is odd, because $V^{\\otimes n}$ then has no spin-$1$ summand. In particular it vanishes on every three-strand element. At $n = 2$ the generator $\\sigma$ acts by $q$ on the spin-$1$ channel and by $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)$ is the two-row Markov value of $\\mathrm{tr}_M(\\sigma)$.",
+  "back": "Thus $\\mathrm{tr}_{\\mathrm{Ad}}$ is the spin-$1$ channel of the trace $\\mathrm{tr}_M$. It is linear on $H_n(q)$ and equals zero for odd $n$, since then $V^{\\otimes n}$ has no spin-$1$ summand. In particular, it vanishes on every three-strand element. At $n = 2$ the generator $\\sigma$ acts as $q$ on the spin-$1$ channel and as $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)$ is the two-row Markov value $\\mathrm{tr}_M(\\sigma)$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "ru0fd455": {
+  "locale": "ru",
+  "source": "The :refterm[fundamental object]{#fundamental-object} and higher-form complex follow. On $\\mathcal{O}(\\mathrm{SU}(2))$, the left-invariant calculus is $\\Omega^1(A) = \\mathrm{span}\\{\\omega_1, \\omega_2, \\omega_3\\}$. The de Rham complex $\\Omega^k(A) = \\bigwedge_A^k \\Omega^1(A)$ follows, with $d^2 = 0$. The rank-$2$ generator $V$ plays a central role under the fibre functor and :refterm[Tannaka--Krein reconstruction]{#tannaka-dual}, which recovers the symmetry group from the fibre functor. The simplicity of the unit object $\\mathbf{1}$ forces the uniqueness of the volume form.",
+  "back": "Next come the :refterm[fundamental object]{#fundamental-object} and the complex of higher forms. On $\\mathcal{O}(\\mathrm{SU}(2))$ the left-invariant calculus is $\\Omega^1(A) = \\mathrm{span}\\{\\omega_1, \\omega_2, \\omega_3\\}$. From this one obtains the de Rham complex $\\Omega^k(A) = \\bigwedge_A^k \\Omega^1(A)$ with $d^2 = 0$. The rank-$2$ generator $V$ plays a central role under the fibre functor and the :refterm[Tannaka--Krein reconstruction]{#tannaka-dual}, which recovers the symmetry group from the fibre functor. Simplicity of the unit object $\\mathbf{1}$ forces uniqueness of the volume form.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zhd29c2b": {
+  "locale": "zh",
+  "source": "A construction, not the <a0>$q$-connection</a0> itself. The braid $V = \\sigma_0\\sigma_1^{-1}$ turns by $\\theta(q)$ with $\\cos\\theta = -(1 + h^2)/2$, $h^2 = (q - q^{-1})^2$ (<a1>the half-figure-eight braid</a1>). Read $\\theta$ as the exterior angle of a regular geodesic triangle in the hyperbolic plane of curvature $-1$: its interior angle $\\alpha = \\pi - \\theta$ has $\\cos\\alpha = (1 + h^2)/2$, and its edge has $\\cosh a = (1 + h^2)/(1 - h^2)$. A frame carried round the triangle by parallel transport returns turned by the area $3\\theta - 2\\pi$ (Gauss–Bonnet), which is zero only at $q = 1$, where the triangle is Euclidean. The page transports the frame numerically and checks the turn against the area; every algebraic value is an exact rational and every $q$ is illustrative.",
+  "back": "A construction, not the <a0>$q$-connection</a0> itself. The braid $V = \\sigma_0\\sigma_1^{-1}$ turns through angle $\\theta(q)$, where $\\cos\\theta = -(1 + h^2)/2$, $h^2 = (q - q^{-1})^2$ (<a1>half figure-eight braid</a1>). Read $\\theta$ as the exterior angle of a regular geodesic triangle in the hyperbolic plane of curvature $-1$: its interior angle $\\alpha = \\pi - \\theta$ satisfies $\\cos\\alpha = (1 + h^2)/2$, and its side satisfies $\\cosh a = (1 + h^2)/(1 - h^2)$. A frame parallel-transported once around the triangle returns turned through the area $3\\theta - 2\\pi$ (Gauss–Bonnet), which is zero only at $q = 1$, where the triangle is Euclidean. This page transports the frame numerically and checks the turning angle against the area; every algebraic value is an exact rational, and every $q$ is only illustrative.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh45de29": {
+  "locale": "zh",
+  "source": "Order 1. The failure of $\\theta$ to be multiplicative is exactly the monodromy, $M_{X,Y} = \\theta_{X\\otimes Y}\\circ(\\theta_X^{-1}\\otimes\\theta_Y^{-1})$, and $M_{X,Y}$ commutes with $f\\otimes g$ for all morphisms $f,g$. On a singlet channel $f\\colon X\\otimes Y\\to\\mathbf{1}$ the monodromy acts as $\\theta_X^{-1}\\otimes\\theta_Y^{-1}$, which is the categorical form of the meson-singlet twist.",
+  "back": "Order 1. The extent to which $\\theta$ fails to be multiplicative is exactly the monodromy $M_{X,Y} = \\theta_{X\\otimes Y}\\circ(\\theta_X^{-1}\\otimes\\theta_Y^{-1})$, and $M_{X,Y}$ commutes with $f\\otimes g$ for all morphisms $f,g$. On a singlet channel $f\\colon X\\otimes Y\\to\\mathbf{1}$, the monodromy acts as $\\theta_X^{-1}\\otimes\\theta_Y^{-1}$, which is the categorical form of the meson singlet twist.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zhf7529c": {
+  "locale": "zh",
+  "source": "Of the quantities in items 1 and 2, only odd powers of $h$ need the quadratic extension. Every quantity written as a polynomial in $q^n + q^{-n}$, $[n]_q$ and $h^2$ is therefore a polynomial in $\\delta$ over the vacuum ring; a quotient such as $[3]_q/[2]_q^2$ lies there only once $\\delta$ is inverted, and the classical point $q = 1$ is $\\delta = 2$, where $\\delta - 2$ vanishes to second order in $q - 1$. This does not cover the Markov parameter $z = q^3/(q^2 + 1)$, which the bar involution does not fix.",
+  "back": "Among the quantities of items 1 and 2, only odd powers of $h$ require the quadratic extension. Therefore every quantity written as a polynomial in $q^n + q^{-n}$, $[n]_q$ and $h^2$ is a polynomial in $\\delta$ over the vacuum ring; quotients such as $[3]_q/[2]_q^2$ lie in it only after $\\delta$ is inverted, and the classical point $q = 1$ is $\\delta = 2$, where $\\delta - 2$ vanishes to second order in $q - 1$. This does not cover the Markov parameter $z = q^3/(q^2 + 1)$, because the bar involution does not fix it.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zhfe20b4": {
+  "locale": "zh",
+  "source": "Any root $q$ is a unit of $E_0$, and its inverse is the other root, with $q + q^{-1} = -d$. Conversely every unit $q$ is a root of this quadratic for $d = -(q + q^{-1})$. Reversing the braiding (the mirror) swaps the two roots, $q \\leftrightarrow q^{-1}$, and leaves $d$ unchanged. So $d$ is the part of the parameter that the mirror cannot see, and $q$ is $d$ together with a choice of chirality.",
+  "back": "Either root $q$ is a unit of $E_0$, its inverse is the other root, and $q + q^{-1} = -d$. Conversely, every unit $q$ is a root of this quadratic when $d = -(q + q^{-1})$. Reversing the braiding (the mirror) exchanges the two roots $q \\leftrightarrow q^{-1}$ and leaves $d$ unchanged. Thus $d$ is the part of the parameter that the mirror does not see, and $q$ is $d$ together with a choice of chirality.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zhff1b63": {
+  "locale": "zh",
+  "source": "on the coefficients. The coefficients $u_n = (-\\Delta_q)^n u_0$ satisfy it, since $(-\\Delta_q)^{n+1} u_0 = -\\Delta_q \\bigl((-\\Delta_q)^n u_0\\bigr)$, and the constant term $u_0$ is the initial datum. Only linearity of $\\Delta_q$ enters, so the argument works over any commutative ring.",
+  "back": "On the coefficients. The coefficients $u_n = (-\\Delta_q)^n u_0$ satisfy it, because $(-\\Delta_q)^{n+1} u_0 = -\\Delta_q \\bigl((-\\Delta_q)^n u_0\\bigr)$, and the constant term $u_0$ is just the initial data. Only the linearity of $\\Delta_q$ is used, so the argument holds over any commutative ring.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh4efa0c": {
+  "locale": "zh",
+  "source": "For item 3, write $a, a', b, b'$ for $z, 1-z, w, 1-w$ in $F^\\times$, additively. The first row says $b' = -b - 2a'$ and the second says $2a = 2a' + 4b$. Then",
+  "back": "For item 3, write $z, 1-z, w, 1-w$ in $F^\\times$ additively as $a, a', b, b'$. The first row says $b' = -b - 2a'$, and the second row says $2a = 2a' + 4b$. Then",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh946be3": {
+  "locale": "zh",
+  "source": "Where it holds. The axioms of a quantum observable universe give it on the observable quotient $\\mathbf{C}_\\tau$ of the <a0>quantum universe</a0>, when the counting ring has no zero divisors and $V$ has rank two. Every endomorphism of $V_0$ commutes with the braiding, because a braiding is natural, and the transcription carries this to $V$. The two-strand chirality of the axioms is the condition $q - q^{-1} \\neq 0$ on the transcribed braiding, and with it an endomorphism of $V$ that commutes with the braiding is a scalar. So $\\tau$ sends $\\operatorname{End}_{\\mathbf{C}}(V_0)$ onto $R \\cdot \\mathrm{id}_V$.",
+  "back": "Where it holds. When the counting ring has no zero divisors and $V$ has rank two, the axioms of a quantum observable universe give it on the observable quotient $\\mathbf{C}_\\tau$ of the <a0>quantum universe</a0>. Every endomorphism of $V_0$ commutes with the braiding, because the braiding is natural, and transcription carries this over to $V$. The two-strand chirality of the axioms is exactly the condition $q - q^{-1} \\neq 0$ on the transcribed braiding, under which the endomorphisms of $V$ commuting with the braiding are scalars. Therefore $\\tau$ maps $\\operatorname{End}_{\\mathbf{C}}(V_0)$ onto $R \\cdot \\mathrm{id}_V$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh834034": {
+  "locale": "zh",
+  "source": "Over any <a0>aether algebra</a0> $R$ (with $q, q^{-1} \\in R$ satisfying $q \\cdot q^{-1} = 1$), let $s := \\hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the <a1>quantum Planck constant</a1> of the <a2>aether parameter</a2>. On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let",
+  "back": "Over any <a0>ether algebra</a0> $R$ (in which $q, q^{-1} \\in R$ satisfy $q \\cdot q^{-1} = 1$), let $s := \\hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the <a1>quantum Planck constant</a1> of the <a2>ether parameter</a2>. On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting away the one-dimensional $[3]$ and $[1^3]$ summands), set",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh1432f5": {
+  "locale": "zh",
+  "source": "The two formulas of the statement, the Weitzenböck formula with its curvature endomorphism and the scalar curvature $r$, are taken from Mesland and Rennie \\cite{mesland-rennie2024}. Everything after that is algebra in $q$ and $q^{-1}$, and it explains why the trace survives the deformation while the scalar form does not.",
+  "back": "The two formulas in the statement — the Weitzenböck formula with the curvature endomorphism, and the scalar curvature $r$ — are taken from Mesland and Rennie \\cite{mesland-rennie2024}. Everything after that is algebra in $q$ and $q^{-1}$, which explains why the trace is preserved under the deformation while the scalar form is not.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh450987": {
+  "locale": "zh",
+  "source": "Therefore $\\lambda_2(x) = \\lambda_1(c x) = c\\,\\lambda_1(x)$ for every $x$, that is, $\\tau\\bigl(\\int_A^{(2)}\\bigr) = c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr)$. This is the first claim. For the second, $c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr) = \\tau\\bigl(c \\int_A^{(1)}\\bigr)$, using that $\\tau$ is $R$-linear and $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, and faithfulness of $\\tau$ on morphisms $A \\to \\mathbf{1}$ gives $\\int_A^{(2)} = c \\int_A^{(1)}$, with $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1})$. Composing with $\\mu$ gives $\\langle\\cdot,\\cdot\\rangle_2 = c\\,\\langle\\cdot,\\cdot\\rangle_1$. The two hypotheses enter at separate points: symmetry is what makes $a$ commute with every $x$, and centrality is what turns a commuting element into a scalar. $\\square$",
+  "back": "Hence $\\lambda_2(x) = \\lambda_1(c x) = c\\,\\lambda_1(x)$ for every $x$, that is, $\\tau\\bigl(\\int_A^{(2)}\\bigr) = c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr)$. This is the first assertion. For the second assertion, $c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr) = \\tau\\bigl(c \\int_A^{(1)}\\bigr)$, using that $\\tau$ is $R$-linear and $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, and faithfulness of $\\tau$ on morphisms $A \\to \\mathbf{1}$ gives $\\int_A^{(2)} = c \\int_A^{(1)}$, where $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1})$. Composing with $\\mu$ gives $\\langle\\cdot,\\cdot\\rangle_2 = c\\,\\langle\\cdot,\\cdot\\rangle_1$. The two hypotheses enter at different places: symmetry makes $a$ commute with every $x$, and centrality turns a commuting element into a scalar. $\\square$",
+  "grade": "ok",
+  "note": ""
+ },
+ "zhf911fc": {
+  "locale": "zh",
+  "source": "Two facts about these lattices are used below. First, for $v \\leq w$, the set $\\downarrow v$ is a down-closed subset of $\\downarrow w$. A join in $\\downarrow w$ of prefixes of $v$ is the union of ideals inside the ideal of $v$, so it is again a prefix of $v$. Joins computed in $\\downarrow v$ therefore agree with those computed in $\\downarrow w$, and meets are greatest common prefixes in both. So \"$\\bigvee u_i = w$\" means the same thing in every $\\downarrow w'$ that contains the $u_i$ and $w$. Second, all the arguments below take place inside a single $\\downarrow w$. The core argument works in an arbitrary distributive lattice with a least element and applies to each $\\downarrow w$.",
+  "back": "Two facts about these lattices are used below. First, for $v \\leq w$, the set $\\downarrow v$ is a lower-closed subset of $\\downarrow w$. A join in $\\downarrow w$ of several prefixes of $v$ is a union of ideals inside the ideal of $v$, and so is again a prefix of $v$. Thus joins computed in $\\downarrow v$ agree with joins computed in $\\downarrow w$, and the meet in both is the greatest common prefix. Therefore \"$\\bigvee u_i = w$\" has the same meaning in every $\\downarrow w'$ that contains the $u_i$ and $w$. Second, all arguments below take place inside a single $\\downarrow w$. The core argument takes place in an arbitrary distributive lattice with a least element, and applies to every $\\downarrow w$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh01308b": {
+  "locale": "zh",
+  "source": "using $b \\wedge b = 0$ in the second step and the second row in the fourth. This is the mechanism of Neumann and Zagier, in which the symplectic property of the gluing matrix makes $\\delta$ of the shape class vanish; for these two rows it closes with no factor $\\det B$ left over. For the last claim, $\\varepsilon^3 + \\varepsilon^2 = 1$ gives $1 + \\varepsilon + \\varepsilon^2 = \\varepsilon^{-3}$, $1 - \\varepsilon = \\varepsilon^5$ and $-(\\varepsilon + \\varepsilon^2) = -\\varepsilon^{-1}$, so both rows reduce to $\\varepsilon^0 = 1$, and the four elements $z, 1-z, w, 1-w$ are units. $\\square$",
+  "back": "where the second step uses $b \\wedge b = 0$ and the fourth step uses the second row. This is the mechanism of Neumann and Zagier, in which the symplectic property of the gluing matrix makes $\\delta$ of the shape class zero; for these two rows, it closes without leaving any factor $\\det B$. For the last assertion, $\\varepsilon^3 + \\varepsilon^2 = 1$ gives $1 + \\varepsilon + \\varepsilon^2 = \\varepsilon^{-3}$, $1 - \\varepsilon = \\varepsilon^5$ and $-(\\varepsilon + \\varepsilon^2) = -\\varepsilon^{-1}$, so both rows reduce to $\\varepsilon^0 = 1$, and all four elements $z, 1-z, w, 1-w$ are units. $\\square$",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh072d83": {
+  "locale": "zh",
+  "source": "Comparison with characteristic zero proceeds through reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, finite-group representation theory, and Betti-number matching. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at a root of unity yields the Jones polynomial $J_K(q)$ via the :refterm[Markov trace]{#markov-trace}. This recovers the knot-theoretic output of the archimedean models.",
+  "back": "The comparison with characteristic zero proceeds through reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, representation theory of finite groups, and Betti number matching. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at roots of unity gives the Jones polynomial $J_K(q)$ via the :refterm[Markov trace]{#markov-trace}. This recovers the knot-theoretic output of the Archimedean model.",
+  "grade": "minor",
+  "note": "\"at a root of unity\" became \"at roots of unity\"; \"archimedean models\" became singular \"model\""
+ },
+ "zh2dba93": {
+  "locale": "zh",
+  "source": "Scope. The three-term expansion holds over any commutative ring, for a finite free algebra $A$ with the linear trace on $\\mathrm{End}_R(A)$, by the same two steps: the traced square of the Dirac operator and the rank-one trace of the state coupling. The uniqueness of the action up to a scalar is not part of the statement. $\\square$",
+  "back": "Scope. For a finite free algebra $A$ and a linear trace on $\\mathrm{End}_R(A)$, the three-term expansion holds over any commutative ring, using the same two steps: the trace of the square of the Dirac operator, and the rank-one trace of the state coupling. Uniqueness of the action up to a scalar is not part of the statement. $\\square$",
+  "grade": "minor",
+  "note": "\"with the linear trace on End_R(A)\" became \"a linear trace\" (definite to indefinite)"
+ },
+ "zh051153": {
+  "locale": "zh",
+  "source": "Yekutieli's twisted quantization map is a bijection between twisted Poisson deformations and twisted associative deformations, each up to twisted gauge equivalence, for every smooth algebraic variety over a field containing $\\mathbb{R}$, with no cohomology vanishing assumed \\cite[Thm. 0.10.1, Thm. 11.1]{yekutieli2015-twisted-dq}. If the analogous bijection holds in the smooth setting of the <a0>global gluing proposition</a0>, then the glued sheaf of deformation algebras is determined, up to gauge equivalence, by its twisted Poisson datum. That analogue is pending, and the proposition does not use it.",
+  "back": "For every smooth algebraic variety over a field containing $\\mathbb{R}$, Yekutieli's twisted quantization map is a bijection between twisted Poisson deformations and twisted associative deformations (each up to twisted gauge equivalence), with no cohomology vanishing assumed \\cite[Thm. 0.10.1, Thm. 11.1]{yekutieli2015-twisted-dq}. If an analogous bijection holds in the smooth case of the <a0>global gluing proposition</a0>, then the glued sheaf of deformed algebras is determined up to gauge equivalence by its twisted Poisson data. This analogy remains to be established, and the proposition does not use it.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh24ab45": {
+  "locale": "zh",
+  "source": "The Frobenius law for the Frobenius--Hopf object $A$: $\\Delta\\circ m=(m\\otimes 1)\\circ(1\\otimes\\Delta)$.",
+  "back": "Frobenius law of the Frobenius--Hopf object $A$: $\\Delta\\circ m=(m\\otimes 1)\\circ(1\\otimes\\Delta)$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh871edc": {
+  "locale": "zh",
+  "source": "Conclusion. Properties (1)–(4) hold for $\\mathrm{SU}(2)$, with (4) holding in the degenerate form $R_{\\mathrm{tot}} = 0$, and the terminal fibre data is read at the torus-fixed points. The quantum universe $(\\mathrm{Rep}(\\mathrm{SU}(2)), \\mathcal{O}(\\mathrm{SU}(2)), \\tau)$ with observability and the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition} is a :refterm[quantum observable universe]{#quantum-observable-universe}. Descent terminates in $1$ step, the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \\geq 3$, the identity covering of $\\mathbb{CP}^1$ is unramified ($R_{\\mathrm{tot}} = 0$), its two torus-fixed points carry the terminal fibre data, and the fiber data is governed by the adjoint embedding $S^2 \\hookrightarrow \\mathfrak{su}(2)$.",
+  "back": "Conclusion. Properties (1)–(4) hold for $\\mathrm{SU}(2)$, where (4) holds in the degenerate form $R_{\\mathrm{tot}} = 0$, and the terminal fiber data are read at the torus fixed points. The quantum universe $(\\mathrm{Rep}(\\mathrm{SU}(2)), \\mathcal{O}(\\mathrm{SU}(2)), \\tau)$ with observability and the :refterm[quantum lifting condition]{#yekutieli-lifting-condition} is a :refterm[quantum observable universe]{#quantum-observable-universe}. The descent terminates in $1$ step; the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \\geq 3$; the identity covering of $\\mathbb{CP}^1$ is unramified ($R_{\\mathrm{tot}} = 0$); its two torus fixed points carry the terminal fiber data; the fiber data are governed by the adjoint embedding $S^2 \\hookrightarrow \\mathfrak{su}(2)$.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh03fb86": {
+  "locale": "zh",
+  "source": "Remark (not part of the proved statement). Two further statements are related but are not what the proposition asserts. First, for $n = 2$ and $D$ the cup $\\mathbf{1} \\to V \\otimes V$ and cap $V \\otimes V \\to \\mathbf{1}$ of the fundamental representation, both with matrix the $q$-antisymmetric form $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$, the intertwining relations are the defining relations of $\\mathcal{O}_q(\\mathrm{SU}(2))$, so $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$ as algebras, with the coend coproduct matching the standard one (<a0>quantum SU(2)</a0>); this identification is a separate result, not part of the proposition. The parameter $q$ there is fixed by the braiding through its eigenvalue on $S^2 V$ (<a1>braiding eigenvalue extraction</a1>). Second, the general reconstruction theorem: for a rigid abelian $k$-linear tensor category $\\mathbf{C}$ over a field $k$ with an exact, faithful tensor functor $\\tau$, the coend $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ is a Hopf algebra and $\\tau$ induces a monoidal equivalence of $\\mathbf{C}$ with the finite-dimensional $H$-comodules, written $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}; the compact matrix case is \\cite{woronowicz1988}, the braided Hopf-algebraic form is in \\cite{kassel1995}, and a braiding on $\\mathbf{C}$ becomes a coquasitriangular structure on $H$. That theorem is cited and used as an input, not reproved, and its hypotheses (field coefficients, $\\mathbf{C}$ abelian, $\\tau$ exact and faithful) go beyond the axioms of a <a2>quantum observable universe</a2> over a general counting ring.",
+  "back": "Remark (not part of the proved statement). Two further statements are related, but are not what the proposition asserts. First, for $n = 2$, taking $D$ to be the cup $\\mathbf{1} \\to V \\otimes V$ and cap $V \\otimes V \\to \\mathbf{1}$ of the fundamental representation, both of whose matrices are the $q$-antisymmetric form $\\bigl(\\begin{smallmatrix} 0 & 1 \\\\ -q & 0 \\end{smallmatrix}\\bigr)$, the tangle relations are exactly the defining relations of $\\mathcal{O}_q(\\mathrm{SU}(2))$, so $H_D \\cong \\mathcal{O}_q(\\mathrm{SU}(2))$ as algebras, and the coend coproduct agrees with the standard coproduct (<a0>quantum SU(2)</a0>); this identification is a separate result and is not part of the proposition. The parameter $q$ in it is determined by the braiding through its eigenvalue on $S^2 V$ (<a1>extraction of the braiding eigenvalue</a1>). Second, the general reconstruction theorem: for a rigid abelian $k$-linear tensor category $\\mathbf{C}$ over a field $k$, and an exact and faithful tensor functor $\\tau$, the coend $H = \\int^{X \\in \\mathbf{C}} \\tau(X)^{\\vee} \\otimes \\tau(X)$ is a Hopf algebra, and $\\tau$ induces a monoidal equivalence between $\\mathbf{C}$ and finite-dimensional $H$-comodules, written $\\mathbf{C} \\simeq \\mathrm{Rep}(H)$ \\cite{deligne1990}; for the compact matrix case see \\cite{woronowicz1988}, for the braided Hopf algebra form see \\cite{kassel1995}, and the braiding on $\\mathbf{C}$ becomes a coquasitriangular structure on $H$. This theorem is cited and used as an input, not re-proved here, and its hypotheses (field coefficients, $\\mathbf{C}$ abelian, $\\tau$ exact and faithful) go beyond the axioms of a <a2>quantum observable universe</a2> over a general counting ring.",
+  "grade": "minor",
+  "note": "\"intertwining relations\" became \"tangle relations\""
+ },
+ "zh0f2a7d": {
+  "locale": "zh",
+  "source": "Only the ratio of the two crossing eigenvalues matters. The crossing has eigenvalues $q$ and $-q^{-1}$. Rescaling the braiding by a central unit $c$ multiplies both eigenvalues by $c$ and leaves their ratio $-q^2$ unchanged. So $q$ up to the mirror does not depend on how the braiding is normalised \\cite{kassel1995, turaev1994}.",
+  "back": "Only the ratio of the two crossing eigenvalues matters. The eigenvalues of the crossing are $q$ and $-q^{-1}$. Rescaling the braiding by a central unit $c$ multiplies both eigenvalues by $c$, while their ratio $-q^2$ stays unchanged. Therefore, up to mirror, $q$ does not depend on how the braiding is normalized \\cite{kassel1995, turaev1994}.",
+  "grade": "ok",
+  "note": ""
+ },
+ "zh74ffb3": {
+  "locale": "zh",
+  "source": "The Hodge star is obtained by turning a pairing of $k$-forms with $k$-forms into a map from $k$-forms to $(n-k)$-forms. That conversion is possible exactly when $(n-k)$-forms are dual to $k$-forms through the wedge product, which is hypothesis 2, with top forms identified with the unit through $\\mathrm{vol}$ by hypothesis 1. Neither hypothesis follows from the axioms of a <a0>quantum universe</a0> or from the non-degeneracy of the <a1>Frobenius pairing</a1>, which concerns $A$ rather than $\\Omega^\\bullet(A)$; this is why the statement assumes them.",
+  "back": "The Hodge star operator is obtained by converting the pairing of $k$-forms with $k$-forms into a map from $k$-forms to $(n-k)$-forms. This conversion is possible if and only if $(n-k)$-forms are dual to $k$-forms via the wedge product, which is Assumption 2, and the top-degree forms are identified with the unit via $\\mathrm{vol}$ by Assumption 1. Neither assumption can be derived from the axioms of the <a0>quantum universe</a0> or from the nondegeneracy of the <a1>Frobenius pairing</a1> — the latter concerns $A$ and not $\\Omega^\\bullet(A)$; this is why the proposition assumes them.",
+  "grade": "ok",
+  "note": ""
+ }
+}

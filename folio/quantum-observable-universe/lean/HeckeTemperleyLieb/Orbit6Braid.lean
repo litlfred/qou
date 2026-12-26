@@ -140,14 +140,26 @@ braid relation for arbitrary `λ`. -/
 theorem genA_genB_braid (hs : a₁ + a₂ - c ≠ 0) (hrel : a₃ * (a₁ + a₂ - c) = a₁ * a₂) :
     genA c a₁ a₂ a₃ * genB c a₁ a₂ a₃ * genA c a₁ a₂ a₃
       = genB c a₁ a₂ a₃ * genA c a₁ a₂ a₃ * genB c a₁ a₂ a₃ := by
-  have ha₃ : a₃ = a₁ * a₂ / (a₁ + a₂ - c) := by
-    field_simp
-    linarith [hrel]
-  subst ha₃
+  -- Every entry of `ABA - BAB` is a polynomial multiple of `a₃ (a₁ + a₂ - c) - a₁ a₂`, so the
+  -- identity holds without dividing by `a₁ + a₂ - c` (`hs` is not needed).
+  clear hs
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [genA, genB, Matrix.mul_apply, Fin.sum_univ_six, Matrix.of_apply] <;>
-    norm_num <;> field_simp <;> ring
+    norm_num <;>
+    first
+      | ring1
+      | linear_combination 1 * hrel
+      | linear_combination -1 * hrel
+      | linear_combination (-a₃^2 + a₃*c + 1) * hrel
+      | linear_combination (a₃^2 - a₃*c - 1) * hrel
+      | linear_combination (-a₂^2 + a₂*c + 1) * hrel
+      | linear_combination (a₂^2 - a₂*c - 1) * hrel
+      | linear_combination (-a₁^2 + a₁*c + 1) * hrel
+      | linear_combination (a₁^2 - a₁*c - 1) * hrel
+      | linear_combination (a₁ + a₃ - c) * hrel
+      | linear_combination (-a₂ - a₃ + c) * hrel
+      | linear_combination (a₂ - a₁) * hrel
 
 /-- **The Hecke quadratic relation on the orbit** for `ρ(σ_i)`.  Unlike the braid this is
 pair-local — it needs no relation among the parameters, and indeed holds for *every* `c`,
@@ -189,8 +201,15 @@ theorem seminormalParam_mul_rel (q x y : ℝ) (hx : x ≠ 1) (hy : y ≠ 1) (hxy
   have h1 : (1 : ℝ) - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx)
   have h2 : (1 : ℝ) - y ≠ 0 := sub_ne_zero.mpr (Ne.symm hy)
   have h3 : (1 : ℝ) - x * y ≠ 0 := sub_ne_zero.mpr (Ne.symm hxy)
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)^2*(x*y*(1 - x)⁻¹*(1 - y)⁻¹*(1 - x * y)⁻¹ - y*(1 - x)⁻¹*(1
+      - y)⁻¹*(1 - x * y)⁻¹
+      + (1 - x)⁻¹*(1 - y)⁻¹ - (1 - x)⁻¹*(1 - x * y)⁻¹ - (1 - y)⁻¹*(1 - x * y)⁻¹
+      + (1 - x * y)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (-(1 - x)⁻¹*(x - 1)*(q - q⁻¹)^2*(x*y*(1 - x)⁻¹*(1 - y)⁻¹*(1 - x * y)⁻¹ - (1 - x)⁻¹*(1
+      - y)⁻¹*(1 - x * y)⁻¹ + (1 - x)⁻¹*(1 - y)⁻¹ - (1 - x)⁻¹*(1 - x * y)⁻¹
+      + (1 - x * y)⁻¹)) * (mul_inv_cancel₀ h2)
+      + ((1 - x)⁻¹^2*(1 - y)⁻¹^2*(x - 1)*(y - 1)*(q - q⁻¹)^2) * (mul_inv_cancel₀ h3)
 
 end Orbit6
 

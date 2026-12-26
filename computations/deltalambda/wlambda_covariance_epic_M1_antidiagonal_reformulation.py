@@ -224,7 +224,10 @@ def main() -> int:
                     "Cov>0, rho in [0.85,0.92] near-perfect; Var(sum c^2)=|C3|; no harmonic-augmented "
                     "closed form; Kerov-CLT integral is the proof route. Reformulation+route, not a "
                     "proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact antidiagonal reformulation of first odd moment M_1 on S_n partitions; no q0 dependence",
+        })
         print(f"\n Witness: {out}")
     except ImportError as e:
         print(f"\n (witness skipped — witness_base unavailable: {e})")

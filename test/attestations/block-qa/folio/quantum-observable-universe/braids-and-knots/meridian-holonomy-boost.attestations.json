@@ -261,6 +261,37 @@
         "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
         "evidence": "QOU.Knot.CuspShapeBarParity.meridian_holonomy_boost (lean/BraidKnotOctonion/CuspShapeBarParity.lean:105): Field R, q!=0, any q': barEven q^2 - barOdd q^2 = 4, 2 barEven(qq') = barEven q barEven q' + barOdd q barOdd q', 2 barOdd(qq') = barOdd q barEven q' + barEven q barOdd q' with barEven x = x+x^-1, barOdd x = x-x^-1. All three identities of the statement over a generic field. #print axioms: propext, Classical.choice, Quot.sound only.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "420c7a30a1a3",
+          "ts": "fed146742819",
+          "lean": "4864886c2013",
+          "lean_statement": "933d94173042"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "9226769be667",
+          "ts": "fed146742819"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

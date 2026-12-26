@@ -14,7 +14,7 @@ export default remark({
   title: "The knot--particle--force dictionary: flavor supplement",
   interprets: "prop:schur-weyl-eightfold",
   lean: {
-    ref: "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
+    ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
   },
   uses: [
     "rem:knot-particle-dictionary",
@@ -34,6 +34,7 @@ export default remark({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Flavour hypercharge column Y renamed Y_s." },
     {
       kind: "note",
       date: "2026-11-23",

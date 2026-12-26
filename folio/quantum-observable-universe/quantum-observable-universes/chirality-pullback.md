@@ -1,4 +1,4 @@
-**Proposition.** Let $M$ be a presheaf of commutative monoids on a distributive lattice with $\bot$, with the finite-join coverage, and let $V$ be a presheaf of commutative rings on the same lattice with a loop value $\delta$ that restricts to itself.
+Let $M$ be a presheaf of commutative monoids on a distributive lattice with $\bot$, with the finite-join coverage, and let $V$ be a presheaf of commutative rings on the same lattice with a loop value $\delta$ that restricts to itself.
 
 1. The units $a \mapsto M_a^{\times}$ form a presheaf of groups, and restriction commutes with inversion.
 2. If $M$ glues uniquely along binary joins, so do its units.

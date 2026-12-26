@@ -81,10 +81,11 @@ Archimedean (ℝ): `‖·‖`, `deriv`, ordering `0 < z` — §7c.
   -- Ref: [milnor1982] §1 (upper half-space model, isometries by boundary inversion)
   -- Ref: [leitner2026] beans qou-473l (T2), qou-idvt (T2), qou-322e (metric-axiom walls)
 
-Archimedean step: T3 `mem_upperH`. The remaining 34 statement(s) of this file are one per module in the `HyperbolicMetric/` chain; import `QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight` for all of them.
+Archimedean step: T3 `abs_coord_le_norm`. The remaining 34 statement(s) of this file are one per module in the `HyperbolicMetric/` chain; import `QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight` for all of them.
 
 -/
 
+import QOU.MassTheory.HyperbolicPathConcat
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
@@ -104,16 +105,6 @@ open MeasureTheory Set
 open scoped ENNReal
 
 
-/-- The carrier of the upper half-space model: `ℝ³` with its Euclidean inner
-product (needed for tangent-vector norms and the inversion's conformal
-derivative). -/
-abbrev E := EuclideanSpace ℝ (Fin 3)
-
-/-- **Upper half-space** `H³ = {(x,y,z) : z > 0}`, the same predicate as
-`HyperbolicVolume.upperHalfSpace` on the Euclidean carrier. -/
-def upperH : Set E := {p | 0 < p 2}
-
-@[simp] theorem mem_upperH {p : E} : p ∈ upperH ↔ 0 < p 2 := Iff.rfl
 
 /-- **Hyperbolic path length** `∫ ‖γ'(t)‖ / γ(t)_z dt` over `[a,b]`: the
 Riemannian line element `ds = ‖dx‖ / z` of `ds² = (dx²+dy²+dz²)/z²` integrated
@@ -154,57 +145,8 @@ structure IsDHIsometry (φ : E → E) where
   hheight : ∀ p ∈ upperH, (φ p) 2 = lam p * (p 2)
 
 
-/-- Smooth monotone reparametrisation profile `s(t) = 3t² − 2t³`. -/
-noncomputable def sprof (t : ℝ) : ℝ := 3 * t ^ 2 - 2 * t ^ 3
-
-theorem sprof_zero : sprof 0 = 0 := by unfold sprof; ring
-
-theorem sprof_one : sprof 1 = 1 := by unfold sprof; ring
-
-
-/-- `sprof` maps `[0,1]` into `[0,1]`: `sprof w = w²(3−2w) ≥ 0` and
-`1 − sprof w = (1−w)²(1+2w) ≥ 0`. -/
-theorem sprof_mem {w : ℝ} (hw : w ∈ Set.Icc (0:ℝ) 1) : sprof w ∈ Set.Icc (0:ℝ) 1 := by
-  obtain ⟨h0, h1⟩ := hw
-  constructor
-  · have : sprof w = w ^ 2 * (3 - 2 * w) := by unfold sprof; ring
-    rw [this]; have : (0:ℝ) ≤ 3 - 2 * w := by linarith
-    positivity
-  · have : (1:ℝ) - sprof w = (1 - w) ^ 2 * (1 + 2 * w) := by unfold sprof; ring
-    nlinarith [sq_nonneg (1 - w), h0, h1]
-
-
-/-- The zero-speed reparametrised concatenation of `γ` and `δ`. -/
-noncomputable def concat (γ δ : ℝ → E) (t : ℝ) : E :=
-  if t ≤ 1/2 then γ (sprof (2*t)) else δ (sprof (2*t - 1))
-
-
-/-- Left branch as a standalone function. -/
-noncomputable def concatL (γ : ℝ → E) : ℝ → E := fun s => γ (sprof (2*s))
-
-/-- Right branch as a standalone function. -/
-noncomputable def concatR (δ : ℝ → E) : ℝ → E := fun s => δ (sprof (2*s - 1))
-
-
-theorem concat_eq_L (γ δ : ℝ → E) {t : ℝ} (ht : t ≤ 1/2) :
-    concat γ δ t = concatL γ t := by simp only [concat, concatL, if_pos ht]
-
-
-theorem concat_eq_R (γ δ : ℝ → E) {t : ℝ} (ht : ¬ t ≤ 1/2) :
-    concat γ δ t = concatR δ t := by simp only [concat, concatR, if_neg ht]
-
-
-/-- On `[1/2, ∞)` the concatenation agrees with the right branch, using the
-join-matching `γ 1 = δ 0`. -/
-theorem concat_eq_R_ge (γ δ : ℝ → E) (hmatch : γ 1 = δ 0) {t : ℝ} (ht : 1/2 ≤ t) :
-    concat γ δ t = concatR δ t := by
-  rcases eq_or_lt_of_le ht with h | h
-  · subst h
-    rw [concat_eq_L γ δ (le_refl _)]
-    simp only [concatL, concatR]
-    rw [show (2:ℝ)*(1/2) = 1 by norm_num, sprof_one, show (1:ℝ) - 1 = 0 by norm_num,
-       sprof_zero, hmatch]
-  · exact concat_eq_R γ δ (by linarith)
+/-! The profile `sprof t = 3t² − 2t³` and its values on `[0,1]` are ring algebra: they are in
+`QOU/Core/SmoothStep.lean`, over a commutative ring, and kept here by `export`. -/
 
 
 /-- Component `p ↦ p i` as a continuous linear functional on `E`. -/

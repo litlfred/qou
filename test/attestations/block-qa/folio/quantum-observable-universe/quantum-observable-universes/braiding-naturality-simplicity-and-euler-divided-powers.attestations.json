@@ -23,6 +23,36 @@
         "reviewed_at": "2026-12-17T06:42:58.412Z",
         "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
         "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/BraidingNaturalitySimplicityN68AndEulerPositivityN20.lean: Item 1 matches dj_braiding_naturality_iff_entry_equations, n68_schur_simplicity_from_chiral_braiding_naturality, n68_schur_simplicity_ordered_patch, classical_flip_commutes_with_all_end2, and n68_classical_five_axiom_independence_witness; Item 2 matches n20_euler_divided_power_qderiv_and_positivity and n20_slot_euler_divided_power_positivity."
+      },
+      {
+        "field_hash": {
+          "md": "e1b03168f81f",
+          "ts": "ce448ca014f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "6cf46767b618",
+          "ts": "ba1dcf79454a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.425733Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Change since last pass: Reshetikhin-Turaev citation dropped (6d815b5b32c). BraidingNaturalitySimplicityN68AndEulerPositivityN20.lean: ref n68_schur_simplicity_from_chiral_braiding_naturality (381) gives naturality iff scalar under regular q-qi; dj_braiding_naturality_iff_entry_equations (284) the three equations; classical_flip_commutes_with_all_end2 and n68_classical_five_axiom_independence_witness the q=1 clause; n20_euler_divided_power_qderiv_and_positivity and n20_slot_euler_divided_power_positivity item 2. Item-2 narrative is thin but states the argument. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ]
   }

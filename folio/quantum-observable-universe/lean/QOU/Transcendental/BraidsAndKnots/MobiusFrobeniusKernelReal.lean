@@ -14,7 +14,7 @@ namespace QOU.BraidsAndKnots
 
 open Filter Topology
 
-/-- From an ordered-field `MobiusFrobeniusKernelContext ℝ E` with
+/-- From an ordered-ring `MobiusFrobeniusKernelContext ℝ E` with
 `distSq v = ‖v‖ ^ 2`, the `q → 1` (`q ≠ 1`) filter limit holds. -/
 theorem mobius_frobenius_kernel_tendsto {E : Type*} [NormedAddCommGroup E]
     [ctx : MobiusFrobeniusKernelContext ℝ E]
@@ -28,7 +28,7 @@ theorem mobius_frobenius_kernel_tendsto {E : Type*} [NormedAddCommGroup E]
   obtain ⟨δ, hδ, hbound⟩ := mobius_frobenius_kernel s t hst ε hε
   refine ⟨δ, hδ, fun {q} hqne hqdist => ?_⟩
   rw [Real.dist_eq] at hqdist ⊢
-  rw [← hdist]
+  rw [← hdist, one_div, ← Ring.inverse_eq_inv']
   exact hbound q hqne hqdist
 
 end QOU.BraidsAndKnots

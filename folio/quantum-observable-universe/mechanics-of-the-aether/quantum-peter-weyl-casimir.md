@@ -1,9 +1,19 @@
-*Let $(\mathbf{C}, A, \tau)$, $q$ and the matrix coefficients $D^j_{mn}$ be as in [the quantum Peter–Weyl theorem](#prop:quantum-peter-weyl), and let $\Delta_q$ be the $q$-Laplacian on $A$. Each coefficient $D^j_{mn}$ is an eigenfunction of $\Delta_q$ with eigenvalue $[j]_q[j+1]_q$ (the $q$-Casimir):*
+Let $A$, $q > 1$ and the matrix coefficients $D^j_{mn}$ be as in [the quantum Peter–Weyl theorem](#prop:quantum-peter-weyl). The generators of $U_q(\mathfrak{sl}_2)$ act on the columns of the fundamental matrix: $K$ is the automorphism of $A$ that multiplies the first column by $q^{-1}$ and the second by $q$, and $E$, $F$ are the operators with
+$$
+E\begin{pmatrix}\alpha&\beta\\ \gamma&\delta\end{pmatrix} = \begin{pmatrix}0&\alpha\\ 0&\gamma\end{pmatrix}, \qquad
+F\begin{pmatrix}\alpha&\beta\\ \gamma&\delta\end{pmatrix} = \begin{pmatrix}\beta&0\\ \delta&0\end{pmatrix}, \qquad
+X(xy) = X(x)\,K(y) + x\,X(y) \quad (X = E, F).
+$$
+Let $\Delta_q$ be the Casimir operator
 
 $$
-  \Delta_qD^j_{mn} = [j]_q[j+1]_qD^j_{mn}.
+  \Delta_q = q\,K^{-1}FE + \frac{q^{-1}K + qK^{-1} - q - q^{-1}}{(q - q^{-1})^2}.
 $$
 
-*The eigenspace has vector-space dimension $(2j+1)^2$, a count of matrix coefficients, and quantum dimension $[2j+1]_q^2$.*
+Then, for every spin $j \in \tfrac12\mathbb{Z}_{\ge 0}$:
 
-The statement needs one definition of $\Delta_q$ on $A$ first: the corpus uses $\Delta_q = d_q^\dagger d_q$ for a first-order calculus and other $q$-Laplacians elsewhere, and the eigenvalue depends on which. With $\Delta_q$ taken as the action of the Casimir of $U_q(\mathfrak{sl}_2)$, the claim is the classical statement that the Casimir acts on the spin-$j$ isotypic part by one scalar.
+$$
+  \Delta_q D^j_{mn} = [j]_q[j+1]_q\, D^j_{mn}, \qquad [x]_q = \frac{q^x - q^{-x}}{q - q^{-1}}.
+$$
+
+The eigenspace of $\Delta_q$ for $[j]_q[j+1]_q$ is spanned by the $D^j_{mn}$ and has dimension $(2j+1)^2$. The operator $\Delta_q$ commutes with left and right translations, and it is symmetric for the inner product $\int_A x^\dagger y$.

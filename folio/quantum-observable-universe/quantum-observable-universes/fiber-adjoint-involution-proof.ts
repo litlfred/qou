@@ -6,6 +6,7 @@ export default proof({
   uses: [
     "prop:fiber-adjoint-involution",
     "lem:fai-projector-coadjoint-orbit",
+    "thm:fai-projector-coadjoint-orbit-full",
     "def:frobenius-pairing",
     "lem:qou-exists-axiom-2",
   ],

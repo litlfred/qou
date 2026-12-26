@@ -2,7 +2,7 @@ This remark collects what [the Kirchhoff--Tellegen port determinants](#prop:kirc
 
 **Evaluation at the input $q_0$**
 
-The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following is an evaluation of item 1, not part of the proposition: $\frac{99458}{100000} < \chi_{nn}(q_0) < \frac{99459}{100000}$, hence $q_0 + q_0^{-1} < \frac{48}{23}$ and the Gershgorin bound of item 1 holds at $q_0$. The placement follows because $q \mapsto q + q^{-1}$ is increasing on $[1, \infty)$; bounding it at a rational enclosure of $q_0$ gives the two inequalities.
+The :refterm[aether deformation parameter]{#aether-parameter} $q_0$ is an input, so the following is an evaluation of item 1, not part of the proposition: $\frac{99458}{100000} < \chi_{nn}(q_0) < \frac{99459}{100000}$, hence $q_0 + q_0^{-1} < \frac{48}{23}$ and the Gershgorin bound of item 1 holds at $q_0$. The placement follows because $q \mapsto q + q^{-1}$ is increasing on $[1, \infty)$; bounding it at a rational enclosure of $q_0$ gives the two inequalities.
 
 **Conditional light-binding signs**
 
@@ -12,7 +12,7 @@ The reason: under [the port-reduction conjecture](#conj:kirchhoff-tellegen-port-
 
 **Comparison with experiment**
 
-Evaluating the port matrices at 85 decimal places at the proton-anchored [aether parameter](#def:aether-parameter) $q_0 \approx 1.10997858$ with base-$q_0$ energy scale $\Lambda_q / \ln q_0 = 8 G_q^{\sinh}(q_0) m_e / \ln q_0 \approx 35.8942\;\mathrm{MeV}$ ($G_q^{\sinh}(q_0) \approx 0.916154$, $\Lambda_q \approx 3.74523\;\mathrm{MeV}$ versus classical $8 G m_e \approx 3.74446\;\mathrm{MeV}$), $\delta\chi_{np} = -\frac{5}{3}\delta\chi_{nn} \approx +0.009032$, and $g_{np} = q_0 - q_0^{-1} \approx 0.209060$, conditional on [the port-reduction conjecture](#conj:kirchhoff-tellegen-port-reduction-hypothesis) with zero fitted parameters:
+Evaluating the port matrices at 85 decimal places at the proton-anchored [aether deformation parameter](#def:aether-parameter) $q_0 \approx 1.10997858$ with base-$q_0$ energy scale $\Lambda_q / \ln q_0 = 8 G_q^{\sinh}(q_0) m_e / \ln q_0 \approx 35.8942\;\mathrm{MeV}$ ($G_q^{\sinh}(q_0) \approx 0.916154$, $\Lambda_q \approx 3.74523\;\mathrm{MeV}$ versus classical $8 G m_e \approx 3.74446\;\mathrm{MeV}$), $\delta\chi_{np} = -\frac{5}{3}\delta\chi_{nn} \approx +0.009032$, and $g_{np} = q_0 - q_0^{-1} \approx 0.209060$, conditional on [the port-reduction conjecture](#conj:kirchhoff-tellegen-port-reduction-hypothesis) with zero fitted parameters:
 
 - **Dineutron (${}^2n$):** $\chi_{nn}(q_0) \approx 0.994581$, $|\delta\chi_{nn}(q_0)| \approx 0.005419 < 1/24$, $\det \mathcal{L}_{2n} \approx 0.989162 < 1$, and $B({}^2n) \approx -0.3911\;\mathrm{MeV} < 0$, consistent with the absence of a bound dineutron state.
 - **Deuteron (${}^2\mathrm{H}$):** $\det \mathcal{L}_{2\mathrm{H}} \approx 1.061764 > 1$ and $B({}^2\mathrm{H}) \approx 2.1514\;\mathrm{MeV}$ ($-3.29\%$ relative to AME2020 \cite{ame2020} $2.2246\;\mathrm{MeV}$; $2.1546\;\mathrm{MeV}$, $-3.15\%$, under the $\frac{5}{3}([2]_{q_0}/2 - 1)$ susceptibility shift).

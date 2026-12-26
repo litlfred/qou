@@ -12,7 +12,7 @@ Archimedean step: T3 kernel_le
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 theorem kernel_le (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :

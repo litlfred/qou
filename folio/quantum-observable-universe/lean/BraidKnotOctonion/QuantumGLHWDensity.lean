@@ -2,59 +2,41 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.QuantumGLHWDim
+import BraidKnotOctonion.QuantumGLNotRootOfUnity
 
 /-!
 # The Hecke action on the highest-weight spaces is dense (G3.4c)
 
-Bean `qou-gl343`. Over a linearly ordered field at `q` not a root of unity:
+Bean `qou-gl343`. Over any field at `q ≠ 0` not a root of unity:
 
 * `resHW_bijective`: restriction from the commutant `B'` of `uqGens` to the highest-weight spaces,
-  `B' → ∏_μ End(HW_μ)`, is a linear bijection. It is injective by `resHW_injective` (F3), and the
-  dimensions agree by `sum_sq_finrank_hwSpace_eq`.
+  `B' → ∏_μ End(HW_μ)`, is a linear bijection. It is injective because the highest-weight vectors
+  generate (`resHW_injective_notRoot`), and onto already on the image of `H` (`hwRes_surjective`).
 * `exists_jimbo_restrict_eq`: for every occurring weight `μ` and every linear map
   `f : HW_μ → HW_μ`, some `x ∈ H_{m+1}(q)` acts on `HW_μ` as `f` and acts by zero on every other
   `HW_ν`. In particular each nonzero `HW_μ` is a simple `H_{m+1}(q)`-module (density), and distinct
   `HW_μ` are pairwise non-isomorphic.
 
-This file does not prove which Specht module `HW_μ` is, i.e. `HW_μ ≅ S_{λ(μ)}`.
+Which Specht module `HW_μ` is, i.e. `HW_μ ≅ S_{λ(μ)}`, is in `QuantumGLHWSpechtId`.
 
 ## Base ring (§7c)
 
-A linearly ordered field, inherited from `range_rhoGL_eq_commutant`.
+Any field; no characteristic or ordering hypothesis.
 -/
 
 namespace QOU.SchurWeyl.QuantumGL
 
 open QOU.SchurWeyl.JimboGL
-open QOU.SchurWeyl.QuantumGLRing (Tensor rhoGL endOf hwSpaceOf range_rhoGL_eq_map
-  range_rhoGL_eq_commutant)
+open QOU.SchurWeyl.QuantumGLRing (Tensor rhoGL endOf hwSpaceOf)
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] {d : ℕ} [NeZero d]
 
 /-- **Wedderburn form of G3.4**: `B' ≅ ∏_μ End(HW_μ)` by restriction. -/
 theorem resHW_bijective (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
     (m : ℕ) : Function.Bijective (QuantumGLRing.resHW (d := d) q q⁻¹ m) := by
-  have hinj := QuantumGLRing.resHW_injective (d := d) q m
-  refine ⟨hinj, ?_⟩
-  haveI : FiniteDimensional L (QuantumGLRing.commutant (QuantumGLRing.uqGens (d := d) q q⁻¹ m)) :=
-    FiniteDimensional.finiteDimensional_submodule _
-  have hr := LinearMap.finrank_range_of_inj hinj
-  have htop : LinearMap.range (QuantumGLRing.resHW (d := d) q q⁻¹ m) = ⊤ := by
-    haveI : ∀ μ : occWeights d m,
-        Module.Finite L (hwSpaceOf q q⁻¹ m μ.1 →ₗ[L] hwSpaceOf q q⁻¹ m μ.1) := fun μ => by
-      haveI : FiniteDimensional L (hwSpaceOf (d := d) q q⁻¹ m μ.1) :=
-        FiniteDimensional.finiteDimensional_submodule _
-      exact Module.Finite.linearMap L L _ _
-    refine Submodule.eq_top_of_finrank_eq (K := L)
-      (V := (μ : occWeights d m) → (hwSpaceOf q q⁻¹ m μ.1 →ₗ[L] hwSpaceOf q q⁻¹ m μ.1)) ?_
-    rw [hr, Module.finrank_pi_fintype, ← range_rhoGL_eq_commutant q hq hgen m,
-      range_rhoGL_eq_map q hq m, LinearEquiv.finrank_map_eq,
-      finrank_range_jimbo q hq hgen m, ← sum_sq_finrank_hwSpace_eq q hq hgen m,
-      ← Finset.sum_coe_sort (occWeights d m)]
-    refine Finset.sum_congr rfl fun μ _ => ?_
-    rw [Module.finrank_linearMap, sq]
-  exact LinearMap.range_eq_top.mp htop
+  refine ⟨resHW_injective_notRoot q hq hgen m, fun f => ?_⟩
+  obtain ⟨x, hx⟩ := hwRes_surjective (d := d) q hq hgen m f
+  exact ⟨⟨_, rho_mem_commutant q hq m x⟩, hx⟩
 
 /-- **Density on operators**: every endomorphism of one highest-weight space is realised by the
 Hecke action, which can moreover be chosen to vanish on every other highest-weight space. -/
@@ -65,17 +47,11 @@ theorem exists_rhoGL_restrict_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter
           rhoGL q q⁻¹ (mul_inv_cancel₀ hq) m x v = (f ⟨v, hv⟩ : Tensor L d (m + 1))) ∧
       ∀ ν : occWeights d m, ν ≠ μ → ∀ w ∈ hwSpaceOf q q⁻¹ m ν.1,
         rhoGL q q⁻¹ (mul_inv_cancel₀ hq) m x w = 0 := by
-  obtain ⟨Y, hY⟩ := (resHW_bijective (d := d) q hq hgen m).2 (Pi.single μ f)
-  have hYr : Y.1 ∈ LinearMap.range (rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap := by
-    rw [range_rhoGL_eq_commutant q hq hgen m]; exact Y.2
-  obtain ⟨x, hx⟩ := hYr
-  have hx' : rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m x = Y.1 := hx
+  obtain ⟨x, hx⟩ := hwRes_surjective (d := d) q hq hgen m (Pi.single μ f)
   refine ⟨x, fun v hv => ?_, fun ν hν w hw => ?_⟩
-  · rw [hx']
-    have := congrArg (fun g => ((g μ) ⟨v, hv⟩ : Tensor L d (m + 1))) hY
+  · have := congrArg (fun g => ((g μ) ⟨v, hv⟩ : Tensor L d (m + 1))) hx
     simpa only [Pi.single_eq_same] using this
-  · rw [hx']
-    have := congrArg (fun g => ((g ν) ⟨w, hw⟩ : Tensor L d (m + 1))) hY
+  · have := congrArg (fun g => ((g ν) ⟨w, hw⟩ : Tensor L d (m + 1))) hx
     simpa only [Pi.single_eq_of_ne hν, LinearMap.zero_apply, ZeroMemClass.coe_zero] using this
 
 /-- **Density**, in coordinates on the Matrix highest-weight spaces. -/

@@ -173,6 +173,6 @@ theorem lift_is_coefficient_ratio_order {m : ℕ} {κ₁ κ₂ : ℝ → ℝ} {h
     brunnianDeficitOrder m κ₁ h / brunnianDeficitOrder m κ₂ h = κ₁ h / κ₂ h := by
   unfold brunnianDeficitOrder
   have hm : h ^ m ≠ 0 := pow_ne_zero m hh
-  field_simp
+  exact mul_div_mul_left _ _ hm
 
 end QOU.MassTheory

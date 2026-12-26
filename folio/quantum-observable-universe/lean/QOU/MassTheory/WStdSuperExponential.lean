@@ -157,10 +157,10 @@ theorem wStd_sq_ge_two_pow (k : ℕ) (hk : 3 ≤ k) : (2:ℝ) ^ k / 900 ≤ wStd
   have h4 : (4:ℝ) ^ (d + 3) = 2 ^ (d + 3) * 2 ^ (d + 3) := by rw [← mul_pow]; norm_num
   have key1 : (2:ℝ) ^ (d + 3) / 900
       = (9 * (4:ℝ) ^ (d + 3)) / (8100 * 2 ^ (d + 3)) := by
-    rw [h4]; field_simp; ring
+    rw [h4, div_eq_div_iff (by norm_num) (by positivity)]; ring
   have key2 : ((d + 3).factorial : ℝ) / (81 * 2 ^ (d + 3))
       = (100 * ((d + 3).factorial : ℝ)) / (8100 * 2 ^ (d + 3)) := by
-    field_simp; ring
+    rw [div_eq_div_iff (by positivity) (by positivity)]; ring
   rw [key1, key2]
   gcongr
 

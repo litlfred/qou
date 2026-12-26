@@ -175,7 +175,10 @@ def main() -> int:
                     "E_β[C₂] monotone-decreasing on [2,3], Cov_β(C₂,ln f)≤0, Cov_β(Σc²,Σln h)≥0, "
                     "all verified 40 dps k≤14. Both statistics are explicit box-sums (dimension "
                     "obstruction sidestepped). No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Plancherel-measure compact-interval FKG covariance-kernel check on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

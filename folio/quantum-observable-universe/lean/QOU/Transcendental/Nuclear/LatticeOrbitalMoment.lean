@@ -21,6 +21,8 @@ import QOU.Core.LatticeOrbitalMoment
 
 namespace QOU.Nuclear.LatticeOrbitalMoment
 
+/-! Archimedean step: T3 `second_moment`. The remaining 2 statement(s) of this file are one per module in the `LatticeOrbitalMoment/` chain; import `QOU.Transcendental.Nuclear.LatticeOrbitalMoment.POrbitalInsideS` for all of them. -/
+
 /-- The literature inputs for an orbital on a lattice: normalisation, orthogonality to its
 two lattice neighbours, and the three-term recurrence. -/
 structure LatticeOrbital (w x f : ℤ → ℝ) (a b : ℝ) : Prop where
@@ -39,23 +41,5 @@ theorem second_moment {w x f : ℤ → ℝ} {a b : ℝ} (h : LatticeOrbital w x 
   intro k
   linear_combination (w k * f k) * h.recur k
 
-/-- **0p inside 0s.** On one shared lattice with no index shift, the rms radius ratio of the
-0p orbital (`ν = 3/2`) to the 0s orbital (`ν = 1/2`) is `√((1+p³)/(1+p)) < 1`. -/
-theorem rms_ratio_p_over_s_lt_one {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    Real.sqrt ((1 + p ^ 3) / (1 + p)) < 1 := by
-  have hlt : 1 + p ^ 3 < 1 + p ^ 1 := msr_strictAnti hp0 hp1 (by norm_num)
-  rw [pow_one] at hlt
-  have hpos : (0 : ℝ) < 1 + p := by linarith
-  rw [Real.sqrt_lt' one_pos, one_pow, div_lt_one hpos]
-  exact hlt
-
-/-- The same ratio from two orbitals meeting the hypotheses: their mean square radii are
-`1 + p` and `1 + p³`, so the 0p rms radius is the smaller one. -/
-theorem p_orbital_inside_s {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {w x fs fp : ℤ → ℝ} {bs bp : ℝ}
-    (hs : LatticeOrbital w x fs (1 + p) bs) (hpo : LatticeOrbital w x fp (1 + p ^ 3) bp) :
-    ∃ Ms Mp : ℝ, HasSum (fun k => w k * x k ^ 2 * fs k ^ 2) Ms ∧
-      HasSum (fun k => w k * x k ^ 2 * fp k ^ 2) Mp ∧ Mp < Ms :=
-  ⟨_, _, second_moment hs, second_moment hpo, by
-    have := msr_strictAnti hp0 hp1 (show 1 < 3 by norm_num); simpa using this⟩
 
 end QOU.Nuclear.LatticeOrbitalMoment

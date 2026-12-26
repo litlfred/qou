@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/twisted-cocycle-lift",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/twisted-cocycle-lift"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "67248dcd30a9",
+          "ts": "0bcd6a7eafa2",
+          "lean": "e4d3619adbfc",
+          "lean_statement": "f277aedbb203"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:01:01.853Z",
+        "reviewed_sha": "318b417088a19e33d19d57e31065b0aad591797c",
+        "evidence": "Part 1 is exists_cosimplicial_lift, which after the review names the homomorphism and the transition functions explicitly, as the reviewer asked; part 2 is existsUnique_const. Index ranges, directions and the proof pass; the small wording changes requested were applied."
+      }
+    ]
+  }
+}

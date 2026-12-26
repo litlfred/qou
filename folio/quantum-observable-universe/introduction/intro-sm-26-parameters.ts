@@ -12,6 +12,7 @@ export default table({
   title:
     "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)",
   uses: [
+    "prop:btest-weinberg-unification-scale-free",
     "app:standard-model",
     "prose:sm-params-intro",
     "def:three-calibration-discipline",
@@ -84,6 +85,7 @@ export default table({
     "sec:introduction-named-choices",
   ],
   cites: [
+    "giveon-hall-sarid1991",
     "lam2008-horizontal-symmetry",
     "king2012-tbc",
     "codata2022",
@@ -96,6 +98,7 @@ export default table({
   ],
   tags: ["introduction", "standard-model", "lagrangian", "parameters", "summary-table"],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). The hypercharge coupling was written g_1 (with g_1 = e/cos theta_W); it is g' (the GUT g_1 = sqrt(5/3) g' is a different normalisation)." },
     {
       kind: "status",
       date: "2026-12-18",
