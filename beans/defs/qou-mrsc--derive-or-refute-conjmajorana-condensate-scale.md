@@ -33,3 +33,8 @@ Lead not excluded: Dvali–Funcke 1602.03191 (gravitational θ-term). Still open
 ## 2026-12-26
 
 PR 19920: published neutrino rows read the paper's own mass scale (exponent 14), marked Selected (owner tap 13:11Z). The scale itself is still not derived. Audit: `docs/audits/2026-12-26-neutrino-inputs-derivation.md`.
+
+2026-12-26, branch `claude/neutrino-scale-running-exponent-2026-12-26` (preregistered; audit `docs/audits/2026-12-26-neutrino-running-and-exponent.md`). Still open.
+- Running included (one and two loop, the paper's own couplings): the k = 14 scale misses the larger splitting by 34 to 42 %, outside NuFIT 6.0 three sigma in all six variants. The 1.6 % agreement is tree level only.
+- Lean `MajoranaExponentOrder.lean`: Δ² − 1 = h g, so the ruled condensate supplies exponent 1 and m insertions supply m. If q can be set to 1 with M_Z nonzero, the premise forces k = 0, so no trace, closure or twist power gives k > 0. A derivation needs structure singular at q = 1.
+- Whether the four rows adopt the running waits on the owner's card.
