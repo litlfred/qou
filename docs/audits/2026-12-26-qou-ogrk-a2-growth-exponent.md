@@ -122,3 +122,17 @@ $c\sqrt 3/\sqrt\kappa$.
 because $\ln f$ lies outside the algebra of polynomial functions on Young diagrams. If that coefficient
 is non-zero with the right sign and the remainder is controlled, A2 for large $n$ follows. A2 stays
 open (rule 13a).
+
+**Caution on the $\sqrt{\ln n}$ fit (heuristic, not derived).** Suppose $\ln f$ were, to leading order,
+a linear functional $\sum_k a_k \xi_k$ of Kerov's independent Gaussian modes, and $\omega_3 \approx
+n^{3/2}\xi_3/\sqrt3$. Then $\mathrm{Cov}(\ln f, \omega_3) \approx n^{3/2} a_3/\sqrt 3$. That is
+$n^{3/2}$ times a constant, with no $\sqrt{\ln n}$ factor, even though $\mathrm{Var}(\ln f)$ can grow like
+$\ln n$ through the high modes. In that model, the $\sqrt{\ln n}$ shape on $n \le 48$ would just be
+$d(n)$ approaching its limit slowly. So the data fit two different readings: a slow approach of $d(n)$
+to a constant, or a mechanism beyond the Gaussian-linear model. They have different consequences for
+a proof. Separating them needs larger $n$, or a derivation of $a_3$. Neither the first-variation picture
+(refuted above) nor the literature found gives $a_3$.
+
+Literature searched for this step: Kerov, *Gaussian limit for the Plancherel measure*; Ivanov–Olshanski
+(math/0304010); Śniady (math/0501112); Dołęga–Śniady (1704.02352). None treats $\ln f^\lambda$ as a
+fluctuating statistic.
