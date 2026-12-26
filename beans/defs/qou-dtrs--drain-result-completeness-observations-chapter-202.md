@@ -1,6 +1,5 @@
 ---
 # qou-dtrs
-$schema: bean/1.0.0
 title: 'Drain result-completeness: observations chapter (2026-12-07, second worker)'
 status: in-progress
 type: epic
@@ -9,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:31:56Z
-updated_at: 2026-12-24T01:55:49Z
+updated_at: 2026-12-26T16:13:34Z
 parent: qou-lpep
 ---
 
@@ -28,3 +27,8 @@ Taken over 2026-12-24 by thread 'Derive the beta decay inputs' (branch claude/pr
 
 ## 2026-12-24 01:55Z beta decay thread (relayed)
 Markov-trace positivity is proved in litlfred/qou#18608, which is with the merge steward. At 01:31Z litlfred approved, on a card, stating the positivity as proved in the paper. That text follows in its own PR after 18608 merges.
+
+
+
+## 2026-12-26 16:15Z
+Positivity of the Markov trace is merged: litlfred/qou#18608 (Lean) and #18803 (paper text). This bean stays open, because its scope is every open key of the observations chapter in docs/audits/result-completeness-baseline.json, not only positivity.
