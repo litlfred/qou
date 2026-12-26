@@ -6609,9 +6609,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQMYLLuhL6bd6uvPFKSzk6UfP): the EW precision probe, the qcd-running
         # anchor and their readers now use the paper's two-stage M_Z/M_W, so dis-sum-rules, qcd-running,
         # sphaleron, APV, Higgs-BR and hadronic-tau lost their F22 tag. These still type PDG M_Z:
-        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
-        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
         # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
         "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
@@ -6630,7 +6627,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
         # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
         # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
-        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
     # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
