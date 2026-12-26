@@ -1,6 +1,5 @@
 ---
 # qou-28qh
-$schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - needs-worker
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-24T07:45:56Z
+updated_at: 2026-12-26T16:03:47Z
 parent: qou-dk7p
 ---
 
@@ -103,3 +102,8 @@ PR #17256 merged (MasbaumTwistCoefficient.lean).
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 07:50Z: algebraic half (exists_cyclotomic_expansion_iff) in PR #18799. Knot half still open.
+
+
+## 2026-12-26, backlog lane 2 (evening)
+
+PR #18799 merged 2026-12-24: exists_cyclotomic_expansion_iff on main. Knot half still open.

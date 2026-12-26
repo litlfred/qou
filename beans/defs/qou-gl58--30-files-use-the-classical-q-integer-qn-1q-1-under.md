@@ -306,3 +306,5 @@ This factor is the same for λ and its transpose λ'. So the script's own check 
 3. Retire the script to fsh-guts, since the block no longer uses its formula.
 
 Defects found so far: 0 bracket defects. The weight is stale against the restated block.
+
+2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18667 merged (1a6b2bf700): chirality_avg_content_atomic.py uses the paper Markov weights y_lambda. That one owner choice is closed.

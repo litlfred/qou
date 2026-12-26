@@ -27,3 +27,6 @@ character ratio. No scored value uses the theorem.
 - [ ] Bound for the characteristic function
 - [ ] The theorem with the cited constant, for the character of the Specht module
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-26: proved (`fulman_theorem_1_2`, `kerov_clt_rate`), rebased onto main 5eab06f5c2, repository checks running. The pull
+request needs a new owner answer, because the window for proof-only pull requests ended on 2026-12-24 at 15:59 UTC.

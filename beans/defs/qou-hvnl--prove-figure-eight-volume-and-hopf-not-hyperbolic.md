@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that the figure-eight knot is hyperbolic and the Hopf link is not (lem:hyperbolic-volume-not-linear)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T11:47:36Z
-updated_at: 2026-12-24T04:02:17Z
+updated_at: 2026-12-26T16:06:47Z
 parent: qou-pcit
 ---
 The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
@@ -32,3 +32,5 @@ Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/
 2026-12-24: proved in Lean with nothing cited, PR #18701 (issue #18700): QOU.LinkCarrier.volume_linear_iff. The paper text is on branch claude/closed-braid-volume-text-2026-12-24 and waits for an owner card.
 
 2026-12-24: every torus link has simplicial volume zero (`QOU.LinkCarrier.volume_torus`), with nothing cited: PR #18706, issue #18702, on top of #18701. This is the torus-knot clause that prop:thurston-volume-additivity cites from gromov1982; the text change follows separately.
+
+2026-12-26: complete. Lean and text are on main: the simplicial volume of a closed braid is a link invariant and is linear only for at most two strands (PR 18768, merged 2026-12-24).

@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-26T16:06:47Z
 parent: qou-pcit
 ---
 
@@ -42,3 +42,5 @@ Lane 3 holds no version. Building the algebraic form for a finite separable exte
 ## Closed 2026-12-24T13:18:09Z (post-merge bean hygiene, qou-bstl)
 
 Completed via merged Lean PR #18717 (`5287d02368`) and merged text PR #18767 (`a4dd73c778`, merged 2026-12-24T13:08:51Z): both Lean and text PRs landed on `origin/main`.
+
+2026-12-26: complete. The block now carries a written proof in place of the citation, matching the Lean proof (PR 18767, merged 2026-12-24).

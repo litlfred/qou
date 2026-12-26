@@ -2,14 +2,14 @@
 # qou-qrs1
 $schema: bean/1.0.0
 title: 'The quotient of a compact Riemann surface by a finite group of biholomorphic maps is a compact Riemann surface'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T08:40:00Z
-updated_at: 2026-12-24T08:40:00Z
+updated_at: 2026-12-26T16:16:00Z
 parent: qou-5vkl
 ---
 
@@ -21,5 +21,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7).
 - [ ] The quotient of a `CompactRiemannSurface` by a finite group of biholomorphic maps is constructed, with the holomorphic projection.
 - [ ] Its field of functions is the field of invariant functions, and Proposition 4.1 uses it.
 - [ ] An agent other than the author reads the statement and signs here; merged.
+
+2026-12-26: proved as `RiemannSurfaceQuotient.exists_quotient_surface` (no `sorry`; axioms propext, Classical.choice, Quot.sound), on the branch of pull request 18825. Waiting for the build on today's main, a second reader and the owner's card.
 
 Read 2026-12-26 by "Prove cited formal-group results in Lean" (https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o), for `ExistsQuotientSurface.lean` with sha256 4694dd2e3cdd14e9… (reading only, not compiled here). The conclusion is right and determines the quotient (reasons in qou-br41). NOT signed yet, because the docstring says more than the theorem: it speaks of every compact Riemann surface, but the theorem assumes that `MeroFun X` is a finite separable extension of `ℂ(x)`, a bijection `pt` from `X` to the points of that field which gives the orders, and an isomorphism `Ψ` compatible with it. For a surface without such data nothing is stated. Either of these settles it: name these hypotheses in the docstring, or split off the part that does not need them (`Y`, `π`, the fibres, `Θ`, the invariant functions and, if possible, the orders) as a theorem for every `X`, and keep the hypotheses for the genus alone. The second is the more general one.

@@ -40,3 +40,5 @@ Seven preregistered principles for the site spacing from the one density. Only t
 2026-12-24 08:20Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18818 (issue #18813) proves that one lattice operator does not fix the spacing: every whole number of steps k is allowed and the attraction has no rest length (QOU/Nuclear/SpacingFromOneOperator.lean). N47 stays an assumption. Missing statement: how many steps apart two nucleons must be; needs the two-body operator.
 
 2026-12-24 08:35Z correction (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): N47 counts as given (named choice). PR #18818 is about the scalar lattice Helmholtz operator only, not the twisted Dirac operator nor the bond e = q - sigma. The earlier line "missing statement: how many steps apart" is withdrawn.
+
+2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18818 merged (4781437bbb); issue #18813 closed. N47 remains the choice that gives the spacing.

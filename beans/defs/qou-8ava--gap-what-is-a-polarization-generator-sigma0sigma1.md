@@ -2,7 +2,7 @@
 # qou-8ava
 $schema: bean/1.0.0
 title: 'GAP: what is a ''polarization generator''? (sigma0,sigma1) is not an orthogonal pair under any H3 automorphism'
-status: in-progress
+status: todo
 type: task
 tags:
     - quark-state
@@ -26,3 +26,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8443, closed o
 ## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 
 - 2026-12-22 probe (preregistered, PR #17172, `computations/probes/photon_eigenline_polarization/`): the eigenlines of ρ(P) in the 2-dim block of H₃(q) are canonical, conjugation-equivariant polarization points of the photon. Δ(φ) = tr² − 4det is a B₃ class invariant over ℤ[q,q⁻¹]. On φ₀₁ = 0 it is positive definite (two real points, linear), and circular pairs need φ₀₁ ≠ 0. At real q the two points are not Hermitian-orthogonal (Squier's form is indefinite). H1–H4 pass, H5 fails (see RESULTS.md).
+
+- 2026-12-26: PR #17172 merged on 2026-12-24. The probes photon_eigenline_polarization and photon_quadratic_presentation are now on main. Claim released; the remaining open items are as noted above.

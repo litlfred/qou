@@ -2,7 +2,7 @@
 # qou-nm25
 $schema: bean/1.0.0
 title: 'Neumann 2004 Proposition 2.5: the Rogers dilogarithm on the extended pre-Bloch group'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:35:00Z
-updated_at: 2026-12-24T06:35:00Z
+updated_at: 2026-12-26T16:20:00Z
 parent: qou-sfms
 ---
 
@@ -22,9 +22,9 @@ the extended pre-Bloch group. Pure mathematics: no paper text, no scored value, 
 
 ## Done when
 
-- [ ] The cover, the lifted five-term relation (with the component in the source's definition) and the group are defined
-- [ ] Well-definedness, both functional equations, the most-general-lift clause and the homomorphism are proved
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] The cover, the lifted five-term relation (with the component in the source's definition) and the group are defined
+- [x] Well-definedness, both functional equations, the most-general-lift clause and the homomorphism are proved
+- [x] No sorry, standard axioms only, ratchets clean, merged
 
 ## Progress 2026-12-24 07:30Z
 
@@ -33,3 +33,8 @@ proof is a chain of 70 small files under `QOU/Transcendental/QCalculus/ExtendedB
 `BraidKnotOctonion/FiveTermArguments.lean`. 14 ratchets clean.
 
 PR: https://github.com/litlfred/qou/pull/18784 (head 2a69887c60), handed to the merge steward 2026-12-24. Close when merged.
+
+## Closed 2026-12-26
+
+PR #18784 merged 2026-12-24T15:30:38Z. Checked on main 5eab06f5c2: `QOU/Transcendental/QCalculus/ExtendedBloch/NeumannProposition25.lean`. The cited-result audit on that commit lists
+`0307092v2#proposition:2.5` as proved.

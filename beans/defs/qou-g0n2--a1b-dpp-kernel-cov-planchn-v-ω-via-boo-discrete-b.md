@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T16:37:35Z
-updated_at: 2026-12-26T16:40:00Z
+updated_at: 2026-12-26T16:18:46Z
 parent: qou-m6dn
 ---
 
@@ -53,3 +53,9 @@ Preregistered diagnostic (owner admitted non-exact by card 14:18:35Z). BOO discr
 - H3 undecided: r2 = A/(n^1.5 sqrt ln n) falls 0.0706 -> 0.0632 (sqrt-log law refuted, scope a); r1 = A/n^1.5 = 0.1578 at 512, still rising 2.2% per doubling.
 - Post-hoc only: r1 ~ 0.166 - 0.188/sqrt(n). Next: preregister r1(1024) ~ 0.1602, and try to derive r_inf ~ 0.166 from a Kerov-CLT Gaussian computation.
 Positivity for all n is still unproved; bean stays open. Audit: docs/audits/2026-12-26-qou-g0n2-bessel-cauchy-a2-scale.md.
+
+## 2026-12-26: n = 1024 test (PR #20031)
+Preregistered (bc289fbdbd) r1(1024) in [0.1597, 0.1607]: got 0.160245, PASS; A(1024) = 5250.919 > 0. Form A(n) ~ 0.166 n^1.5 - 0.188 n is tested on 64..1024, not derived. Next: derive r_inf ~ 0.166 from the joint CLT of ln f and omega3 (read Bogachev-Su math/0607635, Kerov CLT, Ivanov-Olshanski math/0304010 first). Bean stays open.
+
+
+2026-12-26: scale bookkeeping (PR #20036, audit only). Var(omega3)=|C3| exactly, so kappa3 = A/sqrt|C3| -> r_inf*sqrt3 ~ 0.288 (0.278 at n=1024): an O(1) covariance of ln f with the unit third Kerov mode. VK stationarity removes only the order-n^2 term; the order-sqrt(n) rim term gives n^{3/2}. Constant NOT derived: needs the gradient of the sqrt(n) rim term along mode 3 (Bufetov 1001.4275 gives only its value). Stays open.

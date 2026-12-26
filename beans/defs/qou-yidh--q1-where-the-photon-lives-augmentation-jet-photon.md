@@ -2,7 +2,7 @@
 # qou-yidh
 $schema: bean/1.0.0
 title: 'Q1: where the photon lives — augmentation jet, photon filtration, Frobenius Gram on W'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T10:30:31Z
@@ -30,3 +30,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 
 - 2026-12-22: the open item 'gr H3 quadratic, dim R = 7 (measured)' is now exact over Z[h]. The preregistered probe photon_quadratic_presentation (PR #17172) gives the relations a²=ab=av=b²=vb=0, va=bv+h·ba, v²=ba. Degree 3 is 0 over every commutative ring, since xb=0 for every generator. Still open: the six-weight factorisation (8 points, §11.2), the continuous symmetry and its signature (needs an ordered field), the Gassmann counts, and a categorical reason for γγ.
+
+- 2026-12-26: PR #17172 merged on 2026-12-24. The probes photon_eigenline_polarization and photon_quadratic_presentation are now on main. Claim released; the remaining open items are as noted above.

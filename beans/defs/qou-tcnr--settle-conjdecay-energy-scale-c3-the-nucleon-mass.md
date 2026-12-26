@@ -1,6 +1,5 @@
 ---
 # qou-tcnr
-$schema: bean/1.0.0
 title: 'Settle conj:decay-energy-scale: C3: the nucleon mass-split scale'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:34:39Z
-updated_at: 2026-12-24T01:55:49Z
+updated_at: 2026-12-26T16:13:34Z
 parent: qou-dtrs
 ---
 
@@ -24,3 +23,8 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 
 ## 2026-12-24 01:55Z beta decay thread (relayed)
 litlfred/qou#18642 proves that the first Markov move forces the neutron and proton weights of the decay functional into the ratio q², up to one common factor. The energy scale is still OPEN, so keep this bean open.
+
+
+
+## 2026-12-26 16:15Z
+litlfred/qou#18642 (kink weights) is merged. The energy scale is still open.
