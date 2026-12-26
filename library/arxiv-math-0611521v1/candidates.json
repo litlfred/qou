@@ -21,9 +21,29 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 1,
+  "by_kind": {
+   "proposition": 1
+  },
+  "formalization_candidates": 1
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "prop",
+   "number": "2.5",
+   "name": "Summation of the formal gauge transformation in a direction",
+   "statement": "Let |q| > 1 and let A_U be the block triangular matrix of a q-difference module with integral slopes mu_1 < ... < mu_k, A_0 its graded part. If the sets q^Z c^{mu_i} Sp(A_i) are pairwise disjoint, there is a unique unipotent block triangular F, meromorphic on C*, with F[A_0] = A_U, whose block F_ij has poles only on the q-spiral [-c;q], of order at most mu_j - mu_i.",
+   "section_file": "sections/sec-003-23-stokes-operators.md",
+   "section_title": "Stokes operators",
+   "pages": "12-14",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }
