@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chodos-jaffe-johnson-thorn-weisskopf1974",
+  "type": "article-journal",
+  "title": "New extended model of hadrons",
+  "author": [
+    {
+      "family": "Chodos",
+      "given": "A."
+    },
+    {
+      "family": "Jaffe",
+      "given": "R. L."
+    },
+    {
+      "family": "Johnson",
+      "given": "K."
+    },
+    {
+      "family": "Thorn",
+      "given": "C. B."
+    },
+    {
+      "family": "Weisskopf",
+      "given": "V. F."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "9",
+  "page": "3471",
+  "DOI": "10.1103/PhysRevD.9.3471",
+  "URL": "https://doi.org/10.1103/PhysRevD.9.3471"
+}

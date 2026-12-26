@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedron-index-degree",
+    "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedron-index-degree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e34a231885fb",
+          "ts": "212c45aa2798",
+          "lean": "f594dddcb89a",
+          "lean_statement": "0729e34eb041"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad28d46463cddec4eaeb500d773054038649d195",
+        "evidence": "Independent review agent, 2026-12-26, compared statement and proof with the Lean theorem statements and recomputed the identities (partly in Python); it did not compile Lean. It found the statement and the proof correct. No change to this block afterwards. Changes made after the review were not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "06fbb37e232d",
+          "ts": "212c45aa2798",
+          "lean": "f594dddcb89a",
+          "lean_statement": "0729e34eb041"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "627d89b3541f3bc0369341d2078bb99770db4937",
+        "evidence": "Independent review of 2026-12-26 found statement and proof matching the Lean theorem. Afterwards the author changed only the first line, from t as a half-power of q to the convention of prop:tetrahedron-index-triality, q = t^2, with t the variable and whole exponents throughout; the mathematics is unchanged. This edit was checked by its author, not re-reviewed."
+      }
+    ]
+  }
+}
