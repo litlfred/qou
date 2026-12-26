@@ -133,3 +133,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-26 pass 51 claimed (proof-sketches thread). Renumber fix for 48/49 is PR #19601.
 - 2026-12-26 pass 51 done: G17 T1 W2 (P20 conductor-seven T; P02, P05 W). Set aside P06 (IsDomain kept), P19 (23 derived). PR #19603.
 - 2026-12-26 pass 52 claimed (proof-sketches thread). 19600, 19601 merged.
+- 2026-12-26 pass 52 done: G19 T1 (P15). Verified P08 conclusion ≡ hypothesis, P03 e-range mismatch. PR #19604.
