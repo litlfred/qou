@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Pi
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 
@@ -9,8 +10,8 @@ import Mathlib.RingTheory.SimpleModule.Basic
 # The simple modules of a product of endomorphism algebras
 
 Let `R` be a commutative ring, `A` an `R`-algebra and `Φ : A ≃ₐ[R] ∏ᵢ End_R(Wᵢ)` an isomorphism,
-with finitely many free modules `Wᵢ ≠ 0` of finite rank. For an `R`-module `N` the algebra `A` acts on
-`Wᵢ ⊗ N` through its block `i`: this is `Block Φ i N`.
+with finitely many free modules `Wᵢ ≠ 0` of finite rank. For an `R`-module `N` the algebra `A`
+acts on `Wᵢ ⊗ N` through its block `i`: this is `Block Φ i N`.
 
 * `Block Φ i N` is simple when `N` is (`isSimpleModule_block`);
 * `Block Φ i N` and `Block Φ j N'` are isomorphic only if `i = j` and `N ≅ N'`
@@ -143,11 +144,11 @@ theorem el_smul_block_ne {j : ι} (h : i ≠ j) (T : Module.End R (W i)) (x : Bl
 end basis
 
 /-- **The blocks are simple modules**: `W i ⊗ N` is simple when `N` is. -/
-theorem isSimpleModule_block (i : ι) [Module.Free R (W i)] [Nontrivial (W i)] [IsSimpleModule R N] :
+theorem isSimpleModule_block [DecidableEq ι] (i : ι) [Module.Free R (W i)] [Module.Finite R (W i)]
+    [Nontrivial (W i)] [IsSimpleModule R N] :
     IsSimpleModule A (Block Φ i N) := by
-  have := Classical.decEq ι
-  have := Classical.decEq (Module.Free.ChooseBasisIndex R (W i))
-  let b := Module.Free.chooseBasis R (W i)
+  haveI := Module.nontrivial R (W i)
+  let b := Module.finBasis R (W i)
   haveI := IsSimpleModule.nontrivial R N
   have key : ∀ x : Block Φ i N, x ≠ 0 → ∀ (w : W i) (n : N), ∃ a : A, a • x = tm Φ i w n := by
     intro x hx w n
@@ -158,7 +159,6 @@ theorem isSimpleModule_block (i : ι) [Module.Free R (W i)] [Nontrivial (W i)] [
     rw [el_smul_block, ← hr]
     exact smul_tmul _ _ _
   haveI : Nontrivial (Block Φ i N) := by
-    haveI := Module.nontrivial R (W i)
     obtain ⟨k⟩ := b.index_nonempty
     obtain ⟨n, hn⟩ := exists_ne (0 : N)
     refine ⟨tm Φ i (b k) n, 0, fun h => hn ?_⟩
@@ -177,13 +177,12 @@ theorem isSimpleModule_block (i : ι) [Module.Free R (W i)] [Nontrivial (W i)] [
   | add y z hy hz => exact P.add_mem (hy trivial) (hz trivial)
 
 /-- Isomorphic blocks have the same index. -/
-theorem block_eq_of_iso {i j : ι} [Module.Free R (W i)] [Nontrivial (W i)] [Nontrivial N]
+theorem block_eq_of_iso [DecidableEq ι] {i j : ι} [Module.Free R (W i)] [Module.Finite R (W i)]
+    [Nontrivial (W i)] [Nontrivial N]
     (e : Block Φ i N ≃ₗ[A] Block Φ j N') : i = j := by
-  have := Classical.decEq ι
-  have := Classical.decEq (Module.Free.ChooseBasisIndex R (W i))
-  let b := Module.Free.chooseBasis R (W i)
-  by_contra hij
   haveI := Module.nontrivial R (W i)
+  let b := Module.finBasis R (W i)
+  by_contra hij
   obtain ⟨k⟩ := b.index_nonempty
   obtain ⟨n, hn⟩ := exists_ne (0 : N)
   have h := el_smul_block_ne Φ hij (rankOne (b.coord k) (b k)) (e (tm Φ i (b k) n))
@@ -219,12 +218,11 @@ theorem cd_symm_cd (e : Block Φ i N ≃ₗ[A] Block Φ i N') (n : N) :
 end iso
 
 /-- Isomorphic blocks with the same index come from isomorphic modules. -/
-theorem iso_of_block_iso {i : ι} [Module.Free R (W i)] [Nontrivial (W i)]
+theorem iso_of_block_iso [DecidableEq ι] {i : ι} [Module.Free R (W i)] [Module.Finite R (W i)]
+    [Nontrivial (W i)]
     (e : Block Φ i N ≃ₗ[A] Block Φ i N') : Nonempty (N ≃ₗ[R] N') := by
-  have := Classical.decEq ι
-  have := Classical.decEq (Module.Free.ChooseBasisIndex R (W i))
-  let b := Module.Free.chooseBasis R (W i)
   haveI := Module.nontrivial R (W i)
+  let b := Module.finBasis R (W i)
   obtain ⟨k⟩ := b.index_nonempty
   exact ⟨{  toFun := fun n => cd Φ b k (e (tm Φ i (b k) n))
             invFun := fun n => cd Φ b k (e.symm (tm Φ i (b k) n))
@@ -236,14 +234,14 @@ theorem iso_of_block_iso {i : ι} [Module.Free R (W i)] [Nontrivial (W i)]
 
 /-- **Every simple module is a block**: a simple `A`-module is isomorphic to `W i ⊗ N` for some `i`
 and some simple `R`-module `N`, which is a submodule of it. -/
-theorem exists_iso_block [Fintype ι] [∀ i, Module.Free R (W i)] [∀ i, Module.Finite R (W i)]
+theorem exists_iso_block [DecidableEq ι] [Fintype ι] [∀ i, Module.Free R (W i)]
+    [∀ i, Module.Finite R (W i)]
     (M : Type*) [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower R A M]
     [IsSimpleModule A M] :
     ∃ (i : ι) (N : Submodule R M), IsSimpleModule R N ∧ Nonempty (M ≃ₗ[A] Block Φ i N) := by
-  have := Classical.decEq ι
-  have := fun i => Classical.decEq (Module.Free.ChooseBasisIndex R (W i))
-  let b := fun i => Module.Free.chooseBasis R (W i)
   haveI := IsSimpleModule.nontrivial A M
+  haveI := Module.nontrivial R M
+  let b := fun i => Module.finBasis R (W i)
   obtain ⟨m, hm⟩ := exists_ne (0 : M)
   have hsum : (1 : A) = ∑ i, ∑ k, el Φ i (rankOne ((b i).coord k) (b i k)) := by
     apply Φ.injective
@@ -323,20 +321,23 @@ theorem exists_iso_block [Fintype ι] [∀ i, Module.Free R (W i)] [∀ i, Modul
   exact ⟨(LinearEquiv.ofBijective f (LinearMap.bijective_of_ne_zero hf)).symm⟩
 
 /-- If `R` is simple as a module, that is if `R` is a field, the `W i` are simple `A`-modules. -/
-theorem isSimpleModule_self (i : ι) [Module.Free R (W i)] [Nontrivial (W i)] [IsSimpleModule R R] :
+theorem isSimpleModule_self [DecidableEq ι] (i : ι) [Module.Free R (W i)] [Module.Finite R (W i)]
+    [Nontrivial (W i)] [IsSimpleModule R R] :
     IsSimpleModule A (Self Φ i) :=
   haveI := isSimpleModule_block Φ i (N := R)
   IsSimpleModule.congr (blockSelf Φ i).symm
 
 /-- The `W i ≠ 0` are pairwise non-isomorphic, over every commutative ring. -/
-theorem self_not_iso {i j : ι} (hij : i ≠ j) [Module.Free R (W i)] [Nontrivial (W i)] :
+theorem self_not_iso [DecidableEq ι] {i j : ι} (hij : i ≠ j) [Module.Free R (W i)]
+    [Module.Finite R (W i)] [Nontrivial (W i)] :
     IsEmpty (Self Φ i ≃ₗ[A] Self Φ j) :=
   haveI := Module.nontrivial R (W i)
   ⟨fun e => hij (block_eq_of_iso Φ (((blockSelf Φ i).trans e).trans (blockSelf Φ j).symm))⟩
 
 /-- If `R` is simple as a module, that is if `R` is a field, every simple `A`-module is isomorphic
 to some `W i`. -/
-theorem exists_iso_self [Fintype ι] [∀ i, Module.Free R (W i)] [∀ i, Module.Finite R (W i)]
+theorem exists_iso_self [DecidableEq ι] [Fintype ι] [∀ i, Module.Free R (W i)]
+    [∀ i, Module.Finite R (W i)]
     [IsSimpleModule R R] (M : Type*) [AddCommGroup M] [Module A M] [IsSimpleModule A M] :
     ∃ i, Nonempty (M ≃ₗ[A] Self Φ i) := by
   letI : Module R M := Module.compHom M (algebraMap R A)
