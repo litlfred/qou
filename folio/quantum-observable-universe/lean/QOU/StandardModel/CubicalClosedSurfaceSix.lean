@@ -71,7 +71,6 @@ theorem single_ne_apply {a b : Fin 3} (h : a ≠ b) : (Pi.single a (1 : ℤ) : P
 `e_k`. -/
 theorem caps (S : Finset Plaq3) (hS : Closed S) (k : Fin 3) (hext : ∃ p ∈ S, p.k ≠ k) :
     ∃ c ∈ S, c.k = k ∧ ∃ c' ∈ S, c'.k = k ∧ c ≠ c' := by
-  classical
   set E := S.filter (fun p => p.k ≠ k) with hE
   have hEne : E.Nonempty := by
     obtain ⟨p, hp, hpk⟩ := hext; exact ⟨p, Finset.mem_filter.mpr ⟨hp, hpk⟩⟩
@@ -144,7 +143,6 @@ theorem caps (S : Finset Plaq3) (hS : Closed S) (k : Fin 3) (hext : ∃ p ∈ S,
 
 /-- **Six faces.** A nonempty closed plaquette surface in `ℤ³` has at least six faces. -/
 theorem six_le_card (S : Finset Plaq3) (hS : Closed S) (hne : S.Nonempty) : 6 ≤ S.card := by
-  classical
   obtain ⟨p0, hp0⟩ := hne
   have hall : ∀ x : Fin 3, ∃ p ∈ S, p.k ≠ x := by
     intro x

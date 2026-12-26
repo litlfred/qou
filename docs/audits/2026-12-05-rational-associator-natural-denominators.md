@@ -112,6 +112,10 @@ Date: 2026-12-05. Bean `qou-rat8` (child of `qou-3fdg`). Lean:
   inversion, hexagon and group-like tests by the trie checker, each within about 4 GB. The degree-10 pentagon
   test as one kernel check needs more than 15 GB, so it would need a split checker. It was not pursued, because
   existence is now proved in every degree.
+* Degree-10 pentagon for the natural `Φ₁₁` (APŠ level 12), **computation only**: an exact-integer mirror of
+  `pentTest` gives defect 0. In Lean, level 12 stays open. A staged kernel check (pruned operations, stored
+  tries loaded through `addDecl`) passes the right-hand side. The left-hand side needs about 13 GB per piece even
+  split 40 ways, so it was stopped. The harness and data are saved for a resume on a larger machine.
 * What is still not proved: an algebraic proof of the degree step (Bar-Natan's Conjecture 1, audit
   `2026-11-27-grt-action-pentagon-derivation.md` §17s), and the APŠ denominator bound
   `NaturalAssociatorsAPS` beyond level 10.

@@ -91,13 +91,16 @@ def emTreeF (q : K) : K := q * qIntF q 9 * qIntF q 10
 theorem ewTreeF_bar (q : K) (hq : q ≠ 0) : ewTreeF q⁻¹ * q ^ 2 = ewTreeF q := by
   unfold ewTreeF
   rw [qIntF_bar, qIntF_bar, qIntF_bar, qIntF_bar]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(qIntF q 2)*(qIntF q 4)*(qIntF q 6)*(qIntF q 8)*2⁻¹) *
+      (mul_inv_cancel₀ hq)
 
 /-- **Bar ratio of the EM tree.** `T_EM(q⁻¹)·q² = T_EM(q)` for `q ≠ 0`. -/
 theorem emTreeF_bar (q : K) (hq : q ≠ 0) : emTreeF q⁻¹ * q ^ 2 = emTreeF q := by
   unfold emTreeF
   rw [qIntF_bar, qIntF_bar]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(qIntF q 9)*(qIntF q 10)) * (mul_inv_cancel₀ hq)
 
 /-- **The tree term is not bar-invariant.** If `T(q⁻¹) = T(q) ≠ 0` then `q² = 1`. So for
 `q² ≠ 1` the factor `q` cannot be produced by any expression in bar-invariant data. -/

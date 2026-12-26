@@ -412,15 +412,57 @@ theorem A14mX_step (q : R) (hq : q ≠ 0) : A14m_5 q * s3Inv q = A14mX q := by
 
 theorem A14m_eq (q : R) (hq : q ≠ 0) : A14m q = A14mX q := by
   rw [A14m, A14m_2_step q hq, A14m_3_step q hq, A14m_4_step q hq, A14m_5_step q hq, A14mX_step q hq]
+set_option maxHeartbeats 1600000 in
 theorem V3B_eq (q : R) (hq : q ≠ 0) : borromeanV3B q = V3BX q := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [borromeanV3B, borromeanVB, B₁, B₂Inv, V3BX, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    first | done | ring1 | (field_simp; ring1)
+    (try simp only [← inv_pow]) <;>
+    first
+      | done
+      | ring1
+      | linear_combination (3*q⁻¹^2 - 3*q⁻¹*q + q^2 - 2) * mul_inv_cancel₀ hq
+      | linear_combination (-5*q⁻¹^3 + 10*q⁻¹^2*q - 10*q⁻¹*q^2 + 6*q⁻¹ + 5*q^3 - 5*q) * mul_inv_cancel₀ hq
+      | linear_combination (-2*(2*q⁻¹^2 - 3*q⁻¹*q + 2*q^2 - 2)) * mul_inv_cancel₀ hq
+      | linear_combination (-4*q⁻¹^3 + 6*q⁻¹^2*q - 4*q⁻¹*q^2 + 4*q⁻¹ + q^3 - 3*q) * mul_inv_cancel₀ hq
+      | linear_combination (6*q⁻¹^4 - 15*q⁻¹^3*q + 20*q⁻¹^2*q^2 - 7*q⁻¹^2 - 15*q⁻¹*q^3 + 8*q⁻¹*q + 6*q^4 - 7*q^2 + 9) * mul_inv_cancel₀ hq
+      | linear_combination (5*q⁻¹^3 - 10*q⁻¹^2*q + 10*q⁻¹*q^2 - 5*q⁻¹ - 5*q^3 + 6*q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹^2 + 2*q⁻¹*q - q^2 + 2) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^3 - 4*q⁻¹^2*q + 6*q⁻¹*q^2 - 3*q⁻¹ - 4*q^3 + 4*q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^2 - 3*q⁻¹*q + 3*q^2 - 2) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^2*q^2 - 3*q⁻¹*q^3 + q⁻¹*q + 3*q^4 - 3*q^2 + 2) * mul_inv_cancel₀ hq
+      | linear_combination (-q*(-q⁻¹*q + 2*q^2 - 1)) * mul_inv_cancel₀ hq
+      | linear_combination (2*q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*(-2*q⁻¹^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
+      | linear_combination (-3*q⁻¹^2 + 4*q⁻¹*q - 3*q^2 + 4) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + 2*q) * mul_inv_cancel₀ hq
+      | linear_combination (3*q⁻¹^4 - 3*q⁻¹^3*q + q⁻¹^2*q^2 - 3*q⁻¹^2 + q⁻¹*q + 2) * mul_inv_cancel₀ hq
 
+set_option maxHeartbeats 1600000 in
 theorem V3A_eq (q : R) (hq : q ≠ 0) : borromeanV3A q = V3AX q := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [borromeanV3A, borromeanVA, A₁, A₂Inv, V3AX, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    first | done | ring1 | (field_simp <;> ring1)
+    (try simp only [← inv_pow]) <;>
+    first
+      | done
+      | ring1
+      | linear_combination (3*q⁻¹^2 - 3*q⁻¹*q + q^2 - 2) * mul_inv_cancel₀ hq
+      | linear_combination (-5*q⁻¹^3 + 10*q⁻¹^2*q - 10*q⁻¹*q^2 + 6*q⁻¹ + 5*q^3 - 5*q) * mul_inv_cancel₀ hq
+      | linear_combination (-2*(2*q⁻¹^2 - 3*q⁻¹*q + 2*q^2 - 2)) * mul_inv_cancel₀ hq
+      | linear_combination (-4*q⁻¹^3 + 6*q⁻¹^2*q - 4*q⁻¹*q^2 + 4*q⁻¹ + q^3 - 3*q) * mul_inv_cancel₀ hq
+      | linear_combination (6*q⁻¹^4 - 15*q⁻¹^3*q + 20*q⁻¹^2*q^2 - 7*q⁻¹^2 - 15*q⁻¹*q^3 + 8*q⁻¹*q + 6*q^4 - 7*q^2 + 9) * mul_inv_cancel₀ hq
+      | linear_combination (5*q⁻¹^3 - 10*q⁻¹^2*q + 10*q⁻¹*q^2 - 5*q⁻¹ - 5*q^3 + 6*q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹^2 + 2*q⁻¹*q - q^2 + 2) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^3 - 4*q⁻¹^2*q + 6*q⁻¹*q^2 - 3*q⁻¹ - 4*q^3 + 4*q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^2 - 3*q⁻¹*q + 3*q^2 - 2) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^2*q^2 - 3*q⁻¹*q^3 + q⁻¹*q + 3*q^4 - 3*q^2 + 2) * mul_inv_cancel₀ hq
+      | linear_combination (-q*(-q⁻¹*q + 2*q^2 - 1)) * mul_inv_cancel₀ hq
+      | linear_combination (2*q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*(-2*q⁻¹^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
+      | linear_combination (-3*q⁻¹^2 + 4*q⁻¹*q - 3*q^2 + 4) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + 2*q) * mul_inv_cancel₀ hq
+      | linear_combination (3*q⁻¹^4 - 3*q⁻¹^3*q + q⁻¹^2*q^2 - 3*q⁻¹^2 + q⁻¹*q + 2) * mul_inv_cancel₀ hq
 
 /-! ## 2. `L` commutes with the nucleon braid group -/
 

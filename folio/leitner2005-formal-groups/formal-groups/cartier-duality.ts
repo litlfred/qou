@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:cartier-duality",
   title: "Proposition 4.2.7 (Cartier duality)",
-  lean: { ref: "leitner2005:FormalGroup.CartierDuality.cartierDualityEquivalence", validation: "leanok" },
+  lean: { ref: "leitner2005:FormalGroup.CartierDuality.cartierDuality_isEquivalence", validation: "leanok" },
   proofs: ["prf:cartier-duality"],
   authorNotes: [
     { kind: "status", date: "2026-12-24", body: "Proved here instead of cited: prf:cartier-duality is the written version of `cartierDualityEquivalence` and `isCoComm_iff_isCommMul`. Issue #18683." },

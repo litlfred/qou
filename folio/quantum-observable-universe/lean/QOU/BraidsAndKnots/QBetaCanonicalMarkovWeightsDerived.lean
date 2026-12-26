@@ -68,8 +68,20 @@ theorem canonical_y3_eq_markovWeight0 (q : ℝ) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 markovWeight0 canonicalMarkovZD
   simp only [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹*(q^12*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^10*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^8*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 + 1)⁻¹^3 + 2*q^8*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + 6*q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*(q ^ 2 + 1)⁻¹^3 + 3*q^6*(q ^ 2
+      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + 5*q^4*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹^3 + 3*q^4*(q ^ 2
+      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹ + 3*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^2*(q ^ 2
+      + 1)⁻¹^3 + 2*q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3
+      + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp) + (-(q ^ 2
+      + 1)⁻¹^5*(q^2 + 1)^3*(q^4 + 1)) * (mul_inv_cancel₀ hp')
 
 /-- **`y₍₂,₁₎` is the derived two-dimensional-block weight.**
 `canonical_y21 q = markovWeight2 q z_D`. -/
@@ -79,8 +91,14 @@ theorem canonical_y21_eq_markovWeight2 (q : ℝ) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y21 markovWeight2 canonicalMarkovZD
   simp only [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
+      + 1)⁻¹^3 + q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp)
+      + (-q^2*(q ^ 2 + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ hp')
 
 /-- **`y₍₁³₎ = 0` is the derived sign-block weight at `z_D`.**  The vanishing is not imposed:
 `markovWeight1` carries the factor `z(q²+1) − q³`, which is zero exactly at `z_D`. -/
@@ -90,8 +108,9 @@ theorem markovWeight1_at_markovZD (q : ℝ) :
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold markovWeight1 canonicalMarkovZD
   simp only [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2*(q ^ 2
+      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hp)
 
 /-- **The default instance resolves to the derived weights**, field by field.  The left sides
 elaborate through instance resolution; the right sides are `HeckeMarkov3`'s solved weights at
@@ -124,8 +143,8 @@ theorem canonical_y3_add_two_y21_eq_one (q : ℝ) :
     canonical_y3 q + 2 * canonical_y21 q = 1 := by
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 canonical_y21
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * (mul_inv_cancel₀ hp)
 
 /-- **Normalisation of the canonical weights, over any commutative ring.**
 `y_(3) + 2 y_(2,1) + y_(1³) = 1` for `y_(3) = (q⁴+1)/(q²+1)²`,

@@ -192,6 +192,22 @@
         "evidence": "'the extensive observable lives in the **per-rep q-Reeb rotation phase** on the column-rich irrep of a substrate-fixed force-carrier torus knot.'",
         "notes": "Five stacked modifiers, but each is a defined term of the block and the sentence has a plain subject-verb spine. Borderline; kept."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2fab2503972c",
+          "ts": "61b399336bcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba8fd3380c58db716e0eda8a7f12c0983a298ffd",
+        "notes": "alpha_shift(beta_{p,k}) = k(p-1) as pole order at q=0 of the (1^p) channel matches prop:alpha-shift-torus-knot and its Lean alpha_shift_torus_knot_seminormal; candidate values T(2,3)->3, T(2,5)->5, T(3,4)->8 are correct and labelled hypothesised/open; Hypotheses 1-2 and conditional uniqueness match the binding_unique_via_alpha_shift class structure recorded in the sibling .ts notes (light-nucleus instance satisfies Hypothesis 2 definitionally). Parent retirement 2026-09-05 matches the parent's deprecated note. rho_0 = 2.2246/(3*0.511) = 1.451; He-4 B = 0.511*1.451*8 = 5.93 MeV vs 28.30 (28.296) gives -79%, matching conj:magic-A-binding-formula's -79%. rho_full values 14.9402 (D), 77.244 (T), 56.6306 (He-3) match binding-rotation-phase-lead.witness.json S3_markov rho_needed, and are correctly said to have no established relation to rho_0. mu_x = m_e/(3E_x) = 1.6295 MeV (q0) is correct, distinct from mu_0, and correctly said not to enter B(A). Deuteron +0.19% and 44-72% are explicitly 'reported' and flagged unreproduced. B_3 hyperbolic => no Seifert fibration is standard. Meson pair {T(2,3),T(2,4)} and the W/Z/H T(2,4)/T(2,6)/T(2,8) sequence match their source blocks."
+      }
     ]
   }
 }
