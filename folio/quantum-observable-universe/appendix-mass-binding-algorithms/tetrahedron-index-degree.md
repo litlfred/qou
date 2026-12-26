@@ -1,4 +1,4 @@
-*Let $I(m,e)$ be the [tetrahedron index](#prop:tetrahedron-index-triality), a Laurent series in $t = q^{1/2}$. Write $x_+ = \max(x,0)$ and put*
+*Let $I(m,e)$ be the [tetrahedron index](#prop:tetrahedron-index-triality), a formal Laurent series over $\mathbb{Z}$ in $t$, with $q = t^2$. Write $x_+ = \max(x,0)$ and put*
 $$
   d(m,e) = m_+(m+e)_+ + (-m)_+\,e_+ + (-e)_+(-e-m)_+ + \max(0, m, -e).
 $$
