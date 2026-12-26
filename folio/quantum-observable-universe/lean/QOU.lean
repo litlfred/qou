@@ -2186,6 +2186,13 @@ import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
+import QOU.Confinement.LieRankEquiv
+import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.SkewAdjointRankEnd
+import QOU.Confinement.SkewAdjointRankHyperbolic
+import QOU.Confinement.RankGroupLieEnd
+import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.CommutantDimension
 import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
