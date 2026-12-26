@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-24T07:32:19Z
+updated_at: 2026-12-26T16:06:20Z
 parent: qou-swrm
 ---
 
@@ -780,3 +779,7 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-24 06:35Z heartbeat: 1,620 open; stabilization tree 167 (151 at 00:32Z; the fs4r reread reopened items as needs-worker); 51 open cited-result beans. No new ready PRs from the other swarm. Refilled 7 idle threads with strangler-debt rows: 9wqx, dr17, tnz6, tpcm, tnz7, w4la, tnz3.
 
 2026-12-24 07:35Z platform chores: 18601 merged; 18778 open and with the steward; ah50 closed; next refkeys (18598), then SU(2) (18647).
+
+
+
+2026-12-26 16:08Z heartbeat. The 12-24 08:40Z check was cut off and ran 2 days late. 1,565 open; stabilization tree 135 (167 at 12-24 06:35Z); 23 open cited-result beans (51). No new ready PRs from the other swarm. No refill: per the coordinator's 12-24 07:43Z rule, first-principles chain threads get free places first, and the owner's merge window ended 12-24 15:59Z. Checks are now daily.
