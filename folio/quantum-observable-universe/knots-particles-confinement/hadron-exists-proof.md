@@ -1,3 +1,9 @@
+Two things have to be shown for the witness: that it is a hadron, that is, a
+non-split link, and that its crossing energy is negative. Non-splitness comes
+from the linking number: a split link has linking number $0$, and the two
+components of the witness have linking number $-1$. The energy comes from the
+signs of the crossings.
+
 The [crossing energy](#def:crossing-energy) adds one term per crossing of the
 linking braid, $q$ for a positive crossing and $-q^{-1}$ for a negative one.
 A linking with only negative crossings therefore has energy
@@ -27,6 +33,45 @@ $$
 and $\mathfrak{H}_p$ has negative crossing energy. The constituents' words
 $\sigma_1^{-3}$ are all-negative as well, so the same two steps give each of them
 energy $-3\,q^{-1} < 0$: counting their crossings too would not change the sign.
+
+*The link is non-split.* Realise the closed braids as polygons in
+$\mathbb{R}^3$: the strands run along a strip, each crossing is a small
+over/under bump, and each strand closes up around a rectangle. The linking
+number of two disjoint polygons $P$ and $Q$ is the signed number of times $Q$
+crosses a surface bounded by $P$; the cone over $P$ from a point $o$ is such a
+surface. After an infinitesimal move of all vertices into general position,
+this count does not depend on $o$ and does not change under the
+Δ-moves of the link, so it is an invariant of the link type.
+
+For the closure of $\sigma_1^{-2}$ take $o = (-3, -3, -11)$, below the
+diagram. Almost every pair of an edge of $Q$ and a cone triangle
+$o\,P_i\,P_{i+1}$ is separated by a plane, with the edge on one side and the
+triangle on the other, so it contributes nothing whether or not the points are
+moved. The few pairs
+that are not separated are already in general position: the five orientations
+that decide the sign of a crossing are nonzero, so the infinitesimal move
+leaves them alone. All vertices are half-integers, so these signs are signs of
+integer determinants. Exactly one pair crosses, with sign $-1$, so
+$\mathrm{lk} = -1$: half the signed count of the two negative crossings between
+the components, as the diagram formula says.
+
+The trefoils do not change this. The composite itself is the closure of
+$\sigma_1^{-3}\sigma_2^{-2}\sigma_3^{-3} \in B_4$: the strands $1, 2$ close to one
+component through $\sigma_1^{-3}$, the strands $3, 4$ to the other through
+$\sigma_3^{-3}$, and the two components meet only in the clasp $\sigma_2^{-2}$.
+The same cone count, from the same point, has again a single crossing pair, of
+sign $-1$, among its $42 \times 42$ pairs.
+
+A split link has linking number $0$. Suppose the link is Δ-equivalent to one
+whose components lie on the two sides of a horizontal plane. Coning from a point
+below the plane, the cone over the lower component stays below it, so the upper
+component never crosses it, and the count is $0$. The linking number is
+invariant, so it would be $0$ for the original link too, while it is $-1$. Hence
+neither closure is split. This is the sense of non-split in the formal
+statement: no Δ-equivalent link has its components in two groups on the two
+sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron)
+because a polygonal $2$-sphere in space bounds a ball (Alexander), which an
+isotopy can shrink into a half-space.
 
 *The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,

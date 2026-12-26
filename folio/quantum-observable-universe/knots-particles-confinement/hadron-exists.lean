@@ -1,16 +1,17 @@
 import QOU.Core.Basic
 import QOU.Confinement.HadronDisplay
 import QOU.BraidsAndKnots.GenBraid.PrimeKnots
+import BraidKnotOctonion.Topology.PL.ClosureLinkingNumber
 
 
 /-!
 # QOU.Hadron.exists — existence of hadrons
 
-A hadron-form composite with negative crossing energy exists: two left-handed trefoils (prime
-knots) linked by the negative Hopf link have crossing energy `-2 q⁻¹ < 0`
-(`QOU.HadronExists.hadron_exists_stable`; the name is historical, and the theorem proves the
-negative crossing energy, not that the link is non-split). `Hadron.exists` records only that the
-`Hadron` type is inhabited.
+A crossing-stable hadron exists: two left-handed trefoils (prime knots) linked by the negative Hopf
+link form a non-split link, with linking number `-1`, and have crossing energy `-2 q⁻¹ < 0`
+(`QOU.HadronExists.hadron_exists_stable`). Non-split is `QOU.MathlibExt.PL.IsSplitLink`: not
+Δ-equivalent to a link whose components fall into two nonempty groups on the two sides of a plane.
+`Hadron.exists` records only that the `Hadron` type is inhabited.
 
 LaTeX: `\label{prop:hadron-exists}`
 
@@ -47,6 +48,12 @@ witness links two left-handed trefoils `σ₁⁻³` (prime knots: they have genu
 genus one is prime, `QOU.MathlibExt.PL.GeomBraid.trefoil_prime`) by the negative Hopf link `σ₁⁻²` (written
 `σ_0⁻²` with zero-based generator index). The constituents' own words are all-negative too, so
 their crossing energies are negative as well.
+
+The link is non-split. The closure of the linking word `σ₁⁻²` has linking number `-1`
+(`GeomBraid.linkNumL_closure_negHopf`), and so does the composite itself, realised as the closure
+of `σ₁⁻³ σ₂⁻² σ₃⁻³` in `B₄`, each trefoil on its own pair of strands and the clasp `σ₂⁻²` between
+them (`GeomBraid.linkNumL_closure_hadronWord`). A link of two components with nonzero linking
+number is not split (`not_isSplitLink_of_linkNumL_ne_zero`).
 -/
 
 namespace QOU.HadronExists
@@ -139,6 +146,18 @@ theorem closure_negHopf_card : (closureOnTwo negHopf).k = 2 := by
   have h := (GeomBraid.closureLink_mirror (GeomBraid.toBraidWord (LinkCarrier.pos (LinkCarrier.torusWord 1 (2 * 0 + 2))))).card_eq
   exact h.symm.trans (GeomBraid.seifertGenus_two_strand_even 0).1
 
+/-- The closure of the linking word is the closure of `GeomBraid.negHopfWord`. -/
+theorem closureOnTwo_negHopf : closureOnTwo negHopf = GeomBraid.closureLink GeomBraid.negHopfWord :=
+  rfl
+
+/-- **The closure of the linking word has linking number `-1`.** -/
+theorem linkNumL_closureOnTwo_negHopf : linkNumL (closureOnTwo negHopf) = -1 := by
+  rw [closureOnTwo_negHopf]; exact GeomBraid.linkNumL_closure_negHopf
+
+/-- **The closure of the linking word is not split.** -/
+theorem closureOnTwo_negHopf_not_split : ¬ IsSplitLink (closureOnTwo negHopf) := by
+  rw [closureOnTwo_negHopf]; exact GeomBraid.closure_negHopf_not_split
+
 /-- The crossing energy of the negative Hopf link is `-2 qi`, over any commutative ring. -/
 theorem crossingEnergy_negHopf {R : Type*} [CommRing R] (q qi : R) :
     crossingEnergy q qi negHopf = -(2 * qi) := by
@@ -147,15 +166,21 @@ theorem crossingEnergy_negHopf {R : Type*} [CommRing R] (q qi : R) :
   ring
 
 /-- **`prop:hadron-exists`.** In any ordered commutative ring in which the aether deformation parameter `q`
-is positive with inverse `qi`, there is a hadron composite, two left-handed trefoils linked by
-the negative Hopf link, whose linking closure has as many components as constituents, whose
-crossing energy is `-2 qi < 0`, and each of whose constituents is a prime knot and has a word with
-negative crossing energy (`-3 qi`). -/
+is positive with inverse `qi`, there is a crossing-stable hadron: two left-handed trefoils linked by
+the negative Hopf link. The closure of the linking word has as many components as constituents,
+linking number `-1`, and is not split; the composite itself, the closure of `σ₁⁻³ σ₂⁻² σ₃⁻³` in
+`B₄`, has two components, linking number `-1`, and is not split. The crossing energy is
+`-2 qi < 0`, and each constituent is a prime knot and has a word with negative crossing energy
+(`-3 qi`). -/
 theorem hadron_exists_stable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (hqi : q * qi = 1) (hq : 0 < q) :
     ∃ H : LinkedHadron,
       H.linking.components = H.hadron.constituents.length ∧
       (closureOnTwo H.linking).k = H.hadron.constituents.length ∧
+      linkNumL (closureOnTwo H.linking) = -1 ∧ ¬ IsSplitLink (closureOnTwo H.linking) ∧
+      (GeomBraid.closureLink GeomBraid.hadronWord).k = H.hadron.constituents.length ∧
+      linkNumL (GeomBraid.closureLink GeomBraid.hadronWord) = -1 ∧
+      ¬ IsSplitLink (GeomBraid.closureLink GeomBraid.hadronWord) ∧
       crossingEnergy q qi H.linking = -(2 * qi) ∧
       crossingEnergy q qi H.linking < 0 ∧
       H.hadron.constituents = [leftTrefoil, leftTrefoil] ∧
@@ -171,7 +196,10 @@ theorem hadron_exists_stable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictO
       simp only [leftTrefoil, List.mem_cons, List.mem_nil_iff, or_false] at hl
       rcases hl with rfl | rfl | rfl <;> rfl
     · decide
-  refine ⟨hopfHadron, rfl, closure_negHopf_card, crossingEnergy_negHopf q qi, ?_, rfl, ?_⟩
+  refine ⟨hopfHadron, rfl, closure_negHopf_card, linkNumL_closureOnTwo_negHopf,
+    closureOnTwo_negHopf_not_split, GeomBraid.closureLink_hadronWord_k,
+    GeomBraid.linkNumL_closure_hadronWord, GeomBraid.closure_hadronWord_not_split,
+    crossingEnergy_negHopf q qi, ?_, rfl, ?_⟩
   · apply crossingEnergy_neg_of_all_negative q qi hqi hq
     · intro l hl
       simp only [hopfHadron, negHopf, List.mem_cons, List.mem_nil_iff, or_false] at hl

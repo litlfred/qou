@@ -106,7 +106,6 @@ export default chapter({
         "categorical-proton-properties",
         "hadron-exists",
         "hadron-exists-proof",
-        "hadron-exists-non-split",
         "hadron-unique",
         "hadron-unique-proof",
         "localized-hadron",
