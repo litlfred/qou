@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/climax-volume-mass/mobius-energy-additive-constant",
+    "path": "folio/quantum-observable-universe/climax-volume-mass/mobius-energy-additive-constant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a6c79b81c80",
+          "ts": "5003c71ebf91"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.540968Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "New remark mobius-energy-additive-constant.md:1: claims (i) shifting E_cat by a shifts const by a (elementary); (ii) in the formalisation every real const is realised at fixed classical energy and none is universal = QOU.classicalLimitConst_surjective (folio/quantum-observable-universe/lean/QOU/MassTheory/MobiusEnergy.lean:715) and QOU.no_universal_classicalLimitConst (:722), recompiled, axioms [propext, Classical.choice, Quot.sound]; (iii) a topological normalisation would need more structure (stated as not supplied). The unproved Moebius-invariance-of-E_cat clause is dropped. Claims nothing unproved as proved. Nit (authorNote only): the .ts note calls the lemmas CategoricalMobiusEnergy.classicalLimitConst_surjective; their Lean names are QOU.classicalLimitConst_surjective / QOU.no_universal_classicalLimitConst."
+      }
+    ]
+  }
+}

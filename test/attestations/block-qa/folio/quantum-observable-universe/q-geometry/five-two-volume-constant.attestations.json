@@ -92,6 +92,21 @@
         },
         "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
         "evidence": "Compared again after an edit to the closing explanatory paragraph only (the group is isomorphic to the knot group by prop:ideal-gluing-presentation); the displayed statement and its proof are unchanged, and VOL_5_2_two_forms gives the two forms of the volume constant."
+      },
+      {
+        "field_hash": {
+          "md": "4517d1181a1c",
+          "ts": "f92e8287663f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.617682Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "lean.ref now folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/FiveTwoVolumeConstantItems.lean:28 five_two_volume_constant, recompiled in a rebuilt overlay (exit 0), axioms [propext, Classical.choice, Quot.sound]. Conjuncts: y1 root of X^3-2X^2+3X-1 with Im>0; item 1 angle form (Lob of tetAngle1..3 = arg z, arg 1/(1-z), arg(1-1/z), matching the md) and dilog form via cLiTwoExt (the integral continuation, unique by eqOn_cLiTwoExt_of_eqOn_ball); item 2 angle sum pi and law of sines; item 3 shapes y1, 1/(1-y1), y1 and triangulation volume VOL_5_2; item 4 the three edge equations as in md:21-23. The r2 fail (ref stated item 1 only) is resolved. Inline proof explains each item."
       }
     ]
   }

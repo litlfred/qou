@@ -206,6 +206,21 @@
         "reviewed_at": "2026-12-09T23:26:57.551Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.LiftingDescent.tm_descended_is_holonomy (QOU/LiftingDescent/tm_descended_is_holonomy.lean:121, sorry-free): derives MI(tau_hat alpha, Sigma) = hol from premises (a)-(d), locality, and blow-up centres off Sigma_0."
+      },
+      {
+        "field_hash": {
+          "md": "39263ed91ece",
+          "ts": "2a95fc5f134f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.374032Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean:112 tm_descended_is_holonomy recompiled from source (exit 0), axioms [propext, Quot.sound]. Statement topological-mass-holonomy.md:1-9 now names every Lean premise: centres p_i off Sigma_0 (hcentre, setup line 1), (a) ha, (b) hb, (c) pointwise vanishing off the centres = hc, (d) alpha on Sigma_0 is the curvature so cited Stokes gives MI int alpha = Hol = hd, (e) locality = hloc. The r1 fail (hidden alpha|Sigma0 = curvature, hloc, hcentre) is resolved. Proof explains the three steps (strip discs, pointwise agreement via (c)+(e)+centres off Sigma_0, Stokes) and does not list Lean names. Not vacuous: conclusion uses all of ha,hb,hc,hd,hloc,hcentre."
       }
     ],
     "proof-rater-strategy-clarity": [

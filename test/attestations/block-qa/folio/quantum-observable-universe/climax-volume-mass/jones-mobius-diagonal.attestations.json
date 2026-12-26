@@ -71,6 +71,21 @@
         "reviewed_tree": "039e8cf6bbde7a33b299cd715d81b5a3fba5aefb",
         "evidence": "Lean proves only tr_M = T_reg − E_cat (additive); J_K normalisation and \"converse loses fusion content\" not in Lean",
         "notes": "Minimal fix (statement reword): conclude tr_M = T_reg − E_cat; J_K form as remark citing thm:jones-markov-trace; strictness sentence to a remark. Fresh referee pass 2026-12-25 (PR #19427); source: main-health-2026-12-25/result-completeness-reviews.md."
+      },
+      {
+        "field_hash": {
+          "md": "e26d70bcda56",
+          "ts": "b895c54243d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.418972Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/BraidKnotOctonion/JonesMobiusDiagonal.lean:83 markov_eq_mobius_contact recompiled (exit 0), axioms [propext]. Statement jones-mobius-diagonal.md:25 now ends at the self-energy sentence; the strictness clause (r3 fail) is gone from statement and proof and lives in rem:jones-mobius-diagonal-strictness, which says it is not proved. Lean proves tr_M = T_reg - E_cat from the contact hypothesis (contact_is_markov) and the finite-part decomposition (renormalization), both stated as assumptions in the md; the J_K form is that identity times the normalisation of thm:jones-markov-trace, which the statement cites explicitly (md:19-21). Proof is explanatory. Follow-up (non-blocking, Lean docstring only): JonesMobiusDiagonal.lean:71-74 docstring still repeats 'the converse map loses the off-diagonal fusion content'; drop it to match the md."
       }
     ],
     "voice-scholarly-default": [

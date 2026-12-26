@@ -245,6 +245,21 @@
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "evidence": "Core conditional limit matches; statement overclaims Mobius invariance of E_cat (proof says it is not used) and 'every const realised' (a different declaration).",
         "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "bd5949f962cf",
+          "ts": "f6f82930717a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.501063Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58 mobius_energy recompiled (exit 0), axioms [propext, Classical.choice, Quot.sound]. Hypotheses hFH/hR+hRconst/hN/hlim = kernel reductions/(R)/(N)/(L) of mobius-energy.md:25-31; conclusion lim E_cat = E/4 + c with one c = md:35-41. The r4 fail paragraph (Moebius invariance of E_cat; every real const) is removed from the statement and moved, without the invariance clause, to rem:mobius-energy-additive-constant. Proof explains the three integrand comparisons and the use of (L). Note: proof md:60-65 still derives Moebius invariance of the limit from FHW invariance of E plus the constant c being curve-independent; this is a correct corollary of the stated limit (c independent of rho is hRconst), not a statement claim."
       }
     ],
     "proof-rater-strategy-clarity": [
