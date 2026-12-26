@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:26:06.079384+00:00",
-  "commitSha": "3d932864e383a5d0ac8cd94386a644e563df432f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:11:48.868401+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_exact_5_kuperberg_frobenius_locks_and_theta_a2_py_non_regression",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 111,
+  "durationMs": 11,
   "computation": "kuperberg-a2-frobenius-proton-twelve-bridge",
   "scriptFile": "kuperberg_a2_frobenius_proton_twelve_bridge_probe.py",
   "scriptHash": "e2ca96a4ee31",
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
