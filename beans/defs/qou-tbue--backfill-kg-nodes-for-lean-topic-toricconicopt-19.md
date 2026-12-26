@@ -16,3 +16,6 @@ Re-measured on main: 22 modules with no block. Triage first (helpers vs blocks),
 
 ## 2026-12-26 08:20Z
 Triage: /mnt/project-files/kg-backfill-2026-12-25/toric-conic-opt-triage.md. 3 already backed through block siblings (ElectricalCollisionSaddle, FusionResonance, NuclearChamberGS), 1 broken ref (rationalized-dual-slack-certificate names the wrong namespace for SymmetryReducedDualCertificate), 3 helpers (ConcaveOnSum, MatrixFarkasInstance, LPDuality), 15 need blocks. Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMJdGYtxpNy3MM987EgiRgFX.
+
+## 2026-12-26 08:45Z
+Carl tapped "Write all 15, fix the broken ref" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMJdGYtxpNy3MM987EgiRgFX). PR https://github.com/litlfred/qou/pull/19648 adds the 15 blocks and relinks rationalized-dual-slack-certificate. Helpers (no block): ConcaveOnSum, MatrixFarkasInstance, LPDuality; ElectricalCollisionSaddle, FusionResonance, NuclearChamberGS backed via content siblings. Done when 19648 merges.
