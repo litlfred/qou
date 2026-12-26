@@ -32,8 +32,9 @@ were live defects rather than refinements.
    irreducibles, and `categorical-laplace-transform` pins the convolution as
    the mate of the comultiplication Delta_q on H_q. On characters that is the
    tensor product, i.e. LR fusion — the same operation
-   `conj:diagrammatic-double-magic-lr-fusion` conjectures is rigid at
-   doubly-magic (Z,N).
+   the retired double-magic LR-fusion conjecture claimed is rigid at
+   doubly-magic (Z,N); that conjecture is false (record:
+   docs/audits/2026-10-11-retired-label-records.md §E).
 
    The witness now carries a `convolution` block naming, per run, the exact
    crossing schedule that realises it, so a reader can check the realisation

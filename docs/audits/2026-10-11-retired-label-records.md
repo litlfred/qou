@@ -190,3 +190,25 @@ the N=4 chain and `q_beta_for_source`). That docstring also calls `c_3`/`c_4`
 "categorically derived (no empirical fit)"; the AGENTS.md `c_k` banners scope
 that ladder as convention-C and its rungs as near-matches, so the claim is
 stale — recorded here, not edited, as it is outside this re-pointing.
+
+## E — retired to fsh-guts because the conjecture is false (1 label, 4 citations; added 2026-12-26)
+
+The double-magic LR-fusion conjecture (`conj:diagrammatic-double-magic-lr-fusion`)
+claimed that at doubly-magic (Z, N) the Littlewood-Richardson product is rigid,
+with multiplicity one and a single self-conjugate term. It is false: the
+Littlewood-Richardson product of two nonempty partitions always has at least
+two distinct terms (λ + μ and λ ∪ μ). Its block and the pages that argued from
+it were retired to fsh-guts on 2026-12-23 (bean `qou-lrf1`; owner card
+"Move it out, merge when green").
+
+| label | removed in | recycle-bin copy | recover |
+|---|---|---|---|
+| `conj:diagrammatic-double-magic-lr-fusion` | `1d518c7e5e` | `retired-blocks/observations/2026-12-23-double-magic-lr-fusion/` on `cat/cat-harness/fsh-guts` (`a50d2d8e2d`, with `RETIRED.md`) | `git show 1d518c7e5e^:folio/quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion.ts` |
+
+Cited from the docstrings of `computations/topic2_mirror_pair_phi8_boundary_scan.py`,
+`all_nuclides_sdp_admissibility_mp.py`, `convolution_provenance.py` and
+`per_pair_wedderburn_enumeration.py`, which now name it in prose and point
+here. Code that still writes the label string (`set_content_block(...)` in
+`lr_fusion_self_conj_test.py`, the provenance lists in
+`convolution_provenance.py` and `per_pair_wedderburn_enumeration.py`) is not a
+docstring and is not changed by this re-pointing.
