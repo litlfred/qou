@@ -80,8 +80,9 @@ theorem ps_colour_slope (p c d s a : R) :
     6 * (-22 + 12 + p + 2 * c + 20 * d + 15 * s) - 6 * (-44 + 12 + 2 * c + 18 * d + 16 * s + 2 * a)
       = 3 * (44 + 2 * p + 4 * d - 2 * s - 4 * a) := by ring
 
-/-- At a direct breaking of a `D`-symmetric Pati-Salam stage (`α_R = α_L` there) the Standard Model log `L`
-below it satisfies `44 L = 5 u₁ - 3 u₂ - 2 u₃`. Neither the Pati-Salam content nor `N_H` enters. The
+/-- Direct breaking of a Pati-Salam stage to the Standard Model. At the breaking scale `α_R = α_L` (`D` parity, `hD`),
+`α_Y⁻¹ = (3/5) α_R⁻¹ + (2/5) α_4⁻¹` (`hY`) and `α_s = α_4` (`h3`), and the Standard Model runs at one loop below it.
+Then its log `L` satisfies `44 L = 5 u₁ - 3 u₂ - 2 u₃`. Neither the Pati-Salam content nor `N_H` enters. The
 slopes are the Standard Model ones cleared by `30`. -/
 theorem patiSalam_scale_fixed (vR vL v4 v1 u1 u2 u3 nH L : R) (hD : vR = vL)
     (hY : 5 * v1 = 3 * vR + 2 * v4)
