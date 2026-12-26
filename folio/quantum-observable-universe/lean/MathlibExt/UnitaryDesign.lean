@@ -151,6 +151,33 @@ theorem sum_sq (N : A) (s c : ℝ) : ∑ i, (s * (t.τ (d.h i * N)).re + c) ^ 2 
     d.sum_re_sq, d.sum_re, sum_const, card_univ, nsmul_eq_mul]
   ring
 
+/-- **The average of `‖skew(a h b)‖²` is `16 / 3`.** -/
+theorem sum_hs_skew {a b : A} (ha : star a * a = 1) (ha' : a * star a = 1) (hb : star b * b = 1)
+    (hb' : b * star b = 1) : ∑ i, t.hs (t.skew (a * d.h i * b)) = Fintype.card ι * (16 / 3) := by
+  have h1 : ∀ i, t.hs (t.skew (a * d.h i * b)) = 6 -
+      2 * (t.τ (d.h i * (b * a) * (d.h i * (b * a)))).re -
+      4 / 3 * (t.τ (d.h i * (b * a))).im ^ 2 := by
+    intro i
+    have r : a * d.h i * b * star (a * d.h i * b) = 1 := by
+      rw [star_mul, star_mul, show a * d.h i * b * (star b * (star (d.h i) * star a)) =
+        a * (d.h i * (b * star b) * star (d.h i)) * star a by noncomm_ring, hb', mul_one, d.right,
+        mul_one, ha']
+    have e2 : t.τ (a * d.h i * b) = t.τ (d.h i * (b * a)) := by
+      rw [mul_assoc, t.comm, mul_assoc]
+    have e3 : t.τ (a * d.h i * b * (a * d.h i * b)) =
+        t.τ (d.h i * (b * a) * (d.h i * (b * a))) := by
+      rw [show a * d.h i * b * (a * d.h i * b) = a * (d.h i * b * a * d.h i * b) by noncomm_ring,
+        t.comm]
+      congr 1; noncomm_ring
+    rw [t.hs_skew r, e2, e3]; ring
+  have hone : t.hs (b * a) = 3 := by
+    rw [t.hs_unitary_mul hb, Trace.hs, ha, t.one]; rfl
+  have h2 : ∑ i, (t.τ (d.h i * (b * a) * (d.h i * (b * a)))).re = 0 := by
+    rw [← Complex.re_sum, d.sum_two, Complex.zero_re]
+  rw [sum_congr rfl fun i _ => h1 i, sum_sub_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, h2,
+    d.sum_im_sq, hone, sum_const, card_univ, nsmul_eq_mul]
+  ring
+
 /-- **The average of `‖R + k u skew(a h b) v‖²` is at least `16 k² / 3`.** -/
 theorem sum_hs_ge (R u v a b : A) (k : ℝ) (hu : star u * u = 1) (hv : v * star v = 1)
     (ha : star a * a = 1) (ha' : a * star a = 1) (hb : star b * b = 1) (hb' : b * star b = 1) :
@@ -194,31 +221,7 @@ theorem sum_hs_ge (R u v a b : A) (k : ℝ) (hu : star u * u = 1) (hv : v * star
     rw [sum_congr rfl fun i _ => h1 i, sum_add_distrib, sum_sub_distrib, d.sum_re, d.sum_re,
       ← sum_mul, d.sum_im]
     ring
-  -- the square term
-  have hsq : ∑ i, t.hs (t.skew (a * d.h i * b)) = Fintype.card ι * (16 / 3) := by
-    have h1 : ∀ i, t.hs (t.skew (a * d.h i * b)) = 6 -
-        2 * (t.τ (d.h i * (b * a) * (d.h i * (b * a)))).re -
-        4 / 3 * (t.τ (d.h i * (b * a))).im ^ 2 := by
-      intro i
-      have r : a * d.h i * b * star (a * d.h i * b) = 1 := by
-        rw [star_mul, star_mul, show a * d.h i * b * (star b * (star (d.h i) * star a)) =
-          a * (d.h i * (b * star b) * star (d.h i)) * star a by noncomm_ring, hb', mul_one, d.right,
-          mul_one, ha']
-      have e2 : t.τ (a * d.h i * b) = t.τ (d.h i * (b * a)) := by
-        rw [mul_assoc, t.comm, mul_assoc]
-      have e3 : t.τ (a * d.h i * b * (a * d.h i * b)) =
-          t.τ (d.h i * (b * a) * (d.h i * (b * a))) := by
-        rw [show a * d.h i * b * (a * d.h i * b) = a * (d.h i * b * a * d.h i * b) by noncomm_ring,
-          t.comm]
-        congr 1; noncomm_ring
-      rw [t.hs_skew r, e2, e3]; ring
-    have hone : t.hs (b * a) = 3 := by
-      rw [t.hs_unitary_mul hb, Trace.hs, ha, t.one]; rfl
-    have h2 : ∑ i, (t.τ (d.h i * (b * a) * (d.h i * (b * a)))).re = 0 := by
-      rw [← Complex.re_sum, d.sum_two, Complex.zero_re]
-    rw [sum_congr rfl fun i _ => h1 i, sum_sub_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, h2,
-      d.sum_im_sq, hone, sum_const, card_univ, nsmul_eq_mul]
-    ring
+  have hsq := d.sum_hs_skew ha ha' hb hb'
   have h3 : ∀ i, t.hs (u * t.skew (a * d.h i * b) * v) = t.hs (t.skew (a * d.h i * b)) := fun i => by
     rw [t.hs_mul_unitary hv, t.hs_unitary_mul hu]
   rw [sum_congr rfl fun i _ => hexp _, sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum,
