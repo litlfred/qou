@@ -7,9 +7,9 @@
  "traces": 240,
  "all_inside_arb_ball": true,
  "max_dev_over_radius": "0.002886",
- "seconds_arb_qtrace": "1003.1",
- "seconds_rust_incl_serialisation": "260.7",
- "note": "Gate only; the producer is not switched. Python time includes nothing but qtrace itself; Rust time includes building and serialising the blocks.",
+ "seconds_arb_qtrace": "1136.7",
+ "seconds_rust_incl_serialisation": "440.2",
+ "note": "Acceptance gate for the Rust default (owner, 2026-12-03); compares against qtrace_arb. Python time includes nothing but qtrace itself; Rust time includes building and serialising the blocks.",
  "rows": [
   {
    "key": "p:W",
@@ -1931,5 +1931,10 @@
    "dev_over_radius": "3.122e-58",
    "rel_radius": "1.643e-49"
   }
- ]
+ ],
+ "engine": "python",
+ "computedAt": "2026-12-26T16:13:35.424736+00:00",
+ "scriptFile": "mtower_rust_kernel_gate.py",
+ "scriptHash": "f9d4ba0dcefd",
+ "commitSha": "44fb6eb22f3d129d0d3a3034c403bdf3a0254b64"
 }
