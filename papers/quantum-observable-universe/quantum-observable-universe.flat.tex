@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/9ba6f6a34c943f089637b29be22c2f966778932a}{\texttt{9ba6f6a34}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/78a8d06c4089122ffb75cf0b178edc7e99ae8aed}{\texttt{78a8d06c4}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/9ba6f6a34c943f089637b29be22c2f966778932a}{\texttt{9ba6f6a34}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/78a8d06c4089122ffb75cf0b178edc7e99ae8aed}{\texttt{78a8d06c4}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5624,6 +5624,43 @@ On the archimedean side, with $q = e^{\lambda}$ for real $q > 0$, the logarithmi
 
 A block that uses a step names it from this list. In the notation used later, $\hbar_q = \Delta_-$, $c_q = 1/\Delta_+$ and $t_P = 1/\Delta_-$. The Jackson derivative divides by $\Delta_+ x$ and the symmetric $q$-derivative by $h x$.
 \end{definition}
+
+\begin{proposition}[{Growth bounds for the symmetric $q$-integer at real $q$}]
+  \label{prop:quantum-integer-growth-bounds}
+  \blockannot[compiled]{prop:quantum-integer-growth-bounds}{QOU.Optimization.QIntGrowth.qint_ge_n}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds.md}
+  \uses{def:q-step}
+Let $q$ be a real number with $q > 0$, and let $[n]_q =\allowbreak{} \sum_{k=0}^{n-1} q^{\,n-1-2k}$ (the sum of Definition \textbackslash\{\}ref\{def\} with the index reflected, $i = n-1-k$) be the \refterm{symmetric-q-integer}{symmetric $q$-integer} of Definition \textbackslash\{\}ref\{def\}, for $n \in \mathbb{N}$ (so $[0]_q = 0$). Exponents are integers.
+
+\begin{enumerate}
+  \item $n \le [n]_q$ for every $n \in \mathbb{N}$.
+  \item If moreover $q \ge 1$, then $[n]_q \le n\, q^{\,n-1}$ for every $n \in \mathbb{N}$.
+  \item $q^{\,n-1} \le [n]_q$ for every $n \ge 1$.
+  \item Put $V(n) = \sum_{m=1}^{n} [m]_q^2$. Then $\sum_{m=1}^{n} m^2 \le V(n)$ for every $n \in \mathbb{N}$, and $q^{\,2(n-1)} \le V(n)$ for every $n \ge 1$.
+\end{enumerate}
+
+Parts 1 and 2 together give $n \le [n]_q \le n\, q^{\,n-1}$ for $q \ge 1$, so $[n]_q$ equals $n$ up to a factor at most $q^{\,n-1}$; at $q = 1$ both bounds are equalities, so $[n]_1 = n$ by parts 1 and 2. The lower bounds in part 3 and in the second half of part 4 grow exponentially in $n$ when $q > 1$.
+\end{proposition}
+
+\begin{proof}[{Proof: growth bounds for the symmetric $q$-integer at real $q$}]
+  \label{prf:quantum-integer-growth-bounds}
+  \blockannot[drafted]{prf:quantum-integer-growth-bounds}{}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds-proof.md}
+  \uses{prop:quantum-integer-growth-bounds, def:q-step}
+Write $e_k = n - 1 - 2k$ for the exponent of the $k$-th term, so $[n]_q = \sum_{k=0}^{n-1} q^{e_k}$. Every term is positive because $q > 0$. The form of $[n]_q$ in Definition \textbackslash\{\}ref\{def\}, $\sum_{i=0}^{n-1} q^{i} q^{-(n-1-i)}$, is the same sum with $i = n - 1 - k$.
+
+\emph{Part 1} pairs each term with its mirror image. The reflection $k \mapsto n - 1 - k$ permutes $\{0, \ldots, n-1\}$ and sends $e_k$ to $e_{n-1-k} = -e_k$, so the same sum can be written $[n]_q = \sum_k q^{-e_k}$. Adding the two expressions,
+
+\[
+  2\,[n]_q = \sum_{k=0}^{n-1} \bigl( q^{e_k} + q^{-e_k} \bigr).
+\]
+
+For every $x > 0$ one has $x + x^{-1} \ge 2$, because $x + x^{-1} - 2 = (x - 1)^2 / x$ is a square divided by a positive number. Applied to $x = q^{e_k}$, each of the $n$ brackets is at least $2$, so $2[n]_q \ge 2n$. The point is that the symmetric $q$-integer is a sum of reciprocal pairs, and a positive number and its reciprocal always average to at least $1$.
+
+\emph{Part 2} bounds every term by the largest one. For $q \ge 1$ the map $e \mapsto q^{e}$ is non-decreasing on the integers, and $e_k \le n - 1$ for every $k \ge 0$. Hence each of the $n$ terms is at most $q^{\,n-1}$, and the sum is at most $n\, q^{\,n-1}$.
+
+\emph{Part 3} keeps only the largest term. For $n \ge 1$ the index $k = 0$ occurs, with exponent $e_0 = n - 1$, and every other term is positive, so $[n]_q \ge q^{\,n-1}$.
+
+\emph{Part 4} passes these bounds through squaring, which preserves inequalities between non-negative reals. By part 1, $0 \le m \le [m]_q$, so $m^2 \le [m]_q^2$ for each $m = 1, \ldots, n$, and summing gives the first bound. For the second, all summands of $V(n)$ are squares and hence non-negative, so $V(n)$ is at least its last summand $[n]_q^2$. By part 3, $0 < q^{\,n-1} \le [n]_q$, so $[n]_q^2 \ge\allowbreak{} (q^{\,n-1})^2 =\allowbreak{} q^{\,2(n-1)}$.
+\end{proof}
 
 \section{Jet orders}
 \label{sec:vacuum-jet-orders}
@@ -28068,6 +28105,128 @@ Thurston's hyperbolisation together with Mostow rigidity; it is cited. That $\Ga
 knot group is proved: \hyperref[prop:ideal-gluing-presentation]{Riley's representation is injective}.
 \end{proposition}
 
+\begin{proposition}[{The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it}]
+  \label{prop:m004-angle-structure-symmetric-optimum}
+  \blockannot[compiled]{prop:m004-angle-structure-symmetric-optimum}{QOU.Knot.M004AngleStructure.fixed_iff_line}{quantum-observable-universe/q-geometry/m004-angle-structure-symmetric-optimum.md}
+Write a point of $\mathbb{R}^6$ as $x =\allowbreak{} (\alpha_1, \beta_1, \gamma_1, \alpha_2, \beta_2, \gamma_2)$, the three dihedral angles of each of the two ideal tetrahedra of the standard two-tetrahedron triangulation of the figure-eight knot complement (census manifold $\mathrm{m004}$) \cite{thurston1978}, with SnapPy's labelling of the angles, measured in units of $\pi$. Let $A \subset \mathbb{R}^6$ be the affine set cut out by the two tetrahedron equations and the two edge equations
+
+\[
+  \alpha_1 + \beta_1 + \gamma_1 = 1, \qquad \alpha_2 + \beta_2 + \gamma_2 = 1, \qquad
+  2\alpha_1 + \beta_1 + \alpha_2 + 2\gamma_2 = 2, \qquad \beta_1 + 2\gamma_1 + \alpha_2 + 2\beta_2 = 2,
+\]
+so that the angle-structure polytope is $A \cap (0,\infty)^6$ \cite{rivin1994, futer-gueritaud-angled, garoufalidis2012}. Let $\sigma, \tau \colon \mathbb{R}^6 \to\allowbreak{} \mathbb{R}^6$ be the coordinate permutations
+
+\[
+  \sigma(x) = (\gamma_1, \beta_1, \alpha_1, \alpha_2, \gamma_2, \beta_2), \qquad
+  \tau(x) = (\beta_2, \alpha_2, \gamma_2, \beta_1, \alpha_1, \gamma_1).
+\]
+
+\begin{enumerate}
+  \item \emph{(Symmetry.)} If $x \in A$ then $\sigma(x) \in A$ and $\tau(x) \in A$. If every coordinate of $x$ is positive, so is every coordinate of $\sigma(x)$ and of $\tau(x)$.
+  \item \emph{(The fixed set is a line.)} For $x \in A$, the conditions $\sigma(x) = x$ and $\tau(x) = x$ hold together if and only if
+\end{enumerate}
+
+\[
+  x = (t,\; 1 - 2t,\; t,\; 1 - 2t,\; t,\; t) \qquad \text{with } t = \alpha_1 .
+\]
+
+Conversely, for every $t \in \mathbb{R}$ this point lies in $A$, and all its coordinates are positive if and only if $0 < t < 1/2$.
+3. \emph{(The regular point on the line.)} Put $m(t) = \min(t,\, 1 - 2t)$. Then $m(1/3) = 1/3$, $m(t) \le m(1/3)$ for every $t \in \mathbb{R}$, and $m(t) < m(1/3)$ for every $t \ne 1/3$.
+
+The regular point $(1/3, \ldots, 1/3)$, two regular ideal tetrahedra, is the point $t = 1/3$ of the line: it lies in $A$, has positive coordinates and is fixed by $\sigma$ and $\tau$.
+
+Since every coordinate of a point on the line is $t$ or $1 - 2t$, its smallest angle is $m(t)$. As an immediate consequence of parts 2 and 3, among the points of $A$ fixed by $\sigma$ and $\tau$, the regular point is the unique one whose smallest angle is largest. The symmetry alone does not single out a point, because its fixed set in $A$ is one-dimensional; the max-min objective picks the point on that line. A direct check shows that $\sigma$ and $\tau$ are commuting involutions, so they generate a group of order $4$. The edge equations add up to twice the sum of the tetrahedron equations, and the two tetrahedron equations together with the first edge equation are linearly independent, so $A$ is a $3$-dimensional affine subspace. Nothing is claimed here about optimality on the whole polytope, or about the volume functional.
+\end{proposition}
+
+\begin{proof}[{Proof: the figure-eight angle-structure polytope, its fixed line and the regular point}]
+  \label{prf:m004-angle-structure-symmetric-optimum}
+  \blockannot[drafted]{prf:m004-angle-structure-symmetric-optimum}{}{quantum-observable-universe/q-geometry/m004-angle-structure-symmetric-optimum-proof.md}
+  \uses{prop:m004-angle-structure-symmetric-optimum}
+Every step is linear algebra on four explicit equations; the work is to see which equation goes where.
+
+\emph{Part 1.} A coordinate permutation preserves $A$ when it permutes the four defining equations among themselves. The map $\sigma$ exchanges $\alpha_1$ with $\gamma_1$ and $\beta_2$ with $\gamma_2$. Each of these swaps stays inside one tetrahedron, so the two tetrahedron sums are unchanged. Substituting $\sigma(x)$ into the first edge equation gives $2\gamma_1 +\allowbreak{} \beta_1 +\allowbreak{} \alpha_2 +\allowbreak{} 2\beta_2$, which is the left side of the second edge equation for $x$, and symmetrically the second becomes the first. So $\sigma$ exchanges the two edge equations, and $\sigma(x) \in A$ whenever $x \in A$. The map $\tau$ sends the angles of the first tetrahedron to angles of the second and back: the first tetrahedron sum of $\tau(x)$ is $\beta_2 + \alpha_2 + \gamma_2$, the second tetrahedron sum of $x$. Its first edge equation becomes $2\beta_2 +\allowbreak{} \alpha_2 +\allowbreak{} \beta_1 +\allowbreak{} 2\gamma_1$, the second edge equation of $x$, and its second becomes $\alpha_2 +\allowbreak{} 2\gamma_2 +\allowbreak{} \beta_1 +\allowbreak{} 2\alpha_1$, the first. So $\tau$ exchanges both the tetrahedron equations and the edge equations, and again preserves $A$. Positivity of all coordinates is a condition on the set of coordinate values, which a permutation does not change.
+
+\emph{Part 2.} Writing out $\sigma(x) = x$ and $\tau(x) = x$ coordinate by coordinate gives $\gamma_1 = \alpha_1$ and $\gamma_2 = \beta_2$ from $\sigma$, and $\beta_2 = \alpha_1$, $\alpha_2 = \beta_1$, $\gamma_2 = \gamma_1$ from $\tau$ (the other equations of $\tau$ repeat these). Put $t = \alpha_1$. Then $\gamma_1 = t$, $\beta_2 = t$ and $\gamma_2 = \gamma_1 = t$. The first tetrahedron equation gives $\beta_1 = 1 - 2t$, and $\alpha_2 = \beta_1 = 1 - 2t$. So a fixed point of $A$ has the stated form. Only the first tetrahedron equation was used: once the symmetry has tied the coordinates together, the remaining three equations of $A$ impose nothing more. That is why the fixed set is a whole line rather than a point.
+
+Conversely, if $x = (t, 1-2t, t, 1-2t, t, t)$ then $\gamma_1 = t = \alpha_1$, $\gamma_2 = t = \beta_2$, $\beta_2 = t = \alpha_1$, $\alpha_2 = 1 - 2t = \beta_1$ and $\gamma_2 = t = \gamma_1$, so both permutations fix $x$. Such a point lies in $A$ for every $t$, since each defining equation becomes a polynomial identity in $t$: $t + (1-2t) + t = 1$ for the first tetrahedron, and $(1-2t)+t+t=1$ for the second, $2t + (1-2t) + (1-2t) + 2t = 2$, and $(1-2t) + 2t + (1-2t) + 2t = 2$. Its coordinates are $t$ (four times) and $1 - 2t$ (twice), so they are all positive exactly when $t > 0$ and $1 - 2t > 0$, that is $0 < t < 1/2$.
+
+\emph{Part 3.} Clearly $m(1/3) = \min(1/3, 1/3) = 1/3$. Let $t \ne 1/3$. If $t < 1/3$, then $m(t) \le t < 1/3$. If $t > 1/3$, then $1 - 2t < 1/3$, and $m(t) \le 1 - 2t < 1/3$. Either way $m(t) < 1/3 = m(1/3)$, and with the case $t = 1/3$ this gives $m(t) \le m(1/3)$ for all $t$. The two arguments use the two terms of the minimum: below $1/3$ the term $t$ is too small, above it the term $1 - 2t$ is.
+
+Finally, the regular point is $t = 1/3$ on the line, so by part 2 it lies in $A$ and is fixed by both permutations, and it is positive because $0 < 1/3 < 1/2$.
+\end{proof}
+
+\begin{proposition}[{The Borromean-rings angle-structure system: three coordinate symmetries with a unique fixed feasible point, angles $(1/4, 1/4, 1/2)$ in every tetrahedron}]
+  \label{prop:l6a4-angle-structure-symmetric-point}
+  \blockannot[compiled]{prop:l6a4-angle-structure-symmetric-point}{QOU.Knot.L6a4AngleStructure.symmetric_point_exists_unique}{quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point.md}
+Let $x =\allowbreak{} (x_0, \ldots, x_{23}) \in \mathbb{R}^{24}$ be the dihedral angles, in units of $\pi$, of the ideal tetrahedra of SnapPy's eight-tetrahedron triangulation of the complement of the Borromean rings (the link $L6a4$), whose gluing equations are given below, tetrahedron $k$ carrying $x_{3k}, x_{3k+1}, x_{3k+2}$. Let $A \subset \mathbb{R}^{24}$ be the affine set cut out by the eight tetrahedron equations $x_{3k} + x_{3k+1} + x_{3k+2} = 1$ $(0 \le k \le 7)$ and the eight edge equations
+
+\[
+\begin{aligned}
+  x_0 + x_1 + x_3 + x_5 + x_6 + x_{11} + x_{15} + x_{19} &= 2, &\qquad x_2 + x_4 + x_{13} + x_{23} &= 2,\\
+  x_1 + x_5 + x_6 + x_8 + x_{14} + x_{15} + x_{16} + x_{22} &= 2, & x_2 + x_7 + x_{10} + x_{13} &= 2,\\
+  x_0 + x_3 + x_9 + x_{11} + x_{12} + x_{18} + x_{19} + x_{21} &= 2, & x_4 + x_{17} + x_{20} + x_{23} &= 2,\\
+  x_8 + x_9 + x_{12} + x_{14} + x_{16} + x_{18} + x_{21} + x_{22} &= 2, & x_7 + x_{10} + x_{17} + x_{20} &= 2 .
+\end{aligned}
+\]
+
+Let $\sigma_0, \sigma_1, \sigma_2$ be the permutations of $\{0, \ldots, 23\}$
+
+\[
+\begin{aligned}
+  \sigma_0 &= (0\,1)(3\,5)(6\,11)(7\,10)(8\,9)(12\,14)(15\,19)(16\,18)(17\,20)(21\,22),\\
+  \sigma_1 &= (0\,3)(1\,5)(2\,4)(6\,15)(7\,17)(8\,16)(9\,18)(10\,20)(11\,19)(12\,21)(13\,23)(14\,22),\\
+  \sigma_2 &= (0\,6\,14\,9)(1\,8\,12\,11)(2\,7\,13\,10)(3\,15\,22\,18)(4\,17\,23\,20)(5\,16\,21\,19),
+\end{aligned}
+\]
+acting on points by $(x \circ \sigma_k)_i =\allowbreak{} x_{\sigma_k(i)}$. Call $x$ \emph{fixed} if $x \circ \sigma_k = x$ for $k = 0, 1, 2$. Let
+
+\[
+  O_A = \{0, 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 16, 18, 19, 21, 22\}, \qquad
+  O_B = \{2, 4, 7, 10, 13, 17, 20, 23\},
+\]
+and let $P \in \mathbb{R}^{24}$ have $P_i = 1/2$ for $i \in O_B$ and $P_i = 1/4$ for $i \in O_A$.
+
+\begin{enumerate}
+  \item \emph{(Symmetry.)} If $x \in A$, then $x \circ \sigma_k \in A$ for $k = 0, 1, 2$.
+  \item \emph{(Orbit constancy.)} If $x$ is fixed, then $x_i = x_0$ for every $i \in O_A$ and $x_i = x_2$ for every $i \in O_B$.
+  \item \emph{(Uniqueness.)} If $x \in A$ is fixed, then $x_0 = 1/4$ and $x_2 = 1/2$.
+  \item \emph{(Existence.)} $P \in A$, and $P$ is fixed.
+\end{enumerate}
+
+By parts 2 and 3, a fixed point of $A$ equals $P$; with part 4, $P$ is the unique fixed point of $A$. Its coordinates are positive, so it lies in the angle-structure polytope $A \cap (0,\infty)^{24}$ \cite{rivin1994, futer-gueritaud-angled, garoufalidis2012}. Each tetrahedron carries two coordinates from $O_A$ and one from $O_B$, so at $P$ every tetrahedron has angles $(\pi/4, \pi/4, \pi/2)$, the shape of the four tetrahedra into which a regular ideal octahedron is cut around one of its diagonals \cite{thurston1978}. A separate finite computation shows that $\sigma_0, \sigma_1, \sigma_2$ generate a group of order $16$ whose orbits on $\{0, \ldots, 23\}$ are exactly $O_A$ and $O_B$; this is not used in the proof. Nothing is claimed here about the other points of the polytope or about the volume functional.
+\end{proposition}
+
+\begin{proof}[{Proof: the unique symmetric point of the Borromean-rings angle-structure system}]
+  \label{prf:l6a4-angle-structure-symmetric-point}
+  \blockannot[drafted]{prf:l6a4-angle-structure-symmetric-point}{}{quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point-proof.md}
+  \uses{prop:l6a4-angle-structure-symmetric-point}
+The symmetry first forces a fixed point to take only two values, one on $O_A$ and one on $O_B$. The sixteen equations then collapse to three, and two of them already determine both values.
+
+\emph{Part 1.} Substituting $x \circ \sigma_k$ into a defining equation of $A$ replaces each $x_i$ by $x_{\sigma_k(i)}$. For each generator, the image of the index set of every tetrahedron equation is the index set of another tetrahedron equation, and likewise for the edge equations; for instance $\sigma_0$ maps $\{6, 7, 8\}$ to $\{11, 10, 9\}$ and the edge $\{2, 4, 13, 23\}$ to itself. Since the right-hand sides agree within each family ($1$ for tetrahedra, $2$ for edges), each equation for $x \circ \sigma_k$ is one of the equations for $x$. So $x \circ \sigma_k \in A$ whenever $x \in A$. In the Lean proof the equations are written out and each is closed by linear arithmetic.
+
+\emph{Part 2.} If $x$ is fixed, then $x_{\sigma_k(i)} = x_i$ for every index $i$ and generator $k$, so $x$ is constant along every step $i \mapsto \sigma_k(i)$. It suffices to reach every index of $O_A$ from $0$, and every index of $O_B$ from $2$, by such steps. For $O_A$:
+
+\[
+\begin{gathered}
+  0 \xrightarrow{\sigma_0} 1,\quad 0 \xrightarrow{\sigma_1} 3,\quad 0 \xrightarrow{\sigma_2} 6,\quad
+  1 \xrightarrow{\sigma_1} 5,\quad 1 \xrightarrow{\sigma_2} 8,\quad 6 \xrightarrow{\sigma_0} 11,\quad 6 \xrightarrow{\sigma_2} 14,\quad 3 \xrightarrow{\sigma_2} 15,\\
+  8 \xrightarrow{\sigma_0} 9,\quad 8 \xrightarrow{\sigma_2} 12,\quad 5 \xrightarrow{\sigma_2} 16,\quad 15 \xrightarrow{\sigma_0} 19,\quad 15 \xrightarrow{\sigma_2} 22,\quad 16 \xrightarrow{\sigma_0} 18,\quad 16 \xrightarrow{\sigma_2} 21 .
+\end{gathered}
+\]
+
+For $O_B$:
+
+\[
+  2 \xrightarrow{\sigma_1} 4,\quad 2 \xrightarrow{\sigma_2} 7,\quad 7 \xrightarrow{\sigma_0} 10,\quad 7 \xrightarrow{\sigma_2} 13,\quad 4 \xrightarrow{\sigma_2} 17,\quad 17 \xrightarrow{\sigma_0} 20,\quad 17 \xrightarrow{\sigma_2} 23 .
+\]
+
+Each arrow is read off the cycle decomposition, and following the arrows back to $0$ or $2$ gives the claim.
+
+\emph{Part 3.} Let $x \in A$ be fixed, and put $a = x_0$, $b = x_2$. By part 2 every coordinate indexed by $O_A$ equals $a$ and every coordinate indexed by $O_B$ equals $b$. Every index in the first edge equation lies in $O_A$, so that equation reads $8a = 2$ and $a = 1/4$. Every index in the second edge equation $x_2 + x_4 + x_{13} + x_{23} = 2$ lies in $O_B$, so it reads $4b = 2$ and $b = 1/2$. The other equations add nothing new: the remaining long edge equations also read $8a = 2$, the remaining short ones $4b = 2$, and each tetrahedron equation reads $2a + b = 1$, since each tetrahedron has two indices in $O_A$ and one in $O_B$. So the system is overdetermined, and the value $2 \cdot \tfrac14 + \tfrac12 = 1$ shows it is consistent at the fixed point.
+
+\emph{Part 4.} By the count just made, $P$ satisfies every tetrahedron equation, since $\tfrac14 + \tfrac14 + \tfrac12 = 1$, every long edge equation, since $8 \cdot \tfrac14 = 2$, and every short one, since $4 \cdot \tfrac12 = 2$. Each generator maps $O_A$ to $O_A$ and $O_B$ to $O_B$, as the cycle decompositions show: no cycle mixes the two sets. Since $P$ is constant on each set, $P_{\sigma_k(i)} = P_i$ for every $i$ and $k$. In the Lean proof this is checked index by index.
+\end{proof}
+
 \begin{proposition}[{The $5_2$ volume constant $3\,D(y_1)$: angle and dilogarithm forms, a three-tetrahedron triangulation, and edge equations equal to the saddle cubic}]
   \label{prop:five-two-volume-constant}
   \blockannot[compiled]{prop:five-two-volume-constant}{QOU.Knot.FiveTwoVolume.VOL_5_2_two_forms}{quantum-observable-universe/q-geometry/five-two-volume-constant.md}
@@ -36091,6 +36250,44 @@ pairing, so a finite distance requires every state pair under consideration to a
 on the radical. A pair that separates a radical direction has infinite distance, so
 the distance can be finite on the whole state space only after the radical is
 quotiented away, which is the repair the corollary names. ∎
+\end{proof}
+
+\begin{proposition}[{The distance read off a Gram matrix is the Euclidean distance of the realising vectors}]
+  \label{prop:gram-distance-euclidean}
+  \blockannot[compiled]{prop:gram-distance-euclidean}{QOU.Optimization.GramNearness.gramDistSq_eq}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean.md}
+  \uses{prop:gram-degeneracy-blocks-connes}
+Let $V$ be a real inner product space, let $I$ be a set, and let $(v_i)_{i \in I}$ be a family in $V$. Write $G_{ij} = \langle v_i, v_j \rangle$ for its Gram matrix, and put
+
+\[
+  \delta^2(i, j) = G_{ii} + G_{jj} - 2\, G_{ij}, \qquad d(i, j) = \lVert v_i - v_j \rVert .
+\]
+
+\begin{enumerate}
+  \item $\delta^2(i, j) =\allowbreak{} \lVert v_i -\allowbreak{} v_j \rVert^2$ for all $i, j \in I$. In particular $\delta^2(i, j) \ge 0$.
+  \item $d(i, j) \ge 0$ (immediate, $d$ being a norm) and $d(i, j)^2 = \delta^2(i, j)$.
+  \item $d$ is a pseudometric on $I$: $d(i, i) = 0$, $d(i, j) = d(j, i)$, and $d(i, k) \le d(i, j) + d(j, k)$.
+  \item $d(i, j) = 0$ if and only if $v_i = v_j$.
+\end{enumerate}
+
+By part 2, $d(i, j)$ is the non-negative square root of the expression $G_{ii} + G_{jj} - 2G_{ij}$ computed from the Gram matrix alone; it is unique because a non-negative real number has only one non-negative square root, an immediate consequence. The statement starts from the vectors; that every real positive semidefinite matrix is the Gram matrix of some family of vectors is the standard spectral factorisation and is not part of this proposition. Part 4 says $d$ separates two indices exactly when their vectors differ; this is why a degenerate Gram form must be quotiented by its radical (compare Proposition \textbackslash\{\}ref\{prop\}).
+\end{proposition}
+
+\begin{proof}[{Proof: the distance read off a Gram matrix is the Euclidean distance of the realising vectors}]
+  \label{prf:gram-distance-euclidean}
+  \blockannot[drafted]{prf:gram-distance-euclidean}{}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean-proof.md}
+  \uses{prop:gram-distance-euclidean}
+\emph{Part 1} is the expansion of a squared norm. Expanding the inner product of $v_i - v_j$ with itself by bilinearity and symmetry,
+
+\[
+  \lVert v_i - v_j \rVert^2 = \langle v_i, v_i \rangle - 2\langle v_i, v_j \rangle + \langle v_j, v_j \rangle = G_{ii} + G_{jj} - 2G_{ij} = \delta^2(i, j),
+\]
+where $\langle v, v \rangle =\allowbreak{} \lVert v \rVert^2$ identifies the diagonal entries of the Gram matrix with squared norms. A square is non-negative, so $\delta^2(i, j) \ge 0$.
+
+\emph{Part 2.} A norm is non-negative, and $d(i, j)^2 =\allowbreak{} \lVert v_i -\allowbreak{} v_j \rVert^2 =\allowbreak{} \delta^2(i, j)$ by part 1.
+
+\emph{Part 3.} Since $d$ is the distance $\lVert v - w \rVert$ of the normed space $V$ evaluated at $v = v_i$, $w = v_j$, it inherits the axioms of that metric. $d(i, i) = \lVert 0 \rVert = 0$. Symmetry holds because $v_j - v_i = -(v_i - v_j)$ and $\lVert -u \rVert = \lVert u \rVert$. For the triangle inequality, write $v_i -\allowbreak{} v_k =\allowbreak{} (v_i -\allowbreak{} v_j) +\allowbreak{} (v_j -\allowbreak{} v_k)$ and apply the triangle inequality of the norm.
+
+\emph{Part 4.} A norm vanishes only at the zero vector, so $d(i, j) = 0$ if and only if $v_i - v_j = 0$, that is $v_i = v_j$. As an immediate consequence, the pseudometric $d$ is a metric on $I$ exactly when $i \mapsto v_i$ is injective.
 \end{proof}
 
 \begin{algorithmblock}[{Involution-Twisted $\ast$-Gram Radical Projection and Nakayama-Twisted Frobenius Verification ($\mathcal{L}_0\text{--}\mathcal{L}_1$)}]
@@ -50686,6 +50883,39 @@ so five-nucleon and eight-nucleon graphs gain zero bonds over ${}^4\mathrm{He} +
 \emph{For (2), summing $n_{\mathrm{chain}}(A_i) = A_i - 1$ over any list of $r$ fragments with $A_i \ge 1$ yields $(\sum_{i=1}^r A_i) - r$; subtracting reactant from product sums when $\sum \mathrm{reac} =\allowbreak{} \sum \mathrm{prod}$ cancels the mass-number totals and leaves $\vert \mathrm{reac}\vert -\allowbreak{} \vert \mathrm{prod}\vert$, which vanishes when $\vert \mathrm{reac}\vert =\allowbreak{} \vert \mathrm{prod}\vert =\allowbreak{} 2$.}
 
 \emph{For (3), direct evaluation of $n_{\mathrm{Tait}}(A) =\allowbreak{} \min\!\bigl(A(A-\allowbreak{}1)/2,\, 3\lfloor A/2\rfloor\bigr)$ gives $n_{\mathrm{Tait}}(1) = 0$, $n_{\mathrm{Tait}}(2) = 1$, $n_{\mathrm{Tait}}(3) = 3$, $n_{\mathrm{Tait}}(4) = 6$, $n_{\mathrm{Tait}}(5) = 6$, $n_{\mathrm{Tait}}(6) = 9$, $n_{\mathrm{Tait}}(8) = 12$, and $n_{\mathrm{Tait}}(12) = 18$, from which all stated identities follow.}
+\end{proof}
+
+\begin{proposition}[{The Tait bond cap bounds every properly three-edge-coloured simple graph}]
+  \label{prop:tait-cap-upper-bound}
+  \blockannot[compiled]{prop:tait-cap-upper-bound}{ToricConicOpt.TaitCapBound.card_le_nTait}{quantum-observable-universe/knots-particles-confinement/tait-cap-upper-bound.md}
+  \uses{prop:collision-fusion-bond-gaps}
+Let $A \in \mathbb{N}$ and let $n_{\mathrm{Tait}}(A) =\allowbreak{} \min\bigl(\binom{A}{2},\, 3\lfloor A/2 \rfloor\bigr)$ be the bond cap of Proposition \textbackslash\{\}ref\{prop\}. Let $E$ be a set of two-element subsets of $\{0, \ldots, A-1\}$, that is, the edge set of a simple graph on $A$ vertices, and let $c : E \to \{0, 1, 2\}$ be a \emph{proper} colouring: two distinct edges of the same colour share no vertex.
+
+\begin{enumerate}
+  \item \emph{(Upper bound.)} $\vert E\vert \le\allowbreak{} n_{\mathrm{Tait}}(A)$. More precisely, each colour class has at most $\lfloor A/2 \rfloor$ edges, so $\vert E\vert \le\allowbreak{} 3\lfloor A/2 \rfloor$, and independently $\vert E\vert  \le \binom{A}{2}$.
+  \item \emph{(Attainment at small sizes.)} For $A \in \{4, 5, 6, 8, 12\}$ there is a properly $3$-edge-coloured simple graph on $A$ vertices with exactly $n_{\mathrm{Tait}}(A)$ edges, namely $6, 6, 9, 12, 18$ edges respectively.
+\end{enumerate}
+
+The witnesses in part 2 are the complete graph $K_4$ split into its three perfect matchings; $K_4$ with one isolated vertex added for $A = 5$; and, for $A = 2m$ with $m = 3, 4, 6$, the bipartite graph on vertices $a_0, \ldots, a_{m-1}, b_0, \ldots, b_{m-1}$ with edges $a_i b_{i+k \bmod m}$ for $k = 0, 1, 2$, coloured by $k$. Attainment for other values of $A$ is not part of this statement.
+\end{proposition}
+
+\begin{proof}[{Proof: the Tait bond cap bounds every properly three-edge-coloured simple graph}]
+  \label{prf:tait-cap-upper-bound}
+  \blockannot[drafted]{prf:tait-cap-upper-bound}{}{quantum-observable-universe/knots-particles-confinement/tait-cap-upper-bound-proof.md}
+  \uses{prop:tait-cap-upper-bound, prop:collision-fusion-bond-gaps}
+\emph{Part 1.} The bound is the minimum of two separate bounds, so it suffices to prove each.
+
+The colour bound rests on one counting fact: a \emph{matching}, a set $M$ of pairwise disjoint two-element subsets of an $A$-element set, has $2\vert M\vert  \le A$. Indeed the edges of $M$ are disjoint, so their union has exactly $2\vert M\vert $ elements, and that union sits inside the vertex set, which has $A$ elements. Since $\vert M\vert $ is an integer, $2\vert M\vert  \le A$ is the same as $\vert M\vert \le\allowbreak{} \lfloor A/2 \rfloor$.
+
+Properness says exactly that each colour class $E_k = \{ e \in E : c(e) = k \}$ is a matching: two distinct edges with the same colour are disjoint. The three classes partition $E$, so
+
+\[
+  |E| = |E_0| + |E_1| + |E_2| \le 3\lfloor A/2 \rfloor .
+\]
+
+The pair bound uses only that every edge is a two-element subset of the vertex set: $E$ is contained in the set of all such subsets, which has $\binom{A}{2}$ elements. Combining the two bounds gives $\vert E\vert \le\allowbreak{} \min\bigl(\binom{A}{2}, 3\lfloor A/2 \rfloor\bigr) =\allowbreak{} n_{\mathrm{Tait}}(A)$.
+
+\emph{Part 2} is a direct check of the finite witnesses. In $K_4$ on $\{0,1,2,3\}$ the three perfect matchings $\{01, 23\}$, $\{02, 13\}$, $\{03, 12\}$ are disjoint, cover all $\binom{4}{2} = 6$ edges, and colouring each edge by its matching is proper because each colour class is one of the three perfect matchings, so two distinct edges of the same colour are disjoint. Adding an isolated vertex changes neither the edges nor the colouring, and $n_{\mathrm{Tait}}(5) =\allowbreak{} \min(10, 6) =\allowbreak{} 6$. For the bipartite circulant on $2m$ vertices, the edges of colour $k$ are $a_i b_{i+k}$, $i = 0, \ldots, m-1$; as $i$ runs over $\mathbb{Z}/m$ so does $i + k$, so each colour class is a perfect matching. For $m \ge 3$ the shifts $k = 0, 1, 2$ are distinct modulo $m$, so the classes are disjoint and there are $3m$ edges in all, which equals $3\lfloor 2m/2 \rfloor =\allowbreak{} n_{\mathrm{Tait}}(2m)$ because $\binom{2m}{2} = m(2m-1) \ge 3m$ for $m \ge 2$. The formal proof confirms each of the five witnesses by exhaustive evaluation.
 \end{proof}
 
 \section{The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals}
@@ -67470,6 +67700,43 @@ Complementary slackness then follows: a constraint with positive shadow price $y
 
 The hypothesis holds exactly when the program is feasible and its objective is bounded below on the feasible set. In one direction, a dual-feasible point bounds the objective from below by weak duality. In the other, ask at once for a primal point and a dual point whose objectives satisfy the inequality opposite to weak duality; this is a single system of linear inequalities. If it had no solution, Farkas' lemma would give a non-negative certificate, and that certificate would contradict either the feasibility of the program or its lower bound \cite[\S 7.4]{schrijver1986theory}. A result stated under this hypothesis therefore holds for every feasible program whose objective is bounded below.
 \end{definition}
+
+\begin{proposition}[{An operator-selection LP has a zero-gap optimal pair exactly when it is feasible and bounded below}]
+  \label{prop:lp-duality-hypothesis-iff-bounded}
+  \blockannot[compiled]{prop:lp-duality-hypothesis-iff-bounded}{QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff}{quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-iff-bounded.md}
+  \uses{def:lp-duality-hypothesis-class, prop:lp-weak-duality-ordered-ring}
+\begin{enumerate}
+  \item Let $\kappa, \iota$ be finite sets, $A \in \mathbb{R}^{\kappa \times \iota}$, $a \in \mathbb{R}^{\kappa}$ and $c \in \mathbb{R}^{\iota}$. If the system $Ax = a$, $x \ge 0$ has a solution and $c^{\top} x$ is bounded below on its solutions, then there are a solution $x$ and a vector $\lambda \in \mathbb{R}^{\kappa}$ with $\lambda^{\top} A \le c$ and $a^{\top} \lambda = c^{\top} x$.
+  \item An operator-selection LP indexed by a finite set $\Lambda$, with objective $t \in \mathbb{R}^{\Lambda}$, Gram matrix $G \in \mathbb{R}^{\Lambda \times \Lambda}$, net target $n_{\mathrm{target}} \in \mathbb{R}$ and box bound $M \in \mathbb{R}$, that is
+\end{enumerate}
+
+\[
+  \min\; \sum_i t_i x_i \quad\text{subject to}\quad \sum_i x_i = n_{\mathrm{target}}, \quad G x \ge 0, \quad x_i \ge -M ,
+\]
+with dual variables $y_0$ (free), $y \ge 0$, $w \ge 0$, dual constraints $y_0 + (G^{\top} y)_j + w_j = t_j$ and dual objective $n_{\mathrm{target}}\, y_0 -\allowbreak{} M \sum_i w_i$, satisfies the \refterm{lp-duality-hypothesis-class}{finite LP-duality hypothesis} if and only if it is feasible and its objective is bounded below on the feasible set.
+
+Part 1 is strong duality with attainment: no optimum has to be found first, because the optimal pair comes out of one system of inequalities. Part 2 says that a result proved under the finite LP-duality hypothesis applies to every operator-selection program that has a finite optimum, and to no other.
+\end{proposition}
+
+\begin{proof}[{Proof: the finite LP-duality hypothesis holds exactly for feasible, bounded operator-selection LPs}]
+  \label{prf:lp-duality-hypothesis-iff-bounded}
+  \blockannot[drafted]{prf:lp-duality-hypothesis-iff-bounded}{}{quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-iff-bounded-proof.md}
+  \uses{prop:lp-duality-hypothesis-iff-bounded, prop:lp-weak-duality-ordered-ring, prop:lp-strong-duality}
+\emph{Part 1.} Ask for the primal point and the dual point at once, in the unknowns $(x, \lambda)$:
+
+\[
+  A x = a, \qquad x \ge 0, \qquad \lambda^{\top} A \le c, \qquad c^{\top} x \le a^{\top} \lambda .
+\]
+
+A solution is what part 1 claims, because weak duality (Proposition \textbackslash\{\}ref\{prop\}) turns the last inequality into an equality. Write the system as $B u \le d$, with each equation as two inequalities. If it had no solution, Farkas' lemma for systems of inequalities, proved from the closedness of finitely generated cones as in the proof of Proposition \textbackslash\{\}ref\{prop\}, would give non-negative multipliers $z$ with $z^{\top} B = 0$ and $z^{\top} d < 0$. Collect them as $\mu^{\pm} \in \mathbb{R}^{\kappa}$ for the two halves of $Ax = a$, $\nu \in \mathbb{R}^{\iota}$ for $x \ge 0$, $\rho \in \mathbb{R}^{\iota}$ for $\lambda^{\top} A \le c$, and $\theta \ge 0$ for the last row. With $\mu = \mu^+ - \mu^-$, the condition $z^{\top} B = 0$ says, in the $x$-coordinates and the $\lambda$-coordinates,
+
+\[
+  A^{\top} \mu - \nu + \theta\, c = 0, \qquad A \rho - \theta\, a = 0 ,
+\]
+and $z^{\top} d < 0$ says $a^{\top} \mu + c^{\top} \rho < 0$. If $\theta > 0$, pair the two identities: $\mu^{\top} A \rho$ equals both $\theta\, a^{\top} \mu$ and $\nu^{\top} \rho -\allowbreak{} \theta\, c^{\top} \rho$, so $\theta\,(a^{\top} \mu +\allowbreak{} c^{\top} \rho) =\allowbreak{} \nu^{\top} \rho \ge\allowbreak{} 0$, a contradiction. If $\theta = 0$, then $A \rho = 0$ with $\rho \ge 0$, and $A^{\top}\mu = \nu \ge 0$. Take a feasible $x_0$. Then $c^{\top}\rho <\allowbreak{} -a^{\top} \mu =\allowbreak{} -\mu^{\top} A x_0 =\allowbreak{} -\nu^{\top} x_0 \le\allowbreak{} 0$, so the feasible ray $x_0 + r \rho$, $r \ge 0$, has objective $c^{\top} x_0 +\allowbreak{} r\, c^{\top} \rho \to\allowbreak{} -\infty$, against the lower bound. Either way the certificate cannot exist, so the system has a solution.
+
+\emph{Part 2.} If the hypothesis holds, its primal point shows feasibility and the dual objective of its dual point is a lower bound for the primal objective, by weak duality for this program: for primal-feasible $x$ and dual-feasible $(y_0, y, w)$, the difference of objectives is $\sum_i y_i (Gx)_i +\allowbreak{} \sum_j w_j (x_j +\allowbreak{} M) \ge\allowbreak{} 0$. Conversely, bring a feasible, bounded program to standard form with the shift $z = x + M\mathbf{1}$ and the slack $s = Gx$. The unknowns are $(z, s) \ge 0$; the rows are the net constraint $\sum_j z_j =\allowbreak{} n_{\mathrm{target}} +\allowbreak{} \vert \Lambda\vert M$ and the rows $G z - s = M\, G \mathbf{1}$; the objective is $t^{\top} z$, which differs from $t^{\top} x$ by the constant $M \sum_j t_j$. The shift preserves feasibility and the lower bound, so part 1 gives a primal point and a standard-form dual point $(y_0, y)$ with equal objectives. The dual constraints on the $s$-columns read $-y_i \le 0$, so $y \ge 0$; on the $z$-columns they read $y_0 + (G^{\top} y)_j \le t_j$, and the slack $w_j =\allowbreak{} t_j -\allowbreak{} y_0 -\allowbreak{} (G^{\top} y)_j \ge\allowbreak{} 0$ completes a dual-feasible $(y_0, y, w)$ of the operator-selection program. Translating the objectives back with $\sum_j t_j =\allowbreak{} \vert \Lambda\vert \, y_0 +\allowbreak{} \sum_i y_i (G\mathbf{1})_i +\allowbreak{} \sum_j w_j$, the equality of the standard-form objectives becomes $\sum_i t_i x_i =\allowbreak{} n_{\mathrm{target}}\, y_0 -\allowbreak{} M \sum_i w_i$, which is the zero duality gap.
+\end{proof}
 
 \begin{proposition}[{Partial formal proof of $\mathrm{conj}:\mathrm{confinement\text{-}nf\text{-}structure\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1}]
   \label{prop:confinement-nf-partial-proof}
@@ -106150,7 +106417,7 @@ In the multiplicative expansion $\prod_{k=2}^{N}(1 + c_k u^k)$, the quadratic co
 
 \begin{algorithmblock}[{Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\mathcal{L}_0\text{--}\mathcal{L}_4$)}]
   \label{alg:rationalized-dual-slack-certificate}
-  \blockannot[compiled]{alg:rationalized-dual-slack-certificate}{ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack}{quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
+  \blockannot[compiled]{alg:rationalized-dual-slack-certificate}{QOU.MathlibInfra.unique_primal_of_strict_dual_slack}{quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
   \uses{prop:operator-selection-lp, prop:nuclear-chamber-groebner-basis}
 \textbf{Prior-art reduction.} Candidate primal--dual solutions for symmetry-reduced linear and semidefinite programs are obtained outside the formal kernel using invariant block diagonalization (\textbf{Karin Gatermann} and \textbf{Pablo A. Parrilo} \cite{gatermann-parrilo2004}) and arbitrary-precision or homogeneous self-dual interior-point conic solvers (\textbf{David Simmons-Duffin} \cite{simmons-duffin2015}; \textbf{Paul J. Goulart} and \textbf{Yuwen Chen} \cite{goulart-chen2024}), while ordered-field Farkas certification follows \textbf{Gyula Farkas} \cite{farkas1902}, \textbf{Leonid Vitaliyevich Kantorovich} \cite{kantorovich1939}, and \textbf{Martin Dvořák} and \textbf{Vladimir Kolmogorov} \cite{dvorak-kolmogorov2024} (\hyperref[prop:operator-selection-lp]{Operator selection LP}, \hyperref[prop:nuclear-chamber-groebner-basis]{Physical cluster chamber}).
 
@@ -106167,7 +106434,550 @@ In the multiplicative expansion $\prod_{k=2}^{N}(1 + c_k u^k)$, the quadratic co
 \end{itemize}
 \end{algorithmblock}
 
-\phantomsection\label{rem:lp-sdp-bootstrap-prior-art}\section{Transfer-matrix notation, general form, and knot-pair operators}
+\phantomsection\label{rem:lp-sdp-bootstrap-prior-art}\section{Finite duality: Farkas' lemma, linear and semidefinite programs}
+\label{sec:mba-finite-duality}
+\sectionannot{sec:mba-finite-duality}
+\begin{proposition}[{Farkas' lemma and Motzkin's transposition over an ordered commutative ring}]
+  \label{prop:ordered-ring-farkas}
+  \blockannot[compiled]{prop:ordered-ring-farkas}{ToricConicOpt.OrderedRing.farkas}{quantum-observable-universe/appendix-mass-binding-algorithms/ordered-ring-farkas.md}
+Let $R$ be a linearly ordered commutative ring, let $\iota$ be a finite set, and write $a \cdot x =\allowbreak{} \sum_{k \in \iota} a_k x_k$ for $a, x \in R^\iota$.
+
+\begin{enumerate}
+  \item \emph{(Farkas.)} Let $a_1, \ldots, a_n, b \in R^\iota$. Suppose every $x \in R^\iota$ with $a_i \cdot x \ge 0$ for all $i$ also has $b \cdot x \ge 0$. Then there are $c \in R$ with $c > 0$ and $u_1, \ldots, u_n \in R$ with $u_i \ge 0$ such that
+\end{enumerate}
+
+\[
+  c\, b = \sum_{i=1}^{n} u_i\, a_i .
+\]
+
+The same holds for a family $(a_i)_{i \in \kappa}$ indexed by any finite set $\kappa$.
+2. \emph{(Motzkin.)} Let $(p_j)_{j \in J}$ and $(h_v)_{v \in V}$ be finite families in $R^\iota$. Suppose that whenever $u \in R^J$ with all $u_j \ge 0$ and $y \in R^V$ satisfy $\sum_j u_j\, p_j = \sum_v y_v\, h_v$, every $u_j$ is $0$. Then some $x \in R^\iota$ has $p_j \cdot x > 0$ for every $j$ and $h_v \cdot x = 0$ for every $v$.
+
+The proof never divides, so the lemma holds over $\mathbb{Z}$ and over any ordered subring of $\mathbb{R}$. The price is the factor $c$: over $\mathbb{Z}$, the vector $b = (1)$ lies in the cone generated by $a_1 = (2)$ only after scaling, $2b = 1 \cdot a_1$. As an immediate consequence, over an ordered field one divides by $c$ and recovers the usual statement, $b = \sum_i (u_i / c)\, a_i$. Part 2 is the strict form: some $x$ has every $p_j \cdot x > 0$ and every $h_v \cdot x = 0$, unless a nonzero non-negative combination of the $p_j$ is already a combination of the $h_v$.
+\end{proposition}
+
+\begin{proof}[{Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring}]
+  \label{prf:ordered-ring-farkas}
+  \blockannot[drafted]{prf:ordered-ring-farkas}{}{quantum-observable-universe/appendix-mass-binding-algorithms/ordered-ring-farkas-proof.md}
+  \uses{prop:ordered-ring-farkas}
+\emph{Part 1} is proved by induction on $n$, following Bartl \cite{bartl2012}. The idea is that a constraint which is not needed can be dropped, and a constraint which is needed can be removed by projecting onto its hyperplane.
+
+For $n = 0$ the hypothesis says $b \cdot x \ge 0$ for every $x$. Taking $x = -b$ gives $-\sum_k b_k^2 \ge 0$. In an ordered ring a sum of squares is $0$ only when each square is, and $b_k^2 = 0$ forces $b_k = 0$ because an ordered ring has no zero divisors. So $b = 0$, and $c = 1$ with the empty combination works.
+
+For the step from $n$ to $n + 1$, there are two cases. If the first $n$ constraints already imply $b \cdot x \ge 0$, the induction hypothesis gives $c > 0$ and $u_1, \ldots, u_n \ge 0$ with $c\,b = \sum_{i \le n} u_i a_i$, and $u_{n+1} = 0$ finishes. Otherwise some $x_0$ has $a_i \cdot x_0 \ge 0$ for $i \le n$ and $b \cdot x_0 < 0$. Then $\alpha := a_{n+1} \cdot x_0 < 0$: if it were $\ge 0$, the hypothesis would give $b \cdot x_0 \ge 0$.
+
+Project along $x_0$. For $x \in R^\iota$ put $y =\allowbreak{} -\alpha\, x +\allowbreak{} (a_{n+1} \cdot x)\, x_0$. Then $a_{n+1} \cdot y =\allowbreak{} -\alpha\,(a_{n+1} \cdot x) +\allowbreak{} (a_{n+1} \cdot x)\,\alpha =\allowbreak{} 0$, so $y$ lies on the hyperplane of the last constraint, and for every vector $v$
+
+\[
+  v \cdot y = v' \cdot x, \qquad v' := -\alpha\, v + (v \cdot x_0)\, a_{n+1} .
+\]
+
+Now suppose $a_i' \cdot x \ge 0$ for $i \le n$. Then $a_i \cdot y \ge 0$ for $i \le n$ and $a_{n+1} \cdot y = 0$, so the hypothesis gives $b \cdot y \ge 0$, that is $b' \cdot x \ge 0$. The $n$ vectors $a_i'$ and the vector $b'$ therefore satisfy the hypothesis of the lemma, and induction gives $c > 0$ and $u_i \ge 0$ with $c\, b' = \sum_{i \le n} u_i\, a_i'$. Expanding the primes and moving the multiples of $a_{n+1}$ to one side,
+
+\[
+  c\,(-\alpha)\; b = \sum_{i \le n} u_i\,(-\alpha)\; a_i + \Bigl( \sum_{i \le n} u_i\,(a_i \cdot x_0) - c\,(b \cdot x_0) \Bigr)\, a_{n+1} .
+\]
+
+Here $c\,(-\alpha) > 0$, each $u_i(-\alpha) \ge 0$, and the last coefficient is $\ge 0$ because $u_i \ge 0$, $a_i \cdot x_0 \ge 0$ and $b \cdot x_0 < 0$. This is the required certificate for $n + 1$ constraints. A family indexed by a finite set $\kappa$ is reduced to this case by numbering $\kappa$.
+
+\emph{Part 2.} Fix $j_0 \in J$. First find $x$ with $p_{j_0} \cdot x > 0$, $p_j \cdot x \ge 0$ for all $j$ and $h_v \cdot x = 0$ for all $v$. If there were none, every $x$ with $p_j \cdot x \ge 0$, $h_v \cdot x \ge 0$ and $-h_v \cdot x \ge 0$ would have $-p_{j_0} \cdot x \ge 0$. Part 1, applied to the family $(p_j)$, $(h_v)$, $(-h_v)$ and the vector $-p_{j_0}$, gives $c > 0$ and non-negative coefficients with
+
+\[
+  -c\, p_{j_0} = \sum_j u_j\, p_j + \sum_v (u_v^+ - u_v^-)\, h_v ,
+\]
+that is $\sum_j u_j'\, p_j =\allowbreak{} \sum_v (u_v^-\allowbreak{} - u_v^+\allowbreak{})\, h_v$ with $u_j' = u_j$ for $j \ne j_0$ and $u_{j_0}' = u_{j_0} + c > 0$. All $u_j' \ge 0$ and one is nonzero, against the hypothesis. So such an $x_{j_0}$ exists for each $j_0$. Their sum $x = \sum_{j_0} x_{j_0}$ has $h_v \cdot x = 0$, and $p_j \cdot x \ge p_j \cdot x_j > 0$ for every $j$, since the other summands contribute non-negative amounts.
+\end{proof}
+
+\begin{proposition}[{Weak duality for a standard-form linear program over an ordered commutative ring}]
+  \label{prop:lp-weak-duality-ordered-ring}
+  \blockannot[compiled]{prop:lp-weak-duality-ordered-ring}{QOU.Optimization.lp_weak_duality}{quantum-observable-universe/appendix-mass-binding-algorithms/lp-weak-duality-ordered-ring.md}
+Let $R$ be a linearly ordered commutative ring, let $A \in R^{m \times n}$, $a \in R^m$ and $c \in R^n$, and consider the primal program
+
+\[
+  \min\; c^{\top} x \quad\text{subject to}\quad A x = a, \quad x \ge 0,
+\]
+and its dual
+
+\[
+  \max\; a^{\top} \lambda \quad\text{subject to}\quad \lambda^{\top} A \le c .
+\]
+
+If $x \in R^n$ is primal feasible and $\lambda \in R^m$ is dual feasible, then
+
+\[
+  a^{\top} \lambda \;\le\; c^{\top} x ,
+\]
+so the duality gap $c^{\top} x - a^{\top} \lambda$ is non-negative.
+
+Every dual-feasible point therefore certifies a lower bound for the primal optimum; it follows at once that a primal point and a dual point with equal objectives are both optimal. This half of duality is an identity followed by a sign check, so it needs no division and no completeness: it holds over every linearly ordered commutative ring, for instance $\mathbb{Z}$ and $\mathbb{Q}$.
+\end{proposition}
+
+\begin{proof}[{Proof: weak duality over an ordered commutative ring}]
+  \label{prf:lp-weak-duality-ordered-ring}
+  \blockannot[drafted]{prf:lp-weak-duality-ordered-ring}{}{quantum-observable-universe/appendix-mass-binding-algorithms/lp-weak-duality-ordered-ring-proof.md}
+  \uses{prop:lp-weak-duality-ordered-ring}
+Substitute the primal constraints into the dual objective and exchange the two finite sums:
+
+\[
+  a^{\top} \lambda = \sum_{i} \Bigl( \sum_{j} A_{ij}\, x_j \Bigr) \lambda_i = \sum_{j} \Bigl( \sum_{i} \lambda_i\, A_{ij} \Bigr) x_j .
+\]
+
+In the $j$-th term the bracket is at most $c_j$ by dual feasibility, and it is multiplied by $x_j \ge 0$, which preserves the inequality in an ordered ring. Summing over $j$ gives $a^{\top} \lambda \le\allowbreak{} \sum_j c_j x_j =\allowbreak{} c^{\top} x$. Subtracting $a^{\top}\lambda$ from both sides is the statement that the gap is non-negative.
+\end{proof}
+
+\begin{proposition}[{Strong duality for a standard-form real linear program}]
+  \label{prop:lp-strong-duality}
+  \blockannot[compiled]{prop:lp-strong-duality}{QOU.Optimization.lp_strong_duality_uncond}{quantum-observable-universe/appendix-mass-binding-algorithms/lp-strong-duality.md}
+  \uses{prop:lp-weak-duality-ordered-ring}
+Let $A \in \mathbb{R}^{m \times n}$, $a \in \mathbb{R}^m$ and $c \in \mathbb{R}^n$, with primal program $\min\, c^{\top} x$ subject to $Ax = a$, $x \ge 0$, and dual program $\max\, a^{\top}\lambda$ subject to $\lambda^{\top} A \le c$, as in Proposition \textbackslash\{\}ref\{prop\}.
+
+\begin{enumerate}
+  \item If the primal program is feasible and $v \in \mathbb{R}$ is a lower bound for $c^{\top} x$ on its feasible set, then there is a dual-feasible $\lambda$ with $v \le a^{\top} \lambda$.
+  \item If $x$ is primal optimal, there is a dual-optimal $\lambda$ with $a^{\top} \lambda = c^{\top} x$.
+  \item In particular the duality gap $c^{\top} x - a^{\top} \lambda$ of that pair is $0$.
+\end{enumerate}
+
+Weak duality is an identity and a sign check over any ordered ring. Strong duality needs one more input, part 1: a lower bound on the primal is reached by the objective of some dual point. Over $\mathbb{R}$ this is proved from Farkas' lemma; parts 2 and 3 then follow from part 1 and weak duality alone.
+\end{proposition}
+
+\begin{proof}[{Proof: strong duality for a standard-form real linear program}]
+  \label{prf:lp-strong-duality}
+  \blockannot[drafted]{prf:lp-strong-duality}{}{quantum-observable-universe/appendix-mass-binding-algorithms/lp-strong-duality-proof.md}
+  \uses{prop:lp-strong-duality, prop:lp-weak-duality-ordered-ring}
+\emph{Part 1} is the Farkas alternative for the data $(A, a, c)$. Suppose no dual-feasible $\lambda$ had $a^{\top}\lambda \ge v$, that is, the system $\lambda^{\top} A \le c$, $-a^{\top}\lambda \le -v$ in the unknown $\lambda$ has no solution. Write this system as $B\lambda \le d$, where the rows of $B$ are the columns of $A$ and the row $-a$, and $d = (c, -v)$. It is solvable exactly when $d$ lies in the cone spanned by the columns of $B$, their negatives and the unit vectors. A finitely generated cone in $\mathbb{R}^k$ is closed (by the conic Carathéodory theorem it is a finite union of cones on linearly independent generators, each closed), so a $d$ outside it is separated from it by a linear functional $(z, t)$. Testing the functional on the generators gives $z \ge 0$, $t \ge 0$, $A z - t\, a = 0$, and on $d$ it gives $c^{\top} z - t\, v < 0$. If $t > 0$, then $z / t$ is primal feasible with objective below $v$, against the lower bound. If $t = 0$, then $A z = 0$, $z \ge 0$ and $c^{\top} z < 0$; adding $s z$ to a feasible point $x_0$ keeps it feasible for every $s \ge 0$ and drives the objective below $v$, against the lower bound again. So the dual point exists.
+
+\emph{Part 2.} Let $x$ be primal optimal and $\gamma = c^{\top} x$. Optimality says $\gamma$ is a lower bound on the feasible set, so part 1 gives a dual-feasible $\lambda$ with $\gamma \le a^{\top} \lambda$. Weak duality applied to $x$ and $\lambda$ gives $a^{\top}\lambda \le \gamma$. Hence $a^{\top} \lambda = c^{\top} x$. The same weak duality, applied to $x$ and any other dual-feasible $\lambda'$, gives $a^{\top}\lambda' \le\allowbreak{} c^{\top} x =\allowbreak{} a^{\top} \lambda$, so $\lambda$ is dual optimal.
+
+\emph{Part 3} is part 2 rewritten as $c^{\top} x - a^{\top} \lambda = 0$.
+\end{proof}
+
+\begin{proposition}[{Weak duality and the zero-slack optimality certificate for a real semidefinite program}]
+  \label{prop:sdp-weak-duality}
+  \blockannot[compiled]{prop:sdp-weak-duality}{QOU.Mathlib.SDPDuality.weak_duality}{quantum-observable-universe/appendix-mass-binding-algorithms/sdp-weak-duality.md}
+Let $n, m$ be natural numbers, let $\langle Y, Z \rangle =\allowbreak{} \operatorname{tr}(Y Z)$ for real $n \times n$ matrices, and call a real $n \times n$ matrix $M$ positive semidefinite, $M \succeq 0$, when it is symmetric and $v^{\top} M v \ge 0$ for every $v \in \mathbb{R}^n$. Fix real $n \times n$ matrices $C, A_1, \ldots, A_m$ and $b \in \mathbb{R}^m$, and consider the primal program
+
+\[
+  \min\; \langle C, X \rangle \quad\text{subject to}\quad \langle A_i, X \rangle = b_i \ (1 \le i \le m), \quad X \succeq 0,
+\]
+and its dual
+
+\[
+  \max\; \sum_{i=1}^{m} b_i\, y_i \quad\text{subject to}\quad \sum_{i=1}^{m} y_i\, A_i + S = C, \quad S \succeq 0 .
+\]
+
+\begin{enumerate}
+  \item If $S \succeq 0$ and $X \succeq 0$, then $\langle S, X \rangle \ge 0$.
+  \item \emph{(Weak duality.)} If $X$ is primal feasible and $(y, S)$ with $y \in \mathbb{R}^m$ is dual feasible, then
+\end{enumerate}
+
+\[
+  \sum_{i=1}^{m} b_i\, y_i \;\le\; \langle C, X \rangle .
+\]
+
+\begin{enumerate}
+  \item \emph{(Zero-slack certificate.)} If moreover $\langle S, X \rangle = 0$, then $\sum_i b_i\, y_i =\allowbreak{} \langle C, X \rangle$.
+\end{enumerate}
+
+It follows at once from parts 2 and 3 that a feasible pair with $\langle S, X \rangle = 0$ is optimal on both sides: no primal value lies below $\sum_i b_i y_i$ and no dual value lies above $\langle C, X \rangle$. Part 3 is a certificate, not an existence statement. It does not say that an optimal pair with zero slack exists; that needs a constraint qualification and is not claimed here.
+\end{proposition}
+
+\begin{proof}[{Proof: weak duality and the zero-slack optimality certificate for a real semidefinite program}]
+  \label{prf:sdp-weak-duality}
+  \blockannot[drafted]{prf:sdp-weak-duality}{}{quantum-observable-universe/appendix-mass-binding-algorithms/sdp-weak-duality-proof.md}
+  \uses{prop:sdp-weak-duality}
+\emph{Part 1.} The idea is to rotate $S$ to a diagonal matrix, where the claim becomes a sum of products of non-negative numbers. Since $S$ is real symmetric, the spectral theorem gives an orthogonal matrix $U$ and real eigenvalues $\lambda_1, \ldots, \lambda_n$ with $S =\allowbreak{} U \operatorname{diag}(\lambda) U^{\top}$; since $S \succeq 0$, each $\lambda_k = u_k^{\top} S u_k \ge 0$ for the unit eigenvector $u_k$. The trace is invariant under cyclic permutation of a product, so
+
+\[
+  \operatorname{tr}(S X) = \operatorname{tr}\bigl(U \operatorname{diag}(\lambda)\, U^{\top} X\bigr) = \operatorname{tr}\bigl(\operatorname{diag}(\lambda)\, P\bigr) = \sum_{k=1}^{n} \lambda_k\, P_{kk}, \qquad P := U^{\top} X U .
+\]
+
+The matrix $P$ is again positive semidefinite, because $v^{\top} P v =\allowbreak{} (U v)^{\top} X (U v) \ge\allowbreak{} 0$. A diagonal entry of a positive semidefinite matrix is a value of its quadratic form, $P_{kk} = e_k^{\top} P e_k \ge 0$. Each term $\lambda_k P_{kk}$ is therefore a product of two non-negative reals, and so is their sum.
+
+\emph{Part 2.} The whole argument is one identity: the duality gap equals the slack pairing. Substitute the primal constraints into the dual objective and use that $\langle \cdot, X \rangle$ is linear in its first argument:
+
+\[
+  \sum_i b_i\, y_i = \sum_i y_i \langle A_i, X \rangle = \Bigl\langle \sum_i y_i A_i,\, X \Bigr\rangle = \langle C - S, X \rangle = \langle C, X \rangle - \langle S, X \rangle .
+\]
+
+The third equality is the dual constraint solved for $\sum_i y_i A_i$. By part 1, $\langle S, X \rangle \ge 0$, so subtracting it can only decrease $\langle C, X \rangle$, which is the claim.
+
+\emph{Part 3.} The same identity with $\langle S, X \rangle = 0$ gives $\sum_i b_i y_i =\allowbreak{} \langle C, X \rangle -\allowbreak{} 0 =\allowbreak{} \langle C, X \rangle$. This step uses only the feasibility equations and the zero slack. The bound of part 2 then shows that both points are optimal: any primal feasible $X'$ has $\langle C, X' \rangle \ge\allowbreak{} \sum_i b_i y_i =\allowbreak{} \langle C, X \rangle$, and any dual feasible $(y', S')$ has $\sum_i b_i y'_i \le\allowbreak{} \langle C, X \rangle =\allowbreak{} \sum_i b_i y_i$.
+\end{proof}
+
+\begin{proposition}[{The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step}]
+  \label{prop:lagrangian-dual-function}
+  \blockannot[compiled]{prop:lagrangian-dual-function}{QOU.Optimization.LagrangianCollisionFlow.step_shrinks_distance}{quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-function.md}
+Let $K$ be a linearly ordered commutative ring, let $m$ be a natural number, write $u \cdot v = \sum_{k=1}^{m} u_k v_k$ for $u, v \in K^m$, and let $\iota$ be a finite nonempty set. Fix costs $c_i \in K$ and vectors $x_i \in K^m$ for $i \in \iota$, and define the \emph{dual function}
+
+\[
+  g(\mu) = \min_{i \in \iota}\, \bigl( c_i - \mu \cdot x_i \bigr), \qquad \mu \in K^m .
+\]
+
+Call $i$ \emph{active} at $\mu$ when $g(\mu) = c_i - \mu \cdot x_i$, and define the \emph{cell} of $i$ as
+
+\[
+  \mathcal{C}_i = \{\, \nu \in K^m : c_i - \nu \cdot x_i < c_j - \nu \cdot x_j \text{ for every } j \ne i \,\} .
+\]
+
+\begin{enumerate}
+  \item For every $\mu$ and $i$, $g(\mu) \le c_i - \mu \cdot x_i$, and some $i$ is active at $\mu$.
+  \item \emph{(Concavity.)} If $a, b \in K$ with $a, b \ge 0$ and $a + b = 1$, then $a\, g(\mu) +\allowbreak{} b\, g(\nu) \le\allowbreak{} g(a \mu +\allowbreak{} b \nu)$ for all $\mu, \nu$.
+  \item \emph{(Supergradient.)} If $i$ is active at $\mu$, then for every $\nu \in K^m$
+\end{enumerate}
+
+\[
+  g(\nu) \;\le\; g(\mu) + (\nu - \mu) \cdot (-x_i) .
+\]
+
+In particular $g(\mu^\star) -\allowbreak{} g(\mu) \le\allowbreak{} (\mu^\star -\allowbreak{} \mu) \cdot (-x_i)$ for every $\mu^\star$, and $(\mu^\star - \mu) \cdot (-x_i) > 0$ whenever $g(\mu) < g(\mu^\star)$.
+4. \emph{(A Polyak-type step.)} Let $i$ be active at $\mu$, let $\mu^\star \in K^m$, put $d = -x_i$, and let $s \in K$ with $s > 0$ and
+
+\[
+  s\, (d \cdot d) < 2\,\bigl( g(\mu^\star) - g(\mu) \bigr) .
+\]
+
+Then $(\mu +\allowbreak{} s d -\allowbreak{} \mu^\star) \cdot (\mu +\allowbreak{} s d -\allowbreak{} \mu^\star) <\allowbreak{} (\mu -\allowbreak{} \mu^\star) \cdot (\mu -\allowbreak{} \mu^\star)$.
+5. If $\nu \in \mathcal{C}_i$, then $i$ is active at $\nu$.
+
+Part 4 says that a step from $\mu$ along the negative of the vector of an active index moves strictly closer, in the squared Euclidean form, to $\mu^\star$ whenever the step length $s$ is small against the gain $g(\mu^\star) - g(\mu)$ in the stated sense; it follows at once that the hypothesis forces $g(\mu^\star) > g(\mu)$, since $s\,(d \cdot d) \ge 0$. On $\mathcal{C}_i$ the index $i$ is the only active one, which follows at once from the definition of the cell together with part 5.
+\end{proposition}
+
+\begin{proof}[{Proof: the Lagrangian dual function of a finite candidate set over an ordered ring}]
+  \label{prf:lagrangian-dual-function}
+  \blockannot[drafted]{prf:lagrangian-dual-function}{}{quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-function-proof.md}
+  \uses{prop:lagrangian-dual-function}
+Everything rests on one observation: $g$ is the minimum of the finitely many affine functions $\ell_i(\mu) = c_i - \mu \cdot x_i$, so it lies below each of them and touches one of them at every point.
+
+\emph{Part 1.} A minimum over a finite set is at most each of its members, which is the inequality, and it is attained by some member because $\iota$ is finite and nonempty; that member is active.
+
+\emph{Part 2.} Fix $i$. Because $a + b = 1$ we may write $c_i = a c_i + b c_i$, and the dot product is linear, so
+
+\[
+  \ell_i(a \mu + b \nu) = a\, \ell_i(\mu) + b\, \ell_i(\nu) .
+\]
+
+By part 1, $\ell_i(\mu) \ge g(\mu)$ and $\ell_i(\nu) \ge g(\nu)$; multiplying by $a \ge 0$ and $b \ge 0$ preserves these inequalities in an ordered ring, so $\ell_i(a\mu +\allowbreak{} b\nu) \ge\allowbreak{} a\,g(\mu) +\allowbreak{} b\,g(\nu)$. This holds for every $i$, so it holds for the minimum $g(a\mu + b\nu)$.
+
+\emph{Part 3.} Since $i$ is active at $\mu$, the affine function $\ell_i$ touches $g$ at $\mu$, and it lies above $g$ everywhere. Its slope is $-x_i$:
+
+\[
+  g(\nu) \le \ell_i(\nu) = c_i - \mu \cdot x_i - (\nu - \mu) \cdot x_i = g(\mu) + (\nu - \mu) \cdot (-x_i) .
+\]
+
+Taking $\nu = \mu^\star$ and moving $g(\mu)$ across gives the first consequence; if $g(\mu^\star) - g(\mu) > 0$, the right-hand side is at least a positive number, which is the second.
+
+\emph{Part 4.} Write $e = \mu - \mu^\star$, so that $\mu + s d - \mu^\star = e + s d$. Expanding the dot product, which is bilinear and symmetric,
+
+\[
+  (e + s d) \cdot (e + s d) = e \cdot e + 2 s\, (e \cdot d) + s^2\, (d \cdot d) .
+\]
+
+It suffices to show $2 s (e \cdot d) +\allowbreak{} s^2 (d \cdot d) =\allowbreak{} s\,\bigl(2 (e \cdot d) +\allowbreak{} s (d \cdot d)\bigr) <\allowbreak{} 0$, and since $s > 0$ it suffices that the bracket is negative. By the first consequence in part 3, $g(\mu^\star) -\allowbreak{} g(\mu) \le\allowbreak{} (\mu^\star -\allowbreak{} \mu) \cdot d =\allowbreak{} -(e \cdot d)$, so $2 (e \cdot d) \le\allowbreak{} -2\,(g(\mu^\star) -\allowbreak{} g(\mu))$. Adding the step hypothesis $s (d \cdot d) <\allowbreak{} 2\,(g(\mu^\star) -\allowbreak{} g(\mu))$ gives $2 (e \cdot d) + s (d \cdot d) < 0$. Geometrically, part 3 makes $d$ point into the half-space towards $\mu^\star$, and the bound on $s$ keeps the step short enough not to overshoot.
+
+\emph{Part 5.} For $\nu \in \mathcal{C}_i$ we have $\ell_i(\nu) < \ell_j(\nu)$ for every $j \ne i$, and trivially $\ell_i(\nu) \le \ell_i(\nu)$, so $\ell_i(\nu)$ is at most every $\ell_j(\nu)$ and hence at most their minimum $g(\nu)$. Together with $g(\nu) \le \ell_i(\nu)$ from part 1 this gives equality, so $i$ is active at $\nu$.
+\end{proof}
+
+\begin{proposition}[{Cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds, over an ordered ring}]
+  \label{prop:lagrangian-dual-ray-cells}
+  \blockannot[compiled]{prop:lagrangian-dual-ray-cells}{QOU.Optimization.EDMultiplier.dual_monotoneOn_ray}{quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-ray-cells.md}
+  \uses{prop:lagrangian-dual-function}
+Let $K$ be a linearly ordered commutative ring.
+
+\begin{enumerate}
+  \item For $s \in K$ with $s \ge 0$ and every natural number $n$,
+\end{enumerate}
+
+\[
+  2\,(1 + n s) + n (n - 1)\, s^2 \;\le\; 2\,(1 + s)^n .
+\]
+
+\begin{enumerate}
+  \item Let $n$ be a natural number and $\gamma, s, \kappa \in K$ with $4 s = \gamma^2$. If $\kappa\,(1 + s)^n \le n + 1$ and $32 < (n - 1)\,\gamma^4$, then $\kappa < 1$.
+  \item Let $n \ge 1$ be a natural number and $\gamma, s, p_1, p \in K$ with $4 s = \gamma^2$. If $(n + 1)\,\gamma^2 < 4$, $1 - s \le p_1$ and $p_1^{\,n} \le p$, then $1 < (n + 1)\, p$.
+\end{enumerate}
+
+For the remaining parts let $c_i$, $x_i$, $g$, "active" and the cells $\mathcal{C}_i$ be as in Proposition \textbackslash\{\}ref\{prop\}, and let $\mu^\star \in K^m$. Parts 4 and 5 hold for any index set $\iota$, with $\mathcal{C}_i$ defined by the same strict inequalities; part 6 uses that $\iota$ is finite and nonempty.
+
+\begin{enumerate}
+  \item \emph{(Below $\mu^\star$.)} Let $a \in \iota$ with $c_a < c_j$ for every $j \ne a$ and $c_a -\allowbreak{} \mu^\star \cdot x_a \le\allowbreak{} c_j -\allowbreak{} \mu^\star \cdot x_j$ for every $j$. Then $t \mu^\star \in \mathcal{C}_a$ for every $t \in K$ with $0 \le t < 1$.
+  \item \emph{(Beyond $\mu^\star$.)} Let $i \in \iota$ with $c_i -\allowbreak{} \mu^\star \cdot x_i \le\allowbreak{} c_j -\allowbreak{} \mu^\star \cdot x_j$ for every $j$ and $\mu^\star \cdot x_j <\allowbreak{} \mu^\star \cdot x_i$ for every $j \ne i$. Then $t \mu^\star \in \mathcal{C}_i$ for every $t \in K$ with $t > 1$.
+  \item \emph{(Monotonicity on the segment.)} If $g(\nu) \le g(\mu^\star)$ for every $\nu \in K^m$, then $t \mapsto g(t \mu^\star)$ is monotone non-decreasing on $\{ t \in K : 0 \le t \le 1 \}$.
+\end{enumerate}
+
+Part 1 is the binomial expansion of $(1 + s)^n$ truncated after the quadratic term. Parts 2 and 3 are stated with $s$ in the role of $\gamma^2/4$, written as $4 s = \gamma^2$ so that no division occurs. By Proposition \textbackslash\{\}ref\{prop\} (part 5), the conclusions of parts 4 and 5 say that $a$ is the unique active index at every $t\mu^\star$ with $0 \le t < 1$, and $i$ at every $t\mu^\star$ with $t > 1$ (uniqueness as remarked after Proposition \textbackslash\{\}ref\{prop\}).
+\end{proposition}
+
+\begin{proof}[{Proof: cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds}]
+  \label{prf:lagrangian-dual-ray-cells}
+  \blockannot[drafted]{prf:lagrangian-dual-ray-cells}{}{quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-ray-cells-proof.md}
+  \uses{prop:lagrangian-dual-ray-cells, prop:lagrangian-dual-function}
+\emph{Part 1} is proved by induction on $n$. For $n = 0$ both sides equal $2$. Suppose the bound holds for $k$. Multiplying it by $1 + s \ge 0$ preserves it, so
+
+\[
+  2\,(1 + s)^{k+1} \ge (1 + s)\bigl(2 + 2 k s + k (k - 1) s^2\bigr) = 2 + 2 (k + 1) s + (k + 1) k\, s^2 + k (k - 1)\, s^3 ,
+\]
+where the right-hand side is expanded and the $s^2$ terms $k(k-1) + 2k = (k+1)k$ are collected. The last term is non-negative: $s^3 \ge 0$, and $k (k - 1) \ge 0$ for every natural number $k$ (it is $0$ for $k = 0$ and a product of non-negatives for $k \ge 1$). Dropping it leaves the bound for $k + 1$.
+
+\emph{Part 2.} The idea is that the hypothesis $32 < (n-1)\gamma^4$ forces $(1+s)^n$ above $n + 1$, which leaves no room for $\kappa \ge 1$. First, $4 s = \gamma^2 \ge 0$ gives $s \ge 0$, and squaring gives $\gamma^4 = 16 s^2$, so the hypothesis reads $2 < (n - 1)\, s^2$. This forces $n - 1 > 0$, since otherwise $(n - 1) s^2 \le 0$; in particular $n > 0$. Part 1 now gives
+
+\[
+  2\,(1 + s)^n \ge 2 + 2 n s + n \cdot (n - 1) s^2 > 2 + 0 + 2 n ,
+\]
+using $n s \ge 0$ and $n \cdot (n-1)s^2 > 2 n$ (multiply $(n-1)s^2 > 2$ by $n > 0$). Hence $(1 + s)^n > n + 1$. If $\kappa \ge 1$, then, since $(1 + s)^n > 0$, we would get $\kappa (1 +\allowbreak{} s)^n \ge\allowbreak{} (1 +\allowbreak{} s)^n >\allowbreak{} n +\allowbreak{} 1$, contradicting the hypothesis. So $\kappa < 1$.
+
+\emph{Part 3.} Here the hypothesis $(n+1)\gamma^2 < 4$ keeps $s$ small, and Bernoulli's inequality bounds $p$ from below. As in part 2, $s \ge 0$, and substituting $\gamma^2 = 4 s$ gives $(n + 1) s < 1$; since $(n+1)s \ge s$, also $s < 1$. Bernoulli's inequality $(1 + h)^n \ge 1 + n h$, valid in an ordered ring for $h \ge -2$, applied with $h = -s$ gives $(1 - s)^n \ge 1 - n s$. Since $0 \le 1 - s \le p_1$ and raising to the $n$-th power is monotone on non-negative elements, $(1 - s)^n \le p_1^{\,n} \le p$. So $p \ge 1 - n s$, and
+
+\[
+  (n + 1)(1 - n s) = (n + 1) - n \cdot (n + 1) s > (n + 1) - n = 1 ,
+\]
+because $n \cdot (n+1)s < n$ follows from $(n+1)s < 1$ and $n \ge 1 > 0$. Multiplying $p \ge 1 - n s$ by $n + 1 > 0$ gives $(n + 1) p \ge (n+1)(1 - ns) > 1$.
+
+\emph{Parts 4 and 5} each come from one identity that splits the gap between two indices at $t\mu^\star$ into the gap at $0$ or at $\mu^\star$ plus a correction of known sign. Write $\ell_j(\nu) = c_j - \nu \cdot x_j$, so $\ell_j(t \mu^\star) =\allowbreak{} c_j -\allowbreak{} t\,(\mu^\star \cdot x_j)$. For part 4, expanding both sides shows that for $j \ne a$
+
+\[
+  \ell_j(t\mu^\star) - \ell_a(t\mu^\star) = (1 - t)\,(c_j - c_a) + t\,\bigl(\ell_j(\mu^\star) - \ell_a(\mu^\star)\bigr) ,
+\]
+the interpolation between the gap $c_j - c_a$ at $0$ and the gap at $\mu^\star$. The first term is positive, as a product of $1 - t > 0$ and $c_j - c_a > 0$; the second is non-negative, as a product of $t \ge 0$ and a non-negative gap. So $\ell_a(t\mu^\star) <\allowbreak{} \ell_j(t\mu^\star)$, which is membership in $\mathcal{C}_a$. For part 5, for $j \ne i$
+
+\[
+  \ell_j(t\mu^\star) - \ell_i(t\mu^\star) = \bigl(\ell_j(\mu^\star) - \ell_i(\mu^\star)\bigr) + (t - 1)\,\bigl(\mu^\star \cdot x_i - \mu^\star \cdot x_j\bigr) ,
+\]
+where the first term is non-negative by hypothesis and the second is positive as a product of $t - 1 > 0$ and a positive difference. So $\ell_i(t\mu^\star) <\allowbreak{} \ell_j(t\mu^\star)$, which is membership in $\mathcal{C}_i$.
+
+\emph{Part 6.} Let $t_1 \le t_2$ in $[0, 1]$; we show $g(t_1 \mu^\star) \le\allowbreak{} g(t_2 \mu^\star)$. By Proposition \textbackslash\{\}ref\{prop\} (part 1) some index $j$ is active at $t_2 \mu^\star$, so $g(t_2\mu^\star) = c_j - t_2 r$ with $r = \mu^\star \cdot x_j$. Two upper bounds on $g(t_1 \mu^\star)$ are available: $g(t_1\mu^\star) \le c_j - t_1 r$, by part 1 of that proposition, and $g(t_1\mu^\star) \le\allowbreak{} g(\mu^\star) \le\allowbreak{} c_j -\allowbreak{} r$, by maximality of $\mu^\star$ and part 1 again. Which one suffices depends on the sign of $r$. If $r \le 0$, then $(t_2 - t_1)\, r \le 0$, so $c_j - t_1 r \le c_j - t_2 r$ and the first bound gives the claim. If $r \ge 0$, then $(1 - t_2)\, r \ge 0$, so $c_j - r \le c_j - t_2 r$ and the second bound gives it. In words: the line $t \mapsto c_j - t r$ that touches $g$ at $t_2$ is either non-decreasing in $t$, and then its value at $t_1$ already bounds $g(t_1\mu^\star)$, or non-increasing, and then its value at $t_2$ is at least its value at $t = 1$, which bounds $g(\mu^\star) \ge g(t_1\mu^\star)$.
+\end{proof}
+
+\begin{proposition}[{Comparing value-zero mixtures on edges by slopes, over an ordered ring}]
+  \label{prop:relaxed-vertex-rounding}
+  \blockannot[compiled]{prop:relaxed-vertex-rounding}{QOU.Optimization.RelaxedVertexRounding.crossVal_le_of_margin}{quantum-observable-universe/appendix-mass-binding-algorithms/relaxed-vertex-rounding.md}
+Let $K$ be a linearly ordered commutative ring. For a pair of candidates $a, b$ with costs $c_a, c_b \in K$ and values $x_a, x_b \in K$, put
+
+\[
+  \sigma(a, b) = c_b - c_a, \qquad \chi(a, b) = c_a\, x_b - c_b\, x_a .
+\]
+
+When $x_a < 0 < x_b$, $\sigma(a,b)$ is the numerator of the slope of the cost along the edge from $(x_a, c_a)$ to $(x_b, c_b)$, and $\chi(a,b)$ is the numerator of the cost of the mixture of $a$ and $b$ with value $0$; both have the positive denominator $x_b - x_a$.
+
+\begin{enumerate}
+  \item For all $c_a, x_a, c_b, x_b \in K$, $\chi(a, b) =\allowbreak{} c_a\,(x_b -\allowbreak{} x_a) -\allowbreak{} x_a\, \sigma(a, b)$.
+  \item \emph{(Mixture.)} If $x_a < 0 < x_b$ and $d = x_b - x_a$, then $0 < x_b < d$, and the weights $x_b$ on $a$ and $d - x_b$ on $b$ satisfy
+\end{enumerate}
+
+\[
+  x_b\, x_a + (d - x_b)\, x_b = 0, \qquad x_b\, c_a + (d - x_b)\, c_b = \chi(a, b) .
+\]
+
+\begin{enumerate}
+  \item \emph{(Slopes decide.)} Let $c_j, x_j \in K$ for a third candidate $j$. If $x_a < 0$, $x_b > 0$ and $x_j > 0$, then
+\end{enumerate}
+
+\[
+  \chi(a, b)\,(x_j - x_a) \le \chi(a, j)\,(x_b - x_a) \iff \sigma(a, b)\,(x_j - x_a) \le \sigma(a, j)\,(x_b - x_a) .
+\]
+
+\begin{enumerate}
+  \item \emph{(Margin criterion.)} Let $X, \delta \in K$. If $x_a < 0 < x_b$, $0 < x_j \le X$, $c_a < c_b$, $c_b + \delta \le c_j$ and
+\end{enumerate}
+
+\[
+  (c_b - c_a)\,(X - x_b) \le \delta\,(x_b - x_a) ,
+\]
+then $\sigma(a, b)\,(x_j -\allowbreak{} x_a) \le\allowbreak{} \sigma(a, j)\,(x_b -\allowbreak{} x_a)$.
+5. Under the hypotheses of part 4, $\chi(a, b)\,(x_j -\allowbreak{} x_a) \le\allowbreak{} \chi(a, j)\,(x_b -\allowbreak{} x_a)$.
+
+All statements are cleared of the positive denominators $x_b - x_a$ and $x_j - x_a$, so no division occurs. Over an ordered field one may divide, and it follows at once that the weights of part 2 divided by $d$ are a convex combination with value $0$ and cost $\chi(a,b)/d$, and that part 5 reads $\chi(a,b)/(x_b -\allowbreak{} x_a) \le\allowbreak{} \chi(a,j)/(x_j -\allowbreak{} x_a)$: under the margin condition the value-$0$ mixture on the edge $[a, b]$ costs no more than the one on the edge $[a, j]$. The intended application is to round the optimum of the linear relaxation of a one-constraint selection problem (choose the cheapest candidate with value $\ge 0$): when that optimum lies on an edge $[a,b]$ with $x_a < 0 < x_b$, the edge has exactly one endpoint with value $\ge 0$, namely $b$; that the relaxed optimum lies on such an edge is not proved here.
+\end{proposition}
+
+\begin{proof}[{Proof: comparing value-zero mixtures on edges by slopes, over an ordered ring}]
+  \label{prf:relaxed-vertex-rounding}
+  \blockannot[drafted]{prf:relaxed-vertex-rounding}{}{quantum-observable-universe/appendix-mass-binding-algorithms/relaxed-vertex-rounding-proof.md}
+  \uses{prop:relaxed-vertex-rounding}
+\emph{Parts 1 and 2} are polynomial identities, checked by expanding. For part 1, $c_a (x_b -\allowbreak{} x_a) -\allowbreak{} x_a (c_b -\allowbreak{} c_a) =\allowbreak{} c_a x_b -\allowbreak{} c_a x_a -\allowbreak{} x_a c_b +\allowbreak{} x_a c_a =\allowbreak{} c_a x_b -\allowbreak{} c_b x_a$. For part 2, $d - x_b = -x_a$, so the weighted value is $x_b x_a - x_a x_b = 0$ and the weighted cost is $x_b c_a - x_a c_b = \chi(a,b)$. The inequalities $0 < x_b$ and $x_b < x_b - x_a = d$ restate $x_b > 0$ and $x_a < 0$.
+
+\emph{Part 3.} The point is that, with $a$ fixed, the cleared mixture cost and the cleared slope differ by a term that is the same for $b$ and for $j$, up to the positive factor $-x_a$. By part 1, $\chi(a, j) =\allowbreak{} c_a (x_j -\allowbreak{} x_a) -\allowbreak{} x_a\, \sigma(a, j)$ and $\chi(a, b) =\allowbreak{} c_a (x_b -\allowbreak{} x_a) -\allowbreak{} x_a\, \sigma(a, b)$. Multiplying the first by $x_b - x_a$ and the second by $x_j - x_a$, the terms $c_a (x_j - x_a)(x_b - x_a)$ coincide and cancel in the difference:
+
+\[
+  \chi(a, j)\,(x_b - x_a) - \chi(a, b)\,(x_j - x_a) = (-x_a)\,\bigl( \sigma(a, j)\,(x_b - x_a) - \sigma(a, b)\,(x_j - x_a) \bigr) .
+\]
+
+Since $x_a < 0$, the factor $-x_a$ is positive. In an ordered ring a product with a positive factor is non-negative exactly when the other factor is, so the left side is $\ge 0$ if and only if the bracket is $\ge 0$; these are the two inequalities of part 3. Only $x_a < 0$ enters this argument.
+
+\emph{Part 4.} The cleared slope of $b$ is bounded above by enlarging $x_j$ to $X$, and the cleared slope of $j$ is bounded below by shrinking $c_j$ to $c_b + \delta$; the margin condition is exactly what makes the two bounds meet. Since $c_b - c_a > 0$ and $x_j \le X$,
+
+\[
+  \sigma(a,b)\,(x_j - x_a) = (c_b - c_a)(x_j - x_a) \le (c_b - c_a)(X - x_a) = (c_b - c_a)(x_b - x_a) + (c_b - c_a)(X - x_b) .
+\]
+
+The margin condition bounds the last term by $\delta (x_b - x_a)$, so the whole is at most $(c_b - c_a + \delta)(x_b - x_a)$. Finally $x_b - x_a > 0$ and $c_b + \delta \le c_j$ give $(c_b -\allowbreak{} c_a +\allowbreak{} \delta)(x_b -\allowbreak{} x_a) \le\allowbreak{} (c_j -\allowbreak{} c_a)(x_b -\allowbreak{} x_a) =\allowbreak{} \sigma(a, j)\,(x_b -\allowbreak{} x_a)$.
+
+\emph{Part 5.} Part 4 gives the slope inequality, and the hypotheses $x_a < 0$, $x_b > 0$, $x_j > 0$ of part 3 hold, so part 3 turns it into the mixture-cost inequality.
+\end{proof}
+
+\begin{proposition}[{An exact-penalty threshold over an ordered field, series and parallel resistance sandwiches, and a pair-count identity}]
+  \label{prop:canonical-exact-penalty-and-resistance-sandwich}
+  \blockannot[compiled]{prop:canonical-exact-penalty-and-resistance-sandwich}{ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty.canonical_rho_makes_ilp_global_min}{quantum-observable-universe/appendix-mass-binding-algorithms/canonical-exact-penalty-and-resistance-sandwich.md}
+  \uses{prop:lagrangian-dual-function}
+Let $K$ be a linearly ordered field.
+
+\begin{enumerate}
+  \item \emph{(Exact-penalty threshold.)} Let $S$ be a finite nonempty set, $c \colon S \to K$, $\chi \colon S \to K^m$ and $\mu \in K^m$. Call $s$ \emph{feasible} if $\chi_j(s) \ge 0$ for every $j$. Put
+\end{enumerate}
+
+\[
+  v_j(s) = \max(0, -\chi_j(s)), \qquad V(s) = \sum_{j=1}^m v_j(s)^2, \qquad g = \min_{s \in S}\bigl(c(s) - \mu \cdot \chi(s)\bigr),
+\]
+and for $\rho \in K$
+
+\[
+  H_\rho(s) = c(s) + \sum_{j} \mu_j\, v_j(s) + \tfrac{\rho}{2} V(s), \qquad
+  E_\rho(s) = c(s) - \mu \cdot \chi(s) + \tfrac{\rho}{2} V(s).
+\]
+
+(a) $V(s) = 0$ if and only if $s$ is feasible, and then $H_\rho(s) = c(s)$ for every $\mu$ and $\rho$.
+
+(b) If $s$ is feasible, then $E_\rho(s) = c(s)$ if and only if $\mu \cdot \chi(s) = 0$.
+
+(c) If $\mu \ge 0$, then $g \le c(s) + \sum_j \mu_j\, v_j(s)$ for every $s \in S$.
+
+(d) Let $\mu \ge 0$ and let $s^\ast$ be feasible with $c(s^\ast) \le c(s)$ for every feasible $s$. Let $\delta \in K$ with $\delta > 0$ and $\delta \le V(s)$ for every infeasible $s$ with $c(s) +\allowbreak{} \sum_j \mu_j v_j(s) \le\allowbreak{} c(s^\ast)$. Put
+
+\[
+  \rho_\star = \frac{2\,\bigl(c(s^\ast) - g\bigr)}{\delta} .
+\]
+
+Then $H_{\rho_\star}(s^\ast) \le\allowbreak{} H_{\rho_\star}(s)$ for every $s \in S$. Moreover, for every $\rho > \rho_\star$ and every infeasible $s$, $H_\rho(s^\ast) < H_\rho(s)$; this strict part does not need the minimality of $c(s^\ast)$.
+
+(e) Let $L \in K$ with $g \le L$, and $\delta > 0$ with $\delta \le V(s)$ for every infeasible $s$ with $c(s) - \mu \cdot \chi(s) \le L$. Then for every $\rho > 2(L - g)/\delta$ and every infeasible $s$, $L < E_\rho(s)$. Here $\mu$ need not be non-negative.
+
+\begin{enumerate}
+  \item \emph{(Resistance sandwiches.)}
+(a) Let $P$ be a finite nonempty set and $r \colon P \to K$ with $r \ge 0$. Then $\max_{e \in P} r_e \le\allowbreak{} \sum_{e \in P} r_e \le\allowbreak{} \vert P\vert \, \max_{e \in P} r_e$.
+(b) Let $\Gamma$ be a finite nonempty set and $R \colon \Gamma \to K$ with $R > 0$. Then
+\end{enumerate}
+
+\[
+  \frac{\min_{\gamma \in \Gamma} R_\gamma}{|\Gamma|} \;\le\; \Bigl(\sum_{\gamma \in \Gamma} R_\gamma^{-1}\Bigr)^{-1} \;\le\; \min_{\gamma \in \Gamma} R_\gamma .
+\]
+
+(c) Let $E$ be a set, $h \colon E \to \mathbb{N}$, $q \in K$ with $q > 1$, $n, M \in \mathbb{N}$, $\Gamma$ a finite nonempty set, and for each $\gamma \in \Gamma$ a finite nonempty $P_\gamma \subseteq E$ with $\vert P_\gamma\vert  \le M$. Put
+
+\[
+  L^\ast = \min_{\gamma \in \Gamma}\, \max_{e \in P_\gamma} h(e), \qquad
+  R_\gamma = \sum_{e \in P_\gamma} q^{\,n h(e)}, \qquad
+  R_{\mathrm{eff}} = \Bigl(\sum_{\gamma \in \Gamma} R_\gamma^{-1}\Bigr)^{-1} .
+\]
+
+Then $q^{\,n L^\ast} / \vert \Gamma\vert \le\allowbreak{} R_{\mathrm{eff}} \le\allowbreak{} M\, q^{\,n L^\ast}$.
+
+(d) Let $L_1 < L_2$ in $\mathbb{N}$, $n \in \mathbb{N}$, and $q, M_1, C_2, R_1, R_2 \in K$ with $q > 1$ and $C_2 > 0$. If $R_1 \le M_1 q^{\,n L_1}$, $q^{\,n L_2}/C_2 \le R_2$ and $M_1 C_2 < q^{\,n (L_2 - L_1)}$, then $R_1 < R_2$.
+
+\begin{enumerate}
+  \item \emph{(A pair-count identity.)} Let $F$ be any field, $N \colon \mathbb{N} \to \mathbb{N}$ and $b, e \in F$. For $(Z, A) \in \mathbb{N}^2$ put $f(Z, A) = b\, N(A) - e \binom{Z}{2}$, and for finite lists $\mathbf{r}, \mathbf{p}$ of such pairs put $Q(\mathbf{r} \to\allowbreak{} \mathbf{p}) =\allowbreak{} \sum_{\mathbf{p}} f -\allowbreak{} \sum_{\mathbf{r}} f$. Then
+\end{enumerate}
+
+\[
+\begin{aligned}
+  Q\bigl((1,2),(1,2) \to (1,3),(1,1)\bigr) - Q\bigl((1,2),(1,2) \to (2,3),(0,1)\bigr) &= e,\\
+  Q\bigl((2,3),(2,3) \to (2,4),(1,1),(1,1)\bigr) - Q\bigl((1,3),(1,3) \to (2,4),(0,1),(0,1)\bigr) &= 2e,
+\end{aligned}
+\]
+so for $e \ne 0$ the second difference divided by the first is $2$, and for $e = 0$ the two $Q$ values in the first line are equal.
+
+In part 1, $g$ is the Lagrangian dual function of Proposition \textbackslash\{\}ref\{prop\}, evaluated at $\mu$, for the problem "minimise $c$ over feasible states", and (d) says that $\rho_\star$, which depends only on $c$, $\chi$, $\mu$ and $\delta$, makes the penalised height $H_\rho$ exact: $s^\ast$ is a global minimiser at $\rho_\star$ and above it every infeasible state lies strictly higher. Part 2(c) follows from (a) applied to each $P_\gamma$ and from (b), in the spirit of the series and parallel laws for networks \cite{doyle-snell1984, foster1924} and of capacity estimates through minimax saddles \cite{bovier-eckhoff-gayrard-klein2002, bovier-eckhoff-gayrard-klein2004}. In part 3 the pairs $(Z, A)$ serve as labels of fragments, a charge and a mass number; nothing beyond the identities is claimed.
+\end{proposition}
+
+\begin{proof}[{Proof: the exact-penalty threshold, the resistance sandwiches and the pair-count identity}]
+  \label{prf:canonical-exact-penalty-and-resistance-sandwich}
+  \blockannot[drafted]{prf:canonical-exact-penalty-and-resistance-sandwich}{}{quantum-observable-universe/appendix-mass-binding-algorithms/canonical-exact-penalty-and-resistance-sandwich-proof.md}
+  \uses{prop:canonical-exact-penalty-and-resistance-sandwich, prop:lagrangian-dual-function}
+The three parts are independent. Part 1 rests on one comparison, that the penalty $\sum_j \mu_j v_j$ dominates the Lagrangian term $-\mu \cdot \chi$; part 2 on bounding a sum by its largest term; part 3 on counting pairs.
+
+\emph{Part 1(a).} Each $v_j(s)$ is $\ge 0$, and $v_j(s) = 0$ exactly when $-\chi_j(s) \le 0$, that is $\chi_j(s) \ge 0$. A sum of squares in an ordered field vanishes only when every square does, and a square vanishes only when its base does. So $V(s) = 0$ if and only if every $v_j(s) = 0$, which is feasibility. On a feasible state both penalty terms vanish, $\sum_j \mu_j v_j(s) = 0$ and $V(s) = 0$, so $H_\rho(s) = c(s)$ whatever $\mu$ and $\rho$ are.
+
+\emph{Part 1(b).} On a feasible state $V(s) = 0$, so $E_\rho(s) =\allowbreak{} c(s) -\allowbreak{} \mu \cdot \chi(s)$, which equals $c(s)$ exactly when $\mu \cdot \chi(s) = 0$. So $E_\rho$ is exact on $s$ only under complementary slackness at $s$, unlike $H_\rho$.
+
+\emph{Part 1(c).} By the definition of $g$ as a minimum over $S$, $g \le c(s) - \mu \cdot \chi(s)$. Termwise, $-\chi_j(s) \le\allowbreak{} \max(0, -\chi_j(s)) =\allowbreak{} v_j(s)$, and multiplying by $\mu_j \ge 0$ keeps the inequality: $-\mu_j \chi_j(s) \le \mu_j v_j(s)$. Summing over $j$ gives $-\mu \cdot \chi(s) \le\allowbreak{} \sum_j \mu_j v_j(s)$, hence $g \le c(s) + \sum_j \mu_j v_j(s)$. This is the only place where $\mu \ge 0$ is used.
+
+\emph{Part 1(d).} Write $D = c(s^\ast) - g$. Applying (c) at the feasible state $s^\ast$, where the penalty vanishes, gives $g \le c(s^\ast)$, so $D \ge 0$ and $\rho_\star = 2D/\delta \ge 0$. By (a), $H_{\rho_\star}(s^\ast) = c(s^\ast)$, and the threshold is chosen so that
+
+\[
+  \tfrac{\rho_\star}{2}\, \delta = D .
+\]
+
+Now take any $s$. If $s$ is feasible, $H_{\rho_\star}(s) =\allowbreak{} c(s) \ge\allowbreak{} c(s^\ast)$ by (a) and the minimality of $c(s^\ast)$. If $s$ is infeasible and $c(s) +\allowbreak{} \sum_j \mu_j v_j(s) \le\allowbreak{} c(s^\ast)$, the hypothesis gives $V(s) \ge \delta$, so the quadratic term is at least $\tfrac{\rho_\star}{2} \delta = D$, while (c) bounds the rest from below by $g$:
+
+\[
+  H_{\rho_\star}(s) \;\ge\; g + D \;=\; c(s^\ast).
+\]
+
+If $s$ is infeasible and $c(s) +\allowbreak{} \sum_j \mu_j v_j(s) >\allowbreak{} c(s^\ast)$, the quadratic term is $\ge 0$ and $H_{\rho_\star}(s) > c(s^\ast)$ directly. So $s^\ast$ minimises $H_{\rho_\star}$. The threshold is exactly what pays for the duality gap $D$ on the infeasible states that the linear penalty alone would let fall below $c(s^\ast)$.
+
+For the strict statement take $\rho > \rho_\star \ge 0$ and $s$ infeasible. By (a), $V(s) > 0$. In the first case, $\tfrac{\rho}{2} V(s) >\allowbreak{} \tfrac{\rho_\star}{2} V(s) \ge\allowbreak{} \tfrac{\rho_\star}{2} \delta =\allowbreak{} D$, so $H_\rho(s) >\allowbreak{} g +\allowbreak{} D =\allowbreak{} c(s^\ast) =\allowbreak{} H_\rho(s^\ast)$. In the second case, $\tfrac{\rho}{2} V(s) > 0$ and $c(s) +\allowbreak{} \sum_j \mu_j v_j(s) >\allowbreak{} c(s^\ast)$, so again $H_\rho(s) > c(s^\ast)$. Feasible states never enter this argument, which is why minimality of $c(s^\ast)$ is not needed.
+
+\emph{Part 1(e).} The argument is the same with $c(s) - \mu \cdot \chi(s)$ in place of $c(s) + \sum_j \mu_j v_j(s)$ and $L$ in place of $c(s^\ast)$. The lower bound $g \le c(s) - \mu \cdot \chi(s)$ is now the definition of $g$ itself, which is why no sign condition on $\mu$ is needed. Put $\rho' = 2(L - g)/\delta \ge 0$, so $\tfrac{\rho'}{2} \delta = L - g$. For infeasible $s$ in the sublevel set, $V(s) \ge \delta$ and $V(s) > 0$, so $\tfrac{\rho}{2} V(s) >\allowbreak{} \tfrac{\rho'}{2} V(s) \ge\allowbreak{} L -\allowbreak{} g$ and $E_\rho(s) > g + (L - g) = L$. Outside the sublevel set, $c(s) - \mu \cdot \chi(s) > L$ and the quadratic term is positive (since $\rho > \rho' \ge 0$ and $V(s) > 0$).
+
+\emph{Part 2(a).} The maximum is one of the terms, and the other terms are $\ge 0$, so it is at most the sum. Each term is at most the maximum, so the sum is at most $\vert P\vert $ times the maximum.
+
+\emph{Part 2(b).} Let $R_{\min} = R_{\gamma_0}$ be the minimum. The sum $\Sigma = \sum_\gamma R_\gamma^{-1}$ contains the term $R_{\min}^{-1}$ and all its terms are positive, so $\Sigma \ge R_{\min}^{-1} > 0$. Each $R_\gamma \ge R_{\min} > 0$ gives $R_\gamma^{-1} \le R_{\min}^{-1}$, so $\Sigma \le\allowbreak{} \vert \Gamma\vert \, R_{\min}^{-1}$. Inversion reverses inequalities between positive elements, so $R_{\min}/\vert \Gamma\vert \le\allowbreak{} \Sigma^{-1} \le\allowbreak{} R_{\min}$. In words: a parallel family conducts at least as well as its best channel and at most $\vert \Gamma\vert $ times as well.
+
+\emph{Part 2(c).} Fix $\gamma$ and let $L_\gamma =\allowbreak{} \max_{e \in P_\gamma} h(e)$. Since $q \ge 1$, the map $k \mapsto q^{k}$ is non-decreasing on $\mathbb{N}$, so the largest term of $R_\gamma$ is $q^{\,n L_\gamma}$. By (a) applied to the positive terms $q^{\,n h(e)}$,
+
+\[
+  q^{\,n L_\gamma} \;\le\; R_\gamma \;\le\; |P_\gamma|\, q^{\,n L_\gamma} \;\le\; M\, q^{\,n L_\gamma} .
+\]
+
+In particular $R_\gamma > 0$, so (b) applies: $\min_\gamma R_\gamma / \vert \Gamma\vert \le\allowbreak{} R_{\mathrm{eff}} \le\allowbreak{} \min_\gamma R_\gamma$. It remains to compare $\min_\gamma R_\gamma$ with $q^{\,n L^\ast}$. Every $L_\gamma \ge L^\ast$, so $R_\gamma \ge\allowbreak{} q^{\,n L_\gamma} \ge\allowbreak{} q^{\,n L^\ast}$ for all $\gamma$, and $\min_\gamma R_\gamma \ge\allowbreak{} q^{\,n L^\ast}$. Choosing $\gamma_1$ with $L_{\gamma_1} = L^\ast$, $\min_\gamma R_\gamma \le\allowbreak{} R_{\gamma_1} \le\allowbreak{} M q^{\,n L^\ast}$. Dividing the first bound by $\vert \Gamma\vert  > 0$ and combining gives the claim.
+
+\emph{Part 2(d).} Since $L_1 < L_2$, the natural number $n L_2$ equals $n L_1 + n(L_2 - L_1)$, so $q^{\,n L_2} =\allowbreak{} q^{\,n L_1}\, q^{\,n(L_2 - L_1)}$. Multiplying the hypothesis $M_1 C_2 < q^{\,n(L_2 - L_1)}$ by $q^{\,n L_1} > 0$ gives $M_1 C_2\, q^{\,n L_1} < q^{\,n L_2}$, and dividing by $C_2 > 0$ gives $M_1 q^{\,n L_1} < q^{\,n L_2}/C_2$. Then
+
+\[
+  R_1 \;\le\; M_1 q^{\,n L_1} \;<\; q^{\,n L_2}/C_2 \;\le\; R_2 .
+\]
+
+\emph{Part 3.} The only values of $\binom{Z}{2}$ that occur are $\binom{0}{2} = \binom{1}{2} = 0$ and $\binom{2}{2} = 1$. In the first line the reactant lists agree and cancel. The products are $f(1,3) + f(1,1) = b N(3) + b N(1)$ and $f(2,3) +\allowbreak{} f(0,1) =\allowbreak{} b N(3) -\allowbreak{} e +\allowbreak{} b N(1)$, which differ by $e$; the only difference is the one pair in $(2,3)$. In the second line
+
+\[
+\begin{aligned}
+  Q\bigl((2,3),(2,3) \to (2,4),(1,1),(1,1)\bigr) &= \bigl(b N(4) - e + 2 b N(1)\bigr) - \bigl(2 b N(3) - 2e\bigr),\\
+  Q\bigl((1,3),(1,3) \to (2,4),(0,1),(0,1)\bigr) &= \bigl(b N(4) - e + 2 b N(1)\bigr) - 2 b N(3),
+\end{aligned}
+\]
+whose difference is $2e$: the two reactants $(2,3)$ each carry one pair. The terms in $b$ cancel in both lines whatever $N$ is, and only the pair counts survive. For $e \ne 0$ the quotient is $2e/e = 2$, and for $e = 0$ the first difference is $0$.
+\end{proof}
+
+\begin{proposition}[{Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone}]
+  \label{prop:cascade-termination-light-cone}
+  \blockannot[compiled]{prop:cascade-termination-light-cone}{QOU.Optimization.ChainReaction.exists_stable_of_potential}{quantum-observable-universe/appendix-mass-binding-algorithms/cascade-termination-light-cone.md}
+Let $S$ be a set and let $\to$ be a binary relation on $S$, read as "an improving move". Call $s \in S$ \emph{stable} if there is no $t$ with $s \to t$. Let $E : S \to \mathbb{N}$ be a \emph{potential}: $s \to t$ implies $E(t) < E(s)$.
+
+\begin{enumerate}
+  \item \emph{(Termination.)} Every $s \in S$ reaches a stable state: there are $s = s_0 \to s_1 \to \cdots \to s_k$ with $k \ge 0$ and $s_k$ stable.
+  \item \emph{(Stable starts do not move.)} If $s$ is stable and $s = s_0 \to \cdots \to s_k$ ends in a stable state, then $s_k = s$; indeed $k = 0$, since a stable state admits no first move.
+  \item \emph{(No infinite cascade.)} If $(s_k)_{k \in \mathbb{N}}$ satisfies $s_k \to s_{k+1}$ for every $k$, then $E(s_k) + k \le E(s_0)$ for every $k$. Consequently no such sequence exists.
+  \item \emph{(Light cone.)} Let $I$ and $A$ be sets, let $\sim$ be a binary relation on $I$, and let $F : A^I \to A^I$ be \emph{local}: whenever $x, y \in A^I$ agree at every $j$ with $i \sim j$, then $F(x)_i = F(y)_i$. For $D \subseteq I$ put $R_0(D) = D$ and $R_{t+1}(D) =\allowbreak{} \{ i : i \sim\allowbreak{} j \text{ for some } j \in R_t(D) \}$. If $x, y \in A^I$ agree outside $D$, then for every $t \in \mathbb{N}$ and every $i \notin R_t(D)$,
+\end{enumerate}
+
+\[
+  F^{t}(x)_i = F^{t}(y)_i .
+\]
+
+Nothing is assumed about $S$, $I$ or $A$: no finiteness, order or ring structure. If $\to$ is contained in a strict order on a finite set $S$, ranking the elements of $S$ gives a potential (standard; not formalised here). In part 4, $R_t(D)$ is the set of indices joined to $D$ by a walk of exactly $t$ steps of $\sim$; when $\sim$ is reflexive it is the set of indices within $t$ steps of $D$. The argument of part 3 applied to a finite cascade $s_0 \to \cdots \to s_k$ gives $E(s_k) + k \le E(s_0)$, so every cascade from $s$ has at most $E(s)$ moves; this remark is an immediate consequence of the same induction and is not a separate formal statement.
+\end{proposition}
+
+\begin{proof}[{Proof: cascades of improving moves terminate under a potential, and synchronous local updates have a light cone}]
+  \label{prf:cascade-termination-light-cone}
+  \blockannot[drafted]{prf:cascade-termination-light-cone}{}{quantum-observable-universe/appendix-mass-binding-algorithms/cascade-termination-light-cone-proof.md}
+  \uses{prop:cascade-termination-light-cone}
+\emph{Part 1} is a strong induction on the value of the potential. Suppose every state of potential less than $n$ reaches a stable state, and let $E(s) = n$. If $s$ is stable, the empty cascade ($k = 0$) works. Otherwise there is a move $s \to u$, and $E(u) < E(s) = n$ because $E$ is a potential. By the induction hypothesis $u$ reaches a stable state $t$, and putting the move $s \to u$ in front of that cascade gives a cascade from $s$ to $t$. Since every state has some natural-number potential, this covers every $s$. The induction is well founded precisely because $E$ takes values in $\mathbb{N}$, where there is no infinite strictly decreasing sequence; a potential with values in an ordered ring such as $\mathbb{Z}$ or $\mathbb{Q}$ would not do.
+
+\emph{Part 2.} A cascade either has no moves, in which case it ends where it starts, or it begins with a move $s \to s_1$. The second case is impossible when $s$ is stable, so $k = 0$ and $s_k = s$.
+
+\emph{Part 3.} The inequality $E(s_k) + k \le E(s_0)$ is proved by induction on $k$. For $k = 0$ it reads $E(s_0) \le E(s_0)$. If it holds for $k$, the move $s_k \to s_{k+1}$ lowers the potential by at least one, $E(s_{k+1}) + 1 \le E(s_k)$, and adding this to the hypothesis gives $E(s_{k+1}) + (k+1) \le E(s_0)$. Each move costs at least one unit of potential, and the potential started with only $E(s_0)$ units. Taking $k = E(s_0) + 1$ gives $E(s_k) + E(s_0) + 1 \le E(s_0)$, which is impossible in $\mathbb{N}$, so an infinite cascade cannot exist.
+
+\emph{Part 4} is an induction on $t$, proving the claim for all $i$ at once. For $t = 0$, $R_0(D) = D$, and $x$ and $y$ agree outside $D$ by hypothesis. For the step, let $i \notin R_{t+1}(D)$. By definition of $R_{t+1}(D)$, no $j$ with $i \sim j$ lies in $R_t(D)$. The induction hypothesis therefore gives $F^t(x)_j = F^t(y)_j$ at every such $j$: the two configurations after $t$ rounds agree at every index that round $t+1$ reads at $i$. Locality of $F$ then gives $F(F^t(x))_i = F(F^t(y))_i$, that is $F^{t+1}(x)_i = F^{t+1}(y)_i$. In words, a difference can travel at most one step of $\sim$ per round, because each round reads only neighbours.
+\end{proof}
+
+\section{Transfer-matrix notation, general form, and knot-pair operators}
 \label{sec:tm-notation}
 \sectionannot{sec:tm-notation}
 \phantomsection\label{sec:tm-notation-intro}
@@ -121344,6 +122154,12 @@ John~W. Barrett and Bruce~W. Westbury.
 \newblock {Spherical categories}.
 \newblock {\em Advances in Mathematics}, 143(2):357--375, 1999.
 
+\bibitem{bartl2012}
+David Bartl.
+\newblock {A very short algebraic proof of the Farkas Lemma}.
+\newblock {\em Mathematical Methods of Operations Research}, 75(1):101--104,
+  2012.
+
 \bibitem{bartlett-rudolph-spekkens2007}
 Stephen~D. Bartlett, Terry Rudolph, and Robert~W. Spekkens.
 \newblock {Reference frames, superselection rules, and quantum information}.
@@ -121704,6 +122520,18 @@ Sz. Borsanyi, S.~Durr, Z.~Fodor, C.~Hoelbling, S.~D. Katz, S.~Krieg,
   L.~Lellouch, T.~Lippert, A.~Portelli, K.~K. Szabo, and B.~C. Toth.
 \newblock {Ab initio calculation of the neutron-proton mass difference}.
 \newblock 2015.
+
+\bibitem{bovier-eckhoff-gayrard-klein2002}
+Anton Bovier, Michael Eckhoff, V{\'{e}}ronique Gayrard, and Markus Klein.
+\newblock {Metastability and low lying spectra in reversible Markov chains}.
+\newblock {\em Communications in Mathematical Physics}, 228(2):219--255, 2002.
+
+\bibitem{bovier-eckhoff-gayrard-klein2004}
+Anton Bovier, Michael Eckhoff, V{\'{e}}ronique Gayrard, and Markus Klein.
+\newblock {Metastability in reversible diffusion processes I: Sharp asymptotics
+  for capacities and exit times}.
+\newblock {\em Journal of the European Mathematical Society}, 6(4):399--424,
+  2004.
 
 \bibitem{boyd-vandenberghe-2004}
 Stephen Boyd and Lieven Vandenberghe.
@@ -122702,6 +123530,11 @@ Otto Forster.
 \newblock {\em {Lectures on Riemann Surfaces}}.
 \newblock Number~81 in Graduate Texts in Mathematics. Springer, 1981.
 
+\bibitem{foster1924}
+Ronald~M. Foster.
+\newblock {A reactance theorem}.
+\newblock {\em Bell System Technical Journal}, 3(2):259--267, 1924.
+
 \bibitem{foth2002}
 Philip Foth.
 \newblock {Tetraplectic structures, tri-momentum maps, and quaternionic flag
@@ -122815,6 +123648,11 @@ Cohl Furey.
 \newblock {\em {Standard model physics from an algebra?}}
 \newblock PhD thesis, 2016.
 
+\bibitem{futer-gueritaud-angled}
+David Futer and François Gu{\'{e}}ritaud.
+\newblock {From angled triangulations to hyperbolic structures}.
+\newblock In {\em Contemporary Mathematics}.
+
 \bibitem{arxiv-1204.4824v2}
 Davide Gaiotto, Gregory~W. Moore, and Andrew Neitzke.
 \newblock {Spectral networks}.
@@ -122849,6 +123687,11 @@ Einan Gardi, Georges Grunberg, and Marek Karliner.
 Stavros Garoufalidis.
 \newblock {On the characteristic and deformation varieties of a knot}.
 \newblock {\em Geometry and Topology Monographs}, 7:291--309, 2004.
+
+\bibitem{garoufalidis2012}
+Stavros Garoufalidis.
+\newblock {The 3D index of an ideal triangulation and angle structures}.
+\newblock 2012.
 
 \bibitem{garoufalidis2018}
 Stavros Garoufalidis.
@@ -124993,6 +125836,11 @@ Ryan Ringle, Georg Bollen, and Stefan Schwarz.
 \newblock {Penning trap mass spectrometry at NSCL and FRIB}.
 \newblock {\em International Journal of Mass Spectrometry}, 349-350:87--93,
   2013.
+
+\bibitem{rivin1994}
+Igor Rivin.
+\newblock {Euclidean structures on simplicial surfaces and hyperbolic volume}.
+\newblock {\em Annals of Mathematics}, 139(3):553--580, 1994.
 
 \bibitem{robinson1966}
 Abraham Robinson.
