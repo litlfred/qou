@@ -87,14 +87,12 @@ theorem term_cert {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (hx1 : x ≠ 1) (hxq :
   have hA' : prodA' q x n = prodA q x n * (1 - x * q ^ (n + 1)) / (1 - x * q) := by
     have h := (prodA_succ' q x n).symm.trans (prodA_succ q x n)
     have hne : (1 - x * q) ≠ 0 := sub_ne_zero.mpr (Ne.symm hxq)
-    field_simp
-    linear_combination h
+    linear_combination (1 - x * q)⁻¹ * h - prodA' q x n * mul_inv_cancel₀ hne
   have hC : prodC q x n = prodD q x n * (x - q ^ n) / (x - 1) := by
     have h := (prodD_succ' q x n).symm.trans (prodD_succ q x n)
     have hne : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
     rw [eq_div_iff hne]
-    field_simp at h
-    linear_combination h
+    linear_combination x * h + (prodC q x n - prodD q x n * q ^ n) * mul_inv_cancel₀ hx
   have hE1 : q⁻¹ ^ ((n + 1) * (n + 1)) = q⁻¹ ^ (n * n) * (q ^ n)⁻¹ * (q ^ n)⁻¹ * q⁻¹ := by
     rw [← inv_pow, show (n + 1) * (n + 1) = n * n + n + n + 1 by ring, pow_add, pow_add,
       pow_add, pow_one]
@@ -110,8 +108,13 @@ theorem term_cert {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (hx1 : x ≠ 1) (hxq :
   generalize q⁻¹ ^ (n * n) = E
   generalize prodA q x n = P
   generalize prodD q x n = D
-  field_simp
-  ring
+  have e1 : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ h1x
+  have e2 : (1 - x * q) * (1 - x * q)⁻¹ = 1 := mul_inv_cancel₀ h1xq
+  have e3 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have e4 : z * z⁻¹ = 1 := mul_inv_cancel₀ hz
+  have e5 : x * x⁻¹ = 1 := mul_inv_cancel₀ hx
+  simp only [div_eq_mul_inv, ← inv_pow, one_mul]
+  linear_combination (-D*E*P*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^3*x^2*z + D*E*P*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x*z + D*E*P*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x - D*E*P*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q - D*E*P*q⁻¹*x⁻¹^5*z⁻¹^2*q^2*x*z^2 + D*E*P*q⁻¹*x⁻¹^5*z⁻¹^2*q*z + D*E*P*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x*z - D*E*P*q⁻¹*x⁻¹^4*z⁻¹^2*q + D*E*P*q⁻¹*x⁻¹^3*z⁻¹^2*q^3*x*z^2 - D*E*P*q⁻¹*x⁻¹^3*z⁻¹^2*q^2*z - D*E*P*q⁻¹*x⁻¹^2*z⁻¹^2*q^3*x*z + D*E*P*q⁻¹*x⁻¹^2*z⁻¹^2*q^2 + D*E*P*x⁻¹^4*q - D*E*P*x⁻¹^2*q^2) * e1 + (-D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^5*z⁻¹^2*q^2*x^2*z^2 + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^5*z⁻¹^2*q^2*x*z^2 + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^5*z⁻¹^2*q*x*z - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^5*z⁻¹^2*q*z + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x^2*z - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x*z - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q*x + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^3*x^2*z^2 - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^3*x*z^2 - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^2*x*z + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^2*z - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^3*x^2*z + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^3*x*z + D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^2*x - D*E*P*(x - 1)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^2 + D*E*P*(x - 1)⁻¹*x⁻¹^5*z⁻¹^2*x^2 - D*E*P*(x - 1)⁻¹*x⁻¹^5*z⁻¹^2*x*z - D*E*P*(x - 1)⁻¹*x⁻¹^5*z⁻¹^2*x + D*E*P*(x - 1)⁻¹*x⁻¹^5*z⁻¹^2*z + D*E*P*(x - 1)⁻¹*x⁻¹^4*q*x - D*E*P*(x - 1)⁻¹*x⁻¹^4*q - D*E*P*(x - 1)⁻¹*x⁻¹^2*q^2*x + D*E*P*(x - 1)⁻¹*x⁻¹^2*q^2) * e2 + (-D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*q*x^3 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*q*x^2*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*q*x^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*q*x*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*x^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*x*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^5*z⁻¹^2*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^4*q^2*x^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^4*q^2*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^4*q*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^4*q - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^3*x^3*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^3*x^2*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x^2*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q^2*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*z⁻¹^2*q + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*q^3*x^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*q^3*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*q^2*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*x⁻¹^2*q^2) * e3 + (-D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹*q^3*x^2*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹*q^3*x*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹*q^2*x*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹*q^2*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*q^3*x^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*q^3*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*q^2*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*q^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹*q^4*x^2*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹*q^4*x*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹*q^3*x*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹*q^3*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*q^4*x^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*q^4*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*q^3*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*q^3) * e4 + (-D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^3*x^2*z^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^3*x*z^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x*z^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*x - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q^2*z^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q*x + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^4*z⁻¹^2*q + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^3*x^2*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^3*x*z - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^2*x*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^3*z⁻¹^2*q^2*z + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^4*x^2*z^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^4*x*z^2 - D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^3*x*z^2 + D*E*P*(x - 1)⁻¹*(1 - x * q)⁻¹*q⁻¹*x⁻¹^2*z⁻¹^2*q^3*z^2) * e5
 
 theorem cert_zero (q x : K) : cert q x 0 = q * (q / x ^ 2 - 1 / x ^ 4) := by
   simp [cert, prodA, prodD]
@@ -130,8 +133,7 @@ theorem sum_recurrence {q : K} (hq : q ≠ 0) {N : ℕ} (hx1 : q ^ N ≠ 1)
   rw [mul_sum, mul_sum, ← sum_add_distrib]
   rw [sum_congr rfl fun n _ => term_cert hq hx hx1 hxq n, sum_range_sub, cert_top hq,
     cert_zero, trRhs]
-  field_simp
-  ring
+  linear_combination (q ^ 2 * ((q ^ N)⁻¹) ^ 2 * (q ^ N * (q ^ N)⁻¹ + 1)) * mul_inv_cancel₀ hx
 
 open QCalculus.HabiroSeries in
 /-- The Habiro tower at colour `N ≥ 1` is the sum of the `term0` summands. -/

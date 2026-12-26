@@ -447,7 +447,6 @@
   },
   "CompactQuantumMetrics/HaarMomentKernel.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize HPow K ℤ ?m.8). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -458,13 +457,11 @@
   },
   "CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
    "field-class": 5,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (26 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "CompactQuantumMetrics/OqSU2TwistedDerivations.lean": {
    "field-class": 3,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -505,7 +502,6 @@
   },
   "HeckeTemperleyLieb/MixedCumulantTiltBounds.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize HDiv K K ?m.54). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1049,7 +1045,6 @@
   },
   "QCalculus/HabiroTrefoil.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv K K ?m.20). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1060,7 +1055,6 @@
   },
   "QCalculus/MasbaumTwistCoefficients.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1111,7 +1105,6 @@
   },
   "QOU/BringsSurface/BringChiralityBits.lean": {
    "field-class": 4,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (32 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1512,7 +1505,6 @@
   },
   "QOU/GrobnerShirshov/QSerreGS.lean": {
    "field-class": 2,
-   "field-tactic": 6,
    "pr": "#11549",
    "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
   },
@@ -1523,7 +1515,6 @@
   },
   "QOU/GrobnerShirshov/QSerreStandard.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11549",
    "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
   },
@@ -1534,7 +1525,6 @@
   },
   "QOU/InformationTheory/ToffoliAllOrderingsConeAndRadical.lean": {
    "field-class": 5,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },

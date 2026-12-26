@@ -7,6 +7,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -918,21 +919,51 @@ def gramConvD {F : Type*} [Field F] (q : F) : Fin 6 → Fin 6 → F :=
 def toffoliNF {F : Type*} [Field F] (k0 k1 k2 : Bool) (q : F) : Fin 6 → F :=
   fun j => toffoli8NF k0 k1 k2 (q - 1 / q) j / 8
 
+set_option maxHeartbeats 1600000 in
 theorem gramConvD_eq_cleared {F : Type*} [Field F] {q : F}
     (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) (i j : Fin 6) :
     gramConvD q i j = gramConvDCleared q i j / (q ^ 2 + 1) ^ 2 := by
+  have ev : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hd
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   fin_cases i <;> fin_cases j <;>
   · dsimp only [gramConvD, gramMatrixZH, gramConvDCleared]
-    field_simp
-    try ring
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, one_mul]
+    first
+      | ring1
+      | linear_combination (-2*q^4*(q ^ 2 + 1)⁻¹ + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * ev + (-2*q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 - 2*q^2*(q ^ 2 + 1)⁻¹^2) * eu
+      | linear_combination (-q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * ev
+      | linear_combination (-q^3*(q ^ 2 + 1)⁻¹) * ev
+      | linear_combination (-q^3*(q ^ 2 + 1)⁻¹) * ev + (-q^5*(q ^ 2 + 1)⁻¹^2) * eu
+      | linear_combination (-q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * ev + (-q^4*(q ^ 2 + 1)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2) * eu
+      | linear_combination (-q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹) * ev + (-2*q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2) * eu
+      | linear_combination (-q^5*(q ^ 2 + 1)⁻¹ + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹) * ev + (-3*q^7*(q ^ 2 + 1)⁻¹^2 + 3*q^6*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^5*(q ^ 2 + 1)⁻¹^2 - 2*q^3*(q ^ 2 + 1)⁻¹^2 + q^2*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q*(q ^ 2 + 1)⁻¹^2) * eu
+      | linear_combination (-q^6*(q ^ 2 + 1)⁻¹ + 3*q^5*q⁻¹*(q ^ 2 + 1)⁻¹ - 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 3*q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 3*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * ev + (-4*q^8*(q ^ 2 + 1)⁻¹^2 + 6*q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 - 4*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - 3*q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + 2*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - 4*q^4*(q ^ 2 + 1)⁻¹^2 + 3*q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q*q⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 + 1)⁻¹^2) * eu
 
+set_option maxHeartbeats 1600000 in
 theorem toffoliNF_eq_cleared {F : Type*} [Field F] {q : F}
     (hq : q ≠ 0) (h8 : (8 : F) ≠ 0) (k0 k1 k2 : Bool) (j : Fin 6) :
     toffoliNF k0 k1 k2 q j = toffoli8NFCleared k0 k1 k2 q j / (8 * q ^ 3) := by
+  have et : (8 : F) * (8 : F)⁻¹ = 1 := mul_inv_cancel₀ h8
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   cases k0 <;> cases k1 <;> cases k2 <;> fin_cases j <;>
   · dsimp only [toffoliNF, toffoli8NF, toffoli8NFCleared, chain0Scaled, chain1Scaled, crossing2]
-    field_simp
-    try ring
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, one_mul]
+    first
+      | ring1
+      | linear_combination (-2*q^4*(8 : F)⁻¹*q⁻¹^2 - 2*q^3*(8 : F)⁻¹*q⁻¹ + 4*q^2*(8 : F)⁻¹*q⁻¹^2 - 2*q^2*(8 : F)⁻¹ + 4*q*(8 : F)⁻¹*q⁻¹ - 2*(8 : F)⁻¹*q⁻¹^2) * eu
+      | linear_combination (-2*q^4*(8 : F)⁻¹*q⁻¹^2 - 2*q^3*(8 : F)⁻¹*q⁻¹ - 4*q^2*(8 : F)⁻¹*q⁻¹^2 - 2*q^2*(8 : F)⁻¹ - 4*q*(8 : F)⁻¹*q⁻¹ - 2*(8 : F)⁻¹*q⁻¹^2 - 8*(8 : F)⁻¹) * eu
+      | linear_combination (-4*q^3*(8 : F)⁻¹*q⁻¹^2 - 4*q^2*(8 : F)⁻¹*q⁻¹ + 4*q*(8 : F)⁻¹*q⁻¹^2 - 4*q*(8 : F)⁻¹ + 4*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (-4*q^4*(8 : F)⁻¹*q⁻¹^2 - 4*q^3*(8 : F)⁻¹*q⁻¹ - 4*q^2*(8 : F)⁻¹ - 4*(8 : F)⁻¹*q⁻¹^2 - 8*(8 : F)⁻¹) * eu
+      | linear_combination (-8*q^2*(8 : F)⁻¹*q⁻¹^2 - 8*q*(8 : F)⁻¹*q⁻¹ - 8*(8 : F)⁻¹) * eu
+      | linear_combination (-8*q^3*(8 : F)⁻¹*q⁻¹^2 - 8*q^2*(8 : F)⁻¹*q⁻¹ + 8*q*(8 : F)⁻¹*q⁻¹^2 - 8*q*(8 : F)⁻¹ + 8*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (-8*q^4*(8 : F)⁻¹*q⁻¹^2 - 8*q^3*(8 : F)⁻¹*q⁻¹ + 16*q^2*(8 : F)⁻¹*q⁻¹^2 - 8*q^2*(8 : F)⁻¹ + 16*q*(8 : F)⁻¹*q⁻¹ - 8*(8 : F)⁻¹*q⁻¹^2) * eu
+      | linear_combination (-8*q^4*(8 : F)⁻¹*q⁻¹^2 - 8*q^3*(8 : F)⁻¹*q⁻¹ + 8*q^2*(8 : F)⁻¹*q⁻¹^2 - 8*q^2*(8 : F)⁻¹ + 8*q*(8 : F)⁻¹*q⁻¹ - 8*(8 : F)⁻¹*q⁻¹^2 - 8*(8 : F)⁻¹) * eu
+      | linear_combination (2*q^4*(8 : F)⁻¹*q⁻¹^2 + 2*q^3*(8 : F)⁻¹*q⁻¹ - 4*q^2*(8 : F)⁻¹*q⁻¹^2 + 2*q^2*(8 : F)⁻¹ - 4*q*(8 : F)⁻¹*q⁻¹ + 2*(8 : F)⁻¹*q⁻¹^2) * eu
+      | linear_combination (2*q^5*(8 : F)⁻¹*q⁻¹^2 + 2*q^4*(8 : F)⁻¹*q⁻¹ + 2*q^3*(8 : F)⁻¹*q⁻¹^2 + 2*q^3*(8 : F)⁻¹ + 2*q^2*(8 : F)⁻¹*q⁻¹ - 2*q*(8 : F)⁻¹*q⁻¹^2 + 8*q*(8 : F)⁻¹ - 8*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (2*q^5*(8 : F)⁻¹*q⁻¹^2 + 2*q^4*(8 : F)⁻¹*q⁻¹ - 2*q^3*(8 : F)⁻¹*q⁻¹^2 + 2*q^3*(8 : F)⁻¹ - 2*q^2*(8 : F)⁻¹*q⁻¹ + 2*q*(8 : F)⁻¹*q⁻¹^2 + 4*q*(8 : F)⁻¹ - 4*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (4*q^3*(8 : F)⁻¹*q⁻¹^2 + 4*q^2*(8 : F)⁻¹*q⁻¹ - 4*q*(8 : F)⁻¹*q⁻¹^2 + 4*q*(8 : F)⁻¹ - 4*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (8*q^3*(8 : F)⁻¹*q⁻¹^2 + 8*q^2*(8 : F)⁻¹*q⁻¹ - 8*q*(8 : F)⁻¹*q⁻¹^2 + 8*q*(8 : F)⁻¹ - 8*(8 : F)⁻¹*q⁻¹) * eu
+      | linear_combination (8*q^5*(8 : F)⁻¹*q⁻¹^2 + 8*q^4*(8 : F)⁻¹*q⁻¹ - 16*q^3*(8 : F)⁻¹*q⁻¹^2 + 8*q^3*(8 : F)⁻¹ - 16*q^2*(8 : F)⁻¹*q⁻¹ + 16*q*(8 : F)⁻¹*q⁻¹^2 + 8*q*(8 : F)⁻¹ - 8*(8 : F)⁻¹*q⁻¹) * eu
 
 /-- **Canonical Convention-D Toffoli LP-Cone Theorem (`toffoli_all_eight_orderings_cone_pos_of_one_lt`):**
 Over any ordered field `F` and every substrate parameter `1 < q`, all $6$ Markov–Gram cone
@@ -963,7 +994,8 @@ theorem toffoli_all_eight_orderings_cone_pos_of_one_lt
             ((8 * q ^ 3 * (q ^ 2 + 1) ^ 2)⁻¹) := by
       intro j
       rw [gramConvD_eq_cleared hq_ne hd_ne i j, toffoliNF_eq_cleared hq_ne h8_ne k0 k1 k2 j]
-      field_simp
+      simp only [div_eq_mul_inv, mul_inv]
+      ring
     simp_rw [hterm, Fin.sum_univ_six, div_eq_mul_inv]
     ring
   rw [h_rel]
