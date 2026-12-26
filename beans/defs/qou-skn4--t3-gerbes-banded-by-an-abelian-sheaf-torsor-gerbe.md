@@ -2,7 +2,7 @@
 # qou-skn4
 $schema: bean/1.0.0
 title: 'T3: gerbes banded by an abelian sheaf; torsor gerbe; carry T2 residuals'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T19:48:14Z
@@ -109,3 +109,6 @@ Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twis
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-26 claimed (thread "Prove TL normal forms are a basis", session_0151ZZJzzBmrxzJFkLCriZmQ)
+First step: measure what main already holds. Since the last update, CechColimit/CechColimitConverse (G1, G1b: refinement, colimit, directed covers, cechObstruction_indep_lift), StackGerbe (Tors(A) gerbe axioms), GerbeCentralExtensionAndCocycleComparison and FibredGerbe/{Defs,Obstruction} (Thm 4.17 for general gerbes, #18718) have landed. Checking each item of this bean against them before doing new work.
