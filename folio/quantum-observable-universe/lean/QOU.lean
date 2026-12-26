@@ -5336,6 +5336,7 @@ import QOU.StandardModel.RankTwoColourJunction.BlockBraidAlgebra
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorDegenerate
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorInstance
+import QOU.StandardModel.RankTwoColourJunction.NineProductCrossings
 import QOU.StandardModel.RankTwoColourJunction.RankOneSplit
 import QOU.StandardModel.RankTwoProductForm
 import QOU.StandardModel.RankTwoProductFormGlue
