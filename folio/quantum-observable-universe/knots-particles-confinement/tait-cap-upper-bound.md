@@ -1,0 +1,6 @@
+Let $A \in \mathbb{N}$ and let $n_{\mathrm{Tait}}(A) = \min\bigl(\binom{A}{2},\, 3\lfloor A/2 \rfloor\bigr)$ be the bond cap of Proposition \ref{prop:collision-fusion-bond-gaps}. Let $E$ be a set of two-element subsets of $\{0, \ldots, A-1\}$, that is, the edge set of a simple graph on $A$ vertices, and let $c : E \to \{0, 1, 2\}$ be a *proper* colouring: two distinct edges of the same colour share no vertex.
+
+1. *(Upper bound.)* $|E| \le n_{\mathrm{Tait}}(A)$. More precisely, each colour class has at most $\lfloor A/2 \rfloor$ edges, so $|E| \le 3\lfloor A/2 \rfloor$, and independently $|E| \le \binom{A}{2}$.
+2. *(Attainment at small sizes.)* For $A \in \{4, 5, 6, 8, 12\}$ there is a properly $3$-edge-coloured simple graph on $A$ vertices with exactly $n_{\mathrm{Tait}}(A)$ edges, namely $6, 6, 9, 12, 18$ edges respectively.
+
+The witnesses in part 2 are the complete graph $K_4$ split into its three perfect matchings; $K_4$ with one isolated vertex added for $A = 5$; and, for $A = 2m$ with $m = 3, 4, 6$, the bipartite graph on vertices $a_0, \ldots, a_{m-1}, b_0, \ldots, b_{m-1}$ with edges $a_i b_{i+k \bmod m}$ for $k = 0, 1, 2$, coloured by $k$. Attainment for other values of $A$ is not part of this statement.

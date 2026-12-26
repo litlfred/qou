@@ -120,7 +120,7 @@ and shows `—` for a chapter that has not been published.
 |---|---------|--------|-----|
 | III.1 | Predicted Particle Spectra | [`predicted-spectra/`](folio/quantum-observable-universe/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predicted-spectra.pdf) |
 | III.2 | Physical Observations | [`observations/`](folio/quantum-observable-universe/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/observations.pdf) |
-| III.3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/quantum-observable-universe/predictions-and-falsifiers/) | — |
+| III.3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/quantum-observable-universe/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predictions-and-falsifiers.pdf) |
 | A | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/quantum-observable-universe/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-periodic-table.pdf) |
 | B | Computational, Dual-Certificate, and Transfer-Matrix Algorithms | [`appendix-mass-binding-algorithms/`](folio/quantum-observable-universe/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-mass-binding-algorithms.pdf) |
 | C | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`appendix-standard-model/`](folio/quantum-observable-universe/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-standard-model.pdf) |
@@ -216,7 +216,7 @@ had drifted badly while this table was maintained by hand.
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
 | The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1304 | 1287 | **1287 sorry-free (98.7%)** |
-| | Conjectures (open) | 345 | 302 | **226 class-axiomatised (65.5%)** |
+| | Conjectures (open) | 345 | 302 | **225 class-axiomatised (65.2%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |

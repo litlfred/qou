@@ -25,7 +25,7 @@ content `β_b − r`, and their difference is `β_a − β_b + 1`.
 
 ## Base ring (§7c)
 
-Generic `[Field K]`.  Nothing archimedean: the proof is a `field_simp`.
+Generic `[Field K]`.  Nothing archimedean: the proof is a short rewrite.
 
 LaTeX label: `lem:seminormal-node-form`
 -/
@@ -56,7 +56,7 @@ theorem seminormalParam_node_form (q : K) (hq : q ≠ 0) (xa xb : K) (hxb : xb �
   have hinv : (((q ^ 2 : K)) ^ d)⁻¹ = xb / (q ^ 2 * xa) := by
     rw [eq_div_iff hxa, ← hd, inv_mul_cancel_left₀ hzp]
   rw [Seminormal.seminormalParam_eq_div, hneg, hinv,
-    show (1 : K) - xb / (q ^ 2 * xa) = (q ^ 2 * xa - xb) / (q ^ 2 * xa) from by field_simp,
+    show (1 : K) - xb / (q ^ 2 * xa) = (q ^ 2 * xa - xb) / (q ^ 2 * xa) from by rw [sub_div, div_self hxa],
     div_div_eq_mul_div]
 
 /-- The `d = 1` value in the shape the `a = b` term of the corner identity produces:

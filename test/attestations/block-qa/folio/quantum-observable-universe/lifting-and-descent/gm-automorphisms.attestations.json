@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-automorphisms",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-automorphisms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a7817be1056f",
+          "ts": "957b6da31c65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.560622Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "GmAutomorphisms.lean over a domain: isGroupLike_iff (group-like nonzero iff T k), algHom_T_eq_of_isGroupLike (endomorphism is q -> q^k), eq_one_or_neg_one_of_surjective (k = +-1), isGroupLike_T. Proof argument (diagonal support, idempotent coefficients in a domain; image spanned by q^{kn}) is the Lean's. Minor: existence of the maps q -> q^k and that q -> q^-1 is an automorphism are asserted, not in Lean (standard; Mathlib LaurentPolynomial.invert). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

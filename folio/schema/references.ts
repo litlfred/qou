@@ -1768,6 +1768,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kashiwara1990-cmp2" },
 
   { id: "alizadeh-haeberly-overton-1997" },
+  { id: "bartl2012" },
   { id: "farkas1902" },
   { id: "kantorovich1939" },
   { id: "rattazzi-rychkov-tonni-vichi2008" },
