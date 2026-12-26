@@ -303,7 +303,9 @@ one-dimensional, so `X` and `Y` are numbers, they commute, and the commutator is
 
 The argument was written down before the run, and the run is a check of it: all 7 cases with different colours of dimension at most 5 and
 multiplicity one give 6 and 0. Where the multiplicity is larger the value depends on `q`. With only two different colours the constant is 3
-and the leptons are not zero. The proof is on paper; it is not in Lean.
+and the leptons are not zero. The argument is in Lean
+(`three_colours`, `three_colours_model` in `QOU/MassTheory/ProtonThreeColours.lean`, PR [#20087](https://github.com/litlfred/qou/pull/20087)),
+for any crossings that exchange the colours and any orders of multiplicity one. That the `U_q(sl₂)` crossings are of this kind is not in Lean.
 
 **What it adds.** Result 5 found the same number at `q = 1` only, as the regular trace of S₃. This trace has that value and those zeros
 for every `q`. It does not contradict result 2, which is about strands of one colour.
