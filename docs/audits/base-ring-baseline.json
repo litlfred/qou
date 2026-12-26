@@ -867,7 +867,7 @@
    "field-class": 1
   },
   "QOU/Confinement/AtomicityLieRank.lean": {
-   "field-class": 10
+   "field-class": 7
   },
   "QOU/Confinement/ChiralityPairBit.lean": {
    "field-class": 1
@@ -1493,7 +1493,7 @@
    "field-class": 4
   },
   "QOU/Observations/CasimirZetaPrefactor.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Observations/ElectronUnitSplit.lean": {
    "field-class": 1
@@ -1511,13 +1511,10 @@
    "field-class": 2
   },
   "QOU/Observations/QPlancherelAsymptoticSkeleton.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Observations/SubstrateParameterLocality.lean": {
    "field-class": 1
-  },
-  "QOU/Observations/benzene_threading_emergence.lean": {
-   "field-class": 2
   },
   "QOU/Observations/centered_hecke_variance_positive.lean": {
    "field-class": 1
