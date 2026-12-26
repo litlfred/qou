@@ -106,22 +106,29 @@ framing leaves no residual `θ` at any order in `h = ln q`.
 
 **Exclusion inside the single-fibre category (new, standard).** The strong-CP
 argument needs `W` of *Hecke type*: the self-braiding `c_{W,W}` has exactly the
-two eigenvalues `q, −q⁻¹`, so that `W^{⊗n}` carries `H_n(q)`. In
+two eigenvalues `q, −q⁻¹` up to one common scale `z`, so that `W^{⊗n}` carries `H_n(q)`. In
 `Rep U_q(sl₂)` at `q ≠ ±1`, not a root of unity:
 
 * `V_j ⊗ V_j = ⊕_{k=0}^{2j} V_k`, and `c` acts on `V_k` by
   `±q^{k(k+1) − 2j(j+1)}`: `2j + 1` distinct eigenvalues. Hecke type forces
-  `j ≤ 1/2`.
-* A three-dimensional object built from `j ∈ {0, 1/2}` is `𝟙³` (eigenvalues
-  `±1`, Hecke only at `q = 1`) or `V ⊕ 𝟙` (eigenvalues `q, −q⁻¹, +1, −1`, four
-  values).
+  `j ≤ 1/2`. For `j = 1/2` the eigenvalues are `q^{1/2}, −q^{-3/2}`, which is Hecke
+  type with `z = q^{-1/2}`.
+* A Hecke-type object does not split: for `X = Y ⊕ Y'` the relation
+  `c² = z(q − q⁻¹)c + z²` gives `z(q − q⁻¹) = 0` on `Y ⊗ Y'`. So the only Hecke-type
+  objects here are `𝟙` and `V`, and `𝟙³` and `V ⊕ 𝟙` are excluded.
+
+*Correction, 2026-12-26.* The first Lean version fixed `z = 1`. No spin meets that condition, `V`
+included, so its spin bound was vacuous. The file now carries the scale `z`, proves that the
+condition is met exactly for `j = 0` and `j = 1/2`, and proves the splitting statement in every
+preadditive braided category linear over a commutative ring. The conclusion is unchanged. Note:
+[`2026-12-26-hecke-type-scale.md`](2026-12-26-hecke-type-scale.md).
 
 So no three-dimensional Hecke-type object exists in the single-fibre category;
 `W` must come from outside it. This is independent of the corpus's
 Frobenius–Schur parity exclusion (cheat sheet §4-A), which tests the `Sym²`
 gate rather than the braiding. Lean: `QOU/StandardModel/HeckeTypeColourExclusion.lean`
-(`one_not_hecke_eigenvalue`, `braidExp_injective`, `hecke_type_spin_le_half`,
-`hecke_type_dim_ne_three`; 0 sorry). The cited input is the eigenvalue formula
+(`heckeType_indecomposable`, `heckeType_spin_iff`, `heckeType_dim_ne_three`,
+`unscaled_condition_fails`; 0 sorry). The cited input is the eigenvalue formula
 `±q^{k(k+1) − 2j(j+1)}` on `V_k ⊂ V_j ⊗ V_j` (Kirillov–Reshetikhin 1989; Kassel XVII).
 
 **Where `W` can come from: the framework's own strand at Markov level 3.**
