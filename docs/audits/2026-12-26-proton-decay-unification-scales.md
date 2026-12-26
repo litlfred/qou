@@ -64,7 +64,7 @@ The doublet without (15,2,2) does not reach either value of 1/alpha_U in chain C
 4. **Together with 1/alpha_U:** the chain A contents miss main's 1/alpha_U (earlier audit). So at two loops no chain tested both reaches it and satisfies the bound.
    At one loop some do, for example chain C with the doublet, (15,2,2) and N_H = 1. The per-order reading was added after the run.
 
-The loop order matters more than any input: going from one to two loops shortens the lifetime by a factor of about 6 to 100.
+The loop order matters more than any input: going from one to two loops shortens the lifetime by a factor of about 6 to 100 in the table (about 8 to 90 with the full integration).
 
 ## Two points corrected in the falsifiers chapter (owner card 2026-12-26 22:48Z)
 - Its table ran the couplings at one loop and called the triplet (1,1,0,1) "Allowed", while the F6 row of the named-choices table excludes the same cell at two loops. This run
@@ -79,3 +79,4 @@ decay channels, and chains without D parity. The factor 3 does not cover these.
 - Confirmed: the normalisation argument; every one-loop entry checked; every verdict; the two-loop table up to the 3 to 5% above; the Krawczyk helper; the comparison with F6.
 - Corrected after it: what the uniqueness proof covers, the size of the mass splitting, the (15,1,1) in chain C, and the edge case in point 3.
 - Not checked: main's published width factors, and the one-loop entry of chain C with the doublet, (15,2,2), N_H = 1 at 41.765.
+- Second pass on the chapter text (PR 20245): no overclaim and no contradiction with this note; three optional wording suggestions applied.

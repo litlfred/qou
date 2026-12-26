@@ -20,7 +20,7 @@ All lifetimes are in units of $10^{34}\;\mathrm{yr}$, in the $\mathrm{SU}(5)$ / 
 
 Simultaneously, Pati–Salam leptoquark exchange $X_\mu$ at $M_{4C} = M_Z(q_0^2 - 1)^{-7} \approx 2.51 \times 10^6\;\mathrm{GeV}$ conserves $(3B, L)$ identically, which forbids $\Delta B \ne 0$ proton decay at $M_{4C}$, while it predicts lepton-flavour-violating $K_L \to \mu e$ separated by $> 256\times$ from current bounds.
 
-With two-loop running, only $(1,1,1,0)$ of the three cells survives the present bound, and its lifetime lies beyond the projected $10$-year reach of Hyper-Kamiokande. An observed $p \to e^+\pi^0$ rate there would therefore exclude $(1,1,1,0)$ as well, and leave none of the three cells unless the corrections that are not included lengthen a triplet lifetime.
+With two-loop running, only $(1,1,1,0)$ of the three cells survives the present bound, and its lifetime lies beyond the projected $10$-year reach of Hyper-Kamiokande. An observed $p \to e^+\pi^0$ rate there would therefore exclude $(1,1,1,0)$ as well, and leave none of the three cells. Both statements hold only if the corrections that are not included change these lifetimes by less than a factor of about four: a larger change could bring $(1,1,1,0)$ within reach, or lift $(1,1,0,1)$ above the present bound.
 
 ### Rare Flavour-Changing Neutral-Current Golden Modes
 
