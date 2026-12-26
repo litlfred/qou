@@ -1,7 +1,7 @@
 ---
 # qou-p494
 title: 'PROVE(lean): instance:HyperbolicVolumeIndependence — noncomputable instance : HyperbolicVolumeIndependence where no_relation  [cited manuscript,zagier1986]'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:01Z
-updated_at: 2026-12-26T22:00:26Z
+updated_at: 2026-12-26T22:14:50Z
 parent: qou-gdcu
 ---
 
@@ -61,3 +61,8 @@ For reference: Vol(4_1) and Vol(5_2) are now unconditional Lean theorems (PR #14
 
 ## 2026-12-26 22:00Z claimed
 Claimed by 'Prove volume additivity over blocks'.
+
+
+
+## 2026-12-26 22:06Z closed: the instance is impossible
+HyperbolicVolumeIndependence uses decimal literals for two volumes and is false as written; main proves this as not_hyperbolicVolumeIndependence. The real statement is a known open problem, already named in the paper as conj:hyperbolic-volume-transcendence, with Lean statement VolumeTripleAlgebraicallyIndependent. Follow-up: qou-hvvc (theorems that take the false class as a hypothesis are vacuous). Checked by 'Prove volume additivity over blocks'.
