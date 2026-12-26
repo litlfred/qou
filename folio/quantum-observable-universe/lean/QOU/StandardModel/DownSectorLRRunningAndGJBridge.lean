@@ -27,10 +27,18 @@ zero proof by contradiction) supporting cross-swarm bean **`qou-qd25`** (down-se
        `12 ((γ_b^LR - γ_τ^LR) - (γ_b^SM - γ_τ^SM)) = 24 (g_{BL}² - g_1²)` (exact `2 (g_{BL}² - g_1²)`,
        completely independent of `g_3²`, `g_{2L}²`, and `g_{2R}²`!).
    - Proves exact top-Yukawa convention shifts across SM (`N_H = 1` vs `N_H = 2`) and LR
-     (Convention 1 single-VEV vs Convention 2 Rothstein bidoublet):
+     (Convention 1 single-VEV vs Convention 2, labelled "Rothstein full bidoublet"; both LR rows are
+     conventions, not derived from QOU content, and Convention 2 was never checked against Rothstein,
+     Nucl. Phys. B358 (1991) 181; see the note below):
      `γ_{b/τ}^{SM2} - γ_{b/τ}^{SM1} = +2 y_t²` (`4 y_t²` cleared by 2),
      `γ_{b/τ}^{LR2} - γ_{b/τ}^{LR1} = +(7/2) y_t² + (1/2) y_b²` (`7 y_t² + y_b²` cleared by 2),
      and strict ordering `γ_{b/τ}^{SM1} < γ_{b/τ}^{SM2} < γ_{b/τ}^{LR2}` for `0 < y_t²`, `0 < y_b²`.
+   - **Note (owner card 2026-12-26, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27).** The
+     Convention 2 coefficient `+2 y_t²` disagrees with the one-loop general formula (Machacek–Vaughn)
+     evaluated on QOU's content (one complex bidoublet, `χ` doublets, light-doublet angle `s = 0`,
+     `y_ν = 0`), which gives `γ_b - γ_τ = +4 y_t² + 2 y_b² - 2 y_τ² - 8 g₃² + 2 g_{BL}²`. That derived
+     row is `gammaBTauDiffLRBidoublet` below, with its exact shifts against both conventions
+     (`lr_bidoublet_derived_vs_conventions_shift`). The convention theorems are kept unchanged.
 
 2. **§2. `m_s / m_d` Flavor-Blind RG Invariance, 4-Arm Georgi–Jarlskog Lock & Threshold Bounds:**
    - Proves exact flavor-blind RG invariance of `m_s / m_d` (`m_s_IR * m_d_UV = m_d_IR * m_s_UV`)
@@ -129,15 +137,25 @@ def gammaBTauDiffSM1 (yt2 yb2 ytau2 g3s g1s : R) : R :=
 def gammaBTauDiffSM2 (yt2 yb2 ytau2 g3s g1s : R) : R :=
   yt2 + 3 * yb2 - 3 * ytau2 - 16 * g3s + 4 * g1s
 
-/-- `2`-cleared 1-loop `γ_b - γ_τ` in LR Convention 1 (minimal single-VEV):
+/-- `2`-cleared 1-loop `γ_b - γ_τ` in LR Convention 1 (minimal single-VEV). A convention, not derived
+from QOU content:
 `-(3/2) y_t² + (3/2) y_b² - (3/2) y_τ² - 8 g₃² + 2 g_{BL}²`. -/
 def gammaBTauDiffLR1 (yt2 yb2 ytau2 g3s gBLs : R) : R :=
   -3 * yt2 + 3 * yb2 - 3 * ytau2 - 16 * g3s + 4 * gBLs
 
-/-- `2`-cleared 1-loop `γ_b - γ_τ` in LR Convention 2 (Rothstein full bidoublet):
-`+2 y_t² + 2 y_b² - (3/2) y_τ² - 8 g₃² + 2 g_{BL}²`. -/
+/-- `2`-cleared 1-loop `γ_b - γ_τ` in LR Convention 2 (labelled "Rothstein full bidoublet"):
+`+2 y_t² + 2 y_b² - (3/2) y_τ² - 8 g₃² + 2 g_{BL}²`. This is a convention: it is not derived from QOU
+content and was not checked against Rothstein (1991). Its `+2 y_t²` disagrees with the general one-loop
+formula on QOU's bidoublet content, `+4 y_t² + 2 y_b² - 2 y_τ²`; see `gammaBTauDiffLRBidoublet`. -/
 def gammaBTauDiffLR2 (yt2 yb2 ytau2 g3s gBLs : R) : R :=
   4 * yt2 + 4 * yb2 - 3 * ytau2 - 16 * g3s + 4 * gBLs
+
+/-- `2`-cleared 1-loop `γ_b - γ_τ` in the LR stage derived from QOU content by the general one-loop
+Yukawa formula (Machacek–Vaughn 1984 eq. (3.3)): one complex bidoublet, `χ_L + χ_R` doublets (no
+Majorana coupling), light-doublet angle `s = 0`, `y_ν = 0`:
+`+4 y_t² + 2 y_b² - 2 y_τ² - 8 g₃² + 2 g_{BL}²` (computation `F1-lr-betas`, 2026-12-26). -/
+def gammaBTauDiffLRBidoublet (yt2 yb2 ytau2 g3s gBLs : R) : R :=
+  8 * yt2 + 4 * yb2 - 4 * ytau2 - 16 * g3s + 4 * gBLs
 
 /-- **Theorem 1 (Exact LR vs SM Down-Sector Anomalous-Dimension Shifts & `SU(2)_R` Cancellation):**
 Over ANY `[CommRing R]`:
@@ -180,6 +198,18 @@ theorem lr_vs_sm_down_sector_anomalous_dimension_shifts_commRing
   · unfold gammaBTauDiffLR2 gammaBTauDiffLR1; ring
   · unfold gammaBTauDiffLR1 gammaBTauDiffSM1; ring
 
+/-- **Derived bidoublet row against the two LR conventions.** Over any `[CommRing R]`:
+`gammaBTauDiffLRBidoublet - gammaBTauDiffLR2 = 4 y_t² - y_τ²` (2-cleared; that is `+2 y_t² - (1/2) y_τ²`)
+and `gammaBTauDiffLRBidoublet - gammaBTauDiffLR1 = 11 y_t² + y_b² - y_τ²`. -/
+theorem lr_bidoublet_derived_vs_conventions_shift (yt2 yb2 ytau2 g3s gBLs : R) :
+    gammaBTauDiffLRBidoublet yt2 yb2 ytau2 g3s gBLs - gammaBTauDiffLR2 yt2 yb2 ytau2 g3s gBLs =
+      4 * yt2 - ytau2 ∧
+    gammaBTauDiffLRBidoublet yt2 yb2 ytau2 g3s gBLs - gammaBTauDiffLR1 yt2 yb2 ytau2 g3s gBLs =
+      11 * yt2 + yb2 - ytau2 := by
+  refine ⟨?_, ?_⟩
+  · unfold gammaBTauDiffLRBidoublet gammaBTauDiffLR2; ring
+  · unfold gammaBTauDiffLRBidoublet gammaBTauDiffLR1; ring
+
 end CommRingGamma
 
 section OrderedGamma
@@ -192,7 +222,8 @@ Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `0 < gUs`, 
 1. At unification, LR strictly lowers both `γ_d` and `γ_ℓ` relative to SM (`-9/4 g_U² < 0`);
 2. Whenever `g₁² < g_{BL}²`, the gauge `b/τ` slope is strictly larger under LR than SM;
 3. At equal abelian coupling `g_{BL}² = g₁²`, the three `γ_b - γ_τ` conventions are strictly ordered:
-   `gammaBTauDiffSM1 < gammaBTauDiffSM2 < gammaBTauDiffLR2`. -/
+   `gammaBTauDiffSM1 < gammaBTauDiffSM2 < gammaBTauDiffLR2` (`LR2` is the "Rothstein" convention, not
+   derived from QOU content; the derived row is `gammaBTauDiffLRBidoublet`). -/
 theorem lr_vs_sm_gauge_and_convention_strict_ordering
     (yt2 yb2 ytau2 g3s g1s gBLs gUs : R)
     (hgU : 0 < gUs) (hyt : 0 < yt2) (hyb : 0 < yb2) (hBL : g1s < gBLs) :
@@ -458,7 +489,9 @@ section HonestSection3bCondPremise
 No global realization of this structure is declared anywhere in the codebase (`fake_retirements = 0`).
 It isolates precisely the three open physical choices surfaced by `qou-qd25`:
 1. The color-lepton unification threshold (`M_{4C}^{(k)}` vs `M_R^{(k_R)}` vs `M_U = Λ_EWB`);
-2. The Left–Right bidoublet Yukawa beta convention (Convention 1 vs Convention 2);
+2. The Left–Right bidoublet Yukawa beta function (Convention 1 vs Convention 2, both conventions not
+   derived from QOU content; the content-derived row `gammaBTauDiffLRBidoublet` still depends on the open
+   choices real/complex bidoublet, doublet/triplet breaking, matching below `M_R` and `y_ν`);
 3. The Georgi–Jarlskog Clebsch factor `c_GJ ∈ {q⁻⁴[3]_q, 3, [3]_q, q⁴[3]_q}`. -/
 structure DownSectorLRUVMatchingPremise (R : Type*) [CommRing R] where
   Rq : R
