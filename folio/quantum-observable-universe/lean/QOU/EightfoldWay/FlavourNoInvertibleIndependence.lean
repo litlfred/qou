@@ -23,7 +23,8 @@ all of them and have an invertible simple `ψ`:
 * `ising_conductor_sixteen`: `ζ¹⁶ = 1` and `T⁸ = diag(1, −1, 1)` is not scalar: conductor 16,
   even, as `FlavourOddConductorPremise` predicts for the imprimitive case;
 * `ising_psi_invertible`: `S_{𝟙ψ} = S_{𝟙𝟙}`, so `d_ψ = 1`: `ψ` is invertible.
-Finite projective image (order 384) is cited from the #15641 probe, not formalised.
+* `ising_image_finite`: in the basis `e₀ ± e₂, r e₁` both generators are monomial with entries
+  powers of `ζ`, so the image is finite (at most `6·16³`; numerically 3072, projectively 384).
 
 Within hypothesis (E) (flavour = integer-spin part of `SU(2)_k`, rank 3) the level-4 case is a
 second counterexample (`level_four_counterexample`): rank 3 with `L₄` invertible. It is excluded
@@ -31,7 +32,7 @@ exactly by asking the flavour category to be modular, since `L₄` is transparen
 (`level_four_top_transparent`, Müger centre non-trivial); main does not ask that. The colour
 condensation clause puts colour at level 4 but does not forbid flavour from sharing that level.
 
-Tier: proved (all statements above except the finite image). No measured input; nothing adopted.
+Tier: proved (all statements above). No measured input; nothing adopted.
 -/
 
 namespace QOU.EightfoldWay.FlavourNoInvertibleIndependence
@@ -178,5 +179,175 @@ by modularity (`FlavourEvenPartLevel.level_four_top_transparent`). -/
 theorem level_four_counterexample :
     (FlavourEvenPartLevel.evenLabels 4).card = 3 ∧ FlavourEvenPartLevel.IsInvertible 4 4 :=
   ⟨by decide, FlavourEvenPartLevel.level_four_has_invertible⟩
+
+/-! ## Finite image: a monomial basis
+
+In the basis `f₁ = e₀ + e₂`, `f₂ = e₀ − e₂`, `f₃ = r e₁` both generators are monomial with entries in
+`{1, ζ}`: `σ₁ ↦ [[0,1,0],[1,0,0],[0,0,ζ]]` and `σ₂ ↦ [[0,0,1],[0,ζ,0],[1,0,0]]`. Every word is then
+`P · (monomial matrix with entries powers of ζ) · P⁻¹`, and there are at most `3! · 16³` of those. -/
+
+theorem mul_assoc' (X Y Z : M3 R) : mul (mul X Y) Z = mul X (mul Y Z) := by
+  ext <;> simp only [mul] <;> ring
+
+variable (ζ h) in
+/-- Change of basis, columns `f₁, f₂, f₃`. -/
+def Pm : M3 R := ⟨1, 1, 0, 0, 0, ζ ^ 2 - ζ ^ 6, 1, -1, 0⟩
+
+variable (ζ h) in
+/-- Its inverse. -/
+def Qm : M3 R := ⟨h, 0, h, h, 0, -h, 0, h * (ζ ^ 2 - ζ ^ 6), 0⟩
+
+variable (ζ) in
+/-- `σ₁` in the monomial basis. -/
+def Am : M3 R := ⟨0, 1, 0, 1, 0, 0, 0, 0, ζ⟩
+
+variable (ζ) in
+/-- `σ₂` in the monomial basis. -/
+def Bm : M3 R := ⟨0, 0, 1, 0, ζ, 0, 1, 0, 0⟩
+
+theorem conj_T : mul (Tm ζ) (Pm ζ) = mul (Pm ζ) (Am ζ) := by
+  ext <;> simp only [mul, Tm, Pm, Am] <;> ring
+
+theorem conj_sig2 (hz : ζ ^ 8 = -1) (hh : 2 * h = 1) :
+    mul (sig2 ζ h) (Pm ζ) = mul (Pm ζ) (Bm ζ) := by
+  ext
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    ring
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    linear_combination (2*h^2*ζ^5 - 4*h^2*ζ) * hz + (2*h*ζ + ζ) * hh
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    linear_combination (2*h^2*ζ^4 - 4*h^2) * hz + (2*h + 1) * hh
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    linear_combination (-2*h*ζ^6 + 2*h*ζ^2 - ζ^6 + ζ^2) * hh
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    ring
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    ring
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    ring
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    linear_combination (-2*h^2*ζ^5 + 4*h^2*ζ) * hz + (-2*h*ζ - ζ) * hh
+  · simp only [sig2, mul, Tm, Sm, Pm, Bm]
+    linear_combination (2*h^2*ζ^4 - 4*h^2) * hz + (2*h + 1) * hh
+
+theorem P_mul_Q (hz : ζ ^ 8 = -1) (hh : 2 * h = 1) : mul (Pm ζ) (Qm ζ h) = one := by
+  ext
+  · simp only [mul, Pm, Qm, one]
+    linear_combination (1) * hh
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    linear_combination (h*ζ^4 - 2*h) * hz + (1) * hh
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    ring
+  · simp only [mul, Pm, Qm, one]
+    linear_combination (1) * hh
+
+theorem mul_one' (X : M3 R) : mul X one = X := by
+  ext <;> simp only [mul, one] <;> ring
+
+variable (ζ h) in
+/-- Positive braid words in `σ₁, σ₂` (`true ↦ σ₁`). Inverses are positive powers, since
+`σ₁¹⁶ = σ₂¹⁶ = 1`, so these words exhaust the image. -/
+def evalW : List Bool → M3 R
+  | [] => one
+  | b :: w => mul (if b then Tm ζ else sig2 ζ h) (evalW w)
+
+variable (ζ) in
+/-- The same words in the monomial basis. -/
+def evalM : List Bool → M3 R
+  | [] => one
+  | b :: w => mul (if b then Am ζ else Bm ζ) (evalM w)
+
+theorem one_mul' (X : M3 R) : mul one X = X := by
+  ext <;> simp only [mul, one] <;> ring
+
+theorem evalW_conj (hz : ζ ^ 8 = -1) (hh : 2 * h = 1) (w : List Bool) :
+    mul (evalW ζ h w) (Pm ζ) = mul (Pm ζ) (evalM ζ w) := by
+  induction w with
+  | nil => simp only [evalW, evalM, one_mul', mul_one']
+  | cons b w ih =>
+    simp only [evalW, evalM]
+    rw [mul_assoc', ih, ← mul_assoc', ← mul_assoc']
+    cases b
+    · simp only [Bool.false_eq_true, if_false]; rw [conj_sig2 hz hh]
+    · simp only [if_true]; rw [conj_T]
+
+/-- Entry accessor. -/
+def ent (X : M3 R) : Fin 3 → Fin 3 → R :=
+  ![![X.a00, X.a01, X.a02], ![X.a10, X.a11, X.a12], ![X.a20, X.a21, X.a22]]
+
+theorem ext_ent {X Y : M3 R} (hXY : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  M3.ext (hXY 0 0) (hXY 0 1) (hXY 0 2) (hXY 1 0) (hXY 1 1) (hXY 1 2) (hXY 2 0) (hXY 2 1) (hXY 2 2)
+
+theorem ent_mul (X Y : M3 R) (i j : Fin 3) :
+    ent (mul X Y) i j = ∑ k, ent X i k * ent Y k j := by
+  fin_cases i <;> fin_cases j <;> simp [ent, mul, Fin.sum_univ_three]
+
+variable (ζ) in
+/-- The monomial matrix with permutation `π` and entries `ζ^(k i)`. -/
+def mono (π : Equiv.Perm (Fin 3)) (k : Fin 3 → Fin 16) : M3 R :=
+  ⟨if π 0 = 0 then ζ ^ (k 0 : ℕ) else 0, if π 0 = 1 then ζ ^ (k 0 : ℕ) else 0,
+   if π 0 = 2 then ζ ^ (k 0 : ℕ) else 0, if π 1 = 0 then ζ ^ (k 1 : ℕ) else 0,
+   if π 1 = 1 then ζ ^ (k 1 : ℕ) else 0, if π 1 = 2 then ζ ^ (k 1 : ℕ) else 0,
+   if π 2 = 0 then ζ ^ (k 2 : ℕ) else 0, if π 2 = 1 then ζ ^ (k 2 : ℕ) else 0,
+   if π 2 = 2 then ζ ^ (k 2 : ℕ) else 0⟩
+
+theorem ent_mono (π : Equiv.Perm (Fin 3)) (k : Fin 3 → Fin 16) (i j : Fin 3) :
+    ent (mono ζ π k) i j = if π i = j then ζ ^ (k i : ℕ) else 0 := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem pow_mod16 (hz : ζ ^ 8 = -1) (n : ℕ) : ζ ^ n = ζ ^ (n % 16) := by
+  have h16 : ζ ^ 16 = 1 := by linear_combination (ζ ^ 8 - 1) * hz
+  conv_lhs => rw [← Nat.div_add_mod n 16, pow_add, pow_mul, h16, one_pow, one_mul]
+
+theorem mono_mul (hz : ζ ^ 8 = -1) (π ρ : Equiv.Perm (Fin 3)) (k l : Fin 3 → Fin 16) :
+    mul (mono ζ π k) (mono ζ ρ l) = mono ζ (π.trans ρ) (fun i => k i + l (π i)) := by
+  refine ext_ent fun i j => ?_
+  rw [ent_mul, Finset.sum_eq_single (π i)
+    (fun b _ hb => by rw [ent_mono, if_neg (Ne.symm hb), zero_mul]) (by simp)]
+  rw [ent_mono, ent_mono, ent_mono, if_pos rfl, Equiv.trans_apply]
+  split_ifs
+  · rw [Fin.val_add, ← pow_mod16 hz, pow_add]
+  · rw [mul_zero]
+
+theorem Am_mono : Am ζ = mono ζ (Equiv.swap 0 1) ![0, 0, 1] := by
+  ext <;> simp [Am, mono, Equiv.swap_apply_def]
+
+theorem Bm_mono : Bm ζ = mono ζ (Equiv.swap 0 2) ![0, 1, 0] := by
+  ext <;> simp [Bm, mono, Equiv.swap_apply_def]
+
+theorem one_mono : (one : M3 R) = mono ζ 1 0 := by
+  ext <;> simp [one, mono]
+
+theorem evalM_mono (hz : ζ ^ 8 = -1) (w : List Bool) :
+    ∃ π k, evalM ζ w = mono ζ π k := by
+  induction w with
+  | nil => exact ⟨1, 0, one_mono⟩
+  | cons b w ih =>
+    obtain ⟨π, k, hk⟩ := ih
+    cases b
+    · exact ⟨_, _, by simp only [evalM, Bool.false_eq_true, if_false]; rw [hk, Bm_mono, mono_mul hz]⟩
+    · exact ⟨_, _, by simp only [evalM, if_true]; rw [hk, Am_mono, mono_mul hz]⟩
+
+/-- **Finite image.** The Ising braid group image is finite (at most `6 · 16³` elements; the
+exact order, 3072 with scalars and 384 projectively, is not needed). -/
+theorem ising_image_finite (hz : ζ ^ 8 = -1) (hh : 2 * h = 1) :
+    (Set.range (evalW ζ h)).Finite := by
+  refine (Set.finite_range (fun pk : Equiv.Perm (Fin 3) × (Fin 3 → Fin 16) =>
+    mul (mul (Pm ζ) (mono ζ pk.1 pk.2)) (Qm ζ h))).subset ?_
+  rintro _ ⟨w, rfl⟩
+  obtain ⟨π, k, hk⟩ := evalM_mono hz w
+  refine ⟨(π, k), ?_⟩
+  simp only
+  rw [← hk, ← evalW_conj hz hh, mul_assoc', P_mul_Q hz hh, mul_one']
 
 end QOU.EightfoldWay.FlavourNoInvertibleIndependence

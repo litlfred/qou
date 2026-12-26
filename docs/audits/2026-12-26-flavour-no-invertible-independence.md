@@ -24,7 +24,7 @@ commutative ring with 2 a unit:
 | braid relation | holds | `ising_braid` (S² = 1: `ising_S_sq`) |
 | irreducible | commutant is scalar | `ising_commutant_scalar` |
 | not projectively self-dual up to a character | T is not isospectral to μT⁻¹ for any μ | `ising_not_dual_up_to_character` |
-| finite projective image | order 384 (probe in #15641; cited) | — |
+| finite image | monomial in the basis e₀ ± e₂, √2 e₁ with entries powers of ζ; at most 6·16³ (numerically 3072, projectively 384) | `ising_image_finite` |
 | invertible simple | ψ, since S_{𝟙ψ} = S_{𝟙𝟙} | `ising_psi_invertible` |
 | conductor | 16, even (as the imprimitive case must be) | `ising_conductor_sixteen` |
 Every clause on main that touches flavour holds, and there is an invertible simple. So main does
