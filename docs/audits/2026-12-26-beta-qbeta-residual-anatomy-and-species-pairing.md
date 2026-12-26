@@ -58,3 +58,36 @@ bulk-phase nuclei by s_Z P_Z + s_N P_N. Both readings equal P at N = Z, no param
    proton-neutron shell coupling (shell evolution with N - Z), to start as a Lean conjecture class, owner call.
 2. Odd-Z offset after R2: about -0.39 MeV, not explained by either reading.
 3. Free-neutron Q_beta is owned by the mass thread; slopes of Coulomb and symmetry by the binding thread.
+
+## Addendum: proton-shell lead (2026-12-26)
+
+**What the corpus already holds.** Two routes for the proton-magic signal were already scored:
+- **Otsuka tensor monopole.** Otsuka et al., PRL 95 (2005) 232502; RMP 92 (2020) 015002. Scored on two-mass Q_β in `computations/nuclear/c3-otsuka-tensor-monopole-heavy.witness.json` (bean `qou-sgx8`): 12.05 % → 17.28 % with the heavy doublets and 17.82 % with all doublets. Both are worse, and binding worsens 0.557 → 0.92 %.
+- **Strutinsky shell term from the model's own levels.** `computations/probes/shell_term_from_levels` (beans `qou-jn4w`, `qou-dn2m`).
+
+Neither is re-run here.
+
+**Where the signal sits.** The underbinding at magic Z is in the light closures. Mean residual over the 1009 transitions:
+
+| Z | 8 | 20 | 28 | 50 | 82 |
+|---|---|---|---|---|---|
+| daughter Z magic (MeV) | −1.38 | −1.68 | −2.00 | −1.18 | +0.17 |
+| parent Z magic (MeV) | +5.41 | +2.87 | +0.84 | −0.05 | +0.16 |
+
+**New test: species oscillator frequency in the shell table.** The preregistration is `computations/probes/beta_species_shell_hw/PREREGISTRATION.md`, written before the run.
+
+The production shell table depends neither on A nor on N − Z. Bohr–Mottelson eq. 2-131 (equal n and p radii) gives ħω_t ∝ (2N_t/A)^(1/3). Two readings:
+- **S1:** factor (2N_t/A)^(1/3).
+- **S2:** factor (2N_t/A)^(2/3), reading the table as the shell energy of the symmetric nucleus.
+
+| reading | Q median | rms (MeV) | proton-magic mean \|r\| (MeV, 111) | neutron-magic (MeV, 80) | binding median |
+|---|---|---|---|---|---|
+| production | 11.98 % | 1.120 | 1.626 | 1.200 | 0.5571 % |
+| S1 | 12.32 % | 1.129 | 1.684 | 1.204 | 0.5604 % |
+| S2 | 12.43 % | 1.141 | 1.747 | 1.215 | 0.5627 % |
+
+Both readings fail all three parts of the pass test, as predicted: in neutron-rich nuclei they weaken the proton shell term, and the data ask for a stronger one at Z = 8–50.
+
+**Scope (a).** This rules out these two scalings of the existing table. It says nothing about a proton shell term that grows with N − Z.
+
+**What is left.** Every species-split route tried so far (two pairing, two shell, the Otsuka tensor) points the wrong way or overshoots. A derived mechanism that strengthens proton closures with N − Z is the open item; none is in the corpus.
