@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-ribbon-twist"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.UqSl3.E1F1_comm",
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3.colour_ribbon_twist",
   "text": "uqsl3-colour-ribbon-twist-proof.md",
   "provenance": "authored"
 }

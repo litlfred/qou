@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:16:08.118061+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T16:48:33.983240+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "Stage-T2 exact n_f=3 2-loop FOPT identity |48 g_2 - (769 - 432 zeta_3)|",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "hadronic-tau-decay-rtau-bridge",
   "scriptFile": "hadronic_tau_decay_rtau_bridge_probe.py",
   "scriptHash": "9a46254bc7bf",
-  "scriptCommitSha": "08541da08c78a0c5ea2cfa392bc0160bfb28d83d",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -54,8 +54,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -621,7 +624,7 @@
       "max_cipt_N256_vs_N160_convergence": "6.81024949115e-97",
       "max_Be_closure_residual": "1.09003771904e-106"
     },
-    "elapsed_ms": 8351
+    "elapsed_ms": 9104
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

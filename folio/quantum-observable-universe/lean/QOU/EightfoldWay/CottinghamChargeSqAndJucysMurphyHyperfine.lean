@@ -60,9 +60,10 @@ discipline `(Cal_e, Cal_q, Cal_pi)`:
      on `R × R`) — proving exact Young-content eigenvalues `(q², q⁴)` on `(3)`, `(q⁻², q⁻⁴)` on
      `(1,1,1)`, and simultaneous eigenvectors `v_+ = (q + q⁻¹, 1)` (`(q², q⁻²)`) and `v_- = (0, 1)`
      (`(q⁻², q²)`) on `(2,1)` with `J_2 + J_3 = (q² + q⁻²) · I_2` and `J_2 J_3 = I_2`.
-   - Proves strict ordering of the vector (`1⁻⁻` / `1⁻`) vs pseudoscalar (`0⁻⁺` / `0⁻`) spin-hyperfine
-     eigenvalues across every patch `q(x) > 1`, derives the cleared heavy-quark hyperfine cross-ratio
-     identity cancelling the universal Jucys–Murphy eigenvalue gap `(q² - q⁻²)`, and isolates the
+   - Proves strict ordering of the two-strand `J_2` channel eigenvalues `q²` (three-dimensional channel)
+     and `q⁻²` (one-dimensional channel), an isospin gap on the weak doublet, across every
+     patch `q(x) > 1`, derives the cleared heavy-quark hyperfine cross-ratio identity cancelling the
+     common eigenvalue gap `(q² - q⁻²)`, and isolates the
      zero-instance premise carrier `HeavyMesonJucysMurphyHyperfine4CPremise`
      (`selected = "none"`, `fitted_parameters = 0`).
 
@@ -696,12 +697,13 @@ theorem jucys_murphy_young_content_spectrum_all_irreps {R : Type*} [CommRing R]
   · rw [hHookJ2]; simp only [end2Act]; refine Prod.ext (by ring) (by ring)
   · rw [hHookJ3]; simp only [end2Act]; refine Prod.ext (by ring) (by ring)
 
-/-- **Strict Ordering of Vector vs Pseudoscalar Spin-Hyperfine Eigenvalues & Cleared Heavy-Quark
+/-- **Strict Ordering of the Two-Strand Channel Eigenvalues & Cleared Heavy-Quark
 Hyperfine Cross-Ratio Identity (`Sub-Wall 4-C`):**
 Over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, on every spacetime patch with `1 < q`
 and `q * q_inv = 1`:
-1. The 2-strand vector (`1⁻⁻` / `1⁻`, `J_2 = q²`) minus pseudoscalar (`0⁻⁺` / `0⁻`, `J_2 = q⁻²`)
-   Jucys–Murphy spin-hyperfine eigenvalue gap satisfies
+1. The gap between the 2-strand `J_2` eigenvalues `q²` (three-dimensional channel of `V ⊗ V`) and `q⁻²`
+   (one-dimensional channel) satisfies the relation below. On the weak doublet `V` it is an isospin gap;
+   no spin factor on a quark strand is derived.
    `q² - q⁻² = (q - q⁻¹)(q + q⁻¹) > 0`;
 2. The three `H_3(R, q)` central `J_2 + J_3` eigenvalues satisfy the strict hierarchy
    `q⁻² + q⁻⁴ < q² + q⁻² < q² + q⁴` (`(1,1,1) < (2,1) < (3)`);
