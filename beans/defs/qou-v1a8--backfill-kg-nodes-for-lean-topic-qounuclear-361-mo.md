@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T16:10:00Z
+updated_at: 2026-12-26T17:11:00Z
 parent: qou-qm2d
 ---
 
@@ -45,3 +45,7 @@ Next candidates: Wigner contact and range modules (Wigner*, Contact*), DirectURC
 Merged: 20000 (spin-isospin), 20004 (vortex-pair rate). Open on an owner tap: 20025 (quark label), 20027 (bond network), 20072 (tetrahedron index and Stokes).
 - Branch claude/nuclear-kg-backfill-qsl2-2026-12-26: 5 results in a new section of nuclear-interactions (sec:casimir-on-n-strands), from JimboEveryN, JimboEveryNMinPoly, LoweringBijectiveEveryN and BraidKnotOctonion/FrobeniusCharacterRatio; 20 modules labelled. PR waits for the owner card.
 - Left for a later cluster: WeightSpaceNucleon, WeightSpaceMarkov, BlockSectorRestriction, BlockChargeSectorTrace, PairMonodromySymmetry, LinearSpectralMeasureReduction, LevelFillingAnySpectrum.
+
+## 2026-12-26T17:11Z — level filling, isovector pairs, isospin counting drafted
+Branch claude/nuclear-kg-backfill-shells-2026-12-26: 5 results in a new section of nuclear-interactions (sec:level-filling-pairs-isospin), from LevelFillingAnySpectrum, WignerRangeFromPairStrength, IsovectorPairingIsospin, IsospinGroundBlock and IsospinCountLogShape; 11 modules labelled. PR waits for the owner card.
+- Left for a later cluster: WeightSpaceMarkov, PairMonodromySymmetry, LinearSpectralMeasureReduction, ContactWeightWenzlTrace, TwelveQuarkWignerPauliBinding.
