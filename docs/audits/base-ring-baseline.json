@@ -50,8 +50,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/BranchingGenericity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/CentralIdempotentInvolution.lean": {
    "field-class": 1
@@ -94,8 +93,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/CyclotomicTrilogImaginary.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/EulerCharacteristicSix.lean": {
    "field-class": 4
@@ -149,8 +147,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/HookDivisibility.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/HydrogenCaptureWeightSpace.lean": {
    "field-class": 1,
@@ -191,8 +188,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/MajFormula.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/MarkovAssembly.lean": {
    "field-class": 1
@@ -237,8 +233,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/OcneanuMarkovTraceEveryZ.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "field-class": 1
@@ -312,16 +307,11 @@
   "BraidKnotOctonion/RoundedWaterfillExchange.lean": {
    "field-class": 3
   },
-  "BraidKnotOctonion/SYTHookGNW.lean": {
-   "field-tactic": 1
-  },
   "BraidKnotOctonion/SchurPrincipalBetaForm.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/SchurPrincipalBranching.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/SchurWeylTrace.lean": {
    "field-class": 2
@@ -336,8 +326,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/SeminormalNodeForm.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/SeminormalRange.lean": {
    "field-class": 3
@@ -417,8 +406,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/WenzlNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/WhiteheadLemma1Derived.lean": {
    "field-tactic": 2
