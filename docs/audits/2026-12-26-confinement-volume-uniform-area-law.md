@@ -1,6 +1,6 @@
 # Confinement (S6): the area law on an explicit range of couplings
 
-Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`; for SU(3), `MathlibExt/LinkHolonomy.lean`, `QOU/StandardModel/CubicalPlaquetteWords.lean`, `QOU/Transcendental/Confinement/CompactGaugeHaarModel.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLaw.lean`. No `sorry`, standard axioms only.
+Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`; for SU(3), `MathlibExt/LinkHolonomy.lean`, `QOU/StandardModel/CubicalPlaquetteWords.lean`, `QOU/Transcendental/Confinement/CompactGaugeHaarModel.lean`, `QOU/Transcendental/Confinement/SU3TraceBound.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLaw.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLawExplicit.lean`, `MathlibExt/CircleTraceBound.lean`. No `sorry`, standard axioms only.
 
 The earlier files give the leading strong-coupling term. These bound the whole sum, on any finite piece of the lattice, with constants that do not depend on its size.
 
@@ -41,8 +41,8 @@ This case is now in Lean. `CompactGaugeHaarModel.haarModel` puts product Haar me
 
 Three facts about SU(3) are needed.
 * **It is compact**, so Haar measure is a probability measure.
-* **Re tr U lies in [−3/2, 3].** If x, y and (xy)⁻¹ are the eigenvalues, then 2 Re tr U + 3 = |1 + x + y⁻¹|² ≥ 0 (`re_trace_ge`). So the weight is a + r with a = e^{−β/2} and 0 ≤ r ≤ (e^{3β/2} − 1) a.
-* **The cube roots of unity are central**, and Re tr averages to 0 over them (`sum_centre`). This is where the loop's triality enters.
+* **Re tr U lies in [−3/2, 3].** If x, y and (xy)⁻¹ are the eigenvalues, then 2 Re tr U + 3 = |1 + x + y⁻¹|² ≥ 0 (`SU3TraceBound.re_trace_bounds`; the identity itself holds over any commutative ring, `CircleTraceBound.two_mul_re_trace_add_three`). So the weight is a + r with a = e^{−β/2} and 0 ≤ r ≤ (e^{3β/2} − 1) a.
+* **The cube roots of unity are central**, and Re tr averages to 0 over them (`SU3WilsonAreaLaw.centre`). This is where the loop's triality enters.
 
 The condition is e^{3β/2} ≤ 57/50 (`su3_wilson_area_law_exp`), which is β ≤ (2/3) log(57/50), about 0.087. The value 1/12 is a rational number below it, since (57/50)⁸ > e. For β strictly below the limit the base of the area power is less than 1.
 
