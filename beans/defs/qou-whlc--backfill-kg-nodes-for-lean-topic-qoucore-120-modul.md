@@ -13,3 +13,6 @@ Library modules in topic `QOU.Core` with no block in the paper: 120 need a block
 
 ## 2026-12-26 16:10Z — claimed
 Thread "Drain work items on epics". Triage first (helpers vs blocks), then blocks drafted on a branch, card before PR.
+
+## 2026-12-26 17:30Z
+QOU.Core is ~880 uncovered modules (not 120). Sharded: S1 = HyperbolicVolume/Cech/MilnorK/TripleLinking/GW/PL/Braid (99 modules), triage /mnt/project-files/kg-backfill-2026-12-25/core-shard1-triage.md (B70 W27->3 blocks H1 I1). Shard plan S2-S6 at the top of that file. S1 drafted+reviewed on claude/core-kg-backfill-2026-12-26 (fae0e2f54a): six-j-growth-truncated-tetrahedron-volume, pontryagin-invariant-twice-milnor, garoufalidis-wheeler-theorem-1-4, relinks R1 (euler doubling edge; qou-e4fb reviewable for closure) and R2. PR card pending. Follow-ups: Li-Wang Thm 3.3 backed only by a remark (owner may promote); prop:connected-sum-links lean.ref names a structure; missing bib Murakami-Yano, Ushijima, Milnor 1994 Schläfli, Pontryagin 1941.
