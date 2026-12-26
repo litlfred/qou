@@ -38,7 +38,6 @@ theorem sharp_tmul (l : M →ₗ[R] N ⊗[R] B) (x : M) (b : B) :
   change (LinearMap.mul' R B).lTensor N (TensorProduct.assoc R N B B (l x ⊗ₜ b)) = _
   generalize l x = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
   | tmul n c => simp
 
@@ -93,11 +92,9 @@ theorem lid_dtens {X Y : C} (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y)) (t :
       (FGComodule.mulMap (F.obj X) (F.obj Y) B (t ⊗ₜ s)))) =
       TensorProduct.lid R B (ψ.rTensor B t) * TensorProduct.lid R B (φ.rTensor B s) := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, add_mul, ha, hb]
   | tmul x a =>
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, mul_add, ha, hb]
     | tmul y b =>
       simp only [FGComodule.mulMap_tmul, LinearMap.rTensor_tmul, TensorProduct.lid_tmul,
@@ -140,7 +137,6 @@ theorem sum_tc_mul_ic (X : C) (ψ : Dual R (F.obj X)) (y : F.obj X) :
   have key : ∀ k : F.obj X ⊗[R] F.obj Xᘁ, dtens X Xᘁ ψ ((pair X Xᘁ).flip y) (F.mu _ _ k)
       = ψ (TensorProduct.rid R _ (((pair X Xᘁ).flip y).lTensor (F.obj X) k)) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [mul_comm]
   rw [LinearMap.comp_apply, ← mu_cop, key, zigzag_left]
@@ -200,7 +196,6 @@ noncomputable def ofAlgHom (f : Iso F G →ₐ[R] B) : IsoOver F G B where
           TensorProduct.lid R B ((dtens X Y (F.e' X i) (F.e' Y j)).rTensor B t) := fun t => by
       conv_lhs => rw [dual_eq_sum ψ]
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, smul_add, Finset.sum_add_distrib, ha, hb]
       | tmul m b =>
         simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, LinearMap.sum_apply,
