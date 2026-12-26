@@ -120,7 +120,8 @@ theorem stacked_crossing_gt_one (z h : R) (hz : 0 < z) (hh : 0 < h) :
 
 /-- **AM-GM on a positive unit.** `2 ≤ x + x⁻¹` for every `x > 0`. -/
 theorem two_le_add_inv (x : R) (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have key : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by field_simp; ring
+  have key : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by
+    rw [eq_div_iff hx.ne']; linear_combination mul_inv_cancel₀ hx.ne'
   have hnn : 0 ≤ (x - 1) ^ 2 / x := by positivity
   linarith [key ▸ hnn]
 
@@ -139,8 +140,8 @@ theorem markov_param_root_eq {q x : R} (hx0 : 0 < x) (hx : x ^ 2 = q) :
   have hq1 : q + 1 ≠ 0 := by linarith
   have hxne : x ≠ 0 := ne_of_gt hx0
   have hsum : x + x⁻¹ = (q + 1) / x := by
-    field_simp
-    linear_combination hx
+    rw [eq_div_iff hxne]
+    linear_combination hx + mul_inv_cancel₀ hxne
   rw [hsum, inv_div]
 
 /-- Every admissible interface scalar with `z ≤ 1/2` and `d ≤ 0` is at most `1/2`. -/
@@ -286,10 +287,11 @@ theorem tilt_log_shift {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRin
     (L : OrderedLogComparison R) (a mu0 t : R) (h0 : 0 < mu0) (ht : 0 < mu0 + t) :
     -a * L.log (mu0 + t) - -a * L.log mu0 = -a * L.log (1 + t / mu0) := by
   have hpos : 0 < 1 + t / mu0 := by
-    have hr : 1 + t / mu0 = (mu0 + t) / mu0 := by field_simp
+    have hr : 1 + t / mu0 = (mu0 + t) / mu0 := by rw [add_div, div_self h0.ne']
     rw [hr]
     exact div_pos ht h0
-  have hfac : mu0 + t = mu0 * (1 + t / mu0) := by field_simp
+  have hfac : mu0 + t = mu0 * (1 + t / mu0) := by
+    linear_combination (-t) * mul_inv_cancel₀ h0.ne'
   rw [hfac, L.log_mul h0 hpos]
   ring
 
@@ -333,8 +335,11 @@ omit [LinearOrder R] [IsStrictOrderedRing R] in
 `2z − h = (q⁴ + 1) / (q(q² + 1))`. -/
 theorem two_z_sub_h_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     2 * (q ^ 3 / (q ^ 2 + 1)) - (q - q⁻¹) = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-  field_simp
-  ring
+  have e0 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (-q*(2*q^2*T - 1)) * e0 + (q⁻¹*(q - 1)*(q + 1)) * e2
 
 /-- **Hence `h < 2z` for every `q > 0` under convention D.** -/
 theorem h_lt_two_z_conventionD (q : R) (hq : 0 < q) :
@@ -505,8 +510,12 @@ theorem conventionD_markov_defect (q : R) (hq : 0 < q) :
       = -((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) / (q ^ 2 + 1) ^ 2 := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have e0 := mul_inv_cancel₀ hq0
+  have e2 := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (-q^6*T^2 - q^4*T^2 + q^4*T - q^2*T^2 - T^2 + 1) * e0 + (q*q⁻¹*(q^4*T + T
+      + 1)) * e2
 
 /-- **The convention-D Markov parameter is never a root of `x² - h·x - 1` for `q > 0`.** -/
 theorem conventionD_markov_defect_neg (q : R) (hq : 0 < q) :
@@ -543,8 +552,16 @@ theorem mu_singlet_closed_form_conventionD (q : R) (hq : 0 < q) :
   have hsum : q + q⁻¹ ≠ 0 := by
     have : 0 < q + q⁻¹ := by positivity
     exact ne_of_gt this
-  field_simp
-  ring
+  have es := mul_inv_cancel₀ hsum
+  have e0 := mul_inv_cancel₀ hq0
+  have e2 := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e0)
+  subst hST
+  · linear_combination (-q^2*T) * e2
 
 /-- **Closed form of the convention-D triplet (`T = 1`) projector weight (`qou-5d6k`).** -/
 theorem mu_triplet_closed_form_conventionD (q : R) (hq : 0 < q) :
@@ -554,16 +571,27 @@ theorem mu_triplet_closed_form_conventionD (q : R) (hq : 0 < q) :
   have hsum : q + q⁻¹ ≠ 0 := by
     have : 0 < q + q⁻¹ := by positivity
     exact ne_of_gt this
-  field_simp
-  ring
+  have es := mul_inv_cancel₀ hsum
+  have e0 := mul_inv_cancel₀ hq0
+  have e2 := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e0)
+  subst hST
+  · linear_combination (T^2*(q^2 + 1)) * e0 + (-q*T*q⁻¹) * e2
 
 /-- **Closed form of the convention-D stacked-crossing trace `h·z + 1` (`qou-5d6k`).** -/
 theorem stacked_crossing_trace_conventionD (q : R) (hq : 0 < q) :
     (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) + 1 = (q ^ 4 + 1) / (q ^ 2 + 1) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have e0 := mul_inv_cancel₀ hq0
+  have e2 := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (T - 1) * e0 + (-q*q⁻¹) * e2
 
 /-- **Package: only the log functional is extensive.** Over an ordered field with an
 `OrderedLogComparison`: the log form sends products to sums; the linear form's

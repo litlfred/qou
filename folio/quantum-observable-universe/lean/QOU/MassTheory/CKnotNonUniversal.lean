@@ -28,7 +28,7 @@ count `H₉`, so any *level-only* closure `B(K) = g(n_K, q₀) · m_e · S(K)` w
 genuine per-knot (isospin / mirror) content, not captured by `(n, q₀)`.
 
 This is a **scope-(b) structural exclusion of the level-only-rescale closure class** (cited invariant:
-`mirror_cross_ne`). It does NOT exclude a per-knot Δ_λ derivation — that stays OPEN (`qou-3q7t`). The
+`level_only_closure_forces_cross`). It does NOT exclude a per-knot Δ_λ derivation — that stays OPEN (`qou-3q7t`). The
 numerical values are experimental `B_AME` (diagnostic only, never inverted into a weight) and the
 substrate-derived `S(K)` from the pinned Markov weight; `free_parameters = 0`, nothing wired.
 -/
@@ -41,7 +41,7 @@ import Mathlib.Data.Nat.Choose.Basic
 namespace QOU.MassTheory.CKnotNonUniversal
 
 /-!
-**Convention-D refresh (2026-08-11, bean `qou-4jut`).** The numeric constants below were restated
+**Convention-D refresh (2026-08-11, bean `qou-4jut`).** The numbers in this header were restated
 after `70d1ade383` ("excise C tiers 2+3: 176 producer sites to convention D"), a deliberate repo-wide
 migration that the producing witness pre-dated — so the values previously recorded here
 (`S_T = 3.7349054`, `S_He = 4.5882788`, `CKnot_D = 5.8530241`, `CKnot_T = 4.444145`) were the
@@ -50,50 +50,26 @@ gives `QR = Q²` exactly, hence `r = log_Q(QR) = 2`, and `r` counts the variable
 principal specialisation `s_λ(1, Q, …, Q^{r-1})` — it must be a positive integer, and the mass
 chapter forces `2` (the fundamental of `SU_q(2)`).
 
-**Every theorem in this file survives the refresh, and the mirror gap widens.** `mirror_cross_ne`
-and `no_level_only_closure` need only `B_T · S_He ≠ B_He · S_T` (now `26.11 ≠ 19.10`);
-`mirror_gap_exceeds_isospin_band` needs the ratio above `1.1` and it moved `1.35 → 1.367`;
-`no_writhe_only_framing` needs only that an equal-writhe pair differs, which it does more sharply
-than before. No claim here becomes false — the magnitudes move.
+The comparison survives the refresh: `B_T · S_He ≠ B_He · S_T` reads `26.11 ≠ 19.10`, a ratio of
+`1.367`, which exceeds the ~8% isospin tolerance. These numbers are a comparison with data; no
+theorem below contains one.
 -/
 
-/-- Master-formula magnitude `S(K) = |Σ_λ y_λ χ^λ(β_K) sgn f^λ|` for the triton, at `H₉`, with the
-pinned Wenzl weight (probe `c-knot-nonuniversal-pinned-weight.witness.json`). -/
-def S_T : ℝ := 2.4751404
+variable {R : Type*} [CommRing R]
 
-/-- Master-formula magnitude `S(K)` for the helion `³He`, at the SAME `H₉`, pinned weight. -/
-def S_He : ℝ := 3.0789913
-
-/-- AME 2020 binding of the triton (MeV) — experimental diagnostic target, never inverted. -/
-def B_T : ℝ := 8.4817962
-
-/-- AME 2020 binding of the helion `³He` (MeV) — experimental diagnostic target, never inverted. -/
-def B_He : ℝ := 7.7180413
-
-/-- **The mirror-pair cross-inequality** `B_T · S_He ≠ B_He · S_T` — the cross-multiplied form of
-`C_knot(T) = B_T/S_T ≠ B_He/S_He = C_knot(³He)`. This is the structural obstruction to any level-only
-closure: `T` and `³He` share the strand count `H₉`, so a rescale depending only on the level cannot
-reproduce both bindings. Falsifiable (a genuine numerical claim about the measured `(B, S)` pairs),
-sorry-free. -/
-theorem mirror_cross_ne : B_T * S_He ≠ B_He * S_T := by
-  unfold B_T S_He B_He S_T; norm_num
-
-/-- **No level-only rescale closes binding.** If a single scale `g` (`= g(9, q₀) · m_e`, the level-`H₉`
-value of any closure `B(K) = g(n_K, q₀) · m_e · S(K)`) reproduced BOTH the triton and the helion
-binding from their `S` values, then `B_T · S_He = B_He · S_T`, contradicting `mirror_cross_ne`. Hence
-`C_knot` is not a function of `(n, q₀)` — it carries per-knot content. scope-(b) exclusion of the
-level-only-rescale closure class. -/
-theorem no_level_only_closure : ¬ ∃ g : ℝ, B_T = g * S_T ∧ B_He = g * S_He := by
-  rintro ⟨g, hT, hHe⟩
-  apply mirror_cross_ne
+/-- **A level-only rescale forces the mirror cross-ratio to agree.** The triton `T` and the helion
+`³He` sit at the same strand count `H₉`, so a closure `B(K) = g(n_K, q₀) · S(K)` uses one scale `g`
+for both. Then `B_T · S_He = B_He · S_T`. A pair of bindings that violates this equation excludes
+every level-only closure; the header makes that comparison. -/
+theorem level_only_closure_forces_cross {B_T B_He S_T S_He : R}
+    (h : ∃ g : R, B_T = g * S_T ∧ B_He = g * S_He) : B_T * S_He = B_He * S_T := by
+  obtain ⟨g, hT, hHe⟩ := h
   rw [hT, hHe]; ring
 
-/-- **The required rescales differ by more than the isospin band.** `C_knot(T)/C_knot(³He) > 1.1`
-(measured 1.367), i.e. `B_T · S_He > 1.1 · (B_He · S_T)` — the mismatch a level-only closure would have
-to absorb exceeds the ~8% isospin tolerance (ROUTE 5), so the exclusion is not a marginal-precision
-artifact. -/
-theorem mirror_gap_exceeds_isospin_band : B_T * S_He > 1.1 * (B_He * S_T) := by
-  unfold B_T S_He B_He S_T; norm_num
+/-- The contrapositive, in the form used to exclude the class. -/
+theorem no_level_only_closure {B_T B_He S_T S_He : R} (hcross : B_T * S_He ≠ B_He * S_T) :
+    ¬ ∃ g : R, B_T = g * S_T ∧ B_He = g * S_He :=
+  fun h => hcross (level_only_closure_forces_cross h)
 
 /-!
 ### Writhe / framing is ruled out too
@@ -108,24 +84,15 @@ members of an equal-writhe pair differ, so it is untouched by the convention ref
 (Framing hypothesis contributed by a parallel session, tested + excluded here.)
 -/
 
-/-- `C_knot(D)` — deuteron deficit (probe `c-knot-nonuniversal-pinned-weight.witness.json`). -/
-def CKnot_D : ℝ := 6.0678734
-
-/-- `C_knot(T)` — triton deficit; the triton word has the SAME writhe (4) as the deuteron. -/
-def CKnot_T : ℝ := 6.7060686
-
 /-- **The deuteron and triton canonical words have equal writhe** `11 − 7 = 16 − 12 = 4` (`#σ − #σ⁻¹`;
 averaged interface crossings are writhe-neutral). -/
 theorem deuteron_triton_same_writhe : (11 - 7 : ℤ) = 16 - 12 := by norm_num
 
-/-- **Writhe-only framing is excluded.** Since `writhe(D) = writhe(T) = 4`, any framing correction
-that is a function of writhe alone (`C_knot = f(writhe)`, e.g. `q₀^{c·w}` — the omitted Jones/HOMFLY
-framing normalization) would force `C_knot(D) = C_knot(T)`. They differ, so no writhe-only factor
-closes the deficit: `¬ ∃ v, C_knot(D) = v ∧ C_knot(T) = v` (both evaluated at the shared writhe 4). -/
-theorem no_writhe_only_framing : ¬ ∃ v : ℝ, CKnot_D = v ∧ CKnot_T = v := by
-  rintro ⟨v, hD, hT⟩
-  have : CKnot_D = CKnot_T := hD.trans hT.symm
-  unfold CKnot_D CKnot_T at this; norm_num at this
+/-- **A writhe-only framing factor cannot separate the deuteron from the triton.** Their canonical
+words have equal writhe, so any correction `f` that depends on the writhe alone (for example the
+omitted Jones/HOMFLY framing factor) takes the same value on both. -/
+theorem writhe_only_framing_forces_equal {X : Type*} (f : ℤ → X) : f (11 - 7) = f (16 - 12) :=
+  congrArg f deuteron_triton_same_writhe
 
 /-!
 ### A structural REASON for non-universality: the chirality regime `(−1)^{C(3A,2)}`

@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abel2020-nedm",
+  "type": "article-journal",
+  "title": "Measurement of the Permanent Electric Dipole Moment of the Neutron",
+  "author": [
+    {
+      "family": "Abel",
+      "given": "C."
+    },
+    {
+      "literal": "nEDM Collaboration"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "124",
+  "issue": "8",
+  "page": "081803",
+  "DOI": "10.1103/PhysRevLett.124.081803",
+  "URL": "https://doi.org/10.1103/PhysRevLett.124.081803"
+}

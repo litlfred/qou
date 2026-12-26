@@ -23,7 +23,7 @@ include hq
 theorem orth_pair_all_odd_fail_window
     (hlo : (Real.sqrt 19 - 3) / 2 ≤ (q - q⁻¹) ^ 2) (hhi : (q - q⁻¹) ^ 2 ≤ Real.sqrt 3 - 1)
     {k : ℕ} (he : Even k) :
-    Matrix.trace (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
+    LinearMap.trace ℝ _ (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
   rw [orth_trace_eq q hq]; exact hecke_pair_all_odd_fail_window q hq hlo hhi he
 
 end Orth

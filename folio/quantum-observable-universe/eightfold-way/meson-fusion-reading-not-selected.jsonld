@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-fusion-reading-not-selected",
+  "kind": "remark",
+  "title": "The fusion reading of the kaon core does not select itself",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonFusionReadingNotSelected.fusion_rules_differ_at_five",
+  "text": "meson-fusion-reading-not-selected.md",
+  "provenance": "authored"
+}

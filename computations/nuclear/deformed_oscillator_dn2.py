@@ -481,6 +481,26 @@ def ln_window(levels_sorted: np.ndarray, m_even: np.ndarray) -> tuple[np.ndarray
 def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray, width: float = 1.0) -> dict[str, np.ndarray]:
     """delta P = -(E_corr(discrete) - E_corr(uniform ladder)) per (M even, dbar), levels/dbar in hw0 units."""
     e = np.sort(levels)
+    jf_all = m_even // 2
+    if (jf_all - _LN_MW).min() < 0 or (jf_all + _LN_MW).max() > e.shape[0]:
+        # Stage 21 (PREREGISTRATION_dn2m_stage21_ln_window.md): a window wider than the spectrum on either side is
+        # clipped at the ends, as production's spherical table does; rows are grouped by particle number.
+        out = {k_: np.zeros(m_even.shape) for k_ in ("dP", "e_corr", "e_corr_unif", "resid", "delta", "G", "resid_l2")}
+        out["steps"] = np.zeros(m_even.shape, dtype=int)
+        for m_val in np.unique(m_even):
+            sel = m_even == m_val
+            jf = int(m_val) // 2
+            lo, hi = max(0, jf - _LN_MW), min(e.shape[0], jf + _LN_MW)
+            eps_w = np.broadcast_to(e[lo:hi], (int(sel.sum()), hi - lo)).copy()
+            ef_mid = np.full(int(sel.sum()), 0.5 * (e[jf - 1] + e[jf]))
+            g, d_t = ln_strength(e, ef_mid, width, dbar[sel])
+            dis = ln_discrete(eps_w, jf - lo, ef_mid, g, dbar[sel])
+            uni = ln_uniform(d_t, hi - lo, jf - lo, g, dbar[sel])
+            out["dP"][sel] = -(dis["e_corr"] - uni["e_corr"])
+            out["e_corr"][sel], out["e_corr_unif"][sel] = dis["e_corr"], uni["e_corr"]
+            out["resid"][sel], out["delta"][sel], out["G"][sel] = dis["resid"], dis["delta"], g
+            out["resid_l2"][sel], out["steps"][sel] = dis["resid_l2"], dis["steps"]
+        return out
     eps_w, ef_mid, n_occ = ln_window(e, m_even)
     g, d_t = ln_strength(e, ef_mid, width, dbar)
     dis = ln_discrete(eps_w, n_occ, ef_mid, g, dbar)

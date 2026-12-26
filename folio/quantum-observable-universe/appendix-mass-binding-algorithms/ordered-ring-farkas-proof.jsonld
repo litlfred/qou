@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ordered-ring-farkas",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ordered-ring-farkas",
+  "kind": "proof",
+  "title": "Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas"
+  ],
+  "text": "ordered-ring-farkas-proof.md",
+  "provenance": "authored"
+}

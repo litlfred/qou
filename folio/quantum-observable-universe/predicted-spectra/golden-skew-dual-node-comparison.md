@@ -1,6 +1,6 @@
 **Two-sided stability margin.**
 
-For [the golden dual nodes](#prop:golden-skew-dual-node), the physical parameter $q_0 = 1.109978595642739\ldots$, fixed by the muon calibration, lies in the open interval $(1, \varphi^2)$. The two golden nodes bracket this regime to define a two-sided stability margin:
+For [the golden dual nodes](#prop:golden-skew-dual-node), the physical parameter $q_0 = 1.109978582751381\ldots$, fixed by the proton calibration, lies in the open interval $(1, \varphi^2)$. The two golden nodes bracket this regime to define a two-sided stability margin:
 
 See [Table: Golden-ratio dual nodes](#tbl:golden-skew-dual-node-table-data).
 
