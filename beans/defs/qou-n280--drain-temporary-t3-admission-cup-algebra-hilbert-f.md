@@ -14,3 +14,6 @@ Owner 2026-12-19 13:38Z: 'Not permanent admit on strangulations. Need to fix onc
 
 ## Claim 2026-12-26
 Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after the per-theorem algebraic drains #19719/#19737). Plan: move the generic T3/T4 content (finrank counts, change-of-generators matrix) to MathlibExt, leave the QOU files ring-level, drop the three pre-transcription baseline rows.
+
+## Claim 2026-12-26
+Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after the per-theorem algebraic drains #19719/#19737). Plan: move the generic T3/T4 content (finrank counts, change-of-generators matrix) to MathlibExt, leave the QOU files ring-level, drop the three pre-transcription baseline rows.
