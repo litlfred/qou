@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chiral-mass-laws-content",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-mass-laws-content",
+  "kind": "proposition",
+  "title": "What the leading pion and kaon mass laws say, and where their form comes from",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-chiral-light-quark-mass-laws"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "mass-law",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PionKaonMassLaws.laws_iff",
+  "text": "chiral-mass-laws-content.md",
+  "provenance": "authored"
+}

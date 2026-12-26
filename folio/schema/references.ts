@@ -2005,7 +2005,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "juyumaya2004" },
 
   // ── Orellana 1999 — weights of Markov traces on Hecke algebras ─
-  { id: "orellana1998" },
 
   // ── James 1984 — representation theory of S_n ─────────────────
   { id: "james1984representation" },
@@ -4799,6 +4798,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
   { id: "sneden2008-rprocess" },
+  { id: "lubotzky-phillips-sarnak1988" },
+  { id: "ihara1966" },
+  { id: "bass1992" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
