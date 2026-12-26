@@ -1,0 +1,9 @@
+*Let $R$ be a commutative ring in which $2 = 0$. Let $H^1(\mathrm{Bring}; R)$ be the first cellular cohomology of the regular map $\{5,4\}$ on Bring's surface, computed on darts: the darts are the $120$ elements of $S_5$, a $1$-cochain is a function $z\colon S_5 \to R$ that changes sign when a dart is reversed, a cocycle is a cochain whose sum round every pentagon is $0$, and the coboundaries are the cochains $\delta f$ of functions $f$ on vertices. Then there are eight $1$-cycles $c_{a,j}$, for $a \in \{0, 1\}$ and $j \in \{0, 1, 2, 3\}$, with coefficients $0$ and $1$, such that the periods*
+
+$$
+  [z] \longmapsto \bigl(\langle z, c_{a,j}\rangle\bigr)_{a, j}
+$$
+
+*define an $R$-linear isomorphism $H^1(\mathrm{Bring}; R) \cong R^{2 \times 4}$. Under it, the action of each $\sigma \in S_5$ on $H^1$ becomes $\operatorname{sgn}(\sigma)\,(\mathrm{std}(\sigma) \oplus \mathrm{std}(\sigma))$, where $\mathrm{std}(\sigma)$ is the $4 \times 4$ matrix of the standard representation on $\{x \in R^5 : \sum x_i = 0\}$ in the basis $e_j - e_4$ ($j = 0, \dots, 3$), acting on each row. Equivalently, $\mathrm{std}(\sigma)x$ extends $x \in R^4$ to $(x_0, \dots, x_3, -\sum x_i)$, permutes the five coordinates by $\sigma$, and keeps the first four. Since $2 = 0$, the sign is $1$.*
+
+So $H^1$ is free of rank $8$, the rank $2g$ for genus $4$, and as an $S_5$-module it is two copies of the standard representation, even in characteristic $2$. When $30$ is a unit in $R$ the analogous statement, with integer cycles, is proved by averaging (Lean: `QOU.BringsSurface.BringH1Standard.h1Equiv` and `Phi_equivariant`), which divides by $2$, $4$ and $5$: the numbers of darts on an edge, at a vertex and round a face. Characteristic $2$ is the case needed for theta characteristics of Bring's curve [@edge1978; @braden-disney-hogg-2022, §5.3], and it needs a different argument.

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cascade-termination-light-cone",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cascade-termination-light-cone",
+  "kind": "proof",
+  "title": "Proof: cascades of improving moves terminate under a potential, and synchronous local updates have a light cone",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cascade-termination-light-cone"
+  ],
+  "text": "cascade-termination-light-cone-proof.md",
+  "provenance": "authored"
+}

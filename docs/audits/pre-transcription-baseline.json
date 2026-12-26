@@ -61,9 +61,6 @@
   "QOU/BraidsAndKnots/CrossingCovariantQED.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
    "stage": 4
   },
@@ -135,12 +132,6 @@
   },
   "QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
    "stage": 4
-  },
-  "QOU/BraidsAndKnots/HAdicDrinfeld/ExpLogTrunc.lean": {
-   "stage": 3
-  },
-  "QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean": {
-   "stage": 3
   },
   "QOU/BraidsAndKnots/HAdicDrinfeld/FormCasimir.lean": {
    "stage": 3
@@ -335,27 +326,24 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/MarkovTraceH2.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/MarkovTraceIsMarkov.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/MarkovTraceOnH3A.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/MarkovTraceOnH4A.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "stage": 4
   },
   "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
-   "stage": 4
-  },
-  "QOU/BraidsAndKnots/MmuR9V9Closure.lean": {
    "stage": 4
   },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
@@ -380,7 +368,7 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceEnd.lean": {
    "stage": 3
@@ -409,9 +397,6 @@
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/QBetaCanonicalMarkovWeightsDerived.lean": {
-   "stage": 4
-  },
   "QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
    "stage": 4
   },
@@ -425,9 +410,6 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/QTetFoldRibbon.lean": {
-   "stage": 4
-  },
-  "QOU/BraidsAndKnots/QuantumTorusAJ.lean": {
    "stage": 4
   },
   "QOU/BraidsAndKnots/RationalAssociator/AssociatorChain.lean": {
@@ -570,9 +552,6 @@
   },
   "QOU/BraidsAndKnots/StrangeStrandOctet.lean": {
    "stage": 4
-  },
-  "QOU/BraidsAndKnots/StrongAJFigureEight.lean": {
-   "stage": 3
   },
   "QOU/BraidsAndKnots/TFromTraceCyclicity.lean": {
    "stage": 4
@@ -967,9 +946,6 @@
   "QOU/Confinement/ThreeStrandLadderCharacter.lean": {
    "stage": 4
   },
-  "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
-   "stage": 4
-  },
   "QOU/Confinement/WeakChiralityRootLabel.lean": {
    "stage": 4
   },
@@ -1006,9 +982,6 @@
   "QOU/Confinement/nucleon_ordering_factorization.lean": {
    "stage": 4
   },
-  "QOU/Confinement/qbeta_counit_vs_trace.lean": {
-   "stage": 4
-  },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
    "stage": 4
   },
@@ -1031,9 +1004,6 @@
    "stage": 3
   },
   "QOU/Core/AntipodeFiveLawIndependence.lean": {
-   "stage": 3
-  },
-  "QOU/Core/ArgAtlas.lean": {
    "stage": 3
   },
   "QOU/Core/ArnoldFormLinear.lean": {
@@ -1108,6 +1078,9 @@
   "QOU/Core/ClusterCumulant.lean": {
    "stage": 3
   },
+  "QOU/Core/ColourCondensationEquivalence.lean": {
+   "stage": 3
+  },
   "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
    "stage": 4
   },
@@ -1147,15 +1120,6 @@
   "QOU/Core/ErrorFiltration.lean": {
    "stage": 3
   },
-  "QOU/Core/ExpAtlas.lean": {
-   "stage": 3
-  },
-  "QOU/Core/ExpCutAdd.lean": {
-   "stage": 3
-  },
-  "QOU/Core/ExpLogCut.lean": {
-   "stage": 3
-  },
   "QOU/Core/ExpStep.lean": {
    "stage": 3
   },
@@ -1186,17 +1150,11 @@
   "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
    "stage": 4
   },
-  "QOU/Core/GammaGammaIsospinChannel.lean": {
-   "stage": 3
-  },
   "QOU/Core/GammaGammaVertexEigenvalues.lean": {
    "stage": 4
   },
   "QOU/Core/GammaMonomialAlgebra.lean": {
    "stage": 4
-  },
-  "QOU/Core/GammaStep.lean": {
-   "stage": 3
   },
   "QOU/Core/GellMannFormalRoot.lean": {
    "stage": 4
@@ -1306,12 +1264,6 @@
   "QOU/Core/LieDerivativeFunctionLinear.lean": {
    "stage": 4
   },
-  "QOU/Core/LogCutAdd.lean": {
-   "stage": 3
-  },
-  "QOU/Core/LogSinCut.lean": {
-   "stage": 3
-  },
   "QOU/Core/MarkovBondLinear.lean": {
    "stage": 3
   },
@@ -1420,9 +1372,6 @@
   "QOU/Core/QFaithfulObservableUniverseWitness.lean": {
    "stage": 3
   },
-  "QOU/Core/QGammaStep.lean": {
-   "stage": 3
-  },
   "QOU/Core/QStepIdentities.lean": {
    "stage": 4
   },
@@ -1516,9 +1465,6 @@
   "QOU/Core/TowerDerivations.lean": {
    "stage": 3
   },
-  "QOU/Core/TrigStep.lean": {
-   "stage": 3
-  },
   "QOU/Core/TrivialWitness.lean": {
    "stage": 3
   },
@@ -1539,9 +1485,6 @@
   },
   "QOU/Core/WeightTwoMotivicLayer.lean": {
    "stage": 3
-  },
-  "QOU/Core/WenzlBridgeConcrete.lean": {
-   "stage": 4
   },
   "QOU/Core/WitnessObstruction.lean": {
    "stage": 3
@@ -1831,9 +1774,6 @@
   "QOU/GrobnerShirshov/HeckeGS.lean": {
    "stage": 4
   },
-  "QOU/GrobnerShirshov/HomogeneousGrading.lean": {
-   "stage": 3
-  },
   "QOU/GrobnerShirshov/LiePBW.lean": {
    "stage": 3
   },
@@ -1936,9 +1876,6 @@
   "QOU/LiftingDescent/KahlerComulRestriction.lean": {
    "stage": 3
   },
-  "QOU/LiftingDescent/MassGap.lean": {
-   "stage": 4
-  },
   "QOU/LiftingDescent/MatrixCoefficientCoproducts.lean": {
    "stage": 4
   },
@@ -1988,9 +1925,6 @@
    "stage": 4
   },
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
-   "stage": 4
-  },
-  "QOU/MassTheory/ArchimedeanMassFormula.lean": {
    "stage": 4
   },
   "QOU/MassTheory/AxialCoupling.lean": {
@@ -2089,9 +2023,6 @@
   "QOU/MassTheory/Backing/Wigner2Coefficient.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/BalancedMomentConfluence.lean": {
-   "stage": 4
-  },
   "QOU/MassTheory/BarParitySplitGap.lean": {
    "stage": 3
   },
@@ -2103,9 +2034,6 @@
   },
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
    "stage": 3
-  },
-  "QOU/MassTheory/BondChannelTzParity.lean": {
-   "stage": 4
   },
   "QOU/MassTheory/BondCubicTL.lean": {
    "stage": 4
@@ -2151,12 +2079,6 @@
   },
   "QOU/MassTheory/BridgeADeligneTrivialCover.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/BridgeAHeckeIndependence.lean": {
-   "stage": 2
-  },
-  "QOU/MassTheory/BridgeASimpleFibreNotHecke.lean": {
-   "stage": 2
   },
   "QOU/MassTheory/BringS4LegendreFamily.lean": {
    "stage": 4
@@ -2204,9 +2126,6 @@
    "stage": 3
   },
   "QOU/MassTheory/CouplerChartCancellation.lean": {
-   "stage": 4
-  },
-  "QOU/MassTheory/CyclotomicJets.lean": {
    "stage": 4
   },
   "QOU/MassTheory/DeckRealityEquivariance.lean": {
@@ -2293,9 +2212,6 @@
   "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/GammaGammaIsospinChannel.lean": {
-   "stage": 3
-  },
   "QOU/MassTheory/GammaGammaNucleonThreshold.lean": {
    "stage": 4
   },
@@ -2306,9 +2222,6 @@
    "stage": 4
   },
   "QOU/MassTheory/GammaGammaStageLadderAlg.lean": {
-   "stage": 4
-  },
-  "QOU/MassTheory/GammaGammaTraceFloor.lean": {
    "stage": 4
   },
   "QOU/MassTheory/GammaGammaVertexEigenvalues.lean": {
@@ -2351,7 +2264,7 @@
    "stage": 4
   },
   "QOU/MassTheory/HeckePairTraces.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/HeckeRep.lean": {
    "stage": 4
@@ -2530,9 +2443,6 @@
   "QOU/MassTheory/MixedSpectrumCharacterNotLetterMultiplicative.lean": {
    "stage": 3
   },
-  "QOU/MassTheory/MobiusEnergy.lean": {
-   "stage": 4
-  },
   "QOU/MassTheory/MuonConditional/Fig8WadaKitano.lean": {
    "stage": 3
   },
@@ -2576,16 +2486,16 @@
    "stage": 4
   },
   "QOU/MassTheory/PairCharsTL6.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/PairOddBound.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/PairOddFails.lean": {
    "stage": 3
   },
   "QOU/MassTheory/PairOddWindow.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/PhotonBarClosure.lean": {
    "stage": 4
@@ -2725,13 +2635,7 @@
   "QOU/MassTheory/UICFunctionalSelection.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/UrsellPartitionFunctionB3.lean": {
-   "stage": 4
-  },
   "QOU/MassTheory/VertexLocalTauModel.lean": {
-   "stage": 4
-  },
-  "QOU/MassTheory/WStdSuperExponential.lean": {
    "stage": 4
   },
   "QOU/MassTheory/WeightedTwoTermBridge.lean": {
@@ -2975,9 +2879,6 @@
    "stage": 4
   },
   "QOU/MathlibExt/CurveZeta/Places.lean": {
-   "stage": 4
-  },
-  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/CurveZeta/RiemannRochGeneral.lean": {
@@ -3733,9 +3634,6 @@
   "QOU/Nuclear/OneSidedLeptonFactor.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/OneSidedNonlinearMaps.lean": {
-   "stage": 4
-  },
   "QOU/Nuclear/OneSidedReading.lean": {
    "stage": 4
   },
@@ -3845,7 +3743,7 @@
    "stage": 4
   },
   "QOU/Nuclear/TermCompletenessClebschGordan.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
    "stage": 4
@@ -3919,9 +3817,6 @@
   "QOU/Observations/AxisKashaevReading.lean": {
    "stage": 4
   },
-  "QOU/Observations/BarParityRankOne.lean": {
-   "stage": 4
-  },
   "QOU/Observations/BirthdayGrading.lean": {
    "stage": 3
   },
@@ -3946,9 +3841,6 @@
   "QOU/Observations/ConfinementLayerMullikenStoichiometry.lean": {
    "stage": 4
   },
-  "QOU/Observations/Conjectures.lean": {
-   "stage": 4
-  },
   "QOU/Observations/ConnectingBraidCatMap.lean": {
    "stage": 4
   },
@@ -3967,9 +3859,6 @@
   "QOU/Observations/CrystalPhotonCollision.lean": {
    "stage": 4
   },
-  "QOU/Observations/DyadicBirthdayHyperreal.lean": {
-   "stage": 4
-  },
   "QOU/Observations/ElectronMassChartWeight.lean": {
    "stage": 4
   },
@@ -3983,9 +3872,6 @@
    "stage": 4
   },
   "QOU/Observations/FiniteJetNormPoleOrder.lean": {
-   "stage": 4
-  },
-  "QOU/Observations/GonshorConvergence.lean": {
    "stage": 4
   },
   "QOU/Observations/H2RuledElectronBond.lean": {
@@ -4090,15 +3976,6 @@
   "QOU/Observations/SternBrocotLawvereCuts.lean": {
    "stage": 4
   },
-  "QOU/Observations/SubstrateParameterLocality.lean": {
-   "stage": 4
-  },
-  "QOU/Observations/benzene_threading_emergence.lean": {
-   "stage": 4
-  },
-  "QOU/Observations/centered_hecke_variance_positive.lean": {
-   "stage": 4
-  },
   "QOU/Probes/FoldDilation.lean": {
    "stage": 3
   },
@@ -4175,7 +4052,7 @@
    "stage": 4
   },
   "QOU/StandardModel/ColourOnSingleFibreThreeStrands.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/StandardModel/ColourSingletFramingPhase.lean": {
    "stage": 4
@@ -4213,9 +4090,6 @@
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/FeynmanPathIntegrals.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/GaugeCommutantHighestWeight.lean": {
    "stage": 3
   },
@@ -4240,9 +4114,6 @@
   "QOU/StandardModel/HeckeH3StandardPolynomial.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/HeckeTypeColourExclusion.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/HiggsS5EquivarianceTest.lean": {
    "stage": 3
   },
@@ -4262,9 +4133,6 @@
    "stage": 4
   },
   "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
-   "stage": 4
-  },
-  "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
    "stage": 4
   },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
@@ -4333,9 +4201,6 @@
   "QOU/StandardModel/PhotonStoppingDepthThree.lean": {
    "stage": 3
   },
-  "QOU/StandardModel/PhotonThreading.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/PhotonWeightsForced.lean": {
    "stage": 4
   },
@@ -4352,6 +4217,18 @@
    "stage": 4
   },
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "stage": 4
+  },
+  "QOU/StandardModel/RankTwoColourJunction/NineProductCrossings.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/RankOneSplit.lean": {
    "stage": 3
   },
   "QOU/StandardModel/RankTwoProductFormGlue.lean": {

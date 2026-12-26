@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/triad-coupling-spectral-sign-law",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/triad-coupling-spectral-sign-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8b51cf3cba4",
+          "ts": "c646c036d93c",
+          "lean": "2aae0d09442d",
+          "lean_statement": "4936a8d4001b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_triad_eigen_signs` (`lap_mul_ev`, `haarState_gamma_jacobi`, `haarState_gamma_jacobi_eq_zero_of_lt`, `haarState_gamma_jacobi_eq_zero_of_gt`, `haarState_pair_jacobi_self`, `haarState_pair_jacobi_self_ne_zero`), `q_ns_spin_chain` (`comm_rel`, `fieldPlus_chainF`, `fieldMinus_chainE`), `q_ns_lagrange_square` (`phi_aeval_chain`, `diag_sq_nonneg`), `q_ns_triple_product_positivity.haar_triple_nonneg`, `q_ns_gamma_sign_law` (`gamma_le_zero_of_le`, `gamma_nonneg_of_ge`, `gamma_pos_top`, `gamma_roles_sum_nonpos`), `q_ns_eigenvalue_cut` (`gainer_shallow_donors_shallow`, `deep_never_feeds_shallow`). Lean uses `jacobiPoly`, whose leading coefficient is a product of positive differences of eigenvalues for q > 0, so signs agree with the monic polynomials."
+      }
+    ]
+  }
+}

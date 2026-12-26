@@ -164,4 +164,20 @@ theorem IsShuffleGroupLike.eq_zero_of_int {α : Type*} {S : List α → ℤ}
     (hS : IsShuffleGroupLike S) (a : α) (v : List α) : S (a :: v) = 0 :=
   int_eq_zero_of_factorial_dvd_pow fun k => ⟨_, by exact_mod_cast hS.pow_eq a v k⟩
 
+/-- **Bundle for `prop:integral-shuffle-character-trivial`** (items 1–3):
+(1) `u ⧢ u^{[k]} = (k + 1) · u^{[k+1]}` against every `S`; (2) a shuffle character satisfies
+`S(u)^k = k! · ⟨S, u^{[k]}⟩`; (3) an integer-valued shuffle character vanishes on every nonempty
+word. -/
+theorem integral_shuffle_character_trivial {α : Type*} :
+    (∀ (R : Type*) [CommRing R] (a : α) (v : List α) (k : ℕ) (S : List α → R),
+        listEval (shuffleEval S (a :: v)) (shufflePow a v k) =
+          ((k : R) + 1) * listEval S (shufflePow a v (k + 1))) ∧
+    (∀ (R : Type*) [CommRing R] (S : List α → R), IsShuffleGroupLike S →
+        ∀ (a : α) (v : List α) (k : ℕ),
+          S (a :: v) ^ k = (k.factorial : R) * listEval S (shufflePow a v k)) ∧
+    (∀ S : List α → ℤ, IsShuffleGroupLike S → ∀ (a : α) (v : List α), S (a :: v) = 0) :=
+  ⟨fun _ _ a v k S => sum_shuffleEval_shufflePow a v k S,
+   fun _ _ _ hS a v k => hS.pow_eq a v k,
+   fun _ hS a v => hS.eq_zero_of_int a v⟩
+
 end QOU.Torsion.ChenMultiplicativeIntegralBridge

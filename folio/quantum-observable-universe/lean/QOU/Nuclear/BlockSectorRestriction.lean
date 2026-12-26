@@ -173,11 +173,30 @@ def kOf (q : F) (flip : Bool) : F := if flip then q else q⁻¹
 theorem cas_restrict (q : F) (hq : q ≠ 0) (flip : Bool) :
     ((q - q⁻¹) ^ 2 • (f3 q * e3 q)).submatrix (emb flip) (emb flip)
       = G q - (q * kOf q flip + (q * kOf q flip)⁻¹) • (1 : Matrix (Fin 3) (Fin 3) F) := by
-  cases flip <;>
-  · ext a b; fin_cases a <;> fin_cases b <;>
-      simp [emb, kOf, G, f3, e3, e1, f1, d1, k1, ki1, kv1, Matrix.mul_apply, Fintype.sum_prod_type,
-        Fin.sum_univ_two] <;>
-      (try field_simp) <;> (try ring_nf)
+  have e := mul_inv_cancel₀ hq
+  cases flip <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    simp [emb, kOf, G, f3, e3, e1, f1, d1, k1, ki1, kv1, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q*q⁻¹*(q^4*q⁻¹^2 + q^3*q⁻¹ + q^2*q⁻¹^2 + q^2 + q*q⁻¹ - q⁻¹^2 + 2)) * e
+  · linear_combination (-q⁻¹^2*(q^3 - q⁻¹)) * e
+  · linear_combination (-q⁻¹^2*(2*q^2 - q*q⁻¹ - 1)) * e
+  · linear_combination (-q*q⁻¹*(q^2*q⁻¹ + q - 2*q⁻¹)) * e
+  · linear_combination (-2*q⁻¹*(q^3 + q - q⁻¹)) * e
+  · linear_combination (-q^3 + q⁻¹) * e
+  · linear_combination (-q*(q^2*q⁻¹ + q - 2*q⁻¹)) * e
+  · linear_combination (-q^3 + q⁻¹) * e
+  · linear_combination (-q^5*q⁻¹ - q^4 + q^3*q⁻¹ - 2*q*q⁻¹ + q⁻¹^2) * e
+  · linear_combination (-q^5*q⁻¹^3 - q^4*q⁻¹^2 - q^3*q⁻¹^3 - q^3*q⁻¹ - q^2*q⁻¹^2 - q^2
+      + q*q⁻¹^3 - q⁻¹^2) * e
+  · linear_combination (-q⁻¹^2*(q^3 - q⁻¹)) * e
+  · linear_combination (-q⁻¹^2*(2*q^2 - q*q⁻¹ - 1)) * e
+  · linear_combination (-q*q⁻¹*(q^2*q⁻¹ + q - 2*q⁻¹)) * e
+  · linear_combination (-2*q^3*q⁻¹ - q^2 + q⁻¹^2) * e
+  · linear_combination (-q⁻¹*(2*q^2 - q*q⁻¹ - 1)) * e
+  · linear_combination (-q*(q^2*q⁻¹ + q - 2*q⁻¹)) * e
+  · linear_combination (-q^3 + q⁻¹) * e
+  · linear_combination (-q^2*(q^3*q⁻¹ + q^2 - q*q⁻¹ + 1)) * e
 
 theorem e3_zero (q : F) (i j : ι) (h : uc i = uc j) : e3 q i j = 0 := by
   obtain ⟨a, b, c⟩ := i; obtain ⟨a', b', c'⟩ := j

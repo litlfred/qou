@@ -41,9 +41,14 @@ def kappa2Sym (p : K) : K := 2 * p ^ 2 / 27
 /-- **`288·κ₁² = 121·κ₂`** in any field of characteristic zero where `s² = 3`. -/
 theorem kappaSym_relation [CharZero K] (s p : K) (hs : s ^ 2 = 3) :
     288 * kappa1Sym s p ^ 2 = 121 * kappa2Sym p := by
+  have h1 : (108 : K) * 108⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  have h2 : (27 : K) * 27⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
   unfold kappa1Sym kappa2Sym
-  field_simp
-  linear_combination (940896 * p ^ 2) * hs
+  simp only [div_eq_mul_inv]
+  generalize (108 : K)⁻¹ = u at h1 ⊢
+  generalize (27 : K)⁻¹ = v at h2 ⊢
+  linear_combination 34848 * p ^ 2 * u ^ 2 * hs + (968 * p ^ 2 * u + 242 * p ^ 2 * v) * h1
+    - 968 * p ^ 2 * u * h2
 
 /-- Both symbols are positive when `s, p > 0` in an ordered field. -/
 theorem kappa1Sym_pos [LinearOrder K] [IsStrictOrderedRing K] {s p : K}

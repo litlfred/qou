@@ -63,7 +63,8 @@ theorem pole_le {t : k} {x y : E} (hx : x ≠ 0) (hy : y ≠ 0)
   have h1 : Near ν 1 (algebraMap k E 1) := by
     have e : algebraMap k E 1 = -((x * y⁻¹) ^ 4 + (y⁻¹) ^ 4 + algebraMap k E t *
         ((x * y⁻¹) ^ 2 + (y⁻¹) ^ 2 + (x * y⁻¹) ^ 2 * (y⁻¹) ^ 2)) := by
-      rw [map_one]; field_simp; linear_combination hrel
+      rw [map_one]
+      linear_combination (y)⁻¹ ^ 4 * hrel - (((y * (y)⁻¹) + 1) * ((y * (y)⁻¹) ^ 2 + 1) + algebraMap k E t * ((x) ^ 2 + (1) ^ 2) * (y)⁻¹ ^ 2 * ((y * (y)⁻¹) + 1)) * mul_inv_cancel₀ hy
     rw [e]
     refine Near.neg h (Near.add h (Near.add h (hq hw) (hq hz)) (Near.mul_left h
       (Near.const h hk t) (Near.add h (Near.add h (hsq hw) (hsq hz)) ?_)))
@@ -223,7 +224,8 @@ theorem IsQuartic.independent (hg : genus k E ≠ 0) {t : k} {x y : E} (h : IsQu
     have h2' : algebraMap k E (c 2) ≠ 0 := (_root_.map_ne_zero _).2 h2
     have hy : y ∈ IntermediateField.adjoin k {x} := by
       have e : y = algebraMap k E (-(c 0) / c 2) + algebraMap k E (-(c 1) / c 2) * x := by
-        rw [map_div₀, map_div₀, map_neg, map_neg]; field_simp; linear_combination hc'
+        rw [map_div₀, map_div₀, map_neg, map_neg]; simp only [div_eq_mul_inv]
+        linear_combination (algebraMap k E (c 2))⁻¹ * hc' - y * mul_inv_cancel₀ h2'
       rw [e]
       exact add_mem (IntermediateField.algebraMap_mem _ _) (mul_mem
         (IntermediateField.algebraMap_mem _ _) (IntermediateField.mem_adjoin_simple_self k x))
@@ -238,7 +240,8 @@ theorem IsQuartic.independent (hg : genus k E ≠ 0) {t : k} {x y : E} (h : IsQu
     refine h.trans ?_
     have h1' : algebraMap k E (c 1) ≠ 0 := (_root_.map_ne_zero _).2 h1
     have e : x = algebraMap k E (-(c 0) / c 1) := by
-      rw [map_div₀, map_neg]; field_simp; linear_combination hc'
+      rw [map_div₀, map_neg, div_eq_mul_inv]
+      linear_combination (algebraMap k E (c 1))⁻¹ * hc' - x * mul_inv_cancel₀ h1'
     rw [e]; exact isAlgebraic_algebraMap _
   rw [h1, map_zero, zero_mul, add_zero] at hc'
   have h0 : c 0 = 0 := (_root_.map_eq_zero _).1 hc'

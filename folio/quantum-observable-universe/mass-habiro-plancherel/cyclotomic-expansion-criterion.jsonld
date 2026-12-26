@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cyclotomic-expansion-criterion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cyclotomic-expansion-criterion",
+  "kind": "proposition",
+  "title": "Which functions of the colour have a cyclotomic expansion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cyclotomic-expansion-criterion"
+  ],
+  "cites": [
+    "references/habiro2008",
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "cyclotomic-expansion",
+    "coloured-jones",
+    "habiro",
+    "cyclotomic-polynomial",
+    "newton-interpolation",
+    "laurent-polynomial"
+  ],
+  "leanRef": "qou:QCalculus.CyclotomicInterpolation.exists_cyclotomic_expansion_iff",
+  "text": "cyclotomic-expansion-criterion.md",
+  "provenance": "authored"
+}

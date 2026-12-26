@@ -16,6 +16,10 @@ CRITICAL PROTOCOL (#19239 §4):
   All published experimental measurements (HFLAV 2024, CMS+LHCb+ATLAS, NA62 2024, KOTO 2024,
   PDG 2024, FLAG 2024, Mescia & Smith 2007) and post-hoc z-scores / headroom ratios are strictly
   isolated inside `comparison_boundary_experimental` (`role = "experimental_comparison_target_only"`).
+
+Measured inputs: the B -> mu mu rates use the PDG B_s and B_d masses and lifetimes and y_s,
+and the K -> pi nu nu rates use the Mescia-Smith (2007) kappa factors, which rest on
+measured K_l3 rates. Those rates are not predictions from q_0 alone.
 """
 
 from __future__ import annotations
@@ -723,13 +727,6 @@ def main() -> None:
             tolerance="1e-135",
             source="Rigorous python-flint Arb ball radii across all derived observables",
         )
-        wb.add_assertion(
-            name="honest_section_3b_cond_zero_fake_retirements",
-            computed="1",
-            expected="1",
-            tolerance="0",
-            source="F9 & F18 remain honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)",
-        )
 
         data: dict[str, Any] = {
             "protocol_metadata": {
@@ -831,6 +828,11 @@ def main() -> None:
         if args.dry_run:
             print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
         else:
+            wb.add_caveat(
+                "Measured inputs: the B -> mu mu rates use the PDG B_s and B_d masses and lifetimes and "
+                "y_s, and the K -> pi nu nu rates use the Mescia-Smith (2007) kappa factors, which rest "
+                "on measured K_l3 rates. Those rates are not predictions from q_0 alone."
+            )
             out_path = wb.save()
             print(f"Wrote certified 85-dps witness: {out_path}")
 
