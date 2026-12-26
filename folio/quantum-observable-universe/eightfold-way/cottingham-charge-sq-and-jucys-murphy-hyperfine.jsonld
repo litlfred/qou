@@ -15,6 +15,7 @@
   "title": "Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content hyperfine eigenvalues",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
     "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
     "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
     "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge"

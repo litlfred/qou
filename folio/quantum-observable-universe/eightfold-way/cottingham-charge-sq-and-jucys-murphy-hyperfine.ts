@@ -10,6 +10,7 @@ export default theorem({
     "Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content hyperfine eigenvalues",
   uses: [
     "def:aether-parameter",
+    "def:labelled-mass-trace",
     "prop:meson-octet-decomposition",
     "prop:baryon-octet-decomposition",
     "prop:nonet-annular-singlet-and-borromean-discharge",

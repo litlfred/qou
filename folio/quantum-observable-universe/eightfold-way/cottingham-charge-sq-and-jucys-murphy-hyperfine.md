@@ -23,7 +23,7 @@ $$
    - on the alternating sector $(1, 1, 1)$: $(J_2, J_3, J_2 + J_3, J_2 J_3) \mapsto (q^{-2},\,q^{-4},\,q^{-2} + q^{-4},\,q^{-6})$;
    - on the two-dimensional hook sector $(2, 1)$: $J_2 + J_3 \mapsto (q^2 + q^{-2})\,I_2$ and $J_2 J_3 \mapsto I_2$, with division-free simultaneous eigenvectors $v_+ = (q + q^{-1}, 1)$ of $(J_2, J_3)$-eigenvalues $(q^2, q^{-2})$ and $v_- = (0, 1)$ of eigenvalues $(q^{-2}, q^2)$.
 
-4. *Strict hyperfine gap ordering and cleared cross-ratio cancellation.* Over strict linearly ordered $R$ with $q > 1$, the two-strand vector-minus-pseudoscalar Jucys--Murphy spin gap and three-strand central sums satisfy \cite{de-rujula-georgi-glashow1975}
+4. *Strict channel-gap ordering and cleared cross-ratio cancellation.* Over strict linearly ordered $R$ with $q > 1$, the gap between the two eigenvalues of $J_2$ on two strands, and the three-strand central sums, satisfy
 
 $$
   q^2 - q^{-2} \;=\; (q - q^{-1})(q + q^{-1}) \;>\; 0,
@@ -31,4 +31,6 @@ $$
   q^{-2} + q^{-4} \;<\; q^2 + q^{-2} \;<\; q^2 + q^4,
 $$
 
-and for any two heavy-meson spin doublets obeying the cleared contact law $m_{Q_r}\,m_{\bar{q}_r}\,\Delta M_r = \kappa\,w_r\,(q^2 - q^{-2})$ ($r = 1, 2$), the universal gap $(q^2 - q^{-2})$ and coupling $\kappa$ cancel in the cross-product $m_{Q_1} m_{\bar{q}_1} w_2\,\Delta M_1 = m_{Q_2} m_{\bar{q}_2} w_1\,\Delta M_2$.
+and for any two heavy-meson spin doublets assumed to obey the cleared contact law \cite{de-rujula-georgi-glashow1975} $m_{Q_r}\,m_{\bar{q}_r}\,\Delta M_r = \kappa\,w_r\,(q^2 - q^{-2})$ ($r = 1, 2$), the common factor $(q^2 - q^{-2})$ and the coupling $\kappa$ cancel in the cross-product $m_{Q_1} m_{\bar{q}_1} w_2\,\Delta M_1 = m_{Q_2} m_{\bar{q}_2} w_1\,\Delta M_2$.
+
+**The two-strand gap is an isospin gap.** On two strands of the [weak doublet](#def:labelled-mass-trace) $V$, the eigenvalue $q^2$ of $J_2$ belongs to the three-dimensional channel of $V \otimes V$ and $q^{-2}$ to the one-dimensional channel. For a light quark and antiquark these are isospin $1$ and isospin $0$. The $\rho$ and the pion both have isospin $1$, so they lie in the same channel and the gap does not separate them. A spin gap would need a second rank-two factor on each quark strand, with a crossing of its own, and that factor is not derived. The contact law in item 4 is therefore a hypothesis about spin doublets, not a consequence of the braid algebra.
