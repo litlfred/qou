@@ -14,5 +14,10 @@ export default prose({
       date: "2026-12-26",
       body: "Two-loop running added to the lifetime table, and the statuses changed to match. Owner card 2026-12-26 22:48Z \"Yes, and fix the falsifiers chapter\". Audit docs/audits/2026-12-26-proton-decay-unification-scales.md.",
     },
+    {
+      kind: "note",
+      date: "2026-12-26",
+      body: "Leptoquark scale M_4C marked as a fit that conflicts with a gauge SU(4)_C. Owner card 2026-12-26 23:18Z \"Yes, mark it as a fit with a conflict\". Lean: QOU.StandardModel.QouQk25KR14F19ReconciliationBridge, theorem qou_qk25_gauge_patisalam_geometric_mean_contradiction.",
+    },
   ],
 });
