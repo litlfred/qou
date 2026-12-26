@@ -1,0 +1,65 @@
+{
+  "L1_L2": {
+    "V0_part_of_u_dbar_is_zero": true,
+    "V1_part_of_u_dbar_is_whole": true,
+    "separates_rho_plus_from_pi_plus": false
+  },
+  "L3": {
+    "mirror_word_differs": true,
+    "mirror_already_assigned_to": "antiparticle (def:antiparticle)"
+  },
+  "L4": {
+    "invertible_maps_s_to_a_plus_b_s": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "q - 1/q",
+        "-1"
+      ]
+    ],
+    "trace_of_s": "q**3/(q**2 + 1)",
+    "trace_same_for_both_pivots": true,
+    "swap_changes_trace_by": "-(q**4 + 1)/(q*(q**2 + 1))",
+    "swap_is_trace_invariant": false,
+    "A_minus_is_zero_for_the_identity": true
+  },
+  "L5": {
+    "factor": "q**(3*k/2)",
+    "free_integer": "k"
+  },
+  "L6": {
+    "flip": {
+      "per_state_S1_S0": [
+        "1",
+        "1"
+      ],
+      "per_state_ratio": "1",
+      "pivotal_trace_ratio": "3",
+      "word_separates_per_state": false
+    },
+    "identity": {
+      "per_state_S1_S0": [
+        "1",
+        "1"
+      ],
+      "per_state_ratio": "1",
+      "pivotal_trace_ratio": "3",
+      "word_separates_per_state": false
+    },
+    "hecke_p": {
+      "per_state_S1_S0": [
+        "p**2",
+        "p**(-2)"
+      ],
+      "per_state_ratio": "p**4",
+      "pivotal_trace_ratio": "p**2*(p**2 - p + 1)*(p**2 + p + 1)",
+      "word_separates_per_state": true
+    }
+  },
+  "D4": {
+    "difference_of_the_two_conditions": "B*Lambda*(m1 - m2)",
+    "forces": "Lambda*B = 0 when m1 != m2 in a domain, hence 2*G*f = 0"
+  }
+}

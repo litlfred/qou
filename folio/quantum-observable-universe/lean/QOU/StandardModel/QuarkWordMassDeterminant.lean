@@ -37,6 +37,28 @@ commutative ring. With flavour-diagonal mass matrices `M_u = diag(m k · w₊)` 
   `2 × 2`, and the product is `(m₀ m₁)² · m₂ · w₊² w₋³`, whose sign is that of `m₂ w₋`. So the
   conclusion above needs a top row of the same shape.
 
+## Per-generation dual weights (premise A′, owner card 2026-12-26)
+
+The shared weights `w₊`, `w₋` above are the special case of a per-generation dual pair: the
+up line of generation `k` carries `x k` and the down line `(x k)⁻¹`, with `x k` a unit of `R`
+(`massUpGen`, `massDownGen`). The shared reading is `x k = q` for every `k`
+(`massUp_eq_massUpGen_const`, `massDown_eq_massDownGen_const`).
+
+**Human statement.**
+
+* `det_square_of_generation_weights`: `det M_u · det M_d = (∏ₖ m k)²` for any per-generation
+  dual weights, because each generation contributes `(m k · x k)(m k · (x k)⁻¹) = (m k)²`.
+* `det_product_nonneg_of_generation_weights`, `det_product_pos_of_generation_weights`: over an
+  ordered ring the product is `≥ 0`, and `> 0` when nonzero, so the `θ̄` conclusion holds.
+* Charm and strange (generation `1`, descent `T(2,4)`, label `5`):
+  `charm_mul_strange_of_generation_weights`: `m_c · m_s = m₁²`, and
+  `charm_eq_sq_mul_strange`: `m_c = x₁² · m_s`, so the charm/strange ratio `x₁²` is a free
+  per-generation input. With shared weights `charm_mul_strange_cartan` gives `m_c m_s = m₁²`.
+
+Under the shared reading every generation has the same up/down ratio
+(`CharmStrangeLabelCollapse.up_down_cross_ratio_generation_blind`); per-generation weights
+remove that constraint while keeping the square.
+
 Scope: flavour-diagonal mass matrices. A change of basis with determinant `1` (for instance
 `CKM` mixing in `SL₃`) does not change the determinants. The word masses `m k` and the
 quark mass inputs `μ_u`, `μ_d` stay open; nothing is fitted. Ring arithmetic only.
@@ -105,5 +127,77 @@ theorem det_missing_top_can_be_negative :
     (massUp (fun k : Fin 2 => (![1, 1, -1] : Fin 3 → ℤ) (Fin.castSucc k)) 1).det *
       (massDown (![1, 1, -1] : Fin 3 → ℤ) 1).det = -1 := by
   rw [det_missing_top]; decide
+
+/-! ### Per-generation dual weights -/
+
+/-- The up-type mass matrix with a per-generation weight: `m k · x k` on generation `k`
+(the shared-weight matrix `massUp` with the weight moved into the generation entries). -/
+def massUpGen (m : Fin n → R) (x : Fin n → Rˣ) :=
+  massUp (fun k => m k * (x k : R)) 1
+
+/-- The down-type mass matrix with the dual per-generation weight: `m k · (x k)⁻¹`. -/
+def massDownGen (m : Fin n → R) (x : Fin n → Rˣ) :=
+  massDown (fun k => m k * ((x k)⁻¹ : Rˣ)) 1
+
+/-- The shared up weight `q` is the constant per-generation weight. -/
+theorem massUp_eq_massUpGen_const (m : Fin n → R) (q : Rˣ) :
+    massUp m (q : R) = massUpGen m (fun _ => q) := by
+  simp [massUpGen, massUp]
+
+/-- The shared down weight `q⁻¹` is the dual of the constant per-generation weight. -/
+theorem massDown_eq_massDownGen_const (m : Fin n → R) (q : Rˣ) :
+    massDown m ((q⁻¹ : Rˣ) : R) = massDownGen m (fun _ => q) := by
+  simp [massDownGen, massDown]
+
+/-- **The square holds for per-generation dual weights.** -/
+theorem det_square_of_generation_weights (m : Fin n → R) (x : Fin n → Rˣ) :
+    (massUpGen m x).det * (massDownGen m x).det = (∏ k, m k) ^ 2 := by
+  simp only [massUpGen, massDownGen, massUp, massDown, det_diagonal, mul_one]
+  rw [← prod_mul_distrib, sq, ← prod_mul_distrib]
+  refine prod_congr rfl fun k _ => ?_
+  have h : (x k : R) * ((x k)⁻¹ : Rˣ) = 1 := by simp
+  linear_combination (m k * m k) * h
+
+section OrderedGen
+
+variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+
+/-- With per-generation dual weights the determinant product is never negative. -/
+theorem det_product_nonneg_of_generation_weights (m : Fin n → S) (x : Fin n → Sˣ) :
+    0 ≤ (massUpGen m x).det * (massDownGen m x).det := by
+  rw [det_square_of_generation_weights]
+  exact sq_nonneg _
+
+/-- With per-generation dual weights a nonzero determinant product is positive. -/
+theorem det_product_pos_of_generation_weights (m : Fin n → S) (x : Fin n → Sˣ)
+    (hne : (massUpGen m x).det * (massDownGen m x).det ≠ 0) :
+    0 < (massUpGen m x).det * (massDownGen m x).det :=
+  lt_of_le_of_ne (det_product_nonneg_of_generation_weights m x) (Ne.symm hne)
+
+end OrderedGen
+
+/-! ### Charm and strange: the generation-2 word -/
+
+/-- **Charm times strange is the square of the generation-2 word mass** for per-generation
+dual weights: `(m₁ x₁)(m₁ x₁⁻¹) = m₁²`. -/
+theorem charm_mul_strange_of_generation_weights (m : Fin 3 → R) (x : Fin 3 → Rˣ) :
+    massUpGen m x 1 1 * massDownGen m x 1 1 = m 1 ^ 2 := by
+  simp only [massUpGen, massDownGen, massUp, massDown, diagonal_apply_eq, mul_one]
+  have h : (x 1 : R) * ((x 1)⁻¹ : Rˣ) = 1 := by simp
+  linear_combination (m 1 ^ 2) * h
+
+/-- **Charm is `x₁²` times strange**: the charm/strange ratio is the square of the
+generation-2 weight, a free per-generation input. -/
+theorem charm_eq_sq_mul_strange (m : Fin 3 → R) (x : Fin 3 → Rˣ) :
+    massUpGen m x 1 1 = (x 1 : R) ^ 2 * massDownGen m x 1 1 := by
+  simp only [massUpGen, massDownGen, massUp, massDown, diagonal_apply_eq, mul_one]
+  have h : (x 1 : R) * ((x 1)⁻¹ : Rˣ) = 1 := by simp
+  linear_combination (-(m 1) * (x 1 : R)) * h
+
+/-- With the shared Cartan weights `q`, `q⁻¹`, `m_c m_s = m₁²` (the constant case). -/
+theorem charm_mul_strange_cartan (m : Fin 3 → R) (q : Rˣ) :
+    massUp m (q : R) 1 1 * massDown m ((q⁻¹ : Rˣ) : R) 1 1 = m 1 ^ 2 := by
+  rw [massUp_eq_massUpGen_const, massDown_eq_massDownGen_const]
+  exact charm_mul_strange_of_generation_weights m _
 
 end QOU.StandardModel.QuarkWords

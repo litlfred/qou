@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-edge-madelung-identity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:edge-madelung-identity",
+  "kind": "proposition",
+  "title": "The Madelung split on one edge, without square roots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-edge-madelung-identity"
+  ],
+  "tags": [
+    "madelung",
+    "quantum-pressure",
+    "polynomial-identity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.PolynomialQuantumStress.edge_madelung",
+  "text": "edge-madelung-identity.md",
+  "provenance": "authored"
+}
