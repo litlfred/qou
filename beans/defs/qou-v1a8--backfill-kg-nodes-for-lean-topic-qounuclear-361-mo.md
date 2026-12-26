@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T22:55:00Z
+updated_at: 2026-12-26T23:45:00Z
 parent: qou-qm2d
 ---
 
@@ -69,3 +69,7 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 20146 merged (2d9e018ffc). 20195 has main merged in (head 35b126a2c0) and waits in the merge queue.
 - The q-Hankel branch (head daaa236968) now also has 2 results in appendix-surreals from ToddDilogExpansion (Todd expansion of the q-Pochhammer logarithm, integer recursion for Bernoulli numbers). One owner card covers all 5 results; the PR opens on the tap.
 - Trap: the completeness gate cannot resolve a lean.ref that ends in a prime; pick or name a theorem without one.
+
+## 2026-12-26T23:45Z — 20261 open; q-difference and Bring cluster drafted
+- PR 20261 (q-Hankel and Todd, 5 results) is open on the owner's tap of 23:19Z; it merges after 20195.
+- Branch claude/nuclear-kg-backfill-qdiff-2026-12-26, stacked on 20261: prop:state-integral-lattice-finite-rank, prop:binding-lift-series-at-infinity-degree, prop:bring-stable-sublattice-ranks. The last one refutes conj:magic-numbers-bring (stable lattices have rank divisible by 4). 3 modules covered, 11 labelled. PR waits for the owner card.
