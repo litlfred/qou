@@ -199,6 +199,8 @@ export default chapter({
         "explicit-alpha-k-h4",
         "explicit-alpha-k-h4-full-proof",
         "quantum-dilogarithm-stratified",
+        "finite-q-product-shift-and-weyl-square",
+        "finite-q-product-shift-and-weyl-square-proof",
         "light-nuclei-a2-bond-tail",
         "light-nuclei-a2-bond-tail-proof",
         "sequential-capture-variance-factor",

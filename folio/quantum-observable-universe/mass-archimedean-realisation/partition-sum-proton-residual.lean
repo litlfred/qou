@@ -56,16 +56,6 @@ def protonTowerMass : ℝ := 938.7228
    Frobenius trace gives `m_e·(2 + 1/[2]_q) ≈ 1.2761 MeV` against the witnessed
    residual 1.2779 MeV, a 0.14 % gap. -/
 
-/-- The CODATA proton mass, in MeV.  CODATA 2022: 938.27208943 MeV. -/
-def protonCodata : ℝ := 938.27208943  -- :leanval[m_p_MeV]{precision=11}
-
-/-- The electron rest-mass, in MeV.  Pinned to the CODATA 2022 value
-    `0.51099895069 MeV` (truncated; full uncertainty ≤ 1 keV).  The
-    previous version was an `opaque` value bound to an interval via
-    the `electronMass_witness` axiom; the axiom is now provable as a
-    theorem on the concrete value. -/
-def electronMass : ℝ := 0.51099895  -- :leanval[m_e_MeV]{precision=8}
-
 /- The decimal `qSubstrate := 1.10998` is retired (owner card 2026-12-11,
    same bin). Everything below takes the substrate parameter `q` as an
    argument; the single home of the substrate value is `QSubstrate.q_0`. -/
@@ -115,103 +105,11 @@ theorem proton_tower_residual_frobenius (q m : ℝ) (hq : 0 < q) :
   · unfold frobeniusCoCasimirTraceN3 qInt2
     norm_num
 
-/-- The CODATA neutron mass, in MeV.  CODATA 2022: 939.56542194 MeV. -/
-def neutronCodata : ℝ := 939.56542194
-
-/-- The pure-tower neutron mass at q_0, in MeV.  From
-    `computations/six_term_consumer.py` at q_0:
-    ≈ 411.227 MeV (genuine framework prediction, ≈ 528 MeV short of
-    CODATA — the documented neutron-tower gap). -/
-def neutronTowerMass : ℝ := 411.227
-
-/-! ### Witness-bound axioms.
-
-The opaque constants above are pinned to numerical intervals derived
-from the high-precision witness files at the substrate value:
-
-  * `electronMass_witness`   — CODATA 2022 electron rest energy
-                               (0.51099895 MeV ± 1 keV interval)
-  * `neutronCodata_witness`  — CODATA 2022 neutron rest energy
-                               (939.56542 MeV ± 1 keV interval)
-  * `neutronTowerMass_witness` — pure-tower neutron mass at $q_0$
-                                 (per `six_term_consumer.py`,
-                                 411.227 MeV ± 1 keV interval)
-
-These are bona-fide *witness axioms*, not lazy `sorry`s: they bind
-opaque numerical constants to bounds derived from external 50-dps
-computations whose Lean formalisation is not feasible without
-arbitrary-precision real arithmetic in Mathlib.  Any future replacement
-of `electronMass`/`neutronCodata`/`neutronTowerMass` with verifiable
-computable terms must invalidate these axioms first. -/
-
-/-- Witness theorem (formerly axiom): `electronMass = 0.51099895 ∈
-    [0.510998, 0.511000]`.  Closes by `norm_num` on the concrete
-    value. -/
-theorem electronMass_witness :
-    (0.510998 : ℝ) ≤ electronMass ∧ electronMass ≤ (0.511000 : ℝ) := by
-  refine ⟨?_, ?_⟩
-  · show (0.510998 : ℝ) ≤ 0.51099895  -- :leanval[m_e_MeV]{precision=8}
-    norm_num
-  · show (0.51099895 : ℝ) ≤ 0.511000  -- :leanval[m_e_MeV]{precision=8}
-    norm_num
-
-/-- Witness theorem (formerly axiom).  CODATA 2022 neutron mass
-    `939.56542194` lies in `[939.564, 939.566]`; closes by `norm_num`. -/
-theorem neutronCodata_witness :
-    (939.564 : ℝ) ≤ neutronCodata ∧ neutronCodata ≤ (939.566 : ℝ) := by
-  refine ⟨?_, ?_⟩
-  · show (939.564 : ℝ) ≤ 939.56542194
-    norm_num
-  · show (939.56542194 : ℝ) ≤ 939.566
-    norm_num
-
-/-- Witness theorem (formerly axiom).  Tower neutron mass at q_0
-    `411.227` lies in `[411.226, 411.228]`; closes by `norm_num`. -/
-theorem neutronTowerMass_witness :
-    (411.226 : ℝ) ≤ neutronTowerMass ∧ neutronTowerMass ≤ (411.228 : ℝ) := by
-  refine ⟨?_, ?_⟩
-  · show (411.226 : ℝ) ≤ 411.227
-    norm_num
-  · show (411.227 : ℝ) ≤ 411.228
-    norm_num
-
-/-- The neutron counterpart fails: tower residual for the neutron
-    is NOT (5/2)·m_e but rather ~1034·m_e, a factor-400 miss.
-
-    The neutron-containing isotope binding failures (D, T, ³He,
-    ⁴He) all inherit this gap.
-
-    Statement: there is **no** ε with |ε| ≤ 3‰·m_e satisfying
-    `m_n_codata − m_n_tower = (5/2)·m_e + ε`.  The bare numeric
-    literals 939.565 / 411.227 of the previous formulation are
-    moved into opaque values to keep the type-level statement
-    structural; the witness gap (528.34 MeV vs 1.278 MeV predicted,
-    factor 413) is recorded in the proof comment and the witness
-    JSON.
-
-    Ref: [leitner2026] `rem:deuteron-first-principles`. -/
-theorem neutron_tower_residual_5halves_fails :
-    ¬ ∃ (ε : ℝ), abs ε ≤ electronMass * (3 / 1000) ∧
-      neutronCodata - neutronTowerMass = electronMass * (5 / 2) + ε := by
-  -- The witness-bound axioms above pin the opaques to numerical
-  -- intervals at q_0; the contradiction is then a linarith/nlinarith
-  -- consequence:
-  --   ε = (neutronCodata - neutronTowerMass) - electronMass · 5/2
-  --     ≥ 939.564 - 411.228 - 0.511 · 2.5 = 527.0585 MeV,
-  --   |ε| ≤ electronMass · 3/1000 ≤ 0.511 · 0.003 < 1 MeV  →  ⊥.
-  -- Ref: [leitner2026] `rem:deuteron-first-principles`;
-  -- \cite{wenzl1988} for the underlying neutron-mass-tower
-  -- structural undershoot (V̂_0^n far from q_0 pole).
-  rintro ⟨ε, hε_bound, hε_eq⟩
-  obtain ⟨he_lo, he_hi⟩ := electronMass_witness
-  obtain ⟨hnc_lo, _⟩ := neutronCodata_witness
-  obtain ⟨_, hnt_hi⟩ := neutronTowerMass_witness
-  -- Lower bound on ε from the witness intervals.
-  have h_eps_lb : (527 : ℝ) ≤ ε := by nlinarith
-  -- Upper bound on |ε| from the stated tolerance.
-  have h_abs_ub : ε ≤ electronMass * (3 / 1000) := (abs_le.mp hε_bound).2
-  -- The tolerance interval is far below 527 MeV.
-  have h_tol_small : electronMass * (3 / 1000) ≤ (1 : ℝ) := by nlinarith
-  linarith
+/- The neutron comparison is prose. The pure-tower neutron mass at the substrate
+   value is ≈ 411.227 MeV, about 528 MeV below the measured neutron mass, while
+   `(5/2)·m_e ≈ 1.277 MeV`: the neutron residual is not of the proton form, by a
+   factor of about 413. The neutron-containing isotopes inherit this gap. The Lean
+   that evaluated it on measured values is in fsh-guts
+   (`retired-lean/q0-windows-main-2026-12-26/`). -/
 
 end QOU.BraidKnot
