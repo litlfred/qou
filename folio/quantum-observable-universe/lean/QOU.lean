@@ -9546,6 +9546,16 @@ import QOU.Transcendental.MathlibExt.Kesten.Norm
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
+import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl
+import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
+import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
+import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeasureOfCompacts
+import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull
+import QOU.Transcendental.MathlibExt.KhesinClosed.SurfaceNull
 import QOU.Transcendental.MathlibExt.KhesinCorrected
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData.HelicityEqZeroOfUnlinked
