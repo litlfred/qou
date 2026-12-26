@@ -2052,6 +2052,7 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
+import QOU.BraidsAndKnots.TensorPowerHighestWeights
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
