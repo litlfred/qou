@@ -46,3 +46,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-24: PR #18638 merged. Fourth piece in PR #18801: MathlibExt/ThreeSymmetricComplex.lean, uniqueness of metric and J together for the flag algebra, among the structures that are cᵢ g and ±K on the three parts. Left there: Schur for the torus. Next: matrix examples, G₂/SU(3), Lemma 5.1, manifolds.
 
 2026-12-26: PR #18801 merged (2026-12-24 13:04Z). Four Lie algebra pieces are on main. Card posted to litlfred on how far to take the rest.
+
+2026-12-26: fifth piece on branch claude/project-thread-e5cdx0-nk5, head 2b5476fc9b: ThreeSymmetricSchur.lean (Schur for the torus, so the strict structure on the flag algebra is unique among all invariant ones) and ThreeSymmetricSphere.lean (tensors of S⁶ from the conjugate cross product). Checks pass; owner card posted for the PR. Left in the algebra: the Lie algebra G₂ behind S⁶ with uniqueness, uniqueness for Sp(2)/U(1)Sp(1) and S³ × S³, the matrix examples.
