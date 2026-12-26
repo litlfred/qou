@@ -1,0 +1,153 @@
+{
+ "assertions": [
+  {
+   "name": "expsum_4_1",
+   "computed": "0",
+   "expected": "0",
+   "passed": true
+  },
+  {
+   "name": "expsum_T28_B2",
+   "computed": "8",
+   "expected": "8",
+   "passed": true
+  },
+  {
+   "name": "expsum_T28_B3",
+   "computed": "9",
+   "expected": "9",
+   "passed": true
+  },
+  {
+   "name": "expsum_L10n36",
+   "computed": "0",
+   "expected": "0",
+   "passed": true
+  },
+  {
+   "name": "components_fig8_4_1",
+   "computed": "1",
+   "expected": "1",
+   "passed": true
+  },
+  {
+   "name": "components_T28_B2",
+   "computed": "2",
+   "expected": "2",
+   "passed": true
+  },
+  {
+   "name": "components_T28_B3",
+   "computed": "2",
+   "expected": "2",
+   "passed": true
+  },
+  {
+   "name": "components_L10n36",
+   "computed": "2",
+   "expected": "2",
+   "passed": true
+  },
+  {
+   "name": "control_fig8_jones",
+   "computed": "True",
+   "expected": "True",
+   "passed": true
+  },
+  {
+   "name": "control_trefoil_jones_up_to_mirror",
+   "computed": "True",
+   "expected": "True",
+   "passed": true
+  },
+  {
+   "name": "bar_symmetric_4_1",
+   "computed": "True",
+   "expected": "True",
+   "passed": true
+  },
+  {
+   "name": "bar_symmetric_T28",
+   "computed": "False",
+   "expected": "False",
+   "passed": true
+  },
+  {
+   "name": "bar_symmetric_L10n36",
+   "computed": "True",
+   "expected": "True",
+   "passed": true
+  },
+  {
+   "name": "braid_seifert_ub_4_1",
+   "computed": "1",
+   "expected": "1",
+   "passed": true
+  },
+  {
+   "name": "braid_seifert_ub_T28",
+   "computed": "6",
+   "expected": "6",
+   "passed": true
+  },
+  {
+   "name": "alex_lb_4_1",
+   "computed": "1",
+   "expected": "1",
+   "passed": true
+  },
+  {
+   "name": "alex_lb_T28",
+   "computed": "6",
+   "expected": "6",
+   "passed": true
+  },
+  {
+   "name": "T28_conj_by_sigma0_fixes_word_and_swaps",
+   "computed": "(True, 1)",
+   "expected": "(True, 1)",
+   "passed": true
+  },
+  {
+   "name": "L10n36_components_non_isotopic",
+   "computed": "[0, 2]",
+   "expected": "[0, 2]",
+   "passed": true
+  },
+  {
+   "name": "T28_components_both_unknots",
+   "computed": "[0, 0]",
+   "expected": "[0, 0]",
+   "passed": true
+  },
+  {
+   "name": "corpus_identifies_custodial_swap",
+   "computed": "False",
+   "expected": "False",
+   "passed": true
+  }
+ ],
+ "jones": {
+  "control_trefoil": "-s**8 + s**6 + s**2",
+  "control_hopf": "-s**5 - s",
+  "fig8_4_1": "s**4 - s**2 + 1 - 1/s**2 + s**(-4)",
+  "T28_B2": "-s**23 + s**21 - s**19 + s**17 - s**15 + s**13 - s**11 - s**7",
+  "L10n36": "s**9 - s**7 + s**5 - s**3 - s - 1/s - 1/s**3 + s**(-5) - 1/s**7 + s**(-9)"
+ },
+ "alexander": {
+  "fig8_4_1": "-t**2 + 3*t - 1",
+  "T28_B2": "-t*(t - 1)*(t**2 + 1)*(t**4 + 1)",
+  "L10n36": "0"
+ },
+ "L10n36_minus_chi_witness": "4 (braid orientation), 2..4 other (n12_l10n36_genus witness)",
+ "L10n36_component_genera": [
+  2,
+  0
+ ],
+ "snappy": "3.3.2",
+ "corpus_custodial_mirror_hits": [],
+ "summary": {
+  "passed": 21,
+  "total": 21
+ }
+}

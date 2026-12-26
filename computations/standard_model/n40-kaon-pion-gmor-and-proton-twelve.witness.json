@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:11:47.422491+00:00",
-  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "computedAt": "2026-12-26T16:48:39.620187+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_identities_zero_defects",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "n40-kaon-pion-gmor-and-proton-twelve",
   "scriptFile": "n40_kaon_pion_gmor_and_proton_twelve_probe.py",
   "scriptHash": "e8a920312ed7",
-  "scriptCommitSha": "9b3f408bca875cfc797cf151cdece19bf52c3399",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -104,8 +104,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -140,7 +143,7 @@
       "out_dps": 85,
       "flint_prec_bits": 400,
       "max_flint_mpmath_diff": "1.62614417795e-105",
-      "duration_ms": 501
+      "duration_ms": 541
     },
     "sympy_stage_t2_verification": {
       "defects": {
