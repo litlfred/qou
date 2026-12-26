@@ -128,10 +128,20 @@
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] exists_hwEnd_eq / eq_zero_of_hwEnd: density theorem, every family in End_K(hw μ) is hit by the commutant; plus the finrank dimension count moved here from HighestWeight (PR 19524). Statements about vector spaces."
   },
+  "BraidKnotOctonion/MixedTensor/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS, Carl, 2026-12-26: field-bound by statement] TwoHecke.chi is LinearMap.trace on the highest-weight submodule; trace_act_eq, frobenius and chi_std_eq_tableaux are statements about traces of endomorphisms of subspaces over a field (over a ring the trace on a non-free submodule is not the character). The HighestWeight existence lemmas are over CommRing (PR 19524)."
+  },
   "BraidKnotOctonion/MixedTensor/Simple.lean": {
    "field-class": 1,
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] onHw_simple / onHw_disjoint: every onHw-stable submodule of hw is ⊥ or ⊤ (simplicity and Schur)."
+  },
+  "BraidKnotOctonion/MixedTensor/Surjective.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4yJKAEtXukft4X3EXNWRWD (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4yJKAEtXukft4X3EXNWRWD, Carl, 2026-12-26: field-bound by statement] act_surjective is the highest-weight / semisimplicity surjectivity over a field, like its siblings Density and Simple; a ring port goes through Nakayama with this residue-field form (com_le_gen over R/I a field) as input, so the field section stays."
   },
   "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
    "field-class": 1,
@@ -1055,8 +1065,8 @@
   },
   "QCalculus/QPartialFractions.lean": {
    "field-class": 1,
-   "pr": "qou-gwc1 — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "Restated over CommRing 2026-12-25: core (prod_div_prod_eqR, degree_diff_ltR via the few-roots lemma of LagrangeCoeffSum) and the q-Pochhammer residue tail (head_prodR, shifted_prodR, shifted_prod_eraseR, residue_eqR, finite_partialFractionsR with unit q, poles, numerators and pole differences; thetaCoeffU for Units-valued q). The one remaining [Field K] binder holds only the field corollaries and the field-valued defs coeffAtInfinity/residueFin/thetaCoeff used by Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection (import boundary, unchanged)."
+   "pr": "qou-gwc1 — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHRRxpJKzXT4USvrSTwxtLS, Carl, 2026-12-26: Transcendental import boundary] Restated over CommRing 2026-12-25: core (prod_div_prod_eqR, degree_diff_ltR via the few-roots lemma of LagrangeCoeffSum) and the q-Pochhammer residue tail (head_prodR, shifted_prodR, shifted_prod_eraseR, residue_eqR, finite_partialFractionsR with unit q, poles, numerators and pole differences; thetaCoeffU for Units-valued q). The one remaining [Field K] binder holds only the field corollaries and the field-valued defs coeffAtInfinity/residueFin/thetaCoeff used by Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection (import boundary, unchanged)."
   },
   "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
@@ -1135,19 +1145,28 @@
   },
   "QOU/Confinement/QBetaLabelBDecayChannel.lean": {
    "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (85 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "pr": "#11896 (base-ring sweep batch 4); weak-vertex and identification sections restated over CommRing (base-ring phase 3, gg cone)",
+   "reason": "The one remaining [Field K] binder is the lepton-strand Block section, built on NeutronFourStrand's letters, which are defined over a field (upstream-bound, backlog). The weak-vertex and identification sections are over CommRing with unit hypotheses."
   },
   "QOU/Confinement/QBetaNineStrandBlindExpectation.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "QOU/Confinement/RankGroupLieCompactSU.lean": {
+   "field-class": 2,
+   "pr": "T4 for compact SU(n) (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMXfd3va4vNZHBFDum6dX1kj, Carl 2026-12-26)",
+   "reason": "The base field K and the quadratic extension L/K are fields: the compact form is defined by the Galois involution of L/K, and the rank uses Mathlib's LieAlgebra.rank of sl(V) over L (regular elements, Engel subalgebras, stated over a field) through LieAlgebra.rank_baseChange (ring-level, MathlibExt/LieRankBaseChange)."
+  },
   "QOU/Confinement/RankGroupLieEnd.lean": {
    "field-class": 4,
    "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
    "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The RankGroupEqRankLie instances equate a torus dimension with LieAlgebra.rank, defined over a field."
+  },
+  "QOU/Confinement/RankGroupLieQuaternion.lean": {
+   "field-class": 1,
+   "pr": "T4 for every form of SL2 (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM1etypXvJoTyW8zybgJfZ9N, Carl 2026-12-26)",
+   "reason": "Forms of SL2 (norm-one groups of quaternion algebras) are defined over a field, and the Lie-rank bounds use Mathlib's regular elements and Engel subalgebras (exists_isRegular, isRegular_iff_finrank_engel_eq_rank, rank_le_finrank_engel), stated over a field. The base-change lemma it uses (MathlibExt/LieRankBaseChange) is ring-level. A domain version would need charpoly(ad i) through matrices."
   },
   "QOU/Confinement/SkewAdjointRankEnd.lean": {
    "field-class": 1,
@@ -1547,10 +1566,6 @@
    "pr": "bean cjqh — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
   },
-  "QOU/MassTheory/CyclotomicJets.lean": {
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
-  },
   "QOU/MassTheory/FiveTwoOffset/Bounds.lean": {
    "field-class": 1,
    "pr": "#12666 (qou-sdx1)",
@@ -1944,10 +1959,6 @@
   },
   "QOU/MathlibExt/CurveZeta/Places.lean": {
    "field-class": 3,
-   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
-   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
-  },
-  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
   },
@@ -2636,7 +2647,6 @@
   },
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11409",
    "reason": "the shell energy ½ΣΣ PᵢPⱼ/max(rᵢ,rⱼ) and f² divide by arbitrary positive radii and charges; the dilation and charge-scale invariances are statements about that division"
   },
@@ -2707,7 +2717,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Field R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean": {
-   "field-class": 8,
+   "field-class": 6,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize HDiv K K ?m.10). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
