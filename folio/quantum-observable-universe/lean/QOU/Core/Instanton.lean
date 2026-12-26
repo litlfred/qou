@@ -3,10 +3,11 @@ import MathlibExt.GroundRingCore
 import Mathlib.CategoryTheory.Linear.Basic
 
 /-!
-# §1¾  Categorical Instanton, d_q², Jet, Transport
+# §1¾  d_q² and Jet
 
-The q-deformed exterior derivative `d_q`, categorical instantons,
-jet objects, jet prolongation, and the categorical transport equation.
+The q-deformed exterior derivative `d_q`, jet objects and jet prolongation. Categorical
+instantons, and the transport equation that uses them, are in `QOU.Core.CategoricalInstanton`,
+because an instanton carries a connection with its Leibniz rule and its curvature.
 -/
 
 
@@ -16,7 +17,7 @@ namespace QOU
 
 universe u v
 
-/-! ## §1¾  Categorical Instanton, d_q², Jet, Transport -/
+/-! ## §1¾  d_q², Jet -/
 
 /-- **Categorical q-deformed exterior derivative**.
 
@@ -92,152 +93,6 @@ theorem CategoricalQExtDeriv.dq_classical {C : Type u}
     exact h
   unfold CategoricalQExtDeriv.dq
   simp [hqinv, sub_self, zero_smul, one_smul, add_zero]
-
-/-- **Categorical instanton**: a connection whose curvature is self-dual
-    with respect to the q-Hodge star `⋆_q`.
-
-    LaTeX: `\label{def:categorical-instanton}` -/
-structure CategoricalInstanton {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (fh : @FrobeniusHopfData C _ _ _) where
-  /-- The connection morphism `∇ : A → A ⊗ Ω¹(A)` (represented as endo). -/
-  connection : fh.obj ⟶ fh.obj
-  /-- The curvature `F_∇ = ∇² : A → Ω²(A)` (represented as endo). -/
-  curvature : fh.obj ⟶ fh.obj
-  /-- The q-Hodge star involution on `Ω²(A)`. -/
-  hodge : CatHodgeInvolution fh.obj
-  /-- **Self-duality**: `⋆_q(F_∇) = F_∇`. -/
-  self_dual : hodge.IsSelfDual curvature
-
-/-!
-**Lemma (Irreducibility from observability).**
-LaTeX: `\label{lem:categorical-irreducible}`
-
-A categorical instanton forces the adjoint hom-space `Hom(𝟙, Ad(A)) = 0`:
-any anti-self-dual connection must be the zero connection, so there are no
-non-trivial adjoint-valued observables.
-
-**Axiom justification**: requires encoding the adjoint representation
-`Ad(A) = A ⊗ A^∨` as a categorical construction and deriving
-`Hom(𝟙, Ad(A)) = 0` from self-duality of the curvature. The adjoint-rep
-functor (internal End) is not yet in Mathlib for general monoidal categories.
-
-Classical counterpart: Donaldson–Kronheimer, *The Geometry of Four-Manifolds*,
-§4.2 (irreducibility of anti-self-dual connections).
-
-References:
-- [leitner2026] §1-quantum-observable-universe
-- [donaldson1990] https://doi.org/10.1093/oso/9780198535539.001.0001
--/
-
-/-- **Categorical irreducibility — hypotheses of the manuscript proof.**
-
-    Carries the two *inputs* of the argument in
-    [`prf:categorical-irreducible`], parameterised by the inclusion
-    `ι : Ad(A) ↪ A` of the adjoint object (`A` is self-dual, so
-    `A ⊗ A^∨ ≃ A ⊗ A`; `ι` is the trace-free part sitting inside it):
-
-    * **trace-freeness** — `∫_A` vanishes on `Ad(A)`, so it cannot
-      separate two morphisms `𝟙 → Ad(A)`;
-    * **non-degeneracy** — the observability axiom, stated as
-      `Mono (ι ≫ ∫_A)`.
-
-    Neither field is the conclusion `Subsingleton (𝟙 ⟶ Ad(A))`; the
-    conclusion is *derived* from them in `categorical_irreducible` by
-    cancelling the mono. They are of course jointly **equivalent** to it —
-    that is what it means for the manuscript proof to be correct — but the
-    equivalence runs through the cancellation step, which is the argument.
-    Compare the field this class used to carry, which *was* the conclusion
-    verbatim (see the removal note below).
-
-    Stated in zero-free form (`s ≫ f = t ≫ f` rather than `s ≫ f = 0`)
-    because `C` is not assumed to have zero morphisms. -/
-class HasCategoricalIrreducibility {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    {frobHopf : FrobeniusHopfData C}
-    (adjointObj : C)
-    (adjointInclusion : adjointObj ⟶ frobHopf.obj)
-    (_inst : CategoricalInstanton frobHopf) : Prop where
-  /-- **Trace-freeness of `Ad(A)`.** `Ad(A)` is the trace-free part of
-      `A ⊗ A^∨`, so the Frobenius form `∫_A` restricted along `ι` does not
-      distinguish morphisms out of the unit: `∫_A ∘ ι ∘ s = ∫_A ∘ ι ∘ t`
-      for all `s, t : 𝟙 → Ad(A)`. -/
-  form_indistinguishes :
-    ∀ s t : (𝟙_ C) ⟶ adjointObj,
-      s ≫ adjointInclusion ≫ frobHopf.frobeniusForm
-        = t ≫ adjointInclusion ≫ frobHopf.frobeniusForm
-  /-- **Non-degeneracy of `∫_A` (observability axiom).** The restricted
-      form `ι ≫ ∫_A` is a monomorphism. -/
-  form_mono : CategoryTheory.Mono (adjointInclusion ≫ frobHopf.frobeniusForm)
-
-/-! ### `hasCategoricalIrreducibility_of_subsingleton` — REMOVED 2026-08-23
-
-    It read
-
-        instance hasCategoricalIrreducibility_of_subsingleton …
-            [hsub : Subsingleton ((𝟙_ C) ⟶ adjointObj)] :
-            HasCategoricalIrreducibility adjointObj inst := ⟨hsub⟩
-
-    and its hypothesis `Subsingleton ((𝟙_ C) ⟶ adjointObj)` is the
-    conclusion of `categorical_irreducible` **verbatim**.  So the class was
-    obtainable only by already holding what it asserts, and the accessor
-    then handed it straight back — a caller who could synthesise the
-    instance never needed the theorem.
-
-    That circularity is what makes the §3b-cond carrier degenerate: the
-    class is supposed to hold the *open* content, so an instance route that
-    starts from the conclusion defeats it.  Removing the instance leaves
-    `HasCategoricalIrreducibility` as an honest open carrier with no
-    inhabitation route, which is the correct state for an unproved claim.
-    Nothing synthesised it (0 references outside this file).
-
-    Vacuity ledger, `proof-no-self-assuming-projection`.  The ledger's
-    earlier evidence recorded this as an "UNINHABITED carrier … no instance
-    exists"; that was wrong — the instance existed, and the defect is its
-    circularity, not its absence. -/
-
-/-! ### `HasCategoricalIrreducibility.subsingleton` — REPLACED 2026-08-23
-
-    Removing the circular instance (above) left the class honest about
-    *inhabitation* but not about *content*: its single field read
-
-        subsingleton : Subsingleton ((𝟙_ C) ⟶ adjointObj)
-
-    which is the conclusion of `categorical_irreducible` verbatim, and the
-    theorem was `h.subsingleton`.  That is the §3b-cond item-5 degenerate
-    shape — the class carried the conclusion, so the theorem derived
-    nothing — and it is this file's `proof-no-self-assuming-projection`
-    entry in the vacuity ledger.
-
-    The block's own proof (`prf:categorical-irreducible`) states the
-    argument: *"Since `Ad(A)` is the trace-free part of `A ⊗ A^*`, the
-    Frobenius form `∫_A` vanishes on it … But `∫_A` is non-degenerate by
-    the observability axiom, so `s = 0`."*  Neither of those is the
-    conclusion, so the class now carries **them**, and the theorem
-    performs the step the manuscript performs: cancel the mono. -/
-
-/-- **Categorical irreducibility** (per-instance form,
-    [`lem:categorical-irreducible`]).
-
-    In a quantum observable universe, the adjoint-rep hom-space vanishes:
-    `Hom(𝟙, Ad(A))` is a subsingleton.  Derived from the two hypotheses of
-    `HasCategoricalIrreducibility` — trace-freeness of `Ad(A)` and
-    non-degeneracy of `∫_A` — by cancelling the monomorphism, which is the
-    manuscript proof of `prf:categorical-irreducible`. -/
-theorem categorical_irreducible {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    {frobHopf : FrobeniusHopfData C}
-    {adjointObj : C}
-    {adjointInclusion : adjointObj ⟶ frobHopf.obj}
-    (inst : CategoricalInstanton frobHopf)
-    [h : HasCategoricalIrreducibility adjointObj adjointInclusion inst] :
-    Subsingleton ((𝟙_ C) ⟶ adjointObj) := by
-  haveI := h.form_mono
-  exact ⟨fun s t => (CategoryTheory.cancel_mono _).mp (h.form_indistinguishes s t)⟩
-
--- `categorical_self_duality` restated the hypothesis `CategoricalInstanton.self_dual` as a theorem and derived nothing;
--- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
--- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalInstanton.self_dual`.
 
 /-- **Classical limit of d_q².**
     LaTeX: `\label{prop:categorical-dq-squared}`
@@ -397,33 +252,5 @@ structure CategoricalJetProlongation {C : Type u}
 -- `categorical_jet_prolongation` restated the hypothesis `CategoricalJetProlongation.commutes` as a theorem and derived nothing;
 -- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
 -- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalJetProlongation.commutes`.
-
-/-- **Categorical transport equation**: `ℏ_q π_V(∇ψ) = Ĥ_q(ψ)`.
-    (In LaTeX: `\hat{H}_q`; distinct from the q-shuffle Hopf algebra
-    `\mathcal{H}_q` of Ch 2 and the hook-length product `H_q(λ)` of
-    the knot chapter.)
-    LaTeX: `\label{def:categorical-transport}` -/
-structure CategoricalTransport (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] where
-  /-- The categorical jet data. -/
-  jet : CategoricalJet C
-  /-- The instanton connection. -/
-  instanton : @CategoricalInstanton C _ _ _ jet.frobHopf
-  /-- The vertical projection of the covariant derivative `π_V(∇ψ)`. -/
-  proj_V_nabla : jet.jetObj ⟶ jet.jetObj
-  /-- The q-Hamiltonian `Ĥ_q` (LaTeX `\hat{H}_q`). -/
-  hamiltonian : jet.jetObj ⟶ jet.jetObj
-  /-- **Transport equation**: `π_V(∇ψ) = Ĥ_q`. -/
-  transport_eq : proj_V_nabla = hamiltonian
-
-/-- The transport equation implies `Ĥ_q − π_V ∇ = 0`. -/
-theorem kernel_condition {C : Type u}
-    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C]
-    (ct : CategoricalTransport C) :
-    ct.hamiltonian - ct.proj_V_nabla = 0 := by
-  rw [ct.transport_eq]
-  simp [sub_self]
 
 end QOU

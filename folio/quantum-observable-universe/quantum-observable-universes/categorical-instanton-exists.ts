@@ -1,10 +1,21 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-instanton-exists",
+export default proposition({
+  label: "prop:categorical-instanton-exists",
   title: "Existence of categorical instantons",
+  lean: {
+    ref: "qou:QOU.QuaternionInstanton.categorical_instantons_exist",
+    validation: "leanok",
+  },
   uses: ["def:categorical-instanton"],
-  tracking: ["qou-vqbn"],
+  proofs: ["prf:categorical-instanton-exists"],
   cites: ["belavin-polyakov-schwartz-tyupkin1975"],
   tags: ["existence", "instanton", "self-duality"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Formerly conj:categorical-instanton-exists (bean qou-vqbn). Lean: `lean/QOU/Core/CategoricalInstanton.lean` (`CategoricalInstanton.ofFlat`, `CategoricalInstanton.exists`), `lean/QOU/Core/InnerInstanton.lean` and `lean/QOU/Core/QuaternionInstanton.lean` (`field_selfDual`, `curvature_ne_zero`). The descent of the classical instanton is conj:categorical-instanton-bpst.",
+    },
+  ],
 });
