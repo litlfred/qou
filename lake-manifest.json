@@ -63,14 +63,14 @@
    "configFile": "lakefile.toml"
   },
   {
-   "url": "https://github.com/alonamaloh/schoenflies-lean",
+   "url": "https://github.com/litlfred/schoenflies-lean",
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "05a43d29cde026618777db3d4e4316204ccca237",
+   "rev": "3e53b378cf289b84a120e9323b82af96e5d647f1",
    "name": "\u00abschoenflies-lean\u00bb",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "05a43d29cde026618777db3d4e4316204ccca237",
+   "inputRev": "3e53b378cf289b84a120e9323b82af96e5d647f1",
    "inherited": true,
    "configFile": "lakefile.toml"
   },
