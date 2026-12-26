@@ -1,4 +1,4 @@
-Let $T_q \in H_3(q)$ be the $q$-Toffoli element on a three-strand nuclear braid, with crossing parameter $\hbar_\times = q - q^{-1}$ and canonical Markov parameter $z = q^3/(q^2+1)$. Let $G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}$ be the six-channel Gram matrix in the normal-form basis $\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}$, and write $T_q = \sum_{i=1}^{6} t_i(q)\,b_i$. Then:
+Let $T_q \in H_3(q)$ be the $q$-Toffoli element on a three-strand nuclear braid, with crossing parameter $\hbar_\times = q - q^{-1}$ and canonical Markov parameter $z = q^3/(q^2+1)$. Let $G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}$ be the six-channel Gram matrix in the normal-form basis $\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}$, and write $T_q = \sum_{i=1}^{6} t_i(q)\,b_i$. Here $\mathrm{tr}_M$ is the loop-normalised rank-$2$ Ocneanu--Turaev trace on $H_3(q)$ (normalised by $\mathrm{tr}_M(1) = 1$, cyclic, with Markov parameter $z$); its values on the six words are fixed by the Hecke relations and the Markov property, so every entry of $G$ is an explicit polynomial in $z$ and $\hbar_\times$, for instance $G_{11} = \hbar_\times z + 1$, $G_{34} = \hbar_\times^2 z^2 + 2\hbar_\times z + 1$ and $G_{55} = \hbar_\times^4 z^2 + \hbar_\times^3 z + 3\hbar_\times^2 z^2 + 3\hbar_\times z + 1$. Then:
 
 1. **(Amplitude signs and zeros.)** With $z = q^3/(q^2+1)$, the four Toffoli transition and diagonal amplitudes ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)) are
 
@@ -72,3 +72,5 @@ $$
   \qquad\Longleftrightarrow\qquad
   (q + q^{-1})^2 \, z(z - \hbar_\times) \;=\; 1 .
 $$
+
+5. **(Hecke $*$-pairing.)** Let $b^*$ denote the reversed word ($T_w^* = T_{w^{-1}}$), so that $b_i^* = b_i$ except $(\sigma_0\sigma_1)^* = \sigma_1\sigma_0$, and let $S = (\mathrm{tr}_M(b_i b_j^*))_{i,j}$. Then $S_{ij} = G_{i,\pi(j)}$, where $\pi$ exchanges the indices of $\sigma_0\sigma_1$ and $\sigma_1\sigma_0$, and $(S\vec t\,)_i = (G\vec t\,)_{\pi(i)}$ for every vector $\vec t$. In particular, for every $q > 1$ all six components of $S\vec t(q)$ are strictly positive across all eight strand-type orderings.
