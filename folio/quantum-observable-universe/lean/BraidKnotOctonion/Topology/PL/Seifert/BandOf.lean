@@ -13,7 +13,8 @@ set_option autoImplicit false
 # The curve near a flat triangle on the boundary of a surface is a band
 
 * `exists_functional` : a linear function that is positive on two directions and vanishes on a third,
-* `SeifertSurface.Ready` : a surface with a flat triangle on the boundary and good corners,
+* `SeifertSurface.Flat` : a surface with a flat triangle on the boundary,
+* `SeifertSurface.Ready` : such a surface with good corners,
 * `SeifertSurface.Ready.exists_band` : **the edges from this triangle into the surface, in their cyclic order, are a `Band`.**
 
 No `sorry`, no axiom, no empirical input.
@@ -86,23 +87,27 @@ lemma cone {t s : S.T} {v x y v' : S.V} (hv : ∃ k, S.tri t k = v) (hx : ∃ k,
   simp [h1, h2, h3] at this
   exact this.resolve_left ε0.ne'
 
-/-- A surface with a flat triangle on its boundary. The plane `g i` at the corner `c i` separates the two sides and cuts the surface near the
-corner in one ray. -/
-structure Ready (S : SeifertSurface K) (M : PolygonalLink ℝ (Fin 3 → ℝ)) (c : Fin 3 → Fin 3 → ℝ) (g : Fin 3 → (Fin 3 → ℝ) →ₗ[ℝ] ℝ) : Prop where
+/-- The component `M` of the boundary runs around the triangle with the corners `c i`, and no other edge joins two of its vertices. -/
+structure Flat (S : SeifertSurface K) (M : PolygonalLink ℝ (Fin 3 → ℝ)) (c : Fin 3 → Fin 3 → ℝ) : Prop where
   sub : M.dedges ⊆ K.dedges
   rim : Rim S.tri (S.on M)
   uniq : ∀ {i j : Fin 3} {τ τ' : ℝ}, 0 ≤ τ → τ < 1 → 0 ≤ τ' → τ' < 1 → pt (c i) (c (i + 1)) τ = pt (c j) (c (j + 1)) τ' → i = j ∧ τ = τ'
   edge : ∀ e ∈ M.dedges, ∃ (i : Fin 3) (τ τ' : ℝ), 0 ≤ τ ∧ τ < τ' ∧ τ' ≤ 1 ∧ e.1 = pt (c i) (c (i + 1)) τ ∧ e.2 = pt (c i) (c (i + 1)) τ'
   corner : ∀ i, c i ∈ vset M
+
+/-- A surface with a flat triangle on its boundary. The plane `g i` at the corner `c i` separates the two sides and cuts the surface near the
+corner in one ray. -/
+structure Ready (S : SeifertSurface K) (M : PolygonalLink ℝ (Fin 3 → ℝ)) (c : Fin 3 → Fin 3 → ℝ) (g : Fin 3 → (Fin 3 → ℝ) →ₗ[ℝ] ℝ) : Prop
+    extends S.Flat M c where
   wall : ∀ i, g i (c i) < g i (c (i + 1)) ∧ g (i + 1) (c i) < g (i + 1) (c (i + 1))
   ray : ∀ i, S.Wall (c i) (g i)
   one : ∀ i t, (∀ x ∈ S.hl t, g i x ≤ g i (c i)) ∨ ∀ x ∈ S.hl t, g i (c i) ≤ g i x
   out : ∀ {i t a v x}, Is S.tri t a v x → v ∈ S.on M → S.pos a = c i → g i (c i) < g i (S.pos x)
   into : ∀ {i t a v x}, Is S.tri t v a x → v ∈ S.on M → S.pos a = c i → g i (S.pos x) < g i (c i)
 
-namespace Ready
+namespace Flat
 
-variable {M : PolygonalLink ℝ (Fin 3 → ℝ)} {c : Fin 3 → Fin 3 → ℝ} {g : Fin 3 → (Fin 3 → ℝ) →ₗ[ℝ] ℝ} (h : S.Ready M c g)
+variable {M : PolygonalLink ℝ (Fin 3 → ℝ)} {c : Fin 3 → Fin 3 → ℝ} (h : S.Flat M c)
 include h
 
 lemma on_iff {v : S.V} (hv : v ∈ S.on M) : ∃ (i : Fin 3) (τ : ℝ), 0 ≤ τ ∧ τ < 1 ∧ S.pos v = pt (c i) (c (i + 1)) τ := by
@@ -161,6 +166,13 @@ lemma prev_edge {v : S.V} (hv : v ∈ S.on M) {i : Fin 3} {τ : ℝ} (t0 : 0 < �
       exact ⟨add_right_cancel (h.uniq le_rfl one_pos le_rfl one_pos hh).1, rfl⟩
   obtain ⟨rfl, rfl⟩ := key
   exact ⟨t, y, x, σ, ht, hy, s0, s1, e3.trans h1⟩
+
+end Flat
+
+namespace Ready
+
+variable {M : PolygonalLink ℝ (Fin 3 → ℝ)} {c : Fin 3 → Fin 3 → ℝ} {g : Fin 3 → (Fin 3 → ℝ) →ₗ[ℝ] ℝ} (h : S.Ready M c g)
+include h
 
 omit h in
 variable (c g) in
