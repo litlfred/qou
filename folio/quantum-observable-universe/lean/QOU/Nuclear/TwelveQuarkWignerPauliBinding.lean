@@ -201,9 +201,10 @@ theorem su4WeylDim_light_nuclei_and_shell_closure :
   exact ⟨hnum0, hdim0, Nat.choose_eq_zero_of_lt (by omega : 4 < A)⟩
 
 /-- Hidden-colour probability `(d_A - 1) / d_A` in the maximally-entangled `(0s)^{3A}` Pauli state
-over any `[Field F]`. -/
-def pauliHiddenFraction (F : Type*) [Field F] (A : ℕ) : F :=
-  ((su3SingletDim A : F) - 1) / (su3SingletDim A : F)
+over any `[CommRing F]`, with `Ring.inverse` for the division (over a field it is the quotient
+`(d_A - 1) / d_A`). -/
+noncomputable def pauliHiddenFraction (F : Type*) [CommRing F] (A : ℕ) : F :=
+  ((su3SingletDim A : F) - 1) * Ring.inverse (su3SingletDim A : F)
 
 /-- Ring form of `pauliHiddenFraction`: `(d_A - 1) · d_A⁻¹` over any `[CommRing R]`, with
 `Ring.inverse` in place of division. At a field it is `pauliHiddenFraction`
@@ -333,8 +334,8 @@ theorem wigner_pair_count_decomposition {R : Type*} [CommRing R] :
 /-- Closed-form eigenvalue of the `n`-quark chromomagnetic operator
 `𝒪_CM = -∑_{1 ≤ i < j ≤ n} (λ_i · λ_j)(σ_i · σ_j)` on an `(0s)^n` Pauli-antisymmetric state with
 spin-isospin content sum `κ`, spin Casimir `S_cas = S(S+1)`, and isospin Casimir `T_cas = T(T+1)`. -/
-def cmiEigenvalue {F : Type*} [Field F] (n κ S_cas T_cas : F) : F :=
-  n * (n - 5) - 2 * κ + (4 / 3) * S_cas + 4 * T_cas
+noncomputable def cmiEigenvalue {F : Type*} [CommRing F] (n κ S_cas T_cas : F) : F :=
+  n * (n - 5) - 2 * κ + (4 * Ring.inverse 3) * S_cas + 4 * T_cas
 
 /-- Ring form of `cmiEigenvalue`, with `Ring.inverse 3` in place of `1 / 3`. At a field it is
 `cmiEigenvalue` (`cmiEigenvalue_eq_R`). -/
@@ -565,8 +566,8 @@ section CollectivePauliSuperradiance
 
 /-- Collective Schur-complement ground-energy shift `-vSq / (Δ₀ - c)` with hidden-space Pauli
 self-attraction `c < Δ₀`. -/
-def collectiveSchurShift {F : Type*} [Field F] (vSq Δ₀ c : F) : F :=
-  -vSq / (Δ₀ - c)
+noncomputable def collectiveSchurShift {F : Type*} [CommRing F] (vSq Δ₀ c : F) : F :=
+  -vSq * Ring.inverse (Δ₀ - c)
 
 /-- Ring form of `collectiveSchurShift`: `-vSq · (Δ₀ - c)⁻¹` with `Ring.inverse`. At a field it
 is `collectiveSchurShift` (`collectiveSchurShift_eq_R`). -/
@@ -644,16 +645,16 @@ section FieldForms
 
 variable {F : Type*} [Field F]
 
-theorem pauliHiddenFraction_eq_R (A : ℕ) : pauliHiddenFraction F A = pauliHiddenFractionR F A := by
-  rw [pauliHiddenFraction, pauliHiddenFractionR, Ring.inverse_eq_inv, div_eq_mul_inv]
+theorem pauliHiddenFraction_eq_R (A : ℕ) : pauliHiddenFraction F A = pauliHiddenFractionR F A :=
+  rfl
 
 theorem cmiEigenvalue_eq_R (n κ S_cas T_cas : F) :
-    cmiEigenvalue n κ S_cas T_cas = cmiEigenvalueR n κ S_cas T_cas := by
-  rw [cmiEigenvalue, cmiEigenvalueR, Ring.inverse_eq_inv, div_eq_mul_inv]
+    cmiEigenvalue n κ S_cas T_cas = cmiEigenvalueR n κ S_cas T_cas :=
+  rfl
 
 theorem collectiveSchurShift_eq_R (vSq Δ₀ c : F) :
-    collectiveSchurShift vSq Δ₀ c = collectiveSchurShiftR vSq Δ₀ c := by
-  rw [collectiveSchurShift, collectiveSchurShiftR, Ring.inverse_eq_inv, div_eq_mul_inv]
+    collectiveSchurShift vSq Δ₀ c = collectiveSchurShiftR vSq Δ₀ c :=
+  rfl
 
 /-- **Exact `(0s)^{3A}` Hidden-Colour Fractions & Matveev–Sorba / Harvey `6q` Sum Rule.**
 Over any field `F` of characteristic `≠ 2, 3, 5, 7, 11`:
