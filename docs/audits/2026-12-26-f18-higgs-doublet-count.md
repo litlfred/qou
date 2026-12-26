@@ -197,4 +197,4 @@ exactly what is still chosen. Separately, the H₂ tension under route 1 should 
 
 - lean-direct (v4.24.0) on `F18HiggsDoubletCount.lean`: exit 0, no warnings. No scratch oleans were written.
 - `bash scripts/kg-update-check.sh --check`: PASS (6527 siblings up to date).
-- `python3 scripts/strangler-ratchet-diff.py --base origin/main`: see the commit that records it.
+- `python3 scripts/strangler-ratchet-diff.py --base origin/main`: clean vs `af9fcdae14` (16 ratchets).
