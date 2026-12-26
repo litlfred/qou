@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-light-quark-split-needs-em-coupling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:light-quark-split-needs-em-coupling",
+  "kind": "proposition",
+  "title": "Isospin splittings do not fix m_d − m_u without the electromagnetic coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core",
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-light-quark-split-needs-em-coupling"
+  ],
+  "cites": [
+    "references/dashen1969"
+  ],
+  "tags": [
+    "standard-model",
+    "light-quarks",
+    "isospin-breaking",
+    "dashen",
+    "identifiability"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.dashen_light_quark_split_nonidentifiable",
+  "text": "light-quark-split-needs-em-coupling.md",
+  "provenance": "authored"
+}
