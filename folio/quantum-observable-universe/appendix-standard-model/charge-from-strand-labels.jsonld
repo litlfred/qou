@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-charge-from-strand-labels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:charge-from-strand-labels",
+  "kind": "proposition",
+  "title": "The electric charge is read from the strand labels, not from the braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-writhe-charge-leaves-no-hypercharge",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-charge-from-strand-labels"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "charge",
+    "braid-group",
+    "nucleon-charge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ChargeFromStrandLabels.nucleon_charges",
+  "text": "charge-from-strand-labels.md",
+  "provenance": "authored"
+}

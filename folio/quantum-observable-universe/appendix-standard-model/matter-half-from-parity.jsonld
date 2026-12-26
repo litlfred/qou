@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-matter-half-from-parity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:matter-half-from-parity",
+  "kind": "proposition",
+  "title": "Why matter is one half of the exterior algebra of the five lines",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quark-hypercharge-from-determinant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-matter-half-from-parity"
+  ],
+  "cites": [
+    "references/baez-huerta2010",
+    "references/furey2016"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "matter",
+    "exterior-algebra",
+    "antiparticle"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MatterHalfFromParity.reachable_iff_same_parity",
+  "text": "matter-half-from-parity.md",
+  "provenance": "authored"
+}
