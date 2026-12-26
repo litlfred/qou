@@ -134,5 +134,7 @@
   ],
   "allPassed": false,
   "durationMs": 281298,
-  "reproduce": "python3 -u computations/probes/h2plus/h2plus_bo_probe.py"
+  "reproduce": "python3 -u computations/probes/h2plus/h2plus_bo_probe.py",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "H2+ Coulomb/relativistic levels in atomic units; the producer h2plus_bo_probe.py read no q0 (checked at b8e5fdb471^). Stamped by hand: the producer was retired to fsh-guts in b8e5fdb471 and this witness is kept as comparison data."
 }

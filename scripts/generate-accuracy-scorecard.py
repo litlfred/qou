@@ -6609,9 +6609,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQMYLLuhL6bd6uvPFKSzk6UfP): the EW precision probe, the qcd-running
         # anchor and their readers now use the paper's two-stage M_Z/M_W, so dis-sum-rules, qcd-running,
         # sphaleron, APV, Higgs-BR and hadronic-tau lost their F22 tag. These still type PDG M_Z:
-        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
-        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
         # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
         "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
@@ -6630,7 +6627,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
         # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
         # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
-        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
     # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
@@ -6914,7 +6910,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$, two-stage Sweedler $M_{{H_2}}^{{(k_H=2)}}$ running (GeV) | ${_fmt_fixed(mb2_pred, 4)}$ | "
             f"${_fmt_fixed(mb2_exp, 3)} \\pm {_fmt_fixed(mb2_unc, 3)}${_src('pdg2024')} | {_pct(mb2_rel, 2)}{_sig(mb2_pull)} | "
-            f"{_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
+            # Owner card 2026-12-26 21:09:35Z ("UV hook state, flag its mass"): the rung k_H = 2 is
+            # selected against this comparison, not derived; the label says so, the numbers are unchanged.
+            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$, two-pion $G$-parity Miyazawa exchange | ${_fmt_fixed(mm_mu_pred, 5)}$ | "
@@ -6940,7 +6938,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
             f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
-            f"{_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
+            # Owner card 2026-12-26 21:09:35Z: k_H = 2 is a selected rung (label only, numbers unchanged).
+            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
         ),
         # Owner card 2026-12-14 ("Make the counit-skein value the headline deuteron row?" ->
         # "Yes, headline it as conditional"): the counit skein leads, marked conditional on its

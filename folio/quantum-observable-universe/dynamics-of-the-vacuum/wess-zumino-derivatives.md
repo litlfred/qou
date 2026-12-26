@@ -9,3 +9,5 @@ These rules determine $\partial_u, \partial_v$ on all of $\mathcal{O}_q$, and th
 $$
   \Lambda = 1 + (q^2 - 1)\,(u\,\partial_u + v\,\partial_v).
 $$
+
+With $df = du\,\partial_u f + dv\,\partial_v f$, these derivatives form a first-order calculus with relations $u\,du = q^2\,du\,u$, $u\,dv = q\,dv\,u + (q^2-1)\,du\,v$, $v\,du = q\,du\,v$ and $v\,dv = q^2\,dv\,v$. In its maximal prolongation, $d(u^2) = (1+q^2)\,du\,u$ forces $(1+q^2)\,du \wedge du = 0$ and $dv \wedge du = -q\,du \wedge dv$. So $du \wedge du$ vanishes whenever $1+q^2$ is a unit. At $q^2 = -1$ both second derivatives $\partial_u^2$ and $\partial_v^2$ vanish, and $du \wedge du \neq 0$, so $q^2 = -1$ is the one place where this form can survive over a field.

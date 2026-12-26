@@ -221,6 +221,21 @@
         "reviewed_at": "2026-12-26T08:14:12.208524Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Stale cause dab7d2a6cc4 rewrote premise (d) as 'connection-curvature pair (vanishing fake curvature) for (G,G,Ad,id), so that nonabelian Stokes applies'. Lean lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean tm_descended_is_holonomy (compiles; axioms propext, Quot.sound) does not take that premise: its hd is Stokes' conclusion 'MI α Sig0 = hol' for the integrand α itself. The md's (d) only yields MI∫_{Σ0}(curvature) = Hol; the step to MI∫_{Σ0} α needs α|Σ0 to be the curvature 2-form of ∇_A, which neither the statement nor the proof md states (proof md, final paragraph, silently identifies them). Two more Lean hypotheses are not in the statement: hloc (MI depends only on the integrand's values on the surface) and hcentre (each centre c_i lies off Σ0; the proof md asserts it as fact). Hidden hypotheses -> standing rule case (2)."
+      },
+      {
+        "field_hash": {
+          "md": "39263ed91ece",
+          "ts": "2a95fc5f134f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.374032Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean:112 tm_descended_is_holonomy recompiled from source (exit 0), axioms [propext, Quot.sound]. Statement topological-mass-holonomy.md:1-9 now names every Lean premise: centres p_i off Sigma_0 (hcentre, setup line 1), (a) ha, (b) hb, (c) pointwise vanishing off the centres = hc, (d) alpha on Sigma_0 is the curvature so cited Stokes gives MI int alpha = Hol = hd, (e) locality = hloc. The r1 fail (hidden alpha|Sigma0 = curvature, hloc, hcentre) is resolved. Proof explains the three steps (strip discs, pointwise agreement via (c)+(e)+centres off Sigma_0, Stokes) and does not list Lean names. Not vacuous: conclusion uses all of ha,hb,hc,hd,hloc,hcentre."
       }
     ],
     "proof-rater-strategy-clarity": [

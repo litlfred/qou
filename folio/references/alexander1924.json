@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alexander1924",
+  "type": "article-journal",
+  "title": "On the subdivision of 3-space by a polyhedron",
+  "author": [
+    {
+      "family": "Alexander",
+      "given": "J. W."
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences of the United States of America",
+  "volume": "10",
+  "issue": "1",
+  "page": "6-8",
+  "issued": {
+    "date-parts": [
+      [
+        1924
+      ]
+    ]
+  },
+  "DOI": "10.1073/pnas.10.1.6",
+  "note": "Alexander's theorem: a polyhedral 2-sphere in R^3 bounds a 3-ball (PL Schoenflies in dimension 3)."
+}
