@@ -325,6 +325,11 @@ import BraidKnotOctonion.Topology.OneLoop.PachnerTwoThreeInvariant
 import BraidKnotOctonion.Topology.OneLoop.PachnerZeroTwo
 import BraidKnotOctonion.Topology.OneLoop.PachnerZeroTwoFlattening
 import BraidKnotOctonion.Topology.OneLoop.Pivot
+import BraidKnotOctonion.Topology.OneLoop.TriangulationPattern
+import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulation
+import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationCurve
+import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationInvariant
+import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationRows
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
 import BraidKnotOctonion.Topology.PL.BraidClosureSplit
