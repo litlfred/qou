@@ -2,11 +2,11 @@
 # qou-9634
 $schema: bean/1.0.0
 title: 'GAP: Lean n-strand Drinfeld–Kohno (KZ holonomy on Conf_n = Jimbo R-matrix)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-11T06:39:25Z
-updated_at: 2026-12-26T21:25:00Z
+updated_at: 2026-12-26T21:40:00Z
 parent: qou-ywyq
 ---
 
@@ -59,3 +59,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-26 — claimed by lane 1
 Thread "Work the backlog, lane 1 of 3 (evening)", session session_01Qmmkt4qaJYpd5vfkXzZ8Sg. Lean only, building on braidEnd (JimboEndBridge retired in PR 18697). Assigned by the "Drain the milestone backlogs" thread.
+
+## 2026-12-26 — already proved on main; closed
+Lane 1 found the gap closed on main before starting:
+- `QOU.Transcendental.MassTheory.KohnoThm128.kohnoTypeA (d N : ℕ) : KohnoTypeA d N` (commit a9872c56759): for every `d` and every number of strands, one conjugator `U(κ)`, analytic and invertible on a disc around coupling 0 (roots of unity included), with `U κ · kzBraidRep(σ_j) = scal · T_{j,j+1}(q) · U κ`. The conjugator is `R Σ_w Ř(T_w) θ_κ(T_{w⁻¹})`.
+- `kohnoT_eq_rCheckN` (QOU/Core/KohnoThm128Tq.lean) identifies Kohno's `T(q)` with the corpus Jimbo matrix.
+- Pointwise conjugacy at every coupling with q not a root of unity: `KohnoAssemblyGL.kz_conj_jimboN_complex_σ`; weighted traces at every coupling: `KohnoWeightedAllCouplings`.
+- Types B, C, D: `kohnoSo`, `kohnoSp`.
+No sorry in the `KohnoThm128/` chain. Nothing left for this bean.
