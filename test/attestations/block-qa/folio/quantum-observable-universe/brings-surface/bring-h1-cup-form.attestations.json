@@ -1,0 +1,81 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-h1-cup-form",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-h1-cup-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "10586b4db307",
+          "ts": "379b095d413c",
+          "lean": "dda6f6dcc42e",
+          "lean_statement": "9b39655d7925"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Displayed claims match cupZ_periods (formula, 72 triangles, 108 edges; independently checked: 72 distinct triangles, 108 distinct edges, each on exactly 2). Context paragraph has a mis-citation and an uncited claim",
+        "notes": "Sentence: 'The fan-triangulation formula is the simplicial cup product of the ordered complex [@braden-disney-hogg-2022, §5].' Braden–Disney-Hogg §5 is on theta characteristics (Abel–Jacobi, tritangents, even characteristics) and has no cup-product or triangulation content (checked library/arxiv-2208.13692v1). Sentence 'it is the mod-2 intersection form of the genus-4 surface, written in the basis of the eight cycles' is neither proved in Lean nor cited. Fix: 'Since (J−I)^2 = 2J + I = I when 2 = 0, the matrix is its own inverse, so the form is nondegenerate. The triangle sum is the simplicial cup product of 1-cochains on an ordered complex, evaluated on the mod-2 fundamental class [@hatcher2002, §3.2]; by Poincaré duality [@hatcher2002, §3.3] it is the mod-2 intersection form, and because its matrix is its own inverse the intersection matrix of the eight cycles c_{a,j} is the same matrix.' Narrative proof follows the Lean route (u_d0, u_tri, edge_two, cupZ_d0_left/right, eq_periods_sub_d0, cup_table)."
+      },
+      {
+        "field_hash": {
+          "md": "102813f98bd9",
+          "ts": "63721543f571",
+          "lean": "dda6f6dcc42e",
+          "lean_statement": "9b39655d7925"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Triangle sum = cupZ (edges ab, bc), periods = period2, a≠b ∧ j≠k = cup_table/cupZ_periods. Narrative follows u_d0, u_tri, edge_two, cupZ_d0_left/right, eq_periods_sub_d0, cup_table. 72 triangles / 108 distinct edges checked from tables. Hatcher §3.2 (simplicial cup) and §3.3 (PD) are cited; the self-inverse and intersection-matrix claims are argued in the text."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "10586b4db307",
+          "ts": "379b095d413c",
+          "lean": "dda6f6dcc42e",
+          "lean_statement": "9b39655d7925"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Leibniz checked by hand: on triangle a<b<c, (δf⌣w)(abc)=(f_a+f_b)w(bc); f_a w(ab)+f_b w(bc)+f_a w(ac) minus it = f_a(w(ab)+w(bc)+w(ac)) − 2f_a w(bc) = 0 for a cocycle; Σ over triangles of the edge function counts each edge twice → 0; right-hand case symmetric with f at the upper end; reduction via eq_periods_sub_d0 and bilinearity; (J−I)^2=J^2−2J+I=2J+I"
+      },
+      {
+        "field_hash": {
+          "md": "102813f98bd9",
+          "ts": "63721543f571",
+          "lean": "dda6f6dcc42e",
+          "lean_statement": "9b39655d7925"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Leibniz step checked: δ(f⌣w)(abc) - (δf⌣w)(abc) = f(a)·δw(abc) = 0 by the triangle-cocycle fact, and the edge-twice count kills Σ δ. Same on the right. Reduction by bilinearity and the table are correct. (J-I)^2 = 2J+I = I. Intersection matrix = inverse of cup matrix in the dual basis = the same matrix.",
+        "notes": "Minor, not a fail: the coboundary paragraph uses the second local fact (δw=0 on triangles) implicitly through 'for a cocycle w'. Saying so would read better."
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ that of quantum matrices with two rows. The generators `E_p = E_{p,p+1}`, `F_p =
 the rows, so it commutes with `Δ(X)`; and `T = τ R (−q)^D` by `weylOp_eq_columnR`, where `(−q)^D` also
 commutes with `Δ(X)`.
 
--- Ref: [toledanolaredo2002] §5–6.
+-- Ref: [toledano-laredo2000] §5–6.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg

@@ -125,6 +125,23 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "evidence": "First-order statement unchanged (ribbon_framed_trace_remainder). The added closed form is RibbonTwistExact.framing_change_exact applied to trace_mul_fullTwist_zpow; it stands outside the italic statement and is not in lean.ref. Reviewed by the thread that made the edit, not independently."
+      },
+      {
+        "field_hash": {
+          "md": "749ada8c6d8a",
+          "ts": "be33bff4bea2",
+          "lean": "83742e210761",
+          "lean_statement": "974cb7d6f327"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-chirality-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb36b87087dbcd3340c2fe8baad680adf3ce61ee",
+        "evidence": "statement, proof and Lean unchanged",
+        "notes": "Re-reviewed after one prose sentence after the statement changed: the pending link to the binned conjecture now cites prop:chirality-self-pairing-values. Statement, proof and Lean unchanged; agreement holds as before."
       }
     ],
     "milnor-amalgamated-flow": [

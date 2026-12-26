@@ -54,6 +54,53 @@ namespace QOU.QBeta.QBetaErrorBudget
 open QOU.QBeta.FlavourWeightSplit
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
+/-! ## Interaction functionals over a ring: only first order in `q − 1` survives at `q = 1`
+
+Over any commutative ring, with `q · q' = 1` and `q − 1`, `2q − 1` units. The field statements
+`e0Tower_mul_sub_one`, `e0Tower_mul_order_two` (end of `Generic`) are the case `q' = q⁻¹`. -/
+
+section Interaction
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `e0TowerOverMe`: `1 · (q(q−1))⁻¹ · (1 − (1 − q')²)⁻¹` with `Ring.inverse`. -/
+noncomputable def e0TowerOverMeR (q qi : R) : R :=
+  1 * Ring.inverse (q * (q - 1)) * Ring.inverse (1 - (1 - qi) ^ 2)
+
+/-- **`E₀^full · (q − 1) = q · (2q − 1)⁻¹`**, ring form. -/
+theorem e0Tower_mul_sub_oneR (q qi : R) (hq : q * qi = 1) (hq1 : IsUnit (q - 1))
+    (h2 : IsUnit (2 * q - 1)) :
+    e0TowerOverMeR q qi * (q - 1) = q * Ring.inverse (2 * q - 1) := by
+  have hT : 1 - (1 - qi) ^ 2 = qi ^ 2 * (2 * q - 1) := by linear_combination (-2 * qi) * hq
+  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hq
+  have hqU : IsUnit q := isUnit_of_mul_eq_one q qi hq
+  have eA := Ring.mul_inverse_cancel _ (hqU.mul hq1)
+  have eB := Ring.mul_inverse_cancel _ ((hqi.pow 2).mul h2)
+  have eC := Ring.mul_inverse_cancel _ h2
+  unfold e0TowerOverMeR
+  rw [hT]
+  have h1 : Ring.inverse (q * (q - 1)) * (q - 1) = qi := by
+    linear_combination (-(Ring.inverse (q * (q - 1)) * (q - 1))) * hq + qi * eA
+  have h3 : Ring.inverse (qi ^ 2 * (2 * q - 1)) = q ^ 2 * Ring.inverse (2 * q - 1) := by
+    linear_combination (q ^ 2 * Ring.inverse (2 * q - 1)) * eB
+      - Ring.inverse (qi ^ 2 * (2 * q - 1)) * eC
+      - Ring.inverse (qi ^ 2 * (2 * q - 1)) * (2 * q - 1) * Ring.inverse (2 * q - 1)
+        * (q * qi + 1) * hq
+  rw [h3]
+  linear_combination (q ^ 2 * Ring.inverse (2 * q - 1)) * h1
+    + q * Ring.inverse (2 * q - 1) * hq
+
+/-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient**, ring form. -/
+theorem e0Tower_mul_order_twoR (q qi G : R) (hq : q * qi = 1) (hq1 : IsUnit (q - 1))
+    (h2 : IsUnit (2 * q - 1)) :
+    e0TowerOverMeR q qi * ((q - 1) ^ 2 * G) = (q - 1) * (q * G * Ring.inverse (2 * q - 1)) := by
+  have := e0Tower_mul_sub_oneR q qi hq hq1 h2
+  calc e0TowerOverMeR q qi * ((q - 1) ^ 2 * G)
+      = (e0TowerOverMeR q qi * (q - 1)) * ((q - 1) * G) := by ring
+    _ = (q - 1) * (q * G * Ring.inverse (2 * q - 1)) := by rw [this]; ring
+
+end Interaction
+
 section Generic
 
 variable {R : Type*} [Field R]
@@ -83,7 +130,8 @@ theorem qbetaOverMe_eq (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 
   unfold qbetaOverMe e0TowerOverMe rClosed
   rw [epsFlavour_V3_eq q hq hq2]
   unfold fV3
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
+  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
+    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
   rw [hT]
   have hq1' : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
   rw [hq1']
@@ -112,6 +160,24 @@ theorem rClosed_one : rClosed (1 : R) = 3 / 4 := by
   · rw [show (6 : R) = 2 * 3 by norm_num, show (8 : R) = 2 * 4 by norm_num,
       mul_div_mul_left _ _ h2]
 
+/-- At a field `e0TowerOverMe` is its ring form at `q' = q⁻¹`. -/
+theorem e0TowerOverMe_eq_R (q : R) : e0TowerOverMe q = e0TowerOverMeR q q⁻¹ := by
+  simp only [e0TowerOverMe, e0TowerOverMeR, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+/-- **`E₀^full · (q − 1) = q/(2q − 1)`.** So for any functional `F = (q−1)·G`,
+`E₀^full · F / m_e = G · q/(2q−1)`, whose `q = 1` value is `G(1)`: the `q = 1` coefficient of
+`Q_β/m_e = E₀^full·F/m_e` is the first-order coefficient of `F` at `q = 1`. -/
+theorem e0Tower_mul_sub_one (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
+    e0TowerOverMe q * (q - 1) = q / (2 * q - 1) := by
+  simpa only [e0TowerOverMe_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using
+    e0Tower_mul_sub_oneR q q⁻¹ (mul_inv_cancel₀ hq) hq1.isUnit h2.isUnit
+/-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient.** If
+`F = (q − 1)²·G` then `E₀^full·F = (q − 1)·q·G/(2q − 1)`, which carries a factor `q − 1`. Every
+one-term cross term `C₁(X)` on record (67 of them, probe `qbeta_interaction_q1`) has this form. -/
+theorem e0Tower_mul_order_two (q G : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
+    e0TowerOverMe q * ((q - 1) ^ 2 * G) = (q - 1) * (q * G / (2 * q - 1)) := by
+  simpa only [e0TowerOverMe_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using
+    e0Tower_mul_order_twoR q q⁻¹ G (mul_inv_cancel₀ hq) hq1.isUnit h2.isUnit
 end Generic
 
 /-! ## Archimedean: the bound holds for every pin -/
@@ -141,34 +207,5 @@ theorem qbetaOverMe_le_three_quarters {q : ℝ} (hq : 1 < q) : qbetaOverMe q ≤
   rw [qbetaOverMe_eq q (by positivity) (by linarith) (by linarith) (by positivity)]
   exact rClosed_le_three_quarters hq.le
 
-/-! ## Interaction functionals: only first order in `q − 1` survives at `q = 1` -/
-
-section Interaction
-
-variable {R : Type*} [Field R]
-
-/-- **`E₀^full · (q − 1) = q/(2q − 1)`.** So for any functional `F = (q−1)·G`,
-`E₀^full · F / m_e = G · q/(2q−1)`, whose `q = 1` value is `G(1)`: the `q = 1` coefficient of
-`Q_β/m_e = E₀^full·F/m_e` is the first-order coefficient of `F` at `q = 1`. -/
-theorem e0Tower_mul_sub_one (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
-    e0TowerOverMe q * (q - 1) = q / (2 * q - 1) := by
-  unfold e0TowerOverMe
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
-  rw [hT]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q*(2 * q - 1)⁻¹) * (mul_inv_cancel₀ hq)
-      + (q^2*q⁻¹*(2 * q - 1)⁻¹) * (mul_inv_cancel₀ hq1)
-
-/-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient.** If
-`F = (q − 1)²·G` then `E₀^full·F = (q − 1)·q·G/(2q − 1)`, which carries a factor `q − 1`. Every
-one-term cross term `C₁(X)` on record (67 of them, probe `qbeta_interaction_q1`) has this form. -/
-theorem e0Tower_mul_order_two (q G : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
-    e0TowerOverMe q * ((q - 1) ^ 2 * G) = (q - 1) * (q * G / (2 * q - 1)) := by
-  have := e0Tower_mul_sub_one q hq hq1 h2
-  calc e0TowerOverMe q * ((q - 1) ^ 2 * G)
-      = (e0TowerOverMe q * (q - 1)) * ((q - 1) * G) := by ring
-    _ = (q - 1) * (q * G / (2 * q - 1)) := by rw [this]; ring
-
-end Interaction
 
 end QOU.QBeta.QBetaErrorBudget

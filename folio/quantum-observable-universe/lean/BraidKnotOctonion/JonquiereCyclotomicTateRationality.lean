@@ -129,7 +129,7 @@ theorem jonquiere_tate_rationality {F : Type*} [CommRing F] [Algebra ℚ F]
           = jonquiereWrongParityAlg n (1 / (K : ℚ)) τ := by
   have hK0 : (K : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have hsub : ((K : ℚ) - 1) / (K : ℚ) = 1 - 1 / (K : ℚ) := by
-    field_simp
+    rw [sub_div, div_self hK0]
   have hrefl :
       (Polynomial.bernoulli n).eval (((K : ℚ) - 1) / (K : ℚ))
         = (-1 : ℚ) ^ n * (Polynomial.bernoulli n).eval (1 / (K : ℚ)) := by

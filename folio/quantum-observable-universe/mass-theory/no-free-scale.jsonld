@@ -15,6 +15,7 @@
   "title": "No free scale: one residual unit, rigid generator scalings, and thermal time from the Reeb pressure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-calibration-lengths",
+    "papers/quantum-observable-universe/blocks/prop-first-step-causal-glide-and-spiroid-opening",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
   "proofs": [
@@ -28,7 +29,7 @@
     "quantum-pressure",
     "thermal-time"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.CalibrationLengths.no_free_scale_statement",
+  "leanRef": "qou:QOU.FluidDynamics.ThermalTimeCausalStep.no_free_scale_causal_statement",
   "text": "no-free-scale.md",
   "provenance": "authored"
 }

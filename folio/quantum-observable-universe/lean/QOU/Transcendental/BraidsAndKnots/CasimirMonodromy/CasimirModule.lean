@@ -20,7 +20,7 @@ no norm occurs in the statement.
 *Proof.* The pairs `(x, y)` with `L x = y L` form a closed subalgebra of `End V × End W`. It contains the pairs of residues, hence
 the pairs of transports. The lifts are products of exponentials (`exp_intertwine`). ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §2.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §2.
 
 Archimedean step: T3 `casimirRep_intertwine`
 -/

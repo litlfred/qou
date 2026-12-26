@@ -1,0 +1,440 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T16:04:37.987177+00:00",
+  "commitSha": "c7c24b04dec88149261aec093503dce792e00ef6",
+  "assertions": [
+    {
+      "name": "sympy_exact_6_stage_t2_klein_v4_and_casas_ibarra_identities",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F10OctantLeptogenesisSymmetryBridge (exact SymPy ring & polynomial checks)"
+    },
+    {
+      "name": "pmns_unitarity_klein_v4_and_flavor_unitarity_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F10OctantLeptogenesisSymmetryBridge.pmns_klein_v4_outer_aut_and_n37_table"
+    },
+    {
+      "name": "casas_ibarra_R_eq_I_real_R_total_zero_and_conjugation_flip_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F10OctantLeptogenesisSymmetryBridge.casas_ibarra_rank2_flavoured_and_unflavoured_identities"
+    },
+    {
+      "name": "f10_binary_pair_strict_non_isomorphism_and_leptogenesis_sign_structure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F10OctantLeptogenesisSymmetryBridge.f10_octant_leptogenesis_master_capstone"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "1.16306637473e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb/acb vs 115-dps mpmath across PMNS & 2-flavor leptogenesis"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "2.899744848e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous interval radius across all certified observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 170,
+  "computation": "f10-octant-leptogenesis-symmetry",
+  "scriptFile": "f10_octant_leptogenesis_symmetry_probe.py",
+  "scriptHash": "c9dca2de871b",
+  "scriptCommitSha": "c7c24b04dec88149261aec093503dce792e00ef6",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f10_octant_leptogenesis_symmetry_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f10_octant_leptogenesis_symmetry_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F10OctantLeptogenesisSymmetryBridge",
+    "honest_verdict": {
+      "F10_symmetry_status": "UNPROTECTED_NON_ISOMORPHIC_BINARY_PAIR_UNDER_S5_A4_N32_N37",
+      "F10_leptogenesis_status": "ETA_B_GT_0_DOES_NOT_SPLIT_OCTANT_PAIR_ALIGNS_WITH_N32_SIN_DELTA_LT_0",
+      "F10_root_status": "OPEN_SINGLE_DUNE_HYPERK_DECIDABLE_OCTANT_BIT",
+      "summary": "1. Algebraic symmetry: Pure mu <-> tau exchange P_{mu tau} in S_5 \\ A_4 (outer automorphism of A_4) flips BOTH Delta_23 -> -Delta_23 AND J_PMNS -> -J_PMNS (preserving Delta_23 * J), N37 (U -> U*) preserves Delta_23 and flips J -> -J, mu-tau reflection P_{mu tau} o N37 flips Delta_23 and preserves J while flipping cos(delta_CP) and fixing |U_e3|^2, |U_e2|^2, and N32 flips all 4 PMNS signatures. NONE maps Branch A to Branch B. 2. Thermal leptogenesis (k_med=15 M_1 in [1.61, 3.57]e10 GeV sits cleanly in the 2-flavor tau-equilibrated regime): at R = I_3, eps_{1alpha} = 0 identically; for real R in SO(3,R) total eps_1 = 0 while flavored 2-flavor eta_B > 0 aligns with QOU's N32-locked sin(delta) < 0 on BOTH Branch A (unconditionally positive on R_12 R_13 > 0; peak +4.82e-10 = 0.789x Planck at thermal init / +2.69e-11 = 0.044x at zero init) and Branch B (peak +5.77e-10 = 0.945x Planck, +19.7% higher due to larger c_23^2, with a tiny negative sliver near theta_R -> 90 deg from 1-2|U_tau3|^2 = -0.0674 < 0). Flipping N32 negates the entire pure-Dirac real-R peak to antimatter (-4.82..-5.77e-10). Once low-energy Majorana alpha_32 != 0 (real R, peak +/-2.3e-9 = 3.8x Planck) or complex Casas-Ibarra R (peak +/-3.1e-9 = 5.0x Planck) is nonzero, BOTH branches achieve BOTH signs and exact Planck 6.104e-10. Thus F10's binary pair remains genuinely open for DUNE & Hyper-Kamiokande (+22.6% nu_e appearance rate shift, opposite-sign Delta_23 * sin(delta_CP) = -0.0562 vs +0.0452) and JUNO (sin^2 theta_12 = 0.2991 vs 0.2963)."
+    },
+    "sympy_exact_checks": {
+      "thm1_pmns_P_mu_tau_flips_octant_and_jarlskog": true,
+      "thm2_klein_v4_outer_aut_and_n37_table": true,
+      "thm4a_casas_ibarra_rank2_complex_R_exact_expansion": true,
+      "thm4b_R_eq_I_real_R_sum_zero_and_conjugation_flip": true,
+      "thm5a_pdg_tau_flavor_unitarity_and_octant_washout_identity": true,
+      "thm5b_washout_difference_and_even_interference_identity": true
+    },
+    "cross_branch_discriminators": {
+      "reactor_diff_B_minus_A_85dps": "4.736226715481388304280293134242356304392094540843964528417875934733566455608901867711e-5",
+      "solar_diff_A_minus_B_85dps": "0.002813789532752084388904114475153321712596811531178774560121069845931275545049974397336",
+      "octant_mirror_defect_s23A_plus_s23B_minus_1_85dps": "0.01131304025131578567260844741055243217341070414782134610363589601850077259595997006443",
+      "dune_appearance_rate_ratio_A_over_B": "1.2253908083646878745",
+      "tau_cp_asymmetry_ratio_B_over_A_alpha0": "1.2325192277585928294",
+      "pure_dirac_real_R_peak_etaB_ratio_B_over_A": "1.1968942155826843336"
+    },
+    "branches": {
+      "branch_A_upper_octant_ke0_eps_plus1": {
+        "octant": "upper",
+        "pmns_observables_85dps": {
+          "sin2_theta12": "0.2991151115969845429486302336438664075403237715985996007007519377913859756840588637784",
+          "sin2_theta13": "0.02257494729557165257980628338454966080349844336211720941847881356593529651763006246993",
+          "sin2_theta23": "0.5573824096895030973497717545337252508206588747488383360575348060053184757493005983625",
+          "delta23_s23sq_minus_half": "0.05738240968950309734977175453372525082065887474883833605753480600531847574930059836255",
+          "J_PMNS": "-0.03270302088383685601392192088435752569651473305379174002239499305815835306167792315939",
+          "sin_delta_CP": "-0.9791687468211435034076080687715590780366937915968009297294945867156916864749194280749",
+          "cos_delta_CP": "-0.2030481845491640299250191174596610462405190098184288799628650082361965112369351540366",
+          "delta_CP_deg": "258.2847345649400138056053",
+          "anticorr_delta23_times_sin_delta": "-0.05618706218524819012150118115514591982919254473828555742260923509697018749647211379800",
+          "dune_appearance_amp_s23sq_sin2_2th13": "0.04919528281101431416144640"
+        },
+        "neutrino_mass_and_0nu2beta_85dps": {
+          "m1_NO_meV": "0",
+          "m2_NO_meV": "8.73882763207893834946870979344",
+          "m3_NO_meV": "50.5323681943815695821653800000",
+          "sum_m_nu_NO_meV": "59.2711958264605079316340897934",
+          "m_beta_KATRIN_meV": "8.942732880729648038129918",
+          "m_bb_NO_min_destructive_meV": "1.41414085124334360588214176644",
+          "m_bb_NO_max_constructive_meV": "3.69567194866051402003973743022"
+        },
+        "klein_v4_and_n32_images": {
+          "P_mu_tau_delta23": "-0.057382409689503097350",
+          "P_mu_tau_J": "0.032703020883836856014",
+          "N37_delta23": "0.057382409689503097350",
+          "N37_J": "0.032703020883836856014",
+          "mu_tau_reflection_delta23": "-0.057382409689503097350",
+          "mu_tau_reflection_J": "-0.032703020883836856014",
+          "mu_tau_reflection_cos_delta": "0.20304818454916402993",
+          "N32_flipped_sin2_theta12": "0.38470921518747656816",
+          "N32_flipped_delta23": "-0.078720794250268145967",
+          "N32_flipped_J": "0.030452020236561615496"
+        },
+        "leptogenesis_flavor_invariants": {
+          "U_tau3_sq": "0.4326255215371445089002700",
+          "U_mu3_sq": "0.5447995311672838385199238",
+          "U_tau2_sq": "0.3797733136716839609332922",
+          "one_minus_2_U_tau3_sq": "0.1347489569257109821994601",
+          "one_minus_2_U_tau2_sq": "0.2404533726566320781334156",
+          "Re_Utau2star_Utau3": "-0.4038067797367514465166518",
+          "Im_Utau2star_Utau3_alpha0": "-0.03520955171166693491038317",
+          "Im_Umu2star_Umu3_alpha0": "-0.04433891740129213578593061",
+          "Im_Ue2star_Ue3_alpha0": "0.07954846911295907069631378"
+        },
+        "leptogenesis_regimes_at_k_med_15": {
+          "M1_2loop_GeV": "35669137388.177215341",
+          "M1_pure_ladder_GeV": "16118166198.430681085",
+          "regime0_R_eq_I3_eps_1alpha": "0",
+          "regime1_real_R_pure_dirac_alpha0": {
+            "benchmarks_115dps": {
+              "theta_R_25deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "-5.133660559483017111987112e-8",
+                "K_1tau": "0.12169532865552972972",
+                "K_1a": "15.017238300658077971",
+                "eta_B_thermal_init_2L": "4.651941850963368879533192e-10",
+                "eta_B_zero_init_2L": "6.333914361818983975027477e-13"
+              },
+              "theta_R_45deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "-3.664088779867222537154886e-8",
+                "K_1tau": "3.8348883032906748483",
+                "K_1a": "23.853806220961948991",
+                "eta_B_thermal_init_2L": "6.943971235999016746180684e-11",
+                "eta_B_zero_init_2L": "1.315643264680758420602004e-11"
+              },
+              "theta_R_135deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "3.664088779867222537154886e-8",
+                "K_1tau": "19.691259377059685712",
+                "K_1a": "7.9974351471929381277",
+                "eta_B_thermal_init_2L": "1.584785628658821254119485e-11",
+                "eta_B_zero_init_2L": "4.066398218259288219783114e-12"
+              }
+            },
+            "thermal_init_2L_min_eta_B": "-6.27144517923420e-12",
+            "thermal_init_2L_max_eta_B": "4.81754664799365e-10",
+            "thermal_init_2L_first_quadrant_min_eta_B": "5.82168699519836e-14",
+            "thermal_init_pure_ladder_max_eta_B": "2.17695249245898e-10",
+            "zero_init_2L_max_eta_B": "2.69444929544144e-11",
+            "N32_opposite_sheet_2L_min_eta_B": "-6.02244140862653e-10",
+            "N32_opposite_sheet_2L_max_eta_B": "2.22119329739541e-11",
+            "post_hoc_max_2L_over_planck2018": "0.78924421",
+            "post_hoc_zero_init_2L_over_planck2018": "0.044142354"
+          },
+          "regime2_real_R_low_energy_majorana_alpha32": {
+            "benchmarks_115dps": {
+              "alpha32_90deg_thetaR_45deg": {
+                "eps_1tau_2L": "-3.2305106030439489724e-7",
+                "eta_B_thermal_init_2L": "2.3898644464795696008e-10"
+              },
+              "alpha32_180deg_thetaR_45deg": {
+                "eps_1tau_2L": "-4.2022230302281163762e-7",
+                "eta_B_thermal_init_2L": "4.8558297005370933988e-11"
+              },
+              "alpha32_270deg_thetaR_45deg": {
+                "eps_1tau_2L": "-2.7123301984212177671e-7",
+                "eta_B_thermal_init_2L": "-6.6532930363036574397e-11"
+              }
+            },
+            "thermal_init_2L_min_eta_B": "-2.31112145521453e-9",
+            "thermal_init_2L_max_eta_B": "2.29660802937292e-9",
+            "post_hoc_max_2L_over_planck2018": "3.7624640"
+          },
+          "regime3_complex_casas_ibarra_R_alpha0": {
+            "z_x45deg_pm_0p5i": {
+              "eps_tot_plus_iy": "2.2354315290488043607e-6",
+              "eps_tot_minus_iy": "-2.2354315290488043607e-6",
+              "eta_B_plus_iy_2L": "-6.8538344047667364310e-10",
+              "eta_B_minus_iy_2L": "6.1734913700010844094e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0113846"
+            },
+            "z_x15deg_pm_0p5i": {
+              "eps_tot_plus_iy": "1.8497196759745167039e-6",
+              "eps_tot_minus_iy": "-1.8497196759745167039e-6",
+              "eta_B_plus_iy_2L": "-4.8989664633183060816e-10",
+              "eta_B_minus_iy_2L": "5.2311226686526684877e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "0.85699913"
+            }
+          }
+        }
+      },
+      "branch_B_lower_octant_ke1_eps_minus1": {
+        "octant": "lower",
+        "pmns_observables_85dps": {
+          "sin2_theta12": "0.2963013220642324585597261191687130858277269600674208261406308679454547001390088893811",
+          "sin2_theta13": "0.02262230956272646646284908631589208436654236430752564906376299232528263218218615148860",
+          "sin2_theta23": "0.4539306305618126883228366928768271813527518293989830100461010900131822968466593717019",
+          "delta23_s23sq_minus_half": "-0.04606936943818731167716330712317281864724817060101698995389890998681770315334062829812",
+          "J_PMNS": "-0.03281327767174811886050684423116374713239533174849559936472953367300229966699989498310",
+          "sin_delta_CP": "-0.9818381580757600547178115282980202834944806792751597046006501043370925111129345045833",
+          "cos_delta_CP": "-0.1897204030841143106757859758976617296410774397961729598848393650961697014536453735428",
+          "delta_CP_deg": "259.0635323030735178303061",
+          "anticorr_delta23_times_sin_delta": "0.04523266483290154290553005700993234437632973590204852577954503135655829866991044972708",
+          "dune_appearance_amp_s23sq_sin2_2th13": "0.04014660667862079597192755"
+        },
+        "neutrino_mass_and_0nu2beta_85dps": {
+          "m1_NO_meV": "0",
+          "m2_NO_meV": "8.73882763207893834946870979344",
+          "m3_NO_meV": "50.5323681943815695821653800000",
+          "sum_m_nu_NO_meV": "59.2711958264605079316340897934",
+          "m_beta_KATRIN_meV": "8.937690425496942752685113",
+          "m_bb_NO_min_destructive_meV": "1.38759076602732797464978266489",
+          "m_bb_NO_max_constructive_meV": "3.67390851848927382868327920512"
+        },
+        "klein_v4_and_n32_images": {
+          "P_mu_tau_delta23": "0.046069369438187311677",
+          "P_mu_tau_J": "0.032813277671748118861",
+          "N37_delta23": "-0.046069369438187311677",
+          "N37_J": "0.032813277671748118861",
+          "mu_tau_reflection_delta23": "0.046069369438187311677",
+          "mu_tau_reflection_J": "-0.032813277671748118861",
+          "mu_tau_reflection_cos_delta": "0.18972040308411431068",
+          "N32_flipped_sin2_theta12": "0.38490481267920486911",
+          "N32_flipped_delta23": "0.022155374561115443664",
+          "N32_flipped_J": "0.034009359404889173750"
+        },
+        "leptogenesis_flavor_invariants": {
+          "U_tau3_sq": "0.5337160191200337952049760",
+          "U_mu3_sq": "0.4436616713172397383321750",
+          "U_tau2_sq": "0.3101161780337390591062847",
+          "one_minus_2_U_tau3_sq": "-0.06743203824006759040995190",
+          "one_minus_2_U_tau2_sq": "0.3797676439325218817874306",
+          "Re_Utau2star_Utau3": "-0.4045129419152728129930477",
+          "Im_Utau2star_Utau3_alpha0": "-0.04339644948538997095378042",
+          "Im_Umu2star_Umu3_alpha0": "-0.03607413047048184643338361",
+          "Im_Ue2star_Ue3_alpha0": "0.07947057995587181738716402"
+        },
+        "leptogenesis_regimes_at_k_med_15": {
+          "M1_2loop_GeV": "35669137388.177215341",
+          "M1_pure_ladder_GeV": "16118166198.430681085",
+          "regime0_R_eq_I3_eps_1alpha": "0",
+          "regime1_real_R_pure_dirac_alpha0": {
+            "benchmarks_115dps": {
+              "theta_R_25deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "-6.327335348348753859741823e-8",
+                "K_1tau": "0.49636454043777955249",
+                "K_1a": "14.642569088875828149",
+                "eta_B_thermal_init_2L": "5.058817185521645113935923e-10",
+                "eta_B_zero_init_2L": "1.847160458344266434900507e-11"
+              },
+              "theta_R_45deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "-4.516059873400873759002028e-8",
+                "K_1tau": "5.9230333228190408087",
+                "K_1a": "21.765661201433583031",
+                "eta_B_thermal_init_2L": "4.120289263171925791241768e-11",
+                "eta_B_zero_init_2L": "9.545989467007626192144316e-12"
+              },
+              "theta_R_135deg": {
+                "eps_tot_unflavored": "0",
+                "eps_1tau_2L": "4.516059873400873759002028e-8",
+                "K_1tau": "21.807133424684597080",
+                "K_1a": "5.8815610995680267596",
+                "eta_B_thermal_init_2L": "3.647979286172224750510988e-11",
+                "eta_B_zero_init_2L": "8.600110216852311796324972e-12"
+              }
+            },
+            "thermal_init_2L_min_eta_B": "-1.72657851309578e-11",
+            "thermal_init_2L_max_eta_B": "5.76609371628335e-10",
+            "thermal_init_2L_first_quadrant_min_eta_B": "-8.63253720590594e-15",
+            "thermal_init_pure_ladder_max_eta_B": "2.60558184582246e-10",
+            "zero_init_2L_max_eta_B": "3.49254477639422e-11",
+            "N32_opposite_sheet_2L_min_eta_B": "-5.69629379247440e-10",
+            "N32_opposite_sheet_2L_max_eta_B": "1.02399212539854e-11",
+            "post_hoc_max_2L_over_planck2018": "0.94464183",
+            "post_hoc_zero_init_2L_over_planck2018": "0.057217313"
+          },
+          "regime2_real_R_low_energy_majorana_alpha32": {
+            "benchmarks_115dps": {
+              "alpha32_90deg_thetaR_45deg": {
+                "eps_1tau_2L": "-3.2959503655567623384e-7",
+                "eta_B_thermal_init_2L": "1.3470134124487209699e-10"
+              },
+              "alpha32_180deg_thetaR_45deg": {
+                "eps_1tau_2L": "-4.2095717205388463664e-7",
+                "eta_B_thermal_init_2L": "-1.0638344020355385563e-11"
+              },
+              "alpha32_270deg_thetaR_45deg": {
+                "eps_1tau_2L": "-2.6572830534115185073e-7",
+                "eta_B_thermal_init_2L": "-1.2872248582528735917e-10"
+              }
+            },
+            "thermal_init_2L_min_eta_B": "-2.28634844550313e-9",
+            "thermal_init_2L_max_eta_B": "2.29365106180080e-9",
+            "post_hoc_max_2L_over_planck2018": "3.7576197"
+          },
+          "regime3_complex_casas_ibarra_R_alpha0": {
+            "z_x45deg_pm_0p5i": {
+              "eps_tot_plus_iy": "2.2354315290488043607e-6",
+              "eps_tot_minus_iy": "-2.2354315290488043607e-6",
+              "eta_B_plus_iy_2L": "-6.0008277608137198484e-10",
+              "eta_B_minus_iy_2L": "5.4829919679815446139e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "0.89826212"
+            },
+            "z_x15deg_pm_0p5i": {
+              "eps_tot_plus_iy": "1.8497196759745167039e-6",
+              "eps_tot_minus_iy": "-1.8497196759745167039e-6",
+              "eta_B_plus_iy_2L": "-6.2220540102058286798e-10",
+              "eta_B_minus_iy_2L": "6.1102628219640641639e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0010260"
+            }
+          }
+        }
+      }
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "max_pmns_unitarity_err": "0",
+      "max_klein_v4_err": "0",
+      "max_flavor_unitarity_err": "0",
+      "max_R_eq_I3_err": "0",
+      "max_real_R_total_eps_err": "0",
+      "max_complex_R_conjugation_flip_err": "0",
+      "max_flint_vs_mpmath_rel_diff": "1.16306637473e-112",
+      "max_arb_rel_radius": "2.899744848e-112"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Authoritative external experimental values isolated strictly for post-hoc diagnostic comparison. Zero values below enter any QOU derivation, assertion, or parameter fit.",
+      "datasets": {
+        "planck2018_baryon_asymmetry": {
+          "citation": "Planck Collaboration (2020), A&A 641, A6 (Planck 2018 VI: TT,TE,EE+lowE+lensing)",
+          "eta_B_baryon_to_photon": "6.104e-10",
+          "eta_B_unc": "0.058e-10",
+          "eta_B_pdg2024_alt": "6.12e-10",
+          "eta_B_pdg2024_unc": "0.04e-10",
+          "role": "experimental_comparison_target_only"
+        },
+        "nufit60_ic24_NO": {
+          "citation": "Esteban, Gonzalez-Garcia, Maltoni, Martinez-Soler, Pinheiro & Schwetz, JHEP 12 (2024) 216 [arXiv:2410.05380] (NuFIT 6.0 IC24 NO, with SK atmospheric)",
+          "sin2_theta12": "0.308",
+          "sin2_theta12_unc": "0.012",
+          "sin2_theta13": "0.02215",
+          "sin2_theta13_unc": "0.00058",
+          "sin2_theta23": "0.470",
+          "sin2_theta23_unc": "0.017",
+          "sin2_theta23_upper_local_min": "0.562",
+          "delta_CP_deg": "212",
+          "delta_CP_deg_unc": "41",
+          "dm21_sq_eV2": "7.49e-5",
+          "dm31_sq_NO_eV2": "2.513e-3",
+          "role": "experimental_comparison_target_only"
+        },
+        "kamland_zen_800_and_nextgen_0nu2beta": {
+          "citation": "KamLAND-Zen Collaboration (2024), arXiv:2406.11438; LEGEND-1000 (2021), arXiv:2107.11462; nEXO (2022), J. Phys. G 49, 015104",
+          "kamland_zen_mbb_upper_90CL_meV": [
+            "28",
+            "122"
+          ],
+          "legend1000_reach_meV": [
+            "9",
+            "21"
+          ],
+          "nexo_reach_meV": [
+            "4.7",
+            "20.3"
+          ],
+          "role": "experimental_comparison_target_only"
+        },
+        "dune_hyperk_juno_sensitivities": {
+          "citation": "DUNE TDR Vol. II (2020), arXiv:2002.03005; Hyper-Kamiokande Design Report (2018), arXiv:1805.04163; JUNO Physics & Detector (2022), PPNP 123, 103927",
+          "dune_octant_resolution_sigma_for_delta23_0p05": ">5",
+          "juno_sin2_theta12_rel_precision_pct": "0.5",
+          "role": "experimental_comparison_target_only"
+        },
+        "codata2022_pdg2024_reference": {
+          "citation": "CODATA 2022 (Rev. Mod. Phys. 97, 025002, 2025) & PDG 2024 (Phys. Rev. D 110, 030001)",
+          "planck_mass_GeV": "1.220890e19",
+          "v_EW_GeV": "246.21965",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

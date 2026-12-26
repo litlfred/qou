@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/q-beta-eigenphase-hecke-obstruction",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/q-beta-eigenphase-hecke-obstruction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "92f28fb152d8",
+          "ts": "538a4ddeb49a",
+          "lean": "da26113194b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f5",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-23T01:59:43.000Z",
+        "reviewed_sha": "b7b8dc177b089d4b0bb6c9b257c156b1df6aa41c",
+        "evidence": "Read the statement, prf:q-beta-eigenphase-hecke-obstruction and QOU/Transcendental/Nuclear/CosResummationNoGo.lean and its one-step chain modules under CosResummationNoGo/ side by side. Item 1: no_rational_eq_two_cos_alpha (a local bound in exists_alpha_eq gives alpha(q) >= q - 2 for q >= 2 from z >= h; exists_alpha_eq by the intermediate value theorem; infinite_zeros; p = 0 by Polynomial.eq_zero_of_infinite_isRoot after removing the finitely many roots of r; cos alpha nonzero on an interval around 1 forces r = 0). Equality is asked only where r(q) is nonzero, as in the statement. Item 2: no_laurent_character_eq_two_cos_alpha, any finite index type, coefficients q^-N c_i, coordinates a_i/r, reduced to item 1 with X^N r. Item 3: no_hecke_element_trace_eq, the trace of the two-dimensional representation rho on normal-form coordinates (trace_rho_eq_chi21 from QOU.Confinement.NucleonPhotonColourWeights) with c = (2X, X^2-1, X^2-1, -X, -X, 0), N = 1. The eigenvalue-to-trace step is the elementary sum of eigenvalues, stated in the narrative. Non-vacuous: the hypothesis is the equation to be refuted. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

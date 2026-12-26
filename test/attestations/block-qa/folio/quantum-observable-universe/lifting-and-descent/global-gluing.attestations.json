@@ -244,6 +244,22 @@
         },
         "result": "pass",
         "evidence": "Second reading, of the diff from 39d47e390e: only the three text files changed. Item 3 now introduces one twisted deformation per level with a level-dependent map R -> reals, as global_gluing_smooth does; the uncited remark is gone. Lean unchanged, so the earlier compile and axiom print stand."
+      },
+      {
+        "field_hash": {
+          "md": "0122a01f6dc3",
+          "ts": "f7d77a5042a5",
+          "lean": "632e1c613be1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -23,7 +23,7 @@ connection forms differ by a form with commuting coefficients that act on a weig
 scalars (`kzOpOf_casimirK`), which is the first step of the proof of Toledano Laredo's theorem.
 The ring is arbitrary. `polynomialWeyl` is the action on polynomials.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Proposition 3.3 and
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Proposition 3.3 and
 -- Theorem 3.5.
 -/
 
@@ -100,7 +100,9 @@ lemma splitCasimir_symm (h : MatrixWeyl X D) {i j : ι} (hij : i ≠ j) :
     _ = X q j * (X p i * D p j) * D q i := by rw [h.XX, h.DD]; simp only [mul_assoc]
     _ = X q j * D p j * (X p i * D q i) := by rw [← c2]; simp only [mul_assoc]
 
-/-- **Toledano Laredo, Proposition 3.3.** `K_ij = 2 Ω_ij + x_ii + x_jj` for `i ≠ j`. -/
+/-- **Toledano Laredo, Proposition 3.3.** `K_ij = 2 Ω_ij + x_ii + x_jj` for `i ≠ j`.
+
+Cited result: arxiv-math-0009181v3#proposition:3.3 -/
 theorem casimirK_eq (h : MatrixWeyl X D) {i j : ι} (hij : i ≠ j) :
     casimirK (columnOp X D) i j =
       2 * splitCasimir X D i j + columnOp X D i i + columnOp X D j j := by

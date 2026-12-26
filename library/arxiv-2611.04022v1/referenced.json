@@ -1,0 +1,154 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Hochschild cohomology of Temperley–Lieb algebras: a Kauffman diagram perspective",
+    "version": "v1",
+    "document_number": "arXiv:2611.04022v1",
+    "date": "2026",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-2611.04022v1.pdf",
+    "sha256": "4ea1969b5b37b9e71ad941ff4c9e88631cf6011af772136bda7d7ffaddbcc3b7",
+    "bytes": 555977,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction: from a minimal resolution to diagrammatic operations",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2. Parameters, blocks, and cohomological conventions",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "Part 1. An explicit minimal Anick resolution",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "3. A quadratic Gröbner–Shirshov basis",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "4. The explicit Anick resolution and its contraction",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "5. Parallel paths and the Hochschild cochain spaces",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "6. From chain boundaries to the Hochschild coboundary",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "7. Cocycles, coboundaries, and explicit cohomology classes",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "title": "8. Some examples",
+      "page": 23
+    },
+    {
+      "level": 2,
+      "title": "9. A shuffle coproduct and the cup product",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "title": "10. The ring presentation",
+      "page": 28
+    },
+    {
+      "level": 2,
+      "title": "11. The Gerstenhaber bracket and a deformation representative",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "Part 2. From quiver cohomology to Kauffman diagrams",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "12. Morita transfer and the distinction between cells and operations",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "13. A direct low-degree test from the TL presentation",
+      "page": 33
+    },
+    {
+      "level": 2,
+      "title": "14. Chebyshev polynomials and the central tower",
+      "page": 34
+    },
+    {
+      "level": 2,
+      "title": "15. Partial closure and the Chebyshev transfer identity",
+      "page": 36
+    },
+    {
+      "level": 2,
+      "title": "16. A compatible derivation of the diagram tower",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "title": "17. Relative full twists and a compact braid formula",
+      "page": 39
+    },
+    {
+      "level": 2,
+      "title": "18. The marked-circle two-cocycle",
+      "page": 41
+    },
+    {
+      "level": 2,
+      "title": "19. Nonvanishing on every nonsemisimple block",
+      "page": 42
+    },
+    {
+      "level": 2,
+      "title": "20. The diagrammatic cohomology ring and bracket",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "title": "21. Worked diagrammatic examples",
+      "page": 46
+    },
+    {
+      "level": 2,
+      "title": "22. A worked visual calculus for the diagrammatic generators",
+      "page": 49
+    },
+    {
+      "level": 2,
+      "title": "23. The zero-parameter boundary",
+      "page": 53
+    },
+    {
+      "level": 2,
+      "title": "24. Loop-weight response and an ice-type realization",
+      "page": 54
+    },
+    {
+      "level": 2,
+      "title": "25. Coefficients in an arbitrary bimodule",
+      "page": 58
+    }
+  ]
+}

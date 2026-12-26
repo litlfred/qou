@@ -21,7 +21,7 @@ variable {z : ℂ}
 /-- `sin θ₂ = Im z / ‖1 − z‖`. -/
 theorem sin_tetAngle₂ (hz : 0 < z.im) :
     Real.sin (tetAngle₂ z) = z.im / ‖1 - z‖ := by
-  have h1z : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero hz
+  have h1z : (1 : ℂ) - z ≠ 0 := QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz
   have hn : ‖(1 : ℂ) - z‖ ≠ 0 := norm_ne_zero_iff.mpr h1z
   unfold tetAngle₂
   rw [Complex.sin_arg, one_div, Complex.inv_im, norm_inv]

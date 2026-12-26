@@ -11,7 +11,6 @@ export default definition({
   },
   uses: [
     "rem:bring-embeddable-knots",
-    "rem:chirality-period-pairing",
   ],
   cites: ["kontsevich1995", "bloch2000"],
   tags: [

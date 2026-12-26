@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-rees-dualizing-complex",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:rees-dualizing-complex",
+  "kind": "theorem",
+  "title": "The dualizing complex of a filtered algebra from that of its Rees algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-graded-dualizing-complexes",
+    "papers/quantum-observable-universe/blocks/thm-balanced-dualizing-rigid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rees-dualizing-complex"
+  ],
+  "cites": [
+    "references/yekutieli-zhang1999-auslander-dualizing"
+  ],
+  "tags": [
+    "dualizing-complex",
+    "rees-algebra",
+    "filtration"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.rees_dualizing_complex",
+  "text": "rees-dualizing-complex.md",
+  "leanSource": "rees-dualizing-complex.lean",
+  "provenance": "authored"
+}

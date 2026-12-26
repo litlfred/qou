@@ -14,7 +14,7 @@ export default conjecture({
   label: "conj:q-integer-mass-formula",
   title: "Seven-term atomic mass formula with $q$-integer coefficients",
   lean: {
-    ref: "qou:QOU.Interactions.QIntegerMassFormula",
+    ref: "qou:QOU.Interactions.binding_energy_bw",
     validation: "not_checked",
   },
   uses: [
@@ -32,6 +32,7 @@ export default conjecture({
     "exceptional-divisor",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Lean now links the formula itself, `binding_energy_bw`. The conjecture class `QIntegerMassFormula` (both copies), `IsAMEValue` and `fits_AME_conditional` are in the Recycle Bin (fsh-guts `retired-lean/qou-szd6-2026-12-24`; owner card 2026-12-24, \"Bin three, fix the crystal one\"): the accuracy field held for every q and m_e, which is false, and `IsAMEValue.fits_bound` asserted the claim. The comparison with measured binding energies is not in Lean; it needs a pinned q and a measured table, so it is a comparison, not a theorem." },
     {
       kind: "deprecated",
       date: "2026-11-28",

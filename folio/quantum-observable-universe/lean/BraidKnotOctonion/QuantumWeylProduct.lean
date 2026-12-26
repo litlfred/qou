@@ -21,7 +21,7 @@ leaves the factor `Σ_k c_k E^k ⊗ F^k`, with `E` acting on `M₀ ⊗ ⋯ ⊗ M
 `i` of the operators `e_i` equal to `E` on `M_i` and to `K` on the later modules. They `q`-commute, so
 the `q`-exponential of the sum is the ordered product of the `q`-exponentials (`rSum_colE`). ∎
 
--- Ref: [lusztig1993] 5.3.4; [toledanolaredo2002] Theorem 6.5.
+-- Ref: [lusztig1993] 5.3.4; [toledano-laredo2000] Theorem 6.5.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg

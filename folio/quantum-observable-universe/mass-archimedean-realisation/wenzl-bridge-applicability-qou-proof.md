@@ -5,6 +5,8 @@ trace is this categorical trace, and its weights can be read off from
 Wenzl's formula. Steps 1 and 2 build the trace and compute its parameter,
 Step 3 gives uniqueness, Step 4 the closed form.
 
+The general part of Steps 1–3 is proved in [the ribbon-trace proposition](#prop:wenzl-bridge-ribbon-trace): in any linear ribbon category, a self-braiding with the Hecke relation gives a Hecke action, and the normalised ribbon trace is the unique Markov trace with parameter equal to twist over dimension. What the sketch does not prove is that the aether supplies these hypotheses, in particular that its twist over dimension is $q^3/(q^2+1)$; Step 2 below gives the heuristic computation of that ratio.
+
 *Step 1 (Schur--Weyl setup).* Self-duality of $A$ and rigidity of
 $\mathbf{C}$ give a braided monoidal action of the
 :refterm[braid group]{#braid-group} $B_n$ on $V^{\otimes n}$,

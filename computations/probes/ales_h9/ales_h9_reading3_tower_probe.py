@@ -37,8 +37,8 @@ for _p in ("computations", "computations/hecke", "computations/markov",
            "computations/substrate", "tools/pyhecke/python", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_ROOT / _p))
 
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402  (object arrays of mpf only)
 import sympy as sp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -48,8 +48,8 @@ from markov_weights_symbolic import hooks_and_contents, y_lambda_symbolic  # noq
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 DPS = 60
+_ARB_DPS = DPS + 20
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 T0 = time.time()
 
 Q0 = Q_MP
@@ -67,6 +67,10 @@ LIVE = {
 DIPROTON_WITNESS = _ROOT / "computations/probes/diproton-response-closed-form-probe.witness.json"
 H3_WITNESS = _ROOT / "computations/qbeta/qbeta-cost-minimal-budget-under-reading3.witness.json"
 FORK_WITNESS = _ROOT / "computations/qbeta/qbeta-reading3-scope-fork.witness.json"
+
+
+def _arb_to_mp(a: flint.arb) -> mp.mpf:
+    return mp.mpf(a.mid().str(DPS + 10, radius=False))
 
 
 def log(msg: str) -> None:
@@ -109,40 +113,46 @@ def y_at_pin(n: int) -> dict:
 
 
 class Block:
-    """Hoefsmit seminormal rep of H_n on partition lam at q0, numpy object arrays."""
+    """Hoefsmit seminormal rep of H_n on partition lam at q0, certified flint.arb_mat."""
 
     def __init__(self, lam):
+        flint.ctx.dps = _ARB_DPS
         self.lam = lam
         mats, dim = build_hoefsmit_mpfr(lam, Q0)
         self.dim = dim
-        self.gen = [np.array(M.tolist(), dtype=object) for M in mats]
-        self.eye = np.array(mp.eye(dim).tolist(), dtype=object)
-
-        # sparse column structure of each generator (at most two non-zeros per column)
-        self.cols = [[[(j, G[j, c]) for j in range(dim) if G[j, c] != 0] for c in range(dim)]
-                     for G in self.gen]
+        self.gen = [
+            flint.arb_mat(dim, dim, [flint.arb(mp.nstr(M[r, c], _ARB_DPS)) for r in range(dim) for c in range(dim)])
+            for M in mats
+        ]
+        self.eye = flint.arb_mat(dim, dim, [1 if r == c else 0 for r in range(dim) for c in range(dim)])
+        self._step_cache: dict = {}
 
     def word(self, letters, offset: int = 0):
-        """prod (sigma_{g+offset} + d h) in this block, by sparse right-multiplication."""
-        M = self.eye.copy()
+        """prod (sigma_{g+offset} + d h) in this block, via certified flint.arb_mat."""
+        flint.ctx.dps = _ARB_DPS
+        M = self.eye
         for g, d in letters:
-            cols = self.cols[g + offset]
-            dh = d * H0
-            N = M * dh
-            for c in range(self.dim):
-                for j, v in cols[c]:
-                    N[:, c] = N[:, c] + M[:, j] * v
-            M = N
+            key = (g + offset, d)
+            step = self._step_cache.get(key)
+            if step is None:
+                if d == 0:
+                    step = self.gen[g + offset]
+                else:
+                    dh = flint.arb(mp.nstr(d * H0, _ARB_DPS))
+                    step = self.gen[g + offset] + dh * self.eye
+                self._step_cache[key] = step
+            M = M * step
         return M
 
     @staticmethod
     def tr(M) -> mp.mpf:
-        return mp.fsum(M[i, i] for i in range(M.shape[0]))
+        flint.ctx.dps = _ARB_DPS
+        return _arb_to_mp(M.trace())
 
     @staticmethod
     def tr_prod(A, B) -> mp.mpf:
-        # tr(A B) = sum_ij A_ij B_ji
-        return mp.fsum((A * B.T).ravel().tolist())
+        flint.ctx.dps = _ARB_DPS
+        return _arb_to_mp((A * B).trace())
 
 
 def bond_letters(i: int):
@@ -299,7 +309,7 @@ def main() -> int:
         for nm in opts[types[last]]:
             for lam in SUPPORT[n]:
                 Xc[(nm, lam, "none")] = SLOT[(nm, last, lam)]
-                Xc[(nm, lam, "G3")] = SLOT[(nm, last, lam)].dot(BOND[lam])
+                Xc[(nm, lam, "G3")] = SLOT[(nm, last, lam)] * BOND[lam]
         for pre, Pd in prefix.items():
             for nm in opts[types[last]]:
                 names = list(pre) + [nm]

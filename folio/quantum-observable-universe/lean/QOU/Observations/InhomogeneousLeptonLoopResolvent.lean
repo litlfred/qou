@@ -101,25 +101,28 @@ theorem fig8_21_trace (q : K) (hq : q ≠ 0) :
   unfold fig8Mat21
   rw [inv21_r21b, sq]
   simp [r21a, Matrix.trace_fin_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*(2*q^2 - 3*q*q⁻¹ + 2*q⁻¹^2 - 1)) * (mul_inv_cancel₀ hq)
 
 /-- Exact closed form `τ_{4₁}(q) = ((q - q⁻¹)⁴ + 3(q - q⁻¹)² + 1) / (q + q⁻¹)²`. -/
 theorem tauFigureEight_closed_form (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tauFigureEight q = ((q - q⁻¹) ^ 4 + 3 * (q - q⁻¹) ^ 2 + 1) / (q + q⁻¹) ^ 2 := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
   unfold tauFigureEight tauD3 y3 y21
   rw [fig8_21_trace q hq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3*q⁻¹*(q + q⁻¹)⁻¹^2 + 2*q^2*q⁻¹^2*(q + q⁻¹)⁻¹^2 + q^2*(q + q⁻¹)⁻¹^2
+      + q*q⁻¹^3*(q + q⁻¹)⁻¹^2 + 2*q*q⁻¹*(q + q⁻¹)⁻¹^2 - q*q⁻¹ + q⁻¹^2*(q + q⁻¹)⁻¹^2 + 4*(q
+      + q⁻¹)⁻¹^2 - 1) * (mul_inv_cancel₀ hq) + (-q^2*q⁻¹^2*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹
+      + 1)) * (mul_inv_cancel₀ hs)
 
 /-- **Amphichiral bar-invariance of `τ_{4₁}(q)`:** `τ_{4₁}(q⁻¹) = τ_{4₁}(q)`. -/
 theorem tauFigureEight_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tauFigureEight q⁻¹ = tauFigureEight q := by
   have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
   have hqi2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q ^ 2 * h - (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
   rw [tauFigureEight_closed_form q⁻¹ hqi hqi2, tauFigureEight_closed_form q hq hq2, inv_inv]
   ring
 
@@ -131,7 +134,8 @@ theorem tauElectron_at_one (h2 : (2 : K) ≠ 0) :
   rw [tau_electron 1 one_ne_zero h12]
   have he : (1 : K) ^ 3 * (1 ^ 4 + 1) / (1 ^ 2 + 1) ^ 2 = 2 / (2 * 2) := by norm_num
   rw [he]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2⁻¹) * (mul_inv_cancel₀ h2)
 
 /-- Classical `q = 1` value of the figure-eight trace: `τ_{4₁}(1) = 1/4`. -/
 theorem tauFigureEight_at_one (h2 : (2 : K) ≠ 0) :
@@ -148,8 +152,9 @@ theorem homogeneous_trace_ratio_at_one (h2 : (2 : K) ≠ 0) :
   have h4 : (4 : K) ≠ 0 := by
     have e : (4 : K) = 2 * 2 := by norm_num
     rw [e]; exact mul_ne_zero h2 h2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*2⁻¹*4⁻¹ + 2⁻¹ - 2*4⁻¹) * (mul_inv_cancel₀ h2)
+      + (2*2⁻¹^2) * (mul_inv_cancel₀ h4)
 
 /-- **Generic-field polynomial obstruction to `R(q) = τ_e(q) / ℏ_q² = 1`:**
 equality at `q ∉ {0, 1}` with `q² + 1 ≠ 0` forces `q⁵(q⁴ + 1) - (q - 1)²(q² + 1)² = 0`. -/
@@ -160,11 +165,13 @@ theorem unit_ratio_eq_one_poly_obstruction (q : K) (hq : q ≠ 0) (hq1 : q ≠ 1
   unfold tauElectron at heq
   rw [tau_electron q hq hq2] at heq
   unfold hbarQ QStep.stepBwd at heq
-  have hsub : 1 - q⁻¹ = (q - 1) / q := by field_simp
+  have hsub : 1 - q⁻¹ = (q - 1) / q := by rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hq
   rw [hsub] at heq
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  field_simp at heq
-  linear_combination heq
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow] at heq
+  linear_combination (q - 1) ^ 2 * (q ^ 2 + 1) ^ 2 * heq
+    - q ^ 5 * (q ^ 4 + 1) * (((q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ + 1) * ((q - 1) * (q - 1)⁻¹) ^ 2 *
+      mul_inv_cancel₀ hq2 + ((q - 1) * (q - 1)⁻¹ + 1) * mul_inv_cancel₀ hq1')
 
 end HomogeneousObstruction
 
@@ -184,9 +191,10 @@ theorem unit_ratio_gt_six {q : K} (hq : 1 < q) :
   have hterm2 : 0 < q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by positivity
   have hterm1_eq : q ^ 3 / (2 * hbarQ q ^ 2) = q ^ 5 / (2 * (q - 1) ^ 2) := by
     unfold hbarQ QStep.stepBwd
-    have he : 1 - q⁻¹ = (q - 1) / q := by field_simp
+    have he : 1 - q⁻¹ = (q - 1) / q := by rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hq0.ne'
     rw [he]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   rw [hterm1_eq]
   have hden : 0 < 2 * (q - 1) ^ 2 := by positivity
   have hterm1 : 6 < q ^ 5 / (2 * (q - 1) ^ 2) := by
@@ -215,7 +223,7 @@ theorem tauFigureEight_pos {q : K} (hq : q ≠ 0) :
   rw [tauFigureEight_closed_form q hq hq2_pos.ne']
   have hnum : 0 < (q - q⁻¹) ^ 4 + 3 * (q - q⁻¹) ^ 2 + 1 := by positivity
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2_pos.ne'; field_simp at h; linear_combination h
+    intro h; apply hq2_pos.ne'; linear_combination q * h - mul_inv_cancel₀ hq
   have hden : 0 < (q + q⁻¹) ^ 2 := sq_pos_of_ne_zero hs
   exact div_pos hnum hden
 
@@ -279,8 +287,9 @@ theorem hbar_sq_mul_eval_sub_vol (R : InhomogeneousLoopResolvent ι K) (X : ι)
   have hinv : hbarInvSq q = (hbarQ q ^ 2)⁻¹ := rfl
   unfold eval singPart
   rw [hinv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((R.vol X)*((hbarQ q)*(hbarQ q)⁻¹ + 1)*((hbarQ q)^2*(R.cTwo X)
+      + (hbarQ q)*(R.cTors X) + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hh2))
 
 /-- **Joint Lepton Ratio Decomposition:** when `Vol(e) = 0` and `W_alg(e; q) ≠ 0`,
 `W(μ; q) / W(e; q)` splits into the regular ratio `W_alg(μ; q) / W_alg(e; q)` plus the
@@ -293,7 +302,8 @@ theorem carrier_ratio_decomp (R : InhomogeneousLoopResolvent ι K) {e mu : ι} {
           (1 + R.cTors mu * hbarQ q + R.cTwo mu * hbarQ q ^ 2)) := by
   rw [R.eval_eq_wAlg_of_vol_zero hve q]
   unfold eval singPart
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **Symmetric-Channel / Electron-Normalized Resolvent (`W_alg(e; q) = 1`):** when the regular
 branch is normalized by the `(3)` symmetric electron reference (`Ŵ_alg(X; q) = τ_X(q) / τ_e(q)` so
@@ -307,8 +317,9 @@ theorem carrier_ratio_of_electron_unit_alg (R : InhomogeneousLoopResolvent ι K)
   have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
   have hinv : hbarInvSq q = (hbarQ q ^ 2)⁻¹ := rfl
   rw [R.carrier_ratio_decomp hve (by rw [hwe]; exact one_ne_zero), hwe, hinv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((R.vol mu)*((hbarQ q)*(R.cTwo mu)*(hbarQ q)⁻¹ + (R.cTors mu)*(hbarQ q)⁻¹
+      + (R.cTwo mu))) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hh2))
 
 end InhomogeneousLoopResolvent
 
@@ -331,7 +342,7 @@ theorem half_div_tauElectron_lt_one {q : K} (hq : 1 < q) :
     unfold tauElectron
     rw [tau_electron_eq_framing_mul_y3 q hq0.ne', y3_split q hq0.ne' hq2 two_ne_zero]
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq0.ne'
   have hrem_nonneg : 0 ≤ (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) := by
     have hnum : 0 ≤ (q - q⁻¹) ^ 2 := sq_nonneg _
     have hden : 0 < 2 * (q + q⁻¹) ^ 2 := mul_pos two_pos (sq_pos_of_ne_zero hs)
@@ -360,9 +371,8 @@ def wCoord (m : K) : K := m + m⁻¹ - 2
 
 theorem wCoord_eq_mul_hbar_sq (m : K) (hm : m ≠ 0) :
     wCoord m = m * hbarQ m ^ 2 := by
-  unfold wCoord hbarQ
-  field_simp
-  ring
+  unfold wCoord hbarQ QStep.stepBwd
+  linear_combination (2 - m⁻¹) * mul_inv_cancel₀ hm
 
 theorem wCoord_bar_inv (m : K) : wCoord m⁻¹ = wCoord m := by
   unfold wCoord
@@ -401,7 +411,9 @@ theorem reidemeisterDisc41_at_one (h3 : (3 : K) ≠ 0) :
   unfold reidemeisterTorsionSq41
   rw [hd]
   have hm3 : (-3 : K) ≠ 0 := neg_ne_zero.mpr h3
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*(3*3⁻¹*(-3)⁻¹ + 3⁻¹ + (-3)⁻¹)) * (mul_inv_cancel₀ h3)
+      + (-12*3⁻¹^2) * (mul_inv_cancel₀ hm3)
 
 /-- **Riley–Murakami `4₁` Longitude Unit-Norm Identity (`[murakami-h2011]` §4.1):**
 over any field (`char K ≠ 2`, `m ≠ 0`),
@@ -414,8 +426,9 @@ theorem riley_longitude_unit_norm_identity (m : K) (hm : m ≠ 0) (h2 : (2 : K) 
     have e : (4 : K) = 2 * 2 := by norm_num
     rw [e]; exact mul_ne_zero h2 h2
   unfold reidemeisterDisc41
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (m*m⁻¹ - 4*m*4⁻¹ - 4*m⁻¹*4⁻¹ - 4*4⁻¹ + 1) * (mul_inv_cancel₀ hm)
+      + (m^2*m⁻¹^2) * (mul_inv_cancel₀ h4)
 
 end MurakamiReidemeisterTorsion
 
@@ -430,7 +443,9 @@ theorem wCoord_in_cone_of_le_three_halves {m : K} (hm1 : 1 < m) (hm32 : m ≤ 3 
   have hm0 : 0 < m := by linarith
   have hsub : 0 < m - 1 := sub_pos.mpr hm1
   have hw_eq : wCoord m = (m - 1) ^ 2 / m := by
-    unfold wCoord; field_simp; ring
+    unfold wCoord
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2 - m) * (mul_inv_cancel₀ hm0.ne')
   rw [hw_eq]
   refine ⟨by positivity, ?_⟩
   rw [div_lt_one hm0]
@@ -457,8 +472,8 @@ theorem reidemeisterTorsionAbsSq_excess_pos {m : K} (hw0 : 0 < wCoord m) (hw1 : 
     have hd_ne : 3 - 2 * wCoord m - wCoord m ^ 2 ≠ 0 := hden.ne'
     have hneg_eq : -(wCoord m ^ 2 + 2 * wCoord m - 3) = 3 - 2 * wCoord m - wCoord m ^ 2 := by ring
     rw [hneg_eq]
-    field_simp
-    ring
+    simp only [div_eq_mul_inv]
+    linear_combination mul_inv_cancel₀ hd_ne
   rw [hexcess]
   positivity
 
@@ -483,8 +498,9 @@ theorem differential_two_term_ratio_shift (me0 mmu0 ε se smu : K)
     (hme0 : me0 ≠ 0) (hden : 1 + ε * se ≠ 0) :
     (mmu0 * (1 + ε * smu)) / (me0 * (1 + ε * se)) - mmu0 / me0 =
       (mmu0 / me0) * (ε * (smu - se) / (1 + ε * se)) := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-mmu0*me0⁻¹*(ε*se*(1 + ε * se)⁻¹ + (1
+      + ε * se)⁻¹ - 1)) * (mul_inv_cancel₀ hme0) + (me0*mmu0*me0⁻¹^2) * (mul_inv_cancel₀ hden)
 
 /-- **Satellite zero-volume pattern identity (`T(2,7) ⋈ 4₁`):** under simplicial volume additivity
 `volSat = volPattern + volCompanion`, any zero-volume torus pattern (`volPattern = 0`) leaves both

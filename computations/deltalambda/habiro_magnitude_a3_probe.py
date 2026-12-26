@@ -1,3 +1,9 @@
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
 import mpmath as mp
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
@@ -28,7 +34,7 @@ print(f"q0 > 1: {q0 > 1}")
 
 # Targets
 mu3 = mp.mpf('0.4708')     # AdditiveResidualSimplex #4320
-c3  = mp.mpf('0.297')      # BorromeanMagnitudeLift #4364 (H9 lift)
+c3  = mp.mpf(c3_cluster_mev_str())      # BorromeanMagnitudeLift #4364 (H9 lift)
 rstar = mu3/c3
 print(f"\nmu3 = {mu3}, c3 = {c3}")
 print(f"r* = mu3/c3 = {rstar}")

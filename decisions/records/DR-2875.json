@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2875",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
+  "decides": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
+  "statement": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of dim_q(λ)²/[n]_q!, and its output is recomputed; the old output is history.",
+  "topics": [
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:close-mass-gaps-thread",
+      "name": "Close mass, binding and spectra gaps thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Use the paper's weights",
+      "chosen": true
+    },
+    {
+      "label": "Keep it and label it",
+      "chosen": false
+    },
+    {
+      "label": "Retire the script",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1997",
+      "url": "https://github.com/litlfred/qou/blob/c1edfed09/docs/coordination/owner-rulings.md#L1997",
+      "quote": "Use the paper's weights"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9N3LEZUbJ21buFMD7fLPGd"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-gl58"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
+  "createdAt": "2026-12-24",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1997",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "close-mass-gaps-thread",
+        "displayName": "Close mass, binding and spectra gaps thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

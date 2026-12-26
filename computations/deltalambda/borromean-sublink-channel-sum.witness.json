@@ -2,7 +2,7 @@
   "schema": "witness/v1",
   "name": "borromean-sublink-channel-sum",
   "description": "A=3 magnitude ROUTE 3: multi-sub-link channel sum. Brunnian sub-link triviality collapses every 2-sub-link deficit to 0; both channel closures = the single 3-body Borromean deficit c\u2083 (factor 1); r*\u22481.585 NOT supplied.",
-  "created": "2026-12-22T21:12:04.789924+00:00",
+  "created": "2026-12-25T15:26:13.436173+00:00",
   "parameters": {
     "borromean_band_word": [
       [
@@ -28,8 +28,8 @@
     ],
     "free_parameters": 0,
     "mu3_MeV": 0.4707689631,
-    "c3_lifted_MeV": 0.297,
-    "r_star": 1.585080683838384
+    "c3_lifted_MeV": 0.19152882449155126,
+    "r_star": 2.4579535970616613
   },
   "results": {
     "pairwise_sublinks_all_freely_trivial_unlink": true,
@@ -83,20 +83,20 @@
     "additive_closure_eq_single_triple_deficit": true,
     "multiplicative_closure_eq_single_triple_deficit": true,
     "magnitude_factor_supplied": 1,
-    "r_star_needed": 1.585080683838384,
+    "r_star_needed": 2.4579535970616613,
     "closes": false,
     "verdict": "WALL(scope-b)-brunnian-sublink-triviality"
   },
   "lean": "QOU.MassTheory.BorromeanSubLinkChannelSum (brunnian_channelClosureMul_eq_triple, brunnian_channel_no_magnitude, borromean_channel_ne_r_star) \u2014 sorry-free, lean-direct exit 0",
   "invariant_cited": "Brunnian sub-link triviality: every proper 2-sub-link of the Borromean rings is the unlink \u21d2 its trace deficit against the unlink baseline is exactly 0.",
   "anti_fit": "\u03bc\u2083/c\u2083 reported as target context only; no free parameter tuned; nothing wired.",
-  "wall_seconds": "0.86",
+  "wall_seconds": "0.77",
   "scriptFile": "borromean_sublink_channel_sum_probe.py",
-  "scriptHash": "064a6f2fc04a",
+  "scriptHash": "34e97666bd33",
   "scriptCommitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
-  "commitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
+  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
   "engine": "python",
-  "computedAt": "2026-12-22T21:12:04.809969+00:00",
+  "computedAt": "2026-12-25T15:26:14.092609+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

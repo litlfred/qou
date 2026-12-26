@@ -11,8 +11,7 @@ or in the disjoint union of the constituents, so collecting the branches of
 the first kind gives a single coefficient $Q(q) \in \mathbb{Z}[q^{\pm1}]$
 in front of $\mathcal{L}_{\mathrm{Hopf}}$.
 
-*Torus-knot constituents.* A torus knot has a Seifert-fibred complement and hyperbolic
-volume $0$, so for torus-knot constituents only the linking term remains,
+*Torus-knot constituents.* A torus knot has [volume $0$](#prop:torus-link-simplicial-volume-zero), so for torus-knot constituents only the linking term remains,
 $\mathfrak{m}(H) = Q(q)\,\mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}})$.
 
 *Why (L) is restricted to the terminal resolution.* Hypothesis (L) cannot

@@ -128,7 +128,10 @@ def _emit_witness() -> None:
         for nm, computed, src in asserts:
             w.add_assertion(nm, computed=computed, expected=1, source=src)
 
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "hyperbolic knot volumes from knot_volumes (Vol(4_1), Vol(6_2), Vol(L6a4)); no q0 dependence",
+        })
         print(f"  Witness: {out.name}")
 
 

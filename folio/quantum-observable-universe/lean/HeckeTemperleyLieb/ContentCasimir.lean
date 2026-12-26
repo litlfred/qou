@@ -31,7 +31,7 @@ assumed.
 ## What is NOT proved, and why it matters
 
 1. **That every `V_λ` has such a weight vector** with `a_k² = q^{2 c_k}` is the seminormal form
-   ([ram1997] Thm 4.1).  The theorem below takes the weight vector as a hypothesis.  *Update
+   ([ram1997] (3.20), Theorem 3.22).  The theorem below takes the weight vector as a hypothesis.  *Update
    2026-11-16:* that hypothesis is now discharged for every shape.  `QJucysMurphyEigen.seminormalRep_qJM`
    proves Ram 4.1 on every seminormal block, and `SeminormalContentCasimir` combines it with this file:
    `seminormalRep_contentCasimir` (every `ρ_λ`) and `heckeWedderburn_contentCasimir` (every Wedderburn
@@ -46,7 +46,7 @@ assumed.
 
 Everything is over a generic `[CommRing K]` (AGENTS.md §7c); `qi` is the inverse of `q` by hypothesis.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974].
 -/
 
 namespace QOU.SchurWeyl

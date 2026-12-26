@@ -724,7 +724,7 @@ pub fn reduce_basis_to_minimal_length(x: &HeckeElement) -> HeckeElement {
 /// **non-increasing** in length — i.e. one may need to move *sideways*
 /// through equal-length "cyclic shifts" before a length drop opens up.
 ///
-/// [`find_length_decreasing_path`] does a BFS over the equal-length
+/// `find_length_decreasing_path` does a BFS over the equal-length
 /// cyclic-shift class of a stalled element and returns the simple-
 /// reflection sequence that drives it strictly shorter; this function
 /// applies that sequence as exact Hecke conjugations (each preserving

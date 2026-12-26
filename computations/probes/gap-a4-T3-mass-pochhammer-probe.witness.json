@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T15:43:51.470885+00:00",
-  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-24T01:42:34.669393+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "P4_control_proton_ratio_is_one",
@@ -17,8 +17,8 @@
   "durationMs": 11,
   "computation": "gap-a4-T3-mass-pochhammer-probe",
   "scriptFile": "gap_a4_T3_mass_pochhammer_probe.py",
-  "scriptHash": "2694d807537b",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "372843a652bf",
+  "scriptCommitSha": "867a39d5f980c7e9275f6d63f253ffb2dd6989f5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,11 +30,9 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.4.1",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -46,7 +44,7 @@
   "auditOnly": "docs/audits/2026-06-05-gap-a4-T3-path-b-lambda-formulation-scope.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "lambda_emp_proton_anchor": "2.459952271703790360624822814671814632684225882778770728478379013926136"
+    "lambda_emp_proton_anchor": "2.459952271703790360624822814671814632684225882777637028528907822959084"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -57,7 +55,7 @@
         "Z": 1,
         "N": 0,
         "A": 1,
-        "lambda_emp_K": "2.459952271703790360624822814671814632684225882778770728478379013926136",
+        "lambda_emp_K": "2.459952271703790360624822814671814632684225882777637028528907822959084",
         "target_ratio_lambda_K_over_lambda_p": "1.0",
         "P1_q_factorial_ratio": "1.0",
         "P2_q_pochhammer_sq_ratio": "1.0",
@@ -69,7 +67,7 @@
         "Z": 0,
         "N": 1,
         "A": 1,
-        "lambda_emp_K": "2.463343117794049367940140423052274718225091184076046292819661447346215",
+        "lambda_emp_K": "2.463343117794049367940140423052274718225091184074911030156114292342324",
         "target_ratio_lambda_K_over_lambda_p": "1.001378419463362380409414668652636103810785397199811918527697859541775",
         "P1_q_factorial_ratio": "1.0",
         "P2_q_pochhammer_sq_ratio": "1.0",
@@ -81,73 +79,73 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "lambda_emp_K": "2.820430155820554641757885612483668831750655506094645984395190722144577",
-        "target_ratio_lambda_K_over_lambda_p": "1.146538568354862137593542409631191737479925817991559319119597344947526",
+        "lambda_emp_K": "1.581772621237939857165541272885356708541484116693058536217257670055182",
+        "target_ratio_lambda_K_over_lambda_p": "0.6430094760100310849320796197466473233693230112732626187581597359271995",
         "P1_q_factorial_ratio": "137.0522819139878862903766557565279848903160840018459683700608527091275",
         "P2_q_pochhammer_sq_ratio": "0.09529411067461232260488244064871828239624042720985192417162365477133445",
         "P3_trM_ratio": "0.2414770073498615593522894855502357044159661085728048646609923805648969",
-        "P4_A_phase4_ratio": "28.04844217170543370039322926101445436005419724856079578102721399040763"
+        "P4_A_phase4_ratio": "50.01267000243960149261237779699590359896256761219233600065712308714024"
       },
       {
         "label": "T",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "lambda_emp_K": "4.223880998653494504664239373742989949782916932530807237603884561359612",
-        "target_ratio_lambda_K_over_lambda_p": "1.717058110126660078651753869767108732993489436251960607633290903221994",
+        "lambda_emp_K": "1.548526781088401898991376519876383583692549617461404817892705289674457",
+        "target_ratio_lambda_K_over_lambda_p": "0.6294946446322208484972150606547622720396806850662389373411263225410524",
         "P1_q_factorial_ratio": "96887.24881903065404868487270804221685338683940041360971641265017432",
         "P2_q_pochhammer_sq_ratio": "0.4551743851260654146217319783371106474716932907419128371030416690557053",
         "P3_trM_ratio": "0.04630975220402463515424128584906912973414024277815700985279678898229749",
-        "P4_A_phase4_ratio": "451.2235263526058889729801212120426967490378846857270653903812851326229"
+        "P4_A_phase4_ratio": "1230.792067907666364729119311328942903666591361063271878613905791946928"
       },
       {
         "label": "3He",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "lambda_emp_K": "4.297764100977431436452241046556585013037635485459620457829706242409226",
-        "target_ratio_lambda_K_over_lambda_p": "1.747092474278272122595594023192563342815576195940457156376181118303348",
+        "lambda_emp_K": "1.610899906346936334661513281174953811931154293173325303947561283584517",
+        "target_ratio_lambda_K_over_lambda_p": "0.6548500655385517318766495298318911931841184137252404686521065885329534",
         "P1_q_factorial_ratio": "96887.24881903065404868487270804221685338683940041360971641265017432",
         "P2_q_pochhammer_sq_ratio": "0.4551743851260654146217319783371106474716932907419128371030416690557053",
         "P3_trM_ratio": "0.09310918345544888678545283949267090148213875019330253797284684625822642",
-        "P4_A_phase4_ratio": "255.3297539925023966745435342199985342857311641885330120676385195591748"
+        "P4_A_phase4_ratio": "681.2012629070463975096519676309476345254108035559070009268331333650189"
       },
       {
         "label": "4He",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "lambda_emp_K": "5.704118102093248283964836810228642946934611083846858216774139969607391",
-        "target_ratio_lambda_K_over_lambda_p": "2.31879218459084676125312679125814305671887544685318378475036989494189",
+        "lambda_emp_K": "1.571717320001546601781816782288214634047682237226832289715416442495102",
+        "target_ratio_lambda_K_over_lambda_p": "0.6389218758756476476157640232116296161525990107527058011890926363143565",
         "P1_q_factorial_ratio": "239972044.8022786866370627364750649843990595485290578835339030467272748",
         "P2_q_pochhammer_sq_ratio": "44.42810650082511754636428626207289556731152984538854365092728541939392",
         "P3_trM_ratio": "0.01785620610865740963249108797286940014868519007194392405804841352779652",
-        "P4_A_phase4_ratio": "4107.564736535066701370498867577189642036189671444011803001420812654707"
+        "P4_A_phase4_ratio": "14907.28267164893395848004278071989599720476683482310605129607372985229"
       }
     ],
     "candidate_verdicts": [
       {
         "code": "P1",
-        "worst_rel_err": "103490103.2003563583464854257491673850571902553637877564868363259576518",
+        "worst_rel_err": "375589024.6119264031923815989201295523768203511064367818476879038359193",
         "verdict": "REFUTED"
       },
       {
         "code": "P2",
-        "worst_rel_err": "18.16002080568703577611402549349027052953191129158537083333430349517444",
+        "worst_rel_err": "68.53605468577208259818438203435778116552149411685856355553386231189925",
         "verdict": "REFUTED"
       },
       {
         "code": "P3",
-        "worst_rel_err": "0.9922993504000410647594238377728095228531868690116724882518267439299022",
+        "worst_rel_err": "0.9720525986308023443921378051791994756321279986634606179737116306805642",
         "verdict": "REFUTED"
       },
       {
         "code": "P4",
-        "worst_rel_err": "1770.424262955177535995276147875679866556030025148218005817703594113394",
+        "worst_rel_err": "23330.93342490954992052882679897536898390852473457103904774531514385573",
         "verdict": "REFUTED"
       }
     ],
-    "synthesis_verdict": "None of the four bar-symmetric q-Pochhammer candidates matches the light-series λ ratios within 5 %.  Worst rel_errs: P1: +10349010320.04%, P2: +1816.00%, P3: +99.23%, P4: +177042.43%.  T3 closes NEGATIVE for the Habiro-Pochhammer layer — the restricted bar-symmetric space (per I1) is empty for the natural depth-3A candidates.  Per the scope §7 honest-outcome alternative, this points firmly to the τ-image Dirac/SW PDE direction (the same direction PR #1871's workplan §4.A L3 names as load-bearing).  The mass-side and binding-side GAP-A-4 closure converges on the τ-image Dirac/SW PDE as the framework's last open derivation question.",
+    "synthesis_verdict": "None of the four bar-symmetric q-Pochhammer candidates matches the light-series λ ratios within 5 %.  Worst rel_errs: P1: +37558902461.19%, P2: +6853.61%, P3: +97.21%, P4: +2333093.34%.  T3 closes NEGATIVE for the Habiro-Pochhammer layer — the restricted bar-symmetric space (per I1) is empty for the natural depth-3A candidates.  Per the scope §7 honest-outcome alternative, this points firmly to the τ-image Dirac/SW PDE direction (the same direction PR #1871's workplan §4.A L3 names as load-bearing).  The mass-side and binding-side GAP-A-4 closure converges on the τ-image Dirac/SW PDE as the framework's last open derivation question.",
     "upstream_witness_hashes": [
       {
         "path": "chi-proton-h3-at-q0-50dps.witness.json",
@@ -175,19 +173,19 @@
       },
       {
         "path": "chi-tritium-h9-at-q0-50dps.witness.json",
-        "sha256": "7efd4177d864955a38356a8bcba109d1c4cd94aab16d7d808ff81bfa99d2b946",
-        "size_bytes": 11249,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:45:52.126191+00:00"
+        "sha256": "232026401673de376d34fa68cb98094bdfa20f3023b3abe5688baa8f45242224",
+        "size_bytes": 11355,
+        "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
+        "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
+        "computedAt": "2026-12-23T02:36:22.494926+00:00"
       },
       {
         "path": "chi-helium-3-h9-at-q0-50dps.witness.json",
-        "sha256": "fe9c3301094f6f32f12cd56be3c82e911a15c45dc92504e3373a69ca76d9023c",
-        "size_bytes": 11256,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:45:53.159090+00:00"
+        "sha256": "eaaecd783c8168d991f392280c79b0401a5a983cb108396798c532efe8cb35d1",
+        "size_bytes": 11362,
+        "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
+        "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
+        "computedAt": "2026-12-23T02:36:22.604163+00:00"
       },
       {
         "path": "chi-helium-4-h12-at-q0-50dps.witness.json",

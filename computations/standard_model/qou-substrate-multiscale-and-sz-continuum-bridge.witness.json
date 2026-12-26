@@ -1,0 +1,213 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:50.708933+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_stage_t2_wave10_substrate_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge (10 exact SymPy checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "2.561834899e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent flint.arb vs mpmath (workdps=110) cross-check across all 4 Wave-10 pillars"
+    },
+    {
+      "name": "certified_flint_arb_rel_ball_radius_below_1e_minus_95",
+      "computed": "2.6110475425019435857e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous relative interval ball radius across all tracked 110-dps flint.arb quantities"
+    },
+    {
+      "name": "all_nine_wave10_substrate_identity_residuals_below_1e_minus_84",
+      "computed": "9.3173077294663825276e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge Theorems 1-3 exact algebraic closures"
+    },
+    {
+      "name": "tsz_crossover_strictly_bracketed_3_lt_x0_lt_4_with_rj_decrement_and_wien_increment",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.tsz_crossover_bracket_and_wien_increment"
+    },
+    {
+      "name": "planck_hubble_geometric_mean_and_44_decade_span_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.dirac_eddington_dicke_and_multiscale_closure"
+    },
+    {
+      "name": "dirac_large_number_and_degenerate_baryon_hierarchy_ordered",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.chandrasekhar_dirac_exponent_lock"
+    },
+    {
+      "name": "cloudy_bag_cavity_energy_and_virial_bag_scale_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.cloudy_bag_virial_pressure_balance"
+    },
+    {
+      "name": "cloudy_bag_isoscalar_sum_rule_and_strict_neutron_negativity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.cloudy_bag_cavity_scaling_and_pion_cloud_bounds"
+    },
+    {
+      "name": "cloudy_bag_axial_dipole_lock_matches_upstream_to_1e_minus_8",
+      "computed": "6.01057855788e-10",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "Exact dipole lock r_A^2 * M_A^2 = 12 * (hbar c)^2 (up to CODATA hbar*c rounding in upstream witness)"
+    },
+    {
+      "name": "cloudy_bag_axial_radius_strictly_below_proton_charge_radius",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge axial-to-charge radius monotonicity"
+    },
+    {
+      "name": "qou_three_calibration_overdetermination_surplus_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateMultiscaleAndSZContinuumBridge.qou_parameter_economy_overdetermination"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 23,
+  "computation": "qou-substrate-multiscale-and-sz-continuum-bridge",
+  "scriptFile": "qou_substrate_multiscale_and_sz_continuum_bridge_probe.py",
+  "scriptHash": "6062801056bb",
+  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_multiscale_and_sz_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_multiscale_and_sz_continuum_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 Wave 10: First-principles QOU discrete-substrate derivation of thermal SZ y-distortion & crossover bracket x_0 in (3, 4), Dirac-Salpeter large numbers & 44-decade multiscale closure, Cloudy-Bag Dirac cavity virial/isoscalar scaling, and QOU 3-input parameter-economy overdetermination at 110/85-dps flint.arb + mpmath",
+  "data": {
+    "policy": {
+      "f_gap_drained": "F29 Wave 10 (thermal SZ radiative-transfer, multiscale dimensional closure, Cloudy-Bag cavity scaling & 3-input parameter economy)",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "output_dps": 85,
+      "uses_external_continuum_axioms": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateMultiscaleAndSZContinuumBridge.lean",
+      "max_arb_rel_radius": "2.61104754250e-106",
+      "flint_vs_mpmath_max_rel_err": "2.561834899e-100"
+    },
+    "symbolic_verification": {
+      "tsz_rj_wien_and_pade_defect": 0,
+      "compton_diffusion_number_and_4y_defect": 0,
+      "mu_vs_y_equal_energy_lock_defect": 0,
+      "bohr_electron_and_dirac_n1_defect": 0,
+      "dirac_product_and_cosmic_baryon_defect": 0,
+      "dicke_salpeter_constant_g_defect": 0,
+      "degenerate_baryon_exponent_lock_defect": 0,
+      "cloudy_bag_virial_balance_defect": 0,
+      "cloudy_bag_isoscalar_sum_rule_defect": 0,
+      "parameter_economy_overdetermination_defect": 0
+    },
+    "pillar1_thermal_sz_and_mu_distortion_85dps": {
+      "x0_crossover_null": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+      "nu0_crossover_GHz": "217.5058047819764005594278910844973758597068718910535323835626223325760502617381177041",
+      "g_at_x1_rj_decrement": "-1.83604658626134715122999598978",
+      "g_at_x5_wien_increment": "1.06783654906304231096019900903",
+      "c_mu_exact": "1.400657325539940401659198173640587775485337844182793590503847439827646720674553120265",
+      "mu_over_y_equal_energy": "5.602629302159761606636792694562351101941351376731174362015389759310586882698212481061"
+    },
+    "pillar2_dirac_and_44decade_multiscale_85dps": {
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_G": "5.906149429794320073542998430506924127799498370371563332886640579087225605396298169646e-39",
+      "r_e_m": "2.817940320526822007772358297290240050077943885846921326375355247231083880887875523081e-15",
+      "a_0_m": "5.291772105317017284977277734074948180975935432836753334987744443326405713323289743482e-11",
+      "N_1_ep_force_ratio": "2268661431534237609303545462752820766114.091035007342955836814773750298740290637357645",
+      "N_2_dH_over_re": "48705674316240882623718738139808346855960.15841615664501978095075341569844570269759763",
+      "N_baryon_hubble": "2720604697784408863179671836861431725855373710382238316029220957181969321369281.393137",
+      "N_deg_alphaG_neg_3_2": "2203146383502168350964796538240968243218265740178243826321.035165931936976424482885687",
+      "t_Salpeter_s": "14216396156624746.02131462450017167051410125055329228475562339651204479416073599865366",
+      "l_Pl_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
+      "l_geo_m": "4.709888433371180168018719662707233735102997447776914919141602457802333706064790016292e-5",
+      "d_H_m": "137249683494182835110953026.7062314540059347181008902077151335311572700296735905044510",
+      "decades_ew_to_hubble": "44.23364757968470323991301203887054922996651240907528459931410157626605083006224548043",
+      "decades_planck_to_hubble": "60.92900146364054265258727806472323146368693548907239084351083100083882028130681606759"
+    },
+    "pillar3_cloudy_bag_cavity_scaling_85dps": {
+      "x0_dirac_1s_root": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "R_Bor_fm": "0.7711762399119985066868538364194530171397308195072797996524261553075244781965597020695",
+      "E0_cavity_MeV": "522.7040957307753532658267371923438585135747298955722266354627561387590816254998090215",
+      "B_virial_fourth_root_MeV": "175.012743014180860106588228286",
+      "r2E_n_fm2": "-0.1452868912060335776497167240723425855626721240196737613153108852618657555086331903163",
+      "rE_p_fm": "0.8452842326879767592266951293116386582527397932032076612293834617404695617321723663263",
+      "r2_bag_isoscalar_fm2": "0.5692185428248680599371671097203817999838879237888282787639285130376819292308306044940",
+      "rA_fm": "0.6661137768489166006274767599163449838521322310627097559693271748624038545063403990969",
+      "MA_MeV": "1026.192124035495871763636604884860720728033216531526452245950468544074206375899825842"
+    },
+    "pillar4_parameter_economy_ledger": {
+      "N_cal_qou": 3,
+      "N_ext_sm_gr": 26,
+      "N_obs_scorecard": 160,
+      "dof_surplus_qou": 157,
+      "max_identity_residual": "9.31730772947e-87"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed Planck/COBE/PDG benchmarks strictly for comparison; NEVER in assertions.",
+      "tSZ_null_literature_GHz": "217.5 GHz (Sunyaev & Zel'dovich 1972; Planck 2013)",
+      "CODATA2022_rE_p_fm": "0.84075 +/- 0.00064",
+      "PDG2024_r2E_n_fm2": "-0.1161 +/- 0.0022",
+      "PDG2024_rA_fm": "0.666 +/- 0.014 (M_A = 1026 +/- 21 MeV)"
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses Planck Omega_b h^2 (row F27 External input) in N_baryon; the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

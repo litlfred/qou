@@ -79,7 +79,7 @@ def _assert_dps(where):
     digits cannot produce.
 
     Note what does NOT protect you: every probe here (this one included) carries the comment "pin
-    explicitly (do not rely on an imported side effect)" beside its own `mp.mp.dps = …`. That guards
+    explicitly (do not rely on an imported side effect)" beside its own global dps pin. That guards
     against INHERITING a wrong precision at import time. It does nothing about an import that lands
     LATER and changes it underneath you. The assertion is the part that actually holds.
     """
@@ -213,8 +213,8 @@ def main():
         vals = {}
         for d in (65, 140):
             _WANT_DPS = d
-            mp.mp.dps = d
-            h, t, _n = columns(3, 4)
+            with mp.workdps(d):
+                h, t, _n = columns(3, 4)
             vals[d] = [t[b] for b in sorted(t) if t[b] is not None and b > 0]
         rel = max(abs(a - b) / abs(a) for a, b in zip(vals[65], vals[140]) if a)
         print(f"[dps] A=3 two-row per-dim at dps 65 vs 140: worst |Δ_rel| = {mp.nstr(rel,3)}")
@@ -222,11 +222,12 @@ def main():
               f"the answer at this size.\n")
 
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(args.dps)
     q = base.Q0
 
     # ---- GATE: the sparse kernel vs the dense one, at the sizes where both can run ----
-    print(f"[gate] sparse sector kernel vs #6587's DENSE sector_majorant (mp.dps = {args.dps}, "
+    print(f"[gate] sparse sector kernel vs #6587's DENSE sector_majorant (dps = {args.dps}, "
           f"asserted at every compute entry — see _assert_dps)")
     ok = True
     for Ac in (2, 3):

@@ -55,12 +55,20 @@ import composition_feasibility_a2_probe as cf  # noqa: E402
 import molecular_junction_window_probe as mjw  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 40
-Q = cf.Q
-H = cf.H
-ZD = cf.Z_D
-ONE, ZERO = mp.mpf(1), mp.mpf(0)
-TOL = mp.mpf("1e-25")
+with mp.workdps(max(40, mp.mp.dps)):
+    Q = cf.Q
+    H = cf.H
+    ZD = cf.Z_D
+    ONE, ZERO = mp.mpf(1), mp.mpf(0)
+    TOL = mp.mpf("1e-25")
+
+try:
+    import flint as _flint
+    _HAS_FLINT = hasattr(_flint, "arb") and hasattr(_flint, "arb_mat")
+except Exception:
+    _flint = None
+    _HAS_FLINT = False
+
 T0 = time.time()
 N = 12
 JCUT = 5
@@ -176,13 +184,101 @@ def candidates(max_len=4):
     return out
 
 
+def _mpf_to_arb(val: mp.mpf, dps: int):
+    return _flint.arb(mp.nstr(val, dps + 15))
+
+
+def _arb_to_mpf_checked(val, dps: int):
+    if not val.is_finite():
+        return None
+    rad = val.rad()
+    if rad > 0:
+        tol = _flint.arb(10) ** (-(dps + 6))
+        if rad > tol * max(_flint.arb(1), abs(val.mid())):
+            return None
+    return mp.mpf(val.mid().str(dps + 15, radius=False))
+
+
+def _build_flint_gens(shape, dps: int):
+    cg_all, dim = cols(shape)
+    arb = _flint.arb
+    arb_mat = _flint.arb_mat
+    f_gens = []
+    f_cols = []
+    for cg in cg_all:
+        gm = arb_mat(dim, dim)
+        fc = []
+        for j, col in enumerate(cg):
+            fcol = []
+            for k, v in col:
+                av = _mpf_to_arb(v, dps)
+                gm[k, j] = av
+                fcol.append((k, av))
+            fc.append(fcol)
+        f_gens.append(gm)
+        f_cols.append(fc)
+    eye = arb_mat(dim, dim)
+    for i in range(dim):
+        eye[i, i] = arb(1)
+    return f_gens, f_cols, eye, dim
+
+
+def _word_mat_flint(f_gens, eye, word, dps: int):
+    M = eye
+    for c, d, g in word:
+        fc = _mpf_to_arb(c, dps)
+        op = fc * f_gens[g]
+        if d != 0:
+            op = op + _mpf_to_arb(d, dps) * eye
+        M = M * op
+    return M
+
+
+def _sparse_word_flint(f_cols, dim: int, word, dps: int):
+    """Sparse column-dict matrix of short 3-strand word in flint.arb."""
+    arb = _flint.arb
+    one_a = arb(1)
+    zero_a = arb(0)
+    K = [{j: one_a} for j in range(dim)]
+    for c, d, g in word:
+        fc = _mpf_to_arb(c, dps)
+        fd = _mpf_to_arb(d, dps) if d != 0 else None
+        cg = f_cols[g]
+        new = []
+        for j in range(dim):
+            col = {}
+            for k, v in cg[j]:
+                cv = fc * v
+                for i, w in K[k].items():
+                    col[i] = col.get(i, zero_a) + cv * w
+            if fd is not None:
+                for i, w in K[j].items():
+                    col[i] = col.get(i, zero_a) + fd * w
+            new.append(col)
+        K = new
+    return [(i, j, w) for i, col in enumerate(K) for j, w in col.items()]
+
+
+def _tr_prod_flint(M, k_triples, dps: int):
+    acc = _flint.arb(0)
+    for i, j, w in k_triples:
+        acc += M[i, j] * w
+    return _arb_to_mpf_checked(acc, dps)
+
+
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
         checks.append((name, bool(ok), src))
         log(f"[{'PASS' if ok else 'FAIL'}] {name}")
 
+    dps = mp.mp.dps
     y = {n: cf.load_y(n) for n in (3, 12)}
     shapes = [l for l in mjw.two_row(N) if y[N][l] != 0]
     log(f"n={N}: two-row blocks with y>0: {shapes}")
@@ -218,6 +314,69 @@ def main() -> int:
     log("single-component reduced 3-strand words per length: " + str({L: len(v) for L, v in cand.items()}))
     check("no_single_component_word_of_length_1", len(cand[1]) == 0, "transposition")
 
+    use_flint = _HAS_FLINT
+    f_shape_data = {}
+    k_flint_cache = {}
+    k_mp_cache = {}
+    if use_flint:
+        _flint.ctx.prec = max(256, int(dps * 3.33) + 80)
+        for l in shapes:
+            f_shape_data[l] = _build_flint_gens(l, dps)
+        for L in (2, 3, 4):
+            for name, kw in cand[L]:
+                for s in (4, 5):
+                    kws = shift(kw, s)
+                    for l in shapes:
+                        _, f_cols, _, dim = f_shape_data[l]
+                        k_flint_cache[(name, s, l)] = _sparse_word_flint(f_cols, dim, kws, dps)
+        log("precomputed certified flint sparse candidate operators")
+
+    def get_k_mp(name, s, kws, l):
+        key = (name, s, l)
+        res = k_mp_cache.get(key)
+        if res is None:
+            res = sparse_word(kws, l)
+            k_mp_cache[key] = res
+        return res
+
+    # Cache shared proton/electron/atom flint matrices across all 16 configurations
+    word_flint_cache = {}
+
+    def get_word_flint(key, f_gens, eye, word):
+        res = word_flint_cache.get(key)
+        if res is None:
+            res = _word_mat_flint(f_gens, eye, word, dps)
+            word_flint_cache[key] = res
+        return res
+
+    p_base = proton_block()
+    p_shifted = {0: p_base, 3: shift(p_base, 3), 6: shift(p_base, 6), 9: shift(p_base, 9)}
+
+    def get_atom_flint(elec_name, order, pe_letter, off, l):
+        akey = ("atom", elec_name, order, pe_letter, off, l)
+        res = word_flint_cache.get(akey)
+        if res is not None:
+            return res
+        f_gens, _, eye, _ = f_shape_data[l]
+        if order == "pe":
+            Mp = get_word_flint(("P", off, l), f_gens, eye, p_shifted[off])
+            Me = get_word_flint(("E", elec_name, off + 3, l), f_gens, eye, ELECTRONS[elec_name](off + 3))
+            if pe_letter:
+                Mpe = get_word_flint(("sinv", off + 2, l), f_gens, eye, sinv(off + 2))
+                res = Mp * Mpe * Me
+            else:
+                res = Mp * Me
+        else:
+            Me = get_word_flint(("E", elec_name, off, l), f_gens, eye, ELECTRONS[elec_name](off))
+            Mp = get_word_flint(("P", off + 3, l), f_gens, eye, p_shifted[off + 3])
+            if pe_letter:
+                Mpe = get_word_flint(("sinv", off + 2, l), f_gens, eye, sinv(off + 2))
+                res = Me * Mpe * Mp
+            else:
+                res = Me * Mp
+        word_flint_cache[akey] = res
+        return res
+
     global ELECTRON
     results = {}
     for ELECTRON in ELECTRONS:
@@ -228,16 +387,35 @@ def main() -> int:
                  w1, lab1 = atom("pe", pe_letter)
                  w2, lab2 = atom(atom2, pe_letter)
                  pair = (lab1[-1], lab2[0])
-                 x = w1 + shift(w2, 6)
-                 if cmol:
-                     x += sinv(JCUT) if set(pair) == {"p", "e"} else ([(ONE, ZERO, JCUT)] if pair == ("e", "e") else [])
-                 prefix = {}
+                 c_tail = (sinv(JCUT) if set(pair) == {"p", "e"}
+                           else ([(ONE, ZERO, JCUT)] if pair == ("e", "e") else [])) if cmol else []
+                 x = w1 + shift(w2, 6) + c_tail
+                 prefix_flint = {}
+                 prefix_mp = {}
+                 chi_x = {}
                  for l in shapes:
-                     dim = cols(l)[1]
-                     I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
-                     prefix[l] = right_apply(I, x, l)
+                     val_x = None
+                     if use_flint:
+                         f_gens, _, eye, dim = f_shape_data[l]
+                         M1 = get_atom_flint(ELECTRON, "pe", pe_letter, 0, l)
+                         M2 = get_atom_flint(ELECTRON, atom2, pe_letter, 6, l)
+                         M_f = M1 * M2
+                         if c_tail:
+                             Mc = get_word_flint(("ctail", tuple(c_tail), l), f_gens, eye, c_tail)
+                             M_f = M_f * Mc
+                         tr_a = _flint.arb(0)
+                         for i in range(dim):
+                             tr_a += M_f[i, i]
+                         val_x = _arb_to_mpf_checked(tr_a, dps)
+                         if val_x is not None:
+                             prefix_flint[l] = M_f
+                     if val_x is None:
+                         dim = cols(l)[1]
+                         I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
+                         prefix_mp[l] = right_apply(I, x, l)
+                         val_x = mp.fsum(prefix_mp[l][i][i] for i in range(dim))
+                     chi_x[l] = val_x
                  log(f"{tag}: prefix built (junction pair {pair})")
-                 chi_x = {l: mp.fsum(prefix[l][i][i] for i in range(cols(l)[1])) for l in shapes}
                  tr_x = mp.fsum(y[N][l] * chi_x[l] for l in shapes)
                  r3_x = all(chi_x[l] >= -TOL for l in shapes)
                  rows, feasible_by_len, decreasing_by_len = [], {}, {}
@@ -245,7 +423,18 @@ def main() -> int:
                      for name, kw in cand[L]:
                          for s in (4, 5):
                              kws = shift(kw, s)
-                             chis = {l: tr_prod(prefix[l], sparse_word(kws, l)) for l in shapes}
+                             chis = {}
+                             for l in shapes:
+                                 val = None
+                                 if use_flint and l in prefix_flint:
+                                     val = _tr_prod_flint(prefix_flint[l], k_flint_cache[(name, s, l)], dps)
+                                 if val is None:
+                                     if l not in prefix_mp:
+                                         dim = cols(l)[1]
+                                         I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
+                                         prefix_mp[l] = right_apply(I, x, l)
+                                     val = tr_prod(prefix_mp[l], get_k_mp(name, s, kws, l))
+                                 chis[l] = val
                              tr = mp.fsum(y[N][l] * chis[l] for l in shapes)
                              r3 = all(chis[l] >= -TOL for l in shapes)
                              dec = tr < tr_x - TOL

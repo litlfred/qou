@@ -527,7 +527,7 @@ def kron_only_section():
 
 
 def main():
-    print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  E0 = {mp.nstr(E0, 12)} MeV"
+    print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  Q_beta(n) = {mp.nstr(E0, 12)} MeV (CAL-2 unit; not E0)"
           f"  dps = {mp.mp.dps}\n")
     c1_check()
     c4_graphs()

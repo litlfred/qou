@@ -20,9 +20,11 @@ from mpmath import mp
 
 if str(Path(__file__).resolve().parent.parent) not in _qou_sys.path:
     _qou_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from exact_algebraic import all_roots_mp  # noqa: E402
 
-mp.dps = 80
+set_compute_dps(max(80, mp.dps))
 
 
 def verify_rational_state_integral() -> dict:

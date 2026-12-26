@@ -33,5 +33,12 @@ export default chapter({
         "authors-note-contributions",
       ],
     }),
+    section({
+      title: "Open source, open access, and closed-access references",
+      label: "sec:authors-note-open-access",
+      blocks: [
+        "authors-note-open-access",
+      ],
+    }),
   ],
 });

@@ -109,7 +109,10 @@ def main():
     print()
 
     # Now: the precision ladder from Q_β witness
-    w = record_upstream(HERE / "q-beta-operator-valued-N3.witness.json", _UPSTREAM_RECORDS)
+    _up = HERE / "q-beta-operator-valued-N3.witness.json"
+    if not _up.exists():
+        _up = HERE.parent / "q-beta-operator-valued-N3.witness.json"
+    w = record_upstream(_up, _UPSTREAM_RECORDS)
     Q_A = mpf(w["data"]["Q_A"])
     Q_AME = mpf(w["data"]["Q_AME"])
 
@@ -151,19 +154,19 @@ def main():
         "-> c_k -> Q_N. Habiro sum at M=8 converges (unnormalised; normalisation to Wenzl tr_M is open)."
     )
 
-    wb.add_data("habiro_sum", str(float(habiro_sum)))
-    wb.add_data("tr_M_lean_proved", str(float(tr_M)))
-    wb.add_data("match_ppm", str(float(abs(habiro_sum - tr_M) / abs(tr_M) * 1e6)))
-    wb.add_data("eigenvalue_b_hbar_sq", str(float(eigenvalue)))
+    wb.add_data("habiro_sum", mp.nstr(habiro_sum, 50))
+    wb.add_data("tr_M_lean_proved", mp.nstr(tr_M, 50))
+    wb.add_data("match_ppm", mp.nstr(abs(habiro_sum - tr_M) / abs(tr_M) * mp.mpf(10) ** 6, 50))
+    wb.add_data("eigenvalue_b_hbar_sq", mp.nstr(eigenvalue, 50))
     wb.add_data("b_sq_closed_form", "(h^2+3)/(h^2+4)")
     wb.add_data("c2_proved", "-1")
     wb.add_data("M_terminates", "8")
 
     wb.add_assertion(
         "habiro_sum_finite",
-        computed=float(abs(habiro_sum)),
-        expected=136,
-        tolerance=1,
+        computed=mp.nstr(abs(habiro_sum), 50),
+        expected="136",
+        tolerance="1",
         unit="(unnormalised)",
         source="Habiro M=8 sum converges (normalization differs from Wenzl tr_M)",
     )

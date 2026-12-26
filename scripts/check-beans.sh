@@ -42,125 +42,114 @@ cd "$ROOT"
 
 quiet=0; [ "${1:-}" = "--quiet" ] && quiet=1
 
-bad=0 total=0 advisory=0
-declare -A idfile
+exec python3 - "$quiet" <<'PYEOF'
+import pathlib
+import re
+import sys
 
-for f in beans/defs/*.md; do
-  [ -f "$f" ] || continue
-  total=$((total+1))
+quiet = sys.argv[1] == "1"
+defs_dir = pathlib.Path("beans/defs")
 
-  # Herestring for the same pipefail/SIGPIPE reason as the field checks below.
-  if ! grep -q '^---$' <<<"$(head -1 "$f")"; then
-    # Distinguish shape 2/3 from shape 1 — the fix differs.
-    if grep -qE '^# [A-Za-z0-9-]+$' "$f" && grep -q '^title:' "$f"; then
-      if grep -qn '^---$' "$f"; then
-        echo "⚠ $f"
-        echo "    front-matter fields present but the file does not START with '---'."
-        echo "    → shape 2/3: either the body was prepended above the front-matter,"
-        echo "      or the opening delimiter is missing. Move the block to the top."
-      fi
-    else
-      echo "⚠ $f"
-      echo "    NO front-matter — no id, no status, no title. Invisible to the tracker."
-      echo "    → shape 1: almost certainly a 'cat >>' to a guessed slug. Find the real"
-      echo "      bean (ls beans/defs/ | grep '^<id>'), append this body to it, remove this file."
-    fi
-    bad=$((bad+1)); continue
-  fi
+ID_RE = re.compile(r"^# ([A-Za-z0-9-]+)$", re.M)
+TITLE_LINE_RE = re.compile(r"^title:[ \t]*(.*)$", re.M)
+STATUS_LINE_RE = re.compile(r"^status:[ \t]*(.*)$", re.M)
+DELIM_RE = re.compile(r"^---$", re.M)
+VALID_STATUSES = {"in-progress", "todo", "draft", "completed", "scrapped", ""}
 
-  # Front-matter starts at the top; check it is complete.
-  fm=$(sed -n '2,/^---$/p' "$f")
-  id=$(grep -m1 -oE '^# [A-Za-z0-9-]+$' <<<"$fm" | sed 's/^# //')
-  # HERESTRING, not `printf | grep -q`. Under `set -o pipefail` that pipeline
-  # reports FAILURE on a successful match: `grep -q` exits at the first hit and
-  # closes the pipe, `printf` takes SIGPIPE (141), and pipefail propagates the
-  # rightmost non-zero status. It is intermittent by construction — it fires only
-  # when grep exits before printf has finished writing — which is why it hit
-  # exactly 2 of 3825 bean files and reported `title:`/`status:` missing on two
-  # beans that plainly have both.
-  for field in title status; do
-    grep -q "^$field:" <<<"$fm" || {
-      echo "⚠ $f"; echo "    front-matter missing '$field:'"; bad=$((bad+1)); }
-  done
+bad = 0
+total = 0
+advisory = 0
+idfile: dict[str, str] = {}
 
-  # Shape 5: front-matter READABLE, `title:` present, and EMPTY.
-  #
-  # The four shapes above are all parser failures. This one parses perfectly and
-  # still lands the file in the state this script's header describes — invisible
-  # in `beans list`, unfindable by the corpus-grep checklist's `beans/defs/` path,
-  # and a false match for the exact-title existence check AGENTS.md requires
-  # before every `beans create` (an empty title matches every other empty one).
-  #
-  # Measured 2026-09-07: 5 of 5053 files, dated 2026-06-14 to 2026-08-10, so it
-  # recurs rather than being a single event. In 4 of the 5 the title had been
-  # moved into the body as an H1 and blanked here, so it was recoverable
-  # exactly; a body H1 is NOT the healthy convention (48 of 5053), which is how
-  # they were told apart.
-  title_val=$(grep -m1 '^title:' <<<"$fm" | sed 's/^title:[[:space:]]*//')
-  case "$title_val" in
-    ""|"''"|'""')
-      echo "⚠ $f"
-      echo "    front-matter parses but 'title:' is EMPTY — invisible in \`beans list\`."
-      echo "    → shape 5: check the body for an '# <H1>' holding the real title and"
-      echo "      lift it into 'title:'. If there is none, de-slugify the filename and"
-      echo "      say in the commit that the title is slug-derived, not recovered."
-      bad=$((bad+1)) ;;
-  esac
-  # Shape 6, ADVISORY: `status:` outside the vocabulary beans itself accepts
-  # (`beans update --help`: in-progress, todo, draft, completed, scrapped).
-  #
-  # Measured 2026-09-07: 46 of 5053 — `done` (43) and `open` (3). beans does
-  # NOT normalise them: a `done` bean is absent from `beans list --status
-  # completed` and present only under `--status done`, and the three `open`
-  # ones are absent from `--status todo`. So every status-filtered query misses
-  # them. `session-start-coord-sweep.sh` hand-patches `done` alone
-  # (`case "$status" in completed|done) continue`), which is why they have not
-  # been showing up as active work.
-  #
-  # ADVISORY, NOT BLOCKING, and deliberately so: the obvious repair — rewrite
-  # `done` to `completed` — is WRONG. `done` is not reliably "finished".
-  # `qou-argp` carries `status: done` over a body reading "Everything the
-  # converse zero locus needs is proved EXCEPT ONE NAMED LEMMA" — a live gap.
-  # Bulk-normalising would close it, which AGENTS.md rule 13a forbids outright
-  # ("Don't close beans with open conjectures!!!", owner directive).
-  #
-  # So these need per-bean adjudication by someone who can read the body and
-  # decide, not a sweep. This surfaces them; it does not fail the gate, because
-  # a gate nobody can turn green gets disabled instead of drained.
-  status_val=$(grep -m1 '^status:' <<<"$fm" | sed "s/^status:[[:space:]]*//" | tr -d "'\"")
-  case "$status_val" in
-    in-progress|todo|draft|completed|scrapped|"") ;;
-    *)
-      if [ "$quiet" -eq 0 ]; then
-        echo "· $f"
-        echo "    ADVISORY: status '$status_val' is outside beans' vocabulary"
-        echo "      (in-progress, todo, draft, completed, scrapped), so this bean is"
-        echo "      missed by every \`beans list --status\` query. Read the body before"
-        echo "      changing it — 'done' does NOT reliably mean finished."
-      fi
-      advisory=$((advisory+1)) ;;
-  esac
+for path in sorted(defs_dir.glob("*.md")):
+    if not path.is_file():
+        continue
+    f = f"beans/defs/{path.name}"
+    total += 1
+    txt = path.read_text(errors="replace")
+    lines = txt.splitlines()
 
-  if [ -z "$id" ]; then
-    echo "⚠ $f"; echo "    front-matter has no '# <id>' line"; bad=$((bad+1))
-  elif [ -n "${idfile[$id]:-}" ]; then
-    echo "⚠ $f"
-    echo "    duplicate id '$id' — also claimed by ${idfile[$id]}"
-    echo "    → the two files are NOT necessarily the same bean re-slugged. Read both"
-    echo "      before deleting either; re-issue one under a fresh id if they differ."
-    bad=$((bad+1))
-  else
-    idfile[$id]="$f"
-  fi
-done
+    if not lines or lines[0] != "---":
+        # Distinguish shape 2/3 from shape 1 — the fix differs.
+        if ID_RE.search(txt) and TITLE_LINE_RE.search(txt):
+            if DELIM_RE.search(txt):
+                print(f"⚠ {f}")
+                print("    front-matter fields present but the file does not START with '---'.")
+                print("    → shape 2/3: either the body was prepended above the front-matter,")
+                print("      or the opening delimiter is missing. Move the block to the top.")
+        else:
+            print(f"⚠ {f}")
+            print("    NO front-matter — no id, no status, no title. Invisible to the tracker.")
+            print("    → shape 1: almost certainly a 'cat >>' to a guessed slug. Find the real")
+            print("      bean (ls beans/defs/ | grep '^<id>'), append this body to it, remove this file.")
+        bad += 1
+        continue
 
-if [ "$bad" -eq 0 ]; then
-  if [ "$quiet" -eq 0 ]; then
-    echo "check-beans: $total bean file(s), all structurally sound."
-    [ "$advisory" -gt 0 ] && echo "check-beans: $advisory advisory (non-blocking) — see '·' lines above."
-  fi
-  exit 0
-fi
-echo
-echo "check-beans: $bad problem(s) across $total bean file(s)."
-exit 1
+    # Front-matter starts at the top; extract lines 2..first '---' (matches `sed -n '2,/^---$/p'`).
+    fm_lines: list[str] = []
+    for ln in lines[1:]:
+        fm_lines.append(ln)
+        if ln == "---":
+            break
+    fm = "\n".join(fm_lines)
+
+    id_m = ID_RE.search(fm)
+    bid = id_m.group(1) if id_m else ""
+
+    title_m = TITLE_LINE_RE.search(fm)
+    if not title_m:
+        print(f"⚠ {f}")
+        print("    front-matter missing 'title:'")
+        bad += 1
+
+    status_m = STATUS_LINE_RE.search(fm)
+    if not status_m:
+        print(f"⚠ {f}")
+        print("    front-matter missing 'status:'")
+        bad += 1
+
+    # Shape 5: front-matter READABLE, `title:` present, and EMPTY.
+    title_val = title_m.group(1).strip() if title_m else ""
+    if title_val in ("", "''", '""'):
+        print(f"⚠ {f}")
+        print("    front-matter parses but 'title:' is EMPTY — invisible in `beans list`.")
+        print("    → shape 5: check the body for an '# <H1>' holding the real title and")
+        print("      lift it into 'title:'. If there is none, de-slugify the filename and")
+        print("      say in the commit that the title is slug-derived, not recovered.")
+        bad += 1
+
+    # Shape 6, ADVISORY: `status:` outside the vocabulary beans itself accepts.
+    status_val = status_m.group(1).strip().replace("'", "").replace('"', "") if status_m else ""
+    if status_val not in VALID_STATUSES:
+        if not quiet:
+            print(f"· {f}")
+            print(f"    ADVISORY: status '{status_val}' is outside beans' vocabulary")
+            print("      (in-progress, todo, draft, completed, scrapped), so this bean is")
+            print("      missed by every `beans list --status` query. Read the body before")
+            print("      changing it — 'done' does NOT reliably mean finished.")
+        advisory += 1
+
+    if not bid:
+        print(f"⚠ {f}")
+        print("    front-matter has no '# <id>' line")
+        bad += 1
+    elif bid in idfile:
+        print(f"⚠ {f}")
+        print(f"    duplicate id '{bid}' — also claimed by {idfile[bid]}")
+        print("    → the two files are NOT necessarily the same bean re-slugged. Read both")
+        print("      before deleting either; re-issue one under a fresh id if they differ.")
+        bad += 1
+    else:
+        idfile[bid] = f
+
+if bad == 0:
+    if not quiet:
+        print(f"check-beans: {total} bean file(s), all structurally sound.")
+        if advisory > 0:
+            print(f"check-beans: {advisory} advisory (non-blocking) — see '·' lines above.")
+    sys.exit(0)
+
+print()
+print(f"check-beans: {bad} problem(s) across {total} bean file(s).")
+sys.exit(1)
+PYEOF

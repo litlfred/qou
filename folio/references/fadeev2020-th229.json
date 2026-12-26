@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fadeev2020-th229",
+  "type": "article-journal",
+  "title": "Sensitivity of 229Th nuclear clock transition to variation of the fine-structure constant",
+  "author": [
+    {
+      "family": "Fadeev",
+      "given": "Pavel"
+    },
+    {
+      "family": "Berengut",
+      "given": "Julian C."
+    },
+    {
+      "family": "Flambaum",
+      "given": "Victor V."
+    }
+  ],
+  "container-title": "Physical Review A",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "102",
+  "issue": "5",
+  "page": "052833",
+  "DOI": "10.1103/PhysRevA.102.052833",
+  "URL": "https://doi.org/10.1103/PhysRevA.102.052833"
+}

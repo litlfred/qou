@@ -564,7 +564,7 @@ theorem kappa_sum (E : Finset ι) (lo hi : ι → ℕ) (w : ι → ℚ) (T : ℕ
     have : (lo e : ℚ) < (hi e : ℚ) := by exact_mod_cast this
     linarith
   rw [Nat.cast_sub (le_of_lt (hpos e he))]
-  field_simp
+  exact mul_div_cancel₀ _ h
 
 /-- Telescoping over an interval: the total fall of `D` across `[lo, hi)` is
 `D lo − D hi`, whatever `D` is. -/

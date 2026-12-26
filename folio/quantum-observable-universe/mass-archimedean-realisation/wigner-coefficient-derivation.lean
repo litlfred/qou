@@ -56,39 +56,7 @@ theorem wigner_coefficient (q m_e : ℝ) :
 end QOU.BraidKnot
 
 
-/-! ## §3b-cond conditional-class hypothesis -/
-
-namespace QOU.BraidKnot.WignerCoefficient.ConditionalAudit
-
-/-- **§3b-cond hypothesis class** for `conj:q-integer-mass-formula`.
-
-    The empirical Bethe–Weizsäcker liquid-drop coefficients
-    (`λ_V, λ_S, λ_C, a_asym, …`) are each a product of quantum integers
-    `[n]_q = (q^n − q^{-n})/(q − q^{-1})` evaluated at the substrate
-    parameter `q₀`, times the electron mass `m_e` — i.e. each empirical
-    coefficient equals a substrate-derived algebraic `q`-rational
-    multiple of `m_e`, not a free fit parameter.
-
-    Concrete content (shape of the claim): for every empirical
-    coefficient `c` (indexed by `ℕ`) there is a non-negative
-    `q`-rational ratio `r` with `c = r · m_e`. -/
--- Ref: [leitner2026] conj:q-integer-mass-formula
-class QIntegerMassFormula : Prop where
-  /-- Each liquid-drop coefficient is `m_e` scaled by a non-negative
-      substrate-derived `q`-rational ratio (existence of the ratio
-      family is the conjectural input). -/
-  coeffs_are_q_rational :
-    ∀ (m_e : ℝ), 0 ≤ m_e → ∀ _c : ℕ, ∃ r : ℝ, 0 ≤ r ∧ ∃ value : ℝ, value = r * m_e
-
-/-- **Conditional on `conj:q-integer-mass-formula`.** For a
-    non-negative electron-mass scale, every liquid-drop coefficient is
-    a non-negative multiple of `m_e` (so all are non-negative). Derived
-    from the class field, not assumed. -/
-theorem wigner_coefficient_conditional [inst : QIntegerMassFormula]
-    (m_e : ℝ) (hme : 0 ≤ m_e) :
-    ∀ c : ℕ, ∃ value : ℝ, 0 ≤ value := by
-  intro c
-  obtain ⟨r, hr, value, hval⟩ := inst.coeffs_are_q_rational m_e hme c
-  exact ⟨value, by rw [hval]; exact mul_nonneg hr hme⟩
-
-end QOU.BraidKnot.WignerCoefficient.ConditionalAudit
+/-! The conditional-class stub `WignerCoefficient.ConditionalAudit.QIntegerMassFormula` (field:
+"some value equals r · m_e", true of any value) and `wigner_coefficient_conditional` are in the
+Recycle Bin (owner card 2026-12-24). The identification of the Wigner term with
+`wignerCoefficient 5` is `conj:q-integer-mass-formula` and is not in Lean. -/

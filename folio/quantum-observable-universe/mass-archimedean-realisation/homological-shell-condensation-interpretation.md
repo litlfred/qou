@@ -1,77 +1,66 @@
 **Terminology: "condensation"**
 
-The vanishing $E_\infty^{p, >0}(n) = 0$ dictates that every higher
-:refterm[descent]{#descent} residue collapses onto the diagonal. There are no
-off-diagonal jet-tower contributions at saturated $n$. The shell
-condenses into a single graded piece. For $n \notin \mathfrak{M}$
-the off-diagonal pieces survive. They provide the algebraic content of
-non-saturation (residual capacity to absorb crossing energy).
+The conjectured vanishing $E_\infty^{p, >0}(n) = 0$ says that every higher
+:refterm[descent]{#descent} residue collapses onto the diagonal. There would be no
+off-diagonal jet-tower contributions at saturated $n$: the shell
+would condense into a single graded piece. For $n \notin \mathfrak{M}$
+some off-diagonal piece is expected to survive, as the algebraic content of
+non-saturation (residual capacity to absorb crossing energy). That is a
+further expectation, which the conjecture does not state.
 
 The phenomenology this picks up is standard. At
 $n \in \mathfrak{M}$ the binding-energy curve flattens, the next
 nucleon adds nearly-zero binding, and the shell is mathematically
-"full". The homological formulation identifies this directly in the spectral sequence,
-rather than via shell-model fitting.
+"full". The homological formulation looks for this in a spectral sequence,
+rather than in a shell-model fit.
 
-**Conditional content via the categorical-neutrality conjecture**
+**Relation to the categorical-neutrality conjecture**
 
-Conditional on
-[Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$](../mass-endomorphism/categorical-neutrality-saturated-shells.md),
-the full-twist $\Delta_n^2$ acts as the identity on $\Phi_n$ at
+[Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$](../mass-endomorphism/categorical-neutrality-saturated-shells.md)
+is a second conjecture about the same levels. It says that the full twist $\Delta_n^2$ acts as the identity on $\Phi_n$ at
 $n \in \mathfrak{M}$ with $n \geq 8$. For $n \leq 14$ this forces the
 Wedderburn support of $\Phi_n$ onto self-conjugate partitions; for larger
-$n$ self-conjugate support is a further assumption. Pairing it with Yekutieli rigidity \cite{yekutieli2010}, the :refterm[descent projection]{#descent-involution}
-$\hat\tau$ inherits the corresponding self-conjugacy on
-$A_n$, and the BB stratification becomes self-dual: the strata above
-the $E_2$ collapse line cancel pairwise. The conjectured
-$E_\infty^{p, >0}(n) = 0$ forms the algebraic-geometry crystallisation
-of this cancellation.
+$n$ self-conjugate support is a further assumption.
 
-This conditional structure justifies authoring both conjectures
-together. The categorical conjecture forms the Hecke-side
-content; the homological conjecture forms its brane-tower-side image
-under Yekutieli rigidity. For $n \geq 8$ a proof of either implies the other under
-the aether axioms.
+The two conjectures concern different objects: $\Phi_n$ on the Hecke
+side, and the Białynicki-Birula sequence of $A_n$ on the brane-tower
+side. One would like to pass from one to the other through the
+:refterm[descent projection]{#descent-involution} $\hat\tau$ and rigidity in the sense of
+Yekutieli \cite{yekutieli2010}. No such argument is known, and whether either
+conjecture implies the other is open.
 
 **Relation to the Hoefsmit / matrix-evaluation programme**
 
-Numerical verification at $k = 3, \dots, 10$
-([the Wedderburn-weighted nuclear shell-structure conjecture](../observations/magic-numbers-from-q.md))
-empirically confirms $E_\infty^{p, >0}(n) = 0$ at $n = 2, 8, 20$ via
-direct computation of :refterm[descent]{#descent} residues from Hoefsmit matrices. The
-combinatorial blow-up at $k \geq 12$ blocks the matrix-evaluation
-approach. The homological framework analytically bypasses this
-barrier by replacing per-partition matrix computation with
-spectral-sequence arithmetic
-([homological bypass of the $k \geq 12$ matrix barrier](../observations/k12-barrier-bypass.md)).
+The Hoefsmit programme computes characters of $H_k(q)$ from
+seminormal-form matrices at $k = 3, \dots, 10$
+([the Wedderburn-weighted nuclear shell-structure conjecture](../observations/magic-numbers-from-q.md)).
+It does not compute the Białynicki-Birula sequence. No entry of
+$E_\infty^{p, q}(n)$ has been computed at a magic number, so there is no
+numerical evidence for the conjecture. A proof would not need matrices at
+large $n$
+([the homological statement and the $k \geq 12$ matrix barrier](../observations/k12-barrier-bypass.md)).
 
 **Operator-level support (clarification)**
 
 The "Wedderburn support of $\Phi_n$ onto self-conjugate
-partitions" in §"Conditional content" above describes operator-level support.
+partitions" in the comparison with categorical neutrality above describes operator-level support.
 $\Phi_n$ has zero matrix entries on non-self-conjugate isotypical
 components, but the operator on the self-conjugate components is
 generically non-trivial. It is not the Plancherel-weighted
 character sum $\sum_{\lambda = \lambda'} w_\lambda \chi^\lambda$,
 which vanishes identically at certain atomic-braid cycle types.
-The $E_\infty^{p, >0}(n) = 0$ collapse condition stated above is
-precisely operator-level (page collapse on the associated graded
-algebra). It remains consistent with this reading.
 
 **Discussion**
 
-This remains conjectural. The supporting evidence comprises:
-
-1. Numerical verification at $n \in \{2, 8, 20\}$ via the
- matrix-evaluation programme.
-2. Conditional equivalence with
- [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$](../mass-endomorphism/categorical-neutrality-saturated-shells.md)
- under Yekutieli rigidity (the Hecke-side conjecture is stated
- independently).
-3. Phenomenological agreement: the seven values
- $\{2, 8, 20, 28, 50, 82, 126\}$ form the only nucleon counts at
- which the experimental binding curve exhibits a discontinuous
- first-derivative drop (the empirical signature of shell closure).
+This remains conjectural, and no evidence for it is known. The
+statement also needs a precise reading before it can be tested. The
+readings that have been made precise, by fixing the algebra, the filtration and
+the cohomology, do not single out the magic numbers. For example, for
+$H_n(q)$ filtered by Coxeter length the corresponding vanishing holds
+[for every $n$](#cor:hecke-length-limit-page-vanishing). A reading with
+content must fail at some $n$ that is not magic. What motivates the
+conjecture is the experimental binding curve, whose slope drops at the seven
+values $\{2, 8, 20, 28, 50, 82, 126\}$.
 
 The downstream cone affects the higher-magic-number predictions
 $n \in \{50, 82, 126\}$ where matrix evaluation remains unavailable.

@@ -25,8 +25,8 @@ sets up that input and proves the two facts about it that do not depend on `Φ`:
 
 Everything is over an arbitrary commutative ring `k` and an arbitrary `k`-algebra `A`. No
 analysis, no limit and no numerical value is used. The associator itself is **not** an input
-here. It enters once the rational associator is built in every degree (stage 5 of the
-Bar-Natan plan).
+here: a rational associator exists in every degree (`exists_rational_associator`), and
+`TheoremA/TheoremA.lean` substitutes it into these data.
 -/
 
 namespace QOU.BraidsAndKnots.HAdicDrinfeld

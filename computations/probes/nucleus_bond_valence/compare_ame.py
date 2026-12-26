@@ -33,10 +33,14 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-mp.mp.dps = 40
 
 
 def main():
+    with mp.workdps(max(40, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     w = json.loads((HERE / "nucleus-bond-valence.witness.json").read_text())
     b = {"alpha": mp.mpf(w["bond"]["b_alpha_MeV"]), "E0": mp.mpf(w["bond"]["b_E0_MeV"])}
     ame = json.loads((ROOT / "computations/data/ame2020.json").read_text(), parse_float=str)["entries"]

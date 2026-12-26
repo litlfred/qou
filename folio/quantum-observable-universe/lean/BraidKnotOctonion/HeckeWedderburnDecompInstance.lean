@@ -25,7 +25,7 @@ So the class is inhabited by the algebra it describes, and its consequences hold
 
 Any field, of any characteristic, as for `heckeWedderburnF`.
 
--- Ref: [mathas1999] Theorem 3.43; [wenzl1988]; [jones1987].
+-- Ref: [mathas1999] Corollary 3.40; [wenzl1988]; [jones1987].
 -/
 
 set_option autoImplicit false

@@ -101,7 +101,10 @@ def main() -> int:
         "icosBranchingMult, deltaSign) but the exact rotation angles need the open "
         "Seifert-S¹ Reeb weights on S³/2I (#2524) and #2488's A5IrrepToClass "
         "bijection (unmerged). No instance wired; BringFiberAction stays conditional.")
-    path = w.save()
+    path = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact A_5 Reeb-Casimir and chirality representation theory; no q0 dependence",
+    })
     print(f"  witness -> {path}")
     return 0
 

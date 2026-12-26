@@ -55,12 +55,15 @@ theorem prod_assoc (s t : ℕ) (l m n : IPath A → K) :
 /-- `l` depends on the vertices `p 0, …, p n` only. -/
 def Dep (n : ℕ) (l : IPath A → K) : Prop := ∀ p q : IPath A, (∀ t ≤ n, p.1 t = q.1 t) → l p = l q
 
-/-- `l` depends on `p 0, …, p n` only and vanishes unless `p 0 = v = p n`. -/
-def Closed (v : V) (n : ℕ) (l : IPath A → K) : Prop :=
-  Dep n l ∧ ∀ p : IPath A, l p ≠ 0 → p.1 0 = v ∧ p.1 n = v
+/-- `l` depends on `p 0, …, p n` only and vanishes unless `p 0 = u` and `p n = v`. -/
+def Seg (u v : V) (n : ℕ) (l : IPath A → K) : Prop :=
+  Dep n l ∧ ∀ p : IPath A, l p ≠ 0 → p.1 0 = u ∧ p.1 n = v
 
-theorem closed_prod {v : V} {s t : ℕ} {l m : IPath A → K} (hl : Closed v s l) (hm : Closed v t m) :
-    Closed v (s + t) (prod s l m) := by
+/-- `l` depends on `p 0, …, p n` only and vanishes unless `p 0 = v = p n`. -/
+abbrev Closed (v : V) (n : ℕ) (l : IPath A → K) : Prop := Seg v v n l
+
+theorem closed_prod {u v x : V} {s t : ℕ} {l m : IPath A → K} (hl : Seg u v s l)
+    (hm : Seg v x t m) : Seg u x (s + t) (prod s l m) := by
   refine ⟨fun p q h => ?_, fun p hp => ?_⟩
   · unfold prod
     rw [hl.1 p q fun u hu => h u (by omega), hm.1 (shift s p) (shift s q) fun u hu =>
@@ -132,8 +135,8 @@ theorem cup_prod_right {j s : ℕ} {l : IPath A → K} (hl : Dep s l) (m : IPath
 /-! ### Closed functions are preserved -/
 
 omit [DecidableEq V] in
-theorem closed_cap {v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : Closed v (n + 2) l) :
-    Closed v n (cap hA w i l) := by
+theorem closed_cap {u v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : Seg u v (n + 2) l) :
+    Seg u v n (cap hA w i l) := by
   refine ⟨fun p q h => ?_, fun p hp => ?_⟩
   · rw [cap_apply, cap_apply]
     refine sum_congr rfl fun x _ => ?_
@@ -157,8 +160,8 @@ theorem closed_cap {v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : 
     · exact absurd rfl hx
 
 omit [Fintype V] [DecidableRel A] in
-theorem closed_cup {v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : Closed v n l) :
-    Closed v (n + 2) (cup K A i l) := by
+theorem closed_cup {u v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : Seg u v n l) :
+    Seg u v (n + 2) (cup K A i l) := by
   refine ⟨fun p q h => ?_, fun p hp => ?_⟩
   · rw [cup_apply, cup_apply]
     have e := h i (by omega)
@@ -179,41 +182,41 @@ theorem closed_cup {v : V} {i n : ℕ} (hi : i ≤ n) {l : IPath A → K} (hl : 
     · exact absurd rfl hp
 
 omit [Fintype V] [DecidableEq V] [DecidableRel A] in
-theorem closed_smul {v : V} {n : ℕ} (r : K) {l : IPath A → K} (hl : Closed v n l) :
-    Closed v n (r • l) :=
+theorem closed_smul {u v : V} {n : ℕ} (r : K) {l : IPath A → K} (hl : Seg u v n l) :
+    Seg u v n (r • l) :=
   ⟨fun p q h => congrArg (r * ·) (hl.1 p q h),
     fun p hp => hl.2 p fun h => hp (by rw [Pi.smul_apply, h, smul_zero])⟩
 
 omit [Fintype V] [DecidableEq V] [DecidableRel A] in
-theorem closed_add {v : V} {n : ℕ} {l m : IPath A → K} (hl : Closed v n l) (hm : Closed v n m) :
-    Closed v n (l + m) := by
+theorem closed_add {u v : V} {n : ℕ} {l m : IPath A → K} (hl : Seg u v n l) (hm : Seg u v n m) :
+    Seg u v n (l + m) := by
   refine ⟨fun p q h => congrArg₂ (· + ·) (hl.1 p q h) (hm.1 p q h), fun p hp => ?_⟩
   by_cases h : l p = 0
   · exact hm.2 p fun h' => hp (by rw [Pi.add_apply, h, h', add_zero])
   · exact hl.2 p h
 
 omit [Fintype V] [DecidableEq V] [DecidableRel A] in
-theorem closed_zero {v : V} {n : ℕ} : Closed v n (0 : IPath A → K) :=
+theorem closed_zero {u v : V} {n : ℕ} : Seg u v n (0 : IPath A → K) :=
   ⟨fun _ _ _ => rfl, fun _ hp => absurd rfl hp⟩
 
 variable {δ ε : K} {T : MarkovTower δ ε} (H : GraphAction T A w) (hε : δ * ε = 1)
 
-theorem closed_actQ {v : V} {N : ℕ} (φ : Q T N) {l : IPath A → K} (hl : Closed v (N + 1) l) :
-    Closed v (N + 1) (actQ H N φ l) := by
+theorem closed_actQ {u v : V} {N : ℕ} (φ : Q T N) {l : IPath A → K} (hl : Seg u v (N + 1) l) :
+    Seg u v (N + 1) (actQ H N φ l) := by
   obtain ⟨x, rfl⟩ := coe_surj T φ
   revert l
   refine act_induction H.symm H.inv H.sum
-    (fun f => ∀ {l}, Closed v (N + 1) l → Closed v (N + 1) (f l)) (fun i hi l hl => ?_)
+    (fun f => ∀ {l}, Seg u v (N + 1) l → Seg u v (N + 1) (f l)) (fun i hi l hl => ?_)
     (fun r l hl => closed_smul r hl) (fun f g hf hg l hl => closed_add (hf hl) (hg hl))
     (fun f g hf hg l hl => hf (hg hl)) x
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
   exact closed_cup (by omega) (closed_cap H.symm (by omega) hl)
 
 /-- **Morphisms preserve closed functions.** -/
-theorem closed_gMap (v : V) {X Y : GObj T hε} (f : X ⟶ Y) :
-    ∀ {l}, Closed v (Y.a + 1) l → Closed v (X.a + 1) (gMap H hε f l) := by
+theorem closed_gMap {u : V} (v : V) {X Y : GObj T hε} (f : X ⟶ Y) :
+    ∀ {l}, Seg u v (Y.a + 1) l → Seg u v (X.a + 1) (gMap H hε f l) := by
   refine glued_induction (T := T) (hε := hε)
-    (fun {X Y} f => ∀ {l}, Closed v (Y.a + 1) l → Closed v (X.a + 1) (gMap H hε f l))
+    (fun {X Y} f => ∀ {l}, Seg u v (Y.a + 1) l → Seg u v (X.a + 1) (gMap H hε f l))
     (fun X l hl => by rw [gMap_id]; exact hl)
     (fun {X Y} l hl => by rw [gMap_zero]; exact closed_zero)
     (fun {X Y Z f g} hf hg l hl => by rw [gMap_comp]; exact hf (hg hl))
@@ -356,31 +359,44 @@ theorem prod_smul_right (r : K) (s : ℕ) (l m : IPath A → K) :
   funext p; exact mul_left_comm (l p) r _
 
 omit [Fintype V] [DecidableEq V] [DecidableRel A] hμ in
-/-- The quotient of the eigenvector along the second factor of a product is `1`. -/
-theorem ratio_prod {v : V} {s n : ℕ} (l : IPath A → K) {m : IPath A → K} (hm : Closed v n m) :
-    mulP (ratio μ s (s + n)) (prod s l m) = prod s l m ∧
-      mulP (ratio μ (s + n) s) (prod s l m) = prod s l m := by
-  have h : ∀ p, prod s l m p ≠ 0 → p.1 s = p.1 (s + n) := fun p hp => by
+/-- The quotient of the eigenvector along the second factor of a product is a constant. -/
+theorem ratio_prod_seg {x v : V} {s n : ℕ} (l : IPath A → K) {m : IPath A → K}
+    (hm : Seg x v n m) :
+    mulP (ratio μ s (s + n)) (prod s l m) = ((μ x * (μ v)⁻¹ : Kˣ) : K) • prod s l m ∧
+      mulP (ratio μ (s + n) s) (prod s l m) = ((μ v * (μ x)⁻¹ : Kˣ) : K) • prod s l m := by
+  have h : ∀ p, prod s l m p ≠ 0 → p.1 s = x ∧ p.1 (s + n) = v := fun p hp => by
     have := hm.2 (shift s p) fun h => hp (by rw [prod, h, mul_zero])
-    have h1 : p.1 (0 + s) = v := this.1
+    have h1 : p.1 (0 + s) = x := this.1
     have h2 : p.1 (n + s) = v := this.2
     rw [Nat.zero_add] at h1
-    rw [h1, show s + n = n + s by omega, h2]
-  exact ⟨mulP_ratio μ h, mulP_ratio μ fun p hp => (h p hp).symm⟩
+    exact ⟨h1, by rw [show s + n = n + s by omega, h2]⟩
+  constructor <;> funext p <;> show ratio μ _ _ p * prod s l m p = _ * prod s l m p <;>
+    by_cases h0 : prod s l m p = 0
+  · rw [h0, mul_zero, mul_zero]
+  · rw [ratio, (h p h0).1, (h p h0).2]
+  · rw [h0, mul_zero, mul_zero]
+  · rw [ratio, (h p h0).1, (h p h0).2]
 
-theorem gMap_tens_left {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b + 1) m)
+/-- **Morphisms in the left factor of a product**, up to a power of the quotient of the eigenvector
+at the two ends of the right factor. -/
+theorem gMap_tens_left_seg {x v : V} (b : ℕ) {m : IPath A → K} (hm : Seg x v (b + 1) m)
     {X Y : GObj T hε} (f : X ⟶ Y) : ∀ l : IPath A → K,
     gMap H hε (tensHom f (𝟙 (GObj.mk b))) (prod (Y.a + 1) l m) =
-      prod (X.a + 1) (gMap H hε f l) m := by
+      (((μ x * (μ v)⁻¹) ^ (Y.a / 2) * ((μ x * (μ v)⁻¹) ^ (X.a / 2))⁻¹ : Kˣ) : K) •
+        prod (X.a + 1) (gMap H hε f l) m := by
   refine glued_induction (T := T) (hε := hε)
     (fun {X Y} f => ∀ l, gMap H hε (tensHom f (𝟙 (GObj.mk b))) (prod (Y.a + 1) l m) =
-      prod (X.a + 1) (gMap H hε f l) m)
-    (fun X l => by rw [tensHom_id, gMap_id, gMap_id])
+      (((μ x * (μ v)⁻¹) ^ (Y.a / 2) * ((μ x * (μ v)⁻¹) ^ (X.a / 2))⁻¹ : Kˣ) : K) •
+        prod (X.a + 1) (gMap H hε f l) m)
+    (fun X l => by rw [tensHom_id, gMap_id, gMap_id, mul_inv_cancel, Units.val_one, one_smul])
     (fun {X Y} l => by
       rw [tensHom_zero_left, gMap_zero, gMap_zero]
-      funext p; exact (zero_mul _).symm)
+      funext p; exact ((congrArg _ (zero_mul _)).trans (mul_zero _)).symm)
     (fun {X Y Z f g} hf hg l => by
-      rw [← Category.comp_id (𝟙 (GObj.mk b)), tensHom_comp, gMap_comp, hg, hf, gMap_comp])
+      rw [← Category.comp_id (𝟙 (GObj.mk b)), tensHom_comp, gMap_comp, hg, map_smul, hf, gMap_comp,
+        smul_smul, ← Units.val_mul]
+      congr 2
+      group)
     (fun M l => ?_) (fun M l => ?_) (fun N φ l => ?_) f
   · -- cup
     have e : gMap H hε (gl T hε (M + 1 + 1) (a := M) (b := M + 1 + 1) (by omega) (by omega)
@@ -396,7 +412,10 @@ theorem gMap_tens_left {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b +
       one_smul]
     show ε • mulP _ (cap H.symm w (M + 1) (prod (M + 1 + 2) l m)) = _
     rw [cap_prod_left H.symm le_rfl, show M + b + 1 + 1 = M + 1 + (b + 1) by omega,
-      (ratio_prod (cap H.symm w (M + 1) l) hm).1, prod_smul_left]
+      (ratio_prod_seg (cap H.symm w (M + 1) l) hm).1, prod_smul_left, smul_comm]
+    congr 2
+    show _ = (_ ^ ((M + 1 + 1) / 2) * (_ ^ (M / 2))⁻¹ : Kˣ)
+    rw [show (M + 1 + 1) / 2 = M / 2 + 1 by omega, pow_succ', mul_inv_cancel_right]
   · -- cap
     have e : gMap H hε (gl T hε (M + 1 + 1) (a := M + 1 + 1) (b := M) le_rfl rfl
         (by omega) (by omega) (PQ T M (M + 1 + 1)) (PQ_mem_down (hε := hε) M _)) l =
@@ -410,14 +429,28 @@ theorem gMap_tens_left {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b +
       show M + 1 + (b + 1) = M + b + 1 + 1 by omega, cap_cup' H, map_smul, map_smul, smul_smul,
       mul_comm ε δ, hε, one_smul]
     show cup K A (M + 1) (mulP _ (prod (M + 1) l m)) = _
-    rw [show M + b + 1 + 1 = M + 1 + (b + 1) by omega, (ratio_prod l hm).2, cup_prod_left le_rfl]
+    rw [show M + b + 1 + 1 = M + 1 + (b + 1) by omega, (ratio_prod_seg l hm).2, map_smul,
+      cup_prod_left le_rfl]
+    congr 2
+    show _ = (_ ^ (M / 2) * (_ ^ ((M + 1 + 1) / 2))⁻¹ : Kˣ)
+    rw [show (M + 1 + 1) / 2 = M / 2 + 1 by omega, pow_succ', mul_inv_rev, mul_inv_cancel_left,
+      mul_inv_rev, inv_inv]
   · -- base
     obtain ⟨x, rfl⟩ := coe_surj T φ
     rw [gMap_base, ← gl_id b, tensHom_gl]
     refine (gMap_base H hε (N + b + 1) _ _).trans ?_
     rw [tensLvl_base T _ (one_mem_HomSp T b), ← RingCon.coe_one, tensQ_coe, tens_one_right,
       actQ_coe, act_pl_zero H, act_prod_left H]
+    show _ = ((_ * _⁻¹ : Kˣ) : K) • _
+    rw [mul_inv_cancel, Units.val_one, one_smul]
     rfl
+
+theorem gMap_tens_left {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b + 1) m)
+    {X Y : GObj T hε} (f : X ⟶ Y) (l : IPath A → K) :
+    gMap H hε (tensHom f (𝟙 (GObj.mk b))) (prod (Y.a + 1) l m) =
+      prod (X.a + 1) (gMap H hε f l) m := by
+  rw [gMap_tens_left_seg H hε hμ b hm f l]
+  simp
 
 omit [Fintype V] [DecidableEq V] [DecidableRel A] hμ in
 theorem tensQ_one_PQ (a M : ℕ) : tensQ T (1 : Q T a) (PQ T M (M + 1 + 1)) =
@@ -459,15 +492,25 @@ theorem gMap_tens_right (a : ℕ) {l : IPath A → K} (hl : Dep (a + 1) l)
       act_prod_right H _ _ hl]
     rfl
 
-/-- **The product of closed functions is natural.** -/
-theorem gMap_tensHom {v : V} {X Y X' Y' : GObj T hε} (f : X ⟶ Y) (g : X' ⟶ Y')
-    {l m : IPath A → K} (hl : Closed v (Y.a + 1) l) (hm : Closed v (Y'.a + 1) m) :
+/-- **The product is natural**, up to a power of the quotient of the eigenvector at the two ends of
+the second factor. -/
+theorem gMap_tensHom_seg {u x v : V} {X Y X' Y' : GObj T hε} (f : X ⟶ Y) (g : X' ⟶ Y')
+    {l m : IPath A → K} (hl : Seg u x (Y.a + 1) l) (hm : Seg x v (Y'.a + 1) m) :
     gMap H hε (tensHom f g) (prod (Y.a + 1) l m) =
-      prod (X.a + 1) (gMap H hε f l) (gMap H hε g m) := by
+      (((μ x * (μ v)⁻¹) ^ (Y.a / 2) * ((μ x * (μ v)⁻¹) ^ (X.a / 2))⁻¹ : Kˣ) : K) •
+        prod (X.a + 1) (gMap H hε f l) (gMap H hε g m) := by
   have e : tensHom f g = tensHom f (𝟙 X') ≫ tensHom (𝟙 Y) g := by
     rw [← tensHom_comp, Category.comp_id, Category.id_comp]
   rw [e, gMap_comp, gMap_tens_right H hε Y.a hl.1 g,
-    gMap_tens_left H hε hμ X'.a (closed_gMap H hε v g hm) f]
+    gMap_tens_left_seg H hε hμ X'.a (closed_gMap H hε v g hm) f]
+
+/-- **The product of closed functions is natural.** -/
+theorem gMap_tensHom {u v : V} {X Y X' Y' : GObj T hε} (f : X ⟶ Y) (g : X' ⟶ Y')
+    {l m : IPath A → K} (hl : Seg u v (Y.a + 1) l) (hm : Closed v (Y'.a + 1) m) :
+    gMap H hε (tensHom f g) (prod (Y.a + 1) l m) =
+      prod (X.a + 1) (gMap H hε f l) (gMap H hε g m) := by
+  rw [gMap_tensHom_seg H hε hμ f g hl hm]
+  simp
 
 /-! ### The unit -/
 
@@ -495,7 +538,7 @@ theorem gMap_vacIdem (v : V) :
 
 omit hμ in
 /-- The right unitor is the product with `eta`. -/
-theorem gMap_uR {v : V} (a : ℕ) {l : IPath A → K} (hl : Closed v (a + 1) l) :
+theorem gMap_uR {u v : V} (a : ℕ) {l : IPath A → K} (hl : Seg u v (a + 1) l) :
     gMap H hε (uR (T := T) (hε := hε) a) l = prod (a + 1) l (eta K A v) := by
   refine (gMap_down H hε a rfl _ _ l).trans ?_
   rw [PQ, actQ_coe, P_two, act_smul, act_gen H (by omega),
@@ -509,26 +552,35 @@ theorem gMap_uR {v : V} (a : ℕ) {l : IPath A → K} (hl : Closed v (a + 1) l) 
   · rw [h0, zero_mul]
   · rw [if_pos (by rw [Nat.zero_add]; exact (hl.2 p h0).2), mul_one]
 
-/-- The left unitor is the product with `eta`. -/
-theorem gMap_uL {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b + 1) m) :
-    gMap H hε (uL (T := T) (hε := hε) b) m = prod 2 (eta K A v) m := by
+/-- The left unitor is the product with `eta`, up to the quotient of the eigenvector at the two
+ends. -/
+theorem gMap_uL_seg {u v : V} (b : ℕ) {m : IPath A → K} (hm : Seg u v (b + 1) m) :
+    gMap H hε (uL (T := T) (hε := hε) b) m =
+      ((μ v * (μ u)⁻¹ : Kˣ) : K) • prod 2 (eta K A u) m := by
   unfold uL
   rw [gMap_comp, gMap_eqToHom]
   refine (gMap_down H hε b rfl _ _ m).trans ?_
   rw [actQ_coe, zV, act_smul, show b + 2 = b + 1 + 1 from rfl, act_zag H hμ (b + 1) (by omega),
     ring_inverse_eq hε, show 0 + (b + 1) = b + 1 by omega, cap_cup' H, map_smul, map_smul,
     smul_smul, mul_comm ε δ, hε, one_smul]
-  have h1 : mulP (ratio μ (b + 1) 0) m = m := mulP_ratio μ fun p hp =>
-    (hm.2 p hp).2.trans (hm.2 p hp).1.symm
-  rw [h1]
+  have h1 : mulP (ratio μ (b + 1) 0) m = ((μ v * (μ u)⁻¹ : Kˣ) : K) • m := funext fun p => by
+    show ratio μ _ _ p * m p = _ * m p
+    by_cases h0 : m p = 0
+    · rw [h0, mul_zero, mul_zero]
+    · rw [ratio, (hm.2 p h0).1, (hm.2 p h0).2]
+  rw [h1, map_smul]
   have h := cup_prod_left (K := K) (A := A) (i := 0) (s := 0) le_rfl
-    (fun p => if p.1 0 = v then (1 : K) else 0) m
-  refine Eq.trans ?_ h
+    (fun p => if p.1 0 = u then (1 : K) else 0) m
+  refine congrArg _ (Eq.trans ?_ h)
   congr 1
   funext p
-  show m p = (if p.1 0 = v then 1 else 0) * m p
+  show m p = (if p.1 0 = u then 1 else 0) * m p
   by_cases h0 : m p = 0
   · rw [h0, mul_zero]
   · rw [if_pos (hm.2 p h0).1, one_mul]
+
+theorem gMap_uL {v : V} (b : ℕ) {m : IPath A → K} (hm : Closed v (b + 1) m) :
+    gMap H hε (uL (T := T) (hε := hε) b) m = prod 2 (eta K A v) m := by
+  rw [gMap_uL_seg H hε hμ b hm, mul_inv_cancel, Units.val_one, one_smul]
 
 end QOU.HeckeTemperleyLieb.TLPathPresheaf

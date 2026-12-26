@@ -1,0 +1,27 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+-/
+import QOU.Transcendental.TaylorWoodward.TurningAiry.AiryRe0
+
+set_option autoImplicit false
+
+/-!
+# Comparison in the Airy window: `Airy.im0`
+-/
+
+namespace QOU.TaylorWoodward.TurningPoint
+
+open Set Complex ComplexConjugate
+
+noncomputable section
+
+variable {C c e K M R δ w t : ℝ} {a : ℝ → ℝ}
+
+variable {S S' : ℝ → ℂ} {ω : ℂ}
+
+theorem Airy.im0 (A : Airy S S' ω) (x : ℝ) : HasDerivAt (fun x => (S x).im) (S' x).im x := by
+  simpa using (imCLM.hasFDerivAt.comp_hasDerivAt x (A.d0 x))
+
+end
+
+end QOU.TaylorWoodward.TurningPoint

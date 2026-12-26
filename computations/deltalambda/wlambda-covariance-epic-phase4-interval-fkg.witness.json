@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:06:18.233650+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:40:54.292897+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "covariance_epic_phase4_interval_fkg_reframing",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 661,
   "computation": "wlambda-covariance-epic-phase4-interval-fkg",
   "scriptFile": "wlambda_covariance_epic_phase4_interval_fkg.py",
-  "scriptHash": "38710c113c69",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "b9e89b633227",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -50,5 +49,7 @@
     "cov_C2_lnf_nonpos_all_k": true,
     "cov_C2_lnh_nonneg_all_k": true,
     "fkg_target": "Cov_beta(sum c^2, sum ln h) >= 0 on [2,3]"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Plancherel-measure compact-interval FKG covariance-kernel check on S_n partitions; no q0 dependence"
 }

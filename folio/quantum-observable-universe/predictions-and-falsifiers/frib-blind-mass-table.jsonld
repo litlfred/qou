@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-frib-blind-mass-table",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:frib-blind-mass-table",
+  "kind": "prose",
+  "title": "Frozen blind mass and drip-line predictions for FRIB and Penning-trap campaigns",
+  "text": "frib-blind-mass-table.md",
+  "provenance": "authored"
+}

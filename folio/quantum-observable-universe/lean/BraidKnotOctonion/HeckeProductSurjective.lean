@@ -139,22 +139,26 @@ theorem heckeProductOf_surjective (q qi : R) (hqi : q * qi = 1)
 
 end RingForm
 
+section FieldForm
+
+variable {K : Type*} [Field K] [CharZero K]
+
 /-- **The block product map** `Φ = ⊕_λ ρ_λ`.  Field form of `heckeProductOf`. -/
-noncomputable def heckeProduct {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+noncomputable def heckeProduct (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Hecke K q q⁻¹ n →ₐ[K] (∀ lam : Partition (n + 1),
       Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
         (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K) :=
   heckeProductOf q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n
 
-@[simp] theorem heckeProduct_apply {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+@[simp] theorem heckeProduct_apply (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (x : Hecke K q q⁻¹ n) (lam : Partition (n + 1)) :
     heckeProduct q hq0 hq2 n x lam
       = seminormalRep q hq0 hq2 n (partitionShape_card_succ lam) x := rfl
 
 /-- **The central Murphy power sums land on scalar tuples.**  Block `λ` sees the scalar
 `Σ_{c ∈ λ} (q^{2c})^m`, which is what `PiBlockSeparation` consumes as its separating family. -/
-theorem heckeProduct_jmPowSum {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (m : ℕ) :
+theorem heckeProduct_jmPowSum (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (m : ℕ) :
     heckeProduct q hq0 hq2 n (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
       = piScalarHom (fun lam : Partition (n + 1) =>
           ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (q ^ (2 * cellContent c)) ^ m) := by
@@ -162,9 +166,6 @@ theorem heckeProduct_jmPowSum {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : 
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n m
   simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using h
 
-section FieldForm
-
-variable {K : Type*} [Field K] [CharZero K]
 
 /-- **The block scalars separate the partitions.**  Contrapositive of
 `youngDiagram_eq_of_contentPowSum_eq`, plus injectivity of `partitionShape`. -/

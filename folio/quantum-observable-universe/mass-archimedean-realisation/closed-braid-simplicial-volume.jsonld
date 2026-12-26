@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:closed-braid-simplicial-volume",
+  "kind": "theorem",
+  "title": "The simplicial volume of a closed braid: invariance, additivity and first values",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cusped-ideal-simplicial-norm"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-braid-simplicial-volume"
+  ],
+  "cites": [
+    "references/inoue-kabaya2010",
+    "references/frigerio-moraschini2021"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "hyperbolic-volume",
+    "closed-braid",
+    "markov-moves",
+    "borromean",
+    "torus-link"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.volume_values",
+  "text": "closed-braid-simplicial-volume.md",
+  "provenance": "authored"
+}

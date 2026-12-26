@@ -1,0 +1,496 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:33:37.479851+00:00",
+  "commitSha": "527134ca66461e5e83c449b143248071c1ae902d",
+  "assertions": [
+    {
+      "name": "sympy_all_14_stage_t2_and_bekavac_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 14 symbolic Stage-T2 triangulation, DGLZ S_2/S_4/S_6, Bekavac Eq. (15) heavy decoupling, and step-scaling identities verified exact."
+    },
+    {
+      "name": "mech3_three_way_pin_elasticities_and_formB_robustness",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "E_mu=-18.185359, E_p=-20.996985, E_alpha=6.8333903; dq_alpha(Form-C)=0.00352859 ppb, dq_alpha(Form-B)=0.0534472 ppb vs dq_mu=11.6141 ppb (217x farther even at Form-B)."
+    },
+    {
+      "name": "mech2_dglz_double_sided_even_loop_spectral_gap_and_instanton_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Even-loop surviving shifts: S_2=-426594.8 ppb, S_4=1524.305 ppb (wrong sign, 7.2x), S_6=-20.14408 ppb (10.5x too small); exp(-Vol/hb)=1.26656 ppb (167x too small)."
+    },
+    {
+      "name": "mech1_bekavac_qed_sign_separation_and_certified_hvp_pole_mass_shift",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1L QED=-1.857651e+7 ppb, 2L e-loop full=-8363.83 ppb, 2L e-recoil=64.1974 ppb (wrong sign), 2L HVP(QOU KSRF)=-421.054 ppb, 2L HVP(PDG GS)=-484.618 ppb, 2L tau=-9.60262 ppb, 3L QED=14.8262 ppb, 1L EW=1.16612 ppb."
+    },
+    {
+      "name": "mech4_hbar_step_strict_hierarchy_and_exact_carrier_scaling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < hb=0.099081716 < ln(q)=0.10434072 < 2sinh=0.10438806 < h0/2=0.10453015 < q-1=0.10997858; every alternative step drops m_mu/m_e by > 9.8% (> 460,000x gap)."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| = 1.47437519889e-110; max flint.acb.integral HVP ball rad = [2.30917e-102 +/- 3.44e-108]."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 189,
+  "computation": "muon-proton-gap-triangulation-and-radiative",
+  "scriptFile": "muon_proton_gap_triangulation_and_radiative_probe.py",
+  "scriptHash": "3e5cca08c9bd",
+  "scriptCommitSha": "527134ca66461e5e83c449b143248071c1ae902d",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_proton_gap_triangulation_and_radiative_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_proton_gap_triangulation_and_radiative_probe.py"
+  },
+  "description": "Certified 115/85-dps dual FLINT (400-bit + acb.integral) + mpmath + exact SymPy four-mechanism audit of the muon-proton +211.206 ppb (+9.49 sigma) gap: (M1) exact Gray-Broadhurst-Bekavac 2L QED, 3L QED, 1L EW, and certified 2-pion GS HVP; (M2) exact DGLZ 4_1 higher-loop S_2..S_8 double-sided spectral gap & trans-series; (M3) 3-way pin triangulation, exact analytic elasticities, Form-B robustness & Koide; (M4) exact hbar_q step hierarchy & F7 regulator exclusions (selected = none, fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "anti_fit_and_honest_verdict": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge",
+      "boundary_premise_type": "MuonProtonGapClosureBoundary (§3b-cond, zero global Lean instances)",
+      "honest_verdict": "NO_SINGLE_PREREGISTERED_MECHANISM_CLOSES_211PPB_GAP_ALL_FOUR_CERTIFIED: (M3) 3-way pin triangulation locks the +211.206 +/- 22.2 ppb (+9.49 sigma) excess strictly onto the muon sector even under pure Form-B (c_2 = 0), where q_alpha stays 217x closer to q_p (+0.0534 ppb) than to q_mu (+11.614 ppb), and shifting q_p -> q_mu requires opposite-sign external shifts on both m_p/m_e (+243.9 ppb, +13991 sigma) and 1/alpha (-79.4 ppb, -518 sigma). (M2) Exact DGLZ 4_1 higher-loop series S_2..S_8 exhibits a proved double-sided even-loop spectral gap (|delta_6| = 20.14 ppb < 211.21 ppb < |delta_4| = 1524.3 ppb [wrong sign] < |delta_2| = 426595 ppb), S_5 = +49/5832 is killed identically by amphicheiral parity in the imaginary volume channel, and non-perturbative instantons are <= 3.56 ppb (> 59x too small). (M1) Exact Bekavac/Gray-Broadhurst 2-loop QED electron-loop gives -8363.8 ppb full (39.6x too large) and +64.20 ppb finite-m_e recoil (WRONG SIGN, 2x larger than QCD pi^2/8 normalization); heavy tau is -9.603 ppb (22x too small); 3L QED is +14.83 ppb (wrong sign); 1L EW is 1.17 ppb (181x too small). Notably, 2-loop Hadronic VP (2-pion Gounaris-Sakurai: -421.05 ppb QOU KSRF / -484.62 ppb PDG 2024, total LO HVP ~ -600 to -750 ppb) is the ONLY SM radiative channel with both the right sign (NEGATIVE) and O(2x-3.5x) of the gap — pointing sharply to non-perturbative QED+HVP on-shell matching of the bare 4_1 muon law as the focused open problem. (M4) All alternative hbar_q step definitions drop m_mu/m_e by > 9.8% (> 460,000x gap) and all canonical F7 Delta_{B_3} invariants miss by 4.5x to 4000x."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_mpmath_diff": "1.47437519889e-110",
+      "hvp_acb_integral_max_rad": "[2.3091734e-102 +/- 3.40e-110]",
+      "duration_ms": 5452
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "pillar1_elim_p_alpha": "0",
+        "pillar1_elim_mu_p": "0",
+        "pillar1_elim_mu_alpha": "0",
+        "pillar2_dglz_S2_cleared_sq": "0",
+        "pillar2_dglz_S4_cleared_sq": "0",
+        "pillar2_dglz_S6_cleared_sq": "0",
+        "pillar3_bekavac_c2_boundary_split": "0",
+        "pillar3_bekavac_heavy_decoupling_O_x_m4": "0",
+        "pillar4_step_sh_gt_hb": "0",
+        "pillar4_step_hh_gt_sh": "0",
+        "pillar4_step_s_gt_hh": "0",
+        "pillar4_carrier_scaling_sh": "0",
+        "pillar4_carrier_scaling_hh": "0",
+        "pillar4_carrier_scaling_s": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "baseline_211ppb_gap": {
+      "Vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "m_mu_over_m_e_qou_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "eps_mu_rel_85dps": "0.0000002112058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "eps_mu_ppb": "211.205864459",
+      "needed_downward_shift_ppb": "-211.205819851",
+      "muon_pull_sigma": "9.49362475876"
+    },
+    "mechanism_1_qed_hvp_ew_radiative_budget": {
+      "c2_ferm_0_massless_85dps": "-1.56205036675744655156954091665634592794280828393673255220111244801833706853493377025",
+      "c2_ferm_1_equal_mass_85dps": "0.1553507335148931031390818333126918558856165678734651044022248960366741370698675405003",
+      "c2_ferm_m_e_over_m_mu_85dps": "-1.550152014599554842983541498177745262401867732129277126225394767829014919014743331036",
+      "c2_tau_heavy_decoupled_85dps": "-0.001779748591387373927224536694084109362866327879627207055903266125851502628570440366409",
+      "channels_ppb": [
+        {
+          "channel": "1L_QED_MSbar_to_pole_common_mu",
+          "formula": "-(3/2) * (alpha/pi) * ln(m_mu/m_e)",
+          "shift_ppb": "-18576512.0595",
+          "ratio_to_needed_neg211ppb": "87954.546",
+          "sign_matches_needed_negative": true,
+          "verdict": "EXCLUDED_87955x_too_large_proves_bare_QOU_is_not_common_mu_MSbar"
+        },
+        {
+          "channel": "2L_QED_electron_loop_full_Bekavac_Eq15",
+          "formula": "-z_m^{FM}(m_e/m_mu) * (alpha/pi)^2",
+          "shift_ppb": "-8363.83010172",
+          "ratio_to_needed_neg211ppb": "39.600377",
+          "sign_matches_needed_negative": true,
+          "verdict": "EXCLUDED_39.6x_too_large"
+        },
+        {
+          "channel": "2L_QED_electron_loop_finite_mass_recoil_exact",
+          "formula": "[-z_m^{FM}(m_e/m_mu) - (-71/96 - pi^2/12)] * (alpha/pi)^2",
+          "shift_ppb": "64.1974432197",
+          "leading_linear_pi2_over_4_ppb": "64.3853033881",
+          "qcd_normalized_pi2_over_8_comparison_ppb": "32.1926516941",
+          "ratio_to_needed_neg211ppb": "-0.30395679",
+          "sign_matches_needed_negative": false,
+          "verdict": "EXCLUDED_WRONG_SIGN_positive_and_3.29x_too_small"
+        },
+        {
+          "channel": "2L_HVP_2pi_Gounaris_Sakurai_QOU_KSRF_hbar_q",
+          "formula": "(alpha^2 / (12 pi^2)) * int (ds/s) R_{pipi}^{GS,KSRF}(s) g_1^{dec}(s/m_mu^2)",
+          "m_rho_ksrf_mev": "826.0706337876",
+          "Gamma_rho_ksrf_mev": "180.3016686386",
+          "shift_ppb": "-421.054345547",
+          "shift_85dps": "-0.0000004210543455474306193840468819648428759044234349460775821294776245088702467071031598786",
+          "ratio_to_needed_neg211ppb": "1.9935736",
+          "sign_matches_needed_negative": true,
+          "verdict": "RIGHT_SIGN_AND_ORDER_OF_MAGNITUDE_BUT_1.99x_TOO_LARGE"
+        },
+        {
+          "channel": "2L_HVP_2pi_Gounaris_Sakurai_PDG2024",
+          "formula": "(alpha^2 / (12 pi^2)) * int (ds/s) R_{pipi}^{GS,PDG}(s) g_1^{dec}(s/m_mu^2)",
+          "shift_ppb": "-484.617596398",
+          "shift_85dps": "-0.0000004846175963982151308298632486751679050601541214772783433009432223232104654256186025862",
+          "ratio_to_needed_neg211ppb": "2.2945277",
+          "sign_matches_needed_negative": true,
+          "verdict": "RIGHT_SIGN_AND_ORDER_OF_MAGNITUDE_BUT_2.29x_TOO_LARGE"
+        },
+        {
+          "channel": "2L_HVP_narrow_width_rho_omega_phi_benchmarks",
+          "rho_nw_ppb": "-556.335362873",
+          "omega_nw_ppb": "-46.311616267",
+          "phi_nw_ppb": "-50.5620567844",
+          "sum_rho_omega_phi_nw_ppb": "-653.209035924",
+          "sign_matches_needed_negative": true,
+          "verdict": "TOTAL_LO_HVP_600_to_750_ppb_negative_2.8x_to_3.5x_too_large"
+        },
+        {
+          "channel": "2L_QED_heavy_tau_EFT_decoupling_exact_Bekavac",
+          "formula": "[-z_m^{FM}(m_tau/m_mu) - BW(m_tau/m_mu)] * (alpha/pi)^2",
+          "shift_ppb": "-9.60261619632",
+          "heavy_mu_on_e_ppb": "-0.105699831202",
+          "ratio_to_needed_neg211ppb": "0.04546568",
+          "sign_matches_needed_negative": true,
+          "verdict": "EXCLUDED_22.0x_too_small_exact_negative_sign"
+        },
+        {
+          "channel": "3L_QED_Bekavac_heavy_light_electron_loop",
+          "formula": "-z_m^{(3),QED}(0) * (alpha/pi)^3",
+          "bare_alpha_over_pi_cube_ppb": "12.5327498032",
+          "shift_ppb": "14.8262430172",
+          "ratio_to_needed_neg211ppb": "-0.07019808",
+          "sign_matches_needed_negative": false,
+          "verdict": "EXCLUDED_WRONG_SIGN_and_14.2x_too_small"
+        },
+        {
+          "channel": "1L_Electroweak_W_Z_H_non_universal",
+          "unit_scale_GF_mmu2_ppb": "1.16611866115",
+          "higgs_log_running_ppb": "22.7187554099",
+          "verdict": "EXCLUDED_181x_to_9.3x_too_small"
+        }
+      ]
+    },
+    "mechanism_2_dglz_higher_loops_and_trans_series": {
+      "even_loops_surviving_imaginary_channel": [
+        {
+          "loop_n": 2,
+          "S_n_abs_85dps": "0.0882062911261928251333421747989101668350502675551582727250642443239410332685037055921",
+          "signed_rel_shift_ppb": "-426594.791738",
+          "ratio_to_needed_neg211ppb": "2019.806"
+        },
+        {
+          "loop_n": 4,
+          "S_n_abs_85dps": "0.01070157134763349539496553209400919083599206949799394981097580786915603332920903543716",
+          "signed_rel_shift_ppb": "1524.30485535",
+          "ratio_to_needed_neg211ppb": "-7.2171537"
+        },
+        {
+          "loop_n": 6,
+          "S_n_abs_85dps": "0.008643455982295262043489663826806785993703093531443639873832721021788499644506227313605",
+          "signed_rel_shift_ppb": "-20.1440826864",
+          "ratio_to_needed_neg211ppb": "0.095376551"
+        },
+        {
+          "loop_n": 8,
+          "S_n_abs_85dps": "0.01666738225398708255098263217277321977195542846241054394608463967150436307271722811306",
+          "signed_rel_shift_ppb": "0.533878635348",
+          "ratio_to_needed_neg211ppb": "-0.0025277648"
+        }
+      ],
+      "odd_loops_killed_by_amphicheiral_parity": [
+        {
+          "loop_n": 3,
+          "S_n_exact_85dps": "-0.01851851851851851851851851851851851851851851851851851851851851851851851851851851851852",
+          "orthogonal_channel_abs_ppb": "17747.8497371",
+          "real_mass_channel_projection": "0 (killed identically by amphicheiral parity conj(S_n) = (-1)^{n-1} S_n)"
+        },
+        {
+          "loop_n": 5,
+          "S_n_exact_85dps": "0.008401920438957475994513031550068587105624142661179698216735253772290809327846364883402",
+          "orthogonal_channel_abs_ppb": "158.101176881",
+          "real_mass_channel_projection": "0 (killed identically by amphicheiral parity conj(S_n) = (-1)^{n-1} S_n)"
+        },
+        {
+          "loop_n": 7,
+          "S_n_exact_85dps": "-0.01100209148334434114040881301969550712120442344493556199088892275906450574946231096208",
+          "orthogonal_channel_abs_ppb": "3.04866769208",
+          "real_mass_channel_projection": "0 (killed identically by amphicheiral parity conj(S_n) = (-1)^{n-1} S_n)"
+        }
+      ],
+      "non_perturbative_trans_series_instantons": {
+        "exp_neg_Vol_over_hbar_q_ppb": "1.26656085182",
+        "exp_neg_2Vol_over_hbar_q_ppb": "1.60417639137e-9",
+        "exp_neg_Vol_over_ln_q_ppb": "3.55691500513",
+        "exp_neg_4pi2_over_ln_q_modular_dual": "4.78717166576e-165",
+        "verdict": "EXCLUDED_59x_to_167x_too_small"
+      },
+      "garoufalidis_kashaev_3d_index_q_series": {
+        "G_0_at_q0_inv_85dps": "0.1922789823530699386455031776808023877691542094501932074937120354609780917207741697406",
+        "verdict": "EXCLUDED_oscillatory_O_1_at_real_q0_inv"
+      }
+    },
+    "mechanism_3_three_way_pin_triangulation_and_koide": {
+      "exact_analytic_elasticities_at_q_p": {
+        "E_mu_85dps": "-18.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+        "E_FBor_85dps": "-2.675293693735074180674569049360110649493720772950474654532141515908882381119658400031",
+        "E_p_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+        "E_alpha_FormC_85dps": "6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+        "ratio_E_p_over_E_mu": "1.15460934839",
+        "ratio_E_alpha_over_E_mu": "-0.375763289671",
+        "ratio_E_alpha_over_E_p": "-0.325446256083"
+      },
+      "f7_prefactor_robustness_arms": [
+        {
+          "arm": "Form-C_1_over_64pi2",
+          "alpha_inv_at_q_p_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "alpha_inv_err_ppb": "-0.0241121992394",
+          "alpha_inv_pull_sigma": "-0.157345",
+          "dq_alpha_vs_q_p_ppb": "0.00352858511239"
+        },
+        {
+          "arm": "Half_F7_1_over_128pi2",
+          "alpha_inv_at_q_p_85dps": "137.0359991503233365604944003532775981921513579959368420859259927872332739537309754322",
+          "alpha_inv_err_ppb": "-0.194669018358",
+          "alpha_inv_pull_sigma": "-1.27032",
+          "dq_alpha_vs_q_p_ppb": "0.0284879115798"
+        },
+        {
+          "arm": "Pure_Form_B_c2_eq_0",
+          "alpha_inv_at_q_p_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+          "alpha_inv_err_ppb": "-0.365225837593",
+          "alpha_inv_pull_sigma": "-2.38329",
+          "dq_alpha_vs_q_p_ppb": "0.0534472380572"
+        }
+      ],
+      "muon_pin_vs_proton_pin": {
+        "q_mu_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+        "dq_mu_vs_q_p_ppb": "11.6140603426",
+        "ratio_dq_mu_over_dq_alpha_FormB": "217.29954",
+        "tandem_shift_required_on_m_p_ppb": "243.860255494",
+        "tandem_shift_required_on_m_p_sigma": "13992.646",
+        "tandem_shift_required_on_alpha_inv_ppb": "-79.363407158",
+        "tandem_shift_required_on_alpha_inv_sigma": "-517.8878"
+      },
+      "koide_tau_cross_check": {
+        "m_tau_over_m_e_from_CODATA_m_mu": "3477.44163628",
+        "m_tau_over_m_e_from_QOU_m_mu": "3477.44230642",
+        "relative_shift_ppb": "192.708345527",
+        "shift_in_PDG_sigma": "0.00380485"
+      }
+    },
+    "mechanism_4_preregistered_qou_geometric_candidates": {
+      "step_definition_sweep": [
+        {
+          "step_name": "hbar_q = 1 - q^{-1} (canonical)",
+          "step_value_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+          "m_mu_over_m_e_pred": "206.76832637067",
+          "rel_err_vs_codata_pct": "2.11205864459e-5",
+          "verdict": "CANONICAL_BASELINE_+211.21ppb"
+        },
+        {
+          "step_name": "ln(q)",
+          "step_value_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+          "m_mu_over_m_e_pred": "186.45043066398",
+          "rel_err_vs_codata_pct": "-9.82638718604",
+          "verdict": "EXCLUDED_-9.83pct"
+        },
+        {
+          "step_name": "2 sinh(ln(q)/2) = q^{1/2} - q^{-1/2}",
+          "step_value_85dps": "0.1043880582591816378331171593498066026336608612502418764560106353271153304806388208996",
+          "m_mu_over_m_e_pred": "186.28136577027",
+          "rel_err_vs_codata_pct": "-9.9081525765",
+          "exact_scaling_residual_M_sh_minus_p_M_hb": "1.20196925415e-112",
+          "verdict": "EXCLUDED_-9.91pct_exact_drop_hbar_q"
+        },
+        {
+          "step_name": "h_0 / 2 = (q - q^{-1}) / 2",
+          "step_value_85dps": "0.1045301493978196577154231065648374719298787476315122776908480272294879494591249511834",
+          "m_mu_over_m_e_pred": "185.7752736716",
+          "rel_err_vs_codata_pct": "-10.1529155025",
+          "exact_scaling_residual": "1.29942622071e-113",
+          "verdict": "EXCLUDED_-10.15pct"
+        },
+        {
+          "step_name": "q - 1",
+          "step_value_85dps": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+          "m_mu_over_m_e_pred": "167.82428838268",
+          "rel_err_vs_codata_pct": "-18.8346074208",
+          "exact_scaling_residual_M_s_minus_p2_M_hb": "1.94913933106e-113",
+          "verdict": "EXCLUDED_-18.83pct"
+        }
+      ],
+      "f7_regulator_and_h3_invariants_ppb": {
+        "Delta_B3_85dps": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+        "Delta_B3_times_alpha_sq_ppb": "14683.3626641",
+        "Delta_B3_times_alpha_over_pi_sq_ppb": "1487.73568498",
+        "c2_F7_times_alpha_sq_ppb": "46.7450473033",
+        "c2_F7_times_alpha_cube_ppb": "0.341115090816",
+        "Delta_B3_over_64pi2_ppb": "436531.057614",
+        "hbar_q_sq_Delta_B3_over_64pi2_ppb": "4285.50678568",
+        "p0_pow6_over_64pi2_ppb": "846511.156449"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, PDG 2024, Gray et al. (1990), Bekavac et al. (2007), and DGLZ (2009) benchmarks isolated strictly for post-derivation comparison and diagnostic four-mechanism gap certification (zero fitting, selected = none).",
+      "datasets": {
+        "codata_2022_fundamental_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "alpha_em_inv": "137.035999177",
+          "alpha_em_inv_unc": "0.000000021",
+          "m_e_mev": "0.51099895069",
+          "m_tau_over_m_e": "3477.23",
+          "m_tau_over_m_e_unc": "0.23"
+        },
+        "pdg_2024_electroweak_and_hadron_parameters": {
+          "citation": "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+          "m_tau_mev": "1776.93",
+          "m_tau_mev_unc": "0.09",
+          "m_pi_charged_mev": "139.57039",
+          "m_rho_mev": "775.26",
+          "gamma_rho_mev": "149.1",
+          "gamma_rho_ee_mev": "0.00704",
+          "m_omega_mev": "782.66",
+          "gamma_omega_ee_mev": "0.00060",
+          "m_phi_mev": "1019.461",
+          "gamma_phi_ee_mev": "0.00127",
+          "G_F_mev_inv2": "1.1663788e-11",
+          "m_W_mev": "80369.2",
+          "m_Z_mev": "91188.0",
+          "m_H_mev": "125200.0"
+        },
+        "gray_broadhurst_grafe_schilcher_1990_and_bekavac_2007": {
+          "citation": "N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Z. Phys. C 48 (1990) 673; S. Bekavac, A. Grozin, D. Seidel, and M. Steinhauser, JHEP 10 (2007) 006, arXiv:0708.1729",
+          "two_loop_zFM_eq15_c2_0": "-71/96 - pi^2/12",
+          "two_loop_zFM_eq15_c2_1": "pi^2/6 - 143/96",
+          "two_loop_qed_linear_recoil": "+(pi^2 / 4) * (m_e / m_mu) * (alpha / pi)^2",
+          "two_loop_heavy_decoupling_leading": "-(2/15 * ln(x) + 19/150) / x^2",
+          "three_loop_qed_z3_0_sum": "z_FFM(0) + z_FMH(0) + z_FMM(0) = 0.842 - 0.067 - 1.958 = -1.183"
+        },
+        "dglz_2009_figure_eight_higher_loop_invariants": {
+          "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, Exact results for perturbative Chern-Simons theory with complex gauge group, Commun. Num. Theor. Phys. 3 (2009) 363-443, arXiv:0903.2472",
+          "S2_exact": "+11 * i * sqrt(3) / 216",
+          "S3_exact": "-1 / 54",
+          "S4_exact": "-1081 * i * sqrt(3) / 174960",
+          "S5_exact": "+49 / 5832",
+          "S6_exact": "+110011 * i * sqrt(3) / 22044960",
+          "S7_exact": "-51973 / 4723920",
+          "S8_exact": "-32729683 * i * sqrt(3) / 3401222400"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, PDG 2024, Gray et al. (1990), Bekavac et al. (2007), and DGLZ (2009) benchmarks isolated strictly for post-derivation comparison and diagnostic four-mechanism gap certification (zero fitting, selected = none).",
+    "datasets": {
+      "codata_2022_fundamental_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "m_p_over_m_e": "1836.152673426",
+        "m_p_over_m_e_unc": "0.000000032",
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "alpha_em_inv": "137.035999177",
+        "alpha_em_inv_unc": "0.000000021",
+        "m_e_mev": "0.51099895069",
+        "m_tau_over_m_e": "3477.23",
+        "m_tau_over_m_e_unc": "0.23"
+      },
+      "pdg_2024_electroweak_and_hadron_parameters": {
+        "citation": "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "m_tau_mev": "1776.93",
+        "m_tau_mev_unc": "0.09",
+        "m_pi_charged_mev": "139.57039",
+        "m_rho_mev": "775.26",
+        "gamma_rho_mev": "149.1",
+        "gamma_rho_ee_mev": "0.00704",
+        "m_omega_mev": "782.66",
+        "gamma_omega_ee_mev": "0.00060",
+        "m_phi_mev": "1019.461",
+        "gamma_phi_ee_mev": "0.00127",
+        "G_F_mev_inv2": "1.1663788e-11",
+        "m_W_mev": "80369.2",
+        "m_Z_mev": "91188.0",
+        "m_H_mev": "125200.0"
+      },
+      "gray_broadhurst_grafe_schilcher_1990_and_bekavac_2007": {
+        "citation": "N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Z. Phys. C 48 (1990) 673; S. Bekavac, A. Grozin, D. Seidel, and M. Steinhauser, JHEP 10 (2007) 006, arXiv:0708.1729",
+        "two_loop_zFM_eq15_c2_0": "-71/96 - pi^2/12",
+        "two_loop_zFM_eq15_c2_1": "pi^2/6 - 143/96",
+        "two_loop_qed_linear_recoil": "+(pi^2 / 4) * (m_e / m_mu) * (alpha / pi)^2",
+        "two_loop_heavy_decoupling_leading": "-(2/15 * ln(x) + 19/150) / x^2",
+        "three_loop_qed_z3_0_sum": "z_FFM(0) + z_FMH(0) + z_FMM(0) = 0.842 - 0.067 - 1.958 = -1.183"
+      },
+      "dglz_2009_figure_eight_higher_loop_invariants": {
+        "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, Exact results for perturbative Chern-Simons theory with complex gauge group, Commun. Num. Theor. Phys. 3 (2009) 363-443, arXiv:0903.2472",
+        "S2_exact": "+11 * i * sqrt(3) / 216",
+        "S3_exact": "-1 / 54",
+        "S4_exact": "-1081 * i * sqrt(3) / 174960",
+        "S5_exact": "+49 / 5832",
+        "S6_exact": "+110011 * i * sqrt(3) / 22044960",
+        "S7_exact": "-51973 / 4723920",
+        "S8_exact": "-32729683 * i * sqrt(3) / 3401222400"
+      }
+    }
+  }
+}

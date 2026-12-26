@@ -15,7 +15,7 @@ Let `x` be an operator on a module over a `ℚ`-algebra. `ExpAt x f g` says that
 
 Base ring: any commutative `ℚ`-algebra.
 
--- Ref: [toledanolaredo2002] §2, §3.
+-- Ref: [toledano-laredo2000] §2, §3.
 -/
 
 set_option autoImplicit false

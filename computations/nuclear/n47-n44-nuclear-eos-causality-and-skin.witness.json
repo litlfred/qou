@@ -1,0 +1,609 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:57:09.320591+00:00",
+  "commitSha": "99f8a23a7e6e3a9ee53880b81be46a2431b5a911",
+  "assertions": [
+    {
+      "name": "sympy_exact_all_stage_t2_hvh_causality_skyrme_and_skin_identities",
+      "computed": "13",
+      "expected": "13",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge (exact SymPy verification)"
+    },
+    {
+      "name": "hvh_thermodynamic_identity_rel_err_below_1e_105_all_models_all_densities",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact P + eps = n mu_B across all 3 RMF models and n/n_0 in {1..8}"
+    },
+    {
+      "name": "mechanical_saturation_P_eq_0_at_n0_rel_err_below_1e_105",
+      "computed": "0e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact saturation pressure P(n_0) = 0 across all 3 QOU RMF models"
+    },
+    {
+      "name": "global_relativistic_causality_0_lt_cs2_lt_1_all_3_models_to_8n0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge.relativistic_rmf_global_causality_and_conformal_window"
+    },
+    {
+      "name": "nonrelativistic_skyrme_sigma1_acausality_violation_below_6n0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge.nonrelativistic_skyrme_acausality_violation_no_go"
+    },
+    {
+      "name": "boguta_bodmer_hls_and_n44_strictly_soften_linear_qhd1_K_inf",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge.boguta_bodmer_vector_incompressibility_softening"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "3.06756318516e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across saturation, Jet2 K_sym, skins & c_s^2"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "1.49406247813e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous interval radius across all certified nuclear EOS observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 149,
+  "computation": "n47-n44-nuclear-eos-causality-and-skin",
+  "scriptFile": "n47_n44_nuclear_eos_causality_and_skin_probe.py",
+  "scriptHash": "49ad4ea54857",
+  "scriptCommitSha": "99f8a23a7e6e3a9ee53880b81be46a2431b5a911",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n47_n44_nuclear_eos_causality_and_skin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n47_n44_nuclear_eos_causality_and_skin_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge",
+    "honest_root_status": {
+      "N47_N44_N43_EOS": "UNIFIED_ZERO_FIT_RMF_CAUSALITY_AND_SKIN_SCORECARD_CONTINUUM_BRIDGE_OPEN",
+      "key_findings": [
+        "All 3 zero-fit QOU nuclear EOS models (Linear QHD-I, HLS Chiral BB, N44 Thermal-Gluing BB) satisfy exact HVH saturation (P(n_0)=0, rel err < 1e-105) and strict global causality 0 < c_s^2(n) < 1 up to 8 n_0, whereas a matching non-relativistic Skyrme sigma=1 EOS violates causality (c_s^2 > 1) below 5 n_0.",
+        "Quartic vector self-coupling zeta > 0 (HLS 1/g_rho^2 and N44 alpha=2) simultaneously softens K_inf from 573.1 MeV to 232.2 MeV (HLS) / 247.0 MeV (N44), softens L_sym from 94.3 MeV to 72.5 / 72.0 MeV with negative K_sym, AND keeps dP_w/dE_w in (1/3, 1) so high-density c_s^2 turns over back toward the conformal limit 1/3+ rather than approaching Zel'dovich 1-.",
+        "In the PREX-2 vs CREX neutron-skin tension, QOU's softened HLS & N44 EOS droplet skins land directly on CREX (48Ca: 0.1246 / 0.1238 fm, +0.14 / +0.11 sigma vs 0.121 +/- 0.026 fm) and RCNP (208Pb: 0.1414 / 0.1401 fm, -0.58 / -0.64 sigma vs 0.156 +/- 0.025 fm), sitting ~2.0 sigma below PREX-2 (0.283 +/- 0.071 fm) while Linear QHD-I sits higher (208Pb 0.1980 fm, -1.20 sigma vs PREX-2; 48Ca 0.1576 fm, +1.41 sigma vs CREX)."
+      ],
+      "remaining_open_premises": {
+        "N47_continuum_bridge": "Deriving the continuum Boguta-Bodmer / HLS quartic-vector (zeta) and omega-rho (Lambda_V) effective Lagrangian directly from QOU's microscopic D_3 FCC / N44 simplicial braid lattice.",
+        "finite_nucleus_RHB": "Upgrading Myers-Swiatecki droplet skins for 208Pb and 48Ca to full self-consistent relativistic Hartree-Bogoliubov (RHB) finite-nucleus density profiles."
+      }
+    },
+    "sympy_exact_checks": [
+      {
+        "name": "vector_euler_P_plus_eps_eq_nV",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "vector_trace_eps_minus_P",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "dPw_dV_eq_n",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "dEw_dV_eq_n_plus_third_zeta_V3",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "vector_causal_gap_dEw_minus_dPw",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "vector_conformal_gap_3dPw_minus_dEw",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "fermi_gas_hvh_P_plus_eps_eq_nEf",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "fermi_gas_cs2_eq_kF2_over_3Ef2",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "skyrme_pressure_form",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "skyrme_acausal_excess",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "hp_softening_gap",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "droplet_kappa_monotonicity",
+        "residual": "0",
+        "exact_zero": true
+      },
+      {
+        "name": "quartic_vector_KV_softening",
+        "residual": "0",
+        "exact_zero": true
+      }
+    ],
+    "eos_models_85dps": {
+      "qou_linear_qhd1": {
+        "description": "QOU Zero-Fit Linear QHD-I (#18925: B=C=zeta=Lambda_V=0)",
+        "saturation_85dps": {
+          "n0_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+          "B_sat_MeV": "16.62488134648206714122085527406092115260829157909245857566138075938902861398662267540",
+          "M_star_over_MN": "0.5341012378546263153175509183901262600273392924763362446184918967024582771188879751623",
+          "K_inf_MeV": "573.0919058922398730861615313553285164663334504451725629633154269753287958383957013046",
+          "S0_MeV": "27.69948603180714218572953129068418836809799625880037574032542432079185710767908961741",
+          "L_sym_MeV": "94.25354318861841996226523876553114710572481044125484470468838879425064605149044682968",
+          "K_sym_MeV": "94.50279710558811362035828234131140903539131463649496708858632072563791698073260516802",
+          "zeta_quartic_vector": "0",
+          "Lambda_V_omega_rho": "0"
+        },
+        "neutron_skins_fm_85dps": {
+          "Delta_R_np_208Pb_QOU_kappa": "0.1181474249542279305493213",
+          "Delta_R_np_48Ca_QOU_kappa": "0.1101476308247157611597820",
+          "Delta_R_np_208Pb_EOS_kappa": "0.1980264946705310450021312",
+          "Delta_R_np_48Ca_EOS_kappa": "0.1576159608413651354611620",
+          "diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma": {
+            "K_inf_vs_ISGMR": "16.65459529",
+            "S0_vs_Oertel": "-1.250160615",
+            "L_vs_Oertel": "1.265250647",
+            "208Pb_EOS_vs_PREX2": "-1.196809934",
+            "208Pb_EOS_vs_RCNP": "1.681059787",
+            "48Ca_EOS_vs_CREX_exp": "1.408306186",
+            "208Pb_QOU_vs_PREX2": "-2.321867254",
+            "48Ca_QOU_vs_CREX_exp": "-0.4173988144"
+          }
+        },
+        "conformal_crossing_n_over_n0": "1.508991507024977216950032",
+        "high_density_causality_profile": [
+          {
+            "n_over_n0": 1,
+            "M_star_over_MN": "0.53410123785462631532",
+            "eps_MeV_fm_inv3": "136.74987889112014288",
+            "P_MeV_fm_inv3": "0e-110",
+            "mu_B_MeV": "922.28525279876180512",
+            "c_s_sq": "0.06904249877056755328201829",
+            "c_s_sq_kin_subconformal": "0.069102825412444132567",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 2,
+            "M_star_over_MN": "0.27156999242534876297",
+            "eps_MeV_fm_inv3": "285.57596032851566816",
+            "P_MeV_fm_inv3": "49.426944948622901198",
+            "mu_B_MeV": "1129.6837762753889418",
+            "c_s_sq": "0.5652077076553607376786716",
+            "c_s_sq_kin_subconformal": "0.20541205153777141622",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 3,
+            "M_star_over_MN": "0.18409994833633261928",
+            "eps_MeV_fm_inv3": "478.80320079598699566",
+            "P_MeV_fm_inv3": "181.92656975042580445",
+            "mu_B_MeV": "1485.3915006517211235",
+            "c_s_sq": "0.7571361987451220284534267",
+            "c_s_sq_kin_subconformal": "0.27358127710243808252",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 4,
+            "M_star_over_MN": "0.14500571823126981543",
+            "eps_MeV_fm_inv3": "727.12936112402869296",
+            "P_MeV_fm_inv3": "379.23773625842027877",
+            "mu_B_MeV": "1865.4240617463959353",
+            "c_s_sq": "0.8206247623524720625311324",
+            "c_s_sq_kin_subconformal": "0.29980056817915900998",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 5,
+            "M_star_over_MN": "0.12228197200030823854",
+            "eps_MeV_fm_inv3": "1032.1195118881726876",
+            "P_MeV_fm_inv3": "634.85186765491661156",
+            "mu_B_MeV": "2248.5184376862090803",
+            "c_s_sq": "0.8516923331059001245802485",
+            "c_s_sq_kin_subconformal": "0.31195025644525071537",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 6,
+            "M_star_over_MN": "0.10708815487979230485",
+            "eps_MeV_fm_inv3": "1393.8831028865282735",
+            "P_MeV_fm_inv3": "946.73596359836687927",
+            "mu_B_MeV": "2630.9815469225982037",
+            "c_s_sq": "0.8707536323871349427493004",
+            "c_s_sq_kin_subconformal": "0.31850567625002601269",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          },
+          {
+            "n_over_n0": 8,
+            "M_star_over_MN": "0.087574174006123017560",
+            "eps_MeV_fm_inv3": "2287.0360021425151346",
+            "P_MeV_fm_inv3": "1736.2493896915399882",
+            "mu_B_MeV": "3391.7916552997638299",
+            "c_s_sq": "0.8939885430259789976882726",
+            "c_s_sq_kin_subconformal": "0.32498133287330515558",
+            "dPw_over_dEw": "1.0000000000000000000",
+            "hvh_rel_resid": "0e-112"
+          }
+        ]
+      },
+      "qou_hls_chiral_bb": {
+        "description": "QOU Zero-Fit HLS Chiral Boguta-Bodmer (#19210: c=0, zeta=Lambda_V=1/g_rho^2)",
+        "saturation_85dps": {
+          "n0_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+          "B_sat_MeV": "16.62488134648206714122085527406092115260829157909245857566138075938902861398662267540",
+          "M_star_over_MN": "0.5341012378546263153175509183901262600273392924763362446184918967024582771188879751623",
+          "K_inf_MeV": "232.1672210967353466868872218592162651930588390888501974859794848902766796219500159164",
+          "S0_MeV": "27.69948603180714218572953129068418836809799625880037574032542432079185710767908961741",
+          "L_sym_MeV": "72.48713891768127340877373155705656656124175995259709050237809357011580203071813457905",
+          "K_sym_MeV": "-0.5502743154878870652757713105220824728357422580984733604431537978467689822498099580030",
+          "zeta_quartic_vector": "0.02875940367421454429871702",
+          "Lambda_V_omega_rho": "0.02875940367421454429871702"
+        },
+        "neutron_skins_fm_85dps": {
+          "Delta_R_np_208Pb_QOU_kappa": "0.1181474249542279305493213",
+          "Delta_R_np_48Ca_QOU_kappa": "0.1101476308247157611597820",
+          "Delta_R_np_208Pb_EOS_kappa": "0.1414019985946094553343331",
+          "Delta_R_np_48Ca_EOS_kappa": "0.1246094480796033972672145",
+          "diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma": {
+            "K_inf_vs_ISGMR": "-0.3916389452",
+            "S0_vs_Oertel": "-1.250160615",
+            "L_vs_Oertel": "0.4906455131",
+            "208Pb_EOS_vs_PREX2": "-1.994338048",
+            "208Pb_EOS_vs_RCNP": "-0.5839200562",
+            "48Ca_EOS_vs_CREX_exp": "0.1388249261",
+            "208Pb_QOU_vs_PREX2": "-2.321867254",
+            "48Ca_QOU_vs_CREX_exp": "-0.4173988144"
+          }
+        },
+        "conformal_crossing_n_over_n0": "2.887948977382748297351964",
+        "high_density_causality_profile": [
+          {
+            "n_over_n0": 1,
+            "M_star_over_MN": "0.53410123785462631532",
+            "eps_MeV_fm_inv3": "136.74987889112014288",
+            "P_MeV_fm_inv3": "0e-109",
+            "mu_B_MeV": "922.28525279876180512",
+            "c_s_sq": "0.02797004269704603164256627",
+            "c_s_sq_kin_subconformal": "0.069102825412444132567",
+            "dPw_over_dEw": "0.71969813364331144562",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 2,
+            "M_star_over_MN": "0.31228265165615194063",
+            "eps_MeV_fm_inv3": "277.90505658697450152",
+            "P_MeV_fm_inv3": "17.793033107280704169",
+            "mu_B_MeV": "997.14160486721299461",
+            "c_s_sq": "0.2296712849768658450902266",
+            "c_s_sq_kin_subconformal": "0.18280141580584733984",
+            "dPw_over_dEw": "0.57399826853183140163",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 3,
+            "M_star_over_MN": "0.22069652966540617558",
+            "eps_MeV_fm_inv3": "434.90130028700859662",
+            "P_MeV_fm_inv3": "64.363475524886393354",
+            "mu_B_MeV": "1122.4008477058353638",
+            "c_s_sq": "0.3400803254264038677402102",
+            "c_s_sq_kin_subconformal": "0.25370338702443751853",
+            "dPw_over_dEw": "0.51133092558102350279",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 4,
+            "M_star_over_MN": "0.17595364205920685064",
+            "eps_MeV_fm_inv3": "610.50763015573118835",
+            "P_MeV_fm_inv3": "127.48175450250348127",
+            "mu_B_MeV": "1244.3095593785564105",
+            "c_s_sq": "0.3717088023034079681843774",
+            "c_s_sq_kin_subconformal": "0.28619956629259440987",
+            "dPw_over_dEw": "0.47680409652759392311",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 5,
+            "M_star_over_MN": "0.14928004355512506065",
+            "eps_MeV_fm_inv3": "803.25425939722691037",
+            "P_MeV_fm_inv3": "200.15488035779630191",
+            "mu_B_MeV": "1353.4629202214854526",
+            "c_s_sq": "0.3803316284831423299558698",
+            "c_s_sq_kin_subconformal": "0.30243755067221290204",
+            "dPw_over_dEw": "0.45479493688035355145",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 6,
+            "M_star_over_MN": "0.13126623919875775860",
+            "eps_MeV_fm_inv3": "1011.2928921861119645",
+            "P_MeV_fm_inv3": "279.50778366870604767",
+            "mu_B_MeV": "1450.9292894163307523",
+            "c_s_sq": "0.3818818999295197157552777",
+            "c_s_sq_kin_subconformal": "0.31154146674714268370",
+            "dPw_over_dEw": "0.43943608922057865752",
+            "hvh_rel_resid": "0e-111"
+          },
+          {
+            "n_over_n0": 8,
+            "M_star_over_MN": "0.10796959633936747641",
+            "eps_MeV_fm_inv3": "1467.2448289772436269",
+            "P_MeV_fm_inv3": "453.16576709237923119",
+            "mu_B_MeV": "1618.9834923763355689",
+            "c_s_sq": "0.3793423418552033423187294",
+            "c_s_sq_kin_subconformal": "0.32080136864906122992",
+            "dPw_over_dEw": "0.41922031344098497962",
+            "hvh_rel_resid": "0e-111"
+          }
+        ]
+      },
+      "qou_n44_thermal_gluing_bb": {
+        "description": "QOU Zero-Fit N44 Thermal-Step Cell-Gluing (#19216: alpha=2, Lambda_V=1/g_rho^2)",
+        "saturation_85dps": {
+          "n0_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+          "B_sat_MeV": "16.62488134648206714122085527406092115260829157909245857566138075938902861398662267540",
+          "M_star_over_MN": "0.5341012378546263153175509183901262600273392924763362446184918967024582771188879751623",
+          "K_inf_MeV": "247.0469221509982487718176242899810751038962006157743878194369064863605381563606922720",
+          "S0_MeV": "27.69948603180714218572953129068418836809799625880037574032542432079185710767908961741",
+          "L_sym_MeV": "71.99967987312181308300670549059731611662698398821110869467082113737359091377638203887",
+          "K_sym_MeV": "-8.106719505882885321218173247305424599352115298302503713868542566299878154001512606091",
+          "zeta_quartic_vector": "0.03165314221765297166048015",
+          "Lambda_V_omega_rho": "0.02875940367421454429871702"
+        },
+        "neutron_skins_fm_85dps": {
+          "Delta_R_np_208Pb_QOU_kappa": "0.1181474249542279305493213",
+          "Delta_R_np_48Ca_QOU_kappa": "0.1101476308247157611597820",
+          "Delta_R_np_208Pb_EOS_kappa": "0.1401338919100026437596386",
+          "Delta_R_np_48Ca_EOS_kappa": "0.1238350804068477513208883",
+          "diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma": {
+            "K_inf_vs_ISGMR": "0.3523461075",
+            "S0_vs_Oertel": "-1.250160615",
+            "L_vs_Oertel": "0.4732982161",
+            "208Pb_EOS_vs_PREX2": "-2.012198705",
+            "208Pb_EOS_vs_RCNP": "-0.6346443236",
+            "48Ca_EOS_vs_CREX_exp": "0.1090415541",
+            "208Pb_QOU_vs_PREX2": "-2.321867254",
+            "48Ca_QOU_vs_CREX_exp": "-0.4173988144"
+          }
+        },
+        "conformal_crossing_n_over_n0": "3.131588051394393586031113",
+        "high_density_causality_profile": [
+          {
+            "n_over_n0": 1,
+            "M_star_over_MN": "0.53410123785462631532",
+            "eps_MeV_fm_inv3": "136.74987889112014288",
+            "P_MeV_fm_inv3": "0e-109",
+            "mu_B_MeV": "922.28525279876180512",
+            "c_s_sq": "0.02976265524519556230322119",
+            "c_s_sq_kin_subconformal": "0.069102825412444132567",
+            "dPw_over_dEw": "0.69995679335761104287",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 2,
+            "M_star_over_MN": "0.32065411535533856825",
+            "eps_MeV_fm_inv3": "277.89893391686126625",
+            "P_MeV_fm_inv3": "17.367916067333407686",
+            "mu_B_MeV": "995.68739507838125978",
+            "c_s_sq": "0.2191812510711129062486884",
+            "c_s_sq_kin_subconformal": "0.17842349504372657492",
+            "dPw_over_dEw": "0.55941045481945230370",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 3,
+            "M_star_over_MN": "0.23003777460755018279",
+            "eps_MeV_fm_inv3": "434.22575461577672156",
+            "P_MeV_fm_inv3": "61.641956922138439963",
+            "mu_B_MeV": "1114.7638823008040281",
+            "c_s_sq": "0.3262734330930553073520608",
+            "c_s_sq_kin_subconformal": "0.24857026929974437793",
+            "dPw_over_dEw": "0.50035378516151442694",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 4,
+            "M_star_over_MN": "0.18461016621261704629",
+            "eps_MeV_fm_inv3": "608.28950366576387574",
+            "P_MeV_fm_inv3": "122.02329320077464797",
+            "mu_B_MeV": "1231.3662138898678118",
+            "c_s_sq": "0.3605042422174808480627087",
+            "c_s_sq_kin_subconformal": "0.28217699120279756950",
+            "dPw_over_dEw": "0.46798118500886458201",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 5,
+            "M_star_over_MN": "0.15720810227646866976",
+            "eps_MeV_fm_inv3": "798.79831981264240778",
+            "P_MeV_fm_inv3": "191.94633034298213985",
+            "mu_B_MeV": "1336.3802403881109956",
+            "c_s_sq": "0.3713685133985064850970802",
+            "c_s_sq_kin_subconformal": "0.29941157056106272285",
+            "dPw_over_dEw": "0.44737283488213934704",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 6,
+            "M_star_over_MN": "0.13858842820553342350",
+            "eps_MeV_fm_inv3": "1004.0472434651652278",
+            "P_MeV_fm_inv3": "268.56732244651864394",
+            "mu_B_MeV": "1430.4871250522901499",
+            "c_s_sq": "0.3744812180157385017990463",
+            "c_s_sq_kin_subconformal": "0.30922325757063003322",
+            "dPw_over_dEw": "0.43299501730558527591",
+            "hvh_rel_resid": "0e-110"
+          },
+          {
+            "n_over_n0": 8,
+            "M_star_over_MN": "0.11438726824401762989",
+            "eps_MeV_fm_inv3": "1453.1144322293303222",
+            "P_MeV_fm_inv3": "436.76035077107873520",
+            "mu_B_MeV": "1593.2405718849958026",
+            "c_s_sq": "0.3738501298719608899331184",
+            "c_s_sq_kin_subconformal": "0.31933174002830719112",
+            "dPw_over_dEw": "0.41406562557170688747",
+            "hvh_rel_resid": "0e-110"
+          }
+        ]
+      }
+    },
+    "skyrme_sigma1_acausality_countermodel_85dps": {
+      "matched_K_inf_MeV": "232.16722109673534669",
+      "n_acausal_over_n0": "4.9259181011425869144",
+      "c_s_sq_at_6n0_superluminal": "1.2245365952588039478"
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "max_hvh_rel_err": "0",
+      "max_sat_P_rel_err": "0e-111",
+      "max_flint_vs_mpmath_rel_diff": "3.06756318516e-108",
+      "max_arb_rel_radius": "1.49406247813e-108"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 & #19239 §4: all empirical nuclear-matter saturation, incompressibility, symmetry-energy, and neutron-skin measurements reside strictly on the diagnostic comparison target side with zero feedback into QOU couplings and zero pass/fail gates.",
+      "targets": {
+        "n0_sat_empirical_fm_inv3": {
+          "value": "0.153",
+          "uncertainty": "0.005",
+          "units": "fm^-3",
+          "citation": "M. Oertel et al., Rev. Mod. Phys. 89 (2017) 015007; G. Giuliani et al., Prog. Part. Nucl. Phys. 76 (2014) 116",
+          "role": "experimental_comparison_target_only"
+        },
+        "B_sat_empirical_MeV": {
+          "value": "16.0",
+          "uncertainty": "0.3",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "K_inf_ISGMR_MeV": {
+          "value": "240",
+          "uncertainty": "20",
+          "units": "MeV",
+          "citation": "U. Garg & G. Colo, Prog. Part. Nucl. Phys. 101 (2018) 55-95, DOI:10.1016/j.ppnp.2018.03.001",
+          "role": "experimental_comparison_target_only"
+        },
+        "S0_empirical_MeV": {
+          "value": "31.7",
+          "uncertainty": "3.2",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "L_sym_empirical_MeV": {
+          "value": "58.7",
+          "uncertainty": "28.1",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "K_sym_empirical_MeV": {
+          "value": "-100",
+          "uncertainty": "100",
+          "units": "MeV",
+          "citation": "B.-A. Li, B.-J. Cai, W.-J. Xie, N.-B. Zhang, Universe 7 (2021) 182, DOI:10.3390/universe7060182",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_R_np_208Pb_PREX2_fm": {
+          "value": "0.283",
+          "uncertainty": "0.071",
+          "units": "fm",
+          "citation": "D. Adhikari et al. (PREX-2 Collaboration), Phys. Rev. Lett. 126 (2021) 172502, DOI:10.1103/PhysRevLett.126.172502",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_R_np_208Pb_RCNP_fm": {
+          "value": "0.156",
+          "uncertainty": "0.025",
+          "units": "fm",
+          "citation": "A. Tamii et al., Phys. Rev. Lett. 107 (2011) 062502 & X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316",
+          "role": "experimental_comparison_target_only"
+        },
+        "Delta_R_np_48Ca_CREX_fm": {
+          "value": "0.121",
+          "uncertainty": "0.026",
+          "stat_plus_syst_note": "0.121 +/- 0.026 (exp) +/- 0.024 (model) -> 0.035 combined",
+          "units": "fm",
+          "citation": "D. Adhikari et al. (CREX Collaboration), Phys. Rev. Lett. 129 (2022) 042501, DOI:10.1103/PhysRevLett.129.042501",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

@@ -15,8 +15,6 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)  # the h2_one_rule base works at 40 dps; stated here so this
-                                # probe does not rely on an import side effect two modules away
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
@@ -26,14 +24,15 @@ import h2_gg_atom_probe as gg  # noqa: E402
 base, kct = gg.base, gg.kct
 ONE, ZERO, TOL, N, y, log = base.ONE, base.ZERO, base.TOL, base.N, base.y, base.log
 q = base.Q
-h = q - 1 / q
-b2 = q + 1 / q
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-P = base.V(0) * 3
-W_TOK = (2 / (q * b2), -h / (q * b2))            # W  = c sigma + d
-WP_TOK = (1 + h / b2, -h + h / (q * b2))          # W' = c sigma + d
-C21_V3 = -(q**4 - q**2 + 1) * (q**8 - 2 * q**6 - 2 * q**2 + 1) / q**6
+with mp.workdps(max(70, mp.mp.dps)):
+    h = q - 1 / q
+    b2 = q + 1 / q
+    P = base.V(0) * 3
+    W_TOK = (2 / (q * b2), -h / (q * b2))            # W  = c sigma + d
+    WP_TOK = (1 + h / b2, -h + h / (q * b2))          # W' = c sigma + d
+    C21_V3 = -(q**4 - q**2 + 1) * (q**8 - 2 * q**6 - 2 * q**2 + 1) / q**6
 
 
 def dressed(k, j, tok, s=0):
@@ -52,6 +51,11 @@ def every_level(lc):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
@@ -108,12 +112,8 @@ def main() -> int:
             w1 = P + [(c, d, g + 3) for c, d, g in e]
             w2 = w1 if atom2 == "pe" else e + [(c, d, g + 3) for c, d, g in P]
             x = w1 + kct.shift(w2, 6)
-            prefix = {}
-            for lam in base.two_row(N):
-                dim = kct.cols(list(lam))[1]
-                I = [[ONE if i == jj else ZERO for jj in range(dim)] for i in range(dim)]
-                prefix[lam] = kct.right_apply(I, x, list(lam))
-            dx = {lam: [prefix[lam][i][i] for i in range(len(prefix[lam]))] for lam in prefix}
+            prefix = base.build_prefix(x, N)
+            dx = base.prefix_diag(prefix)
             trx = mp.fsum(y(l) * mp.fsum(dx[l]) for l in base.two_row(N))
             out = []
             for kk in (0, 1, 2, 3):

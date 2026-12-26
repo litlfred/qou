@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chen-signature-group-like",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chen-signature-group-like",
+  "kind": "proposition",
+  "title": "Chen signatures are shuffle group-like and closed under concatenation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-connection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chen-signature-group-like"
+  ],
+  "tags": [
+    "chen-signature",
+    "shuffle-algebra",
+    "iterated-integrals",
+    "holonomy"
+  ],
+  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLike.chenSigMul",
+  "text": "chen-signature-group-like.md",
+  "provenance": "authored"
+}

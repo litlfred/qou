@@ -32,6 +32,6 @@ theorem volume_conjecture_borromean {δ : LaurentPolynomial ℤ}
     rw [(borJones_unique hδ d (J d)).1 (hJ d), map_borJones, spec_tU, borJones_quarterRoot d.succ_pos rfl, Complex.norm_real,
       Real.norm_eq_abs]
   simp only [key, Real.log_abs]
-  exact volume_conjecture_figureEight_borromean.2.2.comp (Filter.tendsto_add_atTop_nat 1)
+  exact volume_conjecture_figureEight_borromean.2.2.1.comp (Filter.tendsto_add_atTop_nat 1)
 
 end QOU.Knot.FigureEightVolume

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50faa1632947",
+          "ts": "60c2d5abbfa8",
+          "lean": "36b7b1ecda30",
+          "lean_statement": "337cd69ac713"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R12-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "031e82329801fc9310adfd5fabd8e1f140f84d7e",
+        "evidence": "Proof explains the Lean: graver_complete (:705) is the coordinate-range split with 252 leaves, 158 exfalso (inconsistent kernel equations) + the zero case + 93 dom_k witnesses, matching the text; minimality from completeness + decided antichain; circuits via isCircuit_gS_iff; the test set is nonOpt_iff (peeling by l1 norm), genericity off the hyperplanes and nonOpt_iff_of_cone (chamber argument); inRGB_isGraver argument as written; the x_alpha - x_p x_n x_d exclusion; fan_cover (:3370) is the sign split with 108 leaves. Cites the Sturmfels-Thomas dictionary as prose; mechanism paragraph first."
+      }
+    ]
+  }
+}

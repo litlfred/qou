@@ -1,0 +1,594 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:37:29.084648+00:00",
+  "commitSha": "c05971bd64c93664f1e298d30c8b6cea3ae62ce5",
+  "assertions": [
+    {
+      "name": "sympy_all_19_stage_t2_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of Theorems 1-7 (19/19)"
+    },
+    {
+      "name": "dual_flint_vs_mpmath_max_relative_diff",
+      "computed": "3.11862292969e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "400-bit python-flint (arb) vs 115-dps mpmath across constants + all 9 Option-A arms"
+    },
+    {
+      "name": "rk4_step_doubling_n200_vs_n400_convergence",
+      "computed": "1.98779936759e-11",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-10",
+      "source": "2-loop G_{3221} (with y_nu) + 2-loop SM RK4 step-doubling (n=200 vs n=400) convergence on kR14_g_U"
+    },
+    {
+      "name": "cleared_stage_t2_seesaw_f3_di_residuals_all_9_arms",
+      "computed": "7.22689342537e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorems 4 & 5 cleared polynomial identities evaluated across all 9 Option-A arms"
+    },
+    {
+      "name": "n70_bring_pole_wall_D13_gt_D14_gt_D15_gt_0_gt_D16",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 7: N70 Bring contraction-disk pole ceiling between k=15 and k=16"
+    },
+    {
+      "name": "option_a_gauge_hierarchy_MZ_lt_M4C7_lt_MR13_lt_MR14_lt_MR15_lt_MU",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 8: Option-A M_{4C}:=M_U > M_R satisfies SU(4)_C sup U(1)_{B-L} while M_{4C}(7) < M_R"
+    },
+    {
+      "name": "option_a_seesaw_inverse_monotonicity_across_kR_13_14_15",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6: strict inverse monotonicity m_nu3(13) > m_nu3(14) > m_nu3(15) > 0 for every boundary"
+    },
+    {
+      "name": "yukawa_suppression_strictly_lowers_mnu3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6: (1 - 3/[3]_q) suppression strictly lowers m_nu3 by (h_0^2/[3]_q)^2"
+    },
+    {
+      "name": "option_a_qcd_splitting_amplifies_yb_over_ytau_and_yt_over_ynu",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: 2-loop IR evolution from Option-A boundary strictly gives y_t/y_nu > 1 and y_b/y_tau > 1 at M_R(14)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 276,
+  "computation": "f6-optiona-seesaw-and-yukawa-unification",
+  "scriptFile": "f6_optiona_seesaw_and_yukawa_unification_probe.py",
+  "scriptHash": "ea5d96c7a6cf",
+  "scriptCommitSha": "c05971bd64c93664f1e298d30c8b6cea3ae62ce5",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f6_optiona_seesaw_and_yukawa_unification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f6_optiona_seesaw_and_yukawa_unification_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 + 115-dps FLINT/mpmath + SymPy structural stress test of qou-qk25 Option A (M_{4C}:=M_U > M_R) across 6 zero-PDG-Yukawa observables (m_t, m_b, m_tau, y_e, dm2_31, dm2_21), Type-I & d=5 chi_R seesaw, and thermal leptogenesis eta_B^max, with zero measurement-based pass/fail gates (#19239 Section 4).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "rk4_steps": 200,
+    "rk4_steps_fine": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "measurement_based_pass_fail_gates": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F6OptionASeesawAndYukawaUnificationBridge.lean",
+    "lean_sha256": "e73e59087725b1fc2e9f12bf33a086724f7f57eae7fe2b021ccc01419e2542c0",
+    "precision_config": {
+      "mpmath_work_dps": 115,
+      "flint_prec_bits": 400,
+      "output_dps": 85,
+      "rk4_steps": 200,
+      "rk4_steps_fine": 400
+    },
+    "sympy_stage_t2_verification": {
+      "checks": {
+        "thm1_lr_pr_no_ynu_eq_neg3_gU2": true,
+        "thm1_lr_pr_with_ynu_eq_pos1_gU2": true,
+        "thm1_lr_pr_jump_eq_4_gU2": true,
+        "thm1_lr_pr_general_no_ynu": true,
+        "thm1_lr_pr_general_with_ynu": true,
+        "thm2_su4_double_ratio_unconditional_exact_zero": true,
+        "thm3_option_a_btau_split_eq_neg24_gU2": true,
+        "thm3_option_a_tnu_split_eq_neg24_gU2": true,
+        "thm4_d5_double_seesaw_cleared": true,
+        "thm4_sweedler_rung_shift_15_13_eq_14sq": true,
+        "thm5_f3_squared_splitting_lock": true,
+        "thm5_di_v2_cancellation": true,
+        "thm5_di_sphaleron_etaB_lock": true,
+        "thm6_yukawa_suppression_quadratic": true,
+        "thm6_yukawa_suppression_quartic": true,
+        "thm7_d15_rewrite_qp_eq_1": true,
+        "thm7_d16_rewrite_qp_eq_1": true,
+        "thm7_d15_rational_upper_bound_pos": true,
+        "thm7_d16_rational_lower_bound_neg": true
+      },
+      "all_zero_defects": true,
+      "count_passed": 19,
+      "count_total": 19
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "3.11862292969347e-112",
+      "max_rk4_step_doubling_rel_diff": "1.98779936759153e-11",
+      "max_cleared_stage_t2_rel_residual": "7.22689342536863e-116"
+    },
+    "qou_exact_constants": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "s0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "q2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "h02_over_q3_eq_1_minus_3_over_q3": "0.01435953588753045010850860971447590877688710119971226737829991341427026606221391665120",
+      "r_tau_koide_4_1": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+      "r_inv_F3": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+      "r_inv_sq_F3": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+      "bring_denominators": {
+        "D_13": "0.188363901226127360661381484755",
+        "D_14": "0.0991013133731171217710586718212",
+        "D_15": "2.17526153121970273797570952586e-5",
+        "D_16": "-0.109954437814265439150252988145"
+      }
+    },
+    "diagnostic_pdg_runup_at_MU": {
+      "gU_ref": "0.5283370972117362550432454",
+      "yt_over_gU_at_MU": "0.77802777453735316387",
+      "yb_over_ytau_at_MU": "0.63162520157592051576",
+      "yb_over_yt_at_MU": "0.013452696399148263623"
+    },
+    "option_a_3x3_grid": {
+      "kR13_g_U": {
+        "k_R": 13,
+        "boundary": "g_U",
+        "M_R_GeV": "16118236901.7552490334564798869",
+        "gU": "0.528574745212763775467213648584",
+        "ynu_MR": "0.529202538338413955170288086681",
+        "double_ratio_MR": "0.999271316433520432224777428294",
+        "mt_pole_GeV": "190.455153052961724469547239489",
+        "mb_ms_GeV": "5.49799119614602852434985530660",
+        "mtau_pole_GeV": "1.40781241787938429024535356489",
+        "ye_pole": "2.32529012061773899614125054687e-6",
+        "mb_over_mtau": "3.90534358577953267690554607183",
+        "mD_GeV": "92.1360586799551270938461761010",
+        "mnu3_meV": "526673.814314746224721895261268",
+        "dm31_eV2": "277385.306684843785331828519097",
+        "dm21_eV2": "8295.65142519662626816677066508",
+        "MN3_req_for_NuFIT_GeV": "169341349563067.47969",
+        "k_req_effective_rung": "19.3388363641942",
+        "etaB_max_M1eqM3": "0.0001627029123513615979173472",
+        "etaB_max_M1_rinv_M3": "2.813706851827068112137885e-5",
+        "etaB_max_M1_rinv2_M3": "4.865890925739373686700203e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.3639989876",
+          "rel_mb_pct": "31.4365574025",
+          "rel_mtau_pct": "-20.7696488255",
+          "rel_ye_pct": "-20.7745253287",
+          "ratio_dm31_to_nufit": "110380145.915",
+          "ratio_etaB_M1eqM3_to_planck": "266551.298085"
+        }
+      },
+      "kR13_g_U_over_sqrt2": {
+        "k_R": 13,
+        "boundary": "g_U_over_sqrt2",
+        "M_R_GeV": "16118236901.7552490334564798869",
+        "gU": "0.528574745212763775467213648584",
+        "ynu_MR": "0.402438987435855733283636078284",
+        "double_ratio_MR": "0.999600022576113061833399766479",
+        "mt_pole_GeV": "162.976607147343968039310650057",
+        "mb_ms_GeV": "4.14218776899424762811092920814",
+        "mtau_pole_GeV": "1.09792949426763909505933745706",
+        "ye_pole": "1.81345509794622571715157747504e-6",
+        "mb_over_mtau": "3.77272656452065263899022155836",
+        "mD_GeV": "70.0660701248949642352531723758",
+        "mnu3_meV": "304577.616811928670783255870859",
+        "dm31_eV2": "92767.5246628340544776540181681",
+        "dm21_eV2": "2774.36125719362522935208088974",
+        "MN3_req_for_NuFIT_GeV": "97930793739465.246810",
+        "k_req_effective_rung": "18.9639332186095",
+        "etaB_max_M1eqM3": "9.409175840043341033021379e-5",
+        "etaB_max_M1_rinv_M3": "1.627178158557043300593095e-5",
+        "etaB_max_M1_rinv2_M3": "2.813964585949213522910271e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "-5.55913128160",
+          "rel_mb_pct": "-0.975668921964",
+          "rel_mtau_pct": "-38.2095666362",
+          "rel_ye_pct": "-38.2133697400",
+          "ratio_dm31_to_nufit": "36915051.5968",
+          "ratio_etaB_M1eqM3_to_planck": "154147.703801"
+        }
+      },
+      "kR13_q3_over_3_g_U": {
+        "k_R": 13,
+        "boundary": "q3_over_3_g_U",
+        "M_R_GeV": "16118236901.7552490334564798869",
+        "gU": "0.528574745212763775467213648584",
+        "ynu_MR": "0.534799610386478649973086474378",
+        "double_ratio_MR": "0.999253726728661851830294264678",
+        "mt_pole_GeV": "191.460440215352855346472617411",
+        "mb_ms_GeV": "5.56099786064116228137396861039",
+        "mtau_pole_GeV": "1.42180838631831596688357424016",
+        "ye_pole": "2.34840732481781858694900496707e-6",
+        "mb_over_mtau": "3.91121469964108102578631822337",
+        "mD_GeV": "93.1105289844166128661789007224",
+        "mnu3_meV": "537873.382839644479081197529579",
+        "dm31_eV2": "289307.775967362755987066786941",
+        "dm21_eV2": "8652.21194556969621252725311656",
+        "MN3_req_for_NuFIT_GeV": "172942345088159.07568",
+        "k_req_effective_rung": "19.3532407271563",
+        "etaB_max_M1eqM3": "0.0001661627434015353208502487",
+        "etaB_max_M1_rinv_M3": "2.873539525940577161731745e-5",
+        "etaB_max_M1_rinv2_M3": "4.969362709177863312277961e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.9465377617",
+          "rel_mb_pct": "32.9428128291",
+          "rel_mtau_pct": "-19.9819689611",
+          "rel_ye_pct": "-19.9868939447",
+          "ratio_dm31_to_nufit": "115124463.178",
+          "ratio_etaB_M1eqM3_to_planck": "272219.435455"
+        }
+      },
+      "kR14_g_U": {
+        "k_R": 14,
+        "boundary": "g_U",
+        "M_R_GeV": "69459454585.9528696164813133753",
+        "gU": "0.528332001977063283854524348564",
+        "ynu_MR": "0.530491635872477205606816901797",
+        "double_ratio_MR": "0.999393112705819825540311649280",
+        "mt_pole_GeV": "190.369632310643653817321179726",
+        "mb_ms_GeV": "5.47105990370135831837668427211",
+        "mtau_pole_GeV": "1.39382489943225352752759942901",
+        "ye_pole": "2.30218687330723107372023247820e-6",
+        "mb_over_mtau": "3.92521320714666833002931958193",
+        "mD_GeV": "92.3604951809884699299676676057",
+        "mnu3_meV": "122812.094061598806086247673024",
+        "dm31_eV2": "15082.8104477949927304984555647",
+        "dm21_eV2": "451.075579606602481228427675359",
+        "MN3_req_for_NuFIT_GeV": "170167359940790.20146",
+        "k_req_effective_rung": "19.3421673831413",
+        "etaB_max_M1eqM3": "0.0001634965418720586847937980",
+        "etaB_max_M1_rinv_M3": "2.827431503635238021962571e-5",
+        "etaB_max_M1_rinv2_M3": "4.889625686398232454141119e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.3144418559",
+          "rel_mb_pct": "30.7927301865",
+          "rel_mtau_pct": "-21.5568531324",
+          "rel_ye_pct": "-21.5616811844",
+          "ratio_dm31_to_nufit": "6001914.22515",
+          "ratio_etaB_M1eqM3_to_planck": "267851.477510"
+        }
+      },
+      "kR14_g_U_over_sqrt2": {
+        "k_R": 14,
+        "boundary": "g_U_over_sqrt2",
+        "M_R_GeV": "69459454585.9528696164813133753",
+        "gU": "0.528332001977063283854524348564",
+        "ynu_MR": "0.400193254179264314707951690752",
+        "double_ratio_MR": "0.999670820724243365680097073923",
+        "mt_pole_GeV": "162.682597473345743897375029077",
+        "mb_ms_GeV": "4.11937533655937252466793766779",
+        "mtau_pole_GeV": "1.09016326314935379776184502750",
+        "ye_pole": "1.80062757897819083136564099528e-6",
+        "mb_over_mtau": "3.77867744750357882621682452997",
+        "mD_GeV": "69.6750799158183079872259943787",
+        "mnu3_meV": "69891.3746186748925032252180374",
+        "dm31_eV2": "4884.80424608795297546404245404",
+        "dm21_eV2": "146.087886882583020320761368271",
+        "MN3_req_for_NuFIT_GeV": "96840875423289.962292",
+        "k_req_effective_rung": "18.9562717088289",
+        "etaB_max_M1eqM3": "9.304456653191244296378637e-5",
+        "etaB_max_M1_rinv_M3": "1.609068519995245435690535e-5",
+        "etaB_max_M1_rinv2_M3": "2.782646637567685415987363e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "-5.72950253616",
+          "rel_mb_pct": "-1.52102948699",
+          "rel_mtau_pct": "-38.6466427772",
+          "rel_ye_pct": "-38.6504189796",
+          "ratio_dm31_to_nufit": "1943813.86633",
+          "ratio_etaB_M1eqM3_to_planck": "152432.120793"
+        }
+      },
+      "kR14_q3_over_3_g_U": {
+        "k_R": 14,
+        "boundary": "q3_over_3_g_U",
+        "M_R_GeV": "69459454585.9528696164813133753",
+        "gU": "0.528332001977063283854524348564",
+        "ynu_MR": "0.536319449375495257732416095603",
+        "double_ratio_MR": "0.999378084455661037836543702129",
+        "mt_pole_GeV": "191.384836027781138080413098390",
+        "mb_ms_GeV": "5.53390096018560734516529452214",
+        "mtau_pole_GeV": "1.40746489903049511130819160326",
+        "ye_pole": "2.32471612216752807469388906186e-6",
+        "mb_over_mtau": "3.93182164897861939954193775540",
+        "mD_GeV": "93.3751383997754075543271025896",
+        "mnu3_meV": "125525.265396202544153718296762",
+        "dm31_eV2": "15756.5922527870838541158358667",
+        "dm21_eV2": "471.226102565645724944998388539",
+        "MN3_req_for_NuFIT_GeV": "173926706335820.13373",
+        "k_req_effective_rung": "19.3571260917968",
+        "etaB_max_M1eqM3": "0.0001671085161983951130225988",
+        "etaB_max_M1_rinv_M3": "2.889895271270133809305857e-5",
+        "etaB_max_M1_rinv2_M3": "4.997647557946353707141159e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.9027270254",
+          "rel_mb_pct": "32.2950265404",
+          "rel_mtau_pct": "-20.7892068576",
+          "rel_ye_pct": "-20.7940821570",
+          "ratio_dm31_to_nufit": "6270032.73091",
+          "ratio_etaB_M1eqM3_to_planck": "273768.866642"
+        }
+      },
+      "kR15_g_U": {
+        "k_R": 15,
+        "boundary": "g_U",
+        "M_R_GeV": "299326524407.434198790978928648",
+        "gU": "0.528090020617411133243539039237",
+        "ynu_MR": "0.531502002202161543177656269476",
+        "double_ratio_MR": "0.999503191678176278740676273598",
+        "mt_pole_GeV": "190.293221462680964592713597316",
+        "mb_ms_GeV": "5.44441020294740849999646518747",
+        "mtau_pole_GeV": "1.38065134293003516633081728240",
+        "ye_pole": "2.28042805061254989298816722467e-6",
+        "mb_over_mtau": "3.94336356591897747205762265019",
+        "mD_GeV": "92.5364035803176454016575463975",
+        "mnu3_meV": "28607.5081536167078150117709874",
+        "dm31_eV2": "818.389522759246419101316437158",
+        "dm21_eV2": "24.4752481376284862933642171772",
+        "MN3_req_for_NuFIT_GeV": "170816173562720.51355",
+        "k_req_effective_rung": "19.3447725091744",
+        "etaB_max_M1eqM3": "0.0001641199210179889118242518",
+        "etaB_max_M1_rinv_M3": "2.838211926363026440531771e-5",
+        "etaB_max_M1_rinv2_M3": "4.908268837191541951115962e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.2701636801",
+          "rel_mb_pct": "30.1556347824",
+          "rel_mtau_pct": "-22.2982484309",
+          "rel_ye_pct": "-22.3030308513",
+          "ratio_dm31_to_nufit": "325662.364807",
+          "ratio_etaB_M1eqM3_to_planck": "268872.740855"
+        }
+      },
+      "kR15_g_U_over_sqrt2": {
+        "k_R": 15,
+        "boundary": "g_U_over_sqrt2",
+        "M_R_GeV": "299326524407.434198790978928648",
+        "gU": "0.528090020617411133243539039237",
+        "ynu_MR": "0.397757895010019200658630164518",
+        "double_ratio_MR": "0.999733591830730953883278296680",
+        "mt_pole_GeV": "162.400462087174686719097062924",
+        "mb_ms_GeV": "4.09692135612611803595170085926",
+        "mtau_pole_GeV": "1.08281823547674208076544678203",
+        "ye_pole": "1.78849576364123361916796510934e-6",
+        "mb_over_mtau": "3.78357255345106908371597895234",
+        "mD_GeV": "69.2510751556959265072186482975",
+        "mnu3_meV": "16021.6720509942796661224730216",
+        "dm31_eV2": "256.693975309611247974184107829",
+        "dm21_eV2": "7.67684405337291083099062472687",
+        "MN3_req_for_NuFIT_GeV": "95665819585954.811819",
+        "k_req_effective_rung": "18.9479145294824",
+        "etaB_max_M1eqM3": "9.191557466192209470216547e-5",
+        "etaB_max_M1_rinv_M3": "1.589544271078367868775442e-5",
+        "etaB_max_M1_rinv2_M3": "2.748882329258587168225693e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "-5.89299293784",
+          "rel_mb_pct": "-2.05782079545",
+          "rel_mtau_pct": "-39.0600139867",
+          "rel_ye_pct": "-39.0637647467",
+          "ratio_dm31_to_nufit": "102146.428695",
+          "ratio_etaB_M1eqM3_to_planck": "150582.527297"
+        }
+      },
+      "kR15_q3_over_3_g_U": {
+        "k_R": 15,
+        "boundary": "q3_over_3_g_U",
+        "M_R_GeV": "299326524407.434198790978928648",
+        "gU": "0.528090020617411133243539039237",
+        "ynu_MR": "0.537561862700435804464048975675",
+        "double_ratio_MR": "0.999490586626256650570414080639",
+        "mt_pole_GeV": "191.318231490258718992470677497",
+        "mb_ms_GeV": "5.50708086323847998682867211174",
+        "mtau_pole_GeV": "1.39395348294751188890582893207",
+        "ye_pole": "2.30239925527936550662884370631e-6",
+        "mb_over_mtau": "3.95069199267235831214527760928",
+        "mD_GeV": "93.5914470126760480974595135778",
+        "mnu3_meV": "29263.5574854822229842055175891",
+        "dm31_eV2": "856.355796706122645263005361054",
+        "dm21_eV2": "25.6106903077310684136325860213",
+        "MN3_req_for_NuFIT_GeV": "174733461148059.50381",
+        "k_req_effective_rung": "19.3602940662262",
+        "etaB_max_M1eqM3": "0.0001678836450009203107560756",
+        "etaB_max_M1_rinv_M3": "2.903299980449547630991393e-5",
+        "etaB_max_M1_rinv2_M3": "5.020829025026312972161955e-6",
+        "diagnostic_vs_experiment": {
+          "rel_mt_pct": "10.8641313613",
+          "rel_mb_pct": "31.6538575959",
+          "rel_mtau_pct": "-21.5496165738",
+          "rel_ye_pct": "-21.5544450712",
+          "ratio_dm31_to_nufit": "340770.313055",
+          "ratio_etaB_M1eqM3_to_planck": "275038.736895"
+        }
+      }
+    },
+    "suppressed_ynu_f6_d5_double_seesaw": {
+      "boundary_definition": "y_nu(M_U) = y_b(M_U) = y_tau(M_U) = (1 - 3/[3]_q) g_U",
+      "ynu_MR14": "0.00810929085808732502396015383590",
+      "mD_GeV": "1.41185660352174173849690459213",
+      "arms": {
+        "direct_MR14": {
+          "MN3_GeV": "69459454585.95286961648131",
+          "mnu3_meV": "28.69787965929510053613306",
+          "dm31_eV2": "0.0008235682969393834756275927",
+          "dm21_eV2": "2.463012766575373305894641e-5",
+          "etaB_max_M1eqM3": "3.820473968143460103162406e-8",
+          "etaB_max_M1_rinv_M3": "6.606946136389943725813238e-9",
+          "etaB_max_M1_rinv2_M3": "1.142573869450296100783964e-9",
+          "diagnostic_vs_experiment": {
+            "rel_m3_pct": "-42.7528901732",
+            "rel_dm31_pct": "-67.2276841648",
+            "rel_dm21_pct": "-67.1159844249",
+            "ratio_etaB_M1eqM3_to_planck": "62.5896783772"
+          }
+        },
+        "d5_pure_ladder_Lam13": {
+          "MN3_GeV": "16118236901.75524903345648",
+          "mnu3_meV": "123.6697959620433024257874",
+          "dm31_eV2": "0.01529421843329342190976758",
+          "dm21_eV2": "0.0004573980736750808992918556",
+          "etaB_max_M1eqM3": "3.820473968143460103162406e-8",
+          "etaB_max_M1_rinv_M3": "6.606946136389943725813238e-9",
+          "etaB_max_M1_rinv2_M3": "1.142573869450296100783964e-9",
+          "diagnostic_vs_experiment": {
+            "rel_m3_pct": "146.699006190",
+            "rel_dm31_pct": "508.603996550",
+            "rel_dm21_pct": "510.678336015",
+            "ratio_etaB_M1eqM3_to_planck": "62.5896783772"
+          }
+        },
+        "d5_2L_MR_over_Lam15": {
+          "MN3_GeV": "35666032177.16643233592179",
+          "mnu3_meV": "55.88900551107824198629438",
+          "dm31_eV2": "0.003123580937017334104727403",
+          "dm21_eV2": "9.341568578946178610168287e-5",
+          "etaB_max_M1eqM3": "3.820473968143460103162406e-8",
+          "etaB_max_M1_rinv_M3": "6.606946136389943725813238e-9",
+          "etaB_max_M1_rinv2_M3": "1.142573869450296100783964e-9",
+          "diagnostic_vs_experiment": {
+            "rel_m3_pct": "11.4885167332",
+            "rel_dm31_pct": "24.2968936338",
+            "rel_dm21_pct": "24.7205417750",
+            "ratio_etaB_M1eqM3_to_planck": "62.5896783772"
+          }
+        },
+        "direct_2L_MR": {
+          "MN3_GeV": "103323711949.3630155398678",
+          "mnu3_meV": "19.29217438379339469396560",
+          "dm31_eV2": "0.0003721879924546940482706919",
+          "dm21_eV2": "1.113087743164355516055072e-5",
+          "etaB_max_M1eqM3": "3.820473968143460103162406e-8",
+          "etaB_max_M1_rinv_M3": "6.606946136389943725813238e-9",
+          "etaB_max_M1_rinv2_M3": "1.142573869450296100783964e-9",
+          "diagnostic_vs_experiment": {
+            "rel_m3_pct": "-61.5155809816",
+            "rel_dm31_pct": "-85.1894949282",
+            "rel_dm21_pct": "-85.1390154451",
+            "ratio_etaB_M1eqM3_to_planck": "62.5896783772"
+          }
+        }
+      }
+    },
+    "low_m4c7_comparison_from_pr19273": {
+      "M_4C_7_GeV": "2516717.851644055524914082",
+      "mt_pole_GeV": "174.3248728264536986345395",
+      "mb_ms_GeV": "4.318985809531610820031005",
+      "mtau_pole_GeV": "1.732411084419326892672025",
+      "ye_pole": "2.861431202259829903097496e-6",
+      "diagnostic_vs_experiment": {
+        "rel_mt_pct": "1.01690492348",
+        "rel_mb_pct": "3.25091583867",
+        "rel_mtau_pct": "-2.50154292295",
+        "rel_ye_pct": "-2.50754379929"
+      }
+    },
+    "honest_f6_structural_verdict": {
+      "option_a_gauge_consistency": "Option A (M_{4C} := M_U = 10^16.0254 GeV > M_R) cleanly satisfies SU(4)_C sup U(1)_{B-L} and decouples E871 K_L -> mu e by >10^36x.",
+      "double_ratio_invariance": "Across the 5-decade LR desert M_R(14) <= mu <= M_U, Theorem 2 cancels all gauge and top/neutrino Yukawa terms at 1-loop, and full 2-loop RGE preserves (y_t/y_nu)/(y_b/y_tau) = 0.999393 (-0.0607% from unity) despite +17.4% individual QCD boost.",
+      "obstruction_1_non_susy_b_tau_tension": "Strict minimal single-bidoublet Option A (y_b(M_U) = y_tau(M_U)) suffers the classic non-SUSY b-tau unification mismatch: 14 decades of QCD running boost m_b(m_b)/m_tau^pole to 3.78-3.93 (+60.5% to +66.7% above PDG 2.354), giving minimum worst-case 4-fermion residual 30.16% (g_U, k_R=15) vs <=3.25% at M_{4C}(7). Diagnostic PDG run-up gives y_b(M_U)/y_tau(M_U) = 0.6316 (near Clebsch 2/3 or 3/5).",
+      "obstruction_2_unsuppressed_ynu_seesaw_scale_wall": "Strict Option-A y_nu(M_U) = y_t(M_U) ~ g_U yields y_nu(M_R) = 0.5305 (m_D = 92.4 GeV), forcing m_nu3 = 28.6-526.7 eV across k_R in {13,14,15} (570x-10500x above NuFIT 50.13 meV; dm2_31 off by 3.26e5x-1.10e8x). Reaching 50.13 meV with y_nu = y_t requires M_{N3} = 1.702e14 GeV (effective rung k = 19.34), 4.34 rungs past N70's pole ceiling k <= 15.",
+      "viable_f6_resolution_path": "Placing y_nu in QOU's bar-even down-type sector y_nu(M_U) = (1 - 3/[3]_q) g_U (m_D = 1.412 GeV at M_R14) paired with F6's d=5 chi_R double-seesaw at 2-loop M_R^(1110,2L) = 1.033e11 GeV and unique N70 mediator Lambda_15 = 2.993e11 GeV (M_{N3} = 3.567e10 GeV) yields zero-PDG-Yukawa m_nu3 = 55.89 meV (+11.5%), dm2_31 = 3.124e-3 eV^2 (+24.3%), dm2_21 = 9.342e-5 eV^2 (+24.7%), and eta_B^max = 3.82e-8 (62.6x Planck, viable with kappa*sin(delta) ~ 0.016).",
+      "open_f6_atoms_retained_honestly": [
+        "UV threshold coupling alpha_U^{-1} / g_U at M_U",
+        "SU(4)_C Clebsch-Gordan b-tau ratio c_{b tau} at M_U (1 minimal vs Georgi-Jarlskog ~2/3)",
+        "Microscopic origin of the (1 - 3/[3]_q) suppression on y_nu vs unsuppressed y_t",
+        "d=5 chi_R Majorana mediator coupling c_5 and dynamical generation of Lambda_15"
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "note": "All experimental measurements below serve strictly as diagnostic comparison targets and standard low-energy MSbar gauge boundary values; zero measurement-based pass/fail assertions appear in this witness (#19239 Section 4).",
+    "references": {
+      "PDG_2024": {
+        "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+        "m_Z_GeV": "91.1880",
+        "m_Z_unc_GeV": "0.0020",
+        "m_t_pole_GeV": "172.57",
+        "m_t_pole_unc_GeV": "0.29",
+        "m_b_msbar_mb_GeV": "4.183",
+        "m_b_msbar_mb_unc_GeV": "0.007",
+        "m_tau_pole_GeV": "1.77686",
+        "m_tau_pole_unc_GeV": "0.00012",
+        "alpha_s_MZ": "0.1180",
+        "alpha_s_MZ_unc": "0.0009"
+      },
+      "CODATA_2022": {
+        "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)",
+        "m_e_GeV": "0.00051099895069",
+        "m_e_unc_GeV": "0.00000000000016",
+        "v_EW_Fermi_GeV": "246.21965",
+        "v_EW_Fermi_unc_GeV": "0.00006"
+      },
+      "NuFIT_6_0_2024": {
+        "citation": "I. Esteban et al., NuFIT-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216 [arXiv:2410.05380]",
+        "dm2_31_NO_eV2": "0.002513",
+        "dm2_31_NO_unc_eV2": "0.000021",
+        "dm2_21_eV2": "0.0000749",
+        "dm2_21_unc_eV2": "0.0000019"
+      },
+      "Planck_2018": {
+        "citation": "Planck Collaboration, Planck 2018 results VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020)",
+        "eta_B_baryon_to_photon": "6.104e-10",
+        "eta_B_unc": "0.058e-10"
+      }
+    }
+  }
+}

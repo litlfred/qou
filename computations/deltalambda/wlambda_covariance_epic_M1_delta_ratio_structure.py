@@ -47,7 +47,8 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(30, mp.mp.dps))
 
 from _m1_io_constants import SIG_RATIO_INF  # merged #5901 IO leading constants -- single source, see that module
 V_A_INF = 8 / (9 * mp.pi ** 2)             # de-poissonized V_A/n^2 limit, PR #5969

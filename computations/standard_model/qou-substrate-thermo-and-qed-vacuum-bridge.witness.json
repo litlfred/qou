@@ -1,0 +1,215 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:19.145059+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_stage_t2_wave2_substrate_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (10 exact SymPy checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "2.251298269e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent flint.arb vs mpmath (workdps=110) cross-check across all 4 Wave-2 pillars"
+    },
+    {
+      "name": "certified_flint_arb_rel_ball_radius_below_1e_minus_95",
+      "computed": "1.7117931095240958853e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous relative interval ball radius across all tracked 110-dps flint.arb quantities"
+    },
+    {
+      "name": "all_twelve_wave2_substrate_identity_residuals_below_1e_minus_95",
+      "computed": "1.1e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge Theorems 1-7 exact algebraic closures"
+    },
+    {
+      "name": "proton_q0_anchor_matches_upstream_hq_witness_to_1e_minus_80",
+      "computed": "1.3825718367460865475e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness q0 proton-pin lock with heavy-quark-unification-rg.witness.json"
+    },
+    {
+      "name": "wien_roots_strictly_bracketed_and_ordered_0_lt_xnu_lt_3_lt_xlam_lt_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.wien_stationarity_and_jacobian_ordering"
+    },
+    {
+      "name": "n64_lattice_thermal_cutoff_below_1e_minus_55_at_300K",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.n64_lattice_dispersion_o_a2_bracket"
+    },
+    {
+      "name": "euler_maclaurin_b4_slab_pressure_attractive_and_boyer_repulsive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.euler_maclaurin_b4_derives_casimir_and_boyer"
+    },
+    {
+      "name": "b6_lattice_cutoff_ratio_below_1e_minus_55_at_1um",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.casimir_b6_b4_cutoff_ratio_cleared"
+    },
+    {
+      "name": "proper_time_dirac_kernel_birefringence_strict_ordering_0_lt_dn_perp_lt_dn_par",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.formC_derives_schwinger_and_euler_heisenberg"
+    },
+    {
+      "name": "unitary_speed_limit_strictly_below_channel_capacity_by_pi_squared",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.discrete_substrate_derives_qinfo_and_holographic_bounds"
+    },
+    {
+      "name": "planckian_viscosity_floor_strictly_positive_and_in_expected_decade",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge.discrete_substrate_derives_qinfo_and_holographic_bounds"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "qou-substrate-thermo-and-qed-vacuum-bridge",
+  "scriptFile": "qou_substrate_thermo_and_qed_vacuum_bridge_probe.py",
+  "scriptHash": "54a407131c49",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_thermo_and_qed_vacuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_thermo_and_qed_vacuum_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 Wave 2: First-principles QOU discrete-substrate derivation of radiative thermodynamics (mode-counting + Euler-Maclaurin sigma_rad & Wien roots), finite-slab vacuum pressure (B_4 = -1/30 bulk UV cancellation & Boyer 7/8 repulsion), nonlinear QED vacuum (Schwinger E_S, B_S & proper-time Dirac Bernoulli 4:7 birefringence), and discrete quantum-information/horizon bounds (binary erasure, unitary speed limit, horizon saturation & Planckian viscosity floor) at 110/85-dps certified flint.arb + mpmath",
+  "data": {
+    "policy": {
+      "f_gap_drained": "F29 Wave 2 (thermodynamic, finite-slab vacuum, nonlinear-QED & discrete quantum-info continuum bridges)",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "output_dps": 85,
+      "uses_external_continuum_axioms": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateThermoAndQEDVacuumBridge.lean",
+      "max_arb_rel_radius": "1.71179310952e-110",
+      "flint_vs_mpmath_max_rel_err": "2.251298269e-100"
+    },
+    "symbolic_verification": {
+      "mode_counting_radiation_flux_defect": 0,
+      "radiation_euler_and_four_thirds_defect": 0,
+      "euler_maclaurin_b4_slab_and_boyer_defect": 0,
+      "schwinger_critical_field_derivation_defect": 0,
+      "proper_time_dirac_kernel_4_7_defect": 0,
+      "vacuum_birefringence_and_973_10125_defect": 0,
+      "horizon_entropy_saturation_and_first_law_defect": 0,
+      "binary_erasure_horizon_bit_budget_defect": 0,
+      "unitary_speed_limit_and_lloyd_640_defect": 0,
+      "planckian_viscosity_floor_defect": 0
+    },
+    "upstream_qou_substrate_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_formC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557472999",
+      "lambda_C_bar_m": "3.861592674352375476687459559380935984644142926161766419168544728551941721755346276295e-13",
+      "m_e_kg": "9.109383713900000000000000000000000000000000000000000000000000000000000000000000000001e-31"
+    },
+    "pillar1_discrete_mode_counting_blackbody_85dps": {
+      "I3_pi4_over_15": "6.493939402266829149096022179247007416648505711512361446097857292664723697121813079341",
+      "a_rad_J_m3_K4": "7.565733250280004647709979057430765487556225274074511484082046836620483842360735207131e-16",
+      "sigma_rad_W_m2_K4": "5.670374419184429453970996731889230875840122970291303682405461737053948160626523326083e-8",
+      "x_nu_root": "2.821439372122078893403191330294485195345881744073114092279857693941214304505517391246",
+      "x_lambda_root": "4.965114231744276303698759131322893944055584986797250972814446144780463987957452972238",
+      "b_lambda_mK": "0.002897771955185172661478605448092884726801628303071854440630774014015910656760713058546",
+      "b_nu_Hz_per_K": "58789257576.46824946606130795309721691475144258882923082835296039360892652640023861966",
+      "n64_thermal_lattice_param_300K": "4.4836852991783046900e-60"
+    },
+    "pillar2_euler_maclaurin_b4_slab_85dps": {
+      "B4_exact": "-0.0333333333333333333333333333333",
+      "B6_exact": "0.0238095238095238095238095238095",
+      "em_remainder_neg_1_over_360": "-0.00277777777777777777777777777778",
+      "E_EM_1um_J_per_m2": "-4.333752577481218240180145304345182677061413906739994673153456741996282777561320638047e-10",
+      "P_EM_1um_Pa": "-0.001300125773244365472054043591303554803118424172021998401946037022598884833268396191414",
+      "P_EM_1um_mPa": "-1.300125773244365472054043591303554803118424172021998401946037022598884833268396191414",
+      "P_sc_1um_Pa": "-0.0006500628866221827360270217956517774015592120860109992009730185112994424166341980957070",
+      "P_Boyer_1um_Pa": "0.001137610051588819788047288142390610452728621150519248601702782394774024229109846667487",
+      "b6_lattice_cutoff_ratio_1um": "2.6122803039748721722e-58"
+    },
+    "pillar3_formC_schwinger_and_quartic_qed_85dps": {
+      "E_S_V_per_m": "1323285477739964775.809702430137213648548460231586770004045145702976081017071077781607",
+      "B_S_Tesla": "4414005230.711857253626115004324804090129779821168049544612445530487898454974066697857",
+      "c1_exact_2_over_45": "0.0444444444444444444444444444444",
+      "c2_exact_7_over_45": "0.155555555555555555555555555556",
+      "dn_perp_10T": "5.298674623141196221441776889646345163428517539732832466259079917564096089539344648689e-22",
+      "dn_par_10T": "9.272680590497093387523109556881104035999905694532456815953389855737168156693853135205e-22",
+      "dn_diff_10T": "3.974005967355897166081332667234758872571388154799624349694309938173072067154508486516e-22"
+    },
+    "pillar4_discrete_qinfo_and_horizon_85dps": {
+      "E_erase_300K_J": "2.870978885078723794504776333777330061610613555013056169039388203281133232336511118220e-21",
+      "E_erase_300K_zJ": "2.870978885078723794504776333777330061610613555013056169039388203281133232336511118220",
+      "E_erase_300K_meV": "17.91924076380409748570067046538471776021802571746316061328471604262038708733603412556",
+      "nu_orth_1kg_ops_per_s": "542556995860852840503054438685651403796260744387078.3649943700037645994436083656615075",
+      "nu_cap_1kg_ops_per_s": "5354822914190094122031413602088940999638376583380030.726185668035095487845641523578220",
+      "eta_over_s_floor_K_s": "6.078312359759455368288863709856736739154469942635210784442741826528488375215274973483e-13",
+      "S_hor_solar_over_kB": "104889144784655758619258772187270538557795005968912479581021915048297988841777.3929211",
+      "max_identity_residual": "1.1e-108"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed CODATA 2022 and laboratory benchmarks strictly for comparison; NEVER in assertions.",
+      "sigma_rad_CODATA2022_W_m2_K4": "5.670374419...e-8 (exact SI 2019)",
+      "Bressi_2002_parallel_plate_K_mPa_um4": "-1.22 +/- 0.18 mPa*um^4 (ideal -1.300 mPa*um^4)",
+      "PVLAS_2020_Delta_n_limit_per_T2": "1.9e-23 T^-2"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

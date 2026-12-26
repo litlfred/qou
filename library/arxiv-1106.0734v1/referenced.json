@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Generating functions for canonical systems of fermions",
+    "version": "v1",
+    "document_number": "arXiv:1106.0734v1",
+    "date": "2011-06-03",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1106.0734v1.pdf",
+    "sha256": "06712985bc9e3cb7a5864298054ef399bd51d1529d2a6a16bb1bf682fbc94cb5",
+    "bytes": 92175,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1  Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2  From q-binomial coefficients to generating functions",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "3  From generating functions to recursive relations",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "4  Conclusion",
+      "page": 6
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1106.0734"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'). Licence not established: export.arxiv.org is blocked by this session's network policy, and the PDF carries no licence notice. Copy held in litlfred/qou-private."
+  }
+}

@@ -172,5 +172,5 @@ _wb = WitnessBuilder.wrap_legacy(
 # Record the consumed upstream witness so witness_dependency_drift.py can
 # machine-check drift (emitted under data.upstream_witness_hashes).
 _wb.add_upstream(WIT)
-witness_path = _save_silent_witness(_wb)
+witness_path = _save_silent_witness(_wb, extra={"q0Anchor": "independent", "q0AnchorReason": "analyzes roots of formal cyclotomic polynomials from independent upstream witness lever1-binding-correction-cyclotomic-structure; no physical q0 pin"})
 print("witness ->", os.path.relpath(witness_path, os.getcwd()), flush=True)

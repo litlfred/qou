@@ -43,7 +43,8 @@ import mpmath as mp
 sys.path.insert(0, "tools/qou-substrate/python")
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 N = 8
 B = list(itertools.product([0, 1], repeat=3))  # 0 = up, 1 = down
 IDX = {b: i for i, b in enumerate(B)}

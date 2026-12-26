@@ -6,7 +6,7 @@ $$
   \{T(2, 3),\; T(2, 5),\; T(2, 7),\; T(2, 9),\; T(3, 4),\; T(3, 5),\; T(5, 2)\}
 $$
 
-none are hyperbolic (torus-knot complements are Seifert-fibred). Thus, the volume is zero for each: $\mathrm{Vol}(T(p, q)) = 0$ in $\mathcal{P}_2 / \mathcal{P}_1$. This depth-2 row of the depth correspondence holds trivially.
+none are hyperbolic, because [torus links are not hyperbolic](#prop:torus-links-not-hyperbolic). Thus, the volume is zero for each: $\mathrm{Vol}(T(p, q)) = 0$ in $\mathcal{P}_2 / \mathcal{P}_1$. This depth-2 row of the depth correspondence holds trivially.
 
 The remaining content is the Chern–Simons invariant, which has depth 2 like the volume: for a hyperbolic knot the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, and here it is elementary. A torus knot has no hyperbolic structure to single out one representation, so the invariant is evaluated on each of the $(p-1)(q-1)/2$ components of irreducible $\mathrm{SL}(2, \mathbb{C})$-characters, at the characters whose meridian has trace $\pm 2$. Such a component meets the abelian characters at two points, indexed by integers $0 < k < pq$ divisible by neither $p$ nor $q$. Up to the sign, which depends on orientation conventions, its value is \cite{dubois-kashaev2007}
 

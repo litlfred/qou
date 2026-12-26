@@ -283,8 +283,8 @@ the given cycle type, `φ π` fixes `n` points and the quotient by its group has
 (12): 6, 1; (123): 0, 2; (12)(34): 2, 2; (1234): 2, 1; (123)(45): 0, 1; (12345): 4, 0.
 
 Cited result: s40879-023-00706-0#proposition:4.1 (part; missing: the column of the normalisers, and
-that the meromorphic functions on the Riemann surface of Bring's curve are this function field; the
-genus for the type of order 6 is 1 here and 0 in the source) -/
+the statement for the Riemann surface, which is `RiemannSurfaceField.bring_fixed_points`; the genus
+for the type of order 6 is 1 here and 0 in the source) -/
 theorem IsBring.quotient_table {z : Fin 5 → E} (hz : IsBring k z) :
     ∃ φ : Perm (Fin 5) ≃* (E ≃ₐ[k] E), (∀ π i j, φ π (z i / z j) = z (π i) / z (π j)) ∧
       ∀ π, ∀ r ∈ ([({2}, 6, 1), ({3}, 0, 2), ({2, 2}, 2, 2), ({4}, 2, 1), ({3, 2}, 0, 1),

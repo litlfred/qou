@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-ended-share-half",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-ended-share-half",
+  "kind": "proposition",
+  "title": "The two-ended projector share is at most one half",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-bond-energy-counts-both-ends",
+    "papers/quantum-observable-universe/blocks/prop-projector-share-port-bound"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "edge-share"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TwoEndedProjectorShare.two_ended_share_le_half",
+  "text": "two-ended-share-half.md",
+  "provenance": "authored"
+}

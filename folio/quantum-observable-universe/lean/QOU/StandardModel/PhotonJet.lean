@@ -65,21 +65,21 @@ theorem hecke_sub_mul_self {q q' : R} (hq : q * q' = 1) {σ : A}
 
 end Torsion
 
-section TorsionField
+section TorsionUnit
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- Over a field with `[2]_q = q + q⁻¹ ≠ 0`, the augmentation generator `σ − q` is a
+/-- When `[2]_q = q + q⁻¹` is a unit, the augmentation generator `σ − q` is a
 multiple of its own square, so it lies in `I²`: the first-order jet `I/I²` at this
 generator vanishes. -/
-theorem sub_eq_smul_sq {q q' : K} (hq : q * q' = 1) (h2 : q + q' ≠ 0) {σ : A}
+theorem sub_eq_smul_sq {q q' : K} (hq : q * q' = 1) (h2 : IsUnit (q + q')) {σ : A}
     (H : σ * σ = (q - q') • σ + 1) :
     σ - algebraMap K A q
-      = (-(q + q')⁻¹) • ((σ - algebraMap K A q) * (σ - algebraMap K A q)) := by
+      = (-Ring.inverse (q + q')) • ((σ - algebraMap K A q) * (σ - algebraMap K A q)) := by
   rw [hecke_sub_mul_self hq H, smul_neg, neg_smul, neg_neg, smul_smul,
-    inv_mul_cancel₀ h2, one_smul]
+    Ring.inverse_mul_cancel _ h2, one_smul]
 
-end TorsionField
+end TorsionUnit
 
 section Augmentation
 
@@ -139,30 +139,30 @@ section Audible
 
 variable {K : Type*} [Field K]
 
-/-- **The aether parameter is audible.** Under convention D the single-photon response
+/-- **The aether deformation parameter is audible.** Under convention D the single-photon response
 `1 + z(φ₀+φ₁) + z(z−h)φ₀₁` fixes `h` and `z`; these fix `q` up to `q⁴ + 1 = 0`. -/
 theorem audible_q {q p : K} (hq : q ≠ 0) (hp : p ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) (hp2 : p ^ 2 + 1 ≠ 0)
     (hh : q - q⁻¹ = p - p⁻¹) (hz : q ^ 3 / (q ^ 2 + 1) = p ^ 3 / (p ^ 2 + 1)) :
     q = p ∨ q ^ 4 + 1 = 0 := by
   -- from `hh`: (q - p)(q p + 1) = 0
+  have eq := mul_inv_cancel₀ hq
+  have ep := mul_inv_cancel₀ hp
   have h1 : (q - p) * (q * p + 1) = 0 := by
-    field_simp at hh
-    linear_combination hh
+    linear_combination (q * p) * hh + p * eq - q * ep
   rcases mul_eq_zero.mp h1 with h | h
   · exact Or.inl (sub_eq_zero.mp h)
   · right
     -- p = -q⁻¹
     have hpq : p = -q⁻¹ := by
-      field_simp
-      linear_combination h
+      linear_combination q⁻¹ * h - p * eq
     subst hpq
     have hz' : q ^ 3 * ((-q⁻¹) ^ 2 + 1) = (-q⁻¹) ^ 3 * (q ^ 2 + 1) := by
       rw [div_eq_div_iff hq2 hp2] at hz
       exact hz
     have key : (q ^ 4 + 1) * (q ^ 2 + 1) = 0 := by
-      field_simp at hz'
-      linear_combination hz'
+      linear_combination q ^ 3 * hz' + (-q⁻¹ ^ 2 * q ^ 4 - q⁻¹ ^ 2 * q ^ 2 - q⁻¹ * q ^ 5
+        - q⁻¹ * q ^ 3 - q⁻¹ * q - q ^ 4 - q ^ 2 - 1) * eq
     rcases mul_eq_zero.mp key with h' | h'
     · exact h'
     · exact absurd h' hq2

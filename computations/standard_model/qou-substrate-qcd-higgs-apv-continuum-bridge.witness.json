@@ -1,0 +1,247 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T18:01:51.830330+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_9_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact check of all 9 QOUSubstrateQCDHiggsAPVContinuumBridge.lean identities"
+    },
+    {
+      "name": "flint_arb_max_rel_ball_radius_below_1e_100",
+      "computed": "3.3031302e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Certified relative flint.arb ball radius bound at WORK_DPS=110 across all outputs"
+    },
+    {
+      "name": "mpmath_110dps_crosscheck_below_1e_95",
+      "computed": "2.2338822e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent mpmath 110-dps (with mp.workdps) cross-check across all 4 pillars"
+    },
+    {
+      "name": "qcd_adler_r_ratio_staircase_2_10over3_11over3_exact",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QOUSubstrateQCDHiggsAPVContinuumBridge.qcd_adler_r_ratio_staircase_exact"
+    },
+    {
+      "name": "ckm_first_row_unitarity_and_rtau_nc3_uniqueness",
+      "computed": "4.3878386e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateQCDHiggsAPVContinuumBridge.hadronic_rtau_tree_and_nc_uniqueness"
+    },
+    {
+      "name": "higgs_heavy_top_limit_47over9_63over9_79over9_exact",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QOUSubstrateQCDHiggsAPVContinuumBridge.higgs_gg_and_diphoton_heavy_top_limit_exact"
+    },
+    {
+      "name": "nuclear_weak_charge_weinberg_window_proton_and_neutron_dominance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDHiggsAPVContinuumBridge.nuclear_weak_charge_weinberg_window_suppression"
+    },
+    {
+      "name": "all_stage_t2_qcd_higgs_apv_strict_orderings_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDHiggsAPVContinuumBridge.qou_substrate_qcd_higgs_apv_continuum_bridge_package"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 23,
+  "computation": "qou-substrate-qcd-higgs-apv-continuum-bridge",
+  "scriptFile": "qou_substrate_qcd_higgs_apv_continuum_bridge_probe.py",
+  "scriptHash": "67d3a8df1c11",
+  "scriptCommitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_qcd_higgs_apv_continuum_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_qcd_higgs_apv_continuum_bridge_probe.py"
+  },
+  "description": "110/85-dps certified flint.arb + mpmath proton-pinned F29 Wave-11 witness deriving QCD Adler R(s) colour-charge staircase (2, 10/3, 11/3) and 1-loop enhancement, hadronic tau R_tau & N_c = 3 uniqueness, Higgs Yukawa scaling and H -> gamma gamma destructive W-vs-top interference (|-7 + 16/9| = 47/9; finite-mass 2.45x sign-flip boost), and nuclear weak charge Q_W(Z, N) proton suppression (< 0.1) & neutron dominance directly from QOU's SU(3)xSU(2)xU(1) substrate.",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "strangler_gap": "F29 (Wave 11): QCD R(s)/Hadronic Tau, Higgs Loop-Interference & Parity-Violating Weak-Charge Substrate Bridges",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+      "substrate_anchors": [
+        "SU(3)_c x SU(2)_L x U(1)_Y QOU gauge substrate (N_c = 3)",
+        "ChargeFromStrandLabels quark charges (Q_u = +2/3, Q_d = -1/3)",
+        "Bring-curve Wave-15 CKM unitarity & custodial 1-loop Higgs m_H",
+        "Torus-link Plancherel M_W & DGG sin^2(theta_W)(M_Z)"
+      ],
+      "max_flint_arb_rel_radius": "3.3031302e-109",
+      "mpmath_110dps_max_rel_diff": "2.2338822e-100"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "qcd_adler_r_ratio_staircase_defect": "0",
+        "qcd_r_ratio_one_loop_shift_defect": "0",
+        "hadronic_rtau_tree_nc_uniqueness_defect": "0",
+        "hadronic_rtau_qcd_enhancement_defect": "0",
+        "higgs_bb_over_tautau_yukawa_scaling_defect": "0",
+        "higgs_gg_and_diphoton_heavy_top_limit_defect": "0",
+        "higgs_diphoton_interference_identities_defect": "0",
+        "nuclear_weak_charge_proton_neutron_identities_defect": "0",
+        "nuclear_weak_charge_cs_pb_c_identities_defect": "0"
+      }
+    },
+    "upstream_qou_substrate_inputs_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "v_weak_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "M_W_plancherel_GeV": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "M_Z_anchor_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_b_msbar_GeV": "4.096561420265805688663721031125776403384336497653154383922071556468788807506561061140",
+      "m_c_msbar_GeV": "1.275709391048190985487589194599639502390056457640078334524527054666857487970600940504",
+      "m_tau_Koide_GeV": "1.776969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+      "alpha_s_MZ_upward": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_mb": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "alpha_s_mc": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
+      "sin2_thetaW_DGG_MZ": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "V_ud_ribbon": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+      "V_us_ribbon": "0.2259447496189256422655797741808507644551039855596786410578938004280398956353851484159"
+    },
+    "pillar1_qcd_adler_r_ratio_85dps": {
+      "R0_nf3_exact_2": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "R0_nf4_exact_10_over_3": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "R0_nf5_exact_11_over_3": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "Delta_R_charm_4_over_3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "Delta_R_bottom_1_over_3": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "R1_1loop_3p0GeV_nf3": "2.156923999112802777166889885677981965104628945166031705009598544178161032169399076397",
+      "R1_1loop_7p0GeV_nf4": "3.540413270174156844514050432535809581402931045410894457926708523845526622068443915818",
+      "R1_1loop_31p6GeV_nf5": "3.829105980795985407570186899322903053940733373906854137306055585483757010540034897493"
+    },
+    "pillar2_hadronic_tau_rtau_85dps": {
+      "ckm_Vud2_plus_Vus2": "0.9999856366391507194456155422041621465668398386001659579083563503217920407032865468633",
+      "R_tau_tree_Nc3": "2.999956909917452158336846626612486439700519515800497873725069050965376122109859640590",
+      "R_tau_tree_Nc1": "0.9999856366391507194456155422041621465668398386001659579083563503217920407032865468633",
+      "alpha_s_mtau_1L_nf3": "0.3142436068047795613001112472521591611222029910527932596994972402544702769332159017884",
+      "g2_fopt_exact_769_minus_432z3_over_48": "5.202321204896984764735689879730283416448456702268843397202889335256789481256515521655",
+      "R_tau_1L_pert_Nc3": "3.300033139900409914822136105191740333929590962205762521183090306541077009036759989809",
+      "R_tau_2L_pert_Nc3": "3.456184343551676603074853827155568390478629653640289673771409754547974402263402923219"
+    },
+    "pillar3_higgs_scaling_and_diphoton_85dps": {
+      "m_b_at_mH_1L_GeV": "2.865990589180087218172061246957876448426156506397480275939462571784659292449530770375",
+      "Gamma_Hbb_over_Htautau_tree_mb_mb": "15.86095881118912382431373183299027155726073425488552827134499850868329027555752625061",
+      "Gamma_Hbb_over_Htautau_1L_mb_mH": "7.788772802909509218102439643626004057117453691698813803037217521795295490962366973422",
+      "A_half_heavy_top_limit_4_over_3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "A_1_heavy_W_limit_minus_7": "-7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "A_t_heavy_limit_16_over_9": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+      "A_SM_heavy_limit_minus_47_over_9": "-5.222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "A_flip_heavy_limit_minus_79_over_9": "-8.777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+      "yt_sign_flip_boost_heavy_limit_6241_over_2209": "2.825260298777727478497057492077863286555002263467632412856496152105024898143956541421",
+      "tau_t_finite": "0.1316599392553899145503779492293456304916596562123253560966547257155000897068191754657",
+      "tau_W_finite": "0.6068375680510448543633182965051665272801992136988765833650234348734030778820550269750",
+      "A_half_tau_t_finite": "1.376659049468406864328505812847074664557582927432392756108886289592064035237525418962",
+      "A_1_tau_W_finite": "-8.332007045649854165755454878711206614996001864643344308610545794818470156878664642760",
+      "A_t_NcQt2_finite": "1.835545399291209152438007750462766219410110569909857008145181719456085380316700558616",
+      "A_gamgam_SM_finite": "-6.496461646358645013317447128248440395585891294733487300465364075362384776561964084145",
+      "A_gamgam_yt_flip_finite": "-10.16755244494106331819346262917397283440611243455320131675572751427455553719536520138",
+      "yt_sign_flip_boost_finite_QOU": "2.449509255451324317438552391428488361421547073895241151545637697842161579907004529704"
+    },
+    "pillar4_nuclear_weak_charge_85dps": {
+      "sin2_thetaW_DGG_MZ": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "Q_W_proton_tree": "0.07501136853404530424959477828108960181535147061472000000000000000000000000000000000000",
+      "Q_W_neutron_tree": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Q_W_Cs133_tree": "-73.87437473062750826627228719454007190015566911619040000000000000000000000000000000000",
+      "Q_W_Pb208_tree": "-119.8490677802082850515332281809506526511411794095929600000000000000000000000000000000",
+      "Q_W_C12_tree": "-5.549931788795728174502431330313462389107891176311680000000000000000000000000000000000",
+      "weinberg_window_9_40_to_11_40_certified": true
+    },
+    "qou_substrate_qcd_higgs_apv_export_85dps": {
+      "R0_nf3": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "R0_nf4": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "R0_nf5": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "g2_fopt_exact": "5.202321204896984764735689879730283416448456702268843397202889335256789481256515521655",
+      "R_tau_tree_Nc3": "2.999956909917452158336846626612486439700519515800497873725069050965376122109859640590",
+      "A_half_tau_t": "1.376659049468406864328505812847074664557582927432392756108886289592064035237525418962",
+      "A_1_tau_W": "-8.332007045649854165755454878711206614996001864643344308610545794818470156878664642760",
+      "yt_sign_flip_boost_finite": "2.449509255451324317438552391428488361421547073895241151545637697842161579907004529704",
+      "Q_W_proton_tree": "0.07501136853404530424959477828108960181535147061472000000000000000000000000000000000000",
+      "Q_W_Cs133_tree": "-73.87437473062750826627228719454007190015566911619040000000000000000000000000000000000",
+      "Q_W_Pb208_tree": "-119.8490677802082850515332281809506526511411794095929600000000000000000000000000000000",
+      "Q_W_C12_tree": "-5.549931788795728174502431330313462389107891176311680000000000000000000000000000000000"
+    },
+    "comparison_boundary_experimental": {
+      "citation_pdg": "PDG 2024 Review of Particle Physics (Phys. Rev. D 110, 030001)",
+      "citation_r_ratio": "BESIII / CLEO 2008 / PETRA (JADE/TASSO/MARK-J/CELLO) continuum R(s) measurements",
+      "citation_rtau": "HFLAV 2024 hadronic tau decay averages (R_tau = 3.6355 +/- 0.0081)",
+      "citation_higgs": "LHCHWG CERN-2017-002-M & ATLAS/CMS Run-2 Higgs coupling combinations (mu_gamgam = 1.10 +/- 0.06)",
+      "citation_apv": "Wood et al. Science 275 (1997) 1759 (Cs-133 APV: Q_W = -72.82 +/- 0.42); JLab Qweak Nature 557 (2018) 207 (Q_W(p) = 0.0719 +/- 0.0045)",
+      "bes_R_3p0GeV_nf3": "2.215",
+      "bes_R_3p0GeV_unc": "0.065",
+      "cleo_R_7p0GeV_nf4": "3.57",
+      "cleo_R_7p0GeV_unc": "0.07",
+      "petra_R_31p6GeV_nf5": "3.88",
+      "petra_R_31p6GeV_unc": "0.06",
+      "hflav24_R_tau": "3.6355",
+      "hflav24_R_tau_unc": "0.0081",
+      "lhchwg_BR_bb_over_tautau": "9.289",
+      "lhc_run2_mu_gamgam": "1.10",
+      "lhc_run2_mu_gamgam_unc": "0.06",
+      "wood_cs133_QW_exp": "-72.82",
+      "wood_cs133_QW_unc": "0.42",
+      "qweak_proton_QW_exp": "0.0719",
+      "qweak_proton_QW_unc": "0.0045"
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) in alpha_s(31.6 GeV); the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

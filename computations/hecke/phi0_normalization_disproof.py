@@ -159,7 +159,10 @@ def main() -> int:
         source="N_h2 = alg_h2/κ = −64 ; N_h4 = alg_h4/κ₄ = +7.92 ; differ ⇒ no Φ₀",
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Q_8 crossed-module multiplicative-integral trace test at generic small h values; does not evaluate at q0",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

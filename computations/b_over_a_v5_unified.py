@@ -58,7 +58,6 @@ OUT_DPS: int = 85
 _qsp.OUTPUT_DPS = OUT_DPS
 _qsp.COMPUTE_DPS = WORK_DPS
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 from codata_constants import ame_binding_mev  # noqa: E402
 from family_1_kashaev import (  # noqa: E402
@@ -283,7 +282,6 @@ def evaluate(z_prot: int, n_neut: int) -> dict[str, Any]:
 def main() -> int:
     """Evaluate every atom in AME_BA_MEV at 95/85 dps and emit stamped witness."""
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
 
     with mp.workdps(WORK_DPS):
         sc = get_tetrahedral_simplex_scales(WORK_DPS)

@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring with invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ ([aether parameter](#def:aether-parameter)) and Hecke skein step $h := q - q^{-1} \in R$:
+Let $R$ be a commutative ring with invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)) and Hecke skein step $h := q - q^{-1} \in R$:
 
 1. *Three-quark cleared-$9$ charge-square polarization and unconditional negative Cottingham shift.* For cleared quark charges $(q_1, q_2, q_3) \in R^3$ with $3 Q_u := 2$ and $3 Q_d := -1$, define the cleared-$9$ one-body self-energy sum $S_1(q_1, q_2, q_3) := q_1^2 + q_2^2 + q_3^2$ and two-body pairwise Coulomb sum $S_2(q_1, q_2, q_3) := q_1 q_2 + q_1 q_3 + q_2 q_3$. Over $R$, $(q_1 + q_2 + q_3)^2 = S_1 + 2 S_2$, evaluating on the :refterm[proton]{#categorical-proton} (`uud` $= (2, 2, -1)$) and :refterm[neutron]{#categorical-neutron} (`udd` $= (2, -1, -1)$) of [the baryon-octet weight diagram](#prop:baryon-octet-decomposition) to
 

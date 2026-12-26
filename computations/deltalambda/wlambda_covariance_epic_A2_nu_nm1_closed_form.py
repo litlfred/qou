@@ -171,7 +171,10 @@ def main() -> int:
             source=("ν_{n-1}=(n-1)(n-4)(n³-11n²+32n-30)C(2n-6,n-3)/(3n!): exact n≤40, carrier family "
                     "(row+col+(a,2,1^c)) confirmed n≤25. Sign flips at n=8 (cubic root ρ≈7.078), "
                     "sharpening (TAIL). No fit wired; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact Plancherel covariance closed form nu_{n-1}=Cov(N_{n-1}, omega_3) on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

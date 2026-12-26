@@ -22,6 +22,7 @@ So the modulus lift is the **reflection of the self-adjoint reduction about `1`*
 is a leg, the transverse datum `2x` is the other leg, the lift is the hypotenuse.
 
 **The scope-(a) wall (numeric, recorded in the audit/probe, NOT here).** The observed lift is
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r* = μ₃/c₃ ≈ 1.585`, i.e. it needs `x² ≈ 0.585` (`x ≈ 0.765`). The **branching's own**
 bar-asymmetry is far smaller: the symmetric Wedderburn weight gives `x = 0` (the two 1-dim
 blocks are bar-even, equal); the content weight `q^{±3}` gives `x² ≈ 0.09` (`r* ≈ 1.09`); the

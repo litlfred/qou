@@ -22,10 +22,10 @@ the integration-by-parts rules that the averages use.
 
 * The Coulomb potential in the Schrödinger and Dirac equations, and its size `κ = αħc` (qou-okca).
   In the vacuum ring this normalisation is not available (`coulomb_vacuum_forces`).
-* A bound state means a polynomial times `r^ν e^{−pr}`. That these are all the square-integrable
-  solutions is classical analysis, not formalised.
+* A bound state means a polynomial times `r^ν e^{−pr}`. That these are all the solutions
+  of finite energy is now proved: see `2026-12-23-coulomb-completeness.md`.
 * Dipole sum rule: `⟨∇ψ, (H − E)∇ψ⟩ = 2πZα|ψ(0)|²` is proved. That the left side is the sum over
-  states is completeness of the spectrum, not formalised.
+  states is now proved: see `2026-12-23-coulomb-completeness.md`.
 * Lamb: the two-polarisation photon, the Bethe logarithm, and the constants of the bracket.
 * Binding: the value of `f(V²) − f(1)` for the nucleon functional, and the case `h² < 1`.
 * Volume: additivity over connected sums (Gromov, Soma) is cited.

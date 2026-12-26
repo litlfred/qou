@@ -111,7 +111,8 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
 
 DPS = 50
-mp.mp.dps = DPS
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(DPS, mp.mp.dps))
 
 
 def _head_sha() -> str:

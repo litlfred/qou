@@ -16,13 +16,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["rem:hecke-algebra-from-braiding", "prop:hecke-standard-basis"],
-  cites: [
-    "bokut2001",
-    "kimlee2018",
-    "bergman1978",
-    "hermann1926",
-    "shirshov1962",
-  ],
+  cites: ["bokut2001"],
   tags: [
     "hecke-algebra",
     "normal-form",

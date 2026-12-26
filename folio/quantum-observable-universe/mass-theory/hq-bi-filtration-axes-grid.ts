@@ -1,0 +1,11 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:hq-bi-filtration-axes-grid",
+  title: "The bi-filtration: axes, refinements, compatibility and low-degree grid",
+  interprets: "def:hq-bi-filtration",
+  uses: ["def:hq-bi-filtration", "rem:chirality-period-pairing", "rem:bring-embeddable-knots"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Split from def:hq-bi-filtration (bean cldt, clarity-defn-tight): the axes and refinements, the compatibility table, the low-(n, K) grid and the tooling-unification note, unchanged." },
+  ],
+});

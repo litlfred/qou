@@ -202,8 +202,9 @@ def main() -> int:
         "D) while c*ln q is transcendental, and alpha_C already deviates at "
         "t^3.")
     w.set_content_block("prop:q-beta-cos-resummation")
+    import mpmath as mp  # noqa: E402
     w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_parameter("q0_value", str(q_at()))
+    w.add_parameter("q0_value", mp.nstr(q_at(85), 85))
     w.add_data("assertions_passed", npass)
     w.add_data("assertions_total", len(checks))
     w.add_data("checks", [{"name": n, "pass": ok, "why": why}

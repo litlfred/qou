@@ -8,7 +8,7 @@
     "c3_even": "78.5944241201958767026137262347",
     "c4_even": "-1657.57403579524074151154482699",
     "m_e_MeV": "0.51099895069",
-    "Q_beta_codata_MeV": "0.78233341"
+    "Q_beta_codata_MeV": "0.78233355931"
   },
   "measurement_1_even_rungs": {
     "abs_c2_u2": "0.00054108297160673389473",
@@ -53,10 +53,10 @@
   ],
   "accuracy_vs_codata": {
     "Qb_exact_MeV": "0.78818094864271569866",
-    "acc_exact_rel": "0.0074744841112125055007",
-    "acc_exact_ppb": "7474484.11121",
+    "acc_exact_rel": "0.0074742918325949867567",
+    "acc_exact_ppb": "7474291.83259",
     "Qb_even_MeV": "0.78246908229900858464",
-    "acc_even_rel": "0.00017342004991015868364"
+    "acc_even_rel": "0.0001732291647160231248"
   },
   "assertions": [
     {
@@ -73,14 +73,14 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "50746e121f11",
-  "scriptCommitSha": "3f71469629fc4296bc8734181839673394a446b7",
-  "commitSha": "3f71469629fc4296bc8734181839673394a446b7",
+  "scriptFile": "qbeta_c4even_ladder_reconstruction_probe.py",
+  "scriptHash": "eaabd7e108c1",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "engine": "sympy",
-  "computedAt": "2026-08-29T19:03:21.440538+00:00",
-  "durationMs": 2697,
+  "computedAt": "2026-12-25T13:21:00.968138+00:00",
+  "durationMs": 9513,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_c4even_ladder_reconstruction_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

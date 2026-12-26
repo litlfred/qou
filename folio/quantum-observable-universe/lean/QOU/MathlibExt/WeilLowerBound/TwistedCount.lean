@@ -59,8 +59,7 @@ theorem map_mem_L_pt (σ : F ≃ₐ[k] F) (φ₁ : R₁ ≃+* R₁) (φ₂ : R�
 /-- **The twisted count.** Let `σ` be a `k`-automorphism of `F` preserving both charts, and
 `S₁`, `S₂` finite sets of places at which `σ` acts as the `q₀²`-th power map. Then their
 degrees add up to at most `q₀² + (2g + 1) q₀`. -/
-theorem twisted_count_le [DecidableEq (HeightOneSpectrum R₁)]
-    [DecidableEq (HeightOneSpectrum R₂)] (g : ℕ)
+theorem twisted_count_le (g : ℕ)
     (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (1 - g) D)
     (hL0 : L k F (0 : Divisor R₁ R₂) = Submodule.span k {1}) (P₀ : HeightOneSpectrum R₁)
     (hP₀ : primeDeg k P₀ = 1) (q₀ : ℕ) (hq₀ : (g + 1) ^ 2 < q₀)
@@ -73,25 +72,45 @@ theorem twisted_count_le [DecidableEq (HeightOneSpectrum R₁)]
     (hS₂ : ∀ w ∈ S₂, ∀ z : R₂, φ₂ z - z ^ (q₀ ^ 2) ∈ w.asIdeal) :
     (∑ v ∈ S₁, (primeDeg k v : ℤ)) + (∑ w ∈ S₂, (primeDeg k w : ℤ)) ≤
       q₀ ^ 2 + (2 * g + 1) * q₀ := by
+  set S₁' : Finset (HeightOneSpectrum R₁) :=
+    (S₁.finite_toSet.diff (t := {P₀})).toFinset
+  have hS₁' : ∀ v, v ∈ S₁' ↔ v ∈ S₁ ∧ v ≠ P₀ := fun v => by
+    rw [Set.Finite.mem_toFinset, Set.mem_diff, Set.mem_singleton_iff, Finset.mem_coe]
+  have hP' : P₀ ∉ S₁' := fun h => ((hS₁' P₀).1 h).2 rfl
   set n : ℕ := q₀ + 2 * g
   have hB'deg : deg k (pt R₂ (pushPlace φ₁ P₀) (n : ℤ)) = (n : ℕ) := by
     rw [deg_pt _ ((primeDeg_pushPlace' σ φ₁ hφ₁ P₀).trans hP₀)]
   have key := bombieri_twisted g hχ hL0 P₀ hP₀ q₀ hq₀ hfrob σ.toLinearMap
     (pt R₂ (pushPlace φ₁ P₀) (n : ℤ)) hB'deg
-    (fun y hy => map_mem_L_pt σ φ₁ φ₂ hφ₁ hφ₂ P₀ n hy) (S₁.erase P₀) S₂
-    (Finset.notMem_erase P₀ S₁)
+    (fun y hy => map_mem_L_pt σ φ₁ φ₂ hφ₁ hφ₂ P₀ n hy) S₁' S₂ hP'
     (fun v hv y hy h0 => by
-      have hvP : v ≠ P₀ := Finset.ne_of_mem_erase hv
-      exact one_le_ord_frob σ.toRingEquiv φ₁ hφ₁ v (hS₁ v (Finset.mem_of_mem_erase hv))
+      have hv' := (hS₁' v).1 hv
+      have hvP : v ≠ P₀ := hv'.2
+      exact one_le_ord_frob σ.toRingEquiv φ₁ hφ₁ v (hS₁ v hv'.1)
         (E := Finsupp.single P₀ (n : ℤ)) (Finsupp.single_nonneg.2 (by positivity))
         (Finsupp.single_eq_of_ne hvP) hy.1 h0)
     (fun w hw y hy h0 => by
       have h2 : y ∈ chartIdeal (K := F) (0 : HeightOneSpectrum R₂ →₀ ℤ) := hy.2
       exact one_le_ord_frob σ.toRingEquiv φ₂ hφ₂ w (hS₂ w hw) le_rfl rfl h2 h0)
-  have hsum : (∑ v ∈ S₁, (primeDeg k v : ℤ)) ≤ (∑ v ∈ S₁.erase P₀, (primeDeg k v : ℤ)) + 1 := by
+  have hsum : (∑ v ∈ S₁, (primeDeg k v : ℤ)) ≤ (∑ v ∈ S₁', (primeDeg k v : ℤ)) + 1 := by
     by_cases hP : P₀ ∈ S₁
-    · rw [← Finset.sum_erase_add _ _ hP, hP₀]; push_cast; rfl
-    · rw [Finset.erase_eq_of_notMem hP]; omega
+    · have e : S₁ = Finset.cons P₀ S₁' hP' := by
+        ext v
+        rw [Finset.mem_cons, hS₁']
+        constructor
+        · intro hv
+          by_cases hvP : v = P₀
+          · exact Or.inl hvP
+          · exact Or.inr ⟨hv, hvP⟩
+        · rintro (rfl | ⟨hv, -⟩)
+          · exact hP
+          · exact hv
+      rw [e, Finset.sum_cons, hP₀]; push_cast; linarith
+    · have e : S₁' = S₁ := by
+        ext v
+        rw [hS₁']
+        exact ⟨fun h => h.1, fun hv => ⟨hv, fun h => hP (h ▸ hv)⟩⟩
+      rw [e]; omega
   linarith
 
 end RiemannRoch

@@ -15,13 +15,13 @@
   "title": "Proof that the Jones--Markov weights are unique",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "cites": [
     "references/geckpfeiffer2000",
     "references/ram1991"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.markov_eq_sum_iff",
+  "leanRef": "qou:QOU.SchurWeyl.CharTableRing.markov_weights_unique_ring",
   "text": "jones-markov-weights-unique-proof.md",
   "provenance": "authored"
 }

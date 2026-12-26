@@ -7,6 +7,144 @@
     "path": "folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "371418be5cb0",
+          "ts": "6ef1c6db70d5",
+          "lean": "ebf2e42db002",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:32.324Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "q-gaussian-obstruction-at-q0.lean:26-29 `(hT : ∀ m, q ^ (m * (m - 1) / 2) ≤ T m) : ∀ N : ℝ, ∃ m, N < T m` — bound is a hypothesis, conclusion only unboundedness; 'super-exponential' and 'no probability measure' (.md:1-7) unencoded; header :14-16 stale ('cited sorry')",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "bf7abf0c2cdb",
+          "ts": "6ef1c6db70d5",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:09:15.455Z",
+        "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
+        "severity": "major",
+        "evidence": "Lean proves T_m is unbounded given the hypothesis T_m >= q^{m(m-1)/2}; that bound (the all-crossing matching) is assumed, not proved, though it is easy. Non-existence of the Bozejko-Speicher construction for q > 1 and the Hankel-determinant positivity are not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "46c5c414c15d",
+          "ts": "ddbb529b830d",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:10:55.662Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "The italic proposition and proof match the Lean declaration q_gaussian_obstruction_and_touchard_hankel_positivity (lower bound q^{n(n-1)/2} <= T_n, positive Jacobi coefficients and Hankel products for q>0, (q^M)^n <= T_n for q>1, a 2-particle Fock witness). The cited parts (full Fock iff, matching sum = Jacobi moments, Hankel det = product, Favard/Hamburger existence, no-MGF step) are attributed to bozejko-speicher1991/simon1998 or argued in prose without being presented as Lean. Residual issue: the unitalicised remark that the 'valid substitutes are' Perron-Frobenius and Feray-Meliot CLT is supported by neither the Lean nor the cited sources, and the 2026-12-09 author note still names the superseded declaration qGaussianObstructionAtQ0.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "c361d4b52189",
+          "ts": "2d1fe4b8ec08",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:11:59.106Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "Statement claims no representing measure has a finite MGF, but Lean proves neither that nor the (2n)!-moment estimate, and it is not cited; the .ts 2026-12-16 note (echoing the Lean docstring) says the geometric domination (q^M)^n <= T_n precludes a finite MGF, which is false since (2n)!-growth moments also dominate every geometric rate. The valid route is Lean clause 3 (q^{n(n-1)/2} <= T_n) plus an unformalised analytic step, and the rest (2-particle Fock non-positivity, walk-defined T_n, Jacobi/Hankel-product positivity, cited matching/Heilermann/Favard identifications) matches.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "c361d4b52189",
+          "ts": "1a528efe6739",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-q-gaussian-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:13:11.166Z",
+        "reviewed_sha": "38b268c60f389559fd3988dd4be227a048e59b35",
+        "evidence": "Lean proves the 2-particle q-Fock positivity iff -1<=q<=1 with a negative-norm witness for q>1, positivity of the Jacobi coefficients and of the Hankel product for q>0, T_n >= q^{n(n-1)/2}, and (q^M)^n <= T_n; the matching=walk identification, Heilermann/Hankel identity and Favard/Hamburger existence are cited (B-S Thm 1-2, Simon 1998), and the finite-MGF exclusion is argued in Step 4 and marked not formalised.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "88b253b20a51",
+          "ts": "ebf003f971c6",
+          "lean": "f7da4146ac64",
+          "lean_statement": "792700f3b3d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:52:04.599Z",
+        "reviewed_sha": "430fa1c968f9125bb876112b43236ff708a0592e",
+        "evidence": "Lean q_gaussian_obstruction, five parts for real q > 1, one per claim of the statement: no nonzero vacuum for two q-commuting modes; r^n eventually below T_n; det of the Hankel form = prod [k]^(n-k) > 0; an explicit probability measure with moments T(N) for every N; no measure with these moments has an exponential moment. T is defined as the sum of q^crossings over perfect matchings. The written proof follows the same steps; Step 4 describes the cut in one go where Lean moves one point at a time."
+      },
+      {
+        "field_hash": {
+          "md": "ed26c881621a",
+          "ts": "ebf003f971c6",
+          "lean": "f7da4146ac64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -294,57 +432,6 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.766756Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53"
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "371418be5cb0",
-          "ts": "6ef1c6db70d5",
-          "lean": "ebf2e42db002",
-          "lean_statement": "792700f3b3d8"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:57:32.324Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "q-gaussian-obstruction-at-q0.lean:26-29 `(hT : ∀ m, q ^ (m * (m - 1) / 2) ≤ T m) : ∀ N : ℝ, ∃ m, N < T m` — bound is a hypothesis, conclusion only unboundedness; 'super-exponential' and 'no probability measure' (.md:1-7) unencoded; header :14-16 stale ('cited sorry')",
-        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
-      },
-      {
-        "field_hash": {
-          "md": "bf7abf0c2cdb",
-          "ts": "6ef1c6db70d5",
-          "lean": "f7da4146ac64",
-          "lean_statement": "792700f3b3d8"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-16T07:09:15.455Z",
-        "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
-        "severity": "major",
-        "evidence": "Lean proves T_m is unbounded given the hypothesis T_m >= q^{m(m-1)/2}; that bound (the all-crossing matching) is assumed, not proved, though it is easy. Non-existence of the Bozejko-Speicher construction for q > 1 and the Hankel-determinant positivity are not encoded."
       }
     ],
     "proof-rater-strategy-clarity": [

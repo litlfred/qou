@@ -1,0 +1,315 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:49:57.744215+00:00",
+  "commitSha": "484e282efcc8f9bed42620657d4e0ddd3d508da0",
+  "assertions": [
+    {
+      "name": "sympy_all_21_exact_identities_zero_defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "identities_checked=21"
+    },
+    {
+      "name": "jimbo_exact_dimensions_S2_6_Lambda2_3_Lambda3_1",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "dims={'jimbo_S2_q_W_dim': 6, 'jimbo_Lambda2_q_W_dim': 3, 'jimbo_Lambda3_q_W_baryon_nullity': 1}"
+    },
+    {
+      "name": "octonion_braid_defect_strictly_positive_at_q0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "delta*h^2(q0)=0.087888677793697"
+    },
+    {
+      "name": "all_4_patches_cutoff_ladder_z5_lt_z3_lt_z2_lt_q_and_mirror",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "z3(q0)=0.44930480909021, z2(q0)=0.61268803714647"
+    },
+    {
+      "name": "baryon_singlet_tauA3_z3_strictly_positive_and_tauA4_z3_zero",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "tauA3(z3)=0.15872324721769, p111=0.035464334083977"
+    },
+    {
+      "name": "flint_vs_mpmath_max_abs_diff_below_1e_95",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max_diff=9.83452e-116"
+    },
+    {
+      "name": "flint_arb_max_ball_radius_below_1e_95",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max_rad=2.5489061071236e-114"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 376,
+  "computation": "n34-octonion-braiding-and-channel-reconciliation",
+  "scriptFile": "n34_octonion_braiding_and_channel_reconciliation_probe.py",
+  "scriptHash": "c454b0d50d5e",
+  "scriptCommitSha": "484e282efcc8f9bed42620657d4e0ddd3d508da0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n34_octonion_braiding_and_channel_reconciliation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n34_octonion_braiding_and_channel_reconciliation_probe.py"
+  },
+  "description": "Certified 115/85-dps dual flint.arb + mpmath + SymPy 27x27 witness for active N-table choice N34 (fitted_parameters = 0, selected = 'none', zero float64 arithmetic, zero library quadrature): certifies the octonion classical-split braid obstruction C_1 C_2 C_1 - C_2 C_1 C_2 = delta h^2 (tau_1 - tau_2) (8(B_1 B_2 B_1 - B_2 B_1 B_2)), exact 27x27 Jimbo U_q(sl_3) YBE & dim Lambda^3_q W = 1 baryon singlet uniqueness, real ordered-ring Z_2 x Z_3 6-braiding triality collapse onto N32's q <-> q^{-1} bit, and exact H_2/H_3/H_4 Ocneanu Markov antisymmetrizer cutoff ladder across z_5 < z_3 < z_2 < q with honest §3b-cond product-channel reconciliation boundary.",
+  "parameters": {
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "schema_family": "n34_octonion_braiding_and_channel_reconciliation",
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "precision_contract": {
+      "flint_working_dps": 115,
+      "mpmath_working_dps": 115,
+      "output_dps": 85,
+      "max_flint_arb_radius": "2.5489061071236e-114",
+      "max_flint_vs_mpmath_abs_diff": "9.83452462e-116"
+    },
+    "lean_companion": {
+      "module": "QOU.StandardModel.N34OctonionBraidingAndChannelReconciliationBridge",
+      "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/N34OctonionBraidingAndChannelReconciliationBridge.lean",
+      "stage": "T2_pure_ordered_comm_ring",
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "conditional_structure": "N34ColourChannelReconciliationPremise (zero global instances)"
+    },
+    "sympy_exact_certificates": {
+      "octonion_B_cl_hecke_9x9_max_entry": "0",
+      "octonion_B_cl_braid_defect_27x27_vs_delta_h2": "0",
+      "octonion_q3_delta_h2_factorization_defect": "0",
+      "jimbo_R_hecke_9x9_defect": "0",
+      "jimbo_R_ybe_27x27_defect": "0",
+      "jimbo_Rinv_hecke_9x9_defect": "0",
+      "jimbo_Rinv_ybe_27x27_defect": "0",
+      "jimbo_baryon_eps_q_R1_eigen_27_defect": "0",
+      "jimbo_baryon_eps_q_R2_eigen_27_defect": "0",
+      "triality_omega_cube_eq_one_defect": "0",
+      "ordered_ring_cyclotomic_4eta2_plus_4eta_plus_4_defect": "0",
+      "tauA2_cleared_factorization_defect": "0",
+      "tauA3_cleared_factorization_defect": "0",
+      "tauA4_24term_cleared_factorization_defect": "0",
+      "tauA3_vanishes_at_z2_defect": "0",
+      "tauA4_vanishes_at_z2_defect": "0",
+      "tauA3_exact_baryon_value_at_z3_defect": "0",
+      "tauA4_vanishes_at_z3_defect": "0",
+      "n32_mirror_shift_z2_defect": "0",
+      "n32_mirror_shift_z3_defect": "0",
+      "n32_mirror_shift_z5_defect": "0"
+    },
+    "jimbo_exact_representation_dimensions": {
+      "jimbo_S2_q_W_dim": 6,
+      "jimbo_Lambda2_q_W_dim": 3,
+      "jimbo_Lambda3_q_W_baryon_nullity": 1
+    },
+    "q0_local_ambient_summary": {
+      "patch": "q0_local_ambient_proton",
+      "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "octonion_cleared_defect_delta_h2_85dps": "0.08788867779369656225558483291260461158584658161811718390703501394936011496763448436325",
+      "octonion_B_cl_defect_delta_h2_over_8_85dps": "0.01098608472421207028194810411407557644823082270226464798837937674367001437095431054541",
+      "z2_weak_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878480",
+      "z3_colour_85dps": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498335",
+      "z5_bring5d_85dps": "0.3227496504710157908592393825370361185967441957823804415735887766891375501623017976283",
+      "tauA2_at_z2_85dps": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543708",
+      "tauA3_at_z2_abs": "2.5379418373156e-116",
+      "tauA4_at_z2_abs": "6.3448545932891e-116",
+      "tauA3_at_z3_baryon_85dps": "0.1587232472176931129952002773761435598917283722287045422892170495769467228342278331236",
+      "tau_p111_norm_at_z3_eq_1_over_q3_cube_85dps": "0.03546433408397676056159609973851618158026548737587866105360941480263172498773744972947",
+      "tauA4_at_z3_abs": "9.5172818899337e-116",
+      "tauA4_at_z5_85dps": "0.09453476535495378168899858548232687278589366287452929056190315464097382891377438021299"
+    },
+    "all_patches": [
+      {
+        "patch": "q_patch_101_100",
+        "q_85dps": "1.010000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "octonion_cleared_defect_delta_h2_85dps": "0.0007921380266543466423889717665031869327507204205372992940897854122241946770895107352123",
+        "octonion_B_cl_defect_delta_h2_over_8_85dps": "9.901725333179333029862147081289836659384005256716241176122317652802433463618884190154e-5",
+        "z2_weak_85dps": "0.5100247512499381218751546953121132617197168457007078857482302856294242859264392851839",
+        "z3_colour_85dps": "0.3433883337513580739876901719745190257714596845318603676413649681858651859641925976370",
+        "z5_bring5d_85dps": "0.2101187860077766692836352794183155543365431992466242022573532487909027025732389706555",
+        "tauA2_at_z2_85dps": "0.4950249987624375030939062422652343943369140141577149646057125884857185287857036780357",
+        "tauA3_at_z2_abs": "5.0758836746313e-116",
+        "tauA4_at_z2_abs": "1.2689709186578e-116",
+        "tauA3_at_z3_baryon_85dps": "0.2156404371624388565803062562621934627388340520421768062306177022176636168055754339837",
+        "tau_p111_norm_at_z3_eq_1_over_q3_cube_85dps": "0.03702237241259866137464914807703191640261747098656420181101172538883511034467070121271",
+        "tauA4_at_z3_abs": "8.5655537009403e-116",
+        "tauA4_at_z5_85dps": "0.1807354572772062743614453181076284844886879017032432865438086565899145666011736237567"
+      },
+      {
+        "patch": "q_patch_105_100",
+        "q_85dps": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "octonion_cleared_defect_delta_h2_85dps": "0.01908164615052370154410970737501349746247705431378900766655868696685023215635460533420",
+        "octonion_B_cl_defect_delta_h2_over_8_85dps": "0.002385205768815462693013713421876687182809631789223625958319835870856279019544325666775",
+        "z2_weak_85dps": "0.5505945303210463733650416171224732461355529131985731272294887039239001189060642092747",
+        "z3_colour_85dps": "0.3846531520246533592273974770240411693015948960313139856201295582249129277559377713650",
+        "z5_bring5d_85dps": "0.2528422654087487864520035068764817931263678021941231088011858679930655141579223502932",
+        "tauA2_at_z2_85dps": "0.4756242568370986920332936979785969084423305588585017835909631391200951248513674197384",
+        "tauA3_at_z2_abs": "2.5379418373156e-116",
+        "tauA4_at_z2_abs": "5.0758836746313e-116",
+        "tauA3_at_z3_baryon_85dps": "0.1909772366276963378728968202562002064882889935337311487899212112624180265293961162700",
+        "tau_p111_norm_at_z3_eq_1_over_q3_cube_85dps": "0.03668632382187469733390262902834945864234588953752310173093083969425885009855187716681",
+        "tauA4_at_z3_abs": "3.8069127559735e-116",
+        "tauA4_at_z5_85dps": "0.1406889964850791503038256825636920726625910402125369945426306333169185495932384424783"
+      },
+      {
+        "patch": "q0_local_ambient_proton",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "octonion_cleared_defect_delta_h2_85dps": "0.08788867779369656225558483291260461158584658161811718390703501394936011496763448436325",
+        "octonion_B_cl_defect_delta_h2_over_8_85dps": "0.01098608472421207028194810411407557644823082270226464798837937674367001437095431054541",
+        "z2_weak_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878480",
+        "z3_colour_85dps": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498335",
+        "z5_bring5d_85dps": "0.3227496504710157908592393825370361185967441957823804415735887766891375501623017976283",
+        "tauA2_at_z2_85dps": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543708",
+        "tauA3_at_z2_abs": "2.5379418373156e-116",
+        "tauA4_at_z2_abs": "6.3448545932891e-116",
+        "tauA3_at_z3_baryon_85dps": "0.1587232472176931129952002773761435598917283722287045422892170495769467228342278331236",
+        "tau_p111_norm_at_z3_eq_1_over_q3_cube_85dps": "0.03546433408397676056159609973851618158026548737587866105360941480263172498773744972947",
+        "tauA4_at_z3_abs": "9.5172818899337e-116",
+        "tauA4_at_z5_85dps": "0.09453476535495378168899858548232687278589366287452929056190315464097382891377438021299"
+      },
+      {
+        "patch": "q_patch_113_100",
+        "q_85dps": "1.130000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "octonion_cleared_defect_delta_h2_85dps": "0.1209914100653061167914272467126898177763208323255228890211844643103423182666538221370",
+        "octonion_B_cl_defect_delta_h2_over_8_85dps": "0.01512392625816326459892840583908622722204010404069036112764805803879278978333172776712",
+        "z2_weak_85dps": "0.6337111862620229259080328516843076112257894505687557644165312486275198735122315428873",
+        "z3_colour_85dps": "0.4715277736904201489961949146705733112631632888568339386414599857012393549947735865473",
+        "z5_bring5d_85dps": "0.3473776583313705885486190157464423031348779016078156004852849283203533018170823383952",
+        "tauA2_at_z2_85dps": "0.4391936404760859062760771224032676006851420791426940137906803109490974570688216434626",
+        "tauA3_at_z2_abs": "3.8069127559735e-116",
+        "tauA4_at_z2_abs": "7.6138255119469e-116",
+        "tauA3_at_z3_baryon_85dps": "0.1491331115236663867655754852096608342576841625364515553015664844065836931186081221721",
+        "tau_p111_norm_at_z3_eq_1_over_q3_cube_85dps": "0.03489922991265136595555788603721728566366798307235947386136347607916470620293284739332",
+        "tauA4_at_z3_abs": "6.3448545932891e-116",
+        "tauA4_at_z5_85dps": "0.08239378958432588113570936411400014324943300809154586862296674445040154918637115617669"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "zero_fit_guarantee": "No cited experimental or literature constant enters any QOU prediction; all entries below are post-hoc comparison benchmarks only.",
+      "benchmarks": {
+        "pdg_2024_colour_Nc_eq_3_hadronic_R_ratio": {
+          "citation": "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (2024), Quantum Chromodynamics & Electroweak Model reviews",
+          "role": "experimental_comparison_target_only",
+          "N_c_inferred": 3,
+          "R_tree_5_flavors_Nc_3": "11/3 = 3.6667 (vs LEP/PETRA/TRISTAN continuum R_uds ~ 2.0, R_udscb ~ 3.88 with QCD O(alpha_s/pi))",
+          "connection_to_N34": "Unique baryon singlet Lambda^3_q W = 1 (tau_{z_3}(A_3) > 0, tau_{z_3}(A_4) = 0) locks rank W = N_c = 3."
+        },
+        "pdg_2024_pi0_to_gamma_gamma_chiral_anomaly": {
+          "citation": "PrimEx-II Collaboration, Science 368, 506 (2020) & PDG 2024, Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only",
+          "Gamma_pi0_gg_eV": "7.802",
+          "Gamma_pi0_gg_uncertainty_eV": "0.117",
+          "N_c_scaling": "Proportional to N_c^2 = 9 (rules out N_c = 2 or N_c = 4 by > 25 sigma)."
+        },
+        "pdg_2024_hadronic_tau_decay_R_tau": {
+          "citation": "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (2024), tau lepton summary",
+          "role": "experimental_comparison_target_only",
+          "R_tau_world_average": "3.6355",
+          "R_tau_uncertainty": "0.0081",
+          "tree_level_N_c": 3
+        },
+        "theoretical_classification_references": {
+          "citation": "Jimbo (1986) Lett. Math. Phys. 11, 247; Jones (1987) Ann. of Math. 126, 335; Kazhdan & Wenzl (1993) Adv. Soviet Math. 16, 111; Feng, Rowell & Ming (2022) Comm. Math. Phys.",
+          "role": "experimental_comparison_target_only",
+          "six_braidings_SU3_k": "2 (std/rev) x 3 (Z/3 character phase) = 6; real ordered aether eliminates Z/3 phase (4(eta^2+eta+1)=(2eta+1)^2+3 >= 3 > 0), collapsing 6 -> 2 (N32 q <-> q^{-1} bit)."
+        }
+      }
+    },
+    "honest_scope_verdict": {
+      "N34_status": "narrowed_not_retired",
+      "unconditionally_proved": [
+        "Octonion classical-split braid obstruction: C_i = 2 B_{cl,i} = h + delta tau_i satisfies cleared Hecke quadratic C_i^2 = 2 h C_i + 4 yet fails the braid relation identically by C_1 C_2 C_1 - C_2 C_1 C_2 = delta h^2 (tau_1 - tau_2) (8(B_1 B_2 B_1 - B_2 B_1 B_2) = delta h^2 (P_1 - P_2)), vanishing iff q^2 = +/-1 and strictly nonzero for all q > 1.",
+        "Exact 27x27 Jimbo U_q(sl_3) R-matrix satisfies Hecke (R - q)(R + q^{-1}) = 0 and exact YBE R_1 R_2 R_1 = R_2 R_1 R_2 over every commutative ring, with constructive uniqueness dim Lambda^3_q W = 1 (unique baryon 3-form eps_q).",
+        "Kazhdan-Wenzl / Feng-Rowell-Ming 6-braiding orbit collapse: over every ordered commutative ring, 4(eta^2 + eta + 1) = (2 eta + 1)^2 + 3 >= 3 > 0 forces eta^3 = 1 <=> eta = 1, collapsing all 6 braidings (Z/3 x Z/2) to N32's single binary bit q <-> q^{-1}.",
+        "Exact H_2/H_3/H_4 Ocneanu Markov antisymmetrizer cutoff ladder: tau_{z_2}(A_3) = tau_{z_2}(A_4) = 0, tau_{z_3}(A_3) = (q^2+1)/(q^4+q^2+1)^2 > 0 (unique baryon singlet, normalized weight 1/[3]_q^3) while tau_{z_3}(A_4) = 0, strict hierarchy 0 < z_5 < z_3 < z_2 < q, and exact N32 mirror shifts z_N - h = z_N(q^{-1})."
+      ],
+      "irreducible_boundaries_remaining": {
+        "colour_two_strand_chirality_reading": "Separating braided quantum U_q(sl_3) from Klein's symmetric finite group PSL(2,7) (order 168) still requires N34's colour two-strand chirality Reading (non-scalar squared braiding beta_{W,W}^2).",
+        "channel_reconciliation_conditional": "Product-channel reconciliation of the weak (z_2) and colour (z_3) ribbon traces on W x V is cleanly isolated in §3b-cond structure N34ColourChannelReconciliationPremise (zero global instances), preserving N34's honest Conditional boundary."
+      }
+    },
+    "assertions": [
+      {
+        "name": "sympy_all_21_exact_identities_zero_defect",
+        "passed": true,
+        "detail": "identities_checked=21"
+      },
+      {
+        "name": "jimbo_exact_dimensions_S2_6_Lambda2_3_Lambda3_1",
+        "passed": true,
+        "detail": "dims={'jimbo_S2_q_W_dim': 6, 'jimbo_Lambda2_q_W_dim': 3, 'jimbo_Lambda3_q_W_baryon_nullity': 1}"
+      },
+      {
+        "name": "octonion_braid_defect_strictly_positive_at_q0",
+        "passed": true,
+        "detail": "delta*h^2(q0)=0.087888677793697"
+      },
+      {
+        "name": "all_4_patches_cutoff_ladder_z5_lt_z3_lt_z2_lt_q_and_mirror",
+        "passed": true,
+        "detail": "z3(q0)=0.44930480909021, z2(q0)=0.61268803714647"
+      },
+      {
+        "name": "baryon_singlet_tauA3_z3_strictly_positive_and_tauA4_z3_zero",
+        "passed": true,
+        "detail": "tauA3(z3)=0.15872324721769, p111=0.035464334083977"
+      },
+      {
+        "name": "flint_vs_mpmath_max_abs_diff_below_1e_95",
+        "passed": true,
+        "detail": "max_diff=9.83452e-116"
+      },
+      {
+        "name": "flint_arb_max_ball_radius_below_1e_95",
+        "passed": true,
+        "detail": "max_rad=2.5489061071236e-114"
+      }
+    ],
+    "elapsed_ms": 8271
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

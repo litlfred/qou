@@ -12,8 +12,8 @@ the monodromy `M` and its average are proved in the chain of modules under
 
 * Part (a) is proved: `GWTheorem17a_holds`, from the connection formula `V⁻¹ U = M`
   (`GaroufalidisWheelerConnection.connection_formula`) and `GWTheorem17a_iff_monodromy`.
-* For part (b), the modularity of the cocycle of `V` stays cited
-  (`GWTheorem17b_iff_isModular_V`, here).
+* Part (b) is equivalent to the modularity of the cocycle of `V`
+  (`GWTheorem17b_iff_isModular_V`, here), which is proved in `GaroufalidisWheelerStateTheorem`.
 
 The chain is `th_S` (Mathlib's theta functional equation), `M21_generators` (the laws of `M₂₁`
 under `TST` and `STS`), `avM21_modular` (the average has weight `1` for `SL(2, ℤ)`; the algebra is

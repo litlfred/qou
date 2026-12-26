@@ -16,7 +16,7 @@ group `B_{m+1}` on `W` is isomorphic to the formal monodromy on `V⟦h⟧` of th
 
 The sum in the connection runs over ordered pairs, so `h` is half of the variable for which the sum runs over positive roots, and `q = e^{2πi(2h)}`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `toledano_laredo`
 -/
@@ -36,7 +36,7 @@ noncomputable instance : Invertible (Fintype.card (Fin (m + 1)) : ℂ) := invert
 
 /-- **Toledano Laredo's theorem.** Let `φ` be a finite-dimensional representation of `𝔰𝔩_{m+1}` on `V`. There is a module `W` of `U_q(𝔰𝔩_{m+1})`, `q = e^{4πih}`,
 free of finite rank over `ℂ⟦h⟧`, with the weight multiplicities of `V`. For every such `W` the quantum Weyl group action of the braid group on `W` is
-isomorphic to the monodromy of the Casimir connection on `V⟦h⟧`. -/
+isomorphic to the monodromy of the Casimir connection on `V⟦h⟧`, by an isomorphism that preserves weights. -/
 theorem toledano_laredo (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End ℂ V) :
     (∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ⟦X⟧ W) (_ : Module.Free ℂ⟦X⟧ W) (_ : Module.Finite ℂ⟦X⟧ W)
       (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W)) (N : ℕ),
@@ -45,7 +45,7 @@ theorem toledano_laredo (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End
       (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W)) (N : ℕ),
       (∀ μ, Module.finrank ℂ (weightSpace (fun a b => φ (slE a b)) μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) → (∀ j, σ'.E j ^ N = 0) →
       ∃ τ : BraidGroup m →* (Module.End ℂ⟦X⟧ W)ˣ, (∀ j, (τ (σ j) : Module.End ℂ⟦X⟧ W) = σ'.lusztigT N j) ∧
-        ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, ∀ (g : BraidGroup m) z,
+        ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, (∀ μ, ∀ v ∈ weightSpace (fun a b => φ (slE a b)) μ, σ'.P μ (U (1 ⊗ₜ[ℂ] v)) = U (1 ⊗ₜ[ℂ] v)) ∧ ∀ (g : BraidGroup m) z,
           U (formalAct (casimirFormal (glRelations_of_rep φ) g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
   have hx := glRelations_of_rep φ
   refine ⟨?_, fun W _ _ _ _ σ' N hwt hN => casimir_quantumWeyl_braid hx σ' hwt hN⟩

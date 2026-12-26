@@ -31,7 +31,7 @@ Archimedean step: T2 abs_kashaev_sub_oneOverN_cut
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 /-- A uniform bound for `|R₁ + R₂|` on the window, `D = W + 1`, `ε = π/N`. -/
 noncomputable def fourOneRBound (N W : ℕ) : ℝ :=

@@ -13,7 +13,7 @@ weight algebras:
 * `Hat1 = lim_X X`, `Hat2 = lim_{X,Y} X ⊗ Y`, `Hat3 = lim_{X,Y,Z} (X ⊗ Y) ⊗ Z`.
 
 The coproduct (tensor product of representations) gives `comulHat : Hat1 → Hat2`, and applying it
-to one leg gives `comulLeft`, `comulRight : Hat2 → Hat3`. The maps `leg12`, `leg13`, `leg23` place
+to one leg gives `comulLeft`, `comulRight : Hat2 → Hat3`. The maps `hatLeg12`, `hatLeg13`, `hatLeg23` place
 an element on two legs, and `flipHat` exchanges the legs.
 
 **Theorem** (`universalR_quasitriangular`). Suppose `s² − s⁻²` and all quantum factorials are
@@ -168,7 +168,7 @@ noncomputable def flipHat : Hat2 hsi →ₐ[R] Hat2 hsi :=
     | tmul a b => simp
 
 /-- Place an element on legs 1 and 2. -/
-noncomputable def leg12 : Hat2 hsi →ₐ[R] Hat3 hsi :=
+noncomputable def hatLeg12 : Hat2 hsi →ₐ[R] Hat3 hsi :=
   famHom (Hat3 hsi) (fun X => ((l12 (A := X.1.A) (B := X.2.1.A) (C := X.2.2.A)).comp
     (Pi.evalAlgHom R (fun X : WtAlg hsi × WtAlg hsi => X.1.A ⊗[R] X.2.A) (X.1, X.2.1))).comp
       (Hat2 hsi).val) fun c X X' Y Y' Z Z' φ ψ χ => by
@@ -181,7 +181,7 @@ noncomputable def leg12 : Hat2 hsi →ₐ[R] Hat3 hsi :=
     | tmul a b => simp [l12_tmul]
 
 /-- Place an element on legs 1 and 3. -/
-noncomputable def leg13 : Hat2 hsi →ₐ[R] Hat3 hsi :=
+noncomputable def hatLeg13 : Hat2 hsi →ₐ[R] Hat3 hsi :=
   famHom (Hat3 hsi) (fun X => ((l13 (A := X.1.A) (B := X.2.1.A) (C := X.2.2.A)).comp
     (Pi.evalAlgHom R (fun X : WtAlg hsi × WtAlg hsi => X.1.A ⊗[R] X.2.A) (X.1, X.2.2))).comp
       (Hat2 hsi).val) fun c X X' Y Y' Z Z' φ ψ χ => by
@@ -194,7 +194,7 @@ noncomputable def leg13 : Hat2 hsi →ₐ[R] Hat3 hsi :=
     | tmul a b => simp [l13_tmul]
 
 /-- Place an element on legs 2 and 3. -/
-noncomputable def leg23 : Hat2 hsi →ₐ[R] Hat3 hsi :=
+noncomputable def hatLeg23 : Hat2 hsi →ₐ[R] Hat3 hsi :=
   famHom (Hat3 hsi) (fun X => ((l23 (A := X.1.A) (B := X.2.1.A) (C := X.2.2.A)).comp
     (Pi.evalAlgHom R (fun X : WtAlg hsi × WtAlg hsi => X.1.A ⊗[R] X.2.A) (X.2.1, X.2.2))).comp
       (Hat2 hsi).val) fun c X X' Y Y' Z Z' φ ψ χ => by
@@ -371,7 +371,7 @@ theorem universalR_comul (x : Hat1 hsi) :
 omit hu in
 /-- **Second axiom**: `(Δ ⊗ id) R = R₁₃ R₂₃`. -/
 theorem universalR_comulLeft :
-    comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) := by
+    comulLeft (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) := by
   refine Subtype.ext (funext fun ⟨X, Y, Z⟩ => ?_)
   change rAt (X.tensor Y) Z = l13 (rAt X Z) * l23 (rAt Y Z)
   obtain ⟨M, hM⟩ := Z.rep.exists_nil
@@ -381,7 +381,7 @@ theorem universalR_comulLeft :
 omit hu in
 /-- **Third axiom**: `(id ⊗ Δ) R = R₁₃ R₁₂`. -/
 theorem universalR_comulRight :
-    comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) := by
+    comulRight (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi) := by
   refine Subtype.ext (funext fun ⟨X, Y, Z⟩ => ?_)
   change (asc R X.A Y.A Z.A).symm (rAt X (Y.tensor Z)) = l13 (rAt X Z) * l12 (rAt X Y)
   obtain ⟨M, hM⟩ := X.rep.exists_nil
@@ -390,8 +390,8 @@ theorem universalR_comulRight :
 
 /-- **Yang–Baxter** in the completed tensor cube: `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`. -/
 theorem universalR_yang_baxter :
-    leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
-      leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi) := by
+    hatLeg12 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) =
+      hatLeg23 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi) := by
   refine Subtype.ext (funext fun ⟨X, Y, Z⟩ => ?_)
   change l12 (rAt X Y) * l13 (rAt X Z) * l23 (rAt Y Z) =
     l23 (rAt Y Z) * l13 (rAt X Z) * l12 (rAt X Y)
@@ -408,10 +408,10 @@ the Yang–Baxter equation. -/
 theorem universalR_quasitriangular :
     IsUnit (universalR hsi) ∧
     (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
-    comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) ∧
-    comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
-    leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
-      leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi) :=
+    comulLeft (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) ∧
+    comulRight (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi) ∧
+    hatLeg12 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) =
+      hatLeg23 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi) :=
   ⟨isUnit_universalR, universalR_comul hu hfact, universalR_comulLeft hfact,
     universalR_comulRight hfact, universalR_yang_baxter hu hfact⟩
 

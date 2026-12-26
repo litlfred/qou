@@ -10,8 +10,8 @@ set_option autoImplicit false
 # The surface of cones and bands
 
 `Crossings.surface`: the cones and the bands of `Crossings n m` form a Seifert surface of every link whose directed edges are the
-boundary edges. `surface_euler`: its Euler characteristic is `n - m`. `surface_connected`: it is connected when any two neighbouring
-levels have a crossing.
+boundary edges. `surface_euler`: its Euler characteristic is `n - m`. `surface_connected`: it is connected when the bands
+connect the levels.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -195,8 +195,9 @@ theorem surface_euler : (D.surface L h).euler = n - m := by
   push_cast at h1
   linarith
 
-/-- **Connected**, when any two neighbouring levels have a crossing. -/
-theorem surface_connected (hn : 0 < n) (hD : ∀ g, g + 1 < n → ∃ s, D.g s = g) : (D.surface L h).Connected := by
+/-- **Connected**, when the bands connect the levels. -/
+theorem surface_connected (hn : 0 < n)
+    (hD : ∀ l l' : Fin n, Relation.EqvGen (fun a b => ∃ s, a = D.lo s ∧ b = D.hi s) l l') : (D.surface L h).Connected := by
   refine ⟨⟨(Sum.inl (⟨0, hn⟩, 0) : Tr n m)⟩, ?_⟩
   set R : Tr n m → Tr n m → Prop := fun i j => ∃ k l, D.tri i k = D.tri j l with hR
   have sym : ∀ {i j}, Relation.ReflTransGen R i j → Relation.ReflTransGen R j i := fun h =>
@@ -215,22 +216,17 @@ theorem surface_connected (hn : 0 < n) (hD : ∀ g, g + 1 < n → ∃ s, D.g s =
     have r2 : R (Sum.inr (s, 4)) (Sum.inr (s, 1)) := ⟨0, 1, rfl⟩
     have r3 : R (Sum.inr (s, 1)) (Sum.inl (D.lo s, col s 1)) := ⟨0, 1, rfl⟩
     exact ((Relation.ReflTransGen.single r1).tail r2).tail r3
-  have lev : ∀ (l : ℕ) (hl : l < n) (k : Fin (2 * m + 5)), Relation.ReflTransGen R (Sum.inl (⟨l, hl⟩, k)) (Sum.inl (⟨0, hn⟩, 0)) := by
-    intro l
-    induction l with
-    | zero => exact fun _ k => c _ _ _
-    | succ l ih =>
-      intro hl k
-      obtain ⟨s, hs⟩ := hD l hl
-      have e1 : D.hi s = ⟨l + 1, hl⟩ := Fin.ext (by simp [hi, hs])
-      have e2 : D.lo s = ⟨l, by omega⟩ := Fin.ext (by simp [lo, hs])
-      have := lh s
-      rw [e1, e2] at this
-      exact (c _ k (col s 1)).trans (this.trans (ih _ _))
-  rintro (⟨⟨l, hl⟩, k⟩ | ⟨s, i⟩)
-  · exact lev l hl k
+  have lev : ∀ (l l' : Fin n) (k k' : Fin (2 * m + 5)), Relation.ReflTransGen R (Sum.inl (l, k)) (Sum.inl (l', k')) := by
+    intro l l'
+    induction hD l l' with
+    | rel a b h => obtain ⟨s, rfl, rfl⟩ := h; exact fun k k' => (c _ k (col s 1)).trans ((sym (lh s)).trans (c _ _ _))
+    | refl a => exact c a
+    | symm a b _ ih => exact fun k k' => sym (ih k' k)
+    | trans a b d _ _ ih ih' => exact fun k k' => (ih k 0).trans (ih' 0 k')
+  rintro (⟨l, k⟩ | ⟨s, i⟩)
+  · exact lev l _ k _
   · obtain ⟨l, -, h⟩ := b s i
-    exact h.trans (lev l.1 l.2 _)
+    exact h.trans (lev l _ _ _)
 
 end Crossings
 

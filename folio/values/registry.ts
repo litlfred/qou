@@ -106,7 +106,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0: Object.freeze({
       name: "q_0",
       description:
-        "Aether parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
+        "Aether deformation parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
       symbol: "q_0",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -117,7 +117,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
 
     q_inv: Object.freeze({
       name: "q_inv",
-      description: "Reciprocal aether parameter q_0^{-1}.",
+      description: "Reciprocal aether deformation parameter q_0^{-1}.",
       symbol: "q_0^{-1}",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -3101,7 +3101,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Cabibbo SU(3)_F Ademollo-Gatto dressing & Siegert-Miyazawa exchange magnetic moment (85 dps) ──
     cab_exch_q0_85dps: Object.freeze({
       name: "cab_exch_q0_85dps",
-      description: "Proton-pinned aether parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether deformation parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
       witnessPath: "data.calibration_inputs.q0_proton_85dps",
@@ -3436,7 +3436,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Wave-4 3x3 Skew-Cayley Electroweak Unitarity, Correlated (Ft, tau_n) & Projective Weinberg RG (85 dps) ──
     ew_tri_q0_85dps: Object.freeze({
       name: "ew_tri_q0_85dps",
-      description: "Proton-pinned aether parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether deformation parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.calibration_and_electroweak_scales.q0_proton_85dps",

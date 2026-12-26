@@ -168,7 +168,7 @@ def main() -> int:
         "proton_repin_solves", m_p_pure_q(q0_C, m_e, F_Bor_C) - m_p_codata,
         0.0, tolerance=1e-30,
         source="the C-convention re-pinned q0 reproduces m_p CODATA")
-    path = wb.save()
+    path = wb.save(extra={"q0Anchor": "ambiguous", "q0AnchorReason": "explicitly compares both muon-pinned q0 (S1) and re-pinned proton q0 under conventions D and C (S2)"})
     print(f"witness: {path}")
     ok = abs(rel - mp.mpf("1.958e-4")) < mp.mpf("2e-6") and \
         abs(m_p_pure_q(q0_C, m_e, F_Bor_C) - m_p_codata) < mp.mpf("1e-30")
