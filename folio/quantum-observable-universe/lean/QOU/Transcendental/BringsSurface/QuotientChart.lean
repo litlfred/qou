@@ -86,8 +86,9 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
     have hfinj : Injective f := fun a b hab => hdinj (by
       have := congrArg (fun u : rootsOfUnity k ℂ => ((u : ℂˣ) : ℂ)) hab
       simpa [f] using this)
+    haveI : Fintype (rootsOfUnity k ℂ) := Fintype.ofFinite _
     have hfbij : Bijective f := (Fintype.bijective_iff_injective_and_card f).2
-      ⟨hfinj, by rw [Complex.card_rootsOfUnity]⟩
+      ⟨hfinj, by rw [← Nat.card_eq_fintype_card (α := rootsOfUnity k ℂ), Complex.card_rootsOfUnity]⟩
     have hζ0 : ζ ≠ 0 := fun h0 => by rw [h0, zero_pow hk0.ne'] at hζ; exact zero_ne_one hζ
     obtain ⟨h, hh⟩ := hfbij.2 ⟨Units.mk0 ζ hζ0, by rw [mem_rootsOfUnity]; ext; simp [hζ]⟩
     exact ⟨h, by simpa [f] using congrArg (fun u : rootsOfUnity k ℂ => ((u : ℂˣ) : ℂ)) hh⟩

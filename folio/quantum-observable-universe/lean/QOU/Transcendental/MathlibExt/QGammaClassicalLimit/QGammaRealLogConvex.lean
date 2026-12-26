@@ -31,7 +31,7 @@ theorem qGammaReal_logConvex (h0 : 0 < q) (h1 : q < 1) {x y a b : ℝ} (hx : 0 <
   have hpq : (1 / a).HolderConjugate (1 / b) := by
     refine Real.holderConjugate_iff.mpr ⟨?_, by simpa using hab⟩
     rw [lt_div_iff₀ ha]; linarith
-  have H := Real.inner_le_Lp_mul_Lq_tsum_of_nonneg' hpq
+  have H := Real.inner_le_Lp_mul_Lq_tsum_of_nonneg hpq
     (f := fun n : ℕ => ((q ^ x) ^ n * pochInf q (q ^ (n + 1))) ^ a)
     (g := fun n : ℕ => ((q ^ y) ^ n * pochInf q (q ^ (n + 1))) ^ b)
     (fun n => Real.rpow_nonneg (hpos x n).le _) (fun n => Real.rpow_nonneg (hpos y n).le _)

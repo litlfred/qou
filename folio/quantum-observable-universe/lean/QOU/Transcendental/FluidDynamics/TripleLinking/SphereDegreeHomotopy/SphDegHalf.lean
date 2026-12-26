@@ -40,7 +40,7 @@ lemma sphDeg_half {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (p : IsPer f) (h
       have d := sphDeg_mul hg hg pg pg g1 g1
       rw [e] at d
       have hB' : ∀ i x, ‖pDer (fun x => uRoot (f x)) i x‖ ≤ 3 / 4 * B := fun i x => by
-        have dg := hg.differentiable le_rfl x
+        have dg := hg.differentiable one_ne_zero x
         have e2 := pDer_mul dg dg i
         rw [e] at e2
         have im := isIm_logL hg g1 i x
@@ -56,7 +56,7 @@ lemma sphDeg_half {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (p : IsPer f) (h
       refine (mul_le_mul_of_nonneg_left this zero_le_two).trans_eq ?_
       ring
   obtain ⟨B, -, hB⟩ := IsPer.bounded (f := fderiv ℝ f) (fun y j => by
-    rw [← fderiv_comp_add_right (𝕜 := ℝ) (f := f), funext fun y => p y j]) (hf.continuous_fderiv le_rfl)
+    rw [← fderiv_comp_add_right (𝕜 := ℝ) (f := f), funext fun y => p y j]) (hf.continuous_fderiv one_ne_zero)
   have t : Tendsto (fun n : ℕ => (2 * π ^ 2)⁻¹ * B ^ 3 * (27 / 32) ^ n) atTop (𝓝 0) := by
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (27 / 32 : ℝ)) (by norm_num) (by norm_num)).const_mul ((2 * π ^ 2)⁻¹ * B ^ 3)
     rwa [mul_zero] at this

@@ -46,7 +46,7 @@ theorem stE_last {n : ℕ} (w : Strand ι n) (x : ι) :
 theorem mapDomain_left {J K : Type*} [DecidableEq K] (x y : K) (u : J →₀ R) (b : J) :
     mapDomain (fun a => (a, x)) u (b, y) = if x = y then u b else 0 := by
   split_ifs with h
-  · subst h; exact Finsupp.mapDomain_apply (f := fun a : J => (a, x)) (fun _ _ h => (Prod.mk.inj h).1) _ b
+  · subst h; exact Finsupp.mapDomain_apply_of_injective (f := fun a : J => (a, x)) (fun _ _ h => (Prod.mk.inj h).1) _ b
   · refine Finsupp.mapDomain_notin_range _ _ ?_
     rintro ⟨c, hc⟩; exact h (Prod.mk.inj hc).2
 
@@ -60,7 +60,7 @@ theorem lst2_entry {n : ℕ} (g : Op R (ι × ι)) (v u : Strand ι n) (x x' y y
   refine (congrArg (fun z : (Strand ι n × ι) × ι →₀ R => z ((u, y), y')) (last2_single g v x x')).trans ?_
   split_ifs with h
   · subst h
-    exact Finsupp.mapDomain_apply (f := fun p : ι × ι => ((v, p.1), p.2)) (fun p q h => by
+    exact Finsupp.mapDomain_apply_of_injective (f := fun p : ι × ι => ((v, p.1), p.2)) (fun p q h => by
       have h1 := Prod.mk.inj h; exact Prod.ext (Prod.mk.inj h1.1).2 h1.2) _ (y, y')
   · refine Finsupp.mapDomain_notin_range _ _ ?_
     rintro ⟨c, hc⟩; exact h (Prod.mk.inj (Prod.mk.inj hc).1).1

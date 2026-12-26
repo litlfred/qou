@@ -36,12 +36,12 @@ theorem abs_helicity_le {Ω : Set E3} (hΩ : IsCompact Ω) {R : ℝ} (hR : 0 < R
   have hVL : MemLp V 2 (volume.restrict Ω) :=
     (memLp_two_iff_integrable_sq_norm hVm).mpr ((hV.norm.pow 2).integrableOn_compact hΩ)
   have hBL : MemLp (biotSavart Ω V) 2 (volume.restrict Ω) := by
-    refine ⟨hBm, ?_⟩
-    rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
+    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
     refine lt_of_le_of_lt ?_ (lt_of_le_of_lt (lintegral_sq_biotSavart_le hΩ hR hvol hV)
       ENNReal.ofReal_lt_top)
     refine le_of_eq (lintegral_congr fun x => ?_)
     simp
+    exact hBm
   exact helicity_bound_of_norm_bound hR.le hBL hVL (deTurckGluckR3 Ω hΩ hΩ0 R hR hvol V hV)
 
 end QOU.FluidDynamics.DeTurckGluck

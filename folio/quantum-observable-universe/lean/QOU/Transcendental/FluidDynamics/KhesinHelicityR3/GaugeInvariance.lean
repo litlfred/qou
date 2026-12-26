@@ -24,11 +24,11 @@ Cited result: helicity03mmj#definition:2.1 (part; missing: manifolds other than 
 theorem helicity_gauge_invariance {ξ A A' : E3 → E3} (hξ : HasCompactSupport ξ)
     (hA : ContDiff ℝ 1 A) (hA' : ContDiff ℝ 1 A') (hcurl : ∀ y, curl A y = ξ y)
     (hcurl' : ∀ y, curl A' y = ξ y) : helicity ξ A = helicity ξ A' := by
-  have hAd : Differentiable ℝ A := hA.differentiable le_rfl
-  have hAd' : Differentiable ℝ A' := hA'.differentiable le_rfl
+  have hAd : Differentiable ℝ A := hA.differentiable one_ne_zero
+  have hAd' : Differentiable ℝ A' := hA'.differentiable one_ne_zero
   let B : E3 → E3 := fun y => A y - A' y
   have hB : ContDiff ℝ 1 B := hA.sub hA'
-  have hBd : Differentiable ℝ B := hB.differentiable le_rfl
+  have hBd : Differentiable ℝ B := hB.differentiable one_ne_zero
   -- the one-form of `B`
   let L : E3 →L[ℝ] E3 →L[ℝ] ℝ :=
     ∑ i, ((ContinuousLinearMap.lsmul ℝ ℝ).flip (ContinuousLinearMap.proj i)).comp
@@ -66,7 +66,7 @@ theorem helicity_gauge_invariance {ξ A A' : E3 → E3} (hξ : HasCompactSupport
   let b : ContDiffBump (0 : ℝ) := ⟨R, R + 1, hR0, by linarith⟩
   let χ : E3 → ℝ := fun y => b (y 0) * b (y 1) * b (y 2)
   have hbi : ∀ i : Fin 3, ContDiff ℝ 2 fun y : E3 => b (y i) := fun i =>
-    b.contDiff.comp (contDiff_apply ℝ ℝ i)
+    b.contDiff.comp (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i)
   have hχ : ContDiff ℝ 2 χ := ((hbi 0).mul (hbi 1)).mul (hbi 2)
   have hχ1 : ∀ y ∈ Metric.ball (0 : E3) R, χ y = 1 := by
     intro y hy
@@ -107,7 +107,7 @@ theorem helicity_gauge_invariance {ξ A A' : E3 → E3} (hξ : HasCompactSupport
     rw [this, show curl A = _ from funext fun y => curl_eq_classical (hAd y)]
     have hD : ∀ j k, Continuous fun y => fderiv ℝ A y (e j) k := fun j k =>
       (continuous_apply k).comp
-        ((hA.continuous_fderiv le_rfl).clm_apply continuous_const)
+        ((hA.continuous_fderiv one_ne_zero).clm_apply continuous_const)
     refine continuous_pi fun i => ?_
     fin_cases i
     · exact (hD 1 2).sub (hD 2 1)

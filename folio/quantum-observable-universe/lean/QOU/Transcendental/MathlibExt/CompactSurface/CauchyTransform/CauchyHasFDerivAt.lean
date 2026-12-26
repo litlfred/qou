@@ -27,7 +27,7 @@ theorem cauchy_hasFDerivAt {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (hc : HasCo
   rw [h'.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul]
   congr 1
   have hi := (hc.fderiv ℝ).convolutionExists_right ((ContinuousLinearMap.mul ℝ ℂ).precompR ℂ)
-    locallyIntegrable_inv (hg.continuous_fderiv le_rfl) z
+    locallyIntegrable_inv (hg.continuous_fderiv one_ne_zero) z
   exact (ContinuousLinearMap.integral_apply hi v)
 
 end Dolbeault

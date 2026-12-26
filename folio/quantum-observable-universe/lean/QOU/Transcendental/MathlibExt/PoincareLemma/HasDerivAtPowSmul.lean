@@ -25,7 +25,7 @@ theorem hasDerivAt_pow_smul (hU : IsOpen U) {η : E → E [⋀^Fin (n + 1)]→L[
       (t ^ (n + 1) • fderiv ℝ η (ray p (x, t)) (x - p) +
         (((n + 1 : ℕ) : ℝ) * t ^ n) • η (ray p (x, t))) t := by
   have hd : HasFDerivAt η (fderiv ℝ η (ray p (x, t))) (ray p (x, t)) :=
-    ((hη.differentiableOn le_rfl).differentiableAt (hU.mem_nhds h)).hasFDerivAt
+    ((hη.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds h)).hasFDerivAt
   exact (hasDerivAt_pow (n + 1) t).smul (hd.comp_hasDerivAt t (hasDerivAt_ray p x t))
 
 end MathlibExt.Poincare

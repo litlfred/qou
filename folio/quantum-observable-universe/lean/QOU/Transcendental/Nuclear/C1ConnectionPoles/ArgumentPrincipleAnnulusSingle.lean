@@ -90,7 +90,7 @@ theorem argumentPrinciple_annulus_single (u : ℂ → ℂ) (a : ℂ) (m : ℕ) {
       exact hρa h.symm
     have := (circleIntegrable_sub_zpow_iff (c := (0:ℂ)) (w := a) (R := ρ) (n := -1)).2
       (Or.inr (Or.inr h0))
-    simpa using this.const_mul (m : ℂ)
+    (have hsf := this.const_mul (m : ℂ); simp at hsf ⊢; exact hsf)
   -- assemble
   have hRne : R ≠ ‖a‖ := by linarith
   have hrne : r ≠ ‖a‖ := by linarith

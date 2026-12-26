@@ -542,7 +542,7 @@ noncomputable def hcx : ChainComplex (ModuleCat.{u} k) ℕ :=
 
 omit [IsSplit A] in
 theorem hcx_d (n : ℕ) : (hcx A).d (n + 1) n = 0 := by
-  rw [hcx, ChainComplex.of_d]
+  rw [hcx]; erw [ChainComplex.of_d]
 
 /-- The inclusion of homology, as a chain map. -/
 noncomputable def inclHom : hcx A ⟶ A where

@@ -24,12 +24,12 @@ theorem dzbar_cauchy {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (hc : HasCompactS
   have hd : ∀ w v, fderiv ℝ (fun w => g (z - w)) w v = -fderiv ℝ g (z - w) v := fun w v => by
     have h1 : HasFDerivAt (fun w => z - w) (-ContinuousLinearMap.id ℝ ℂ) w := by
       simpa using (hasFDerivAt_id w).const_sub z
-    have h2 := ((hg.differentiable le_rfl (z - w)).hasFDerivAt.comp w h1).fderiv
+    have h2 := ((hg.differentiable one_ne_zero (z - w)).hasFDerivAt.comp w h1).fderiv
     change fderiv ℝ (g ∘ fun w => z - w) w v = _
     rw [h2]; simp
   have hi : ∀ v, Integrable fun w => w⁻¹ * fderiv ℝ g (z - w) v := fun v => by
     have hi := (hc.fderiv ℝ).convolutionExists_right ((ContinuousLinearMap.mul ℝ ℂ).precompR ℂ)
-      locallyIntegrable_inv (hg.continuous_fderiv le_rfl) z
+      locallyIntegrable_inv (hg.continuous_fderiv one_ne_zero) z
     exact hi.apply_continuousLinearMap v
   rw [dzbar, (cauchy_hasFDerivAt hg hc z 1).2, (cauchy_hasFDerivAt hg hc z I).2]
   have e : ∀ w, dzbar (fun w => g (z - w)) w * w⁻¹ = -(1 / 2 : ℂ) * (w⁻¹ * fderiv ℝ g (z - w) 1 +

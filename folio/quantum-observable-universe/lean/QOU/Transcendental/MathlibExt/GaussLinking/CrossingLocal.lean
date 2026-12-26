@@ -54,7 +54,7 @@ lemma trans_expand {N M : E3} (hN : N ⬝ᵥ N = 1) {γ η : ℝ → E3} {γ' η
   have hr : γ s₀ - η t₀ ≠ 0 := sub_ne_zero.2 hne
   have hd : DifferentiableAt ℝ (trans N M) (γ s₀ - η t₀) := by
     have h1 : DifferentiableAt ℝ (transRe N M) (γ s₀ - η t₀) := by
-      have h2 := (contDiffAt_nrm hr).differentiableAt le_rfl
+      have h2 := (contDiffAt_nrm hr).differentiableAt one_ne_zero
       have h3 : ∀ v : E3, Differentiable ℝ fun r : E3 => v ⬝ᵥ r := fun v => by
         simp only [dotProduct]; fun_prop
       exact ((h2.mul_const _).add (h3 N _)).add (h3 M _)

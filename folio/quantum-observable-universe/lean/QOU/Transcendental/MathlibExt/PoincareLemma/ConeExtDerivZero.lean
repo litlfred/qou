@@ -32,7 +32,7 @@ theorem cone_extDeriv_zero (hU : IsOpen U) (hp : StarConvex ℝ p U)
       HasDerivAt (fun s => η (ray p (x, s))) (coneIntegrand p (extDeriv η) (x, t)) t := by
     rw [uIcc_of_le zero_le_one] at ht
     have h₁ : HasFDerivAt η (fderiv ℝ η (ray p (x, t))) (ray p (x, t)) :=
-      ((hη.differentiableOn le_rfl).differentiableAt (hU.mem_nhds (hxW t ht))).hasFDerivAt
+      ((hη.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hxW t ht))).hasFDerivAt
     refine (h₁.comp_hasDerivAt t (hasDerivAt_ray p x t)).congr_deriv ?_
     ext v
     have hv (e : E) : Fin.tail (Matrix.vecCons e v) = v := rfl

@@ -22,7 +22,7 @@ namespace QOU.TripleLinking
 lemma pDer_sh {G : E3 → ℍ[ℝ]} (h : ContDiff ℝ 1 G) (i : Fin 3) (x : E3) : pDer (fun x => G (sh x)) i x = pDer G (i + 1) (sh x) := by
   let L : E3 →L[ℝ] E3 := ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (i + 2)
   have d : HasFDerivAt sh L x := L.hasFDerivAt
-  have e := (h.differentiable le_rfl (sh x)).hasFDerivAt.comp x d
+  have e := (h.differentiable one_ne_zero (sh x)).hasFDerivAt.comp x d
   have s : L (Pi.single i 1) = Pi.single (i + 1) 1 := by
     have := sh_add_single 0 i
     rwa [zero_add, show sh 0 = 0 from rfl, zero_add] at this

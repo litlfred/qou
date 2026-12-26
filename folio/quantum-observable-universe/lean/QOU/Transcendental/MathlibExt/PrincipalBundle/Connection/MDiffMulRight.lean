@@ -26,7 +26,7 @@ variable (hn : 1 ≤ n)
 include hn
 
 theorem mdiff_mul_right [LieGroup I n G] (a : G) : MDifferentiable I I fun h : G => h * a :=
-  (contMDiff_mul_right (I := I) (n := n) (a := a)).mdifferentiable (mod_cast hn)
+  (contMDiff_mul_right (I := I) (n := n) (a := a)).mdifferentiable (by rintro rfl; simp at hn)
 
 end IsSmoothPrincipalBundle
 

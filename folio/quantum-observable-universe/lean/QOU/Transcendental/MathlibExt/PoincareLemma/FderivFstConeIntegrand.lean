@@ -25,7 +25,7 @@ theorem fderivFst_coneIntegrand (hU : IsOpen U) {η : E → E [⋀^Fin (n + 1)]�
       t ^ n • ((η (ray p (x, t))).curryLeft +
         t • (contract (x - p)).comp (fderiv ℝ η (ray p (x, t)))) := by
   have hd : HasFDerivAt η (fderiv ℝ η (ray p (x, t))) (ray p (x, t)) :=
-    ((hη.differentiableOn le_rfl).differentiableAt (hU.mem_nhds h)).hasFDerivAt
+    ((hη.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds h)).hasFDerivAt
   have h₁ := hasFDerivAt_slice (hU.preimage (continuous_ray p))
     (contDiffOn_coneIntegrand (p := p) hη) h
   have h₀ : HasFDerivAt (fun y => η (ray p (y, t))) ((fderiv ℝ η (ray p (x, t))).comp

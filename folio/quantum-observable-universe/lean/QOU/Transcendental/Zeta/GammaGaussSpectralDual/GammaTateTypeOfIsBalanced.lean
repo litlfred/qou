@@ -131,7 +131,7 @@ theorem gammaTateType_of_isBalanced {m : Monomial} (hl : IsLevel N m) (hb : IsBa
         - ((Int.fract a : ℚ) : ℝ) * Real.log Real.pi))
       = Real.log (gammaMonomial m / Real.pi ^ ((weight m 1 : ℚ) : ℝ)) := by
     rw [Real.log_div hmpos.ne' (Real.rpow_pos_of_pos Real.pi_pos _).ne', Real.log_rpow Real.pi_pos,
-      gammaMonomial, Finsupp.prod, Real.log_prod _ _ fun a ha => (zpow_pos (hpos a ha) _).ne']
+      gammaMonomial, Finsupp.prod, Real.log_prod fun a ha => (zpow_pos (hpos a ha) _).ne']
     simp only [mul_sub, sum_sub_distrib, Real.log_zpow, weight, Finsupp.sum, Int.cast_one, one_mul]
     push_cast
     rw [sum_mul]

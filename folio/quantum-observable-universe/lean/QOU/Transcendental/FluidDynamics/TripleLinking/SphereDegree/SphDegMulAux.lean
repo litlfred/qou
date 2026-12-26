@@ -47,8 +47,8 @@ lemma sphDeg_mul_aux {f g : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (hg : ContD
   have pV : ∀ i j, IsPer (V i j) := fun i j x k => by simp only [V, pA _ x k, pB _ x k]
   have dV : ∀ i j k x, pDer (V i j) k x = (pDer (logL f i) k x * logR g j x + logL f i x * pDer (logR g j) k x -
       (pDer (logL f j) k x * logR g i x + logL f j x * pDer (logR g i) k x)).re := fun i j k x => by
-    have hA := fun i => (cA i).differentiable le_rfl x
-    have hB := fun i => (cB i).differentiable le_rfl x
+    have hA := fun i => (cA i).differentiable one_ne_zero x
+    have hB := fun i => (cB i).differentiable one_ne_zero x
     have h : HasFDerivAt (V i j) _ x := re.hasFDerivAt.comp x (((hA i).mul (hB j)).sub ((hA j).mul (hB i))).hasFDerivAt
     have h2 := fderiv_sub ((hA i).mul (hB j)) ((hA j).mul (hB i))
     show fderiv ℝ (V i j) x _ = _
@@ -62,7 +62,7 @@ lemma sphDeg_mul_aux {f g : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (hg : ContD
     have key := vol3_add (A := fun i => logL f i x) (B := fun i => logR g i x) (dA := fun k i => pDer (logL f i) k x)
       (dB := fun k i => pDer (logR g i) k x) (fun i => isIm_logL f1 hf1 i x) (fun i => isIm_logR g1 hg1 i x)
       (fun k i => pDer_logL hf hf1 k i x) (fun k i => pDer_logR hg hg1 k i x)
-    rw [volPull_mul (f1.differentiable le_rfl x) (g1.differentiable le_rfl x) (hf1 x) (hg1 x), volPull_eq_logR (f := g) x (hg1 x), volPull,
+    rw [volPull_mul (f1.differentiable one_ne_zero x) (g1.differentiable one_ne_zero x) (hf1 x) (hg1 x), volPull_eq_logR (f := g) x (hg1 x), volPull,
       Fin.sum_univ_three]
     simp only [W, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, dV]
     linarith
@@ -70,7 +70,7 @@ lemma sphDeg_mul_aux {f g : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (hg : ContD
   have hWc : Continuous fun x => 2⁻¹ * ∑ i, pDer (W i) i x := by
     refine continuous_const.mul (continuous_finset_sum _ fun i _ => ?_)
     have : ContDiff ℝ 1 (W i) := by fin_cases i <;> exact cV _ _
-    exact (this.continuous_fderiv le_rfl).clm_apply continuous_const
+    exact (this.continuous_fderiv one_ne_zero).clm_apply continuous_const
   simp only [sphDeg, pt]
   rw [integral_add (f := fun x => volPull f x + volPull g x) ((hint (continuous_volPull f1)).add (hint (continuous_volPull g1))) (hint hWc),
     integral_add (hint (continuous_volPull f1)) (hint (continuous_volPull g1)), integral_const_mul, hW]

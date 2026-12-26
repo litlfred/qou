@@ -47,7 +47,7 @@ noncomputable def move (σ : E ≃ₐ[k] E) : (curvePoints k E →₀ ℤ) →+ 
 
 theorem move_apply (σ : E ≃ₐ[k] E) (D : curvePoints k E →₀ ℤ) (ν : curvePoints k E) :
     move σ D ν = D (σ⁻¹ • ν) := by
-  have h := Finsupp.mapDomain_apply (MulAction.injective σ) D (σ⁻¹ • ν)
+  have h := Finsupp.mapDomain_apply_of_injective (MulAction.injective σ) D (σ⁻¹ • ν)
   rwa [smul_inv_smul] at h
 
 theorem move_single (σ : E ≃ₐ[k] E) (ν : curvePoints k E) (n : ℤ) :

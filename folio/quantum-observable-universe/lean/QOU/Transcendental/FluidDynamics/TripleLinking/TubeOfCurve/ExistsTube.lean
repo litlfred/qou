@@ -30,7 +30,7 @@ theorem exists_tube {ξ η : ℝ → E3} (sξ : ContDiff ℝ 1 ξ) (pξ : ∀ s,
       gaussInt 1 1 ξ (ring3 (ξ s₀) t.N t.M ρ) = 1 ∧ gaussInt 1 1 η (ring3 (ξ s₀) t.N t.M ρ) = 0 := by
   have hξ := closedCurveE3 sξ (by simpa using pξ 0)
   obtain ⟨N, M, hN, hT, hfar⟩ := exists_axes hξ (ξ s₀) reg
-  have hd := (sξ.differentiable le_rfl s₀).hasDerivAt
+  have hd := (sξ.differentiable one_ne_zero s₀).hasDerivAt
   let d := det3 (deriv ξ s₀) N M
   have hd0 : d ≠ 0 := hT.ne'
   -- the height function

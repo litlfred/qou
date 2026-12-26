@@ -28,7 +28,7 @@ lemma fderiv_comp_apply {A : E3 → E3} {y : E3} (hA : DifferentiableAt ℝ A y)
 lemma div_curl {B : E3 → E3} (hB : ContDiff ℝ 2 B) (y : E3) : div (curl B) y = 0 := by
   have hBd : Differentiable ℝ B := hB.differentiable (by norm_num)
   have hD : ContDiff ℝ 1 (fderiv ℝ B) := hB.fderiv_right (by norm_num)
-  have hDd : Differentiable ℝ (fderiv ℝ B) := hD.differentiable le_rfl
+  have hDd : Differentiable ℝ (fderiv ℝ B) := hD.differentiable one_ne_zero
   have hc : curl B = fun z => ![fderiv ℝ B z (e 1) 2 - fderiv ℝ B z (e 2) 1,
       fderiv ℝ B z (e 2) 0 - fderiv ℝ B z (e 0) 2,
       fderiv ℝ B z (e 0) 1 - fderiv ℝ B z (e 1) 0] := funext fun z => curl_eq_classical (hBd z)
@@ -205,7 +205,7 @@ lemma grad_bump (r : ℝ) (x : E3) :
     grad (fun x : E3 => bump (r • x)) x = r • grad (bump : E3 → ℝ) (r • x) := by
   funext i
   have hb : DifferentiableAt ℝ (bump : E3 → ℝ) (r • x) :=
-    (bump.contDiff (n := 1)).differentiable le_rfl _
+    (bump.contDiff (n := 1)).differentiable one_ne_zero _
   have h1 : HasFDerivAt (fun x : E3 => r • x) (r • ContinuousLinearMap.id ℝ E3) x :=
     (hasFDerivAt_id x).const_smul r
   have h2 := (hb.hasFDerivAt.comp x h1).fderiv
@@ -216,13 +216,13 @@ lemma grad_bump (r : ℝ) (x : E3) :
 lemma curl_cut (hA : ContDiff ℝ 2 A) (r : ℝ) (x : E3) :
     curl (cut A r) x = bump (r • x) • curl A x + (r • grad (bump : E3 → ℝ) (r • x)) ⨯₃ (A x) := by
   have hb : DifferentiableAt ℝ (fun x : E3 => bump (r • x)) x :=
-    ((bump.contDiff (n := 1)).comp (contDiff_const.smul contDiff_id)).differentiable le_rfl _
+    ((bump.contDiff (n := 1)).comp (contDiff_const.smul contDiff_id)).differentiable one_ne_zero _
   rw [← grad_bump]
   exact curl_smul hb (hA.differentiable (by norm_num) x)
 
 lemma exists_grad_bump_le : ∃ c, 0 ≤ c ∧ ∀ x, ‖grad (bump : E3 → ℝ) x‖ ≤ c := by
   have h1 : Continuous (grad (bump : E3 → ℝ)) := continuous_pi fun i =>
-    ((bump.contDiff (n := 1)).continuous_fderiv le_rfl).clm_apply continuous_const
+    ((bump.contDiff (n := 1)).continuous_fderiv one_ne_zero).clm_apply continuous_const
   have h2 : HasCompactSupport (grad (bump : E3 → ℝ)) :=
     (bump.hasCompactSupport.fderiv (𝕜 := ℝ)).comp_left
       (g := fun L : E3 →L[ℝ] ℝ => fun i => L (e i)) (by ext; simp)

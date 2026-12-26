@@ -16,6 +16,6 @@ namespace SU2Sphere
 local notation "ℂ²" => EuclideanSpace ℂ (Fin 2)
 
 theorem mdiff_homeo : MDifferentiable (𝓡 3) (𝓡 3) homeo :=
-  contMDiff_homeo.mdifferentiable (mod_cast le_top)
+  contMDiff_homeo.mdifferentiable (by simp)
 
 end SU2Sphere

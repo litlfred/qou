@@ -110,7 +110,7 @@ theorem orbital_attraction (hc : 0 < c) :
 
 theorem norm_fderiv_orbital (hc : 0 < c) {x : E3} (hx : x ≠ 0) :
     ‖fderiv ℝ (orbital c) x‖ = c * orbital c x := by
-  have hn : DifferentiableAt ℝ (fun y : E3 => ‖y‖) x := (contDiffAt_norm ℝ hx).differentiableAt le_rfl
+  have hn : DifferentiableAt ℝ (fun y : E3 => ‖y‖) x := (contDiffAt_norm ℝ hx).differentiableAt one_ne_zero
   have h : HasFDerivAt (orbital c)
       ((√(c ^ 3 / π) * (exp (-(c * ‖x‖)) * -c)) • fderiv ℝ (fun y : E3 => ‖y‖) x) x := by
     have h1 := ((hn.hasFDerivAt.const_mul c).neg.exp).const_mul √(c ^ 3 / π)

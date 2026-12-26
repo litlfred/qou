@@ -6,6 +6,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechPrincipalCircleClassification`, step 3 of 9: `cechH1Class_transition_eq_of_equivariantHom`
 
@@ -54,7 +57,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
   have hφ_nat : ∀ {V' V : Opens X} (k : V' ⟶ V) (p : P.carrier.obj (op V)),
       φV V' (P.carrier.map k.op p) = Q.carrier.map k.op (φV V p) := by
     intro V' V k p
-    exact congr_fun (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
+    exact CategoryTheory.types_congr_hom (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
       Over.mk (homOfLE le_top : V' ⟶ ⊤) ⟶ Over.mk (homOfLE le_top : V ⟶ ⊤)).op) p
   have hφ_smul : ∀ (V : Opens X) (a : (contPresheaf X G ⋙ forget GrpCat).obj (op V))
       (p : P.carrier.obj (op V)),

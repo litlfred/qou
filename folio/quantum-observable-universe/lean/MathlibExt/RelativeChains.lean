@@ -248,7 +248,7 @@ theorem isGluing_chains (p₁ : K₀ ⟶ K₁) (p₂ : K₀ ⟶ K₂) (i₁ : K�
     change (K₂ _⦋n⦌) →₀ k at b
     replace h : Finsupp.mapDomain (i₁.app _) a = Finsupp.mapDomain (i₂.app _) b := h
     have supp (x : K₁ _⦋n⦌) (hx : a x ≠ 0) : x ∈ Set.range (p₁.app (op ⦋n⦌)) := by
-      have e := Finsupp.mapDomain_apply (h₁ n) a x
+      have e := Finsupp.mapDomain_apply_of_injective (h₁ n) a x
       rw [h] at e
       obtain ⟨y, hy⟩ : i₁.app _ x ∈ Set.range (i₂.app (op ⦋n⦌)) := by
         by_contra hn

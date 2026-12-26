@@ -18,7 +18,7 @@ open Filter Topology Real BlochWignerLobachevsky ClausenFunctionMathlibFiller
 theorem log_regFact {n k : ℕ} (hk : k < n) :
     log (regFact n k) = ∑ j ∈ Finset.Icc 1 k, log (2 * sin ((j : ℝ) * (π / n))) := by
   have hn : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
-  rw [regFact, log_prod _ _ fun j hj =>
+  rw [regFact, log_prod fun j hj =>
     (regFact_factor_pos (by have := Finset.mem_range.1 hj; omega)).ne']
   refine Finset.sum_nbij (· + 1) (fun j hj => ?_) (fun a _ b _ h => by simpa using h)
     (fun j hj => ?_) fun j hj => ?_

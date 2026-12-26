@@ -119,7 +119,7 @@ lemma hasDerivAt_sph_line (x u : E3) :
 lemma fderiv_sph (x u : E3) : fderiv ℝ sph x u = Dsph x u := by
   have h1 : HasFDerivAt sph (fderiv ℝ sph x) (x + (0 : ℝ) • u) := by
     rw [zero_smul, add_zero]
-    exact ((contDiff_sph (k := 1)).differentiable le_rfl x).hasFDerivAt
+    exact ((contDiff_sph (k := 1)).differentiable one_ne_zero x).hasFDerivAt
   have h2 : HasDerivAt (fun t : ℝ => x + t • u) u 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const u).const_add x
   have h3 : HasDerivAt (fun t : ℝ => sph (x + t • u)) (fderiv ℝ sph x u) 0 :=

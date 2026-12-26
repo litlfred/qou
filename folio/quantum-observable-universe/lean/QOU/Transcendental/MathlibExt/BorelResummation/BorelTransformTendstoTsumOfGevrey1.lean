@@ -23,6 +23,6 @@ theorem borelTransform_tendsto_tsum_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
       (nhds (∑' n, borelCoeff a n * z ^ n)) := by
   have hs := summable_borel_of_gevrey1 h hA hz
   have h1 := hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
-  simpa only [partialBorel] using h1
+  exact h1
 
 end Borel

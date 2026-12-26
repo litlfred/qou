@@ -34,7 +34,7 @@ theorem electron_energy_reading (q : ℝ) (hq : 0 < q) :
       have h2 : HasDerivAt (fun x : ℝ => x ^ 2 + 1) (2 * q) q := by
         simpa using (hasDerivAt_pow 2 q).add_const 1
       have := h2.pow 2
-      simpa [mul_comm, mul_assoc, mul_left_comm] using this
+      (have hsf := this; simp [mul_comm, mul_assoc, mul_left_comm] at hsf ⊢; exact hsf)
     have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
     have := hnum.div hden hd
     unfold tauE dTauE

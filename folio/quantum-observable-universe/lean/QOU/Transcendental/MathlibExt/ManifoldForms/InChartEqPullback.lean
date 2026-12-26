@@ -62,7 +62,7 @@ theorem inChart_eq_pullback [IsManifold I 1 M] (ω : ManifoldForm I M F k) (x₀
       (by simp only [PartialEquiv.trans_source, PartialEquiv.symm_source, mem_inter_iff,
         mem_preimage]; exact ⟨hy₁, hy₀⟩)
     rw [ModelWithCorners.Boundaryless.range_eq_univ, contDiffWithinAt_univ] at h
-    exact h.differentiableAt le_rfl
+    exact h.differentiableAt one_ne_zero
   have hsymm : MDifferentiableAt 𝓘(𝕜, E) I (extChartAt I x₀).symm (τ y) := by
     have h := mdifferentiableWithinAt_extChartAt_symm hτy
     rwa [ModelWithCorners.Boundaryless.range_eq_univ, mdifferentiableWithinAt_univ] at h

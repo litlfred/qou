@@ -2,6 +2,9 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 import MathlibExt.OneSubPrimitiveRoot
 import QOU.Transcendental.MathlibExt.PolylogAtRoots.UnitLogs
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The logarithm of `|1 - ζ|`
 

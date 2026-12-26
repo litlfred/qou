@@ -71,7 +71,7 @@ theorem norm_integral_sub_le {N : ℝ} (hN : 0 < N) {a c : ℂ} (hc : a * c ^ 2 
   have b1 := norm_primitive_sub_le hN hF hB
   have hF2 : ∀ z, HasDerivAt (fun z => -F (-z)) (cexp (-N * z ^ 2)) z := by
     intro z
-    simpa using ((hF (-z)).comp z (hasDerivAt_neg z)).neg
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using ((hF (-z)).comp z (hasDerivAt_neg z)).neg
   have b2 := norm_primitive_sub_le hN hF2 (B := -A) (by simpa using hA)
   simp only [neg_neg, neg_zero, even_two, Even.neg_pow, Complex.neg_re] at b2
   rw [hint]

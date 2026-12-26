@@ -54,7 +54,7 @@ theorem hasDerivAt_clausen {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
   have hmeas : StronglyMeasurableAtFilter
       (fun t => -Real.log (2 * Real.sin (t / 2))) (𝓝 θ) volume :=
     (ContinuousAt.stronglyMeasurableAtFilter (μ := volume) isOpen_Ioo hcontOn) θ ⟨h0, h2⟩
-  simpa only [clausen] using integral_hasDerivAt_right hint hmeas hg
+  exact integral_hasDerivAt_right hint hmeas hg
 
 
 end QOU.Knot

@@ -24,6 +24,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 variable {V : S3 → E}
 
 lemma CDiff.hasFDerivAt (h : CDiff 1 V) (x : S3) : HasFDerivAt (fun x => V (ray x)) (fderiv ℝ (fun x => V (ray x)) x.v) x.v :=
-  ((h.differentiableOn le_rfl).differentiableAt (isOpen_compl_singleton.mem_nhds x.v_ne)).hasFDerivAt
+  ((h.differentiableOn one_ne_zero).differentiableAt (isOpen_compl_singleton.mem_nhds x.v_ne)).hasFDerivAt
 
 end QOU.FluidDynamics.S3

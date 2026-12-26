@@ -32,7 +32,7 @@ lemma integral_field_zero {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
   have cHf : ContDiff ℝ 1 fun x => H (f x) := hH.comp f1
   let W : Fin 3 → E3 → ℝ := ![fun x => H (f x) * V 1 2 x, fun x => H (f x) * V 2 0 x, fun x => H (f x) * V 0 1 x]
   have dV : ∀ i j k x, pDer (V i j) k x = vol3 a (pDer (logL f i) k x) (logL f j x) + vol3 a (logL f i x) (pDer (logL f j) k x) := fun i j k x => by
-    have hA := fun i => (cA i).differentiable le_rfl x
+    have hA := fun i => (cA i).differentiable one_ne_zero x
     have h0 : DifferentiableAt ℝ (fun x => a * logL f i x) x := (differentiableAt_const a).mul (hA i)
     have e1 : pDer (V i j) k x = -(re (pDer (fun x => a * logL f i x * logL f j x) k x)) := by
       have := ((re.hasFDerivAt.comp x (h0.mul (hA j)).hasFDerivAt).neg).fderiv
@@ -42,8 +42,8 @@ lemma integral_field_zero {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
     rw [zero_mul, add_zero, Quaternion.re_add, vol3, vol3]; ring
   have dW : ∀ i j k x, pDer (fun x => H (f x) * V i j x) k x = H (f x) * pDer (V i j) k x + V i j x * fderiv ℝ H (f x) (f x * logL f k x) := fun i j k x => by
     have hc : HasFDerivAt (fun x => H (f x)) ((fderiv ℝ H (f x)).comp (fderiv ℝ f x)) x :=
-      (hH.differentiable le_rfl (f x)).hasFDerivAt.comp x (f1.differentiable le_rfl x).hasFDerivAt
-    have := (hc.mul ((cV i j).differentiable le_rfl x).hasFDerivAt).fderiv
+      (hH.differentiable one_ne_zero (f x)).hasFDerivAt.comp x (f1.differentiable one_ne_zero x).hasFDerivAt
+    have := (hc.mul ((cV i j).differentiable one_ne_zero x).hasFDerivAt).fderiv
     have e := congrArg (fun L : E3 →L[ℝ] ℝ => L (Pi.single k 1)) this
     refine e.trans ?_
     rw [logL, ← mul_assoc, mul_star_self_of_norm (h1 x), one_mul]; rfl
@@ -55,7 +55,7 @@ lemma integral_field_zero {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
   congr 1; ext x
   have im := fun i => isIm_logL f1 h1 i x
   have imd : ∀ k i, IsIm (pDer (logL f i) k x) := fun k i => by
-    have e := (re.hasFDerivAt.comp x ((cA i).differentiable le_rfl x).hasFDerivAt).fderiv
+    have e := (re.hasFDerivAt.comp x ((cA i).differentiable one_ne_zero x).hasFDerivAt).fderiv
     have z := pDer_const_eq (f := re ∘ logL f i) (c := 0) (fun y => isIm_logL f1 h1 i y) k x
     rw [pDer, e] at z; exact z
   have c1 := vol3_closed (A := fun i => logL f i x) (dA := fun k i => pDer (logL f i) k x) ha im imd fun k i => pDer_logL hf h1 k i x

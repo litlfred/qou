@@ -335,7 +335,7 @@ noncomputable def joinExp (a : Fin m →₀ ℕ) (b : Fin n →₀ ℕ) : Fin (m
 
 theorem joinExp_castAdd (a : Fin m →₀ ℕ) (b : Fin n →₀ ℕ) (i : Fin m) :
     joinExp a b (Fin.castAdd n i) = a i := by
-  rw [joinExp, Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.castAdd_injective m n),
+  rw [joinExp, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective m n),
     Finsupp.mapDomain_notin_range, add_zero]
   rintro ⟨j, hj⟩
   have := congrArg Fin.val hj
@@ -343,7 +343,7 @@ theorem joinExp_castAdd (a : Fin m →₀ ℕ) (b : Fin n →₀ ℕ) (i : Fin m
 
 theorem joinExp_natAdd (a : Fin m →₀ ℕ) (b : Fin n →₀ ℕ) (i : Fin n) :
     joinExp a b (Fin.natAdd m i) = b i := by
-  rw [joinExp, Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.natAdd_injective n m),
+  rw [joinExp, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.natAdd_injective n m),
     Finsupp.mapDomain_notin_range, zero_add]
   rintro ⟨j, hj⟩
   have := congrArg Fin.val hj

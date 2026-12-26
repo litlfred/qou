@@ -21,7 +21,7 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K] [Measurab
 /-- **An integral operator with continuous kernel.** `1 + A` has a range of finite codimension. -/
 theorem finite_codim (Φ : C(K, C(K, ℂ))) :
     ∃ A : C(K, ℂ) →L[ℂ] C(K, ℂ), (∀ g x, A g x = ∫ y, Φ x y * g y ∂μ) ∧
-      FiniteDimensional ℂ (C(K, ℂ) ⧸ LinearMap.range ((1 : C(K, ℂ) →L[ℂ] C(K, ℂ)) + A)) := by
+      FiniteDimensional ℂ (C(K, ℂ) ⧸ LinearMap.range (((1 : C(K, ℂ) →L[ℂ] C(K, ℂ)) + A : C(K, ℂ) →L[ℂ] C(K, ℂ)) : C(K, ℂ) →ₗ[ℂ] C(K, ℂ))) := by
   set m := μ.real univ with hm
   have hm0 : 0 ≤ m := measureReal_nonneg
   have hcont : ∀ g : C(K, ℂ), Continuous fun x => pairing μ (Φ x) g := fun g => by

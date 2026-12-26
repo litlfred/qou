@@ -22,7 +22,7 @@ namespace QOU.TripleLinking
 
 lemma pDer_comm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E3 → F} (hf : ContDiff ℝ 2 f) (i j : Fin 3) (x : E3) :
     pDer (pDer f i) j x = pDer (pDer f j) i x := by
-  have hd : DifferentiableAt ℝ (fderiv ℝ f) x := (hf.fderiv_right (m := 1) (by norm_num)).differentiable le_rfl x
+  have hd : DifferentiableAt ℝ (fderiv ℝ f) x := (hf.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero x
   have e : ∀ i j, pDer (pDer f i) j x = fderiv ℝ (fderiv ℝ f) x (Pi.single j 1) (Pi.single i 1) := fun i j => by
     have := (hd.hasFDerivAt.clm_apply (hasFDerivAt_const (Pi.single i (1 : ℝ) : E3) x)).fderiv
     show fderiv ℝ (fun y => fderiv ℝ f y (Pi.single i 1)) x _ = _

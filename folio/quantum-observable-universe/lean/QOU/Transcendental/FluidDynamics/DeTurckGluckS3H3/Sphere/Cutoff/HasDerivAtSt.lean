@@ -19,6 +19,6 @@ open QOU.FluidDynamics.DeTurckGluck (cross)
 namespace QOU.FluidDynamics.S3
 
 lemma hasDerivAt_st (x : ℝ) : HasDerivAt smoothTransition (deriv smoothTransition x) x :=
-  ((smoothTransition.contDiff (n := 1)).differentiable le_rfl x).hasDerivAt
+  ((smoothTransition.contDiff (n := 1)).differentiable one_ne_zero x).hasDerivAt
 
 end QOU.FluidDynamics.S3

@@ -30,7 +30,7 @@ lemma circleIntegrable_sum_simple_poles {c : ℂ} {R : ℝ} (hR : 0 ≤ R) (T : 
   intro z hz
   have hne : z ≠ u := by
     intro h
-    have hzc : dist z c = R := by simpa using hz
+    have hzc : dist z c = R := by exact hz
     have huc : dist u c < R := hT u hu
     rw [h] at hzc
     exact absurd hzc (by linarith)

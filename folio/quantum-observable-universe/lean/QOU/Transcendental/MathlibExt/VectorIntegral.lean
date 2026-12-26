@@ -54,7 +54,7 @@ theorem exists_lintegral_vector_le {k m : ℕ} (hm : 0 < m)
       have h₂ := ho.comp f fun x y h => Subtype.ext (by rw [← hf x, ← hf y, h])
       convert h₂ using 1
       funext x
-      rw [Set.restrict_apply, ← hf x]
+      erw [Set.restrict_apply, ← hf x]
       rfl
     obtain ⟨β, hβ⟩ := h₁.exists_orthonormalBasis_extension_of_card_eq (by simp)
     exact ⟨β, fun i => hβ _ (mem_range_self i)⟩

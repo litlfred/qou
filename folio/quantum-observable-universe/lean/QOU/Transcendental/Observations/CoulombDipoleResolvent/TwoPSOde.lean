@@ -43,7 +43,7 @@ theorem resPS_ode {p κ : ℝ} (hp : 0 < p) (hκ : p < κ) (h1s : κ ≠ 2 * p) 
   have hφ : HasDerivAt (fun x : ℝ => x * exp (-(p * x))) (exp (-(p * r)) + r * (exp (-(p * r)) * -p)) r := by
     have hE : HasDerivAt (fun x : ℝ => exp (-(p * x))) (exp (-(p * r)) * -p) r := by
       simpa using (((hasDerivAt_id r).const_mul p).neg).exp
-    simpa using (hasDerivAt_id r).mul hE
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using (hasDerivAt_id r).mul hE
   obtain ⟨u', u'', h, h', e⟩ := lift_ode (g'' := -2 / r ^ 3) (c := κ ^ 2 - 4 * p ^ 2) hr
     (fun x hx => (resC_deriv hp hκ0 hβ hx).1)
     (fun x hx => (resC_deriv hp hκ0 hβ hx).2.congr_deriv (by rw [hb]; field_simp; ring))

@@ -11,7 +11,7 @@ section Smooth
 variable (t)
 
 theorem hasFDerivAt_Ωx {p : ℝ × ℝ} (hp : p ∈ Δ) : HasFDerivAt t.Ωx (fderiv ℝ t.Ωx p) p :=
-  ((contDiffAt_Ωx t hp).differentiableAt le_rfl).hasFDerivAt
+  ((contDiffAt_Ωx t hp).differentiableAt one_ne_zero).hasFDerivAt
 
 end Smooth
 end QOU.KZ.KZ4

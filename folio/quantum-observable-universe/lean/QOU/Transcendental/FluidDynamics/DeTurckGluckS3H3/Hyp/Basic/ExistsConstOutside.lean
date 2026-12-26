@@ -24,7 +24,7 @@ lemma exists_const_outside {f : H3 → ℝ} (h : CDiff 1 f) {R : ℝ} (hR : 0 �
   have ho : IsOpen (pos' '' {x : H3 | R < ‖hy x‖}) :=
     isOpenEmbedding_pos'.isOpenMap _ (isOpen_lt continuous_const continuous_hy.norm)
   obtain ⟨a, ha⟩ := ho.exists_is_const_of_fderiv_eq_zero (𝕜 := ℝ) (f := fun p => f (ofPos p)) (isPreconnected_outside R hR)
-    ((h.differentiableOn le_rfl).mono (by rintro _ ⟨x, -, rfl⟩; exact pos'_mem x)) (by
+    ((h.differentiableOn one_ne_zero).mono (by rintro _ ⟨x, -, rfl⟩; exact pos'_mem x)) (by
       rintro _ ⟨x, hx, rfl⟩
       have h1 : ∀ i, D f x (bas i) = 0 := fun i => by
         have := congrArg (fun v : T3 => v i) (hg x hx)

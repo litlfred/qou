@@ -36,7 +36,7 @@ noncomputable def Dcone (y : Fin 4 → ℝ) : (Fin 4 → ℝ) →L[ℝ] Fin 4 �
 
 lemma hasFDerivAt_cone (y : Fin 4 → ℝ) : HasFDerivAt cone (Dcone y) y := by
   have h1 : HasFDerivAt sph (fderiv ℝ sph (tl y)) (tl y) :=
-    ((contDiff_sph (k := 1)).differentiable le_rfl _).hasFDerivAt
+    ((contDiff_sph (k := 1)).differentiable one_ne_zero _).hasFDerivAt
   have h2 : HasFDerivAt (fun y => sph (tl y)) ((fderiv ℝ sph (tl y)).comp tl) y :=
     h1.comp y (tl.hasFDerivAt (x := y))
   have h3 : HasFDerivAt (fun y : Fin 4 → ℝ => y 0) (ContinuousLinearMap.proj 0) y :=

@@ -84,7 +84,7 @@ theorem sum_part (z : ((chains k).obj (copies Q K)).X n) (S : Finset Q)
   · have : part q n z = 0 := by
       by_contra h'; exact h (hS q h')
     rw [this, map_zero]; rfl
-  · exact Finsupp.mapDomain_apply (f := fun x : K _⦋n⦌ => ((q, x) : Q × K _⦋n⦌))
+  · exact Finsupp.mapDomain_apply_of_injective (f := fun x : K _⦋n⦌ => ((q, x) : Q × K _⦋n⦌))
       (Prod.mk_right_injective q) (part q n z) x
 
 theorem quasiIso_map (Q : Type u) (f : K ⟶ L) (hf : QuasiIso ((chains k).map f)) :

@@ -29,7 +29,7 @@ theorem map_haar {e : Aˣ ≃ᵐ Aˣ} {f : A →ₗ[ℝ] A} (hf : ∀ g : Aˣ, (
     (continuous_modulus.measurable.inv).ennreal_ofReal
   have h₁ : (μ.comap Units.val).map e = ENNReal.ofReal (modulus ℝ h)⁻¹ • μ.comap Units.val := by
     refine Measure.ext fun s hs => ?_
-    rw [e.map_apply, hv.comap_apply, smul_apply, hv.comap_apply, smul_eq_mul, ← hdet, ← abs_inv,
+    rw [e.map_apply, hv.comap_apply, Measure.smul_apply, hv.comap_apply, smul_eq_mul, ← hdet, ← abs_inv,
       ← addHaar_preimage_linearMap μ hd]
     refine congrArg μ (Set.ext fun x => ⟨?_, ?_⟩)
     · rintro ⟨g, hg, rfl⟩

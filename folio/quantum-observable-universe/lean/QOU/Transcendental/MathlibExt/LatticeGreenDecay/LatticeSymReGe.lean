@@ -55,7 +55,7 @@ theorem latticeSym_re_ge {S : Finset (ι → ℤ)} {w : (ι → ℤ) → ℝ} (h
       calc _ ≤ (2 * π * dot e η) ^ 2 * exp |2 * π * dot e η| := cosh_sub_one_le _
         _ ≤ (R * sq η) * exp √R := by gcongr
         _ = _ := by ring
-    have h6 := one_le_cosh (2 * π * dot e η)
+    have h6 := Real.one_le_cosh (2 * π * dot e η)
     nlinarith [cos_le_one (2 * π * dot e k)]
   have := Finset.sum_le_sum key
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul] at this

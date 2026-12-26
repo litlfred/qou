@@ -40,19 +40,19 @@ theorem integral_comp_mul {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
       have h2 : HasDerivAt (fun t => f x * (e t * u)) (f x * a * (e t * u)) t := by
         have := ((he t).mul_const u).const_mul (f x)
         convert this using 1; noncomm_ring
-      exact ((hK.differentiable le_rfl _).hasFDerivAt.comp_hasDerivAt t h2).mul_const _
+      exact ((hK.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt t h2).mul_const _
     have cD : Continuous fun q : ℝ × E3 => fderiv ℝ K (f q.2 * (e q.1 * u)) (f q.2 * a * (e q.1 * u)) * volPull f q.2 := by
       have c1 : Continuous fun q : ℝ × E3 => f q.2 * (e q.1 * u) := (f1.continuous.comp continuous_snd).mul ((ce.comp continuous_fst).mul continuous_const)
       have c2 : Continuous fun q : ℝ × E3 => f q.2 * a * (e q.1 * u) :=
         ((f1.continuous.comp continuous_snd).mul continuous_const).mul ((ce.comp continuous_fst).mul continuous_const)
-      exact (((hK.continuous_fderiv le_rfl).comp c1).clm_apply c2).mul (cv.comp continuous_snd)
+      exact (((hK.continuous_fderiv one_ne_zero).comp c1).clm_apply c2).mul (cv.comp continuous_snd)
     have z : ∀ t, ∫ x in Icc (0 : E3) 1, fderiv ℝ K (f x * (e t * u)) (f x * a * (e t * u)) * volPull f x = 0 := fun t => by
       have hH : ContDiff ℝ 1 fun y => K (y * (e t * u)) := hK.comp (contDiff_id.mul contDiff_const)
       rw [← integral_field_zero hf p h1 hH ha]
       congr 1; ext x
       have h3 : HasFDerivAt (fun y : ℍ[ℝ] => y * (e t * u)) ((ContinuousLinearMap.mul ℝ ℍ[ℝ]).flip (e t * u)) (f x) :=
         ((ContinuousLinearMap.mul ℝ ℍ[ℝ]).flip (e t * u)).hasFDerivAt
-      have := ((hK.differentiable le_rfl _).hasFDerivAt.comp (f x) h3).fderiv
+      have := ((hK.differentiable one_ne_zero _).hasFDerivAt.comp (f x) h3).fderiv
       rw [show fderiv ℝ (fun y => K (y * (e t * u))) (f x) = _ from this]; rfl
     have ftc : ∀ x, K (f x * (e T * u)) * volPull f x - K (f x * u) * volPull f x =
         ∫ t in (0 : ℝ)..T, fderiv ℝ K (f x * (e t * u)) (f x * a * (e t * u)) * volPull f x := fun x => by

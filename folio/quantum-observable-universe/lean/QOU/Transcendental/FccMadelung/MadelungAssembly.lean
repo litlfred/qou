@@ -130,11 +130,11 @@ theorem fccBall_madelung [hprem : FccBallSurfaceEnergySmall] (ε : ℝ) (hε : 0
     obtain ⟨i2, e2⟩ := newton_ball R2 (by linarith) x
     obtain ⟨i1, e1⟩ := newton_ball R1 h1 x
     refine ⟨i2.mono_set diff_subset, ?_⟩
-    rw [integral_diff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
+    rw [setIntegral_sdiff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
     exact ballPotential_sub_le R1 R2 ‖x‖ h1 h12 (norm_nonneg _)
   have measurableSet_unitCube' : ∀ (c : Fin 3 → ℝ), MeasurableSet (unitCube c) := by
     intro c
-    exact (EuclideanSpace.measurableEquiv (Fin 3)).measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
+    exact (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
   have crossW_nonneg : ∀ (d : Site), (0 : ℝ) ≤ (crossW d : ℝ) / 12 := by
     intro d
     have : (0 : ℤ) ≤ crossW d := by unfold crossW; split_ifs <;> norm_num
@@ -1101,8 +1101,8 @@ theorem fccBall_madelung [hprem : FccBallSurfaceEnergySmall] (ε : ℝ) (hε : 0
   have t4 : |D - P.card * G| ≤ ε / 3 * P.card := hbulk
   calc _ ≤ |2 * (E h (gB ρ) + 2 * π * ρ / 3 * M)| + |4 * π * ρ / 3 * (M - π / 4 * ρ ^ 2)| +
         |E h h| + |D - P.card * G| := by
-        refine (abs_sub _ _).trans (add_le_add_right ?_ _)
-        refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
+        refine (abs_sub _ _).trans (add_le_add_left ?_ _)
+        refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
         exact abs_sub _ _
     _ ≤ ε / 6 * P.card + ε / 6 * P.card + ε / 3 * P.card + ε / 3 * P.card := by gcongr
     _ = ε * P.card := by ring

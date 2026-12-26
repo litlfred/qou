@@ -39,7 +39,7 @@ theorem poisson_sandwich {F : ℕ → ℝ} (hF : Antitone F) (h0 : ∀ n, 0 ≤ 
     have h : HasSum (fun n : ℕ => α ^ n / n.factorial) (Real.exp α) := by
       rw [Real.exp_eq_exp_ℝ]
       exact NormedSpace.expSeries_div_hasSum_exp ℝ α
-    simpa only [← Real.exp_add, neg_add_cancel, Real.exp_zero] using h.mul_left (Real.exp (-α))
+    (have hsf := h.mul_left (Real.exp (-α)); simp only [← Real.exp_add, neg_add_cancel, Real.exp_zero] at hsf ⊢; exact hsf)
   have hwF : Summable fun n => poissonWeight α n * F n :=
     Summable.of_nonneg_of_le (fun n => mul_nonneg (hw n) (h0 n))
       (fun n => mul_le_of_le_one_right (hw n) (h1 n)) hsum.summable

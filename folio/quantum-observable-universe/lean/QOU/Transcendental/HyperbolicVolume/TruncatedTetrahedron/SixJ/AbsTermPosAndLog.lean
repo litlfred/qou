@@ -33,7 +33,7 @@ theorem absTerm_pos_and_log {n : ℕ} {c : Fin 6 → ℕ} {z : ℕ}
   have q2 := Finset.prod_pos fun i (_ : i ∈ Finset.univ) => p2 i
   refine ⟨div_pos p0 (mul_pos q1 q2), ?_⟩
   rw [absTerm, log_div p0.ne' (mul_pos q1 q2).ne', log_mul q1.ne' q2.ne',
-    log_prod _ _ fun i _ => (p1 i).ne', log_prod _ _ fun i _ => (p2 i).ne', ← Finset.mul_sum,
+    log_prod fun i _ => (p1 i).ne', log_prod fun i _ => (p2 i).ne', ← Finset.mul_sum,
     ← Finset.mul_sum]
   ring
 

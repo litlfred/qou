@@ -26,6 +26,6 @@ theorem deriv_boundaryExcess_ae : ∀ᵐ u : ℝ, deriv (boundaryExcess μ) u = 
   refine HasDerivAt.deriv (HasDerivAt.fun_sum fun c _ => ?_)
   have h := hasDerivAt_tent (t := u - content c) (by exact_mod_cast hne _ (-1)) (by exact_mod_cast hne _ 0)
     (by exact_mod_cast hne _ 1)
-  simpa using h.comp u ((hasDerivAt_id u).sub_const (content c : ℝ))
+  simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using h.comp u ((hasDerivAt_id u).sub_const (content c : ℝ))
 
 end QOU.Observations.BianeConcentration

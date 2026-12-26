@@ -21,7 +21,7 @@ theorem taylor_one {f f' f'' : ℝ → ℝ} {s t E : ℝ} (hE : 0 ≤ E) (hf : �
   have sub : ∀ x ∈ uIcc s (s + t), uIcc s (s + (x - s)) ⊆ uIcc s (s + t) := fun x hx => by
     rw [add_sub_cancel]; exact uIcc_subset_uIcc left_mem_uIcc hx
   have h := sub_le_of_deriv (f := fun x => f x - (x - s) * f' s) (f' := fun x => f' x - f' s) (s := s) (t := t) (E := E * |t|)
-    (fun x hx => by simpa using (hf x hx).sub (((hasDerivAt_id x).sub_const s).mul_const (f' s))) (fun x hx => by
+    (fun x hx => by simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using (hf x hx).sub (((hasDerivAt_id x).sub_const s).mul_const (f' s))) (fun x hx => by
       have := sub_le_of_deriv (s := s) (t := x - s) (fun y hy => hf' y (sub x hx hy)) (fun y hy => b y (sub x hx hy))
       rw [add_sub_cancel] at this
       exact this.trans (mul_le_mul_of_nonneg_left (dist_le_of_mem hx) hE))

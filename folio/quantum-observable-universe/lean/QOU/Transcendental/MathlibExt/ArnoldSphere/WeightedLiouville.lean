@@ -48,7 +48,7 @@ lemma integral_fderiv_field {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L : ℝ�
   have hcomp : ∀ i x v, fderiv ℝ (fun x => V x i) x v = fderiv ℝ V x v i := by
     intro i x v
     have h := ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ).hasFDerivAt.comp x
-      ((hV.differentiable le_rfl) x).hasFDerivAt).fderiv
+      ((hV.differentiable one_ne_zero) x).hasFDerivAt).fderiv
     exact congrArg (fun T => T v) h
   have hae : ∀ᵐ x, fderiv ℝ ψ x (V x) = ∑ i, lineDeriv ℝ ψ x (ee i) * V x i := by
     filter_upwards [hψ.ae_differentiableAt] with x hx
@@ -60,7 +60,7 @@ lemma integral_fderiv_field {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L : ℝ�
       (aestronglyMeasurable_lineDeriv hψ.continuous _)
       ⟨_, fun x => norm_lineDeriv_le_of_lipschitz ℝ hψ⟩
   have hj : ∀ i, Integrable fun x => fderiv ℝ (fun x => V x i) x (ee i) * ψ x := fun i =>
-    ((((hVi i).continuous_fderiv le_rfl).clm_apply continuous_const).mul
+    ((((hVi i).continuous_fderiv one_ne_zero).clm_apply continuous_const).mul
       hψ.continuous).integrable_of_hasCompactSupport
       ((hsi i).fderiv_apply (𝕜 := ℝ) (ee i)).mul_right
   have hp : ∀ i, ∫ x, lineDeriv ℝ ψ x (ee i) * V x i =
@@ -69,7 +69,7 @@ lemma integral_fderiv_field {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L : ℝ�
     rw [hψ.integral_lineDeriv_mul_eq (hC i) (hsi i), ← integral_neg]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     simp only
-    rw [((hVi i).differentiable le_rfl x).lineDeriv_eq_fderiv, map_neg, neg_mul]
+    rw [((hVi i).differentiable one_ne_zero x).lineDeriv_eq_fderiv, map_neg, neg_mul]
   rw [integral_congr_ae hae, integral_finset_sum _ fun i _ => hi i]
   simp only [hp]
   rw [Finset.sum_neg_distrib, ← integral_finset_sum _ fun i _ => hj i, neg_eq_zero]

@@ -138,7 +138,7 @@ theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitive
       · exact le_rfl) (mem_range.2 (Nat.succ_pos n))
   simp only [Nat.mul_zero, if_pos (show 0 < n from hn), hh0] at hle
   rw [hS, pow_two N]
-  exact add_le_add_left hle _
+  exact add_le_add_right hle _
 
 end Bound
 

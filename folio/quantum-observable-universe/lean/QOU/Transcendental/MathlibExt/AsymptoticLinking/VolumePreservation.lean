@@ -88,7 +88,7 @@ lemma exists_det_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
     (hdiv : ∀ y, div ξ y = 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ h : ℝ, |h| ≤ 1 → ∀ x, |(ContinuousLinearMap.id ℝ E3 +
       h • fderiv ℝ ξ x).det - 1| ≤ C * h ^ 2 := by
-  obtain ⟨M, hM⟩ := (hs.fderiv (𝕜 := ℝ)).exists_bound_of_continuous (hξ.continuous_fderiv le_rfl)
+  obtain ⟨M, hM⟩ := (hs.fderiv (𝕜 := ℝ)).exists_bound_of_continuous (hξ.continuous_fderiv one_ne_zero)
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   have ha : ∀ x i j, |fderiv ℝ ξ x (e j) i| ≤ M := fun x i j => by
     refine (norm_le_pi_norm (fderiv ℝ ξ x (e j)) i).trans ?_
@@ -163,13 +163,13 @@ lemma exists_step_bound (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ)
   have hgx : ∀ x ∉ N, g h x = x := fun x hx => flow_eq_self h0 hd hK (hz x hx) h
   have hψx : ∀ x ∉ N, step ξ h x = x := fun x hx => by rw [step, hz x hx, smul_zero, add_zero]
   have hψ : ∀ x, HasFDerivAt (step ξ h) (ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x) x :=
-    fun x => (hasFDerivAt_id x).add ((hξ.differentiable le_rfl x).hasFDerivAt.const_smul h)
+    fun x => (hasFDerivAt_id x).add ((hξ.differentiable one_ne_zero x).hasFDerivAt.const_smul h)
   have hψc : Continuous (step ξ h) := continuous_id.add (hξ.continuous.const_smul h)
   have hgc : Continuous (g h) := (lipschitz_space h0 hd hK h).continuous
   set J : E3 → ℝ := fun x => |(ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x).det|
   have hJc : Continuous J := by
     have h1 : Continuous fun x => ContinuousLinearMap.id ℝ E3 + h • fderiv ℝ ξ x :=
-      continuous_const.add ((hξ.continuous_fderiv le_rfl).const_smul h)
+      continuous_const.add ((hξ.continuous_fderiv one_ne_zero).const_smul h)
     exact (ContinuousLinearMap.continuous_det.comp h1).abs
   have det_id : (ContinuousLinearMap.id ℝ E3).det = 1 := LinearMap.det_id (A := ℝ) (M := E3)
   -- a function that agrees with `φ` off `N` has compact support

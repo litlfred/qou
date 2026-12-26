@@ -91,7 +91,7 @@ theorem haploid_strictly_positive [CStarCategory C] {X : C} [MonObj X]
     have hee0 : e * e ≠ 0 := by
       intro h
       have : star e * e = 0 := by rwa [he.star_eq]
-      exact he0 ((CStarRing.star_mul_self_eq_zero_iff e).1 this)
+      exact he0 (CStarRing.star_mul_self_eq_zero_iff.1 this)
     have hee1 : 0 ≤ e * e := by simpa [he.star_eq] using star_mul_self_nonneg e
     obtain ⟨α, hα, rfl⟩ := hreal he he0 (hee ▸ hee1)
     have hα0 : α ≠ 0 := by rintro rfl; exact hee0 (by simp [hee])

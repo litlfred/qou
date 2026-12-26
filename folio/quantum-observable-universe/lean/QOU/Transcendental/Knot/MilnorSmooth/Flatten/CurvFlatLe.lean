@@ -90,7 +90,7 @@ theorem curv_flat_le [FiniteDimensional ℝ V] (hper : Function.Periodic v 1) (h
     have hg : HasDerivAt (fun s => flat u ε (v s))
         (⟪u, deriv v t⟫ • u + ε • deriv (fun s => perp u (v s)) t) t :=
       ((hasDerivAt_height hv u t).smul_const u).add
-        (((hw.differentiable le_rfl) t).hasDerivAt.const_smul ε)
+        (((hw.differentiable one_ne_zero) t).hasDerivAt.const_smul ε)
     refine (norm_deriv_unitT_le hg (flat_ne_zero hu hε.ne' (hv0 t))
       (⟪u, deriv v t⟫ / ⟪u, v t⟫)).trans ?_
     have h1 : ⟪u, deriv v t⟫ • u + ε • deriv (fun s => perp u (v s)) t

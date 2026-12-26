@@ -34,7 +34,7 @@ theorem extDeriv_integral (μ : Measure P) [IsFiniteMeasureOnCompacts μ] {K : S
   have h₂ := T.integral_comp_comm (hc.integrableOn_compact (μ := μ) hK)
   refine (congrArg T h₁).trans (h₂.symm.trans (setIntegral_congr_fun hK.measurableSet fun p hp => ?_))
   have h : HasFDerivAt Ξ (fderiv ℝ Ξ (x, p)) (x, p) :=
-    ((hΞ.differentiableOn le_rfl).differentiableAt (hW.mem_nhds (hx p hp))).hasFDerivAt
+    ((hΞ.differentiableOn one_ne_zero).differentiableAt (hW.mem_nhds (hx p hp))).hasFDerivAt
   exact congrArg T (h.comp x (hasFDerivAt_prodMk_left x p)).fderiv.symm
 
 end

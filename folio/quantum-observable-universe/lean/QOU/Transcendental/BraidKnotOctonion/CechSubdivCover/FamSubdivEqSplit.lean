@@ -38,7 +38,7 @@ theorem fam_subdiv_eq_split :
     (T.subdiv hab).fam = splitFam (fun w => tr T.H (ostar T.F a b w)) a
       (tr T.H (T.nstar (a := a) (b := b) none)) (tr T.H (T.nstar (a := a) (b := b) (some a))) := by
   funext x
-  rw [fam_subdiv]
+  erw [fam_subdiv]
   cases x with
   | none => rfl
   | some w =>

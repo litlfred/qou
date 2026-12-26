@@ -112,14 +112,14 @@ lemma fderiv_pot (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (i : Fin 3) 
     fderiv ℝ (pot i f) y v = pot i (fun x => fderiv ℝ f x v) y := by
   rw [pot, (hs.hasFDerivAt_convolution_right _ (locallyIntegrable_bsK i) hf y).fderiv,
     convolution_precompR_apply _ (locallyIntegrable_bsK i) (hs.fderiv (𝕜 := ℝ))
-      (hf.continuous_fderiv le_rfl)]
+      (hf.continuous_fderiv one_ne_zero)]
   rfl
 
 /-- `∑ i, K_i ⋆ ∂_i f = f`. -/
 lemma sum_pot_fderiv (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (y : E3) :
     ∑ i, pot i (fun x => fderiv ℝ f x (e i)) y = f y := by
   have hc : ∀ i, Continuous fun x => fderiv ℝ f x (e i) := fun i =>
-    (hf.continuous_fderiv le_rfl).clm_apply continuous_const
+    (hf.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hcs : ∀ i, HasCompactSupport fun x => fderiv ℝ f x (e i) := fun i =>
     hs.fderiv_apply (𝕜 := ℝ) (e i)
   simp only [pot_apply]
@@ -129,7 +129,7 @@ lemma sum_pot_fderiv (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (y : E3)
   have hF : ContDiff ℝ 1 F := hf.comp ι.contDiff
   have hFs : HasCompactSupport F := hs.comp_homeomorph ι.toHomeomorph
   have hd : ∀ w v, fderiv ℝ F w v = fderiv ℝ f (ι w) (ι v) := fun w v => by
-    have h1 := ((hf.differentiable le_rfl (ι w)).hasFDerivAt.comp w ι.hasFDerivAt).fderiv
+    have h1 := ((hf.differentiable one_ne_zero (ι w)).hasFDerivAt.comp w ι.hasFDerivAt).fderiv
     change fderiv ℝ (f ∘ ι) w v = _
     rw [h1]; rfl
   have key := integral_kernel_fderiv hF hFs (ι.symm y)
@@ -179,10 +179,10 @@ lemma contDiff_bs (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ) : ContDi
 theorem curl_bs (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ) (hdiv : ∀ y, div ξ y = 0)
     (y : E3) : curl (bs ξ) y = ξ y := by
   have hc : ∀ k, ContDiff ℝ 1 fun x => ξ x k := contDiff_pi.1 hξ
-  have hξd : Differentiable ℝ ξ := hξ.differentiable le_rfl
+  have hξd : Differentiable ℝ ξ := hξ.differentiable one_ne_zero
   have hp : ∀ i k, Differentiable ℝ (pot i fun x => ξ x k) := fun i k =>
-    (contDiff_pot (hc k) (comp_supp hs k) i).differentiable le_rfl
-  have hBd : Differentiable ℝ (bs ξ) := (contDiff_bs hξ hs).differentiable le_rfl
+    (contDiff_pot (hc k) (comp_supp hs k) i).differentiable one_ne_zero
+  have hBd : Differentiable ℝ (bs ξ) := (contDiff_bs hξ hs).differentiable one_ne_zero
   have hco : ∀ {A : E3 → E3} (_ : Differentiable ℝ A) (z v : E3) (k : Fin 3),
       fderiv ℝ A z v k = fderiv ℝ (fun x => A x k) z v := fun hA z v k => by
     have := (hasFDerivAt_pi'.1 (hA z).hasFDerivAt k).fderiv
@@ -193,7 +193,7 @@ theorem curl_bs (hξ : ContDiff ℝ 1 ξ) (hs : HasCompactSupport ξ) (hdiv : �
     rw [fderiv_fun_sub (hp i k y) (hp j l y), ContinuousLinearMap.sub_apply,
       fderiv_pot (hc k) (comp_supp hs k), fderiv_pot (hc l) (comp_supp hs l)]
   have hcd : ∀ k i, Continuous fun x => fderiv ℝ (fun x => ξ x k) x (e i) := fun k i =>
-    ((hc k).continuous_fderiv le_rfl).clm_apply continuous_const
+    ((hc k).continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hsd : ∀ k i, HasCompactSupport fun x => fderiv ℝ (fun x => ξ x k) x (e i) := fun k i =>
     (comp_supp hs k).fderiv_apply (𝕜 := ℝ) (e i)
   have hdv : ∀ i, ∑ k, pot i (fun x => fderiv ℝ (fun x => ξ x k) x (e k)) y = 0 := by

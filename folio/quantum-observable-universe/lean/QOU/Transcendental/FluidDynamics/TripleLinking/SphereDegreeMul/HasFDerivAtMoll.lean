@@ -28,7 +28,7 @@ variable [NormedSpace ℝ F]
 /-- The derivative of the approximation is the approximation of the derivative. -/
 lemma hasFDerivAt_moll [CompleteSpace F] {f : E3 → F} (h : IsPer f) (hf : ContDiff ℝ 1 f) (n : ℕ) (x : E3) :
     HasFDerivAt (moll f n) (moll (fderiv ℝ f) n x) x := by
-  have hc' := hf.continuous_fderiv le_rfl
+  have hc' := hf.continuous_fderiv one_ne_zero
   have p' : IsPer (fderiv ℝ f) := fun y j => by
     rw [← fderiv_comp_add_right (𝕜 := ℝ) (f := f), funext fun y => h y j]
   obtain ⟨C, hC0, hC⟩ := p'.bounded hc'
@@ -43,7 +43,7 @@ lemma hasFDerivAt_moll [CompleteSpace F] {f : E3 → F} (h : IsPer f) (hf : Cont
       ((bmp n).hasCompactSupport_normed.smul_right)
   · rw [norm_smul, Real.norm_of_nonneg ((bmp n).nonneg_normed t)]
     exact mul_le_mul_of_nonneg_left (hC _) ((bmp n).nonneg_normed t)
-  · have h1 := (hf.differentiable le_rfl (y - t)).hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const t)
+  · have h1 := (hf.differentiable one_ne_zero (y - t)).hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const t)
     exact h1.const_smul _
 
 end QOU.TripleLinking

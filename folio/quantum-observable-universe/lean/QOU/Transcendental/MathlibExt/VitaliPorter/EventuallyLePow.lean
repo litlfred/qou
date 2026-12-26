@@ -53,7 +53,7 @@ theorem eventually_le_pow (k : ℕ) : ∀ {F : ι → ℂ → ℂ} {c : ℂ} {R 
       exact (Complex.differentiableOn_dslope (ball_mem_nhds c hR)).mpr hd
     · filter_upwards [hd, hb] with i hd hb w hw
       refine Complex.norm_dslope_le_div_of_mapsTo_ball hd (fun z hz => ?_) hw
-      rw [mem_ball, dist_eq_norm]
+      rw [Metric.mem_closedBall, dist_eq_norm]
       have := norm_sub_le (F i z) (F i c)
       have := hb z hz
       have := hb c (mem_ball_self hR)

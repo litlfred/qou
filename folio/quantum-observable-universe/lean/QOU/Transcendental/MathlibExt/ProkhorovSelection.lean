@@ -99,7 +99,7 @@ theorem exists_subseq_tendsto_of_isTightMeasureSet (μs : ℕ → ProbabilityMea
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     constructor <;> linarith [hy.1, hy.2]
   · rintro _ ⟨a, b, ha, hb, rfl⟩
-    have h₁ : ∀ ν : ProbabilityMeasure ℝ, ∀ G : StieltjesFunction, G.measure = (ν : Measure ℝ) →
+    have h₁ : ∀ ν : ProbabilityMeasure ℝ, ∀ G : StieltjesFunction ℝ, G.measure = (ν : Measure ℝ) →
         ν (Ioc a b) = Real.toNNReal (G b - G a) := by
       intro ν G hG
       change ((ν : Measure ℝ) (Ioc a b)).toNNReal = _

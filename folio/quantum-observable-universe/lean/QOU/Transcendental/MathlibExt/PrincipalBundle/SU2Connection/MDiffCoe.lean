@@ -16,6 +16,6 @@ namespace SU2Sphere
 local notation "ℂ²" => EuclideanSpace ℂ (Fin 2)
 
 theorem mdiff_coe : MDifferentiable (𝓡 3) 𝓘(ℝ, ℂ²) ((↑) : sphere (0 : ℂ²) 1 → ℂ²) :=
-  (contMDiff_coe_sphere (m := ((⊤ : ℕ∞) : WithTop ℕ∞))).mdifferentiable (mod_cast le_top)
+  (contMDiff_coe_sphere (m := ((⊤ : ℕ∞) : WithTop ℕ∞))).mdifferentiable (by simp)
 
 end SU2Sphere

@@ -35,14 +35,16 @@ theorem tendsto_orderedProd_circle (H : A) {ι : Type*} (s : Finset ι) (c w : �
     (hg : DiffContOnCl ℂ g (ball z₀ r)) :
     Tendsto (eulerOrderedProd fun t =>
         circlePullback (fun z => g z + ∑ i ∈ s, c i * (z - w i) ^ n i) z₀ r t • H) atTop
-      (𝓝 (exp ℂ ((2 * Real.pi * I * ∑ i ∈ s with n i = -1, c i) • H))) := by
+      (𝓝 (NormedSpace.exp ((2 * Real.pi * I * ∑ i ∈ s with n i = -1, c i) • H))) := by
   rw [← circleIntegral_principal_parts s c w n hr hw hg, ← integral_circlePullback]
   refine tendsto_orderedProd_cartan H (Continuous.continuousOn ?_)
   have hγ : Continuous fun t : ℝ => circleMap z₀ r (2 * Real.pi * t) :=
     (continuous_circleMap z₀ r).comp (continuous_const.mul continuous_id)
   have hsph : ∀ t : ℝ, circleMap z₀ r (2 * Real.pi * t) ∈ sphere z₀ r := fun t =>
     circleMap_mem_sphere z₀ hr.le _
-  refine continuous_const.smul (Continuous.smul ?_ (Continuous.add ?_ ?_))
+  unfold circlePullback
+  beta_reduce
+  refine Continuous.fun_const_smul (Continuous.fun_smul ?_ (Continuous.fun_add ?_ ?_)) _
   · simp only [deriv_circleMap]
     exact ((continuous_circleMap 0 r).comp (continuous_const.mul continuous_id)).mul
       continuous_const
@@ -50,6 +52,7 @@ theorem tendsto_orderedProd_circle (H : A) {ι : Type*} (s : Finset ι) (c w : �
   · refine continuous_finset_sum _ fun i hi => continuous_const.mul ?_
     refine (hγ.sub continuous_const).zpow₀ _ fun t => Or.inl (sub_ne_zero.mpr fun h => ?_)
     have h1 := mem_ball.mp (hw i hi)
+    beta_reduce at h
     rw [← h, mem_sphere.mp (hsph t)] at h1
     exact lt_irrefl _ h1
 

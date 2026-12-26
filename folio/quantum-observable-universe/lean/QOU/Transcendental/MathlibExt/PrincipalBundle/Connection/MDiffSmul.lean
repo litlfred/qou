@@ -26,7 +26,7 @@ variable {π : P → M} (hπ : IsSmoothPrincipalBundle (G := G) IM IP I n π) (h
 include hπ hn
 
 theorem mdiff_smul : MDifferentiable (I.prod IP) IP fun z : G × P => z.1 • z.2 :=
-  hπ.contMDiff_smul.mdifferentiable (mod_cast hn)
+  hπ.contMDiff_smul.mdifferentiable (by rintro rfl; simp at hn)
 
 end IsSmoothPrincipalBundle
 

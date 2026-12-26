@@ -35,7 +35,7 @@ what would give the complex reflection identity on the disc. That continuation
 step is **not** taken here; extending past `|z| = 1` needs the inversion
 formula on top. Bean `qou-gkco`. -/
 theorem cLiTwo_analyticOnNhd :
-    AnalyticOnNhd ℂ cLiTwo (EMetric.ball (0 : ℂ) 1) :=
+    AnalyticOnNhd ℂ cLiTwo (Metric.eball (0 : ℂ) 1) :=
   cLiTwo_hasFPowerSeriesOnBall.analyticOnNhd
 
 /-! ### The natural domain of the reflection identity: `ball(½, ½)`

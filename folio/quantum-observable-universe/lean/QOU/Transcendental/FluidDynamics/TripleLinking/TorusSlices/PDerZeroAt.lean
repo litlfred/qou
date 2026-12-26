@@ -25,7 +25,7 @@ lemma pDer_zeroAt {G : E3 → ℍ[ℝ]} (h : ContDiff ℝ 1 G) (i j : Fin 3) (x 
   have d : HasFDerivAt (zeroAt i) (ContinuousLinearMap.id ℝ E3 - (ContinuousLinearMap.proj i : E3 →L[ℝ] ℝ).smulRight (Pi.single i (1 : ℝ) : E3)) x := by
     rw [funext (zeroAt_eq i)]
     exact (hasFDerivAt_id x).sub ((ContinuousLinearMap.proj i : E3 →L[ℝ] ℝ).smulRight (Pi.single i (1 : ℝ) : E3)).hasFDerivAt
-  have := ((h.differentiable le_rfl _).hasFDerivAt.comp x d).fderiv
+  have := ((h.differentiable one_ne_zero _).hasFDerivAt.comp x d).fderiv
   rw [pDer, show fderiv ℝ (fun x => G (zeroAt i x)) x = _ from this, ContinuousLinearMap.comp_apply]
   split_ifs with hj
   · subst hj; simp

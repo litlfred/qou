@@ -31,7 +31,7 @@ lemma div_turn (x : H3) : div turnField x = 0 := by
     have h1 := hasDerivAt_ch_mul a x
     have h2 := hasDerivAt_coord' (hasDerivAt_hy_mul a x)
     have h3 : HasDerivAt smoothTransition (deriv smoothTransition (1 / 4096 - (ch (x * flow a 0) - 1))) (1 / 4096 - (ch (x * flow a 0) - 1)) :=
-      ((smoothTransition.contDiff (n := 1)).differentiable le_rfl _).hasDerivAt
+      ((smoothTransition.contDiff (n := 1)).differentiable one_ne_zero _).hasDerivAt
     have h4 := h3.comp (0 : ℝ) ((h1.sub_const 1).const_sub (1 / 4096))
     have h5 : HasDerivAt (fun s => (!₂[-hy (x * flow a s) 1, hy (x * flow a s) 0, 0] : T3)) !₂[-dhy x (bas a) 1, dhy x (bas a) 0, 0] 0 := by
       refine hasDerivAt_coords fun i => ?_

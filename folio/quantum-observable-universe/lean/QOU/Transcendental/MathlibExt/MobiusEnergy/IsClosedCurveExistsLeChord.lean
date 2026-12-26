@@ -47,7 +47,7 @@ include h
 /-- Chord against arc to third order, uniformly along the curve. -/
 theorem exists_le_chord : ∃ M, 0 < M ∧ ∀ t s, t ≤ s →
     arcLength γ s - arcLength γ t - M * (s - t) ^ 3 ≤ ‖γ s - γ t‖ := by
-  have hd : Differentiable ℝ (deriv γ) := h.contDiff_deriv.differentiable le_rfl
+  have hd : Differentiable ℝ (deriv γ) := h.contDiff_deriv.differentiable one_ne_zero
   have hc2 : Continuous (deriv (deriv γ)) := h.contDiff_deriv.continuous_deriv le_rfl
   have hp2 : Function.Periodic (deriv (deriv γ)) p := fun t => by
     rw [← deriv_comp_add_const, funext h.periodic_deriv]
@@ -55,7 +55,7 @@ theorem exists_le_chord : ∃ M, 0 < M ∧ ∀ t s, t ≤ s →
   have hL (x y : ℝ) : ‖deriv γ x - deriv γ y‖ ≤ K * ‖x - y‖ :=
     Convex.norm_image_sub_le_of_norm_deriv_le (𝕜 := ℝ) (fun x _ => hd x) (fun x _ => hK' x) convex_univ (mem_univ y) (mem_univ x)
   obtain ⟨W, hW, hW'⟩ := exists_bound_of_periodic h.pos
-    (h.contDiff_speed.continuous.inv₀ fun t => (h.speed_pos t).ne') (fun t => by rw [h.periodic_deriv])
+    (h.contDiff_speed.continuous.fun_inv₀ fun t => (h.speed_pos t).ne') (fun t => by rw [h.periodic_deriv])
   refine ⟨K ^ 2 / 6 * W, by positivity, fun t s hs => ?_⟩
   set S := arcLength γ
   have hg : MonotoneOn (fun x => ⟪γ x - γ t, deriv γ t⟫ - ‖deriv γ t‖ * (S x - S t) + K ^ 2 / 6 * (x - t) ^ 3)

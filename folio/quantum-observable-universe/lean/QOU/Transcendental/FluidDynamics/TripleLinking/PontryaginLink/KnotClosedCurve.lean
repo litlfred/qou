@@ -24,6 +24,6 @@ local infixl:74 " ⨯₃ " => crossProduct
 lemma Knot.closedCurve {X : ℝ → S3} (h : Knot X) : S3.ClosedCurve 1 X := by
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1) (h.smooth.continuous_deriv le_rfl).continuousOn
   exact ⟨zero_le_one, h.smooth.continuous.continuousOn, by simpa using h.periodic 0, ∅, countable_empty, B, fun t ht =>
-    ⟨h.smooth.differentiable le_rfl t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
+    ⟨h.smooth.differentiable one_ne_zero t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
 
 end QOU.TripleLinking

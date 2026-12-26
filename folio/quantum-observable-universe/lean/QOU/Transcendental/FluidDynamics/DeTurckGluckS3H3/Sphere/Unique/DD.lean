@@ -31,7 +31,7 @@ lemma D_D {V : S3 → E} (h : CDiff 2 V) (i j : Fin 3) (y : S3) :
       (2 : ℝ) • S3.D V y (cross (bas i) (bas j)) := by
   have hat : ContDiffAt ℝ 2 (fun x => V (ray x)) y.v := h.contDiffAt (isOpen_compl_singleton.mem_nhds y.v_ne)
   have hd : HasFDerivAt (fderiv ℝ fun x => V (ray x)) (fderiv ℝ (fderiv ℝ fun x => V (ray x)) y.v) y.v :=
-    ((hat.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl).hasFDerivAt
+    ((hat.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero).hasFDerivAt
   have key : ∀ i j : Fin 3, S3.D (fun y => S3.D V y (bas j)) y (bas i) =
       fderiv ℝ (fderiv ℝ fun x => V (ray x)) y.v (frame y.v (bas i)) (frame y.v (bas j)) +
         fderiv ℝ (fun x => V (ray x)) y.v (frame (frame y.v (bas i)) (bas j)) := fun i j => by

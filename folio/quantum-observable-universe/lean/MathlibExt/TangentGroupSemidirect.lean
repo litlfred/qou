@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Contraction
 import Mathlib.RingTheory.Smooth.Kaehler
 import MathlibExt.HopfPointDerivation
 import MathlibExt.TangentHopfAlgebra
+import Mathlib.RingTheory.Smooth.Basic
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false

@@ -24,8 +24,9 @@ open scoped BigOperators
 theorem partition_sum_eq_real {ι : Type*} (s : Finset ι) (β : ℝ) (hβ : β ≠ 0)
     (d y : ι → ℝ) (hy : ∀ i ∈ s, 0 < y i) :
     ∑ i ∈ s, d i * boltzmann β (energyOf β (y i)) = ∑ i ∈ s, d i * y i := by
-  simpa only [energyOf, energyOfWith_eq_div] using
-    partition_sum_eq (expMap := Real.exp) s β hβ.isUnit d y (fun i hi => Real.exp_log (hy i hi))
+  have h := partition_sum_eq (expMap := Real.exp) s β hβ.isUnit d y (fun i hi => Real.exp_log (hy i hi))
+  simp only [energyOf, energyOfWith_eq_div] at h ⊢
+  exact h
 
 
 end QOU.Thermo

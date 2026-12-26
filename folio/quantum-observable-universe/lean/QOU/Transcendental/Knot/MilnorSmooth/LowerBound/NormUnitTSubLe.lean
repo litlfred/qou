@@ -30,7 +30,7 @@ lemma norm_unitT_sub_le {a b : ℝ} (hab : a ≤ b) :
     ‖unitT v b - unitT v a‖ ≤ ∫ t in a..b, ‖deriv (unitT v) t‖ := by
   haveI := FiniteDimensional.complete ℝ V
   have hT := contDiff_unitT hv hv0
-  rw [← intervalIntegral.integral_deriv_eq_sub (fun t _ => (hT.differentiable le_rfl) t)
+  rw [← intervalIntegral.integral_deriv_eq_sub (fun t _ => (hT.differentiable one_ne_zero) t)
     ((hT.continuous_deriv le_rfl).intervalIntegrable _ _)]
   exact intervalIntegral.norm_integral_le_integral_norm hab
 

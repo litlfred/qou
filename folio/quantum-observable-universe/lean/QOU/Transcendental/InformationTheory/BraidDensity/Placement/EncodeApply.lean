@@ -19,13 +19,13 @@ noncomputable def encode {f : κ → ι} (hf : Function.Injective f) :
     EuclideanSpace ℂ κ →ₗᵢ[ℂ] EuclideanSpace ℂ ι where
   toFun := extendV f
   map_add' v w := by
-    funext i
+    ext i
     show Function.extend f (fun u => v u + w u) 0 i = Function.extend f v 0 i + Function.extend f w 0 i
     by_cases h : ∃ u, f u = i
     · obtain ⟨u, rfl⟩ := h; simp only [hf.extend_apply]
     · simp only [Function.extend_apply' _ _ _ h, Pi.zero_apply, add_zero]
   map_smul' z v := by
-    funext i
+    ext i
     show Function.extend f (fun u => z * v u) 0 i = z * Function.extend f v 0 i
     by_cases h : ∃ u, f u = i
     · obtain ⟨u, rfl⟩ := h; simp only [hf.extend_apply]

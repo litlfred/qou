@@ -26,7 +26,7 @@ variable {v : ℝ → V} {u : V}
 
 lemma hasDerivAt_height (hv : ContDiff ℝ 1 v) (u : V) (t : ℝ) :
     HasDerivAt (fun s => ⟪u, v s⟫) ⟪u, deriv v t⟫ t := by
-  have := (hasDerivAt_const t u).inner ℝ ((hv.differentiable le_rfl) t).hasDerivAt
+  have := (hasDerivAt_const t u).inner ℝ ((hv.differentiable one_ne_zero) t).hasDerivAt
   simpa using this
 
 end Count

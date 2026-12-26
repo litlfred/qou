@@ -55,7 +55,7 @@ theorem norm_jacobiTheta₂_sub_one_le (c a : ℝ) (ha : 0 < a) :
     have hb := norm_jacobiTheta₂_term_le (S := 0) (T := π / a)
       (by positivity) hzim (le_of_eq hτ.symm) n
     have hcast : ((n.natAbs : ℕ) : ℝ) = |(n : ℝ)| := by
-      rw [Int.cast_natAbs]; push_cast; ring
+      rw [Nat.cast_natAbs, Int.cast_abs]
     -- `|n| ≥ 1` because `n ≠ 0`, hence `|n| ≤ n²`
     have hone : (1 : ℝ) ≤ |(n : ℝ)| := by
       have h1 : 1 ≤ n.natAbs := Int.natAbs_pos.mpr h

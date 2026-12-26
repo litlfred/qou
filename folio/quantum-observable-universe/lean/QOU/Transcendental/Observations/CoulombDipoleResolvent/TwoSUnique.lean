@@ -44,14 +44,14 @@ theorem resTwo_unique {p κ : ℝ} (hp : 0 < p) (hκ : p < κ) {u u' u'' : ℝ �
     intro l hl h
     refine squeeze_zero_norm' ?_ (by simpa using h.const_mul C)
     filter_upwards [hl] with r hr
-    simpa only [rpow_two] using hb r hr
+    (have hsf := hb r hr; simp only [rpow_two] at hsf ⊢; exact hsf)
   have hres : ∀ l : Filter ℝ, (∀ᶠ r in l, 0 < r) →
       Tendsto (fun r : ℝ => r ^ 2 * exp (-(m * r))) l (𝓝 0) →
       Tendsto (fun r : ℝ => r ^ 2 * exp (-(p * r))) l (𝓝 0) → Tendsto (resTwo p κ) l (𝓝 0) := by
     intro l hl h h'
     have := (((hχ l hl h).const_mul ((1 - tS p κ) ^ 4 / (2 * κ))).const_mul 2).sub
       (h'.const_mul (p / (κ ^ 2 - p ^ 2)))
-    simpa only [resTwo, resC, mul_zero, sub_zero] using this
+    (have hsf := this; simp only [resTwo, resC, mul_zero, sub_zero] at hsf ⊢; exact hsf)
   have c0 := hres _ self_mem_nhdsWithin (hE m hm).1 (hE p hp).1
   have ci := hres _ (eventually_gt_atTop 0) (hE m hm).2 (hE p hp).2
   have hex := fun r (hr : 0 < r) => resTwo_ode hp hκ hr

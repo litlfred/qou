@@ -34,7 +34,7 @@ theorem ae_nonneg (h : IsSpectral K x ν) {a b : ℝ}
   have h1 := hab (cfc g K x)
   have h2 : a * ‖cfc g K x‖ ^ 2 + b * (⟪cfc g K x, K (cfc g K x)⟫).re
       = ∫ s, g s * ((a + b * s) * g s) ∂ν := by
-    rw [h.integral_eq _ (hg.mul (hl.mul hg)), ← cfc_mul_apply hg (hl.mul hg),
+    rw [h.integral_eq _ (hg.fun_mul (hl.fun_mul hg)), ← cfc_mul_apply hg (hl.fun_mul hg),
       ← cfc_mul_apply hl hg, ← cfc_adj, cfc_linear hK, inner_add_right, Complex.add_re,
       ← Complex.coe_smul, ← Complex.coe_smul, inner_smul_right, inner_smul_right,
       Complex.re_ofReal_mul, Complex.re_ofReal_mul]

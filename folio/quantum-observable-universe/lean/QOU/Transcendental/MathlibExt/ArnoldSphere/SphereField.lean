@@ -86,7 +86,7 @@ lemma fderiv_comp4 {V : Eu4 → Eu4} {x : Eu4} (hV : DifferentiableAt ℝ V x) (
 lemma fderiv_om (k l : Fin 4) (x v : Eu4) : fderiv ℝ (om a k l) x v =
     fderiv ℝ (fderiv ℝ a) x v (ee k) l - fderiv ℝ (fderiv ℝ a) x v (ee l) k := by
   have hD : Differentiable ℝ (fderiv ℝ a) :=
-    (ha.fderiv_right (m := 1) (by norm_num)).differentiable le_rfl
+    (ha.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero
   have h : ∀ k l : Fin 4, fderiv ℝ (fun x => fderiv ℝ a x (ee k) l) x v =
       fderiv ℝ (fderiv ℝ a) x v (ee k) l := by
     intro k l
@@ -95,7 +95,7 @@ lemma fderiv_om (k l : Fin 4) (x v : Eu4) : fderiv ℝ (om a k l) x v =
     rw [fderiv_comp4 h1, fderiv_clm_apply (hD x) (differentiableAt_const _)]
     simp
   have h2 : ∀ k l : Fin 4, DifferentiableAt ℝ (fun x => fderiv ℝ a x (ee k) l) x := fun k l =>
-    (contDiff_Da ha k l).differentiable le_rfl x
+    (contDiff_Da ha k l).differentiable one_ne_zero x
   unfold om
   rw [fderiv_fun_sub (h2 k l) (h2 l k), ContinuousLinearMap.sub_apply, h, h]
 
@@ -103,7 +103,7 @@ lemma fderiv_term (j k l : Fin 4) (x v : Eu4) : fderiv ℝ (fun y => y j * om a 
     v j * om a k l x + x j * fderiv ℝ (om a k l) x v := by
   have h1 : HasFDerivAt (fun y : Eu4 => y j) (EuclideanSpace.proj j : Eu4 →L[ℝ] ℝ) x :=
     (EuclideanSpace.proj j : Eu4 →L[ℝ] ℝ).hasFDerivAt
-  have h2 := ((contDiff_om ha k l).differentiable le_rfl x).hasFDerivAt
+  have h2 := ((contDiff_om ha k l).differentiable one_ne_zero x).hasFDerivAt
   have h3 : HasFDerivAt (fun y => y j * om a k l y) _ x := h1.mul h2
   rw [h3.fderiv]
   simp
@@ -112,7 +112,7 @@ lemma fderiv_term (j k l : Fin 4) (x v : Eu4) : fderiv ℝ (fun y => y j * om a 
 lemma diff_term (j k l : Fin 4) (x : Eu4) : DifferentiableAt ℝ (fun y => y j * om a k l y) x := by
   have h1 : HasFDerivAt (fun y : Eu4 => y j) (EuclideanSpace.proj j : Eu4 →L[ℝ] ℝ) x :=
     (EuclideanSpace.proj j : Eu4 →L[ℝ] ℝ).hasFDerivAt
-  exact h1.differentiableAt.mul ((contDiff_om ha k l).differentiable le_rfl x)
+  exact h1.differentiableAt.mul ((contDiff_om ha k l).differentiable one_ne_zero x)
 
 lemma fderiv_three (j k l j' k' l' j'' k'' l'' : Fin 4) (x v : Eu4) :
     fderiv ℝ (fun y => y j * om a k l y - y j' * om a k' l' y + y j'' * om a k'' l'' y) x v =
@@ -125,7 +125,7 @@ lemma fderiv_three (j k l j' k' l' j'' k'' l'' : Fin 4) (x v : Eu4) :
 
 /-- **`div (*(x ∧ da)) = 0`.** -/
 theorem divE_Zf (x : Eu4) : divE (Zf a) x = 0 := by
-  have hd : DifferentiableAt ℝ (Zf a) x := (contDiff_Zf ha).differentiable le_rfl x
+  have hd : DifferentiableAt ℝ (Zf a) x := (contDiff_Zf ha).differentiable one_ne_zero x
   have hs : ∀ u v : Eu4, fderiv ℝ (fderiv ℝ a) x u v = fderiv ℝ (fderiv ℝ a) x v u :=
     (ha.contDiffAt.isSymmSndFDerivAt (by simp)).eq
   rw [divE, Fin.sum_univ_four, ← fderiv_comp4 hd, ← fderiv_comp4 hd, ← fderiv_comp4 hd,
@@ -159,7 +159,7 @@ lemma contDiff_chi : ContDiff ℝ 1 chi :=
 lemma fderiv_chi {x v : Eu4} (h : ⟪x, v⟫ = 0) : fderiv ℝ chi x v = 0 := by
   have h1 : HasDerivAt Real.smoothTransition (deriv Real.smoothTransition (3 - ‖x‖ ^ 2))
       (3 - ‖x‖ ^ 2) :=
-    ((Real.smoothTransition.contDiff (n := 1)).differentiable le_rfl _).hasDerivAt
+    ((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero _).hasDerivAt
   have h2 : HasFDerivAt (fun y : Eu4 => 3 - ‖y‖ ^ 2) (-(2 • innerSL ℝ x)) x :=
     ((hasStrictFDerivAt_norm_sq x).hasFDerivAt).const_sub 3
   have h3 : HasFDerivAt chi _ x := h1.comp_hasFDerivAt x h2
@@ -193,8 +193,8 @@ lemma contDiff_fld (ha : ContDiff ℝ 2 a) (hρc : ContDiff ℝ 1 ρ) (hρ : ∀
 
 lemma divE_smul_fld (ha : ContDiff ℝ 2 a) (hρ : ∀ x, 0 < ρ x) (x : Eu4) :
     divE (fun x => ρ x • fld ρ a x) x = 0 := by
-  have h1 : DifferentiableAt ℝ chi x := contDiff_chi.differentiable le_rfl x
-  have h2 : DifferentiableAt ℝ (Zf a) x := (contDiff_Zf ha).differentiable le_rfl x
+  have h1 : DifferentiableAt ℝ chi x := contDiff_chi.differentiable one_ne_zero x
+  have h2 : DifferentiableAt ℝ (Zf a) x := (contDiff_Zf ha).differentiable one_ne_zero x
   rw [smul_fld hρ, divE, fderiv_fun_smul h1 h2]
   have h3 := fderiv_chi (inner_Zf (a := a) x)
   rw [eq_sum_ee (Zf a x), map_sum] at h3

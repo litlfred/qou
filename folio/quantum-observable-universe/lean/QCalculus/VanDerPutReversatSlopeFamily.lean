@@ -47,7 +47,7 @@ theorem exists_relation {φ : KhatR K ≃+* KhatR K} [Module.Finite (KhatR K) M]
   have hmem : b r ∈ Submodule.span (KhatR K) (Set.range fun i : Fin r => b i) := by
     by_contra h
     refine hr (linearIndependent_fin_succ'.mpr ⟨hli, ?_⟩)
-    simpa [Fin.init] using h
+    exact h
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hmem
   have hr0 : r ≠ 0 := by
     intro h0

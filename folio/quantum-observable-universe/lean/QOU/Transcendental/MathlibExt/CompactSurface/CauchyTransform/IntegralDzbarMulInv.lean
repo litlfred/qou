@@ -18,7 +18,7 @@ namespace Dolbeault
 theorem integral_dzbar_mul_inv {G : ℂ → ℂ} (hG : ContDiff ℝ 1 G) (hc : HasCompactSupport G) :
     ∫ w, dzbar G w * w⁻¹ = -(π * G 0) := by
   have hc' : HasCompactSupport (fderiv ℝ G) := hc.fderiv ℝ
-  have hcont : Continuous (fderiv ℝ G) := hG.continuous_fderiv le_rfl
+  have hcont : Continuous (fderiv ℝ G) := hG.continuous_fderiv one_ne_zero
   obtain ⟨R, hR⟩ := hc'.isCompact.isBounded.subset_closedBall 0
   set e : ℝ → ℂ := fun θ => exp (θ * I) with he
   have hec : Continuous e := by fun_prop
@@ -49,7 +49,7 @@ theorem integral_dzbar_mul_inv {G : ℂ → ℂ} (hG : ContDiff ℝ 1 G) (hc : H
   have hAi := hint hA fun r θ h => by simp only [A, hzero r θ h, ContinuousLinearMap.zero_apply]
   have hBi := hint hB fun r θ h => by simp only [B, hzero r θ h, ContinuousLinearMap.zero_apply]
   have hd : ∀ z, HasFDerivAt G (fderiv ℝ G z) z := fun z =>
-    ((hG.differentiable le_rfl) z).hasFDerivAt
+    ((hG.differentiable one_ne_zero) z).hasFDerivAt
   -- radial integral
   have IA : ∫ p in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, A p = -(2 * π * G 0) := by
     rw [Measure.volume_eq_prod] at hAi ⊢

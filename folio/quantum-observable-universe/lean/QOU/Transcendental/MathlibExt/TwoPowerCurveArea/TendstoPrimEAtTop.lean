@@ -23,7 +23,7 @@ theorem tendsto_primE_atTop : Tendsto primE atTop (𝓝 0) := by
       linarith
   have h2 : Tendsto (fun c : ℝ => eta (exp (-c))) atTop (𝓝 0) := by
     have := (continuousOn_eta 0 ⟨le_rfl, zero_le_one⟩).tendsto.comp tendsto_expneg
-    simpa [eta, LiTwo_zero'] using this
-  simpa [primE] using h1.neg.sub h2
+    simpa [eta, LiTwo_zero', Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using this
+  (have hsf := h1.neg.sub h2; simp [primE] at hsf ⊢; exact hsf)
 
 end TwoPowerCurve

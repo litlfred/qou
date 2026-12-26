@@ -69,10 +69,10 @@ theorem integrableOn_region [Nonempty W] {e : W → ℕ} (he : ∀ w, 1 ≤ e w)
   · rw [← Real.log_mul (h₀ _ _).ne' hρ₀.ne', mul_comm]
     exact Real.log_le_log (h₀ _ _) (h₁ w w' i j hij)
   · have h₄ : ∑ w, (e w : ℝ) * ∑ j, s w j = Real.log (∏ w, (∏ j, r w j) ^ e w) := by
-      rw [Real.log_prod _ _ fun w _ => pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun j _ =>
+      rw [Real.log_prod fun w _ => pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun j _ =>
           (h₀ w j).ne')]
       refine Finset.sum_congr rfl fun w _ => ?_
-      rw [Real.log_pow, Real.log_prod _ _ fun j _ => (h₀ w j).ne']
+      rw [Real.log_pow, Real.log_prod fun j _ => (h₀ w j).ne']
     rw [h₄, abs_le, ← Real.log_inv]
     have h₅ := (inv_pos.2 hρ₀).trans_le h₂.1
     exact ⟨Real.log_le_log (inv_pos.2 hρ₀) h₂.1, Real.log_le_log h₅ h₂.2⟩

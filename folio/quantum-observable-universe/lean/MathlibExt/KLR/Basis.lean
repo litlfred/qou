@@ -312,7 +312,7 @@ noncomputable def spec : Coeffs I →+* k :=
   MvPolynomial.eval₂Hom (Int.castRingHom k) fun t => Q t.1 t.2.1 t.2.2
 
 theorem flip_apply (f : ℕ × ℕ →₀ k) (p : ℕ × ℕ) : flip f p = f p.swap := by
-  have h := Finsupp.mapDomain_apply (Prod.swap_injective (α := ℕ) (β := ℕ)) f p.swap
+  have h := Finsupp.mapDomain_apply_of_injective (Prod.swap_injective (α := ℕ) (β := ℕ)) f p.swap
   rwa [Prod.swap_swap] at h
 
 theorem eval₂_one (u v : A) : eval₂ (Finsupp.single (0, 0) (1 : k)) u v = 1 := by

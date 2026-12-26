@@ -98,7 +98,7 @@ theorem inc_injective (j : ℕ) : Function.Injective (t.inc j) := fun _ _ h => e
 def emb (j : ℕ) : FrI R S T (Fin (t.n j)) →ₗ[R] FrI R S T t.Idx := Finsupp.lmapDomain _ R (t.inc j)
 
 theorem emb_same (j : ℕ) (x : FrI R S T (Fin (t.n j))) (i : Fin (t.n j)) : t.emb j x ⟨j, i⟩ = x i :=
-  Finsupp.mapDomain_apply (t.inc_injective j) x i
+  Finsupp.mapDomain_apply_of_injective (t.inc_injective j) x i
 
 theorem emb_injective (j : ℕ) : Function.Injective (t.emb j) := Finsupp.mapDomain_injective (t.inc_injective j)
 
