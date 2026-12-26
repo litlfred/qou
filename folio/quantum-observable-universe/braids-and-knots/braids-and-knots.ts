@@ -145,6 +145,8 @@ export default chapter({
             "positive-braid-genus-proof",
             "milnor-triple-number",
             "milnor-triple-number-proof",
+            "pontryagin-invariant-twice-milnor",
+            "pontryagin-invariant-twice-milnor-proof",
             "triple-coefficient-not-from-writhe",
             "triple-coefficient-not-from-writhe-proof",
             "vertex-sum-is-weighted-character-sum",

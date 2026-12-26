@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-theorem-1-4",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garoufalidis-wheeler-theorem-1-4",
+  "kind": "proof",
+  "title": "Proof: the generalised $q$-hypergeometric equation is modular",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-theorem-1-4",
+    "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-modularity-on-generators"
+  ],
+  "cites": [
+    "references/gasper-rahman-2004"
+  ],
+  "text": "garoufalidis-wheeler-theorem-1-4-proof.md",
+  "provenance": "authored"
+}

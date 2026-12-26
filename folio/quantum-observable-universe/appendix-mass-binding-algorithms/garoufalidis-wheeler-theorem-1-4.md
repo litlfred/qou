@@ -1,0 +1,32 @@
+Fix $n \ge 0$ and put $r = n + 1$. Write $e(x) = e^{2\pi i x}$, and for $|q| < 1$ let $(x; q)_\infty = \prod_{m \ge 0}(1 - x q^m)$, $(x; q)_k = \prod_{m=0}^{k-1}(1 - x q^m)$ and $\theta(x; q) = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(k+1)/2} x^k$, which is the function $\Theta(x, q)$ of Proposition \ref{prop:garoufalidis-wheeler-pochhammer-monodromy}. For $A \in \mathbb{C}^{r}$ and $B \in \mathbb{C}^{n}$ let
+$$
+  \phi(A; B; q, t) = \sum_{k \ge 0} \frac{\prod_i (A_i; q)_k}{\prod_i (B_i; q)_k\, (q; q)_k}\, t^k .
+$$
+The variables are $(z, p, \tau)$ with $z, \tau \in \mathbb{C}$ and parameters $p = (\alpha, \beta) \in \mathbb{C}^{n+1} \times \mathbb{C}^{n}$. Put $t = e(z)$, $q = e(\tau)$, $a_i = e(\alpha_i)$ for $0 \le i \le n$, $b_0 = q$ and $b_i = e(\beta_i)$ for $1 \le i \le n$. The generalised $q$-hypergeometric equation of Garoufalidis and Wheeler \cite{garoufalidis-wheeler-modular} is $\bigl(\prod_{j=0}^{n}(1 - q^{-1} b_j \sigma) - t \prod_{j=0}^{n}(1 - a_j \sigma)\bigr) f = 0$, with $\sigma \colon t \mapsto qt$.
+
+*Solutions, monodromy and weights.* For $0 \le j \le n$ put
+$$
+  f_j = B_j\, \frac{\theta(q^{-1} b_j t; q)}{\theta(t; q)}\, \phi\Bigl( \bigl(\tfrac{q a_i}{b_j}\bigr)_{i};\ \bigl(\tfrac{q b_i}{b_j}\bigr)_{i \ne j};\ q, t \Bigr), \qquad
+  g_j = A_j\, \frac{\theta(q^{-1} a_j t; q)}{\theta(q^{-1} t; q)}\, \phi\Bigl( \bigl(\tfrac{q a_j}{b_i}\bigr)_{i};\ \bigl(\tfrac{q a_j}{a_i}\bigr)_{i \ne j};\ q, \tfrac{q\, b_1 \cdots b_n}{a_0 \cdots a_n\, t} \Bigr),
+$$
+with $B_0 = 1$, and for $j \ge 1$
+$$
+  B_j = \frac{(q;q)_\infty^3}{\theta(q^{-1} b_j; q)} \prod_{i=0}^{n} \frac{(a_i; q)_\infty\, (q b_i / b_j; q)_\infty}{(q a_i / b_j; q)_\infty\, (b_i; q)_\infty}, \qquad
+  A_j = \frac{(q;q)_\infty^2}{\theta(q^{-1} a_j; q) \prod_{i \ne j} (a_i / a_j; q)_\infty} \prod_{i=0}^{n} \frac{(a_i; q)_\infty\, (b_i / a_j; q)_\infty}{(b_i; q)_\infty}
+$$
+(a quotient by $0$ is read as $0$, as in the formalisation). Let $U$ and $V$ be the $r \times r$ Wronskians $U_{ij}(z) = f_j(z + i\tau)$ and $V_{ij}(z) = g_j(z + i\tau)$, $0 \le i, j \le n$. Let $M$ be the matrix with first column $1$ and, for $j \ge 1$,
+$$
+  M_{ij} = \frac{(q;q)_\infty^3\, \theta(b_j t; q)\, \theta(a_i t / b_j; q)\, \theta(a_i; q)}{\theta(t; q)\, \theta(a_i t; q)\, \theta(b_j; q)\, \theta(a_i / b_j; q)} ,
+$$
+and let $\delta(z, p, \tau)$ be the product of all these denominators over $0 \le i \le n$, $1 \le j \le n$. Say that *$U$ is given by its series* at $(z, p, \tau)$ if $\operatorname{Im}\tau > 0$, $|t| < 1$, $\theta(q^{i} t; q) \ne 0$ for $0 \le i \le n$ and $\det U \ne 0$; and that *$V$ is given by its series* if $\operatorname{Im}\tau > 0$, and for each $0 \le i \le n$ one has $|q\, b_1 \cdots b_n / (a_0 \cdots a_n\, q^{i} t)| < 1$ and $\theta(q^{i-1} t; q) \ne 0$, and $\det V \ne 0$.
+
+$\mathrm{SL}(2, \mathbb{Z}) \ni \gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ acts by $\gamma(z, p, \tau) = \bigl(z/(c\tau + d),\ p/(c\tau + d),\ (a\tau + b)/(c\tau + d)\bigr)$. For a weight $\kappa \in \mathbb{Z}^r$ and a matrix-valued $F$ put $(F|_\kappa \gamma)(z, p, \tau) = F(\gamma(z, p, \tau))\, \mathrm{diag}\bigl((c\tau + d)^{-\kappa_i}\bigr)$, as in Proposition \ref{prop:garoufalidis-wheeler-modularity-on-generators}, and let $\Omega_{U,\gamma} = (U|_{\kappa_U}\gamma)\, U^{-1}$ and $\Omega_{V,\gamma} = (V|_{\kappa_V}\gamma)\, V^{-1}$ be the cocycles, with $\kappa_U = (0, 1, \ldots, 1)$ and $\kappa_V = (0, \ldots, 0)$. Call $\tau$ *resonant* for $p$ if one of $\alpha_i$, $\beta_i$, $\alpha_i - \beta_j$, $\alpha_i - \alpha_j$ ($i \ne j$), $\beta_i - \beta_j$ ($i \ne j$) lies in $\mathbb{Z} + \mathbb{Z}\tau$. Let $C_\gamma$ be $\mathbb{C} \setminus (-\infty, -d/c]$ if $c > 0$, $\mathbb{C} \setminus [-d/c, \infty)$ if $c < 0$, and $\mathbb{C} \setminus \mathbb{R}$ if $c = 0$.
+
+Then for every $n$, every parameter vector $p$ and every $\gamma \in \mathrm{SL}(2, \mathbb{Z})$:
+
+1. *(Connection formula.)* At every $(z, \tau)$ where $U$ and $V$ are given by their series, $V^{-1} U = M$.
+2. *(Modular law of the monodromy.)* At every $(z, \tau)$ with $\operatorname{Im}\tau > 0$, $\delta(z, p, \tau) \ne 0$ and $\delta(\gamma(z, p, \tau)) \ne 0$, one has $\mathrm{diag}\bigl((c\tau + d)^{\kappa_V}\bigr)\,(M|_{\kappa_U}\gamma) = M$; since $\kappa_V = 0$, this says $M|_{\kappa_U}\gamma = M$ (in fact, with quotients by $0$ read as $0$, the law holds whenever $\operatorname{Im}\tau > 0$).
+3. *(Equal cocycles.)* At every $(z, \tau)$ such that $U$ and $V$ are given by their series both at $(z, p, \tau)$ and at $\gamma(z, p, \tau)$, $\Omega_{U,\gamma} = \Omega_{V,\gamma}$.
+4. *(Modularity off the resonances.)* There are a finite set $\Sigma \subset \mathbb{C}$ and a function $F \colon \mathbb{C} \times \mathbb{C} \to \mathrm{Mat}_r(\mathbb{C})$ such that, writing $\Lambda_\tau = \Sigma + \mathbb{Z} + \mathbb{Z}\tau$: $F(z, \tau) = \Omega_{U,\gamma}(z, p, \tau)$ wherever $U$ and $V$ are given by their series at $(z, p, \tau)$ and at $\gamma(z, p, \tau)$, $\tau$ is not resonant and $z \notin \Lambda_\tau$; every entry of $F$ is analytic in $(z, \tau)$ jointly at every point with $\tau \in C_\gamma$ not resonant and $z \notin \Lambda_\tau$; and for each such $\tau$ every entry of $z \mapsto F(z, \tau)$ is meromorphic on $\mathbb{C}$.
+
+This is Theorem 1.4 of \cite{garoufalidis-wheeler-modular}, which asserts it for parameters off a closed set with empty interior; here the exceptional set is empty: no parameter is excluded a priori. The degenerate parameters are instead handled by the hypotheses. Items 1 and 3 assume that $U$ and $V$ are invertible, and item 4 excludes resonant $\tau$, which is every $\tau$ when one of $\alpha_i$, $\beta_i$, $\alpha_i - \beta_j$, $\alpha_i - \alpha_j$, $\beta_i - \beta_j$ ($i \ne j$) is an integer; for such parameters item 4 is empty. Item 3 is the consequence of items 1 and 2 drawn in the source. Item 4 departs from Definition 1.1 of the source in one respect: with parameters, the cocycle also has poles in $\tau$, at the resonant values, so these are excluded. For $\gamma$ with lower row $(0, -1)$ the locus in item 4 is empty, since $|t| < 1$ and $|t^{-1}| < 1$ cannot both hold. The analysis takes place over $\mathbb{C}$ with $|q| < 1$. Item 4 compares $F$ with $\Omega_{U,\gamma}$ only for $\operatorname{Im}\tau > 0$. A companion result shows that for $\operatorname{Im}\tau < 0$ the same continuation is the cocycle of the solutions evaluated at $|q| > 1$ by the conventions $(x; q^{-1})_\infty = 1/(qx; q)_\infty$, with weights $(0, -1, \ldots, -1)$; it is not stated here.

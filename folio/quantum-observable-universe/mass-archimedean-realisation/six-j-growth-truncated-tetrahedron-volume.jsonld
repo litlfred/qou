@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-six-j-growth-truncated-tetrahedron-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:six-j-growth-truncated-tetrahedron-volume",
+  "kind": "proposition",
+  "title": "Costantino's theorem: the growth of quantum $6j$-symbols of hyperbolic type is twice the volume of a truncated tetrahedron",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-six-j-growth-truncated-tetrahedron-volume"
+  ],
+  "cites": [
+    "references/costantino2007"
+  ],
+  "tags": [
+    "quantum-6j-symbol",
+    "truncated-tetrahedron",
+    "hyperbolic-volume",
+    "schlafli-formula",
+    "lobachevsky-function",
+    "volume-conjecture"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
+  "text": "six-j-growth-truncated-tetrahedron-volume.md",
+  "provenance": "authored"
+}

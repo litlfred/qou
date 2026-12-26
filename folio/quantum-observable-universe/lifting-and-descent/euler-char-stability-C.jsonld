@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-euler-char-stability",
     "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
   ],
+  "leanRef": "qou:MathlibExt.FibreEulerTower.euler_two_sphere_tower",
   "text": "euler-char-stability-C.md",
   "provenance": "authored"
 }

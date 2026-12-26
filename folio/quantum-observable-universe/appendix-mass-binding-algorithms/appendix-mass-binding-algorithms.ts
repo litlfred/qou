@@ -165,6 +165,8 @@ export default chapter({
         "garoufalidis-wheeler-modularity-on-generators-proof",
         "garoufalidis-wheeler-pochhammer-monodromy",
         "garoufalidis-wheeler-pochhammer-monodromy-proof",
+        "garoufalidis-wheeler-theorem-1-4",
+        "garoufalidis-wheeler-theorem-1-4-proof",
         "fivetwo-level-seven-ladder",
         "fivetwo-level-seven-ladder-proof",
         "fivetwo-three-sevens",

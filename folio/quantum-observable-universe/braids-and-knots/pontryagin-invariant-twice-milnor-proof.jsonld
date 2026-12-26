@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pontryagin-invariant-twice-milnor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pontryagin-invariant-twice-milnor",
+  "kind": "proof",
+  "title": "Proof: Pontryagin's invariant of two three-component links is twice the difference of their Milnor numbers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pontryagin-invariant-twice-milnor"
+  ],
+  "text": "pontryagin-invariant-twice-milnor-proof.md",
+  "provenance": "authored"
+}

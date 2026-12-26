@@ -28,6 +28,8 @@ export default chapter({
         "quantum-dilog-convergence-scope",
         "kashaev-volume-conjecture",
         "volume-conjecture-figure-eight-borromean",
+        "six-j-growth-truncated-tetrahedron-volume",
+        "six-j-growth-truncated-tetrahedron-volume-proof",
         "figure-eight-kashaev-habiro-reading",
         "figure-eight-kashaev-saddle",
         "figure-eight-kashaev-riemann-squeeze",
