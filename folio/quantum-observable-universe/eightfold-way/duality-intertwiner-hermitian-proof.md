@@ -1,0 +1,3 @@
+For item 1, $M^{\mathsf T} A\, \sigma(M) = M^{\mathsf T}(M^{*} A) = (M^{\mathsf T} M^{*}) A = A$ (`invariantForm_of_intertwiner`); only $M^{\mathsf T} M^{*} = 1$ is used, and nothing about $\sigma$ beyond its being a ring map.
+
+For item 2, first $\sigma(d) = \sigma(x) + \sigma(c)\,x$ since $\sigma$ is an involution, so $\sigma(d)\,c = \sigma(x)\,c + \sigma(c)\,c\,x = c\,\sigma(x) + x = d$ (`hilbert90_witness`). Then $(dA)^{\dagger} = \sigma(d)\,A^{\dagger} = \sigma(d)\,c\,A = dA$ (`hermitian_of_hilbert90_witness`). Combining the two gives the statement for every $x$ (`hermitian_representative`).

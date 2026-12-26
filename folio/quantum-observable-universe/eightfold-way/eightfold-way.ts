@@ -111,6 +111,9 @@ export default chapter({
         "obstruction-class-forces-complex-type-proof",
         "obstruction-class-scope",
         "character-extension-obstruction",
+        "mirror-swap-compatibility",
+        "duality-intertwiner-hermitian",
+        "duality-intertwiner-hermitian-proof",
       ],
     }),
 

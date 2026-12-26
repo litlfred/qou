@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mirror-swap-compatibility",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mirror-swap-compatibility",
+  "kind": "remark",
+  "title": "The triple linking number cannot see a mirror followed by a swap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-milnor-triple-number",
+    "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
+  ],
+  "cites": [
+    "references/milnor1957"
+  ],
+  "tags": [
+    "eightfold-way",
+    "holonomy",
+    "borromean",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.MirrorSwapCompatibility.cannot_distinguish_mirror_swap",
+  "text": "mirror-swap-compatibility.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-duality-intertwiner-hermitian",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:duality-intertwiner-hermitian",
+  "kind": "proposition",
+  "title": "A duality intertwiner is an invariant form and rescales to a Hermitian one",
+  "tags": [
+    "eightfold-way",
+    "real-structure",
+    "hermitian-form",
+    "hilbert-90"
+  ],
+  "leanRef": "qou:QOU.Eightfold.invariantForm_of_intertwiner",
+  "text": "duality-intertwiner-hermitian.md",
+  "provenance": "authored"
+}
