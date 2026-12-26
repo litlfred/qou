@@ -44,12 +44,14 @@ variable {q z : K} {s : A}
 theorem trace_Pp (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
     τ (Pp q s) = (q + q⁻¹)⁻¹ * (z + q⁻¹) := by
   unfold Pp
+  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_add, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- Trace of the `(−q⁻¹)`-line projector. -/
 theorem trace_Pm (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
     τ (Pm q s) = (q + q⁻¹)⁻¹ * (q - z) := by
   unfold Pm
+  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_sub, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- **Convention D weighs the lines `[3]_q : 1`.** -/

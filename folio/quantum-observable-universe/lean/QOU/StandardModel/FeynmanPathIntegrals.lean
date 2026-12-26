@@ -241,7 +241,7 @@ theorem speed_diverges_at_one (ε : ℝ) (hε : 0 < ε) :
   have : (q - 1) * (ε + 1) < 1 := by
     calc (q - 1) * (ε + 1) < (1 / (ε + 1)) * (ε + 1) := by
             apply mul_lt_mul_of_pos_right hq_lt hε1
-      _ = 1 := by field_simp
+      _ = 1 := one_div_mul_cancel hε1.ne'
   linarith [mul_comm ε (q - 1)]
 
 /-- At q = 1, the Hecke quadratic relation T² - (q-q⁻¹)T - 1 = 0
