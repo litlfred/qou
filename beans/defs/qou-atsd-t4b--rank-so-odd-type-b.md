@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-atomicity
 created_at: 2026-12-25T18:30:00Z
-updated_at: 2026-12-26T13:45:00Z
+updated_at: 2026-12-26T15:40:00Z
 parent: qou-atsd
 ---
 
@@ -35,6 +35,6 @@ every x has (ad x)^2 = 0, so every Engel subalgebra is all of sl2 and LieAlgebra
 torus of SL2 has dimension 1. So RankGroupEqRankLie with this datum is false for SL2 over every field of char 2
 with |K| >= 3.
 Dec 26: char-2 counterexample in Lean, branch claude/t4-char-two (RankGroupLieCharTwo.lean,
-not_rankGroupEqRankLie_sl_charTwo, needs |K| >= 3). Needs a base-ring field exception (owner card) before a PR.
+not_rankGroupEqRankLie_sl_charTwo, needs |K| >= 3). Restated over F4 (no field exception); merged in #19961 Dec 26. #19875 merged Dec 26.
 Docstring of AtomicityGroupRank corrected in #19875 (not a general theorem; G_a, char 2).
 Open: non-split forms.
