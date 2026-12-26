@@ -138,6 +138,11 @@
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] onHw_simple / onHw_disjoint: every onHw-stable submodule of hw is ⊥ or ⊤ (simplicity and Schur)."
   },
+  "BraidKnotOctonion/MixedTensor/Surjective.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4yJKAEtXukft4X3EXNWRWD (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4yJKAEtXukft4X3EXNWRWD, Carl, 2026-12-26: field-bound by statement] act_surjective is the highest-weight / semisimplicity surjectivity over a field, like its siblings Density and Simple; a ring port goes through Nakayama with this residue-field form (com_le_gen over R/I a field) as input, so the field section stays."
+  },
   "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
    "field-class": 1,
    "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
