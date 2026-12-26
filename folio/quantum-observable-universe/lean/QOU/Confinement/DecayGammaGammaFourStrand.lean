@@ -56,7 +56,8 @@ equal (positive words: `NucleonWeightSpaceTraces.trace_word_eq`; every element:
 ## What is NOT proved
 
 That the decay's energy IS any of these round trips, which label is `n ↔ p`, or the MeV scale.
-Base ring (§7c): generic `[Field K]`; an ordered field only for `qbeta_sector_neg`. No `ℝ`,
+Base ring (§7c): generic `[CommRing K]` with `q⁻¹ = Ring.inverse q` and unit hypotheses (over a
+field: nonzero); an ordered commutative ring only for `qbeta_sector_neg`. No `ℝ`,
 no `sorry`, no axiom, no class.
 
 -- Ref: [humphreys1990] §7.4 (Hecke algebra, generic q)
@@ -76,45 +77,49 @@ namespace F
 export QOU.QuarkState.FlavourDoubletFour (s1 s2 s3 s1i s2i s3i Lu Ld PL eS fS Ja Jb eJ eS_eq fS_eq D_ne' D_ne'' J4_gg_vertex)
 end F
 
-/-- Entrywise check of a `3 × 3` matrix identity over a field. -/
+set_option hygiene false in
+/-- Entrywise check of a `3 × 3` matrix identity over a commutative ring: the inverse relations
+of the unit hypotheses `hq`, `hn`, `hD` go into the context and `grind` closes each entry. -/
 local macro "mat3" : tactic =>
-  `(tactic| ((try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
+  `(tactic| ((try have := Ring.mul_inverse_cancel _ hq) <;>
+    (try have := Ring.mul_inverse_cancel _ hn) <;> (try have := Ring.mul_inverse_cancel _ hD) <;>
+    (try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
       Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
-    fin_cases i <;> fin_cases j <;> (try simp) <;> (try field_simp) <;> (try ring) <;> (try simp)))
+    fin_cases i <;> fin_cases j <;> (try simp) <;> grind))
 
 section Generic
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def hh (q : K) : K := QStep.stepTwo q (Ring.inverse q)
 /-- The photon `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹` in the `(3,1)` of `H₄`
 (`σ₀ ↦ F.s1`, `σ₁ ↦ F.s2`). -/
-def photonM (q a0 a1 a2 : K) : Matrix (Fin 3) (Fin 3) K :=
+noncomputable def photonM (q a0 a1 a2 : K) : Matrix (Fin 3) (Fin 3) K :=
   1 + a0 • F.s1 q + a1 • F.s2 q + a2 • (F.s1 q * F.s2i q)
 
 /-- The chiral vertex `V = σ₀σ₁⁻¹`. -/
-def V (q : K) : Matrix (Fin 3) (Fin 3) K := F.s1 q * F.s2i q
+noncomputable def V (q : K) : Matrix (Fin 3) (Fin 3) K := F.s1 q * F.s2i q
 
 /-- Normal-form coordinates of `γ(a)γ(b)` on `σ₁, L₋, L₊, e⁻` (the canonical-chart
 pair product, `pairNFChiral_eq`, at `h = q − q⁻¹`). -/
-def nf2 (q a0 a1 a2 b0 b1 b2 : K) : K := a1 + b1 + hh q * a1 * b1 + a0 * b2 - hh q * (a2 * b2)
-def nf3 (q a0 a1 a2 b0 b1 b2 : K) : K := a1 * b0 + a2 * b2 - hh q * (a1 * b2)
-def nf4 (q a0 a1 a2 b0 b1 b2 : K) : K :=
+noncomputable def nf2 (q a0 a1 a2 b0 b1 b2 : K) : K := a1 + b1 + hh q * a1 * b1 + a0 * b2 - hh q * (a2 * b2)
+noncomputable def nf3 (q a0 a1 a2 b0 b1 b2 : K) : K := a1 * b0 + a2 * b2 - hh q * (a1 * b2)
+noncomputable def nf4 (q a0 a1 a2 b0 b1 b2 : K) : K :=
   a2 + b2 + a0 * b1 + hh q * (a0 * b2) - hh q ^ 2 * (a2 * b2)
 def nf5 (q a0 a1 a2 b0 b1 b2 : K) : K := a2 * b0 + a1 * b2
 
 /-- The coordinates are those of the canonical γγ normal form. -/
 theorem nf_eq_pairNFChiral (q a0 a1 a2 b0 b1 b2 : K) :
-    pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2 2 = nf2 q a0 a1 a2 b0 b1 b2 ∧
-    pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2 3 = nf3 q a0 a1 a2 b0 b1 b2 ∧
-    pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2 4 = nf4 q a0 a1 a2 b0 b1 b2 ∧
-    pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2 5 = nf5 q a0 a1 a2 b0 b1 b2 := by
+    pairNFChiral (q - Ring.inverse q) a0 a1 a2 b0 b1 b2 2 = nf2 q a0 a1 a2 b0 b1 b2 ∧
+    pairNFChiral (q - Ring.inverse q) a0 a1 a2 b0 b1 b2 3 = nf3 q a0 a1 a2 b0 b1 b2 ∧
+    pairNFChiral (q - Ring.inverse q) a0 a1 a2 b0 b1 b2 4 = nf4 q a0 a1 a2 b0 b1 b2 ∧
+    pairNFChiral (q - Ring.inverse q) a0 a1 a2 b0 b1 b2 5 = nf5 q a0 a1 a2 b0 b1 b2 := by
   rw [pairNFChiral_eq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [nf2, nf3, nf4, nf5, hh]
 
 /-- The label-A flip coefficient of the γγ pair. -/
-def flipCoeff (q a0 a1 a2 b0 b1 b2 : K) : K :=
+noncomputable def flipCoeff (q a0 a1 a2 b0 b1 b2 : K) : K :=
   nf2 q a0 a1 a2 b0 b1 b2 + q * (nf3 q a0 a1 a2 b0 b1 b2 + nf4 q a0 a1 a2 b0 b1 b2)
     + q ^ 2 * nf5 q a0 a1 a2 b0 b1 b2
 
@@ -122,12 +127,13 @@ def flipCoeff (q a0 a1 a2 b0 b1 b2 : K) : K :=
 def triv (q a0 a1 a2 : K) : K := 1 + q * a0 + q * a1 + a2
 
 /-- At the derived colour weights both trivial characters multiply to `1`. -/
-theorem t_derived {q : K} (hq : q ≠ 0) :
-    triv q 0 0 (q * hh q) * triv q 0 0 (-(q⁻¹ * hh q)) = 1 := by
+theorem t_derived {q : K} (hq : IsUnit q) :
+    triv q 0 0 (q * hh q) * triv q 0 0 (-(Ring.inverse q * hh q)) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold triv hh
-  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
-  linear_combination (-(-q⁻¹ + q)^2) * mul_inv_cancel₀ hq
-variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
+  simp only [QStep.stepTwo]
+  grind
+variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1))
 include hq hn
 
 /-! ### Label A: the six normal-form words -/
@@ -158,20 +164,21 @@ set_option maxHeartbeats 2000000 in
 /-- At the derived colour weights the pair is `V³` (`borromeanV3A_eq_switched_photon_product`,
 here in the `(3,1)` of `H₄`). -/
 theorem pair_eq_V3 :
-    photonM q 0 0 (q * hh q) * photonM q 0 0 (-(q⁻¹ * hh q)) = V q * V q * V q := by
+    photonM q 0 0 (q * hh q) * photonM q 0 0 (-(Ring.inverse q * hh q)) = V q * V q * V q := by
   unfold photonM V F.s1 F.s2i hh; mat3
 
 omit hq hn in
 /-- At the derived colour weights the `e⁻` coordinate vanishes. -/
-theorem nf5_derived : nf5 q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = 0 := by
+theorem nf5_derived : nf5 q 0 0 (q * hh q) 0 0 (-(Ring.inverse q * hh q)) = 0 := by
   simp [nf5]
 
 /-- At the derived colour weights the flip coefficient is `q²h³`. -/
 theorem flipCoeff_derived :
-    flipCoeff q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = q ^ 2 * hh q ^ 3 := by
+    flipCoeff q 0 0 (q * hh q) 0 0 (-(Ring.inverse q * hh q)) = q ^ 2 * hh q ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold flipCoeff nf2 nf3 nf4 nf5 hh
-  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
-  linear_combination (q*(-q⁻¹ + q)^2*(-q⁻¹ + q - 1)*(-q⁻¹ + q + 1)) * mul_inv_cancel₀ hq
+  simp only [QStep.stepTwo]
+  grind
 /-- **The Borromean base flips flavour at order `h³`.** -/
 theorem flip_V3 : F.Lu * (V q * V q * V q) * F.Ld = (q ^ 2 * hh q ^ 3) • F.eS q := by
   rw [← pair_eq_V3 hq hn, flip_pair hq hn, flipCoeff_derived hq hn]
@@ -183,7 +190,7 @@ theorem flip_V3_back : F.Ld * (V q * V q * V q) * F.Lu = (q ^ 2 * hh q ^ 3) • 
 /-- **The round trip through the γγ base**: `(q²h³)²` times the convention-D weight. -/
 theorem roundTrip_V3 :
     Matrix.trace (F.Lu * (V q * V q * V q) * F.Ld * (V q * V q * V q)) =
-      (q ^ 2 * hh q ^ 3) ^ 2 * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) := by
+      (q ^ 2 * hh q ^ 3) ^ 2 * ((q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2) := by
   have hLu : (F.Lu : Matrix (Fin 3) (Fin 3) K) * F.Lu = F.Lu := by unfold F.Lu; mat3
   have hLd : (F.Ld : Matrix (Fin 3) (Fin 3) K) * F.Ld = F.Ld := by unfold F.Ld; mat3
   set W := V q * V q * V q
@@ -196,15 +203,15 @@ theorem roundTrip_V3 :
       _ = Matrix.trace ((F.Lu * W * F.Ld) * (F.Ld * W * F.Lu)) := by simp only [mul_assoc]
   rw [hc, flip_V3 hq hn, flip_V3_back hq hn, smul_mul_smul_comm, Matrix.trace_smul,
     F.eS_eq hq hn, F.fS_eq hq hn]
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three, hh]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^4*(QStep.stepTwo q q⁻¹)^6*(q ^ 2 + 1)⁻¹^2*(q^4
-      + 1)) * (mul_inv_cancel₀ hq)
+  grind
 
 /-! ### The weak vertex on the left line -/
 
 /-- The weak vertex of `σ₀` acts on each flavour line by `q⁻¹`. -/
-theorem weak_left : F.Lu * (F.s1 q - (q - q⁻¹) • F.PL) = q⁻¹ • F.Lu := by
+theorem weak_left : F.Lu * (F.s1 q - (q - Ring.inverse q) • F.PL) = Ring.inverse q • F.Lu := by
   unfold F.Lu F.s1 F.PL; mat3
 
 end Generic
@@ -213,19 +220,19 @@ end Generic
 
 section LabelB
 
-variable {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
-  (hD : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1))
+  (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hq hn hD
 
+set_option maxHeartbeats 2000000 in
 /-- On the `J₄`-line `Ja` (the `H₃` trivial sector) a photon acts by its trivial character. -/
 theorem Ja_photon (a0 a1 a2 : K) : F.Ja q * photonM q a0 a1 a2 = triv q a0 a1 a2 • F.Ja q := by
-  have := F.D_ne' hD; have := F.D_ne'' hD
   unfold F.Ja photonM triv F.s1 F.s2 F.s2i; mat3
 
+set_option maxHeartbeats 2000000 in
 /-- An `H₃` γγ pair alone never flips the `J₄` label. -/
 theorem pair_no_flip_B (a0 a1 a2 b0 b1 b2 : K) :
     F.Ja q * (photonM q a0 a1 a2 * photonM q b0 b1 b2) * F.Jb q = 0 := by
-  have := F.D_ne' hD; have := F.D_ne'' hD
   unfold F.Ja F.Jb photonM F.s1 F.s2 F.s2i; mat3
 
 /-- **The γγ pair through the strand-4 vertex `V₄ = σ₂σ₃⁻¹`, label B.** -/
@@ -248,39 +255,61 @@ end LabelB
 
 section R4
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+/-! Here `/ D` is multiplication by `Ring.inverse D` (division over a field,
+`Ring.inverse_eq_inv'`); `D` need not be a unit. -/
 
 /-- The `T³ = −½` sector is `q⁻²` times the `T³ = +½` sector, for every element. -/
-theorem sector_ratio (q t D : K) (hq : q ≠ 0) :
-    q⁻¹ * t / D = (q ^ 2)⁻¹ * (q * t / D) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-t*q⁻¹*D⁻¹) * (mul_inv_cancel₀ hq)
+theorem sector_ratio (q t D : K) (hq : IsUnit q) :
+    Ring.inverse q * t * Ring.inverse D = Ring.inverse q ^ 2 * (q * t * Ring.inverse D) := by
+  have e := Ring.mul_inverse_cancel q hq
+  grind
 
 /-- Normalised by their own quantum dimensions (`3q`, `3q⁻¹`) the sectors agree. -/
-theorem sector_dimnorm_eq (q t : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    q * t / (3 * q) = q⁻¹ * t / (3 * q⁻¹) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+theorem sector_dimnorm_eq (q t : K) (hq : IsUnit q) (h3 : IsUnit (3 : K)) :
+    q * t * Ring.inverse (3 * q) = Ring.inverse q * t * Ring.inverse (3 * Ring.inverse q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ (h3.mul hq)
+  have e2 := Ring.mul_inverse_cancel _ (h3.mul hq.ringInverse)
+  grind
 
 /-- The full `K`-weighted trace is unchanged by `u ↔ d`. -/
 theorem full_flip_eq (q t D : K) :
-    (q ^ 3 + q * t + q⁻¹ * t + q⁻¹ ^ 3) / D = (q⁻¹ ^ 3 + q⁻¹ * t + q * t + q ^ 3) / D := by
+    (q ^ 3 + q * t + Ring.inverse q * t + Ring.inverse q ^ 3) * Ring.inverse D =
+      (Ring.inverse q ^ 3 + Ring.inverse q * t + q * t + q ^ 3) * Ring.inverse D := by
   ring
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
+omit [IsStrictOrderedRing K] in
+/-- The ring inverse of a positive element is non-negative (positive if it is a unit, `0`
+otherwise). -/
+private theorem inverse_nonneg_of_pos [IsStrictOrderedRing K] {x : K} (hx : 0 < x) :
+    0 ≤ Ring.inverse x := by
+  by_cases hu : IsUnit x
+  · by_contra hneg
+    push_neg at hneg
+    have h := mul_neg_of_pos_of_neg hx hneg
+    rw [Ring.mul_inverse_cancel _ hu] at h
+    exact absurd h (not_lt.mpr zero_le_one)
+  · rw [Ring.inverse_non_unit _ hu]
+
 /-- **Energy conservation with the `T³` sectors as the two nucleons gives `Q_β < 0`.** -/
 theorem qbeta_sector_neg (q t D S me : K) (hq : 1 < q) (hD : 0 < D) (hS : 0 < S)
     (hme : 0 < me) :
-    S * (|q⁻¹ * t / D| - |q * t / D|) - me < 0 := by
+    S * (|Ring.inverse q * t * Ring.inverse D| - |q * t * Ring.inverse D|) - me < 0 := by
   have hq0 : 0 < q := by linarith
-  have hinv : q⁻¹ < q := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  rw [abs_div, abs_div, abs_mul, abs_mul, abs_of_pos hq0, abs_of_pos (inv_pos.mpr hq0),
-    abs_of_pos hD]
-  have hle : q⁻¹ * |t| / D ≤ q * |t| / D :=
-    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hinv.le (abs_nonneg t)) hD.le
+  have ha0 : 0 ≤ Ring.inverse q := inverse_nonneg_of_pos hq0
+  have hb0 : 0 ≤ Ring.inverse D := inverse_nonneg_of_pos hD
+  have hinv : Ring.inverse q ≤ q := by
+    by_cases hu : IsUnit q
+    · have e := Ring.mul_inverse_cancel q hu
+      nlinarith
+    · rw [Ring.inverse_non_unit _ hu]; exact hq0.le
+  rw [abs_mul, abs_mul, abs_mul, abs_mul, abs_of_nonneg ha0, abs_of_pos hq0, abs_of_nonneg hb0]
+  have hle : Ring.inverse q * |t| * Ring.inverse D ≤ q * |t| * Ring.inverse D :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hinv (abs_nonneg t)) hb0
   nlinarith [mul_le_mul_of_nonneg_left (sub_nonpos.2 hle) hS.le]
 
 
@@ -288,7 +317,7 @@ end R4
 
 section ClosedForm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### The closed form these readings share
 
@@ -296,107 +325,40 @@ With `Q_β = |τ(Δ_S)|·E₀`, `τ(Δ_S) = −(h[2]/2)·y₃` (`QBetaChiralityR
 order-zero `E₀ = m_e/(q(q−1))` (posited), every reading is `Q_β/m_e = (q+1)(q²+1)/(2q³)·y₃`.
 All of the open content is in `y₃`. Form A is `y₃ = |q²−2q−1|/(q²+1)`. -/
 
-/-- The common prefactor: `(h[2]/2)/(q(q−1)) = (q+1)(q²+1)/(2q³)`. -/
-theorem prefactor_eq (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
-    (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) = (q + 1) * (q ^ 2 + 1) / (2 * q ^ 3) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹*2⁻¹*(q^6*q⁻¹^4*(q - 1)⁻¹ - q^5*q⁻¹^4
-      + q^5*q⁻¹^3*(q - 1)⁻¹ - q^4*q⁻¹^4 - q^4*q⁻¹^3
-      + q^4*q⁻¹^2*(q - 1)⁻¹ - q^3*q⁻¹^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2
-      + q^3*q⁻¹*(q - 1)⁻¹ - q^2*q⁻¹^4*(q - 1)⁻¹ - q^2*q⁻¹^4 - q^2*q⁻¹^3 - q^2*q⁻¹^2
-      + q^2*(q - 1)⁻¹ - q*q⁻¹^3*(q - 1)⁻¹ - q*q⁻¹^3 - q*q⁻¹^2 - q⁻¹^2*(q - 1)⁻¹
-      - q⁻¹^2)) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^6*2⁻¹*(q + 1)*(q^2 + 1)) * (mul_inv_cancel₀ h1)
+/-- The common prefactor: `(h[2]/2)/(q(q−1)) = (q+1)(q²+1)/(2q³)`, with the inverses ring
+inverses (`2` need not be a unit: both sides carry the factor `2⁻¹`). -/
+theorem prefactor_eq (q : K) (hq : IsUnit q) (h1 : IsUnit (q - 1)) :
+    (q - Ring.inverse q) * (q + Ring.inverse q) * Ring.inverse 2 * Ring.inverse q *
+        Ring.inverse (q - 1) =
+      (q + 1) * (q ^ 2 + 1) * Ring.inverse 2 * Ring.inverse q ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1
+  grind
+
 /-- Label B through the strand-4 vertex (`y₃ = cJ/2`): the closed form. -/
-theorem closedForm_B (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) *
-        ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2) =
-      (q + 1) * (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) / (2 * q ^ 3 * (q ^ 4 + q ^ 2 + 1) ^ 2) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*2⁻¹*(q^2 + 1)^2*(q^4
-      + 1)*(q^6*q⁻¹^4*(q - 1)⁻¹ - q^5*q⁻¹^4 + q^5*q⁻¹^3*(q - 1)⁻¹ - q^4*q⁻¹^4 - q^4*q⁻¹^3
-      + q^4*q⁻¹^2*(q - 1)⁻¹ - q^3*q⁻¹^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2
-      + q^3*q⁻¹*(q - 1)⁻¹ - q^2*q⁻¹^4*(q - 1)⁻¹ - q^2*q⁻¹^4 - q^2*q⁻¹^3 - q^2*q⁻¹^2
-      + q^2*(q - 1)⁻¹ - q*q⁻¹^3*(q - 1)⁻¹ - q*q⁻¹^3 - q*q⁻¹^2 - q⁻¹^2*(q - 1)⁻¹
-      - q⁻¹^2)) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹^2*2⁻¹*(q + 1)*(q^2
-      + 1)^3*(q^4 + 1)) * (mul_inv_cancel₀ h1)
+theorem closedForm_B (q : K) (hq : IsUnit q) (h1 : IsUnit (q - 1))
+    (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    (q - Ring.inverse q) * (q + Ring.inverse q) * Ring.inverse 2 * Ring.inverse q *
+          Ring.inverse (q - 1) *
+        ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2) =
+      (q + 1) * (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * Ring.inverse 2 * Ring.inverse q ^ 3 *
+        Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1
+  grind
+
 /-- Label A through the γγ base `V³` (`y₃ = (q²h³)²·y_D`): the closed form. -/
-theorem closedForm_A_V3 (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) (hn : q ^ 2 + 1 ≠ 0) :
-    (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) *
-        ((q ^ 2 * (q - q⁻¹) ^ 3) ^ 2 * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2)) =
-      (q + 1) * (q ^ 2 - 1) ^ 6 * (q ^ 4 + 1) / (2 * q ^ 5 * (q ^ 2 + 1)) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*2⁻¹*(q^4 + 1)*(q^24*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^23*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 6*q^22*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^22*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^21*q⁻¹^12 - 6*q^21*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^21*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 14*q^20*q⁻¹^12*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^20*q⁻¹^12 - q^20*q⁻¹^11 - 6*q^20*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^20*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^19*q⁻¹^12 + 14*q^19*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^19*q⁻¹^11 - q^19*q⁻¹^10 - 6*q^19*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^19*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 14*q^18*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^18*q⁻¹^12 + 6*q^18*q⁻¹^11 + 14*q^18*q⁻¹^10*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^18*q⁻¹^10 - q^18*q⁻¹^9 - 6*q^18*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^18*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^17*q⁻¹^12 - 14*q^17*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ + 6*q^17*q⁻¹^11 + 6*q^17*q⁻¹^10 + 14*q^17*q⁻¹^9*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^17*q⁻¹^9 - q^17*q⁻¹^8 - 6*q^17*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^17*q⁻¹^5*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 15*q^16*q⁻¹^12 - 15*q^16*q⁻¹^11 - 14*q^16*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^16*q⁻¹^10 + 6*q^16*q⁻¹^9 + 14*q^16*q⁻¹^8*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^16*q⁻¹^8 - q^16*q⁻¹^7 - 6*q^16*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^16*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 20*q^15*q⁻¹^12 - 15*q^15*q⁻¹^11 - 15*q^15*q⁻¹^10 - 14*q^15*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^15*q⁻¹^9 + 6*q^15*q⁻¹^8 + 14*q^15*q⁻¹^7*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^15*q⁻¹^7 - q^15*q⁻¹^6 - 6*q^15*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^15*q⁻¹^3*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 14*q^14*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 20*q^14*q⁻¹^12
-      + 20*q^14*q⁻¹^11 - 15*q^14*q⁻¹^10 - 15*q^14*q⁻¹^9 - 14*q^14*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^14*q⁻¹^8 + 6*q^14*q⁻¹^7 + 14*q^14*q⁻¹^6*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^14*q⁻¹^6 - q^14*q⁻¹^5 - 6*q^14*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^14*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^13*q⁻¹^12 + 14*q^13*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ + 20*q^13*q⁻¹^11
-      + 20*q^13*q⁻¹^10 - 15*q^13*q⁻¹^9 - 15*q^13*q⁻¹^8 - 14*q^13*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^13*q⁻¹^7 + 6*q^13*q⁻¹^6 + 14*q^13*q⁻¹^5*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^13*q⁻¹^5 - q^13*q⁻¹^4 - 6*q^13*q⁻¹^3*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + q^13*q⁻¹*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 14*q^12*q⁻¹^12*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 15*q^12*q⁻¹^12 - 15*q^12*q⁻¹^11 + 14*q^12*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 20*q^12*q⁻¹^10
-      + 20*q^12*q⁻¹^9 - 15*q^12*q⁻¹^8 - 15*q^12*q⁻¹^7 - 14*q^12*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^12*q⁻¹^6 + 6*q^12*q⁻¹^5 + 14*q^12*q⁻¹^4*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^12*q⁻¹^4 - 6*q^12*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + q^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^11*q⁻¹^12 - 14*q^11*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^11*q⁻¹^11 - 15*q^11*q⁻¹^10
-      + 14*q^11*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^11*q⁻¹^9
-      + 20*q^11*q⁻¹^8 - 15*q^11*q⁻¹^7 - 15*q^11*q⁻¹^6 - 14*q^11*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^11*q⁻¹^5 + 6*q^11*q⁻¹^4 + 14*q^11*q⁻¹^3*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 6*q^11*q⁻¹*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^10*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^10*q⁻¹^12 + 6*q^10*q⁻¹^11 - 14*q^10*q⁻¹^10*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - 15*q^10*q⁻¹^10 - 15*q^10*q⁻¹^9 + 14*q^10*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 20*q^10*q⁻¹^8
-      + 20*q^10*q⁻¹^7 - 15*q^10*q⁻¹^6 - 15*q^10*q⁻¹^5 - 14*q^10*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
-      + 6*q^10*q⁻¹^4 + 14*q^10*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^9*q⁻¹^12
-      + 6*q^9*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^9*q⁻¹^11
-      + 6*q^9*q⁻¹^10 - 14*q^9*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^9*q⁻¹^9 - 15*q^9*q⁻¹^8
-      + 14*q^9*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^9*q⁻¹^7
-      + 20*q^9*q⁻¹^6 - 15*q^9*q⁻¹^5 - 15*q^9*q⁻¹^4 - 14*q^9*q⁻¹^3*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^8*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^8*q⁻¹^12 - q^8*q⁻¹^11
-      + 6*q^8*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^8*q⁻¹^10
-      + 6*q^8*q⁻¹^9 - 14*q^8*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^8*q⁻¹^8 - 15*q^8*q⁻¹^7
-      + 14*q^8*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^8*q⁻¹^6
-      + 20*q^8*q⁻¹^5 - 15*q^8*q⁻¹^4 - q^7*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^7*q⁻¹^11 - q^7*q⁻¹^10 + 6*q^7*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^7*q⁻¹^9
-      + 6*q^7*q⁻¹^8 - 14*q^7*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^7*q⁻¹^7 - 15*q^7*q⁻¹^6
-      + 14*q^7*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^7*q⁻¹^5
-      + 20*q^7*q⁻¹^4 - q^6*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹^10 - q^6*q⁻¹^9
-      + 6*q^6*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^6*q⁻¹^8
-      + 6*q^6*q⁻¹^7 - 14*q^6*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^6*q⁻¹^6 - 15*q^6*q⁻¹^5
-      + 20*q^6*q⁻¹^4 - q^5*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^9 - q^5*q⁻¹^8
-      + 6*q^5*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^5*q⁻¹^7
-      + 6*q^5*q⁻¹^6 - 15*q^5*q⁻¹^5 - 15*q^5*q⁻¹^4 - q^4*q⁻¹^8*(q - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^4*q⁻¹^8 - q^4*q⁻¹^7 + 6*q^4*q⁻¹^6
-      + 6*q^4*q⁻¹^5 - 15*q^4*q⁻¹^4 - q^3*q⁻¹^7 - q^3*q⁻¹^6 + 6*q^3*q⁻¹^5
-      + 6*q^3*q⁻¹^4 - q^2*q⁻¹^6 - q^2*q⁻¹^5
-      + 6*q^2*q⁻¹^4 - q*q⁻¹^5 - q*q⁻¹^4 - q⁻¹^4)) * (mul_inv_cancel₀ hq) + (q^9*q⁻¹^14*(q ^ 2
-      + 1)⁻¹*2⁻¹*(q - 1)^6*(q + 1)^7*(q^4 + 1)) * (mul_inv_cancel₀ h1)
-      + (q^9*q⁻¹^14*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹*2⁻¹*(q - 1)^7*(q + 1)^7*(q^4
-      + 1)) * (mul_inv_cancel₀ hn)
+theorem closedForm_A_V3 (q : K) (hq : IsUnit q) (h1 : IsUnit (q - 1))
+    (hn : IsUnit (q ^ 2 + 1)) :
+    (q - Ring.inverse q) * (q + Ring.inverse q) * Ring.inverse 2 * Ring.inverse q *
+          Ring.inverse (q - 1) *
+        ((q ^ 2 * (q - Ring.inverse q) ^ 3) ^ 2 * ((q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2)) =
+      (q + 1) * (q ^ 2 - 1) ^ 6 * (q ^ 4 + 1) * Ring.inverse 2 * Ring.inverse q ^ 5 *
+        Ring.inverse (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have en := Ring.mul_inverse_cancel _ hn
+  grind
 end ClosedForm
 
 end QOU.QuarkState.DecayGammaGammaFourStrand

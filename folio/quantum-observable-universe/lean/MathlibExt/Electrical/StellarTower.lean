@@ -99,7 +99,8 @@ theorem share_le_half (a b : V) (hab : a ≠ b) :
     have := N.nonneg a b; positivity
   · have : (triCount T a b : K) ≠ 0 := by exact_mod_cast h0
     apply le_of_eq
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((N.c a b)*2⁻¹) * (mul_inv_cancel₀ this)
 
 theorem fit (a b : V) (hab : a ≠ b) : share T (N.wRule T) a b ≤ N.c a b := by
   have := N.share_le_half T a b hab
