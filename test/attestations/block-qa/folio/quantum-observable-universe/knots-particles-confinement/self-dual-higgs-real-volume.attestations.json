@@ -82,6 +82,22 @@
         "reviewed_at": "2026-12-07T20:56:34.757Z",
         "reviewed_sha": "8e6d914c30c5d398cdb4e1bb2118123f2b11652e",
         "notes": "Independent re-review at 8e6d914c30. lean.ref figure_eight_self_dual_real_volume bundles figureEightBraidWord_mirror_rotate_eq_flip, laurentBar_jonesFigureEight, laurentBar_jonesTrefoil_ne and the CS half-period step (cs_mod_period_zero_or_half, the proof's ref); the 2CS hypothesis is an antecedent over all cs, p, never assumed for 4_1. The proof names every cited, unformalised input (J_N mirror formula, Mostow-Prasad, CS sign change, Neumann's CS(4_1) = 0, Neumann-Reid trace-field closure). Compiles; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "cca6024ebb5c",
+          "ts": "c75a9ce210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b178cf43c2f2c2bc8fb13bcb85187ccc8497ef18",
+        "severity": "info",
+        "evidence": "figure_eight_self_dual_real_volume bundles the mirror and flip identity of the braid word, bar-invariance of the N = 2 Jones polynomial with the trefoil as non-example, and the half-period step for 2 CS. The proof names the cited inputs that Lean does not check: mirror formula for J_N, Mostow-Prasad rigidity, sign change of CS, Neumann's value CS(4_1) = 0, Neumann-Reid. Changed since the last pass: amphichirality is now written out in the statement and proved as figureEight_amphichiral; it was cited.",
+        "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
       }
     ],
     "proof-statement-integrity": [
