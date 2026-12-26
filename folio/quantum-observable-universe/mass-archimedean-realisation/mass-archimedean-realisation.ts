@@ -828,7 +828,6 @@ export default chapter({
         "mn-classical-parity-blind-table-data",
         "q-character-closes-parity-gap",
         "atomic-mass-gb-nf-interpretation",
-        "curvature-rank-gb-stratification-proof",
         "geometric-invariant-piecewise",
         "frobenius-limits-substrate-cost",
         "content-scaling-dictionary",

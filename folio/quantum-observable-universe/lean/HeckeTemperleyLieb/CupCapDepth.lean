@@ -132,6 +132,14 @@ theorem one_le_curvatureRank (p : B →ₐ[R] H) (s : H →ₗ[R] B) (hs : ∀ h
   obtain ⟨ψ, hψ⟩ := hχ l (by omega)
   simp [term, hψ, map_curvature p s hs]
 
+/-- No element in the image of the section has finite curvature rank: the
+strata `{h | curvatureRank (s h) = ℓ}`, `ℓ` finite, are empty. -/
+theorem curvatureRank_section_ne (p : B →ₐ[R] H) (s : H →ₗ[R] B)
+    (hs : ∀ h, p (s h) = h) (h : H) (ℓ : ℕ) :
+    curvatureRank p s cap y χ (s h) ≠ (ℓ : WithTop ℕ) := by
+  rw [curvatureRank_section cap y χ p s hs]
+  exact (WithTop.coe_ne_top).symm
+
 /-- **A word in normal form has no curvature.** If the section sends `1` to `1` (the empty
 word lifts to the empty word), the curvature rank of `1` is `⊤`, so it equals no natural
 number: in particular it differs from any level read in `ℕ`. -/
