@@ -27,14 +27,15 @@ lemma h1_pos (x : E3) : 0 < h1 x := by unfold h1; positivity
 lemma h1_le_one (x : E3) : h1 x ≤ 1 := inv_le_one_of_one_le₀ (by nlinarith [sq_nonneg (nrm x)])
 
 lemma continuous_h1 : Continuous h1 :=
-  (continuous_const.add (continuous_nrm.pow 2)).inv₀ fun x => by positivity
+  (continuous_const.add (continuous_nrm.fun_pow 2)).inv₀ fun x => by
+    simp only [Pi.add_apply, Pi.pow_apply]; positivity
 
 /-- `∫ (1 + |x|²)⁻² dx < ∞`. -/
 lemma lintegral_weight_lt : ∫⁻ x, ENNReal.ofReal (h1 x ^ 2) < ⊤ := by
   have h0 := integrable_rpow_neg_one_add_norm_sq (E := EuclideanSpace ℝ (Fin 3))
     (μ := volume) (r := 4) (by simp; norm_num)
   have hmp := PiLp.volume_preserving_ofLp (Fin 3)
-  rw [← hmp.lintegral_comp (continuous_h1.pow 2).measurable.ennreal_ofReal]
+  rw [← hmp.lintegral_comp (continuous_h1.fun_pow 2).measurable.ennreal_ofReal]
   refine lt_of_eq_of_lt (lintegral_congr fun x => ?_) h0.2
   have h2 : (1 + ‖x‖ ^ 2) ^ (-(4 : ℝ) / 2) = h1 (WithLp.ofLp x) ^ 2 := by
     rw [show (-(4 : ℝ) / 2) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, zpow_neg]
@@ -112,7 +113,7 @@ lemma exists_ker_h1_le : ∃ K : ℝ≥0∞, K < ⊤ ∧
       have h5 := h1_pos (x - c)
       nlinarith [sq_nonneg (h1 (x - c) - h1 x)]
   refine (lintegral_mono hle).trans ?_
-  rw [lintegral_add_right _ ((hm c).add (by simpa using hm 0)), lintegral_indicator hDm,
+  rw [lintegral_add_right _ ((hm c).fun_add (by simpa using hm 0)), lintegral_indicator hDm,
     lintegral_add_left (hm c), lintegral_sub_right_eq_self (fun x => ENNReal.ofReal (h1 x ^ 2)) c]
   gcongr
   rw [← hDv]
@@ -157,7 +158,7 @@ lemma exists_ker_weight_le : ∃ K : ℝ≥0∞, K < ⊤ ∧
       _ ≤ _ := mul_le_mul_of_nonneg_right a8 a3.le
   refine (lintegral_mono hle).trans ?_
   rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top,
-    lintegral_add_right _ ((continuous_h1.pow 2).measurable.ennreal_ofReal),
+    lintegral_add_right _ ((continuous_h1.fun_pow 2).measurable.ennreal_ofReal),
     lintegral_const_mul' _ _ (by simp)]
   gcongr
   exact h0 c

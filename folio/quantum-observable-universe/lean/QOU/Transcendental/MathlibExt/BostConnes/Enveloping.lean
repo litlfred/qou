@@ -75,7 +75,7 @@ theorem form_add_right (u v v' : H →₀ ℂ) : form φ u (v + v') = form φ u 
   simp only [form, map_add, mul_add, Finsupp.sum_add]
 
 theorem form_zero_right (u : H →₀ ℂ) : form φ u 0 = 0 := by
-  simp only [form, map_zero, mul_zero, Finsupp.sum_zero]
+  simp only [form, map_zero, mul_zero, Finsupp.sum, Finset.sum_const_zero]
 
 theorem form_eq_sum (u v : H →₀ ℂ) : form φ u v =
     ∑ x ∈ u.support, ∑ y ∈ v.support, conj (u x) * v y * φ (star x * y) := by
@@ -347,11 +347,11 @@ abbrev Hil : Type _ := Completion (Pre H)
 /-- The bounded operator of a bounded element. -/
 noncomputable def rep₀ (a : H) (ha : IsBdd a) : Hil H →L[ℂ] Hil H :=
   (Completion.toComplL.comp ((act a).mkContinuousOfExistsBound ha)).extend
-    (Completion.toComplL (𝕜 := ℂ) (E := Pre H)) Completion.denseRange_coe
-    (Completion.isUniformInducing_coe _)
+    (Completion.toComplL : Pre H →L[ℂ] Hil H)
 
 theorem rep₀_coe (a : H) (ha : IsBdd a) (u : Pre H) : rep₀ a ha (u : Hil H) = (act a u : Pre H) :=
-  ContinuousLinearMap.extend_eq _ _ Completion.denseRange_coe (Completion.isUniformInducing_coe _) u
+  ContinuousLinearMap.extend_eq (h_dense := Completion.denseRange_coe)
+    (h_e := Completion.isUniformInducing_coe _) ..
 
 /-- Two bounded operators agree if they agree on `Pre H` up to the form. -/
 theorem ext_hil {S T : Hil H →L[ℂ] Hil H}

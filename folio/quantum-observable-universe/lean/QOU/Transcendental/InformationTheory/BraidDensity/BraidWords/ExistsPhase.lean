@@ -31,8 +31,8 @@ theorem exists_phase {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W
   have hzz : star z * z = 1 := by
     rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq, hz1]; simp
   refine ⟨z, ?_, ?_, hz1⟩
-  · obtain ⟨u1, u2⟩ := unitary.mem_iff.1 hg₀u
-    refine unitary.mem_iff.2 ⟨?_, ?_⟩
+  · obtain ⟨u1, u2⟩ := Unitary.mem_iff.1 hg₀u
+    refine Unitary.mem_iff.2 ⟨?_, ?_⟩
     · rw [star_smul, smul_mul_smul_comm, hzz, u1, one_smul]
     · rw [star_smul, smul_mul_smul_comm, mul_comm, hzz, u2, one_smul]
   · have e : ((z • g₀ : W →L[ℂ] W) : W →ₗ[ℂ] W) = z • (g₀ : W →ₗ[ℂ] W) := rfl

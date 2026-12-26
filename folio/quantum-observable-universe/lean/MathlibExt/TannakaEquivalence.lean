@@ -99,7 +99,6 @@ theorem comul_cf (M : FGComodule R A) (μ : Dual R M.carrier) (m : M.carrier) :
       TensorProduct.lid R (A ⊗[R] A) (μ.rTensor (A ⊗[R] A)
         ((Coalgebra.comul (R := R) (A := A)).lTensor M.carrier t)) := fun t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul m a => simp
   have h2 : ∀ y : (M.carrier ⊗[R] A) ⊗[R] A,
@@ -107,11 +106,9 @@ theorem comul_cf (M : FGComodule R A) (μ : Dual R M.carrier) (m : M.carrier) :
         TensorProduct.lid R (A ⊗[R] A) (μ.rTensor (A ⊗[R] A) (TensorProduct.assoc R _ _ _ y)) :=
     fun y => by
       induction y with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul t a =>
         induction t with
-        | zero => simp
         | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb]
         | tmul m b => simp [TensorProduct.smul_tmul']
   rw [cf, ← LinearMap.comp_assoc, LinearMap.rTensor_comp, LinearMap.comp_apply,
@@ -124,7 +121,6 @@ theorem counit_cf (M : FGComodule R A) (μ : Dual R M.carrier) (m : M.carrier) :
   rw [cf, LinearMap.comp_apply, LinearMap.comp_apply]
   generalize M.coact m = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul m a => simp [mul_comm]
 
@@ -290,7 +286,6 @@ theorem exists_kill {X : C} {n : ℕ} (ψ : Fin n → Dual R (F.obj X)) (t : F.o
           ((LinearMap.proj (R := R) (φ := fun _ : Fin n => Coend F) i).rTensor (Coend F) y) = y :=
       fun y => by
         induction y with
-        | zero => simp
         | add a b ha hb => simp only [map_add, Finset.sum_add_distrib, ha, hb]
         | tmul a b =>
           simp only [LinearMap.rTensor_tmul, ← TensorProduct.sum_tmul, LinearMap.proj_apply,
@@ -302,7 +297,6 @@ theorem exists_kill {X : C} {n : ℕ} (ψ : Fin n → Dual R (F.obj X)) (t : F.o
   obtain ⟨s, rfl⟩ := (Module.Flat.rTensor_exact (Coend F) (LinearMap.exact_subtype_ker_map Ψ) t).1 h1
   clear h1 ht
   induction s with
-  | zero => exact ⟨X, 0, fun i => LinearMap.ext fun x => by simp [hF.map_zero], fun Y q _ => by simp⟩
   | tmul k a =>
     obtain ⟨Z, p, z, hz, hp⟩ := exists_of_forall_coeff_eq_zero hF Finset.univ ψ (x := (k : F.obj X))
       fun i _ => congrFun k.2 i
@@ -433,7 +427,9 @@ theorem compare_essSurj : (compare F).EssSurj where
       have h2 : P ∘ₗ T' = LinearMap.id := LinearMap.ext hP
       have h4 : coact (F := F) X (T' m) = T'.rTensor (Coend F) (M.coact m) := T.comm m
       change M.coact (P (F.map p z)) = (P ∘ₗ F.map p).rTensor (Coend F) (coact Z z)
-      rw [LinearMap.rTensor_comp, LinearMap.comp_apply, ← coact_nat, ← hm, h4,
+      rw [LinearMap.rTensor_comp, LinearMap.comp_apply]
+      rw [← coact_nat (F := F) p z]
+      rw [← hm, h4,
         ← LinearMap.comp_apply (LinearMap.rTensor _ P), ← LinearMap.rTensor_comp, h2,
         LinearMap.rTensor_id, LinearMap.id_apply]
       exact congrArg M.coact (hP m)⟩

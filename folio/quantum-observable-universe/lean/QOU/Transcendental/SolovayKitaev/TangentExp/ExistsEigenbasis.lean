@@ -23,7 +23,7 @@ theorem exists_eigenbasis [CompleteSpace E] {u : E →L[ℂ] E} (hu : u ∈ unit
     ∃ (b : OrthonormalBasis (Fin (Module.finrank ℂ E)) ℂ E) (θ : Fin (Module.finrank ℂ E) → ℝ),
       ∀ i, u (b i) = Complex.exp (Complex.I * θ i) • b i := by
   have : IsStarNormal u :=
-    ⟨by rw [Commute, SemiconjBy, (unitary.mem_iff.1 hu).1, (unitary.mem_iff.1 hu).2]⟩
+    ⟨by rw [Commute, SemiconjBy, (Unitary.mem_iff.1 hu).1, (Unitary.mem_iff.1 hu).2]⟩
   have hfin : (spectrum ℂ u).Finite := by
     refine (Module.End.finite_spectrum u.toLinearMap).subset ?_
     exact AlgHom.spectrum_apply_subset

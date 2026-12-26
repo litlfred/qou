@@ -98,10 +98,14 @@ end FirstOrder
 
 /-- `Σ n aₙ` for `p = Σ aₙ √tⁿ`: the derivative of `p` in `√t` at `√t = 1`. For `p` a polynomial in `t` it is
 `2 p'(1)`. -/
-noncomputable def derivOne : ℤ[T;T⁻¹] →+ ℤ := Finsupp.liftAddHom fun n => AddMonoidHom.mulLeft n
+noncomputable def derivOne : ℤ[T;T⁻¹] →+ ℤ :=
+  (Finsupp.liftAddHom fun n => AddMonoidHom.mulLeft n).comp
+    (AddMonoidAlgebra.coeffAddEquiv (R := ℤ) (M := ℤ)).toAddMonoidHom
 
 theorem derivOne_C_mul_T (a n : ℤ) : derivOne (LaurentPolynomial.C a * T n) = n * a := by
   rw [← single_eq_C_mul_T]
+  change Finsupp.liftAddHom _ (AddMonoidAlgebra.single n a).coeff = _
+  rw [AddMonoidAlgebra.coeff_single]
   exact Finsupp.liftAddHom_apply_single _ _ _
 
 /-- `1 + ε` as a unit of the dual numbers. -/
@@ -299,21 +303,23 @@ theorem existsUnique_jonesW {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sq
   have hD : ofT ((1 - T 1) * (1 - T 3)) = (1 - T 2) * (1 - T 6) := by
     rw [map_mul, map_sub, map_sub, map_one, hT, hT]; norm_num
   have hne : ∀ n : ℤ, n ≠ 0 → (1 - T n : ℤ[T;T⁻¹]) ≠ 0 := fun n hn h0 => by
-    have h1 := congrArg (fun p : ℤ[T;T⁻¹] => p n) (sub_eq_zero.1 h0)
-    change (Finsupp.single (0 : ℤ) (1 : ℤ)) n = (Finsupp.single n (1 : ℤ)) n at h1
-    rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne hn] at h1
-    exact zero_ne_one h1
+    have h1 := congrArg (fun p : ℤ[T;T⁻¹] => p.coeff n) (sub_eq_zero.1 h0)
+    rw [← T_zero] at h1
+    simp only [T_apply] at h1
+    simp [hn.symm] at h1
   have hD0 : ((1 - T 2) * (1 - T 6) : ℤ[T;T⁻¹]) ≠ 0 := mul_ne_zero (hne 2 (by decide)) (hne 6 (by decide))
   have inj : Function.Injective ofT := by
     rw [injective_iff_map_eq_zero]
     intro p hp
     ext n
-    have key : ∀ q : ℤ[T;T⁻¹], ofT q (2 * n) = q n := fun q => by
+    have key : ∀ q : ℤ[T;T⁻¹], (ofT q).coeff (2 * n) = q.coeff n := fun q => by
       induction q using LaurentPolynomial.induction_on' with
-      | add p q hp hq => rw [map_add]; erw [Finsupp.add_apply, Finsupp.add_apply, hp, hq]
+      | add p q hp hq =>
+        rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+          Finsupp.add_apply, hp, hq]
       | C_mul_T k a =>
-        rw [ofT_C_mul_T, ← single_eq_C_mul_T, ← single_eq_C_mul_T]
-        erw [Finsupp.single_apply, Finsupp.single_apply]
+        rw [ofT_C_mul_T, ← single_eq_C_mul_T, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
+          AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
         simp
     rw [← key p, hp]; rfl
   let ν := eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT)
@@ -323,7 +329,8 @@ theorem existsUnique_jonesW {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sq
     rw [laurent_eval_neg_apply]
     by_cases hk : Even k
     · rw [Int.negOnePow_even _ hk]; simp
-    · have : (T n : ℤ[T;T⁻¹]) k = 0 := Finsupp.single_eq_of_ne fun e => hk (e ▸ hn)
+    · have : (T n : ℤ[T;T⁻¹]).coeff k = 0 := by
+        rw [T_apply, if_neg fun (e : n = k) => hk (e ▸ hn)]
       rw [this, mul_zero]
   have hνg : ν g = g := by
     have h1 := congrArg ν hg
@@ -331,7 +338,7 @@ theorem existsUnique_jonesW {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sq
       hνT 6 (by decide), hg] at h1
     exact (mul_left_cancel₀ hD0 h1).symm
   obtain ⟨w, hw⟩ := exists_ofT_eq (p := g) fun n hn => by
-    have h1 := congrArg (fun p : ℤ[T;T⁻¹] => p n) hνg
+    have h1 := congrArg (fun p : ℤ[T;T⁻¹] => p.coeff n) hνg
     simp only [ν, laurent_eval_neg_apply, Int.negOnePow_odd _ (Int.not_even_iff_odd.1 hn)] at h1
     simp at h1; omega
   refine ⟨w, ?_, fun w' hw' => inj (mul_left_cancel₀ hD0 ?_)⟩

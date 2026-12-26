@@ -108,7 +108,6 @@ theorem twist_balancing_iff (θ : IdEnd C) :
   · refine LinearMap.ext fun u => ?_
     obtain ⟨u, rfl⟩ := (F.mu X Y).surjective u
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul x y =>
       have := h x y
@@ -160,7 +159,6 @@ theorem form₂_comm (p : U →ₗ[R] Dual R (Coend F)) (t : U ⊗[R] U) :
     form₂ p (TensorProduct.comm R U U t)
       = form₂ p t ∘ₗ (TensorProduct.comm R (Coend F) (Coend F)).toLinearMap := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, LinearMap.add_comp, ha, hb]
   | tmul h h' =>
     refine TensorProduct.ext (LinearMap.ext₂ fun a b => ?_)
@@ -196,11 +194,9 @@ theorem conv_zero_right' {D : Type*} [AddCommGroup D] [Module R D] [Coalgebra R 
 theorem HopfPairing.form₂_mul (P : HopfPairing F U) (s t : U ⊗[R] U) :
     form₂ P.form (s * t) = conv (form₂ P.form s) (form₂ P.form t) := by
   induction s with
-  | zero => rw [zero_mul, map_zero, conv_zero_left']
   | add a b ha hb => rw [add_mul, map_add, ha, hb, map_add, conv_add_left']
   | tmul g g' =>
     induction t with
-    | zero => rw [mul_zero, map_zero, conv_zero_right']
     | add a b ha hb => rw [mul_add, map_add, ha, hb, map_add, conv_add_right']
     | tmul h h' =>
       refine act₂_injective fun X Y x y => ext_dt fun ψ φ => ?_

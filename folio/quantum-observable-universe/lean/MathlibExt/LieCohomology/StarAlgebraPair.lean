@@ -117,7 +117,7 @@ theorem pairSubst_starUnitaryConj :
   · rintro ⟨v, hv⟩
     exact ⟨v, Unitary.coe_star_mul_self v, Unitary.coe_mul_star_self v, hv⟩
   · rintro ⟨v, h₁, h₂, hv⟩
-    exact ⟨⟨v, unitary.mem_iff.mpr ⟨h₁, h₂⟩⟩, hv⟩
+    exact ⟨⟨v, Unitary.mem_iff.mpr ⟨h₁, h₂⟩⟩, hv⟩
 
 end Pair
 

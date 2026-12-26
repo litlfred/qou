@@ -51,8 +51,8 @@ theorem vec_add_eq {m : ℕ} {a b c : Vec m} : a = b + c ↔ b = a + c :=
 /-- The operator which takes the function at `S` to `(−1)^{ℓ(S)}` times the function at `S + a`. -/
 def weyl (R : Type*) [CommRing R] {m : ℕ} (a : Vec m) (l : Vec m →+ ZMod 2) : Op R (Vec m) where
   toFun f := fun S => sgn R (l (S + a)) * f (S + a)
-  map_add' f g := by ext S; simp [mul_add]
-  map_smul' c f := by ext S; simp [mul_left_comm]
+  map_add' f g := funext fun S => mul_add _ _ _
+  map_smul' c f := funext fun S => mul_left_comm _ _ _
 
 theorem weyl_apply {m : ℕ} (a : Vec m) (l : Vec m →+ ZMod 2) (f : Sp R (Vec m)) (S : Vec m) : weyl R a l f S = sgn R (l (S + a)) * f (S + a) := rfl
 
@@ -339,7 +339,8 @@ theorem cliff_gen (b : Braid m) : ∀ j : Fin (m + 1), ∃ x : ZMod 2,
     intro j
     obtain ⟨a, ha⟩ := hx ((permHom m x)⁻¹ j)
     refine ⟨a, ?_⟩
-    rw [Perm.inv_def, Equiv.apply_symm_apply] at ha
+    have hj : (permHom m x) ((permHom m x)⁻¹ j) = j := (permHom m x).apply_symm_apply j
+    rw [hj] at ha
     have h1 : (cliff hs m x : Op R (Vec m)) * cliff hs m x⁻¹ = 1 := by
       rw [← cliff_mul, mul_inv_cancel, _root_.map_one, Units.val_one]
     have h2 : (cliff hs m x⁻¹ : Op R (Vec m)) * cliff hs m x = 1 := by
@@ -443,7 +444,9 @@ theorem omega_castSucc (i : Fin m) : omega R i.castSucc = padVec (R := R) m (ome
       simp [unitVec, h1, h2]
     · have hh : (k.castSucc = i.castSucc.succ) = (k = i.succ) := by rw [Fin.succ_castSucc, Fin.castSucc_inj]
       simp [unitVec, Pi.single_apply, hh, Fin.init]
-  rw [padVec_apply, omega, omega, weyl_apply, weyl_apply, h0]
+  rw [padVec_apply, omega, omega, weyl_apply]
+  erw [weyl_apply]
+  rw [h0]
   congr 2
   exact Fin.snoc_castSucc (α := fun _ => ZMod 2) _ _ _
 

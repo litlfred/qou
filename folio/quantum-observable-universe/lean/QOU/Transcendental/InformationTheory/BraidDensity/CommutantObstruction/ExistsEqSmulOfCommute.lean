@@ -68,7 +68,7 @@ theorem exists_eq_smul_of_commute {T : W →L[ℂ] W}
       rw [star_sub, star_smul, hPs, star_one, star_ofNat]
     have h2 : ((2 : ℂ) • P - 1) * ((2 : ℂ) • P - 1) = 1 := by
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hPP]; module
-    exact unitary.mem_iff.2 ⟨by rw [hs, h2], by rw [hs, h2]⟩
+    exact Unitary.mem_iff.2 ⟨by rw [hs, h2], by rw [hs, h2]⟩
   obtain ⟨z, hz, hd, hz1⟩ := exists_phase hu
   have hz0 : z ≠ 0 := fun h => by rw [h, norm_zero] at hz1; exact zero_ne_one hz1
   have h1 := hT ⟨z • ((2 : ℂ) • P - 1), star (z • ((2 : ℂ) • P - 1)),

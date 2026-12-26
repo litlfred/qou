@@ -23,7 +23,7 @@ namespace QOU.TripleLinking
 abbrev UQ : Type := unitary ℍ[ℝ]
 
 /-- A quaternion of norm 1 as an element of the group. -/
-noncomputable def toUQ (q : ℍ[ℝ]) (h : ‖q‖ = 1) : UQ := ⟨q, unitary.mem_iff.2 ⟨star_mul_self_of_norm h, mul_star_self_of_norm h⟩⟩
+noncomputable def toUQ (q : ℍ[ℝ]) (h : ‖q‖ = 1) : UQ := ⟨q, Unitary.mem_iff.2 ⟨star_mul_self_of_norm h, mul_star_self_of_norm h⟩⟩
 
 /-- `G` is a unit imaginary quaternion. -/
 structure IsUI (g : ℍ[ℝ]) : Prop where

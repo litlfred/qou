@@ -1,5 +1,8 @@
 import MathlibExt.TiltingSl2.TensorFiltration
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tilting modules of `U_q(sl₂)` are direct summands of sums of tensor powers
 

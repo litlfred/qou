@@ -31,8 +31,8 @@ theorem exists_block {n : ℕ} (c : V) {g : EuclideanSpace ℂ (P B.toData n c) 
   set G : Lev B.toData n := Function.update 1 c g
   have hGc : G c = g := Function.update_self _ _ _
   have hGd : ∀ d, d ≠ c → G d = 1 := fun d hd => Function.update_of_ne hd _ _
-  obtain ⟨u1, u2⟩ := unitary.mem_iff.1 hg
-  refine ⟨unitary.mem_iff.2 ⟨funext fun d => ?_, funext fun d => ?_⟩, fun d => ?_⟩
+  obtain ⟨u1, u2⟩ := Unitary.mem_iff.1 hg
+  refine ⟨Unitary.mem_iff.2 ⟨funext fun d => ?_, funext fun d => ?_⟩, fun d => ?_⟩
   · show star (G d) * G d = 1
     by_cases hd : d = c
     · subst hd; rw [hGc]; exact u1

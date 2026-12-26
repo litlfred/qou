@@ -191,9 +191,10 @@ abbrev Split : Type _ := AdjoinRoot (quadPoly s t)
 
 theorem root_sq : AdjoinRoot.root (quadPoly s t) * AdjoinRoot.root (quadPoly s t) =
     algebraMap K (Split s t) s * AdjoinRoot.root (quadPoly s t) + algebraMap K (Split s t) t := by
-  have h := AdjoinRoot.eval₂_root (quadPoly s t)
-  simp only [quadPoly, eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C] at h
-  rw [← pow_two]
+  have h : AdjoinRoot.mk (quadPoly s t) (quadPoly s t) = 0 := AdjoinRoot.mk_self
+  conv_lhs at h => arg 2; rw [quadPoly]
+  simp only [map_sub, map_add, map_mul, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h
+  rw [← pow_two, AdjoinRoot.algebraMap_eq]
   exact sub_eq_zero.mp h
 
 theorem split_injective : Function.Injective (algebraMap K (Split s t)) := by
@@ -234,8 +235,10 @@ theorem model_eval : ∀ R ∈ (system s t hm P).rules, evalAlg (gen s t) R.rela
     rw [sub_sub_cancel, mul_sub, root_sq, mul_comm (algebraMap K (Split s t) s),
       add_sub_cancel_left, algebraMap_smul, algebraMap_smul] at e
     exact e
-  · simpa [wordElt] using rule_far (AdjoinRoot.root (quadPoly s t))
+  · have e := rule_far (AdjoinRoot.root (quadPoly s t))
       (AdjoinRoot.root (quadPoly s t) - algebraMap K (Split s t) s) a b h
+    simp only [wordElt, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one] at e
+    exact e
   · exact rule_run _ _ x y r h hr
 
 /-- The normal words are linearly independent over `K` in the model. -/
@@ -420,7 +423,7 @@ theorem defining_isGrobnerShirshovBasis_iff [Nontrivial K] (hm : 0 < m) :
   by_contra hc
   have h3 : 3 ≤ m := by omega
   have hli := ((compositionDiamond_tfae (system_lc s t (hm := hm) (P := fun r => r = []))).out
-    0 3 rfl rfl).mp h
+    1 4 rfl rfl).mp h
   exact defining_not_linearIndependent s t h3 hli
 
 /-- **The irreducible words of the defining relations are a basis exactly when `m ≤ 2`.** -/
