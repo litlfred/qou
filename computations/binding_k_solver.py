@@ -644,7 +644,7 @@ def operator_selection_lp_for_K(per_lambda: list) -> dict:
     return {
         **res.to_dict(),
         "channel_lambdas": [r["lambda"] for r in per_lambda],
-        "channel_t_costs": t.tolist(),
+        "channel_t_costs": [str(v) for v in t],
         "interpretation": (
             "PRIMAL: argmin_i (t_i) = -|y_λ · χ_λ(K)| picks the channel "
             "with maximum |y_λ · χ_λ| ⇒ the dominant Wedderburn block "

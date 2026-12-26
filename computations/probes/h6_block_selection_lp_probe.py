@@ -124,7 +124,7 @@ def main() -> int:
     S = sum(t)
 
     print("Can the operator-selection LP pick the unbinding H_6 blocks?\n")
-    print(f"  system {lbl};  {len(lams)} blocks;  sum(t) = {S:.6f}")
+    print(f"  system {lbl};  {len(lams)} blocks;  sum(t) = {float(S):.6f}")
     print("  t_lambda = |y_lambda * chi_lambda(atom)|,  G = diag(t)  "
           "(projectors are orthogonal)\n")
     print("  | target      | # active | == wide set? |")
