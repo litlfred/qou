@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.EightfoldWay (59 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:29Z
-updated_at: 2026-12-26T09:01:00Z
+updated_at: 2026-12-26T10:20:00Z
 parent: qou-qm2d
 ---
 
@@ -24,3 +24,10 @@ Library modules in topic `QOU.EightfoldWay` with no block in the paper: 59 need 
 - No block for Sym2AdjointSpinTwo: restates sym2-adjoint-traceless-spin-two.
 - Open small fix: the authorNote in eightfold-way/u-spin-coleman-glashow.ts says the Lean is over a Field with rational functions; it is over a CommRing and the results are polynomial.
 - Group 14 next: PivotSplitOrder, SplitLeviPointedLine, JointVolumeForm.
+
+## Progress 2026-12-26 10:15Z (same thread, via coordinator)
+
+- Group 13 = PR #19720; group 14 = PR #19726.
+- Group 15 (one remark on PivotSplitOrder) waits on an owner card.
+- The pass over modules the paper cites is finished. DressedMassFromSubstrateSplit needs no block (flavor-dressed-mass-from-substrate-split states it).
+- Next: sorting the ~80 modules the paper never mentions.
