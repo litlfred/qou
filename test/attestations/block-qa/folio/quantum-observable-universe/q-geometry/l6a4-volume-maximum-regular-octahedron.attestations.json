@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/l6a4-volume-maximum-regular-octahedron",
+    "path": "folio/quantum-observable-universe/q-geometry/l6a4-volume-maximum-regular-octahedron"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e39afb412c01",
+          "ts": "c6abc8b6541a",
+          "lean": "d0f00e3d8e0e",
+          "lean_statement": "403c7bbc8b7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8138e82e288ca6f05845e66f3b2edb4f896d63ec",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-whlc, fix-list-core2.md) checked statement against the lean.ref theorem and the narrative proof against the Lean route; found citation numbers, W2 orientation/signed sums and Step 2 route, W3 overclaim (drawn link not shown isotopic to K) and Step 3 route; all fixed and rechecked against the Lean by the fixer."
+      }
+    ]
+  }
+}

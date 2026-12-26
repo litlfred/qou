@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-futer-gueritaud-volume-maximization",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:futer-gueritaud-volume-maximization",
+  "kind": "proposition",
+  "title": "Casson–Rivin volume maximisation: an angle structure is a critical point of the volume exactly when its shapes solve the edge and completeness equations",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-futer-gueritaud-volume-maximization"
+  ],
+  "cites": [
+    "references/futer-gueritaud-angled",
+    "references/rivin1994"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "angle-structures",
+    "casson-rivin",
+    "lobachevsky",
+    "gluing-equations",
+    "ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Angled.volumeMaximization",
+  "text": "futer-gueritaud-volume-maximization.md",
+  "provenance": "authored"
+}

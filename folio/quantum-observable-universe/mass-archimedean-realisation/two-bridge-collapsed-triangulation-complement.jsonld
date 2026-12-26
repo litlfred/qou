@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-bridge-collapsed-triangulation-complement",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-bridge-collapsed-triangulation-complement",
+  "kind": "proposition",
+  "title": "The collapsed octahedral triangulation of a $2$-bridge diagram triangulates the complement of the link drawn by the diagram",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-bridge-collapsed-triangulation-complement"
+  ],
+  "cites": [
+    "references/garoufalidis-yoon-2024"
+  ],
+  "tags": [
+    "two-bridge",
+    "ideal-triangulation",
+    "layered-triangulation",
+    "knot-complement",
+    "pillowcase"
+  ],
+  "leanRef": "qou:QOU.Core.OctahedralGluing.Word.exists_drawn_complement",
+  "text": "two-bridge-collapsed-triangulation-complement.md",
+  "provenance": "authored"
+}

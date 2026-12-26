@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-futer-gueritaud-volume-maximization",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:futer-gueritaud-volume-maximization",
+  "kind": "proof",
+  "title": "Proof: Casson–Rivin volume maximisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-futer-gueritaud-volume-maximization",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron"
+  ],
+  "cites": [
+    "references/futer-gueritaud-angled"
+  ],
+  "text": "futer-gueritaud-volume-maximization-proof.md",
+  "provenance": "authored"
+}
