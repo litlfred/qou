@@ -17,8 +17,12 @@ Archimedean step: T3 log_neg_factor_split
 
 namespace QPochhammer
 
--- `denomPolyLocal` and `partialProductLocal` are in `QOU.Core.QPochhammerDenomLocal`, over a
--- commutative ring and a field.
+-- `denomPolyLocal` is in `QOU.Core.QPochhammerDenomLocal`, over a commutative ring.
+
+/-- Local restatement of the partial product. -/
+-- Ref: [leitner2026] def:q-pochhammer-partial-product
+noncomputable def partialProductLocal (q x : ℝ) (n : ℕ) : ℝ :=
+  (denomPolyLocal q x n)⁻¹
 
 /-! ## Part B primitives — the substrate `q → 1⁺` continuation
 

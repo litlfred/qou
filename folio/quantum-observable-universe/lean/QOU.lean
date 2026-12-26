@@ -2464,8 +2464,6 @@ import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.Core.DevelopedTets
 import QOU.Core.DigitTower
 import QOU.Core.DilogArgumentMaps
-import QOU.Core.DilogCoeff
-import QOU.Core.DilogEulerTailCoeff
 import QOU.Core.DilogPartBSchedule
 import QOU.Core.DilogPentagonAssociator
 import QOU.Core.DiprotonResponseClosedForm
