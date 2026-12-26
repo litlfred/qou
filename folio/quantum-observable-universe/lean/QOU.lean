@@ -1387,6 +1387,7 @@ import MathlibExt.QuantumKoszul.RigidComplex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.VanDenBergh
+import MathlibExt.QuantumPlaneIrreducible
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction

@@ -16,7 +16,8 @@ everything is (`free_or_cutoff`).
 
 A cut-off at degree `k` changes the count by an exact amount: `ħ² · Σ_{n<k} (n + 1) pⁿ = 1 − p^k (1 + k ħ)` (`cutoff_count`).
 
-Irreducibility is a hypothesis here. For the quantum plane it holds when all quantum integers are invertible. No measured value enters.
+Irreducibility is a hypothesis here. For the quantum plane over a field, with `q` not a root of unity, it is proved in
+`MathlibExt.QuantumPlaneIrreducible` (`eq_bot_or_eq_deg`). No measured value enters.
 -/
 
 namespace QOU.MassTheory.MuonDressingDichotomy
