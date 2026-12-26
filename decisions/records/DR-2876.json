@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2876",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
+  "decides": "Open one pull request that removes 113 repeated small proofs?",
+  "statement": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts: 113 Lean files use one general lemma for the uniqueness of an inverse and Mathlib's lemma for the positivity of a factor. No other statement, paper text or predicted value changes.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBHJiVwvkrrBGbW1ry36GPR"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2229",
+      "quote": "Open it, merge when green"
+    }
+  ],
+  "decidedAt": "2026-12-26",
+  "raisedAt": "2026-12-26",
+  "history": [
+    {
+      "at": "2026-12-26",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
+  "createdAt": "2026-12-26",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2229",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ]
+}
