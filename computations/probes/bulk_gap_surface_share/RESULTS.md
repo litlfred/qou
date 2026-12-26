@@ -25,3 +25,48 @@ Outputs `arm-F1.json` (base), `arm-F14.json` (U4). Diagnostic only; nothing wire
 - A side check on the same base: over A 57–270 a flat offset of +19.6 MeV fits the residual almost as well (rms 2.36)
   as the volume-plus-surface pair (1.98). Including A 17–56 separates them (3.84 against 2.47), so the
   volume-plus-surface reading stands.
+
+## Addendum 1: the other 60 % (arms M, UM, X)
+
+| Arm | a_vol | a_surf | Binding | A ≤ 16 | Q_α | Q_β | A^(2/3) residual | Signed ΔB 57–150 / 151–208 / > 208 |
+|---|---|---|---|---|---|---|---|---|
+| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 17.9 % | +2.27 | +21.9 / +23.6 / +26.8 |
+| M (min cap) | 15.098 | 21.464 | 11.43 % | 12.25 % | 111.1 % | 17.9 % | −2.14 | −104 / −160 / −193 |
+| UM (U4 + M) | 14.984 | 22.374 | 14.93 % | 12.25 % | 129.0 % | 17.9 % | −3.03 | −137 / −209 / −254 |
+| X (no octahedral weight) | 14.760 | 15.926 | 2.55 % | 2.08 % | 85.5 % | 17.8 % | +3.30 | −15.4 / −45.8 / −65.3 |
+
+**Predictions:**
+- **PM1 holds:** a_surf +4.48, residual −2.14.
+- **PM2 holds:** light median 12.2 %.
+- **PUM holds:** U4 (−0.89) and M (−4.41) add to −5.30, and UM gives exactly −5.30.
+- **PX1 holds:** +1.04.
+- **PX2 holds:** a_vol −0.58.
+
+**Reading:** the cell-cap rule spans the gap. The geometric-mean-to-min interval is 4.41 wide, and the 2.27 gap sits
+about halfway along it. The octahedral weight already supplies about 1 MeV·A^(2/3) of the surface. Without it the gap
+is 3.30.
+
+## Addendum 2: pooled-port cell cap (arm H, harmonic mean of the vertex caps)
+
+| Arm | a_vol | a_surf | Binding | A ≤ 16 | Q_α | Q_β | A^(2/3) residual | Signed ΔB 57–150 / 151–208 / > 208 |
+|---|---|---|---|---|---|---|---|---|
+| production (C0) | 14.760 | 15.927 | 0.556 % | 1.98 % | 18.4 % | 9.63 % | — | +1.9 / +16.2 / +30.1 |
+| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 17.9 % | +2.27 | +21.9 / +23.6 / +26.8 |
+| **H** | 15.307 | 17.502 | **0.531 %** | 3.07 % | 54.2 % | 17.8 % | +1.75 | **+7.1 / +2.0 / −0.1** |
+
+**Predictions:**
+- **PH1 fails.** The residual is +1.75, inside the geometric-mean-to-min interval but outside the predicted
+  [−1.0, +1.5]. The pooled cap moves only 0.51 of the 4.41 interval.
+- **PH2 fails, in the good direction.** Light nuclei improve, from 4.77 % to 3.07 %.
+- **PH3 holds.** Q_α 54 %.
+
+**Reading:**
+- On the derived stack, the pooled-port cap is the first arm whose binding median beats production's (0.531 % against
+  0.556 %). It does so with no compensating weak Coulomb: the heavy overbinding of production (+16 to +30 MeV) falls
+  to within 7 MeV in every heavy band.
+- It does not fix the decays. Q_α is 54 % against production's 18 %, and Q_β is 17.8 % against 9.6 %. The level is
+  right, but the slope over four nucleons is not, and the symmetry term is still about 1 MeV too soft
+  ((N−Z)²/A residual +0.98).
+- **Status.** The harmonic mean is a Reading (pooled ports), picked knowing it lies inside the interval. It is not
+  derived and must not be wired. The derivation question is now specific: **does the braid/TL port algebra give a
+  cell the pooled budget kP/Σe_i?** If it does, the level problem of the heavy nuclei closes without the weak Coulomb.
