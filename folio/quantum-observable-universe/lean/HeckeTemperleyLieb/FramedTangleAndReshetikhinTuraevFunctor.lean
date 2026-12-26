@@ -1461,7 +1461,7 @@ theorem closedTangleBracket_comp (R : Type u) [CommRing R] (A : Rˣ)
   set f₂ := ((rtKauffmanFunctor R A).map T₂).hom
   change f₂ (f₁ (fun _ => 1)) Fin.elim0 = f₁ (fun _ => 1) Fin.elim0 * f₂ (fun _ => 1) Fin.elim0
   conv_lhs => rw [tensorSpace_zero_eq_smul R (f₁ (fun _ => 1))]
-  rw [map_smul, Pi.smul_apply, smul_eq_mul]
+  erw [map_smul, Pi.smul_apply, smul_eq_mul]
   rfl
 
 /-- **Writhe-Normalized Ambient-Isotopy Link Bracket (`jonesClosedWordBracket`):**

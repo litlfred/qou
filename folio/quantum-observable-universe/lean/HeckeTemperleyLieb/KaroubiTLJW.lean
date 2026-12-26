@@ -387,10 +387,10 @@ noncomputable def fusionBiconeCap : BinaryBicone (jwObj δ (n + 1) hg) (capObj �
   inl := (fusionBicone δ n hg).inl
   inr := (remIsoCap δ n hg).inv ≫ (fusionBicone δ n hg).inr
   inl_fst := (fusionBicone δ n hg).inl_fst
-  inl_snd := by rw [← Category.assoc, (fusionBicone δ n hg).inl_snd, Limits.zero_comp]
-  inr_fst := by rw [Category.assoc, (fusionBicone δ n hg).inr_fst, Limits.comp_zero]
+  inl_snd := by erw [← Category.assoc, (fusionBicone δ n hg).inl_snd, Limits.zero_comp]
+  inr_fst := by erw [Category.assoc, (fusionBicone δ n hg).inr_fst, Limits.comp_zero]
   inr_snd := by
-    rw [Category.assoc, ← Category.assoc (fusionBicone δ n hg).inr,
+    erw [Category.assoc, ← Category.assoc (fusionBicone δ n hg).inr,
       (fusionBicone δ n hg).inr_snd, Category.id_comp, Iso.inv_hom_id]
 
 /-- The transported bicone is a biproduct bicone. -/
