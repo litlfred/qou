@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-oq-su2-star-bialgebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-star-bialgebra",
+  "kind": "proposition",
+  "title": "The real-form star makes O_q(SU(2)) a *-bialgebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-oq-su2-star-bialgebra"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "quantum-su2",
+    "star-structure",
+    "bialgebra",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.star_bialgebra_statement",
+  "text": "oq-su2-star-bialgebra.md",
+  "provenance": "authored"
+}
