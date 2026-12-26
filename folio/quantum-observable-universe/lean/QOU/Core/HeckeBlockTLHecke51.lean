@@ -545,7 +545,10 @@ theorem hA_m5 (q : K) (hq : 1 < q) : hA (-5) q = (-1) / ((q) * (q ^ 4 - q ^ 3 + 
   have m10 : 1 - q ^ 10 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (10:ℕ) ≠ 0); linarith
   rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)])) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity)))]
   simp only [hA]; norm_num
-  field_simp <;> ring
+  simp only [zpow_ofNat]
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ h0
+  have ed : (1 - q ^ 10) * (1 - q ^ 10)⁻¹ = 1 := mul_inv_cancel₀ m10
+  linear_combination (-1) * ed + (-(1 - q ^ 10)⁻¹*q^8 - (1 - q ^ 10)⁻¹*q^6 - (1 - q ^ 10)⁻¹*q^4 - (1 - q ^ 10)⁻¹*q^2 - (1 - q ^ 10)⁻¹) * eu
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -578,7 +581,11 @@ theorem hA'_m5 (q : K) (hq : 1 < q) : hA' (-5) q = (q ^ 9) / ((q ^ 4 - q ^ 3 + q
   have m10 : 1 - q ^ 10 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (10:ℕ) ≠ 0); linarith
   rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity)))]
   simp only [hA']; norm_num
-  field_simp <;> ring
+  simp only [zpow_ofNat]
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ h0
+  have ed : (1 - (q ^ 10)⁻¹) * (1 - (q ^ 10)⁻¹)⁻¹ = 1 :=
+    mul_inv_cancel₀ fun h => n10 (by linear_combination (q ^ 10) * h + mul_inv_cancel₀ (pow_ne_zero 10 h0))
+  linear_combination (q^9) * ed + ((1 - (q ^ 10)⁻¹)⁻¹*q^8*q⁻¹^9 + (1 - (q ^ 10)⁻¹)⁻¹*q^7*q⁻¹^8 - (1 - (q ^ 10)⁻¹)⁻¹*q^7 + (1 - (q ^ 10)⁻¹)⁻¹*q^6*q⁻¹^7 + (1 - (q ^ 10)⁻¹)⁻¹*q^5*q⁻¹^6 - (1 - (q ^ 10)⁻¹)⁻¹*q^5 + (1 - (q ^ 10)⁻¹)⁻¹*q^4*q⁻¹^5 + (1 - (q ^ 10)⁻¹)⁻¹*q^3*q⁻¹^4 - (1 - (q ^ 10)⁻¹)⁻¹*q^3 + (1 - (q ^ 10)⁻¹)⁻¹*q^2*q⁻¹^3 + (1 - (q ^ 10)⁻¹)⁻¹*q*q⁻¹^2 - (1 - (q ^ 10)⁻¹)⁻¹*q + (1 - (q ^ 10)⁻¹)⁻¹*q⁻¹) * eu
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -611,7 +618,11 @@ theorem hA_p5 (q : K) (hq : 1 < q) : hA 5 q = (q ^ 9) / ((q ^ 4 - q ^ 3 + q ^ 2 
   have m10 : 1 - q ^ 10 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (10:ℕ) ≠ 0); linarith
   rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity)))]
   simp only [hA]; norm_num
-  field_simp <;> ring
+  simp only [zpow_ofNat]
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ h0
+  have ed : (1 - (q ^ 10)⁻¹) * (1 - (q ^ 10)⁻¹)⁻¹ = 1 :=
+    mul_inv_cancel₀ fun h => n10 (by linear_combination (q ^ 10) * h + mul_inv_cancel₀ (pow_ne_zero 10 h0))
+  linear_combination (q^9) * ed + ((1 - (q ^ 10)⁻¹)⁻¹*q^8*q⁻¹^9 + (1 - (q ^ 10)⁻¹)⁻¹*q^7*q⁻¹^8 - (1 - (q ^ 10)⁻¹)⁻¹*q^7 + (1 - (q ^ 10)⁻¹)⁻¹*q^6*q⁻¹^7 + (1 - (q ^ 10)⁻¹)⁻¹*q^5*q⁻¹^6 - (1 - (q ^ 10)⁻¹)⁻¹*q^5 + (1 - (q ^ 10)⁻¹)⁻¹*q^4*q⁻¹^5 + (1 - (q ^ 10)⁻¹)⁻¹*q^3*q⁻¹^4 - (1 - (q ^ 10)⁻¹)⁻¹*q^3 + (1 - (q ^ 10)⁻¹)⁻¹*q^2*q⁻¹^3 + (1 - (q ^ 10)⁻¹)⁻¹*q*q⁻¹^2 - (1 - (q ^ 10)⁻¹)⁻¹*q + (1 - (q ^ 10)⁻¹)⁻¹*q⁻¹) * eu
 
 omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
@@ -644,7 +655,10 @@ theorem hA'_p5 (q : K) (hq : 1 < q) : hA' 5 q = (-1) / ((q) * (q ^ 4 - q ^ 3 + q
   have m10 : 1 - q ^ 10 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (10:ℕ) ≠ 0); linarith
   rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)])) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity)))]
   simp only [hA']; norm_num
-  field_simp <;> ring
+  simp only [zpow_ofNat]
+  have eu : q * q⁻¹ = 1 := mul_inv_cancel₀ h0
+  have ed : (1 - q ^ 10) * (1 - q ^ 10)⁻¹ = 1 := mul_inv_cancel₀ m10
+  linear_combination (-1) * ed + (-(1 - q ^ 10)⁻¹*q^8 - (1 - q ^ 10)⁻¹*q^6 - (1 - q ^ 10)⁻¹*q^4 - (1 - q ^ 10)⁻¹*q^2 - (1 - q ^ 10)⁻¹) * eu
 
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
@@ -707,16 +721,36 @@ theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 
   have bm4 : hB (-4) q ≠ 0 := (hB_m4_pos q hq).ne'
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
+  have fa : hB (-5) q * (hB (-5) q)⁻¹ = 1 := mul_inv_cancel₀ bm5
+  have fb : hB (-4) q * (hB (-4) q)⁻¹ = 1 := mul_inv_cancel₀ bm4
+  have fc : hB (-3) q * (hB (-3) q)⁻¹ = 1 := mul_inv_cancel₀ bm3
+  have fd : hB (-2) q * (hB (-2) q)⁻¹ = 1 := mul_inv_cancel₀ bm2
   rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp <;> field_simp
+  congr 1; funext i; fin_cases i <;> simp <;>
+    first
+      | ring1
+      | linear_combination (1) * fa + ((hB (-5) q)*(hB (-5) q)⁻¹) * fb + ((hB (-5) q)*(hB (-4) q)*(hB (-5) q)⁻¹*(hB (-4) q)⁻¹) * fc + ((hB (-5) q)*(hB (-4) q)*(hB (-3) q)*(hB (-5) q)⁻¹*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * fd
+      | linear_combination (1) * fb + ((hB (-4) q)*(hB (-4) q)⁻¹) * fc + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * fd
+      | linear_combination (1) * fc + ((hB (-3) q)*(hB (-3) q)⁻¹) * fd
+      | linear_combination fd
 
 theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
   have bm5 : hB (-5) q ≠ 0 := (hB_m5_pos q hq).ne'
   have bm4 : hB (-4) q ≠ 0 := (hB_m4_pos q hq).ne'
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
+  have fa : hB (-5) q * (hB (-5) q)⁻¹ = 1 := mul_inv_cancel₀ bm5
+  have fb : hB (-4) q * (hB (-4) q)⁻¹ = 1 := mul_inv_cancel₀ bm4
+  have fc : hB (-3) q * (hB (-3) q)⁻¹ = 1 := mul_inv_cancel₀ bm3
+  have fd : hB (-2) q * (hB (-2) q)⁻¹ = 1 := mul_inv_cancel₀ bm2
   rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp <;> field_simp
+  congr 1; funext i; fin_cases i <;> simp <;>
+    first
+      | ring1
+      | linear_combination (1) * fa + ((hB (-5) q)*(hB (-5) q)⁻¹) * fb + ((hB (-5) q)*(hB (-4) q)*(hB (-5) q)⁻¹*(hB (-4) q)⁻¹) * fc + ((hB (-5) q)*(hB (-4) q)*(hB (-3) q)*(hB (-5) q)⁻¹*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * fd
+      | linear_combination (1) * fb + ((hB (-4) q)*(hB (-4) q)⁻¹) * fc + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * fd
+      | linear_combination (1) * fc + ((hB (-3) q)*(hB (-3) q)⁻¹) * fd
+      | linear_combination fd
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(5,1)`, exactly as in `hoefsmit_mpmath.py`. -/
 noncomputable def orth (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K :=

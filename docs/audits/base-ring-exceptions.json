@@ -634,7 +634,6 @@
   },
   "MathlibExt/Electrical/FacetSqrt3Flip.lean": {
    "field-class": 1,
-   "field-tactic": 18,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
@@ -667,7 +666,6 @@
   },
   "MathlibExt/Electrical/KronGroebnerElimination.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (29 errors; first: failed to synthesize HDiv K K ?m.10). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1209,7 +1207,6 @@
   },
   "QOU/Core/HeckeBlockHoefsmitOrth42.lean": {
    "field-class": 1,
-   "field-tactic": 18,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
@@ -1238,7 +1235,6 @@
   },
   "QOU/Core/HeckeBlockTLHecke51.lean": {
    "field-class": 1,
-   "field-tactic": 6,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
