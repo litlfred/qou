@@ -32,6 +32,7 @@
 
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace QOU.QBeta.BarEvenKernelTypeclass
 
@@ -51,15 +52,6 @@ noncomputable def radiusTolerance : ℝ := uSubstrate / 1000000
 -- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 noncomputable def jonesHopfAtQOne : ℝ := -2
 
-/-- Direction-sanity target magnitude (PR #1727 + PR #1786 substrate
-    derivation: `Q_β / [Q_A · cos α_eff] ≈ 0.998` at q_0).
-
-    Comparison-boundary constant: `0.99824` is computed from the measured
-    `Q_β`, so a gate stated against it is a screening check at the
-    comparison with measurement, not a derived invariant of the kernel. -/
--- Ref: [pr1727] https://github.com/litlfred/qou/pull/1727
-noncomputable def directionTarget : ℝ := 0.99824
-
 /-- Direction-sanity threshold (10× order-of-magnitude check). -/
 -- Ref: [pr1850] https://github.com/litlfred/qou/pull/1850
 noncomputable def directionThreshold : ℝ := 10
@@ -68,7 +60,9 @@ noncomputable def directionThreshold : ℝ := 10
 
 /-- **`BarEvenKernel` — the unified formalize-first typeclass.**
 
-    Parametric over the four candidate-specific values:
+    Parametric over the comparison target and four candidate-specific values.
+    The target's substrate value, ≈ 0.998, is computed from the measured `Q_β`, so
+    it is applied in prose and in the probes and is not stored here.
     - `pole`: the candidate's nearest singularity in the u-plane
     - `c2`, `c3`: the candidate's per-rung ladder coefficient functions
     - `magnitude`: the candidate's substrate magnitude |F(q_0)|
@@ -85,7 +79,7 @@ noncomputable def directionThreshold : ℝ := 10
     checked in the same environment. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 class BarEvenKernel
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ) : Prop where
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude : ℝ) : Prop where
   /-- §4(a) radius-of-convergence: candidate's nearest pole is at
       `u_substrate` within the fibre-level tolerance. -/
   pole_at_u_substrate :
@@ -99,7 +93,7 @@ class BarEvenKernel
   /-- §4(d) direction sanity: candidate's substrate magnitude is
       within the 10× threshold of the target. -/
   direction_match :
-    |magnitude - directionTarget| ≤ directionThreshold * directionTarget
+    |magnitude - target| ≤ directionThreshold * target
 
 /-! ## Lifting lemmas — composition with the parametric gate classes -/
 
@@ -114,8 +108,8 @@ class BarEvenKernel
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1889] https://github.com/litlfred/qou/pull/1889
 theorem bar_even_kernel_implies_radius_of_convergence
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
-    [hK : BarEvenKernel pole c2 c3 magnitude] :
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude : ℝ)
+    [hK : BarEvenKernel pole c2 c3 target magnitude] :
     |pole - uSubstrate| ≤ radiusTolerance :=
   hK.pole_at_u_substrate
 
@@ -131,8 +125,8 @@ theorem bar_even_kernel_implies_radius_of_convergence
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1890] https://github.com/litlfred/qou/pull/1890 (Track A)
 def bar_even_kernel_implies_q_one_shadow
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
-    [hK : BarEvenKernel pole c2 c3 magnitude] :
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude : ℝ)
+    [hK : BarEvenKernel pole c2 c3 target magnitude] :
     c2 1 = -1 ∧ c3 1 = jonesHopfAtQOne :=
   ⟨hK.c2_shadow, hK.c3_shadow⟩
 
@@ -147,10 +141,10 @@ def bar_even_kernel_implies_q_one_shadow
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1890] https://github.com/litlfred/qou/pull/1890 (Track B)
 theorem bar_even_kernel_implies_direction_sanity
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
-    [hK : BarEvenKernel pole c2 c3 magnitude] :
-    |magnitude - directionTarget|
-      ≤ directionThreshold * directionTarget :=
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude : ℝ)
+    [hK : BarEvenKernel pole c2 c3 target magnitude] :
+    |magnitude - target|
+      ≤ directionThreshold * target :=
   hK.direction_match
 
 
@@ -173,13 +167,13 @@ theorem bar_even_kernel_implies_direction_sanity
     two `q = 1` shadows. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem barEvenKernel_iff
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ) :
-    BarEvenKernel pole c2 c3 magnitude ↔
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude : ℝ) :
+    BarEvenKernel pole c2 c3 target magnitude ↔
       (|pole - uSubstrate| ≤ radiusTolerance ∧
         c2 1 = -1 ∧
         c3 1 = jonesHopfAtQOne ∧
-        |magnitude - directionTarget|
-          ≤ directionThreshold * directionTarget) :=
+        |magnitude - target|
+          ≤ directionThreshold * target) :=
   ⟨fun h => ⟨h.pole_at_u_substrate, h.c2_shadow, h.c3_shadow,
              h.direction_match⟩,
    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
@@ -195,9 +189,9 @@ theorem barEvenKernel_iff
     per-field in PR #1890's parametric gate classes. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem bar_even_kernel_reject_wrong_c2_shadow
-    (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude a : ℝ)
+    (pole : ℝ) (c2 c3 : ℝ → ℝ) (target magnitude a : ℝ)
     (h_candidate_c2 : c2 1 = a) (h_mismatch : a ≠ -1) :
-    ¬ BarEvenKernel pole c2 c3 magnitude := by
+    ¬ BarEvenKernel pole c2 c3 target magnitude := by
   intro hK
   have h_eq : a = -1 := by
     rw [← h_candidate_c2]
@@ -236,7 +230,7 @@ theorem direction_threshold_positive :
     class is not doing the job. It is reproduced here, at the class. -/
 
 /-- **`BarEvenKernel` accepts at its intended point** — `pole = u_substrate`,
-    `c₂ ≡ -1`, `c₃ ≡ J_Hopf(1) = -2`, `magnitude = directionTarget`.
+    `c₂ ≡ -1`, `c₃ ≡ J_Hopf(1) = -2`, `magnitude = target`, for every non-negative target.
 
     A genuine instance, not a degenerate one: three of the four fields are
     exact equalities or a 1e-6 relative tolerance, and the parameters are the
@@ -252,9 +246,9 @@ theorem direction_threshold_positive :
     `letI := barEvenKernelAtIntendedPoint` and have the dependence visible at
     the use site. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
-noncomputable def barEvenKernelAtIntendedPoint :
+noncomputable def barEvenKernelAtIntendedPoint {target : ℝ} (ht : 0 ≤ target) :
     BarEvenKernel uSubstrate (fun _ => -1) (fun _ => jonesHopfAtQOne)
-      directionTarget where
+      target target where
   pole_at_u_substrate := by
     simp only [sub_self, abs_zero]
     unfold radiusTolerance uSubstrate; norm_num
@@ -262,14 +256,14 @@ noncomputable def barEvenKernelAtIntendedPoint :
   c3_shadow := rfl
   direction_match := by
     simp only [sub_self, abs_zero]
-    unfold directionThreshold directionTarget; norm_num
+    unfold directionThreshold; positivity
 
 /-- The class is inhabited — the statement the three lifting lemmas rest on,
     now available at the class rather than only in an unimported probe. -/
 -- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
-theorem barEvenKernel_nonempty :
+theorem barEvenKernel_nonempty {target : ℝ} (ht : 0 ≤ target) :
     Nonempty (BarEvenKernel uSubstrate (fun _ => -1)
-      (fun _ => jonesHopfAtQOne) directionTarget) :=
-  ⟨barEvenKernelAtIntendedPoint⟩
+      (fun _ => jonesHopfAtQOne) target target) :=
+  ⟨barEvenKernelAtIntendedPoint ht⟩
 
 end QOU.QBeta.BarEvenKernelTypeclass

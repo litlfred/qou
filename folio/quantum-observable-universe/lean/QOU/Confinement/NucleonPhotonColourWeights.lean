@@ -211,9 +211,9 @@ end WeightSpace
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Over an ordered field the whole line `γ(t, −t, 0)` passes reading 3 (convention D,
+/-- Over an ordered commutative ring the whole line `γ(t, −t, 0)` passes reading 3 (convention D,
 `y_(1³) = 0`): reading 3 does not force `φ₀, φ₁`. -/
 theorem reading3_line_nonneg {h q q' : R} (hh : q - q' = h) (hq : q * q' = 1) (t : R) :
     0 ≤ chi3 q (photon h t (-t) 0) ∧ 0 ≤ chi21 h (photon h t (-t) 0) := by

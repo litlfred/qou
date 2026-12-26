@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gravitational-coupling-scale",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gravitational-coupling-scale",
+  "kind": "proposition",
+  "title": "The gravitational coupling is a scale in contact dimension $3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gravity-trace-equation-dim3",
+    "papers/quantum-observable-universe/blocks/def-q-yang-mills-levi"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gravitational-coupling-scale"
+  ],
+  "cites": [
+    "references/jerison-lee1987"
+  ],
+  "tags": [
+    "gravity",
+    "newton-constant",
+    "webster-curvature",
+    "trace-equation",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.GravitySpacetime.CouplingScale.coupling_is_scale",
+  "text": "gravitational-coupling-scale.md",
+  "leanSource": "gravitational-coupling-scale.lean",
+  "provenance": "authored"
+}

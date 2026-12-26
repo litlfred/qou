@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crossing-energy-second-order-discriminators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-energy-second-order-discriminators",
+  "kind": "proposition",
+  "title": "A strange-rung ladder term breaks octet and decuplet relations at second order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting",
+    "papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing",
+    "papers/quantum-observable-universe/blocks/prop-octet-mass-formula-second-order"
+  ],
+  "cites": [
+    "references/gellmann1962",
+    "references/okubo1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "baryon",
+    "mass-formula",
+    "second-order"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator.two_step_baryon_decuplet_and_octet_h_sq_discriminators",
+  "text": "crossing-energy-second-order-discriminators.md",
+  "provenance": "authored"
+}
