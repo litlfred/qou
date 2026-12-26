@@ -74,6 +74,15 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 
+# Jordan curve theorem and Jordan–Schoenflies (Álvaro Begué, Apache-2.0),
+# sorry-free, axioms propext / Classical.choice / Quot.sound only. Required by
+# pinned commit, not copied in. Used by the Radó triangulation proof (bean
+# qou-0nr6); owner ruling 2026-12-26: the Radó proof is carried onto v4.35.
+[[require]]
+name = "schoenflies-lean"
+git = "https://github.com/alonamaloh/schoenflies-lean"
+rev = "05a43d29cde026618777db3d4e4316204ccca237"
+
 # Cross-paper dependency: Gröbner–Shirshov basis engine
 # (provides HeckeGS types for crossing energy / categorical mass)
 [[require]]
