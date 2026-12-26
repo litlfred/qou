@@ -594,8 +594,7 @@
    "field-class": 1
   },
   "MathlibExt/BoundedOrderWronskian.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "MathlibExt/CarrierCrossingQuantisation.lean": {
    "field-class": 1
