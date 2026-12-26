@@ -10,7 +10,7 @@ export default conjecture({
     ref: "qou:QOU.Observations.gravity_spectral_prefactor",
     validation: "not_checked",
   },
-  uses: ["prop:confinement-categorical", "conj:binding-scale-catalan"],
+  uses: ["prop:confinement-categorical", "conj:binding-scale-catalan", "conj:unified-curvature-rank-mass-formula", "def:deep-block-trace-mass", "prop:plancherel-term-7-rescaling"],
   tags: [
     "catalan-constant",
     "borromean-volume",
@@ -19,6 +19,7 @@ export default conjecture({
     "macroscopic-stratum",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-26", body: "The prefactor alpha is defined by the tail identity m^{>=4} = alpha * sum_{k>=4} Phi_k. With m^{>=4} the log of the deep-block trace (def:deep-block-trace-mass), rescaling forces the prefactor to be 1/W_{>=4} and no constant exists for n >= 5 (prop:plancherel-term-7-rescaling), so the statement presupposes another reading of the tail; the corpus states none. The stated value alpha = m_e * 8G is unchanged. Tracked by qou-yy58 and qou-j4cz." },
     {
       kind: "status",
       date: "2026-12-07",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:35:58.635001+00:00",
-  "commitSha": "a64b657fc15df3f575e583b089b82287c98d7da4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T17:08:34.062464+00:00",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "assertions": [
     {
       "name": "sympy_all_seven_lean_theorems_zero_defects",
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 112,
+  "durationMs": 17,
   "computation": "charged-lepton-triad-koide-tau",
   "scriptFile": "charged_lepton_triad_koide_tau_probe.py",
   "scriptHash": "d83278feb147",
@@ -58,12 +58,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -242,5 +243,7 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

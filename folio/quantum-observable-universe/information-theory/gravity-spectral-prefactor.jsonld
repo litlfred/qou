@@ -15,7 +15,10 @@
   "title": "Catalan's $G$ as the universal-residue prefactor of the unified mass formula",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
-    "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan"
+    "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan",
+    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-gravity-spectral-prefactor-sketch"
