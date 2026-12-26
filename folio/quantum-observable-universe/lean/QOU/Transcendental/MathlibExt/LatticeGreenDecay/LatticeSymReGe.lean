@@ -7,6 +7,7 @@ import QOU.Transcendental.MathlibExt.LatticeGreenDecay.LatticeSymEqCos
 import QOU.Transcendental.MathlibExt.LatticeGreenDecay.NormFreqSq
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # `latticeSym_re_ge`

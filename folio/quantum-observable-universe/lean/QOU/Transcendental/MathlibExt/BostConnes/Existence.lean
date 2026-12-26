@@ -72,7 +72,7 @@ theorem smoothSum_add (hβ : 0 < β) (N : ℕ) (h k : Per) :
     smoothSum β N (h + k) = smoothSum β N h + smoothSum β N k := by
   rw [smoothSum, smoothSum, smoothSum, ← (summable_pw_mul (summable_pw_smooth hβ N) h _).tsum_add
     (summable_pw_mul (summable_pw_smooth hβ N) k _)]
-  exact tsum_congr fun m => by rw [add_apply, mul_add]
+  exact tsum_congr fun m => by rw [PerR.add_apply, mul_add]
 
 theorem smoothSum_smul (N : ℕ) (c : ℂ) (h : Per) :
     smoothSum β N (c • h) = c * smoothSum β N h := by

@@ -335,7 +335,7 @@ theorem der_mul {i : ι} {l : H} (hl : l ∈ 𝒜 i) (hl' : l ∈ primitive k H)
   have e2 : mulMap (lin (h.sig i f)) (lin (der l g)) =
       mulMap (lin f) (lin g) ∘ₗ TensorProduct.map (twist χ 𝒜 i) (LinearMap.mulLeft k l) := by
     ext a b; rfl
-  rw [der_apply, mul_apply, h.comul_mul_primitive hl hl', map_add, add_apply, mul_apply, mul_apply,
+  rw [der_apply, mul_apply, h.comul_mul_primitive hl hl', map_add, Convolution.add_apply, mul_apply, mul_apply,
     e1, e2]
   rfl
 
@@ -424,7 +424,7 @@ theorem exp_logId : exp hF (h.logId hF hF0) (h.logId_mem hF hF0) = ident :=
   (exp_log hF _).trans (by rw [aug]; abel)
 
 theorem logId_mem_primitive (x : H) : h.logId hF hF0 x ∈ primitive k H := by
-  rw [h.mem_primitive_iff, ← postcomp_apply, ← postcomp_apply, ← postcomp_apply, ← add_apply]
+  rw [h.mem_primitive_iff, ← postcomp_apply, ← postcomp_apply, ← postcomp_apply, ← Convolution.add_apply]
   congr 1
   simp only [logId, postcomp_log]
   have e : ∀ φ : H →ₐ[k] B, postcomp φ (aug (k := k)) = postcomp φ ident - 1 := fun φ => by

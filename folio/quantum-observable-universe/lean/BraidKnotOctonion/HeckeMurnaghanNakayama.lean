@@ -164,8 +164,7 @@ theorem prod_X_pow (γ : Fin N → ℕ) : ∏ i, (MvPolynomial.X i : MvPolynomia
   rfl
 
 theorem coeff_prod_X_pow (γ β : Fin N → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      (∏ i, (MvPolynomial.X i : MvPolynomial (Fin N) R) ^ γ i) = if γ = β then 1 else 0 := by
+    (∏ i, (MvPolynomial.X i : MvPolynomial (Fin N) R) ^ γ i).coeff (Finsupp.equivFunOnFinite.symm β) = if γ = β then 1 else 0 := by
   rw [prod_X_pow, MvPolynomial.coeff_monomial]
   simp only [EmbeddingLike.apply_eq_iff_eq]
 
@@ -179,8 +178,7 @@ theorem alt_X (α : Fin N → ℕ) : alt (MvPolynomial.X : Fin N → MvPolynomia
 
 /-- The coefficients of alternants at strictly increasing exponents. -/
 theorem coeff_alt (α β : Fin N → ℕ) (hα : StrictMono α) (hβ : StrictMono β) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α) = if α = β then 1 else 0 := by
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α).coeff (Finsupp.equivFunOnFinite.symm β) = if α = β then 1 else 0 := by
   rw [alt_X, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_C_mul, coeff_prod_X_pow]
   have key : ∀ σ : Equiv.Perm (Fin N), (fun i => α (σ.symm i)) = β → α = β ∧ σ = 1 := by
@@ -236,8 +234,7 @@ theorem mul_ramPoly (hab : a * b = 1) (k : ℕ) (x : Fin N → R) :
 
 /-- The coefficient of `x^β` in an alternant vanishes unless the degrees agree. -/
 theorem coeff_alt_of_sum_ne (p β : Fin N → ℕ) (h : ∑ j, p j ≠ ∑ j, β j) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) p) = 0 := by
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) p).coeff (Finsupp.equivFunOnFinite.symm β) = 0 := by
   rw [alt_X, MvPolynomial.coeff_sum]
   refine sum_eq_zero fun σ _ => ?_
   rw [MvPolynomial.coeff_C_mul, coeff_prod_X_pow, if_neg, mul_zero]
@@ -249,8 +246,7 @@ theorem coeff_alt_of_sum_ne (p β : Fin N → ℕ) (h : ∑ j, p j ≠ ∑ j, β
 
 /-- The coefficient of `x^β`, `β` strictly increasing, in the alternant of an increasing vector. -/
 theorem coeff_alt_of_monotone (p β : Fin N → ℕ) (hp : Monotone p) (hβ : StrictMono β) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) p) = if p = β then 1 else 0 := by
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) p).coeff (Finsupp.equivFunOnFinite.symm β) = if p = β then 1 else 0 := by
   by_cases h : Function.Injective p
   · exact coeff_alt p β (hp.strictMono_of_injective h) hβ
   · rw [if_neg (fun e : p = β => h (e.symm ▸ hβ.injective))]
@@ -280,10 +276,9 @@ theorem monotone_of_stripW_ne_zero (α p : Fin N → ℕ) (hα : StrictMono α) 
 /-- **The coefficient of `x^β` in `(q − q⁻¹) q̃_{k+1} a_α` is a product over the rows.** -/
 theorem coeff_ramPoly_mul_alt (hab : a * b = 1) (k : ℕ) (α β : Fin N → ℕ) (hα : StrictMono α)
     (hβ : StrictMono β) (hsum : ∑ j, β j = ∑ j, α j + (k + 1)) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      ((MvPolynomial.C a - MvPolynomial.C b) *
+    ((MvPolynomial.C a - MvPolynomial.C b) *
         ramPoly (MvPolynomial.C a) (MvPolynomial.C b) (k + 1) MvPolynomial.X *
-          alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α) = stripW a b α β := by
+          alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α).coeff (Finsupp.equivFunOnFinite.symm β) = stripW a b α β := by
   set X : Fin N → MvPolynomial (Fin N) R := MvPolynomial.X
   have hG : ∀ m n, stepG (MvPolynomial.C a) (MvPolynomial.C b) m n =
       (MvPolynomial.C (stepG a b m n) : MvPolynomial (Fin N) R) := fun m n => by
@@ -303,13 +298,13 @@ theorem coeff_ramPoly_mul_alt (hab : a * b = 1) (k : ℕ) (α β : Fin N → ℕ
       ← alt_mul_sum X (fun κ => ∏ j, stepG (MvPolynomial.C a) (MvPolynomial.C b) 0 (κ j))
         (fun κ σ => Equiv.prod_comp σ fun j => stepG (MvPolynomial.C a) (MvPolynomial.C b) 0 (κ j))]
     exact sum_congr rfl fun κ _ => by simp only [hG, map_prod]
-  have h2 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β))
+  have h2 := congrArg ((fun p => p.coeff (Finsupp.equivFunOnFinite.symm β)))
     (sum_stepG_alt (MvPolynomial.C a) (MvPolynomial.C b) X α hα B)
   simp only [hG, hW, ← map_prod, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul] at h2
   rw [h1, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_C_mul]
   have h3 : ∑ p ∈ Fintype.piFinset fun _ : Fin N => range (B + 1),
-      stripW a b α p * MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β) (alt X p) =
+      stripW a b α p * (alt X p).coeff (Finsupp.equivFunOnFinite.symm β) =
       stripW a b α β := by
     rw [sum_eq_single β]
     · rw [coeff_alt_of_monotone β β hβ.monotone hβ, if_pos rfl, mul_one]
@@ -437,8 +432,7 @@ def mnWeight (q qi : K) (N : ℕ) (ν ρ : YoungDiagram) : K :=
   if ν.rowLen N = 0 then stripW q qi (expo N ν) (expo N ρ) else 0
 
 theorem coeff_altOf (N : ℕ) (ν ρ : YoungDiagram) (hρ : ρ.rowLen N = 0) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))
-      (altOf (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) ν) = if ν = ρ then 1 else 0 := by
+    (altOf (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) ν).coeff (Finsupp.equivFunOnFinite.symm (expo N ρ)) = if ν = ρ then 1 else 0 := by
   unfold altOf
   split_ifs with h h' h'
   · rw [coeff_alt _ _ (expo_strictMono N ν) (expo_strictMono N ρ), if_pos (by rw [h'])]
@@ -457,8 +451,7 @@ theorem murnaghan_nakayama (n k : ℕ) (y : Hecke K q qi n) (N : ℕ) (ρ : Youn
         character qi hqi hq n ν.2 y * mnWeight q qi N ν.1 ρ := by
   have h := boxSum_cycleExt qi hqi hq (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) n y k 0
   rw [boxSum_walkF_zero, boxSum_walkF_zero, add_zero, mul_sum] at h
-  have h1 := congrArg (fun p => MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))
-    (MvPolynomial.C (q - qi) * p)) h
+  have h1 := congrArg (fun p => (MvPolynomial.C (q - qi) * p).coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))) h
   simp only [MvPolynomial.algebraMap_eq] at h1
   rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sum] at h1
   simp only [MvPolynomial.coeff_C_mul, coeff_altOf N _ ρ hN] at h1
@@ -506,8 +499,7 @@ theorem murnaghan_nakayama_one (k N : ℕ) (ρ : YoungDiagram) (hρ : ρ.cells.c
   have h := boxSum_word qi hqi hq (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K)
     (fun _ => false) (fun _ => true) k 0
   rw [word_true, boxSum_walkF_zero, MvPolynomial.algebraMap_eq, hrun, add_zero] at h
-  have h1 := congrArg (fun p => MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))
-    (MvPolynomial.C (q - qi) * p)) h
+  have h1 := congrArg (fun p => (MvPolynomial.C (q - qi) * p).coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))) h
   simp only at h1
   rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sum] at h1
   simp only [MvPolynomial.coeff_C_mul, coeff_altOf N _ ρ hN] at h1

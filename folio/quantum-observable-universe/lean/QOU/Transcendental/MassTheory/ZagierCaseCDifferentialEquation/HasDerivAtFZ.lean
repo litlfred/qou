@@ -35,7 +35,7 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
     have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
       have := (hasDerivAt_id x).const_mul (cF s t)
       unfold QF
-      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).fun_sub this using 1 <;> try (funext; simp only [id, Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.div_apply, Function.comp_apply]; done)
       simp
     have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
     unfold RF RxF

@@ -16,6 +16,8 @@ Archimedean step: T3 `exists_commutators_of_sum`
 
 namespace QOU.InformationTheory
 
+open scoped commutatorElement
+
 variable {𝓡 : Type*} [NormedRing 𝓡] [NormedAlgebra ℝ 𝓡] [StarRing 𝓡] [CStarRing 𝓡]
   [StarModule ℝ 𝓡] [Nontrivial 𝓡]
 

@@ -44,7 +44,7 @@ def degGeTwo : Ideal (SymmetricAlgebra A M) :=
 
 variable {A M}
 
-@[simp] lemma algebraMapInv_ι (x : M) : algebraMapInv (ι A M x) = (0 : A) := by
+lemma algebraMapInv_ι_eq_zero (x : M) : algebraMapInv (ι A M x) = (0 : A) := by
   simp [algebraMapInv]
 
 @[simp] lemma algebraMapInv_algebraMap (a : A) :

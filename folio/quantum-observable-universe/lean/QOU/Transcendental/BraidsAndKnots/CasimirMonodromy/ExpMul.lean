@@ -25,18 +25,18 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 theorem exp_mul_of_brackets {y u z w : A} (h1 : y * u = u * y + z) (h2 : y * z = z * y + 2 * w)
     (h3 : y * w = w * y) :
-    NormedSpace.exp ℂ y * u = (u + z + w) * NormedSpace.exp ℂ y := by
-  have he : ∀ t : ℝ, HasDerivAt (fun s : ℝ => NormedSpace.exp ℂ ((s : ℂ) • y))
-      (y * NormedSpace.exp ℂ ((t : ℂ) • y)) t := fun t => by
-    simpa using (hasDerivAt_exp_smul_const' (𝕂 := ℂ) y (t : ℂ)).scomp t Complex.ofRealCLM.hasDerivAt
+    NormedSpace.exp y * u = (u + z + w) * NormedSpace.exp y := by
+  have he : ∀ t : ℝ, HasDerivAt (fun s : ℝ => NormedSpace.exp ((s : ℂ) • y))
+      (y * NormedSpace.exp ((t : ℂ) • y)) t := fun t => by
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using (hasDerivAt_exp_smul_const' (𝕂 := ℂ) y (t : ℂ)).scomp t Complex.ofRealCLM.hasDerivAt
   have hp : ∀ t : ℝ, HasDerivAt (fun s : ℝ => u + (s : ℂ) • z + ((s : ℂ) ^ 2) • w)
       (z + (2 * (t : ℂ)) • w) t := fun t => by
     have a1 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt
-    have a2 : HasDerivAt (fun s : ℝ => (s : ℂ) ^ 2) (2 * (t : ℂ)) t := by simpa using a1.pow 2
-    simpa using ((a1.smul_const z).const_add u).add (a2.smul_const w)
+    have a2 : HasDerivAt (fun s : ℝ => (s : ℂ) ^ 2) (2 * (t : ℂ)) t := by simpa using a1.fun_pow 2
+    simpa using ((a1.smul_const z).const_add u).fun_add (a2.smul_const w)
   have h := KZHolonomy.linear_eqOn_of_hasDerivWithinAt (X := fun _ => y) continuousOn_const
-    (W := fun t : ℝ => NormedSpace.exp ℂ ((t : ℂ) • y) * u)
-    (W' := fun t : ℝ => (u + (t : ℂ) • z + ((t : ℂ) ^ 2) • w) * NormedSpace.exp ℂ ((t : ℂ) • y))
+    (W := fun t : ℝ => NormedSpace.exp ((t : ℂ) • y) * u)
+    (W' := fun t : ℝ => (u + (t : ℂ) • z + ((t : ℂ) ^ 2) • w) * NormedSpace.exp ((t : ℂ) • y))
     (fun t _ => (((he t).mul_const u).congr_deriv (mul_assoc _ _ _)).hasDerivWithinAt)
     (fun t _ => (((hp t).mul (he t)).congr_deriv (by
       rw [← mul_assoc, ← mul_assoc, ← add_mul]
@@ -50,7 +50,7 @@ theorem exp_mul_of_brackets {y u z w : A} (h1 : y * u = u * y + z) (h2 : y * z =
 /-- The units `exp(x_ij)`. -/
 noncomputable def expRootUnits {ι : Type*} [DecidableEq ι] {x : ι → ι → A} (hx : GLRelations x) :
     RootUnits x :=
-  have hc : ∀ y : A, NormedSpace.exp ℂ y * NormedSpace.exp ℂ (-y) = 1 := fun y => by
+  have hc : ∀ y : A, NormedSpace.exp y * NormedSpace.exp (-y) = 1 := fun y => by
     rw [← NormedSpace.exp_add_of_commute (Commute.refl y).neg_right, add_neg_cancel,
       NormedSpace.exp_zero]
   have key : ∀ {i j}, i ≠ j → ∀ a b (z : A),
@@ -67,7 +67,7 @@ noncomputable def expRootUnits {ι : Type*} [DecidableEq ι] {x : ι → ι → 
       by_cases ha : a = j <;> by_cases hb : b = i <;>
         simp [ha, hb, mul_sub, sub_mul, h, hij, hij.symm, two_mul] <;> try abel
     · split_ifs <;> simp
-  { E := fun i j => ⟨NormedSpace.exp ℂ (x i j), NormedSpace.exp ℂ (-x i j), hc _, by
+  { E := fun i j => ⟨NormedSpace.exp (x i j), NormedSpace.exp (-x i j), hc _, by
       simpa using hc (-x i j)⟩
     conj := fun {i j} hij a b => by
       obtain ⟨h1, h2, h3⟩ := key hij a b _ rfl
@@ -84,7 +84,7 @@ noncomputable def expRootUnits {ι : Type*} [DecidableEq ι] {x : ι → ι → 
       · congr 1; abel
     carry := fun {i j k l u} h => by
       refine Units.ext ?_
-      show (u : A) * NormedSpace.exp ℂ (x i j) = NormedSpace.exp ℂ (x k l) * u
+      show (u : A) * NormedSpace.exp (x i j) = NormedSpace.exp (x k l) * u
       rw [← Units.mul_inv_eq_iff_eq_mul, ← NormedSpace.exp_units_conj,
         (Units.mul_inv_eq_iff_eq_mul _).2 h] }
 

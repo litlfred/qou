@@ -23,9 +23,8 @@ namespace MathlibExt.BesselAiry
 theorem cosh_mul_le_one {a : ℝ} (ha : 0 ≤ a) : Real.cosh a * (1 - a ^ 2 / 2) ≤ 1 := by
   have hd : ∀ x : ℝ, HasDerivAt (fun x => Real.cosh x * (1 - x ^ 2 / 2))
       (Real.sinh x * (1 - x ^ 2 / 2) - Real.cosh x * x) x := fun x => by
-    have h := (Real.hasDerivAt_cosh x).mul ((((hasDerivAt_id x).pow 2).div_const 2).const_sub 1)
-    convert h using 1
-    simp only [id, Pi.pow_apply]
+    have h := (Real.hasDerivAt_cosh x).fun_mul ((((hasDerivAt_id x).fun_pow 2).div_const 2).const_sub 1)
+    convert h using 1 <;> simp only [id, Pi.pow_apply]
     ring
   have h := antitoneOn_of_deriv_nonpos (convex_Ici 0)
     (fun x _ => (hd x).continuousAt.continuousWithinAt)

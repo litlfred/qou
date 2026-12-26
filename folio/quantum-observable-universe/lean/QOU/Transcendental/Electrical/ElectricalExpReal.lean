@@ -26,17 +26,17 @@ series in a normed algebra. The generators are not assumed to be nilpotent.
 Ref: [lam-pylyavskyy2015] Theorem 4.1. Cited result: arxiv-1103.3475v3#theorem:4.1 -/
 theorem theorem_4_1_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
     {t : 𝕜} (ht : t ≠ 0) {m : ℕ} (hm : 2 ≤ m) {ε : Fin m → A} (h : SerreFamily t ε) :
-    (∀ i (a b : 𝕜), NormedSpace.exp 𝕜 (a • ε i) * NormedSpace.exp 𝕜 (b • ε i)
-        = NormedSpace.exp 𝕜 ((a + b) • ε i)) ∧
+    (∀ i (a b : 𝕜), NormedSpace.exp (a • ε i) * NormedSpace.exp (b • ε i)
+        = NormedSpace.exp ((a + b) • ε i)) ∧
     (∀ i j : Fin m, ((i : ℕ) + 1 < j ∨ (j : ℕ) + 1 < i) → ∀ a b : 𝕜,
-      NormedSpace.exp 𝕜 (a • ε i) * NormedSpace.exp 𝕜 (b • ε j)
-        = NormedSpace.exp 𝕜 (b • ε j) * NormedSpace.exp 𝕜 (a • ε i)) ∧
+      NormedSpace.exp (a • ε i) * NormedSpace.exp (b • ε j)
+        = NormedSpace.exp (b • ε j) * NormedSpace.exp (a • ε i)) ∧
     (∀ i j : Fin m, ((i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) → ∀ a b c : 𝕜,
       a + c + t * a * b * c ≠ 0 →
-      NormedSpace.exp 𝕜 (a • ε i) * NormedSpace.exp 𝕜 (b • ε j) * NormedSpace.exp 𝕜 (c • ε i)
-        = NormedSpace.exp 𝕜 ((b * c / (a + c + t * a * b * c)) • ε j)
-          * NormedSpace.exp 𝕜 ((a + c + t * a * b * c) • ε i)
-          * NormedSpace.exp 𝕜 ((a * b / (a + c + t * a * b * c)) • ε j)) := by
+      NormedSpace.exp (a • ε i) * NormedSpace.exp (b • ε j) * NormedSpace.exp (c • ε i)
+        = NormedSpace.exp ((b * c / (a + c + t * a * b * c)) • ε j)
+          * NormedSpace.exp ((a + c + t * a * b * c) • ε i)
+          * NormedSpace.exp ((a * b / (a + c + t * a * b * c)) • ε j)) := by
   have hnil : ∀ {e f : A}, SerrePair t e f → IsNilpotent e := fun {e f} hp => by
     obtain ⟨n, hn⟩ := exists_nat_gt (‖e * f - f * e‖ / ‖t‖)
     exact ⟨n, pow_eq_zero_of_serrePair hp ((div_lt_iff₀ (norm_pos_iff.mpr ht)).mp hn)⟩
@@ -46,7 +46,7 @@ theorem theorem_4_1_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [Norm
     · exact hnil (h.near i ⟨i + 1, hi⟩ rfl)
     · exact hnil (h.near ⟨i - 1, by omega⟩ i (by simp; omega)).symm
   have hc : ∀ {n : ℕ}, n ≠ 0 → (n : 𝕜) ≠ 0 := fun hn => Nat.cast_ne_zero.mpr hn
-  haveI : IsAddTorsionFree A := ⟨fun n hn x y hxy => by
+  haveI : IsAddTorsionFree A := ⟨fun n hn x y _ hxy => by
     have h1 : (n : 𝕜) • x = (n : 𝕜) • y := by simpa only [Nat.cast_smul_eq_nsmul] using hxy
     simpa only [smul_smul, inv_mul_cancel₀ (hc hn), one_smul] using
       congrArg ((n : 𝕜)⁻¹ • ·) h1⟩
@@ -56,7 +56,7 @@ theorem theorem_4_1_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [Norm
       div_cancel := fun {n} x hn => by
         rw [← Nat.cast_smul_eq_nsmul 𝕜, smul_smul, mul_inv_cancel₀ (hc hn), one_smul] }
   let E : ∀ i, DivPow (ε i) := fun i => DivPow.ofDivisible (hn i).choose_spec
-  have hx : ∀ i (a : 𝕜), NormedSpace.exp 𝕜 (a • ε i) = (E i).exp a := by
+  have hx : ∀ i (a : 𝕜), NormedSpace.exp (a • ε i) = (E i).exp a := by
     intro i a
     have hs : ∀ n : ℕ, ((n.factorial : 𝕜)⁻¹) • (a • ε i) ^ n = a ^ n • (E i).pow n := by
       intro n

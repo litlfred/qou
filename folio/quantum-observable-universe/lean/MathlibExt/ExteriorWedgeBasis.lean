@@ -82,8 +82,8 @@ theorem wedgeBasis_apply [Fintype ι] (b : Module.Basis ι R M) (S : Finset ι) 
 theorem mon_map {A : Type*} [Ring A] (e : ι ↪o κ) (y : κ → A) (S : Finset ι) :
     mon y (S.map e.toEmbedding) = mon (y ∘ e) S := by
   induction S using Finset.induction_on_min with
-  | h0 => simp
-  | step m S hm ih =>
+  | empty => simp
+  | insert m S hm ih =>
     rw [mon_insert _ hm, Finset.map_insert, mon_insert, ih]; · rfl
     intro s hs
     obtain ⟨t, ht, rfl⟩ := Finset.mem_map.1 hs

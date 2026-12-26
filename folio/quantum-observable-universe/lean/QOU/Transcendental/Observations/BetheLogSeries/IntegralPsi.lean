@@ -33,7 +33,7 @@ theorem integral_psi {k ε : ℝ} (hk : 0 < k) (hε0 : 0 ≤ ε) (hε1 : ε < 1)
     have h1 : -1 < y := by linarith [hy.1]
     have h2 : y < 1 := by linarith [hy.2]
     have := (((hasDerivAt_Gs (k * T y)).comp y ((hasDerivAt_T h1 h2).const_mul k))).div_const k
-    convert this using 1
+    convert this using 1 <;> try (funext; simp only [id, Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.div_apply, Function.comp_apply]; done)
     have : 1 - y ^ 2 ≠ 0 := by nlinarith
     (try simp only [psi]); field_simp
   have hcont : ContinuousOn (psi k) (Set.uIcc 0 ε) := by

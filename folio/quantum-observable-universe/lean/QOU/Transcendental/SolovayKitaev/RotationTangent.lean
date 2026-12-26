@@ -2,6 +2,7 @@ import QOU.Transcendental.SolovayKitaev.TangentSpace
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.Algebra.Star.Unitary
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 
 /-!
 # A rotation of infinite order generates a dense set of rotations
@@ -66,15 +67,17 @@ theorem mem_tangentSpace_of_rotation {𝓡 : Type*} [NormedRing 𝓡] [NormedAlg
       { toFun := fun φ => F φ.toAdd, map_one' := hF0, map_mul' := fun a b => hF _ _ }
     exact map_zpow f (Multiplicative.ofAdd φ) n
   have hall : ∀ φ, F φ ∈ K := by
-    rcases AddSubgroup.dense_or_cyclic S with hd | ⟨a, ha⟩
+    rcases AddSubgroup.dense_or_isCyclic S with hd | hcyc
     · intro φ
       have hcl : IsClosed (S : Set ℝ) := hK.preimage hFc
       have : φ ∈ closure (S : Set ℝ) := hd φ
       rwa [hcl.closure_eq] at this
     · exfalso
-      rw [ha, AddSubgroup.mem_closure_singleton] at hSθ hSπ
-      obtain ⟨m, hm⟩ := hSθ
-      obtain ⟨n, hn⟩ := hSπ
+      obtain ⟨⟨a, _haS⟩, hga⟩ := hcyc.exists_generator
+      obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.1 (hga ⟨_, hSθ⟩)
+      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 (hga ⟨_, hSπ⟩)
+      replace hm : m • a = θ := by simpa using congrArg Subtype.val hm
+      replace hn : n • a = 2 * Real.pi := by simpa using congrArg Subtype.val hn
       have hn0 : n ≠ 0 := by
         rintro rfl
         rw [zero_smul] at hn
@@ -101,7 +104,7 @@ theorem mem_tangentSpace_of_rotation {𝓡 : Type*} [NormedRing 𝓡] [NormedAlg
     · have h1 := Real.sin_lt hy
       rw [abs_of_nonpos (by linarith)]
       rcases le_or_gt y 1 with h | h
-      · have := Real.sin_gt_sub_cube hy h
+      · have := Real.sin_gt_sub_cube hy
         nlinarith [sq_nonneg y, mul_nonneg (sq_nonneg y) (sub_nonneg.2 h)]
       · nlinarith [Real.neg_one_le_sin y]
   have hsin : |Real.sin t - t| ≤ 2 * t ^ 2 := by

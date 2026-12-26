@@ -157,7 +157,7 @@ theorem ofResidue_eq_sum_shift {N : ℕ} (hN : 0 < N) (g : ZMod N → ℂ) :
     (1 : DirichletCharacter ℂ (N / d)) z * g ((d : ZMod N) * ((z.val : ℕ) : ZMod N))
   refine ⟨k, fun d z hz => by simp only [k, MulChar.map_nonunit _ hz, zero_mul], ?_⟩
   ext x
-  rw [ofResidue_apply, sum_apply]
+  rw [ofResidue_apply, PerR.sum_apply]
   -- the summand of `d` is `g x` if `d = gcd(x, N)`, and `0` otherwise
   have hterm : ∀ d ∈ N.divisors.attach, shift d.1 (Nat.pos_of_mem_divisors d.2) (ofResidue (N / d.1)
       (Nat.div_pos (Nat.divisor_le d.2) (Nat.pos_of_mem_divisors d.2)) (k d.1)) x =
@@ -219,7 +219,7 @@ theorem scaling_state_unique (hβ0 : 0 < β) (hβ : β ≤ 1) {F' : Per →ₗ[�
     obtain ⟨c, hc⟩ := eq_sum_characters g hg
     have e : ofResidue N hN g = ∑ χ : DirichletCharacter ℂ N, c χ • ofResidue N hN χ := by
       ext x
-      rw [sum_apply, ofResidue_apply, hc]
+      rw [PerR.sum_apply, ofResidue_apply, hc]
       rfl
     rw [e, map_sum, map_sum]
     exact Finset.sum_congr rfl fun χ _ => by rw [map_smul, map_smul, hchar]

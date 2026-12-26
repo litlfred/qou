@@ -48,7 +48,7 @@ theorem integral_eq_trapezoid_sub {f f' f'' : ℝ → ℝ} {a b : ℝ}
       ring
     have hw' : HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
       have := ((hasDerivAt_id x).const_mul (2:ℝ)).const_sub (a + b)
-      convert this using 1
+      convert this using 1 <;> try (funext; simp only [id, Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.div_apply, Function.comp_apply]; done)
       ring
     have := (hw.mul (hf' x hx)).sub (hw'.mul (hf x hx))
     convert this using 1

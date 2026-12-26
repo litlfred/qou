@@ -46,7 +46,9 @@ theorem exists_leading (P : QDiffOp R) (q : R) (J : ℕ → R) (h : P.Annihilate
   set a : ℕ → R[X] := fun i => if hi : i < P.order + 1 then P.coeff ⟨i, hi⟩ else 0 with ha
   obtain ⟨j, hj⟩ := P.nontrivial
   obtain ⟨m, hm, ham, hmax⟩ := exists_last a P.order
-    ⟨j, Nat.lt_succ_iff.1 j.2, by simpa [ha] using hj⟩
+    ⟨j, Nat.lt_succ_iff.1 j.2, by
+      show (if hi : (j : ℕ) < P.order + 1 then P.coeff ⟨j, hi⟩ else 0) ≠ 0
+      rw [dif_pos j.2]; exact hj⟩
   refine ⟨m, hm, a, ham, fun n => ?_⟩
   have h1 : ∑ i ∈ Finset.range (P.order + 1), (a i).eval (q ^ n) * J (n + i) = 0 := by
     rw [Finset.sum_range, ← h n]

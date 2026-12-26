@@ -63,7 +63,7 @@ theorem Unim.sublist {l l' : List M} (h : l'.Sublist l) :
   induction h with
   | slnil => exact fun h => h
   | cons x _ ih => exact fun h => ih (Unim.mono _ inf_le_left h.2)
-  | cons₂ x _ ih => exact fun h => ⟨h.1, ih h.2⟩
+  | cons_cons x _ ih => exact fun h => ⟨h.1, ih h.2⟩
 
 theorem Unim.perm {l l' : List M} (h : l.Perm l') :
     ∀ {C : Submodule Rᵐᵒᵖ (M →ₗ[R] R)}, Unim C l → Unim C l' := by
