@@ -72,6 +72,21 @@
         },
         "reviewed_tree": "79d40dc61f039f31f7788f5f2e9733bd0cfb0a1e",
         "evidence": "mtower_markov_moves (QOU/MassTheory/Backing/MtowerMarkovMoves.lean) takes exactly the proof block's premises (star s = s, s*s = 1 + (q-q^-1)s, Markov rule E_n(a s) = z a with z = q^3/(q^2+1), tower property E_k∘E_n = E_k, x ∈ S_n, N x ≠ 0) and concludes: R_k unchanged for k<n under x↦xs and x↦x(s-h), appended ratios ratioPos = [4]q^-3 and ratioNeg = [4]q^3 (convD_appended shows (1+hz)/z^2 and (1-h zbar)/zbar^2 with zbar = z-h = 1/(q(q^2+1))), ratioPos = massE, R+R- = [4]^2, R±/[4] mutually inverse, equal g-terms for g(t)=g(1/t); (2) two-slot factorisation for any z (stronger than stated); (3) pairSum_regroup, towerConn_cons_one, binding_vacuum_blind, Möbius pair coefficient 1. Edited sentence: massE is defined in ElectronRingMassReading.lean as the framing-corrected [2]^3 q^-6 tau_e = [4]/q^3 (massE_eq), matching 'framing-corrected form [4]_q/q^3'. The parenthetical [4]/(q^3[2]^2) is a remark not proved in this Lean but follows from def:mass-identity (divide by [2]^c, c=2); sympy check: [4]/(q^3[2]^2) - (q^4+1)/(q^4(q^2+1)) = 0, matching the Hopf-link value in mass-identity.md. Minor staleness (non-blocking): MarkovRatio.lean docstrings still call massE 'the electron ring mass', and the .ts authorNote says 'the Lean covers the closed forms only' though the Backing theorem now also proves the moves."
+      },
+      {
+        "field_hash": {
+          "md": "fe431ba693fd",
+          "ts": "6672e12e41d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:38:38.198632Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Lean folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/MtowerMarkovMoves.lean mtower_markov_moves agrees with items (1)-(3) (move/move_neg, convD_appended, convD_closed_forms, two_slot_cumulant, ursell_regrouping); compiled exit 0, axioms propext/Classical.choice/Quot.sound. FAIL on the narrative proof (mtower-markov-moves-proof.md): (a) item (2) is justified by 'Bilinearity of tau and tau(t_1)=z' which omits the step that carries the content, tau(t0 t1) = z tau(t0) = z^2 by the Markov property; (b) item (3) proof covers only the regrouping identity ('expanding u_ij, counting each i in N-1 pairs') and says nothing about identity-slot invariance (towerConn_cons_one), shift-independence of the binding for equal-length towers (binding_vacuum_blind) or the Mobius pair coefficient; (c) the Lean hypotheses tower property E_k o E_n = E_k and N(x) != 0 are used but not listed among the proof's premises (the proof uses E_k = E_k E_n silently)."
       }
     ],
     "proof-substantive": [

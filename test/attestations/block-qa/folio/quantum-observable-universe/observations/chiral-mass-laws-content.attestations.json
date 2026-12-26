@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/chiral-mass-laws-content",
+    "path": "folio/quantum-observable-universe/observations/chiral-mass-laws-content"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ff1445a7ba38",
+          "ts": "a6eeb76bfaab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:39:14.076824Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-4 (md:1-25) = folio/quantum-observable-universe/lean/QOU/EightfoldWay/PionKaonMassLaws.lean: laws_iff (ref; 2 a unit via 2i=1) and laws_free_share; pair_form_iff, pair_even_form (q and q^2+1 units, B = kappaD), pair_split (2(pi+ - pi0) = h(m_u - m_d)); word_mass_refutes (0<p0<=pp, eps>=1, rho>1); addend_eq, share_gt_core, core_gt_shares (t>=2, [3]=t^2-1, [4]=t^3-2t), addend_neg_of_dashen. Hypotheses and conclusions match, Laws structure = the four conjecture laws + strange ratio. Proof explains each part (solve linear system with B=1, D=pp-p0; coefficient comparison; induction-free polynomial inequality). Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
