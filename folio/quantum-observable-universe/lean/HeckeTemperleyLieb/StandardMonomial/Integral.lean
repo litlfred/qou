@@ -69,7 +69,7 @@ theorem minorPoly_map (R : Type*) [CommRing R] (w : Perm (Fin (n + 1)))
 
 theorem coeff_minorPoly (R : Type*) [CommRing R] (w : Perm (Fin (n + 1)))
     (T : List (Finset (Fin (n + 1)))) (m : Fin (n + 1) × Fin (n + 1) →₀ ℕ) :
-    coeff m (minorPoly R w T) = ((coeff m (minorPoly ℤ w T) : ℤ) : R) := by
+    (minorPoly R w T).coeff m = (((minorPoly ℤ w T).coeff m : ℤ) : R) := by
   rw [← minorPoly_map, coeff_map]; rfl
 
 theorem eval_minorPoly {K : Type*} [CommRing K] {b : Fin (n + 1) → Fin (n + 1) → K}
@@ -125,7 +125,7 @@ end Domain
 /-- **The coefficient vectors of the standard products span `ℤ ^ B_w`.** -/
 theorem span_coeff_eq_top {ks : List ℕ} (hk : ∀ k ∈ ks, k ≤ n + 1) (w : Perm (Fin (n + 1))) :
     Submodule.span ℤ (Set.range fun (m : Fin (n + 1) × Fin (n + 1) →₀ ℕ) (S : std w ks) =>
-      coeff m (minorPoly ℤ w S.1)) = ⊤ := by
+      (minorPoly ℤ w S.1).coeff m) = ⊤ := by
   by_contra hne
   obtain ⟨P, hP, hle⟩ := (eq_top_or_exists_le_coatom _).resolve_left hne
   haveI := isSimpleModule_iff_isCoatom.2 hP
@@ -145,10 +145,10 @@ theorem span_coeff_eq_top {ks : List ℕ} (hk : ∀ k ∈ ks, k ≤ n + 1) (w : 
     rw [show w' = w from hw']
     rw [vanish_iff (U := fun T => T)]
     refine MvPolynomial.ext _ _ fun m => ?_
-    rw [coeff_sum, coeff_zero, ← Finset.sum_coe_sort]
-    have h1 := hφ fun S : std w ks => coeff m (minorPoly ℤ w S.1)
-    have h2 : φ (fun S : std w ks => coeff m (minorPoly ℤ w S.1)) = 0 := by
-      have : P.mkQ (fun S : std w ks => coeff m (minorPoly ℤ w S.1)) = 0 := by
+    rw [coeff_sum, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, ← Finset.sum_coe_sort]
+    have h1 := hφ fun S : std w ks => (minorPoly ℤ w S.1).coeff m
+    have h2 : φ (fun S : std w ks => (minorPoly ℤ w S.1).coeff m) = 0 := by
+      have : P.mkQ (fun S : std w ks => (minorPoly ℤ w S.1).coeff m) = 0 := by
         rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
         exact hle (Submodule.subset_span ⟨m, rfl⟩)
       show e _ = 0
@@ -176,16 +176,16 @@ over `ℤ` every product of minors at the generic point of the cell of `w` is `�
 `a T S` is the Kronecker symbol for `T ∈ B_w`. -/
 theorem integral_expansion {ks : List ℕ} (hk : ∀ k ∈ ks, 0 < k ∧ k ≤ n + 1) (w : Perm (Fin (n + 1))) :
     ∃ N : std w ks → (Fin (n + 1) × Fin (n + 1) →₀ ℕ) →₀ ℤ,
-      (∀ S S' : std w ks, (N S).sum (fun m z => z * coeff m (minorPoly ℤ w S'.1)) =
+      (∀ S S' : std w ks, (N S).sum (fun m z => z * (minorPoly ℤ w S'.1).coeff m) =
         if S = S' then 1 else 0) ∧
       ∀ T : List (Finset (Fin (n + 1))), HasShape ks T →
         minorPoly ℤ w T = ∑ S : std w ks,
-          C ((N S).sum fun m z => z * coeff m (minorPoly ℤ w T)) * minorPoly ℤ w S.1 := by
+          C ((N S).sum fun m z => z * (minorPoly ℤ w T).coeff m) * minorPoly ℤ w S.1 := by
   have hk' : ∀ k ∈ ks, k ≤ n + 1 := fun k h => (hk k h).2
   have h1 : ∀ S : std w ks, ∃ N : (Fin (n + 1) × Fin (n + 1) →₀ ℕ) →₀ ℤ, ∀ S' : std w ks,
-      N.sum (fun m z => z * coeff m (minorPoly ℤ w S'.1)) = if S = S' then 1 else 0 := fun S => by
+      N.sum (fun m z => z * (minorPoly ℤ w S'.1).coeff m) = if S = S' then 1 else 0 := fun S => by
     have h2 : (Pi.single S 1 : std w ks → ℤ) ∈ Submodule.span ℤ (Set.range
-        fun (m : Fin (n + 1) × Fin (n + 1) →₀ ℕ) (S : std w ks) => coeff m (minorPoly ℤ w S.1)) := by
+        fun (m : Fin (n + 1) × Fin (n + 1) →₀ ℕ) (S : std w ks) => (minorPoly ℤ w S.1).coeff m) := by
       rw [span_coeff_eq_top hk' w]; trivial
     obtain ⟨N, hN⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 h2
     refine ⟨N, fun S' => ?_⟩
@@ -208,9 +208,9 @@ theorem integral_expansion {ks : List ℕ} (hk : ∀ k ∈ ks, 0 < k ∧ k ≤ n
     simp only [Fintype.sum_option, Option.elim, C_neg, neg_mul, Finset.sum_neg_distrib] at h2
     exact add_neg_eq_zero.1 h2
   let lam : std w ks → MvPolynomial (Fin (n + 1) × Fin (n + 1)) ℤ →ₗ[ℤ] ℤ := fun S =>
-    { toFun := fun P => (N S).sum fun m z => z * coeff m P
+    { toFun := fun P => (N S).sum fun m z => z * P.coeff m
       map_add' := fun P Q => by
-        simp only [Finsupp.sum, coeff_add, mul_add, Finset.sum_add_distrib]
+        simp only [Finsupp.sum, MvPolynomial.coeff_add, mul_add, Finset.sum_add_distrib]
       map_smul' := fun z P => by
         simp only [Finsupp.sum, coeff_smul, smul_eq_mul, Finset.mul_sum, RingHom.id_apply]
         exact Finset.sum_congr rfl fun m _ => by ring }
