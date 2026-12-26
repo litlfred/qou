@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:10:49.241086Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "lean.ref realType_induced_fails_gate (lean/QOU/EightfoldWay/SymSquareHolonomyIsRealType.lean:140) assumes hr : fs i = .real and only forwards Sym2GateFSTrichotomy.real_triple_fails_gate; it never mentions Sym^2, rho_2, self-duality or a knot. The .md asserts unconditionally that every SL(2) rep is self-dual and Sym^2 o rho_2 is self-dual 'for every knot' and fails the gate; in Lean these are the carried hypotheses SelfDualSource, SymSquareDualCompatible (Sym^2 commutes with dual, iso a congruence/equivalence, all abstract over Rep with arbitrary dual/iso) and the FS-type reading hsd plus QuaternionicEvenDim (selfDual_candidate_not_three:113); only MirrorConjugate is named in the Scope note -> hidden hypotheses. The proof block is a list of Lean names (fails req-narrative-proof-exposition) and misdescribes the ref: it says realType_induced_fails_gate combines induced_is_selfDual with selfDual_candidate_not_three, but its body is real_triple_fails_gate alone. No compile needed for the verdict."
+      },
+      {
+        "field_hash": {
+          "md": "11d3e18fef19",
+          "ts": "dfd0bbd7b5d9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:10.518442Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "(1) md:8,19 + KnotHolonomySelfDualRoutes.lean:53 amphichiral route is wrong: mirror identification gives conj(rho_K) ~ rho_K o h_* (h orientation-reversing), not conj(rho_K) ~ rho_K; counterexample 4_1 (amphichiral, invariant trace field Q(sqrt-3), tr(ab)=2-omega non-real), and complex conjugate != dual for non-unitary reps, while Lean MirrorConjugate encodes dual(hol K)~hol(mirror K). Needed: drop the amphichiral route or rebuild it on a correct input (owner content decision). (2) lean:51 SelfDualSource = forall V:Rep self-dual, so sym V and hol K are self-dual by hsrc alone and (b),(e) are idle; scope it to a predicate src : Rep -> Prop (route (i) over src V). (3) lean:54 hread forall W is false in the intended model (lambda+lambda^-1 for a non-real character of the abelianisation), so the theorem is vacuous there; restrict hread to the candidates sym V (src V) and hol K, and md:1,4 stop calling (c) a 'standard fact': state it as a hypothesis on the candidate (holds when irreducible, e.g. Sym^2 of a Zariski-dense SL2 holonomy)."
       }
     ]
   }

@@ -39,6 +39,21 @@
         "reviewed_at": "2026-12-26T08:11:39.037963Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "FlavourLevelSelection.lean compiles (exit 0). lean.ref level_eq_seven (line 672) is only the arithmetic 'N | 3,4 or 7 and N>=6 => N=7'; Blichfeldt classification cited, not formalised, and no Lean theorem states the proposition. Statement hypothesis 'not real' is wrong: the module's own docstring (lines 47-49) uses 'W* not iso W tensor lambda for every lambda' (not projectively self-dual); an A5-image irrep twisted by a nonreal character of B3 is non-real, primitive, conductor 5. -proof.md is a list of Lean names (T2..T5.card_le, a6_not_two_three_generated, psl27_projective_orders) with no explanatory argument and claims 'The Lean proves each group-theoretic step' although Blichfeldt is cited. Prior fail (fresh-referee-2026-12-25) stands."
+      },
+      {
+        "field_hash": {
+          "md": "f5e1a4b4cc33",
+          "ts": "5905a7aa5aa6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:10.562144Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Math checked correct: generators x^2=Delta^2,y^3=Delta^-2,xy=sigma_2; (2,3,N<=5) bounds; Blichfeldt list; Hessian/A6/PSL(2,7) exclusions; A5 twist gives rho*~rho(x)lambda^-2; scope A5 counterexample valid. A5 fact is TRUE (Schur multiplier Z/2; faithful irreps of 2.A5=SL(2,5) have dims 2,2,4,6, so no 3-dim projective rep is genuinely projective; all A5 characters real). Needed: (1) md:4 the A5 fact is uncited: add a citation (e.g. Schur 1911 J. reine angew. Math. 139, 155-250, for the multiplier/spin reps, plus serre1977 or the ATLAS for the real character table) to cites and at md:4, or give the two-line argument above with those citations. (2) proof.md:34 'Every other step is checked in Lean' overclaims: the braid identities, Schur scalar, and the twist computation rho=lambda(x)rho0 are argued, not in Lean; say 'the finite-group steps are checked in Lean'. (3) ts:5 title omits the non-self-dual hypothesis and is false as written (A5 image, conductor 5): add 'non-self-dual'. Lean primitive_conductor_seven_steps compiles, axioms std."
       }
     ]
   }
