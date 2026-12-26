@@ -19,13 +19,13 @@ adjacency `A = 4 I − Δ`, where `Δ = lapM` is the Laplacian of `BringDiscrete
   `Σ v = 0` has eigenvalue `μ ∈ {2, 0, −1, −2, −3}`.
 * **Simple top eigenvalue** (`eigen_four_const`). Every eigenvector for `μ = 4` is constant.
   This means `Γ` is connected.
-* **Ramanujan** (`ramanujan`). Every nontrivial eigenvalue satisfies `μ² ≤ 9 < 12 = (2√3)²`.
-  So `Γ` is a Ramanujan graph in the sense of Lubotzky–Phillips–Sarnak (Combinatorica 8 (1988)
-  261–277), with `q + 1 = 4`.
+* **Ramanujan** (`ramanujan`). Every nontrivial eigenvalue satisfies `μ² ≤ 9 < 12 = (2r)²`,
+  where `r > 0` and `r² = q`. So `Γ` is a Ramanujan graph in the sense of Lubotzky–Phillips–Sarnak
+  (Combinatorica 8 (1988) 261–277), with `q + 1 = 4`.
 * **Riemann hypothesis for each Ihara factor** (`ihara_factor_rh`, `ihara_rh`). For real `μ`
   with `μ² < 12`, every complex root of `1 − μ u + 3 u²` has `|u|² = 1/3`. Combining this with
   `ramanujan`, every factor that a nontrivial eigenvalue contributes has its zeros on the circle
-  `|u| = 3^{-1/2}`.
+  `|u| = r⁻¹`.
 * **Closed non-backtracking walks** (`walk_one` … `walk_five`, `ihara_predicted_values`). The
   counts `N_1, …, N_5 = 0, 0, 0, 0, 240` (girth 5, `π(5) = 48`) agree with the Ihara–Bass
   expansion computed from the spectrum, which also gives `N_6 = 1080` (`π(6) = 180`).
@@ -262,7 +262,7 @@ theorem eigen_four_const (h : toR A *ᵥ v = (4 : ℝ) • v) (i j : Fin 30) :
   linarith
 
 /-- **Ramanujan.** Every eigenvalue of `A` on a zero-sum eigenvector satisfies `μ² ≤ 9`, and
-`9 < 12 = (2 √(4 − 1))²`. -/
+`9 < 12 = (2r)²`, where `r > 0` and `r² = q = 4 − 1`. -/
 theorem ramanujan (h : toR A *ᵥ v = μ • v) (hv : v ≠ 0)
     (hsum : ∑ j, v j = 0) : μ ^ 2 ≤ 9 ∧ (9 : ℝ) < 12 := by
   refine ⟨?_, by norm_num⟩
@@ -304,8 +304,8 @@ cycles of `m` darts, each following the previous one and the first following the
 the trace of the `m`-th power of the Hashimoto edge operator.
 
 Taking `u d/du log` of the Ihara–Bass formula gives
-`N_m = Σ_λ s_m(λ) + 60·[m even]`, where `s_m(λ) = α^m + β^m` for the reciprocal roots of
-`1 − λ u + 3 u²`, so `s_0 = 2`, `s_1 = λ`, `s_{m+2} = λ s_{m+1} − 3 s_m`. Both sides are
+`N_m = Σ_μ s_m(μ) + 60·[m even]`, where `s_m(μ) = α^m + β^m` for the reciprocal roots of
+`1 − μ u + 3 u²`, so `s_0 = 2`, `s_1 = μ`, `s_{m+2} = μ s_{m+1} − 3 s_m`. Both sides are
 computed below, the left side from the graph and the right side from the spectrum, and they
 agree for `m ≤ 5`. -/
 
@@ -324,11 +324,11 @@ def walkCount (m : ℕ) : ℕ :=
   ((idx.flatMap fun i => (List.range 4).map fun k => (i, k)).map fun d =>
     if m = 0 then 1 else ((nextDarts d).map (closingWalks d (m - 1))).sum).sum
 
-/-- The power sums `s_m(t)` of the reciprocal roots of `1 − t u + 3 u²`. -/
-def sPow (t : ℤ) : ℕ → ℤ
+/-- The power sums `s_m(μ)` of the reciprocal roots of `1 − μ u + 3 u²`. -/
+def sPow (μ : ℤ) : ℕ → ℤ
   | 0 => 2
-  | 1 => t
-  | m + 2 => t * sPow t (m + 1) - 3 * sPow t m
+  | 1 => μ
+  | m + 2 => μ * sPow μ (m + 1) - 3 * sPow μ m
 
 /-- The spectrum of `A` with multiplicities: `4¹, 2¹¹, 0⁵, (−1)⁴, (−2)⁵, (−3)⁴`. -/
 def adjSpec : List (ℤ × ℕ) := [(4, 1), (2, 11), (0, 5), (-1, 4), (-2, 5), (-3, 4)]

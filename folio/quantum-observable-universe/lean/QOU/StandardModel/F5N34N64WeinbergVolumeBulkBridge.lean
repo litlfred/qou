@@ -52,7 +52,8 @@ zero global instances, `fake_retirements = 0`).
    equivalence `4 a = 3 ↔ s = 1` on `a (3 s + 1) = 3 s`, Split-Levi Branch-2 ribbon twist
    `α⁵ q = 1 ∧ μ = α² ∧ θ_L⁵ = q⁶ ∧ 1 < θ_L`, and Fermi mixed quark-crossing degeneracy `λ_{+-} = λ_{-+} = -1 ↔ q_W = q_V`.
 6. **`n64_f14_bulk_gap_thermal_step_and_a4star_isotropy`** (`[IsStrictOrderedRing R]`):
-   Complete `N64/F14` unification: `|Q| = (s - s⁻¹)²`, `q |Q| = (q - 1)²`, `h² = |Q|(|Q| + 4)`,
+   Complete `N64/F14` unification: over the half-step ring (`q := s²`, `s` a unit),
+   `|Q|(s², s⁻²) = (s - s⁻¹)²`; and `q |Q| = (q - 1)²`, `h² = |Q|(|Q| + 4)`,
    one-thermal-step `q² S_cell = |Q|` absorbing `F14`, `0 < S_cell < |Q| < h²`, exact `N32` deck
    asymmetry `S_cell(q⁻¹) - S_cell(q) = (q² - q⁻²) |Q| > 0`, and exact `A₄*` minimal-shell
    2nd-moment `S₅` isotropy `∑_{a=0}^4 (5 v_a · k)² = 25 ‖k‖²` on `∑ k_a = 0`.
@@ -580,8 +581,9 @@ theorem n34_f8_5d_volume_cartan_and_branch2_equivalence {R : Type*} [CommRing R]
           ⟨hquark_iff, hfermi⟩⟩
 
 /-- **Theorem 6 (`N64 + F14` Bulk-Gap Quadratic, One-Thermal-Step `q² S_cell = |Q|` & `A₄*` `S₅` Isotropy):**
-Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `1 < q` (`q * qi = 1`, `s² = q`, `s * si = 1`):
-1. `|Q| = (s - si)²`, `q |Q| = (q - 1)²`, and `h² = |Q|(|Q| + 4)`;
+Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `1 < q` (`q * qi = 1`):
+1. Half-step square, stated over the half-step ring with `q := s²`, `qi := si²`: for every
+   `s, si` with `s * si = 1`, `|Q|(s², si²) = (s - si)²`; and `q |Q| = (q - 1)²`, `h² = |Q|(|Q| + 4)`;
 2. `F14` gravity cell `S_cell = qi³ (q - 1)²` satisfies exact one-thermal-step `q² S_cell = |Q|`,
    `q³ S_cell = (q - 1)²`, `S_cell = qi (1 - qi)²`, strict cascade `0 < S_cell < |Q| < h²`, and
    exact `N32` deck asymmetry `S_cell(qi, q) - S_cell(q, qi) = (q² - qi²) |Q| > 0`;
@@ -589,10 +591,10 @@ Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `1 < q` (`q
    `∑_{a=0}^4 (5 v_a · k)² = 25 (k₀² + k₁² + k₂² + k₃² + k₄²)` where `5 v_a = 5 e_a - (1,1,1,1,1)`. -/
 theorem n64_f14_bulk_gap_thermal_step_and_a4star_isotropy {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R]
-    {q qi s si k0 k1 k2 k3 k4 : R}
-    (hq : q * qi = 1) (hq1 : 1 < q) (hs2 : s ^ 2 = q) (hsi : s * si = 1)
+    {q qi k0 k1 k2 k3 k4 : R}
+    (hq : q * qi = 1) (hq1 : 1 < q)
     (hplane : k0 + k1 + k2 + k3 + k4 = 0) :
-    (bulkGap q qi = (s - si) ^ 2 ∧
+    ((∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2) ∧
      q * bulkGap q qi = (q - 1) ^ 2 ∧
      hSkein q qi ^ 2 = bulkGap q qi * (bulkGap q qi + 4)) ∧
     (q ^ 2 * sCell q qi = bulkGap q qi ∧
@@ -607,13 +609,9 @@ theorem n64_f14_bulk_gap_thermal_step_and_a4star_isotropy {R : Type*} [CommRing 
      (5 * k3 - (k0 + k1 + k2 + k3 + k4)) ^ 2 +
      (5 * k4 - (k0 + k1 + k2 + k3 + k4)) ^ 2 =
      25 * (k0 ^ 2 + k1 ^ 2 + k2 ^ 2 + k3 ^ 2 + k4 ^ 2)) := by
-  have hsi2 : si ^ 2 = qi := by
-    have h1 : (s * si) ^ 2 = 1 := by rw [hsi]; ring
-    have h2 : q * si ^ 2 = 1 := by linear_combination h1 - si ^ 2 * hs2
-    have hq0 : 0 < q := lt_trans zero_lt_one hq1
-    exact pos_mul_cancel_left hq0 (by rw [h2, hq])
-  have hQ_sq : bulkGap q qi = (s - si) ^ 2 := by
-    unfold bulkGap; linear_combination -hs2 - hsi2 + 2 * hsi
+  have hQ_sq : ∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2 := by
+    intro s si hsi
+    unfold bulkGap; linear_combination 2 * hsi
   have hqQ : q * bulkGap q qi = (q - 1) ^ 2 := by unfold bulkGap; linear_combination hq
   have hh2Q : hSkein q qi ^ 2 = bulkGap q qi * (bulkGap q qi + 4) := by
     unfold hSkein bulkGap; linear_combination -4 * hq
@@ -788,12 +786,8 @@ structure F5N34N64UnifiedBridgePremise (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
   q : R
   qi : R
-  sHalf : R
-  siHalf : R
   hq : q * qi = 1
   hq1 : 1 < q
-  hs2 : sHalf ^ 2 = q
-  hsi : sHalf * siHalf = 1
   -- N34 + F8 premise data
   charges : Joint5DVolumeCharges R
   a5 : R
@@ -849,7 +843,7 @@ theorem f5_n34_n64_conditional_capstone {R : Type*} [CommRing R] [LinearOrder R]
   have ha5_4 : 4 * P.a5 = 3 := h34.1.2.2.2.1
   have hs1 : P.sCol = 1 := h34.2.1.1.mp ha5_4
   have h64 := n64_f14_bulk_gap_thermal_step_and_a4star_isotropy (k0 := 0) (k1 := 0) (k2 := 0)
-    (k3 := 0) (k4 := 0) P.hq P.hq1 P.hs2 P.hsi (by norm_num)
+    (k3 := 0) (k4 := 0) P.hq P.hq1 (by norm_num)
   have h53 := f5_f3_ordered_exact_cancellation_and_bounds P.hq P.hq1 P.hae P.hw0 P.hw1 P.hrinv
   have hlock := f5_n34_n64_cross_sector_exact_master_lock P.hq P.hq1 ha5_4 P.hae P.hw0 P.hw1
     P.hrinv P.hEM P.hLtF

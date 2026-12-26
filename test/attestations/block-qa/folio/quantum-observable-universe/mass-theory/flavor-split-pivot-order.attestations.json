@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/flavor-split-pivot-order",
+    "path": "folio/quantum-observable-universe/mass-theory/flavor-split-pivot-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a0f3080e0b9",
+          "ts": "6d057ff0f017",
+          "lean": "716f0e67d7c6",
+          "lean_statement": "bb3e0019f036"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "evidence": "lean/QOU/EightfoldWay/PivotSplitOrder.lean docstring: m is a mass (m_p, m_n at L30-31, L68, L145; 'm ∝ T^s' at L41) and also the exponent m of the md and of ansatz_ne_pivotSplit; T is isospin T^3 (L19), trace T_p (L23) and base of T^s (L41); docstrings still define t = sqrt q (L11, L34, L107) while the md now says t is a unit with t^2 = q; L40 says c = ±6 where the md correctly says c = ∓6. md L1: 'a unit with t^2 = q' does not fix the sign of t, so the ansatz of ident:flavor-split-aether-mass is named only up to sign.",
+        "notes": "(a) items 1-3 match perQuark_split_of_nucleon_ratioR, perQuark_split_pivotR, pivotSplit_bar_oddR, ansatz_eq_factorsR, ansatz_barR, ansatz_ne_pivotSplit, ansatz_numerator_factor, derivative_eval_one_of_sq_dvd; h^2 hbar_q t^{-1} = (t^4-1)^2(t^2-1)/t^7 checked. (b) exclusion is sign-invariant (c ranges over all nonzero c; bar identity holds for any unit), so nothing is weakened, but add t>0 or say the sign does not matter. (c) Lean docstring clashes as in evidence; md item 3 also uses t as a polynomial indeterminate over Q (mild). (d) remark with no proof file; item 3 gives the reason (triple vs simple zero at t=1); acceptable."
+      },
+      {
+        "field_hash": {
+          "md": "813c85cc6472",
+          "ts": "6d057ff0f017",
+          "lean": "46881408014a",
+          "lean_statement": "bb3e0019f036"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "evidence": "f: flavor-split-pivot-order.md L4 'f(t) = (t^4-1)^2(t^2-1)/t^7'; PivotSplitOrder.lean L38 same f(t); L34 'f(q⁻¹) = −q² f(q)' (f as a function of q). x: PivotSplitOrder.lean L41 'M ∝ x^s' (x undefined; origin/main had T, the restricted trace of L23). K: L60/L137 'variable {K : Type*}' vs L40 'per-strand K-weight reading'. g: L33/L82 'g(q) = 6(1 − q²)/(1 + q²)' vs L186 'obtain ⟨g, rfl⟩ := h'.",
+        "notes": "(a) pass: items 1-3 match perQuark_split_of_nucleon_ratioR/perQuark_split_pivotR, pivotSplit_bar_oddR/ansatz_eq_factorsR/ansatz_barR, ansatz_ne_pivotSplit/ansatz_numerator_factor/derivative_eval_one_of_sq_dvd; c = -/+6 for rho = q^{+/-k} checked correct (md and the corrected Lean L40 agree). (b) md pass: 'h^2 hbar_q / sqrt q, t = sqrt q' -> 'h^2 hbar_q t^{-1}, t a unit, t^2 = q, t > 0 for real q > 0' is the same quantity; the three statements are identities in t (and q), valid for either root, so nothing is weakened. Lean docstring L41 FAIL: 'm ∝ T^s' -> 'M ∝ x^s' leaves x undefined; the clause rho = q^{2s} only follows when the mass is a power of the restricted trace T (L23, T_p = q^2 T_n), so the edit drops the reason. (d) pass for a remark: item 3 gives the reason (triple zero vs simple zero). FAIL on (c): f is used as a function of t (md L4, Lean L38) and as a function of q (Lean L34 'f(q^{-1}) = -q^2 f(q)'); read with the md definition f(t), L34 is false (f(t^{-1}) = -t^4 f(t) gives f(q^{-1}) = -q^4 f(q)). Fix: write L34 as 'the ansatz F(q) := f(t) satisfies F(q^{-1}) = -q^2 F(q)' or drop the q form. Lesser (c) clashes in the Lean: K is the coefficient type (L60, L137) and the quantum-group generator in 'K-weight' (L40); g is the pivot split (L33, L82) and a polynomial cofactor (L186 obtain ⟨g, rfl⟩). Fix: rename the type (e.g. R) or write 'Cartan-weight'; rename the cofactor."
+      },
+      {
+        "field_hash": {
+          "md": "813c85cc6472",
+          "ts": "6d057ff0f017",
+          "lean": "5d31b4ace83b",
+          "lean_statement": "24023ecd2512"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "notes": "(a) items 1-3 match perQuark_split_of_nucleon_ratioR/perQuark_split_pivotR, pivotSplit_bar_oddR/ansatz_eq_factorsR/ansatz_barR, ansatz_ne_pivotSplit/ansatz_numerator_factor/derivative_eval_one_of_sq_dvd; h²ħ_q t^{-1}=(t⁴−1)²(t²−1)/t⁷ under t²=q checked; derivative cm at t=1 checked. (b) 'h²ħ_q/√q, t=√q' -> 'h²ħ_q t^{-1}, t unit, t²=q, t>0 for real q>0' names the same quantity; all three statements are identities valid for either root, so nothing weakened; Lean docstrings: dropped q-form f(q^{-1})=−q²f(q) was an abuse of f, the t-form is kept; c=±6 -> c=∓6 is a correct sign fix (ρ=q^k gives −6(t^m−1)/(t^m+1)) matching the md; 'M ∝ T^s, T the restricted trace, ρ=q^{2s} since T_p=q²T_n' restores the reason. Renames K->R, h->hab/hsplit/hdvd, e->hinvq/hinvt, g->cof, m_p->M_p, T³->I₃ are binder/label renames, statements unchanged. (c) independent table: q,t,h,ħ_q,μ_u/μ_d/μ_avg,U,D,A,ρ,g,f,c,m,k,M_p/M_n,T,I₃,s,R,K,X,w,u/e₁,a,b each one meaning; earlier m/T/f/g/K clashes are gone. (d) remark with no proof file; item 3 gives the reason (triple zero of the ansatz vs simple zero of every pivot split at t=1). Advisory: binder p (polynomial over ℚ, derivative_eval_one_of_sq_dvd) vs subscript p (proton, M_p, T_p), and Polynomial.C vs 'convention C' in Scope — not confusable in context; 'a unit' in the md intro names no ring (harmless). Lean not rebuilt by this reviewer (no local Mathlib oleans)."
+      }
+    ]
+  }
+}

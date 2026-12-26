@@ -24,6 +24,56 @@
         "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
         "evidence": "(1)-(4) = adj_annihilator, eigen_mean_zero, eigen_four_const, ihara_rh/ihara_factor_rh with the same hypotheses (real v≠0, Σv=0; μ²<12 via (2)). Narrative follows key (apply Q(A)=56J to an eigenvector) and the re/im split of ihara_factor_rh. Ihara–Bass and Ramanujan definition cited and marked not proved.",
         "notes": "Suggest: context sentence '(2) and (3) say that Γ is connected and Ramanujan' silently uses that A is symmetric (A_symm), so an eigenvector for μ≠4 is orthogonal to 1 and has zero sum; add that clause. 'so the graph is connected' could add: the indicator of a component would be a non-constant 4-eigenvector."
+      },
+      {
+        "field_hash": {
+          "md": "0355e233b16a",
+          "ts": "94ee6dc31360",
+          "lean": "55762bdfd70b",
+          "lean_statement": "8c4f3a557ab6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "evidence": "Letter s: md remark defines s>0, s^2=q; lean/QOU/BringsSurface/BringGraphRamanujan.lean L307-308 and L327 use s_m(lambda) for power sums of reciprocal Ihara roots (def sPow). Letter i: bring-vertex-graph-ramanujan-proof.md L5,7,8 use i as a vertex index; L10 uses i as the imaginary unit in u = x + iy.",
+        "notes": "(a) statement items 1-4 match adj_annihilator/eigen_mean_zero/eigen_four_const/ramanujan/ihara_rh; (b) 2 sqrt q -> 2s with s>0, s^2=q is exactly equivalent; (d) proof explains. FAIL on (c) only. Fix: rename the Lean power sums (e.g. p_m) or pick another root letter; use k as the index in proof.md. Advisory: remark still writes 2 sqrt 3 and |u| = 3^{-1/2} (could be 2s and s^{-1}); the step that every eigenvalue other than 4 has a zero-sum eigenvector (row sums are 4) is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "8facbef0553a",
+          "ts": "94ee6dc31360",
+          "lean": "55762bdfd70b",
+          "lean_statement": "8c4f3a557ab6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "evidence": "i: bring-vertex-graph-ramanujan.md L4 'sum_i v_i' (i = vertex index); -proof.md L18 'u = x + iy' (i = imaginary unit); BringGraphRamanujan.lean L211 key (i : Fin 30), L239, L257, L301 (i = vertex index). k: -proof.md L13, L15, L16 'v_k', 'for every k' (k = vertex index, 30 values); BringGraphRamanujan.lean L301 'A dart is a pair (i, k) with i < 30, k < 4' (k = neighbour slot, 4 values). t (advisory): -proof.md L11 and Lean L15 Q(t) indeterminate; Lean L327-331 sPow (t : Z), 's_m(t) of 1 - t u + 3u^2' (t = eigenvalue).",
+        "notes": "(a) pass: items 1-4 = adj_annihilator(+prod1-4)/eigen_mean_zero/eigen_four_const/ramanujan/ihara_rh with the same hypotheses; proof matches key and ihara_factor_rh. (b) pass: 'at most 2 sqrt q' -> '2r, r>0, r^2=q' and '|u| = 3^{-1/2}' -> '|u| = r^{-1}' (q=3) are exactly equivalent; the added zero-sum clause is correct (A symmetric, row sums 4). (d) pass: proof explains why (one polynomial identity, then a real quadratic). FAIL on (c): letter i still has two meanings, and the i->k rename in proof.md creates a new clash with k in the Lean. Fix: md L4 sum_i v_i -> sum_j v_j; pick a vertex-index letter for proof.md that the Lean does not use for something else (e.g. j/l with sums over another letter), or rename the Lean dart slot. Advisory: Lean t is both the indeterminate of Q(t) and the eigenvalue argument of sPow; statement L4 and Lean docstrings L22, L28, L265 still write 2 sqrt 3 / 3^{-1/2} while the remark now writes 2r / r^{-1} (not a q half-power, so not counted by the audit)."
+      },
+      {
+        "field_hash": {
+          "md": "8facbef0553a",
+          "ts": "94ee6dc31360",
+          "lean": "dabe15603a5d",
+          "lean_statement": "28f06086a028"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
+        "notes": "(a) items 1-4 = adj_annihilator(+prod1-4)/eigen_mean_zero/eigen_four_const/ramanujan/ihara_rh(ihara_factor_rh), same hypotheses (real v≠0, Σv=0; μ²<12 via (2)); proof follows key and the re/im split of ihara_factor_rh. (b) '2√q' -> '2r, r>0, r²=q' and '|u|=3^{-1/2}' -> '|u|=r^{-1}' (q=3) are exactly equivalent; ramanujan docstring '(2√(4−1))²' -> '(2r)², r>0, r²=q=4−1' equivalent; sPow binder t->μ and docstring λ->μ unchanged in meaning; added zero-sum clause is correct (A symmetric, A1=4·1, so μ≠4 eigenvectors are ⟂ 1; covers −4 too). (c) independent symbol table: one meaning each for A,Γ,J,I,Δ,Q,t(Q indeterminate only),v,μ(eigenvalue; ℤ in sPow, same role),i,j(vertex),k,l(dart slot, Lean only),u,x,y,q(=3),r,E,V,m,s(power sums, Lean only),α,β,c,d,p,N,π; earlier i/k/t/s clashes are gone. (d) proof explains why (one annihilating polynomial pins the spectrum; real quadratic with negative discriminant forces 6x=μ and |u|²=1/3). Advisory: statement (2) still writes 12=(2√3)² (numeric, not counted by half-power audit; author keeps it because r is defined after the statement); Lean module docstring L22 uses q one line before 'q+1=4' introduces it; owner card said 'in s' and r was used because s is taken by s_m — the owner-rulings row explains the t choice for the remark but not r here. Lean not rebuilt by this reviewer (no local Mathlib oleans)."
       }
     ],
     "proof-substantive": [
