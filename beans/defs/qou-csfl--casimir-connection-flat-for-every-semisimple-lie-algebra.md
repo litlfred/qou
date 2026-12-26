@@ -25,5 +25,16 @@ Commit 147c3f903a on branch claude/casimir-flat-all-types-g0novz (not pushed yet
 ## Done when
 - [x] The proofs compile without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statements against the source and signs here.
+- [x] An agent other than the author reads the statements against the source and signs here (signed for the statement as it is; the label must say what is below).
 - [ ] Merged (owner card).
+
+## Second reading (2026-12-26, thread "Prove cited formal-group results in Lean")
+
+Read against the TeX source of math/0009181, Section 2 and Theorem 2.2, from the files in `round5/casimir-roots/reading/`. `RootVectors`, `KohnoLemma`, `RootConnection`, `RootVectorsOfIsKilling`, `IsPositiveOfIsKilling`, `ExistsRootVectors` and `CasimirOpCommute` were compiled by the reader, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. `CasimirConnectionFlat` (942aebeb9f0066e2) and `ExistsPartial` (4b69e3b2d111d501) were read, not compiled, because `QOU.MathlibExt.LocalizationDerivation` is not on main.
+
+**Signed as: Theorem 2.2 for every Lie algebra with non-degenerate Killing form and splitting Cartan subalgebra in characteristic 0.** The label must not claim Theorem 2.2 for "simple" or "semisimple" Lie algebras until Cartan's criterion is proved.
+
+1. The form. Correct. `[e,f] = α^∨ = 2 t_α/(α,α)` and `[e,f] = (e,f) t_α` give `(e,f) = 2/(α,α)`. With `f' = (|α|²/2) f` one has `(e,f') = 1` and `κ_α = e f' + f' e`. The form `c(.,.)` gives `κ_α/c`, so it replaces `h` by `h/c`.
+2. The Killing form. This is a gap. The source assumes "simple complex"; Lean assumes `IsKilling`. The step between them is Cartan's criterion, a theorem that Mathlib at our version has only in the other direction (`IsKilling.instSemisimple`). The splitting hypothesis is no gap over the complex numbers (`instIsTriangularizableOfIsAlgClosed`).
+3. The functions. Not a gap in content. The curvature is a matrix of rational functions, so it is 0 on holomorphic functions when it is 0 here. `casimirOp_commute` gives the holomorphic case directly, with `S` the holomorphic functions on `h_reg`; an instance of that would remove the point from the docstring.
+4. Not in Lean: the second form in the source, `d - (h/2) ∑_{α ∈ R}`. It follows from `κ_{-α} = κ_α` and `d(-α)/(-α) = dα/α`; one line, worth adding.
