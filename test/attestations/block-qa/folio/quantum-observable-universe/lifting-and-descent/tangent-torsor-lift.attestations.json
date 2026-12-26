@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/tangent-torsor-lift",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/tangent-torsor-lift"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5b4f74141338",
+          "ts": "deb1fa3b0cfb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:39.197567Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "TangentTorsors.lean:117 structure LinearContraction has a field 'naturality' (P commutes with restriction T -> T') that the statement's definition of a linear contraction (part 3: additive, P_T(b|f)=bP_T(f), P_T(1)=1) omits; the proof's part 3 uses it implicitly when restricting a_i = P_{U_i}(...) to U_ij. Hidden hypothesis, case (2): add 'natural in T (compatible with restriction)' to part 3. Parts 1,2,4 match tangentExtension, exists_tangent_lift, tangent_map_bijective, tower_map_bijective."
+      }
+    ]
+  }
+}
