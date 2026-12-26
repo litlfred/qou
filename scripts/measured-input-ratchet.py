@@ -115,6 +115,9 @@ RULES: dict = {
         "Planck2018:T_CMB_K": ["2.72548", 5], "Planck2018:age_Gyr": ["13.797", 5],
         "Planck2018:H0": ["67.36", 4], "Planck2018:Omega_b_h2": ["0.02237", 4],
         "Planck2018:Omega_c_h2": ["0.1200", 4], "Planck2018:n_s": ["0.9649", 4],
+        "Planck2018:Omega_m": ["0.3153", 4], "Planck2018:z_star": ["1089.92", 5],
+        "Planck2018:sigma_8": ["0.8111", 4], "Planck2018:100theta_star": ["1.04110", 5],
+        "PDG2024:eta_B_10_BBN": ["6.104", 4],
         "IERS:GM_earth": ["3.986004418e14", 8], "IAU2015:GM_sun": ["1.3271244e20", 6], "IAU:M_sun_kg": ["1.98841e30", 6],
         "AME2020:B_deuteron_keV": ["2224.566", 6],
     },
@@ -899,7 +902,7 @@ class FileAnalyzer:
                     return ("source", (f"IMPORT:{mod}.{orig}",))
                 if name in TRANSPARENT and mod.split(".")[0] in LIB_MODULES | {"mpmath", "flint"}:
                     return ("transparent", None)
-                if _RX["report_fn_re"].search(orig):
+                if _is_report_name(orig):
                     return ("report", None)
                 if mod.split(".")[0] in LIB_MODULES or mod in LIB_MODULES:
                     return ("transparent", None)
@@ -908,12 +911,12 @@ class FileAnalyzer:
             if name in REPORT_BUILTINS:
                 return ("report", None)
             if name in self.funcs:
-                if _RX["report_fn_re"].search(name):
+                if _is_report_name(name):
                     return ("report", None)
                 return ("local", (name,))
             if name in TRANSPARENT:
                 return ("transparent", None)
-            if _RX["report_fn_re"].search(name):
+            if _is_report_name(name):
                 return ("report", None)
             return ("transparent", None)
         if isinstance(f, ast.Attribute):
@@ -930,7 +933,7 @@ class FileAnalyzer:
                 if mod.split(".")[0] in LIB_MODULES or mod in LIB_MODULES:
                     return ("report" if _RX["report_fn_re"].search(name) and name not in TRANSPARENT else "transparent", None)
                 p = self.index.resolve(mod)
-                if p and not _RX["report_fn_re"].search(name):
+                if p and not _is_report_name(name):
                     return ("imported", (p, name))
             if _RX["report_fn_re"].search(name) or name in ("get", "items", "keys", "values", "pop", "copy", "index",
                                                              "count", "join", "split", "strip", "startswith", "endswith",
@@ -1043,7 +1046,9 @@ class FileAnalyzer:
         return res
 
     def classify_function(self, fn, pos: int | None, kw: str | None) -> str:
-        if _RX["report_fn_re"].search(fn.name):
+        # `_compute_tov_summary_arb` computes first and summarises after: a compute verb at
+        # the front of the name wins over a report word later in it, and the body decides.
+        if _is_report_name(fn.name):
             return "report"
         params = [a.arg for a in fn.args.posonlyargs + fn.args.args]
         if params and params[0] in ("self", "cls"):
@@ -1252,6 +1257,15 @@ class FileAnalyzer:
 
 
 # ───────────────────────────── driver ─────────────────────────────────────
+_COMPUTE_VERB_RE = re.compile(r"^_?(compute|solve|integrate|eval|evaluate|derive|run|calc|calculate|find|scan|"
+                              r"build_eos|tov|propagate|iterate|minimi[sz]e|maximi[sz]e)_")
+
+
+def _is_report_name(name: str) -> bool:
+    """A reporting helper by name, unless a compute verb leads (`_compute_tov_summary_arb`)."""
+    return bool(_RX["report_fn_re"].search(name)) and not _COMPUTE_VERB_RE.match(name)
+
+
 _CONTAINER_NODES = (ast.Dict, ast.DictComp, ast.List, ast.ListComp, ast.Tuple, ast.Set, ast.SetComp)
 _WITNESS_NAME_RE = re.compile(r"([A-Za-z0-9_.\-]+\.witness\.json)")
 

@@ -220,5 +220,31 @@ class WitnessFlowTests(unittest.TestCase):
         fs = out.get(f"{mod.SCAN_DIRS[0]}/cons_probe.py", [])
         self.assertFalse(any(any(s.startswith("WITNESS:") for s in f.sources) for f in fs), fs)
 
+
+class ComputeVerbNameTests(unittest.TestCase):
+    """A compute verb at the front of a name beats a report word later in it."""
+
+    @staticmethod
+    def _src(name: str) -> str:
+        return ("from mpmath import mpf\n"
+                f"def {name}(tbl, k):\n"
+                "    m = tbl * k * mpf(3)\n"
+                "    return {'M_max': m}\n"
+                "tbl_model = mpf(5) * mpf('1.7')\n"
+                "a_inv = mpf('137.035999177')\n"
+                f"out = {name}(tbl_model, a_inv)\n")
+
+    def test_compute_summary_is_a_model_sink(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _mini_repo(root)
+            self.assertIn("FLOW", _kinds(root, self._src("_compute_tov_summary_arb")))
+
+    def test_plain_summary_is_still_a_report(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _mini_repo(root)
+            self.assertNotIn("FLOW", _kinds(root, self._src("make_summary")))
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,11 @@
 {
   "schema": "qou-measured-input-ratchet/v1",
   "policy": "Class-A measured inputs (FLOW/MIX/SELECT) per file. Drain-only: a new file, a grown count or a rules/registry change needs --write --admit \"<reason>\".",
-  "rules_sha256": "3cefec3e9383a01f5bf595ebec5622af347834c9f019202f128f9ad0e25eec03",
+  "rules_sha256": "4ccfaf1d502c513b11b52ff363a05cdf248af0631ffa9d88a598fceca4fb13ad",
   "total_files": 270,
   "totals": {
-    "FLOW": 515,
-    "MIX": 1537,
+    "FLOW": 526,
+    "MIX": 1542,
     "SELECT": 3
   },
   "files": {
@@ -32,7 +32,7 @@
       "MIX": 2
     },
     "computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py": {
-      "FLOW": 7,
+      "FLOW": 9,
       "MIX": 2
     },
     "computations/nuclear/c2_qbeta_blocked_nilsson_orbital_probe.py": {
@@ -130,7 +130,7 @@
       "MIX": 8
     },
     "computations/nuclear/lambda_hypernuclei_and_hyperon_puzzle_probe.py": {
-      "FLOW": 4,
+      "FLOW": 5,
       "MIX": 9
     },
     "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py": {
@@ -178,14 +178,14 @@
       "MIX": 9
     },
     "computations/nuclear/neutron_star_rmf_eos_tov_probe.py": {
-      "FLOW": 10,
+      "FLOW": 11,
       "MIX": 3
     },
     "computations/nuclear/nilsson_oddodd_qbeta_and_translead_qalpha_probe.py": {
       "MIX": 3
     },
     "computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py": {
-      "FLOW": 1,
+      "FLOW": 3,
       "MIX": 3
     },
     "computations/nuclear/ntable_wave4_n43_d3_yukawa_dirac_spinorbit_probe.py": {
@@ -321,7 +321,7 @@
       "MIX": 13
     },
     "computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py": {
-      "MIX": 19
+      "MIX": 24
     },
     "computations/standard_model/bound_state_qed_positronium_lamb_bridge_probe.py": {
       "FLOW": 1,
@@ -427,6 +427,7 @@
       "MIX": 5
     },
     "computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py": {
+      "FLOW": 3,
       "MIX": 4
     },
     "computations/standard_model/f1_f5_ribbon_electroweak_unification_probe.py": {
@@ -663,7 +664,7 @@
       "MIX": 5
     },
     "computations/standard_model/neutrino_scattering_cevns_and_ibd_bridge_probe.py": {
-      "FLOW": 1,
+      "FLOW": 3,
       "MIX": 2
     },
     "computations/standard_model/neutrinoless_double_beta_and_majorana_bounds_probe.py": {
