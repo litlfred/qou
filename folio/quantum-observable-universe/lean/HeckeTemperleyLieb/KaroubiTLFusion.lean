@@ -47,6 +47,10 @@ open CategoryTheory CategoryTheory.Idempotents CategoryTheory.Limits
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.KaroubiTLJW QOU.HeckeTemperleyLieb.TLRect
 
+-- Lean v4.32: `m + 1 + 2` and `m + 2 + 1` strand counts are no longer unified at instance
+-- transparency inside `simp`/`rw`; restore the pre-v4.32 defeq behaviour (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 universe u
 
 variable {K : Type u} [CommRing K] {δ : K}

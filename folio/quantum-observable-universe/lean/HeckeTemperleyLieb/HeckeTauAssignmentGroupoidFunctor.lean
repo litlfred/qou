@@ -238,7 +238,7 @@ instance (u : W) (p p' : MarkedPair cs)
 state space, and marking morphisms act by pullback. -/
 def markedStateFunctor : (MarkedPair cs)ᵒᵖ ⥤ Type uW where
   obj _ := W → ℂ
-  map f v := fun x => v (f.unop.hom x)
+  map f := TypeCat.ofHom (fun v x => v (f.unop.hom x))
 
 /-- The constant functor at the isotypic slot. -/
 def markedIsotypicFunctor : (MarkedPair cs)ᵒᵖ ⥤ Type uW :=
@@ -249,10 +249,10 @@ natural transformation from the state functor to the constant isotypic
 functor on the marked-pair category. Naturality at each morphism is
 precisely the coherence square. -/
 noncomputable def tauAssignmentNat : markedStateFunctor cs ⟶ markedIsotypicFunctor cs where
-  app p v := ULift.up
+  app p := TypeCat.ofHom fun v => ULift.up
     ((tauAssignmentAtRank cs p.unop.i p.unop.j p.unop.bond p.unop.ne).toFun v)
   naturality p p' f := by
-    funext v
+    ext v
     exact congrArg ULift.up
       ((tauAssignment_hom_coherent cs f.unop.hom f.unop.map_i f.unop.map_j
         p'.unop.bond p'.unop.ne p.unop.bond p.unop.ne v).symm)
@@ -260,11 +260,11 @@ noncomputable def tauAssignmentNat : markedStateFunctor cs ⟶ markedIsotypicFun
 /-- The conjugate-leg twin of the assembled package. -/
 noncomputable def tauAssignmentBarNat :
     markedStateFunctor cs ⟶ markedIsotypicFunctor cs where
-  app p w := ULift.up
+  app p := TypeCat.ofHom fun w => ULift.up
     ((tauAssignmentAtRank cs p.unop.i p.unop.j p.unop.bond
       p.unop.ne).toFunBar w)
   naturality p p' f := by
-    funext w
+    ext w
     exact congrArg ULift.up
       ((tauAssignment_hom_coherent_bar cs f.unop.hom f.unop.map_i
         f.unop.map_j p'.unop.bond p'.unop.ne p.unop.bond p.unop.ne w).symm)

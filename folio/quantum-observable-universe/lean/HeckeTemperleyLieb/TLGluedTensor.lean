@@ -33,6 +33,10 @@ open QOU.HeckeTemperleyLieb.TLCableBraiding QOU.HeckeTemperleyLieb.TLQuotientTen
 open QOU.HeckeTemperleyLieb.TLRectHom QOU.HeckeTemperleyLieb.TLQuotientModular
 open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLSlideIso
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for the glued quotient synonyms
+-- inside `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 /-! ## Closed forms at any level of the right parity -/
 
 section Closed
