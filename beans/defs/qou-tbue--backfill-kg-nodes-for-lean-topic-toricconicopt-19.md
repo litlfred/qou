@@ -2,7 +2,7 @@
 # qou-tbue
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic ToricConicOpt (19 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:31Z
 updated_at: 2026-12-26T08:00:00Z
@@ -26,3 +26,6 @@ Carl tapped "Write all 15, fix the broken ref" (card cmsg_01CLiYvjTLE97k3bqmy2GD
 
 ## 2026-12-26 09:35Z
 #19648 merged. #19657 (Tait cap attainment, Lean only) marked ready; strangler diff clean. Remaining: after 19657 merges, extend part 2 of prop:tait-cap-upper-bound to every A <= 12; strong-duality consolidation after 19511 merges.
+
+## 2026-12-26 13:40Z — completed
+All PRs merged (19648, 19657, 19701). Follow-up: consolidate the two OperatorSelectionStrongDuality modules after PR 19511 merges (noted above).

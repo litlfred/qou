@@ -2,7 +2,7 @@
 # qou-3cqv
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QCalculus (73 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:29Z
 updated_at: 2026-11-28T20:58:29Z
@@ -22,3 +22,6 @@ Triage: /mnt/project-files/kg-backfill-2026-12-25/qcalculus-triage.md (21 backed
 
 ## 2026-12-26 11:56Z
 Owner tapped "Write all 16 blocks" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMV1nRQQM7xNQoBbCWk9MYyo). PR litlfred/qou#19804 opened ready (all gates clean). Done when it merges.
+
+## 2026-12-26 13:40Z — completed
+PR 19804 merged (16 blocks). Remaining follow-ups (duplicate pairs, bin candidates, Masbaum ring-first, notation items now with thread "Delay bra-ket notation in the paper") are listed above for later owner cards.
