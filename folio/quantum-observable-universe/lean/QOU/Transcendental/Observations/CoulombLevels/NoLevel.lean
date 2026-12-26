@@ -1,5 +1,8 @@
 import QOU.Transcendental.Observations.CoulombLevels.EigenDefect
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # CoulombLevels: `no_level`
 
