@@ -196,9 +196,9 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-25T16:32:45.950318+00:00",
+  "computedAt": "2026-12-26T17:08:36.777402+00:00",
   "scriptFile": "alpha_q_casimir_drivers_probe.py",
   "scriptHash": "2e736c0f32de",
-  "commitSha": "d3edf827291e777556c2129d4ce88da9fb6ac655",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "q0AnchorReason": "takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin q_at(95); reads no q_0 of its own"
 }

@@ -63,5 +63,11 @@ export default identification({
       body:
         "QA fix after the independent review of PR 20190 (narrative-Lean disagreement on item 1): lean.ref moved from the two-stage class `TwoStageWeinbergThresholdRGClass` (one infrared stage) to the three-stage zero-instance class `QOU.StandardModel.TwoStageWeinbergThreeStageRG.ThreeStageWeinbergThresholdRGClass` (UV Left-Right on [M_R, M_U], N_H,mid on [M_H2, M_R], N_H,IR on [M_Z, M_H2]). Consequences `threeStageWeinbergThresholdRG_consequences` (GQW identity, triangle law, 218 invA3 relation, neutron-rate relation) and `threeStageWeinbergThresholdRG_two_doublets_above_MH2` (Higgs term -1320 t_mid, via `three_stage_triangle_two_doublets_above_MH2`); non-vacuity `threeStageWeinbergThresholdRG_consistent` over ℤ. The two-stage class is unchanged and is the k_H = 0 configuration.",
     },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Follow-up to bean qou-mr0u: the bound also covers a Pati-Salam stage for the listed contents (slopes `ps_colour_slope_reduction`, `ps_colour_slope` in `QOU/StandardModel/ThresholdPeriodBound.lean`; `patiSalam_scale_fixed` for direct breaking). Owner card 2026-12-26 \"Yes, Lean, audit and paper remark\". Audit `docs/audits/2026-12-26-pati-salam-stage.md`.",
+    },
   ],
 });
