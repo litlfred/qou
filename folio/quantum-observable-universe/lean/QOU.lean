@@ -9547,7 +9547,10 @@ import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
+import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl
+import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
 import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville

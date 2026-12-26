@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.MeasureTheory.Measure.Hausdorff
@@ -58,34 +59,13 @@ variable [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {ξ : Field I M} {g :
 /-- The points whose orbit meets the curve `b` at a time in `T`. -/
 def meets (g : ℝ → M → M) (b : ℝ → M) (T : Set ℝ) : Set M := {x | ∃ s, ∃ t ∈ T, g s x = b t}
 
-omit [TopologicalSpace M] [ChartedSpace H M] [MeasurableSpace M] [BorelSpace M]
-  [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
-lemma meets_union (b : ℝ → M) (S T : Set ℝ) : meets g b (S ∪ T) = meets g b S ∪ meets g b T := by
-  ext x
-  simp only [meets, mem_setOf_eq, mem_union]
-  constructor
-  · rintro ⟨s, t, h | h, e⟩
-    · exact Or.inl ⟨s, t, h, e⟩
-    · exact Or.inr ⟨s, t, h, e⟩
-  · rintro (⟨s, t, h, e⟩ | ⟨s, t, h, e⟩)
-    · exact ⟨s, t, Or.inl h, e⟩
-    · exact ⟨s, t, Or.inr h, e⟩
-
 /-- Near one time of the curve. -/
 lemma meets_null_near (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g)
     {b : ℝ → M} {a c : ℝ} (hb : ContMDiffOn 𝓘(ℝ, ℝ) I 1 b (Icc a c)) {t₀ : ℝ} (ht : t₀ ∈ Icc a c) :
     ∃ U ∈ 𝓝[Icc a c] t₀, ν (meets g b U) = 0 := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (one_le_two.trans two_le_infty)
   obtain ⟨r, Y, K, Ξ, G, w, F, V, hV, hx, hVs, ε, hε, hbox⟩ := exists_flow_box h hg (b t₀)
   set e := extChartAt I (b t₀)
-  have hd : ContDiffWithinAt ℝ 1 (e ∘ b) (Icc a c) t₀ := by
-    have := ((contMDiffOn_iff.1 hb).2 t₀ (b t₀))
-    refine (this t₀ ⟨by simp, by simpa using ht, by simp⟩).mono_of_mem_nhdsWithin ?_ |>.congr_of_eventuallyEq
-      (Eventually.of_forall fun _ => rfl) rfl
-    have h1 : b ⁻¹' (extChartAt I (b t₀)).source ∈ 𝓝[Icc a c] t₀ :=
-      (hb.continuousOn t₀ ht).preimage_mem_nhdsWithin (extChartAt_source_mem_nhds _)
-    simpa using inter_mem self_mem_nhdsWithin h1
-  obtain ⟨C, U, hU, hL⟩ := hd.exists_lipschitzOnWith (convex_Icc a c)
+  obtain ⟨C, U, hU, hL⟩ := exists_lipschitz_coord hb ht (mem_extChartAt_source (I := I) (b t₀))
   have hbV : b ⁻¹' V ∈ 𝓝[Icc a c] t₀ :=
     (hb.continuousOn t₀ ht).preimage_mem_nhdsWithin (hV.mem_nhds hx)
   refine ⟨U ∩ b ⁻¹' V, inter_mem hU hbV, ?_⟩
@@ -133,56 +113,17 @@ lemma meets_null_near (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg 
     constructor <;> linarith
   · rw [← flow_add_manifold h hg, sub_add_cancel, hx]
 
-/-- For a `C¹` curve. -/
-lemma meets_null_Icc (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g)
-    {b : ℝ → M} {a c : ℝ} (hb : ContMDiffOn 𝓘(ℝ, ℝ) I 1 b (Icc a c)) :
-    ν (meets g b (Icc a c)) = 0 := by
-  refine isCompact_Icc.induction_on (p := fun T => ν (meets g b T) = 0) ?_ ?_ ?_ ?_
-  · simp [meets]
-  · intro S T hST hT
-    refine measure_mono_null (t := meets g b T) ?_ hT
-    rintro x ⟨s, t, ht, e⟩
-    exact ⟨s, t, hST ht, e⟩
-  · intro S T hS hT
-    rw [meets_union]
-    exact measure_union_null hS hT
-  · exact fun t ht => meets_null_near h hν hg hb ht
-
 /-- **An orbit almost never meets a given curve.** -/
 theorem orbit_meets_null (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g)
     {b : ℝ → M} {L : ℝ} (hb : PiecewiseC1 I b L) : ν (meets g b (Icc 0 L)) = 0 := by
-  obtain ⟨S, hS⟩ := hb
-  let Q : Set (ℚ × ℚ) := {q | 0 ≤ (q.1 : ℝ) ∧ (q.1 : ℝ) < q.2 ∧ (q.2 : ℝ) ≤ L ∧
-    Disjoint (Ioo (q.1 : ℝ) q.2) (S : Set ℝ)}
-  let P : Set ℝ := ({0, L} : Set ℝ) ∪ S
-  have hP : P.Countable := ((countable_singleton L).insert 0).union S.countable_toSet
-  have h1 : ∀ p : ℝ, ν (meets g b {p}) = 0 := fun p => by
-    have h2 := meets_null_Icc h hν hg (b := fun _ => b p) (a := 0) (c := 1) contMDiffOn_const
-    refine measure_mono_null ?_ h2
-    rintro x ⟨s, t, rfl, e⟩
-    exact ⟨s, 0, by simp, e⟩
-  have h2 : ν (⋃ p ∈ P, meets g b {p}) = 0 := (measure_biUnion_null_iff hP).2 fun p _ => h1 p
-  have h3 : ν (⋃ q ∈ Q, meets g b (Icc (q.1 : ℝ) q.2)) = 0 :=
-    (measure_biUnion_null_iff (to_countable Q)).2 fun q hq =>
-      meets_null_Icc h hν hg (hS _ _ hq.1 hq.2.1 hq.2.2.1 hq.2.2.2)
-  refine measure_mono_null ?_ (measure_union_null h2 h3)
-  rintro x ⟨s, t, ht, e⟩
-  by_cases htP : t ∈ P
-  · exact Or.inl (mem_iUnion₂.2 ⟨t, htP, s, t, rfl, e⟩)
-  have h0 : 0 < t := lt_of_le_of_ne ht.1 fun h => htP (Or.inl (Or.inl h.symm))
-  have hL : t < L := lt_of_le_of_ne ht.2 fun h => htP (Or.inl (Or.inr h))
-  have hn : Ioo 0 L ∩ (S : Set ℝ)ᶜ ∈ 𝓝 t :=
-    inter_mem (Ioo_mem_nhds h0 hL) (S.finite_toSet.isClosed.isOpen_compl.mem_nhds
-      fun h => htP (Or.inr h))
-  obtain ⟨u, v, ⟨hu, hv⟩, huv⟩ := mem_nhds_iff_exists_Ioo_subset.1 hn
-  obtain ⟨q1, h4, h5⟩ := exists_rat_btwn hu
-  obtain ⟨q2, h6, h7⟩ := exists_rat_btwn hv
-  have hsub : Ioo (q1 : ℝ) q2 ⊆ Ioo u v := Ioo_subset_Ioo h4.le h7.le
-  have g1 := (huv ⟨h4, h5.trans hv⟩).1
-  have g2 := (huv ⟨hu.trans h6, h7⟩).1
-  refine Or.inr (mem_iUnion₂.2 ⟨(q1, q2), ⟨g1.1.le, h5.trans h6, g2.2.le, ?_⟩, s, t,
-    ⟨h5.le, h6.le⟩, e⟩)
-  exact disjoint_left.2 fun z hz => (huv (hsub hz)).2
+  have e : ∀ (b : ℝ → M) (T : Set ℝ), meets g b T = {x | ∃ t ∈ T, ∃ s, g s x = b t} := by
+    intro b T
+    ext x
+    exact ⟨fun ⟨s, t, ht, h⟩ => ⟨t, ht, s, h⟩, fun ⟨t, ht, s, h⟩ => ⟨s, t, ht, h⟩⟩
+  rw [e]
+  refine null_of_near (R := fun x p => ∃ s, g s x = p) (fun b a c hb t₀ ht => ?_) hb
+  obtain ⟨U, hU, h0⟩ := meets_null_near h hν hg hb ht
+  exact ⟨U, hU, by rw [← e]; exact h0⟩
 
 end
 
