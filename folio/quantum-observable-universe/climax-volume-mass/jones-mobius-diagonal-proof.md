@@ -57,4 +57,17 @@ converse map loses information.
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
 first of these and says nothing about their limit.
 
-Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the normalised Markov trace $q^{-2e}[2]_q^{\,n-1}\,\mathrm{tr}_M(\rho(\beta_K))$ with $J_K(q)$ is [the Markov pair](#prop:markov-pair-z2) normalisation and the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$
+In the Lean proof the two steps are composed rather than restated. The
+rearrangement is a two-line identity in any additive group: substituting
+$C = \mathrm{tr}_M(\rho(\beta_K))$ into $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ and
+cancelling gives $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$. The
+normalisation is the Jones–Markov theorem over the commutative ring $R$, used in two
+of its parts. Uniqueness: any Markov trace family at $z = q^3/(q^2+1)$ agrees with the
+one the theorem constructs, so it does not matter which family the contact hypothesis
+refers to. The closure formula: when $q - q^{-1}$ is not a zero divisor, every
+invariant with the Jones skein relation and value $1$ on the unknot equals
+$[2]_q^{\,n-1} q^{-2e}\,\mathrm{tr}_M$ on closed braids. Putting the rearranged trace
+into that formula gives
+$J_K(q) = [2]_q^{\,n-1} q^{-2e}\bigl(T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)\bigr)$.
+The contact hypothesis remains a hypothesis: nothing here computes the Hadamard
+residue of the kernel. $\blacksquare$
