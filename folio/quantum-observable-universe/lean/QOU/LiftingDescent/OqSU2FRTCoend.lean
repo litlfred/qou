@@ -98,12 +98,16 @@ theorem intertwines_fund_iff {A : Type*} [Ring A] [Algebra R A] (M : Matrix (Fin
   · intro h
     refine ⟨fun a b => ?_, fun a b => ?_⟩
     · have := h .cup ![a, b] Fin.elim0
+      dsimp only [fundData] at this
+      erw [sum_fin_two_arrow, sum_fin_zero_arrow] at this
       simp only [fundData, sum_fin_two_arrow, sum_fin_zero_arrow, tpow_zero, tpow_two,
         Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at this
       rw [Algebra.algebraMap_eq_smul_one]
       simp only [qForm, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at this ⊢
       linear_combination (norm := module) -this
     · have := h .cap Fin.elim0 ![a, b]
+      dsimp only [fundData] at this
+      erw [sum_fin_two_arrow, sum_fin_zero_arrow] at this
       simp only [fundData, sum_fin_two_arrow, sum_fin_zero_arrow, tpow_zero, tpow_two,
         Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at this
       rw [Algebra.algebraMap_eq_smul_one]
@@ -112,12 +116,16 @@ theorem intertwines_fund_iff {A : Type*} [Ring A] [Algebra R A] (M : Matrix (Fin
   · rintro ⟨hcup, hcap⟩ f w w'
     cases f
     · have := hcup ((show Fin 2 → Fin 2 from w) 0) ((show Fin 2 → Fin 2 from w) 1)
+      dsimp only [fundData]
+      erw [sum_fin_two_arrow, sum_fin_zero_arrow]
       simp only [fundData, sum_fin_two_arrow, sum_fin_zero_arrow, tpow_zero, tpow_two,
         Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       rw [Algebra.algebraMap_eq_smul_one] at this
       simp only [qForm, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at this ⊢
       linear_combination (norm := module) -this
     · have := hcap ((show Fin 2 → Fin 2 from w') 0) ((show Fin 2 → Fin 2 from w') 1)
+      dsimp only [fundData]
+      erw [sum_fin_two_arrow, sum_fin_zero_arrow]
       simp only [fundData, sum_fin_two_arrow, sum_fin_zero_arrow, tpow_zero, tpow_two,
         Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       rw [Algebra.algebraMap_eq_smul_one] at this
