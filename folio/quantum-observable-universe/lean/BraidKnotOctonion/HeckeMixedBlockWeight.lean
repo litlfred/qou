@@ -36,13 +36,17 @@ include hq in
 theorem b_mul_σ (i : Fin 2) : b q i * Hecke.σ K q q⁻¹ 2 i = (-q⁻¹) • b q i := by
   have h := Hecke.σ_quadratic_qou K q q⁻¹ 2 (mul_inv_cancel₀ hq) i
   rw [b, sub_mul, h, smul_mul_assoc, one_mul]
-  match_scalars <;> field_simp <;> ring
+  match_scalars
+  · ring
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 include hq in
 theorem σ_mul_b (i : Fin 2) : Hecke.σ K q q⁻¹ 2 i * b q i = (-q⁻¹) • b q i := by
   have h := Hecke.σ_quadratic_qou K q q⁻¹ 2 (mul_inv_cancel₀ hq) i
   rw [b, mul_sub, h, mul_smul_comm, mul_one]
-  match_scalars <;> field_simp <;> ring
+  match_scalars
+  · ring
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 include hq in
 theorem b_braid : b q 0 * b q 1 * b q 0 - b q 0 = b q 1 * b q 0 * b q 1 - b q 1 := by
@@ -55,7 +59,13 @@ theorem b_braid : b q 0 * b q 1 * b q 0 - b q 0 = b q 1 * b q 0 * b q 1 - b q 1 
   simp only [b, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     smul_sub, mul_assoc]
   rw [hb', h0, h1]
-  match_scalars <;> field_simp <;> ring
+  match_scalars
+  · ring
+  · ring
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
+  · ring
+  · ring
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 /-- `x₋ = b₀b₁b₀ − b₀`, the unnormalised antisymmetriser. -/
 noncomputable def antisymm3 : H := b q 0 * b q 1 * b q 0 - b q 0
@@ -86,8 +96,7 @@ noncomputable def chiS : H →ₐ[K] K :=
   Hecke.lift K q q⁻¹ 2 (fun _ => -q⁻¹)
     (fun _ => by
       simp only [smul_eq_mul, mul_one]
-      field_simp
-      ring)
+      linear_combination (0 : K) * mul_inv_cancel₀ hq)
     (fun _ _ => rfl) (fun _ _ _ => mul_comm _ _)
 
 @[simp] theorem chiS_σ (i : Fin 2) : chiS q hq (Hecke.σ K q q⁻¹ 2 i) = -q⁻¹ :=
@@ -126,8 +135,9 @@ theorem chiS_b (i : Fin 2) : chiS q hq (b q i) = -(q + q⁻¹) := by
 theorem chiS_antisymm3_eq :
     chiS q hq (antisymm3 q) = -((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3) := by
   rw [antisymm3, map_sub, map_mul, map_mul, chiS_b, chiS_b]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^5*q⁻¹^2 + q^4*q⁻¹ + 2*q^3*q⁻¹^2 + q^3 + 2*q^2*q⁻¹
+      + 2*q*q⁻¹^2 - q - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- The trivial character kills `x₋` (`χ(b_i) = 0`). -/
 theorem chi_antisymm3 : chi q hq (antisymm3 q) = 0 := by
@@ -164,8 +174,12 @@ theorem jimboTrace_antisymm3 (hq21 : q ^ 2 + 1 ≠ 0) : jimboTrace q hq 2 (antis
     ring
   rw [hT, antisymm3, map_sub, T.tr_cyclic, ← mul_assoc, b_mul_self q hq, smul_mul_assoc,
     map_smul, hb01, hb0, smul_eq_mul, hu]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - 2*q^4*(q ^ 2
+      + 1)⁻¹ - 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + q^2 - q*q⁻¹*(q ^ 2 + 1)⁻¹^2
+      + q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (-q^2*q⁻¹*(q^4*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - q^2 - q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + (q ^ 2 + 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ hq21)
 
 /-- The central idempotent of the sign block, `p₁₁₁ = x₋/χ₋(x₋)`. -/
 noncomputable def p111 : H := (chiS q hq (antisymm3 q))⁻¹ • antisymm3 q
@@ -182,7 +196,7 @@ theorem p111_mul_p111 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
   have hc := chiS_antisymm3_ne_zero q hq hq21 h3
   rw [p111, smul_mul_smul_comm, antisymm3_mul q hq, smul_smul]
   congr 1
-  field_simp
+  rw [mul_assoc, inv_mul_cancel₀ hc, mul_one]
 
 theorem p111_mul (y : H) : p111 q hq * y = chiS q hq y • p111 q hq := by
   rw [p111, smul_mul_assoc, antisymm3_mul q hq, smul_comm]
@@ -233,7 +247,8 @@ include hq in
 theorem jimboTrace_p21_eq_two_y21 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     jimboTrace q hq 2 (p21 q hq) = 2 * QOU.QBeta.WeightSpaceMarkov.y21 q := by
   rw [jimboTrace_p21 q hq hq21 h3, QOU.QBeta.WeightSpaceMarkov.y21]
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
   rw [e]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · ring
