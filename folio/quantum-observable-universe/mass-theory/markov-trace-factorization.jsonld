@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "Exact factorization of the nuclear Markov trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-product"
   ],
   "tags": [
     "markov-trace",

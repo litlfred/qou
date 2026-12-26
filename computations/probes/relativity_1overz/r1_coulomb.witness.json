@@ -34,8 +34,8 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "reads no value of q0: exact symbolic Dirac-Coulomb alpha^2 Z^3 centroid coefficients",
  "engine": "python",
- "computedAt": "2026-12-23T08:46:09.364020+00:00",
+ "computedAt": "2026-12-26T15:36:23.351210+00:00",
  "scriptFile": "r1_dirac_coulomb.py",
- "scriptHash": "6386ef8929c5",
- "commitSha": "ec3132db3eed6f56281a3f7f951e50cbec8b7f46"
+ "scriptHash": "9ef17014de41",
+ "commitSha": "1c3606885db7dbd0051c4325f7a8aff1032f21e4"
 }
