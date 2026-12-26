@@ -22,11 +22,12 @@ from pathlib import Path
 from flint import arb, ctx, fmpq, fmpq_poly
 from mpmath import mpf, nstr, workdps
 from qou_substrate.constants import M_E_MEV_STR
-from qou_substrate.exact import q_muon_ball
+from qou_substrate.exact import q0_ball
 
-# Exact arithmetic (strangler nonexact-compute, milestone qou-sdx0).  q0 is the muon-pin
-# closed form q = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))), held as a closed-form cut: the
-# certified Arb ball of qou_substrate.exact.q_muon_ball, read as the rational interval
+# Exact arithmetic (strangler nonexact-compute, milestone qou-sdx0).  q0 is the proton pin
+# (owner card 2026-12-26 21:07Z, "Move to proton"; it was the muon pin
+# q = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))) until then), held as a closed-form cut: the
+# certified Arb ball of qou_substrate.exact.q0_ball, read as the rational interval
 # [mid - rad, mid + rad] (Arb's radius is a proved bound).  Every trace and skein product
 # below is an exact polynomial in h = q - 1/q (fmpq_poly) or an exact rational function of
 # q, enclosed on that ball by Arb ball arithmetic; the only transcendental step, log of a
@@ -209,7 +210,7 @@ def occupancy(x: int) -> int:
 
 
 def main() -> None:
-    pt = Point(q_muon_ball(PREC))  # muon-pin q0 of the worked examples
+    pt = Point(q0_ball(PREC))  # proton-pin q0 (owner card 2026-12-26)
     q = Cut.of_ball(pt.q)
     lq = q.log()
     conv = (Cut.exact(1) - Cut.exact(1) / q) * Cut.exact(M_E_MEV / 3)
@@ -248,6 +249,9 @@ def main() -> None:
     out = {
         "q0": q.show(40), "z": Cut.of_ball(pt.z).show(12), "log_q_W": lw.show(6),
         "hbar_q_me_over_3_MeV": conv.show(8), "tau_log_q": taus, "rows": rows,
+        # Top-level stamp: this producer reads the PROTON pin (q0_ball).
+        "q0Anchor": "proton", "q0Value": q.show(50),
+        "q0AnchorReason": "evaluates at qou_substrate.exact.q0_ball (the proton pin; owner card 2026-12-26)",
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
     path.write_text(json.dumps(out, indent=2) + "\n")
