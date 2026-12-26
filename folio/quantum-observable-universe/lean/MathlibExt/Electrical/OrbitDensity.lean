@@ -57,7 +57,7 @@ theorem nonneg_of_ops (hpos : ∀ a : K, 0 < a → IsUnit a) (F : ExteriorAlgebr
     refine nonneg_of_ops hpos F x l (d + 1) fun t ht => nonneg_of_affine_left hpos
       (b := F (der (av K n d) (Yf K n d) (map (ops (Yf K n) (av K n) t (d + 1) l) x))) fun s hs => ?_
     have := h (fun i => if i = d then s else t i) fun i => by
-      simp only; split_ifs
+      (try simp only); split_ifs
       · exact hs
       · exact ht i
     rw [ops, ops_congr (t' := t) l (d + 1) fun i hi => if_neg (by omega), map_mul_apply, map_trans, map_add,
@@ -71,7 +71,7 @@ theorem nonneg_of_state (hpos : ∀ a : K, 0 < a → IsUnit a)
   | l + 1, h => nonneg_of_state hpos F l fun t ht =>
       nonneg_of_ops hpos F _ (l + 1) (l + 1) fun u hu => by
         have := h (fun j => if j = l + 1 then u else t j) fun j i => by
-          simp only; split_ifs
+          (try simp only); split_ifs
           · exact hu i
           · exact ht j i
         rwa [state, if_pos rfl, state_congr (t' := t) l fun j hj => if_neg (by omega)] at this
@@ -278,7 +278,7 @@ theorem exists_word_of_mem_layers : ∀ (l : ℕ) {g : Module.End K (State K (Fi
     obtain ⟨t, ht, rfl⟩ := exists_of_mem_seg _ _ h1
     obtain ⟨t', ht', rfl⟩ := exists_word_of_mem_layers l h2
     refine ⟨fun j => if j = l + 1 then t else t' j, fun j i => ?_, ?_⟩
-    · simp only; split_ifs
+    · (try simp only); split_ifs
       · exact ht i
       · exact ht' j i
     · rw [word, if_pos rfl, word_congr (t := fun j => if j = l + 1 then t else t' j) (t' := t') l

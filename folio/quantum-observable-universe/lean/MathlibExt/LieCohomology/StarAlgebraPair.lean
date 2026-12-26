@@ -30,6 +30,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 section Pair

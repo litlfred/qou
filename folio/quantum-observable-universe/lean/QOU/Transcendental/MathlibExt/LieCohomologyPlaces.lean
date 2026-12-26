@@ -26,6 +26,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 variable {ι₁ ι₂ : Type} (V : ι₁ → Type u) (W : ι₂ → Type u)
@@ -39,21 +41,21 @@ abbrev PlacesLie : Type u := (∀ v, Module.End ℝ (V v)) × ∀ w, Module.End 
 
 /-- The Lie algebra of the product of the orthogonal and unitary groups. -/
 noncomputable def placesK : LieSubalgebra ℝ (PlacesLie V W) :=
-  prodSubalgebra (piSubalgebra fun v => skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V v)))
+  prodSubalgebra (piSubalgebra fun v => skewAdjointLieSubalgebra (innerₗ (V v)))
     (piSubalgebra fun w => skewAdjointEnd (W w))
 
 /-- The self-adjoint part. -/
 noncomputable def placesP : Submodule ℝ (PlacesLie V W) :=
-  (piPart fun v => (bilinFormOfRealInner (F := V v)).selfAdjointSubmodule).prod
+  (piPart fun v => (innerₗ (V v)).selfAdjointSubmodule).prod
     (piPart fun w => (negAdjoint (W w)).antifixed isQuadratic_complex)
 
 /-- The product of the orthogonal and unitary groups. -/
-abbrev PlacesGroup : Type u := (∀ v, orthogonalGroup (bilinFormOfRealInner (F := V v))) ×
+abbrev PlacesGroup : Type u := (∀ v, orthogonalGroup (innerₗ (V v))) ×
   ∀ w, unitary (Module.End ℂ (W w))
 
 /-- The action of the product of the orthogonal and unitary groups by conjugation. -/
 noncomputable def placesConj : PlacesGroup V W → PlacesLie V W →ₗ⁅ℝ⁆ PlacesLie V W :=
-  prodSymm (piSymm fun v => orthogonalConj (bilinFormOfRealInner (F := V v)))
+  prodSymm (piSymm fun v => orthogonalConj (innerₗ (V v)))
     (piSymm fun w => unitaryConj (W w))
 
 variable [Fintype ι₁] [Fintype ι₂] [DecidableEq ι₁] [DecidableEq ι₂]
@@ -65,9 +67,9 @@ theorem isPair_places {N : ℕ} (hV : ∀ v, N ≤ Module.finrank ℝ (V v))
       HasCount ℂ (pairDer (placesK V W) (placesP V W)) (pairSubst (placesConj V W) (placesP V W)) N
         (placesSeries (Fintype.card ι₁) (Fintype.card ι₂) N) := by
   have h2 : IsUnit (2 : ℝ) := isUnit_iff_ne_zero.mpr two_ne_zero
-  have hB : ∀ v, IsOrthonormalBasis (bilinFormOfRealInner (F := V v))
+  have hB : ∀ v, IsOrthonormalBasis (innerₗ (V v))
       (stdOrthonormalBasis ℝ (V v)).toBasis := fun v i j => by
-    rw [OrthonormalBasis.coe_toBasis, bilinFormOfRealInner_apply_apply]
+    rw [OrthonormalBasis.coe_toBasis, innerₗ_apply_apply]
     exact orthonormal_iff_ite.mp (stdOrthonormalBasis ℝ (V v)).orthonormal i j
   have hσ : ∀ w (g : unitary (Module.End ℂ (W w))) X,
       unitaryConj (W w) g ((negAdjoint (W w)).toAddMonoidHom X) =

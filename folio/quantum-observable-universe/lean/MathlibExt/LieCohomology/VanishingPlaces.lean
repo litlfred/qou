@@ -31,6 +31,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open Finset
 
 /-- The trace frame at one place, and its constant. -/
