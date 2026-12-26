@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kohno-theorem-1-2-8-type-a",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kohno-theorem-1-2-8-type-a",
+  "kind": "proposition",
+  "title": "Kohno's Theorem 1.2.8 in type A: the monodromy of the Knizhnik--Zamolodchikov connection on $(\\mathbb{C}^d)^{\\otimes(N+1)}$ is conjugate to Kohno's operators by a family analytic in the coupling, and these operators commute with $\\mathcal{U}_q(\\mathfrak{sl}_d)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kohno-theorem-1-2-8-type-a"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "drinfeld-kohno",
+    "kz-connection",
+    "monodromy",
+    "hecke-algebra",
+    "quantum-group",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.Mass.KohnoThm128.kohnoThm128TypeA",
+  "text": "kohno-theorem-1-2-8-type-a.md",
+  "provenance": "authored"
+}

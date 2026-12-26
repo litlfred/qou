@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kohno-theorem-1-2-8-type-a",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kohno-theorem-1-2-8-type-a",
+  "kind": "proof",
+  "title": "Proof of Kohno's Theorem 1.2.8 in type A, by averaging over the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kohno-theorem-1-2-8-type-a",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/jimbo1986",
+    "references/geckpfeiffer2000"
+  ],
+  "text": "kohno-theorem-1-2-8-type-a-proof.md",
+  "provenance": "authored"
+}

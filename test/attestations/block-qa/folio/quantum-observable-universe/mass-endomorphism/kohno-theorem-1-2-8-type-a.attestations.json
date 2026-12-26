@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/kohno-theorem-1-2-8-type-a",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/kohno-theorem-1-2-8-type-a"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "641d58669d76",
+          "ts": "3e5997f2a255",
+          "lean": "7ec71c76546c",
+          "lean_statement": "1a8acb55ca99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c191372dc1e4c12c8a9969bd150e1bcf4d120011",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-whlc, fix-list-kohno.md) checked statement against QOU.Mass.KohnoThm128.kohnoThm128TypeA and the narrative proof against the Lean route; found the comparison with prop:drinfeld-kohno-theorem overstated (holds only for |kappa| < epsilon), index clashes, missing cites, and the E_i -> F_{d-2-i} re-indexing; all applied and rechecked against the Lean."
+      }
+    ]
+  }
+}
