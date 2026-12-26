@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-proton-decay-and-rare-fcnc-falsifiers",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:proton-decay-and-rare-fcnc-falsifiers",
+  "kind": "prose",
+  "title": "Proton decay windows, baryon-conserving Pati–Salam transitions, and rare FCNC golden modes",
+  "text": "proton-decay-and-rare-fcnc-falsifiers.md",
+  "provenance": "authored"
+}

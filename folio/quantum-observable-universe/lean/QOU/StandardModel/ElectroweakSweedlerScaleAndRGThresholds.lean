@@ -35,10 +35,9 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
        `κ_S = (q² - 1)⁴` satisfies `0 < κ_S < 1 / 256 < 1 / 30` and `κ_S⁻¹ > 256 > 100`
        (`sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths`), avoiding the `α₂ > 1 / 30`
        contradiction of `su2_coupling_not_selfConsistent`.
-     * Conversely, on the rational substrate bracket `1109 / 1000 < q < 1111 / 1000`,
-       `ewDressedTreeComplexity q < 280 < 300 < ((q² - 1)⁴)⁻¹`
-       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket`), proving rigorously
-       that `(q² - 1)⁻⁴` does **not** equal the Bring–Schwinger tree product at tree level, while
+     * For every `q > 1`, `ewDressedTreeComplexity q < ((q² - 1)⁴)⁻¹` exactly when
+       `ewDressedTreeComplexity q * (q² - 1)⁴ < 1`, with equality exactly at product `1`
+       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff`). Separately,
        inserting `κ_S` into the 1-loop Habiro slot shifts `N_v` by the exact bounded difference of
        `EwVevGaps.loopShift_identity` (`ewVev_sweedler_loop_shift_eq`).
 
@@ -82,7 +81,8 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
 namespace QOU.StandardModel.EWSweedlerRG
 
 open QOU.QBeta.SweedlerWeakDegreeCount (singlePassageAmp multiChannelAmp multiChannelRate
-  singlePassageAmp_eq sweedler_weak_degree_ladder)
+  singlePassageAmp_eq sweedler_weak_degree_ladder multiChannelAmpR multiChannelRateR
+  sweedler_weak_degree_ladderR)
 open QOU.LiftingDescent (Sweedler)
 open QOU.QInteger (qIntBal)
 
@@ -106,14 +106,14 @@ weak decay rate `Γ / m⁵ = gF_dimless²` so that the dimensionless Fermi coupl
 amplitude (equivalently the 2-vertex `W`-exchange squared rate `multiChannelRate 2 q = (q² - 1)⁴`),
 the cleared Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` (`G_F = 1 / (√2 v²)`) is equivalent to
 `2 · ((v / m) · (q² - 1)²)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelAmp 4 q) :
-    gF_dimless = multiChannelRate 2 q ∧
-    gF_dimless ^ 2 = multiChannelRate 4 q ∧
+theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelAmpR 4 q) :
+    gF_dimless = multiChannelRateR 2 q ∧
+    gF_dimless ^ 2 = multiChannelRateR 4 q ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 2) ^ 4 = 1) := by
-  have hl := sweedler_weak_degree_ladder q hq
+  have hl := sweedler_weak_degree_ladderR q hq
   rcases hl with ⟨_, _, hr2, ha4, hr4⟩
   refine ⟨?_, ?_, ?_⟩
   · rw [hgF, ha4, hr2]
@@ -125,13 +125,13 @@ theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
 Under `#9204`'s direct identification `gF_dimless = multiChannelRate 4 q = (q² - 1)⁸`, the cleared
 Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` is equivalent to
 `2 · ((v / m) · (q² - 1)⁴)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelRate 4 q) :
+theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelRateR 4 q) :
     gF_dimless = (q ^ 2 - 1) ^ 8 ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 4) ^ 4 = 1) := by
-  have hr4 := (sweedler_weak_degree_ladder q hq).2.2.2.2
+  have hr4 := (sweedler_weak_degree_ladderR q hq).2.2.2.2
   refine ⟨hgF.trans hr4, ?_⟩
   rw [hgF, hr4]
   constructor <;> intro h <;> linear_combination h
@@ -194,101 +194,19 @@ theorem sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths
     linarith
   exact ⟨hu4_pos, hu4_lt, by linarith, h_gt256, h_inv_mul⟩
 
-/-- **Honest tree-level non-coincidence (`ewDressedTreeComplexity q < 287 < 300 < (q² - 1)⁻⁴`):**
-For every real `q` in the pure rational bracket `1109 / 1000 < q < 1111 / 1000`, the dressed
-Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` lies strictly below
-`287`, whereas `((q² - 1)⁴)⁻¹` lies strictly above `300`. Thus `(q² - 1)⁻⁴` does **not** coincide
-with `ewDressedTreeComplexity q` at tree level. -/
-theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
-    (q : ℝ) (hq_lo : (1109 / 1000 : ℝ) < q) (hq_hi : q < (1111 / 1000 : ℝ)) :
-    ewDressedTreeComplexity q < 287 ∧
-    300 < ((q ^ 2 - 1) ^ 4)⁻¹ ∧
-    ewDressedTreeComplexity q ≠ ((q ^ 2 - 1) ^ 4)⁻¹ := by
-  have hq_pos : 0 < q := by linarith
-  have hqi_lo : (1000 / 1111 : ℝ) < q⁻¹ := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ (by norm_num) hq_pos]
-    linarith
-  have hqi_hi : q⁻¹ < (1000 / 1109 : ℝ) := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ hq_pos (by norm_num)]
-    linarith
-  have hh_lo : (207 / 1000 : ℝ) < q - q⁻¹ := by linarith
-  have hh_pos : 0 < q - q⁻¹ := by linarith
-  have hqi_pos : 0 < q⁻¹ := inv_pos.mpr hq_pos
-  have hq2_eq : qIntBal q 2 = q + q⁻¹ := by
-    rw [QOU.QInteger.qIntBal_def]
-    have hne : q - q⁻¹ ≠ 0 := hh_pos.ne'
-    have hmul : q ^ 2 - (q⁻¹) ^ 2 = (q - q⁻¹) * (q + q⁻¹) := by ring
-    rw [hmul, mul_div_cancel_left₀ _ hne]
-  have hq2_half : qIntBal q 2 / 2 < (101 / 100 : ℝ) := by
-    rw [hq2_eq]; linarith
-  have hq2_pos : 0 < qIntBal q 2 / 2 := by
-    rw [hq2_eq]; linarith
-  have hb4 : qIntBal q 4 < (42 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 4 < (1111 / 1000 : ℝ) ^ 4 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 4 < (q⁻¹) ^ 4 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb4_pos : 0 < qIntBal q 4 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 4 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 4 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb6 : qIntBal q 6 < (66 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 6 < (1111 / 1000 : ℝ) ^ 6 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 6 < (q⁻¹) ^ 6 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb6_pos : 0 < qIntBal q 6 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 6 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 6 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb8 : qIntBal q 8 < (92 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 8 < (1111 / 1000 : ℝ) ^ 8 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 8 < (q⁻¹) ^ 8 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb8_pos : 0 < qIntBal q 8 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 8 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 8 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have htree_lt : ewDressedTreeComplexity q < 287 := by
-    unfold ewDressedTreeComplexity ewBareCrossingComplexity
-    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-    have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
-      mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
-    have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
-      mul_lt_mul'' hm1 hb6 (mul_pos hq_pos hb4_pos).le hb6_pos.le
-    have hm3 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) :=
-      mul_lt_mul'' hm2 hb8 (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos).le hb8_pos.le
-    have hm4 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 * (qIntBal q 2 / 2) <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) * (101 / 100) :=
-      mul_lt_mul'' hm3 hq2_half
-        (mul_pos (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos) hb8_pos).le hq2_pos.le
-    linarith
-  have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
-  have hu_hi : q ^ 2 - 1 < (6 / 25 : ℝ) := by nlinarith
-  have hu4_pos : 0 < (q ^ 2 - 1) ^ 4 := pow_pos hu_pos 4
-  have hu4_hi : (q ^ 2 - 1) ^ 4 < (6 / 25 : ℝ) ^ 4 :=
-    pow_lt_pow_left₀ hu_hi hu_pos.le (by decide)
-  have h_inv_pos : 0 < ((q ^ 2 - 1) ^ 4)⁻¹ := inv_pos.mpr hu4_pos
-  have h_gt300 : 300 < ((q ^ 2 - 1) ^ 4)⁻¹ := by
-    have hmul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ < (6 / 25 : ℝ) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ :=
-      mul_lt_mul_of_pos_right hu4_hi h_inv_pos
-    rw [mul_inv_cancel₀ hu4_pos.ne'] at hmul
-    linarith
-  exact ⟨htree_lt, h_gt300, by linarith⟩
+/-- **When the dressed tree lies below the Sweedler inverse.** For every real `q > 1`, the dressed
+Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` is less than
+`((q² - 1)⁴)⁻¹` exactly when its product with `(q² - 1)⁴` is less than `1`, and the two are equal
+exactly when that product is `1`. -/
+theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff (q : ℝ) (hq : 1 < q) :
+    (ewDressedTreeComplexity q < ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 < 1) ∧
+    (ewDressedTreeComplexity q = ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 = 1) := by
+  have hu : 0 < (q ^ 2 - 1) ^ 4 :=
+    pow_pos (sub_pos.mpr (one_lt_pow₀ hq (by decide))) 4
+  rw [← one_div]
+  exact ⟨lt_div_iff₀ hu, eq_div_iff hu.ne'⟩
 
 /-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
 (`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`

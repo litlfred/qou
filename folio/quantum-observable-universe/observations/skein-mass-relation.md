@@ -6,14 +6,15 @@ J(L_+) - J(L_-) = (q - q^{-1})\,J(L_0)
 $$
 
 up to the framing and normalisation of the Markov trace. The mass functional
-does **not** obey a skein relation. For any volume-proportional ansatz
-$\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ (including the bare topological carrier $\rho \equiv 1$), take one crossing of
-the figure-eight knot $4_1$. Changing it gives the unknot, and smoothing it gives
-the Hopf link. Both have hyperbolic volume $0$, so any relation
-$a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)$ with $a \neq 0$
-would force $\mathfrak{m}(4_1) = 0$, while $\mathrm{Vol}(4_1) \approx 2.0299 > 0$, so that $\mathfrak{m}(4_1) \neq 0$ whenever $m_e \neq 0$ and $\rho(4_1) \neq 0$.
+does **not** obey a skein relation: for a volume-proportional mass this is
+[the no-skein proposition](#prop:no-skein-mass-relation), whose counterexample is
+one crossing of the figure-eight knot $4_1$, where the crossing change and the
+smoothing (the unknot and the Hopf link) have hyperbolic volume $0$ while $4_1$ does not.
 For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$ the absolute value also breaks
-linearity, so no skein relation descends from the one the trace satisfies.
+linearity, so no skein relation descends from the one the trace satisfies:
+taking absolute values in the Hecke skein relation yields only the inequality
+$\bigl|\mathfrak{m}(L_+) - \mathfrak{m}(L_-)\bigr| \le |q - q^{-1}|\,\mathfrak{m}(L_0)$,
+not a linear relation among the masses.
 
 Evaluating the lepton mass ratio $m_{\mu}/m_{e}$ determines the local :refterm[aether deformation parameter]{#aether-parameter} $q$:
 

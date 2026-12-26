@@ -1,0 +1,246 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:04:13.122540+00:00",
+  "commitSha": "8a7881d2e1964765431c750dcc8aed9463edbbd9",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_gauge_invariance_pillars_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N37N45ConventionGaugeInvarianceBridge exact SymPy ring checks"
+    },
+    {
+      "name": "dual_flint_115dps_vs_mpmath_115dps_all_observables_below_1e_minus_105",
+      "computed": "2.1241467858681961188e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "115-dps flint.arb vs 115-dps mpmath across q_0, CKM/PMNS moduli, J, (e1,e2,e3), q-dims"
+    },
+    {
+      "name": "all_n37_and_n45_physical_observable_invariance_drifts_below_1e_minus_105",
+      "computed": "1.3176438091208245124e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Charge squares, anomalies, |V_ij|^2, |U_ij|^2, J^2, (e1,e2,det H), B(Z,N), T_tree, F7, P_{2g}"
+    },
+    {
+      "name": "signed_jarlskog_J_strictly_n37_odd_and_n45_invariant",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N37N45ConventionGaugeInvarianceBridge Theorem 2"
+    },
+    {
+      "name": "z2_n37_x_z2_n45_four_character_separation_and_positivity_kill_of_n45",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N37N45ConventionGaugeInvarianceBridge Theorem 6"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 173,
+  "computation": "n37-n45-convention-gauge-invariance",
+  "scriptFile": "n37_n45_convention_gauge_invariance_probe.py",
+  "scriptHash": "dd48dcb5e690",
+  "scriptCommitSha": "8a7881d2e1964765431c750dcc8aed9463edbbd9",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n37_n45_convention_gauge_invariance_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n37_n45_convention_gauge_invariance_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 115-dps python-flint (flint.arb) + 115-dps mpmath (85-dps output) & exact SymPy witness certifying N37N45ConventionGaugeInvarianceBridge.lean: complete algebraic gauge invariance of electric charge squares, all 6 SM anomalies, CKM/PMNS mixing moduli |V_ij|^2 and |U_ij|^2, unitarity sums, Jarlskog-squared J^2, 3x3 Hermitian mass-squared characteristic invariants (e_1, e_2, det H), nuclear binding energies, and q-dimension traces under N37 and N45, with clean isolation of convention-odd labels.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.N37N45ConventionGaugeInvarianceBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "measurement_based_assertions": 0,
+      "sympy_defects": {
+        "sec1_n37_charges_and_six_anomalies_defect": 0,
+        "sec2_mixing_moduli_and_jarlskog_plaquette_defect": 0,
+        "sec3_hermitian_mass_spectrum_invariants_defect": 0,
+        "sec3_nuclear_binding_n37_invariance_defect": 0,
+        "sec4_n45_qdim_and_substrate_invariance_defect": 0
+      },
+      "working_dps_flint": 115,
+      "working_dps_mpmath": 115,
+      "output_dps": 85,
+      "global_max_invariance_drift": "1.3176438091208245124e-115",
+      "global_max_flint_vs_mpmath_rel_diff": "2.1241467858681961188e-113"
+    },
+    "sec1_n37_charge_squares_and_anomalies": {
+      "s37_plus1": {
+        "Q_e_linear_N37_odd": "-1.0",
+        "Q_u_linear_N37_odd": "0.66666666666666666667",
+        "Q_d_linear_N37_odd": "-0.33333333333333333333",
+        "tr5_Q2_invariant": "1.33333333333333333333333333333",
+        "a5_2sin2thetaW_invariant": "0.75",
+        "neg6_Qbar_Qe_invariant": "1.0",
+        "all_four_SM_anomaly_sums": "0"
+      },
+      "s37_minus1": {
+        "Q_e_linear_N37_odd": "1.0",
+        "Q_u_linear_N37_odd": "-0.66666666666666666667",
+        "Q_d_linear_N37_odd": "0.33333333333333333333",
+        "tr5_Q2_invariant": "1.33333333333333333333333333333",
+        "a5_2sin2thetaW_invariant": "0.75",
+        "neg6_Qbar_Qe_invariant": "1.0",
+        "all_four_SM_anomaly_sums": "0"
+      }
+    },
+    "sec2_ckm_pmns_mixing_and_jarlskog_85dps": {
+      "CKM_substrate_q0": {
+        "J_signed_s37_plus1_85dps": "0.00003531843420768166520863443787668819242013518692720165968334249112719699467645783545931",
+        "J_squared_invariant_85dps": "0.000000001247391794882338414494177312381144037807355384561844205515465397919803497139662523444",
+        "max_moduli_sq_drift": "2.537941837315649e-116",
+        "max_unitarity_drift": "3.806912755973474e-116",
+        "max_J_squared_drift": "1.586213648322281e-117",
+        "max_J_N37_sign_flip_resid": "3.655726767617756e-118"
+      },
+      "PMNS_substrate_q0": {
+        "J_signed_s37_plus1_85dps": "-0.03408194704802042193573831806951001211263998040598642703063606366176687911462820376082",
+        "J_squared_invariant_85dps": "0.001161579114584067952968902447514702932250463678839365980323815081812526263363802385784",
+        "max_moduli_sq_drift": "1.268970918657825e-116",
+        "max_unitarity_drift": "1.268970918657825e-116",
+        "max_J_squared_drift": "4.758640944966842e-117",
+        "max_J_N37_sign_flip_resid": "4.758640944966842e-117"
+      }
+    },
+    "sec3_mass_spectrum_and_nuclear_binding": {
+      "hermitian_3x3_e1_85dps": "11.20969445272485449853544064829811481397652711870866969131627087873879745392535364503",
+      "hermitian_3x3_e2_85dps": "20.36025832979666900315015768717990382346492037645212929861572088324634439321736751698",
+      "hermitian_3x3_e3_detH_85dps": "6.163588234690643145797565591899688323232379258522080096894126067425525144962729208787",
+      "max_rel_drift_under_N37_N45": "1.3176438091208245124e-115",
+      "nuclear_binding_n37_sweep": {
+        "He4": {
+          "Z": "2",
+          "N": "2",
+          "coulomb_Q_QminusQp_both_s37": "2",
+          "asymmetry_4T3sq_both_s37": "0",
+          "binding_n37_flip_drift": "0.0"
+        },
+        "C12": {
+          "Z": "6",
+          "N": "6",
+          "coulomb_Q_QminusQp_both_s37": "30",
+          "asymmetry_4T3sq_both_s37": "0",
+          "binding_n37_flip_drift": "0.0"
+        },
+        "O16": {
+          "Z": "8",
+          "N": "8",
+          "coulomb_Q_QminusQp_both_s37": "56",
+          "asymmetry_4T3sq_both_s37": "0",
+          "binding_n37_flip_drift": "0.0"
+        },
+        "Fe56": {
+          "Z": "26",
+          "N": "30",
+          "coulomb_Q_QminusQp_both_s37": "650",
+          "asymmetry_4T3sq_both_s37": "16",
+          "binding_n37_flip_drift": "0.0"
+        },
+        "Pb208": {
+          "Z": "82",
+          "N": "126",
+          "coulomb_Q_QminusQp_both_s37": "6642",
+          "asymmetry_4T3sq_both_s37": "1936",
+          "binding_n37_flip_drift": "0.0"
+        }
+      }
+    },
+    "sec4_n45_qdim_and_substrate_invariance_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "T_tree_q_9_10_both_s45": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "Delta_B3_q0_both_s45": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+      "Borromean_core_both_s45": "2.99418581297996408672819936801871670008913958251181483468282894849667651424274711274",
+      "q2_N45_odd_s45_plus1": "2.01089686670712229975249197809",
+      "q2_N45_odd_s45_minus1": "-2.01089686670712229975249197809",
+      "max_n45_even_sector_drift": "0.0"
+    },
+    "parity_classification_summary": {
+      "doubly_invariant_plus_plus": [
+        "Q_f^2, Q_i*Q_j, tr_5(Q^2)=4/3 (a_5=3/4), -6*Qbar*Q_e=1, all 6 SM anomaly sums (=0)",
+        "|V_ij|^2, |U_ij|^2, unitarity sums, Re(Jarlskog plaquette), J^2",
+        "3x3 Hermitian mass-squared characteristic polynomial (e_1, e_2, det H), Koide ratio, Type-I seesaw |m_nu|^2|M_R|^2=|m_D|^4",
+        "Nuclear binding energy B(Z,N) (Coulomb Z(Z-1), asymmetry (N-Z)^2, Q-value differences)",
+        "[2m+1]_q, [k]_q^2, T_tree=q[9][10], F7 modes 1-qi^{2k}, Plancherel P_{2g}, h^2, Borromean core, q^6, W_FG(2m), N70 D_{2m+1}, N18 q^{2k}-1"
+      ],
+      "pure_n37_odd_minus_plus_labels_only": [
+        "Linear charges (Q_e, Q_u, Q_d, Q_p), linear hypercharges Y_f, nuclear T_3=(Z-N)/2, signed Jarlskog J"
+      ],
+      "pure_n45_odd_plus_minus_killed_by_positivity": [
+        "Bare q, qi, h=q-qi, even [2m]_q, odd W_FG(2m+1), z_2=q^3/(1+q^2), 1-loop Habiro H=[2]_q/(8 pi)"
+      ],
+      "honest_status": "N45's sign bit is uniquely killed by positivity q > 0 (leaving deterministic Wenzl reparameterization and unphysical U(1)^3 x U(1)^3 phase rephasing); N37 survives as an irreducible pure Z_2 naming convention (e^- <-> e^+) leaving every physical (+,+) observable identically invariant. fake_retirements = 0."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published experimental reference datasets strictly isolated from all probe calculations and pass/fail assertions.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell & B. N. Taylor (CODATA 2022), Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "alpha_em_inv_0": {
+            "value": "137.035999177",
+            "uncertainty": "0.000000021"
+          }
+        },
+        "PDG_2024": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "J_CKM": {
+            "value": "3.12e-5",
+            "uncertainty": "0.09e-5"
+          },
+          "cpt_electron_mass_diff_bound": {
+            "value": "8e-9",
+            "note": "|m(e+) - m(e-)|/m(e) < 8e-9 (90% CL)"
+          }
+        },
+        "NuFIT_6_0": {
+          "citation": "I. Esteban et al. (NuFIT 6.0, IC24), JHEP 12 (2024) 216",
+          "sin2_theta12_NO": {
+            "value": "0.308",
+            "uncertainty": "0.012"
+          }
+        },
+        "AME2020": {
+          "citation": "M. Wang, W. J. Huang, F. G. Kondev, G. Audi & S. Naimi, Chinese Phys. C 45, 030003 (2021)",
+          "Fe56_B_per_A_keV": {
+            "value": "8790.354",
+            "uncertainty": "0.004"
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -19,7 +19,7 @@ include hq
 
 theorem hecke_pair_odd_fail_explicit {k : ℕ} (he : Even k)
     (hk : QOU.Mass.PairOddBound.pairThreshold ((q - q⁻¹) ^ 2) < k) :
-    Matrix.trace (heckePrefix q * heckeBond q ^ (k + 1)) < 0 := by
+    LinearMap.trace ℝ _ (heckePrefix q * heckeBond q ^ (k + 1)) < 0 := by
   rw [pair_trace_eq q hq]; exact QOU.Mass.PairOddBound.pair42_odd_fail_explicit q hq he hk
 
 end Real
