@@ -2678,7 +2678,6 @@
   },
   "QOU/Nuclear/NPCurrentLoopUnit.lean": {
    "field-class": 2,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: failed to synthesize HDiv R ℕ R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -2700,7 +2699,6 @@
   },
   "QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean": {
    "field-class": 8,
-   "field-tactic": 5,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize HDiv K K ?m.10). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -2711,7 +2709,6 @@
   },
   "QOU/Nuclear/WeightSpaceMarkov.lean": {
    "field-class": 2,
-   "field-tactic": 15,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (78 errors; first: failed to synthesize Inv R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },

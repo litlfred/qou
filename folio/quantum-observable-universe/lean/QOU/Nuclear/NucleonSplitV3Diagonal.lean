@@ -199,12 +199,14 @@ theorem ratio_00 (h : den0 q ≠ 0) :
 theorem ratio_01 (h : den1 q ≠ 0) :
     ratio q 0 1 = q ^ 8 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_one' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  ring
 
 theorem ratio_02 (h : den2 q ≠ 0) :
     ratio q 0 2 = q ^ 4 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den2 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_two' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  ring
 
 theorem ratio_10 (h : den0 q ≠ 0) : ratio q 1 0 = q ^ 6 / den0 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_zero' q hq]
@@ -214,11 +216,13 @@ theorem ratio_10 (h : den0 q ≠ 0) : ratio q 1 0 = q ^ 6 / den0 q := by
 /-- **The middle (structurally selected) pairing `udu ↔ dud`.** -/
 theorem ratio_11 (h : den1 q ≠ 0) : ratio q 1 1 = -q ^ 8 / den1 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_one' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  ring
 
 theorem ratio_12 (h : den2 q ≠ 0) : ratio q 1 2 = -q ^ 4 / den2 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_two' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  ring
 
 theorem ratio_20 (h : den0 q ≠ 0) :
     ratio q 2 0 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den0 q := by
@@ -230,12 +234,17 @@ theorem ratio_20 (h : den0 q ≠ 0) :
 theorem ratio_21 (h : den1 q ≠ 0) :
     ratio q 2 1 = -q ^ 2 * (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_one' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  linear_combination (-q ^ 2 * (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * (den1 q)⁻¹) *
+    mul_inv_cancel₀ (pow_ne_zero 6 hq)
 
 theorem ratio_22 (h : den2 q ≠ 0) :
     ratio q 2 2 = -(2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / (q ^ 2 * den2 q) := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_two' q hq]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, inv_neg]
+  linear_combination ((2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * (den2 q)⁻¹ * q ^ 4 * (q ^ 6)⁻¹) *
+      mul_inv_cancel₀ (pow_ne_zero 2 hq) +
+    (-(2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * (den2 q)⁻¹ * (q ^ 2)⁻¹) * mul_inv_cancel₀ (pow_ne_zero 6 hq)
 
 /-- The product over the same-position matching (`duu↔udd`, `udu↔dud`, `uud↔ddu`). Every perfect
 matching has this product (`ratio_matching_prod_eq`), so its cube root is the class geometric

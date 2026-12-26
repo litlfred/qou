@@ -286,8 +286,8 @@ theorem phi_eq_traces (q : R) (hq : q ≠ 0) (W1 W3 : Matrix (Fin 4) (Fin 4) R)
   simp only [tnL, tpL, M1, M2, M3, Matrix.trace, Matrix.diag, Matrix.diagonal_mul,
     Fin.sum_univ_four, Fin.sum_univ_six]
   simp
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q*q⁻¹ + 1)*((W3 1 1) + (W3 2 2) + (W3 3 3))) * (mul_inv_cancel₀ hq)
 
 /-- **Left placement keeps the ratio, for every word.** With the nucleon on strands `0–2`
 and the ruled functional, `E_n = q⁻² · E_p` for every braid word on four strands. -/
@@ -2060,7 +2060,12 @@ theorem wR_3_2_entry (q : R) (hq : q ≠ 0) :
 theorem wL_tp (q : R) (hq : q ≠ 0) :
     tpL q (word1 q wL) (word3 q wL) (word2 q wL) = ((-q^16 + 3*q^14 - 3*q^12 + 7*q^10 - 6*q^8 + 7*q^6 - 3*q^4 + 3*q^2 - 1) / (q^10)) := by
   simp only [tpL, wL_2_0_entry q hq, wL_2_1_entry q hq, wL_2_3_entry q hq, wL_3_1_entry q hq, wL_3_2_entry q hq, wL_3_3_entry q hq]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination (q⁻¹^4*(q*q⁻¹ + 1)*(q^14*q⁻¹^4 - 3*q^12*q⁻¹^4 + q^12*q⁻¹^2
+      + 4*q^10*q⁻¹^4 - 3*q^10*q⁻¹^2 - 7*q^8*q⁻¹^4 + 4*q^8*q⁻¹^2 + q^8
+      + 4*q^6*q⁻¹^4 - 7*q^6*q⁻¹^2 - 3*q^6 - 2*q^4*q⁻¹^4 + 4*q^4*q⁻¹^2
+      + q^4 - q^2*q⁻¹^4 - 2*q^2*q⁻¹^2 - q⁻¹^2 - 2)) * e
 
 /-- The ruled split `ε = (tp − tn)/[2]⁴` on `wL`, using `left_ratio`. -/
 theorem wL_eps (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
@@ -2071,12 +2076,26 @@ theorem wL_eps (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     apply h2
     have e : q * (q + q⁻¹) = q ^ 2 + 1 := by rw [mul_add, mul_inv_cancel₀ hq]; ring
     rw [← e, h0, mul_zero]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have es := mul_inv_cancel₀ this
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e)
+  subst hST
+  · linear_combination (T^4*q⁻¹^8*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 - q^2 + 1)*(q^16 - 3*q^14
+      + 3*q^12 - 7*q^10 + 6*q^8 - 7*q^6 + 3*q^4 - 3*q^2 + 1)) * e
 
 theorem wAL_tp (q : R) (hq : q ≠ 0) :
     tpL q (word1 q wAL) (word3 q wAL) (word2 q wAL) = ((-q^16 + 3*q^14 - 4*q^12 + 8*q^10 - 6*q^8 + 8*q^6 - 4*q^4 + 3*q^2 - 1) / (q^8)) := by
   simp only [tpL, wAL_2_0_entry q hq, wAL_2_1_entry q hq, wAL_2_3_entry q hq, wAL_3_1_entry q hq, wAL_3_2_entry q hq, wAL_3_3_entry q hq]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination ((q*q⁻¹ + 1)*(q^14*q⁻¹^6 - 3*q^12*q⁻¹^6 + q^12*q⁻¹^4
+      + 4*q^10*q⁻¹^6 - 3*q^10*q⁻¹^4 + q^10*q⁻¹^2 - 6*q^8*q⁻¹^6 + 4*q^8*q⁻¹^4 - 3*q^8*q⁻¹^2 + q^8
+      + 3*q^6*q⁻¹^6 - 6*q^6*q⁻¹^4 + 4*q^6*q⁻¹^2 - 3*q^6 - 3*q^4*q⁻¹^6 + 3*q^4*q⁻¹^4 - 6*q^4*q⁻¹^2
+      + 3*q^4 - 3*q^2*q⁻¹^4 + 3*q^2*q⁻¹^2 - 2*q^2 - 3*q⁻¹^2)) * e
 
 /-- The ruled split `ε = (tp − tn)/[2]⁴` on `wAL`, using `left_ratio`. -/
 theorem wAL_eps (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
@@ -2087,23 +2106,44 @@ theorem wAL_eps (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     apply h2
     have e : q * (q + q⁻¹) = q ^ 2 + 1 := by rw [mul_add, mul_inv_cancel₀ hq]; ring
     rw [← e, h0, mul_zero]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have es := mul_inv_cancel₀ this
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e)
+  subst hST
+  · linear_combination (T^4*q⁻¹^6*(q^4 + 1)*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 - q^2 + 1)*(q^12 - 3*q^10
+      + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2 + 1)) * e
 
 theorem wR_tp (q : R) (hq : q ≠ 0) :
     tpR q (word1 q wR) (word3 q wR) (word2 q wR) = ((-q^12 + 5*q^10 - 6*q^8 + 9*q^6 - 5*q^4 + 6*q^2 - 2) / (q^8)) := by
   simp only [tpR, wR_1_1_entry q hq, wR_1_2_entry q hq, wR_1_3_entry q hq, wR_2_0_entry q hq, wR_2_1_entry q hq, wR_2_2_entry q hq, wR_2_3_entry q hq, wR_2_4_entry q hq, wR_2_5_entry q hq, wR_3_0_entry q hq, wR_3_1_entry q hq, wR_3_2_entry q hq]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination (-q⁻¹^4*(q*q⁻¹ + 1)*(q^12*q⁻¹^4 - 5*q^10*q⁻¹^4 + q^10*q⁻¹^2
+      + 9*q^8*q⁻¹^4 - 4*q^8*q⁻¹^2 - 10*q^6*q⁻¹^4 + 8*q^6*q⁻¹^2 - q^6 + 7*q^4*q⁻¹^4 - 6*q^4*q⁻¹^2
+      + 3*q^4 - 4*q^2*q⁻¹^4 + 5*q^2*q⁻¹^2 - 2*q^2 + q⁻¹^4 - q⁻¹^2 + 1)) * e
 
 theorem wR_tn (q : R) (hq : q ≠ 0) :
     tnR q (word1 q wR) (word3 q wR) (word2 q wR) = ((-q^18 + 4*q^16 - 6*q^14 + 9*q^12 - 8*q^10 + 7*q^8 - q^6 + q^4 + 2*q^2 - 1) / (q^12)) := by
   simp only [tnR, wR_1_1_entry q hq, wR_1_2_entry q hq, wR_1_3_entry q hq, wR_2_0_entry q hq, wR_2_1_entry q hq, wR_2_2_entry q hq, wR_2_3_entry q hq, wR_2_4_entry q hq, wR_2_5_entry q hq, wR_3_0_entry q hq, wR_3_1_entry q hq, wR_3_2_entry q hq]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination (q⁻¹^4*(q*q⁻¹ + 1)*(q^16*q⁻¹^6 - 4*q^14*q⁻¹^6 + q^14*q⁻¹^4
+      + 6*q^12*q⁻¹^6 - 4*q^12*q⁻¹^4 + q^12*q⁻¹^2 - 9*q^10*q⁻¹^6 + 7*q^10*q⁻¹^4 - 4*q^10*q⁻¹^2
+      + 8*q^8*q⁻¹^6 - 9*q^8*q⁻¹^4 + 7*q^8*q⁻¹^2 - 7*q^6*q⁻¹^6 + 4*q^6*q⁻¹^4 - 9*q^6*q⁻¹^2
+      + 3*q^4*q⁻¹^6 + q^4*q⁻¹^4 + 4*q^4*q⁻¹^2 - 2*q^4 - 4*q^2*q⁻¹^6 - 4*q^2*q⁻¹^4 + q^2*q⁻¹^2
+      + 3*q^2 + q⁻¹^6 - 4*q⁻¹^2 - 2)) * e
 
 /-- **Right placement breaks the ratio:** the defect `E_n − q⁻²E_p`, of order `h²`. -/
 theorem wR_defect (q : R) (hq : q ≠ 0) :
     tnR q (word1 q wR) (word3 q wR) (word2 q wR) - q⁻¹ ^ 2 * tpR q (word1 q wR) (word3 q wR) (word2 q wR) = ((-q^18 + 4*q^16 - 5*q^14 + 4*q^12 - 2*q^10 - 2*q^8 + 4*q^6 - 5*q^4 + 4*q^2 - 1) / (q^12)) := by
   rw [wR_tp q hq, wR_tn q hq]
-  field_simp <;> ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination (-q⁻¹^10*(q*q⁻¹ + 1)*(q^12 - 5*q^10 + 6*q^8 - 9*q^6 + 5*q^4 - 6*q^2 + 2)) * e
 
 end QOU.QBeta.HydrogenFlavourSplit
 
