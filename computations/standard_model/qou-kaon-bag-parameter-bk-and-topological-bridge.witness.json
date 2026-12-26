@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:41:31.809083+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T17:33:15.408504+00:00",
+  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 302,
+  "durationMs": 245,
   "computation": "qou-kaon-bag-parameter-bk-and-topological-bridge",
   "scriptFile": "qou_kaon_bag_parameter_bk_and_topological_bridge_probe.py",
   "scriptHash": "959ab342496e",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -67,7 +67,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
