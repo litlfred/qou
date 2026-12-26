@@ -23,8 +23,8 @@
   },
   "BraidKnotOctonion/GelfandZetlinTrace.lean": {
    "field-class": 1,
-   "pr": "branch claude/biane-characters-concentrate (bean qou-bia2) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
+   "pr": "branch claude/biane-characters-concentrate (bean qou-bia2) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB, Carl, 2026-12-26: field-bound by statement] Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
   },
   "BraidKnotOctonion/HeckeBranchedBasis.lean": {
    "field-class": 1,
@@ -38,8 +38,8 @@
   },
   "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
    "field-class": 1,
-   "pr": "branch claude/hecke-character-table (bean qou-w8cg) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1)). Ring forms (Dec 25): CharTableRing.markov_weights_unique_ring (units [1]_q..[m+1]_q) and HeckeCharacterTableSeminormal (seminormal characters, under hsep); the field section keeps only the q ≠ 0 / not-a-root-of-unity corollaries, including observation_eq_sum_heckeChar."
+   "pr": "branch claude/hecke-character-table (bean qou-w8cg) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB, Carl, 2026-12-26: field-bound by statement] Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1)). Ring forms (Dec 25): CharTableRing.markov_weights_unique_ring (units [1]_q..[m+1]_q) and HeckeCharacterTableSeminormal (seminormal characters, under hsep); the field section keeps only the q ≠ 0 / not-a-root-of-unity corollaries, including observation_eq_sum_heckeChar."
   },
   "BraidKnotOctonion/HeckeLittlewoodRichardson.lean": {
    "field-class": 1,
@@ -253,8 +253,8 @@
   },
   "BraidKnotOctonion/RossoJonesSpecht.lean": {
    "field-class": 1,
-   "pr": "branch claude/rosso-jones-specht-7rv0kw — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the tensor model it bridges (Em, S, Wmod in SchurWeylTrace) is defined over a field because its operators carry q inverse; the Specht step is exists_hwSpace_equiv_specht, over a field of characteristic 0 since modules are compared by traces."
+   "pr": "branch claude/rosso-jones-specht-7rv0kw — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB, Carl, 2026-12-26: field-bound by statement] Hand-reviewed 2026-12-23: the tensor model it bridges (Em, S, Wmod in SchurWeylTrace) is defined over a field because its operators carry q inverse; the Specht step is exists_hwSpace_equiv_specht, over a field of characteristic 0 since modules are compared by traces."
   },
   "BraidKnotOctonion/RossoJonesTwoRow.lean": {
    "field-class": 1,
@@ -309,8 +309,8 @@
   },
   "BraidKnotOctonion/TensorTowerDetection.lean": {
    "field-class": 1,
-   "pr": "branch claude/project-thread-7qhxct — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
+   "pr": "branch claude/project-thread-7qhxct — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB (Carl, 2026-12-26)",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB, Carl, 2026-12-26: field-bound by statement] Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
   },
   "BraidKnotOctonion/TensorTowerLimit.lean": {
    "field-class": 1,

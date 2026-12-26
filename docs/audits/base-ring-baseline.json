@@ -892,18 +892,16 @@
    "field-class": 1
   },
   "QOU/BringsSurface/OhtsukiKappaFormal.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/BringsSurface/PlanckStepAtomicity.lean": {
    "field-class": 1
   },
   "QOU/BringsSurface/SubstrateClockUniqueness.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/BringsSurface/SurrealRateCalculus.lean": {
-   "field-class": 6
+   "field-class": 5
   },
   "QOU/BringsSurface/WignerAxiom.lean": {
    "field-class": 1
