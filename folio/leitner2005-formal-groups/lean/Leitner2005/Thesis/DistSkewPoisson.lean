@@ -1,6 +1,9 @@
 import Leitner2005.Algebra.Lie.OrderedBiderivation
 import Leitner2005.Thesis.DistCommutativeModel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Proposition 6.2.5: the skew Poisson structure `π_<` on `C_x`
 
@@ -138,7 +141,7 @@ lemma dig_idxM {m : ι × ℕ →₀ ℕ} (hm : ∀ x, m x < p) : dig p (idxM p 
   classical
   let w : List (ι × ℕ) := ((Finsupp.toMultiset m).map toLex).sort (· ≤ ·) |>.map ofLex
   have hw : cnt w = m := by
-    ext x
+    refine Finsupp.ext fun x => ?_
     rw [@cnt_apply _ instBEqOfDecidableEq _ w x, ← Multiset.coe_count, ← Multiset.map_coe,
       Multiset.sort_eq, Multiset.map_map]
     simp
@@ -187,8 +190,8 @@ lemma cgen_comm (x y : ι × ℕ) : cgen G p x * cgen G p y = cgen G p y * cgen 
 lemma cx_mul_comm (a b : Cx G p) : a * b = b * a := by
   obtain ⟨a, rfl⟩ := RingQuot.mkAlgHom_surjective R _ a
   obtain ⟨b, rfl⟩ := RingQuot.mkAlgHom_surjective R _ b
-  have hw : ∀ v w : FreeMonoid (ι × ℕ), Commute (qC G p (Finsupp.single v 1))
-      (qC G p (Finsupp.single w 1)) := by
+  have hw : ∀ v w : FreeMonoid (ι × ℕ), Commute (qC G p (MonoidAlgebra.single v 1))
+      (qC G p (MonoidAlgebra.single w 1)) := by
     intro v w
     change Commute (qC G p (ofW v.toList)) (qC G p (ofW w.toList))
     rw [qC_ofW, qC_ofW]
@@ -197,16 +200,16 @@ lemma cx_mul_comm (a b : Cx G p) : a * b = b * a := by
     obtain ⟨y, -, rfl⟩ := List.mem_map.mp hy
     exact cgen_comm G p x y
   change Commute (qC G p a) (qC G p b)
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; exact Commute.zero_left _
   | add a a' h h' => rw [map_add]; exact h.add_left h'
   | single v r =>
-    induction b using Finsupp.induction_linear with
+    induction b using MonoidAlgebra.induction_linear with
     | zero => rw [map_zero]; exact Commute.zero_right _
     | add b b' h h' => rw [map_add]; exact h.add_right h'
     | single w s =>
-      rw [← mul_one r, ← mul_one s, ← smul_eq_mul, ← smul_eq_mul, ← Finsupp.smul_single,
-        ← Finsupp.smul_single, map_smul, map_smul]
+      rw [← mul_one r, ← mul_one s, ← smul_eq_mul, ← smul_eq_mul, ← MonoidAlgebra.smul_single,
+        ← MonoidAlgebra.smul_single, map_smul, map_smul]
       exact ((hw v w).smul_left r).smul_right s
 
 instance : CommRing (Cx G p) :=
@@ -315,7 +318,7 @@ lemma cmon_mem_cxFilt (m : ι × ℕ →₀ ℕ) :
     rw [cmon_eq_basis p hgeo hc fun x => (Fact.out : p.Prime).pos]
     exact basis_mem_cxFilt p hgeo hc le_rfl
   | add m n hm hn =>
-    rw [cmon_add, map_add, Finsupp.degree_add]
+    rw [cmon_add, map_add, map_add]
     exact mul_mem_cxFilt p hgeo hc hm hn
   | single x n =>
     induction n with
@@ -323,7 +326,7 @@ lemma cmon_mem_cxFilt (m : ι × ℕ →₀ ℕ) :
       rw [Finsupp.single_zero, cmon_eq_basis p hgeo hc fun x => (Fact.out : p.Prime).pos]
       exact basis_mem_cxFilt p hgeo hc le_rfl
     | succ n ih =>
-      rw [Finsupp.single_add, cmon_add, map_add, Finsupp.degree_add]
+      rw [Finsupp.single_add, cmon_add, map_add, map_add]
       refine mul_mem_cxFilt p hgeo hc ih ?_
       rw [cmon_eq_basis p hgeo hc fun y => ?_]
       · exact basis_mem_cxFilt p hgeo hc le_rfl
@@ -466,7 +469,7 @@ lemma idxM_sub_degree {m : ι × ℕ →₀ ℕ} {η : ι × ℕ} (hη : m η �
     (idxM p (m - Finsupp.single η 1)).degree + p ^ η.2 = (idxM p m).degree := by
   have h : m - Finsupp.single η 1 + Finsupp.single η 1 = m :=
     tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hη))
-  conv_rhs => rw [← h, map_add, Finsupp.degree_add, idxM_single, one_mul, Finsupp.degree_single]
+  conv_rhs => rw [← h, map_add, map_add, idxM_single, one_mul, Finsupp.degree_single]
 
 /-- `π_<` is filtered. -/
 theorem piLt_isFiltered : IsFiltered (cxFilt p hgeo hc) (piLt p hgeo hc) := by
