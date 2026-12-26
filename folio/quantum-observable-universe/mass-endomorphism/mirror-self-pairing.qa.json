@@ -35,6 +35,22 @@
         "reviewed_at": "2026-12-15T18:13:04.671Z",
         "reviewed_sha": "78313625257dcc1ff932268770a00e7de6131fb6",
         "notes": "Re-review after the owner-requested Matrix-to-End refactor (card 17:58Z): [2,1] block = gen0/gen1 in BurauTwoBlockEnd (toMatrix' equals the narrative matrices), specialisation via burauEnd_natural plus lift a+bq -> a+bi, bridge twisted g = i^e(g) burauNeg g; heckeBraidThree_injective unchanged in meaning; chi21_beta_mirror via trace_beta_mirror. No sorry, axioms propext/Classical.choice/Quot.sound (selfPairing_mirror: propext/Quot.sound). Wording fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "d78012492611",
+          "ts": "22ce4ebdc6fa",
+          "lean": "9d11a01de47c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T15:10:38.000Z",
+        "reviewed_sha": "5d658f2747b5143d42ac75d87043c9262320d652",
+        "notes": "Cold re-review at 5d658f2747. Commit 5d658f2747 changes only the closing remark of the .md and the module docstring/Ref comment of MirrorSelfPairing.lean; statement, proof, .ts and theorem bodies unchanged. Statement matches selfPairing_mirror: trace (hcyc), R-linear (hsub, hsmul), tau 1 = 1, tau a = z, Markov at sigma_1^-1 = a - h (hmarkov), conclusion tau(a(b-h)(a-h)b) = z(z-h); [2,1] character via GaugeHeckeBraidThree.chi21_beta_mirror (authorNote). Proof steps 1-4 explain the conjugation, cyclic move and Markov step as in the Lean. New link: prop:chirality-self-pairing-values does collect the self-pairing under the inverse, mirror and reversal readings (for the trefoil and figure-eight braids), so the citing sentence is supported; non-blocking nit: it gives values for those braids, not for beta = sigma_1 sigma_2^-1 itself. Pass."
       }
     ]
   },
