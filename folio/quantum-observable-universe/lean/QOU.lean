@@ -2194,6 +2194,7 @@ import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
 import QOU.Confinement.CommutantDimension
+import QOU.Confinement.GenericDiagonal
 import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
@@ -5056,7 +5057,6 @@ import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.FlavourResidualS4Patterns
 import QOU.StandardModel.FormLadderAnchorDominance
-import QOU.StandardModel.FormLadderAnchorDominanceChecks
 import QOU.StandardModel.FortyFourDecadeScaleSpanningClosureCapstone
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.StandardModel.FramingIsAChoice
@@ -5082,6 +5082,7 @@ import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
+import QOU.StandardModel.GmoNonetEpsilonSize
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge

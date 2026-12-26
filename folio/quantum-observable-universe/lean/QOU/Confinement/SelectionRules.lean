@@ -30,7 +30,7 @@ Two eigenspaces of two different symmetries recur:
      `QOU.BraidsAndKnots.deltaSign_mixed`).
    - `nonneg_sum_ne_neg_target` is the common cause of TWO of the six refuted Δ_λ
      ansätze (`QOU.BraidKnot.DeltaLambdaRefutation`): the Frobenius co-Casimir
-     `1/dim_q(λ) > 0` (row B, `coCasimir_wrong_sign`) and the crystal-graph KL route
+     `1/dim_q(λ) > 0` (row B, `positive_sum_misses_negative_target`) and the crystal-graph KL route
      (row E, KL multiplicities `n^w_λ ≥ 0` — the KL-positivity prune). No non-negative
      combination of non-negative operators can equal a strictly negative target, so on
      the partitions where `Δ_λ < 0` every positive ansatz is excluded *up front*.

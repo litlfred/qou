@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rusakov1990",
+  "type": "article-journal",
+  "title": "Loop averages and partition functions in U(N) gauge theory on two-dimensional manifolds",
+  "author": [
+    {
+      "family": "Rusakov",
+      "given": "Boris Ye."
+    }
+  ],
+  "container-title": "Modern Physics Letters A",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "5",
+  "page": "693-703"
+}

@@ -452,6 +452,8 @@ export default chapter({
         "categorical-hadrons-intro",
         "lepton-number-categorical",
         "gluon-stabiliser-ledger",
+        "gluon-candidate-trace-order",
+        "gluon-candidate-trace-order-proof",
         "categorical-neutron-properties",
         "half-writhe-not-electric-charge",
         "meson-scale-independence",
