@@ -151,10 +151,9 @@ theorem scalar_of_cube_scalar (M : Matrix (Fin 2) (Fin 2) K) (hdet : M.det = 1)
   have e01 := e 0 1
   have e10 := e 1 0
   have e11 := e 1 1
-  simp only [smul_apply, smul_eq_mul, one_apply_eq, one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
-    one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), mul_zero, mul_one] at e00 e01 e10 e11
-  refine ⟨M 0 0, eq_smul_one_of_entries M ((mul_eq_zero.mp e01).resolve_left hne)
-    ((mul_eq_zero.mp e10).resolve_left hne) (mul_left_cancel₀ hne (e00.trans e11.symm))⟩
+  simp at e00 e01 e10 e11
+  refine ⟨M 0 0, eq_smul_one_of_entries M (e01.resolve_left hne)
+    (e10.resolve_left hne) (mul_left_cancel₀ hne (e00.trans e11.symm))⟩
 
 /-- Determinant of a scalar `2 × 2` matrix. -/
 theorem det_smul_one (μ : K) : (μ • (1 : Matrix (Fin 2) (Fin 2) K)).det = μ ^ 2 := by
