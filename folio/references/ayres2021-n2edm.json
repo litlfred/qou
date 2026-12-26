@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ayres2021-n2edm",
+  "type": "article-journal",
+  "title": "The design of the n2EDM experiment",
+  "author": [
+    {
+      "family": "Ayres",
+      "given": "N. J."
+    },
+    {
+      "literal": "n2EDM Collaboration"
+    }
+  ],
+  "container-title": "European Physical Journal C",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "81",
+  "issue": "6",
+  "page": "512",
+  "DOI": "10.1140/epjc/s10052-021-09298-z",
+  "URL": "https://doi.org/10.1140/epjc/s10052-021-09298-z"
+}
