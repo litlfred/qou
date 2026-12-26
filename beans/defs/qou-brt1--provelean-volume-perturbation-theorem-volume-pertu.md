@@ -1,8 +1,7 @@
 ---
 # qou-brt1
-$schema: bean/1.0.0
 title: 'PROVE(lean): volume_perturbation — theorem volume_perturbation [ctx : VolumePerturbationContext] : ∀ k : ℕ, 4 ≤ k → ctx.δΦ k  [cited manuscript]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:04Z
-updated_at: 2026-12-22T16:51:10Z
+updated_at: 2026-12-26T22:00:26Z
 parent: qou-t5uj
 ---
 
@@ -43,3 +42,8 @@ Out of library scope: a compute identity over a context class (Vol_41 is a param
 
 
 2026-12-22 16:51Z: PR #17391 merged (lean.ref corrected to QOU.BraidKnot.volume_perturbation; markov_peel_factor and strand_amplitude_eq labelled assumed). The open content, deriving either field, stays on this bean.
+
+
+
+## 2026-12-26 22:00Z claimed
+Claimed by 'Prove volume additivity over blocks'.

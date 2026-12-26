@@ -1,8 +1,7 @@
 ---
 # qou-p494
-$schema: bean/1.0.0
 title: 'PROVE(lean): instance:HyperbolicVolumeIndependence — noncomputable instance : HyperbolicVolumeIndependence where no_relation  [cited manuscript,zagier1986]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:01Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-26T22:00:26Z
 parent: qou-gdcu
 ---
 
@@ -57,3 +56,8 @@ On main the carrier is `QOU/Transcendental/MassTheory/HyperbolicVolumeIndependen
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 For reference: Vol(4_1) and Vol(5_2) are now unconditional Lean theorems (PR #14934, `quotientVolume_figureEight_proved`, `quotientVolume_fiveTwo_proved`). This bean (independence of the volumes) is not affected; stays open.
+
+
+
+## 2026-12-26 22:00Z claimed
+Claimed by 'Prove volume additivity over blocks'.

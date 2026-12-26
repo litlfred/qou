@@ -1,15 +1,14 @@
 ---
 # qou-fu3g
-$schema: bean/1.0.0
 title: Formalise mi-sw-abelianisation beyond the discrete Cartan step
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:23:02Z
-updated_at: 2026-12-22T23:04:00Z
+updated_at: 2026-12-26T22:00:26Z
 parent: qou-rtxm
 ---
 
@@ -47,3 +46,8 @@ The non-abelian Stokes theorem for a smooth surface is proved in Lean (issue #17
 - `SurfaceStokes.boundary_eq_one`: zero curvature gives trivial holonomy.
 
 This is the surface-ordered limit named above as open. Open: the jet prolongation step.
+
+
+
+## 2026-12-26 22:00Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations'.
