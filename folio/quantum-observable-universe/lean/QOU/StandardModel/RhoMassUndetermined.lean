@@ -1,9 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 
@@ -93,7 +90,7 @@ end CommRing
 
 section Ordered
 
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
 
 /-- No function of the decay constant returns the rho mass on all positive solutions: at `f = 1` the
 couplings `1` and `2` give `M = 2` and `M = 4`. -/
@@ -102,7 +99,8 @@ theorem rho_mass_not_function_of_decay_constant :
   rintro ⟨φ, hφ⟩
   have h1 := hφ 1 _ _ _ _ 1 one_pos one_pos (ChiralRelations.family 1 1)
   have h2 := hφ 1 _ _ _ _ 2 one_pos two_pos (ChiralRelations.family 1 2)
-  linarith
+  have h3 : (2 : R) = 0 := by linear_combination h2 - h1
+  exact two_pos.ne' h3
 
 end Ordered
 
