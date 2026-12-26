@@ -7,7 +7,8 @@ F4 + F6 + F18 Electroweak Vacuum Stability, Top-Yukawa Near-Criticality & H_2 Po
 Certifies `QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge` in dual
 115-dps `mpmath` + 400-bit `python-flint` (`arb`) + exact `SymPy` symbolic algebra:
 - ZERO measurement-based pass/fail gates (#19239 Section 4);
-- ZERO measured literals flowing into or mixed into any model expression (`measured-literal-audit`
+- The branch comparison uses four rounded electroweak couplings at `M_Z` as labelled external
+  benchmark inputs; the comparison values below enter no model expression (`measured-literal-audit`
   FLOW=0, MIX=0, SELECT=0);
 - ZERO new `F22-F30` tags in `external-formula-ratchet`;
 - Symmetric pure-SM metastability vs H_2-portal stabilization comparison (`selected = "none"`,
@@ -107,7 +108,7 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
     t1_sq_complete = sp.expand(
         4 * (4 * lam**2 + 2 * lam * yt**2 - yt**4) - ((4 * lam + yt**2) ** 2 - 5 * yt**4)
     )
-    # Worst-case corner of box (lam=1/7, yt=9/10, g2Sq=1/2, g1Sq=1/5) is strictly negative
+    # Evaluation (no Lean) at the corner lam=1/7, yt=9/10, g2Sq=1/2, g1Sq=1/5
     t1_corner = beta_cl8.subs(
         {
             lam: sp.Rational(1, 7),
@@ -140,7 +141,7 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
         - 16 * pi_v * (4 * pi_v**2 - (pi_v + t) * lam3)
     )
 
-    # Theorem 4: Proton-patch F4 Plancherel bracket & 18-rung desert span
+    # Evaluation at the input q_0 (no Lean): F4 Plancherel quartic and the 18-rung ladder
     q_hi = sp.Rational(1110, 1000)
     q_lo = sp.Rational(1109, 1000)
     q3_hi = q_hi**2 + 1 + q_lo ** (-2)
@@ -150,13 +151,13 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
     checks = {
         "thm1_sm_beta_lam_8cleared_exact_match": t1_cl8_match == 0,
         "thm1_yukawa_completed_square_identity": t1_sq_complete == 0,
-        "thm1_qou_ew_box_worst_corner_strictly_negative": bool(t1_corner < 0),
+        "eval_ew_benchmark_corner_beta_negative": bool(t1_corner < 0),
         "thm2_2hdm_bfb_cleared_identity": t2_bfb == 0,
         "thm2_2hdm_bfb_necessity_ray_identity": t2_bfb_nec == 0,
         "thm3_h2_portal_sos_identity": t3_sos == 0,
         "thm3_custodial_landau_perturbativity_identity": t3_landau_diff == 0,
-        "thm4_f4_plancherel_upper_bound_lt_1_over_7": bool(lamPl_hi < sp.Rational(1, 7)),
-        "thm4_desert_18rung_4pow18_s18_lt_1": bool((4 * s_hi) ** 18 < 1),
+        "eval_f4_plancherel_lt_1_over_7_near_q0": bool(lamPl_hi < sp.Rational(1, 7)),
+        "eval_desert_18rung_4pow18_s18_lt_1_near_q0": bool((4 * s_hi) ** 18 < 1),
     }
     return {
         "checks": checks,
@@ -325,7 +326,8 @@ def _compute_pure_qou_ew_stability(backend: str) -> dict[str, Any]:
     t_U = q_rat(20) * ln_s0_inv
     t_desert = t_U - t_H2  # 18 * ln(s_0^{-1})
 
-    # Pure rational electroweak benchmark couplings at M_Z (ZERO measured literals!):
+    # External benchmark inputs: electroweak couplings at M_Z, rounded from measurement, NOT derived from q_0.
+    # The portal values lam3 = 0.5 and 0.75 used below are illustrative choices.
     # lam0 = lam_Pl(q_0) = 0.12867..., yt0 = 99/100, g30 = 12/10, g20 = 65/100, g10 = 36/100
     yt0 = q_rat(99, 100)
     g30 = q_rat(12, 10)
@@ -473,7 +475,7 @@ def main() -> int:
                 "1" if lamPl_bracket_ok else "0",
                 "1",
                 "0",
-                "Theorem 4: 1/8 < lambda_Pl = [3]_{q_0}^2 / 72 < 1/7 (0.1286705...)",
+                "Evaluation at the input q_0: 1/8 < lambda_Pl = [3]_{q_0}^2 / 72 < 1/7 (0.1286705...)",
             ),
             (
                 "sm_1loop_beta_lambda_strictly_negative_at_MZ",
@@ -481,7 +483,7 @@ def main() -> int:
                 "1" if beta_neg_ok else "0",
                 "1",
                 "0",
-                "Theorem 1: top-Yukawa -6 y_t^4 strictly dominates 1-loop beta_lambda(M_Z) < 0",
+                "Evaluation at the benchmark couplings: top-Yukawa -6 y_t^4 strictly dominates 1-loop beta_lambda(M_Z) < 0",
             ),
             (
                 "pure_sm_branch_crosses_zero_below_MU",
@@ -489,7 +491,7 @@ def main() -> int:
                 "1" if sm_metastable_ok else "0",
                 "1",
                 "0",
-                "Theorem 5 (Branch 1): pure-SM (lambda_3 = 0) runs negative across the 18-rung desert",
+                "Evaluation at the benchmark couplings (branch 1): pure-SM (lambda_3 = 0) runs negative across the 18-rung desert",
             ),
             (
                 "h2_portal_branches_stabilize_lambda_positive_and_perturbative_to_MU",
@@ -497,7 +499,7 @@ def main() -> int:
                 "1" if h2_stabilized_ok else "0",
                 "1",
                 "0",
-                "Theorems 3 & 5 (Branch 2): H_2 portal lambda_3 in {0.5, 0.75} lifts lambda(mu) > 0 to M_U with lambda_3(M_U) < 4 pi",
+                "Evaluation at the benchmark couplings (branch 2): H_2 portal lambda_3 in {0.5, 0.75} lifts lambda(mu) > 0 to M_U with lambda_3(M_U) < 4 pi",
             ),
         ]
 
@@ -506,7 +508,14 @@ def main() -> int:
             "selected": "none",
             "fake_retirements": 0,
             "measurement_based_pass_fail_gates": 0,
-            "measured_literals_in_model": 0,
+            "external_benchmark_inputs": {
+                "role": "rounded measured couplings at M_Z, not derived from q_0",
+                "yt": "99/100",
+                "g3": "12/10",
+                "g2": "65/100",
+                "g1": "36/100",
+                "lambda3_illustrative": ["1/2", "3/4"],
+            },
             "lean_module": LEAN_RELPATH,
             "lean_sha256": _sha256_file(REPO_ROOT / LEAN_RELPATH),
             "precision_config": {
@@ -556,7 +565,7 @@ def main() -> int:
             "role": "experimental_comparison_target_only",
             "note": (
                 "Published experimental values and SM NNLO metastability analyses below are "
-                "strictly diagnostic comparison targets; zero measured literals enter any model "
+                "strictly diagnostic comparison targets; none of them enters the "
                 "calculation and zero measurement-based pass/fail gates appear (#19239 Section 4)."
             ),
             "references": {
@@ -596,7 +605,7 @@ def main() -> int:
         wb.set_description(
             "Pure Stage-T2 Lean 4 + 115-dps FLINT/mpmath + SymPy F4+F6+F18 electroweak vacuum "
             "stability, top-Yukawa near-criticality, and H_2 (1.693 TeV) portal stabilization "
-            "bridge (selected = none, 0 measurement pass/fail gates, 0 measured literals in model)."
+            "bridge (selected = none, 0 measurement pass/fail gates, external benchmark couplings labelled)."
         )
         for pk, pv in (
             ("work_dps", WORK_DPS),
@@ -606,7 +615,7 @@ def main() -> int:
             ("selected", "none"),
             ("fake_retirements", 0),
             ("measurement_based_pass_fail_gates", 0),
-            ("measured_literals_in_model", 0),
+            ("external_benchmark_couplings", 4),
         ):
             wb.add_parameter(pk, pv)
         for k, v in data_payload.items():
