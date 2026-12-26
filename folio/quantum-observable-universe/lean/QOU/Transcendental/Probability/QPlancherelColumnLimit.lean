@@ -31,7 +31,7 @@ noncomputable def columnLaw {q : ℝ} (h0 : 0 < q) (k n : ℕ) : ProbabilityMeas
     constructor
     simp only [Measure.finset_sum_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
     have hq : ∀ k, 0 < k → IsUnit (qnum q k) := fun k hk => (qnum_pos h0 hk).ne'.isUnit
-    rw [← ENNReal.ofReal_sum_of_nonneg fun μ _ => qPlancherel_nonneg h0 hq μ.1,
+    rw [← ENNReal.ofReal_sum_of_nonneg fun μ _ => QPlancherelLowerRows.qPlancherel_nonneg h0 hq μ.1,
       (feray_meliot_proposition_2_1 hq n).2.2, ENNReal.ofReal_one]⟩
 
 /-- **Second order asymptotics for the columns**, `q > 1`. -/
@@ -40,14 +40,12 @@ theorem tendsto_columnLaw {q : ℝ} (h1 : 1 < q) (k : ℕ) :
     Tendsto (columnLaw (one_pos.trans h1) k) atTop (𝓝 (rowGaussian q⁻¹ k)) := by
   have h0 : 0 < q := one_pos.trans h1
   have hq : ∀ k, 0 < k → IsUnit (qnum q k) := fun k hk => (qnum_pos h0 hk).ne'.isUnit
-  have hq' : ∀ k, 0 < k → IsUnit (qnum q⁻¹ k) := fun k hk =>
-    (qnum_pos (inv_pos.mpr h0) hk).ne'.isUnit
   refine (tendsto_jointLaw (inv_pos.mpr h0) (inv_lt_one_of_one_lt₀ h1) k).congr fun n =>
     Subtype.ext ?_
-  have h := sum_qPlancherel_transpose (mul_inv_cancel₀ h0.ne') hq hq' (n := n) fun x μ =>
+  have h := sum_qPlancherel_transpose (Units.mk0 q h0.ne') hq (n := n) fun x μ =>
     ENNReal.ofReal x • Measure.dirac fun i : Fin k =>
       ((μ.rowLen i : ℝ) - n * ((1 - q⁻¹) * q⁻¹ ^ (i : ℕ))) / √n
-  simp only [YoungDiagram.rowLen_transpose] at h
+  simp only [YoungDiagram.rowLen_transpose, Units.val_inv_eq_inv_val, Units.val_mk0] at h
   exact h.symm
 
 end QOU.QPlancherelProcess

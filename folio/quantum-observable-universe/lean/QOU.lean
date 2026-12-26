@@ -11390,17 +11390,13 @@ import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.UqSu2RepCStar
 import QOU.Transcendental.Probability.QPlancherelCharFun
 import QOU.Transcendental.Probability.QPlancherelColumnLimit
-import QOU.Transcendental.Probability.QPlancherelColumnMean
 import QOU.Transcendental.Probability.QPlancherelDefectLimit
 import QOU.Transcendental.Probability.QPlancherelDefectLog
 import QOU.Transcendental.Probability.QPlancherelGaussianMarginals
 import QOU.Transcendental.Probability.QPlancherelGaussianVector
 import QOU.Transcendental.Probability.QPlancherelJointLaw
 import QOU.Transcendental.Probability.QPlancherelJointLimit
-import QOU.Transcendental.Probability.QPlancherelLawOfLargeNumbers
 import QOU.Transcendental.Probability.QPlancherelLinearLimit
-import QOU.Transcendental.Probability.QPlancherelRowMean
-import QOU.Transcendental.Probability.QPlancherelRowProbability
 import QOU.Transcendental.Probability.QPlancherelTransfer
 import QOU.Transcendental.Probability.QPlancherelWordCharFun
 import QOU.Transcendental.Probability.QPlancherelWordLimit

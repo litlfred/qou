@@ -188,7 +188,8 @@ theorem defectMean_le (h0 : 0 < q) (h1 : q < 1) (hr : r * (1 - q) = 1)
   have h2 : ∑ μ : Level n, qPlancherel q μ.1 * (n * (q * r) - μ.1.colLen 0 * (q * r ^ 3)) ≤
       ∑ μ : Level n, qPlancherel q μ.1 * (nPart μ.1 : A) := by
     rw [sum_qPlancherel_mul_nPart hq he]
-    refine sum_le_sum fun μ _ => mul_le_mul_of_nonneg_left ?_ (qPlancherel_nonneg h0 hq μ.1)
+    refine sum_le_sum fun μ _ => mul_le_mul_of_nonneg_left ?_
+      (QPlancherelLowerRows.qPlancherel_nonneg h0 hq μ.1)
     have := le_sum_hook_mean h0 h1 hr he μ.1
     rwa [μ.2] at this
   have h3 : ∑ μ : Level n, qPlancherel q μ.1 * (n * (q * r) - μ.1.colLen 0 * (q * r ^ 3)) =

@@ -30,7 +30,7 @@ noncomputable def jointLaw {q : ℝ} (h0 : 0 < q) (k n : ℕ) : ProbabilityMeasu
     constructor
     simp only [Measure.finset_sum_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
     have hq : ∀ k, 0 < k → IsUnit (qnum q k) := fun k hk => (qnum_pos h0 hk).ne'.isUnit
-    rw [← ENNReal.ofReal_sum_of_nonneg fun μ _ => qPlancherel_nonneg h0 hq μ.1,
+    rw [← ENNReal.ofReal_sum_of_nonneg fun μ _ => QPlancherelLowerRows.qPlancherel_nonneg h0 hq μ.1,
       (feray_meliot_proposition_2_1 hq n).2.2, ENNReal.ofReal_one]⟩
 
 /-- The characteristic function of the joint law. -/
@@ -48,7 +48,7 @@ theorem integral_exp_jointLaw {q : ℝ} (h0 : 0 < q) {k : ℕ} (n : ℕ) (t : Fi
   rw [jointLaw, ProbabilityMeasure.coe_mk, integral_finset_sum_measure fun μ _ =>
     (integrable_dirac (by finiteness)).smul_measure ENNReal.ofReal_ne_top]
   refine sum_congr rfl fun μ _ => ?_
-  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (qPlancherel_nonneg h0 hq μ.1),
+  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (QPlancherelLowerRows.qPlancherel_nonneg h0 hq μ.1),
     hs]
 
 end QOU.QPlancherelProcess

@@ -1,5 +1,5 @@
 import BraidKnotOctonion.MajFormula
-import BraidKnotOctonion.QPlancherelProcess
+import BraidKnotOctonion.QPlancherelLowerRows
 import BraidKnotOctonion.RSKWordSum
 import MathlibExt.LRSymmetry.BenderKnuth
 
@@ -87,16 +87,6 @@ section Order
 
 variable {A : Type*} [CommRing A] [LinearOrder A] [IsStrictOrderedRing A] {q : A}
 
-theorem inverse_hookProd_pos (h0 : 0 < q) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
-    (μ : YoungDiagram) : 0 < Ring.inverse (hookProd q μ) := by
-  have h := Ring.mul_inverse_cancel _ (isUnit_hookProd hq μ)
-  exact pos_of_mul_pos_right (h ▸ one_pos) (hookProd_pos h0 μ).le
-
-theorem qPlancherel_nonneg (h0 : 0 < q) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
-    (μ : YoungDiagram) : 0 ≤ qPlancherel q μ := by
-  rw [qPlancherel_eq hq]
-  exact mul_nonneg (mul_pos (pow_pos h0 _) (inverse_hookProd_pos h0 hq μ)).le (Nat.cast_nonneg _)
-
 /-- The tableaux with entries below `m`, weighted by `q` to the sum of the entries. -/
 theorem bsum_mul_hookProd_le (h0 : 0 < q) (h1 : q < 1) (μ : YoungDiagram) (m : ℕ) :
     (1 - q) ^ μ.cells.card * bsum μ m (fun i => q ^ (i : ℕ)) * hookProd q μ ≤ q ^ nPart μ := by
@@ -131,7 +121,7 @@ theorem sum_words_shape_le (h0 : 0 < q) (h1 : q < 1) (hq : ∀ k, 0 < k → IsUn
   simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin]
   rw [← mul_sum, qPlancherel_eq hq]
   refine (mul_le_mul_of_nonneg_left h2 h3).trans ?_
-  have hi := inverse_hookProd_pos h0 hq μ.1
+  have hi := QPlancherelLowerRows.inverse_pos (hookProd_pos h0 μ.1) (isUnit_hookProd hq μ.1)
   have h4 := mul_le_mul_of_nonneg_right (bsum_mul_hookProd_le h0 h1 μ.1 m) hi.le
   rw [μ.2, mul_assoc, Ring.mul_inverse_cancel _ (isUnit_hookProd hq μ.1), mul_one] at h4
   calc (1 - q) ^ n * (numStandardYoungTableaux μ.1 * bsum μ.1 m fun i => q ^ (i : ℕ))
