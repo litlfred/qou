@@ -18,7 +18,10 @@ clasps, in any order. Its diagram is `chainCode w`, for a list `w` of tangles wi
   unknot, and at a root of unity, where `[N] = 0`, it is the value of that Laurent polynomial.
 
 The sign of `a` is the source's: a positive twist has two negative crossings in the convention of
-`Crossing.pos`, and multiplies the summand `n` by `t^{n(n+1)}`.
+`Crossing.pos`, and multiplies the summand `n` by `t^{n(n+1)}`. Compared with
+Figure 1 of the source the picture is turned by a half turn about the vertical axis, and the belt has the
+opposite orientation. The value does not change: the belt has framing zero, linking number zero with the
+two strands together, and self-dual colours.
 
 -- Ref: [vanderveen2008] van der Veen, AGT 8 (2008) 603–624, Definition 1, Lemma 1 and its proof
 -/

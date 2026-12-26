@@ -36,7 +36,7 @@ tends to `1`. So `(2π/N) log|J_N| → Vol` for one belt and along odd `N` for m
 `volume_many_belts`), and the `lim sup` over all `N` is `Vol` for every chain (`limsup_volume`).
 
 **Why it holds.** Near `n = N/2`, `k = N/4` the numbers `S_{n,k}` are `S̃_N` times the Gaussian
-`exp(−(π/N)(x² + 2xy + 2y²))` in the distances `x`, `y` from the centre, and far from it they are
+`exp(−(π/N)(x² + 2xy + 2y²))` in the signed distances `x`, `y` from the centre, and far from it they are
 negligible (`term_bound`, van der Veen's Lemma 2). Summing over `k` leaves `exp(−πx²/(2N))` times the
 constant `S̃_N √(N/2)`, with an error that tends to zero (`innerSum_near`). The `p`-th power of this,
 times `χ_{N,n}^m`, is again a Gaussian, with the complex parameter `(p − im)/(2N)`. Poisson summation
@@ -48,6 +48,9 @@ add up to `4Λ(π/4)`, and the logarithms of `N` cancel up to `−½ log(2N)`.
 
 * For `b ≥ 2` the source prints `E = +2π(c+d) log 2 + …` in the main theorem. The sign is a misprint: its
   own Lemmas 3 and 5 each give a factor `2^{−(c+d)/2}`, so the term is `−2π(c+d) log 2`, as proved here.
+* The source's Lemma 2 takes `x` and `y` as absolute values. The expansion `x² + 2xy + 2y²` holds for signed
+  distances, and this changes the constant for one belt. Its `g_N` has `4a + c − d` where `4a − c + d` is
+  meant.
 * The expansion needs a clasp. For `a = c = d = 0` and `b = 1` the value is `N²` (`no_clasp`), without the
   factor `N^{3/2}`.
 * `Vol` is defined here by the formula `8(c+d) Λ(π/4)`. That it is the hyperbolic volume of the complement
