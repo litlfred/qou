@@ -334,6 +334,21 @@
         },
         "reviewed_tree": "040b032dd03fd919d398789568d2dbf7b30b75c7",
         "notes": "Independent statement/Lean agreement review on PR 15707 head; the reviewer did not write the block or the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "0a2ca4dd244c",
+          "ts": "29cfebe5646f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:41.999844Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Since the 12-19 warns the two-row closed form / quantum-dimension reading moved to rem:feynman-weight-and-mass-readings (b4b50b7ff01). Statement now: q real, not a root of unity, q^2+1 != 0, tr_M Markov at z = q^3/(q^2+1); A_eig = sum w_lambda tr_{S_lambda} equals tr_M; w_lambda = 0 for >= 3 rows, so only l(lambda) <= 2 contribute. Lean eigenbasisAmplitude_conventionD (lean/QOU/StandardModel/FeynmanEigenbasisAmplitude.lean:111) conjuncts 1-3 give exactly these (hq0 and hgen follow from q invertible in H_n(R,q) and not a root of unity; n vs n+1 boxes is indexing). Proof: uniqueness of the Markov trace via the Ocneanu-weighted seminormal sum (markov_identification_of_markovTrace) and the vanishing factor at cell (2,0) (ocneanuWeight_conventionD_eq_zero_of_three_rows), as the Lean does. lean-direct exit 0 (one missing olean built in a private overlay); axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [
