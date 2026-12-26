@@ -53,7 +53,7 @@ namespace QOU.Brings
 
 /-- From `IsUnit (30 : R)` in any commutative ring `R`, `2, 3, 5, 6`, and
     `|S₅| = 120` are all units in `R`. -/
--- Ref: [leitner2026] brings-surface/brings-surface-def.md
+-- Ref: [leitner2026] q-geometry/brings-surface-def.md
 theorem units_of_isUnit_thirty {R : Type*} [CommRing R] (h30 : IsUnit (30 : R)) :
     IsUnit (2 : R) ∧ IsUnit (3 : R) ∧ IsUnit (5 : R) ∧
     IsUnit (6 : R) ∧ IsUnit (120 : R) := by
@@ -96,7 +96,7 @@ theorem bringsJacobianMinor_eq {R : Type*} [CommRing R] (x : Fin 5 → R)
     over any integral domain `K` with `30 ∈ Kˣ`, any point `x ∈ K⁵` on Bring's
     cone whose `3 × 3` Jacobian minors all vanish must be `x = 0` (so `Σ₄ ⊂ ℙ⁴_K`
     has no singular points). -/
--- Ref: [leitner2026] brings-surface/brings-surface-def.md
+-- Ref: [leitner2026] q-geometry/brings-surface-def.md
 theorem brings_jacobian_smoothness {K : Type*} [CommRing K] [IsDomain K]
     (h30 : IsUnit (30 : K)) (x : Fin 5 → K)
     (hcone : OnBringsCone x)
@@ -225,7 +225,7 @@ def CasimirIntertwiner (R : Type*) [CommRing R] (c₀ c_j : R)
 
 /-- **Quantum Schur orthogonality over arbitrary commutative rings**:
     whenever `c_j − c₀ ∈ Rˣ`, every Casimir intertwiner `V₀ → W` is identically `0`. -/
--- Ref: [leitner2026] brings-surface/brings-is-qou-proof.md, Item (2)
+-- Ref: [leitner2026] q-geometry/brings-is-qou-proof.md, Item (2)
 theorem casimirIntertwiner_zero_of_isUnit {R : Type*} [CommRing R] {c₀ c_j : R}
     {W : Type*} [AddCommGroup W] [Module R W]
     (hu : IsUnit (c_j - c₀))
@@ -261,7 +261,7 @@ def qCasimir {R : Type*} [CommRing R] (q qinv : R) (j : ℕ) : R :=
 /-- For `q > 0` with `q · q⁻¹ = 1` over any strictly ordered commutative ring `K`,
     `[j]_q [j + 1]_q > 0 = [0]_q [1]_q` for **every** spin `j ≥ 1`, so
     `Hom_{U_q(𝔰𝔲₂)}(V₀, V_j) = 0`. -/
--- Ref: [leitner2026] brings-surface/brings-is-qou-proof.md, Item (2)
+-- Ref: [leitner2026] q-geometry/brings-is-qou-proof.md, Item (2)
 theorem quantum_schur_all_positive_spins {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {q qinv : K} (hq_pos : 0 < q) (hq : q * qinv = 1)
     {j : ℕ} (hj : 1 ≤ j)
@@ -358,7 +358,7 @@ def riemannHurwitzTotalRam (g_X g_Y d : ℕ) : ℤ :=
     - **(4) Euler characteristic**: `bringsDerivedGenus = 4` and `bringsDerivedEuler = −6`;
     - **(5) Riemann–Hurwitz descent**: `riemannHurwitzTotalRam bringsDerivedGenus 0 4 = 14`,
       realised over `6` branch points (`2 · 3 + 4 · 2 = 14`). -/
--- Ref: [leitner2026] brings-surface/brings-is-qou.md
+-- Ref: [leitner2026] q-geometry/brings-is-qou.md
 theorem brings_is_qou (R : Type*) [CommRing R] [Nontrivial R]
     (h30 : IsUnit (30 : R)) :
     (IsUnit (2 : R) ∧ IsUnit (3 : R) ∧ IsUnit (5 : R) ∧
