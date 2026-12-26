@@ -155,6 +155,6 @@ theorem wenzlWeight_addCell_eq (Q : F) (hQ0 : Q ≠ 0)
     schurPrincipal_addCell_eq Q hQ0 hs ha hrμ hrν (hookProd_ne_zero hgen μ)
       (hookProd_ne_zero hgen _) (levelConst_ne_zero hgen r) (rowColProd_ne_zero hgen ha μ),
     pow_succ]
-  field_simp
+  ring
 
 end QOU.SchurWeyl
