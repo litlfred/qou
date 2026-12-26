@@ -12,7 +12,7 @@
   ],
   "label": "prop:meson-casimir-jet",
   "kind": "proposition",
-  "title": "The first jet of [a]_q[b]_q is the summed Casimir, which equals 2ab − 1 only for adjacent pairs",
+  "title": "The first jet of [a]_q[b]_q carries (a² − 1) + (b² − 1), which equals 2ab − 1 only for adjacent pairs",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift",
     "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core"

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:meson-casimir-jet",
-  title: "The first jet of [a]_q[b]_q is the summed Casimir, which equals 2ab − 1 only for adjacent pairs",
+  title: "The first jet of [a]_q[b]_q carries (a² − 1) + (b² − 1), which equals 2ab − 1 only for adjacent pairs",
   lean: { ref: "qou:QOU.EightfoldWay.MesonCasimirJet.thirtysix_qn_mul_jet" },
   uses: ["thm:strange-fusion-pair-selection-and-dashen-shift", "prop:strange-ratio-from-kaon-pion-core"],
   tags: ["eightfold-way", "meson", "kaon", "casimir", "gmor", "scope"],

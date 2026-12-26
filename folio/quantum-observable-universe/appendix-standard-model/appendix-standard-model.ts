@@ -144,10 +144,10 @@ export default chapter({
         "sm-params-higgs",
         "weinberg-rg-and-strange-meson-channel",
         "weinberg-rg-and-strange-meson-channel-proof",
+        "weinberg-rg-and-strange-meson-channel-comparison",
         "meson-h4-strand-pair-and-uv-gate",
         "meson-h4-strand-pair-and-uv-gate-proof",
         "meson-em-endpoint-not-qdim-ratio",
-        "weinberg-rg-and-strange-meson-channel-comparison",
       ],
     }),
     section({
