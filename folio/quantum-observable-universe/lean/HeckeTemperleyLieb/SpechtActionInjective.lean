@@ -54,6 +54,10 @@ open OfModuleAsModule
 open Equiv (Perm)
 open Module
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 /-! ## 1. Two general lemmas -/
 
 /-- **The semisimple sweep.** In a semisimple module, an element of the ring that kills every
@@ -85,7 +89,7 @@ theorem asAlgebraHom_of_intertwiner {k G V W : Type*} [CommSemiring k] [Monoid G
     (ρV : Representation k G V) (ρW : Representation k G W) (e : V ≃ₗ[k] W)
     (he : ∀ (g : G) (v : V), e (ρV g v) = ρW g (e v)) (x : MonoidAlgebra k G) (v : V) :
     e (ρV.asAlgebraHom x v) = ρW.asAlgebraHom x (e v) := by
-  induction x using Finsupp.induction_linear with
+  induction x using MonoidAlgebra.induction_linear with
   | zero => simp
   | add a b ha hb =>
       rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, map_add, ha, hb]
