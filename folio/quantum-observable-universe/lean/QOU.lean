@@ -2950,6 +2950,7 @@ import QOU.Core.SqueezeModulus
 import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.SternBrocotCut
 import QOU.Core.StrandRelation
+import QOU.Core.StrandUniverse
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.SubRealNonzero
 import QOU.Core.Suq2NetworkElectrodynamics
@@ -12009,6 +12010,10 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.LinearTensorCategory
+import MathlibExt.LinearTensorFibre
+import MathlibExt.LinearTensorUnit
+import MathlibExt.VacuumSnake
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
