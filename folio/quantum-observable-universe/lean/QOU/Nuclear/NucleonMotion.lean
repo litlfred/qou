@@ -1,6 +1,5 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Algebra.Algebra.Pi
-import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Tactic.LinearCombination
@@ -12,9 +11,10 @@ import Mathlib.Tactic.Ring
 Ring-first: `R` is a commutative ring.
 
 * **Sites as a separate label.** The operator on `A ⊗ X` built from the coaction of `X` commutes
-  with every map of `X` that respects the coaction (`T_natural`). When `X = Y ⊗ (L → R)` and the
-  coaction ignores the label `L`, every matrix on the label is such a map, so the operator is the
-  same on every site and links no two (`T_no_hop`).
+  with every map of `X` that respects the coaction. When the coaction ignores the label of the site,
+  every matrix on the label is such a map, so the operator links no two sites. The statements are
+  general algebra and are in `MathlibExt.CoactionOperator` (`T_natural`, `labelled_natural`,
+  `T_no_hop`).
 * **Sites as points of the aether.** A point is an algebra map from `O_q(SL₂)` to a commutative
   domain. It kills `b` and `c` (`points_on_torus`). An operator with `P 1 = 0` and
   `P (1 + k b c) = r (1 + k b c)`, `r ≠ 0`, induces no operator on the functions on any non-empty
@@ -28,77 +28,6 @@ Ring-first: `R` is a commutative ring.
 set_option autoImplicit false
 
 namespace QOU.Nuclear.NucleonMotion
-
-open TensorProduct
-
-section Label
-
-variable {R A X Y : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup X] [Module R X]
-  [AddCommGroup Y] [Module R Y]
-
-/-- `a ⊗ b ⊗ x ↦ a u(b) ⊗ x`. -/
-noncomputable def act (X : Type*) [AddCommGroup X] [Module R X] (u : A →ₗ[R] A) :
-    A ⊗[R] (A ⊗[R] X) →ₗ[R] A ⊗[R] X :=
-  (LinearMap.mul' R A ∘ₗ u.lTensor A).rTensor X ∘ₗ (TensorProduct.assoc R A A X).symm.toLinearMap
-
-/-- `a ⊗ x ↦ a u(x₋₁) ⊗ x₀`: the operator on `A ⊗ X` built from the coaction `ρ` of `X` and a linear
-map `u` of the aether. -/
-noncomputable def T (ρ : X →ₗ[R] A ⊗[R] X) (u : A →ₗ[R] A) : A ⊗[R] X →ₗ[R] A ⊗[R] X :=
-  act X u ∘ₗ ρ.lTensor A
-
-theorem act_natural (u : A →ₗ[R] A) (f : X →ₗ[R] Y) :
-    act Y u ∘ₗ (f.lTensor A).lTensor A = f.lTensor A ∘ₗ act X u := by
-  apply TensorProduct.ext'
-  intro a s
-  refine TensorProduct.induction_on s (by simp) (fun b x => by simp [act]) (fun s t hs ht => by
-    rw [tmul_add, map_add, map_add, hs, ht])
-
-/-- **`T` commutes with every map that respects the coactions.** -/
-theorem T_natural {ρ : X →ₗ[R] A ⊗[R] X} {ρ' : Y →ₗ[R] A ⊗[R] Y} (u : A →ₗ[R] A) (f : X →ₗ[R] Y)
-    (hf : ρ' ∘ₗ f = f.lTensor A ∘ₗ ρ) : T ρ' u ∘ₗ f.lTensor A = f.lTensor A ∘ₗ T ρ u := by
-  rw [T, T, LinearMap.comp_assoc, ← LinearMap.lTensor_comp, hf, LinearMap.lTensor_comp,
-    ← LinearMap.comp_assoc, act_natural, LinearMap.comp_assoc]
-
-/-- An operator `L ⊗ 1` on the aether factor also commutes with every map of `X`. -/
-theorem rTensor_natural (L : A →ₗ[R] A) (f : X →ₗ[R] Y) :
-    L.rTensor Y ∘ₗ f.lTensor A = f.lTensor A ∘ₗ L.rTensor X := by
-  rw [LinearMap.rTensor_comp_lTensor, LinearMap.lTensor_comp_rTensor]
-
-/-- **No hopping between labels, for the operator seen in the frame of the particle.** `D` is
-`T S ∘ (L ⊗ 1) ∘ T 1`, with `S` any linear map of `A`; for the antipode and `L` a left translation it
-is one entry of the Dirac matrix. If `p` and `p'` respect the coaction and `p' p = 0`, then `D` has no
-matrix element from `p` to `p'`. -/
-theorem T_no_hop (ρ : X →ₗ[R] A ⊗[R] X) (S L : A →ₗ[R] A) {p p' : X →ₗ[R] X}
-    (hp : ρ ∘ₗ p = p.lTensor A ∘ₗ ρ) (h0 : p' ∘ₗ p = 0) :
-    p'.lTensor A ∘ₗ (T ρ S ∘ₗ L.rTensor X ∘ₗ T ρ .id) ∘ₗ p.lTensor A = 0 := by
-  have h : (T ρ S ∘ₗ L.rTensor X ∘ₗ T ρ .id) ∘ₗ p.lTensor A
-      = p.lTensor A ∘ₗ (T ρ S ∘ₗ L.rTensor X ∘ₗ T ρ .id) := by
-    calc (T ρ S ∘ₗ L.rTensor X ∘ₗ T ρ .id) ∘ₗ p.lTensor A
-        = T ρ S ∘ₗ L.rTensor X ∘ₗ (T ρ .id ∘ₗ p.lTensor A) := rfl
-      _ = T ρ S ∘ₗ (L.rTensor X ∘ₗ p.lTensor A) ∘ₗ T ρ .id := by rw [T_natural _ p hp]; rfl
-      _ = (T ρ S ∘ₗ p.lTensor A) ∘ₗ L.rTensor X ∘ₗ T ρ .id := by rw [rTensor_natural]; rfl
-      _ = _ := by rw [T_natural _ p hp]; rfl
-  rw [h, ← LinearMap.comp_assoc, ← LinearMap.lTensor_comp, h0, LinearMap.lTensor_zero,
-    LinearMap.zero_comp]
-
-/-- The coaction of `Y` on `Y ⊗ M`, ignoring the label space `M`. -/
-noncomputable def labelled (M : Type*) [AddCommGroup M] [Module R M] (ρ : Y →ₗ[R] A ⊗[R] Y) :
-    Y ⊗[R] M →ₗ[R] A ⊗[R] (Y ⊗[R] M) :=
-  (TensorProduct.assoc R A Y M).toLinearMap ∘ₗ ρ.rTensor M
-
-/-- **Every linear map of the label space respects the coaction**, the projections onto sites and
-all hops included. With `T_natural` the operator commutes with all of them. -/
-theorem labelled_natural {M : Type*} [AddCommGroup M] [Module R M] (ρ : Y →ₗ[R] A ⊗[R] Y)
-    (g : M →ₗ[R] M) :
-    labelled M ρ ∘ₗ g.lTensor Y = (g.lTensor Y).lTensor A ∘ₗ labelled M ρ := by
-  apply TensorProduct.ext'
-  intro y m
-  simp only [labelled, LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
-    LinearEquiv.coe_coe]
-  refine TensorProduct.induction_on (ρ y) (by simp) (fun b x => by simp) (fun s t hs ht => by
-    simp only [add_tmul, map_add, hs, ht])
-
-end Label
 
 section Points
 
@@ -123,7 +52,7 @@ theorem points_on_torus {K : Type*} [CommRing K] [IsDomain K] {q qi a b c d : K}
 points `L`. If `P 1 = 0`, `P y = r y`, `y` has the value `1` at every point, and `r ≠ 0`, no operator
 `H` on the functions on a non-empty `L` satisfies `π (P a) = H (π a)`. -/
 theorem no_descent {K A L : Type*} [CommRing K] [Ring A] [Algebra K A] [Nonempty L]
-    (π : A →ₐ[K] (L → K)) (P : A →ₗ[K] A) {y : A} {r : K} (h1 : P 1 = 0) (hy : P y = r • y)
+    (π : A →ₐ[K] (L → K)) (P : A → A) {y : A} {r : K} (h1 : P 1 = 0) (hy : P y = r • y)
     (hπ : π y = 1) (hr : r ≠ 0) (H : (L → K) → (L → K)) : ¬ ∀ a, π (P a) = H (π a) := by
   intro h
   have e1 := h 1

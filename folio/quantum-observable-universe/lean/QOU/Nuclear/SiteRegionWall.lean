@@ -1,4 +1,3 @@
-import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Data.Fintype.Pi
@@ -10,8 +9,8 @@ import Mathlib.Tactic.LinearCombination
 
 Ring-first: `R` is any commutative ring, `V` a finite set of sites.
 
-* `derivation_functions_eq_zero`: a derivation of `V → R` into a module, with functions acting the
-  same way on both sides, is zero. There is then no hopping between sites.
+* `DerivationFunctions.derivation_functions_eq_zero` (in `MathlibExt`): a derivation of `V → R` into
+  a module, with functions acting the same way on both sides, is zero. There is then no hopping between sites.
 * To have hopping one must add a rule: a one-form on the bond `(x, y)` is multiplied by `a x` from
   the left and by `a y` from the right (`IsBondConnection`). This is extra data.
 * With that rule added, the connection that sees the empty sites (`hard`) and the one that sees only
@@ -28,29 +27,6 @@ namespace QOU.Nuclear.SiteRegionWall
 open Finset
 
 variable {R V : Type*} [CommRing R] [Fintype V] [DecidableEq V]
-
-omit [Fintype V] in
-/-- A derivation into a symmetric module kills every idempotent. -/
-theorem derivation_idempotent {A M : Type*} [CommRing A] [Algebra R A] [AddCommGroup M]
-    [Module A M] [Module R M] (D : Derivation R A M) {e : A} (he : e * e = e) : D e = 0 := by
-  have h : D e = e • D e + e • D e := by rw [← D.leibniz, he]
-  have h1 : e • D e = 0 := by
-    have := congrArg (e • ·) h
-    simp only [smul_add, smul_smul, he] at this
-    exact left_eq_add.mp this
-  rw [h, h1, add_zero]
-
-/-- **No hopping between sites**: a derivation of the functions on a finite set of sites into a
-module with one action is zero. -/
-theorem derivation_functions_eq_zero {M : Type*} [AddCommGroup M] [Module (V → R) M] [Module R M]
-    (D : Derivation R (V → R) M) [IsScalarTower R (V → R) M] : D = 0 := by
-  ext f
-  have hf : f = ∑ x, f x • (Pi.single x (1 : R) : V → R) := by
-    ext y; simp [Finset.sum_apply, Pi.single_apply]
-  have hx (x : V) : D (Pi.single x (1 : R)) = 0 :=
-    derivation_idempotent D (by rw [← Pi.single_mul, one_mul])
-  rw [hf, map_sum]
-  simp [hx]
 
 /-- The **bond rule** for a connection on functions supported in `S`: at a bond `(x, y)` that starts
 in `S`, `T(aψ) = (a y - a x) ψ y + a x · T(ψ)`. -/

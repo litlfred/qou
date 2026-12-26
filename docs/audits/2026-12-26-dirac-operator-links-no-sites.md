@@ -3,8 +3,8 @@
 **Beans:** `qou-v0gn`, `qou-cojh` (both stay open). **Issue:** #20163. **Scope:** Lean and this note. Nothing is wired; no number,
 scorecard row or paper text changes. No measured value is used.
 
-**Lean:** `MathlibExt/CategoryTheory/ModuleConnectionRegion.lean`, `QOU/Nuclear/SiteRegionWall.lean`,
-`QOU/Nuclear/NucleonMotion.lean`. No `sorry`; axioms at most `propext`, `Classical.choice`, `Quot.sound`.
+**Lean:** general algebra in `MathlibExt/CategoryTheory/ModuleConnectionRegion.lean`, `MathlibExt/CoactionOperator.lean` and
+`MathlibExt/DerivationFunctions.lean`; the rest in `QOU/Nuclear/SiteRegionWall.lean` and `QOU/Nuclear/NucleonMotion.lean`. No `sorry`; axioms at most `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Result
 
