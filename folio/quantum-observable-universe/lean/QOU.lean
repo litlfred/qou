@@ -3157,6 +3157,7 @@ import QOU.EightfoldWay.RadiativeRemainders
 import QOU.EightfoldWay.SelfDualSectorConfinement
 import QOU.EightfoldWay.SlotFromEvenShape
 import QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting
+import QOU.EightfoldWay.SpinMultiplicityThreeBraidNoGo
 import QOU.EightfoldWay.SpinMultiplicityThreeUnique
 import QOU.EightfoldWay.SplitLeviPointedLine
 import QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass
