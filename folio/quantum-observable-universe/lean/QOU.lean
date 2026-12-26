@@ -12936,3 +12936,4 @@ import QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge
 import QOU.StandardModel.F2F6SeesawCeilingAndMultipletUniquenessBridge
 import QOU.StandardModel.F7N70TwoLoopDeltaAndSelbergContactBridge
 import QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge
+import QOU.StandardModel.F11YukawaCkmCrossSectorBridge
