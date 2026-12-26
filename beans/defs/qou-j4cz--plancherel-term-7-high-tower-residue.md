@@ -2,7 +2,7 @@
 # qou-j4cz
 $schema: bean/1.0.0
 title: 'Prove or refute that the Molien-weighted residue functional extracts the high-tower (k >= 4) mass contribution (conj:plancherel-term-7-formulation)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -26,3 +26,7 @@ Parts (a)+(b) done: prop:molien-weight-probability, Lean QOU.MassTheory.MolienWe
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: mass, binding and molecule conjectures (card G2).
+
+## Owner choice 2026-12-26 08:15Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQXTwXHJDWuKY8jEgVdk8s, option "B: log of the deep-block trace")
+
+Definition: m^{>=4}_tau(x) := log|tau(E_{>=4} x)|, E_{>=4} = sum of the cell-depth idempotents of depth >= 4 (prop:cell-depth-truncation). alpha is forced by rescaling to 1/W_{>=4}; the conjecture becomes deep-block flatness. Worker W12 (thread Fill in Lean for the Vol drain beans).
