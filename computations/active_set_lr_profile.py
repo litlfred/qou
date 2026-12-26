@@ -121,6 +121,7 @@ def main() -> int:
             "max_block_dim": maxblk,
             "lr_block_cost": lrcost,
             "f64_cost_n_factorial": str(fact),
+            # float64-intentional: not float64 -- fact is math.factorial(n), an int, and lrcost an int sum; the ratio is two exact integers lifted to mpf
             "speedup_vs_f64": fmt(speedup_mp),
         })
         print(f"{A:>2} {n:>3} {len(ml):>5} {tot_active:>13,} {maxblk:>7} "
