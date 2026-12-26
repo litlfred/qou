@@ -8,12 +8,14 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# `F4 + F6 + F18` Non-Circular Electroweak Vacuum Stability, Top-Yukawa Near-Criticality & `H_2` (`1.693 TeV`) Portal Stabilization Bridge
+# `F4 + F6 + F18` Non-Circular Electroweak Vacuum Stability, Top-Yukawa Near-Criticality & `H_2` (`1.691 TeV`) Portal Stabilization Bridge
 
 Pure Stage-`T2` constructive ring-first formalization (`0 sorry`, `0` custom axioms, `0 Matrix`,
 `0 [Field]`, `0 ℝ`/`ℂ`/`ℚ`, `0 Classical`, `0 by_contra`, `0 grind`, `0` global instances,
 `fake_retirements = 0`) uniting QOU's `F4` Plancherel quartic `lambda_Pl = [3]_q^2 / 72`,
-`F18` heavy `(2,1)`-hook doublet `H_2` at `M_{H_2}^{(2)} = M_Z (q^2 - 1)^{-2} ≈ 1.693 TeV`,
+`F18` heavy `(2,1)`-hook doublet `H_2` at `M_{H_2}^{(2)} = M_Z (q^2 - 1)^{-2} ≈ 1.691 TeV`
+(a non-carrier Hecke `(2,1)`-hook state of `H_3(q)` in the ultraviolet threshold sector, not an
+electroweak torus-link carrier; the rung `k_H = 2` is selected against data, not derived),
 and `F6` UV ladder `(M_{4C}^{(7)}, M_R^{(14)}, M_U^{(20)})`:
 
 1. **Theorem 1 (`ew_1loop_sm_quartic_beta_sign_criterion`):**
@@ -423,7 +425,7 @@ end Section2H2PortalLiftDesertSpanAndDichotomy
 section Section3PremiseNonVacuityAndMasterCapstone
 
 /-- Honest `§3b-cond` boundary premise for `F4 + F6 + F18` electroweak vacuum stability and
-`H_2` (`1.693 TeV`) portal stabilization (`fake_retirements = 0`, `selected = "none"`, zero global instances). -/
+`H_2` (`1.691 TeV`) portal stabilization (`fake_retirements = 0`, `selected = "none"`, zero global instances). -/
 structure EwVacuumStabilityH2PortalPremise
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   q : R
