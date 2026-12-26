@@ -2,7 +2,7 @@
 # qou-7a1y
 $schema: bean/1.0.0
 title: 'Strengthen Lean: categorical-lichnerowicz — Dolbeault reading as its own proposition; ring-first quarter'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean
