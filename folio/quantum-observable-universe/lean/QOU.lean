@@ -3271,6 +3271,7 @@ import QOU.Gravity.EinsteinBianchiHalf
 import QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge
 import QOU.Gravity.N28PalatiniBicovariantUniquenessBridge
 import QOU.Gravity.PalatiniFrameVariation
+import QOU.Gravity.ContactUnitAndMassUnit
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.GrobnerShirshov.BlockSplayPBW
@@ -5417,6 +5418,8 @@ import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
+import QOU.StandardModel.TorusChargeOrthogonal
+import QOU.StandardModel.TorusChargeOscillation
 import QOU.StandardModel.TorusPlaquetteCharge
 import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TriangleThresholdChargeClassification
@@ -6710,11 +6713,16 @@ import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.HeatBathAverage
+import QOU.Transcendental.Confinement.HeatBathVariance
 import QOU.Transcendental.Confinement.SU3Susceptibility
+import QOU.Transcendental.Confinement.SU3SusceptibilityExact
+import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
 import QOU.Transcendental.Confinement.SU3TraceBound
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.TorusChargeExact
 import QOU.Transcendental.Confinement.TorusChargeMean
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge

@@ -5,8 +5,8 @@ EXPLORATORY PROBE (not production). Bean: PC4 (parent qou-nb6l).
 
 Phase 1 of the pair-collision model integrates EXACTLY:
   (d^2)' = -Gamma/pi          => d^2(t) = d0^2 (1 - u),  u = t/t*
-  V1'    = [Gamma/(2 pi d^2)] V1 => V1(t) = V1_0 (1-u)^{-1/2}
-Overlap (V1 = d^2) engages at  u_overlap = 1 - (V1_0/d0^2)^{2/3}  < 1
+  V1'    = 2 alpha V1, alpha = Gamma/(2 pi d^2) => V1(t) = V1_0 (1-u)^{-1}
+Overlap (V1 = d^2) engages at  u_overlap = 1 - (V1_0/d0^2)^{1/2}  < 1
 STRICTLY for every V1_0 > 0: the hyperbolic-overlap saturation ALWAYS engages
 before the inviscid singular time. Within the two-regime model the race is
 DECIDED: the pair channel is regular (branch B) for every positive core size;
@@ -34,7 +34,7 @@ def integrate(v10: float) -> float:
     while v1 < d2:
         alpha = GAMMA / (2 * math.pi * d2)
         d2 -= DT * GAMMA / math.pi
-        v1 += DT * alpha * v1
+        v1 += DT * 2 * alpha * v1
         t += DT
         if d2 <= 0:
             return T_STAR
@@ -43,12 +43,12 @@ def integrate(v10: float) -> float:
 def main() -> None:
     w = WitnessBuilder("qns-overlap-race-probe", engine="python")
     print("=" * 72)
-    print("Overlap race: analytic u = 1 - (V1_0/d0^2)^(2/3) vs ODE sweep")
+    print("Overlap race: analytic u = 1 - (V1_0/d0^2)^(1/2) vs ODE sweep")
     print("=" * 72)
     worst = 0.0
     for e in range(2, 9):
         v10 = 10.0 ** (-e)
-        u_pred = 1.0 - (v10 / (D0 * D0)) ** (2.0 / 3.0)
+        u_pred = 1.0 - (v10 / (D0 * D0)) ** (1.0 / 2.0)
         t_pred = u_pred * T_STAR
         t_ode = integrate(v10)
         rel = abs(t_ode - t_pred) / t_pred
@@ -59,23 +59,23 @@ def main() -> None:
         print(f"  V1_0=1e-{e}: t_pred={t_pred:.6f}  t_ode={t_ode:.6f}  rel={rel:.2e}  margin(1-u)={1-u_pred:.3e}")
     w.add_data("worst_rel_err", worst)
     w.add_assertion(
-        "Analytic engagement time u = 1-(V1_0/d0^2)^(2/3) matches the ODE sweep "
+        "Analytic engagement time u = 1-(V1_0/d0^2)^(1/2) matches the ODE sweep "
         "(rel err < 1e-3 across 7 decades of core size)",
         computed=(worst < 1e-3), expected=True,
-        source="closed-form phase-1 solutions d^2 = d0^2(1-u), V1 = V1_0(1-u)^{-1/2}",
+        source="closed-form phase-1 solutions d^2 = d0^2(1-u), V1 = V1_0(1-u)^{-1}",
     )
     w.add_assertion(
         "Overlap engages STRICTLY before t* for every positive core size "
         "(u_overlap < 1 always) — the race is decided in-model: branch B",
-        computed=all((1.0 - (10.0 ** (-e)) ** (2.0 / 3.0)) < 1.0 for e in range(2, 9)),
+        computed=all((1.0 - (10.0 ** (-e)) ** (1.0 / 2.0)) < 1.0 for e in range(2, 9)),
         expected=True,
-        source="(V1_0/d0^2)^{2/3} > 0 for V1_0 > 0; equality only in the "
+        source="(V1_0/d0^2)^{1/2} > 0 for V1_0 > 0; equality only in the "
                "measure-zero point-vortex limit",
     )
     w.set_description(
         "PC4: solves the overlap-engagement race analytically. Phase 1 of the "
         "pair-collision model integrates exactly (d^2 linear in t; V1 ~ "
-        "(1-u)^{-1/2}), giving engagement at u = 1-(V1_0/d0^2)^{2/3} < 1 STRICTLY "
+        "(1-u)^{-1}), giving engagement at u = 1-(V1_0/d0^2)^{1/2} < 1 STRICTLY "
         "for every positive initial core size — verified against the ODE to <1e-3 "
         "across 7 decades. Within the two-regime corpus model the sharpened "
         "question of qns-pair-riccati-probe is DECIDED: the hyperbolic-overlap "
@@ -88,7 +88,7 @@ def main() -> None:
     )
     w.add_data("tier", "exploratory")
     w.add_data("finding",
-               "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(2/3) < 1 always; "
+               "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(1/2) < 1 always; "
                "pair channel branch B for every positive core size. Scope (a).")
     w.save()
     print("Saved witness: qns-overlap-race-probe.witness.json")

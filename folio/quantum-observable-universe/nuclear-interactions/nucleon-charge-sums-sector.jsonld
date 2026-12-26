@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nucleon-charge-sums-sector",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nucleon-charge-sums-sector",
+  "kind": "proposition",
+  "title": "The squared charges and the pair charges of a nucleon depend only on its sector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/def-up-quark"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nucleon-charge-sums-sector"
+  ],
+  "tags": [
+    "nucleon",
+    "electric-charge",
+    "coulomb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonChargeSumsSectorOnly.sumSq_eq",
+  "text": "nucleon-charge-sums-sector.md",
+  "provenance": "authored"
+}

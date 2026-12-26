@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e79d37468aba",
+          "ts": "fef1d4f13a2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
+        "evidence": "Item (3) paragraph explains the Lean: normal-form basis, left multiplication rules from σ_i^2=(q−q_i)σ_i+1 and braid relation, σ_i^{-1}=σ_i−(q−q_i) (mul_nf_s0inv/s1inv), tr_2 values D^3, q^3D^2, q^6D, (q−q_i)q^6D+q^3D^2 (ocneanuRankTrace_three_values, trace_nf), reduction by q q_i=1 to the cleared polynomials, and the D^3 loop normalisation. Items 1–2 unchanged."
+      }
+    ]
+  }
+}

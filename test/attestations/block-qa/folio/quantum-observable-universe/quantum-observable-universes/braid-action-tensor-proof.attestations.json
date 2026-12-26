@@ -502,6 +502,22 @@
         "reviewed_sha": "e026e1046579aa10d675a57350a5a551dc991fa9",
         "evidence": "Read in full (proof); no nonspeakable construction present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa69f0cf2ddd",
+          "ts": "21e552c8bda1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ac8dfa922b5df8cb58f8b4405a3a10c41a17bbd",
+        "evidence": "Unchanged proof; re-read against new lean.ref braid_action_tensor_spec (braid-action-tensor.lean:419): Artin presentation -> unique extension (spec conjunct 2, PresentedGroup.ext), generators by recursion tensorPow (n+1)=tensorPow n ⊗ V (:264), far commutation by interchange (far_comm :345), braid relation reduced to YBE via associators/coherence (braid_rel :366, yang_baxter_braiding :196 hexagon+naturality). Explains rather than copies."
+      }
     ]
   }
 }
