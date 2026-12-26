@@ -2635,7 +2635,6 @@
   },
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11409",
    "reason": "the shell energy ½ΣΣ PᵢPⱼ/max(rᵢ,rⱼ) and f² divide by arbitrary positive radii and charges; the dilation and charge-scale invariances are statements about that division"
   },
@@ -2706,7 +2705,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Field R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean": {
-   "field-class": 8,
+   "field-class": 6,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize HDiv K K ?m.10). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
