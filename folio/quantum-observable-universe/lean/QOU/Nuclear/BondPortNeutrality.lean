@@ -1,4 +1,4 @@
-import QOU.Nuclear.BondFundamentalPortConjecture
+import Mathlib.Data.Fintype.Card
 
 /-!
 # Bond port count from the density-web valence rule
@@ -7,7 +7,7 @@ Premise (corpus, `prop:ckm-web-port-cap-and-mode-sum` item 1): a density node is
 `6` ports, `3` outgoing and `3` incoming, and is colour-neutral: `out - in ≡ 0 (mod 3)`. Here that is
 `Neutral out in := out % 3 = in % 3`.
 
-Results (no data, no instance of `BondUsesOneFundamentalPort`):
+Results (no data, no hypothesis class):
 
 * `bond_one_strand_not_neutral`: a two-node connected web with a single strand violates the rule at
   both ends; `bond_two_strands_are_a_pair`: with two strands the only neutral split is one each way.
@@ -17,7 +17,7 @@ Results (no data, no instance of `BondUsesOneFundamentalPort`):
   orientation.
 * `circulant_k3/k5/k7_neutral`: `K₃`, `K₅`, `K₇` do have one (cyclic tournaments).
 
-Scope: this excludes W6 as a model of the two-body (edge) term (scope b; invariant = triality of the
+Scope: this excludes one fundamental port per bond as a model of the two-body (edge) term (scope b; invariant = triality of the
 port multiset). It does not exclude single strands inside oriented cycles (faces), and it does not
 say the missing per-contact binding is absent.
 -/

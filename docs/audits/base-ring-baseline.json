@@ -573,7 +573,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SymmetrySignAmGm.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
    "field-class": 2
@@ -699,13 +699,13 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetry.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetryNoSignDefinite.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
    "field-class": 1
@@ -1342,7 +1342,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/StokesAmplitudeE.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "QOU/Nuclear/StokesSymmetryConstant.lean": {
    "field-class": 1
@@ -1396,7 +1396,7 @@
    "field-class": 1
   },
   "QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
-   "field-class": 8
+   "field-class": 1
   },
   "QOU/Observations/QCltCut.lean": {
    "field-class": 2
