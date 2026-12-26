@@ -56,3 +56,8 @@ docs/audits/2026-12-26-operators-that-see-the-lepton-generation.md, Lean `QOU/Ma
 - [x] Owner decides on the PR and on the conjecture block.
 - [x] K-b is stated as a conjecture that the tau row links to (PR #18441).
 - [ ] K-b is derived or refuted.
+- [ ] K-b is derived or refuted.
+
+### 2026-12-26: the volume rule route
+
+The muon's volume rule does not follow from the lepton classes (N5). Two words of the electron already have the muon's connector V, and a connector rule on classes sees only the exponent sum. The rule needs an extra choice of words. With the paper's words the same steps give m_tau/m_mu = 1.473, so this route does not give K-b. Branch `claude/project-thread-oa7gqf` at e20bfca847: `QOU/MassTheory/LeptonRuleOnClasses.lean`, `docs/audits/2026-12-26-muon-volume-rule-on-classes.md`. "K-b is derived or refuted" stays open.
