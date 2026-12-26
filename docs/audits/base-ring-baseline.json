@@ -1057,7 +1057,7 @@
    "field-class": 1
   },
   "QOU/EightfoldWay/MesonRatioSelectionStatus.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/EightfoldWay/MesonThreeByFourCharacterization.lean": {
    "field-class": 1
@@ -1594,7 +1594,7 @@
    "field-class": 8
   },
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
-   "field-class": 7
+   "field-class": 1
   },
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
    "field-class": 1
@@ -1614,9 +1614,6 @@
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
    "field-class": 3
   },
-  "QOU/StandardModel/FeynmanPathIntegrals.lean": {
-   "field-tactic": 1
-  },
   "QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
    "field-class": 1
   },
@@ -1631,9 +1628,6 @@
   },
   "QOU/StandardModel/PhotonJet.lean": {
    "field-class": 1
-  },
-  "QOU/StandardModel/PhotonThreading.lean": {
-   "field-tactic": 1
   },
   "QOU/StandardModel/PhotonWeightsForced.lean": {
    "field-class": 1
