@@ -3775,6 +3775,7 @@ import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
+import QOU.MassTheory.ProtonStrandRigidity
 import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
