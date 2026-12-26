@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-haar-functional",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-haar-functional",
+  "kind": "proof",
+  "title": "Proof of the moments, torus invariance and modularity of the Haar functional",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional"
+  ],
+  "text": "oq-su2-haar-functional-proof.md",
+  "provenance": "authored"
+}

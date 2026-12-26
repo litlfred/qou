@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-one-length-unit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-length-unit",
+  "kind": "proposition",
+  "title": "With one mass there is one unit of length",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-bound-knot-gas-law-stiffness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-one-length-unit"
+  ],
+  "tags": [
+    "dimensional-analysis",
+    "compton-length",
+    "units"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique",
+  "text": "one-length-unit.md",
+  "provenance": "authored"
+}

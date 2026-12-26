@@ -61,6 +61,7 @@ No convention is assumed anywhere: `z` is free, and nothing substitutes
 no `q` — §7c.
 -/
 import QOU.Confinement.qbeta_counit_vs_trace
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.QBeta
 
@@ -89,7 +90,9 @@ theorem rungOnePhase_eq_counit_sub_trace (z h : K) (h2 : (2 : K) ≠ 0) :
     2 * rungOnePhase z h = epsNP h - trMNP h z := by
   rw [eps_sub_trMNP]
   unfold rungOnePhase
-  field_simp
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (h*(z - 1)) * (mul_inv_cancel₀ h2)
 
 /-- **The falsifiable content.** Leave the Ocneanu weight on the sigma-
 generators as an unknown `w`; then (D1) holds **iff** `w = z`.

@@ -1,0 +1,3 @@
+*(a)* Conjugation by a diagonal matrix does not change diagonal entries, so $c\,DMD^{-1}$ has the diagonal entries $c\,M_{11}$ and $-c\,M_{11}$. An ordered ring has no zero divisors, so these are nonzero and one of them is negative. For the first matrix the diagonal is $q, -q$. For the second, $(-q)^{s+1} = -q(-q)^s$.
+
+*(b)* $K^\times$ is abelian, so $\chi(\sigma)^2\chi(\tau) = \chi(\tau)^2\chi(\sigma)$, and cancelling gives $\chi(\sigma) = \chi(\tau)$. A commutator has $\chi = 1$, so $\chi(\sigma)^k = 1$. In an ordered ring a positive element with $k$-th power $1$, $k \ge 1$, is $1$, since $x < 1$ gives $x^k < 1$ and $x > 1$ gives $x^k > 1$. $\square$

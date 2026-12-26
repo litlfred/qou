@@ -94,8 +94,11 @@ theorem photonPair_trace_n_eq_p (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ�
   simp only [B₁, B₂, A₁, A₂, B₂Inv, A₂Inv]
   simp [Matrix.trace, Fin.sum_univ_three, Matrix.mul_apply, Matrix.add_apply,
     Matrix.one_apply]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-(q - q⁻¹)*(2*q*φ₀₁*ψ₀₁ + φ₁*ψ₀₁
+      + ψ₁*φ₀₁ - φ₀*ψ₀₁ - φ₀₁*ψ₀ - 2*φ₀₁*ψ₀₁*q⁻¹)) * eq0
 
 /-- Under C1 and C2 the decay functional takes the proved closed form. -/
 theorem decayFunctional_eq_fV3 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)

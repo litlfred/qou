@@ -12,7 +12,7 @@ Capstone of the three just-merged cluster-sign walls:
   (mirror of the canonical `QOU.BraidKnot.Cluster.productModel_3body_nonpos`).
 * `QOU.MassTheory.HeliumFourBodyCluster` (#4376) — the A=4 Brunnian binding
   cluster is again `≥ 0` (`brunnian4Cluster_nonneg`), while the forward
-  AME−model residual `μ₄ = −4.591 < 0` (`mu4Residual_neg`); the two are
+  AME−model residual `μ₄ = −4.591 < 0`; the two are
   sign-incompatible (`sign_swap_a3_a4`).
 
 **The finding formalized here.**  The per-isotope binding residual moment
@@ -41,7 +41,7 @@ exactly what the two proved cluster-sign lemmas force.
 **Scope (honest).**  What is DERIVED here, purely by composing the already-proved
 sign lemmas: (i) the binding value `B` is non-negative (`borromean_cluster_nonneg`
 / `brunnian4Cluster_nonneg`); (ii) the saturation magnitude `S` is non-negative
-(`pairwise_3body_content_nonpos`, negated); (iii) `μ₄ < 0` (`mu4Residual_neg`);
+(`pairwise_3body_content_nonpos`, negated); (iii) `μ₄ < 0`;
 (iv) the sign of `μₖ` selects the dominant operator; (v) two operators of
 opposite sign are necessary.  What is NOT claimed: that the *concrete* operator
 *magnitudes* sum to the exact AME `μₖ`.  The magnitude closure (the per-λ `Δ_λ`
@@ -114,12 +114,11 @@ theorem pure_saturation_nonpos (r : SignedResidualSplit) (hpure : r.B = 0) :
 /-! ### The two-operator necessity: neither single-sign operator spans both signs -/
 
 /-- **A binding-only model cannot reach `μ₄`.**  `μ₄ = −4.591 < 0`
-(`mu4Residual_neg`, #4376), but a pure-binding residual is `≥ 0`
+(a hypothesis here; measured, #4376), but a pure-binding residual is `≥ 0`
 (`pure_binding_nonneg`).  So no `S = 0` split equals `μ₄`. -/
-theorem binding_alone_ne_mu4 (r : SignedResidualSplit) (hpure : r.S = 0) :
-    r.residual ≠ mu4Residual := by
+theorem binding_alone_ne_mu4 {μ₄ : ℝ} (hneg : μ₄ < 0) (r : SignedResidualSplit)
+    (hpure : r.S = 0) : r.residual ≠ μ₄ := by
   have hnn : 0 ≤ r.residual := pure_binding_nonneg r hpure
-  have hneg : mu4Residual < 0 := mu4Residual_neg
   intro hEq; rw [hEq] at hnn; linarith
 
 /-- **A saturation-only model cannot reach `μ₃ > 0`.**  A pure-saturation residual
@@ -192,13 +191,13 @@ theorem signed_split_exists (μ : ℝ) :
 /-! ### Capstone: the residual moment sequence is a two-operator object -/
 
 /-- **(CAPSTONE) The Δ_λ residual is a TWO-operator (binding − saturation)
-object.**  Model the A=3 moment `μ₃ > 0` and the A=4 moment `μ₄ = mu4Residual`
+object.**  Model the A=3 moment `μ₃ > 0` and the A=4 moment `μ₄ < 0`
 each as a signed split (`hmodel`).  Then, purely from the proved sign structure:
 
 1. **A=3 is binding-dominated** — `μ₃ > 0` forces the binding value above the
    saturation magnitude (`S₃ < B₃`), so the positive odd moment is carried by the
    non-negative Brunnian/Borromean operator (`borromean_cluster_nonneg`, #4360).
-2. **A=4 is saturation-dominated** — `μ₄ < 0` (`mu4Residual_neg`, #4376) forces
+2. **A=4 is saturation-dominated** — `μ₄ < 0` (a hypothesis here; measured, #4376) forces
    the saturation magnitude above the binding value (`B₄ < S₄`), so the negative
    even moment is carried by the non-positive multiplicative operator
    (`pairwise_3body_content_nonpos`, #4354).
@@ -212,15 +211,15 @@ exactly what the two proved cluster-sign lemmas force.  This is the structural
 binding operator alone nor the saturation operator alone, but their signed
 difference. -/
 theorem residual_is_two_operator
-    (r₃ r₄ : SignedResidualSplit) {μ₃ : ℝ}
-    (hμ₃ : 0 < μ₃) (h3model : r₃.residual = μ₃)
-    (h4model : r₄.residual = mu4Residual) :
+    (r₃ r₄ : SignedResidualSplit) {μ₃ μ₄ : ℝ}
+    (hμ₃ : 0 < μ₃) (hμ₄ : μ₄ < 0) (h3model : r₃.residual = μ₃)
+    (h4model : r₄.residual = μ₄) :
     -- 1. A=3 binding-dominated
     (r₃.S < r₃.B) ∧
     -- 2. A=4 saturation-dominated
     (r₄.B < r₄.S) ∧
     -- 3a. binding alone cannot reach μ₄ < 0
-    (∀ rb : SignedResidualSplit, rb.S = 0 → rb.residual ≠ mu4Residual) ∧
+    (∀ rb : SignedResidualSplit, rb.S = 0 → rb.residual ≠ μ₄) ∧
     -- 3b. saturation alone cannot reach μ₃ > 0
     (∀ rs : SignedResidualSplit, rs.B = 0 → rs.residual ≠ μ₃) := by
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -228,9 +227,9 @@ theorem residual_is_two_operator
     have h3pos : 0 < r₃.residual := by rw [h3model]; exact hμ₃
     exact (residual_pos_iff r₃).mp h3pos
   · -- μ₄ < 0 ⇒ B₄ < S₄
-    have h4neg : r₄.residual < 0 := by rw [h4model]; exact mu4Residual_neg
+    have h4neg : r₄.residual < 0 := by rw [h4model]; exact hμ₄
     exact (residual_neg_iff r₄).mp h4neg
-  · exact fun rb hb => binding_alone_ne_mu4 rb hb
+  · exact fun rb hb => binding_alone_ne_mu4 hμ₄ rb hb
   · exact fun rs hb => saturation_alone_ne_mu3 hμ₃ rs hb
 
 end QOU.MassTheory
