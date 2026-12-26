@@ -137,7 +137,7 @@ variable {κ : ι → Type*} [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)]
 theorem regTraceGram_pi_offDiagonal (b : ∀ i, Module.Basis (κ i) K (B i))
     (p q : (i : ι) × κ i) (hpq : p.1 ≠ q.1) :
     BilinForm.toMatrix (Pi.basis b) (regTraceBilin K (∀ i, B i)) p q = 0 := by
-  rw [BilinForm.toMatrix_apply, Pi.basis_apply, Pi.basis_apply, regTraceBilin_apply]
+  erw [BilinForm.toMatrix_apply, Pi.basis_apply, Pi.basis_apply, regTraceBilin_apply]
   exact regTraceForm_pi_single_of_ne hpq _ _
 
 /-- **The diagonal blocks are the factors' own Gram matrices.** -/
@@ -146,7 +146,7 @@ theorem regTraceGram_pi_diagonal (b : ∀ i, Module.Basis (κ i) K (B i)) (k : �
         BilinForm.toMatrix (Pi.basis b) (regTraceBilin K (∀ i, B i)) ⟨k, a⟩ ⟨k, c⟩)
       = BilinForm.toMatrix (b k) (regTraceBilin K (B k)) := by
   ext a c
-  rw [Matrix.of_apply, BilinForm.toMatrix_apply, Pi.basis_apply, Pi.basis_apply,
+  erw [Matrix.of_apply, BilinForm.toMatrix_apply, Pi.basis_apply, Pi.basis_apply,
     regTraceBilin_apply, regTraceForm_pi_single_same, BilinForm.toMatrix_apply,
     regTraceBilin_apply]
 

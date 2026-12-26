@@ -362,7 +362,7 @@ theorem SubmultSeminorm.sum_le {f : R → ℝ} (hf : SubmultSeminorm f)
   | empty => rw [Finset.sum_empty, Finset.sum_empty, hf.map_zero]
   | cons a s ha ih =>
       rw [Finset.sum_cons, Finset.sum_cons]
-      exact le_trans (hf.add_le _ _) (add_le_add_left ih _)
+      exact le_trans (hf.add_le _ _) (add_le_add le_rfl ih)
 
 /-- **The Taylor tail, bounded per coordinate.**  The form step 2 actually consumes: the index
 hypothesis at `α` restricts which `n` appear in the sum, and each surviving term carries
