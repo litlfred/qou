@@ -48,3 +48,9 @@ Hopf loop V³·J, J = σ₂σ₁σ₀σ₀σ₁σ₂ (0-based). Under the conven
 exact sympy: clasp R(1) = 3/4, Hopf loop R(1) = 3/4, inverse clasp R(1) = 3/4. So if e⁻V³ := clasp the
 bean's 1/4 is not reproduced; if the W* loop := Hopf loop the bean's 3/4 is. Using these words as the
 definitions is a reading and waits on an owner card (thread "Finish mixing and electroweak PRs").
+
+## 2026-12-26 12:30Z — e⁻V³ and W* loop under the owner's ruling (branch claude/sbgk-electron-words-2026-12-26)
+Owner ruled (card 12:08Z): e⁻V³ := clasp V³σ₂², W* loop := Hopf loop V³J. Preregistered (365b333ab2), probe 4/5:
+R(1) = 3/4 for both (bean's 1/4 for e⁻V³ not reproduced; 3/4 loop agrees). E4 FAILS: with an electron strand
+coupled, R exceeds 3/4 just above q = 1 (q = 11/10: clasp ≈ 0.7616, loop ≈ 1.034) and turns negative by q = 2.
+So the bound holds at q = 1 only; main's R(q) ≤ 3/4 for q ≥ 1 is a V³-only statement. W*-invariance still open.
