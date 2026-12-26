@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveOfLinearEquiv
-import QOU.MathlibExt.KleinLinInjective
+import MathlibExt.KleinLinInjective
 import QOU.MathlibExt.RiemannHurwitz.KleinQuartic
 
 set_option autoImplicit false

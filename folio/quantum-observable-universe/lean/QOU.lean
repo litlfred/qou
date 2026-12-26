@@ -3999,7 +3999,6 @@ import QOU.MathlibExt.Hyperelliptic.GenusTwo
 import QOU.MathlibExt.Hyperelliptic.Iterate
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Rebase
-import QOU.MathlibExt.KleinLinInjective
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibExt.Plucker.Adapted
@@ -12036,6 +12035,7 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.KleinLinInjective
 import MathlibExt.NormalizerQuotient
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
