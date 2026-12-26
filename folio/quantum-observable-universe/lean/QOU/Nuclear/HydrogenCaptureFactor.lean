@@ -110,7 +110,11 @@ def cStd (q : R) : R := (q ^ 4 + 1) / (q ^ 4 * (q ^ 2 + 1))
 
 theorem blocks_sum (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     epsV3Sym q + epsV3Std q = epsV3 q := by
-  unfold epsV3Sym epsV3Std epsV3; field_simp; ring
+  unfold epsV3Sym epsV3Std epsV3
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  · linear_combination (-q^2*(q ^ 2 + 1)⁻¹^3*(q - 1)*(q + 1)*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * e
 
 theorem wAL_eps_eq_factor (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     (tpL q (word1 q wAL) (word3 q wAL) (word2 q wAL) - tnL q (word1 q wAL) (word3 q wAL) (word2 q wAL))

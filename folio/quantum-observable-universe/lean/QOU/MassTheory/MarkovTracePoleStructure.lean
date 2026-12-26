@@ -1,6 +1,7 @@
-import HeckeTemperleyLieb.MarkovTraceUnique
+import HeckeTemperleyLieb.MarkovTraceDescent
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
 /-!
 # Pole structure of the Markov trace, its Habiro expansion and its partial fractions
@@ -29,7 +30,17 @@ a field with `q²` not a root of unity it is the Ocneanu-weighted seminormal tra
   element is `∑ a_k (q;q)_k` level by level), and `evalI : Ẑ[q] →+* ℤ[i]`.
 * **Item 3.**  `not_exists_markov_param_habiro`: no element of the Habiro ring solves
   `(1 + q²)·z = q³` (evaluate at `q = i`).
+* **Poles.**  `X_pow_four_add_one_eq_cyclotomic`, `squarefree_X_pow_four_add_one`,
+  `roots_X_pow_four_add_one`, `card_roots_X_pow_four_add_one`, `eval_cyc_pow_ne_zero`,
+  `cyc_pow_factor_at_root`: `u⁴ + 1 = Φ₈`, its roots over a domain with `2 ≠ 0` are the primitive
+  eighth roots, simple; the pole of `B/(u⁴+1)^m` at each has order at most `m`.
 * **Placement depth 0.**  `markovTrace_mem_subalgebra`, `braidWordImage_mem`.
+* **Base change.**  `tr_baseChange`, `markovTrace_baseChange`: `φ(tr_K(x)) = tr_L(baseMap φ x)`
+  on the integral Hecke algebra, for any ring homomorphism `φ : K →+* L` (Step 1 of
+  `prf:gb-residue-spectral-sum`).
+* **Mass, as a hypothesis.**  `CategoricalMassMarkovIdentity` packages the mass identity of
+  `prop:categorical-mass-markov` for the trace over `L`; from it and the base change
+  `mass_eq_abs_partialFraction` derives claim 2 of `prop:gb-residue-spectral-sum`.
 
 Headlines: `full_pole_structure_mass_trace`, `gb_residue_spectral_sum_decomposition`,
 `habiro_residue_sum_equivalence`, `knot_indexed_convolution_grid_depth_zero`.
@@ -496,6 +507,88 @@ theorem markovTrace_σ_two {u ui w : K} (hw : (u ^ 4 + 1) * w = 1)
   rw [T.param_eq]
   linear_combination (w) * hz + (u ^ 2 - z) * hw
 
+/-! ## The poles of the cyclotomic part
+
+The cyclotomic part `B(u)/(u⁴+1)^m` has its poles among the roots of `u⁴ + 1`.  Over `ℤ`,
+`u⁴ + 1` is the eighth cyclotomic polynomial and is squarefree; over any integral domain `L` with
+`2 ≠ 0` (for instance `ℚ(ζ₈)` or `ℂ`) its roots are exactly the primitive eighth roots of unity,
+each a simple root, four of them once one exists.  So at a primitive eighth root `ζ` the
+denominator factors as `(u⁴+1)^m = (u - ζ)^m · g(u)` with `g(ζ) ≠ 0`, i.e. `B/(u⁴+1)^m` has a pole of
+order at most `m` there; at every other point the denominator does not vanish, so there is no
+pole.  Everything here is polynomial algebra over a commutative ring. -/
+
+/-- `u⁴ + 1` is the eighth cyclotomic polynomial over `ℤ`. -/
+theorem X_pow_four_add_one_eq_cyclotomic : ((X : ℤ[X]) ^ 4 + 1) = cyclotomic 8 ℤ := by
+  have h := cyclotomic_prime_pow_eq_geom_sum (R := ℤ) (p := 2) (n := 2) Nat.prime_two
+  norm_num at h
+  exact h.symm
+
+/-- `u⁴ + 1` is squarefree in `ℤ[u]` (it is irreducible, being cyclotomic). -/
+theorem squarefree_X_pow_four_add_one : Squarefree ((X : ℤ[X]) ^ 4 + 1) := by
+  rw [X_pow_four_add_one_eq_cyclotomic]
+  exact (cyclotomic.irreducible (by norm_num)).squarefree
+
+theorem X_pow_four_add_one_eq_cyclotomic' {L : Type*} [CommRing L] :
+    ((X : L[X]) ^ 4 + 1) = cyclotomic 8 L := by
+  have h := congrArg (Polynomial.map (Int.castRingHom L)) X_pow_four_add_one_eq_cyclotomic
+  rw [map_cyclotomic] at h
+  simpa using h
+
+theorem neZero_eight {L : Type*} [CommRing L] (h2 : (2 : L) ≠ 0) [IsDomain L] :
+    NeZero ((8 : ℕ) : L) :=
+  ⟨by
+    have : ((8 : ℕ) : L) = 2 ^ 3 := by norm_num
+    rw [this]; exact pow_ne_zero _ h2⟩
+
+/-- Over an integral domain with `2 ≠ 0`, the roots of `u⁴ + 1` are the primitive eighth roots of
+unity, each with multiplicity one. -/
+theorem roots_X_pow_four_add_one {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) :
+    ((X : L[X]) ^ 4 + 1).roots = (primitiveRoots 8 L).val ∧
+      ((X : L[X]) ^ 4 + 1).roots.Nodup := by
+  haveI := neZero_eight h2
+  rw [X_pow_four_add_one_eq_cyclotomic']
+  exact ⟨cyclotomic.roots_eq_primitiveRoots_val, roots_cyclotomic_nodup⟩
+
+/-- Once a primitive eighth root of unity exists, `u⁴ + 1` has exactly four (distinct) roots. -/
+theorem card_roots_X_pow_four_add_one {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0)
+    {ζ : L} (hζ : IsPrimitiveRoot ζ 8) : ((X : L[X]) ^ 4 + 1).roots.card = 4 := by
+  rw [(roots_X_pow_four_add_one h2).1, Finset.card_val, hζ.card_primitiveRoots]
+  decide
+
+/-- No pole away from the primitive eighth roots: `(u⁴+1)^m` does not vanish at any other point. -/
+theorem eval_cyc_pow_ne_zero {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) (m : ℕ)
+    {μ : L} (hμ : ¬ IsPrimitiveRoot μ 8) : (((X : L[X]) ^ 4 + 1) ^ m).eval μ ≠ 0 := by
+  haveI := neZero_eight h2
+  rw [eval_pow]
+  refine pow_ne_zero _ ?_
+  rw [X_pow_four_add_one_eq_cyclotomic']
+  exact fun h => hμ (isRoot_cyclotomic_iff.mp h)
+
+/-- Pole order at most `m` at a primitive eighth root `ζ`: `(u⁴+1)^m = (u - ζ)^m · g` with
+`g(ζ) ≠ 0`, so `(u - ζ)^m · B/(u⁴+1)^m = B/g` is regular at `ζ`. -/
+theorem cyc_pow_factor_at_root {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) (m : ℕ)
+    {ζ : L} (hζ : IsPrimitiveRoot ζ 8) :
+    ∃ g : L[X], ((X : L[X]) ^ 4 + 1) ^ m = (X - C ζ) ^ m * g ∧ g.eval ζ ≠ 0 := by
+  haveI := neZero_eight h2
+  have hroot : IsRoot (cyclotomic 8 L) ζ := isRoot_cyclotomic_iff.mpr hζ
+  have hg : (X - C ζ) * (cyclotomic 8 L /ₘ (X - C ζ)) = cyclotomic 8 L :=
+    mul_divByMonic_eq_iff_isRoot.mpr hroot
+  -- `ζ` is a simple root: a double root would repeat `ζ` in the (duplicate-free) roots.
+  have hgz : (cyclotomic 8 L /ₘ (X - C ζ)).eval ζ ≠ 0 := by
+    intro h
+    obtain ⟨k, hk⟩ := dvd_iff_isRoot.mpr h
+    have hdvd : (X - C ζ) ^ 2 ∣ cyclotomic 8 L := ⟨k, by rw [← hg, hk]; ring⟩
+    have hnd := Multiset.nodup_of_le (roots.le_of_dvd (cyclotomic_ne_zero 8 L) hdvd)
+      roots_cyclotomic_nodup
+    rw [roots_pow, roots_X_sub_C] at hnd
+    have h2' : (2 • ({ζ} : Multiset L)) = ζ ::ₘ ζ ::ₘ 0 := by
+      rw [two_nsmul]; rfl
+    rw [h2', Multiset.nodup_cons] at hnd
+    exact hnd.1 (Multiset.mem_cons_self _ _)
+  refine ⟨(cyclotomic 8 L /ₘ (X - C ζ)) ^ m, ?_, ?_⟩
+  · rw [X_pow_four_add_one_eq_cyclotomic', ← mul_pow, hg]
+  · rw [eval_pow]; exact pow_ne_zero _ hgz
+
 /-! ## Habiro's cyclotomic normal form of an integer polynomial -/
 
 /-- The `q`-Pochhammer symbol `(q^{s+1}; q)_k = ∏_{i<k} (1 - q^{s+i+1})` in `ℤ[q]`. -/
@@ -823,12 +916,136 @@ theorem full_pole_structure_mass_trace (hq : q * qi = 1) (T : MarkovTraceFamily 
   refine ⟨(↑v⁻¹ : Habiro) * toHabiro P, ?_, habiro_cyclotomic_expansion _⟩
   rw [← hv, ← mul_assoc, Units.mul_inv, one_mul]
 
+/-! ## Base change of the Markov trace -/
+
+/-- **Base change of the Markov trace (integral span).**  Let `φ : K →+* L` be any ring
+homomorphism (not necessarily injective), `T` a Markov trace family over `K` at `(q, qi, z)` and
+`U` one over `L` at `(φ q, φ qi, φ z)`.  Then `φ (tr_K(x)) = tr_L(baseMap φ x)` for every `x` in
+the `S`-span of the coset basis of `H_{m+1}(K; q)`: the trace computed over `L` (for instance in
+`H_n(ℝ, q₀)`) is the trace computed over `K` (for instance the generic ring) and then evaluated.
+The proof is the induction of `markovTrace_unique` over the coset basis, run on the additive span
+as in `tr_mem_zSpan`: both sides are `1` on `H_1`, both commute with the tower inclusion, and the
+Markov rule sends a coset word `ι(w)·σ_m·ι(t)` to `z · tr(t w)` on both sides, with `φ z` over
+`L`. -/
+theorem tr_baseChange {L : Type*} [CommRing L] (φ : K →+* L) (h1 : q - qi ∈ S)
+    (h2 : q * qi ∈ S) (T : MarkovTraceFamily K q qi z)
+    (U : MarkovTraceFamily L (φ q) (φ qi) (φ z)) :
+    ∀ (m : ℕ) (x : Hecke K q qi m), x ∈ intSpan S q qi m →
+      φ (T.tr m x) = U.tr m (baseMap φ q qi m x) := by
+  intro m
+  induction m with
+  | zero =>
+      intro x hx
+      induction hx using AddSubgroup.closure_induction with
+      | mem y hy =>
+          obtain ⟨c, hc, p, rfl⟩ := hy
+          rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul]
+          show φ c * φ (T.tr 0 1) = φ c * U.tr 0 (baseMap φ q qi 0 1)
+          rw [map_one (baseMap φ q qi 0), T.tr_one, U.tr_one, map_one]
+      | zero => rw [map_zero, map_zero, map_zero, map_zero]
+      | add a b _ _ ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
+      | neg a _ ha => rw [map_neg, map_neg, map_neg, map_neg, ha]
+  | succ m ih =>
+      intro x hx
+      induction hx using AddSubgroup.closure_induction with
+      | mem y hy =>
+          obtain ⟨c, hc, p, rfl⟩ := hy
+          rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul]
+          congr 1
+          rw [cosetFam_succ]
+          rcases Nat.eq_zero_or_pos (p.2 : ℕ) with h0 | hp
+          · rw [h0, descProd_zero, mul_one, baseMap_heckeIncl, U.tr_incl, T.tr_incl,
+              ih _ (cosetFam_mem_intSpan m p.1)]
+          · obtain ⟨t, ht, htt⟩ := descProd_eq_last_mul_incl_word (K := K) (q := q) (qi := qi) m
+              (p.2 : ℕ) hp (by have := p.2.isLt; omega)
+            rw [htt, map_mul (baseMap φ q qi (m + 1)), map_mul (baseMap φ q qi (m + 1)),
+              baseMap_heckeIncl, baseMap_heckeIncl, baseMap_σ, U.tr_coset,
+              ← map_mul (baseMap φ q qi m), T.tr_coset, map_mul,
+              ih _ (mul_word_mem_intSpan h1 h2 m (word_mem_intSpan h1 h2 m ht)
+                (cosetFam_mem_words m p.1))]
+      | zero => rw [map_zero, map_zero, map_zero, map_zero]
+      | add a b _ _ ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
+      | neg a _ ha => rw [map_neg, map_neg, map_neg, map_neg, ha]
+
+/-- **Base change of the Markov trace.**  For every `x` in the `ℤ[q - qi, q·qi]`-algebra generated
+by the `σ_i` (every standard basis element `T_w`, and every braid image when `q·qi = 1`),
+`φ (tr_K(x)) = tr_L(baseMap φ x)` for any ring homomorphism `φ : K →+* L`. -/
+theorem markovTrace_baseChange {L : Type*} [CommRing L] (φ : K →+* L)
+    (T : MarkovTraceFamily K q qi z) (U : MarkovTraceFamily L (φ q) (φ qi) (φ z)) (m : ℕ)
+    {x : Hecke K q qi m} (hx : x ∈ Algebra.adjoin (coeffRing q qi) (Set.range (σ K q qi m))) :
+    φ (T.tr m x) = U.tr m (baseMap φ q qi m x) :=
+  tr_baseChange φ sub_mem_coeffRing mul_mem_coeffRing T U m x
+    (adjoin_le_intSpan sub_mem_coeffRing mul_mem_coeffRing m hx)
+
+/-- **Hypothesis: the mass identity of `prop:categorical-mass-markov`.**  For values `𝔪` (the
+single-level categorical mass), `intA` (the descended trace `∫_A ρ(β_𝒦)`) and `trL` (the Markov
+trace `tr_M(T_w)` computed in the Hecke algebra over the ring `L` of the mass, e.g.
+`H_n(ℝ, q₀)`):
+
+* `mass_eq_abs` is the definition of the single-level mass, `𝔪 = |∫_A ρ(β_𝒦)|`;
+* `quotTrace_eq` is the descent in the same proposition: `∫_A` is the Markov trace over `L`
+  descended to the quotient by its radical, so `∫_A ρ(β_𝒦) = tr_M(T_w)` over `L`.
+
+This is a hypothesis taken by `gb_residue_spectral_sum_decomposition`, not an axiom: neither
+identity is proved in this file (relating `ρ(β)` on the braid-group carrier to the Hecke carrier
+is open, see `prop:categorical-mass-markov`).  The passage from the trace over `L` to the generic
+trace is not assumed: it is `markovTrace_baseChange`.  Only `|·|` is used, so `L` is a commutative
+ring carrying a lattice (no order compatibility is needed). -/
+structure CategoricalMassMarkovIdentity {L : Type*} [CommRing L] [Lattice L]
+    (𝔪 intA trL : L) : Prop where
+  /-- `prop:categorical-mass-markov`: `𝔪 = |∫_A ρ(β_𝒦)|`. -/
+  mass_eq_abs : 𝔪 = |intA|
+  /-- `prop:categorical-mass-markov`, descent: `∫_A ρ(β_𝒦) = tr_M(T_w)` over `L`. -/
+  quotTrace_eq : intA = trL
+
+/-- **Step 1 and claim 2, from the mass identity.**  Let `φ : K →+* L` be a ring homomorphism into
+a commutative ring carrying a lattice (for `L = ℝ`, `φ(u) = u₀ > 0`), and `U` the Markov trace over
+`L` at `(φ q, φ qi, φ z)`.  Under `CategoricalMassMarkovIdentity` for the trace `U` of
+`baseMap φ x`:
+* (Step 1) the trace over `L` is the generic trace evaluated, `tr_L(baseMap φ x) = φ(tr(x))`
+  (proved, `markovTrace_baseChange`), so `𝔪 = |φ(tr(x))|`;
+* (claim 2) for every decomposition `tr(x) = P(u) + A(u)·u^{-e} + B(u)·w^m` of claim 1,
+  `𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`; the cyclotomic term lies in `L`, with
+  `B ∈ ℤ[u]`. -/
+theorem mass_eq_abs_partialFraction {L : Type*} [CommRing L] [Lattice L] (φ : K →+* L)
+    {u ui w : K} (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
+    (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (m : ℕ)
+    {x : Hecke K (u ^ 2) (ui ^ 2) m}
+    (hx : x ∈ Algebra.adjoin (coeffRing (u ^ 2) (ui ^ 2)) (Set.range (σ K (u ^ 2) (ui ^ 2) m)))
+    {𝔪 intA : L}
+    (hmass : CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x))) :
+    U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x) = φ (T.tr m x) ∧
+    𝔪 = |φ (T.tr m x)| ∧
+    ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
+      𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m| := by
+  have hbc := (markovTrace_baseChange φ T U m hx).symm
+  have hstep1 : 𝔪 = |φ (T.tr m x)| := by rw [hmass.mass_eq_abs, hmass.quotTrace_eq, hbc]
+  refine ⟨hbc, hstep1, fun e P A B htr => ?_⟩
+  have hφ : ∀ p : ℤ[X], φ (aeval u p) = aeval (φ u) p := fun p =>
+    (Polynomial.aeval_algHom_apply φ.toIntAlgHom u p).symm
+  rw [hstep1, htr]
+  simp only [map_add, map_mul, map_pow, hφ]
+
 /-- **`prop:gb-residue-spectral-sum`.**  With `q = u²`, `qi = ui²`, `u·ui = 1`, `(u⁴+1)·w = 1`
 and `(u⁴+1)·z = u⁶`, the trace of every `x ∈ H_{m+1}(q)` over `ℤ[q^{±1}]` (in particular the
 image of every braid word) is
 `tr(x) = N(u)/(u^e (u⁴+1)^m) = P(u) + A(u)·u^{-e} + B(u)/(u⁴+1)^m`
 with `N, P, A, B ∈ ℤ[u]`, `deg A < e`, `deg B < 4m`: a Laurent polynomial plus a cyclotomic part
-with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1`. -/
+with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1` (claim 1, first two
+conjuncts).  The third conjunct is the pole statement of claim 1: `u⁴ + 1 = Φ₈` is squarefree over
+`ℤ`, and over every integral domain `L` with `2 ≠ 0` its roots are the primitive eighth roots of
+unity, simple, four of them when one exists; `(u⁴+1)^m` does not vanish elsewhere, and at each
+primitive eighth root `ζ` it is `(u - ζ)^m · g` with `g(ζ) ≠ 0`, so the pole of `B/(u⁴+1)^m` at `ζ`
+has order at most `m`.
+
+Claim 2 (the fourth conjunct) takes only the mass identity of `prop:categorical-mass-markov` as the
+hypothesis `CategoricalMassMarkovIdentity`, for the Markov trace `U` over a commutative ring `L`
+carrying a lattice and a ring homomorphism `φ : K →+* L`.  Step 1 (the trace over `L` is the
+generic trace evaluated along `φ`) is proved (`markovTrace_baseChange`); then `𝔪 = |φ(tr(x))|`
+and, for every decomposition of claim 1, `𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`.
+The last two conjuncts are claim 3: for `n = 2` the denominator is `u⁴ + 1 = (u - ζ) · g` with
+`g(ζ) ≠ 0` at each primitive eighth root `ζ`, so every cyclotomic pole is simple; and
+`tr(σ₁) = u² - u²/(u⁴+1)`. -/
 theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (hw : (u ^ 4 + 1) * w = 1) (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
     (hz : (u ^ 4 + 1) * z = u ^ 6) (m : ℕ) {x : Hecke K (u ^ 2) (ui ^ 2) m}
@@ -836,8 +1053,32 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (∃ (N : ℤ[X]) (e : ℕ), u ^ e * (u ^ 4 + 1) ^ m * T.tr m x = aeval u N) ∧
     (∃ (e : ℕ) (P A B : ℤ[X]), A.degree < e ∧ B.degree < ((4 * m : ℕ) : WithBot ℕ) ∧
       T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m) ∧
+    ((((X : ℤ[X]) ^ 4 + 1) = cyclotomic 8 ℤ ∧ Squarefree ((X : ℤ[X]) ^ 4 + 1)) ∧
+      ∀ (L : Type) [CommRing L] [IsDomain L], (2 : L) ≠ 0 →
+        (((X : L[X]) ^ 4 + 1).roots = (primitiveRoots 8 L).val ∧
+          ((X : L[X]) ^ 4 + 1).roots.Nodup) ∧
+        (∀ ζ : L, IsPrimitiveRoot ζ 8 → ((X : L[X]) ^ 4 + 1).roots.card = 4) ∧
+        (∀ μ : L, ¬ IsPrimitiveRoot μ 8 → (((X : L[X]) ^ 4 + 1) ^ m).eval μ ≠ 0) ∧
+        (∀ ζ : L, IsPrimitiveRoot ζ 8 →
+          ∃ g : L[X], ((X : L[X]) ^ 4 + 1) ^ m = (X - C ζ) ^ m * g ∧ g.eval ζ ≠ 0)) ∧
+    (∀ (L : Type) [CommRing L] [Lattice L] (φ : K →+* L)
+      (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (𝔪 intA : L),
+      CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x)) →
+      U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x) = φ (T.tr m x) ∧
+      𝔪 = |φ (T.tr m x)| ∧
+      ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
+        𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m|) ∧
+    (∀ (L : Type) [CommRing L] [IsDomain L], (2 : L) ≠ 0 → ∀ ζ : L, IsPrimitiveRoot ζ 8 →
+      ∃ g : L[X], (X : L[X]) ^ 4 + 1 = (X - C ζ) * g ∧ g.eval ζ ≠ 0) ∧
     T.tr 1 (σ K (u ^ 2) (ui ^ 2) 1 (Fin.last 0)) = u ^ 2 - u ^ 2 * w :=
   ⟨markovTrace_cleared hu T hz m hx, markovTrace_partialFraction hu hw T hz m hx,
+    ⟨⟨X_pow_four_add_one_eq_cyclotomic, squarefree_X_pow_four_add_one⟩,
+      fun _ _ _ h2 => ⟨roots_X_pow_four_add_one h2,
+        fun _ hζ => card_roots_X_pow_four_add_one h2 hζ,
+        fun _ hμ => eval_cyc_pow_ne_zero h2 m hμ,
+        fun _ hζ => cyc_pow_factor_at_root h2 m hζ⟩⟩,
+    fun _ _ _ φ U _ _ hmass => mass_eq_abs_partialFraction φ T U m hx hmass,
+    fun _ _ _ h2 _ hζ => by simpa using cyc_pow_factor_at_root h2 1 hζ,
     markovTrace_σ_two hw T hz⟩
 
 /-- **`prop:habiro-residue-sum-equivalence`.**  In the setting of
