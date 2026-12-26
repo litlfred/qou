@@ -49,7 +49,7 @@ variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
   (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
 
 /-- Shorthand for the Wedderburn blocks of `H_{n+1}(q)`. -/
-abbrev Blocks (K : Type*) [Field K] (n : ℕ) :=
+abbrev Blocks (K : Type*) (n : ℕ) :=
   ∀ lam : Nat.Partition (n + 1),
     Matrix (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam))
       (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K
