@@ -112,3 +112,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-26 claimed (thread "Prove TL normal forms are a basis", session_0151ZZJzzBmrxzJFkLCriZmQ)
 First step: measure what main already holds. Since the last update, CechColimit/CechColimitConverse (G1, G1b: refinement, colimit, directed covers, cechObstruction_indep_lift), StackGerbe (Tors(A) gerbe axioms), GerbeCentralExtensionAndCocycleComparison and FibredGerbe/{Defs,Obstruction} (Thm 4.17 for general gerbes, #18718) have landed. Checking each item of this bean against them before doing new work.
+
+## 2026-12-26 progress (branch claude/banded-gerbe-giraud-2026-12-26, commit 06bb4fd078, no PR yet: math PR waits on owner card)
+- New `MathlibExt/FibredGerbe/Banded.lean`: `point C` (one-object gerbe), `Banding` (gerbe banded by an abelian sheaf), `toCentralExtension`/`ofCentralExtension` (round trip rfl), and `Banding.neutral_iff` (Giraud: global object iff class trivial in colim Čech H², site with final object). Sorry-free; axioms propext, Classical.choice, Quot.sound.
+- Still open (keep bean open): Tors(A) as an `IsGerbe` in the FibredGerbe framework; existence of the obstruction class in general (`IsObstructionClass` is a hypothesis of neutral_iff). Related qou-t1dx.
