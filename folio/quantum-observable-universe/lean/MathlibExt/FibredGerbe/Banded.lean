@@ -141,4 +141,38 @@ theorem neutral_iff (B : Banding.{max u v} J 𝒢 𝒩) {X : C} (hX : IsTerminal
 
 end Banding
 
+/-! ### Existence of the obstruction class: what is automatic and what is not -/
+
+namespace CentralExtension
+
+variable {J : GrothendieckTopology C} {𝒢 : FibredGroupoid.{w₁, w₂} C}
+  {ℋ : FibredGroupoid.{w₃, w₄} C} {𝒩 : Cᵒᵖ ⥤ GrpCat.{w}}
+  (E : CentralExtension.{max u v} J 𝒢 ℋ 𝒩) {X : C} (j : ℋ.Obj X)
+
+/-- **First step of Yekutieli's existence theorem for obstruction classes (§5).** Every object
+of `ℋ` has a local lift to `𝒢` on a covering of `X`: `F` is locally essentially surjective. -/
+theorem exists_localLift :
+    ∃ 𝒰 : Cover.{max u v} X, IsCovering J 𝒰 ∧ Nonempty (E.LocalLift j 𝒰) := by
+  obtain ⟨R, hR, h⟩ := E.weakEpi.obj_surj j
+  exact ⟨sieveCover R, sieveCover_covering hR,
+    ⟨⟨fun q => (h q.1.2 q.2).choose, fun q => (h q.1.2 q.2).choose_spec.some⟩⟩⟩
+
+/-- **The class exists exactly when some local lift on a covering has a gluing.** By
+`exists_localLift` a local lift always exists, so the only obstruction to the existence of the
+class is lifting the isomorphisms `(hom l)⁻¹ ∘ hom k` of `ℋ` on the overlaps to natural families in
+`𝒢`. Yekutieli (§5, the lemma before the existence theorem) supplies this lift when the
+overlaps are `𝒩`-acyclic and there are enough `𝒩`-acyclic coverings; on a general site the class
+need not exist in Čech cohomology. -/
+theorem exists_isObstructionClass_iff (hX : IsTerminal X) :
+    (∃ x, E.IsObstructionClass j x) ↔
+      ∃ (𝒰 : Cover.{max u v} X) (_ : IsCovering J 𝒰) (L : E.LocalLift j 𝒰),
+        Nonempty (Gluing L) := by
+  constructor
+  · rintro ⟨_, 𝒰, h𝒰, L, G, -, -, -⟩
+    exact ⟨𝒰, h𝒰, L, ⟨G⟩⟩
+  · rintro ⟨𝒰, h𝒰, L, ⟨G⟩⟩
+    exact G.exists_isObstructionClass hX h𝒰
+
+end CentralExtension
+
 end MathlibExt.FibredGerbe
