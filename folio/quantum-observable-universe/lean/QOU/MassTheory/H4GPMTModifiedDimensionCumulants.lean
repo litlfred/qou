@@ -418,10 +418,6 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 theorem pow_four_add_one_pos (q : R) : 0 < q ^ 4 + 1 := by
   positivity
 
-/-- The ring inverse of a positive unit is positive. -/
-theorem ringInverse_pos_of_isUnit {u : R} (hu : IsUnit u) (h : 0 < u) : 0 < Ring.inverse u :=
-  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel u hu]; exact one_pos) h.le
-
 /-- The rank-3 hook-content Markov root `z_3 = q^5 (q^4 + q^2 + 1)⁻¹`, over a ring. -/
 noncomputable def z3R (q : R) : R := q ^ 5 * Ring.inverse (q ^ 4 + q ^ 2 + 1)
 
@@ -439,15 +435,6 @@ theorem zD_sub_z3R_pos_of_pos (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
     (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : 0 < zD q - z3R q := by
   rw [zD_sub_z3R_eq q hq2 hq421]
   exact mul_pos (pow_pos hq 3) (ringInverse_pos_of_isUnit (hq2.mul hq421) (by positivity))
-
-/-- Ring form of `dMod111 q < 0` for `q > 0`. -/
-theorem dMod111_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
-    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : dMod111 q < 0 := by
-  unfold dMod111
-  rw [neg_mul]
-  exact neg_neg_of_pos (mul_pos (pow_pos hq 3) (mul_pos
-    (ringInverse_pos_of_isUnit hq2 (by positivity))
-    (ringInverse_pos_of_isUnit hq421 (by positivity))))
 
 /-- Ring form of `dMod211 q < 0` for `q > 0`. -/
 theorem dMod211_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
@@ -626,6 +613,7 @@ private theorem units3 (q : R) :
 /-- The rank-3 hook-content Markov root `z_3 = q^5 / (q^4 + q^2 + 1)`. -/
 def z3 (q : R) : R := q ^ 5 / (q ^ 4 + q ^ 2 + 1)
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem z3_eq_z3R (q : R) : z3 q = z3R q := by
   simp only [z3, z3R, Ring.inverse_eq_inv', div_eq_mul_inv]
 
