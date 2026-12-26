@@ -10185,6 +10185,14 @@ import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.ScaledGroup
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayNorm
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayStart
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayU
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousWCoord
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePhiApply
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiApply
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiCompCubePhi
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibration.piRangeEqKer
 import QOU.Transcendental.MathlibExt.SiegelBump
 import QOU.Transcendental.MathlibExt.SiegelComparison
 import QOU.Transcendental.MathlibExt.SiegelCutoff
