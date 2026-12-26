@@ -132,8 +132,25 @@ theorem doubledKennelly_reversed_kronExact (x y z : K) (h2 : (2 : K) ≠ 0)
         + y⁻¹)*(x*y + x*z + y*z)) * (mul_inv_cancel₀ hz)
   have hW0 : W ≠ 0 := by
     rw [hW]; exact div_ne_zero (mul_ne_zero h2 (pow_ne_zero 2 hs')) (mul_ne_zero (mul_ne_zero hx hy) hz)
-  refine ⟨hW, hW0, ?_, ?_, ?_⟩ <;>
-  · rw [hW]; simp only [La, Lb, Lc]; field_simp; ring
+  refine ⟨hW, hW0, ?_, ?_, ?_⟩
+  · rw [hW]; simp only [La, Lb, Lc, s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*x) * (mul_inv_cancel₀ h2) + (4*x*2⁻¹) * (mul_inv_cancel₀ hy)
+        + (4*x*y*2⁻¹*y⁻¹) * (mul_inv_cancel₀ hz) + (4*x*y*z*2⁻¹*y⁻¹*z⁻¹*(x*y*(x * y + y * z
+        + z * x)⁻¹ + x*z*(x * y + y * z + z * x)⁻¹ + y*z*(x * y + y * z + z * x)⁻¹
+        + 1)) * (mul_inv_cancel₀ hs)
+  · rw [hW]; simp only [La, Lb, Lc, s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*y) * (mul_inv_cancel₀ h2) + (4*y*2⁻¹) * (mul_inv_cancel₀ hx)
+        + (4*x*y*2⁻¹*x⁻¹) * (mul_inv_cancel₀ hz) + (4*x*y*z*2⁻¹*x⁻¹*z⁻¹*(x*y*(x * y + y * z
+        + z * x)⁻¹ + x*z*(x * y + y * z + z * x)⁻¹ + y*z*(x * y + y * z + z * x)⁻¹
+        + 1)) * (mul_inv_cancel₀ hs)
+  · rw [hW]; simp only [La, Lb, Lc, s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*z) * (mul_inv_cancel₀ h2) + (4*z*2⁻¹) * (mul_inv_cancel₀ hx)
+        + (4*x*z*2⁻¹*x⁻¹) * (mul_inv_cancel₀ hy) + (4*x*y*z*2⁻¹*x⁻¹*y⁻¹*(x*y*(x * y + y * z
+        + z * x)⁻¹ + x*z*(x * y + y * z + z * x)⁻¹ + y*z*(x * y + y * z + z * x)⁻¹
+        + 1)) * (mul_inv_cancel₀ hs)
 
 /-- On the q-facet `x = 1, y = q, z = q⁻¹`, the barycentric weights `∝ (1/y, 1/z, 1/x)`
 normalise to `(1, q², q)/(q² + q + 1)`. -/
@@ -146,9 +163,19 @@ theorem qBarycentre_weights (q : K) (hq : q ≠ 0) :
       (1 / x) / S = q / (q ^ 2 + q + 1) := by
   intro x y z S
   have hS : S = (q ^ 2 + q + 1) / q := by
-    simp only [S, x, y, z]; field_simp; ring
-  refine ⟨?_, ?_, ?_⟩ <;>
-  · rw [hS]; simp only [x, y, z]; field_simp
+    simp only [S, x, y, z]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q - 1) * (mul_inv_cancel₀ hq)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hS]; simp only [x, y, z]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q ^ 2 + q + 1)⁻¹) * (mul_inv_cancel₀ hq)
+  · rw [hS]; simp only [x, y, z]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
+  · rw [hS]; simp only [x, y, z]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
 
 /-- The **Kennelly q-barycentre** of a facet with corners `a, b, c` and side conductances
 `x = c(a,b)`, `y = c(b,c)`, `z = c(c,a)`: barycentric weights proportional to the reciprocal of the
@@ -179,15 +206,125 @@ theorem aff_qBarycentre_eq_kennelly (x y z : K) (hx : x ≠ 0) (hy : y ≠ 0) (h
   have hS0 : 1 / y + 1 / z + 1 / x ≠ 0 := by
     rw [hS]; exact div_ne_zero hs' (mul_ne_zero (mul_ne_zero hx hy) hz)
   have hL : La + Lb + Lc = s * s / (x * y * z) := by
-    simp only [La, Lb, Lc]; field_simp; simp only [s]; ring
+    simp only [La, Lb, Lc, s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((x*y + x*z
+        + y*z)*(y*z*x⁻¹*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hx) + (x*x⁻¹*(x*y + x*z
+        + y*z)*(z*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hy) + (-x*y*x⁻¹*y⁻¹*(x⁻¹
+        + y⁻¹)*(x*y + x*z + y*z)) * (mul_inv_cancel₀ hz)
   have hL0 : La + Lb + Lc ≠ 0 := by
     rw [hL]; exact div_ne_zero (mul_ne_zero hs' hs') (mul_ne_zero (mul_ne_zero hx hy) hz)
   rw [eq_div_iff hL0]
   simp only [aff, qBarycentre]
   rw [hS]
-  simp only [La, Lb, Lc]
-  field_simp
-  ring
+  simp only [La, Lb, Lc, s]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((x*y + x*z + y*z)*(x^2*g.1*a.1*y^2*z^3*x⁻¹^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*a.1*y*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*a.1*y*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*a.1*y*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x^2*g.1*b.1*y^3*z^2*x⁻¹^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*b.1*y*z*x⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*b.1*y*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*b.1*y*z*x⁻¹*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x^2*g.1*c.1*y^3*z^3*x⁻¹^3*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*c.1*y*z*x⁻¹^3*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*c.1*y*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.1*c.1*y*z*x⁻¹^2*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x^2*g.2*a.2*y^2*z^3*x⁻¹^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*a.2*y*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*a.2*y*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*a.2*y*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x^2*g.2*b.2*y^3*z^2*x⁻¹^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*b.2*y*z*x⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*b.2*y*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*b.2*y*z*x⁻¹*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x^2*g.2*c.2*y^3*z^3*x⁻¹^3*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*c.2*y*z*x⁻¹^3*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*c.2*y*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x^2*g.2*c.2*y*z*x⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*a.1*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.1*a.1*y*z*y⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ - x*g.1*a.1*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.1*a.1*x⁻¹*y⁻¹ - x*g.1*b.1*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*b.1*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.1*b.1*y*z*z⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ + x*g.1*b.1*x⁻¹*z⁻¹ - x*g.1*c.1*y*z*x⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*c.1*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.1*c.1*y*z*x⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.1*c.1*x⁻¹^2 - x*g.2*a.2*y*z*x⁻¹*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*a.2*y*z*y⁻¹^2*(x * y + y * z + z * x)⁻¹ - x*g.2*a.2*y*z*y⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*a.2*x⁻¹*y⁻¹ - x*g.2*b.2*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*b.2*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.2*b.2*y*z*z⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*b.2*x⁻¹*z⁻¹ - x*g.2*c.2*y*z*x⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*c.2*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.2*c.2*y*z*x⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*c.2*x⁻¹^2 + g.1*a.1*y⁻¹ + g.1*b.1*z⁻¹ + g.1*c.1*x⁻¹
+      + g.2*a.2*y⁻¹ + g.2*b.2*z⁻¹ + g.2*c.2*x⁻¹)) * (mul_inv_cancel₀ hx) + (x^2*x⁻¹^2*(x*y + x*z
+      + y*z)*(x*g.1*a.1*y^2*z^3*x⁻¹*y⁻¹^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.1*a.1*y^2*z^3*y⁻¹^3*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*a.1*y^2*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*a.1*y^2*z*y⁻¹^3*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*a.1*y^2*z*y⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*a.1*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.1*a.1*y*z*y⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ - x*g.1*a.1*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.1*b.1*y^2*z^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*b.1*y^2*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*b.1*y^2*z*y⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*b.1*y^2*z*y⁻¹*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*b.1*y*z*x⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.1*b.1*y*z*y⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ - x*g.1*b.1*y*z*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.1*c.1*y^2*z^3*x⁻¹*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*c.1*y^2*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*c.1*y^2*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*c.1*y^2*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.1*c.1*y*z*x⁻¹^2*(x * y + y * z + z * x)⁻¹ - x*g.1*c.1*y*z*x⁻¹*y⁻¹*(x * y
+      + y * z + z * x)⁻¹ - x*g.1*c.1*y*z*x⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.2*a.2*y^2*z^3*x⁻¹*y⁻¹^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.2*a.2*y^2*z^3*y⁻¹^3*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*a.2*y^2*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*a.2*y^2*z*y⁻¹^3*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*a.2*y^2*z*y⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*a.2*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.2*a.2*y*z*y⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ - x*g.2*a.2*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.2*b.2*y^2*z^2*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*b.2*y^2*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*b.2*y^2*z*y⁻¹^2*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*b.2*y^2*z*y⁻¹*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*b.2*y*z*x⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ - x*g.2*b.2*y*z*y⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ - x*g.2*b.2*y*z*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.2*c.2*y^2*z^3*x⁻¹*y⁻¹^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*c.2*y^2*z*x⁻¹^2*y⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*c.2*y^2*z*x⁻¹*y⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*c.2*y^2*z*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - x*g.2*c.2*y*z*x⁻¹^2*(x * y + y * z + z * x)⁻¹ - x*g.2*c.2*y*z*x⁻¹*y⁻¹*(x * y
+      + y * z + z * x)⁻¹ - x*g.2*c.2*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - g.1*a.1*y^2*z^3*y⁻¹^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹ + g.1*a.1*y*y⁻¹^2
+      + g.1*a.1*y⁻¹ + g.1*b.1*y*y⁻¹*z⁻¹ + g.1*b.1*z⁻¹ + g.1*c.1*y*x⁻¹*y⁻¹
+      + g.1*c.1*x⁻¹ - g.2*a.2*y^2*z^3*y⁻¹^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹ + g.2*a.2*y*y⁻¹^2
+      + g.2*a.2*y⁻¹ + g.2*b.2*y*y⁻¹*z⁻¹ + g.2*b.2*z⁻¹ + g.2*c.2*y*x⁻¹*y⁻¹
+      + g.2*c.2*x⁻¹)) * (mul_inv_cancel₀ hy) + (-x^2*y^2*x⁻¹^2*y⁻¹^2*(x*y + x*z
+      + y*z)*(x*g.1*a.1*y*z^2*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.1*a.1*y*z^2*y⁻¹^2*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.1*a.1*y*z*x⁻¹*y⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.1*a.1*y*z*y⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.1*a.1*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.1*b.1*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ + x*g.1*b.1*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.1*b.1*y*z*z⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ + x*g.1*b.1*z^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.1*c.1*y*z^2*x⁻¹^2*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.1*c.1*y*z^2*x⁻¹*y⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.1*c.1*y*z*x⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.1*c.1*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.1*c.1*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ + x*g.2*a.2*y*z^2*x⁻¹*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹
+      + x*g.2*a.2*y*z^2*y⁻¹^2*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.2*a.2*y*z*x⁻¹*y⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*a.2*y*z*y⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.2*a.2*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.2*b.2*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ + x*g.2*b.2*y*z*y⁻¹*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.2*b.2*y*z*z⁻¹^2*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*b.2*z^2*z⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.2*c.2*y*z^2*x⁻¹^2*z⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.2*c.2*y*z^2*x⁻¹*y⁻¹*z⁻¹*(x * y
+      + y * z + z * x)⁻¹ + x*g.2*c.2*y*z*x⁻¹^2*(x * y + y * z + z * x)⁻¹
+      + x*g.2*c.2*y*z*x⁻¹*y⁻¹*(x * y + y * z + z * x)⁻¹ + x*g.2*c.2*y*z*x⁻¹*z⁻¹*(x * y + y * z
+      + z * x)⁻¹ - g.1*a.1*z*y⁻¹*z⁻¹ - g.1*a.1*y⁻¹ + g.1*b.1*y*z^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - g.1*b.1*z*z⁻¹^2 - g.1*b.1*z⁻¹ - g.1*c.1*z*x⁻¹*z⁻¹ - g.1*c.1*x⁻¹
+      - g.2*a.2*z*y⁻¹*z⁻¹ - g.2*a.2*y⁻¹ + g.2*b.2*y*z^2*z⁻¹^2*(x * y + y * z
+      + z * x)⁻¹ - g.2*b.2*z*z⁻¹^2 - g.2*b.2*z⁻¹ - g.2*c.2*z*x⁻¹*z⁻¹
+      - g.2*c.2*x⁻¹)) * (mul_inv_cancel₀ hz) + (x^2*y^2*z^2*x⁻¹^2*y⁻¹^2*z⁻¹^2*(x*y + x*z
+      + y*z)*(g.1*a.1*y⁻¹ + g.1*b.1*z⁻¹ + g.1*c.1*x⁻¹ + g.2*a.2*y⁻¹ + g.2*b.2*z⁻¹
+      + g.2*c.2*x⁻¹)) * (mul_inv_cancel₀ hs)
 
 /-- A stellar refinement tree; each node carries the (twice signed) area of its facet. -/
 inductive Tri (K : Type*) where
@@ -302,7 +439,10 @@ theorem kennelly_weights_cleared (Da Db Dc A u v w : K) (hA : A ≠ 0) (ha : Da 
         (1 / (Da / A) + 1 / (Db / A) + 1 / (Dc / A)) =
       (Db * Dc * u + Dc * Da * v + Da * Db * w) / A ^ 2 := by
   have hS : 1 / (Da / A) + 1 / (Db / A) + 1 / (Dc / A) = A ^ 3 / (Da * Db * Dc) := by
-    field_simp; linear_combination hs
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (A*(Db*Dc*Da⁻¹*Db⁻¹*Dc⁻¹ - Da⁻¹ - Db⁻¹ - Dc⁻¹)) * (mul_inv_cancel₀ ha)
+        + (A*Da*Da⁻¹*(Dc*Db⁻¹*Dc⁻¹ - Da⁻¹ - Db⁻¹ - Dc⁻¹)) * (mul_inv_cancel₀ hb)
+        + (-A*Da*Db*Da⁻¹*Db⁻¹*(Da⁻¹ + Db⁻¹)) * (mul_inv_cancel₀ hc) + (A*Da⁻¹*Db⁻¹*Dc⁻¹) * hs
   rw [hS, div_div_eq_mul_div, div_eq_div_iff (pow_ne_zero 3 hA) (pow_ne_zero 2 hA)]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (A^3*(-w*Da*Db*Dc*Dc⁻¹ + w*Da*Db

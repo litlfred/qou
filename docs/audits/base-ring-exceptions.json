@@ -639,7 +639,7 @@
   },
   "MathlibExt/Electrical/FacetStellarCotan.lean": {
    "field-class": 1,
-   "field-tactic": 10,
+   "field-tactic": 4,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (80 errors; first: failed to synthesize HDiv K K ?m.19). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
