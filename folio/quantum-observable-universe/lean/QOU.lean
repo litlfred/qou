@@ -4759,6 +4759,7 @@ import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.PreTranscription.T0EventMultisetPresheaf
+import QOU.PreTranscription.T0FiniteOrbitPower
 import QOU.PreTranscription.T0LabelledClosurePurity
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T0TraceGluing
