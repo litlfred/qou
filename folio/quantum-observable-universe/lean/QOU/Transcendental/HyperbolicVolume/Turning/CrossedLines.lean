@@ -3,6 +3,8 @@ import QOU.Transcendental.HyperbolicVolume.Turning.HalfPlane
 /-!
 # The lines that a curve crosses turn as much as the curve
 
+Each angle between a line and the curve is taken from the direction at a right angle to the line, so no angle jumps, and the
+differences cancel along a period.
 
 Archimedean step: T3 sum_arg_crossed
 -/
@@ -18,7 +20,7 @@ and the direction `u (i + 1)` too, from the left to the right. Along a period th
 turning. -/
 theorem sum_arg_crossed {u E : ℕ → ℂ} {N : ℕ} (h : ∀ i, (u i / E i).im < 0) (h' : ∀ i, (u (i + 1) / E i).im < 0)
     (hu : u N = u 0) (hE : E N = E 0) :
-    ∑ i ∈ Finset.range N, arg (E (i + 1) / E i) = ∑ i ∈ Finset.range N, arg (u (i + 1) / u i) := by
+    ∑ i ∈ Finset.range N, Complex.arg (E (i + 1) / E i) = ∑ i ∈ Finset.range N, Complex.arg (u (i + 1) / u i) := by
   let g : ℕ → ℕ → ℝ := fun i k => arg (I / E k * u i)
   have hg : ∀ i k, (u i / E k).im < 0 → 0 < (I / E k * u i).re := fun i k hi => by
     rw [show I / E k * u i = I * (u i / E k) by ring, I_mul_re]

@@ -34,7 +34,7 @@ theorem sum_turning_eq_zero {P : ℕ → ℂ} {N : ℕ} (hN : 0 < N) {τ : ℂ} 
     (h0 : ∀ j, P j ≠ P (j + 1))
     (h1 : ∀ j, segment ℝ (P j) (P (j + 1)) ∩ segment ℝ (P (j + 1)) (P (j + 2)) ⊆ {P (j + 1)})
     (h2 : ∀ j k, j + 2 ≤ k → Disjoint (segment ℝ (P j) (P (j + 1))) (segment ℝ (P k) (P (k + 1)))) :
-    ∑ j ∈ Finset.range N, arg ((P (j + 2) - P (j + 1)) / (P (j + 1) - P j)) = 0 := by
+    ∑ j ∈ Finset.range N, Complex.arg ((P (j + 2) - P (j + 1)) / (P (j + 1) - P j)) = 0 := by
   let D : ℕ → ℕ → ℂ := fun m j => P (j + m) - P j
   let u : ℕ → ℕ → ℝ := fun m j => arg (D (m + 1) j / D m j)
   let v : ℕ → ℕ → ℝ := fun m j => arg (D m (j + 1) / D (m + 1) j)
