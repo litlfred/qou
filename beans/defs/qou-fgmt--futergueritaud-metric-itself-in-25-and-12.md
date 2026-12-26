@@ -47,3 +47,7 @@ Missing for the whole of Proposition 2.5:
 Until both are there, the block should say which form of the input and of the equations is proved.
 
 Compiled here with `-DautoImplicit=false`: every changed file and all that the two theorems import (1,294 files in the cone). 342 theorems of the changed parts use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+## Additions, 2026-12-26, head e8a9efc575
+
+Both missing steps are done: `futer_gueritaud_proposition_2_5` (`Angled/Metric/GluedMetric.lean`) starts from any shapes with positive imaginary part that solve the edge equations; its completeness condition is holonomy zero on a finite set of closed normal curves that spans the homology of the links (`Spans`, `QOU/Core/AngledGluingSpan.lean`). The label stays "part": on simple curves only "a multiple of 2 pi i" is proved. That step is bean qou-fgsc.
