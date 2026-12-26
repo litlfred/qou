@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pressure-gradient-boundary-flux",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pressure-gradient-boundary-flux",
+  "kind": "proposition",
+  "title": "The flux of a pressure gradient out of a region",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pressure-gradient-boundary-flux"
+  ],
+  "cites": [
+    "references/lyons-peres2016"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "divergence-theorem",
+    "graph-laplacian"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.CausalConeBoundaryFlux.net_qpGrad_flux_eq_boundary_flux",
+  "text": "pressure-gradient-boundary-flux.md",
+  "provenance": "authored"
+}
