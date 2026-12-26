@@ -5116,6 +5116,7 @@ import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
 import QOU.StandardModel.HiggsCPReadings
+import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
