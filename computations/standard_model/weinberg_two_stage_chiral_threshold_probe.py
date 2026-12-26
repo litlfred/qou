@@ -1057,6 +1057,9 @@ def _run_three_stage(
                     "L_mid": fmt(l_mid, 30),
                     "L_IR": fmt(l_ir, 30),
                     "sm1_triangle_shift_1loop": fmt(tri, 30),
+                    "sm1_triangle_higgs_term_minus1320_t_mid": fmt(-mp.mpf(1320) * t_mid, 30),
+                    "sm1_triangle_higgs_term_kH0_minus1320_t_IR_full": fmt(
+                        -mp.mpf(1320) * (l_mid + l_ir) / thirty, 30),
                     "route_b_qou_ir_aem": {
                         "inv_alpha_U_1loop": fmt(r["inv_au_b"], OUT_DPS),
                         "sin2_thetaW_MZ_1loop": fmt(rb["sin2_1l"], OUT_DPS),
