@@ -1456,6 +1456,7 @@ def main() -> int:
         "rows_restored_from_restart_checkpoint": n_from_ck,
     })
     wb.add_data("diagnostics", {
+        # float64-intentional: measuring -- a unit-check residual of a numpy float64 eigensolve (eigvalsh) against float64 centroids; its size is the float64 floor
         "g0_spectrum_equals_arm4_centroids_resid": fmt(u2_resid),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_hw": fmt(trunc_max),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_keV_at_A_min_S": fmt(trunc_max_kev),

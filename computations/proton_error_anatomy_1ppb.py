@@ -64,7 +64,7 @@ from mpmath import mp, mpf, polylog, pi, im, log, pslq
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
@@ -103,8 +103,8 @@ def main():
     dP_over_P = dP / P_actual
 
     m_p_pred = 2 * (mu_over_me * F_Bor - 6) * m_e
-    gap_eV = float((m_p_pred - m_p_codata) * 1e6)
-    gap_ppm = float((m_p_pred - m_p_codata) / m_p_codata * 1e6)
+    gap_eV = (m_p_pred - m_p_codata) * 10**6
+    gap_ppm = (m_p_pred - m_p_codata) / m_p_codata * 10**6
 
     # h-expansion convergence check
     h_f = float(h)
@@ -135,8 +135,8 @@ def main():
     )
 
     wb.add_data("gap", {
-        "gap_eV": str(gap_eV),
-        "gap_ppm": str(gap_ppm),
+        "gap_eV": fmt(gap_eV),
+        "gap_ppm": fmt(gap_ppm),
         "dP_over_P": str(float(dP_over_P)),
     })
 
@@ -151,7 +151,7 @@ def main():
     })
 
     wb.add_data("overdetermined_system", {
-        "eq1_proton_residual_ppm": str(gap_ppm),
+        "eq1_proton_residual_ppm": fmt(gap_ppm),
         "eq2_muon_residual_ppm": "0 (exact by calibration)",
         "conclusion": "2 equations, 1 unknown; no single q satisfies both",
     })
@@ -210,7 +210,7 @@ def main():
 
     print("=== PROTON ERROR ANATOMY (1 ppb target) ===")
     print()
-    print(f"Gap: {gap_eV:.1f} eV = {gap_ppm:.4f} ppm")
+    print(f"Gap: {mp.nstr(gap_eV, 6)} eV = {mp.nstr(gap_ppm, 6)} ppm")
     print(f"dP/P = {float(dP_over_P):.6e}")
     print()
     print("Sub-factors: ALL EXACT at given q_0")
@@ -220,7 +220,7 @@ def main():
     print("  h-expansion: exact to 20 terms (residual 1e-15)")
     print()
     print("System: OVERDETERMINED (2 eq, 1 unknown)")
-    print(f"  Proton residual at muon-q: {gap_ppm:.4f} ppm")
+    print(f"  Proton residual at muon-q: {mp.nstr(gap_ppm, 6)} ppm")
     print("  Muon residual at muon-q:   0 (by construction)")
     print()
     print("PSLQ: NO integer relation with standard dilogarithms")
