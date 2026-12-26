@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:44:40.286540+00:00",
-  "commitSha": "655cb2d23b5a1319407352d145bbf55634473f65",
+  "computedAt": "2026-12-26T10:45:03.326647+00:00",
+  "commitSha": "ee585fa55320812ef53067e7c486e914d1ec4b3b",
   "assertions": [
     {
       "name": "sympy_16_exact_stage_t2_strong_field_identities_zero_defect",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 16,
   "computation": "n28-strong-field-shadow-qnm-and-echo",
   "scriptFile": "n28_strong_field_shadow_qnm_and_echo_probe.py",
-  "scriptHash": "c2474051ffe1",
-  "scriptCommitSha": "0703fca1195ef971cc53d187ec23ad3f84ce41aa",
+  "scriptHash": "aa4c718e21b2",
+  "scriptCommitSha": "ee585fa55320812ef53067e7c486e914d1ec4b3b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -61,7 +61,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -202,7 +203,7 @@
       "mpmath_echo_nuc_30_over_M": "185.1099801927189456117487268903280255802662559337196417320962574658252575026183093611",
       "n28_status": "OPEN",
       "f26_status": "OPEN",
-      "runtime_seconds": "0.896"
+      "runtime_seconds": "0.850"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
