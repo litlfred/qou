@@ -2,11 +2,11 @@
 # qou-9634
 $schema: bean/1.0.0
 title: 'GAP: Lean n-strand Drinfeld–Kohno (KZ holonomy on Conf_n = Jimbo R-matrix)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-11T06:39:25Z
-updated_at: 2026-11-29T10:24:22Z
+updated_at: 2026-12-26T21:25:00Z
 parent: qou-ywyq
 ---
 
@@ -55,3 +55,7 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-26 — claimed by lane 1
+Thread "Work the backlog, lane 1 of 3 (evening)", session session_01Qmmkt4qaJYpd5vfkXzZ8Sg. Lean only, building on braidEnd (JimboEndBridge retired in PR 18697). Assigned by the "Drain the milestone backlogs" thread.
