@@ -15,6 +15,7 @@ export default remark({
     "def:surreal-blowup-calculus",
     "rem:calculus-up-to-epsilon",
     "prop:universal-braid-branching",
+    "rem:mass-endomorphism-jet-tower",
   ],
   tags: [
     "surreal-numbers",
