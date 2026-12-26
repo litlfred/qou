@@ -39,7 +39,7 @@ formalised; finiteness is. Only Mathlib's `GL (Fin 2) K` action on `OnePoint K` 
 
 namespace QOU.MassTheory.BranchStabiliserFiniteOrder
 
-open Polynomial Matrix Matrix.GeneralLinearGroup OnePoint
+open Polynomial Matrix.GeneralLinearGroup OnePoint
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
@@ -56,7 +56,7 @@ theorem isScalar_of_three_fixed (g : GL (Fin 2) K) {c₁ c₂ c₃ : K}
     (h12 : c₁ ≠ c₂) (h13 : c₁ ≠ c₃) (h23 : c₂ ≠ c₃)
     (f1 : g • (c₁ : OnePoint K) = c₁) (f2 : g • (c₂ : OnePoint K) = c₂)
     (f3 : g • (c₃ : OnePoint K) = c₃) :
-    g.val ∈ Set.range (scalar (Fin 2)) := by
+    g.val ∈ Set.range (Matrix.scalar (Fin 2)) := by
   rw [← fixpointPolynomial_eq_zero_iff]
   rw [← fixpointPolynomial_aeval_eq_zero_iff] at f1 f2 f3
   simp only [Polynomial.aeval_def, Algebra.algebraMap_self, eval₂_id] at f1 f2 f3
@@ -71,7 +71,7 @@ theorem isScalar_of_three_fixed (g : GL (Fin 2) K) {c₁ c₂ c₃ : K}
 
 /-- A scalar matrix acts as the identity on `ℙ¹(K)`. -/
 theorem smul_eq_self_of_isScalar (g : GL (Fin 2) K)
-    (hg : g.val ∈ Set.range (scalar (Fin 2))) (x : OnePoint K) : g • x = x := by
+    (hg : g.val ∈ Set.range (Matrix.scalar (Fin 2))) (x : OnePoint K) : g • x = x := by
   obtain ⟨a, ha⟩ := hg
   have h00 : g 0 0 = a := by rw [← ha]; simp
   have h11 : g 1 1 = a := by rw [← ha]; simp
@@ -80,7 +80,7 @@ theorem smul_eq_self_of_isScalar (g : GL (Fin 2) K)
   have ha0 : a ≠ 0 := by
     intro h0
     apply g.det_ne_zero
-    rw [det_fin_two, h00, h11, h01, h10, h0]; ring
+    rw [Matrix.det_fin_two, h00, h11, h01, h10, h0]; ring
   cases x with
   | infty => rw [smul_infty_eq_self_iff]; exact h10
   | coe c =>
@@ -125,7 +125,7 @@ theorem exists_pow_eq_id_of_mapsTo (g : GL (Fin 2) K) (S : Finset (OnePoint K))
 
 /-- The dilation `z ↦ q·z` as an element of `GL₂(K)`. -/
 noncomputable def dilation (q : K) (hq : q ≠ 0) : GL (Fin 2) K :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero !![q, 0; 0, 1] (by simpa [det_fin_two] using hq)
+  Matrix.GeneralLinearGroup.mkOfDetNeZero !![q, 0; 0, 1] (by simpa [Matrix.det_fin_two] using hq)
 
 theorem dilation_pow_smul_coe (q : K) (hq : q ≠ 0) (n : ℕ) (c : K) :
     (dilation q hq ^ n) • (c : OnePoint K) = ((q ^ n * c : K) : OnePoint K) := by
