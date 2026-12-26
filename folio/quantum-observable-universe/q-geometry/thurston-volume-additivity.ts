@@ -24,13 +24,13 @@ export default proposition({
   uses: ["thm:wedderburn-mass-formula", "prop:torus-links-not-hyperbolic", "prop:torus-link-simplicial-volume-zero"],
   proofs: ["prf:thurston-volume-additivity"],
   cites: ["francaviglia2003", "thurston1978", "milnor1982", "neumann-zagier1985"],
-  tracking: ["qou-9xlm", "qou-6cbt", "qou-730x"],
-  provedIn: {
-    cite: "thurston1978",
-    locator:
-      "Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3); triangulation-independence via Gromov simplicial volume in francaviglia2003, §2",
-  },
+  tracking: ["qou-9xlm", "qou-6cbt", "qou-730x", "qou-volg"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Owner card 2026-12-26 14:18Z (route A, bean qou-volg): the statement is the signed form, for tetrahedra that cover a fundamental domain with degree one, signs +1/−1/0 by orientation. Lean `quotientVolume_eq_signed_sum_D` proves Vol = Σ D(z_i) with D the Bloch–Wigner function, sorry-free, standard axioms, now a conjunct of `thurston_volume_additivity`. Degree one from the gluing equations (Neumann–Zagier, Francaviglia) and the Cao–Meyerhoff minimum are cited beside the statement, not part of it.",
+    },
     {
       kind: "status",
       date: "2026-12-21",
