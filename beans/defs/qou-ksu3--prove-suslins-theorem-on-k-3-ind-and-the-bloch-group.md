@@ -30,3 +30,27 @@ ideals), with standard axioms only. The four steps, all over `ℚ`:
    (Goncharov's formula on affine flags is a candidate).
 4. `H_3(GL_2(R))` and the decomposable classes span `H_3(GL(R))` (Nesterenko-Suslin: configurations of vectors in
    general position in `R^3`).
+
+## 2026-12-26 — a proof plan with one spectral sequence for all N (not yet checked in Lean)
+Homology is rational. `A = Rˣ`, `G_N = GL_N(R)`, `T` the diagonal torus of `G_2`. For each `N` let `C_k` be the
+alternating chains on `k` lines of `R^N` in general position (lists of vectors, modulo rescaling of a vector and modulo
+`sign`), and `Z_k` the cycles. `C_* → ℚ` is exact by general position.
+
+**Vanishing.** `H_q(G_N; C_k) = 0` for all `q` if `k = N + 1` (the stabiliser is central and a transposition acts as `-1`),
+and for `q < k - 1` if `k ≤ N` (a class of `A^k × G_{N-k}` of degree `q` is a sum of classes with two trivial
+coordinates in `A^k`, and their transposition acts as `-1`). The homology of a parabolic is that of its Levi part.
+
+**N = 2** (steps 1 and 2). `C_3` is acyclic, so `H_1(Z_2) = H_0(Z_3) = P(R)`. The map `H_1(C_2) → H_1(C_1)` and the map
+`H_2(C_2) = H_2(T)^{-σ} → H_2(C_1) = H_2(T)` are injective. So `H_3(G_2) / H_3(T) = ker(λ : P(R) → H_2(T)_σ)`, and `λ`
+takes values in one copy of `Λ²A`. `λ` is natural in `R`, and `[x]` comes from `ℤ[x, 1/x, 1/(1-x)]`, whose units have rank
+two, spanned by `x` and `1 - x`. So `λ[x] = c · x ∧ (1 - x)`, and `B(R) ⊆ ker λ` whatever `c` is. With
+`PlaneConfiguration.blochMap_mem` this gives `H_3(G_2) / H_3(T) = B(R)`.
+
+**N ≥ 3, surjectivity** (step 4). By the vanishing, `H_3(G_N)` is the image of `H_3(G_1 × G_{N-1})`, which is
+decomposable plus `H_3(G_{N-1})`.
+
+**N ≥ 3, injectivity** (step 3). Define `F_N : H_3(G_N) → B(R)` by `F_{N-1} ∘ pr₂` on `H_3(G_1 × G_{N-1}) = H_3(C_1)`. It is
+well defined if it is zero on `H_3(Z_1)`. By the vanishing only `C_2` and `C_3` contribute (`H_2(C_3) → H_2(C_2)` is
+injective; on `H_3(C_2)` the two faces cancel), and for `N = 3` also five lines in `R^3`: there the value is the
+alternating sum of the cross-ratios of four of the lines projected from the fifth, which is zero by the dual
+five-term relation.
