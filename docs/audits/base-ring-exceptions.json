@@ -1153,12 +1153,12 @@
   },
   "QOU/Confinement/RankGroupLieCompactSOOdd.lean": {
    "field-class": 2,
-   "pr": "T4 for compact SO(2m+1) (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "T4 for compact SO(2m+1) (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM8aFnhrzxfu3KRGqW7yo9fp, Carl 2026-12-26)",
    "reason": "The compact form is defined by the Galois involution of L = K(omega), omega^2 = -1, over the field K; the split basis over L divides by 2, and the rank uses Mathlib's LieAlgebra.rank of so(B) over L (SkewAdjointRankOdd, stated over a field) through QuadraticDescentLie.rank_fixed."
   },
   "QOU/Confinement/RankGroupLieCompactSp.lean": {
    "field-class": 2,
-   "pr": "T4 for compact Sp(m) (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "T4 for compact Sp(m) (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM8aFnhrzxfu3KRGqW7yo9fp, Carl 2026-12-26)",
    "reason": "The compact form is defined by the Galois involution of L = K(omega), omega^2 = -1, over the field K, twisted by the real complex structure J; the rank uses Mathlib's LieAlgebra.rank of sp(B) over L (SkewAdjointRankHyperbolic, stated over a field) through QuadraticDescentLie.rank_fixed."
   },
   "QOU/Confinement/RankGroupLieCompactSU.lean": {
