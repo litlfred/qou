@@ -78,7 +78,7 @@ theorem conv_pot (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : pot V y =
   have i2 := integrable_apply locallyIntegrable_dotL hU sU
   have hr' := fun a => continuous_rot' hU (hW a) a
   have key := integral_sum (F := fun a x => kf (ch x) * rot x (tr V y x) a) (F' := F') (v₀ := 0) (fun a => ?_) (fun a => ?_)
-    (fun a x hx => ?_) (fun a => supp_of sU fun x hx => ?_) (by simpa only [e] using i1.sub i2) ?_
+    (fun a x hx => ?_) (fun a => supp_of sU fun x hx => ?_) (by simpa only [e, Pi.sub_def] using i1.sub i2) ?_
   · simp only [e] at key
     rw [integral_sub i1 i2, neg_zero, sub_eq_zero] at key
     rw [pot_eq, key]; rfl

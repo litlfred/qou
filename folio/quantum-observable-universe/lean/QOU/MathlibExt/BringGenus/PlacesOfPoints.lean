@@ -119,7 +119,7 @@ theorem exists_value_prime (v : HeightOneSpectrum R) (hv : primeDeg k v = 1) {f 
     (hf : Near (ord F v) 0 f) : ∃ c : k, Near (ord F v) 1 (f - algebraMap k F c) := by
   by_cases h0 : f = 0
   · exact ⟨0, .inl (by rw [h0, map_zero, sub_zero])⟩
-  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial v.isPrime.ne_top
+  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial_iff.2 v.isPrime.ne_top
   have hsurj := (finrank_eq_one_iff_of_nonzero' (1 : R ⧸ v.asIdeal) one_ne_zero).1 hv
   have hres : ∀ r : R, ∃ c : k, r - algebraMap k R c ∈ v.asIdeal := fun r => by
     obtain ⟨c, hc⟩ := hsurj (Ideal.Quotient.mk _ r)
@@ -210,7 +210,7 @@ theorem card_bound {ι : Type*} (g : ι →₀ ℤ) (d : ι → ℕ) (hd : ∀ v
     simpa using this
   linarith
 
-section over
+section overSec
 
 variable {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) {ζ : k}
   (hζ : IsPrimitiveRoot ζ 5) (h2 : (2 : k) ≠ 0) (h5 : (5 : k) ≠ 0)
@@ -438,6 +438,6 @@ theorem place_of_point : ∃ v : HeightOneSpectrum (chart₁ k F), primeDeg k v 
   push_cast at hb3
   nlinarith
 
-end over
+end overSec
 
 end RiemannRoch
