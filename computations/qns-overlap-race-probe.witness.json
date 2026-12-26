@@ -1,30 +1,30 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:04:23.492120+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-26T13:07:50.562699+00:00",
+  "commitSha": "fe5f35168752c1b7a4712b0c1b4ea2870a111b44",
   "assertions": [
     {
-      "name": "Analytic engagement time u = 1-(V1_0/d0^2)^(2/3) matches the ODE sweep (rel err < 1e-3 across 7 decades of core size)",
+      "name": "Analytic engagement time u = 1-(V1_0/d0^2)^(1/2) matches the ODE sweep (rel err < 1e-3 across 7 decades of core size)",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "closed-form phase-1 solutions d^2 = d0^2(1-u), V1 = V1_0(1-u)^{-1/2}"
+      "source": "closed-form phase-1 solutions d^2 = d0^2(1-u), V1 = V1_0(1-u)^{-1}"
     },
     {
       "name": "Overlap engages STRICTLY before t* for every positive core size (u_overlap < 1 always) — the race is decided in-model: branch B",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "(V1_0/d0^2)^{2/3} > 0 for V1_0 > 0; equality only in the measure-zero point-vortex limit"
+      "source": "(V1_0/d0^2)^{1/2} > 0 for V1_0 > 0; equality only in the measure-zero point-vortex limit"
     }
   ],
   "allPassed": true,
-  "durationMs": 304,
+  "durationMs": 328,
   "computation": "qns-overlap-race-probe",
   "scriptFile": "qns_overlap_race_probe.py",
-  "scriptHash": "2ec571b08957",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "5d085a794f8d",
+  "scriptCommitSha": "c60a83972073b891611bc00a338de0903a8d2bbd",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -35,14 +35,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [
@@ -50,31 +48,31 @@
     ],
     "reproduce": "python3 -u computations/qns_overlap_race_probe.py"
   },
-  "description": "PC4: solves the overlap-engagement race analytically. Phase 1 of the pair-collision model integrates exactly (d^2 linear in t; V1 ~ (1-u)^{-1/2}), giving engagement at u = 1-(V1_0/d0^2)^{2/3} < 1 STRICTLY for every positive initial core size — verified against the ODE to <1e-3 across 7 decades. Within the two-regime corpus model the sharpened question of qns-pair-riccati-probe is DECIDED: the hyperbolic-overlap saturation always engages before the singular time; the pair channel is regular (branch B) for every positive core; only the measure-zero point-vortex limit reaches t*. Scope (a): model-level — whether the two-regime model is uniformly valid at the PDE level is the remaining open question. Consistent with lock-scaling (beta~1) and the sustained-forcing picture. Exploratory tier.",
+  "description": "PC4: solves the overlap-engagement race analytically. Phase 1 of the pair-collision model integrates exactly (d^2 linear in t; V1 ~ (1-u)^{-1}), giving engagement at u = 1-(V1_0/d0^2)^{1/2} < 1 STRICTLY for every positive initial core size — verified against the ODE to <1e-3 across 7 decades. Within the two-regime corpus model the sharpened question of qns-pair-riccati-probe is DECIDED: the hyperbolic-overlap saturation always engages before the singular time; the pair channel is regular (branch B) for every positive core; only the measure-zero point-vortex limit reaches t*. Scope (a): model-level — whether the two-regime model is uniformly valid at the PDE level is the remaining open question. Consistent with lock-scaling (beta~1) and the sustained-forcing picture. Exploratory tier.",
   "data": {
-    "v10_1e-2_t_pred": 2.99577283978317,
-    "v10_1e-2_t_ode": 2.9957800000111585,
-    "v10_1e-2_rel_err": 2.3901104560448606e-06,
-    "v10_1e-3_t_pred": 3.1101767270538954,
-    "v10_1e-3_t_ode": 3.110180000011908,
-    "v10_1e-3_rel_err": 1.052338275231257e-06,
-    "v10_1e-4_t_pred": 3.13482429739495,
-    "v10_1e-4_t_ode": 3.1348300000120695,
-    "v10_1e-4_rel_err": 1.8191185783989054e-06,
-    "v10_1e-5_t_pred": 3.1401344554517268,
-    "v10_1e-5_t_ode": 3.1401400000121042,
-    "v10_1e-5_rel_err": 1.7657079517294136e-06,
-    "v10_1e-6_t_pred": 3.141278494324434,
-    "v10_1e-6_t_ode": 3.141290000012112,
-    "v10_1e-6_rel_err": 3.662740409200725e-06,
-    "v10_1e-7_t_pred": 3.1415249700278447,
-    "v10_1e-7_t_ode": 3.1415300000121134,
-    "v10_1e-7_rel_err": 1.6011282153239494e-06,
-    "v10_1e-8_t_pred": 3.1415780716084125,
-    "v10_1e-8_t_ode": 3.1415900000121137,
-    "v10_1e-8_rel_err": 3.7969464483581767e-06,
-    "worst_rel_err": 3.7969464483581767e-06,
+    "v10_1e-2_t_pred": 2.827433388230814,
+    "v10_1e-2_t_ode": 2.8274400000100557,
+    "v10_1e-2_rel_err": 2.3384385532845657e-06,
+    "v10_1e-3_t_pred": 3.042246770931832,
+    "v10_1e-3_t_ode": 3.042260000011463,
+    "v10_1e-3_rel_err": 4.348457119673076e-06,
+    "v10_1e-4_t_pred": 3.1101767270538954,
+    "v10_1e-4_t_ode": 3.110190000011908,
+    "v10_1e-4_rel_err": 4.267589650846166e-06,
+    "v10_1e-5_t_pred": 3.1316580653239967,
+    "v10_1e-5_t_ode": 3.1316700000120488,
+    "v10_1e-5_rel_err": 3.8109805742205946e-06,
+    "v10_1e-6_t_pred": 3.1384510609362035,
+    "v10_1e-6_t_ode": 3.1384600000120932,
+    "v10_1e-6_rel_err": 2.848244473520004e-06,
+    "v10_1e-7_t_pred": 3.1405991947632135,
+    "v10_1e-7_t_ode": 3.1406100000121073,
+    "v10_1e-7_rel_err": 3.4405055289671427e-06,
+    "v10_1e-8_t_pred": 3.141278494324434,
+    "v10_1e-8_t_ode": 3.141290000012112,
+    "v10_1e-8_rel_err": 3.662740409200725e-06,
+    "worst_rel_err": 4.348457119673076e-06,
     "tier": "exploratory",
-    "finding": "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(2/3) < 1 always; pair channel branch B for every positive core size. Scope (a)."
+    "finding": "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(1/2) < 1 always; pair channel branch B for every positive core size. Scope (a)."
   }
 }

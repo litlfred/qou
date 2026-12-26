@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/fcc-tetrahedron-two-proton-sites",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/fcc-tetrahedron-two-proton-sites"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "73827630da3f",
+          "ts": "04a3e74db00e",
+          "lean": "05be03961017",
+          "lean_statement": "f7a83377e5f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AlphaStepLabelling.cls_ne_of_NN` (a), `tetrahedron_two_protons` with `two_p_of_four_distinct` (b), `face_of_quartet_mixed` (faces). The proton classes in Lean are the two named in the statement; the remark on any two classes follows from the proof of (b)."
+      }
+    ]
+  }
+}

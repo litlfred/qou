@@ -40,19 +40,20 @@ Pure ring-first Stage-`T2` formalization over `[CommRing R]` and
    lower bound on `k_R`.
 5. **`qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip`:**
    Concedes and proves `#19238` §2.1 cleanly:
-   - Without the withdrawn `F19` evenness lock, on `1109978 ≤ 10⁶ q ≤ 1109979` the `N70` Bring
+   - Without the withdrawn `F19` evenness lock, on the exact window `W15`
+     (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`, i.e. `r₁₆ < q < r₁₅`) the `N70` Bring
      ceiling is `0 < D_k(q, qi) ↔ k ≤ 15` (`n_max = 15`, NOT `14`);
-   - Exact 6th-decimal knife-edge sign flip: `D₁₅(1109979 / 10⁶) > 0` while `D₁₅(1109980 / 10⁶) < 0`
-     (sign flip within `+1.42 ppm` of `q₀`, whereas `D₁₄ > 0` on `[1106/1000, 1114/1000]` and
-     `D₁₆ < 0` on `[1106/1000, ∞)`).
+   - Exact root isolation of the knife edge: `D₁₅(1109979 / 10⁶) > 0` while `D₁₅(1109980 / 10⁶) < 0`,
+     so `r₁₅ ∈ (1.109979, 1.109980)`, whereas `D₁₄ > 0` on `q < r₁₄` and `D₁₆ < 0` on `q > r₁₆`.
 6. **`qou_qk25_bar_involution_fixes_at_most_parity`:**
    Proves `w(qi) = -qi² w(q)`, `w(qi)^(2m) = qi^(4m) w(q)^(2m)` (all even rungs share sign `+1`),
    and `w(qi)^(2m+1) = -qi^(4m+2) w(q)^(2m+1)` (all odd rungs share sign `-1`): bar-involution
    parity fixes at most `k mod 2` and never isolates `k_R = 14` from `2, 4, 6, 8, 10, 12`.
 7. **`qou_qk25_preserved_pure_ring_facts`:**
    Separates what DOES survive unconditionally (`F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7`
-   as a pure `D_{2k}` theorem, plus `#19222` Part B's Diophantine no-go `∀ k_U : ℕ, (65·14 + 44 k_U) ΔL_S ≠ 109 t_F`)
-   from what is conceded as fit/premise-carried.
+   as a pure `D_{2k}` theorem on the exact window `W14|16`) from what is conceded as
+   fit/premise-carried. (`#19222` Part B's Diophantine no-go rests on numerical values of
+   `ΔL_S`, `t_F` and is checked in the probe, not here.)
 8. **`QouQk25OpenDerivationTargets` (`§3b-cond`, zero global instances) & `qou_qk25_reconciliation_capstone`:**
    Isolates the exact three open derivation targets of `#19238` §4.7 (`selected = "none"`):
    (i) declared bar-character of the `M_R` operator, (ii) proved map `k_R ↦ n` into `N70`,
@@ -371,20 +372,20 @@ theorem qou_qk25_optionA_e871_decoupling_bound
 
 /-- **Theorem 5 (`qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip`):**
 Exact ring-first proof of `#19238` §2.1:
-1. On the proton-pinned bracket `1109978 ≤ 10⁶ q ≤ 1109979`, `0 < bringDenom q qi k ↔ k ≤ 15`
-   (so WITHOUT the withdrawn `F19` evenness lock, the maximal pole-safe `N70` rung is **`15`**,
-   NOT `14`);
-2. **Exact 6th-decimal knife-edge sign flip:** at `10⁶ q = 1109979` (`D₁₅ > 0`), shifting `q` up
-   by just `10⁻⁶` (`+0.90 ppm`, `+1.42 ppm` above `q₀`) to `10⁶ q = 1109980` flips the sign to
-   `D₁₅ < 0` strictly!
-3. By contrast, `D₁₄ > 0` across the wide bracket `1106 ≤ 1000 q ≤ 1114` (`±4000 ppm`) and
-   `D₁₆ < 0` for every `1106 ≤ 1000 q`. -/
+1. On the exact window `W15`, `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (`r₁₆ < q < r₁₅`),
+   `0 < bringDenom q qi k ↔ k ≤ 15` (so WITHOUT the withdrawn `F19` evenness lock, the maximal
+   pole-safe `N70` rung is **`15`**, NOT `14`);
+2. **Exact 6th-decimal knife-edge sign flip (root isolation of `r₁₅`):** at `10⁶ q = 1109979`
+   `D₁₅ > 0`, and shifting `q` up by `10⁻⁶` (`+0.90 ppm` relative; `+1.28 ppm` above `q₀`) to
+   `10⁶ q = 1109980` flips the sign to `D₁₅ < 0` strictly;
+3. By contrast, `D₁₄ > 0` for every `q < r₁₄` (`q^13 (q^2 - 1) < 1`) and `D₁₆ < 0` for every
+   `q > r₁₆` (`1 < q^15 (q^2 - 1)`). -/
 theorem qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip :
-    (∀ q qi : R, q * qi = 1 → (1109978 : R) ≤ 10 ^ 6 * q → 10 ^ 6 * q ≤ 1109979 →
+    (∀ q qi : R, q * qi = 1 → 1 < q → q ^ 14 * (q ^ 2 - 1) < 1 → 1 < q ^ 15 * (q ^ 2 - 1) →
       (∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15)) ∧
     (∀ q qi : R, q * qi = 1 → (10 : R) ^ 6 * q = 1109979 → 0 < bringDenom q qi 15) ∧
     (∀ q qi : R, q * qi = 1 → (10 : R) ^ 6 * q = 1109980 → bringDenom q qi 15 < 0) ∧
-    (∀ q qi : R, q * qi = 1 → (1106 : R) ≤ 1000 * q → 1000 * q ≤ 1114 →
+    (∀ q qi : R, q * qi = 1 → 1 < q → q ^ 13 * (q ^ 2 - 1) < 1 → 1 < q ^ 15 * (q ^ 2 - 1) →
       0 < bringDenom q qi 14 ∧ bringDenom q qi 16 < 0) := by
   have hD15_pos_of_le : ∀ q qi : R, q * qi = 1 → (1 : R) < q → 10 ^ 6 * q ≤ 1109979 →
       0 < bringDenom q qi 15 := by
@@ -447,71 +448,28 @@ theorem qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip :
     rcases lt_or_ge (bringDenom q qi 15) 0 with hlt | hge
     · exact hlt
     · have := mul_nonneg (le_of_lt hscale) hge; linarith
-  have hD16_neg_of_ge : ∀ q qi : R, q * qi = 1 → (1106 : R) ≤ 1000 * q →
+  have hD16_neg_of_w : ∀ q qi : R, q * qi = 1 → 1 < q ^ 15 * (q ^ 2 - 1) →
       bringDenom q qi 16 < 0 := by
-    intro q qi hinv hqlo
-    have hq15 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 :=
-      pow_le_pow_of_le (by norm_num) hqlo 15
-    have hq2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-      have hsq : (1106 : R) ^ 2 ≤ (1000 * q) ^ 2 :=
-        pow_le_pow_of_le (by norm_num) hqlo 2
-      linarith
-    have hprod : (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
-        (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by
-      exact le_trans (mul_le_mul_of_nonneg_right hq15 (by norm_num))
-        (mul_le_mul_of_nonneg_left hq2 (le_of_lt (pow_pos_of_pos (by linarith) 15)))
-    have hnum : ((1000 : R)) ^ 17 < (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by
-      norm_num
-    have hcleard : (1000 : R) ^ 17 * bringDenom q qi 16 =
-        (1000 : R) ^ 17 - (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by
-      unfold bringDenom
-      have hqinv15 : (q - qi) * q ^ 16 = q ^ 15 * (q ^ 2 - 1) := by
-        linear_combination -(q ^ 15 * hinv)
-      rw [hqinv15]
-      ring
-    have hneg_scaled : (1000 : R) ^ 17 * bringDenom q qi 16 < 0 := by
-      rw [hcleard]; linarith
-    have hscale : (0 : R) < (1000 : R) ^ 17 := by norm_num
-    rcases lt_or_ge (bringDenom q qi 16) 0 with hlt | hge
-    · exact hlt
-    · have := mul_nonneg (le_of_lt hscale) hge; linarith
-  have hD14_pos_of_le : ∀ q qi : R, q * qi = 1 → (1 : R) < q → 1000 * q ≤ 1114 →
+    intro q qi hinv hw16
+    have e : bringDenom q qi 16 = 1 - q ^ 15 * (q ^ 2 - 1) := by
+      unfold bringDenom; linear_combination q ^ 15 * hinv
+    rw [e]; linarith
+  have hD14_pos_of_w : ∀ q qi : R, q * qi = 1 → q ^ 13 * (q ^ 2 - 1) < 1 →
       0 < bringDenom q qi 14 := by
-    intro q qi hinv hq1 hqhi
-    have hq13 : (1000 * q) ^ 13 ≤ (1114 : R) ^ 13 :=
-      pow_le_pow_of_le (by linarith) hqhi 13
-    have hq2 : (1000 * q) ^ 2 - (1000 : R) ^ 2 ≤ (1114 : R) ^ 2 - (1000 : R) ^ 2 := by
-      have hsq : (1000 * q) ^ 2 ≤ (1114 : R) ^ 2 :=
-        pow_le_pow_of_le (by linarith) hqhi 2
-      linarith
-    have hq2pos : (0 : R) ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-      have hsq1 : (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 :=
-        pow_le_pow_of_le (by norm_num) (by linarith) 2
-      linarith
-    have hprod : (1000 * q) ^ 13 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) ≤
-        (1114 : R) ^ 13 * ((1114 : R) ^ 2 - (1000 : R) ^ 2) := by
-      exact le_trans (mul_le_mul_of_nonneg_right hq13 hq2pos)
-        (mul_le_mul_of_nonneg_left hq2 (by norm_num))
-    have hnum : (1114 : R) ^ 13 * ((1114 : R) ^ 2 - (1000 : R) ^ 2) < (1000 : R) ^ 15 := by
-      norm_num
-    have hcleard : (1000 : R) ^ 15 * bringDenom q qi 14 =
-        (1000 : R) ^ 15 - (1000 * q) ^ 13 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by
-      unfold bringDenom
-      have hqinv13 : (q - qi) * q ^ 14 = q ^ 13 * (q ^ 2 - 1) := by
-        linear_combination -(q ^ 13 * hinv)
-      rw [hqinv13]
-      ring
-    have hpos_scaled : 0 < (1000 : R) ^ 15 * bringDenom q qi 14 := by
-      rw [hcleard]; linarith
-    have hscale : (0 : R) < (1000 : R) ^ 15 := by norm_num
-    rcases le_or_gt (bringDenom q qi 14) 0 with hle | hpos
-    · have := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hscale) hle; linarith
-    · exact hpos
+    intro q qi hinv hw14
+    have e : bringDenom q qi 14 = 1 - q ^ 13 * (q ^ 2 - 1) := by
+      unfold bringDenom; linear_combination q ^ 13 * hinv
+    rw [e]; linarith
+  have hD15_pos_of_w : ∀ q qi : R, q * qi = 1 → q ^ 14 * (q ^ 2 - 1) < 1 →
+      0 < bringDenom q qi 15 := by
+    intro q qi hinv hw15
+    have e : bringDenom q qi 15 = 1 - q ^ 14 * (q ^ 2 - 1) := by
+      unfold bringDenom; linear_combination q ^ 14 * hinv
+    rw [e]; linarith
   refine ⟨?_, ?_, hD15_neg_at_80, ?_⟩
-  · intro q qi hinv hqlo hqhi k
-    have hq1 : (1 : R) < q := by linarith
-    have h15 : 0 < bringDenom q qi 15 := hD15_pos_of_le q qi hinv hq1 hqhi
-    have h16 : bringDenom q qi 16 < 0 := hD16_neg_of_ge q qi hinv (by linarith)
+  · intro q qi hinv hq1 hw15 hw16 k
+    have h15 : 0 < bringDenom q qi 15 := hD15_pos_of_w q qi hinv hw15
+    have h16 : bringDenom q qi 16 < 0 := hD16_neg_of_w q qi hinv hw16
     constructor
     · intro hpos
       rcases le_or_gt k 15 with hle | hgt
@@ -526,44 +484,21 @@ theorem qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip :
       · exact h15
   · intro q qi hinv hqeq
     exact hD15_pos_of_le q qi hinv (by linarith) (le_of_eq hqeq)
-  · intro q qi hinv hqlo hqhi
-    exact ⟨hD14_pos_of_le q qi hinv (by linarith) hqhi, hD16_neg_of_ge q qi hinv hqlo⟩
+  · intro q qi hinv _ hw14 hw16
+    exact ⟨hD14_pos_of_w q qi hinv hw14, hD16_neg_of_w q qi hinv hw16⟩
 
 /-- **Theorem 7 (`qou_qk25_preserved_pure_ring_facts`):**
-Explicitly isolates the pure-ring theorems that DO stand unconditionally after conceding
-`qou-qk25` (`#19238`):
-1. Imported `F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7` (`0 < D_{2k} ↔ k ≤ 7`
-   as a pure theorem about `bringDenom`, without asserting `k_R = 14` is derived from structure alone);
-2. `#19222` Part B negative result (zero empirical inputs): on `23249 ≤ 100000 dL ≤ 23250` and
-   `40437 ≤ 10000 tF ≤ 40438`, NO integer UV Sweedler rung `kU : ℕ` satisfies
-   `(65 * 14 + 44 * kU) * dL = 109 * tF` (`1878 dL < 109 tF < 1922 dL`). -/
+Explicitly isolates the pure-ring theorem that DOES stand after conceding `qou-qk25` (`#19238`):
+imported `F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7` (`0 < D_{2k} ↔ k ≤ 7`
+as a pure theorem about `bringDenom` on the exact window `W14|16`,
+`q^13 (q^2 - 1) < 1 < q^15 (q^2 - 1)`, i.e. `r₁₆ < q < r₁₄`, without asserting `k_R = 14` is
+derived from structure alone). (`#19222` Part B, the no-integer-`k_U` straddle, rests on the
+numerical values of `ΔL_S` and `t_F` and is checked in the probe.) -/
 theorem qou_qk25_preserved_pure_ring_facts
-    {q qi dL tF : R} (hinv : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q) (hqhi : 100 * q ≤ (111 : R))
-    (hdL_lo : 23249 ≤ 100000 * dL) (hdL_hi : 100000 * dL ≤ 23250)
-    (htF_lo : 40437 ≤ 10000 * tF) (htF_hi : 10000 * tF ≤ 40438) :
-    (∀ k : ℕ, 0 < bringDenom q qi (2 * k) ↔ k ≤ 7) ∧
-    (1878 * dL < 109 * tF ∧ 109 * tF < 1922 * dL) ∧
-    (∀ kU : ℕ, (65 * (14 : R) + 44 * (kU : R)) * dL ≠ 109 * tF) := by
-  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi hinv hqlo hqhi
-  have hlo : 1878 * dL < 109 * tF := by linarith
-  have hhi : 109 * tF < 1922 * dL := by linarith
-  have hdL_pos : 0 < dL := by linarith
-  have hno_kU : ∀ kU : ℕ, (65 * (14 : R) + 44 * (kU : R)) * dL ≠ 109 * tF := by
-    intro kU heq
-    rcases le_or_gt kU 22 with hle | hgt
-    · have hkR : (kU : R) ≤ 22 := by exact_mod_cast hle
-      have hcoeff : 65 * (14 : R) + 44 * (kU : R) ≤ 1878 := by linarith
-      have hmul : (65 * (14 : R) + 44 * (kU : R)) * dL ≤ 1878 * dL :=
-        mul_le_mul_of_nonneg_right hcoeff (le_of_lt hdL_pos)
-      linarith
-    · have hge23 : 23 ≤ kU := hgt
-      have hkR : (23 : R) ≤ (kU : R) := by exact_mod_cast hge23
-      have hcoeff : (1922 : R) ≤ 65 * (14 : R) + 44 * (kU : R) := by linarith
-      have hmul : 1922 * dL ≤ (65 * (14 : R) + 44 * (kU : R)) * dL :=
-        mul_le_mul_of_nonneg_right hcoeff (le_of_lt hdL_pos)
-      linarith
-  exact ⟨hf2.2.2.1, ⟨hlo, hhi⟩, hno_kU⟩
+    {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
+    (hw14 : q ^ 13 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
+    (∀ k : ℕ, 0 < bringDenom q qi (2 * k) ↔ k ≤ 7) :=
+  (f2_n70_even_rung_ceiling_k4c_le_7 q qi hinv hq1 hw14 hw16).2.2.1
 
 end OrderedReconciliation
 
@@ -586,8 +521,9 @@ structure QouQk25OpenDerivationTargets
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (kR : ℕ) : Prop where
   hinv : q * qi = 1
-  hqlo : (1109978 : R) ≤ 10 ^ 6 * q
-  hqhi : 10 ^ 6 * q ≤ 1109979
+  hq1 : 1 < q
+  hw14 : q ^ 13 * (q ^ 2 - 1) < 1
+  hw16 : 1 < q ^ 15 * (q ^ 2 - 1)
   operator_bar_even : ∃ m : ℕ, kR = 2 * m
   n70_index_map_pole_safe : 0 < bringDenom q qi kR
   maximal_even_termination : ∀ j : ℕ, 0 < bringDenom q qi (2 * j) → 2 * j ≤ kR
@@ -595,10 +531,11 @@ structure QouQk25OpenDerivationTargets
 /-- **Theorem 8 (`qou_qk25_reconciliation_capstone`):**
 Complete, brutally honest reconciliation certificate for bean `qou-qk25`:
 1. `(a)` Dropping `operator_bar_even`, maximal pole-safe termination on `N70` selects **`15`**
-   (NOT `14`), sitting within `1.42 ppm` of the `D₁₅(1109980/10⁶) < 0` knife edge;
-2. `(b)` Adding ALL THREE currently unproved targets of `QouQk25OpenDerivationTargets` yields
-   `kR = 14` — proving explicitly where the conditional boundary sits (`selected = "none"` in
-   unconditional QOU);
+   (NOT `14`) on the exact window `W15` (`r₁₆ < q < r₁₅`); just above `r₁₅` it selects `14`
+   (knife edge: a numerical `q` near `r₁₅` decides which, a probe fact, not a Lean hypothesis);
+2. `(b)` Adding ALL THREE currently unproved targets of `QouQk25OpenDerivationTargets` (whose
+   window field is `W14|16`, `r₁₆ < q < r₁₄`) yields `kR = 14` — proving explicitly where the
+   conditional boundary sits (`selected = "none"` in unconditional QOU);
 3. `(c)` Under PR `#15476` Option A (`M_4C = M_U > M_R`), gauge `SU(4)_C` holds consistently,
    the `F19` geometric mean is strictly refuted, and E871 decouples by `≥ 10³⁶×`. -/
 theorem qou_qk25_reconciliation_capstone
@@ -606,7 +543,8 @@ theorem qou_qk25_reconciliation_capstone
     {q qi MZ MR M4C MU M7 : R} {kR : ℕ}
     (hMZ : 0 < MZ) (hZR : MZ < MR) (hM7 : 0 < M7)
     (hOptA : OptionAMUReading MR M4C MU) (hE871 : (10 : R) ^ 9 * M7 ≤ MU)
-    (hinv : q * qi = 1) (hqlo : (1109978 : R) ≤ 10 ^ 6 * q) (hqhi : 10 ^ 6 * q ≤ 1109979) :
+    (hinv : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     -- (1) Without parity, maximal pole-safe N70 rung is uniquely 15 (not 14)
     ((∀ k : ℕ, (0 < bringDenom q qi k ∧ ∀ j : ℕ, 0 < bringDenom q qi j → j ≤ k) ↔ k = 15)) ∧
     -- (2) Under all 3 conditional targets, kR = 14 (proving exact conditional dependence)
@@ -614,7 +552,7 @@ theorem qou_qk25_reconciliation_capstone
     -- (3) Option A cleanly resolves the gauge SU(4)_C vs F19 contradiction and decouples E871
     (GaugeSU4Reading MR M4C ∧ ¬ GeometricMeanLock MZ MR M4C ∧ (10 : R) ^ 36 * M7 ^ 4 ≤ MU ^ 4) := by
   have h15_iff := (qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip (R := R)).1
-    q qi hinv hqlo hqhi
+    q qi hinv hq1 hw15 hw16
   have huniq15 : ∀ k : ℕ, (0 < bringDenom q qi k ∧ ∀ j : ℕ, 0 < bringDenom q qi j → j ≤ k) ↔ k = 15 := by
     intro k
     constructor
@@ -627,8 +565,20 @@ theorem qou_qk25_reconciliation_capstone
   have hcond14 : QouQk25OpenDerivationTargets R q qi kR → kR = 14 := by
     intro P
     rcases P.operator_bar_even with ⟨m, hm⟩
-    have hle15 : kR ≤ 15 := (h15_iff kR).mp P.n70_index_map_pole_safe
-    have h14pos : 0 < bringDenom q qi (2 * 7) := (h15_iff 14).mpr (by norm_num)
+    have h1416 := (qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip (R := R)).2.2.2
+      q qi P.hinv P.hq1 P.hw14 P.hw16
+    have hle15 : kR ≤ 15 := by
+      rcases le_or_gt kR 15 with hle | hgt
+      · exact hle
+      · have hlt : 16 < kR ∨ 16 = kR := lt_or_eq_of_le (show 16 ≤ kR by omega)
+        rcases hlt with hlt | heq
+        · have := bringDenom_strict_anti P.hinv P.hq1 hlt
+          have := P.n70_index_map_pole_safe
+          linarith [h1416.2]
+        · have := P.n70_index_map_pole_safe
+          rw [← heq] at this
+          linarith [h1416.2]
+    have h14pos : 0 < bringDenom q qi (2 * 7) := h1416.1
     have hge14 : 2 * 7 ≤ kR := P.maximal_even_termination 7 h14pos
     omega
   have hdich := (qou_qk25_f19_gauge_vs_clebsch_dichotomy hMZ hZR).2 hOptA
