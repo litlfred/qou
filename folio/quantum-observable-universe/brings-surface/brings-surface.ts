@@ -197,6 +197,8 @@ export default chapter({
         "ihara-bass-formula-proof",
         "hashimoto-trace-walk-count",
         "hashimoto-trace-walk-count-proof",
+        "ihara-newton-identities",
+        "ihara-newton-identities-proof",
         "bring-vertex-graph-ramanujan",
         "bring-vertex-graph-ramanujan-proof",
         "bring-h1-mod-two",
