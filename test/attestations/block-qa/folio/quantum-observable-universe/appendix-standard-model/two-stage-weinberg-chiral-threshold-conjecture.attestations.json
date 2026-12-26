@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2188107f3407",
+          "ts": "f84db453483d",
+          "lean": "13d4d9031c3b",
+          "lean_statement": "585808d0514d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "57e86987427c848ecfdc59e43bb9f0a98d3bc6d1",
+        "evidence": "Independent review of PR 20190 (head ace8c96d948). Item 1 now states a three-stage flow (N_H=2 on [M_H2, M_R], N_H=1 on [M_Z, M_H2]) with triangle shift -(13860+2640N_Phi+630N_chi+1140N_Delta)t_UV - 1320 t_mid. The lean.ref is still QOU.StandardModel.TwoStageWeinbergThresholdRG.TwoStageWeinbergThresholdRGClass (TwoStageWeinbergThresholdRG.lean:364), whose fields rg_a1..rg_a3 have one IR stage (smBeta*(Ng_IR, NH_IR) * t_IR) and whose consequence gives -1320(NH_IR-1)t_IR. A three-stage run is not an instance of that class, so the ref does not carry item 1. The three-stage law is proved (TwoStageWeinbergThreeStageRG.lean:70 three_stage_triangle_two_doublets_above_MH2, :54 the general law) but is not referenced and no three-stage hypothesis class exists. Headline numbers agree with weinberg-three-stage-chiral-threshold.witness.json (M_H2 = 1690.98 GeV, sin2 1L 0.230992, alpha_s 2L 0.115403, span 0.22470-0.24427; allPassed). Minimal fix: add a three-stage hypothesis class (or extend the class with a mid stage) in the new module and point lean.ref at it, citing three_stage_triangle_two_doublets_above_MH2 for the shift."
+      }
+    ]
+  }
+}
