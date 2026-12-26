@@ -26,7 +26,6 @@ theorem exists_path (P : ℂ[X][X]) {z x : ℝ → ℂ} (hz : DifferentiableOn �
     ∃ φ : ℝ → PlaneCurve P →ₐ[ℂ] ℂ,
       (∀ t ∈ Icc (0 : ℝ) 1, φ t (PlaneCurve.z P) = z t ∧ φ t (PlaneCurve.x P) = x t) ∧
       φ 0 = φ 1 ∧ ∀ f, DifferentiableOn ℝ (fun t => φ t f) (Icc 0 1) := by
-  classical
   have hev : ∀ (Q : ℂ[X][X]) (a b : ℂ),
       eval₂ (aeval a : ℂ[X] →ₐ[ℂ] ℂ).toRingHom b Q = Q.evalEval a b := fun Q a b => by
     have : (aeval a : ℂ[X] →ₐ[ℂ] ℂ).toRingHom = evalRingHom a := by
