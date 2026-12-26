@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-26T16:03:47Z
+updated_at: 2026-12-26T16:33:21Z
 parent: qou-tnz0
 ---
 
@@ -45,3 +45,8 @@ Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).
 ## 2026-12-26, backlog lane 2 (evening)
 
 2026-12-24: PRs #18764 and #18837 merged. Owner card 08:56Z: 'Yes, admit one module' (one new basis-free T3 Core module for the spin-chain matrix moves). Lane 2 starting step 1 of tnz3-plan/matrix-moves-plan.md on 2026-12-26.
+
+
+## 2026-12-26, backlog lane 2 (evening)
+
+2026-12-26: step 1 of the matrix moves = PR #20055 (issue #20043), QOU/Core/SpinChainSymmetric (admitted T3). JonesSymmetric debt 12->6, Matrix 13->8. Step 2 (call sites -> Core, drop the 6 real wrappers) waits for its merge.
