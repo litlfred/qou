@@ -83,7 +83,9 @@ def geigerNuttallSubbarrier {K : Type*} [Field K] (C_GN D_GN Z_d sqrtQ sqrtZR : 
   (C_GN * Z_d / sqrtQ - D_GN * sqrtZR) / 2
 
 /-- Ring form of `geigerNuttallSubbarrier`, with `Ring.inverse` in place of division. At a field
-it is `geigerNuttallSubbarrier` (`geigerNuttallSubbarrier_eq_R`). -/
+it is `geigerNuttallSubbarrier` (`geigerNuttallSubbarrier_eq_R`). The field form's fourth argument
+is the square root of the α-decay Q-value (an energy, not the aether parameter `q`); the ring form
+takes it as a plain element `w`, used only through `Ring.inverse w`, and adjoins no root. -/
 noncomputable def geigerNuttallSubbarrierR {R : Type*} [CommRing R]
     (C_GN D_GN Z_d w sqrtZR : R) : R :=
   (C_GN * Z_d * Ring.inverse w - D_GN * sqrtZR) * Ring.inverse 2
