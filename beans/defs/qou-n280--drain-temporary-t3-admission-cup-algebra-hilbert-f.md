@@ -20,3 +20,4 @@ Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after th
 
 ## Progress 2026-12-26
 PR litlfred/qou#19759 (owner tap): HomogeneousGrading moved to MathlibExt (+ degRank), CupAlgebraHilbertInstance now T2; both baseline rows removed. CupChangeOfGenerators stays T4 on purpose: Zhang over an algebraically closed field (isotropic vector from a quadratic root), the field is the content.
+- 2026-12-26: PR #19759 MERGED.
