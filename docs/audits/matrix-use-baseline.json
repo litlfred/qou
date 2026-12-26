@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 24710,
-  "literal": 1795
+  "type": 24623,
+  "literal": 1793
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -2753,10 +2753,6 @@
   "lean/QOU/Observations/ConnectorVol41Chain.lean": {
    "type": 25,
    "literal": 16
-  },
-  "lean/QOU/Observations/CrystalPhotonCollision.lean": {
-   "type": 87,
-   "literal": 2
   },
   "lean/QOU/Observations/ElectronUnitSplit.lean": {
    "type": 1
