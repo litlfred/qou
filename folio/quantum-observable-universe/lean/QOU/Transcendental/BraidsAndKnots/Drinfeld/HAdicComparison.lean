@@ -86,7 +86,7 @@ theorem tendsto_βmat (c : ℂ) (X Y : Obj) :
   rw [hβ]
   have hc : Continuous fun M : EndL (Leaves (tensor X Y)) =>
       glScalar c X Y • (reidx (swapLegs X Y) * M) :=
-    (continuous_const.matrix_mul continuous_id).const_smul _
+    (continuous_const_smul _).comp (continuous_const.matrix_mul continuous_id)
   exact (hc.tendsto _).comp (hE _)
 
 end QOU.KZ.Drinfeld

@@ -156,8 +156,8 @@ theorem colourFlavourForm_eq_nbodyForm (Mc : Fin n → Fin n → Matrix a a ℂ)
   funext z
   apply ContinuousLinearMap.coe_injective
   -- the `ArnoldSumBridge` bridge on each `nbodyForm`, then the Core push-forward identity
-  rw [colourFlavourForm, ContinuousLinearMap.coe_add, ContinuousLinearMap.coe_comp,
-    ContinuousLinearMap.coe_comp]
+  rw [colourFlavourForm, ContinuousLinearMap.toLinearMap_add]
+  erw [ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.toLinearMap_comp]
   unfold nbodyForm
   rw [coe_arnoldSum _ (fun _ _ => rfl), coe_arnoldSum _ (fun _ _ => rfl),
     coe_arnoldSum _ (fun _ _ => rfl)]
@@ -179,7 +179,7 @@ theorem colourFlavour_transport {Mc : Fin (m + 1) → Fin (m + 1) → Matrix a a
     (hc : IsTransport (nbodyForm Mc) γ γ' Uc) (hf : IsTransport (nbodyForm Mf) γ γ' Uf) :
     IsTransport (colourFlavourForm Mc Mf) γ γ' (fun t => Uc t ⊗ₖ Uf t) := by
   have h := isFundSol_kron hc hf
-  simpa [IsTransport, colourFlavourForm] using h
+  simp only [IsTransport, colourFlavourForm]; exact h
 
 /-- The strand permutation on colour ⊗ flavour, `s ↦ ρ_c(s) ⊗ ρ_f(s)`. -/
 noncomputable def kronRep (ρc : Equiv.Perm (Fin (m + 1)) →* Matrix a a ℂ)

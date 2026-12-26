@@ -1,6 +1,9 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GhostStep
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepOfMem
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The monodromy of the strands of one block, with trivial strands, is the monodromy `ghostKZ` acting on that block
 

@@ -22,6 +22,8 @@ namespace QOU.TripleLinking
 
 lemma contDiff_zeroAt {n : WithTop ℕ∞} (i : Fin 3) : ContDiff ℝ n (zeroAt i) := by
   rw [funext (zeroAt_eq i)]
-  exact contDiff_id.sub ((contDiff_apply ℝ ℝ i).smul contDiff_const)
+  have hp : ContDiff ℝ n fun x : E3 => x i := by
+    first | exact contDiff_apply ℝ ℝ i | fun_prop
+  exact contDiff_id.sub (hp.fun_smul contDiff_const)
 
 end QOU.TripleLinking
