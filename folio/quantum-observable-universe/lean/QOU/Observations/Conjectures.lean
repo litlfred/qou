@@ -736,8 +736,8 @@ theorem kashaev_subleading_remainder_divergence
     dsimp [δ]
     rw [hc_const]
     try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (3*logOmega*(ofReal piSym)
-        - (ofReal (piSym * logThreeSym * 2⁻¹))) * (mul_inv_cancel₀ hω_ne)
+    · linear_combination (3*logOmega*(ofReal (K := K) piSym)
+        - (ofReal (K := K) (piSym * logThreeSym * 2⁻¹))) * (mul_inv_cancel₀ hω_ne)
   have hωδ_gt : ∀ n : ℕ, (n : K) < omegaSurreal K * δ := by
     intro n
     rw [hωδ_eq]
