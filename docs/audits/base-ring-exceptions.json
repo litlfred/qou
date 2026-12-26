@@ -1552,10 +1552,6 @@
    "pr": "bean cjqh — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
   },
-  "QOU/MassTheory/CyclotomicJets.lean": {
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
-  },
   "QOU/MassTheory/FiveTwoOffset/Bounds.lean": {
    "field-class": 1,
    "pr": "#12666 (qou-sdx1)",
@@ -1949,10 +1945,6 @@
   },
   "QOU/MathlibExt/CurveZeta/Places.lean": {
    "field-class": 3,
-   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
-   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
-  },
-  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
   },
