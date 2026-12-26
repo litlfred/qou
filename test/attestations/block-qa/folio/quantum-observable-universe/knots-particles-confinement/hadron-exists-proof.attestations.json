@@ -523,6 +523,23 @@
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Full-context read (proof, 5 sentences, plain assertive register; degenerate-Lean-witness caveat already carried in .ts authorNotes); no trap-nonspeakable-syntax constructions present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "577b296ef16e",
+          "ts": "19559366649d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nonsplit-review-y2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:08:30.789282Z",
+        "reviewed_sha": "ea431933bb98266d435c6f46ddccb2bef1cca704",
+        "evidence": "Lean is sound (decide +kernel at ClosureLinkingNumber.lean:475-476,545-546; axioms clean), and the narrative explains the lk count (hadron-exists-proof.md:37-63) and split => lk 0 (65-70). Fails on two points. (1) hadron-exists-proof.md:72-74: the plane-versus-sphere correspondence rests on Alexander's PL sphere theorem, and on PL isotopy being realised by Delta-moves (Reidemeister). Neither is cited (no \\cite; references.bib has only alexander1923, the braid lemma, not the 1924 sphere theorem), and the step is not labelled as not formalised. (2) hadron-exists-proof.md:58-61: nothing says that the trefoil type of the two components of the closure of sigma_1^-3 sigma_2^-2 sigma_3^-3 is argued only in the narrative (deleting the other component leaves the closure of sigma^-3) and is not formalised."
+      }
     ]
   }
 }

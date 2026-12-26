@@ -350,6 +350,22 @@
         "reviewed_at": "2026-12-26T13:09:48.599407Z",
         "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
         "evidence": "Judged on content (Lean changes comment-only, hadron-exists.lean:9-13,26). v3 asks done: proof says 'has negative crossing energy' (no stability claim), title 'A hadron-form composite with negative crossing energy', module docstring matches; statement md:3 sends non-splitness to rem:hadron-exists-non-split. Statement matches hadron_exists_stable (:154-163): two components, energy -2qi<0, constituents leftTrefoil with -3qi<0 and prime."
+      },
+      {
+        "field_hash": {
+          "md": "19887dcdd119",
+          "ts": "8251b563ee1f",
+          "lean": "c2a840c564af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nonsplit-review-y2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:08:30.740708Z",
+        "reviewed_sha": "ea431933bb98266d435c6f46ddccb2bef1cca704",
+        "evidence": "Every clause of hadron-exists.md:1 is a conjunct of hadron_exists_stable (hadron-exists.lean:175-188): components=2, linkNumL=-1 and not IsSplitLink for closureOnTwo negHopf and for closureLink hadronWord, energy -2qi<0, constituents [leftTrefoil,leftTrefoil] with energy -3qi<0 and IsPrimeKnot. Built in a fresh 504-module overlay; #print axioms = propext, Classical.choice, Quot.sound. IsSplitLink (ClosureLinkingNumber.lean:296-306) is honest (DeltaEquiv to a plane-separated link) and the proof goes through the Delta-invariant linkNumL (LinkingNumberAny.lean:501). The knot type of the B4 closure's components is not in the Lean; the proof block must say so."
       }
     ],
     "proof-rater-strategy-clarity": [
