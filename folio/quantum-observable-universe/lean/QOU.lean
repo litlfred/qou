@@ -887,6 +887,7 @@ import MathlibExt.CechGermBand
 import MathlibExt.CechGermClass
 import MathlibExt.CechH2ColimitAndBundleClassification
 import MathlibExt.CellularAlgebra
+import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
 import MathlibExt.ChainNaturality
@@ -1165,6 +1166,7 @@ import MathlibExt.Hyperbolic.Bracket
 import MathlibExt.Hyperbolic.IdealShape
 import MathlibExt.Hyperbolic.MoebiusOnePoint
 import MathlibExt.HyperbolicDihedral
+import MathlibExt.IdempotentHom
 import MathlibExt.InjectionMeasurable
 import MathlibExt.InjectionPairs
 import MathlibExt.InjectiveSquareRegular
