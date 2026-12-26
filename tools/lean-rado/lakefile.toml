@@ -1,0 +1,26 @@
+# Radó's triangulation theorem (bean qou-0nr6, issue #16026).
+# A standalone Lean package on v4.32.2, kept apart from the qou workspace (v4.24.0)
+# so it can build on the sorry-free Jordan–Schoenflies formalization without
+# bumping the whole repository. Imports only Mathlib and Schoenflies.
+name = "rado"
+defaultTargets = ["Rado"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+# Jordan curve theorem and Jordan–Schoenflies (Álvaro Begué, Apache-2.0),
+# sorry-free, axioms propext / Classical.choice / Quot.sound only.
+# Required by pinned commit, not copied in.
+[[require]]
+name = "schoenflies-lean"
+git = "https://github.com/alonamaloh/schoenflies-lean"
+rev = "05a43d29cde026618777db3d4e4316204ccca237"
+
+[[lean_lib]]
+name = "Rado"
+moreLeanArgs = ["-s", "65536"]
