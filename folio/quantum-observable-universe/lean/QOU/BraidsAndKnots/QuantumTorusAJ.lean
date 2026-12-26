@@ -168,18 +168,20 @@ theorem act2_ggmElement (a0 a1 a2 J : ℤ → K) (N : ℤ) :
     **exact** action of the concrete `figureEightOperator`
     (`∑_{j≤2} coeff_j(q, q^N)·J(N+j)`).  So the sorry-free GGM/AJ annihilator of
     `QOU.BraidKnot.AJFigureEight` is genuinely an element of the abstract
-    quantum torus, and `act2` realises it. -/
-theorem act2_ggmElement_matches_figureEight {K : Type*} [Field K] (q : K) (J : ℤ → K) (N : ℤ) :
+    quantum torus, and `act2` realises it.  Stated over any commutative ring with the
+    meridian values `q^N` as a function `qM : ℤ → K`; over a field (or for `q` a unit) the
+    figure-eight case is `qM = fun N => q ^ N`. -/
+theorem act2_ggmElement_matches_figureEight (q : K) (qM : ℤ → K) (J : ℤ → K) (N : ℤ) :
     act2 (ggmElement
-          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 0 q (q ^ M))
-          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 1 q (q ^ M))
-          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 2 q (q ^ M)))
+          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 0 q (qM M))
+          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 1 q (qM M))
+          (fun M => (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff 2 q (qM M)))
         J N
       = ∑ j ∈ Finset.range ((QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).order + 1),
-          (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff j q (q ^ N) * J (N + j) := by
+          (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff j q (qM N) * J (N + j) := by
   rw [act2_ggmElement]
   show _ = ∑ j ∈ Finset.range (2 + 1),
-      (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff j q (q ^ N) * J (N + j)
+      (QOU.BraidKnot.AJFigureEight.figureEightOperator (K := K)).coeff j q (qM N) * J (N + j)
   rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
       Finset.sum_range_zero]
   push_cast
