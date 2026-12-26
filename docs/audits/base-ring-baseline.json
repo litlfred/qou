@@ -948,12 +948,8 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Confinement/GramQuotientDetD.lean": {
-   "field-tactic": 1
-  },
   "QOU/Confinement/HelicityCommonSource.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Confinement/LeftLineDefinition.lean": {
    "field-class": 1
@@ -974,17 +970,13 @@
    "field-class": 2
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Confinement/QBetaChiralityReduction.lean": {
    "field-class": 2
   },
   "QOU/Confinement/RightLineTraceObstruction.lean": {
    "field-class": 2
-  },
-  "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
-   "field-tactic": 1
   },
   "QOU/Confinement/WeakChiralityRootLabel.lean": {
    "field-class": 4
@@ -1568,17 +1560,11 @@
   "QOU/Observations/CasimirZetaPrefactor.lean": {
    "field-class": 2
   },
-  "QOU/Observations/DyadicBirthdayHyperreal.lean": {
-   "field-tactic": 1
-  },
   "QOU/Observations/ElectronUnitSplit.lean": {
    "field-class": 1
   },
   "QOU/Observations/FiniteJetNormPoleOrder.lean": {
    "field-class": 1
-  },
-  "QOU/Observations/GonshorConvergence.lean": {
-   "field-tactic": 1
   },
   "QOU/Observations/H2RuledElectronBond.lean": {
    "field-class": 1

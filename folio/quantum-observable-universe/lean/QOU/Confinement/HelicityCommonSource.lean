@@ -217,7 +217,8 @@ theorem no_one_sided_letter (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
     have := (mul_eq_zero.mp this).resolve_left h2
     linear_combination this
   have : q ^ 2 = (q * q⁻¹) ^ 2 * q ^ 2 := by rw [mul_inv_cancel₀ hq]; ring
-  rw [this]; field_simp at hqi ⊢; linear_combination -hqi
+  rw [this]
+  linear_combination (q ^ 3 * q⁻¹ + q ^ 2 + q * q⁻¹ + 1) * mul_inv_cancel₀ hq - q ^ 2 * hqi
 
 /-! ### The `q`-weighted skein difference (bean `qou-hlx7`)
 
