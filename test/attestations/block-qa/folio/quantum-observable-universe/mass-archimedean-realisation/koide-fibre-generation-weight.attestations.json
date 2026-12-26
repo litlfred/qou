@@ -41,6 +41,21 @@
         "reviewed_at": "2026-12-14T21:12:41.586Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: the proof's opening 'We establish the five steps directly over the ground field' became 'The five steps hold directly over the ground field' (koide-fibre-generation-weight.md:13). Statement, the five proof steps and the Lean koide_fibre_generation_weight (lean/QOU/MassTheory/Backing/KoideFibreGenerationWeight.lean:76) are unchanged; the earlier pass (agent:independent-review-b2-2026-12-08, with its noted gap that the dimension weights enter the Lean as hypotheses) carries over."
+      },
+      {
+        "field_hash": {
+          "md": "8e6dd84c8506",
+          "ts": "50da84be5289"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:23:57.083279Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Lean lean/QOU/MassTheory/Backing/KoideFibreGenerationWeight.lean koide_fibre_generation_weight (compiles, standard axioms) does not match the statement: (a) hidden hypotheses: IsUnit(12*f(E_i0i0)) (functional nonzero, 2,3 invertible) is not in the statement, and without f != 0 the statement is false (f=0 makes the balance trivial); the sector weights ws=c(n^3-2n), wm=c*2n are assumed (hws,hwm), not derived from the Schur-Weyl decomposition as the statement/step 3 says; matrix index type iota is unrelated to n. (b) claims not in Lean: 'identically at every q' (no q in Lean), step 2 pivotal/Plancherel claims, step 4 E_std facts, step 5 q-deformed idempotent weights 4(q^4+q^2+1). (c) the closing paragraph puts a measured-value evaluation (m_tau/m_e ~ 3477.4423, 1.07%) in the statement block."
       }
     ]
   }

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/murphy-octet-q-deformed-gmo",
+    "path": "folio/quantum-observable-universe/eightfold-way/murphy-octet-q-deformed-gmo"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d24907dc13b3",
+          "ts": "5e87249411d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:23:57.024540Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-5 match lean/QOU/EightfoldWay/MurphyOctetQDeformedGmo.lean (octetProj6_idem/comm, isoSinglet6_idem, FE_comm, xi_minus_n, gmo_isospin_symmetric, sigma0_minus_lambda, *_rev, gmo_at_one, signs_of_orientation L715, lambda_above_sigma0, gmo_sign_iff_lambda_above_sigma0); displayed factorisations identical to Lean RHS; m_Sigma+ = massN with (wu,ws) (def L469), cleared-trace comparison disclosed in Scope. Proof .md: finite matrix checks + positivity case split on chi, matches. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

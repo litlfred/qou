@@ -62,6 +62,21 @@
         "reviewed_at": "2026-12-22T11:39:39.963Z",
         "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
         "notes": "Only the names of the two summands changed (Hahn-Exton nu = 0, x = 1 is the (-1)^m q^{m(m+1)/2}/(q;q)_m^2 form). The identities stated and formalised are unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "931d52c0b2b6",
+          "ts": "6ae9d9bfa800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:48:22.525088Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-3 match lean/QOU/MassTheory/Backing/StateIntegralResidueBlocks.lean state_integral_residue_holomorphic_blocks (q unit in CommRing; punctured product at q^-m = (-1)^m (q;q)_m (q;q)_{M-m}; squared pair q^{m(m+1)}, hahnExtonBlockDenom=(q;q)_m^2, framing twist; SL2(R[[q]]) pairing invariance, two-wall composition, shear !![1,3;0,1]). Proof .md lower/upper factor split and associativity argument match; analytic identifications are cited, stated in Scope. Compiled against rebuilt QPochhammer/StateIntegralResidueHolomorphicBlocks overlay: exit 0, axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

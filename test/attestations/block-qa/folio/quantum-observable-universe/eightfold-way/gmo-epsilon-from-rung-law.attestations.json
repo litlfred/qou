@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/gmo-epsilon-from-rung-law",
+    "path": "folio/quantum-observable-universe/eightfold-way/gmo-epsilon-from-rung-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0988e408caea",
+          "ts": "aa95cb08951d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:48:22.712116Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-6 match lean/QOU/EightfoldWay/GmoEpsilonFromRungLaw.lean (meson_gmo_second_difference with mesonGmoAvgOp = 2(K+ + K-) - 3eta8 - pi, spurion_second_difference, qCheb_swap, qCheb_closed, rung_second_diff, curvature_pos, epsilon_sign_of_rung_law = lean.ref with 1<q, q*qi=1, kappa!=0, a>=1, ratio_depends_on_step). Hand-checked item 1 coefficient -6 and item 6 contradiction. Proof .md matches the Lean steps. Compiled against rebuilt CrossingEnergySecondOrderDiscriminator: exit 0, axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
