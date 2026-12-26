@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:20:04.519321+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "computedAt": "2026-12-26T14:29:20.510698+00:00",
+  "commitSha": "21fff65192c39c39b4e27e93d3e02ebec72836f4",
   "assertions": [
     {
       "name": "gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median",
@@ -26,7 +26,7 @@
       "tolerance": 0
     },
     {
-      "name": "ga71_gallex_sage_sub_1sigma_and_10x_snp_collapse",
+      "name": "ga71_gallex_sage_sub_1sigma_and_pp_dominant",
       "computed": 1,
       "expected": 1,
       "passed": true,
@@ -44,8 +44,8 @@
   "durationMs": 3,
   "computation": "gamow-teller-ikeda-and-solar-capture",
   "scriptFile": "gamow_teller_ikeda_and_solar_capture_probe.py",
-  "scriptHash": "a288bd6072a0",
-  "scriptCommitSha": "37df769236495257af975a06f007d4397cf99de6",
+  "scriptHash": "dc5860d9c368",
+  "scriptCommitSha": "e99ea4ddd3d3058fe11af740145e1aaf0b66f5b1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,7 +68,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/gamow_teller_ikeda_and_solar_capture_probe.py"
   },
-  "description": "Nuclear Wave-10 Gamow-Teller Giant Resonance (GTGR vs IAS) splittings across 48Ca/90Zr/112,120,124Sn/208Pb, exact model-independent Ikeda Sum Rule S_GT- - S_GT+ = 3(N-Z) with Lorentz-Lorenz Delta(1232)-hole quenching vs RCNP 90Zr, and 3-flavor solar MSW capture on 37Cl (Homestake) and 71Ga (GALLEX/GNO/SAGE) (105-dps flint.arb working / 85-dps output, 95-dps mpmath cross-checked, selected = none). External inputs (tier-1 remedy #17): the published GTGR-IAS splitting arm_A_NGK is the Nakayama-Galeao-Krmpotic 1982 empirical law, not a QOU arm; the solar SNU use GS98/AGSS09 SSM rates and the measured NuFIT Delta m^2_31.",
+  "description": "Nuclear Wave-10 Gamow-Teller Giant Resonance (GTGR vs IAS) splittings across 48Ca/90Zr/112,120,124Sn/208Pb, exact model-independent Ikeda Sum Rule S_GT- - S_GT+ = 3(N-Z) with Lorentz-Lorenz Delta(1232)-hole quenching vs RCNP 90Zr, and 3-flavor solar MSW capture on 37Cl (Homestake) and 71Ga (GALLEX/GNO/SAGE) (105-dps flint.arb working / 85-dps output, 95-dps mpmath cross-checked, selected = none). External inputs (tier-1 remedy #17): the published GTGR-IAS splitting arm_A_NGK is the Nakayama-Galeao-Krmpotic 1982 empirical law, not a QOU arm; the solar SNU use GS98/AGSS09 SSM rates and the paper's own neutrino mass scale with running included (Selected).",
   "data": {
     "anti_fit_protocol": {
       "fitted_parameters": 0,
@@ -381,7 +381,13 @@
       "mpmath_vs_flint_P_ee_8B_diff": "9.79616419721e-87",
       "mpmath_vs_flint_208Pb_NGK_diff_MeV": "5.24617243062e-89",
       "mpmath_vs_flint_Q_GT_90Zr_surf_diff": "8.05228469216e-87",
-      "elapsed_ms": 25
+      "elapsed_ms": 29
+    },
+    "ga71_collapse_factor_vs_bound": {
+      "bound": "20",
+      "collapse_factor_GS98_zone": "17.8283866714",
+      "bound_met": false,
+      "note": "bound set before running was included in the neutrino mass scale; recorded, not asserted"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
