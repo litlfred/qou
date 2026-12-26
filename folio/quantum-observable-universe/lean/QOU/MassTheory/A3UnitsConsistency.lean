@@ -1,5 +1,5 @@
 /-
--- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). No theorem here uses the number.
 # The "1.6× A=3 magnitude near-miss" is dimensionally ill-posed AND scale-ambiguous
 
 The corpus (#4364 / three-walls) compares the 3-body cluster `c₃ = 0.297` — a genuine ENERGY in MeV
@@ -13,11 +13,12 @@ UNDERSHOOT; by the categorical deuteron (scale-consistent, `E₀/m_e` cancels) a
 two differ by exactly `C_knot`. So the "1.6× near-miss" is an artifact of the unpinned scale, spanning
 overshoot-to-undershoot; the one unambiguous object is `C_knot`, the open gate. **Self-correction:** an
 earlier version of this file asserted "the honest gap is 3.53×" — that picked one normalization and
-over-claimed; corrected here. scope-(a) calibration; no fit; nothing wired.
+over-claimed; corrected here. scope-(a) calibration; no fit; nothing wired. The numbers in this
+header are a comparison with data; no theorem below contains one.
 -/
 import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.Ring
 
 namespace QOU.MassTheory.A3UnitsConsistency
 
@@ -34,25 +35,9 @@ theorem units_correction_is_scale (μ c B : Rˣ) :
         simp only [div_eq_mul_inv, mul_inv_rev, inv_inv, mul_comm, mul_left_comm, mul_assoc]
     _ = B := by rw [mul_inv_cancel, mul_inv_cancel, one_mul, one_mul]
 
-/-- **`C_knot` — the open Δ_λ gate.** The master formula `B = m_e·|Σ y_λ χ^λ sgn f^λ|` undershoots the
-deuteron: `C_knot = B_AME(²H)/B_cat(²H) = 2.224566/0.380132 > 5` (≈5.85×), an explicitly FITTED (not
-derived) deficit ratio. This unpinned scale is what makes the A=3 gap ambiguous. -/
-theorem c_knot_gt_five : (2.224566 : ℝ) / 0.380132 > 5 := by norm_num
-
-/-- **Normalization A (÷ AME deuteron): a 3.53× UNDERshoot.** `μ₃ / (c₃/B_AME) > 3`. -/
-theorem gap_A_undershoot_gt_three : (0.4708 : ℝ) / (0.297 / 2.224566) > 3 := by norm_num
-
-/-- **Normalization B (÷ categorical deuteron, scale-consistent): a 1.66× OVERshoot.** With the
-model's own deuteron the scale `E₀/m_e` cancels, giving `(c₃/B_cat)/μ₃` strictly between 1 and 2 — an
-overshoot, the opposite sign of normalization A. -/
-theorem gap_B_overshoot_between_one_two :
-    1 < (0.297 / 0.380132 : ℝ) / 0.4708 ∧ (0.297 / 0.380132 : ℝ) / 0.4708 < 2 := by
-  constructor <;> norm_num
-
 /-- **The two normalizations differ by exactly `C_knot`** (`(c₃/B_cat)/(c₃/B_AME) = B_AME/B_cat`), so
-the A=3 gap swings across the whole open-gate factor — a 1.66× overshoot to a 3.53× undershoot. The
-"1.6× near-miss" is therefore an artifact of the unpinned categorical binding scale, not a robust
-proximity. -/
+the A=3 gap swings across the whole open-gate factor. The near-miss is therefore an artifact of the
+unpinned categorical binding scale, not a robust proximity. -/
 theorem normalizations_differ_by_c_knot (c b1 b2 : Rˣ) :
     (c / b2) / (c / b1) = b1 / b2 := by
   calc (c / b2) / (c / b1)
@@ -60,12 +45,13 @@ theorem normalizations_differ_by_c_knot (c b1 b2 : Rˣ) :
         simp only [div_eq_mul_inv, mul_inv_rev, inv_inv, mul_comm, mul_left_comm, mul_assoc]
     _ = b1 / b2 := by rw [mul_inv_cancel, one_mul]
 
-/-- **Capstone — the A=3 near-miss is scale-ambiguous, not a units-correctable near-miss.** -/
-theorem a3_near_miss_is_scale_ambiguous :
-    ((0.4708 : ℝ) / (0.297 / 2.224566) > 3) ∧
-    (1 < (0.297 / 0.380132 : ℝ) / 0.4708 ∧ (0.297 / 0.380132 : ℝ) / 0.4708 < 2) ∧
-    ((2.224566 : ℝ) / 0.380132 > 5) :=
-  ⟨gap_A_undershoot_gt_three, gap_B_overshoot_between_one_two, c_knot_gt_five⟩
+/-- **The sign of the gap depends on the scale.** If the cluster energy `c` falls short of the
+target `μ > 0` in units of `b1` and exceeds it in units of `b2`, then `b2 < b1`. The two verdicts
+together say only that the scales differ, so neither is a property of `c` alone. -/
+theorem gap_sign_change_forces_scale_gap {S : Type*} [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] {μ c b1 b2 : S} (hμ : 0 < μ)
+    (hunder : c < μ * b1) (hover : μ * b2 < c) : b2 < b1 :=
+  lt_of_mul_lt_mul_left (hover.trans hunder) hμ.le
 
 /-- **Transitive chain rule for three binding scale normalizations (`qou-j0j8`).**
 For any unit cluster energy `c` and three unit normalization scales `b1, b2, b3 : Rˣ`,

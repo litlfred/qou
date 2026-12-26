@@ -82,6 +82,22 @@
         "reviewed_at": "2026-12-07T20:56:34.757Z",
         "reviewed_sha": "8e6d914c30c5d398cdb4e1bb2118123f2b11652e",
         "notes": "Independent re-review at 8e6d914c30. lean.ref figure_eight_self_dual_real_volume bundles figureEightBraidWord_mirror_rotate_eq_flip, laurentBar_jonesFigureEight, laurentBar_jonesTrefoil_ne and the CS half-period step (cs_mod_period_zero_or_half, the proof's ref); the 2CS hypothesis is an antecedent over all cs, p, never assumed for 4_1. The proof names every cited, unformalised input (J_N mirror formula, Mostow-Prasad, CS sign change, Neumann's CS(4_1) = 0, Neumann-Reid trace-field closure). Compiles; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "f2dfed7f1202",
+          "ts": "cb37c0ef3842",
+          "lean": "64ac69fdd024",
+          "lean_statement": "5207e41ae6b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "cb9a60631055743d3e6bfc3064cdfe9cb5fe7f0d",
+        "evidence": "Cold review at 0ad7d504e2. Only change: '(the Higgs mass-scale motif)' -> '(the Higgs mass mechanism)', a parenthetical naming of 4_1 that matches the owner taps of 2026-12-26 13:12:03Z ('41 stays the mass mechanism') and 14:17:20Z (def:higgs-field renamed the Higgs mass mechanism). Items 1-3 (bar-invariance of coloured Jones, real volume, self-duality) and the proof are unchanged and still match figure_eight_self_dual_real_volume; Lean unchanged. Claim not widened."
       }
     ],
     "proof-statement-integrity": [

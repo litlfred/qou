@@ -19,11 +19,11 @@ A function taking only the values $0$ and $1$ is visibly not Conway's birthday, 
 
 The axiom asks for the average bound only when $x$ and $y$ have finite birthdays, because Conway's birthday violates it at $x = 0$, $y = \omega$: the number $\omega/2$ is born on day $\omega \cdot 2$ ([sign expansions](#thm:conway-gonshor-sign-expansion)). The function $\beta$ satisfies it for all $x$ and $y$, and for a reason that has nothing to do with averages: the right-hand side is at least $0 + 1 = 1$ whatever $x$ and $y$ are, and the left-hand side is at most $1$ because $\beta$ is bounded by $1$. The inequality is satisfied by slack alone. Under a bounded birthday the axiom constrains nothing.
 
-**What follows, and what does not**
+**Consequences and non-consequences**
 
-**What follows.** Any theorem proved *from these axioms alone* is also true of the model in which every nonzero element is born on day $1$. Such a theorem therefore says nothing specific about birthdays, whatever its statement appears to be about. This is a statement about the axioms, not about Conway's theory, which is untouched.
+**Consequences.** Any theorem proved *from these axioms alone* is also true of the model in which every nonzero element is born on day $1$. Such a theorem therefore says nothing specific about birthdays, whatever its statement appears to be about. This is a statement about the axioms, not about Conway's theory, which is untouched.
 
-**What does not follow.** The axioms are not *inconsistent*, and nothing here says the surreal material built on them is wrong. It says that material is weaker than its vocabulary suggests, and that the gap is invisible from inside.
+**Non-consequences.** The axioms are not *inconsistent*, and nothing here says the surreal material built on them is wrong. It says that material is weaker than its vocabulary suggests, and that the gap is invisible from inside.
 
 The practical consequence: the structure on $\mathbb{R}^*$ given by $\beta$ must **never** be treated as the intended one. Doing so would silently apply every theorem proved from these axioms to the hyperreals under a birthday that is not Conway's — turning a documented defect into a silent one.
 
