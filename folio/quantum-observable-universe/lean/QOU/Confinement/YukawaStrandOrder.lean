@@ -1,4 +1,6 @@
 import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -60,9 +62,93 @@ means the Higgs is. The vev slot of `Φ = (φ⁺, φ⁰)` is `d`, of `Φ̃ = (φ
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §VIII and §XIV (pivotal partial traces)
 -/
 
+set_option linter.unusedSimpArgs false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+
 namespace QOU.QuarkState.YukawaStrandOrder
 
-open Matrix
+open Finset
+
+/-! ## Operators from kernels
+
+A coordinate kernel `M : m → n → R` gives the operator `kop M : (n → R) →ₗ[R] (m → R)`;
+`ent X i j` reads an entry back.  -/
+
+section Kernel
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type*} [CommRing R]
+variable {m n p m' n' : Type*} [Fintype n] [Fintype p] [Fintype n']
+
+/-- The operator with kernel `M`: `(kop M v) a = Σ_b M a b · v b`. -/
+def kop (M : m → n → R) : (n → R) →ₗ[R] (m → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+theorem kop_apply (M : m → n → R) (v : n → R) (a : m) : kop M v a = ∑ b, M a b * v b := by
+  simp [kop, LinearMap.sum_apply]
+
+variable [DecidableEq n] [DecidableEq p] [DecidableEq n']
+
+/-- The `(i, j)` entry of an operator on coordinate spaces: the `i`-th coordinate of `X eⱼ`. -/
+def ent (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) : R := X (Pi.single j 1) i
+
+theorem ent_kop (M : m → n → R) (i : m) (j : n) : ent (kop M) i j = M i j := by
+  simp [ent, kop_apply, Pi.single_apply]
+
+theorem single_eq_smul (k : n) (c : R) :
+    (Pi.single k c : n → R) = c • (Pi.single k (1 : R) : n → R) := by
+  ext i; simp [Pi.single_apply]
+
+/-- Every operator is the operator of its entries. -/
+theorem apply_eq_sum (X : (n → R) →ₗ[R] (m → R)) (v : n → R) (i : m) :
+    X v i = ∑ k, ent X i k * v k := by
+  conv_lhs => rw [← Finset.univ_sum_single v, map_sum]
+  rw [Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [single_eq_smul, LinearMap.map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ent]
+
+/-- Two operators with the same entries are equal. -/
+theorem ext_ent {X Y : (n → R) →ₗ[R] (m → R)} (h : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  LinearMap.ext fun v => funext fun i => by rw [apply_eq_sum, apply_eq_sum]; simp only [h]
+
+theorem ent_comp (X : (n → R) →ₗ[R] (m → R)) (Y : (p → R) →ₗ[R] (n → R)) (i : m) (j : p) :
+    ent (X ∘ₗ Y) i j = ∑ k, ent X i k * ent Y k j := by
+  rw [ent, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+theorem ent_add (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X + Y) i j = ent X i j + ent Y i j := rfl
+
+theorem ent_sub (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X - Y) i j = ent X i j - ent Y i j := rfl
+
+theorem ent_neg (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (-X) i j = -ent X i j := rfl
+
+theorem ent_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (c • X) i j = c * ent X i j := rfl
+
+theorem ent_zero (i : m) (j : n) : ent (0 : (n → R) →ₗ[R] (m → R)) i j = 0 := rfl
+
+theorem ent_one (i j : n) : ent (1 : Module.End R (n → R)) i j = if i = j then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
+    ent (X * Y) i j = ∑ k, ent X i k * ent Y k j :=
+  ent_comp X Y i j
+
+/-- The trace is the sum of the diagonal entries. -/
+theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ i, ent X i i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R n), LinearMap.toMatrix_eq_toMatrix']
+  change ∑ i, LinearMap.toMatrix' X i i = _
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
+    funext j; simp [Pi.single_apply]
+  rw [LinearMap.toMatrix'_apply, ent, hs]
+
+end Kernel
+
 
 variable {K : Type*} [CommRing K]
 
@@ -83,22 +169,22 @@ theorem inv_qTwo {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
 /-- The Jimbo crossing on `V ⊗ V`. -/
-noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - ri q, 0; 0, 0, 0, q]
+noncomputable def Rc (q : K) : Module.End K (Fin 4 → K) :=
+  kop ![![q, 0, 0, 0], ![0, 0, 1, 0], ![0, 1, q - ri q, 0], ![0, 0, 0, q]]
 
 /-- The swap of the two tensor factors. -/
-def swap : Matrix (Fin 4) (Fin 4) K := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
+def swap : Module.End K (Fin 4 → K) := kop ![![1, 0, 0, 0], ![0, 0, 1, 0], ![0, 1, 0, 0], ![0, 0, 0, 1]]
 
 /-- Charge conjugation `u ↔ d` on both strands. -/
-def Cc : Matrix (Fin 4) (Fin 4) K := !![0, 0, 0, 1; 0, 0, 1, 0; 0, 1, 0, 0; 1, 0, 0, 0]
+def Cc : Module.End K (Fin 4 → K) := kop ![![0, 0, 0, 1], ![0, 0, 1, 0], ![0, 1, 0, 0], ![1, 0, 0, 0]]
 
 /-- Right-line projector `P_R = [2]⁻¹(q − Ř)` of the corpus crossing. -/
-noncomputable def PR (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  ri (q + ri q) • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q)
+noncomputable def PR (q : K) : Module.End K (Fin 4 → K) :=
+  ri (q + ri q) • (q • (1 : Module.End K (Fin 4 → K)) - Rc q)
 
 /-- Right-line projector of the strand-flipped crossing `P·Ř·P`. -/
-noncomputable def PRflip (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  ri (q + ri q) • (q • (1 : Matrix (Fin 4) (Fin 4) K) - swap * Rc q * swap)
+noncomputable def PRflip (q : K) : Module.End K (Fin 4 → K) :=
+  ri (q + ri q) • (q • (1 : Module.End K (Fin 4 → K)) - swap * Rc q * swap)
 
 /-- The singlet of the corpus crossing, `q·ud − du`. -/
 def sing (q : K) : Fin 4 → K := ![0, q, -1, 0]
@@ -107,12 +193,12 @@ def sing (q : K) : Fin 4 → K := ![0, q, -1, 0]
 def singFlip (q : K) : Fin 4 → K := ![0, -1, q, 0]
 
 local macro "mat4" : tactic =>
-  `(tactic| (ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try ring)))
+  `(tactic| (refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, ent_sub, ent_one, Fin.sum_univ_four] <;> (try ring)))
 
 /-! ## 1. Charge conjugation relates the two orders -/
 
-theorem Cc_sq : (Cc : Matrix (Fin 4) (Fin 4) K) * Cc = 1 := by
+theorem Cc_sq : (Cc : Module.End K (Fin 4 → K)) * Cc = 1 := by
   simp only [Cc]; mat4
 
 /-- **`C·Ř·C = P·Ř·P`.** -/
@@ -121,28 +207,28 @@ theorem Cc_Rc_Cc (q : K) : Cc * Rc q * Cc = swap * Rc q * swap := by
 
 /-- The other order's singlet projector is the charge conjugate of this one. -/
 theorem PRflip_eq_conj (q : K) : PRflip q = Cc * PR q * Cc := by
-  have h1 : (Cc : Matrix (Fin 4) (Fin 4) K) * Cc = 1 := Cc_sq
-  rw [PRflip, PR, ← Cc_Rc_Cc, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.sub_mul,
-    Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, h1]
+  have h1 : (Cc : Module.End K (Fin 4 → K)) * Cc = 1 := Cc_sq
+  rw [PRflip, PR, ← Cc_Rc_Cc, mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul,
+    mul_smul_comm, smul_mul_assoc, mul_one, h1]
 
 /-- The flipped crossing has the flipped singlet as its `−q⁻¹` line. -/
 theorem flip_mulVec_singFlip (q : K) (hq : IsUnit q) :
-    (swap * Rc q * swap) *ᵥ singFlip q = (-ri q) • singFlip q := by
+    (swap * Rc q * swap : Module.End K (Fin 4 → K)) (singFlip q) = (-ri q) • singFlip q := by
   have e := Ring.mul_inverse_cancel q hq
   ext i; fin_cases i <;>
-    simp [swap, Rc, singFlip, mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply]
+    simp [swap, Rc, singFlip, Module.End.mul_apply, kop_apply, Fin.sum_univ_four]
   · linear_combination (-1) * e
 
 /-- **The two orders swap the vev entries.** Corpus order: `ud ↦ q²/(q²+1)`, `du ↦ 1/(q²+1)`;
 flipped order: the reverse. -/
 theorem PRflip_diag (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    PR q 1 1 = q ^ 2 * ri (q ^ 2 + 1) ∧ PR q 2 2 = 1 * ri (q ^ 2 + 1) ∧
-      PRflip q 1 1 = 1 * ri (q ^ 2 + 1) ∧ PRflip q 2 2 = q ^ 2 * ri (q ^ 2 + 1) := by
+    ent (PR q) 1 1 = q ^ 2 * ri (q ^ 2 + 1) ∧ ent (PR q) 2 2 = 1 * ri (q ^ 2 + 1) ∧
+      ent (PRflip q) 1 1 = 1 * ri (q ^ 2 + 1) ∧ ent (PRflip q) 2 2 = q ^ 2 * ri (q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi := inv_qTwo hq h2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp [PR, PRflip, Rc, swap, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_four, hi]
+    simp [PR, PRflip, Rc, swap, ent_smul, ent_sub, ent_one, ent_mul, ent_kop, Fin.sum_univ_four, hi]
   · ring
   · linear_combination ((ri (q ^ 2 + 1))) * e
   · linear_combination ((ri (q ^ 2 + 1))) * e
@@ -163,14 +249,14 @@ theorem entry_bar (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
 
 /-- **The weak insertion `−h·(1 − P_R)` kills the singlet in both orders.** -/
 theorem weak_kills_singlet_both (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    (-(q - ri q)) • (1 - PR q) *ᵥ sing q = 0 ∧
-      (-(q - ri q)) • (1 - PRflip q) *ᵥ singFlip q = 0 := by
+    ((-(q - ri q)) • (1 - PR q)) (sing q) = 0 ∧
+      ((-(q - ri q)) • (1 - PRflip q)) (singFlip q) = 0 := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi := inv_qTwo hq h2
   constructor <;> (ext i; fin_cases i <;>
-    simp [PR, PRflip, Rc, swap, sing, singFlip, mulVec, dotProduct, Fin.sum_univ_four,
-      Matrix.one_apply, Matrix.sub_apply, Matrix.mul_apply, hi])
+    simp [PR, PRflip, Rc, swap, sing, singFlip, apply_eq_sum, ent_smul, ent_sub, ent_one,
+      ent_mul, ent_kop, Fin.sum_univ_four, hi])
   all_goals first
     | linear_combination (norm := ring1) (ri q - q) * ri (q ^ 2 + 1) * e + (ri q - q) * e2
     | linear_combination (norm := ring1) (q - ri q) * ri (q ^ 2 + 1) * e + (q - ri q) * e2
@@ -182,33 +268,33 @@ theorem weak_kills_singlet_both (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)
 
 /-- Right partial trace with weight `diag(a, b)` on the second (Higgs) strand:
 `(id ⊗ tr)((1 ⊗ diag(a, b))·M)`. Index `(i, s) ↦ 2i + s`. -/
-def ptrR (M : Matrix (Fin 4) (Fin 4) K) (a b : K) : Matrix (Fin 2) (Fin 2) K :=
-  fun i j => a * M ⟨2 * i.val, by omega⟩ ⟨2 * j.val, by omega⟩ +
-    b * M ⟨2 * i.val + 1, by omega⟩ ⟨2 * j.val + 1, by omega⟩
+def ptrR (M : Module.End K (Fin 4 → K)) (a b : K) : Module.End K (Fin 2 → K) :=
+  kop fun i j => a * ent M ⟨2 * i.val, by omega⟩ ⟨2 * j.val, by omega⟩ +
+    b * ent M ⟨2 * i.val + 1, by omega⟩ ⟨2 * j.val + 1, by omega⟩
 
 /-- Left partial trace with weight `diag(a, b)` on the first (Higgs) strand. Index
 `(s, i) ↦ 2s + i`. -/
-def ptrL (M : Matrix (Fin 4) (Fin 4) K) (a b : K) : Matrix (Fin 2) (Fin 2) K :=
-  fun i j => a * M ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ +
-    b * M ⟨2 + i.val, by omega⟩ ⟨2 + j.val, by omega⟩
+def ptrL (M : Module.End K (Fin 4 → K)) (a b : K) : Module.End K (Fin 2 → K) :=
+  kop fun i j => a * ent M ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ +
+    b * ent M ⟨2 + i.val, by omega⟩ ⟨2 + j.val, by omega⟩
 
 /-- **Matter-left reduction:** `diag(b·q²/(q²+1), a/(q²+1))`. -/
 theorem ptrR_PR (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    ptrR (PR q) a b = !![b * q ^ 2 * ri (q ^ 2 + 1), 0; 0, a * ri (q ^ 2 + 1)] := by
+    ptrR (PR q) a b = kop ![![b * q ^ 2 * ri (q ^ 2 + 1), 0], ![0, a * ri (q ^ 2 + 1)]] := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi := inv_qTwo hq h2
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrR, PR, Rc, Matrix.one_apply, hi]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [ptrR, PR, Rc, ent_kop, ent_smul, ent_sub, ent_one, hi]
   · ring
   · linear_combination ((ri (q ^ 2 + 1))*a) * e
 
 /-- **The reduction is a scalar (flavour-blind module map) iff `a = q²·b`.** -/
 theorem ptrR_scalar_iff (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    ptrR (PR q) a b 0 0 = ptrR (PR q) a b 1 1 ↔ a = q ^ 2 * b := by
+    ent (ptrR (PR q) a b) 0 0 = ent (ptrR (PR q) a b) 1 1 ↔ a = q ^ 2 * b := by
   rw [ptrR_PR q a b hq h2]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons]
+  rw [ent_kop, ent_kop]
+  change b * q ^ 2 * ri (q ^ 2 + 1) = a * ri (q ^ 2 + 1) ↔ _
   have e2 := Ring.mul_inverse_cancel _ h2
   constructor
   · intro h; linear_combination (-(q ^ 2 + 1)) * h + (b * q ^ 2 - a) * e2
@@ -216,21 +302,21 @@ theorem ptrR_scalar_iff (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
 
 /-- **With the bare pivot `K = diag(q, q⁻¹)` the matter-left reduction is `[2]⁻¹·1`.** -/
 theorem ptrR_PR_K (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    ptrR (PR q) q (ri q) = ri (q + ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrR (PR q) q (ri q) = ri (q + ri q) • (1 : Module.End K (Fin 2 → K)) := by
   rw [ptrR_PR q q (ri q) hq h2, inv_qTwo hq h2]
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [ent_kop, ent_smul, ent_one]
   · linear_combination (q*(ri (q ^ 2 + 1))) * e
 
 /-- **Higgs-left: the left trace with `K⁻¹ = diag(q⁻¹, q)` on the Higgs strand is `[2]⁻¹·1`.**
 In this order the corpus crossing acts on Higgs ⊗ matter, so its projector is `PR q`. -/
 theorem ptrL_PR_Kinv (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    ptrL (PR q) (ri q) q = ri (q + ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrL (PR q) (ri q) q = ri (q + ri q) • (1 : Module.End K (Fin 2 → K)) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi := inv_qTwo hq h2
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrL, PR, Rc, Matrix.one_apply, hi]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [ptrL, PR, Rc, ent_kop, ent_smul, ent_sub, ent_one, hi]
   all_goals first
     | linear_combination (norm := ring1) (ri q - q) * ri (q ^ 2 + 1) * e + (ri q - q) * e2
     | linear_combination (norm := ring1) (q - ri q) * ri (q ^ 2 + 1) * e + (q - ri q) * e2
@@ -245,9 +331,9 @@ owner-ruled weight `1` (`tr e_H = 1`) returns the plain entries: `Φ` (vev `d`) 
 `u` slot `q²/(q²+1)`, `Φ̃` (vev `u`) gives the matter `d` slot `1/(q²+1)`; they differ unless
 `q² = 1`. -/
 theorem vev_restricted_entries (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
-    ptrR (PR q) 0 1 0 0 = q ^ 2 * ri (q ^ 2 + 1) ∧ ptrR (PR q) 1 0 1 1 = 1 * ri (q ^ 2 + 1) := by
+    ent (ptrR (PR q) 0 1) 0 0 = q ^ 2 * ri (q ^ 2 + 1) ∧ ent (ptrR (PR q) 1 0) 1 1 = 1 * ri (q ^ 2 + 1) := by
   rw [ptrR_PR q 0 1 hq h2, ptrR_PR q 1 0 hq h2]
-  simp
+  simp [ent_kop]
 
 /-! ## 4. The split under each strength rule -/
 

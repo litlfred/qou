@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 23087,
-  "literal": 1659
+  "type": 23033,
+  "literal": 1654
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1637,14 +1637,6 @@
   "lean/QOU/Confinement/ThreeStrandLadderCharacter.lean": {
    "type": 8,
    "literal": 5
-  },
-  "lean/QOU/Confinement/YukawaStrandOrder.lean": {
-   "type": 35,
-   "literal": 4
-  },
-  "lean/QOU/Confinement/YukawaTypeStrength.lean": {
-   "type": 19,
-   "literal": 1
   },
   "lean/QOU/Confinement/YukawaVacuumPairing.lean": {
    "type": 26,
