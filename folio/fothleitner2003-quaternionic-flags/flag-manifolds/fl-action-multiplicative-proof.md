@@ -14,4 +14,4 @@ $$
 $$
 This is the multiplicativity identity of Definition 5.2 for the action, with respect to $\kappa\oplus\aleph$. $\square$
 
-Lean: `FothLeitner2003.prop_5_4` proves this identity in the abstract setting of [Lemma 5.3](#lem:fl-kappa-multiplicative). Only the descent part of [Proposition 5.1](#prop:fl-bruhat-quatrisson-flag) is used, and it holds for every $n$. For $n\ge3$ the field $\aleph$ is not quatrisson (erratum E5.4), so Definition 5.2 is read for a $4$-vector field without that condition. The Lean statement assumes the two equations for $\beta_g$ and $\beta_y$, and that $\aleph(p(h))=p_*\kappa(h)$.
+Lean: `FothLeitner2003.QuatrissonAction.prop_5_4_sp` proves this for every $n$, with the derivatives of the translations and of the action. The descent of $\kappa$ is part of the statement: $\kappa$ vanishes on $\Sigma$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$, so $p_*\kappa(h)$ depends only on $p(h)$. For $n\ge3$ the field $\aleph$ is not quatrisson (erratum E5.4), so Definition 5.2 is read for a $4$-vector field without that condition.

@@ -2,10 +2,28 @@ The fact that $\kappa$ is a quatrisson structure on $\mathrm{Sp}(2)$ is nothing 
 
 > **Erratum E4.3** *(settled by the author, 2026-12-22)*. The proposition holds, but the first reason does not: $\dim\mathrm{Sp}(2)=10$, so $\bigwedge^7\chi(\mathrm{Sp}(2))\ne0$. The proof below replaces it.
 
-**Proof (this edition, erratum E4.3).** Invariant multivector fields on a Lie group satisfy $[P^L,Q^L]=[P,Q]^L$, $[P^R,Q^R]=-[P,Q]^R$ and $[P^L,Q^R]=0$, where the bracket on the right is the Schouten bracket of $\bigwedge\mathfrak{sp}_2$. So $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$, and it is enough to see that $[\Lambda,\Lambda]=0$.
+**Proof (this edition, erratum E4.3).** For $X\in\mathfrak{sp}_2$ let $X^L(g)=L_{g*}X$ and $X^R(g)=R_{g*}X$ be the left- and right-invariant fields.
 
-Write $\Lambda=x_0\wedge x_1\wedge x_2\wedge x_3$. By the Leibniz rule $[\Lambda,\Lambda]$ is a sum of terms $\pm[x_i,x_j]\wedge\hat x_i\wedge\hat x_j$, where $\hat x_i$ is the product of the three factors other than $x_i$. The product $\hat x_i\wedge\hat x_j$ has six factors taken from four vectors, so two of them are equal and it is $0$.
+*Brackets of invariant fields.* We need
+$$
+[X^L,Y^L]=[X,Y]^L,\qquad [X^R,Y^R]=-[X,Y]^R,\qquad [X^L,Y^R]=0 .
+$$
+The first is the definition of the bracket of $\mathfrak{sp}_2$, together with the fact that left translations preserve brackets. For the second, let $\iota(g)=g^{-1}$. Since $\iota\circ R_g=L_{g^{-1}}\circ\iota$ and $\iota_*=-1$ on $\mathfrak{sp}_2$, the diffeomorphism $\iota$ takes $X^L$ to $-X^R$, so it takes the first identity to the second. For the third, fix $g$ and let $f$ be a smooth function near $g$. Put $F(a,b)=f(agb)$ for $a,b$ near $1$. Then $Y^Rf$ is the derivative of $F$ in $a$ along $Y$, and $X^Lf$ is its derivative in $b$ along $X$. So $X^LY^Rf$ and $Y^RX^Lf$ at $g$ are the two mixed second derivatives of $F$ at $(1,1)$, and these are equal.
 
-For the descent, let $\sigma=\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$. Hence $\kappa$ is invariant under left and right translation by $\Sigma$. Invariance on the left makes it descend to $\aleph$ on $\Sigma\backslash\mathrm{Sp}(2)$; invariance on the right makes $\aleph$ invariant under $\Sigma$. Since $\kappa$ projects to $\aleph$, $[\kappa,\kappa]=0$ projects to $[\aleph,\aleph]=0$. $\square$
+*Multivector fields.* Extend $X\mapsto X^L$ and $X\mapsto X^R$ to products, $P\mapsto P^L$ and $P\mapsto P^R$. The Schouten bracket is determined by its values on vectors and functions through the Leibniz rule, and constants have zero bracket with everything. So the three identities extend from vectors to products:
+$$
+[P^L,Q^L]=[P,Q]^L,\qquad [P^R,Q^R]=-[P,Q]^R,\qquad [P^L,Q^R]=0,
+$$
+where the bracket on the right is the Schouten bracket of $\bigwedge\mathfrak{sp}_2$. With $\kappa=\Lambda^L-\Lambda^R$ this gives $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$, and it is enough to see that $[\Lambda,\Lambda]=0$.
 
-Lean: `FothLeitner2003.BruhatQuatrisson.prop_4_1` proves this after translation to the identity, where $\kappa(g)$ is $\mathrm{Ad}_g\Lambda-\Lambda$ and $[\kappa,\kappa](g)$ is $\mathrm{Ad}_g[\Lambda,\Lambda]-[\Lambda,\Lambda]$. The brackets of invariant fields quoted at the start of the proof are not in Lean.
+*The bracket $[\Lambda,\Lambda]$.* Write $\Lambda=x_0\wedge x_1\wedge x_2\wedge x_3$. By the Leibniz rule $[\Lambda,\Lambda]$ is a sum of terms $\pm[x_i,x_j]\wedge\hat x_i\wedge\hat x_j$, where $\hat x_i$ is the product of the three factors other than $x_i$. The product $\hat x_i\wedge\hat x_j$ has six factors taken from four vectors, so two of them are equal and it is $0$.
+
+*The descent.* Let $\sigma=\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$, that is, $\kappa(\sigma)=0$. Let $p(h)=\Sigma h$. Since $\kappa(\sigma h)=L_{\sigma*}\kappa(h)+R_{h*}\kappa(\sigma)=L_{\sigma*}\kappa(h)$ and $p\circ L_\sigma=p$, the value $p_*\kappa(h)$ depends only on $p(h)$. This defines $\aleph(p(h))=p_*\kappa(h)$. In the same way $\kappa(h\sigma)=R_{\sigma*}\kappa(h)$, so $\aleph$ is invariant under $\Sigma$.
+
+*The field $\aleph$ is smooth.* Let $\gamma(X)$ be the vector field on $\mathbb{HP}^1$ whose value at $y$ is the derivative of $t\mapsto y\cdot\exp(tX)$ at $0$, and extend $\gamma$ to products. Then $p_*\Lambda^L(h)=\gamma(\Lambda)(p(h))$, and $p_*\Lambda^R(h)=\gamma(\mathrm{Ad}_{h^{-1}}\Lambda)(p(h))$. For a basis $b_i$ of $\bigwedge^4\mathfrak{sp}_2$ write $\mathrm{Ad}_{h^{-1}}\Lambda=\sum_if_i(h)\,b_i$. The functions $f_i$ are smooth, and they are functions of $p(h)$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$. So
+$$
+\aleph=\gamma(\Lambda)-\sum_if_i\,\gamma(b_i)
+$$
+is a smooth $4$-vector field. Its bracket $[\aleph,\aleph]$ is a $7$-vector field on a manifold of dimension $4$, so it is $0$. $\square$
+
+Lean: `FothLeitner2003.QuatrissonAction.prop_4_1_sp2` proves the proposition with these steps, for $\mathrm{Sp}(2)$ as a Lie group and a $4$-dimensional manifold on which it acts smoothly and transitively with stabiliser $\Sigma$. The formula $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (`br_kappaVF`).
