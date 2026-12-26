@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:44:34.112536+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:43:44.376592+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_all_63_unification_and_independence_identities_zero_defects",
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "f5-n34-n64-weinberg-volume-bulk",
   "scriptFile": "f5_n34_n64_weinberg_volume_bulk_probe.py",
   "scriptHash": "85794938e4d2",
@@ -91,7 +91,7 @@
         "N64",
         "F14"
       ],
-      "elapsed_sec_str": "0.824"
+      "elapsed_sec_str": "0.852"
     },
     "sympy_exact_unification_audit": {
       "identities_checked": 63,

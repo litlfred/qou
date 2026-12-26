@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:22:25.368986+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:38:45.520994+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 13,
   "computation": "jeans-collapse-virial-and-spherical-tophat-bridge",
   "scriptFile": "jeans_collapse_virial_and_spherical_tophat_probe.py",
   "scriptHash": "3a2f0e11d5ad",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:26:39.965077+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:41:39.228829+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -174,7 +174,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 20,
   "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
   "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
   "scriptHash": "b0cc881c1803",
@@ -225,7 +225,7 @@
     "qou_zero_fit_inputs_85dps": {
       "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "alpha_inv_FormC_from_18950": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
-      "S11_0_qou_1e25_MeV_b_from_18972": "3.94799415297843487887497861299"
+      "S11_0_qou_1e25_MeV_b_from_18972": "3.94796696123068096040390349593"
     },
     "pillar1_gamow_peaks_and_solar_rate_85dps": {
       "T_sun_core_K": "1.57e7",
@@ -236,8 +236,8 @@
         "Delta_E_0_keV": "6.627906148131938979576346708789605235404033234741009912238150782367653445148294796549",
         "tau": "13.49988734463316161958945157403303086766312449448686715838646904613385466009324290027",
         "nu_exponent": "3.833295781544387206529817191344343622554374831495622386128823015377951553364414300090",
-        "sigma_v_core_cm3_per_s": "1.41124936198932318918215162493e-43",
-        "tau_p_core_Gyr_at_np_3e25": "7.484641780897090094374808"
+        "sigma_v_core_cm3_per_s": "1.41123964203149596145114184361e-43",
+        "tau_p_core_Gyr_at_np_3e25": "7.484693331604918497862831"
       },
       "cno_14N_p_gamma": {
         "E_G_MeV": "45.08269134201468999585335123685258206597414796045303229277857169357056202018507048178",

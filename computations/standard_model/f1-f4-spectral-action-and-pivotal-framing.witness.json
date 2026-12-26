@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T14:42:53.683735+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:38:08.037437+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "woronowicz_pivotal_4x4_hecke_trace_and_partial_trace_exact",
@@ -131,7 +131,7 @@
     "work_dps": 115,
     "output_dps": 85,
     "flint_dps": 115,
-    "elapsed_ms": 678,
+    "elapsed_ms": 653,
     "max_rel_diff_flint_vs_mpmath": "8.45893671987943204e-115",
     "per_observable_rel_diff": {
       "z_Markov": "6.213460236e-116",
@@ -184,7 +184,7 @@
     "SM_top_crossing_in_MZ_M4C_sin2_window_lo": "0.22066616126049919367",
     "SM_top_crossing_in_MZ_M4C_sin2_window_hi": "0.26077021182058444560",
     "log10_MR_GeV": "10.841104830711907001",
-    "log10_MU_1110_GeV": "16.481496202404536338",
+    "log10_MU_1110_GeV": "16.480871569378891645",
     "four_scale_spectral_action_table": {
       "M_Z": {
         "scale_GeV": "91.056541818478059306",
@@ -226,7 +226,7 @@
         "ratio_lam0_over_quarter_top": "4.77750607009"
       },
       "M_U_1110": {
-        "scale_GeV": "30303737992151890.222",
+        "scale_GeV": "30260184342373096.032",
         "alpha2_inv": "45.72636630407670159399210424767728338627",
         "g2_sq": "0.2748167333217296809141419818648188535708",
         "lambda_CC_quarter_top_1_over_3": "0.02290139444347747340951183182206823779757",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:21:24.866416+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:36:50.994904+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_9_polynomial_defects_zero",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 16,
   "computation": "bbn-freezeout-deuterium-bottleneck-and-helium4-bridge",
   "scriptFile": "bbn_freezeout_deuterium_bottleneck_and_helium4_probe.py",
   "scriptHash": "1af78942b145",

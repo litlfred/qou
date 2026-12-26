@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T14:49:41.839292+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:46:08.166657+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 12,
   "computation": "qou-substrate-boundstate-qed-and-crossing-bridge",
   "scriptFile": "qou_substrate_boundstate_qed_and_crossing_bridge_probe.py",
   "scriptHash": "38641d4b9898",
@@ -102,7 +102,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
-      "elapsed_ms": 325
+      "elapsed_ms": 185
     },
     "symbolic_verification": {
       "p1_positronium_ratio_cleared": 0,

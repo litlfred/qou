@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T14:40:32.161154+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:37:36.529690+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "transcription_check_dgg_eq44",
@@ -22,7 +22,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 321,
+  "durationMs": 319,
   "computation": "sin2-thetaw-kappa-hat-dgg",
   "scriptFile": "sin2_thetaw_kappa_hat_dgg.py",
   "scriptHash": "b0a58dd9a0f0",
@@ -180,19 +180,19 @@
       },
       {
         "path": "heavy-quark-unification-rg.witness.json",
-        "sha256": "93386ea769676d7bf31d5880bfaa1f996b76efd0d0912c80a77046a78fa65df5",
-        "size_bytes": 254154,
-        "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
-        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-25T18:18:28.030787+00:00"
+        "sha256": "2230970f9f6a96f56697eae264953525fcd50c75d8773a56e01fa4d4fb333b7f",
+        "size_bytes": 254049,
+        "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+        "scriptCommitSha": "6d9dd3e0ae5cdb47bd432f0e662cf6cb806a93fc",
+        "computedAt": "2026-12-26T14:07:22.617198+00:00"
       },
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
-        "sha256": "9a756c934abb97c3beeec8e0790c342f48f95c0f22169d39601b626b3ce561ce",
+        "sha256": "8bc4505852d0a2b7a462c8c7e30890d6468a62d45f2a92eb6e63e4d80a2dd864",
         "size_bytes": 23771,
-        "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
-        "scriptCommitSha": "ba01481496793649dfa1df36ceb37ab05c386d8a",
-        "computedAt": "2026-12-26T14:40:11.990185+00:00"
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
+        "computedAt": "2026-12-26T16:37:34.475177+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",

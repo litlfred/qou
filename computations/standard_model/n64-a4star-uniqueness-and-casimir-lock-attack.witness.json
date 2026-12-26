@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:43:39.819346+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:41:03.782186+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "All 10 SymPy exact algebraic N64 attack identities have zero defect",
@@ -298,7 +298,7 @@
       "max_arb_ball_radius": "8.44703e-107",
       "max_algebraic_residual": "0"
     },
-    "elapsed_ms": 1110,
+    "elapsed_ms": 1088,
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "policy": "Owner Ruling #23: N64 4D lattice uniqueness and Casimir alpha=1 locks are pure Stage-T2 algebraic certificates evaluated at the CODATA 2022 proton-pin q_0 local ambient patch; no external experimental parameters enter any derivation.",

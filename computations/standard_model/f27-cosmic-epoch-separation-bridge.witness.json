@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:22:43.321579+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:38:08.734285+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_identities_zero_defects",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 11,
   "computation": "f27-cosmic-epoch-separation-bridge",
   "scriptFile": "f27_cosmic_epoch_separation_bridge_probe.py",
   "scriptHash": "6d4e0d42032a",

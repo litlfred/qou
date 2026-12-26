@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T15:11:29.479361+00:00",
-  "commitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
+  "computedAt": "2026-12-26T16:46:26.855328+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_11_polynomial_defects_zero",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 12,
   "computation": "cevns-and-solar-msw-resonance-bridge",
   "scriptFile": "cevns_and_solar_msw_resonance_probe.py",
   "scriptHash": "b7cde8996242",

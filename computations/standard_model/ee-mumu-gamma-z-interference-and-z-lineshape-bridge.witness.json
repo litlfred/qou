@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T14:49:42.942592+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:46:27.809911+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_all_6_stage_t2_identities_zero_defect",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 12,
   "computation": "ee-mumu-gamma-z-interference-and-z-lineshape-bridge",
   "scriptFile": "ee_mumu_gamma_z_interference_and_z_lineshape_probe.py",
   "scriptHash": "25677ab3698b",
@@ -124,7 +124,7 @@
     "max_flint_vs_mpmath_diff": "4.21588220397768809358302e-100",
     "max_chiral_sos_residual": "0",
     "rl_factorization_residual": "0e-96",
-    "elapsed_ms": 299
+    "elapsed_ms": 241
   },
   "sympy_stage_t2_defects": {
     "chiral_sos_F1_defect": "0",

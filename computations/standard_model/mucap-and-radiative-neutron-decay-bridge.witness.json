@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:26:31.514795+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:40:52.211369+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -15,7 +15,7 @@
     },
     {
       "name": "mucap_qou_full_zero_fit_LamS_within_1sigma_MuCap2013",
-      "computed": "712.868126",
+      "computed": "712.863232",
       "expected": "715.6",
       "passed": true,
       "tolerance": "7.4",
@@ -24,7 +24,7 @@
     },
     {
       "name": "mucap_qou_gP_PDG_gA_LamS_within_1sigma_MuCap2013",
-      "computed": "721.488863",
+      "computed": "721.483910",
       "expected": "715.6",
       "passed": true,
       "tolerance": "7.4",
@@ -213,52 +213,52 @@
       "E_nu_MeV": "99.1481588031",
       "Q2_GeV2": "0.00978797447261",
       "Q2_over_mmu2": "0.8767685635",
-      "Delta_RC_QOU_Weinberg_plus_outer": "0.028243936",
+      "Delta_RC_QOU_Weinberg_plus_outer": "0.028236878",
       "hyperfine_ratio_weak_invariance_diff": "[+/- 9.76e-112]",
       "arms": {
         "qou_full_zero_fit_CB_gP_q3_Stage3A": {
           "note": "100% zero-fit QOU: Cloudy Bag g_A=1.26562, #18958 g_P=8.1085, #18924 mu_p/mu_n, #18949 r_E^p/M_A, #18907 Weinberg ln3 + 0.35% outer RC",
           "Lam_S_tree_s_inv": "693.2869728",
-          "Lam_S_RC_s_inv_85dps": "712.8681255238759792612644540913260763397332233288867951221305016128169265077629764726",
-          "Lam_S_RC_short_s_inv": "712.868126",
-          "Lam_T_RC_short_s_inv": "11.998348",
+          "Lam_S_RC_s_inv_85dps": "712.8632323683628740600383410295851030144697119614298296128640885008586762637437776675",
+          "Lam_S_RC_short_s_inv": "712.863232",
+          "Lam_T_RC_short_s_inv": "11.998266",
           "hyperfine_ratio_LamS_over_LamT": "59.413856",
-          "dLamS_dgP_s_inv": "-15.431935",
-          "rel_err_pct_vs_MuCap_715p6": "-0.38176",
-          "pull_sigma_vs_MuCap_715p6_7p4": "-0.369172"
+          "dLamS_dgP_s_inv": "-15.431829",
+          "rel_err_pct_vs_MuCap_715p6": "-0.382444",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.369833"
         },
         "qou_full_zero_fit_CB_gP_m3_Stage3A": {
           "note": "100% zero-fit QOU: GT r_E^p=0.8376 fm + #18958 g_P(m3)=8.1237 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "693.2873557",
-          "Lam_S_RC_s_inv_85dps": "712.8685192648425142994665806891053221115558311182244242565327830128263447226782907677",
-          "Lam_S_RC_short_s_inv": "712.868519",
-          "Lam_T_RC_short_s_inv": "12.016583",
+          "Lam_S_RC_s_inv_85dps": "712.8636261066267552522427421873672704359095800011159151548007296722261929321101701059",
+          "Lam_S_RC_short_s_inv": "712.863626",
+          "Lam_T_RC_short_s_inv": "12.016500",
           "hyperfine_ratio_LamS_over_LamT": "59.323731",
-          "dLamS_dgP_s_inv": "-15.431939",
-          "rel_err_pct_vs_MuCap_715p6": "-0.381705",
-          "pull_sigma_vs_MuCap_715p6_7p4": "-0.369119"
+          "dLamS_dgP_s_inv": "-15.431833",
+          "rel_err_pct_vs_MuCap_715p6": "-0.382389",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.36978"
         },
         "qou_full_zero_fit_CB_gP_dGT_Stage3A": {
           "note": "100% zero-fit QOU: #18958 g_P(+dGT)=8.3812 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "689.2005635",
-          "Lam_S_RC_s_inv_85dps": "708.6662999714098332147426143189415156541790401516861690889264127402262474027351182106",
-          "Lam_S_RC_short_s_inv": "708.666300",
-          "Lam_T_RC_short_s_inv": "12.390228",
+          "Lam_S_RC_s_inv_85dps": "708.6614356573964823287505373963741982986502236949534010946052777268642565481657786635",
+          "Lam_S_RC_short_s_inv": "708.661436",
+          "Lam_T_RC_short_s_inv": "12.390143",
           "hyperfine_ratio_LamS_over_LamT": "57.195583",
-          "dLamS_dgP_s_inv": "-15.386388",
-          "rel_err_pct_vs_MuCap_715p6": "-0.968935",
-          "pull_sigma_vs_MuCap_715p6_7p4": "-0.936986"
+          "dLamS_dgP_s_inv": "-15.386282",
+          "rel_err_pct_vs_MuCap_715p6": "-0.969615",
+          "pull_sigma_vs_MuCap_715p6_7p4": "-0.937644"
         },
         "qou_gP_q3_PDG_gA_Stage3A": {
           "note": "QOU #18958 g_P=8.1085 + PDG 2024 g_A=1.2754 + QOU Stage 3A electroweak",
           "Lam_S_tree_s_inv": "701.6709144",
-          "Lam_S_RC_s_inv_85dps": "721.4888626271859822181342617865935213696188055133645927077984684375612990323948461017",
-          "Lam_S_RC_short_s_inv": "721.488863",
-          "Lam_T_RC_short_s_inv": "12.145384",
+          "Lam_S_RC_s_inv_85dps": "721.4839102985863358105034269057587359212008546092419171480041637938450394930593593361",
+          "Lam_S_RC_short_s_inv": "721.483910",
+          "Lam_T_RC_short_s_inv": "12.145300",
           "hyperfine_ratio_LamS_over_LamT": "59.404369",
-          "dLamS_dgP_s_inv": "-15.524964",
-          "rel_err_pct_vs_MuCap_715p6": "0.822927",
-          "pull_sigma_vs_MuCap_715p6_7p4": "0.795792"
+          "dLamS_dgP_s_inv": "-15.524858",
+          "rel_err_pct_vs_MuCap_715p6": "0.822235",
+          "pull_sigma_vs_MuCap_715p6_7p4": "0.795123"
         },
         "cms2007_PDG_benchmark": {
           "note": "CMS (2007, PRL 99, 032003) reference benchmark (g_A=1.2695, g_P=8.2, Delta_RC=2.80%)",
@@ -274,13 +274,13 @@
         "qou_gP_zero_pseudoscalar_ablation": {
           "note": "Ablation g_P = 0 demonstrating ~140 s^-1 pseudoscalar suppression",
           "Lam_S_tree_s_inv": "820.3195451",
-          "Lam_S_RC_s_inv_85dps": "843.4885975823008337612665525504066130769916330168300449212829524399889780018235350401",
-          "Lam_S_RC_short_s_inv": "843.488598",
-          "Lam_T_RC_short_s_inv": "6.0211185",
+          "Lam_S_RC_s_inv_85dps": "843.4828078426088421965156225094445116892589395298167363822464676204706896798097026753",
+          "Lam_S_RC_short_s_inv": "843.482808",
+          "Lam_T_RC_short_s_inv": "6.0210772",
           "hyperfine_ratio_LamS_over_LamT": "140.08836",
-          "dLamS_dgP_s_inv": "-16.786316",
-          "rel_err_pct_vs_MuCap_715p6": "17.8715",
-          "pull_sigma_vs_MuCap_715p6_7p4": "17.2822"
+          "dLamS_dgP_s_inv": "-16.786201",
+          "rel_err_pct_vs_MuCap_715p6": "17.8707",
+          "pull_sigma_vs_MuCap_715p6_7p4": "17.2815"
         }
       }
     },

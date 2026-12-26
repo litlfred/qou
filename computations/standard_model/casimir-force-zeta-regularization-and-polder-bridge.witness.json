@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:23:21.846966+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:36:53.459984+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_exact_zeta_casimir_boyer_pfa_thermal_and_polder_identities",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 10,
   "computation": "casimir-force-zeta-regularization-and-polder-bridge",
   "scriptFile": "casimir_force_zeta_regularization_and_polder_probe.py",
   "scriptHash": "1655229d58fd",

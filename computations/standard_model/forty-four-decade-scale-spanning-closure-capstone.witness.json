@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:57:27.607533+00:00",
-  "commitSha": "f621a6b2c32deefa4c89f09a8b266608bb9df506",
+  "computedAt": "2026-12-26T16:38:28.050191+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
@@ -107,7 +107,7 @@
     "regimes_covered": 8,
     "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 331,
+    "upstream_certified_assertions_total": 330,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -201,8 +201,8 @@
         "path": "computations/standard_model/sirlin-delta-r-veltman-top-screening-and-mw-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 8,
-        "assertions_total": 8,
+        "assertions_passed": 7,
+        "assertions_total": 7,
         "sha_present": true,
         "ok": true
       },

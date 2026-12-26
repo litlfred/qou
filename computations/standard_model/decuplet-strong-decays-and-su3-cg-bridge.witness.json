@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T14:42:49.505624+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:36:57.104943+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "stage_t2_symbolic_su3_cg_and_algebra_zero_defects",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 10,
   "computation": "decuplet-strong-decays-and-su3-cg-bridge",
   "scriptFile": "decuplet_strong_decays_and_su3_cg_bridge_probe.py",
   "scriptHash": "bb3ac0e021a7",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:19:50.504245+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:38:55.714434+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -176,8 +176,8 @@
     "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
     "g_A_cloudy_bag_borromean_m3": "1.26562077927554",
     "kappa_V_cloudy_bag_2body": "3.73948196",
-    "M_R_custodial_1110_GeV": "46286370637.021054941647909170210476",
-    "M_W_2L_qou_GeV": "80.355161799285167991726373382484398",
+    "M_R_custodial_1110_GeV": "46219846158.200047224031069729201371",
+    "M_W_2L_qou_GeV": "80.23967239742224331597797875564439",
     "tau_n_Pathway_A1_s": "878.260807635906",
     "fitted_parameters": 0,
     "selected": "none"
@@ -387,10 +387,10 @@
     "fierz_and_custodial_WR_suppression": {
       "b_BSM_zero_scalar_tensor": "0",
       "b_SM_recoil_qou_CB": "-0.0013685827",
-      "M_W_2L_qou_GeV": "80.3551618",
-      "M_R_custodial_1110_GeV": "46286370637.0",
+      "M_W_2L_qou_GeV": "80.2396724",
+      "M_R_custodial_1110_GeV": "46219846158.2",
       "delta_LR_MW_over_MR_sq": "3.013847703e-18",
-      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083277975261041103252702605421546467488665419136775298523335771789869758407695454912e-36",
+      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083277975261041036028036366827933604466032536052717601614903799195124277229423474011e-36",
       "delta_LR_sq_MW_over_MR_pow4_short": "9.083277975e-36",
       "delta_A0_from_WR": "2.103957672e-36",
       "delta_B0_from_WR": "-1.794577304e-35",

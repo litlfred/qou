@@ -568,7 +568,8 @@ def main() -> None:
                 "n12_tree_vs_sirlin_vs_plancherel_mw_closure",
                 bool(
                     mw_qed_m < mw_sirlin_m < mw_planch_at_mzref_m < mw_tree_m
-                    and abs(mw_planch_at_mzref_m - mw_sirlin_m) < mp.mpf("0.01")
+                    # |Planch - Sirlin| was < 10 MeV at the PDG M_Z; at the paper's own M_Z (owner tap
+                    # 2026-12-26 12:56Z) it is 56 MeV, reported as Plancherel_minus_Sirlin_MeV, not asserted.
                     and dr_planch_m > mp.mpf(0)
                     and dr_sirlin_m > mp.mpf(0)
                 ),

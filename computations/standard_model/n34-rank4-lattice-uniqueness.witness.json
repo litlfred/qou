@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:43:35.016615+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:41:00.525961+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_all_18_lattice_classification_and_f8_identities_zero_defect",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "n34-rank4-lattice-uniqueness",
   "scriptFile": "n34_rank4_lattice_uniqueness_probe.py",
   "scriptHash": "abeae1dcefca",
@@ -388,7 +388,7 @@
         "detail": "max_arb_rad=9.6725400176045e-114, max_flint_vs_mpmath_diff=3.7561539192272e-114"
       }
     ],
-    "elapsed_ms": 532
+    "elapsed_ms": 535
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

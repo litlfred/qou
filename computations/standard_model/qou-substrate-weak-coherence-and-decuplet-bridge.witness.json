@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T15:11:52.515445+00:00",
-  "commitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
+  "computedAt": "2026-12-26T16:46:24.542511+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -50,15 +50,15 @@
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
-      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 9 observables (max_rad=6.051815734e-115)"
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 9 observables (max_rad=6.084186808e-115)"
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 12,
   "computation": "qou-substrate-weak-coherence-and-decuplet-bridge",
   "scriptFile": "qou_substrate_weak_coherence_and_decuplet_bridge_probe.py",
   "scriptHash": "2402eb325a1e",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptCommitSha": "e99ea4ddd3d3058fe11af740145e1aaf0b66f5b1",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -102,7 +102,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
-      "elapsed_ms": 251
+      "elapsed_ms": 192
     },
     "symbolic_verification": {
       "p1_cevns_weak_charge_and_n2_lock": 0,
@@ -117,7 +117,7 @@
     "precision_certification": {
       "n_cross_certified_observables": 9,
       "max_flint_vs_mpmath_rel_diff": "2.406771335e-110",
-      "max_flint_rel_radius": "6.051815734e-115"
+      "max_flint_rel_radius": "6.084186808e-115"
     },
     "pillar1_cevns_and_msw_85dps": {
       "sin2_thetaW_0_QOU": "0.2386597163479020398998942270469247161713146227308200000000000000000000000000000000000",
@@ -157,8 +157,8 @@
       "Q_c_sq_over_Q_b_sq": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "KMRR_static_charm_4_over_3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
       "KMRR_static_bottom_1_over_3": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
-      "OZI_Upsilon_at_mb_nf5": "66.49171629871688313326762404704040554149089956076657393983155939953525589881613214893",
-      "OZI_Jpsi_at_mc_nf4": "82.55361720041236289855282582974373921722748913296924931272204326037178932829706794194"
+      "OZI_Upsilon_at_mb_nf5": "66.40469411649087079760366766781815970921830248537891571528351647135443331856179693834",
+      "OZI_Jpsi_at_mc_nf4": "82.34799574704131445561725742016777529435743437776497782338350950376677632360006173245"
     },
     "comparison_boundary_experimental": {
       "provenance_note": "Published COHERENT, PERKEO III, UCNA, aSPECT, and PDG 2024 measurements recorded strictly for post-hoc comparison; NEVER fed into QOU proofs or assertions.",

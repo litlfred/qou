@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:57:26.144191+00:00",
-  "commitSha": "f621a6b2c32deefa4c89f09a8b266608bb9df506",
+  "computedAt": "2026-12-26T16:36:58.402566+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "all_6_upstream_witnesses_verified",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 10,
   "computation": "dirac-large-numbers-eddington-and-dicke-bridge",
   "scriptFile": "dirac_large_numbers_eddington_and_dicke_probe.py",
   "scriptHash": "95239e2d3618",

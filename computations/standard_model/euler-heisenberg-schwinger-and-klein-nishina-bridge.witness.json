@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:23:23.039329+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T16:37:06.027550+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_exact_euler_heisenberg_klein_nishina_and_bw_all_identities",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "euler-heisenberg-schwinger-and-klein-nishina-bridge",
   "scriptFile": "euler_heisenberg_schwinger_and_klein_nishina_probe.py",
   "scriptHash": "48024e86cd71",

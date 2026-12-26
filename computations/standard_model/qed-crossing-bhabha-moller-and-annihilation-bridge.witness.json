@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T14:49:45.820850+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:41:30.695689+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "qed-crossing-bhabha-moller-and-annihilation-bridge",
   "scriptFile": "qed_crossing_bhabha_moller_and_annihilation_probe.py",
   "scriptHash": "a76283bd3a9a",
@@ -126,7 +126,7 @@
     "max_crossing_ratio_rel_residual": "0",
     "max_90deg_ratio_residual": "0",
     "max_detailed_balance_rel_residual": "0e-107",
-    "elapsed_ms": 293
+    "elapsed_ms": 268
   },
   "sympy_stage_t2_defects": {
     "bhabha_moller_su_crossing_defect": "0",

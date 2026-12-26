@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:45:14.753200+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:43:04.727012+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "ias_8_of_8_positive_nsa_a39_gt_a41_inversion_and_emso_stagger",
@@ -961,7 +961,7 @@
       "mpmath_vs_flint_helm_48Ca_diff_fm_inv3": "4.38715155956e-86",
       "mpmath_vs_flint_theta_rw_diff_MeV2": "1.20093003234e-82",
       "mpmath_vs_flint_G_CSB_diff_MeV_fm3": "2.65136203805e-85",
-      "elapsed_ms": 28
+      "elapsed_ms": 32
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

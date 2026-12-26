@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T14:42:47.109407+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:36:52.537560+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_11_polynomial_defects_zero",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "blackbody-stefan-boltzmann-wien-and-cmb-bridge",
   "scriptFile": "blackbody_stefan_boltzmann_wien_and_cmb_probe.py",
   "scriptHash": "5b65fe383aaa",

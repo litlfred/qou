@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:47:21.442065+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T16:43:39.697358+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "lean_stage_t2_ring_identities_zero_resid",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "lambda-hypernuclei-and-hyperon-puzzle",
   "scriptFile": "lambda_hypernuclei_and_hyperon_puzzle_probe.py",
   "scriptHash": "c91c79bb1190",
@@ -121,7 +121,7 @@
     "eos_dps": 35,
     "spec_dps": 35,
     "output_dps": 85,
-    "duration_ms": 35365,
+    "duration_ms": 34415,
     "engine_version": "python-flint 0.9.0 + mpmath 1.4.1",
     "lean_module": "QOU.Nuclear.LambdaHypernucleiAndHyperonPuzzle"
   },
