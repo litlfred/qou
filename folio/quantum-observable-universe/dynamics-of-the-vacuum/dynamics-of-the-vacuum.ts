@@ -93,6 +93,7 @@ export default chapter({
         "quantum-plane-invariant-form",
         "quantum-plane-invariant-form-proof",
         "wz-laplacian-is-casimir",
+        "q-laplacian-heat-dimension",
       ],
     }),
 
