@@ -184,8 +184,8 @@
    "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over [CommRing R] with q * qi = 1. bidoublet_minus_singlet converts between the two forms of the dimension [3], (q + qi)^2 - 1 and q^2 + 1 + qi^2. Written in delta = q + qi both sides are the same expression and nothing is left to state."
   },
   "QOU/EightfoldWay/UqSl3ConcreteInstance.lean": {
-   "gratuitous_post_tau_fibre": 8,
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the endomorphism rings Module.End R (iota -> R) of the weight spaces carry the elementary units and partial traces that are the statement.",
+   "gratuitous_post_tau_fibre": 11,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the endomorphism rings Module.End R (iota -> R) of the weight spaces carry the elementary units and partial traces that are the statement. Count raised 2026-12-26 for colour_ribbon_twist, which bundles the same endomorphisms.",
    "pr": "qou-aq30 first half"
   },
   "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
