@@ -21,7 +21,8 @@ theorem abs_logSinc_deriv2_le {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
   have hxpi : x < π := lt_of_le_of_lt hx1 (by linarith [Real.two_le_pi])
   have hsin : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi hx hxpi
   have hlt : Real.sin x < x := Real.sin_lt hx
-  have hcube : x - x ^ 3 / 4 < Real.sin x := Real.sin_gt_sub_cube hx hx1
+  have hcube : x - x ^ 3 / 4 < Real.sin x :=
+    lt_of_le_of_lt (by nlinarith [pow_pos hx 3]) (Real.sin_gt_sub_cube hx)
   have hx3 : x ^ 3 ≤ x := by
     nlinarith [mul_nonneg hx.le (by nlinarith : (0 : ℝ) ≤ 1 - x ^ 2)]
   have hlb : 3 * x / 4 ≤ Real.sin x := by linarith
