@@ -110,7 +110,7 @@ theorem wedgeBasisProd_apply [Fintype ι] [Fintype κ] (b : Module.Basis ι R M)
     congr 1
     ext x
     simp only [Finset.sumEquiv, l, r]
-    rcases x with x | x <;> simp [Finset.mem_disjSum] <;> rfl
+    rcases x with x | x <;> simp [Finset.mem_disjSum, Equiv.finsetCongr_symm, Equiv.finsetCongr_apply, Finset.mem_map_equiv] <;> rfl
   have h2 : ∀ s ∈ S.map l.toEmbedding, ∀ t ∈ T.map r.toEmbedding, s < t := by
     intro s hs t ht
     obtain ⟨a, _, rfl⟩ := Finset.mem_map.1 hs

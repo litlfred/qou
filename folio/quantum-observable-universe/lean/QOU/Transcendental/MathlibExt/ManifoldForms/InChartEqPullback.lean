@@ -70,6 +70,7 @@ theorem inChart_eq_pullback [IsManifold I 1 M] (ω : ManifoldForm I M F k) (x₀
       (mfderiv 𝓘(𝕜, E) I (extChartAt I x₀).symm (τ y)).comp (fderiv 𝕜 τ y) := by
     rw [hev.mfderiv_eq, mfderiv_comp y hsymm
       (mdifferentiableAt_iff_differentiableAt.2 hτd), mfderiv_eq_fderiv]
+    rfl
   have hpt : (extChartAt I x₁).symm y = (extChartAt I x₀).symm (τ y) := hev.self_of_nhds
   have hω : (ω ((extChartAt I x₁).symm y) : E [⋀^Fin k]→L[𝕜] F) =
       ω ((extChartAt I x₀).symm (τ y)) := by rw [hpt]

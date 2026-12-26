@@ -106,6 +106,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
     simp only [op_comp, Functor.map_comp_apply]
     erw [← Q.torsor.action.map_smul a.op (g p) (Q.carrier.map (σ₂.f p).op (s₂ p.2))]
     rw [torsorQuot_spec Q, ← hφ_nat a]
+    rfl
   have heq_mul :
       (pullOneCocycle 𝒰₁.obj σ₁.r σ₁.f (toOneCocycle (transition P s₁))).ev p q a b *
         (contPresheaf X G).map b.op (g q) =

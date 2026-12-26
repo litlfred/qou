@@ -53,7 +53,7 @@ theorem Phi_analyticAt_zero (hn : 3 ≤ n) (p : Fin n → ℕ) : AnalyticAt ℂ 
   rw [e]
   refine ((by fun_prop : AnalyticAt ℂ (fun w : ℂ => 1 / 4 * w ^ 2) 0).mul
     (Finset.analyticAt_fun_prod _ fun j _ => analyticAt_const.mul ?_)).mul ((dslope_sinh_analyticAt.pow _).inv ?_)
-  · exact AnalyticAt.comp (f := fun w : ℂ => w / p j) (by simpa using dslope_sinh_analyticAt)
+  · exact AnalyticAt.comp (f := fun w : ℂ => w / p j) (by convert dslope_sinh_analyticAt using 1 <;> simp [dslope, (Complex.hasDerivAt_sinh 0).deriv])
       (by simp only [div_eq_mul_inv]; fun_prop)
   · rw [Pi.pow_apply, dslope_sinh_zero]; simp
 

@@ -132,7 +132,7 @@ theorem partition_mem_oddDistincts_iff (σ : Perm α) :
     σ.partition ∈ Nat.Partition.oddDistincts (Fintype.card α) ↔
       Subgroup.centralizer {σ} ≤ alternatingGroup α := by
   rw [centralizer_le_alternating_iff, Nat.Partition.oddDistincts, Finset.mem_inter,
-    Nat.Partition.odds, Nat.Partition.distincts, Finset.mem_filter, Finset.mem_filter,
+    Nat.Partition.odds, Nat.Partition.distincts, Finset.mem_filter, Nat.Partition.restricted, Finset.mem_filter,
     parts_partition, sum_cycleType]
   have h1 : 1 ∉ σ.cycleType := fun h => absurd (one_lt_of_mem_cycleType h) (lt_irrefl 1)
   simp only [Finset.mem_univ, true_and, Multiset.mem_add, Nat.not_even_iff_odd,

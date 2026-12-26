@@ -115,7 +115,8 @@ theorem norm_fderiv_orbital (hc : 0 < c) {x : E3} (hx : x ≠ 0) :
       ((√(c ^ 3 / π) * (exp (-(c * ‖x‖)) * -c)) • fderiv ℝ (fun y : E3 => ‖y‖) x) x := by
     have h1 := ((hn.hasFDerivAt.const_mul c).neg.exp).const_mul √(c ^ 3 / π)
     convert h1 using 1
-    ext v; simp; ring
+    all_goals (try (funext v; simp [orbital, div_eq_mul_inv]; done))
+    all_goals (ext v; simp; ring)
   rw [h.fderiv, norm_smul, norm_fderiv_norm hn, mul_one, Real.norm_eq_abs, abs_mul, abs_mul,
     abs_neg, abs_of_pos hc, abs_of_pos (exp_pos _), abs_of_nonneg (sqrt_nonneg _), orbital]
   ring
@@ -156,9 +157,10 @@ private theorem radial_potential (hc : 0 < c) {a : ℝ} (ha : 0 < a) :
     · intro r _
       have h2 : HasDerivAt (fun r : ℝ => 1 + 2 * c * r + 2 * c ^ 2 * r ^ 2)
           (2 * c + 2 * c ^ 2 * (2 * r)) r := by
-        have := (((hasDerivAt_id r).const_mul (2 * c)).const_add 1).add
-          (((hasDerivAt_id r).pow 2).const_mul (2 * c ^ 2))
-        convert this using 1; simp
+        have := (((hasDerivAt_id r).const_mul (2 * c)).const_add 1).fun_add
+          (((hasDerivAt_id r).fun_pow 2).const_mul (2 * c ^ 2))
+        convert this using 1
+        all_goals (simp; try ring)
       convert (((hexp r).mul h2).neg).div_const a using 1
       field_simp; ring
     · exact Continuous.intervalIntegrable (by fun_prop) _ _

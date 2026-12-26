@@ -20,7 +20,7 @@ theorem kernelOp_conj {s : ℝ} (hs : 2 * s ^ 2 = 1) (C : THCircuit 3) (κ : Bit
   set U := ((C.reverse.map (gateU hs)).prod : unitary (WireOp 3)) with hU
   have hUv : ∀ v : WireSpace 3, U.1 v = evalTHCircuit s C v := prod_gateU_apply hs C
   ext1 v
-  funext x
+  ext x
   have hadj : ∀ w : WireSpace 3, ∑ y, evalTHCircuit s C w y * v y = ∑ y, w y * (star U.1 v) y := by
     intro w
     have h := ContinuousLinearMap.adjoint_inner_right U.1 w v

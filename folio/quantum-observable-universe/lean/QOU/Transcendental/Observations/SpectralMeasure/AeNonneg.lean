@@ -48,7 +48,7 @@ theorem ae_nonneg (h : IsSpectral K x ν) {a b : ℝ}
     · simp only [g, max_eq_right (neg_nonneg.2 h')]; ring
   simp only [h3, integral_neg] at h1
   have h4 := ae_zero_of_integral h (hg.pow 3) (fun s => pow_nonneg (le_max_left _ _) 3)
-    (by linarith)
+    (by simp only [Pi.pow_apply]; linarith)
   filter_upwards [h4] with s hs
   have : g s = 0 := pow_eq_zero_iff three_ne_zero |>.1 hs
   have := le_max_right 0 (-(a + b * s))

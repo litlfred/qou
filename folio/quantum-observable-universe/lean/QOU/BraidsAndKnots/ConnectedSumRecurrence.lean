@@ -53,6 +53,7 @@ theorem exists_leading (P : QDiffOp R) (q : R) (J : ℕ → R) (h : P.Annihilate
   have h1 : ∑ i ∈ Finset.range (P.order + 1), (a i).eval (q ^ n) * J (n + i) = 0 := by
     rw [Finset.sum_range, ← h n]
     simp [ha, QDiffOp.act]
+    exact Finset.sum_congr rfl fun x _ => by rw [if_pos (Nat.lt_succ_iff.1 x.2)]
   rw [← h1]
   refine Finset.sum_subset (Finset.range_mono (Nat.succ_le_succ hm)) fun i hi hi' => ?_
   rw [hmax i (by simpa using hi') (by simpa [Nat.lt_succ_iff] using hi)]; simp

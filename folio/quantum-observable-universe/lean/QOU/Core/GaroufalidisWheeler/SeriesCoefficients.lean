@@ -68,7 +68,7 @@ theorem antitriangular_ker {n : ℕ} {N : Fin (n + 1) → Fin (n + 1) → R} (h0
     rw [Finset.sum_eq_single 0 (fun l _ hl => ?_) (by simp)] at h3
     · exact (h0.mul_right_eq_zero).1 h3
     · have : (l : ℕ) ≠ 0 := fun h => hl (Fin.ext h)
-      rw [h1 0 l (by simp) (by simpa using this), zero_mul]
+      rw [h1 0 l (by have := l.isLt; simp; omega) (by simpa using this), zero_mul]
   have key : ∀ k : ℕ, ∀ l : Fin (n + 1), (l : ℕ) + k = n → v l = 0 := fun k => by
     induction k using Nat.strong_induction_on with
     | _ k ih =>

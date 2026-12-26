@@ -47,7 +47,7 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
     have := ball_bound hx₀ hx; linarith
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict SQ)
     (F := fun x p => RF p.2 p.1 x) (F' := fun x p => RxF p.2 p.1 x) (x₀ := x₀)
-    (bound := fun _ => 27 / (9 * ε) ^ 2) hε0
+    (bound := fun _ => 27 / (9 * ε) ^ 2) (Metric.ball_mem_nhds x₀ hε0)
     (Filter.eventually_of_mem (Metric.ball_mem_nhds x₀ hε0) (fun x hx =>
       (cont_RF_on (hball x hx)).aestronglyMeasurable measurableSet_SQ))
     ((cont_RF_on hx₀).integrableOn_compact (μ := volume) isCompact_SQ)

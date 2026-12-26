@@ -62,7 +62,7 @@ theorem Phi_laurent (p : Fin n → ℕ) (hp : ∀ j, p j ≠ 0) (m : ℤ) : ∃ 
       refine (analyticAt_const.mul ((by fun_prop : AnalyticAt ℂ (fun u : ℂ => u ^ (D.card - (n - 2))) 0).mul
         ((Finset.analyticAt_fun_prod _ fun j _ => analyticAt_const.mul (analyticAt_const.mul ?_)).mul
           (Finset.analyticAt_fun_prod _ fun j _ => as j)))).mul aσ
-      exact AnalyticAt.comp (f := fun w : ℂ => w / p j) (by simpa using dslope_sinh_analyticAt)
+      exact AnalyticAt.comp (f := fun w : ℂ => w / p j) (by convert dslope_sinh_analyticAt using 1 <;> simp [dslope, (Complex.hasDerivAt_sinh 0).deriv])
         (by simp only [div_eq_mul_inv]; fun_prop)
     obtain ⟨A, R, h1, h2, h3⟩ := exists_laurent aφ 0
     refine ⟨A, R, h1.trans (Nat.zero_le _), fun _ => Nat.le_zero.1 h1, h2, fun u hu => ?_⟩

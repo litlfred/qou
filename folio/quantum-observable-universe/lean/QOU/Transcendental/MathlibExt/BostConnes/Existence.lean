@@ -77,7 +77,7 @@ theorem smoothSum_add (hβ : 0 < β) (N : ℕ) (h k : Per) :
 theorem smoothSum_smul (N : ℕ) (c : ℂ) (h : Per) :
     smoothSum β N (c • h) = c * smoothSum β N h := by
   rw [smoothSum, smoothSum, ← tsum_mul_left]
-  exact tsum_congr fun m => by rw [smul_apply]; ring
+  exact tsum_congr fun m => by rw [PerR.smul_apply]; ring
 
 theorem smoothSum_nonneg (N : ℕ) {h : Per} (hh : ∀ x, 0 ≤ h x) :
     0 ≤ smoothSum β N h :=

@@ -88,7 +88,7 @@ theorem isNoetherianAlg_cup_of_le_one [IsNoetherianRing R] (hn : n ≤ 1) (E : F
   change _ ∈ (Polynomial.aeval (R := R) x).range
   induction t using FreeAlgebra.induction with
   | grade0 r => rw [AlgHom.commutes]; exact Subalgebra.algebraMap_mem _ r
-  | grade1 i => exact ⟨Polynomial.X, by simp only [Polynomial.aeval_X]; exact (hx i).symm⟩
+  | grade1 i => exact ⟨Polynomial.X, (Polynomial.aeval_X x).trans (hx i).symm⟩
   | mul a c ha hc => rw [map_mul]; exact Subalgebra.mul_mem _ ha hc
   | add a c ha hc => rw [map_add]; exact Subalgebra.add_mem _ ha hc
 

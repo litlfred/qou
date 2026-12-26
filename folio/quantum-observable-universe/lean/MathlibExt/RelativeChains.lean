@@ -261,7 +261,7 @@ theorem isGluing_chains (p₁ : K₀ ⟶ K₁) (p₂ : K₀ ⟶ K₂) (i₁ : K�
       refine Eq.trans ?_ h
       change Finsupp.mapDomain _ (Finsupp.mapDomain _ _) = _
       have c : i₂.app (op ⦋n⦌) ∘ p₂.app _ = i₁.app _ ∘ p₁.app _ :=
-        (congrArg (fun f => NatTrans.app f (op ⦋n⦌)) comm).symm
+        by funext x; exact (ConcreteCategory.congr_hom (congrArg (fun f => NatTrans.app f (op ⦋n⦌)) comm) x).symm
       rw [← Finsupp.mapDomain_comp, c, Finsupp.mapDomain_comp]
       exact congrArg _ (Finsupp.mapDomain_comapDomain _ (h₀ n) a
         fun x hx => supp x (by simpa using hx))

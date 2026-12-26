@@ -604,7 +604,9 @@ theorem Γ₀_split (g : SQ) (h : g ∈ Γ₀) : g ∈ Γ₁π ∨ -1 * g ∈ Γ
         ← neg_add, map_neg, hu, neg_neg]
 
 theorem Γ₀_pm' (g : SQ) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' := by
-  simpa [neg_one_mul] using SignTwistCosets.pm_twist Γ₀_split h
+  rcases SignTwistCosets.pm_twist Γ₀_split h with h' | h'
+  · exact Or.inl h'
+  · right; rw [← neg_one_mul]; exact h'
 
 theorem neg_one_not_mem_Γ₀' : (-1 : SQ) ∉ Γ₀' :=
   SignTwistCosets.z_not_mem_twist neg_one_not_mem_Γ₁π

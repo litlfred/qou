@@ -59,7 +59,7 @@ theorem finite_codim (Φ : C(K, C(K, ℂ))) :
   have hF : ∀ g, F g = ∑ c : t, pairing μ (Φ c) g • φ' c := fun g => by
     simp [F, ContinuousLinearMap.sum_apply]
   refine finite_quotient A F ?_ ?_
-  · have h1 : LinearMap.range F ≤ Submodule.span ℂ (range φ') := by
+  · have h1 : LinearMap.range (F : C(K, ℂ) →ₗ[ℂ] C(K, ℂ)) ≤ Submodule.span ℂ (range φ') := by
       rintro _ ⟨g, rfl⟩
       change F g ∈ _
       rw [hF]

@@ -36,11 +36,12 @@ theorem electron_energy_reading (q : ℝ) (hq : 0 < q) :
       have := h2.pow 2
       (have hsf := this; simp [mul_comm, mul_assoc, mul_left_comm] at hsf ⊢; exact hsf)
     have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
-    have := hnum.div hden hd
+    have := hnum.fun_div hden hd
     unfold tauE dTauE
     simp only [Ring.inverse_eq_inv]
     convert this using 1
-    field_simp
+    · funext y; rw [div_eq_mul_inv]
+    · field_simp
   rw [(hasDerivAt_tauE q).deriv, q_mul_dTauE q (by positivity) (by positivity)]
   have := (tauE_pos q hq).ne'
   field_simp

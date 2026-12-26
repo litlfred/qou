@@ -552,7 +552,7 @@ theorem map_evalWord_stdExp {L : Type*} [CommRing L] (ρ : K →+* L) (l : List 
     by_cases hk : k = i.succ
     · subst hk
       have hp : pad (ρ ∘ u) (i + 2) = ρ (pad u (i + 2)) := by
-        by_cases hm : (i : ℕ) + 2 < m + 1 <;> simp [pad, hm]
+        simp [pad]; split_ifs <;> simp
       rw [stdExp_apply_succ, stdExp_apply_succ, hp]
       simp only [map_add, map_mul, map_sub, map_pow, map_neg, map_one, Function.comp_apply]
     · rw [stdExp_apply_of_ne _ _ _ hk, stdExp_apply_of_ne _ _ _ hk]; rfl

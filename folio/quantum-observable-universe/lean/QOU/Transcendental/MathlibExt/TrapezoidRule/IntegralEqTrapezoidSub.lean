@@ -59,8 +59,8 @@ theorem integral_eq_trapezoid_sub {f f' f'' : ℝ → ℝ} {a b : ℝ}
     · exact (hwcont.mul hcont).intervalIntegrable
     · exact (continuousOn_const.mul hfcont).intervalIntegrable
   have hftc := integral_eq_sub_of_hasDerivAt hF hint
-  rw [integral_add ((hwcont.mul hcont).intervalIntegrable)
-    ((continuousOn_const.mul hfcont).intervalIntegrable)] at hftc
+  rw [integral_add ((hwcont.fun_mul hcont).intervalIntegrable)
+    ((continuousOn_const.fun_mul hfcont).intervalIntegrable)] at hftc
   rw [intervalIntegral.integral_const_mul] at hftc
   -- `w` vanishes at both ends, so the boundary term is `(b−a)·(f a + f b)`;
   -- `linear_combination` does that simplification and the rearrangement at once.

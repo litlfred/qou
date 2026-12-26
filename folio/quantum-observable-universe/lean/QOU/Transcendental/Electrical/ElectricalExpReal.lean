@@ -62,7 +62,7 @@ theorem theorem_4_1_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [Norm
       intro n
       rw [smul_pow, ← (E i).factorial_nsmul n, ← Nat.cast_smul_eq_nsmul 𝕜, smul_comm, smul_smul
         (n.factorial : 𝕜)⁻¹, inv_mul_cancel₀ (hc n.factorial_ne_zero), one_smul]
-    rw [NormedSpace.exp_eq_tsum]
+    rw [NormedSpace.exp_eq_tsum (𝕂 := 𝕜)]
     change ∑' n : ℕ, ((n.factorial : 𝕜)⁻¹) • (a • ε i) ^ n = _
     rw [tsum_congr hs, tsum_eq_sum (s := Finset.range (E i).top), DivPow.exp]
     intro n hn'
