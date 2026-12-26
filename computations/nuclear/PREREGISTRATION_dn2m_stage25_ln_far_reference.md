@@ -66,3 +66,18 @@ c1bP (Thomas set, stage-19 tables, LN at its fixed point, order-6 quantile refer
   nothing is adopted.
 - **(N)** L1 fails. The order-0 bias far from λ is not the cause of the drift. Record it; the window stays premise W.
 - **(V)** Void by the rule above. Record it; nothing is adopted.
+
+## Amendment A1 (2026-12-26, before any δP was computed)
+
+The first launch stopped on the code's monotonicity check. That check was stricter than the bracket check written
+above: it asserted that N₆ increases on a grid running 2γ below the first quantile. No δP was computed, and no
+table row was written.
+
+Diagnosis, on three grid points (the first, the middle and the last deformation): N₆ decreases only for
+e ∈ [−0.18, 0.68] ħω₀, below the lowest level (e₀ ≈ 1.50 ħω₀). There N₆ ≈ −0.04, which is the known negative
+overshoot of a curvature-corrected count beneath a spectrum. Its smallest slope is −5.9·10⁻⁵. Every target j + ½
+is ≥ ½, so no quantile can fall in that stretch, and the bisection of every quantile is unaffected.
+
+The void rule is therefore applied where it has meaning: N₆ must increase at every grid point where N₆ > 0, together
+with the bracket check. The order, the width, the tests and the outcomes are unchanged. The grid is evaluated in
+chunks, because the first launch also ran out of memory.

@@ -394,7 +394,10 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
         assert (count(lo) < tgt).all() and (count(hi) >= tgt).all(), "stage 25 void: N6 bracket"
         q = 0.5 * (lo + hi)
         grid = np.linspace(float(q.min()) - 2.0 * width, float(q.max()) + 2.0 * width, 40 * j_max + 1)
-        assert (np.diff(count(grid)) > 0).all(), "stage 25 void: N6 not increasing"
+        n_grid = np.concatenate([count(grid[i:i + 2000]) for i in range(0, grid.shape[0], 2000)])
+        # Amendment A1: checked where N6 > 0 (every target is >= 1/2); below the lowest level N6 dips to about -0.04.
+        pos = n_grid[1:] > 0.0
+        assert (np.diff(n_grid)[pos] > 0).all(), "stage 25 void: N6 not increasing"
     return 0.5 * (lo + hi)
 
 
