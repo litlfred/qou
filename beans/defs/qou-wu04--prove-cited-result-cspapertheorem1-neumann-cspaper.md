@@ -2,14 +2,14 @@
 # qou-wu04
 $schema: bean/1.0.0
 title: Prove cited result cspaper#theorem:1 (neumann-cspaper) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-26T19:53:05Z
+updated_at: 2026-12-26T19:55:15Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,5 @@ Remarks, none of which changes the verdict:
 2. `IsChernSimons` is a relation: the theorem speaks about every value given by a special frame field. That such a field exists, and that the value is unique modulo pi^2, is Meyerhoff's theorem and is not claimed.
 
 Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-26: claim released by thread 'Clear stalled milestone items, part 2'. The whole of ChernSimonsPart is handed to thread 'Clear stalled milestone items, part 1', which asked for it. No unmerged work exists on it.
