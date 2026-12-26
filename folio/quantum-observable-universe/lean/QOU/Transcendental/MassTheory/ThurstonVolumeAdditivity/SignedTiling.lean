@@ -1,8 +1,6 @@
 import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.SumOverTiling
 import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.MeasurableSetPlacedTet
-import QOU.Transcendental.MassTheory.BlochWignerLobachevskyLowerHalf
-import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
-import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance.BlochDOfReal
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.SignedTiling.SignedTerm
 
 /-!
 # The volume of `ℍ³/Γ` is the signed sum of `D` over a signed ideal tiling
@@ -20,6 +18,9 @@ That a solution of the gluing and completeness equations gives such a tiling (de
 is the input of [neumann-zagier1985] and [francaviglia2003, §2]; here it is the defining
 property of a signed ideal tiling, not a hypothesis on top of one.
 
+Step 2 of 2 (step 1, the contribution of one tetrahedron, is `SignedTiling/SignedTerm`; the
+shape sign and representative are in `QOU.Core.IdealShapeOrientation`).
+
 Archimedean step: T3 `quotientVolume_eq_signed_sum_D`
 Ref: [neumann-zagier1985] [francaviglia2003] §2
 -/
@@ -30,17 +31,10 @@ open MeasureTheory Set
 open scoped Pointwise
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicMobius
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
-open QOU.Archimedean.FiveTermProof
+open QOU.Archimedean.FiveTermProof QOU.Core.IdealShapeOrientation
 open _root_.BlochWignerLobachevsky
 
 attribute [local instance] mobiusAction
-
-/-- The upper-half-plane representative of a shape: `z` if `Im z > 0`, else `z̄`. -/
-noncomputable def upperShape (z : ℂ) : ℂ := if 0 < z.im then z else (starRingEnd ℂ) z
-
-/-- The orientation sign of a shape: `+1`, `-1` or `0` (flat) as `Im z` is positive,
-negative or zero. -/
-noncomputable def shapeSign (z : ℂ) : ℝ := (SignType.sign z.im : ℝ)
 
 /-- **A signed ideal tiling of `ℍ³/Γ`**: finitely many placed ideal tetrahedra, the `i`-th
 being the tetrahedron of the upper representative of its shape `zᵢ`, whose indicators,
@@ -61,26 +55,6 @@ structure SignedIdealTiling (Γ : Subgroup SL2C) (ι : Type*) [Fintype ι] where
   degree_one : (fun x => ∑ i, shapeSign (shape i) *
       (placedTet (place i) (base i) (upperShape (shape i))).indicator (fun _ => (1 : ℝ)) x)
     =ᵐ[hypVolume] domain.indicator fun _ => (1 : ℝ)
-
-lemma upperShape_im_pos {z : ℂ} (hz : z.im ≠ 0) : 0 < (upperShape z).im := by
-  unfold upperShape
-  split_ifs with h
-  · exact h
-  · rw [Complex.conj_im]; exact neg_pos.2 (lt_of_le_of_ne (not_lt.1 h) hz)
-
-/-- One signed tetrahedron contributes `D(z)`. -/
-lemma shapeSign_mul_lob_upperShape (z : ℂ) :
-    shapeSign z * BlochWigner_lob (upperShape z) = blochD z := by
-  rcases lt_trichotomy z.im 0 with h | h | h
-  · have hn : ¬ 0 < z.im := not_lt.2 h.le
-    simp only [shapeSign, upperShape, hn, if_false, sign_neg h, SignType.coe_neg,
-      SignType.coe_one, neg_one_mul]
-    exact (blochD_eq_neg_lob_conj h).symm
-  · have hz : z = ((z.re : ℝ) : ℂ) := Complex.ext (by simp) (by simp [h])
-    simp only [shapeSign, h, sign_zero, SignType.coe_zero, zero_mul]
-    rw [hz, blochD_ofReal]
-  · simp only [shapeSign, upperShape, h, if_true, sign_pos h, SignType.coe_one, one_mul]
-    exact (blochD_eq_lob h).symm
 
 /-- **Signed additivity.** `Vol(ℍ³/Γ) = Σᵢ D(zᵢ)` for every signed ideal tiling of `ℍ³/Γ`,
 negatively oriented tetrahedra counting negatively and flat ones not at all; in particular
