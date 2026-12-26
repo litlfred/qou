@@ -117,8 +117,11 @@ theorem lPoly_functionalEquation (hq : (Nat.card k : E) ≠ 0) {t : E} (ht : t �
   rw [e, zsmul_eq_mul, zsmul_eq_mul, inv_pow, mul_pow, h2]
   have h3 := pow_ne_zero n hq
   have h4 := pow_ne_zero n ht
-  field_simp
-  linear_combination h1
+  simp only [mul_inv]
+  linear_combination ((Nat.card k : E) ^ n)⁻¹ * t ^ (2 * genus k F - n) * h1
+    - ((lPoly k F).coeff (2 * genus k F - n) : E) * t ^ (2 * genus k F - n) * mul_inv_cancel₀ h3
+    - (Nat.card k : E) ^ genus k F * t ^ (2 * genus k F - n) * ((lPoly k F).coeff n : E)
+      * ((Nat.card k : E) ^ n)⁻¹ * mul_inv_cancel₀ h4
 
 variable (E) in
 /-- The value of the zeta function at `t`, as a rational function. -/
@@ -142,8 +145,10 @@ theorem zetaValue_functionalEquation (hq : (Nat.card k : E) ≠ 0) {t : E} (ht :
     have h3 := pow_ne_zero e hq
     have h4 := pow_ne_zero e ht
     rw [inv_pow, mul_pow, two_mul, pow_add]
-    field_simp
-    ring
+    simp only [mul_inv, div_eq_mul_inv]
+    linear_combination ((q ^ e)⁻¹ * (t ^ e)⁻¹ ^ 2 - (t ^ e) ^ 2 * (t ^ e)⁻¹ ^ 2
+        + t ^ e * (t ^ e)⁻¹ ^ 2 - (t ^ e)⁻¹) * mul_inv_cancel₀ h3
+      + ((q ^ e)⁻¹ * (t ^ e)⁻¹ - t ^ e * (t ^ e)⁻¹ + (t ^ e)⁻¹ - 1) * mul_inv_cancel₀ h4
   rw [zetaValue, zetaValue, h1, hd, zpow_sub₀ hq, mul_sub (2 : ℤ), zpow_sub₀ ht]
   have e1 : t ^ (2 * (e : ℤ)) = t ^ (2 * e) := by exact_mod_cast zpow_natCast t (2 * e)
   have e2 : t ^ (2 * (g : ℤ)) = t ^ (2 * g) := by exact_mod_cast zpow_natCast t (2 * g)
@@ -152,7 +157,8 @@ theorem zetaValue_functionalEquation (hq : (Nat.card k : E) ≠ 0) {t : E} (ht :
   have h6 := pow_ne_zero (2 * g) ht
   rw [div_mul_div_comm, ← mul_div_assoc]
   congr 1
-  field_simp
+  rw [div_mul_eq_mul_div, eq_div_iff (mul_ne_zero h5 h6)]
+  ring
 
 end functional
 

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cyclotomic-expansion-criterion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cyclotomic-expansion-criterion",
+  "kind": "proof",
+  "title": "Proof: which functions of the colour have a cyclotomic expansion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-expansion-criterion"
+  ],
+  "text": "cyclotomic-expansion-criterion-proof.md",
+  "provenance": "authored"
+}
