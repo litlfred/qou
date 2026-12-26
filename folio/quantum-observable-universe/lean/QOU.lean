@@ -3767,6 +3767,7 @@ import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
+import QOU.MassTheory.MuonMultipletDressing
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge
 import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
