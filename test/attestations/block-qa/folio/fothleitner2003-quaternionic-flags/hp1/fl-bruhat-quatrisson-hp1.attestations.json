@@ -40,6 +40,22 @@
         },
         "reviewed_tree": "9a398bbbdb025f0cd4d86b3c8efefee0467adbef",
         "evidence": "prop_4_1_sp2 concludes IsQuatrisson of kappaField, existence and uniqueness of the descended field with aleph(o·h) = p_* kappa(h), IsQuatrisson aleph and invariance under every sigma with rho sigma diagonal: the paper's claims. [kappa,kappa]=0 comes from lie_left, lie_right, lie_left_right, br_kappaVF and br_kappa_four, [aleph,aleph]=0 from degree 7 in dimension 4; the narrative takes the same route, signs and sides checked. The hypotheses (IsSp, transitive smooth right action with diagonal stabiliser, hq) describe Sp(2) and its quotient, and Sigma-invariance of Lambda is proved, not assumed."
+      },
+      {
+        "field_hash": {
+          "md": "5d93ec89ea05",
+          "ts": "c557c9bdab95",
+          "lean": "0243bbc9b7b0",
+          "lean_statement": "e26efd6d0a8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reader-2026-12-26b",
+          "version": "v1"
+        },
+        "reviewed_tree": "316a4b27664cb0ef5ddf0ec4f6b0bfcbf88731b2",
+        "evidence": "Independent reading of statement, proof and Lean (FlagManifold.prop_4_1) at 8be2818d374: Sp(n) and its coset manifold are constructed, no hypothesis left; the written proof follows the Lean."
       }
     ]
   }
