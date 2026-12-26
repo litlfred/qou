@@ -1,0 +1,89 @@
+"""Uehling 5π/48 Lamb term at α(Zα)⁵: exact check of P2 and P3 (PREREGISTRATION.md).
+
+Exact sympy; units m = 1, κ = Zα. The Uehling potential in spectral form,
+    V_U(r) = -(κ/r)(2α/3π) ∫₁^∞ du e^{-2ur} w(u)/u²,  w(u) = (1 + 1/(2u²)) √(u² - 1),
+is averaged over the exact Schrödinger-Coulomb densities |ψ_nl|² and expanded in κ.
+No measured value enters P2. P3 converts to MHz with comparison-scale constants, mpmath only.
+"""
+import json
+import sympy as sp
+from sympy.physics.hydrogen import R_nl
+
+u, r, s, th, k = sp.symbols("u r s theta kappa", positive=True)
+w = (1 + 1 / (2 * u**2)) * sp.sqrt(u**2 - 1)
+
+# P2a: the two u-moments, directly and by u = 1/s.
+contact_moment = sp.simplify(sp.integrate(w / u**4, (u, 1, sp.oo)))
+J = sp.simplify(sp.integrate(w / u**5, (u, 1, sp.oo)))
+J_s = sp.simplify(sp.integrate((1 + s**2 / 2) * s**2 * sp.sqrt(1 - s**2), (s, 0, 1)))
+# s = sin θ, √(1 - s²) ds = cos²θ dθ
+A = sp.integrate(sp.sin(th)**2 * sp.cos(th)**2, (th, 0, sp.pi / 2))
+B = sp.integrate(sp.sin(th)**4 * sp.cos(th)**2, (th, 0, sp.pi / 2))
+
+# P2b: ring certificates of L2 with D θ = 1, D s = c, D c = -s.
+# F2 as preregistered, 24θ - 12(sc³ - s³c) - 64s³c³, is NOT an antiderivative (algebra slip in the
+# preregistration; its endpoint value 12π was right). The corrected certificate is used here and in
+# the Lean; the preregistered form is kept, checked, and reported as failed.
+S, C = sp.sin(th), sp.cos(th)
+F1 = 4 * th - 4 * (S * C**3 - S**3 * C)
+F2_prereg = 24 * th - 12 * (S * C**3 - S**3 * C) - 64 * S**3 * C**3
+F2 = 24 * th + 64 * S**5 * C - 32 * S * C + 8 * (S * C**3 - S**3 * C)
+cert2_prereg = sp.simplify(sp.diff(F2_prereg, th) - 384 * S**4 * C**2) == 0
+cert1 = sp.simplify(sp.diff(F1, th) - 32 * S**2 * C**2) == 0
+cert2 = sp.simplify(sp.diff(F2, th) - 384 * S**4 * C**2) == 0
+end1 = sp.simplify(F1.subs(th, sp.pi / 2) - F1.subs(th, 0))
+end2 = sp.simplify(F2.subs(th, sp.pi / 2) - F2.subs(th, 0))
+
+
+def coeffs(n, l):
+    """Coefficients of κ⁴ and κ⁵ in ⟨V_U⟩ / α, in units κ^p/(π n³)."""
+    dens = R_nl(n, l, r, k) ** 2 / (4 * sp.pi)          # angular average of |ψ|²
+    # ∫ d³r |ψ|² e^{-2ur}/r, closed form in u and κ
+    inner = sp.integrate(4 * sp.pi * r * dens * sp.exp(-2 * u * r), (r, 0, sp.oo))
+    ser = sp.series(inner, k, 0, 6).removeO()
+    out = {}
+    for p in (4, 5):
+        c_k = sp.simplify(ser.coeff(k, p - 1))           # V_U carries one more κ
+        val = sp.simplify(-sp.Rational(2, 3) / sp.pi * sp.integrate(sp.expand(c_k * w / u**2), (u, 1, sp.oo)))
+        out[p] = sp.nsimplify(sp.simplify(val * sp.pi * n**3))
+    return out
+
+
+states = {"1S": (1, 0), "2S": (2, 0), "3S": (3, 0), "2P": (2, 1)}
+co = {name: coeffs(*nl) for name, nl in states.items()}
+
+# P3: size for 2S1/2 - 2P1/2 in hydrogen, comparison scale only.
+import mpmath as mp
+mp.mp.dps = 40
+inv_alpha = mp.mpf("137.03599917369576068")   # corpus Form C value
+alpha = 1 / inv_alpha
+mp_me = mp.mpf("1836.15267343")               # CODATA 2022, comparison scale
+mec2_h_Hz = mp.mpf("1.2355899651e20")         # m_e c^2 / h, CODATA 2022, comparison scale
+red = (mp_me / (1 + mp_me)) ** 3
+unit5_MHz = alpha * alpha**5 * mec2_h_Hz * red / (mp.pi * 8) / mp.mpf(10) ** 6
+dE5 = unit5_MHz * mp.mpf(sp.N(co["2S"][5] - co["2P"][5], 40))
+lamb_lo = mp.mpf("1050.559")                  # repo-derived α(Zα)⁴ order (thread budget)
+
+out = {
+    "q0Anchor": "independent",
+    "contact_moment": str(contact_moment),
+    "J": str(J), "J_by_s": str(J_s), "A": str(A), "B": str(B),
+    "cert_L2": [bool(cert1), str(end1), bool(cert2), str(end2)],
+    "cert_L2_F2_as_preregistered": bool(cert2_prereg),
+    "coefficients": {n: {"Za4": str(v[4]), "Za5": str(v[5])} for n, v in co.items()},
+    "dE5_2S_minus_2P_MHz": mp.nstr(dE5, 12),
+    "lamb_derived_before_MHz": str(lamb_lo),
+    "lamb_derived_after_MHz": mp.nstr(lamb_lo + dE5, 10),
+    "experiment_MHz": "1057.845(9)",
+}
+five = 5 * sp.pi / 48
+out["P2_held"] = (J == 5 * sp.pi / 64 and A == sp.pi / 16 and B == sp.pi / 32 and J_s == J and contact_moment == sp.Rational(2, 5)
+                  and cert1 and cert2 and end1 == 2 * sp.pi and end2 == 12 * sp.pi
+                  and all(sp.simplify(co[n][5] - five) == 0 for n in ("1S", "2S", "3S"))
+                  and all(co[n][4] == sp.Rational(-4, 15) for n in ("1S", "2S", "3S"))
+                  and co["2P"][4] == 0 and co["2P"][5] == 0)
+out["P3_held"] = abs(dE5 - mp.mpf("0.2425")) <= mp.mpf("0.0005")
+print(json.dumps(out, indent=2, ensure_ascii=False))
+with open(__file__.replace("uehling_a50_probe.py", "uehling-a50.witness.json"), "w") as fh:
+    json.dump(out, fh, indent=2, ensure_ascii=False)
+    fh.write("\n")
