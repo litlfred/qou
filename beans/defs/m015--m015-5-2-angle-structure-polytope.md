@@ -1,8 +1,7 @@
 ---
 # m015
-$schema: bean/1.0.0
 title: m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - lean
     - hyperbolic-volume
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-26T21:17:13Z
 parent: b9cj
 ---
 
@@ -512,3 +511,8 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Library-adjacent: P5 uses the specific 5_2 angles of FiveTwoConditions, not the angle-structure polytope. Casson-Rivin is not a library milestone. Stays open.
+
+
+
+## 2026-12-26 21:20Z claimed
+Claimed by 'Prove volume additivity over blocks' (restart after litlfred 21:15Z: "Restart your siblings").

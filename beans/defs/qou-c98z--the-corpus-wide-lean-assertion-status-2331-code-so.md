@@ -1,12 +1,11 @@
 ---
 # qou-c98z
-$schema: bean/1.0.0
 title: 'What is actually proved in Lean: 4 sorry files corpus-wide, but 182 open conjectures — sorryAx is the wrong detector'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-11T14:48:36Z
-updated_at: 2026-12-15T12:44:57Z
+updated_at: 2026-12-26T21:17:14Z
 parent: qou-rtxm
 ---
 
@@ -250,3 +249,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Counts on 088284e8f4: 0 sorry tokens in the qou folio (7 real sorries, all in library folios), 0 axiom declarations. Open-conjecture and uninhabited-class counts still to measure (see the lattice-CLT thread's note above).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+
+## 2026-12-26 21:20Z claimed
+Claimed by 'Complete the Standard Model and isotope results' (restart after litlfred 21:15Z: "Restart your siblings").
