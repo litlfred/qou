@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-rank-from-z16-anomaly",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-rank-from-z16-anomaly",
+  "kind": "proposition",
+  "title": "Five is the least chiral strand count free of the Z/16 anomaly, so colour has rank three",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/prop-weyl-fermion-count-mod-sixteen"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-rank-from-z16-anomaly"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "colour",
+    "anomaly",
+    "z16",
+    "named-choice"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourRankZ16Chirality.isLeast_five",
+  "text": "colour-rank-from-z16-anomaly.md",
+  "provenance": "authored"
+}
