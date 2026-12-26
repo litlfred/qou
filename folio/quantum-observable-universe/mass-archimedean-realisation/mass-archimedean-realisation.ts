@@ -539,6 +539,8 @@ export default chapter({
         "intro-wenzl-bridge-cyclotomic",
         "y-lambda-cyclotomic-factorization",
         "y-lambda-cyclotomic-factorization-proof",
+        "markov-weight-vanishing-order",
+        "markov-weight-vanishing-order-proof",
         "y-lambda-recipe-from-partition",
         "y-lambda-recipe-from-partition-proof",
         "hecke-level-one-klr",
