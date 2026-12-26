@@ -25,10 +25,10 @@ one `isNoetherianRing_op` (anti-automorphism `E_i ↦ E_i`). The relations used:
 two families rest on the `U_q⁺(sl₄)` identities `QSerre.two_smul_comm_root`,
 `QSerre.two_smul_serre_root`, which need `q + q⁻¹` invertible.
 
-**Open: is the hypothesis on `q + q⁻¹` necessary?** It is used only to derive the root-vector
-relations above; at `q = 1` the Serre relations give only `2 [[b, a], [b, c]] = 0`. That
-`U_q⁺(sl_n)` can fail to be Noetherian when `q + q⁻¹` is not a unit (for instance over `𝔽₂`
-with `q = 1`) is not proved here; nobody should read the hypothesis as shown to be necessary.
+**The hypothesis on `q + q⁻¹` is exactly what is needed** (`MathlibExt.UqPlusSerreUnit`). For
+`n = 3` it can be dropped (`UqPlus.isNoetherianRing_two`). For `n ≥ 4`, `U_q⁺(sl_n)` left or right
+Noetherian forces `q² + 1` to be a unit (`UqPlus.isUnit_of_isNoetherianRing`), for instance it
+fails over `𝔽₂` and over `ℤ` with `q = 1`.
 -/
 
 set_option autoImplicit false

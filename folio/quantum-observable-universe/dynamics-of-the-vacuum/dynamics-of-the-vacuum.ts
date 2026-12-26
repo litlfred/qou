@@ -28,6 +28,7 @@ export default chapter({
         "aether-parameter-formal-group",
         "q-generic-ground-ring",
         "hyperbolic-coordinate-o",
+        "hyperbolic-coordinate-o-reading",
         "quantum-planck-constant",
         "q-step",
       ],
