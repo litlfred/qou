@@ -32,7 +32,7 @@ needed for the intended families: the braid relation gives more than `c₁ c₄ 
   `a = d τ π`. So the coefficient matrix splits with entries in `R`.
 * `gauge_crossing_split`: the glue lemma with that explicit split.
 * `deligneFactor_intended_of_domain`: the class over `[CommRing R] [IsDomain R]` with the same ten
-  hypotheses. It subsumes `deligneFactor_intended_of_decomposition` and `_of_field`.
+  hypotheses. It subsumes `deligneFactor_intended_of_decomposition`.
 
 -- Ref: [jimbo1986] Jimbo (1986), Lett. Math. Phys. 11, 247-252
 -/
@@ -89,10 +89,6 @@ theorem decompositionMonoid_of_rankOneSplits {R : Type*} [CommMonoid R] (H : Ran
 theorem rankOneSplits_iff_decompositionMonoid (R : Type*) [CancelCommMonoidWithZero R] :
     RankOneSplits R ↔ DecompositionMonoid R :=
   ⟨decompositionMonoid_of_rankOneSplits, fun _ => rankOneSplits_of_decomposition R⟩
-
-/-- Fields are decomposition monoids, read off from `rank_one_factor` through the converse. -/
-theorem decompositionMonoid_of_field (K : Type*) [Field K] : DecompositionMonoid K :=
-  decompositionMonoid_of_rankOneSplits fun _ _ _ _ h => rank_one_factor h
 
 /-- GCD domains (and UFDs) split rank-one matrices: they are decomposition monoids. -/
 theorem rankOneSplits_of_gcdMonoid (R : Type*) [CancelCommMonoidWithZero R] [GCDMonoid R] :
@@ -152,15 +148,6 @@ theorem deligneFactor_intended_of_decomposition {R : Type*} [CommRing R] [IsDoma
     apply (e2 R).conj.injective
     rw [conj_e2_productCrossing, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
       otens_expand, hS, h₁, h₂, h₃, h₄]
-
-/-- The field statement is the special case: a field is a decomposition monoid. -/
-theorem deligneFactor_intended_of_field {K : Type*} [Field K] {q qi p pi : K}
-    (hq : q * qi = 1) (hq1 : q - 1 ≠ 0) (hq2 : q + 1 ≠ 0) (hq3 : q ^ 2 + 1 ≠ 0)
-    (hp : p * pi = 1) (hp1 : p - 1 ≠ 0) (hp2 : p + 1 ≠ 0) (hp3 : p ^ 2 + 1 ≠ 0)
-    (hτ : q - qi ≠ 0) (hπ : p - pi ≠ 0) :
-    RankTwoColourIsDeligneFactor K (Colour K) (flavourGauge q qi) (colourGauge p pi) :=
-  haveI := decompositionMonoid_of_field K
-  deligneFactor_intended_of_decomposition hq hq1 hq2 hq3 hp hp1 hp2 hp3 hτ hπ
 
 end Intended
 

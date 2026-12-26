@@ -63,7 +63,7 @@ evaluation is `R := ℝ`.
 
 namespace QOU.Molecular
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The candidate π-electron configurations of benzene compared by the
     LP dual (the `.md`'s candidate table). -/
@@ -76,7 +76,7 @@ inductive BenzeneConfig
 /-- Data of the benzene threading-emergence claim. All fields are
     *inputs* (geometry counts, the substrate parameter, the Alexander
     evaluation, and the `Φ₁`-functional); none is a conclusion. -/
-class BenzeneThreadingEmergenceContext (R : Type*) [Field R] [LinearOrder R]
+class BenzeneThreadingEmergenceContext (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
   /-- Number of shared `σ⁻¹` crossings in the threading-link
       configuration `T(2,6)` (`6 × 2 = 12`). -/
@@ -102,8 +102,9 @@ class BenzeneThreadingEmergenceContext (R : Type*) [Field R] [LinearOrder R]
   /-- Alexander polynomial weight of the threading configuration at `q`. -/
   alexander_weight : R
   /-- The Alexander evaluation (definitional input, from the `.md`):
-      `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_q = q² + 1 + q⁻²`. -/
-  alexander_weight_def : alexander_weight = q ^ 2 + 1 + (q ^ 2)⁻¹
+      `Δ_{T(2,6)}(q) = (q³ − q⁻³)/(q − q⁻¹) = [3]_q = q² + 1 + q⁻²`, with `q⁻²` the ring
+      inverse `Ring.inverse (q²)` (equal to `(q²)⁻¹` over a field, `Ring.inverse_eq_inv'`). -/
+  alexander_weight_def : alexander_weight = q ^ 2 + 1 + Ring.inverse (q ^ 2)
   /-- `Φ₁` of each candidate π-electron configuration. -/
   Phi1_config : BenzeneConfig → R
 
@@ -121,15 +122,24 @@ class BenzeneThreadingSelection (ctx : BenzeneThreadingEmergenceContext R) : Pro
 
 /-- **Alexander weight positivity — derived sorry-free.**  The `.md`'s
     evaluation `Δ_{T(2,6)}(q) = [3]_q = q² + 1 + q⁻²` is strictly
-    positive over any ordered field (each summand is non-negative and the middle term
-    is `1`; at `q = 0` the inverse vanishes by convention and the value
-    is `1`).  Genuine derivation from the definitional input, not a
+    positive over any ordered commutative ring (each summand is non-negative and the middle
+    term is `1`; the ring inverse of the non-negative `q²` is non-negative, and it is `0`
+    when `q²` is not a unit).  Genuine derivation from the definitional input, not a
     projected field. -/
 -- Ref: [leitner2026] quantum-observable-universe/molecular-construction/benzene-threading-emergence.md
 theorem benzene_alexander_weight_pos [ctx : BenzeneThreadingEmergenceContext R] :
     0 < ctx.alexander_weight := by
   rw [ctx.alexander_weight_def]
-  positivity
+  have hinv : 0 ≤ Ring.inverse (ctx.q ^ 2) := by
+    by_cases hu : IsUnit (ctx.q ^ 2)
+    · by_contra hneg
+      push_neg at hneg
+      have h := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg ctx.q) hneg.le
+      rw [Ring.mul_inverse_cancel _ hu] at h
+      exact absurd h (not_le.mpr one_pos)
+    · rw [Ring.inverse_non_unit _ hu]
+  have := sq_nonneg ctx.q
+  linarith
 
 /-- **Theorem (conditional on `BenzeneThreadingSelection`)** — the benzene
     resonance stabilisation shadow price is non-negative:
