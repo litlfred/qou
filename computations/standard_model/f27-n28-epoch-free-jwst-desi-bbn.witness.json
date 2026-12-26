@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:27:50.419813+00:00",
-  "commitSha": "51f8c0af6652b830d4139fb12f48d3d0dad10013",
+  "computedAt": "2026-12-26T10:37:01.101906+00:00",
+  "commitSha": "dd4fbfa694cdb8de7cbed14c96c74159256739bf",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero_defect",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 16,
   "computation": "f27-n28-epoch-free-jwst-desi-bbn",
   "scriptFile": "f27_n28_epoch_free_jwst_desi_bbn_probe.py",
-  "scriptHash": "6b3e6922dadb",
-  "scriptCommitSha": "64ca3de923337106d951076699225bdcf5d11964",
+  "scriptHash": "011fe24340d2",
+  "scriptCommitSha": "dd4fbfa694cdb8de7cbed14c96c74159256739bf",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -433,57 +433,5 @@
     "honest_scientific_verdict": "COMPLETE_STAGE_T2_F27_N28_BRIDGE_WITH_HONEST_BOUNDARY: (1) Proves JWST/quasar 4-channel 1D ray and strictly forbidden drift quadrants (II & IV of Delta_alpha vs Delta_mu; I & III of Delta_alpha vs Delta_X21 and Delta_JHR), with R_21/alpha = 1.07270 and R_JWST/alpha = 3.40761 (> 3.40x lever amplification), independent of (T_CMB0, H_0, G_N); (2) Proves unconditional F1 E_Nv_tree > 1 for all q > 1 (E_Nv_cust = +4.89340); (3) Discovers N28 Palatini spatial curvature K_piv^Pal(H) has a unique global maximum 9/8 at the golden ratio H = 1 (q = phi), proves DESI phantom crossing forces non-monotonic q(a) turnaround, and certifies > 1.1e7x optical-clock exclusion of unscreened S_cell / |Q| / K_piv^Pal drift explaining DESI 1 + w_0 (requiring static LambdaCDM, local screening, or |E_Lambda| > 2.2e8); (4) Proves BBN freeze-out X_f reference-mass-unit invariance (3 - 4 + 1 = 0), Pathway A1 strong-vs-Cottingham cancellation amplification (E_wp = +98.3282 vs bare strong +42.4750), and same-sign ^4He (Y_p) reinforcement between freeze-out (E_Xf = +91.8036) and neutron decay (E_taun_mp = -590.94); (5) Explicitly isolates contingent cosmic boundaries (T_CMB0, H_0, eta_B, G_N) and any putative q(a) trajectory with fake_retirements = 0."
   },
   "q0Anchor": "proton",
-  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
-  "comparison_boundary_experimental": {
-    "schema": "qou.comparison_boundary_experimental.v1",
-    "role": "experimental_comparison_target_only",
-    "note": "Published CODATA 2022, Planck 2018, DESI DR1/DR2 BAO+CMB+SN, PTB optical atomic clock, PDG 2024 BBN primordial 4He (Aver-Olive-Skillman) & D/H (Cooke et al.), and JWST NIRSpec measurements isolated strictly for post-derivation diagnostic comparison (zero fitting, zero measurement-based pass/fail gates, selected = none).",
-    "datasets": {
-      "codata_2022_constants": {
-        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
-        "alpha_em_inv": "137.035999177",
-        "m_p_over_m_e": "1836.152673426",
-        "Delta_m_np_over_m_e": "2.5309886",
-        "c_m_s": "299792458"
-      },
-      "planck_2018_cosmology": {
-        "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6",
-        "H0_km_s_Mpc": "67.36",
-        "H0_yr_inv_derived": "6.889e-11",
-        "T_CMB0_K": "2.72548",
-        "eta_B_10": "6.104",
-        "Om_m": "0.3153"
-      },
-      "desi_dr1_dr2_cpl_bao": {
-        "citation": "A. G. Adame et al. (DESI Collaboration), JCAP 02 (2025) 021, arXiv:2404.03002; M. Abdul-Karim et al. (DESI Collaboration), DESI DR2 Results II, arXiv:2503.14738",
-        "dr1_cmb_pantheonplus_w0": "-0.827",
-        "dr1_cmb_pantheonplus_wa": "-0.75",
-        "dr2_cmb_pantheonplus_w0": "-0.838",
-        "dr2_cmb_pantheonplus_wa": "-0.62",
-        "dr2_cmb_desy5_w0": "-0.752",
-        "dr2_cmb_desy5_wa": "-0.86",
-        "dr2_cmb_union3_w0": "-0.66",
-        "dr2_cmb_union3_wa": "-1.13"
-      },
-      "optical_atomic_clocks_ptb": {
-        "citation": "R. Lange et al. (PTB), Phys. Rev. Lett. 126 (2021) 011102; M. Filzinger et al. (PTB), Phys. Rev. Lett. 130 (2023) 253001",
-        "alpha_dot_over_alpha_abs_bound_yr_inv": "1.0e-18",
-        "mu_dot_over_mu_abs_bound_yr_inv": "5.0e-17"
-      },
-      "pdg_2024_bbn_primordial_abundances": {
-        "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001 (BBN review); E. Aver, K. A. Olive, and E. D. Skillman, JCAP 07 (2015) 011; R. J. Cooke, M. Pettini, and C. C. Steidel, Astrophys. J. 855 (2018) 102",
-        "Y_p_primordial": "0.245",
-        "Y_p_unc": "0.003",
-        "D_over_H_1e5": "2.547",
-        "D_over_H_unc_1e5": "0.025",
-        "tau_n_bottle_s": "878.4"
-      },
-      "jwst_nirspec_high_z_spectroscopy": {
-        "citation": "J. Matthee et al. (EIGER/FRESCO), Astrophys. J. 963 (2024) 129; J. E. Greene et al. (UNCOVER), Astrophys. J. 964 (2024) 39",
-        "quasar_delta_alpha_abs_bound": "1.0e-6",
-        "jwst_lrd_balmer_fwhm_lo_km_s": "1200",
-        "jwst_lrd_balmer_fwhm_hi_km_s": "3700"
-      }
-    }
-  }
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

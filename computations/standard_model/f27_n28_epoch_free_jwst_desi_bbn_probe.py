@@ -1231,7 +1231,6 @@ def run_probe(write_witness: bool = True) -> dict[str, Any]:
                 {
                     "q0Anchor": "proton",
                     "q0Value": fmt(q0, OUT_DPS),
-                    "comparison_boundary_experimental": COMPARISON_BOUNDARY_EXPERIMENTAL,
                 }
             )
 
