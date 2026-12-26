@@ -1,0 +1,31 @@
+{
+ "v0_MeV": "0.48277340643",
+ "S": {
+  "n_A_gt_150": 1067,
+  "n_with_c_gt_0": 598,
+  "fraction": "0.56044985941893158388"
+ },
+ "spearman_c_vs_dB_A57_150": "0.23711184451479072679",
+ "n_A57_150": 1083,
+ "n_A57_150_c_gt_0": 763,
+ "base": {
+  "all_median_abs_pct": "0.55606221993529753702",
+  "A<=56_signed_median_dB": "0.168",
+  "A57-150_signed_median_dB": "1.9416",
+  "A151-208_signed_median_dB": "16.1546",
+  "A>208_signed_median_dB": "30.0892"
+ },
+ "armV": {
+  "all_median_abs_pct": "1.2849436455505158609",
+  "A<=56_signed_median_dB": "2.66939043858",
+  "A57-150_signed_median_dB": "5.69262131574",
+  "A151-208_signed_median_dB": "20.2123",
+  "A>208_signed_median_dB": "37.74803725144"
+ },
+ "predictions": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": true
+ }
+}
