@@ -35,7 +35,7 @@ sequence with a single consecutive sign flip: the left side lies in the
 non-negative cone. Hence the squares cannot reproduce the alternating solution
 without a sign twist, and the twist is forced rather than fitted.
 
-**What is conjectural** is the positive half — that after the $(-1)^{m}$ twist
+**Conjectural content** is the positive half — that after the $(-1)^{m}$ twist
 the agreement is *exact*, so that the parity is the whole difference and not
 merely a difference. Items 1--3 are established at probe level; the
 exact-coefficient identity is open.
@@ -65,7 +65,7 @@ scalar reading is excluded by the same non-negativity invariant that supplies
 the obstruction. The module-level statement is untouched by this and remains
 what is conjectured.
 
-**Where median-resummation theorems would enter, and the check they need.**
+**Entry point for median-resummation theorems, and the required check.**
 McSpirit and Rolen prove that cusp forms of integral or half-integral weight,
 Eichler integrals of such cusp forms, and two periodic functions attached to
 weight-$\tfrac12$ Maass and Eisenstein data are holomorphic quantum modular
