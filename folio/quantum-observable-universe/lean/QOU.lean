@@ -315,9 +315,13 @@ import BraidKnotOctonion.ThreeRowSignCrossing
 import BraidKnotOctonion.ThreeStrandCharacters
 import BraidKnotOctonion.Topology.OneLoop.ArcHessian
 import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
+import BraidKnotOctonion.Topology.OneLoop.GluingDeterminant
 import BraidKnotOctonion.Topology.OneLoop.GluingJacobian
 import BraidKnotOctonion.Topology.OneLoop.OhtsukiTakata
 import BraidKnotOctonion.Topology.OneLoop.OneLoopInvariant
+import BraidKnotOctonion.Topology.OneLoop.PachnerTwoThree
+import BraidKnotOctonion.Topology.OneLoop.PachnerTwoThreeInvariant
+import BraidKnotOctonion.Topology.OneLoop.PachnerZeroTwo
 import BraidKnotOctonion.Topology.OneLoop.Pivot
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
