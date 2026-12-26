@@ -118,6 +118,5 @@ noncomputable def HopfAlgebra.ofAdjoin {R A : Type*} [CommRing R] [Ring A] [Bial
     rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
       Algebra.linearMap_apply, ← convRight_eq (AlgHom.id R A) S hs hr a]
     induction Coalgebra.comul (R := R) a with
-    | zero => simp
     | add u v hu hv => rw [map_add, map_add, map_add, hu, hv]
     | tmul u v => rfl

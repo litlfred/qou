@@ -4,6 +4,9 @@ import MathlibExt.LieCohomology.CycleReversal
 import MathlibExt.LieCohomology.LabelInvariants
 import MathlibExt.LieCohomology.SymmetricPair
 
+-- Mathlib 2026: the commutator Lie structure on an associative ring is no longer global.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Cohomology of `𝔤𝔩(V)` relative to the orthogonal group
 

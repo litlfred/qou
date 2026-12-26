@@ -167,7 +167,7 @@ lemma hilb_cons {σ : Type*} (a : σ) (l : List σ) (c : ℕ → ℕ) (q : ℕ) 
   refine congrArg List.sum (List.map_congr_left fun i _ => ?_)
   rw [← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun e _ => ?_)
-  simp only [Function.comp_apply, Finsupp.degree_add, Finsupp.degree_single, pow_add]
+  simp only [Function.comp_apply, map_add, Finsupp.degree_single, pow_add]
 
 lemma hilb_eq_sum (n : ℕ) (c : ℕ → ℕ) (q : ℕ) :
     hilb (List.finRange n) c q = ∑ k, q ^ (ex n c k).degree := sum_get _ _
@@ -205,19 +205,19 @@ lemma degree_le {σ : Type*} : ∀ (l : List σ) (c : ℕ → ℕ), IsCols l.len
     ∀ e ∈ mons l c, e.degree ≤ top l.length c
   | [], _, _, e, he => by
     rw [mons, List.mem_singleton] at he
-    rw [he, Finsupp.degree_zero]; exact Nat.zero_le _
+    rw [he, map_zero]; exact Nat.zero_le _
   | a :: l, c, hc, e, he => by
     obtain ⟨j, hj, i, h1, h2, e', he', rfl⟩ := mem_mons_cons.1 he
     have hc' : IsCols l.length (dec c j) := IsCols.dec hc (by omega)
     have h3 := degree_le l _ hc' e' he'
     have h5 := top_dec hc hj (h1.trans_lt h2)
-    rw [Finsupp.degree_add, Finsupp.degree_single, List.length_cons]
+    rw [map_add, Finsupp.degree_single, List.length_cons]
     omega
 
 /-- The degree `top` occurs. -/
 lemma exists_degree_top {σ : Type*} : ∀ (l : List σ) (c : ℕ → ℕ), IsCols l.length c →
     ∃ e ∈ mons l c, e.degree = top l.length c
-  | [], _, _ => ⟨0, by simp [mons], by rw [Finsupp.degree_zero]; rfl⟩
+  | [], _, _ => ⟨0, by simp [mons], by rw [map_zero]; rfl⟩
   | a :: l, c, hc => by
     have h0 : 0 < c 0 := by
       by_contra h
@@ -232,7 +232,7 @@ lemma exists_degree_top {σ : Type*} : ∀ (l : List σ) (c : ℕ → ℕ), IsCo
     refine ⟨Finsupp.single a (c 0 - 1) + e, mem_mons_cons.2 ⟨j, hj, _, h1, h2, e, he, rfl⟩, ?_⟩
     have h4 := top_dec hc hj hlt
     have h5 := hc.anti (Nat.zero_le j)
-    rw [Finsupp.degree_add, Finsupp.degree_single, h3, List.length_cons]
+    rw [map_add, Finsupp.degree_single, h3, List.length_cons]
     omega
 
 lemma ex_degree_le (hc : IsCols n c) (k : Fin (num n c)) : (ex n c k).degree ≤ top n c := by

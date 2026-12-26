@@ -3,6 +3,7 @@ import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 /-!
 # The order of a rational function along a prime divisor
@@ -71,8 +72,7 @@ theorem IsParameter.height_eq_one [IsDomain A] [hP : P.IsPrime] (h : IsParameter
     obtain ⟨s', hs', b', e'⟩ := h.isUniformizer.2.2 x hx
     exact (hQ.mem_or_mem (e' ▸ Q.mul_mem_left b' ht : s' * x ∈ Q)).resolve_left
       fun k => hs' (hlt.le k)
-  · rw [Order.one_le_iff_pos, pos_iff_ne_zero, Ideal.height_eq_primeHeight, Ne,
-      Ideal.primeHeight_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot]
+  · rw [Order.one_le_iff_pos, pos_iff_ne_zero, Ne, Ideal.height_eq_zero_iff_eq_bot]
     rintro rfl
     exact h.ne_zero h.mem
 
@@ -82,8 +82,7 @@ theorem eq_of_height_eq_one [IsDomain A] [hP : P.IsPrime] (h : P.height = 1) {Q 
   by_contra hne
   have h1 := (Ideal.height_le_iff (p := P) (n := 1)).1 h.le Q hQ (lt_of_le_of_ne hle hne)
   have h2 : Q.height = 0 := by simpa [ENat.lt_one_iff_eq_zero] using h1
-  rw [Ideal.height_eq_primeHeight, Ideal.primeHeight_eq_zero_iff,
-    IsDomain.minimalPrimes_eq_singleton_bot] at h2
+  rw [Ideal.height_eq_zero_iff_eq_bot] at h2
   exact h0 h2
 
 /-- The local ring at a prime with a parameter is a discrete valuation ring. -/

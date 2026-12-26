@@ -86,7 +86,7 @@ theorem IsProper.sum_isQHolonomic {s : K} (hs : s ≠ 0) {r : ℕ} {f : (Fin (r 
   have hP : P ≠ 0 := by
     intro h0
     refine hc (funext fun j₀ => ?_)
-    have h1 := congrArg (fun Q => ((MvPolynomial.coeff (e j₀) Q).coeff (j₀.2 0 : ℕ)).coeff
+    have h1 := congrArg (fun Q => (((fun p => p.coeff (e j₀)) Q).coeff (j₀.2 0 : ℕ)).coeff
       (j₀.1 : ℕ)) h0
     simp only [P, MvPolynomial.coeff_sum, Polynomial.finset_sum_coeff, MvPolynomial.coeff_zero,
       Polynomial.coeff_zero, MvPolynomial.coeff_monomial] at h1

@@ -32,7 +32,7 @@ variable (Y : Type u) (A : Type u) [AddCommGroup A] [Module k A]
 variable (k G) in
 /-- The representation of `G` on finitely supported functions `Y × G → A`, by translation. -/
 noncomputable def translationRep : Rep k G :=
-  Rep.of (V := (Y × G) →₀ A)
+  Rep.of (X := (Y × G) →₀ A)
     { toFun := fun h => Finsupp.lmapDomain A k fun p => (p.1, h * p.2)
       map_one' := by ext; simp
       map_mul' := fun g h => by ext; simp [mul_assoc] }

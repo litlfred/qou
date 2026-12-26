@@ -113,7 +113,7 @@ def wordAB (j : ℕ) : FreeMonoid (Fin 2) := FreeMonoid.ofList (List.replicate j
 
 /-- **The depth-one coefficient** of a noncommutative polynomial: the coefficient of `A^j B`. -/
 noncomputable def depthOne (F : FreeAlgebra ℚ (Fin 2)) (j : ℕ) : ℚ :=
-  FreeAlgebra.equivMonoidAlgebraFreeMonoid F (wordAB j)
+  (FreeAlgebra.equivMonoidAlgebraFreeMonoid F).coeff (wordAB j)
 
 /-- The generating series `Σ_j τ^j c_j X^j` of the depth-one coefficients. -/
 noncomputable def depthSeries (τ : ℚ) : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] ℚ⟦X⟧ where
@@ -157,7 +157,7 @@ theorem linearMap_ext_monom {M : Type*} [AddCommGroup M] [Module ℚ M]
   | zero => simp
   | add F G hF hG => erw [map_add, map_add, map_add, hF, hG]
   | single w r =>
-    have e : FreeAlgebra.equivMonoidAlgebraFreeMonoid.symm (Finsupp.single w r) =
+    have e : FreeAlgebra.equivMonoidAlgebraFreeMonoid.symm (MonoidAlgebra.single w r) =
         r • monom w.toList := by
       rw [AlgEquiv.symm_apply_eq, map_smul, equiv_monom]
       exact (by simp : MonoidAlgebra.single w r = r • MonoidAlgebra.single w (1 : ℚ))

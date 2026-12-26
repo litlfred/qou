@@ -171,14 +171,12 @@ theorem ext_evl [Module.Finite R M] [Module.Projective R M] {z z' : M ⊗[R] N}
 @[simp] theorem evl_rTensor {M' : Type*} [AddCommGroup M'] [Module R M'] (v : M' →ₗ[R] R) (f : M →ₗ[R] M')
     (z : M ⊗[R] N) : evl v (f.rTensor N z) = evl (v ∘ₗ f) z := by
   induction z with
-  | zero => simp
   | tmul x y => simp
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
 @[simp] theorem evl_lTensor {N' : Type*} [AddCommGroup N'] [Module R N'] (v : M →ₗ[R] R) (f : N →ₗ[R] N')
     (z : M ⊗[R] N) : evl v (f.lTensor M z) = f (evl v z) := by
   induction z with
-  | zero => simp
   | tmul x y => simp
   | add z z' hz hz' => simp only [map_add, hz, hz']
 

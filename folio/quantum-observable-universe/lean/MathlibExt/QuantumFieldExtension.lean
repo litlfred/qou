@@ -39,7 +39,6 @@ lemma exists_form {V : Type*} [AddCommGroup V] [Module K V] {w : L ⊗[K] V} (hw
         = ℓ ((Algebra.TensorProduct.basis L c).repr t i) := by
     intro ℓ t i
     induction t with
-    | zero => simp
     | add s t hs ht => rw [map_add, map_add, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply,
         map_add, hs, ht]
     | tmul x y =>
@@ -73,7 +72,6 @@ lemma isSimple_baseChange {V : Type*} [AddCommGroup V] [Module K V]
         = T (TensorProduct.lid K V (ℓ.rTensor V t)) := by
     intro T t
     induction t with
-    | zero => simp
     | add s t hs ht => simp only [map_add, hs, ht]
     | tmul y z =>
       rw [LinearMap.baseChange_tmul, LinearMap.rTensor_tmul, LinearMap.rTensor_tmul,
@@ -126,7 +124,6 @@ theorem exists_form_iso {V : Type u} [AddCommGroup V] [Module L V]
       (∀ y, (T₀ y : V) = T y) → ∀ y, f (T₀.baseChange L y) = T (f y) := by
     intro T T₀ h y
     induction y with
-    | zero => simp
     | add s t hs ht => simp only [map_add, hs, ht]
     | tmul c y => rw [LinearMap.baseChange_tmul, hf, hf, map_smul, h]
   have hsurj : Function.Surjective f := by

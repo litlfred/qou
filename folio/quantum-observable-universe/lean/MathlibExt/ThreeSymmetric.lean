@@ -6,6 +6,9 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+-- Mathlib 2026: the commutator Lie structure on an associative ring is no longer global.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
 

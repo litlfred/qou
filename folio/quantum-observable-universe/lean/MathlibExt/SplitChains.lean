@@ -25,7 +25,7 @@ variable {k l : Type u} [CommRing k] [CommRing l] (φ : k →+ l) {K L : SSet.{u
 variable (K) in
 /-- An additive map of the coefficients, on chains. -/
 noncomputable def chainCoef (n : ℕ) : ((chains k).obj K).X n →+ ((chains l).obj K).X n :=
-  Finsupp.mapRange.addMonoidHom (α := K _⦋n⦌) φ
+  Finsupp.mapRange.addMonoidHom (ι := K _⦋n⦌) φ
 
 theorem chainCoef_smul_single {n : ℕ} (c : k) (x : K _⦋n⦌) :
     chainCoef φ K n (c • single x) = φ c • single x := by
@@ -38,7 +38,7 @@ theorem chains_addHom_ext {M : Type*} [AddCommGroup M] {n : ℕ}
     f = g :=
   Finsupp.addHom_ext fun x c => by
     have := h c x
-    rwa [show c • single x = (Finsupp.single x c : K _⦋n⦌ →₀ k) from Finsupp.smul_single_one x c] at this
+    convert this using 2 <;> exact congrArg _ (Finsupp.smul_single_one x c).symm
 
 theorem chains_d_smul_single (c : k) {n : ℕ} (x : K _⦋n + 1⦌) :
     ((chains k).obj K).d (n + 1) n (c • single x) =

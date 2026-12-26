@@ -49,7 +49,6 @@ theorem takeLast_put (a c : Fin 2) (x : P) : takeLast b P a (x ⊗ₜ[R] b c) = 
 
 theorem sum_takeLast (v : P ⊗[R] V) : takeLast b P 0 v ⊗ₜ[R] b 0 + takeLast b P 1 v ⊗ₜ[R] b 1 = v := by
   induction v with
-  | zero => simp
   | add x y hx hy => rw [map_add, map_add, TensorProduct.add_tmul, TensorProduct.add_tmul, ← hx, ← hy]; simp [takeLast_put]; abel
   | tmul x y =>
     rw [takeLast_tmul, takeLast_tmul, TensorProduct.smul_tmul, TensorProduct.smul_tmul, ← TensorProduct.tmul_add]
@@ -65,7 +64,6 @@ theorem takeFirst_pass (B : P ⊗[R] V →ₗ[R] V ⊗[R] P) (c : V ⊗[R] V →
   have h : ∀ (w : V ⊗[R] P) (y : V), takeFirst b (P ⊗[R] V) i (TensorProduct.assoc R V P V (w ⊗ₜ[R] y)) =
       takeFirst b P i w ⊗ₜ[R] y := fun w y => by
     induction w with
-    | zero => simp
     | add x z hx hz => simp only [TensorProduct.add_tmul, map_add, hx, hz]
     | tmul x z => rw [TensorProduct.assoc_tmul, takeFirst_tmul, takeFirst_tmul, TensorProduct.smul_tmul']
   rw [TensorProduct.assoc_tmul, LinearMap.lTensor_tmul, hc]
@@ -124,7 +122,6 @@ theorem passCoeff_comm {c : Y ⊗ Y ⟶ Y ⊗ Y} {n m : ℕ} {g : strands Y n �
   have h2 : ∀ w : Y ⊗[R] (StrandMod Y n), takeFirst b (StrandMod Y m) i (g.hom.lTensor Y w) = g.hom (takeFirst b (StrandMod Y n) i w) :=
     fun w => by
       induction w with
-      | zero => simp
       | add x y hx hy => simp only [map_add, hx, hy]
       | tmul x y => rw [LinearMap.lTensor_tmul, takeFirst_tmul, takeFirst_tmul, map_smul]
   exact h2 _

@@ -1,4 +1,4 @@
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.Perm.Finite
 

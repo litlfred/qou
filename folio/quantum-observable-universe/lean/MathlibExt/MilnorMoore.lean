@@ -101,7 +101,7 @@ theorem tadSum_logId (M : ℕ) :
     refine sum_eq_zero fun n _ => ?_
     have h1 : (J ^ (n + 1)) (1 : H) = 0 := by
       rw [pow_succ', mul_apply, h.comul_one, mulMap_tmul, lin_apply, h.aug_one, zero_mul]
-    rw [smul_apply, h1, smul_zero]
+    rw [Convolution.smul_apply, h1, smul_zero]
   have hw' : w ∈ vanish F 1 := mem_vanish_one hF0 hw1
   have hsw : h.sig i w ∈ vanish F 1 := h.sig_mem hF0 i hw1
   have hd := fun a b => h.der_mul (A := H) hl hl' a b
@@ -562,7 +562,6 @@ theorem isColorBialgebra :
   counit_eq_zero i hi := absurd rfl hi
   comul_mem _ x _ := by
     induction comul (R := k) x with
-    | zero => exact zero_mem _
     | add x y hx hy => exact add_mem hx hy
     | tmul a b => exact tmul_mem_tensorDegree (i := ()) (j := ()) trivial trivial
   cocomm β hβ x := by

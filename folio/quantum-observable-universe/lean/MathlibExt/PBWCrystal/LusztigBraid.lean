@@ -49,7 +49,8 @@ omit [DecidableEq I] in
 theorem of_comm {G : Type*} [Group G] {k : I → G} (hk : ∀ i j, Commute (k i) (k j)) {P : ∀ {G : Type _} [Group G], (I → G) → Prop}
     (hP : ∀ {G : Type _} [CommGroup G] (k : I → G), P k)
     (hφ : ∀ {G G' : Type _} [Group G] [Group G'] (φ : G →* G') (k : I → G), P k → P (fun j => φ (k j))) : P k := by
-  letI := Subgroup.closureCommGroupOfComm (k := Set.range k) (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩; exact hk i j)
+  haveI := Subgroup.isMulCommutative_closure (k := Set.range k) (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ _; exact hk i j)
+  open scoped IsMulCommutative in
   exact hφ (Subgroup.closure (Set.range k)).subtype (fun j => ⟨k j, Subgroup.subset_closure ⟨j, rfl⟩⟩) (hP _)
 
 local macro "torus" : tactic => `(tactic| (

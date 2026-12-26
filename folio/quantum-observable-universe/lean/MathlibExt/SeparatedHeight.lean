@@ -87,7 +87,7 @@ theorem eq_sumElim (n : (σ ⊕ τ) →₀ ℕ) :
 /-- **The identity this module rests on.**  For disjoint variable groups the coefficients of a
 product are *exactly* the products of the coefficients:
 
-    coeff (i ⊞ j) (U · V) = coeff i U * coeff j V
+    (U · V).coeff (i ⊞ j) = coeff i U * coeff j V
 
 `coeff_mul` sums over the antidiagonal of `i ⊞ j`, but a summand can be non-zero only if its
 first component is supported on `σ` and its second on `τ` — and there is exactly one such
@@ -97,8 +97,7 @@ Stated over any `CommRing`; no domain hypothesis, because the vanishing of the o
 established factor-by-factor rather than through `mul_ne_zero_iff`. -/
 theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
-    coeff (Finsupp.sumElim i j)
-        ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v)
+    ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v).coeff (Finsupp.sumElim i j)
       = u.coeff i * v.coeff j := by
   have hexp : (rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v =
       ∑ a ∈ u.support, ∑ b ∈ v.support,
@@ -158,7 +157,7 @@ Gelfond's inequality.
 It requires nothing of the kind.  Choose any `j` in the support of `V`; then `coeff j V` is a
 non-zero integer, so `1 ≤ |coeff j V|`, and
 
-    |coeff i U|  ≤  |coeff i U| · |coeff j V|  =  |coeff (i ⊞ j) (U · V)|  ≤  B.
+    |coeff i U|  ≤  |coeff i U| · |coeff j V|  =  |(U · V).coeff (i ⊞ j)|  ≤  B.
 
 The middle step is the identity, not an estimate.  Gelfond bounds the heights of factors of a
 product in *shared* variables, where the coefficients genuinely mix; in disjoint variables

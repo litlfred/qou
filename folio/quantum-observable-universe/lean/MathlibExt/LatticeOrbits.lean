@@ -131,9 +131,14 @@ theorem ex_le_succ (hN : 0 < N) (a : ℤ) (i : Fin N) : ex N a i ≤ ex N (a + 1
 
 omit [IsLocalRing O] [Algebra O K] [IsLocalization.Away ϖ K] in
 theorem ex_mono (hN : 0 < N) {a b : ℤ} (hab : a ≤ b) (i : Fin N) : ex N a i ≤ ex N b i := by
-  induction b, hab using Int.le_induction with
-  | base => exact le_rfl
-  | succ b _ ih => exact ih.trans (ex_le_succ hN b i)
+  obtain ⟨k, rfl⟩ := Int.le.dest hab
+  clear hab
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    push_cast
+    rw [← add_assoc]
+    exact ih.trans (ex_le_succ hN (a + k) i)
 
 omit [IsLocalRing O] in
 theorem u_zpow_mem (m : ℤ) (hm : 0 ≤ m) : ((u K ϖ ^ m : Kˣ) : K) ∈ integral O K := by

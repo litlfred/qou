@@ -284,7 +284,6 @@ theorem new_old (l i : Fin n) (j : Fin m) (w : QExt q n m ⊗[R] QExt q n 1) :
 theorem old_induction (S : Submodule R (QExt q n m ⊗[R] QExt q n 1)) (h₁ : ∀ y, 1 ⊗ₜ y ∈ S)
     (hg : ∀ i j, ∀ w ∈ S, old i j w ∈ S) (w : QExt q n m ⊗[R] QExt q n 1) : w ∈ S := by
   induction w with
-  | zero => exact S.zero_mem
   | add x y hx hy => exact S.add_mem hx hy
   | tmul a y =>
     exact induction_left (S := S.comap ((TensorProduct.mk R _ _).flip y)) (h₁ y)
@@ -484,7 +483,6 @@ theorem mulMap_tmul (a : QExt q n m) (y : QExt q n 1) :
 theorem mulMap_arr (i : Fin n) (j : Fin (m + 1)) (w : QExt q n m ⊗[R] QExt q n 1) :
     mulMap (arr i j w) = gen q i j * mulMap w := by
   induction w with
-  | zero => simp
   | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, mul_add]
   | tmul a y =>
     induction j using Fin.lastCases with

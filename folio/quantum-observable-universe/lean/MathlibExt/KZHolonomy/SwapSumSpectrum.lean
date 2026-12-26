@@ -261,7 +261,7 @@ theorem IntSpec.exists_roots {T : End K V} (hT : IntSpec T) :
     obtain ⟨v, hv⟩ := h1.exists_hasEigenvector
     exact hT a v hv.2 hv.apply_eq_smul
   have hsplit : (minpoly K T) = ((minpoly K T).roots.map fun a => X - C a).prod := by
-    conv_lhs => rw [eq_prod_roots_of_splits_id (IsAlgClosed.splits (minpoly K T))]
+    conv_lhs => rw [(IsAlgClosed.splits (minpoly K T)).eq_prod_roots]
     rw [(minpoly.monic (Algebra.IsIntegral.isIntegral T)).leadingCoeff, C_1, one_mul]
   set l := (minpoly K T).roots.toList with hl
   have hmem : ∀ i : Fin l.length, l[i] ∈ (minpoly K T).roots := fun i => by
@@ -285,7 +285,7 @@ theorem exists_int_roots_int (b : ι → β) :
         MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) (∏ i, (X - C (m i))) = 0 := by
   -- the group algebra over `ℚ̄`, acting on itself on the left
   let G := MonoidAlgebra K (Equiv.Perm ι)
-  haveI : FiniteDimensional K G := inferInstanceAs (FiniteDimensional K (Equiv.Perm ι →₀ K))
+  haveI : FiniteDimensional K G := Module.Finite.equiv (MonoidAlgebra.coeffLinearEquiv K).symm
   let L : G →ₐ[K] End K G := Algebra.lmul K G
   let S : G := ∑ x, ∑ y, if b x = b y ∧ x ≠ y then MonoidAlgebra.of K _ (Equiv.swap x y) else 0
   obtain ⟨n, m, h⟩ := (intSpec_clusterSum (V := G)
@@ -300,12 +300,12 @@ theorem exists_int_roots_int (b : ι → β) :
     have := LinearMap.congr_fun h (1 : G)
     simpa [L] using this
   -- back to the integers
-  let F : MonoidAlgebra ℤ (Equiv.Perm ι) →+* G := MonoidAlgebra.mapRangeRingHom _ (Int.castRingHom K)
-  have hF : Function.Injective F := fun x y h => Finsupp.ext fun a => by
-    have h1 : F x a = F y a := by rw [h]
+  let F : MonoidAlgebra ℤ (Equiv.Perm ι) →+* G := MonoidAlgebra.mapRingHom _ (Int.castRingHom K)
+  have hF : Function.Injective F := fun x y h => MonoidAlgebra.ext (Finsupp.ext fun a => by
+    have h1 : (F x).coeff a = (F y).coeff a := by rw [h]
     exact RingHom.injective_int (Int.castRingHom K)
-      ((MonoidAlgebra.mapRangeRingHom_apply _ x a).symm.trans
-        (h1.trans (MonoidAlgebra.mapRangeRingHom_apply _ y a)))
+      ((MonoidAlgebra.coeff_mapRingHom _ x a).symm.trans
+        (h1.trans (MonoidAlgebra.coeff_mapRingHom _ y a))))
   have e2 : F (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
       MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) = S := by
     rw [map_sum]
@@ -313,7 +313,7 @@ theorem exists_int_roots_int (b : ι → β) :
     rw [map_sum]
     refine Finset.sum_congr rfl fun y _ => ?_
     split_ifs
-    · exact (MonoidAlgebra.mapRangeRingHom_single _ _ _).trans
+    · exact (MonoidAlgebra.mapRingHom_single _ _ _).trans
         (congrArg (MonoidAlgebra.single _) (map_one (Int.castRingHom K)))
     · exact map_zero F
   have e3 : (∏ i, (X - C (m i))).map (Int.castRingHom K) = ∏ i, (X - C ((m i : ℤ) : K)) := by
@@ -335,9 +335,9 @@ theorem exists_int_roots {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (ρ :
   obtain ⟨n, m, h⟩ := exists_int_roots_int b
   refine ⟨n, m, ?_⟩
   have e2 : (∑ x, ∑ y, if b x = b y ∧ x ≠ y then ρ (Equiv.swap x y) else 0) =
-      MonoidAlgebra.lift ℤ _ A ρ (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
+      MonoidAlgebra.lift ℤ A _ ρ (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
         MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) := by
-    simp only [map_sum, apply_ite (MonoidAlgebra.lift ℤ _ A ρ), map_zero, MonoidAlgebra.lift_of]
+    simp only [map_sum, apply_ite (MonoidAlgebra.lift ℤ A _ ρ), map_zero, MonoidAlgebra.lift_of]
   have e3 : (∏ i, (X - C ((m i : ℤ) : R))) = (∏ i, (X - C (m i))).map (Int.castRingHom R) := by
     simp only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C]
     rfl

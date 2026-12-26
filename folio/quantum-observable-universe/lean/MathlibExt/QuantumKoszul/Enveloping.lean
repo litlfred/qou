@@ -119,7 +119,6 @@ theorem galoisRightInv_tmul (x y : A) :
 
 theorem galoisRight_left_inv (t : A ⊗[R] A) : galoisRightInv (galoisRightFun t) = t := by
   induction t with
-  | zero => rw [map_zero, map_zero]
   | tmul a y =>
     have r := Repr.arbitrary R a
     rw [galoisRightFun_tmul, envDelta_eq r, Finset.mul_sum, map_sum]
@@ -133,7 +132,6 @@ theorem galoisRight_left_inv (t : A ⊗[R] A) : galoisRightInv (galoisRightFun t
 
 theorem galoisRight_right_inv (t : A ⊗[R] Aᵐᵒᵖ) : galoisRightFun (galoisRightInv t) = t := by
   induction t with
-  | zero => rw [map_zero, map_zero]
   | tmul x y =>
     obtain ⟨y, rfl⟩ := op_surjective y
     have r := Repr.arbitrary R x
@@ -157,7 +155,6 @@ theorem galoisRight_tmul (a y : A) : galoisRight R A (a ⊗ₜ y) = ((1 : A) ⊗
 theorem galoisRight_mul (t : A ⊗[R] A) (x : A) :
     galoisRight R A (t * (x ⊗ₜ[R] (1 : A))) = galoisRight R A t * envDelta R A x := by
   induction t with
-  | zero => rw [zero_mul, map_zero, zero_mul]
   | tmul a y => rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, galoisRight_tmul, galoisRight_tmul, map_mul, mul_assoc]
   | add s t hs ht => rw [add_mul, map_add, map_add, hs, ht, add_mul]
 
@@ -243,7 +240,6 @@ structure IsCoAntipode (T : A →ₗ[R] A) : Prop where
 
 theorem galoisLeft_left_inv (hT : IsCoAntipode T) (t : A ⊗[R] A) : galoisLeftInv T (galoisLeftFun t) = t := by
   induction t with
-  | zero => rw [map_zero, map_zero]
   | tmul a x =>
     have r := Repr.arbitrary R a
     rw [galoisLeftFun_tmul, envDelta_eq r, Finset.sum_mul, map_sum]
@@ -258,7 +254,6 @@ theorem galoisLeft_left_inv (hT : IsCoAntipode T) (t : A ⊗[R] A) : galoisLeftI
 theorem galoisLeft_right_inv (hT : IsCoAntipode T) (t : A ⊗[R] Aᵐᵒᵖ) :
     galoisLeftFun (galoisLeftInv T t) = t := by
   induction t with
-  | zero => rw [map_zero, map_zero]
   | tmul x y =>
     obtain ⟨y, rfl⟩ := op_surjective y
     have r := Repr.arbitrary R (T y)
@@ -282,7 +277,6 @@ theorem galoisLeft_tmul (hT : IsCoAntipode T) (a x : A) :
 theorem galoisLeft_mul (hT : IsCoAntipode T) (t : A ⊗[R] A) (x : A) :
     galoisLeft hT ((x ⊗ₜ[R] (1 : A)) * t) = envDelta R A x * galoisLeft hT t := by
   induction t with
-  | zero => rw [mul_zero, map_zero, mul_zero]
   | tmul a y => rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, galoisLeft_tmul, galoisLeft_tmul, map_mul, mul_assoc]
   | add s t hs ht => rw [mul_add, map_add, map_add, hs, ht, mul_add]
 
@@ -303,13 +297,11 @@ theorem coords_tmul (a y : A) (i : ι) : coords bas (a ⊗ₜ y) i = bas.repr y 
 
 theorem coords_mul (t : A ⊗[R] A) (x : A) (i : ι) : coords bas (t * (x ⊗ₜ[R] (1 : A))) i = coords bas t i * x := by
   induction t with
-  | zero => rw [zero_mul, map_zero, Finsupp.zero_apply, zero_mul]
   | tmul a y => rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, coords_tmul, coords_tmul, smul_mul_assoc]
   | add s t hs ht => rw [add_mul, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply, hs, ht, add_mul]
 
 theorem mul_coords (t : A ⊗[R] A) (x : A) (i : ι) : coords bas ((x ⊗ₜ[R] (1 : A)) * t) i = x * coords bas t i := by
   induction t with
-  | zero => rw [mul_zero, map_zero, Finsupp.zero_apply, mul_zero]
   | tmul a y => rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, coords_tmul, coords_tmul, mul_smul_comm]
   | add s t hs ht => rw [mul_add, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply, hs, ht, mul_add]
 

@@ -29,7 +29,7 @@ variable {G : Type*} [Group G]
 
 /-- **Burnside.** A Sylow subgroup centralised by its normaliser has a normal complement. -/
 theorem exists_normal_complement [Finite G] {p : ℕ} [Fact p.Prime] (P : Sylow p G)
-    (hP : (P : Subgroup G).normalizer ≤ centralizer (P : Set G)) :
+    (hP : (Subgroup.normalizer (P : Set G)) ≤ centralizer (P : Set G)) :
     ∃ N : Subgroup G, N.Normal ∧ Nat.card N * Nat.card P = Nat.card G := by
   haveI : IsMulCommutative (P : Subgroup G) :=
     ⟨⟨fun y z => Subtype.ext ((hP (le_normalizer z.2)) y y.2)⟩⟩
@@ -101,7 +101,7 @@ theorem order144 (hG : Nat.card G = 144) :
     rw [h3, hG] at h2
     rwa [show (P : Subgroup G).index = 16 by omega] at h
   have h2 := card_sylow_modEq_one 3 G
-  have h3 : Nat.card (Sylow 3 G) = (P : Subgroup G).normalizer.index := P.card_eq_index_normalizer
+  have h3 : Nat.card (Sylow 3 G) = (Subgroup.normalizer (P : Set G)).index := P.card_eq_index_normalizer
   have h4 : Nat.card (Sylow 3 G) = 1 ∨ Nat.card (Sylow 3 G) = 4 ∨ Nat.card (Sylow 3 G) = 16 := by
     have h5 := Nat.le_of_dvd (by norm_num) h1
     generalize Nat.card (Sylow 3 G) = n at *
@@ -113,7 +113,7 @@ theorem order144 (hG : Nat.card G = 144) :
   · -- four Sylow 3-subgroups
     let f := MulAction.toPermHom G (Sylow 3 G)
     let K := f.ker
-    have hKN : ∀ Q : Sylow 3 G, K ≤ (Q : Subgroup G).normalizer := fun Q g hg => by
+    have hKN : ∀ Q : Sylow 3 G, K ≤ (Subgroup.normalizer (Q : Set G)) := fun Q g hg => by
       have h5 : g • Q = Q := by
         have := DFunLike.congr_fun ((MonoidHom.mem_ker (f := f)).1 hg) Q
         exact this
@@ -159,9 +159,9 @@ theorem order144 (hG : Nat.card G = 144) :
     · exact .inl ⟨R, hRn, h12⟩
   · -- sixteen Sylow 3-subgroups
     rw [h4] at h3
-    have h5 := (P : Subgroup G).normalizer.card_mul_index
+    have h5 := (Subgroup.normalizer (P : Set G)).card_mul_index
     rw [← h3, hG] at h5
-    have h6 : (P : Subgroup G) = (P : Subgroup G).normalizer :=
+    have h6 : (P : Subgroup G) = (Subgroup.normalizer (P : Set G)) :=
       eq_of_le_of_card_ge le_normalizer (by
         have : Nat.card (P : Subgroup G) = 9 := hP P
         omega)
