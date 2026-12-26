@@ -20,6 +20,7 @@ import Rado.Fan
 import Rado.Generic
 import Rado.GlobalCells
 import Rado.Glue
+import Rado.LocTriangulation
 import Rado.JordanDisc
 import Rado.JordanFan
 import Rado.RSCover
