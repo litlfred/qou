@@ -1,0 +1,9 @@
+# Retired to the Recycle Bin: retired-blocks/mass-archimedean-realisation/2026-12-26-curvature-rank-gb-stratification
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-26 | `folio/quantum-observable-universe/mass-archimedean-realisation/curvature-rank-gb-stratification-proof.jsonld` | 393f805de8b | conj:curvature-rank-gb-stratification is refuted by prop:curvature-rank-no-gb-stratification (every T_w has curvature rank infinity); its interpretation, table and proof sketch go with it | Chose "Refute it, reword the ten" on the decision card asking "Replace the curvature-rank conjecture by its refutation?" (2026-12-26 23:22Z) | kept |
+| 2026-12-26 | `folio/quantum-observable-universe/mass-archimedean-realisation/curvature-rank-gb-stratification-proof.md` | 393f805de8b | conj:curvature-rank-gb-stratification is refuted by prop:curvature-rank-no-gb-stratification (every T_w has curvature rank infinity); its interpretation, table and proof sketch go with it | Chose "Refute it, reword the ten" on the decision card asking "Replace the curvature-rank conjecture by its refutation?" (2026-12-26 23:22Z) | kept |
+| 2026-12-26 | `folio/quantum-observable-universe/mass-archimedean-realisation/curvature-rank-gb-stratification-proof.ts` | 393f805de8b | conj:curvature-rank-gb-stratification is refuted by prop:curvature-rank-no-gb-stratification (every T_w has curvature rank infinity); its interpretation, table and proof sketch go with it | Chose "Refute it, reword the ten" on the decision card asking "Replace the curvature-rank conjecture by its refutation?" (2026-12-26 23:22Z) | kept |
