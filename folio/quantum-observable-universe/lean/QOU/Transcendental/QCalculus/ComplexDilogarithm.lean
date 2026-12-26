@@ -1,3 +1,4 @@
+import QOU.Core.DilogCoeff
 /-
 # The complex dilogarithm `Li₂ : ℂ → ℂ` — the Mathlib gap, filled on the disc
 
@@ -110,22 +111,11 @@ noncomputable def cLiTwo (z : ℂ) : ℂ :=
   unfold cLiTwo
   simp
 
-/-- The coefficients of `Li₂` in standard indexing: `c₀ = 0`, `cₙ = 1/n²`. -/
-noncomputable def cLiTwoCoeff (n : ℕ) : ℂ := if n = 0 then 0 else ((n : ℂ) ^ 2)⁻¹
-
-
-@[simp] theorem cLiTwoCoeff_zero : cLiTwoCoeff 0 = 0 := by simp [cLiTwoCoeff]
-
-
-theorem cLiTwoCoeff_succ (k : ℕ) :
-    cLiTwoCoeff (k + 1) = (((k : ℂ) + 1) ^ 2)⁻¹ := by
-  simp only [cLiTwoCoeff, Nat.succ_ne_zero, if_false]
-  push_cast
-  ring_nf
-
+-- `cLiTwoCoeff`, `cLiTwoCoeff_zero` and `cLiTwoCoeff_succ` are in `QOU.Core.DilogCoeff`, over
+-- any field.
 
 /-- Every coefficient has norm `≤ 1`: `c₀ = 0` and `‖1/n²‖ = 1/n² ≤ 1`. -/
-theorem cLiTwoCoeff_norm_le_one (n : ℕ) : ‖cLiTwoCoeff n‖ ≤ 1 := by
+theorem cLiTwoCoeff_norm_le_one (n : ℕ) : ‖(cLiTwoCoeff n : ℂ)‖ ≤ 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
   · have h1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
@@ -144,9 +134,10 @@ defining series of `cLiTwo` is a genuine power series on the open unit disc.
 Step 3 — upgrading this to `AnalyticOnNhd ℂ cLiTwo (Metric.ball 0 1)`, which
 is what the identity theorem needs — is **not** done here. -/
 theorem cLiTwo_radius_ge_one :
-    1 ≤ (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).radius := by
+    1 ≤ (FormalMultilinearSeries.ofScalars ℂ (cLiTwoCoeff (K := ℂ))).radius := by
   have h : ∀ n : ℕ,
-      ‖FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff n‖ * ((1 : NNReal) : ℝ) ^ n ≤ 1 := by
+      ‖FormalMultilinearSeries.ofScalars ℂ (cLiTwoCoeff (K := ℂ)) n‖ *
+        ((1 : NNReal) : ℝ) ^ n ≤ 1 := by
     intro n
     rw [FormalMultilinearSeries.ofScalars_norm]
     simpa using cLiTwoCoeff_norm_le_one n

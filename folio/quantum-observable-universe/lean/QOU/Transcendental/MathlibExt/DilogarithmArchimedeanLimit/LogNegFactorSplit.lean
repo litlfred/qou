@@ -1,3 +1,4 @@
+import QOU.Core.QPochhammerDenomLocal
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
@@ -16,19 +17,8 @@ Archimedean step: T3 log_neg_factor_split
 
 namespace QPochhammer
 
-/-- Local restatement of the q-Pochhammer denominator, kept self-
-    contained so this Lean file does not depend on its sibling
-    `q-pochhammer-partial-product.lean`. The two definitions agree
-    by inspection. -/
--- Ref: [leitner2026] def:q-pochhammer-partial-product
-def denomPolyLocal (q x : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | n + 1 => (1 - x * q ^ n) * denomPolyLocal q x n
-
-/-- Local restatement of the partial product. -/
--- Ref: [leitner2026] def:q-pochhammer-partial-product
-noncomputable def partialProductLocal (q x : ℝ) (n : ℕ) : ℝ :=
-  (denomPolyLocal q x n)⁻¹
+-- `denomPolyLocal` and `partialProductLocal` are in `QOU.Core.QPochhammerDenomLocal`, over a
+-- commutative ring and a field.
 
 /-! ## Part B primitives — the substrate `q → 1⁺` continuation
 
