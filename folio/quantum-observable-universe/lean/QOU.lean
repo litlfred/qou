@@ -3043,6 +3043,7 @@ import QOU.Core.ofWeightDecomposition
 import QOU.Core.substrate_radial_coordinate
 import QOU.Core.volume_from_rigidity
 import QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftBridge
+import QOU.Cosmology.F27N28EpochFreeJwstDesiBbnBridge
 import QOU.DiscussionReview.EnergyChartRatio
 import QOU.DiscussionReview.FormalGroupTraceAdditive
 import QOU.DiscussionReview.H3SchurElementsBalanced
@@ -3254,6 +3255,7 @@ import QOU.FluidDynamics.yekutieli_obstruction_level
 import QOU.GaussManin.TwistedLegendrePicardFuchs
 import QOU.GaussManin.WeierstrassConnection
 import QOU.Gravity.EinsteinBianchiHalf
+import QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge
 import QOU.Gravity.N28PalatiniBicovariantUniquenessBridge
 import QOU.Gravity.PalatiniFrameVariation
 import QOU.Gravity.PalatiniTraceReversal
@@ -3600,6 +3602,7 @@ import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
+import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
@@ -4968,6 +4971,7 @@ import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVacuumCount
 import QOU.StandardModel.ElectroweakVacuumHom
+import QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge
 import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
@@ -5011,6 +5015,7 @@ import QOU.StandardModel.F3BringDoubletMeanSelection
 import QOU.StandardModel.F3F6N70SeesawMediatorAndSpectrumBridge
 import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
 import QOU.StandardModel.F3F9F10FlavorMixingAndOctantObstructionBridge
+import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 import QOU.StandardModel.F4SpectralActionPlancherelQuartic
 import QOU.StandardModel.F5N34N64WeinbergVolumeBulkBridge
@@ -5114,6 +5119,7 @@ import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
+import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
 import QOU.StandardModel.LeptonGFactorTree
@@ -5195,6 +5201,7 @@ import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.NeutrinoKnotWordRingMass
 import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
+import QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 import QOU.StandardModel.NeutrinolessDoubleBetaAndMajoranaBoundsBridge

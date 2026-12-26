@@ -1,0 +1,199 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:24:39.386821+00:00",
+  "commitSha": "048b6b61c50b17897a4e530ea087880ebd8e5b2b",
+  "assertions": [
+    {
+      "name": "sympy_all_9_stage_t2_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of Theorems 1-4 (9/9)"
+    },
+    {
+      "name": "dual_flint_vs_mpmath_max_relative_diff",
+      "computed": "6.25282799066e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "400-bit python-flint (arb) vs 115-dps mpmath across F4 lambda_Pl, desert spans, and all 3 RK4 RGE branches"
+    },
+    {
+      "name": "f4_plancherel_quartic_strictly_between_1_8_and_1_7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the input q_0: 1/8 < lambda_Pl = [3]_{q_0}^2 / 72 < 1/7 (0.1286705...)"
+    },
+    {
+      "name": "sm_1loop_beta_lambda_strictly_negative_at_MZ",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the benchmark couplings: top-Yukawa -6 y_t^4 strictly dominates 1-loop beta_lambda(M_Z) < 0"
+    },
+    {
+      "name": "pure_sm_branch_crosses_zero_below_MU",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the benchmark couplings (branch 1): pure-SM (lambda_3 = 0) runs negative across the 18-rung desert"
+    },
+    {
+      "name": "h2_portal_branches_stabilize_lambda_positive_and_perturbative_to_MU",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the benchmark couplings (branch 2): H_2 portal lambda_3 in {0.5, 0.75} lifts lambda(mu) > 0 to M_U with lambda_3(M_U) < 4 pi"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "ew-vacuum-stability-h2-portal",
+  "scriptFile": "ew_vacuum_stability_h2_portal_probe.py",
+  "scriptHash": "b3729f3f317f",
+  "scriptCommitSha": "86b1d5c84a1392d2335ca1095cf3359b590ebb11",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ew_vacuum_stability_h2_portal_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ew_vacuum_stability_h2_portal_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 + 115-dps FLINT/mpmath + SymPy F4+F6+F18 electroweak vacuum stability, top-Yukawa near-criticality, and H_2 (1.693 TeV) portal stabilization bridge (selected = none, 0 measurement pass/fail gates, external benchmark couplings labelled).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "external_benchmark_couplings": 4
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "external_benchmark_inputs": {
+      "role": "rounded measured couplings at M_Z, not derived from q_0",
+      "yt": "99/100",
+      "g3": "12/10",
+      "g2": "65/100",
+      "g1": "36/100",
+      "lambda3_illustrative": [
+        "1/2",
+        "3/4"
+      ]
+    },
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakVacuumStabilityAndH2PortalBridge.lean",
+    "lean_sha256": "21aec7d34ea653a38e5b1a47fea02b9eaf9cbd4b0fe6ab6c7a36fd458d2d028f",
+    "precision_config": {
+      "mpmath_work_dps": 115,
+      "flint_prec_bits": 400,
+      "output_dps": 85
+    },
+    "sympy_stage_t2_verification": {
+      "checks": {
+        "thm1_sm_beta_lam_8cleared_exact_match": true,
+        "thm1_yukawa_completed_square_identity": true,
+        "eval_ew_benchmark_corner_beta_negative": true,
+        "thm2_2hdm_bfb_cleared_identity": true,
+        "thm2_2hdm_bfb_necessity_ray_identity": true,
+        "thm3_h2_portal_sos_identity": true,
+        "thm3_custodial_landau_perturbativity_identity": true,
+        "eval_f4_plancherel_lt_1_over_7_near_q0": true,
+        "eval_desert_18rung_4pow18_s18_lt_1_near_q0": true
+      },
+      "all_zero_defects": true,
+      "count_passed": 9,
+      "count_total": 9
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "6.25282799066305e-115"
+    },
+    "pure_qou_f4_and_desert_scales": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "s0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "q3": "3.04370620853252198940201933568",
+      "lambda_Pl_q0": "0.128668715053603058810589619287",
+      "beta8_SM_at_MZ": "-33.15237076048514434859052",
+      "t_H2_from_MZ": "2.921583674650353873813474",
+      "t_4C_from_MZ": "10.22554286127623855834716",
+      "t_R_from_MZ": "20.45108572255247711669431",
+      "t_U_from_MZ": "29.21583674650353873813474",
+      "t_desert_H2_to_MU": "26.29425307185318486432126",
+      "lambda3_1loop_perturbativity_ceiling_4pi": "1.341168110900721415234856"
+    },
+    "symmetric_rge_branch_comparison": {
+      "selected": "none",
+      "pure_SM_lam3_0": {
+        "lambda_at_MH2": "0.06641416527569970880942604",
+        "lambda_at_MU": "-0.08107483002478726073646144",
+        "lambda_min_across_desert": "-0.08107483002478726073646144",
+        "yt_at_MU": "0.4963952926753116920445660",
+        "lambda3_at_MU": "0"
+      },
+      "H2_portal_custodial_lam3_0p5": {
+        "lambda_at_MH2": "0.06641416527569970880942604",
+        "lambda_at_MU": "0.08879391130443936804075148",
+        "lambda_min_across_desert": "0.005528964836696286289616607",
+        "yt_at_MU": "0.4956568010460506949408499",
+        "lambda3_at_MU": "0.9551140358390408698981149"
+      },
+      "H2_portal_custodial_lam3_0p75": {
+        "lambda_at_MH2": "0.06641416527569970880942604",
+        "lambda_at_MU": "1.339427228071491679077105",
+        "lambda_min_across_desert": "0.04593507718237985400713791",
+        "yt_at_MU": "0.4956568010460506949408499",
+        "lambda3_at_MU": "3.658093477307911028992526"
+      }
+    },
+    "honest_stability_verdict": {
+      "status": "OPEN (selected = none, fake_retirements = 0)",
+      "summary": "Pure-SM running from QOU's F4 Plancherel quartic lambda_Pl = 0.12867 runs negative before M_U under -6 y_t^4 dominance (metastable branch), whereas switching on the heavy (2,1)-hook doublet H_2 at M_{H_2}^{(2)} ~ 1.693 TeV with custodial portal lambda_3 in [0.5, 0.75] (well below the 1-loop perturbativity ceiling ~1.34) lifts lambda(mu) > 0 strictly across the entire 18-rung desert M_{H_2} -> M_{4C} -> M_R -> M_U without hitting a Landau pole. Microscopic derivation of (lambda_3, lambda_4, lambda_5) remains honestly open."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published experimental values and SM NNLO metastability analyses below are strictly diagnostic comparison targets; none of them enters the calculation and zero measurement-based pass/fail gates appear (#19239 Section 4).",
+      "references": {
+        "PDG_2024_Higgs_Top": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "m_H_GeV": "125.20",
+          "m_H_unc_GeV": "0.11",
+          "m_t_pole_GeV": "172.57",
+          "m_t_unc_GeV": "0.29"
+        },
+        "Buttazzo_et_al_2013_NNLO_Stability": {
+          "citation": "D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giudice, F. Sala, A. Salvio, A. Strumia, JHEP 12 (2013) 089",
+          "sm_instability_scale_log10_GeV_approx": "10.0",
+          "sm_vacuum_verdict": "metastable_long_lived_lifetime_exceeds_age_of_universe"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
