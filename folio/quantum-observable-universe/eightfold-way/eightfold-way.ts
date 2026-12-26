@@ -62,6 +62,7 @@ export default chapter({
         "meson-octet-traceless-split-scope",
         "meson-octet-naming",
         "meson-mass-splitting",
+        "gmo-size-witten-veneziano-premise",
         "octet-mass-formula-second-order",
         "octet-mass-formula-second-order-proof",
         "mass-ansatz-content-dichotomy",
