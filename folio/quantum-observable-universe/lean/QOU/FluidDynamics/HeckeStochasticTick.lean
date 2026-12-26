@@ -98,13 +98,10 @@ theorem bond_quadratic (q : Kˣ) :
   have e2 : (q : K) ^ 2 * (↑q⁻¹ : K) ^ 2 = 1 := by rw [← mul_pow, e, one_pow]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [bondT, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.add_apply,
-      Matrix.one_apply, smul_eq_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue,
-      if_true, zero_ne_one, one_ne_zero, if_false]
+    simp [bondT, Matrix.mul_apply, -Units.val_inv_eq_inv_val]
   · linear_combination e2
   · linear_combination (↑q⁻¹ : K) ^ 2 * (e - e2)
-  · linear_combination e - e2
+  · linear_combination -(↑q⁻¹ : K) * e
   · linear_combination (1 - (↑q⁻¹ : K) ^ 2) * (e - e2) + e2
 
 theorem bond_det (q : Kˣ) : (bondT q).det = -((↑q⁻¹ : K) ^ 2) := by
