@@ -3278,6 +3278,7 @@ import QOU.Gravity.ContactUnitAndMassUnit
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.Gravity.VacuumCouplingDropsOut
+import QOU.Gravity.WeightEqualsDeformation
 import QOU.Gravity.ChargedMatterCoupling
 import QOU.Gravity.ChargeFromDeformation
 import QOU.GrobnerShirshov.BlockSplayPBW
