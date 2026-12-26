@@ -35,3 +35,5 @@ states the theorem over C_p, with the existence of a branch; `coleman_polylog` i
 over Q_p with roots of unity, dense value group and residues algebraic over the prime field. A field is needed: Li_0 = z/(1-z) at
 every z != 1. Checks against main 5eab06f5c2: 118 modules compile, axioms propext/Classical.choice/Quot.sound, citation audit
 "proved", 16 ratchets clean, KG-UPDATE PASS, deletion guard OK, no duplicate names, preflight pass. Rebase before the PR.
+
+2026-12-26: PR #20282, stacked on #20281, all checks clean, labelled ready-to-merge; owner card 23:19Z 'Open and merge all three' (DR-2879).

@@ -33,3 +33,5 @@ for finite-dimensional blocks and U holomorphic on C* (the source takes Laurent 
 `IsSummation.unique` hold for Banach spaces; the rescaling identity `QDiffGauge.rescaled_iff` is over any commutative ring. Checks: 26
 modules compile, axioms propext/Classical.choice/Quot.sound, citation audit "proved", 16 ratchets clean, KG-UPDATE PASS, deletion
 guard OK, no duplicate names, preflight pass. Theorem 3.5 of the paper (the alien derivations lie in st(A)) stays open.
+
+2026-12-26: PR #20284 on main 8276dc3b61, all local checks clean; owner card 23:19Z 'Open and merge all three' (DR-2879).

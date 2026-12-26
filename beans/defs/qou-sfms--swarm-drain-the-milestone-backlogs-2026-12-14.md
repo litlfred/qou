@@ -803,3 +803,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-26 (R5-N1): PR #20235 (Fulman 1.2) ready to merge; PR #20221 corrects the Ram, Wenzl and Fulman citations, merge asked on a card; cards open for the Besser and Coleman PRs.
 
 2026-12-26 (R5-N1): Ramis-Sauloy Proposition 2.5 proved (qou-rs25), PR waits for a card.
+
+2026-12-26 (R5-N1): merge approved by owner cards and PRs open: #20221 (citations, DR-2878), #20235 (Fulman), #20281 (Besser), #20282 (Coleman, after #20281), #20284 (Ramis-Sauloy 2.5). Next candidate: arxiv-math-0411505v2 theorem 2 (Garoufalidis-Loebl).
