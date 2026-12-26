@@ -387,7 +387,8 @@ theorem ord_wronskian (hE : ∀ t : K, t ≠ 0 → ν t ≠ 0 → E t ≠ 0 ∧ 
       ext j
       refine Fin.cases ?_ (fun j => ?_) j
       · simp
-      · simp only [Fin.cons_succ]; field_simp
+      · simp only [Fin.cons_succ, div_eq_mul_inv]
+        linear_combination (-(f j.succ)) * mul_inv_cancel₀ hf0
     have key : wronskian E f = (f 0) ^ (n + 1) * wronskian E y := by
       conv_lhs => rw [hf']
       rw [wronskian_mul, wronskian_cons_one]

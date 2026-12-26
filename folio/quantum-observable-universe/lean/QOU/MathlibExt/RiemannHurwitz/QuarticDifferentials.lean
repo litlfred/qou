@@ -317,7 +317,7 @@ theorem quartic_line (hg : genus k E = 3)
   refine ⟨1, -c, .inl one_ne_zero, ?_⟩
   rw [map_neg, hc, map_one]
   have := hne h2
-  field_simp
+  rw [neg_mul, div_mul_cancel₀ _ this]
   ring
 
 end galois

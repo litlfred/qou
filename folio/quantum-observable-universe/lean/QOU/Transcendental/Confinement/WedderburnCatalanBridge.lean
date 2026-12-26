@@ -28,7 +28,7 @@ Discharges the Lean cross-check obligation of bean `qou-zsw6` (*Cross-check `[oe
    - `QOU.Interactions.catalan_G` lies strictly inside the certified Leibniz interval `[S₁₂, S₁₃]`;
    - `|QOU.Interactions.catalan_G − catalanDirichletSeries| < 9 / 10000`;
    - `|8 * QOU.Interactions.catalan_G − 8 * catalanDirichletSeries| < 8 / 1000` (`vol_B3 = 8 G`);
-   - `|QOU.Interactions.alpha_bind − QOU.Interactions.m_e * (8 * catalanDirichletSeries)| < 4 / 1000`.
+   - `|alpha_bind m_e − m_e * (8 * catalanDirichletSeries)| < 8 / 1000 * m_e` for every `m_e > 0`.
 
 -- Ref: [oeis-A006752] OEIS Foundation, Decimal expansion of Catalan's constant, https://oeis.org/A006752
 -- Ref: [lewin1981] L. Lewin, Polylogarithms and Associated Functions, North-Holland (1981), §1.7.8.
