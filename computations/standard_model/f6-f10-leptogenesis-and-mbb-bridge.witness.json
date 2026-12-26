@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:05:58.655064+00:00",
-  "commitSha": "d185f6fa6df495e972240194515a26499850894c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:10:26.355649+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_exact_4_stage_t2_mbb_davidson_ibarra_sphaleron_and_mstar_locks",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 122,
+  "durationMs": 11,
   "computation": "f6-f10-leptogenesis-and-mbb-bridge",
   "scriptFile": "f6_f10_leptogenesis_and_mbb_bridge_probe.py",
   "scriptHash": "705d7b10ac75",
@@ -90,7 +90,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -186,31 +186,31 @@
       "arms": [
         {
           "arm": "k_med_15_pure_ladder_M1_eq_Lam13",
-          "M1_GeV": "16118166198.43068108482713",
-          "eps1_max_davidson_ibarra": "1.603693170884620501587910336322229790938639034854903846405148142045932860503867236223e-6",
-          "etaB_max_at_kappa1": "1.561066377740504779979553912622895304805481601209474588739754459234660823671443516933e-8",
-          "etaB_at_strong_washout_K2_max_phase": "9.327047679457243623085431e-10",
-          "etaB_at_strong_washout_K3_max_phase": "1.129512651408418168106675e-10",
+          "M1_GeV": "16095000575.56710383336968",
+          "eps1_max_davidson_ibarra": "1.601388283918681127693140393536309537342193857168654874672797899909802161671014783823e-6",
+          "etaB_max_at_kappa1": "1.558822755573656288346621221046870760188971741211918571056167285467482720712036877611e-8",
+          "etaB_at_strong_washout_K2_max_phase": "9.313642502570933388375139e-10",
+          "etaB_at_strong_washout_K3_max_phase": "1.127889274171824453711681e-10",
           "post_hoc_vs_planck2018": {
             "role": "post_hoc_comparison_only",
-            "etaB_max_over_planck2018": "25.5744819420",
-            "required_kappa_times_sin_phi_eff": "0.0391014763180",
-            "required_sin_phi_eff_at_K2_solar_washout": "0.654440741570",
+            "etaB_max_over_planck2018": "25.5377253534",
+            "required_kappa_times_sin_phi_eff": "0.0391577552879",
+            "required_sin_phi_eff_at_K2_solar_washout": "0.655382681729",
             "inside_natural_K3_to_K2_strong_washout_window": true
           }
         },
         {
           "arm": "k_med_15_2loop_MR1110_over_Lam15",
-          "M1_GeV": "35669137388.17721534053524",
-          "eps1_max_davidson_ibarra": "3.548936729932372997730202528282884042568091719526365829836294065231772082081116217528e-6",
-          "etaB_max_at_kappa1": "3.454604600435972130824547726978377569780858584911250482362481347808097482227274553839e-8",
-          "etaB_at_strong_washout_K2_max_phase": "2.064054564327742833994408e-9",
-          "etaB_at_strong_washout_K3_max_phase": "2.499585960882686135574419e-10",
+          "M1_GeV": "35720476173.82833184228091",
+          "eps1_max_davidson_ibarra": "3.554044734089708276142973632410391808204387401678799321248760835401161984012430406972e-6",
+          "etaB_max_at_kappa1": "3.459576831840422325434877840222909643708547415092268199295139676407779025732260729305e-8",
+          "etaB_at_strong_washout_K2_max_phase": "2.067025369416103446691813e-9",
+          "etaB_at_strong_washout_K3_max_phase": "2.503183628705873548913691e-10",
           "post_hoc_vs_planck2018": {
             "role": "post_hoc_comparison_only",
-            "etaB_max_over_planck2018": "56.5957503348",
-            "required_kappa_times_sin_phi_eff": "0.0176691711672",
-            "required_sin_phi_eff_at_K2_solar_washout": "0.295728616166",
+            "etaB_max_over_planck2018": "56.6772089096",
+            "required_kappa_times_sin_phi_eff": "0.0176437763828",
+            "required_sin_phi_eff_at_K2_solar_washout": "0.295303584093",
             "inside_natural_K3_to_K2_strong_washout_window": true
           }
         }
