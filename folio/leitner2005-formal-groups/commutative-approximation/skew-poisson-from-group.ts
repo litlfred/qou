@@ -10,6 +10,5 @@ export default proposition({
   ],
   tags: ["skew-poisson", "commutative-approximation"],
   uses: ["prop:commutative-model", "def:skew-poisson", "rem:dist-quotient-setup"],
-  provedIn: { cite: "leitner2005", locator: "§6.2, Prop. 6.2.5" },
   cites: ["leitner2005"],
 });

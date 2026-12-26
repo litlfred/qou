@@ -10,6 +10,5 @@ export default proposition({
   ],
   tags: ["change-of-coordinates", "skew-poisson-morphism"],
   uses: ["prop:skew-poisson-from-group", "rem:tensor-decomposition", "lem:commutator-lemma"],
-  provedIn: { cite: "leitner2005", locator: "§6.3, Prop. 6.3.1" },
   cites: ["leitner2005"],
 });
