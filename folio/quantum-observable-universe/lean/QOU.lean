@@ -1389,6 +1389,7 @@ import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.VanDenBergh
 import MathlibExt.QuantumPlaneIrreducible
 import MathlibExt.QuantumPlaneOpposite
+import MathlibExt.QuantumSL2.ArcDiagrams
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction
 import MathlibExt.QuantumSL2.Contraction
@@ -1399,8 +1400,10 @@ import MathlibExt.QuantumSL2.KauffmanCrossing
 import MathlibExt.QuantumSL2.KauffmanSquare
 import MathlibExt.QuantumSL2.NaturalEnd
 import MathlibExt.QuantumSL2.NonPlanar
+import MathlibExt.QuantumSL2.PlanarOverRing
 import MathlibExt.QuantumSL2.SimpleEnd
 import MathlibExt.QuantumSL2.SquareEnd
+import MathlibExt.QuantumSL2.StrandBasis
 import MathlibExt.QuantumSL2.StrandPower
 import MathlibExt.QuantumSL2.StrandTower
 import MathlibExt.QuantumSL2.TensorTower
