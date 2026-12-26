@@ -109,8 +109,10 @@ theorem exists_top (T : com (mixed (d := d) q q⁻¹ m n)) {μ : Fin d → ℕ} 
     sum_mem fun p _ => sum_mem fun r _ => Subalgebra.smul_mem _
       (mul_mem (adjoinV_mem_gen hq hgen (E p.1 r.1).2) (adjoinW_mem_gen hq hgen (F p.2 r.2).2)) _, fun v hv => ?_,
     fun ν hν hs' v hv => ?_⟩
-  · obtain ⟨h1, h2⟩ := rows_of_top hq hgen hs hv
-    obtain ⟨h1', h2'⟩ := rows_of_top hq hgen hs (T.2.map_hw hv)
+  · obtain ⟨h1, h2⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs hv
+    obtain ⟨h1', h2'⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs (T.2.map_hw hv)
     have h3 : ∀ (p r : (Fin m → Fin d) × (Fin n → Fin d)), opV K d m n (E p.1 r.1).1 (opW K d m n (F p.2 r.2).1 v) =
         fun s => v r * ((πA (Pi.single p.1 1) : Tensor K d m) s.1 * (πB (Pi.single p.2 1) : Tensor K d n) s.2) := by
       rintro ⟨a, b⟩ ⟨a', b'⟩
@@ -149,7 +151,8 @@ theorem exists_top (T : com (mixed (d := d) q q⁻¹ m n)) {μ : Fin d → ℕ} 
       exact sum_congr rfl fun a _ => by ring
     simp only [h8]
     exact h6 _ (h2' x) y
-  · obtain ⟨h1, h2⟩ := rows_of_top hq hgen hs' hv
+  · obtain ⟨h1, h2⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs' hv
     have h3 : ∀ p r : (Fin m → Fin d) × (Fin n → Fin d),
         opV K d m n (E p.1 r.1).1 (opW K d m n (F p.2 r.2).1 v) = 0 := fun p r => by
       by_cases h : (fun x => ν x - n) = α
@@ -185,7 +188,8 @@ omit [NeZero d] in
 theorem sum_weight {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ∈ hw (mixed q q⁻¹ m n) μ)
     (hv0 : v ≠ 0) : ∑ x, μ x + n = m + d * n ∧ ∑ x, (μ x - n) ≤ m ∧ ∀ x, μ x ≤ m + n := by
   obtain ⟨⟨a, b⟩, hab⟩ := Function.ne_iff.1 hv0
-  have h1 := fun x => weight_of_mem hq hgen hv hab x
+  have h1 := fun x => weight_of_mem (mul_inv_cancel₀ hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) hv hab x
   refine ⟨?_, ?_, fun x => ?_⟩
   · have h2 := sum_congr (rfl : (univ : Finset (Fin d)) = univ) fun x _ => h1 x
     rwa [sum_add_distrib, sum_add_distrib, sum_content, sum_content, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h2
@@ -211,7 +215,8 @@ theorem lower_mem (H : com (mixed (d := d) q q⁻¹ (m + 1) n) ≤ gen d q q⁻�
     have h1 : ∑ x, (μ x + (n + 1 - μ x)) = ∑ x, ((μ x - (n + 1)) + (n + 1)) := sum_congr rfl fun x _ => by omega
     rw [sum_add_distrib, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h1
     omega
-  obtain ⟨x, hx, hx0⟩ := exists_e_ne_zero hq hgen (α := fun x => μ x - (n + 1)) (β := fun x => n + 1 - μ x) (μ := μ)
+  obtain ⟨x, hx, hx0⟩ := exists_e_ne_zero (mul_inv_cancel₀ hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) (α := fun x => μ x - (n + 1)) (β := fun x => n + 1 - μ x) (μ := μ)
     (fun i j hij => Nat.sub_le_sub_right (hdom i j hij) _) (fun i j hij => Nat.sub_le_sub_left (hdom i j hij) _) hs1 hs2
     fun x => by
       have h1 : n + 1 - μ x ≤ ∑ x, (n + 1 - μ x) := single_le_sum (f := fun x => n + 1 - μ x) (fun _ _ => Nat.zero_le _) (mem_univ x)

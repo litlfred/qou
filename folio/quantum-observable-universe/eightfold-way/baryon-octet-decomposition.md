@@ -33,9 +33,9 @@ octet is the subject here.
 
 **The eight states**
 
-Writing the weight as $(2I_3, Y)$ keeps every entry an integer.
+Writing the weight as $(2I_3, Y_s)$ keeps every entry an integer.
 
-| State | Content | $2I_3$ | $Y$ | $I$ |
+| State | Content | $2I_3$ | $Y_s$ | $I$ |
 |---|---|---|---|---|
 | $\mathfrak{p}$ | $uud$ | $+1$ | $+1$ | $1/2$ |
 | $\mathfrak{n}$ | $udd$ | $-1$ | $+1$ | $1/2$ |
@@ -67,7 +67,7 @@ for no mechanism.  This one is different, and the difference is proved:
   $\Sigma^0$.  The statement holds for an arbitrary target, not for
   real-valued masses alone
 .  Any mass formula built
-  from $(2I_3, Y)$ predicts $\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}$.
+  from $(2I_3, Y_s)$ predicts $\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}$.
 
 Experiment gives $\mathfrak{m}_\Lambda \approx 1115.7$ MeV against
 $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
@@ -77,11 +77,11 @@ The class is excluded outright.
 This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
 The obligation it creates falls on every framework, this one included --- a
-label beyond $(2I_3, Y)$ must be supplied.  Physically that label is isospin,
+label beyond $(2I_3, Y_s)$ must be supplied.  Physically that label is isospin,
 which is demonstrably not a function of the weight
 .  The decuplet incurs no such obligation
 , which is precisely why its
-equal-spacing rule runs on $Y$ alone while Gell-Mann--Okubo needs the isospin
+equal-spacing rule runs on $Y_s$ alone while Gell-Mann--Okubo needs the isospin
 Casimir as well.
 
 **Two twos, kept apart, and the diquark projector split**

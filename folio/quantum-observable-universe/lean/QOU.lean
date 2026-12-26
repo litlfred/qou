@@ -1386,6 +1386,7 @@ import QOU.BraidsAndKnots.ElectronWordCandidates
 import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
+import QOU.BraidsAndKnots.CupCongruence
 import QOU.BraidsAndKnots.CupChangeOfGenerators
 import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
 import QOU.BraidsAndKnots.KZGroupLikeFormal
@@ -2078,6 +2079,7 @@ import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.ColourSingletNullHomology
+import QOU.BringsSurface.ColourSingletSignTwisted
 import QOU.BringsSurface.TwistedColourFixedClasses
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GramConeMismatch
@@ -2499,6 +2501,7 @@ import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.QPochhammerPartialFractions
 import QOU.Core.ToddAhatHalfDensity
 import QOU.Core.KenyonDiracLaplacian
+import QOU.Core.IdealizerNoetherLadder
 import QOU.Core.HermFormBoundary
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
@@ -2741,7 +2744,6 @@ import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyFigureEightCover
-import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
 import QOU.Core.SignTwistCosets
@@ -3076,6 +3078,7 @@ import QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine
 import QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin
 import QOU.EightfoldWay.CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank
 import QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator
+import QOU.EightfoldWay.GmoEpsilonFromRungLaw
 import QOU.EightfoldWay.DecupletEqualSpacing
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.EightfoldWay.DualityIntertwinerIsHermitianForm
@@ -3186,6 +3189,7 @@ import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
 import QOU.StandardModel.ColourStringTensionValuation
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourPlaquetteWeightBridge
 import QOU.StandardModel.ColourStrongCouplingSeries
@@ -3485,6 +3489,7 @@ import QOU.MassTheory.BorromeanQuark
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.BraidedStrands
 import QOU.MassTheory.BranchConvexityBound
+import QOU.MassTheory.BranchStabiliserFiniteOrder
 import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
 import QOU.MassTheory.BreitWheelerProduct
@@ -4693,6 +4698,7 @@ import QOU.PreTranscription.T2BraidedPreFibre
 import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
 import QOU.PreTranscription.T2BimoduleMetricRatio
 import QOU.PreTranscription.T2NoBicovariantQLC
+import QOU.PreTranscription.T2HsBraidingNoUnitEigenvalue
 import QOU.PreTranscription.T2N44CellGluingLayers
 import QOU.PreTranscription.T2N44SplitIndependence
 import QOU.PreTranscription.T2N12BarParitySpin
@@ -4760,6 +4766,7 @@ import QOU.QuantumGroup.PodlesWeitzenbock
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.QuantumPlaneDualQKrawtchouk
+import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.Route4BraidedJet
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
@@ -9089,6 +9096,11 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLeHalfDecay
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyOneD4XPowLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussWindowSubSqrtLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsExpNegSubLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.CubicMomentLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsLaplaceCubicLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsRiemannSumSubIntegralLe
+import QOU.Transcendental.MathlibExt.LaplaceCubic.AbsLatticeLaplaceCubicLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsHalfGaussWindowSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsPowMulExpLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe

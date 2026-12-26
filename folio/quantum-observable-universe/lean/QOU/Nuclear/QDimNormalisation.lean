@@ -100,7 +100,7 @@ end Helpers
 
 section SmallCases
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ### The normalisation at `n = 5` and `n = 6`
 
@@ -111,29 +111,28 @@ from `BallotNumbers` rather than from a table:
     n = 5:  m = (1, 4, 5)        [2]⁵ = [6] + 4[4] + 5[2]
     n = 6:  m = (1, 5, 9, 5)     [2]⁶ = [7] + 5[5] + 9[3] + 5[1]
 
-Written with the `q`-integers expanded so `field_simp` supplies `q · q⁻¹ = 1`
-and `ring` closes them, matching the idiom of the `n = 3, 4` cases. -/
+Stated over any commutative ring with `q · q' = 1`, the `q`-integers expanded; each is a
+`linear_combination` of that one relation. The field forms (`q' = q⁻¹`) open `GeneralN`. -/
 
 /-- **`[2]⁵ = [6] + 4[4] + 5[2]`.** Coefficients `1, 4, 5` are
-`ballot 5 0, 1, 2` (`ballot_values_five`). -/
-theorem qdim_normalisation_five (q : R) (hq : q ≠ 0) :
-    (q + q⁻¹) ^ 5
-      = (q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5)
-        + 4 * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)
-        + 5 * (q + q⁻¹) := by
-  field_simp
-  ring
+`ballot 5 0, 1, 2` (`ballot_values_five`). Ring form: `q' = q⁻¹` is any inverse of `q`. -/
+theorem qdim_normalisation_fiveR (q qi : R) (hq : q * qi = 1) :
+    (q + qi) ^ 5
+      = (q ^ 5 + q ^ 3 + q + qi + qi ^ 3 + qi ^ 5)
+        + 4 * (q ^ 3 + q + qi + qi ^ 3)
+        + 5 * (q + qi) := by
+  linear_combination (5*(q + qi)*(q^2 + q*qi + qi^2 + 2)) * hq
 
 /-- **`[2]⁶ = [7] + 5[5] + 9[3] + 5[1]`.** Coefficients `1, 5, 9, 5` are
-`ballot 6 0, 1, 2, 3`. -/
-theorem qdim_normalisation_six (q : R) (hq : q ≠ 0) :
-    (q + q⁻¹) ^ 6
-      = (q ^ 6 + q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 + q⁻¹ ^ 6)
-        + 5 * (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
-        + 9 * (q ^ 2 + 1 + q⁻¹ ^ 2)
+`ballot 6 0, 1, 2, 3`. Ring form: `q' = q⁻¹` is any inverse of `q`. -/
+theorem qdim_normalisation_sixR (q qi : R) (hq : q * qi = 1) :
+    (q + qi) ^ 6
+      = (q ^ 6 + q ^ 4 + q ^ 2 + 1 + qi ^ 2 + qi ^ 4 + qi ^ 6)
+        + 5 * (q ^ 4 + q ^ 2 + 1 + qi ^ 2 + qi ^ 4)
+        + 9 * (q ^ 2 + 1 + qi ^ 2)
         + 5 * 1 := by
-  field_simp
-  ring
+  linear_combination (6*q^4 + 15*q^3*qi + 20*q^2*qi^2 + 15*q^2 + 15*q*qi^3 + 20*q*qi
+      + 6*qi^4 + 15*qi^2 + 20) * hq
 
 end SmallCases
 
@@ -166,6 +165,25 @@ it, which is how this file came to declare it open.
 -/
 
 variable {R : Type*} [Field R]
+
+/-- **`[2]⁵ = [6] + 4[4] + 5[2]`.** Coefficients `1, 4, 5` are
+`ballot 5 0, 1, 2` (`ballot_values_five`). -/
+theorem qdim_normalisation_five (q : R) (hq : q ≠ 0) :
+    (q + q⁻¹) ^ 5
+      = (q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5)
+        + 4 * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)
+        + 5 * (q + q⁻¹) :=
+  qdim_normalisation_fiveR q q⁻¹ (mul_inv_cancel₀ hq)
+
+/-- **`[2]⁶ = [7] + 5[5] + 9[3] + 5[1]`.** Coefficients `1, 5, 9, 5` are
+`ballot 6 0, 1, 2, 3`. -/
+theorem qdim_normalisation_six (q : R) (hq : q ≠ 0) :
+    (q + q⁻¹) ^ 6
+      = (q ^ 6 + q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 + q⁻¹ ^ 6)
+        + 5 * (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
+        + 9 * (q ^ 2 + 1 + q⁻¹ ^ 2)
+        + 5 * 1 :=
+  qdim_normalisation_sixR q q⁻¹ (mul_inv_cancel₀ hq)
 
 /-- **The two `ballot` definitions agree**, `((m_k(n) : ℤ) : R) = m_k(n)`.
 

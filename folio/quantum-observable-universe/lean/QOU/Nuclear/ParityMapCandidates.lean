@@ -119,8 +119,17 @@ theorem zD_sub_h (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : zD q - (q - q⁻¹) = 
     linear_combination this
   have h' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   unfold zD
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  have e3 := mul_inv_cancel₀ hq2'
+  simp only [div_eq_mul_inv, inv_inv] at e3 ⊢
+  · linear_combination (-q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2
+      + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹
+      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*(q⁻¹ ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹
+      + q*q⁻¹^4*(q⁻¹ ^ 2 + 1)⁻¹ - q*q⁻¹^2 + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹) * e
+      + (q^3*q⁻¹^3*(q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ + q^3*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2
+      + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹)) * e2 + (-q^3*q⁻¹^3*(q ^ 2
+      + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q + q⁻¹)) * e3
 
 /-- `h − z_D = −z_D(q⁻¹)`: the eigenline swap moves the Markov parameter off `z_D`. -/
 theorem h_sub_zD (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : (q - q⁻¹) - zD q = -zD q⁻¹ := by
@@ -135,7 +144,12 @@ theorem h_sub_zD_ne (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0
     (q - q⁻¹) - zD q ≠ zD q := by
   intro e
   have hk : (q - q⁻¹) - 2 * zD q = -(q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-    unfold zD; field_simp; ring
+    unfold zD
+    have e := mul_inv_cancel₀ hq
+    have e2 := mul_inv_cancel₀ hq2
+    simp only [div_eq_mul_inv, mul_inv]
+    · linear_combination (2*q^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹*(q ^ 2 + 1)⁻¹ - q - q⁻¹*(q ^ 2 + 1)⁻¹
+        + q⁻¹) * e + (-q*q⁻¹*(q - q⁻¹)) * e2
   have h0 : (q - q⁻¹) - 2 * zD q = 0 := by linear_combination e
   rw [hk, div_eq_zero_iff, neg_eq_zero] at h0
   rcases h0 with h0 | h0
