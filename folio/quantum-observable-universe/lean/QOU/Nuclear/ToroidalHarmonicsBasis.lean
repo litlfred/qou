@@ -59,8 +59,31 @@ theorem toroidal_ode_to_markov_w
   have h_2_ne : (2 : K) ≠ 0 := two_ne_zero
   have h_4_ne : (4 : K) ≠ 0 := by norm_num
   have h_2w_ne : (2 : K) * w ≠ 0 := mul_ne_zero h_2_ne hw_ne
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (4*w^2*w⁻¹^2*2⁻¹^2*(16*w^4*(D (D f))*w⁻¹^2*2⁻¹^2
+      - 32*w^4*(D (D f))*w⁻¹*2⁻¹ + 16*w^3*(D (D f))
+      + 32*w^3*(D f)*w⁻¹^2*2⁻¹^2 - 64*w^3*(D f)*w⁻¹*2⁻¹ - 4*w^2*(D (D f)) - 16*w^2*(D f)*w⁻¹*2⁻¹
+      + 32*w^2*(D f) - f)) * (mul_inv_cancel₀ h_4_ne)
+      + (-w^2*w⁻¹^2*(128*w^4*(D (D f))*w⁻¹^2*2⁻¹^3*4⁻¹ - 32*w^4*(D (D f))*w⁻¹^2*2⁻¹^3
+      + 64*w^4*(D (D f))*w⁻¹^2*2⁻¹^2*4⁻¹ - 16*w^4*(D (D f))*w⁻¹^2*2⁻¹^2
+      - 256*w^4*(D (D f))*w⁻¹*2⁻¹^2*4⁻¹ + 64*w^4*(D (D f))*w⁻¹*2⁻¹^2
+      + 32*w^4*(D (D f))*w⁻¹*2⁻¹ - 32*w^3*(D (D f))*2⁻¹ - 16*w^3*(D (D f))
+      + 256*w^3*(D f)*w⁻¹^2*2⁻¹^3*4⁻¹ - 64*w^3*(D f)*w⁻¹^2*2⁻¹^3
+      + 128*w^3*(D f)*w⁻¹^2*2⁻¹^2*4⁻¹ - 32*w^3*(D f)*w⁻¹^2*2⁻¹^2 - 512*w^3*(D f)*w⁻¹*2⁻¹^2*4⁻¹
+      + 128*w^3*(D f)*w⁻¹*2⁻¹^2 + 64*w^3*(D f)*w⁻¹*2⁻¹ + 8*w^2*(D (D f))*2⁻¹
+      + 4*w^2*(D (D f)) - 128*w^2*(D f)*w⁻¹*2⁻¹^2*4⁻¹ + 32*w^2*(D f)*w⁻¹*2⁻¹^2
+      + 16*w^2*(D f)*w⁻¹*2⁻¹ - 64*w^2*(D f)*2⁻¹ - 32*w^2*(D f) - 8*f*2⁻¹*4⁻¹ + 2*f*2⁻¹ - 4*f*4⁻¹
+      + f)) * (mul_inv_cancel₀ (left_ne_zero_of_mul h_2w_ne))
+      + (-64*w^5*(D (D f))*w⁻¹^3*2⁻¹^2*4⁻¹ + 16*w^5*(D (D f))*w⁻¹^3*2⁻¹^2
+      + 256*w^5*(D (D f))*w⁻¹^2*2⁻¹^2*4⁻¹ - 32*w^5*(D (D f))*w⁻¹^2*2⁻¹
+      - 64*w^4*(D (D f))*w⁻¹^2*2⁻¹^2*4⁻¹
+      + 16*w^4*(D (D f))*w⁻¹^2*2⁻¹^2 - 32*w^4*(D (D f))*w⁻¹*2⁻¹
+      + 16*w^4*(D (D f))*w⁻¹ - 128*w^4*(D f)*w⁻¹^3*2⁻¹^2*4⁻¹ + 32*w^4*(D f)*w⁻¹^3*2⁻¹^2
+      + 512*w^4*(D f)*w⁻¹^2*2⁻¹^2*4⁻¹ - 64*w^4*(D f)*w⁻¹^2*2⁻¹ - 4*w^3*(D (D f))*w⁻¹
+      + 16*w^3*(D (D f))
+      + 32*w^3*(D f)*w⁻¹^2*2⁻¹^2 - 16*w^3*(D f)*w⁻¹^2*2⁻¹ - 64*w^3*(D f)*w⁻¹*2⁻¹
+      + 32*w^3*(D f)*w⁻¹ - 4*w^2*(D (D f)) - 16*w^2*(D f)*w⁻¹*2⁻¹ + 32*w^2*(D f)
+      + 4*w*f*w⁻¹*4⁻¹ - w*f*w⁻¹ + 4*f*4⁻¹ - f) * (mul_inv_cancel₀ (right_ne_zero_of_mul h_2w_ne))
 
 /-- The `f`-map order-gap (`c_1 = 0`) corresponds to the mode-selective projection isolating
 the principal half-integer toroidal harmonic mode (`m = 1/2`), where `m² - 1/4 = 0`. -/

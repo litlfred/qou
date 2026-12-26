@@ -106,8 +106,10 @@ theorem bracket2half_silverOf {r : K} (hr : 0 < r) (hr2 : r ^ 2 = 2) :
     bracket2half (silverOf r) = r := by
   unfold bracket2half silverOf
   have hpos : (0 : K) < 1 + r := by linarith
-  field_simp
-  nlinarith [hr2, hr]
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (2⁻¹ * (1 + r)⁻¹ - (1 + r)⁻¹) * hr2 + ((r + 2) * (1 + r)⁻¹) * mul_inv_cancel₀ h2
+    + r * mul_inv_cancel₀ hpos.ne'
 
 /-- **CONTROL — `chiBlock3` does NOT vanish at the silver ratio.**
 
