@@ -2,7 +2,7 @@
 # qou-kfjr
 $schema: bean/1.0.0
 title: Collect complexified-cartan-modular-double-hitchin into one block theorem; derive Gysin inputs and theta counts
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
