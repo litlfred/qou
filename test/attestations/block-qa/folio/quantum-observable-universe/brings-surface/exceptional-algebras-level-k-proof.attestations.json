@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-level-k-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/exceptional-algebras-level-k-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a7931915ec1",
+          "ts": "5c2406ce1117"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "28806de42ae03d2bf28fdf55b5cce8bd2784453a",
+        "evidence": "Steps compared with TLExceptionalSix, TLExceptionalEight, TLPathSign, TLPathCommutative, TLPathRepresent, TLVertexBraiding, LinPresheafAlgebra",
+        "notes": "Compared by the author of the text; not an independent review"
+      }
+    ]
+  }
+}

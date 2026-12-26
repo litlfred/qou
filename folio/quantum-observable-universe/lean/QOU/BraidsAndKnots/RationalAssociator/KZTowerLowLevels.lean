@@ -8,7 +8,9 @@ import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 modulo degree `N` for the exponential `e^{X/2}` (cited result: Drinfeld 1991 §5, Drinfeld 1990
 §2). The levels `N ≤ 10` are proved in `KZLevelTen.lean` from one explicit rational associator
 (`kzAssociatorExists_le_ten`), over every commutative `ℚ`-algebra. Hence the class is equivalent to
-its levels `N ≥ 11` (`kzAssociatorExists_of_eleven_le`).
+its levels `N ≥ 11` (`kzAssociatorExists_of_eleven_le`). The class itself holds over every commutative
+`ℚ`-algebra (`kzAssociatorExists_of_algebra`, `AllLevelsTower.lean`), through the KZ associator over
+`ℂ`; the levels here need no analysis.
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator

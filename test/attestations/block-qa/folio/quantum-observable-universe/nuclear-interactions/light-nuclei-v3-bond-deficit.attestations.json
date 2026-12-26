@@ -72,6 +72,22 @@
         "reviewed_at": "2026-12-18T14:53:12.517834Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Items 1-2 vs lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean lightNuclei_v3_bond_deficit_package (:500): trV3Core/trV3TwoBond are computed from an explicit permutation-basis Ocneanu-Markov evaluator (trBasis, ME) with Hecke/braid/Markov sanity identities (me_h4_hecke_and_markov_identities); closed forms, difference, vanishing on z^2-hz-1=0, convention-D cleared identities, field form with IsUnit q, q^2+1, denominator (= md's nonzero hypotheses), and h^4/h^6 remainder with IsUnit 4 - all match. The q0 evaluation paragraph is explicitly outside the proposition with no Lean (owner cards 2026-12-07/12-11). Compiled clean 2026-12-18. Note: proof item 2 pastes a linear_combination certificate; an explanation via h^2+4=(q+q^-1)^2 and z(q+q^-1)=q^2 would read better (exposition, not agreement)."
+      },
+      {
+        "field_hash": {
+          "md": "242cd7245808",
+          "ts": "74e6ff4d1ca9",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

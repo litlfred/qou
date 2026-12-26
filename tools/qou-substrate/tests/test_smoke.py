@@ -107,13 +107,13 @@ def test_precision_set_compute_dps():
     from qou_substrate import set_compute_dps, COMPUTE_DPS
     from mpmath import mp
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
     set_compute_dps(80)
-    assert mp.dps == 80
+    assert 80 == mp.dps
     set_compute_dps()
-    assert mp.dps == COMPUTE_DPS
+    assert COMPUTE_DPS == mp.dps
 
 
 def test_precision_fmt_short_circuits_non_mpf():

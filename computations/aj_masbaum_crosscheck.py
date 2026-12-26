@@ -173,7 +173,10 @@ def main() -> int:
         wb.add_data("verdict", verdict)
         wb.add_assertion("fig8_matches_masbaum", okFE, True)
         wb.add_assertion("trefoil_matches_masbaum", okTR, True)
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact colored-Jones cross-check against Masbaum formulas across generic test q values; no q0 anchor pin",
+        })
         print(f"  Witness: {out}")
     except Exception as exc:  # noqa: BLE001
         print(f"  (witness skipped: {exc})")

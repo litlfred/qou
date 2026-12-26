@@ -1466,11 +1466,11 @@ theorem s5_protects_fourth_lepton_s4_unlocks_pairing {F : Type*} [Field F]
         simp only [Submodule.coe_add, Submodule.coe_smul_of_tower, Pi.add_apply, Pi.smul_apply,
           smul_eq_mul, singletStd, root3]
         fin_cases k
-        · dsimp; field_simp [h4]; ring
-        · dsimp; field_simp [h4]; ring
-        · dsimp; field_simp [h4]; ring
-        · dsimp; field_simp [h4]; linear_combination 4 * hsum
-        · dsimp; field_simp [h4]; ring
+        · dsimp; ring
+        · dsimp; ring
+        · dsimp; ring
+        · dsimp; linear_combination hsum + x.1 4 * mul_inv_cancel₀ h4
+        · dsimp; linear_combination (-x.1 4) * mul_inv_cancel₀ h4
       conv_lhs => rw [hx_decomp]
       simp [hroot3_zero]
     refine ⟨hformula, ?_⟩
@@ -1568,11 +1568,11 @@ theorem eq_hadamard_decomp_bringStd {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
   simp only [Submodule.coe_add, Submodule.coe_smul_of_tower, Pi.add_apply, Pi.smul_apply,
     smul_eq_mul, singletStd, kleinVec1, kleinVec2, kleinVec3]
   fin_cases k
-  · dsimp; field_simp [h4]; linear_combination hsum
-  · dsimp; field_simp [h4]; linear_combination hsum
-  · dsimp; field_simp [h4]; linear_combination hsum
-  · dsimp; field_simp [h4]; linear_combination hsum
-  · dsimp; field_simp [h4]; ring
+  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 0 * mul_inv_cancel₀ h4
+  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 1 * mul_inv_cancel₀ h4
+  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 2 * mul_inv_cancel₀ h4
+  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 3 * mul_inv_cancel₀ h4
+  · dsimp; linear_combination (-x.1 4) * mul_inv_cancel₀ h4
 
 private theorem kleinVecs_zero_of_v4_inv {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
     (Φ : BringStdSubmodule F →ₗ[F] F)

@@ -204,7 +204,10 @@ def main() -> int:
                 "is real."),
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact integer denominator catalog of QOU Habiro polynomial closures; no q0 dependence",
+    })
     print(f"  Witness: qbeta-rung1-div25-denominator-catalog-probe.witness.json")
     return 0
 

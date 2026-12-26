@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "39e17c625349",
+          "ts": "94ee6dc31360",
+          "lean": "55762bdfd70b",
+          "lean_statement": "8c4f3a557ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "(1)-(4) = adj_annihilator, eigen_mean_zero, eigen_four_const, ihara_rh/ihara_factor_rh with the same hypotheses (real v≠0, Σv=0; μ²<12 via (2)). Narrative follows key (apply Q(A)=56J to an eigenvector) and the re/im split of ihara_factor_rh. Ihara–Bass and Ramanujan definition cited and marked not proved.",
+        "notes": "Suggest: context sentence '(2) and (3) say that Γ is connected and Ramanujan' silently uses that A is symmetric (A_symm), so an eigenvector for μ≠4 is orthogonal to 1 and has zero sum; add that clause. 'so the graph is connected' could add: the indicator of a component would be a non-constant 4-eigenvector."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "39e17c625349",
+          "ts": "94ee6dc31360",
+          "lean": "55762bdfd70b",
+          "lean_statement": "8c4f3a557ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "Verified: Q(A)=56J recomputed with sympy from nbrT (and m1L matches (A+2)(A+3)); Q(4)=2·4·5·6·7=1680=56·30; spectrum 4^1 2^11 0^5 (-1)^4 (-2)^5 (-3)^4, all non-trivial |μ|≤3<2√3. Root location: Im gives y(6x-μ)=0, y=0 excluded by discriminant μ²-12<0, Re with μ=6x gives 1-3x²-3y²=0. Ihara–Bass exponent |E|-|V|=30, q=3 correct."
+      }
+    ]
+  }
+}

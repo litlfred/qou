@@ -1,0 +1,54 @@
+{
+ "checks": {
+  "hecke0": true,
+  "hecke1": true,
+  "braid": true,
+  "V_def": true
+ },
+ "Q1": {
+  "mu_onto_Zh": true,
+  "R_generators": 7,
+  "R_rank_Qh": 7,
+  "mu_R_zero": true,
+  "R_basis": [
+   {
+    "s0s0": "1"
+   },
+   {
+    "s0s1": "1"
+   },
+   {
+    "s0V": "1"
+   },
+   {
+    "s1s1": "1"
+   },
+   {
+    "s1s0": "-h",
+    "s1V": "-1",
+    "Vs0": "1"
+   },
+   {
+    "Vs1": "1"
+   },
+   {
+    "s1s0": "-1",
+    "VV": "1"
+   }
+  ]
+ },
+ "Q2": {
+  "rank_WR_plus_RW_Qh": 27,
+  "target": 27
+ },
+ "Q3": {
+  "unit_pivots": 27,
+  "rows_left": 0,
+  "remaining_entries": []
+ },
+ "Q4": {
+  "rank_R": 7,
+  "rank_R_plus_tauR": 9,
+  "dim_R_cap_tauR": 5
+ }
+}

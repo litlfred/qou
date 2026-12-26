@@ -37,14 +37,15 @@ theorem electrical_collision_rewrite_bridge :
        (N.kron hL hS hN).c a b = N.c a b + x ∧
          (N.kron hL hS hN).c b c = N.c b c + y ∧
          (N.kron hL hS hN).c c a = N.c c a + z) ∧
-    (∀ {K : Type*} [Field K] {x y z : K},
-      x ≠ 0 → y ≠ 0 → z ≠ 0 → x * y + y * z + z * x ≠ 0 →
+    (∀ {K : Type*} [CommRing K] {x y z : K},
+      IsUnit x → IsUnit y → IsUnit z → IsUnit (x * y + y * z + z * x) →
       let s := x * y + y * z + z * x
-      let ga := s / y
-      let gb := s / z
-      let gc := s / x
+      let ga := s * Ring.inverse y
+      let gb := s * Ring.inverse z
+      let gc := s * Ring.inverse x
       let d := ga + gb + gc
-      ga * gb / d = x ∧ gb * gc / d = y ∧ gc * ga / d = z ∧
+      ga * gb * Ring.inverse d = x ∧ gb * gc * Ring.inverse d = y ∧
+        gc * ga * Ring.inverse d = z ∧
         MathlibExt.Electrical.Cited.kennellyYDelta gc ga gb = (x, y, z)) ∧
     (∀ {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
        (u : (Matrix n n R)ˣ) (W : Matrix n n R),

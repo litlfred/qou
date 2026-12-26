@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kowalski2008",
+  "type": "book",
+  "title": "The Large Sieve and its Applications: Arithmetic Geometry, Random Walks and Discrete Groups",
+  "author": [
+    {
+      "family": "Kowalski",
+      "given": "Emmanuel"
+    }
+  ],
+  "collection-title": "Cambridge Tracts in Mathematics",
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1017/CBO9780511542947"
+}

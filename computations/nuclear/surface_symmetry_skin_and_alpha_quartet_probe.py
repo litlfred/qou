@@ -1390,6 +1390,43 @@ def main() -> int:
         source="M1 + M2 two-channel symmetry-skin, Fock-Slater proton exchange, and Nolen-Schiffer 36-mirror-doublet audit",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_binding_and_rest_masses": {
+                    "count": 2548,
+                    "qbeta_pairs": 1013,
+                    "qalpha_emitters": 1051,
+                    "mirror_doublets": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "NUBASE2020_alpha_half_lives": {
+                    "count": 6,
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF",
+                },
+                "PREX2_208Pb_neutron_skin_fm": {
+                    "value": "0.283",
+                    "uncertainty": "0.071",
+                    "unit": "fm",
+                    "citation": "PREX-2 Collaboration (Adhikari et al., PRL 126, 2021)",
+                },
+                "CREX_48Ca_neutron_skin_fm": {
+                    "value": "0.121",
+                    "uncertainty": "0.035",
+                    "unit": "fm",
+                    "citation": "CREX Collaboration (Adhikari et al., PRL 129, 2022)",
+                },
+                "nuclear_charge_radii": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013)",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for arm_name, *_ in arm_specs:

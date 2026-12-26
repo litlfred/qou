@@ -15,8 +15,8 @@ export default proposition({
     ref: "qou:QOU.Knot.FigureEightVolume.kashaev_eq_sum",
     validation: "leanok",
   },
-  uses: ["def:habiro-ring"],
-  cites: ["kashaev1997", "murakami-murakami2001", "habiro2008"],
+  uses: ["def:habiro-ring", "thm:coloured-jones-twist-knots"],
+  cites: ["kashaev1997", "murakami-murakami2001"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"that identification is cited, not formalised.\"" },
   ],

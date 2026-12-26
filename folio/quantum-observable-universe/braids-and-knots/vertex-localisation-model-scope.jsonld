@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vertex-localisation-model-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-localisation-model-scope",
+  "kind": "remark",
+  "title": "A model for vertices on the exceptional divisor and a limit on completeness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
+  "cites": [
+    "references/hartshorne-1977"
+  ],
+  "tags": [
+    "vertex-operator",
+    "exceptional-divisor",
+    "hecke-algebra",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.refutes_base_shift_and_unrestricted_noninjective_completeness",
+  "text": "vertex-localisation-model-scope.md",
+  "provenance": "authored"
+}

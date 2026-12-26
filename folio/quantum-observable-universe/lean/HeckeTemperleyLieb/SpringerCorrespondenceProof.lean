@@ -33,6 +33,10 @@ strict partial flags. Neither mentions a Specht module, a dominance order, irred
 * `exists_topCounts`, `exists_pointCounts` (`SpringerDataExists`): such data exist, over every such
   coefficient ring, so the theorems are not vacuous.
 
+For the Garsia–Procesi rings, the algebraic model of the cohomology of the Springer fibres, `SpringerThm21`
+holds with no counting hypothesis (`springer_gp` in `SpringerGarsiaProcesi.lean`). Theorem 2.1 itself, about
+étale cohomology, stays cited.
+
 -- Ref: [borho1983partial] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
 -/
 

@@ -61,7 +61,7 @@ Refs:
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-- **Left normal form**: `L_{k+1} L_{k+2} = (uv) N (uv) N (uv)` with `u = σ_k`, `v = σ_{k+1}`,
 `N = L_k`.  One braid move, one commutation of `N` past `v`. -/

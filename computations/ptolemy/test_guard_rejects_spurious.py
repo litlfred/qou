@@ -26,7 +26,8 @@ if not _RES.exists():
     pytest.skip(_REASON, allow_module_level=True)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from exact_algebraic import all_roots_mp  # noqa: E402
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 core = ast.literal_eval(open('L6a4_c1_q_sl5_P.res').read().strip().rstrip(':'))[1]
 vnames, linform = core[3], core[4]; blk = core[5][1]
 w, den, nums = blk[0][1], blk[1][1], blk[2]

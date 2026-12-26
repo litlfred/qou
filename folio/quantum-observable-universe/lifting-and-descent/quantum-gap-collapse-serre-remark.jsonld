@@ -15,7 +15,8 @@
   "title": "The canonical ring of Bring's curve and its Gorenstein duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
-    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring"
+    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring",
+    "papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality"
   ],
   "cites": [
     "references/edge1978",

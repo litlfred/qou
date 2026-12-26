@@ -1,0 +1,289 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:03:40.515797+00:00",
+  "commitSha": "70d342215895f79dbad66247c383a0ef07606969",
+  "assertions": [
+    {
+      "name": "woronowicz_2d_exact_polynomials_and_deck_involution",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_exact_curvatures_cleared"
+    },
+    {
+      "name": "classical_finiteness_unique_lock_u2_w1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.classical_finiteness_unique_lock"
+    },
+    {
+      "name": "universal_2d_all_connection_nogo_and_two_branch_classification",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.universal_2d_all_connection_nogo"
+    },
+    {
+      "name": "woronowicz_betti_1_4_6_4_1_and_omega4_rank1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_4form_soldering_and_holst_suppression"
+    },
+    {
+      "name": "palatini_3d_automatic_bimodule_selection_Z_eq_0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_3d_automatic_bimodule_selection"
+    },
+    {
+      "name": "holst_4form_deck_odd_o_h5_suppression",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_4form_soldering_and_holst_suppression"
+    },
+    {
+      "name": "palatini_levi_civita_splitting_and_curvature_permanence_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_hs_bm_splitting"
+    },
+    {
+      "name": "strict_curvature_ordering_chain_Pal_lt_HS_lt_BM_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.palatini_hs_bm_ordering_chain"
+    },
+    {
+      "name": "bianchi_o_h_lock_and_o_h2_suppression_over_4x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini.divGBianchiPalNum"
+    },
+    {
+      "name": "dual_engine_110dps_flint_mpmath_agreement",
+      "computed": "2.09409098016256387e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Dual python-flint (115-dps) vs mpmath (110-dps) cross-verification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 68,
+  "computation": "n28-full-bicovariant-exhaustion-palatini",
+  "scriptFile": "n28_full_bicovariant_exhaustion_palatini_probe.py",
+  "scriptHash": "793d54dd349e",
+  "scriptCommitSha": "70d342215895f79dbad66247c383a0ef07606969",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_full_bicovariant_exhaustion_palatini_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_full_bicovariant_exhaustion_palatini_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini",
+  "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/N28FullBicovariantExhaustionAndPalatini.lean",
+  "n28_honest_status": {
+    "retired": false,
+    "status": "NARROWED_EXHAUSTIVELY_NOT_RETIRED",
+    "remaining_atoms": [
+      "Continuum coframe soldering Reading mapping algebraic Pal_4 = ([2]_q H / q^2) R_q onto physical spacetime tetrad e^a_mu.",
+      "Irreducible O(H) universal Bianchi obstruction (|div_1(G_q)_theta / H| >= 93/112 on Div_2 AND Spatial-S^3; exact 2D No-Go).",
+      "Irreducible O(H) noncommutative Palatini-vs-metricity split between nabla_HS (Div_2 = 0, Spatial-S^3 = 0, div1_G = +3/2 H) and nabla_Pal (delta S_Pal = 0, Z = 0 automatic, R_q < 0 permanent, Spatial-S^3 = 0, div1_g = +H/2, div1_G = +3/2 H)."
+    ],
+    "eliminated_candidate": "nabla_BM (fails Div_2 by +3/2 H, fails Spatial-S^3 by +3/2 H, premature R_q sign flip at H_crit = 0.2449, 5x larger O(h^5) Holst term than HS and 10x larger than Pal)."
+  },
+  "precision": {
+    "work_dps": 110,
+    "output_dps": 85,
+    "flint_dps": 115,
+    "elapsed_ms": 22202,
+    "flint_max_radius": "3.49396487445205117e-115",
+    "dual_engine_max_rel_diff": "2.09409098016256387e-110"
+  },
+  "exact_woronowicz_verification": {
+    "poly2d_exact_zero_defect": true,
+    "deck_involution_2d_exact": true,
+    "betti_1_4_6_4_1_exact": true,
+    "omega4_rank1_and_palatini_soldering_exact": true,
+    "palatini_3d_automatic_bimodule_exact": true,
+    "holst_4form_o_h5_exact": true,
+    "classical_finiteness_lock_exact": true,
+    "universal_2d_all_connection_nogo_exact": true,
+    "div_and_spatial_roots": "[(1/2, -1/2) = nabla_HS, (3/56, -23/56) = companion]",
+    "div_and_bianchi_unique_root": "(-1/2, -3/10) [kills r_theta at O(H); forces c_sp = +31/50]",
+    "minimal_bianchi_on_div_and_spatial": "93/112"
+  },
+  "anchor_q0_proton": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+    "H0": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+    "q2_0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+    "palatini_soldering_ratio_Pal4_over_Rq": "0.07133517529749624441327050225362444558590381665198644607532688098998572112749868850179",
+    "hess2d_det_at_q0": "-1885.021093544071593616089942810998634382493292313047533184103934460765256082245653281",
+    "hess3d_det_at_q0": "-62312.36930893668831978408497014582173757614874372424368220899926290853792101157839420"
+  },
+  "connections_at_q0": {
+    "Palatini_saddle": {
+      "u": "1.999537812889820554869260583489923614748488122937492778710400224273289673227248936296",
+      "w": "0.9783880895119380011371587466937034098005619499381356597739133827044630626998421393978",
+      "Z_non_bimodule": "0",
+      "R_q": "-3.010112674578761831735311501888033717222451209437171338178643645057702978490952334745",
+      "r_theta": "0.03183152520179950945768209308071820750361311894043319314458386353970966269017379168367",
+      "r_sp": "-0.9994210976253157578194257391127328341360285328793985146784959956760478064508524542296",
+      "delta_r_sp": "0.0005789023746842421805742608872671658639714671206014853215040043239521935491475457703903",
+      "div1_g": "0.02298826945522158401164841185229345928915518635573217518681896697863795852941500937774",
+      "div1_G_theta": "0.06708837050348323456724184670847610258564929408550076040831057564023178158094413113512",
+      "holst_4form": "-0.0003182037344136441197736742637672819456149223953930104444292165821783293267755753333232"
+    },
+    "Heckenberger_Schmudgen": {
+      "u": "2.021853104266260994701009667838694154884106980356753054517975398427645140184468951182",
+      "w": "0.9781468957337390052989903321613058451158930196432469454820246015723548598155310488180",
+      "Z_non_bimodule": "0",
+      "R_q": "-2.974284685891576899687921728867184243964773561571344298516700156739015915129146251391",
+      "r_theta": "0.06651442913092713307819729081956241584801019039806922786066511436461262236116520734324",
+      "r_sp": "-0.9990448836678558510248317126965200488043107506721899356932610809183227981922416462027",
+      "delta_r_sp": "0.0009551163321441489751682873034799511956892493278100643067389190816772018077583537973191",
+      "div1_g": "0.004424169282613128011748524472496255436841768335604411236470179796657881154659923230941",
+      "div1_G_theta": "0.07303449518221300956095637067636957261114467594240652403056917426350411327626477171116",
+      "holst_4form": "-0.0006649112666664234173932223125870308609230193513333457333803247311569157110962411275782"
+    },
+    "Bhowmick_Mukhopadhyay": {
+      "u": "2.065091967576580049263334446173304953219723589876460094382152187023921618539154716327",
+      "w": "0.9562937914674780105979806643226116902317860392864938909640492031447097196310620976361",
+      "Z_non_bimodule": "0",
+      "R_q": "-2.565054369021613147496174191331627336382135192429042049898439965955663948504265185426",
+      "r_theta": "0.2660577165237085323127891632782496633920407615922769114426604574584504894446608293729",
+      "r_sp": "-0.9301528766504374851566032899272202191323247104247015100473441201313419702013075940460",
+      "delta_r_sp": "0.06984712334956251484339671007277978086767528957529848995265587986865802979869240595402",
+      "div1_g": "0.09144775483576264221185486533708820013452428175028117160222981239525863655906827854270",
+      "div1_G_theta": "0.2692180699119817687849674119552093465464966067148087809929222835750448273064098794864",
+      "holst_4form": "-0.003310336701197509521980531564963482798632835168131995889835514876850557831157769808853"
+    }
+  },
+  "separations_and_ratios_at_q0": {
+    "u_HS_minus_u_Pal": "0.02231529137644043983174908434877054013561885741926027580757517415435546695722001488572",
+    "w_Pal_minus_w_HS": "0.0002411937781989958381684145323975646846689302948887142918887811321082028843110905797455",
+    "u_BM_minus_u_Pal": "0.06555415468675949439407386268338133847123546693896731567175196275063194531190578003084",
+    "w_Pal_minus_w_BM": "0.02209429804445999053917808237109171956877591065164176880986417955975334306878004176172",
+    "R_HS_minus_R_Pal": "0.03582798868718493204738977302084947325767764786582703966194348831868706336180608335456",
+    "R_BM_minus_R_Pal": "0.4450583055571486842391373105564063808403160170081292882802036791020390299866871493194",
+    "rth_HS_over_Pal": "2.089577194597226499029420251673226175828286326059863076140450820256756934088194272051",
+    "rth_BM_over_Pal": "8.358308778388905996117681006692904703313145304239452304561803281027027736352777088203",
+    "drsp_HS_over_Pal": "1.649874614290725246554065516951213929167130542394116909567868518750037681801266897217",
+    "drsp_BM_over_Pal": "120.6544080729675493914154989719612408340233614997409555490580130085124658458310875860",
+    "divG_BM_over_Pal": "4.012887299118465562227840971276547596700110578184374461275156227302874944815421019842",
+    "bianchi_o_H2_coeff_Pal": "0.8004562655041483279410241830110716514122977034475122940285087475993878652588045397311",
+    "bianchi_o_H2_coeff_HS": "3.913231368711350270961075150775404115401068923887509670704704094454639650212692794508",
+    "bianchi_o_H2_HS_over_Pal": "4.888751000339405961698549872643329681543418760695311411899349276247709039425885477040",
+    "holst_HS_over_Pal": "2.089577194597226499029420251673226175828286326059863076140450820256756934088194272051",
+    "holst_BM_over_Pal": "10.40319877859851739004604084436926862092474390191679190687216039329492939795336003302"
+  },
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "All LIGO/Virgo, Double Pulsar, Cassini, and MICROSCOPE experimental benchmarks are strictly isolated here for post-hoc comparison and NEVER enter any assertion or fit. All Planck-suppressed O(H) Palatini-vs-HS shifts and O(h^5) Holst shifts sit > 68 orders of magnitude below observational bounds.",
+    "benchmarks": {
+      "LIGO_Virgo_GW150914_ringdown": {
+        "role": "experimental_comparison_target_only",
+        "citation": "LIGO/Virgo Collaboration (Abbott et al.), Phys. Rev. Lett. 116, 061102 & 221101 (2016)",
+        "observable": "Final black-hole mass M_f ~ 62 M_sun (R_s ~ 1.83e5 m), ringdown QNM frequency consistency",
+        "experimental_bound": "0.10",
+        "planck_suppression_ellP_over_L_sq": "7.80041274754396966167995461196e-81",
+        "o_H_palatini_vs_hs_shift": "1.74068483317944023850194007590e-82",
+        "o_H_bm_vs_palatini_shift": "3.47163848006830174941502070690e-81",
+        "o_h5_holst_parity_shift": "4.04574828489393193057103302247e-164",
+        "safety_margin_vs_bound": "5.7448653595346975656e+80"
+      },
+      "LIGO_Virgo_GW170817_speed": {
+        "role": "experimental_comparison_target_only",
+        "citation": "LIGO/Virgo & Fermi-GBM/INTEGRAL (Abbott et al.), Phys. Rev. Lett. 119, 161101 / ApJL 848, L13 (2017)",
+        "observable": "Gravitational-wave propagation speed |c_GW/c - 1|",
+        "experimental_bound": "3e-15",
+        "planck_suppression_ellP_over_L_sq": "1.72667078129750809703218983409e-118",
+        "o_H_palatini_vs_hs_shift": "3.85311615958399591163933314839e-120",
+        "o_H_bm_vs_palatini_shift": "7.68469172179307008302991793597e-119",
+        "o_h5_holst_parity_shift": "1.98236112249634995229637476187e-239",
+        "safety_margin_vs_bound": "7.7859059414494705250e+104"
+      },
+      "LIGO_Virgo_GW190521_ringdown": {
+        "role": "experimental_comparison_target_only",
+        "citation": "LIGO/Virgo Collaboration (Abbott et al.), Phys. Rev. Lett. 125, 101102 (2020)",
+        "observable": "Intermediate-mass remnant M_f ~ 142 M_sun (R_s ~ 4.19e5 m) ringdown spectroscopy",
+        "experimental_bound": "0.15",
+        "planck_suppression_ellP_over_L_sq": "1.48796157747164803116865363036e-81",
+        "o_H_palatini_vs_hs_shift": "3.32042961582277807412759503545e-83",
+        "o_H_bm_vs_palatini_shift": "6.62229658403673693395228031586e-82",
+        "o_h5_holst_parity_shift": "1.47213326302920649871807245697e-165",
+        "safety_margin_vs_bound": "4.5174877156018589954e+81"
+      },
+      "Double_Pulsar_PSR_J0737_3039": {
+        "role": "experimental_comparison_target_only",
+        "citation": "Double Pulsar (Kramer et al.), Phys. Rev. X 11, 041050 (2021)",
+        "observable": "Radiative orbital decay ratio Pdot_b_obs / Pdot_b_GR = 0.999963 +/- 0.000063",
+        "experimental_bound": "0.000063",
+        "planck_suppression_ellP_over_L_sq": "3.38097541422860034608569827384e-88",
+        "o_H_palatini_vs_hs_shift": "7.54474515050926292381474335454e-90",
+        "o_H_bm_vs_palatini_shift": "1.50473118898695975603365118410e-88",
+        "o_h5_holst_parity_shift": "7.60059719955573252981564657669e-179",
+        "safety_margin_vs_bound": "8.3501826427825148704e+84"
+      },
+      "Cassini_Shapiro_2003": {
+        "role": "experimental_comparison_target_only",
+        "citation": "Cassini (B. Bertotti, L. Iess, P. Tortora), Nature 425, 374-376 (2003)",
+        "observable": "PPN parameter gamma - 1 = (2.1 +/- 2.3) x 10^-5 (QOU Palatini tree: gamma = 1)",
+        "experimental_bound": "2.3e-5",
+        "planck_suppression_ellP_over_L_sq": "5.39729003085319543042376020636e-88",
+        "o_H_palatini_vs_hs_shift": "1.20442099681646267423667935828e-89",
+        "o_H_bm_vs_palatini_shift": "2.40210875573201390124501480270e-88",
+        "o_h5_holst_parity_shift": "1.93693570176618411414873620419e-178",
+        "safety_margin_vs_bound": "1.9096312718554246666e+84"
+      },
+      "MICROSCOPE_WEP_2022": {
+        "role": "experimental_comparison_target_only",
+        "citation": "MICROSCOPE (P. Touboul et al.), Phys. Rev. Lett. 129, 121102 (2022)",
+        "observable": "Eotvos WEP parameter eta(Ti, Pt) = (-1.5 +/- 2.3_stat +/- 1.5_syst) x 10^-15",
+        "experimental_bound": "2.7e-15",
+        "planck_suppression_ellP_over_L_sq": "5.21138606607496249481311245172e-84",
+        "o_H_palatini_vs_hs_shift": "1.16293598539584478732148072078e-85",
+        "o_H_bm_vs_palatini_shift": "2.31937065217145770065593436698e-84",
+        "o_h5_holst_parity_shift": "1.80580223770284285238002093246e-170",
+        "safety_margin_vs_bound": "2.3217099082895463374e+70"
+      }
+    },
+    "all_benchmarks_within_bounds": true
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

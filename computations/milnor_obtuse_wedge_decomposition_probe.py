@@ -86,7 +86,8 @@ the volume identity, and it is not a Lean proof -- it fixes the target for one.
 
 from mpmath import mp, mpf, cos, sin, tan, pi, sqrt
 
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.dps))
 
 R = mpf(1)
 EDGE_TOL = mpf(10) ** (-12)

@@ -30,7 +30,7 @@ ten Wedderburn blocks the gate runs over and comparing its active set
 
 ## Precision
 
-`mp.dps = 70`, proton pin via `q_at()`, convention D `z = q^3/(q^2+1)`. Every
+`70 dps`, proton pin via `q_at()`, convention D `z = q^3/(q^2+1)`. Every
 quantity this probe computes is carried as `mpf`; `float()` appears only inside
 display f-strings and at the boundary of `solve_operator_selection_lp`, which
 takes numpy arrays by signature and is the corpus's mandated canonical solver
@@ -65,8 +65,9 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _bridge
 
 from mpmath import mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 70
+set_compute_dps(70)
 
 from q_parameter import q_at  # noqa: E402
 
@@ -135,7 +136,7 @@ def _gate_measurement(Z, N, k_exact=4):
     import hecke_core_legacy as HC
 
     returned, per_step = HC.unified_iterative_correction(
-        Z, N, return_per_step=True, k_exact=k_exact)
+        Z, N, return_per_step=True, k_exact=k_exact, k_max=k_exact)
     last = per_step[-1]
 
     # Per-block cumulative contribution = sum of that block's per-step deltas.

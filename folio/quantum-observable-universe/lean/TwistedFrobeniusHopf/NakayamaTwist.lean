@@ -431,6 +431,42 @@ def twistedCenterTraceEquiv {ι : Type*} (s : Finset ι) (e f : ι → A)
     rw [map_sum, map_sum]
     simp only [tmulLeft_tmul, tauEval_tmul, ← map_smul, ← map_sum, hdual_left a]
 
+/-- Given dual bases, the Frobenius map `a ↦ (x ↦ τ (x * a))` is a bijection
+`A → A^∨` (its inverse is `φ ↦ ∑ᵢ φ (fᵢ) • eᵢ`, see `frobDualEquiv`). -/
+theorem frobLinearMap_bijective {ι : Type*} (s : Finset ι) (e f : ι → A)
+    (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
+    (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a) :
+    Function.Bijective (frobLinearMap τ) :=
+  (frobDualEquiv τ s e f hdual_left hdual_right).bijective
+
+include hν in
+/-- **Twisted ambidextrous bijection.** Contracting with `τ`, `Φ ↦ (τ ⊗ id_N) ∘ Φ`, is a
+bijection from the `ν⁻¹`-twisted equivariant maps `M → A ⊗[R] N` onto all `R`-linear maps
+`M → N` (inverse `g ↦ (m ↦ ∑ᵢ fᵢ ⊗ g (eᵢ • m))`, see `twistedAmbidextrousEquiv`). -/
+theorem twistedAmbidextrous_bijective {ι : Type*} (s : Finset ι) (e f : ι → A)
+    (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
+    (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a)
+    (M N : Type*) [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+    [AddCommGroup N] [Module R N] :
+    Function.Bijective
+      (fun Φ : TwistedIndHomSubmodule ν M N => (tauEval τ).comp Φ.1) :=
+  (twistedAmbidextrousEquiv τ ν hν s e f hdual_left hdual_right M N).bijective
+
+include hν in
+/-- **Twisted invariants are trace maps.** The map `z ↦ (a ↦ (τ ⊗ id_N) ((a ⊗ 1) z))` from
+`ν`-twisted bimodule invariants of `A ⊗[R] N` to symmetric `R`-linear traces `A → N` is a
+bijection (inverse `g ↦ ∑ᵢ eᵢ ⊗ g (fᵢ)`, see `twistedCenterTraceEquiv`). -/
+theorem twistedCenterTrace_bijective {ι : Type*} (s : Finset ι) (e f : ι → A)
+    (hdual_left : ∀ a : A, ∑ i ∈ s, τ (a * e i) • f i = a)
+    (hdual_right : ∀ a : A, ∑ i ∈ s, τ (f i * a) • e i = a)
+    (N : Type*) [AddCommGroup N] [Module R N] :
+    Function.Bijective (twistedCenterTraceEquiv τ ν hν s e f hdual_left hdual_right N) ∧
+      ∀ (z : TwistedCenterSubmodule ν N) (a : A),
+        (twistedCenterTraceEquiv τ ν hν s e f hdual_left hdual_right N z).1 a =
+          tauEval τ (tmulLeft (R := R) a z.1) :=
+  ⟨(twistedCenterTraceEquiv τ ν hν s e f hdual_left hdual_right N).bijective,
+    fun _ _ => rfl⟩
+
 end DualBasisAndAmbidexterity
 
 end QOU.QuantumObservableUniverse.Nakayama

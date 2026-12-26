@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "horie-yamauchi2025",
+  "type": "article",
+  "title": "Computing algebraic Belyi functions on Bring's curve",
+  "author": [
+    {
+      "family": "Horie",
+      "given": "Madoka"
+    },
+    {
+      "family": "Yamauchi",
+      "given": "Takuya"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "number": "arXiv:2503.23780",
+  "URL": "https://arxiv.org/abs/2503.23780"
+}

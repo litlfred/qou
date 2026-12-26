@@ -48,7 +48,7 @@ Refs:
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-- **Ascending run** `delta k = σ₀ σ₁ ⋯ σ_{k−1}`.  The full twist of `B_{n+1}` is
 `(delta n)^{n+1}`. -/

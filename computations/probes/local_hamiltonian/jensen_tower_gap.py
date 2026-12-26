@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
 import mass_at_3A_proper as M  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 q = mp.mpf(M.Q0_PROTON)
 z = q ** 3 / (q * q + 1)
 tp, tm = (z + 1 / q) / (q + 1 / q), (q - z) / (q + 1 / q)

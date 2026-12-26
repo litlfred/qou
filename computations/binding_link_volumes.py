@@ -149,7 +149,10 @@ def main():
         # someone tunes the threshold.  The flag has neither failure mode.
         v_eff = v if vols[iso]["hyperbolic"] else VOL_B3
         B = m_e * v_eff * dtr[iso]
-        err = float((B - AME[iso]) / AME[iso] * 100)
+        err_mp = (B - AME[iso]) / AME[iso] * 100
+        err = float(err_mp)
+        if iso == "2H":
+            err_2h_mp = err_mp
         results[iso] = {
             "link": vols[iso]["link"],
             "vol": str(float(v)),
@@ -188,16 +191,16 @@ def main():
 
     wb.add_assertion(
         "L6a4_is_borromean",
-        computed=fabs(vols["3He"]["vol"] - VOL_B3),
-        expected=0,
-        tolerance=1e-6,
+        computed=mp.nstr(fabs(vols["3He"]["vol"] - VOL_B3), 20),
+        expected="0",
+        tolerance="1e-6",
         source="Vol(L6a4) = 8G = Vol(Borromean)",
     )
     wb.add_assertion(
         "deuteron_endomorphism_holds",
-        computed=abs(results["2H"]["err_pct"]),
-        expected=0,
-        tolerance=1,
+        computed=mp.nstr(abs(err_2h_mp), 20),
+        expected="0",
+        tolerance="1",
         source="B(²H) = m_e·Vol(𝓑₃)·Δtr within 1%",
     )
     wb.save()

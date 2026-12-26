@@ -27,12 +27,13 @@ Evaluation: q_0 from CAL-2 alone (qou_substrate.constants.q_muon_at, CODATA
 2022). Proton-pin value is secondary readout only.
 
 PRECISION: sympy exact over Q(q) for every structural quantity; mpmath mpf
-(mp.dps = 70) for every numerical one; no float arithmetic.
+(70 dps) for every numerical one; no float arithmetic.
 """
 from __future__ import annotations
 
 import itertools
 import sys
+from functools import lru_cache
 from math import factorial
 from pathlib import Path
 
@@ -48,7 +49,6 @@ from qou_substrate.constants import (  # noqa: E402
 )
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 70
 DPS = 70
 
 q = sp.symbols("q", positive=True)
@@ -106,6 +106,7 @@ def schur_bialternant(lam, r):
     return sp.cancel(A.det() / V.det())
 
 
+@lru_cache(maxsize=None)
 def markov_weights(n, r):
     lams = list(partitions(n))
     s = {lam: schur_principal(lam, r) for lam in lams}
@@ -137,6 +138,7 @@ def a_coef(d):
     return sp.cancel((q - 1 / q) / (1 - q ** (-2 * d)))
 
 
+@lru_cache(maxsize=None)
 def seminormal_generators(lam, qval=None):
     """Matrices of sigma_1..sigma_{n-1} on S^lam. M[row, col] = coeff of
     basis[row] in sigma(basis[col])."""
@@ -160,7 +162,7 @@ def seminormal_generators(lam, qval=None):
         if qval is not None:
             M = M.subs(q, qval)
         gens.append(M)
-    return gens
+    return tuple(gens)
 
 
 def check_relations(lam, qval=None):
@@ -178,11 +180,14 @@ def check_relations(lam, qval=None):
     return bool(ok)
 
 
-def word_matrix(gens, word, dim):
+def word_matrix(gens, word, dim, qval=None):
+    qq = q if qval is None else qval
+    h_q = qq - 1 / qq
+    I = sp.eye(dim)
     M = sp.eye(dim)
     for w in word:
         s = gens[abs(w) - 1]
-        M = M * (s if w > 0 else s.inv())
+        M = M * (s if w > 0 else (s - h_q * I))
     return M
 
 
@@ -196,10 +201,10 @@ def trace_word(word, n, r, qval=None):
             chi = sp.Integer(1)
         else:
             g = seminormal_generators(lam, qval)
-            chi = word_matrix(g, word, g[0].shape[0]).trace()
+            chi = word_matrix(g, word, g[0].shape[0], qval=qval).trace()
         yl = y[lam] if qval is None else y[lam].subs(q, qval)
         tot += yl * chi
-    return sp.cancel(sp.simplify(tot))
+    return sp.cancel(sp.simplify(tot)) if qval is None else tot
 
 
 def reduced_words(n):
@@ -232,6 +237,11 @@ def to_mp(expr):
 
 
 def main():
+    with mp.workdps(max(DPS, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     print("=" * 78)
     print("  level-3 (SU(3)) Hecke channel -- pre-registered test (qou-lxh5)")
     print("=" * 78)

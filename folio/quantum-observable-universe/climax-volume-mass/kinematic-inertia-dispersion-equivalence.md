@@ -6,7 +6,7 @@ $$
   \;=\;
   2\,e_2(\beta) \in R.
 $$
-Unlike an unconstrained function on $\mathcal{B}$, the equality $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) = \mathfrak{m}_{\mathrm{hol}}(\beta)$ is refuted on any velocity-independent series $E(\beta) = e_0(\beta)$ whenever $\mathfrak{m}_{\mathrm{hol}}(\beta_0) \neq 0$, and satisfies three algebraic characterizations over $R$:
+The equality $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) = \mathfrak{m}_{\mathrm{hol}}(\beta)$ is not automatic: it fails for a velocity-independent series $E(\beta) = e_0(\beta)$, whose second jet is $0$, whenever $\mathfrak{m}_{\mathrm{hol}}(\beta) \neq 0$. It has three algebraic characterizations over $R$:
 
 1. *Causal-cone mass-shell criterion.* Suppose $E(\beta) \in R[[v]]$ satisfies the division-free causal-cone dispersion relation $\bigl(1 - (q - 1)^2 v^2\bigr)\,E(\beta)^2 = e_0(\beta)^2$ in $R[[v]]$ (corresponding to $c_q = 1/(q - 1)$ in the [categorical Hamiltonian](#def:categorical-hamiltonian) \cite{connes1994}) with vanishing linear drift $e_1(\beta) = 0$ and left-regular rest term $e_0(\beta)$. Then $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) = (q - 1)^2\,e_0(\beta)$, and consequently
    $$

@@ -30,6 +30,7 @@ theorem gramJac_mul_alexander {K : Type*} [Field K] {q alexT29 alexT35 gramJac :
     [h : SeifertIsGramJacobian q alexT29 alexT35 gramJac] (h1 : alexT29 ≠ 0) (h2 : alexT35 ≠ 0) :
     gramJac * alexT29 * alexT35 = q ^ 8 := by
   rw [h.gram_eq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^8) * (mul_inv_cancel₀ h1) + (alexT29*q^8*alexT29⁻¹) * (mul_inv_cancel₀ h2)
 
 end QOU.Observations.ConditionalRowConjectures

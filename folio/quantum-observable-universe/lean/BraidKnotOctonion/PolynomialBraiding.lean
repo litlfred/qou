@@ -21,7 +21,7 @@ permutes the letters. ∎ No hexagon for `R` is needed.
 
 Base ring: any commutative ring with `s` a unit, `q = s²`, and `q − q⁻¹` and the quantum integers units.
 
--- Ref: [jimbo1986]; [toledanolaredo2002] §5–6.
+-- Ref: [jimbo1986]; [toledano-laredo2000] §5–6.
 -/
 
 set_option autoImplicit false

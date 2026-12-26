@@ -22,7 +22,6 @@ and Woodward.
 
 ## Main results
 
-* `zInt_map`: `[n]` at integer `n` commutes with ring homomorphisms.
 * `racahSum_three_term`: the recurrence, in every commutative ring.
 * `quantum_sixJ_qRacah`: the identification with the `q`-Racah polynomial, cleared and with units,
   and the recurrence, together.
@@ -44,10 +43,6 @@ namespace MathlibExt.QuantumSixJ
 open Finset Polynomial
 
 variable {R : Type*} [CommRing R]
-
-theorem zInt_map {S : Type*} [CommRing S] (f : R →+* S) (δ : R) (n : ℤ) :
-    f (zInt δ n) = zInt (f δ) n := by
-  obtain ⟨m, rfl | rfl⟩ := n.eq_nat_or_neg <;> simp [zInt_neg, map_qInt]
 
 /-- The coefficient of the upper neighbour `E + 2`. -/
 def recUp (δ : R) (α A B C P Q S : ℤ) : R :=

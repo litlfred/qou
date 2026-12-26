@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:53:11.595070+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T17:31:53.828044+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "corpus_meson_braid_has_zero_negative_syllables",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 33,
   "computation": "meson-braid-syllable-bound",
   "scriptFile": "meson_braid_syllable_bound_probe.py",
-  "scriptHash": "25979236814b",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "7a314a4638cf",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,15 +45,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -161,5 +159,7 @@
       "NOT_claimed": "That any braid is derived, proposed, or checked against a mass. Obstruction A -- a canonical, parameter-free operation fixing the braid -- is untouched and open. A candidate outside the family is not excluded by these numbers; it is uncovered by them."
     },
     "verdict": "The tool the Obstruction-A audit called absent from the library is IN the library (arxiv-1406.7337v4), and its constants are now read rather than summarised. Two consequences. (1) A fully positive 3-braid is structurally excluded from the A-adequate family -- the corpus braid has s = 0 -- so 'positivity is the culprit' is now structural, with s the volume dial. (2) The heavy end IS bounded, contrary to that audit: J/psi (V = 59.497) needs s in [5, 17], hence at least 15 negative crossings; the pion (V = 2.681) needs s in [1, 1], at least 3. Necessary conditions only -- no braid is derived, proposed, or mass-checked, and Obstruction A stays open."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "combinatorial braid-syllable cardinality bound from ingested knot literature; no q0 evaluation"
 }

@@ -67,17 +67,37 @@ def vhat(x, y):
             - polylog(2, 1 / y) - polylog(2, 1 / x) - polylog(2, mpf(1)))
 
 
+def _cubic_roots_cardano(coeffs):
+    """Exact Cardano closed-form roots [real, Im>0, Im<0] for monic cubic with 1 real root."""
+    a, b, c, d = coeffs
+    assert a == 1
+    with mp.workdps(mp.dps + 20):
+        b_ = mpf(b)
+        p = mpf(c) - b_ * b_ / 3
+        q = 2 * b_ ** 3 / 27 - b_ * mpf(c) / 3 + mpf(d)
+        disc0 = (q / 2) ** 2 + (p / 3) ** 3
+        s = mp.sqrt(disc0)
+        t1, t2 = -q / 2 + s, -q / 2 - s
+        u = -mp.cbrt(-t1) if t1 < 0 else mp.cbrt(t1)
+        v = -mp.cbrt(-t2) if t2 < 0 else mp.cbrt(t2)
+        r0 = u + v - b_ / 3
+        re_c = -(u + v) / 2 - b_ / 3
+        im_c = mp.sqrt(3) * fabs(u - v) / 2
+    return [mpf(r0), mpc(re_c, im_c), mpc(re_c, -im_c)]
+
+
 def main() -> int:
-    mp.dps = 80
+    with mp.workdps(max(80, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     tol = mpf(10) ** -60
     gates = []
     vol = mpf(VOL_5_2_SNAPPY_50)
 
-    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
-    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
-    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
-    oh = all_roots_mp(OHTSUKI_CUBIC)
-    co = all_roots_mp(CORPUS_CUBIC)
+    oh = _cubic_roots_cardano(OHTSUKI_CUBIC)
+    co = _cubic_roots_cardano(CORPUS_CUBIC)
 
     # ---- G1: the critical system eliminates to x^3 = (1-x)^2 ---------------
     resid = []

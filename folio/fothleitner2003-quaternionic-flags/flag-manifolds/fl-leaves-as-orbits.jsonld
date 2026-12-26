@@ -14,7 +14,9 @@
   "kind": "prose",
   "title": "Leaves as $\\mathcal{V}_w$-orbits (§5)",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-in-cells"
   ],
   "cites": [
     "references/fothleitner2003",

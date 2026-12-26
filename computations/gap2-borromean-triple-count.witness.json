@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-27T21:16:55.968231+00:00",
-  "commitSha": "5e2fe0517e3ddc64b5ddd99026355dc7c253c765",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T12:58:50.268186+00:00",
+  "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "assertions": [
     {
       "name": "three_clique_overshoots_irreducible_needed",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "with eₙ pinned on D/T/⁴He and Mₙ = k-clique counts, the bonded-triple (3-clique) count overshoots A≥5 binding (ratios 1.148, 1.210, 1.250, all >1, monotonically growing) and — only where a tetrahedron exists (M₄>0, ⁵Li) — the 4-clique reading is strictly worse (for M₄=0 isotopes +4body ≡ 3body). So not every bonded triple is a 3-body term; only the Milnor-irreducible (Borromean μ̄≠0) subset counts (reducible triples are carried by the 2-body edges). The overshoot measures the reducible over-count."
+      "source": "with eₙ pinned on D/T/⁴He and Mₙ = k-clique counts, the bonded-triple (3-clique) count overshoots A≥5 binding (ratios 1.172, 1.228, 1.262, all >1, monotonically growing) and — only where a tetrahedron exists (M₄>0, ⁵Li) — the 4-clique reading is strictly worse (for M₄=0 isotopes +4body ≡ 3body). So not every bonded triple is a 3-body term; only the Milnor-irreducible (Borromean μ̄≠0) subset counts (reducible triples are carried by the 2-body edges). The overshoot measures the reducible over-count."
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 58,
   "computation": "gap2-borromean-triple-count",
   "scriptFile": "gap2_borromean_triple_count.py",
-  "scriptHash": "0c59b2d2a66a",
-  "scriptCommitSha": "4d9bd0b59a7e9b4eae7adf2284ed559fad952b30",
+  "scriptHash": "235c39f4a6c2",
+  "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a22b08f9db48ed97"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -77,9 +74,9 @@
       }
     },
     "per_order_energies_MeV": {
-      "e2": 2.2245662,
-      "e3": 1.8080976,
-      "e4": 8.577341901103058
+      "e2": "2.22456620000000000000000000000000000000000000000000000000000",
+      "e3": "1.80809760000000000000000000000000000000000000000000000000000",
+      "e4": "8.41508780687288246038501307011263055924740613597149728138214"
     },
     "predictions": {
       "5Li": {
@@ -87,33 +84,33 @@
         "m2": 9,
         "m3": 7,
         "m4": 2,
-        "B_strong": 28.474892281646557,
-        "B_2plus3": 32.677779,
-        "ratio_2plus3": 1.1475997407394025,
-        "B_plus4": 49.832462802206116,
-        "ratio_plus4": 1.7500492121027458
+        "B_strong": "27.8897273719763020406428537165154599051777955582086176753236",
+        "B_2plus3": "32.6777790000000000000000000000000000000000000000000000000000",
+        "ratio_2plus3": "1.17167796458400483990160876030967384424819505314817457593891",
+        "B_plus4": "49.5079546137457649207700261402252611184948122719429945627643",
+        "ratio_plus4": "1.77513225401735317948160288844780350623906192132578052574048"
       },
       "6Li": {
         "A": 6,
         "m2": 12,
         "m3": 8,
         "m4": 0,
-        "B_strong": 34.011784678729114,
-        "B_2plus3": 41.1595752,
-        "ratio_2plus3": 1.210156291085222,
-        "B_plus4": 41.1595752,
-        "ratio_plus4": 1.210156291085222
+        "B_strong": "33.5281203596158631825751569793852364951547053541700425855952",
+        "B_2plus3": "41.1595752000000000000000000000000000000000000000000000000000",
+        "ratio_2plus3": "1.22761356015579429773992340496014599147641531506607758334116",
+        "B_plus4": "41.1595752000000000000000000000000000000000000000000000000000",
+        "ratio_plus4": "1.22761356015579429773992340496014599147641531506607758334116"
       },
       "7Li": {
         "A": 7,
         "m2": 15,
         "m3": 10,
         "m4": 0,
-        "B_strong": 41.161815281873196,
-        "B_2plus3": 51.449469,
-        "ratio_2plus3": 1.24993197330287,
-        "B_plus4": 51.449469,
-        "ratio_plus4": 1.24993197330287
+        "B_strong": "40.7614054936441211410982307385779340594239266369996318072177",
+        "B_2plus3": "51.4494690000000000000000000000000000000000000000000000000000",
+        "ratio_2plus3": "1.26221037711818980951017334515194515175806128242766313810096",
+        "B_plus4": "51.4494690000000000000000000000000000000000000000000000000000",
+        "ratio_plus4": "1.26221037711818980951017334515194515175806128242766313810096"
       }
     }
   }

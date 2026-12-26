@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ingham1942",
+  "type": "article-journal",
+  "title": "On two conjectures in the theory of numbers",
+  "author": [
+    {
+      "family": "Ingham",
+      "given": "A. E."
+    }
+  ],
+  "container-title": "American Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1942
+      ]
+    ]
+  },
+  "volume": "64",
+  "issue": "1",
+  "page": "313-319"
+}

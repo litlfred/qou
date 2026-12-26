@@ -65,5 +65,42 @@ with ctx.workprec(PREC):
     spread = abs(ratio['R1_same_isospin']/ratio['R2_same_spin'] - 1)
     tenth = arb(1)/10
     print("R1 vs R2 differ by", s(spread, 6), "; moves mix >10%:", [bool(x > tenth) for x in rs])
-    json.dump(dict(step0=step0, r=s(r, 30), cases=out, R1_R2_spread=s(spread, 10), selected="none", q0Anchor="proton"),
-              open("computations/nuclear/w1dk-route1-odd-L-weights.result.json", "w"), indent=1)
+    comparison_boundary_experimental = {
+        "schema": "qou.comparison_boundary_experimental.v1",
+        "policy": (
+            "Pure algebraic & Arb-ball sensitivity study of odd-L (S,T)=(0,0)/(1,1) weight assignments "
+            "at the proton-pinned ambient patch q_0; no experimental values are fitted. Ambient anchor "
+            "context (m_p/m_e -> q_0 and deuteron spin-triplet 10 vs spin-singlet 01 channel ratios) "
+            "references CODATA 2022 and AME2020 strictly at the external comparison boundary."
+        ),
+        "role": "experimental_comparison_target_only",
+        "targets": {
+            "proton_electron_mass_ratio_anchor": {
+                "value": "1836.152673426",
+                "uncertainty": "0.000000032",
+                "unit": "dimensionless",
+                "citation": "CODATA 2022 (proton-pin calibration context for ambient patch q_0)",
+                "role": "experimental_comparison_target_only",
+            },
+            "deuteron_binding_reference": {
+                "value": "2.22456614",
+                "uncertainty": "0.00000041",
+                "unit": "MeV",
+                "citation": "AME2020 / ENSDF/NNDC (even-L (S,T)=(1,0) deuteron channel context; unused in algebraic ratio)",
+                "role": "experimental_comparison_target_only",
+            },
+        },
+    }
+    json.dump(
+        dict(
+            step0=step0,
+            r=s(r, 30),
+            cases=out,
+            R1_R2_spread=s(spread, 10),
+            selected="none",
+            q0Anchor="proton",
+            comparison_boundary_experimental=comparison_boundary_experimental,
+        ),
+        open("computations/nuclear/w1dk-route1-odd-L-weights.result.json", "w"),
+        indent=1,
+    )

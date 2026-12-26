@@ -241,6 +241,17 @@ theorem eq_bot_or_top_of_unitary_stable {n : ℕ} {ω : K} (h : ω * star ω = 1
   have := p.smul_mem (y j) (hall j)
   rwa [← Pi.single_smul, smul_eq_mul, mul_one] at this
 
+/-- **`Sym²(V_1) ≅ V_0 ⊕ V_2` for the unitary group** (for `K = ℂ`, `SU(2)` itself): the symmetric
+tensors of `V_1 ⊗ V_1` are stable under every unitary `g`, and isomorphic to `V_0 ⊕ V_2` by a map
+that commutes with every unitary `g`. The restriction of `sym2_adjoint_iso` to `unitary K`. -/
+theorem unitary_sym2_adjoint :
+    (∀ g ∈ unitary K, ∀ x ∈ symSq K, (repV 2).tprod (repV 2) g x ∈ symSq K) ∧
+    ∃ Θ : ((Fin 1 → K) × (Fin 5 → K)) ≃ₗ[K] symSq K, ∀ g ∈ unitary K, ∀ y,
+      (Θ (repV 0 g y.1, repV 4 g y.2) : (Fin 3 → K) ⊗[K] (Fin 3 → K)) =
+        (repV 2).tprod (repV 2) g (Θ y) := by
+  obtain ⟨h, Θ, hΘ⟩ := sym2_adjoint_iso (K := K)
+  exact ⟨fun g _ => h g, Θ, fun g _ => hΘ g⟩
+
 end Unitary
 
 end SL2

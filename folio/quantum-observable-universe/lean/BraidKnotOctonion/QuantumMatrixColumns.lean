@@ -14,7 +14,7 @@ monomials with exponents `a` in the first row and `b` in the second row form a b
 
 and gives the coordinate functionals (`monCoord`).
 
--- Ref: [toledanolaredo2002] §5–6.
+-- Ref: [toledano-laredo2000] §5–6.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg

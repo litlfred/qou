@@ -73,8 +73,8 @@ theorem trace_tracelessPart (hn : (n : K) ≠ 0) (M : Matrix (Fin n) (Fin n) K) 
   unfold tracelessPart scalarCoeff
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
     smul_eq_mul]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-M.trace) * (mul_inv_cancel₀ hn)
 
 /-- **The scalar coefficient is forced.**  If `M` splits as a traceless matrix plus `c • 1`,
 then `c` is necessarily `tr M / n`.  Together with `traceless_add_scalar` this makes the
@@ -87,7 +87,8 @@ theorem scalar_coeff_unique (hn : (n : K) ≠ 0) (M A : Matrix (Fin n) (Fin n) K
     rw [hsplit, Matrix.trace_add, hA, Matrix.trace_smul, Matrix.trace_one,
       Fintype.card_fin, smul_eq_mul, zero_add]
   rw [h]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-c) * (mul_inv_cancel₀ hn)
 
 /-- **The sum is direct.**  A matrix that is both traceless and scalar is `0`.  This is the
 `⊕` in `𝟖 ⊕ 𝟏`: the octet and the singlet share nothing. -/

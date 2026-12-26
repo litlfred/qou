@@ -14,7 +14,8 @@ Nothing is left free. Compared with `ReyesCaroccaThm2`:
 * `IsCurve X I` says that `X` is mapped bijectively onto the zero set of `I` in projective space by
   an immersion with holomorphic homogeneous coordinates.
 
-The file states the theorem and does not prove it.
+The file states the theorem. The proof is `CompactSurface.reyesCaroccaThm2` in
+`QOU/Transcendental/MathlibExt/CompactSurface/ReyesCaroccaTheorem.lean`.
 
 Archimedean step: T2 statements about holomorphic functions on a compact Riemann surface
 -/

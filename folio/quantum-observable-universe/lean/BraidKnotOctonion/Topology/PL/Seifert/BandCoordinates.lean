@@ -23,24 +23,31 @@ namespace QOU.MathlibExt.PL.Seifert
 open Set
 open GeomBraid (lvl one_le_lvl lvl_injective)
 
-/-- `m` crossings between neighbouring levels, with signs. -/
+/-- `m` bands between levels, with signs. A band either joins neighbouring levels, with the middle of its two edges at the heights `± 1`, or it
+joins any two levels and runs above the plane of the rims, with the middle of its two edges at the heights `z ± 1`, `z > 1`. -/
 structure Crossings (n m : ℕ) where
   /-- The lower level. -/
   g : Fin m → ℕ
-  hg : ∀ s, g s + 1 < n
+  /-- The upper level. -/
+  h : Fin m → ℕ
+  hgh : ∀ s, g s < h s
+  hh : ∀ s, h s < n
   /-- The sign. -/
   sg : Fin m → ℝ
   hsg : ∀ s, sg s = 1 ∨ sg s = -1
+  /-- The mean height of the two edges over the middle. -/
+  z : Fin m → ℝ
+  hz : ∀ s, (z s = 0 ∧ h s = g s + 1) ∨ 1 < z s
 
 variable {n m : ℕ} (D : Crossings n m)
 
 namespace Crossings
 
 /-- The first level of a crossing. -/
-def lo (s : Fin m) : Fin n := ⟨D.g s, by have := D.hg s; omega⟩
+def lo (s : Fin m) : Fin n := ⟨D.g s, (D.hgh s).trans (D.hh s)⟩
 
 /-- The second level of a crossing. -/
-def hi (s : Fin m) : Fin n := ⟨D.g s + 1, D.hg s⟩
+def hi (s : Fin m) : Fin n := ⟨D.h s, D.hh s⟩
 
 /-- The column `2 s + j`. -/
 def col (s : Fin m) (j : Fin 3) : Fin (2 * m + 5) := ⟨2 * s.val + j.val, by omega⟩
@@ -58,7 +65,7 @@ def bandTri (s : Fin m) (i : Fin 6) (k : Fin 3) : V n m := D.loc s (bt i k)
 
 /-- The two points over the middle of a crossing. -/
 noncomputable def midPt (x : Fin m × Bool) : Fin 3 → ℝ :=
-  ![(x.1.val : ℝ) + 1 / 2, -((D.g x.1 : ℝ) + 1) - 1 / 2, D.sg x.1 * (if x.2 then -1 else 1)]
+  ![(x.1.val : ℝ) + 1 / 2, -((D.g x.1 : ℝ) + 1) - ((D.h x.1 : ℝ) - D.g x.1) * (1 / 2), D.z x.1 + D.sg x.1 * (if x.2 then -1 else 1)]
 
 /-- The positions of all vertices. -/
 noncomputable def pos : V n m → Fin 3 → ℝ := posOf D.midPt
@@ -69,6 +76,8 @@ noncomputable def X : Fin 8 → ℝ := ![0, 1 / 2, 1, 0, 1 / 2, 1, 1 / 2, 1 / 2]
 noncomputable def Y : Fin 8 → ℝ := ![0, 0, 0, 1, 1, 1, 1 / 2, 1 / 2]
 /-- The third coordinate. -/
 noncomputable def Z : Fin 8 → ℝ := ![0, 0, 0, 0, 0, 0, 1, -1]
+/-- One over the middle. -/
+noncomputable def W : Fin 8 → ℝ := ![0, 0, 0, 0, 0, 0, 1, 1]
 
 lemma col_succ (s : Fin m) : col s 0 + 1 = col s 1 ∧ col s 1 + 1 = col s 2 := by
   have h := s.isLt
@@ -93,24 +102,24 @@ lemma rimPt_col (l : Fin n) (s : Fin m) (j : Fin 3) : rimPt (m := m) l (col s j)
     simp [GeomBraid.closureRect, flat]
 
 lemma pos_loc (s : Fin m) (j : Fin 8) :
-    D.pos (D.loc s j) = ![(s.val : ℝ) + X j, -((D.g s : ℝ) + 1) - Y j, D.sg s * Z j] := by
+    D.pos (D.loc s j) = ![(s.val : ℝ) + X j, -((D.g s : ℝ) + 1) - ((D.h s : ℝ) - D.g s) * Y j, D.z s * W j + D.sg s * Z j] := by
   have h1 : lvl (D.lo s) = (D.g s : ℝ) + 1 := rfl
-  have h2 : lvl (D.hi s) = (D.g s : ℝ) + 2 := by simp [lvl, hi]; ring
+  have h2 : lvl (D.hi s) = (D.h s : ℝ) + 1 := rfl
   have e : ∀ {l : Fin n} {j : Fin 3}, D.pos (rim l (col s j)) = ![(s.val : ℝ) + j.val / 2, -lvl l, 0] := fun {l j} => rimPt_col l s j
   have e' : ∀ b, D.pos (mid s b) = D.midPt (s, b) := fun _ => rfl
   have v : ∀ {a b c a' b' c' : ℝ}, a = a' → b = b' → c = c' → ![a, b, c] = ![a', b', c'] := by rintro _ _ _ _ _ _ rfl rfl rfl; rfl
   fin_cases j
-  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z]))
-  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z]))
-  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z]))
-  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z]))
-  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z]))
-  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z]))
-  · exact (e' false).trans (v (by simp [X]) (by simp [Y]) (by simp [Z]))
-  · exact (e' true).trans (v (by simp [X]) (by simp [Y]) (by simp [Z]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z, W]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z, W]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h1]) (by simp [Z, W]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z, W]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z, W]))
+  · exact e.trans (v (by simp [X]) (by simp [Y, h2]; ring) (by simp [Z, W]))
+  · exact (e' false).trans (v (by simp [X]) (by simp [Y]) (by simp [Z, W]))
+  · exact (e' true).trans (v (by simp [X]) (by simp [Y]) (by simp [Z, W]))
 
 lemma loc_injective (s : Fin m) : Function.Injective (D.loc s) := by
-  have h1 : D.lo s ≠ D.hi s := fun e => by have := congrArg Fin.val e; simp [lo, hi] at this
+  have h1 : D.lo s ≠ D.hi s := fun e => (D.hgh s).ne (congrArg Fin.val e)
   have h2 : ∀ i j : Fin 3, col s i = col s j → i = j := fun i j e => by
     have := congrArg Fin.val e; simp only [col] at this; exact Fin.ext (by omega)
   have a1 : col s 0 ≠ col s 1 := fun e => absurd (h2 _ _ e) (by decide)
@@ -133,7 +142,8 @@ variable {D}
 /-- The coefficients of a weight on a band triangle. -/
 lemma exists_coef {s : Fin m} {i : Fin 6} {t : V n m → ℝ} (ht : IsBaryOn (Finset.univ.image (D.bandTri s i)) t) :
     ∃ c : Fin 8 → ℝ, (∀ j, 0 ≤ c j) ∧ ∑ j, c j = 1 ∧ (∀ j, (∀ k, bt i k ≠ j) → c j = 0) ∧ (∀ j, c j = t (D.loc s j)) ∧
-      realize D.pos t = ![(s.val : ℝ) + ∑ j, c j * X j, -((D.g s : ℝ) + 1) - ∑ j, c j * Y j, D.sg s * ∑ j, c j * Z j] := by
+      realize D.pos t = ![(s.val : ℝ) + ∑ j, c j * X j, -((D.g s : ℝ) + 1) - ((D.h s : ℝ) - D.g s) * ∑ j, c j * Y j,
+        D.z s * ∑ j, c j * W j + D.sg s * ∑ j, c j * Z j] := by
   have h0 : ∀ v, v ∉ Finset.univ.image (D.loc s) → t v = 0 := fun v hv => ht.2.2 v fun h => by
     obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 h
     exact hv (Finset.mem_image_of_mem _ (Finset.mem_univ _))
@@ -155,9 +165,9 @@ lemma exists_coef {s : Fin m} {i : Fin 6} {t : V n m → ℝ} (ht : IsBaryOn (Fi
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     · conv_rhs => rw [e0 (s.val : ℝ), ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
-    · conv_rhs => rw [e0 (-((D.g s : ℝ) + 1)), ← Finset.sum_sub_distrib]
+    · conv_rhs => rw [e0 (-((D.g s : ℝ) + 1)), Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
-    · rw [Finset.mul_sum]
+    · rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- The zero coefficients of each triangle. -/
@@ -184,6 +194,20 @@ lemma sumY (c : Fin 8 → ℝ) : ∑ j, c j * Y j = c 3 + c 4 + c 5 + (c 6 + c 7
 
 lemma sumZ (c : Fin 8 → ℝ) : ∑ j, c j * Z j = c 6 - c 7 := by
   rw [Fin.sum_univ_eight]; simp [Z]; ring
+
+lemma sumW (c : Fin 8 → ℝ) : ∑ j, c j * W j = c 6 + c 7 := by
+  rw [Fin.sum_univ_eight]; simp [W]
+
+/-- A point of a band is in the lower or in the upper half, and its distance to the rim is given by the middle. -/
+lemma sumW_eq {c : Fin 8 → ℝ} {i : Fin 6} (h0 : ∀ j, 0 ≤ c j) (h1 : ∑ j, c j = 1) (hz : ∀ j, (∀ k, bt i k ≠ j) → c j = 0) :
+    ∑ j, c j * W j = min (2 * ∑ j, c j * Y j) (2 - 2 * ∑ j, c j * Y j) := by
+  rw [sumW, sumY]
+  rw [Fin.sum_univ_eight] at h1
+  have a0 := h0 0; have a1 := h0 1; have a2 := h0 2; have a3 := h0 3; have a4 := h0 4; have a5 := h0 5; have a6 := h0 6; have a7 := h0 7
+  rcases coef_zero hz with ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ |
+      ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩ | ⟨-, z1, z2, z3, z4, z5⟩
+  iterate 3 rw [min_eq_left (by linarith)]; linarith
+  all_goals rw [min_eq_right (by linarith)]; linarith
 
 set_option maxHeartbeats 800000 in
 /-- The linear algebra of `coef_unique`. -/

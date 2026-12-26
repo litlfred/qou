@@ -18,7 +18,7 @@ factors, the Tits lifts `S_j` and the residues `Ω_j`. The constant terms of the
 exchange of two neighbours because it is the constant term of the monodromy. A subspace that all these operators keep is the image of a projection that commutes with `S_j`, `Ω_j`
 (`exists_commuting_proj`). Its average over the permutations also commutes with the permutations (`AverageProjection.exists_commuting`). ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `tensor_formal`
 -/
@@ -49,7 +49,7 @@ theorem tensor_formal {N : ℕ} (hN : ∀ {A : Type} [CommRing A] (q : Aˣ) (j :
   · change _ * _ = _ * _
     rw [mapEnd_C_mul, expand_mul_C]
     exact congrArg expand (funext fun l => commute_jointCoeff (c := c) hc j l)
-  · obtain ⟨e, h1, h2, h3⟩ := exists_commuting_proj ρ hE hF K fun i => hK (Sum.inr i)
+  · obtain ⟨e, h1, -, h2, h3⟩ := exists_commuting_proj ρ hE hF K (fun i => hK (Sum.inr i)) ∅ fun _ h => h.elim
     obtain ⟨c, h4, h5, h6, h7⟩ := AverageProjection.exists_commuting (Units.mk0 (Fintype.card (Equiv.Perm (Fin (n + 1))) : ℂ) (Nat.cast_ne_zero.2 Fintype.card_ne_zero)) rfl
       (permHom ℂ (k + 1) (n + 1)) (liftsAndResidues (vecX ℂ k (n + 1)))
         (fun π => commute_gens fun a b => by rw [permHom_apply]; exact permE_commute_tot π b a) K (hmem fun j => hK (Sum.inl j)) e h1 h2 h3

@@ -4,16 +4,17 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braided
+import BraidKnotOctonion.Topology.PL.PieceInjectiveOfSimple
 
 set_option autoImplicit false
 
 /-!
-# Simple polygons have injective pieces; angular braids are slab-distinct
+# Angular braids are slab-distinct
 
 Two converses used to read a closed braid off a polygonal link.
 
-* A simple polygon has jointly injective half-open pieces (`Polygon.pieceInjective_of_isSimple`),
-  the converse of `Polygon.isSimple_of_pieceInjective`.
+* A simple polygon has jointly injective half-open pieces (`Polygon.pieceInjective_of_isSimple`, in
+  `Topology/PL/PieceInjectiveOfSimple.lean`, over any ordered commutative ring).
 * An angular closed braid whose pieces are jointly injective is slab-distinct
   (`slabDistinct_of_passInjective`), the converse of `angVert_passInjective`: if the straight
   `(Y, Z)` segments of two strands met at parameter `t`, the two pieces would meet at the
@@ -25,45 +26,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.MathlibExt.PL
 
 open Set
-
-namespace Polygon
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
-
-/-- A segment with distinct ends is injectively parametrised. -/
-lemma param_injective {a b : E} (hab : a ≠ b) {u u' : ℝ}
-    (h : (1 - u) • a + u • b = (1 - u') • a + u' • b) : u = u' := by
-  have : (u - u') • (b - a) = 0 := by
-    have h' : (1 - u) • a + u • b - ((1 - u') • a + u' • b) = 0 := sub_eq_zero.2 h
-    rw [← h']
-    module
-  rcases smul_eq_zero.1 this with h1 | h1
-  · linarith
-  · exact absurd (sub_eq_zero.1 h1).symm hab
-
-/-- **A simple polygon has jointly injective half-open pieces.** -/
-theorem pieceInjective_of_isSimple (P : Polygon ℝ E) (h : P.IsSimple) : P.PieceInjective := by
-  have hne : ∀ i, P.v i ≠ P.v (P.next i) := fun i e => P.next_ne i (h.1 e).symm
-  have hone : ∀ i {u : ℝ}, u ∈ Ico (0 : ℝ) 1 → P.seg i u ≠ P.v (P.next i) := by
-    intro i u hu e
-    have : P.seg i u = P.seg i 1 := by rw [e, seg_one]
-    have := param_injective (hne i) this
-    exact hu.2.ne this
-  intro i j u u' hu hu' heq
-  by_cases hij : i = j
-  · subst hij
-    exact ⟨rfl, param_injective (hne i) heq⟩
-  · have hmem : P.seg i u ∈ P.edge i ∩ P.edge j :=
-      ⟨(P.mem_edge_iff_seg).2 ⟨u, Ico_subset_Icc_self hu, rfl⟩,
-        (P.mem_edge_iff_seg).2 ⟨u', Ico_subset_Icc_self hu', heq.symm⟩⟩
-    rw [h.2 i j hij] at hmem
-    split_ifs at hmem with h1 h2
-    · exact absurd (h1 ▸ (mem_singleton_iff.1 hmem)) (hone i hu)
-    · rw [heq] at hmem
-      exact absurd (h2 ▸ (mem_singleton_iff.1 hmem)) (hone j hu')
-    · exact absurd hmem (notMem_empty _)
-
-end Polygon
 
 section
 variable {n : ℕ} (M : ℕ) (σ : Equiv.Perm (Fin n)) (d : ℕ → ℝ × ℝ) (D : Fin n → ℕ → ℝ × ℝ)

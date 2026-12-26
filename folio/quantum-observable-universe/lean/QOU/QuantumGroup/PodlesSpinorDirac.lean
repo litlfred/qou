@@ -174,6 +174,34 @@ theorem mono_mem (l : List (Fin 4)) : mono (R := R) q l ∈ F q (wordWt l) :=
 theorem mem_F_of_eq {m n : ℤ} (h : m = n) {x : OqSU2 R q} (hx : x ∈ F q m) : x ∈ F q n :=
   h ▸ hx
 
+theorem F_add {n : ℤ} {x y : OqSU2 R q} (hx : x ∈ F q n) (hy : y ∈ F q n) : x + y ∈ F q n :=
+  Submodule.add_mem _ hx hy
+
+theorem F_smul {n : ℤ} (r : R) {x : OqSU2 R q} (hx : x ∈ F q n) : r • x ∈ F q n := Submodule.smul_mem _ r hx
+
+theorem F_mul {m n k : ℤ} {x y : OqSU2 R q} (hx : x ∈ F q m) (hy : y ∈ F q n) (h : m + n = k) : x * y ∈ F q k :=
+  mem_F_of_eq q h (wtSpan_mul_le q m n (Submodule.mul_mem_mul hx hy))
+
+/-- Induction on elements of weight `n`: words, sums and multiples. -/
+theorem F_induction {n : ℤ} {P : OqSU2 R q → Prop} (word : ∀ l, wordWt l = n → P (mono q l)) (zero : P 0)
+    (add : ∀ x y, P x → P y → P (x + y)) (smul : ∀ (r : R) x, P x → P (r • x)) {x : OqSU2 R q} (hx : x ∈ F q n) :
+    P x := by
+  induction hx using Submodule.span_induction with
+  | mem y hy => obtain ⟨l, hl, rfl⟩ := hy; exact word l hl
+  | zero => exact zero
+  | add y z _ _ hy hz => exact add y z hy hz
+  | smul r y _ hy => exact smul r y hy
+
+/-- Every element of weight `m + n` is a sum of products of weights `m` and `n`, as an induction principle. -/
+theorem F_mul_induction (m n : ℤ) {k : ℤ} (hk : m + n = k) {P : OqSU2 R q → Prop}
+    (mul : ∀ x ∈ F q m, ∀ y ∈ F q n, P (x * y))
+    (add : ∀ x ∈ F q k, ∀ y ∈ F q k, P x → P y → P (x + y)) {x : OqSU2 R q} (hx : x ∈ F q k) : P x := by
+  subst hk
+  rw [← oqSU2_strongly_graded] at hx
+  induction hx using Submodule.mul_induction_on' with
+  | mem_mul_mem u hu v hv => exact mul u hu v hv
+  | add p hp p' hp' ih ih' => exact add p (wtSpan_mul_le q m n hp) p' (wtSpan_mul_le q m n hp') ih ih'
+
 /-- **Weight shift.** If `X_φ` shifts every generator's weight by `s`, it maps `F n` to `F (n + s)`. -/
 theorem field_shift (a b c : R) (s : ℤ)
     (hgen : ∀ i, field q a b c (gen q i) ∈ F q (wt i + s)) (n : ℤ) {x : OqSU2 R q}

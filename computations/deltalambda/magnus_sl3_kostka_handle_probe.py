@@ -342,11 +342,12 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(args.dps, mp.mp.dps))
     q = base.Q0
 
     print(f"[sl{args.k}] third handle: every λ with ≤ {args.k} rows, via weight sectors + Kostka "
-          f"inversion (mp.dps = {args.dps})")
+          f"inversion (dps={args.dps})")
 
     # --- gate 1: the Kostka matrix alone, no traces involved ---
     for n in (6, 9, 12):

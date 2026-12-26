@@ -113,7 +113,7 @@ theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (hq : 1 < q) 
   have hq0 : q ≠ 0 := ne_of_gt (lt_trans one_pos hq)
   have hden : q - q⁻¹ ≠ 0 :=
     sub_ne_zero.mpr (ne_of_gt (lt_trans (inv_lt_one_of_one_lt₀ hq) hq))
-  have hqsq : (1 - q ^ 2) = -q * (q - q⁻¹) := by field_simp; ring
+  have hqsq : (1 - q ^ 2) = -q * (q - q⁻¹) := by linear_combination -(mul_inv_cancel₀ hq0)
   -- getElem/getD bridge for the hook double sum
   have hSb : (∑ i ∈ Finset.range l.length, ∑ j ∈ Finset.range ((l[i]?).getD 0),
         Partition.hookLength l i j)

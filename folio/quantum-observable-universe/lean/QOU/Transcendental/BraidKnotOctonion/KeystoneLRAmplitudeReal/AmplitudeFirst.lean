@@ -21,7 +21,8 @@ the companion's proved `vacuum_modulus_identity_first`. -/
 theorem amplitude_first :
     ((2 / Real.sqrt 5) * Real.sin (π / 5)) ^ 2 = 4 / (10 + 2 * Real.sqrt 5) := by
   have hd : (10 + 2 * Real.sqrt 5) ≠ 0 := by positivity
-  have hvac := KeystoneLRModulusFold.vacuum_modulus_identity_first (Real.sqrt 5) sq_sqrt5
+  have hvac := KeystoneLRModulusFold.vacuum_modulus_identity_first (Real.sqrt 5) (1 / 5) (1 / 16)
+    sq_sqrt5 (by norm_num) (by norm_num)
   rw [mul_pow, div_pow, sin_sq_pi_div_five, sq_sqrt5, eq_div_iff hd]
   linear_combination hvac
 end QOU.BraidKnot.KeystoneLRAmplitudeReal

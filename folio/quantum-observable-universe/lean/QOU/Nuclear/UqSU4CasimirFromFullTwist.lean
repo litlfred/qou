@@ -48,7 +48,7 @@ Reshetikhin–Turaev 1990), and `⟨ε₁, ε₁+2ρ⟩ = N`.  Through Jimbo's S
 
 No division, no order, no `ℝ`, no measured value.
 
-Refs: [wigner1937]; [ram1997] Theorem 4.1; [jimbo1986]; [drinfeld1990]; [reshetikhin-turaev1990].
+Refs: [wigner1937]; [ram1997] (3.20), Theorem 3.22; [jimbo1986]; [drinfeld1990]; [reshetikhin-turaev1990].
 -/
 
 namespace QOU.Nuclear.UqSU4CasimirFromFullTwist

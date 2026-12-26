@@ -33,7 +33,7 @@ real letters there (`symW_degP`), and the total exponent of `x_l` is the number 
 
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987).
 -- Ref: [drinfeld1990] V. G. Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990).
--- Ref: [toledanolaredo2002] V. Toledano Laredo, A Kohno–Drinfeld theorem for quantum Weyl groups, §5–6.
+-- Ref: [toledano-laredo2000] V. Toledano Laredo, A Kohno–Drinfeld theorem for quantum Weyl groups, §5–6.
 
 Archimedean step: T3 `polyKZ_conj`
 -/

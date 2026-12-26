@@ -158,6 +158,19 @@ def main():
                      tolerance="1e-10", source="b_3 is the same above and below M_R, so M_U fixed by alpha_U, alpha_s")
     wb.add_data("meta", meta)
     wb.add_data("rows", rows)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (2026-12-25): published PDG 2024 & LEP/SLD Z-pole gauge-coupling benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+            "benchmarks": {
+                "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                "alpha_s_MZ": {"value": "0.1180", "uncertainty": "0.0009", "unit": "dimensionless", "citation": "PDG 2024 world average"},
+                "alpha_em_inv_MSbar_MZ": {"value": "127.951", "uncertainty": "0.009", "unit": "dimensionless", "citation": "PDG 2024"},
+                "M_Z_GeV": {"value": "91.1880", "uncertainty": "0.0020", "unit": "GeV", "citation": "PDG 2024 / LEP-1"},
+            },
+        },
+    )
     out = wb.save({"q0Anchor": "proton"})
     print("wrote", out)
 

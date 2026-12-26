@@ -1,0 +1,174 @@
+{
+  "engine": "flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:52.745684+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "p1_bjorken_pos_and_negative_conformal_breaking_at_MZ",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDSumRulesAndAxionBridge.bjorken_tree_pos & crewther_asymptotic_freedom_negative_breaking"
+    },
+    {
+      "name": "p2_spectral_lock_ma1_eq_gA_Mp_and_positive_em_pion_splitting",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDSumRulesAndAxionBridge.weinberg_ksrf_mass_lock_exact & dgmly_em_pion_splitting_positive"
+    },
+    {
+      "name": "p3_su3_casimir_9_4_and_bz_window_9_to_16_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDSumRulesAndAxionBridge.su3_casimir_ratio_nine_quarters & su3_banks_zaks_conformal_window_exact"
+    },
+    {
+      "name": "p4_axion_amgm_strict_bound_and_ksvz_dfsz_9_1_power_ratio",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateQCDSumRulesAndAxionBridge.axion_mass_amgm_bound_and_equality & stage3f_ksvz_dfsz_9_to_1_power_ratio"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_9_observables",
+      "computed": "2.915810977e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 9 observables (max_rad=1.62974925e-114)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "qou-substrate-qcd-sumrules-and-axion-bridge",
+  "scriptFile": "qou_substrate_qcd_sumrules_and_axion_bridge_probe.py",
+  "scriptHash": "1fe74cfb648c",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_qcd_sumrules_and_axion_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_qcd_sumrules_and_axion_bridge_probe.py"
+  },
+  "description": "Strangler F29 Wave-8 115/110/85-dps certified derivation of four QCD continuum laws from QOU's SU(3) colour algebra and chiral SU(2)_L x SU(2)_R substrate: DIS sum rules & conformal GLS-Adler factorization, chiral spectral sum rules & UV-finite EM pion splitting, SU(N_c) Casimir scaling & Caswell-Banks-Zaks conformal window, and chiral axion mass AM-GM law with KSVZ vs DFSZ 8/3 anomaly shift (zero fitted parameters).",
+  "parameters": {
+    "flint_dps": 115,
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29_Wave8",
+      "q0Anchor": "proton",
+      "flint_dps": 115,
+      "work_dps": 110,
+      "out_dps": 85,
+      "quadrature_calls": 0,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+      "elapsed_ms": 124
+    },
+    "symbolic_verification": {
+      "p1_conformal_o1_cancellation": 0,
+      "p1_su3_cf_4_over_3": 0,
+      "p2_spectral_sum_rules_ma1_sq_2mrho_sq": 0,
+      "p2_em_pion_splitting_reduction": 0,
+      "p3_su_nc_casimir_ratio_and_su3_9_4": 0,
+      "p3_banks_zaks_threshold_153_19_and_nf16": 0,
+      "p4_axion_amgm_isospin_defect": 0,
+      "p4_ksvz_dfsz_8_3_shift_and_9_1_power": 0
+    },
+    "precision_certification": {
+      "n_cross_certified_observables": 9,
+      "max_flint_vs_mpmath_rel_diff": "2.915810977e-110",
+      "max_flint_rel_radius": "1.62974925e-114"
+    },
+    "pillar1_dis_sumrules_and_conformal_85dps": {
+      "S_GLS_tree": "3",
+      "g_A_borromean_QOU": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+      "S_Bj_tree_QOU": "0.2109367965459241635609215807602087530921812368822125301879773219779028618574178255450",
+      "K1_conformal_su3": "0.9811707094787828561992144845343499722949588770214966453768146660255146173589392705594",
+      "beta0_nf3": "2.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "beta0_nf5": "1.916666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "delta_conformal_o2_MZ": "-0.002639732898271971385591753706947248749126740188203397857255348897569191227007129431798"
+    },
+    "pillar2_spectral_sumrules_and_em_pion_85dps": {
+      "f_pi_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "f_pi_GT_MeV": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648152",
+      "m_rho_hq_MeV": "826.0706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "m_a1_hq_eq_4pi_fpi_MeV": "1168.240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+      "m_rho_GT_MeV": "839.6869359680351480593794253925487351743062425541244936207585431120017853222254713101",
+      "m_a1_GT_eq_gA_Mp_MeV": "1187.496652993503943231386913156575408303922750655238239280225486505722815027605205778",
+      "Delta_m_pi_em_hq_MeV": "5.784104921618381688500189148820477882265290760526861754368612495813570717004230697351",
+      "Delta_m_pi_em_GT_MeV": "5.972410623046539085899305493918431247130274739142160130200418668080914747013151460310"
+    },
+    "pillar3_casimir_and_banks_zaks_85dps": {
+      "N_c": 3,
+      "C_A_su3": "3",
+      "C_F_su3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "C_A_over_C_F_su3": "2.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "N_f_af_ceiling_su3": "16.50000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "N_f_bz_threshold_su3": "8.052631578947368421052631578947368421052631578947368421052631578947368421052631578947",
+      "alpha_s_star_nf16_2L_exact": "0.04161049872304361905248534282489407793638634966059742809238337208354723716935376157123"
+    },
+    "pillar4_axion_mass_and_ksvz_dfsz_85dps": {
+      "z_stage3F": "0.5",
+      "iso_factor_sqrt2_over_3": "0.4714045207910316829338962414032326928565572917923160243922265793302441594873690129501",
+      "amgm_isospin_gap_1_over_9": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "ma_fa_stage3F_hq_MeV2": "5915.278385678114180927555734015220643017377873940081026362777567255360605811352494965",
+      "ma_fa_stage3F_hq_ueV_1e12GeV": "5.915278385678114180927555734015220643017377873940081026362777567255360605811352494965",
+      "ma_fa_stage3F_cal3_MeV2": "6116.589749109956753283449567208887831701345761961966393343546050470020843165097514164",
+      "C_KSVZ_stage3F_LO": "-2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "C_DFSZ_stage3F_LO": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "C_DFSZ_minus_C_KSVZ_exact_8_over_3": "2.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "stage3F_LO_power_ratio": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published PDG 2024 and ChPT/lattice benchmarks recorded strictly for post-hoc comparison; NEVER fed into QOU proofs or assertions.",
+      "PDG2024_m_a1_MeV": "1230 +- 40",
+      "PDG2024_Delta_m_pi_MeV": "4.5936 +- 0.0005",
+      "GrilliDiCortona2016_ma_fa_ueV_1e12GeV": "5.70 +- 0.07"
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses PDG m_pi0 in m_a f_a; the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "flint_dps": 115,
+  "work_dps": 110,
+  "out_dps": 85
+}

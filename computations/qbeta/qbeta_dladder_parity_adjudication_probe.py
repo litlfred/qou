@@ -125,7 +125,7 @@ sys.path.insert(0, str(HERE.parent / "probes"))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 import mpmath as mp  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 # Reuse BOTH probes' own machinery, imported not reimplemented.
@@ -133,7 +133,7 @@ import qbeta_dladder_ecalle_acceleration_probe as pa  # noqa: E402  (Probe A)
 import qbeta_dladder_jackson_qborel_acceleration_probe as pb  # noqa: E402  (Probe B)
 import qbeta_borel_conformal_pade_probe as cpade  # noqa: E402  (conformal core)
 
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 
 GATE_TOL = mp.mpf("0.15")
 SPLIT_TOL = mp.mpf("0.20")     # "spuriously split" threshold for C1 (radii > 20% apart)

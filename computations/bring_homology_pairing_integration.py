@@ -135,7 +135,10 @@ def compute_bring_homology_pairing():
         source="Numerical integral of Euler class over Bring fundamental cycle perfectly matches 2/(3π)"
     )
     
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Bring's curve homology pairing and period integration; no q0 dependence",
+    })
     print(f"\nWitness emitted: {out}")
 
 if __name__ == "__main__":

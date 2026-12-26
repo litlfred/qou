@@ -15,11 +15,11 @@ if those two generate the full endomorphism algebra, Schur makes `σ₃` a scala
 
 ## What is proved here
 
-* `sigma_eq_of_succ_scalar` — the cascade step, in any `HeckeGenerators` over a field with
-  `Nontrivial A`: if `σ (i+1)` is a scalar `s`, then `σ i` is **the same** scalar `s`.
+* `sigma_eq_of_succ_scalar` — the cascade step, in any `HeckeGenerators` over a commutative ring
+  that acts faithfully on `A`: if `σ (i+1)` is a scalar `s`, then `σ i` is **the same** scalar `s`.
 * `sigma_scalar_of_schur` — the exclusion: under a Schur hypothesis on `{σ₀, σ₁}`, `σ₁` is scalar.
 * `stdTwo_hecke0` / `stdTwo_hecke1` / `stdTwo_braid` — the explicit 2×2 Young seminormal matrices
-  really do satisfy the `H₃(q)` relations, over any field with `q ≠ 0`.
+  really do satisfy the `H₃(q)` relations, over any commutative ring with `q` a unit.
 * `stdTwo_centralizer_scalar` — their joint centralizer is exactly the scalars.
 * `stdTwo_no_stable_extension` — hence **no** `HeckeGenerators` instance restricts to them.
 
@@ -64,25 +64,25 @@ namespace QOU.BraidKnot.Hecke
 
 open Matrix
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-! ## §1  A scalar generator is a root of the Hecke quadratic -/
 
 /-- If a generator is the scalar `s`, the Hecke relation forces `s² = (q − q⁻¹)s + 1`.
 
-`Nontrivial A` is what makes `algebraMap` from the field `R` injective; without it `A` is the
-zero ring and every relation holds vacuously. -/
-theorem scalar_hecke_root [Nontrivial A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
-    (h : H.σ i = algebraMap R A s) : s * s = (q - q⁻¹) * s + 1 := by
+`FaithfulSMul R A` says that `algebraMap R A` is injective.  Over a field this is `Nontrivial A`;
+over a general ring a non-faithful `A` only sees `s` up to the kernel. -/
+theorem scalar_hecke_root [FaithfulSMul R A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
+    (h : H.σ i = algebraMap R A s) : s * s = (q - Ring.inverse q) * s + 1 := by
   have hh := H.hecke i
   rw [h] at hh
-  have hmap : algebraMap R A (s * s) = algebraMap R A ((q - q⁻¹) * s + 1) := by
+  have hmap : algebraMap R A (s * s) = algebraMap R A ((q - Ring.inverse q) * s + 1) := by
     simpa using hh
-  exact (algebraMap R A).injective hmap
+  exact FaithfulSMul.algebraMap_injective R A hmap
 
 /-- The scalar in `scalar_hecke_root` is a unit: `s · (s − (q − q⁻¹)) = 1`. -/
-theorem scalar_mul_sub_eq_one [Nontrivial A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
-    (h : H.σ i = algebraMap R A s) : s * (s - (q - q⁻¹)) = 1 := by
+theorem scalar_mul_sub_eq_one [FaithfulSMul R A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
+    (h : H.σ i = algebraMap R A s) : s * (s - (q - Ring.inverse q)) = 1 := by
   have := scalar_hecke_root H i s h
   linear_combination this
 
@@ -94,9 +94,9 @@ scalar `s`.
 Proof: the braid relation at `i` reads `σᵢ · s · σᵢ = s · σᵢ · s`.  Scalars are central, so this
 is `s · σᵢ² = s² · σᵢ`.  Substituting the Hecke relation `σᵢ² = (q − q⁻¹)σᵢ + 1` and collecting
 gives `s·(s − (q − q⁻¹)) · σᵢ = s`, and the bracket is `1` by `scalar_mul_sub_eq_one`. -/
-theorem sigma_eq_of_succ_scalar [Nontrivial A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
+theorem sigma_eq_of_succ_scalar [FaithfulSMul R A] (H : HeckeGenerators R A q) (i : ℕ) (s : R)
     (h : H.σ (i + 1) = algebraMap R A s) : H.σ i = algebraMap R A s := by
-  have hunit : s * (s - (q - q⁻¹)) = 1 := scalar_mul_sub_eq_one H (i + 1) s h
+  have hunit : s * (s - (q - Ring.inverse q)) = 1 := scalar_mul_sub_eq_one H (i + 1) s h
   have hb := H.braid i
   rw [h] at hb
   -- Move the central scalars out of both sides.
@@ -109,10 +109,10 @@ theorem sigma_eq_of_succ_scalar [Nontrivial A] (H : HeckeGenerators R A q) (i : 
     rw [mul_assoc, ← hcom, map_mul, mul_assoc]
   rw [hL, hR, H.hecke i, mul_add, mul_one] at hb
   -- hb : s·((q−q⁻¹)·σᵢ) + s = (s·s)·σᵢ
-  have key : algebraMap R A (s * (s - (q - q⁻¹))) * H.σ i = algebraMap R A s := by
-    have expand : algebraMap R A (s * (s - (q - q⁻¹))) * H.σ i
+  have key : algebraMap R A (s * (s - (q - Ring.inverse q))) * H.σ i = algebraMap R A s := by
+    have expand : algebraMap R A (s * (s - (q - Ring.inverse q))) * H.σ i
         = algebraMap R A (s * s) * H.σ i
-          - algebraMap R A s * (algebraMap R A (q - q⁻¹) * H.σ i) := by
+          - algebraMap R A s * (algebraMap R A (q - Ring.inverse q) * H.σ i) := by
       simp [map_mul, map_sub, mul_sub, sub_mul, mul_assoc]
     rw [expand, ← hb]
     abel
@@ -120,7 +120,7 @@ theorem sigma_eq_of_succ_scalar [Nontrivial A] (H : HeckeGenerators R A q) (i : 
   exact key
 
 /-- **Downward propagation.**  A scalar at index `j` forces the same scalar at every `i ≤ j`. -/
-theorem sigma_eq_of_le_of_scalar [Nontrivial A] (H : HeckeGenerators R A q) (s : R) :
+theorem sigma_eq_of_le_of_scalar [FaithfulSMul R A] (H : HeckeGenerators R A q) (s : R) :
     ∀ (k : ℕ) (j : ℕ), H.σ (j + k) = algebraMap R A s → H.σ j = algebraMap R A s := by
   intro k
   induction k with
@@ -138,7 +138,7 @@ condition satisfied by any irreducible representation — then `σ₁` is itself
 
 `far` places `σ₃` in that centralizer (`0 + 1 < 3` and `1 + 1 < 3`), so `σ₃` is a scalar `s`; the
 cascade of §2 then drags `σ₂` and `σ₁` down to `s`. -/
-theorem sigma_scalar_of_schur [Nontrivial A] (H : HeckeGenerators R A q)
+theorem sigma_scalar_of_schur [FaithfulSMul R A] (H : HeckeGenerators R A q)
     (schur : ∀ x : A, x * H.σ 0 = H.σ 0 * x → x * H.σ 1 = H.σ 1 * x →
       ∃ c : R, x = algebraMap R A c) :
     ∃ c : R, H.σ 1 = algebraMap R A c := by
@@ -150,53 +150,53 @@ theorem sigma_scalar_of_schur [Nontrivial A] (H : HeckeGenerators R A q)
 
 section StdTwo
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `σ₀` in Young seminormal form for the `(2,1)` representation of `H₃(q)`. -/
-noncomputable def stdTwo0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
+noncomputable def stdTwo0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -Ring.inverse q]
 
 /-- `σ₁` in Young seminormal form for the `(2,1)` representation of `H₃(q)`. -/
-noncomputable def stdTwo1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
+noncomputable def stdTwo1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-Ring.inverse q, 0; 1, q]
 
 /-- `σ₀` satisfies the Hecke relation. -/
 -- Ref: [jones1987] Hecke algebra representations of braid groups and link polynomials.
-theorem stdTwo_hecke0 {q : K} (hq : q ≠ 0) :
-    stdTwo0 q * stdTwo0 q = (q - q⁻¹) • stdTwo0 q + 1 := by
+theorem stdTwo_hecke0 {q : K} (hq : IsUnit q) :
+    stdTwo0 q * stdTwo0 q = (q - Ring.inverse q) • stdTwo0 q + 1 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [stdTwo0, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [stdTwo0, Matrix.mul_apply, Fin.sum_univ_two] <;> grind
 
 /-- `σ₁` satisfies the Hecke relation. -/
 -- Ref: [jones1987] Hecke algebra representations of braid groups and link polynomials.
-theorem stdTwo_hecke1 {q : K} (hq : q ≠ 0) :
-    stdTwo1 q * stdTwo1 q = (q - q⁻¹) • stdTwo1 q + 1 := by
+theorem stdTwo_hecke1 {q : K} (hq : IsUnit q) :
+    stdTwo1 q * stdTwo1 q = (q - Ring.inverse q) • stdTwo1 q + 1 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;> grind
 
 /-- `σ₀` and `σ₁` satisfy the braid relation. -/
 -- Ref: [wenzl1988] Hecke algebras of type A_n and subfactors.
-theorem stdTwo_braid {q : K} (hq : q ≠ 0) :
+theorem stdTwo_braid {q : K} (hq : IsUnit q) :
     stdTwo0 q * stdTwo1 q * stdTwo0 q = stdTwo1 q * stdTwo0 q * stdTwo1 q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [stdTwo0, stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [stdTwo0, stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;> grind
 
 /-- `σ₀`'s Hecke relation in the **class's own vocabulary** (`algebraMap`, not `•`), so that the
 non-vacuity claim is literally the relation `HeckeGenerators.hecke` demands. -/
-theorem stdTwo_hecke0_algebraMap {q : K} (hq : q ≠ 0) :
+theorem stdTwo_hecke0_algebraMap {q : K} (hq : IsUnit q) :
     stdTwo0 q * stdTwo0 q
-      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - q⁻¹) * stdTwo0 q + 1 := by
+      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - Ring.inverse q) * stdTwo0 q + 1 := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   exact stdTwo_hecke0 hq
 
 /-- `σ₁`'s Hecke relation in the class's own vocabulary. -/
-theorem stdTwo_hecke1_algebraMap {q : K} (hq : q ≠ 0) :
+theorem stdTwo_hecke1_algebraMap {q : K} (hq : IsUnit q) :
     stdTwo1 q * stdTwo1 q
-      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - q⁻¹) * stdTwo1 q + 1 := by
+      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - Ring.inverse q) * stdTwo1 q + 1 := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   exact stdTwo_hecke1 hq
 
@@ -216,7 +216,7 @@ theorem stdTwo_centralizer_scalar {q : K} (x : Matrix (Fin 2) (Fin 2) K)
     simp [Algebra.algebraMap_eq_smul_one, h10, h01, h11]
 
 /-- `σ₁` of the explicit pair is **not** a scalar: its `(1,0)` entry is `1`. -/
-theorem stdTwo1_not_scalar {q : K} (c : K) :
+theorem stdTwo1_not_scalar [Nontrivial K] {q : K} (c : K) :
     stdTwo1 q ≠ algebraMap K (Matrix (Fin 2) (Fin 2) K) c := by
   intro h
   have he := congr_fun (congr_fun h 1) 0
@@ -227,7 +227,7 @@ whose first two generators are the `(2,1)` seminormal pair.
 
 So the stable presentation cannot host `stdRep3`, and the `dim > 1` witness for `IsJMWeight`
 cannot be obtained by instantiating the class as it stands (bean `qou-t1kv`). -/
-theorem stdTwo_no_stable_extension {q : K}
+theorem stdTwo_no_stable_extension [Nontrivial K] {q : K}
     (H : HeckeGenerators K (Matrix (Fin 2) (Fin 2) K) q)
     (h0 : H.σ 0 = stdTwo0 q) (h1 : H.σ 1 = stdTwo1 q) : False := by
   obtain ⟨c, hc⟩ := sigma_scalar_of_schur H (fun x hx0 hx1 => by
@@ -248,7 +248,7 @@ Braid and far-commutation are `rfl` once all generators coincide, so the only re
 Hecke relation.  This is the general form of the counterexample that refutes reading the cascade
 as a statement about dimension. -/
 def constGenerators (X Xi : A) (hX : X * Xi = 1) (hXi : Xi * X = 1)
-    (hHecke : X * X = algebraMap R A (q - q⁻¹) * X + 1) : HeckeGenerators R A q where
+    (hHecke : X * X = algebraMap R A (q - Ring.inverse q) * X + 1) : HeckeGenerators R A q where
   σ _ := X
   σinv _ := Xi
   mul_σinv _ := hX
@@ -259,37 +259,40 @@ def constGenerators (X Xi : A) (hX : X * Xi = 1) (hXi : Xi * X = 1)
 
 section Sharp
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The reducible 2-dimensional generator `diag(q, −q⁻¹)`: the two Hecke eigenvalues placed on
 the diagonal, so each coordinate line is invariant. -/
-noncomputable def diagTwo (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -q⁻¹]
+noncomputable def diagTwo (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -Ring.inverse q]
 
 /-- Its inverse `diag(q⁻¹, −q)`. -/
-noncomputable def diagTwoInv (q : K) : Matrix (Fin 2) (Fin 2) K := !![q⁻¹, 0; 0, -q]
+noncomputable def diagTwoInv (q : K) : Matrix (Fin 2) (Fin 2) K := !![Ring.inverse q, 0; 0, -q]
 
-theorem diagTwo_mul_inv {q : K} (hq : q ≠ 0) : diagTwo q * diagTwoInv q = 1 := by
+theorem diagTwo_mul_inv {q : K} (hq : IsUnit q) : diagTwo q * diagTwoInv q = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [diagTwo, diagTwoInv, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [diagTwo, diagTwoInv, Matrix.mul_apply, Fin.sum_univ_two, Ring.mul_inverse_cancel q hq,
+      Ring.inverse_mul_cancel q hq]
 
-theorem diagTwoInv_mul {q : K} (hq : q ≠ 0) : diagTwoInv q * diagTwo q = 1 := by
+theorem diagTwoInv_mul {q : K} (hq : IsUnit q) : diagTwoInv q * diagTwo q = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [diagTwo, diagTwoInv, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [diagTwo, diagTwoInv, Matrix.mul_apply, Fin.sum_univ_two, Ring.mul_inverse_cancel q hq,
+      Ring.inverse_mul_cancel q hq]
 
 /-- `diag(q, −q⁻¹)` satisfies the Hecke relation, in the class's `algebraMap` vocabulary. -/
-theorem diagTwo_hecke {q : K} (hq : q ≠ 0) :
+theorem diagTwo_hecke {q : K} (hq : IsUnit q) :
     diagTwo q * diagTwo q
-      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - q⁻¹) * diagTwo q + 1 := by
+      = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - Ring.inverse q) * diagTwo q + 1 := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [diagTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [diagTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> grind
 
 /-- It is **not** a scalar matrix, provided `q² ≠ −1` (i.e. `q ≠ −q⁻¹`, so the two Hecke
 eigenvalues are distinct). -/
-theorem diagTwo_not_scalar {q : K} (hq : q ≠ 0) (hq2 : q * q + 1 ≠ 0) (c : K) :
+theorem diagTwo_not_scalar {q : K} (hq : IsUnit q) (hq2 : q * q + 1 ≠ 0) (c : K) :
     diagTwo q ≠ algebraMap K (Matrix (Fin 2) (Fin 2) K) c := by
   intro h
   have e00 := congr_fun (congr_fun h 0) 0
@@ -297,15 +300,14 @@ theorem diagTwo_not_scalar {q : K} (hq : q ≠ 0) (hq2 : q * q + 1 ≠ 0) (c : K
   simp [diagTwo, Algebra.algebraMap_eq_smul_one] at e00 e11
   -- q = c and -q⁻¹ = c, so q = -q⁻¹, i.e. q² = -1
   apply hq2
-  field_simp at e11
-  linear_combination q * e00 - e11
+  linear_combination q * e00 - q * e11 - Ring.mul_inverse_cancel q hq
 
 /-- **The exclusion is sharp.**  There *is* a `HeckeGenerators` instance on `2×2` matrices whose
 generators are not scalar — so `H_∞(q)` does have multi-dimensional representations, and what
 §3 excludes is precisely the **irreducible** ones.
 
 Any reading of `stdTwo_no_stable_extension` as "no `dim > 1` instance exists" is refuted by this. -/
-theorem existsNonscalar_heckeGenerators {q : K} (hq : q ≠ 0) (hq2 : q * q + 1 ≠ 0) :
+theorem existsNonscalar_heckeGenerators {q : K} (hq : IsUnit q) (hq2 : q * q + 1 ≠ 0) :
     ∃ H : HeckeGenerators K (Matrix (Fin 2) (Fin 2) K) q,
       ∀ c : K, H.σ 0 ≠ algebraMap K (Matrix (Fin 2) (Fin 2) K) c :=
   ⟨constGenerators (diagTwo q) (diagTwoInv q) (diagTwo_mul_inv hq) (diagTwoInv_mul hq)

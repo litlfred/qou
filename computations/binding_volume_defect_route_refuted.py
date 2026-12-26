@@ -116,7 +116,10 @@ def main() -> int:
         source=("ΔVol/Vol = O(1) (1.65–3.0), not O(ℏ_q²), so B_pred=(m_e·lw/ℏ_q²)·ΔVol overpredicts "
                 "binding by >50× (102–250×, ≈1/ℏ_q²). The volume-defect/mass-difference route is "
                 "refuted (scope-a): binding is not a mass-scale volume defect. No fit."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates hbar_q and linking weight at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

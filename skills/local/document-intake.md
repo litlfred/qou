@@ -411,7 +411,7 @@ whenever there is a new question to see if there's anything relevant."
 A document is ingested for one question; it must stay findable for the next. So:
 
 1. **On every new question** (a research thread, a gap, a derivation route), run
-   `scripts/library-question-scan.py "<question terms>"` before any new ingest. It scores
+   `bun run folio-assistant-core/scripts/library-question-scan.ts "<question terms>"` before any new ingest. It scores
    every held document, full or referenced, on what the library already holds about it, with
    no network. Batch form: `--questions FILE`, one `label: terms` per line.
 2. **Open the top hits and give each a verdict** (on point / background / not relevant) in

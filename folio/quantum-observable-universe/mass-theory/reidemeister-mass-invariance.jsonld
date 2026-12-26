@@ -14,7 +14,10 @@
   "kind": "conjecture",
   "title": "Reidemeister invariance of mass and binding energy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-borromean-quark"
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
+    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "tags": [
     "reidemeister",

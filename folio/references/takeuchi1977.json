@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takeuchi1977",
+  "type": "article-journal",
+  "title": "Arithmetic triangle groups",
+  "author": [
+    {
+      "family": "Takeuchi",
+      "given": "Kisao"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "volume": "29",
+  "issue": "1",
+  "page": "91-106",
+  "DOI": "10.2969/jmsj/02910091",
+  "URL": "https://doi.org/10.2969/jmsj/02910091"
+}

@@ -24,4 +24,4 @@ $$
 
 Substituting the channel sums yields the stated closed form.
 
-The evaluation at the aether parameter and the comparison with experiment are in [Tritium Q-value at the aether parameter](#rem:tritium-qvalue-evaluation).
+The evaluation at the aether deformation parameter and the comparison with experiment are in [Tritium Q-value at the aether deformation parameter](#rem:tritium-qvalue-evaluation).

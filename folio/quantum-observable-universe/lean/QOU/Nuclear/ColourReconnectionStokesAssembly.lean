@@ -598,11 +598,59 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
   rw [eps_norm_sq]
   simp [epsRightSq, epsLeftSq, eps, Fin.sum_univ_three]
   have hq3_mul : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = q ^ 4 + q ^ 2 + 1 := by
-    field_simp
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try have eq0 := mul_inv_cancel₀ hq
+    all_goals try have eq2 := mul_inv_cancel₀ hq2
+    all_goals try have eqs := mul_inv_cancel₀ hs
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+    all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+    all_goals try have hS : S * (q ^ 2 + 1) = q := by linear_combination q * eqs - S * eq0
+    all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+    all_goals try subst hST
+    · linear_combination (q*q⁻¹ + 1) * eq0
   have hq4_ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := by
     intro hz
     exact mul_ne_zero (pow_ne_zero 2 hq) hq3 (hq3_mul.trans hz)
-  field_simp [hq, hq3, hq4_ne]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q^12*q⁻¹^12*(q⁻¹^2 + 1)^2*(3*q*q⁻¹^4 + 2*q*q⁻¹^2
+      + q - 2*q⁻¹^3 - q⁻¹)) * (mul_inv_cancel₀ hq3) + ((q⁻¹^2 + 1)^2*(3*q^14*q⁻¹^15*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ + 2*q^14*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^14*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + q^13*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^13*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + q^13*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + 3*q^12*q⁻¹^17*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 5*q^12*q⁻¹^15*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - 3*q^12*q⁻¹^15 + 4*q^12*q⁻¹^13*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - 2*q^12*q⁻¹^13 + 2*q^12*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^12*q⁻¹^11
+      + q^12*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^11*q⁻¹^16*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^11*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^14 + 3*q^11*q⁻¹^12*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^12 + 2*q^11*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^10
+      + q^11*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^10*q⁻¹^15*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^10*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^13 + 3*q^10*q⁻¹^11*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^11 + 2*q^10*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^9
+      + q^10*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^9*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^9*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^12 + 3*q^9*q⁻¹^10*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^10 + 2*q^9*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^8
+      + q^9*q⁻¹^6*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^8*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^8*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^11 + 3*q^8*q⁻¹^9*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^9 + 2*q^8*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^7
+      + q^8*q⁻¹^5*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^7*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^7*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^10 + 3*q^7*q⁻¹^8*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^8 + 2*q^7*q⁻¹^6*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^6
+      + q^7*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^6*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^6*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^9 + 3*q^6*q⁻¹^7*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^7 + 2*q^6*q⁻¹^5*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^5
+      + q^6*q⁻¹^3*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^5*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^5*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^8 + 3*q^5*q⁻¹^6*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^6 + 2*q^5*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^4
+      + q^5*q⁻¹^2*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^4*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
+      + 2*q^4*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^7 + 3*q^4*q⁻¹^5*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^5 + 2*q^4*q⁻¹^3*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^3 + q^4*q⁻¹*(q ^ 2
+      + 1 + q⁻¹ ^ 2)⁻¹ + q^3*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + 2*q^3*q⁻¹^6*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^6 + 3*q^3*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^4
+      + 2*q^3*q⁻¹^2*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^2 + q^3*(q ^ 2 + 1
+      + q⁻¹ ^ 2)⁻¹ - q^2*q⁻¹^5 - q^2*q⁻¹^3 - q^2*q⁻¹ - q*q⁻¹^4 - q*q⁻¹^2 - q + 2*q⁻¹^3 + q⁻¹)) * eq0
   try ring
 
 /-- **Exact hidden-colour transition norm-squared & `q`-Fierz Casimir characteristic polynomial.**
@@ -630,7 +678,10 @@ theorem qFierz_charPoly_roots (q μ : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
   have hident1 : q3 ^ 2 + (q - q⁻¹) * q ^ 3 * q3 - q ^ 6 =
       (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by
     rw [hq3_def]
-    field_simp [hq]
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try have eq0 := mul_inv_cancel₀ hq
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    · linear_combination (-q^4 + q^3*q⁻¹ - q^2*q⁻¹^2 - q^2 + q*q⁻¹ - q⁻¹^2 - 1) * eq0
     try ring
   constructor
   · apply mul_right_cancel₀ (pow_ne_zero 2 hq3)
@@ -699,8 +750,9 @@ theorem multiChannel_schur_rayleigh_lt
           E₀ * (v k / Δ k) ^ 2 - v k ^ 2 / Δ k := by
       intro k
       have hk_ne : Δ k ≠ 0 := ne_of_gt (hΔ k)
-      field_simp
-      ring
+      all_goals try simp only [QStep.stepTwo]
+      all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+      · linear_combination ((v k)^2*(Δ k)⁻¹) * (mul_inv_cancel₀ hk_ne)
     calc E₀ + 2 * (∑ k : Fin M, v k * (-(v k / Δ k))) +
             (∑ k : Fin M, (E₀ + Δ k) * (v k / Δ k) ^ 2)
         = E₀ + ((∑ k : Fin M, 2 * (v k * (-(v k / Δ k)))) +

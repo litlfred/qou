@@ -215,6 +215,22 @@
         "evidence": "Full read: prose caption + 4-row tau(n)/log_q tau(n) table. All four logs reproduce at q0~1.10998; the differences feed the parent's Delta_shell=+5.04 exactly.",
         "notes": "noun chains parse aloud"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5e114058e451",
+          "ts": "e95db516c3cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba8fd3380c58db716e0eda8a7f12c0983a298ffd",
+        "notes": "Recomputed tau(n) = tr_M(sigma^n) in H_2(q) with tr(1)=1, tr(sigma)=z=q^3/(q^2+1) at q0 = 1.109978595642739: tau(7)=1.44339 (log_q 3.5173), tau(5)=1.12145 (1.0985), tau(8)=1.84169 (5.8528), tau(4)=1.30548 (2.5548). Every entry matches to the stated rounding. The occupancy assignments for Co-60 are right: parent Z=27 gives 7 and N=33 gives 5; daughter Z=28 is magic and uses the closing shell size 8, and N=32 gives 4. The table agrees with Example 7 and with shell-construction-rules Step 2."
+      }
     ]
   }
 }

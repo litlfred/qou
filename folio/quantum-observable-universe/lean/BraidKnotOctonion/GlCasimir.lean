@@ -17,7 +17,7 @@ Let `X_{uv}`, `u, v ∈ I`, satisfy the relations of the matrix units of `𝔤�
 Base ring: any commutative ring.
 
 -- Ref: [kassel1995] Ch. XIX.
--- Ref: [toledanolaredo2002] §5.
+-- Ref: [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false

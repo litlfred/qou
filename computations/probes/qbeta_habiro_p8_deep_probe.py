@@ -72,11 +72,8 @@ from pathlib import Path
 import sympy as sp
 import mpmath as mp
 
-try:
-    from _precision import set_compute_dps  # type: ignore
-    set_compute_dps(65)
-except Exception:
-    mp.mp.dps = 65
+from _precision import set_compute_dps  # type: ignore
+set_compute_dps(65)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -425,34 +422,34 @@ def bring_curve_comparison():
 
 def physical_scale_comparison():
     """Compare P_8(u_0) and P_8(q_0) to known categorical scalars."""
-    mp.mp.dps = 65
-    u0 = mp.mpf("1.05356473")
-    q0 = u0 * u0   # ≈ 1.10999864
+    with mp.workdps(max(65, mp.mp.dps)):
+        u0 = mp.mpf("1.05356473")
+        q0 = u0 * u0   # ≈ 1.10999864
 
-    # Build coefficients in mp
-    p8_u0 = mp.mpf(0)
-    for i, c in enumerate(P8_coeffs_desc):
-        p8_u0 += mp.mpf(c) * (u0 ** (8 - i))
+        # Build coefficients in mp
+        p8_u0 = mp.mpf(0)
+        for i, c in enumerate(P8_coeffs_desc):
+            p8_u0 += mp.mpf(c) * (u0 ** (8 - i))
 
-    # Compare to:
-    #  - The Q_β predicted value at u_0 ≈ ...
-    #  - The c_2 Taylor coefficient (= 1)
-    #  - The c_3 near-match value (= −2 ≈ J_Hopf(q=1))
-    #  - Atomic Hopf-link Jones polynomial values
-    return {
-        "u_0": "1.05356473",
-        "q_0": mp.nstr(q0, 30),
-        "P8_at_u0": mp.nstr(p8_u0, 50),
-        "P8_at_u0_div_10": mp.nstr(p8_u0 / 10, 50),  # divided by P8(1)=P8(-1)=10
-        "P8_at_u0_div_q0^7": mp.nstr(p8_u0 / (q0**7), 50),
-        # Compare to physical Q_β shift O(10^-4)
-        "comment": (
-            "P_8(u_0) ≈ 13.43, P_8(q_0) ≈ 18.15.  Neither is close to "
-            "any of the standard q-integers or h-expressions.  The fact "
-            "that P_8(±1) = 10 = the content of Δa_1 suggests a "
-            "structural link to the m=1 Habiro rung."
-        ),
-    }
+        # Compare to:
+        #  - The Q_β predicted value at u_0 ≈ ...
+        #  - The c_2 Taylor coefficient (= 1)
+        #  - The c_3 near-match value (= −2 ≈ J_Hopf(q=1))
+        #  - Atomic Hopf-link Jones polynomial values
+        return {
+            "u_0": "1.05356473",
+            "q_0": mp.nstr(q0, 30),
+            "P8_at_u0": mp.nstr(p8_u0, 50),
+            "P8_at_u0_div_10": mp.nstr(p8_u0 / 10, 50),  # divided by P8(1)=P8(-1)=10
+            "P8_at_u0_div_q0^7": mp.nstr(p8_u0 / (q0**7), 50),
+            # Compare to physical Q_β shift O(10^-4)
+            "comment": (
+                "P_8(u_0) ≈ 13.43, P_8(q_0) ≈ 18.15.  Neither is close to "
+                "any of the standard q-integers or h-expressions.  The fact "
+                "that P_8(±1) = 10 = the content of Δa_1 suggests a "
+                "structural link to the m=1 Habiro rung."
+            ),
+        }
 
 
 # ── Main ──────────────────────────────────────────────────────────

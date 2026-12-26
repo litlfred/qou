@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:07:44.872902+00:00",
-  "commitSha": "cf13de45381038fe90515829757a2d4b8ed809af",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T15:49:57.624196+00:00",
+  "commitSha": "042f8ec00e9f4db4ed5193faa972f6962adfa347",
   "assertions": [
     {
       "name": "S0.1 every C_lambda weight is lambda-only (unchanged across two atoms)",
@@ -162,11 +162,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 38,
   "computation": "uic_per_block_log_valley_scan_probe",
   "scriptFile": "uic_per_block_log_valley_scan_probe.py",
-  "scriptHash": "594c2352ad03",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "947fdece1e4e",
+  "scriptCommitSha": "042f8ec00e9f4db4ed5193faa972f6962adfa347",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -174,14 +174,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -202,7 +201,7 @@
     "L_nn": "0.9072622655332129006701753",
     "wPlus_q0": "0.7527021132519654015937794",
     "defect_T2_minus_TT": "0.7527021132519654015937794",
-    "defect_max_residual_over_25_offset_pairs": "2.0828e-70",
+    "defect_max_residual_over_25_offset_pairs": "7.2445e-71",
     "symmetry_curvature_L_pp_plus_L_nn_minus_2L_pn": "0.04351846501566097275048789",
     "symmetry_curvature_sign": "POSITIVE -> N=Z least bound (anti-valley)",
     "k_exact_tiers_run": "4,5,6,7,8,9",

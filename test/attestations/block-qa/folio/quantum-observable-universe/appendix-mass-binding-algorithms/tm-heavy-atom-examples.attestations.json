@@ -475,6 +475,22 @@
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "full-block read (agent:q04): no constructions of this category present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "246740cb1a41",
+          "ts": "278fed9d9e8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba8fd3380c58db716e0eda8a7f12c0983a298ffd",
+        "notes": "All recomputed numerals match computations/nuclear/shell-algorithm-qvalue.witness.json at q0=1.109978595642739: W(q0)=1.18748, log_q W=1.6469 (block +1.647, matches weakVertexTraceR closed form q^2(q^12+q^8-1)/(q^2+1)^2 in WeakVertexT35TraceClosedForm.lean, weakVertexTraceR_eq); Co-60 R_bare=5.0680 (Table A.3 bare 0.0855328 MeV = 5.068 x 0.016877), shell +2.34 (5.8528-3.5173) and +1.46 (2.5548-1.0985), sum 3.7918, Q=10.507 x 0.0168769 = 0.1773 MeV, -93.7% vs 2.8228 MeV; C-14 Delta_shell -4.4955 and -38.8%; Table 8 residuals +247/-39/-94/-98/-92/-67 all match witness rows, C-14 closest. Magic-number handling (n_out=0 -> tau(n_shell)) matches shell-construction-rules Steps 0-2 and the code's occupancy(). Conditional status on (C1)-(C3) is stated; Example 6 generator numerals (Table 3, sum -3.361 checks) and 6690 yr half-life are flagged as earlier normalization; factorization/suppression claims marked stated-not-computed/proposed; the C-14/Cs-137 caveat (fully-filled case degenerate, not backed by the corollary) matches spectral-decomposition-qvalue (iii) and the source Coverage paragraph; mu_x = m_e/(3E_x) matches source Step 7. No overclaim or numeric mismatch found."
+      }
     ]
   }
 }

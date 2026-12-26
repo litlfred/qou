@@ -226,7 +226,7 @@ theorem surreal_rate_calculus_hyperreal_instantiated :
     accommodating `Δ_q = (1/2) · ε³ + O(ε⁴)` and decoupling `enstrophy_order` so a
     degree-1 infinitesimal `ε` (`Hyperreal.epsilon`) inhabits the structure directly. -/
 class SurrealRateAsymptoticCalculus
-    (K : Type v) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (K : Type v) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (F : Type u) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (ι : K →+* F) where
   /-- The degree-1 Reeb infinitesimal `ε` in `F`. -/

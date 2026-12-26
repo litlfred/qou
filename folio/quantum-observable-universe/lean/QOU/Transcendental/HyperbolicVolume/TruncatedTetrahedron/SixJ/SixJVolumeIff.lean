@@ -3,14 +3,14 @@ import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.ExistsIsMax
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth
 
 /-!
-# What remains of Costantino's theorem
+# Costantino's theorem as a volume formula
 
 For `θ` of hyperbolic type and `bⁿ/n → θ`, the growth of the `6j`-symbols of `bⁿ` at `exp(2πi/n)`
 converges to an explicit sum of Lobachevsky functions, `sixJRate θ x`, where `x` is the point at
 which the phase function is largest. So Theorem 1.2 of the source is equivalent to a statement of
 hyperbolic geometry alone: the truncated tetrahedron with the angles `|2π(θᵢ - 1/2)|` exists and has
 volume `sixJRate θ x / 2`. This is the volume formula of Murakami and Yano and of Ushijima, which
-the source cites and which is not proved here.
+the source cites. It is proved in `Volume/VolumeFormula.lean`.
 
 Archimedean step: T3 sixJVolume_iff
 
@@ -26,7 +26,7 @@ open Filter Topology Real BlochWignerLobachevsky QOU.FluidDynamics
 
 variable {θ : Fin 6 → ℝ} {c : ℕ → Fin 6 → ℕ}
 
-/-- **What remains of Costantino's Theorem 1.2** is a volume formula: the statement `SixJVolume`
+/-- **Costantino's Theorem 1.2 as a volume formula**: the statement `SixJVolume`
 holds if and only if, for every `θ` of hyperbolic type, truncated tetrahedra with the angles
 `|2π(θᵢ - 1/2)|` exist and each has volume `sixJRate θ x / 2`. -/
 theorem sixJVolume_iff : SixJVolume ↔ ∀ θ : Fin 6 → ℝ, IsHyperbolicType θ →

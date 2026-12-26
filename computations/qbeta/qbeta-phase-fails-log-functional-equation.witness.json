@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:22:39.941158+00:00",
-  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "computedAt": "2026-12-25T13:21:42.636467+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "alpha_C_fails_log_doubling_identity",
@@ -51,8 +51,8 @@
   "durationMs": 0,
   "computation": "qbeta-phase-fails-log-functional-equation",
   "scriptFile": "qbeta_phase_fails_log_functional_equation_probe.py",
-  "scriptHash": "d01f6c23c4ad",
-  "scriptCommitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+  "scriptHash": "f65990873a79",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,

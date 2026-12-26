@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import QOU.InformationTheory.UnifiedClockScaleLayers
+import QOU.InformationTheory.EnergyLengthMap
 import CompactQuantumMetrics.FiniteRieffelQuantumMetric
 import QOU.BringsSurface.PlanckStepAtomicity
 import CompactQuantumMetrics.OqSU2ModularNakayama
@@ -79,7 +79,7 @@ bean `qou-slfm` (with upstream threads `qou-mumr`, `qou-5uj7`, `qou-jfx8`, `qou-
 -- Ref: [hawking1975] Hawking, Commun. Math. Phys. 43 (1975), 199–220.
 -- Ref: [jacobson1995] Jacobson, Phys. Rev. Lett. 75 (1995), 1260–1263.
 -- Ref: [temperley-lieb1971] Temperley & Lieb, Proc. R. Soc. Lond. A 322 (1971), 251–280.
--- Ref: [woronowicz1987] Woronowicz, Publ. RIMS 23 (1987), 117–181.
+-- Ref: [woronowicz1987-twisted-su2] Woronowicz, Publ. RIMS 23 (1987), 117–181.
 namespace QOU.GravitySpacetime.ReebLengthTimeAndLightConeEntropy
 
 open scoped BigOperators
@@ -92,133 +92,150 @@ open QOU.AlgebraicSubstrate
 
 section ReebLengthTimeAndCausalCone
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Normalised full-circuit Reeb/Planck displacement `ℓ_P(q) = ℏ_q · t_P(q)`. -/
-def normalisedCircuitLength (q : K) : K :=
+noncomputable def normalisedCircuitLength (q : K) : K :=
   hbarQ q * planckTick q
 
-/-- Over any field `K` (`q ≠ 1`), one full Reeb circuit has unit normalised length `ℓ_P(q) = 1`. -/
-theorem normalisedCircuitLength_eq_one {q : K} (hq1 : q ≠ 1) :
+/-- Where `q` and `q - 1` are units, one full Reeb circuit has unit normalised length
+`ℓ_P(q) = 1`. -/
+theorem normalisedCircuitLength_eq_one {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
     normalisedCircuitLength q = 1 :=
-  hbarQ_mul_planckTick hq1
+  hbarQ_mul_planckTick hq hq1
 
 /-- Reeb phase / modular computation time `Δt_comp(N, q) = N · ℏ_q` accumulated over
 `steps = d_Reeb(γ) ∈ ℕ` elementary `f_q`-iterations. -/
-def reebCompTime (q : K) (steps : ℕ) : K :=
+noncomputable def reebCompTime (q : K) (steps : ℕ) : K :=
   (steps : K) * hbarQ q
 
 /-- Horizontal `D_∇` causal cone radius `Δx_cone(N, q) = N · q⁻¹` reached over `steps`
 elementary `f_q`-iterations. -/
-def horizConeRadius (q : K) (steps : ℕ) : K :=
-  (steps : K) * q⁻¹
+noncomputable def horizConeRadius (q : K) (steps : ℕ) : K :=
+  (steps : K) * Ring.inverse q
 
-/-- Generic-field causal / Lieb–Robinson cone speed `c_q(q) = (q - 1)⁻¹`. -/
-def causalSpeed (q : K) : K :=
-  (q - 1)⁻¹
-
-/-- `c_q(q)` is the exact ratio of the horizontal `D_∇` coupling `q⁻¹` to the vertical
-Reeb share `ℏ_q = 1 - q⁻¹`. -/
-theorem causalSpeed_eq_ratio {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    causalSpeed q = q⁻¹ / hbarQ q := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  have hhb : hbarQ q ≠ 0 := hbarQ_ne_zero hq1
-  unfold causalSpeed hbarQ
-  field_simp [hq0, hsub, hhb]
-
-/-- Exact Layer-I relation `c_q(q) + 1 = t_P(q)` (`1 / (q - 1) + 1 = q / (q - 1)`). -/
-theorem causalSpeed_add_one_eq_planckTick {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    causalSpeed q + 1 = planckTick q := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  rw [planckTick_eq_div hq0 hq1]
-  unfold causalSpeed
-  field_simp [hsub]
-  ring
+/-- Causal / Lieb–Robinson cone speed `c_q(q) = (q - 1)⁻¹`. -/
+noncomputable def causalSpeed (q : K) : K :=
+  Ring.inverse (q - 1)
 
 /-- Product of Reeb share and causal speed in native `q`-connection units:
 `ℏ_q · c_q(q) = q⁻¹` (approaching `1` only in the classical limit `q → 1`). -/
-theorem hbarQ_mul_causalSpeed {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    hbarQ q * causalSpeed q = q⁻¹ := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  unfold hbarQ causalSpeed
-  field_simp [hq0, hsub]
+theorem hbarQ_mul_causalSpeed {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    hbarQ q * causalSpeed q = Ring.inverse q :=
+  QOU.InformationTheory.EnergyLengthMap.hbarQ_mul_causalSpeed hq hq1
+
+/-- `c_q(q)` is the exact ratio of the horizontal `D_∇` coupling `q⁻¹` to the vertical
+Reeb share `ℏ_q = 1 - q⁻¹`. -/
+theorem causalSpeed_eq_ratio {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    causalSpeed q = Ring.inverse q * Ring.inverse (hbarQ q) := by
+  linear_combination Ring.inverse (hbarQ q) * hbarQ_mul_causalSpeed hq hq1
+    - causalSpeed q * Ring.mul_inverse_cancel _ (hbarQ_isUnit hq hq1)
+
+/-- Exact Layer-I relation `c_q(q) + 1 = t_P(q)` (`1 / (q - 1) + 1 = q / (q - 1)`). -/
+theorem causalSpeed_add_one_eq_planckTick {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    causalSpeed q + 1 = planckTick q := by
+  rw [planckTick_eq_div hq hq1]
+  unfold causalSpeed
+  linear_combination -Ring.mul_inverse_cancel _ hq1
 
 /-- **Lieb–Robinson / Braid Causal Cone Reconciliation:**
 After `steps = d_Reeb(γ) ∈ ℕ` discrete iterations, the horizontal cone radius equals
 `causalSpeed q` times the Reeb computation time: `Δx_cone(N, q) = c_q(q) · Δt_comp(N, q)`. -/
-theorem lieb_robinson_cone_slope {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) (steps : ℕ) :
+theorem lieb_robinson_cone_slope {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (steps : ℕ) :
     horizConeRadius q steps = causalSpeed q * reebCompTime q steps := by
   unfold horizConeRadius reebCompTime
-  calc (steps : K) * q⁻¹
-      = (steps : K) * (hbarQ q * causalSpeed q) := by rw [hbarQ_mul_causalSpeed hq0 hq1]
-    _ = causalSpeed q * ((steps : K) * hbarQ q) := by ring
+  linear_combination -(steps : K) * hbarQ_mul_causalSpeed hq hq1
 
 /-- Categorical mass-energy relation `𝔈(q, 𝔪) = 𝔪 · c_q(q)²` (`def:mass-energy`, `qou-91w7`). -/
-def categoricalEnergy (q m : K) : K :=
+noncomputable def categoricalEnergy (q m : K) : K :=
   m * (causalSpeed q) ^ 2
 
-/-- Closed rational form `𝔈(q, 𝔪) = 𝔪 / (q - 1)²` and share-scaled identity
-`𝔈(q, 𝔪) · ℏ_q² = 𝔪 · (q⁻¹)²` over any field `K` (`q ≠ 0`, `q ≠ 1`). -/
-theorem categoricalEnergy_identities {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) (m : K) :
-    categoricalEnergy q m = m / (q - 1) ^ 2 ∧
-      categoricalEnergy q m * (hbarQ q) ^ 2 = m * (q⁻¹) ^ 2 := by
+/-- Cleared form `𝔈(q, 𝔪) · (q - 1)² = 𝔪` and share-scaled identity
+`𝔈(q, 𝔪) · ℏ_q² = 𝔪 · (q⁻¹)²` where `q` and `q - 1` are units. -/
+theorem categoricalEnergy_identities {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (m : K) :
+    categoricalEnergy q m * (q - 1) ^ 2 = m ∧
+      categoricalEnergy q m * (hbarQ q) ^ 2 = m * (Ring.inverse q) ^ 2 := by
+  unfold categoricalEnergy
   refine ⟨?_, ?_⟩
-  · unfold categoricalEnergy causalSpeed
-    rw [div_eq_mul_inv, inv_pow]
-  · unfold categoricalEnergy
-    calc m * (causalSpeed q) ^ 2 * (hbarQ q) ^ 2
-        = m * (hbarQ q * causalSpeed q) ^ 2 := by ring
-      _ = m * (q⁻¹) ^ 2 := by rw [hbarQ_mul_causalSpeed hq0 hq1]
+  · unfold causalSpeed
+    linear_combination m * ((q - 1) * Ring.inverse (q - 1) + 1) * Ring.mul_inverse_cancel _ hq1
+  · rw [← hbarQ_mul_causalSpeed hq hq1]; ring
 
-/-- Generic-field operational entropy `η_q = (2q - 1) / q³`. -/
-def operationalEntropyG (q : K) : K :=
-  (2 * q - 1) / q ^ 3
+/-- Operational entropy `η_q = (2q - 1) / q³`. -/
+noncomputable def operationalEntropyG (q : K) : K :=
+  (2 * q - 1) * Ring.inverse q ^ 3
 
-/-- Generic-field cumulative jet-tower cell entropy `S_cell(q) = η_q · ℏ_q² / (1 - ℏ_q²)`. -/
-def cellEntropyG (q : K) : K :=
-  operationalEntropyG q * (hbarQ q) ^ 2 / (1 - (hbarQ q) ^ 2)
+/-- Cumulative jet-tower cell entropy `S_cell(q) = η_q · ℏ_q² / (1 - ℏ_q²)`. -/
+noncomputable def cellEntropyG (q : K) : K :=
+  operationalEntropyG q * (hbarQ q) ^ 2 * Ring.inverse (1 - (hbarQ q) ^ 2)
 
-/-- Generic-field gravitational coupling `G_q = c_q³ · ℏ_q / S_cell(q)`. -/
-def gravCouplingG (q : K) : K :=
-  (causalSpeed q) ^ 3 * hbarQ q / cellEntropyG q
+/-- Gravitational coupling `G_q = c_q³ · ℏ_q / S_cell(q)`. -/
+noncomputable def gravCouplingG (q : K) : K :=
+  (causalSpeed q) ^ 3 * hbarQ q * Ring.inverse (cellEntropyG q)
 
-/-- Exact algebraic simplification `S_cell(q) = (q - 1)² / q³` over any field `K`
-(`q ≠ 0`, `2q - 1 ≠ 0`). -/
-theorem cellEntropyG_closed_form {q : K} (hq0 : q ≠ 0) (h2q : 2 * q - 1 ≠ 0) :
-    cellEntropyG q = (q - 1) ^ 2 / q ^ 3 := by
-  unfold cellEntropyG operationalEntropyG hbarQ
-  have h1mb : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
-    field_simp [hq0]
-    ring
-  rw [h1mb]
-  field_simp [hq0, h2q]
+/-- `S_cell(q) = q⁻¹ · ℏ_q²` where `q` and `2q - 1` are units. -/
+theorem cellEntropyG_eq {q : K} (hq : IsUnit q) (h2q : IsUnit (2 * q - 1)) :
+    cellEntropyG q = Ring.inverse q * hbarQ q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hh : hbarQ q = 1 - Ring.inverse q := rfl
+  have h : 1 - hbarQ q ^ 2 = (2 * q - 1) * Ring.inverse q ^ 2 := by
+    rw [hh]; linear_combination -2 * Ring.inverse q * e
+  have hu : IsUnit (1 - hbarQ q ^ 2) := by
+    rw [h]; exact h2q.mul (hq.ringInverse.pow 2)
+  unfold cellEntropyG operationalEntropyG
+  linear_combination Ring.inverse q * hbarQ q ^ 2 * Ring.mul_inverse_cancel _ hu
+    - Ring.inverse q * hbarQ q ^ 2 * Ring.inverse (1 - hbarQ q ^ 2) * h
 
-/-- Exact closed form `G_q = q² / (q - 1)⁴` over any field `K` (`q ≠ 0`, `q ≠ 1`, `2q - 1 ≠ 0`). -/
-theorem gravCouplingG_closed_form {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2q : 2 * q - 1 ≠ 0) :
-    gravCouplingG q = q ^ 2 / (q - 1) ^ 4 := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  unfold gravCouplingG causalSpeed
-  rw [cellEntropyG_closed_form hq0 h2q]
-  unfold hbarQ
-  field_simp [hq0, hsub]
+/-- Exact algebraic simplification `S_cell(q) = (q - 1)² / q³` where `q` and `2q - 1` are
+units. -/
+theorem cellEntropyG_closed_form {q : K} (hq : IsUnit q) (h2q : IsUnit (2 * q - 1)) :
+    cellEntropyG q = (q - 1) ^ 2 * Ring.inverse q ^ 3 := by
+  rw [cellEntropyG_eq hq h2q, ← mul_hbarQ hq]
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination -(Ring.inverse q * hbarQ q ^ 2 * (q * Ring.inverse q + 1)) * e
+
+/-- Exact closed form `G_q = q² / (q - 1)⁴` where `q`, `q - 1` and `2q - 1` are units. -/
+theorem gravCouplingG_closed_form {q : K} (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (h2q : IsUnit (2 * q - 1)) :
+    gravCouplingG q = q ^ 2 * Ring.inverse (q - 1) ^ 4 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have hinv : Ring.inverse (cellEntropyG q) = q ^ 3 * Ring.inverse (q - 1) ^ 2 := by
+    rw [cellEntropyG_closed_form hq h2q]
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+    linear_combination (q ^ 3 * Ring.inverse q ^ 3) * ((q - 1) * Ring.inverse (q - 1) + 1) * e1
+      + ((q * Ring.inverse q) ^ 2 + q * Ring.inverse q + 1) * e
+  unfold gravCouplingG
+  rw [hinv]
+  unfold causalSpeed
+  linear_combination q ^ 2 * Ring.inverse (q - 1) ^ 5 * mul_hbarQ hq
+    + q ^ 2 * Ring.inverse (q - 1) ^ 4 * e1
 
 /-- **Dual Substrate Gravitational Normalisations (`G_Planck = 1` vs `ℏ_q G_q / c_q³ = q`):**
-Over any field `K` (`q ≠ 0`, `q ≠ 1`, `2q - 1 ≠ 0`):
-1. `G_q · (ℏ_q / c_q)² = 1` (the `def:gravitational-constant` Planck identity, proved here
-   without `ℝ` or ordering), and
+where `q`, `q - 1` and `2q - 1` are units,
+1. `G_q · (ℏ_q / c_q)² = 1` (the `def:gravitational-constant` Planck identity), and
 2. `ℏ_q · G_q / c_q³ = ℏ_q² / S_cell(q) = q` (differing from `1` by `(ℏ_q · c_q)⁻¹ = q`). -/
 theorem gravCoupling_planck_units_and_newton_area {q : K}
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2q : 2 * q - 1 ≠ 0) :
-    gravCouplingG q * (hbarQ q / causalSpeed q) ^ 2 = 1 ∧
-      hbarQ q * gravCouplingG q / (causalSpeed q) ^ 3 = q ∧
-      (hbarQ q) ^ 2 / cellEntropyG q = q := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  rw [gravCouplingG_closed_form hq0 hq1 h2q, cellEntropyG_closed_form hq0 h2q]
-  unfold hbarQ causalSpeed
-  refine ⟨?_, ?_, ?_⟩
-  · field_simp [hq0, hsub]
-  · field_simp [hq0, hsub]
-  · field_simp [hq0, hsub]
+    (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (h2q : IsUnit (2 * q - 1)) :
+    gravCouplingG q * (hbarQ q * Ring.inverse (causalSpeed q)) ^ 2 = 1 ∧
+      hbarQ q * gravCouplingG q * Ring.inverse (causalSpeed q) ^ 3 = q ∧
+      (hbarQ q) ^ 2 * Ring.inverse (cellEntropyG q) = q := by
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have hc : Ring.inverse (causalSpeed q) = q - 1 :=
+    QOU.Core.RingInverse.inverse_inverse_of_isUnit hq1
+  have hm := mul_hbarQ hq
+  have hS : (hbarQ q) ^ 2 * Ring.inverse (cellEntropyG q) = q := by
+    have hu := (hbarQ_isUnit hq hq1).pow 2
+    rw [cellEntropyG_eq hq h2q, Ring.mul_inverse_rev,
+      QOU.Core.RingInverse.inverse_inverse_of_isUnit hq]
+    linear_combination q * Ring.mul_inverse_cancel _ hu
+  rw [hc, gravCouplingG_closed_form hq hq1 h2q]
+  generalize Ring.inverse (q - 1) = u at *
+  refine ⟨?_, ?_, hS⟩
+  · linear_combination (u ^ 4 * (q - 1) ^ 2) * (q * hbarQ q + (q - 1)) * hm
+      + (((q - 1) * u) ^ 3 + ((q - 1) * u) ^ 2 + (q - 1) * u + 1) * e1
+  · linear_combination (q * u ^ 4 * (q - 1) ^ 3) * hm
+      + q * (((q - 1) * u) ^ 3 + ((q - 1) * u) ^ 2 + (q - 1) * u + 1) * e1
 
 end ReebLengthTimeAndCausalCone
 
@@ -243,15 +260,16 @@ theorem tracial_kms_grading_trivial {R A : Type*} [CommRing R] [Ring A] [Algebra
   exact lhs.symm.trans (hkms.trans rhs)
 
 /-- **Hecke Inhomogeneous Quadratic Grading Obstruction:**
-Over any field `K`, if the Hecke deformation parameter `h = q - q⁻¹` is non-zero (`h ≠ 0`),
+Over any commutative ring in which the Hecke deformation parameter `h = q - q⁻¹` is not a zero
+divisor,
 no scalar grading factor `ω ≠ 1` can simultaneously scale `T_s ↦ ω T_s` and preserve the
 inhomogeneous quadratic relation `T_s² = h T_s + 1` (`ω² * h = ω * h` and `ω² = 1`). -/
-theorem hecke_quadratic_grading_trivial {K : Type*} [Field K]
-    {h ω : K} (hh : h ≠ 0) (hlin : ω ^ 2 * h = ω * h) (hconst : ω ^ 2 = 1) :
+theorem hecke_quadratic_grading_trivial {K : Type*} [CommRing K]
+    {h ω : K} (hh : IsRegular h) (hlin : ω ^ 2 * h = ω * h) (hconst : ω ^ 2 = 1) :
     ω = 1 := by
   have hmul : ω * h = 1 * h := by
     rw [← hlin, hconst]
-  exact mul_right_cancel₀ hh hmul
+  exact hh.right hmul
 
 /-- **Non-Tracial Density-Weighted Discrete KMS Clock:**
 For any tracial `R`-linear functional `τ : A →ₗ[R] R` (`∀ a b, τ(a * b) = τ(b * a)`) and
@@ -287,9 +305,10 @@ end KMSModularClockVsTraciality
 
 section RieffelStepCostAndBoundaryCalibration
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {A : Type*} [Ring A] [Algebra K A]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Under `D_∇ = q⁻¹ ∇_hor + ℏ_q ι_ξ ∇`, `steps` paired horizontal + Reeb transitions
 have combined cost `steps * q⁻¹ + steps * hbarQ q = steps`, reconciling the unit step count
 with the `q⁻¹ / ℏ_q` convex split. -/
@@ -298,67 +317,73 @@ theorem dirac_split_step_cost_identity {q : K} (steps : ℕ) :
   unfold horizConeRadius reebCompTime hbarQ
   ring
 
-/-- Rescaling a `LipSeminorm K A` by `L_cal⁻¹` (`L_cal > 0`), modeling conversion from
-dimensionless Layer-II substrate distance to laboratory length units `L_cal`. -/
-def rescaleLipInv (L : LipSeminorm K A) (L_cal : K) (hL : 0 < L_cal) : LipSeminorm K A where
-  toFun a := L_cal⁻¹ * L.toFun a
-  nonneg a := mul_nonneg (inv_nonneg.mpr (le_of_lt hL)) (L.nonneg a)
+/-- Rescaling a `LipSeminorm K A` by `L_cal⁻¹` (`L_cal` a positive unit), modeling conversion
+from dimensionless Layer-II substrate distance to laboratory length units `L_cal`. -/
+noncomputable def rescaleLipInv (L : LipSeminorm K A) (L_cal : K) (hL : 0 < L_cal)
+    (hu : IsUnit L_cal) : LipSeminorm K A where
+  toFun a := Ring.inverse L_cal * L.toFun a
+  nonneg a := mul_nonneg (QOU.Core.RingInverse.inverse_pos_of_pos hL hu).le (L.nonneg a)
   map_one := by rw [L.map_one, mul_zero]
   homog c a := by rw [L.homog]; ring
   subadd a b := by
-    have hinv : 0 ≤ L_cal⁻¹ := inv_nonneg.mpr (le_of_lt hL)
-    calc L_cal⁻¹ * L.toFun (a + b)
-        ≤ L_cal⁻¹ * (L.toFun a + L.toFun b) := mul_le_mul_of_nonneg_left (L.subadd a b) hinv
-      _ = L_cal⁻¹ * L.toFun a + L_cal⁻¹ * L.toFun b := by ring
+    rw [← mul_add]
+    exact mul_le_mul_of_nonneg_left (L.subadd a b)
+      (QOU.Core.RingInverse.inverse_pos_of_pos hL hu).le
 
 /-- **Rieffel Distance Equivariance under `L_cal`:**
-`L_cal * d` is a dual Rieffel–Kantorovich distance bound for `rescaleLipInv L L_cal hL`
+`L_cal * d` is a dual Rieffel–Kantorovich distance bound for `rescaleLipInv L L_cal hL hu`
 iff `d` is a dual distance bound for the dimensionless substrate seminorm `L`. -/
 theorem rescaleLipInv_dualBound_iff (L : LipSeminorm K A) {L_cal : K} (hL : 0 < L_cal)
-    (φ ψ : UnitalState K A) (d : K) :
-    IsDualBound (rescaleLipInv L L_cal hL) φ ψ (L_cal * d) ↔ IsDualBound L φ ψ d := by
-  have hLne : L_cal ≠ 0 := ne_of_gt hL
-  have hLinv_pos : 0 < L_cal⁻¹ := inv_pos.mpr hL
+    (hu : IsUnit L_cal) (φ ψ : UnitalState K A) (d : K) :
+    IsDualBound (rescaleLipInv L L_cal hL hu) φ ψ (L_cal * d) ↔ IsDualBound L φ ψ d := by
+  have e := Ring.mul_inverse_cancel _ hu
+  have hi := QOU.Core.RingInverse.inverse_pos_of_pos hL hu
   constructor
   · intro hcal a ha
-    have ha' : IsLipOne (rescaleLipInv L L_cal hL) (L_cal • a) := by
+    have ha' : IsLipOne (rescaleLipInv L L_cal hL hu) (L_cal • a) := by
       unfold IsLipOne rescaleLipInv
       dsimp only
-      rw [L.homog, abs_of_pos hL, ← mul_assoc, inv_mul_cancel₀ hLne, one_mul]
+      rw [L.homog, abs_of_pos hL, ← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
       exact ha
     have hbd := hcal (L_cal • a) ha'
     simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub, abs_mul, abs_of_pos hL] at hbd
     exact le_of_mul_le_mul_left hbd hL
   · intro hsub b hb
-    unfold IsLipOne rescaleLipInv at hb
-    dsimp only at hb
-    have hb' : IsLipOne L (L_cal⁻¹ • b) := by
+    have hb' : IsLipOne L (Ring.inverse L_cal • b) := by
       unfold IsLipOne
-      rw [L.homog, abs_of_pos hLinv_pos]
+      rw [L.homog, abs_of_pos hi]
       exact hb
-    have hbd := hsub (L_cal⁻¹ • b) hb'
-    simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub, abs_mul, abs_of_pos hLinv_pos] at hbd
-    have hmul := mul_le_mul_of_nonneg_left hbd (le_of_lt hL)
-    rwa [← mul_assoc, mul_inv_cancel₀ hLne, one_mul] at hmul
+    have hbd := hsub _ hb'
+    simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub, abs_mul, abs_of_pos hi] at hbd
+    have hmul := mul_le_mul_of_nonneg_left hbd hL.le
+    rwa [← mul_assoc, e, one_mul] at hmul
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- A unit factor cancels from a ratio: `(u x) / (u y) = x / y`. -/
+theorem mul_inverse_mul_left {u : K} (hu : IsUnit u) (x y : K) :
+    (u * x) * Ring.inverse (u * y) = x * Ring.inverse y := by
+  rw [Ring.mul_inverse_rev]
+  linear_combination x * Ring.inverse y * Ring.mul_inverse_cancel _ hu
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **`L_cal` Cancels Identically from All Comparison-Boundary Dimensionless Observables:**
-For any non-zero calibration length `L_cal ≠ 0`:
+For any calibration length `L_cal` that is a unit:
 1. Length ratios `(L_cal * x) / (L_cal * y) = x / y`,
-2. Calibrated causal cone slope `(L_cal * horizConeRadius q N) / (L_cal * reebCompTime q N) = causalSpeed q` (`N ≠ 0`),
+2. Calibrated causal cone slope `(L_cal * horizConeRadius q N) / (L_cal * reebCompTime q N) = causalSpeed q` (`N` a unit),
 3. Calibrated Bekenstein–Hawking area ratio `(L_cal ^ 2 * A_sub) / (4 * (L_cal * ellP_sub) ^ 2) = A_sub / (4 * ellP_sub ^ 2)`. -/
 theorem calibration_cancels_in_observables {L_cal q x y A_sub ellP_sub : K}
-    (hL : L_cal ≠ 0) (hq0 : q ≠ 0) (hq1 : q ≠ 1) {N : ℕ} (hN : (N : K) ≠ 0) :
-    (L_cal * x) / (L_cal * y) = x / y ∧
-      (L_cal * horizConeRadius q N) / (L_cal * reebCompTime q N) = causalSpeed q ∧
-      (L_cal ^ 2 * A_sub) / (4 * (L_cal * ellP_sub) ^ 2) = A_sub / (4 * ellP_sub ^ 2) := by
-  have hhb : hbarQ q ≠ 0 := hbarQ_ne_zero hq1
-  refine ⟨mul_div_mul_left x y hL, ?_, ?_⟩
-  · rw [mul_div_mul_left _ _ hL, lieb_robinson_cone_slope hq0 hq1 N]
-    unfold reebCompTime
-    have hrt : (N : K) * hbarQ q ≠ 0 := mul_ne_zero hN hhb
-    exact mul_div_cancel_right₀ (causalSpeed q) hrt
-  · have h4 : 4 * (L_cal * ellP_sub) ^ 2 = L_cal ^ 2 * (4 * ellP_sub ^ 2) := by ring
-    rw [h4, mul_div_mul_left A_sub (4 * ellP_sub ^ 2) (pow_ne_zero 2 hL)]
+    (hL : IsUnit L_cal) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) {N : ℕ} (hN : IsUnit (N : K)) :
+    (L_cal * x) * Ring.inverse (L_cal * y) = x * Ring.inverse y ∧
+      (L_cal * horizConeRadius q N) * Ring.inverse (L_cal * reebCompTime q N) =
+        causalSpeed q ∧
+      (L_cal ^ 2 * A_sub) * Ring.inverse (4 * (L_cal * ellP_sub) ^ 2) =
+        A_sub * Ring.inverse (4 * ellP_sub ^ 2) := by
+  refine ⟨mul_inverse_mul_left hL x y, ?_, ?_⟩
+  · rw [mul_inverse_mul_left hL, lieb_robinson_cone_slope hq hq1 N, mul_assoc,
+      Ring.mul_inverse_cancel _ (show IsUnit (reebCompTime q N) from
+        hN.mul (hbarQ_isUnit hq hq1)), mul_one]
+  · rw [show 4 * (L_cal * ellP_sub) ^ 2 = L_cal ^ 2 * (4 * ellP_sub ^ 2) by ring]
+    exact mul_inverse_mul_left (hL.pow 2) _ _
 
 end RieffelStepCostAndBoundaryCalibration
 
@@ -486,58 +511,56 @@ theorem qTwo_fourth_clebsch_gordan {R : Type*} [CommRing R] (q : Rˣ) :
 
 /-- Woronowicz Haar single-puncture modular spin-`1/2` weights `p_+ = q² / (1 + q²)` and
 `p_- = 1 / (1 + q²)` satisfy `p_+ + p_- = 1`, `p_+ - p_- = (q - q⁻¹) / (q + q⁻¹)`, and
-modular ratio `p_+ / p_- = q²` over any field `K` (`q ≠ 0`, `1 + q² ≠ 0`, `q + q⁻¹ ≠ 0`). -/
-theorem woronowicz_haar_puncture_weights {K : Type*} [Field K] {q : K}
-    (hq0 : q ≠ 0) (h1q2 : 1 + q ^ 2 ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
-    let pPlus := q ^ 2 / (1 + q ^ 2)
-    let pMinus := 1 / (1 + q ^ 2)
+modular ratio `p_+ / p_- = q²` over any commutative ring in which `q` and `1 + q²` are units
+(then `q + q⁻¹ = q⁻¹ (1 + q²)` is a unit too). -/
+theorem woronowicz_haar_puncture_weights {K : Type*} [CommRing K] {q : K}
+    (hq : IsUnit q) (h1q2 : IsUnit (1 + q ^ 2)) :
+    let pPlus := q ^ 2 * Ring.inverse (1 + q ^ 2)
+    let pMinus := Ring.inverse (1 + q ^ 2)
     pPlus + pMinus = 1 ∧
-      pPlus - pMinus = (q - q⁻¹) / (q + q⁻¹) ∧
-      pPlus / pMinus = q ^ 2 := by
+      pPlus - pMinus = (q - Ring.inverse q) * Ring.inverse (q + Ring.inverse q) ∧
+      pPlus * Ring.inverse pMinus = q ^ 2 := by
   dsimp only
-  refine ⟨?_, ?_, ?_⟩
-  · field_simp [h1q2]
-    ring
-  · rw [div_sub_div_same, div_eq_div_iff h1q2 hqsum]
-    field_simp [hq0]
-    ring
-  · field_simp [h1q2]
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1q2
+  have hs : Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (1 + q ^ 2) := by
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+    linear_combination Ring.inverse (1 + q ^ 2) * e + e1
+  refine ⟨by linear_combination e1, ?_, ?_⟩
+  · rw [hs]; linear_combination Ring.inverse (1 + q ^ 2) * e
+  · rw [QOU.Core.RingInverse.inverse_inverse_of_isUnit h1q2]
+    linear_combination q ^ 2 * e1
 
 /-- **Exact Bekenstein–Hawking Puncture Area Lock Equivalence:**
-Over any field `K` (`CharZero K`), for `nPunct ≠ 0` horizon punctures of elementary area
-`ΔA = a0 * ellP²` (`A = nPunct * a0 * ellP²`, `ellP ≠ 0`, `a0 ≠ 0`) and extensive channel
-entropy `S = nPunct * s_punct`, the Bekenstein–Hawking quarter-area law `S = A / (4 * ellP²)`
-holds **if and only if** `a0 = 4 * s_punct`. -/
-theorem horizon_quarter_area_lock_iff {K : Type*} [Field K] [CharZero K]
-    {nPunct a0 ellP s_punct : K} (hN : nPunct ≠ 0) (hell : ellP ≠ 0) :
-    nPunct * s_punct = (nPunct * a0 * ellP ^ 2) / (4 * ellP ^ 2) ↔ a0 = 4 * s_punct := by
-  have h4 : (4 : K) ≠ 0 := by exact_mod_cast (by decide : (4 : ℕ) ≠ 0)
-  have h4ell : 4 * ellP ^ 2 ≠ 0 := mul_ne_zero h4 (pow_ne_zero 2 hell)
-  rw [eq_div_iff h4ell]
+Over any commutative ring in which `4` is a unit, for `nPunct` (not a zero divisor) horizon
+punctures of elementary area `ΔA = a0 * ellP²` (`A = nPunct * a0 * ellP²`, `ellP` a unit) and
+extensive channel entropy `S = nPunct * s_punct`, the Bekenstein–Hawking quarter-area law
+`S = A / (4 * ellP²)` holds **if and only if** `a0 = 4 * s_punct`. -/
+theorem horizon_quarter_area_lock_iff {K : Type*} [CommRing K] (h4 : IsUnit (4 : K))
+    {nPunct a0 ellP s_punct : K} (hN : IsRegular nPunct) (hell : IsUnit ellP) :
+    nPunct * s_punct = (nPunct * a0 * ellP ^ 2) * Ring.inverse (4 * ellP ^ 2) ↔
+      a0 = 4 * s_punct := by
+  have e := Ring.mul_inverse_cancel _ (h4.mul (hell.pow 2))
   constructor
   · intro h
-    have hcancel : (nPunct * (4 * ellP ^ 2)) * (4 * s_punct) =
-        (nPunct * (4 * ellP ^ 2)) * a0 := by
-      linear_combination 4 * h
-    exact (mul_left_cancel₀ (mul_ne_zero hN h4ell) hcancel).symm
-  · intro ha0
-    rw [ha0]
-    ring
+    apply hN.left
+    dsimp only
+    linear_combination -4 * h - nPunct * a0 * e
+  · rintro rfl
+    linear_combination -(nPunct * s_punct) * e
 
 /-- **Honest Non-Tautology Refutation (`a0 = 1` Fails Quarter-Area Law Without Lock):**
 If the elementary puncture area is set to the naive unit cell `a0 = 1`, then for every
 channel entropy rate `s_punct ≠ 1 / 4` (including `ln 2`, `ln [2]_{q_0}`, and `ln [3]_{q_0}`),
 `nPunct * s_punct ≠ (nPunct * 1 * ellP²) / (4 * ellP²)`. -/
-theorem unit_puncture_area_misses_quarter_law {K : Type*} [Field K] [CharZero K]
-    {nPunct ellP s_punct : K} (hN : nPunct ≠ 0) (hell : ellP ≠ 0) (hs : s_punct ≠ 1 / 4) :
-    nPunct * s_punct ≠ (nPunct * 1 * ellP ^ 2) / (4 * ellP ^ 2) := by
+theorem unit_puncture_area_misses_quarter_law {K : Type*} [CommRing K] (h4 : IsUnit (4 : K))
+    {nPunct ellP s_punct : K} (hN : IsRegular nPunct) (hell : IsUnit ellP)
+    (hs : s_punct ≠ Ring.inverse 4) :
+    nPunct * s_punct ≠ (nPunct * 1 * ellP ^ 2) * Ring.inverse (4 * ellP ^ 2) := by
   intro heq
-  have hlock : (1 : K) = 4 * s_punct :=
-    (horizon_quarter_area_lock_iff hN hell).mp heq
+  have hlock := (horizon_quarter_area_lock_iff h4 hN hell).mp heq
   apply hs
-  have h4 : (4 : K) ≠ 0 := by exact_mod_cast (by decide : (4 : ℕ) ≠ 0)
-  rw [eq_div_iff h4]
-  linear_combination -hlock
+  linear_combination -Ring.inverse 4 * hlock - s_punct * Ring.mul_inverse_cancel _ h4
 
 /-- **Primary Conjecture Class (OPEN — ZERO instances; Rule 13a & §3b-cond):**
 Isolates the two unproved Lorentzian CR / Light-Cone (`LCQ`) geometric premises required
@@ -553,52 +576,53 @@ to derive `S = A / (4 ℓ_{P,grav}²)` and fix `a0 = 4 * s_punct` without parame
 Neither premise states the conclusion `S = A / (4 ℓ_P²)` or `a0 = 4 * s_punct`; both
 conclusions are derived below by cancelling `twoPi` and `K_boost(N)`. -/
 -- @conjecture: primary
-class LCQHorizonPunctureAreaConjecture {K : Type*} [Field K]
+class LCQHorizonPunctureAreaConjecture {K : Type*} [CommRing K]
     (twoPi hbar c G_grav s_punct : K)
     (S_hor A_hor K_boost : K → K) : Prop where
   /-- Microscopic extensive puncture channel count `S_hor(N) = N * s_punct`. -/
   microscopic_channel_entropy : ∀ nPunct : K, S_hor nPunct = nPunct * s_punct
   /-- Bisognano–Wichmann / Unruh modular horizon boost law `S_hor(N) = (2π / ℏ) K_boost(N)`. -/
-  modular_boost_entropy : ∀ nPunct : K, S_hor nPunct = (twoPi / hbar) * K_boost nPunct
+  modular_boost_entropy : ∀ nPunct : K, S_hor nPunct = (twoPi * Ring.inverse hbar) * K_boost nPunct
   /-- Einstein–Raychaudhuri null-sheet focusing law `A_hor(N) = (8π G / c³) K_boost(N)`. -/
   raychaudhuri_null_focusing : ∀ nPunct : K,
-    A_hor nPunct = (4 * twoPi * G_grav / c ^ 3) * K_boost nPunct
+    A_hor nPunct = (4 * twoPi * G_grav * Ring.inverse c ^ 3) * K_boost nPunct
 
 /-- **Conditional Theorem (`§3b-cond` — derived from `LCQHorizonPunctureAreaConjecture`):**
 Assuming `LCQHorizonPunctureAreaConjecture`, the modular boost period `twoPi` and boost
 energy `K_boost(N)` cancel identically between `modular_boost_entropy` and
 `raychaudhuri_null_focusing`, yielding:
 1. `S_hor(N) = A_hor(N) / (4 * (hbar * G_grav / c³))` (`S = A / (4 ℓ_{P,grav}²)`), and
-2. whenever `A_hor(N) = N * a0 * (hbar * G_grav / c³)` for `N ≠ 0`, the elementary puncture
-   area quantum is uniquely locked to `a0 = 4 * s_punct`. -/
-theorem bekenstein_hawking_and_puncture_lock_of_lcq {K : Type*} [Field K] [CharZero K]
-    {twoPi hbar c G_grav s_punct : K} {S_hor A_hor K_boost : K → K}
+2. whenever `A_hor(N) = N * a0 * (hbar * G_grav / c³)` for `N` not a zero divisor, the
+   elementary puncture area quantum is uniquely locked to `a0 = 4 * s_punct`.
+
+The ring is commutative with `4`, `hbar`, `c` and `G_grav` units; nothing is asked of `twoPi`. -/
+theorem bekenstein_hawking_and_puncture_lock_of_lcq {K : Type*} [CommRing K]
+    (h4 : IsUnit (4 : K)) {twoPi hbar c G_grav s_punct : K} {S_hor A_hor K_boost : K → K}
     [hLCQ : LCQHorizonPunctureAreaConjecture twoPi hbar c G_grav s_punct S_hor A_hor K_boost]
-    (htwoPi : twoPi ≠ 0) (hhbar : hbar ≠ 0) (hc : c ≠ 0) (hG : G_grav ≠ 0) :
-    let ellP_sq := hbar * G_grav / c ^ 3
-    (∀ nPunct : K, S_hor nPunct = A_hor nPunct / (4 * ellP_sq)) ∧
-      (∀ nPunct a0 : K, nPunct ≠ 0 → A_hor nPunct = nPunct * a0 * ellP_sq →
+    (hhbar : IsUnit hbar) (hc : IsUnit c) (hG : IsUnit G_grav) :
+    let ellP_sq := hbar * G_grav * Ring.inverse c ^ 3
+    (∀ nPunct : K, S_hor nPunct = A_hor nPunct * Ring.inverse (4 * ellP_sq)) ∧
+      (∀ nPunct a0 : K, IsRegular nPunct → A_hor nPunct = nPunct * a0 * ellP_sq →
         a0 = 4 * s_punct) := by
   dsimp only
-  have h4 : (4 : K) ≠ 0 := by exact_mod_cast (by decide : (4 : ℕ) ≠ 0)
-  have hc3 : c ^ 3 ≠ 0 := pow_ne_zero 3 hc
-  have hell_sq : hbar * G_grav / c ^ 3 ≠ 0 :=
-    div_ne_zero (mul_ne_zero hhbar hG) hc3
+  have hell : IsUnit (4 * (hbar * G_grav * Ring.inverse c ^ 3)) :=
+    h4.mul ((hhbar.mul hG).mul (hc.ringInverse.pow 3))
+  have e := Ring.mul_inverse_cancel _ hell
+  have eh := Ring.mul_inverse_cancel _ hhbar
   have hquarter : ∀ nPunct : K,
-      S_hor nPunct = A_hor nPunct / (4 * (hbar * G_grav / c ^ 3)) := by
+      S_hor nPunct = A_hor nPunct * Ring.inverse (4 * (hbar * G_grav * Ring.inverse c ^ 3)) := by
     intro nPunct
     rw [hLCQ.modular_boost_entropy nPunct, hLCQ.raychaudhuri_null_focusing nPunct]
-    field_simp [htwoPi, hhbar, hc3, hG, h4]
+    generalize Ring.inverse (4 * (hbar * G_grav * Ring.inverse c ^ 3)) = u at *
+    linear_combination -(twoPi * Ring.inverse hbar * K_boost nPunct) * e
+      + (4 * twoPi * G_grav * Ring.inverse c ^ 3 * K_boost nPunct * u) * eh
   refine ⟨hquarter, ?_⟩
   intro nPunct a0 hN hA
   have hS := hquarter nPunct
   rw [hLCQ.microscopic_channel_entropy nPunct, hA] at hS
-  have h4ell : 4 * (hbar * G_grav / c ^ 3) ≠ 0 := mul_ne_zero h4 hell_sq
-  rw [eq_div_iff h4ell] at hS
-  have hcancel : (nPunct * (hbar * G_grav / c ^ 3)) * a0 =
-      (nPunct * (hbar * G_grav / c ^ 3)) * (4 * s_punct) := by
-    linear_combination -hS
-  exact mul_left_cancel₀ (mul_ne_zero hN hell_sq) hcancel
+  apply hN.left
+  dsimp only
+  linear_combination -4 * hS - nPunct * a0 * e
 
 end LightConeHorizonChannelCountingAndConjecture
 

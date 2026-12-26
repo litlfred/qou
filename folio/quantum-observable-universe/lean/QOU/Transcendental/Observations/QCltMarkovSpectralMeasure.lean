@@ -1,4 +1,5 @@
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LawSKolmogorov
+import QOU.Core.QCltMarkovLevelOne
 
 /-!
 # A probability law for the Markov-trace generator sum, under a spectral hypothesis
@@ -83,45 +84,9 @@ open QOU.Observations.QCltMarkovSecondMoment QOU.Observations.QCltMarkovCumulant
 
 variable {δ ε : ℝ} (T : MarkovTower δ ε)
 
-/-- The spectrum of `S_1 = e_0 − ε`: `{−ε, δ − ε}`. -/
-noncomputable def specOne (δ ε : ℝ) : Finset ℝ := {-ε, δ - ε}
-
-theorem S_one : S (δ := δ) ε 1 = gen (0 : Fin 1) - algebraMap ℝ _ ε := by
-  simp [S, QCltMarkovSecondMoment.X]
-
-theorem specOne_ne (hδ : δ ≠ 0) : -ε ≠ δ - ε := by
-  intro h; apply hδ; linarith
-
-/-- `(S_1 + ε)(S_1 − δ + ε) = e_0 (e_0 − δ) = 0`. -/
-theorem ann_one (hδ : δ ≠ 0) : aeval (S (δ := δ) ε 1) (Lagrange.nodal (specOne δ ε) id) = 0 := by
-  rw [Lagrange.nodal, specOne, prod_insert (by simpa using specOne_ne hδ), prod_singleton]
-  simp only [map_mul, map_sub, aeval_X, aeval_C, id, S_one, Algebra.algebraMap_eq_smul_one]
-  have hsq := e_sq' (K := ℝ) (δ := δ) (0 : Fin 1)
-  rw [show gen (δ := δ) (0 : Fin 1) - ε • (1 : TLFin ℝ δ 1) - (δ • 1 - ε • 1)
-      = gen 0 - δ • 1 by abel,
-    show gen (δ := δ) (0 : Fin 1) - ε • (1 : TLFin ℝ δ 1) - (-ε) • 1 = gen 0 by
-      rw [neg_smul, sub_neg_eq_add, sub_add_cancel],
-    mul_sub, mul_smul_comm, mul_one]
-  exact sub_eq_zero.2 hsq
-
-theorem wS_one_top (hδ : δ ≠ 0) : wS T 1 (specOne δ ε) (δ - ε) = ε / δ := by
-  rw [wS, specWeight, specOne, Lagrange.basis_pair_right (v := id) (specOne_ne hδ),
-    Lagrange.basisDivisor]
-  simp only [map_mul, map_sub, aeval_X, aeval_C, id, S_one, Algebra.algebraMap_eq_smul_one,
-    smul_mul_assoc, one_mul]
-  rw [show (δ - ε - -ε) = δ by ring, neg_smul, sub_neg_eq_add, sub_add_cancel, map_smul,
-    tau_e T, smul_eq_mul]
-  field_simp
-
-theorem wS_one_bot (hδ : δ ≠ 0) : wS T 1 (specOne δ ε) (-ε) = 1 - ε / δ := by
-  rw [wS, specWeight, specOne, Lagrange.basis_pair_left (v := id) (specOne_ne hδ),
-    Lagrange.basisDivisor]
-  simp only [map_mul, map_sub, aeval_X, aeval_C, id, S_one, Algebra.algebraMap_eq_smul_one,
-    smul_mul_assoc, one_mul]
-  rw [show (-ε - (δ - ε)) = -δ by ring]
-  simp only [map_smul, map_sub, tau_e T, tau_one T, smul_eq_mul]
-  field_simp
-  ring
+/-! The algebraic steps (`specOne`, `S_one`, `specOne_ne`, `ann_one`, `wS_one_top`,
+`wS_one_bot`) are in `QOU.Core.QCltMarkovLevelOne`, over a commutative ring or a field. -/
+export QOU.Core.QCltMarkovLevelOne (specOne S_one specOne_ne ann_one wS_one_top wS_one_bot)
 
 /-- **Level one, sharp.** For `δ ≠ 0`, a probability law on `ℝ` with moments
 `∫ x^k = τ_1(S_1^k)` exists iff `0 ≤ ε/δ ≤ 1`. (It is the two-point law
@@ -133,9 +98,12 @@ theorem level_one_law_iff (hδ : δ ≠ 0) :
     (ann_one (ε := ε) hδ) (tau_one T 1)
   simp only [mom] at h ⊢
   rw [h]
-  have e1 := wS_one_top T hδ
-  have e2 := wS_one_bot T hδ
-  simp only [wS] at e1 e2
+  have e1 : specWeight (T.τ 1) (S (δ := δ) ε 1) (specOne δ ε) (δ - ε) = ε / δ := by
+    rw [specWeight, ← QOU.Core.LagrangeSpectralWeight.idem_eq_basis, wS_one_top T hδ.isUnit,
+      Ring.inverse_eq_inv', div_eq_mul_inv]
+  have e2 : specWeight (T.τ 1) (S (δ := δ) ε 1) (specOne δ ε) (-ε) = 1 - ε / δ := by
+    rw [specWeight, ← QOU.Core.LagrangeSpectralWeight.idem_eq_basis, wS_one_bot T hδ.isUnit,
+      Ring.inverse_eq_inv', div_eq_mul_inv]
   constructor
   · intro hp
     have a := hp (δ - ε) (by simp [specOne])

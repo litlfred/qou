@@ -25,7 +25,8 @@ the deviation is `0`, with no constant and no rate.
 *Asymptotics of q-Plancherel measures*, Def–Prop 2.1; the path probability
 is `D_λ(Q)/{n!}_Q`, which depends only on the endpoint, so the process is
 central) gives coherent path weights `w_k(λ) = D_λ(Q)/{k!}_Q`. That is a
-published theorem for all `k`; it is **not** formalised here for general `k`.
+theorem for all `k`, proved in `BraidKnotOctonion/QPlancherelProcess.lean`
+(`QOU.QPlancherelProcess.feray_meliot_proposition_2_1`).
 This file proves the level `3 → 4` case (`kerov_coherence_34`,
 `kerovFraction4_eq`); `computations/probes/q_plancherel_branching_fraction_probe.py`
 checks coherence exactly over `ℚ(q)` for `k = 3..8` and constancy of `f` for

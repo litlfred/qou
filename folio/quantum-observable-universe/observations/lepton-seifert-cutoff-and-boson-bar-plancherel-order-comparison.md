@@ -7,4 +7,4 @@
 | $(T(2,6),\,T(2,8),\,T(2,4))$ (three-cycle) | No | $1.165467$ ($+27{,}198\;\mathrm{ppm}$) | $0.263793$ | $78.017$ ($-37.54\%$) |
 | All three $c_Z < c_W$ permutations | No | $< 1$ | $< 0$ | Tachyonic ($M_W^2 < 0$) |
 
-Swapping $Z \leftrightarrow H$ degrades $m_Z / m_W$ by a factor of $876$, violates the Georgi--Quinn--Weinberg $\sin^2\theta_W(M_U) = \tfrac{3}{8}$ ceiling \cite{georgi-quinn-weinberg1974}, and collapses the Sirlin on-shell Higgs scale by $-37.31\%$ \cite{sirlin1980}.
+Swapping $Z \leftrightarrow H$ degrades $m_Z / m_W$ by a factor of $876$, violates the Georgi--Quinn--Weinberg $\sin^2\theta_W(M_U) = \tfrac{3}{8}$ ceiling \cite{georgi-quinn-weinberg1974}, and collapses the Sirlin on-shell Higgs scale by $-37.31\%$ \cite{sirlin1980}. The tree Sirlin column uses the QOU custodial fixed-point $v$ and the QOU Form-C $\alpha$, not the measured $G_F$ and $\alpha$; the ppm column is a comparison with the measured $m_Z/m_W$ and selects nothing.

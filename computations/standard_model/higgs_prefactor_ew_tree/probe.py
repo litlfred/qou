@@ -5,10 +5,14 @@ Measured values enter only in compare().  No float arithmetic.
 """
 import itertools, json, sys
 from fractions import Fraction
+from pathlib import Path
+import flint
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 60
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 sys.path.insert(0, "tools/qou-substrate/python")
 import qou_substrate.constants as C  # noqa: E402
 
@@ -85,7 +89,17 @@ def nv_root(tree):
     H = qint(2)/(8*P)
     hb = 1 - 1/Q0
     c = hb**2
-    roots = mp.polyroots([c*H, -H, T, -1], maxsteps=200, extraprec=200)
+    with flint.ctx.workdps(80):
+        poly = flint.acb_poly([
+            flint.arb(-1),
+            flint.arb(mp.nstr(T, 85)),
+            flint.arb(mp.nstr(-H, 85)),
+            flint.arb(mp.nstr(c * H, 85)),
+        ])
+        roots = [
+            mp.mpc(r.real.mid().str(70, radius=False), r.imag.mid().str(70, radius=False))
+            for r in poly.roots(tol=flint.arb(10) ** (-65))
+        ]
     pos = [1/mp.re(r) for r in roots if abs(mp.im(r)) < mp.mpf(10)**-40 and mp.re(r) > 0]
     return max(pos)  # 1/alpha_v root of order N_v (the small-alpha branch)
 

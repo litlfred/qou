@@ -24,7 +24,8 @@ theorem amplitude_second :
     have hpos : (0 : ℝ) < 10 - 2 * Real.sqrt 5 := by
       nlinarith [sq_sqrt5, sq_nonneg (Real.sqrt 5 - 3)]
     exact hpos.ne'
-  have hvac := KeystoneLRModulusFold.vacuum_modulus_identity_second (Real.sqrt 5) sq_sqrt5
+  have hvac := KeystoneLRModulusFold.vacuum_modulus_identity_second (Real.sqrt 5) (1 / 5) (1 / 16)
+    sq_sqrt5 (by norm_num) (by norm_num)
   rw [mul_pow, div_pow, sin_sq_two_pi_div_five, sq_sqrt5, eq_div_iff hd]
   linear_combination hvac
 end QOU.BraidKnot.KeystoneLRAmplitudeReal

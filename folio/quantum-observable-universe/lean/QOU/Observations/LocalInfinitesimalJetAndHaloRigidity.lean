@@ -259,7 +259,7 @@ theorem localSectionOmega2_ne_of_ne {X : Type v} (q₀ : ℝ) {δ : X → ℝ} {
   exact hne h2
 
 /-- **Constructive `SurrealBase` Realization of `LocalInfinitesimalField` (`cj52` Steps 3–4):**
-For any `[SurrealBase K]`, aether parameter `q₀ : ℝ`, and non-constant second-order fluctuation
+For any `[SurrealBase K]`, aether deformation parameter `q₀ : ℝ`, and non-constant second-order fluctuation
 profile `δ : X → ℝ`, `localSectionOmega2 q₀ δ` satisfies all three axioms of `LocalInfinitesimalField`.
 
 ⚠ Parameterized theorem (`0` global instances) per `AGENTS.md` §3b-tax. -/

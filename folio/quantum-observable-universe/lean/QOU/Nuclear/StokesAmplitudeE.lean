@@ -8,6 +8,7 @@ import QOU.Nuclear.A3AntiSelfAdjointLift
 # QOU.QBeta.StokesAmplitudeE — can the Stokes / resurgence route supply the A=3 amplitude `E`? A WALL.
 
 **Scope.**  `QOU.QBeta.A3AntiSelfAdjointLift` (merged #4611) bracketed the A=3 Δ_λ
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 magnitude lift `r* = μ₃/c₃ ≈ 1.585` to EXACTLY ONE free real degree of freedom: the
 anti-self-adjoint off-block amplitude `E`.  Its `amplitude_nonzero` proved any genuine
 lift forces `E ≠ 0`; its `amplitude_surjective`/`amplitude_injective` proved `E ↦ factor`

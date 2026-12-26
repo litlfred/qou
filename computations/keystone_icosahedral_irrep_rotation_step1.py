@@ -155,7 +155,10 @@ def main() -> int:
         "map. Wiring a BringFiberAction instance from it would be the 'arbitrary "
         "instance' the workplan discipline guard forbids. Confirmation requires the "
         "Σ₄ S₅-automorphism matrices on H⁰(Ω¹) (next sub-step).")
-    path = w.save()
+    path = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact A_5/S_5 icosahedral irrep-to-rotation character analysis; no q0 dependence",
+    })
     print(f"  witness -> {path}")
     return 0
 

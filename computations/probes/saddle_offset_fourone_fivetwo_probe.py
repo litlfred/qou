@@ -316,7 +316,7 @@ def main() -> int:
         computed="0" if off_is_const else "1", expected="1", tolerance="0.5",
         source="o(q) is NOT a q-constant — the saddle genuinely deforms with q "
                "(picture: near-but-not-on, moves off the classical position)")
-    wb.save()
+    wb.save(extra={"q0Anchor": "independent", "q0AnchorReason": "evaluates q->0 DT-limit formal series saddle offset of 4_1 and 5_2 at rational sample points; no physical q0 pin"})
     return 0 if all_dt_legs else 1
 
 

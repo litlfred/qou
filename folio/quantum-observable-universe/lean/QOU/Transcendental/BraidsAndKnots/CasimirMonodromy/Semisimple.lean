@@ -1,3 +1,4 @@
+import BraidKnotOctonion.MatrixWeightCommute
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TitsFour
 import BraidKnotOctonion.MatrixForm
 import BraidKnotOctonion.RowsSeparate
@@ -31,10 +32,12 @@ noncomputable def liftsAndResidues {V : Type*} [AddCommGroup V] [Module ℂ V] [
 /-- The conjugate of a polynomial. -/
 noncomputable abbrev cc {m n : ℕ} : MFock ℂ m n →+ MFock ℂ m n := cmap (starRingEnd ℂ)
 
+/-- A subspace that is stable under the `S_j` and the `Ω_{j,j+1}`, and under the projections to the weights in a set `s`, has a projection that commutes with all these
+operators. -/
 theorem exists_commuting_proj {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] {x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V}
     (ρ : QWt (1 : ℂˣ) (cartanA m) (fun _ => 1) (Module.End ℂ V)) (hE : ∀ j, ρ.E j = x j.castSucc j.succ) (hF : ∀ j, ρ.F j = x j.succ j.castSucc)
-    (U : Submodule ℂ V) (hU : ∀ i, ∀ v ∈ U, liftsAndResidues x i v ∈ U) :
-    ∃ e : Module.End ℂ V, (∀ i, Commute e (liftsAndResidues x i)) ∧ (∀ v, e v ∈ U) ∧ ∀ v ∈ U, e v = v := by
+    (U : Submodule ℂ V) (hU : ∀ i, ∀ v ∈ U, liftsAndResidues x i v ∈ U) (s : Set (Fin m → ℤ)) (hs : ∀ μ ∈ s, ∀ v ∈ U, ρ.P μ v ∈ U) :
+    ∃ e : Module.End ℂ V, (∀ i, Commute e (liftsAndResidues x i)) ∧ (∀ μ ∈ s, Commute e (ρ.P μ)) ∧ (∀ v, e v ∈ U) ∧ ∀ v ∈ U, e v = v := by
   obtain ⟨k, ν, f, hf, hsep⟩ := exists_separating ρ
   let F : ∀ i, V →ₗ[ℂ] MFock ℂ m m := fun i => (rows ℂ m (ν i)).subtype ∘ₗ f i
   let c : (Σ i : Fin k, rowSet m (ν i)) → ℝ := fun p => fac p.2.1
@@ -59,23 +62,33 @@ theorem exists_commuting_proj {V : Type} [AddCommGroup V] [Module ℂ V] [Finite
     have h1 := titsEnd_intertwine (x := x) (y := rE ℂ m (ν i)) (L := f i) (j := j) (fun v => by rw [← hE]; exact (hf i).E j v)
       (fun v => by rw [← hF]; exact (hf i).F j v) v
     exact (congrArg Subtype.val h1).trans (LinearMap.congr_fun (tits_rows (ν i) j) (f i v))
-  refine StableProjection.exists_proj hc hl (a := liftsAndResidues x) (fun i => ?_) U hU
-  rcases i with j | j
+  suffices h : ∃ e : Module.End ℂ V, (∀ i, Commute e (Sum.elim (liftsAndResidues x) (fun μ : s => ρ.P μ) i)) ∧ (∀ v, e v ∈ U) ∧ ∀ v ∈ U, e v = v by
+    obtain ⟨e, h1, h2, h3⟩ := h
+    exact ⟨e, fun i => h1 (Sum.inl i), fun μ hμ => h1 (Sum.inr ⟨μ, hμ⟩), h2, h3⟩
+  refine StableProjection.exists_proj hc hl (a := Sum.elim (liftsAndResidues x) fun μ : s => ρ.P μ) (fun i => ?_) U
+    (Sum.rec hU fun μ => hs μ.1 μ.2)
+  rcases i with (j | j) | μ
   · refine ⟨3, fun v w => ?_⟩
     rw [hform, hform]
     refine Finset.sum_congr rfl fun i _ => ?_
-    have h3 : (liftsAndResidues x (Sum.inl j) ^ 3) w = titsEnd x j (titsEnd x j (titsEnd x j w)) := rfl
+    have h3 : ((Sum.elim (liftsAndResidues x) (fun μ : s => ρ.P μ) (Sum.inl (Sum.inl j))) ^ 3) w = titsEnd x j (titsEnd x j (titsEnd x j w)) := rfl
     have h4 : F i w = titsM ℂ m m j.castSucc j.succ (F i (titsEnd x j (titsEnd x j (titsEnd x j w)))) := by rw [← hS, titsEnd_four ρ hE hF]
     change form ℂ m m (cc (F i (titsEnd x j v))) (F i w) = _
     rw [h3, hS, compat_titsM (starRingEnd ℂ) _ _ (F i v), h4, form_titsM]
   · refine ⟨1, fun v w => ?_⟩
     rw [hform, hform, pow_one]
     refine Finset.sum_congr rfl fun i _ => ?_
-    have hK : ∀ v, F i (liftsAndResidues x (Sum.inr j) v) = mE ℂ m m j.castSucc j.succ (mE ℂ m m j.succ j.castSucc (F i v)) +
+    have hK : ∀ v, F i (Sum.elim (liftsAndResidues x) (fun μ : s => ρ.P μ) (Sum.inl (Sum.inr j)) v) = mE ℂ m m j.castSucc j.succ (mE ℂ m m j.succ j.castSucc (F i v)) +
         mE ℂ m m j.succ j.castSucc (mE ℂ m m j.castSucc j.succ (F i v)) := fun v => by
       change F i (x j.castSucc j.succ (x j.succ j.castSucc v) + x j.succ j.castSucc (x j.castSucc j.succ v)) = _
       rw [map_add, hEi, hFi, hFi, hEi]
     rw [hK, hK, map_add, map_add, map_add, LinearMap.add_apply, compat_mE (starRingEnd ℂ), compat_mE (starRingEnd ℂ), compat_mE (starRingEnd ℂ),
       compat_mE (starRingEnd ℂ), form_mE, form_mE, form_mE, form_mE]
+  · refine ⟨1, fun v w => ?_⟩
+    rw [hform, hform, pow_one]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hP : ∀ v, F i (ρ.P μ.1 v) = wtP ℂ m m μ.1 (F i v) := fun v => congrArg Subtype.val ((hf i).P μ.1 v)
+    change form ℂ m m (cc (F i (ρ.P μ.1 v))) (F i w) = form ℂ m m (cc (F i v)) (F i (ρ.P μ.1 w))
+    rw [hP, hP, compat_wtP (starRingEnd ℂ), form_wtP]
 
 end KZHolonomy

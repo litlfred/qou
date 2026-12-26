@@ -1,12 +1,13 @@
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteClass
 import QOU.Transcendental.BraidsAndKnots.KZGroupLike
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.NilOfAssociator
 
 /-!
 # The Knizhnik–Zamolodchikov associator on nilpotent elements
 
 Beans `qou-3fdg`, `qou-tnz5`. At the scale `−1/(2πi)` the half-monodromy `e^{−iπx}` is `exp(a/2)`
-(`eπ_scale`), so the KZ associator on finite-dimensional `ℂ`-algebras gives a `NilAssociator ℂ` (`kzNil`),
+(`eπ_scale`), so the KZ associator on finite-dimensional `ℂ`-algebras gives a `NilAssociator ℂ` for them (`kzNil`),
 and by `NilAssociator.exists_assoc` a group-like `ℂ`-associator modulo words of every length: the instance
 `KZAssociatorExists ℂ`. The rational associators are in `RationalAssociator/AllLevels.lean`.
 
@@ -41,13 +42,18 @@ theorem eπ_scale {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] {N : ℕ} {x 
   · exact Finset.sum_congr rfl fun n _ => h n
   · rw [h, pow_eq_zero_of_le (not_lt.mp fun h => hn (Finset.mem_range.mpr h)) hx, smul_zero]
 
+/-- The property of being finite-dimensional. -/
+abbrev FinDim (B : Type) [Ring B] [Algebra ℂ B] : Prop := Module.Finite ℂ B
+
+instance (B : Type) [Ring B] [Algebra ℂ B] [h : Fact (FinDim B)] : Module.Finite ℂ B := h.out
+
 /-- The KZ associator over the finite-dimensional `ℂ`-algebras. -/
-noncomputable def kzFin : Associator (finClass.{0} ℂ) :=
-  kzFinite.comap (fun X : FinAlg ℂ => ⟨X.carrier⟩)
+noncomputable def kzFin : Associator (algClass.{0} ℂ FinDim) :=
+  kzFinite.comap (fun X : AlgOf ℂ FinDim => ⟨X.carrier⟩)
     (fun {X Y} f => ∀ r : ℂ, f (algebraMap ℂ X.carrier r) = algebraMap ℂ Y.carrier r) fun _ hf => hf
 
 /-- **The KZ associator on the nilpotent elements of the finite-dimensional `ℂ`-algebras.** -/
-noncomputable def kzNil : NilAssociator.{0} ℂ :=
+noncomputable def kzNil : NilAssociator.{0} ℂ FinDim :=
   NilAssociator.ofAssociator kzFin scale
     (fun X _ _ hx => @eπ_scale X.carrier (finNormedRing X.carrier) (finNormedAlgebra X.carrier) _ _ hx)
     fun X => @KZShiftPhi.Φ_mul X.carrier (finNormedRing X.carrier) (finNormedAlgebra X.carrier)
@@ -55,6 +61,6 @@ noncomputable def kzNil : NilAssociator.{0} ℂ :=
 
 /-- **`KZAssociatorExists ℂ`**: a group-like associator over `ℂ` modulo words of every length. -/
 instance : KZTowerTarget.KZAssociatorExists ℂ :=
-  ⟨fun _ hN => kzNil.exists_assoc (by omega)⟩
+  ⟨fun _ hN => kzNil.exists_assoc (fun _ _ _ h => h) (by omega)⟩
 
 end QOU.KZ.NilAssociatorKZ

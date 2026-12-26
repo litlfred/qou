@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-24T17:14:01.668170+00:00",
-  "commitSha": "cd42f7dcd39b88a8454f119938caf9b9787ee2cb",
+  "computedAt": "2026-12-23T15:59:38.638559+00:00",
+  "commitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "assertions": [
     {
       "name": "structural_constants_match_probe1",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "8.2799067581791268302e-16",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-09",
+      "tolerance": "1e-9",
       "source": "f_pp/f_pn/f_nn and κ recomputed from exact formulas at 50 dps vs the committed PROBE 1 exponent dictionary"
     },
     {
@@ -22,90 +22,89 @@
     },
     {
       "name": "decomposition_identity_T_3He",
-      "computed": 1.2868893973670072e-85,
-      "expected": 0.0,
+      "computed": "3.8606681921010216886e-85",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.0e-30",
       "source": "gap(T−³He) computed directly from Δ_λ equals asym + swap + mirror — algebraic identity of the closed-form Δ_λ definition, checked at 50 dps"
     },
     {
       "name": "outlier_reconciliation_exact",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.0e-30",
       "source": "res_M0(³He) − res_M0(T) = mirror gap EXACTLY (isobars share the law value 25): the PROBE-1 '1.404 vs 1.338' 0.066 discrepancy is precisely T's own law residual — no missing δ/tr_free term"
     },
     {
       "name": "gate_residual_identity",
-      "computed": 4.825835240126277e-86,
-      "expected": 0.0,
+      "computed": "4.3432517161136493997e-85",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-30",
+      "tolerance": "1.0e-30",
       "source": "res_M3(³He) − res_M3(T) = swap + mirror identically: M3 puts the whole mirror gap into the trace asymmetry, so 'gate exact' ⟺ 'swap + mirror = 0'"
     },
     {
       "name": "gate_near_cancellation_A3",
-      "computed": -0.4708557485879333,
-      "expected": -0.033654,
+      "computed": "-0.4708557485879332775142332360556498289458059794986",
+      "expected": "-0.033654",
       "passed": false,
-      "tolerance": "0.0001",
+      "tolerance": "1e-4",
       "source": "A=3 swap+mirror = −0.938014 + 0.904360 = −0.033654: a near-cancellation with computable residual, NOT an identity (swap = interface algebra at q₀; mirror = AME data; no shared structure)"
     },
     {
       "name": "m3_residuals_match_hpower_witness",
-      "computed": 0.9587303987382305,
-      "expected": 0.0,
+      "computed": "19.248553040937732569",
+      "expected": "0",
       "passed": false,
-      "tolerance": "1e-09",
+      "tolerance": "1e-9",
       "source": "M3 residuals recomputed here (T +0.0665, ³He +0.0329) vs the committed probe-9b-h-power-asymmetry witness"
     },
     {
       "name": "swap_not_naive_g_ratio",
-      "computed": 2.7615636814839406,
-      "expected": 2.406147,
+      "computed": "2.761563681483940582864485931043479059852647443274",
+      "expected": "2.406147",
       "passed": false,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "candidate 'swap = log g_pp − log g_nn = −3.344 (A-independent)' REFUTED: actual A=3 swap is −0.938; 1−∏f does not factor over interfaces, so the swap term is A-dependent"
     },
     {
       "name": "swap_decays_with_A",
-      "computed": 0.06327532037893908,
-      "expected": 0.0,
+      "computed": "0.063275320378939083696776780553446341440577296375503",
+      "expected": "0",
       "passed": false,
       "tolerance": "0.02",
       "source": "|swap| shrinks −0.938 (A=3) → −0.117 (A=5) → −0.0167 (A=7): geometric decay of the interface product, a DERIVED property of the closed form (all f ∈ (0,1) at q₀)"
     },
     {
       "name": "cancellation_fails_A7",
-      "computed": 0.34691630232629367,
-      "expected": 0.3935,
+      "computed": "0.3469163023262936718963620699070959839918147000408",
+      "expected": "0.3935",
       "passed": false,
       "tolerance": "0.005",
       "source": "⁷Li/⁷Be (both bound, vendored AME2020): swap+mirror = −0.0167 + 0.4102 = +0.394 — an order of magnitude above the A=3 residual −0.0337; the near-cancellation behind the [Z>N] gate is A=3-specific, not generic"
     }
   ],
   "allPassed": false,
-  "durationMs": 7,
+  "durationMs": 63,
   "computation": "probe-9b-gate-interface-algebra",
   "scriptFile": "probe_9b_gate_interface_algebra.py",
-  "scriptHash": "2c3eecce6a29",
-  "scriptCommitSha": "70d1ade3832f9523c0f49d2a17fe66a4d8e3c3b9",
+  "scriptHash": "32fa8fab81f3",
+  "scriptCommitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "fe19077ea17b978d"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -118,8 +117,8 @@
   "parameters": {
     "compute_dps": 85,
     "q0": "1.1099785827513808075916690956107688798744991218736",
-    "Q_beta_n_MeV": 0.7823334093099085,
-    "kappa_log_q0_trn_over_trp": -1.4222629791962889,
+    "Q_beta_n_MeV": "0.78233355931",
+    "kappa_log_q0_trn_over_trp": "-2.6936498845121522942360098080541183099712147606045",
     "source_witnesses": [
       "probe-9b-laurent-degree-10a5.witness.json",
       "probe-9b-h-power-asymmetry.witness.json"
@@ -143,12 +142,12 @@
         ],
         "B_AME_n_rich_MeV": "8.4817962",
         "B_AME_p_rich_MeV": "7.71804132",
-        "asym": 1.4222629791962889,
-        "swap": -1.3752162542760407,
-        "mirror": 0.9043605056881074,
-        "swap_plus_mirror": -0.4708557485879333,
-        "gap_log_Delta_n_rich_minus_p_rich": 0.9514072306083556,
-        "decomposition_identity_residual": 1.2868893973670072e-85,
+        "asym": "2.6936498845121522942360098080541183099712147606045",
+        "swap": "-1.3752162542760407323589923301505191610603457250869",
+        "mirror": "0.90436050568810745484475909409486933211453974558834",
+        "swap_plus_mirror": "-0.4708557485879332775142332360556498289458059794986",
+        "gap_log_Delta_n_rich_minus_p_rich": "2.2227941359242190167217765719984684810254087811059",
+        "decomposition_identity_residual": "3.8606681921010216886e-85",
         "note": "both bound (anchor pair)"
       },
       {
@@ -170,12 +169,12 @@
         ],
         "B_AME_n_rich_MeV": "27.5606625",
         "B_AME_p_rich_MeV": "26.3306625",
-        "asym": 1.4222629791962889,
-        "swap": -0.2690229935232934,
-        "mirror": 0.43756023126691096,
-        "swap_plus_mirror": 0.16853723774361754,
-        "gap_log_Delta_n_rich_minus_p_rich": 1.5908002169399065,
-        "decomposition_identity_residual": 1.608611746708759e-85,
+        "asym": "2.6936498845121522942360098080541183099712147606045",
+        "swap": "-0.26902299352329341912381190903262273774457960440901",
+        "mirror": "0.4375602312669109474144629234456731368383603124632",
+        "swap_plus_mirror": "0.16853723774361752829065101441305039909378070805419",
+        "gap_log_Delta_n_rich_minus_p_rich": "2.8621871222557698225266608224671687090649954686587",
+        "decomposition_identity_residual": "6.4344469868350361477e-86",
         "note": "both particle-unstable (resonances) — corroborating only"
       },
       {
@@ -201,12 +200,12 @@
         ],
         "B_AME_n_rich_MeV": "39.2450807",
         "B_AME_p_rich_MeV": "37.6008409",
-        "asym": 1.4222629791962889,
-        "swap": -0.06327532037893908,
-        "mirror": 0.41019162270523274,
-        "swap_plus_mirror": 0.34691630232629367,
-        "gap_log_Delta_n_rich_minus_p_rich": 1.7691792815225826,
-        "decomposition_identity_residual": 4.664974065455401e-85,
+        "asym": "2.6936498845121522942360098080541183099712147606045",
+        "swap": "-0.063275320378939083696776780553446341440577296375503",
+        "mirror": "0.41019162270523275559313885046054232543239199641631",
+        "swap_plus_mirror": "0.3469163023262936718963620699070959839918147000408",
+        "gap_log_Delta_n_rich_minus_p_rich": "3.0405661868384459661323718779612142939630294606453",
+        "decomposition_identity_residual": "1.6086117467087590369e-85",
         "note": "both bound — clean AME test"
       }
     ],

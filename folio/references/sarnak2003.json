@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sarnak2003",
+  "type": "article-journal",
+  "title": "Spectra of hyperbolic surfaces",
+  "author": [
+    {
+      "family": "Sarnak",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Bulletin of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "volume": "40",
+  "page": "441-478",
+  "DOI": "10.1090/S0273-0979-03-00991-1"
+}

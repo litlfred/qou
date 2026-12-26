@@ -29,6 +29,32 @@ No physical value of `g`, `m_W` or `G_F` is derived here.
 
 namespace QOU.QuarkState.WeakScaleFactorisation
 
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `volumeMass`: `mₑ V ρ (ℏ²)⁻¹` with `Ring.inverse`. -/
+noncomputable def volumeMassR (me V ρ ħ : R) : R := me * V * ρ * Ring.inverse (ħ ^ 2)
+
+/-- The volume channel vanishes on a `Vol = 0` carrier, over any commutative ring. -/
+theorem volumeMassR_zero (me ρ ħ : R) : volumeMassR me 0 ρ ħ = 0 := by
+  unfold volumeMassR; ring
+
+/-- `(q² − 1)² = q² h²`, `h = q − q⁻¹`, over a commutative ring with `q` a unit. -/
+theorem normSq_eqR (q : R) (hq : IsUnit q) :
+    (q ^ 2 - 1) ^ 2 = q ^ 2 * (q - Ring.inverse q) ^ 2 := by
+  linear_combination (2*q^2 - q*Ring.inverse q - 1) * Ring.mul_inverse_cancel q hq
+
+/-- Ring form of `volume_channel_gives_no_fermi_scale`. -/
+theorem volume_channel_gives_no_fermi_scaleR (me ρ ħ s g : R) (hsg : s * g ^ 2 ≠ 0) :
+    ¬ ∃ G : R, G * (8 * volumeMassR me 0 ρ ħ ^ 2) = s * g ^ 2 := by
+  rintro ⟨G, hG⟩
+  apply hsg
+  rw [← hG, volumeMassR_zero]
+  ring
+
+end RingForms
+
 variable {K : Type*} [Field K]
 
 theorem n32_ne (h2 : (2 : K) ≠ 0) : (32 : K) ≠ 0 := by
@@ -51,8 +77,10 @@ theorem fermiOfW_sq (s g m : K) (hs : s ^ 2 = 2) (hm : m ≠ 0) (h2 : (2 : K) �
   have h8 : (8 : K) ≠ 0 := by
     rw [show (8 : K) = 2 * 2 * 2 by norm_num]; exact mul_ne_zero (mul_ne_zero h2 h2) h2
   have h32 := n32_ne h2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-g^4*m⁻¹^4*(2*8⁻¹^2 - 32⁻¹)*(m*m⁻¹ + 1)*(m^2*m⁻¹^2
+      + 1)) * (mul_inv_cancel₀ hm) + (m^4*g^4*m⁻¹^8*(8*8⁻¹ + 1)*(64*8⁻¹^2*32⁻¹ - 2*8⁻¹^2
+      + 32⁻¹)) * (mul_inv_cancel₀ h8) + (-128*m^4*g^4*m⁻¹^8*8⁻¹^4) * (mul_inv_cancel₀ h32)
 
 /-- **The rate depends on the weak scale only through `(mₑ / m)⁴`.** -/
 theorem rate_via_W (p s g m M2 me f : K) (hs : s ^ 2 = 2) (hm : m ≠ 0) (hp : p ≠ 0)
@@ -63,8 +91,16 @@ theorem rate_via_W (p s g m M2 me f : K) (hs : s ^ 2 = 2) (hm : m ≠ 0) (hp : p
   rw [fermiOfW_sq s g m hs hm h2]
   have h32 := n32_ne h2
   have h64 := n64_ne h2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-me^5*f*g^4*M2*m⁻¹^4*p⁻¹^3*(m*m⁻¹ + 1)*(m^2*m⁻¹^2
+      + 1)*(2⁻¹*32⁻¹ - 64⁻¹)) * (mul_inv_cancel₀ hm)
+      + (-me^5*f*m^4*g^4*M2*m⁻¹^8*p⁻¹^3*(2⁻¹*32⁻¹ - 64⁻¹)*(p^2*p⁻¹^2 + p*p⁻¹
+      + 1)) * (mul_inv_cancel₀ hp)
+      + (me^5*f*m^4*p^3*g^4*M2*m⁻¹^8*p⁻¹^6*(64*2⁻¹*32⁻¹*64⁻¹ - 2⁻¹*32⁻¹
+      + 64⁻¹)) * (mul_inv_cancel₀ h2)
+      + (2*me^5*f*m^4*p^3*g^4*M2*m⁻¹^8*p⁻¹^6*2⁻¹*(64*2⁻¹*32⁻¹*64⁻¹ - 2⁻¹*32⁻¹
+      + 64⁻¹)) * (mul_inv_cancel₀ h32)
+      + (-64*me^5*f*m^4*p^3*g^4*M2*m⁻¹^8*p⁻¹^6*2⁻¹^2*32⁻¹^2) * (mul_inv_cancel₀ h64)
 
 /-- **Two weak scales:** at fixed `g`, the rates are in the ratio `(m' / m)⁴`. -/
 theorem rate_ratio_of_scales (p s g m m' M2 me f : K) (hs : s ^ 2 = 2) (hm : m ≠ 0)
@@ -73,14 +109,31 @@ theorem rate_ratio_of_scales (p s g m m' M2 me f : K) (hs : s ^ 2 = 2) (hm : m �
     rate p (fermiOfW s g m) M2 me f / rate p (fermiOfW s g m') M2 me f = (m' / m) ^ 4 := by
   rw [rate_via_W p s g m M2 me f hs hm hp h2, rate_via_W p s g m' M2 me f hs hm' hp h2]
   have h64 := n64_ne h2
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-m'^4*m⁻¹^4*(m*m⁻¹ + 1)*(m^2*m⁻¹^2
+      + 1)*(64*M2*f*me^5*p^3*g^4*M2⁻¹*f⁻¹*me⁻¹^5*64⁻¹*p⁻¹^3*g⁻¹^4 - 1)) * (mul_inv_cancel₀ hm)
+      + (m^4*m'^4*m⁻¹^8*(p^2*p⁻¹^2 + p*p⁻¹ + 1)) * (mul_inv_cancel₀ hp)
+      + (m^4*m'^4*p^3*m⁻¹^8*p⁻¹^3*(g*g⁻¹ + 1)*(g^2*g⁻¹^2 + 1)) * (mul_inv_cancel₀ hg)
+      + (m^4*m'^4*p^3*g^4*m⁻¹^8*p⁻¹^3*g⁻¹^4) * (mul_inv_cancel₀ hM)
+      + (M2*m^4*m'^4*p^3*g^4*m⁻¹^8*M2⁻¹*p⁻¹^3*g⁻¹^4) * (mul_inv_cancel₀ hf)
+      + (M2*f*m^4*m'^4*p^3*g^4*m⁻¹^8*M2⁻¹*f⁻¹*p⁻¹^3*g⁻¹^4*(me^4*me⁻¹^4 + me^3*me⁻¹^3
+      + me^2*me⁻¹^2 + me*me⁻¹ + 1)) * (mul_inv_cancel₀ hme)
+      + (M2*f*me^5*m^4*m'^4*p^3*g^4*m⁻¹^8*M2⁻¹*f⁻¹*me⁻¹^5*p⁻¹^3*g⁻¹^4) * (mul_inv_cancel₀ h64)
 
 /-- **The derived charged-current factor:** `(q² − 1)² = q² h²`, `h = q − q⁻¹`. -/
 theorem normSq_eq (q : K) (hq : q ≠ 0) : (q ^ 2 - 1) ^ 2 = q ^ 2 * (q - q⁻¹) ^ 2 := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*q^2 - q*q⁻¹ - 1) * (mul_inv_cancel₀ hq)
 
 /-- The canonical volume channel `m = mₑ V ρ / ℏ²`. -/
 def volumeMass (me V ρ ħ : K) : K := me * V * ρ / ħ ^ 2
+
+theorem volumeMass_eq_R (me V ρ ħ : K) : volumeMass me V ρ ħ = volumeMassR me V ρ ħ := by
+  rw [volumeMass, volumeMassR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Field form of `volumeMassR_zero`. -/
+theorem volumeMass_zero (me ρ ħ : K) : volumeMass me 0 ρ ħ = 0 := by
+  rw [volumeMass_eq_R, volumeMassR_zero]
 
 /-- **No W scale from the volume channel on a `Vol = 0` carrier.** At `V = 0` the
 channel returns `0`, and then no Fermi constant `G` solves `G · 8 m² = s g²`
@@ -99,6 +152,8 @@ theorem fermiOfW_solves (s g m : K) (hm : m ≠ 0) (h2 : (2 : K) ≠ 0) :
   unfold fermiOfW
   have h8 : (8 : K) ≠ 0 := by
     rw [show (8 : K) = 2 * 2 * 2 by norm_num]; exact mul_ne_zero (mul_ne_zero h2 h2) h2
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (s*g^2*(m*m⁻¹ + 1)) * (mul_inv_cancel₀ hm)
+      + (m^2*s*g^2*m⁻¹^2) * (mul_inv_cancel₀ h8)
 
 end QOU.QuarkState.WeakScaleFactorisation

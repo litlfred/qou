@@ -130,6 +130,7 @@ out = dict(n_nuclides_X=len(X), n_A_ge_150=len(xs), X_threshold=dec(thr, 6), n_p
            O2_mixed_in_top15=O2n, O2_holds=O2n >= 10, O3_spearman_X_parent_vs_w=str(rho_x)[:8], O3_holds=abs(rho_x) > 0.3)
 out["verdict"] = "overlap confirmed" if (out["O1_holds"] and out["O2_holds"]) else ("no overlap" if (not out["O1_holds"] and not out["O3_holds"]) else "mixed: neither rule fires")
 print(json.dumps(out, indent=1))
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 atomic_write_json(os.path.join(HERE, "alpha-q-dn2m-overlap.witness.json"),
-    dict(description="Overlap of the alpha-Q worsening under R3 with the DeltaN=2 deformation-plus-mixing shell-correction change; exact rationals; nothing wired.", allPassed=True, checks=dict(n=len(pop) > 0), data=out))
+    dict(q0_stamped(dict(description="Overlap of the alpha-Q worsening under R3 with the DeltaN=2 deformation-plus-mixing shell-correction change; exact rationals; nothing wired.", allPassed=True, checks=dict(n=len(pop) > 0), data=out), "proton"),
+         q0AnchorReason="takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin q_at(95); reads no q_0 of its own"))

@@ -11,7 +11,7 @@ the same for the **content** product — the numerator of `QBeta.WenzlWeight.sch
 | `rowLen_eq_zero_of_colLen_le` | rows past `colLen 0` are empty |
 | `prodContentF_rows` | `∏_{c ∈ μ} f(r − c₁ + c₂) = ∏_{i<r} ∏_{j<rowLen i} f(r − i + j)` |
 | `schurNumExponent` | on a cell of an `≤ r`-row diagram, `r + content c` is the natural `r − c₁ + c₂` |
-| `prodContentF_rows_one_sub_pow` | the q-instance, in `schurPrincipal`'s own `zpow` form |
+| `prodContentF_rows_one_sub_pow` | the q-instance at a unit `Q` of a commutative ring, with integer exponents as in `schurPrincipal` |
 | `prodContentF_mul_descFactF` | the content side in `descFactF` form, division-free |
 
 Row `i`'s inner product is a **contiguous block** `f(r−i), f(r−i+1), …, f(r−i+μ_i−1)`, so
@@ -80,14 +80,15 @@ theorem schurNumExponent {r : ℕ} {μ : YoungDiagram} (hr : μ.colLen 0 ≤ r) 
   push_cast [Nat.cast_sub this]
   ring
 
-/-- **The q-instance, in `schurPrincipal`'s own `zpow` form.** -/
-theorem prodContentF_rows_one_sub_pow {R : Type*} [Field R] (Q : R) (r : ℕ) (μ : YoungDiagram)
+/-- **The q-instance** at a unit `Q` of a commutative ring, with integer exponents as in
+`schurPrincipal`. -/
+theorem prodContentF_rows_one_sub_pow {R : Type*} [CommRing R] (Q : Rˣ) (r : ℕ) (μ : YoungDiagram)
     (hr : μ.colLen 0 ≤ r) :
-    ∏ c ∈ μ.cells, (1 - Q ^ ((r : ℤ) + QOU.QBeta.WenzlWeight.content c))
-      = ∏ i ∈ Finset.range r, ∏ j ∈ Finset.range (μ.rowLen i), (1 - Q ^ (r - i + j)) := by
-  rw [← prodContentF_rows (fun n => 1 - Q ^ n) r μ hr]
+    ∏ c ∈ μ.cells, (1 - ((Q ^ ((r : ℤ) + QOU.QBeta.WenzlWeight.content c) : Rˣ) : R))
+      = ∏ i ∈ Finset.range r, ∏ j ∈ Finset.range (μ.rowLen i), (1 - (Q : R) ^ (r - i + j)) := by
+  rw [← prodContentF_rows (fun n => 1 - (Q : R) ^ n) r μ hr]
   refine Finset.prod_congr rfl fun c hc => ?_
-  rw [schurNumExponent hr hc, zpow_natCast]
+  rw [schurNumExponent hr hc, zpow_natCast, Units.val_pow_eq_pow_val]
 
 /-! ## The content side in `descFactF` form -/
 

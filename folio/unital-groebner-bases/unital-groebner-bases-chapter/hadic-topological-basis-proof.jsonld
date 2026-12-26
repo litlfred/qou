@@ -16,7 +16,7 @@
   "uses": [
     "papers/unital-groebner-bases/blocks/lem-ugb-adic-topological-basis"
   ],
-  "leanRef": "ugb:AdicCompletion.equivOfForallBijective",
+  "leanRef": "ugb:AdicCompletion.map_bijective_of_forall",
   "leanVerified": true,
   "text": "hadic-topological-basis-proof.md",
   "provenance": "authored"

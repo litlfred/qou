@@ -180,6 +180,22 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "1dd0e4284fb8",
+          "ts": "defc07e4900a",
+          "lean": "cd02128d0902",
+          "lean_statement": "40a6d7d6aa25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "notes": "Fresh referee 2026-12-25: dimQ hook formula sum /3 = (q+1)^2/(3q) over ordered field, hooks by decide; narrative explains."
       }
     ],
     "proof-statement-integrity": [

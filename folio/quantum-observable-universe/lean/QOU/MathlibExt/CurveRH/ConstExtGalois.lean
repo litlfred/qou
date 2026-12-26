@@ -4,14 +4,16 @@ import Mathlib.FieldTheory.Galois.Basic
 /-!
 # A Galois tower after extending the constants
 
-`F ⊆ E` are function fields over `k`, `E / k(x)` is Galois, `K / k` is separable algebraic, and
-`F' = K ⊗ F`, `E' = K ⊗ E` are fields.
+`F` is a function field over `k`, `K / k` is separable algebraic, and `F' = K ⊗ F` is a field.
 
-* `ConstExt.isGalois`: `E' / K(x)` is Galois.
+* `ConstExt.span_basis_of_isPushout`, `ConstExt.finrank_le_of_isPushout`: for commutative rings,
+  a basis of `F` over `A` spans `K ⊗ F` over `B`, so the degree does not go up.
+* `ConstExt.tower_of_isLocalization`: for commutative rings, `B → F' → E'` is a tower over a
+  localization `B` of `K[X]` as soon as the two maps agree on `K` and on `X`.
+* `ConstExt.isGalois`: if `F / k(x)` is Galois, so is `F' / K(x)`.
 * `ConstExt.finrank_le`: `[F' : K(x)] ≤ [F : k(x)]`.
-* `ConstExt.tower_ratFunc`: `K(x) → F' → E'` is a tower.
-* `exists_rational_place`: `E'` has a rational place once `[K : k]` is divisible by the degree of
-  some place of `E`.
+* `exists_rational_place`: `F'` has a rational place once `[K : k]` is divisible by the degree of
+  some place of `F`.
 -/
 
 set_option autoImplicit false
@@ -20,6 +22,59 @@ set_option linter.unusedSectionVars false
 open IsDedekindDomain Polynomial RiemannRoch
 
 namespace ConstExt
+
+section span
+
+variable {F F' : Type*} [CommRing F] [CommRing F'] [Algebra F F']
+variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A F] [Algebra B F']
+
+/-- A basis of `F` over `A` spans `K ⊗ F` over `B`. -/
+theorem span_basis_of_isPushout (k K : Type*) [CommRing k] [CommRing K] [Algebra k F]
+    [Algebra k K] [Algebra k F'] [Algebra K F'] [IsScalarTower k F F'] [IsScalarTower k K F']
+    [Algebra.IsPushout k K F F'] [Algebra K B] [IsScalarTower K B F'] (φ : A →+* B)
+    (hφ : ∀ a, algebraMap B F' (φ a) = algebraMap F F' (algebraMap A F a))
+    {ι : Type*} [Fintype ι] (b : Module.Basis ι A F) :
+    Submodule.span B (Set.range fun i => algebraMap F F' (b i)) = ⊤ := by
+  rw [eq_top_iff]
+  rintro y -
+  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
+    (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
+  · change algebraMap F F' f ∈ _
+    rw [← b.sum_repr f, map_sum]
+    refine sum_mem fun i _ => ?_
+    rw [Algebra.smul_def, map_mul, ← hφ, ← Algebra.smul_def]
+    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  · rw [algebra_compatible_smul B c y]
+    exact Submodule.smul_mem _ _ hy
+
+/-- **Extending the constants does not raise the degree.** -/
+theorem finrank_le_of_isPushout (k K : Type*) [CommRing k] [CommRing K] [Algebra k F]
+    [Algebra k K] [Algebra k F'] [Algebra K F'] [IsScalarTower k F F'] [IsScalarTower k K F']
+    [Algebra.IsPushout k K F F'] [Algebra K B] [IsScalarTower K B F'] (φ : A →+* B)
+    (hφ : ∀ a, algebraMap B F' (φ a) = algebraMap F F' (algebraMap A F a))
+    [Nontrivial A] [Nontrivial B] [Module.Free A F] [Module.Finite A F] :
+    Module.finrank B F' ≤ Module.finrank A F := by
+  have h := finrank_range_le_card (R := B)
+    fun i => algebraMap F F' (Module.finBasis A F i)
+  rwa [Set.finrank, span_basis_of_isPushout k K φ hφ, finrank_top, Fintype.card_fin] at h
+
+end span
+
+/-- The tower `B → F' → E'` over a localization `B` of `K[X]`. -/
+theorem tower_of_isLocalization {K B F' E' : Type*} [CommRing K] [CommRing B] [CommRing F']
+    [CommRing E'] [Algebra K[X] B] (M : Submonoid K[X]) [IsLocalization M B]
+    [Algebra K F'] [Algebra K[X] F'] [Algebra B F'] [IsScalarTower K[X] B F']
+    [IsScalarTower K K[X] F'] [Algebra K E'] [Algebra K[X] E'] [Algebra B E']
+    [IsScalarTower K[X] B E'] [IsScalarTower K K[X] E'] [Algebra F' E'] [IsScalarTower K F' E']
+    (hX : algebraMap F' E' (algebraMap K[X] F' X) = algebraMap K[X] E' X) :
+    IsScalarTower B F' E' := by
+  have h : (algebraMap F' E').comp (algebraMap B F') = algebraMap B E' := by
+    refine IsLocalization.ringHom_ext M (ringHom_ext (fun a => ?_) ?_)
+    · simp only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply K[X] B]
+      rw [← algebraMap_eq, ← IsScalarTower.algebraMap_apply K K[X] F',
+        ← IsScalarTower.algebraMap_apply K K[X] E', ← IsScalarTower.algebraMap_apply K F' E']
+    · simpa only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply K[X] B] using hX
+  exact IsScalarTower.of_algebraMap_eq fun c => (RingHom.congr_fun h c).symm
 
 variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X] F]
   [Algebra (RatFunc k) F] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]
@@ -35,27 +90,10 @@ section
 variable (hX : algebraMap K[X] F' X = algebraMap F F' (algebraMap k[X] F X))
 include hX
 
-/-- A basis of `F / k(x)` spans `K ⊗ F` over `K(x)`. -/
-theorem span_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι (RatFunc k) F) :
-    Submodule.span (RatFunc K) (Set.range fun i => algebraMap F F' (b i)) = ⊤ := by
-  rw [eq_top_iff]
-  rintro y -
-  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
-    (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
-  · change algebraMap F F' f ∈ _
-    rw [← b.sum_repr f, map_sum]
-    refine sum_mem fun i _ => ?_
-    rw [Algebra.smul_def, map_mul, ← algebraMap_mapConst hX, ← Algebra.smul_def]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  · rw [algebra_compatible_smul (RatFunc K) c y]
-    exact Submodule.smul_mem _ _ hy
-
 /-- **Extending the constants does not raise the degree over `k(x)`.** -/
 theorem finrank_le [FiniteDimensional (RatFunc k) F] :
-    Module.finrank (RatFunc K) F' ≤ Module.finrank (RatFunc k) F := by
-  have h := finrank_range_le_card (R := RatFunc K)
-    fun i => algebraMap F F' (Module.finBasis (RatFunc k) F i)
-  rwa [Set.finrank, span_basis hX, finrank_top, Fintype.card_fin] at h
+    Module.finrank (RatFunc K) F' ≤ Module.finrank (RatFunc k) F :=
+  finrank_le_of_isPushout k K (mapConst k K) (algebraMap_mapConst hX)
 
 /-- **Extending the constants of a Galois extension of `k(x)`** gives a Galois extension of
 `K(x)`. -/
@@ -99,33 +137,6 @@ theorem isGalois [FiniteDimensional (RatFunc k) F] [IsGalois (RatFunc k) F] :
   exact IsGalois.of_separable_splitting_field (p := p.map (mapConst k K)) hp.map
 
 end
-
-section tower
-
-variable {E : Type*} [Field E] [Algebra k E] [Algebra k[X] E]
-  [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E]
-  [IsScalarTower k (RatFunc k) E] [Algebra F E] [IsScalarTower (RatFunc k) F E]
-variable {E' : Type*} [Field E'] [Algebra E E'] [Algebra K E']
-  [Algebra K[X] E'] [Algebra (RatFunc K) E'] [IsScalarTower K[X] (RatFunc K) E']
-  [IsScalarTower K K[X] E'] [Algebra F' E'] [IsScalarTower K F' E']
-
-/-- The tower `K(x) → K ⊗ F → K ⊗ E`. -/
-theorem tower_ratFunc (hF : algebraMap K[X] F' X = algebraMap F F' (algebraMap k[X] F X))
-    (hE : algebraMap K[X] E' X = algebraMap E E' (algebraMap k[X] E X))
-    (hc : ∀ f : F, algebraMap F' E' (algebraMap F F' f) = algebraMap E E' (algebraMap F E f)) :
-    IsScalarTower (RatFunc K) F' E' := by
-  have h : (algebraMap F' E').comp (algebraMap (RatFunc K) F') = algebraMap (RatFunc K) E' := by
-    refine IsLocalization.ringHom_ext (nonZeroDivisors K[X]) (ringHom_ext (fun a => ?_) ?_)
-    · simp only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply K[X] (RatFunc K)]
-      rw [← algebraMap_eq, ← IsScalarTower.algebraMap_apply K K[X] F',
-        ← IsScalarTower.algebraMap_apply K K[X] E', ← IsScalarTower.algebraMap_apply K F' E']
-    · simp only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply K[X] (RatFunc K)]
-      rw [hF, hE, hc, IsScalarTower.algebraMap_apply k[X] (RatFunc k) F,
-        ← IsScalarTower.algebraMap_apply (RatFunc k) F E,
-        ← IsScalarTower.algebraMap_apply k[X] (RatFunc k) E]
-  exact IsScalarTower.of_algebraMap_eq fun c => (RingHom.congr_fun h c).symm
-
-end tower
 
 end ConstExt
 

@@ -13,7 +13,7 @@ it depends on `q` through a step length.  It is the content Casimir written in t
 full twists**, i.e. in terms of the holonomies that the braiding attaches to rotating a cluster of
 strands.
 
-## What is proved (any field, bounded presentation `HeckeGeneratorsBelow`)
+## What is proved (any commutative ring, bounded presentation `HeckeGeneratorsBelow`)
 
 1. **`Lₖ` is a relative full twist** (`fullTwistB_succ_eq_mul_jmRawB`):
    `Δ²_{k+1} = Δ²_k · L_{k+1}`, where `Δ²_k = (σ₀⋯σ_{k−1})^{k+1}` is the full twist of the first
@@ -52,12 +52,12 @@ the audit is about a `q`-independent operator and does not apply.
   of the first `k + 1` points.  That needs Bridge A: the `n`-body base with `ξ` the Euler field (P1
   of `a2-lagrangian-kz.md`) and Drinfeld–Kohno.  This file is the algebra that reading would use.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [jones1987].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [jones1987].
 -/
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-! ## §1  `Lₖ` is a relative full twist -/
 
@@ -71,10 +71,10 @@ theorem fullTwistB_succ_eq_mul_jmRawB (H : HeckeGeneratorsBelow R A q n) (k : �
 /-! ## §2  Inverse Murphy elements -/
 
 /-- The inverse generator supplied by the Hecke relation, `σᵢ⁻¹ = σᵢ − (q − q⁻¹)`. -/
-def σInvB (H : HeckeGeneratorsBelow R A q n) (i : ℕ) : A := H.σ i - algebraMap R A (q - q⁻¹)
+noncomputable def σInvB (H : HeckeGeneratorsBelow R A q n) (i : ℕ) : A := H.σ i - algebraMap R A (q - Ring.inverse q)
 
 /-- **Inverse Murphy elements**: `L₀⁻¹ = 1`, `L_{i+1}⁻¹ = σᵢ⁻¹ Lᵢ⁻¹ σᵢ⁻¹`. -/
-def jmRawInvB (H : HeckeGeneratorsBelow R A q n) : ℕ → A
+noncomputable def jmRawInvB (H : HeckeGeneratorsBelow R A q n) : ℕ → A
   | 0 => 1
   | (i + 1) => σInvB H i * jmRawInvB H i * σInvB H i
 
@@ -129,9 +129,9 @@ theorem reebStep_reflect (q qi a b : R) (hq : q * qi = 1) :
 /-- **The Reeb-holonomy Laplacian** on the first `m` strands, denominators cleared by `(q − q⁻¹)²`:
 `Σ_{k<m} (q·Lₖ + q⁻¹·Lₖ⁻¹ − (q + q⁻¹))`.  By §1 each `Lₖ` is the relative full twist
 `(Δ²_{k−1})⁻¹ Δ²_k`. -/
-def reebLaplacianB (H : HeckeGeneratorsBelow R A q n) (m : ℕ) : A :=
+noncomputable def reebLaplacianB (H : HeckeGeneratorsBelow R A q n) (m : ℕ) : A :=
   ∑ k ∈ Finset.range m,
-    (q • jmRawB H k + q⁻¹ • jmRawInvB H k - algebraMap R A (q + q⁻¹))
+    (q • jmRawB H k + Ring.inverse q • jmRawInvB H k - algebraMap R A (q + Ring.inverse q))
 
 variable {V : Type*} [AddCommGroup V] [Module A V] [Module R V] [IsScalarTower R A V]
 
@@ -151,20 +151,20 @@ theorem jmRawInvB_smul_of_weight (H : HeckeGeneratorsBelow R A q n) {k : ℕ} (h
 /-- **Block eigenvalue of the Reeb-holonomy Laplacian.**  If each `Lₖ` (`k < m ≤ n`) acts on `v`
 by `aₖ²` with `aₖ bₖ = 1`, the Laplacian acts by `Σ_k (aₖ − bₖ)(q aₖ − q⁻¹ bₖ)`, which is
 `(q − q⁻¹)² Σ_k [cₖ][cₖ + 1]` at `aₖ = q^{cₖ}`. -/
-theorem reebLaplacianB_smul_of_weight (H : HeckeGeneratorsBelow R A q n) (hq : q ≠ 0)
+theorem reebLaplacianB_smul_of_weight (H : HeckeGeneratorsBelow R A q n) (hq : IsUnit q)
     (m : ℕ) (hm : m ≤ n) (v : V) (a b : ℕ → R) (hab : ∀ k, a k * b k = 1)
     (hw : IsJMWeightB H v (fun k => a k ^ 2) m) :
     reebLaplacianB H m • v
-      = (∑ k ∈ Finset.range m, (a k - b k) * (q * a k - q⁻¹ * b k)) • v := by
+      = (∑ k ∈ Finset.range m, (a k - b k) * (q * a k - Ring.inverse q * b k)) • v := by
   unfold reebLaplacianB
   rw [Finset.sum_smul, Finset.sum_smul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hkm : k < m := Finset.mem_range.mp hk
   have hfwd : jmRawB H k • v = a k ^ 2 • v := hw k hkm
   have hinv := jmRawInvB_smul_of_weight H (by omega) v (a k) (b k) (hab k) hfwd
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hqq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   rw [sub_smul, add_smul, smul_assoc, smul_assoc, hfwd, hinv, algebraMap_smul, smul_smul,
-    smul_smul, ← add_smul, ← sub_smul, ← reebStep_eq_mul q q⁻¹ (a k) (b k) (hab k)]
+    smul_smul, ← add_smul, ← sub_smul, ← reebStep_eq_mul q (Ring.inverse q) (a k) (b k) (hab k)]
   unfold reebStep
   ring_nf
 

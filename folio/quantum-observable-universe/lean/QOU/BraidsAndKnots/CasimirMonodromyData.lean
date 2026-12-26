@@ -30,7 +30,7 @@ braid relation end at the same `S Φ(σ)`.
 Everything here is over an arbitrary ring; the connection that supplies the cocycle is in
 `QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HalfTurnEq`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §2–§3.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §2–§3.
 -/
 
 namespace KZHolonomy

@@ -165,8 +165,9 @@ def state_integral(b, A=1, B=2):
 
 def main() -> int:  # noqa: PLR0915
     _ok: list[bool] = []
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps()
     wb = WitnessBuilder("gk-d5-cyclic-dilog-4one", engine="sympy")
-    mp.mp.dps = 60
 
     # ── E1: functional equation of D₅ at q = ζ₅, exact in ℚ(ζ₅)[x] ─────────
     z5x, xx = sp.symbols("z5x xx")

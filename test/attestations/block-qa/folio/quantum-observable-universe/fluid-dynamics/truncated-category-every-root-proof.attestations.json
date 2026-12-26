@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/truncated-category-every-root-proof",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/truncated-category-every-root-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a12e7010715",
+          "ts": "6609931fcadc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18506",
+          "version": "v1"
+        },
+        "reviewed_tree": "4021922e41cc3ba647d5f43983b88efd7926e8c6",
+        "evidence": "TLGluedFusionRoot.lean: nonempty_hom_exchange, free_hom_obj, free_hom_obj_tensor; RibbonVerlinde.lean: isSumOf_finrank_of_dominates",
+        "notes": "Same route: exchange of one strand, induction on the distance, cancellation of a free summand."
+      }
+    ]
+  }
+}

@@ -151,9 +151,9 @@ types) and instead writes a stand-alone `.lean` file that:
    or checks a boolean record flag (`s.isValid = true := rfl`).
 
 This is **fake Lean**: it is `X - X = 0` wrapped in borrowed mathematical names.
-Both `scripts/lean-borrowed-name-audit.py` (`no-import-wrapper`) and
-`scripts/lean-definition-collapsed-audit.py` (`sub-zero-tautology`) flag this
-shape as **CRITICAL**.
+The audits `borrowed-name` and
+`definition-collapsed` of `folio-assistant-sci/scripts/lean-local-definition-audits.py` flag this
+shape as `strong`.
 
 **Mandatory rule — fail honestly and document for handoff:**
 - **Never** write an `Int`/`Bool` proxy structure for a mathematical object that

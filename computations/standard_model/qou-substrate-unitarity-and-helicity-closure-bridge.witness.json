@@ -1,0 +1,192 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:08.587892+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_stage_t2_unitarity_helicity_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateUnitarityAndHelicityClosureBridge (SymPy exact algebraic verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.1322598947842748093e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (with mp.workdps(110)) across all 3 pillars"
+    },
+    {
+      "name": "ee_ww_left_and_right_handed_gauge_cancellation_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateUnitarityAndHelicityClosureBridge.ee_ww_left_handed_gauge_cancellation & right_handed"
+    },
+    {
+      "name": "partial_wave_unitarity_bound_equiv_and_qou_higgs_safe",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateUnitarityAndHelicityClosureBridge.lqt_unitarity_bound_equiv_vev_to_gf & qou_higgs_strictly_below_unitarity_bound"
+    },
+    {
+      "name": "six_flavor_pseudoscalar_helicity_suppression_and_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateUnitarityAndHelicityClosureBridge.chiral_helicity_b_meson_tau_mu_e_hierarchy & strict_monotone"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 11,
+  "computation": "qou-substrate-unitarity-and-helicity-closure-bridge",
+  "scriptFile": "qou_substrate_unitarity_and_helicity_closure_bridge_probe.py",
+  "scriptHash": "2f3a75d47180",
+  "scriptCommitSha": "e3be1a2da3372f9990c64c52327377d2f8de0520",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_unitarity_and_helicity_closure_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_unitarity_and_helicity_closure_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 Final Closure (63/63 = 100%) — QOU SU(2)_L x U(1)_Y gauge-cancellation unitarity lock, partial-wave unitarity equivalence & Higgs safety, and 6-flavor pseudoscalar leptonic helicity suppression & monotonicity (110/85-dps)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29",
+      "wave": "F29-Final-Closure-63-of-63-Unitarity-and-Helicity",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateUnitarityAndHelicityClosureBridge.lean"
+    },
+    "symbolic_verification": {
+      "ee_ww_right_handed_gauge_cancellation_defect": 0,
+      "ee_ww_left_handed_gauge_cancellation_defect": 0,
+      "ee_ww_general_doublet_left_defect": 0,
+      "ee_ww_general_doublet_right_defect": 0,
+      "partial_wave_unitarity_vev_gf_equiv_defect": 0,
+      "chiral_helicity_unique_max_identity_defect": 0,
+      "chiral_helicity_diff_factor_defect": 0
+    },
+    "upstream_qou_inputs_85dps": {
+      "v_weak_QOU_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "G_F_QOU_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+      "alpha_inv_0_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "M_W_plancherel_QOU_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "M_Z_QOU_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_H_plancherel_QOU_GeV": "124.9033763139827671373810719773994824563037100132116264364521666682644273714562651926",
+      "m_e_MeV": "0.51099895069000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_mu_QOU_MeV": "105.65839781134181392617067886522515162957525354199770544828994175188610325793979",
+      "m_tau_QOU_Koide_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+      "F_pi_QOU_MeV": "131.4732247103572606109764961383076106893025047082418551487616046435661309884869076959",
+      "F_K_QOU_MeV": "153.3426808889721306109659130229092122968411918737893606975506521624154978132550464939",
+      "F_D_QOU_MeV": "209.8367784870564731357239367485630919023910673606696939462538879743158053104232833362",
+      "F_Ds_QOU_MeV": "246.6149568063946655797006881898008271600526719165019658773839382960653389888140689840",
+      "F_B_QOU_MeV": "188.7216766566962298355628256915514894245342467029866829777215379495019438519946111469",
+      "F_Bc_QOU_Cornell_1s_MeV": "615.8344826693818999599243765993747691053575578463034208189598040212026195311827496096"
+    },
+    "pillar1_ee_ww_gauge_cancellation_85dps": {
+      "sin2_thetaW_onshell_QOU": "0.2234740228021035725076629075742834203051296546071901197511884108562258899431902278798",
+      "e_em_QOU": "0.3028221207726485594060865899412230724211520223778817147264527963070949435750168805082",
+      "g_weak_QOU": "0.6405810296609152975133759635651290413835508181613454355128039466077311003160282135351",
+      "right_handed_cancellation_resid": "0e-110",
+      "left_handed_cancellation_resid": "0e-109"
+    },
+    "pillar2_partial_wave_unitarity_bound_85dps": {
+      "s_unit_from_vev_GeV2": "1015766.761060279495269792992730867078000370424403038527179738947860358145944615086253",
+      "s_unit_from_GF_GeV2": "1015766.761060279495269792992730867078000370424403038527179738947860358145944615086253",
+      "sqrt_s_unit_QOU_GeV": "1007.852549265158874048491276001229529911820727567994522881118572603750962266642623289",
+      "vev_vs_gf_equiv_rel_resid": "2.6570758890252192887e-86",
+      "a0_max_QOU_Higgs": "0.01535869651646001917868677295180443934545575486563156557742441753822093756873156333184",
+      "unitarity_safety_margin_below_half": "32.55484600950000"
+    },
+    "pillar3_six_flavor_pseudoscalar_helicity_85dps": {
+      "pi": {
+        "M_P_QOU_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "F_P_QOU_MeV": "131.4732247103572606109764961383076106893025047082418551487616046435661309884869076959",
+        "R_e_over_mu_tree": "0.0001283346676457784638295327852604722882360806107894121785547813505002509439737077794723",
+        "Gamma_over_V2_e_GeV": "3.409852925446452790283716649917784472782319208770026497196951203941591119359605315100e-21",
+        "Gamma_over_V2_mu_GeV": "2.657000628121873686754681549876421978023613720223686152674486089195543749795991965891e-17"
+      },
+      "K": {
+        "M_P_QOU_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000",
+        "F_P_QOU_MeV": "153.3426808889721306109659130229092122968411918737893606975506521624154978132550464939",
+        "R_e_over_mu_tree": "2.568961917315268285045452564854807309333241305970275879713095079817969795857892961917e-5",
+        "Gamma_over_V2_e_GeV": "1.640769058295123032143626210186723665459914078544417994234412627497189515521706568922e-20",
+        "Gamma_over_V2_mu_GeV": "6.386895217231686513761046570599699844733515939573909592413581224562985941683558079655e-16"
+      },
+      "D": {
+        "M_P_QOU_MeV": "1971.368557375081290753112233333333333333333333333333333333333333333333333333333333333",
+        "F_P_QOU_MeV": "209.8367784870564731357239367485630919023910673606696939462538879743158053104232833362",
+        "R_e_over_mu_tree": "2.352505242909104408182386879969525929903401894658950249119412661922642355121474765555e-5",
+        "Gamma_over_V2_e_GeV": "1.226903358582815967766504217586781413834510342532231692986537915932908923058796749940e-19",
+        "Gamma_over_V2_mu_GeV": "5.215305522829054948751183436932494903762582951696781825855835571749641030436257464149e-15",
+        "Gamma_over_V2_tau_GeV": "5.215853026211367101856695819256164371177338415160055932440380003022953272696432741363e-14",
+        "R_tau_over_mu_tree": "10.00104980116680711466141745592185946644207816628276689897294362575642663056953864331"
+      },
+      "Ds": {
+        "M_P_QOU_MeV": "2148.421875079697385753112233333333333333333333333333333333333333333333333333333333333",
+        "F_P_QOU_MeV": "246.6149568063946655797006881898008271600526719165019658773839382960653389888140689840",
+        "R_e_over_mu_tree": "2.350364740280083786980255028257116484101970088247047907993240423073505910467877800248e-5",
+        "Gamma_over_V2_e_GeV": "1.846875878640886934378055788430601576033287553949225119753215843230009269919429544160e-19",
+        "Gamma_over_V2_mu_GeV": "7.857826689575005914669171463627475017867477242288635571243641303329959603521201113797e-15",
+        "Gamma_over_V2_tau_GeV": "2.228701192007401069507056665475719253675003564832074960216273191661916915504452422800e-13",
+        "R_tau_over_mu_tree": "28.36281939081480778180773203229221584942562444182281913764407104956565276224098557757"
+      },
+      "B": {
+        "M_P_QOU_MeV": "4991.211268075081290753112233333333333333333333333333333333333333333333333333333333333",
+        "F_P_QOU_MeV": "188.7216766566962298355628256915514894245342467029866829777215379495019438519946111469",
+        "R_e_over_mu_tree": "2.341107125819239312342483946439275082339263683883245364240855530273281027447607319566e-5",
+        "Gamma_over_V2_e_GeV": "2.512631988596605205575552747668499504207032912718859676893486699624365118882576615787e-19",
+        "Gamma_over_V2_mu_GeV": "1.073266558751489446696634348912580372604164327831293291543803003638987583150146109368e-14",
+        "Gamma_over_V2_tau_GeV": "2.316999533680873049587723373872675739313193838993205363376506844579534823241330606070e-12",
+        "R_tau_over_mu_tree": "215.8829523558615757611540589994602663327746213502297271053471626562555075245712998801"
+      },
+      "Bc": {
+        "M_P_QOU_MeV": "6336.639736020000000000000000000000000000000000000000000000000000000000000000000000000",
+        "F_P_QOU_MeV": "615.8344826693818999599243765993747691053575578463034208189598040212026195311827496096",
+        "R_e_over_mu_tree": "2.340310579217316478691518856078320265270789192086526260096972853606330972297833694986e-5",
+        "Gamma_over_V2_e_GeV": "3.396771902843888238237032937244952079396060598088135035957709159623506646024842282520e-18",
+        "Gamma_over_V2_mu_GeV": "1.451419282982470725546514423192300996014925439350272574014358139011164397712269220049e-13",
+        "Gamma_over_V2_tau_GeV": "3.486946202296323076610353127849806567788076324391500131846128910371229098465991038588e-11",
+        "R_tau_over_mu_tree": "240.2438939030160375876963949192526717145837665213339521843301101385439820697518895277"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed/reference targets strictly for comparison; NEVER fed into predictions.",
+      "partial_wave_sqrt_s_ref_GeV": "1007.9 (QOU rel diff: -0.00470788%)",
+      "PDG2024_R_emu_pi_tree_ref": "1.2834e-4 (QOU tree: 0.00012833467)",
+      "Belle_PDG_R_taumu_B_tree_ref": "222.6 (QOU tree: 215.88295, rel diff: -3.018%)",
+      "HPQCD_F_Bc_lattice_ref_MeV": "427 +/- 6 (QOU 1s Cornell: 615.834 MeV, rel diff: 44.22%)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bring-curve-cp-and-heavy-quark-bridge, electroweak-vev-custodial-closure, hadron-octet-decuplet-spectrum-bridge, higgs-quartic-plancherel-rg, kaon-decays-vector-meson-ksrf, leptonic-tau-mu-universality-and-lifetime-bridge, qou-heavy-light-decay-constants-and-bag-factors, qou-inner-radiative-correction-delta-rv, quarkonium-spectroscopy-and-leptonic-width-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

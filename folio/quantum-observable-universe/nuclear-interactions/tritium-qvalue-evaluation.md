@@ -1,6 +1,6 @@
 This remark evaluates the closed form of [the symbolic tritium Q-value](#prop:tritium-qvalue-symbolic) at the input $q_0$ and compares it with experiment. It is not part of the proposition.
 
-At the aether parameter $q_0$:
+At the aether deformation parameter $q_0$:
 
 $$
   Q({}^3\mathrm{H} \to {}^3\mathrm{He})

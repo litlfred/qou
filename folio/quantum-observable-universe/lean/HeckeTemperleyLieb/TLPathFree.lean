@@ -9,10 +9,11 @@ import MathlibExt.StablyFreeCancel
 Let `Φ` be the presheaf of closed functions at a vertex `v` of a graph (`pathLin`), over any
 commutative ring.
 
-* `elemsEquiv`: for a reversal invariant idempotent `x ∈ TL_{n+1}`, `Φ ([n], x)` is the range of
+* `segsEquiv`: for a reversal invariant idempotent `x ∈ TL_{n+1}`, `Φ ([n], x)` is the range of
   `x` on the functions of the finite closed paths; so its rank is `rk (cutE … x)`;
 * `tower`: for every linear presheaf `F` with `F V_0, …, F V_n` free of finite rank,
   `F [n] ≃ F V_{n+1} ⊕ K^m`. This is the fusion rule `V_i ⊗ V_1 = V_{i+1} ⊕ V_{i-1}`;
+* `free_segs_obj`: the same for the paths between two vertices `u₀` and `v`;
 * `free_elems_obj`: if the rank of `p_n` on the closed paths is `t (n+1) ≤ 1` for all `n < k`, then
   `Φ V_i` is free on `t i` generators, where `t 0 = 1`.
 
@@ -165,7 +166,7 @@ theorem pull_injective (hA : ∀ a b, A a b → A b a) :
   rwa [tr_ext] at this
 
 variable [Fintype V] [DecidableEq V] [DecidableRel A] {w : V → V → K} {δ ε : K}
-  {T : MarkovTower δ ε} (H : GraphAction T A w) (hε : δ * ε = 1) (v : V)
+  {T : MarkovTower δ ε} (H : GraphAction T A w) (hε : δ * ε = 1) (u₀ v : V)
 
 theorem act_pull (x : TLFin K δ n) (hx : revOp δ n x = op x) (u : Path A n → K) :
     act H.symm H.inv H.sum n x (pull n u) = pull n (wRepE H.symm H.inv H.sum n x u) := by
@@ -179,7 +180,7 @@ theorem act_pull (x : TLFin K δ n) (hx : revOp δ n x = op x) (u : Path A n →
 
 omit [Fintype V] [DecidableRel A] in
 theorem closed_iff_pull (hA : ∀ a b, A a b → A b a) (l : IPath A → K) :
-    Closed v (n + 1) l ↔ ∃ u : Path A n → K, cut K A n (· = v) v u = u ∧ pull n u = l := by
+    Seg u₀ v (n + 1) l ↔ ∃ u : Path A n → K, cut K A n (· = u₀) v u = u ∧ pull n u = l := by
   constructor
   · intro hl
     refine ⟨fun h => l (ext hA h), ?_, ?_⟩
@@ -199,71 +200,71 @@ theorem closed_iff_pull (hA : ∀ a b, A a b → A b a) (l : IPath A → K) :
       fun p hp => ?_⟩
     have h1 : u (tr n p) ≠ 0 := hp
     rw [← hu, mask_apply] at h1
-    by_cases h2 : Ends (· = v) v (tr n p)
+    by_cases h2 : Ends (· = u₀) v (tr n p)
     · exact h2
     · rw [if_neg h2] at h1; exact absurd rfl h1
 
-/-- **Closed functions fixed by `x` are the range of `x` on finite closed paths.** -/
-theorem elemsEquiv (x : TLFin K δ n) (hi : x * x = x) (hx : revOp δ n x = op x)
+/-- **The functions on paths fixed by `x` are the range of `x` on finite paths.** -/
+theorem segsEquiv (x : TLFin K δ n) (hi : x * x = x) (hx : revOp δ n x = op x)
     (p : (GObj.mk n : GObj T hε) ⟶ GObj.mk n) (hp : p ≫ p = p) (hpx : p = glE T hε n x) :
-    Nonempty (elems H hε v ⟨GObj.mk n, p, hp⟩ ≃ₗ[K]
-      LinearMap.range (cutE H.symm (· = v) v H.inv H.sum n x)) := by
+    Nonempty (segs H hε u₀ v ⟨GObj.mk n, p, hp⟩ ≃ₗ[K]
+      LinearMap.range (cutE H.symm (· = u₀) v H.inv H.sum n x)) := by
   subst hpx
   have hg : ∀ l, gMap H hε (glE T hε n x) l = act H.symm H.inv H.sum n x l := fun l =>
     gMap_base H hε n _ l
-  have hcu : ∀ u, cutE H.symm (· = v) v H.inv H.sum n x u = u →
-      cut K A n (· = v) v u = u ∧ wRepE H.symm H.inv H.sum n x u = u := fun u hu => by
-    have h1 : cut K A n (· = v) v u = u := by
+  have hcu : ∀ u, cutE H.symm (· = u₀) v H.inv H.sum n x u = u →
+      cut K A n (· = u₀) v u = u ∧ wRepE H.symm H.inv H.sum n x u = u := fun u hu => by
+    have h1 : cut K A n (· = u₀) v u = u := by
       conv_lhs => rw [← hu]
-      exact (LinearMap.congr_fun (cut_cutE H.symm (· = v) v H.inv H.sum x) u).trans hu
+      exact (LinearMap.congr_fun (cut_cutE H.symm (· = u₀) v H.inv H.sum x) u).trans hu
     refine ⟨h1, ?_⟩
     conv_rhs => rw [← hu]
-    show _ = wRepE H.symm H.inv H.sum n x (cut K A n (· = v) v u)
+    show _ = wRepE H.symm H.inv H.sum n x (cut K A n (· = u₀) v u)
     rw [h1]
-  have hid : ∀ y, cutE H.symm (· = v) v H.inv H.sum n x
-      (cutE H.symm (· = v) v H.inv H.sum n x y) = cutE H.symm (· = v) v H.inv H.sum n x y :=
-    fun y => LinearMap.congr_fun ((cutE_mul H.symm (· = v) v H.inv H.sum x x).symm.trans
+  have hid : ∀ y, cutE H.symm (· = u₀) v H.inv H.sum n x
+      (cutE H.symm (· = u₀) v H.inv H.sum n x y) = cutE H.symm (· = u₀) v H.inv H.sum n x y :=
+    fun y => LinearMap.congr_fun ((cutE_mul H.symm (· = u₀) v H.inv H.sum x x).symm.trans
       (by rw [hi])) y
-  let f : LinearMap.range (cutE H.symm (· = v) v H.inv H.sum n x) →ₗ[K]
-      elems H hε v ⟨GObj.mk n, glE T hε n x, hp⟩ :=
+  let f : LinearMap.range (cutE H.symm (· = u₀) v H.inv H.sum n x) →ₗ[K]
+      segs H hε u₀ v ⟨GObj.mk n, glE T hε n x, hp⟩ :=
     (pull n).restrict fun u hu => by
       obtain ⟨y, rfl⟩ := hu
       obtain ⟨h1, h2⟩ := hcu _ (hid y)
-      exact ⟨(closed_iff_pull v H.symm _).2 ⟨_, h1, rfl⟩, by
+      exact ⟨(closed_iff_pull u₀ v H.symm _).2 ⟨_, h1, rfl⟩, by
         show gMap H hε (glE T hε n x) _ = _
         rw [hg, act_pull H x hx, h2]⟩
   refine ⟨(LinearEquiv.ofBijective f ⟨fun a b h => ?_, fun l => ?_⟩).symm⟩
   · exact Subtype.ext (pull_injective H.symm (congrArg Subtype.val h))
-  · obtain ⟨u, hu, hl⟩ := (closed_iff_pull v H.symm _).1 l.2.1
+  · obtain ⟨u, hu, hl⟩ := (closed_iff_pull u₀ v H.symm _).1 l.2.1
     have h1 : wRepE H.symm H.inv H.sum n x u = u := pull_injective H.symm (by
       rw [← act_pull H x hx, hl, ← hg]; exact l.2.2)
     refine ⟨⟨u, u, ?_⟩, Subtype.ext hl⟩
-    show wRepE H.symm H.inv H.sum n x (cut K A n (· = v) v u) = u
+    show wRepE H.symm H.inv H.sum n x (cut K A n (· = u₀) v u) = u
     rw [hu, h1]
 
-/-- The closed functions over `[n]` are the functions of the finite closed paths. -/
-theorem elemsInclEquiv (n : ℕ) : Nonempty (elems H hε v ((inclG T hε).obj (GObj.mk n)) ≃ₗ[K]
-    ({h : Path A n // Ends (· = v) v h} → K)) := by
-  obtain ⟨e⟩ := elemsEquiv H hε v (1 : TLFin K δ n) (one_mul 1) (by rw [map_one, op_one])
+/-- The functions over `[n]` are the functions of the finite paths. -/
+theorem segsInclEquiv (n : ℕ) : Nonempty (segs H hε u₀ v ((inclG T hε).obj (GObj.mk n)) ≃ₗ[K]
+    ({h : Path A n // Ends (· = u₀) v h} → K)) := by
+  obtain ⟨e⟩ := segsEquiv H hε u₀ v (1 : TLFin K δ n) (one_mul 1) (by rw [map_one, op_one])
     (𝟙 (GObj.mk n)) (Category.id_comp _) (glE_one n).symm
-  have hc : ∀ u : Path A n → K, cutE H.symm (· = v) v H.inv H.sum n 1 u =
-      cut K A n (· = v) v u := fun u => by
+  have hc : ∀ u : Path A n → K, cutE H.symm (· = u₀) v H.inv H.sum n 1 u =
+      cut K A n (· = u₀) v u := fun u => by
     show wRepE H.symm H.inv H.sum n 1 _ = _
     rw [map_one]; rfl
-  let f : LinearMap.range (cutE H.symm (· = v) v H.inv H.sum n 1) →ₗ[K]
-      ({h : Path A n // Ends (· = v) v h} → K) :=
+  let f : LinearMap.range (cutE H.symm (· = u₀) v H.inv H.sum n 1) →ₗ[K]
+      ({h : Path A n // Ends (· = u₀) v h} → K) :=
     { toFun := fun u h => u.1 h.1, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
   refine ⟨e ≪≫ₗ LinearEquiv.ofBijective f ⟨?_, fun y => ?_⟩⟩
   · rintro ⟨_, a, rfl⟩ ⟨_, b, rfl⟩ h
     apply Subtype.ext; funext q
-    show cutE H.symm (· = v) v H.inv H.sum n 1 a q = cutE H.symm (· = v) v H.inv H.sum n 1 b q
-    by_cases hq : Ends (· = v) v q
+    show cutE H.symm (· = u₀) v H.inv H.sum n 1 a q = cutE H.symm (· = u₀) v H.inv H.sum n 1 b q
+    by_cases hq : Ends (· = u₀) v q
     · exact congrFun h ⟨q, hq⟩
     · rw [hc, hc, mask_apply, mask_apply, if_neg hq, if_neg hq]
-  · let u : Path A n → K := fun q => if hq : Ends (· = v) v q then y ⟨q, hq⟩ else 0
+  · let u : Path A n → K := fun q => if hq : Ends (· = u₀) v q then y ⟨q, hq⟩ else 0
     refine ⟨⟨_, u, rfl⟩, ?_⟩
     funext q
-    show cutE H.symm (· = v) v H.inv H.sum n 1 u q.1 = y q
+    show cutE H.symm (· = u₀) v H.inv H.sum n 1 u q.1 = y q
     rw [hc, mask_apply, if_pos q.2]
     exact dif_pos q.2
 
@@ -320,25 +321,56 @@ theorem elems_unit : Nonempty (elems H hε v (𝟙_ (TLMonObj T hε)) ≃ₗ[K] 
 
 variable {k : ℕ} (hU : ∀ j ≤ k, IsUnit (qint δ (j + 1)))
 
-/-- **The closed functions over `V_i` form a free module**, of rank `t i ≤ 1` when that is the rank
-of the Jones–Wenzl projector on the finite closed paths. -/
-theorem free_elems_obj (t : ℕ → ℕ) (ht0 : t 0 = 1) (ht : ∀ i ≤ k, t i ≤ 1)
-    (hr : ∀ n < k, rk (cutE H.symm (· = v) v H.inv H.sum n (jw δ n)) = fun _ => t (n + 1)) :
-    ∀ i (hi : i ≤ k), Nonempty (elems H hε v (obj T hε hU i (by omega)) ≃ₗ[K] (Fin (t i) → K)) := by
+/-- There are no elements over the unit object when the two end vertices differ. -/
+theorem segs_unit_eq_zero (h : u₀ ≠ v) (l : segs H hε u₀ v (𝟙_ (TLMonObj T hε))) : l = 0 := by
+  have h1 : l.1 = ε • cup K A 0 (cap H.symm w 0 l.1) := by
+    conv_lhs => rw [← l.2.2]
+    refine (gMap_base H hε 1 (vacQ (T := T)) l.1).trans ?_
+    rw [vacQ, actQ_coe, vacTL, act_smul, gen_of_lt (by omega), act_e, ring_inverse_eq hε]; rfl
+  have h2 := closed_cap (w := w) H.symm (i := 0) (n := 0) le_rfl l.2.1
+  have h3 : cap H.symm w 0 l.1 = 0 := funext fun p => by
+    by_contra hp
+    exact h ((h2.2 p hp).1.symm.trans (h2.2 p hp).2)
+  exact Subtype.ext (h1.trans (by rw [h3, map_zero, smul_zero]; rfl))
+
+/-- **The functions over `V_i` on the paths from `u₀` to `v` form a free module**, of rank
+`t i ≤ 1` when that is the rank of the Jones–Wenzl projector on the finite paths. The
+hypotheses are needed only up to a bound `m`. -/
+theorem free_segs_obj {m : ℕ} (hm : m ≤ k) (t : ℕ → ℕ) (ht0 : t 0 = if u₀ = v then 1 else 0)
+    (ht : ∀ i ≤ m, t i ≤ 1)
+    (hr : ∀ n < m, rk (cutE H.symm (· = u₀) v H.inv H.sum n (jw δ n)) = fun _ => t (n + 1)) :
+    ∀ i (hi : i ≤ m), Nonempty (segs H hε u₀ v (obj T hε hU i (by omega)) ≃ₗ[K]
+      (Fin (t i) → K)) := by
   intro i
   induction i using Nat.strong_induction_on with
   | _ i ih =>
   intro hi
   rcases i with _ | n
-  · rw [ht0]; exact elems_unit H hε v
-  · obtain ⟨m, ⟨e⟩⟩ := tower (hε := hε) hU n (by omega) (pathLin H hε v)
+  · by_cases h : u₀ = v
+    · subst h
+      rw [ht0, if_pos rfl]
+      exact elems_unit H hε _
+    · rw [ht0, if_neg h]
+      exact ⟨{ toFun := fun _ => 0
+               map_add' := fun _ _ => (add_zero _).symm
+               map_smul' := fun _ _ => (smul_zero _).symm
+               invFun := fun _ => 0
+               left_inv := fun l => (segs_unit_eq_zero H hε u₀ v h l).symm
+               right_inv := fun _ => Subsingleton.elim _ _ }⟩
+  · obtain ⟨m, ⟨e⟩⟩ := tower (hε := hε) hU n (by omega) (segLin H hε u₀ v)
       fun l hl => ⟨t l, ih l (by omega) (by omega)⟩
-    obtain ⟨e1⟩ := elemsInclEquiv H hε v n
-    obtain ⟨e2⟩ := elemsEquiv H hε v (jw δ n)
+    obtain ⟨e1⟩ := segsInclEquiv H hε u₀ v n
+    obtain ⟨e2⟩ := segsEquiv H hε u₀ v (jw δ n)
       (KaroubiTLJW.jw_idem n fun j hj => hU j (by omega)) (revOp_jw n)
       (obj T hε hU (n + 1) (by omega)).p (obj T hε hU (n + 1) (by omega)).idem rfl
     exact StablyFreeCancel.nonempty_equiv_fin
-      (e.symm ≪≫ₗ (pathLin H hε v).isoEquiv (vpowIso T hε n) ≪≫ₗ e1) (ht _ hi)
+      (e.symm ≪≫ₗ (segLin H hε u₀ v).isoEquiv (vpowIso T hε n) ≪≫ₗ e1) (ht _ hi)
       ((rankAtStalk_eq_of_equiv e2).trans (hr n (by omega)))
+
+/-- The case of closed paths. -/
+theorem free_elems_obj (t : ℕ → ℕ) (ht0 : t 0 = 1) (ht : ∀ i ≤ k, t i ≤ 1)
+    (hr : ∀ n < k, rk (cutE H.symm (· = v) v H.inv H.sum n (jw δ n)) = fun _ => t (n + 1)) :
+    ∀ i (hi : i ≤ k), Nonempty (elems H hε v (obj T hε hU i (by omega)) ≃ₗ[K] (Fin (t i) → K)) :=
+  free_segs_obj H hε v v hU le_rfl t (by rw [ht0, if_pos rfl]) ht hr
 
 end QOU.HeckeTemperleyLieb.TLPathPresheaf

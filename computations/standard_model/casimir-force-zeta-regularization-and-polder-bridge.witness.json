@@ -1,0 +1,267 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T09:11:55.108005+00:00",
+  "commitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
+  "assertions": [
+    {
+      "name": "sympy_exact_zeta_casimir_boyer_pfa_thermal_and_polder_identities",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge (SymPy exact)"
+    },
+    {
+      "name": "q0_proton_pin_consistent_with_upstream_hq_witness",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "q_at(110) vs computations/standard_model/heavy-quark-unification-rg.witness.json (85 dps)"
+    },
+    {
+      "name": "casimir_inverse_quartic_16x_doubling_law_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge.casimir_em_doubling_and_energy_pressure_relation"
+    },
+    {
+      "name": "finite_T_lifshitz_enhancement_lowT_SB_match_and_zeta3_classical_limit",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge.casimir_thermal_low_T_enhancement_and_classical_limit"
+    },
+    {
+      "name": "casimir_polder_hydrogen_1863_over_16pi_and_retardation_crossover",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge.casimir_polder_retarded_and_hydrogen_polarizability"
+    },
+    {
+      "name": "flint_arb_115dps_ball_identities_and_cross_engine_agreement",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "python-flint 115-dps arb balls vs mpmath 110-dps across Casimir, Matsubara sum, PFA & Casimir-Polder"
+    },
+    {
+      "name": "qou_euler_maclaurin_b4_slab_substrate_bridge_matches_to_1e_minus_80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 finite-slab Euler-Maclaurin B_4=-1/30 bulk UV cancellation)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 71,
+  "computation": "casimir-force-zeta-regularization-and-polder-bridge",
+  "scriptFile": "casimir_force_zeta_regularization_and_polder_probe.py",
+  "scriptHash": "1655229d58fd",
+  "scriptCommitSha": "04bd4f0ab92db10c3f30885bdea79262c0a8b3e7",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/casimir_force_zeta_regularization_and_polder_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/casimir_force_zeta_regularization_and_polder_probe.py"
+  },
+  "description": "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge: exact parallel-plate EM Casimir force (-pi^2 hbar c / 240 d^4), Boyer repulsive 7/8 mixed-BC ratio, PFA sphere-plate force, exact T=300 K Lifshitz Matsubara sum & zeta(3) classical limit, and Casimir-Polder 1/R^7 retarded potential with hydrogen alpha_H = 9/2 a_0^3.",
+  "auditOnly": "docs/audits/2026-12-24-wave23-casimir-force-zeta-regularization-and-casimir-polder.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_precision_scope": {
+      "q0_anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_upstream_agreement_diff": "1.38257e-85",
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+      "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+      "f29_wave2_substrate_max_rel_err": "1.6632656e-111",
+      "upstream_witness_sources": {
+        "quantum_metrology": "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json",
+        "hq": "computations/standard_model/heavy-quark-unification-rg.witness.json"
+      }
+    },
+    "sympy_exact": {
+      "bernoulli_B4_and_zeta_neg3_exact": true,
+      "casimir_em_boyer_and_pfa_exact": true,
+      "brown_maclay_low_T_identity_exact": true,
+      "casimir_polder_hydrogen_1863_over_16pi_exact": true,
+      "all_symbolic_identities_zero_residual": true
+    },
+    "si2019_and_qou_metrology_inputs_85dps": {
+      "hbar_c_J_m": "0.00000000000000000000000003161526773496689987889730141580228614665266341839388401463233503385958332342209255351",
+      "alpha_inv_formC": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "a_0_m": "0.00000000005291772105316990975356399360070311511366875672261124276694519163381994867253038420020",
+      "lambda_T_300K_um": "1.214821468549378275733742470403299956593348923859819225610798488289590091353475708964",
+      "zeta_3": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186"
+    },
+    "parallel_plate_casimir_and_lifshitz_300K_85dps": {
+      "lowT_SB_asymptotic_diff_at_0p5um": "7.42866e-21",
+      "separations": [
+        {
+          "d_um": "0.5",
+          "xi_300K_85dps": "0.4115831115472888398585839505338369762248771824911377656571839577782666277568334755008",
+          "E_Cas_EM_J_per_m2_85dps": "-0.000000003467002061984974592144116243476146141649131125391995738522765393597026222049056510438",
+          "P_Cas_EM_T0_mPa_85dps": "-20.80201237190984755286469746085687684989478675235197443113659236158215733229433906263",
+          "P_Cas_scalar_T0_mPa_85dps": "-10.40100618595492377643234873042843842494739337617598721556829618079107866614716953131",
+          "P_Boyer_repulsive_T0_mPa_85dps": "18.20176082542111660875661027824976724365793840830797762724451831638438766575754667980",
+          "thermal_enhancement_ratio_300K_85dps": "1.000098199536710882888272742136249133070147642800881659605331397522648631122942246978",
+          "P_Cas_EM_300K_mPa_85dps": "-20.80405511988742315396504809741492914959654160558869664605063866196462138421132873178",
+          "P_classical_zeta3_300K_mPa_85dps": "-3.169638163103035811143990097522469547312724453036839852004869191353079643764336542535",
+          "ratio_P300K_over_Pcl_85dps": "6.563542603083916496205488336260034318683644944463372594284621208550081152394195589021",
+          "mp_vs_flint_rel_diff": "3.09304e-107"
+        },
+        {
+          "d_um": "1.0",
+          "xi_300K_85dps": "0.8231662230945776797171679010676739524497543649822755313143679155565332555136669510016",
+          "E_Cas_EM_J_per_m2_85dps": "-0.0000000004333752577481218240180145304345182677061413906739994673153456741996282777561320638047",
+          "P_Cas_EM_T0_mPa_85dps": "-1.300125773244365472054043591303554803118424172021998401946037022598884833268396191414",
+          "P_Cas_scalar_T0_mPa_85dps": "-0.6500628866221827360270217956517774015592120860109992009730185112994424166341980957070",
+          "P_Boyer_repulsive_T0_mPa_85dps": "1.137610051588819788047288142390610452728621150519248601702782394774024229109846667487",
+          "thermal_enhancement_ratio_300K_85dps": "1.001571192201758403998623779929112333429942609599628304980565776533718002240730137266",
+          "P_Cas_EM_300K_mPa_85dps": "-1.302168520720592134136070948612375411761644074413321946582907518995516830332622612695",
+          "P_classical_zeta3_300K_mPa_85dps": "-0.3962047703878794763929987621903086934140905566296049815006086489191349554705420678169",
+          "ratio_P300K_over_Pcl_85dps": "3.286604851945082753680434061192880861397899732754801051976308733239593360483319781663",
+          "mp_vs_flint_rel_diff": "1.87173e-107"
+        },
+        {
+          "d_um": "2.0",
+          "xi_300K_85dps": "1.646332446189155359434335802135347904899508729964551062628735831113066511027333902003",
+          "E_Cas_EM_J_per_m2_85dps": "-0.00000000005417190721851522800225181630431478346326767383424993341441820927495353471951650797559",
+          "P_Cas_EM_T0_mPa_85dps": "-0.08125786082777284200337772445647217519490151075137490012162731391243030207927476196338",
+          "P_Cas_scalar_T0_mPa_85dps": "-0.04062893041388642100168886222823608759745075537568745006081365695621515103963738098169",
+          "P_Boyer_repulsive_T0_mPa_85dps": "0.07110062822430123675295550889941315329553882190745303760642389967337651431936541671796",
+          "thermal_enhancement_ratio_300K_85dps": "1.025014829218901350403636716662630195587251264533146211061331235278575253680551399246",
+          "P_Cas_EM_300K_mPa_85dps": "-0.08329051233907283356304648441158721679764879594619635293050443278898519927037905859560",
+          "P_classical_zeta3_300K_mPa_85dps": "-0.04952559629848493454912484527378858667676131957870062268757608111489186943381775847712",
+          "ratio_P300K_over_Pcl_85dps": "1.681766976354827263439621754880028393669900531095650942844382062191211334217298225288",
+          "mp_vs_flint_rel_diff": "1.377e-107"
+        },
+        {
+          "d_um": "3.0",
+          "xi_300K_85dps": "2.469498669283733039151503703203021857349263094946826593943103746669599766541000853005",
+          "E_Cas_EM_J_per_m2_85dps": "-0.00000000001605093547215266014881535297905623213726449595088886915982761756294919547244933569647",
+          "P_Cas_EM_T0_mPa_85dps": "-0.01605093547215266014881535297905623213726449595088886915982761756294919547244933569647",
+          "P_Cas_scalar_T0_mPa_85dps": "-0.008025467736076330074407676489528116068632247975444434579913808781474597736224667848235",
+          "P_Boyer_repulsive_T0_mPa_85dps": "0.01404456853813357763021343385667420312010643395702776051484916536758054603839316873441",
+          "thermal_enhancement_ratio_300K_85dps": "1.117110064770221757533465840365310399071983182729105533905816029057413726834829393248",
+          "P_Cas_EM_300K_mPa_85dps": "-0.01793066156491910812603104074296182987989531954599784873186932624595511723776281596556",
+          "P_classical_zeta3_300K_mPa_85dps": "-0.01467425075510664727381476897001143308941076135665203635187439440441240575816822473396",
+          "ratio_P300K_over_Pcl_85dps": "1.221913259092920169204963360717422196954350277846467898726422852495127684124968200878",
+          "mp_vs_flint_rel_diff": "5.83649e-109"
+        },
+        {
+          "d_um": "5.0",
+          "xi_300K_85dps": "4.115831115472888398585839505338369762248771824911377656571839577782666277568334755008",
+          "E_Cas_EM_J_per_m2_85dps": "-0.000000000003467002061984974592144116243476146141649131125391995738522765393597026222049056510438",
+          "P_Cas_EM_T0_mPa_85dps": "-0.002080201237190984755286469746085687684989478675235197443113659236158215733229433906263",
+          "P_Cas_scalar_T0_mPa_85dps": "-0.001040100618595492377643234873042843842494739337617598721556829618079107866614716953131",
+          "P_Boyer_repulsive_T0_mPa_85dps": "0.001820176082542111660875661027824976724365793840830797762724451831638438766575754667980",
+          "thermal_enhancement_ratio_300K_85dps": "1.552831042133444584567276290904982929590594278769237935568175558074413502812714111624",
+          "P_Cas_EM_300K_mPa_85dps": "-0.003230201054994557600470888955704917048460312662143509918702160394612635105910625580647",
+          "P_classical_zeta3_300K_mPa_85dps": "-0.003169638163103035811143990097522469547312724453036839852004869191353079643764336542535",
+          "ratio_P300K_over_Pcl_85dps": "1.019107194189077873011128773893401897915700975001760338500478380653811849812204477203",
+          "mp_vs_flint_rel_diff": "7.34466e-108"
+        },
+        {
+          "d_um": "10.0",
+          "xi_300K_85dps": "8.231662230945776797171679010676739524497543649822755313143679155565332555136669510016",
+          "E_Cas_EM_J_per_m2_85dps": "-0.0000000000004333752577481218240180145304345182677061413906739994673153456741996282777561320638047",
+          "P_Cas_EM_T0_mPa_85dps": "-0.0001300125773244365472054043591303554803118424172021998401946037022598884833268396191414",
+          "P_Cas_scalar_T0_mPa_85dps": "-0.00006500628866221827360270217956517774015592120860109992009730185112994424166341980957070",
+          "P_Boyer_repulsive_T0_mPa_85dps": "0.0001137610051588819788047288142390610452728621150519248601702782394774024229109846667487",
+          "thermal_enhancement_ratio_300K_85dps": "3.047489090818282662041372154275260009249666851162513785238764042769643850739441684727",
+          "P_Cas_EM_300K_mPa_85dps": "-0.0003962119110653888058776394493923179138787485411328111561743231725704059227460819079704",
+          "P_classical_zeta3_300K_mPa_85dps": "-0.0003962047703878794763929987621903086934140905566296049815006086489191349554705420678169",
+          "ratio_P300K_over_Pcl_85dps": "1.000018022694432323092326946762633644189064234703692888002607904305782950364769159773",
+          "mp_vs_flint_rel_diff": "1.0479e-109"
+        }
+      ]
+    },
+    "pfa_sphere_plate_benchmarks_85dps": {
+      "Lamoreaux_1997_R11p3cm_d1um_F_nN": "-0.3076964068735326774583010131045747241813054156063910831299228168794477500235773371186",
+      "Mohideen_Roy_1998_R98um_d0p1um_F_pN": "-266.8517510938601981496769848163568404404241657471356296171012040193440663921290180320"
+    },
+    "casimir_polder_hydrogen_85dps": {
+      "alpha_H_m3_exact_9_over_2_a0_cubed": "6.668312002210723242840400480986215320597033355853919946045166302482921839986178270274e-31",
+      "R_retardation_crossover_a0": "781.5006592681293430968949318271097365360415302131241095822873904032164243310185317526",
+      "R_retardation_crossover_nm": "41.35523389001925229555196354110658089252063623208390213428753716436896565240095321017",
+      "distances": [
+        {
+          "R_nm": "10",
+          "V_CP_HH_eV_85dps": "-0.00000000001605965701141454643262512735016593819391769598825520124140065627568143186533912812581",
+          "V_London_HH_eV_85dps": "-0.000000000003883343291957638618821622870543630004246374342793658544858575414560263363782969447432",
+          "ratio_VCP_over_VLondon_85dps": "4.135523389001925229555196354110658089252063623208390213428753716436896565240095321018"
+        },
+        {
+          "R_nm": "50",
+          "V_CP_HH_eV_85dps": "-0.0000000000000002055636097461061943376016300821240088821465086496665758899284003287223278763408400103",
+          "V_London_HH_eV_85dps": "-0.0000000000000002485339706852888716045838637147923202717679579387941468709488265318568552821100446356",
+          "ratio_VCP_over_VLondon_85dps": "0.8271046778003850459110392708221316178504127246416780426857507432873793130480190642036"
+        },
+        {
+          "R_nm": "100",
+          "V_CP_HH_eV_85dps": "-0.000000000000000001605965701141454643262512735016593819391769598825520124140065627568143186533912812581",
+          "V_London_HH_eV_85dps": "-0.000000000000000003883343291957638618821622870543630004246374342793658544858575414560263363782969447432",
+          "ratio_VCP_over_VLondon_85dps": "0.4135523389001925229555196354110658089252063623208390213428753716436896565240095321018"
+        }
+      ]
+    },
+    "cross_engine_precision_summary": {
+      "max_mp_vs_flint_rel_diff": "3.09304e-107",
+      "max_flint_rel_radius": "1.43925e-110"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental Casimir measurements (Lamoreaux 1997, Mohideen-Roy 1998, Bressi et al. 2002) strictly isolated for post-hoc context; NEVER asserted against.",
+      "Bressi_2002_parallel_plate_K_Cas_N_m2_um4_ideal": "-1.300e-3",
+      "Bressi_2002_measured_K_Cas_N_m2_um4": {
+        "val": "-1.22e-3",
+        "unc": "0.18e-3"
+      },
+      "Lamoreaux_1997_agreement_pct": "5",
+      "Mohideen_Roy_1998_agreement_pct": "1"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

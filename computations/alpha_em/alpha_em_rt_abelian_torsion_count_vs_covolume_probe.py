@@ -147,7 +147,10 @@ def main() -> int:
                      computed=1.0 if shape_dependent else 0.0, expected=1.0, tolerance=0.5,
                      source="Vol(J)=√det G varies with lattice shape while b₁=d fixed => RS torsion is a covolume "
                             "(1/Area category, data-excluded), not the bare count b₁; abelian RT route does not give 1/(π b₁)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "abelian Reidemeister/Ray-Singer torsion vs covolume scaling on flat torus; no q0 dependence",
+    })
     print("\n  RESULT: abelian RT/RS torsion = covolume (1/Area category) ⇒ abelian route PRUNED;")
     print("          reciprocal-count 1/b₁ survives only via the nonabelian S-matrix (Front 2).")
     return 0

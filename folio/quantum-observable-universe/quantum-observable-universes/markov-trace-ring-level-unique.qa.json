@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9ba08c10eb8",
+          "ts": "695912e9936a",
+          "lean": "c05549628e72",
+          "lean_statement": "25165abfd4d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:28:08.903Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Item 1 = span_eq_top (Lean Hecke n is paper H_{n+1}; Lean ∀n≥0 is paper n≥1); item 2 = markov_trace_unique with the same hypotheses (τ(1) on H_1=R, trace, tower, positive Markov with common z); item 3 = markov_trace_ring_level_unique with z = q^3·dinv, (1+q²)dinv=1 and target normalizedOcneanuTrace, which is the tr_M of thm:markov-trace-ring-level. Lean items 1-2 are more general (no q·qi=1 needed). Narrative proof of the decomposition (σ² case and braid case) and the reduction τ(ι(b)σι(c)) = zτ(cb) checked by hand. Axioms: standard only, no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:28:08.903Z"
+}

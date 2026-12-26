@@ -91,6 +91,21 @@
         "reviewed_at": "2026-12-18T14:40:45.158822Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "lean-direct exit 0 on QOU/Core/PhotonDiscussionChecks.lean; hbar_mul axioms [propext, Quot.sound]. Statement 'for units q,q' of a commutative ring, ħ_{qq'} = ħ_q + ħ_q' - ħ_q ħ_q'' = hbar_mul exactly (1-(qq')^-1 with Units). Identity at q=1 is immediate; the logarithm remark is the standard formal-group logarithm -log(1-s) of s+t-st and follows from 1-ħ_q=q^-1 as the inline proof says. Inline proof gives the one-line mechanism 1-(qq')^-1 = 1-(1-ħ_q)(1-ħ_q')."
+      },
+      {
+        "field_hash": {
+          "md": "2a4e042da914",
+          "ts": "52881f0d8184"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

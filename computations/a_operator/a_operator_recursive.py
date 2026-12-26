@@ -318,7 +318,8 @@ def _self_test() -> int:
     cross-checked against the direct character `young_seminormal.chi_young`.
     Self-contained (no Rust wheel) — the A-operator builds in the Young basis."""
     from young_seminormal import chi_young
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     q = aoa.q0_mp(50)
     q_str = mp.nstr(q, 50)
     h = q - 1 / q

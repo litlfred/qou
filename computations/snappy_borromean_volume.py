@@ -218,7 +218,7 @@ def main():
                     computed=1 if snappy_canonical_agreement else 0,
                     expected=1, tolerance=0,
                     source="SnapPy value (when available) agrees with 8·G")
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'independent', 'q0AnchorReason': 'hyperbolic volume verification of Borromean rings via SnapPy and Catalan constant; no physical q0 pin'})}")
 
 
 if __name__ == "__main__":

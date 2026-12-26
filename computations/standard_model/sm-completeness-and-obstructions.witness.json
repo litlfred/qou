@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T12:01:16.700305+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-25T12:01:25.581442+00:00",
+  "commitSha": "8d653fde24e57c4d90cb9c6cafa464e5fecc15f1",
   "assertions": [
     {
       "name": "even_exterior_k5_weyl_count_16",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 2281,
   "computation": "sm-completeness-and-obstructions",
   "scriptFile": "sm_completeness_and_obstructions_probe.py",
   "scriptHash": "42dcd0efae3e",
-  "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+  "scriptCommitSha": "4319e9a73d022aaa35fb8091b0d7c1f88568b5d1",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -146,8 +146,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

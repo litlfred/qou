@@ -80,11 +80,10 @@ noncomputable def decidableEq : DecidableEq K :=
 
 open NumberField NumberField.InfinitePlace
 
-/-- The two numbers are the numbers of real and of complex places of the field of fractions. -/
-theorem counts_eq : let _ := field R K; let _ := numberField R K;
+/-- The two numbers are the numbers of real and of complex places, for every number field structure
+on the ring. -/
+theorem counts_eq_places {K : Type*} (i : Field K) (_ : NumberField K) :
     realCount K = nrRealPlaces K ∧ pairCount K = nrComplexPlaces K := by
-  let _ := field R K
-  have := numberField R K
   have h (φ : K →+* ℂ) : φ ∈ realHoms K ↔ ComplexEmbedding.IsReal φ :=
     ComplexEmbedding.isReal_iff.symm
   have h₁ := card_real_embeddings K
@@ -95,5 +94,10 @@ theorem counts_eq : let _ := field R K; let _ := numberField R K;
   · have h₂ : (realHoms K)ᶜ.ncard = 2 * nrComplexPlaces K :=
       (Nat.card_congr (Equiv.subtypeEquivRight fun φ => not_congr (h φ))).trans h₃
     rw [pairCount, h₂, Nat.mul_div_cancel_left _ two_pos]
+
+/-- The two numbers are the numbers of real and of complex places of the field of fractions. -/
+theorem counts_eq : let _ := field R K; let _ := numberField R K;
+    realCount K = nrRealPlaces K ∧ pairCount K = nrComplexPlaces K :=
+  counts_eq_places (field R K) (numberField R K)
 
 end ComplexHoms

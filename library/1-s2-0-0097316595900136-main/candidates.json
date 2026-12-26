@@ -121,15 +121,18 @@
    "block_id": "thm-sec-000-03",
    "block_iri": "library/1-s2-0-0097316595900136-main/blocks/thm-sec-000-03",
    "claim_id": "1-s2-0-0097316595900136-main#theorem:3.5",
-   "lean_status": "unformalized",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/MixedTensor/Frobenius.lean:chi_std_eq_tableaux",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/MixedTensor/Frobenius.lean:frobenius",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/MixedTensor/Frobenius.lean:frobenius_laurent",
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:eq_sum_tableaux",
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:prod_power_eq_sum",
     "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:linearIndependent_ratSchur"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Proved here over every commutative ring: the product of the functions p_k for a sequence of integers is the sum over broken rim hook tableaux, the rational Schur functions are linearly independent, and so every family of coefficients that satisfies the Frobenius formula (2.6) is given by the tableaux (eq_sum_tableaux). Missing: the formula (2.6) for the irreducible characters of H^r_{m,n}(q), which the source takes from its reference [Ha].",
-   "lean_updated": "2026-12-23 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every field of characteristic 0, for every r >= 1 (the source has r >= m+n), with t = q^2 for a unit q that is not a root of unity. The algebra is given by its generators and relations, and chi_gamma is its trace on the highest-weight vectors of weight gamma in the mixed tensor space. The Frobenius formula (2.6), which the source takes from its reference [Ha], is proved (frobenius, frobenius_laurent), with the factor [r]^h of (1.4) for h contractions. These modules are simple and pairwise not isomorphic (MixedTensor/Simple.lean). Not proved: that they are all simple modules for r >= m+n (Remark 2.7).",
+   "lean_updated": "2026-12-24 (session_01Qmmkt98nX427NkVU9bs5wJ)"
   },
   {
    "kind": "remark",
@@ -176,9 +179,14 @@
    "block_id": "thm-sec-front-matter-01",
    "block_iri": "library/1-s2-0-0097316595900136-main/blocks/thm-sec-front-matter-01",
    "claim_id": "1-s2-0-0097316595900136-main#theorem:1.4",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/MixedTensor/TraceDetermined.lean:trace_ext",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/MixedTensor/TraceDetermined.lean:trace_eq_zero"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every trace, that is every linear map with chi(xy) = chi(yx), with values in any module over any commutative ring in which t and [r] = 1 + t + ... + t^(r-1) are units; no semisimplicity and no condition on r, m, n. The algebra is the one with the generators and relations of the source. The case t = 1 is the statement for the algebra B^r_{m,n}, given by the same relations.",
+   "lean_updated": "2026-12-24 (session_01Qmmkt98nX427NkVU9bs5wJ)"
   },
   {
    "kind": "remark",

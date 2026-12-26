@@ -21,7 +21,7 @@ formal connection is an ordinary one, with residues that are operators on `A^N �
 The sum over `a, b` counts each pair twice, so the variable `h` here is half of the one in
 `d − h Σ_{a<b} Ω_ab d log(z_a − z_b)`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §3 and Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §3 and Theorem 7.1.
 
 Archimedean step: T3 `BraidedResidues.formalHalfTurn_eq` (iterated integrals along `γ_j`).
 -/

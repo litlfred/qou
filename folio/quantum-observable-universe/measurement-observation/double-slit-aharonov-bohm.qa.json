@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e86bae242c98",
+          "ts": "1807cc99c1b1",
+          "lean": "6ec1fb349506",
+          "lean_statement": "8a6b05a31a4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:00:14.887Z",
+        "reviewed_sha": "8b05df1dff675a69a470a7012120701f2c191679",
+        "evidence": "Statement items 1-3 match aharonov_bohm_statement conjuncts (transport_gauge, phase_difference_gauge_invariant, square_holonomy): same hypotheses (CommGroup G, any V, U : V→V→G, gauge g, end-equality via lastVertex), same conclusions; squareTwist matches U(0,1)=h, U(1,0)=h^-1, 1 elsewhere. Narrative proof follows the Lean route: induction on path length for covariance, cancellation of end gauges using commutativity for invariance, reduction to the untransformed phase via item 2 then direct computation for the four-cycle. Explanatory, not a Lean list. Lean sorry-free, no trivial/vacuous conjuncts.",
+        "notes": "Minor, non-blocking: (i) item 3 could say 'phase difference computed with U^g' to remove ambiguity; (ii) proof of item 3 could note both paths end at 2 by definition (Lean rfl); (iii) Reading: holonomy is exp(i(e/hbar) oint A), not oint A; identifying T1 T2^-1 with the loop holonomy uses U(y,x)=U(x,y)^-1; a loop bounding several faces needs the abelian product of face holonomies, beyond prop:twisted-plaquette-curvature. Single-face claim is correct (plaquette_flat_iff)."
+      },
+      {
+        "field_hash": {
+          "md": "540f0381075e",
+          "ts": "1807cc99c1b1",
+          "lean": "6ec1fb349506",
+          "lean_statement": "8a6b05a31a4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:01:34.818Z",
+        "reviewed_sha": "8b05df1dff675a69a470a7012120701f2c191679",
+        "evidence": "Fresh review. Statement items 1-3 match the three conjuncts of aharonov_bohm_statement exactly: CommGroup G, arbitrary V, U : V->V->G with no symmetry assumed (none stated), gauge U^g(x,y)=g(x)U(x,y)g(y)^-1, ends via lastVertex (z), item 2 hypothesis = same end (same start a built in), item 3 squareTwist = U(0,1)=h, U(1,0)=h^-1, 1 elsewhere, quantified over every gauge gs and asserting both end-equality and T1 T2^-1 = h computed with U^g. Proof follows the Lean route and explains: induction on path length with g(b)^-1 g(b) cancellation (inv_mul_cancel_left), nil case g(a)g(a)^-1=1; invariance by rewriting with item 1 and the end equation, then cancelling end gauges by commutativity (mul_comm reshuffle); four-cycle reduced to the untransformed phase by item 2 (Lean rw phase_difference_gauge_invariant) then direct computation T1=h*1, T2=1, ends equal (rfl). Reading paragraph labelled 'not part of the statement'; its claims are correct: loop-holonomy identification states the needed U(y,x)=U(x,y)^-1, continuum form exp(ie/hbar oint A), single-face claim is plaquette_flat_iff, multi-face claim justified by commutativity (discrete Stokes). No measured value (e, hbar are symbols only). Lean sorry-free, no trivial/vacuous conjunct.",
+        "notes": "Non-blocking: the multi-face product-of-face-holonomies remark in the Reading is a standard discrete-Stokes fact not formalised here; fine as a reading."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T15:01:34.818Z"
+}

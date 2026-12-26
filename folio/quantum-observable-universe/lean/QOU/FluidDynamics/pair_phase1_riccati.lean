@@ -71,7 +71,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem d2_mul_Om_invariant (Om0 d0sq r t : K) (hd : d2 d0sq r t ≠ 0) :
     d2 d0sq r t * Om Om0 d0sq r t = d0sq * Om0 := by
   unfold Om
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (Om0*d0sq) * (mul_inv_cancel₀ hd)
 
 /-- **Phase 1 is a uniform Riccati flow**: the closed form
     `Ω(t) = Ω₀ / (1 − c′·Ω₀·t)` — the exact solution of `Ω' = c′·Ω²`
@@ -95,12 +96,17 @@ theorem Om_closed_form (Om0 d0sq r t : K) (h0 : d0sq ≠ 0)
         _ = 0 := h
     · calc d0sq - r * t
           = d0sq * ((1 : K) - r / (d0sq * Om0) * Om0 * t) := by
-            field_simp
+            simp only [div_eq_mul_inv, mul_inv]
+            linear_combination (r * t * (Om0 * Om0⁻¹)) * mul_inv_cancel₀ h0
+              + (r * t) * mul_inv_cancel₀ hOm
         _ = 0 := h'
   unfold Om d2 cPrime at *
   by_cases hOm : Om0 = 0
   · simp [hOm]
-  · field_simp
+  · rw [div_eq_div_iff hd hOm0ne]
+    simp only [div_eq_mul_inv, mul_inv]
+    linear_combination (-(Om0 * r * t * (Om0 * Om0⁻¹))) * mul_inv_cancel₀ h0
+      - (Om0 * r * t) * mul_inv_cancel₀ hOm
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Derivative-free uniformity of `c′`**: the reciprocal enstrophy
@@ -112,8 +118,8 @@ theorem one_div_Om_sub (Om0 d0sq r t s : K) (h0 : d0sq ≠ 0)
     1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + s)
       = cPrime Om0 d0sq r * s := by
   unfold Om d2 cPrime
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `Ω` is positive on the pre-collision interval. -/
 theorem Om_pos (Om0 d0sq r t : K) (hOm0 : 0 < Om0) (h0 : 0 < d0sq)
@@ -149,7 +155,7 @@ theorem discrete_riccati_lower (Om0 d0sq r t δ : K) (hOm0 : 0 < Om0)
     unfold d2; nlinarith
   have hd1 : 0 < d2 d0sq r t := lt_of_lt_of_le hd2 hstep
   have hO1 : 0 < Om Om0 d0sq r t := Om_pos _ _ _ _ hOm0 h0 hd1
-  -- `hO2` is consumed implicitly by the `field_simp` in `h1` below (it
+  -- `hO2` is consumed implicitly in `h1` below (it
   -- clears the `1/Ω(t+δ)` denominator); removing it leaves `h1` unprovable
   have hO2 : 0 < Om Om0 d0sq r (t + δ) := Om_pos _ _ _ _ hOm0 h0 hd2
   have hmono : Om Om0 d0sq r t ≤ Om Om0 d0sq r (t + δ) :=
@@ -162,7 +168,15 @@ theorem discrete_riccati_lower (Om0 d0sq r t δ : K) (hOm0 : 0 < Om0)
     have h1 : (1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + δ))
         * (Om Om0 d0sq r t * Om Om0 d0sq r (t + δ))
         = Om Om0 d0sq r (t + δ) - Om Om0 d0sq r t := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination ((Om Om0 d0sq r (t + δ))^2*(Om Om0 d0sq r t)*(Om Om0 d0sq r (t
+          + δ))⁻¹*(Om Om0 d0sq r t)⁻¹ + (Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r (t + δ))⁻¹ - (Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹ + (Om Om0 d0sq r (t
+          + δ)) - (Om Om0 d0sq r t)) * (mul_inv_cancel₀ hO1.ne')
+          + (-(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹*((Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹ - (Om Om0 d0sq r (t + δ))
+          + (Om Om0 d0sq r t))) * (mul_inv_cancel₀ hO2.ne')
     calc Om Om0 d0sq r (t + δ) - Om Om0 d0sq r t
         = (1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + δ))
             * (Om Om0 d0sq r t * Om Om0 d0sq r (t + δ)) := h1.symm
@@ -197,10 +211,12 @@ theorem Om_hits_every_level (Om0 d0sq r M : K) (hOm0 : 0 < Om0)
       _ = d0sq / r := mul_one _
   · unfold Om d2
     have hd : d0sq - r * (d0sq / r * (1 - Om0 / M)) = d0sq * Om0 / M := by
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (d0sq*(Om0*M⁻¹ - r*M*r⁻¹*M⁻¹ + r*r⁻¹ - 1)) * (mul_inv_cancel₀ hr.ne')
+          + (d0sq*r*r⁻¹*(r*r⁻¹ - 1)) * (mul_inv_cancel₀ hMpos.ne')
     rw [hd]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (M) * (mul_inv_cancel₀ hOm0.ne') + (Om0*M*Om0⁻¹) * (mul_inv_cancel₀ h0.ne')
 
 /-!
 ## Γ-robustness of the overlap race (the lock-uniformity caveat)
@@ -213,13 +229,14 @@ stretching and reach `d = 0` before the overlap cutoff engages?
 **No — in the two-regime model the race is `Γ(t)`-free.**  Reparametrize
 time by the consumed circulation `τ` with `dτ = Γ(t)·dt/π` (monotone for
 any positive circulation history).  Then phase 1 reads `d(d²)/dτ = −1`
-and `dV₁/dτ = V₁/(2d²)`, so `W := V₁²` satisfies `dW/dτ = W/d²` — the
-*same* closed form as `Ω` above: `W(τ) = W₀·d₀²/(d₀² − τ)` (take
-`Om W₀ d₀² 1 τ` with rate `r = 1`), and `W·d²` is an exact invariant.
+and the squared core radius `V₁`, stretched at the Townsend rate `2α` with
+`α = Γ/(2πd²)`, satisfies `dV₁/dτ = V₁/d²` — the *same* closed form as `Ω`
+above: `V₁(τ) = V₁₀·d₀²/(d₀² − τ)` (take `Om V₁₀ d₀² 1 τ` with rate
+`r = 1`), and `V₁·d²` is an exact invariant.
 `Γ` has been eliminated: every positive circulation history traverses
 the same phase-plane curve, only at a different speed.  The overlap
-condition `V₁ ≥ d²` (`W ≥ (d²)²`) therefore engages exactly when
-`(d²)³ ≤ W₀·d₀²`, i.e. at separation `d² = (V₁₀·d₀)^{2/3} > 0` —
+condition `V₁ ≥ d²` therefore engages exactly when
+`(d²)² ≤ V₁₀·d₀²`, i.e. at separation `d² = (V₁₀·d₀²)^{1/2} > 0` —
 strictly before collision, for **any** `Γ(t) > 0`.
 
 `overlap_at_small_separation` below is the algebraic content (the
@@ -230,16 +247,16 @@ the model-to-PDE uniformity question remains the named open item.
 -/
 
 /-- **The overlap race is won before collision, `Γ`-free**: along the
-    `τ`-parametrized phase-1 flow (`W(τ) = Om W₀ d₀² 1 τ`, `d²(τ) =
-    d₀² − τ = x`), overlap `W ≥ x²` holds as soon as `x³ ≤ W₀·d₀²`.
-    Since `W₀·d₀² > 0`, such `x > 0` exist: the cutoff engages at
+    `τ`-parametrized phase-1 flow (`V₁(τ) = Om V₁₀ d₀² 1 τ`, `d²(τ) =
+    d₀² − τ = x`), overlap `V₁ ≥ x` holds as soon as `x² ≤ V₁₀·d₀²`.
+    Since `V₁₀·d₀² > 0`, such `x > 0` exist: the cutoff engages at
     positive separation for every positive circulation history. -/
-theorem overlap_at_small_separation (W0 d0sq x : K) (hx : 0 < x) (hcube : x ^ 3 ≤ W0 * d0sq) :
-    x ^ 2 ≤ Om W0 d0sq 1 (d0sq - x) := by
+theorem overlap_at_small_separation (V0 d0sq x : K) (hx : 0 < x) (hsq : x ^ 2 ≤ V0 * d0sq) :
+    x ≤ Om V0 d0sq 1 (d0sq - x) := by
   have hd2 : d2 d0sq 1 (d0sq - x) = x := by unfold d2; ring
   unfold Om
   rw [hd2, le_div_iff₀ hx]
-  calc x ^ 2 * x = x ^ 3 := by ring
-    _ ≤ W0 * d0sq := hcube
+  calc x * x = x ^ 2 := by ring
+    _ ≤ V0 * d0sq := hsq
 
 end QOU.FluidDynamics.PairPhase1

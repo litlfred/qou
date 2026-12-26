@@ -14,7 +14,7 @@ braiding `P_j R_{j,j+1}` of `U_q(𝔤𝔩_{n+1})`, times `(−q)^{d_j}`, with `d
 
 Base ring: any commutative ring in which `q − q⁻¹` and the quantum integers are units.
 
--- Ref: [toledanolaredo2002] Theorem 6.5.
+-- Ref: [toledano-laredo2000] Theorem 6.5.
 -/
 
 set_option autoImplicit false
@@ -143,7 +143,12 @@ theorem colL_mslot (mon : Num n N D) {j j' : Fin (m + 1)} (h : j ≠ j') (α : F
     exact if_congr (and_iff_right h1) rfl rfl
   · rw [if_neg h1, if_neg fun h => h1 h.1]
 
-/-- **The quantum Weyl group element is the R-matrix braiding** of two adjacent columns, times `(−q)^d`. -/
+/-- **The quantum Weyl group element is the R-matrix braiding** of two adjacent columns, times `(−q)^d`.
+
+Here `K` only has to be larger than the degrees, and the R-matrix is that of `U_q(𝔤𝔩_{n+1})`. The R-matrix of `U_q(𝔰𝔩_{n+1})`, which the source uses, is
+`q^{−d d'/(n+1)}` times this one on columns of degrees `d`, `d'`.
+
+Cited result: arxiv-math-0009181v3#theorem:6.5 -/
 theorem colL_weylOp (hsi : s * si = 1) (hu' : IsUnit (s ^ 2 - si ^ 2)) (hu : ∀ r, IsUnit (qintOf (s ^ 2) (si ^ 2) (r + 1)))
     (mon : Num n (k + 1) D) (j : Fin m) {K : ℕ} {M : Exps m n} (hM : ∀ c, ∑ l, M c l ≤ k + 1)
     (hK : ∑ l, M j.castSucc l + ∑ l, M j.succ l < K) :

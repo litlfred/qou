@@ -14,6 +14,7 @@ export default proposition({
     "rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
   ],
   cites: [
+    "weinberg1977-quark-masses",
     "gellmannoakesrenner1968",
     "kaplan-manohar1986",
     "leutwyler1996-ratios",

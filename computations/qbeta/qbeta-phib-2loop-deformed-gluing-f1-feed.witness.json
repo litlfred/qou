@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T10:45:22.286451+00:00",
-  "commitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
+  "computedAt": "2026-12-25T13:21:58.673151+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "f1_feed_scoped_and_deformed_coupling_refuted",
@@ -14,15 +14,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 114,
+  "durationMs": 78,
   "computation": "qbeta-phib-2loop-deformed-gluing-f1-feed",
   "scriptFile": "qbeta_phib_2loop_deformed_gluing_and_f1_feed.py",
-  "scriptHash": "eb12c4cd5c7f",
-  "scriptCommitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
+  "scriptHash": "e7fb2970fc27",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
-    "compute_dps": 60,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": 0,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {

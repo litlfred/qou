@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T22:21:35.825491+00:00",
-  "commitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
+  "computedAt": "2026-12-24T12:06:23.838197+00:00",
+  "commitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "assertions": [
     {
       "name": "n2_deuteron_within_2pct",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 1163,
   "computation": "binding-manybody-series",
   "scriptFile": "binding_manybody_series.py",
-  "scriptHash": "3bc1d035f8d2",
-  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
+  "scriptHash": "5d502708ef60",
+  "scriptCommitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,7 +37,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -64,5 +65,7 @@
       "ame_MeV": "28.2956624",
       "rel_err": "0.0586668"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "m_e*Vol(6_2) and 2*m_e*A*Vol(L6a4) depend only on m_e and hyperbolic knot volumes; no q0 dependence"
 }

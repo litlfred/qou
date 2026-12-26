@@ -1,0 +1,441 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T09:32:59.528850+00:00",
+  "commitSha": "887d1a17095146354704c88c92b336d3557e13d8",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_identities_zero_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "exact",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge (SymPy exact ring check)"
+    },
+    {
+      "name": "top_phase_space_goldstone_split_exact",
+      "computed": "0.8792096284162643168933052836428471964939292637906994085059889366618406187274473901855",
+      "expected": "0.8792096284162643168933052836428471964939292637906994085059889366618406187274473901855",
+      "passed": true,
+      "tolerance": "1e-84",
+      "unit": "dimensionless",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.top_phase_space_goldstone_split"
+    },
+    {
+      "name": "top_phase_space_ceiling_identity_exact",
+      "computed": "0.1207903715837356831066947163571528035060707362093005914940110633381593812725526098145",
+      "expected": "0.1207903715837356831066947163571528035060707362093005914940110633381593812725526098145",
+      "passed": true,
+      "tolerance": "1e-84",
+      "unit": "dimensionless",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.top_phase_space_ceiling_identity"
+    },
+    {
+      "name": "helicity_fractions_sum_one_and_goldstone_dominance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.goldstone_dominance_iff_threshold"
+    },
+    {
+      "name": "born_helicity_F0_matches_wave31_19040_exact",
+      "computed": "0.6973882375526260187770171773197371562562345032454779889639150301578730785619026849324",
+      "expected": "0.6973882375526260187770171773197371562562345032454779889639150301578730785619026849324",
+      "passed": true,
+      "tolerance": "1e-82",
+      "unit": "dimensionless",
+      "source": "Cross-witness lock vs top-helicity-and-w-boson-decays-bridge (#19040)"
+    },
+    {
+      "name": "born_width_vev_vs_GF_exact_equivalence",
+      "computed": "1.478913253439793121339427771566932799735670021263235311328655405028345149694464856858",
+      "expected": "1.478913253439793121339427771566932799735670021263235311328655405028345149694464856859",
+      "passed": true,
+      "tolerance": "1e-84",
+      "unit": "GeV",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.born_width_gf_vev_equivalence_cleared"
+    },
+    {
+      "name": "finite_mb_strictly_reduces_born_width",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.finite_mb_strictly_reduces_kallen"
+    },
+    {
+      "name": "exact_finite_MW_JK_matches_wave31_FGKM_dG_tot_exact",
+      "computed": "-0.08578160711517498100321718717173039285643223470126683143714846540349342001971233641702",
+      "expected": "-0.08578160711517498100321718717173039285643223470126683143714846540349342001971233641703",
+      "passed": true,
+      "tolerance": "1e-82",
+      "unit": "dimensionless",
+      "source": "Exact equivalence: QOUSubstrateElectroweakContinuumBridge f_JK(y) == FGKM (2001) Eq.14 (#19040)"
+    },
+    {
+      "name": "nlo_qcd_finite_MW_softening_sandwich_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.nlo_qcd_finite_mw_softening_sandwich"
+    },
+    {
+      "name": "ckm_row3_unitarity_all_6_qou_arms_exact",
+      "computed": "9.25181883011582759664551678352e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "unit": "dimensionless",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.ckm_row3_rb_top_identity"
+    },
+    {
+      "name": "ckm_row3_rb_top_exceeds_99p8_pct_all_6_qou_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.ckm_row3_rb_strict_floor"
+    },
+    {
+      "name": "no_toponium_gt_5x_hadronization_separation_250MeV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.no_toponium_factor_k_separation"
+    },
+    {
+      "name": "fadin_khoze_toponium_2S_1S_washout_certified_both_scales",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "boolean",
+      "source": "TopWidthGoldstoneEquivalenceAndNoToponiumBridge.fadin_khoze_toponium_washout_iff"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_115dps_crosscheck",
+      "computed": "4.776097789e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "GeV",
+      "source": "Independent 115-dps mpmath cross-check (`with mp.workdps(115):`)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 208,
+  "computation": "top-width-goldstone-equivalence-and-no-toponium-bridge",
+  "scriptFile": "top_width_goldstone_equivalence_and_no_toponium_probe.py",
+  "scriptHash": "05882f3ffa79",
+  "scriptCommitSha": "887d1a17095146354704c88c92b336d3557e13d8",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/top_width_goldstone_equivalence_and_no_toponium_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/top_width_goldstone_equivalence_and_no_toponium_probe.py"
+  },
+  "description": "Gap #9 Wave-23: 115/85-dps flint.arb + mpmath zero-fit certification of top-quark total width Gamma_t (LO + exact finite-M_W NLO QCD via QOU EW continuum bridge + BCST/GLZ NNLO QCD + QOU 2L pole m_b + Denner-Sack NLO EW + off-shell W), exact Goldstone-equivalence longitudinal dominance (F_0 = 0.6974 > 1/2), 99.83% third-row CKM completeness R_b^top = |V_tb|^2 across all 6 QOU CKM arms, and ultra-short tau_t = 4.96e-25 s (< tau_had / 5.3) No-Toponium & Fadin-Khoze 2S-1S Coulombic washout theorem.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "upstream_qou_zero_fit_inputs_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "v_weak_sigma_neg1_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "G_F_GeV_inv2_85dps": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "M_W_2L_GeV_85dps": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "m_t_pole_GeV_85dps": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_b_pole_2L_QOU_GeV_85dps": "4.678241223360000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_MZ_QOU_85dps": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_mt_4L_85dps": "0.1076067440517503710006139635931649406254282559217498668554563998058457880126419638750",
+      "y_MW2_over_mt2_85dps": "0.2169607588373889223261226662427327361414052567832893935527188835192002987265626832952",
+      "z_b_QOU_mb2_over_mt2_85dps": "0.0007353919209299555492486296228060140676733586564026596087535739614744967215167347225362",
+      "V_tb_ref_arm_ribbon_framed_85dps": "0.9991897775922807599649802496106105401820936470300282243836064605988571685326508213917",
+      "hbar_GeV_s_85dps": "6.582119569509065698073512182441931335286383473873662311954073040104240546144046827352e-25"
+    },
+    "sympy_stage_t2_checks": {
+      "top_phase_space_goldstone_split_resid": "0",
+      "top_phase_space_ceiling_identity_resid": "0",
+      "top_phase_space_diff_identity_resid": "0",
+      "kallen_poly_expansion_around_zero_resid": "0"
+    },
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar3_Top_Goldstone_Helicity"
+      ]
+    },
+    "goldstone_equivalence_and_phase_space_85dps": {
+      "P_y_total_85dps": "0.8792096284162643168933052836428471964939292637906994085059889366618406187274473901855",
+      "P_y_longitudinal_goldstone_85dps": "0.6131504532005177907063322684870482405223875517675878552282008744342231516537790128027",
+      "P_y_transverse_left_85dps": "0.2660591752157465261869730151557989559715417120231115532777880622276174670736683773828",
+      "ceiling_defect_1_minus_P_y_85dps": "0.1207903715837356831066947163571528035060707362093005914940110633381593812725526098145",
+      "ceiling_suppression_pct": "12.0790",
+      "F0_born_85dps": "0.6973882375526260187770171773197371562562345032454779889639150301578730785619026849324",
+      "FL_born_85dps": "0.3026117624473739812229828226802628437437654967545220110360849698421269214380973150676",
+      "F0_over_FL_born": "2.304564",
+      "goldstone_threshold_2MW2_over_mt2": "0.4339215",
+      "F0_nlo_FGKM_from_19040": "0.6898573",
+      "F0_nlo_pull_sigma_vs_ATLAS_CMS": "-0.22448",
+      "P_yz_QOU_mb_85dps": "0.8769009761311162476170004075095374224279515312333654684760417220946255531775925378989",
+      "P_yz_PDG_mb_85dps": "0.8767995135055358954111329608347491552475085333022758604647245483448786216895897007870",
+      "finite_mb_QOU_shift_pct": "-0.262583"
+    },
+    "top_width_multi_order_ladder_85dps": {
+      "Gamma_t_pure_Goldstone_ceiling_GeV_85dps": "1.682094014488655492121146371992137124242735838900599281086222651489102643856440033495",
+      "Gamma_t_Born_mb0_GeV_85dps": "1.478913253439793121339427771566932799735670021263235311328655405028345149694464856859",
+      "Gamma_t_Born_mb_QOU_GeV_85dps": "1.475029883249409997287562388450481074153130732988365715002248129344312894415935744247",
+      "Gamma_t_Born_mb_PDG_GeV_85dps": "1.474859213574226983296826190099682226493618389449718370508715457578087378756332753138",
+      "f_JK_asymptotic_y0_85dps": "4.079736267392905745889660666584100756875799604827193750942232917480029881612803495335",
+      "f_JK_exact_finite_y_85dps": "3.756607484516338998769097444094843685251696004005675562317141574326417376845352232022",
+      "delta_QCD_1L_asymptotic_pct": "-9.31602",
+      "delta_QCD_1L_exact_finite_y_pct": "-8.57816",
+      "delta_QCD_2L_BCST_pct": "-1.58608",
+      "Gamma_t_NLO_JK_asymptotic_mb0_GeV_85dps": "1.341137387532560533950073500971447569870681228060002024159553927387811195173390191751",
+      "Gamma_t_NLO_JK_exact_mb0_GeV_85dps": "1.352049697775795583773051366720224546245778612866307595865728861901906711437979232074",
+      "Gamma_t_NLO_JK_exact_mb_QOU_GeV_85dps": "1.348499449321366687135941183739326537136748104731924589194289528034247263366069581477",
+      "Gamma_t_NNLO_QCD_mb_QOU_GeV_85dps": "1.325104227771472960012100764438721303604699634330979175117662859539435788503189583825",
+      "Gamma_t_NNLO_QCD_NLO_EW_onshell_GeV_85dps": "1.347365978798033705740304057281291821505258588187739625259639595579698309750043168833",
+      "Gamma_t_NNLO_QCD_NLO_EW_offshell_GeV_85dps": "1.326616542724543986671903374799159927454077605929648435030641145807770955779892504033",
+      "Gamma_t_NNLO_EW_offshell_GeV_short": "1.326617",
+      "cross_check_born_mb0_vs_lgm2_diff": "2.95974e-6",
+      "pull_sigma_vs_PDG2024": "-0.62256",
+      "pull_sigma_vs_CMS": "-0.30349",
+      "rel_diff_pct_vs_SM_NNLO_EW_ref": "-0.081604"
+    },
+    "top_width_by_qou_alpha_s_arm": {
+      "selected": "none",
+      "arms": [
+        {
+          "arm_id": "QOU_upward_N52_alpha_s_MZ",
+          "alpha_s_MZ": "0.117950",
+          "alpha_s_mt_nf5_4L": "0.1076067",
+          "delta_QCD_1L_pct": "-8.57816",
+          "delta_QCD_2L_pct": "-1.58608",
+          "Gamma_t_NNLO_EW_offshell_GeV_85dps": "1.326616542724543987380348660535601675513087434179027542257146213420167427919177223199",
+          "Gamma_t_NNLO_EW_offshell_GeV_short": "1.326617",
+          "tau_t_s_short": "4.96158e-25",
+          "pull_sigma_vs_CMS": "-0.30349"
+        },
+        {
+          "arm_id": "QOU_typeB_mid_alpha_s_MZ",
+          "alpha_s_MZ": "0.117702",
+          "alpha_s_mt_nf5_4L": "0.1074013",
+          "delta_QCD_1L_pct": "-8.56178",
+          "delta_QCD_2L_pct": "-1.58003",
+          "Gamma_t_NNLO_EW_offshell_GeV_85dps": "1.326947743258104441729905411687114528544174723868007757921271374265380975367629776823",
+          "Gamma_t_NNLO_EW_offshell_GeV_short": "1.326948",
+          "tau_t_s_short": "4.96035e-25",
+          "pull_sigma_vs_CMS": "-0.30048"
+        },
+        {
+          "arm_id": "QOU_cks_comparison_alpha_s_MZ",
+          "alpha_s_MZ": "0.117070",
+          "alpha_s_mt_nf5_4L": "0.1068769",
+          "delta_QCD_1L_pct": "-8.51998",
+          "delta_QCD_2L_pct": "-1.56464",
+          "Gamma_t_NNLO_EW_offshell_GeV_85dps": "1.327792303028185820476332488422124758681170058211076924615547249465689473686031742038",
+          "Gamma_t_NNLO_EW_offshell_GeV_short": "1.327792",
+          "tau_t_s_short": "4.95719e-25",
+          "pull_sigma_vs_CMS": "-0.29280"
+        }
+      ]
+    },
+    "ckm_row3_rb_top_all_6_qou_arms": {
+      "selected": "none",
+      "arms": [
+        {
+          "arm_id": "stage2_wave14_jm_h5_unframed",
+          "V_td_short": "0.007779137",
+          "V_ts_short": "0.03949791",
+          "V_tb_85dps": "0.9991893714338695519568356441322572864230109645236892932020135808497215816456855642221",
+          "V_tb_short": "0.99918937",
+          "BR_t_to_dW": "6.05150e-5",
+          "BR_t_to_sW": "0.00156009",
+          "Rb_top_85dps": "0.9983793999864113306198476409370053021788012879727088731138493517056610312626333165828",
+          "Rb_top_pct": "99.8379",
+          "row3_unitarity_defect": "5.8054e-86",
+          "Gamma_t_to_bW_GeV_short": "1.326615",
+          "Rb_top_pull_sigma_vs_CMS": "-0.48814"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_framed_ad",
+          "V_td_short": "0.008159371",
+          "V_ts_short": "0.03941082",
+          "V_tb_85dps": "0.9991897775922807599649802496106105401820936470300282243836064605988571685326508213917",
+          "V_tb_short": "0.99918978",
+          "BR_t_to_dW": "6.65753e-5",
+          "BR_t_to_sW": "0.00155321",
+          "Rb_top_85dps": "0.9983802116449114902923947854603551162067419936615582981818975261879299378493198441471",
+          "Rb_top_pct": "99.8380",
+          "row3_unitarity_defect": "8.3513e-86",
+          "Gamma_t_to_bW_GeV_short": "1.326617",
+          "Rb_top_pull_sigma_vs_CMS": "-0.48812"
+        },
+        {
+          "arm_id": "stage3_wave15_asym_iwahori_ad",
+          "V_td_short": "0.008149217",
+          "V_ts_short": "0.03941320",
+          "V_tb_85dps": "0.9991897665621855841061387449612813913094737088621450412659236115667047333343838390281",
+          "V_tb_short": "0.99918977",
+          "BR_t_to_dW": "6.64097e-5",
+          "BR_t_to_sW": "0.00155340",
+          "Rb_top_85dps": "0.9983801896025949207792248144595532655387704433874915995121211082611729249322090924394",
+          "Rb_top_pct": "99.8380",
+          "row3_unitarity_defect": "9.2518e-86",
+          "Gamma_t_to_bW_GeV_short": "1.326617",
+          "Rb_top_pull_sigma_vs_CMS": "-0.48812"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_down_sector",
+          "V_td_short": "0.008213389",
+          "V_ts_short": "0.04003346",
+          "V_tb_85dps": "0.9991645823329653894031924498896861346137540525780390807064980131208728479345084231108",
+          "V_tb_short": "0.99916458",
+          "BR_t_to_dW": "6.74598e-5",
+          "BR_t_to_sW": "0.00160268",
+          "Rb_top_85dps": "0.9983298625886091723578819778595879686064234522370819113455589238659694587384962589032",
+          "Rb_top_pct": "99.8330",
+          "row3_unitarity_defect": "9.0546e-86",
+          "Gamma_t_to_bW_GeV_short": "1.326550",
+          "Rb_top_pull_sigma_vs_CMS": "-0.48969"
+        },
+        {
+          "arm_id": "stage3_wave15_ribbon_down_and_cu",
+          "V_td_short": "0.008595937",
+          "V_ts_short": "0.04151885",
+          "V_tb_85dps": "0.9991007431311437531564799250201905363775879680170944648353878992453665369415205740093",
+          "V_tb_short": "0.99910074",
+          "BR_t_to_dW": "7.38901e-5",
+          "BR_t_to_sW": "0.00172381",
+          "Rb_top_85dps": "0.9982022949252036914540940606964810480899320771530829076998154497982376695829847111614",
+          "Rb_top_pct": "99.8202",
+          "row3_unitarity_defect": "4.1761e-88",
+          "Gamma_t_to_bW_GeV_short": "1.326380",
+          "Rb_top_pull_sigma_vs_CMS": "-0.49368"
+        },
+        {
+          "arm_id": "stage3_wave15_p7_chiral_non_n40",
+          "V_td_short": "0.008158287",
+          "V_ts_short": "0.03941108",
+          "V_tb_85dps": "0.9991897764138289651180025064391243230867937425466595802278931274967648770088855816889",
+          "V_tb_short": "0.99918978",
+          "BR_t_to_dW": "6.65576e-5",
+          "BR_t_to_sW": "0.00155323",
+          "Rb_top_85dps": "0.9983802092899175180883918883233313152706320361313794076578671279946349512035587707495",
+          "Rb_top_pct": "99.8380",
+          "row3_unitarity_defect": "3.1276e-86",
+          "Gamma_t_to_bW_GeV_short": "1.326617",
+          "Rb_top_pull_sigma_vs_CMS": "-0.48812"
+        }
+      ]
+    },
+    "no_toponium_and_fadin_khoze_washout_85dps": {
+      "tau_t_Born_s_short": "4.45065e-25",
+      "tau_t_NNLO_EW_offshell_s_85dps": "4.961584118339887066449326387989819686962100796009105857766350590967688982919545442897e-25",
+      "tau_t_NNLO_EW_offshell_ys": "0.496158",
+      "hadronization_scale_sweep": {
+        "Lambda_QCD_210MeV_MSbar_nf5": {
+          "Lambda_QCD_GeV": "0.21000",
+          "tau_had_s_85dps": "3.134342652147174141939767705924729207279230225654124910454320495287733593401927060644e-24",
+          "tau_had_s_short": "3.13434e-24",
+          "Gamma_t_over_Lambda_QCD": "6.31722",
+          "tau_had_over_tau_t": "6.31722",
+          "beats_hadronization_by_gt_4x": true
+        },
+        "Lambda_QCD_250MeV_canonical": {
+          "Lambda_QCD_GeV": "0.25000",
+          "tau_had_s_85dps": "2.632847827803626279229404872976772534114553389549464924781629216041696218457618730941e-24",
+          "tau_had_s_short": "2.63285e-24",
+          "Gamma_t_over_Lambda_QCD": "5.30647",
+          "tau_had_over_tau_t": "5.30647",
+          "beats_hadronization_by_gt_4x": true
+        },
+        "Lambda_QCD_300MeV_upper": {
+          "Lambda_QCD_GeV": "0.30000",
+          "tau_had_s_85dps": "2.194039856503021899357837394147310445095461157957887437318024346701413515381348942451e-24",
+          "tau_had_s_short": "2.19404e-24",
+          "Gamma_t_over_Lambda_QCD": "4.42206",
+          "tau_had_over_tau_t": "4.42206",
+          "beats_hadronization_by_gt_4x": true
+        }
+      },
+      "fadin_khoze_coulombic_toponium": {
+        "C_F": "4/3",
+        "Gamma_ttbar_2Gamma_t_GeV": "2.65323",
+        "at_alpha_s_mt": {
+          "alpha_s": "0.107607",
+          "E_1S_binding_GeV": "0.887809",
+          "Delta_E_2S_1S_GeV": "0.665857",
+          "washout_ratio_2Gamma_t_over_dE21": "3.98469"
+        },
+        "at_self_consistent_bohr_scale": {
+          "mu_B_GeV": "18.0127",
+          "alpha_s_mu_B_4L": "0.156627",
+          "E_1S_binding_GeV": "1.88092",
+          "Delta_E_2S_1S_GeV": "1.41069",
+          "washout_ratio_2Gamma_t_over_dE21": "1.88080"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "source": "PDG 2024 (Phys. Rev. D 110, 030001); CMS direct Gamma_t (Phys. Lett. B 736, 33 (2014) / EPJC 80, 658 (2020)); CMS R_b^top = |V_tb|^2 (Phys. Lett. B 736, 33 (2014)); ATLAS+CMS 8 TeV W-helicity combination (JHEP 08 (2020) 051); Jezabek & Kuhn (Nucl. Phys. B 314, 1 (1989)); Blokland, Czarnecki, Slusarczyk & Tkachov (PRD 71, 054004 (2005)); Gao, Li & Zhu (PRL 110, 042001 (2013)); Denner & Sack (Nucl. Phys. B 358, 46 (1991)); Fadin & Khoze (JETP Lett. 46, 525 (1987))",
+      "h_SI_J_s": "6.62607015e-34",
+      "e_SI_C": "1.602176634e-19",
+      "m_b_pole_PDG_GeV": "4.78",
+      "K_EW_NLO_DS1991": "1.0168",
+      "K_offshell_W_BW": "0.9846",
+      "Gamma_t_PDG2024_GeV": "1.42",
+      "Gamma_t_PDG2024_unc_hi_GeV": "0.19",
+      "Gamma_t_PDG2024_unc_lo_GeV": "0.15",
+      "Gamma_t_CMS_GeV": "1.36",
+      "Gamma_t_CMS_unc_hi_GeV": "0.14",
+      "Gamma_t_CMS_unc_lo_GeV": "0.11",
+      "Gamma_t_SM_NNLO_EW_ref_GeV": "1.3277",
+      "Rb_top_CMS_val": "1.014",
+      "Rb_top_CMS_unc": "0.032",
+      "F0_ATLAS_CMS_val": "0.693",
+      "F0_ATLAS_CMS_unc": "0.014",
+      "Lambda_QCD_nf5_MSbar_GeV": "0.210",
+      "Lambda_QCD_typ_GeV": "0.250",
+      "Lambda_QCD_upper_GeV": "0.300"
+    },
+    "precision_summary": {
+      "max_flint_arb_rad": "2.03184e-112",
+      "max_flint_vs_mpmath_diff_115dps": "4.776097789e-105",
+      "elapsed_ms": 1090
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
