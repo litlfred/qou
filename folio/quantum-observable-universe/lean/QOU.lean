@@ -3755,6 +3755,7 @@ import QOU.MassTheory.MuonElectronUnit
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonPoleFromVacuumRing
+import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
