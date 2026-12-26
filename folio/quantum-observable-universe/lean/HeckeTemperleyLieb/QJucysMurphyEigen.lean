@@ -367,6 +367,7 @@ theorem barSymJMSum_block_eigenvalue_of_pos_of_isUnit {N : ℕ} {K : Type*} [Com
   show (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam)))
       (SeminormalRep.seminormalRepOf q qi hqi hq2 (N - 1) hcard (barSymJMSum K q qi (N - 1))) = _
   rw [SeminormalRep.seminormalRepOf_barSymJMSum q qi hqi hq2 (N - 1) hcard, map_smul, map_one]
+  rfl
 /-! ## Field forms
 
 Over a field the ring statements above specialise at `qi = q⁻¹`, where `rzpow` is `zpow` and
@@ -550,7 +551,8 @@ theorem seminormalRep_qJMInv (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.Generi
     seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := by
   have h := seminormalRepOf_qJMInv q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
-  simpa only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
+  simp only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] at h
+  exact h
 
 
 
@@ -566,7 +568,8 @@ theorem seminormalRep_barSymJMSum (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.G
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   have h := seminormalRepOf_barSymJMSum q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
+  simp only [GenericParameter.rzpow_eq_zpow] at h
+  exact h
 
 end SeminormalRep
 
@@ -599,6 +602,7 @@ theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} (q : K) (hq0 : q ≠ 0) (h
       (SeminormalRep.seminormalRep q hq0 hq2 (N - 1) hcard (barSymJMSum K q q⁻¹ (N - 1))) = _
   rw [SeminormalRep.seminormalRep_barSymJMSum q hq0 hq2 (N - 1) hcard, map_smul, map_one,
     cellContentCoshSum]
+  rfl
 
 
 

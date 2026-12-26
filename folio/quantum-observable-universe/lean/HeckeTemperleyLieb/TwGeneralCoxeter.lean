@@ -194,7 +194,7 @@ theorem Rs_quadratic (i : B) :
       Module.algebraMap_end_apply, LinearMap.smul_apply, LinearMap.id_apply,
       Module.End.one_apply]
     module
-  rw [e, h, sub_self]
+  rw [e]; exact sub_eq_zero_of_eq h
 
 /-- The regular representation `H(W, q) → End_R (W →₀ R)`, `T_i ↦ Rs i`, given `RsBraid`. -/
 noncomputable def regRep (hb : RsBraid cs q) : H (M := M) q →ₐ[R] Module.End R (W →₀ R) :=

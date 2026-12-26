@@ -392,7 +392,9 @@ theorem isReflection_swap {n : ℕ} {a b : Fin (n + 1)} (hab : a ≠ b) :
       rw [hsimp]
       have hinv : ((permCoxeterSystem n).simple i)⁻¹ = (permCoxeterSystem n).simple i :=
         CoxeterSystem.inv_simple _ i
-      simpa [hinv, mul_assoc] using hiref.conj ((permCoxeterSystem n).simple i)
+      have hc := hiref.conj ((permCoxeterSystem n).simple i)
+      rw [hinv] at hc
+      simpa [mul_assoc, i] using hc
 
 /-- Auxiliary pair involution matching inversions of `Equiv.swap a b * w` with
 `(invSet w).erase (x₁, x₂)` when `x₁ < x₂`. -/
@@ -443,7 +445,6 @@ theorem invCount_swap_mul_add_one {m : ℕ} (w : Perm (Fin m)) {x₁ x₂ : Fin 
   have hcard_eq : (invSet w').card = ((invSet w).erase (x₁, x₂)).card := by
     refine Finset.card_bij (fun p _ => swapInvPair x₁ x₂ p) ?_ ?_ ?_
     · rintro ⟨p₁, p₂⟩ hp
-      dsimp only
       rw [mem_invSet] at hp
       obtain ⟨hp12, hinv⟩ := hp
       rw [Finset.mem_erase, mem_invSet]
@@ -664,10 +665,10 @@ theorem length_and_leftReflStep_swapLabels {μ : YoungDiagram} {n : ℕ}
     let z₀ : Fin (nOf μ) := e.symm z
     have hz0_1 : x₁₀ < z₀ := by
       show (x₁₀ : ℕ) < (e.symm z : ℕ)
-      simpa [e, x₁, z₀] using hz1
+      simpa [e, x₁, z₀, Fin.lt_def] using hz1
     have hz0_2 : z₀ < x₂₀ := by
       show (e.symm z : ℕ) < (x₂₀ : ℕ)
-      simpa [e, x₂, z₀] using hz2
+      simpa [e, x₂, z₀, Fin.lt_def] using hz2
     have hwz : w z = e (dOf t z₀) := rfl
     rw [hwz] at h1 h2
     have hc1 : a < dOf t z₀ := by

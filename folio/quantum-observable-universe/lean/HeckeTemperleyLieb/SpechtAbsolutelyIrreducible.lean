@@ -118,7 +118,7 @@ theorem endo_polytabloid_smul {μ : YoungDiagram} (t : Tableau μ)
           = Θ ((Equiv.Perm.sign (π : Perm (Fin (nOf μ))) : ℤ) •
               spechtRep (k := k) μ (π : Perm (Fin (nOf μ))) y) := by
       intro π
-      rw [map_zsmul, hΘeq]
+      rw [← hΘeq]; exact (map_zsmul Θ _ _).symm
     rw [Finset.sum_congr rfl (fun π _ => hterm π), ← map_sum, hsum, map_nsmul]
   -- but `κ_t` lands in the line `k·e_t` for every input.
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp

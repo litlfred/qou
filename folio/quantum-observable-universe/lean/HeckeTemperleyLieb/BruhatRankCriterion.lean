@@ -128,6 +128,7 @@ theorem rk_mul_swap_of_ne (u : Perm (Fin (n + 1))) (j : Fin n) (i m : ℕ)
       · simp [Nat.not_lt.mpr (by omega : i ≤ (j:ℕ)), Nat.not_lt.mpr (by omega : i ≤ (j:ℕ)+1)]
       · simp [(by omega : (j:ℕ) < i), (by omega : (j:ℕ) + 1 < i)]
     simp only [Equiv.swap_apply_left, Fin.coe_castSucc, Fin.val_succ, e]
+    try congr 1
   · by_cases hyb : y = j.succ
     · subst hyb
       have e : ((j : ℕ) < i) = ((j : ℕ) + 1 < i) := by
@@ -135,6 +136,7 @@ theorem rk_mul_swap_of_ne (u : Perm (Fin (n + 1))) (j : Fin n) (i m : ℕ)
         · simp [Nat.not_lt.mpr (by omega : i ≤ (j:ℕ)), Nat.not_lt.mpr (by omega : i ≤ (j:ℕ)+1)]
         · simp [(by omega : (j:ℕ) < i), (by omega : (j:ℕ) + 1 < i)]
       simp only [Equiv.swap_apply_right, Fin.coe_castSucc, Fin.val_succ, e]
+      try congr 1
     · simp [Equiv.swap_apply_of_ne_of_ne hya hyb]
 
 /-- **At the cut `i = j + 1`**, right multiplication by `s_j` replaces the value at
