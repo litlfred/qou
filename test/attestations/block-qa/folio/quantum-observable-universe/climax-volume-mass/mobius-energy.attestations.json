@@ -154,6 +154,38 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "e60512be09c7",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "b6b57dc3c59e",
+          "ts": "4de795687494",
+          "lean": "a17e62a4ffdd",
+          "lean_statement": "dcaf80641c1d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Core conditional limit matches; statement overclaims Mobius invariance of E_cat (proof says it is not used) and 'every const realised' (a different declaration).",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
         "reviewed_at": "2026-07-08T00:35:07.000Z",
@@ -216,38 +248,6 @@
       },
       {
         "field_hash": {
-          "md": "e60512be09c7",
-          "ts": "4de795687494"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
-        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
-        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
-      },
-      {
-        "field_hash": {
-          "md": "b6b57dc3c59e",
-          "ts": "4de795687494",
-          "lean": "a17e62a4ffdd",
-          "lean_statement": "dcaf80641c1d"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "fresh-referee-2026-12-25",
-          "version": "v1"
-        },
-        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
-        "evidence": "Core conditional limit matches; statement overclaims Mobius invariance of E_cat (proof says it is not used) and 'every const realised' (a different declaration).",
-        "notes": "Fresh independent referee read, 2026-12-25."
-      },
-      {
-        "field_hash": {
           "md": "b6b57dc3c59e",
           "ts": "4de795687494"
         },
@@ -260,6 +260,21 @@
         "reviewed_at": "2026-12-26T08:06:20.672077Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Lean QOU.BraidsAndKnots.mobius_energy (lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58) compiles, axioms [propext, Classical.choice, Quot.sound]; hypotheses hlim/hFH/hR+hRconst/hN match (L)/kernel lemma/(R)/(N) and conclusion lim = E/4 + c with one c, matching the boxed limit and the proof. Disagreement: mobius-energy.md paragraph 'The additive constant is not determined...' asserts that shifting E_cat preserves 'the Mobius invariance of E_cat' (never established; the proof says invariance at q != 1 is not used) and that every real const is realised / no single value holds (only QOU.MassTheory classicalLimitConst_surjective / no_universal_classicalLimitConst, not the lean.ref). Unproved trailing claim inside the statement -> standing rule case (3): move that paragraph to a remark (or drop 'both the Mobius invariance of E_cat and')."
+      },
+      {
+        "field_hash": {
+          "md": "bd5949f962cf",
+          "ts": "f6f82930717a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.501063Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Lean folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58 mobius_energy recompiled (exit 0), axioms [propext, Classical.choice, Quot.sound]. Hypotheses hFH/hR+hRconst/hN/hlim = kernel reductions/(R)/(N)/(L) of mobius-energy.md:25-31; conclusion lim E_cat = E/4 + c with one c = md:35-41. The r4 fail paragraph (Moebius invariance of E_cat; every real const) is removed from the statement and moved, without the invariance clause, to rem:mobius-energy-additive-constant. Proof explains the three integrand comparisons and the use of (L). Note: proof md:60-65 still derives Moebius invariance of the limit from FHW invariance of E plus the constant c being curve-independent; this is a correct corollary of the stated limit (c independent of rho is hRconst), not a statement claim."
       }
     ],
     "proof-rater-strategy-clarity": [
