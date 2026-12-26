@@ -1599,7 +1599,7 @@
    "field-class": 4
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 14
+   "field-class": 12
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
    "field-class": 6
@@ -1617,7 +1617,7 @@
    "field-class": 3
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
-   "field-class": 6
+   "field-class": 4
   },
   "QOU/StandardModel/PhotonJet.lean": {
    "field-class": 1
