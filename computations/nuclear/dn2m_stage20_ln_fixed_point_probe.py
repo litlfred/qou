@@ -123,7 +123,10 @@ OUT_DPS = 85
 LN_FP = os.environ.get("DN2M_LN_FP", "") == "1"
 LN_MW = int(os.environ.get("DN2M_LN_MW", "10"))
 LN_CAP = 20000
-LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}")
+# Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile uses the quantiles of the
+# smoothed doublet-counting function as the LN reference spectrum and renormalises G on it.
+LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "")
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -477,6 +480,19 @@ def main() -> int:
     ln_cap_hits: list[tuple[str, int]] = []
     ln_last_resid: dict[int, mp.mpf] = {}
     ln_steps: dict[int, int] = {}
+    q_lvls: list = []
+    if LN_REF_Q:
+        # e_j with N(e_j) = j + 1/2, N(e) = sum_k (1 + erf((e - eps_k)/hw_ref_ln))/2 (same Gaussian as g_tilde)
+        e_lo_q = min(eps_sph_all) - mp.mpf(40) * hw_ref_ln
+        e_hi_q = max(eps_sph_all) + mp.mpf(40) * hw_ref_ln
+        for j_q in range(len(eps_sph_all)):
+            tgt_q = mp.mpf(j_q) + half
+            q_v = mp.findroot(
+                lambda e_: mp.fsum(half * (one + mp.erf((e_ - e_v) / hw_ref_ln)) for e_v in eps_sph_all) - tgt_q,
+                (e_lo_q, e_hi_q), solver="anderson", tol=mp.mpf(10) ** (-80),
+            )
+            q_lvls.append(q_v)
+            e_lo_q = q_v
     for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = LN_MW
@@ -500,6 +516,10 @@ def main() -> int:
 
         # Uniform Strutinsky ladder LN reference gap at spacing d_tilde:
         eps_unif = [(mp.mpf(i_w - n_occ_win) + half) * d_tilde for i_w in range(k_win)]
+        if LN_REF_Q:
+            lam_q = half * (q_lvls[jf - 1] + q_lvls[jf])
+            eps_unif = [q_lvls[lo_idx + i_w] - lam_q for i_w in range(k_win)]
+            g_pair_ref = one / (half * mp.fsum(one / mp.sqrt(x_q ** 2 + delta_bar_ref ** 2) for x_q in eps_unif))
         dc_u = delta_bar_ref
         l2_u = g_pair_ref / eight
         v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
@@ -1236,7 +1256,8 @@ def main() -> int:
         resid_sets[key] = sd["ln_resid_max"]
         c1bp_set_arm[key] = sd.get("ln_arm", {"fp": False, "mw": 10})
         if LN_ARM != "p10":
-            assert c1bp_set_arm[key] == {"fp": LN_FP, "mw": LN_MW}, (key, c1bp_set_arm[key])
+            want_arm = {"fp": LN_FP, "mw": LN_MW, **({"ref": "quantile"} if LN_REF_Q else {})}
+            assert c1bp_set_arm[key] == want_arm, (key, c1bp_set_arm[key])
         bound_sets[key] = sd["eig_bound_max"]
     a_min_s = min(z + n for z, n in s_set)
     hw176 = hw_bm_pref * (mp.mpf(a_min_s) ** (-one / three))
