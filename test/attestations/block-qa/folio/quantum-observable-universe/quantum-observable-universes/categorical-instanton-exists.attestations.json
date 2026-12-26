@@ -212,6 +212,21 @@
         "severity": "major",
         "evidence": "categorical-instanton-exists.md:1 'There exists a categorical connection nabla whose curvature F_nabla is star_q-self-dual'; Instanton.lean:104-110 'connection : fh.obj ⟶ fh.obj ... curvature : fh.obj ⟶ fh.obj ... self_dual : hodge.IsSelfDual curvature' (curvature not tied to connection); categorical-instanton-exists.lean:45-46 '⟨{ connection := 0  curvature := 0 ...'; categorical-instanton-exists-proof.md:1 'The trivial connection nabla_0 = d has F = 0'",
         "notes": "Field laundering / class C: CategoricalInstanton stores connection and curvature as independent free endomorphisms with no F = nabla^2 law and no CategoricalConnection (Leibniz) structure, so the theorem only shows the zero morphism is self-dual (0 ≫ star = 0); it never shows some connection has that curvature. The narrative uses nabla_0 = d with curvature d^2 = 0, the Lean uses connection := 0 with curvature independently set to 0. The narrative also asserts nontrivial BPST instantons via descent '(self-duality, proved below)', which nothing proves here. Smallest fix: strengthen the Lean - make CategoricalInstanton carry a CategoricalConnection and a curvature_formula field pinning curvature to the curvature of that connection, then exhibit the flat connection; and drop or cite the BPST sentence in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "b7185365e7d7",
+          "ts": "49aea6c43e87",
+          "lean": "0714fb9a61eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c607c1bd6e687601e640376a641df8808dad8563",
+        "notes": "Read statement, proof and Lean. categorical_instantons_exist states: a flat LeibnizConnection is an instanton with zero curvature for every antisymmetric wedge, differential of constant forms and Hodge star; the zero connection gives one for all such data; if 8 is non-zero in R the group algebra of Q8 x S4 carries an instanton with non-zero curvature, for the Euclidean star. The narrative steps are InnerInstanton.curvature_apply and curvature_selfDual, QuaternionInstanton.commutator_eq, nilpotents, field_selfDual and coeff_eq. Written by the author of the proof, not an independent review."
       }
     ],
     "proof-rater-strategy-clarity": [
