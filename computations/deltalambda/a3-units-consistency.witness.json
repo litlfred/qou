@@ -5,7 +5,7 @@
   "description": "The '1.6× A=3 magnitude near-miss' is dimensionally ill-posed AND scale-ambiguous. The 3-body cluster c₃=0.297 is a genuine ENERGY (E₀·deficit) compared directly to the DIMENSIONLESS μ₃=0.4708 (borromean probe:188 admits 'μ₃ dimensionless, read as MeV'). Repairing the pun does NOT give one 'honest gap': the categorical binding scale is unpinned — the master formula undershoots the DEUTERON by 5.85× (C_knot=B_AME/B_cat, an explicitly FITTED deficit ratio = the open Δ_λ gate). Normalizing c₃ by the AME deuteron gives a 3.53× UNDERSHOOT; by the categorical deuteron (scale-consistent, E₀/m_e cancels) a 1.66× OVERSHOOT — the two differ by exactly C_knot=5.85. So the near-miss is an artifact of the unpinned scale, not a robust proximity. (Self-correction: an earlier version reported 3.53× as 'the honest gap' — that picked one normalization and over-claimed.) The unambiguous object is C_knot itself; deriving it (the Δ_λ magnitude) is 'how to improve binding' and is currently a FIT (six ansätze + three walls failed). scope-(a) calibration; no fit; nothing wired; exact (mpmath). Corpus files carry the pun — flagged for coordination.",
   "audit_only": true,
   "tier": "scope-(a) units-consistency + scale-ambiguity calibration (self-correction); no fit",
-  "scriptHash": "b3eb90a7e746",
+  "scriptHash": "f493df860aa7",
   "result": {
     "the_pun": {
       "site": "borromean_h9_magnitude_lift_probe.py:188 — 'target μ₃ = 0.4708 (dimensionless, read as MeV)'",
@@ -39,11 +39,11 @@
     "builds_on": "borromean_h9_magnitude_lift_probe.py:188 (the pun), #4364, three-walls, this PR's mu3/a3/a4 probes",
     "no_fit": true
   },
-  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
   "scriptFile": "a3_units_consistency_probe.py",
-  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
+  "commitSha": "a6f0b74d5bf60d416efbe694682257748bee121b",
   "engine": "python",
-  "computedAt": "2026-12-25T15:26:14.485837+00:00",
+  "computedAt": "2026-12-26T14:18:44.103783+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
