@@ -16,6 +16,8 @@ $f_+ \otimes f_- = \mathbb{1}$.
 > derived here; what is proved is everything that follows from the resolved table. The data lives at
 > the root of unity $q = e^{i\pi/6}$, not at a real $q$. Each $f_\pm$ has quantum dimension $1$; the
 > $3$ is the classical dimension of its restriction to $\mathrm{SU}(2)$, which is
-> $L_2 = \mathrm{Sym}^2 V$. Among the Kirillov--Ostrik algebras, $k = 4$ is the only level with a
-> non-self-dual local pair restricting to dimension $3$ (checked exactly for $k = 4n$, $n \le 6$, and
-> for $E_6$, $E_8$).
+> $L_2 = \mathrm{Sym}^2 V$. Among the $D$-type Kirillov--Ostrik algebras, at levels $k = 4n$, the
+> split pair restricts to the fixed point $L_{k/2}$, of classical dimension $k/2 + 1$, which is $3$
+> only for $k = 4$; so $k = 4$ is the only $D$-type level with a local pair restricting to
+> dimension $3$. The exceptional algebras $E_6$, $E_8$ have no non-self-dual local pair restricting
+> to dimension $3$ (checked exactly).

@@ -6,9 +6,11 @@ import QOU.BraidsAndKnots.GenBraid.PrimeKnots
 /-!
 # QOU.Hadron.exists — existence of hadrons
 
-A stable hadron exists: two left-handed trefoils (prime knots) linked by the negative Hopf
-link have crossing energy `-2 q⁻¹ < 0` (`QOU.HadronExists.hadron_exists_stable`). `Hadron.exists` records only
-that the `Hadron` type is inhabited.
+A hadron-form composite with negative crossing energy exists: two left-handed trefoils (prime
+knots) linked by the negative Hopf link have crossing energy `-2 q⁻¹ < 0`
+(`QOU.HadronExists.hadron_exists_stable`; the name is historical, and the theorem proves the
+negative crossing energy, not that the link is non-split). `Hadron.exists` records only that the
+`Hadron` type is inhabited.
 
 LaTeX: `\label{prop:hadron-exists}`
 
@@ -21,7 +23,7 @@ LaTeX: `\label{prop:hadron-exists}`
 namespace QOU
 
 /-- The `Hadron` type is inhabited (two trefoils at `θ = φ = 0`). This carries no
-    stability content; the stable witness with negative crossing energy is
+    energy content; the witness with negative crossing energy is
     `QOU.HadronExists.hadron_exists_stable` below. -/
 -- Ref: [atiyah1990] Geometry and Physics of Knots
 theorem Hadron.exists : Nonempty Hadron :=

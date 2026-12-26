@@ -2,7 +2,7 @@
 semisimple with simples $V_j$, $j \in \tfrac12\mathbb{N}$, of dimension $2j + 1$, and take as input the
 classical Clebsch--Gordan and Frobenius--Schur data of these simples \cite{fulton-harris1991}: each
 $V_j$ is self-dual, with invariant form symmetric when $2j$ is even and antisymmetric when $2j$ is odd.
-If $\mathrm{Sym}^2 W$ contains no singlet, then every object $W$ of this category has even
+Every object $W$ of this category whose $\mathrm{Sym}^2 W$ has no singlet has even
 dimension. In particular no such $W$ has dimension $3$.*
 
 Here the dimension of $W \cong \bigoplus_j m_j V_j$ is $\sum_j (2j+1)\, m_j$, the dimension of the

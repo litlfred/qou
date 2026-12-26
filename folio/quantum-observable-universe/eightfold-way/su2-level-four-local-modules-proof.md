@@ -28,6 +28,6 @@ The input itself is cited, not proved: that $A$ has exactly these three local mo
 \cite{kirillov-ostrik2002}, and that the fixed point resolves with entries $(S_{ff} \pm x)/2$
 \cite{fuchs-schellekens-schweigert1996}. The Lean theorem
 `FlavourLocalModuleSU3LevelOne.local_module_modular_data` checks every identity above in one
-statement, each entry by a `linear_combination` of the two relations. The survey over other levels
-in the scope note is the exact probe
+statement, each entry by a `linear_combination` of the two relations. The $E_6$, $E_8$ check in the
+scope note, and the $D$-type levels $k = 4n$ with $n \le 6$ as a cross-check, is the exact probe
 `computations/eightfold_way/condensed_flavour_w_local_modules_probe.py`.

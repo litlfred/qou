@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ree1958",
+  "type": "article-journal",
+  "title": "Lie Elements and an Algebra Associated with Shuffles",
+  "author": [
+    {
+      "family": "Ree",
+      "given": "Rimhak"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "series": "2",
+  "volume": "68",
+  "issue": "2",
+  "page": "210-220",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970243",
+  "URL": "https://doi.org/10.2307/1970243",
+  "note": "Shuffle-algebra characterisation of Lie elements. Metadata verified 2026-12-26: OpenAlex record for DOI 10.2307/1970243 (title, author, Annals of Mathematics 68(2), 1958, first page 210); the DOI resolves to JSTOR stable 1970243; last page 220 from the reference lists of arXiv math/0310082 and arXiv 0807.3519."
+}
