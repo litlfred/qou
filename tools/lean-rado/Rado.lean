@@ -19,6 +19,8 @@ import Rado.FaceCells
 import Rado.FanEdges
 import Rado.TwoSides
 import Rado.SphereSides
+import Rado.FaceSides
+import Rado.GlobalCellsTwoSided
 import Rado.Fan
 import Rado.Generic
 import Rado.GlobalCells
