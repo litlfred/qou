@@ -51,16 +51,24 @@ theorem chi3_borR (q : R) (hq : IsUnit q) : (q * (q - (q - Ring.inverse q))) ^ 3
   have h1 : q * (q - (q - Ring.inverse q)) = 1 := by linear_combination e
   rw [h1, one_pow]
 
+/-- `ρ₍₂,₁₎(σ₀)` with the inverse `qi` of `q` as a separate entry (shared by the field and ring
+forms). -/
+abbrev r21aQ (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -qi]
+/-- `ρ₍₂,₁₎(σ₁)` with the inverse `qi` of `q` as a separate entry. -/
+abbrev r21bQ (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-qi, 0; 1, q]
+/-- `σ₀σ₁⁻¹` in `ρ₍₂,₁₎`, multiplied out, with `qi` for `q⁻¹`. -/
+abbrev r21stepQ (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![1 - q ^ 2, qi; -qi, -qi ^ 2]
+
 /-- `ρ₍₂,₁₎(σ₀)` over a ring. -/
-noncomputable def r21aR (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -Ring.inverse q]
+noncomputable def r21aR (q : R) := r21aQ q (Ring.inverse q)
 /-- `ρ₍₂,₁₎(σ₁)` over a ring. -/
-noncomputable def r21bR (q : R) : Matrix (Fin 2) (Fin 2) R := !![-Ring.inverse q, 0; 1, q]
+noncomputable def r21bR (q : R) := r21bQ q (Ring.inverse q)
 
 theorem hecke_r21aR (q : R) (hq : IsUnit q) :
     r21aR q * r21aR q = (q - Ring.inverse q) • r21aR q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [r21aR, mul_apply, Fin.sum_univ_two]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -69,7 +77,7 @@ theorem hecke_r21bR (q : R) (hq : IsUnit q) :
     r21bR q * r21bR q = (q - Ring.inverse q) • r21bR q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21bR, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [r21bR, mul_apply, Fin.sum_univ_two]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -78,21 +86,20 @@ theorem braid_r21R (q : R) (hq : IsUnit q) :
     r21aR q * r21bR q * r21aR q = r21bR q * r21aR q * r21bR q := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, r21bR, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [r21aR, r21bR, mul_apply, Fin.sum_univ_two]
   · linear_combination (-q - Ring.inverse q) * e
   · linear_combination (-1) * e
   · linear_combination (1) * e
   · linear_combination (q + Ring.inverse q) * e
 
 /-- `σ₀σ₁⁻¹` in `ρ₍₂,₁₎` over a ring. -/
-noncomputable def r21stepR (q : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![1 - q ^ 2, Ring.inverse q; -Ring.inverse q, -Ring.inverse q ^ 2]
+noncomputable def r21stepR (q : R) := r21stepQ q (Ring.inverse q)
 
 theorem r21stepR_eq (q : R) (hq : IsUnit q) :
-    r21aR q * (r21bR q - (q - Ring.inverse q) • (1 : Matrix (Fin 2) (Fin 2) R)) = r21stepR q := by
+    r21aR q * (r21bR q - (q - Ring.inverse q) • 1) = r21stepR q := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, r21bR, r21stepR, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [r21aR, r21bR, r21stepR, mul_apply, Fin.sum_univ_two]
   all_goals first | ring1 | linear_combination e | linear_combination (-1 : R) * e
 
 /-- Polynomial form of `T` over a ring. -/
@@ -230,9 +237,9 @@ theorem chi3_bor (q : R) (hq : q ≠ 0) : (q * (q - (q - q⁻¹))) ^ 3 = 1 := by
   simpa [Ring.inverse_eq_inv'] using chi3_borR q (isUnit_iff_ne_zero.mpr hq)
 
 /-- `ρ₍₂,₁₎(σ₀)`. -/
-def r21a (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -q⁻¹]
+def r21a (q : R) := r21aQ q q⁻¹
 /-- `ρ₍₂,₁₎(σ₁)`. -/
-def r21b (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, 0; 1, q]
+def r21b (q : R) := r21bQ q q⁻¹
 
 theorem r21a_eq_R (q : R) : r21a q = r21aR q := by simp [r21a, r21aR, Ring.inverse_eq_inv']
 theorem r21b_eq_R (q : R) : r21b q = r21bR q := by simp [r21b, r21bR, Ring.inverse_eq_inv']
@@ -254,7 +261,7 @@ theorem braid_r21 (q : R) (hq : q ≠ 0) :
   rw [r21a_eq_R, r21b_eq_R]; exact braid_r21R q (isUnit_iff_ne_zero.mpr hq)
 
 /-- `σ₀σ₁⁻¹` in `ρ₍₂,₁₎`, multiplied out (`σ₁⁻¹ = σ₁ − h`). -/
-def r21step (q : R) : Matrix (Fin 2) (Fin 2) R := !![1 - q ^ 2, q⁻¹; -q⁻¹, -q⁻¹ ^ 2]
+def r21step (q : R) := r21stepQ q q⁻¹
 
 theorem r21step_eq_R (q : R) : r21step q = r21stepR q := by
   simp [r21step, r21stepR, Ring.inverse_eq_inv']
@@ -271,9 +278,9 @@ theorem T_eq_chi3_add_chi21 (q : R) (hq : q ≠ 0) :
         - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) R))) ^ 3)
       = 1 + trace ((r21a q * (r21b q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R))) ^ 3) := by
   rw [trace_plus_closed q hq, r21step_eq q hq, pow_three]
-  simp only [r21step, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
+  simp only [r21step, mul_fin_two, trace_fin_two, of_apply,
+    cons_val', cons_val_zero, cons_val_one, empty_val',
+    cons_val_fin_one, head_cons, head_fin_const]
   have e := mul_inv_cancel₀ hq
   simp only [div_eq_mul_inv, ← inv_pow]
   · linear_combination (-(q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2
@@ -308,10 +315,10 @@ theorem qtrace_sigma (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     have : q + q⁻¹ = (q ^ 2 + 1) / q := by
       rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact div_ne_zero hq2 hq
-  simp only [qtrace, sPlus1, sMinus1, Matrix.trace_fin_three, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
-    Matrix.tail_cons]
+  simp only [qtrace, sPlus1, sMinus1, trace_fin_three, of_apply,
+    cons_val', cons_val_zero, cons_val_one, cons_val_two,
+    empty_val', cons_val_fin_one, head_cons, head_fin_const,
+    tail_cons]
   have e := mul_inv_cancel₀ hq
   have es := mul_inv_cancel₀ hs
   simp only [div_eq_mul_inv, ← inv_pow, one_mul] at es ⊢
