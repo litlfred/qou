@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cs-gram-ratio-is-algebraic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cs-gram-ratio-is-algebraic",
+  "kind": "proposition",
+  "title": "The Chern-Simons Gram ratio is pi-free: it equals 605/972 divided by a rational function of the quantum integers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-cs-gram-determinant-ratio"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cs-gram-ratio-is-algebraic"
+  ],
+  "tags": [
+    "chern-simons",
+    "gram-determinant",
+    "algebraic",
+    "torus-knots"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CSGramKappa.kappa_eq",
+  "text": "cs-gram-ratio-is-algebraic.md",
+  "provenance": "authored"
+}

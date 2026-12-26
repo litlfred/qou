@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mu-tau-reflection-from-conjugation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mu-tau-reflection-from-conjugation",
+  "kind": "proposition",
+  "title": "If the charged-lepton operator is real and a neutrino column is real, conjugation carries the mu row to the tau row and their moduli agree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tm1-mixing-laws"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mu-tau-reflection-from-conjugation"
+  ],
+  "tags": [
+    "pmns",
+    "mu-tau-reflection",
+    "cp",
+    "residual-symmetry"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MuTauReflection.mu_tau_moduli_equal",
+  "text": "mu-tau-reflection-from-conjugation.md",
+  "provenance": "authored"
+}

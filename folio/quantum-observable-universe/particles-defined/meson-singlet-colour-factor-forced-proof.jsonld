@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-meson-singlet-colour-factor-forced",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:meson-singlet-colour-factor-forced",
+  "kind": "proof",
+  "title": "Proof of the ribbon axioms applied to the colour object force the Hopf meson's singlet colour factor: m cubed times q to the sixteenth is one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-singlet-colour-factor-forced"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MesonSingletTwistForced.dim_eq_q3",
+  "text": "meson-singlet-colour-factor-forced-proof.md",
+  "provenance": "authored"
+}

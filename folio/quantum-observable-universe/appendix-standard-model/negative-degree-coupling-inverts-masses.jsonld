@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-negative-degree-coupling-inverts-masses",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:negative-degree-coupling-inverts-masses",
+  "kind": "proposition",
+  "title": "When nonzero dimensionless couplings are units, a nonzero negative-degree coupling makes every nonzero positive-degree coupling invertible",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-power-counting-cut-is-finiteness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-negative-degree-coupling-inverts-masses"
+  ],
+  "tags": [
+    "power-counting",
+    "grading",
+    "units",
+    "named-choice"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N63NegativeCouplingUnit.units_of_opposite_degrees",
+  "text": "negative-degree-coupling-inverts-masses.md",
+  "provenance": "authored"
+}

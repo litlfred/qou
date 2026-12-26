@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mixed-cable-trace-defect",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mixed-cable-trace-defect",
+  "kind": "proof",
+  "title": "Proof of through the (2,1) mixed cable the trace of a glued pair factorises exactly when one piece is scalar, with an explicit defect",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mixed-cable-trace-defect"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+  "text": "mixed-cable-trace-defect-proof.md",
+  "provenance": "authored"
+}

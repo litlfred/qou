@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ordering-flip-needs-rank-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ordering-flip-needs-rank-two",
+  "kind": "proposition",
+  "title": "An up/down mass-ordering flip between two generations forces a nonzero minor, so no rank-one flavour array produces it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-charm-strange-share-generation-label",
+    "papers/quantum-observable-universe/blocks/prop-quark-mass-array-rank-and-off-diagonal-isospectrality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ordering-flip-needs-rank-two"
+  ],
+  "tags": [
+    "quarks",
+    "charm-strange",
+    "mass-matrix",
+    "ordering"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OrderingFlipNeedsRankTwo.not_rankOne_of_flip",
+  "text": "ordering-flip-needs-rank-two.md",
+  "provenance": "authored"
+}

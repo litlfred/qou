@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-threshold-matching-does-not-fix-seesaw-exponent",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:threshold-matching-does-not-fix-seesaw-exponent",
+  "kind": "proposition",
+  "title": "The two-stage threshold matching fixes the infrared interval only from given coupling differences, and alone allows every value",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-threshold-matching-does-not-fix-seesaw-exponent"
+  ],
+  "tags": [
+    "majorana",
+    "seesaw",
+    "threshold",
+    "renormalisation-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MajoranaScaleThresholdMatching.threshold_tIR_realised",
+  "text": "threshold-matching-does-not-fix-seesaw-exponent.md",
+  "provenance": "authored"
+}

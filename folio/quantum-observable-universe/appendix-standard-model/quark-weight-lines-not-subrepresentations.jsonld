@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quark-weight-lines-not-subrepresentations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quark-weight-lines-not-subrepresentations",
+  "kind": "proposition",
+  "title": "Neither weight line of the rank-two fibre is a subrepresentation, so a value of T3 is a state of the fibre and not a strand label",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
+    "papers/quantum-observable-universe/blocks/def-quark"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quark-weight-lines-not-subrepresentations"
+  ],
+  "tags": [
+    "quarks",
+    "weak-isospin",
+    "fibre",
+    "ribbon-category"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuarkWeightStateReading.weight_lines_not_subrep",
+  "text": "quark-weight-lines-not-subrepresentations.md",
+  "provenance": "authored"
+}

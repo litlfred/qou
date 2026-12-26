@@ -1,0 +1,1 @@
+Part 1 evaluates the reduced mass words at $q = i$, using $i^2 = -1$, $i^4 = 1$ in the explicit Laurent polynomials $J_e$, $J_\mu$, $J_\tau$ (`reduced_at_i_tau6`). The traces in part 2 are integer matrix products (`traces_tau6`), and comparing with part 1 gives the formulas (`reduced_eq_two_sub_trace_tau6`). Part 3 is arithmetic on part 1 (`ladder_at_i_arithmetic`). $\square$

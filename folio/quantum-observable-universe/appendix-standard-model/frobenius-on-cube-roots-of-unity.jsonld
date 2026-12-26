@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-on-cube-roots-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-on-cube-roots-of-unity",
+  "kind": "proposition",
+  "title": "The p-th power map on cube roots of unity is the identity for p congruent to 1 mod 3 and swaps the primitive roots for p congruent to 2 mod 3",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-on-cube-roots-of-unity"
+  ],
+  "tags": [
+    "cube-roots",
+    "frobenius",
+    "sign-bit"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CubeRootFrobeniusSwap.frob_swaps_of_mod_two",
+  "text": "frobenius-on-cube-roots-of-unity.md",
+  "provenance": "authored"
+}

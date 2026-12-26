@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-traceless-length-three-braid-words",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:traceless-length-three-braid-words",
+  "kind": "proposition",
+  "title": "A reduced braid word of length three on three strands is traceless in the two-dimensional Hecke representation exactly when it is a half-twist word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-traceless-length-three-braid-words"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "braid-words",
+    "half-twist",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge.n26_electron_half_twist_unique_traceless_len3",
+  "text": "traceless-length-three-braid-words.md",
+  "provenance": "authored"
+}

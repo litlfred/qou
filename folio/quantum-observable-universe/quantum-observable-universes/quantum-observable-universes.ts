@@ -70,6 +70,8 @@ export default chapter({
           blocks: [
         "aether-parameter-intro",
             "q-integers-over-vacuum-ring",
+            "q-integer-adjacent-product-identity",
+            "q-integer-adjacent-product-identity-proof",
             "aether-horizontal-vertical-operator",
             "aether-horizontal-vertical-operator-proof",
             "vacuum-ring-sqrt-q-criterion",
