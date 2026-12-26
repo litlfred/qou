@@ -141,13 +141,13 @@ At `z = q` with `h = q - q⁻¹` the basis weights collapse to
 `1, σ₀, σ₁, σ₁σ₀, σ₀σ₁, σ₀σ₁σ₀`. The only weight that is not visibly a power
 of `q` is the last, and it is one. -/
 
-/-- **The `e⁻` weight at level 1 is `q³`.** With `h = q - q⁻¹`,
-`q·(h·q + 1) = q³` — so the trace at `z = q` really is the augmentation on the
-whole basis, not merely on the short words. -/
-theorem eminus_weight_at_level_one {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
-    q * ((q - q⁻¹) * q + 1) = q ^ 3 := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q) * (mul_inv_cancel₀ hq)
+/-- **The `e⁻` weight at level 1 is `q³` (ring form).** Over any commutative ring, if
+`q · q' = 1` and `h = q - q'`, then `q·(h·q + 1) = q³`, so the trace at `z = q` really is the
+augmentation on the whole basis, not merely on the short words. The field statement
+`eminus_weight_at_level_one` is the case `q' = q⁻¹`. -/
+theorem eminus_weight_at_level_oneR {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    q * ((q - qi) * q + 1) = q ^ 3 := by
+  linear_combination (-q) * hq
 
 /-! ### Multiplicativity forces order-blindness
 
@@ -195,25 +195,55 @@ Markov weight `z`, and the Hecke relation `σ² = hσ + 1` then forces
 The corpus already has the `z ↦ 1` case (`QOU.QBeta.CounitSigmaOne`); this is
 the general statement it is an instance of. -/
 
-/-- **The Hecke image equation factors.** Over any commutative ring, with
-`h = q - q⁻¹`, `z² - hz - 1 = (z - q)(z + q⁻¹)`. -/
-theorem hecke_image_factor {R : Type*} [Field R] (q z : R) (hq : q ≠ 0) :
-    z ^ 2 - (q - q⁻¹) * z - 1 = (z - q) * (z + q⁻¹) := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ hq)
+/-- **The Hecke image equation factors.** Over any commutative ring, if `q · q' = 1` and
+`h = q - q'`, then `z² - hz - 1 = (z - q)(z + q')`. -/
+theorem hecke_image_factorR {R : Type*} [CommRing R] (q qi z : R) (hq : q * qi = 1) :
+    z ^ 2 - (q - qi) * z - 1 = (z - q) * (z + qi) := by
+  linear_combination hq
 
-/-- **Only two Markov parameters can be multiplicative.** If a unital
-multiplicative functional sends the Hecke generator to `z`, then `z = q` or
-`z = -q⁻¹` — the two eigenvalues of `σ`. -/
-theorem multiplicative_forces_eigenvalue {R : Type*} [Field R] (q z : R)
-    (hq : q ≠ 0) (hrel : z ^ 2 = (q - q⁻¹) * z + 1) :
-    z = q ∨ z = -q⁻¹ := by
-  have hz : (z - q) * (z + q⁻¹) = 0 := by
-    rw [← hecke_image_factor q z hq]
+/-- **Only two Markov parameters can be multiplicative (domain form).** Over an integral domain,
+if `q · q' = 1` and a unital multiplicative functional sends the Hecke generator to `z`, then
+`z = q` or `z = -q'`: the two eigenvalues of `σ`. -/
+theorem multiplicative_forces_eigenvalueR {R : Type*} [CommRing R] [IsDomain R] (q qi z : R)
+    (hq : q * qi = 1) (hrel : z ^ 2 = (q - qi) * z + 1) :
+    z = q ∨ z = -qi := by
+  have hz : (z - q) * (z + qi) = 0 := by
+    rw [← hecke_image_factorR q qi z hq]
     linear_combination hrel
   rcases mul_eq_zero.mp hz with h | h
   · exact Or.inl (by linear_combination h)
   · exact Or.inr (by linear_combination h)
+
+/-! ### Field forms
+
+The field statements, each the case `q' = q⁻¹` of the ring statement with suffix `R`. -/
+
+section FieldForms
+
+variable {R : Type*} [Field R]
+
+/-- **The `e⁻` weight at level 1 is `q³`.** With `h = q - q⁻¹`,
+`q·(h·q + 1) = q³` — so the trace at `z = q` really is the augmentation on the
+whole basis, not merely on the short words. -/
+theorem eminus_weight_at_level_one (q : R) (hq : q ≠ 0) :
+    q * ((q - q⁻¹) * q + 1) = q ^ 3 :=
+  eminus_weight_at_level_oneR q q⁻¹ (mul_inv_cancel₀ hq)
+
+/-- **The Hecke image equation factors.** With `h = q - q⁻¹`,
+`z² - hz - 1 = (z - q)(z + q⁻¹)`. -/
+theorem hecke_image_factor (q z : R) (hq : q ≠ 0) :
+    z ^ 2 - (q - q⁻¹) * z - 1 = (z - q) * (z + q⁻¹) :=
+  hecke_image_factorR q q⁻¹ z (mul_inv_cancel₀ hq)
+
+/-- **Only two Markov parameters can be multiplicative.** If a unital
+multiplicative functional sends the Hecke generator to `z`, then `z = q` or
+`z = -q⁻¹` — the two eigenvalues of `σ`. -/
+theorem multiplicative_forces_eigenvalue (q z : R)
+    (hq : q ≠ 0) (hrel : z ^ 2 = (q - q⁻¹) * z + 1) :
+    z = q ∨ z = -q⁻¹ :=
+  multiplicative_forces_eigenvalueR q q⁻¹ z (mul_inv_cancel₀ hq) hrel
+
+end FieldForms
 
 /-- **The convention-D parameter is strictly below `q`.** `q³/(q²+1) < q` for
 every `q > 0`, since `q³ < q³ + q`. -/
