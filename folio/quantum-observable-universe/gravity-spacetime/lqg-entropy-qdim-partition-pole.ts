@@ -14,7 +14,7 @@ export default conjecture({
     ref: "qou:QOU.GravitySpacetime.LQGEntropyQDimPartitionPole",
   },
   uses: [
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
     "def:projective-line-object",
     "prop:three-parameters-wedderburn",
   ],
