@@ -2,13 +2,13 @@
 # qou-3run
 $schema: bean/1.0.0
 title: 'Settle conj:wz-carrier-fibre-surface-mass: $W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\,([2]_q/2)^2$'
-status: todo
+status: in-progress
 type: task
 tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:28Z
-updated_at: 2026-12-26T17:25:00Z
+updated_at: 2026-12-26T17:30:00Z
 parent: qou-0uga
 ---
 
@@ -22,3 +22,6 @@ Proved (Lean, CommRing, 0 sorry; project folder sin2-thetaw-2026-12-18/lean/roun
 
 ## 2026-12-26 claim released
 PR 20076 merged: premise 2 now names CarrierMirrorWord (one extra full twist under τ₀), with the shared-bit reading 0.17928 shown beside 0.2312497 (owner card 16:37Z). Lean `mirror_reading_eq_twist`, `wz_mass_ratio_shared_bit`. The bit itself is still not derived. Open for a sibling: derive the extra twist from the balancing axiom for a spin-1 carrier closure (Turaev; Kirby–Melvin; Witten 1989 framing), preregistered first.
+
+## 2026-12-26 re-claimed
+Re-claimed by the sin2 thread (coordinator ask 17:21Z): round 7, derive the extra twist from the balancing axiom for a spin-1 closure; preregistered in the project folder sin2-thetaw-2026-12-18/round7/.
