@@ -475,7 +475,7 @@
    "field-class": 5
   },
   "HeckeTemperleyLieb/JucysMurphy.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean": {
    "field-class": 1
@@ -613,7 +613,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "MathlibExt/BoundedOrderWronskian.lean": {
    "field-class": 2,
@@ -867,7 +867,7 @@
    "field-class": 1
   },
   "QOU/Confinement/AtomicityLieRank.lean": {
-   "field-class": 10
+   "field-class": 7
   },
   "QOU/Confinement/ChiralityPairBit.lean": {
    "field-class": 1
@@ -913,15 +913,12 @@
    "field-class": 1
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 1
   },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/OverStrandWeight.lean": {
    "field-class": 1
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
@@ -957,13 +954,7 @@
   "QOU/Confinement/atomic_nf_witness.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/qbeta_counit_vs_trace.lean": {
-   "field-class": 1
-  },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/transfer_matrix_identities.lean": {
    "field-class": 1
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
@@ -1480,7 +1471,7 @@
    "field-class": 4
   },
   "QOU/Observations/CasimirZetaPrefactor.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Observations/ElectronUnitSplit.lean": {
    "field-class": 1
@@ -1498,13 +1489,10 @@
    "field-class": 2
   },
   "QOU/Observations/QPlancherelAsymptoticSkeleton.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Observations/SubstrateParameterLocality.lean": {
    "field-class": 1
-  },
-  "QOU/Observations/benzene_threading_emergence.lean": {
-   "field-class": 2
   },
   "QOU/Observations/centered_hecke_variance_positive.lean": {
    "field-class": 1

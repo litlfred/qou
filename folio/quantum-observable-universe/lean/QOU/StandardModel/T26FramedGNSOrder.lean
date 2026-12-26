@@ -23,7 +23,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.T26.FramedGNSOrder
 
-open QOU.StandardModel.LeptonFramedGNSAndStrainOrder Matrix
+open QOU.StandardModel.LeptonFramedGNSAndStrainOrder
+open QOU.StandardModel.NeutrinoKnotWordRingMass (tr2)
 
 /-- The ruled τ word `σ₀⁶σ₁⁻¹` (letter `3 = σ₁⁻¹`). -/
 def tau6Braid : Braid3Word := [0, 0, 0, 0, 0, 0, 3]
@@ -31,55 +32,45 @@ def tau6Braid : Braid3Word := [0, 0, 0, 0, 0, 0, 3]
 variable {R : Type*} [CommRing R]
 
 theorem trace_strain21_tau6 (q : Rˣ) :
-    (q : R) ^ 14 * (strain21 q tau6Braid).trace =
+    (q : R) ^ 14 * tr2 (strain21 q tau6Braid) =
       ((q : R) ^ 4 + 1) * ((q : R) ^ 24 - (q : R) ^ 22 + (q : R) ^ 20 - (q : R) ^ 18 +
         (q : R) ^ 16 - (q : R) ^ 14 + (q : R) ^ 12 - (q : R) ^ 10 + (q : R) ^ 8 -
         (q : R) ^ 6 + (q : R) ^ 4 - (q : R) ^ 2 + 1) := by
-  rw [show (q : R) ^ 14 * (strain21 q tau6Braid).trace =
-        (q : R) ^ (2 * tau6Braid.length) * (strain21 q tau6Braid).trace from rfl,
+  rw [show (q : R) ^ 14 * tr2 (strain21 q tau6Braid) =
+        (q : R) ^ (2 * tau6Braid.length) * tr2 (strain21 q tau6Braid) from rfl,
       pow_two_len_trace_strain21]
-  simp only [tau6Braid, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
-    qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp [tau6Braid, qRho21, qGen21]
   ring
 
 theorem trace_rho21_tau6 (q : Rˣ) :
-    (q : R) ^ 7 * (rho21 q tau6Braid).trace =
+    (q : R) ^ 7 * tr2 (rho21 q tau6Braid) =
       -(((q : R) ^ 2 - 1) * ((q : R) ^ 4 + 1) * ((q : R) ^ 8 + 1)) := by
   have hlen : tau6Braid.length = 7 := rfl
   rw [← hlen, pow_len_trace_rho21]
-  simp only [tau6Braid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
+  simp [tau6Braid, qRho21, qGen21]
   ring
 
 theorem trace_strain21_mu (q : Rˣ) :
-    (q : R) ^ 10 * (strain21 q muBraid).trace =
+    (q : R) ^ 10 * tr2 (strain21 q muBraid) =
       ((q : R) ^ 4 + 1) * ((q : R) ^ 4 - (q : R) ^ 2 + 1) * ((q : R) ^ 12 - (q : R) ^ 6 + 1) := by
-  rw [show (q : R) ^ 10 * (strain21 q muBraid).trace =
-        (q : R) ^ (2 * muBraid.length) * (strain21 q muBraid).trace from rfl,
+  rw [show (q : R) ^ 10 * tr2 (strain21 q muBraid) =
+        (q : R) ^ (2 * muBraid.length) * tr2 (strain21 q muBraid) from rfl,
       pow_two_len_trace_strain21]
-  simp only [muBraid, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
-    qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp [muBraid, qRho21, qGen21]
   ring
 
 theorem trace_rho21_mu (q : Rˣ) :
-    (q : R) ^ 5 * (rho21 q muBraid).trace = -((q : R) ^ 10 - (q : R) ^ 8 +
+    (q : R) ^ 5 * tr2 (rho21 q muBraid) = -((q : R) ^ 10 - (q : R) ^ 8 +
       (q : R) ^ 6 - (q : R) ^ 4 + (q : R) ^ 2 - 1) := by
   have hlen : muBraid.length = 5 := rfl
   rw [← hlen, pow_len_trace_rho21]
-  simp only [muBraid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
+  simp [muBraid, qRho21, qGen21]
   ring
 
-theorem trace_rho21_e (q : Rˣ) : (q : R) ^ 3 * (rho21 q eBraid).trace = 0 := by
+theorem trace_rho21_e (q : Rˣ) : (q : R) ^ 3 * tr2 (rho21 q eBraid) = 0 := by
   have hlen : eBraid.length = 3 := rfl
   rw [← hlen, pow_len_trace_rho21]
-  simp only [eBraid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
+  simp [eBraid, qRho21, qGen21]
   ring
 
 /-- Cancel a power of the unit `q`. -/
@@ -103,7 +94,7 @@ theorem tauGenDegScaled_tau6 (q : Rˣ) : tauGenDegScaled q tau6Braid = 0 := by
   unfold tauGenDegScaled
   rw [hc1, hc3]
   set qi : R := ((q⁻¹ : Rˣ) : R) with hqi
-  set t : R := (rho21 q tau6Braid).trace with ht
+  set t : R := tr2 (rho21 q tau6Braid) with ht
   have h1 : (q : R) ^ 19 * qi = (q : R) ^ 18 := by linear_combination (q : R) ^ 18 * hq
   have h2 : (q : R) ^ 3 * qi = (q : R) ^ 2 := by linear_combination (q : R) ^ 2 * hq
   have h3 : (q : R) ^ 11 * qi ^ 9 = (q : R) ^ 2 := by
