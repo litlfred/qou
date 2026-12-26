@@ -51,6 +51,13 @@ sys.path.insert(0, str(REPO_ROOT / "computations" / "substrate"))
 import _path_bridge  # noqa: F401, E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 OUT_DPS = 85
 flint.ctx.dps = WORK_DPS
@@ -256,7 +263,7 @@ def main() -> None:
     z_markov = (q0 ** 3) / (arb(1) + (q0 ** 2))
     z_atlas_diff = abs(z_markov - z_atlas)
 
-    M_Z = arb(COMPARISON_BOUNDARY_EXPERIMENTAL["MZ_exp_LEP_GeV"]["value"])
+    M_Z = arb(_QOU_MZ_STR)
     dr_qou = arb(w_disp["analytical_sirlin_mw_qou_85dps"]["dr_analytical_sirlin_QOU"])
     MW_qou = arb(w_disp["analytical_sirlin_mw_qou_85dps"]["MW_analytical_sirlin_QOU_GeV"])
 
