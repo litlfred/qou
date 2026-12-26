@@ -70,7 +70,7 @@ is the knot $4_1$ itself. So the connector wraps into $4_1$ in two ways:
 its mapping torus is the knot complement, and two passes of it close up
 to the knot.
 
-**What is not derived.**
+**Underived inputs.**
 
 - **The prefactor $1/\hbar_q^{2}$.** The connector does not produce
   it; the Stokes picture explains its shape. The two ideal tetrahedra of

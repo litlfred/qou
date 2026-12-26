@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jackson-q-calculus-geometric-grid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jackson-q-calculus-geometric-grid",
+  "kind": "proposition",
+  "title": "Jackson $q$-calculus on a geometric grid: fundamental theorem, $q$-Leibniz rule and the failure of the naive chain rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-step"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jackson-q-calculus-geometric-grid"
+  ],
+  "cites": [
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "q-calculus",
+    "jackson-derivative",
+    "jackson-integral",
+    "q-difference",
+    "leibniz-rule"
+  ],
+  "leanRef": "qou:QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd",
+  "text": "jackson-q-calculus-geometric-grid.md",
+  "provenance": "authored"
+}
