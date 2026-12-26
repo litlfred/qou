@@ -1,0 +1,21 @@
+Measurements of the permanent electric dipole moment of the neutron at the Paul Scherrer Institute currently constrain $|d_n| < 1.8 \times 10^{-26}\;e\cdot\mathrm{cm}$ ($90\%$ C.L.) \cite{abel2020-nedm}. The successor experiment n2EDM at PSI \cite{ayres2021-n2edm} is pushing sensitivity into the low $10^{-27}\;e\cdot\mathrm{cm}$ regime, with planned upgrades approaching $\sim 5 \times 10^{-28}\;e\cdot\mathrm{cm}$.
+
+### Axion-Free Strong-CP Protection
+
+In this framework strong-CP protection operates without introducing a Peccei–Quinn axion. Two independent algebraic mechanisms lock the effective QCD vacuum angle $\bar\theta_{\mathrm{QCD}} = \theta_{\mathrm{QCD}} + \arg\det(M_u M_d)$ to zero at tree level:
+
+1. **Bare topological vanishing.** Under the bar-involution $q \mapsto q^{-1}$ the topological vacuum angle is parity-odd while the real substrate action is even, forcing $\theta_{\mathrm{QCD}} = 0$ identically (conditional on the per-generation $\mathbb{Z}_5$ charge assignment).
+2. **Real positive-determinant quark mass matrices.** In the skew-Cayley quark texture of Bring's surface, the off-diagonal imaginary CP phase cancels identically from the determinant, yielding $\det(M_u M_d) = ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar2_strong_cp_axion_free_protection_85dps.det_MuMd_re_GeV6_branch0_85dps | precision: 6 }}\;\mathrm{GeV}^6 > 0$ and $\bar\theta_{\mathrm{tree}} = 0$ on both surviving discrete CKM branches.
+
+Radiative CKM phases regenerate a tiny finite neutron electric dipole moment only at three-loop and higher weak order, sitting at least three orders of magnitude below the ultimate reach of n2EDM:
+
+| Radiative Mechanism | Branch 0 ($J_{\mathrm{CKM}} = 3.01 \times 10^{-5}$) | Branch 1 ($J_{\mathrm{CKM}} = 3.28 \times 10^{-5}$) | Separation Below n2EDM ($10^{-27}\;e\cdot\mathrm{cm}$) |
+|---|---|---|---|
+| Tree-level $\bar\theta_{\mathrm{tree}}$ | $0$ (exact) | $0$ (exact) | Null at tree level |
+| Conservative 3-loop Ellis–Gaillard ceiling $|d_n|$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch0_0010.dn_from_EG_3loop_e_cm_85dps | precision: 4 }} \times 10^{-31}\;e\cdot\mathrm{cm}$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch1_1110.dn_from_EG_3loop_e_cm_85dps | precision: 4 }} \times 10^{-31}\;e\cdot\mathrm{cm}$ | $> 1{,}850\times$ below reach |
+| 4-loop Khriplovich GIM estimate $|d_n|$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch0_0010.dn_from_Khriplovich_4loop_e_cm_85dps | precision: 4 }} \times 10^{-35}\;e\cdot\mathrm{cm}$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch1_1110.dn_from_Khriplovich_4loop_e_cm_85dps | precision: 4 }} \times 10^{-35}\;e\cdot\mathrm{cm}$ | $> 8 \times 10^{7}\times$ below reach |
+| Long-distance chiral penguin estimate $|d_n|$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch0_0010.dn_SM_long_distance_penguin_e_cm_85dps | precision: 4 }} \times 10^{-35}\;e\cdot\mathrm{cm}$ | ${{ qou.computations.standard_model.f9-final-ribbon-bit-and-strong-cp.data.pillar3_strong_cp_radiative_and_nedm_85dps.branches.branch1_1110.dn_SM_long_distance_penguin_e_cm_85dps | precision: 4 }} \times 10^{-35}\;e\cdot\mathrm{cm}$ | $> 4 \times 10^{7}\times$ below reach |
+
+### Quantitative Falsification Criterion
+
+A confirmed, reproducible measurement of a nonzero neutron electric dipole moment $|d_n| > 10^{-28}\;e\cdot\mathrm{cm}$ at n2EDM \cite{ayres2021-n2edm} (or any next-generation ultracold-neutron experiment) cleanly falsifies the tree-level skew-Cayley and bar-involution strong-CP protection mechanism, because no continuous parameter in this sector can lift $|d_n|$ above the $5.4 \times 10^{-31}\;e\cdot\mathrm{cm}$ radiative ceiling. Conversely, a continued null result down to $5 \times 10^{-28}\;e\cdot\mathrm{cm}$—paired with non-detection of a QCD axion—supports the axion-free mechanism.

@@ -154,8 +154,8 @@ omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 lemma map_crossPt {u v : E} (h : ψ u ≠ ψ v) : ψ (crossPt ψ c u v) = c := by
   have h' : ψ v - ψ u ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
   simp only [crossPt, map_smul, map_sub, smul_eq_mul]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ h')
 
 lemma crossPt_mem_segment {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
     crossPt ψ c u v ∈ segment 𝕜 u v := by

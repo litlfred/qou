@@ -69,7 +69,11 @@ theorem closure_eq_wtrace_two (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
   have hd : (∑ i, wt 2 q q⁻¹ i) * (q + q⁻¹)⁻¹ = 1 := by
     rw [sum_wt_two, mul_inv_cancel₀ hd0]
   have hz : q ^ 2 * (q + q⁻¹)⁻¹ = q ^ 3 / (q ^ 2 + 1) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq0)
+        + (-q^2*(q^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - q*(q ^ 2
+        + 1)⁻¹ + (q + q⁻¹)⁻¹)) * (mul_inv_cancel₀ hq21) + (q^3*(q ^ 2 + 1)⁻¹^2*(q^2
+        + 1)) * (mul_inv_cancel₀ hd0)
   have key := HeckeCoset.markovTrace_unique
     (castMarkov (markovFamily (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0) (q + q⁻¹)⁻¹ hd) hz)
     (_root_.QOU.SchurWeyl.SeminormalRep.ocneanuMarkovTrace q hq0 hq2 hq21 hgen) m x
