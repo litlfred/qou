@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:15:54.626469+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T17:11:57.248236+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -67,22 +67,14 @@
       "passed": true,
       "tolerance": "1e-135",
       "source": "Rigorous python-flint Arb ball radii across all derived observables"
-    },
-    {
-      "name": "honest_section_3b_cond_zero_fake_retirements",
-      "computed": "1",
-      "expected": "1",
-      "passed": true,
-      "tolerance": "0",
-      "source": "F9 & F18 remain honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 27,
   "computation": "f9-rare-fcnc-golden-modes-and-grossman-nir",
   "scriptFile": "f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py",
-  "scriptHash": "d8c354ee4439",
-  "scriptCommitSha": "0de55539e80287d8d10592a656c27621e6b85242",
+  "scriptHash": "0b717fe5b0e1",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,
@@ -487,5 +479,8 @@
         }
       }
     }
-  }
+  },
+  "caveats": [
+    "Measured inputs: the B -> mu mu rates use the PDG B_s and B_d masses and lifetimes and y_s, and the K -> pi nu nu rates use the Mescia-Smith (2007) kappa factors, which rest on measured K_l3 rates. Those rates are not predictions from q_0 alone."
+  ]
 }

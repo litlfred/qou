@@ -83,7 +83,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/CyclotomicLValueDecomposition.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/CyclotomicOrbitSumAllDepths.lean": {
    "field-class": 1
@@ -180,7 +180,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/KeystoneVerlindeSMatrixBridge.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/MajFormula.lean": {
    "field-class": 1
@@ -378,7 +378,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/WenzlMarkovCorner.lean": {
    "field-class": 3
@@ -405,7 +405,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/terms_2_6_higher_operations.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "CompactQuantumMetrics/DerivationRankNullity.lean": {
    "field-class": 1
@@ -1433,7 +1433,7 @@
    "field-class": 4
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
    "field-class": 1
