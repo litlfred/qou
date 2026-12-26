@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-q-laplacian-diagonal-by-degree",
+  "cites": [
+    "references/chakraborty-pal2003"
+  ],
   "tags": [
     "laplacian",
     "quantum-plane",
