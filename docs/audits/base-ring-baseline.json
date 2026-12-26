@@ -83,7 +83,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/CyclotomicLValueDecomposition.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/CyclotomicOrbitSumAllDepths.lean": {
    "field-class": 1
@@ -95,7 +95,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/ExplicitCentralIdempotentGeneral.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/HeckeCarrierSemisimple.lean": {
    "field-class": 2
@@ -119,7 +119,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/HeckeSeminormalWeight.lean": {
    "field-class": 1
@@ -180,7 +180,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/KeystoneVerlindeSMatrixBridge.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/MajFormula.lean": {
    "field-class": 1
@@ -378,7 +378,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/WenzlMarkovCorner.lean": {
    "field-class": 3
@@ -405,7 +405,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/terms_2_6_higher_operations.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "CompactQuantumMetrics/DerivationRankNullity.lean": {
    "field-class": 1
@@ -573,7 +573,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SymmetrySignAmGm.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
    "field-class": 2
@@ -606,9 +606,6 @@
   "MathlibExt/ExtensionClass.lean": {
    "field-class": 1
   },
-  "MathlibExt/FinitelyGeneratedConeClosed.lean": {
-   "field-tactic": 1
-  },
   "MathlibExt/FiveTwoFiveTermArguments.lean": {
    "field-class": 1
   },
@@ -623,8 +620,7 @@
    "field-class": 1
   },
   "MathlibExt/KZHolonomy/GaudinCommute.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "MathlibExt/LagrangeCoeffSum.lean": {
    "field-class": 1
@@ -685,15 +681,13 @@
    "field-class": 2
   },
   "MathlibExt/ZBarParity.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
    "field-tactic": 1
   },
   "QCalculus/QDifferenceConfluentObstruction.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QCalculus/ThomaeJacksonCalculus.lean": {
    "field-class": 1
@@ -705,16 +699,13 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetry.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetryNoSignDefinite.lean": {
-   "field-class": 2
-  },
-  "QOU/BraidsAndKnots/BondLetterIdentification.lean": {
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
    "field-class": 1
@@ -735,7 +726,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2
@@ -754,22 +745,16 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/JimboGLWeyl.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/BraidsAndKnots/MassGapKeystone.lean": {
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1
   },
   "QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/QEDHigherOrderCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
    "field-class": 2
@@ -796,8 +781,7 @@
    "field-class": 2
   },
   "QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 4
   },
   "QOU/BringsSurface/BringConeGauge.lean": {
    "field-class": 1
@@ -1166,7 +1150,7 @@
    "field-class": 3
   },
   "QOU/MassTheory/confinement_categorical.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/MassTheory/pair_skein_mass_formula.lean": {
    "field-class": 1
@@ -1358,7 +1342,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/StokesAmplitudeE.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "QOU/Nuclear/StokesSymmetryConstant.lean": {
    "field-class": 1
@@ -1412,7 +1396,7 @@
    "field-class": 1
   },
   "QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
-   "field-class": 8
+   "field-class": 1
   },
   "QOU/Observations/QCltCut.lean": {
    "field-class": 2
@@ -1439,7 +1423,7 @@
    "field-class": 4
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
    "field-class": 1
