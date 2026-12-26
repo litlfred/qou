@@ -5359,6 +5359,7 @@ import QOU.StandardModel.StrongCPFluxPremise
 import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.StandardModel.StrongCPTextureAndRadiativeShape
 import QOU.StandardModel.StrongCouplingBetaCascade
+import QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge
 import QOU.StandardModel.Su2Generators
 import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
