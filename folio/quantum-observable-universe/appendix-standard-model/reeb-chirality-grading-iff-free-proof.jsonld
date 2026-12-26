@@ -12,7 +12,7 @@
   ],
   "label": "prf:reeb-chirality-grading-iff-free",
   "kind": "proof",
-  "title": "Proof that an odd chirality grading exists exactly when the involution is free",
+  "title": "Proof that an odd chirality grading exists exactly when the involution is free (given a transversal)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-chirality-grading-iff-free"
   ],

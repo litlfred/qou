@@ -1,6 +1,6 @@
 *Take $n$ strands, a state being a subset $S \subseteq \{0, \dots, n-1\}$, matter the even part, and $X = n - 2|S|$.*
 
-1. *On the even part every state has $X \equiv n \pmod 4$, and $X$ is odd when $n$ is odd. The even part has $2^{n-1}$ states.*
+1. *On the even part every state has $X \equiv n \pmod 4$, and $X$ is odd when $n$ is odd. For $n \geq 1$ the even part has $2^{n-1}$ states.*
 2. *For $n \geq 1$, $16 \mid 2^{n-1}$ iff $n \geq 5$. Call $n$ admissible if it is odd and $16 \mid 2^{n-1}$. Then $5$ is the least admissible $n$, $3$ is not admissible, and every odd $n \geq 5$ is.*
 3. *With a weak block of rank $2$, an admissible $n$ leaves a colour block of rank $n - 2$, which is odd and at least $3$, and equal to $3$ at $n = 5$.*
 

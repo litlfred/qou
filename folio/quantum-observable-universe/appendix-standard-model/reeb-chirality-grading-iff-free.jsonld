@@ -12,7 +12,7 @@
   ],
   "label": "prop:reeb-chirality-grading-iff-free",
   "kind": "proposition",
-  "title": "A chirality grading odd under an involution exists exactly when the involution is free",
+  "title": "A chirality grading odd under an involution exists exactly when the involution is free (given a transversal)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality",
     "papers/quantum-observable-universe/blocks/conj-type-b-folding-cpt"
