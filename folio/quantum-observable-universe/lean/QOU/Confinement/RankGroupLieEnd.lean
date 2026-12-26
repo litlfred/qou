@@ -10,6 +10,10 @@ for `SL(V)` and for the isometry group of a nondegenerate `±`-symmetric form wi
 basis (`Sp₂ₗ` for `c = −1`, the split `SO₂ₗ` of type `D_l` for `c = 1`), with the groups and
 their Lie algebras stated basis-free over `Module.End K V` (owner ruling 2026-12-19).
 
+Scope: these are specific split reductive groups, and the field needs `2 ≠ 0` and at least
+`(dim V)² + dim V` elements. `rank G = rank Lie G` is not a general fact: it fails for `𝔾ₐ`
+and for `SL₂` in characteristic two (see `AtomicityGroupRank`).
+
 * `SLEnd K V` : the units of `End(V)` of determinant one; its Lie algebra is `slEnd K V`.
 * `IsomEnd B` : the units preserving `B`; its Lie algebra is `skewAdjointLieSubalgebra B`,
   and `AtomicityTangentForm.tangent_preserves_iff` identifies the tangent points
