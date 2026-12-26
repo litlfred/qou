@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.AnnulusClassification
+import QOU.BraidsAndKnots.GenBraid.SplitConway
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
 import BraidKnotOctonion.Topology.PL.Markov.ReadsReverse
 
@@ -15,7 +16,8 @@ set_option autoImplicit false
 * `BoundsAnnulus.coeff_eq_zero` : the Conway polynomial of the boundary of an annulus has degree at most `1`,
 * `annulusIndex_eq_two_of_conway` : **a link with an unknotted component, whose Conway polynomial has a term of degree at least `2` and no
   term of degree `1`, has the orientation-annulus index `2`,**
-* `annulusIndex_whitehead` : the index of the Whitehead link is `2`.
+* `annulusIndex_whitehead` : the index of the Whitehead link is `2`, and it is not split,
+* `annulusIndex_values` : **on the non-split closed braids on three strands with two components the index takes each of the values `0`, `1`, `2`.**
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -208,5 +210,48 @@ theorem annulusIndex_whitehead : annulusIndex (closureLink whiteheadWord) = 2 :=
   obtain ⟨h1, h2⟩ := hasConway_whitehead
   obtain ⟨i, M, h3, h4⟩ := exists_unknot_comp _ h1
   refine annulusIndex_eq_two_of_conway h3 h4 h2 ?_ (n := 3) (by norm_num) ?_ <;> rw [coeff_neg, coeff_X_pow] <;> norm_num
+
+/-- **The Whitehead link is not split.** -/
+theorem not_isSplit_whitehead : ¬ IsSplit (closureLink whiteheadWord) := fun h =>
+  absurd (h.conway_eq_zero hasConway_whitehead.2) (neg_ne_zero.2 (pow_ne_zero _ X_ne_zero))
+
+/-! ### All three values -/
+
+/-- The braid `σ₁^{2 k} σ₂` on three strands. -/
+def stabTwist (k : ℕ) : BraidWord 3 := toBraidWord (List.replicate (2 * k) ((0 : Fin 2), true) ++ [(1, true)])
+
+/-- Its closure is `T(2, 2 k)`. -/
+theorem stabTwist_deltaEquiv (k : ℕ) : DeltaEquiv (closureLink (stabTwist k)) (closureLink (toBraidWord (twistWord (2 * k) true))) := by
+  refine Quotient.exact (?_ : (⟦_⟧ : LinkClass) = ⟦_⟧)
+  rw [stabTwist, ← braidLink_wordBraid, ← braidLink_wordBraid]
+  have e : QOU.LinkCarrier.wordBraid (List.replicate (2 * k) ((0 : Fin 2), true) ++ [(1, true)]) =
+      stab 1 (QOU.LinkCarrier.wordBraid (twistWord (2 * k) true)) * σlast 1 := by
+    rw [QOU.LinkCarrier.wordBraid_append, wordBraid_twistWord, QOU.LinkCarrier.wordBraid, List.map_replicate, List.prod_replicate, map_pow]
+    simp [QOU.LinkCarrier.wordBraid, QOU.LinkCarrier.letterBraid, σlast]
+  have h := congrArg closureClass (Quot.sound (MarkovStep.stabPos 1 (QOU.LinkCarrier.wordBraid (twistWord (2 * k) true))) : close _ = close _)
+  rw [e]; exact h
+
+/-- **The index takes each of the values `0`, `1` and `2`** on the closed braids on three strands that have two components and are not split:
+for the Hopf link, `T(2, 4)` and the Whitehead link. -/
+theorem annulusIndex_values {v : ℕ} (hv : v ≤ 2) :
+    ∃ w : BraidWord 3, components w = 2 ∧ ¬ IsSplit (closureLink w) ∧ annulusIndex (closureLink w) = v := by
+  have twist : ∀ k, k ≠ 0 → components (stabTwist k) = 2 ∧ ¬ IsSplit (closureLink (stabTwist k)) ∧
+      annulusIndex (closureLink (stabTwist k)) = if k = 1 then 0 else 1 := fun k hk => by
+    have e := stabTwist_deltaEquiv k
+    have h2 : (closureLink (toBraidWord (twistWord (2 * k) true))).k = 2 := (boundsAnnulus_antiparallel hk true).1
+    have h3 : (closureLink (stabTwist k)).k = 2 := (DeltaEquiv.card_eq e).trans h2
+    refine ⟨(closureLink_k_eq_components _).symm.trans h3, fun h => ?_, ?_⟩
+    · have h4 := (h.of_deltaEquiv (.symm _ _ e)).conway_eq_zero (hasConway_twistWord (2 * k) true)
+      have h5 := (coeff_conway_one k).1
+      rw [show ∇₂ (2 * k) = 0 from h4, coeff_zero] at h5
+      exact hk (by exact_mod_cast h5.symm)
+    · exact IsTorusTwo.annulusIndex_eq ⟨true, fun _ => False, inferInstance, e.trans _ _ _ (deltaEquiv_of_dedges_eq (by
+        ext ⟨x, y⟩; rw [mem_dedges_revComps]
+        simp only [false_and, false_or, not_false_eq_true, true_and]
+        exact edge_mem_comp))⟩ h3 hk
+  interval_cases v
+  · exact ⟨_, twist 1 one_ne_zero⟩
+  · exact ⟨_, twist 2 two_ne_zero⟩
+  · exact ⟨_, hasConway_whitehead.1, not_isSplit_whitehead, annulusIndex_whitehead⟩
 
 end QOU.MathlibExt.PL.GeomBraid

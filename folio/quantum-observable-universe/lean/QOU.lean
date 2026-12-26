@@ -412,6 +412,7 @@ import BraidKnotOctonion.Topology.PL.GeneralPosition
 import BraidKnotOctonion.Topology.PL.InsertAll
 import BraidKnotOctonion.Topology.PL.LinkDiagram.BraidDiagram
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Colouring
+import BraidKnotOctonion.Topology.PL.LinkDiagram.ColouringSplit
 import BraidKnotOctonion.Topology.PL.LinkDiagram.ColouringState
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Descending
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Detour
@@ -1870,6 +1871,7 @@ import QOU.BraidsAndKnots.GenBraid.ReidemeisterOfDelta
 import QOU.BraidsAndKnots.GenBraid.SeifertSurface
 import QOU.BraidsAndKnots.GenBraid.SkeinBackward
 import QOU.BraidsAndKnots.GenBraid.SkeinForward
+import QOU.BraidsAndKnots.GenBraid.SplitConway
 import QOU.BraidsAndKnots.GenBraid.SkeinTypes
 import QOU.BraidsAndKnots.GenBraid.Slab
 import QOU.BraidsAndKnots.GenBraid.StabCut
@@ -5551,6 +5553,7 @@ import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgeDirPathCont
 import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePhaseIsotopy
 import QOU.Transcendental.BraidKnotOctonion.Braiding.GenPosNear
 import QOU.Transcendental.BraidKnotOctonion.Braiding.GenPosStep
+import QOU.Transcendental.BraidKnotOctonion.Braiding.RegularNear
 import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowFar
 import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowLink
 import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowNear
