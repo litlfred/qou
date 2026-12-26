@@ -21,10 +21,10 @@ theorem sin_sub_mul_cos_lt {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
       (y * Real.sin y + y ^ 2 * Real.cos y) y := by
     intro y
     have hy2 : HasDerivAt (fun z : ℝ => z ^ 2) (2 * y) y := by
-      have h := (hasDerivAt_id y).pow 2; norm_num at h; convert h using 1
+      have h := (hasDerivAt_id y).pow 2; norm_num at h; exact h.congr_deriv (by ring)
     have h := ((hy2.mul (Real.hasDerivAt_sin y)).sub (Real.hasDerivAt_sin y)).add
       ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))
-    convert h using 1
+    refine h.congr_deriv ?_
     simp only [id_eq]
     ring
   have hmono : StrictMonoOn

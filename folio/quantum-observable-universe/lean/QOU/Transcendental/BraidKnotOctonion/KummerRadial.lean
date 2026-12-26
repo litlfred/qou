@@ -110,8 +110,8 @@ theorem hasDerivAt_tetAngle₂_ray (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r)
   -- take `-Im`
   have him : HasDerivAt (fun s : ℝ => (Complex.log (1 - ray φ s)).im)
       ((-Complex.exp ((φ : ℂ) * Complex.I) * (1 - ray φ r)⁻¹).im) r := by
-    simpa [Function.comp, mul_comm] using
-      Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hlog
+    refine (Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hlog).congr_deriv ?_
+    simp [smul_eq_mul, mul_comm]
   -- the two descriptions of `θ₂` agree on a NEIGHBOURHOOD of `r` (namely `Ioi 0`),
   -- which is all `HasDerivAt` needs — they do not agree globally
   have hev : (fun s : ℝ => tetAngle₂ (ray φ s))
@@ -171,7 +171,7 @@ theorem hasDerivAt_im_cLiTwoExt_ray (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r
   rw [hval] at hcomp
   have him : HasDerivAt (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (ray φ s)).im)
       ((-(Complex.log (1 - ray φ r)) / (r : ℂ)).im) r := by
-    simpa [Function.comp] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hcomp
+    exact Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hcomp
   have hfin : (-(Complex.log (1 - ray φ r)) / (r : ℂ)).im = tetAngle₂ (ray φ r) / r := by
     rw [tetAngle₂_eq hz, Complex.div_ofReal_im, Complex.neg_im]
   rwa [hfin] at him
@@ -266,7 +266,7 @@ theorem hasDerivAt_defect_zero (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r) :
     have hmul := (Real.hasDerivAt_log (ne_of_gt hr)).mul hu.neg
     exact hmul.congr_of_eventuallyEq hev
   have hsum := hlob.sub (hdil.add hG)
-  convert hsum using 1
+  refine hsum.congr_deriv ?_
   have hrne : r ≠ 0 := ne_of_gt hr
   field_simp
   ring
