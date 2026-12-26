@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-u-spin-coleman-glashow-borromean-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:u-spin-coleman-glashow-borromean-trace",
+  "kind": "proof",
+  "title": "Proof of the Borromean Coleman–Glashow trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-u-spin-coleman-glashow-borromean-trace"
+  ],
+  "leanRef": "qou:QOU.Eightfold.USpinColemanGlashowLambdaSigma.borromeanV3_all_three_doublet_splittings_nonzero_at_two",
+  "text": "u-spin-coleman-glashow-borromean-trace-proof.md",
+  "provenance": "authored"
+}

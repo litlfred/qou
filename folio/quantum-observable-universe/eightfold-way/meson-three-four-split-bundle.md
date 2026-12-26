@@ -1,0 +1,9 @@
+*Let $K$ be a commutative ring and $q \in K$ with $q - q^{-1}$ a unit, and write $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. Set $\dim_q \Lambda^2 W_3^{*} = [3]_q$ and, when $[2]_q = q + q^{-1}$ is also a unit, $\dim_q \mathrm{Sym}^2 W_3^{*} = [3]_q[4]_q/[2]_q$ (the Weyl quantum dimensions, taken as definitions).*
+
+1. *If $[2]_q$ is a unit, then $\dim_q \Lambda^2 W_3^{*} + \dim_q \mathrm{Sym}^2 W_3^{*} = [3]_q^2$, $[2]_q[4]_q + 1 = [3]_q^2$, $[2]_q \cdot \dim_q \mathrm{Sym}^2 W_3^{*} = [3]_q[4]_q$, and $[3]_q[4]_q = [2]_q + [4]_q + [6]_q$.*
+2. *$[2]_q[6]_q - [3]_q[4]_q = (q + q^{-1} - 2)\,[2]_q[3]_q([2]_q + [3]_q)$ and $[1]_q[12]_q - [2]_q[6]_q = (q + q^{-1} - 2)\,[6]_q([2]_q + [3]_q)([3]_q + [4]_q)$.*
+3. *In any monoid, if $s_1^2 = s_2^2 = 1$ then $s_1^{2k_1+1} s_2^{2k_2+1} s_1 s_2 = (s_1 s_2)^2$ for all $k_1, k_2$. Separately, at $q = 1$ the images of the clasp words $\sigma_1^{3}\sigma_2^{-3}\sigma_1\sigma_2^{-1}$ and $\sigma_1^{3}\sigma_2^{-5}\sigma_1\sigma_2^{-1}$ in the two-dimensional representation $S^{(2,1)}$ of $H_3(q)$ are equal, with trace $-1$.*
+
+Item 1 gives two more readings of the core $[3]_q[4]_q$ besides the fusion of [the fusion remark](#rem:meson-fusion-reading-not-selected): the quantum dimension of $V_2 \otimes \mathrm{Sym}^2 W_3^{*}$ and the sum $[2]_q + [4]_q + [6]_q$. Item 2 says that, read as Laurent polynomials, the products for the three factorisations $1 \cdot 12$, $2 \cdot 6$, $3 \cdot 4$ of $12$ differ by multiples of $q + q^{-1} - 2 = (q-1)^2/q$, so the polynomials take the same value at $q = 1$; that evaluation lies outside the hypotheses of item 2, since $q - q^{-1}$ is not a unit at $q = 1$. Item 3 says the pion and kaon clasps agree at $q = 1$, so their trace ratio there is $1$, not $12$. So a selection among these readings cannot be made at $q = 1$.
+
+> **Scope.** None of these identities selects the reading used in the corpus; like the fusion remark, this records alternatives, not a derivation.
