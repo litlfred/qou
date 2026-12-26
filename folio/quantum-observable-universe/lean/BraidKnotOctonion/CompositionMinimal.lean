@@ -52,7 +52,7 @@ theorem lt_of_index_lt (c : Composition n) {x y : Fin n} (h : c.index x < c.inde
 theorem index_sortPerm {c c' : Composition n} (m : BlockMatch c c') (l : Fin n) :
     c.index (sortPerm m l) = m.toEquiv (c'.index l) := by
   have := congrFun (inv_smul_index_sortPerm m) l
-  simpa [smul_arrow_apply] using this
+  simpa [smul_arrow_apply, Equiv.Perm.inv_def] using this
 
 /-- A Young element does not move a label out of its block. -/
 theorem index_apply_of_mem {c : Composition n} {v : Perm (Fin n)}
