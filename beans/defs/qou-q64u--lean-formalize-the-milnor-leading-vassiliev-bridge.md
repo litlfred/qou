@@ -2,7 +2,7 @@
 # qou-q64u
 $schema: bean/1.0.0
 title: Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-26T21:30:00Z
 parent: b9cj
 ---
 
@@ -34,3 +34,14 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+## 2026-12-26 — claimed (thread "Prove Milnor invariants are leading Vassiliev invariants")
+Literature check: the theorem behind 2(A−1) is Habiro, "Finite type invariants and Milnor invariants for Brunnian links" (arXiv math/0510534), Theorems 1.1 and 1.2. It is not Bar-Natan 1995 or Habegger–Masbaum 2000.
+- An A-component Brunnian link is C_{A−1}-equivalent to the unlink, so no invariant of degree < 2(A−1) separates them.
+- In degree 2(A−1), any invariant minus its unlink value is a quadratic form in the length-A Milnor invariants.
+
+The class `BrunnianVassilievBridge` on main is misstated:
+- `vassiliev_trivial_below` says `val L = 0` where it should say `val L = val unlink`; a constant refutes it.
+- `muBar_realized` holds for a constant, so it says nothing.
+
+The route is put to the owner on a card. The recommended route is to fix the class, then prove the exact order of the Hecke trace deficit at the ring level.
