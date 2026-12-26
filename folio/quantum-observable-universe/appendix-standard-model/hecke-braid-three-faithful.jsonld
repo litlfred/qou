@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-braid-three-faithful",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-braid-three-faithful",
+  "kind": "proposition",
+  "title": "The three-strand braid group embeds in the units of the Hecke algebra at generic q, and does not at a root of unity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/prop-burau-three-sign-specialisation-kernel"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-braid-three-faithful"
+  ],
+  "tags": [
+    "braid-group",
+    "hecke-algebra",
+    "faithfulness"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeHeckeBraidThree.heckeBraidThree_injective",
+  "text": "hecke-braid-three-faithful.md",
+  "provenance": "authored"
+}
