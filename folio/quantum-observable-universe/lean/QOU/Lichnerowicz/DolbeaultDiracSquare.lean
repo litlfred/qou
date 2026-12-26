@@ -156,6 +156,19 @@ theorem skew_adjoint_of_closed (τ : A →ₗ[K] K) (δ : A →ₗ[K] A)
 
 end TraceDuality
 
+/-! ### The Dolbeault reading, bundled (`prop:dolbeault-reading-square`) -/
+
+/-- **The degree-zero block of the scaled Dolbeault–Dirac square is the Laplacian.**
+(1) For linear `A : V₀ → V₁`, `A' : V₁ → V₀` and `c` with `c² = 2`, the odd operator
+`c · D` squares, on degree `0`, to `(2 A' A x, 0)`: no cross terms and no degree mixing.
+(2) In complex dimension one, `Δ_d = -ρ⁻¹(∂ₓ² + ∂ᵧ²)` equals `2 ∂̄*∂̄ = 2(-2ρ⁻¹ ∂_z ∂_z̄)`. -/
+theorem dolbeault_reading {E : Type*} [CommRing E] (A : V₀ →ₗ[R] V₁) (A' : V₁ →ₗ[R] V₀) (c : R)
+    (hc : c * c = 2) (x : V₀) (h i r dx dy : E) (hh : 2 * h = 1) (hi : i * i = -1) :
+    (c • dirac A A') ((c • dirac A A') (x, 0)) = ((2 : R) • A' (A x), 0) ∧
+      -(r * (dx * dx + dy * dy)) = 2 * (-(2 * r * (dz h i dx dy * dzbar h i dx dy))) := by
+  refine ⟨Prod.ext (scaled_dirac_sq_fst A A' c hc x) ?_, kahler_identity_dim_one h i r dx dy hh hi⟩
+  simp
+
 export QOU.PreTranscription.T2BraidedPreFibre
   (biprodOddDirac biprodOddDirac_sq biprodOddDirac_sq_degree_zero
    scaled_biprodOddDirac_sq_degree_zero)
