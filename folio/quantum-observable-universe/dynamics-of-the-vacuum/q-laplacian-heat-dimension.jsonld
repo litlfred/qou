@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-laplacian-heat-dimension",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-laplacian-heat-dimension",
+  "kind": "remark",
+  "title": "Heat-trace dimension of the $q$-Laplacian on two quantum planes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-laplacian-diagonal-by-degree",
+    "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-q-laplacian-diagonal-by-degree",
+  "tags": [
+    "laplacian",
+    "quantum-plane",
+    "spectrum",
+    "heat-kernel",
+    "dimension",
+    "no-go"
+  ],
+  "text": "q-laplacian-heat-dimension.md",
+  "provenance": "authored"
+}
