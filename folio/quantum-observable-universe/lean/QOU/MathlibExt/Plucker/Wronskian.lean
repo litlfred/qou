@@ -261,7 +261,7 @@ theorem det_map {n : ℕ} (v : Fin n → Fin n → k) :
     rw [e1, e2, Units.smul_def, Units.smul_def, map_zsmul, map_one]
   have := congrArg (fun F => F v) key
   (try simp only at this)
-  convert this using 2
+  first | exact this | (convert this using 2 <;> rfl)
 
 /-- **A change of basis with constant coefficients multiplies the Wronskian by a constant.** -/
 theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : Fin n → K) :
@@ -275,8 +275,11 @@ theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : F
     simp only [column, Function.comp_apply, wronskianMap, FunLike.coe_sum, Finset.sum_apply,
       LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul]
     rw [hlin, map_sum]
+    rw [LinearMap.sum_apply, Finset.sum_apply]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [map_smul, hlin, Algebra.smul_def]
+    simp only [LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul,
+      column, map_smul, hlin]
+    rw [Algebra.smul_def]
   rw [wronskian_eq D, hM, Module.Basis.det_comp, ← wronskian, det_map]
 
 /-- `b.det (e₀, (0, w j)ⱼ) = b.det w`. -/

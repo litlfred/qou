@@ -42,7 +42,7 @@ theorem sphDeg_of_homotopic {G : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : SphMa
       Quaternion.imJ_smul, Quaternion.imK_smul, Quaternion.re_one, Quaternion.imI_one, Quaternion.imJ_one, Quaternion.imK_one, g0, smul_eq_mul] at e
     linear_combination -e - (-(v x * G x).re) ^ 2 * g
   obtain ⟨a, ψ, cψ, pψ, hψ⟩ := exists_angle (Quaternion.continuous_re.comp cv) (Quaternion.continuous_re.comp (cv.mul cG)).neg
-    (fun x i => by simp only [Function.comp, v, pW 1 x i]) (fun x i => by simp only [Function.comp, v, pW 1 x i, h.per x i]) n
+    (fun x i => by simp only [Function.comp, v, pW 1 x i]) (fun x i => by simp only [Function.comp, Pi.neg_apply, Pi.mul_apply, v, pW 1 x i, h.per x i]) n
   refine ⟨a, ?_⟩
   rw [← sphDeg_expMap h a]
   let K : ℝ × E3 → ℍ[ℝ] := fun q => circ (cos (linAng a q.2 + (1 - q.1) * ψ q.2)) (sin (linAng a q.2 + (1 - q.1) * ψ q.2)) (G q.2)
