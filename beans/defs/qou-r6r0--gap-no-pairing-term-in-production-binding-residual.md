@@ -2,10 +2,10 @@
 # qou-r6r0
 $schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-26T12:25:00Z
+updated_at: 2026-12-26T12:45:00Z
 parent: qou-v2om
 ---
 
@@ -75,3 +75,9 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 
 ## 2026-12-26 claimed (thread "Diagonalise the ΔN=2 deformed oscillator")
 Re-claimed after more than 48 h quiet (last update 2026-12-24 02:07Z; the swarm holding it is stopped). Question taken: production's pairing has one constant left, the average gap Δ̄ = 3 w_tet/√A, since G is renormalised from Δ̄ inside the LN window. Is that term derivable, or already supplied by the like-bond network (issue #18788: about 71 % of ⁴He's term may be counted twice)? First step: measure the odd-even staggering the production binding gives with the explicit term removed, model-internal only, and compare it with 3 w_tet/√A. Preregistered before any number; no measured value enters the comparison.
+
+## 2026-12-26 result and claim released (thread "Diagonalise the ΔN=2 deformed oscillator")
+Read on main c86e9601bd (`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`).
+- **G is not a separate constant.** Production and c1bP fix G inside the LN window from the average gap, 1/G = Σ_{m=1}^{10} 1/√(((m − ½)d̃)² + Δ̄²). So G is an exact function of Δ̄, d̃ and the window; nothing about G is left beyond Δ̄. Stages 20–23 of qou-11j1 dealt with the window.
+- **Δ̄ = 3 w_tet/√A is the one constant left, and it is not derivable on the current premises.** In the bulk formula (A > 16), the only odd-even source is `pair_four_parity(3 w_tet/√A, …)`. The volume, surface, symmetry, shell, octupole and Coulomb terms have no parity dependence. `pauli_4n_core_and_seniority_blocking_mev` only scales g_pair (even blocking). So there is no double count in the bulk; the ⁴He one (issue #18788) is a light-regime matter. Deriving Δ̄ needs a pair attraction, and the owner's ruling of 2026-12-24 07:09:53Z (bond energies are net) removes the only one the network had (see the 2026-12-23/24 notes above). That 3 w_tet ≈ 12 MeV is close to Bohr–Mottelson's 12 MeV is a closeness to a fitted constant, so it cannot be used to choose.
+- Nothing computed or wired. This stays open until a new attraction premise exists, which is the owner's call. Claim released.
