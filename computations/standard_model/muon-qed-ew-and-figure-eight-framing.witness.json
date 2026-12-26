@@ -1,0 +1,273 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:26:41.790332+00:00",
+  "commitSha": "728ce34f4c89efd018ea00c84ba5c741894a3205",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_and_bgss_exact_series_14_of_14_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge + exact BGSS small-x/large-x expansions"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_below_1e_95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Dual-engine 115-dps FLINT arb/acb vs mpmath across 10 BGSS/Habiro/Kuperberg quantities (max rel diff = 2.630614e-98)"
+    },
+    {
+      "name": "bgss_exact_equal_mass_and_asymptotic_expansions_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact BGSS (2007) Eq. (15) evaluated at x=1, x=m_e/m_mu (O(x^6 ln x) ~ 1.07e-14), and x=m_tau/m_mu (O(x^-6 ln x) ~ 1.81e-9)"
+    },
+    {
+      "name": "bgss_net_power_suppressed_qed_shift_strictly_positive_wrong_sign",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MuonQedEwAndFigureEightFramingBridge.bgss_power_suppressed_wrong_sign_obstruction"
+    },
+    {
+      "name": "fig8_habiro_J1_to_J5_amphichiral_and_strictly_increasing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MuonQedEwAndFigureEightFramingBridge.habiroJ_amphichiral & habiroJ_strict_ordering"
+    },
+    {
+      "name": "kuperberg_A2_minus_A1_fig8_eq_h2_q5_and_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MuonQedEwAndFigureEightFramingBridge.kuperberg_A2_vs_A1_fig8_exact"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 90,
+  "computation": "muon-qed-ew-and-figure-eight-framing",
+  "scriptFile": "muon_qed_ew_and_figure_eight_framing_probe.py",
+  "scriptHash": "163b28129b88",
+  "scriptCommitSha": "728ce34f4c89efd018ea00c84ba5c741894a3205",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_qed_ew_and_figure_eight_framing_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_qed_ew_and_figure_eight_framing_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb/acb) + mpmath + exact SymPy closure audit of all muon-side perturbative QED (exact 2L BGSS Eq. (15) & 3L) / 1-loop EW (W,Z,H) self-energies and algebraic figure-eight (4_1) ribbon-framing, Habiro J_1..J_5, Kashaev volume-conjecture, and Kuperberg A_2/A_1 invariants.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge",
+    "sympy_stage_t2_and_bgss_checks": {
+      "count": 14,
+      "all_zero": true,
+      "defects": {
+        "jones_41_amphichiral": "0",
+        "jones_41_eq_q3_minus_q2": "0",
+        "jones_41_N64_bulk_gap": "0",
+        "hecke_h2_N64_bulk_gap": "0",
+        "habiro_J2_eq_jones41": "0",
+        "habiro_J3_amphichiral": "0",
+        "habiro_J4_amphichiral": "0",
+        "habiro_J5_amphichiral": "0",
+        "homfly_A1_eq_1_plus_h2_q3": "0",
+        "kuperberg_A2_minus_A1_eq_h2_q5": "0",
+        "bgss_equal_minus_massless": "0",
+        "ew_universal_cancellation": "0",
+        "bgss_small_x_series_to_x4_exact": "0",
+        "bgss_large_x_series_to_inv_x4_exact": "0"
+      }
+    },
+    "diagnostic_muon_side_target_from_boundary": {
+      "role": "diagnostic_comparison_only",
+      "q0_proton_pin_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r_mu_bare_QOU_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "required_muon_side_shift_ppb": "-211.20581985077",
+      "codata2022_muon_rel_unc_ppb": "22.247125816072",
+      "baseline_pull_sigma": "9.4936247587586",
+      "w2_smooth_41_saddle_envelope_ppb": "216.31483619864"
+    },
+    "part_A_perturbative_qed_and_ew_115dps": {
+      "alpha_over_pi_sq_ppb": "5395.4902632447",
+      "alpha_over_pi_cube_ppb": "12.532749802341",
+      "bgss_z_FM_0_exact_85dps": "1.562050366757446551569540916656345927942808283936732552201112448018337068534933770250",
+      "bgss_z_FM_1_exact_85dps": "-0.1553507335148931031390818333126918558856165678734651044022248960366741370698675405003",
+      "bgss_small_x_asymp_abs_err_at_me_over_mmu": "1.0717850565070e-14",
+      "bgss_large_x_asymp_abs_err_at_mtau_over_mmu": "1.8096203797720e-9",
+      "channels_in_ppb": {
+        "qed_1loop_msbar_to_pole_ratio_ln": "-18576512.059079",
+        "qed_2loop_msbar_to_pole_3lepton_ratio": "16618.485190176",
+        "qed_2loop_thomson_running_ln": "-19177.726127861",
+        "qed_2loop_e_in_mu_massless_limit": "-8428.0275445376",
+        "qed_2loop_e_in_mu_finite_power_exact": "64.197443216561",
+        "qed_2loop_e_in_mu_linear_pi2_over_4": "64.385303385018",
+        "qed_2loop_tau_in_mu_heavy_decoupling_exact": "-9.6032730905510",
+        "qed_2loop_mu_in_e_heavy_decoupling_exact": "-0.10569983119706",
+        "qed_2loop_tau_in_e_heavy_decoupling_exact": "-0.00054167034834491",
+        "qed_2loop_net_finite_power_suppressed_ratio": "54.700411627555",
+        "qed_3loop_bgss_massless_e_in_mu": "14.826243016170",
+        "qed_3loop_bgss_finite_power_e_in_mu": "-1.3927203184209",
+        "ew_1loop_bare_GF_m_mu2_scale": "1.1660913855093",
+        "ew_1loop_log_MW_enhanced_scale": "15.472109288876",
+        "ew_1loop_higgs_at_MZ": "-0.23436175474087"
+      },
+      "qed_2loop_e_in_mu_power_85dps": "6.419744321656097943675974195652233083131174143689679901144980714726133773824877541060e-8",
+      "qed_2loop_tau_in_mu_dec_85dps": "-9.603273090551016800668141313272261996514572366812849389736213602094781309761949713390e-9",
+      "qed_2loop_net_power_ratio_85dps": "5.470041162755537117681545803709091448081033632039858124266505400977859784735874417174e-8"
+    },
+    "part_B_fig8_framing_habiro_kuperberg_115dps": {
+      "fig8_writhe": 0,
+      "N64_bulk_gap_powers_ppb": {
+        "Q_pow1": "10896866.707122",
+        "Q_pow2": "118741.70403279",
+        "Q_pow3": "1293.9125214219",
+        "Q_pow4": "14.099592276611",
+        "h0_sq": "43706208.532522"
+      },
+      "habiro_colored_jones_N1_to_N5": {
+        "N_1": {
+          "J_N_at_q0_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "amphichiral_abs_diff_q0_vs_q0inv": "0",
+          "excess_over_1_ppb": "0"
+        },
+        "N_2": {
+          "J_N_at_q0_85dps": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+          "amphichiral_abs_diff_q0_vs_q0inv": "0e-104",
+          "excess_over_1_ppb": "32809341.825400",
+          "Kashaev_J_N_at_exp_2pi_i_over_N_85dps": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "volume_conjecture_residual_lnJ_over_N_minus_Vol_over_2pi": "0.48165300899760",
+          "J_N_at_exp_i_pi_over_N_85dps": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "N_3": {
+          "J_N_at_q0_85dps": "1.092729527805704967941526378268235905575831995551970740190512890857119302343171741232",
+          "amphichiral_abs_diff_q0_vs_q0inv": "0e-104",
+          "excess_over_1_ppb": "92729527.805705",
+          "Kashaev_J_N_at_exp_2pi_i_over_N_85dps": "13.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "volume_conjecture_residual_lnJ_over_N_minus_Vol_over_2pi": "0.53191717193440",
+          "J_N_at_exp_i_pi_over_N_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "N_4": {
+          "J_N_at_q0_85dps": "1.189619131679209551811019111838901127750173606805424030394746473255146388395975006883",
+          "amphichiral_abs_diff_q0_vs_q0inv": "0e-104",
+          "excess_over_1_ppb": "189619131.67921",
+          "Kashaev_J_N_at_exp_2pi_i_over_N_85dps": "27.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "volume_conjecture_residual_lnJ_over_N_minus_Vol_over_2pi": "0.50089326928163",
+          "J_N_at_exp_i_pi_over_N_85dps": "0.4142135623730950488016887242096980785696718753769480731766797379907324784621070388504"
+        },
+        "N_5": {
+          "J_N_at_q0_85dps": "1.342714341617095068256310201753836669407709942858865621704712986293856823228916868035",
+          "amphichiral_abs_diff_q0_vs_q0inv": "0e-104",
+          "excess_over_1_ppb": "342714341.61710",
+          "Kashaev_J_N_at_exp_2pi_i_over_N_85dps": "50.47213595499957939281834733746255247088123671922305144854179449082104185127560979883",
+          "volume_conjecture_residual_lnJ_over_N_minus_Vol_over_2pi": "0.46121833692787",
+          "J_N_at_exp_i_pi_over_N_85dps": "-1.236067977499789696409173668731276235440618359611525724270897245410520925637804899414"
+        }
+      },
+      "kuperberg_fig8_homfly": {
+        "P_41_A1_at_q0_85dps": "1.133028858261854266156394581639124831696020380796138455721330228729225244722330414686",
+        "P_41_A2_at_q0_85dps": "1.361194553273076722338965041221269485230707599163094423445210940835708939555306228955",
+        "P_A2_minus_P_A1_85dps": "0.2281656950112224561825704595821446535346872183669559677238807121064836948329758142686",
+        "identity_residual_vs_h2_q5": "0e-104",
+        "ratio_P_A2_over_P_A1_85dps": "1.201376772839876854318958162161775509980453643594224635100290719297904451445981024114",
+        "ratio_excess_over_1_ppb": "201376772.83988"
+      }
+    },
+    "dual_engine_crosscheck_115dps": {
+      "work_dps": 115,
+      "output_dps": 85,
+      "max_rel_diff_flint_vs_mpmath": "2.630614e-98",
+      "per_observable_rel_diff": {
+        "Vol_4_1": "2.4323e-108",
+        "z_FM_e_in_mu": "1.08221e-108",
+        "shift_e_in_mu_power": "1.03843e-110",
+        "shift_tau_in_mu_dec": "1.0423e-107",
+        "shift_mu_in_e_dec": "4.45131e-101",
+        "net_2l_qed_power_ratio": "2.63061e-98",
+        "habiro_J5_q0": "2.73011e-108",
+        "kashaev_J5": "9.45045e-109",
+        "kuperberg_ratio_A2_A1": "6.43918e-110",
+        "saddle_envelope": "2.5527e-108"
+      }
+    },
+    "honest_closure_verdict": {
+      "fake_retirements": 0,
+      "part_A_perturbative_qed_ew_verdict": "EXHAUSTIVELY RULED OUT: Logarithmic 1L/2L QED shifts (-1.86%, +16.6 ppm, -19.2 ppm) and massless 2L e-in-mu (-8.43 ppm) are 40x to 88,000x larger than -211.206 ppb. Exact BGSS (2007) Eq. (15) finite power-suppressed 2L QED gives +64.197 ppb (e-in-mu, 2x larger than the QCD-normalized pi^2/8 estimate due to T_F^{QED}/T_F^{QCD}=2), -9.603 ppb (tau-in-mu), +0.106 ppb (mu-in-e), yielding net +54.700 ppb — WRONG SIGN and 3.86x too small. 3L QED (12.53 ppb scale; +14.8 ppb massless, -1.4 ppb finite) and 1L EW (flavor-universal leading cancellation leaving 1.17-15.5 ppb W/Z and -0.23 ppb Higgs) are 14x to 900x too small.",
+      "part_B_fig8_framing_habiro_kuperberg_verdict": "EXHAUSTIVELY RULED OUT: 4_1 amphichirality forces w(4_1) = 0 (zero linear ribbon framing; any nonzero w breaks 4_1 = \\overline{4_1} and N32 parity). Even-in-h N64 polynomial powers |Q|^k (1.09e7, 1.19e5, 1294, 14.1 ppb) miss -211.206 ppb at every integer order. Habiro J_2..J_5(4_1; q_0) (+3.3% to +34.3%), Kashaev finite-N volume residuals (+0.46 to +0.53), and Kuperberg A_2/A_1 (+20.14%, P^{A_2}-P^{A_1}=h^2[5]_q>0) are all O(10^{-2}-1) (>10^5x too large and wrong sign).",
+      "strike_team_B_implication": "Combined with #19269 (blocking proton/alpha-side escape), the -211.206 +- 22.2 ppb muon-side residual is forced strictly into the non-perturbative exponential / resurgent 4_1 saddle sector (~exp(-pi^2/(6 ln q_0)) ~ 10^{-7}, matching #19267's smooth saddle envelope 216.315 ppb) or a non-perturbative hadronic/QED threshold effect."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23 & #19239 §4: CODATA 2022 and PDG 2024 values enter strictly as post-derivation diagnostic comparison targets; zero measurement-based pass/fail gates and zero leakage into QOU algebraic derivations or Stage-T2 Lean proofs.",
+      "authoritative_sources": [
+        "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Z. Phys. C 48 (1990) 673",
+        "S. Bekavac, A. Grozin, D. Seidel, and M. Steinhauser, JHEP 10 (2007) 006 [arXiv:0708.1729]"
+      ],
+      "references": {
+        "codata_2022": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., Rev. Mod. Phys. 97 (2025) 025002",
+          "role": "experimental_comparison_target_only",
+          "alpha_inv_0": "137.035999177",
+          "alpha_inv_0_unc": "0.000000021",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "m_e_MeV": "0.51099895069"
+        },
+        "pdg_2024": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001",
+          "role": "experimental_comparison_target_only",
+          "m_tau_MeV": "1776.86",
+          "m_tau_unc_MeV": "0.12",
+          "G_F_GeV_m2": "1.1663788e-5",
+          "M_W_exCDF_GeV": "80.3692",
+          "M_Z_GeV": "91.1876",
+          "m_H_GeV": "125.20"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluated at baseline proton-pinned q_0 to audit all muon-side perturbative QED/EW and 4_1 framing channels against the -211.206 ppb diagnostic gap.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

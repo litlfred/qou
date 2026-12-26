@@ -74,7 +74,7 @@ noncomputable def leadingWeight (h : ℝ) : ℝ := (3 / 4) * h ^ 4
 theorem borrDeficit_mul (h : ℝ) : borrDeficit h * (h ^ 2 + 4) = h ^ 4 * (3 + h ^ 2) := by
   unfold borrDeficit
   have hpos : h ^ 2 + 4 ≠ 0 := by positivity
-  field_simp
+  exact div_mul_cancel₀ _ hpos
 
 /-- For `h ≠ 0` the deficit is strictly positive (a positive-coefficient series). -/
 theorem borrDeficit_pos (h : ℝ) (hh : h ≠ 0) : 0 < borrDeficit h := by
@@ -167,7 +167,7 @@ theorem borrDeficit_sub_leadingWeight_mul (h : ℝ) :
     (borrDeficit h - leadingWeight h) * (h ^ 2 + 4) = (1 / 4) * h ^ 6 := by
   unfold borrDeficit leadingWeight
   have hpos : h ^ 2 + 4 ≠ 0 := by positivity
-  field_simp
+  rw [sub_mul, div_mul_cancel₀ _ hpos]
   ring
 
 end QOU.MassTheory.VassilievMagnitudeA3

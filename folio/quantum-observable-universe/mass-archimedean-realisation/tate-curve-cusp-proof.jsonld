@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tate-curve-cusp",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tate-curve-cusp",
+  "kind": "proof",
+  "title": "Proof: the Tate curve over $\\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tate-curve-cusp"
+  ],
+  "text": "tate-curve-cusp-proof.md",
+  "provenance": "authored"
+}

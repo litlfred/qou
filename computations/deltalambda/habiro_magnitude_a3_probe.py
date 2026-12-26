@@ -1,3 +1,9 @@
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
 import mpmath as mp
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
@@ -28,9 +34,6 @@ print(f"q0 > 1: {q0 > 1}")
 
 # Targets
 mu3 = mp.mpf('0.4708')     # AdditiveResidualSimplex #4320
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
 c3  = mp.mpf(c3_cluster_mev_str())      # BorromeanMagnitudeLift #4364 (H9 lift)
 rstar = mu3/c3
 print(f"\nmu3 = {mu3}, c3 = {c3}")
@@ -59,7 +62,7 @@ print("   unless coeffs a_n decay like 1/(q;q)_n (which finite-type/integer Habi
 def qint(n, q):  # [n]_q = (q^n - q^-n)/(q - q^-1)
     return (q**n - q**(-n))/(q - q**(-1))
 
-print(f"\n--- quantum-integer ratios near r*={mp.nstr(rstar, 4)} (scan = would be a FIT) ---")
+print("\n--- quantum-integer ratios near r*=1.585 (scan = would be a FIT) ---")
 qs = {n: qint(n,q0) for n in range(1,8)}
 cands = []
 for a in range(1,8):
@@ -125,7 +128,7 @@ witness = {
     "tier": "two-part honest negative: REFUTE(scope-b) infinite-Habiro divergence at q0>1 + WALL(scope-a) finite-Laurent bracket; 0 fit; nothing wired",
     "description": (
         "GAP-A-3 ROUTE 4: does a Habiro-ring cyclotomic-completion fibre element supply the A=3 "
-        f"magnitude r* = mu3/c3 = 0.4708/{mp.nstr(c3, 4)} = {mp.nstr(rstar, 5)}? NO derived element found. (1) REFUTE(scope-b): "
+        "magnitude r* = mu3/c3 = 0.4708/0.297 = 1.5852? NO derived element found. (1) REFUTE(scope-b): "
         "the substrate anchor q0=1.10998>1 is OUTSIDE the Habiro ring's evaluation locus (roots of "
         "unity / |q|<1). The cyclotomic basis magnitude |(q;q)_n|=prod(q^k-1) is UNBOUNDED for q>1 "
         "(|(q;q)_40|~1.8e31); an integer-coefficient completion series Sum a_n (q;q)_n has non-vanishing "

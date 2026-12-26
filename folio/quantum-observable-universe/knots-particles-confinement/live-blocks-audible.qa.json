@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ceb1f9eb93c",
+          "ts": "731e4c8415a2",
+          "lean": "dd9a5691bf57",
+          "lean_statement": "d48cd4cec749"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:55:58.788Z",
+        "reviewed_sha": "09e732563f8c85f2e33c38a3d495bea1eb3775ea",
+        "evidence": "Items 1-5 match QOU.LiveBlocksAudible (item 4 is radical_iff_live_blocks_vanish); the closing remark on the Markov trace matches jones_markov_trace (weights, vanishing, radical)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:55:58.788Z"
+}

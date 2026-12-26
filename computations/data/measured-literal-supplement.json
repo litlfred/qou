@@ -1,0 +1,49 @@
+{
+  "_metadata": {
+    "purpose": "Measured and nominal constants that scripts/measured-literal-audit.py must recognise when typed as literals, and that no committed registry holds: PDG 2024 review-section values absent from the Listings export library/pdg-2024/values.json, superseded PDG 2022 values still typed in probes, and IAU/IERS astronomical constants (folio/references/iau2024.json is a citation record without values).",
+    "format": "section -> {_source, values: key -> {quantity, value, unit}}; value is the digit string as published",
+    "not_a_source_of_truth": "Probes must not read model inputs from this file. It only lets the audit recognise these numbers."
+  },
+  "pdg2024_reviews": {
+    "_source": "R. L. Workman et al. / S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024): Electroweak Model review (alpha, sin^2 theta), CKM review (V_ud, V_us), Baryon Listings summary (g_A), Leptonic decays of charged pseudoscalar mesons review (f_pi, f_K), Muon anomalous magnetic moment review (a_mu)",
+    "values": {
+      "alpha_em_inv_MZ": {"quantity": "1/alpha_hat(M_Z), MSbar", "value": "127.930", "unit": ""},
+      "sin2_theta_W_MSbar": {"quantity": "sin^2 theta_hat_W(M_Z), MSbar", "value": "0.23122", "unit": ""},
+      "sin2_theta_eff_lept": {"quantity": "sin^2 theta_eff^lept", "value": "0.23153", "unit": ""},
+      "V_ud": {"quantity": "|V_ud|", "value": "0.97367", "unit": ""},
+      "V_us": {"quantity": "|V_us|", "value": "0.22431", "unit": ""},
+      "g_A": {"quantity": "neutron g_A/g_V (magnitude)", "value": "1.2754", "unit": ""},
+      "f_pi_pm_MeV": {"quantity": "f_pi+", "value": "130.41", "unit": "MeV"},
+      "f_K_pm_MeV": {"quantity": "f_K+", "value": "155.7", "unit": "MeV"},
+      "a_mu": {"quantity": "muon anomaly a_mu (experimental average)", "value": "0.00116592059", "unit": ""}
+    }
+  },
+  "pdg2022_superseded": {
+    "_source": "R. L. Workman et al. (Particle Data Group), Prog. Theor. Exp. Phys. 2022, 083C01 (2022); superseded by PDG 2024 but still typed in probes",
+    "values": {
+      "M_Z_GeV": {"quantity": "Z mass", "value": "91.1876", "unit": "GeV"},
+      "M_W_GeV": {"quantity": "W mass", "value": "80.377", "unit": "GeV"},
+      "m_tau_MeV": {"quantity": "tau mass", "value": "1776.86", "unit": "MeV"},
+      "m_t_GeV": {"quantity": "top mass (direct)", "value": "172.69", "unit": "GeV"},
+      "m_B_pm_MeV": {"quantity": "B+- mass", "value": "5279.34", "unit": "MeV"},
+      "alpha_em_inv_MZ": {"quantity": "1/alpha_hat(M_Z), MSbar", "value": "127.951", "unit": ""},
+      "sin2_theta_W_MSbar": {"quantity": "sin^2 theta_hat_W(M_Z), MSbar", "value": "0.23121", "unit": ""}
+    }
+  },
+  "iau_measured": {
+    "_source": "IAU 2009 Resolution B2 / IAU 2015 Resolution B3 (current best estimates; reference record folio/references/iau2024.json); IERS Conventions (2010), Table 1.1 for GM_earth",
+    "values": {
+      "GM_earth": {"quantity": "geocentric gravitational constant (TT)", "value": "3.986004418e14", "unit": "m^3 s^-2"},
+      "GM_sun": {"quantity": "heliocentric gravitational constant", "value": "1.32712440041e20", "unit": "m^3 s^-2"},
+      "M_sun_kg": {"quantity": "solar mass, GM_sun/G (CODATA G)", "value": "1.98841e30", "unit": "kg"}
+    }
+  },
+  "iau_nominal": {
+    "_source": "IAU 2012 Resolution B2 (astronomical unit, exact); IAU 2015 Resolution B3 (nominal solar values, exact by definition); reference record folio/references/iau2024.json",
+    "values": {
+      "au_m": {"quantity": "astronomical unit", "value": "149597870700", "unit": "m"},
+      "R_sun_nominal": {"quantity": "nominal solar radius", "value": "6.957e8", "unit": "m"},
+      "L_sun_nominal": {"quantity": "nominal solar luminosity", "value": "3.828e26", "unit": "W"}
+    }
+  }
+}

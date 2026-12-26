@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:05:18.275710+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2026-12-26T11:31:31.425894+00:00",
+  "commitSha": "733a90979c6c52c8b17adaa9a895694d53b8aaaf",
   "assertions": [
     {
       "name": "imq_small_and_sign_flipped",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 6,
+  "durationMs": 3,
   "computation": "qbeta-c3-imq-decay-projection",
   "scriptFile": "qbeta_c3_imq_decay_projection_probe.py",
-  "scriptHash": "1732ecdd001a",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "a4fe1bf9a1fd",
+  "scriptCommitSha": "c33c7e478fd0d3e00cd1dd6578dd56a16cb1a63c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

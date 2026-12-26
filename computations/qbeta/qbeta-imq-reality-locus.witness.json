@@ -118,5 +118,9 @@
       "detail": "at q = q_0 + 1e-3 i, Im(Q_beta) under E1 is not 0 -- the test can see a non-real Q_beta too"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "computedAt": "2026-12-22T23:05:29.019310+00:00",
+  "scriptFile": "qbeta_imq_reality_locus_probe.py",
+  "scriptHash": "e0b1fbd78f4f",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d"
 }

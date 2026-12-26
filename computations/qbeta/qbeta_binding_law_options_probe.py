@@ -123,26 +123,30 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-QB = mp.mpf("0.78233340931")
-M_E = mp.mpf("0.51099895069")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+    QB = mp.mpf(_Q_N_STR)
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
 
-# --- the closed form (derived; qbeta_bond_factors_derived_probe.py) ----------
-T_P = ((Q0**22 + Q0**20 + 2*Q0**18 + 2*Q0**16 + 3*Q0**14 + 2*Q0**12
-        + Q0**10 - Q0**8 - Q0**4 - Q0**2 - 1) / (4*Q0**9*(Q0**2 + 1)**2))
-T_N = ((Q0**18 - Q0**16 + 2*Q0**14 - 2*Q0**12 + 4*Q0**10 - 3*Q0**8
-        + 3*Q0**6 - 2*Q0**4 + Q0**2 - 1) / (4*Q0**9))
-B_PP = Q0**3 / (Q0**2 + 1)
-B_NN = 1 / (Q0**3 + Q0)
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
+    # --- the closed form (derived; qbeta_bond_factors_derived_probe.py) ----------
+    T_P = ((Q0**22 + Q0**20 + 2*Q0**18 + 2*Q0**16 + 3*Q0**14 + 2*Q0**12
+            + Q0**10 - Q0**8 - Q0**4 - Q0**2 - 1) / (4*Q0**9*(Q0**2 + 1)**2))
+    T_N = ((Q0**18 - Q0**16 + 2*Q0**14 - 2*Q0**12 + 4*Q0**10 - 3*Q0**8
+            + 3*Q0**6 - 2*Q0**4 + Q0**2 - 1) / (4*Q0**9))
+    B_PP = Q0**3 / (Q0**2 + 1)
+    B_NN = 1 / (Q0**3 + Q0)
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
 
-# `E_0 = m_e / (q0 (q0 - 1))` -- the scale of the log functional. A closed
-# substrate expression, NOT a fourth calibration: it is the one already carried
-# by computations/binding_log_free_energy.py.
-import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
+    # `E_0 = m_e / (q0 (q0 - 1))` -- the scale of the log functional. A closed
+    # substrate expression, NOT a fourth calibration: it is the one already carried
+    # by computations/binding_log_free_energy.py.
+    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -204,6 +208,11 @@ def _lstsq2(rows, y):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

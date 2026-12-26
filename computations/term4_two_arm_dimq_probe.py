@@ -44,7 +44,7 @@ from mpmath import mp
 
 import probe_term4_conventions as P
 
-mp.dps = 60
+_WORK_DPS = 60
 Q0 = P.Q0
 
 
@@ -69,6 +69,11 @@ def arms(A: int):
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     print(f"q0 = {mp.nstr(Q0, 20)}   (units: m_e)")
     hdr = ("A", "n", "production", "hook arm", "sl2 arm", "tau0 arm",
            "sl2-prod", "hook-prod")

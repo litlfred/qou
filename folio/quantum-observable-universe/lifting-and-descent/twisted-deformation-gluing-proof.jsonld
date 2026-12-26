@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-deformation-gluing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-deformation-gluing",
+  "kind": "proof",
+  "title": "Proof that twisted deformations glue when the layers are contractible",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-deformation-gluing"
+  ],
+  "text": "twisted-deformation-gluing-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/strange-down-ratio-no-word",
+    "path": "folio/quantum-observable-universe/eightfold-way/strange-down-ratio-no-word"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "814aea60d64e",
+          "ts": "290da17846ae"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.642263Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Statement: no two braid words 'on any numbers of strands and with any colour count' have trace masses in ratio 2[3][4]-1. Lean QOU/EightfoldWay/StrangeDownRatioAnyWord.lean:55 word_mass_ratio_ne_target covers only the q=1 value of the 2-label trace model (2^n * card FixedColouring / 2^n = 2^c via CategoricalMassAtOne.mass_at_one); the coloured case is only the arithmetic colour_counts_ne_target (:40, 2^a 3^b != 23*2^c 3^d), for 2 labels and 3 colours. 'Any colour count' is an overclaim: with 23 colours the q=1 trace is 23^c and the ratio 23 is reached. The T(2,2k) reading (3+(-1)^n) is not in the referenced module. No proof block; the md paragraphs are the argument. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

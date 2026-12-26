@@ -10,5 +10,11 @@
  "cumulant_test_passes": [],
  "odd_d2_divides_delta": [],
  "odd_d2_exceeds_delta_from": 38,
- "status": "closed forms checked against exact D(n) for n <= 24; proved for all n in cyclotomic_boundary_q1_proof_checks.py"
+ "status": "closed forms checked against exact D(n) for n <= 24; proved for all n in cyclotomic_boundary_q1_proof_checks.py",
+ "scriptHash": "a7ce54fc3815",
+ "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+ "commitSha": "acd4054ca834579b71efc749a4d8c8ad5436dac1",
+ "engine": "python",
+ "computedAt": "2026-12-19T13:12:33.812253+00:00",
+ "durationMs": 0
 }

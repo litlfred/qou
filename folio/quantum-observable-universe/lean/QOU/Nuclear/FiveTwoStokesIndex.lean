@@ -323,29 +323,57 @@ theorem R_col1 (x q : F) : (gaugeR x q).a₁₁ = 1 ∧ (gaugeR x q).a₂₁ = 0
 
 theorem R12_at1 (q : F) (h1 : 1 - q ≠ 0) (h2 : 1 + q ≠ 0) :
     (gaugeR 1 q).a₁₂ * (1 - q - q ^ 2 + q ^ 3) = 2 - 2 * q - 2 * q ^ 2 + q ^ 3 := by
-  simp only [gaugeR, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeR, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-(q*(1 - q)⁻¹ - (1 - q)⁻¹ - 1)*(q^3 - 2*q^2 - 2*q
+      + 2)) * (mul_inv_cancel₀ h1) + ((1 - q)⁻¹^2*(q - 1)^2*(q^3 - 2*q^2 - 2*q
+      + 2)) * (mul_inv_cancel₀ h2)
 
 theorem R22_at1 (q : F) (h1 : 1 - q ≠ 0) (h3 : 1 - q ^ 3 ≠ 0) :
     (gaugeR 1 q).a₂₂ * (1 - q - q ^ 3 + q ^ 4)
       = -1 + 2 * q - q ^ 2 + 2 * q ^ 3 - q ^ 4 + q ^ 5 := by
-  simp only [gaugeR, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeR, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q^5 - q^4 + 2*q^3 - q^2 + 2*q - 1) * (mul_inv_cancel₀ h1)
+      + (-(1 - q)⁻¹*(q - 1)*(q^5 - q^4 + 2*q^3 - q^2 + 2*q - 1)) * (mul_inv_cancel₀ h3)
 
 theorem R32_at1 (q : F) (h1 : 1 - q ≠ 0) (h2 : 1 + q ≠ 0) (h3 : 1 - q ^ 3 ≠ 0) :
     (gaugeR 1 q).a₃₂ * (1 - q ^ 2 - q ^ 3 + q ^ 5) = -q ^ 4 := by
-  simp only [gaugeR, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeR, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q^4) * (mul_inv_cancel₀ h1)
+      + (q^4*(1 - q)⁻¹*(q - 1)) * (mul_inv_cancel₀ h2) + (q^4*(1 - q)⁻¹*(1 + q)⁻¹*(q - 1)*(q
+      + 1)) * (mul_inv_cancel₀ h3)
 
 theorem L31_at1 (q : F) (h1 : 1 - q ≠ 0) (h2 : 1 - q ^ 2 ≠ 0) :
     (gaugeL 1 q).a₃₁ * (1 - q - q ^ 2 + q ^ 3) = -1 + q - q ^ 3 := by
-  simp only [gaugeL, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeL, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q^3 + q - 1) * (mul_inv_cancel₀ h1) + ((1 - q)⁻¹*(q - 1)*(q^3 - q
+      + 1)) * (mul_inv_cancel₀ h2)
 
 theorem L32_at1 (q : F) (hq : q ≠ 0) (h1 : 1 - q ≠ 0) (h3 : 1 - q ^ 3 ≠ 0) :
     (gaugeL 1 q).a₃₂ * (q * (1 - q - q ^ 3 + q ^ 4))
       = 1 - 2 * q + 2 * q ^ 2 - q ^ 3 + 3 * q ^ 4 - q ^ 5 := by
-  simp only [gaugeL, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeL, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q*q⁻¹*(q^5 - 3*q^4 + q^3 - 2*q^2 + 2*q - 1)) * (mul_inv_cancel₀ h1)
+      + (q*q⁻¹*(1 - q)⁻¹*(q - 1)*(q^5 - 3*q^4 + q^3 - 2*q^2 + 2*q - 1)) * (mul_inv_cancel₀ h3)
+      + (-q^5 + 3*q^4 - q^3 + 2*q^2 - 2*q + 1) * eq0
 
 theorem L33_at1 (q : F) (h2 : 1 - q ^ 2 ≠ 0) (h3 : 1 - q ^ 3 ≠ 0) :
     (gaugeL 1 q).a₃₃ * (1 - q ^ 2 - q ^ 3 + q ^ 5) = -q := by
-  simp only [gaugeL, one_pow, mul_one]; field_simp; ring
+  simp only [gaugeL, one_pow, mul_one]
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q) * (mul_inv_cancel₀ h2) + (q*(1 - q ^ 2)⁻¹*(q - 1)*(q
+      + 1)) * (mul_inv_cancel₀ h3)
 
 end gauge
 

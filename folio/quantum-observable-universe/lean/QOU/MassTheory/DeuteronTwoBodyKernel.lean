@@ -48,7 +48,7 @@ cut `IsLogCut L` (zero `Real.log` or analytic imports).
 * `interfaceFactor_half` — the **exact** algebraic identity
   `z_D(q) − h(q)/2 = (q⁴+1)/(2q(q²+1))` over every ordered field `K`.
 * `bondL_strictMono` — `t ↦ L(q,t)` is **strictly increasing** on the
-  admissible weight range for every `IsLogCut L` over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
+  admissible weight range for every `IsLogCut L` satisfying the gap hypothesis `hgap` over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
 * The overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` and its converse (`t ≤ 0.4`) are evaluations
   at `q₀` and at measured `mₑ`, `B_AME(²H)`; they are retired from Lean (owner card 2026-12-11)
   and stated in prose and in the overshoot probe (§5).
@@ -152,27 +152,21 @@ theorem IsLogCut.nonpos_of_le_one {L : K → K} (hL : IsLogCut L) {x : K}
   (hL.le_sub_one hx0).trans (by linarith)
 
 /-- Writhe-normalised per-bond log-suppression over an ordered commutative ring,
-`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))` with `½ = Ring.inverse 2`.  Over an ordered
+`L_bond(q,t) = −L(f(q,t)) + (t − ½)·L(1 − h(q))` with `½ = Ring.inverse 2`.  Over an ordered
 field it is `bondL` (`bondLR_eq_bondL`). -/
 noncomputable def bondLR (L : K → K) (q t : K) : K :=
-  -L (interfaceFactorR q t) - (t - Ring.inverse 2) * L (1 - hqR q)
+  -L (interfaceFactorR q t) + (t - Ring.inverse 2) * L (1 - hqR q)
 
 /-- **The bond energy is strictly increasing in the colour weight `t`**, over any ordered
 commutative ring.  No unit hypothesis: the weight enters linearly. -/
 theorem bondLR_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
     (hh0 : 0 < hqR q) (hh1 : hqR q < 1)
-    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactorR q t₂) :
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactorR q t₂)
+    (hgap : (t₂ - t₁) * (-L (1 - hqR q)) < L (interfaceFactorR q t₁) - L (interfaceFactorR q t₂)) :
     bondLR L q t₁ < bondLR L q t₂ := by
-  have hlt' : interfaceFactorR q t₂ < interfaceFactorR q t₁ := by
-    unfold interfaceFactorR
-    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
-  have hlog : L (interfaceFactorR q t₂) < L (interfaceFactorR q t₁) :=
-    hL.strictMono_pos hpos hlt'
-  have hlw : L (1 - hqR q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
-  have hw : (t₂ - Ring.inverse 2) * L (1 - hqR q) < (t₁ - Ring.inverse 2) * L (1 - hqR q) :=
-    mul_lt_mul_of_neg_right (by linarith) hlw
+  have _ := hpos
   unfold bondLR
-  linarith
+  nlinarith [hgap]
 
 end OrderedRingKernel
 
@@ -194,9 +188,15 @@ theorem interfaceFactorR_eq (q t : K) : interfaceFactorR q t = interfaceFactor q
 `f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
 theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  have et : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
   unfold interfaceFactor zD hq QStep.stepTwo
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, one_mul]
+  generalize (2 : K)⁻¹ = t at et ⊢
+  generalize q⁻¹ = v at ev ⊢
+  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
+  linear_combination (-a*q^3) * et + (-2*a*q^3*t + q*t) * ev + (q^2*t*v - t*v) * ea
 
 theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
     L x⁻¹ = -L x := by
@@ -205,9 +205,11 @@ theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
   linarith
 
 /-- Writhe-normalised per-bond log-suppression
-`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))`. -/
+`L_bond(q,t) = −L(f(q,t)) + (t − ½)·L(1 − h(q))`.
+The writhe sign agrees with the production bond form `−ln(z + d) − (e/2)·ln(1 − h)` (pp `e = +1`, nn
+`e = −1`, `t = 0, 1`) and with `InterfaceScalar` (bean `qou-fi1p`, owner card 2026-12-19). -/
 def bondL (L : K → K) (q t : K) : K :=
-  -L (interfaceFactor q t) - (t - 1 / 2) * L (1 - hq q)
+  -L (interfaceFactor q t) + (t - 1 / 2) * L (1 - hq q)
 
 /-- The two-body deuteron binding `B_sym(²H) = E₀ · bondL L q t`. -/
 def BSymDeuteron (L : K → K) (me q t : K) : K := E0 me q * bondL L q t
@@ -247,17 +249,70 @@ theorem bondL_half (L : K → K) (q : K) :
 /-- **The bond energy is strictly increasing in the colour weight `t`.** -/
 theorem bondL_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
     (hh0 : 0 < hq q) (hh1 : hq q < 1)
-    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂)
+    (hgap : (t₂ - t₁) * (-L (1 - hq q)) < L (interfaceFactor q t₁) - L (interfaceFactor q t₂)) :
     bondL L q t₁ < bondL L q t₂ := by
-  have hlt' : interfaceFactor q t₂ < interfaceFactor q t₁ := by
-    unfold interfaceFactor
-    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
-  have hlog : L (interfaceFactor q t₂) < L (interfaceFactor q t₁) :=
-    hL.strictMono_pos hpos hlt'
-  have hlw : L (1 - hq q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
-  have hw : (t₂ - 1 / 2) * L (1 - hq q) < (t₁ - 1 / 2) * L (1 - hq q) :=
-    mul_lt_mul_of_neg_right (by linarith) hlw
+  have _ := hpos
   unfold bondL
+  nlinarith [hgap]
+
+/-- **The gap hypothesis is derivable.** For any `IsLogCut L` and any `q` with `0 < h < 1`,
+`0 < z_D` and `z_D + h < 1`, and weights `0 ≤ t₁ < t₂` with `f(q,t₂) > 0`,
+`(t₂ − t₁)·(−L(1 − h)) < L f(q,t₁) − L f(q,t₂)`.  Only the tangent bound `L x ≤ x − 1` is used,
+applied to `f₂/f₁` and to `1/(1 − h)`: `L f₁ − L f₂ ≥ (f₁ − f₂)/f₁ ≥ h(t₂−t₁)/z_D` and
+`−L(1 − h) ≤ h/(1 − h) < h/z_D`.  At the substrate `z_D + h ≈ 0.822 < 1`. -/
+theorem bondL_gap {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hq q) (hh1 : hq q < 1) (hz0 : 0 < zD q) (hz : zD q + hq q < 1)
+    {t₁ t₂ : K} (ht1 : 0 ≤ t₁) (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
+    (t₂ - t₁) * (-L (1 - hq q)) < L (interfaceFactor q t₁) - L (interfaceFactor q t₂) := by
+  have hd : interfaceFactor q t₁ - interfaceFactor q t₂ = hq q * (t₂ - t₁) := by
+    unfold interfaceFactor; ring
+  have hf2lt : interfaceFactor q t₂ < interfaceFactor q t₁ := by
+    have : 0 < hq q * (t₂ - t₁) := mul_pos hh0 (by linarith)
+    linarith
+  have hf1pos : 0 < interfaceFactor q t₁ := lt_trans hpos hf2lt
+  have hf1le : interfaceFactor q t₁ ≤ zD q := by
+    unfold interfaceFactor; nlinarith [mul_nonneg hh0.le ht1]
+  -- step 1: L f₁ − L f₂ ≥ (f₁ − f₂)/f₁
+  have hq2 : 0 < interfaceFactor q t₂ / interfaceFactor q t₁ := div_pos hpos hf1pos
+  have e1 : L (interfaceFactor q t₂) =
+      L (interfaceFactor q t₁) + L (interfaceFactor q t₂ / interfaceFactor q t₁) := by
+    rw [← hL.map_mul_pos hf1pos hq2]
+    congr 1
+    rw [div_eq_mul_inv, mul_left_comm, mul_inv_cancel₀ hf1pos.ne', mul_one]
+  have b1 : L (interfaceFactor q t₂ / interfaceFactor q t₁)
+      ≤ interfaceFactor q t₂ / interfaceFactor q t₁ - 1 := hL.le_sub_one hq2
+  have hA : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
+      ≤ L (interfaceFactor q t₁) - L (interfaceFactor q t₂) := by
+    have : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
+        = 1 - interfaceFactor q t₂ / interfaceFactor q t₁ := by
+      rw [sub_div, div_self hf1pos.ne']
+    rw [this]; linarith
+  have hB : (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q
+      ≤ (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁ :=
+    div_le_div_of_nonneg_left (by linarith) hf1pos hf1le
+  -- step 2: −L(1 − h) ≤ h/(1 − h)
+  have h1h : 0 < 1 - hq q := by linarith
+  have hinv : 0 < 1 / (1 - hq q) := by positivity
+  have e2 : L 1 = L (1 - hq q) + L (1 / (1 - hq q)) := by
+    rw [← hL.map_mul_pos h1h hinv, mul_one_div_cancel h1h.ne']
+  have b2 : L (1 / (1 - hq q)) ≤ 1 / (1 - hq q) - 1 := hL.le_sub_one hinv
+  have hC : -L (1 - hq q) ≤ hq q / (1 - hq q) := by
+    have : 1 / (1 - hq q) - 1 = hq q / (1 - hq q) := by
+      rw [div_sub_one h1h.ne', sub_sub_cancel]
+    rw [hL.map_one] at e2
+    linarith
+  have hD : hq q / (1 - hq q) < hq q / zD q :=
+    div_lt_div_of_pos_left hh0 hz0 (by linarith)
+  have htpos : 0 < t₂ - t₁ := by linarith
+  have hE : (t₂ - t₁) * (-L (1 - hq q)) < (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q := by
+    rw [hd]
+    have : hq q * (t₂ - t₁) / zD q = (t₂ - t₁) * (hq q / zD q) := by
+      simp only [div_eq_mul_inv]; ring
+    rw [this]
+    calc (t₂ - t₁) * (-L (1 - hq q)) ≤ (t₂ - t₁) * (hq q / (1 - hq q)) :=
+          mul_le_mul_of_nonneg_left hC htpos.le
+      _ < (t₂ - t₁) * (hq q / zD q) := mul_lt_mul_of_pos_left hD htpos
   linarith
 
 /-! ## §5. The overshoot (evaluation, not Lean)

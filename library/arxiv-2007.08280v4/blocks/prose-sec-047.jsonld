@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-2007.08280v4/blocks/prose-sec-047",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Generalised naive exponential periods are cohomological",
+  "pageStart": 65,
+  "pageEnd": 65,
+  "text": "../sections/sec-047-11-generalised-naive-exponential-periods-are-coh.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2007.08280v4",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2007.08280v4",
+  "provenance": "ingested"
+}

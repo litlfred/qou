@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:41:56.434364+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T23:31:55.147690+00:00",
+  "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "assertions": [
     {
       "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -70,7 +70,7 @@
     },
     {
       "name": "ew_fixed_point_cubic_residual_zero",
-      "computed": "-9.3633527093843966543116988277173531398300466775884e-97",
+      "computed": "5.618011625630637992587019296630411883898028006553e-96",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -78,19 +78,19 @@
     },
     {
       "name": "fermi_rate_prefactor_matches_lean_alpha_v_form",
-      "computed": "0.00063686849674253608290346028444906022785875797499247",
-      "expected": "0.00063686849674253608290346028444906022785875797499247",
+      "computed": "0.00063686849636029484851095440982380505421881120125963",
+      "expected": "0.00063686849636029484851095440982380505421881120125963",
       "passed": true,
       "tolerance": "1e-80",
       "source": "WeakDecayKMSPassivityAndCouplings.neutron_lifetime_weak_bridge_derived"
     }
   ],
   "allPassed": true,
-  "durationMs": 1134,
+  "durationMs": 2634,
   "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
   "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
-  "scriptHash": "c1f3a659b2c2",
-  "scriptCommitSha": "0cc40f909a144ae06b1169c9294d927b8bf8384b",
+  "scriptHash": "2f4e4eceb296",
+  "scriptCommitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -98,15 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -175,31 +172,31 @@
       "tau_p_exp_lower_bound_yr": "3.6e29"
     },
     "neutron_lifetime_and_electroweak_bridge": {
-      "N_v_pred": "262.41816881923108883916431207783126215819974999427",
-      "v_weak_GeV": "246.2196435617122635841686",
-      "G_F_pred_GeV_m2": "0.00001166378768522126055601553",
+      "N_v_pred": "262.41816885860618955742983088045079629390061863184",
+      "v_weak_GeV": "246.2196435986568216065069",
+      "G_F_pred_GeV_m2": "0.00001166378768172102414460263",
       "G_F_exp_GeV_m2": "1.1663787e-5",
       "G_F_exp_unc_GeV_m2": "6.0e-12",
-      "G_F_rel_ppb": "58.74775152838572",
+      "G_F_rel_ppb": "58.44765719269416",
       "W0_cal3_proxy": "2.530988582762484889438394",
       "f0_bare_phase_space": "1.6360991820482809078412736874370949201629916182873",
       "fC_behrens_buhring": "1.6887",
       "fC_point_dirac_bare_alpha": "1.6925567122576894946551614977999899011284552835228",
-      "tau_n_bare_s": "959.71129434212480950552871247004115363705344636598",
-      "tau_n_bare_rel_err": "0.092567502666353380585",
-      "tau_n_bare_rel_pct": "9.25675026664",
-      "tau_n_bare_z_pull": "162.622588684",
-      "tau_n_behrens_buhring_s": "929.81753045280236959214956151246709789269642075733",
-      "tau_n_behrens_buhring_rel_err": "0.058535439950822369754",
-      "tau_n_behrens_buhring_rel_pct": "5.85354399508",
-      "tau_n_behrens_buhring_z_pull": "102.835060906",
-      "tau_n_point_dirac_s": "927.69881936847568483425240627631530771542606132434",
+      "tau_n_bare_s": "959.71129491813262258823249027653627817488838159412",
+      "tau_n_bare_rel_err": "0.092567503322099980178",
+      "tau_n_bare_rel_pct": "9.25675033221",
+      "tau_n_bare_z_pull": "162.622589836",
+      "tau_n_behrens_buhring_s": "929.8175310108682852894496914093203275088668790023",
+      "tau_n_behrens_buhring_rel_err": "0.058535440586143312033",
+      "tau_n_behrens_buhring_rel_pct": "5.85354405861",
+      "tau_n_behrens_buhring_z_pull": "102.835062022",
+      "tau_n_point_dirac_s": "927.69881992526997421493857042738528807706816583856",
       "rad_corr_input": "1.03993963234",
-      "tau_n_bare_with_rad_corr_s": "922.85288924189671344623187694641328514660640360722",
-      "tau_n_behrens_buhring_with_rad_corr_s": "894.10721693584413353136113203906081444486745346588",
-      "tau_n_point_dirac_rel_pct": "5.61234282428",
-      "tau_n_9strand_bare_s": "964.25690456260831925753630574431306124976785833395",
-      "tau_n_9strand_behrens_buhring_s": "934.22155080197236789728733750289354999969989784191",
+      "tau_n_bare_with_rad_corr_s": "922.85288979578253063218810941671306644961670140604",
+      "tau_n_behrens_buhring_with_rad_corr_s": "894.107217472477124853731383668481688427067375135",
+      "tau_n_point_dirac_rel_pct": "5.61234288767",
+      "tau_n_9strand_bare_s": "964.25690514134435594004873643628193378764652490823",
+      "tau_n_9strand_behrens_buhring_s": "934.22155136268152656260532341599495176075604038948",
       "tau_n_pdg2024_s": "878.4",
       "tau_n_pdg2024_unc_s": "0.5"
     },
@@ -207,11 +204,11 @@
       "P_q_coll_pow_10": "2.175882238305602422641085e-20",
       "P_q_coll_pow_5": "1.475087196848241382850961e-10",
       "P_half_angle_pow_10": "2.190793458604450057979774e-26",
-      "G_F_mp2_sq_eq_inv_2_Nv4": "1.054373305265474076918995e-10",
-      "G_F_me2_sq": "9.275968060639803633613489e-24",
-      "ratio_P_coll_10_to_GF_mp2_sq": "2.06367348968281268e-10",
-      "ratio_P_coll_5_to_GF_mp2_sq": "1.39901796591562832",
-      "ratio_P_half_10_to_GF_me2_sq": "0.00236179495690646175"
+      "G_F_mp2_sq_eq_inv_2_Nv4": "1.054373304632651200961747e-10",
+      "G_F_me2_sq": "9.275968055072473015409267e-24",
+      "ratio_P_coll_10_to_GF_mp2_sq": "2.06367349092140606e-10",
+      "ratio_P_coll_5_to_GF_mp2_sq": "1.399017966755303",
+      "ratio_P_half_10_to_GF_me2_sq": "0.00236179495832398424"
     }
   },
   "q0Anchor": "proton",

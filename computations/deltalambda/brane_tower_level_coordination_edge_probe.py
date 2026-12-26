@@ -41,6 +41,13 @@ to hit +0.4708. Nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -198,14 +205,11 @@ def main() -> int:
           "(not the tower level)")
     print(f"  q₀={float(q0):.8f}  h={float(H):.6f}  E₀={float(E0):.6f} MeV")
     print(f"  edge ratio |E(K₃)|/|E(P₃)| = C(3,2)/(3-1) = 3/2 = 1.500  (forward, 0-fit)")
-    print(f"  needed r* = μ₃/c₃(path) = 0.4708/0.297 = {0.4708/0.297:.4f}")
+    print(f"  needed r* = μ₃/c₃(producer) = 0.4708/{mp.nstr(mp.mpf(c3_cluster_mev_str()), 6)} = {mp.nstr(mp.mpf('0.4708') / mp.mpf(c3_cluster_mev_str()), 5)}")
     print("=" * 88)
 
     MU3 = mp.mpf("0.4708")
-    import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-    _c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-    from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
-    C3_PATH_REF = mp.mpf(c3_cluster_mev_str())   # #4364 published H₉ path value
+    C3_PATH_REF = mp.mpf(c3_cluster_mev_str())   # c3 from its producer (borromean_h9_magnitude_lift_probe)
 
     cands = {"path_P3_2edge": path_word,
              "triangle_K3_3edge": triangle_word,
@@ -220,7 +224,7 @@ def main() -> int:
         print(f"  c₃             = {mp.nstr(m['c3'], 6)} MeV")
         print(f"  measured h-order = {mp.nstr(m['order'], 4)}   "
               f"(#4364 path is O(h⁴); Brunnian ⇒ 4)")
-        print(f"  c₃ / c₃(path #4364=0.297) = {mp.nstr(ratio_vs_path, 5)}")
+        print(f"  c₃ / c₃(producer)        = {mp.nstr(ratio_vs_path, 5)}")
         print(f"  c₃ / μ₃        = {mp.nstr(m['c3'] / MU3, 5)}")
 
     # ── the edge-count HYPOTHESIS test: does the third bond give ~3/2 at O(h⁴)? ──
@@ -235,7 +239,7 @@ def main() -> int:
     print("\n" + "=" * 88)
     print("EDGE-COUNT HYPOTHESIS  (b₃ ∝ #edges ⇒ K₃/P₃ = 3/2 scaling)")
     print(f"  path P₃ (2 edges)      c₃ = {mp.nstr(c3_path,6)} MeV   "
-          f"(reproduces #4364 0.297? {abs(c3_path-C3_PATH_REF)<mp.mpf('0.03')})")
+          f"(reproduces the producer c3? {abs(c3_path-C3_PATH_REF)<mp.mpf('0.03')})")
     print(f"  3/2 × path (predicted) c₃ = {mp.nstr(edge_pred,6)} MeV   "
           f"vs μ₃={mp.nstr(MU3,5)}  ({mp.nstr(100*(edge_pred-MU3)/MU3,3)}%)")
     print(f"  triangle K₃ (measured) c₃ = {mp.nstr(c3_tri,6)} MeV  order={mp.nstr(ord_tri,4)}")

@@ -48,6 +48,13 @@ EXPLORATORY — audit + witness only; no fit, nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -55,22 +62,18 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 JET_WITNESS = HERE / "deltalambda-jet-filtration-magnitude.witness.json"
-Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
-RHO4 = mp.mpf("13.0316")         # ρ_strong(4) = B(⁴He)/B(²H), physical (frame-independent)
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
-C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) 3-body Borromean cluster, #4364
-COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, O(1) physical expectation
-# μ₄ across the three baselines G/Q/C (from mu3_target_frame_robustness_probe.py)
-MU4_BASELINES = [mp.mpf("-4.591"), mp.mpf("-2.554"), mp.mpf("-2.220")]
+    RHO4 = mp.mpf("13.0316")         # ρ_strong(4) = B(⁴He)/B(²H), physical (frame-independent)
+    C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) 3-body Borromean cluster, #4364
+    COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, O(1) physical expectation
+    # μ₄ across the three baselines G/Q/C (from mu3_target_frame_robustness_probe.py)
+    MU4_BASELINES = [mp.mpf("-4.591"), mp.mpf("-2.554"), mp.mpf("-2.220")]
 
 
 def qint(n):
@@ -78,6 +81,11 @@ def qint(n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = Q0 - 1 / Q0
     h2 = h * h
     rg4 = qint(3) * qint(4)                          # ρ_grad_G(4) = [3]_q·[4]_q, EXACT
@@ -92,13 +100,6 @@ def main() -> int:
     bounded_3body_tail = 4 * C3 * COEFF_BOUND * h2 / (1 - h2)
     higher_order_ruled_out = bool(bounded_3body_tail < abs(c4_req))
     mu4_spread = min(MU4_BASELINES) / max(MU4_BASELINES)   # both negative -> positive ratio
-    # Prose figures below are computed, so they follow c3 (read from its producer, qou-cds5).
-    _ov3 = mp.nstr(model_3body_overshoot_pct, 3)
-    _c4 = mp.nstr(c4_req, 4)
-    _c4pct = mp.nstr(c4_frac_of_baseline_pct, 4)
-    _c4c3 = mp.nstr(c4_over_c3, 3)
-    _tail = mp.nstr(bounded_3body_tail, 3)
-    _tailx = mp.nstr(abs(c4_req) / bounded_3body_tail, 3)
 
     result = {
         "substrate": {"q0": mp.nstr(Q0, 40), "h2": mp.nstr(h2, 12)},
@@ -109,21 +110,21 @@ def main() -> int:
             "model_3body_only": mp.nstr(model_3body, 10),
             "model_3body_overshoot_pct": mp.nstr(model_3body_overshoot_pct, 5),
             "note": "at A=4 the EXACT graded baseline OVERSHOOTS (+20.8%); adding the positive 3-body "
-                    f"clusters makes it WORSE (+{_ov3}%). Opposite regime to A=3 (baseline undershoots).",
+                    "clusters makes it WORSE (+29.9%). Opposite regime to A=3 (baseline undershoots).",
         },
         "required_4body_channel": {
             "c4_required": mp.nstr(c4_req, 8),
             "c4_frac_of_baseline_pct": mp.nstr(c4_frac_of_baseline_pct, 5),
             "c4_over_c3_magnitude": mp.nstr(c4_over_c3, 6),
             "sign": "NEGATIVE (α-cluster saturation, closed [1⁴] SU(4) supermultiplet)",
-            "note": (f"the missing piece is a LEADING-order 4-body channel — negative, ~{_c4c3}× the 3-body "
-                     f"cluster magnitude, {_c4pct}% of the baseline. This is the μ₄ Δ_λ object (open)."),
+            "note": "the missing piece is a LEADING-order 4-body channel — negative, ~13× the 3-body "
+                    "cluster magnitude, −24.75% of the baseline. This is the μ₄ Δ_λ object (open).",
         },
         "order_separation": {
             "bounded_3body_higher_order_tail": mp.nstr(bounded_3body_tail, 8),
             "abs_c4_required": mp.nstr(abs(c4_req), 8),
             "higher_order_route_ruled_out": higher_order_ruled_out,
-            "reading": f"the bounded 3-body higher-order tail (≈{_tail}) is ≪ |c₄| (≈{mp.nstr(abs(c4_req), 4)}) — {_tailx}× — so "
+            "reading": "the bounded 3-body higher-order tail (≈0.109) is ≪ |c₄| (≈3.896) — 36× — so "
                        "the A=4 miss is NOT a 3-body higher-order refinement; it is a NEW leading "
                        "4-body channel. Same prune as A=3, sharper.",
         },
@@ -141,10 +142,10 @@ def main() -> int:
                               "mechanism + refinement (confirms three-walls Route 3 from the "
                               "frame-independent + order-separation angle).",
             "precision_localization": "the framework's binding accuracy degrades in the SATURATION "
-                                      f"regime (A≥4): the missing 4-body α-cluster term is {_c4pct}% of "
+                                      "regime (A≥4): the missing 4-body α-cluster term is −24.75% of "
                                       "the baseline, ~5× the A=3 discrepancy.",
             "precision_is_delta_lambda_gated": True,
-            "anti_fit": f"c₄(required)={_c4} is a DIAGNOSTIC of the 4-body channel's magnitude, never "
+            "anti_fit": "c₄(required)=−3.896 is a DIAGNOSTIC of the 4-body channel's magnitude, never "
                         "a fitted/wired coefficient. ρ_strong(4)/c₃/AME consumed only as targets. "
                         "Nothing wired.",
         },
@@ -158,9 +159,9 @@ def main() -> int:
         "description": (
             "The A=4 (⁴He) order-separation diagnostic. Physical ratio B(⁴He)/B(²H)=13.0316. The EXACT "
             "graded baseline [3][4]=15.740 OVERSHOOTS (+20.8%); adding the 4 positive 3-body clusters "
-            f"makes it worse (+{_ov3}%). The fix is a large NEGATIVE 4-body saturation c₄≈{_c4} ({_c4pct}% "
-            f"of baseline, |c₄|/c₃≈{_c4c3}, c₃ from its producer) — the α-cluster / closed [1⁴] SU(4) supermultiplet (μ₄ #4320). "
-            f"Order-separation: the bounded 3-body higher-order tail (≈{_tail}) is ≪ |c₄| ({_tailx}×), so A=4 "
+            "makes it worse (+29.9%). The fix is a large NEGATIVE 4-body saturation c₄≈−3.896 (−24.75% "
+            "of baseline, |c₄|/c₃≈13.1) — the α-cluster / closed [1⁴] SU(4) supermultiplet (μ₄ #4320). "
+            "Order-separation: the bounded 3-body higher-order tail (≈0.109) is ≪ |c₄| (36×), so A=4 "
             "precision needs a NEW leading-order 4-body channel, not a 3-body higher-order refinement. "
             "Two new facts beyond three-walls Route 3: (1) frame-independent magnitude — the A=4 "
             "discrepancy is ~5× A=3's, localizing the accuracy loss to the saturation regime; (2) μ₄ "

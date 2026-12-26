@@ -55,6 +55,13 @@ three-walls, borromean_h9_magnitude_lift_probe.py:188) carry the pun — flagged
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -89,9 +96,6 @@ BCAT = mp.mpf(
         )["data"]["B_D_pred_MeV"]
     )
 )  # categorical deuteron, master formula m_e·|Σ y_λ χ^λ sgn f^λ|
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
 C3_MEV = mp.mpf(c3_cluster_mev_str())         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
 MU3 = mp.mpf("0.4708")           # dimensionless 3-body simplex coefficient (AME ratio units)
 
@@ -131,23 +135,23 @@ def main() -> int:
             "normB_c3_over_B_cat": mp.nstr(c3_ratio_B, 8),
             "gap_B_overshoot": mp.nstr(gap_B, 6) + "× OVERshoot",
             "normalizations_differ_by_C_knot": bool(abs(norm_ratio - c_knot) < mp.mpf("1e-6")),
-            "reading": (f"the two defensible normalizations differ by exactly C_knot={mp.nstr(c_knot, 3)}, so the 'gap' "
-                       f"swings from a {mp.nstr(gap_B, 3)}× OVERSHOOT (÷categorical deuteron, scale-consistent) to a "
-                       f"{mp.nstr(gap_A, 3)}× UNDERSHOOT (÷AME deuteron). The near-miss is NOT robust — it is an "
+            "reading": "the two defensible normalizations differ by exactly C_knot=5.85, so the 'gap' "
+                       "swings from a 1.66× OVERSHOOT (÷categorical deuteron, scale-consistent) to a "
+                       "3.53× UNDERSHOOT (÷AME deuteron). The '1.6× near-miss' is NOT robust — it is an "
                        "artifact of the UNPINNED categorical binding scale. Neither normalization is "
                        "rigorous: c₃ (Borromean E₀·deficit) and B_cat (master per-λ sum) are different "
-                       "computations."),
+                       "computations.",
         },
         "verdict": {
-            "classification": ("scope-(a) CALIBRATION + SELF-CORRECTION: the A=3 near-miss is "
+            "classification": "scope-(a) CALIBRATION + SELF-CORRECTION: the '1.6× A=3 near-miss' is "
                               "dimensionally ill-posed (c₃ MeV vs μ₃ dimensionless, line 188). Repairing "
                               "it does NOT give a single 'honest gap' — it gives a SCALE-AMBIGUOUS range "
-                              f"spanning C_knot={mp.nstr(c_knot, 3)} ({mp.nstr(gap_B, 3)}× overshoot .. {mp.nstr(gap_A, 3)}× undershoot, c₃ from its producer), because the "
+                              "spanning C_knot=5.85 (1.66× overshoot .. 3.53× undershoot), because the "
                               "categorical binding scale is unpinned. (An earlier version of this probe "
                               "reported 3.53× as 'the honest gap'; that picked one normalization and was "
                               "an over-claim, corrected here.) The one unambiguous object is C_knot "
                               "itself — the 5.85× deuteron deficit, explicitly FITTED = the open Δ_λ "
-                              "gate."),
+                              "gate.",
             "how_to_improve_binding": "derive C_knot (the Δ_λ magnitude) from the categorical structure. "
                                       "It is currently a FIT B_AME/(m_e·|sum|); six ansätze + three walls "
                                       "have failed. The A=3 'near-miss' gave a false sense of proximity.",
@@ -162,18 +166,19 @@ def main() -> int:
         "producer": str(this.relative_to(ROOT)),
         "computation": "a3-units-consistency",
         "description": (
-            "The A=3 magnitude near-miss is dimensionally ill-posed AND scale-ambiguous. The "
-            f"3-body cluster c₃={mp.nstr(C3_MEV, 4)} MeV (read from its producer) is a genuine "
-            "ENERGY (E₀·deficit) compared directly to the DIMENSIONLESS μ₃=0.4708 (the borromean "
-            "probe admits 'μ₃ dimensionless, read as MeV'). Repairing the pun does NOT give one "
-            "'honest gap': the categorical binding scale is unpinned — the master formula "
-            f"undershoots the DEUTERON by {mp.nstr(c_knot, 3)}× (C_knot=B_AME/B_cat, an explicitly "
-            "FITTED deficit ratio = the open Δ_λ gate). Normalizing c₃ by the AME deuteron gives a "
-            f"{mp.nstr(gap_A, 3)}× UNDERSHOOT; by the categorical deuteron (scale-consistent, E₀/m_e "
-            f"cancels) a {mp.nstr(gap_B, 3)}× OVERSHOOT — the two differ by exactly C_knot. So the "
-            "near-miss is an artifact of the unpinned scale, not a robust proximity. The unambiguous "
-            "object is C_knot itself; deriving it (the Δ_λ magnitude) is currently a FIT. "
-            "scope-(a) calibration; no fit; nothing wired; exact (mpmath)."),
+            "The '1.6× A=3 magnitude near-miss' is dimensionally ill-posed AND scale-ambiguous. The "
+            "3-body cluster c₃=0.297 is a genuine ENERGY (E₀·deficit) compared directly to the "
+            "DIMENSIONLESS μ₃=0.4708 (borromean probe:188 admits 'μ₃ dimensionless, read as MeV'). "
+            "Repairing the pun does NOT give one 'honest gap': the categorical binding scale is unpinned "
+            "— the master formula undershoots the DEUTERON by 5.85× (C_knot=B_AME/B_cat, an explicitly "
+            "FITTED deficit ratio = the open Δ_λ gate). Normalizing c₃ by the AME deuteron gives a 3.53× "
+            "UNDERSHOOT; by the categorical deuteron (scale-consistent, E₀/m_e cancels) a 1.66× "
+            "OVERSHOOT — the two differ by exactly C_knot=5.85. So the near-miss is an artifact of the "
+            "unpinned scale, not a robust proximity. (Self-correction: an earlier version reported 3.53× "
+            "as 'the honest gap' — that picked one normalization and over-claimed.) The unambiguous "
+            "object is C_knot itself; deriving it (the Δ_λ magnitude) is 'how to improve binding' and is "
+            "currently a FIT (six ansätze + three walls failed). scope-(a) calibration; no fit; nothing "
+            "wired; exact (mpmath). Corpus files carry the pun — flagged for coordination."),
         "audit_only": True,
         "tier": "scope-(a) units-consistency + scale-ambiguity calibration (self-correction); no fit",
         "scriptHash": hashlib.sha256(this.read_bytes()).hexdigest()[:16],

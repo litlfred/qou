@@ -1,5 +1,5 @@
-Let $\mathcal{S}$ be a smooth closed oriented surface with fundamental class $[\mathcal{S}]$, tangent bundle $T\mathcal{S}$ and unit tangent circle bundle $\xi$. Then the Euler number of $T\mathcal{S}$ is the Euler characteristic of $\mathcal{S}$:
+Let $\mathcal{S}$ be a closed connected oriented triangulated surface with $V$ vertices, $E$ edges and $F$ faces, and let $|\mathcal{S}|$ be its geometric realisation, covered by the open stars of the vertices. Let $\xi$ be the *tangent circle bundle* of $\mathcal{S}$: the $\mathrm{U}(1)$-valued Čech $1$-cocycle on the open-star cover given by the cone charts, in which each corner at a vertex of degree $d$ turns by $1/d$ of a circle. Then the Euler number of $\xi$, the degree of its first Chern class in $\check{H}^2(|\mathcal{S}|; \mathbb{Z}) \cong \mathbb{Z}$, is the Euler characteristic of $|\mathcal{S}|$:
 $$
-  \langle e(T\mathcal{S}), [\mathcal{S}] \rangle = \chi(\mathcal{S}),
+  \langle e(\xi), [\mathcal{S}] \rangle = V - E + F = \chi(|\mathcal{S}|),
 $$
-and, since the oriented circle bundle $\xi$ and the oriented plane bundle $T\mathcal{S}$ have the same Euler class, $\langle e(\xi), [\mathcal{S}] \rangle = \chi(\mathcal{S})$. This is the surface case of \cite[Cor. 11.12]{milnor-stasheff1974}.
+where $\chi$ is computed from singular homology with coefficients in any field.

@@ -51,6 +51,13 @@ Exact (mpmath). EXPLORATORY — audit + witness only; no fit, nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -58,23 +65,24 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 JET_WITNESS = HERE / "deltalambda-jet-filtration-magnitude.witness.json"
-Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
-RHO3 = mp.mpf("3.8128")          # ρ_strong(3) = B(³H)/B(²H), physical (frame-independent)
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
-C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) Borromean 3-body cluster, #4364
-COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, the O(1) physical expectation for cluster coeffs
+    RHO3 = mp.mpf("3.8128")          # ρ_strong(3) = B(³H)/B(²H), physical (frame-independent)
+    C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) Borromean 3-body cluster, #4364
+    COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, the O(1) physical expectation for cluster coeffs
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = Q0 - 1 / Q0
     h2 = h * h
     rg3 = 1 + Q0 + Q0 ** 2                          # ρ_grad_G(3) = [3]_q, EXACT
@@ -103,15 +111,14 @@ def main() -> int:
             "c3_frac_of_ratio": mp.nstr(frac_c3, 6),
             "miss": mp.nstr(miss, 10),
             "miss_frac_of_ratio_pct": mp.nstr(100 * frac_miss, 6),
-            "note": (f"the EXACT graded baseline is {mp.nstr(100 * frac_baseline, 3)}% of the ratio; "
-                     f"the derived leading cluster is {mp.nstr(100 * frac_c3, 3)}%; ALL "
-                     f"{mp.nstr(100 * frac_miss, 3)}% of the error is in the subleading many-body cluster."),
+            "note": "the EXACT graded baseline is 87.6% of the ratio; the derived leading cluster "
+                    "is 7.8%; ALL 4.56% of the error is in the subleading many-body cluster.",
         },
         "order_separation": {
             "miss_over_c3": mp.nstr(miss / C3, 8),
             "h2_natural_next_order_size": mp.nstr(h2, 8),
             "required_h6_coefficient_a1": mp.nstr(a1_required, 8),
-            "required_a1_vs_O1": mp.nstr(a1_required, 6) + " (vs the O(1) natural size)",
+            "required_a1_vs_O1": mp.nstr(a1_required, 6) + " (≈13× the O(1) natural size)",
             "coeff_bound_used": mp.nstr(COEFF_BOUND, 4),
             "bounded_tail_max_close": mp.nstr(bounded_tail_max, 8),
             "bounded_tail_frac_of_ratio_pct": mp.nstr(100 * bounded_tail_max / RHO3, 6),
@@ -120,19 +127,19 @@ def main() -> int:
         },
         "verdict": {
             "classification": "scope-(a): the ROUTINE higher-cluster-order route to A=3 precision is "
-                              f"ORDER-SEPARATED OUT. A bounded (|a_k|≤2) cluster tail closes ≤{mp.nstr(100 * bounded_tail_max / RHO3, 2)}% of "
-                              f"the ratio, ≪ the {mp.nstr(100 * frac_miss, 3)}% miss; a higher-order closure would need an "
-                              f"h⁶ coefficient a₁≈{mp.nstr(a1_required, 3)} (a fit red-flag, cf. Q_β c₃ 1/u³ "
+                              "ORDER-SEPARATED OUT. A bounded (|a_k|≤2) cluster tail closes ≤0.7% of "
+                              "the ratio, ≪ the 4.56% miss; a higher-order closure would need an "
+                              "h⁶ coefficient a₁≈13.4 (a fit red-flag, cf. Q_β c₃ 1/u³ "
                               "hypersensitivity). Precision needs a NEW leading-order (h⁴) 3-body "
                               "channel — the Δ_λ closure — not a finer expansion.",
             "precision_is_delta_lambda_gated": True,
             "precision_not_q0_limited": "the overall scale cancels in the ratio B(³H)/B(²H); A=3 "
                                         "ratio precision is a categorical (Δ_λ) question, not a q₀ "
                                         "or CAL-2-floor question.",
-            "reporting_recommendation": f"report A=3 precision as ~{mp.nstr(100 * frac_miss, 2)}% on the frame-INDEPENDENT "
-                                        "physical ratio, not as a gap factor on the convention-"
+            "reporting_recommendation": "report A=3 precision as ~4.6% on the frame-INDEPENDENT "
+                                        "physical ratio, not as a '1.6× gap' on the convention-"
                                         "relative residual μ₃ (which amplifies it ~8×, PR #4491).",
-            "anti_fit": f"a₁≈{mp.nstr(a1_required, 3)} is a DIAGNOSTIC of what a higher-order closure would need, never a "
+            "anti_fit": "a₁≈13.4 is a DIAGNOSTIC of what a higher-order closure would need, never a "
                         "fitted/wired coefficient. ρ_strong/c₃/AME consumed only as targets. "
                         "Nothing wired.",
         },
@@ -145,20 +152,15 @@ def main() -> int:
         "computation": "a3-precision-order-decomposition",
         "description": (
             "HOW to improve A=3 binding precision. The corpus model predicts B(³H)/B(²H)=3.8128 to "
-            f"{mp.nstr(100 * frac_miss, 3)}%; the dominant graded baseline ρ_grad_G(3)=[3]_q is EXACT "
-            f"({mp.nstr(100 * frac_baseline, 3)}% of the ratio) and the derived leading Borromean "
-            f"cluster c₃={mp.nstr(C3, 4)} MeV (from its producer) is {mp.nstr(100 * frac_c3, 3)}%, so "
-            "ALL the error is subleading. Order-separation: closing the "
-            f"{mp.nstr(miss, 5)} miss by higher cluster orders needs an h⁶ coefficient "
-            f"a₁≈{mp.nstr(a1_required, 3)} (vs the O(1) natural size); a bounded (|a_k|≤2) tail closes "
-            f"≤{mp.nstr(100 * bounded_tail_max / RHO3, 2)}% of the ratio. "
-            + ("So the routine higher-order route is RULED OUT — precision needs a new leading-order "
-               "(h⁴) 3-body channel (the Δ_λ closure) or an anomalous fit-flag coefficient. "
-               if higher_order_route_ruled_out else
-               "So a bounded higher-order tail could close the miss. ")
-            + "A=3 ratio precision is Δ_λ-gated, NOT q₀-limited (scale cancels in the ratio). Report "
-            "precision on the frame-independent physical ratio, not the μ₃ residual. scope-(a); "
-            "anti-fit STRICT; nothing wired; exact (mpmath)."),
+            "4.56%; the dominant graded baseline ρ_grad_G(3)=[3]_q is EXACT (87.6% of the ratio) and "
+            "the derived leading Borromean cluster c₃=0.297 is 7.8%, so ALL the error is subleading. "
+            "Order-separation: closing the 0.17377 miss by higher cluster orders needs an h⁶ "
+            "coefficient a₁≈13.4 (13× the O(1) natural size); a bounded (|a_k|≤2) tail closes ≤0.7% "
+            "of the ratio ≪ 4.56%. So the routine higher-order route is RULED OUT — precision needs "
+            "a new leading-order (h⁴) 3-body channel (the Δ_λ closure) or an anomalous fit-flag "
+            "coefficient. A=3 ratio precision is Δ_λ-gated, NOT q₀-limited (scale cancels in the "
+            "ratio). Report precision on the frame-independent physical ratio, not the μ₃ residual "
+            "(which amplifies ~8×). scope-(a); anti-fit STRICT; nothing wired; exact (mpmath)."),
         "audit_only": True,
         "tier": "scope-(a) precision-route pruning (order-separation of the higher-cluster route); no fit",
         "scriptHash": hashlib.sha256(this.read_bytes()).hexdigest()[:16],

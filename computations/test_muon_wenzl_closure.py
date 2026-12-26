@@ -10,7 +10,11 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP
 from witness_base import WitnessBuilder
 
 def main():
-    mp.mp.dps = 100
+    with mp.workdps(max(100, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q = Q_MP
     m_e = mp.mpf('0.51099895069')
     m_mu_codata = mp.mpf(M_MU_MEV_VALIDATION)
@@ -43,7 +47,10 @@ def main():
     w.add_data("base_residual_ppb", mp.nstr(residual_base_ppb, 10))
     w.add_data("new_residual_ppb", mp.nstr(residual_new_ppb, 10))
     w.add_assertion(name="improves_prediction", expected=True, computed=abs(residual_new_ppb) < abs(residual_base_ppb), tolerance=0)
-    w.save()
+    w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Wenzl closure test at canonical proton anchor q_parameter.Q_MP",
+    })
 
 if __name__ == '__main__':
     main()

@@ -1,7 +1,7 @@
 {
  "computation": "birkhoff-barodd-pythagoras-bridge",
  "scriptFile": "birkhoff_barodd_pythagoras_bridge_probe.py",
- "computedAt": "2026-12-19T12:20:20.545030+00:00",
+ "computedAt": "2026-12-25T15:26:13.830283+00:00",
  "engine": "mpmath mpf/mpc (structural demonstration; 0 free params)",
  "free_parameters": 0,
  "inputs": {
@@ -118,9 +118,9 @@
  "notes": "Companion to BirkhoffBarOddPythagorasBridge.lean (sorry-free). The modulus reading is a structure hypothesis with NO instance; the Pythagorean consequence is conditional. Nothing wired to production.",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "84c41ecf5e05",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "e2dd31f1293193533a0be677c15035390b1441bb",
+ "scriptHash": "f551e0e1228c",
+ "scriptCommitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
+ "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
  "durationMs": 0,
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

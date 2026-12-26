@@ -5,7 +5,7 @@ import { chapter, section } from "../../schema/builders";
  *
  * The brane of a quantum observable universe carries a natural fluid
  * dynamics whose viscosity, vortex spectrum, and turbulence structure
- * depend on the aether parameter q:
+ * depend on the aether deformation parameter q:
  * (1) the brane fluid, vortex spectrum, and q-deformed turbulence,
  * (2) conditional global regularity of the q-NS model for q > 1,
  * (3) the global surface Euler class NS(A) = e(ξ) on the spectral surface
@@ -37,6 +37,12 @@ export default chapter({
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
+        "brane-tower-q-laplacian-decay",
+        "brane-tower-q-laplacian-decay-proof",
+        "bring-enstrophy-gap",
+        "bring-enstrophy-gap-proof",
       ],
     }),
 
@@ -59,9 +65,18 @@ export default chapter({
         "vortex-spectrum-intro",
         "vortex-intensity-modes",
         "vortex-intensity-modes-table-data",
+        "vortex-q-rotor",
         "discrete-vortex-spectrum",
+        "discrete-vortex-spectrum-proof",
         "discrete-vortex-physical",
         "helicity-physical",
+        "helicity-asymptotic-linking",
+        "helicity-asymptotic-linking-proof",
+        "helicity-asymptotic-linking-scope",
+        "gauss-linking-integral",
+        "gauss-linking-integral-proof",
+        "arnold-sphere-asymptotic-linking",
+        "arnold-sphere-asymptotic-linking-proof",
         "trefoil-vortex-chirality-flip",
         "vortex-reconnection",
       ],
@@ -98,6 +113,14 @@ export default chapter({
         "intro-ns-obstruction-tower-mtc",
         "observable-mtc-braiding-intro",
         "observable-mtc",
+        "observable-mtc-modular",
+        "observable-mtc-modular-proof",
+        "observable-mtc-verlinde",
+        "observable-mtc-verlinde-proof",
+        "truncated-category-every-root",
+        "truncated-category-every-root-proof",
+        "tilting-modules-tensor-powers",
+        "tilting-modules-tensor-powers-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",

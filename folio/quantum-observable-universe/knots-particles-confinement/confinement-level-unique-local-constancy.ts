@@ -5,5 +5,5 @@ export default remark({
   label: "rem:confinement-level-unique-local-constancy",
   title: "Local constancy of the confinement level in $q$",
   tags: ["uniqueness", "confinement", "filtration", "shadow-price"],
-  uses: ["prop:confinement-level-unique"],
+  uses: ["prop:confinement-level-unique", "prop:confinement-local-constancy"],
 });

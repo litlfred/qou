@@ -46,7 +46,7 @@ namespace QOU.BraidKnot.Keystone
 -- convention is in the name; the q-hook-length formula below is geometric.
 open QOU.BraidKnot (qIntGeo qFactorial)
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **Value map, mark-5 node (muon block `(3,2)`): `d_q(3,2) = [5]_q`** (multiplicative,
 division-free). Hooks of `(3,2)` are `{4,3,1,2,1}`, so

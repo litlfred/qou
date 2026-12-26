@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-spanning-tree-counts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-spanning-tree-counts",
+  "kind": "proposition",
+  "title": "Spanning trees of the Bring map and of its dual",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-spanning-tree-counts"
+  ],
+  "cites": [
+    "references/biggs1993"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "spanning-trees",
+    "matrix-tree-theorem",
+    "graph-laplacian"
+  ],
+  "leanRef": "qou:QOU.Brings.SpanningTreeCount.bring_spanningTrees",
+  "text": "bring-spanning-tree-counts.md",
+  "provenance": "authored"
+}

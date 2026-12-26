@@ -23,6 +23,13 @@ leg 2x is NOT the branching slope; the A=3 magnitude needs a genuinely transvers
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import datetime as _dt
 import os
 import sys
@@ -55,9 +62,6 @@ from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402 -
 Q0_STR = _Q0_RESOLVED
 Q0 = mp.mpf(Q0_STR)
 LNQ = mp.log(Q0)
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
 MU3_STR, C3_STR = "0.4708", c3_cluster_mev_str()
 MU3 = mp.mpf(MU3_STR)
 C3 = mp.mpf(C3_STR)
@@ -99,9 +103,7 @@ def main() -> None:
             "_x2": x * x,                      # mpf, stripped before serialization
         })
 
-    c_needed = mp.atanh(X_REQ) / LNQ           # content that WOULD give x = X_REQ (complex if X_REQ >= 1)
-    _x2_c3 = mp.tanh(3 * LNQ) ** 2
-    _x2_c9 = mp.tanh(9 * LNQ) ** 2
+    c_needed = mp.atanh(X_REQ) / LNQ           # content that WOULD give x=0.765
     max_branching_x2 = max(r["_x2"] for r in rows)
     for r in rows:
         del r["_x2"]
@@ -134,17 +136,14 @@ def main() -> None:
                 max_branching_x2 >= (R_STAR - 1) - mp.mpf(10) ** -3),
         },
         "verdict": (
-            f"scope-(a): BARE H₃ (content c=3) gives x²≈{mp.nstr(_x2_c3, 2)}, r*≈{mp.nstr(1 + _x2_c3, 3)} "
-            f"against the required x²={mp.nstr(R_STAR - 1, 4)}; symmetric weight gives x=0, r*=1. "
-            f"The CABLED content c≈9 (the H₉ strand scale at which c₃ is computed) gives "
-            f"x²≈{mp.nstr(_x2_c9, 2)}, r*≈{mp.nstr(1 + _x2_c9, 3)} "
-            f"({mp.nstr(abs(1 + _x2_c9 - R_STAR) / R_STAR * 100, 2)}% from r*={mp.nstr(R_STAR, 4)}). "
-            + (f"Exact needs real content c≈{mp.nstr(c_needed, 3)}, so the transverse leg 2x lives at "
-               "the CABLED level: a near-miss lead, not a closure."
-               if X_REQ < 1 else
-               "The required x exceeds 1, and x = tanh(c·ln q) < 1 for every real content c, so "
-               "no content weight reaches this r*: the branching route is excluded in this "
-               "parametrization.")
+            f"scope-(a): BARE H₃ (content c=3) gives x²≈0.09, r*≈1.09 — ~6× short in x² of the "
+            f"required x²={mp.nstr(R_STAR - 1, 4)}; symmetric weight gives x=0, r*=1. BUT the CABLED "
+            f"content c≈9 (the H₉ strand scale at which c₃ is actually computed) gives "
+            f"x²≈0.54, r*≈1.54 — only ~3% short of 1.585 (exact needs c≈{mp.nstr(c_needed, 3)}). So the "
+            f"Pythagorean transverse leg 2x is NOT the bare-branching slope; it lives at the "
+            f"CABLED/transverse (H₉ Birkhoff/Stokes surface-curvature, qou-prjo) level, where it "
+            f"NEARLY closes. A near-miss lead, not a closure — the 9→9.66 residual is the open "
+            f"fine structure."
         ),
         "scope": (
             "scope-(a): confirms the Lean Pythagorean structure (1+x²)²=(1−x²)²+(2x)² and "

@@ -1,7 +1,7 @@
 {
  "computation": "a3-branching-asymmetry-vs-required",
  "scriptFile": "a3_branching_asymmetry_vs_required_probe.py",
- "computedAt": "2026-12-19T12:20:20.034805+00:00",
+ "computedAt": "2026-12-25T15:26:14.550387+00:00",
  "engine": "mpmath mpf (0 free params; structural)",
  "free_parameters": 0,
  "inputs": {
@@ -54,16 +54,16 @@
   "content_c_that_would_be_needed": "(11.3300790337830351078679836624377760177608360372146882590608 - 15.0544899631197995188319328322020944601675128629883975558387j)",
   "branching_supplies_required": false
  },
- "verdict": "scope-(a): BARE H\u2083 (content c=3) gives x\u00b2\u22480.092, r*\u22481.09 against the required x\u00b2=1.458; symmetric weight gives x=0, r*=1. The CABLED content c\u22489 (the H\u2089 strand scale at which c\u2083 is computed) gives x\u00b2\u22480.54, r*\u22481.54 (37.0% from r*=2.458). The required x exceeds 1, and x = tanh(c\u00b7ln q) < 1 for every real content c, so no content weight reaches this r*: the branching route is excluded in this parametrization.",
+ "verdict": "scope-(a): BARE H\u2083 (content c=3) gives x\u00b2\u22480.09, r*\u22481.09 \u2014 ~6\u00d7 short in x\u00b2 of the required x\u00b2=1.458; symmetric weight gives x=0, r*=1. BUT the CABLED content c\u22489 (the H\u2089 strand scale at which c\u2083 is actually computed) gives x\u00b2\u22480.54, r*\u22481.54 \u2014 only ~3% short of 1.585 (exact needs c\u2248(11.3 - 15.1j)). So the Pythagorean transverse leg 2x is NOT the bare-branching slope; it lives at the CABLED/transverse (H\u2089 Birkhoff/Stokes surface-curvature, qou-prjo) level, where it NEARLY closes. A near-miss lead, not a closure \u2014 the 9\u21929.66 residual is the open fine structure.",
  "scope": "scope-(a): confirms the Lean Pythagorean structure (1+x\u00b2)\u00b2=(1\u2212x\u00b2)\u00b2+(2x)\u00b2 and reports that the branching's own x is too small. r*/\u03bc\u2083/c\u2083/x never inverted to fit.",
  "lean": "QOU.QBeta.A3BranchingModulusReflection",
  "wired": false,
  "notes": "Honest negative on 'derive s from the branching': the branching cannot; s is transverse.",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "755b735d5efe",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "e2dd31f1293193533a0be677c15035390b1441bb",
+ "scriptHash": "0538cb70d418",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
  "durationMs": 0,
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

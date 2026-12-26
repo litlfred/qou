@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T20:11:24.401880+00:00",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T12:48:49.193808+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "psd_dominant_pair_contributes_under_1pct_of_trace",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "probe-1-project-4he-on-dominant",
   "scriptFile": "probe_1_project_4he_on_dominant.py",
-  "scriptHash": "9514b1231c3b",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "ba686d06844b",
+  "scriptCommitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -205,7 +205,7 @@
       }
     ],
     "mass_projection_MeV": {
-      "m_e_x_A_x_8G_MeV_per_unit_tr_M": "14.97783863976644105287459552",
+      "m_e_x_A_x_8G_MeV_per_unit_tr_M": "14.9778386397664412990469666939",
       "contrib_4_4_4_MeV": "0.0",
       "contrib_3_3_3_3_MeV": "0.0",
       "pair_contribution_MeV": "0.0",

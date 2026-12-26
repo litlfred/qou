@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Frederick Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 -/
 import Mathlib.Tactic
 import Mathlib.Data.Multiset.Basic
@@ -85,7 +85,7 @@ Refs:
   - content/.../lean/QOU/ParticleInteractions/WeakIsospinT3Grading.lean (#4618)
   - content/.../lean/QOU/ParticleInteractions/MesonFluxTubeReduction.lean (#4614)
   - content/.../particle-interactions/lepton-meson-torus-knot-dictionary.lean
-  - content/.../predicted-spectra/knot-operator-selection.md
+  - content/.../knots-particles-confinement/knot-operator-selection.md
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Ref: [leitner2026] Ch. "Predicted Spectra" §knot-operator-selection
 -/

@@ -41,8 +41,9 @@ from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 # the blind convention while reporting success.
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 DPS = 50
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 
 # per-op wall-time models (s/op), calibrated to #2449's A=4 diag run (~0.5 µs/op
 # at 50 dps mpmath); Rust mpfr ≈ 7× faster; float64 ≈ 100× faster but coarse.

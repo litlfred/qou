@@ -210,6 +210,23 @@
         "reviewed_at": "2026-12-08T00:17:43.195Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/Confinement/AlgebraicPrimality.lean:135-147 one_isAlgebraicallyPrime: for all q:R, 1 >= 1 and every NonTrivialDecomposition 1 (length>=2, entries>=1, sum=1) is refuted via sum >= length (sum_ge_length_of_all_pos) -- the same vacuous-truth argument as -proof.md:3-10; Lean holds for all q (narrative q>1, a harmless generalisation). The span predicate InTensorSpan is opaque (:79) but is never used, exactly as the narrative's vacuity requires."
+      },
+      {
+        "field_hash": {
+          "md": "0386bfa2cc13",
+          "ts": "378f3ac836f8",
+          "lean": "9c3bd937748d"
+        },
+        "result": "pass",
+        "evidence": "QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime proves primality of 1 for every span predicate, so for tensorSpanAt q at every q > 1, by sum >= length >= 2. This is the narrative's argument; the block discloses that the result is vacuous and marks the Lean trivial.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1033,6 +1050,25 @@
         "severity": "minor",
         "evidence": "'**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall.' -- the block's final line.",
         "notes": "ORPHANED AND DOUBLY WRONG: nothing follows, and nothing in the block is archimedean. The proposition quantifies over q>1 but its proof (prf:n-equals-1-vacuous-magic) is pure positive-integer arithmetic in which q never appears -- the statement is vacuously true over any q. Third instance of this banner defect in this batch (with lp-confined.md and lp-stable.md)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0386bfa2cc13",
+          "ts": "378f3ac836f8",
+          "lean": "9c3bd937748d"
+        },
+        "result": "pass",
+        "evidence": "QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime proves primality of 1 for every span predicate, so for tensorSpanAt q at every q > 1, by sum >= length >= 2. This is the narrative's argument; the block discloses that the result is vacuous and marks the Lean trivial.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

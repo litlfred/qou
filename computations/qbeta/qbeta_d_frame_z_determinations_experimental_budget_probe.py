@@ -186,7 +186,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
     # --- mass: the measured m_p read back through the symbolic trace ---
     b2, b3 = q0 + 1 / q0, q0 ** 2 + 1 + 1 / q0 ** 2
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
-    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)
+    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)  # measured-inverse: trM_req is read back from the measured m_p
 
     # --- decay: g is AFFINE in z, so the inversion is exact and unique ---
     g_cap = (q0 ** 4 + 1) / (q0 ** 2 + 1) ** 2    # = g(z_D), since y_(1^3) = 0
@@ -220,7 +220,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
         "c2_at_zC": c2_at(z_C), "c2_at_zD": c2_at(z_cap),
         "K_ratio": g_of(z_decay) / g_of(z_c2_lo),
         "sens_mass": D_TR(q0, z_cap) * z_cap / F_TR(q0, z_cap),
-        "q_muon_minus_q_proton": q0 - mp.mpf(str(q_at(50))),
+        "q_muon_minus_q_proton": q0 - q_at(mp.mp.dps),
     }
 
 

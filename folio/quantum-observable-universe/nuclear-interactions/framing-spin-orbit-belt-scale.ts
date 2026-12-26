@@ -15,7 +15,7 @@ export default proposition({
     "prop:demand-stability",
   ],
   cites: [
-    "reshetikhin-turaev1990",
+    "kauffman-lins1994",
     "wenzl1988",
     "mayer1949",
     "haxel-jensen-suess1949",

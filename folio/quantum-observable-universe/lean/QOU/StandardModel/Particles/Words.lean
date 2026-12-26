@@ -94,7 +94,7 @@ structure StrandWeight where
   t3 : ℚ
   /-- Baryon number `B`. -/
   baryon : ℚ
-  /-- Hypercharge `Y`. -/
+  /-- Weak hypercharge `Y`, normalised by `Q = T₃ + Y`. -/
   hypercharge : ℚ
   deriving DecidableEq
 
@@ -112,8 +112,8 @@ instance : Neg StrandWeight := ⟨fun w => ⟨-w.t3, -w.baryon, -w.hypercharge�
   show StrandWeight.mk (- -_) (- -_) (- -_) = _
   simp only [_root_.neg_neg]
 
-/-- The charge read from a weight, `Q = T₃ + Y/2`. -/
-def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge / 2
+/-- The charge read from a weight, `Q = T₃ + Y`. -/
+def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge
 
 /-- The dual weight has the opposite charge. -/
 theorem charge_neg (w : StrandWeight) : (-w).charge = - w.charge := by
@@ -122,14 +122,14 @@ theorem charge_neg (w : StrandWeight) : (-w).charge = - w.charge := by
 /-- Dualising `T₃` alone, keeping `B` and `Y`: the narrow reading Route A rules out. -/
 def flipT3Only (w : StrandWeight) : StrandWeight := ⟨-w.t3, w.baryon, w.hypercharge⟩
 
-/-- The up-quark weight, `T₃ = 1/2`, `B = Y = 1/3` (`up-quark-properties`). -/
-def upQuark : StrandWeight := ⟨1/2, 1/3, 1/3⟩
+/-- The up-quark weight, `T₃ = 1/2`, `B = 1/3`, `Y = 1/6` (`up-quark-properties`). -/
+def upQuark : StrandWeight := ⟨1/2, 1/3, 1/6⟩
 
-/-- The down-quark weight, `T₃ = -1/2`, `B = Y = 1/3`. -/
-def downQuark : StrandWeight := ⟨-1/2, 1/3, 1/3⟩
+/-- The down-quark weight, `T₃ = -1/2`, `B = 1/3`, `Y = 1/6`. -/
+def downQuark : StrandWeight := ⟨-1/2, 1/3, 1/6⟩
 
-/-- The electron weight, `T₃ = -1/2`, `B = 0`, `Y = -1` (`lepton-word-gauge-ledger`). -/
-def electron : StrandWeight := ⟨-1/2, 0, -1⟩
+/-- The electron weight, `T₃ = -1/2`, `B = 0`, `Y = -1/2` (`lepton-word-gauge-ledger`). -/
+def electron : StrandWeight := ⟨-1/2, 0, -1/2⟩
 
 theorem charge_upQuark : upQuark.charge = 2/3 := by norm_num [charge, upQuark]
 theorem charge_downQuark : downQuark.charge = -1/3 := by norm_num [charge, downQuark]

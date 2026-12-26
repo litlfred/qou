@@ -2,12 +2,13 @@
 """85-dps proton-pinned zero-fit probe (`qou-w7a3`):
 Dimension-5 Weinberg-Operator 1-Loop RG Running M_R -> M_Z (Babu-Leung-Pantaleone 1993 /
 Antusch-Drees-Kersten-Lindner-Ratz 2001), Two-Way Seesaw Higgs-Leg Cancellation,
-Weinberg-Gasser-Leutwyler-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d,
+Weinberg-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d (NPB 250, 465 (1985)),
 and CKM Unitarity-Triangle Angle alpha + Exact Strong-CP theta_tree = 0 Response.
 
-Companion Stage-T2 Lean 4 module ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
+Companion Stage-T2 Lean 4 modules ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
 0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical):
   - folio/quantum-observable-universe/lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean
+  - folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateFlavorChiralContinuumBridge.lean
 
 Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
   - Working precision: WORK_DPS = 95 (>= 85 dps) via set_compute_dps(WORK_DPS), serialized at OUT_DPS = 85.
@@ -809,14 +810,16 @@ def run_probe() -> dict[str, Any]:
     # ── 1. Internal Bring-Schwinger Electroweak Scales, Higgs Quartic, & Gauge Couplings ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_0 = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     inv_aem_0 = one / alpha_em_0
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     n_v = one / alpha_v
     v_ew_gev = (n_v * m_p_mev) / thousand
@@ -1787,6 +1790,19 @@ def main() -> int:
             ],
         },
     )
+    wb.add_data(
+        "substrate_continuum_provenance",
+        {
+            "wave": "Strangler F29 Wave 13",
+            "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+            "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+            "laws_certified": [
+                "weinberg_dim5_two_gen_vev_cancellation",
+                "weinberg_dim5_seesaw_m_nu_pos",
+                "kaplan_manohar_cleared_ratio_identity",
+            ],
+        },
+    )
 
     max_su2_def = max(r["su2_elim_num_defect"] for r in res["rg_intervals"])
     max_hl_def = max(
@@ -1866,6 +1882,39 @@ def main() -> int:
         expected=1,
         tolerance=0,
         source="WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_vub_cleared_interference_and_bring_z5",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_u_over_m_d_MSbar_2GeV": {
+                    "value": "0.474",
+                    "uncertainty": "0.056",
+                    "citation": "PDG 2024 & FLAG 2024",
+                },
+                "CKM_V_ub": {
+                    "value": "0.00382",
+                    "uncertainty": "0.00020",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "CKM_unitarity_triangle_alpha_deg": {
+                    "value": "84.1",
+                    "uncertainty": "4.5",
+                    "unit": "deg",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "NuFIT60_dm31_sq_eV2": {
+                    "value": "2.513e-3",
+                    "uncertainty": "0.021e-3",
+                    "unit": "eV^2",
+                    "citation": "NuFIT 6.0 / PDG 2024",
+                },
+            },
+        },
     )
 
     saved = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})

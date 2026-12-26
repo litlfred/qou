@@ -26,9 +26,14 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV
 
-mp.dps = 200
+_WORK_DPS = 200
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     HERE = Path(__file__).parent.resolve()
     sys.path.insert(0, str(HERE))
     import _path_bridge as _pb

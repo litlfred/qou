@@ -18,12 +18,11 @@
           "model": "claude-opus-4-7"
         },
         "fixes_applied": 0,
-        "note": "PDF verified: 'A mechanism of baryogenesis for causal fermion systems' by Finster, Jokel, Paganini (arXiv:2111.05556). Title matches. Bib orphan. | Re-classified from `uncited`: cited via cites: [...] in cfs-comparison-summary.ts + algebraic-gns-embedding.ts. PDF verified.",
+        "note": "PDF verified: 'A mechanism of baryogenesis for causal fermion systems' by Finster, Jokel, Paganini (arXiv:2111.05556). Title matches. Bib orphan. | Re-classified from `uncited`: cited via cites: [...] in cfs-comparison-summary.ts + algebraic-gns-embedding.ts. PDF verified. | UPDATE 2026-12-22: uploads/finster2022.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:2111.05556v3); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/finster2022.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2111.05556"
         },
-        "local_pdf": "uploads/finster2022.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "FILE ABSENT: the ledger row points at this path but the file does not exist anywhere in the working tree (verified by find over the whole repo; uploads/ holds 294 files and this is not one of them). The prior 2026-05-19 verification row therefore cannot be re-checked, and I could not confirm the seeded join against the document's own front matter. The verdict is undetermined on that ground alone. The corpus-side citation audit below did not need the document and is reported in full. CITATION AUDIT - and the finding here is on the corpus side. The key is cited in exactly ONE place: the cites[] array at observations/cfs-comparison-summary.ts:10. It is NOT cited in prose - that block's .md cites only the sibling key finster2021, and the registered entry's actual subject (a baryogenesis mechanism for causal fermion systems) is never used, discussed or relied on anywhere in the block. So the citation is manifest-level and NOT load-bearing. Moreover the prior ledger note claims it is 'cited via cites: [...] in cfs-comparison-summary.ts + algebraic-gns-embedding.ts'; the second half is wrong - grep finds no reference to this key in algebraic-gns-embedding.ts or in any of its four siblings in that directory. The relevance verdict stays undetermined because the document is gone and I cannot judge what its result would offer.",

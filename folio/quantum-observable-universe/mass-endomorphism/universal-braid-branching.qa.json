@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ee3d57ad7287",
+          "ts": "a7faf2afd641",
+          "lean": "a9e6c434dd23",
+          "lean_statement": "b7dc802e8fff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:57:22.198Z",
+        "reviewed_sha": "e2a96a68ebe0063d0003f4a365c8c28a7e4047a7",
+        "evidence": "universal_braid_character: branching by trace_restrict in Hoefsmit's basis as in the Restriction paragraph, base characters from trace_figureEight and trace_borromean"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:57:22.198Z"
+}

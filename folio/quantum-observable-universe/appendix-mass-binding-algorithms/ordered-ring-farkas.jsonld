@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ordered-ring-farkas",
+  "kind": "proposition",
+  "title": "Farkas' lemma and Motzkin's transposition over an ordered commutative ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ordered-ring-farkas"
+  ],
+  "cites": [
+    "references/farkas1902",
+    "references/bartl2012",
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "farkas-lemma",
+    "theorem-of-the-alternative",
+    "ordered-ring",
+    "lp-dual"
+  ],
+  "leanRef": "qou:ToricConicOpt.OrderedRing.farkas",
+  "text": "ordered-ring-farkas.md",
+  "provenance": "authored"
+}

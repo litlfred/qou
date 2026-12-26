@@ -4,7 +4,6 @@ import QOU.Observations.MobiusLeadingCancellation
 import QOU.Observations.BorelPartialResolution
 import QOU.Observations.Depth2IdentificationBlochSuslin
 import QOU.Observations.B1SoftSharpnessTheorem
-import QOU.Observations.B1Figure8RowTheorem
 import QOU.Observations.B1TorusKnotRowsTheorem
 import QOU.Observations.B1HyperbolicRowsTheorem
 import QOU.Observations.Basic

@@ -1,0 +1,249 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:26:06.079384+00:00",
+  "commitSha": "3d932864e383a5d0ac8cd94386a644e563df432f",
+  "assertions": [
+    {
+      "name": "sympy_exact_5_kuperberg_frobenius_locks_and_theta_a2_py_non_regression",
+      "computed": "5",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KuperbergA2FrobeniusProtonTwelveBridge + PR #19227 theta_a2.py non-regression"
+    },
+    {
+      "name": "kuperberg_frobenius_schur_weyl_duality_and_geom_mean_below_1e_100",
+      "computed": "6.634514106e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "KuperbergA2FrobeniusProtonTwelveBridge.kuperberg_frobenius_schur_weyl_duality"
+    },
+    {
+      "name": "unified_twofold_cover_factored_proton_formula_exact_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "KuperbergA2FrobeniusProtonTwelveBridge.unified_twofold_cover_factored_proton_formula"
+    },
+    {
+      "name": "strict_six_candidate_chain_C5_lt_C2_lt_C3_lt_12_lt_C4_lt_C1_all_3_anchors",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KuperbergA2FrobeniusProtonTwelveBridge.all_six_kuperberg_frobenius_counterterms_strict_chain"
+    },
+    {
+      "name": "c_star_alpha_recomputation_matches_upstream_n40_witness_below_1e_80",
+      "computed": "7.850367251e-82",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Independent 115-dps recomputation of c*(alpha) = 2*bulkPerCover(q_alpha) - m_p/m_e_CODATA"
+    },
+    {
+      "name": "classical_12_within_1sigma_and_all_5_q_deformations_excluded_gt_25000sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Post-hoc Form-C c*(alpha) separation of classical -2*theta_A2(1) = 12 vs all 5 q-deformations"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "4.21856778195e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across Vol(4_1), q_p/q_alpha/q_mu, and all 6 candidates"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "9.429786251e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous ball radius across all certified observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 111,
+  "computation": "kuperberg-a2-frobenius-proton-twelve-bridge",
+  "scriptFile": "kuperberg_a2_frobenius_proton_twelve_bridge_probe.py",
+  "scriptHash": "e2ca96a4ee31",
+  "scriptCommitSha": "3d932864e383a5d0ac8cd94386a644e563df432f",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/kuperberg_a2_frobenius_proton_twelve_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/kuperberg_a2_frobenius_proton_twelve_bridge_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.MassTheory.KuperbergA2FrobeniusProtonTwelveBridge",
+    "honest_root_status": {
+      "proton_twelve_status": "SELECTED_UNIFIED_KUPERBERG_A2_AND_FROBENIUS_COUNTERTERM_TWO_PROOF_OBLIGATIONS_OPEN",
+      "pr19227_kuperberg_a2_integration": "PROVED_THETA_EQ_MINUS_FACT3_AND_ZERO_LAURENT_CONSTANT_AND_SIGN",
+      "worker11_frobenius_integration": "PROVED_Q3_S111_EQ_MINUS_THETA_AND_PURE_BRAID_REGULAR_TRACE",
+      "open_proof_obligations": [
+        "Why classical q=1 zero-volume evaluation theta_{A_2}(1) = -6 (equivalently -<C_Frob, pi(V^3)>_F|_{h=0}) multiplies m_e rather than any q-deformed evaluation.",
+        "Why the proved 2-fold cover ratio a = 2 (Vol(M_V) = 2 Vol(4_1), equal to dim V_{(2,1)}) factors cleanly over both the bulk hyperbolic-volume term and the zero-volume counterterm."
+      ],
+      "headline_summary": "Unifies Claude PR #19227 (Kuperberg A_2 baryon theta web theta_{A_2}(q) = -[2]_q[3]_q = -[3]_q!, zero Laurent constant term, exact minus sign from -[2]_q bigon, theta_{A_2}(1) = -6) with Worker 11's H_3(q) Frobenius handle C_Frob (antisymmetric colour-singlet Schur eigenvalue s_{(1^3)}(q) = -theta_{A_2}(q)/q^3 and weight-0 regular trace 2<C_Frob, pi(beta)>_F|_{h=0} = 12 on V^3, 0 on muon V^2 & electron Delta_3) into the single 2-fold-cover factored law m_p/m_e = 2 * ((Vol(4_1)/hbar_q^2)*(|theta_{A_2}(q)|/q^3)*tr_M(V^3) + theta_{A_2}(1)). Proves the strict 6-candidate chain C5 < C2 < C3 < 12 < C4 < C1 over every ordered ring on 1 < q <= 6/5: classical -2 theta_{A_2}(1) = 12 sits at 0.155 sigma (11.1 ppb) from Form-C c*(alpha) = 11.9999998664 +/- 8.65e-7 (predicting m_p/m_e = 1836.15267329, -0.073 ppb), whereas all five q-deformed variants are excluded by 26,900 sigma to 3.51e6 sigma."
+    },
+    "sympy_exact_checks": {
+      "kuperberg_a2_theta_web_and_zero_laurent_constant": true,
+      "kuperberg_frobenius_schur_weyl_duality_and_q1_convergence": true,
+      "n64_q_pressure_expansion_6_11_6_1": true,
+      "counterterm_below_12_exact_factorizations": true,
+      "pr19227_theta_a2_py_non_regression": true
+    },
+    "kuperberg_frobenius_substrate_85dps": {
+      "vol_4_1_figure_eight": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "q_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q_alpha_formC_pin": "1.109978582755227083715307630253310658135366756504501997688633814951843061323906800021",
+      "q_muon_pin": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+      "theta_A2_at_q_p": "-6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086",
+      "frob_s_sign_at_q_p": "4.475573877740067446028690606364431134424399491818633755727340422066710341400525237854",
+      "frob_s_triv_at_q_p": "8.370209434719327755633160276522029563039418672504268124340284960503900489444131332293",
+      "tr_M_V3_at_q_p": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+      "frob_reg_V3_at_q_p": "5.988371625959928173456398736037433400178279165023629669365657896993353028485494225481",
+      "bulk_per_cover_at_q_alpha": "924.0763366462022860200549042860150024978805288119335543911483932744192087258565805637",
+      "bulk_2fold_at_q_alpha": "1848.152673292404572040109808572030004995761057623867108782296786548838417451713161127",
+      "c_star_alpha_recomputed_85dps": "11.99999986640457204010980857203000499576105762386710878229678654883841745171316112739",
+      "c_star_alpha_unc": "8.64597814184000e-7",
+      "c0_classical_12_pull_sigma": "0.154517425060"
+    },
+    "six_candidate_counterterm_comparison": [
+      {
+        "candidate_id": "C5_q_frob_schur_times_tauCan",
+        "formula": "2 s_{(1^3)}(q) (1 - h^4) [Worker 11 A2]",
+        "counterterm_at_q_alpha_85dps": "8.934048980571362346717936096526843835340457824652221297341150652832303753208796991454",
+        "delta_from_12_at_q_alpha": "-3.06595101942864",
+        "predicted_mp_me_at_q_alpha_85dps": "1839.218624311833209693391872475503161160420599799214887484955635896006113698504364136",
+        "post_hoc_vs_codata2022_ppb": "1669769.03947",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "-3546100.66731"
+      },
+      {
+        "candidate_id": "C2_q_frob_schur_2_s_sign",
+        "formula": "2 s_{(1^3)}(q) = 2 |theta_{A_2}(q)| / q^3",
+        "counterterm_at_q_alpha_85dps": "8.951147755398875813927664867630559172719096010907474213892873058592758708400832287133",
+        "delta_from_12_at_q_alpha": "-3.04885224460112",
+        "predicted_mp_me_at_q_alpha_85dps": "1839.201525537005696226182143704399445823041961612959634568403913490245658743312328840",
+        "post_hoc_vs_codata2022_ppb": "1660456.75566",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "-3526324.10236"
+      },
+      {
+        "candidate_id": "C3_q_frob_regular_2_trReg",
+        "formula": "2 <C_Frob, V^3>_F = 12 - 4 h^4 [3]_q [Worker 11 A1]",
+        "counterterm_at_q_alpha_85dps": "11.97674325191673343263247414536569816416637231040379684016808220426999721216311704262",
+        "delta_from_12_at_q_alpha": "-0.0232567480832666",
+        "predicted_mp_me_at_q_alpha_85dps": "1836.175930040487838607477334426664306831594685313463311942128704344568420239550044085",
+        "post_hoc_vs_codata2022_ppb": "12665.9481123",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "-26898.7662313"
+      },
+      {
+        "candidate_id": "C0_classical_kuperberg_frob_12",
+        "formula": "-2 theta_{A_2}(1) = 2 <C_Frob, 1>_F|_{h=0} = 12 [Unified]",
+        "counterterm_at_q_alpha_85dps": "12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "delta_from_12_at_q_alpha": "0",
+        "predicted_mp_me_at_q_alpha_85dps": "1836.152673292404572040109808572030004995761057623867108782296786548838417451713161127",
+        "post_hoc_vs_codata2022_ppb": "-0.0727583440600",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "0.154517425060"
+      },
+      {
+        "candidate_id": "C4_q_kuperberg_times_trM",
+        "formula": "2 |theta_{A_2}(q)| tr_M(V^3)",
+        "counterterm_at_q_alpha_85dps": "12.22355777539268693189766040038753838295039893334266319970078903984975453826384770282",
+        "delta_from_12_at_q_alpha": "0.223557775392687",
+        "predicted_mp_me_at_q_alpha_85dps": "1835.929115517011885108212148171642466612810658690524445582595997508988662913449313425",
+        "post_hoc_vs_codata2022_ppb": "-121753.442523",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "258568.672417"
+      },
+      {
+        "candidate_id": "C1_q_kuperberg_2_abs_theta",
+        "formula": "2 |theta_{A_2}(q)| = 2 [3]_q!",
+        "counterterm_at_q_alpha_85dps": "12.24115855584625439268186707314924197307761713249483488338281413905430819283636943220",
+        "delta_from_12_at_q_alpha": "0.241158555846254",
+        "predicted_mp_me_at_q_alpha_85dps": "1835.911514736558317647427941498880763022683440491372273898913972409784109258876791695",
+        "post_hoc_vs_codata2022_ppb": "-131339.127150",
+        "post_hoc_pull_vs_cstar_alpha_sigma": "278925.860655"
+      }
+    ],
+    "dual_muon_electron_protection": {
+      "proton_Borromean_V3": {
+        "kuperberg_colour_web": -12,
+        "frobenius_weight0_regular_trace": -12
+      },
+      "muon_FigureEight_V2": {
+        "kuperberg_colour_web": 0,
+        "frobenius_weight0_regular_trace": 0
+      },
+      "electron_Delta3": {
+        "kuperberg_colour_web": 0,
+        "frobenius_weight0_regular_trace": 0
+      }
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "schur_weyl_duality_rel_err": "6.634514106e-116",
+      "geom_mean_rel_err": "8.671746600e-116",
+      "twofold_factored_rel_err": "0",
+      "c_star_alpha_upstream_rel_err": "7.850367251e-82",
+      "max_flint_vs_mpmath_rel_diff": "4.21856778195e-114",
+      "max_arb_rel_radius": "9.429786251e-115"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Authoritative external experimental values isolated strictly for post-hoc comparison. Zero values below enter any QOU derivation, assertion, or parameter fit.",
+      "datasets": {
+        "codata2022_fundamental_constants": {
+          "citation": "Mohr et al. (2025), Rev. Mod. Phys. 97, 025002 (CODATA 2022 Recommended Values)",
+          "proton_electron_mass_ratio": "1836.152673426",
+          "proton_electron_mass_ratio_unc": "0.000000032",
+          "inverse_fine_structure_constant": "137.035999177",
+          "inverse_fine_structure_constant_unc": "0.000000021",
+          "muon_electron_mass_ratio": "206.7682827",
+          "muon_electron_mass_ratio_unc": "0.0000046"
+        },
+        "pdg2024_and_kuperberg1996_literature": {
+          "citation": "Particle Data Group (2024), Phys. Rev. D 110, 030001; G. Kuperberg (1996), Comm. Math. Phys. 180, 109-151 (arXiv:q-alg/9712003)",
+          "kuperberg_a2_loop_q1": 3,
+          "kuperberg_a2_bigon_q1": -2,
+          "kuperberg_a2_theta_q1": -6
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

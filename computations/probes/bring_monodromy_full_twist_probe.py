@@ -124,6 +124,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-monodromy-full-twist-probe.witness.json"
 
@@ -176,7 +177,8 @@ def discriminant_int_coeffs():
 
 def branch_points():
     coeffs = [mp.mpf(c) for c in discriminant_int_coeffs()]
-    bps = list(mp.polyroots(coeffs, maxsteps=200, extraprec=300))
+    # the branch points are the roots of an integer polynomial: exact cuts (exact_algebraic, sdx8)
+    bps = all_roots_mp([int(c) for c in discriminant_int_coeffs()])
     bps.sort(key=lambda w: (w.real, w.imag))
     return bps
 

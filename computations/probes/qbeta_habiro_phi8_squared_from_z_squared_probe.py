@@ -182,14 +182,17 @@ def cyclotomic_factor_count(expr, u, max_n=20):
 
     Returns dict {n: power_of_Phi_n}.
     """
+    base = expr if isinstance(expr, sp.Poly) else sp.Poly(sp.expand(expr), u, domain="ZZ")
+    if base.is_zero:
+        return {}
     counts = {}
     for n in range(1, max_n + 1):
-        Phi_n = sp.cyclotomic_poly(n, u)
-        current = sp.expand(expr)
+        Phi_n = sp.Poly(sp.cyclotomic_poly(n, u), u, domain="ZZ")
+        current = base
         power = 0
         while True:
-            quotient, rem = sp.div(current, Phi_n, u)
-            if rem == 0:
+            quotient, rem = current.div(Phi_n)
+            if rem.is_zero:
                 power += 1
                 current = quotient
             else:
@@ -390,34 +393,37 @@ def extract_helium_witnesses(u):
         # find smallest M such that Σ_{m=0..M} Δa_m·(u;u)_m carries Φ_8.
         first_phi8_m = None
         first_phi8_sq_m = None
-        prefix_sum = sp.Integer(0)
+        phi8_poly = sp.Poly(u ** 4 + 1, u, domain="ZZ")
+        prefix_poly = sp.Poly(0, u, domain="ZZ")
+        poch_poly = sp.Poly(1, u, domain="ZZ")
         for m in range(max_m + 1):
-            delta = sp.expand(big.get(m, sp.Integer(0))
-                              - small.get(m, sp.Integer(0)))
-            if delta != 0:
-                prefix_sum += sp.expand(delta * q_pochhammer(u, m))
-                prefix_sum = sp.expand(prefix_sum)
+            if m >= 1:
+                poch_poly = poch_poly * sp.Poly(1 - u ** m, u, domain="ZZ")
+            delta_expr = big.get(m, sp.Integer(0)) - small.get(m, sp.Integer(0))
+            if delta_expr != 0:
+                delta_poly = sp.Poly(delta_expr, u, domain="ZZ")
+                prefix_poly = prefix_poly + delta_poly * poch_poly
             # Check Φ_8 power of prefix sum
-            Phi_8 = u ** 4 + 1
-            current = prefix_sum
+            current = prefix_poly
             phi8_pow = 0
-            while True:
-                quot, rem = sp.div(current, Phi_8, u)
-                if rem == 0 and current != 0:
-                    phi8_pow += 1
-                    current = quot
-                else:
-                    break
+            if not current.is_zero:
+                while True:
+                    quot, rem = current.div(phi8_poly)
+                    if rem.is_zero:
+                        phi8_pow += 1
+                        current = quot
+                    else:
+                        break
             if phi8_pow >= 1 and first_phi8_m is None:
                 first_phi8_m = m
             if phi8_pow >= 2 and first_phi8_sq_m is None:
                 first_phi8_sq_m = m
 
-        habiro_sum = prefix_sum  # Final sum (all m's added)
+        habiro_sum = prefix_poly.as_expr()  # Final sum (all m's added)
         factored = sp.factor(habiro_sum)
-        cy_counts = cyclotomic_factor_count(habiro_sum, u, max_n=16)
+        cy_counts = cyclotomic_factor_count(prefix_poly, u, max_n=16)
         phi8_power = cy_counts.get(8, 0)
-        phi8_root = phi8_power_via_root_test(habiro_sum, u, cap=4)
+        phi8_root = phi8_power_via_root_test(prefix_poly, u, cap=4)
         log(f"    cyclotomic factor map: {cy_counts}")
         log(f"    Φ_8 power = {phi8_power} (division route) / "
             f"{phi8_root} (residue-fold route)")
@@ -451,7 +457,6 @@ def main() -> int:
         "qbeta-habiro-phi8-squared-from-z-squared-probe",
         engine="python+sympy",
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Algebraic verification: tests whether the universal Φ_8² factor "
         "observed in atomic-step Δa_m Habiro factorizations arises "
@@ -580,24 +585,26 @@ def main() -> int:
     builder.add_data("verdict", verdict)
 
     # ─── Numerical cross-check at q_0 ─────────────────────────────────
-    log("\n[6] Numerical cross-check at q_0 (50 dps)")
+    from _precision import fmt  # noqa: E402
+    set_compute_dps()
+    log("\n[6] Numerical cross-check at q_0 (70 dps)")
     q0_mp = mp.mpf(str(Q0))
     u0_mp = mp.sqrt(q0_mp)
     z_at_q0 = q0_mp**3 / (q0_mp**2 + 1)
-    log(f"  q_0 = {float(q0_mp):.16f}")
-    log(f"  u_0 = √q_0 = {float(u0_mp):.16f}")
-    log(f"  z(q_0) = {float(z_at_q0):.16f}")
-    log(f"  z(q_0)² = {float(z_at_q0 ** 2):.16f}")
-    # Φ_8 at u_0
-    phi8_at_u0 = float(u0_mp ** 4 + 1)
-    log(f"  Φ_8(u_0) = u_0^4 + 1 = {phi8_at_u0:.16f}")
+    z_sq_at_q0 = z_at_q0 ** 2
+    phi8_at_u0 = u0_mp ** 4 + 1
+    log(f"  q_0 = {mp.nstr(q0_mp, 18)}")
+    log(f"  u_0 = √q_0 = {mp.nstr(u0_mp, 18)}")
+    log(f"  z(q_0) = {mp.nstr(z_at_q0, 18)}")
+    log(f"  z(q_0)² = {mp.nstr(z_sq_at_q0, 18)}")
+    log(f"  Φ_8(u_0) = u_0^4 + 1 = {mp.nstr(phi8_at_u0, 18)}")
 
     builder.add_data("numerical_q0", {
-        "q_0": float(q0_mp),
-        "u_0": float(u0_mp),
-        "z_at_q0": float(z_at_q0),
-        "z_sq_at_q0": float(z_at_q0 ** 2),
-        "phi8_at_u0": phi8_at_u0,
+        "q_0": fmt(q0_mp),
+        "u_0": fmt(u0_mp),
+        "z_at_q0": fmt(z_at_q0),
+        "z_sq_at_q0": fmt(z_sq_at_q0),
+        "phi8_at_u0": fmt(phi8_at_u0),
     })
 
     # ── Assertions ────────────────────────────────────────────────────
@@ -727,6 +734,7 @@ def main() -> int:
     log(f"\nTotal elapsed: {elapsed:.1f} s")
     builder.add_data("elapsed_seconds", elapsed)
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log(f"✓ Witness saved")
     return 0

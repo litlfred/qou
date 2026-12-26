@@ -32,7 +32,7 @@ open QOU.QuarkState.Helicity QOU.QuarkState.WeakVertexMidpoint
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
 /-- The chirality swap extended linearly to `span{1, s}`. -/
-def iotaSpan (q : K) (s : A) (a b : K) : A := a • swap q s + b • (1 : A)
+noncomputable def iotaSpan (q : K) (s : A) (a b : K) : A := a • swap q s + b • (1 : A)
 
 /-- The element `a • s + b • 1`. -/
 def spanElt (s : A) (a b : K) : A := a • s + b • (1 : A)
@@ -40,6 +40,7 @@ def spanElt (s : A) (a b : K) : A := a • s + b • (1 : A)
 theorem iotaSpan_add_spanElt (q : K) (s : A) (a b : K) :
     iotaSpan q s a b + spanElt s a b = (a * (q - q⁻¹) + 2 * b) • (1 : A) := by
   unfold iotaSpan spanElt swap
+  simp only [Ring.inverse_eq_inv']
   rw [smul_sub, smul_smul, add_smul, two_mul, add_smul]
   abel
 
@@ -70,6 +71,7 @@ theorem iotaSpan_even_iff (h2 : (2 : K) ≠ 0) (q : K) (s : A)
     have key : (-(2 * a)) • s + (a * (q - q⁻¹)) • (1 : A) = 0 := by
       have h' : iotaSpan q s a b - spanElt s a b = 0 := sub_eq_zero.mpr h
       unfold iotaSpan spanElt swap at h'
+      simp only [Ring.inverse_eq_inv'] at h'
       rw [← h']
       rw [neg_smul, smul_sub, smul_smul, mul_smul, two_smul]
       abel

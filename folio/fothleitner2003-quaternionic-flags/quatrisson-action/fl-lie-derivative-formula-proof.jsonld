@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-lie-derivative-formula",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fl-lie-derivative-formula",
+  "kind": "proof",
+  "title": "Proof of Theorem 6.1",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-lie-derivative-formula",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/luweinstein1990"
+  ],
+  "leanVerified": true,
+  "text": "fl-lie-derivative-formula-proof.md",
+  "provenance": "authored"
+}

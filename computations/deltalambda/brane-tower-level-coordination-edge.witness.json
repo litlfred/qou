@@ -3,7 +3,7 @@
   "scriptFile": "computations/deltalambda/brane_tower_level_coordination_edge_probe.py",
   "computation": "brane-tower-level-coordination-edge",
   "description": "GAP-A-4 DERIVE-OR-WALL for the A=3 \u0394_\u03bb 3-body magnitude from the coordination-graph EDGE structure (jet-filtration depth), not the tower LEVEL. #4364's H\u2089 word (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3 uses only 2 of 3 cable-pairs = the path P\u2083 (2 edges); the physical triton is K\u2083 (3 edges). Forward edge ratio 3/2. This probe adds the third (wraparound) bond \u0394_C=(1 2)(0 1)(1 2) and measures whether a symmetric 3-edge word scales the amplitude by ~3/2 at O(h\u2074) (DERIVATION/NEAR-MISS) or breaks the Brunnian order-suppression and overshoots (WALL). 0 fit; \u03bc\u2083 only a target; nothing wired. Verdict: WALL(scope-a) \u2014 adding the third coordination bond BREAKS the Brunnian O(h\u2074) order-suppression (order drops toward 2), so the 3/2 edge count does NOT translate to a 3/2 amplitude; braid Brunnian-ness is fragile, the coordination-edge reading walls",
-  "timestamp": "2026-12-19T12:20:14.204376+00:00",
+  "timestamp": "2026-12-25T16:22:42.413311+00:00",
   "parameters": {
     "free_parameters": 0,
     "q0": "1.10997858275138080759166909561",
@@ -72,11 +72,11 @@
       "mu3_inverted": false
     }
   },
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "scriptHash": "79f9da66e336",
-  "commitSha": "e2dd31f1293193533a0be677c15035390b1441bb",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
+  "scriptHash": "f64ce8682ff2",
+  "commitSha": "46a06b089d732b6622dd1e736669d9205230d7d4",
   "engine": "python",
-  "computedAt": "2026-12-19T12:20:14.458425+00:00",
+  "computedAt": "2026-12-25T16:22:42.604923+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

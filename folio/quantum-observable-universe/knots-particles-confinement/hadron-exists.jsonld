@@ -15,13 +15,11 @@
   "title": "Existence of hadrons",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
-    "papers/quantum-observable-universe/blocks/def-crossing-energy"
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hadron-exists"
-  ],
-  "cites": [
-    "references/rolfsen"
   ],
   "tags": [
     "existence",

@@ -1,4 +1,4 @@
-*Fix the :refterm[aether parameter]{#aether-parameter} $q$. Sort the Wedderburn-block knot operators by energy:*
+*Fix the :refterm[aether deformation parameter]{#aether-parameter} $q$. Sort the Wedderburn-block knot operators by energy:*
 
 $$
   0 \;<\; E_1(q) \;\leq\; E_2(q) \;\leq\; \cdots \;\leq\; E_m(q),
@@ -17,7 +17,15 @@ $$
 
 *Tied operators enter the filtration together at the level of their common energy. The filtration is well-defined under degeneracy.*
 
-*A closed braid $K$ with :refterm[Hecke normal form]{#hecke-normal-form} $T_w \in H_n(R, q)$ is **confined at level $\ell$ at $q$** if and only if $\ell$ is the smallest integer with $T_w \in J^\ell(q)$. One writes $\ell(K, q) := \min\{\ell : T_w \in J^\ell(q)\}$.*
+*Write the Markov trace in Wedderburn form, $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, and let $\mathrm{lev}(\lambda)$ be the index $\ell$ with $E(\lambda, q) = E_\ell(q)$. A closed braid $K$ with :refterm[Hecke normal form]{#hecke-normal-form} $T_w \in H_n(R, q)$ is **confined at level $\ell$ at $q$** if $\ell$ is the highest index of a block on which the trace of $T_w$ has a nonzero term:*
+
+$$
+  \ell(K, q) \;:=\; \max\{\mathrm{lev}(\lambda) : \lambda \vdash n,\; y_\lambda\, \chi^\lambda(T_w) \neq 0\},
+$$
+
+*and $\ell(K, q) := 0$ when there is no such block. Equivalently, $\ell(K, q)$ is the least $\ell$ such that the trace of $T_w$ has no nonzero term on a block outside $J^\ell(q)$.*
+
+The level is read from the trace and not from membership in the filtration, because the image of a braid is invertible and so lies in $J^\ell(q)$ only when $J^\ell(q)$ is the whole algebra ([all braids have the same membership level](#prop:confinement-level-all-braids)).
 
 **Per-atom truncation $k_{\max}(K, q)$.**
 *The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the NF $T_w$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*

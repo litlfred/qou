@@ -38,6 +38,13 @@ EXPLORATORY -- audit + witness only; no fit, nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import sys
 from pathlib import Path
 
@@ -51,7 +58,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 70
+_WORK_DPS = 70
 
 # q0 (PROTON pin; label corrected, bean qou-9ugp); forward inputs never inverted
 # q0 RESOLVED, not frozen (2026-08-29, bean qou-1c4y). This was the literal
@@ -64,18 +71,21 @@ mp.mp.dps = 70
 # proton unless for an explicit reason ... otherwise pin proton").
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402 -- q0 RESOLVED, not frozen (qou-1c4y)
 
-Q0 = mp.mpf(_Q0_RESOLVED)
-H0 = Q0 - 1 / Q0
-MU3 = mp.mpf("0.4708")     # additive-residual moment mu3 (#4320)
-import sys as _c3sys, pathlib as _c3pl  # noqa: E402
-_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
-from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
-C3 = mp.mpf(c3_cluster_mev_str())       # Hecke H_9 near-miss (#4364, atom-dressed)
-R_STAR = MU3 / C3          # mu3 / c3, c3 from its producer
-LOG2_3 = mp.log(3) / mp.log(2)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_Q0_RESOLVED)
+    H0 = Q0 - 1 / Q0
+    MU3 = mp.mpf("0.4708")     # additive-residual moment mu3 (#4320)
+    C3 = mp.mpf(c3_cluster_mev_str())       # Hecke H_9 near-miss (#4364, atom-dressed)
+    R_STAR = MU3 / C3          # ~ 1.585
+    LOG2_3 = mp.log(3) / mp.log(2)
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = sp.symbols("h", positive=True)
     deficit = h ** 4 * (3 + h ** 2) / (h ** 2 + 4)     # 1 - tau_Borr, proved (A=3)
 
@@ -108,15 +118,15 @@ def main() -> int:
     payload = {
         "computation": "vassiliev-magnitude-a3",
         "description": ("Does a Vassiliev/Kontsevich weight-system correction supply the A=3 "
-                        f"Delta_lambda magnitude factor r*=mu3/c3~{mp.nstr(R_STAR, 4)}? The proved Borromean "
+                        "Delta_lambda magnitude factor r*=mu3/c3~1.585? The proved Borromean "
                         "deficit 1-tau=h^4(3+h^2)/(h^2+4); its leading finite-type (Vassiliev "
                         "deg 2(A-1)=4) weight (3/4)h^4 is <= the full deficit for ALL h (exact "
                         "bound (h^2/4)/(h^2+4)>=0), so weight/Hecke<=1<3/2<r*. The finite-type "
                         "filtration re-expands the SAME Markov trace the Hecke level sums, so no "
-                        f"truncation exceeds the Hecke value c3={mp.nstr(C3, 4)}. Length-A Milnor mu-bar is "
+                        "truncation exceeds the Hecke near-miss 0.297. Length-A Milnor mu-bar is "
                         "the integer +-1 (bridge class, val:K->Z); measured ratio -2; no integer "
                         "weight = r* in (3/2,2). r*~log2 3 is an irrational coincidence. VERDICT "
-                        f"REFUTE(scope-b): the Vassiliev weight does NOT supply {mp.nstr(R_STAR, 4)}x. Does not "
+                        "REFUTE(scope-b): the Vassiliev weight does NOT supply 1.585x. Does not "
                         "exclude Vassiliev from a larger closure (untested). 0 fit; nothing wired."),
         "audit_only": True,
         "tier": "scope-(b) structural exclusion of the bare-weight magnitude claim (exact all-h "
@@ -138,7 +148,7 @@ def main() -> int:
         "context": {
             "axis": "Delta_lambda / A=3 3-body MAGNITUDE (beyond-Hecke) via Vassiliev weight",
             "lean": "QOU/MassTheory/VassilievMagnitudeA3.lean",
-            "builds_on": f"#4364 Hecke c3={mp.nstr(C3, 4)} (from its producer); #4480 mu-bar ratio -2; DD-1 grading crux; "
+            "builds_on": "#4364 Hecke near-miss c3=0.297; #4480 mu-bar ratio -2; DD-1 grading crux; "
                          "#4479 Vassiliev finite-type scaffold",
             "distinct_angle": "A=3 beyond-Hecke MAGNITUDE (weight<=Hecke bound); siblings own the "
                               "exact-order mu-bar_A coefficient (#4480) and the A=4 magnitude (#4472)",

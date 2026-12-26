@@ -52,10 +52,11 @@ sys.path.insert(0, str(HERE))
 from witness_base import WitnessBuilder
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 
-mp.mp.dps = 80
-Q_NUM = Q_MP
-H_NUM = Q_NUM - 1/Q_NUM
-G_NUM = mp.catalan
+_WORK_DPS = 80
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q_NUM = Q_MP
+    H_NUM = Q_NUM - 1/Q_NUM
+    G_NUM = mp.catalan
 
 
 def partitions(n):
@@ -98,6 +99,11 @@ def dim_q_hook_content(shape, q_sym):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-rd3-hecke-levels", engine="sympy")
     w.set_description(
         "R&D 3: test natural categorical sum at H_3, H_5, H_6, H_7. "

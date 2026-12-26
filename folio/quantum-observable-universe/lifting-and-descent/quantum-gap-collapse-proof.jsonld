@@ -15,7 +15,9 @@
   "title": "Proof of the quantum gap collapse",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
-    "papers/quantum-observable-universe/blocks/def-classical-limit-functor"
+    "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring",
+    "papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality"
   ],
   "text": "quantum-gap-collapse-proof.md",
   "provenance": "authored"
