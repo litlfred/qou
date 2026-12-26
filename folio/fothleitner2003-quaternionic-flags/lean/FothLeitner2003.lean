@@ -31,3 +31,8 @@ import FothLeitner2003.InvariantBracket
 import FothLeitner2003.InvariantFields
 import FothLeitner2003.HomogeneousRepresentative
 import FothLeitner2003.HP1LieGroup
+import FothLeitner2003.UnitaryLieGroup
+import FothLeitner2003.QuotientManifold
+import FothLeitner2003.UnitarySlice
+import FothLeitner2003.SpLieGroup
+import FothLeitner2003.FlagManifold

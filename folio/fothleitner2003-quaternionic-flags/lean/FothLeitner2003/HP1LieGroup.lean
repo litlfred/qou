@@ -16,7 +16,8 @@ A quatrisson structure on a manifold is a smooth 4-vector field with zero Schout
   stabiliser of `o`.
 * `prop_4_1_sp2`: the case of `G = Sp(2)` and `P = Σ\Sp(2) = ℍP¹`. The group is given as a Lie
   group `G` with a faithful smooth representation `ρ` onto the quaternionic matrices with `g g* = 1`,
-  whose derivative at `1` is an isomorphism onto the skew-Hermitian matrices (`IsSp`).
+  whose derivative at `1` is an isomorphism onto the skew-Hermitian matrices (`IsSp`). `FlagManifold`
+  constructs the group and the manifold and applies both theorems to them.
 * `prop_5_4_sp`: Proposition 5.4, that the action of `Sp(n)` on `Σ\Sp(n)` is multiplicative, for every
   `n`.
 
@@ -209,7 +210,7 @@ lemma kappaField_spheroid (hρ : IsSp J n ρ) {Λ : ExteriorAlgebra ℝ (GroupLi
 
 omit [LieGroup J ∞ G] [FiniteDimensional ℝ E] in
 /-- The volume element of `V_{pq}` comes from a product of four vectors of `𝔤`. -/
-lemma exists_omega (hρ : IsSp J n ρ) {p q : Fin n} (hpq : p ≠ q) :
+lemma exists_omega (hρ : IsSp J n ρ) (p q : Fin n) :
     ∃ x : Fin 4 → GroupLieAlgebra J G,
       map (dρ J ρ 1).toLinearMap (ιMulti ℝ 4 x : ExteriorAlgebra ℝ E) = omega p q := by
   have h : ∀ i, ∃ v, dρ J ρ 1 v = BruhatQuatrisson.E p q (unit i) := fun i =>
@@ -232,7 +233,7 @@ theorem existsUnique_Lam (hρ : IsSp J n ρ) :
   have h : ∀ p q : Fin n, ∃ w : ExteriorAlgebra ℝ E,
       map (dρ J ρ 1).toLinearMap w = if p < q then omega p q else 0 := fun p q => by
     by_cases hpq : p < q
-    · obtain ⟨x, hx⟩ := exists_omega hρ hpq.ne
+    · obtain ⟨x, hx⟩ := exists_omega hρ p q
       exact ⟨_, hx.trans (if_pos hpq).symm⟩
     · exact ⟨0, (map_zero _).trans (if_neg hpq).symm⟩
   choose w hw using h
@@ -262,7 +263,7 @@ theorem prop_4_1_sp2 [CompleteSpace E] [CompleteSpace V] [J.Boundaryless] [I.Bou
         IsQuatrisson ℵ ∧
         ∀ (σ : G) (d : Fin 2 → ℍ[ℝ]), ρ σ = diagonal d → ∀ p,
           ℵ (act p σ) = map (mfderiv I I (act · σ) p).toLinearMap (ℵ p) := by
-  obtain ⟨x, hx⟩ := exists_omega hρ (p := 0) (q := 1) (by decide)
+  obtain ⟨x, hx⟩ := exists_omega hρ 0 1
   have h1 : map (dρ J ρ 1).toLinearMap (ιMulti ℝ 4 x : ExteriorAlgebra ℝ E) = Lam ℝ 2 :=
     hx.trans (by simp [Lam, Fin.sum_univ_two])
   obtain ⟨h2, ℵ, h3, h4, h5, h6⟩ := prop_4_1_homogeneous hV hone hmul hs htr hq x fun σ hσ => by
