@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Certified 85-dps Wave 22 Probe (F23 Drained): Zero-Fit Neutral Meson Mixing (Delta m_{Bd},
+"""Certified 85-dps Wave 22 Probe: Neutral Meson Mixing (Delta m_{Bd},
 Delta m_{Bs}), Indirect CP Violation |epsilon_K| & Rare Decay BR(B_s -> mu+ mu-).
+
+Measured inputs (tier-1 remedy #19, owner ruling 2026-12-25): the measured PDG m_Bs, m_Bd
+(Delta m_Bs, Delta m_Bd), tau_Bs and y_s (BR(B_s -> mu mu)), Delta m_K and m_K0 (epsilon_K) enter
+the published numbers, and f_B comes from the heavy-light witness, whose f_P are HQET-normalised
+with PDG meson masses. These are F23 External inputs, so the outputs are not zero-fit.
 
 Companions:
   - Wave 22 Lean (Stage T2, pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry):
@@ -663,7 +668,8 @@ def main() -> int:
 
         data = {
             "protocol": {
-                "wave": "Wave 22 (F23 Drained) — Zero-Fit Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), |epsilon_K| & BR(B_s -> mu+ mu-)",
+                "wave": "Wave 22 — Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), |epsilon_K| & BR(B_s -> mu+ mu-)",
+                "measured_inputs": "measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19)",
                 "free_parameters": 0,
                 "selected": "none",
                 "work_dps": WORK_DPS,
@@ -763,13 +769,13 @@ def main() -> int:
             wb = WitnessBuilder("b-mixing-and-rare-decay-fcnc-bridge", engine="python-flint", output_dir=_HERE)
             wb.set_description(
                 "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness "
-                "for Wave 22 (F23 Drained) Zero-Fit Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), "
+                "for Wave 22 Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), uses measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19), "
                 "Indirect CP Violation |epsilon_K| & Rare Decay BR(B_s -> mu+ mu-) (free_parameters = 0, "
                 "selected = 'none'): unites QOU's Bring-curve CKM (#18921/#18944), 2L m_t (#18944), "
                 "promoted sigma=-1 G_F (#18946), M_W = 80.35526 GeV (#18954), QOU heavy-light (f_B, B_hat_B, "
                 "xi, eta_B), and first-principles QOU kaon inputs (B_K_hat^QOU = 0.7560 [-0.67 sigma vs FLAG 2024], "
                 "F_K^QOU = 153.34 MeV, 2L NDR eta_tt^QOU = 0.57618 [-0.055%], LO RG eta_cc^QOU = 0.8617, "
-                "bilocal RG eta_ct^QOU = 0.3644, superweak kappa_eps^SW = 0.9729, LO eta_Y = 1) with ZERO "
+                "bilocal RG eta_ct^QOU = 0.3644, superweak kappa_eps^SW = 0.9729, LO eta_Y = 1) with no "
                 "external FLAG/lattice/NNLO inputs in predictions."
             )
             wb.add_parameter("work_dps", WORK_DPS)
@@ -777,6 +783,7 @@ def main() -> int:
             wb.add_parameter("flint_prec_bits", FLINT_PREC_BITS)
             wb.add_parameter("free_parameters", 0)
             wb.add_parameter("selected", "none")
+            wb.add_parameter("measured_inputs", "measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19)")
 
             wb.add_assertion(
                 "Stage-T2 B-mixing ratio cancellation and universal |V_cb|-free double cancellation exact residuals",

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir",
+    "path": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3b7b964f30ab",
+          "ts": "ef1c17f20e4e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:39.162847Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Statement and Lean agree on content (UqSl3CasimirFundamental.lean casC_fundamental: casX*fundM = m(q^2+qi^2+qi^4); casX_fundamental diag; parts 1-2 in UqSl3QuantumCasimir casX_E1..casX_K2i, casC_comm_*); I checked the part-3 product by hand (m q^2(1+q^-4+q^-6) = m(q^2+q^-2+q^-4)) and the q^{-2/3} rewrite. Fail on req-narrative-proof-exposition: uqsl3-colour-casimir-proof.md is a list of Lean declaration names ('written as an explicit two-sided combination of relators ... multipliers are in the Lean source') with no human argument for why X is twisted-central or why XM is central. Lean compile pending (overlay)."
+      }
+    ]
+  }
+}

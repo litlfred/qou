@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """
-f20_borromean_pion_cloud_and_recoil_bridge_probe.py — Zero-Fit Derivation Attack on Free Factor F20 (delta G_MEC)
+f20_borromean_pion_cloud_and_recoil_bridge_probe.py — Derivation Attack on Free Factor F20 (delta G_MEC)
+
+Status (tier-1 remedy #1, owner ruling 2026-12-25): F20 is Selected. R_Bor is chosen over the
+classical R_4 arms by comparison with the CODATA-required delta G (mu_p/mu_n): the R_4 arms
+fall -10.9% to -15.8% below it. There is no structural argument for the choice, so the output
+is not "zero-fit": the radius choice was made against measurement.
 
 Certified 110-dps working / 85-dps output python-flint (`flint.arb` + certified `flint.acb.integral`)
 + independent 110-dps `mpmath` (`with mp.workdps(110):`, zero global precision mutation, zero library quadrature)
 + exact 64-dimensional 3-quark SU(6) SymPy verification backing pure Stage-T2 Lean 4 module:
   `folio/quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean`
 
-First-principles zero-fit derivation (`fitted_parameters = 0`, `selected = "none"`):
+Derivation (no tuned continuous parameter; the R_Bor-vs-R_4 radius choice is a selection
+against the CODATA-required delta G, see the status note above):
   1. Exact 3-quark SU(6) 2-body (i != j) intermediate-state decomposition into N(939), Delta(1232),
      and mixed-symmetry N*(70-plet):
        - Pion-in-flight 2-body weights (normalized to N-only 100/9): +2/3 (N) + 16/75 (Delta) - 4/25 (70-plet) = 18/25.
@@ -28,8 +34,9 @@ First-principles zero-fit derivation (`fitted_parameters = 0`, `selected = "none
   5. Downstream propagation to nucleon mu_p, mu_n, mu_p/mu_n, deuteron mu_d, mirror A = 3 (3H, 3He)
      magnetic moments, and Coleman-Glashow octet breaking.
 
-All CODATA 2022 and PDG 2024 empirical targets enter strictly in `comparison_boundary_experimental`
-with `"role": "experimental_comparison_target_only"` and are NEVER fed into any prediction.
+The CODATA 2022 and PDG 2024 values are stored in `comparison_boundary_experimental`; no
+number is computed from them, but the CODATA-required delta G decides which cavity radius
+(R_Bor) the canonical arm uses (selection by measurement, F20 Selected).
 """
 from __future__ import annotations
 
@@ -626,7 +633,8 @@ def main() -> None:
         engine="python-flint",
         output_dir=THIS.parent,
     ).set_description(
-        "Zero-fit first-principles derivation attack on Free Factor F20 (delta G_MEC): exact 3-quark "
+        "Derivation attack on Free Factor F20 (delta G_MEC), F20 Selected: R_Bor chosen over R_4 against the "
+        "CODATA-required delta G (tier-1 remedy #1, 2026-12-25). Exact 3-quark "
         "SU(6) 3-channel (N + Delta(1232) + 70-plet) 2-body pion-in-flight + Peierls-Yoccoz CM-recoil "
         "on QOU's Borromean cavity (110/85-dps FLINT + independent Euler-Maclaurin mpmath cross-check)"
     )
@@ -679,7 +687,12 @@ def main() -> None:
             "work_dps": FLINT_DPS,
             "out_dps": OUT_DPS,
             "fitted_parameters": 0,
-            "selected": "none",
+            "selected": "R_Bor chosen over R_4 against the CODATA delta G",
+            "selection_status": (
+                "F20 Selected (owner ruling 2026-12-25): no continuous parameter is tuned, but the cavity radius "
+                "R_Bor is chosen over the R_4 arms because the R_4 arms fall -10.9% to -15.8% below the "
+                "CODATA-required delta G; there is no structural argument for the choice."
+            ),
             "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean",
             "upstream_qou_witnesses": [
                 "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
@@ -702,8 +715,9 @@ def main() -> None:
         "canonical_borromean_derivation_85dps": {
             "arm_id": "R_Bor_mq_Mp_over_3_fpi_hbar_q",
             "selection_rationale": (
-                "R_Bor = 4 G_q(q_0) bar_lambda_p is uniquely selected over classical q->1 R_4 "
-                "(all 4 R_4 arms fall -10.9% to -15.8% low once Delta(1232) + CM recoil are included); "
+                "R_Bor = 4 G_q(q_0) bar_lambda_p is chosen over classical q->1 R_4 against the CODATA-required "
+                "delta G (all 4 R_4 arms fall -10.9% to -15.8% low once Delta(1232) + CM recoil are included): "
+                "a selection by measurement (F20 Selected), not a structural argument; "
                 "m_q = M_p/3 enforces exact 3-strand partition 3 m_q = M_p and 4 mu_S = 1 + Q_A; "
                 "f_pi = hbar_{q_0} M_p is QOU's canonical chiral decay constant."
             ),

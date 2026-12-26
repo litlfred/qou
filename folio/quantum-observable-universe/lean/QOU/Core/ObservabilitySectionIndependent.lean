@@ -1,46 +1,52 @@
-import Mathlib.CategoryTheory.Category.Basic
+import Mathlib.CategoryTheory.Monoidal.Category
+import Mathlib.CategoryTheory.Preadditive.Basic
 
 /-!
-# Observability does not see the aether section
+# Observability does not depend on the aether section
 
-A section `q` of the aether line bundle changes only the differential layer `d_q`; the
-category `C`, its objects and its morphisms are the base datum. `Layered C q` is `C`
-equipped with the label of a section, carrying the category structure of `C` unchanged.
+A section `q` of the aether line bundle contributes only a differential `d_q` on a fixed object
+`Ω` of the base category `C`. It changes no object, morphism, tensor product or braiding of `C`.
+The adjoint object `Ad(A)` is built from the Hopf structure of the fixed algebra `A`, so it is one
+object of `C` for every section. Observability is the vanishing of `Hom(𝟙, Ad(A))`. That space is
+a morphism space of `C` itself, so observability over one section is observability over every
+section.
 
-* `hom_eq` — the morphism types of `Layered C q₁` and `Layered C q₂` are the same type.
-* `observable_iff` — `Hom(𝟙, Ad A)` is trivial over one section iff over every other.
-
-This is the whole content of `prop:observability-q-independent`: it is a statement about
-what a section is allowed to change, and it holds because the section does not enter the
-morphism spaces.
+Scope: `C` is fixed. A category that itself varies with `q`, such as a root-of-unity truncation,
+is not covered.
 -/
-
-set_option autoImplicit false
 
 namespace QOU.ObservabilitySection
 
-open CategoryTheory
+open CategoryTheory MonoidalCategory
 
-universe v u w
+universe v u
 
-/-- `C` with the label of an aether section `q`; only the differential layer would use `q`. -/
-@[nolint unusedArguments]
-def Layered (C : Type u) {Q : Type w} (_q : Q) : Type u := C
+variable {C : Type u} [Category.{v} C]
 
-variable {C : Type u} [Category.{v} C] {Q : Type w}
+/-- The datum a section contributes: a square-zero differential on a fixed object `Ω` of `C`. -/
+structure DifferentialLayer [Preadditive C] (Ω : C) where
+  /-- The differential `d_q`. -/
+  d : Ω ⟶ Ω
+  /-- `d_q ∘ d_q = 0`. -/
+  d_sq : d ≫ d = 0
 
-instance (q : Q) : Category.{v} (Layered C q) := inferInstanceAs (Category.{v} C)
+/-- Morphisms of `C_q`, the category `C` equipped with the layer `L`. The layer adds structure on
+`Ω` and does not change the morphisms of `C`. -/
+def LayerHom [Preadditive C] {Ω : C} (_L : DifferentialLayer Ω) (X Y : C) : Type v := X ⟶ Y
 
-/-- An object of `C`, read over the section `q`. -/
-def at_ (q : Q) (X : C) : Layered C q := X
+/-- Observability over the layer `L`: every morphism `𝟙 ⟶ Ad(A)` of `C_q` is zero. -/
+def Observable [MonoidalCategory C] [Preadditive C] {Ω : C} (L : DifferentialLayer Ω) (AdA : C) : Prop :=
+  ∀ f : LayerHom L (𝟙_ C) AdA, f = (0 : 𝟙_ C ⟶ AdA)
 
-/-- **The morphism spaces do not depend on the section.** -/
-theorem hom_eq (q₁ q₂ : Q) (X Y : C) : (at_ q₁ X ⟶ at_ q₁ Y) = (at_ q₂ X ⟶ at_ q₂ Y) := rfl
+/-- The morphism spaces of `C_{q₁}` and `C_{q₂}` are the same space. -/
+theorem layerHom_eq [Preadditive C] {Ω : C} (L₁ L₂ : DifferentialLayer Ω) (X Y : C) :
+    LayerHom L₁ X Y = LayerHom L₂ X Y := rfl
 
-/-- **Observability is a property of the base.** `Hom(𝟙, Ad A)` is a subsingleton (zero)
-over one section exactly when it is over another. -/
-theorem observable_iff (q₁ q₂ : Q) (one ad : C) :
-    Subsingleton (at_ q₁ one ⟶ at_ q₁ ad) ↔ Subsingleton (at_ q₂ one ⟶ at_ q₂ ad) :=
+/-- **Observability is section-independent.** For a family of layers indexed by the aether
+sections `S` and any two sections `q₁ q₂`, observability over `q₁` is observability over `q₂`.
+The section `q = 1` is one of them. -/
+theorem observable_section_independent [MonoidalCategory C] [Preadditive C] {Ω : C} {S : Type*} (D : S → DifferentialLayer Ω)
+    (AdA : C) (q₁ q₂ : S) : Observable (D q₁) AdA ↔ Observable (D q₂) AdA :=
   Iff.rfl
 
 end QOU.ObservabilitySection

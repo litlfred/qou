@@ -31,7 +31,7 @@
     "hoefsmit",
     "seminormal-form"
   ],
-  "leanRef": "qou:QOU.BraidKnot.SeminormalRationalField.ratData",
+  "leanRef": "qou:QOU.BraidKnot.SeminormalGeneral.ratData_surjective",
   "text": "knot-indexed-convolution-grid-hoefsmit.md",
   "provenance": "authored"
 }

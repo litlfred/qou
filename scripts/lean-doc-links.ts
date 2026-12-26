@@ -92,7 +92,11 @@ export function leanLinker(repoRoot: string): LeanLinker {
         return undefined;
       }
       if (rendered && !rendered.has(name)) notRendered!.add(ref);
-      return `${site}/${hit.route}/#/m/${mod}${isModule ? "" : `/${encodeURIComponent(name)}`}`;
+      // A declaration name that needs percent-encoding (a subscript such as `e₁`) links to its
+      // module page instead: the paper renders the URL inside \href, where `%` starts a LaTeX
+      // comment and swallows the rest of the line.
+      const enc = encodeURIComponent(name);
+      return `${site}/${hit.route}/#/m/${mod}${isModule || enc.includes("%") ? "" : `/${enc}`}`;
     },
   };
 }

@@ -27,7 +27,7 @@ Archimedean step: T3 abs_window_fourOneModel_sub_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 /-- Coefficients of `1 + R₁ + R₂ + R₁²/2` in `d`. -/
 noncomputable def fourOneModelCoeff (ε : ℝ) : ℕ → ℝ

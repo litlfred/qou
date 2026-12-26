@@ -19,6 +19,7 @@ export default chapter({
       label: "sec:particles-defined-reading",
       blocks: [
         "particles-defined-intro",
+        "pd-vocabulary",
         "particle-knot-notation",
         "knot-notation-convention-table1-data",
         "particle-knot-catalogue",
@@ -39,7 +40,7 @@ export default chapter({
     section({
       title: "The photon",
       label: "sec:particles-defined-photon",
-      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class", "photon-mode-norm"],
+      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class", "pd-photon-mode-norm-intro", "photon-mode-norm"],
     }),
     section({
       title: "The photon in the Hecke algebra",
@@ -105,8 +106,10 @@ export default chapter({
         "tau-lepton",
         "pd-neutrino-guide",
         "neutrino-knot",
+        "neutrino-neutrality",
         "antineutrino-knot",
         "beta-decay-skein",
+        "beta-decay-skein-separation",
         "sector-labelled-mass",
         "electron-anomalous-moment-sum-rule",
         "archimedean-leptons",
@@ -190,6 +193,8 @@ export default chapter({
         "atom-word",
         "isotope-word",
         "stable-atom",
+        "frobenius-positivity-separation",
+        "frobenius-positivity-separation-proof",
         "row2-coulson-bent-and-bcs-alpha-preformation",
         "row2-coulson-bent-and-bcs-alpha-preformation-proof",
         "surface-symmetry-skin-and-alpha-quartet",

@@ -12,10 +12,13 @@
   ],
   "label": "prf:observability-q-independent",
   "kind": "proof",
-  "title": "Proof that observability is independent of the aether section",
+  "title": "Section-independence of observability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-observability-q-independent"
+    "papers/quantum-observable-universe/blocks/prop-observability-q-independent",
+    "papers/quantum-observable-universe/blocks/def-aether-line-bundle",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
+  "leanRef": "qou:QOU.ObservabilitySection.observable_section_independent",
   "text": "observability-q-independent-proof.md",
   "provenance": "authored"
 }

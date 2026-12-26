@@ -79,7 +79,8 @@ theorem blockCharge_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (n : K) :
     have : (6 : K) = 2 * 3 := by norm_num
     rw [this]; exact mul_ne_zero h2 h3
   unfold strandCharge; simp only [if_true, Bool.false_eq_true, if_false]
-  field_simp; ring
+  simp only [div_eq_mul_inv]
+  linear_combination (3*(6)⁻¹*(2*n - 3)) * mul_inv_cancel₀ h2 + (-2*(2)⁻¹*n + 3*(2)⁻¹ + n - 1) * mul_inv_cancel₀ h6
 
 /-- The Coulomb pair coupling `Σ_{i∈A, j∈B} Q_i Q_j = Q_A·Q_B` on `u`-counts. -/
 def coulombPair (nA nB : ℕ) : K := ((nA : K) - 1) * ((nB : K) - 1)

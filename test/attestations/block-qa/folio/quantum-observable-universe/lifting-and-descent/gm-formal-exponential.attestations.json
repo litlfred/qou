@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-exponential",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-exponential"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9152a61dafe",
+          "ts": "127a68158376"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:12:13.407074Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Lean QOU/LiftingDescent/GmFormalExp.lean covers part 1 (constantCoeff_gmExpDP:45, gmExpDP_add:55, derivative_gmExpDP:75, gmExpDPUnit; no 1/n!), part 2 existence and inverse (derivative_gmExp:163, formalLog_gmExp:169, gmExp_formalLog:176 = lean.ref, formalLog_injective:119, gmExp_add:180) and part 3 (gmExp_C_mul_X_eq_dpow_exp:221, for any DP structure, stronger). Hypothesis 'every positive integer a unit' = [Algebra Q K]. Gap: part 2 asserts that exp h is the UNIQUE series with constant term 1 and E' = h'E; no theorem in the module states uniqueness (expCoeff only constructs one solution), and the proof of part 3 rests on that uniqueness while the Lean proves part 3 by formalLog_rescale_exp + gmExp_formalLog instead. Small fix: add the uniqueness lemma (from formalLog_injective and derivative.ext) or drop 'unique' and route part 3 through log, as the Lean does."
+      }
+    ]
+  }
+}

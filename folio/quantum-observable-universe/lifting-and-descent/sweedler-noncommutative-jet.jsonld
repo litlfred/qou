@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sweedler-noncommutative-jet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sweedler-noncommutative-jet",
+  "kind": "proposition",
+  "title": "Sweedler's algebra is the noncommutative first jet of $k[\\mathbb{Z}/2]$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sweedler-hopf-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sweedler-noncommutative-jet"
+  ],
+  "tags": [
+    "hopf-algebra",
+    "sweedler-algebra",
+    "universal-differentials",
+    "jet-bundle"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.jetMap_bijective",
+  "text": "sweedler-noncommutative-jet.md",
+  "provenance": "authored"
+}

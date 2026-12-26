@@ -71,7 +71,9 @@ theorem A1_eq {s i : K} (h : s ^ 2 = 3) (hI : i ^ 2 = -1) :
     V4 s i / (8 * V2 s i ^ 2) - 5 * V3 s i ^ 2 / (24 * V2 s i ^ 3) = A1 s i := by
   have hV2 : V2 s i ≠ 0 := V2_ne_zero h hI
   have core := a1_core_identity h hI
-  field_simp
-  linear_combination (8 : K) * core
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination ((V2 s i)⁻¹ ^ 3 / 24) * core
+    + (-V4 s i * (V2 s i)⁻¹ ^ 2 / 8 + A1 s i * (V2 s i ^ 2 * (V2 s i)⁻¹ ^ 2 + V2 s i * (V2 s i)⁻¹ + 1))
+      * mul_inv_cancel₀ hV2
 
 end QOU.QBeta.PhibSaddleA1Formal

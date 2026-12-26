@@ -1,0 +1,290 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:56:48.554180+00:00",
+  "commitSha": "ec71a751e489b72a68968278c768a29868c7e10b",
+  "assertions": [
+    {
+      "name": "woronowicz_16x16_64x64_5d_operator_matches_stage_t2_polynomials",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Direct Gamma_+(SU_q(2)) construction at q in {2, 1/2, 3, 4}"
+    },
+    {
+      "name": "sympy_all_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Gravity.N28PalatiniBicovariantUniquenessBridge"
+    },
+    {
+      "name": "flint_vs_mpmath_agreement_sub_1e_105",
+      "computed": "3.6394597e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "python-flint 400-bit arb vs 115-dps mpmath"
+    },
+    {
+      "name": "q4_4d_bimodule_split_signature_2_2_and_projective_lifting",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N28PalatiniBicovariantUniquenessBridge.palatini_4d_bimodule_unconstrained_classification"
+    },
+    {
+      "name": "q5_5d_full_left_connection_hessian_strictly_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N28PalatiniBicovariantUniquenessBridge.palatini_5d_full_left_connection_exhaustion"
+    },
+    {
+      "name": "pal4p_lorentzian_sylvester_inertia_3_1_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N28PalatiniBicovariantUniquenessBridge.palatini_4p_simultaneous_torsion_and_bimodule_selection"
+    },
+    {
+      "name": "barbero_immirzi_holst_all_gamma_nondegenerate_and_n32_deck_broken",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N28PalatiniBicovariantUniquenessBridge.barbero_immirzi_classical_invariance_and_n32_deck_selection"
+    },
+    {
+      "name": "woronowicz_palatini_positive_spatial_curvature_and_metricity_tradeoff",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N28PalatiniBicovariantUniquenessBridge.coupled_4d_lorentzian_palatini_einstein_uniqueness"
+    },
+    {
+      "name": "n32_deck_involution_exact_evenness_sub_1e_105",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact q0 <-> 1/q0 deck-involution invariance of H-polynomials"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 159,
+  "computation": "n28-palatini-bicovariant-uniqueness",
+  "scriptFile": "n28_palatini_bicovariant_uniqueness_probe.py",
+  "scriptHash": "d2d584cb37b5",
+  "scriptCommitSha": "ec71a751e489b72a68968278c768a29868c7e10b",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_palatini_bicovariant_uniqueness_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_palatini_bicovariant_uniqueness_probe.py"
+  },
+  "parameters": {
+    "workDps": "115",
+    "outDps": "85",
+    "flintPrecBits": "400",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "measurement_pass_fail_gates": "0"
+  },
+  "data": {
+    "woronowicz_operator_5d_verification": {
+      "checked_q_values": [
+        "2",
+        "1/2",
+        "3",
+        "4"
+      ],
+      "all_q5_operator_match": true,
+      "all_5d_hessian_det_match": true,
+      "all_4d_divg_operator_match": true,
+      "all_4p_affine_decoupling_match": true,
+      "all_operator_checks_passed": true
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "q4_orthogonal_diagonalization": "0",
+        "q4_hessian_det": "0",
+        "universal_5d_bimodule_elimination": "0",
+        "universal_5d_torsion_symmetry_elimination": "0",
+        "q5_hessian_det": "0",
+        "minor4p_1": "0",
+        "minor4p_2": "0",
+        "minor4p_3": "0",
+        "minor4p_4": "0",
+        "divg_teleparallel_equals_one": "0",
+        "divg_woronowicz_sigma_vanishes": "0",
+        "bi_sos_hessian": "0",
+        "bi_classical_u_invariant": "0",
+        "bi_classical_w_invariant": "0",
+        "bi_n32_deck_break": "0",
+        "coupled_4d_bianchi": "0",
+        "coupled_4d_e00_trace_split": "0"
+      },
+      "all_zero_defects": true
+    },
+    "q0_certified_invariants_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "p0": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "q2_0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "H0": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "q3_0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "palDen0": "4.133028858261854266156394581639124831696020380796138455721330228729225244722330414686",
+      "eig_Q4_s_plus": "0.01101560841115509014454340140179986210049171526110735874415351914142419567678948264129",
+      "eig_Q4_s_minus": "12.07639680865388888865949526995297675743593620616590485932774807456915636506108632209",
+      "eig_Q4_d_AD": "-4.087412417065043978804038671354776619536427921427012218071901593710580560737875804728",
+      "eig_Q4_d_BC": "-4.087412417065043978804038671354776619536427921427012218071901593710580560737875804728",
+      "hess_Q4_det": "8.890020755166487839109968902844282375076944224242506130373962969709695828243427822867",
+      "hess_Q5_det": "-23.87693077654357255130614445631815725230171232110892179673091894521708661866835421563",
+      "u_Pal": "1.999537812889820554869260583489923614748488122937492778710400224273289673227248936296",
+      "w_Pal": "0.9783880895119380011371587466937034098005619499381356597739133827044630626998421393978",
+      "minor4P_1": "4.087412417065043978804038671354776619536427921427012218071901593710580560737875804728",
+      "minor4P_2": "-50.86871449392061625406881930287932848481855820744947134233106133455217386910794431477",
+      "minor4P_3": "-276.2333353420338521136309121069757314735324929211121469113639314115154776835665971744",
+      "minor4P_4": "-1129.079564884321424372552841385529857496154073641025353992051826299525605238680681674",
+      "K_piv_Pal": "1.013981399926853780397664531656250641575354776125868177107742502865804213727042042143",
+      "div1_g_Pal": "0.02298826945522158401164841185229345928915518635573217518681896697863795852941500937774",
+      "bi_den_gam1": "51.6026567773969077217560301396010788214265174458571944308884008770937233796632834854",
+      "u_BI_gam_plus1": "2.006431248366419739923911453491592226690577841001242279712351382693124849382556491814",
+      "u_BI_gam_minus1": "1.992732465985002908505328549835164780340921132827566265516553395764322902937548102367",
+      "w_BI_gam_plus1": "0.9804264447291309818691362716697329144769595021645566734078304044703928764909065472523",
+      "u_BI_deck_split_gam1": "0.01369878238141683141858290365642744634965670817367601419579798692880194644500838944692",
+      "woronowicz_sigma_torsion_B_minus_C": "-0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667"
+    },
+    "dual_precision_flint_vs_mpmath_audit": {
+      "max_rel_diff": "3.63945975e-114",
+      "max_n32_deck_diff": "0.0",
+      "per_quantity_rel_diffs": {
+        "q0": "1.8291826e-115",
+        "p0": "1.9719428e-115",
+        "q2_0": "2.524189e-115",
+        "H0": "3.4840933e-114",
+        "q3_0": "1.5008989e-115",
+        "palDen0": "9.8250147e-116",
+        "eig_Q4_s_plus": "2.8079399e-114",
+        "eig_Q4_s_minus": "8.4062883e-116",
+        "eig_Q4_d_AD": "2.483666e-116",
+        "eig_Q4_d_BC": "2.483666e-116",
+        "hess_Q4_det": "3.6313324e-114",
+        "hess_Q5_det": "3.6394597e-114",
+        "u_Pal": "1.9038964e-115",
+        "w_Pal": "1.0376013e-115",
+        "minor4P_1": "2.483666e-116",
+        "minor4P_2": "2.7141247e-115",
+        "minor4P_3": "1.4112267e-115",
+        "minor4P_4": "1.3810466e-115",
+        "K_piv_Pal": "2.0023577e-115",
+        "div1_g_Pal": "3.4500501e-114",
+        "bi_den_gam1": "1.2590691e-115",
+        "u_BI_gam_plus1": "2.0238455e-115",
+        "u_BI_gam_minus1": "1.146239e-115",
+        "w_BI_gam_plus1": "1.4237356e-115",
+        "u_BI_deck_split_gam1": "1.4618779e-114",
+        "woronowicz_sigma_torsion_B_minus_C": "1.7450905e-114"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published LIGO/Virgo, Cassini, Double Pulsar, and MICROSCOPE general-relativity tests isolated strictly as post-derivation observational context (zero fitting, zero mixing with QOU model computations, zero measurement-based pass/fail gates, selected = none).",
+      "datasets": {
+        "cassini_shapiro_delay_2003": {
+          "citation": "B. Bertotti, L. Iess, and P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425 (2003) 374-376",
+          "ppn_gamma_minus_1": "2.1e-5",
+          "ppn_gamma_minus_1_unc": "2.3e-5"
+        },
+        "ligo_virgo_gw170817_graviton_speed": {
+          "citation": "B. P. Abbott et al. (LIGO Scientific, Virgo, Fermi-GBM, INTEGRAL), Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A, Astrophys. J. Lett. 848 (2017) L13",
+          "delta_c_T_over_c_lo": "-3.0e-15",
+          "delta_c_T_over_c_hi": "7.0e-16"
+        },
+        "ligo_virgo_gw150914_ringdown": {
+          "citation": "B. P. Abbott et al. (LIGO Scientific and Virgo Collaborations), Tests of General Relativity with GW150914, Phys. Rev. Lett. 116 (2016) 221101",
+          "final_remnant_spin_chi_f": "0.67",
+          "final_remnant_spin_unc": "0.05"
+        },
+        "double_pulsar_psr_j0737_3039_2021": {
+          "citation": "M. Kramer et al., Strong-Field Gravity Tests with the Double Pulsar, Phys. Rev. X 11 (2021) 041050 (2021)",
+          "gr_radiative_test_ratio": "0.999963",
+          "gr_radiative_test_unc": "0.000063"
+        },
+        "microscope_wep_2022": {
+          "citation": "P. Touboul et al. (MICROSCOPE Collaboration), MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle, Phys. Rev. Lett. 129 (2022) 121102",
+          "eotvos_eta_Ti_Pt": "-1.5e-15",
+          "eotvos_eta_combined_unc": "2.7e-15"
+        }
+      }
+    },
+    "brutal_honesty_contract": {
+      "fake_retirements": "0",
+      "fitted_parameters": "0",
+      "selected": "none",
+      "measurement_pass_fail_gates": "0",
+      "lean_module": "QOU.Gravity.N28PalatiniBicovariantUniquenessBridge",
+      "n28_status": "NARROWED_HONEST_OPEN_PREMISE",
+      "proved_closure": "Complete 5-parameter SU_q(2)-bicovariant left-connection exhaustion (colin_iff) and 4-parameter bimodule exhaustion (conn_iff): universal 5D automatic bimodule (Z=0) and torsion-symmetry (B=C) elimination; quantum lifting of the classical projective zero mode into unique flat teleparallel collapse (0,0,0,0,0) when unconstrained (excluded by div_1(g^-1)(0)=+1 != 0); simultaneous locking of (t=0, Z=0, u_Pal, w_Pal) with exact Lorentzian (3,1) Sylvester inertia on the 4-parameter affine trace-torsion slice; exact N32 deck-parity elimination of the Barbero-Immirzi Holst 4-form (locking pure Palatini epsilon in span{epsilon, delta}); and coupled 4D Lorentzian R_t x SU_q(2) Palatini-Einstein uniqueness.",
+      "remaining_irreducible_premise": "Explicitly isolated in zero-instance N28FourDPalatiniBicovariantPremise: (1) affine trace-torsion / projective gauge exclusion of teleparallel (0,0,0,0,0), (2) inhomogeneous 4D coframe soldering beyond homogeneous R_t x SU_q(2), and (3) IR continuum coarse-graining of the O(H) Palatini metricity (+H/2) and timelike contracted Bianchi (+3/2 H) trade-offs."
+    },
+    "elapsed_seconds": "22.102"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "note": "Published LIGO/Virgo, Cassini, Double Pulsar, and MICROSCOPE general-relativity tests isolated strictly as post-derivation observational context (zero fitting, zero mixing with QOU model computations, zero measurement-based pass/fail gates, selected = none).",
+    "datasets": {
+      "cassini_shapiro_delay_2003": {
+        "citation": "B. Bertotti, L. Iess, and P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425 (2003) 374-376",
+        "ppn_gamma_minus_1": "2.1e-5",
+        "ppn_gamma_minus_1_unc": "2.3e-5"
+      },
+      "ligo_virgo_gw170817_graviton_speed": {
+        "citation": "B. P. Abbott et al. (LIGO Scientific, Virgo, Fermi-GBM, INTEGRAL), Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A, Astrophys. J. Lett. 848 (2017) L13",
+        "delta_c_T_over_c_lo": "-3.0e-15",
+        "delta_c_T_over_c_hi": "7.0e-16"
+      },
+      "ligo_virgo_gw150914_ringdown": {
+        "citation": "B. P. Abbott et al. (LIGO Scientific and Virgo Collaborations), Tests of General Relativity with GW150914, Phys. Rev. Lett. 116 (2016) 221101",
+        "final_remnant_spin_chi_f": "0.67",
+        "final_remnant_spin_unc": "0.05"
+      },
+      "double_pulsar_psr_j0737_3039_2021": {
+        "citation": "M. Kramer et al., Strong-Field Gravity Tests with the Double Pulsar, Phys. Rev. X 11 (2021) 041050 (2021)",
+        "gr_radiative_test_ratio": "0.999963",
+        "gr_radiative_test_unc": "0.000063"
+      },
+      "microscope_wep_2022": {
+        "citation": "P. Touboul et al. (MICROSCOPE Collaboration), MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle, Phys. Rev. Lett. 129 (2022) 121102",
+        "eotvos_eta_Ti_Pt": "-1.5e-15",
+        "eotvos_eta_combined_unc": "2.7e-15"
+      }
+    }
+  }
+}

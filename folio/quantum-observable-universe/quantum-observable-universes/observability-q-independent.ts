@@ -4,10 +4,14 @@ export default proposition({
   label: "prop:observability-q-independent",
   proofs: ["prf:observability-q-independent"],
   renamedFrom: ["thm:observability-q-independent", "conj:observability-q-independent"],
-  lean: { ref: "qou:QOU.ObservabilitySection.observable_iff" },
+  lean: {
+    ref: "qou:QOU.ObservabilitySection.observable_section_independent",
+    validation: "not_checked",
+  },
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition (bean qou-naj0). Owner card tap 20:20:57Z 2026-12-15, verbatim option \"Do both\" on \"Should I make the two small fixes I found among the remaining unclaimed rows?\" (thread \"Derive conjectures from braid relations\"); rebuilt on main 2026-12-25 on the owner card \"Rebuild both as ready PRs\". Lean `QOU.ObservabilitySection.hom_eq`, `observable_iff`: the section labels a category whose morphism spaces are those of C, so the statement holds by construction; that is its whole content, as the block says." },
-    { kind: "caveat", date: "2026-12-08", body: "`QOU.FluidDynamics.observability_q_independent` models no category, no Ad(A) and no differential d_q: its q-independence holds by definition of a constant function and its observability is a structure field, so it is not referenced here." },
+    { kind: "note", date: "2026-12-08", body: "Open; tracked by bean qou-naj0 (prove or refute)." },
+    { kind: "status", date: "2026-12-25", body: "Promoted from conjecture to proposition on the owner's card (2026-12-25 17:32Z), scoped to a fixed base category. Lean: `QOU.ObservabilitySection.observable_section_independent`, which models the base category, the differential layer of a section and Ad(A) as one object of the category. Compiled EXIT=0 by a direct `lean` run against the Mathlib v4.24.0 olean cache." },
+    { kind: "caveat", date: "2026-12-08", body: "No Lean declaration states this conjecture. `QOU.FluidDynamics.observability_q_independent` models no category, no Ad(A) and no differential d_q: its q-independence holds by definition of a constant function and its observability is a structure field, so it is not referenced here. The new declaration `QOU.ObservabilitySection.observable_section_independent` does model the category and the differential (2026-12-25)." },
   ],
   title:
     "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",

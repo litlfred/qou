@@ -30,7 +30,7 @@
     "base-property",
     "categorical"
   ],
-  "leanRef": "qou:QOU.ObservabilitySection.observable_iff",
+  "leanRef": "qou:QOU.ObservabilitySection.observable_section_independent",
   "text": "observability-q-independent.md",
   "provenance": "authored"
 }

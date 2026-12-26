@@ -1,0 +1,3 @@
+Let $R$ be a commutative Noetherian ring, let $q \in R$ be a unit and let $c \in R$. Let $\mathcal{U}_{q,c}$ be the $R$-algebra of the [normal form](#prop:uq-sl2-normal-form), with generators $E, F, K, K^{-1}$ and relations $KK^{-1} = K^{-1}K = 1$, $KE = q^2EK$, $KF = q^{-2}FK$ and $EF - FE = c\,(K - K^{-1})$. Then $\mathcal{U}_{q,c}$ is left Noetherian and right Noetherian.
+
+No hypothesis on $c$ is used, so this covers $\mathcal{U}_q(\mathfrak{su}(2))$, where $c = (q - q^{-1})^{-1}$, and the degenerate algebra with $c = 0$ alike. For $R$ a field this is classical (Jantzen, *Lectures on quantum groups*, Ch. 4; Brown and Goodearl, *Lectures on algebraic quantum groups*, I.6).
