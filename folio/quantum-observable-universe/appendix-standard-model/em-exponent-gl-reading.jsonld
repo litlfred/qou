@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-em-exponent-gl-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:em-exponent-gl-reading",
+  "kind": "remark",
+  "title": "In the sl normalisation the Cartan form cannot see the colour part of the charge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-em-exponent-cartan-form"
+  ],
+  "tags": [
+    "electromagnetism",
+    "em-exponent",
+    "normalisation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EmExponentAbelianShift.sl_kills_identity",
+  "text": "em-exponent-gl-reading.md",
+  "provenance": "authored"
+}

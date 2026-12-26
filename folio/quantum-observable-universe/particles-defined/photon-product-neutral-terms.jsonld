@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-product-neutral-terms",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-product-neutral-terms",
+  "kind": "remark",
+  "title": "Of the twelve words in a two-photon product only the vertex and its square are U(1)-neutral",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-minimal-neutral"
+  ],
+  "tags": [
+    "photon",
+    "u1-neutral",
+    "writhe",
+    "two-photon"
+  ],
+  "leanRef": "qou:QOU.PhotonU1NeutralCut.table",
+  "text": "photon-product-neutral-terms.md",
+  "provenance": "authored"
+}

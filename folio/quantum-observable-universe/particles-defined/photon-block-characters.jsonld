@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-block-characters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-block-characters",
+  "kind": "proposition",
+  "title": "The photon characters on the three blocks of H3 give the weights (1, 0, -1) only for a charged photon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-block-characters"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "characters",
+    "alpha-em"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.PhotonBlocks.photon_chars_supertrace_iff",
+  "text": "photon-block-characters.md",
+  "provenance": "authored"
+}

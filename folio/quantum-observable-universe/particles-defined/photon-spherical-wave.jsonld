@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-spherical-wave",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-spherical-wave",
+  "kind": "remark",
+  "title": "Waves whose shells lie in an invariant subring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-photon-wave-shells"
+  ],
+  "tags": [
+    "photon",
+    "wave",
+    "invariant-subring"
+  ],
+  "leanRef": "qou:QOU.PhotonWave.isSphericalWave_fixedPoints_mul",
+  "text": "photon-spherical-wave.md",
+  "provenance": "authored"
+}

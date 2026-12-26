@@ -1,0 +1,5 @@
+Part 1 is a finite kernel computation over the four letters and the sixteen two-letter words: for each word the closure's components, self-writhes and pairwise crossing counts are computed and tested. A single crossing always leaves a nonzero count, and among two-letter words without an adjacent inverse pair exactly the four $\sigma_i^{\varepsilon}\sigma_j^{-\varepsilon}$ with $i \neq j$ pass (`neutral_one_letter`, `neutral_two_letter`, `V_is_minimal`).
+
+Part 2 uses only $\sigma_1^{-1} = \sigma_1 - h$ and the quadratic relations: $V\sigma_1 = \sigma_0\sigma_1^{-1}\sigma_1 = \sigma_0$, and expanding $\sigma_0 V = \sigma_0^2(\sigma_1 - h)$ with $\sigma_0^2 = h\sigma_0 + 1$ gives the second identity (`V_mul_b`, `a_mul_V`, `a_mul_V_mul_b`). Solving these two linear relations for $1$, $\sigma_0$, $\sigma_1$ gives part 2 (`bimodule_spans_support`, `support_in_bimodule`).
+
+For part 3, $a$ and $b$ are the two roots of $x^2 - h^2 x - h^2$ with $h = q - q'$. Since $q(q - q')$ and $-q'(q - q')$ have sum $h(q - q') = h^2$ and product $-qq'h^2 = -h^2$, they are the two roots, and in a domain a monic quadratic has no others (`weights_of_factorisation`). $\square$

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-wave-shells",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-wave-shells",
+  "kind": "remark",
+  "title": "Waves over an observed photon and their shells",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/rem-photon-base-change"
+  ],
+  "tags": [
+    "photon",
+    "wave",
+    "power-series"
+  ],
+  "leanRef": "qou:QOU.PhotonWave.isWave_iff",
+  "text": "photon-wave-shells.md",
+  "provenance": "authored"
+}
