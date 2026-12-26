@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-26T22:02:15Z
+updated_at: 2026-12-26T22:32:10Z
 parent: qou-swrm
 ---
 
@@ -797,3 +797,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-26: brick 3 done on PR #20162 (head d2389b38b4d, ready for review): mem_idealAboveC_iff, H^{>λ} = sum of seminormal blocks with μ' >lex λ at generic q. Adds a reviewed base-ring exception for MurphyBlockSum.lean. Next: brick 4, S^λ ≅ S(λ').
 
 2026-12-26 (R5-N1): qou-cl27 (Coleman, Besser-de Jeu Theorem 2.7) proved in Lean, checks clean, PR waits for the owner's card.
+
+2026-12-26: brick 4 on PR #20223 (issue #20185): nonempty_cellModule_equiv, S^λ ≅ S(λ') at generic q. Waits on #20162 and on owner approval of its base-ring exception.

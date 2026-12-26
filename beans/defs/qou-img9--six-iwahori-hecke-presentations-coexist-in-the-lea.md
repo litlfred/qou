@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-12-26T22:02:16Z
+updated_at: 2026-12-26T22:32:10Z
 parent: qou-k4oq
 ---
 
@@ -326,3 +326,5 @@ Full map: /mnt/project-files/milestone-drain-2026-12-22/round5/hecke-presentatio
 - Proposal: keep the ruled pair, with C as the single type-A presentation. No new choice is needed from the owner unless they want one name.
 
 2026-12-26: PR #20162 ready: H^{>λ} (σ-presentation) = sum of seminormal blocks with transposed shape lex-above λ. Next: brick 4.
+
+2026-12-26: PR #20223: Murphy cell module S^λ ≅ seminormal S(λ') (transposed shape) at generic q.
