@@ -65,7 +65,7 @@ theorem IsUnitary.dot_quat {g : SL2C} (h : IsUnitary g) : dot (quat g) (quat g) 
   rw [h.1, h.2] at h1
   have h2 := congrArg Complex.re h1
   simp at h2
-  simp only [dot, quat, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+  show (g 0 0).re * (g 0 0).re + (g 0 0).im * (g 0 0).im + (g 0 1).re * (g 0 1).re + (g 0 1).im * (g 0 1).im = 1
   linear_combination h2
 
 theorem IsUnitary.ext_quat {g h : SL2C} (hg : IsUnitary g) (hh : IsUnitary h) (e : quat g = quat h) : g = h := by

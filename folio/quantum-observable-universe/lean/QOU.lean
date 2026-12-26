@@ -2038,7 +2038,6 @@ import QOU.BraidsAndKnots.FullTwistBlockSupport
 import QOU.BraidsAndKnots.MirrorSelfPairing
 import QOU.BraidsAndKnots.NeumannFrames.CoordPt
 import QOU.BraidsAndKnots.NeumannFrames.DensityTri
-import QOU.BraidsAndKnots.NeumannFrames.LinearParts
 import QOU.BraidsAndKnots.NeumannFrames.LogDerivLeft
 import QOU.BraidsAndKnots.NeumannFrames.Quat
 import QOU.BraidsAndKnots.NeumannFrames.SameFrame
