@@ -1,1 +1,1 @@
-The :refterm[Hecke curvature 2-cocycle]{#hecke-curvature-2-cocycle} measures the failure of commutativity and normal-form flatness at each generator pair.
+The :refterm[Hecke curvature]{#hecke-curvature-2-cocycle} measures how far a crossing is from satisfying the Hecke quadratic. In the Hecke algebra every such defect is zero by definition; in the BMW algebra the defect of $t_i$ is the cup-cap $e_i$, up to the scalar $-zr$, so the curvature of a braid is carried by the cup-caps it produces.
