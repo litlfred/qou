@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T16:37:35Z
-updated_at: 2026-12-26T14:00:00Z
+updated_at: 2026-12-26T16:40:00Z
 parent: qou-m6dn
 ---
 
@@ -45,3 +45,11 @@ Verdict: APPLIES. BOO discrete-Bessel kernel for Cov(N_v, omega3); pure Plancher
 
 ## 2026-12-26: claimed (N28 thread, session_0151ZZK1WzRoaA7eyeHZwXf3)
 Claimed as the derivation route to the constant left open by qou-ogrk (A(n) = -Cov(ln f, omega3) ~ 0.0706 n^{3/2} sqrt(ln n) on n <= 48, PRs #19927/#19929). Literature first: BOO is held (library/arxiv-math-9905032v2; sec 1.2 poissonization and correlation functions, 1.5 depoissonization). Plan: X(lambda) = {lambda_i - i + 1/2} is determinantal under poissonized Plancherel (discrete Bessel kernel); N_v = #{(x in X, y not in X): x - y = v} is a particle-hole pair count and omega3 is a linear statistic, so Cov_theta(N_v, omega3) is a 3-point determinantal sum. The kernel values are Bessel functions, so the compute cannot be exact; it needs a non-exact admission (owner card) before it is written. Depoissonization stays the known blocker (2026-11-21 note).
+
+## 2026-12-26: Bessel-kernel Cauchy probe, n up to 512 (PR #19994; N28 thread, session_0151ZZK1WzRoaA7eyeHZwXf3)
+Preregistered diagnostic (owner admitted non-exact by card 14:18:35Z). BOO discrete Bessel kernel plus BOO eq. 1.10 contour on |theta|=n, 3-point formula Cov(rho_a rhobar_b, P) via S = K diag(g) K. Ball arithmetic 320 bits.
+- H1 PASS: matches exact A(n) at n=12,24,36,48 to ~1e-45. H0 PASS: truncation change 4e-46 at n=128.
+- H2 PASS: A(n) > 0 at n=64,96,128,192,256,384,512 (A(512)=1828.29).
+- H3 undecided: r2 = A/(n^1.5 sqrt ln n) falls 0.0706 -> 0.0632 (sqrt-log law refuted, scope a); r1 = A/n^1.5 = 0.1578 at 512, still rising 2.2% per doubling.
+- Post-hoc only: r1 ~ 0.166 - 0.188/sqrt(n). Next: preregister r1(1024) ~ 0.1602, and try to derive r_inf ~ 0.166 from a Kerov-CLT Gaussian computation.
+Positivity for all n is still unproved; bean stays open. Audit: docs/audits/2026-12-26-qou-g0n2-bessel-cauchy-a2-scale.md.
