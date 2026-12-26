@@ -609,8 +609,7 @@
    "field-class": 1
   },
   "MathlibExt/GenWronskian.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "MathlibExt/GroupAlgebraCenter.lean": {
    "field-class": 2
@@ -648,21 +647,14 @@
   "MathlibExt/RothAssembly.lean": {
    "field-class": 1
   },
-  "MathlibExt/RothAuxiliaryPolynomial.lean": {
-   "field-tactic": 3
-  },
   "MathlibExt/RothHouseBound.lean": {
    "field-class": 1
   },
   "MathlibExt/RothLemmaStatement.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "MathlibExt/RothOperatorFamily.lean": {
    "field-class": 9
-  },
-  "MathlibExt/RothRationalIndex.lean": {
-   "field-tactic": 2
   },
   "MathlibExt/RothRealLadder.lean": {
    "field-class": 1
@@ -681,9 +673,6 @@
   },
   "MathlibExt/ZBarParity.lean": {
    "field-class": 1
-  },
-  "QCalculus/FaddeevPhiEllipticFreedom.lean": {
-   "field-tactic": 1
   },
   "QCalculus/QDifferenceConfluentObstruction.lean": {
    "field-class": 1
