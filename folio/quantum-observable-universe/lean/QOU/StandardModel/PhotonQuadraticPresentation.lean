@@ -5,8 +5,9 @@
   for the first step of the photon filtration of `H₃(q)` (audit
   `docs/audits/2026-11-25-photon-jet-and-hearing-the-shape.md`, §10 row "gr H₃ quadratic,
   dim R = 7", and the preregistered probe `computations/probes/photon_quadratic_presentation/`).
-  In the concrete model `QOU.HeckeH3Model` (left regular representation, any commutative ring,
-  `h = q − q⁻¹`):
+  Items 1 and 2 are in the concrete model, `QOU.HeckeH3Model` (`rel_aa` … `rel_vv`,
+  `ba_bv_independent_mod_F1`; left regular representation, any commutative ring, `h = q − q⁻¹`).
+  Item 3 is here, for any algebra:
 
   1. **Seven quadratic relations modulo `F₁`** (`rel_aa` … `rel_vv`):
      `a² ≡ ab ≡ av ≡ b² ≡ vb ≡ 0`, `va ≡ bv + h·ba`, `v² ≡ ba`. Each is an exact identity
@@ -21,58 +22,14 @@
   So `T(W)/(R)`, `R` the seven relations, has Hilbert series `1 + 3t + 2t²`, the ranks of
   `gr H₃`. Ring-first: no division, no field, no `sorry`.
 -/
-import QOU.StandardModel.HeckeH3Model
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 namespace QOU.PhotonQuadraticPresentation
 
-open QOU.HeckeH3Model QOU.Mass.BorromeanPhotonFactorisation
-
 variable {R : Type*} [CommRing R]
 
-/-- The element `c₀ + c₁σ₀ + c₂σ₁ + c₃V` of `F₁` in the model. -/
-abbrev f1 (h c₀ c₁ c₂ c₃ : R) : M6 R :=
-  c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h
-
-section Model
-
-variable (h : R)
-
-local notation "a" => heckeL0 h
-local notation "b" => heckeL1 h
-local notation "v" => modelV h
-
-theorem rel_aa : a * a = f1 h 1 h 0 0 := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
-
-theorem rel_ab : a * b = f1 h 0 h 0 1 := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
-
-theorem rel_av : a * v = f1 h (-h) 0 1 h := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
-
-theorem rel_bb : b * b = f1 h 1 0 h 0 := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
-
-theorem rel_vb : v * b = f1 h 0 1 0 0 := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
-
-theorem rel_va : v * a = b * v + h • (b * a) + f1 h (-h) (-h ^ 2) 0 0 := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
-
-theorem rel_vv : v * v = b * a + f1 h (h ^ 2) 0 (-h) (-h ^ 2) := by
-  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
-
-/-- **`gr₂` is free on `ba`, `bv`**: no nonzero combination of them lies in `F₁`. -/
-theorem ba_bv_independent_mod_F1 {c₁ c₂ d₀ d₁ d₂ d₃ : R}
-    (hc : c₁ • (b * a) + c₂ • (b * v) = f1 h d₀ d₁ d₂ d₃) : c₁ = 0 ∧ c₂ = 0 := by
-  have e4 := congrFun (congrArg coord hc) 4
-  have e5 := congrFun (congrArg coord hc) 5
-  simp [coord, te, vertex, Module.End.mul_apply] at e4 e5
-  refine ⟨?_, ?_⟩
-  · linear_combination e4 + h * e5
-  · linear_combination e5
-
-end Model
 
 /-- **Degree 3 of the photon quadratic algebra vanishes.** In any `R`-algebra, if `a, b, v` satisfy
 the seven relations exactly, every product of three of them is `0`. -/
