@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.TaylorRemainder.AbsTaylorTwoLe
 
 /-!
 # `TaylorRemainderFour`, step 1: `integral_four_weight`

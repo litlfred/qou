@@ -157,12 +157,13 @@ theorem dMod111_eq_neg_inv_qInt2_mul_qInt3 (q : R) (hq : q ≠ 0) :
   have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
   unfold dMod111 qInt2 qInt3
   simp only [Ring.inverse_eq_inv']
+  have e := mul_inv_cancel₀ hq
   have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    field_simp
+    rw [div_eq_mul_inv]; linear_combination (-q) * e
   have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-    field_simp
-  rw [hfac2, hfac3]
-  field_simp
+    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
+  rw [hfac2, hfac3, div_mul_div_comm, div_div_eq_mul_div, div_eq_mul_inv, mul_inv]
+  ring
 
 end GPMTModifiedDimensionSign
 

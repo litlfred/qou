@@ -713,7 +713,7 @@
  ],
  "allPassed": true,
  "engine": "python",
- "scriptFile": "nucleus_bond_valence_probe.py",
- "scriptHash": "5e5625f8ac67",
- "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
+ "computedAt": "2026-12-23T06:52:10.250316+00:00",
+ "scriptHash": "72aabcc2ae81",
+ "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
 }

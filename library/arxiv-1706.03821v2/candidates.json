@@ -1,0 +1,66 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1706.03821v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "e41e01642d69d9bf5bdbb7395043f4f50b128ac9d8956450d0aecd612c7b0d5a",
+    "file": "arxiv-1706.03821v2.pdf"
+  },
+  "provenance": {
+    "title": "The strong coupling from a nonperturbative determination of the $Λ$ parameter in three-flavor QCD",
+    "authors": "M. Bruno, M. Dalla Brida, P. Fritzsch, T. Korzec, A. Ramos, S. Schaefer, H. Simma, S. Sint, R. Sommer",
+    "arxiv": {
+      "id": "1706.03821",
+      "version": "2",
+      "primary_class": "hep-lat",
+      "stamp_date": "2017-07-12"
+    },
+    "doi": "10.1103/PhysRevLett.119.102001"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statements in this folio's own words for the results the alpha-s work cites; no full text, no proofs. Read the source via https://arxiv.org/abs/1706.03821.",
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "example": 1,
+      "result": 1
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "example",
+      "source_kind": "example",
+      "number": null,
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Lines of constant physics",
+      "pages": "6-6",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": null,
+      "route_to": null
+    },
+    {
+      "kind": "result",
+      "source_kind": null,
+      "number": null,
+      "name": null,
+      "statement": "Nonperturbative running from about 0.2 GeV to 70 GeV with the pion and kaon masses and decay constants as hadronic input gives Lambda^(3)_MS-bar = 341(12) MeV.",
+      "section_file": null,
+      "section_title": "Front matter",
+      "pages": "1",
+      "evidence_location": "in-paper",
+      "evidence_kind": "computational-simulation",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "compute-check",
+      "added_by_hand": "alpha-s ingest 2026-12-18: result the extractor missed (physics paper, no theorem environment)",
+      "fair_use": "statement in this folio's own words identifying a result the alpha-s work cites; read the source for the full statement"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gm-formal-exponential",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gm-formal-exponential",
+  "kind": "proof",
+  "title": "Proof of the properties of the formal exponential",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-exponential"
+  ],
+  "text": "gm-formal-exponential-proof.md",
+  "provenance": "authored"
+}

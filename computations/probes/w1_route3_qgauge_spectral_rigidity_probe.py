@@ -293,8 +293,9 @@ print("T8  the substrate modulus")
 
 import mpmath as mp                                                    # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP                     # noqa: E402
+from qou_substrate.precision import set_compute_dps                          # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 q0 = Q_MP
 check("T8.1  q_0 > 1 (proton pin, 60 dps)", q0 > 1, f"q_0 = {mp.nstr(q0, 25)}")
 powers_ne_one = all(q0**k != 1 for k in range(1, 13))

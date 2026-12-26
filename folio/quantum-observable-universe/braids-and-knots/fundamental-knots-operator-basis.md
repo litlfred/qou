@@ -3,9 +3,9 @@ Four links recur throughout: the unknot, the Hopf link, the figure-eight knot an
 | Knot / link | Type | Braid word | $q$-invariant |
 |---|---|---|---|
 | unknot $0_1$ | trivial | $\mathbf{1}$ | $\mathrm{Vol}=0$, $J=1$ |
-| Hopf link $L2a1 = T(2,2)$ | torus | $\sigma_1^2 \in B_2$; also the closure of $\sigma_0\sigma_1\sigma_0 \in B_3$ | $\mathrm{Vol}=0$ |
-| figure-eight $4_1$ | hyperbolic | $(\sigma_1\sigma_2^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |
-| Borromean rings $L6a4$ | hyperbolic | $(\sigma_1\sigma_2^{-1})^3$ | $\mathrm{Vol}\approx 7.328 = 8G$ |
+| Hopf link $L2a1 = T(2,2)$ | torus | $\sigma_0^2 \in B_2$; also the closure of $\sigma_0\sigma_1\sigma_0 \in B_3$ | $\mathrm{Vol}=0$ |
+| figure-eight $4_1$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |
+| Borromean rings $L6a4$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^3$ | $\mathrm{Vol}\approx 7.328 = 8G$ |
 
 Torus knots and links carry zero hyperbolic volume; hyperbolic knots carry positive volume, which the mass of [the mass chapter](#chap:mass-endomorphism) turns into a scalar via $\mathrm{Vol}(K)/\hbar_q^{2}$.
 
@@ -22,4 +22,4 @@ The six Gröbner--Shirshov normal-form words span $H_3(q)$:
 | $L_-$ | $(1,0)$ | $(1\;3\;2)$ | $0.375$ |
 | $\Delta$ | $(0,1,0)$ | $(1\;3)$ | $0.691$ |
 
-The word $\Delta = \sigma_0\sigma_1\sigma_0$ is the half twist, and $L_\pm$ are the two three-cycles. Their Markov traces at the :refterm[aether parameter]{#aether-parameter} $q_0$ provide the weights used for mass and binding computations. Evaluating at the Markov parameter $z = q^3/(q^2+1)$ ([notation register](../notation/notation-register-table3-data.md)) gives $\mathrm{tr}_M(\sigma_i) = z$, $\mathrm{tr}_M(L_\pm) = z^2$, and $\mathrm{tr}_M(\Delta) = z + (q - q^{-1})z^2$.
+The word $\Delta = \sigma_0\sigma_1\sigma_0$ is the half twist, and $L_\pm$ are the two three-cycles. Their Markov traces at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$ provide the weights used for mass and binding computations. Evaluating at the Markov parameter $z = q^3/(q^2+1)$ ([notation register](../notation/notation-register-table3-data.md)) gives $\mathrm{tr}_M(\sigma_i) = z$, $\mathrm{tr}_M(L_\pm) = z^2$, and $\mathrm{tr}_M(\Delta) = z + (q - q^{-1})z^2$.

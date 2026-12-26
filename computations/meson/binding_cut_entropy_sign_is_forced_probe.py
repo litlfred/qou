@@ -101,7 +101,6 @@ from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 60)
 
 HERE = pathlib.Path(__file__).resolve().parent
 BRANCH = HERE.parent / "sublemma-2-1-deuteron-branching.witness.json"

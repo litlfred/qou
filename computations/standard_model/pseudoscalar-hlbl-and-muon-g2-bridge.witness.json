@@ -1,0 +1,276 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:12:14.182008+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "assertions": [
+    {
+      "name": "All 7 SymPy exact HLbL, ABJ-proportionality, FKS sum-rule, and Jacobian identities have zero defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge"
+    },
+    {
+      "name": "Exact FKS mixing-angle-independent anomaly sum rule 9(f_eta^2 + f_etap^2) = 25 + 2 y^2 (< 1e-105)",
+      "computed": "1.18182126307657417993714313759959468004462255616723354049309e-124",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-105",
+      "source": "QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge.fks_eta_etaprime_anomaly_coupling_sum_rule"
+    },
+    {
+      "name": "Exact flint.arb Gauss-Legendre weight normalization sum(w) = 2 at N=24 and N=36 (< 1e-105)",
+      "computed": "3.54546378922972253981142941279878404013386766850170062147928e-125",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-105",
+      "source": "Pure flint.arb 125-dps Legendre recurrence verification"
+    },
+    {
+      "name": "Knecht-Nyffeler (2002) VMD benchmark reproduced: a_mu^{HLbL,pi0}(769 MeV, 92.4 MeV) = +56.41 x 10^-11 (within 0.5 of +56)",
+      "computed": "0.0102244256719692262274863223602939534350828124779185830629201",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.100000000000000000000000000000000000000000000000000000000000",
+      "source": "Knecht & Nyffeler (2002, PRD 65, 073034) Abstract & Table II (+5.6 x 10^-10)"
+    },
+    {
+      "name": "2D Knecht-Nyffeler triangle-split convergence cross-check N=24 vs N=36 agrees to < 1e-11",
+      "computed": "0.000000000000282591678313649522931376281913008064886689342491364355883698",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "Two-order pure flint.arb convergence cross-check"
+    },
+    {
+      "name": "Zero-fit QOU KSRF a_mu^{HLbL,pi0} agrees with White Paper 2020 (63.0 +/- 2.7 x 10^-11) within 1.0 sigma",
+      "computed": "0.791439921157974532243047639409839632512702382093154644816929",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
+      "source": "Muon g-2 Theory Initiative White Paper 2020 (63.0 +/- 2.7 x 10^-11)"
+    },
+    {
+      "name": "Zero-fit QOU KSRF+FKS a_mu^{HLbL,eta} and a_mu^{HLbL,eta'} BOTH agree with WP20 within 0.5 sigma",
+      "computed": "0.166255028564403207359674424803353930862575356808390997797868",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
+      "source": "Muon g-2 Theory Initiative White Paper 2020 (eta: 16.3 +/- 1.4, eta': 14.5 +/- 1.9 x 10^-11)"
+    },
+    {
+      "name": "Zero-fit QOU total pseudoscalar HLbL a_mu^{HLbL,PS} agrees with WP20 (93.8 +/- 4.0 x 10^-11) within 1.0 sigma",
+      "computed": "0.644295723774247279146421843202862565413315620830475209547636",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
+      "source": "Muon g-2 Theory Initiative White Paper 2020 (93.8 +/- 4.0 x 10^-11)"
+    },
+    {
+      "name": "Strict pseudoscalar mass-hierarchy ordering a_mu^{pi0} > a_mu^{eta} > a_mu^{eta'} > 0 holds across all arms",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge.pseudoscalar_pole_mass_hierarchy_suppression"
+    },
+    {
+      "name": "flint.arb 125-dps certified ball radius across all Wave-14 observables (< 1e-95)",
+      "computed": "1.20780143897228139605880902822636657935900380544685736814558e-104",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "python-flint 125-dps certified ball arithmetic"
+    },
+    {
+      "name": "F29 Wave-9 QOU substrate F_{P gamma gamma}(0,0) anomaly normalizations match across pi0, eta, eta' (< 1e-80)",
+      "computed": "2.90898000294229501065612718604919608897703171789133201075081e-89",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 132,
+  "computation": "pseudoscalar-hlbl-and-muon-g2-bridge",
+  "scriptFile": "pseudoscalar_hlbl_and_muon_g2_bridge_probe.py",
+  "scriptHash": "b1932a02a4c8",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/pseudoscalar_hlbl_and_muon_g2_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/pseudoscalar_hlbl_and_muon_g2_bridge_probe.py"
+  },
+  "description": "Certified 125/85-dps proton-pinned flint.arb witness for Gap #8 Wave-14 Zero-Fit Pseudoscalar-Pole Hadronic Light-by-Light a_mu^{HLbL,pi0,eta,etap} & Complete Muon g-2 Synthesis (fitted_parameters = 0, selected = 'none', zero float64): evaluates the exact Knecht-Nyffeler (2002) 2D VMD integral in pure flint.arb using QOU Form C alpha, f_pi = hbar_q0 M_p, m_rho^KSRF = 826.07 MeV (#18968), and FKS eta-etap mixing (#18962), giving a_mu^{HLbL,pi0} = 60.86 (-0.79 sigma), a_mu^{HLbL,eta} = 16.07 (-0.16 sigma), a_mu^{HLbL,eta'} = 14.29 (-0.11 sigma), total PS HLbL = 91.22 (-0.65 sigma vs WP20 93.8 +/- 4.0 x 10^-11, -0.04 sigma vs full WP20 HLbL 92), cross-checked N=24 vs N=36 to < 1e-11, and synthesizes the full QED + EW + HVP + HLbL muon g-2 budget.",
+  "parameters": {
+    "flint_dps": 125,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Gap #8 Wave-14 — Pseudoscalar-Pole HLbL a_mu^{HLbL,pi0,eta,etap} & Complete Zero-Fit QOU Muon g-2 Synthesis",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "flint_dps": 125,
+      "out_dps": 85,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/PseudoscalarHLbLAndMuonG2Bridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-pseudoscalar-hlbl-and-muon-g2-bridge.md",
+      "upstream_witnesses": [
+        "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
+        "computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
+      ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "hlbl_pseudoscalar_pole_weight_hierarchy",
+        "hlbl_three_tier_pole_ordering"
+      ],
+      "F_pi0_gg_0_abs_diff": "9.03172979644e-90",
+      "F_eta_gg_0_abs_diff": "2.90898000294e-89",
+      "F_etap_gg_0_abs_diff": "2.24179594063e-89",
+      "max_cross_check_abs_diff": "2.90898000294e-89"
+    },
+    "sympy_exact_certificates": {
+      "all_zero_defect": true,
+      "count": 7,
+      "defects": {
+        "nc3_ninefold_hlbl_amplification": "0",
+        "abj_hlbl_proportionality_identity": "0",
+        "fks_eta_etap_anomaly_sum_rule": "0",
+        "kn02_leading_log_coeff_identity": "0",
+        "vmd_partial_fraction_identity": "0",
+        "triangle_split_jacobian_Q": "0",
+        "su3_fks_limit_sum_equals_3": "0"
+      }
+    },
+    "pillar1_knecht_nyffeler_pseudoscalar_hlbl_e11": {
+      "selected": "none",
+      "gl_weight_sum_residual": "3.54546378923e-125",
+      "fks_anomaly_sum_rule_residual": "1.18182126308e-124",
+      "kn02_benchmark_pi0_MV769_fpi92p4_e11": "56.399775574328",
+      "kn02_order_N24_vs_N36_xcheck_diff_e11": "2.82591678314e-13",
+      "strict_mass_hierarchy_pi0_gt_eta_gt_etap_gt_0": true,
+      "qou_ksrf_hbar_q_primary_arm": {
+        "f_pi_MeV_85dps": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+        "m_rho_KSRF_MeV_85dps": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+        "fks_phi_P_deg": "41.518400000000",
+        "fks_y_fq_over_fs": "0.81165375436576",
+        "Gamma_pi0_gg_eV": "7.6354355385114",
+        "Gamma_eta_gg_eV": "504.76582371699",
+        "Gamma_etap_gg_eV": "5280.3628499604",
+        "a_mu_pi0_term1_e11": "59.199237450076",
+        "a_mu_pi0_term2_e11": "1.6638747627971",
+        "a_mu_pi0_e11_85dps": "60.86311221287346876294377137359343299221570356834848245899429282423318463571729990760",
+        "a_mu_pi0_sigma_vs_WP20": "-0.79143992115797",
+        "a_mu_eta_e11_85dps": "16.06724296000983550969645580527530449679239450046825260308298420505135612403784559961",
+        "a_mu_eta_sigma_vs_WP20": "-0.16625502856440",
+        "a_mu_etap_e11_85dps": "14.29246193201970661077408544831981224933863944786136409973218063578903927631740436351",
+        "a_mu_etap_sigma_vs_WP20": "-0.10923056209489",
+        "a_mu_PS_sum_e11_85dps": "91.22281710490301088341431262718854973834673751667809916180945766507358003607254987073",
+        "a_mu_PS_sum_sigma_vs_WP20_93p8": "-0.64429572377425",
+        "a_mu_PS_sum_sigma_vs_WP20_total_HLbL_92": "-0.040904362899842"
+      },
+      "qou_ksrf_GT_cav_arm": {
+        "f_pi_MeV_85dps": "94.49798111476813971658012550607153321796644934952757751155776944130799398578167254894",
+        "m_rho_KSRF_MeV_85dps": "839.6869359704297567850348467634990443148329174308278064253575652617196145461729430931",
+        "a_mu_pi0_e11": "60.083966843928",
+        "a_mu_eta_e11": "15.980021869886",
+        "a_mu_etap_e11": "14.262973194583",
+        "a_mu_PS_sum_e11": "90.326961908397"
+      },
+      "vmd_pdg_mrho_775p26_arm": {
+        "a_mu_pi0_e11": "56.283179261399",
+        "a_mu_eta_e11": "14.430417490000",
+        "a_mu_etap_e11": "12.670170851272",
+        "a_mu_PS_sum_e11": "83.383767602671"
+      },
+      "large_Nc_chiral_log_asymptotics": {
+        "a_mu_pi0_LL_Nc3_e11_85dps": "100.9310739083668388787903375543227695810864092484937320127147795474007968355298247375",
+        "a_mu_pi0_LL_Nc1_e11_85dps": "11.21456376759631543097670417270252995345404547205485911252386439415564409283664719306",
+        "exact_Nc3_over_Nc1_ratio": "9",
+        "subleading_ratio_full_over_LL": "0.60301659197771"
+      }
+    },
+    "pillar2_complete_muon_g2_budget_e11": {
+      "a_mu_QED_1L_Schwinger_FormC_e11": "116140973.21252",
+      "a_mu_QED_5L_FormC_e11_85dps": "116584718.8233060249516670137073085734603869886429599529009125181239532452027050646588",
+      "a_mu_EW_1L_QOU_GF_e11_85dps": "194.8098564664744846505490673904586249363987164216835510321845111191730036891224364126",
+      "a_mu_EW_2L_shift_e11": "-41.200000000000",
+      "a_mu_EW_total_e11_85dps": "153.6098564664744846505490673904586249363987164216835510321845111191730036891224364126",
+      "a_mu_HVP_pipi_QOU_KSRF_Wave13_e11": "4382.2700000000",
+      "a_mu_HVP_TI2020_LO_e11": "6931.0000000000",
+      "a_mu_HVP_BMW_lattice_LO_e11": "7075.0000000000",
+      "a_mu_HVP_NLO_plus_NNLO_e11": "-85.900000000000",
+      "a_mu_HLbL_PS_QOU_Wave14_e11_85dps": "91.22281710490301088341431262718854973834673751667809916180945766507358003607254987073",
+      "a_mu_total_with_TI2020_HVP_e11_85dps": "116591808.7559795963291625476706885911075616633884138912625627121179220294492887898538",
+      "a_mu_total_with_BMW_HVP_e11_85dps": "116591952.7559795963291625476706885911075616633884138912625627121179220294492887898538",
+      "Fermilab_BNL_world_avg_e11": "116592059 +/- 22",
+      "BMW_synthesis_minus_world_avg_e11": "-106.24402040367"
+    },
+    "flint_ball_certification": {
+      "flint_dps": 125,
+      "out_dps": 85,
+      "max_arb_ball_radius": "1.20780e-104"
+    },
+    "elapsed_ms": 19585,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "a_mu_HLbL_PS_WP20_e11": {
+          "value": "93.8",
+          "uncertainty": "4.0",
+          "unit": "10^-11",
+          "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020)"
+        },
+        "a_mu_HLbL_total_WP20_e11": {
+          "value": "92",
+          "uncertainty": "19",
+          "unit": "10^-11",
+          "citation": "Aoyama et al. (WP20, Phys. Rept. 887, 2020) & PDG 2024"
+        },
+        "a_mu_exp_world_avg_e11": {
+          "value": "116592059",
+          "uncertainty": "22",
+          "unit": "10^-11",
+          "citation": "Fermilab Muon g-2 Run-1/2/3 & BNL E821 / PDG 2024"
+        },
+        "Gamma_pi0_gg_eV": {
+          "value": "7.802",
+          "uncertainty": "0.117",
+          "unit": "eV",
+          "citation": "PrimEx-II (Science 368, 2020) & PDG 2024"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

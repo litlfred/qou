@@ -1,0 +1,257 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:47:50.958380+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact symbolic Stage-T2 verification across all 4 pillars"
+    },
+    {
+      "name": "flint_110dps_algebraic_relative_ball_radius_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "flint.arb 110-dps relative interval radius across all 4 pillars"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_err_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Independent flint.arb vs mpmath (with mp.workdps(110)) cross-check"
+    },
+    {
+      "name": "p1_gamow_cube_and_width_identities_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.gamow_saddle_stationarity_cleared"
+    },
+    {
+      "name": "p1_gamow_peak_strictly_monotone_in_charge_and_pp_6p09keV_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.gamow_peak_monotone_in_charge"
+    },
+    {
+      "name": "p1_hoyle_threshold_closure_and_steep_exponent_nu_gt_40",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.hoyle_carbon_resonance_threshold_law"
+    },
+    {
+      "name": "p2_thermal_relic_inverse_scaling_and_cold_freezeout_xf_gt_20",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.thermal_relic_inverse_cross_section_scaling"
+    },
+    {
+      "name": "p2_lw_gk_omega_invariant_lt_1e_100_and_gk_dirac_ceiling_90_to_110_TeV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.lee_weinberg_griest_kamionkowski_omega_invariant"
+    },
+    {
+      "name": "p3_hydrogen_1s_trk_sum_rule_closure_lt_1e_35_and_continuum_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.trk_oscillator_sum_rule_commutator_lock"
+    },
+    {
+      "name": "p3_lande_doublet_sum_cancels_qou_ae_and_zeeman_oddness_lt_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.zeeman_linear_splitting_and_lande_doublet_sum"
+    },
+    {
+      "name": "p3_ground_state_quadratic_stark_shift_negative_and_exact_k2_scaling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.ground_state_quadratic_stark_shift_negative"
+    },
+    {
+      "name": "p4_sin2beta_pythagorean_and_universal_unit_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.sin2beta_apex_pythagorean_and_unit_bound"
+    },
+    {
+      "name": "p4_sin2beta_matches_qou_stage3_bring_and_jarlskog_area_lock_lt_1e_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.unitarity_triangle_jarlskog_area_lock"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "qou-substrate-stellar-freezeout-and-atomic-bridge",
+  "scriptFile": "qou_substrate_stellar_freezeout_and_atomic_bridge_probe.py",
+  "scriptHash": "7f7a539a8500",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_stellar_freezeout_and_atomic_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_stellar_freezeout_and_atomic_bridge_probe.py"
+  },
+  "description": "Wave-17 QOU Substrate -> Stellar Fusion Gamow Peak & Hoyle Resonance, Thermal Relic Freeze-Out, Atomic TRK/Zeeman/Stark & CKM Unitarity-Triangle sin(2beta) Continuum Bridge (110/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+    "sympy_stage_t2_defects": {
+      "pillar1_gamow_cube_defect": 0,
+      "pillar1_gamow_width_defect": 0,
+      "pillar1_hoyle_threshold_defect": 0,
+      "pillar2_lw_gk_invariant_defect": 0,
+      "pillar3_lande_doublet_sum_defect": 0,
+      "pillar3_stark_quadratic_scaling_defect": 0,
+      "pillar4_sin2beta_pythagorean_defect": 0,
+      "pillar4_sin2beta_unit_bound_identities_defect": 0
+    },
+    "precision_certification": {
+      "working_dps": 110,
+      "output_dps": 85,
+      "max_flint_algebraic_rel_ball_rad": "1.1651917556798975012e-106",
+      "max_flint_vs_mpmath_rel_err": "6.0e-109"
+    },
+    "boundary_honesty_audit": {
+      "F26_gravitational_coupling_boundary": "M_Pl_GeV is loaded from upstream cosmology witness (Newton G_N not yet derived from q_0; tracked under F26).",
+      "F27_cosmic_epoch_boundary": "Present radiation temperature (2.72548 K) and dark-matter density reference (0.1200) are external cosmological epoch anchors tracked under F27.",
+      "nuclear_mass_boundary": "Multi-nucleon masses (4He, 12C, 14N) use AME2020 atomic masses for multi-body Gamow/Hoyle kinematics while m_e, m_p, alpha_EM, G_F, sin^2 theta_W, a_e, a_0, eps_0, mu_B, and CKM (rho_bar, eta_bar, J_CP, sin 2beta) are pure QOU zero-fit outputs."
+    },
+    "qou_zero_fit_upstream_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "m_e_MeV_from_qou_me_kg": "0.5109989506682226983210548495097882736553852236498162600454609630023703649761750563923",
+      "m_p_MeV_from_qou_rp": "938.2720893873377966661403435917798442275608638265070471161579755133228212259991865905",
+      "G_F_sigma_minus1_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "sin2_thetaW_MSbar_DGG": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "a_e_wave5_qou": "0.001159652180516640242553436224005547191723578027687554588189110129847246486805889320252",
+      "a_0_m_qou": "5.291772105317017284977277734074948180975935432836753334987744443326405713323289743482e-11",
+      "mu_B_J_per_T_qou": "9.274010065738068820809693068550259745047620198913348180039207701164790519287546322482e-24",
+      "S11_qou_MeV_b": "3.94799415297843537340194354441e-25"
+    },
+    "pillar1_gamow_peak_and_hoyle_85dps": {
+      "pp_E_G_keV": "493.1274764767664490433393469045634521311770349617261369238934912705617303606481412132",
+      "pp_E_0_keV": "6.088095144963155505769130725550774048254501000688344291265940139827504043204671987783",
+      "pp_Delta_E_0_keV": "6.627906148174762769593479550710017610225977070115451287737980259011981907178412499333",
+      "pp_nu_exponent": "3.833295781450913918520303188301760353264807168834706787205864134711008960369424930144",
+      "cno_E_0_keV": "27.42615810783596610852812363650359606367508687894392385241293580173844245618471208970",
+      "alpha_alpha_T8_E_0_keV": "83.48592345253084231379356234244911768859084467710121054676155195984435354361827559286",
+      "hoyle_Q_3alpha_MeV": "7.274747617739215090800000000000000000000000000000000000000000000000000000000000000000",
+      "hoyle_Delta_E_keV": "379.3223822607849092000000000000000000000000000000000000000000000000000000000000000000",
+      "hoyle_nu_3alpha_at_T8_1": "41.01853458854826071072746460541383074191919886951716185648923078928822604441824098667",
+      "gamow_cube_rel_err": "0e-108",
+      "gamow_width_rel_err": "0e-109"
+    },
+    "pillar2_thermal_relic_freezeout_85dps": {
+      "wimp_100GeV_x_f": "22.00426698041902366449545794127783473152778165971213508744608934147320284224158918487",
+      "wimp_100GeV_sigma_v_cm3_per_s": "1.960514905314054276762698674685862417764210290987380349813572529472091608445681639608e-26",
+      "neutral_current_NA_qou_s2w": "6.192257441610198478795871323364920234073599075319915813948046139214421443995643952838",
+      "griest_kamionkowski_Dirac_m_TeV": "97.52457072868323306985020723643457256946137406872149211828448504252353428386276117440",
+      "griest_kamionkowski_Dirac_x_f": "29.51367263496299003658465178941247321688606926740967122326276373050670950834306315949",
+      "lw_gk_geom_mean_at_sv100_GeV": "705.7241974739148619208594328913036714613660654324524314469422292539614507034526098995",
+      "inverse_scaling_rel_err": "0e-108",
+      "lw_gk_omega_invariant_rel_err": "0e-108"
+    },
+    "pillar3_atomic_trk_zeeman_stark_85dps": {
+      "trk_discrete_exact_inf": "0.5650041506748519874016743743096039681935",
+      "trk_continuum_stobbe": "0.4349958493251480125983256256903960318065",
+      "trk_closure_err_vs_1": "6.50e-47",
+      "lande_doublets_qou_ae": {
+        "P_l1": {
+          "g_plus_QOU": "1.334106434787011093495035624149337031461149052018458369725459406753231497657870592880",
+          "g_minus_QOU": "0.6658935652129889065049643758506629685388509479815416302745405932467685023421294071198",
+          "sum_minus_2": "0e-110"
+        },
+        "D_l2": {
+          "g_plus_QOU": "1.200463860872206656097021374489602218876689431211075021835275644051938898594722355728",
+          "g_minus_QOU": "0.7995361391277933439029786255103977811233105687889249781647243559480611014052776442719",
+          "sum_minus_2": "0e-110"
+        },
+        "F_l3": {
+          "g_plus_QOU": "1.143188472051576182926443838921144442054778165150767872739482602894242070424801682663",
+          "g_minus_QOU": "0.8568115279484238170735561610788555579452218348492321272605173971057579295751983173371",
+          "sum_minus_2": "0e-110"
+        }
+      },
+      "max_lande_doublet_sum_err": "0",
+      "zeeman_2S_1T_splitting_J": "9.284764691732935242436540983378702230956534535354973224045762757533423919924522342349e-24",
+      "zeeman_oddness_rel_err": "0e-110",
+      "hydrogen_1S_alpha_E_Ang3": "0.6668312002210822703337102861209916874238153074460298631728440677512961580136319749291",
+      "hydrogen_1S_alpha_E_SI": "7.419497723854077453231017684618359795913996662646713079765721983767046762795362227032e-41",
+      "hydrogen_1S_stark_1MVm_ueV": "-0.0002315443118568809889793654825145315343524725458780693053025051788318318079651685341902",
+      "stark_quadratic_scaling_rel_err": "0e-109"
+    },
+    "pillar4_unitarity_triangle_sin2beta_85dps": {
+      "ckm_arm": "stage3_wave15_ribbon_framed_ad",
+      "rho_bar": "0.1773266706475600951723832812956988430108411797564142240058874221295140706309215369810",
+      "eta_bar": "0.3674610816811105799308032510154368622788719664949044117708437920894784902701088170867",
+      "J_CP": "3.008579409392627502402128447104945593032175797146601860180227548256692958563515231090e-5",
+      "sin_2beta_apex": "0.7447483037411809314256632458872525507793537708235414036736209774894928934755066082883",
+      "A_UT_from_eta_bar": "0.1837305408405552899654016255077184311394359832474522058854218960447392451350544085434",
+      "A_UT_from_J_CP": "0.1837305408405552899654016255077184311394359832474522058854218960447392451350544085434",
+      "pythagorean_rel_err": "0e-109",
+      "sin2beta_vs_bring_rel_err": "4.5104563421903984357e-87",
+      "jarlskog_area_lock_rel_err": "8.2508939161827137717e-86"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External experimental/observational values strictly isolated from witness assertions.",
+      "Adelberger_2011_S11_0_MeV_b": "4.01 +/- 0.04 e-25 (Rev. Mod. Phys. 83, 195 (2011))",
+      "Borexino_2018_solar_pp_flux_cm2_s": "6.1 +/- 0.5 e10 (Nature 562, 505 (2018))",
+      "Planck_2018_CDM_density": "0.1200 +/- 0.0012 (A&A 641, A6 (2020))",
+      "Lee_Weinberg_1977_lower_bound": "~2 GeV (Phys. Rev. Lett. 39, 165 (1977))",
+      "Griest_Kamionkowski_1990_unitarity_bound": "~110-120 TeV (Phys. Rev. Lett. 64, 615 (1990))",
+      "Schwerdtfeger_Nagle_2019_H_1S_polarizability_Ang3": "0.666793 A^3 (Mol. Phys. 117, 1200 (2019))",
+      "HFLAV_PDG_2024_sin2beta": "0.708 +/- 0.011 (Phys. Rev. D 110, 030001 (2024))"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

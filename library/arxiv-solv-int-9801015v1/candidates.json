@@ -124,12 +124,13 @@
    "lean_status": "proved-here",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR_involutive"
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR_involutive",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR_functional_tetrahedron"
    ],
    "needs_lean_proof": false,
    "cited_for": "F8, F10",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
    "linked_claims": [
     {
      "claim": "arxiv-1103.3475v3#theorem:4.1",

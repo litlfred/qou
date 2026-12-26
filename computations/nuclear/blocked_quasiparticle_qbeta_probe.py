@@ -47,6 +47,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -107,6 +108,17 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_pred_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
+    ),
+}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -188,7 +200,6 @@ def main() -> int:
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
 
@@ -344,7 +355,6 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     q_cut_mev = one / hundred
     beta_1013: list[tuple[int, int, int, str, mp.mpf, bool]] = []
@@ -991,6 +1001,9 @@ def main() -> int:
     # ── 5. Evaluate All 6 Pre-Registered Zero-Fit Ablation Arms (`selected = "none"`) ──
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
+    # witness-copy-intentional: measured alpha-decay half-lives in seconds (NNDC),
+    # preregistered comparison inputs. coulomb-alpha-one-radius.witness.json records the
+    # same measurement for 226Ra; it is not a value that producer computed.
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, mp.mpf("11955712.32")),
         ("212Po", 84, 128, mp.mpf("2.944e-7")),
@@ -1019,7 +1032,8 @@ def main() -> int:
 
     def bcs_window_energy(lv: list[mp.mpf], n_pairs: int, g_val: mp.mpf) -> mp.mpf:
         """Constant-G BCS energy sum 2 e v^2 - Delta^2/G of n_pairs pairs on doubly
-        degenerate levels lv (sorted). Collapsed gap falls back to the sharp filling."""
+        degenerate levels lv (sorted), evaluated in 45-dps python-flint Arb ball arithmetic.
+        Collapsed gap falls back to the sharp filling."""
         k_n = len(lv)
         if n_pairs <= 0:
             return zero
@@ -1028,55 +1042,120 @@ def main() -> int:
         e_sharp = two * mp.fsum(lv[:n_pairs])
         if g_val <= zero:
             return e_sharp
-        d_cur = g_val * mp.sqrt(mp.mpf(n_pairs))
-        lam = half * (lv[n_pairs - 1] + lv[n_pairs])
-        e_best = e_sharp
-        target = two * n_pairs
-        tol = mp.mpf(10) ** (-14)
-        first = True
-        d_prev2 = None
-        for _it in range(60):
-            if first:
-                lo_m = lv[0] - mp.mpf(50) * (d_cur + g_val)
-                hi_m = lv[-1] + mp.mpf(50) * (d_cur + g_val)
-                for _b in range(30):
-                    lam = half * (lo_m + hi_m)
-                    nn = mp.fsum(one - (e_k - lam) / mp.sqrt((e_k - lam) ** 2 + d_cur ** 2) for e_k in lv)
+        prev_dps = flint.ctx.dps
+        flint.ctx.dps = 45
+        try:
+            z0 = flint.arb(0)
+            a1 = flint.arb(1)
+            a2 = flint.arb(2)
+            ah = a1 / a2
+            a50 = flint.arb(50)
+            lv_a = [flint.arb(mp.nstr(x, 35)) for x in lv]
+            g_a = flint.arb(mp.nstr(g_val, 35))
+            e_sharp_a = a2 * sum(lv_a[:n_pairs], z0)
+            d_cur = g_a * flint.arb(n_pairs).sqrt()
+            lam = ah * (lv_a[n_pairs - 1] + lv_a[n_pairs])
+            target = flint.arb(2 * n_pairs)
+            tol = flint.arb(10) ** (-14)
+            tol_nw = flint.arb(10) ** (-20)
+            tol_col = flint.arb(10) ** (-12)
+            tol_den = flint.arb(10) ** (-30)
+            first = True
+            d_prev2 = None
+            for _it in range(60):
+                d_cur = flint.arb(d_cur.mid())
+                lam = flint.arb(lam.mid())
+                d2 = d_cur * d_cur
+                if first:
+                    lo_m = lv_a[0] - a50 * (d_cur + g_a)
+                    hi_m = lv_a[-1] + a50 * (d_cur + g_a)
+                    for _b in range(30):
+                        lam = ah * (lo_m + hi_m)
+                        nn = z0
+                        for e_k in lv_a:
+                            de = e_k - lam
+                            nn += a1 - de / (de * de + d2).sqrt()
+                        if nn < target:
+                            lo_m = lam
+                        else:
+                            hi_m = lam
+                    lam = flint.arb(lam.mid())
+                    first = False
+                converged_nw = False
+                inv_sum = z0
+                for _nw in range(4):
+                    nn = z0
+                    dn = z0
+                    inv_sum = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        inv_ek = a1 / (de * de + d2).sqrt()
+                        nn += a1 - de * inv_ek
+                        dn += d2 * (inv_ek * inv_ek * inv_ek)
+                        inv_sum += inv_ek
+                    if dn > z0:
+                        step = (target - nn) / dn
+                        lam = flint.arb((lam + step).mid())
+                        if abs(step) < tol_nw * (a1 + abs(lam)):
+                            converged_nw = True
+                            break
+                    else:
+                        break
+                if not converged_nw:
+                    inv_sum = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        inv_sum += a1 / (de * de + d2).sqrt()
+                d_new = g_a * (ah * d_cur * inv_sum)
+                if (not d_new.is_finite()) or d_new < tol_col:
+                    return e_sharp
+                if abs(d_new - d_cur) < tol * (a1 + d_cur):
+                    d_cur = d_new
+                    break
+                # Steffensen-style step on the gap map F(D) = G sum uv: undamped update, with an
+                # Aitken extrapolation every third step (convergence aid only; the fixed point is unchanged).
+                if _it % 3 == 2 and d_prev2 is not None:
+                    den_a = d_new - a2 * d_cur + d_prev2
+                    d_next = d_new - ((d_new - d_cur) ** 2) / den_a if abs(den_a) > tol_den else d_new
+                    d_prev2 = None
+                    d_cur = d_next if (d_next.is_finite() and d_next > z0) else d_new
+                    if d_cur < tol_col:
+                        return e_sharp
+                    continue
+                d_prev2 = d_cur
+                d_cur = d_new
+            if (not d_cur.is_finite()) or d_cur < tol_col:
+                return e_sharp
+            d2 = d_cur * d_cur
+            s_ev = z0
+            nn_chk = z0
+            for e_k in lv_a:
+                de = e_k - lam
+                v2 = ah * (a1 - de / (de * de + d2).sqrt())
+                nn_chk += a2 * v2
+                s_ev += e_k * v2
+            if abs(nn_chk - target) > flint.arb(10) ** (-8):
+                lo_m = lv_a[0] - a50 * (d_cur + g_a)
+                hi_m = lv_a[-1] + a50 * (d_cur + g_a)
+                for _b in range(60):
+                    lam = ah * (lo_m + hi_m)
+                    nn = z0
+                    for e_k in lv_a:
+                        de = e_k - lam
+                        nn += a1 - de / (de * de + d2).sqrt()
                     if nn < target:
                         lo_m = lam
                     else:
                         hi_m = lam
-                first = False
-            for _nw in range(4):
-                d2 = d_cur ** 2
-                nn = zero
-                dn = zero
-                for e_k in lv:
-                    ek = mp.sqrt((e_k - lam) ** 2 + d2)
-                    nn += one - (e_k - lam) / ek
-                    dn += d2 / ek ** 3
-                if dn > zero:
-                    lam += (target - nn) / dn
-            uv = mp.fsum(d_cur / (two * mp.sqrt((e_k - lam) ** 2 + d_cur ** 2)) for e_k in lv)
-            d_new = g_val * uv
-            if abs(d_new - d_cur) < tol * (one + d_cur):
-                d_cur = d_new
-                break
-            # Steffensen-style step on the gap map F(D) = G sum uv: undamped update, with an
-            # Aitken extrapolation every third step (convergence aid only; the fixed point is unchanged).
-            if _it % 3 == 2 and d_prev2 is not None:
-                den_a = d_new - two * d_cur + d_prev2
-                d_next = d_new - ((d_new - d_cur) ** 2) / den_a if den_a != zero else d_new
-                d_prev2 = None
-                d_cur = d_next if d_next > zero else d_new
-                continue
-            d_prev2 = d_cur
-            d_cur = d_new
-            if d_cur < mp.mpf(10) ** (-12):
-                return e_sharp
-        v2s = [half * (one - (e_k - lam) / mp.sqrt((e_k - lam) ** 2 + d_cur ** 2)) for e_k in lv]
-        e_bcs = two * mp.fsum(e_k * v2 for e_k, v2 in zip(lv, v2s)) - (d_cur ** 2) / g_val
-        return min(e_bcs, e_best)
+                s_ev = z0
+                for e_k in lv_a:
+                    de = e_k - lam
+                    s_ev += e_k * ah * (a1 - de / (de * de + d2).sqrt())
+            e_bcs = a2 * s_ev - (d_cur * d_cur) / g_a
+            res_a = e_bcs if (e_bcs.is_finite() and e_bcs < e_sharp_a) else e_sharp_a
+            return mp.mpf(res_a.mid().str(35, radius=False))
+        finally:
+            flint.ctx.dps = prev_dps
 
     def blocked_staggering(m_odd: int, a_val: int, b2_val: mp.mpf, mode: str) -> mp.mpf:
         """Three-point odd-even staggering Delta^(3)(M) at odd M = E_odd(M) - (E(M-1)+E(M+1))/2
@@ -1339,12 +1418,10 @@ def main() -> int:
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = eval_q_alpha_neutral(zp, np_)
-            m_d_nuc = (
-                mp.mpf(ad) * u_mev
-                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-                - mp.mpf(zd) * m_e_codata
-            )
-            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - bmap[(2, 2)]
+                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
+                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -1364,9 +1441,10 @@ def main() -> int:
             dex_v = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_v))
             bench6_rows[nm] = {
-                "Q_alpha_AME_MeV": fmt(q_exp),
+                "Q_alpha_exp_MeV": fmt(q_exp),
                 "Q_alpha_pred_MeV": fmt(q_der),
                 "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "dex_prolate_BCS": fmt(dex_v),
             }
 
@@ -1505,6 +1583,7 @@ def main() -> int:
             "deformed_median": fmt(_median(ratio_def)) if ratio_def else None,
     }
     wb.add_data("staggering_over_smooth_cost", stag_out)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     base_kev = b0["_raw_qb1009_kev"]
     for nm, arm in (("B1", b1), ("B2", b2)):
         wb.add_assertion(

@@ -65,7 +65,10 @@ import json
 import pathlib
 from itertools import product
 
-from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, re
+
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 EPS = [1, -1, 0]        # the cubic's branch data, measured in G1
 BRANCH_V = [-1, 1, 1]   # the corpus's V_j branch integers (real root carries +1)
@@ -85,7 +88,7 @@ def saddle_V(y, b):
 
 
 def roots():
-    rs = polyroots([1, -2, 3, -1], maxsteps=800, extraprec=3000)
+    rs = all_roots_mp([1, -2, 3, -1])
     up = [r for r in rs if im(r) > mpf(10) ** -45][0]
     dn = [r for r in rs if im(r) < -(mpf(10) ** -45)][0]
     real = [r for r in rs if fabs(im(r)) < mpf(10) ** -45][0].real

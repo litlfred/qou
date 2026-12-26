@@ -14,7 +14,7 @@ equivariance hypothesis. The hypothesis itself (`BraidBlockBringEquivariance`) i
 and is NOT proved.
 -/
 namespace QOU.BraidsAndKnots.HeckeS3BringBridge
-open Matrix Equiv QOU.BraidsAndKnots.HeckeQuantumInvolution
+open Equiv QOU.BraidsAndKnots.HeckeQuantumInvolution
 
 abbrev M5 := Matrix (Fin 2) (Fin 2) (ZMod 5)
 def s0 : M5 := !![1, 1; 0, 1]

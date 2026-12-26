@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chen-signature-divided-powers",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chen-signature-divided-powers",
+  "kind": "proof",
+  "title": "Proof that divided-power Chen signatures are closed under concatenation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chen-signature-divided-powers"
+  ],
+  "text": "chen-signature-divided-powers-proof.md",
+  "provenance": "authored"
+}

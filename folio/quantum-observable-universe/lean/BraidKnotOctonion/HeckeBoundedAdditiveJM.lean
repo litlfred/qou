@@ -25,7 +25,7 @@ one more because they multiply by `σ_k`.
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-- **Additive Jucys–Murphy family** on a bounded presentation: `A₀ = 0`,
 `A_{k+1} = σ_k A_k σ_k + d·σ_k`.  The scalar `d` is free, exactly as in the unbounded development. -/
@@ -45,37 +45,37 @@ theorem addJMB_succ (H : HeckeGeneratorsBelow R A q n) (d : R) (k : ℕ) :
 
 /-- The Hecke relation in scalar-action form.  Needs `σ_i` to be a generator. -/
 theorem heckeB_smul (H : HeckeGeneratorsBelow R A q n) (i : ℕ) (hi : i + 1 < n) :
-    H.σ i * H.σ i = (q - q⁻¹) • H.σ i + 1 := by
+    H.σ i * H.σ i = (q - Ring.inverse q) • H.σ i + 1 := by
   rw [H.hecke i hi, Algebra.smul_def]
 
 /-- **Exchange relation, left**: `σ_k A_{k+1} = h·A_{k+1} + A_k σ_k + d`. -/
 theorem addJMB_sigma_left (H : HeckeGeneratorsBelow R A q n) (d : R) (k : ℕ) (hk : k + 1 < n) :
     H.σ k * addJMB H d (k + 1)
-      = (q - q⁻¹) • addJMB H d (k + 1) + addJMB H d k * H.σ k + d • (1 : A) := by
+      = (q - Ring.inverse q) • addJMB H d (k + 1) + addJMB H d k * H.σ k + d • (1 : A) := by
   rw [addJMB_succ]
   calc H.σ k * (H.σ k * addJMB H d k * H.σ k + d • H.σ k)
       = (H.σ k * H.σ k) * addJMB H d k * H.σ k + d • (H.σ k * H.σ k) := by
         rw [mul_add, mul_smul_comm]; noncomm_ring
-    _ = ((q - q⁻¹) • H.σ k + 1) * addJMB H d k * H.σ k
-          + d • ((q - q⁻¹) • H.σ k + 1) := by rw [heckeB_smul H k hk]
+    _ = ((q - Ring.inverse q) • H.σ k + 1) * addJMB H d k * H.σ k
+          + d • ((q - Ring.inverse q) • H.σ k + 1) := by rw [heckeB_smul H k hk]
     _ = _ := by
         simp only [add_mul, one_mul, smul_add, smul_smul, smul_mul_assoc]
-        rw [mul_comm d (q - q⁻¹)]
+        rw [mul_comm d (q - Ring.inverse q)]
         abel
 
 /-- **Exchange relation, right**: `A_{k+1} σ_k = h·A_{k+1} + σ_k A_k + d`. -/
 theorem addJMB_sigma_right (H : HeckeGeneratorsBelow R A q n) (d : R) (k : ℕ) (hk : k + 1 < n) :
     addJMB H d (k + 1) * H.σ k
-      = (q - q⁻¹) • addJMB H d (k + 1) + H.σ k * addJMB H d k + d • (1 : A) := by
+      = (q - Ring.inverse q) • addJMB H d (k + 1) + H.σ k * addJMB H d k + d • (1 : A) := by
   rw [addJMB_succ]
   calc (H.σ k * addJMB H d k * H.σ k + d • H.σ k) * H.σ k
       = H.σ k * addJMB H d k * (H.σ k * H.σ k) + d • (H.σ k * H.σ k) := by
         rw [add_mul, smul_mul_assoc]; noncomm_ring
-    _ = H.σ k * addJMB H d k * ((q - q⁻¹) • H.σ k + 1)
-          + d • ((q - q⁻¹) • H.σ k + 1) := by rw [heckeB_smul H k hk]
+    _ = H.σ k * addJMB H d k * ((q - Ring.inverse q) • H.σ k + 1)
+          + d • ((q - Ring.inverse q) • H.σ k + 1) := by rw [heckeB_smul H k hk]
     _ = _ := by
         simp only [mul_add, mul_one, smul_add, smul_smul, mul_smul_comm]
-        rw [mul_comm d (q - q⁻¹)]
+        rw [mul_comm d (q - Ring.inverse q)]
         abel
 
 /-- **`σ_k` commutes with `A_k + A_{k+1}`, for every `d`.**  The sum half of Mathas 3.24(iii). -/
@@ -95,19 +95,19 @@ theorem addJMB_sigma_prod_swap (H : HeckeGeneratorsBelow R A q n) (d : R) (k : �
   have hl := addJMB_sigma_left H d k hk
   have hr := addJMB_sigma_right H d k hk
   have hsk : H.σ k * addJMB H d k
-      = addJMB H d (k + 1) * H.σ k - (q - q⁻¹) • addJMB H d (k + 1) - d • (1 : A) := by
+      = addJMB H d (k + 1) * H.σ k - (q - Ring.inverse q) • addJMB H d (k + 1) - d • (1 : A) := by
     rw [hr]; abel
   calc H.σ k * (addJMB H d k * addJMB H d (k + 1))
       = (H.σ k * addJMB H d k) * addJMB H d (k + 1) := by noncomm_ring
-    _ = (addJMB H d (k + 1) * H.σ k - (q - q⁻¹) • addJMB H d (k + 1) - d • (1 : A))
+    _ = (addJMB H d (k + 1) * H.σ k - (q - Ring.inverse q) • addJMB H d (k + 1) - d • (1 : A))
           * addJMB H d (k + 1) := by rw [hsk]
     _ = addJMB H d (k + 1) * (H.σ k * addJMB H d (k + 1))
-          - (q - q⁻¹) • (addJMB H d (k + 1) * addJMB H d (k + 1))
+          - (q - Ring.inverse q) • (addJMB H d (k + 1) * addJMB H d (k + 1))
           - d • addJMB H d (k + 1) := by
         simp only [sub_mul, smul_mul_assoc, one_mul]; noncomm_ring
     _ = addJMB H d (k + 1)
-          * ((q - q⁻¹) • addJMB H d (k + 1) + addJMB H d k * H.σ k + d • (1 : A))
-          - (q - q⁻¹) • (addJMB H d (k + 1) * addJMB H d (k + 1))
+          * ((q - Ring.inverse q) • addJMB H d (k + 1) + addJMB H d k * H.σ k + d • (1 : A))
+          - (q - Ring.inverse q) • (addJMB H d (k + 1) * addJMB H d (k + 1))
           - d • addJMB H d (k + 1) := by rw [hl]
     _ = _ := by
         simp only [mul_add, mul_smul_comm, mul_one]; noncomm_ring

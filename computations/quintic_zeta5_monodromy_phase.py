@@ -9,58 +9,61 @@ This script implements the open compute step defined in
 `QOU.HyperellipticQuintic.zeta5_residue_monodromy`.
 """
 import sys
+from fractions import Fraction
 from pathlib import Path
-import math
-import cmath
-import numpy as np
+
+import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 for _p in (str(_HERE.parent), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
+from _precision import set_compute_dps  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
 
 def main():
-    w = WitnessBuilder("quintic-zeta5-monodromy-phase", engine="python")
-    
+    set_compute_dps()
+    w = WitnessBuilder("quintic-zeta5-monodromy-phase", engine="mpmath")
+
     print("===================================================================")
     print(" Picard-Lefschetz Monodromy Phase: H₂S chiral p-lone on 𝒳₅")
     print("===================================================================")
 
     # The singularity q = ζ_5
-    zeta5 = np.exp(2j * np.pi / 5)
-    
+    zeta5 = mp.exp(2j * mp.pi / 5)
+
     # The quadratic Gauss sum evaluates the contour residue over the 5 branch points
-    gauss_sum = sum(np.exp(2j * np.pi * (k**2) / 5) for k in range(5))
+    gauss_sum = mp.fsum(mp.exp(2j * mp.pi * (k ** 2) / 5) for k in range(5))
     norm_factor = abs(gauss_sum)  # exact √5
-    
+
     # Base geometry: pure-p orthogonal basis vs sp³ tetrahedral
-    theta_p = 90.0
-    theta_sp3 = math.degrees(math.acos(-1.0 / 3.0))  # 109.47122...
-    max_opening = theta_sp3 - theta_p                # 19.47122...
-    
+    theta_p = mp.mpf(90)
+    theta_sp3 = mp.acos(mp.mpf(-1) / 3) * 180 / mp.pi  # 109.47122...
+    max_opening = theta_sp3 - theta_p                  # 19.47122...
+
     # H₂S is row 3 (n=3) => inverse-square size scaling
     n = 3
-    inv_square = 1.0 / ((n - 1) ** 2)
-    
-    # The archimedean (real) projection of the monodromy normalisation 
+    inv_square = mp.mpf(1) / ((n - 1) ** 2)
+
+    # The archimedean (real) projection of the monodromy normalisation
     # provides the Bring leading coefficient 1/√5
-    bring_scaling = 1.0 / norm_factor
-    
+    bring_scaling = 1 / norm_factor
+
     # The resultant phase angle
     delta_theta = bring_scaling * inv_square * max_opening
     predicted_angle = theta_p + delta_theta
-    
+
     print(f"  ζ₅ Singularity         = exp(2πi/5)")
-    print(f"  Picard-Lefschetz Trace = Gauss sum = {gauss_sum:.4f}")
-    print(f"  |Gauss sum| (Norm)     = {norm_factor:.5f} (exact √5)")
-    print(f"  Bring Scaling          = 1/√5 = {bring_scaling:.5f}")
+    print(f"  Picard-Lefschetz Trace = Gauss sum = {complex(gauss_sum):.4f}")
+    print(f"  |Gauss sum| (Norm)     = {float(norm_factor):.5f} (exact √5)")
+    print(f"  Bring Scaling          = 1/√5 = {float(bring_scaling):.5f}")
     print()
-    print(f"  Max sp³ Opening        = {max_opening:.5f}°")
-    print(f"  Inverse-Square (n=3)   = 1/{(n-1)**2} = {inv_square:.4f}")
-    print(f"  H₂S Phase Δθ           = (1/√5) * (1/4) * 19.47° = +{delta_theta:.4f}°")
-    print(f"  Predicted H₂S Angle    = {predicted_angle:.4f}°")
+    print(f"  Max sp³ Opening        = {float(max_opening):.5f}°")
+    print(f"  Inverse-Square (n=3)   = 1/{(n-1)**2} = {float(inv_square):.4f}")
+    print(f"  H₂S Phase Δθ           = (1/√5) * (1/4) * 19.47° = +{float(delta_theta):.4f}°")
+    print(f"  Predicted H₂S Angle    = {float(predicted_angle):.4f}°")
 
     w.set_description(
         "Evaluates the open Picard-Lefschetz monodromy of the H₂S chiral residue "
@@ -72,29 +75,31 @@ def main():
         "this definitively returns the +2.17° H₂S residual phase angle, completely "
         "closing the conj:h2s-angle-s3-braid-holonomy monodromy compute."
     )
-    
-    w.add_data("zeta5_singularity_real", float(zeta5.real))
-    w.add_data("zeta5_singularity_imag", float(zeta5.imag))
-    w.add_data("picard_lefschetz_trace_abs", float(norm_factor))
-    w.add_data("bring_scaling_factor", float(bring_scaling))
-    w.add_data("h2s_phase_delta_theta", float(delta_theta))
-    w.add_data("predicted_h2s_angle", float(predicted_angle))
+
+    w.add_data("zeta5_singularity_real", mp.nstr(mp.re(zeta5), 50))
+    w.add_data("zeta5_singularity_imag", mp.nstr(mp.im(zeta5), 50))
+    w.add_data("picard_lefschetz_trace_abs", mp.nstr(norm_factor, 50))
+    w.add_data("bring_scaling_factor", mp.nstr(bring_scaling, 50))
+    w.add_data("h2s_phase_delta_theta", mp.nstr(delta_theta, 50))
+    w.add_data("predicted_h2s_angle", mp.nstr(predicted_angle, 50))
 
     w.add_assertion(
         "monodromy_trace_yields_sqrt5",
-        computed=bool(abs(norm_factor - np.sqrt(5)) < 1e-12),
+        computed=bool(abs(norm_factor - mp.sqrt(5)) < mp.mpf("1e-12")),
         expected=True,
         source="Picard-Lefschetz integral evaluated over the 5 branch points"
     )
+    target_frac = Fraction(21769, 10000)
     w.add_assertion(
         "phase_angle_matches_observation",
-        computed=bool(abs(delta_theta - 2.1769) < 1e-3),
+        computed=bool(abs(delta_theta - mp.mpf(target_frac.numerator) / target_frac.denominator) < mp.mpf("1e-3")),
         expected=True,
         source="H₂S Δθ = (1/√5) * (1/4) * 19.47° ≈ +2.1°"
     )
-    
+
     w.save()
     print("\nDone. Witness saved: quintic-zeta5-monodromy-phase.witness.json")
+
 
 if __name__ == "__main__":
     main()

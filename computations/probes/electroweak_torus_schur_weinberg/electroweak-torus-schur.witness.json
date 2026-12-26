@@ -1,15 +1,15 @@
 {
   "engine": "mpmath (80 dps) + sympy Q(q)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-23T22:30:38.086994+00:00",
-  "commitSha": "17a01ece50e6776eaa0f4ca1321f7502a7d8983c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-21T21:58:49.562255+00:00",
+  "commitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "assertions": [
     {
       "name": "q0_at_80_matches_Q_MP",
-      "computed": "7.7371835869339141800537452711683021760592669107032849756987107952944826886127401e-72",
+      "computed": "7.73718358693391418005374527116830217605926691070328497569871e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants"
     },
     {
@@ -17,7 +17,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "TorusLinkElectroweakSchurRatio.ocneanuD_H2_T24_eq"
     },
     {
@@ -25,7 +25,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "TorusLinkElectroweakSchurRatio.ocneanuD_H4_T42_eq_zD_sq_mul_T24"
     },
     {
@@ -33,7 +33,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "1/c_(4) + 3/c_(3,1) + 2/c_(2,2) + 3/c_(2,1,1) + 1/c_(1^4) == 1 in Q(q)"
     },
     {
@@ -41,31 +41,32 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Markov stabilization M2 invariance"
     }
   ],
   "allPassed": true,
-  "durationMs": 299,
+  "durationMs": 600,
   "computation": "electroweak-torus-schur",
   "scriptFile": "electroweak_torus_schur_probe.py",
-  "scriptHash": "e10ee68d2b41",
-  "scriptCommitSha": "17a01ece50e6776eaa0f4ca1321f7502a7d8983c",
+  "scriptHash": "dfa526bf45a8",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

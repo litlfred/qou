@@ -73,6 +73,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: B = M_free − M_bound, M_pred = M_bound(1+δ), then (B_pred − B)/B = −δ·M_bound/B. Lean binding_rel_error (M_free M_atom B δ : ℝ) (hB : B = M_free − M_atom) proves exactly this by ring (M_atom is the statement's M_bound). Identity only; no measured value enters the referenced theorem.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "bcd279e598a0",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.BindingErrorAmplification.binding_rel_error: B = M_free - M_atom implies (M_free - M_atom(1+delta) - B)/B = -delta (M_atom/B), the displayed identity; Lean does not need the block's 0 < B. The one-line algebra is the whole result.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1378,6 +1395,25 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "bcd279e598a0",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.BindingErrorAmplification.binding_rel_error: B = M_free - M_atom implies (M_free - M_atom(1+delta) - B)/B = -delta (M_atom/B), the displayed identity; Lean does not need the block's 0 < B. The one-line algebra is the whole result.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

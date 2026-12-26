@@ -78,8 +78,16 @@ theorem observation_energy_hbar_diff [ctx : ObservationEnergyContext] :
   have hq : (0 : ℝ) < ctx.q := ctx.q_pos
   have hqδ : (0 : ℝ) < ctx.q + ctx.δq := by linarith [ctx.δq_pos]
   rw [ctx.hbar_eq, ctx.hbar_eq]
-  field_simp
-  ring
+  rw [eq_div_iff (mul_ne_zero (ne_of_gt hq) (ne_of_gt hqδ))]
+  have h1 : (ctx.q + ctx.δq)⁻¹ * (ctx.q * (ctx.q + ctx.δq)) = ctx.q := by
+    rw [mul_left_comm, inv_mul_cancel₀ (ne_of_gt hqδ), mul_one]
+  have h2 : ctx.q⁻¹ * (ctx.q * (ctx.q + ctx.δq)) = ctx.q + ctx.δq := by
+    rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hq), one_mul]
+  calc (1 - (ctx.q + ctx.δq)⁻¹ - (1 - ctx.q⁻¹)) * (ctx.q * (ctx.q + ctx.δq))
+      = ctx.q⁻¹ * (ctx.q * (ctx.q + ctx.δq)) -
+          (ctx.q + ctx.δq)⁻¹ * (ctx.q * (ctx.q + ctx.δq)) := by ring
+    _ = (ctx.q + ctx.δq) - ctx.q := by rw [h2, h1]
+    _ = ctx.δq := by ring
 
 /-- **Claim (i), positivity — derived sorry-free.** -/
 theorem observation_energy_hbar_diff_pos [ctx : ObservationEnergyContext] :

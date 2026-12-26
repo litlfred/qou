@@ -43,5 +43,14 @@ export default chapter({
       label: "sec:sm-fc-further-reading",
       blocks: ["sm-fc-reading"],
     }),
+    section({
+      title: "A beyond-the-Standard-Model threshold theorem",
+      label: "sec:sm-fc-beyond-sm",
+      blocks: [
+        "sm-fc-beyond-sm-intro",
+        "coupled-qou-beyond-sm-predictive-system",
+        "coupled-qou-beyond-sm-predictive-system-proof",
+      ],
+    }),
   ],
 });

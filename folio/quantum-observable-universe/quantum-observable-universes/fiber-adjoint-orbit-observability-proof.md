@@ -1,0 +1,7 @@
+Both items use only the symmetry. An invariant form turns the action on vectors into the dual action on functionals, so it matches orbits with orbits. An invariant vector spans an invariant subspace, which irreducibility does not leave room for.
+
+**Orbits.** The coadjoint action on a functional is $(g \cdot \ell)(y) = \ell(g^{-1} y)$. Invariance of $B$ gives $B(g x, y) = B(g x, g\,g^{-1} y) = B(x, g^{-1} y)$, so the functional of $g x$ is $g$ applied to the functional of $x$. Hence $y \mapsto B(y, -)$ maps the orbit of $x$ into the coadjoint orbit of $B(x, -)$, and onto it, since $g \cdot B(x, -)$ is the image of $g x$. It is injective by hypothesis.
+
+**Observability.** An intertwiner $f \colon K \to \mathrm{Ad}(A)$ is determined by $v = f(1)$, and $v$ is fixed by every $g \in G$. The vectors fixed by $G$ form a submodule that $G$ maps to itself, so by irreducibility it is zero or everything. It is not everything, because $G$ acts non-trivially. So it is zero, $v = 0$, and $f = 0$.
+
+**The projective line.** By the [projector orbit theorem](#thm:fai-projector-coadjoint-orbit-full), $\sigma$ is an equivariant bijection from the rank-1 projectors, the points of $\mathbb{P}(V)$, onto the $\mathrm{SU}(2)$-orbit of $\sigma_0$, and the trace form is invariant, real-valued and non-degenerate on the real space of traceless self-adjoint matrices. Item 1 with $K = \mathbb{R}$ and $x = \sigma_0$ then carries this orbit bijectively onto the coadjoint orbit of $\operatorname{tr}(\sigma_0\,\cdot)$. $\square$

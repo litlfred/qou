@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shuryak-verbaarschot1993",
+  "library": {
+    "docId": "arxiv-hep-th-9212088v1",
+    "dir": "library/arxiv-hep-th-9212088v1",
+    "pdf": "library/arxiv-hep-th-9212088v1/9212088v1.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 11,
+    "arxiv": "hep-th/9212088v1"
+  },
+  "type": "article-journal",
+  "title": "Random matrix theory and spectral sum rules for the Dirac operator in QCD",
+  "author": [
+    {
+      "family": "Shuryak",
+      "given": "E. V."
+    },
+    {
+      "family": "Verbaarschot",
+      "given": "J. J. M."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "560",
+  "page": "306-320",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "number": "arXiv:hep-th/9212088",
+  "DOI": "10.1016/0375-9474(93)90098-I",
+  "URL": "https://arxiv.org/abs/hep-th/9212088",
+  "note": "PDF library/arxiv-hep-th-9212088v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:11:57.638663+00:00",
-  "commitSha": "3e7979d60e365b22d6b6192b31106291894ff96f",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:10:18.477945+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "every_catalogued_braid_produced_coefficients",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 8094,
   "computation": "markov-trace-h4-natural-elements-50dps",
   "scriptFile": "markov_trace_h4_natural_elements_prescreen.py",
-  "scriptHash": "7f016248ca1b",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "8d2c02eb436b",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -220,5 +221,7 @@
   "caveats": [
     "The even-order h model is a FIT, not an identity: it reproduces the sampled traces to only 0.0045552762 relative at worst (garside_4), because tr_M carries odd-order h dependence for words that are not inverse-symmetric. `a_2` and `delta_vs_minus_G` are printed to 8-12 digits but are not determined to anything like that precision.",
     "The identity braid is listed under 'negative a_2' on a value of -1.21486414445e-48, which is round-off around an exact zero, not a negative h² coefficient. The negative-a_2 population the verdict is drawn from should be read as two entries, not three."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Markov-trace pre-screen of natural H_4 elements on generic test q values; no q0 evaluation"
 }

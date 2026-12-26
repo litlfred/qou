@@ -74,6 +74,37 @@
         "reviewed_at": "2026-12-14T21:12:59.532Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:3 'its Lean statement is pending' became 'taken from those sources as a hypothesis'; .md:32 the Temperley--Lieb loop rule is 'a cited input'. Both are still marked as cited inputs, and the items remain statements about the concrete matrices (Suq2NetworkElectrodynamics.lean:679 suq2_network_electrodynamics_full). The agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "eef082a87d5a",
+          "ts": "3260b89aeaa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T15:48:10.000Z",
+        "reviewed_sha": "194d6eb313eb3fa68a20d028cefba49c29b4997c",
+        "evidence": "Read statement, proof block and QOU/Core/Suq2NetworkElectrodynamics.lean side by side after the setting paragraph changed.",
+        "notes": "Reviewed by the agent that edited the block. The four items and suq2_network_electrodynamics_full are unchanged. The former cited input is now prop:rank-two-fibre-jimbo-braiding (MathlibExt/UqRankTwoFibre.lean); that the fibre is the two-dimensional module is a hypothesis of the setting."
+      },
+      {
+        "field_hash": {
+          "md": "338932166cc7",
+          "ts": "3260b89aeaa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T16:23:38.485Z",
+        "evidence": "Verified byte-for-byte that folio/quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.md differs from prior PASS-attested main (eef082a87d5a) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
+        "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
       }
     ]
   }

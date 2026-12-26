@@ -73,10 +73,11 @@ import _path_bridge  # noqa: F401, E402
 from codata_constants import M_E_MEV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder, record_upstream  # noqa: E402
 
 # Precision raised to 80 dps BEFORE module-scope constants.
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 
 _HERE = _Path_qp(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -143,7 +144,7 @@ def fmt_2dp(val: mp.mpf) -> str:
 
 
 def main():
-    mp.mp.dps = 80
+    set_compute_dps(max(80, mp.mp.dps))
     upstream_records: list = []
 
     ck_cache_path = _COMP / "qbeta" / "qbeta-ck-cache.witness.json"

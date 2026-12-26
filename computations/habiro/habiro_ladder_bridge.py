@@ -70,7 +70,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "60")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(70)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 70
 
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import q_str  # noqa: E402

@@ -145,7 +145,8 @@ theorem markovWeightTriv_zD_eq (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 theorem markovWeightTriv_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     markovWeightTriv q⁻¹ = markovWeightTriv q := by
   unfold markovWeightTriv
-  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; ring
+  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by
+    rw [div_eq_mul_inv]; linear_combination (-(q * q⁻¹ + 1)) * mul_inv_cancel₀ hq
   rw [e]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination ((q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
@@ -154,7 +155,8 @@ theorem markovWeightTriv_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 theorem markovWeightRefl_eq_inv_qd2_sq (q : K) (hq : q ≠ 0) :
     markovWeightRefl q = 1 / (q + q⁻¹) ^ 2 := by
   unfold markovWeightRefl
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
   rw [e]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · ring

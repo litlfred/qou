@@ -41,7 +41,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import diff, fabs, findroot, im, log, mp, mpc, mpf, nstr, pi, polylog, re
+from mpmath import diff, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -49,6 +49,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import real_root_in  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -82,7 +83,7 @@ def main() -> int:
     gates = []
 
     # ---- G1: the six arguments `extended_sum` actually uses ------------------
-    xr = findroot(lambda t: t ** 3 - 2 * t ** 2 - t + 1, mpf("0.55"))
+    xr = real_root_in([1, -2, -1, 1], 0, 1).approx()
     ws = [1 / (1 - xr), xr, (xr - 1) / xr]
     args = ws + [-w for w in ws]
     rows = []

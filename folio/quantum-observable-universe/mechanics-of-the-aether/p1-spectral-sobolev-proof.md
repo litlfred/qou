@@ -49,18 +49,7 @@ $$
 $$
 
 **Part (b).**
-By Step 3, $\mu_k^{(q)} = [k]_q^2$ with
-$[k]_q = (q^k - q^{-k})/(q - q^{-1})$, so
-
-$$
-  \mu_k^{(q)}
-  = \frac{q^{2k} - 2 + q^{-2k}}{(q - q^{-1})^2}
-  \;\leq\;
-  \frac{q^{2k}}{(q - q^{-1})^2}\left(1 + q^{-4k}\right),
-$$
-
-and, from $[k]_q \geq q^{k-1}$, $\mu_k^{(q)} \geq q^{2k-2}$ for $k \geq 1$.
-Hence $\mu_k^{(q)} = \Theta(q^{2k})$.
+By Step 3, $\mu_k^{(q)} = [k]_q^2$. The growth $\mu_k^{(q)} = \Theta(q^{2k})$ is then [the two-sided bound on the square of a $q$-integer](#prop:q-integer-square-bounds).
 
 **Part (c): Sobolev embedding.**
 

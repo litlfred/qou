@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 # QOU.Observations.centered_hecke_variance_positive
 
 **Canonical declaration** for content block
-[`prop:centered-hecke-variance-positive`](../../../quantum-observable-universe/observations/centered-hecke-variance-positive.md): *the centred Hecke generator has strictly positive variance*.
+[`prop:centered-hecke-variance-positive`](../../../quantum-observable-universe/mass-theory/centered-hecke-variance-positive.md): *the centred Hecke generator has strictly positive variance*.
 
 ## Base ring (§7c)
 
@@ -82,8 +82,9 @@ theorem centeredVariance_closed_form (q : R) :
     centeredVariance q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
   have h1 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
   unfold centeredVariance markovZD
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, ← inv_pow]
+  linear_combination (-q * (q ^ 2 + 1)⁻¹) * mul_self_mul_inv q
+    + (-(1 + (q ^ 4 + 1) * (q ^ 2 + 1)⁻¹)) * mul_inv_cancel₀ h1
 
 /-- **Positivity, unconditional.** For every `q ≠ 0`, `0 < Var(σᵢ)`.
 
@@ -100,9 +101,11 @@ theorem centeredVariance_pos (q : R) : 0 < centeredVariance q := by
 theorem centeredVariance_sub_three_quarters (q : R) :
     centeredVariance q - 3 / 4 = (q ^ 2 - 1) ^ 2 / (4 * (q ^ 2 + 1) ^ 2) := by
   have h1 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
+  have h4 : (4 : R) ≠ 0 := by norm_num
   rw [centeredVariance_closed_form q]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (-(q ^ 2 + 1)⁻¹ ^ 2 * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) * mul_inv_cancel₀ h4
+    + (3 * (4 : R)⁻¹ * ((q ^ 2 + 1)⁻¹ * q ^ 2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
 
 /-- **Lower bound.** `3/4 ≤ Var(σᵢ)` for every `q ≠ 0`. -/
 theorem three_quarters_le_centeredVariance (q : R) :

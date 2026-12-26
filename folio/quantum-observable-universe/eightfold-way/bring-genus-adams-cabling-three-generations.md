@@ -1,4 +1,4 @@
-Let $R$ be a nontrivial commutative ring, and for every $n \in \mathbb{N}$ let $T(2, n)$ denote the closure of $\sigma_1^n \in B_2$ ([flavour dictionary supplement](#rem:dictionary-flavor-layer)) with component count $c(n) := \gcd(2, n)$ and minimal Seifert surface genus $g_{\mathrm{Seifert}}(T(2, n)) := (n - 1)/2$ for odd $n \ge 1$ \cite{seifert1935}:
+Let $R$ be a nontrivial commutative ring, and for every $n \in \mathbb{N}$ let $T(2, n)$ denote the closure of $\sigma_1^n \in B_2$ ([flavour dictionary supplement](#rem:dictionary-flavor-layer)) with component count $c(n) := \gcd(2, n)$ and minimal Seifert surface genus $g_{\mathrm{Seifert}}(T(2, n)) = (n - 1)/2$ for odd $n \ge 1$ ([the genus of $T(2,n)$](#prop:torus-link-t2n-genus)):
 
 1. *Unbounded Bring genus-$4$ Seifert ceiling.* Across all $n \in \mathbb{N}$, $T(2, n)$ is a single-component non-unknot carrier ($c(n) = 1$ and $g_{\mathrm{Seifert}}(T(2, n)) \ge 1$) whose minimal Seifert genus does not exceed the genus $g(\Sigma_{\mathrm{Bring}}) = 4$ of Bring's curve \cite{bring1786, klein1884ikosaeder} if and only if $n$ lies in the four-element odd window
 
@@ -8,7 +8,7 @@ $$
   \{3, 5, 7, 9\}.
 $$
 
-2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ ([aether parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws \cite{jones1987}:
+2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws \cite{jones1987}:
 
 $$
   V_m(X)\cdot V_n(X) \;=\; V_{m+n}(X) + V_{m-n}(X),

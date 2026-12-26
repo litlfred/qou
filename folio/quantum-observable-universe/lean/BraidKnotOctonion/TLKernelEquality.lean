@@ -43,7 +43,7 @@ variable {K : Type*} [Field K]
 
 /-- The skein quotient map sends `σ_i` to `e_i - q⁻¹`. -/
 theorem skeinToTL_σ {q : K} (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    skeinToTL hq0 n (δ := q + q⁻¹) (by field_simp) (Hecke.σ K q q⁻¹ n i)
+    skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (Hecke.σ K q q⁻¹ n i)
       = e K (q + q⁻¹) adjFin i - algebraMap K _ q⁻¹ := by
   show heckeToTL _ (isTypeADiagram_AMat n) (skeinCoxeterEquiv q hq0 n (Hecke.σ K q q⁻¹ n i)) = _
   rw [skeinCoxeterEquiv_σ, map_smul, heckeToTL_T, u, smul_sub, smul_smul, inv_mul_cancel₀ hq0,
@@ -52,7 +52,7 @@ theorem skeinToTL_σ {q : K} (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
 /-- **After `θ`, the skein quotient map sends `σ_i` to `q - e_i`** — the generator image of
 `heckeToTLGeneric`. -/
 theorem skeinToTL_theta_σ {q : K} (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    skeinToTL hq0 n (δ := q + q⁻¹) (by field_simp) (theta q hq0 n (Hecke.σ K q q⁻¹ n i))
+    skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0) (theta q hq0 n (Hecke.σ K q q⁻¹ n i))
       = algebraMap K _ q - e K (q + q⁻¹) adjFin i := by
   rw [theta_σ, map_sub, map_smul, map_one, skeinToTL_σ, Algebra.algebraMap_eq_smul_one,
     Algebra.algebraMap_eq_smul_one]
@@ -63,7 +63,7 @@ variable [CharZero K]
 /-- **The `θ`-twisted skein quotient map is `heckeToTLGeneric`.** -/
 theorem skeinToTL_comp_theta {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (n : ℕ) :
-    (skeinToTL hq0 n (δ := q + q⁻¹) (by field_simp)).comp (theta q hq0 n)
+    (skeinToTL hq0 n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq0)).comp (theta q hq0 n)
       = heckeToTLGeneric hq0 hq2 n := by
   apply Hecke.hom_ext
   intro i
@@ -85,8 +85,7 @@ theorem theta_mem_tlKernelPulled_iff {q : K} (hq0 : q ≠ 0)
     theta q hq0 n x ∈ tlKernelPulled hq0 n hδ
       ↔ x ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)) := by
   obtain rfl : δ = q + q⁻¹ := by
-    field_simp
-    linear_combination hδ
+    linear_combination q⁻¹ * hδ - (δ - q) * mul_inv_cancel₀ hq0
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker, ← heckeToTLGeneric_eq_zero_iff hq0 hq2 n x,
     ← skeinToTL_comp_theta hq0 hq2 n]
   rfl
@@ -176,12 +175,12 @@ variable {R : Type*} [CommRing R]
 /-- **`H^skein_n(q) ≃ₐ HeckeAlgebra R q² (Aₙ n)`** over a commutative ring, for `q * qi = 1`. -/
 noncomputable def skeinCoxeterEquivOf {q qi : R} (hqi : q * qi = 1) (n : ℕ) :
     Hecke R q qi n ≃ₐ[R] HeckeAlgebra R (q ^ 2) (AMat n) :=
-  (QOU.SchurWeyl.carrierEquiv R q qi (q ^ 2) qi q n (by linear_combination q * hqi)
-      (by linear_combination (q * qi) * hqi) hqi).trans (coxeterCarrierEquiv R (q ^ 2) n)
+  (QOU.SchurWeyl.skeinIwahoriEquiv hqi n).trans (coxeterCarrierEquiv R (q ^ 2) n)
 
 @[simp] theorem skeinCoxeterEquivOf_σ {q qi : R} (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
     skeinCoxeterEquivOf hqi n (Hecke.σ R q qi n i) = qi • T R (q ^ 2) (AMat n) i := by
-  simp only [skeinCoxeterEquivOf, AlgEquiv.trans_apply, QOU.SchurWeyl.carrierEquiv,
+  simp only [skeinCoxeterEquivOf, AlgEquiv.trans_apply, QOU.SchurWeyl.skeinIwahoriEquiv,
+    QOU.SchurWeyl.carrierEquiv,
     AlgEquiv.ofAlgHom_apply, QOU.SchurWeyl.toIwahori, QOU.SchurWeyl.Hecke.lift_σ, map_smul,
     coxeterCarrierEquiv_σ]
 

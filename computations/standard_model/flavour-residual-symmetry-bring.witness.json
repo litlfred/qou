@@ -411,7 +411,40 @@
   "mu_over_s_series": "3 - 8*epsilon**2/3",
   "trace_ratio_exact": "-3"
  },
+ "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
+ "comparison_boundary_experimental": {
+  "benchmarks": {
+   "NuFIT60_PMNS_sin2_theta12": {
+    "citation": "NuFIT 6.0 / PDG 2024",
+    "uncertainty": "0.012",
+    "value": "0.307"
+   },
+   "NuFIT60_PMNS_sin2_theta13": {
+    "citation": "NuFIT 6.0 / Daya Bay / RENO / PDG 2024",
+    "uncertainty": "0.00058",
+    "value": "0.02195"
+   },
+   "NuFIT60_PMNS_sin2_theta23": {
+    "citation": "NuFIT 6.0 / PDG 2024",
+    "uncertainty": "0.015",
+    "value": "0.561"
+   },
+   "PDG2024_CKM_Vus": {
+    "citation": "PDG 2024",
+    "uncertainty": "0.00085",
+    "value": "0.22431"
+   }
+  },
+  "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+  "role": "experimental_comparison_target_only"
+ },
+ "computedAt": "2026-12-25T10:56:50.482214+00:00",
+ "engine": "python",
  "measured_inputs": "none",
  "preregistration": "docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy over Q(zeta) on the Bring curve; reads no q0",
+ "scriptFile": "flavour_residual_symmetry_bring_probe.py",
+ "scriptHash": "3b813bed760c",
  "selected": "none"
 }

@@ -1,0 +1,3 @@
+One density per nucleus ([one density](#conj:one-nuclear-density)): an FCC core of radius $c_{\mathrm{fcc}}\,\bar\lambda_\pi A^{1/3}$ folded with one surface profile that does not depend on $A$. Read by its second moment, the Coulomb radius coefficient is
+$$c_H(A)^2 \;=\; c_{\mathrm{fcc}}^2 + \bigl(q_0^4 - c_{\mathrm{fcc}}^2\bigr)\Bigl(\frac{3}{A}\Bigr)^{2/3}, \qquad c_{\mathrm{fcc}} = \tfrac32\Bigl(\frac{3}{4\pi\sqrt2}\Bigr)^{1/3}.$$
+The profile is fixed by $c_H(3) = q_0^2$, so the law ends at production's cell $q_0^2$ for the lightest nuclei and at the packing value $c_{\mathrm{fcc}}$ for heavy ones. No measured number enters. In the Lean class the root $t = (3/A)^{2/3}$ is written division-free as $t^3 A^2 = 9$.

@@ -1,0 +1,20 @@
+b_pair = 2.27828018651 MeV, T(a) = 189.124505286 MeV
+
+C1 reading A: e''(x*) x*^2/b = -S*(x**2 - x - 1)  (>0 iff x* < phi);  e(x*)/b = S*(x - 1)/2  (<0 iff x* < 1)
+
+A = 40 (N = Z): S_bond = 1.3725218, S_face = 1.7783276, S_tet = 0.37706665, S_hinge = 0.056771110, S = 3.5846871   [0s]
+A = 100 (N = Z): S_bond = 1.3730080, S_face = 1.8945771, S_tet = 0.51622316, S_hinge = 0.11051249, S = 3.8943207   [0s]
+A = 200 (N = Z): S_bond = 1.3724479, S_face = 1.9883328, S_tet = 0.52479688, S_hinge = 0.11992844, S = 4.0055060   [0s]
+
+A = 40, reading A: x* in [3.286908421, 3.286908421], maximum, e(x*) = 9.3385009 MeV (unbound), x* < phi: False
+A = 40, reading B: x* in [2.292517580, 2.292517580], maximum, e(x*) = 27.818157 MeV (unbound), x* < phi: False
+A = 100, reading A: x* in [3.189849871, 3.189849871], maximum, e(x*) = 9.7145614 MeV (unbound), x* < phi: False
+A = 100, reading B: x* in [2.152277667, 2.152277667], maximum, e(x*) = 31.954998 MeV (unbound), x* < phi: False
+A = 200, reading A: x* in [3.157484994, 3.157484994], maximum, e(x*) = 9.8442426 MeV (unbound), x* < phi: False
+A = 200, reading B: x* in [2.122300544, 2.122300544], maximum, e(x*) = 32.863190 MeV (unbound), x* < phi: False
+
+bulk proxy A = 200:
+C1 (reading A exact): holds (factored forms above)
+C2 (reading A, x* > phi, no saturation): holds
+C3 (reading B, bound minimum in (0.5, 6)): FAILS
+C4 (reading B, minimum in [2.5, 3.5]): not scored

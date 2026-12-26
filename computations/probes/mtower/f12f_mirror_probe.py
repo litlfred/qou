@@ -77,7 +77,7 @@ print("  VERDICT:", "DERIVED (identity)" if exact else ("sign-equivalent at bind
 E0 = B.E0
 bS = {Y: res[Y][0] - res["bond." + Y][0] for Y in ("p", "n")}
 bM = {Y: res[Y][1] - res["bond." + Y][1] for Y in ("p", "n")}
-print(f"\n== (c) B = Sum_(i>=2) b(Y_i), production order (F2c flavours), cell P, K = {KMAX}, MeV with E0 = {E0} ==")
+print(f"\n== (c) B = Sum_(i>=2) b(Y_i), production order (F2c flavours), cell P, K = {KMAX}, MeV with Q_beta(n) = {E0} (CAL-2 unit; not E0) ==")
 print("| nucleus | B_S | B_D = -B_S | B_mirror | AME (diagnostic only) |")
 print("|---|---|---|---|---|")
 Bt = {}

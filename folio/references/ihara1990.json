@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ihara1990",
+  "type": "paper-conference",
+  "title": "Braids, Galois groups, and some arithmetic functions",
+  "author": [
+    {
+      "family": "Ihara",
+      "given": "Yasutaka"
+    }
+  ],
+  "container-title": "Proceedings of the International Congress of Mathematicians, Kyoto 1990",
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Tokyo",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "1",
+  "page": "99-120",
+  "note": "Congress held 1990; proceedings published 1991."
+}

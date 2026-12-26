@@ -148,8 +148,8 @@ theorem markov_descends_forces_zD {z : K} (T : HeckeCoset.MarkovTraceFamily K q 
     have h' : q * (q ^ 2 - 1) * (q ^ 3 - (q ^ 2 + 1) * z) = 0 := by linear_combination h2
     rcases mul_eq_zero.mp h' with h'' | h''
     · exact absurd h'' (mul_ne_zero hq0 hsq)
-    · field_simp
-      linear_combination -h''
+    · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-z) * (mul_inv_cancel₀ hq21) + (-(q ^ 2 + 1)⁻¹) * h''
 
 include hq0 hq2 in
 /-- **The iff, on `H_3(q)`.** A Markov trace family at parameter `z` passes to the surviving blocks of

@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
+import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion.AbsLogKashaevProdRatioGaussian
 
 /-!
 # The Kashaev term ratio to quartic order

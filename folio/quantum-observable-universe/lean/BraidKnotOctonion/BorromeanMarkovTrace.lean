@@ -206,8 +206,7 @@ theorem trM_borromean_den_ne_zero (h : ℚ) : trM_borromean_den h ≠ 0 := by
 theorem trM_borromean_isTrace (h : ℚ) :
     IsBorromeanMarkovTrace h (trM_borromean h) := by
   unfold IsBorromeanMarkovTrace trM_borromean
-  have hne := trM_borromean_den_ne_zero h
-  field_simp
+  exact mul_div_cancel₀ _ (trM_borromean_den_ne_zero h)
 
 /-- At h = 0 (q = 1), the Markov trace is exactly 1. -/
 theorem trM_borromean_at_h_zero : trM_borromean 0 = 1 := by
@@ -224,8 +223,7 @@ theorem trM_borromean_at_h_zero : trM_borromean 0 = 1 := by
 theorem borromean_markov_trace_closed_form (h : ℚ) (hne : trM_borromean_den h ≠ 0) :
     trM_borromean h = 1 + (-3 * h^4 - h^6) / trM_borromean_den h := by
   unfold trM_borromean
-  rw [h2_coefficient_cancellation]
-  field_simp
+  rw [h2_coefficient_cancellation, add_div, mul_one, div_self hne]
 
 /-- **Structural h² = 0 and h⁴ leading-order corollary.**
     The Borromean Markov trace minus its h=0 value (which is 1)
@@ -245,8 +243,7 @@ theorem borromean_markov_trace_closed_form (h : ℚ) (hne : trM_borromean_den h 
 theorem trM_minus_one_factors_through_h_to_the_fourth
     (h : ℚ) (hne : trM_borromean_den h ≠ 0) :
     trM_borromean h - 1 = h^4 * (-3 - h^2) / trM_borromean_den h := by
-  rw [borromean_markov_trace_closed_form h hne]
-  field_simp
+  rw [borromean_markov_trace_closed_form h hne, add_sub_cancel_left]
   ring
 
 /-- The leading h⁴ coefficient of (tr_M − 1) is exactly −3/4,
@@ -345,13 +342,9 @@ theorem linking_weight_bridge_simplified (h : ℚ)
     (hne : trM_borromean_den h ≠ 0) :
     linking_weight_bridge h =
       5/2 - (12 * h^4 + 4 * h^6) / (h^2 + 4) := by
-  unfold linking_weight_bridge trM_borromean trM_borromean_num
-  -- trM_borromean_den h = h^2 + 4 by definition; unfold rewrites the
-  -- division denominator to that form so field_simp can clear it.
-  show 5/2 + 4 * ((4 + h^2 - 3 * h^4 - h^6) / trM_borromean_den h - 1)
-       = 5/2 - (12 * h^4 + 4 * h^6) / (h^2 + 4)
+  unfold linking_weight_bridge
+  rw [borromean_markov_trace_closed_form h hne, add_sub_cancel_left]
   unfold trM_borromean_den
-  field_simp
   ring
 
 /-- The Family-A linking-weight in h-form (mirror of
@@ -396,7 +389,6 @@ theorem family_a_h_minus_bridge_explicit (h : ℚ)
       (3/4) * h^2 + (12 * h^4 + 4 * h^6) / (h^2 + 4) := by
   rw [linking_weight_bridge_simplified h hne]
   unfold linking_weight_family_a_h
-  field_simp
   ring
 
 /-- **Strict positivity of the Family-A-vs-Jones gap for non-zero h.**

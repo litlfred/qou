@@ -75,9 +75,8 @@ import os  # noqa: E402
 os.environ.setdefault("QOU_COMPUTE_DPS", "70")
 os.environ.setdefault("QOU_OUTPUT_DPS", "60")
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps(70)
-mpmath.mp.dps = 70
 
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -348,9 +347,9 @@ def main() -> int:
         # eigenphase as a multiplicative ladder factor: N1 = Π(1 + â_k u^k)
         # leading: â_2 ≈ (N1 - 1)/u² to leading order (the c_2-analog).
         a2_eff = (N1 - 1) / u ** 2
-        rows.append((name, mp.nstr(a2_eff, 10), float(c3e)))
+        rows.append((name, mp.nstr(a2_eff, 10), fmt(c3e)))
         print(f"   {name:>9s}: eigenphase (N1-1)/u² = {mp.nstr(a2_eff,10)}  "
-              f"(empirical c_2 = -1; c_3 = {float(c3e)})")
+              f"(empirical c_2 = -1; c_3 = {mp.nstr(c3e, 12)})")
     print()
 
     a1n, a2n = coeffs[1], coeffs[2]

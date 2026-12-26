@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
+import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative.ArchimedeanLimitNegIoo
 
 /-!
 # `ArchimedeanLimit` at the endpoints `x = 1` and `x = -1` (bean `qou-adgd`, issue #7942)

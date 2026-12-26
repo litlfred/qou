@@ -44,7 +44,7 @@ theorem borromean4_deficit_factor (h : ℝ) :
   rw [leadingOrder_four]
   have hd : (h : ℝ) ^ 2 + 4 ≠ 0 := by positivity
   unfold tauL4
-  field_simp
+  rw [← mul_div_assoc, eq_div_iff hd, sub_mul, one_mul, div_mul_cancel₀ _ hd]
   ring
 
 /-- The A=4 cofactor is nonzero at `h = 0` (`= −3/2`): the order is **exactly** 6, not an

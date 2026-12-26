@@ -16,7 +16,7 @@
   encode the quantum A-polynomial (the q-difference equation annihilating
   the Jones polynomial colored by the n-dimensional representation).
 
-  Pre-archimedean: generic `Field K`. No analysis.
+  Pre-archimedean: any `CommRing K`. No analysis.
 
   -- Ref: [frenkel2020] https://arxiv.org/abs/2002.07344
   -- Ref: [koroteev-zeitlin2022] https://arxiv.org/abs/2108.04184
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 namespace QOper
 
-variable (K : Type*) [Field K]
+variable (K : Type*) [CommRing K]
 
 /-! ### §1  q-shift operator -/
 

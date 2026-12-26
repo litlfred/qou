@@ -165,7 +165,7 @@ def beta_monotone(kmax):
         if not (E[1] >= E[2] >= E[3] >= E[4] >= E[5]):
             mono_all = False
             if E[4] < E[5]:
-                viol.append((k, float(E[4]), float(E[5])))
+                viol.append((k, E[4], E[5]))
     return kernel_all, mono_all, viol
 
 
@@ -184,7 +184,7 @@ def main() -> int:
     print(f"   E_β[C₂] monotone-decreasing for β=1..5 (all k): {mono_all}"
           + ("" if mono_all else f"  → RULED OUT; β=4→5 increases at k={[v[0] for v in viol]}"))
     for (k, e4, e5) in viol[:3]:
-        print(f"     k={k}: E_4={e4:.4f} < E_5={e5:.4f} (non-monotone)")
+        print(f"     k={k}: E_4={float(e4):.4f} < E_5={float(e5):.4f} (non-monotone)")
 
     route1_out = not holo
     route2_out = (not mono_all) and kernel_all
@@ -197,7 +197,10 @@ def main() -> int:
     print(f"\nRESULT: two proof routes eliminated (epic Phase 1): {ok}")
 
     try:
+        import mpmath as mp
+        from _precision import fmt, set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps()
         w = WitnessBuilder("wlambda-covariance-epic-phase1", engine="python-exact")
         w.set_description(
             "Phase 1 of the covariance-kernel proof epic (qou-x631): rule out two proof routes for "
@@ -216,7 +219,11 @@ def main() -> int:
         w.add_data("route2_kernel_holds", bool(kernel_all))
         w.add_data("route2_beta_monotone", bool(mono_all))
         w.add_data("route2_ruled_out", bool(route2_out))
-        w.add_data("beta_monotonicity_violations_4to5", viol)
+        w.add_data("beta_monotonicity_violations_4to5", [
+            [k, fmt(mp.mpf(e4.numerator) / mp.mpf(e4.denominator)),
+             fmt(mp.mpf(e5.numerator) / mp.mpf(e5.denominator))]
+            for (k, e4, e5) in viol
+        ])
         w.add_data("cov_seq_head", [int(x) for x in cov[:8]])
         w.add_assertion(
             "covariance_epic_phase1_two_routes_eliminated",

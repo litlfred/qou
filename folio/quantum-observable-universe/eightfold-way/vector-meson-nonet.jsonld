@@ -22,7 +22,7 @@
     "references/gellmann1962",
     "references/pdg2024"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.NonetMixingUnconstrained.mixing_unconstrained",
+  "leanRef": "qou:QOU.Eightfold.NonetMixingUnconstrained.mixing_unconstrained",
   "text": "vector-meson-nonet.md",
   "provenance": "authored"
 }

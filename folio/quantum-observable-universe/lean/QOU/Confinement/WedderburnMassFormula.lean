@@ -211,7 +211,8 @@ theorem wedderburn_weights_sum (q : ℝ) (hq : q_fact_3 q ≠ 0) :
     w_sym q + w_std q + w_alt q
       = (2 + (q_int_2 q)^2) / q_fact_3 q := by
   unfold w_sym w_std w_alt
-  field_simp
+  rw [← add_div, ← add_div]
+  congr 1
   ring
 
 /-- **Wedderburn weights are strictly positive at any `q > 0`.** -/
@@ -223,7 +224,9 @@ theorem wedderburn_weights_sum_pos {q : ℝ} (hq : 0 < q) :
   have h3 := w_alt_pos hq
   linarith
 
-/-- **Zero-fitted-parameter property.** The Wedderburn weights are determined by `q` alone. -/
+/-- Equal `q` gives equal Wedderburn weights. This is congruence only. That no
+    parameter other than `q` enters is read off the definitions of `w_sym`,
+    `w_std` and `w_alt`, which take `q` as their single argument. -/
 -- Ref: [leitner2026] particle-interactions/wedderburn-mass-formula
 theorem wedderburn_weights_q_only (q₁ q₂ : ℝ) (hq : q₁ = q₂) :
     (w_sym q₁, w_std q₁, w_alt q₁) = (w_sym q₂, w_std q₂, w_alt q₂) := by

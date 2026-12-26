@@ -18,10 +18,12 @@
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
     "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
     "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
-    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/prop-ckm-fibre-is-h1-multiplicity-plane"
   ],
   "cites": [
     "references/farkas-kra1992",
+    "references/braden-disney-hogg-2022",
     "references/chen-fallbacher-mahanthappa-ratz-trautner2014",
     "references/fritzsch-xing2000",
     "references/grimus-joshipura-lavoura-tanimoto2004"

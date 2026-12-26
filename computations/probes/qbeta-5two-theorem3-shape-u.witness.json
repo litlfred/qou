@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:36:46.308336+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T16:24:29.514161+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "theorem3_L_equals_E_transcription",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 285,
   "computation": "qbeta-5two-theorem3-shape-u",
   "scriptFile": "qbeta_5two_theorem3_shape_u_probe.py",
-  "scriptHash": "bac502cdca81",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "b092a43e506b",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -65,5 +64,7 @@
     "nearest_candidate": "2pi^2/7=2.819887",
     "naive_real_u_ruled_out": true,
     "verdict": "THEOREM 3 = 5_2 DILOG CLOSED FORM (confirmed) + NAIVE ARCHIMEDEAN IDENTIFICATION RULED OUT (honest negative). (+) Theorem 3's L(u)=E(u) (verified to 20 digits) reproduces the exact 5_2 three-tetrahedron plain-Li2 sum Li2(z1)+2Li2(z2) at 3 u-branches (the three tetrahedra, apparent Q(sqrt-7)) -- so Theorem 3 IS the 5_2 closed form. (-) But the bar-odd archimedean action is NOT the naive real-u face: Re E(u) in [3.00244,3.28305] matches no clean pi^2-rational or Q(sqrt-7) constant. The h<->2pi i/N wall (Theorem 3 geometric -> archimedean rho_inf) is more subtle -- it needs the sibling M-dictionary's block/saddle sheet data (Theorem 22 three blocks, beta_A=5pi i/12, beta_B=beta_C=pi i/12). The bar-odd action stays OPEN, now localized to the block-saddle wall crossing. No fit; no c_k wired; no tier change."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "5_2 knot Theorem 3 shape-u algebraic probe; no q0 parameter dependence"
 }

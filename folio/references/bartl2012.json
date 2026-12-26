@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bartl2012",
+  "type": "article-journal",
+  "title": "A very short algebraic proof of the Farkas Lemma",
+  "author": [
+    {
+      "family": "Bartl",
+      "given": "David"
+    }
+  ],
+  "container-title": "Mathematical Methods of Operations Research",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "volume": "75",
+  "issue": "1",
+  "page": "101-104",
+  "DOI": "10.1007/s00186-011-0377-y"
+}

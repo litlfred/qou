@@ -269,6 +269,55 @@
         "reviewed_sha": "6c71d6cab3887cc01bda9c463087d5cb456031d8",
         "evidence": "hadron_exists_stable (hadron-exists.lean): for CommRing+LinearOrder+IsStrictOrderedRing R, q*qi=1, 0<q, exists LinkedHadron with constituents [leftTrefoil,leftTrefoil] (sigma_0^-3), linking negHopf (sigma_0^-2), crossingEnergy = -(2*qi) < 0, each constituent -(3*qi) < 0. crossingEnergy is the ring-first def:crossing-energy (q per positive letter, -qi per negative); sign derived, not assumed: crossingEnergy_neg_of_all_negative gets 0<qi from q*qi=1, 0<q, with crossingEnergy_of_all_negative by induction. Matches .md: ordered ring with q>0, two left trefoils linked by sigma_1^-2, E=-2q^-1<0, constituents -3q^-1<0. Primeness is now explicitly out of the formal check: .md 'primeness is a cited input and is not part of the formal check, which covers the crossing energies', cited \\cite{rolfsen} (in references.ts); proof gives genus-one/additivity argument with the same citation. The .md statement does not claim the component count of the linking closure; the Lean conjunct components = constituents.length is rfl on stored data (negHopf.components := 2), an extra conjunct beyond the statement, not a claim it relies on; the proof's 'closure of beta has two components' is the standard Hopf-link identification. Compiled with lean-verify-siblings: pass, sorry-free.",
         "notes": "Optional tidy-up: drop the stored-data conjunct H.linking.components = H.hadron.constituents.length from hadron_exists_stable, or label it in the docstring as stored data, so the theorem does not look as if it computes the closure."
+      },
+      {
+        "field_hash": {
+          "md": "d2c8729268d2",
+          "ts": "0a9a93f25874",
+          "lean": "0a0c48264db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5e900657f55f5fa615eac74cdd2af732042bcceb",
+        "severity": "info",
+        "evidence": "Narrative and Lean follow the same steps: energy of an all-negative word, its sign, the witness of two left-handed trefoils on the negative Hopf link with a two-component closure, and primeness of the trefoil from genus one and the plane-cut inequality g1+g2 <= g (GenusSum.lean, PrimeKnots.lean).",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "96e8554dc98a",
+          "ts": "5854c9953f2b",
+          "lean": "5d06108c686b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "14da2e841fc2",
+          "ts": "5854c9953f2b",
+          "lean": "5d06108c686b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:39.081602Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Statement .md changed in faf364ed7f2 (2026-12-25): it now asserts a hadron in the new def:hadron sense (non-split link) and adds 'The two constituents have linking number -1, so the link is non-split'. Neither hadron-exists-proof.md nor hadron-exists.lean:133 hadron_exists_stable proves linking number -1 or non-splitness (Lean gives component count 2, crossing energy -2qi<0, constituents -3qi<0 and prime). Crossing-energy and primeness parts agree with Lean. Lean compile not run (QOU.BraidsAndKnots.GenBraid.PrimeKnots olean missing; 374-module PL closure not built). Fix: add the lk=-1 / non-split step to proof (and Lean) or move that sentence to a remark (case 3)."
       }
     ],
     "proof-rater-strategy-clarity": [

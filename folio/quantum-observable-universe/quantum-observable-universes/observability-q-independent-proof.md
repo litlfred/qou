@@ -1,4 +1,4 @@
-*Argument sketch.* The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
+*Proof.* Within its scope (a fixed base category, with the section changing only the differential) the proposition holds by definition: the two Hom-spaces are literally the same space. It makes no claim about a category that varies with $q$. The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
 
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
 is computed in the category $\mathbf{C}$.  Over the
@@ -32,3 +32,5 @@ $q \in \mathbb{G}_m$.  They hold uniformly over
 $\mathbb{G}_m$, including at the torsion point $q = 1$, for the fixed
 base category. When the category itself varies with $q$, as the root-of-unity
 truncation does, this argument does not apply.
+
+In Lean, `QOU.ObservabilitySection.observable_section_independent` states this for a fixed preadditive monoidal category $\mathbf{C}$. A section is a square-zero differential on a fixed object, the morphisms of $\mathbf{C}_q$ are those of $\mathbf{C}$, and $\mathrm{Ad}(A)$ is one object of $\mathbf{C}$. Observability over two sections is then the same statement. $\square$

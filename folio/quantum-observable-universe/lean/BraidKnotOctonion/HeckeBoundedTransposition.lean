@@ -36,7 +36,7 @@ namespace QOU.BraidKnot.Hecke
 
 open Finset
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-! ## §1  The transposition element -/
 
@@ -116,7 +116,7 @@ theorem sigma_comm_transpB_pair (H : HeckeGeneratorsBelow R A q n) (j : ℕ) :
         subst hmeq
         have hb : H.σ j * H.σ (j + 1) * H.σ j
             = H.σ (j + 1) * H.σ j * H.σ (j + 1) := H.braid j (by omega)
-        have hh : H.σ (j + 1) * H.σ (j + 1) = (q - q⁻¹) • H.σ (j + 1) + 1 :=
+        have hh : H.σ (j + 1) * H.σ (j + 1) = (q - Ring.inverse q) • H.σ (j + 1) + 1 :=
           heckeB_smul H (j + 1) (by omega)
         have hj : j ≠ j + 1 := by omega
         rw [transpB_succ H j (j + 1) hj, transpB_self, transpB_self]
@@ -127,14 +127,14 @@ theorem sigma_comm_transpB_pair (H : HeckeGeneratorsBelow R A q n) (j : ℕ) :
                 + H.σ j * H.σ (j + 1) := by rw [hb]
           _ = H.σ (j + 1) * H.σ j * (H.σ (j + 1) * H.σ (j + 1))
                 + H.σ j * H.σ (j + 1) := by noncomm_ring
-          _ = H.σ (j + 1) * H.σ j * ((q - q⁻¹) • H.σ (j + 1) + 1)
+          _ = H.σ (j + 1) * H.σ j * ((q - Ring.inverse q) • H.σ (j + 1) + 1)
                 + H.σ j * H.σ (j + 1) := by rw [hh]
-          _ = (q - q⁻¹) • (H.σ (j + 1) * H.σ j * H.σ (j + 1))
+          _ = (q - Ring.inverse q) • (H.σ (j + 1) * H.σ j * H.σ (j + 1))
                 + H.σ (j + 1) * H.σ j + H.σ j * H.σ (j + 1) := by
               simp only [mul_add, mul_one, mul_smul_comm]
-          _ = (q - q⁻¹) • (H.σ j * H.σ (j + 1) * H.σ j)
+          _ = (q - Ring.inverse q) • (H.σ j * H.σ (j + 1) * H.σ j)
                 + H.σ (j + 1) * H.σ j + H.σ j * H.σ (j + 1) := by rw [hb]
-          _ = ((q - q⁻¹) • H.σ (j + 1) + 1) * H.σ j * H.σ (j + 1)
+          _ = ((q - Ring.inverse q) • H.σ (j + 1) + 1) * H.σ j * H.σ (j + 1)
                 + H.σ (j + 1) * H.σ j := by
               simp only [add_mul, one_mul, smul_mul_assoc]
               rw [← hb]

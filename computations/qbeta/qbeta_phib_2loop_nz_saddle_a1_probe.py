@@ -44,6 +44,11 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import fmt, set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import bracket_real_root, _frac as _cr_frac  # noqa: E402  (certified roots, bean qou-0png)
+from flint import acb, arb, fmpq  # noqa: E402
 
 set_compute_dps()
 
@@ -90,7 +95,14 @@ def _substrate_A1(vol_sub):
         return mp.im(V(z)) - vol_sub
 
     try:
-        th = mp.findroot(imV_of_theta, mp.pi / 3)
+        # On |z| = 1, Im V(e^{i th}) = 2 Cl_2(th), strictly decreasing on (pi/3, pi).
+        # The root is bracketed in Arb on [21/20, 7/5] (21/20 > pi/3), with the sign
+        # change and the derivative -2 log(2 sin(th/2)) < 0 proved, so it is unique.
+        vs = _cr_frac(vol_sub)  # exact; turned into a ball inside f, at f's precision
+        th = bracket_real_root(
+            lambda t: 2 * acb(0, t).exp().polylog(2).imag - arb(fmpq(vs.numerator, vs.denominator)),
+            "21/20", "7/5",
+            df_arb=lambda t: -2 * (2 * (t / 2).sin()).log())
         zst = mp.exp(mp.mpc(0, 1) * th)
         _, _, _, _, A1 = saddle_expansion(zst)
         return zst, A1
@@ -177,7 +189,7 @@ def main() -> int:
         from qbeta_c3_barodd_gluing_newton_solve import vol_of_m  # noqa: E402
         from qou_substrate.constants import q_at  # noqa: E402
 
-        q0 = mp.mpf(str(q_at()))
+        q0 = q_at(mp.mp.dps)
         raw = vol_of_m(q0)
         vol_sub = mp.mpf(str(mp.re(raw[0]))) if isinstance(raw, (tuple, list)) else mp.re(raw)
         print(f"\nsubstrate meridian m = q₀ = {mp.nstr(q0, 12)}")

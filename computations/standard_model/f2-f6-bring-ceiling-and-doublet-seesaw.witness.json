@@ -1,0 +1,518 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:08.558031+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.lean (exact SymPy ring verification)"
+    },
+    {
+      "name": "max_flint_400bit_vs_mpmath_115dps_diff",
+      "computed": "1.299426220705612402316300572585238295973692851046960937782302884474612069319321330653e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent python-flint arb (400-bit) vs mpmath (115-dps) cross-certification"
+    },
+    {
+      "name": "q0_inside_n70_and_wide_even_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7"
+    },
+    {
+      "name": "n70_bring_ceiling_D14_pos_D15_pos_D16_neg",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7"
+    },
+    {
+      "name": "unique_maximal_even_pole_safe_rung_is_7_14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f2_maximal_even_pole_safe_selects_7_14"
+    },
+    {
+      "name": "f19_pati_salam_geometric_mean_all_rungs_exact",
+      "computed": "4.748119062536983000193451167814468486043370689560562968296741856085500730028237803044e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f2_lower_rung_e871_and_cosmo_amplification"
+    },
+    {
+      "name": "sweedler_lower_rung_amplifications_gt_16_and_gt_256",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f2_lower_rung_e871_and_cosmo_amplification"
+    },
+    {
+      "name": "f6_rep_quantum_dim_gap_q3_sub_q2_gt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f6_doublet_vs_triplet_rep_minimality"
+    },
+    {
+      "name": "f6_exact_1110_vs_1101_cleared_rg_shifts_residual",
+      "computed": "1.164285893752228712475405313036373513192428794538077000252943384489252414110111912265e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f6_doublet_vs_triplet_exact_rg_shifts"
+    },
+    {
+      "name": "f6_doublet_strictly_dominates_triplet_all_scales_and_uU",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F2F6BringCeilingAndDoubletSeesaw.f6_doublet_strictly_dominates_triplet_scales_and_proton_lifetime"
+    },
+    {
+      "name": "f6_tau_p_ratio_quartic_identity_exact",
+      "computed": "1.547374036403052919699008920658877677998615926630695248107491912653180626529616910137e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "tau_p(1110)/tau_p(1101) = (uU_D/uU_T)^2 * (MU_D/MU_T)^4"
+    },
+    {
+      "name": "f6_tau_p_1110_exceeds_1101_by_gt_800x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F6 custodial doublet vs triplet proton-lifetime ratio (839.8x)"
+    },
+    {
+      "name": "f6_1110_matches_f4_lambda_inst_3L_within_0p01_dex",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cross-sector F6 (1,1,1,0) M_R vs F4 3L Higgs instability scale (0.00657 dex)"
+    },
+    {
+      "name": "f6_1110_clears_davidson_ibarra_floor_by_gt_40x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Davidson-Ibarra (2002) thermal leptogenesis floor M_R(1110)/1e9 GeV = 46.3x"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 23,
+  "computation": "f2-f6-bring-ceiling-and-doublet-seesaw",
+  "scriptFile": "f2_f6_bring_ceiling_and_doublet_seesaw_probe.py",
+  "scriptHash": "20ef968873bf",
+  "scriptCommitSha": "65c21e7d2514e69ce8bd094a6bbf873b09374d8d",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) algebraic selection analysis of open free factors F2 ((k_4C, k_R) = (7, 14) via N70 Bring contraction-disk ceiling D_14 > 0 > D_16 + F19 evenness) and F6 (discrete seesaw-breaking bit (1,1,1,0) vs (1,1,0,1) via N46 fundamental rank-2 minimality and exact coupling-independent cleared RG shift dominance 17T, 56T, 73T giving 839.8x longer proton lifetime and 0.0065 dex F4 stability alignment; selected = 'none', fitted_parameters = 0).",
+  "data": {
+    "metadata": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 115,
+      "output_dps": 85,
+      "flint_prec_bits": 400,
+      "elapsed_ms": 323,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean"
+    },
+    "sympy_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "n70_integer_pole_certificate_defects": 0,
+      "f6_rep_gap_defects": 0,
+      "f6_ng_invariant_rg_shift_defects": 0,
+      "f6_four_cell_determinant_defects": 0
+    },
+    "qou_substrate_n70_ceiling_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q2_0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "q3_minus_q2": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+      "sweedler_step_s": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "sweedler_inv_si": "4.3093704981088130808444656827765570458028241666730356280353093037337457408706308371",
+      "sweedler_cosmo_jump_si_sq": "18.57067408997059976478709896642430754290101291517071851085939509116002594964114575818",
+      "sweedler_e871_jump_si_4": "344.8699361559053637273846106579139099721698713041829337566565825986694257587157358373",
+      "D_14_at_q0": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+      "D_15_at_q0": "0.00002175261531219702737975709525863530379502659344039224234770192948473181675906059419134",
+      "D_16_at_q0": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+      "in_wide_even_bracket_1106_111": true,
+      "in_exact_n70_bracket_1106_1109979": true,
+      "max_flint_vs_mpmath_diff": "1.29942622071e-112"
+    },
+    "f2_even_rung_scan_k4c_4_to_9": {
+      "selected": "none",
+      "unique_maximal_even_pole_safe_pair": {
+        "k_4C": 7,
+        "k_R": 14
+      },
+      "max_f19_geom_mean_rel_residual": "4.74811906254e-116",
+      "rungs": [
+        {
+          "k_4C": 4,
+          "k_R": 8,
+          "D_kR_at_q0_85dps": "0.5182870082518054086878160116709135163606293562031691057196271752866810552682836750142",
+          "n70_bring_pole_safe": true,
+          "is_maximal_even_pole_safe_rung": false,
+          "M_4C_GeV_12dps": "31447.8617902",
+          "log10_M_4C_GeV_85dps": "4.497591122141181264875210756257019578049410263119976460243295446253891757908126214418",
+          "M_R_GeV_12dps": "10845422.0878",
+          "log10_M_R_GeV_85dps": "7.035246458779729436590801431822698812070147592647046741440718799521163298402844322427",
+          "e871_rate_ratio_vs_k7_12dps": "41017199.9594",
+          "clears_e871_1p5e6_GeV": false,
+          "clears_e871_2p2e6_GeV": false,
+          "qou_seesaw_m3_eV_12dps": "323.632894022",
+          "qou_seesaw_sum_mnu_eV_12dps": "379.600428851",
+          "clears_planck_0p120_eV": false,
+          "clears_desi_0p072_eV": false,
+          "dex_vs_MR_1110": "-3.63020666985",
+          "dex_vs_Lambda_inst_3L_cks": "-3.63677415933",
+          "passes_ALL_n70_e871_cosmo_simultaneously": false
+        },
+        {
+          "k_4C": 5,
+          "k_R": 10,
+          "D_kR_at_q0_85dps": "0.4065043263126227514566288054770658187341191116602503736017365169774619311093010980491",
+          "n70_bring_pole_safe": true,
+          "is_maximal_even_pole_safe_rung": false,
+          "M_4C_GeV_12dps": "135520.487827",
+          "log10_M_4C_GeV_85dps": "5.13200495630081830780410842514843938655459459550174403054265128457070964303180574142",
+          "M_R_GeV_12dps": "201406798.961",
+          "log10_M_R_GeV_85dps": "8.304074127099003522448596769605538429080516257410581882039430476154799068650203376432",
+          "e871_rate_ratio_vs_k7_12dps": "118935.272864",
+          "clears_e871_1p5e6_GeV": false,
+          "clears_e871_2p2e6_GeV": false,
+          "qou_seesaw_m3_eV_12dps": "17.427094593",
+          "qou_seesaw_sum_mnu_eV_12dps": "20.4408535206",
+          "clears_planck_0p120_eV": false,
+          "clears_desi_0p072_eV": false,
+          "dex_vs_MR_1110": "-2.36137900153",
+          "dex_vs_Lambda_inst_3L_cks": "-2.36794649101",
+          "passes_ALL_n70_e871_cosmo_simultaneously": false
+        },
+        {
+          "k_4C": 6,
+          "k_R": 12,
+          "D_kR_at_q0_85dps": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+          "n70_bring_pole_safe": true,
+          "is_maximal_even_pole_safe_rung": false,
+          "M_4C_GeV_12dps": "584007.992132",
+          "log10_M_4C_GeV_85dps": "5.766418790460455350733006094039859195059778927883511600842007122887527528155485268423",
+          "M_R_GeV_12dps": "3740260023.01",
+          "log10_M_R_GeV_85dps": "9.572901795418277608306392107388378046090884922174117022638142152788434838897562430437",
+          "e871_rate_ratio_vs_k7_12dps": "344.869936156",
+          "clears_e871_1p5e6_GeV": false,
+          "clears_e871_2p2e6_GeV": false,
+          "qou_seesaw_m3_eV_12dps": "0.938420140732",
+          "qou_seesaw_sum_mnu_eV_12dps": "1.10070606062",
+          "clears_planck_0p120_eV": false,
+          "clears_desi_0p072_eV": false,
+          "dex_vs_MR_1110": "-1.09255133321",
+          "dex_vs_Lambda_inst_3L_cks": "-1.09911882269",
+          "passes_ALL_n70_e871_cosmo_simultaneously": false
+        },
+        {
+          "k_4C": 7,
+          "k_R": 14,
+          "D_kR_at_q0_85dps": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+          "n70_bring_pole_safe": true,
+          "is_maximal_even_pole_safe_rung": true,
+          "M_4C_GeV_12dps": "2516706.81196",
+          "log10_M_4C_GeV_85dps": "6.400832624620092393661903762931279003564963260265279171141362961204345413279164795425",
+          "M_R_GeV_12dps": "69459149899.1",
+          "log10_M_R_GeV_85dps": "10.84172946373755169416418744517121766310125358693765216323685382942207060914492148444",
+          "e871_rate_ratio_vs_k7_12dps": "1.0",
+          "clears_e871_1p5e6_GeV": true,
+          "clears_e871_2p2e6_GeV": true,
+          "qou_seesaw_m3_eV_12dps": "0.0505323681944",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.0592711958265",
+          "clears_planck_0p120_eV": true,
+          "clears_desi_0p072_eV": true,
+          "dex_vs_MR_1110": "0.176276335107",
+          "dex_vs_Lambda_inst_3L_cks": "0.169708845625",
+          "passes_ALL_n70_e871_cosmo_simultaneously": true
+        },
+        {
+          "k_4C": 8,
+          "k_R": 16,
+          "D_kR_at_q0_85dps": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+          "n70_bring_pole_safe": false,
+          "is_maximal_even_pole_safe_rung": false,
+          "M_4C_GeV_12dps": "10845422.0878",
+          "log10_M_4C_GeV_85dps": "7.035246458779729436590801431822698812070147592647046741440718799521163298402844322427",
+          "M_R_GeV_12dps": "1.28990323534e+12",
+          "log10_M_R_GeV_85dps": "12.11055713205682578002198278295405728011162225170118730383556550605570637939228053845",
+          "e871_rate_ratio_vs_k7_12dps": "0.00289964388067",
+          "clears_e871_1p5e6_GeV": true,
+          "clears_e871_2p2e6_GeV": true,
+          "qou_seesaw_m3_eV_12dps": "0.00272108421857",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.00319165559308",
+          "clears_planck_0p120_eV": true,
+          "clears_desi_0p072_eV": true,
+          "dex_vs_MR_1110": "1.44510400343",
+          "dex_vs_Lambda_inst_3L_cks": "1.43853651394",
+          "passes_ALL_n70_e871_cosmo_simultaneously": false
+        },
+        {
+          "k_4C": 9,
+          "k_R": 18,
+          "D_kR_at_q0_85dps": "-0.36752208912235649609272953841629581759927223570137013438896005286129389517455583182",
+          "n70_bring_pole_safe": false,
+          "is_maximal_even_pole_safe_rung": false,
+          "M_4C_GeV_12dps": "46736941.9848",
+          "log10_M_4C_GeV_85dps": "7.66966029293936647951969910071411862057533192502881431174007463783798118352652384943",
+          "M_R_GeV_12dps": "2.39543725912e+13",
+          "log10_M_R_GeV_85dps": "13.37938480037609986587977812073689689712199091646472244443427718268934214963963959245",
+          "e871_rate_ratio_vs_k7_12dps": "8.40793463468e-6",
+          "clears_e871_1p5e6_GeV": true,
+          "clears_e871_2p2e6_GeV": true,
+          "qou_seesaw_m3_eV_12dps": "0.00014652587221",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.000171865360278",
+          "clears_planck_0p120_eV": true,
+          "clears_desi_0p072_eV": true,
+          "dex_vs_MR_1110": "2.71393167175",
+          "dex_vs_Lambda_inst_3L_cks": "2.70736418226",
+          "passes_ALL_n70_e871_cosmo_simultaneously": false
+        }
+      ]
+    },
+    "f6_custodial_cell_comparison": {
+      "selected": "none",
+      "sm1_triangle_deficit_T_85dps": "1217.025121321355932203389830508474576271186440677966101694915254237288135593220338983",
+      "exact_1110_vs_1101_cleared_shift_max_residual": "1.16428589375e-110",
+      "tau_p_ratio_1110_over_1101_SU5_85dps": "839.7621972035879480664489744394470585480709923829065529022229249587676433728107086672",
+      "tau_p_ratio_1110_over_1101_SO10_85dps": "839.7621972035879480664489744394470585480709923829065529022229249587676433728107086672",
+      "tau_p_ratio_quartic_rel_residual": "1.5473740364e-116",
+      "cells": {
+        "custodial_1100_unbroken_BL": {
+          "description": "Bidoublet Phi only (no SU(2)_R x U(1)_{B-L} breaking)",
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 0,
+          "breaks_SU2R_x_U1BL": false,
+          "custodial_tri_det": 16500,
+          "det_gap": 630,
+          "C_UV": -300,
+          "t_UV_85dps": "0.07375909826190035952747817154596815613764766307139188495120698510529019003595274781715",
+          "t_IR_85dps": "0.1066014100642218798151001540832049306625577812018489984591679506933744221879815100154",
+          "t_tot_85dps": "0.1803605083261222393425783256291730868002054442732408834103749357986646122239342578326",
+          "alpha_U_inv_85dps": "46.35028301967211093990755007704160246533127889060092449922958397534668721109399075501",
+          "log10_MR_GeV_85dps": "10.68660237617195422459640723020871318964525264194880894884632194259442182183525365782",
+          "log10_MU_GeV_85dps": "16.72471254912597682769384666546510204084933230821393262684662897227424169725036616268",
+          "tau_p_SU5_yr_12dps": "1.61766727462e+39",
+          "tau_p_SO10_yr_12dps": "9.96140393327e+38",
+          "passes_superK_2020_both_channels": true,
+          "in_hyperK_discovery_window": false,
+          "davidson_ibarra_headroom_MR_over_1e9": "48.5962073202",
+          "davidson_ibarra_eps_max_12dps": "2.3681738314e-6",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.0145817580591",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.11305796627"
+        },
+        "custodial_1110_fundamental_doublet": {
+          "description": "Fundamental N46 rank-2 doublet chi_R in (1,1,2)_{+1}",
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 1,
+          "N_Delta": 0,
+          "breaks_SU2R_x_U1BL": true,
+          "custodial_tri_det": 17130,
+          "det_gap": 570,
+          "C_UV": -240,
+          "t_UV_85dps": "0.0710464168897464058495849288096015514460704285276103970633342238317155946055586887906",
+          "t_IR_85dps": "0.1063430594573500747029198452511700159300266160072031424698467353339863654803249329653",
+          "t_tot_85dps": "0.1773894763470964805525047740607715673760970445348135395331809591657019600858836217559",
+          "alpha_U_inv_85dps": "45.7263663040767015939921042476772833862685149455311822850188488824245302621033571789",
+          "log10_MR_GeV_85dps": "10.66545312863095939936664386966490797475487057656784529323160983390902840721033207286",
+          "log10_MU_GeV_85dps": "16.48149620240453633755156801921134206960993855633285058727743972239221742906376793569",
+          "tau_p_SU5_yr_12dps": "1.67591664515e+38",
+          "tau_p_SO10_yr_12dps": "1.03200966742e+38",
+          "passes_superK_2020_both_channels": true,
+          "in_hyperK_discovery_window": false,
+          "davidson_ibarra_headroom_MR_over_1e9": "46.286370637",
+          "davidson_ibarra_eps_max_12dps": "2.2556116565e-6",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.00656748948186",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.134207213811"
+        },
+        "custodial_1101_adjoint_triplet": {
+          "description": "Adjoint spin-1 triplet Delta_R in (1,1,3)_{+2}",
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 1,
+          "breaks_SU2R_x_U1BL": true,
+          "custodial_tri_det": 17640,
+          "det_gap": 330,
+          "C_UV": 0,
+          "t_UV_85dps": "0.06899235381640339751719896998347361543487451477766247742034666974134286482954763826435",
+          "t_IR_85dps": "0.09957673403927898843153080441216034436373419424266881894000538068334678504170029593758",
+          "t_tot_85dps": "0.1685690878556823859487297743956339597986087090203312963603520504246896498712479342019",
+          "alpha_U_inv_85dps": "43.87408472087974172719935431799838579499596448748991121872477804681194511702986279257",
+          "log10_MR_GeV_85dps": "10.11154426446204731001569871256524758476867362611403526522724508262491516703381437164",
+          "log10_MU_GeV_85dps": "15.75943643304149022107622879656357048980650324591984822934317852875399838383366450374",
+          "tau_p_SU5_yr_12dps": "1.99570384417e+35",
+          "tau_p_SO10_yr_12dps": "1.22893084597e+35",
+          "passes_superK_2020_both_channels": true,
+          "in_hyperK_discovery_window": true,
+          "davidson_ibarra_headroom_MR_over_1e9": "12.9283846367",
+          "davidson_ibarra_eps_max_12dps": "6.30021638872e-7",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476353651",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.68811607798"
+        },
+        "custodial_1111_redundant_doublet_triplet": {
+          "description": "Non-minimal chi_R + Delta_R (N_chi + N_Delta = 2)",
+          "N_H": 1,
+          "N_Phi": 1,
+          "N_chi": 1,
+          "N_Delta": 1,
+          "breaks_SU2R_x_U1BL": true,
+          "custodial_tri_det": 18270,
+          "det_gap": 270,
+          "C_UV": 60,
+          "t_UV_85dps": "0.06661330713307914243039900550128487007505125564739825406102437078474483500783909901385",
+          "t_IR_85dps": "0.09957673403927898843153080441216034436373419424266881894000538068334678504170029593758",
+          "t_tot_85dps": "0.1661900411723581308619298099134452144387854498900670730010297514680916200495393949514",
+          "alpha_U_inv_85dps": "43.37448491738164815897136177673874926943308007013442431326709526592635885447106954997",
+          "log10_MR_GeV_85dps": "10.11154426446204731001569871256524758476867362611403526522724508262491516703381437164",
+          "log10_MU_GeV_85dps": "15.56468153067668184483276224194293866549485394868516502368400840992196103153022139574",
+          "tau_p_SU5_yr_12dps": "3.24435976087e+34",
+          "tau_p_SO10_yr_12dps": "1.99783840533e+34",
+          "passes_superK_2020_both_channels": false,
+          "in_hyperK_discovery_window": false,
+          "davidson_ibarra_headroom_MR_over_1e9": "12.9283846367",
+          "davidson_ibarra_eps_max_12dps": "6.30021638872e-7",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476353651",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.68811607798"
+        },
+        "typeB_2101_two_higgs_triplet": {
+          "description": "Two-Higgs doublet + triplet Delta_R (N_H = 2)",
+          "N_H": 2,
+          "N_Phi": 1,
+          "N_chi": 0,
+          "N_Delta": 1,
+          "breaks_SU2R_x_U1BL": true,
+          "custodial_tri_det": 17640,
+          "det_gap": 360,
+          "C_UV": 0,
+          "t_UV_85dps": "0.06116846757046004842615012106537530266343825665859564164648910411622276029055690072639",
+          "t_IR_85dps": "0.1045555707412429378531073446327683615819209039548022598870056497175141242937853107345",
+          "t_tot_85dps": "0.1657240383117029862792574656981436642453591606133979015334947538337368845843422114609",
+          "alpha_U_inv_85dps": "43.27662431664406779661016949152542372881355932203389830508474576271186440677966101695",
+          "log10_MR_GeV_85dps": "10.5191246884100180208585026441589429468056736607400917195363137321068299145148346849",
+          "log10_MU_GeV_85dps": "15.52653333364264981488034083565288742578536036899067311259513930047861852813022432473",
+          "tau_p_SU5_yr_12dps": "2.27286851168e+34",
+          "tau_p_SO10_yr_12dps": "1.39960557324e+34",
+          "passes_superK_2020_both_channels": false,
+          "in_hyperK_discovery_window": false,
+          "davidson_ibarra_headroom_MR_over_1e9": "33.0464405624",
+          "davidson_ibarra_eps_max_12dps": "1.61040789141e-6",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.152895929703",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.280535654032"
+        }
+      }
+    },
+    "honest_f2_f6_verdict": {
+      "f2_status_recommendation": "UPGRADED_FROM_FIT_TO_N70_F19_MAXIMAL_EVEN_POLE_SAFE_RUNG_ELIGIBLE_FOR_OWNER_RULING_MERGE",
+      "f6_status_recommendation": "DISCRETE_BIT_REDUCED_TO_N46_FUNDAMENTAL_RANK2_MINIMALITY_PREMISE_ALPHA_U_INV_REMAINS_OPEN",
+      "f2_unconditionally_proved": [
+        "On the proton-pinned bracket 1106/1000 <= q <= 111/100 (containing q_0 = 1.10997858...), combining F19 evenness (k_R = 2 k_4C) with N70 Bring contraction-disk pole positivity (D_n(q) = 1 - (q - q^-1) q^n > 0) unconditionally forbids EVERY k_4C >= 8 (k_R >= 16) since D_16(q) < 0 while D_14(q) > 0.",
+        "Therefore (k_4C, k_R) = (7, 14) is UNCONDITIONALLY the UNIQUE MAXIMAL even pole-safe rung of the N70 Bring tower (zero phenomenological fitting needed for the upper bound or maximal selection!).",
+        "Every lower even rung k_4C <= 6 (k_R <= 12) is simultaneously excluded by BOTH BNL E871 (quartic jump s^-4 = 344.87x > 256) and cosmological neutrino mass sum (s^-2 = 18.57x giving Sum m_nu >= 1.10 eV >> 0.120 eV Planck / 0.072 eV DESI)."
+      ],
+      "f2_honest_conditional_premise": "Pure-algebraic derivation of (7, 14) without invoking E871/Planck rests on F2BringEvenCeilingMaximalPremise: (a) identifying the seesaw Sweedler step count k_R with the N70 Bring resolvent index n so D_{k_R} > 0 applies, and (b) terminating the seesaw tower at the maximal pole-safe even rung (k_4C = 7 rather than an interior rung k_4C <= 6). Under Owner Ruling adopting that N70+F19 bridge, F2 merges into N70 + F19.",
+      "f6_unconditionally_proved": [
+        "Among minimal SU(2)_R x U(1)_{B-L}-breaking cells (N_H = N_Phi = 1, N_chi + N_Delta = 1), (1,1,1,0) (fundamental N46 rank-2 doublet chi_R) strictly dominates (1,1,0,1) (adjoint spin-1 triplet Delta_R) on every representation invariant: dim 2 < 3, dim_q [2]_q < [3]_q, 4 C_2: 3 < 8, 2 T: 1 < 4, |Q_{B-L}|: 1 < 2, tri-det 17130 < 17640, det-gap 570 > 330.",
+        "Over EVERY ordered commutative ring with minimal-SM unification deficit T = -T_SM1 > 0 (N_g-invariant!), exact cleared shifts 10072440*dt_UV = 17 T, 179865*dt_IR = T, 10072440*dt_tot = 73 T, and 47964*du_U = 73 T prove unconditionally that (1,1,1,0) ALWAYS gives strictly higher M_R, higher M_U, larger alpha_U^-1, and longer proton lifetime tau_p (839.8x longer at PDG couplings: 1.03-1.68e38 yr vs 1.23-2.00e35 yr), while matching F4's Lambda_inst^3L to 0.0065 dex and clearing Davidson-Ibarra by 46.3x."
+      ],
+      "f6_honest_residual_caveats": "Brutal honesty: (1) in EFT, Delta_R in (1,1,0,1) generates M_R via a renormalizable dim-4 Yukawa y_Delta Delta_R nu_R nu_R and is NOT excluded by Super-K 2020 (it sits right in Hyper-Kamiokande's discovery window at 1.23-2.00e35 yr!), whereas chi_R in (1,1,1,0) requires a dim-5 operator (chi_R^2 nu_R^2)/Lambda or sterile singlet; (2) the unified inverse coupling alpha_U^-1 = u_U (45.726 for (1,1,1,0) vs 43.874 for (1,1,0,1)) is solved from low-energy couplings rather than derived from a standalone QOU UV-coupling theorem. Therefore F6MinimalFundamentalBreakingPremise stays explicit with zero global Lean instances, and Hyper-Kamiokande directly tests (1,1,0,1) vs (1,1,1,0)."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative experimental bounds and published reference couplings/matrix elements isolated strictly for post-derivation comparison against zero-fit QOU predictions.",
+      "datasets": {
+        "pdg_2024_electroweak_and_hadrons": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+          "alpha_em_inv_MZ": "127.951",
+          "alpha_s_MZ": "0.1180",
+          "sin2_thetaW_MSbar_MZ": "0.23122",
+          "sin2_thetaW_MSbar_unc": "0.00004",
+          "M_Z_GeV": "91.1876",
+          "m_p_GeV": "0.93827208943",
+          "m_pi0_GeV": "0.1349768",
+          "hbar_GeV_s": "6.582119569e-25",
+          "julian_year_s": "31557600"
+        },
+        "super_kamiokande_2020": {
+          "citation": "A. Takenaka et al. (Super-Kamiokande Collaboration), Search for proton decay via p -> e+ pi0 and p -> mu+ pi0 with an enlarged fiducial volume in Super-Kamiokande I-IV, Phys. Rev. D 102 (2020) 112011, arXiv:2010.16098",
+          "tau_p_e_pi0_lower_90cl_yr": "2.4e34"
+        },
+        "hyper_kamiokande_2018": {
+          "citation": "K. Abe et al. (Hyper-Kamiokande Proto-Collaboration), Hyper-Kamiokande Design Report, arXiv:1805.04163 (2018)",
+          "tau_p_e_pi0_10yr_discovery_reach_yr": "1.0e35"
+        },
+        "bnl_e871_1998": {
+          "citation": "D. Ambrose et al. (BNL E871 Collaboration), New Limit on Muon and Electron Lepton Number Violation from K_L^0 -> mu^+- e^-+ Decay, Phys. Rev. Lett. 81 (1998) 5734; Pati-Salam leptoquark lower bound Valencia & Willenbrock (1994), Smirnov (2007), Dolan et al. (2021)",
+          "BR_KL_mu_e_upper_90cl": "4.7e-12",
+          "M_4C_lower_bound_conservative_GeV": "1.5e6",
+          "M_4C_lower_bound_strict_GeV": "2.2e6"
+        },
+        "planck_2018_and_desi_2024": {
+          "citation": "N. Aghanim et al. (Planck Collaboration), A&A 641 (2020) A6; A. G. Adame et al. (DESI Collaboration), JCAP 02 (2025) 021, arXiv:2404.03002",
+          "planck2018_sum_mnu_upper_95cl_eV": "0.120",
+          "desi2024_sum_mnu_upper_95cl_eV": "0.072",
+          "nufit60_m3_atm_ref_eV": "0.0495"
+        },
+        "proton_decay_hadronic_and_leptogenesis_refs": {
+          "citation": "Y. Aoki et al. (RBC-UKQCD), Phys. Rev. D 96 (2017) 014506 (W_0 = 0.131 GeV^2); T. Nihei & J. Arafune, Prog. Theor. Phys. 93 (1995) 665 (A_R = 2.7434); S. Davidson & A. Ibarra, Phys. Lett. B 535 (2002) 25 (thermal leptogenesis lower bound M_DI ~ 1e9 GeV)",
+          "aoki2017_W0_GeV2": "0.131",
+          "nihei_arafune_AR": "2.7434",
+          "davidson_ibarra_M1_floor_GeV": "1.0e9"
+        }
+      }
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses PDG couplings for t_UV, t_IR, log10 M_R, log10 M_U and PDG M_Z for M_NR; the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

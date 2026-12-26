@@ -12,9 +12,10 @@ Blind packets strip Lean comments/docstrings and rename the target
 declaration to `thm` so the name cannot leak the claim.
 
 Usage:
-  roundtrip-blind-sample.py [N] [--offset K] > packets.json
+  roundtrip-blind-sample.py [N] [--offset K] [--unaudited] > packets.json
       first N eligible packets after skipping the first K eligible labels
       (pass 1 used N=10, K=0; pass 2 continues with K = the pass-1 cursor).
+      --unaudited skips labels already named in a docs/audits/*roundtrip-blind*.md record.
   roundtrip-blind-sample.py --ref-audit > refs.json
       classify what every provable block's qou: lean.ref names
       (theorem / lemma / def / structure / class / abbrev / instance /
@@ -119,8 +120,15 @@ def find_decl(ref: str):
     if True:
         nxt = TOP.search(txt, m.end())
         body = txt[m.start(): nxt.start() if nxt else len(txt)]
-        # variable lines in effect before the decl (generic-ring binders)
-        vars_ = re.findall(r'^variable .*$', txt[:m.start()], re.M)
+        # variable and include commands in effect before the decl (generic-ring binders),
+        # each with its indented continuation lines: a multi-line `variable` block or an
+        # `include hA hδ` line carries hypotheses the statement uses, and dropping them
+        # made blind readers call true statements false (pass 46 P02, pass 47 P01/P14).
+        vars_ = [v.group(0) for v in re.finditer(
+            r'^(?:variable|include)\b.*(?:\n[ \t]+\S.*)*', txt[:m.start()], re.M)]
+        # a decl-local `omit ... in` directly above the declaration
+        om = re.search(r'^omit\b.*\bin\s*\Z', txt[:m.start()].rstrip() + "\n", re.M)
+        if om: vars_.append(om.group(0).strip())
         ctx = []
         for dm in re.finditer(r'^(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(def|abbrev|structure|class|instance|inductive)\b', txt, re.M):
             if dm.start() == m.start(): continue
@@ -199,8 +207,16 @@ def main():
         json.dump({"population": len(rows), "counts": counts, "rows": rows}, sys.stdout, indent=1)
         return
     out, skipped = [], []
+    # --unaudited: skip every label already named in a pass record under docs/audits/,
+    # so a later pass picks up exactly the results no pass has read yet (new blocks, and
+    # blocks whose Lean declaration only now resolves).
+    audited = set()
+    if "--unaudited" in ARGS:
+        for rec in sorted((ROOT / "docs/audits").glob("*roundtrip-blind*.md")):
+            audited |= set(re.findall(r"\b(?:prop|thm|lem|cor):[A-Za-z0-9-]+", rec.read_text()))
     for lab in elig[OFFSET:]:
         if len(out) >= N: break
+        if lab in audited: continue
         k, ts, t = blocks[lab]
         ref = REF_RE.search(t).group(1); short = ref.split(".")[-1]
         hit = find_decl(ref)
@@ -211,18 +227,32 @@ def main():
         # Split at the declaration's own `:=`, not one inside `let x :=` / `haveI :=`
         # in the statement (pass 2 cut three statements short at those).
         cut = None
+        # Also skip a `:=` nested in brackets, such as the named argument
+        # `quot (F := F)` (pass 5 cut a statement short at one).
         for m in re.finditer(r':=', clean):
             line_start = clean.rfind("\n", 0, m.start()) + 1
             prefix = clean[line_start:m.start()]
             if re.search(r'\b(let|haveI|have|letI)\b', prefix):
                 continue
+            # A named argument `(n := n)` sits inside brackets; the declaration's
+            # own `:=` is at bracket depth 0 (pass 4 cut three statements short).
+            before = clean[:m.start()]
+            if sum(before.count(c) for c in "([{⟨") > sum(before.count(c) for c in ")]}⟩"):
+                continue
             cut = m; break
-        if cut is None:
+        # A proof written as a structure instance (`... where` then fields)
+        # has no top-level `:=`; cut at that `where` (pass 7 cut one at the
+        # first field's `:=` instead).
+        wm = re.search(r'\swhere\s*\n', clean)
+        if wm and (cut is None or wm.start() < cut.start()):
+            head, proof = clean[:wm.start()], clean[wm.start():]
+        elif cut is None:
             head, proof = clean, ""
         else:
             head, proof = clean[:cut.start()], clean[cut.end():]
         if re.search(r':\s*True\s*$', head.strip()): skipped.append((lab, "True")); continue
-        head = re.sub(r'\b(theorem|lemma)\s+' + re.escape(short) + r'\b', r'\1 thm', head, count=1)
+        # A dotted name (`Ns.decl`) is renamed too (pass 4 leaked one).
+        head = re.sub(r'\b(theorem|lemma)\s+(?:[\w.]*\.)?' + re.escape(short) + r'\b', r'\1 thm', head, count=1)
         plab, pmd = proofs[lab]
         out.append({
             "label": lab, "kind": k, "lean_ref": ref,

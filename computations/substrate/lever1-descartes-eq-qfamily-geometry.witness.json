@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:34:16.024631+00:00",
-  "commitSha": "d96b9ed84a1a4db56fad96f035cfcb1f16296085",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T16:08:45.213786+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "j_at_q1_eq_128",
@@ -15,7 +15,7 @@
     {
       "name": "j_at_q0_eq_129_86",
       "computed": "129.86",
-      "expected": 129.86,
+      "expected": "129.86",
       "passed": true,
       "tolerance": "0.05",
       "source": "descartes-elliptic-curve.md j(q₀)=129.9"
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 227,
   "computation": "lever1-descartes-eq-qfamily-geometry",
   "scriptFile": "lever1_descartes_eq_qfamily_geometry.py",
-  "scriptHash": "ff20c0a87d78",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "2b82ce58e141",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -89,5 +87,8 @@
       "(0.633951 + 0.931933j)"
     ],
     "verdict": "Topological Gauss–Manin monodromy of E_q lies in SL₂(ℤ) (cusps + the j=1728 elliptic CM point at s=1/φ) ⇒ integer trace ≠ τ=2.6424. (a)-baseline pinned on the explicit q-family; the open delta is the abelianised λ_SW Cartan-connection holonomy B (real, τ=2cosh θ). This supplies M's base geometry, not the abelianisation."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates j-invariant of Descartes q-family at proton-anchored q_at(dps)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
