@@ -292,6 +292,29 @@ def eval_patch(label: str, q: arb, mz_gev: arb, mH_gev: arb, mt_gev: arb) -> dic
     }
 
 
+def _script_hash_current(witness_path, data) -> bool:
+    """Provenance gate: the witness was produced by the producer script as it stands now.
+
+    Compares the witness's recorded ``scriptHash`` with the content hash of its
+    ``scriptFile`` (resolved next to the witness).  This replaces the older test
+    ``commitSha == scriptCommitSha``, which fails for every witness that was
+    correctly regenerated after an upstream change in a later commit than the one
+    that last touched its script (the substrate keeps ``scriptCommitSha`` at the
+    script's last commit by design), and passes a witness whose script changed after
+    it was written.  The hash test catches the second case and not the first.
+    """
+    from qou_substrate._witness_provenance import file_content_hash
+
+    script = data.get("scriptFile")
+    recorded = data.get("scriptHash")
+    if not script or not recorded:
+        return False
+    path = Path(witness_path).parent / script
+    if not path.is_file():
+        return False
+    return file_content_hash(str(path)) == recorded
+
+
 def audit_upstream_witnesses() -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     all_ok = True
@@ -305,9 +328,7 @@ def audit_upstream_witnesses() -> dict[str, Any]:
             w = json.load(fh)
         passed = bool(w.get("allPassed", False))
         sha_match = bool(
-            w.get("commitSha")
-            and w.get("scriptCommitSha")
-            and w.get("commitSha") == w.get("scriptCommitSha")
+            w.get("commitSha") and w.get("scriptCommitSha") and _script_hash_current(p, w)
         )
         if not (passed and sha_match):
             all_ok = False
