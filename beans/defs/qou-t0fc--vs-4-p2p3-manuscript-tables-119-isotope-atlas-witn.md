@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-12-26T01:25:00Z
+updated_at: 2026-12-26T02:30:00Z
 parent: qou-v6so
 ---
 
@@ -52,3 +52,11 @@ Atlas registry calibration rows (lines 113/120/127) printed CODATA-2018 m_e/m_p/
 
 ## 2026-12-26 claimed (thread "Finish library ingests and translations", coordinator 01:09Z)
 Scope: the table-data wiring step. Compare each table that names a stored result with that result; wire where the printed digits agree; card only the differences, old beside new.
+
+## 2026-12-26 wiring pass, PR #19590
+- Wired 11 table blocks (153 cells) to their stored results. The rendered output is identical to the printed text, except for four typos against exact closed forms in two cyclotomic tables and one trailing-zero cell.
+- Numbers differ, sent to the owner on cards:
+  - recomputed-low-isotope-mass-table-table3: the stored result is the retired short-model Δ (0.4447 MeV); the table shows the full-twist Δ (0.9294 MeV). Also, the table's χ_(2,1)(Δ) = −0.09002 contradicts the prose, which says χ_(2,1)(Δ) = 0.
+  - qvalue-observation-table: the table is convention C; the stored result is convention D.
+- Still to do: gg-hadron-datum-table. 145 cells agree; 3 differ in the last digit (28.29567→28.29566, 0.01645655→0.01645654, 0.998419657→0.998419678). Needs a per-row map.
+- Of 423 table-data blocks, only 15 name a stored result in their own .ts. Most other tables name none, so there is nothing to compare them with.
