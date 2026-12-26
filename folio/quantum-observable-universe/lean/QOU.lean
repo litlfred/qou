@@ -2079,6 +2079,7 @@ import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 import QOU.BringsSurface.ColourSingletNullHomology
+import QOU.BringsSurface.ColourSingletSignTwisted
 import QOU.BringsSurface.TwistedColourFixedClasses
 import QOU.BringsSurface.FillInNoGo
 import QOU.BringsSurface.GramConeMismatch
