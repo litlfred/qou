@@ -47,29 +47,33 @@ namespace QOU.QuarkState.OverStrandWeight
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The Jimbo matrix `Ř` on `C² ⊗ C²` (basis `e₁e₁, e₁e₂, e₂e₁, e₂e₂`), `h` on `e₂e₁`. -/
-def Rch (q : K) : Matrix (Fin 4) (Fin 4) K :=
+/-- The Jimbo matrix `Ř` on `C² ⊗ C²` (basis `e₁e₁, e₁e₂, e₂e₁, e₂e₂`), `h = q − q⁻¹` on
+`e₂e₁`, over a commutative ring with `q⁻¹ = Ring.inverse q` (`q⁻¹` itself over a field,
+`Ring.inverse_eq_inv'`). -/
+noncomputable def Rch (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![q, 0, 0, 0;
      0, 0, 1, 0;
-     0, 1, q - q⁻¹, 0;
+     0, 1, q - Ring.inverse q, 0;
      0, 0, 0, q]
 
 /-- The negative crossing `Ř⁻¹ = Ř − h`. -/
-def Rinv (q : K) : Matrix (Fin 4) (Fin 4) K := Rch q - (q - q⁻¹) • (1 : Matrix (Fin 4) (Fin 4) K)
+noncomputable def Rinv (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  Rch q - (q - Ring.inverse q) • (1 : Matrix (Fin 4) (Fin 4) K)
 
 /-- Basis vector `b i`. -/
 def b (i : Fin 4) : Fin 4 → K := Pi.single i 1
 
-theorem Rch_hecke (q : K) (hq : q ≠ 0) :
-    Rch q * Rch q = (q - q⁻¹) • Rch q + 1 := by
+theorem Rch_hecke (q : K) (hq : IsUnit q) :
+    Rch q * Rch q = (q - Ring.inverse q) • Rch q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Rch, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    first | ring1 | linear_combination mul_inv_cancel₀ hq
+    first | ring1 | linear_combination e
 
-theorem Rch_mul_Rinv (q : K) (hq : q ≠ 0) : Rch q * Rinv q = 1 := by
+theorem Rch_mul_Rinv (q : K) (hq : IsUnit q) : Rch q * Rinv q = 1 := by
   rw [Rinv, Matrix.mul_sub, Rch_hecke q hq, Matrix.mul_smul, Matrix.mul_one]
   abel
 
@@ -79,41 +83,54 @@ def ptr (d₁ d₂ : K) (M : Matrix (Fin 4) (Fin 4) K) : Matrix (Fin 2) (Fin 2) 
      d₁ * M 2 0 + d₂ * M 3 1, d₁ * M 2 2 + d₂ * M 3 3]
 
 /-- **Markov at convention D**: `K = diag(q, q⁻¹)` gives `q² · 1`. -/
-theorem ptr_markov (q : K) (hq : q ≠ 0) : ptr q q⁻¹ (Rch q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+theorem ptr_markov (q : K) (hq : IsUnit q) :
+    ptr q (Ring.inverse q) (Rch q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ptr, Rch] <;> first | ring1 | linear_combination mul_inv_cancel₀ hq
+  fin_cases i <;> fin_cases j <;> simp [ptr, Rch] <;> first | ring1 | linear_combination e
 
-/-- The resulting Markov parameter is `z_D = q³/(q² + 1)`. -/
-theorem markov_z_eq_zD (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 2 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) := by
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
-  rw [this, div_div_eq_mul_div]; ring
+/-- The resulting Markov parameter is `z_D = q³/(q² + 1)`:
+`q² · (q + q⁻¹)⁻¹ = q³ · (q² + 1)⁻¹` with ring inverses. -/
+theorem markov_z_eq_zD (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    q ^ 2 * Ring.inverse (q + Ring.inverse q) = q ^ 3 * Ring.inverse (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hs : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by linear_combination -q * e
+  have hsu : IsUnit (q + Ring.inverse q) := by
+    rw [hs]; exact h2.mul hq.ringInverse
+  have es := Ring.mul_inverse_cancel _ hsu
+  have e2 := Ring.mul_inverse_cancel _ h2
+  generalize Ring.inverse (q + Ring.inverse q) = u at *
+  generalize Ring.inverse q = r at *
+  generalize Ring.inverse (q ^ 2 + 1) = w at *
+  linear_combination (-q ^ 2 * u * w) * e - (q ^ 2 * u) * e2 + (q ^ 3 * w) * es
 
 /-- The same `K` is Markov for the negative crossing too (`q⁻² · 1`). -/
-theorem ptr_markov_inv (q : K) (hq : q ≠ 0) :
-    ptr q q⁻¹ (Rinv q) = (q⁻¹ ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+theorem ptr_markov_inv (q : K) (hq : IsUnit q) :
+    ptr q (Ring.inverse q) (Rinv q) = (Ring.inverse q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ptr, Rinv, Rch, Matrix.one_apply] <;> first | ring1 | linear_combination mul_inv_cancel₀ hq
+    simp [ptr, Rinv, Rch, Matrix.one_apply] <;> first | ring1 | linear_combination e
 
 /-- **The other orientation is not a Markov trace**: `K = diag(q⁻¹, q)` gives a non-scalar. -/
-theorem ptr_other_not_scalar (q : K) (hq : q ≠ 0) (h4 : q ^ 4 ≠ 1) :
-    ¬ ∃ c : K, ptr q⁻¹ q (Rch q) = c • (1 : Matrix (Fin 2) (Fin 2) K) := by
+theorem ptr_other_not_scalar (q : K) (hq : IsUnit q) (h4 : q ^ 4 ≠ 1) :
+    ¬ ∃ c : K, ptr (Ring.inverse q) q (Rch q) = c • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have hqi := Ring.mul_inverse_cancel q hq
   rintro ⟨c, hc⟩
   have h00 := congrFun (congrFun hc 0) 0
   have h11 := congrFun (congrFun hc 1) 1
   simp [ptr, Rch] at h00 h11
   apply h4
-  have e : q⁻¹ * (q - q⁻¹) + q * q = q⁻¹ * q := by rw [h11, ← h00]
-  linear_combination q ^ 2 * e + (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
+  have e : Ring.inverse q * (q - Ring.inverse q) + q * q = Ring.inverse q * q := by
+    rw [h11, ← h00]
+  linear_combination q ^ 2 * e + (q * Ring.inverse q + 1) * hqi
 
 /-- Positive crossing, over strand (position `i`) carries `e₁`: pure transposition. -/
 theorem Rch_e12 (q : K) : Rch q *ᵥ b 1 = b 2 := by
   ext k; fin_cases k <;> simp [Rch, b, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
 /-- Positive crossing, over strand carries `e₂`: an extra `h` on the input (label exchange). -/
-theorem Rch_e21 (q : K) : Rch q *ᵥ b 2 = b 1 + (q - q⁻¹) • b 2 := by
+theorem Rch_e21 (q : K) : Rch q *ᵥ b 2 = b 1 + (q - Ring.inverse q) • b 2 := by
   ext k; fin_cases k <;> simp [Rch, b, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
 /-- Negative crossing, over strand (position `i + 1`) carries `e₁`: pure transposition. -/
@@ -122,13 +139,13 @@ theorem Rinv_e21 (q : K) : Rinv q *ᵥ b 2 = b 1 := by
     Fin.sum_univ_four, Matrix.one_apply]
 
 /-- Negative crossing, over strand carries `e₂`: an extra `−h` on the input (label exchange). -/
-theorem Rinv_e12 (q : K) : Rinv q *ᵥ b 1 = b 2 - (q - q⁻¹) • b 1 := by
+theorem Rinv_e12 (q : K) : Rinv q *ᵥ b 1 = b 2 - (q - Ring.inverse q) • b 1 := by
   ext k; fin_cases k <;> simp [Rinv, Rch, b, Matrix.sub_mulVec, Matrix.mulVec, dotProduct,
     Fin.sum_univ_four, Matrix.one_apply]
 
 /-- **Over/under rule, both signs.** At `h ≠ 0`, a crossing keeps each strand's label
 (pure transposition) iff its over strand carries `e₁`. -/
-theorem over_e1_iff_pure (q : K) (hh : q - q⁻¹ ≠ 0) :
+theorem over_e1_iff_pure (q : K) (hh : q - Ring.inverse q ≠ 0) :
     (Rch q *ᵥ b 1 = b 2) ∧ (Rch q *ᵥ b 2 ≠ b 1) ∧
     (Rinv q *ᵥ b 2 = b 1) ∧ (Rinv q *ᵥ b 1 ≠ b 2) := by
   refine ⟨Rch_e12 q, ?_, Rinv_e21 q, ?_⟩

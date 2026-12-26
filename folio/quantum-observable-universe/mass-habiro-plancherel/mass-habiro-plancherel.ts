@@ -22,6 +22,7 @@ export default chapter({
         "operator-selection-lp-degeneracy",
         "confinement-sdp",
         "confinement-sdp-proof",
+        "confinement-sdp-remarks",
         "eigenvalue-product-expansion",
         "eigenvalue-product-expansion-proof",
         "full-pole-structure-mass-trace",
@@ -69,6 +70,7 @@ export default chapter({
         "y-lambda-closed-form-wenzl-bridge",
         "y-lambda-closed-form-wenzl-bridge-table2-data",
         "y-lambda-closed-form-wenzl-bridge-proof",
+        "y-lambda-closed-form-agreement",
         "y-lambda-closed-form-wenzl-bridge-table1-data",
         "y-lambda-closed-form-wenzl-bridge-table3-data",
         "two-row-stratum",
@@ -341,6 +343,7 @@ export default chapter({
         "alpha-em-categorical-trace",
         "borromean-baryon-interpretation",
         "exterior-square-borromean-proof",
+        "exterior-square-borromean-remarks",
       ],
     }),
     section({
