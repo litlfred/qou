@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
         "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "391c6f6fac66",
+          "ts": "86aae9fda590",
+          "lean": "fca94acc8bf6",
+          "lean_statement": "4372e1a35178"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba6a6851278f156c03b58e056b781a6dbf2b6a55",
+        "evidence": "Diff vs prior pass is confined to the interpretive paragraph after Part 2: 'left-handed' -> 'right-handed trefoil, the closure of sigma_1^3 (three positive crossings)' plus a mirror sentence (K_1 is the left-handed trefoil; mirroring sends q to q^{-1}). Parts 1 and 2, hypotheses, base ring, quantifiers and the lean.ref QCalculus.HabiroTrefoilUniversal.cleared are unchanged, so the prior statement-vs-Lean equivalence carries over. Handedness follows the house convention (sigma_i positive crossing; K_1 coefficients q^m are the q->q^{-1} image of C_m = q^{-m(m+2)}, as the block states). Re-attestation approved by Carl on card cmsg_01CLiYvjTLE97k3bqmy2GDQMR1pHZdYNeQxMSj5K83fiPe (2026-12-26T13:15:48Z), PR 19839.",
+        "notes": "[re-stamp] wording-only handedness fix, PR 19839"
       }
     ]
   }
