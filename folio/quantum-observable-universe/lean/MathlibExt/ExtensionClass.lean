@@ -426,18 +426,35 @@ theorem twoQ_eq_zero_iff {R : Type u} [CommRing R] {q u : R} (hu : q * u = 1) :
       _ = u * (q * (q + u)) := by ring
       _ = 0 := by rw [h1, mul_zero]
 
+/-- **The gap never vanishes over a strict ordered commutative ring.** For a unit `q`,
+    `q · (q + q⁻¹) = q² + 1 ≥ 1 > 0`; for a non-unit, `q⁻¹ = Ring.inverse q = 0` and the gap is
+    `q ≠ 0`. -/
+theorem twoQ_ne_zero_of_ordered_ring {R : Type u} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] {q : R} (hq : q ≠ 0) : q + Ring.inverse q ≠ 0 := by
+  by_cases hu : IsUnit q
+  · intro h
+    have h1 : q * (q + Ring.inverse q) = 0 := by rw [h, mul_zero]
+    rw [mul_add, Ring.mul_inverse_cancel q hu] at h1
+    nlinarith [mul_self_nonneg q]
+  · rwa [Ring.inverse_non_unit q hu, add_zero]
+
+/-! The two ordered-field statements below are corollaries: the first of
+`twoQ_ne_zero_of_ordered_ring`, the second of the ring lemma `heckeSES_isSplit` (splitting needs
+`q + q⁻¹` to be a unit, which an ordered ring does not supply, e.g. `2` in `ℤ`). -/
+
+section OrderedField
+
+variable {R : Type u} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
 /-- **The gap never vanishes over an ordered field.** `q² + 1 ≥ 1 > 0`.
 
     So the collision locus of the corpus's normalisation is not reached by any
     real substrate value — root of unity or not. Relocating a non-split
     extension to a degenerate `q` is therefore unavailable on the archimedean
     side of the §7c wall, where `phase-transition-boundary` lives. -/
-theorem twoQ_ne_zero_of_ordered {R : Type u} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] {q : R} (hq : q ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h
-  have h1 : q * (q + q⁻¹) = 0 := by rw [h, mul_zero]
-  rw [mul_add, mul_inv_cancel₀ hq] at h1
-  nlinarith [mul_self_nonneg q]
+theorem twoQ_ne_zero_of_ordered {q : R} (hq : q ≠ 0) : q + q⁻¹ ≠ 0 := by
+  have h := twoQ_ne_zero_of_ordered_ring hq
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- **The sym/asym sequence splits at every real substrate value.**
 
@@ -446,12 +463,13 @@ theorem twoQ_ne_zero_of_ordered {R : Type u} [Field R] [LinearOrder R]
     the refutation, and it is the reason the withdrawn claim cannot be rescued
     by moving it to a degenerate `q` — in this normalisation there is no real
     degenerate `q` to move it to. -/
-theorem heckeSES_isSplit_of_ordered {R : Type u} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] {M : Type v} [AddCommGroup M] [Module R M]
+theorem heckeSES_isSplit_of_ordered {M : Type v} [AddCommGroup M] [Module R M]
     (f : M →ₗ[R] M) {q : R} (hq : q ≠ 0)
     (hquad : (f - q • LinearMap.id) ∘ₗ (f + q⁻¹ • LinearMap.id)
       = (0 : M →ₗ[R] M)) :
     IsSplit (heckeSES f q) :=
   heckeSES_isSplit f q q⁻¹ hquad (isUnit_iff_ne_zero.mpr (twoQ_ne_zero_of_ordered hq))
+
+end OrderedField
 
 end ExtensionClass

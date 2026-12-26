@@ -219,13 +219,14 @@ theorem bar_even_and_odd_two_mul_eq_zero (a : R)
   have h : a = -a := heven.symm.trans hodd
   linear_combination h
 
-/-- **The exclusion (`Field` form): a bar-even scalar cannot equal a bar-odd
-    NONZERO element in characteristic ≠ 2.** Applied to the keystone: every
+/-- **The exclusion (domain form, so in particular over any field): a bar-even scalar cannot
+    equal a bar-odd NONZERO element in characteristic ≠ 2.** Applied to the keystone: every
     scalar functional of `z` alone is bar-even (§1 + §4 closure), while the
     kernel's leading coefficient `a₁ = −c₃` is bar-odd
     (`QBetaCKRecursionKernelConstraints.ck_a1_bar_odd_of_c3_odd`) and empirically
     nonzero — so `a₁` is NOT a scalar functional of `z` alone. -/
-theorem bar_even_ne_bar_odd_of_ne_zero {F : Type*} [Field F] (σF : F →+* F)
+theorem bar_even_ne_bar_odd_of_ne_zero {F : Type*} [CommRing F] [NoZeroDivisors F]
+    (σF : F →+* F)
     (a : F) (heven : σF a = a) (hodd : σF a = -a)
     (h2 : (2 : F) ≠ 0) : a = 0 := by
   have h := bar_even_and_odd_two_mul_eq_zero σF a heven hodd
