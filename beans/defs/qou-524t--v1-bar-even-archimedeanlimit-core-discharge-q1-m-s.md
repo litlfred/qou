@@ -35,3 +35,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-26 21:35Z claimed
 Claimed by 'Make error bounds exact and symbolic' (restart after litlfred 21:15Z).
+
+## 2026-12-26 — state
+
+- The q → 1⁻ × m-sum exchange (no rate) and the reflection formula were already on main: `QOU.Archimedean.dilogarithm_limit`, `DilogReflection.LiTwo_reflection'`.
+- Branch `claude/dilog-limit-error-bounds`  adds the explicit error: with ℓ = -log q, `ℓ log(1/(x;q)_∞) = Li₂(x) + (ℓ/2) log(1/(1-x)) + E`, `0 ≤ E ≤ (ℓ²/12) x/(1-x)`; the same for every partial product and for the pair x, 1-x. Lean `QOU.Archimedean.dilogarithm_limit_error`, standard axioms; paper block `thm:dilogarithm-limit-error`. The PR waits for the owner's card.
+- `asymptotic_volume_of_vc` (#3773) is not wired: its hypothesis has q fixed and n → ∞, where the limit is (1-q) log(1/(x;q)_∞), not Li₂(x) or a hyperbolic volume.

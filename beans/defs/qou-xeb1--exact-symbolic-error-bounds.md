@@ -32,3 +32,4 @@ Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin
 
 All five have an exact form; Lean, audit E2 and new wording for four blocks are on branch `claude/project-thread-6brteg` (ccc772fc00), no pull request yet (two owner cards open: the pull request, and retiring conj:diophantine-birthday, which is false as stated). Tick the five items when the text lands.
 Left out on purpose: rem:universal-braid-branching-comparison and rem:hecke-convergence-bound still state a gain per Hecke level (comparison with measured masses); the Hoefsmit block writes the trace weight as dim_q^2/[k]_q!, which is not a trace weight.
+- 2026-12-26: the Hoefsmit trace weights are corrected in PR #20168 (owner card tap 21:39:34Z), separate from the branch with the five estimates.
