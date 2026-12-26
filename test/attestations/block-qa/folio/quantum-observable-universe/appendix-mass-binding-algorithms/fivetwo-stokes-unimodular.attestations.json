@@ -76,6 +76,21 @@
         "reviewed_tree": "62ae15a7583f003b29a754383544a9d82fc31f1e",
         "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
         "notes": "Every clause of the statement (determinant for all m, orthogonality for m >= 0, integrality, det S = 1, inversion, constant terms) is a conjunct of the Lean theorem; the narrative steps follow the Lean lemmas. Reviewed by the author of the text, not by an independent reader."
+      },
+      {
+        "field_hash": {
+          "md": "133c00c6e0f0",
+          "ts": "36da3e926c08"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:38:38.018964Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement checked clause by clause against folio/quantum-observable-universe/lean/QCalculus/FiveTwoStokesSource.lean:356 fiveTwo_stokes_all_orders (hr: 12r=1 = '12 invertible'): Hplus/Hminus exponents and weights (n(n-1)/2+n*kappa = n(n+1)/2+nm with m=kappa-1; C(6r)=1/2, C(2r)=1/6, C r=1/12), W/Winv row and sign conventions, det W=2 for all mu (m>=-1), orthogonality with smul(6Cr)=1/2, S+/S- with leftPlus/rightPlus/leftMinus/rightMinus (FiveTwoStokesDeterminant.lean:246-255) equal to the displayed outer matrices, integrality (= map of stokesPlus/stokesMinus over Z), det=1, tr(S+)S-=I, constant terms. Proof steps 1-8 explain the adjoint q-difference pairing argument behind the Lean. Compiled exit 0; axioms propext, Classical.choice, Quot.sound. Note: .ts authorNote (line 53) still says inversion proved only through q^3 - stale note, not the statement."
       }
     ],
     "trap-negation-contrast": [

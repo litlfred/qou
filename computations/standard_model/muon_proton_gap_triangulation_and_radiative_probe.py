@@ -22,6 +22,11 @@ Strict precision, anti-fit & brutal-honesty invariants:
   - Brutal Honesty Verdict: No pre-registered single first-principles mechanism closes the
     +211.206 +/- 22.2 ppb (+9.49 sigma) muon-proton gap with zero fitting. All four mechanisms
     are certified with exact signs, ppb magnitudes, and sharp algebraic/spectral obstructions.
+
+Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio and the PDG
+tau and charged-pion masses, one arm uses the PDG rho mass and width, and q_mu is solved
+from the CODATA mass ratio. The shifts are external estimates, not predictions from q_0
+alone.
 """
 
 from __future__ import annotations
@@ -1322,6 +1327,12 @@ def main() -> int:
                 tolerance="0",
                 source=a["details"],
             )
+        wb.add_caveat(
+            "Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio and the "
+            "PDG tau and charged-pion masses, one arm uses the PDG rho mass and width, and q_mu is "
+            "solved from the CODATA mass ratio. The shifts are external estimates, not predictions "
+            "from q_0 alone."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

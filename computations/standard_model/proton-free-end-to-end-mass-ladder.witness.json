@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:41:21.746710+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T17:12:01.991658+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_stage_t2_mass_ladder_and_transport_identities_10_of_10_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 31,
   "computation": "proton-free-end-to-end-mass-ladder",
   "scriptFile": "proton_free_end_to_end_mass_ladder_probe.py",
-  "scriptHash": "4c47772cb30d",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptHash": "0e165f06523f",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -72,11 +72,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -749,6 +746,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: q_alpha and the two q_mu pins are solved from the CODATA fine-structure constant and muon-electron mass ratio, which are not CAL-1, CAL-2 or CAL-3. M_W uses the PDG M_Z, and the W7 row y_e uses the PDG M_Z and top mass and the Buttazzo et al. (2013) couplings. No pin is adopted here."
+  ],
   "q0Anchor": "comparison",
   "q0AnchorReason": "Global 4-anchor cross-pin scorecard comparing legacy q_p, proton-free Form-C q_alpha, bare q_mu, and resurgent-corrected q_mu^{eta*I_Delta}."
 }
