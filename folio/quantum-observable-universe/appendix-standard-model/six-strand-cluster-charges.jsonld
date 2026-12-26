@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-six-strand-cluster-charges",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:six-strand-cluster-charges",
+  "kind": "remark",
+  "title": "Six-strand cluster Cartan, quark charges, and the normal-ordered Coulomb count",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-charge-from-strand-labels"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "charge",
+    "hecke-algebra",
+    "coulomb"
+  ],
+  "leanRef": "qou:QOU.StandardModel.derived_quark_charges_unique",
+  "text": "six-strand-cluster-charges.md",
+  "provenance": "authored"
+}

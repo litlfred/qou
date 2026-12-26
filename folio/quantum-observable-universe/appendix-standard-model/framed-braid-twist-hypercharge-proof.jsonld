@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-framed-braid-twist-hypercharge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:framed-braid-twist-hypercharge",
+  "kind": "proof",
+  "title": "Proof that the twist-normalised anomaly solution gives the Gell-Mann-Nishijima relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framed-braid-twist-hypercharge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FramedBraidRibbonTwistHypercharge.geng_marshak_uniqueness_domain",
+  "text": "framed-braid-twist-hypercharge-proof.md",
+  "provenance": "authored"
+}
