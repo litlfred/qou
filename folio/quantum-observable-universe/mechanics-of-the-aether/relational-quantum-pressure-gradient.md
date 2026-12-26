@@ -7,7 +7,7 @@ $$
 $$
 is the **discrete quantum-pressure gradient** (the negative of the discrete quantum force $1$-cochain). Unlike the first-order osmotic velocity $1$-cochain $\Phi_B - \Phi_A$, the second-order cochain $(\nabla_{\mathrm{rel}} Q)_{AB}$ depends on the graph weights $\kappa$; on the bulk of the $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ fusion half-line, the ratios $d_{n+1}/d_n$ vary with $n$ whereas $(\nabla_{\mathrm{rel}} Q)_{n,\,n+1} = 0$ for all $n \geq 1$.
 
-On the three-strand braid group $B_3$, the two-dimensional reduced Burau representation acts on the $(2, 1)$ two-row irreducible summand of the Hecke algebra $H_3$ (projecting out the one-dimensional $[3]$ and $[1^3]$ summands) with quadratic Burau skein parameter $t \in K^{\times}$ satisfying $(B_i + t\,I_2)(B_i - I_2) = 0$; under the symmetric Hecke relation $(T_i - s)(T_i + s^{-1}) = 0$, with $s^2 = q$, this parameter is $t = s^2 = q$, whereas under the asymmetric relation $(T_i - q)(T_i + 1) = 0$ it is $t = q$.
+On the three-strand braid group $B_3$, the two-dimensional reduced Burau representation acts on the $(2, 1)$ two-row irreducible summand of the Hecke algebra $H_3$ (projecting out the one-dimensional $(3)$ and $(1^3)$ summands) with quadratic Burau skein parameter $t \in K^{\times}$ satisfying $(\beta_i + t\,I_2)(\beta_i - I_2) = 0$; under the symmetric Hecke relation $(T_i - s)(T_i + s^{-1}) = 0$, with $s^2 = q$, this parameter is $t = s^2 = q$, whereas under the asymmetric relation $(T_i - q)(T_i + 1) = 0$ it is $t = q$.
 
 **Proposition.**
 
@@ -15,7 +15,7 @@ On the three-strand braid group $B_3$, the two-dimensional reduced Burau represe
 $$
   Q_A(a) = -\sum_{B \in V} \kappa_{AB}\,\bigl(r_a(A, B) - 1\bigr).
 $$
-On $V \times W$ with product amplitude $(a \otimes u)_{(A, A')} = a_A\,u_{A'}$, the ratio satisfies $r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) = r_a(A, B)$ whenever $u_{A'} \in K^{\times}$, and $r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) = r_u(A', B')$ whenever $a_A \in K^{\times}$. For every $\Phi : V \to K$ and $\lambda \in K$, the osmotic velocity $1$-cochain $\delta\Phi(A, B) := \Phi_B - \Phi_A$ satisfies $\delta\Phi(A, A) = 0$, $\delta\Phi(B, A) = -\delta\Phi(A, B)$, $\delta\Phi(A, B) + \delta\Phi(B, C) = \delta\Phi(A, C)$, and $\delta(\Phi + \lambda)(A, B) = \delta\Phi(A, B)$; for every map $\operatorname{exp}_q : K \to K$ satisfying $\operatorname{exp}_q(x + y) = \operatorname{exp}_q(x)\,\operatorname{exp}_q(y)$ with $\operatorname{exp}_q(\Phi_A) \in K^{\times}$, the amplitude $a_X = \operatorname{exp}_q(\Phi_X)$ satisfies $r_a(A, B) = \operatorname{exp}_q\bigl(\delta\Phi(A, B)\bigr)$.
+On $V \times W$ with product amplitude $(a \otimes u)_{(A, A')} = a_A\,u_{A'}$, the ratio satisfies $r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) = r_a(A, B)$ whenever $u_{A'} \in K^{\times}$, and $r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) = r_u(A', B')$ whenever $a_A \in K^{\times}$. For every $\Phi : V \to K$ and $\lambda \in K$, the osmotic velocity $1$-cochain $\delta\Phi(A, B) := \Phi_B - \Phi_A$ satisfies $\delta\Phi(A, A) = 0$, $\delta\Phi(B, A) = -\delta\Phi(A, B)$, $\delta\Phi(A, B) + \delta\Phi(B, C) = \delta\Phi(A, C)$, and $\delta(\Phi + \lambda)(A, B) = \delta\Phi(A, B)$; for every map $\varepsilon : K \to K$ satisfying $\varepsilon(x + y) = \varepsilon(x)\,\varepsilon(y)$ with $\varepsilon(\Phi_A) \in K^{\times}$, the amplitude $a_X = \varepsilon(\Phi_X)$ satisfies $r_a(A, B) = \varepsilon\bigl(\delta\Phi(A, B)\bigr)$.
 
 *(b)* (*Exact $1$-coboundary, scale invariance, and zero internal circulation.*) For all $A, B, C \in V$ and every $c \in K^{\times}$, the discrete quantum-pressure gradient satisfies $(\nabla_{\mathrm{rel}} Q)_{AA}(a) = 0$, $(\nabla_{\mathrm{rel}} Q)_{BA}(a) = -(\nabla_{\mathrm{rel}} Q)_{AB}(a)$, $(\nabla_{\mathrm{rel}} Q)_{AB}(a) + (\nabla_{\mathrm{rel}} Q)_{BC}(a) = (\nabla_{\mathrm{rel}} Q)_{AC}(a)$, and $(\nabla_{\mathrm{rel}} Q)_{AB}(c\,a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$. Along every finite walk $v_0, v_1, \dots, v_m$ in $V$,
 $$
@@ -23,9 +23,9 @@ $$
 $$
 which vanishes whenever $v_m = v_0$.
 
-*(c)* (*Stationary Bohm force balance and eigenvalue cancellation.*) If $-(\Delta a)_A + U_A\,a_A = E\,a_A$ and $-(\Delta a)_B + U_B\,a_B = E\,a_B$ with $a_A, a_B \in K^{\times}$, then $-(\nabla_{\mathrm{rel}} Q)_{AB}(a) = U_B - U_A$, independent of the global eigenvalue $E$.
+*(c)* (*Stationary Bohm force balance and eigenvalue cancellation.*) If $-(\Delta a)_A + \Omega_A\,a_A = E\,a_A$ and $-(\Delta a)_B + \Omega_B\,a_B = E\,a_B$ with $a_A, a_B \in K^{\times}$, then $-(\nabla_{\mathrm{rel}} Q)_{AB}(a) = \Omega_B - \Omega_A$, independent of the global eigenvalue $E$.
 
-*(d)* (*Subsystem decoupling and harmonic star--mesh invariance.*) On the Cartesian product graph $G \,\square\, H$ with edge weights $\kappa \,\square\, \mu$ and product amplitude $a \otimes u$, $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(B, A')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ whenever $a_A, a_B, u_{A'} \in K^{\times}$, and $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(A, B')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{A'B'}(u)$ whenever $a_A, u_{A'}, u_{B'} \in K^{\times}$. Under one-vertex [star--mesh elimination](#prop:kron-reduction) at $v \in V$ with $\kappa_{vv} = 0$, $D_v = \sum_{C \in V} \kappa_{vC} \in K^{\times}$, and $(\Delta a)_v = 0$, the reduced weights $\kappa'_{XY} = \kappa_{XY} + \kappa_{Xv}\kappa_{vY} D_v^{-1}$ on $V \setminus \{v\}$ satisfy $(\nabla_{\mathrm{rel}} Q')_{AB}(a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ for all $A, B \in V$.
+*(d)* (*Subsystem decoupling and harmonic star--mesh invariance.*) On the Cartesian product graph $V \,\square\, W$ with edge weights $\kappa \,\square\, \mu$ and product amplitude $a \otimes u$, $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(B, A')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ whenever $a_A, a_B, u_{A'} \in K^{\times}$, and $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(A, B')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{A'B'}(u)$ whenever $a_A, u_{A'}, u_{B'} \in K^{\times}$. Under one-vertex [star--mesh elimination](#prop:kron-reduction) at $v \in V$ with $\kappa_{vv} = 0$, $D_v = \sum_{C \in V} \kappa_{vC} \in K^{\times}$, and $(\Delta a)_v = 0$, the reduced weights $\kappa'_{XY} = \kappa_{XY} + \kappa_{Xv}\kappa_{vY} D_v^{-1}$ on $V \setminus \{v\}$ satisfy $(\nabla_{\mathrm{rel}} Q')_{AB}(a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ for all $A, B \in V$.
 
 *(e)* (*Symmetric-graph reciprocity and zero net monopole source.*) If $\kappa_{AB} = \kappa_{BA}$ for all $A, B \in V$, then $\sum_{A \in V} b_A\,(\Delta a)_A = \sum_{A \in V} a_A\,(\Delta b)_A$ for all $a, b : V \to K$. If in addition $a_A, b_A \in K^{\times}$ for all $A \in V$, then
 $$
@@ -36,11 +36,11 @@ $$
 
 *(f)* (*Reduced Burau chiral transfer matrix and quantum-pressure traces.*) Here $\hbar_q = 1 - q^{-1}$ (the aether convention). For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau matrices
 $$
-  B_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
-  B_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad
-  B_2^{-1}(t^{-1}) = \begin{pmatrix} 1 & 0 \\ 1 & -t^{-1} \end{pmatrix},
+  \beta_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+  \beta_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad
+  \beta_2^{-1}(t^{-1}) = \begin{pmatrix} 1 & 0 \\ 1 & -t^{-1} \end{pmatrix},
 $$
-and the chiral transfer step $M(t, t^{-1}) := B_1(t)\,B_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(B_i(t) + t\,I_2)(B_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $B_2(t)\,B_2^{-1}(t^{-1}) = I_2$, $B_1(t) B_2(t) B_1(t) = B_2(t) B_1(t) B_2(t)$,
+and the chiral transfer step $M(t, t^{-1}) := \beta_1(t)\,\beta_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(\beta_i(t) + t\,I_2)(\beta_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $\beta_2(t)\,\beta_2^{-1}(t^{-1}) = I_2$, $\beta_1(t) \beta_2(t) \beta_1(t) = \beta_2(t) \beta_1(t) \beta_2(t)$,
 $$
   M(t, t^{-1}) = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}, \qquad
   \det M(t, t^{-1}) = 1, \qquad
