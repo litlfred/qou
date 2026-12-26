@@ -3,4 +3,4 @@ Let $\Sigma$ be an alphabet and let $R$ be a commutative ring. For a function $S
 2. If $S$ is shuffle group-like, then $S(u)^k = k!\,\langle S, u^{[k]} \rangle$ for every $k$.
 3. If $S$ is shuffle group-like with values in $\mathbb{Z}$, then $S(w) = 0$ for every nonempty word $w$.
 
-So a group-like series with integer coefficients is $1$. The exponential of a nonzero Lie series always has denominators.
+So a group-like series with integer coefficients is $1$.

@@ -62,7 +62,7 @@ theorem eq_zero_of_abs_lt_of_den {x : ℚ} {D : ℤ} (hD : 0 < D) (hden : ∃ z 
   have hzlt : |(z : ℚ)| < 1 := by
     rw [← hz, abs_mul, abs_of_pos hDQ]
     calc (D : ℚ) * |x| < (D : ℚ) * (1 / (D : ℚ)) := mul_lt_mul_of_pos_left hlt hDQ
-      _ = 1 := by field_simp
+      _ = 1 := mul_one_div_cancel hDQ.ne'
   have hz0 : z = 0 := by
     by_contra hne
     have : (1 : ℚ) ≤ |(z : ℚ)| := by
@@ -163,7 +163,7 @@ theorem exists_int_mul_translateMatrix {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
         · exact ⟨0, by ring⟩
       have hqα : (qd j : ℚ) * ((pn j : ℚ) / (qd j : ℚ)) = (pn j : ℚ) := by
         have : (qd j : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (hq j)
-        field_simp
+        rw [mul_div_cancel₀ _ this]
       refine ⟨(qd j : ℤ) * zA + (pn j) * zB, ?_⟩
       rw [hprod, hcoeff]
       push_cast
