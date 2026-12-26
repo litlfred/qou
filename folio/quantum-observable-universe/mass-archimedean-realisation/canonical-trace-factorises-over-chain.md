@@ -47,7 +47,7 @@ classical branches for $A \le 4$. The three constants $-\log(z+d)$ reproduce
 the binding arc's bond constants -- measured there in $H_6$ -- to all sixty
 digits.
 
-**What it means for the binding gap**
+**Consequence for the binding gap**
 
 The [linear-chain closed form](#thm:markov-trace-factorization)
 $B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]$, which the proof
@@ -154,7 +154,7 @@ taken as input. The effect of the reordering on the
 absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
 measurements.
 
-**What is proved, what is checked, what is cited**
+**Proved, checked and cited parts**
 
 The factor algebra is proved: the
 affine law $\mathrm{tr}_2(\sigma + d) = z + d$ from the level-2 Wenzl weights;
