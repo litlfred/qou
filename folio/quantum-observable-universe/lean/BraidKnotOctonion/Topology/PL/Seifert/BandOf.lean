@@ -15,7 +15,7 @@ set_option autoImplicit false
 * `exists_functional` : a linear function that is positive on two directions and vanishes on a third,
 * `SeifertSurface.Flat` : a surface with a flat triangle on the boundary,
 * `SeifertSurface.Ready` : such a surface with good corners,
-* `SeifertSurface.Ready.exists_band` : **the edges from this triangle into the surface, in their cyclic order, are a `Band`.**
+* `SeifertSurface.Ready.exists_band` : **the edges from this triangle into the surface, in their cyclic order, are a `PlaneBand`.**
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -400,7 +400,7 @@ theorem exists_band {nx : Rung S.tri (S.on M) → Rung S.tri (S.on M)} (hnx : �
     (hinj : Function.Injective nx) (orbit : ∀ O : Set (Rung S.tri (S.on M)), O.Nonempty → (∀ r ∈ O, nx r ∈ O) → O = Set.univ) :
     ∃ (sd : Rung S.tri (S.on M) → Fin 3) (u : Rung S.tri (S.on M) → Bool) (E : Rung S.tri (S.on M) → ℕ) (lam : Rung S.tri (S.on M) → ℝ)
       (f : Rung S.tri (S.on M) → (Fin 3 → ℝ) →ₗ[ℝ] ℝ),
-      Band nx c g sd u E (fun r => S.pos r.1.1) (fun r => S.pos r.1.2 - S.pos r.1.1) lam f := by
+      PlaneBand nx c g sd u E (fun r => S.pos r.1.1) (fun r => S.pos r.1.2 - S.pos r.1.1) lam f := by
   choose t y hl using hnx
   choose u sd lam hloc using h.exists_loc
   choose w w1 w2 w3 w4 w5 w6 using h.crossing hl hinj orbit

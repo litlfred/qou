@@ -12,9 +12,9 @@ set_option autoImplicit false
 # After the shear the curve turns in one direction
 
 * `corner` : the corners of a triangle around the vertical axis,
-* `Band.steps` : if the shear is strong and the radii are small, each edge of the curve at the end of the shear is almost parallel to
+* `PlaneBand.steps` : if the shear is strong and the radii are small, each edge of the curve at the end of the shear is almost parallel to
   its side,
-* `Band.Along.turn_pos` : **such an edge turns positively about the axis.**
+* `PlaneBand.Along.turn_pos` : **such an edge turns positively about the axis.**
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -46,7 +46,7 @@ lemma turn_add_right (a b c : Fin 3 → ℝ) : turn a (b + c) = turn a b + turn 
 
 lemma turn_smul_right (s : ℝ) (a b : Fin 3 → ℝ) : turn a (s • b) = s * turn a b := by simp only [turn, Pi.smul_apply, smul_eq_mul]; ring
 
-lemma turn_self (a : Fin 3 → ℝ) : turn a a = 0 := by simp only [turn]; ring
+lemma turn_with_self (a : Fin 3 → ℝ) : turn a a = 0 := by simp only [turn]; ring
 
 lemma abs_turn_le (a b : Fin 3 → ℝ) : |turn a b| ≤ 2 * (‖a‖ * ‖b‖) := by
   have h : ∀ i j, |a i * b j| ≤ ‖a‖ * ‖b‖ := fun i j => by
@@ -58,7 +58,7 @@ lemma abs_turn_le (a b : Fin 3 → ℝ) : |turn a b| ≤ 2 * (‖a‖ * ‖b‖)
 lemma turn_step {p e w w' β : Fin 3 → ℝ} {α : ℝ} (h1 : turn p e = 1) (hp : ‖p‖ ≤ 1) (he : ‖e‖ ≤ 2) (hw : ‖w‖ ≤ 1 / 8)
     (hβ : ‖β‖ < α / 8) (h : w' = p + w + (α • e + β)) : 0 < turn (p + w) w' := by
   have hα : 0 < α := by linarith [norm_nonneg β]
-  rw [h, turn_add_right, turn_self, zero_add, turn_add_right, turn_smul_right, turn_add_left, h1]
+  rw [h, turn_add_right, turn_with_self, zero_add, turn_add_right, turn_smul_right, turn_add_left, h1]
   have h2 := (abs_le.1 (abs_turn_le w e)).1
   have h3 := (abs_le.1 (abs_turn_le (p + w) β)).1
   have h4 : ‖p + w‖ ≤ 9 / 8 := (norm_add_le _ _).trans (by linarith)
@@ -66,7 +66,7 @@ lemma turn_step {p e w w' β : Fin 3 → ℝ} {α : ℝ} (h1 : turn p e = 1) (hp
   have h6 := mul_le_mul h4 hβ.le (norm_nonneg _) (by norm_num)
   nlinarith
 
-namespace Band
+namespace PlaneBand
 
 variable {I : Type*}
 
@@ -77,7 +77,7 @@ variable (c g sd u q) in
 /-- The tip of a vertex in the plane at its corner. -/
 noncomputable def tip (r : I) : Fin 3 → ℝ := q r - slope c g sd u q r • (c (sd r + 1) - c (sd r))
 
-variable (h : Band nx c g sd u E base q lam f) (R κ δ : ℝ)
+variable (h : PlaneBand nx c g sd u E base q lam f) (R κ δ : ℝ)
 include h
 
 lemma pos_one_up {r : I} (hr : u r = true) : pos c g sd u E base q lam R κ δ 1 r =
@@ -99,7 +99,7 @@ def Along (i : Fin 3) (z z' : Fin 3 → ℝ) : Prop :=
 
 omit h in
 /-- **After a strong shear each edge is almost parallel to its side.** -/
-theorem steps [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ} (hR : 1 < R) :
+theorem steps [Finite I] (h : PlaneBand nx corner g sd u E base q lam f) {R : ℝ} (hR : 1 < R) :
     ∃ κ > 0, ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ → ∀ r,
       Along (sd r) (pos corner g sd u E base q lam R κ δ 1 r) (pos corner g sd u E base q lam R κ δ 1 (nx r)) := by
   obtain ⟨M₀, hM₀⟩ := (Set.finite_range fun r => ‖tip corner g sd u q r‖).bddAbove
@@ -195,6 +195,6 @@ theorem Along.turn_pos {i : Fin 3} {z z' : Fin 3 → ℝ} (h : Along i z z') : 0
   refine turn_step (e := corner (i + 1) - corner i) ?_ ?_ (norm_side _) hw hβ rfl <;> rcases hp with rfl | rfl
   exacts [t1, t2, norm_corner _, norm_corner _]
 
-end Band
+end PlaneBand
 
 end QOU.MathlibExt.PL

@@ -250,7 +250,7 @@ end SeifertSurface
 structure Turning {I : Type*} (P : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))) (nx : I → I) (z : I → Fin 3 → ℝ) (sd : I → Fin 3) : Prop extends Curve P nx z where
   bij : Function.Bijective nx
   orbit : ∀ O : Set I, O.Nonempty → (∀ r ∈ O, nx r ∈ O) → O = Set.univ
-  along : ∀ r, Band.Along (sd r) (z r) (z (nx r))
+  along : ∀ r, PlaneBand.Along (sd r) (z r) (z (nx r))
   next : ∀ r, sd (nx r) = sd r ∨ sd (nx r) = sd r + 1
   once : ∀ r s, sd r = sd s → sd (nx r) ≠ sd r → sd (nx s) ≠ sd s → r = s
 
@@ -296,7 +296,7 @@ theorem Ready.exists_turning {M : PolygonalLink ℝ (Fin 3 → ℝ)} {g : Fin 3 
   have hR : Strip.Large nx (fun r => S.pos r.1.2 - S.pos r.1.1) f (fun _ => True) (R + 1) :=
     ⟨by linarith [hR₀.1], fun r _ s => ⟨by linarith [(hR₀.2 r trivial s).1, (fp r trivial).1], by linarith [(hR₀.2 r trivial s).2, (fp r trivial).2]⟩⟩
   have R1 : 1 < R + 1 := by linarith [hR₀.1]
-  obtain ⟨κ, κ0, δ₁, d1, hδ₁⟩ := Band.steps B R1
+  obtain ⟨κ, κ0, δ₁, d1, hδ₁⟩ := PlaneBand.steps B R1
   obtain ⟨ε, -, δ₂, d2, hδ₂⟩ := B.exists_good R1 κ0
   obtain ⟨m, hm⟩ := (Set.finite_range E).bddAbove
   have Rm : 0 < (R + 1) ^ m := by positivity
@@ -310,7 +310,7 @@ theorem Ready.exists_turning {M : PolygonalLink ℝ (Fin 3 → ℝ)} {g : Fin 3 
       _ = 1 := inv_mul_cancel₀ Rm.ne'
   -- the first motion: the radii change
   set z₁ : ℝ → Rung S.tri (S.on M) → Fin 3 → ℝ := fun t r => S.rungPt ((1 - t) * (1 / 2) + t * (δ * (R + 1) ^ E r)) r with hz₁
-  set z₂ : ℝ → Rung S.tri (S.on M) → Fin 3 → ℝ := Band.pos corner g sd u E (fun r => S.pos r.1.1) (fun r => S.pos r.1.2 - S.pos r.1.1) lam (R + 1) κ δ
+  set z₂ : ℝ → Rung S.tri (S.on M) → Fin 3 → ℝ := PlaneBand.pos corner g sd u E (fun r => S.pos r.1.1) (fun r => S.pos r.1.2 - S.pos r.1.1) lam (R + 1) κ δ
     with hz₂
   have c₁ : ∀ t, 0 ≤ t → t ≤ 1 → Curve M.dedges nx (z₁ t) := by
     intro t t0 t1
@@ -338,13 +338,13 @@ theorem Ready.exists_turning {M : PolygonalLink ℝ (Fin 3 → ℝ)} {g : Fin 3 
     · rw [e1, e2]; unfold pt; module
   have hz : z₁ 1 = z₂ 0 := by
     funext r
-    simp only [hz₁, hz₂, Band.pos, rungPt, pt]; module
+    simp only [hz₁, hz₂, PlaneBand.pos, rungPt, pt]; module
   have hz' : ∀ r, z₁ 0 r = S.rungPt (1 / 2) r := fun r => by simp [hz₁]
   have m₁ := @Curve.motion _ _ M nx h2.2 z₁ (fun r => ⟨S.rungPt (1 / 2) r, (δ * (R + 1) ^ E r - 1 / 2) • (S.pos r.1.2 - S.pos r.1.1), fun t => by
     simp only [hz₁, rungPt, pt]; module⟩) c₁
   have m₂ := @Curve.motion _ _ M nx h2.2 z₂ (fun r => ⟨S.pos r.1.1 + (δ * (R + 1) ^ E r) • (S.pos r.1.2 - S.pos r.1.1),
-    Band.shear corner g sd u E (fun r => S.pos r.1.2 - S.pos r.1.1) lam (R + 1) κ δ r • (corner (sd r + 1) - corner (sd r)), fun t => by
-    simp only [hz₂, Band.pos]; module⟩) c₂
+    PlaneBand.shear corner g sd u E (fun r => S.pos r.1.2 - S.pos r.1.1) lam (R + 1) κ δ r • (corner (sd r + 1) - corner (sd r)), fun t => by
+    simp only [hz₂, PlaneBand.pos]; module⟩) c₂
   have c1 := c₁ 1 zero_le_one le_rfl
   have c2 := c₂ 1 zero_le_one le_rfl
   have T : Turning M.dedges nx (z₂ 1) sd := by

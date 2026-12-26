@@ -15,11 +15,11 @@ A closed curve runs near a triangle with the corners `c 0`, `c 1`, `c 2`. Its ve
 triangle. At each corner a plane separates the two sides. Along each side the curve is a `Strip`: at the first corner it moves away from the
 side, then it goes to the other vertices and comes back.
 
-* `Band` : these data,
-* `Band.pos` : the vertices of the curve during a shear along the sides,
-* `Band.exists_good` : for small radii the vertices stay on the correct sides of the planes,
-* `Band.inj` : **the curve has no double point during the shear,**
-* `Band.off_side` : **and it does not meet the triangle.**
+* `PlaneBand` : these data,
+* `PlaneBand.pos` : the vertices of the curve during a shear along the sides,
+* `PlaneBand.exists_good` : for small radii the vertices stay on the correct sides of the planes,
+* `PlaneBand.inj` : **the curve has no double point during the shear,**
+* `PlaneBand.off_side` : **and it does not meet the triangle.**
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -29,7 +29,7 @@ namespace QOU.MathlibExt.PL
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {I : Type*}
 
 /-- A curve near a triangle. The vertex `r` belongs to the side `sd r`, and `u r` tells if it is over the first corner of this side. -/
-structure Band (nx : I → I) (c : Fin 3 → V) (g : Fin 3 → V →ₗ[ℝ] ℝ) (sd : I → Fin 3) (u : I → Bool) (E : I → ℕ) (base q : I → V)
+structure PlaneBand (nx : I → I) (c : Fin 3 → V) (g : Fin 3 → V →ₗ[ℝ] ℝ) (sd : I → Fin 3) (u : I → Bool) (E : I → ℕ) (base q : I → V)
     (lam : I → ℝ) (f : I → V →ₗ[ℝ] ℝ) : Prop where
   wall : ∀ i, g i (c i) < g i (c (i + 1)) ∧ g (i + 1) (c i) < g (i + 1) (c (i + 1))
   up : ∀ {r}, u r = true → base r = c (sd r) ∧ 0 ≤ g (sd r) (q r) ∧ (E r = 0 → g (sd r) (q r) = 0) ∧ lam r = 0
@@ -39,7 +39,7 @@ structure Band (nx : I → I) (c : Fin 3 → V) (g : Fin 3 → V →ₗ[ℝ] ℝ
   next_down : ∀ {r}, u r = false → (u (nx r) = false ∧ sd (nx r) = sd r) ∨ (u (nx r) = true ∧ sd (nx r) = sd r + 1 ∧ E (nx r) = 0)
   strip : ∀ i, Strip nx (fun r => u r = true ∧ sd r = i) (fun r => u r = false ∧ sd r = i) E q (c (i + 1) - c i) f
 
-namespace Band
+namespace PlaneBand
 
 variable {nx : I → I} {c : Fin 3 → V} {g : Fin 3 → V →ₗ[ℝ] ℝ} {sd : I → Fin 3} {u : I → Bool} {E : I → ℕ} {base q : I → V}
   {lam : I → ℝ} {f : I → V →ₗ[ℝ] ℝ}
@@ -74,7 +74,7 @@ lemma exists_below {J : Type*} [Finite J] (a : J → ℝ) (h : ∀ j, 0 < a j) :
   have h1 : (a j)⁻¹ < max 1 (M + 1) := (hM ⟨j, rfl⟩).trans_lt ((lt_add_one M).trans_le (le_max_right _ _))
   exact inv_lt_of_inv_lt₀ (h j) h1
 
-variable (h : Band nx c g sd u E base q lam f)
+variable (h : PlaneBand nx c g sd u E base q lam f)
 include h
 
 variable {R κ δ t : ℝ}
@@ -356,6 +356,6 @@ theorem inj {r s : I} {v w : ℝ} (v0 : 0 ≤ v) (v1 : v < 1) (w0 : 0 ≤ w) (w1
   · exact absurd he (next v0 v1 w0 w1 hs)
   · exact absurd he.symm (next w0 w1 v0 v1 hs)
 
-end Band
+end PlaneBand
 
 end QOU.MathlibExt.PL
