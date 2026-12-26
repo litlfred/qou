@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:12:10.869190+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:17:03.734501+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_zero_residual",
@@ -132,7 +132,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 17,
   "computation": "top-width-goldstone-equivalence-and-no-toponium-bridge",
   "scriptFile": "top_width_goldstone_equivalence_and_no_toponium_probe.py",
   "scriptHash": "05882f3ffa79",
@@ -433,7 +433,7 @@
     "precision_summary": {
       "max_flint_arb_rad": "2.02619e-112",
       "max_flint_vs_mpmath_diff_115dps": "3.688735223e-105",
-      "elapsed_ms": 173
+      "elapsed_ms": 211
     }
   },
   "q0Anchor": "proton",

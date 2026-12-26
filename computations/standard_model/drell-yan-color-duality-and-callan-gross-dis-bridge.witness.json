@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T14:10:07.441250+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:15:15.131826+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 10,
   "computation": "drell-yan-color-duality-and-callan-gross-dis-bridge",
   "scriptFile": "drell_yan_color_duality_and_callan_gross_dis_probe.py",
   "scriptHash": "eb579770e7f9",
@@ -127,7 +127,7 @@
     "max_flint_vs_mpmath_rel_diff": "7.97805388147383445222995e-100",
     "color_duality_product_residual": "0e-114",
     "neutrino_inversion_residual": "0e-115",
-    "elapsed_ms": 161
+    "elapsed_ms": 148
   },
   "sympy_stage_t2_defects": {
     "color_duality_product_defect": "0",

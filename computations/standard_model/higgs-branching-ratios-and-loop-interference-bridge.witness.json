@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T14:11:07.693513+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:15:55.715336+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "sympy_fermion_bottom_tau_ratio_defect",
@@ -164,64 +164,64 @@
     "alpha_em_inv_0": "137.0359991736957606848708"
   },
   "total_width_and_branching_ratios_85dps": {
-    "Gamma_H_total_MeV": "4.056560874565560719587382",
+    "Gamma_H_total_MeV": "4.056560873918927464441201",
     "lhchwg_SM_Gamma_H_MeV": "4.07",
-    "rel_diff_Gamma_H_percent": "-0.330199642124",
+    "rel_diff_Gamma_H_percent": "-0.330199658012",
     "simplex_sum_residual": "0e-89",
     "channels": {
       "bb": {
         "partial_width_MeV": "2.405196435475660806728459",
-        "BR_percent": "59.29151588864659751225424",
+        "BR_percent": "59.29151589809792022458618",
         "lhchwg_SM_BR_percent": "58.24",
-        "rel_diff_vs_lhchwg_percent": "1.80548744617"
+        "rel_diff_vs_lhchwg_percent": "1.80548746239"
       },
       "WW": {
         "partial_width_MeV": "0.8082850437377986861679466",
-        "BR_percent": "19.92537690746135666518806",
+        "BR_percent": "19.92537691063754746575629",
         "lhchwg_SM_BR_percent": "21.37",
-        "rel_diff_vs_lhchwg_percent": "-6.76005190706"
+        "rel_diff_vs_lhchwg_percent": "-6.76005189220"
       },
       "gg": {
         "partial_width_MeV": "0.3607931190677969014277144",
-        "BR_percent": "8.894063967582791640663325",
+        "BR_percent": "8.894063969000543700496302",
         "lhchwg_SM_BR_percent": "8.19",
-        "rel_diff_vs_lhchwg_percent": "8.59662964082"
+        "rel_diff_vs_lhchwg_percent": "8.59662965813"
       },
       "tautau": {
         "partial_width_MeV": "0.2591369059581742756974307",
-        "BR_percent": "6.388093608626708051135384",
+        "BR_percent": "6.388093609644997654745893",
         "lhchwg_SM_BR_percent": "6.27",
-        "rel_diff_vs_lhchwg_percent": "1.88347063200"
+        "rel_diff_vs_lhchwg_percent": "1.88347064825"
       },
       "cc": {
         "partial_width_MeV": "0.1191829805181945505463003",
-        "BR_percent": "2.938030124617777552222626",
+        "BR_percent": "2.938030125086112193867918",
         "lhchwg_SM_BR_percent": "2.89",
-        "rel_diff_vs_lhchwg_percent": "1.66194202830"
+        "rel_diff_vs_lhchwg_percent": "1.66194204450"
       },
       "ZZ": {
-        "partial_width_MeV": "0.08758324482062207604335820",
-        "BR_percent": "2.159051658013189424407871",
+        "partial_width_MeV": "0.08758324425053248545381590",
+        "BR_percent": "2.159051644303831624588039",
         "lhchwg_SM_BR_percent": "2.62",
-        "rel_diff_vs_lhchwg_percent": "-17.5934481674"
+        "rel_diff_vs_lhchwg_percent": "-17.5934486907"
       },
       "gamgam": {
         "partial_width_MeV": "0.009181173641955322467363080",
-        "BR_percent": "0.2263289995109116794457907",
+        "BR_percent": "0.2263289995469894956641217",
         "lhchwg_SM_BR_percent": "0.227",
-        "rel_diff_vs_lhchwg_percent": "-0.295594929114"
+        "rel_diff_vs_lhchwg_percent": "-0.295594913220"
       },
       "Zgam": {
-        "partial_width_MeV": "0.006284689903600374446175426",
-        "BR_percent": "0.1549265522675888906761400",
+        "partial_width_MeV": "0.006284689827056709889536340",
+        "BR_percent": "0.1549265504053745594599885",
         "lhchwg_SM_BR_percent": "0.153",
-        "rel_diff_vs_lhchwg_percent": "1.25918448862"
+        "rel_diff_vs_lhchwg_percent": "1.25918327149"
       },
       "mumu": {
         "partial_width_MeV": "0.0009172814417577260626338805",
-        "BR_percent": "0.02261229327307858400656280",
+        "BR_percent": "0.02261229327668308083526813",
         "lhchwg_SM_BR_percent": "0.0218",
-        "rel_diff_vs_lhchwg_percent": "3.72611593155"
+        "rel_diff_vs_lhchwg_percent": "3.72611594809"
       }
     }
   },

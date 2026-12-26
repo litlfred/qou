@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:11:02.689868+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:15:50.081207+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "Stage-T2 Grossman-Nir exact deficit identity residual across all CKM arms",
@@ -214,7 +214,7 @@
       "flint_prec_bits": 384,
       "max_abs_diff_overall": "3.10344031277e-90"
     },
-    "elapsed_ms": 34
+    "elapsed_ms": 35
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

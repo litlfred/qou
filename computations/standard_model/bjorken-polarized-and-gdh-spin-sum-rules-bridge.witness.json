@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T14:09:45.788003+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:15:03.168244+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -100,7 +100,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "3.98553902580458284806464e-103",
     "max_gdh_ratio_rel_residual": "0",
-    "elapsed_ms": 131
+    "elapsed_ms": 125
   },
   "sympy_stage_t2_defects": {
     "gdh_alpha_free_ratio_defect": "0",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T13:14:48.407581+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T15:16:56.356632+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "ji_sum_rule_and_virial_identities_105dps",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 16,
   "computation": "qcd-trace-anomaly-ji-proton-mass-and-svz-higgs-bridge",
   "scriptFile": "qcd_trace_anomaly_ji_proton_mass_and_svz_higgs_probe.py",
   "scriptHash": "bc020ceacb89",
@@ -406,6 +406,6 @@
     "mpmath_work_dps": 105,
     "max_rel_diff": "4.68810148314e-105"
   },
-  "elapsed_ms": 125,
+  "elapsed_ms": 177,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

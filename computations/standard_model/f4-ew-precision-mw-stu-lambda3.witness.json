@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:10:58.430002+00:00",
-  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+  "computedAt": "2026-12-26T15:15:45.738055+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero_defect",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 350,
+  "durationMs": 377,
   "computation": "f4-ew-precision-mw-stu-lambda3",
   "scriptFile": "f4_ew_precision_mw_stu_lambda3_probe.py",
   "scriptHash": "ba5a79ed1f2e",
@@ -249,12 +249,12 @@
     },
     "pillar_z_boson_width_and_dual_engine_85dps": {
       "W_tot_at_3_8_global_min_85dps": "243.0000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "W_tot_at_sin2_eff_QOU_85dps": "262.7576205901203482775341131934938667967671030839273298356181063121759660835376295464",
+      "W_tot_at_sin2_eff_QOU_85dps": "262.7576188798002447771709163794515688026362544849726848544189759669475727247926444712",
       "W_tot_at_sin2_N12_QOU_85dps": "265.0417168951456156322220981463875455280900295345417013326740927328534272561363358273",
-      "W_tot_RG_enhancement_3_8_to_eff_pct": "8.13070806177792",
-      "Gamma_Z_tree_noncircular_pureQOU_GeV_85dps": "2.419407585976737923459828671797428552361590668467644421930004554551836611165104315427",
-      "Gamma_Z_dressed_QOU_GeV_85dps": "2.495316624883354519149400771951789900796865526647254337258681176152315107839875942924",
-      "r_nu_Gamma_nu_over_Gamma_l_tree_eff_85dps": "1.989154103717065404133651602121862838607602328239063554380843419202548735371221483115",
+      "W_tot_RG_enhancement_3_8_to_eff_pct": "8.13070735794249",
+      "Gamma_Z_tree_noncircular_pureQOU_GeV_85dps": "2.419407570228530797957775481776641454931722106684322595929341814807146370087589225366",
+      "Gamma_Z_dressed_QOU_GeV_85dps": "2.495316608457905526852515274625381261614015803122148801705464873196984191736789458926",
+      "r_nu_Gamma_nu_over_Gamma_l_tree_eff_85dps": "1.989154110973775369308861445487738808198855592877069233780600990944293769969084609880",
       "max_flint_vs_mpmath_rel_err": "3.17110449223843e-104",
       "per_observable_flint_vs_mpmath_rel_err": {
         "v_weak": "1.47333716999656e-105",
@@ -267,8 +267,8 @@
         "MW_noncircular_stage4a": "5.21055332677508e-106",
         "drho_top_1L": "5.47873517340067e-106",
         "dMW2_rel_H_delta1": "3.17110449223843e-104",
-        "W_tot_eff": "0.0",
-        "r_nu_tree_eff": "4.38392467232245e-106"
+        "W_tot_eff": "2.12400810499373e-106",
+        "r_nu_tree_eff": "2.52075667738934e-105"
       }
     },
     "posthoc_diagnostic_comparisons_no_gate": {
@@ -281,7 +281,7 @@
       "M_Z_noncircular_pureQOU_analyt_GeV": "91.2136445932996",
       "M_Z_noncircular_pureQOU_stage4a_rel_diff_pct": "-0.0287492246521817",
       "M_Z_noncircular_pureQOU_analyt_rel_diff_pct": "0.0285615514605469",
-      "Gamma_Z_dressed_QOU_pull_vs_PDG2024_sigma": "-0.0797283115849917",
+      "Gamma_Z_dressed_QOU_pull_vs_PDG2024_sigma": "-0.0797354530845535",
       "dMW_from_F4_delta1_MeV": "-0.179072492469755",
       "dMW_from_F4_delta1_in_PDG_MW_sigma": "-0.0134640971781771"
     },
@@ -366,7 +366,7 @@
         "Microscopic 4D effective-action derivation of F4 tree ratio m_H^(0)/v = [3]_q/6 and 1-loop delta_1 = h_0^2/(6*pi)",
         "Continuum 1-loop/2-loop QFT matching formulas for Veltman top Delta_rho_t and Sirlin Delta_r"
       ],
-      "elapsed_seconds": "0.35"
+      "elapsed_seconds": "0.38"
     }
   }
 }
