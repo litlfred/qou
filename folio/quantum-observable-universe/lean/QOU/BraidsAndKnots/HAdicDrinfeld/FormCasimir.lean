@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.LieCasimir
 import Mathlib.Algebra.Lie.SkewAdjoint
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-!

@@ -58,7 +58,7 @@ theorem deligneGoncharovBound_one (N : ℕ) : DeligneGoncharovBound 1 N := by
     rw [h2]; norm_num
   · haveI : NeZero N := ⟨by omega⟩
     let K := CyclotomicField N ℚ
-    haveI : IsCyclotomicExtension {N} ℚ K := inferInstanceAs (IsCyclotomicExtension {N} ℚ (CyclotomicField N ℚ))
+    haveI : IsCyclotomicExtension {N} ℚ K := CyclotomicField.isCyclotomicExtension N ℚ
     obtain ⟨φ⟩ : Nonempty (K →+* ℂ) := inferInstance
     have hrank : Units.rank K = N.totient / 2 - 1 := by
       rw [Units.rank, InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces,

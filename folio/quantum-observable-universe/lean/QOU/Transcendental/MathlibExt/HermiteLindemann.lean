@@ -50,12 +50,12 @@ theorem transcendental_exp {α : ℂ} (hα : IsAlgebraic ℚ α) (hα0 : α ≠ 
   let α' : L := ⟨α, subset_adjoin ℚ _ ((mem_rootSet_of_ne hP).mpr (minpoly.aeval ℚ α))⟩
   have hα' : α' ≠ 0 := fun h => hα0 (congrArg Subtype.val h)
   let ev : AddMonoidAlgebra ℤ L →+* ℂ :=
-    (AddMonoidAlgebra.lift ℤ L ℂ (Complex.expMonoidHom.comp
+    (AddMonoidAlgebra.lift ℤ ℂ L (Complex.expMonoidHom.comp
       (AddMonoidHom.toMultiplicative φ.toAddMonoidHom))).toRingHom
   have hev : ∀ E : AddMonoidAlgebra ℤ L,
-      ev E = ∑ β ∈ E.support, (E β : ℂ) * Complex.exp (φ β) := by
+      ev E = ∑ β ∈ E.coeff.support, (E.coeff β : ℂ) * Complex.exp (φ β) := by
     intro E
-    change AddMonoidAlgebra.lift ℤ L ℂ _ E = _
+    change AddMonoidAlgebra.lift ℤ ℂ L _ E = _
     rw [AddMonoidAlgebra.lift_apply, Finsupp.sum]
     refine sum_congr rfl fun β _ => ?_
     rw [zsmul_eq_mul]
@@ -65,7 +65,7 @@ theorem transcendental_exp {α : ℂ} (hα : IsAlgebraic ℚ α) (hα0 : α ≠ 
     exact_mod_cast mul_right_cancel₀ hα' this
   have hroot : aeval (ev (AddMonoidAlgebra.single α' 1)) Q = 0 := by
     have : ev (AddMonoidAlgebra.single α' 1) = Complex.exp α := by
-      change AddMonoidAlgebra.lift ℤ L ℂ _ _ = _
+      change AddMonoidAlgebra.lift ℤ ℂ L _ _ = _
       rw [AddMonoidAlgebra.lift_single, one_smul]
       rfl
     rw [this, hQ]
@@ -75,7 +75,7 @@ theorem transcendental_exp {α : ℂ} (hα : IsAlgebraic ℚ α) (hα0 : α ≠ 
   · intro x hx hfix
     obtain ⟨r, rfl⟩ := (IsGalois.mem_range_algebraMap_iff_fixed x).mpr hfix
     obtain ⟨t, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp
-      ((isIntegral_algebraMap_iff (algebraMap ℚ L).injective).mp hx)
+      ((isIntegral_algebraMap_iff (A := ℚ) (B := L)).mp hx)
     exact ⟨t, by simp⟩
   · intro β _
     exact (IsFractionRing.isAlgebraic_iff ℤ ℚ L).mpr (Algebra.IsAlgebraic.isAlgebraic β)

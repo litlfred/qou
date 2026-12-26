@@ -373,7 +373,7 @@ theorem isPairing_edge (e : Fin n ↪ ι) (σ : Perm (Fin n)) :
   · obtain ⟨a, rfl⟩ := hi
     refine Or.inr (Finset.card_eq_two.mpr ⟨(a, false), (σ⁻¹ a, true), by simp, ?_⟩)
     ext ⟨c, x⟩
-    cases x <;> simp [Equiv.Perm.eq_inv_iff_eq]
+    cases x <;> simp [Equiv.Perm.eq_inv_iff_eq, Equiv.eq_symm_apply]
   · refine Or.inl (Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr fun c _ hc => ?_))
     obtain ⟨c, x⟩ := c
     cases x
@@ -429,8 +429,8 @@ theorem cycleValue_reverseOn (σ : Perm (Fin n)) (S : Finset (Fin n))
   refine congrArg f (funext fun a => ?_)
   rw [hp, hp, reverseOn_apply]
   by_cases ha : a ∈ S
-  · have : σ⁻¹ a ∈ S := by rw [← hS, apply_inv_self]; exact ha
-    rw [if_pos ha, if_pos ha, if_pos this, apply_inv_self, hB.sym_rankOne_comm]
+  · have : σ⁻¹ a ∈ S := by rw [← hS, (show ∀ x, σ (σ⁻¹ x) = x from fun x => σ.apply_symm_apply x)]; exact ha
+    rw [if_pos ha, if_pos ha, if_pos this, (show ∀ x, σ (σ⁻¹ x) = x from fun x => σ.apply_symm_apply x), hB.sym_rankOne_comm]
   · rw [if_neg ha, if_neg ha, if_neg (fun h => ha ((hS a).mp h))]
 
 omit [LieRingModule (Module.End R V) M] in
@@ -508,8 +508,8 @@ theorem ofCoeffs_sym (m : Perm (Fin n) → M) (σ : Perm (Fin n)) :
     have ht' : ∀ a, t' a = t (reverseOn σ S hS a) := fun a => by
       simp only [t, t', reverseOn_apply]
       by_cases ha : a ∈ S
-      · have : σ⁻¹ a ∈ S := by rw [← hS, apply_inv_self]; exact ha
-        rw [if_pos ha, if_pos ha, if_pos this, apply_inv_self]
+      · have : σ⁻¹ a ∈ S := by rw [← hS, (show ∀ x, σ (σ⁻¹ x) = x from fun x => σ.apply_symm_apply x)]; exact ha
+        rw [if_pos ha, if_pos ha, if_pos this, (show ∀ x, σ (σ⁻¹ x) = x from fun x => σ.apply_symm_apply x)]
       · rw [if_neg ha, if_neg ha, if_neg (fun h => ha ((hS a).mp h))]
     simp only [ht']
     exact ofCoeffs_embedding b m ((⟨t, ht⟩ : Fin n ↪ Fin n).trans e) (reverseOn σ S hS)

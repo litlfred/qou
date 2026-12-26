@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.BostConnes.Sieve
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # KMS states of the rational Hecke algebra
 

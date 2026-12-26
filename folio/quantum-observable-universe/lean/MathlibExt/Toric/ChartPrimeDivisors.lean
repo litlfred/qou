@@ -49,7 +49,7 @@ theorem isUnit_character (m : M) : IsUnit (character k m) :=
 
 /-- The exponents of a product are sums of exponents. -/
 theorem exists_add_of_mem_support_mul {f g : AddMonoidAlgebra k M} {m : M}
-    (h : m ∈ (f * g).support) : ∃ a ∈ f.support, ∃ b ∈ g.support, a + b = m := by
+    (h : m ∈ (f * g).coeff.support) : ∃ a ∈ f.coeff.support, ∃ b ∈ g.coeff.support, a + b = m := by
   exact Finset.mem_add.1 (support_mul f g h)
 
 omit [AddCommGroup M] [DecidableEq M] in

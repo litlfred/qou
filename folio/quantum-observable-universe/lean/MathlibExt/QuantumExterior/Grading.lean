@@ -47,15 +47,15 @@ noncomputable def degHom (d : Fin m → G) : QExt q n m →ₐ[R] AddMonoidAlgeb
 
 /-- **The homogeneous part of degree `g`.** -/
 noncomputable def part (q : Rˣ) (n : ℕ) (d : Fin m → G) (g : G) : Submodule R (QExt q n m) where
-  carrier := {a | degHom d a = Finsupp.single g a}
+  carrier := {a | degHom d a = AddMonoidAlgebra.single g a}
   add_mem' ha hb := by
     simp only [Set.mem_setOf_eq] at *; rw [map_add, ha, hb, AddMonoidAlgebra.single_add]
   zero_mem' := by simp
   smul_mem' r a ha := by
-    simp only [Set.mem_setOf_eq] at *; rw [map_smul, ha, Finsupp.smul_single]
+    simp only [Set.mem_setOf_eq] at *; rw [map_smul, ha, AddMonoidAlgebra.smul_single]
 
 theorem mem_part {d : Fin m → G} {g : G} {a : QExt q n m} :
-    a ∈ part q n d g ↔ degHom d a = Finsupp.single g a := Iff.rfl
+    a ∈ part q n d g ↔ degHom d a = AddMonoidAlgebra.single g a := Iff.rfl
 
 /-- The product of the letters of `g`. -/
 noncomputable def letters (q : Rˣ) {K : ℕ} (g : Fin K → Fin n × Fin m) : QExt q n m :=
@@ -101,14 +101,14 @@ theorem span_letters : Submodule.span R {a : QExt q n m | ∃ (K : ℕ) (g : Fin
 
 /-- The homogeneous component. -/
 noncomputable def comp (d : Fin m → G) (g : G) : QExt q n m →ₗ[R] QExt q n m where
-  toFun a := (degHom d a : G →₀ QExt q n m) g
+  toFun a := (degHom d a).coeff g
   map_add' a b := by rw [map_add]; rfl
   map_smul' r a := by rw [map_smul]; rfl
 
 theorem comp_of_mem [DecidableEq G] {d : Fin m → G} {g : G} {a : QExt q n m}
     (ha : a ∈ part q n d g) (g' : G) : comp d g' a = if g = g' then a else 0 := by
-  change (degHom d a : G →₀ QExt q n m) g' = _
-  rw [mem_part.1 ha, Finsupp.single_apply]
+  change (degHom d a).coeff g' = _
+  rw [mem_part.1 ha, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 
 theorem comp_mem [DecidableEq G] (d : Fin m → G) (g : G) (a : QExt q n m) : comp d g a ∈ part q n d g := by
   have ha : a ∈ Submodule.span R {a : QExt q n m | ∃ (K : ℕ) (g : Fin K → _), a = letters q g} := by

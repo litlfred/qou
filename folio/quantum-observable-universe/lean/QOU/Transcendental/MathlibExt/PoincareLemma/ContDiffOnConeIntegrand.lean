@@ -31,7 +31,7 @@ variable {U : Set E} {p : E}
 theorem contDiffOn_coneIntegrand {m : WithTop ℕ∞} {η : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (hη : ContDiffOn ℝ m η U) : ContDiffOn ℝ m (coneIntegrand p η) (ray p ⁻¹' U) := by
   have h : ContDiffOn ℝ m (fun z => η (ray p z)) (ray p ⁻¹' U) :=
-    hη.comp (ContDiff.add (𝕜 := ℝ) contDiff_const (ContDiff.smul (𝕜 := ℝ) contDiff_snd
+    hη.comp (ContDiff.add (𝕜 := ℝ) contDiff_const (ContDiff.smul (𝕜 := ℝ) (𝕜' := ℝ) contDiff_snd
       (ContDiff.sub (𝕜 := ℝ) contDiff_fst contDiff_const))).contDiffOn fun _ h => h
   have h₂ : ContDiff ℝ m (fun z : E × ℝ => z.1 - p) := ContDiff.sub contDiff_fst contDiff_const
   have h₃ : ContDiff ℝ m (fun z : E × ℝ => z.2 ^ n) := ContDiff.pow contDiff_snd n

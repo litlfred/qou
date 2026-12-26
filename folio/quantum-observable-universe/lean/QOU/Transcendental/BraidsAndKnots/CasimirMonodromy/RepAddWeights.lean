@@ -31,6 +31,8 @@ open QOU.MathlibExt.Braid
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 variable (D : BraidedResidues m A) (κ : ℂ) {w : Fin (m + 1) → A}
 
+noncomputable local instance : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
+
 /-- **Twisting the monodromy.** Adding `w_a + w_b` to the residues conjugates the monodromy by a
 fixed unit `G` and multiplies `σ_j` by `exp(2πi κ (w_j + w_{j+1}))`. Everything that commutes with all
 `w_a` commutes with `G`. -/
@@ -40,7 +42,7 @@ theorem monodromyRep_addWeights_σ (h : D.Weights w) :
         ↑G⁻¹ := by
   have hcl : ∀ {c : A}, (∀ a, Commute c (w a)) → ∀ z, Commute c (logSum κ w z) := fun hc z =>
     Commute.sum_right _ _ _ fun p _ => ((hc p.1).add_right (hc p.2)).smul_right _
-  refine ⟨(NormedSpace.isUnit_exp ℂ (logSum κ w (basePt 1))).unit, fun c hc => (hcl hc _).exp_right ℂ, fun j => ?_⟩
+  refine ⟨(NormedSpace.isUnit_exp (logSum κ w (basePt 1))).unit, fun c hc => (hcl hc _).exp_right, fun j => ?_⟩
   set e : A := (2 * Real.pi * I * κ) • (w j.castSucc + w j.succ) with he
   have hw : ∀ z, ∀ a, Commute (logSum κ w z) (w a) := fun z a =>
     (hcl (fun b => h.comm a b) z).symm
@@ -72,10 +74,10 @@ theorem monodromyRep_addWeights_σ (h : D.Weights w) :
   calc _ = (D.S j : A) * (NormedSpace.exp (logSum κ w (basePt (adjSwap j)) -
         logSum κ w (basePt 1)) * NormedSpace.exp (logSum κ w (basePt 1))) * (D.cocycle κ).halfTurn j := by
         show (D.S j : A) * (_ * ((D.cocycle κ).halfTurn j : A)) * _ = _
-        rw [mul_assoc, mul_assoc, ← (hTl.exp_left ℂ).eq]; simp only [mul_assoc]
+        rw [mul_assoc, mul_assoc, ← (hTl.exp_left).eq]; simp only [mul_assoc]
     _ = NormedSpace.exp (logSum κ w (basePt 1)) *
         (NormedSpace.exp e * (D.S j * (D.cocycle κ).halfTurn j)) := by
         rw [hG, hexp]; simp only [mul_assoc]
-    _ = _ := by rw [((hSe.symm.mul_right hTe.symm).exp_left ℂ).eq]
+    _ = _ := by rw [((hSe.symm.mul_right hTe.symm).exp_left).eq]
 
 end KZHolonomy.BraidedResidues

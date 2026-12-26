@@ -122,8 +122,8 @@ theorem resInd_apply (N : ℕ) (hN : 0 < N) (z : ZMod N) (x : ℤ) :
 theorem ofResidue_eq_sum {N : ℕ} [NeZero N] (hN : 0 < N) (g : ZMod N → ℂ) :
     ofResidue N hN g = ∑ z, g z • resInd N hN z := by
   ext x
-  rw [sum_apply, ofResidue_apply]
-  simp only [smul_apply, resInd_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  rw [PerR.sum_apply, ofResidue_apply]
+  simp only [PerR.smul_apply, resInd_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
 /-- **An extreme scaling state has a multiplicative unit state.** -/
 theorem map_mul_of_extreme (hβ : 1 < β) (hτ : IsUnitState τ)
@@ -139,7 +139,7 @@ theorem map_mul_of_extreme (hβ : 1 < β) (hτ : IsUnitState τ)
     smul_eq_mul]
   · ring
   · rw [resInd_apply]; split_ifs <;> simp
-  · rw [sub_apply, one_apply, resInd_apply]; split_ifs <;> simp
+  · rw [PerR.sub_apply, one_apply, resInd_apply]; split_ifs <;> simp
 
 /-- **A multiplicative unit state is evaluation at a residue**, for each modulus. -/
 theorem exists_residue (hτ : IsState τ) (hm : ∀ h k, τ (h * k) = τ h * τ k) {N : ℕ} (hN : 0 < N) :
@@ -149,14 +149,14 @@ theorem exists_residue (hτ : IsState τ) (hm : ∀ h k, τ (h * k) = τ h * τ 
     rw [← map_sum, ← hτ.one]
     congr 1
     ext x
-    rw [sum_apply]
+    rw [PerR.sum_apply]
     simp only [resInd_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true, one_apply]
   obtain ⟨z, -, hz⟩ := Finset.exists_ne_zero_of_sum_ne_zero (h1.trans_ne one_ne_zero)
   refine ⟨z, fun g => mul_right_cancel₀ hz ?_⟩
   rw [← hm, ← smul_eq_mul (g z), ← map_smul]
   congr 1
   ext x
-  rw [mul_apply, smul_apply, resInd_apply, ofResidue_apply]
+  rw [mul_apply, PerR.smul_apply, resInd_apply, ofResidue_apply]
   split_ifs with hx
   · rw [hx]
   · rw [mul_zero, mul_zero]
@@ -208,7 +208,7 @@ theorem extreme_of_map_mul (hβ : 1 < β) (hτ : IsUnitState τ) (hm : ∀ h k, 
       (fun h => absurd (Finset.mem_univ z) h), ← map_sum]
     congr 1
     ext x
-    rw [sum_apply]
+    rw [PerR.sum_apply]
     simp only [resInd_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true, one_apply]
   rw [hz, ofResidue_eq_sum, map_sum, Finset.sum_eq_single z]
   · rw [map_smul, h5, smul_eq_mul, mul_one]

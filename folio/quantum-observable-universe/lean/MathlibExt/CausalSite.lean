@@ -253,9 +253,9 @@ theorem isSheaf_iff : Presieve.IsSheaf (causalTopology α) P ↔ UniqueInitial P
       obtain ⟨c, hc, hu⟩ := hP S hS f hf
       refine ⟨c, ⟨?_, ?_⟩, fun d hd => hu d fun z g hz => ?_⟩
       · refine (hc (homOfLE (h.1 (.inl rfl))) (.inl le_rfl)).trans ?_
-        rw [hfx x (homOfLE (h.1 (.inl rfl))) (.inl le_rfl) le_rfl]; exact Functor.map_id_apply P a
+        rw [hfx x (homOfLE (h.1 (.inl rfl))) (.inl le_rfl) le_rfl]; first | exact Functor.map_id_apply P _ a | simp | exact congrFun (P.map_id _) a
       · refine (hc (homOfLE (h.1 (.inr rfl))) (.inr le_rfl)).trans ?_
-        rw [hfy y (homOfLE (h.1 (.inr rfl))) (.inr le_rfl) le_rfl]; exact Functor.map_id_apply P b
+        rw [hfy y (homOfLE (h.1 (.inr rfl))) (.inr le_rfl) le_rfl]; first | exact Functor.map_id_apply P _ b | simp | exact congrFun (P.map_id _) b
       · rcases hz with h' | h'
         · rw [hfx z g (.inl h') h', ← hd.1, res_res]; rfl
         · rw [hfy z g (.inr h') h', ← hd.2, res_res]; rfl
@@ -357,7 +357,7 @@ join-irreducible elements. -/
 noncomputable def sheafEquivPresheafPrimes [WellFoundedLT α] (A : Type w') [Category.{v} A]
     [Limits.HasLimitsOfSize.{u, u} A] :
     Sheaf (causalTopology α) A ≌ (Primes α)ᵒᵖ ⥤ A :=
-  (Functor.IsDenseSubsite.sheafEquiv (primesInclusion α) ⊥ (causalTopology α) A).symm.trans
+  (Functor.IsDenseSubsite.sheafEquiv (G := primesInclusion α) (J := ⊥) (K := causalTopology α) (A := A)).symm.trans
     (sheafBotEquivalence A)
 
 variable (α) in

@@ -28,7 +28,7 @@ namespace LatticeReduction
 
 /-- The inner product as a bilinear form. -/
 noncomputable abbrev ip (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
-    BilinForm ℝ E := bilinFormOfRealInner
+    BilinForm ℝ E := innerₗ E
 
 /-- The frames in the Siegel set with constants `t`, `u` whose lattice has squared covolume at
 most `Q`. -/
@@ -36,6 +36,7 @@ def siegelFrames (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (t
     Set (Fin n → E) :=
   {b | LinearIndependent ℝ b ∧ IsSiegel (ip E) t u b ∧ ∏ i, sqLen (ip E) b i ≤ Q}
 
+set_option synthInstance.maxHeartbeats 400000 in
 /-- **A Siegel set of frames with bounded covolume is measurable and has finite volume**, for
 all constants. -/
 theorem volume_siegelFrames_lt_top (t u Q : ℝ) (n : ℕ) :

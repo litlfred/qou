@@ -1,6 +1,9 @@
 import MathlibExt.CategoryTheory.Monoidal.LinPresheafAlgebra
 import MathlibExt.CategoryTheory.Monoidal.SeparableAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Modules over an algebra that represents a presheaf
 

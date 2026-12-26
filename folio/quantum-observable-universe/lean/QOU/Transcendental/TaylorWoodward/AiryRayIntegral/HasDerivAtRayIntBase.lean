@@ -43,7 +43,7 @@ theorem hasDerivAt_rayInt_base (hb : (I * b ^ 3).re < 0) (z s : ℝ) :
       have := abs_sub_abs_le_abs_sub x s
       exact le_max_of_le_right (by linarith)
     have k2 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 2 le_rfl
-    have k0 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 0 (zero_le 2)
+    have k0 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 0 zero_le_two
     refine (norm_add_le _ _).trans ?_
     rw [norm_mul (z : ℂ), norm_real, Real.norm_eq_abs]
     nlinarith [mul_le_mul_of_nonneg_left k0 (abs_nonneg z)]

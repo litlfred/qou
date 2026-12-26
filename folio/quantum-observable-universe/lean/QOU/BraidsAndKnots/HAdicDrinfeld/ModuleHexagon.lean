@@ -648,9 +648,9 @@ variable (P : BraidData D)
 
 /-- The associativity of the h-adic Drinfeld category, from the plain one. -/
 theorem associator_of_plain (X Y Z : Plain D P.U) (φ ψ : End ((X ⊗ Y) ⊗ Z))
-    (ha : Hom.f φ = action3 X Y Z (P.c • leg12 D.t))
-    (hb : Hom.f ψ = action3 X Y Z (P.c • leg23 D.t)) :
-    (show (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z from eval φ ψ P.Φ) ≫ (α_ X Y Z).hom =
+    (ha : Hom.f φ.asHom = action3 X Y Z (P.c • leg12 D.t))
+    (hb : Hom.f ψ.asHom = action3 X Y Z (P.c • leg23 D.t)) :
+    (show (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z from (eval φ ψ P.Φ).asHom) ≫ (α_ X Y Z).hom =
       (associator P.c P.hc P.U P.assoc.inv X Y Z).hom := by
   have key := eval_f (tensorObj (tensorObj X Y) Z) (action3 X Y Z).toRingHom _ _ _ _ ha hb P.Φ
   have e : (action3 X Y Z).toRingHom (eval (P.c • leg12 D.t) (P.c • leg23 D.t) P.Φ) =
@@ -659,10 +659,10 @@ theorem associator_of_plain (X Y Z : Plain D P.U) (φ ψ : End ((X ⊗ Y) ⊗ Z)
 
 /-- The braiding of the h-adic Drinfeld category, from the plain one. -/
 theorem braiding_of_plain (X Y : Plain D P.U) (φ : End (X ⊗ Y))
-    (ha : φ = P.c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) :
-    (show X ⊗ Y ⟶ X ⊗ Y from eval φ 0 P.E) ≫ (β_ X Y).hom = (braiding P.hc P.hE X Y).hom := by
-  have ha' : Hom.f φ = pairAction X Y (P.c • D.t) := by rw [ha, map_smul]; rfl
-  have hb : Hom.f (0 : End (X ⊗ Y)) = pairAction X Y 0 := (map_zero (pairAction X Y)).symm
+    (ha : φ.asHom = P.c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) :
+    (show X ⊗ Y ⟶ X ⊗ Y from (eval φ 0 P.E).asHom) ≫ (β_ X Y).hom = (braiding P.hc P.hE X Y).hom := by
+  have ha' : Hom.f φ.asHom = pairAction X Y (P.c • D.t) := by rw [ha, map_smul]; rfl
+  have hb : Hom.f (0 : End (X ⊗ Y)).asHom = pairAction X Y 0 := (map_zero (pairAction X Y)).symm
   have key := eval_f (tensorObj X Y) (pairAction X Y).toRingHom _ _ _ _ ha' hb P.E
   exact hom_ext (congrArg₂ (· ∘ₗ ·) (Plain.braiding_f P.U X Y) key)
 

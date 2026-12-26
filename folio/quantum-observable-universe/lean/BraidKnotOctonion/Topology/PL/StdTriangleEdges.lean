@@ -25,6 +25,12 @@ namespace MathlibExt.SphereChart
     (⟨1 + 1, hh⟩ : Fin ((stdTriangle h).n + 1)) = 2 := rfl
 @[local simp] private lemma stdTriangle_mk_last (h : ℝ) (hh : (stdTriangle h).n < (stdTriangle h).n + 1) :
     (⟨(stdTriangle h).n, hh⟩ : Fin ((stdTriangle h).n + 1)) = 2 := rfl
+@[local simp] private lemma stdTriangle_next_mk_two (h : ℝ) (hh : 2 < (stdTriangle h).n + 1) :
+    (stdTriangle h).next ⟨2, hh⟩ = 0 := rfl
+@[local simp] private lemma stdTriangle_next_mk_one (h : ℝ) (hh : 1 < (stdTriangle h).n + 1) :
+    (stdTriangle h).next ⟨1, hh⟩ = 2 := rfl
+@[local simp] private lemma stdTriangle_next_mk_zero (h : ℝ) (hh : 0 < (stdTriangle h).n + 1) :
+    (stdTriangle h).next ⟨0, hh⟩ = 1 := rfl
 private lemma stdTriangle_v (h : ℝ) :
     (stdTriangle h).v = ![![0, 0, h], ![1, 0, h], ![0, 1, h]] := rfl
 
@@ -42,7 +48,8 @@ theorem mem_carrier_stdTriangle (x : Fin 3 → ℝ) :
   · rintro ⟨i, hi⟩
     obtain ⟨t, h0, h1, h⟩ := mem_segment_coord hi
     have a0 := h 0; have a1 := h 1; have a2 := h 2
-    fin_cases i <;> simp [stdTriangle_v, Fin.reduceFinMk, Fin.reduceFinMk] at a0 a1 a2
+    have hi3 : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp [Fin.ext_iff] <;> decide
+    rcases hi3 with rfl | rfl | rfl <;> simp [stdTriangle_v] at a0 a1 a2
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inr (Or.inl (by linarith))⟩
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inr (Or.inr (by linarith))⟩
     · exact ⟨a2, ⟨by linarith, by linarith, by linarith⟩, Or.inl (by linarith)⟩

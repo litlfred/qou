@@ -2,6 +2,9 @@ import MathlibExt.QuantumSL2.KauffmanCrossing
 import MathlibExt.QuantumSL2.StrandPower
 import MathlibExt.QuantumSL2.TensorTower
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Maps between the strands of a braided category are planar
 

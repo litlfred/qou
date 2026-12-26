@@ -82,14 +82,6 @@ theorem exists_eq_add_of_mem_range [DecidableEq R] {f : End R M} {g : End R N} {
     | zero => simp
     | tmul m n => exact hm m n
     | add x y hx hy => rw [map_add]; exact P.add_mem hx hy
-  obtain ⟨x, rfl⟩ := hw
-  -- `P` avoids the eigenvalue `μ`, so it meets the `μ`-eigenspace only in `0`
-  have hle : P ≤ ⨆ c ∈ ({μ}ᶜ : Set R), k.eigenspace c := by
-    refine iSup_le fun c => iSup_le fun hc => ?_
-    refine le_trans ?_ (le_iSup₂ (f := fun c (_ : c ∈ ({μ}ᶜ : Set R)) => k.eigenspace c) c ?_)
-    · exact le_rfl
-    · obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 hc
-      exact fun h => hne a ha b hb h.symm
   haveI : IsDomain R := by
     have : NoZeroDivisors R := ⟨fun {a b} hab => by
       have h : a • (b • w) = 0 := by rw [← mul_smul, hab, zero_smul]
@@ -100,6 +92,14 @@ theorem exists_eq_add_of_mem_range [DecidableEq R] {f : End R M} {g : End R N} {
         · exact absurd h hw0⟩
     have : Nontrivial R := ⟨⟨0, 1, fun h => hw0 (by rw [← one_smul R w, ← h, zero_smul])⟩⟩
     exact NoZeroDivisors.to_isDomain R
+  obtain ⟨x, rfl⟩ := hw
+  -- `P` avoids the eigenvalue `μ`, so it meets the `μ`-eigenspace only in `0`
+  have hle : P ≤ ⨆ c ∈ ({μ}ᶜ : Set R), k.eigenspace c := by
+    refine iSup_le fun c => iSup_le fun hc => ?_
+    refine le_trans ?_ (le_iSup₂ (f := fun c (_ : c ∈ ({μ}ᶜ : Set R)) => k.eigenspace c) c ?_)
+    · exact le_rfl
+    · obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 hc
+      exact fun h => hne a ha b hb h.symm
   have hdis := (k.eigenspaces_iSupIndep.disjoint_biSup (x := μ) (y := ({μ}ᶜ : Set R))
     (fun h => h rfl))
   exact hw0 (Submodule.disjoint_def.1 hdis _ (mem_eigenspace_iff.2 hμ) (hle (hall x)))

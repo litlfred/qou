@@ -260,12 +260,12 @@ noncomputable def foxComplex : ShortComplex (Rep k (FreeGroup X)) where
   X₁ := translationRep k (FreeGroup X) X A
   X₂ := translationRep k (FreeGroup X) PUnit.{u + 1} A
   X₃ := A
-  f := ⟨ModuleCat.ofHom (foxD A), fun g => by
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun p a => ?_)
+  f := Rep.ofHom ⟨foxD A, fun g => by
+    refine Finsupp.lhom_ext fun p a => ?_
     change foxD A (tr A X g (single p a)) = tr A PUnit g (foxD A (single p a))
     rw [tr_single, foxD_single, foxD_single, map_sub, tr_single, tr_single, mul_assoc]⟩
-  g := ⟨ModuleCat.ofHom (foxE A), fun g => by
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun p a => ?_)
+  g := ConcreteCategory.ofHom (C := Rep k (FreeGroup X)) ⟨foxE A, fun g => by
+    refine Finsupp.lhom_ext fun p a => ?_
     change foxE A (tr A PUnit g (single p a)) = A.ρ g (foxE A (single p a))
     rw [tr_single, foxE_single, foxE_single, map_mul]; rfl⟩
   zero := by

@@ -130,6 +130,10 @@ private lemma hopfP_next_v1 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨1, by change 
 private lemma hopfP_next_v2 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩) = ![0, 0, 0] := by
   have : (hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
   rw [this]; rfl
+private lemma hopfP_next_vlast : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨(hopfP 𝕜).n, Nat.lt_succ_self _⟩) = ![0, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨(hopfP 𝕜).n, Nat.lt_succ_self _⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by
+    first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
 
 theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
@@ -145,7 +149,7 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp only [Polygon.edge, hopfP_next_v0, hopfP_next_v1, hopfP_next_v2] <;>
+      simp only [Polygon.edge, hopfP_next_v0, hopfP_next_v1, hopfP_next_v2, hopfP_next_vlast] <;>
       simp [hopfP] <;>
       (constructor
        · rintro ⟨h1, h2⟩

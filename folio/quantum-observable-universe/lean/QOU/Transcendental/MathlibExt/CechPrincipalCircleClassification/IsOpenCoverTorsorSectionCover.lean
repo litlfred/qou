@@ -6,6 +6,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechPrincipalCircleClassification`, step 4 of 9: `isOpenCover_torsorSectionCover`
 
@@ -68,9 +71,10 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           change (transition P s').ev j j' a b = x.c.ev (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')
           apply torsorQuot_eq P
           dsimp only [s']
-          rw [← Functor.map_comp_apply, ← Functor.map_comp_apply,
-            ← op_comp, ← op_comp]
+          erw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← Functor.map_comp,
+            ← Functor.map_comp, ← op_comp, ← op_comp]
           exact (contTorsor_transition x.adm x.c (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')).symm
+        show SheafTorsorIsoRel X G _ _
         first | exact sheafTorsorIsoRel_descent P h𝒱 s' | simpa [htr_eq, Function.comp_def] using sheafTorsorIsoRel_descent P h𝒱 s' | (convert sheafTorsorIsoRel_descent P h𝒱 s' using 2 <;> simp [htr_eq, Function.comp_def])
       | coh 𝒰 h𝒰 c₁ c₂ hrel =>
         obtain ⟨h, hh⟩ := hrel
@@ -94,6 +98,7 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           erw [hmul]
           rw [P.isMulAction.mul_smul, ← contTorsor_transition h𝒰 c₁ i j a b]
           exact rfl
+        show SheafTorsorIsoRel X G _ _
         simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒰 s')
   invFun := Quotient.lift
     (fun P => cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)

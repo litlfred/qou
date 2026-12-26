@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.HaarUnits.IsMulRightInvariantHaar
+import Mathlib.Topology.Algebra.Group.Units
 
 /-!
 # Haar measure on the units of a finite-dimensional algebra
@@ -33,6 +34,7 @@ theorem haar_inv (hd : ∀ g : Aˣ, |LinearMap.det (LinearMap.mulRight ℝ (g : 
   have : IsFiniteMeasureOnCompacts (haar μ) := isFiniteMeasureOnCompacts_haar
   have : IsOpenPosMeasure (haar μ) := isOpenPosMeasure_haar
   have : IsHaarMeasure (haar μ) := {}
+  have : MeasurableInv Aˣ := ⟨continuous_inv.measurable⟩
   have : IsFiniteMeasureOnCompacts (haar μ).inv := ⟨fun K hK => by
     rw [Measure.inv_apply]
     exact hK.inv.measure_lt_top⟩

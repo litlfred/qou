@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection.DEntryEq
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The derivative of `h ↦ g h k` on matrix entries
 

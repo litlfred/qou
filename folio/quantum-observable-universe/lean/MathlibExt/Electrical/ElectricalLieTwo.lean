@@ -2,6 +2,9 @@ import MathlibExt.Electrical.ElectricalLieTheorem
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.Tactic.FinCases
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Theorem 3.1 of Lam–Pylyavskyy needs `2` to be invertible
 
@@ -140,7 +143,7 @@ theorem isMiddle_iff_isUnit_two {m : ℕ} (hm : 3 ≤ m) :
   refine ⟨fun h => ?_, fun h2 => (isElectrical k m).isMiddle h2⟩
   by_contra hu
   have hI : Ideal.span {(2 : k)} ≠ ⊤ := fun h => hu (Ideal.span_singleton_eq_top.mp h)
-  haveI : Nontrivial (k ⧸ Ideal.span {(2 : k)}) := Ideal.Quotient.nontrivial hI
+  haveI : Nontrivial (k ⧸ Ideal.span {(2 : k)}) := Ideal.Quotient.nontrivial_iff.mpr hI
   haveI : Fact ((2 : k ⧸ Ideal.span {(2 : k)}) = 0) :=
     ⟨(Ideal.Quotient.eq_zero_iff_mem (a := (2 : k))).mpr (Ideal.mem_span_singleton_self 2)⟩
   let f := lift (R := k) (TwoLie.isElectrical_gen (k ⧸ Ideal.span {(2 : k)}) m)

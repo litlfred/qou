@@ -52,6 +52,7 @@ theorem termSum_eq_lc (F : MA (Σ i, L i) R) (Ψ : List (Σ i, L i) → MA (Σ i
     termSum F Ψ = Finsupp.linearCombination R (fun p => Ψ (FreeMonoid.toList p)) F.coeff := by
   rw [Finsupp.linearCombination_apply]; rfl
 
+set_option maxHeartbeats 800000 in
 /-- `termSum` of an element of `Aᵢ`, computed on the basis. -/
 theorem termSum_wordLin (i : I) (z : A i) (Ψ : List (Σ i, L i) → MA (Σ i, L i) R) :
     termSum (wordLin b i z) Ψ = (b i).constr R (fun o => Ψ (wordList i o)) z := by
@@ -77,7 +78,7 @@ theorem splayμ_same (i : I) (x y : L i) :
 
 variable {b} in
 theorem mem_support_wordLin {i : I} {z : A i} {p : FreeMonoid (Σ i, L i)}
-    (hp : p ∈ (wordLin b i z).support) :
+    (hp : p ∈ (wordLin b i z).coeff.support) :
     ∃ o, (b i).repr z o ≠ 0 ∧ FreeMonoid.toList p = wordList i o := by
   classical
   by_contra H

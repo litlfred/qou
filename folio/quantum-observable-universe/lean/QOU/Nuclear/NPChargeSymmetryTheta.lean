@@ -7,6 +7,9 @@ import Mathlib.Tactic.LinearCombination
 import QOU.MassTheory.TensorPowerCompression
 import QOU.Nuclear.NPChargeSymmetryThetaMonoid
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A2 finish (1): explicit 8×8 charge symmetry Θ = Δ·F·ρ on V^{⊗3}
 
