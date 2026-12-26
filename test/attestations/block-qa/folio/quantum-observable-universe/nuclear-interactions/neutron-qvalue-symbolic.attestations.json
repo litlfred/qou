@@ -335,6 +335,22 @@
         "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
         "evidence": "The new closed form h(q^4+1)/(2q(q^2+1)) * m_e/(q(q-1)(1-hbar_q^2)) equals the proof's Step 4 and the lean.ref conclusion |tr(Delta)| E0 * 2q(q^2+1)(2q-1) = m_e (q+1)(q^4+1) of QOU.ParticleInteractions.neutron_qvalue_symbolic (z(q^2+1)=q^3, 2t=1, q>1); the character sentences cite prop:deuteron-binding-dressing-proton-net, proved in NucleonCharacterChannels. Removed Form A text is no longer claimed.",
         "notes": "minor: numerical evaluation and comparison sections are unscored/comparison text outside the formal claim."
+      },
+      {
+        "field_hash": {
+          "md": "ee5182a5605a",
+          "ts": "29d5be297aaf",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "96d6b7993815f4bf74c41a02cdebf56281442090",
+        "evidence": "Re-read on 2026-12-26 after the sign of the flavour functional in the commentary changed with the quark label (down quark on K = q). The change does not touch the statement or the proof. The narrative proof (typed crossings, difference Delta, Markov trace at z = q^3/(q^2+1), scale E_0) and the closed form m_e (q+1)(q^4+1) / (2q (q^2+1)(2q-1)) agree with QOU.ParticleInteractions.neutron_qvalue_symbolic, which states the same value multiplied by its denominator and takes the trace values as hypotheses. The changed sign agrees with decayFunctional: (q - 1/q) tr / [2]^3. Checked by the author of the edit, not by a second reviewer."
       }
     ],
     "proof-rater-strategy-clarity": [

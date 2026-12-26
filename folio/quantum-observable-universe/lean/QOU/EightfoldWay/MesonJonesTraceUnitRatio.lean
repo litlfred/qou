@@ -81,7 +81,8 @@ theorem two_zpow_ne_twelve (c : ℤ) : (2 : ℚ) ^ c ≠ 12 ∧ (2 : ℚ) ^ c �
     · rw [zpow_neg, zpow_natCast] at h
       have hpos : (0 : ℚ) < 2 ^ n := by positivity
       have h1 : (1 : ℚ) = 12 * 2 ^ n := by
-        field_simp at h
+        have e := mul_inv_cancel₀ hpos.ne'
+        rw [h] at e
         linarith
       have hq : (((2 ^ 0 : ℕ)) : ℚ) = ((12 * 2 ^ n : ℕ) : ℚ) := by push_cast; exact h1
       exact two_pow_ne_twelve_mul 0 n (Nat.cast_injective hq)
@@ -102,8 +103,7 @@ theorem trace_reading_ne_p34 (k : ℕ) (a b : ℤ) (ε₁ ε₂ : ℚ) (h₁ : �
   -- ε₁ 2^a = 12 ε₂ 2^b, so 2^(a-b) = ±12.
   have hb : (2 : ℚ) ^ b ≠ 0 := zpow_ne_zero b (by norm_num)
   have key : (2 : ℚ) ^ (a - b) = 12 * (ε₁ * ε₂) := by
-    rw [zpow_sub₀ (by norm_num : (2 : ℚ) ≠ 0)]
-    field_simp
+    rw [zpow_sub₀ (by norm_num : (2 : ℚ) ≠ 0), div_eq_iff hb]
     rcases h₁ with rfl | rfl <;> rcases h₂ with rfl | rfl <;> linarith
   obtain ⟨hp, hm⟩ := two_zpow_ne_twelve (a - b)
   rcases h₁ with rfl | rfl <;> rcases h₂ with rfl | rfl
@@ -125,14 +125,15 @@ theorem first_order_octet_realises_every_ratio {K : Type*} [Field K] [CharZero K
     refine ⟨1, 0, by norm_num, by ring, by ring⟩
   · have h1 : (1 : K) - P ≠ 0 := sub_ne_zero.mpr (Ne.symm hP)
     refine ⟨(8 * P - 2) / (4 * (1 - P)), 1, ?_, ?_, ?_⟩
-    · field_simp
-      ring_nf
-      norm_num
-      exact h1
-    · field_simp
-      ring
-    · field_simp
-      ring
+    · intro h
+      have e := mul_inv_cancel₀ h1
+      simp only [div_eq_mul_inv, mul_inv] at h
+      have h6 : (6 : K) = 0 := by linear_combination (1 - P) * h - (8 * P - 2) * e
+      norm_num at h6
+    · simp only [div_eq_mul_inv, mul_inv]
+      linear_combination (8 * P - 2) * mul_inv_cancel₀ h1
+    · simp only [div_eq_mul_inv, mul_inv]
+      linear_combination (8 * P - 2) * mul_inv_cancel₀ h1
 
 /-- Classical kaon/pion ratios of the branching functionals `dim` (`2/3`), `I(I+1)`
 (`3/8`) and `I(I+1) − Y²/4` (`1/4`), and their inverses: none is `12` or `1/12`, and no
