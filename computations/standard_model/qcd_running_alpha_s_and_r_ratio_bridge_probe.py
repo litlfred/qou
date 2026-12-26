@@ -382,7 +382,10 @@ def main() -> int:
 
     q0 = q_at(WORK_DPS)
     mz_mp = mp.mpf(ew_w["qou_zero_fit_inputs_85dps"]["M_Z_anchor_GeV"])
-    mw_mp = EXP_BOUNDARY["M_W_pdg_GeV"]
+    # Owner tap 2026-12-26 12:56Z ("Swap and cascade"): run to the paper's two-stage on-shell M_W
+    # (same witness as the M_Z anchor), not the PDG M_W.
+    mw_mp = mp.mpf(json.loads((_HERE / "weinberg-two-stage-chiral-threshold.witness.json").read_text())
+                   ["data"]["calibration_and_electroweak_scales"]["MW_qou_onshell_GeV_85dps"])
     mc_mp = mp.mpf(hq_w["pole_to_msbar_renormalon_hierarchy"]["charm_k7_F11"]["m_msbar_gev_85dps"])
     mb_mp = mp.mpf(hq_w["pole_to_msbar_renormalon_hierarchy"]["bottom_k7"]["m_msbar_gev_85dps"])
     mt_ms_mp = mp.mpf(hq_w["pole_to_msbar_renormalon_hierarchy"]["top"]["m_msbar_gev_85dps"])

@@ -13,11 +13,6 @@ import Mathlib.Order.Interval.Finset.Nat
 
 LaTeX: `\label{prop:stable-atom-decidable}`
 
-**The statement of `prop:stable-atom-decidable` is `stable_atom_decidable` at the end of this
-file**, for the LP form of `def:stable-atom` (2026-12-25: `G(q) x(K, q) ≥ 0` on the normal-form
-basis). The `StabilityDatum` part below decides the older reading of `def:stable-atom` (primitive
-operators, confinement level, integrality) and is kept as library material.
-
 The data of an atom-word `K` at a fixed parameter `q`, as the narrative proof uses them:
 
 * `nf : σ → R` — the coefficients of the Hecke normal form `T_w = Σ_v a_v T_v` in the standard
@@ -350,122 +345,185 @@ def exampleKnot : AtomWord :=
 
 end Computed
 
-/-! ## The LP form of `def:stable-atom` (2026-12-25): `G(q) x(K, q) ≥ 0`
+/-! ## The LP form of `def:stable-atom`: a finite sign check on `G(q) x(K, q)`
 
-Since 2026-12-25 `def:stable-atom` reads: `K` is stable at `q` iff every coordinate of
-`G(q) x(K, q)` is `≥ 0`, where `x(K, q)` are the coordinates of `T_K` in the normal-form basis
-`{T_w}` and `G(q)` is the Markov-trace Gram matrix of that basis. Both are indexed by the same
-finite set `σ` (`S_{n(K)}`); there is no change of basis, no confinement level and no integrality
-clause. `LPDatum` carries exactly these data, `LPStable` is the predicate, `decideLPStable` is the
-finite check (one Gram–vector product and `|σ|` sign tests) and `decideLPStable_iff` is its
-correctness. `lpOfWord` wires in step 1 (the computable Hecke normal form of a braid word) and
-`lpOfWord_congr` shows the verdict depends only on the element of `H_{n+1}(q)`.
-`stable_atom_decidable` collects these: it is the statement of `prop:stable-atom-decidable`.
-Only `[CommRing R] [LinearOrder R]` is used (the order decides `0 ≤ ·`); no floor. -/
+`def:stable-atom` (restated for the LP definition): `K` is stable at `q` iff
+`G(q) x(K, q) ≥ 0` coordinatewise, where `x(K, q)` is the coordinate vector of `T_K` in the
+normal-form basis `{T_w}` and `G(q)` is the Markov-trace Gram matrix of that basis. The data are
+the two finite arrays; the check needs only a decidable order on `R`. -/
 
-/-- The data of `def:stable-atom` (LP form) for an atom word at a fixed `q`: the normal-form
-    coordinates `x(K, q)` and the Markov-trace Gram matrix `G(q)`, both on the basis `σ`. -/
-structure LPDatum (R : Type u) (σ : Type w) where
-  /-- The atom-word. -/
-  knot : AtomWord
-  /-- The parameter `q`. -/
-  q : R
-  /-- The coordinates `x_w` of `T_K` in the normal-form basis `{T_w}`. -/
-  nf : σ → R
-  /-- The Gram matrix `G_{vw} = tr_M(T_v T_w)`. -/
-  gram : σ → σ → R
-
-namespace LPDatum
+section LPForm
 
 variable {R : Type u} [CommRing R] [LinearOrder R] {σ : Type w} [Fintype σ]
-variable (D : LPDatum R σ)
 
-/-- The coordinate `v` of `G(q) x(K, q)`: `Σ_w G_{vw} x_w`. -/
-def gramAction (v : σ) : R := ∑ w, D.gram v w * D.nf w
+/-- `x` is LP-stable for the Gram matrix `G`: every coordinate of `G x` is nonnegative. -/
+def StableLP (G : σ → σ → R) (x : σ → R) : Prop := ∀ v, 0 ≤ ∑ w, G v w * x w
 
-/-- **Stability at `q`** (`def:stable-atom`, LP form): `G(q) x(K, q) ≥ 0` coordinatewise. -/
-def LPStable : Prop := ∀ v, 0 ≤ D.gramAction v
+instance (G : σ → σ → R) (x : σ → R) : Decidable (StableLP G x) := by
+  unfold StableLP; infer_instance
 
-/-- **The decision procedure**: compute the `|σ|` coordinates of `G(q) x(K, q)` and test each
-    sign with the order of `R`. -/
-def decideLPStable : Bool := decide (∀ v, 0 ≤ D.gramAction v)
+/-- The finite check: compute the coordinates of `G x` and test each for `0 ≤`. -/
+def decideStableLP (G : σ → σ → R) (x : σ → R) : Bool :=
+  decide (StableLP G x)
 
-/-- **Correctness of the check**: `decideLPStable` returns `true` exactly on the stable data. -/
-theorem decideLPStable_iff : D.decideLPStable = true ↔ D.LPStable := by
-  unfold decideLPStable LPStable
-  exact decide_eq_true_iff
+theorem decideStableLP_iff (G : σ → σ → R) (x : σ → R) :
+    decideStableLP G x = true ↔ StableLP G x := by
+  simp [decideStableLP]
 
-/-- Stability in the LP form is decidable, constructively, by `decideLPStable`. -/
-instance decidablePredLPStable : DecidablePred (LPStable (R := R) (σ := σ)) :=
-  fun D => decidable_of_iff _ D.decideLPStable_iff
-
-end LPDatum
+end LPForm
 
 section LPFromWord
 
 open QOU.Core.HeckeNormalForm QOU.Core.HeckeNormalFormBasis
 
-variable {R : Type u} [CommRing R]
+variable {R : Type u} [CommRing R] [LinearOrder R]
 
-/-- The LP datum of the braid word `l` in `H_{n+1}(q)`: its coordinates are the computable Hecke
-    normal form with `h = q - qi`; the Gram matrix is supplied. -/
-def lpOfWord (knot : AtomWord) (q qi : R) {n : ℕ} (l : List (Fin n))
-    (gram : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) :
-    LPDatum R (Equiv.Perm (Fin (n + 1))) :=
-  { knot := knot, q := q, nf := nf (q - qi) l, gram := gram }
+/-- The verdict for the braid word `l` in `H_{n+1}(q)`: the coordinates are the computable Hecke
+    normal form, the Gram matrix `G` of the normal-form basis is supplied. -/
+def decideStableLPWord (q qi : R) {n : ℕ} (l : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) : Bool :=
+  decideStableLP G (nf (q - qi) l)
 
-/-- The coordinates of `lpOfWord` are those of the element `σ_{i₁} ⋯ σ_{i_k}` of `H_{n+1}(q)`
-    in the standard basis. -/
-theorem lpOfWord_nf (knot : AtomWord) (q qi : R) {n : ℕ} (l : List (Fin n))
-    (gram : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) :
-    (lpOfWord knot q qi l gram).nf = ev q qi n (word q qi n l) :=
-  (ev_word q qi n l).symm
+/-- **`prop:stable-atom-decidable`, LP form.** The finite check on the word returns `true` exactly
+    when the element `σ_{i₁} ⋯ σ_{i_k}` of `H_{n+1}(q)`, read in the standard basis, satisfies
+    `G x ≥ 0`. -/
+theorem decideStableLPWord_iff (q qi : R) {n : ℕ} (l : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) :
+    decideStableLPWord q qi l G = true ↔ StableLP G (ev q qi n (word q qi n l)) := by
+  rw [decideStableLPWord, decideStableLP_iff, ev_word]
 
-/-- Two braid words equal in `H_{n+1}(q)` give the same LP datum. -/
-theorem lpOfWord_congr (knot : AtomWord) (q qi : R) {n : ℕ} (l₁ l₂ : List (Fin n))
-    (gram : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R)
+/-- Words equal in `H_{n+1}(q)` get the same verdict: the check is a function of the element. -/
+theorem decideStableLPWord_congr (q qi : R) {n : ℕ} (l₁ l₂ : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R)
     (h : word q qi n l₁ = word q qi n l₂) :
-    lpOfWord knot q qi l₁ gram = lpOfWord knot q qi l₂ gram := by
-  simp only [lpOfWord, (nf_eq_iff q qi n l₁ l₂).1 h]
+    decideStableLPWord q qi l₁ G = decideStableLPWord q qi l₂ G := by
+  simp only [decideStableLPWord, (nf_eq_iff q qi n l₁ l₂).1 h]
 
 end LPFromWord
 
-/-- **`prop:stable-atom-decidable`** (LP form of `def:stable-atom`). Over a linearly ordered
-    commutative ring: (1) for any normal-form coordinates and Gram matrix on a finite basis, the
-    finite check `decideLPStable` returns `true` exactly when `G(q) x(K, q) ≥ 0`; (2) for a braid
-    word, the coordinates used are the Hecke normal form, which is the coordinate vector of the
-    element of `H_{n+1}(q)`, so the verdict depends only on that element. -/
-theorem stable_atom_decidable {R : Type u} [CommRing R] [LinearOrder R] :
-    (∀ {σ : Type w} [Fintype σ] (D : LPDatum R σ), D.decideLPStable = true ↔ D.LPStable) ∧
-    ∀ (knot : AtomWord) (q qi : R) {n : ℕ} (l₁ l₂ : List (Fin n))
-      (gram : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R),
-      (lpOfWord knot q qi l₁ gram).nf =
-          QOU.Core.HeckeNormalFormBasis.ev q qi n (QOU.Core.HeckeNormalFormBasis.word q qi n l₁) ∧
-        (QOU.Core.HeckeNormalFormBasis.word q qi n l₁ =
-            QOU.Core.HeckeNormalFormBasis.word q qi n l₂ →
-          (lpOfWord knot q qi l₁ gram).decideLPStable =
-            (lpOfWord knot q qi l₂ gram).decideLPStable) :=
-  ⟨fun D => D.decideLPStable_iff, fun knot q qi _ l₁ l₂ gram =>
-    ⟨lpOfWord_nf knot q qi l₁ gram, fun h => by rw [lpOfWord_congr knot q qi l₁ l₂ gram h]⟩⟩
-
-/-- An LP datum over `ℤ` on a two-element basis, to show the check runs: `x = (1, 1)`,
-    `G = ((1, 0), (-1, 2))`, `G x = (1, 1) ≥ 0`. -/
-def exampleLP : LPDatum ℤ (Fin 2) where
-  knot := exampleKnot
-  q := 1
-  nf := ![1, 1]
-  gram := ![![1, 0], ![-1, 2]]
-
+-- Non-vacuity of the check (a toy Gram matrix on two coordinates, not the Markov Gram matrix).
 /-- info: true -/
 #guard_msgs in
-#eval exampleLP.decideLPStable
-
-/-- The same coordinates with `G = ((1, 0), (-3, 2))`: `G x = (1, -1)`, unstable. -/
-def exampleLPUnstable : LPDatum ℤ (Fin 2) :=
-  { exampleLP with gram := ![![1, 0], ![-3, 2]] }
+#eval decideStableLP (R := ℚ) (fun v w : Fin 2 => if v = w then 1 else 0) ![1, 2]
 
 /-- info: false -/
 #guard_msgs in
-#eval exampleLPUnstable.decideLPStable
+#eval decideStableLP (R := ℚ) (fun v w : Fin 2 => if v = w then 1 else -1) ![1, 2]
+
+/-! ## The LP check with the known Gram matrix
+
+The Gram matrix is not free data. In the primitive basis it is the convention-D Markov Gram
+matrix `gram3` / `gram4` (`HeckeWedderburnData`), diagonal with the Ocneanu weights
+`w_λ(2, z_D)`. Here `G` is that matrix and `x` the computed primitive coordinates of the word,
+so the LP check takes only the word. -/
+
+section LPKnownGram
+
+open QOU.Core.HeckeWedderburnData
+
+/-- The LP check on a word of `H_3(2)`, with the computed convention-D Gram matrix. -/
+def decideStableLP3 (l : List (Fin 2)) : Bool :=
+  decideStableLP gram3 (datum3 exampleKnot l).coeff
+
+/-- The LP check on a word of `H_4(2)`, with the computed convention-D Gram matrix. -/
+def decideStableLP4 (l : List (Fin 3)) : Bool :=
+  decideStableLP gram4 (datum4 exampleKnot l).coeff
+
+/-- Because the Gram matrix is diagonal, the check reads `w_λ · x_{(λ,T)} ≥ 0` on every
+    primitive operator. -/
+theorem decideStableLP3_iff (l : List (Fin 2)) :
+    decideStableLP3 l = true ↔
+      ∀ p : Prim3, 0 ≤ ocneanuQ 2 (zD 2) (shapes3 p.1) * (datum3 exampleKnot l).coeff p := by
+  simp [decideStableLP3, decideStableLP_iff, StableLP, gram3]
+
+theorem decideStableLP4_iff (l : List (Fin 3)) :
+    decideStableLP4 l = true ↔
+      ∀ p : Prim4, 0 ≤ ocneanuQ 2 (zD 2) (shapes4 p.1) * (datum4 exampleKnot l).coeff p := by
+  simp [decideStableLP4, decideStableLP_iff, StableLP, gram4]
+
+end LPKnownGram
+
+-- `σ₀σ₁σ₀` in `H_3(2)`: the weights are `17/25, 4/25, 0` on `(3), (2,1), (1,1,1)`. The
+-- `(1,1,1)` coordinate is killed by its zero weight (`w111`), but a `(2,1)` coordinate is
+-- also negative and its weight is positive, so the word still fails.
+/-- info: false -/
+#guard_msgs in
+#eval decideStableLP3 [0, 1, 0]
+
+/-- info: true -/
+#guard_msgs in
+#eval decideStableLP3 []
+
+/-! ## The Gram matrix in the standard basis
+
+`G_vw = tr_M(T_v T_w) = Σ_{(λ,T)} w_λ · (ρ_λ(T_v T_w))_{T,T}`, computed from the seminormal
+representations: `T_v T_w` is the word `redWord v ++ redWord w`, and its diagonal entry on the
+tableau `T` is `genWord … (vec T) T`. With this `G`, the LP check reads the Hecke normal-form
+coordinates of the word directly. -/
+
+section LPStandardGram
+
+open QOU.Core.HeckeWedderburnData QOU.Core.HeckeNormalForm QOU.Core.HeckeNormalFormBasis
+open QOU.BraidKnot.SeminormalGeneral (ratData vec)
+
+/-- The Markov Gram matrix of `H_3(2)` in the standard basis `{T_v}`, convention D. -/
+def gramT3 (v w : Equiv.Perm (Fin 3)) : ℚ :=
+  ∑ p : Prim3, ocneanuQ 2 (zD 2) (shapes3 p.1) *
+    genWord ratData (shapes3 p.1) 2 (redWord 2 3 v ++ redWord 2 3 w) (vec ℚ p.2) p.2
+
+/-- The Markov Gram matrix of `H_4(2)` in the standard basis `{T_v}`, convention D. -/
+def gramT4 (v w : Equiv.Perm (Fin 4)) : ℚ :=
+  ∑ p : Prim4, ocneanuQ 2 (zD 2) (shapes4 p.1) *
+    genWord ratData (shapes4 p.1) 3 (redWord 3 6 v ++ redWord 3 6 w) (vec ℚ p.2) p.2
+
+/-- The LP check on a word of `H_3(2)`: the Markov Gram matrix against the normal form. -/
+def decideStableLPT3 (l : List (Fin 2)) : Bool :=
+  decideStableLPWord ratData.q ratData.qi l gramT3
+
+/-- The LP check on a word of `H_4(2)`. -/
+def decideStableLPT4 (l : List (Fin 3)) : Bool :=
+  decideStableLPWord ratData.q ratData.qi l gramT4
+
+theorem decideStableLPT3_iff (l : List (Fin 2)) :
+    decideStableLPT3 l = true ↔
+      StableLP gramT3 (ev ratData.q ratData.qi 2 (word ratData.q ratData.qi 2 l)) :=
+  decideStableLPWord_iff _ _ l _
+
+theorem decideStableLPT4_iff (l : List (Fin 3)) :
+    decideStableLPT4 l = true ↔
+      StableLP gramT4 (ev ratData.q ratData.qi 3 (word ratData.q ratData.qi 3 l)) :=
+  decideStableLPWord_iff _ _ l _
+
+end LPStandardGram
+
+/-! ### What the standard-basis check sees
+
+At `q = 2` every entry of the Markov Gram matrix is positive, and a positive braid word has
+non-negative normal-form coordinates (`h = q − q⁻¹ > 0`, and `T_s T_v` is `T_{sv}` or
+`h T_v + T_{sv}`). So `G x ≥ 0` holds for every positive word: in the standard basis the LP
+check does not separate positive braids. The checks below show it on `H_3(2)` and `H_4(2)`;
+the primitive-basis check `decideStableLP3`, which weighs each Wedderburn block separately,
+does separate them (`σ₀σ₁σ₀` fails there). -/
+
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ v w : Equiv.Perm (Fin 3), 0 < gramT3 v w)
+
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ v w : Equiv.Perm (Fin 4), 0 < gramT4 v w)
+
+-- Every positive word of length 4 in `H_3(2)` has non-negative normal-form coordinates.
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ l : Fin 4 → Fin 2, ∀ v : Equiv.Perm (Fin 3),
+  0 ≤ QOU.Core.HeckeNormalForm.nf (R := ℚ)
+    (QOU.BraidKnot.SeminormalGeneral.ratData.q - QOU.BraidKnot.SeminormalGeneral.ratData.qi)
+    (List.ofFn l) v)
+
+-- `σ₀σ₁σ₀` passes the standard-basis check and fails the primitive-basis one.
+/-- info: (true, false) -/
+#guard_msgs in
+#eval (decideStableLPT3 [0, 1, 0], decideStableLP3 [0, 1, 0])
 
 end QOU.BraidKnot.StableAtomDecidable

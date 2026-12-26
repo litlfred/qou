@@ -796,6 +796,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "freedman1994" },
 
   // ── Birman 1974 ───────────────────────────────────────────────
+  { id: "bellingeri2004" },
   { id: "birman1974" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
@@ -1658,6 +1659,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "townsend1951" },
 
   { id: "saffman1992" },
+  { id: "temam1977" },
 
   { id: "crow1970" },
 
@@ -3012,6 +3014,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "antusch-drees-kersten-lindner-ratz2001" },
   { id: "weinberg1977-quark-masses" },
   { id: "gasser-leutwyler1982" },
+  { id: "weinberg1967-sum-rules" },
+  { id: "kawarabayashi-suzuki1966" },
+  { id: "riazuddin-fayyazuddin1966" },
+  { id: "golterman-peris2000" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
@@ -4805,6 +4811,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel2020-nedm" },
   { id: "ayres2021-n2edm" },
   { id: "takenaka2020-superk" },
+  { id: "aoki2017-proton-decay" },
   { id: "mescia-smith2007" },
   { id: "aker2022-katrin" },
   { id: "adhikari2021-prex2" },
@@ -4815,6 +4822,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schur1911" },
   { id: "atlas1985" },
   { id: "ree1958" },
+  { id: "atiyah1971" },
+  { id: "johnson1980" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

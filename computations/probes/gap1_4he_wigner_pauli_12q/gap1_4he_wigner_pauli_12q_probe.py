@@ -33,6 +33,7 @@ for _p in (
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from mpmath.libmp import mpf_add, mpf_div, mpf_mul, mpf_sub, mpf_sum  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
@@ -560,16 +561,21 @@ class GeneralSparseHoefsmit:
             self.inv_gen_rows.append(inv_rows_k)
 
     def apply_gen(self, k: int, vec: list[mp.mpf], inverse: bool = False) -> list[mp.mpf]:
+        # Raw libmp kernels with the context rounding: bit-identical to `acc += val * vj`
+        # (see the speed note above `matvec_dense`).
         rows = self.inv_gen_rows[k] if inverse else self.gen_rows[k]
-        zero = mp.mpf(0)
-        out = [zero] * self.dim
+        prec, rnd = mp.mp._prec_rounding
+        zero = _MPF_ZERO
+        make = mp.mp.make_mpf
+        vec_raw = [x._mpf_ for x in vec]
+        out = [None] * self.dim
         for i, entries in enumerate(rows):
             acc = zero
             for j, val in entries:
-                vj = vec[j]
+                vj = vec_raw[j]
                 if vj != zero:
-                    acc += val * vj
-            out[i] = acc
+                    acc = mpf_add(acc, mpf_mul(val._mpf_, vj, prec, rnd), prec, rnd)
+            out[i] = make(acc)
         return out
 
     def apply_word(self, word: list[tuple[int, bool]], vec: list[mp.mpf]) -> list[mp.mpf]:
@@ -594,24 +600,34 @@ class GeneralSparseHoefsmit:
         """Compute L_k @ mat @ R_k in O(dim^2) exploiting symmetry and <=2 nonzeros/row."""
         rows_l = self.inv_gen_rows[k] if left_inv else self.gen_rows[k]
         rows_r = self.inv_gen_rows[k] if right_inv else self.gen_rows[k]
-        zero = mp.mpf(0)
+        # Raw libmp kernels; exact-zero entries of `mat` are skipped, since adding the
+        # exact zero product leaves the accumulator unchanged.  Bit-identical to the
+        # operator form (see the speed note above `matvec_dense`).
+        prec, rnd = mp.mp._prec_rounding
+        zero = _MPF_ZERO
+        make = mp.mp.make_mpf
         dim = self.dim
+        mat_sp = [[(j, x._mpf_) for j, x in enumerate(row) if x._mpf_ != zero] for row in mat]
         tmp = [[zero] * dim for _ in range(dim)]
         for i, entries_l in enumerate(rows_l):
             row_out = tmp[i]
             for p_idx, vl in entries_l:
-                mp_row = mat[p_idx]
-                for j in range(dim):
-                    row_out[j] += vl * mp_row[j]
-        out = [[zero] * dim for _ in range(dim)]
+                vl_raw = vl._mpf_
+                for j, mj in mat_sp[p_idx]:
+                    row_out[j] = mpf_add(row_out[j], mpf_mul(vl_raw, mj, prec, rnd), prec, rnd)
+        rows_r_raw = [[(m_idx, vr._mpf_) for m_idx, vr in entries_r] for entries_r in rows_r]
+        out = []
         for i in range(dim):
             ti = tmp[i]
-            oi = out[i]
-            for j, entries_r in enumerate(rows_r):
+            oi = []
+            for entries_r in rows_r_raw:
                 acc = zero
                 for m_idx, vr in entries_r:
-                    acc += ti[m_idx] * vr
-                oi[j] = acc
+                    tm = ti[m_idx]
+                    if tm != zero:
+                        acc = mpf_add(acc, mpf_mul(tm, vr, prec, rnd), prec, rnd)
+                oi.append(make(acc))
+            out.append(oi)
         return out
 
     def verify_relations_max_residual(self) -> mp.mpf:
@@ -672,24 +688,111 @@ def w4_legacy_buggy_word(a_idx: int, b_idx: int) -> list[tuple[int, bool]]:
 
 def pauli_proj_from_col_mat(mat_col: list[list[mp.mpf]], h: mp.mpf) -> list[list[mp.mpf]]:
     """Compute M_{ij} = X_{ij} (X - h I)_{ji} = -Pi_D (X (x) Y) Pi_D from Lean's
-    `hecke_conjugate_duality_and_pauli_invariance`."""
+    `hecke_conjugate_duality_and_pauli_invariance`.
+
+    Raw libmp kernels; an exact-zero X_{ij} gives the exact zero product without a
+    multiplication.  Bit-identical to the operator form (speed note above `matvec_dense`)."""
+    prec, rnd = mp.mp._prec_rounding
+    make = mp.mp.make_mpf
+    zero = mp.mpf(0)
+    fz = zero._mpf_
+    h_raw = h._mpf_
     dim = len(mat_col)
-    out = [[mp.mpf(0)] * dim for _ in range(dim)]
+    raw = [[x._mpf_ for x in row] for row in mat_col]
+    out = []
     for i in range(dim):
-        xi = mat_col[i]
-        oi = out[i]
+        xi = raw[i]
+        oi = [zero] * dim
         for j in range(dim):
-            x_inv_ji = mat_col[j][i] - (h if i == j else mp.mpf(0))
-            oi[j] = xi[j] * x_inv_ji
+            xij = xi[j]
+            if xij == fz:
+                continue
+            x_inv_ji = raw[j][i]
+            if i == j:
+                x_inv_ji = mpf_sub(x_inv_ji, h_raw, prec, rnd)
+            oi[j] = make(mpf_mul(xij, x_inv_ji, prec, rnd))
+        out.append(oi)
     return out
 
 
+# ---------------------------------------------------------------------------
+# Dense linear algebra at WORK_DPS.
+#
+# Speed note (2026-12-26): the helpers below call mpmath's own libmp kernels
+# (`mpf_mul`, `mpf_add`, `mpf_sub`, `mpf_div`, `mpf_sum`) on the raw `_mpf_`
+# tuples, with the context precision and rounding mode, which is exactly what
+# the `mpf` operators and `mp.fsum` do internally.  Matrix-vector products skip
+# exact-zero matrix entries: a zero product contributes nothing to `mpf_sum`,
+# which drops exact zeros.  Every result is therefore bit-for-bit the one the
+# plain operator form gave; only the Python object overhead is removed.
+# ---------------------------------------------------------------------------
+_MPF_ZERO = mp.mpf(0)._mpf_
+
+
+def _raw(vec: list[mp.mpf]) -> list[tuple]:
+    return [x._mpf_ for x in vec]
+
+
+def _wrap(raw: list[tuple]) -> list[mp.mpf]:
+    make = mp.mp.make_mpf
+    return [make(t) for t in raw]
+
+
+def _sparse_rows(mat: list[list[mp.mpf]]) -> list[list[tuple[int, tuple]]]:
+    """Nonzero entries of each row, as raw libmp tuples."""
+    zero = _MPF_ZERO
+    out = []
+    for row in mat:
+        out.append([(j, x._mpf_) for j, x in enumerate(row) if x._mpf_ != zero])
+    return out
+
+
+def _matvec_raw(sp_rows: list[list[tuple[int, tuple]]], vec_raw: list[tuple]) -> list[tuple]:
+    prec, rnd = mp.mp._prec_rounding
+    mul = mpf_mul
+    return [mpf_sum([mul(a, vec_raw[j], prec, rnd) for j, a in row], prec, rnd) for row in sp_rows]
+
+
+def _dot_raw(u_raw: list[tuple], v_raw: list[tuple]) -> tuple:
+    prec, rnd = mp.mp._prec_rounding
+    mul = mpf_mul
+    return mpf_sum([mul(a, b, prec, rnd) for a, b in zip(u_raw, v_raw)], prec, rnd)
+
+
+def _sub_scaled_raw(w_raw: list[tuple], coef: tuple, v_raw: list[tuple]) -> None:
+    """In place: w[i] -= coef * v[i], rounded as the mpf operators round."""
+    prec, rnd = mp.mp._prec_rounding
+    mul, sub = mpf_mul, mpf_sub
+    for i in range(len(w_raw)):
+        w_raw[i] = sub(w_raw[i], mul(coef, v_raw[i], prec, rnd), prec, rnd)
+
+
 def matvec_dense(mat: list[list[mp.mpf]], vec: list[mp.mpf]) -> list[mp.mpf]:
-    return [mp.fsum(row[j] * vec[j] for j in range(len(vec))) for row in mat]
+    return _wrap(_matvec_raw(_sparse_rows(mat), _raw(vec)))
 
 
 def dot_mp(u: list[mp.mpf], v: list[mp.mpf]) -> mp.mpf:
-    return mp.fsum(u[i] * v[i] for i in range(len(u)))
+    return mp.mp.make_mpf(_dot_raw(_raw(u), _raw(v)))
+
+
+def _sub_scaled_matrix_add_diag(dst: list[list[mp.mpf]], coef: mp.mpf, src: list[list[mp.mpf]], d: mp.mpf) -> None:
+    """In place, row by row: dst[i][j] -= coef * src[i][j] for all j, then dst[i][i] += coef * d.
+
+    Same operations in the same per-entry order as the plain loops, with raw libmp kernels;
+    an exact-zero src entry is skipped because subtracting the exact zero product leaves
+    dst unchanged.  Bit-identical (speed note above `matvec_dense`)."""
+    prec, rnd = mp.mp._prec_rounding
+    make = mp.mp.make_mpf
+    fz = _MPF_ZERO
+    c = coef._mpf_
+    cd = mpf_mul(c, d._mpf_, prec, rnd)
+    for i, row in enumerate(src):
+        di = dst[i]
+        for j, x in enumerate(row):
+            xr = x._mpf_
+            if xr != fz:
+                di[j] = make(mpf_sub(di[j]._mpf_, mpf_mul(c, xr, prec, rnd), prec, rnd))
+        di[i] = make(mpf_add(di[i]._mpf_, cd, prec, rnd))
 
 
 def cg_solve_spd(
@@ -697,29 +800,74 @@ def cg_solve_spd(
 ) -> tuple[list[mp.mpf], mp.mpf]:
     n = len(rhs)
     zero = mp.mpf(0)
-    x = [zero] * n
-    r = list(rhs)
+    prec, rnd = mp.mp._prec_rounding
+    mul, add, sub, div = mpf_mul, mpf_add, mpf_sub, mpf_div
+    make = mp.mp.make_mpf
+    sp_rows = _sparse_rows(mat)
+    x = [_MPF_ZERO] * n
+    r = _raw(rhs)
     p = list(r)
-    rs_old = dot_mp(r, r)
-    if rs_old == zero:
-        return x, zero
+    rs_old = _dot_raw(r, r)
+    if rs_old == _MPF_ZERO:
+        return [zero] * n, zero
     for _ in range(max_iter):
-        ap = matvec_dense(mat, p)
-        pap = dot_mp(p, ap)
-        alpha = rs_old / pap
+        ap = _matvec_raw(sp_rows, p)
+        pap = _dot_raw(p, ap)
+        alpha = div(rs_old, pap, prec, rnd)
         for i in range(n):
-            x[i] += alpha * p[i]
-            r[i] -= alpha * ap[i]
-        rs_new = dot_mp(r, r)
-        if mp.sqrt(rs_new) < tol:
+            x[i] = add(x[i], mul(alpha, p[i], prec, rnd), prec, rnd)
+            r[i] = sub(r[i], mul(alpha, ap[i], prec, rnd), prec, rnd)
+        rs_new = _dot_raw(r, r)
+        if mp.sqrt(make(rs_new)) < tol:
             break
-        beta = rs_new / rs_old
+        beta = div(rs_new, rs_old, prec, rnd)
         for i in range(n):
-            p[i] = r[i] + beta * p[i]
+            p[i] = add(r[i], mul(beta, p[i], prec, rnd), prec, rnd)
         rs_old = rs_new
-    ax = matvec_dense(mat, x)
+    x_mp = _wrap(x)
+    ax = _wrap(_matvec_raw(sp_rows, x))
     inf_res = max(abs(ax[i] - rhs[i]) for i in range(n))
-    return x, inf_res
+    return x_mp, inf_res
+
+
+def _tridiag_null_vector(diag: list[mp.mpf], off: list[mp.mpf], lam: mp.mpf) -> list[mp.mpf]:
+    """Unit eigenvector of the symmetric tridiagonal matrix (diag, off) for its eigenvalue lam,
+    by three steps of inverse iteration on T - lam I (Gaussian elimination, partial pivoting)."""
+    k = len(diag)
+    tiny = mp.mpf(2) ** (-(mp.mp.prec + 32))
+    x = [mp.mpf(1)] * k
+    for _ in range(3):
+        # Banded LU with row swaps: rows hold (sub, diag, super, super2) after pivoting.
+        a = [mp.mpf(0)] + [off[i - 1] for i in range(1, k)]  # sub-diagonal a[i] = T[i, i-1]
+        b = [diag[i] - lam for i in range(k)]
+        c = [off[i] for i in range(k - 1)] + [mp.mpf(0)]  # super-diagonal c[i] = T[i, i+1]
+        c2 = [mp.mpf(0)] * k
+        rhs = list(x)
+        for i in range(k - 1):
+            if abs(a[i + 1]) > abs(b[i]):
+                b[i], a[i + 1] = a[i + 1], b[i]
+                c[i], b[i + 1] = b[i + 1], c[i]
+                c2[i], c[i + 1] = c[i + 1], c2[i]
+                rhs[i], rhs[i + 1] = rhs[i + 1], rhs[i]
+            if b[i] == 0:
+                b[i] = tiny
+            f = a[i + 1] / b[i]
+            b[i + 1] -= f * c[i]
+            c[i + 1] -= f * c2[i]
+            rhs[i + 1] -= f * rhs[i]
+        if b[k - 1] == 0:
+            b[k - 1] = tiny
+        sol = [mp.mpf(0)] * k
+        for i in range(k - 1, -1, -1):
+            acc = rhs[i]
+            if i + 1 < k:
+                acc -= c[i] * sol[i + 1]
+            if i + 2 < k:
+                acc -= c2[i] * sol[i + 2]
+            sol[i] = acc / b[i]
+        nrm = mp.sqrt(mp.fsum(v * v for v in sol))
+        x = [v / nrm for v in sol]
+    return x
 
 
 def lowest_eigenpair_sym(
@@ -736,39 +884,38 @@ def lowest_eigenpair_sym(
         res = max(abs(mv[i] - lam * vec[i]) for i in range(n))
         return lam, vec, res
 
+    prec, rnd = mp.mp._prec_rounding
+    make = mp.mp.make_mpf
+    sp_rows = _sparse_rows(mat)
     zero = mp.mpf(0)
     v0 = [mp.mpf(1) / mp.mpf(1000 * (i + 3)) for i in range(n)]
     v0[start_idx] = mp.mpf(1)
     nrm0 = mp.sqrt(dot_mp(v0, v0))
     v0 = [x / nrm0 for x in v0]
 
-    basis: list[list[mp.mpf]] = [v0]
+    basis: list[list[tuple]] = [_raw(v0)]
     m_steps = min(220, n)
     alphas: list[mp.mpf] = []
     betas: list[mp.mpf] = []
+    tiny = mp.mpf("1e-72")
 
     for step in range(m_steps):
-        w = matvec_dense(mat, basis[step])
+        w = _matvec_raw(sp_rows, basis[step])
         if step > 0:
-            b_prev = betas[step - 1]
-            prev_vec = basis[step - 1]
-            for i in range(n):
-                w[i] -= b_prev * prev_vec[i]
-        a_cur = dot_mp(basis[step], w)
-        alphas.append(a_cur)
-        for i in range(n):
-            w[i] -= a_cur * basis[step][i]
+            _sub_scaled_raw(w, betas[step - 1]._mpf_, basis[step - 1])
+        a_cur = _dot_raw(basis[step], w)
+        alphas.append(make(a_cur))
+        _sub_scaled_raw(w, a_cur, basis[step])
         for _ in range(2):
             for qv in basis:
-                ov = dot_mp(qv, w)
-                for i in range(n):
-                    w[i] -= ov * qv[i]
-        b_next = mp.sqrt(dot_mp(w, w))
-        if b_next < mp.mpf("1e-72"):
+                _sub_scaled_raw(w, _dot_raw(qv, w), qv)
+        b_next = mp.sqrt(make(_dot_raw(w, w)))
+        if b_next < tiny:
             break
         if step + 1 < m_steps:
             betas.append(b_next)
-            basis.append([x / b_next for x in w])
+            b_raw = b_next._mpf_
+            basis.append([mpf_div(x, b_raw, prec, rnd) for x in w])
 
     k_dim = len(alphas)
     tri = mp.matrix(k_dim, k_dim)
@@ -777,15 +924,33 @@ def lowest_eigenpair_sym(
         if i < len(betas) and i + 1 < k_dim:
             tri[i, i + 1] = betas[i]
             tri[i + 1, i] = betas[i]
-    t_evals, t_evecs = mp.eigsy(tri)
-    min_idx = min(range(k_dim), key=lambda idx: t_evals[idx])
-    lam = t_evals[min_idx]
-    vec = [zero] * n
+    # Lowest Ritz pair of the Lanczos tridiagonal T.  Eigenvalues by mpmath's implicit-QL
+    # `tridiag_eigen` straight on (alpha, beta) in O(k^2), then the eigenvector of the lowest
+    # one by inverse iteration with partial pivoting in O(k).  This replaces `mp.eigsy(tri)`,
+    # which first re-tridiagonalised the already tridiagonal T by dense Householder steps and
+    # accumulated every eigenvector, O(k^3): about 190 s per call at k = 220 and 80 dps, and
+    # most of the producer's run time.  Both routes agree to working precision; the witness
+    # serialises 50 digits.
+    from mpmath.matrices.eigen_symmetric import tridiag_eigen
+
+    d_ql = mp.matrix(k_dim, 1)
+    e_ql = mp.matrix(k_dim, 1)
+    for i in range(k_dim):
+        d_ql[i] = alphas[i]
+        if i < len(betas) and i + 1 < k_dim:
+            e_ql[i] = betas[i]
+    tridiag_eigen(mp.mp, d_ql, e_ql, False)
+    lam = min(d_ql[i] for i in range(k_dim))
+    t_vec = _tridiag_null_vector(alphas[:k_dim], betas[: k_dim - 1], lam)
+    t_evecs = {(s_idx, 0): t_vec[s_idx] for s_idx in range(k_dim)}
+    min_idx = 0
+    vec_raw = [_MPF_ZERO] * n
     for s_idx in range(k_dim):
-        coeff = t_evecs[s_idx, min_idx]
+        coeff = t_evecs[s_idx, min_idx]._mpf_
         bs = basis[s_idx]
         for i in range(n):
-            vec[i] += coeff * bs[i]
+            vec_raw[i] = mpf_add(vec_raw[i], mpf_mul(coeff, bs[i], prec, rnd), prec, rnd)
+    vec = _wrap(vec_raw)
     vn = mp.sqrt(dot_mp(vec, vec))
     vec = [x / vn for x in vec]
     mv = matvec_dense(mat, vec)
@@ -972,6 +1137,8 @@ def evaluate_models_and_duality(
                     max_pauli_rowsum_res = max(max_pauli_rowsum_res, abs(rsum - one))
                     # Symmetry residual check
                     for j in range(i + 1, dim):
+                        if not p_base[i][j] and not p_base[j][i]:
+                            continue  # abs(0 - 0) = 0 cannot raise the max
                         max_pauli_rowsum_res = max(
                             max_pauli_rowsum_res, abs(p_base[i][j] - p_base[j][i])
                         )
@@ -986,10 +1153,7 @@ def evaluate_models_and_duality(
                 # Let's check: -(1/2) * (+1 - 1/9) = -4/9 < 0! YES! M = -Pi_D (B_col (x) B_st) Pi_D ALREADY absorbed one minus sign,
                 # so -(1/2)(M - M_{fac,fac} I) = +(1/2) Pi_D (B_col (x) B_st + M_{fac,fac} I) Pi_D has diagonal -4/9 < 0 on |Psi_Pauli>!
                 d_pauli_base = p_base[fac][fac]
-                for i in range(dim):
-                    for j in range(dim):
-                        v_pauli_ka[i][j] -= half * p_base[i][j]
-                    v_pauli_ka[i][i] += half * d_pauli_base
+                _sub_scaled_matrix_add_diag(v_pauli_ka, half, p_base, d_pauli_base)
 
                 # Build all 9 quark pairs (s in {3a, 3a+1, 3a+2}, t in {3b, 3b+1, 3b+2}) via exact sparse conjugation:
                 # B_{s-1, t} = R_{s-1}^{-1} B_{s, t} R_{s-1}
@@ -1022,12 +1186,8 @@ def evaluate_models_and_duality(
                                     )
                         p_st = pauli_proj_from_col_mat(cur_mat, h)
                         d_st = p_st[fac][fac]
-                        for i in range(dim):
-                            for j in range(dim):
-                                v_pauli_all9_nc[i][j] -= inv_2nc * p_st[i][j]
-                                v_pauli_all9_avg[i][j] -= inv_2nc2 * p_st[i][j]
-                            v_pauli_all9_nc[i][i] += inv_2nc * d_st
-                            v_pauli_all9_avg[i][i] += inv_2nc2 * d_st
+                        _sub_scaled_matrix_add_diag(v_pauli_all9_nc, inv_2nc, p_st, d_st)
+                        _sub_scaled_matrix_add_diag(v_pauli_all9_avg, inv_2nc2, p_st, d_st)
 
         # At A = 2, run exact unprojected 25 x 25 full-tensor W_2(q_0) = S^{[2,2,2]} (x) S^{[3,3]} audit
         if a_nuc == 2:

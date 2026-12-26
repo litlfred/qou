@@ -10,7 +10,7 @@ export default remark({
   title: "The unit tangent bundle, flat bundles and theta characteristics of Bring's surface",
   interprets: "prop:complexified-cartan-modular-double-hitchin",
   uses: ["prop:complexified-cartan-modular-double-hitchin", "lem:brings-euler-characteristic"],
-  cites: ["verlinde1988", "riera-rodriguez-1992"],
+  cites: ["verlinde1988", "riera-rodriguez-1992", "atiyah1971", "johnson1980"],
   authorNotes: [
     {
       kind: "status",
