@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 import Mathlib.RingTheory.Bialgebra.Basic
 import MathlibExt.ColorBialgebra
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # The structure theorem of Milnor and Moore
 

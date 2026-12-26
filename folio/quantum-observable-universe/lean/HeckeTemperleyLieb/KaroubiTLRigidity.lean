@@ -329,9 +329,9 @@ variable {M : Type*} [AddCommGroup M] [Module K M] [Module A M] [Module Aᵐᵒ�
 noncomputable def lsmulComp (h : A →ₗ[K] M) : A →ₗ[K] A →ₗ[K] M :=
   LinearMap.mk₂ K (fun u v => u • h v)
     (fun u u' v => add_smul u u' (h v))
-    (fun c u v => by dsimp only; rw [smul_assoc])
-    (fun u v v' => by dsimp only; rw [map_add, smul_add])
-    (fun c u v => by dsimp only; rw [map_smul, smul_comm u c (h v)])
+    (fun c u v => by (try dsimp only); rw [smul_assoc])
+    (fun u v v' => by (try dsimp only); rw [map_add, smul_add])
+    (fun c u v => by (try dsimp only); rw [map_smul, smul_comm u c (h v)])
 
 /-- **`HH²(A, M) = 0` for every `A`-bimodule `M`**, when `A` has a separability family: every
 `K`-bilinear Hochschild 2-cocycle with values in `M` is the coboundary of `g(b) = ∑ xᵢ • f(yᵢ, b)`.

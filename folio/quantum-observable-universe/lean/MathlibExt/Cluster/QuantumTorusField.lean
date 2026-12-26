@@ -265,7 +265,7 @@ theorem mutate_injective {ω' : Λ →+ Λ →+ ℤ} {e : Λ} {M : ℤ} {u : ℤ
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ v ∈ f.support, 0 ≤ l v + N :=
     ⟨f.support.sup fun v => (l v).natAbs, fun v hv => by
       have := Finset.le_sup (f := fun v => (l v).natAbs) hv
-      dsimp only at this; omega⟩
+      (try dsimp only at this); omega⟩
   let c : ℕ → K := fun i => (((q ^ M) ^ (2 * ((i : ℤ) + -N) + 1) : Kˣ) : K)
   choose t t1 t2 t3 using fun v => repr_mul_factors (q := q) (ω := ω) hκ (h v) c (l v + N).toNat
   have e1 : ∀ v ∈ f.support, incl q ω (t v)

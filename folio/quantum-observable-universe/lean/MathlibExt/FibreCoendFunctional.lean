@@ -49,7 +49,6 @@ theorem FibreFunctor.ext_rTensor {X : C} {M : Type*} [AddCommGroup M] [Module R 
   have key : ∀ a : F.obj X ⊗[R] M,
       a = ∑ i, F.e X i ⊗ₜ[R] TensorProduct.lid R M ((F.e' X i).rTensor M a) := fun a => by
     induction a with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib, ← ha, ← hb]
     | tmul x m =>
       conv_lhs => rw [← F.sum_e X x]

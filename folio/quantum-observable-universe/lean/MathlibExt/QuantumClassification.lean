@@ -105,7 +105,7 @@ lemma dominant_of_generic {M : Type*} [AddCommGroup M] [Module K M]
     (mem_S (P_word hv _) (hne (ht lam + B + 1).toNat)))
   have h2 := ht_wtOf (lam := lam) hht (List.replicate (ht lam + B + 1).toNat i)
   rw [List.length_replicate] at h2
-  dsimp only at h1
+  (try dsimp only at h1)
   omega
 
 /-- A nonzero simple weight module is a highest-weight module with dominant highest weight. -/

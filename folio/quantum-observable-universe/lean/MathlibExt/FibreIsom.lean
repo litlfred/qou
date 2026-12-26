@@ -152,7 +152,6 @@ theorem mul_assoc' (a b c : Iso F G) : mul (mul a b) c = mul a (mul b c) := by
     refine dual_ext_mu fun u z => ?_
     obtain ⟨u, rfl⟩ := (F.mu X Y).surjective u
     induction u with
-    | zero => simp
     | add u v hu hv => simp only [map_add, TensorProduct.add_tmul, hu, hv]
     | tmul x y => simp [F.assoc, _root_.mul_assoc]
   exact LinearMap.congr_fun (LinearMap.congr_fun₂ h a b) c

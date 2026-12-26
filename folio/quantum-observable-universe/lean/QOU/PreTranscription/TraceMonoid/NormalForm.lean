@@ -21,7 +21,7 @@ open QOU.PreTranscription.T0TraceProjection
 
 universe u
 
-variable {E : Type u} {I : E → E → Prop} [DecidableEq E] [IsSymm E I] [IsIrrefl E I]
+variable {E : Type u} {I : E → E → Prop} [DecidableEq E] [Std.Symm I] [Std.Irrefl I]
 
 namespace Trace
 
@@ -44,7 +44,7 @@ theorem mem_pr_iff {s t a : E} (h : ¬ I s t) (ha : a = s ∨ a = t) (u : Trace 
   induction u using ind with
   | h l => exact (mem_pr h ha l).trans (mem_pr (irrefl_of I a) (.inl rfl) l).symm
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 theorem eq_or_eq_of_mem_pr {s t a : E} (h : ¬ I s t) {u : Trace I} (ha : a ∈ pr h u) :
     a = s ∨ a = t := by
   induction u using ind with
@@ -61,7 +61,7 @@ theorem not_occurs_one (a : E) : ¬ Occurs a (1 : Trace I) := List.not_mem_nil
 theorem occurs_mono {a : E} {u w : Trace I} (h : u ≤ w) (ha : Occurs a u) : Occurs a w := by
   obtain ⟨v, rfl⟩ := h; exact occurs_mul.2 (.inl ha)
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 theorem commute_letter {a b : E} (h : I a b) : Commute (mk [a] : Trace I) (mk [b]) := mk_swap h
 
 /-- Two commuting prefixes of `w` without a common letter have their product as a prefix. -/
@@ -119,7 +119,7 @@ theorem occurs_stepTrace {S : IndepSet I} {b : E} : Occurs b (stepTrace S) ↔ b
   obtain ⟨S, hS⟩ := S
   unfold stepTrace
   induction S using Finset.induction_on with
-  | empty => simpa using not_occurs_one b
+  | empty => simpa [Finset.noncommProd_empty] using not_occurs_one b
   | @insert a S ha ih =>
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ ha, occurs_mul, occurs_letter,
       ih (hS.mono (by simp)), Finset.mem_insert]
@@ -151,7 +151,7 @@ def IsFoata (L : List (IndepSet I)) : Prop :=
 /-- The trace of a list of steps. -/
 def foataTrace (L : List (IndepSet I)) : Trace I := (L.map stepTrace).prod
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 theorem foataTrace_cons (S : IndepSet I) (L : List (IndepSet I)) :
     foataTrace (S :: L) = stepTrace S * foataTrace L := by
   simp [foataTrace]
@@ -189,7 +189,7 @@ theorem letter_le_foata_iff {S : IndepSet I} {L : List (IndepSet I)} (h : IsFoat
     rw [foataTrace_cons]
     exact (letter_le_stepTrace ha).trans ⟨_, rfl⟩
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 theorem IsFoata.tail {S : IndepSet I} {L : List (IndepSet I)} (h : IsFoata (S :: L)) :
     IsFoata L :=
   ⟨fun R hR => h.1 R (List.mem_cons_of_mem _ hR), h.2.tail⟩

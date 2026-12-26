@@ -34,7 +34,6 @@ theorem isBaseChange_of_ker (hS : Function.Surjective (algebraMap R S)) {c : R} 
     (f : M →ₗ[R] N) (hf : Function.Surjective f) (hk : ∀ m, f m = 0 → ∃ m', m = c • m') : IsBaseChange S f := by
   have key : ∀ z : S ⊗[R] M, ∃ m : M, z = 1 ⊗ₜ[R] m := fun z => by
     induction z with
-    | zero => exact ⟨0, (tmul_zero _ _).symm⟩
     | tmul s m =>
       obtain ⟨r, rfl⟩ := hS s
       exact ⟨r • m, by rw [tmul_smul, smul_tmul', Algebra.smul_def, mul_one]⟩
@@ -96,7 +95,6 @@ theorem omegaLift_bijective : Function.Bijective (omegaLift hπ) := by
     simp only [g, Omega.add_apply, add_tmul, Finset.sum_add_distrib]
   refine Function.bijective_iff_has_inverse.2 ⟨g, fun z => ?_, fun h => omega_ext_of_isBaseChange hπ fun a => ?_⟩
   · induction z with
-    | zero => rw [map_zero]; simp [g]
     | tmul s f =>
       have : ∀ i, (omegaLift hπ (s ⊗ₜ f)) (π (e i)) ⊗ₜ[R] (show Omega R A from e' i) =
           s ⊗ₜ[R] (ev (e i) f • (show Omega R A from e' i)) := fun i => by
@@ -163,7 +161,6 @@ omit [Module.Finite R A] [Module.Projective R A] in
 theorem evl_omegaMapSq (a : A) (z : Omega R A ⊗[R] Omega R A) :
     evl (ev (π a)) (omegaMapSq hπ z) = omegaMap hπ (evl (ev a) z) := by
   induction z with
-  | zero => rw [map_zero, map_zero, map_zero]; exact (omega_ext_of_isBaseChange hπ fun a => by simp).symm
   | tmul f g => rw [omegaMapSq_tmul, evl_tmul, evl_tmul, ev_apply, ev_apply, omegaMap_apply, omegaMap_smul]
   | add z z' h h' => rw [map_add, map_add, map_add, omegaMap_add, h, h']
 
@@ -186,12 +183,10 @@ theorem omegaMap_rigid (r : Rigid R A (Omega R A)) (hr : ∀ (a : A) (f : Omega 
     { toFun := fun b => evl (ev b) z
       map_add' := fun b b' => by
         induction z with
-        | zero => simp
         | tmul f g => rw [evl_tmul, evl_tmul, evl_tmul, ev_apply, ev_apply, ev_apply, map_add, add_smul]
         | add z z' h h' => rw [map_add, map_add, map_add, h, h']; abel
       map_smul' := fun s b => by
         induction z with
-        | zero => simp
         | tmul f g => rw [evl_tmul, evl_tmul, ev_apply, ev_apply, map_smul, RingHom.id_apply, smul_assoc]
         | add z z' h h' => rw [map_add, map_add, h, h', RingHom.id_apply, smul_add] }
   have : F (omegaMapSq hπ (r.ρ f)) = F (r'.ρ (omegaMap hπ f)) := hπ.algHom_ext _ _ fun a => by
@@ -227,7 +222,6 @@ theorem exists_omega_fibre {R S A B : Type*} [CommRing R] [CommRing S] [Ring A] 
     fun r hr r' hr' f => omegaMap_rigid hp r hr r' hr' f⟩
   · obtain ⟨z, rfl⟩ := (omegaBaseChange hp).surjective g
     induction z with
-    | zero => exact ⟨0, by rw [map_zero, map_zero]⟩
     | tmul s f =>
       obtain ⟨r, rfl⟩ := hσ s
       exact ⟨r • f, omegaMap_smul hp r f⟩

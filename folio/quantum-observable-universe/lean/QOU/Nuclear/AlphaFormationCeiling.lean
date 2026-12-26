@@ -51,9 +51,9 @@ variable {R : Type*} [CommRing R] {ι σ : Type*} [Fintype ι] [DecidableEq ι] 
 
 omit [Fintype ι] in
 theorem coeff_part (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) (d : ι × σ →₀ ℕ) :
-    coeff d (part n f) = if shells d = n then coeff d f else 0 := by
+    (part n f).coeff d = if shells d = n then f.coeff d else 0 := by
   induction f using MvPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add, coeff_add, hp, hq, coeff_add]; split_ifs <;> simp
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, hp, hq, MvPolynomial.coeff_add]; split_ifs <;> simp
   | monomial e r =>
     rw [part_monomial]
     by_cases h : e = d
@@ -61,7 +61,7 @@ theorem coeff_part (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) (d : ι �
     · split_ifs <;> simp [coeff_monomial, h]
 
 theorem coeff_allowedPart (m : ι → ℕ) (N : ℕ) (f : MvPolynomial (ι × σ) R) (d : ι × σ →₀ ℕ) :
-    coeff d (allowedPart m N f) = if ⇑(shells d) ∈ allowed m N then coeff d f else 0 := by
+    (allowedPart m N f).coeff d = if ⇑(shells d) ∈ allowed m N then f.coeff d else 0 := by
   rw [allowedPart, AddMonoidHom.finset_sum_apply, coeff_sum]
   simp only [coeff_part]
   have h : ∀ n : ι → ℕ, shells d = Finsupp.equivFunOnFinite.symm n ↔ n = ⇑(shells d) := fun n =>
@@ -213,7 +213,7 @@ theorem form_sq_pow_mul (i j : ℕ) :
       simp
     rw [Derivation.leibniz_pow, this]; simp
   induction i with
-  | zero => simpa using form_dot_pow (R := R) (hi 1) j
+  | zero => simpa using form_dot_pow (R := R) (hi 1) j (σ := σ)
   | succ i ih =>
     have := form_dot_step (hi 0) i (sq (R := R) 1 ^ j) (sq 0 ^ i * sq 1 ^ j) hz
     change form (sq 0 ^ (i + 1) * sq 1 ^ j) (sq 0 ^ i * sq 1 ^ j * sq 0) = _ at this

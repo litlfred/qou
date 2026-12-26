@@ -242,7 +242,7 @@ theorem action_lie {m : ℕ} (hm : m ≤ 2 * N) (a : Fin N) (ha : 2 * (a : ℕ) 
           + X s(a, p) * C (delta k N a q - delta k N (a + 1) q)) := by
   have h1 := isQuadratic_quadDer.lie_next (isPath_actVec (k := k) hm)
     (i := ⟨2 * a, by omega⟩) (j := ⟨2 * a + 1, ha⟩) rfl
-  rw [← lie_skew, LieHom.map_neg, LieHom.map_lie, action_gen, action_gen]
+  rw [← lie_skew, map_neg, LieHom.map_lie, action_gen, action_gen]
   rw [signed, signed] at h1
   rw [h1, neg_neg, Derivation.neg_apply, polDer_X, actVec, actVec, if_pos (by simp only; omega),
     if_neg (by simp only; omega)]

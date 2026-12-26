@@ -1,6 +1,8 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.LieCasimir
 import Mathlib.LinearAlgebra.Lagrange
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # The enveloping algebra is spanned by powers, and its first Eulerian projection
 

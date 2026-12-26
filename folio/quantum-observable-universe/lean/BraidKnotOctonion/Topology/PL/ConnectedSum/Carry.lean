@@ -94,7 +94,7 @@ theorem EdgeSystem.deltaEquiv_of_straight {I : Type*} [Finite I] (s t : unitInte
 
 lemma isClosed_segment (a b : E) : IsClosed (segment ℝ a b) := by
   rw [← convexHull_pair]
-  exact ((finite_singleton b).insert a).isCompact_convexHull.isClosed
+  exact ((finite_singleton b).insert a).isCompact_convexHull (𝕜 := ℝ) |>.isClosed
 
 /-- **A class of arcs closed under affine motions**, in which every point moves along a line at
 constant speed. -/

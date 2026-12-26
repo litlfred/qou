@@ -320,7 +320,7 @@ theorem not_reduced_mem {L : List (Fin N)} (hL : ¬(permCoxeterSystem N).IsReduc
     rw [ψw_cons]
     have hi : (i : ℕ) + 1 < N + 1 := by omega
     by_cases hL' : (permCoxeterSystem N).IsReduced L
-    · obtain ⟨L', hred, hprod⟩ := (permCoxeterSystem N).exists_reduced_word'
+    · obtain ⟨L', hred, hprod⟩ := (permCoxeterSystem N).exists_isReduced
         ((permCoxeterSystem N).simple i * (permCoxeterSystem N).wordProd L)
       have h1 := (permCoxeterSystem N).length_simple_mul ((permCoxeterSystem N).wordProd L) i
       have h2 : (permCoxeterSystem N).length

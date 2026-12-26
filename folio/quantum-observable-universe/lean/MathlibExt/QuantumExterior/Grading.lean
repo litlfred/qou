@@ -24,15 +24,15 @@ theorem isQExt_deg (d : Fin m → G) : IsQExt q fun (i : Fin n) (j : Fin m) =>
     (AddMonoidAlgebra.single (d j) (gen q i j) : AddMonoidAlgebra (QExt q n m) G) := by
   have h := isQExt_gen (q := q) (n := n) (m := m)
   have sz : ∀ g : G, (AddMonoidAlgebra.single g 0 : AddMonoidAlgebra (QExt q n m) G) = 0 :=
-    fun g => Finsupp.single_zero g
+    fun g => AddMonoidAlgebra.single_zero g
   have sn : ∀ (g : G) (a : QExt q n m), (AddMonoidAlgebra.single g (-a) : AddMonoidAlgebra _ G)
-      = -AddMonoidAlgebra.single g a := fun g a => Finsupp.single_neg g a
+      = -AddMonoidAlgebra.single g a := fun g a => AddMonoidAlgebra.single_neg g a
   have sa : ∀ (g : G) (a b : QExt q n m), (AddMonoidAlgebra.single g (a + b) :
       AddMonoidAlgebra _ G) = AddMonoidAlgebra.single g a + AddMonoidAlgebra.single g b :=
-    fun g a b => Finsupp.single_add g a b
+    fun g a b => AddMonoidAlgebra.single_add g a b
   have ss : ∀ (r : R) (g : G) (a : QExt q n m), (AddMonoidAlgebra.single g (r • a) :
       AddMonoidAlgebra _ G) = r • AddMonoidAlgebra.single g a :=
-    fun r g a => (Finsupp.smul_single r g a).symm
+    fun r g a => (AddMonoidAlgebra.smul_single r g a).symm
   refine ⟨fun i j => ?_, fun j hil => ?_, fun i _ _ hjp => ?_, fun {i l j p} hil hjp => ?_,
     fun {i l j p} hil hjp => ?_⟩ <;> simp only [AddMonoidAlgebra.single_mul_single]
   · rw [h.sq, sz]
@@ -49,7 +49,7 @@ noncomputable def degHom (d : Fin m → G) : QExt q n m →ₐ[R] AddMonoidAlgeb
 noncomputable def part (q : Rˣ) (n : ℕ) (d : Fin m → G) (g : G) : Submodule R (QExt q n m) where
   carrier := {a | degHom d a = Finsupp.single g a}
   add_mem' ha hb := by
-    simp only [Set.mem_setOf_eq] at *; rw [map_add, ha, hb, Finsupp.single_add]
+    simp only [Set.mem_setOf_eq] at *; rw [map_add, ha, hb, AddMonoidAlgebra.single_add]
   zero_mem' := by simp
   smul_mem' r a ha := by
     simp only [Set.mem_setOf_eq] at *; rw [map_smul, ha, Finsupp.smul_single]

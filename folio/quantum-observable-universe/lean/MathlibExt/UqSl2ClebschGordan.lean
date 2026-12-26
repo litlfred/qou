@@ -135,7 +135,6 @@ lemma cd_ofCd (g : ℕ → ℕ → R) {i j : ℕ} (hi : i ≤ m) (hj : j ≤ n) 
 lemma ofCd_cd (x : (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R)) :
     ofCd R m n (fun i j => cd R m n i j x) = x := by
   induction x with
-  | zero => simp [ofCd]
   | add x y hx hy =>
     conv_rhs => rw [← hx, ← hy]
     simp only [ofCd, map_add, add_smul, Finset.sum_add_distrib]
@@ -167,7 +166,6 @@ lemma kV_coord (v : Fin (n + 1) → R) {i : ℕ} (hi : i ≤ n) :
 lemma cd_k {i j : ℕ} (hi : i ≤ m) (hj : j ≤ n) (x : (Fin (m + 1) → R) ⊗[R] (Fin (n + 1) → R)) :
     cd R m n i j ((VV q m n).k x) = qz q (m + n - 2 * (i + j)) * cd R m n i j x := by
   induction x with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]; ring
   | tmul v w =>
     change cd R m n i j (kV q 1 m v ⊗ₜ kV q 1 n w) = _
@@ -180,7 +178,6 @@ lemma cd_e {i j : ℕ} (hi : i ≤ m) (hj : j ≤ n) (x : (Fin (m + 1) → R) �
       qInt q (m - i) * qz q (n - 2 * j) * cd R m n (i + 1) j x +
         qInt q (n - j) * cd R m n i (j + 1) x := by
   induction x with
-  | zero => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]; ring
   | tmul v w =>
     change cd R m n i j (eV q 1 m v ⊗ₜ kV q 1 n w + v ⊗ₜ eV q 1 n w) = _

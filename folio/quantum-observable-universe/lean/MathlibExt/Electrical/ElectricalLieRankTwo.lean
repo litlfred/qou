@@ -7,6 +7,8 @@ import Mathlib.RingTheory.FiniteType
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Electrical Lie algebras of types `B₂` and `G₂` (Lam–Pylyavskyy, Lemmas 5.4 and 5.5)
 

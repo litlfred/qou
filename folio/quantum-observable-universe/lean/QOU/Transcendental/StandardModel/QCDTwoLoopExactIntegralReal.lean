@@ -92,7 +92,7 @@ theorem qcdTwoLoopExactPotential_integrated {r β₀ : ℝ} (hr : 0 < r) (u : �
   have hdiff : Differentiable ℝ (fun s => qcdTwoLoopPotential r (u s) - β₀ * s) :=
     fun t => (hd t).differentiableAt
   have hconst := is_const_of_deriv_eq_zero hdiff (fun t => (hd t).deriv) t₂ t₁
-  simp only at hconst
+  (try simp only at hconst)
   linarith
 
 /-- The integrated identity in terms of scales: with `t = ln μ² = 2 ln μ`,

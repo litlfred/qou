@@ -224,8 +224,8 @@ theorem part_sub (hp : (p : ZMod e) = i) (h1 : p < n) (hV : ∃ p', (p' = p ∨ 
     · ring
   have h3 : ∑ x ∈ Ico (p + 1) (n + e), f (x - e) = ∑ x ∈ Ico (p + 1 - (e : ℤ)) n, f x :=
     sum_nbij' (· - (e : ℤ)) (· + (e : ℤ)) (fun x hx => by
-        rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
-      (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
+        rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega))
+      (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega))
       (fun x _ => by ring) (fun x _ => by ring) (fun x _ => rfl)
   have h4 : ∑ x ∈ Ico (p + 1 - (e : ℤ)) n, f x =
       s p - s (p + 1) + ∑ x ∈ Ico (p + 1) n, f x := by
@@ -545,8 +545,8 @@ theorem Heights.sum_eq (H : Heights e M N s m n) (hl : ∀ x < m + 2 * e, s x = 
   have h1 : ∑ p ∈ Ico (m + e) (n - 1), (tG q M s m n i (p - e) : R) =
       ∑ p ∈ Ico m (n - 1 - e), tG q M s m n i p :=
     sum_nbij' (· - (e : ℤ)) (· + (e : ℤ)) (fun x hx => by
-        rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
-      (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
+        rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega))
+      (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by (try dsimp only); omega))
       (fun x _ => by ring) (fun x _ => by ring) (fun x _ => rfl)
   have h2 : ∑ p ∈ Ico m (m + e), (tG q M s m n i p : R) = 0 := sum_eq_zero fun p hp => by
     rw [mem_Ico] at hp

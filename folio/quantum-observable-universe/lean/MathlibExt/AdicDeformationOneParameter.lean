@@ -190,7 +190,7 @@ def Series (_ : Type w) (O : Type w) : Type w := PowerSeries O
 
 instance : CommRing (AtZero k O) := inferInstanceAs (CommRing O)
 
-instance : Algebra (PowerSeries k) (AtZero k O) :=
+noncomputable instance : Algebra (PowerSeries k) (AtZero k O) :=
   ((algebraMap k O).comp PowerSeries.constantCoeff).toAlgebra
 
 instance : Algebra k (AtZero k O) := inferInstanceAs (Algebra k O)

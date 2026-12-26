@@ -58,8 +58,8 @@ omit [CommRing R] [Module R A] in
 @[simp] theorem mul_snd (p q : CayleyDickson σ α) : (p * q).2 = σ p.1 * q.2 + q.1 * p.2 := rfl
 
 instance : NonUnitalNonAssocRing (CayleyDickson σ α) :=
-  { inferInstanceAs (AddCommGroup (CayleyDickson σ α)),
-    inferInstanceAs (Mul (CayleyDickson σ α)) with
+  { (inferInstance : AddCommGroup (CayleyDickson σ α)),
+    (inferInstance : Mul (CayleyDickson σ α)) with
     left_distrib := fun p q r => by
       ext
       · simp only [mul_fst, add_fst, add_snd, mul_add, add_mul, smul_add]; abel

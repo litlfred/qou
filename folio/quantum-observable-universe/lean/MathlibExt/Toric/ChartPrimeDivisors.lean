@@ -379,7 +379,7 @@ theorem eq_rayIdeal_or (hσ : IsCone u σ) (P : Ideal (chart k (dualCone u σ)))
 /-! ## Prime divisors that meet the torus -/
 
 /-- The prime of the chart that a Laurent polynomial cuts out on the torus. -/
-def torusIdeal (S : AddSubmonoid M) (p : AddMonoidAlgebra k M) : Ideal (chart k S) :=
+noncomputable def torusIdeal (S : AddSubmonoid M) (p : AddMonoidAlgebra k M) : Ideal (chart k S) :=
   (Ideal.span {p}).comap (chart k S).val
 
 omit [IsDomain k] [Module.Free ℤ M] in

@@ -1,5 +1,8 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.LieCasimir
 import Mathlib.Algebra.Lie.SkewAdjoint
+import Mathlib.Tactic.LinearCombination
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-!
 # The invariant tensor of the Lie algebra of a symmetric or alternating form

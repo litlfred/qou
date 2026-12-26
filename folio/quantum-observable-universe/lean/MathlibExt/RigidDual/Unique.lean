@@ -202,7 +202,6 @@ theorem Rigid.existsUnique_iso (h : IsDualizing R A W) (r : Rigid R A W) (r₀ :
   have hevl : ∀ (θ : Omega R A →ₗ[R] W) (v : W →ₗ[R] R) z,
       evl v (TensorProduct.map θ θ z) = θ (evl (v ∘ₗ θ) z) := fun θ v z => by
     induction z with
-    | zero => simp
     | tmul x y => simp
     | add z z' hz hz' => simp only [map_add, hz, hz']
   have hR : ∀ (y : A) f, φ (op y • f) = op y • φ f := fun y f => ext_dual (R := R) fun v => by

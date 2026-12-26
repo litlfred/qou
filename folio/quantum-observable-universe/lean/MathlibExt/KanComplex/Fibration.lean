@@ -49,7 +49,7 @@ theorem face_pt (x : X _⦋0⦌) (n i : ℕ) : face i (pt x (n + 1)) = pt x n :=
 def fibre (p : X ⟶ Y) (y : Y _⦋0⦌) : X.Subcomplex where
   obj Δ := {z | p.app Δ z = Y.map (SimplexCategory.const Δ.unop ⦋0⦌ 0).op y}
   map {Δ Δ'} g z hz := by
-    refine (congrFun (p.naturality g) z).trans ((congrArg (Y.map g) hz).trans ?_)
+    refine (ConcreteCategory.congr_hom (p.naturality g) z).trans ((congrArg (Y.map g) hz).trans ?_)
     change (Y.map _ ≫ Y.map _) y = _
     rw [← Y.map_comp]
     rfl

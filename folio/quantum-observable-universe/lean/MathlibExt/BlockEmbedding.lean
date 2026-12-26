@@ -49,7 +49,7 @@ theorem matUnit_mul_blockOut (i j : ℕ) (c : R) : matUnit i j c * blockOut R e 
     rfl
 
 theorem blockOut_mul_blockIn : blockOut R e he * blockIn R e = 1 := LinearMap.ext fun v =>
-  Finsupp.ext fun i => Finsupp.mapDomain_apply he v i
+  Finsupp.ext fun i => by erw [Module.End.mul_apply]; exact Finsupp.mapDomain_apply_of_injective he v i
 
 theorem blockOut_mul_blockIn_of_disjoint {e' : ℕ → ℕ} (h : ∀ i j, e i ≠ e' j) :
     blockOut R e he * blockIn R e' = 0 := LinearMap.ext fun v =>

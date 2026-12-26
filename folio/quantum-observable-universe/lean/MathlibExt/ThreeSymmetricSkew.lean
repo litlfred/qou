@@ -1,6 +1,8 @@
 import MathlibExt.ThreeSymmetric
 import Mathlib.Algebra.Star.Module
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Real forms of the inner 3-symmetric Lie algebras
 

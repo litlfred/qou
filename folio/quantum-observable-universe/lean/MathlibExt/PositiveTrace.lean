@@ -3,6 +3,8 @@ import MathlibExt.LieCohomology.TraceFrameVanishing
 import MathlibExt.OrthonormalExpansion
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # The Cartan decomposition of an algebra with involution and a positive trace
 
