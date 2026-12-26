@@ -526,6 +526,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.Refine
 import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.Sheets
 import BraidKnotOctonion.Topology.PL.Seifert.Shelling
+import BraidKnotOctonion.Topology.PL.Seifert.AnnulusSurface
 import BraidKnotOctonion.Topology.PL.Seifert.Surface
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceCount
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceDiagram
@@ -555,9 +556,11 @@ import BraidKnotOctonion.Topology.PL.Skein.Thin
 import BraidKnotOctonion.Topology.PL.Skein.Tied
 import BraidKnotOctonion.Topology.PL.Skein.Triple
 import BraidKnotOctonion.Topology.PL.Skein.Unbend
+import BraidKnotOctonion.Topology.PL.ReverseComponents
 import BraidKnotOctonion.Topology.PL.StdTriangleEdges
 import BraidKnotOctonion.Topology.PL.StrandPolygon
 import BraidKnotOctonion.Topology.PL.TriangleParam
+import BraidKnotOctonion.Topology.PL.TwistedBand
 import BraidKnotOctonion.Topology.PL.Unknot
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.TransitionMomentCharacter
@@ -1815,6 +1818,7 @@ import QOU.BraidsAndKnots.GenBraid.BraidLink
 import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.GenBraid.ConjMoves
+import QOU.BraidsAndKnots.GenBraid.AnnulusLinks
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
