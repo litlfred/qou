@@ -506,8 +506,6 @@ def _short_status(cell: str) -> tuple[str, str]:
 _SIGMA_ROW_KEYS = {
     "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (Schwinger Form B, 4-topology)": "alpha_em_inv_form_b",
     "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop Bloch-$B_3$ Form C)": "alpha_em_inv_form_c_bloch_b3",
-    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ ($8\\times 8$ Seifert $\\kappa_{\\mathrm{Seifert}}$)": "alpha_em_inv_cs_seifert",
-    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (legacy Witten $2\\times 2$ CS)": "alpha_em_inv_cs",
     "Rydberg constant $R_\\infty h c$ (Schwinger Form B)": "rydberg_form_b_eV",
     "Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C)": "rydberg_form_c_eV",
     "$\\theta(\\mathrm{NH_3})$": "theta_nh3_deg",
@@ -3834,25 +3832,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: **canonical form**; two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
+            f"{_st('alpha_form_c')}: **canonical form**; two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!); **structural uncertainty** from the unproved two-loop slot ([`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md)): the four slots on record (C, slot 0, B1, B2) span `{_fmt_fixed(_m(_aas['arm_spread_ppb']), 2)} ppb` in $1/\\alpha$, `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_exp_codata']), 2)}` $\\sigma_{{\\mathrm{{exp}}}}$ and `{_fmt_fixed(_m(_aas['arm_spread_over_sigma_pred_recorded']), 1)}`$\\times$ the $\\sigma_{{\\mathrm{{pred}}}}$ shown, which covers the calibration inputs only ([witness](computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json)) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
             f"{_st('alpha_form_b')}: the rival zero-defect statement, Form C with nothing added at order $\\alpha^2$ (shown beside the canonical Form C), on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the bar-odd loop-sign postulate, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
-        ),
-        (
-            f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ ($8\\times 8$ Seifert $\\kappa_{{\\mathrm{{Seifert}}}}$) | `{_fmt_fixed(_m(alpha_seif['pred']), 9)}` | "
-            f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_seif_ppb, 2, signed=True)} ppb` | "
-            f"`{_fmt_ppq(alpha_seif_ppb / TEN_9)}` | `{_fmt_fixed(alpha_seif_pull, 1, signed=True)}σ` | "
-            f"{_st('alpha_seifert')}: homological $b_1(\\Sigma_4)=8$ Seifert pairing (`19.1x` closer than Witten $2\\times 2$) |"
-        ),
-        (
-            f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (legacy Witten $2\\times 2$ CS) | `{_fmt_fixed(_m(alpha_cs['pred']), 9)}` | "
-            f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_cs_ppb, 2, signed=True)} ppb` | "
-            f"`{_fmt_ppq(alpha_cs_ppb / TEN_9)}` | `{_fmt_fixed(alpha_cs_pull, 1, signed=True)}σ` | "
-            f"{_st('alpha_legacy_cs')}: legacy $2\\times 2$ Chern–Simons baseline (`-0.468 ppm` gap vs Form B) |"
         ),
         (
             f"| Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(ry_fc['pred']), 9)} eV` | "
@@ -5966,7 +5952,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(g8_wkb, 4)} eV` ($2G = {_fmt_fixed(_m(be8['two_G_WKB']), 3)}$, $T_{{1/2}} = {_fmt_sci(_m(be8['T_half_WKB_s']), 3)}\\;\\mathrm{{s}}$) | "
             f"`{_fmt_fixed(g8_exp, 2)} ± {_fmt_fixed(g8_unc, 2)} eV` (`81.9 ± 3.7 as`, NUBASE2020) | "
             f"`{_fmt_fixed(g8_dex, 3, signed=True)} dex` (`{_fmt_fixed(g8_rel * HUNDRED, 1, signed=True)}%`, `{_fmt_fixed(g8_pull, 1, signed=True)}σ`; $2\\alpha$ cluster ratio `{_fmt_fixed(g8_s_emp, 2)}x`) | "
-            f"{_st('be8_wkb_width')}, agreement {_ag('be8_wkb_width', g8_pull)}: Form-B $\\alpha_{{\\mathrm{{EM}}}}(q_0)$ & $r_0^{{\\mathrm{{FCC}}}}$, conditional on measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ and $S_{{\\alpha\\alpha}}=1$ |"
+            f"{_st('be8_wkb_width')}, agreement {_ag('be8_wkb_width', g8_pull)}: Form-C $\\alpha_{{\\mathrm{{EM}}}}(q_0)$ & $r_0^{{\\mathrm{{FCC}}}}$, conditional on measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ and $S_{{\\alpha\\alpha}}=1$ |"
         ),
     ]
     be8_ws = acdb["part3_be8_touching_dumbbell_and_resonance_width"]["channels"]["touching_2alpha_WS_spheres"]
@@ -6201,8 +6187,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("charge_Q", "$Q$", mpf(0)),
         ("alpha_form_b", "Form B $\\alpha_{\\mathrm{EM}}$", alpha_fb_pull),
         ("alpha_form_c", "Form C $\\alpha_{\\mathrm{EM}}$", alpha_fc_pull),
-        ("alpha_seifert", "Seifert $\\alpha_{\\mathrm{EM}}$", alpha_seif_pull),
-        ("alpha_legacy_cs", "CS $\\alpha_{\\mathrm{EM}}$", alpha_cs_pull),
         ("rydberg_form_b", "Form B $R_\\infty$", ry_fb_zcomb),
         ("rydberg_form_c", "Form C $R_\\infty$", ry_fc_zcomb),
         ("coulomb_3h_3he_watson_fcc", "${}^3\\mathrm{He}\\text{--}{}^3\\mathrm{H}$ Coulomb", wf_3he_cont_pull),
@@ -6278,11 +6262,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N); shell closures open |"
         ),
         (
-            f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`), diatomic $r_e$ (`2`) | `24` | "
+            f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`), diatomic $r_e$ (`2`) | `22` | "
             f"`0` ($Q$), `-0.365 ppb` (Form B) / `-0.024 ppb` (Form C), `+0.725 ppb` ($R_\\infty$) | `0.20%` (across non-exact) | "
             f"`0` ($Q$), `{_fmt_ppq(alpha_fc_ppb / TEN_9)}` (Form C), `{_fmt_ppq(alpha_fb_ppb / TEN_9)}` (Form B) | "
-            f"`{3 + mol_1s} / 22` ($Q$, Form C $\\alpha_{{\\mathrm{{EM}}}}$, Form C $R_\\infty$, $\\mathrm{{CH_4, CO_2}}$) | `{5 + mol_3s} / 22` (+ Form B $\\alpha_{{\\mathrm{{EM}}}} \\& R_\\infty$) | "
-            f"**Exact** $Q$; **cond. Form B** (`-2.38σ`, vertex-pair scalar $-h^2$ proved, $h = q - q^{{-1}}$), **cond. Form C** (`-0.16σ`), **Seifert CS** (`-24.5 ppb`), **$R_\\infty$** (`+0.725 ppb`) | "
+            f"`{3 + mol_1s} / 20` ($Q$, Form C $\\alpha_{{\\mathrm{{EM}}}}$, Form C $R_\\infty$, $\\mathrm{{CH_4, CO_2}}$) | `{5 + mol_3s} / 20` (+ Form B $\\alpha_{{\\mathrm{{EM}}}} \\& R_\\infty$) | "
+            f"**Exact** $Q$; **cond. Form B** (`-2.38σ`, vertex-pair scalar $-h^2$ proved, $h = q - q^{{-1}}$), **cond. Form C** (`-0.16σ`), **$R_\\infty$** (`+0.725 ppb`) | "
             f"$Q$ exact (`0 ppQ`); Form B `3.65e5 ppQ`, Form C `2.41e4 ppQ` | {_group(cat3_pairs)}; vertex-pair scalar $-h_A^2$ proved (`barOdd_eq`), its use as the loop factor ruled |"
         ),
         (

@@ -207,12 +207,12 @@
     "mb_msbar_twostage_sweedler_kH2_sigma": "1.0295716676164770581",
     "mirror_37_canted_rmf_coulomb_median_err_pct": "4.2326711305230659798",
     "mirror_37_wave2_arm3_coulomb_median_err_pct": "3.7262704364048124670",
-    "mk_over_mpi_err_pct": "5.1427927164660907907e-6",
-    "mk_over_mpi_err_ppb": "51.427927164660907907",
+    "mk_over_mpi_err_pct": "5.1427892507644278385e-6",
+    "mk_over_mpi_err_ppb": "51.427892507644278385",
     "mk_over_mpi_order2_em_jet_spread_ppb": "18.723640244654100000",
-    "mk_over_mpi_pred": "3.5371186208534976428",
-    "mk_over_mpi_pull": "0.0019506454398554086547",
-    "mk_over_mpi_rel_ppb": "51.427927164660907907",
+    "mk_over_mpi_pred": "3.5371186208533750568",
+    "mk_over_mpi_pull": "0.0019506441253254407071",
+    "mk_over_mpi_rel_ppb": "51.427892507644278385",
     "mu_3H_pion_mec_sachs_err_pct": "0.037682079362875845354",
     "mu_3H_pion_mec_sachs_nm": "2.9778399305995223249",
     "mu_3He_pion_mec_sachs_err_pct": "0.22399831231921413866",
@@ -388,7 +388,7 @@
       "dd_mirror_split_fcc": {
         "derivation_status": "conditional",
         "agreement": "discrepant",
-        "pull_sigma": "572566.8599"
+        "pull_sigma": "572566.8591"
       },
       "dd_mirror_split_watson_fcc": {
         "derivation_status": "conditional",

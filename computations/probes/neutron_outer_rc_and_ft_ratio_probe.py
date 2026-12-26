@@ -8,7 +8,7 @@ Companion of `QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.l
    Czarnecki-Marciano-Sirlin, PRD 100 (2019) 073008, arXiv:1907.06737, eq. (17):
    (alpha/2pi) g-bar = 0.015035. LITERATURE CHECK: reproduced with CODATA alpha and the recoil
    endpoint. That check uses measured inputs on purpose; it validates the implementation only.
-2. MODEL VALUE: the same average with the model's alpha (Form B, master atlas) and the
+2. MODEL VALUE: the same average with the model's alpha (Form C, master atlas) and the
    calibration-side masses the neutron-lifetime producer already uses. Conditional on
    `OuterRadiativeDressingClass` (no instance): the identification of the model's photon dressing
    of the electron line with Sirlin's function is the open content.
@@ -125,9 +125,9 @@ def main() -> int:
         source="Czarnecki-Marciano-Sirlin PRD 100 (2019) 073008, eq. (17)",
     )
 
-    # 2. Model value (model alpha from the master atlas, Form B).
+    # 2. Model value (model alpha from the master atlas, Form C since 2026-12-26).
     atlas = json.loads((_ROOT / "computations/master-atlas-80dps.witness.json").read_text())
-    alpha_inv_model = mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_b"]["pred"])
+    alpha_inv_model = mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"])
     alpha_model = one / alpha_inv_model
     d_out_model = alpha_model / two_pi * gb_lit
     wb.add_assertion(
@@ -189,7 +189,7 @@ def main() -> int:
             "gbar": fmt(gb_lit),
             "delta_out_codata_alpha": fmt(d_out_lit),
             "delta_out_cms2019_eq17": "0.015035",
-            "alpha_inv_model_form_b": fmt(alpha_inv_model),
+            "alpha_inv_model_form_c": fmt(alpha_inv_model),
             "delta_out_model": fmt(d_out_model),
             "status": "Conditional on OuterRadiativeDressingClass (no instance)",
         },
