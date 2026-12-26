@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-nontrace-clasp-candidates",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-nontrace-clasp-candidates",
+  "kind": "proposition",
+  "title": "Monodromy trace, determinant and dilatation of the meson clasp words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-meson-trace-reading-powers-of-two"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon-pion",
+    "sl2z",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.NonTraceMesonMassCandidates.dilatation_ratio_ne",
+  "text": "meson-nontrace-clasp-candidates.md",
+  "provenance": "authored"
+}

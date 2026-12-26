@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-pion-offset-fusion-rules",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pion-offset-fusion-rules",
+  "kind": "remark",
+  "title": "Pion-normalised fusion rules do not give the kaon-to-pion core",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon-pion",
+    "fusion",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PionOffsetFusionRules.rule_lowest_highest_ne",
+  "text": "pion-offset-fusion-rules.md",
+  "provenance": "authored"
+}

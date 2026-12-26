@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pion-typed-crossing-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pion-typed-crossing-traces",
+  "kind": "proposition",
+  "title": "Pion traces of the typed crossing words: mirror acts as bar, and the C-average",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "pion",
+    "typed-crossing",
+    "charge-conjugation"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PionTypedCrossing.tr_piMinus_eq_bar_piPlus",
+  "text": "pion-typed-crossing-traces.md",
+  "provenance": "authored"
+}

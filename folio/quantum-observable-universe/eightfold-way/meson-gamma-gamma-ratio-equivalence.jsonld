@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-gamma-gamma-ratio-equivalence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-gamma-gamma-ratio-equivalence",
+  "kind": "proposition",
+  "title": "On the γγ meson word the kaon-to-pion ratio is a condition on the strange scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-meson",
+    "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core",
+    "papers/quantum-observable-universe/blocks/prop-strange-down-ratio-no-word"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon-pion",
+    "quark-scales",
+    "equivalence"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonGammaGammaRatioEquivalence.pair_ratio_iff",
+  "text": "meson-gamma-gamma-ratio-equivalence.md",
+  "provenance": "authored"
+}
