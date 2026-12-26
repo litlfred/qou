@@ -86,7 +86,7 @@ argument for the chart, not a derivation of it: it does not show that the
 mass reads its Borel data on the integer lattice, nor that the density is
 constant.
 
-**Where the difference goes.** Neither choice discards the
+**Destination of the difference.** Neither choice discards the
 $\tfrac{1}{12}$; a change of variable only moves it. Exactly,
 
 $$
@@ -108,7 +108,7 @@ $\widehat\Phi(h) = e^{V/h}\,\Phi(h)$ with $h = \ln q$, those terms are:
 A full series gives the same $M$ in either variable. Only truncations
 differ.
 
-**What the carrier of record claims.** Keeping only
+**Content of the carrier of record.** Keeping only
 $\mathrm{Vol}(4_1)/\hbar_q^{2}$ claims that the expansion in $\hbar_q$
 truncates cleanly. In other words, the order-$\hbar_q^{0}$ terms of $M$
 must sum to almost zero. The comparison points constrain this claim:
@@ -147,7 +147,7 @@ $\hbar_q$. So this mass functional, with these two partition functions,
 does not supply the $\widehat{A}^{2}$ dressing. Other functionals and
 other choices of $Z$ are not excluded.
 
-**What remains to be derived.** The relation above is mathematics. That
+**Open derivations.** The relation above is mathematics. That
 $\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the right truncation is an open
 derivation, not a fact. It needs three things.
 

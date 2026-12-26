@@ -203,8 +203,9 @@ theorem boundedBelow_ord {A : Type*} [CommRing A] [Algebra A R] [Algebra A F]
   have he : D w = (algebraMap R F r)⁻¹ * (D (algebraMap R F a) + -(w * D (algebraMap R F r))) := by
     have := congrArg D hra
     rw [D.leibniz, smul_eq_mul, smul_eq_mul] at this
-    field_simp
-    linear_combination this
+    first
+      | linear_combination -((algebraMap R F) r)⁻¹ * this - D w * mul_inv_cancel₀ hr0
+      | linear_combination ((algebraMap R F) r)⁻¹ * this - D w * mul_inv_cancel₀ hr0
   have hinv : Ge v 0 (algebraMap R F r)⁻¹ := by
     right
     rw [(isNormVal_ord (K := F) v).inv hr0, ord_eq_zero_of_not_mem v hr, neg_zero]

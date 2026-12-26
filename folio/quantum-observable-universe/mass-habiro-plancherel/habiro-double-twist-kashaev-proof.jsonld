@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-habiro-double-twist-kashaev",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:habiro-double-twist-kashaev",
+  "kind": "proof",
+  "title": "Proof: Habiro elements of the double twist knots and their values at roots of $\\Phi_N$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-double-twist-kashaev",
+    "papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series",
+    "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value"
+  ],
+  "text": "habiro-double-twist-kashaev-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mescia-smith2007",
+  "type": "article-journal",
+  "title": "Improved estimates of rare K decay matrix-elements from Kl3 decays",
+  "author": [
+    {
+      "family": "Mescia",
+      "given": "Federico"
+    },
+    {
+      "family": "Smith",
+      "given": "Christopher"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "volume": "76",
+  "page": "034017",
+  "DOI": "10.1103/PhysRevD.76.034017",
+  "URL": "https://doi.org/10.1103/PhysRevD.76.034017"
+}
