@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoHalf
 import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
+import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 
 /-! Chain step of `QOU.Transcendental.MathlibExt.DilogReflection`: `LiTwo_eq_integral`. Statement and proof unchanged. -/
 

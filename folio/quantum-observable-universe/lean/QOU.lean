@@ -9280,7 +9280,9 @@ import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1BulkTendsto
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1OuterTendsto
 import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
 import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwoOneSub
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwoTerm
 import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLogMulLogOneSub
 import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtReflectionAux
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoEqIntegral
@@ -9290,7 +9292,9 @@ import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoHalf
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoReflectionDiffSymm
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoReflectionPrime
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
+import QOU.Transcendental.MathlibExt.DilogReflection.NormLiTwoTermLe
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsWithinLtOne
+import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoOneSubNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLogMulLogOneSubNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup

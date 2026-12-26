@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.TwoPowerCurveArea.Defs
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 
 /-! Step of `QOU.Transcendental.MathlibExt.TwoPowerCurveArea`: `hasDerivAt_eta`. -/
 
