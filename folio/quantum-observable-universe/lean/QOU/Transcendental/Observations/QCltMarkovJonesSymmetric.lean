@@ -5,25 +5,27 @@ import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LevelOneLawIffJ
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.QCltMarkovJonesSymmetric
+import QOU.Core.SpinChainSymmetric
 
 /-!
 # The spin-chain Markov trace at real `q > 0`: symmetric matrices and a positive trace
 
 `TLSpinChainMarkov.spinMarkovTower` is a Markov trace on the Temperley–Lieb tower at
-`δ = q + q⁻¹`, `ε = δ⁻¹`, built from the `U_q(sl₂)` spin chain on `(K²)^{⊗(n+1)}`. Over `ℝ` with
-`q > 0`, in the basis of spin configurations `τ : Fin (n+1) → Fin 2`:
+`δ = q + q⁻¹`, `ε = δ⁻¹`, built from the `U_q(sl₂)` spin chain on `(K²)^{⊗(n+1)}`. Everything
+that holds over a commutative ring is in `QOU.Core.SpinChainSymmetric`: the generators are
+symmetric in the basis of spin configurations `τ : Fin (n+1) → Fin 2`, so is the image of
+`S_n = Σ_i (e_i − δ⁻¹)`; the weighted trace `trS`; every Markov tower is `trS ∘ rep`; and a
+symmetric idempotent has a nonnegative weighted diagonal. This module specialises them to
+`ℝ` with `q > 0`:
 
-* `toMatrix'_Eq_transpose`: each generator `Eq q q⁻¹ i` has a **symmetric** matrix (its block on
-  `span(|01⟩, |10⟩)` at sites `i, i+1` is `[[q, −1], [−1, q⁻¹]]`), so `rep_S_transpose`: the
-  matrix `sMat` of `S_n = Σ_i (e_i − δ⁻¹)` is real symmetric.
-* `trM`: the weighted diagonal trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X_{ττ}`, `w(τ) = Π_t g(τ_t) > 0`
-  (`wt_pos`). `tau_eq_trM`: **every** `T : MarkovTower δ δ⁻¹` is `trM ∘ rep` (by `tau_ext`).
-* `exists_ann`: `sMat` is annihilated by `Π_{λ∈Λ}(X − λ)` for `Λ` its eigenvalues
-  (`exists_nodal_eq_zero`, from the spectral theorem).
+* `rep`, `trM`, `sMat`: the representation, the weighted trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X(τ, τ)`
+  and the operator of `S_n`, on `Spin n → ℝ`. `tau_eq_trM`, `mom_eq_trM`, `trM_one`.
+* `exists_ann`: `sMat` is annihilated by `Π_{λ∈Λ}(X − λ)` for `Λ` its eigenvalues, from the
+  spectral theorem for its real symmetric matrix (`exists_nodal_eq_zero`).
 * `specWeight_nonneg`: every spectral weight `trM(P_λ)` of `sMat` is `≥ 0`, since `P_λ` is a
-  symmetric idempotent and `Σ_τ w(τ) P_{ττ} = Σ_{τ,σ} w(τ) P_{τσ}² ≥ 0` (`diagWeight_nonneg`).
+  symmetric idempotent and the weights `w(τ)` are positive.
 
-This is the matrix side of Jones positivity for `δ ≥ 2`. The law it yields, and the
+This is the spin-chain side of Jones positivity for `δ ≥ 2`. The law it yields, and the
 Berry–Esseen bound, are in `QCltMarkovJonesPositivity`.
 
 No `sorry`, no axiom, no empirical input.
@@ -75,110 +77,69 @@ theorem exists_nodal_eq_zero {M : Matrix ι ι ℝ} (hM : Mᵀ = M) :
 
 end Generic
 
-/-! ## 2. The spin-chain generators have symmetric matrices -/
+/-! ## 2. The representation and the weighted trace
 
-section SpinSymm
-
-variable {n : ℕ}
-
-theorem toMatrix'_Eq_apply (q : ℝ) (i : Fin n) (a b : Spin n) :
-    LinearMap.toMatrix' (Eq q q⁻¹ i) a b =
-      aq q q⁻¹ (a i.castSucc) (a i.succ) *
-        (q * (if put a i 0 1 = b then 1 else 0) - (if put a i 1 0 = b then 1 else 0)) := by
-  rw [LinearMap.toMatrix'_apply, Eq_apply]
-
-theorem toMatrix'_Eq_transpose {q : ℝ} (hq : q ≠ 0) (i : Fin n) :
-    (LinearMap.toMatrix' (Eq q q⁻¹ i))ᵀ = LinearMap.toMatrix' (Eq q q⁻¹ i) := by
-  ext a b
-  rw [transpose_apply, toMatrix'_Eq_apply, toMatrix'_Eq_apply]
-  simp only [put_eq_iff b a i 0 1, put_eq_iff b a i 1 0, put_eq_iff a b i 0 1,
-    put_eq_iff a b i 1 0, put_agree_comm a b i]
-  by_cases hR : put a i (b i.castSucc) (b i.succ) = b
-  · simp only [hR, and_true]
-    generalize a i.castSucc = x, a i.succ = y, b i.castSucc = z, b i.succ = w
-    fin_cases x <;> fin_cases y <;> fin_cases z <;> fin_cases w <;> simp [aq] <;> field_simp
-  · simp [hR]
-end SpinSymm
-
-/-! ## 3. The matrix representation and the weighted trace -/
+The representation, the symmetry of its generators, the weighted trace and the identification
+of every Markov tower with it hold over any commutative ring and live in
+`QOU.Core.SpinChainSymmetric`. Here they are specialised to `ℝ`, `qi = q⁻¹`, `ε = δ⁻¹`. -/
 
 section Rep
 
+open QOU.Core.SpinChainSymmetric
+
 variable {n : ℕ} {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹)
 
-/-- The spin-chain representation, as real matrices in the configuration basis. -/
-noncomputable def rep (n : ℕ) : TLFin ℝ δ n →ₐ[ℝ] Matrix (Spin n) (Spin n) ℝ :=
-  (LinearMap.toMatrixAlgEquiv' : Module.End ℝ (Spin n → ℝ) ≃ₐ[ℝ] _).toAlgHom.comp
-    (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n)
-
-theorem rep_e (i : Fin n) :
-    rep hq hδ n (e ℝ δ adjFin i) = LinearMap.toMatrix' (Eq q q⁻¹ i) := by
-  simp only [rep, AlgHom.comp_apply, spinRepQ_e]
-  rfl
-
-theorem rep_e_transpose (i : Fin n) :
-    (rep hq hδ n (e ℝ δ adjFin i))ᵀ = rep hq hδ n (e ℝ δ adjFin i) := by
-  rw [rep_e]; exact toMatrix'_Eq_transpose hq.ne' i
-
-theorem rep_S_transpose (ε : ℝ) :
-    (rep hq hδ n (S (δ := δ) ε n))ᵀ = rep hq hδ n (S (δ := δ) ε n) := by
-  simp only [S, QOU.Observations.QCltMarkovSecondMoment.X, map_sum, map_sub, AlgHom.commutes,
-    transpose_sum, transpose_sub]
-  refine sum_congr rfl fun i _ => ?_
-  rw [gen, rep_e_transpose, Algebra.algebraMap_eq_smul_one, transpose_smul, transpose_one]
+/-- The spin-chain representation on `(Spin n → ℝ)`. -/
+noncomputable def rep (n : ℕ) : TLFin ℝ δ n →ₐ[ℝ] Module.End ℝ (Spin n → ℝ) :=
+  spinRepQ (mul_inv_cancel₀ hq.ne') hδ n
 
 omit hq hδ in
 variable (q) in
-/-- The normalised weighted diagonal trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X_{ττ}`. -/
-noncomputable def trM (δ : ℝ) (n : ℕ) : Matrix (Spin n) (Spin n) ℝ →ₗ[ℝ] ℝ where
-  toFun X := (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * X τ τ
-  map_add' X Y := by
-    simp only [Matrix.add_apply, mul_add, sum_add_distrib]
-  map_smul' c X := by
-    simp only [Matrix.smul_apply, smul_eq_mul, RingHom.id_apply, mul_sum]
-    exact sum_congr rfl fun _ _ => by ring
+/-- The normalised weighted diagonal trace `X ↦ δ^{−(n+1)} Σ_τ w(τ) X(τ, τ)`. -/
+noncomputable abbrev trM (δ : ℝ) (n : ℕ) : Module.End ℝ (Spin n → ℝ) →ₗ[ℝ] ℝ :=
+  trS q q⁻¹ δ⁻¹ n
 
-theorem trM_rep (x : TLFin ℝ δ n) :
-    trM q δ n (rep hq hδ n x) =
-      (spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
-        (mul_inv_cancel₀
-          (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))).τ n x := by
-  show (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * LinearMap.toMatrix' (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x) τ τ = _
-  show _ = (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x) (Pi.single τ 1) τ
-  congr 1
-
-/-- **Every Markov tower at `(δ, δ⁻¹)` is the spin-chain weighted matrix trace.** -/
+/-- **Every Markov tower at `(δ, δ⁻¹)` is the spin-chain weighted trace.** -/
 theorem tau_eq_trM (T : MarkovTower δ δ⁻¹) (x : TLFin ℝ δ n) :
-    T.τ n x = trM q δ n (rep hq hδ n x) := by
-  rw [trM_rep, tau_ext T]
-
-omit hq hδ in
-theorem wt_pos (hq : 0 < q) (τ : Spin n) : 0 < wt q q⁻¹ τ :=
-  prod_pos fun t _ => by unfold g; split_ifs <;> positivity
-
+    T.τ n x = trM q δ n (rep hq hδ n x) :=
+  tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+    (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T x
 
 /-! ## The law of `S_n` -/
 
 open QOU.Observations.QCltMarkovCumulantsGeneral
 
-/-- The matrix of `S_n = Σ_i (e_i − δ⁻¹)` in the spin chain. -/
-noncomputable def sMat (n : ℕ) : Matrix (Spin n) (Spin n) ℝ := rep hq hδ n (S (δ := δ) δ⁻¹ n)
+/-- The operator `S_n = Σ_i (e_i − δ⁻¹)` in the spin chain. -/
+noncomputable def sMat (n : ℕ) : Module.End ℝ (Spin n → ℝ) := rep hq hδ n (S (δ := δ) δ⁻¹ n)
 
 theorem mom_eq_trM (T : MarkovTower δ δ⁻¹) (k : ℕ) :
     mom T n k = trM q δ n (sMat hq hδ n ^ k) := by
   rw [mom, tau_eq_trM hq hδ T, map_pow, sMat]
 
 include hq hδ in
-theorem trM_one : trM q δ n 1 = 1 := by
-  rw [← map_one (rep hq hδ n), trM_rep, tau_one]
+theorem trM_one : trM q δ n 1 = 1 := trS_one (mul_inv_cancel₀ hq.ne') hδ
+  (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))
 
-theorem exists_ann : ∃ Λ : Finset ℝ, aeval (sMat hq hδ n) (Lagrange.nodal Λ id) = 0 :=
-  exists_nodal_eq_zero (rep_S_transpose hq hδ _)
+/-- `S_n` is annihilated by `Π_{λ∈Λ}(X − λ)` for `Λ` its eigenvalues: the spectral theorem for
+the real symmetric matrix of `S_n` in the configuration basis. -/
+theorem exists_ann : ∃ Λ : Finset ℝ, aeval (sMat hq hδ n) (Lagrange.nodal Λ id) = 0 := by
+  have hT : (LinearMap.toMatrix' (sMat hq hδ n))ᵀ = LinearMap.toMatrix' (sMat hq hδ n) := by
+    ext a b
+    rw [transpose_apply, LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply]
+    have h := isSymm_spinRepQ_S (n := n) (mul_inv_cancel₀ hq.ne') hδ δ⁻¹ b a
+    simp only [entry] at h
+    have e : ∀ c : Spin n, (fun j' => if j' = c then (1 : ℝ) else 0) = Pi.single c 1 :=
+      fun c => funext fun j' => by simp [Pi.single_apply]
+    rw [e, e]
+    exact h.symm
+  obtain ⟨Λ, h⟩ := exists_nodal_eq_zero hT
+  refine ⟨Λ, LinearMap.toMatrixAlgEquiv'.injective ?_⟩
+  rw [← aeval_algHom_apply, map_zero]
+  exact h
 
 theorem specWeight_nonneg {Λ : Finset ℝ} (hann : aeval (sMat hq hδ n) (Lagrange.nodal Λ id) = 0)
     {l : ℝ} (hl : l ∈ Λ) : 0 ≤ specWeight (trM q δ n) (sMat hq hδ n) Λ l := by
   set P := aeval (sMat hq hδ n) (Lagrange.basis Λ id l) with hP
-  have hPT : Pᵀ = P := aeval_transpose (rep_S_transpose hq hδ _) _
   have hPP : P * P = P := by
     have h := aeval_eq_sum hann (Lagrange.basis Λ id l * Lagrange.basis Λ id l)
     rw [map_mul] at h
@@ -189,10 +150,14 @@ theorem specWeight_nonneg {Λ : Finset ℝ} (hann : aeval (sMat hq hδ n) (Lagra
       rw [eval_mul, show (Lagrange.basis Λ id l).eval b = 0 from
         Lagrange.eval_basis_of_ne (v := id) (Ne.symm hbl) hb, zero_mul, zero_smul]
     · intro h'; exact absurd hl h'
-  show 0 ≤ (δ⁻¹) ^ (n + 1) * ∑ τ, wt q q⁻¹ τ * P τ τ
+  show 0 ≤ trS q q⁻¹ δ⁻¹ n P
+  rw [trS_apply]
   have hδ0 : 0 ≤ δ⁻¹ := inv_nonneg.2
     (by linarith [two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))])
-  exact mul_nonneg (pow_nonneg hδ0 _) (diagWeight_nonneg hPT hPP fun τ => (wt_pos hq τ).le)
+  exact mul_nonneg (pow_nonneg hδ0 _)
+    (QOU.Core.SpinChainSymmetric.diagWeight_nonneg
+      (isSymm_aeval (isSymm_spinRepQ_S (mul_inv_cancel₀ hq.ne') hδ _) _) hPP
+      fun τ => (wt_pos hq (inv_pos.2 hq) τ).le)
 
 end Rep
 
