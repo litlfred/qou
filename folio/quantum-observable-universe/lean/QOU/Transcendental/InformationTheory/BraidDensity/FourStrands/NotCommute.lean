@@ -86,7 +86,7 @@ theorem FourPaths.not_commute (H : FourPaths B v2 X Y Z α β γ ε) {C D : ℂ}
   have e2 : toAlg B.toData 4 h v2 (toAlg B.toData 4
       ((h⁻¹ : unitary (Lev B.toData 4)) : Lev B.toData 4) v2 (sg Z)) Y = 0 := by
     have h1 : (h : Lev B.toData 4) * ((h⁻¹ : unitary (Lev B.toData 4)) : Lev B.toData 4) = 1 :=
-      unitary.mul_star_self_of_mem h.2
+      Unitary.mul_star_self_of_mem h.2
     have h2 := congrFun (LinearMap.congr_fun (congrFun (congrArg (toAlg B.toData 4) h1) v2)
       (sg Z)) Y
     rw [map_mul, map_one] at h2

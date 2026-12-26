@@ -32,8 +32,8 @@ theorem commutator_not_commute {y : unitary 𝓡} {μ : ℂ} (hy : ‖(y : 𝓡)
   apply h
   rw [PathTower.commute_two_eigenvalues (sub_ne_zero.2 (Ne.symm hcd)).isUnit hu]
   set y' : 𝓡 := ((y⁻¹ : unitary 𝓡) : 𝓡) with hy'
-  have h1 : y' * y = 1 := unitary.star_mul_self_of_mem y.2
-  have h2 : (y : 𝓡) * y' = 1 := unitary.mul_star_self_of_mem y.2
+  have h1 : y' * y = 1 := Unitary.star_mul_self_of_mem y.2
+  have h2 : (y : 𝓡) * y' = 1 := Unitary.mul_star_self_of_mem y.2
   have hZ : (y * u * y⁻¹ : unitary 𝓡) * u = u * (y * u * y⁻¹ : unitary 𝓡) := by
     have h3 : (⁅y, u⁆ : unitary 𝓡) * u = u * ⁅y, u⁆ := Subtype.ext hc
     have h4 : (y * u * y⁻¹ : unitary 𝓡) = ⁅y, u⁆ * u := by simp [commutatorElement_def]

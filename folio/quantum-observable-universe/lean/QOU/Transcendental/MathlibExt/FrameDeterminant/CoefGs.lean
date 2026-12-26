@@ -19,7 +19,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n k : ℕ}
 
 theorem coef_gs (v : Fin k → EuclideanSpace 𝕜 (Fin n)) (i : ℕ) (x : EuclideanSpace 𝕜 (Fin n)) :
     coef (gs (extend v) i) (WithLp.ofLp x) = ⟪gsVec v i, x⟫_𝕜 / ((‖gsVec v i‖ ^ 2 : ℝ) : 𝕜) := by
-  rw [coef, ← inner_gsVec, dot_gs_self, Ring.inverse_eq_inv', div_eq_inv_mul]
+  rw [coef, dot_gs_self, Ring.inverse_eq_inv', div_eq_inv_mul, ← inner_gsVec]
   rfl
 
 end MathlibExt.FrameIntegral

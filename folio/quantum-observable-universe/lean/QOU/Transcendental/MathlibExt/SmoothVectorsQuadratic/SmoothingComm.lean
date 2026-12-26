@@ -28,10 +28,12 @@ theorem smoothing_comm [FiniteDimensional ℝ A] [CompleteSpace H] [IsFiniteMeas
     (hTπ : ∀ g v, T (restrict π g v) = restrict π g (T v)) (v : smoothVectors π)
     (hv : smoothing π l f v ∈ smoothVectors π) :
     (T ⟨smoothing π l f v, hv⟩ : H) = smoothing π l f (T v) := by
-  refine (dense_smoothVectors hπc).eq_of_inner_left fun w => ?_
+  refine (dense_smoothVectors hπc).eq_of_inner_left ℝ fun w' hw => ?_
+  let w : smoothVectors π := ⟨w', hw⟩
+  change ⟪_, (w : H)⟫_ℝ = ⟪_, (w : H)⟫_ℝ
   have h (u u' : H) : ⟪smoothing π l f u, u'⟫_ℝ = ∫ g : Aˣ, f g * ⟪π g u, u'⟫_ℝ ∂l := by
     rw [real_inner_comm, smoothing,
-      ← innerSL_apply (𝕜 := ℝ), ← (innerSL ℝ u').integral_comp_comm
+      ← innerSL_apply_apply (𝕜 := ℝ), ← (innerSL ℝ u').integral_comp_comm
         (integrable_smul_apply hπc u hf hK hKu hfK)]
     refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
     change ⟪u', f g • π g u⟫_ℝ = _

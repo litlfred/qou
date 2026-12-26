@@ -49,8 +49,8 @@ theorem exists_extension {E W : Type*} [NormedAddCommGroup E] [InnerProductSpace
   set g₀ := ext U with hg₀
   have hg₀u : g₀ ∈ unitary (W →L[ℂ] W) := by
     refine unitary.mem_iff.2 ⟨?_, ?_⟩
-    · rw [hg₀, hstar, hmul, unitary.star_mul_self_of_mem U.2, hone]
-    · rw [hg₀, hstar, hmul, unitary.mul_star_self_of_mem U.2, hone]
+    · rw [hg₀, hstar, hmul, Unitary.star_mul_self_of_mem U.2, hone]
+    · rw [hg₀, hstar, hmul, Unitary.mul_star_self_of_mem U.2, hone]
   have hact : ∀ ψ, g₀ (J ψ) = J ((U : E →L[ℂ] E) ψ) := fun ψ => by
     show j ((U : E →L[ℂ] E) (j' (j ψ))) + (j ψ - j (j' (j ψ))) = _
     rw [hjj, sub_self, add_zero]; rfl

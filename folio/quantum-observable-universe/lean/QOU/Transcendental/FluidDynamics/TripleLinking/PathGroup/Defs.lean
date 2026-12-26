@@ -41,8 +41,8 @@ noncomputable def pathGroup (f : E3 → ℍ[ℝ]) : Subgroup C(ℝ × E3, UQ) wh
       fun x => h (ha.2.2 x) (hb.2.2 x)⟩
   inv_mem' := fun {a} ha => by
     have h : ∀ {p : UQ} {g : ℍ[ℝ]}, (p : ℍ[ℝ]) * g = g * p → ((p⁻¹ : UQ) : ℍ[ℝ]) * g = g * (p⁻¹ : UQ) := fun {p g} hp => by
-      have e1 : ((p⁻¹ : UQ) : ℍ[ℝ]) * p = 1 := unitary.coe_star_mul_self p
-      have e2 : (p : ℍ[ℝ]) * (p⁻¹ : UQ) = 1 := unitary.coe_mul_star_self p
+      have e1 : ((p⁻¹ : UQ) : ℍ[ℝ]) * p = 1 := Unitary.coe_star_mul_self p
+      have e2 : (p : ℍ[ℝ]) * (p⁻¹ : UQ) = 1 := Unitary.coe_mul_star_self p
       calc _ = ((p⁻¹ : UQ) : ℍ[ℝ]) * (g * p) * (p⁻¹ : UQ) := by rw [mul_assoc, mul_assoc, e2, mul_one]
         _ = ((p⁻¹ : UQ) : ℍ[ℝ]) * p * g * (p⁻¹ : UQ) := by rw [← hp, mul_assoc _ (p : ℍ[ℝ])]
         _ = _ := by rw [e1, one_mul]

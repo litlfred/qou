@@ -85,8 +85,8 @@ theorem isPair_places {N : ℕ} (hV : ∀ v, N ≤ Module.finrank ℝ (V v))
     ((hV v).trans_eq (Fintype.card_fin _).symm)) fun v => (h₁ v).exists_id
   have c₂ := hasCount_pi (N := N) (fun w => (negAdjoint (W w)).hasCount_end isQuadratic_complex
     (Module.finBasis ℂ (W w)) (unitaryConj (W w)) (hσ w)
-    (fun g => ⟨⟨star (g : Module.End ℂ (W w)), g, unitary.coe_star_mul_self g,
-      unitary.coe_mul_star_self g⟩, fun _ => rfl⟩)
+    (fun g => ⟨⟨star (g : Module.End ℂ (W w)), g, Unitary.coe_star_mul_self g,
+      Unitary.coe_mul_star_self g⟩, fun _ => rfl⟩)
     ((hW w).trans_eq (Fintype.card_fin _).symm)) fun w => (h₂ w).exists_id
   rw [Finset.prod_const, Finset.card_univ] at c₁ c₂
   exact hasCount_prod c₁ c₂ (IsPair.pi h₁).exists_id (IsPair.pi h₂).exists_id

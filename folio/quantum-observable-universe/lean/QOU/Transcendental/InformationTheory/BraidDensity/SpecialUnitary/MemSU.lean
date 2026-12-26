@@ -33,7 +33,7 @@ noncomputable def SU (n : ℕ) : Subgroup (unitary (Lev B.toData n)) where
         LinearMap.det (toAlg B.toData n g c) = 1 := by
       rw [← map_mul, ← Pi.mul_apply, ← map_mul]
       have : ((g⁻¹ : unitary (Lev B.toData n)) : Lev B.toData n) * g = 1 :=
-        unitary.star_mul_self_of_mem g.2
+        Unitary.star_mul_self_of_mem g.2
       rw [this, map_one]; exact LinearMap.det_id
     rwa [hg c, mul_one] at h1
 

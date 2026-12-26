@@ -25,8 +25,8 @@ lemma integrable_vel {P : Type*} [TopologicalSpace P] [T2Space P] [SecondCountab
   have hS : MeasurableSet (K ×ˢ (univ : Set (E × E))) := hK.measurableSet.prod MeasurableSet.univ
   have h1 : Measurable ((K ×ˢ (univ : Set (E × E))).indicator G) := by
     refine measurable_of_restrict_of_restrict_compl hS ?_ ?_
-    · exact (funext fun q => indicator_of_mem q.2 G : restrict _ (indicator _ G) = restrict _ G) ▸ hG.restrict.measurable
-    · have e : (K ×ˢ (univ : Set (E × E)))ᶜ.restrict ((K ×ˢ univ).indicator G) = fun _ => 0 :=
+    · exact (funext fun q => indicator_of_mem q.2 G : domRestrict _ (indicator _ G) = domRestrict _ G) ▸ hG.restrict.measurable
+    · have e : (K ×ˢ (univ : Set (E × E)))ᶜ.domRestrict ((K ×ˢ univ).indicator G) = fun _ => 0 :=
         funext fun q => indicator_of_notMem (s := K ×ˢ univ) q.2 G
       rw [e]; exact measurable_const
   have h2 : Measurable fun q => (q, U q, V q) := measurable_id.prodMk (hU.prodMk hV)

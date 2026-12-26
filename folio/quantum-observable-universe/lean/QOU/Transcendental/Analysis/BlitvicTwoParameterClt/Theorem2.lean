@@ -49,7 +49,7 @@ theorem blitvic_theorem_2 {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [Sta
         Tendsto (fun N => moment φ (b ω) N ε) atTop (𝓝 (wickSum q t φ (b ω) ε))) := by
   have hm01 : AEMeasurable (μ 0 1) P := hi1.aemeasurable
   let ν := P.map (μ 0 1)
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hm01
+  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map_iff hm01 |>.mpr inferInstance
   have h1 : Integrable (fun x : ℝ => x) ν :=
     (integrable_map_measure aestronglyMeasurable_id hm01).2 hi1
   have h2 : Integrable (fun x : ℝ => x ^ 2) ν :=

@@ -64,7 +64,7 @@ def starUnitaryConj (v : unitary A) : A →ₗ⁅R⁆ A where
     have h : ∀ B C : A, (v : A) * (B * C) * star (v : A) =
         v * B * star (v : A) * (v * C * star (v : A)) := fun B C => by
       rw [mul_assoc (v * B : A), ← mul_assoc (star (v : A)), ← mul_assoc (star (v : A)),
-        unitary.coe_star_mul_self, one_mul, mul_assoc (v : A), mul_assoc (v : A), mul_assoc B]
+        Unitary.coe_star_mul_self, one_mul, mul_assoc (v : A), mul_assoc (v : A), mul_assoc B]
     change (v : A) * (X * Y - Y * X) * star (v : A) = _ * _ - _ * _
     rw [mul_sub, sub_mul, h, h]
 
@@ -115,7 +115,7 @@ theorem pairSubst_starUnitaryConj :
     pairSubst (starUnitaryConj R A) (selfAdjoint.submodule R A) = unitarySubst R A := by
   refine Set.ext fun a => ⟨?_, ?_⟩
   · rintro ⟨v, hv⟩
-    exact ⟨v, unitary.coe_star_mul_self v, unitary.coe_mul_star_self v, hv⟩
+    exact ⟨v, Unitary.coe_star_mul_self v, Unitary.coe_mul_star_self v, hv⟩
   · rintro ⟨v, h₁, h₂, hv⟩
     exact ⟨⟨v, unitary.mem_iff.mpr ⟨h₁, h₂⟩⟩, hv⟩
 
@@ -159,7 +159,7 @@ theorem isTraceForm_star (hu : IsUnit (2 : R)) {τ : A →ₗ[R] R} (hτ : ∀ x
     exact hu.mul_left_cancel (h1.trans (mul_zero _).symm)
   map_symm v x := by
     change τ (v * x * star (v : A)) = τ x
-    rw [hτ, ← mul_assoc, unitary.coe_star_mul_self, one_mul]
+    rw [hτ, ← mul_assoc, Unitary.coe_star_mul_self, one_mul]
 
 /-- **The rank for the elements of trace zero.** If the count for `A` is `(1 + X) ψ`, and the value of the
 trace at `1` is a unit, the relative cohomology of the kernel of the trace is counted by `ψ`. -/
@@ -183,7 +183,7 @@ theorem finrank_starCohomology_ker [IsDomain R] [IsPrincipalIdealRing R] [Module
   · rw [map_smul, smul_eq_mul, h2]
   · change (v : A) * (c • (1 : A)) * star (v : A) = c • (1 : A)
     rw [mul_smul_comm, smul_mul_assoc, mul_one]
-    exact congrArg (c • ·) (unitary.coe_mul_star_self v)
+    exact congrArg (c • ·) (Unitary.coe_mul_star_self v)
 
 variable {ι : Type} [Fintype ι] {S : ι → Type*} [∀ i, CommRing (S i)] [∀ i, StarRing (S i)]
 variable [∀ i, Algebra R (S i)] {V : ι → Type u} [∀ i, AddCommGroup (V i)] [∀ i, Module (S i) (V i)]

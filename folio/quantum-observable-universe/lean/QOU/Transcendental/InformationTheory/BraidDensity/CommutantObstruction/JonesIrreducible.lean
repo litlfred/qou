@@ -37,8 +37,8 @@ theorem jones_irreducible (h5 : 5 ≤ r) (h6 : r ≠ 6) {q : ℂ} (hq : IsRoot r
         rw [mul_assoc, hh, ← mul_assoc, hg, mul_assoc]
       inv_mem' := fun {g} hg => by
         have hg : g.1 c * T = T * g.1 c := hg
-        have h1 : star (g.1 c) * g.1 c = 1 := congrFun (unitary.star_mul_self_of_mem g.2) c
-        have h2 : g.1 c * star (g.1 c) = 1 := congrFun (unitary.mul_star_self_of_mem g.2) c
+        have h1 : star (g.1 c) * g.1 c = 1 := congrFun (Unitary.star_mul_self_of_mem g.2) c
+        have h2 : g.1 c * star (g.1 c) = 1 := congrFun (Unitary.mul_star_self_of_mem g.2) c
         show star (g.1 c) * T = T * star (g.1 c)
         calc star (g.1 c) * T = star (g.1 c) * T * (g.1 c * star (g.1 c)) := by rw [h2, mul_one]
           _ = star (g.1 c) * (T * g.1 c) * star (g.1 c) := by simp only [mul_assoc]
