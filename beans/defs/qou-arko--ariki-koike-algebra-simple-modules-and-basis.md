@@ -52,3 +52,6 @@ Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 The statements of `EndBlockModules.lean` at 7901ed06d13faad3eb1658577ce0c8db732814f7 are right: finite rank and decidable equality of the index replace the classical choices, and nothing about the Ariki-Koike algebra changes. But the file does not compile from its own imports with the pinned Mathlib: `Module.finBasis` fails with "failed to synthesize StrongRankCondition R" (first at line 151). With `import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition` added, it, `SimpleModules.lean` and `Basis.lean` compile, and 495 theorems use the three standard axioms only. Patch: `/mnt/project-files/milestone-drain-2026-12-22/round5/ariki-koike/second-reading/strong-rank-import.patch`. The signature carries over to a head that differs from 7901ed06d1 by this import only.
 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
+
+## Pull request (2026-12-26)
+The owner approved it on a card ("Open it, merge when checks pass"). PR 20192, head 1a7ae4e1a4210ccfbe99ccbcb7631644335541e1, which adds the missing import. At that head all 124 modules of the import closure compile from the committed files, the 519 theorems of the new and changed modules use the three standard axioms only, and the four merge checks pass. Handed to the merge steward.
