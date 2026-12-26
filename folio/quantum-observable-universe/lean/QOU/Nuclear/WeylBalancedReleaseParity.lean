@@ -188,8 +188,7 @@ theorem fullSinh_ne_two_twoSinhHalf (s : F) (hs : 1 < s) :
   have hpos : 0 < s := by linarith
   intro h
   have hid : s ^ 2 - s⁻¹ ^ 2 - 2 * (s - s⁻¹) = (s - s⁻¹) * (s - 1) ^ 2 * s⁻¹ := by
-    field_simp
-    ring
+    linear_combination (-(s - s⁻¹) * (s - 2)) * mul_inv_cancel₀ hpos.ne'
   have h0 : (s - s⁻¹) * (s - 1) ^ 2 * s⁻¹ = 0 := by rw [← hid, h]; ring
   have hs1 : (s - 1) ^ 2 ≠ 0 := pow_ne_zero 2 (by linarith)
   have hsi : s⁻¹ ≠ 0 := inv_ne_zero (ne_of_gt hpos)

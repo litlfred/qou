@@ -1,6 +1,6 @@
 This remark compares the scale of the [curvature-rank residue](#conj:plancherel-term-7-formulation) with measured nuclear binding energies.
 
-**Normalisation at $q_0$.** At the :refterm[aether]{#aether} $q_0 = 1.109978595642739\ldots$ the sum of the weights $\dim_q^2 V_\lambda/[n]_q!$ deviates from $1$: $\sum_\lambda w_\lambda(q_0) \approx 1.51$ at $n = 12$.
+**Normalisation at $q_0$.** At the :refterm[aether]{#aether} $q_0 = 1.109978582751381\ldots$ (proton pin) the sum of the weights $\dim_q^2 V_\lambda/[n]_q!$ deviates from $1$: $\sum_\lambda w_\lambda(q_0) \approx 1.517$ at $n = 12$.
 
 **Logarithmic control of scale.** The bare Wedderburn-weighted
 character sum $\sum_\lambda w_\lambda(q) \cdot
