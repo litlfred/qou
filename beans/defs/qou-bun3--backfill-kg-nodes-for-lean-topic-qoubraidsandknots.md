@@ -13,3 +13,9 @@ Library modules in topic `QOU.BraidsAndKnots` with no block in the paper: 326 ne
 
 ## 2026-12-26 22:10Z claimed
 Claimed by thread "Drain work items on epics" (Carl 22:07Z "Keep draining"). Plan as for qou-whlc: shard triage, blocks for clean unblocked theorems only, independent review, one card before PR.
+
+## 2026-12-26 23:xxZ
+657 uncovered (not 326). Triage: /mnt/project-files/kg-backfill-2026-12-25/braids-shard{1,2,3,4}-triage.md. 13 blocks on claude/braids-kg-backfill-2026-12-26 (21fab1c8b0): drinfeld-theorem-a, associator-depth-one-bernoulli, formal-drinfeld-kohno-vector-representation, cup-algebra-hilbert-series-koszul, casimir-connection-type-a-flat, strong-aj-figure-eight, homogeneous-braid-genus, hecke-pure-braid-first-order-linking, jones-closures-not-exchange-form, jones-braid-index-corollaries, murakami-murakami-kashaev-coloured-jones, artin-pure-braid-generators, strange-and-fine-identities-root-of-unity.
+Held for owner: B3 braids inverting σ0σ1⁻¹ (photon docstrings first), shaped 2-3 move (block vs edge), TranCables partial, SkeinNormalisation finding (AGENTS (H) skein vs (J) skein in 8 blocks are different relations — content inconsistency), retire candidates (see triages).
+After PR 20129 merges: add uses prop:drinfeld-rational-associator to drinfeld-theorem-a and formal-drinfeld-kohno; jones-braid-index-corollaries can cite the Thm 8 block.
+Follow-ups: relinks in triages; docs/audits/lean-kg-coverage.json ledger stale (10k vs 25k modules); bib: toledano-laredo2000 lacks Duke data, BOPR lacks DOI.
