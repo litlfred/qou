@@ -1,0 +1,27 @@
+k  chi_(2,1)(V^k) at h^2 = 1/100   confined   muon multiplicity B_k        B_k at q = 1
+0  +2.00000   yes   0   0
+1  -1.01000   no    -1/(x - 1)   1
+2  -0.97990   no    1   1
+3  +1.99970   yes   -x**2/(x - 1)   0
+4  -1.03980   no    (x + 1)**2   1
+5  -0.94951   no    -(x**2 + x - 1)**2/(x - 1)   1
+6  +1.99880   yes   x**2*(x + 2)**2   0
+7  -1.06928   no    -(x**3 + 2*x**2 - x - 1)**2/(x - 1)   1
+8  -0.91882   no    (x + 1)**2*(x**2 + 2*x - 1)**2   1
+9  +1.99729   yes   -x**2*(x**3 + 3*x**2 - 3)**2/(x - 1)   0
+gamma_+ gamma_- = {'1': 1, 'V': (q - 1)**2*(q + 1)**2/q**2, 'V^2': -(q - 1)**2*(q + 1)**2/q**2}
+3 strands, 1 vertices:     2 elements, paths to the proton 0, through the figure-eight 0
+3 strands, 2 vertices:     3 elements, paths to the proton 0, through the figure-eight 0
+3 strands, 3 vertices:     4 elements, paths to the proton 1, through the figure-eight 1
+3 strands, 4 vertices:     5 elements, paths to the proton 0, through the figure-eight 0
+3 strands, 5 vertices:     6 elements, paths to the proton 5, through the figure-eight 5
+4 strands, 1 vertices:     4 elements, paths to the proton 0, through the figure-eight 0
+4 strands, 2 vertices:    13 elements, paths to the proton 0, through the figure-eight 0
+4 strands, 3 vertices:    40 elements, paths to the proton 1, through the figure-eight 1
+4 strands, 4 vertices:   121 elements, paths to the proton 0, through the figure-eight 0
+4 strands, 5 vertices:   354 elements, paths to the proton 13, through the figure-eight 13
+5 strands, 1 vertices:     6 elements, paths to the proton 0, through the figure-eight 0
+5 strands, 2 vertices:    31 elements, paths to the proton 0, through the figure-eight 0
+5 strands, 3 vertices:   156 elements, paths to the proton 1, through the figure-eight 1
+5 strands, 4 vertices:   773 elements, paths to the proton 0, through the figure-eight 0
+5 strands, 5 vertices:  3802 elements, paths to the proton 21, through the figure-eight 21

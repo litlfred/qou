@@ -229,7 +229,46 @@ answer is exact, for uncoloured strands:
 The relation is special to uncoloured strands. For colours 3 and 4 the ratio differs from block to block
 ([`coloured_check.py`](../../computations/probes/proton_muon_content/coloured_check.py), [output](../../computations/probes/proton_muon_content/coloured_check.out.txt)).
 
-This counts words under traces. A count of particle pairs produced in a process is a different question and is not addressed.
+This counts words under traces in the finished proton. The next result follows the process.
+
+## Result 8: the muon along the chain from photon pairs to the proton
+
+Owner, 2026-12-26: "γγ (two-photon) production" (11:11:40Z), and "All the steps of repeated particle interactions starting from
+(several pairs of) two photons to get the proton" (11:12:19Z). [`PREREGISTRATION-chain.md`](../../computations/probes/proton_muon_content/PREREGISTRATION-chain.md),
+[`chain.py`](../../computations/probes/proton_muon_content/chain.py), [output](../../computations/probes/proton_muon_content/chain.out.txt). Only rules in the paper are used: the photon product, the vertex
+`V = σ₀σ₁⁻¹`, and confinement of the endpoints (`prop:gamma-gamma-endpoint-selection`, `prop:photon-pair-cubic`,
+`prop:borromean-two-photon-factorisation`).
+
+| Step | Word | Closure | Confined, small `h` | Muon multiplicity `B` | `B` at `q = 1` |
+|---|---|---|---|---|---|
+| 0 | `1` | vacuum | yes | 0 | 0 |
+| 1 | `V` | unknot | no | `1/(1 − h²)` | 1 |
+| 2 | `V²` | figure-eight | no | 1 | 1 |
+| 3 | `V³` | Borromean rings, the proton core | yes | `h⁴/(1 − h²)` | 0 |
+
+`B` is defined by `[V^k] = (1 − B)[1] + B [V²]`, modulo commutators. The pattern repeats with period 3 at `q = 1`
+(computed to `k = 9`). All words use 3 strands.
+
+- **The muon word is the step just before the proton.** Every path of at most 5 vertices from the vacuum to the proton passes
+  through it: 1 of 1 at the minimal length 3, then 5 of 5 on 3 strands, 13 of 13 on 4 strands and 21 of 21 on 5 strands. Longer
+  paths were not tested.
+- **It is an intermediate state, not a product.** `V²` is not confined for `0 < h² ≤ 1/10`, so the paper's endpoint rule does not
+  let it leave the process.
+- **One pair of photons already contains it.** `γ₊γ₋ = 1 + h²V − h²V²`, so the muon word enters the proton with coefficient `−h²` as
+  an element. Modulo commutators `V` also contributes, and `h²/(1 − h²) − h² = h⁴/(1 − h²)` recovers result 7. With `m` photon pairs in separate
+  windows the coefficients multiply: a term with `a` factors `V` and `b` factors `V²` has coefficient `(−1)^b h^{2(a+b)}`. For three windows this is the
+  27-word expansion; one muon word has coefficient `−h²`, and three have `−h⁶`.
+- **No electron appears.** The electron coefficient is 0 at every step, because the chain uses only the neutral vertex.
+
+**Gaps in the rules.** The question "how many electron masses are lost?" has no answer in the paper as it stands:
+
+1. No rule gives a mass to an intermediate word that is not confined.
+2. No rule emits an electron at a step. The electron channel of two photons, `φ₀₁ψ₀ + φ₁ψ₀₁`, needs a single-crossing term, which
+   the two photons of the proton do not have. An electron and a positron together are the identity, so a pair leaves no trace.
+3. The paper also describes a proton from three pair productions, one quark taken from each. There the Borromean word is selected
+   by least action. No interaction step is given that turns the three quarks into it.
+4. The muon mass law is read on `V²`, while the muon's own word is `σ₀⁴σ₁⁻¹`. That word does not occur in the chain.
+
 
 ## The scored candidates
 
