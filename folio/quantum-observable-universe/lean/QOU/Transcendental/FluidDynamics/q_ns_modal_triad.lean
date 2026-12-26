@@ -69,7 +69,7 @@ No empirical value enters any proof.
 
 namespace QOU.FluidDynamics.ModalTriad
 
-open Finset QOU.QInteger QOU.FluidDynamics.EnstrophyOrderParameter
+open Finset QOU.QInteger QOU.FluidDynamics.EnstrophyOrderParameter MathlibExt.ChebyshevSeq
 
 -- `FusionTriad`, `TriadCoeff`, `transfer`, `galerkin_energy_conservation`,
 -- `transfer_eq_zero_of_gt` and `kraichnan` live in `QOU.FluidDynamics.q_ns_triad_core`.
@@ -165,10 +165,10 @@ end GalerkinSol
 theorem qIntBal_mono_n {q : ℝ} (hq : 1 < q) {n N : ℕ} (hnN : n ≤ N) :
     qIntBal q n ≤ qIntBal q N := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero hq),
-    qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero hq)]
+  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero (mul_inv_cancel₀ hq0.ne') hq),
+    qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero (mul_inv_cancel₀ hq0.ne') hq)]
   exact monotone_nat_of_le_succ
-    (fun k => (chebU_nonneg_mono (two_le_add_inv hq0) k).2) hnN
+    (fun k => (chebU_nonneg_mono (two_le_add_inv (mul_inv_cancel₀ hq0.ne') hq0) k).2) hnN
 
 /-- **Part A fails on every finite truncation of the triad model.**
 

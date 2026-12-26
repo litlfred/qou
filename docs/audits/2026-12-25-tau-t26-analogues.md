@@ -36,7 +36,8 @@ No measured value used. Lean: 5 drafts, **all compile** (lean-direct, v4.24.0, `
 
 ## 2. Koide §5
 - m_τ(q) = massWord q 5 (ρ(σ₀)⁶ρ(σ₁)⁻¹) = (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸. Lean `massWord_tau6`,
-  in the module's own [Field] setting.
+  stated ring-first (2026-12-25 strangler fix) with the denominator-cleared
+  `NeutrinoKnotWordRingMass.massWord` over [CommRing R], `q * qi = 1`, so 1/q¹⁸ reads qi¹⁸.
 - m_e(1) = m_μ(1) = m_τ(1) = 4, so threeDoubletVec = 0 and Q(1) = 12/36 = 1/3. This holds for the same
   reason as with C0: every two-component closure has mass 2² at q = 1.
 - Ladder steps, cleared: q¹²(m_e − m_μ) = (q⁶−1)(q⁶+1) and q¹⁸(m_μ − m_τ) = (q⁶−1)(q¹⁰+1).

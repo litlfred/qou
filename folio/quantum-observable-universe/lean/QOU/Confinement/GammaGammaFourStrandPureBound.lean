@@ -708,7 +708,7 @@ theorem abs_entry_le_norm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (i j : Fin 
 
 theorem frac_bound {N D p c t : ℝ} (hD : 0 < D) (hu : N - p * D ≤ c * t * D)
     (hl : -(c * t * D) ≤ N - p * D) : |N / D - p| ≤ c * t := by
-  have e : N / D - p = (N - p * D) / D := by field_simp
+  have e : N / D - p = (N - p * D) / D := by rw [sub_div, mul_div_cancel_right₀ _ hD.ne']
   rw [e, abs_div, abs_of_pos hD, div_le_iff₀ hD, abs_le]
   constructor <;> linarith
 
@@ -1884,14 +1884,27 @@ theorem T22_norm (k : Fin 24) : ‖T22 k‖ ≤ 11 / 6 := by
 
 /-! ### The matrices realise `H₄(q)` -/
 
+set_option maxHeartbeats 1600000 in
 theorem A31_inv {q : ℝ} (hq : 0 < q) : A31 q .s1 * A31 q .i1 = 1 ∧ A31 q .s2 * A31 q .i2 = 1 ∧
     A31 q .s3 * A31 q .i3 = 1 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
   have h0 : q ≠ 0 := hq.ne'
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
+  have h4 : q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
+  have h5 : q ^ 5 + q ^ 3 + q ≠ 0 := by positivity
+  have h8 : q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
   refine ⟨?_, ?_, ?_⟩ <;> ext a c <;> fin_cases a <;> fin_cases c <;>
-    simp [A31, Matrix.mul_apply, Fin.sum_univ_succ] <;> field_simp <;> ring
+    simp [A31, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (1) * mul_inv_cancel₀ h0
+      | linear_combination ((q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2*(q^2 + 1)) * mul_inv_cancel₀ h3 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ h1 + (-(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q^3 + 1) * mul_inv_cancel₀ h4
+      | linear_combination ((q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h4 + (-(q ^ 3 + q)⁻¹*q*(q^2 + 1)*((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - 1)) * mul_inv_cancel₀ h1 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 - (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 - (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ h3
+      | linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h5 + ((q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4) * mul_inv_cancel₀ h2 + (-(q ^ 5 + q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*q^5 + 1) * mul_inv_cancel₀ h8
+      | linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 5 + q ^ 3 + q)⁻¹*q*(q^2 + 1)^2*(q^4 + 1)) * mul_inv_cancel₀ h8 + (-(q ^ 5 + q ^ 3 + q)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)*((q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^8 + 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^6 + 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - 1)) * mul_inv_cancel₀ h2 + (-(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^8 - 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^6 - 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 - 2*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 - (q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ h5
 
+set_option maxHeartbeats 1600000 in
 theorem A31_braid {q : ℝ} (hq : 0 < q) :
     A31 q .s1 * A31 q .s2 * A31 q .s1 = A31 q .s2 * A31 q .s1 * A31 q .s2 ∧
     A31 q .s2 * A31 q .s3 * A31 q .s2 = A31 q .s3 * A31 q .s2 * A31 q .s3 ∧
@@ -1899,24 +1912,62 @@ theorem A31_braid {q : ℝ} (hq : 0 < q) :
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
   have h0 : q ≠ 0 := hq.ne'
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
+  have h4 : q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
+  have h5 : q ^ 5 + q ^ 3 + q ≠ 0 := by positivity
+  have h8 : q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
   refine ⟨?_, ?_, ?_⟩ <;> ext a c <;> fin_cases a <;> fin_cases c <;>
-    simp [A31, Matrix.mul_apply, Fin.sum_univ_succ] <;> field_simp <;> ring
+    simp [A31, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*((q ^ 3 + q)⁻¹*q^3 + (q ^ 3 + q)⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ h3 + ((q ^ 3 + q)⁻¹*q⁻¹*q^2*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h4 + ((q ^ 3 + q)⁻¹*q*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h0
+      | linear_combination (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h0 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q⁻¹ - (q ^ 3 + q)⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (-(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 + 1)) * mul_inv_cancel₀ h0 + (q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ h3 + (q*(q⁻¹ - (q ^ 3 + q)⁻¹)) * mul_inv_cancel₀ h1
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q^2 + 1)^2*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ h0 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q⁻¹^2*(q ^ 2 + 1)⁻¹*q^6 + 2*q⁻¹^2*(q ^ 2 + 1)⁻¹*q^4 + q⁻¹^2*(q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹*q^6 - 2*(q ^ 2 + 1)⁻¹*q^4 - 2*(q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹ - q^4 - q^2 - 1)) * mul_inv_cancel₀ h1 + (-q⁻¹*(q ^ 2 + 1)⁻¹*q^3*(q⁻¹ + (q ^ 2 + 1)⁻¹*q^3)) * mul_inv_cancel₀ h4
+      | linear_combination (-(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*(q^2 + 1)*((q ^ 5 + q ^ 3 + q)⁻¹*q^5 + (q ^ 5 + q ^ 3 + q)⁻¹*q^3 + (q ^ 5 + q ^ 3 + q)⁻¹*q + q^6 + q^4 + q^2 + 1)) * mul_inv_cancel₀ h5 + ((q ^ 5 + q ^ 3 + q)⁻¹*(q ^ 3 + q)⁻¹*q^2*((q ^ 5 + q ^ 3 + q)⁻¹ + q)*(q^2 + 1)) * mul_inv_cancel₀ h8 + ((q ^ 5 + q ^ 3 + q)⁻¹*q*((q ^ 5 + q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h3
+      | linear_combination (-(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 5 + q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*q*(q^2 + 1)^2*(q^4 + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + ((q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*q*(q^2 + 1)^3*(q^4 + 1)) * mul_inv_cancel₀ h5 + ((q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*((q ^ 3 + q)⁻¹ - (q ^ 5 + q ^ 3 + q)⁻¹)*(q^2 + 1)^2*(q^4 + 1)) * mul_inv_cancel₀ h2
+      | linear_combination (-(q ^ 5 + q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + ((q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*q*(q^2 + 1)) * mul_inv_cancel₀ h5 + (q*((q ^ 3 + q)⁻¹ - (q ^ 5 + q ^ 3 + q)⁻¹)) * mul_inv_cancel₀ h2
+      | linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹^2*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^3*(q^2 - q + 1)^2*(q^2 + q + 1)^2*((q ^ 3 + q)⁻¹*q^7 + 2*(q ^ 3 + q)⁻¹*q^5 + 2*(q ^ 3 + q)⁻¹*q^3 + (q ^ 3 + q)⁻¹*q + q^8 + q^6 + q^4 + q^2 + 1)) * mul_inv_cancel₀ h3 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^3*((q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^14 + 4*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^12 + 8*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^10 + 10*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^8 + 8*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^6 + 4*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^4 + (q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^2 - (q ^ 4 + q ^ 2 + 1)⁻¹*q^12 - 2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^10 - 3*(q ^ 4 + q ^ 2 + 1)⁻¹*q^8 - 3*(q ^ 4 + q ^ 2 + 1)⁻¹*q^6 - 3*(q ^ 4 + q ^ 2 + 1)⁻¹*q^4 - 2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^2 - (q ^ 4 + q ^ 2 + 1)⁻¹ - q^8 - q^6 - q^4 - q^2 - 1)) * mul_inv_cancel₀ h2 + (-(q ^ 8 + 2 * q ^ 6 + 3 * q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*((q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^12 + 2*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^10 + 3*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^8 + 2*(q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^6 + (q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^4 + (q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^17 + 2*(q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^15 + 3*(q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^13 + 2*(q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^11 + (q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^9 - q^8 - 2*q^6 - 2*q^4 - 2*q^2 - 1)) * mul_inv_cancel₀ h4 + (-q*((q ^ 3 + q)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*q^4 + (q ^ 3 + q)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*q^9 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹)) * mul_inv_cancel₀ h8
+      | linear_combination (-(q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^4*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^4*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h2 + ((q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^5*((q ^ 3 + q)⁻¹ + q)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (-(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q^5*(q^2 + 1)) * mul_inv_cancel₀ h2 + ((q ^ 2 + 1)⁻¹*q^4*((q ^ 4 + q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + q ^ 2 + 1)⁻¹*q^2 - 1)) * mul_inv_cancel₀ h3 + ((q ^ 4 + q ^ 2 + 1)⁻¹*q^5*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h1
+      | linear_combination ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹^2*q^5*(q^2 + 1)^2) * mul_inv_cancel₀ h2 + ((q ^ 2 + 1)⁻¹^2*q^5) * mul_inv_cancel₀ h4 + (-q^5*((q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^6 + 2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^4 + 2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹)) * mul_inv_cancel₀ h1
 
+set_option maxHeartbeats 1600000 in
 theorem A22_inv {q : ℝ} (hq : 0 < q) : A22 q .s1 * A22 q .i1 = 1 ∧ A22 q .s2 * A22 q .i2 = 1 ∧
     A22 q .s3 * A22 q .i3 = 1 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h0 : q ≠ 0 := hq.ne'
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
+  have h4 : q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
   refine ⟨?_, ?_, ?_⟩ <;> ext a c <;> fin_cases a <;> fin_cases c <;>
-    simp [A22, Matrix.mul_apply, Fin.sum_univ_succ] <;> field_simp <;> ring
+    simp [A22, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (1) * mul_inv_cancel₀ h0
+      | linear_combination ((q ^ 2 + 1)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2*(q^2 + 1)) * mul_inv_cancel₀ h3 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ h1 + (-(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q^3 + 1) * mul_inv_cancel₀ h4
+      | linear_combination ((q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h4 + (-(q ^ 3 + q)⁻¹*q*(q^2 + 1)*((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - 1)) * mul_inv_cancel₀ h1 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 - (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 - (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ h3
 
+set_option maxHeartbeats 1600000 in
 theorem A22_braid {q : ℝ} (hq : 0 < q) :
     A22 q .s1 * A22 q .s2 * A22 q .s1 = A22 q .s2 * A22 q .s1 * A22 q .s2 ∧
     A22 q .s2 * A22 q .s3 * A22 q .s2 = A22 q .s3 * A22 q .s2 * A22 q .s3 ∧
     A22 q .s1 * A22 q .s3 = A22 q .s3 * A22 q .s1 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h0 : q ≠ 0 := hq.ne'
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
+  have h4 : q ^ 4 + 2 * q ^ 2 + 1 ≠ 0 := by positivity
   refine ⟨?_, ?_, ?_⟩ <;> ext a c <;> fin_cases a <;> fin_cases c <;>
-    simp [A22, Matrix.mul_apply, Fin.sum_univ_succ] <;> field_simp <;> ring
+    simp [A22, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*((q ^ 3 + q)⁻¹*q^3 + (q ^ 3 + q)⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ h3 + ((q ^ 3 + q)⁻¹*q⁻¹*q^2*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h4 + ((q ^ 3 + q)⁻¹*q*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h0
+      | linear_combination (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h0 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q⁻¹ - (q ^ 3 + q)⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (-(q ^ 3 + q)⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 + 1)) * mul_inv_cancel₀ h0 + (q⁻¹*(q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ h3 + (q*(q⁻¹ - (q ^ 3 + q)⁻¹)) * mul_inv_cancel₀ h1
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q^2 + 1)^2*(q⁻¹*q^3 + q⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ h0 + (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*(q⁻¹^2*(q ^ 2 + 1)⁻¹*q^6 + 2*q⁻¹^2*(q ^ 2 + 1)⁻¹*q^4 + q⁻¹^2*(q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹*q^6 - 2*(q ^ 2 + 1)⁻¹*q^4 - 2*(q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹ - q^4 - q^2 - 1)) * mul_inv_cancel₀ h1 + (-q⁻¹*(q ^ 2 + 1)⁻¹*q^3*(q⁻¹ + (q ^ 2 + 1)⁻¹*q^3)) * mul_inv_cancel₀ h4
+      | linear_combination ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*((q ^ 3 + q)⁻¹*q^3 + (q ^ 3 + q)⁻¹*q + q^4 + q^2 + 1)) * mul_inv_cancel₀ h3 + (-(q ^ 3 + q)⁻¹*q⁻¹*q^2*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h4 + (-(q ^ 3 + q)⁻¹*q*((q ^ 3 + q)⁻¹ + q)) * mul_inv_cancel₀ h0
+      | linear_combination (-(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h3 + ((q ^ 3 + q)⁻¹*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q*(q^2 + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h0 + ((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q*((q ^ 3 + q)⁻¹ - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (-(q ^ 2 + 1)⁻¹*q⁻¹*q) * mul_inv_cancel₀ h3 + (q⁻¹*q*((q ^ 3 + q)⁻¹*q - 1)) * mul_inv_cancel₀ h1 + ((q ^ 3 + q)⁻¹*q) * mul_inv_cancel₀ h0
+      | linear_combination ((q ^ 2 + 1)⁻¹^2*q⁻¹^2*q^3*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ h4 + (-q⁻¹^2*q^3*((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^6 + 2*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^4 + 2*(q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*(q ^ 2 + 1)⁻¹ + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹)) * mul_inv_cancel₀ h1 + (-q*((q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*q^5 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*q^3 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q⁻¹*q + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^4 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹*q^2 + (q ^ 4 + 2 * q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2*q⁻¹*q^5)) * mul_inv_cancel₀ h0
 
 /-! ### Assembly -/
 

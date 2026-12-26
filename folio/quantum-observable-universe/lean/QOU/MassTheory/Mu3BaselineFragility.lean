@@ -21,12 +21,14 @@ no magnitude derivation, nothing wired.
 Companion probe `computations/deltalambda/mu3_target_frame_robustness_probe.py` measures the
 baseline-class spread of μ₃ (1.73×, across graded / quantum / classical A-scalings) — which *exceeds*
 -- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
--- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
-the 1.585× gap — while the signs (μ₃>0, μ₄<0) stay robust. The numeric `ℝ` facts below consume that
-probe's reported values; the generic amplification lemma is baseline-independent.
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5).
+the 1.585× gap — while the signs (μ₃>0, μ₄<0) stay robust. Those numbers use measured binding energies,
+so they stay in this note and in the probe. The statements below hold for every value; the Lean that
+evaluated them on measured values is in fsh-guts (`retired-lean/q0-windows-main-2026-12-26/`).
 -/
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Real.Basic
 
@@ -58,31 +60,27 @@ converts it to the relative gain `G/r`.) For μ₃ this is `ρ_grad(3)/μ₃ ≈
 theorem residual_amplifies {r G : ℝ} (hr : 0 < r) (hrG : r < G) : 1 < G / r :=
   (one_lt_div hr).mpr hrG
 
-/-- **Corpus amplification `> 7`.** At the reported corpus values `ρ_grad(3) ≈ 3.342031`,
-`μ₃ ≈ 0.4708`, the amplification `ρ_grad(3)/μ₃ > 7`: a 1% error in the subtracted baseline moves μ₃ by
-more than 7%. (Consumes the witness numbers; an arithmetic fact about the reported target.) -/
-theorem corpus_amplification_gt_seven : (3.342031 : ℝ) / 0.4708 > 7 := by norm_num
+/-- **When the gain exceeds a factor `k`.** With `r = S − G`, the gain `G / r` exceeds `k` exactly when
+`k S < (k + 1) G`. Stated without division, over any ordered commutative ring. (For the A=3 residual the
+probe values give a gain of about 7.1; that evaluation is prose.) -/
+theorem gain_exceeds_iff [LinearOrder R] [IsStrictOrderedRing R] (S G k : R) :
+    k * resid S G < G ↔ k * S < (k + 1) * G := by
+  unfold resid
+  constructor <;> intro h <;> linarith
 
-/-- **μ₃ sign is robust** (positive) across the three deuteron-normalized A-scaling baselines
-G (graded), Q (quantum), C (classical) — reported μ₃ values `0.4708, 0.7691, 0.8128`. -/
-theorem mu3_positive_all_baselines :
-    (0.4708 : ℝ) > 0 ∧ (0.7691 : ℝ) > 0 ∧ (0.8128 : ℝ) > 0 := by norm_num
+/-- **The sign survives a change of baseline.** If the largest baseline of a class stays below `S`, the
+residual is positive for every baseline of the class, although its size changes from one to the next. -/
+theorem resid_pos_of_le_max [LinearOrder R] [IsStrictOrderedRing R] {S G Gmax : R}
+    (hG : G ≤ Gmax) (hmax : Gmax < S) : 0 < resid S G := by
+  unfold resid
+  linarith
 
-/-- **μ₄ sign is robust** (negative) across the three baselines — reported μ₄ values
-`−4.591, −2.554, −2.220`. Together with `mu3_positive_all_baselines`, the SIGN structure
-(μ₃>0, μ₄<0) survives the baseline change even though the magnitudes do not. -/
-theorem mu4_negative_all_baselines :
-    (-4.591 : ℝ) < 0 ∧ (-2.554 : ℝ) < 0 ∧ (-2.220 : ℝ) < 0 := by norm_num
-
-/-- **The μ₃ baseline-class spread exceeds the gap it targets.** The magnitude spread
-`μ₃^max / μ₃^min = 0.8128 / 0.4708 ≈ 1.73` exceeds the `1.585×` gap the closure attempts aim to close
-(`0.8128 > 1.585 · 0.4708`). Hence the target's own convention-spread is larger than the gap:
-the "1.6× A=3 magnitude gap" is baseline-CLASS-relative, not absolute.
-
-Scope: `1.585` is the convention-C gap on the `grouped` word. The inequality still holds at the
-convention-D grouped value `1.549` (`0.8128 > 0.7293`) and fails at the canonical `borromean`
-value `2.458` (`0.8128 < 1.1572`). Which gap the paper targets is open (bean qou-mrir). -/
-theorem spread_exceeds_gap : (0.8128 : ℝ) > 1.585 * 0.4708 := by norm_num
+/-- Mirror statement: if the smallest baseline of a class lies above `S`, the residual is negative for
+every baseline of the class. -/
+theorem resid_neg_of_min_le [LinearOrder R] [IsStrictOrderedRing R] {S G Gmin : R}
+    (hG : Gmin ≤ G) (hmin : S < Gmin) : resid S G < 0 := by
+  unfold resid
+  linarith
 
 /-- **Framing amplification identity.** Over any commutative ring `R`, for invertible units
 `Δ, μ, ρ : Rˣ`, `(Δ / μ) / (Δ / ρ) = ρ / μ`. The alarming multiplicative gap is the modest
@@ -94,24 +92,15 @@ theorem framing_amplification (Δ μ ρ : Rˣ) :
         simp only [div_eq_mul_inv, mul_inv_rev, inv_inv, mul_comm, mul_left_comm, mul_assoc]
     _ = ρ / μ := by rw [mul_inv_cancel, one_mul]
 
-/-- **Physical accuracy is modest.** At the corpus values the miss on the physical ratio
-`B(³H)/B(²H)` is `Δ/ρ = 0.1737689/3.8128 < 5%` — the frame-independent A=3 accuracy statement. -/
-theorem physical_miss_lt_five_pct : (0.17376892 : ℝ) / 3.8128 < 0.05 := by norm_num
-
-/-- **The residual framing is large** (`Δ/μ₃ > 36%`, model reaches `0.63·μ₃`) — the same miss, `≈8×`
-magnified by the small-residual denominator (`physical_miss_lt_five_pct` vs this). -/
-theorem residual_framing_gt_36_pct : (0.17376892 : ℝ) / 0.4708 > 0.36 := by norm_num
-
-/-- **Capstone.** The A=3 magnitude target is a small residual (`μ₃ = M3` exactly, `mu3_eq_M3`) whose
-relative sensitivity to the subtracted baseline exceeds unity (`residual_amplifies`) — numerically `>7`
-(`corpus_amplification_gt_seven`) — so its magnitude is baseline-class-relative
-(`spread_exceeds_gap`), while its sign is robust (`mu3_positive_all_baselines`,
-`mu4_negative_all_baselines`). scope-(a): a fragility/robustness structure, NOT a magnitude derivation
-and NOT a refutation of the principled graded-dimension baseline; nothing wired. -/
-theorem a3_target_fragile_but_sign_robust :
-    ((3.342031 : ℝ) / 0.4708 > 7) ∧ ((0.8128 : ℝ) > 1.585 * 0.4708) ∧
-    ((0.4708 : ℝ) > 0 ∧ (-4.591 : ℝ) < 0) :=
-  ⟨corpus_amplification_gt_seven, spread_exceeds_gap,
-   ⟨by norm_num, by norm_num⟩⟩
+/-- **Capstone: a small residual is fragile in size and robust in sign.** If every baseline of a class
+lies between `Gmin` and `Gmax < S`, and `S < 2 Gmin`, then for each of them the residual is positive and
+smaller than its baseline, so a relative baseline error is magnified. scope-(a): a structure of the
+target, not a derivation of its magnitude; nothing wired. -/
+theorem residual_fragile_but_sign_robust [LinearOrder R] [IsStrictOrderedRing R] {S G Gmin Gmax : R}
+    (hlo : Gmin ≤ G) (hhi : G ≤ Gmax) (hmax : Gmax < S) (hsmall : S < 2 * Gmin) :
+    0 < resid S G ∧ resid S G < G := by
+  refine ⟨resid_pos_of_le_max hhi hmax, ?_⟩
+  unfold resid
+  linarith
 
 end QOU.MassTheory.Mu3BaselineFragility

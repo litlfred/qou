@@ -65,9 +65,9 @@ theorem RogersDilogTheory.numerators (T : RogersDilogTheory K) {x : K}
   have h2' : (0 : K) < 2 - x := by linarith
   have h1 : (0 : K) < x + 1 := by linarith
   have hxx : (1 : K) - x * x ≠ 0 := by nlinarith
-  have hq : (1 / (2 - x)) * (2 - x) = 1 := by field_simp
-  have hr : (x / (x + 1)) * (x + 1) = x := by field_simp
-  have hs : ((1 - x) / x) * x = 1 - x := by field_simp
+  have hq : (1 / (2 - x)) * (2 - x) = 1 := by rw [one_div, inv_mul_cancel₀ h2'.ne']
+  have hr : (x / (x + 1)) * (x + 1) = x := div_mul_cancel₀ x h1.ne'
+  have hs : ((1 - x) / x) * x = 1 - x := div_mul_cancel₀ (1 - x) hx0.ne'
   have one_sub : ∀ t : K, 0 < t → t < 1 → T.L (1 - t) = T.L1 - T.L t := fun t h0 h1 => by
     have := T.reflection t h0 h1; linear_combination this
   exact FiveTwoFiveTermArguments.numerators_of_abel T.L T.L1 hx hq hr hs hxx
@@ -101,12 +101,22 @@ theorem SuslinDilogTheory.anharmonic (T : SuslinDilogTheory F A)
   have hA : T.D (1 / (1 - z)) = T.D z := by
     rw [T.inv_odd _ h1z, hrefl, neg_neg]
   have hB : T.D ((z - 1) / z) = T.D z := by
-    have : (z - 1) / z = 1 - 1 / z := by field_simp
+    have : (z - 1) / z = 1 - 1 / z := by rw [sub_div, div_self hz0]
     rw [this, hrefl, T.inv_odd _ hz0, neg_neg]
   refine ⟨hA, hB, ?_⟩
   have hne : (z - 1) / z ≠ 0 := div_ne_zero (sub_ne_zero.mpr hz1) hz0
   have : z / (z - 1) = 1 / ((z - 1) / z) := by
-    field_simp
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try have eq0 := mul_inv_cancel₀ hq
+    all_goals try have eq2 := mul_inv_cancel₀ hq2
+    all_goals try have eqs := mul_inv_cancel₀ hs
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+    all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+    all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+    all_goals try subst hST
+    · ring
   rw [this, T.inv_odd _ hne, hB]
 
 end QOU.QBeta.DilogTheory

@@ -325,8 +325,11 @@ theorem heckeCont_binet_odd_even (q : K) (hq : q ≠ 0) (m : ℕ) :
           _ = q ^ (2 * k + 2) - (q⁻¹) ^ (2 * k + 2) := by
                 have hqk : q ^ (2 * k) ≠ 0 := pow_ne_zero _ hq
                 simp only [pow_add, pow_one, inv_pow]
-                field_simp
-                ring
+                rw [← inv_pow q 2]
+                have e0 := mul_inv_cancel₀ hq
+                have eA := mul_inv_cancel₀ hqk
+                linear_combination (-(q ^ (2 * k))⁻¹ * ((q ^ (2 * k)) - 1) * ((q ^ (2 * k)) + 1)) * e0
+                  + ((q ^ (2 * k)) * (q * q⁻¹ - 1)) * eA
       refine ⟨?_, ?_⟩
       · rw [h2k3]
         calc
@@ -340,8 +343,11 @@ theorem heckeCont_binet_odd_even (q : K) (hq : q ≠ 0) (m : ℕ) :
           _ = q ^ (2 * k + 3) + (q⁻¹) ^ (2 * k + 3) := by
                 have hqk : q ^ (2 * k) ≠ 0 := pow_ne_zero _ hq
                 simp only [pow_add, pow_one, inv_pow]
-                field_simp
-                ring
+                rw [← inv_pow q 2, ← inv_pow q 3]
+                have e0 := mul_inv_cancel₀ hq
+                have eA := mul_inv_cancel₀ hqk
+                linear_combination (-(q ^ (2 * k))⁻¹ * ((q ^ (2 * k)) ^ 2 * q + q⁻¹)) * e0
+                  + ((q ^ (2 * k)) * q * (q * q⁻¹ - 1)) * eA
       · rwa [h2k2]
 
 /-- **Instantiation on `H₃(q)`'s `2 × 2` `(2,1)` hook matrix `r21b q`:**
@@ -361,7 +367,7 @@ theorem r21b_pow_succ_eq_continuant (q : K) (hq : q ≠ 0) (n : ℕ) :
 theorem r21b_odd_trace_eq_diff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
     ((r21b q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
   rw [r21b_pow_succ_eq_continuant q hq (2 * m)]
   have htr : (heckeCont (q - q⁻¹) (2 * m + 1) • r21b q +
       heckeCont (q - q⁻¹) (2 * m) • (1 : Matrix (Fin 2) (Fin 2) K)).trace =
@@ -380,8 +386,10 @@ theorem r21b_odd_trace_eq_diff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m
     _ = (q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1)) * (q + q⁻¹) := by
           have hqm : q ^ (2 * m) ≠ 0 := pow_ne_zero _ hq
           simp only [pow_add, pow_one, inv_pow]
-          field_simp
-          ring
+          have e0 := mul_inv_cancel₀ hq
+          have eA := mul_inv_cancel₀ hqm
+          linear_combination (-2 * (q ^ (2 * m))⁻¹ * ((q ^ (2 * m)) - 1) * ((q ^ (2 * m)) + 1)) * e0
+            + (2 * (q ^ (2 * m)) * (q * q⁻¹ - 1)) * eA
 
 /-- **Exact `H₃(q) ↔ H₂(q)` Convention-D Markov trace agreement for all odd powers `2m + 1`:**
 1. `τ_D^{(3)}(σ₁^{2m+1}) = tauTorusOdd q m`,
@@ -393,23 +401,29 @@ theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 
     heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 3 / (q ^ 2 + 1)) + heckeCont (q - q⁻¹) (2 * m) =
       tauTorusOdd q m := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
   refine ⟨?_, ?_, ?_⟩
   · unfold tauD3 y3 y21 tauTorusOdd
     rw [r21b_odd_trace_eq_diff q hq hq2 m]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold y2 y11 tauTorusOdd
-    have he : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have he : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]
+      linear_combination (1) * mul_inv_cancel₀ hq
     rw [he]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · have hb := heckeCont_binet_odd_even q hq m
     unfold tauTorusOdd
     apply mul_right_cancel₀ hs
     have hz : q ^ 3 / (q ^ 2 + 1) = q ^ 2 / (q + q⁻¹) := by
-      have he : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-      rw [he]; field_simp
+      have he : q + q⁻¹ = (q ^ 2 + 1) / q := by
+        rw [eq_div_iff hq]
+        linear_combination (1) * mul_inv_cancel₀ hq
+      rw [he]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · ring
     rw [hz]
     calc
       (heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 2 / (q + q⁻¹)) +
@@ -422,8 +436,17 @@ theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 
             (q + q⁻¹) := by
             have hqm : q ^ (2 * m) ≠ 0 := pow_ne_zero _ hq
             simp only [pow_add, pow_one, inv_pow]
-            field_simp
-            ring
+            rw [div_eq_mul_inv, div_eq_mul_inv, ← inv_pow (q + q⁻¹) 2]
+            have e0 := mul_inv_cancel₀ hq
+            have eA := mul_inv_cancel₀ hqm
+            have eC := mul_inv_cancel₀ hs
+            linear_combination (-(q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ ^ 2 * (q + q⁻¹) * (2 * (q ^ (2 * m)) ^ 2 * q
+                + (q ^ (2 * m)) ^ 2 * q⁻¹ - q)) * e0
+              + ((q ^ (2 * m)) * (q + q⁻¹)⁻¹ ^ 2 * (q + q⁻¹) * (2 * q + q⁻¹) * (q * q⁻¹ - 1)) * eA
+              + (2 * (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q ^ 2 * q⁻¹ + (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q * q⁻¹ ^ 2
+                - (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q - (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q⁻¹ + (q ^ (2 * m)) * q ^ 2
+                + (q ^ (2 * m)) * q * q⁻¹ - (q ^ (2 * m)) - (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q ^ 2 * q⁻¹
+                + (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q + (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q⁻¹ + (q ^ (2 * m))⁻¹) * eC
 
 /-- Classical `q = 1` value of `tauTorusOdd`: `tauTorusOdd 1 m = 1 / 2` for **every** `m : ℕ`. -/
 theorem tauTorusOdd_at_one (h2 : (2 : K) ≠ 0) (m : ℕ) :
@@ -431,8 +454,8 @@ theorem tauTorusOdd_at_one (h2 : (2 : K) ≠ 0) (m : ℕ) :
   unfold tauTorusOdd
   simp only [one_pow, inv_one]
   rw [show (1 : K) + 1 = 2 by ring, show (2 : K) ^ 2 = 2 * 2 by ring]
-  field_simp [h2]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2⁻¹ - 1) * (mul_inv_cancel₀ h2)
 
 /-- **Toroidal Inhomogeneous Resolvent Bridge (`#9213`):** because every torus knot `T(2, 2m+1)`
 has `Vol = 0`, `InhomogeneousLoopResolvent.eval` reduces identically to `wAlg` (`τ_D / τ_e`), so
@@ -475,11 +498,13 @@ theorem continuant_and_chebyshev_threshold_iff {q : K} (hq : 1 < q) :
   have hfac2 :
       (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) =
         (q ^ 3 + (q⁻¹) ^ 3) * ((q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6) := by
-    field_simp; ring
+    linear_combination (-3*(q + q⁻¹)*(q^2 - q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * mul_inv_cancel₀ (by positivity : q ≠ 0)
   have hfac3 :
       (q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6 =
         (q - q⁻¹) ^ 6 + 6 * (q - q⁻¹) ^ 4 + 9 * (q - q⁻¹) ^ 2 - 2 := by
-    field_simp; ring
+    linear_combination (6*q^4 - 15*q^3*q⁻¹ + 22*q^2*q⁻¹^2 + 9*q^2 - 15*q*q⁻¹^3 - 14*q*q⁻¹
+        + 6*q⁻¹^4 + 9*q⁻¹^2 + 4) * mul_inv_cancel₀ (by positivity : q ≠ 0)
   have hb3_pos : 0 < (q - q⁻¹) ^ 2 + 1 := by positivity
   have hc3_pos : 0 < q ^ 3 + (q⁻¹) ^ 3 := by positivity
   refine ⟨hfac1, hfac2, hfac3, ?_, ?_⟩
@@ -521,13 +546,16 @@ theorem continuant_sub_vs_super_crossover :
   · intro q hq1 hqle
     have hq0 : 0 < q := by linarith
     have hh_pos : 0 < q - q⁻¹ := by
-      have : q - q⁻¹ = (q - 1) * (q + 1) / q := by field_simp; ring
+      have : q - q⁻¹ = (q - 1) * (q + 1) / q := by
+        rw [eq_div_iff (by positivity)]
+        linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
       rw [this]
       have : 0 < q - 1 := sub_pos.mpr hq1
       positivity
     have hh_le : q - q⁻¹ ≤ 11 / 30 := by
       have hdiff : 11 / 30 - (q - q⁻¹) = (6 - 5 * q) * (6 * q + 5) / (30 * q) := by
-        field_simp; ring
+        rw [eq_div_iff (by positivity)]
+        linear_combination (30) * mul_inv_cancel₀ (by positivity : q ≠ 0)
       have h65 : 0 ≤ 6 - 5 * q := by linarith
       have hnn : 0 ≤ 11 / 30 - (q - q⁻¹) := by rw [hdiff]; positivity
       linarith
@@ -550,7 +578,8 @@ theorem continuant_sub_vs_super_crossover :
     have hq0 : 0 < q := by linarith
     have hh_ge : 7 / 12 ≤ q - q⁻¹ := by
       have hdiff : (q - q⁻¹) - 7 / 12 = (3 * q - 4) * (4 * q + 3) / (12 * q) := by
-        field_simp; ring
+        rw [eq_div_iff (by positivity)]
+        linear_combination (-12) * mul_inv_cancel₀ (by positivity : q ≠ 0)
       have h34 : 0 ≤ 3 * q - 4 := by linarith
       have hnn : 0 ≤ (q - q⁻¹) - 7 / 12 := by rw [hdiff]; positivity
       linarith
@@ -570,7 +599,9 @@ theorem tauTorusOdd_subadditive_low_q (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7)
     tauTorusOdd q 4 < 3 * tauTorusOdd q 1 := by
   have hq0 : 0 < q := by linarith
   have hs2_gt4 : 4 < (q + q⁻¹) ^ 2 := by
-    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by field_simp; ring
+    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by
+      rw [eq_div_iff (by positivity)]
+      linear_combination (2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
     have hpos : 0 < (q + q⁻¹) ^ 2 - 4 := by rw [hid]; positivity
     linarith
@@ -578,14 +609,18 @@ theorem tauTorusOdd_subadditive_low_q (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7)
   have hS_gt2 : 2 < S := by
     show 2 < q ^ 3 + (q⁻¹) ^ 3
     have hid : q ^ 3 + (q⁻¹) ^ 3 - 2 = (q - 1) ^ 2 * (q ^ 2 + q + 1) ^ 2 / q ^ 3 := by
-      field_simp; ring
+      rw [eq_div_iff (by positivity)]
+      linear_combination (q^2*q⁻¹^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
     have hpos : 0 < q ^ 3 + (q⁻¹) ^ 3 - 2 := by rw [hid]; positivity
     linarith
   have hnum_lt4 : 3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9) < 4 := by
     have hid : 4 - (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) =
         (S - 2) * (S ^ 2 + 2 * S - 2) := by
-      dsimp [S]; field_simp; ring
+      dsimp [S]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-3*(q + q⁻¹)*(q^2 - q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
+          + 1)) * (mul_inv_cancel₀ hq0.ne')
     have hS2 : 0 < S ^ 2 + 2 * S - 2 := by nlinarith
     have hpos : 0 < 4 - (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) := by
       rw [hid]; exact mul_pos (by linarith) hS2
@@ -630,7 +665,9 @@ theorem tauTorusOdd_superadditive_high_q (q : K) (hqge : 4 / 3 ≤ q) :
   have hq1 : 1 < q := by linarith
   have hq0 : 0 < q := by linarith
   have hs2_gt4 : 4 < (q + q⁻¹) ^ 2 := by
-    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by field_simp; ring
+    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by
+      rw [eq_div_iff (by positivity)]
+      linear_combination (2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
     have hpos : 0 < (q + q⁻¹) ^ 2 - 4 := by rw [hid]; positivity
     linarith
@@ -686,11 +723,13 @@ theorem hook21_t29_strict_superadditive {q : K} (hq : 1 < q) :
   rw [show 2 * 4 + 1 = 9 by omega] at ht9
   have hid : ((r21b q) ^ 9).trace - 3 * ((r21b q) ^ 3).trace = (q ^ 3 - (q⁻¹) ^ 3) ^ 3 := by
     rw [ht9, ht3]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (3*(q - q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * (mul_inv_cancel₀ hq0.ne')
   have hdiff_pos : 0 < q ^ 3 - (q⁻¹) ^ 3 := by
     have he : q ^ 3 - (q⁻¹) ^ 3 = (q - 1) * (q + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3 := by
-      field_simp; ring
+      rw [eq_div_iff (by positivity)]
+      linear_combination (-q^2*q⁻¹^2 - q*q⁻¹ - 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
     rw [he]; positivity
   have hcube_pos : 0 < (q ^ 3 - (q⁻¹) ^ 3) ^ 3 := pow_pos hdiff_pos 3
@@ -704,21 +743,26 @@ theorem qIntBal_t29_strict_superadditive {q : K} (hq : 1 < q) :
     3 * qIntBal q 3 < qIntBal q 9 := by
   have hq0 : 0 < q := by linarith
   have hh_pos : 0 < q - q⁻¹ := by
-    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by field_simp; ring
+    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by
+      rw [eq_div_iff (by positivity)]
+      linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
     rw [he]; positivity
   have hq3_eq : qIntBal q 3 = (q - q⁻¹) ^ 2 + 3 := by
     unfold qIntBal
     rw [div_eq_iff hh_pos.ne']
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (3*(q - q⁻¹)) * (mul_inv_cancel₀ hq0.ne')
   have hid : qIntBal q 9 - 3 * qIntBal q 3 = (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 := by
     rw [hq3_eq]
     unfold qIntBal
     apply mul_right_cancel₀ hh_pos.ne'
     rw [sub_mul, div_mul_cancel₀ _ hh_pos.ne']
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (3*(q - q⁻¹)*(3*q^6 - 9*q^5*q⁻¹ + 19*q^4*q⁻¹^2
+        + 9*q^4 - 23*q^3*q⁻¹^3 - 26*q^3*q⁻¹ + 19*q^2*q⁻¹^4 + 37*q^2*q⁻¹^2
+        + 10*q^2 - 9*q*q⁻¹^5 - 26*q*q⁻¹^3 - 17*q*q⁻¹ + 3*q⁻¹^6 + 9*q⁻¹^4 + 10*q⁻¹^2
+        + 3)) * (mul_inv_cancel₀ hq0.ne')
   have hpos : 0 < (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 := by
     rw [hq3_eq]; positivity
   exact ⟨hid, hq3_eq, by linarith⟩
@@ -732,7 +776,9 @@ theorem deltaContinuant_t29_strict_superadditive {q : K} (hq : 1 < q) :
     3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 := by
   have hq0 : 0 < q := by linarith
   have hh_pos : 0 < q - q⁻¹ := by
-    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by field_simp; ring
+    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by
+      rw [eq_div_iff (by positivity)]
+      linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
     have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
     rw [he]; positivity
   have hid :
@@ -769,10 +815,15 @@ theorem deltaTauTorus_t29_strict_superadditive {q : K} (hq : 1 < q) :
         (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) := by
     unfold tauTorusOdd deltaTauQuotientPoly
     rw [show 2 * 4 + 1 = 9 by omega, show 2 * 1 + 1 = 3 by omega]
-    have he : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-    rw [he]
-    field_simp
-    ring
+    rw [eq_div_iff (by positivity)]
+    simp only [div_eq_mul_inv, ← inv_pow]
+    have e0 := mul_inv_cancel₀ (by positivity : q ≠ 0)
+    have eC := mul_inv_cancel₀ hs
+    linear_combination ((q + q⁻¹)⁻¹^2*(q + q⁻¹)*(q^2 + 1)*(2*q^15 - q^14*q⁻¹ + q^13*q⁻¹^2 - q^13 - q^12*q⁻¹^3 +
+      q^11*q⁻¹^4 + q^11 - q^10*q⁻¹^5 + q^9*q⁻¹^6 - 7*q^9 - q^8*q⁻¹^7 + 3*q^8*q⁻¹ + 4*q^7 -
+      q^6*q⁻¹^7 + 3*q^6*q⁻¹ - q^5*q⁻¹^6 - q^5 - q^4*q⁻¹^5 - q^3*q⁻¹^4 + q^3 - q^2*q⁻¹^3 - q*q⁻¹^2
+      - q - q⁻¹)) * e0 + (-(q^2 + 1)*(q^4 - q^2 + 1)*(q^12 - 4*q^6 + 1)*((q + q⁻¹)⁻¹*q + (q +
+      q⁻¹)⁻¹*q⁻¹ + 1)) * eC
   have hQ_pos : 0 < deltaTauQuotientPoly q := by
     unfold deltaTauQuotientPoly
     dsimp only

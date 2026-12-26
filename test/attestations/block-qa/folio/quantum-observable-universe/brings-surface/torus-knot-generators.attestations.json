@@ -322,6 +322,23 @@
         "reviewed_sha": "7a0030159be64765ec8812b681d477fd579e76f5",
         "evidence": "QOU.Torsion.torus_knot_generators proves finiteness of torusKnotPairs g for every g, the g=4 set equals the six pairs, and with the unknot card 7; bounds by parity lemma + omega, enumeration by decide. Embedding criterion imposed as definition, disclosed in proof.",
         "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
+      },
+      {
+        "field_hash": {
+          "md": "75ce6045ca88",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.019Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 <= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed 'cannot embed' wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
       }
     ],
     "proof-rater-strategy-clarity": [

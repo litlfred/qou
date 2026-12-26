@@ -17,7 +17,7 @@ $a + b + c = 3$, of which there are $\binom{3+2}{2} = 10$; on
 $\mathrm{Sym}^3$ of a two-dimensional space there are $\binom{4}{3} = 4$. The weight of
 $u^a d^b s^c$ in quark-count coordinates is $(a,b,c)$; these are the lattice
 points of the triangle with corners $(3,0,0), (0,3,0), (0,0,3)$, and the
-formulas $I_3 = \tfrac12(a - b)$, $Y = \tfrac13(a + b - 2c)$ give the table.
+formulas $I_3 = \tfrac12(a - b)$, $Y_s = \tfrac13(a + b - 2c)$ give the table.
 The ten weights are pairwise distinct, so each decuplet state is fixed by its weight.
 
 *Symmetriser.* In the normalisation $(T_i - q)(T_i + q^{-1}) = 0$, that is

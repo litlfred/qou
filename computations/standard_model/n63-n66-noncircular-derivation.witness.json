@@ -1,0 +1,615 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:16:02.098292+00:00",
+  "commitSha": "b178b1c7f802a6b39d766201fab0bf6d37177ad6",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_n63_n66_ring_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy polynomial/rational ring certification matching N63N66NonCircularDerivation.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "3.3696210010154556813e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual 125-dps python-flint (flint.arb) vs 115-dps mpmath cross-check across all 5 patches"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e100",
+      "computed": "1.5951848285773700543e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Rigorous python-flint Arb ball error radii across all N63/N66 quantities"
+    },
+    {
+      "name": "n63_laurent_regularity_and_n66_verma_slab_wilson_all_patches",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N63N66NonCircularDerivation Theorems 1, 2, 3, and 4 across 5 patches"
+    },
+    {
+      "name": "n63_laurent_decay_vs_double_pole_o1_persistence_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N63N66NonCircularDerivation Theorem 2 (Obstruction 1: pole vs pole-free scaling)"
+    },
+    {
+      "name": "n66_bring_5d_normal_orthogonal_split_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N63N66NonCircularDerivation Theorem 3 (Bring 5D = W_4 + R*1_5 Pythagorean split)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 392,
+  "computation": "n63-n66-noncircular-derivation",
+  "scriptFile": "n63_n66_noncircular_derivation_probe.py",
+  "scriptHash": "de14cdb49120",
+  "scriptCommitSha": "b178b1c7f802a6b39d766201fab0bf6d37177ad6",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n63_n66_noncircular_derivation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n63_n66_noncircular_derivation_probe.py"
+  },
+  "description": "Non-circular Stage-T2 first-principles derivation & obstruction audit for reopened N63 (microscopic Laurent regularity of S_q, a^{d_O - D} scaling, and 3 constructive obstructions) and N66 (5D Bring normal 1_5 perp W_4, N18 Verma half-chain l^2 convergence, and 4 boundary-hopping obstructions).",
+  "data": {
+    "lean_companion": "QOU.StandardModel.N63N66NonCircularDerivation",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "working_dps_mpmath": 115,
+      "working_dps_flint": 125,
+      "output_dps": 85,
+      "sympy_defects": {
+        "n63_laurent_xy_sos": 0,
+        "n63_bulk_gap_pos_and_upper": 0,
+        "n63_pole_and_kinetic_shift": 0,
+        "n66_bring_5d_normal_orthogonal_split": 0,
+        "n66_verma_half_chain_geom_and_q4_fac": 0,
+        "n66_z_axis_pair_and_bulk_gap_lock": 0,
+        "n66_n32_n18_n64_algebraic_decomposition": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "3.3696210010154556813e-114",
+      "global_max_flint_arb_radius": "1.5951848285773700543e-108"
+    },
+    "partI_N63_noncircular_audit": {
+      "verdict": "PROVED_LAURENT_REGULARITY_AND_SINGLE_SCALE_LAW_REMAINS_CONDITIONAL",
+      "premise_structure": "QOU.StandardModel.N63N66NonCircularDerivation.N63SingleScaleInfraredTruncationPremise",
+      "global_instances": 0,
+      "noncircular_derivations": [
+        "Every microscopic coefficient in QOU's canonical action S_q and tr(D_nabla^4) lies in pole-free Z[q, q^{-1}], strictly invariant under external length rescaling a -> lambda a and uniformly bounded on 1 < q <= 2.",
+        "Single-scale action homogeneity in arbitrary spacetime dimension D uniquely forces c_O(a) = c_tilde(q) a^{d_O - D} (a^{d_O - 4} at D = 4; a^{4 - D} at d_O = 4).",
+        "O(a^0) canonical kinetic terms uniquely fix doubled field dimensions (w_psi, w_phi, w_F, w_A) = (D-1, D-2, D, D-2) -> (3, 2, 4, 2) at D = 4.",
+        "Laurent-regular d = 6 suppression decays by >19,000x from q = 1.15 to q = 1.001."
+      ],
+      "constructive_obstructions_exposing_irreducible_premises": [
+        "Obstruction 1 (Two-Scale / (q - 1)^{-2} Pole): Allowing QOU's correlation ratio xi/a ~ (q - 1)^{-1} into Z[q, q^{-1}, (q-1)^{-1}] lets a d = 6 operator survive at O(1) as q -> 1^+ (amp -> 1.0000).",
+        "Obstruction 2 (Finite-q_0 Non-Vanishing Irrelevant Tail): At fixed q_0 > 1, a/xi = ln(q_0) = 0.10434 is an invertible unit, so d = 6 amplitudes are strictly nonzero (~1.089% at E = 1/xi); exact d <= 4 vanishing is false at finite a and holds only as an IR truncation E << 1/a.",
+        "Obstruction 3 (Kinetic a^beta Shift): Non-canonical kinetic weight a^beta shifts w_phi = D - 2 + beta and phi^4 marginality by 4 beta."
+      ],
+      "laurent_decay_ratio_q115_to_q1001": "19552.935564796954259",
+      "proton_patch_q0_summary": {
+        "patch": "patch_q0_proton_anchor",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "eps_a_over_xi_ln_q_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+        "S_q_coeffs_pole_free_laurent": {
+          "q_grav": "1.109978582751380807591669095610768879874",
+          "qi2_dirac_XX": "0.8116537543657580581322148221417521249185",
+          "2_qi_hq_dirac_XY": "0.1785290591799668680572161206786836221924",
+          "hq2_dirac_YY": "0.009817186454275073810569057179564252889049",
+          "qi4_dirac4_YM": "0.6587818169760303180113037345402395018435",
+          "bulk_gap_Q": "0.01089686670712229975249197809186281588924"
+        },
+        "d6_suppression_eps2_laurent_regular": "0.01088698591679619204027377616041849397069",
+        "d8_suppression_eps4_laurent_regular": "0.000118526462352518622114417733450220719449",
+        "obstruction1_double_pole_amp_exact_qm1": "1.0",
+        "obstruction1_double_pole_amp_log_ratio": "0.9001013716355324951067751508737190775645"
+      },
+      "five_patch_sweep": [
+        {
+          "patch": "patch_1001_1000_near_continuum",
+          "q_85dps": "1.001",
+          "eps_a_over_xi_ln_q_85dps": "0.0009995003330835331668093989205350114607550623931665519970196668289003249576587195542963",
+          "S_q_coeffs_pole_free_laurent": {
+            "q_grav": "1.001",
+            "qi2_dirac_XX": "0.998002996004994006992008990010988012986",
+            "2_qi_hq_dirac_XY": "0.001996005992009988013984017980021976025972",
+            "hq2_dirac_YY": "0.000000998002996004994006992008990010988012986",
+            "qi4_dirac4_YM": "0.9960099800349440838801647802856364544407",
+            "bulk_gap_Q": "0.000000999000999000999000999000999000999000999"
+          },
+          "d6_suppression_eps2_laurent_regular": "0.0000009990009158340937450920553271663758518007",
+          "d8_suppression_eps4_laurent_regular": "9.980028298373580547811924377413582365408e-13",
+          "obstruction1_double_pole_amp_exact_qm1": "1.0",
+          "obstruction1_double_pole_amp_log_ratio": "0.9990009158340937450920553271663758518007"
+        },
+        {
+          "patch": "patch_101_100",
+          "q_85dps": "1.01",
+          "eps_a_over_xi_ln_q_85dps": "0.009950330853168082848215357544260741688679609940058797864609559766866664247638911032686",
+          "S_q_coeffs_pole_free_laurent": {
+            "q_grav": "1.01",
+            "qi2_dirac_XX": "0.9802960494069208901088128614841682188021",
+            "2_qi_hq_dirac_XY": "0.01960592098813841780217625722968336437604",
+            "hq2_dirac_YY": "0.00009802960494069208901088128614841682188021",
+            "qi4_dirac4_YM": "0.9609803444828162828240494671935773147751",
+            "bulk_gap_Q": "0.00009900990099009900990099009900990099009901"
+          },
+          "d6_suppression_eps2_laurent_regular": "0.00009900908408750866750994302816603212912587",
+          "d8_suppression_eps4_laurent_regular": "0.000000009802798731847362032097807111175840580191",
+          "obstruction1_double_pole_amp_exact_qm1": "1.0",
+          "obstruction1_double_pole_amp_log_ratio": "0.9900908408750866750994302816603212912587"
+        },
+        {
+          "patch": "patch_105_100",
+          "q_85dps": "1.05",
+          "eps_a_over_xi_ln_q_85dps": "0.04879016416943200306537440422316465860797366441558241004007657311410792432363103881941",
+          "S_q_coeffs_pole_free_laurent": {
+            "q_grav": "1.05",
+            "qi2_dirac_XX": "0.9070294784580498866213151927437641723356",
+            "2_qi_hq_dirac_XY": "0.09070294784580498866213151927437641723356",
+            "hq2_dirac_YY": "0.002267573696145124716553287981859410430839",
+            "qi4_dirac4_YM": "0.8227024747918819833299911045294913127761",
+            "bulk_gap_Q": "0.002380952380952380952380952380952380952381"
+          },
+          "d6_suppression_eps2_laurent_regular": "0.002380480119680126461523443469646034094173",
+          "d8_suppression_eps4_laurent_regular": "0.000005666685600192309201587323267489928287111",
+          "obstruction1_double_pole_amp_exact_qm1": "1.0",
+          "obstruction1_double_pole_amp_log_ratio": "0.9521920478720505846093773878584136376691"
+        },
+        {
+          "patch": "patch_q0_proton_anchor",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "eps_a_over_xi_ln_q_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+          "S_q_coeffs_pole_free_laurent": {
+            "q_grav": "1.109978582751380807591669095610768879874",
+            "qi2_dirac_XX": "0.8116537543657580581322148221417521249185",
+            "2_qi_hq_dirac_XY": "0.1785290591799668680572161206786836221924",
+            "hq2_dirac_YY": "0.009817186454275073810569057179564252889049",
+            "qi4_dirac4_YM": "0.6587818169760303180113037345402395018435",
+            "bulk_gap_Q": "0.01089686670712229975249197809186281588924"
+          },
+          "d6_suppression_eps2_laurent_regular": "0.01088698591679619204027377616041849397069",
+          "d8_suppression_eps4_laurent_regular": "0.000118526462352518622114417733450220719449",
+          "obstruction1_double_pole_amp_exact_qm1": "1.0",
+          "obstruction1_double_pole_amp_log_ratio": "0.9001013716355324951067751508737190775645"
+        },
+        {
+          "patch": "patch_115_100",
+          "q_85dps": "1.15",
+          "eps_a_over_xi_ln_q_85dps": "0.1397619423751586973715292556676553427657786918514075118446274670220270143377511023565",
+          "S_q_coeffs_pole_free_laurent": {
+            "q_grav": "1.15",
+            "qi2_dirac_XX": "0.7561436672967863894139886578449905482042",
+            "2_qi_hq_dirac_XY": "0.2268431001890359168241965973534971644612",
+            "hq2_dirac_YY": "0.01701323251417769376181474480151228733459",
+            "qi4_dirac4_YM": "0.5717532455930331867024488906200306602678",
+            "bulk_gap_Q": "0.01956521739130434782608695652173913043478"
+          },
+          "d6_suppression_eps2_laurent_regular": "0.01953340053647718034641449677735470662859",
+          "d8_suppression_eps4_laurent_regular": "0.0003815537365184469969650708951409056573895",
+          "obstruction1_double_pole_amp_exact_qm1": "1.0",
+          "obstruction1_double_pole_amp_log_ratio": "0.8681511349545413487295331901046536279374"
+        }
+      ]
+    },
+    "partII_N66_noncircular_audit": {
+      "verdict": "INDEPENDENT_STRUCTURAL_POSTULATE_CANNOT_COLLAPSE_TO_N34_N18_N64_N32",
+      "premise_structure": "QOU.StandardModel.N63N66NonCircularDerivation.N66BoundaryHoppingAndWilsonCouplingPremise",
+      "global_instances": 0,
+      "noncircular_geometry_and_algebra_supplied_by_QOU": [
+        "N34 + N64 supplies a canonical S_5-invariant 5th ambient normal 1_5 = (1,1,1,1,1) perp W_4 with exact cleared Pythagorean split 25 sum(x_i^2) = sum((5 x_i - S)^2) + 5 S^2.",
+        "N18's highest-weight Verma ladder m in N supplies a one-sided half-chain with boundary m = 0 on which phi_m = phi_0 q^{-2m} has exact convergent l^2(N) norm q^4/(q^4 - 1) = q^2/([2]_q h) while psi_m = psi_0 q^{2m} diverges strictly.",
+        "N32 root flip S(q^{-1}, z) = -S(q, z^{-1}), N18 slot match q^{-1} phi_m = phi_0 K_m, and N64 bulk dispersion S(q,z)S(q,z^{-1}) = |Q|(|Q|+4) - (z-z^{-1})^2 (with h^2 = |Q|(|Q|+4)) hold identically over any [CommRing R]."
+      ],
+      "four_constructive_obstructions_against_collapse": [
+        "Obstruction 1 (Boundaryless Z / Z*1_5 Non-Normalizability): On any translation-invariant 5th axis Z (including Bring's normal Z*1_5 in Z^5), phi_k^2 + phi_{-k}^2 = phi_0^2(2 + (q^{2k} - q^{-2k})^2) > 2 phi_0^2; zero normalizable zero modes exist (complementing T2N66ThermalCircleWall's closed-circle S^1 no-go).",
+        "Obstruction 2 (Finite-Slab Mirror Pairing): On any finite slab [0, L_s], m = 0 left-handed and m = L_s right-handed zero modes have identical l^2 norm (net global chirality 0) and strictly positive inter-wall overlap q^{-2 L_s} > 0.",
+        "Obstruction 3 (Tensor-Factorization Doubler Persistence at r = 0): Without coupling W_{A_4^*} into the 5th-direction mass (r = 0), all 30 A_4^* naive zeros keep transfer ratio q^{-1} < 1 and stay localized on the m = 0 brane.",
+        "Obstruction 4 (A_4^* Wilson Threshold Window): Expelling all 29 non-origin A_4^* doublers (W >= 4) while retaining the origin (W = 0) holds iff 0 < 1 - q^{-1} < 4 r (r_min(q_0) = 0.02477, satisfied by canonical r = 1/2)."
+      ],
+      "bring_5d_orthogonal_split_checks": [
+        {
+          "vector": "fundamental_A4star_weight_1",
+          "S_fifth_normal_coord": "0.0",
+          "W4_projection_sum_residual": "0.0",
+          "pythagorean_5d_4d_1d_residual": "0.0"
+        },
+        {
+          "vector": "pure_5th_normal_1_5",
+          "S_fifth_normal_coord": "5.0",
+          "W4_projection_sum_residual": "0.0",
+          "pythagorean_5d_4d_1d_residual": "0.0"
+        },
+        {
+          "vector": "mixed_q0_5d_vector",
+          "S_fifth_normal_coord": "2.24294932087388623102229649163",
+          "W4_projection_sum_residual": "0.0",
+          "pythagorean_5d_4d_1d_residual": "0.0"
+        }
+      ],
+      "proton_patch_q0_summary": {
+        "patch": "patch_q0_proton_anchor",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "qi_origin_transfer_ratio": "0.9009182839557414921608228824810939360147",
+        "verma_half_chain_exact_l2_norm_sq": "2.930676176567509076841396056022376056793",
+        "bulk_gap_h2_eq_Q_Qplus4": "0.04370620853252198940201933567738830976821",
+        "a4star_wilson_r_min_threshold": "0.02477042901106462695979427937972651599631",
+        "obstruction3_r0_doubler_transfer_ratio": "0.9009182839557414921608228824810939360147",
+        "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.900918283955741492160822882481093936015",
+        "slab_and_Z_axis_scaling_table": [
+          {
+            "L_s": "1",
+            "plus_verma_l2_partial": "1.0",
+            "minus_growing_l2_partial": "1.0",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.811653754365758058132214822142",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.17673506679437625555841391732"
+          },
+          {
+            "L_s": "4",
+            "plus_verma_l2_partial": "2.37868231423116190759963749249",
+            "minus_growing_l2_partial": "8.31977597770868103823537924069",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.433993482378239907693723547213",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "5.49760534816160942520442452893"
+          },
+          {
+            "L_s": "8",
+            "plus_verma_l2_partial": "2.82670794340233277046609182036",
+            "minus_growing_l2_partial": "52.4915882312884553727660534184",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.188350342746791633285780771373",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "28.2236645641351307846082181733"
+          },
+          {
+            "L_s": "16",
+            "plus_verma_l2_partial": "2.92698781495529276770377022649",
+            "minus_growing_l2_partial": "1532.13438311486193218833622581",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.0354758516128338836219285275959",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "794.575241428817081970123228092"
+          },
+          {
+            "L_s": "32",
+            "plus_verma_l2_partial": "2.93067153463146331272202954766",
+            "minus_growing_l2_partial": "1218926.25350164700478729501975",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.00125853604765580846181112247042",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "631347.814291662953686538927311"
+          },
+          {
+            "L_s": "64",
+            "plus_verma_l2_partial": "2.93067617656015665407109826321",
+            "minus_growing_l2_partial": "769567644855.313141822923864757",
+            "finite_slab_interwall_overlap_q_m2Ls": "0.0000015839129832491033876639258077",
+            "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "398600062608.86013255462646452"
+          }
+        ]
+      },
+      "five_patch_sweep": [
+        {
+          "patch": "patch_1001_1000_near_continuum",
+          "q_85dps": "1.001",
+          "qi_origin_transfer_ratio": "0.999000999000999000999000999000999000999",
+          "verma_half_chain_exact_l2_norm_sq": "250.6253123437656796289355478354650799561",
+          "bulk_gap_h2_eq_Q_Qplus4": "0.000003996004994006992008990010988012986014984",
+          "a4star_wilson_r_min_threshold": "0.0002497502497502497502497502497502497502498",
+          "obstruction3_r0_doubler_transfer_ratio": "0.999000999000999000999000999000999000999",
+          "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.999000999000999000999000999000999000999",
+          "slab_and_Z_axis_scaling_table": [
+            {
+              "L_s": "1",
+              "plus_verma_l2_partial": "1.0",
+              "minus_growing_l2_partial": "1.0",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.998002996004994006992008990011",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.00001598403594408388016478029"
+            },
+            {
+              "L_s": "4",
+              "plus_verma_l2_partial": "3.97612349772479814070600275171",
+              "minus_growing_l2_partial": "4.02410028056684895280049622007",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.992035880329209712574423579416",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.00025574968492611339789120506"
+            },
+            {
+              "L_s": "8",
+              "plus_verma_l2_partial": "7.88916654311493988295099291078",
+              "minus_growing_l2_partial": "8.11307131849406467989532132537",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.984135187860550093945009757051",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.00102306414760579339783939562"
+            },
+            {
+              "L_s": "16",
+              "plus_verma_l2_partial": "15.5299984381332214302558259811",
+              "minus_growing_l2_partial": "16.4898255367748540723867889111",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.968522067985320224995425954134",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.00409330325067328995997858707"
+            },
+            {
+              "L_s": "32",
+              "plus_verma_l2_partial": "30.0976804636384600115708304695",
+              "minus_growing_l2_partial": "34.0689410324894954736632203879",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.938034996174561251909805967071",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.01638996813419513236237754703"
+            },
+            {
+              "L_s": "64",
+              "plus_verma_l2_partial": "56.5809200680521203079687382699",
+              "minus_growing_l2_partial": "72.7876218376700931093648678382",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.879909654048209142504411296032",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.06582850359222046131786878648"
+            }
+          ]
+        },
+        {
+          "patch": "patch_101_100",
+          "q_85dps": "1.01",
+          "qi_origin_transfer_ratio": "0.9900990099009900990099009900990099009901",
+          "verma_half_chain_exact_l2_norm_sq": "25.62810939116604493004508667986240767845",
+          "bulk_gap_h2_eq_Q_Qplus4": "0.0003960494069208901088128614841682188020782",
+          "a4star_wilson_r_min_threshold": "0.002475247524752475247524752475247524752475",
+          "obstruction3_r0_doubler_transfer_ratio": "0.9900990099009900990099009900990099009901",
+          "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.99009900990099009900990099009900990099",
+          "slab_and_Z_axis_scaling_table": [
+            {
+              "L_s": "1",
+              "plus_verma_l2_partial": "1.0",
+              "minus_growing_l2_partial": "1.0",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.980296049406920890108812861484",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.00158435448281628282404946719"
+            },
+            {
+              "L_s": "4",
+              "plus_verma_l2_partial": "3.77191279223028223211562842917",
+              "minus_growing_l2_partial": "4.250285745760049820661201",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.923483222482312251347224259873",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.02539990713001434851966772034"
+            },
+            {
+              "L_s": "8",
+              "plus_verma_l2_partial": "6.98868022063226063080136898319",
+              "minus_growing_l2_partial": "9.2340800460618804438845165926",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.852821262206315828001042108329",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.10224478380227074781770490773"
+            },
+            {
+              "L_s": "16",
+              "plus_verma_l2_partial": "12.0715760355255557122184747578",
+              "minus_growing_l2_partial": "21.9303923302046662817162951175",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.727304105271173693655413557164",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.41943313102385607795019590744"
+            },
+            {
+              "L_s": "32",
+              "plus_verma_l2_partial": "18.4570928398654788049656022532",
+              "minus_growing_l2_partial": "63.3889628131834428249878206517",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.528971261544302506200724643326",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "3.85365667549589953173741420526"
+            },
+            {
+              "L_s": "64",
+              "plus_verma_l2_partial": "23.6215829793210795310275356407",
+              "minus_growing_l2_partial": "289.93135907556390255095824131",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.279810595539770887437180485644",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "12.8506697725941087064644375443"
+            }
+          ]
+        },
+        {
+          "patch": "patch_105_100",
+          "q_85dps": "1.05",
+          "qi_origin_transfer_ratio": "0.9523809523809523809523809523809523809524",
+          "verma_half_chain_exact_l2_norm_sq": "5.640236652069255532032133638815579594559",
+          "bulk_gap_h2_eq_Q_Qplus4": "0.009529478458049886621315192743764172335601",
+          "a4star_wilson_r_min_threshold": "0.0119047619047619047619047619047619047619",
+          "obstruction3_r0_doubler_transfer_ratio": "0.9523809523809523809523809523809523809524",
+          "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.952380952380952380952380952380952380952",
+          "slab_and_Z_axis_scaling_table": [
+            {
+              "L_s": "1",
+              "plus_verma_l2_partial": "1.0",
+              "minus_growing_l2_partial": "1.0",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.907029478458049886621315192744",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.03820872479188198332999110453"
+            },
+            {
+              "L_s": "4",
+              "plus_verma_l2_partial": "3.05637925499812871678799599775",
+              "minus_growing_l2_partial": "5.488818019811191650390625",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.676839362028687210230297955711",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.64098611037333593074748706776"
+            },
+            {
+              "L_s": "8",
+              "plus_verma_l2_partial": "4.45654180728826365670163511368",
+              "minus_growing_l2_partial": "17.4702193955098975788215434089",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.458111521991400310140492438858",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "4.97480763518488211507545024393"
+            },
+            {
+              "L_s": "16",
+              "plus_verma_l2_partial": "5.39181915259304877329011851193",
+              "minus_growing_l2_partial": "100.714792258778010978003820427",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.209866166581277249979540004655",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "22.7487110070937991403387783456"
+            },
+            {
+              "L_s": "32",
+              "plus_verma_l2_partial": "5.62929539944940828896601717326",
+              "minus_growing_l2_partial": "2387.4106325327381334308577296",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.044043807875520412010342519785",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "515.503852484270573121552607597"
+            },
+            {
+              "L_s": "64",
+              "plus_verma_l2_partial": "5.64021542760363893501982524545",
+              "minus_growing_l2_partial": "1233102.15792981201573340268308",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.00193985701217575386882400773737",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "265742.221926124595943334054865"
+            }
+          ]
+        },
+        {
+          "patch": "patch_q0_proton_anchor",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "qi_origin_transfer_ratio": "0.9009182839557414921608228824810939360147",
+          "verma_half_chain_exact_l2_norm_sq": "2.930676176567509076841396056022376056793",
+          "bulk_gap_h2_eq_Q_Qplus4": "0.04370620853252198940201933567738830976821",
+          "a4star_wilson_r_min_threshold": "0.02477042901106462695979427937972651599631",
+          "obstruction3_r0_doubler_transfer_ratio": "0.9009182839557414921608228824810939360147",
+          "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.900918283955741492160822882481093936015",
+          "slab_and_Z_axis_scaling_table": [
+            {
+              "L_s": "1",
+              "plus_verma_l2_partial": "1.0",
+              "minus_growing_l2_partial": "1.0",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.811653754365758058132214822142",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.17673506679437625555841391732"
+            },
+            {
+              "L_s": "4",
+              "plus_verma_l2_partial": "2.37868231423116190759963749249",
+              "minus_growing_l2_partial": "8.31977597770868103823537924069",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.433993482378239907693723547213",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "5.49760534816160942520442452893"
+            },
+            {
+              "L_s": "8",
+              "plus_verma_l2_partial": "2.82670794340233277046609182036",
+              "minus_growing_l2_partial": "52.4915882312884553727660534184",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.188350342746791633285780771373",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "28.2236645641351307846082181733"
+            },
+            {
+              "L_s": "16",
+              "plus_verma_l2_partial": "2.92698781495529276770377022649",
+              "minus_growing_l2_partial": "1532.13438311486193218833622581",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.0354758516128338836219285275959",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "794.575241428817081970123228092"
+            },
+            {
+              "L_s": "32",
+              "plus_verma_l2_partial": "2.93067153463146331272202954766",
+              "minus_growing_l2_partial": "1218926.25350164700478729501975",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.00125853604765580846181112247042",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "631347.814291662953686538927311"
+            },
+            {
+              "L_s": "64",
+              "plus_verma_l2_partial": "2.93067617656015665407109826321",
+              "minus_growing_l2_partial": "769567644855.313141822923864757",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.0000015839129832491033876639258077",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "398600062608.86013255462646452"
+            }
+          ]
+        },
+        {
+          "patch": "patch_115_100",
+          "q_85dps": "1.15",
+          "qi_origin_transfer_ratio": "0.8695652173913043478260869565217391304348",
+          "verma_half_chain_exact_l2_norm_sq": "2.335102343939052577999182249814337330296",
+          "bulk_gap_h2_eq_Q_Qplus4": "0.07864366729678638941398865784499054820416",
+          "a4star_wilson_r_min_threshold": "0.0326086956521739130434782608695652173913",
+          "obstruction3_r0_doubler_transfer_ratio": "0.8695652173913043478260869565217391304348",
+          "obstruction4_canonical_r_half_doubler_transfer_ratio": "2.869565217391304347826086956521739130435",
+          "slab_and_Z_axis_scaling_table": [
+            {
+              "L_s": "1",
+              "plus_verma_l2_partial": "1.0",
+              "minus_growing_l2_partial": "1.0",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.756143667296786389413988657845",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "2.32075949559303318670244889062"
+            },
+            {
+              "L_s": "4",
+              "plus_verma_l2_partial": "2.08556216962586640832974110668",
+              "minus_growing_l2_partial": "11.158279218012773681640625",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.326901773846167323131320365848",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "9.46448564328045079347292259649"
+            },
+            {
+              "L_s": "8",
+              "plus_verma_l2_partial": "2.30843529066925352768627226581",
+              "minus_growing_l2_partial": "115.573225741239648308202352317",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.106864769743770726088584217589",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "87.5764884918617684658635206951"
+            },
+            {
+              "L_s": "16",
+              "plus_verma_l2_partial": "2.33479780408368388280165782573",
+              "minus_growing_l2_partial": "10235.7506444665743712233954273",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.0114200790123891352180325448856",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "7667.64133656519676934694933795"
+            },
+            {
+              "L_s": "32",
+              "plus_verma_l2_partial": "2.33510230422151139668363179713",
+              "minus_growing_l2_partial": "78494299.1680020028012423079287",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.00013041820464921080601671844578",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "58792721.6662033171195561003264"
+            },
+            {
+              "L_s": "64",
+              "plus_verma_l2_partial": "2.33510234393905190244717418302",
+              "minus_growing_l2_partial": "4614893561862334.19173208586949",
+              "finite_slab_interwall_overlap_q_m2Ls": "0.0000000170089081039234310976602979936",
+              "doubly_infinite_Z_pair_sum_q4k_plus_qm4k": "3456584120919650.94919603064178"
+            }
+          ]
+        }
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure theoretical/algebraic derivation audit with zero measured constants in any derivation or assertion; literature references recorded for context only.",
+      "sources": {
+        "CODATA_2022_proton_anchor": {
+          "citation": "CODATA 2022 (NIST / E. Tiesinga et al.): proton-to-electron mass ratio m_p/m_e underlying QOU substrate q_parameter.q_at",
+          "role": "Diagnostic patch evaluation point patch_q0_proton_anchor only; zero measured constants enter any derivation or assertion"
+        },
+        "Nielsen_Ninomiya_1981": {
+          "citation": "H. B. Nielsen and M. Ninomiya, Absence of neutrinos on a lattice (I & II), Nucl. Phys. B 185 (1981) 20; B 193 (1981) 173",
+          "role": "Lattice fermion doubling no-go theorem (diagnostic literature context only)"
+        },
+        "Kaplan_1992": {
+          "citation": "D. B. Kaplan, A method for simulating chiral fermions on the lattice, PLB 288 (1992) 342",
+          "role": "5D domain-wall chiral fermion mechanism (diagnostic literature context only)"
+        },
+        "Wilson_Kogut_1974": {
+          "citation": "K. G. Wilson and J. Kogut, The renormalization group and the epsilon expansion, Phys. Rep. 12 (1974) 75",
+          "role": "Wilsonian effective-action power counting (diagnostic literature context only)"
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:milnor-triple-number",
+  defines: ["milnor-longitude", "milnor-triple-number"],
   title: "The triple linking number is defined exactly modulo the gcd of the linking numbers",
   lean: { ref: "qou:BraidKnotOctonion.MilnorTriple.milnor_triple_number" },
   uses: ["def:polygonal-link-type", "prop:alexander-theorem", "prop:markov-theorem"],

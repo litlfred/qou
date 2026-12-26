@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:gm-formal-group-law",
   title: "The multiplicative formal group law and its points",
-  lean: { ref: "qou:FormalGroups.multiplicativePtEquiv",
+  lean: { ref: "qou:FormalGroups.multiplicativePt_iso",
     validation: "not_checked",
   },
   uses: ["prop:aether-parameter-formal-group"],

@@ -158,8 +158,66 @@ theorem binding_sym2_third_order {K : Type*} [Field K] (q : K) (b₁ b₂ : ℕ 
   have v3 : b₂ (m + 3) = (b₂ (m + 2) + b₂ (m + 1)) / qint q (m + 3) := by
     rw [eq_div_iff hq3]; linear_combination hb₂ (m + 1)
   rw [u3, v3, u2, v2]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination ((qint q (m + 2))^2*(qint q (m + 2))⁻¹^2*((qint q (m + 3))*(qint q (m
+      + 3))⁻¹ + 1)*((qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2
+      + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m
+      + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m
+      + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m
+      + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1)) + (qint q (m
+      + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ m)*(b₂ (m
+      + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 + (b₁ (m
+      + 1))*(b₂ (m + 1)) - (b₁ m)*(b₂ m))) * (mul_inv_cancel₀ hq3) + (-(qint q (m + 2))^3*(b₁ (m
+      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))^3*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹^3 - (qint q (m
+      + 2))^3*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))^3*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^3 - (qint q (m
+      + 2))^3*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))^3*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^3 - (qint q (m
+      + 2))^3*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))^3*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^3 - (qint q (m + 2))^2*(b₁ (m
+      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
+      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
+      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
+      + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m
+      + 1))*(qint q (m + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
+      + 2))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹ - (qint q (m
+      + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
+      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m
+      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m
+      + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m
+      + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
+      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
+      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m
+      + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 - (qint q (m
+      + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
+      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m
+      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^3
+      + (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m + 2))*(b₁ (m
+      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m
+      + 3))⁻¹^2 - 2*(qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
+      + 2))⁻¹*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
+      + 3))^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
+      + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹ + (qint q (m
+      + 2))*(b₁ (m + 1))*(b₂ (m + 1)) - (qint q (m + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m
+      + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))*(b₁ (m
+      + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2 + (qint q (m
+      + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m + 2))*(b₁ m)*(b₂ (m
+      + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m
+      + 2))*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 - (qint q (m
+      + 2))*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2
+      + (qint q (m + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m
+      + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹ + (b₁ (m + 1))*(b₂ (m + 1)) - (b₁ m)*(b₂ m)) * eq2
 
 end TensorSquareRecursion
 

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-group-like",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-group-like"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7f78c76a17c4",
+          "ts": "fddbafd1d768"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.517024Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "ChenMultiplicativeIntegralBridge.lean: chenSigMul (221) = deconcatenation sum, shuffles/shuffleEval (287-294) = shuffle pairing with multiplicity, shuffleEval_chenSigMul (451) = part 1, shuffleEval_wordProd = part 2, IsShuffleGroupLike.chenSigMul (549) = part 3, isShuffleGroupLike_segmentSig over any Q-algebra (covers char-0 fields) = part 4. Proof explains each part (prefix/suffix bijection; commutativity; regrouping; binomial/factorial cancellation). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

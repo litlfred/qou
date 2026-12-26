@@ -194,7 +194,10 @@ theorem crossRatio_gauge_invariant {K : Type*} [Field K] (a b c d s t u v : K)
     crossRatio (u⁻¹ * s * a) (u⁻¹ * t * b) (v⁻¹ * s * c) (v⁻¹ * t * d)
       = crossRatio a b c d := by
   unfold crossRatio
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (b * c * a⁻¹ * d⁻¹ * (v * v⁻¹) * (s * s⁻¹) * (t * t⁻¹)) * mul_inv_cancel₀ hu +
+    (b * c * a⁻¹ * d⁻¹ * (s * s⁻¹) * (t * t⁻¹)) * mul_inv_cancel₀ hv +
+    (b * c * a⁻¹ * d⁻¹ * (t * t⁻¹)) * mul_inv_cancel₀ hs + (b * c * a⁻¹ * d⁻¹) * mul_inv_cancel₀ ht
 
 /-- **A bare entry is gauge-MOVABLE, hence ill-posed as `E` (sorry-free).**  For a base entry
     `b ≠ 0` and ANY nonzero target `e`, a diagonal gauge (here `s = u = v = 1`, `t = e·b⁻¹`)

@@ -39,11 +39,21 @@ def inv21 (q : R) (M : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R :=
 
 theorem r21a_mul_inv (q : R) (hq : q ≠ 0) : r21a q * inv21 q (r21a q) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21a, inv21, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21a, inv21, Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (1) * eq0
+  · ring
+  · linear_combination (1) * eq0
 
 theorem r21b_mul_inv (q : R) (hq : q ≠ 0) : r21b q * inv21 q (r21b q) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21b, inv21, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21b, inv21, Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (1) * eq0
+  · ring
+  · linear_combination (1) * eq0
 
 theorem inv21_r21a (q : R) : inv21 q (r21a q) = !![q⁻¹, 1; 0, -q] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [inv21, r21a]; ring
@@ -58,34 +68,66 @@ def tauD3 (q c3 : R) (M : Matrix (Fin 2) (Fin 2) R) : R := y3 q * c3 + y21 q * M
 theorem tau_electron (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+    rw [this]; exact div_ne_zero hq2 hq
   unfold tauD3 y3 y21
   simp [r21a, r21b, Matrix.trace_fin_two]
-  field_simp
-  ring
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q^2*(q^6*T^2*q⁻¹ + q^5*T^2 + 2*q^4*T^2*q⁻¹ + 2*q^3*T^2
+      + q^2*T^2*q⁻¹ - q^2*q⁻¹ - q + T^2*q⁻¹)) * eq0 + (-q^5*q⁻¹^2*(q^2*T + T + 1)) * eq2
 
 /-- C3: the inverse electron word. -/
 theorem tau_electron_inv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tauD3 q (q⁻¹ ^ 3) (inv21 q (r21a q) * inv21 q (r21b q) * inv21 q (r21a q)) =
       (q ^ 4 + 1) / (q ^ 3 * (q ^ 2 + 1) ^ 2) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+    rw [this]; exact div_ne_zero hq2 hq
   rw [inv21_r21a, inv21_r21b]
   unfold tauD3 y3 y21
   simp [Matrix.trace_fin_two]
-  field_simp
-  ring
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (-q^2*T^2*q⁻¹) * eq0 + (-q⁻¹^3*(q^2*T + T + 1)) * eq2
 
 /-- C4: the photon vertex `σ₀σ₁⁻¹`. -/
 theorem tau_vertex (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tauD3 q (q * q⁻¹) (r21a q * inv21 q (r21b q)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+    rw [this]; exact div_ne_zero hq2 hq
   rw [inv21_r21b]
   unfold tauD3 y3 y21
   simp [r21a, Matrix.trace_fin_two]
-  field_simp
-  ring
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q*(q^4*T^2*q⁻¹ + q^3*T^2 + 2*q^2*T^2*q⁻¹ - q⁻¹)) * eq0
+      + (-q^2*q⁻¹^2*(q^2*T + T + 1)) * eq2
 
 /-! ### n = 2 -/
 
@@ -97,12 +139,32 @@ def y2 (q : R) : R := 1 - y11 q
 theorem n2_moments (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     y2 q + y11 q = 1 ∧ q * y2 q - q⁻¹ * y11 q = q ^ 3 / (q ^ 2 + 1) := by
   refine ⟨by unfold y2; ring, ?_⟩
-  unfold y2 y11; field_simp; ring
+  unfold y2 y11
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q*(q^2*T^2 + q^2*T - 1)) * eq0 + (-q^2*q⁻¹*(T + 1)) * eq2
 
 /-- C1: `tr(σ⁻¹) = 1/(q(q²+1))` at `n = 2`. -/
 theorem tau2_inv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     y2 q * q⁻¹ + y11 q * (-q) = 1 / (q * (q ^ 2 + 1)) := by
-  unfold y2 y11; field_simp; ring
+  unfold y2 y11
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q^3*T^2) * eq0 + (-q⁻¹*(q^2*T + 1)) * eq2
 
 /-- `T` as a rational function of `x = q²`. -/
 def Tx (x : R) : R :=
@@ -110,7 +172,8 @@ def Tx (x : R) : R :=
 
 theorem tpoly_eq_tx (q : R) (hq : q ≠ 0) : Tpoly q = Tx (q ^ 2) := by
   unfold Tpoly Tx
-  field_simp
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 end GenericField
 

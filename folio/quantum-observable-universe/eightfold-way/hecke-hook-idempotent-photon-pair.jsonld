@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hecke-hook-idempotent-photon-pair",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-hook-idempotent-photon-pair",
+  "kind": "remark",
+  "title": "The central (2,1) idempotent of H₃ and the hook part of a product of two vertex elements",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition"
+  ],
+  "cites": [
+    "references/iwahori1964",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "eightfold-way",
+    "hecke-algebra",
+    "idempotent",
+    "reading"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow.bare_vacuum_vs_chiral_photon_pair_hook21_population",
+  "text": "hecke-hook-idempotent-photon-pair.md",
+  "provenance": "authored"
+}

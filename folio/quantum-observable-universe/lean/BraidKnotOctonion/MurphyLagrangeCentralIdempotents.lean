@@ -998,7 +998,7 @@ theorem h2_murphy_eq_h2IdemSym {A : Type*} [Ring A] [Algebra K A]
       algebraMap K A ((q - q⁻¹) * q⁻¹) := by
     rw [← map_one (algebraMap K A), ← map_sub]
     congr 1
-    field_simp
+    linear_combination -mul_inv_cancel₀ hq0
   rw [add_sub_assoc, h1]
   have hfactor : (q - q⁻¹) • s + algebraMap K A ((q - q⁻¹) * q⁻¹) =
       (q - q⁻¹) • (s + algebraMap K A q⁻¹) := by
