@@ -1143,12 +1143,12 @@
   },
   "QOU/Confinement/QuadraticDescentLie.lean": {
    "field-class": 2,
-   "pr": "T4 for compact SO(2m) (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "T4 for compact SO(2m) (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMJtSRis7aMTKqY71v6dKvQN, Carl 2026-12-26)",
    "reason": "Galois descent for a quadratic field extension L/K: the fixed points of a sigma-semilinear involution form a K-structure, L (x)_K g^theta = g, decomposed along L = K + K omega (needs omega invertible and 2 invertible in a field), and the rank transfer uses LieAlgebra.rank over a field through LieAlgebra.rank_baseChange (ring-level, MathlibExt/LieRankBaseChange)."
   },
   "QOU/Confinement/RankGroupLieCompactSO.lean": {
    "field-class": 2,
-   "pr": "T4 for compact SO(2m) (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "T4 for compact SO(2m) (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMJtSRis7aMTKqY71v6dKvQN, Carl 2026-12-26)",
    "reason": "The compact form is defined by the Galois involution of L = K(omega), omega^2 = -1, over the field K; the hyperbolic basis over L divides by 2, and the rank uses Mathlib's LieAlgebra.rank of so(B) over L (SkewAdjointRankHyperbolic, stated over a field) through QuadraticDescentLie.rank_fixed."
   },
   "QOU/Confinement/RankGroupLieCompactSU.lean": {
