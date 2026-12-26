@@ -1397,6 +1397,7 @@ import QOU.BraidsAndKnots.FigureEightReduction
 import QOU.BraidsAndKnots.FigureEightSymmetricOperator
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
 import QOU.BraidsAndKnots.TraceSideCatalan
+import QOU.BraidsAndKnots.TensorPowerHighestWeights
 import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
 import QOU.BraidsAndKnots.NguyenTranTorus
