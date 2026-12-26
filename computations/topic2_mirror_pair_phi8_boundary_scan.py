@@ -29,7 +29,8 @@ for mirror pairs with multiplicity ≥ 2.
 
 Connects to:
   prop:categorical-neutrality-saturated-shells
-  conj:diagrammatic-double-magic-lr-fusion
+  the retired double-magic LR-fusion conjecture (false; record:
+    docs/audits/2026-10-11-retired-label-records.md §E)
   PR #1625 (level-2 SU(2) Wenzl categorical witness)
   PR #1642 (mass-table Habiro)
   PR #1649 (this branch — A=6, A=14 anomalies)

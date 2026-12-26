@@ -22,7 +22,8 @@ CORPUS CITATIONS (per AGENTS.md §"Before declaring 'open'"):
   prop:categorical-neutrality-saturated-shells —
     full-twist Δ²_n acts as identity on Φ_n iff n ∈ {2,8,20,28,50,82,126}
     ⇒ Φ_n supported on self-conjugate partitions at magic n
-  conj:diagrammatic-double-magic-lr-fusion —
+  the retired double-magic LR-fusion conjecture (false; record:
+    docs/audits/2026-10-11-retired-label-records.md §E) —
     double-magic (Z, N both magic) ⇒ LR-fusion rigid, single
     self-conjugate Specht module on diagonal
   prop:magic-numbers-from-q —

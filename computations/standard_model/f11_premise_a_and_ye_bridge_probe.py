@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Certified 85-dps Dual FLINT+mpmath Probe: F11 Premise A (`conj:y-to-yukawa-eigenvalue`)
+"""Certified 85-dps Dual FLINT+mpmath Probe: F11 Premise A (stated as the Lean premise
+`QOU.StandardModel.F11PremiseAYukawaAndElectronScaleBridge.F11PremiseAYukawaReadoutPremise`; it has no content block)
 Obstructions & Sector Cancellation + Top-Down Electron Yukawa y_e(q) Audit.
 
 Companion Stage-T2 Lean 4 module (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
