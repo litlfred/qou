@@ -41,9 +41,9 @@ where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and th
 
 Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The :refterm[photon]{#photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
 
-**Mass of the Higgs.**
+**Mass of the doublet word, assigned to $h$.**
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#exceptional-divisor} volumes. The self-crossing energy of $T(2,8)$ determines its mass ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#exceptional-divisor} volumes. The quantities below are evaluations of the whole doublet word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this doublet mass: that assignment is a stated premise, not a derived step, since no argument here shows that projecting to $A_+$ preserves the evaluation. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 
 $$
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
@@ -52,7 +52,7 @@ $$
 
 Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula), recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
 
-The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#ident:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
+The doublet mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#ident:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
 $$
   m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
   \qquad
