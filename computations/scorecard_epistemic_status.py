@@ -183,14 +183,15 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # (same scale, owner rule 2026-12-04). conj:deformed-level-pairing-shell.
     # Selected, not Conditional (review by thread "Wire last week's results into production", 17:00Z): c1bP keeps
     # production arm_4's core and its pairing rule, so it inherits the selected constants: the 1/sqrt(A) pairing
-    # strength 3 w_tet/sqrt(A) (labelled reading, owner card 2026-12-11), the LN window of +-10 doublets and the fixed
-    # 10/8 damped steps, and the rest of arm_4's core. It drops arm_4's k_skew = 4 spherical shell table.
+    # strength 3 w_tet/sqrt(A) (labelled reading, owner card 2026-12-11), the LN window of +-10 doublets, and the rest of arm_4's core. It drops arm_4's k_skew = 4 spherical shell table.
+    # 2026-12-26 Carl's tap "Yes, wire the fixed-point values" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMGNgMR46xkSX8XdECC6FWXQ):
+    # LN at its fixed point in all three c1bP rows, as in production (#19636); the fixed 10/8 step counts are gone.
     "binding_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
                                        "production core with its shell and pairing replaced by Strutinsky shell plus "
                                        "ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator "
                                        "levels (D_Thomas), minimised over a deformation grid containing the sphere; uses "
-                                       "production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window "
-                                       "and step counts); stated as conditional on conj:deformed-level-pairing-shell"),
+                                       "production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN "
+                                       "window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell"),
     "q_alpha_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
                                        "derived Q_alpha on the deformed-level pairing binding; same premises and selected "
                                        "constants as binding_deformed_level_pairing"),

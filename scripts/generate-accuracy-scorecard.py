@@ -165,8 +165,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/sm-completeness-and-obstructions.witness.json", "§3.7c, §4 (35+1-operator QOU exhaustion vs 25/27-term Physics SM completeness, exact d <= 4 flat 1H bijection with O_SM^(27), & 85-dps Rows 28-36 beyond-SM suppression scales)"),
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
     ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.934% med, 1,009 Q_beta 11.97% med from the binding table (production row) and 9.716% med / 1,013 Q_beta 9.802% med from the separate isobaric-difference formula, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, LN at its fixed point, conditional)"),
-    ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core; conj:deformed-level-pairing-shell; production unchanged)"),
-    ("computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json", "§3.4b (c1bP two-mass Q_beta- on Z, N >= 49, arm_4 elsewhere; Selected; production unchanged)"),
+    ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core, LN at its fixed point; conj:deformed-level-pairing-shell; production unchanged)"),
+    ("computations/nuclear/dn2m-stage20-ln-fp.witness.json", "§3.4b (c1bP two-mass Q_beta- on Z, N >= 49, arm_4 elsewhere, LN at its fixed point; Selected; production unchanged)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
     ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
     ("computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json", "§3.1a, §4 (second-order q-Chebyshev Coleman-Glashow baryon-octet isospin relation 0.0211 sigma, gamma-gamma (2,1) hook quark projection, & (q-1)^3 valuation)"),
@@ -1373,8 +1373,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     smco = loaded["computations/standard_model/sm-completeness-and-obstructions.witness.json"]["data"]
     cbsp = loaded["computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"]["data"]
     lnsc = loaded["computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"]["data"]
-    dlps = loaded["computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json"]["data"]["arms"]["c1bP_thomas"]
-    dlqb = loaded["computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json"]["data"]["arms"]
+    dlps = loaded["computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json"]["data"]["arms"]["c1bP_thomas"]
+    dlqb = loaded["computations/nuclear/dn2m-stage20-ln-fp.witness.json"]["data"]["arms"]
     ctx = loaded["computations/probes/color-tube-extensive-channel-binding-mass.witness.json"]["data"]["zero_fit_2542_nuclide_arms"]
     ssaq = loaded["computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"]["data"]
     ewcg = loaded["computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json"]["data"]
@@ -5345,7 +5345,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _dq_c, _dq_a = dlqb["c1bP_thomas"], dlqb["arm_4_production_reference"]
     beta_band_rows.append(
         "| **Deformed-level pairing arm `c1bP`** two-mass composite $Q_{\\beta^-}$ (c1bP where both nuclei have $Z, N \\ge 49$, production elsewhere; "
-        "[witness](computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json)) | `1009` | — | `—` | "
+        "[witness](computations/nuclear/dn2m-stage20-ln-fp.witness.json)) | `1009` | — | `—` | "
         f"**`{_fmt_fixed(_m(_dq_c['qbeta_1009_two_mass_median_pct']), 3)}%`** (production rescored `{_fmt_fixed(_m(_dq_a['qbeta_1009_two_mass_median_pct']), 3)}%`) | "
         f"`{_fmt_ppq(_m(_dq_c['qbeta_1009_two_mass_median_pct']) / HUNDRED)}` | "
         f"{_st('q_beta_deformed_level_pairing')}: on the `{int(_dq_c['qbeta_c1bp_domain_count_1009'])}` transitions in the domain, "

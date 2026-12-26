@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T16:26:18.326339+00:00",
-  "commitSha": "054a93b4e9274b2b32e8dd034b15df1ffdb39fb3",
+  "computedAt": "2026-12-26T12:06:50.602745+00:00",
+  "commitSha": "4f18a5da988c7eab570907573b39238db9b03b10",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "d3c87909fe88",
-  "scriptCommitSha": "1bbd33f6569e48de47af99e9f14312bb5e84cb3c",
+  "scriptHash": "b54bf4895a43",
+  "scriptCommitSha": "4faf156dfe1077cd575817edb07c503ec7214a64",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -492,7 +492,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
         "basis_excerpt": "class DeformedLevelPairingShell",
-        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
       },
       "q_alpha_deformed_level_pairing": {

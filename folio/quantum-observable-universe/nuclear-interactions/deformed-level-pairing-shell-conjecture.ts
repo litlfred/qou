@@ -11,7 +11,7 @@ export default conjecture({
   computation: {
     engine: "mpmath",
     script: "computations/nuclear/dn2m_stage8_species_d_scored_probe.py",
-    witness: "computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json",
+    witness: "computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json",
     status: "verified",
     requires: ["mpmath", "numpy"],
   },
