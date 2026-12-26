@@ -468,6 +468,12 @@ def main() -> int:
     delta_floor_ref = delta_bar_ref * (mp.mpf(10) ** (-6))
 
     ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {}
+    # LN at its fixed point (owner card 2026-12-26, "Fixed point, and derive the window"; dn2m stage 20,
+    # PR #19525): the same damped steps, iterated until Delta and lambda_2 change by less than 1e-40 dbar,
+    # in place of the fixed 8 (uniform ladder) and 10 (discrete window) step counts. A cap that is reached fails.
+    ln_tol = mp.mpf(10) ** (-40)
+    ln_cap = 20000
+    ln_steps_max = 0
     for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = 10
@@ -494,7 +500,7 @@ def main() -> int:
         dc_u = delta_bar_ref
         l2_u = g_pair_ref / eight
         v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
-        for _ in range(8):
+        for _step_u in range(ln_cap):
             te_u = [eps_unif[i_w] + four * l2_u * v2_u[i_w] for i_w in range(k_win)]
             l1_u = half * (te_u[n_occ_win - 1] + te_u[n_occ_win])
             s1_u = s2_u = s3_u = s4_u = uvs_u = zero
@@ -517,8 +523,13 @@ def main() -> int:
                 l2_un = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_u * s3_u - s4_u) / den_u))
             else:
                 l2_un = zero
+            dc_un = g_pair_ref * uvs_u
+            if abs(l2_un - l2_u) < ln_tol * delta_bar_ref and abs(dc_un - dc_u) < ln_tol * delta_bar_ref:
+                break
             l2_u = half * (l2_u + l2_un)
-            dc_u = half * (dc_u + g_pair_ref * uvs_u)
+            dc_u = half * (dc_u + dc_un)
+        else:
+            raise RuntimeError(f"uniform-ladder LN did not reach its fixed point at M = {m_even}")
         deff_unif = dc_u + two * l2_u
 
         # Actual discrete Mayer-Jensen Kramers spectrum LN solution:
@@ -527,7 +538,7 @@ def main() -> int:
         v2_vec = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
         lam1_cur = ef_mid
         s2_m = zero
-        for step_outer in range(10):
+        for step_outer in range(ln_cap):
             teps = [eps_w[i_w] + four * lam2_cur * v2_vec[i_w] for i_w in range(k_win)]
             if step_outer == 0:
                 lo_mu = teps[0] - mp.mpf(30) * delta_bar_ref
@@ -578,8 +589,14 @@ def main() -> int:
             else:
                 lam2_new = zero
             delta_new = max(delta_floor_ref, g_pair_ref * uv_sum)
+            ln_change = max(abs(delta_new - delta_cur), abs(lam2_new - lam2_cur)) / delta_bar_ref
             delta_cur = half * (delta_cur + delta_new)
             lam2_cur = half * (lam2_cur + lam2_new)
+            if ln_change < ln_tol:
+                ln_steps_max = max(ln_steps_max, step_outer + 1)
+                break
+        else:
+            raise RuntimeError(f"discrete-window LN did not reach its fixed point at M = {m_even}")
 
         e_hf_win = mp.fsum(two * eps_w[i_w] for i_w in range(n_occ_win))
         e_bcs_win = mp.fsum(two * eps_w[i_w] * v2_vec[i_w] for i_w in range(k_win)) - (
@@ -1441,6 +1458,8 @@ def main() -> int:
     wb.add_parameter("work_dps", WORK_DPS)
     wb.add_parameter("output_dps", OUT_DPS)
     wb.add_parameter("duration_ms", duration_ms)
+    wb.add_parameter("ln_fixed_point_tol_over_dbar", "1e-40")
+    wb.add_parameter("ln_fixed_point_steps_max", ln_steps_max)
 
     wb.add_data(
         "anti_fit_protocol",
